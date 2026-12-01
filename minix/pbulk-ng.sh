@@ -515,14 +515,20 @@ bootstrap_host_tools() {
 	fi
 
 	rm -rf "${HOST_WRKDIR}"
+	host_frag="${CROSS_TOPDIR}/mk.conf.host.frag"
+	cat > "${host_frag}" <<EOF
+USE_BUILTIN.openssl=	no
+EOF
 	(
 		cd "${PKGSRCDIR}"
+		CFLAGS="${HOST_CFLAGS:--O2 -fcommon -Wno-implicit-function-declaration -Wno-implicit-int}" \
 		./bootstrap/bootstrap \
 			${unpriv_flag} \
 			--prefix="${HOST_PREFIX}" \
 			--varbase="${HOST_PREFIX}/var" \
 			--pkgdbdir="${HOST_PREFIX}/pkgdb" \
-			--workdir="${HOST_WRKDIR}"
+			--workdir="${HOST_WRKDIR}" \
+			--mk-fragment="${host_frag}"
 	)
 }
 
