@@ -1,0 +1,181 @@
+# We ensure this Makefile is only seen during pkgsrc builds
+.ifdef BSD_PKG_MK
+
+# Allow local overrides:
+.-include "${.PARSEDIR}/local.mk.conf"
+
+#######################################################################
+# Ixolo / MINIX 3 platform settings (native OPSYS=Minix in pkgsrc-2026Q3)
+unix=		We run Minix.
+
+NOLINT=		1
+NOGCCERROR?=	yes
+MAKE_ENV+=	NOGCCERROR=yes
+MKCATPAGES?=	yes
+
+ROOT_GROUP?=	operator
+BINGRP?=	operator
+MANGRP?=	operator
+INFOGRP?=	operator
+DOCGRP?=	operator
+NLSGRP?=	operator
+
+NOLOGIN?=	/usr/bin/false
+
+ULIMIT_CMD_datasize?=	ulimit -d
+ULIMIT_CMD_stacksize?=	ulimit -s
+ULIMIT_CMD_memorysize?=	ulimit -m
+ULIMIT_CMD_cputime?=	ulimit -t
+
+PS?=		/usr/bin/ps
+# Base nroff may not handle all macro sets
+NROFF?=		mandoc
+
+X11_TYPE?=	modular
+
+.if ${OPSYS} == "Minix"
+.  if ${MACHINE_ARCH} == "x86_64" || ${MACHINE_ARCH} == "amd64"
+PREFER_NATIVE_PTHREADS?=	yes
+MACHINE_GNU_PLATFORM=		${MACHINE_GNU_ARCH}-elf64-minix
+.  else
+PREFER_NATIVE_PTHREADS?=	no
+MACHINE_GNU_PLATFORM=		${MACHINE_GNU_ARCH}-elf32-minix
+.  endif
+.endif
+
+#######################################################################
+# Download URLs for sources and packages
+
+# Ixolo binary packages (GitHub Pages; override in local.mk.conf or environment)
+PKGIN_REPOSITORY_URL?= \
+	https://ixolo-org.github.io/pkgsrc-ng/packages/${OS_VERSION}/${MACHINE_ARCH}/All
+
+BINPKG_SITES?= \
+	https://ixolo-org.github.io/pkgsrc-ng/packages/${OS_VERSION}/${MACHINE_ARCH}
+
+MASTER_SITE_BACKUP?= \
+	https://cdn.netbsd.org/pub/pkgsrc/distfiles/ \
+	https://ftp.netbsd.org/pub/pkgsrc/distfiles/ \
+	http://www.minix3.org/pkgsrc/distfiles/minix/${OS_VERSION}/
+
+#######################################################################
+# PKGSRC Paths
+
+.if ${USE_CROSS_COMPILE:U:tl} != "yes"
+# Native builds: /var may be small on MINIX/Ixolo
+VARBASE?=	/usr/pkg/var
+PKG_DBDIR?=	/usr/pkg/var/db/pkg
+PKG_TOOLS_BIN?=	/usr/pkg/sbin
+WRKOBJDIR?=	${PKGSRCDIR}/work
+PACKAGES?=	${PKGSRCDIR}/packages/${OS_VERSION}/${MACHINE_ARCH}
+.endif
+
+#######################################################################
+# Cross-compilation support (pkgsrc-2026Q3 native CROSS_* model)
+.if ${USE_CROSS_COMPILE:U:tl} == "yes"
+CROSS_OPSYS?=			Minix
+CROSS_OS_VERSION?=		3.4.0
+CROSS_OPSYS_VERSION?=		030400
+CROSS_LOWER_OPSYS?=		minix
+CROSS_LOWER_OPSYS_VERSUFFIX?=	# empty
+CROSS_LOWER_VARIANT_VERSION?=	# empty
+CROSS_LOWER_OS_VARIANT?=	# empty
+CROSS_OS_VARIANT?=		# empty
+CROSS_MACHINE_ARCH?=		x86_64
+.  if ${CROSS_MACHINE_ARCH} == "x86_64" || ${CROSS_MACHINE_ARCH} == "amd64"
+CROSS_LOWER_VENDOR?=		elf64
+.  else
+CROSS_LOWER_VENDOR?=		elf32
+.  endif
+CROSS_OBJECT_FMT?=		ELF
+CROSS_LOCALBASE?=		/usr/pkg
+CROSS_VARBASE?=			/usr/pkg/var
+CROSS_SYSCONFBASE?=		/usr/pkg/etc
+TOOLDIR?=			${.PARSEDIR}/../../obj.amd64/tooldir.Linux-x86_64
+CROSS_DESTDIR?=			${.PARSEDIR}/../../obj.amd64/destdir.amd64
+PACKAGES?=			${PKGSRCDIR}/packages/${CROSS_OS_VERSION}/${CROSS_MACHINE_ARCH}
+WRKDIR_BASENAME?=		work.${MACHINE_ARCH}
+.endif
+
+#######################################################################
+# PKGSRC tools (target Minix/Ixolo uses Clang/LLVM; host TOOL_DEPENDS uses host compiler)
+.if ${OPSYS} == "Minix"
+PKGSRC_COMPILER?=	clang
+
+.  if ${PKGSRC_COMPILER} == "clang"
+.    if ${TOOLS_USE_CROSS_COMPILE:U:tl} == "yes"
+CLANGBASE?=	${TOOLDIR}
+CC?=		${TOOLDIR}/bin/${MACHINE_GNU_PLATFORM}-clang
+CXX?=		${TOOLDIR}/bin/${MACHINE_GNU_PLATFORM}-clang++
+CPP?=		${TOOLDIR}/bin/${MACHINE_GNU_PLATFORM}-clang-cpp
+.    else
+.      if exists(/usr/pkg/bin/clang)
+CLANGBASE?=	/usr/pkg
+.      else
+CLANGBASE?=	/usr
+.      endif
+CC?=		clang
+CXX?=		clang++
+CPP?=		clang -E
+.    endif
+HAVE_LLVM?=	yes
+.  else
+AS?=		gas
+CC?=		gcc
+CXX?=		g++
+.  endif
+
+# Ixolo's x86_64-elf64-minix-clang does not predefine __minix/__ELF__
+CPPFLAGS+=	-D__minix=3 -D__minix__=3 -D__ELF__=1
+CFLAGS+=	-D__minix=3 -D__minix__=3 -D__ELF__=1
+CXXFLAGS+=	-D__minix=3 -D__minix__=3 -D__ELF__=1
+.endif
+
+.if ${TOOLS_USE_CROSS_COMPILE:U:tl} != "yes" && exists(/usr/pkg/bin/strip)
+TOOLS_PLATFORM.strip?=	/usr/pkg/bin/strip
+.endif
+
+#######################################################################
+# Compilation Flags for target packages
+.if ${OPSYS} == "Minix" && ${MACHINE_ARCH} == "i386"
+CFLAGS+=	-march=i586
+.endif
+
+.if ${OPSYS} == "Minix" && ${MACHINE_ARCH} != "x86_64" && ${MACHINE_ARCH} != "amd64"
+# Legacy 32-bit MINIX 3 lacks full msync/pthreads support
+CONFIGURE_ENV+=	ac_cv_func_msync=no
+CONFIGURE_ENV+=	gl_have_pthread=no
+.endif
+
+IMAKEOPTS+=	-DBuildHtmlManPages=NO
+
+#######################################################################
+# PKGSRC Build Options
+SKIP_LICENSE_CHECK?=		yes
+ALLOW_VULNERABLE_PACKAGES?=	yes
+
+.if ${OPSYS} == "Minix"
+.  if ${MACHINE_ARCH} == "x86_64" || ${MACHINE_ARCH} == "amd64"
+PKG_DEFAULT_OPTIONS?=		-kqueue
+.  else
+PKG_DEFAULT_OPTIONS?=		-inet6 -threads -kqueue
+.  endif
+.endif
+
+PKG_RCD_SCRIPTS?=		yes
+RCD_SCRIPTS_DIR?=		${LOCALBASE}/etc/rc.d
+
+PYTHON_VERSION_DEFAULT?=	313
+
+.if ${OPSYS} == "Minix"
+.  if ${MACHINE_ARCH} == "x86_64" || ${MACHINE_ARCH} == "amd64"
+RUBY_USE_PTHREAD?=		yes
+.  else
+RUBY_USE_PTHREAD?=		no
+.  endif
+RUBY_ARCH?=			${MACHINE_ARCH}-minix
+.endif
+
+ZSH_STATIC?=			yes
+
+.endif # BSD_PKG_MK

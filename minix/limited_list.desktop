@@ -1,0 +1,9 @@
+# Tier 3: Desktop / Wayland / Qt6 / LXQt ecosystem packages for Ixolo (pkgsrc-2026Q3)
+devel/wayland
+devel/glib2
+sysutils/dbus
+graphics/freetype2
+x11/pixman
+x11/qt6-qtbase
+graphics/qt6-qtsvg
+meta-pkgs/lxqt

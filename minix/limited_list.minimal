@@ -1,0 +1,11 @@
+# Tier 1: Core bootstrap & CLI packages for Ixolo (pkgsrc-2026Q3)
+pkgtools/pkg_install
+pkgtools/pkgin
+pkgtools/digest
+devel/bmake
+devel/gmake
+devel/git-base
+www/curl
+editors/vim
+security/openssh
+shells/bash

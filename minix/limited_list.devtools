@@ -1,0 +1,11 @@
+# Tier 2: Scripting & build tools for Ixolo (pkgsrc-2026Q3)
+lang/python313
+lang/perl5
+devel/cmake
+devel/meson
+devel/ninja-build
+devel/pkgconf
+devel/bison
+devel/m4
+devel/libtool-base
+devel/gettext-tools

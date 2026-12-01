@@ -1,3 +1,6 @@
 /distfiles/*
 /packages/*
 /**/work
+work.*/
+minix/local.mk.conf
+minix/*.frag
