@@ -3,4 +3,5 @@ $NetBSD: distinfo,v 1.58 2026/04/09 20:26:18 wiz Exp $
 BLAKE2s (m4-1.4.21.tar.gz) = 99bf52b43b7ff479a4c99bca41186b5983448abd940054682a2646f94855ce89
 SHA512 (m4-1.4.21.tar.gz) = 4d573245d31e14a1b2856abf7cd16f82ec01036956bb2c9ee09e6d9d3fcca518cf77d6864c915d4defa07771bf8503241017b37ce9027dcf4fafdd0fb20db582
 Size (m4-1.4.21.tar.gz) = 3558201 bytes
+SHA1 (patch-lib_getlocalename_l-unsafe.c) = 713306b50fef031c0a7ff4d0ee37123f5b55e9c2
 SHA1 (patch-lib_sigsegv.c) = d773bc9690261b1749cceda8396536384f662665
