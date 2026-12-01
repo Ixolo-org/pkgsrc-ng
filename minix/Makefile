@@ -1,13 +1,11 @@
 # $NetBSD: $
 #
 
-COMMENT=	Minix specific packages
+COMMENT=	Ixolo/Minix specific packages
 
-# The following needs to be re-imported and fixed.
-# For current state, please see branch 3.3.0-dev
+# Legacy MINIX 3 packages (unmaintained on Ixolo amd64):
 #SUBDIR+=	dde-linux26
 #SUBDIR+=	dde-linux26-usb-drivers
-SUBDIR+=	git-review
 #SUBDIR+=	netdrv_tg3
 #SUBDIR+=	stp
 

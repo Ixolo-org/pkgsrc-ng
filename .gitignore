@@ -1,1 +1,9 @@
 CVS
+distfiles/
+!distfiles/.cvsignore
+packages/
+!packages/.cvsignore
+work/
+work.*/
+minix/local.mk.conf
+minix/*.frag
