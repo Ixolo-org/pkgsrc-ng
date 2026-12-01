@@ -38,6 +38,9 @@ CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR}
 CONFIGURE_ENV.NetBSD+=	ac_cv_iconv_omits_bom=no
 CONFIGURE_ENV.NetBSD+=	ac_cv_fread_reads_directories=yes
 CONFIGURE_ENV.NetBSD+=	ac_cv_snprintf_returns_bogus=no
+CONFIGURE_ENV.Minix+=	ac_cv_iconv_omits_bom=no
+CONFIGURE_ENV.Minix+=	ac_cv_fread_reads_directories=yes
+CONFIGURE_ENV.Minix+=	ac_cv_snprintf_returns_bogus=no
 .endif
 
 CHECK_PORTABILITY_SKIP+=	ci/run-test-slice.sh

@@ -15,6 +15,7 @@ USE_TOOLS+=		sh:run msgfmt bash:test
 
 CFLAGS+=		-DHAVE_DEV_TTY
 CFLAGS.NetBSD+=		-D_NETBSD_SOURCE
+CFLAGS.Minix+=		-D_NETBSD_SOURCE
 
 CONFIGURE_ARGS+=	--with-curl=${BUILDLINK_PREFIX.curl}
 CONFIGURE_ARGS+=	--with-expat=${BUILDLINK_PREFIX.expat}
@@ -84,6 +85,10 @@ SUBST_VARS.paths=	PREFIX
 # cross-compiling.  XXX Consider teaching curl's buildlink3.mk to set
 # BUILDLINK_LIBS.curl=-lcurl so we can use it here.
 MAKE_ENV+=		CURL_LDFLAGS=-lcurl
+MAKE_FLAGS+=		uname_S=${OPSYS:Q}
+MAKE_FLAGS+=		uname_M=${MACHINE_ARCH:Q}
+MAKE_FLAGS+=		uname_O=${OPSYS:Q}
+MAKE_FLAGS+=		uname_R=${OS_VERSION:Q}
 .endif
 
 .if ${OPSYS} == "NetBSD" || ${OPSYS} == "SunOS" || ${OPSYS} == "OSF1" || ${OPSYS} == "HPUX" || ${OPSYS} == "QNX" || ${OPSYS} == "UnixWare"

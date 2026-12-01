@@ -22,3 +22,16 @@ Use pkgsrc-provided tools on Solarish.
  	BASIC_CFLAGS += -D__EXTENSIONS__ -D__sun__
  endif
  ifeq ($(uname_O),Cygwin)
++@@ -366,6 +366,12 @@ ifeq ($(uname_S),NetBSD)
++ 	CSPRNG_METHOD = arc4random
++ 	PROCFS_EXECUTABLE_PATH = /proc/curproc/exe
++ endif
+++ifeq ($(uname_S),Minix)
+++	USE_ST_TIMESPEC = YesPlease
+++	HAVE_PATHS_H = YesPlease
+++	HAVE_BSD_SYSCTL = YesPlease
+++	CSPRNG_METHOD = arc4random
+++endif
++ ifeq ($(uname_S),AIX)
++ 	DEFAULT_PAGER = more
++ 	NO_STRCASESTR = YesPlease
