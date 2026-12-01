@@ -498,7 +498,7 @@ detect_cross_paths() {
 }
 
 bootstrap_host_tools() {
-	if [ -x "${HOST_PREFIX}/bin/bmake" ] && [ -x "${HOST_PREFIX}/sbin/pkg_info" ]; then
+	if [ -x "${HOST_PREFIX}/bin/bmake" ] && [ -x "${HOST_PREFIX}/sbin/pkg_info" ] && [ -x "${HOST_PREFIX}/bin/digest" ]; then
 		return 0
 	fi
 
@@ -511,27 +511,36 @@ bootstrap_host_tools() {
 	run_cmd mkdir -p "${HOST_PREFIX}" "${CROSS_TOPDIR}"
 	if [ "${DRY_RUN}" = "${YES}" ]; then
 		echo "##: (cd ${PKGSRCDIR} && ./bootstrap/bootstrap ${unpriv_flag} --prefix=${HOST_PREFIX} --varbase=${HOST_PREFIX}/var --pkgdbdir=${HOST_PREFIX}/pkgdb --workdir=${HOST_WRKDIR})"
+		echo "##: ${HOST_PREFIX}/bin/bmake -C ${PKGSRCDIR}/pkgtools/digest install"
 		return 0
 	fi
 
-	rm -rf "${HOST_WRKDIR}"
-	host_frag="${CROSS_TOPDIR}/mk.conf.host.frag"
-	cat > "${host_frag}" <<EOF
+	if [ ! -x "${HOST_PREFIX}/bin/bmake" ] || [ ! -x "${HOST_PREFIX}/sbin/pkg_info" ]; then
+		rm -rf "${HOST_WRKDIR}"
+		host_frag="${CROSS_TOPDIR}/mk.conf.host.frag"
+		cat > "${host_frag}" <<EOF
 USE_BUILTIN.openssl=	no
 NOGCCERROR=		yes
 MAKE_FLAGS+=		NOGCCERROR=yes
 EOF
-	(
-		cd "${PKGSRCDIR}"
-		CFLAGS="${HOST_CFLAGS:--O2 -fcommon -Wno-implicit-function-declaration -Wno-implicit-int}" \
-		./bootstrap/bootstrap \
-			${unpriv_flag} \
-			--prefix="${HOST_PREFIX}" \
-			--varbase="${HOST_PREFIX}/var" \
-			--pkgdbdir="${HOST_PREFIX}/pkgdb" \
-			--workdir="${HOST_WRKDIR}" \
-			--mk-fragment="${host_frag}"
-	)
+		(
+			cd "${PKGSRCDIR}"
+			CFLAGS="${HOST_CFLAGS:--O2 -fcommon -Wno-implicit-function-declaration -Wno-implicit-int}" \
+			./bootstrap/bootstrap \
+				${unpriv_flag} \
+				--prefix="${HOST_PREFIX}" \
+				--varbase="${HOST_PREFIX}/var" \
+				--pkgdbdir="${HOST_PREFIX}/pkgdb" \
+				--workdir="${HOST_WRKDIR}" \
+				--mk-fragment="${host_frag}"
+		)
+	fi
+
+	if [ ! -x "${HOST_PREFIX}/bin/digest" ]; then
+		env MAKECONF="${HOST_PREFIX}/etc/mk.conf" \
+			PATH="${HOST_PREFIX}/bin:${HOST_PREFIX}/sbin:${PATH}" \
+			"${HOST_PREFIX}/bin/bmake" -C "${PKGSRCDIR}/pkgtools/digest" install
+	fi
 }
 
 run_cross_build() {
@@ -581,6 +590,8 @@ DISTDIR=		${HOST_DISTDIR}
 WRKOBJDIR=		${CROSS_WRKOBJDIR}
 PACKAGES=		${PACKAGES}
 PKG_TOOLS_BIN=		${HOST_PREFIX}/sbin
+TOOLS_PLATFORM.digest=	${HOST_PREFIX}/bin/digest
+TOOLS_PLATFORM.gzcat?=	/usr/bin/gzip -dc
 PKG_DBDIR=		/usr/pkg/var/db/pkg
 VARBASE=		/usr/pkg/var
 ${unpriv_conf}
@@ -605,6 +616,7 @@ EOF
 	fi
 
 	bmake_bin="${HOST_PREFIX}/bin/bmake"
+	native_gnu_platform=$(sh "${PKGSRCDIR}/mk/gnu-config/config.guess")
 	for pkg in ${pkg_list}; do
 		if [ ! -f "${PKGSRCDIR}/${pkg}/Makefile" ]; then
 			echo "Package not found: ${pkg}" >&2
@@ -615,6 +627,7 @@ EOF
 			MAKECONF="${cross_mkconf}" \
 			OPSYS=Minix \
 			OS_VERSION="${OS_VERSION}" \
+			NATIVE_MACHINE_GNU_PLATFORM="${native_gnu_platform}" \
 			PATH="${TOOLDIR}/bin:${HOST_PREFIX}/bin:${HOST_PREFIX}/sbin:${PATH}" \
 			"${bmake_bin}" -C "${PKGSRCDIR}/${pkg}" package
 	done

@@ -12,6 +12,7 @@ OS_VARIANT=	Minix
 
 NOLINT=		1
 NOGCCERROR?=	yes
+MAKE_ENV+=	NOGCCERROR=yes
 MKCATPAGES?=	yes
 
 ROOT_GROUP?=	operator
@@ -79,8 +80,12 @@ MACHINE_ARCH=		${TARGET_ARCH}
 OS_VERSION?=		3.4.0
 TOOLDIR?=		${.PARSEDIR}/../../obj.amd64/tooldir.Linux-x86_64
 CROSS_DESTDIR?=		${.PARSEDIR}/../../obj.amd64/destdir.amd64
-PACKAGES=		${PKGSRCDIR}/packages/${OS_VERSION}/${MACHINE_ARCH}
+PACKAGES?=		${PKGSRCDIR}/packages/${OS_VERSION}/${MACHINE_ARCH}
 WRKDIR_BASENAME?=	work.${MACHINE_ARCH}
+# Ixolo's x86_64-elf64-minix-clang does not predefine __minix/__ELF__
+CPPFLAGS+=		-D__minix=3 -D__minix__=3 -D__ELF__=1
+CFLAGS+=		-D__minix=3 -D__minix__=3 -D__ELF__=1
+CXXFLAGS+=		-D__minix=3 -D__minix__=3 -D__ELF__=1
 .endif
 
 #######################################################################
