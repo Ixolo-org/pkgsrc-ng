@@ -137,12 +137,21 @@ _DEPENDS_INSTALL_CMD=							\
 		unset _PKGSRC_BARRIER || true;				\
 		unset MAKEFLAGS || true;				\
 		unset ${CROSSVARS:@_v_@TARGET_${_v_}@} || true;		\
+		if [ "$$type" = "bootstrap" ] || [ "$$type" = "tool" ]; then \
+		${PKGSRC_SETENV} ${PKGSRC_MAKE_ENV} PATH=${_PATH_ORIG:Q}\
+			_PKGSRC_DEPS="$$extradep${_PKGSRC_DEPS}"	\
+			PKGNAME_REQD="$$pattern"			\
+			USE_CROSS_COMPILE=$$cross			\
+			$$crosstargetsettings				\
+		    ${MAKE} ${MAKEFLAGS:NOPSYS=*:NOS_VERSION=*:NOPSYS_VERSION=*:NLOWER_OPSYS=*} _AUTOMATIC=yes $$target; \
+		else							\
 		${PKGSRC_SETENV} ${PKGSRC_MAKE_ENV} PATH=${_PATH_ORIG:Q}\
 			_PKGSRC_DEPS="$$extradep${_PKGSRC_DEPS}"	\
 			PKGNAME_REQD="$$pattern"			\
 			USE_CROSS_COMPILE=$$cross			\
 			$$crosstargetsettings				\
 		    ${MAKE} ${MAKEFLAGS} _AUTOMATIC=yes $$target;	\
+		fi;							\
 		case $$type in						\
 		bootstrap|tool)						\
 			pkg=`${_HOST_PKG_BEST_EXISTS} "$$pattern" || ${TRUE}`;; \
@@ -234,12 +243,12 @@ pkg_install-depends:
 	${PKGSRC_SETENV} ${PKGSRC_MAKE_ENV} PATH=${_PATH_ORIG:Q} \
 	    _PKGSRC_DEPS="$$extradep${_PKGSRC_DEPS}" \
 	    USE_CROSS_COMPILE=no \
-	    ${MAKE} ${MAKEFLAGS} _AUTOMATIC=yes clean && \
+	    ${MAKE} ${MAKEFLAGS:NOPSYS=*:NOS_VERSION=*:NOPSYS_VERSION=*:NLOWER_OPSYS=*} _AUTOMATIC=yes clean && \
 	cd ../../pkgtools/pkg_install && \
 	${PKGSRC_SETENV} ${PKGSRC_MAKE_ENV} PATH=${_PATH_ORIG:Q} \
 	    _PKGSRC_DEPS="$$extradep${_PKGSRC_DEPS}" \
 	    USE_CROSS_COMPILE=no \
-	    ${MAKE} ${MAKEFLAGS} _AUTOMATIC=yes ${DEPENDS_TARGET:Q}; \
+	    ${MAKE} ${MAKEFLAGS:NOPSYS=*:NOS_VERSION=*:NOPSYS_VERSION=*:NLOWER_OPSYS=*} _AUTOMATIC=yes ${DEPENDS_TARGET:Q}; \
 	fi
 
 ######################################################################

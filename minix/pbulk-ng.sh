@@ -633,7 +633,11 @@ CROSS_VARBASE=			/usr/pkg/var
 CROSS_SYSCONFBASE=		/usr/pkg/etc
 DISTDIR=			${HOST_DISTDIR}
 WRKOBJDIR=			${CROSS_WRKOBJDIR}
+.if \${USE_CROSS_COMPILE:U:tl} == "yes"
 PACKAGES=			${PACKAGES}
+.else
+PACKAGES=			${HOST_WRKDIR}/packages
+.endif
 PKG_TOOLS_BIN=			${HOST_PREFIX}/sbin
 TOOLS_PLATFORM.digest=		${HOST_PREFIX}/bin/digest
 TOOLS_PLATFORM.gzcat?=		/usr/bin/gzip -dc
