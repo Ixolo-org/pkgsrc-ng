@@ -1,0 +1,108 @@
+name: Publish Binary Packages (GitHub Pages)
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "GitHub Release tag containing *.tgz and pkg_summary* assets (empty = latest packages-* release)"
+        required: false
+        default: ""
+      os_version:
+        description: "Target OS_VERSION path segment"
+        required: false
+        default: "3.4.0"
+      arch:
+        description: "Target MACHINE_ARCH path segment"
+        required: false
+        default: "x86_64"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Resolve target release tag
+        id: rel
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_TAG: ${{ github.event.inputs.release_tag }}
+          EVENT_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          if [ -n "${EVENT_TAG}" ]; then
+            case "${EVENT_TAG}" in
+              packages-*) echo "tag=${EVENT_TAG}" >> "$GITHUB_OUTPUT" ;;
+              *) echo "Release tag ${EVENT_TAG} does not match packages-*; skipping."; echo "skip=true" >> "$GITHUB_OUTPUT" ;;
+            esac
+            exit 0
+          fi
+          if [ -n "${INPUT_TAG}" ]; then
+            echo "tag=${INPUT_TAG}" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          tag=$(gh release list --repo "${GITHUB_REPOSITORY}" --limit 20 --json tagName \
+            --jq '[.[] | select(.tagName | startswith("packages-"))][0].tagName // empty')
+          if [ -z "${tag}" ]; then
+            echo "No packages-* release found; create a release with *.tgz and pkg_summary.bz2 assets first." >&2
+            exit 1
+          fi
+          echo "tag=${tag}" >> "$GITHUB_OUTPUT"
+
+      - name: Stage GitHub Pages repository tree
+        if: steps.rel.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.rel.outputs.tag }}
+          OS_VERSION: ${{ github.event.inputs.os_version || '3.4.0' }}
+          ARCH: ${{ github.event.inputs.arch || 'x86_64' }}
+        run: |
+          all_dir="_site/packages/${OS_VERSION}/${ARCH}/All"
+          mkdir -p "${all_dir}"
+          gh release download "${TAG}" --repo "${GITHUB_REPOSITORY}" --dir "${all_dir}"
+
+          if [ ! -f "${all_dir}/pkg_summary.bz2" ] && [ -f "${all_dir}/pkg_summary" ]; then
+            bzip2 -kf "${all_dir}/pkg_summary"
+            gzip -9 -kf "${all_dir}/pkg_summary"
+          fi
+
+          {
+            echo "<!doctype html><meta charset=utf-8><title>Ixolo pkgsrc packages (${OS_VERSION}/${ARCH})</title>"
+            echo "<h1>Ixolo binary packages (${OS_VERSION}/${ARCH})</h1>"
+            echo "<p>Release: <code>${TAG}</code></p>"
+            echo "<p>Add to <code>/usr/pkg/etc/pkgin/repositories.conf</code>:</p>"
+            echo "<pre>https://ixolo-org.github.io/pkgsrc-ng/packages/${OS_VERSION}/${ARCH}/All</pre>"
+            echo "<ul>"
+            for f in "${all_dir}"/*; do
+              [ -f "$f" ] || continue
+              name=$(basename "$f")
+              echo "<li><a href=\"packages/${OS_VERSION}/${ARCH}/All/${name}\">${name}</a></li>"
+            done
+            echo "</ul>"
+          } > _site/index.html
+
+      - name: Setup Pages
+        if: steps.rel.outputs.skip != 'true'
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        if: steps.rel.outputs.skip != 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        if: steps.rel.outputs.skip != 'true'
+        id: deployment
+        uses: actions/deploy-pages@v4

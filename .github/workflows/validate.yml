@@ -1,0 +1,22 @@
+name: Validate pkgsrc-ng
+
+on:
+  push:
+    branches:
+      - ixolo
+  pull_request:
+    branches:
+      - ixolo
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install shellcheck
+        run: sudo apt-get update && sudo apt-get install -y shellcheck
+
+      - name: Run repository validations
+        run: sh minix/validate.sh
