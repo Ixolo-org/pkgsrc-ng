@@ -168,6 +168,97 @@ def pick_install_order(pkg_basenames):
     return ordered
 
 
+def stage_guest_storage(ser):
+    """Mount writable MFS/tmpfs storage for /mnt (tarballs) and /usr/pkg."""
+    rc, out = ser.run(
+        "ramdisk 131072 /dev/ram4 && mkfs.mfs /dev/ram4 && "
+        "mount /dev/ram4 /mnt && mkdir -p /mnt/pkgdb && "
+        "(cd /mnt && tar xf /dev/c0d1)",
+        240,
+    )
+    if rc != 0:
+        print("qemu-validate: failed staging /mnt:\n%s" % out, file=sys.stderr)
+        return False
+
+    rc, out = ser.run(
+        "if mount -t tmpfs none /usr/pkg; then true; "
+        "elif ramdisk 262144 /dev/ram5 && mkfs.mfs /dev/ram5; then mount /dev/ram5 /usr/pkg; "
+        "else exit 1; fi && "
+        "mkdir -p /usr/pkg/etc /usr/pkg/var/db /usr/pkg/pkgdb",
+        120,
+    )
+    if rc != 0:
+        print("qemu-validate: failed mounting writable /usr/pkg:\n%s" % out, file=sys.stderr)
+        return False
+    return True
+
+
+def run_remote_pkgin_test(ser, ordered, repo_url):
+    """Bootstrap pkgin from /mnt/pkgs and install digest from remote HTTPS repo."""
+    rc, out = ser.run(
+        "(cd /etc && tar cf /mnt/etc.tar .) && "
+        "mount -t tmpfs none /etc && "
+        "(cd /etc && tar xf /mnt/etc.tar) && "
+        "echo 'nameserver 10.0.2.3' > /etc/resolv.conf && "
+        "ifconfig em0 inet 10.0.2.15 netmask 255.255.255.0 up && "
+        "route add default 10.0.2.2",
+        60,
+    )
+    print("qemu-validate: network setup -> rc=%d%s" % (rc, "\n" + out if rc else ""), flush=True)
+    if rc != 0:
+        return 1
+
+    bootstrap_prefixes = (
+        "libnbcompat-",
+        "sqlite3-",
+        "xz-",
+        "libarchive-",
+        "pkg_install-",
+        "pkgin-",
+    )
+    bootstrap_pkgs = [
+        p for p in ordered if any(p.startswith(pref) for pref in bootstrap_prefixes)
+    ]
+    for pkg in bootstrap_pkgs:
+        rc, out = ser.run(
+            "PKG_PATH=/mnt/pkgs /usr/sbin/pkg_add -K /usr/pkg/pkgdb /mnt/pkgs/%s" % pkg,
+            180,
+        )
+        print(
+            "qemu-validate: bootstrap pkg_add %-28s -> %s"
+            % (pkg, "OK" if rc == 0 else "FAIL(rc=%d)" % rc),
+            flush=True,
+        )
+        if rc != 0:
+            print("  output: %s" % out, flush=True)
+            return 1
+
+    rc, out = ser.run(
+        "mkdir -p /usr/pkg/etc/pkgin && echo '%s' > /usr/pkg/etc/pkgin/repositories.conf"
+        % repo_url,
+        30,
+    )
+    if rc != 0:
+        print("qemu-validate: failed writing repositories.conf:\n%s" % out, file=sys.stderr)
+        return 1
+
+    for label, cmd_str in (
+        ("pkgin update", "PKG_DBDIR=/usr/pkg/pkgdb /usr/pkg/bin/pkgin -y update"),
+        ("pkgin in digest", "PKG_DBDIR=/usr/pkg/pkgdb /usr/pkg/bin/pkgin -y in digest"),
+        ("digest sha256", "echo ixolo | /usr/pkg/bin/digest sha256"),
+    ):
+        rc, out = ser.run(cmd_str, 180)
+        status = "PASS" if rc == 0 else "FAIL(rc=%d)" % rc
+        print("qemu-validate: remote %-16s -> %s" % (label, status), flush=True)
+        if out:
+            print("  output: %s" % out.replace("\n", " / "), flush=True)
+        if rc != 0:
+            return 1
+
+    print("qemu-validate: LIVE REMOTE PKGIN CHECK PASSED", flush=True)
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(
         description="Validate cross-built pkgsrc-ng packages in live QEMU Ixolo ISO"
@@ -188,6 +279,16 @@ def main():
             "All",
         ),
         help="Path to packages/<ver>/<arch>/All directory",
+    )
+    ap.add_argument(
+        "--test-remote-pkgin",
+        action="store_true",
+        help="Enable SLIRP networking and test pkgin update/install from --repo-url",
+    )
+    ap.add_argument(
+        "--repo-url",
+        default="https://ixolo-org.github.io/pkgsrc-ng/packages/3.4.0/x86_64/All",
+        help="Remote pkgin repository URL for --test-remote-pkgin",
     )
     ap.add_argument("--qemu", default="qemu-system-x86_64")
     ap.add_argument("--mem", type=int, default=2048, help="Guest RAM in MB")
@@ -230,6 +331,8 @@ def main():
             "-serial", "unix:%s,server,nowait" % sock_path,
             "-drive", "file=%s,if=ide,index=1,format=raw,snapshot=on" % disk_path,
         ]
+        if args.test_remote_pkgin:
+            cmd += ["-netdev", "user,id=n0", "-device", "e1000,netdev=n0"]
 
         proc = subprocess.Popen(
             cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE
@@ -254,27 +357,11 @@ def main():
         rc, out = ser.run("uname -srmp; ls -d /dev/ram* 2>/dev/null; mount", 30)
         print("qemu-validate: guest info (rc=%d):\n%s" % (rc, out), flush=True)
 
-        # Stage writable MFS ramdisks for /mnt (tarballs + pkgdb) and /usr/pkg.
-        rc, out = ser.run(
-            "ramdisk 131072 /dev/ram4 && mkfs.mfs /dev/ram4 && "
-            "mount /dev/ram4 /mnt && mkdir -p /mnt/pkgdb && "
-            "(cd /mnt && tar xf /dev/c0d1)",
-            240,
-        )
-        if rc != 0:
-            print("qemu-validate: failed staging /mnt:\n%s" % out, file=sys.stderr)
+        if not stage_guest_storage(ser):
             return 1
 
-        rc, out = ser.run(
-            "if mount -t tmpfs none /usr/pkg; then true; "
-            "elif ramdisk 262144 /dev/ram5 && mkfs.mfs /dev/ram5; then mount /dev/ram5 /usr/pkg; "
-            "else exit 1; fi && "
-            "mkdir -p /usr/pkg/etc /usr/pkg/var",
-            120,
-        )
-        if rc != 0:
-            print("qemu-validate: failed mounting writable /usr/pkg:\n%s" % out, file=sys.stderr)
-            return 1
+        if args.test_remote_pkgin:
+            return run_remote_pkgin_test(ser, ordered, args.repo_url)
 
         # Install each package in dependency order using PKG_PATH=/mnt/pkgs.
         failures = []
