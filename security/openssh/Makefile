@@ -73,8 +73,8 @@ CONFIGURE_ENV+=		LD=${CC:Q}
 .  include "../../security/skey/buildlink3.mk"
 .endif
 
-.if ${OPSYS} == "NetBSD"
-.  if exists(/usr/include/utmpx.h)
+.if ${OPSYS} == "NetBSD" || ${OPSYS} == "Minix"
+.  if exists(${_CROSS_DESTDIR}/usr/include/utmpx.h)
 # if we have utmpx et al do not try to use login()
 CONFIGURE_ARGS+=	--disable-libutil
 .  endif
@@ -82,6 +82,8 @@ CONFIGURE_ARGS+=	--disable-libutil
 #
 CONFIGURE_ENV+=		ac_cv_func_reallocarray=no
 .endif
+
+CPPFLAGS.Minix+=	-D_OPENBSD_SOURCE
 
 .if (${OPSYS} == "SunOS") && (${OS_VERSION} == "5.8" || ${OS_VERSION} == "5.9")
 CONFIGURE_ARGS+=	--disable-utmp --disable-wtmp
