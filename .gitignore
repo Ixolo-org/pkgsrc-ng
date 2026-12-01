@@ -4,3 +4,5 @@
 work.*/
 minix/local.mk.conf
 minix/*.frag
+__pycache__/
+*.pyc
