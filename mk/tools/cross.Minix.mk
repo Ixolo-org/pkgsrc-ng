@@ -29,5 +29,8 @@ CXX=		${TOOLDIR}/bin/${MACHINE_GNU_PLATFORM}-g++
 .endif
 LD=		${TOOLDIR}/bin/${MACHINE_GNU_PLATFORM}-ld
 
+NATIVE_CC?=	/usr/bin/cc
+NATIVE_CXX?=	/usr/bin/c++
+
 # Target-base runtime tools present inside Ixolo's base DESTDIR
 CROSS_TARGET_TOOLS_PLATFORM.install-info?=	/usr/bin/install-info
