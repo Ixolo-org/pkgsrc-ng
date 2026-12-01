@@ -1,0 +1,15 @@
+$NetBSD$
+
+Enable shared-object loadables for MINIX 3 / Ixolo using NetBSD ELF flags.
+
+--- support/shobj-conf.orig	2024-06-14 14:43:39.000000000 +0000
++++ support/shobj-conf
+@@ -174,7 +174,7 @@ darwin*)
+ 	SHLIB_LIBS='-lncurses'	# see if -lcurses works on MacOS X 10.1 
+ 	;;
+ 
+-openbsd*|netbsd*|mirbsd*)
++openbsd*|netbsd*|mirbsd*|minix*)
+ 	SHOBJ_CFLAGS=-fPIC
+ 	SHOBJ_LD='${CC}'
+ 	SHOBJ_LDFLAGS='-shared'

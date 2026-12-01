@@ -68,8 +68,9 @@ CONFIGURE_ARGS+=	--enable-job-control
 CONFIGURE_ARGS+=	--with-bash-malloc=no
 .endif
 
-.if ${USE_CROSS_COMPILE:U:tl} == yes && ${OPSYS} == "NetBSD"
+.if ${USE_CROSS_COMPILE:U:tl} == yes && (${OPSYS} == "NetBSD" || ${OPSYS} == "Minix")
 CONFIGURE_ENV+=		CC_FOR_BUILD=${NATIVE_CC:Q}
+CONFIGURE_ENV+=		CFLAGS_FOR_BUILD="-g -std=gnu17"
 CONFIGURE_ENV+=		ac_cv_c_long_long=yes
 CONFIGURE_ENV+=		ac_cv_c_long_double=yes
 CONFIGURE_ENV+=		bash_cv_type_rlimit=rlim_t
