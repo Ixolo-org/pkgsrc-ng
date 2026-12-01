@@ -27,7 +27,6 @@ CONFIGURE_ARGS+=	--disable-maintainer-mode
 CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR}
 CONFIGURE_ARGS+=	--with-dbdir=${VARBASE}/db/pkgin
 CONFIGURE_ARGS+=	--with-machine-arch=${MACHINE_ARCH}
-CONFIGURE_ARGS+=	--with-pkg-install=${PKG_TOOLS_BIN}
 CONFIGURE_ARGS+=	--with-libarchive=${BUILDLINK_PREFIX.libarchive}
 CONFIGURE_ARGS+=	--with-libfetch=${BUILDLINK_PREFIX.libfetch}
 CONFIGURE_ARGS+=	--with-sqlite3=${BUILDLINK_PREFIX.sqlite3}
@@ -35,6 +34,12 @@ CONFIGURE_ARGS+=	--with-sqlite3=${BUILDLINK_PREFIX.sqlite3}
 USE_FEATURES=		nbcompat
 
 .include "../../mk/bsd.prefs.mk"
+
+.if !empty(USE_CROSS_COMPILE:M[yY][eE][sS])
+CONFIGURE_ARGS+=	--with-pkg-install=${LOCALBASE}/sbin
+.else
+CONFIGURE_ARGS+=	--with-pkg-install=${PKG_TOOLS_BIN}
+.endif
 
 SUBST_CLASSES.NetBSD+=	osrel
 SUBST_STAGE.osrel=	pre-configure
