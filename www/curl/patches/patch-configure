@@ -1,0 +1,43 @@
+$NetBSD$
+
+Teach curl's bundled libtool configure checks that MINIX 3 / Ixolo ELF
+supports shared libraries so CURL_STATICLIB is not forced during shared builds.
+
+--- configure.orig	2026-09-23 06:11:13.000000000 +0000
++++ configure
+@@ -9939,7 +9939,7 @@ linux* | k*bsd*-gnu | kopensolaris*-gnu 
+   lt_cv_deplibs_check_method=pass_all
+   ;;
+ 
+-netbsd* | netbsdelf*-gnu)
++netbsd* | netbsdelf*-gnu | minix*)
+   if echo __ELF__ | $CC -E - | $GREP __ELF__ > /dev/null; then
+     lt_cv_deplibs_check_method='match_pattern /lib[^/]+(\.so\.[0-9]+\.[0-9]+|_pic\.a)$'
+   else
+@@ -14168,7 +14168,7 @@ _LT_EOF
+       fi
+       ;;
+ 
+-    netbsd* | netbsdelf*-gnu)
++    netbsd* | netbsdelf*-gnu | minix*)
+       if echo __ELF__ | $CC -E - | $GREP __ELF__ >/dev/null; then
+ 	archive_cmds='$LD -Bshareable $libobjs $deplibs $linker_flags -o $lib'
+ 	wlarc=
+@@ -14864,7 +14864,7 @@ _LT_EOF
+       esac
+       ;;
+ 
+-    netbsd* | netbsdelf*-gnu)
++    netbsd* | netbsdelf*-gnu | minix*)
+       if echo __ELF__ | $CC -E - | $GREP __ELF__ >/dev/null; then
+ 	archive_cmds='$LD -Bshareable -o $lib $libobjs $deplibs $linker_flags'  # a.out
+       else
+@@ -15994,7 +15994,7 @@ netbsdelf*-gnu)
+   dynamic_linker='NetBSD ld.elf_so'
+   ;;
+ 
+-netbsd*)
++netbsd* | minix*)
+   version_type=sunos
+   need_lib_prefix=no
+   need_version=no
