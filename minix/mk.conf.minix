@@ -53,6 +53,8 @@ PKGIN_REPOSITORY_URL?= \
 BINPKG_SITES?= \
 	https://ixolo-org.github.io/pkgsrc-ng/packages/${OS_VERSION}/${MACHINE_ARCH}
 
+MASTER_SITE_GNU?=	https://ftpmirror.gnu.org/gnu/
+
 MASTER_SITE_BACKUP?= \
 	https://cdn.netbsd.org/pub/pkgsrc/distfiles/ \
 	https://ftp.netbsd.org/pub/pkgsrc/distfiles/ \

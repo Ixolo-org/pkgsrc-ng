@@ -67,6 +67,7 @@ fi
 : "${CROSS_WRKOBJDIR:=}"
 : "${TOOLDIR:=}"
 : "${CROSS_DESTDIR:=}"
+: "${REFRESH_DESTDIR:=${NO}}"
 : "${PKG_INFO:=}"
 
 usage() {
@@ -91,6 +92,7 @@ Common options:
 Cross-compile options (--mode cross):
   --tooldir <dir>           Ixolo TOOLDIR (auto-detected from ../obj.<arch>/tooldir.*)
   --destdir <dir>           Ixolo DESTDIR (auto-detected from ../obj.<arch>/destdir.<arch>)
+  --refresh-destdir         Re-stage isolated work.cross/destdir.<arch> copy from --destdir
   --host-prefix <dir>       Host pkgsrc bootstrap prefix (default: ${HOST_PREFIX})
 
 Index options (--mode index):
@@ -123,6 +125,10 @@ while [ $# -gt 0 ]; do
 	--destdir)
 		CROSS_DESTDIR="$2"
 		shift 2
+		;;
+	--refresh-destdir)
+		REFRESH_DESTDIR="${YES}"
+		shift
 		;;
 	--packages)
 		PACKAGES="$2"
@@ -557,12 +563,14 @@ bootstrap_host_tools() {
 run_cross_build() {
 	detect_cross_paths
 
+	source_destdir="${CROSS_DESTDIR}"
+	staged_destdir="${CROSS_TOPDIR}/destdir.${ARCH}"
 	if [ -z "${TOOLDIR}" ] || [ ! -d "${TOOLDIR}/bin" ]; then
 		echo "TOOLDIR not found (${TOOLDIR:-unset}). Pass --tooldir <dir>." >&2
 		exit 1
 	fi
-	if [ -z "${CROSS_DESTDIR}" ] || [ ! -f "${CROSS_DESTDIR}/usr/include/stddef.h" ]; then
-		echo "CROSS_DESTDIR incomplete (${CROSS_DESTDIR:-unset}). Pass --destdir <dir>." >&2
+	if [ -z "${source_destdir}" ] || [ ! -f "${source_destdir}/usr/include/stddef.h" ]; then
+		echo "CROSS_DESTDIR incomplete (${source_destdir:-unset}). Pass --destdir <dir>." >&2
 		exit 1
 	fi
 	if [ ! -x "${TOOLDIR}/bin/${TARGET_TRIPLET}-clang" ] && [ "${DRY_RUN}" != "${YES}" ]; then
@@ -575,13 +583,27 @@ run_cross_build() {
 	echo "   TARGET_ARCH   : ${TARGET_ARCH} (${TARGET_TRIPLET})"
 	echo "   OS_VERSION    : ${OS_VERSION}"
 	echo "   TOOLDIR       : ${TOOLDIR}"
-	echo "   CROSS_DESTDIR : ${CROSS_DESTDIR}"
+	echo "   SOURCE_DESTDIR: ${source_destdir} (read-only)"
+	echo "   CROSS_DESTDIR : ${staged_destdir} (isolated)"
 	echo "   HOST_PREFIX   : ${HOST_PREFIX}"
 	echo "   PACKAGES      : ${PACKAGES}"
 
 	bootstrap_host_tools
 
 	run_cmd mkdir -p "${PACKAGES}/All" "${CROSS_WRKOBJDIR}" "${HOST_DISTDIR}"
+
+	if [ "${source_destdir}" != "${staged_destdir}" ]; then
+		if [ "${REFRESH_DESTDIR}" = "${YES}" ] || [ ! -f "${staged_destdir}/usr/include/stddef.h" ]; then
+			echo ":-> Staging isolated CROSS_DESTDIR into ${staged_destdir}"
+			run_cmd rm -rf "${staged_destdir}"
+			if [ "${DRY_RUN}" = "${YES}" ]; then
+				echo "##: cp -a --reflink=auto ${source_destdir} ${staged_destdir}"
+			else
+				cp -a --reflink=auto "${source_destdir}" "${staged_destdir}" 2>/dev/null || \
+					cp -a "${source_destdir}" "${staged_destdir}"
+			fi
+		fi
+	fi
 
 	cross_mkconf="${CROSS_TOPDIR}/mk.conf.cross"
 	if [ "${DRY_RUN}" != "${YES}" ]; then
@@ -604,7 +626,7 @@ CROSS_MACHINE_ARCH=		${TARGET_ARCH}
 CROSS_LOWER_VENDOR=		${TARGET_VENDOR}
 CROSS_OBJECT_FMT=		ELF
 TOOLDIR=			${TOOLDIR}
-CROSS_DESTDIR=			${CROSS_DESTDIR}
+CROSS_DESTDIR=			${staged_destdir}
 LOCALBASE=			${HOST_PREFIX}
 CROSS_LOCALBASE=		/usr/pkg
 CROSS_VARBASE=			/usr/pkg/var
