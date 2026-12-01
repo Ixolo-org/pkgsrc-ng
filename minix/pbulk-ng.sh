@@ -547,6 +547,8 @@ bootstrap_host_tools() {
 
 	if [ ! -x "${HOST_PREFIX}/bin/digest" ]; then
 		env MAKECONF="${HOST_PREFIX}/etc/mk.conf" \
+			WRKOBJDIR="${HOST_WRKDIR}/wrk" \
+			PACKAGES="${HOST_WRKDIR}/packages" \
 			PATH="${HOST_PREFIX}/bin:${HOST_PREFIX}/sbin:${PATH}" \
 			"${HOST_PREFIX}/bin/bmake" -C "${PKGSRCDIR}/pkgtools/digest" install
 	fi

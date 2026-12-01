@@ -147,6 +147,13 @@ CONFIGURE_ENV+=	ac_cv_func_msync=no
 CONFIGURE_ENV+=	gl_have_pthread=no
 .endif
 
+.if ${OPSYS} == "Minix" && ${USE_CROSS_COMPILE:U:tl} == "yes"
+# Ixolo's NetBSD-derived stdio supports %lld, %qd, and C99 vsnprintf
+CONFIGURE_ENV+=	nb_cv_printf_lld=yes
+CONFIGURE_ENV+=	nb_cv_printf_qd=yes
+CONFIGURE_ENV+=	nb_cv_std_vsnprintf=yes
+.endif
+
 IMAKEOPTS+=	-DBuildHtmlManPages=NO
 
 #######################################################################
