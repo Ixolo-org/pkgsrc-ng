@@ -28,3 +28,21 @@ operation of .ONESHELL mode.
      "rksh",
      "zsh",
      "ash",
+@@ -2430,12 +2436,16 @@ child_execute_job (struct childbase *chi
+     /* execvp() will use a default PATH if none is set; emulate that.  */
+     if (p == NULL)
+       {
++#ifdef __minix
++        p = "/usr/bin:/bin:/usr/pkg/bin:/usr/local/bin";
++#else
+         size_t l = confstr (_CS_PATH, NULL, 0);
+         if (l)
+           {
+             char *dp = alloca (l);
+             confstr (_CS_PATH, dp, l);
+             p = dp;
+           }
++#endif
+       }
+ 
+     cmd = (char *)find_in_given_path (argv[0], p, NULL, 0);
