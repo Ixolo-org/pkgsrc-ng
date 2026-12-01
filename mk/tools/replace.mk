@@ -141,7 +141,11 @@ _TOOLS_DEPMETHOD.${_t_:C/:.*//}=	TOOL_DEPENDS
 .endfor
 .for _t_ in ${USE_TOOLS:M*\:run}
 .  if ${USE_CROSS_COMPILE:tl} == "yes" && ${OPSYS} != ${NATIVE_OPSYS}
+.    if defined(CROSS_TARGET_TOOLS_PLATFORM.${_t_:C/:.*//})
+TOOLS_PLATFORM.${_t_:C/:.*//}=	${CROSS_TARGET_TOOLS_PLATFORM.${_t_:C/:.*//}}
+.    else
 PKG_FAIL_REASON+=	"USE_TOOLS+=${_t_} not supported in cross-compilation"
+.    endif
 .  endif
 _TOOLS_DEPMETHOD.${_t_:C/:.*//}=	DEPENDS
 .endfor

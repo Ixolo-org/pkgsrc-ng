@@ -78,7 +78,50 @@ ${_BUILD_INFO_FILE}: ${_PLIST_NOKEYWORDS}
 	ELF)								\
 		libs=`${AWK} '/\/lib.*\.so(\.[0-9]+)*$$/ { print "${DESTDIR}${PREFIX}/" $$0 } END { exit 0 }' ${_PLIST_NOKEYWORDS}`; \
 		if ${TEST} -n "$$bins" -o -n "$$libs"; then		\
-			requires=`(${PKGSRC_SETENV} ${LDD_ENV:U} $$ldd $$bins $$libs 2>/dev/null || ${TRUE}) | ${AWK} '$$2 == "=>" && $$3 ~ "/" { print $$3 }' | ${SORT} -u`; \
+			if ${TEST} ${USE_CROSS_COMPILE:Uno:tl:Q} = "yes"; then \
+				cross_readelf=${TOOLS_PATH.readelf:U${TOOLS_PLATFORM.readelf:U${TOOLDIR}/bin/${MACHINE_GNU_PLATFORM}-readelf}:Q}; \
+				requires=`for f in $$bins $$libs; do \
+					$$cross_readelf -Wd "$$f" 2>/dev/null || ${TRUE}; \
+					${ECHO} "===NEXTFILE==="; \
+				done | ${AWK} -v destdir=${DESTDIR:Q} -v cross_destdir=${_CROSS_DESTDIR:Q} -v prefix=${PREFIX:Q} -v sysrpath=${_OPSYS_SYSTEM_RPATH:U/usr/lib:Q} ' \
+					BEGIN { dflt = prefix "/lib:" sysrpath } \
+					$$0 == "===NEXTFILE===" { \
+						rstr = (got_rpath ? dso_rpath ":" prefix "/lib:" sysrpath : dflt); \
+						nr = split(rstr, r, ":"); \
+						for (n in needed) { \
+							for (i = 1; i <= nr; i++) { \
+								if (r[i] == "") continue; \
+								cand = r[i] "/" n; \
+								if (!(cand in cache)) { \
+									ok = 0; \
+									if (destdir != "" && system("test -e \"" destdir cand "\"") == 0) ok = 1; \
+									else if (cross_destdir != "" && system("test -e \"" cross_destdir cand "\"") == 0) ok = 1; \
+									cache[cand] = ok; \
+								} \
+								if (cache[cand]) { print cand; break; } \
+							} \
+						} \
+						delete needed; got_rpath = 0; dso_rpath = ""; next; \
+					} \
+					$$2 == "(RPATH)" || $$2 == "(RUNPATH)" { \
+						idx = index($$0, "["); \
+						if (idx > 0) { \
+							dso_rpath = substr($$0, idx + 1); \
+							sub(/\]$$/, "", dso_rpath); \
+							got_rpath = 1; \
+						} \
+					} \
+					$$2 == "(NEEDED)" { \
+						idx = index($$0, "["); \
+						if (idx > 0) { \
+							libname = substr($$0, idx + 1); \
+							sub(/\]$$/, "", libname); \
+							needed[libname] = 1; \
+						} \
+					}' | ${SORT} -u`; \
+			else \
+				requires=`(${PKGSRC_SETENV} ${LDD_ENV:U} $$ldd $$bins $$libs 2>/dev/null || ${TRUE}) | ${AWK} '$$2 == "=>" && $$3 ~ "/" { print $$3 }' | ${SORT} -u`; \
+			fi; \
 		fi;							\
 		linklibs=`${AWK} '/.*\.so(\.[0-9]+)*$$/ { print "${DESTDIR}${PREFIX}/" $$0 }' ${_PLIST_NOKEYWORDS}`; \
 		for i in $$linklibs; do					\
