@@ -737,8 +737,8 @@ MidnightBSD)
 	check_compiler=yes
 	;;
 Minix)
-	root_group=wheel
-	machine_arch=`uname -p`
+	root_group=operator
+	machine_arch=`uname -p | sed -e 's/^amd64$/x86_64/'`
 	check_compiler=yes
 	;;
 NetBSD)

@@ -3,7 +3,7 @@
 # Variable definitions for the Minix operating system.
 
 ECHO_N?=	${ECHO} -n
-X11_TYPE?=	native
+X11_TYPE?=	modular
 IMAKE_MAKE?=	${MAKE}	# program which gets invoked by imake
 IMAKEOPTS+=	-DBuildHtmlManPages=NO
 PKGLOCALEDIR?=	share
@@ -19,7 +19,7 @@ GROUPADD?=		/usr/sbin/groupadd
 NOLOGIN?=		/usr/bin/false
 PKG_TOOLS_BIN?=		${LOCALBASE}/sbin
 ROOT_CMD?=		${SU} - root -c
-ROOT_GROUP?= 		wheel
+ROOT_GROUP?=		operator
 ROOT_USER?=		root
 SERIAL_DEVICES?=	/dev/null
 USERADD?=		/usr/sbin/useradd
@@ -29,6 +29,8 @@ ULIMIT_CMD_stacksize?=	:
 _OPSYS_SYSTEM_RPATH?=	/usr/lib
 _OPSYS_LIB_DIRS?=	/usr/lib
 _OPSYS_INCLUDE_DIRS?=	/usr/include
+
+_OPSYS_MAX_CMDLEN_CMD?=	echo 262144
 
 _OPSYS_HAS_INET6=	yes	# IPv6 is standard
 _OPSYS_HAS_JAVA=	no	# Java is not standard

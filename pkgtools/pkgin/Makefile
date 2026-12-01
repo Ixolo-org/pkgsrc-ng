@@ -52,7 +52,11 @@ DEPENDS+=		pkg_install>=20200701:../../pkgtools/pkg_install
 .if !empty(PKGIN_REPOSITORY_URL)
 pre-install:
 	${ECHO} ${PKGIN_REPOSITORY_URL} >> ${WRKSRC}/repositories.conf
-.elif ${OPSYS} == "NetBSD" || ${OPSYS} == "DragonFly" || ${OPSYS} == "Minix"
+.elif ${OPSYS} == "Minix"
+pre-install:
+	${ECHO} 'https://ixolo-org.github.io/pkgsrc-ng/packages/$$osrelease/$$arch/All' >> \
+		${WRKSRC}/repositories.conf
+.elif ${OPSYS} == "NetBSD" || ${OPSYS} == "DragonFly"
 pre-install:
 	${GREP} -i ${OPSYS} ${WRKSRC}/REPOSITORIES >> 			\
 		${WRKSRC}/repositories.conf
