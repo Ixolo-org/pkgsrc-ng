@@ -11,7 +11,12 @@ unix=		We run Minix.
 NOLINT=		1
 NOGCCERROR?=	yes
 MAKE_ENV+=	NOGCCERROR=yes
+.if ${USE_CROSS_COMPILE:U:tl} == "yes"
+MKCATPAGES?=	no
+MANINSTALL?=	maninstall
+.else
 MKCATPAGES?=	yes
+.endif
 
 ROOT_GROUP?=	operator
 BINGRP?=	operator
