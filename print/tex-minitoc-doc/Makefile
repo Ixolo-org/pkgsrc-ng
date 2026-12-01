@@ -1,15 +1,14 @@
-# $NetBSD: Makefile,v 1.2 2015/08/02 12:21:43 markd Exp $
+# $NetBSD: Makefile,v 1.6 2020/01/18 23:34:31 rillig Exp $
 
 DISTNAME=	minitoc.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-61
-TEXLIVE_REV=	37852
+PKGNAME=	tex-${DISTNAME:S/./-/}-62
+TEXLIVE_REV=	48196
 
 MAINTAINER=	minskim@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/minitoc
+HOMEPAGE=	https://ctan.org/pkg/minitoc
 COMMENT=	Documentation for tex-minitoc
 LICENSE=	lppl-1.3c
 
-CONFLICTS+=	teTeX-texmf<3.0nb29
-
+TEXLIVE_UNVERSIONED=	yes
 .include "../../print/texlive/package.mk"
 .include "../../mk/bsd.pkg.mk"

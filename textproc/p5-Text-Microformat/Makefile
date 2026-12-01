@@ -1,18 +1,18 @@
-# $NetBSD: Makefile,v 1.10 2016/06/08 19:24:38 wiz Exp $
+# $NetBSD: Makefile,v 1.22 2026/07/16 19:05:16 wiz Exp $
 
 DISTNAME=	Text-Microformat-0.04
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	7
+PKGREVISION=	17
 CATEGORIES=	textproc perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Text/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Text-Microformat/
+HOMEPAGE=	https://metacpan.org/release/Text-Microformat
 COMMENT=	Perl 5 Microformat parser
 LICENSE=	${PERL5_LICENSE}
 
-USE_LANGUAGES=	# empty
-PERL5_PACKLIST= auto/Text/Microformat/.packlist
+USE_LANGUAGES=		# empty
+PERL5_PACKLIST=		auto/Text/Microformat/.packlist
 PERL5_MODULE_TYPE=	Module::Build
 
 DEPENDS+=	p5-Class-Accessor>=0.25:../../devel/p5-Class-Accessor

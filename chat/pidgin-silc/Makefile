@@ -1,7 +1,8 @@
-# $NetBSD: Makefile,v 1.50 2016/07/09 06:37:54 wiz Exp $
+# $NetBSD: Makefile,v 1.84 2026/09/02 19:01:09 wiz Exp $
 
 PKGNAME=	pidgin-silc-${PIDGIN_VERSION}
-PKGREVISION=	1
+PKGREVISION=	4
+#PKGREVISION=	0
 
 COMMENT=	SILC plugin for the Pidgin instant messenger
 

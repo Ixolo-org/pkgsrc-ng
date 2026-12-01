@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2016/05/21 18:53:55 youri Exp $
+$NetBSD: distinfo,v 1.11 2022/11/27 04:56:37 gutteridge Exp $
 
-SHA1 (mate-icon-theme-1.14.0.tar.xz) = fc59d0763cb8b1405e6b9004aabc672f27215a6a
-RMD160 (mate-icon-theme-1.14.0.tar.xz) = 41e1e17d10d07aa48e3c8b9cfcacf90ffa18f28c
-SHA512 (mate-icon-theme-1.14.0.tar.xz) = e75c1d6ad0781050a359fe1b54f836e9bc4e099f465a5bc4dc3e235432558304561c047f7f1e4d1764522073f04aa65ca9ae4dbde44627de8b3a9de1e7178490
-Size (mate-icon-theme-1.14.0.tar.xz) = 19054508 bytes
+BLAKE2s (mate-icon-theme-1.26.0.tar.xz) = 4a8c24942a7ee22dffeb2df320ce93cfce2f6ec5d610b69cd83e7979511f64dd
+SHA512 (mate-icon-theme-1.26.0.tar.xz) = 937d65710c1b7cc79ba0b71cd1a480597f20035380ffd5f0528c45c86bc8963189116d2c02332352170b7cd12fba5dd91f94cee9626104ab55c576d58f0636b8
+Size (mate-icon-theme-1.26.0.tar.xz) = 21872216 bytes

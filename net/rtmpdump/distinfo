@@ -1,8 +1,8 @@
-$NetBSD: distinfo,v 1.6 2015/11/04 00:35:34 agc Exp $
+$NetBSD: distinfo,v 1.15 2026/06/07 17:30:05 adam Exp $
 
-SHA1 (rtmpdump-2.4.tar.gz) = 975f8c79788d1f9fcc66f572509f0203982b17ac
-RMD160 (rtmpdump-2.4.tar.gz) = a8cf22e88e544061f15769e758754b028f1be7ff
-SHA512 (rtmpdump-2.4.tar.gz) = a6253af95492739366dce620a2a6cc6f4f18d7f12f9ef2c747240259066ca135beeb02091d0f3dd8380c0c294a30d3f702ad3fad1dee1db4e70473078fb81609
-Size (rtmpdump-2.4.tar.gz) = 134558 bytes
-SHA1 (patch-Makefile) = db528f2b97bf7f4500cce26c34e5b3929019fd9a
-SHA1 (patch-librtmp_Makefile) = 23fea1ed2b7cd5be7406687c6c4cc34b40de5de5
+BLAKE2s (rtmpdump-2.6-git-6f6bb1353fc84f4cc37138baa99f586750028a01.tar.gz) = 99dfb4780f9441cff105dbf9ee8d5bbf47822a6cd3c45256f2206adb44722ced
+SHA512 (rtmpdump-2.6-git-6f6bb1353fc84f4cc37138baa99f586750028a01.tar.gz) = dc1d804eb1cd56a5f2de50cc4989ebb465ddce53e2adfb69777560020655e244eb1a2d869307d44e3a8244327cbcfe8f8b60058b3ff33ae8cc0a4f05308f18a1
+Size (rtmpdump-2.6-git-6f6bb1353fc84f4cc37138baa99f586750028a01.tar.gz) = 1045281 bytes
+SHA1 (patch-Makefile) = 46ba58f54860170ce3e7dbd3304da7b07edcb83e
+SHA1 (patch-librtmp_Makefile) = ddfd8e7efcfb3940e6a7cfc69e31aa55a51b8424
+SHA1 (patch-rtmpdump.c) = 7ab83af82e58270e46e75d0357df1f5cead248c4

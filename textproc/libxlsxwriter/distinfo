@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.22 2025/02/13 10:45:34 sjmulder Exp $
+
+BLAKE2s (libxlsxwriter-1.2.0.tar.gz) = 515d14e88cb64ee6648d43ac6b7554de7c0ce910de2937e182d44e643d0c8ba3
+SHA512 (libxlsxwriter-1.2.0.tar.gz) = cca431b04eb51444f4dd8f096d50061726277a72e9ec216f9ac88b89dca1b227949ce3aa652bb2e81d1244b04ecdef791b0abde1dcc5b206aa36079a962aaab3
+Size (libxlsxwriter-1.2.0.tar.gz) = 21841180 bytes

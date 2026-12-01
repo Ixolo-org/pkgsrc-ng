@@ -1,17 +1,18 @@
-# $NetBSD: Makefile,v 1.14 2016/06/08 19:22:40 wiz Exp $
+# $NetBSD: Makefile,v 1.26 2026/07/16 19:02:01 wiz Exp $
 
 DISTNAME=	Class-Data-Accessor-0.04004
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	8
+PKGREVISION=	18
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Class/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Class-Data-Accessor/
+HOMEPAGE=	https://metacpan.org/release/Class-Data-Accessor
 COMMENT=	Inheritable and overridable class and instance data accessors
 LICENSE=	${PERL5_LICENSE}
 
 USE_LANGUAGES=		# empty
+MAKE_ENV+=		PERL_USE_UNSAFE_INC=1
 PERL5_MODULE_TYPE=	MakeMaker
 PERL5_PACKLIST=		auto/Class/Data/Accessor/.packlist
 

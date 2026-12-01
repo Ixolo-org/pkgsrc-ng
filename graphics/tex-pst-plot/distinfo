@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2016/06/16 04:00:47 markd Exp $
+$NetBSD: distinfo,v 1.13 2023/04/01 22:14:10 markd Exp $
 
-SHA1 (tex-pst-plot-41242/pst-plot.tar.xz) = f2d25de4ec78ea0d2277e419833c11ae38e297e8
-RMD160 (tex-pst-plot-41242/pst-plot.tar.xz) = e6655cf2d67e4d6ca3097060ae28201c13d4fbe0
-SHA512 (tex-pst-plot-41242/pst-plot.tar.xz) = f8a8f530f810ea6349b9c846efa119cc6edb082ea554b60c594646e96895b5e9ea286bacd2d17573375408d24eab1d79e98302201ba2d5c072ae0082dbbd5d5b
-Size (tex-pst-plot-41242/pst-plot.tar.xz) = 22208 bytes
+BLAKE2s (pst-plot.r65346.tar.xz) = a3eff65ded4f73f41f916a6e0c47f64088a679ea6d9cc68c65e3359972bd8309
+SHA512 (pst-plot.r65346.tar.xz) = a273a0999f14697ffec4165c8f6013821f9a3439bb7822963e79d4b362a89334090af54d591f7cbff1f59d0e15e9b18dbc3ed9d711ba90162913098dcec67684
+Size (pst-plot.r65346.tar.xz) = 22724 bytes

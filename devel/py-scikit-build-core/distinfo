@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.23 2026/07/13 13:39:10 wiz Exp $
+
+BLAKE2s (scikit_build_core-1.0.3.tar.gz) = 7194611fead1d4c8ca4e6f7f68035a8cb28ce265d3e1ea70b40f174c71bd71ec
+SHA512 (scikit_build_core-1.0.3.tar.gz) = 84f73b5133750ed09804e9cfde48435cd533881948320613c425c42820b78d19a1041f8354a3fb385745bd2036a569dc04b393aea6cb93fd4cc289ed837c8b18
+Size (scikit_build_core-1.0.3.tar.gz) = 477539 bytes

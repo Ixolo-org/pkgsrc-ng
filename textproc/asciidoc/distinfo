@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.18 2015/11/04 01:59:18 agc Exp $
+$NetBSD: distinfo,v 1.38 2024/07/21 08:46:27 wiz Exp $
 
-SHA1 (asciidoc-8.6.9.tar.gz) = 82e574dd061640561fa0560644bc74df71fb7305
-RMD160 (asciidoc-8.6.9.tar.gz) = f19936593e3bed2755d77d38dd78a4769f77c7fa
-SHA512 (asciidoc-8.6.9.tar.gz) = 1984482010dbd35c3a1def67f4915ce83ecfc29a7463f84aa312107d7a9ff647978f57615462c65e885bea424eed89a212df728cc3acd3c63df1c763dfa5e955
-Size (asciidoc-8.6.9.tar.gz) = 907253 bytes
+BLAKE2s (asciidoc-10.2.1.tar.gz) = 20f92813dcde5639468d38350622cc4ec933a7cfd4285c02973818182f3463fc
+SHA512 (asciidoc-10.2.1.tar.gz) = 101b8f83dd0b79fbd43fa76c602658f5e200817eef87a02d21aa67e73edbc76466cfd3b914437866bd71fb4e65d91340a7c9ee260875c353b959d5783c696804
+Size (asciidoc-10.2.1.tar.gz) = 230179 bytes

@@ -1,8 +1,7 @@
-$NetBSD: distinfo,v 1.8 2015/11/06 20:34:00 joerg Exp $
+$NetBSD: distinfo,v 1.19 2023/03/19 17:50:10 leot Exp $
 
-SHA1 (fdm-1.9.tar.gz) = 818bf39418ae4b170b4c3aa7c852015bf4802d7a
-RMD160 (fdm-1.9.tar.gz) = f44d009ac29cdf244509ce032270758be7f4be32
-SHA512 (fdm-1.9.tar.gz) = ec204e58a95b00f51912b572d25418f4c4161a53e0b8e42c7c887deac35da113182a4a477428b30a9da1ae3c509f844f3e1700b7669f856e97ec7e4c985cfbf4
-Size (fdm-1.9.tar.gz) = 175815 bytes
-SHA1 (patch-Makefile.am) = 62a901e68f7c3451d73701e21d9bbfce629b5ec3
-SHA1 (patch-fdm.h) = 98d01387d0e17d782950571c1b25e8faf841649b
+BLAKE2s (fdm-2.2.tar.gz) = 89eb5ee09baea4b949b97578deb439d95955f4c73cc7b6cf620b8a0bf8868e48
+SHA512 (fdm-2.2.tar.gz) = 9af91baf3ee6d4d2fa1994718bde2e8bcc33ca781dced8b2574142ee67ef3b929396ce5f01bccf721ab89f149c85198df1441c4fea44f9a5d061d7cbbbe5b7a2
+Size (fdm-2.2.tar.gz) = 184913 bytes
+SHA1 (patch-Makefile.am) = 2169ebc8e7c920cdf8492ee2039b410f5a6e358c
+SHA1 (patch-shm-mmap.c) = 3cd0c54c982ddd4702ad921ebf5f1b890b503cd4

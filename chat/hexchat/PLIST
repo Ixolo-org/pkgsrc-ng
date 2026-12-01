@@ -1,21 +1,19 @@
-@comment $NetBSD: PLIST,v 1.2 2016/08/16 08:30:14 tnn Exp $
+@comment $NetBSD: PLIST,v 1.7 2025/05/06 07:53:54 wiz Exp $
 ${PLIST.gtk2}bin/hexchat
 bin/hexchat-text
 include/hexchat-plugin.h
-lib/hexchat/plugins/checksum.la
-lib/hexchat/plugins/doat.la
-lib/hexchat/plugins/fishlim.la
-${PLIST.lua}lib/hexchat/plugins/lua.la
-${PLIST.perl}lib/hexchat/plugins/perl.la
-${PLIST.python}lib/hexchat/plugins/python.la
-${PLIST.libpci}lib/hexchat/plugins/sysinfo.la
+lib/hexchat/plugins/checksum.${SHLIB_EXT}
+${PLIST.fishlim}lib/hexchat/plugins/fishlim.${SHLIB_EXT}
+${PLIST.lua}lib/hexchat/plugins/lua.${SHLIB_EXT}
+${PLIST.perl}lib/hexchat/plugins/perl.${SHLIB_EXT}
+${PLIST.python}lib/hexchat/plugins/python.${SHLIB_EXT}
+${PLIST.libpci}lib/hexchat/plugins/sysinfo.${SHLIB_EXT}
 lib/pkgconfig/hexchat-plugin.pc
-man/man1/hexchat.1
-${PLIST.gtk2}share/appdata/hexchat.appdata.xml
-${PLIST.gtk2}share/applications/hexchat.desktop
+${PLIST.gtk2}man/man1/hexchat.1
+${PLIST.gtk2}share/applications/io.github.Hexchat.desktop
 ${PLIST.dbus}share/dbus-1/services/org.hexchat.service.service
-${PLIST.gtk2}share/icons/hicolor/48x48/apps/hexchat.png
-${PLIST.gtk2}share/icons/hicolor/scalable/apps/hexchat.svg
+${PLIST.gtk2}share/icons/hicolor/48x48/apps/io.github.Hexchat.png
+${PLIST.gtk2}share/icons/hicolor/scalable/apps/io.github.Hexchat.svg
 share/locale/af/LC_MESSAGES/hexchat.mo
 share/locale/am/LC_MESSAGES/hexchat.mo
 share/locale/ast/LC_MESSAGES/hexchat.mo

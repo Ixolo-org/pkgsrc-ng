@@ -1,7 +1,7 @@
-# $NetBSD: tool.mk,v 1.1 2016/03/07 18:27:32 nros Exp $
+# $NetBSD: tool.mk,v 1.4 2023/10/16 23:40:20 gutteridge Exp $
 #
-# This mk fragment can be included in all packages that uses `cython'
-# and `cythonize' as tools without version suffix.
+# This mk fragment can be included in all packages that use `cython'
+# and `cythonize' as tools without a version suffix.
 #
 # Keywords: python
 #
@@ -17,10 +17,10 @@ BUILDLINK_TARGETS+=	buildlink-bin-cython
 
 .PHONY: buildlink-bin-cython
 buildlink-bin-cython:
-.for CYTHONTOOL in cython cythonize
+.for cythontool in cython cythonize
 	${RUN} \
-	f="${PREFIX}/bin/${CYTHONTOOL}${PYVERSSUFFIX}"; \
-	t="${BUILDLINK_DIR}/bin/${CYTHONTOOL}"; \
+	f="${PREFIX}/bin/${cythontool}-${PYVERSSUFFIX}"; \
+	t="${BUILDLINK_DIR}/bin/${cythontool}"; \
 	if ${TEST} -f $$f -a ! -f $$t ; then \
 		${LN} -sf $$f $$t; \
 	fi

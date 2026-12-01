@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.11 2015/11/04 01:32:19 agc Exp $
+$NetBSD: distinfo,v 1.20 2025/03/12 14:15:20 wiz Exp $
 
-SHA1 (libnotify-0.7.6.tar.xz) = 956ce02a9f2c9fb74a81a765358131efdb7bf536
-RMD160 (libnotify-0.7.6.tar.xz) = 7f2ae9f2e75396607e79c2a5781bbe81b3efc9fd
-SHA512 (libnotify-0.7.6.tar.xz) = 5d656ee7ee5caeb95aec4adb973795dc72fc620cd36b9fe3d4f910951945bd5df70ee1c422cd6aca9c38a9ba2760562e479fc8fb9269449924a5b24d762d03df
-Size (libnotify-0.7.6.tar.xz) = 280388 bytes
+BLAKE2s (libnotify-0.8.4.tar.xz) = c3856c002d7a092cc030db041d259685a497a5a77195aa99e76da0bf61b4b7e8
+SHA512 (libnotify-0.8.4.tar.xz) = b13163a3b787133700931077591debc9cb89ac917f8fcf46bfb58bcf7eae348601b1e03299786d9af368139278b128424919358a8e7d208621f8b350fd063b0a
+Size (libnotify-0.8.4.tar.xz) = 107396 bytes

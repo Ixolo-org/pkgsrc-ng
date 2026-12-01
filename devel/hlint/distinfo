@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2024/05/03 09:11:28 pho Exp $
+
+BLAKE2s (hlint-3.8.tar.gz) = c369e18d08ea9b9cfe44edc91e0452ad695e846b9c0e3b00bbf2cd0304e54b3b
+SHA512 (hlint-3.8.tar.gz) = 7dd1eb0195ebe1453aba0f690e2de65c9a4d487eac2f13b9e7ed013bb880033f75b599585634ae2582f316dc8e4745495caeb3986961f4ea7cb555f5905be95b
+Size (hlint-3.8.tar.gz) = 183849 bytes

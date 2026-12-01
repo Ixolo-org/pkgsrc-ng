@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/03 03:29:18 agc Exp $
+$NetBSD: distinfo,v 1.16 2025/11/28 12:13:29 adam Exp $
 
-SHA1 (ZConfig-2.6.1.tar.gz) = 720e213a83f63407ac810cd02b2768fd4ef0bcf1
-RMD160 (ZConfig-2.6.1.tar.gz) = bce5ad7119b532691fb4494cd6c7ea65120e839c
-SHA512 (ZConfig-2.6.1.tar.gz) = 42c1e06e991b6109532faf3adf16655100072cf925d36cac3b3ff03bc9451af50714e47a8761b90938a22014ed8959b33c90ee1ead5c8773f9d015194a268a66
-Size (ZConfig-2.6.1.tar.gz) = 251631 bytes
+BLAKE2s (zconfig-4.3.tar.gz) = b0ef53d54e24fadd51379bca98224938897d84407dbedde06ac28a6c939f5f27
+SHA512 (zconfig-4.3.tar.gz) = daf3fdd39bd9baa8c56005e02c72f332a448969fa9d53fcfe8b629dca4d10c785af139bf481b62420561934867aa31efacdf31795fcd86fc11d416c640366f91
+Size (zconfig-4.3.tar.gz) = 128126 bytes

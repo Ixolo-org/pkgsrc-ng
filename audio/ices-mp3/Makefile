@@ -1,19 +1,19 @@
-# $NetBSD: Makefile,v 1.29 2016/06/08 19:22:14 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.70 2026/07/16 19:01:24 wiz Exp $
 
 DISTNAME=		ices-${ICES_VERSION}
 PKGNAME=		ices-mp3-${ICES_VERSION}
-PKGREVISION=		13
+PKGREVISION=		47
 ICES_VERSION=		0.4
 CATEGORIES=		audio
-MASTER_SITES=		http://svn.xiph.org/releases/ices/
+MASTER_SITES=		https://downloads.xiph.org/releases/ices/
 
-MAINTAINER=		kim@tac.nyc.ny.us
-HOMEPAGE=		http://www.icecast.org/ices.php
+MAINTAINER=		kim@NetBSD.org
+HOMEPAGE=		https://www.icecast.org/
 COMMENT=		Source client for a streaming server
 LICENSE=		gnu-gpl-v2
 
-USE_TOOLS+=		automake pkg-config
+USE_TOOLS+=		automake autoreconf pkg-config
+TOOLS_BROKEN+=		perl
 USE_LIBTOOL=		yes
 GNU_CONFIGURE=		yes
 
@@ -34,6 +34,13 @@ EGDIR=			${PREFIX}/share/examples/${PKGBASE}
 MODDIR=			${PREFIX}/share/${PKGBASE}
 
 INSTALLATION_DIRS=	bin ${PKGMANDIR}/man1
+
+.include "../../mk/compiler.mk"
+.if !empty(CC_VERSION:Mgcc-1[45]*)
+CFLAGS+=		-Wno-incompatible-pointer-types
+CFLAGS+=		-Wno-implicit-function-declaration
+CFLAGS+=		-Wno-pointer-sign
+.endif
 
 pre-configure:
 	cd ${WRKSRC} && autoreconf --force -i
@@ -56,8 +63,7 @@ do-install:
 	done
 	${INSTALL_DATA_DIR} ${DESTDIR}${MODDIR}
 
-# does not support flac-1.1.3 API
-#.include "../../audio/flac/buildlink3.mk"
+.include "../../audio/flac/buildlink3.mk"
 .include "../../audio/lame/buildlink3.mk"
 .include "../../audio/libshout/buildlink3.mk"
 .include "../../audio/libvorbis/buildlink3.mk"

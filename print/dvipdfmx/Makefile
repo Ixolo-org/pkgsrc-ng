@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.48 2016/06/16 04:06:19 markd Exp $
+# $NetBSD: Makefile,v 1.64 2026/04/03 03:31:38 markd Exp $
 
-DISTNAME=	texlive-20160523-source
-PKGNAME=	dvipdfmx-20160307
+.include "../../print/texlive/Makefile.common"
+
+PKGNAME=	dvipdfmx-20260113
 CATEGORIES=	print converters
-MASTER_SITES=	ftp://tug.org/historic/systems/texlive/2016/
-EXTRACT_SUFX=	.tar.xz
 
-MAINTAINER=	minskim@NetBSD.org
 HOMEPAGE=	http://project.ktug.or.kr/dvipdfmx/
 COMMENT=	DVI to PDF converter with CID-keyed font support
+LICENSE=	gnu-gpl-v2
 
 CONFLICTS+=	dvipdfm-[0-9]*
 CONFLICTS+=	ja-dvipdfm-[0-9]*
@@ -17,24 +16,18 @@ DEPENDS+=	tex-dvipdfmx-[0-9]*:../../print/tex-dvipdfmx
 DEPENDS+=	tex-pdftex-[0-9]*:../../print/tex-pdftex
 DEPENDS+=	tex-texlive-scripts-[0-9]*:../../print/tex-texlive-scripts
 
-EXTRACT_ELEMENTS=	${DISTNAME}/build-aux \
-			${DISTNAME}/texk/dvipdfm-x
+EXTRACT_ELEMENTS+=	${DISTNAME}/texk/dvipdfm-x
 
-GNU_CONFIGURE=	yes
-USE_TOOLS+=	pkg-config
 WRKSRC=		${WRKDIR}/${DISTNAME}/texk/dvipdfm-x
 
-CONFIG_GUESS_OVERRIDE+=	${WRKDIR}/${DISTNAME}/build-aux/config.guess
-CONFIG_SUB_OVERRIDE+=	${WRKDIR}/${DISTNAME}/build-aux/config.sub
-
 CONFIGURE_ARGS+=	--with-system-kpathsea
-CONFIGURE_ARGS+=	--with-system-zlib \
-		--with-zlib-includes=${BUILDLINK_PREFIX.zlib}/include \
-		--with-zlib-libdir=${BUILDLINK_PREFIX.zlib}/lib
+CONFIGURE_ARGS+=	--with-system-zlib
+CONFIGURE_ARGS+=	--with-zlib-includes=${BUILDLINK_PREFIX.zlib}/include
+CONFIGURE_ARGS+=	--with-zlib-libdir=${BUILDLINK_PREFIX.zlib}/lib
 CONFIGURE_ARGS+=	--with-system-libpng
-CONFIGURE_ARGS+=	--with-system-libpaper \
-		--with-libpaper-includes=${BUILDLINK_PREFIX.libpaper}/include \
-		--with-libpaper-libdir=${BUILDLINK_PREFIX.libpaper}/lib
+CONFIGURE_ARGS+=	--with-system-libpaper
+CONFIGURE_ARGS+=	--with-libpaper-includes=${BUILDLINK_PREFIX.libpaper}/include
+CONFIGURE_ARGS+=	--with-libpaper-libdir=${BUILDLINK_PREFIX.libpaper}/lib
 
 PKG_SYSCONFSUBDIR=	texmf
 
@@ -45,15 +38,19 @@ CONF_FILES=	${PREFIX}/share/texmf-dist/dvipdfmx/dvipdfmx.cfg \
 SUBST_CLASSES+=		paths
 SUBST_MESSAGE.paths=	Setting paths to commands.
 SUBST_STAGE.paths=	pre-configure
-SUBST_FILES.paths=	data/dvipdfmx.cfg src/dvipdft
+SUBST_FILES.paths=	data/dvipdfmx.cfg dvipdft
 SUBST_SED.paths=	-e 's,@DVIPDFM@,${PREFIX}/bin/dvipdfm,g'
-SUBST_SED.paths+=	-e 's,@RUNGS@,${LOCALBASE}/bin/rungs,g'
+SUBST_SED.paths+=	-e 's,@RUNGS@,${PREFIX}/bin/rungs,'
 
 TEX_TEXMF_DIRS+=	${PKG_SYSCONFDIR}
 TEX_TEXMF_DIRS+=	${PREFIX}/share/texmf-dist
 
-.include "../../graphics/png/buildlink3.mk"
+# tex-extractbb package installs extractbb.1
+post-install:
+	rm -f ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1/extractbb.1
+
 .include "../../devel/zlib/buildlink3.mk"
+.include "../../graphics/png/buildlink3.mk"
 BUILDLINK_API_DEPENDS.kpathsea+= kpathsea>=6.2.1
 .include "../../print/kpathsea/buildlink3.mk"
 .include "../../print/kpathsea/texmf.mk"

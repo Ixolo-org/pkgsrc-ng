@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2016/09/01 16:09:32 wiz Exp $
+$NetBSD: distinfo,v 1.17 2024/12/26 18:16:57 riastradh Exp $
 
-SHA1 (latexmk-445.zip) = 7b62eae3bbbeedcb76335fe708f51110a6c00048
-RMD160 (latexmk-445.zip) = ce51c997dda836a65da2fc6ae24de568a5123af4
-SHA512 (latexmk-445.zip) = 1441d4d1c0112f3cf64067ed8b661554b0ad6fcbb84316d9cbb84c84220d7f99fcbcad27f8686946aaccf6ba184471d5ea774e594e2f3a6632fcdca6ca8e63b3
-Size (latexmk-445.zip) = 447045 bytes
+BLAKE2s (latexmk-486.zip) = de38d270ab85c685301f2c41e5f358375e781a86d1d8e50042d34874dcc48b51
+SHA512 (latexmk-486.zip) = 8d80fd32c9e13ea6d38e7c335c324c57360e45a61c3dba51a2769fbab2951fc7c8cf1860621c74ff4d0b410ab78b866e63b6bc2c97713b5c44599d9f010c690a
+Size (latexmk-486.zip) = 572377 bytes

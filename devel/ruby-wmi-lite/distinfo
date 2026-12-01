@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 03:29:31 agc Exp $
+$NetBSD: distinfo,v 1.6 2022/08/26 14:48:19 taca Exp $
 
-SHA1 (wmi-lite-1.0.0.gem) = 1e0878b6172827516dc29eafe8ac9c7c5d214380
-RMD160 (wmi-lite-1.0.0.gem) = c5b997f1f301cbb81c8e2238cac19264f14bc0ee
-SHA512 (wmi-lite-1.0.0.gem) = f33132b25f0719164c20362999873ba8a4a472d69ce6278b052c0524eb832b9af410a6b57c9c0facb8b2c7654339357f3e38e92217159f6affc3fbbfd4d2a853
-Size (wmi-lite-1.0.0.gem) = 15872 bytes
+BLAKE2s (wmi-lite-1.0.7.gem) = c7efe2f4394697c0057576def352f063b56a63bf48367ce93543624ded05391f
+SHA512 (wmi-lite-1.0.7.gem) = 0988c126c3706061693f16dcba4311d71f1fa4427921bc960d21485afe1fc774e45157f0d62bd4f78a7ffe6797426967ff919d83ef672f20aa633ca22e1a3d67
+Size (wmi-lite-1.0.7.gem) = 10240 bytes

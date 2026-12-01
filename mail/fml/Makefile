@@ -1,20 +1,18 @@
-# $NetBSD: Makefile,v 1.15 2016/09/12 15:52:49 taca Exp $
-#
+# $NetBSD: Makefile,v 1.24 2025/12/13 15:09:35 wiz Exp $
 
-DISTNAME=	fml-7.98.18-${FML_STAMP}
-PKGNAME=	${DISTNAME:S/-${FML_STAMP}/.${FML_STAMP}/}
+DISTNAME=	fml-7.99.1
+PKGREVISION=	4
 CATEGORIES=	mail
 MASTER_SITES=	ftp://ftp.fml.org/pub/fml8/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.fml.org/software/fml8/index.html.en
+HOMEPAGE=	https://www.fml.org/software/fml8/index.html.en
 COMMENT=	FML mailing list server development version
 LICENSE=	gnu-gpl-v2 OR artistic
 
 USERGROUP_PHASE=	pre-install
 
-# development version
-FML_STAMP=	20121230
+FML_STAMP=	7.99.1
 
 GNU_CONFIGURE=	yes
 USE_TOOLS=	perl:run
@@ -44,8 +42,7 @@ CONF_FILES+=		${EGDIR}/${f} ${PKG_SYSCONFDIR}/${f}
 .endfor
 OWN_DIRS_PERMS+=	${FMLDIR} ${FML_USER} ${FML_GROUP} 0755
 
-CONFIGURE_ARGS+=	--with-sysconfdir=${PKG_SYSCONFDIR} \
-			--with-mlspooldir=${FMLDIR} \
+CONFIGURE_ARGS+=	--with-mlspooldir=${FMLDIR} \
 			--with-default-domain=example.net \
 			--with-default-hostname=mail \
 			--with-fml-owner=${FML_USER} \
@@ -55,10 +52,12 @@ CONFIGURE_ENV+=		ac_cv_path_GZCAT=${GZCAT:Q} \
 MAKE_ENV+=		install_root=${DESTDIR} PERL=${PERL5}
 
 
-PRINT_PLIST_AWK+=	/${FML_STAMP}/ \
+PRINT_PLIST_AWK+=	/share\/examples\/fml/ \
+			{ gsub(/share\/examples\/fml/, "$${EGDIR}"); } \
+			/${FML_STAMP}/ \
 			{ gsub(/${FML_STAMP}/, "$${FML_STAMP}"); }
 
-CHECK_INTERPRETER_SKIP+= lib/fml/${FML_STAMP}/* \
+CHECK_INTERPRETER_SKIP+=	lib/fml/${FML_STAMP}/* \
 			libexec/fml/${FML_STAMP}/loader.in
 
 SUBST_CLASSES+=		fixpaths

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2026/01/06 09:06:27 adam Exp $
+
+BLAKE2s (pyasynchat-1.0.5.tar.gz) = 26f1e6d856948385927d4f633ed74f500a308ec3bc2c4276348b4d4d610fc5b0
+SHA512 (pyasynchat-1.0.5.tar.gz) = bc6d49c52f9c1823c07da768b360a60eac38c97dc1f1501226dde56b2431de959c30b430f90c67dab2e0c2ef5d2c885d0abf28599360fdb362645aa09bd08011
+Size (pyasynchat-1.0.5.tar.gz) = 9959 bytes

@@ -1,4 +1,4 @@
-# $NetBSD: configure.mk,v 1.25 2012/06/01 12:52:37 jperkin Exp $
+# $NetBSD: configure.mk,v 1.37 2024/08/25 16:57:18 wiz Exp $
 #
 # = Package-settable variables =
 #
@@ -46,19 +46,22 @@
 
 _VARGROUPS+=		configure
 _USER_VARS.configure=	CONFIG_SHELL_FLAGS
-_PKG_VARS.configure=	CONFIGURE_ENV CONFIG_SHELL CONFIGURE_SCRIPT \
+_PKG_VARS.configure= \
+	CONFIGURE_DIRS CONFIGURE_ENV CONFIG_SHELL CONFIGURE_SCRIPT \
 	CONFIGURE_ARGS OVERRIDE_GNU_CONFIG_SCRIPTS HAS_CONFIGURE \
 	GNU_CONFIGURE PKGCONFIG_OVERRIDE USE_PKGLOCALEDIR \
-	CMAKE_ARGS CMAKE_ARG_PATH
+	CMAKE_CONFIGURE_ARGS CMAKE_ARG_PATH
+_SORTED_VARS.configure=	*_ENV *_OVERRIDE
+_LISTED_VARS.configure=	*_ARGS *_SCRIPTS
 
 CONFIGURE_SCRIPT?=	./configure
 CONFIGURE_ENV+=		${ALL_ENV}
 CONFIGURE_ARGS?=	# empty
 CONFIG_SHELL?=		${SH}
 CONFIG_SHELL_FLAGS?=	# none
-CMAKE_ARGS?=		# empty
+CMAKE_CONFIGURE_ARGS?=		# empty
 CMAKE_ARG_PATH?=	.
-_BUILD_DEFS+=		CONFIGURE_ENV CONFIGURE_ARGS CMAKE_ARGS
+_BUILD_DEFS+=		CONFIGURE_ENV CONFIGURE_ARGS CMAKE_CONFIGURE_ARGS
 
 .if defined(GNU_CONFIGURE)
 .  include "gnu-configure.mk"
@@ -80,7 +83,13 @@ _BUILD_DEFS+=		CONFIGURE_ENV CONFIGURE_ARGS CMAKE_ARGS
 .  include "replace-localedir.mk"
 .endif
 .if defined(USE_CMAKE)
+.if ${PKG_DEVELOPER:Uno} != "no"
+WARNINGS+= 		"USE_CMAKE is deprecated; use devel/cmake/build.mk instead."
+.endif
 .  include "cmake.mk"
+.endif
+.if defined(_CMAKE_CONFIGURE_SETTINGS)
+.  include "../../devel/cmake/configure-settings.mk"
 .endif
 
 ######################################################################
@@ -96,7 +105,7 @@ _CONFIGURE_TARGETS+=	release-configure-lock
 
 .PHONY: configure
 .if !target(configure)
-.  if exists(${_COOKIE.configure})
+.  if exists(${_COOKIE.configure}) && !${_CLEANING}
 configure:
 	@${DO_NADA}
 .  elif defined(_PKGSRC_BARRIER)
@@ -110,7 +119,7 @@ configure: barrier
 acquire-configure-lock: acquire-lock
 release-configure-lock: release-lock
 
-.if exists(${_COOKIE.configure})
+.if exists(${_COOKIE.configure}) && !${_CLEANING}
 ${_COOKIE.configure}:
 	@${DO_NADA}
 .else
@@ -203,6 +212,9 @@ _CONFIGURE_SCRIPT_ENV+=	${CONFIGURE_ENV}
 .PHONY: do-configure-script
 do-configure-script:
 .for _dir_ in ${CONFIGURE_DIRS}
+.  if ${CONFIGURE_DIRS:[#]} != 1
+	${RUN} ${STEP_MSG} "Running "${CONFIGURE_SCRIPT:Q}" in "${_dir_:Q}
+.  endif
 	${RUN}${_ULIMIT_CMD}						\
 	cd ${WRKSRC} && cd ${_dir_} &&					\
 	${PKGSRC_SETENV} ${_CONFIGURE_SCRIPT_ENV}			\
@@ -243,7 +255,7 @@ do-configure-cmake:
 	${RUN}${_ULIMIT_CMD}						\
 	cd ${WRKSRC} && cd ${_dir_} &&					\
 	${PKGSRC_SETENV} ${_CONFIGURE_CMAKE_ENV}			\
-		cmake ${CMAKE_ARGS} ${CMAKE_ARG_PATH}
+		cmake ${CMAKE_CONFIGURE_ARGS} ${CMAKE_ARG_PATH}
 .endfor
 
 ######################################################################
@@ -282,3 +294,30 @@ configure-help:
 .for d in ${CONFIGURE_DIRS}
 	${RUN} cd ${WRKSRC} && cd ${d} && ${PKGSRC_SETENV} ${_CONFIGURE_SCRIPT_ENV} ${CONFIG_SHELL} ${CONFIGURE_SCRIPT} --help
 .endfor
+
+# configure-env:
+#	Runs an interactive shell in the same environment that is
+#	also used for the configure scripts.
+#
+#	This is only used during development and testing of a package
+#	to work in the same environment as the actual build.
+#
+# User-settable variables:
+#
+# CONFIGURE_ENV_SHELL
+#	The shell to start.
+#
+#	Default: ${CONFIG_SHELL}
+#
+# Keywords: debug configure
+
+configure-env: .PHONY ${_PKGSRC_BARRIER:Ubarrier:D_configure-env}
+_configure-env: .PHONY wrapper
+	@${STEP_MSG} "Entering the configure environment for ${PKGNAME}"
+.if ${CONFIGURE_DIRS:[#]} > 1 || ${CONFIGURE_DIRS} != ${WRKSRC}
+	@${ECHO_MSG} "The CONFIGURE_DIRS are:" \
+		${CONFIGURE_DIRS:S,^${WRKSRC}$,.,:S,^${WRKSRC}/,,:Q}
+.endif
+	${RUN} cd ${WRKSRC} \
+	&& ${PKGSRC_SETENV} ${_CONFIGURE_SCRIPT_ENV} \
+		${CONFIGURE_ENV_SHELL:U${CONFIG_SHELL}}

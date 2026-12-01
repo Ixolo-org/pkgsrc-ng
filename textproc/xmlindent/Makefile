@@ -1,17 +1,17 @@
-# $NetBSD: Makefile,v 1.12 2016/03/30 12:51:16 jperkin Exp $
+# $NetBSD: Makefile,v 1.17 2023/07/17 22:00:25 nia Exp $
 #
 
 DISTNAME=	xmlindent-0.2.16
+PKGREVISION=	1
 CATEGORIES=	textproc
 MASTER_SITES=	http://www.cs.helsinki.fi/u/penberg/xmlindent/src/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.cs.helsinki.fi/u/penberg/xmlindent/src/
+HOMEPAGE=	https://www.cs.helsinki.fi/u/penberg/xmlindent/src/
 COMMENT=	XML stream reformatter written in ANSI C
+LICENSE=	gnu-gpl-v2
 
-USE_TOOLS+=	lex:run
-
-GCC_REQD+=	3.0
+USE_TOOLS+=	flex:run
 
 INSTALLATION_DIRS=	bin ${PKGMANDIR}/man1
 

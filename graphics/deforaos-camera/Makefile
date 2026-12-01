@@ -1,22 +1,22 @@
-# $NetBSD: Makefile,v 1.13 2016/08/03 10:22:50 adam Exp $
+# $NetBSD: Makefile,v 1.44 2026/09/02 19:02:33 wiz Exp $
 #
 
-DISTNAME=	Camera-0.2.0
-PKGNAME=	deforaos-camera-0.2.0
-PKGREVISION=	2
+DISTNAME=	Camera-0.3.0
+PKGNAME=	deforaos-camera-0.3.0
+PKGREVISION=	21
 CATEGORIES=	graphics
-MASTER_SITES=	http://www.defora.org/os/download/download/4419/
+MASTER_SITES=	https://ftp.defora.org/pub/DeforaOS/Apps/Desktop/src/Camera/
 
 MAINTAINER=	khorben@defora.org
-HOMEPAGE=	http://www.defora.org/
+HOMEPAGE=	https://www.defora.org/
 COMMENT=	DeforaOS desktop camera
-LICENSE=	gnu-gpl-v3
+LICENSE=	2-clause-bsd
 
 USE_TOOLS+=	pkg-config
 USE_TOOLS+=	xgettext
 
-BUILD_DEPENDS+=	libxslt-[0-9]*:../../textproc/libxslt
-BUILD_DEPENDS+=	docbook-xsl-[0-9]*:../../textproc/docbook-xsl
+TOOL_DEPENDS+=	libxslt-[0-9]*:../../textproc/libxslt
+TOOL_DEPENDS+=	docbook-xsl-[0-9]*:../../textproc/docbook-xsl
 
 MAKE_FLAGS+=	DESTDIR=${DESTDIR}
 MAKE_FLAGS+=	PREFIX=${PREFIX}

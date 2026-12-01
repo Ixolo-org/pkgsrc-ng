@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2025/01/12 11:18:00 mef Exp $
+
+BLAKE2s (R/popbio_2.8.tar.gz) = 551877cf2c60e28124c1628c4bc93803dd74e775667f07989be18381e1f506c6
+SHA512 (R/popbio_2.8.tar.gz) = b2cad12ae6f2ed920f6b5cf5b1e2d10cd673b22023587edb0c2e69d250e3a95ceb561a873790f9f462d574bfc8d3e467c25b1765decc0f205f0eb23820645201
+Size (R/popbio_2.8.tar.gz) = 127198 bytes

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.3 2015/11/02 23:31:47 agc Exp $
+$NetBSD: distinfo,v 1.14 2026/07/18 22:52:48 wiz Exp $
 
-SHA1 (xclock-1.0.7.tar.bz2) = 1b54b96e057469f90a00a9f1ca79ed056cbde271
-RMD160 (xclock-1.0.7.tar.bz2) = bda0a98ed608893389781ce2de96e36439eda841
-SHA512 (xclock-1.0.7.tar.bz2) = 56689bdae6c83e9e1da5c4c48cf1136ca8b4f45b177f27bc1deeb24758e2c180035b639e8df72e3ebf32dc301bceb59118309fcce2ffab54e5abe9bfa645e607
-Size (xclock-1.0.7.tar.bz2) = 164035 bytes
+BLAKE2s (xclock-1.2.1.tar.xz) = 312d955eff994993c8c0d38b9408b88e06c36b3bf17ba9c1a9944832add966bc
+SHA512 (xclock-1.2.1.tar.xz) = 0e94fd7e6c1e1c9e914991f3a8e3bf44b055a93066a153b05ec25fa4f8b6ec2c3b836bb8e1e6bc98c38a8e55f2070f225d358e7a771a97d27e2df119e0511b41
+Size (xclock-1.2.1.tar.xz) = 180196 bytes

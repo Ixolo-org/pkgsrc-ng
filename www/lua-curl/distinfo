@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 02:46:57 agc Exp $
+$NetBSD: distinfo,v 1.7 2021/10/26 11:29:38 nia Exp $
 
-SHA1 (lua-curl-0.2.tar.gz) = 875d8578972187a86e7c59e18d4c10b7e11707cc
-RMD160 (lua-curl-0.2.tar.gz) = f4950cc7e0c29f51e750c78c7995ee893b399d96
-SHA512 (lua-curl-0.2.tar.gz) = 9594a85fb37c962bfe2edbbe90a4ce1ebe5d20097bb64ee6e7c106d0975fe0251d272d61b3044f72fbca82a989180dd1f414fc6599c2065a6367278e6b781b9c
-Size (lua-curl-0.2.tar.gz) = 326984 bytes
+BLAKE2s (lua-curl-0.3.13.tar.gz) = a45ec73120606fe0f7cc50267cdeded8fd4c80d77a576293f8b5e721c4ee2133
+SHA512 (lua-curl-0.3.13.tar.gz) = 4283109e349b994e0d2349a45b37a95bab7a7fc115740a4ce078ff967485364714691eac3398db90bacb54584790d6ec778d845fb7ecc7716c0863c454216f05
+Size (lua-curl-0.3.13.tar.gz) = 98531 bytes

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.24 2026/06/23 09:48:37 adam Exp $
+
+BLAKE2s (music21-noCorpus-10.5.0.tar.gz) = aab0549a89929e12e0294ad0ae97585f5b362e0730e543f01640cc6436862bb7
+SHA512 (music21-noCorpus-10.5.0.tar.gz) = 2d05342454134607a8526a9931ef6dcd5012d437173319d03276acc9cd3c6f2fdcc6ed2fbff1bcb08fd425ec02cdb582ff763c663a2b9ad63dc898fb1fd7b337
+Size (music21-noCorpus-10.5.0.tar.gz) = 5186976 bytes

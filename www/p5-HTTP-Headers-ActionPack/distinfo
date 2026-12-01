@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.1.36.1 2026/11/09 08:08:25 maya Exp $
+
+BLAKE2s (HTTP-Headers-ActionPack-0.10.tar.gz) = 806f570ade2b6d183a11e2453529c8bf0222e8ab79653696e4c7e48c1b49a8f5
+SHA512 (HTTP-Headers-ActionPack-0.10.tar.gz) = 75bc048649d9e0c66875ad81f676546c6cb08ec829d784ddb8151b65b55375da296d79993fc0cfe1519e0143dc12508a711d922af218dc35c4ae25ed3d833665
+Size (HTTP-Headers-ActionPack-0.10.tar.gz) = 55757 bytes

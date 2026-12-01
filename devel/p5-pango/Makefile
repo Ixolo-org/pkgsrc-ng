@@ -1,13 +1,14 @@
-# $NetBSD: Makefile,v 1.34 2016/09/20 12:22:33 mef Exp $
+# $NetBSD: Makefile,v 1.63 2026/09/02 19:01:40 wiz Exp $
 #
 
 DISTNAME=	Pango-1.227
 PKGNAME=	p5-${DISTNAME:tl}
+PKGREVISION=	28
 CATEGORIES=	graphics
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/X/XA/XAOC/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/~xaoc/Pango/
+HOMEPAGE=	https://metacpan.org/release/Pango
 COMMENT=	Perl bindings to the pango library
 LICENSE=	gnu-lgpl-v2.1
 

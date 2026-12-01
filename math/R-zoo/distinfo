@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.8 2015/11/03 23:33:30 agc Exp $
+$NetBSD: distinfo,v 1.21 2026/06/12 12:51:57 mef Exp $
 
-SHA1 (R/zoo_1.7-12.tar.gz) = 73a7dc5152b21d4cd215c07a22f020b537c352c9
-RMD160 (R/zoo_1.7-12.tar.gz) = 82e1cb85247ec8b69c1af324fd4f2a5524a7a9c8
-SHA512 (R/zoo_1.7-12.tar.gz) = f2f742dbdca651c4b2285740afefabab8ebde5a355f2d8c86031437328a75e3005283d4e48506c06072be4a82a6904cfe90b43a1bbdc26327b6f5a2c381a0a4b
-Size (R/zoo_1.7-12.tar.gz) = 839181 bytes
+BLAKE2s (R/zoo_1.8-15.tar.gz) = 5fc6418c5ee62fefbfa3d5e621b8ba68dfd8fe95d2afd96533a7313124173100
+SHA512 (R/zoo_1.8-15.tar.gz) = 84db48677df91964395b2ecc11cca1c432890604375d022830e8406f9852e9fa5a8f4b8e9eebcd874e7bff7d59d48e07270178e6a9bfdaefaf4e3f114a6fde52
+Size (R/zoo_1.8-15.tar.gz) = 806453 bytes

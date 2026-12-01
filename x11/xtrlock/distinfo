@@ -1,0 +1,6 @@
+$NetBSD: distinfo,v 1.4 2025/11/30 10:14:05 vins Exp $
+
+BLAKE2s (xtrlock_2.18.tar.xz) = 5298aafc8eccdafef62913ebde581ddfbd0371ebdfba813da9d768058b637684
+SHA512 (xtrlock_2.18.tar.xz) = 9236c025e70911073aa80cd0ce51e3fb9b4612cb045a69cf059e705f37512ade9f61fbbf1bfe311cc72bc96b6d0453f09250872ad8ef2a70d1454407c8be1bee
+Size (xtrlock_2.18.tar.xz) = 21760 bytes
+SHA1 (patch-xtrlock.c) = 2fdef6890a285883c82a03ff53dea2cfc22fdaf5

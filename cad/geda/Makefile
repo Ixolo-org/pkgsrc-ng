@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.110 2016/09/15 17:13:09 wiz Exp $
+# $NetBSD: Makefile,v 1.155 2026/09/02 19:01:04 wiz Exp $
 
 DISTNAME=	geda-gaf-1.8.2
 PKGNAME=	${DISTNAME:S/-gaf-/-/}
-PKGREVISION=	12
+PKGREVISION=	51
 CATEGORIES=	cad
-MASTER_SITES=	http://ftp.geda-project.org/geda-gaf/stable/v1.8/1.8.2/
+MASTER_SITES=	http://www.repo.hu/projects/geda-archive/ftp.geda-project.org/geda-gaf/stable/v1.8/1.8.2/
 
-MAINTAINER=	dmcmahill@NetBSD.org
-HOMEPAGE=	http://www.geda-project.org/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	http://www.repo.hu/projects/geda-archive/www.geda-project.org/
 COMMENT=	Toolset for automating electronic design
 LICENSE=	gnu-gpl-v2
 
@@ -58,7 +58,7 @@ REPLACE_SH+=		gnetlist/scripts/sch2eaglepos.sh
 USE_TOOLS+=		sh:run
 
 # for gsch2pcb
-CONFIGURE_ARGS+=	--with-pcb-datadir=${LOCALBASE}/share
+CONFIGURE_ARGS+=	--with-pcb-datadir=${PREFIX}/share
 USE_TOOLS+=		gawk:run lex perl:run pkg-config
 
 # disable groff for a consistent build
@@ -75,6 +75,7 @@ INFO_FILES=	yes
 .include "../../graphics/gd/buildlink3.mk"
 .include "../../graphics/hicolor-icon-theme/buildlink3.mk"
 .include "../../lang/guile20/buildlink3.mk"
+.include "../../sysutils/desktop-file-utils/buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
 .include "../../x11/gtk2/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

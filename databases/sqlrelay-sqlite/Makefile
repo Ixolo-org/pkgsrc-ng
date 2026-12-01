@@ -1,17 +1,19 @@
-# $NetBSD: Makefile,v 1.8 2016/07/01 17:02:39 fhajny Exp $
+# $NetBSD: Makefile,v 1.64 2026/05/14 16:40:37 ryoon Exp $
 
-PKGNAME=		${DISTNAME:S/sqlrelay/sqlrelay-sqlite/}
-COMMENT=		SQLite support for SQL Relay
+PKGNAME=	${DISTNAME:S/sqlrelay/sqlrelay-sqlite/}
+PKGREVISION=	14
+COMMENT=	SQLite support for SQL Relay
 
 .include "../../databases/sqlrelay/Makefile.common"
 
-CONFIGURE_ARGS+=	--with-sqlite-prefix=${BUILDLINK_PREFIX.sqlite3}
 # Configure never does this correctly
 CXXFLAGS+=		-DSQLITE3=1
-CONFIGURE_ARGS+=	--disable-postgresql
-CONFIGURE_ARGS+=	--disable-mysql
 CONFIGURE_ARGS+=	--disable-freetds
+CONFIGURE_ARGS+=	--disable-mysql
 CONFIGURE_ARGS+=	--disable-odbc
+CONFIGURE_ARGS+=	--disable-perl
+CONFIGURE_ARGS+=	--disable-postgresql
+CONFIGURE_ARGS+=	--with-sqlite-prefix=${BUILDLINK_PREFIX.sqlite3}
 
 BUILD_DIRS=		src/connections
 

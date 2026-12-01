@@ -1,13 +1,13 @@
-# $NetBSD: buildlink3.mk,v 1.19 2016/03/05 11:27:53 jperkin Exp $
+# $NetBSD: buildlink3.mk,v 1.59 2026/09/02 19:04:08 wiz Exp $
 
 BUILDLINK_TREE+=	ghostscript
 
 .if !defined(GHOSTSCRIPT_BUILDLINK3_MK)
-GHOSTSCRIPT_BUILDLINK3_MK:=	1
+GHOSTSCRIPT_BUILDLINK3_MK:=
 
 BUILDLINK_API_DEPENDS.ghostscript+=	ghostscript>=8.63nb1
-BUILDLINK_ABI_DEPENDS.ghostscript+= 	ghostscript>=9.05nb8
-BUILDLINK_PKGSRCDIR.ghostscript=	../../print/ghostscript
+BUILDLINK_ABI_DEPENDS.ghostscript+=	ghostscript>=9.05nb49
+BUILDLINK_PKGSRCDIR.ghostscript?=	../../print/ghostscript
 
 pkgbase := ghostscript
 .include "../../mk/pkg-build-options.mk"

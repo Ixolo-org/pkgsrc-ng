@@ -1,0 +1,15 @@
+$NetBSD: patch-configure,v 1.2 2025/05/19 15:45:40 ktnb Exp $
+
+--- configure.orig	2011-04-11 02:37:07.000000000 +0000
++++ configure
+@@ -6857,8 +6859,8 @@ then
+   fi
+ fi
+ 
+-OBJDIR=$SRCDIR/"\$(ARCH)"objs
+-ELFDIR=$SRCDIR/"\$(ARCH)"elfobjs
++OBJDIR=$SRCDIR/
++ELFDIR=$OBJDIR
+ 
+ 
+ missingmodules=""

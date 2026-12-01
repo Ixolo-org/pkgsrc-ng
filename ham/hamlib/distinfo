@@ -1,6 +1,7 @@
-$NetBSD: distinfo,v 1.19 2016/02/14 13:24:03 gdt Exp $
+$NetBSD: distinfo,v 1.40 2026/06/21 21:21:47 gdt Exp $
 
-SHA1 (hamlib-3.0.1.tar.gz) = 2263b77775b6bf86e0c9b0ac22d4df60119dfffe
-RMD160 (hamlib-3.0.1.tar.gz) = 1636e379e35786eb8d2385679fdc387d60817e4c
-SHA512 (hamlib-3.0.1.tar.gz) = c71d76343092da03dd3bd8470494fe9bd2789597ab3c83a5c98e007c94016c59de21cdbfb461fa6093e27ca8f300cfed65b4ba7e579b3070c6ed0bf6a4de38b2
-Size (hamlib-3.0.1.tar.gz) = 2074254 bytes
+BLAKE2s (hamlib-4.7.2.tar.gz) = 6e40f8798dbc172eac87c0943886dfa0cf1af9309c3866b045b11b8b4fb962fb
+SHA512 (hamlib-4.7.2.tar.gz) = 62063cfa5bc87efe735243d8776ac2bf942000e890824b241c32b329b0bd2f40ec708c89ee59a56f24a3988a30bb4dec463a467223dbc06d64665f72c15ff625
+Size (hamlib-4.7.2.tar.gz) = 3107379 bytes
+SHA1 (patch-src_network.c) = ca55437ace4576abfbeb5693b400d5a85179e17d
+SHA1 (patch-src_snapshot__data.c) = d53e926368320a0d81aea8ac1f772d99c09ad9e1

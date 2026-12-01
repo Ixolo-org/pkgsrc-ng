@@ -1,15 +1,16 @@
-# $NetBSD: Makefile,v 1.14 2016/01/20 14:34:35 leot Exp $
+# $NetBSD: Makefile,v 1.17 2026/06/16 18:31:00 leot Exp $
 
 DISTNAME=	dvtm-0.15
 CATEGORIES=	misc
-MASTER_SITES=	http://www.brain-dump.org/projects/dvtm/
+MASTER_SITES=	https://www.brain-dump.org/projects/dvtm/
 
-MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.brain-dump.org/projects/dvtm/
+MAINTAINER=	schaiba@gmail.com
+HOMEPAGE=	https://www.brain-dump.org/projects/dvtm/
 COMMENT=	Dynamic virtual terminal manager
 LICENSE=	mit
 
-USE_LANGUAGES=		c99
+USE_CURSES=	wide
+USE_LANGUAGES=	c99
 
 SUBST_CLASSES+=		config
 SUBST_STAGE.config=	pre-configure

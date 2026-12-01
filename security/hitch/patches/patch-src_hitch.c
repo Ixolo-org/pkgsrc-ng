@@ -1,17 +1,17 @@
-$NetBSD: patch-src_hitch.c,v 1.1 2016/05/25 20:15:35 fhajny Exp $
+$NetBSD: patch-src_hitch.c,v 1.4 2023/04/04 21:51:07 tpaul Exp $
 
-Need sys/filio on SunOS for FIONBIO.
+Avoid "sun" conflict.
 
---- src/hitch.c.orig	2016-01-26 14:58:56.000000000 +0000
+--- src/hitch.c.orig	2021-11-29 12:09:28.000000000 +0000
 +++ src/hitch.c
-@@ -77,6 +77,10 @@
- #include <sys/prctl.h>
+@@ -124,6 +124,10 @@
+ #  define X509_NAME_ENTRY_get_data(entry) ((entry)->value)
  #endif
  
 +#ifdef __sun
-+#include <sys/filio.h>
++#undef sun
 +#endif
 +
- #include "uthash.h"
- #include "ringbuffer.h"
- #include "miniobj.h"
+ /* logging.c */
+ extern FILE *logfile;
+ extern struct stat logf_st;

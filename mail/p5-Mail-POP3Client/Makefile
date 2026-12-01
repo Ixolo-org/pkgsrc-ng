@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.6 2016/06/08 19:23:59 wiz Exp $
+# $NetBSD: Makefile,v 1.18 2026/07/16 19:04:06 wiz Exp $
 #
 
-DISTNAME=	Mail-POP3Client-2.19
+DISTNAME=	Mail-POP3Client-2.21
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	1
+PKGREVISION=	5
 CATEGORIES=	mail
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Mail/}
 
 MAINTAINER=	ryoon@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Mail-POP3Client/
+HOMEPAGE=	https://metacpan.org/release/Mail-POP3Client
 COMMENT=	Perl 5 module to talk to a POP3 (RFC1939) server
 LICENSE=	${PERL5_LICENSE}
 

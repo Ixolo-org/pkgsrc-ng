@@ -1,7 +1,7 @@
-# $NetBSD: Makefile,v 1.10 2016/08/03 10:23:00 adam Exp $
+# $NetBSD: Makefile,v 1.87 2026/09/02 19:03:07 wiz Exp $
 
 PKGNAME=	${DISTNAME:S/mozc-/mozc-renderer-/}
-PKGREVISION=	1
+PKGREVISION=	14
 
 CONFLICTS+=	ibus-mozc<=1.13.1651.102
 
@@ -12,11 +12,24 @@ DEPENDS+=	mozc-server-[0-9]*:../../inputmethod/mozc-server
 
 do-build:
 	cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} \
-		${PYTHONBIN} build_mozc.py build -c ${MOZC_BUILD_MODE} \
-			renderer/renderer.gyp:mozc_renderer
+		${PREFIX}/bin/bazel \
+			--output_user_root=${WRKDIR}/bazel \
+			--client_debug \
+			build \
+			renderer/qt:mozc_renderer \
+			--distdir=${WRKSRC}/dist \
+			--jobs=${MAKE_JOBS:U1} \
+			--host_action_env=CWRAPPERS_CONFIG_DIR=${CWRAPPERS_CONFIG_DIR} \
+			--action_env=CWRAPPERS_CONFIG_DIR=${CWRAPPERS_CONFIG_DIR} \
+			--host_action_env=PATH=${PATH} \
+			--action_env=PATH=${PATH} \
+			--sandbox_debug \
+			--verbose_failures \
+			--subcommands \
+			--config oss_linux --compilation_mode opt
 
 do-install:
-	${INSTALL_PROGRAM} ${WRKSRC}/out_${OSDEST}/${MOZC_BUILD_MODE}/mozc_renderer \
+	${INSTALL_PROGRAM} ${WRKSRC}/bazel-out/${OSDEST}/bin/renderer/qt/mozc_renderer \
 		${DESTDIR}${PREFIX}/libexec
 .for f in ui-alpha_full ui-alpha_half ui-dictionary ui-direct \
 	ui-hiragana ui-katakana_full ui-katakana_half ui-properties ui-tool
@@ -27,3 +40,4 @@ do-install:
 		${DESTDIR}${PREFIX}/share/icons/mozc.png
 
 .include "../../inputmethod/mozc-server/Makefile.common"
+.include "../../mk/bsd.pkg.mk"

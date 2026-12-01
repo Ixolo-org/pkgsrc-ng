@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2026/06/04 03:43:55 scole Exp $
+
+BLAKE2s (Img-2.1.1.tar.gz) = 0eaec6951d069f1089df62adec02c5bdf75653a591c5591db3e02cc13dfaf93a
+SHA512 (Img-2.1.1.tar.gz) = 17cc892a0f0ddbae07039368e99b0a82df92fffb74295d35488229890daa81947d9f3c49ae828539d530d66608cdc03a668df26cf470dfffd6b8257f1ce4cb38
+Size (Img-2.1.1.tar.gz) = 12451223 bytes

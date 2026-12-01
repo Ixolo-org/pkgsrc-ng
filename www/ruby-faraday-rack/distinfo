@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2025/08/11 15:39:15 taca Exp $
+
+BLAKE2s (faraday-rack-2.1.3.gem) = b9fd2234a26718f31816ae6ef0d00df0c91dae64503b3a147b8e63d0927e9d54
+SHA512 (faraday-rack-2.1.3.gem) = 9a333cd17e0a7656680c62f1d9409e2acfe8697af0ef25d12f4f43ec05bd560f367d93dc190b16909f26ab101071c656520147179d0b3b0ce9b47f1c0ca4d731
+Size (faraday-rack-2.1.3.gem) = 7168 bytes

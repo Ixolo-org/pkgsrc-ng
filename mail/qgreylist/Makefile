@@ -1,54 +1,47 @@
-# $NetBSD: Makefile,v 1.17 2016/07/09 06:38:31 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.28 2025/09/25 16:42:31 schmonz Exp $
 
 DISTNAME=		qgreylist-0.3
-PKGREVISION=		5
+PKGREVISION=		13
 CATEGORIES=		mail
 MASTER_SITES=		${HOMEPAGE}
 
 MAINTAINER=		schmonz@NetBSD.org
-HOMEPAGE=		http://www.jonatkins.com/page/software/qgreylist
+HOMEPAGE=		https://web.archive.org/web/20170701214830/https://jonatkins.com/page/software/qgreylist/
 COMMENT=		Simple greylisting for qmail
+LICENSE=		mit
 
-DEPENDS_QMAIL=		qmail>=1.03nb8:../../mail/qmail
-DEPENDS+=		${DEPENDS_QMAIL}
+DEPENDS+=		qmail>=1.03nb8:../../mail/qmail
 
 WRKSRC=			${WRKDIR}/qgreylist
 
 USE_TOOLS+=		perl:run
-OWN_DIRS_PERMS=		${PKG_SYSCONFDIR}/greylist qmaild wheel 0755
-OWN_DIRS_PERMS+=	${PKG_SYSCONFDIR}/whitelist qmaild wheel 0755
+OWN_DIRS_PERMS=		${PKG_SYSCONFDIR}/greylist ${QMAIL_DAEMON_USER} ${REAL_ROOT_GROUP} 0755
+OWN_DIRS_PERMS+=	${PKG_SYSCONFDIR}/whitelist ${QMAIL_DAEMON_USER} ${REAL_ROOT_GROUP} 0755
 NO_BUILD=		yes
+
+BUILD_DEFS+=		QMAIL_DAEMON_USER
 
 REPLACE_PERL=		greylist
 
-.include "../../mk/bsd.prefs.mk"
-
-# Detect the PKG_SYSCONFDIR of the installed qmail, so we can create
-# config files there and refer to them from rc.d scripts.
-#
-.if !defined(PKG_SYSCONFDIR.qgreylist)
-PKG_SYSCONFDIR.qgreylist!=						\
-	${PKG_INFO} -Q PKG_SYSCONFDIR					\
-		${DEPENDS_QMAIL:C/:.*$//:Q} 2>/dev/null ||		\
-	${ECHO} "PKG_SYSCONFDIR.qgreylist_not_set"
-.  if empty(PKG_SYSCONFDIR.qgreylist:M*not_set)
-MAKEVARS+=	PKG_SYSCONFDIR.qgreylist
-.  endif
-.endif
+PKG_SYSCONFSUBDIR=	qmail
 
 SUBST_CLASSES+=		qmaildirs
-SUBST_STAGE.qmaildirs=	do-configure
-SUBST_FILES.qmaildirs=	greylist
+SUBST_STAGE.qmaildirs=	pre-configure
+SUBST_FILES.qmaildirs=	greylist README.pkgsrc
 SUBST_SED.qmaildirs=	-e 's|/var/qmail/greylist|${PKG_SYSCONFDIR}/greylist|g'
 SUBST_SED.qmaildirs+=	-e 's|/var/qmail/whitelist|${PKG_SYSCONFDIR}/whitelist|g'
 SUBST_SED.qmaildirs+=	-e 's|/var/qmail|${QMAILDIR}|g'
+SUBST_VARS.qmaildirs=	PREFIX RCD_SCRIPTS_DIR
 
-INSTALLATION_DIRS=	bin share/doc/qgreylist
+INSTALLATION_DIRS=	bin share/doc/${PKGBASE}
 BUILD_DEFS+=		QMAILDIR
 
+post-extract:
+	${CP} ${FILESDIR}/README.pkgsrc ${WRKSRC}/
+
 do-install:
-	${INSTALL_SCRIPT} ${WRKSRC}/greylist ${DESTDIR}${PREFIX}/bin/qgreylist
-	${INSTALL_DATA} ${WRKSRC}/README ${DESTDIR}${PREFIX}/share/doc/qgreylist
+	${INSTALL_SCRIPT} ${WRKSRC}/greylist ${DESTDIR}${PREFIX}/bin/${PKGBASE}
+	${INSTALL_DATA} ${WRKSRC}/README ${DESTDIR}${PREFIX}/share/doc/${PKGBASE}/
+	${INSTALL_DATA} ${WRKSRC}/README.pkgsrc ${DESTDIR}${PREFIX}/share/doc/${PKGBASE}/
 
 .include "../../mk/bsd.pkg.mk"

@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.8 2016/03/05 11:27:57 jperkin Exp $
+# $NetBSD: buildlink3.mk,v 1.18 2023/11/22 08:05:43 wiz Exp $
 
 BUILDLINK_TREE+=	apache
 
@@ -6,12 +6,8 @@ BUILDLINK_TREE+=	apache
 APACHE_BUILDLINK3_MK:=
 
 BUILDLINK_API_DEPENDS.apache+=	apache>=2.4.7<2.5
-BUILDLINK_ABI_DEPENDS.apache+=	apache>=2.4.18nb1
+BUILDLINK_ABI_DEPENDS.apache+=	apache>=2.4.58nb1
 BUILDLINK_PKGSRCDIR.apache?=	../../www/apache24
-BUILDLINK_DEPMETHOD.apache?=	build
-.if defined(APACHE_MODULE)
-BUILDLINK_DEPMETHOD.apache+=	full
-.endif
 
 BUILDLINK_FILES.apache+=	sbin/apxs
 ${BUILDLINK_DIR}/bin/apxs: buildlink-directories
@@ -19,12 +15,12 @@ ${BUILDLINK_DIR}/bin/apxs: buildlink-directories
 
 buildlink-apache-cookie: ${BUILDLINK_DIR}/bin/apxs
 
-USE_TOOLS+=	perl			# for "apxs"
-CONFIGURE_ENV+=	APR_LIBTOOL=${LIBTOOL:Q}	# make apxs use the libtool we specify
-MAKE_ENV+=	APR_LIBTOOL=${LIBTOOL:Q}
-APXS?=		${BUILDLINK_PREFIX.apache}/bin/apxs
-.if defined(GNU_CONFIGURE)
-CONFIGURE_ARGS+=	--with-apxs2=${APXS:Q}
+USE_TOOLS+=		perl			# for "apxs"
+CONFIGURE_ENV+=		APR_LIBTOOL=${LIBTOOL:Q}	# make apxs use the libtool we specify
+MAKE_ENV+=		APR_LIBTOOL=${LIBTOOL:Q}
+APXS?=			${BUILDLINK_PREFIX.apache}/bin/apxs
+.if defined(GNU_CONFIGURE) && ${GNU_CONFIGURE_APXS2:Uyes} == yes
+CONFIGURE_ARGS+=	${CONFIGURE_ARGS.apache:U--with-apxs2=${APXS:Q}}
 .endif
 
 .include "../../devel/apr/buildlink3.mk"

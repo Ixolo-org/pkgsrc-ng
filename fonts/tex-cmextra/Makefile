@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.2 2015/04/25 07:52:01 markd Exp $
+# $NetBSD: Makefile,v 1.5 2021/06/03 06:20:26 markd Exp $
 
 DISTNAME=	cmextra
-PKGNAME=	tex-${DISTNAME}-2014
-TEXLIVE_REV=	32831
+PKGNAME=	tex-${DISTNAME}-2021
+TEXLIVE_REV=	57866
 
 MAINTAINER=	minskim@NetBSD.org
+HOMEPAGE=	https://ctan.org/pkg/knuth-local
 COMMENT=	Extra Computer Modern fonts
-
-CONFLICTS+=	teTeX-texmf<=3.0nb29
+LICENSE=	public-domain
 
 .include "../../print/texlive/package.mk"
 .include "../../mk/bsd.pkg.mk"

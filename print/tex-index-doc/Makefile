@@ -1,11 +1,12 @@
-# $NetBSD: Makefile,v 1.1 2012/11/16 14:37:24 jaapb Exp $
+# $NetBSD: Makefile,v 1.4 2025/08/25 08:35:11 wiz Exp $
 
 DISTNAME=	index.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-4.1beta
-TEXLIVE_REV=	24099
+PKGNAME=	tex-${DISTNAME:S/./-/}-4.04
+TEXLIVE_REV=	73880
 
-MAINTAINER=	jaapb@NetBSD.org
+MAINTAINER=	pkgsrc-users@NetBSD.org
 COMMENT=	Documentation for tex-index
+LICENSE=	lppl-1.3c
 
 .include "../../print/texlive/package.mk"
 .include "../../mk/bsd.pkg.mk"

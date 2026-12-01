@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/11/03 20:56:56 agc Exp $
+$NetBSD: distinfo,v 1.17 2026/09/06 11:02:50 markd Exp $
 
-SHA1 (konquest-4.14.3.tar.xz) = dc54cf7696a1b78352d26b3e3bd48e2040976a00
-RMD160 (konquest-4.14.3.tar.xz) = 11ff057d938725665460481fcd81242d3fc619f9
-SHA512 (konquest-4.14.3.tar.xz) = 8af2bb20593ce2ee3362d60119f92a56d562c723fd383fbce7f01f71fac253fc2eda03045dd9f7dfbb030442974d3cb317a2ece337282beb8e7f25a9e56e7477
-Size (konquest-4.14.3.tar.xz) = 405168 bytes
+BLAKE2s (konquest-26.08.0.tar.xz) = 7114a989dee9b21cccd6f7ed0f6b79004039bf05b49df061c78c77abd3f47563
+SHA512 (konquest-26.08.0.tar.xz) = f11131cf181688a501badeceb8ce494eaa6ce99677405071d1087c425d1fccc04319a2189b9a7dc59d58941606230ed4914e399d214e6e01bc16e470a2dd25d5
+Size (konquest-26.08.0.tar.xz) = 862384 bytes

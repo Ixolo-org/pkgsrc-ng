@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2026/01/06 16:51:31 ryoon Exp $
+
+BLAKE2s (gtkmm-4.20.0.tar.xz) = 86ad64edd6f51247ecd842bee43fc235395c6b86a32f93ab05bb669763c21e00
+SHA512 (gtkmm-4.20.0.tar.xz) = c65bfa6dc0788cdd698c25e3b29861cb47aa0cd9c8bd3632005958ecd5a8d92802fc8ecaf498bcfc281a9b4035e751eeb6c05fa351f4b14c063870218127dabd
+Size (gtkmm-4.20.0.tar.xz) = 17463040 bytes

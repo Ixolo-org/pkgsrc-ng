@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2026/09/03 06:34:04 adam Exp $
+
+BLAKE2s (django_q2-1.11.1.tar.gz) = 43bc08c21eea09a515157d6d1e334dcba83c398469179459280af24899fe9efe
+SHA512 (django_q2-1.11.1.tar.gz) = 523be03bcd1344d98e537bef6a4bd2e1803ee7c3b86285a9df1f1e5a1c35a5f680096160cf210891eddab2bc2186ff67721d004220525b4b8146903353a8c4c9
+Size (django_q2-1.11.1.tar.gz) = 100892 bytes

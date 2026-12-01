@@ -1,5 +1,5 @@
-$NetBSD: distinfo,v 1.37 2015/09/13 15:55:39 taca Exp $
+$NetBSD: distinfo,v 1.44 2023/08/05 12:38:28 taca Exp $
 
-SHA1 (rabbit-2.1.8.tar.gz) = c74a8b8409db80fa694cc22c6e9a4c8b9cb9637c
-RMD160 (rabbit-2.1.8.tar.gz) = 0c116796fb6559cab7937174b68d7e5b008bea20
-Size (rabbit-2.1.8.tar.gz) = 4854114 bytes
+BLAKE2s (rabbit-3.0.3.gem) = 663a5f83ae726b103138967a526e979233237854ef0bd48b90bf6b83dd679cfa
+SHA512 (rabbit-3.0.3.gem) = 9ac6e551f111f489c13793759f1eed093d06ff861920ff73754ad3236d0ff8067d8b0e81124e1a251a69ea1042b73fd97a377065338cc4e5e9fdb1551abfda35
+Size (rabbit-3.0.3.gem) = 5038592 bytes

@@ -1,2 +1,2 @@
-@comment $NetBSD: PLIST,v 1.1 2015/02/04 22:58:13 jmcneill Exp $
-lib/libretro/picodrive_libretro.so
+@comment $NetBSD: PLIST,v 1.3 2025/05/06 12:07:30 wiz Exp $
+lib/libretro/picodrive_libretro.${SHLIB_EXT}

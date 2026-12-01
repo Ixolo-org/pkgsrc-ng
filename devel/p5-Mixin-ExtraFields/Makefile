@@ -1,15 +1,15 @@
-# $NetBSD: Makefile,v 1.11 2016/06/08 19:23:09 wiz Exp $
+# $NetBSD: Makefile,v 1.23 2026/07/16 19:02:47 wiz Exp $
 #
 
-DISTNAME=	Mixin-ExtraFields-0.140002
+DISTNAME=	Mixin-ExtraFields-0.140003
 #               0.100971 -> 0.100.971, 0.140002 -> 0.140.002
 PKGNAME=	p5-${DISTNAME:C/([0-9])\.([0-9][0-9][0-9])([0-9][0-9][0-9])/\1.\2.\3/}
-PKGREVISION=	2
+PKGREVISION=	3
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/R/RJ/RJBS/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Mixin-ExtraFields/
+HOMEPAGE=	https://metacpan.org/release/Mixin-ExtraFields
 COMMENT=	Perl 5 module to add extra stashes of data to your objects
 LICENSE=	${PERL5_LICENSE}
 

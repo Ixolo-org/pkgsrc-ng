@@ -1,10 +1,10 @@
-$NetBSD: patch-af,v 1.9 2016/09/20 16:37:24 jperkin Exp $
+$NetBSD: patch-af,v 1.11 2023/02/22 07:44:55 wiz Exp $
 
 - Ensure all programs and libraries have a LOCALBASE rpath.
 - Disable Solaris64bitSubdir, at least until multi-arch is supported.
 - Use pkgsrc CC, CXX, CFLAGS and INSTALL.
 
---- sun.cf.orig	2015-12-22 01:28:02.000000000 +0000
+--- sun.cf.orig	2023-02-22 02:28:43.000000000 +0000
 +++ sun.cf
 @@ -430,9 +430,9 @@ XCOMM SunPro C++ CplusplusCompilerMajorV
  #  endif
@@ -64,7 +64,7 @@ $NetBSD: patch-af,v 1.9 2016/09/20 16:37:24 jperkin Exp $
  #ifndef Mapfile_NoExData
 -# if defined(SparcArchitecture)
 +# if defined(SparcArchitecture) || defined(Sparc64Architecture)
- /* SPARC archictecture requires PLT section in .data be executable, so
+ /* SPARC architecture requires PLT section in .data be executable, so
     we can only make .bss, not all of .data no-exec on SPARC */
  #   define Mapfile_NoExData /**/
 @@ -846,7 +846,7 @@ XCOMM SunPro C++ CplusplusCompilerMajorV

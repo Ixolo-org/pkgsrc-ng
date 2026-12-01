@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.8 2013/05/30 07:05:21 wiz Exp $
+# $NetBSD: Makefile,v 1.16 2024/11/06 08:45:30 wiz Exp $
 
-DISTNAME=		libXcursor-1.1.14
+DISTNAME=		libXcursor-1.2.3
 CATEGORIES=		x11 devel
 MASTER_SITES=		${MASTER_SITE_XORG:=lib/}
-EXTRACT_SUFX=		.tar.bz2
+EXTRACT_SUFX=		.tar.xz
 
-MAINTAINER=		joerg@NetBSD.org
-HOMEPAGE=		http://xorg.freedesktop.org/
+MAINTAINER=		pkgsrc-users@NetBSD.org
+HOMEPAGE=		https://xorg.freedesktop.org/
 COMMENT=		Client-side cursor loading library for X
 
 CONFLICTS+=		xcursor-[0-9]*
@@ -19,10 +19,8 @@ PKGCONFIG_OVERRIDE+=	xcursor.pc.in
 
 .include "../../meta-pkgs/modular-xorg/hacks.mk"
 
-.include "../../x11/fixesproto/buildlink3.mk"
+.include "../../x11/xorgproto/buildlink3.mk"
 .include "../../x11/libX11/buildlink3.mk"
 .include "../../x11/libXfixes/buildlink3.mk"
 .include "../../x11/libXrender/buildlink3.mk"
-.include "../../x11/xproto/buildlink3.mk"
-
 .include "../../mk/bsd.pkg.mk"

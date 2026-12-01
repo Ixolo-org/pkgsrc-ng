@@ -1,15 +1,15 @@
-# $NetBSD: Makefile,v 1.13 2012/10/31 11:17:25 asau Exp $
+# $NetBSD: Makefile,v 1.15 2020/11/28 01:20:03 gutteridge Exp $
 #
 
 DISTNAME=	ltsa2.2
 PKGNAME=	${DISTNAME:S/ltsa/ltsa-/}
 PKGREVISION=	3
 CATEGORIES=	devel
-MASTER_SITES=	http://www.doc.ic.ac.uk/~jnm/book/ltsa-v2/
+#MASTER_SITES=	http://www.doc.ic.ac.uk/~jnm/book/ltsa-v2/
 EXTRACT_SUFX=	.zip
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.doc.ic.ac.uk/~jnm/book/ltsa-v2/
+#HOMEPAGE=	http://www.doc.ic.ac.uk/~jnm/book/ltsa-v2/
 # ~jnm exists, /book/ does not
 COMMENT=	Labelled Transition System Analyser
 
@@ -28,11 +28,11 @@ do-build:
 
 do-install:
 	${INSTALL_SCRIPT} ${WRKSRC}/ltsa.sh ${DESTDIR}${PREFIX}/bin/ltsa
-	cd ${WRKSRC}/lib && pax -rwpppm . ${DESTDIR}${PREFIX}/lib/ltsa
+	cd ${WRKSRC}/lib && pax -rwppm . ${DESTDIR}${PREFIX}/lib/ltsa
 	${CHMOD} -R og-w ${DESTDIR}${PREFIX}/lib/ltsa
 	${INSTALL_DATA} ${WRKSRC}/fspv2.pdf ${DESTDIR}${PREFIX}/share/doc/ltsa
 	${INSTALL_DATA} ${WRKSRC}/readme.txt ${DESTDIR}${PREFIX}/share/doc/ltsa
-	cd ${WRKSRC}/Examples && pax -rwpppm . ${DESTDIR}${PREFIX}/share/examples/ltsa
+	cd ${WRKSRC}/Examples && pax -rwppm . ${DESTDIR}${PREFIX}/share/examples/ltsa
 	${CHMOD} -R og-w ${DESTDIR}${PREFIX}/share/examples/ltsa
 
 .include "../../mk/java-vm.mk"

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2026/06/12 13:17:38 mef Exp $
+
+BLAKE2s (R/oskeyring_0.1.7.tar.gz) = df456d6dbb8b1a32e8cf15a84d6516de76660ed61c77d582ca4f68719da563bf
+SHA512 (R/oskeyring_0.1.7.tar.gz) = 79a63a57670ded65efda0c443fe3c51203f486530fe24ba4b3afff328a41b310b0086ec3cea8c2a32baee7bda0fc022f4e6a4c0b4807b0e886be653143d396da
+Size (R/oskeyring_0.1.7.tar.gz) = 29851 bytes

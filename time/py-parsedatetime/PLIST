@@ -1,8 +1,10 @@
-@comment $NetBSD: PLIST,v 1.6 2016/04/05 14:07:45 wiz Exp $
-${PYSITELIB}/${EGG_INFODIR}/PKG-INFO
-${PYSITELIB}/${EGG_INFODIR}/SOURCES.txt
-${PYSITELIB}/${EGG_INFODIR}/dependency_links.txt
-${PYSITELIB}/${EGG_INFODIR}/top_level.txt
+@comment $NetBSD: PLIST,v 1.11 2025/04/22 20:46:08 wiz Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/AUTHORS.txt
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE.txt
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
 ${PYSITELIB}/parsedatetime/__init__.py
 ${PYSITELIB}/parsedatetime/__init__.pyc
 ${PYSITELIB}/parsedatetime/__init__.pyo
@@ -30,6 +32,9 @@ ${PYSITELIB}/parsedatetime/pdt_locales/en_US.pyo
 ${PYSITELIB}/parsedatetime/pdt_locales/es.py
 ${PYSITELIB}/parsedatetime/pdt_locales/es.pyc
 ${PYSITELIB}/parsedatetime/pdt_locales/es.pyo
+${PYSITELIB}/parsedatetime/pdt_locales/fr_FR.py
+${PYSITELIB}/parsedatetime/pdt_locales/fr_FR.pyc
+${PYSITELIB}/parsedatetime/pdt_locales/fr_FR.pyo
 ${PYSITELIB}/parsedatetime/pdt_locales/icu.py
 ${PYSITELIB}/parsedatetime/pdt_locales/icu.pyc
 ${PYSITELIB}/parsedatetime/pdt_locales/icu.pyo

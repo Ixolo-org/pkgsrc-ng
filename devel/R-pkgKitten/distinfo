@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2024/10/19 21:55:28 mef Exp $
+
+BLAKE2s (R/pkgKitten_0.2.4.tar.gz) = e63b892f2441c550f065a9cbe28dd2ec1c527a9971ea8d7a16e3725f3b8dc73d
+SHA512 (R/pkgKitten_0.2.4.tar.gz) = de30e822afcc5c7b99aba10cba4329206ec20ee3626f241000f2e43c2b85215e7dddbebe394eb843ce6cba587d46e7cdff19a057e80713729c861b4d87f8195d
+Size (R/pkgKitten_0.2.4.tar.gz) = 11381 bytes

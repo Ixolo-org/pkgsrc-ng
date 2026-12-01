@@ -1,19 +1,16 @@
-# $NetBSD: Makefile,v 1.31 2016/08/19 06:17:43 richard Exp $
+# $NetBSD: Makefile,v 1.61 2026/08/28 08:33:36 adam Exp $
 
-DISTNAME=	simplejson-3.8.2
+DISTNAME=	simplejson-4.1.2
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
-CATEGORIES=	converters
+CATEGORIES=	converters python
 MASTER_SITES=	${MASTER_SITE_PYPI:=s/simplejson/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://undefined.org/python/#simplejson
-COMMENT=	Simplejson is a simple, fast, extensible JSON encoder/decoder
+HOMEPAGE=	https://github.com/simplejson/simplejson
+COMMENT=	Simple, fast, complete and extensible JSON encoder/decoder
 LICENSE=	mit
 
-USE_LANGUAGES=	c
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
 
-do-test:
-	cd ${WRKSRC} && ${PYTHONBIN} setup.py test -q
-
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

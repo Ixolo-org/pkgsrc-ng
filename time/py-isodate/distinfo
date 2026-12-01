@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/02 23:31:44 agc Exp $
+$NetBSD: distinfo,v 1.8 2024/10/14 09:58:31 adam Exp $
 
-SHA1 (isodate-0.5.1.tar.gz) = b4ee406451fbc95cf12beac368a7155704c52635
-RMD160 (isodate-0.5.1.tar.gz) = b8d10643027b172f6841d255ab086085bdc70b42
-SHA512 (isodate-0.5.1.tar.gz) = 8bc1006a1d3aa03fc69885415f2acc18efde870d1c8e5ac9741672b2818983fabb781d853766105298fc55d187add20f4e3a4bf33966fc5b9d5f5ca08dc77748
-Size (isodate-0.5.1.tar.gz) = 26859 bytes
+BLAKE2s (isodate-0.7.2.tar.gz) = bc6a81e926d72b16dee9be10b1532da8af9a561805264fb93463df0d93978120
+SHA512 (isodate-0.7.2.tar.gz) = 6361ff91b797c1b925de3c97d53b3d521534f2d81a87b724f32da83238b8458feccf3805971e6b4e1986440b6bb9c47cb707499d340de79214dfc135336f9235
+Size (isodate-0.7.2.tar.gz) = 29705 bytes

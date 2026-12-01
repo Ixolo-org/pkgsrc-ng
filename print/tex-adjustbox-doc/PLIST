@@ -1,5 +1,15 @@
-@comment $NetBSD: PLIST,v 1.1 2015/04/21 22:36:37 markd Exp $
-share/texmf-dist/doc/latex/adjustbox/README
+@comment $NetBSD: PLIST,v 1.3 2023/04/01 10:08:03 markd Exp $
+share/texmf-dist/doc/latex/adjustbox/DEPENDS.txt
+share/texmf-dist/doc/latex/adjustbox/README.txt
 share/texmf-dist/doc/latex/adjustbox/adjcalc.pdf
 share/texmf-dist/doc/latex/adjustbox/adjustbox.pdf
+share/texmf-dist/doc/latex/adjustbox/box.tex
+share/texmf-dist/doc/latex/adjustbox/compare.tex
+share/texmf-dist/doc/latex/adjustbox/margin.tex
+share/texmf-dist/doc/latex/adjustbox/margin2.tex
+share/texmf-dist/doc/latex/adjustbox/trim.tex
+share/texmf-dist/doc/latex/adjustbox/trim2.tex
+share/texmf-dist/doc/latex/adjustbox/trim3.tex
 share/texmf-dist/doc/latex/adjustbox/trimclip.pdf
+share/texmf-dist/doc/latex/adjustbox/viewport.tex
+share/texmf-dist/doc/latex/adjustbox/viewport2.tex

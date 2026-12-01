@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.3 2015/11/03 03:29:10 agc Exp $
+$NetBSD: distinfo,v 1.18 2025/11/24 12:52:24 adam Exp $
 
-SHA1 (macholib-1.7.tar.gz) = a8d37064bca3566f9c86531e6922a1e898193754
-RMD160 (macholib-1.7.tar.gz) = 51378b1034b4a73a2f5ed51fa6bf0072fb66a71b
-SHA512 (macholib-1.7.tar.gz) = a58788f604b63ae19ca362d4b3eb6183b1c1aca560a552bd6251549b317dd562c273f0a56a7502c0b0bc5c016aaf3abe059726c8b8c8b23ecad52e61baad12e7
-Size (macholib-1.7.tar.gz) = 475657 bytes
+BLAKE2s (macholib-1.16.4.tar.gz) = c6a14bb860813f2eb207e84a77076095b2b3cc3e6e59c43378918227e9a84f76
+SHA512 (macholib-1.16.4.tar.gz) = 3223ceaf9f1c6149caa84434c1478ba65ec4e950b72c3bd9ad09a593c707f7050b2d1d95f36799856dbc410122e810a93a77b00425117aa37bf3cf9a90ca188a
+Size (macholib-1.16.4.tar.gz) = 59427 bytes

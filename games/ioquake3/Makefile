@@ -1,34 +1,71 @@
-# $NetBSD: Makefile,v 1.6 2016/07/16 00:10:33 markd Exp $
+# $NetBSD: Makefile,v 1.49 2026/09/02 19:02:12 wiz Exp $
 #
 
-DISTNAME=	ioquake3-1.36
-PKGREVISION=	2
+DISTNAME=	ioquake3-1.36.20200125
+PKGREVISION=	37
 CATEGORIES=	games
-MASTER_SITES=	http://ioquake3.org/files/1.36/
-EXTRACT_SUFX=	.tar.bz2
+MASTER_SITES=	${MASTER_SITE_GITHUB:=ioquake/}
+GITHUB_PROJECT=	ioq3
+GITHUB_TAG=	daae32ddfdab2172a628072ed3ff7dd1fc1563fe
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	http://www.ioquake3.org/
 COMMENT=	Open source Quake 3 distribution
+LICENSE=	gnu-gpl-v2
 
-USE_TOOLS+=	gmake
+USE_TOOLS+=	gmake pkg-config
 BUILD_TARGET=	release
+INSTALL_TARGET=	copyfiles
 
-do-install:
-	${INSTALL_DATA_DIR} ${DESTDIR}${PREFIX}/lib/ioquake3
-	cd ${WRKSRC} && ${GMAKE} copyfiles COPYDIR=${DESTDIR}${PREFIX}/lib/ioquake3
+MAKE_FLAGS+=	COPYDIR=${DESTDIR}${PREFIX}/lib/ioquake3
+MAKE_FLAGS+=	PKG_CONFIG=${TOOLS_PATH.pkg-config:Q}
+MAKE_FLAGS+=	USE_INTERNAL_LIBS=0
+MAKE_FLAGS+=	USE_OPENAL=0
+MAKE_FLAGS+=	USE_RENDERER_DLOPEN=0
 
-.include "../../mk/bsd.prefs.mk"
+# causes hang on game exit, needs investigating...
+MAKE_FLAGS+=	USE_VOIP=0
 
-.if ${OPSYS} == "NetBSD" && ${MACHINE_CPU:U} == "arm"
-QUAKE_ARCH!=	uname -m
+# build only the original renderer for now
+MAKE_FLAGS+=	BUILD_RENDERER_OPENGL2=0
+
+.include "arch.mk"
+
+MAKE_FLAGS+=	COMPILE_ARCH=${QUAKE_ARCH:Q}
+
+.if ${SHLIB_TYPE} == "dylib"
+PLIST_SUBST+=	SO_EXT="dylib"
 .else
-QUAKE_ARCH=	${MACHINE_ARCH}
+PLIST_SUBST+=	SO_EXT="so"
+.endif
+
+.if ${OPSYS} == "Darwin" && ${OPSYS_VERSION} < 100700
+MAKE_FLAGS+=	MACOSX_VERSION_MIN=10.4
 .endif
 
 PLIST_SUBST+=	QUAKE_ARCH=${QUAKE_ARCH:Q}
 
-.include "../../audio/openal-soft/buildlink3.mk"
-.include "../../devel/SDL/buildlink3.mk"
-.include "../../graphics/MesaLib/buildlink3.mk"
+# recursive error after: VM_CompileX86: mprotect failed
+NOT_PAX_MPROTECT_SAFE+=	lib/ioquake3/ioq3ded.${QUAKE_ARCH}
+NOT_PAX_MPROTECT_SAFE+=	lib/ioquake3/ioquake3.${QUAKE_ARCH}
+
+INSTALLATION_DIRS+=	bin
+INSTALLATION_DIRS+=	${PKGMANDIR}/man6
+INSTALLATION_DIRS+=	lib/ioquake3
+
+post-install:
+.for prog in ioquake3 ioq3ded
+	${LN} -sf ${DESTDIR}${PREFIX}/lib/ioquake3/${prog}.${QUAKE_ARCH} \
+	    ${DESTDIR}${PREFIX}/bin/${prog}
+	${INSTALL_MAN} ${FILESDIR}/${prog}.6 \
+	    ${DESTDIR}${PREFIX}/${PKGMANDIR}/man6
+.endfor
+
+.include "../../audio/opusfile/buildlink3.mk"
+.include "../../audio/libvorbis/buildlink3.mk"
+.include "../../devel/SDL2/buildlink3.mk"
+.include "../../devel/zlib/buildlink3.mk"
+.include "../../multimedia/libogg/buildlink3.mk"
+.include "../../www/curl/buildlink3.mk"
+.include "../../mk/jpeg.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

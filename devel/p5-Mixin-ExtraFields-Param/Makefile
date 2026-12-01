@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.10 2016/06/08 19:23:09 wiz Exp $
+# $NetBSD: Makefile,v 1.22 2026/07/16 19:02:47 wiz Exp $
 #
 
-DISTNAME=	Mixin-ExtraFields-Param-0.021
+DISTNAME=	Mixin-ExtraFields-Param-0.022
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	2
+PKGREVISION=	3
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/R/RJ/RJBS/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Mixin-ExtraFields-Param/
+HOMEPAGE=	https://metacpan.org/release/Mixin-ExtraFields-Param
 COMMENT=	Perl 5 module to make your class provide a familiar "param" method
 LICENSE=	${PERL5_LICENSE}
 

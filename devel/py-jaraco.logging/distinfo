@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2025/07/01 05:58:29 adam Exp $
+
+BLAKE2s (jaraco_logging-3.4.0.tar.gz) = 185e9d2649619aec18903f9b8cc870eadb3b72b9dca37b64344ce36e67b2ed1b
+SHA512 (jaraco_logging-3.4.0.tar.gz) = 3b2dfb85539e4a24bcf7db927b20922fd3c23565a92a93347983f9c9604b205c2aa90bea5c7e2c7bf9fd920887e86220a3b7cf6730531844aab66b73ebaf9593
+Size (jaraco_logging-3.4.0.tar.gz) = 10368 bytes

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.7 2016/06/19 20:44:23 wiz Exp $
+$NetBSD: distinfo,v 1.14 2026/08/23 07:40:58 wiz Exp $
 
-SHA1 (confuse-3.0.tar.gz) = f212b31464b3ac24e783f374af8f8055e47c427b
-RMD160 (confuse-3.0.tar.gz) = 8a92bf3a9f7d4f9692ecb38359deff1eb9e0a2ff
-SHA512 (confuse-3.0.tar.gz) = e2e01b7f259b934681a86594b37755bbc87a84ebcd83fe500ab4b405152187551391a94f2474cfac5f0f2740273c144c2d9294fce912f88e595a985b9356f9e8
-Size (confuse-3.0.tar.gz) = 110565 bytes
+BLAKE2s (confuse-3.4.tar.gz) = e27d68b8ad8e5296526e335ce2cd76868faf2080b3e7a1198b8687dbeb4c905f
+SHA512 (confuse-3.4.tar.gz) = 3d803c0296454e8b3c03bd5d391859a00e805d351ed94296cfac39f3a5524aaf1907d25b3fa711f8bd71de92d44d55cbc10d934d480c01f39f324ef81a39e4cc
+Size (confuse-3.4.tar.gz) = 1028703 bytes

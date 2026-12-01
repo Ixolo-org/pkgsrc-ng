@@ -1,17 +1,19 @@
-# $NetBSD: Makefile,v 1.11 2015/01/01 08:23:53 dholland Exp $
+# $NetBSD: Makefile,v 1.18 2026/07/08 10:10:21 adam Exp $
 
-DISTNAME=	libdiscid-0.6.1
+DISTNAME=	libdiscid-0.7.0
 CATEGORIES=	audio
-MASTER_SITES=	http://ftp.musicbrainz.org/pub/musicbrainz/libdiscid/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=metabrainz/}
+GITHUB_RELEASE=	v${PKGVERSION_NOREV}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://musicbrainz.org/doc/libdiscid
+HOMEPAGE=	https://musicbrainz.org/doc/libdiscid
 COMMENT=	Library for creating MusicBrainz DiscIDs
 LICENSE=	gnu-lgpl-v2.1
 
-GNU_CONFIGURE=	yes
 USE_LIBTOOL=	yes
-USE_TOOLS+=	pkg-config gmake
+USE_TOOLS+=	gmake
+GNU_CONFIGURE=	yes
+TEST_TARGET=	check
 
 PKGCONFIG_OVERRIDE+=	libdiscid.pc.in
 

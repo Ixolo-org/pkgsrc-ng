@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2026/09/06 10:05:13 markd Exp $
+
+BLAKE2s (kidletime-6.29.0.tar.xz) = 45602ed3a353fcb0170fa543e325274a5211640184ed3e0f0eb981bbb736e1a0
+SHA512 (kidletime-6.29.0.tar.xz) = 15afc9e831fd62450dab0ce9ab0ef0b17a21a822c0b89bc0aed45ba6b3e7105cd65cae2e655c9442da6031d96cfb703228f3e427489945b34f373a047132d729
+Size (kidletime-6.29.0.tar.xz) = 30796 bytes

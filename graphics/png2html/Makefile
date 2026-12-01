@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.34 2016/08/03 10:22:55 adam Exp $
-#
+# $NetBSD: Makefile,v 1.49 2026/09/02 19:02:51 wiz Exp $
 
 DISTNAME=	png2html-1.1
-PKGREVISION=	19
+PKGREVISION=	32
 CATEGORIES=	graphics www
-MASTER_SITES=	http://www.engr.mun.ca/~holden/
+#MASTER_SITES=	http://www.engr.mun.ca/~holden/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.engr.mun.ca/~holden/png2html.html
+#HOMEPAGE=	http://www.engr.mun.ca/~holden/png2html.html
 COMMENT=	Takes a PNG image and transforms it to a web page
 
 FIX_RPATH+=	CFLAGS
@@ -22,6 +21,12 @@ do-install:
 	${INSTALL_MAN} ${WRKSRC}/README ${DESTDIR}${PREFIX}/share/doc/png2html
 	${INSTALL_MAN} ${WRKSRC}/CHANGES ${DESTDIR}${PREFIX}/share/doc/png2html
 	${INSTALL_PROGRAM} ${WRKSRC}/png2html ${DESTDIR}${PREFIX}/bin
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../graphics/gd/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

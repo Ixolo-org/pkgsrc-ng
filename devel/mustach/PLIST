@@ -1,0 +1,12 @@
+@comment $NetBSD: PLIST,v 1.4 2024/01/30 13:39:40 sjmulder Exp $
+bin/mustach
+include/mustach/mustach-cjson.h
+include/mustach/mustach-jansson.h
+include/mustach/mustach-json-c.h
+include/mustach/mustach-wrap.h
+include/mustach/mustach.h
+lib/libmustach.so
+lib/libmustach.so.1
+lib/libmustach.so.1.2
+lib/pkgconfig/libmustach.pc
+man/man1/mustach.1

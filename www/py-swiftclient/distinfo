@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2026/09/10 12:10:27 adam Exp $
+
+BLAKE2s (python_swiftclient-4.11.0.tar.gz) = 9827a8f985d1c0f03971400daf72a9e1c618759b33b2fc87a1013adfd25c0042
+SHA512 (python_swiftclient-4.11.0.tar.gz) = c6a51703159b8bd57136f68ddc1c45aece3899039a8b5f8cb7f847f27f1588375d71947fca9f1337fc08b498f7037eec0091f6ce124bb5787feef5d5fb714540
+Size (python_swiftclient-4.11.0.tar.gz) = 210953 bytes

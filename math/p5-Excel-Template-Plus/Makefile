@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.13 2016/06/08 19:24:01 wiz Exp $
+# $NetBSD: Makefile,v 1.25 2026/07/16 19:04:11 wiz Exp $
 
 DISTNAME=	Excel-Template-Plus-0.06
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	1
+PKGREVISION=	11
 CATEGORIES=	math perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Excel/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Excel-Template-Plus/
+HOMEPAGE=	https://metacpan.org/release/Excel-Template-Plus
 COMMENT=	Extension to the Excel::Template module
 LICENSE=	${PERL5_LICENSE}
 
@@ -19,7 +19,7 @@ DEPENDS+=	p5-Spreadsheet-ParseExcel-[0-9]*:../../math/p5-Spreadsheet-ParseExcel
 DEPENDS+=	p5-Template-Toolkit-[0-9]*:../../www/p5-Template-Toolkit
 DEPENDS+=	p5-Test-Deep-[0-9]*:../../devel/p5-Test-Deep
 
-BUILD_DEPENDS+=	p5-Test-Exception>=0.21:../../devel/p5-Test-Exception
+TOOL_DEPENDS+=	p5-Test-Exception>=0.21:../../devel/p5-Test-Exception
 
 USE_LANGUAGES=		# empty
 PERL5_PACKLIST=		auto/Excel/Template/Plus/.packlist

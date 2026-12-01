@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.25 2026/08/04 14:24:57 taca Exp $
+
+BLAKE2s (zeitwerk-2.8.3.gem) = d20430ad4d2ce18b7525cb6f0dc66939fde0eef22e4d5183b3af4d40f8e50171
+SHA512 (zeitwerk-2.8.3.gem) = 3994bc0d79f281dbace2b36ad62a3fe6b487a0d54f738ea6c8f56e34147de2436ea35131103dcafdbcd83f9ae49a39cb081b7258e4bcf32d989aa08f5af3b7c3
+Size (zeitwerk-2.8.3.gem) = 44032 bytes

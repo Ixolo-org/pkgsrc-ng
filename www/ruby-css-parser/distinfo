@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.13 2015/11/04 02:47:33 agc Exp $
+$NetBSD: distinfo,v 1.41.2.1 2026/11/11 10:44:23 maya Exp $
 
-SHA1 (css_parser-1.3.7.gem) = 522e30f7ceac8c78b006f2b46ec8346fdc0c2ff1
-RMD160 (css_parser-1.3.7.gem) = 4e0ae97cac6a3c408ef1acdcdc0eff8e36e61293
-SHA512 (css_parser-1.3.7.gem) = 5c03067a7e5b9e4519ca1c6ab12e8e207b70c6c192f575e9568cd1b4e598ede4af6c93f1ce0d92dd88f8ab0a660ce459dbdcd92f0b508420876e486ef15550c4
-Size (css_parser-1.3.7.gem) = 16384 bytes
+BLAKE2s (css_parser-3.4.0.gem) = e6a08292cab35ef386618fc20c97a6968996d1bd4186c0d2ff672f91f4f370a0
+SHA512 (css_parser-3.4.0.gem) = cf90b6ff0cf37ac72aecc934cf236de76fae1d00873033d7937543adc22379b6ea774a8dbfbd7f63cca9f7f6ef4fdf09e63d29207ffd37c6b01128621f0455f5
+Size (css_parser-3.4.0.gem) = 25600 bytes

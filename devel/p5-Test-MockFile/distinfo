@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2025/11/15 13:37:23 wen Exp $
+
+BLAKE2s (Test-MockFile-0.037.tar.gz) = 877b9ac3411826113d27b1521f08322c6aadb1e111f5bb4fd018b82261fedb73
+SHA512 (Test-MockFile-0.037.tar.gz) = c8b61d17101f9022ddd49870473c8360164a1ac402db9922d021f6a437ede3f1ff55245b31e8bc33f72079afbc5d942055a0919ef0633eb127ad987975f9cf02
+Size (Test-MockFile-0.037.tar.gz) = 58875 bytes

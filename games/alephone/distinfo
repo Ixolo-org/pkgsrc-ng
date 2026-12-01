@@ -1,7 +1,12 @@
-$NetBSD: distinfo,v 1.9 2015/11/03 20:56:42 agc Exp $
+$NetBSD: distinfo,v 1.13 2025/10/02 11:19:51 adam Exp $
 
-SHA1 (AlephOne-20120514.tar.bz2) = 6663237654a6fb9876254ea0f29cf264528b1da6
-RMD160 (AlephOne-20120514.tar.bz2) = eebeb14bbd43574530d67d0a48b0dde7b7db3edc
-SHA512 (AlephOne-20120514.tar.bz2) = 71e54341221485765b63c7c723f95e04d41c8e2cecf6bc3f885efc178f4c75fd88cdffe703c4bf41a5e7101fd8cef33797d00cd249e211b7de1b22fc639b4278
-Size (AlephOne-20120514.tar.bz2) = 4716348 bytes
-SHA1 (patch-Source__Files_Lua_lua__templates.h) = ee38b9aed311958750845e52ce2cb14969f2ee4e
+BLAKE2s (AlephOne-20250829.tar.bz2) = 27fe5d34615fded9aab7b813881a969087419efdf81d7a2e054311f8fae40a92
+SHA512 (AlephOne-20250829.tar.bz2) = 6f4d859c39a026a088123676dbe79f63c808c97937ff8b661ea557cd9a61f73678e85b321e392abf62d310bf122e03c964fc408d2e93c645394703eff370a4f3
+Size (AlephOne-20250829.tar.bz2) = 6055610 bytes
+SHA1 (patch-Source__Files_Network_NetworkInterface.cpp) = 1ffd8adc0fb6f0ea77279eae33460a1218017549
+SHA1 (patch-Source__Files_Network_NetworkInterface.h) = 66a3a6b0495955e4429f45b1f6261d13230e97a7
+SHA1 (patch-Source__Files_RenderMain_OGL__Headers.h) = 814a90cc8b4998385eba04fb07d5c5a5bf98f158
+SHA1 (patch-Source__Files_RenderMain_OGL__Render.cpp) = 79249e5a1756a71d214b0c54501868155dfa6d80
+SHA1 (patch-Source__Files_RenderMain_OGL__Setup.cpp) = e6feda9aa47ce52b9d46a31a1a96364f8a0ad540
+SHA1 (patch-Source__Files_RenderOther_screen.cpp) = aed5d2d222729d182f2e4dece08b5420beaa1229
+SHA1 (patch-configure) = b2bf45d4f97b3b2226ba458a006762357e859e6e

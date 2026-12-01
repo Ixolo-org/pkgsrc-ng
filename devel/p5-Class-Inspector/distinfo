@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.11 2015/11/03 03:28:02 agc Exp $
+$NetBSD: distinfo,v 1.17 2021/10/26 10:16:12 nia Exp $
 
-SHA1 (Class-Inspector-1.28.tar.gz) = 65db163ee3b1147afad55b2cc9148ec106356ecd
-RMD160 (Class-Inspector-1.28.tar.gz) = d50ef0aff1cd0565a4908bfa713acf1c766b3c5d
-SHA512 (Class-Inspector-1.28.tar.gz) = ef7447ffcc5c63b14708e8e32f9938d70ac9d587edd9b738b45a156608ed3080fce3275cdbe470e22d76873d3a27a182c6c7006f490174b1ea6bdadbad524ca0
-Size (Class-Inspector-1.28.tar.gz) = 39816 bytes
+BLAKE2s (Class-Inspector-1.36.tar.gz) = 0be756b4af5e0c090c485f019b4f84878d838fae1e75a3052905fae9adec84ad
+SHA512 (Class-Inspector-1.36.tar.gz) = 488fcdbc9d135ed833331b0d5feb452997f35400b185341be69996438c278961eeb543648a629940765e779ca5cc87c5c3aa2c61a7fac12d2ecf6c599b68715a
+Size (Class-Inspector-1.36.tar.gz) = 27412 bytes

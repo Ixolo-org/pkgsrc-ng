@@ -1,16 +1,16 @@
-# $NetBSD: Makefile,v 1.43 2016/05/03 11:40:07 prlw1 Exp $
+# $NetBSD: Makefile,v 1.92 2026/09/02 19:03:59 wiz Exp $
 
-PKGREVISION= 3
+PKGREVISION= 1
 .include "Makefile.common"
 
-# introspection Makefile uses GNUisms
-USE_TOOLS+=	gmake
-# configure flag is broken in at least 0.1.13
-# http://phabricator.freedesktop.org/T127
-#CONFIGURE_ARGS+= --without-gstreamer
-CONFIGURE_ARGS+=	have_gst_check=no
+TOOL_DEPENDS+=	glib2-introspection>=0:../../devel/glib2-introspection
 
-PKGCONFIG_OVERRIDE+=	nice/nice.pc.in
+PKGCONFIG_OVERRIDE+=		output/meson-private/nice.pc
+PKGCONFIG_OVERRIDE_STAGE=	pre-install
 
+MESON_ARGS+=	-Dgupnp=enabled
+MESON_ARGS+=	-Dgstreamer=disabled
+
+BUILDLINK_DEPMETHOD.gobject-introspection=	build
 .include "../../devel/gobject-introspection/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

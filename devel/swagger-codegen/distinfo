@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.31 2025/09/05 14:27:35 schmonz Exp $
+
+BLAKE2s (swagger-codegen-cli-3.0.72.jar) = 9413b714ee715e05c8df28c988488fd17d0cfb31175aebb863fb34dae7b55be9
+SHA512 (swagger-codegen-cli-3.0.72.jar) = e9c56d93ebaf7aee7c0aee39d371722df7710c9621689dd5ac785b85abb3f1d4beefecf763d7ad90328bb6c0ba17cd17ca405fafe6a47fa5107ca195d594656f
+Size (swagger-codegen-cli-3.0.72.jar) = 23112712 bytes

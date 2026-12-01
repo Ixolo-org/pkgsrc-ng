@@ -1,0 +1,1 @@
+bin/jupyter-notebook @PREFIX@/bin/jupyter-notebook-@PYVERSSUFFIX@

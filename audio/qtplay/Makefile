@@ -1,17 +1,16 @@
-# $NetBSD: Makefile,v 1.6 2016/04/20 12:10:30 nros Exp $
-#
+# $NetBSD: Makefile,v 1.8 2026/02/01 09:05:31 wiz Exp $
 
 DISTNAME=	qtplay1.3.1
 PKGNAME=	${DISTNAME:S/qtplay/qtplay-/}
 CATEGORIES=	audio
-MASTER_SITES=	http://rainbowflight.googlepages.com/#qtplay
+#MASTER_SITES=	http://rainbowflight.googlepages.com/#qtplay
 
 MAINTAINER=	schmonz@NetBSD.org
-HOMEPAGE=	http://rainbowflight.googlepages.com/
+#HOMEPAGE=	http://rainbowflight.googlepages.com/
 COMMENT=	QuickTime command-line player
 LICENSE=	modified-bsd
 
-ONLY_FOR_PLATFORM=	Darwin-*-*
+ONLY_FOR_PLATFORM=	Darwin-[0-9].*-* Darwin-1[012345].*-*
 
 WRKSRC=			${WRKDIR}
 

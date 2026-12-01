@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.8 2026/03/29 03:52:04 markd Exp $
+
+BLAKE2s (fvextra.doc.r78296.tar.xz) = 4b25536dd021776b17eab1664ad9fae46ff2ecd634f06a68cd2c7fd3d4575536
+SHA512 (fvextra.doc.r78296.tar.xz) = e3495d3b0a3130e687e7b021609516e277fd21eaa69bf229a75d8cf3c3eb21e8a57a719c0734d86157584a46b06e446eafa059e5f886d5cbfaa7ef41a6be8283
+Size (fvextra.doc.r78296.tar.xz) = 908360 bytes

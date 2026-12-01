@@ -1,8 +1,8 @@
-# $NetBSD: Makefile,v 1.31 2014/02/16 01:36:31 wiedi Exp $
+# $NetBSD: Makefile,v 1.39 2025/05/13 11:27:23 nia Exp $
 #
 
 DISTNAME=		matchbox-panel-0.9.2
-PKGREVISION=		12
+PKGREVISION=		16
 CATEGORIES=		x11
 MASTER_SITES=		http://matchbox-project.org/sources/matchbox-panel/0.9/
 EXTRACT_SUFX=		.tar.bz2
@@ -23,13 +23,12 @@ CONFIGURE_ARGS+=	--enable-nls
 
 CFLAGS.SunOS+=		-Du_int64_t=uint64_t
 
+MAKE_ENV+=		PKGLOCALEDIR=${PKGLOCALEDIR}
+
 .include "../../mk/bsd.prefs.mk"
 
 PLIST_VARS=		apm
-.if ${OPSYS} == "DragonFly" || \
-    ${OPSYS} == "NetBSD" && ${MACHINE_ARCH} == "x86_64"
-# Nada
-.else
+.if exists(/usr/include/apm.h) || exists(/usr/include/machine/apmvar.h)
 PLIST.apm=		yes
 .endif
 

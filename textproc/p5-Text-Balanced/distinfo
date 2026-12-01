@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.10 2015/11/04 01:59:50 agc Exp $
+$NetBSD: distinfo,v 1.14 2022/09/11 14:21:05 wen Exp $
 
-SHA1 (Text-Balanced-2.03.tar.gz) = 5a3664d9871a417a068ce36d47f8f197af68ba95
-RMD160 (Text-Balanced-2.03.tar.gz) = 32ed758f6931de0afe83f7cf03bf74b921c2bba6
-SHA512 (Text-Balanced-2.03.tar.gz) = 28eb95e157e8fe95fcc9395a18ec0a8af188bc99124a018e74f12f5b6e913a413098c0bed7da621c4c6a775bd7d2bb90bc04dfbcf662c45bd4d37742beff090a
-Size (Text-Balanced-2.03.tar.gz) = 48773 bytes
+BLAKE2s (Text-Balanced-2.06.tar.gz) = 88f442cc10166487da21cf459a73100f559a260ae32def6ec32287fc3582409a
+SHA512 (Text-Balanced-2.06.tar.gz) = 17596fb86bb5918390a2a9585dd2ec5312a776ac4e2e28617efe311269f50534e35741c6c4a9162e00b19d6a47f0fe1afa7a65c3861bdcb5412bcdcf5463df62
+Size (Text-Balanced-2.06.tar.gz) = 43693 bytes

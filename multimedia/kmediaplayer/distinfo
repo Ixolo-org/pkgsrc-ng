@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.8 2024/06/07 23:55:46 markd Exp $
+
+BLAKE2s (kmediaplayer-5.116.0.tar.xz) = 3f8c9952fcc5feebcfca8f407aff63078e090303cf34e07c5a619b379bc69ce8
+SHA512 (kmediaplayer-5.116.0.tar.xz) = b5a200211212e74b3f212ac92a8a98718e3d76889cd166db83b500eed570149cb408a2ca3399a5f4d1964ae3b2088d8c16395f2c71c4bd451b4c498920d6df89
+Size (kmediaplayer-5.116.0.tar.xz) = 9952 bytes

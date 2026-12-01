@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.1.1.1 2011/01/08 20:40:33 markd Exp $
+# $NetBSD: buildlink3.mk,v 1.5 2023/08/14 18:01:26 tnn Exp $
 
 BUILDLINK_TREE+=	libuuid
 

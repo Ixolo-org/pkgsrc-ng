@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.17 2026/08/04 14:13:41 taca Exp $
+
+BLAKE2s (concurrent-ruby-1.3.8.gem) = 3d90e66e35e59b5a6420ad5656162acb88dd665c373f9e0d8a36343e9dc9dfcc
+SHA512 (concurrent-ruby-1.3.8.gem) = 3275bfb37fd9268b83382e34047b73f9ad03be15f1361133cfadff77216cab9e9cb5e3e0c6133709fb2b3ebdd330850fb4e64ccbf4e1d74ecf351be82b02c20f
+Size (concurrent-ruby-1.3.8.gem) = 350720 bytes

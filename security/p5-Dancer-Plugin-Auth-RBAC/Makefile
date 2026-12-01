@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.6 2016/06/08 19:24:22 wiz Exp $
+# $NetBSD: Makefile,v 1.18 2026/07/16 19:04:47 wiz Exp $
 #
 
 DISTNAME=		Dancer-Plugin-Auth-RBAC-1.110720
-PKGNAME=		p5-$(DISTNAME:S/110720/110.720/)
-PKGREVISION=		3
+PKGNAME=		p5-${DISTNAME:S/110720/110.720/}
+PKGREVISION=		13
 CATEGORIES=		security www perl5
 MASTER_SITES=		${MASTER_SITE_PERL_CPAN:=Dancer/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://search.cpan.org/dist/Dancer-Plugin-Auth-RBAC/
+HOMEPAGE=		https://metacpan.org/release/Dancer-Plugin-Auth-RBAC
 COMMENT=		Dancer Authentication, Security and Role-Based Access Control Framework
 LICENSE=		${PERL5_LICENSE}
 

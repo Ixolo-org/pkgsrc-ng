@@ -1,22 +1,24 @@
-# $NetBSD: Makefile,v 1.30 2016/07/09 06:38:19 wiz Exp $
+# $NetBSD: Makefile,v 1.53 2026/09/02 19:02:25 wiz Exp $
 
-DISTNAME=	xscorch-0.2.0
-PKGREVISION=	11
+DISTNAME=	xscorch_0.2.1.orig
+PKGNAME=	${DISTNAME:S/_/-/1:S/.orig//1}
+PKGREVISION=	17
 CATEGORIES=	games
-MASTER_SITES=	http://www.xscorch.org/releases/
+MASTER_SITES=	${MASTER_SITE_DEBIAN:=pool/main/x/xscorch/}
 
 MAINTAINER=	snj@NetBSD.org
-HOMEPAGE=	http://www.xscorch.org/
+HOMEPAGE=	https://web.archive.org/web/20200117143419/http://www.xscorch.org/
 COMMENT=	Multiplayer tank shoot-em-up
+LICENSE=	gnu-gpl-v2
+
+WRKSRC=		${WRKDIR}/${PKGNAME_NOREV}
 
 USE_LIBTOOL=		YES
-USE_TOOLS+=		perl
+USE_TOOLS+=		perl pkg-config
 GNU_CONFIGURE=		YES
-
-CONFIGURE_ARGS+=	--without-gnome
 
 .include "../../audio/libmikmod/buildlink3.mk"
 .include "../../mk/readline.buildlink3.mk"
-.include "../../x11/gtk/buildlink3.mk"
+.include "../../x11/gtk2/buildlink3.mk"
 .include "../../x11/libXpm/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

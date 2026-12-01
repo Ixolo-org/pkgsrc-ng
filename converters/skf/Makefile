@@ -1,15 +1,15 @@
-# $NetBSD: Makefile,v 1.55 2016/07/09 06:37:57 wiz Exp $
+# $NetBSD: Makefile,v 1.62 2026/02/08 10:56:31 wiz Exp $
 
 DISTNAME=	skf_${VERSION}.4
 VERSION=	2.00
 PKGNAME=	${DISTNAME:S/_/-/}
-PKGREVISION=	1
+PKGREVISION=	6
 CATEGORIES=	japanese converters
 MASTER_SITES=	${MASTER_SITE_OSDN:=skf/64426/}
 EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://osdn.jp/projects/skf/
+#HOMEPAGE=	http://osdn.jp/projects/skf/
 COMMENT=	Simple Kanji Filter - i18n kanji converter
 #LICENSE=	modified-bsd # some files are derived from...see ${WRKSRC}/copyright
 # 		and ${PREFIX}/share/doc/skf/copyright
@@ -24,7 +24,7 @@ MAKE_JOBS_SAFE=		no
 
 REPLACE_PERL=	scripts/parse_uni.p
 
-PLIST_SUBST+=	VERSION=${VERSION}
+PLIST_SUBST+=		VERSION=${VERSION}
 PRINT_PLIST_AWK+=	{gsub(/${VERSION}/, "$${VERSION}");}
 
 .include "../../converters/libiconv/buildlink3.mk"

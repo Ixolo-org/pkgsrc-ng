@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.25 2015/04/25 14:23:01 tnn Exp $
+# $NetBSD: Makefile,v 1.30 2025/01/06 21:49:15 ktnb Exp $
 
 DISTNAME=	Maelstrom-3.0.6
 PKGNAME=	maelstrom-sdl-3.0.6
-PKGREVISION=	1
+PKGREVISION=	2
 CATEGORIES=	games x11
 MASTER_SITES=	http://www.libsdl.org/projects/Maelstrom/src/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.libsdl.org/projects/Maelstrom/
+HOMEPAGE=	https://www.libsdl.org/projects/Maelstrom/
 COMMENT=	High resolution version of Asteroids (SDL version)
 
 LICENSE=	gnu-gpl-v2
@@ -17,6 +17,9 @@ CONFLICTS=		maelstrom-x11-[0-9]* maelstrom-[0-9]*
 GNU_CONFIGURE=		YES
 USE_LANGUAGES=		c c++
 USE_GAMESGROUP=		yes
+
+# Fails with C++14 default language.
+FORCE_CXX_STD=		c++03
 
 MAKE_ENV+=		CP=${CP:Q}
 LIBS.SunOS+=		-lsocket -lnsl
@@ -37,7 +40,7 @@ SCOREDIR=		${VARBASE}/games
 SCOREFILE=		${SCOREDIR}/Maelstrom-Scores
 ORIGSCOREFILE=		${PREFIX}/share/Maelstrom/Maelstrom-Scores
 REQD_FILES_PERMS+=	${ORIGSCOREFILE} ${SCOREFILE} ${SCOREFILE_PERMS}
-CFLAGS+=		-DMAELSTROM_SCOREDIR=\"${SCOREDIR:Q}\"
+CFLAGS+=		-DMAELSTROM_SCOREDIR=\"${SCOREDIR}\"
 BUILD_DEFS+=		VARBASE SCOREFILE
 
 post-install:

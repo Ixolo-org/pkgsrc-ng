@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.7 2015/11/03 20:44:49 agc Exp $
+$NetBSD: distinfo,v 1.11 2021/10/26 10:27:41 nia Exp $
 
-SHA1 (tex-cm-32865/cm.tar.xz) = 85856ebc7c404954d49f0bc95125a4d01f69b67b
-RMD160 (tex-cm-32865/cm.tar.xz) = f6559c1b8a1da6466e9f46013aa6f374a89a60a8
-SHA512 (tex-cm-32865/cm.tar.xz) = a110eb35cbd4d0dd9aeb7c6741d2842c306bb002f46126b3c5151fdcad0a7c82ec5e983d3378cffb88e1cd47fd51c3f09403e17262cedd2ceac88001cc47a394
-Size (tex-cm-32865/cm.tar.xz) = 239460 bytes
+BLAKE2s (tex-cm-49028/cm.tar.xz) = 70d464262bc7566087a8a83d1256e3391cc57a6883d23b7704be4a1c26c719b7
+SHA512 (tex-cm-49028/cm.tar.xz) = ea93b0e74fec5e00ed2d3ccc4493cf2bbd747948da563fff3ec34ea5fe1c58b7fb30ea4a1a78d2ebb08e69eb6e3ca1050a66011c42d00a4f1fc99dbbe8fa20f3
+Size (tex-cm-49028/cm.tar.xz) = 238084 bytes

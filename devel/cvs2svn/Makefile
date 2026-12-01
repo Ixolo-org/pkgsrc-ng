@@ -1,24 +1,23 @@
-# $NetBSD: Makefile,v 1.33 2016/07/09 13:03:38 wiz Exp $
+# $NetBSD: Makefile,v 1.45 2023/12/22 17:44:47 zafer Exp $
 
 DISTNAME=	cvs2svn-2.3.0
-PKGREVISION=	2
+PKGREVISION=	7
 CATEGORIES=	devel scm
-MASTER_SITES=	http://cvs2svn.tigris.org/files/documents/1462/46528/
+MASTER_SITES=	#
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://cvs2svn.tigris.org/
+HOMEPAGE=	https://github.com/mhagger/cvs2svn
 COMMENT=	Converts a CVS repository to a Subversion repository
 
 DEPENDS+=	subversion-base-[0-9]*:../../devel/subversion-base
 
 CONFLICTS+=	py*-subversion<1.0.1
 
-PYDISTUTILSPKG=			yes
-REPLACE_PYTHON=		run-tests.py cvs2svn_rcsparse/run-tests.py \
-				cvs2svn_rcsparse/parse_rcs_file.py
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # not yet ported as of 2.3.0
-#USE_TOOLS+=			gtar
-#EXTRACT_USING=			gtar
+REPLACE_PYTHON=	run-tests.py cvs2svn_rcsparse/run-tests.py \
+			cvs2svn_rcsparse/parse_rcs_file.py
+PYTHON_VERSIONS_ACCEPTED=	27 # not yet ported as of 2.3.0
+#USE_TOOLS+=	gtar
+#EXTRACT_USING=	gtar
 
 # XXX cvs2svn depends on sort(1) with '-T' option. A dependency and a patch
 # to resort on GNU sort from coreutils may be required.
@@ -37,5 +36,5 @@ do-test:
 
 .include "../../databases/py-bsddb3/buildlink3.mk"
 .include "../../lang/python/application.mk"
-.include "../../lang/python/extension.mk"
+.include "../../lang/python/egg.mk"
 .include "../../mk/bsd.pkg.mk"

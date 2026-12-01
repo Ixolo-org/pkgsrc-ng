@@ -1,8 +1,7 @@
-# $NetBSD: Makefile,v 1.15 2016/02/25 16:20:50 jperkin Exp $
+# $NetBSD: Makefile,v 1.17 2020/10/25 03:34:42 wen Exp $
 #
 
-DISTNAME=	aget-0.4
-PKGREVISION=	1
+DISTNAME=	aget-0.4.1
 CATEGORIES=	net
 MASTER_SITES=	http://www.enderunix.org/aget/
 
@@ -14,7 +13,7 @@ NO_CONFIGURE=	yes
 
 SUBST_CLASSES+=		options
 SUBST_MESSAGE.options=	Fixing build options.
-SUBST_STAGE.options=	post-patch
+SUBST_STAGE.options=	pre-configure
 SUBST_FILES.options=	Makefile Makefile.Solaris
 SUBST_SED.options=	-e 's,CFLAGS =,\#CFLAGS =,'
 SUBST_SED.options+=	-e 's,LDFLAGS =,\#LDFLAGS =,'

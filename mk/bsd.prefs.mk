@@ -1,4 +1,4 @@
-# $NetBSD: bsd.prefs.mk,v 1.387 2016/06/13 13:26:42 jperkin Exp $
+# $NetBSD: bsd.prefs.mk,v 1.463 2026/04/13 15:43:03 tnn Exp $
 #
 # This file includes the mk.conf file, which contains the user settings.
 #
@@ -26,6 +26,17 @@
 #	The path of the package, relative to the pkgsrc top-level
 #	directory. Typical values look like editors/emacs or
 #	misc/openoffice-bin.
+#
+# Package-settable variables:
+#
+# PKGSRC_OVERRIDE_MKPIE
+#	When this variable is set to no, MKPIE is enforced by putting toolchain
+#	flags into tool wrapper scripts. Setting it to yes prevents that and
+#	shifts the responsibility of building PIE from the pkgsrc infrastructure
+#	to an individual package.
+#
+#	Possible values: yes, no
+#	Default value: no
 #
 # Keywords: mk.conf user platform
 #
@@ -61,31 +72,54 @@ MAKEFLAGS+=	_MAKE=${_MAKE:Q}
 .endif
 MAKE:=	${_MAKE}
 
+# Whether bmake has been called with one of the "clean" targets followed by
+# another non-cleaning target like "depends" or "build". This is to make
+# the call "bmake clean depends" equivalent to "bmake clean && bmake depends".
+_CLEANING:=	${"${.TARGETS:C,( [[:alnum:]-]*clean[[:alnum:]-]*)+$,,W:M*clean*}":?yes:}
+
 .if exists(/usr/bin/uname)
 UNAME=/usr/bin/uname
 .elif exists(/bin/uname)
 UNAME=/bin/uname
+.elif exists(/run/current-system/sw/bin/uname)
+UNAME=/run/current-system/sw/bin/uname
 .else
 UNAME=echo Unknown
 .endif
 
-.if !defined(OPSYS)
-OPSYS:=			${:!${UNAME} -s!:S/-//g:S/\///g:C/^CYGWIN_.*$/Cygwin/}
-MAKEFLAGS+=		OPSYS=${OPSYS:Q}
+.if !defined(NATIVE_OPSYS)
+NATIVE_OPSYS:=		${:!${UNAME} -s!:S/-//g:S/\///g:C/^CYGWIN_.*$/Cygwin/}
+MAKEFLAGS+=		NATIVE_OPSYS=${NATIVE_OPSYS:Q}
+MAKEFLAGS+=		OPSYS=${OPSYS:Q} # defined in crossvars
 .endif
 
 # OS_VARIANT is used to differentiate operating systems which have a common
 # basis but offer contrasting environments, for example Linux distributions
 # or illumos forks.
-OS_VARIANT?=		# empty
+NATIVE_OS_VARIANT?=	# empty
 
 # The _CMD indirection allows code below to modify these values
 # without executing the commands at all.  Later, recursed make
 # invocations will skip these blocks entirely thanks to MAKEFLAGS.
-.if !defined(OS_VERSION)
-_OS_VERSION_CMD=	${UNAME} -r
-OS_VERSION=		${_OS_VERSION_CMD:sh}
-MAKEFLAGS+=		OS_VERSION=${OS_VERSION:Q}
+.if !defined(NATIVE_OS_VERSION)
+_NATIVE_OS_VERSION_CMD=	${UNAME} -r
+NATIVE_OS_VERSION=	${_NATIVE_OS_VERSION_CMD:sh}
+MAKEFLAGS+=		NATIVE_OS_VERSION=${NATIVE_OS_VERSION:Q}
+MAKEFLAGS+=		OS_VERSION=${OS_VERSION:Q} # defined in crossvars
+.endif
+
+#
+# OPSYS_VERSION differs from OS_VERSION in that it should always evaluate to
+# an integer, allowing arithmetic expressions to simplify make(1) tests.  The
+# default command is likely correct for most OS, those that need to can set
+# it to a custom command in the later OPSYS-specific section.
+#
+.if !defined(NATIVE_OPSYS_VERSION)
+_NATIVE_OPSYS_VERSION_CMD=	${UNAME} -r | \
+			awk -F. '{major=int($$1); minor=int($$2); if (minor>=100) minor=99; patch=int($$3); if (patch>=100) patch=99; printf "%02d%02d%02d", major, minor, patch}'
+NATIVE_OPSYS_VERSION=	${_NATIVE_OPSYS_VERSION_CMD:sh}
+MAKEFLAGS+=		NATIVE_OPSYS_VERSION=${NATIVE_OPSYS_VERSION:Q}
+MAKEFLAGS+=		OPSYS_VERSION=${OPSYS_VERSION:Q} # defined in crossvars
 .endif
 
 # Preload these for architectures not in all variations of bsd.own.mk,
@@ -115,6 +149,7 @@ GNU_ARCH.i386?=		i486
 GNU_ARCH.i586?=		i486
 GNU_ARCH.i686?=		i486
 GNU_ARCH.m68000?=	m68010
+GNU_ARCH.m68ksf?=	m68k
 GNU_ARCH.mips?=		mipsel
 GNU_ARCH.sh3eb?=	sh
 GNU_ARCH.sh3el?=	shle
@@ -124,174 +159,288 @@ MACHINE_GNU_ARCH?=		${GNU_ARCH.${MACHINE_ARCH}:U${MACHINE_ARCH}}
 
 ## If changes are made to how OS_VERSION is set below please keep
 ## "pkgsrc/pkgtools/osabi/INSTALL" in-sync.
-.if ${OPSYS} == "NetBSD"
-LOWER_OPSYS?=		netbsd
+.if ${NATIVE_OPSYS} == "NetBSD"
+NATIVE_LOWER_OPSYS?=	netbsd
 
-.elif ${OPSYS} == "AIX"
-.  if exists(/usr/bin/oslevel)
-_OS_VERSION!=		/usr/bin/oslevel
-.  else
-_OS_VERSION!=		echo `${UNAME} -v`.`${UNAME} -r`
-.  endif
-OS_VERSION=		${_OS_VERSION:C/([0-9]*\.[0-9]*).*/\1/}
-LOWER_OPSYS_VERSUFFIX=	${_OS_VERSION}
-LOWER_OPSYS?=		aix
-LOWER_VENDOR?=		ibm
-
-.elif ${OPSYS} == "BSDOS"
-LOWER_OPSYS?=		bsdi
-
-.elif ${OPSYS} == "Bitrig"
-LOWER_OPSYS?= 		bitrig
-LOWER_VENDOR?= 		unknown
-
-.elif ${OPSYS} == "Cygwin"
-LOWER_OPSYS?=		cygwin
-LOWER_VENDOR?=		pc
-_OS_VERSION!=		${UNAME} -r
-OS_VERSION=		${_OS_VERSION:C/\(.*\)//}
-OS_VARIANT!=		${UNAME} -s
-
-.elif ${OPSYS} == "Darwin"
-LOWER_OPSYS?=		darwin
-LOWER_OPSYS_VERSUFFIX=	${LOWER_OS_VERSION:C/([0-9]*).*/\1/}
-LOWER_VENDOR?=		apple
-
-.elif ${OPSYS} == "DragonFly"
-OS_VERSION:=		${OS_VERSION:C/-.*$//}
-LOWER_OPSYS?=		dragonfly
-LOWER_VENDOR?=		pc
-
-.elif ${OPSYS} == "FreeBSD"
-OS_VERSION:=		${OS_VERSION:C/-.*$//}
-LOWER_OPSYS?=		freebsd
-LOWER_OPSYS_VERSUFFIX=	${LOWER_OS_VERSION:C/([0-9]*).*/\1/}
-.  if ${MACHINE_ARCH} == "i386"
-LOWER_VENDOR?=		pc
-.  endif
-LOWER_VENDOR?=		unknown
-
-.elif ${OPSYS} == "Haiku"
-LOWER_OPSYS?=		haiku
-.  if ${MACHINE_ARCH} == "i386"
-LOWER_VENDOR?=		pc
-.  endif
-
-.elif ${OPSYS} == "Interix"
-LOWER_OPSYS?=		interix
-LOWER_VENDOR?=		pc
-.  if exists(/usr/lib/libc.so.5.2) || exists(/usr/lib/x86/libc.so.5.2)
-LOWER_OPSYS_VERSUFFIX=	${LOWER_OS_VERSION:C/([0-9]*).*/\1/}
-.  else
-LOWER_OPSYS_VERSUFFIX?=	3
-.    if exists(/usr/lib/libc.so.3.5)
-OS_VERSION=		3.5
-.    elif exists(/usr/lib/libc.so.3.1)
-OS_VERSION=		3.1
-.    else
-OS_VERSION=		3.0
-.    endif
-.  endif
-
-.elif ${OPSYS} == "MirBSD"
-LOWER_OPSYS?=		mirbsd
-LOWER_OS_VERSION=	${OS_VERSION}
-LOWER_OPSYS_VERSUFFIX=	${OS_VERSION}
-LOWER_VENDOR?=		unknown
-
-.elif !empty(OPSYS:MIRIX*)
-LOWER_OPSYS?=		irix
-LOWER_OPSYS_VERSUFFIX?=	${OS_VERSION}
-LOWER_VENDOR?=		sgi
-
-.elif ${OPSYS} == "Linux"
-OS_VERSION:=		${OS_VERSION:C/-.*$//}
-LOWER_OPSYS?=		linux
-.  if exists(/etc/debian_version)
-LOWER_VENDOR?=		debian
-.  elif exists(/etc/mandrake-release)
-LOWER_VENDOR?=		mandrake
-.  elif exists(/etc/redhat-version) || exists(/etc/redhat-release)
-LOWER_VENDOR?=		redhat
-.  elif exists(/etc/slackware-version)
-LOWER_VENDOR?=		slackware
-.  elif exists(/etc/ssdlinux_version)
-LOWER_VENDOR?=		ssd
-.  elif ${MACHINE_ARCH} == "i386"
-LOWER_VENDOR?=          pc
-.  endif
-LOWER_VENDOR?=          unknown
+# Ensure HOST_MACHINE_ARCH is set for native-but-compat builds, such as
+# building i386 packages on an amd64 system with compat32 libraries.
+# This is not quite a cross-build, so not NATIVE_ or CROSS_ here.
 .  if !defined(HOST_MACHINE_ARCH)
 HOST_MACHINE_ARCH!=	${UNAME} -m
 MAKEFLAGS+=		HOST_MACHINE_ARCH=${HOST_MACHINE_ARCH:Q}
 .  endif
 
-.elif ${OPSYS} == "OpenBSD"
-LOWER_OPSYS?= 		openbsd
-
-.elif ${OPSYS} == "OSF1"
-OS_VERSION:=		${OS_VERSION:C/^V//}
-LOWER_OPSYS?=		osf1
-LOWER_OPSYS_VERSUFFIX?=	${OS_VERSION}
-LOWER_VENDOR?=		dec
-
-.elif ${OPSYS} == "HPUX"
-OS_VERSION:=		${OS_VERSION:C/^B.//}
-LOWER_OPSYS?=		hpux
-LOWER_OPSYS_VERSUFFIX?=	${OS_VERSION}
-LOWER_VENDOR?=		hp
-
-.elif ${OPSYS} == "SunOS"
-LOWER_VENDOR?=		sun
-LOWER_OPSYS?=		solaris
-LOWER_OPSYS_VERSUFFIX=	2.${OS_VERSION:C/5.//}
-_UNAME_V!=		${UNAME} -v
-.  if !empty(_UNAME_V:Mjoyent_*)
-OS_VARIANT=		SmartOS
-LOWER_VARIANT_VERSION=	${_UNAME_V:C/joyent_//}
-.  elif !empty(_UNAME_V:Momnios-*)
-OS_VARIANT=		OmniOS
-LOWER_VARIANT_VERSION!=	/usr/bin/awk '{ print $$3; exit 0; }' /etc/release
+.elif ${NATIVE_OPSYS} == "AIX"
+.  if exists(/usr/bin/oslevel)
+_NATIVE_OS_VERSION!=	/usr/bin/oslevel
 .  else
-OS_VARIANT=		Solaris
-LOWER_VARIANT_VERSION=	${_UNAME_V}
+_NATIVE_OS_VERSION!=	echo `${UNAME} -v`.`${UNAME} -r`
+.  endif
+NATIVE_OS_VERSION=		${_NATIVE_OS_VERSION:C/([0-9]*\.[0-9]*).*/\1/}
+NATIVE_LOWER_OPSYS_VERSUFFIX=	${_NATIVE_OS_VERSION}
+NATIVE_LOWER_OPSYS?=		aix
+NATIVE_LOWER_VENDOR?=		ibm
+
+.elif ${NATIVE_OPSYS} == "Cygwin"
+NATIVE_LOWER_OPSYS?=	cygwin
+NATIVE_LOWER_VENDOR?=	pc
+_NATIVE_OS_VERSION!=	${UNAME} -r
+NATIVE_OS_VERSION=	${_NATIVE_OS_VERSION:C/\(.*\)//:C/-.*//}
+NATIVE_OS_VARIANT!=	${UNAME} -s
+
+.elif ${NATIVE_OPSYS} == "Darwin"
+NATIVE_LOWER_OPSYS?=		darwin
+NATIVE_LOWER_OPSYS_VERSUFFIX=	${NATIVE_OS_VERSION:C/([0-9]*).*/\1/}
+NATIVE_LOWER_VENDOR?=		apple
+_NATIVE_OPSYS_VERSION_CMD=	sw_vers -productVersion | \
+			awk -F. '{major=int($$1); minor=int($$2); if (minor>=100) minor=99; patch=int($$3); if (patch>=100) patch=99; printf "%02d%02d%02d", major, minor, patch}'
+
+.elif ${NATIVE_OPSYS} == "DragonFly"
+NATIVE_OS_VERSION:=	${NATIVE_OS_VERSION:C/-.*$//}
+NATIVE_LOWER_OPSYS?=	dragonfly
+NATIVE_LOWER_VENDOR?=	pc
+
+.elif ${NATIVE_OPSYS} == "FreeBSD"
+NATIVE_OS_VERSION:=		${NATIVE_OS_VERSION:C/-.*$//}
+NATIVE_LOWER_OPSYS?=		freebsd
+NATIVE_LOWER_OPSYS_VERSUFFIX=	${NATIVE_OS_VERSION:C/([0-9]*).*/\1/}
+.  if ${MACHINE_ARCH} == "i386"		# pre-NATIVE_MACHINE_ARCH switcheroo
+NATIVE_LOWER_VENDOR?=		pc
+.  endif
+NATIVE_LOWER_VENDOR?=		unknown
+
+.elif ${NATIVE_OPSYS} == "Haiku"
+NATIVE_LOWER_OPSYS?=		haiku
+.  if ${MACHINE_ARCH} == "i386"		# pre-NATIVE_MACHINE_ARCH switcheroo
+NATIVE_LOWER_VENDOR?=		pc
 .  endif
 
-.elif ${OPSYS} == "SCO_SV"
-SCO_RELEASE!=		${UNAME} -r
-SCO_VERSION!=		${UNAME} -v
-LOWER_VENDOR?=		pc
-LOWER_OPSYS?=		sco
-LOWER_OPSYS_VERSUFFIX=	${SCO_RELEASE}v${SCO_VERSION}
+.elif !empty(NATIVE_OPSYS:MIRIX*)
+NATIVE_LOWER_OPSYS?=		irix
+NATIVE_LOWER_OPSYS_VERSUFFIX?=	${NATIVE_OS_VERSION}
+NATIVE_LOWER_VENDOR?=		sgi
+
+.elif ${NATIVE_OPSYS} == "Linux"
+NATIVE_OS_VERSION:=		${NATIVE_OS_VERSION:C/-.*$//}
+NATIVE_LOWER_OPSYS?=		linux
+.  if exists(/etc/lsb-release)
+CHROMEOS_RELEASE_NAME!=	awk -F = '$$1 == "CHROMEOS_RELEASE_NAME" { print $$2 }' /etc/lsb-release
+.  endif
+.  if exists(/etc/debian_version)
+NATIVE_LOWER_VENDOR?=		debian
+.  elif exists(/etc/mandrake-release)
+NATIVE_LOWER_VENDOR?=		mandrake
+.  elif exists(/etc/redhat-version) || exists(/etc/redhat-release)
+NATIVE_LOWER_VENDOR?=		redhat
+.  elif exists(/etc/slackware-version)
+NATIVE_LOWER_VENDOR?=		slackware
+.  elif exists(/etc/ssdlinux_version)
+NATIVE_LOWER_VENDOR?=		ssd
+.  elif !empty(CHROMEOS_RELEASE_NAME)
+NATIVE_LOWER_VENDOR?=		chromeos
+.  elif ${MACHINE_ARCH} == "i386"	# pre-NATIVE_MACHINE_ARCH switcheroo
+NATIVE_LOWER_VENDOR?=          pc
+.  endif
+NATIVE_LOWER_VENDOR?=          unknown
+NATIVE_OS_VARIANT!=		${UNAME} -r
+NATIVE_OS_VARIANT:=		${NATIVE_OS_VARIANT:C/^.*-//}
+.  if ${NATIVE_OS_VARIANT} != "Microsoft"
+NATIVE_OS_VARIANT=		${NATIVE_LOWER_VENDOR}
+.  endif
+# Ensure HOST_MACHINE_ARCH is set for native-but-compat builds, such as
+# building i386 packages on an amd64 system with compat32 libraries.
+# This is not quite a cross-build, so not NATIVE_ or CROSS_ here.
+.  if !defined(HOST_MACHINE_ARCH)
+HOST_MACHINE_ARCH!=	${UNAME} -m
+MAKEFLAGS+=		HOST_MACHINE_ARCH=${HOST_MACHINE_ARCH:Q}
+.  endif
+
+.elif ${NATIVE_OPSYS} == "OpenBSD"
+NATIVE_LOWER_OPSYS?= 		openbsd
+
+.elif ${NATIVE_OPSYS} == "OSF1"
+NATIVE_OS_VERSION:=		${NATIVE_OS_VERSION:C/^V//}
+NATIVE_LOWER_OPSYS?=		osf1
+NATIVE_LOWER_OPSYS_VERSUFFIX?=	${NATIVE_OS_VERSION}
+NATIVE_LOWER_VENDOR?=		dec
+
+.elif ${NATIVE_OPSYS} == "HPUX"
+NATIVE_OS_VERSION:=		${NATIVE_OS_VERSION:C/^B.//}
+NATIVE_LOWER_OPSYS?=		hpux
+NATIVE_LOWER_OPSYS_VERSUFFIX?=	${NATIVE_OS_VERSION}
+NATIVE_LOWER_VENDOR?=		hp
+
+.elif ${NATIVE_OPSYS} == "SunOS"
+NATIVE_LOWER_VENDOR?=		sun
+NATIVE_LOWER_OPSYS?=		solaris
+NATIVE_LOWER_OPSYS_VERSUFFIX=	2.${NATIVE_OS_VERSION:C/5.//}
+.  if !defined(_UNAME_V)
 _UNAME_V!=		${UNAME} -v
-.  if !empty(_UNAME_V:M5.0*)
-OS_VARIANT=		SCOOSR5
-.  elif !empty(_UNAME_V:M6.0*)
-OS_VARIANT=		SCOOSR6
+MAKEFLAGS+=		_UNAME_V=${_UNAME_V:Q}
+.  endif
+.  if !empty(_UNAME_V:Mjoyent_*)
+NATIVE_OS_VARIANT=		SmartOS
+NATIVE_LOWER_VARIANT_VERSION=	${_UNAME_V:C/joyent_//}
+.  elif !empty(_UNAME_V:Momnios-*)
+NATIVE_OS_VARIANT=		OmniOS
+NATIVE_LOWER_VARIANT_VERSION!=	/usr/bin/awk '{ print $$3; exit 0; }' /etc/release
+.  elif !empty(_UNAME_V:Mtribblix-*)
+NATIVE_OS_VARIANT=		Tribblix
+NATIVE_LOWER_VARIANT_VERSION!=	/usr/bin/awk '{ print $$2; exit 0; }' /etc/release
+.  elif !empty(_UNAME_V:Millumos-*)
+NATIVE_OS_VARIANT!=		/usr/bin/awk '{ print $$1; exit 0; }' /etc/release
+.    if ${NATIVE_OS_VARIANT} == "OpenIndiana"
+NATIVE_LOWER_VARIANT_VERSION!=	/usr/bin/awk '{ print $$3; exit 0; }' /etc/release
+.    else
+NATIVE_OS_VARIANT=		Illumos
+NATIVE_LOWER_VARIANT_VERSION=	${_UNAME_V}
+.    endif
+.  else
+NATIVE_OS_VARIANT=		Solaris
+NATIVE_LOWER_VARIANT_VERSION=	${_UNAME_V}
 .  endif
 
-.elif ${OPSYS} == "Minix"
-LOWER_VENDOR?=		pc
-LOWER_OPSYS:=		${OPSYS:tl}
-LDFLAGS+=		-lcompat_minix -lminlib
+.elif ${NATIVE_OPSYS} == "SCO_SV"
+SCO_RELEASE!=			${UNAME} -r
+SCO_VERSION!=			${UNAME} -v
+NATIVE_LOWER_VENDOR?=		pc
+NATIVE_LOWER_OPSYS?=		sco
+NATIVE_LOWER_OPSYS_VERSUFFIX=	${SCO_RELEASE}v${SCO_VERSION}
+_UNAME_V!=			${UNAME} -v
+.  if !empty(_UNAME_V:M5.0*)
+NATIVE_OS_VARIANT=		SCOOSR5
+.  elif !empty(_UNAME_V:M6.0*)
+NATIVE_OS_VARIANT=		SCOOSR6
+.  endif
 
-.elif !defined(LOWER_OPSYS)
-LOWER_OPSYS:=		${OPSYS:tl}
+.elif ${NATIVE_OPSYS} == "UnixWare"
+SCO_RELEASE?=			sysv5${NATIVE_OPSYS}
+SCO_VERSION!=			${UNAME} -v
+NATIVE_LOWER_VENDOR?=		unknown
+NATIVE_LOWER_OPSYS_VERSUFFIX=	${SCO_RELEASE}${SCO_VERSION}
+
+.elif ${NATIVE_OPSYS} == "Minix"
+NATIVE_LOWER_VENDOR?=		unknown
+NATIVE_LOWER_OPSYS:=		${NATIVE_OPSYS:tl}
+
+.elif !defined(NATIVE_LOWER_OPSYS)
+NATIVE_LOWER_OPSYS:=		${NATIVE_OPSYS:tl}
 .endif
 
-# Now commit the [LOWER_]OS_VERSION values computed above, eliding the :sh
-OS_VERSION:=		${OS_VERSION}
-LOWER_OS_VERSION:=	${OS_VERSION:tl}
+# Now commit the version values computed above, eliding the :sh
+NATIVE_OS_VERSION:=	${NATIVE_OS_VERSION}
 
-MAKEFLAGS+=		LOWER_OPSYS=${LOWER_OPSYS:Q}
+MAKEFLAGS+=		NATIVE_LOWER_OPSYS=${NATIVE_LOWER_OPSYS:Q}
+MAKEFLAGS+=		LOWER_OPSYS=${LOWER_OPSYS:Q} # defined in crossvars
 
-LOWER_VENDOR?=			# empty ("arch--opsys")
+NATIVE_LOWER_VENDOR?=	# empty ("arch--opsys")
 
+# List of variables that must be set to determine a cross-compilation
+# target.
+CROSSVARS?=	# empty
+
+# Cross-compilation target settings.
+#
+# We set these to have conditional expansions so that when <bsd.own.mk>
+# includes mk.conf, and mk.conf sets USE_CROSS_COMPILE, the _rest_ of
+# <bsd.own.mk> gets the right cross vs native versions of the
+# variables.
+#
+# As soon as <bsd.own.mk> is done we can commit the switcheroo without
+# the conditional expansions -- but there's no hook to do that inside
+# <bsd.own.mk> between inclusion of mk.conf and the rest of
+# <bsdf.own.mk>.  And there's no way to know, before we include
+# mk.conf, whether the user _might_ be doing cross-builds.  So we have
+# to use this massive kludge.
+#
+CROSSVARS+=	OPSYS
+OPSYS=			\
+	${"${USE_CROSS_COMPILE:U:tl}" == "yes":?${CROSS_OPSYS}:${NATIVE_OPSYS}}
+CROSSVARS+=	OS_VERSION
+OS_VERSION=		\
+	${"${USE_CROSS_COMPILE:U:tl}" == "yes":?${CROSS_OS_VERSION}:${NATIVE_OS_VERSION}}
+CROSSVARS+=	OPSYS_VERSION
+OPSYS_VERSION=		\
+	${"${USE_CROSS_COMPILE:U:tl}" == "yes":?${CROSS_OPSYS_VERSION}:${NATIVE_OPSYS_VERSION}}
+CROSSVARS+=	LOWER_OPSYS
+LOWER_OPSYS=		\
+	${"${USE_CROSS_COMPILE:U:tl}" == "yes":?${CROSS_LOWER_OPSYS}:${NATIVE_LOWER_OPSYS}}
+CROSSVARS+=	LOWER_OPSYS_VERSUFFIX
+LOWER_OPSYS_VERSUFFIX=	\
+	${"${USE_CROSS_COMPILE:U:tl}" == "yes":?${CROSS_LOWER_OPSYS_VERSUFFIX}:${NATIVE_LOWER_OPSYS_VERSUFFIX}}
+CROSSVARS+=	LOWER_VARIANT_VERSION
+LOWER_VARIANT_VERSION=	\
+	${"${USE_CROSS_COMPILE:U:tl}" == "yes":?${CROSS_LOWER_VARIANT_VERSION}:${NATIVE_LOWER_VARIANT_VERSION}}
+CROSSVARS+=	LOWER_VENDOR
+LOWER_VENDOR=		\
+	${"${USE_CROSS_COMPILE:U:tl}" == "yes":?${CROSS_LOWER_VENDOR}:${NATIVE_LOWER_VENDOR}}
+CROSSVARS+=	LOWER_OS_VARIANT
+OS_VARIANT=		\
+	${"${USE_CROSS_COMPILE:U:tl}" == "yes":?${CROSS_OS_VARIANT}:${NATIVE_OS_VARIANT}}
+
+# Remember the MACHINE_ARCH that make was built with before we override
+# it with CROSS_MACHINE_ARCH if USE_CROSS_COMPILE is enabled.
+CROSSVARS+=	MACHINE_ARCH
 NATIVE_MACHINE_ARCH:=		${MACHINE_ARCH}
-NATIVE_MACHINE_PLATFORM?=	${OPSYS}-${OS_VERSION}-${NATIVE_MACHINE_ARCH}
+
+NATIVE_MACHINE_PLATFORM?=	${NATIVE_OPSYS}-${NATIVE_OS_VERSION}-${NATIVE_MACHINE_ARCH}
 MACHINE_PLATFORM?=		${OPSYS}-${OS_VERSION}-${MACHINE_ARCH}
-NATIVE_MACHINE_GNU_PLATFORM?=	${NATIVE_MACHINE_GNU_ARCH}-${LOWER_VENDOR}-${LOWER_OPSYS:C/[0-9]//g}${NATIVE_APPEND_ELF}${LOWER_OPSYS_VERSUFFIX}${NATIVE_APPEND_ABI}
+NATIVE_MACHINE_GNU_PLATFORM?=	${NATIVE_MACHINE_GNU_ARCH}-${NATIVE_LOWER_VENDOR}-${NATIVE_LOWER_OPSYS:C/[0-9]//g}${NATIVE_APPEND_ELF}${NATIVE_LOWER_OPSYS_VERSUFFIX}${NATIVE_APPEND_ABI}
 MACHINE_GNU_PLATFORM?=		${MACHINE_GNU_ARCH}-${LOWER_VENDOR}-${LOWER_OPSYS:C/[0-9]//g}${APPEND_ELF}${LOWER_OPSYS_VERSUFFIX}${APPEND_ABI}
+
+.ifdef TARGET_MACHINE_ARCH
+TARGET_MACHINE_GNU_ARCH=	${GNU_ARCH.${TARGET_MACHINE_ARCH}:U${TARGET_MACHINE_ARCH}}
+TARGET_MACHINE_GNU_PLATFORM=	${TARGET_MACHINE_GNU_ARCH}-${TARGET_LOWER_VENDOR}-${TARGET_LOWER_OPSYS:C/[0-9]//g}${TARGET_APPEND_ELF}${TARGET_LOWER_OPSYS_VERSUFFIX}${TARGET_APPEND_ABI}
+TARGET_MACHINE_PLATFORM=	${TARGET_OPSYS}-${TARGET_OS_VERSION}-${TARGET_MACHINE_ARCH}
+.endif
+
+# Set this before <bsd.own.mk> does, since it doesn't know about Darwin
+# or Cygwin (XXX or HP-UX or AIX or OSF/1 or ...).
+#
+# We will later set OBJECT_FMT to be conditional on USE_CROSS_COMPILE.
+.if ${NATIVE_OPSYS} == "AIX"
+NATIVE_OBJECT_FMT?=	XCOFF
+OBJECT_FMT?=		XCOFF
+.elif ${NATIVE_OPSYS} == "Cygwin"
+NATIVE_OBJECT_FMT?=	PE
+OBJECT_FMT?=		PE
+.elif ${NATIVE_OPSYS} == "Darwin"
+NATIVE_OBJECT_FMT?=	Mach-O
+OBJECT_FMT?=		Mach-O
+.endif
+
+#
+# cross-libtool is special -- it is built as a native package, but it
+# needs tools set up as if for a cross-compiled package because it
+# remembers the paths for use to later assist in cross-compiling other
+# packages.
+#
+# So normally TOOLS_USE_CROSS_COMPILE is the same as USE_CROSS_COMPILE,
+# but for cross-libtool, we set TOOLS_USE_CROSS_COMPILE=yes while doing
+# the rest of the native package build with USE_CROSS_COMPILE=no.
+#
+# This can't live inside the cross-libtool makefile because the
+# TARGET_MACHINE_ARCH / MACHINE_ARCH / NATIVE_MACHINE_ARCH switcheroo
+# has to happen in the middle of this file -- after NATIVE_MACHINE_ARCH
+# is determined, before MACHINE_ARCH is used for anything else.
+#
+.if ${LIBTOOL_CROSS_COMPILE:U:tl} == "yes"
+.  if !defined(TARGET_MACHINE_ARCH)
+PKG_FAIL_REASON+=	"Must set TARGET_MACHINE_ARCH for cross-libtool."
+.  endif
+.  for _v_ in ${CROSSVARS}
+${_v_}=				${TARGET_${_v_}}
+.  endfor
+# XXX Other CROSSVARS for _BUILD_DEFS?
+_BUILD_DEFS.MACHINE_ARCH=	${NATIVE_MACHINE_ARCH}
+_BUILD_DEFS.MACHINE_GNU_ARCH=	${NATIVE_MACHINE_GNU_ARCH}
+_BUILD_DEFS.OBJECT_FMT=		${NATIVE_OBJECT_FMT}
+_BUILD_DEFS.OPSYS=		${NATIVE_OPSYS}
+_BUILD_DEFS.OS_VERSION=		${NATIVE_OS_VERSION}
+TOOLS_USE_CROSS_COMPILE=	yes
+.else
+TOOLS_USE_CROSS_COMPILE=	${USE_CROSS_COMPILE:Uno}
+.endif
 
 # Needed to prevent an "install:" target from being created in bsd.own.mk.
 NEED_OWN_INSTALL_TARGET=no
@@ -301,11 +450,6 @@ NEED_OWN_INSTALL_TARGET=no
 USETOOLS=		no
 MAKE_ENV+=		USETOOLS=no
 
-# Set this before <bsd.own.mk> does, since it doesn't know about Darwin
-.if ${OPSYS} == "Darwin"
-OBJECT_FMT?=		Mach-O
-.endif
-
 ACCEPTABLE_LICENSES?=	${DEFAULT_ACCEPTABLE_LICENSES}
 
 # Provide PKGPATH early on so that mk.conf can use it.
@@ -313,6 +457,43 @@ PKGPATH?=		${.CURDIR:C|.*/([^/]*/[^/]*)$|\1|}
 
 # Load the settings from MAKECONF, which is /etc/mk.conf by default.
 .include <bsd.own.mk>
+
+# Save the OBJECT_FMT determined by bsd.own.mk, and turn OBJECT_FMT
+# into a cross-compilation variable so it can be overridden by
+# CROSS_OBJECT_FMT.
+NATIVE_OBJECT_FMT:=	${OBJECT_FMT}
+CROSSVARS+=		OBJECT_FMT
+OBJECT_FMT=		\
+	${"${USE_CROSS_COMPILE:U:tl}" == "yes":?${CROSS_OBJECT_FMT}:${NATIVE_OBJECT_FMT}}
+
+# When cross-compilation support is requested, the following options
+# must be specified as well or guessable:
+# - Variables like MACHINE_ARCH are set to CROSS_MACHINE_ARCH.
+# - CROSS_DESTDIR is guessed from MAKEOBJDIR and MACHINE_ARCH.
+# - PKG_DBDIR is expanded and prefixed with CROSS_DESTDIR
+# - DESTDIR support is required
+#
+# _CROSS_DESTDIR is set for internal use to avoid conditionalising
+# the use.
+
+.if ${USE_CROSS_COMPILE:U:tl} == "yes" # defaults/mk.conf not yet loaded, so :U
+.  for _v_ in ${CROSSVARS}
+.    ifndef CROSS_${_v_}
+MISSING_CROSSVARS=	yes
+.      warning Missing CROSS_${_v_} setting
+.    endif
+${_v_}:=	${CROSS_${_v_}}
+.  endfor
+.  ifdef MISSING_CROSSVARS
+.    error USE_CROSS_COMPILE=yes but missing cross variable settings
+.  endif
+CROSS_DESTDIR?=	${MAKEOBJDIR}/destdir.${MACHINE_ARCH}
+.  if !exists(${CROSS_DESTDIR}/usr/include/stddef.h)
+PKG_FAIL_REASON+=	"The cross-compiling root ${CROSS_DESTDIR:Q} is incomplete"
+.  else
+_CROSS_DESTDIR=	${CROSS_DESTDIR}
+.  endif
+.endif
 
 .if ${OPSYS} == "OpenBSD"
 .  if defined(ELF_TOOLCHAIN) && ${ELF_TOOLCHAIN} == "yes"
@@ -324,9 +505,8 @@ OBJECT_FMT?=	a.out
 OBJECT_FMT?=	ELF
 .elif ${OPSYS} == "DragonFly"
 OBJECT_FMT=	ELF
-.elif ${OPSYS} == "MirBSD"
+.elif ${OPSYS} == "Minix"
 OBJECT_FMT=	ELF
-MKPROFILE=	no
 .elif ${OPSYS} == "Linux"
 OBJECT_FMT=	ELF
 .elif ${OPSYS} == "AIX"
@@ -344,6 +524,10 @@ OBJECT_FMT=	SOM
 .  endif
 .elif ${OPSYS} == "Cygwin"
 OBJECT_FMT=	PE
+.elif ${OPSYS} == "SCO_SV"
+OBJECT_FMT=	ELF
+.elif ${OPSYS} == "UnixWare"
+OBJECT_FMT=	ELF
 .endif
 
 # Calculate depth
@@ -377,6 +561,16 @@ SHAREMODE?=		${DOCMODE}
 .  include "${_PKGSRC_TOPDIR}/mk/platform/NetBSD.mk"
 PKG_FAIL_REASON+=	"missing mk/platform/${OPSYS}.mk"
 .endif
+
+# Set default SHLIB_TYPE to the ${OPSYS}-specific shared library type.
+SHLIB_TYPE?=		${_OPSYS_SHLIB_TYPE}
+
+# Set SHLIB_EXT to the most common shared library extension for this
+# OBJECT_FMT, though sometimes ".so" will be used regardless.
+#
+SHLIB_EXT.Mach-O=	dylib
+SHLIB_EXT.SOM=		sl
+SHLIB_EXT=		${SHLIB_EXT.${OBJECT_FMT}:Uso}
 
 PKGDIRMODE?=		755
 
@@ -445,38 +639,26 @@ _MAKE_INSTALL_AS_ROOT?=	yes
 _MAKE_PACKAGE_AS_ROOT?=	yes
 # Whether to run the package target as root.
 
-# When cross-compilation support is requested, the following options
-# must be specified as well or guessable:
-# - MACHINE_ARCH is set to TARGET_ARCH if set.
-# - CROSS_DESTDIR is guessed from MAKEOBJDIR and MACHINE_ARCH.
-# - PKG_DBDIR is expanded and prefixed with CROSS_DESTDIR
-# - DESTDIR support is required
-#
-# _CROSS_DESTDIR is set for internal use to avoid conditionalising
-# the use.
-
-.if !empty(USE_CROSS_COMPILE:M[yY][eE][sS])
-.  if defined(TARGET_ARCH)
-MACHINE_ARCH=	${TARGET_ARCH}
-.  endif
-CROSS_DESTDIR?=	${MAKEOBJDIR}/destdir.${MACHINE_ARCH}
-.  if !exists(${CROSS_DESTDIR}/usr/include/stddef.h)
-PKG_FAIL_REASON+=	"The cross-compiling root ${CROSS_DESTDIR:Q} is incomplete"
-.  else
-_CROSS_DESTDIR=	${CROSS_DESTDIR}
-.  endif
+# TOOLS_CROSS_DESTDIR is used for the libtool build to make a wrapper
+# that points at the cross-destdir as sysroot, without setting
+# _CROSS_DESTDIR because we're actually building a native package.
+.if ${TOOLS_USE_CROSS_COMPILE:tl} == "yes"
+TOOLS_CROSS_DESTDIR=		${CROSS_DESTDIR}
+.else
+TOOLS_CROSS_DESTDIR=		# empty
 .endif
 
 # Depends on MACHINE_ARCH override above
 .if ${OPSYS} == "NetBSD"
-# XXX NATIVE_OBJECT_FMT is a cop-out -- but seriously, who is going to
-# do cross-builds on a NetBSD host that still uses a.out?
-NATIVE_OBJECT_FMT?=	${OBJECT_FMT}
+.  ifdef TARGET_MACHINE_ARCH
+TARGET_OBJECT_FMT?=	${OBJECT_FMT} # XXX
+.  endif
 .  if ${NATIVE_OBJECT_FMT} == "ELF" && \
    (!empty(NATIVE_MACHINE_ARCH:Mearm*) || \
     ${NATIVE_MACHINE_GNU_ARCH} == "arm" || \
     ${NATIVE_MACHINE_ARCH} == "i386" || \
     ${NATIVE_MACHINE_ARCH} == "m68k" || \
+    ${NATIVE_MACHINE_ARCH} == "m68ksf" || \
     ${NATIVE_MACHINE_ARCH} == "m68000" || \
     ${NATIVE_MACHINE_GNU_ARCH} == "sh" || \
     ${NATIVE_MACHINE_GNU_ARCH} == "shle" || \
@@ -489,6 +671,7 @@ NATIVE_APPEND_ELF=	elf
     ${MACHINE_GNU_ARCH} == "arm" || \
     ${MACHINE_ARCH} == "i386" || \
     ${MACHINE_ARCH} == "m68k" || \
+    ${MACHINE_ARCH} == "m68ksf" || \
     ${MACHINE_ARCH} == "m68000" || \
     ${MACHINE_GNU_ARCH} == "sh" || \
     ${MACHINE_GNU_ARCH} == "shle" || \
@@ -496,11 +679,28 @@ NATIVE_APPEND_ELF=	elf
     ${MACHINE_ARCH} == "vax")
 APPEND_ELF=		elf
 .  endif
+.  if defined(TARGET_MACHINE_ARCH) && \
+   ${TARGET_OBJECT_FMT} == "ELF" && \
+   (!empty(TARGET_MACHINE_ARCH:Mearm*) || \
+    ${TARGET_MACHINE_GNU_ARCH} == "arm" || \
+    ${TARGET_MACHINE_ARCH} == "i386" || \
+    ${TARGET_MACHINE_ARCH} == "m68k" || \
+    ${TARGET_MACHINE_ARCH} == "m68ksf" || \
+    ${TARGET_MACHINE_ARCH} == "m68000" || \
+    ${TARGET_MACHINE_GNU_ARCH} == "sh" || \
+    ${TARGET_MACHINE_GNU_ARCH} == "shle" || \
+    ${TARGET_MACHINE_ARCH} == "sparc" || \
+    ${TARGET_MACHINE_ARCH} == "vax")
+TARGET_APPEND_ELF=	elf
+.  endif
 .  if !empty(NATIVE_MACHINE_ARCH:Mearm*)
 NATIVE_APPEND_ABI=	-${NATIVE_MACHINE_ARCH:C/eb//:C/v[4-7]//:S/earm/eabi/}
 .  endif
 .  if !empty(MACHINE_ARCH:Mearm*)
 APPEND_ABI=		-${MACHINE_ARCH:C/eb//:C/v[4-7]//:S/earm/eabi/}
+.  endif
+.  if !empty(TARGET_MACHINE_ARCH:Mearm*)
+TARGET_APPEND_ABI=	-${TARGET_MACHINE_ARCH:C/eb//:C/v[4-7]//:S/earm/eabi/:S/m68ksf/m68k/}
 .  endif
 .endif
 
@@ -512,6 +712,19 @@ IPV6_READY=		NO
 .endif
 
 LOCALBASE?=		/usr/pkg
+TOOLBASE:=		${LOCALBASE}
+.if !empty(USE_CROSS_COMPILE:M[yY][eE][sS])
+LOCALBASE=		${CROSS_LOCALBASE:U/usr/pkg}
+VARBASE=		${CROSS_VARBASE:U/var}
+SYSCONFBASE=		${CROSS_SYSCONFBASE:U/etc}
+.endif
+.if ${TOOLS_USE_CROSS_COMPILE:tl} == "yes"
+.  if defined(CROSS_ABI)
+ABI=			${CROSS_ABI}
+.  else
+.    undef ABI
+.  endif
+.endif
 X11_TYPE?=		modular
 .if !empty(X11_TYPE:Mnative)
 .  if ${OPSYS} == "SunOS"
@@ -519,15 +732,15 @@ X11_TYPE?=		modular
 X11BASE?=	/usr/openwin
 .  elif ${OPSYS} == "Cygwin" || ${OPSYS} == "IRIX" || ${OPSYS} == "OSF1" || ${OPSYS} == "HPUX"
 X11BASE?=	/usr
-.  elif !empty(MACHINE_PLATFORM:MDarwin-[0-8].*-*)
+.  elif ${OPSYS} == "Darwin"
+.    if ${OPSYS_VERSION} < 100500
 X11BASE?=	/usr/X11R6
-.  elif !empty(MACHINE_PLATFORM:MDarwin-9.*-*) || \
-        !empty(MACHINE_PLATFORM:MDarwin-10.*-*) || \
-        !empty(MACHINE_PLATFORM:MDarwin-11.*-*)
+.    elif ${OPSYS_VERSION} < 100800
 X11BASE?=	/usr/X11
-.  elif !empty(MACHINE_PLATFORM:MDarwin-??.*-*)
+.    else
 X11BASE?=	/opt/X11
-.  elif ${OPSYS} == "NetBSD" && ${X11FLAVOUR:U} == "Xorg"
+.    endif
+.  elif ${OPSYS} == "NetBSD"
 X11BASE?=	/usr/X11R7
 .  elif exists(/usr/X11R7/lib/libX11.so)
 X11BASE?=	/usr/X11R7
@@ -537,7 +750,7 @@ X11BASE?=	/usr
 X11BASE?=	/usr/X11R6
 .  endif
 .endif
-CROSSBASE?=	${LOCALBASE}/cross
+CROSSBASE?=	${TOOLBASE}/cross
 
 .if defined(FIX_SYSTEM_HEADERS) && ${FIX_SYSTEM_HEADERS} == "yes" && \
     !defined(BOOTSTRAP_PKG) && \
@@ -615,14 +828,18 @@ USE_TOOLS+=	awk:pkgsrc cut:pkgsrc echo:pkgsrc pwd:pkgsrc		\
 .include "${_PKGSRC_TOPDIR}/mk/tools/defaults.mk"
 
 .if ${FETCH_USING} == "auto"
-.  if defined(TOOLS_PLATFORM.fetch)
+.  if !empty(TOOLS_PLATFORM.mktool)
+FETCH_USING=	mktool
+.  elif defined(TOOLS_PLATFORM.fetch)
 FETCH_USING=	fetch
+.  elif defined(TOOLS_PLATFORM.ftp)
+FETCH_USING=	ftp
 .  elif defined(TOOLS_PLATFORM.curl)
 FETCH_USING=	curl
 .  elif defined(TOOLS_PLATFORM.wget)
 FETCH_USING=	wget
 .  else
-FETCH_USING=	ftp
+FETCH_USING=	fetch
 .  endif
 .endif
 
@@ -632,8 +849,10 @@ MAKEFLAGS+=		_PKGSRCDIR=${_PKGSRCDIR:Q}
 .endif
 PKGSRCDIR=		${_PKGSRCDIR}
 
-DISTDIR?=		${PKGSRCDIR}/distfiles
-PACKAGES?=		${PKGSRCDIR}/packages
+.if ${TOOLS_USE_CROSS_COMPILE:tl} == "yes"
+_CROSSDIR_SUFFIX=	.${MACHINE_PLATFORM}
+.endif
+
 TEMPLATES?=		${PKGSRCDIR}/templates
 
 PATCHDIR?=		${.CURDIR}/patches
@@ -658,13 +877,13 @@ BUILD_DIR!=		cd ${.CURDIR} && ${PWD_CMD}
 _HOSTNAME!=		${UNAME} -n
 MAKEFLAGS+=		_HOSTNAME=${_HOSTNAME:Q}
 .  endif
-WRKDIR_BASENAME?=	work.${_HOSTNAME:C|\..*||}
+WRKDIR_BASENAME?=	work${_CROSSDIR_SUFFIX}.${_HOSTNAME:C|\..*||}
 MAKEFLAGS+=		OBJHOSTNAME=${OBJHOSTNAME:Q}
 .elif defined(OBJMACHINE)
 WRKDIR_BASENAME?=	work.${MACHINE_ARCH}
 MAKEFLAGS+=		OBJMACHINE=${OBJMACHINE:Q}
 .else
-WRKDIR_BASENAME?=	work
+WRKDIR_BASENAME?=	work${_CROSSDIR_SUFFIX}
 .endif
 
 WRKDIR?=		${BUILD_DIR}/${WRKDIR_BASENAME}
@@ -683,40 +902,125 @@ PREPEND_PATH+=		${X11BASE}/bin
 .endif
 PREPEND_PATH+=		${LOCALBASE}/bin
 
+.if ${_USE_NEW_PKGINSTALL:Uno} == "no"
 # Support alternative init systems.
 #
 INIT_SYSTEM?=		rc.d
 _BUILD_DEFS+=		INIT_SYSTEM
-
-_PKGSRC_MKPIE=	no
-.if (${PKGSRC_MKPIE:tl} == "yes") && \
-    (${_OPSYS_SUPPORTS_MKPIE:Uno} == "yes")
-_PKGSRC_MKPIE=	yes
 .endif
 
+# Build Position Independent Executables if supported
+# Allows the security mitigation of ASLR to be used.
+# Impact: very small performance drop.
+#
+PKGSRC_OVERRIDE_MKPIE?=	no
+_PKGSRC_MKPIE=		no
+.if ${PKGSRC_MKPIE:tl} == "yes" && \
+    ${MKPIE_SUPPORTED:Uyes:tl} == "yes" && \
+    ${_OPSYS_SUPPORTS_MKPIE:Uno} == "yes"
+_PKGSRC_MKPIE=		yes
+.endif
+
+# Enable reproducible build flags
+# Adjusts debug symbols to omit workdir references
+#
+_PKGSRC_MKREPRO=	no
+.if ${PKGSRC_MKREPRO:tl} == "yes" && \
+    ${MKREPRO_SUPPORTED:Uyes:tl} == "yes" && \
+    ${_OPSYS_SUPPORTS_MKREPRO:Uno} == "yes"
+_PKGSRC_MKREPRO=	yes
+.endif
+
+# Enable FORTIFY
+# Security mitigation: compile and run-time checks for buffer overflows.
+# Impact: performance drop
+#
 _PKGSRC_USE_FORTIFY=	no
-.if (${PKGSRC_USE_FORTIFY:tl} == "yes") && \
-    (${_OPSYS_SUPPORTS_FORTIFY:Uno} == "yes")
+.if ${PKGSRC_USE_FORTIFY:tl} != "no" && \
+    ${FORTIFY_SUPPORTED:Uyes:tl} == "yes" && \
+    ${_OPSYS_SUPPORTS_FORTIFY:Uno} == "yes"
 _PKGSRC_USE_FORTIFY=	yes
 .endif
 
+# Use read-only relocations
+# Security mitigation: some ELF sections are mapped read-only.
+# Impact: increases program startup time as it disables lazy-binding
+#
 _PKGSRC_USE_RELRO=	no
-.if (${PKGSRC_USE_RELRO:tl} == "yes") && \
-    (${_OPSYS_SUPPORTS_RELRO:Uno} == "yes")
-_PKGSRC_USE_RELRO=	yes
+.if ${PKGSRC_USE_RELRO:tl} != "no" && \
+    ${RELRO_SUPPORTED:Uyes:tl} != "no" && \
+    ${_OPSYS_SUPPORTS_RELRO:Uno} == "yes"
+.  if ${PKGSRC_USE_RELRO:tl} != "full"
+_PKGSRC_USE_RELRO=	partial
+.  else
+_PKGSRC_USE_RELRO=	full
+.  endif
 .endif
 
+# Enable Stack-Smashing Protection
+# Security mitigation: add and check canaries on the stack at runtime
+# to find buffer overruns.
+# Impact: performance drop
+#
 _PKGSRC_USE_SSP=	no
-.if (${PKGSRC_USE_SSP:tl} != "no") && \
-    (${_OPSYS_SUPPORTS_SSP:Uno} == "yes")
+.if ${PKGSRC_USE_SSP:tl} != "no" && \
+    ${SSP_SUPPORTED:Uyes:tl} == "yes" && \
+    ${_OPSYS_SUPPORTS_SSP:Uno} == "yes"
 _PKGSRC_USE_SSP=	yes
 .endif
 
-# Enable cwrappers if requested unless we're building the wrappers themselves.
-.if ${USE_CWRAPPERS:tl} != "no" && empty(PKGPATH:Mpkgtools/cwrappers)
+# Enable stack check
+# Generate code to ensure we don't exceed our given stack.
+# Impact: performance drop
+#
+_PKGSRC_USE_STACK_CHECK=no
+.if ${PKGSRC_USE_STACK_CHECK:tl} != "no" && \
+    ${STACK_CHECK_SUPPORTED:Uyes:tl} == "yes" && \
+    ${_OPSYS_SUPPORTS_STACK_CHECK:Uno} == "yes"
+.  if ${PKGSRC_USE_STACK_CHECK:tl} == "stack-clash"
+_PKGSRC_USE_STACK_CHECK=stack-clash
+.  else
+_PKGSRC_USE_STACK_CHECK=yes
+.  endif
+.endif
+
+# Enable CTF conversion if the user requested it, the OPSYS supports it, there
+# is a tool for it, and the package supports it.  We also need to explicitly
+# turn on _INSTALL_UNSTRIPPED as conversion is impossible on stripped files.
+#
+.if ${PKGSRC_USE_CTF:Uno:tl} == "yes" && \
+    ${_OPSYS_SUPPORTS_CTF:Uno:tl} == "yes" && \
+    defined(TOOLS_PLATFORM.ctfconvert) && \
+    ${CTF_SUPPORTED:Uyes:tl} == "yes"
+_PKGSRC_USE_CTF=	yes
+_INSTALL_UNSTRIPPED=	# defined
+.else
+_PKGSRC_USE_CTF=	no
+.endif
+
+# Enable cwrappers if not building the wrappers themselves, and if the user has
+# explicitly requested them, or if they haven't but the compiler/platform is
+# known to support them.
+.if empty(PKGPATH:Mpkgtools/cwrappers) && \
+    empty(PKGPATH:Mpkgtools/libnbcompat) && \
+    (${USE_CWRAPPERS:tl} == "yes" || \
+    (${USE_CWRAPPERS:tl} == "auto" && \
+     ${_OPSYS_SUPPORTS_CWRAPPERS:Uno} == "yes"))
 _USE_CWRAPPERS=		yes
 .else
 _USE_CWRAPPERS=		no
+.endif
+
+# Use C-based tools to speed up pkgsrc infrastructure tasks.
+.if empty(PKGPATH:Mpkgtools/cwrappers) && \
+    empty(PKGPATH:Mpkgtools/libnbcompat) && \
+    empty(PKGPATH:Mpkgtools/mktools) && \
+    (${PKGSRC_USE_MKTOOLS:tl} == "yes" || \
+    (${PKGSRC_USE_MKTOOLS:tl} == "auto" && \
+     ${_OPSYS_SUPPORTS_MKTOOLS:Uno} == "yes"))
+_PKGSRC_USE_MKTOOLS=	yes
+.else
+_PKGSRC_USE_MKTOOLS=	no
 .endif
 
 # Wrapper framework definitions
@@ -729,6 +1033,11 @@ _USE_CWRAPPERS=		no
 
 # System features framework
 .include "features/features-vars.mk"
+
+.if ${_USE_NEW_PKGINSTALL:Uno} != "no"
+# Init services framework
+.include "init/bsd.init-vars.mk"
+.endif
 
 # Package system format definitions
 .include "pkgformat/bsd.pkgformat-vars.mk"
@@ -744,28 +1053,38 @@ RECURSIVE_MAKE=		${PKGSRC_SETENV} ${PKGSRC_MAKE_ENV} ${MAKE}
 
 _VARGROUPS+=		dirs
 _USER_VARS.dirs=	DISTDIR LOCALBASE PACKAGES PKG_SYSCONFDIR WRKOBJDIR
+_USER_VARS.dirs+=	PKG_DBDIR
 _PKG_VARS.dirs=		WRKSRC PATCHDIR FILESDIR PKGDIR
-_SYS_VARS.dirs=		WRKDIR DESTDIR PKG_SYSCONFBASEDIR
+_SYS_VARS.dirs=		WRKDIR DESTDIR PREFIX PKG_SYSCONFBASEDIR
 
-# List of 64bit operating systems with sizeof(int) != sizeof(void *).
+# List of 32-bit operating systems
 # This can be used with BROKEN_ON_PLATFORM for software that is not
-# 64bit clean.
+# 32-bit clean.
+#
+# Keywords: BROKEN_ON_PLATFORM 32bit
+#
+LP32PLATFORMS=		*-*-earm* *-*-hppa *-*-i386 *-*-m68000 *-*-m68ksf *-*-m68k \
+			*-*-mipseb *-*-mipsel *-*-powerpc *-*-riscv32 \
+			*-*-sparc *-*-vax
+
+# List of 64-bit operating systems with sizeof(int) != sizeof(void *).
+# This can be used with BROKEN_ON_PLATFORM for software that is not
+# 64-bit clean.
 #
 # Keywords: BROKEN_ON_PLATFORM 64bit
 #
 LP64PLATFORMS=		*-*-aarch64 *-*-aarch64eb *-*-alpha *-*-ia64 \
-			*-*-mips64eb *-*-mips64el *-*-powerpc64 *-*-riscv64 \
-			*-*-sparc64 *-*-x86_64
+			*-*-powerpc64* *-*-riscv64 *-*-sparc64 *-*-x86_64
 
 # Lists of big-endian and little-endian platforms, to be used with
 # BROKEN_ON_PLATFORM.
 #
 # Keywords: BROKEN_ON_PLATFORM little-endian big-endian endian
 #
-_BIGENDIANCPUS=		coldfire hppa m68000 m68k mips64eb mipseb or1k \
+_BIGENDIANCPUS=		coldfire hppa m68000 m68ksf m68k mips64eb mipseb or1k \
 			powerpc powerpc64 sh3eb sparc sparc64
-_LITTLEENDIANCPUS=	alpha i386 ia64 mips64el mipsel riscv32 riscv64 \
-			sh3el vax x86_64
+_LITTLEENDIANCPUS=	alpha i386 ia64 mips64el mipsel powerpc64le riscv32 \
+			riscv64 sh3el vax x86_64
 
 # piles of ARM variants
 _ARMCPUS+=		arm earm earmhf earmv4 earmv5 earmv6 earmv6hf
@@ -776,5 +1095,13 @@ _LITTLEENDIANCPUS+=	${_ARMCPUS}
 BIGENDIANPLATFORMS=	${_BIGENDIANCPUS:S/^/*-*-/}
 LITTLEENDIANPLATFORMS=	${_LITTLEENDIANCPUS:S/^/*-*-/}
 
+#
+# Allow installing a newer C/C++ compiler to build a package
+# than what the system provides.
+#
+# Impact: allowing this can sometimes result in mismatches
+# with libstdc++ versions.
+#
+ALLOW_NEWER_COMPILER?=	yes
 
 .endif	# BSD_PKG_MK

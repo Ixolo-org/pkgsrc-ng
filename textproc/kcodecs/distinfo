@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2016/08/21 21:26:01 markd Exp $
+$NetBSD: distinfo,v 1.18 2024/06/07 23:55:47 markd Exp $
 
-SHA1 (kcodecs-5.25.0.tar.xz) = 7b127b15ce9d8445333e141b81e641ad3475122f
-RMD160 (kcodecs-5.25.0.tar.xz) = 22a4889dfdd3b4bd29da966f96bc19b8ad7bfb93
-SHA512 (kcodecs-5.25.0.tar.xz) = 0073387f6bbf40883403f7bd2b8c7dae67eac0445383d26783056c2fa8eb857eb6458494af2085665a66b6cf33ba90a217cf0c6c7a5c26753425fdd900a7e77f
-Size (kcodecs-5.25.0.tar.xz) = 217068 bytes
+BLAKE2s (kcodecs-5.116.0.tar.xz) = 280e33396dc185d3c73a54b91af199addae83d27c6a72a1e248a19874be643f4
+SHA512 (kcodecs-5.116.0.tar.xz) = 79d2b5b7a7cd815fa9a00ca4a8cd5fbf2a003521796b21fe3014caaa4506d14a7fbada88ff10b1a16118f2863dc876794e21db6a98f34d5b31d5973c5586da4b
+Size (kcodecs-5.116.0.tar.xz) = 2507116 bytes

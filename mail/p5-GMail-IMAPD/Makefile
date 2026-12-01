@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.13 2016/06/08 19:23:57 wiz Exp $
+# $NetBSD: Makefile,v 1.24 2026/07/16 19:04:03 wiz Exp $
 
 DISTNAME=	GMail-IMAPD-0.94
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	8
+PKGREVISION=	18
 CATEGORIES=	mail perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=GMail/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/~krs/GMail-IMAPD-0.93/
+HOMEPAGE=	https://metacpan.org/release/KRS/GMail-IMAPD-0.93
 COMMENT=	IMAP gateway for the GMail web service
 
 DEPENDS+=	p5-Crypt-SSLeay>=0.51:../../security/p5-Crypt-SSLeay

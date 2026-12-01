@@ -1,22 +1,18 @@
-# $NetBSD: Makefile,v 1.71 2016/06/08 19:24:10 wiz Exp $
+# $NetBSD: Makefile,v 1.123.2.1 2026/11/23 15:10:25 maya Exp $
 
-DISTNAME=		Net-DNS-1.06
+DISTNAME=		Net-DNS-1.58
 PKGNAME=		p5-${DISTNAME}
-PKGREVISION=		1
 CATEGORIES=		net perl5
-MASTER_SITES=		${MASTER_SITE_PERL_CPAN:=Net/}		\
-			http://www.net-dns.org/download/
+MASTER_SITES=		${MASTER_SITE_PERL_CPAN:=../../authors/id/N/NL/NLNETLABS/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.net-dns.org/
+HOMEPAGE=		https://www.net-dns.org/
 COMMENT=		Perl5 module for DNS resolution
 LICENSE=		${PERL5_LICENSE}
 
-#BUILD_DEPENDS+=		{p5-Test-Simple>=0.44,perl>=5.8.0}:../../devel/p5-Test-Simple
 DEPENDS+=		p5-Digest-HMAC>=1.0:../../security/p5-Digest-HMAC
-#DEPENDS+=		{perl>=5.7.3,p5-Digest-MD5>=2.12}:../../security/p5-Digest-MD5
-#DEPENDS+=		{perl>=5.7.3,p5-MIME-Base64>=2.11}:../../converters/p5-MIME-Base64
 DEPENDS+=		p5-Net-IP>=1.20:../../net/p5-Net-IP
+TEST_DEPENDS+=		p5-Net-DNS-SEC-[0-9]*:../../security/p5-Net-DNS-SEC
 
 PKG_OPTIONS_VAR=	PKG_OPTIONS.p5-Net-DNS
 PKG_SUPPORTED_OPTIONS=	inet6 online-tests
@@ -33,12 +29,11 @@ MAKE_PARAMS+=		--no-IPv6-tests
 .endif
 
 .if !empty(PKG_OPTIONS:Monline-tests)
+ALLOW_NETWORK_ACCESS=	yes
 MAKE_PARAMS+=		--online-tests
 .else
 MAKE_PARAMS+=		--no-online-tests
 .endif
-
-USE_LANGUAGES=		c
 
 PERL5_PACKLIST=		auto/Net/DNS/.packlist
 

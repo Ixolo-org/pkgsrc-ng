@@ -1,0 +1,11 @@
+$NetBSD: distinfo,v 1.3 2026/08/02 06:39:27 ryoon Exp $
+
+BLAKE2s (ooRexx-5.2.0-pdf.zip) = 7e3242e665a8d0550d364d5a5214d848e25a0c2fb7166c32f54d921befea5191
+SHA512 (ooRexx-5.2.0-pdf.zip) = 9fd740eb217e640d7d51250c1a74528db6fe2d127ec31b1df7e3e593b376f29fcd923f0a56c80d00ced6214fb9123be04f8f3b78e4117130149fb93bb25f0d3b
+Size (ooRexx-5.2.0-pdf.zip) = 18330505 bytes
+BLAKE2s (oorexx-5.2.0-13156.tar.gz) = f60a535d403f11d4eb3a7abf4d978533bf86a503c7a219c32df8134297fb83e4
+SHA512 (oorexx-5.2.0-13156.tar.gz) = 2880d93f4a26044e670e1bc9697439d2362baf3c275d46ff233bf7db0e9085963370b99b270f4a8692f5feea1db657dddff5cad15094bee7993ff2df978744eb
+Size (oorexx-5.2.0-13156.tar.gz) = 6749614 bytes
+SHA1 (patch-CMakeLists.txt) = f0e93b60861cf48a0ce452bae0c2694af8fb5755
+SHA1 (patch-rexxapi_server_APIServer.cpp) = 36d33ec3afc9488eba93cb7f0554da5329953a8f
+SHA1 (patch-rexxapi_server_platform_unix_APIService.cpp) = 8fa265a5acad03946aeb528c0d833536734c1b97

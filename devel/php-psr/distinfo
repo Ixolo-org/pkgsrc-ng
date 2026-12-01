@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2025/02/22 17:29:13 taca Exp $
+
+BLAKE2s (php-psr/psr-1.2.0.tgz) = 372a2ea12acd325591939ba5edcc0e0421516ae5704bba5907cfc28fe8c246b1
+SHA512 (php-psr/psr-1.2.0.tgz) = 90d4bc1cd2364a15775024806ec5bc1b8f60ed44569162016a0a78fca89f4ad0f0e0b1f9f09ebdcfe6a803e888bddd1d8ce73100eec52ecc21c2e505a35ee5dd
+Size (php-psr/psr-1.2.0.tgz) = 28238 bytes

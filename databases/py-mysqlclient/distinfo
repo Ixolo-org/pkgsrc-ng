@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.11 2026/02/12 11:29:51 adam Exp $
+
+BLAKE2s (mysqlclient-2.2.8.tar.gz) = ea91a84bdbed4f62cc46d1acf98dc2826fe5c0933fa50774993916cd2d2be09c
+SHA512 (mysqlclient-2.2.8.tar.gz) = 113043e722896bba4bbd6c510c58d11336e916cda2e00fd261ce8b8db929e6a59427a125083626fc069e0f6cf524be730efe5b3250f0296a616f6670b91bcf67
+Size (mysqlclient-2.2.8.tar.gz) = 92287 bytes

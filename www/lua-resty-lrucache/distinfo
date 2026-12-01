@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.3 2024/11/26 19:50:10 osa Exp $
+
+BLAKE2s (lua-resty-lrucache-0.15.tar.gz) = 311dcd07fd06449cba1c69741b11c88d7f423157e15c1c78e4ed96ee56ff02b8
+SHA512 (lua-resty-lrucache-0.15.tar.gz) = 544d862fb6de66c6a9e342ba62aaf11b639ba199c97261a74881a9b395705e2a78b96d58a405dab7793b53be12cd8108d3861f6d30c3b3950b565fed1547a47d
+Size (lua-resty-lrucache-0.15.tar.gz) = 17834 bytes

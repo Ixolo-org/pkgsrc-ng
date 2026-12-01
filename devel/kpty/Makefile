@@ -1,15 +1,26 @@
-# $NetBSD: Makefile,v 1.1 2016/05/26 08:29:06 markd Exp $
+# $NetBSD: Makefile,v 1.56 2026/09/02 19:01:34 wiz Exp $
 
 DISTNAME=	kpty-${KF5VER}
+PKGREVISION=	8
 CATEGORIES=	devel
 
 HOMEPAGE=	https://community.kde.org/Frameworks
 COMMENT=	Pty abstraction
 LICENSE=	gnu-lgpl-v2.1
 
-.include "../../meta-pkgs/kf5/Makefile.common"
+.include "../../meta-pkgs/kde/kf5.mk"
 
 USE_TOOLS+=	msgmerge
+
+CFLAGS.SunOS+=	-D__EXTENSIONS__
+
+.include "../../mk/bsd.prefs.mk"
+
+PLIST_VARS+=	grantpty
+
+.if ${OPSYS} == "SunOS"
+PLIST.grantpty=	yes
+.endif
 
 .include "../../lang/python/tool.mk"
 .include "../../devel/kcoreaddons/buildlink3.mk"

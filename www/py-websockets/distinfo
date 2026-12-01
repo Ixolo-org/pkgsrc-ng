@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.31 2026/08/30 15:45:04 wiz Exp $
+
+BLAKE2s (websockets-17.1.tar.gz) = 42e89a2fccce318c4b83fdc7cd1eae19f6eaae39a6fcafb4443a580a415c218d
+SHA512 (websockets-17.1.tar.gz) = 8e86d8befb0727b377100a37b99e3ffed387c272fda955d008f63404d9fab3d6b716e2b6db3fa6cb610da8f624e75c9933c196c6c084243d4507dbbbce149bbc
+Size (websockets-17.1.tar.gz) = 187520 bytes

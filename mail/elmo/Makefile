@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.28 2016/07/09 06:38:28 wiz Exp $
+# $NetBSD: Makefile,v 1.41 2025/11/17 11:01:04 wiz Exp $
 #
 
 DISTNAME=		elmo-1.3.2
-PKGREVISION=		15
+PKGREVISION=		24
 CATEGORIES=		mail
 MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=elmo/}
 
 MAINTAINER=		pkg@burningsoda.com
-HOMEPAGE=		http://elmo.sourceforge.net/
+HOMEPAGE=		https://elmo.sourceforge.net/
 COMMENT=		The ELectronic Mail Operator MUA
 
 USE_LANGUAGES=		c c++
@@ -21,6 +21,8 @@ CONFIGURE_ARGS+=	--with-gpgme-prefix=${BUILDLINK_PREFIX.gpgme}
 CONFIGURE_ARGS+=	--with-openssl=${BUILDLINK_PREFIX.openssl}
 # I get segmentation faults when not compiled with debug enabled
 CONFIGURE_ARGS+=	--enable-debug
+
+CHECK_PORTABILITY_SKIP+=	configure.in
 
 .include "../../mk/curses.buildlink3.mk"
 .include "../../security/openssl/buildlink3.mk"

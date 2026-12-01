@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.25 2016/08/20 18:49:33 sevan Exp $
-#
+# $NetBSD: Makefile,v 1.31 2026/01/08 07:47:07 wiz Exp $
 
 DISTNAME=	tokyocabinet-lua-1.10
 PKGNAME=	${LUA_PKGPREFIX}-${DISTNAME:S/-lua-/-/}
 PKGREVISION=	2
-CATEGORIES=	databases
+CATEGORIES=	databases lua
 MASTER_SITES=	${HOMEPAGE:S/luadoc/luapkg/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://fallabs.com/tokyocabinet/luadoc/
+HOMEPAGE=	https://github.com/LuaDist/lua-tokyocabinet
 COMMENT=	Lua binding of Tokyo Cabinet
 LICENSE=	gnu-lgpl-v2.1
 
@@ -24,15 +23,6 @@ REPLACE_LUA=		*.lua
 INSTALLATION_DIRS+=	${LUA_DOCDIR} ${LUA_EXAMPLESDIR}
 
 MAKE_ENV+=	INCLUDEDIR=${BUILDLINK_PREFIX.tokyocabinet}/include
-
-.include "../../mk/bsd.prefs.mk"
-
-.if ${_OPSYS_SHLIB_TYPE} == "dylib"
-SOEXT= 		dylib
-.else
-SOEXT= 		so
-.endif
-PLIST_SUBST+= 	SOEXT=${SOEXT}
 
 post-extract:
 	${CHMOD} -R go-w ${WRKSRC}

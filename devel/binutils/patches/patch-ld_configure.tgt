@@ -1,19 +1,19 @@
-$NetBSD: patch-ld_configure.tgt,v 1.4 2016/01/30 22:15:11 ryoon Exp $
+$NetBSD: patch-ld_configure.tgt,v 1.10 2023/07/31 14:08:34 fcambus Exp $
 
-Add Bitrig/amd64 support
-https://sourceware.org/bugzilla/show_bug.cgi?id=18920
+NetBSD/aarch64 support patches for ld from src.
 
---- ld/configure.tgt.orig	2015-11-13 08:27:42.000000000 +0000
+--- ld/configure.tgt.orig	2023-07-02 23:00:00.000000000 +0000
 +++ ld/configure.tgt
-@@ -309,6 +309,11 @@ x86_64-*-netbsd*)	targ_emul=elf_x86_64
- 			*)		tdir_elf_i386=`echo ${tdir_elf_i386} | \
- 				        sed -e 's/netbsd/netbsdelf/'`;;
- 			esac ;;
-+i[3-7]86-*-bitrig*)	targ_emul=i386nbsd
-+			targ_extra_emuls=elf_i386 ;;
-+x86_64-*-bitrig*)	targ_emul=elf_x86_64
-+			targ_extra_emuls="elf_i386 i386nbsd elf_l1om elf_k1om"
+@@ -118,6 +118,12 @@ aarch64-*-linux*)	targ_emul=aarch64linux
+ aarch64-*-haiku*)	targ_emul=aarch64haiku
+ 			targ_extra_emuls="aarch64elf aarch64elf32 aarch64elf32b aarch64elfb armelf armelfb armelf_haiku $targ_extra_libpath"
+ 			;;
++aarch64_be-*-netbsd*)	targ_emul=aarch64nbsdb
++			targ_extra_emuls="aarch64nbsd aarch64elfb aarch64elf armelfb_nbsd_eabihf armelf_nbsd_eabihf armelfb_nbsd_eabi armelf_nbsd_eabi armelfb_nbsd armelf_nbsd armelf armelfb"
 +			;;
- i[3-7]86-*-netware)	targ_emul=i386nw ;;
- i[3-7]86-*-elfiamcu)	targ_emul=elf_iamcu
- 			targ_extra_emuls=elf_i386 ;;
++aarch64-*-netbsd*)	targ_emul=aarch64nbsd
++			targ_extra_emuls="aarch64nbsdb aarch64elf aarch64elfb armelf_nbsd_eabihf armelfb_nbsd_eabihf armelf_nbsd_eabi armelfb_nbsd_eabi armelf_nbsd armelfb_nbsd armelf armelfb"
++			;;
+ aarch64-*-nto*)		targ_emul=aarch64nto
+ 			targ_extra_emuls="aarch64elf aarch64elf32 aarch64elf32b aarch64elfb armelf armelfb"
+ 			;;

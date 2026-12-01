@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2025/01/31 07:35:36 pho Exp $
+
+BLAKE2s (logict-0.8.2.0.tar.gz) = 99052d52cecb5ed054921fe359f5bdc24aec29f711185ffa5412f175255c2894
+SHA512 (logict-0.8.2.0.tar.gz) = 101a46b4cce78fc0fc95e64c7af6b4fff15e40de7523890026c628f9056d97ab7b3f6298c747533c10f8fbe3afe056b7a1fa7cf3bb0b7256ad391d83d881ed60
+Size (logict-0.8.2.0.tar.gz) = 20157 bytes

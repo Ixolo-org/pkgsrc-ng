@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.19 2015/04/25 14:22:57 tnn Exp $
+# $NetBSD: Makefile,v 1.25 2025/11/17 11:00:49 wiz Exp $
 #
 
 DISTNAME=		ivan-0.50
-PKGREVISION=		10
+PKGREVISION=		11
 CATEGORIES=		games
 MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=ivan/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://ivan.sourceforge.net/
+HOMEPAGE=		https://ivan.sourceforge.net/
 COMMENT=		Graphical roguelike featuring deep gameplay
 LICENSE=		gnu-gpl-v2 # or later
 
@@ -16,6 +16,9 @@ GNU_CONFIGURE=		YES
 CONFIGURE_ARGS+=	--localstatedir=${PREFIX}/share
 
 USE_LANGUAGES=		c c++
+
+# Fails with C++14 default language.
+FORCE_CXX_STD=		c++03
 
 REQD_DIRS+=		share/ivan
 OWN_DIRS_PERMS+=	share/ivan/Bones ${GAMES_USER} ${GAMES_GROUP} ${GAMEDIRMODE}

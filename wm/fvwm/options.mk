@@ -1,24 +1,13 @@
-# $NetBSD: options.mk,v 1.2 2013/01/20 06:53:53 mef Exp $
+# $NetBSD: options.mk,v 1.12 2023/11/10 12:32:51 nia Exp $
 
 PKG_OPTIONS_VAR=		PKG_OPTIONS.fvwm
-PKG_SUPPORTED_OPTIONS=		gtk rplay xrender xcursor xft2
-PKG_OPTIONS_LEGACY_VARS+=	FVWM2_USE_GTK:gtk
-PKG_OPTIONS_LEGACY_VARS+=	FVWM2_USE_RPLAY:rplay
+PKG_SUPPORTED_OPTIONS=		xrender xcursor xft2 fribidi debug svg
+PKG_SUPPORTED_OPTIONS+=		doc
+PKG_SUGGESTED_OPTIONS+=		xft2 xrender xcursor doc
 
 .include "../../mk/bsd.options.mk"
 
-PLIST_VARS+=		gtk
-
-.if !empty(PKG_OPTIONS:Mgtk)
-.  include "../../x11/gtk/buildlink3.mk"
-PLIST.gtk=		yes
-.else
-CONFIGURE_ARGS+=	--without-gtk-prefix
-.endif
-
-.if !empty(PKG_OPTIONS:Mrplay)
-.  include "../../audio/rplay/buildlink3.mk"
-.endif
+PLIST_VARS+=		doc
 
 .if !empty(PKG_OPTIONS:Mxcursor)
 CONFIGURE_ARGS+=	--enable-xcursor
@@ -39,4 +28,34 @@ CONFIGURE_ARGS+=        --enable-xrender
 .include "../../x11/libXrender/buildlink3.mk"
 .else
 CONFIGURE_ARGS+=        --disable-xrender
+.endif
+
+.if !empty(PKG_OPTIONS:Mfribidi)
+CONFIGURE_ARGS+=	--enable-bidi
+.include "../../converters/fribidi/buildlink3.mk"
+.else
+CONFIGURE_ARGS+=	--disable-bidi
+.endif
+
+.if !empty(PKG_OPTIONS:Mdebug)
+CONFIGURE_ARGS+=	--enable-debug-msgs
+.else
+CONFIGURE_ARGS+=	--disable-debug-msgs
+.endif
+
+.if !empty(PKG_OPTIONS:Msvg)
+.include "../../graphics/librsvg/available.mk"
+.include "../../graphics/librsvg/buildlink3.mk"
+.else
+CONFIGURE_ARGS+=	--disable-rsvg
+.endif
+
+.if !empty(PKG_OPTIONS:Mdoc)
+# 2 manpages want xsltproc.
+CONFIGURE_ARGS+=	--enable-mandoc
+TOOL_DEPENDS+=		docbook-xsl-[0-9]*:../../textproc/docbook-xsl
+TOOL_DEPENDS+=		libxslt-[0-9]*:../../textproc/libxslt
+PLIST.doc=		yes
+.else
+CONFIGURE_ARGS+=	--disable-mandoc
 .endif

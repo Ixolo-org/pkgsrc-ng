@@ -1,13 +1,15 @@
-# $NetBSD: Makefile,v 1.52 2016/02/01 09:22:53 wiz Exp $
+# $NetBSD: Makefile,v 1.60 2025/05/07 09:13:54 jperkin Exp $
 
-DISTNAME=	jpegsrc.v9b
+DISTNAME=	jpegsrc.v9f
 PKGNAME=	${DISTNAME:S/src.v/-/}
+PKGREVISION=	1
 CATEGORIES=	graphics
 MASTER_SITES=	http://www.ijg.org/files/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.ijg.org/
+HOMEPAGE=	https://www.ijg.org/
 COMMENT=	IJG's jpeg compression utilities
+LICENSE=	ijg
 
 CONFLICTS=		libjpeg-turbo-[0-9]*
 
@@ -17,6 +19,16 @@ GNU_CONFIGURE=		yes
 CONFIGURE_ARGS+=	--disable-ld-version-script
 
 INSTALLATION_DIRS=	bin include share/doc/jpeg
+
+PKGCONFIG_OVERRIDE=	libjpeg.pc.in
+
+.include "../../mk/bsd.prefs.mk"
+
+.if ${JPEG_DEFAULT:U} == "jpeg"
+SUPERSEDES+=	libjpeg-turbo-[0-9]*
+.endif
+
+BUILD_DEFS+=		JPEG_DEFAULT
 
 TEST_TARGET=		test
 

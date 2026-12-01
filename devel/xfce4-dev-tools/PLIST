@@ -1,9 +1,15 @@
-@comment $NetBSD: PLIST,v 1.6 2015/04/21 08:56:37 jperkin Exp $
+@comment $NetBSD: PLIST,v 1.9 2024/12/25 19:57:44 bsiegert Exp $
 bin/xdt-autogen
-bin/xdt-commit
+bin/xdt-check-abi
 bin/xdt-csource
-share/xfce4/dev-tools/m4macros/xdt-depends.m4
-share/xfce4/dev-tools/m4macros/xdt-features.m4
-share/xfce4/dev-tools/m4macros/xdt-i18n.m4
-share/xfce4/dev-tools/m4macros/xdt-python.m4
-share/xfce4/dev-tools/m4macros/xdt-xfce.m4
+bin/xdt-gen-visibility
+bin/xfce-build
+bin/xfce-do-release
+bin/xfce-get-release-notes
+bin/xfce-get-translations
+bin/xfce-update-news
+man/man1/xdt-csource.1
+share/aclocal/xdt-depends.m4
+share/aclocal/xdt-features.m4
+share/aclocal/xdt-i18n.m4
+share/aclocal/xdt-version.m4

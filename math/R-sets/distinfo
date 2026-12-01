@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2024/11/23 13:13:55 mef Exp $
+
+BLAKE2s (R/sets_1.0-25.tar.gz) = 1d9fab72e91c722ed6d8480f7bb7e3743b08d5b3b976efe1c7330cf485810293
+SHA512 (R/sets_1.0-25.tar.gz) = aac9df6c0ecdcd9e67c109a5eb9e26a82b41261027fad1de706e11041edabf130bd61020bf8f39f06bba1e0cc4aa2a986b8e541d482187136c445c6804075db4
+Size (R/sets_1.0-25.tar.gz) = 275340 bytes

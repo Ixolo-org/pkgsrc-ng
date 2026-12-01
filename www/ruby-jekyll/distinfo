@@ -1,6 +1,7 @@
-$NetBSD: distinfo,v 1.9 2016/03/15 16:15:38 taca Exp $
+$NetBSD: distinfo,v 1.33 2025/02/09 15:23:53 taca Exp $
 
-SHA1 (jekyll-3.1.2.gem) = 8cf81cfa98889b72b95de6dd1684a250885e21b5
-RMD160 (jekyll-3.1.2.gem) = de3e5521165425da9255e7e6ce58149d48f366b7
-SHA512 (jekyll-3.1.2.gem) = 5452e93413d60d93958e6c7085203171130dda127c39405640fc072b45eae10e37d6fe0b7a0731002405050af7c41cb12180eaf5d4743503de230ab97b9b812e
-Size (jekyll-3.1.2.gem) = 81920 bytes
+BLAKE2s (jekyll-4.4.1.gem) = dc73888b8b2dc3f2dafa6d62513e648f1bbd04ebeafd323d297698370a87be4f
+SHA512 (jekyll-4.4.1.gem) = 5e8a3ebea877f18e2f9d68c482ad53dde5bfe247f16d1607858fd0f21d5b12b10bd5874ee0f0ca88551435cc3576bd36975bf2c9a4f3922f6130aa1984a0ece8
+Size (jekyll-4.4.1.gem) = 128512 bytes
+SHA1 (patch-lib_jekyll_commands_new.rb) = 5a58a44fe851fb95d03a86a9df4f5671f2b73502
+SHA1 (patch-lib_jekyll_commands_serve.rb) = ac115a7a8f85487105b62a44d0746912892dd8b5

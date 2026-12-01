@@ -1,0 +1,25 @@
+@comment $NetBSD: PLIST,v 1.5 2025/04/24 15:07:08 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE.txt
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/ifaddr/__init__.py
+${PYSITELIB}/ifaddr/__init__.pyc
+${PYSITELIB}/ifaddr/__init__.pyo
+${PYSITELIB}/ifaddr/_posix.py
+${PYSITELIB}/ifaddr/_posix.pyc
+${PYSITELIB}/ifaddr/_posix.pyo
+${PYSITELIB}/ifaddr/_shared.py
+${PYSITELIB}/ifaddr/_shared.pyc
+${PYSITELIB}/ifaddr/_shared.pyo
+${PYSITELIB}/ifaddr/_win32.py
+${PYSITELIB}/ifaddr/_win32.pyc
+${PYSITELIB}/ifaddr/_win32.pyo
+${PYSITELIB}/ifaddr/netifaces.py
+${PYSITELIB}/ifaddr/netifaces.pyc
+${PYSITELIB}/ifaddr/netifaces.pyo
+${PYSITELIB}/ifaddr/py.typed
+${PYSITELIB}/ifaddr/test_ifaddr.py
+${PYSITELIB}/ifaddr/test_ifaddr.pyc
+${PYSITELIB}/ifaddr/test_ifaddr.pyo

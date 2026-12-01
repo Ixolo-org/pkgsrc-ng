@@ -1,10 +1,9 @@
-# $NetBSD: Makefile,v 1.25 2016/01/23 03:35:22 zafer Exp $
+# $NetBSD: Makefile,v 1.27 2025/05/31 20:44:02 zafer Exp $
 
 DISTNAME=	unlzx.c
 PKGNAME=	unlzx-1.1
 CATEGORIES=	archivers
-MASTER_SITES=	ftp://ftp.fau.de/aminet/misc/unix/
-
+MASTER_SITES=	https://ftp.fau.de/aminet/misc/unix/
 EXTRACT_SUFX=	.gz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org

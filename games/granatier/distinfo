@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/11/03 20:56:52 agc Exp $
+$NetBSD: distinfo,v 1.17 2026/09/06 11:02:46 markd Exp $
 
-SHA1 (granatier-4.14.3.tar.xz) = 1d51072d8eb861c279c7a76b5af5b8352f991564
-RMD160 (granatier-4.14.3.tar.xz) = 3dea40a81f8981f2543d55bfcb74c20d829f70e6
-SHA512 (granatier-4.14.3.tar.xz) = 8a5d915048e36701781fc9a8a4d363c421cc2ea1817b759813e606d18d9b2ee25a6cf5beaa88d659fc65b6a48295a9fe459baa6b4fefa29fdce8e5c6ad4358f8
-Size (granatier-4.14.3.tar.xz) = 1382172 bytes
+BLAKE2s (granatier-26.08.0.tar.xz) = 5227a924a9872e9290f325d9fbc44817b71e57051ae9dcbad112356d3a5eb18f
+SHA512 (granatier-26.08.0.tar.xz) = e4b6438cf3d155c65b62b29eacdac55c5fbcef3e0da822324ebf44e06516dd8b891c4e6eaf3686785823fd6353b3e3f43d7ecc9265f3264f1912d186848a0e24
+Size (granatier-26.08.0.tar.xz) = 2016224 bytes

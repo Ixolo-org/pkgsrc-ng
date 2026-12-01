@@ -1,11 +1,12 @@
-# $NetBSD: Makefile,v 1.11 2015/06/29 11:06:48 ryoon Exp $
+# $NetBSD: Makefile,v 1.22 2026/07/24 15:56:05 taca Exp $
 
-DISTNAME=	howm-1.4.1
+DISTNAME=	howm-1.5.6
+PKGREVISION=	2
 CATEGORIES=	misc
-MASTER_SITES=	http://howm.osdn.jp/a/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=kaorahi/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://howm.osdn.jp/
+HOMEPAGE=	https://kaorahi.github.io/howm/
 COMMENT=	Write fragmentarily and read collectively
 LICENSE=	gnu-gpl-v2
 

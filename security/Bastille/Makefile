@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.12 2016/07/09 06:38:53 wiz Exp $
+# $NetBSD: Makefile,v 1.33 2026/09/02 19:04:13 wiz Exp $
 #
 
 DISTNAME=	Bastille-3.0.9
-PKGREVISION=	6
+PKGREVISION=	20
 CATEGORIES=	security
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=bastille-linux/}
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://bastille-linux.sourceforge.net/
+HOMEPAGE=	https://bastille-linux.sourceforge.net/
 COMMENT=	System hardening tool focusing on educating the user
 
 WRKSRC=			${WRKDIR}/Bastille
@@ -19,9 +19,9 @@ USE_LANGUAGES=		# none
 USE_TOOLS+=		bash:run perl:run
 NO_BUILD=		yes
 
-CHECK_INTERPRETER_SKIP+=share/Bastille/bastille-tmpdir.csh
+CHECK_INTERPRETER_SKIP+=	share/Bastille/bastille-tmpdir.csh
 
-BUILD_DEPENDS+=		checkperms>=1.4:../../sysutils/checkperms
+TOOL_DEPENDS+=		checkperms>=1.4:../../sysutils/checkperms
 DEPENDS+=		p5-Tk-[0-9]*:../../x11/p5-Tk
 
 SUBST_CLASSES+=		b
@@ -34,14 +34,15 @@ SUBST_SED.b+=		-e 's,\$$RPM_BUILD_ROOT/var/,${DESTDIR}${VARBASE}/,g'
 SUBST_CLASSES+=		b2
 SUBST_STAGE.b2=		pre-configure
 SUBST_FILES.b2=		bin/bastille Bastille/API.pm
-SUBST_SED.b2=		-e 's,@PKG_SYSCONFDIR@,${PKG_SYSCONFDIR},g'
-SUBST_SED.b2+=		-e 's,@PREFIX@,${PREFIX},g'
-SUBST_SED.b2+=		-e 's,@VARBASE@,${VARBASE},g'
+SUBST_VARS.b2=		PKG_SYSCONFDIR
+SUBST_VARS.b2+=		PREFIX
+SUBST_VARS.b2+=		VARBASE
 
 SUBST_CLASSES+=		b3
 SUBST_STAGE.b3=		pre-configure
 SUBST_FILES.b3=		${REPLACE_PERL}
 SUBST_SED.b3=		-e 's,^use lib.*,use lib "${PREFIX}/lib";,'
+SUBST_NOOP_OK.b3=	yes # some of the files don't match
 
 REPLACE_PERL+=		AutomatedBastille BastilleBackEnd BastilleChooser
 REPLACE_PERL+=		InteractiveBastille RevertBastille *.pm

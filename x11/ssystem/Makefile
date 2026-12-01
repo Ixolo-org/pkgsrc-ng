@@ -1,16 +1,14 @@
-# $NetBSD: Makefile,v 1.29 2015/07/04 16:18:42 joerg Exp $
+# $NetBSD: Makefile,v 1.37 2026/08/04 20:29:21 wiz Exp $
 #
 
 DISTNAME=	ssystem-1.6
-PKGREVISION=	6
+PKGREVISION=	10
 CATEGORIES=	x11 graphics
 MASTER_SITES=	${MASTER_SITE_LOCAL}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www1.las.es/~amil/ssystem/
+#HOMEPAGE=	http://www1.las.es/~amil/ssystem/
 COMMENT=	Solar System Flyby Simulator
-
-MAKE_JOBS_SAFE=		no
 
 USE_TOOLS+=	flex bison
 
@@ -28,6 +26,15 @@ do-install:
 	    ${INSTALL_DATA} ${DOC_FILES} ${DESTDIR}${PREFIX}/share/doc/ssystem; \
 	    ${INSTALL_DATA} hires/README ${DESTDIR}${PREFIX}/share/ssystem/hires
 
-.include "../../graphics/Mesa/buildlink3.mk"
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
+
+.include "../../graphics/MesaLib/buildlink3.mk"
+.include "../../graphics/freeglut/buildlink3.mk"
+.include "../../graphics/glu/buildlink3.mk"
 .include "../../mk/jpeg.buildlink3.mk"
+.include "../../x11/libXmu/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

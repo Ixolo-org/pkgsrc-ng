@@ -1,8 +1,8 @@
-$NetBSD: patch-libs_luajit_LuaJIT-src_src_host_buildvm__asm.c,v 1.1 2016/07/06 09:47:52 jperkin Exp $
+$NetBSD: patch-libs_luajit_LuaJIT-src_src_host_buildvm__asm.c,v 1.3 2024/06/10 09:27:15 jperkin Exp $
 
 Generate SunOS compatible assembly.
 
---- libs/luajit/LuaJIT-src/src/host/buildvm_asm.c.orig	2016-03-09 22:32:00.000000000 +0000
+--- libs/luajit/LuaJIT-src/src/host/buildvm_asm.c.orig	2024-06-10 08:53:56.927972792 +0000
 +++ libs/luajit/LuaJIT-src/src/host/buildvm_asm.c
 @@ -29,7 +29,11 @@ static void emit_asm_reloc(BuildCtx *ctx
    switch (ctx->mode) {

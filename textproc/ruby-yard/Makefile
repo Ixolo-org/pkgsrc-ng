@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.3 2015/02/05 15:24:27 taca Exp $
+# $NetBSD: Makefile,v 1.25 2026/07/20 05:45:54 taca Exp $
 
-DISTNAME=	yard-0.8.7.6
-CATEGORIES=	ruby textproc
+DISTNAME=	yard-0.9.45
+CATEGORIES=	textproc
 
-MAINTAINER=	rodent@NetBSD.org
-HOMEPAGE=	http://yardoc.org/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://yardoc.org/
 COMMENT=	Documentation generation tool for the Ruby programming language
 LICENSE=	mit
 
-USE_LANGUAGES=	# none
+USE_LANGUAGES=		# none
 RUBYGEM_OPTIONS+=	--format-executable
 
 .include "../../lang/ruby/gem.mk"

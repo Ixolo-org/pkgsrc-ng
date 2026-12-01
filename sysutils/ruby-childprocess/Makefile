@@ -1,15 +1,13 @@
-# $NetBSD: Makefile,v 1.7 2016/03/15 15:18:26 taca Exp $
+# $NetBSD: Makefile,v 1.19 2024/09/22 06:27:35 taca Exp $
 
-DISTNAME=	childprocess-0.5.9
+DISTNAME=	childprocess-5.1.0
 PKGNAME=	${RUBY_PKGPREFIX}-${DISTNAME}
-CATEGORIES=	ruby sysutils
+CATEGORIES=	sysutils
 
-MAINTAINER=	rodent@NetBSD.org
+MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	https://github.com/jarib/childprocess
 COMMENT=	Simple and reliable solution for controlling external programs
 LICENSE=	mit
-
-DEPENDS+=	${RUBY_PKGPREFIX}-ffi>=1.0.11:../../devel/ruby-ffi
 
 USE_LANGUAGES=	# none
 

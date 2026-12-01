@@ -1,3 +1,7 @@
-@comment $NetBSD: PLIST,v 1.2 2004/01/24 18:15:32 kim Exp $
-sbin/pflogsumm
+@comment $NetBSD: PLIST,v 1.4 2019/12/01 04:21:56 kim Exp $
 man/man1/pflogsumm.1
+sbin/pflogsumm
+share/doc/pflogsumm/ChangeLog
+share/doc/pflogsumm/README
+share/doc/pflogsumm/ToDo
+share/doc/pflogsumm/pflogsumm-faq.txt

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2025/02/15 07:23:59 mef Exp $
+
+BLAKE2s (R/pingr_2.0.5.tar.gz) = 59622070d9019e6dc4e0ede620abae99198a40ff90d8422f438c720b94771b75
+SHA512 (R/pingr_2.0.5.tar.gz) = 9a531065d14b0a8aebd5ba06c528411454533f3812d7a636b3e0fa1d736ba4364aa9f9824e5d2db9ef9901b3431d14794e0e451c4c46f4d7d8b1afcca43990ba
+Size (R/pingr_2.0.5.tar.gz) = 18830 bytes

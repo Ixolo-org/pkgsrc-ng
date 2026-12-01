@@ -1,6 +1,6 @@
-# $NetBSD: Makefile,v 1.25 2016/09/18 22:23:34 wiz Exp $
+# $NetBSD: Makefile,v 1.61 2024/03/24 12:47:44 adam Exp $
 
-DISTNAME=	waf-1.9.4
+DISTNAME=	waf-2.0.27
 CATEGORIES=	devel
 MASTER_SITES=	https://waf.io/
 EXTRACT_SUFX=	.tar.bz2
@@ -10,6 +10,7 @@ HOMEPAGE=	https://waf.io/
 COMMENT=	Framework for configuring, compiling, and installing applications
 LICENSE=	modified-bsd
 
+USE_LANGUAGES=		# none
 REPLACE_PYTHON=		waf-light
 INSTALLATION_DIRS=	bin
 

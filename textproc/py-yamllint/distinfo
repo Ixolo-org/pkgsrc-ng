@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.16 2026/01/13 12:30:13 adam Exp $
+
+BLAKE2s (yamllint-1.38.0.tar.gz) = ff44f947156803766ce746f7e0885142f534b814f9d0e4ac7ac9318aeaba2b73
+SHA512 (yamllint-1.38.0.tar.gz) = e8efdfcd5759633ce40e9bb7b6ef4f1a94362af7e7fb96e446a8ad45fbc9863fdc0f718a83ab10f70c553085a4ad8ab5925019b4a2807817ee0ca526f9c925cd
+Size (yamllint-1.38.0.tar.gz) = 142446 bytes

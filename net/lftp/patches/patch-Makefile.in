@@ -1,0 +1,15 @@
+$NetBSD: patch-Makefile.in,v 1.1 2025/02/13 09:10:43 adam Exp $
+
+The configuration files are handled by CONF_FILES.
+
+--- Makefile.in.orig	2009-05-15 09:25:53 +0300
++++ Makefile.in	2009-06-08 12:23:32 +0300
+@@ -1871,7 +1871,7 @@ info: info-recursive
+ 
+ info-am:
+ 
+-install-data-am: install-data-local
++install-data-am:
+ 
+ install-dvi: install-dvi-recursive
+ 

@@ -1,23 +1,13 @@
-# $NetBSD: Makefile,v 1.1 2015/01/08 11:50:54 szptvlfn Exp $
+# $NetBSD: Makefile,v 1.26 2026/01/19 11:56:45 wiz Exp $
 
-DISTNAME=	happy-1.19.5
+DISTNAME=	happy-2.2
 PKGNAME=	${DISTNAME}
 CATEGORIES=	devel
 
 MAINTAINER=	esg@sdf.lonestar.org
-COMMENT=	Happy is a parser generator for Haskell
-LICENSE=	modified-bsd
+COMMENT=	Parser generator for Haskell
+LICENSE=	2-clause-bsd
 
-USE_TOOLS+=	autoconf
-
-INSTALLATION_DIRS+=	${PKGMANDIR}/man1
-
-pre-configure:
-	cd ${WRKSRC}/doc && autoconf && ./configure
-
-post-install:
-	${INSTALL_MAN} ${WRKSRC}/doc/happy.1 ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1
-
+.include "../../devel/happy-lib/buildlink3.mk"
 .include "../../mk/haskell.mk"
-.include "../../devel/hs-mtl/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

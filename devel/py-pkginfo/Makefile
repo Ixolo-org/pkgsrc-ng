@@ -1,16 +1,21 @@
-# $NetBSD: Makefile,v 1.3 2016/06/08 17:49:19 wiz Exp $
+# $NetBSD: Makefile,v 1.30 2026/08/31 10:58:38 adam Exp $
 
-DISTNAME=	pkginfo-1.3.2
+DISTNAME=	pkginfo-1.13
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
 CATEGORIES=	devel python
 MASTER_SITES=	${MASTER_SITE_PYPI:=p/pkginfo/}
 
 MAINTAINER=	kamel.derouiche@gmail.com
-HOMEPAGE=	http://pypi.python.org/pypi/pkginfo/
-COMMENT=	Query metadatdata from sdists / bdists / installed packages
-LICENSE=	python-software-foundation
+HOMEPAGE=	https://code.launchpad.net/~tseaver/pkginfo/trunk
+COMMENT=	Query metadata from sdists / bdists / installed packages
+LICENSE=	mit
+
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-cov>=0:../../devel/py-test-cov
 
 USE_LANGUAGES=	# none
 
-.include "../../lang/python/egg.mk"
+PY_RENAME_BINARIES=	pkginfo
+
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

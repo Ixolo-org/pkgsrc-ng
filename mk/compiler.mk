@@ -1,4 +1,4 @@
-# $NetBSD: compiler.mk,v 1.82 2014/12/09 23:43:29 joerg Exp $
+# $NetBSD: compiler.mk,v 1.116 2026/07/20 14:42:11 wiz Exp $
 #
 # This Makefile fragment implements handling for supported C/C++/Fortran
 # compilers.
@@ -37,13 +37,91 @@
 #	If set to yes, use symlinks for the compiler drivers, otherwise
 #	shell scripts are created.  The default is yes.
 #
+# CHECK_COMPILER
+#	If set to yes, fail early if the compiler.mk variables are not
+#	set correctly.
+#
+# ALLOW_NEWER_COMPILER
+#	If set to no, fail early if a package requires newer compiler
+#	features than supported by the system's compiler. If set to
+#	yes (the default), pkgsrc may attempt to build a newer compiler
+#	to use instead.
+#
 # The following variables may be set by a package:
 #
 # USE_LANGUAGES
-#	Lists the languages used in the source code of the package,
-#	and is used to determine the correct compilers to install.
-#	Valid values are: c, c99, c++, fortran, fortran77, java, objc,
-#	obj-c++, and ada.  The default is "c".
+#	Declares the languages that should be made available
+#	via pkgsrc's compiler wrappers.
+#
+#	Valid values are: c, c++, fortran, fortran77, java, objc,
+#	obj-c++, ada.
+#
+#	There is deprecated support for expressing a specific language
+#	dialect (e.g. c++17) in USE_LANGUAGES.  This both requires a
+#	compiler that supports that dialect, and adds -std= flags via
+#	the wrappers.  (Instead, following the documentation below,
+#	the language dialect should be added to USE_CC_FEATURES or
+#	USE_CXX_FEATURES to require a compiler with support, and if
+#	the package does not add -std flags itself, then FORCE_C_STD
+#	or FORCE_CXX_STD should be set.)
+#
+#       Deprecated values are: c99, gnu99, c11, gnu11, c17, gnu17,
+#	c++03, gnu++03, c++0x, gnu++0x, c++11, gnu++11, c++14,
+#	gnu++14, c++17, gnu++17, c++20, gnu++20, c++23, gnu++23.
+#
+#	The default is "c".
+#
+# USE_CC_FEATURES
+#
+# 	Declares the C compiler features required by the package.
+#
+#	This is used to (optionally) install a newer compiler
+#	than provided by the system, or to skip building the package.
+#
+#	Valid values are: c99, c11, c17, has_include.
+#
+# USE_CXX_FEATURES
+#
+# 	Declares the C++ compiler features required by the package.
+#
+#	This is used to (optionally) install a newer compiler
+#	than provided by the system, to or skip building the package.
+#
+#	Valid values are: c++11, c++14, c++17, c++20, c++23, has_include,
+#	regex, filesystem, unique_ptr, charconv, parallelism_ts,
+#	put_time, is_trivially_copy_constructible.
+#
+# USE_ADA_FEATURES
+#
+# 	Declares the Ada compiler features required by the package.
+#
+#	This is used to (optionally) install a newer compiler
+#	than provided by the system, to or skip building the package.
+#
+#	Valid values are: gnat2020, gnat2022, ada2022.
+#
+# FORCE_C_STD
+#
+#	Overrides the compiler's default C dialect to ensure that a
+#	specific language variant is used.  This is useful if a package
+#	uses features from a later or earlier C standard but doesn't set
+#	-std=cXX, since the default dialect choice of different compiler
+#	versions is not consistent.  It is also useful if a package
+#	wants to use GNU language extensions without setting -std=gnuXX.
+#
+#	Valid values are: c89, c99, c11, gnu89, gnu99, gnu11
+#
+# FORCE_CXX_STD
+#
+#	Overrides the compiler's default C++ dialect to ensure that a
+#	specific language variant is used.  This is useful if a package
+#	uses features from a later or earlier C++ standard but doesn't set
+#	-std=c++XX, since the default dialect choice of different compiler
+#	versions is not consistent.  It is also useful if a package
+#	uses GNU language extensions without setting -std=gnu++XX.
+#
+#	Valid values are: c++03, c++11, c++14, c++17, c++20, c++23,
+#	gnu++03, gnu++11, gnu++17, gnu++20, gnu++23
 #
 # The following variables are defined, and available for testing in
 # package Makefiles:
@@ -72,15 +150,27 @@ _SYS_VARS.compiler=	CC_VERSION
 # Since most packages need a C compiler, this is the default value.
 USE_LANGUAGES?=	c
 
-# Add c support if c99 is set
-.if !empty(USE_LANGUAGES:Mc99)
-USE_LANGUAGES+=	c
-.endif
+_C_STD_VERSIONS=	c99 gnu99 c11 gnu11 c17 gnu17
+.for _version_ in ${_C_STD_VERSIONS}
+.  if !empty(USE_LANGUAGES:M${_version_})
+USE_LANGUAGES+=		c
+.  endif
+.endfor
+
+_CXX_STD_VERSIONS=	gnu++23 c++23 gnu++20 c++20 gnu++17 c++17 gnu++14 c++14 gnu++11 c++11 gnu++0x c++0x gnu++03 c++03
+.for _version_ in ${_CXX_STD_VERSIONS}
+.  if !empty(USE_LANGUAGES:M${_version_})
+USE_LANGUAGES+=		c++
+.  endif
+.endfor
+
+#.READONLY: USE_LANGUAGES
+_USE_LANGUAGES_EFFECTIVE:=	${USE_LANGUAGES}
 
 COMPILER_USE_SYMLINKS?=	yes
 
-_COMPILERS=		ccc gcc icc ido mipspro mipspro-ucode \
-			sunpro xlc hp pcc clang
+_COMPILERS=		ccc clang gcc hp icc ido \
+			mipspro mipspro-ucode pcc sunpro xlc
 _PSEUDO_COMPILERS=	ccache distcc f2c g95
 
 .if defined(NOT_FOR_COMPILER) && !empty(NOT_FOR_COMPILER)
@@ -157,13 +247,100 @@ ${_var_}:=	${${_var_}:C/^/_asdf_/1:M_asdf_*:S/^_asdf_//:T} ${${_var_}:C/^/_asdf_
 .  endif
 .endfor
 
+# Pass the compiler flag based on the most recent version of the C or C++
+# standard required.  We currently assume that each standard is a superset of
+# all that come after it.
+#
+_C_VERSION_REQD=
+.for _version_ in ${_C_STD_VERSIONS}
+.  if empty(_C_VERSION_REQD) && !empty(USE_LANGUAGES:M${_version_})
+_C_VERSION_REQD=	${_version_}
+_WRAP_EXTRA_ARGS.CC+=	${_C_STD_FLAG.${_C_VERSION_REQD}}
+CWRAPPERS_PREPEND.cc+=	${_C_STD_FLAG.${_C_VERSION_REQD}}
+.  endif
+.endfor
+
+_CXX_VERSION_REQD=
+.for _version_ in ${_CXX_STD_VERSIONS}
+.  if empty(_CXX_VERSION_REQD) && !empty(USE_LANGUAGES:M${_version_})
+_CXX_VERSION_REQD=	${_version_}
+_WRAP_EXTRA_ARGS.CXX+=	${_CXX_STD_FLAG.${_CXX_VERSION_REQD}}
+CWRAPPERS_PREPEND.cxx+=	${_CXX_STD_FLAG.${_CXX_VERSION_REQD}}
+.  endif
+.endfor
+
 .if defined(ABI) && !empty(ABI)
 _WRAP_EXTRA_ARGS.CC+=	${_COMPILER_ABI_FLAG.${ABI}}
 _WRAP_EXTRA_ARGS.CXX+=	${_COMPILER_ABI_FLAG.${ABI}}
 _WRAP_EXTRA_ARGS.FC+=	${_COMPILER_ABI_FLAG.${ABI}}
-CWRAPPERS_APPEND.cc+=	${_COMPILER_ABI_FLAG.${ABI}}
-CWRAPPERS_APPEND.cxx+=	${_COMPILER_ABI_FLAG.${ABI}}
-CWRAPPERS_APPEND.f77+=	${_COMPILER_ABI_FLAG.${ABI}}
+CWRAPPERS_PREPEND.cc+=	${_COMPILER_ABI_FLAG.${ABI}}
+CWRAPPERS_PREPEND.cxx+=	${_COMPILER_ABI_FLAG.${ABI}}
+CWRAPPERS_PREPEND.f77+=	${_COMPILER_ABI_FLAG.${ABI}}
+.endif
+
+# Enable SSP if the user has chosen to and the compiler supports it.
+#
+.if ${_PKGSRC_USE_SSP} == "yes" && defined(_SSP_CFLAGS)
+_WRAP_EXTRA_ARGS.CC+=	${_SSP_CFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_SSP_CFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_SSP_CFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_SSP_CFLAGS}
+CWRAPPERS_PREPEND.f77+=	${_SSP_CFLAGS}
+.endif
+
+# Enable FORTIFY_SOURCE if the user has chosen to and the compiler
+# supports it.
+#
+.if ${_PKGSRC_USE_FORTIFY} != "no" && defined(_FORTIFY_CFLAGS)
+_WRAP_EXTRA_ARGS.CC+=	${_FORTIFY_CFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_FORTIFY_CFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_FORTIFY_CFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_FORTIFY_CFLAGS}
+.endif
+
+# Enable reproducible executables if the user has chosen to and the
+# compiler supports it.
+#
+.if ${_PKGSRC_MKREPRO} != "no" && defined(_MKREPRO_CFLAGS)
+_WRAP_EXTRA_ARGS.CC+=	${_MKREPRO_CFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_MKREPRO_CFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_MKREPRO_CFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_MKREPRO_CFLAGS}
+.endif
+
+# Enable relocation read-only if the user has chosen to and the compiler
+# supports it.
+#
+.if (${_PKGSRC_USE_RELRO} == "partial" || ${_PKGSRC_USE_RELRO} == "full") \
+     && defined(_RELRO_LDFLAGS)
+LDFLAGS+=		${_RELRO_LDFLAGS}
+.endif
+
+# Enable position-independent executables if the user has chosen to and
+# the compiler supports it.
+#
+.if ${_PKGSRC_MKPIE} == "yes" && ${PKGSRC_OVERRIDE_MKPIE:tl} == "no"
+_WRAP_EXTRA_ARGS.CC+=	${_MKPIE_CFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_MKPIE_CFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_MKPIE_CFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_MKPIE_CFLAGS}
+CWRAPPERS_PREPEND.f77+=	${_MKPIE_FCFLAGS}
+.endif
+
+# Add debug flags if the user has requested CTF and the compiler supports it.
+#
+.if ${_PKGSRC_USE_CTF} == "yes" && defined(_CTF_CFLAGS)
+_WRAP_EXTRA_ARGS.CC+=	${_CTF_CFLAGS}
+CWRAPPERS_APPEND.cc+=	${_CTF_CFLAGS}
+.endif
+
+# Add sysroot if using cross-compilation tools.
+#
+.if !empty(TOOLS_USE_CROSS_COMPILE:M[yY][eE][sS])
+CWRAPPERS_PREPEND.cc+=	--sysroot=${TOOLS_CROSS_DESTDIR:Q}
+CWRAPPERS_PREPEND.cxx+=	--sysroot=${TOOLS_CROSS_DESTDIR:Q}
+CWRAPPERS_PREPEND.ld+=	--sysroot=${TOOLS_CROSS_DESTDIR:Q}
+# XXX cross fortran
 .endif
 
 # If the languages are not requested, force them not to be available
@@ -181,8 +358,8 @@ ${_FAIL_WRAPPER.ADA}: fail-wrapper
 
 .PHONY: fail-wrapper
 fail-wrapper: .USE
-	${RUN}${MKDIR} ${.TARGET:H}
-	${RUN}					\
+	${RUN}								\
+	${TEST} -d ${.TARGET:H} || ${MKDIR} ${.TARGET:H};		\
 	exec 1>${.TARGET};						\
 	${ECHO} '#!'${TOOLS_SHELL:Q};					\
 	${ECHO} 'wrapperlog="$${TOOLS_WRAPPER_LOG-'${_TOOLS_WRAP_LOG:Q}'}"'; \
@@ -192,8 +369,8 @@ fail-wrapper: .USE
 	${ECHO} '${ECHO} "$$msg" > ${WARNING_DIR}/${.TARGET:T}'; \
 	${ECHO} '${ECHO} "PKGSRC-WARNING: Something is trying to run the $$lang compiler," 1>&2'; \
 	${ECHO} '${ECHO} "PKGSRC-WARNING: but it is not added to USE_LANGUAGES in the package Makefile." 1>&2'; \
-	${ECHO} 'exit 1'
-	${RUN}${CHMOD} +x ${.TARGET}
+	${ECHO} 'exit 1';						\
+	${CHMOD} +x ${.TARGET}
 
 .if empty(USE_LANGUAGES:Mc) && empty(USE_LANGUAGES:Mobjc) && empty(USE_LANGUAGES:Mobjc-c++)
 PKG_CC:=		${_FAIL_WRAPPER.CC}
@@ -219,3 +396,12 @@ ALL_ENV+=		CCVER=${DRAGONFLY_CCVER}
 .endif
 
 .endif	# BSD_COMPILER_MK
+
+.if ${CHECK_COMPILER:Uno:tl} == yes
+.  if ${USE_LANGUAGES:O:u} != ${_USE_LANGUAGES_EFFECTIVE:O:u}
+.warning For ${PKGPATH}, only languages "${_USE_LANGUAGES_EFFECTIVE}" are used, the others in "${USE_LANGUAGES}" were defined too late.
+.  endif
+.  if ${GCC_REQD:U:O:u} != ${_GCC_REQD_EFFECTIVE:U:O:u}
+.warning For ${PKGPATH}, only GCC_REQD "${_GCC_REQD_EFFECTIVE}" are used, the others in "${GCC_REQD}" were defined too late.
+.  endif
+.endif

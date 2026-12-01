@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/11/03 03:28:17 agc Exp $
+$NetBSD: distinfo,v 1.10 2021/10/26 10:16:39 nia Exp $
 
-SHA1 (Filesys-Notify-Simple-0.12.tar.gz) = 76d2644d5d9996cb95a99aa021065a998782653c
-RMD160 (Filesys-Notify-Simple-0.12.tar.gz) = bdca993d42d9cb33981919f228de47fe5eedadcb
-SHA512 (Filesys-Notify-Simple-0.12.tar.gz) = 3edb9a5087b82c87bea1b4092a3c7c264ec6f8da391052593e504b16392ea1a84771bbcbad21d623f727682cc6ab4474fe6a7e346c8bebe13f60d39e83594e2b
-Size (Filesys-Notify-Simple-0.12.tar.gz) = 12935 bytes
+BLAKE2s (Filesys-Notify-Simple-0.14.tar.gz) = 313be906ed2e905c457a701c67023c8f8b66d2d4c6297811ac48d1dccf12d0cc
+SHA512 (Filesys-Notify-Simple-0.14.tar.gz) = 45fe097beb925e913af9c48704f5f550931c70673455258249127dff27abe1955e0e968f37c7c0f4c798a20be78b1055362c69ec2906e8e2633b21f68b198208
+Size (Filesys-Notify-Simple-0.14.tar.gz) = 13429 bytes

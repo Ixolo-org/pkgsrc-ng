@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.15 2016/03/05 11:29:05 jperkin Exp $
+# $NetBSD: Makefile,v 1.22 2023/10/24 22:10:19 wiz Exp $
 #
 
-DISTNAME=		istgt-20141125
-PKGREVISION=		1
+DISTNAME=		istgt-20150713
+PKGREVISION=		2
 CATEGORIES=		net
 MASTER_SITES=		http://www.peach.ne.jp/archives/istgt/
 
 MAINTAINER=		sborrill@NetBSD.org
-HOMEPAGE=		http://shell.peach.ne.jp/aoyama/
+HOMEPAGE=		https://github.com/elastocloud/istgt
 COMMENT=		Configurable iSCSI target
 LICENSE=		modified-bsd
 
@@ -17,19 +17,16 @@ PKG_SYSCONFSUBDIR=	istgt
 
 CONFIGURE_ARGS+=	--with-configdir=${PKG_SYSCONFDIR}
 
-SUBST_CLASSES+=		paths
-SUBST_MESSAGE.paths=	Fixing hardcoded paths.
-SUBST_STAGE.paths=	pre-configure
-SUBST_FILES.paths=	doc/istgt.1.in src/istgt.h src/istgtcontrol.c
-SUBST_SED.paths=	-e "s,/usr/local,${PREFIX},"
-
 EG_DIR=		${PREFIX}/share/examples/istgt
 CONF_FILES=	${EG_DIR}/auth.conf ${PKG_SYSCONFDIR}/auth.conf \
 		${EG_DIR}/istgt.conf ${PKG_SYSCONFDIR}/istgt.conf \
 		${EG_DIR}/istgtcontrol.conf ${PKG_SYSCONFDIR}/istgtcontrol.conf
 
-RCD_SCRIPTS=	istgt
+RCD_SCRIPTS=		istgt
 INSTALLATION_DIRS+=	bin ${EG_DIR} ${PKGMANDIR}/man1
+
+CPPFLAGS.SunOS+=	-D_POSIX_PTHREAD_SEMANTICS
+LDFLAGS.SunOS+=		-lsocket -lnsl -fstack-protector
 
 do-install:
 	${INSTALL_PROGRAM} ${WRKSRC}/src/istgt ${DESTDIR}${PREFIX}/bin/istgt

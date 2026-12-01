@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 01:03:00 agc Exp $
+$NetBSD: distinfo,v 1.9 2024/02/17 04:25:52 markd Exp $
 
-SHA1 (tex-xstring-31900/xstring.doc.tar.xz) = e5638bbe9efa6d97a6eb32e69cf85a46198e2cc5
-RMD160 (tex-xstring-31900/xstring.doc.tar.xz) = 4056d412a2c4ebd2dc2022a4a68f2f97b3c5ee43
-SHA512 (tex-xstring-31900/xstring.doc.tar.xz) = 048018376740aaf22bf541ae417f912f4f219427847d2b457776bf81160726d31424e4b61bc0fc719de356319af02d814ae5d14643ce6513b9df0a1546ed44fe
-Size (tex-xstring-31900/xstring.doc.tar.xz) = 481068 bytes
+BLAKE2s (xstring.doc.r68015.tar.xz) = e17d615bf6cf1bd00038a8c4e4bd71f847c405110735d9b286890e477bc25a1b
+SHA512 (xstring.doc.r68015.tar.xz) = c9ee24a7661c7dcf4f7cd1b657269951baced39e6d40f5a6656d491120c9fd90034d9a4a226d0f714909e7a03fbc474f6f7a355d4138ba87906d950e1156c884
+Size (xstring.doc.r68015.tar.xz) = 567192 bytes

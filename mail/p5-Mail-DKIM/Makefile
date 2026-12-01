@@ -1,31 +1,36 @@
-# $NetBSD: Makefile,v 1.30 2016/06/08 19:23:58 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.62 2026/07/16 19:04:05 wiz Exp $
 
-DISTNAME=		Mail-DKIM-0.40
+DISTNAME=		Mail-DKIM-1.20240923
 PKGNAME=		p5-${DISTNAME}
 PKGREVISION=		2
 CATEGORIES=		mail perl5
 MASTER_SITES=		${MASTER_SITE_PERL_CPAN:=Mail/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://search.cpan.org/dist/Mail-DKIM/
+HOMEPAGE=		https://metacpan.org/release/Mail-DKIM
 COMMENT=		Perl5 module for DKIM-based mail-signing and -verifying
 LICENSE=		${PERL5_LICENSE}
 
 DEPENDS+=		p5-Crypt-OpenSSL-RSA>=0.27:../../security/p5-Crypt-OpenSSL-RSA
-#DEPENDS+=		{perl>=5.9.3,p5-Digest-SHA-[0-9]*}:../../security/p5-Digest-SHA
+DEPENDS+=		p5-CryptX>=0.0:../../security/p5-CryptX
+DEPENDS+=		p5-Getopt-Long-Descriptive-[0-9]*:../../devel/p5-Getopt-Long-Descriptive
 DEPENDS+=		p5-MailTools-[0-9]*:../../mail/p5-MailTools
-#DEPENDS+=		{perl>=5.7.3,p5-MIME-Base64-[0-9]*}:../../converters/p5-MIME-Base64
 DEPENDS+=		p5-Net-DNS-[0-9]*:../../net/p5-Net-DNS
+DEPENDS+=		p5-YAML-LibYAML-[0-9]*:../../textproc/p5-YAML-LibYAML
+DEPENDS+=		p5-Mail-AuthenticationResults>=1.20180215:../../mail/p5-Mail-AuthenticationResults
+# TEST_DEPENDS
+TOOL_DEPENDS+=		p5-Net-DNS-Resolver-Mock-[0-9]*:../../net/p5-Net-DNS-Resolver-Mock
+TOOL_DEPENDS+=		p5-Test-RequiresInternet-[0-9]*:../../net/p5-Test-RequiresInternet
 
 USE_LANGUAGES=		# empty
 PERL5_PACKLIST=		auto/Mail/DKIM/.packlist
 
-REPLACE_PERL+=		lib/Mail/DKIM.pm
-REPLACE_PERL+=		lib/Mail/DKIM/*.pm
-REPLACE_PERL+=		lib/Mail/DKIM/Algorithm/*.pm
-REPLACE_PERL+=		lib/Mail/DKIM/Canonicalization/*.pm
-REPLACE_PERL+=		sample_mime_lite.pl
+REPLACE_PERL=		scripts/*sign.pl scripts/*verify.pl
+
+SUBST_CLASSES+=		lib
+SUBST_STAGE.lib=	pre-configure
+SUBST_FILES.lib=	${REPLACE_PERL}
+SUBST_SED.lib=		-e '1s| -I../lib$$||'
 
 .include "../../lang/perl5/module.mk"
 .include "../../mk/bsd.pkg.mk"

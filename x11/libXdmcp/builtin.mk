@@ -1,4 +1,4 @@
-# $NetBSD: builtin.mk,v 1.5 2014/03/10 11:56:02 jperkin Exp $
+# $NetBSD: builtin.mk,v 1.9 2024/03/03 10:08:00 wiz Exp $
 
 BUILTIN_PKG:=	libXdmcp
 
@@ -19,7 +19,7 @@ IS_BUILTIN.libXdmcp=	no
 IS_BUILTIN.libXdmcp=	yes
 .  endif
 .endif
-MAKEVARS+=	IS_BUILTIN.libXdmcp
+MAKEVARS+=		IS_BUILTIN.libXdmcp
 
 ###
 ### Determine whether we should use the built-in implementation if it
@@ -31,10 +31,10 @@ USE_BUILTIN.libXdmcp=	no
 .  else
 USE_BUILTIN.libXdmcp=	${IS_BUILTIN.libXdmcp}
 .    if defined(BUILTIN_PKG.libXdmcp) && \
-        !empty(IS_BUILTIN.libXdmcp:M[yY][eE][sS])
+        ${IS_BUILTIN.libXdmcp:tl} == yes
 USE_BUILTIN.libXdmcp=	yes
 .      for _dep_ in ${BUILDLINK_API_DEPENDS.libXdmcp}
-.        if !empty(USE_BUILTIN.libXdmcp:M[yY][eE][sS])
+.        if ${USE_BUILTIN.libXdmcp:tl} == yes
 USE_BUILTIN.libXdmcp!=							\
 	if ${PKG_ADMIN} pmatch ${_dep_:Q} ${BUILTIN_PKG.libXdmcp:Q}; then \
 		${ECHO} yes;						\
@@ -46,16 +46,16 @@ USE_BUILTIN.libXdmcp!=							\
 .    endif
 .  endif  # PREFER.libXdmcp
 .endif
-MAKEVARS+=	USE_BUILTIN.libXdmcp
+MAKEVARS+=		USE_BUILTIN.libXdmcp
 
 .include "../../mk/x11.builtin.mk"
 
 CHECK_BUILTIN.libXdmcp?=	no
-.if !empty(CHECK_BUILTIN.libXdmcp:M[nN][oO])
+.if ${CHECK_BUILTIN.libXdmcp:tl} == no
 
 # If we are using the builtin version, check whether it has a xdmcp.pc
 # file or not.  If the latter, generate a fake one.
-.  if !empty(USE_BUILTIN.libXdmcp:M[Yy][Ee][Ss])
+.  if ${USE_BUILTIN.libXdmcp:tl} == yes
 BUILDLINK_TARGETS+=	xdmcp-fake-pc
 
 xdmcp-fake-pc:
@@ -71,7 +71,7 @@ xdmcp-fake-pc:
 	else \
 		req=""; \
 		if ${TEST} -f \
-			${BUILDLINK_PREFIX.xproto}/lib/pkgconfig/xproto.pc; then \
+			${BUILDLINK_PREFIX.xorgproto}/lib/pkgconfig/xproto.pc; then \
 			req="xproto"; \
 		fi; \
 		{ ${ECHO} "Name: Xdmcp"; \

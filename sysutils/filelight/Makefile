@@ -1,17 +1,22 @@
-# $NetBSD: Makefile,v 1.56 2016/03/05 11:29:29 jperkin Exp $
+# $NetBSD: Makefile,v 1.125 2026/09/06 11:03:06 markd Exp $
 
-DISTNAME=	filelight-${_KDE_VERSION}
-PKGREVISION=	3
+DISTNAME=	filelight-${KAPPSVER}
 CATEGORIES=	sysutils
+
+HOMEPAGE=	https://kde.org/applications/utilities/org.kde.filelight/
 COMMENT=	Graphical filesystem usage monitor
-LICENSE=	gnu-gpl-v3
+LICENSE=	gnu-gpl-v2 AND gnu-lgpl-v2.1
 
-.include "../../meta-pkgs/kde4/Makefile.kde4"
+.include "../../meta-pkgs/kde/applications.mk"
 
-.include "../../meta-pkgs/kde4/kde4.mk"
+TOOL_DEPENDS+=	kf6-kdoctools>=6.18.0:../../devel/kf6-kdoctools
+DEPENDS+=	kf6-qqc2-desktop-style>=6.18.0:../../x11/kf6-qqc2-desktop-style
 
+USE_TOOLS+=	msgmerge
+
+.include "../../devel/kf6-kdeclarative/buildlink3.mk"
+.include "../../devel/kf6-kparts/buildlink3.mk"
 .include "../../graphics/hicolor-icon-theme/buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
-.include "../../x11/kdelibs4/buildlink3.mk"
-
+.include "../../x11/qt6-qtbase/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,10 +1,11 @@
-# $NetBSD: Makefile,v 1.3 2016/06/16 03:54:43 markd Exp $
+# $NetBSD: Makefile,v 1.15 2024/02/04 10:39:11 markd Exp $
 
 DISTNAME=	lualibs
-PKGNAME=	tex-${DISTNAME}-2.4
-TEXLIVE_REV=	40370
+PKGNAME=	tex-${DISTNAME}-2.76
+TEXLIVE_REV=	67994
 
 MAINTAINER=	minskim@NetBSD.org
+HOMEPAGE=	https://ctan.org/pkg/lualibs
 COMMENT=	Additional Lua functions for LuaTeX macro programmers
 LICENSE=	gnu-gpl-v2
 

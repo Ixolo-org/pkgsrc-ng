@@ -1,6 +1,8 @@
-@comment $NetBSD: PLIST,v 1.7 2014/03/11 14:05:12 jperkin Exp $
+@comment $NetBSD: PLIST,v 1.10 2021/08/27 07:55:36 adam Exp $
+include/unbound-event.h
 include/unbound.h
 lib/libunbound.la
+lib/pkgconfig/libunbound.pc
 man/man1/unbound-host.1
 man/man3/libunbound.3
 man/man3/ub_cancel.3

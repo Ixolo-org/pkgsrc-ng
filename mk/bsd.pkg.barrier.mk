@@ -1,4 +1,4 @@
-# $NetBSD: bsd.pkg.barrier.mk,v 1.19 2013/05/23 13:18:56 obache Exp $
+# $NetBSD: bsd.pkg.barrier.mk,v 1.24 2025/05/29 08:08:07 kim Exp $
 
 _COOKIE.barrier=	${WRKDIR}/.barrier_cookie
 
@@ -18,9 +18,9 @@ _BARRIER_POST_TARGETS=	tools
 _BARRIER_POST_TARGETS+=	wrapper
 _BARRIER_POST_TARGETS+=	extract
 _BARRIER_POST_TARGETS+=	patch
-_BARRIER_POST_TARGETS+=	configure
+_BARRIER_POST_TARGETS+=	configure configure-env
 _BARRIER_POST_TARGETS+=	build build-env
-_BARRIER_POST_TARGETS+=	test
+_BARRIER_POST_TARGETS+=	test test-env
 _BARRIER_POST_TARGETS+=	all
 _BARRIER_POST_TARGETS+=	stage-install
 _BARRIER_POST_TARGETS+=	stage-package-create
@@ -29,7 +29,7 @@ _BARRIER_POST_TARGETS+=	replace
 _BARRIER_POST_TARGETS+=	package
 _BARRIER_POST_TARGETS+=	repackage
 _BARRIER_POST_TARGETS+=	package-install
-_BARRIER_POST_TARGETS+=	install
+_BARRIER_POST_TARGETS+=	install install-env
 
 .for _target_ in ${_BARRIER_POST_TARGETS}
 .  if make(${_target_})
@@ -71,7 +71,7 @@ barrier: ${_BARRIER_PRE_TARGETS} ${_COOKIE.barrier}
 		${PHASE_MSG} "Skipping installation of already handled package"; \
 	else \
 	cd ${.CURDIR}							\
-	&& ${RECURSIVE_MAKE} ${MAKEFLAGS} _PKGSRC_BARRIER=yes ALLOW_VULNERABLE_PACKAGES= ${_BARRIER_CMDLINE_TARGETS} \
+	&& ${RECURSIVE_MAKE} ${MAKEFLAGS} _PKGSRC_BARRIER=yes ${_BARRIER_CMDLINE_TARGETS} \
 	|| {								\
 		exitcode="$$?";						\
 		${RECURSIVE_MAKE} ${MAKEFLAGS} _PKGSRC_BARRIER=yes barrier-error-check; \
@@ -89,5 +89,6 @@ barrier: ${_BARRIER_PRE_TARGETS} ${_COOKIE.barrier}
 ### barrier-cookie creates the "barrier" cookie file.
 ###
 ${_COOKIE.barrier}:
-	${RUN}${MKDIR} ${.TARGET:H}
-	${RUN}${ECHO} ${PKGNAME} > ${.TARGET}
+	${RUN}								\
+	${TEST} -d ${.TARGET:H} || ${MKDIR} ${.TARGET:H};		\
+	${ECHO} ${PKGNAME} > ${.TARGET}

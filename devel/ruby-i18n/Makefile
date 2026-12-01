@@ -1,12 +1,16 @@
-# $NetBSD: Makefile,v 1.10 2015/03/13 13:38:08 taca Exp $
+# $NetBSD: Makefile,v 1.35 2026/06/28 14:43:48 taca Exp $
 
-DISTNAME=	i18n-0.7.0
+DISTNAME=	i18n-1.15.2
 CATEGORIES=	devel
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://github.com/svenfuchs/i18n
+HOMEPAGE=	https://github.com/svenfuchs/i18n
 COMMENT=	New wave Internationalization support for Ruby
 LICENSE=	mit
+
+DEPENDS+=	${RUBY_PKGPREFIX}-concurrent-ruby>=1.0<2:../../devel/ruby-concurrent-ruby
+
+USE_LANGUAGES=	# none
 
 .include "../../lang/ruby/gem.mk"
 .include "../../mk/bsd.pkg.mk"

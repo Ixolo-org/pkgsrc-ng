@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.32 2012/10/03 00:02:37 asau Exp $
-#
+# $NetBSD: Makefile,v 1.38 2023/12/29 01:20:21 zafer Exp $
 
 DISTNAME=	i2cbd-2.0_BETA5
-PKGREVISION=	3
+PKGREVISION=	6
 CATEGORIES=	chat
-MASTER_SITES=	${MASTER_SITE_LOCAL} \
-		http://www.draga.com/~jwise/i2cb/
+MASTER_SITES=	${MASTER_SITE_LOCAL}
+MASTER_SITES+=	https://www.draga.com/~jwise/i2cb/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.draga.com/~jwise/i2cb/
+HOMEPAGE=	https://www.draga.com/~jwise/i2cb/
 COMMENT=	Next generation Internet Citizens Band chat server
 
 .include "../../mk/bsd.prefs.mk"

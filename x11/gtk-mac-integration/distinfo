@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 03:28:31 agc Exp $
+$NetBSD: distinfo,v 1.7 2021/10/26 11:33:51 nia Exp $
 
-SHA1 (gtk-mac-integration-2.0.5.tar.xz) = 74e43c2fff14ca4aff3a8f6c35660bedc7a349a1
-RMD160 (gtk-mac-integration-2.0.5.tar.xz) = 917fccbe278204f9c56d50bf02e5fabff1137a3e
-SHA512 (gtk-mac-integration-2.0.5.tar.xz) = c26c9ceadb4b8c4410636e38fcd57f76a5b04b6dd14be44e62217973fe9ad1b1107a9771ddcc66e8e8fa078fa3b521df834b9928ba9371ef08cc5a55953426cd
-Size (gtk-mac-integration-2.0.5.tar.xz) = 305656 bytes
+BLAKE2s (gtk-mac-integration-3.0.1.tar.xz) = fd88184bd698a0f0ae689c9355c1618663f86eb3e558427c108b7cac453ffa95
+SHA512 (gtk-mac-integration-3.0.1.tar.xz) = fb34e4e03d26db9635f5c5cfd0c1caab81b4099fa2bac3828115be3275f5ef17c90e886b4a50cfe28d9b3b782c18551b078713a1123dbcbd5bc3f909f6a2579b
+Size (gtk-mac-integration-3.0.1.tar.xz) = 349228 bytes

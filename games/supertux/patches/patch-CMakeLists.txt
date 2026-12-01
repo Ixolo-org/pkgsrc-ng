@@ -1,0 +1,15 @@
+$NetBSD: patch-CMakeLists.txt,v 1.2 2026/03/31 10:47:12 adam Exp $
+
+Fix packaging on Darwin.
+
+--- CMakeLists.txt.orig	2026-03-15 05:38:50.000000000 +0000
++++ CMakeLists.txt
+@@ -83,7 +83,7 @@ if(WIN32 AND NOT UNIX)
+   set(INSTALL_SUBDIR_SHARE "data" CACHE STRING "Installation subdir for data")
+   set(INSTALL_SUBDIR_DOC "doc" CACHE STRING "Installation subdir for docs")
+ else()
+-  if(${CMAKE_SYSTEM_NAME} MATCHES "Darwin" AND DISABLE_CPACK_BUNDLING)
++  if(FALSE)
+     set(INSTALL_SUBDIR_BIN "SuperTux.app/Contents/MacOS" CACHE STRING "Installation subdir for binaries")
+     set(INSTALL_SUBDIR_SHARE "SuperTux.app/Contents/Resources/data" CACHE STRING "Installation subdir for data")
+     set(INSTALL_SUBDIR_DOC "SuperTux.app/Contents/Resources" CACHE STRING "Installation subdir for docs")

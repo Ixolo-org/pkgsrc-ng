@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2016/06/05 08:15:10 wen Exp $
+$NetBSD: distinfo,v 1.19 2025/04/19 12:44:22 wen Exp $
 
-SHA1 (PDF-Table-0.9.12.tar.gz) = 83415da82983d3cc71cf745877107cdb1e23cdc1
-RMD160 (PDF-Table-0.9.12.tar.gz) = 0deec6b43bb28e7ba29a0d0147e4acd03e666aab
-SHA512 (PDF-Table-0.9.12.tar.gz) = 03d781ece07d73a7b6fc41db1f8ffb07a50b0566dfdb34a6e7e77459f7461386f78b318dcafa0fe714c05ac30075bbd73135c19a209e5c32169c1132819eed80
-Size (PDF-Table-0.9.12.tar.gz) = 31228 bytes
+BLAKE2s (PDF-Table-1.007.tar.gz) = dc69d2f5d98e4ffc3bba2a02c204274f1a7579e65bf355a706b7796f6ba70907
+SHA512 (PDF-Table-1.007.tar.gz) = ced566311a93ee664d65bb5bc226eb3270b7b8b0109a61fece23581806ab561a262378c8ca425e5f50311ff88f7dc5d4697f5b89d519caa9c70353c374743f3f
+Size (PDF-Table-1.007.tar.gz) = 94082 bytes

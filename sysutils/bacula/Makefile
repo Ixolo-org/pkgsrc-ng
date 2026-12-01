@@ -1,9 +1,8 @@
-# $NetBSD: Makefile,v 1.68 2016/07/09 06:38:58 wiz Exp $
+# $NetBSD: Makefile,v 1.110 2026/01/07 08:48:48 wiz Exp $
 
-PKGREVISION=		12
+CONFLICTS+=		bacula-client-[0-9]* bacula-clientonly-[0-9]* bareos-[0-9]* bareos-clientonly-[0-9]*
 
-CONFLICTS+=		bacula-client-[0-9]* bacula-clientonly-[0-9]*
-
+PKGREVISION= 2
 .include "options.mk"
 
 PLIST_SRC=		PLIST.common

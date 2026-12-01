@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.30 2016/08/03 10:23:27 adam Exp $
+# $NetBSD: Makefile,v 1.58 2026/09/02 19:04:41 wiz Exp $
 
 DISTNAME=		ebview-0.3.6
-PKGREVISION=		22
+PKGREVISION=		47
 CATEGORIES=		textproc
 MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=ebview/}
 
 MAINTAINER=		yamajun@ofug.net
-HOMEPAGE=		http://ebview.sourceforge.net/
+HOMEPAGE=		https://ebview.sourceforge.net/
 COMMENT=		GTK2 based EPWING dictionary browser
 
 USE_PKGLOCALEDIR=	YES

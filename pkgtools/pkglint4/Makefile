@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.7 2016/07/09 06:38:49 wiz Exp $
+# $NetBSD: Makefile,v 1.21 2026/04/10 08:41:36 wiz Exp $
 
-PKGNAME=	pkglint4-4.163
-PKGREVISION=	1
+PKGNAME=	pkglint4-4.193.2
+PKGREVISION=	3
 CATEGORIES=	pkgtools
 
-OWNER=		rillig@NetBSD.org
-HOMEPAGE=	http://www.NetBSD.org/docs/pkgsrc/
+MAINTAINER=	rillig@NetBSD.org
+HOMEPAGE=	https://www.NetBSD.org/docs/pkgsrc/
 COMMENT=	Verifier for NetBSD packages (old version, for all platforms)
 LICENSE=	2-clause-bsd
 
@@ -24,8 +24,8 @@ PREV_PKGPATH=	pkgtools/pkglint
 .include "../../mk/bsd.prefs.mk"
 
 .if !empty(PKGSRC_RUN_TEST:M[yY][eE][sS])
-BUILD_DEPENDS+=	p5-Test-Deep-[0-9]*:../../devel/p5-Test-Deep
-BUILD_DEPENDS+=	p5-Test-Trap-[0-9]*:../../devel/p5-Test-Trap
+TOOL_DEPENDS+=	p5-Test-Deep-[0-9]*:../../devel/p5-Test-Deep
+TOOL_DEPENDS+=	p5-Test-Trap-[0-9]*:../../devel/p5-Test-Trap
 .endif
 
 SUBST_CLASSES+=		pkglint
@@ -34,11 +34,11 @@ SUBST_FILES.pkglint+=	build.pl pkglint.pl pkglint.t plist-clash.pl
 .if defined(BATCH)
 SUBST_SED.pkglint+=	-e s\|@PKGSRCDIR@\|/usr/pkgsrc\|g
 .else
-SUBST_SED.pkglint+=	-e s\|@PKGSRCDIR@\|${PKGSRCDIR}\|g
+SUBST_VARS.pkglint=	PKGSRCDIR
 .endif
-SUBST_SED.pkglint+=	-e s\|@PREFIX@\|${PREFIX}\|g
+SUBST_VARS.pkglint+=	PREFIX
 SUBST_SED.pkglint+=	-e s\|@DISTVER@\|${PKGNAME:S/pkglint-//}\|g
-SUBST_SED.pkglint+=	-e s\|@MAKE@\|${MAKE:Q}\|g
+SUBST_VARS.pkglint+=	MAKE
 SUBST_SED.pkglint+=	-e s\|@PERL@\|${PERL5:Q}\|g
 SUBST_SED.pkglint+=	-e s\|@DATADIR@\|${FILESDIR}\|g
 
@@ -57,7 +57,7 @@ do-build:
 		&& mv pkglint.pl.inlined pkglint.pl
 
 do-test:
-	cd ${WRKSRC} && prove pkglint.t
+	cd ${WRKSRC} && prove -v -I. pkglint.t
 
 do-install:
 	${INSTALL_SCRIPT} ${WRKSRC}/pkglint.pl ${DESTDIR}${PREFIX}/bin/pkglint

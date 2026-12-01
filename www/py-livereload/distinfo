@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2016/01/21 20:26:50 jperkin Exp $
+$NetBSD: distinfo,v 1.10 2024/12/30 06:08:32 adam Exp $
 
-SHA1 (livereload-2.4.1.tar.gz) = 0119fc9b02e6d047ffc3089656ea8effdde0e01e
-RMD160 (livereload-2.4.1.tar.gz) = 3006215aca522f3dafa183f144671952baedd817
-SHA512 (livereload-2.4.1.tar.gz) = 9106fe1894092ab336270f539be41d4db2d277560a41898e45014e34783ab0b601c993a5a5831c951d313db98ea835aecc8eb31468ba186e243a28df75bfe9bb
-Size (livereload-2.4.1.tar.gz) = 25593 bytes
+BLAKE2s (livereload-2.7.1.tar.gz) = b8688bce585cc2503769a9ba1452e0ed56d35a12568ae30261df5746a4a8793d
+SHA512 (livereload-2.7.1.tar.gz) = bc4616ad9ebb243f010612465eda68018b60454d5d4269b2e9aaf14051a46dad3b04c5e95f049bef7d62dafa73762fad8e2d2481c9b59104f9b0cfb8109327be
+Size (livereload-2.7.1.tar.gz) = 22255 bytes

@@ -1,22 +1,21 @@
-# $NetBSD: Makefile,v 1.7 2012/10/29 05:07:02 asau Exp $
-#
+# $NetBSD: Makefile,v 1.16 2025/07/27 05:58:26 wiz Exp $
 
-DISTNAME=	xeyes-1.1.1
+DISTNAME=	xeyes-1.3.1
 CATEGORIES=	x11
 MASTER_SITES=	${MASTER_SITE_XORG:=app/}
-EXTRACT_SUFX=	.tar.bz2
+EXTRACT_SUFX=	.tar.xz
 
-MAINTAINER=	joerg@NetBSD.org
-HOMEPAGE=	http://xorg.freedesktop.org/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://xorg.freedesktop.org/
 COMMENT=	Follow the mouse demo
 LICENSE=	mit
 
-GNU_CONFIGURE=	yes
 USE_TOOLS+=	pkg-config
 
-CONFIGURE_ENV+=		APP_MAN_SUFFIX=1
-
+.include "../../devel/meson/build.mk"
+.include "../../x11/libxcb/buildlink3.mk"
 .include "../../x11/libXext/buildlink3.mk"
+.include "../../x11/libXi/buildlink3.mk"
 .include "../../x11/libXmu/buildlink3.mk"
 .include "../../x11/libXrender/buildlink3.mk"
 .include "../../x11/libXt/buildlink3.mk"

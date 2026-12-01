@@ -1,0 +1,6 @@
+$NetBSD: distinfo,v 1.19 2026/09/10 11:06:31 adam Exp $
+
+BLAKE2s (build-1.6.1.tar.gz) = bac3c1a593b9b2fcfd7d100aa4c811b093bee627f7227e733cfe89e3cc6248f6
+SHA512 (build-1.6.1.tar.gz) = 6d1a0704a8888cc3ad5728b9c47803248e4d393eeabfde0b6a338b5cacf69ee927b618d696a8e7f491cc596771d63868b490782e2775867ef98e9bc452b36d05
+Size (build-1.6.1.tar.gz) = 113427 bytes
+SHA1 (patch-pyproject.toml) = 36a094fa6cd8b00376888a6f0f55986ab11e5635

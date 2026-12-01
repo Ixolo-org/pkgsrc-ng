@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.20 2016/03/08 11:25:35 nros Exp $
+# $NetBSD: Makefile,v 1.50 2026/05/14 16:40:24 ryoon Exp $
 #
 
 DISTNAME=	flactag-2.0.4
-PKGREVISION=	6
+PKGREVISION=	35
 CATEGORIES=	audio
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=flactag/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://software.gently.org.uk/flactag-1.1/
+HOMEPAGE=	https://software.gently.org.uk/flactag-1.1/
 COMMENT=	Tagger for flac album files
 LICENSE=	gnu-gpl-v2
 
@@ -15,7 +15,7 @@ USE_LANGUAGES=	c c++
 USE_TOOLS=	gmake pkg-config
 GNU_CONFIGURE=	yes
 
-BUILD_DEPENDS+=	asciidoc-[0-9]*:../../textproc/asciidoc
+TOOL_DEPENDS+=	asciidoc-[0-9]*:../../textproc/asciidoc
 
 INSTALLATION_DIRS=	bin ${PKGMANDIR}/man1
 
@@ -31,6 +31,6 @@ do-install:
 .include "../../mk/jpeg.buildlink3.mk"
 .include "../../textproc/unac/buildlink3.mk"
 .include "../../audio/libmusicbrainz5/buildlink3.mk"
-.include "../../devel/libslang2/buildlink3.mk"
+.include "../../devel/libslang/buildlink3.mk"
 .include "../../devel/gettext-lib/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,5 +1,24 @@
-@comment $NetBSD: PLIST,v 1.2 2012/04/08 20:22:00 wiz Exp $
-${PYSITELIB}/${EGG_FILE}
-${PYSITELIB}/webcolors.py
-${PYSITELIB}/webcolors.pyc
-${PYSITELIB}/webcolors.pyo
+@comment $NetBSD: PLIST,v 1.8 2024/11/16 10:32:21 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/entry_points.txt
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/webcolors/__init__.py
+${PYSITELIB}/webcolors/__init__.pyc
+${PYSITELIB}/webcolors/__init__.pyo
+${PYSITELIB}/webcolors/_conversion.py
+${PYSITELIB}/webcolors/_conversion.pyc
+${PYSITELIB}/webcolors/_conversion.pyo
+${PYSITELIB}/webcolors/_definitions.py
+${PYSITELIB}/webcolors/_definitions.pyc
+${PYSITELIB}/webcolors/_definitions.pyo
+${PYSITELIB}/webcolors/_html5.py
+${PYSITELIB}/webcolors/_html5.pyc
+${PYSITELIB}/webcolors/_html5.pyo
+${PYSITELIB}/webcolors/_normalization.py
+${PYSITELIB}/webcolors/_normalization.pyc
+${PYSITELIB}/webcolors/_normalization.pyo
+${PYSITELIB}/webcolors/_types.py
+${PYSITELIB}/webcolors/_types.pyc
+${PYSITELIB}/webcolors/_types.pyo

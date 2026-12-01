@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2016/06/16 03:57:30 markd Exp $
+$NetBSD: distinfo,v 1.7 2023/04/01 22:22:55 markd Exp $
 
-SHA1 (tex-ptex-fonts-41207/ptex-fonts.doc.tar.xz) = 40afc736a86386294e9329e2b5a0bca9e7a96ee4
-RMD160 (tex-ptex-fonts-41207/ptex-fonts.doc.tar.xz) = 3ef64520de2880dd3276dc3ef4ece8ef8a88d03b
-SHA512 (tex-ptex-fonts-41207/ptex-fonts.doc.tar.xz) = 013e0a8c6fb845ed21c06d10a895e52ac608a24067a90af5d5ce2d32b658c053a4c100ae4132294a2d3c10fd332656761923b9cfeaf02377e355c8b4c2136c1e
-Size (tex-ptex-fonts-41207/ptex-fonts.doc.tar.xz) = 4200 bytes
+BLAKE2s (ptex-fonts.doc.r64330.tar.xz) = 7056d5bb58cc3fc4fb48350488e86091bc91bf16c33331e93e0be5b74f499bc7
+SHA512 (ptex-fonts.doc.r64330.tar.xz) = 3a07313f79f31d09bf96c78a574d00d57641df75b9eeb89c76425ee3d6cd51d1e6ad6574fffdeb834d2bc2fa8c41511561aec34ca6be2be43d55da6227d19a19
+Size (ptex-fonts.doc.r64330.tar.xz) = 1640 bytes

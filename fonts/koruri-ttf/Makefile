@@ -1,52 +1,31 @@
-# $NetBSD: Makefile,v 1.11 2016/05/06 12:10:03 nonaka Exp $
-#
+# $NetBSD: Makefile,v 1.16 2021/07/20 15:35:23 nonaka Exp $
 
 DISTNAME=	Koruri-${KORURI_VERSION}
 PKGNAME=	koruri-ttf-${KORURI_VERSION}
 CATEGORIES=	fonts japanese
-MASTER_SITES=	${MASTER_SITE_OSDN:=koruri/65771/}
+MASTER_SITES=	${MASTER_SITE_GITHUB:=Koruri/}
 EXTRACT_SUFX=	.tar.xz
+GITHUB_PROJECT=	Koruri
+GITHUB_RELEASE=	${KORURI_VERSION}
 
 MAINTAINER=	nonakap@gmail.com
-HOMEPAGE=	http://koruri.lindwurm.biz/
+HOMEPAGE=	https://koruri.github.io/
 COMMENT=	Koruri Japanese TrueType fonts
 LICENSE=	apache-2.0
 
-KORURI_VERSION=	20160506
+KORURI_VERSION=	20210720
 
-NO_CONFIGURE=	YES
-NO_BUILD=	YES
-
-FONTDIR=	${PREFIX}/share/fonts/X11/TTF
-FONTS_DIRS.ttf=	${FONTDIR}
-DOCSDIR=	${PREFIX}/share/doc/${PKGBASE}
-
-INSTALLATION_DIRS=	share/fonts/X11/TTF \
-			share/doc/${PKGBASE}
-
-INSTALL_FONTS=	Koruri-Bold.ttf \
-		Koruri-Extrabold.ttf \
-		Koruri-Light.ttf \
-		Koruri-Regular.ttf \
-		Koruri-Semibold.ttf
-INSTALL_DOCS=	LICENSE \
-		LICENSE_E.mplus \
-		LICENSE_J.mplus \
-		LICENSE_opensans \
-		README.md \
-		README_E.mplus \
-		README_J.mplus \
-		README_ja.md
-
+INSTALLATION_DIRS+=	share/doc/koruri-ttf
 
 USE_LANGUAGES=	# none
 
-do-install:
-.for fontfile in ${INSTALL_FONTS}
-	${INSTALL_DATA} ${WRKSRC}/${fontfile} ${DESTDIR}${FONTDIR}
-.endfor
-.for docfile in ${INSTALL_DOCS}
-	${INSTALL_DATA} ${WRKSRC}/${docfile} ${DESTDIR}${DOCSDIR}
-.endfor
+WRKSRC=		${WRKDIR}
 
+NO_CONFIGURE=	yes
+NO_BUILD=	yes
+
+do-install:
+	cd ${WRKSRC} && ${INSTALL_DATA} LICENSE README.md README_EN.md ${DESTDIR}${PREFIX}/share/doc/koruri-ttf
+
+.include "../../mk/fonts.mk"
 .include "../../mk/bsd.pkg.mk"

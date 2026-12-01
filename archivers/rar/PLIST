@@ -1,9 +1,9 @@
-@comment $NetBSD: PLIST,v 1.4 2012/04/04 21:22:19 ryoon Exp $
+@comment $NetBSD: PLIST,v 1.6 2025/05/25 06:08:30 vins Exp $
 bin/rar
 lib/default.sfx
-share/doc/rar/license.txt
-share/doc/rar/rar.txt
-share/doc/rar/rarfiles.lst
+man/man1/rar.1
+share/doc/rar/acknow.txt
 share/doc/rar/readme.txt
-share/doc/rar/technote.txt
 share/doc/rar/whatsnew.txt
+share/examples/rar/rarfiles.lst
+@pkgdir etc

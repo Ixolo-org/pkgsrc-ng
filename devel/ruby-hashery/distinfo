@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/03 03:29:23 agc Exp $
+$NetBSD: distinfo,v 1.7 2021/10/26 10:19:33 nia Exp $
 
-SHA1 (hashery-2.1.1.gem) = b6e8c48979334013c508fa2af7af8ec40c335aed
-RMD160 (hashery-2.1.1.gem) = 9bc4b24215c36e618eb0f102db97ece8078ec48c
-SHA512 (hashery-2.1.1.gem) = f0fb1a0ca41264170bfeb970a2df5920109ed273f4f4617cfbde92e889ce6b5ec34e61be442182ddfca86efa13df3aab537bbc40d2c1e7791b74a9e5b4e0ca24
-Size (hashery-2.1.1.gem) = 43008 bytes
+BLAKE2s (hashery-2.1.2.gem) = 3cdc3ae8cd41af771692d71a89cb15ac25c53da174afd929312670224782843e
+SHA512 (hashery-2.1.2.gem) = 953fb7024aeeff8720c14880f8cbf0ee03cc09624ba33152215439a2e252cea22167258e8e8c1cb023129a51cd95b2d9d33ca794a6b38560a8eb1e0fe44f290b
+Size (hashery-2.1.2.gem) = 43008 bytes

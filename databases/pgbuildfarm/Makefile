@@ -1,10 +1,10 @@
-# $NetBSD: Makefile,v 1.15 2016/07/09 06:38:01 wiz Exp $
+# $NetBSD: Makefile,v 1.22 2023/12/30 00:53:26 zafer Exp $
 
 DISTNAME=		build-farm-4_15_1
 PKGNAME=		${DISTNAME:S/build-farm/pgbuildfarm/:S/_/./g}
-PKGREVISION=		1
+PKGREVISION=		6
 CATEGORIES=		databases
-MASTER_SITES=		http://www.pgbuildfarm.org/downloads/releases/
+MASTER_SITES=		https://www.pgbuildfarm.org/downloads/releases/
 EXTRACT_SUFX=		.tgz
 
 MAINTAINER=		nico@orgrim.net
@@ -29,7 +29,7 @@ CONF_FILES=		${EGDIR}/build-farm.conf \
 PKG_SYSCONFSUBDIR=	pgbuildfarm
 
 SUBST_CLASSES+=		conf
-SUBST_STAGE.conf=	post-patch
+SUBST_STAGE.conf=	pre-configure
 SUBST_FILES.conf=	setnotes.pl update_personality.pl PGBuild/Options.pm
 SUBST_SED.conf=		-e 's,build-farm.conf,${PKG_SYSCONFDIR}/build-farm.conf,'
 SUBST_MESSAGE.conf=	Fixing default value for build-farm.conf

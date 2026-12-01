@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2026/07/30 15:20:15 taca Exp $
+
+BLAKE2s (actionmailer-7.2.3.2.gem) = c4969b9a30bf0bce5cff5017479ce9b80eda341e68de412ee506e3fff85bd778
+SHA512 (actionmailer-7.2.3.2.gem) = 7802fc927f925888456ac8f6cafe2c9bef5cb3fe2b2f742a3c5a6ebe23138fbb2313b937a7cf94fe9727519d8452354ff15e514edab5dff254a5c683b8fdc94c
+Size (actionmailer-7.2.3.2.gem) = 32256 bytes

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.46 2016/06/22 10:36:00 wiz Exp $
+$NetBSD: distinfo,v 1.61 2026/01/08 16:56:46 wiz Exp $
 
-SHA1 (libtasn1-4.8.tar.gz) = a59c9f5db50909bd21ae143da40d74397fd51320
-RMD160 (libtasn1-4.8.tar.gz) = c0959f5f5ed12e2963e2edb10a28a17c387d735a
-SHA512 (libtasn1-4.8.tar.gz) = 22a0d1b2fc57efd18aa23ea720f915ec0c31bd2f60653181b0537d3d7c3c3262cef3a76e3be03fdb7d7cd5a6b4156a1033b156e56717bfa37a32f176692319f3
-Size (libtasn1-4.8.tar.gz) = 1859924 bytes
+BLAKE2s (libtasn1-4.21.0.tar.gz) = 8c569dca7b31b9dff802a9b45beb50d0a1a770f97e0f33a998ee91b3bba52816
+SHA512 (libtasn1-4.21.0.tar.gz) = 6a581c4c072b168bf29a0dec7e59a9329a798e392b7d1033791d0e3166a5d1164e2a7065373a84018d500a01563657900c318b1fd437c227c3174b754f9998d3
+Size (libtasn1-4.21.0.tar.gz) = 1816537 bytes

@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.54 2016/07/09 06:37:56 wiz Exp $
+# $NetBSD: Makefile,v 1.62 2025/11/17 11:00:28 wiz Exp $
 
 DISTNAME=	pilotmgr-1.109
-PKGREVISION=	6
+PKGREVISION=	11
 CATEGORIES=	comms
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=pilotmanager/}
 EXTRACT_SUFX=	.tgz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://pilotmanager.sourceforge.net/
+HOMEPAGE=	https://pilotmanager.sourceforge.net/
 COMMENT=	Synchronize databases on any 3Com Palm device
 
 #DEPENDS+=	{perl>=5.7.3,p5-Digest-MD5-[0-9]*}:../../security/p5-Digest-MD5

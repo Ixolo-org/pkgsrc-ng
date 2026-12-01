@@ -1,10 +1,12 @@
-# $NetBSD: Makefile,v 1.2 2016/08/03 10:22:38 adam Exp $
+# $NetBSD: Makefile,v 1.49 2026/09/02 19:01:35 wiz Exp $
 
-PKGREVISION= 1
+PKGREVISION= 14
 .include "../../meta-pkgs/libdbusmenu/Makefile.common"
 
 PKGNAME=	${DISTNAME:S/-/-gtk3-/}
 COMMENT=	GTK3+ library created by pulling some code from indicator-applet
+
+TOOL_DEPENDS+=		glib2-introspection-[0-9]*:../../devel/glib2-introspection
 
 CONFIGURE_ARGS+=	--enable-gtk
 CONFIGURE_ARGS+=	--with-gtk=3
@@ -18,6 +20,8 @@ post-configure:
 		${WRKSRC}/libdbusmenu-glib/
 
 BUILD_DIRS=	libdbusmenu-gtk
+
+BUILDLINK_TRANSFORM+=	rm:-Werror
 
 .include "../../devel/libdbusmenu-glib/buildlink3.mk"
 BUILDLINK_DEPMETHOD.gobject-introspection+=	build

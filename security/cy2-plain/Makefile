@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.9 2013/04/06 15:46:39 rodent Exp $
+# $NetBSD: Makefile,v 1.12 2018/12/09 21:05:35 adam Exp $
 
 PKGNAME=	${DISTNAME:S/cyrus-sasl/cy2-plain/}
 COMMENT=	Cyrus SASL PLAIN authentication plugin

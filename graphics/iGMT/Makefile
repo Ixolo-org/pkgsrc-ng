@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.35 2015/11/25 12:50:44 jperkin Exp $
+# $NetBSD: Makefile,v 1.37 2025/12/30 08:16:52 wiz Exp $
 
 DISTNAME=		igmt_v1.2
 PKGNAME=		iGMT-1.2
 PKGREVISION=		6
 CATEGORIES=		graphics
-MASTER_SITES=		http://www.gfz-potsdam.de/pb1/op/igmt/
+#MASTER_SITES=		https://www.gfz-potsdam.de/pb1/op/igmt/
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.gfz-potsdam.de/pb1/op/igmt/
+HOMEPAGE=		https://www-udc.ig.utexas.edu/external/becker/igmt/
 COMMENT=		Interactive Mapping of Geoscientific Datasets
 
 DEPENDS+=		GMT>=3.3.6:../../graphics/GMT

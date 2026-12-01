@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2026/06/23 10:00:59 wiz Exp $
+
+BLAKE2s (cairomm-1.18.1.tar.xz) = 1d673667e26f04e836ea3dd44d65d10991d2e9c08bc79c31b48eab004c0fd953
+SHA512 (cairomm-1.18.1.tar.xz) = ff23565dba657b45658613971429b5f06a60c585b467e9a302bda8ded7cf33dc3d4290b1699bd2bde907f5cbd3c8b4219d4e7f8442d65f61712767db6cb21874
+Size (cairomm-1.18.1.tar.xz) = 613728 bytes

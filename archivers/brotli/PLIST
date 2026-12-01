@@ -1,0 +1,24 @@
+@comment $NetBSD: PLIST,v 1.4 2025/10/29 18:10:15 adam Exp $
+bin/brotli
+include/brotli/decode.h
+include/brotli/encode.h
+include/brotli/port.h
+include/brotli/shared_dictionary.h
+include/brotli/types.h
+lib/libbrotlicommon.so
+lib/libbrotlicommon.so.${PKGVERSION}
+lib/libbrotlicommon.so.1
+lib/libbrotlidec.so
+lib/libbrotlidec.so.${PKGVERSION}
+lib/libbrotlidec.so.1
+lib/libbrotlienc.so
+lib/libbrotlienc.so.${PKGVERSION}
+lib/libbrotlienc.so.1
+lib/pkgconfig/libbrotlicommon.pc
+lib/pkgconfig/libbrotlidec.pc
+lib/pkgconfig/libbrotlienc.pc
+man/man1/brotli.1
+man/man3/constants.h.3
+man/man3/decode.h.3
+man/man3/encode.h.3
+man/man3/types.h.3

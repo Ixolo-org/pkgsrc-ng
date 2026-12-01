@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2026/05/31 14:07:12 mef Exp $
+
+BLAKE2s (R/RUnit_0.4.33.1.tar.gz) = 481dd4d26a67a3ef495a0cd74fcaf8fc2825edc51b41f4e73def0a8c8f12d009
+SHA512 (R/RUnit_0.4.33.1.tar.gz) = d37cd2f4c4acfb28b71964c5203de587b2cd0c3d8338b0d753373f7cbd0c4deffd5bd007245296be42f011d7b8f2b03f58056f8107fd765914dd14a437ee0770
+Size (R/RUnit_0.4.33.1.tar.gz) = 180317 bytes

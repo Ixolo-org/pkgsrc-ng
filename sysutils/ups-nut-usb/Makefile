@@ -1,9 +1,8 @@
-# $NetBSD: Makefile,v 1.5 2015/11/10 08:52:38 mrg Exp $
+# $NetBSD: Makefile,v 1.17 2023/11/09 16:41:16 gdt Exp $
 
 .include "../../sysutils/ups-nut/Makefile.common"
 
 PKGNAME=		${DISTNAME:S/nut/ups-nut-usb/}
-PKGREVISION=		1
 COMMENT=		Network UPS Tools USB drivers
 
 DEPENDS+=		ups-nut-2.*:../../sysutils/ups-nut
@@ -13,6 +12,7 @@ INSTALLATION_DIRS+=	${PREFIX}/${PKGMANDIR}/man8
 
 BUILD_DEFS+=		NUT_STATEDIR
 
+TOOLS_BROKEN+=		perl
 CONFIGURE_ARGS+=	--with-usb --with-drvpath=${NUT_DRVDIR:Q}
 
 do-install:
@@ -26,5 +26,5 @@ do-install:
 		    ${DESTDIR}${PREFIX}/${PKGMANDIR}/man8/; \
 	done
 
-.include "../../devel/libusb/buildlink3.mk"
+.include "../../mk/libusb.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

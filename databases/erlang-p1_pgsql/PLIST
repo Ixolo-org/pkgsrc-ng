@@ -1,8 +1,9 @@
-@comment $NetBSD: PLIST,v 1.2 2016/01/16 18:52:46 fhajny Exp $
+@comment $NetBSD: PLIST,v 1.4 2022/10/14 19:22:11 triaxx Exp $
 lib/erlang/lib/p1_pgsql-${PKGVERSION}/ebin/p1_pgsql.app
 lib/erlang/lib/p1_pgsql-${PKGVERSION}/ebin/pgsql.beam
 lib/erlang/lib/p1_pgsql-${PKGVERSION}/ebin/pgsql_app.beam
 lib/erlang/lib/p1_pgsql-${PKGVERSION}/ebin/pgsql_proto.beam
+lib/erlang/lib/p1_pgsql-${PKGVERSION}/ebin/pgsql_sasl.beam
+lib/erlang/lib/p1_pgsql-${PKGVERSION}/ebin/pgsql_socket.beam
 lib/erlang/lib/p1_pgsql-${PKGVERSION}/ebin/pgsql_sup.beam
-lib/erlang/lib/p1_pgsql-${PKGVERSION}/ebin/pgsql_tcp.beam
 lib/erlang/lib/p1_pgsql-${PKGVERSION}/ebin/pgsql_util.beam

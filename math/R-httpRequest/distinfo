@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2015/11/03 23:33:28 agc Exp $
+$NetBSD: distinfo,v 1.9 2023/06/11 05:50:14 mef Exp $
 
-SHA1 (R/httpRequest_0.0.9.tar.gz) = 8da0cd4adf61e11435a3f0003ebb1b72a82ca8ad
-RMD160 (R/httpRequest_0.0.9.tar.gz) = 8ce3914ea252eb35d0737092f917db2aa4ae9a47
-SHA512 (R/httpRequest_0.0.9.tar.gz) = 8d6762977e04cf94b3ff54346cbce54cd140c9eb7a413472848d0af657ff3c6aed6df80a2f7a10aa618766ae8b1321d9d6a737cc91953c481db4b4cab3495d7f
-Size (R/httpRequest_0.0.9.tar.gz) = 4449 bytes
+BLAKE2s (R/httpRequest_0.0.11.tar.gz) = d6c8571a77865c3ae75a14fe3196ff852bb335f41af1b6087af39b3d141ba6d7
+SHA512 (R/httpRequest_0.0.11.tar.gz) = 01792ab59a4e6ab426912e3663bcd85cc96aa593fcb80d00286b4cd48e554f320017f7bb0f4823396be7f06b786743da569fae9b87fcd04e439a00fb1c15016d
+Size (R/httpRequest_0.0.11.tar.gz) = 4582 bytes

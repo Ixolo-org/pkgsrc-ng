@@ -1,21 +1,26 @@
-# $NetBSD: Makefile,v 1.35 2016/06/08 19:24:20 wiz Exp $
+# $NetBSD: Makefile,v 1.52 2026/07/16 19:04:44 wiz Exp $
 
-DISTNAME=		Crypt-OpenPGP-1.12
+DISTNAME=		Crypt-OpenPGP-1.21
 PKGNAME=		p5-${DISTNAME}
 PKGREVISION=		1
 CATEGORIES=		security perl5
-MASTER_SITES=		${MASTER_SITE_PERL_CPAN:=Crypt/}
+MASTER_SITES=		${MASTER_SITE_PERL_CPAN:=../../authors/id/T/TI/TIMLEGGE/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://search.cpan.org/dist/Crypt-OpenPGP/
+HOMEPAGE=		https://metacpan.org/release/Crypt-OpenPGP
 COMMENT=		Pure-Perl OpenPGP implementation
 LICENSE=		${PERL5_LICENSE}
+
+TOOL_DEPENDS+=		p5-Test-Exception-[0-9]*:../../devel/p5-Test-Exception
+
+# for /usr/pkg/bin/pgplet -> ../lib/perl5/vendor_perl/bin/pgplet
+DEPENDS+=		p5-Term-ReadKey-[0-9]*:../../devel/p5-Term-ReadKey
 
 DEPENDS+=		p5-Crypt-Blowfish-[0-9]*:../../security/p5-Crypt-Blowfish
 DEPENDS+=		p5-Crypt-CAST5_PP-[0-9]*:../../security/p5-Crypt-CAST5_PP
 DEPENDS+=		p5-Crypt-DES-[0-9]*:../../security/p5-Crypt-DES
 DEPENDS+=		p5-Crypt-DES_EDE3-[0-9]*:../../security/p5-Crypt-DES_EDE3
-DEPENDS+=		p5-Crypt-DSA>=1.16nb1:../../security/p5-Crypt-DSA
+DEPENDS+=		p5-Crypt-DSA-GMP>=0.02:../../security/p5-Crypt-DSA-GMP
 DEPENDS+=		p5-Crypt-RIPEMD160>=0.04nb4:../../security/p5-Crypt-RIPEMD160
 DEPENDS+=		p5-Crypt-RSA-[0-9]*:../../security/p5-Crypt-RSA
 DEPENDS+=		p5-Crypt-Rijndael-[0-9]*:../../security/p5-Crypt-Rijndael
@@ -28,8 +33,11 @@ DEPENDS+=		p5-File-HomeDir-[0-9]*:../../devel/p5-File-HomeDir
 DEPENDS+=		p5-URI-[0-9]*:../../www/p5-URI
 # contains LWP::UserAgent
 DEPENDS+=		p5-libwww>=5.10:../../www/p5-libwww
-
-BUILD_DEPENDS+=		p5-Test-Exception-[0-9]*:../../devel/p5-Test-Exception
+# configure warns about missing these, but the tests work without them
+# TODO: check if they are needed and add them
+#Warning: prerequisite Alt::Crypt::RSA::BigInt 0 not found.
+#Warning: prerequisite Bytes::Random::Secure 0 not found.
+#Warning: prerequisite Crypt::IDEA 0 not found.
 
 USE_LANGUAGES=		# empty
 PERL5_PACKLIST=		auto/Crypt/OpenPGP/.packlist

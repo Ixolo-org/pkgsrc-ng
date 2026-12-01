@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/11/04 01:18:07 agc Exp $
+$NetBSD: distinfo,v 1.10.30.1 2026/11/11 10:01:28 maya Exp $
 
-SHA1 (net-sftp-2.1.2.gem) = af86cfe869b3bca15e9e4eb09b76991e09f48cbe
-RMD160 (net-sftp-2.1.2.gem) = d0317c5370a8c16eedc1e1ee9e4696c44ec15045
-SHA512 (net-sftp-2.1.2.gem) = 126a9537a4ac45150096db4d46ad19e0d8a1833fef3733a1b66ff01463c0d109415f0ef807706ff88be8c5c1395bbd4620e529f06e3c9f746a4ed6ec2cb7d18d
-Size (net-sftp-2.1.2.gem) = 67584 bytes
+BLAKE2s (net-sftp-4.1.1.gem) = 0ba0fdac51d92b8fd8ecc1a1a04b7c1eed6c96b5ea8dff4481d7da950593f3e9
+SHA512 (net-sftp-4.1.1.gem) = a4dc371401a633d8e0f54e6bdb67ebf77125681988e397b8bce322d734598d2ef1cc1d98e3c8c988071a5ee54a908fc0a4034de657345d8decb5f88c08ae5dd0
+Size (net-sftp-4.1.1.gem) = 53760 bytes

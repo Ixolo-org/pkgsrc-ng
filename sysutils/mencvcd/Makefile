@@ -1,35 +1,38 @@
-# $NetBSD: Makefile,v 1.15 2012/10/23 19:51:13 asau Exp $
+# $NetBSD: Makefile,v 1.20 2026/07/04 06:25:05 wiz Exp $
 
-DISTNAME=	mencvcd
-PKGNAME=	${DISTNAME}-0.3
-PKGREVISION=	5
+DISTNAME=	mplayer-r38680
+PKGNAME=	mencvcd-1.5.0.38680
+PKGREVISION=	1
 CATEGORIES=	sysutils
-MASTER_SITES=	http://hammelmann.gmxhome.de/
-EXTRACT_SUFX=
+#MASTER_SITES=	http://www.mplayerhq.hu/MPlayer/releases/
+MASTER_SITES=	${MASTER_SITE_LOAL}
+DIST_SUBDIR=	mplayer
+EXTRACT_SUFX=	.tar.bz2
 
-MAINTAINER=	pkgsrc-users@NetBSD.org
-# "MEncVCD is part of MPlayer. You can find it in subdirectory TOOLS/ of the source code."
-HOMEPAGE=	http://hammelmann.gmxhome.de/projects_en.html
+MAINTAINER?=	pkgsrc-users@NetBSD.org
+#HOMEPAGE=	http://hammelmann.gmxhome.de/projects_en.html
+HOMEPAGE=	http://www.mplayerhq.hu/
 COMMENT=	Script for converting movie files into (S)VCD format
+LICENSE=	gnu-gpl-v2 # just says "GPL"
 
 DEPENDS+=	cdrdao>=1.1.9:../../sysutils/cdrdao
 DEPENDS+=	lame>=3.96.1:../../audio/lame
 DEPENDS+=	mjpegtools>=1.6.2:../../multimedia/mjpegtools
 DEPENDS+=	mplayer>=1.0rc1:../../multimedia/mplayer
 DEPENDS+=	normalize>=0.7.6:../../audio/normalize
-DEPENDS+=	sox>=12.16:../../audio/sox
+DEPENDS+=	sox_ng>=12.16:../../audio/sox_ng
 DEPENDS+=	vcdimager>=0.6.2:../../sysutils/vcdimager
 
-DIST_SUBDIR=	${PKGNAME_NOREV}
-WRKSRC=		${WRKDIR}
+CHECK_PORTABILITY_SKIP=	ffmpeg/configure # not used by package
+
 NO_BUILD=	yes
 
 INSTALLATION_DIRS=	bin
 
-REPLACE_BASH=	mencvcd
+REPLACE_BASH=	TOOLS/mencvcd.sh
 USE_TOOLS+=	bash:run
 
 do-install:
-	${INSTALL_SCRIPT} ${WRKSRC}/mencvcd ${DESTDIR}${PREFIX}/bin/mencvcd
+	${INSTALL_SCRIPT} ${WRKSRC}/TOOLS/mencvcd.sh ${DESTDIR}${PREFIX}/bin
 
 .include "../../mk/bsd.pkg.mk"

@@ -1,36 +1,52 @@
-# $NetBSD: Makefile,v 1.39 2016/08/22 14:15:12 wiz Exp $
+# $NetBSD: Makefile,v 1.79 2026/09/04 05:18:44 adam Exp $
 
-DISTNAME=	vdirsyncer-0.12.1
+DISTNAME=	vdirsyncer-0.21.0
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
-CATEGORIES=	time
+CATEGORIES=	time python
 MASTER_SITES=	${MASTER_SITE_PYPI:=v/vdirsyncer/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	https://pypi.python.org/pypi/vdirsyncer/
+HOMEPAGE=	https://vdirsyncer.pimutils.org/en/stable/
 COMMENT=	Synchronization tool for vdir
-LICENSE=	mit
+LICENSE=	modified-bsd
 
 EXTRACT_USING=	bsdtar	# gtar cannot handle pre-1970 timestamps
 
-BUILD_DEPENDS+=	${PYPKGPREFIX}-setuptools_scm-[0-9]*:../../devel/py-setuptools_scm
-DEPENDS+=	${PYPKGPREFIX}-atomicwrites-[0-9]*:../../devel/py-atomicwrites
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools_scm>=8:../../devel/py-setuptools_scm
+TOOL_DEPENDS+=	${PYPKGPREFIX}-sphinx>=0:../../textproc/py-sphinx
+DEPENDS+=	${PYPKGPREFIX}-aiohttp>=3.9.0:../../www/py-aiohttp
+DEPENDS+=	${PYPKGPREFIX}-aiostream>=0.4.3:../../devel/py-aiostream
 DEPENDS+=	${PYPKGPREFIX}-click>=5.0:../../devel/py-click
-DEPENDS+=	${PYPKGPREFIX}-click-log>=0.1.3:../../devel/py-click-log
-DEPENDS+=	${PYPKGPREFIX}-click-threading>=0.2.0:../../devel/py-click-threading
-DEPENDS+=	${PYPKGPREFIX}-requests>=2.9.1:../../devel/py-requests
-DEPENDS+=	${PYPKGPREFIX}-requests-oauthlib-[0-9]*:../../security/py-requests-oauthlib
-DEPENDS+=	${PYPKGPREFIX}-requests-toolbelt>=0.4.0:../../devel/py-requests-toolbelt
-
-# tests need DAV_SERVER and REMOTESTORAGE_SERVER environment variables set
-#BUILD_DEPENDS+=	${PYPKGPREFIX}-test-[0-9]*:../../devel/py-test
-#BUILD_DEPENDS+=	${PYPKGPREFIX}-hypothesis-[0-9]*:../../devel/py-hypothesis
+DEPENDS+=	${PYPKGPREFIX}-click-log>=0.3.0:../../devel/py-click-log
+DEPENDS+=	${PYPKGPREFIX}-requests>=2.20.0:../../devel/py-requests
+DEPENDS+=	${PYPKGPREFIX}-tenacity>=9.0.0:../../devel/py-tenacity
+TEST_DEPENDS+=	${PYPKGPREFIX}-aioresponses>=0:../../net/py-aioresponses
+TEST_DEPENDS+=	${PYPKGPREFIX}-hypothesis>=6.72.0:../../devel/py-hypothesis
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-asyncio>=0:../../devel/py-test-asyncio
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-cov>=0:../../devel/py-test-cov
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-httpserver>=0:../../devel/py-test-httpserver
+TEST_DEPENDS+=	${PYPKGPREFIX}-trustme>=0:../../security/py-trustme
 
 USE_LANGUAGES=	# none
-INSTALLATION_DIRS=	share/examples/${PKGBASE}
-PLIST_SUBST+=	PKGBASE=${PKGBASE}
+USE_TOOLS+=	gmake
 
-PYTHON_VERSIONS_INCOMPATIBLE=	27 # still supported but gives runtime warning
-# see https://github.com/pimutils/vdirsyncer/issues/219
+INSTALLATION_DIRS=	share/examples/${PKGBASE} ${PKGMANDIR}/man1
+PLIST_SUBST+=		PKGBASE=${PKGBASE}
 
-.include "../../lang/python/egg.mk"
+PYTHON_SELF_CONFLICT=	yes
+
+PYTHON_VERSIONS_INCOMPATIBLE=	310 311 # py-sphinx
+
+# test status as of 0.20.0
+# 410 passed, 160 skipped, 2 xfailed
+
+post-build:
+	cd ${WRKSRC}/docs && ${SETENV} ${MAKE_ENV} PYTHONPATH=${WRKSRC} ${GMAKE} man SPHINXBUILD=sphinx-build-${PYVERSSUFFIX}
+
+post-install:
+	${INSTALL_MAN} ${WRKSRC}/docs/_build/man/vdirsyncer.1 ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1
+
+.include "../../lang/python/batteries-included.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

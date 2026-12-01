@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.20 2016/08/16 00:38:25 wen Exp $
+$NetBSD: distinfo,v 1.24 2023/12/16 10:16:48 mef Exp $
 
-SHA1 (Curses-1.36.tar.gz) = 8fbd0fa71b3f6db0b050a1d025585e2afcc96a27
-RMD160 (Curses-1.36.tar.gz) = 4e1cad194f5ea984ee5eaeb2aeb1665f19f1be9a
-SHA512 (Curses-1.36.tar.gz) = 40ce96bdf7ef4bbd6975363bc27c2c561a81cafbaf147f2655a2c6521e09f6e40441cee06b6f8f27e370ad59eaf6f677ffe8e475030dfa870d25eca37717c58c
-Size (Curses-1.36.tar.gz) = 135049 bytes
+BLAKE2s (Curses-1.44.tar.gz) = d0b9a25d5448c91554c3b0ef3e095f974b55d6bcc0c8a22c2ce0a9800f77acc3
+SHA512 (Curses-1.44.tar.gz) = 2c7f9ad9971c1afe6c1bee59581466f848ab1128e546effccd2118cb7bce1962ec7f6a8da60be3cdd1405f6b0a44f7c29c5f7900cbc436940592b1075fbfb6f7
+Size (Curses-1.44.tar.gz) = 139766 bytes

@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.9 2016/03/05 11:29:35 jperkin Exp $
+# $NetBSD: Makefile,v 1.32 2026/09/02 19:04:56 wiz Exp $
 
-DISTNAME=	c_icap_modules-0.3.2
+DISTNAME=	c_icap_modules-0.5.3
 PKGNAME=	${DISTNAME:S/_/-/g}
-PKGREVISION=	2
+PKGREVISION=	18
 CATEGORIES=	www
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=c-icap/}
 
 MAINTAINER=	adam@NetBSD.org
-HOMEPAGE=	http://c-icap.sourceforge.net/
+HOMEPAGE=	https://c-icap.sourceforge.net/
 COMMENT=	C-ICAP server modules
 LICENSE=	gnu-gpl-v2
 
@@ -26,6 +26,7 @@ post-install:
 
 .include "options.mk"
 
+.include "../../devel/libltdl/buildlink3.mk"
 .include "../../www/c-icap/buildlink3.mk"
 .include "../../security/openssl/buildlink3.mk"
 .include "../../mk/dlopen.buildlink3.mk"

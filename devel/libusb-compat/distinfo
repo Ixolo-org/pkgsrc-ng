@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.3 2015/11/03 03:27:46 agc Exp $
+$NetBSD: distinfo,v 1.11 2023/12/07 18:25:12 wiz Exp $
 
-SHA1 (libusb-compat-0.1.5.tar.bz2) = 062319276d913c753a4b1341036e6a2e42abccc9
-RMD160 (libusb-compat-0.1.5.tar.bz2) = 1e4d8b9ea524818380c5a5f53d1d05dac37033cf
-SHA512 (libusb-compat-0.1.5.tar.bz2) = fe63bd1c65e67588a83ebfdd329025ecf75f33f877fb80dd83eb528df057efb591e010416027f9054294504562299166e8e2811a7681fa1967a03baae9b88857
-Size (libusb-compat-0.1.5.tar.bz2) = 276769 bytes
+BLAKE2s (libusb-compat-0.1.8/libusb-compat-0.1.8.tar.gz) = bf5a67c20c5876131a390e7336f85a833e2caf7828a6c6775a5f628c3df248c4
+SHA512 (libusb-compat-0.1.8/libusb-compat-0.1.8.tar.gz) = 0f935b89d06a8ffd6c87b03d649b1136a0f84110874d1b8d071a0af922b9b2f911143670fc9297309053f29ba02e1714fa4f4bdd8b71c26dbaf32146699fcf34
+Size (libusb-compat-0.1.8/libusb-compat-0.1.8.tar.gz) = 376385 bytes

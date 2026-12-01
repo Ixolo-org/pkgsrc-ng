@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.14 2016/06/08 19:24:56 wiz Exp $
+# $NetBSD: Makefile,v 1.27 2026/07/16 19:05:45 wiz Exp $
 
-DISTNAME=		CGI-Lite-3.01
+DISTNAME=		CGI-Lite-3.03
 PKGNAME=		p5-${DISTNAME}
-PKGREVISION=		1
+PKGREVISION=		5
 CATEGORIES=		www perl5
 MASTER_SITES=		${MASTER_SITE_PERL_CPAN:=CGI/}
 
 MAINTAINER=		bad@NetBSD.org
-HOMEPAGE=		http://search.cpan.org/dist/CGI-Lite/
+HOMEPAGE=		https://metacpan.org/release/CGI-Lite
 COMMENT=		Simple perl5 module for writing forms-based CGI programs
 LICENSE=		${PERL5_LICENSE}
 

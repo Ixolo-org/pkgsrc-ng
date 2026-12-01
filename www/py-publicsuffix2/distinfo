@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2022/07/08 14:06:27 wiz Exp $
+
+BLAKE2s (publicsuffix2-2.20191221.tar.gz) = 993b83fde2b55a5ff9c2e9824daa3414d6cf8e0bc460e38f0605610630bdee14
+SHA512 (publicsuffix2-2.20191221.tar.gz) = d863f0937b340958ef7c8bd07d62054aead993ba31b0c2753631f2e75e48f7cea412c6501d8a94d98bf6a97a13eb0716c24a89e336787d5570e9af0386c58320
+Size (publicsuffix2-2.20191221.tar.gz) = 99592 bytes

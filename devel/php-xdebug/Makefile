@@ -1,20 +1,18 @@
-# $NetBSD: Makefile,v 1.13 2016/09/11 17:03:26 taca Exp $
-#
+# $NetBSD: Makefile,v 1.63 2026/06/09 13:28:00 taca Exp $
 
 MODNAME=		xdebug
-PECL_VERSION=		2.4.1
+PECL_VERSION=		3.5.3
 CATEGORIES=		devel
-MASTER_SITES=		http://xdebug.org/files/
 EXTRACT_SUFX=		.tgz
 
-MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://xdebug.org/
+MAINTAINER=		jdolecek@NetBSD.org
+HOMEPAGE=		https://xdebug.org/
 COMMENT=		PHP extension for debugging
 LICENSE=		php
 
-PHP_VERSIONS_ACCEPTED=	56 70
-
 PHP_ZEND_EXTENSION=	yes
+
+PHP_VERSIONS_ACCEPTED=	82 83 84 85
 
 .include "../../lang/php/ext.mk"
 .include "../../mk/bsd.pkg.mk"

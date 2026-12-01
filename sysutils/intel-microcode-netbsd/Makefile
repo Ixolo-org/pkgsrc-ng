@@ -1,24 +1,29 @@
-# $NetBSD: Makefile,v 1.11 2016/07/21 09:39:45 msaitoh Exp $
-#
+# $NetBSD: Makefile,v 1.74 2026/08/19 00:56:21 msaitoh Exp $
 
-DISTNAME=	microcode-20160714
-PKGNAME=	intel-microcode-netbsd-20160714
+VERSION=	20260812
+DISTNAME=	microcode-${VERSION}
+PKGNAME=	intel-microcode-netbsd-${VERSION}
 CATEGORIES=	sysutils
-MASTER_SITES=	http://downloadmirror.intel.com/26156/eng/
-EXTRACT_SUFX=	.tgz
+MASTER_SITES=	${MASTER_SITE_GITHUB:=intel/}
+GITHUB_PROJECT=	Intel-Linux-Processor-Microcode-Data-Files
+GITHUB_TAG=	${DISTNAME}
 
-MAINTAINER=	drochner@NetBSD.org
-HOMEPAGE=	http://downloadcenter.intel.com/Detail_Desc.aspx?DwnldID=26156
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://github.com/intel/Intel-Linux-Processor-Microcode-Data-Files/
 COMMENT=	Firmware updates for Intel x86 processors
-#LICENSE=	# TODO: (see mk/license.mk)
+LICENSE=	intel-microcode-license
 
-ONLY_FOR_PLATFORM+=	NetBSD-6.99.*-i386 \
-			NetBSD-6.99.*-x86_64 \
-			NetBSD-[7-9].*-i386 \
-			NetBSD-[7-9].*-x86_64
+# Use of this package relies on NetBSD's cpuctl(8).
+ONLY_FOR_PLATFORM+=	NetBSD-*-i386 NetBSD-*-x86_64
 
 WRKSRC=		${WRKDIR}
 USE_LANGUAGES=	c
+
+.include "../../mk/bsd.prefs.mk"
+
+.if ${OPSYS} == "NetBSD" && ${OPSYS_VERSION} < 069900
+PKG_SKIP_REASON+=	"Loading microcode not supported"
+.endif
 
 FWDIR=	libdata/firmware/cpu_x86_intel1
 INSTALLATION_DIRS+= ${FWDIR}
@@ -32,7 +37,13 @@ do-build:
 	cd ${WRKSRC} && ${CC} extract.c -o extract
 
 do-install:
-	cd ${DESTDIR}${PREFIX}/${FWDIR} && \
-		${WRKSRC}/extract ${WRKSRC}/microcode.dat
+	(if [ -f ${WRKSRC}/microcode.dat ]; then \
+		cd ${DESTDIR}${PREFIX}/${FWDIR} && \
+			${WRKSRC}/extract ${WRKSRC}/microcode.dat ; \
+	else \
+		cd ${DESTDIR}${PREFIX}/${FWDIR} && \
+			${FIND} ${WRKSRC} -name '??-??-??' | xargs \
+				${WRKSRC}/extract ; \
+	fi)
 
 .include "../../mk/bsd.pkg.mk"

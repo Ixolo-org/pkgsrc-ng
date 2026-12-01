@@ -1,50 +1,73 @@
-# $NetBSD: Makefile,v 1.38 2016/03/05 11:27:49 jperkin Exp $
+# $NetBSD: Makefile,v 1.138 2026/09/02 11:12:22 adam Exp $
 
-OIIOVER=	1.5.16
-DISTNAME=	oiio-Release-${OIIOVER}
-PKGNAME=	${DISTNAME:S/oiio-Release/openimageio/}
-PKGREVISION=	2
+DISTNAME=	OpenImageIO-3.1.17.0
+PKGNAME=	${DISTNAME:tl}
 CATEGORIES=	graphics
-MASTER_SITES=	-https://github.com/OpenImageIO/oiio/archive/Release-${OIIOVER}.tar.gz
+MASTER_SITES=	${MASTER_SITE_GITHUB:=AcademySoftwareFoundation/}
+GITHUB_PROJECT=	OpenImageIO
+GITHUB_TAG=	v${PKGVERSION_NOREV}
 
 MAINTAINER=	ryoon@NetBSD.org
-HOMEPAGE=	https://sites.google.com/site/openimageio/
-COMMENT=	OpenImageIO is a library for reading and writing images
+HOMEPAGE=	https://openimageio.readthedocs.io/
+COMMENT=	C++ library for reading and writing images
 LICENSE=	modified-bsd
 
-USE_CMAKE=		yes
-USE_LANGUAGES=		c c++
-USE_TOOLS+=		gmake
+UNLIMIT_RESOURCES=	datasize virtualsize
 
-CXXFLAGS.Linux+=	-pthread
+USE_LANGUAGES=	c c++
+USE_TOOLS+=	gmake pkg-config
+TEST_TARGET=	test
+TEST_ENV+=	LD_LIBRARY_PATH=${WRKSRC}/${CMAKE_BUILD_DIR}/lib
+# For Darwin
+TEST_ENV+=	DYLD_LIBRARY_PATH=${WRKSRC}/${CMAKE_BUILD_DIR}/lib
 
-CMAKE_ARGS+=		-DILMBASE_HOME:STRING=${BUILDLINK_PREFIX.ilmbase}
-CMAKE_ARGS+=		-DOPENJPEG_HOME:STRING=${BUILDLINK_PREFIX.openjpeg15}
-CMAKE_ARGS+=		-DOPENEXR_HOME:STRING=${BUILDLINK_PREFIX.openexr}
-CMAKE_ARGS+=		-DINSTALL_DOCS:BOOL=OFF
-CMAKE_ARGS+=		-DUSE_LIBRAW:BOOL=OFF
+CMAKE_CONFIGURE_ARGS+=	-DOIIO_INTERNALIZE_FMT=OFF # problematic
+CMAKE_CONFIGURE_ARGS+=	-DSTOP_ON_WARNING=OFF # Disable -Werror
+CMAKE_CONFIGURE_ARGS+=	-DUSE_CCACHE=OFF
+CMAKE_CONFIGURE_ARGS+=	-DUSE_EXTERNAL_PUGIXML=ON
+CMAKE_CONFIGURE_ARGS+=	-DUSE_PYTHON=OFF
+CMAKE_CONFIGURE_ARGS+=	-DROBINMAP_INCLUDE_DIR=${BUILDLINK_PREFIX.robin-map}/include
+CMAKE_CONFIGURE_ARGS+=	-DOpenEXR_ROOT=${BUILDLINK_PREFIX.openexr}
+CMAKE_CONFIGURE_ARGS+=	-DWebP_ROOT=${BUILDLINK_PREFIX.libwebp}
 
-# For redefinition of _rotl macro.
-BUILDLINK_TRANSFORM+=	rm:-Werror
+# none of these are available in pkgsrc yet
+CMAKE_CONFIGURE_ARGS+=	-DUSE_DCMTK=OFF
+CMAKE_CONFIGURE_ARGS+=	-DUSE_Nuke=OFF
+CMAKE_CONFIGURE_ARGS+=	-DUSE_OpenVDB=OFF
 
+# disable imageviewer since it requires Qt5 to build
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_IV=OFF
+
+# disabled by default in arch linux, freebsd...
+CMAKE_CONFIGURE_ARGS+=	-DUSE_FFmpeg=OFF
+CMAKE_CONFIGURE_ARGS+=	-DUSE_OpenCV=OFF
+
+# We're using cmake...
+CHECK_PORTABILITY_SKIP+=	Makefile
+
+PKGCONFIG_OVERRIDE=	src/build-scripts/OpenImageIO.pc.in
+
+.include "../../archivers/bzip2/buildlink3.mk"
 .include "../../devel/boost-libs/buildlink3.mk"
-.include "../../devel/hdf5/buildlink3.mk"
+.include "../../devel/cmake/build.mk"
+.include "../../devel/robin-map/buildlink3.mk"
 .include "../../graphics/freetype2/buildlink3.mk"
-.include "../../graphics/glew/buildlink3.mk"
-.include "../../graphics/ilmbase/buildlink3.mk"
-.include "../../graphics/libwebp/buildlink3.mk"
-.include "../../graphics/opencv/buildlink3.mk"
-.include "../../graphics/openjpeg15/buildlink3.mk"
-.include "../../graphics/openexr/buildlink3.mk"
-.include "../../graphics/tiff/buildlink3.mk"
 .include "../../graphics/giflib/buildlink3.mk"
-.include "../../x11/qt4-libs/buildlink3.mk"
-BUILDLINK_DEPMETHOD.qt4-tools=	build
-.include "../../x11/qt4-tools/buildlink3.mk"
-
-.include "../../mk/compiler.mk"
-.if !empty(PKGSRC_COMPILER:Mclang)
-CXXFLAGS+=	-Wno-deprecated-register
-.endif
-
+.include "../../graphics/glew/buildlink3.mk"
+.include "../../graphics/libheif/buildlink3.mk"
+.include "../../graphics/libjxl/buildlink3.mk"
+.include "../../graphics/libraw/buildlink3.mk"
+.include "../../graphics/libwebp/buildlink3.mk"
+.include "../../graphics/opencolorio/buildlink3.mk"
+.include "../../graphics/openexr/buildlink3.mk"
+.include "../../graphics/openjpeg/buildlink3.mk"
+.include "../../graphics/ptex/buildlink3.mk"
+.include "../../graphics/tiff/buildlink3.mk"
+# For testing
+.include "../../lang/python/tool.mk"
+.include "../../parallel/threadingbuildingblocks/buildlink3.mk"
+.include "../../textproc/fmtlib/buildlink3.mk"
+.include "../../textproc/pugixml/buildlink3.mk"
+.include "../../textproc/tinyxml/buildlink3.mk"
+.include "../../mk/atomic64.mk"
 .include "../../mk/bsd.pkg.mk"

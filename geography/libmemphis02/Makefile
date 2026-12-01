@@ -1,7 +1,8 @@
-# $NetBSD: Makefile,v 1.1 2015/08/22 17:42:53 nros Exp $
+# $NetBSD: Makefile,v 1.25 2026/09/02 19:02:27 wiz Exp $
 
 DISTNAME=	memphis-0.2.3
 PKGNAME=	libmemphis02-0.2.3
+PKGREVISION=	18
 CATEGORIES=	geography
 MASTER_SITES=	${MASTER_SITE_GITHUB:=jiuka/}
 GITHUB_PROJECT=	memphis
@@ -12,23 +13,26 @@ HOMEPAGE=	https://github.com/jiuka/memphis
 COMMENT=	Library for OpenStreetMap
 LICENSE=	gnu-lgpl-v2.1
 
+TOOL_DEPENDS+=	glib2-introspection-[0-9]*:../../devel/glib2-introspection
+
 GNU_CONFIGURE=	yes
 USE_LIBTOOL=	yes
 USE_LANGUAGES=	c c++
 USE_TOOLS+=	aclocal autoconf autoheader automake gmake pkg-config
 
-CONFIGURE_ARGS+=--enable-gtk-doc
+CONFIGURE_ARGS+=	--enable-introspection
 
-PKGCONFIG_OVERRIDE+=memphis.pc.in
+PKGCONFIG_OVERRIDE+=	memphis.pc.in
 
 pre-configure:
 	set -e; cd ${WRKSRC}; \
 	libtoolize --copy; aclocal -I m4; \
-	gtkdocize --copy; autoheader; \
+	autoheader ; \
 	automake -a --foreign -i --add-missing; autoconf
 
 .include "../../devel/glib2/buildlink3.mk"
+BUILDLINK_DEPMETHOD.gobject-introspection+=	build
+.include "../../devel/gobject-introspection/buildlink3.mk"
 .include "../../graphics/cairo/buildlink3.mk"
 .include "../../textproc/expat/buildlink3.mk"
-.include "../../textproc/gtk-doc/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

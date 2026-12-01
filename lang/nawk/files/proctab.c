@@ -1,107 +1,107 @@
-/* $NetBSD: proctab.c,v 1.3 2014/03/12 14:20:43 ryoon Exp $ */
-
 #include <stdio.h>
 #include "awk.h"
-#include "ytab.h"
+#include "awkgram.tab.h"
 
-static char *printname[93] = {
-	(char *) "FIRSTTOKEN",	/* 57346 */
-	(char *) "PROGRAM",	/* 57347 */
-	(char *) "PASTAT",	/* 57348 */
-	(char *) "PASTAT2",	/* 57349 */
-	(char *) "XBEGIN",	/* 57350 */
-	(char *) "XEND",	/* 57351 */
-	(char *) "NL",	/* 57352 */
-	(char *) "ARRAY",	/* 57353 */
-	(char *) "MATCH",	/* 57354 */
-	(char *) "NOTMATCH",	/* 57355 */
-	(char *) "MATCHOP",	/* 57356 */
-	(char *) "FINAL",	/* 57357 */
-	(char *) "DOT",	/* 57358 */
-	(char *) "ALL",	/* 57359 */
-	(char *) "CCL",	/* 57360 */
-	(char *) "NCCL",	/* 57361 */
-	(char *) "CHAR",	/* 57362 */
-	(char *) "OR",	/* 57363 */
-	(char *) "STAR",	/* 57364 */
-	(char *) "QUEST",	/* 57365 */
-	(char *) "PLUS",	/* 57366 */
-	(char *) "EMPTYRE",	/* 57367 */
-	(char *) "AND",	/* 57368 */
-	(char *) "BOR",	/* 57369 */
-	(char *) "APPEND",	/* 57370 */
-	(char *) "EQ",	/* 57371 */
-	(char *) "GE",	/* 57372 */
-	(char *) "GT",	/* 57373 */
-	(char *) "LE",	/* 57374 */
-	(char *) "LT",	/* 57375 */
-	(char *) "NE",	/* 57376 */
-	(char *) "IN",	/* 57377 */
-	(char *) "ARG",	/* 57378 */
-	(char *) "BLTIN",	/* 57379 */
-	(char *) "BREAK",	/* 57380 */
-	(char *) "CLOSE",	/* 57381 */
-	(char *) "CONTINUE",	/* 57382 */
-	(char *) "DELETE",	/* 57383 */
-	(char *) "DO",	/* 57384 */
-	(char *) "EXIT",	/* 57385 */
-	(char *) "FOR",	/* 57386 */
-	(char *) "FUNC",	/* 57387 */
-	(char *) "SUB",	/* 57388 */
-	(char *) "GSUB",	/* 57389 */
-	(char *) "IF",	/* 57390 */
-	(char *) "INDEX",	/* 57391 */
-	(char *) "LSUBSTR",	/* 57392 */
-	(char *) "MATCHFCN",	/* 57393 */
-	(char *) "NEXT",	/* 57394 */
-	(char *) "NEXTFILE",	/* 57395 */
-	(char *) "ADD",	/* 57396 */
-	(char *) "MINUS",	/* 57397 */
-	(char *) "MULT",	/* 57398 */
-	(char *) "DIVIDE",	/* 57399 */
-	(char *) "MOD",	/* 57400 */
-	(char *) "ASSIGN",	/* 57401 */
-	(char *) "ASGNOP",	/* 57402 */
-	(char *) "ADDEQ",	/* 57403 */
-	(char *) "SUBEQ",	/* 57404 */
-	(char *) "MULTEQ",	/* 57405 */
-	(char *) "DIVEQ",	/* 57406 */
-	(char *) "MODEQ",	/* 57407 */
-	(char *) "POWEQ",	/* 57408 */
-	(char *) "PRINT",	/* 57409 */
-	(char *) "PRINTF",	/* 57410 */
-	(char *) "SPRINTF",	/* 57411 */
-	(char *) "ELSE",	/* 57412 */
-	(char *) "INTEST",	/* 57413 */
-	(char *) "CONDEXPR",	/* 57414 */
-	(char *) "POSTINCR",	/* 57415 */
-	(char *) "PREINCR",	/* 57416 */
-	(char *) "POSTDECR",	/* 57417 */
-	(char *) "PREDECR",	/* 57418 */
-	(char *) "VAR",	/* 57419 */
-	(char *) "IVAR",	/* 57420 */
-	(char *) "VARNF",	/* 57421 */
-	(char *) "CALL",	/* 57422 */
-	(char *) "NUMBER",	/* 57423 */
-	(char *) "STRING",	/* 57424 */
-	(char *) "REGEXPR",	/* 57425 */
-	(char *) "GETLINE",	/* 57426 */
-	(char *) "RETURN",	/* 57427 */
-	(char *) "SPLIT",	/* 57428 */
-	(char *) "SUBSTR",	/* 57429 */
-	(char *) "WHILE",	/* 57430 */
-	(char *) "CAT",	/* 57431 */
-	(char *) "NOT",	/* 57432 */
-	(char *) "UMINUS",	/* 57433 */
-	(char *) "POWER",	/* 57434 */
-	(char *) "DECR",	/* 57435 */
-	(char *) "INCR",	/* 57436 */
-	(char *) "INDIRECT",	/* 57437 */
-	(char *) "LASTTOKEN",	/* 57438 */
+static const char * const printname[95] = {
+	"FIRSTTOKEN",	/* 257 */
+	"PROGRAM",	/* 258 */
+	"PASTAT",	/* 259 */
+	"PASTAT2",	/* 260 */
+	"XBEGIN",	/* 261 */
+	"XEND",	/* 262 */
+	"NL",	/* 263 */
+	"ARRAY",	/* 264 */
+	"MATCH",	/* 265 */
+	"NOTMATCH",	/* 266 */
+	"MATCHOP",	/* 267 */
+	"FINAL",	/* 268 */
+	"DOT",	/* 269 */
+	"ALL",	/* 270 */
+	"CCL",	/* 271 */
+	"NCCL",	/* 272 */
+	"CHAR",	/* 273 */
+	"OR",	/* 274 */
+	"STAR",	/* 275 */
+	"QUEST",	/* 276 */
+	"PLUS",	/* 277 */
+	"EMPTYRE",	/* 278 */
+	"ZERO",	/* 279 */
+	"AND",	/* 280 */
+	"BOR",	/* 281 */
+	"APPEND",	/* 282 */
+	"EQ",	/* 283 */
+	"GE",	/* 284 */
+	"GT",	/* 285 */
+	"LE",	/* 286 */
+	"LT",	/* 287 */
+	"NE",	/* 288 */
+	"IN",	/* 289 */
+	"ARG",	/* 290 */
+	"BLTIN",	/* 291 */
+	"BREAK",	/* 292 */
+	"CLOSE",	/* 293 */
+	"CONTINUE",	/* 294 */
+	"DELETE",	/* 295 */
+	"DO",	/* 296 */
+	"EXIT",	/* 297 */
+	"FOR",	/* 298 */
+	"FUNC",	/* 299 */
+	"SUB",	/* 300 */
+	"GSUB",	/* 301 */
+	"IF",	/* 302 */
+	"INDEX",	/* 303 */
+	"LSUBSTR",	/* 304 */
+	"MATCHFCN",	/* 305 */
+	"NEXT",	/* 306 */
+	"NEXTFILE",	/* 307 */
+	"ADD",	/* 308 */
+	"MINUS",	/* 309 */
+	"MULT",	/* 310 */
+	"DIVIDE",	/* 311 */
+	"MOD",	/* 312 */
+	"ASSIGN",	/* 313 */
+	"ASGNOP",	/* 314 */
+	"ADDEQ",	/* 315 */
+	"SUBEQ",	/* 316 */
+	"MULTEQ",	/* 317 */
+	"DIVEQ",	/* 318 */
+	"MODEQ",	/* 319 */
+	"POWEQ",	/* 320 */
+	"PRINT",	/* 321 */
+	"PRINTF",	/* 322 */
+	"SPRINTF",	/* 323 */
+	"ELSE",	/* 324 */
+	"INTEST",	/* 325 */
+	"CONDEXPR",	/* 326 */
+	"POSTINCR",	/* 327 */
+	"PREINCR",	/* 328 */
+	"POSTDECR",	/* 329 */
+	"PREDECR",	/* 330 */
+	"VAR",	/* 331 */
+	"IVAR",	/* 332 */
+	"VARNF",	/* 333 */
+	"CALL",	/* 334 */
+	"NUMBER",	/* 335 */
+	"STRING",	/* 336 */
+	"REGEXPR",	/* 337 */
+	"GETLINE",	/* 338 */
+	"RETURN",	/* 339 */
+	"SPLIT",	/* 340 */
+	"SUBSTR",	/* 341 */
+	"WHILE",	/* 342 */
+	"CAT",	/* 343 */
+	"NOT",	/* 344 */
+	"UMINUS",	/* 345 */
+	"UPLUS",	/* 346 */
+	"POWER",	/* 347 */
+	"DECR",	/* 348 */
+	"INCR",	/* 349 */
+	"INDIRECT",	/* 350 */
+	"LASTTOKEN",	/* 351 */
 };
 
 
-Cell *(*proctab[93])(Node **, int) = {
+Cell *(*proctab[95])(Node **, int) = {
 	nullproc,	/* FIRSTTOKEN */
 	program,	/* PROGRAM */
 	pastat,	/* PASTAT */
@@ -124,6 +124,7 @@ Cell *(*proctab[93])(Node **, int) = {
 	nullproc,	/* QUEST */
 	nullproc,	/* PLUS */
 	nullproc,	/* EMPTYRE */
+	nullproc,	/* ZERO */
 	boolop,	/* AND */
 	boolop,	/* BOR */
 	nullproc,	/* APPEND */
@@ -190,6 +191,7 @@ Cell *(*proctab[93])(Node **, int) = {
 	cat,	/* CAT */
 	boolop,	/* NOT */
 	arith,	/* UMINUS */
+	arith,	/* UPLUS */
 	arith,	/* POWER */
 	nullproc,	/* DECR */
 	nullproc,	/* INCR */
@@ -197,12 +199,12 @@ Cell *(*proctab[93])(Node **, int) = {
 	nullproc,	/* LASTTOKEN */
 };
 
-char *tokname(int n)
+const char *tokname(int n)
 {
 	static char buf[100];
 
 	if (n < FIRSTTOKEN || n > LASTTOKEN) {
-		sprintf(buf, "token %d", n);
+		snprintf(buf, sizeof(buf), "token %d", n);
 		return buf;
 	}
 	return printname[n-FIRSTTOKEN];

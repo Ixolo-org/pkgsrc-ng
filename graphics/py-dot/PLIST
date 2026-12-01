@@ -1,12 +1,25 @@
-@comment $NetBSD: PLIST,v 1.2 2016/08/17 12:37:34 richard Exp $
-${PYSITELIB}/dot_parser.py
-${PYSITELIB}/dot_parser.pyc
-${PYSITELIB}/dot_parser.pyo
-${PYSITELIB}/${EGG_INFODIR}/PKG-INFO
-${PYSITELIB}/${EGG_INFODIR}/SOURCES.txt
-${PYSITELIB}/${EGG_INFODIR}/dependency_links.txt
-${PYSITELIB}/${EGG_INFODIR}/requires.txt
-${PYSITELIB}/${EGG_INFODIR}/top_level.txt
-${PYSITELIB}/pydot.py
-${PYSITELIB}/pydot.pyc
-${PYSITELIB}/pydot.pyo
+@comment $NetBSD: PLIST,v 1.6 2025/04/15 15:17:47 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSES/MIT.txt
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSES/Python-2.0.txt
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/pydot/__init__.py
+${PYSITELIB}/pydot/__init__.pyc
+${PYSITELIB}/pydot/__init__.pyo
+${PYSITELIB}/pydot/_vendor/__init__.py
+${PYSITELIB}/pydot/_vendor/__init__.pyc
+${PYSITELIB}/pydot/_vendor/__init__.pyo
+${PYSITELIB}/pydot/_vendor/tempfile.py
+${PYSITELIB}/pydot/_vendor/tempfile.pyc
+${PYSITELIB}/pydot/_vendor/tempfile.pyo
+${PYSITELIB}/pydot/core.py
+${PYSITELIB}/pydot/core.pyc
+${PYSITELIB}/pydot/core.pyo
+${PYSITELIB}/pydot/dot_parser.py
+${PYSITELIB}/pydot/dot_parser.pyc
+${PYSITELIB}/pydot/dot_parser.pyo
+${PYSITELIB}/pydot/exceptions.py
+${PYSITELIB}/pydot/exceptions.pyc
+${PYSITELIB}/pydot/exceptions.pyo

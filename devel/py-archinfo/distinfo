@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.15 2025/04/17 16:06:22 adam Exp $
+
+BLAKE2s (archinfo-9.2.150.tar.gz) = bf6370a0a97e9b456ef62e28ccb567e961c2340b9c4dfab9f7d491821b8a7d8e
+SHA512 (archinfo-9.2.150.tar.gz) = 44585018a15348ed0e99f24e038789472fc3e2457de04e5eed8b13f64f49695c0697d7e48ca6cca4c9d4427ef57f2c75803523a420d7d3446128061a597dff8d
+Size (archinfo-9.2.150.tar.gz) = 40990 bytes

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.20 2015/11/03 03:29:25 agc Exp $
+$NetBSD: distinfo,v 1.47 2026/03/15 15:34:11 taca Exp $
 
-SHA1 (mocha-1.1.0.gem) = 688b422198a9115993ec24cb3349248e520a709c
-RMD160 (mocha-1.1.0.gem) = 8ab48d756f89cbc1ca187dba2b33aa73bc2fd338
-SHA512 (mocha-1.1.0.gem) = 5a07c8364ae649a6be821c4b61c349d79e1dbf1e574ed95b07848f5dae3a2860e2f2e06499fc15b8352ec2146f273cc40ee8e65e670214f0f0669b6eedf698bb
-Size (mocha-1.1.0.gem) = 87552 bytes
+BLAKE2s (mocha-3.1.0.gem) = e88a4936da06a864f61837151dfb8312312c2e6d04f58d313589dd69572ffb6c
+SHA512 (mocha-3.1.0.gem) = 1609036ebf9aa64f5a15ffd709aa37c88c54bb5bfe560eef4d93707e065a51ae8aabc01ddda485213612fff349ca1c665ef12a86e1b18450e9e3154fe000bc94
+Size (mocha-3.1.0.gem) = 73216 bytes

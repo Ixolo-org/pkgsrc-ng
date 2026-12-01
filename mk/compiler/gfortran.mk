@@ -1,4 +1,4 @@
-# $NetBSD: gfortran.mk,v 1.9 2016/09/12 12:18:13 maya Exp $
+# $NetBSD: gfortran.mk,v 1.29 2025/12/15 04:50:19 maya Exp $
 #
 # Copyright (c) 2005 The NetBSD Foundation, Inc.
 # All rights reserved.
@@ -14,13 +14,6 @@
 # 2. Redistributions in binary form must reproduce the above copyright
 #    notice, this list of conditions and the following disclaimer in the
 #    documentation and/or other materials provided with the distribution.
-# 3. All advertising materials mentioning features or use of this software
-#    must display the following acknowledgement:
-#        This product includes software developed by the NetBSD
-#        Foundation, Inc. and its contributors.
-# 4. Neither the name of The NetBSD Foundation nor the names of its
-#    contributors may be used to endorse or promote products derived
-#    from this software without specific prior written permission.
 #
 # THIS SOFTWARE IS PROVIDED BY THE NETBSD FOUNDATION, INC. AND CONTRIBUTORS
 # ``AS IS'' AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED
@@ -40,7 +33,50 @@ COMPILER_GFORTRAN_MK=	defined
 
 .include "../../mk/bsd.prefs.mk"
 
-GFORTRAN_VERSION?=	48
+# This file is gfortran.mk, which is defined to find, depend on, and
+# set up for a gfortran version.  Using gfortran is thus appropriate
+# even if the base compiler is clang; if flang usage is desired then
+# clang.mk or the user should set PKGSRC_FORTRAN to flang (and
+# implement as necessary).
+
+# If the pkgsrc base compiler is GCC, define POSSIBLE_GORTRAN_VERSION
+# (meaning a candidate we would like) to match.
+.if !empty(PKGSRC_COMPILER:Mgcc)
+POSSIBLE_GFORTRAN_VERSION?=	${CC_VERSION:S/gcc-//:C/.[0-9].[0-9]$//}
+.endif
+
+# On a variety of platforms various versions of gfortran are
+# problematic.
+
+# Choose gcc12 for Darwin.  Earlier versions do not have Darwin/aarch64
+# support.  For x86_64, gcc7 does not build on Darwin 12 and newer.
+# While 10 would likely be ok,  match aarch64 so that the same compiler
+# is used for all Darwin.
+.if ${MACHINE_PLATFORM:MDarwin-*-*}
+POSSIBLE_GFORTRAN_VERSION=	12
+.endif
+
+# pkgsrc gcc9 is missing NetBSD patches for aarch64, so if 9 is
+# selected (historical current, or elevated gcc for this package on
+# NetBSD 9 or older), advance to 10.
+.if !empty(POSSIBLE_GFORTRAN_VERSION:M9) && \
+    !empty(MACHINE_PLATFORM:MNetBSD-*-aarch64*)
+POSSIBLE_GFORTRAN_VERSION=	10
+.endif
+
+# All pkgsrc gcc < 10 versions are not ok on 32-bit arm; advance to 10.
+.if !empty(POSSIBLE_GFORTRAN_VERSION:M[0-9]) && \
+    !empty(MACHINE_PLATFORM:MNetBSD-*-earm*)
+POSSIBLE_GFORTRAN_VERSION=	10
+.endif
+
+# If the POSSIBLE version exists in pkgsrc, use it.
+# Otherwise, pick gcc 10 as a mainstream default.
+.if exists(${PKGSRCDIR}/lang/gcc${POSSIBLE_GFORTRAN_VERSION}/buildlink3.mk)
+GFORTRAN_VERSION?=		${POSSIBLE_GFORTRAN_VERSION}
+.else
+GFORTRAN_VERSION?=		10
+.endif
 
 .if !empty(PKGPATH:Mlang/gcc${GFORTRAN_VERSION}) || !empty(PKGPATH:Mdevel/patch) || \
     !empty(PKGPATH:Mdevel/libtool-base)
@@ -70,7 +106,7 @@ _USE_GFORTRAN=	YES
 .endif
 
 .if !empty(_USE_GFORTRAN:M[yY][eE][sS])
-_GFORTRANBASE=	${LOCALBASE}/gcc${GFORTRAN_VERSION}
+_GFORTRANBASE=	${TOOLBASE}/gcc${GFORTRAN_VERSION}
 FC=		gfortran
 
 _GFORTRAN_DIR=	${WRKDIR}/.gfortran

@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.10 2016/06/08 19:23:16 wiz Exp $
+# $NetBSD: Makefile,v 1.21 2026/07/16 19:02:56 wiz Exp $
 #
 
 DISTNAME=	MooseX-Meta-TypeConstraint-ForceCoercion-0.01
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	8
+PKGREVISION=	18
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=MooseX/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/MooseX-Meta-TypeConstraint-ForceCoercion/
+HOMEPAGE=	https://metacpan.org/release/MooseX-Meta-TypeConstraint-ForceCoercion
 COMMENT=	Perl 5 module providing forced coercion validating type constraints
 LICENSE=	${PERL5_LICENSE}
 

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2016/08/21 21:29:46 markd Exp $
+$NetBSD: distinfo,v 1.20 2024/06/07 23:55:50 markd Exp $
 
-SHA1 (plasma-framework-5.25.0.tar.xz) = 6e332e5ae81251b7ea7ed038437ae8a3c0aabcdc
-RMD160 (plasma-framework-5.25.0.tar.xz) = 6dd5a5846d21b169798e8488f8aca1d9914a1470
-SHA512 (plasma-framework-5.25.0.tar.xz) = a7bc0ce0ba0c7bec5fbdb64a831cb7b0d3928b568a19b165a80d4b5885dcff8fd054a271a20fea4d970d65faca08b8e4f67e408bc6a01173372052bbc7ea7908
-Size (plasma-framework-5.25.0.tar.xz) = 4487024 bytes
+BLAKE2s (plasma-framework-5.116.0.tar.xz) = 8f0a7885fa23fa9d1ae7824226b15d7cad9226d3a7e6e686818a645f1de83628
+SHA512 (plasma-framework-5.116.0.tar.xz) = d15a1379d14a13c17932c1278b209b0a2f6a07f1abc15cb436f73765f8df12564297541c29bf453991e4dc7d469c5b83ecc53e9e97480d10d8d897597acfe804
+Size (plasma-framework-5.116.0.tar.xz) = 3311836 bytes

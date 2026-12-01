@@ -1,4 +1,4 @@
-# $NetBSD: builtin.mk,v 1.11 2012/03/19 12:34:13 joerg Exp $
+# $NetBSD: builtin.mk,v 1.16 2024/01/13 20:07:33 riastradh Exp $
 
 BUILTIN_PKG:=	fontconfig
 
@@ -19,43 +19,29 @@ IS_BUILTIN.fontconfig=	yes
 IS_BUILTIN.fontconfig=	no
 .  endif
 .endif
-MAKEVARS+=	IS_BUILTIN.fontconfig
+MAKEVARS+=		IS_BUILTIN.fontconfig
 
 ###
 ### If there is a built-in implementation, then set BUILTIN_PKG.<pkg> to
 ### a package name to represent the built-in package.
 ###
 .if !defined(BUILTIN_PKG.fontconfig) && \
-    !empty(IS_BUILTIN.fontconfig:M[yY][eE][sS]) && \
+    ${IS_BUILTIN.fontconfig:tl} == yes && \
     empty(H_FONTCONFIG:M__nonexistent__)
 BUILTIN_VERSION.fontconfig!=						\
 	${AWK} '/\#define[ 	]*FC_MAJOR/ { M = $$3 }			\
 		/\#define[ 	]*FC_MINOR/ { m = "."$$3 }		\
 		/\#define[ 	]*FC_REVISION/ { r = "."$$3 }		\
 		END { printf "%s%s%s\n", M, m, r }'			\
-		${H_FONTCONFIG}
+		${_CROSS_DESTDIR:U:Q}${H_FONTCONFIG:Q}
 BUILTIN_PKG.fontconfig=	fontconfig-${BUILTIN_VERSION.fontconfig}
 .endif
-MAKEVARS+=	BUILTIN_PKG.fontconfig
+MAKEVARS+=		BUILTIN_PKG.fontconfig
 
 ###
 ### Determine whether we should use the built-in implementation if it
 ### exists, and set USE_BUILTIN.<pkg> appropriate ("yes" or "no").
 ###
-#
-# These are dependencies of fontconfig.  If we need to use the pkgsrc
-# versions of any of these, then also use the pkgsrc version of
-# fontconfig.
-#
-.if defined(USE_BUILTIN.zlib) && !empty(USE_BUILTIN.zlib:M[nN][oO])
-USE_BUILTIN.fontconfig=	no
-.endif
-.if defined(USE_BUILTIN.freetype2) && !empty(USE_BUILTIN.freetype2:M[nN][oO])
-USE_BUILTIN.fontconfig=	no
-.endif
-.if defined(USE_BUILTIN.expat) && !empty(USE_BUILTIN.expat:M[nN][oO])
-USE_BUILTIN.fontconfig=	no
-.endif
 
 .if !defined(USE_BUILTIN.fontconfig)
 .  if ${PREFER.fontconfig} == "pkgsrc"
@@ -63,10 +49,10 @@ USE_BUILTIN.fontconfig=	no
 .  else
 USE_BUILTIN.fontconfig=	${IS_BUILTIN.fontconfig}
 .    if defined(BUILTIN_PKG.fontconfig) && \
-        !empty(IS_BUILTIN.fontconfig:M[yY][eE][sS])
+        ${IS_BUILTIN.fontconfig:tl} == yes
 USE_BUILTIN.fontconfig=	yes
 .      for _dep_ in ${BUILDLINK_API_DEPENDS.fontconfig}
-.        if !empty(USE_BUILTIN.fontconfig:M[yY][eE][sS])
+.        if ${USE_BUILTIN.fontconfig:tl} == yes
 USE_BUILTIN.fontconfig!=						\
 	if ${PKG_ADMIN} pmatch ${_dep_:Q} ${BUILTIN_PKG.fontconfig:Q}; then \
 		${ECHO} yes;						\
@@ -78,7 +64,7 @@ USE_BUILTIN.fontconfig!=						\
 .    endif
 .  endif  # PREFER.fontconfig
 .endif
-MAKEVARS+=	USE_BUILTIN.fontconfig
+MAKEVARS+=		USE_BUILTIN.fontconfig
 
 ###
 ### The section below only applies if we are not including this file
@@ -88,17 +74,10 @@ MAKEVARS+=	USE_BUILTIN.fontconfig
 .include "../../mk/x11.builtin.mk"
 
 CHECK_BUILTIN.fontconfig?=	no
-.if !empty(CHECK_BUILTIN.fontconfig:M[nN][oO])
+.if ${CHECK_BUILTIN.fontconfig:tl} == no
 
-.  if !empty(USE_BUILTIN.fontconfig:M[nN][oO])
+.  if ${USE_BUILTIN.fontconfig:tl} == no
 BUILDLINK_API_DEPENDS.fontconfig+=	fontconfig>=2.1nb2
-BUILDLINK_API_DEPENDS.freetype2+=	freetype2>=2.1.3
-.  endif
-
-.  if !empty(USE_BUILTIN.fontconfig:M[yY][eE][sS])
-USE_BUILTIN.expat=	yes
-USE_BUILTIN.freetype2=	yes
-USE_BUILTIN.zlib=	yes
 .  endif
 
 .endif	# CHECK_BUILTIN.fontconfig

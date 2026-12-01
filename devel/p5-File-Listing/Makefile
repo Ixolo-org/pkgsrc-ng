@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.12 2016/06/08 19:22:56 wiz Exp $
+# $NetBSD: Makefile,v 1.26 2026/07/16 19:02:28 wiz Exp $
 
-DISTNAME=	File-Listing-6.04
+DISTNAME=	File-Listing-6.16
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	5
+PKGREVISION=	3
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=File/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/File-Listing/
+HOMEPAGE=	https://metacpan.org/release/File-Listing
 COMMENT=	Perl 5 module providing a directory parser
 LICENSE=	${PERL5_LICENSE}
 

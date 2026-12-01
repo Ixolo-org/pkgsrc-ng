@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.14 2024/02/26 09:31:35 adam Exp $
+
+BLAKE2s (ddt-1.7.2.tar.gz) = 61c1261f08cbcf85d56a5f7bdf89a1294583f4d77aff322f60cbf513306c0ed7
+SHA512 (ddt-1.7.2.tar.gz) = 90db674075f1174014fb7a88810267023f57e446535bade44a60e3027df6317fe555ca127bf682b5619188f087a533b985b3c6fc9aa96f065598faaaf19a3d7c
+Size (ddt-1.7.2.tar.gz) = 13673 bytes

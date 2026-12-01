@@ -1,32 +1,41 @@
-# $NetBSD: Makefile,v 1.39 2016/07/09 06:38:23 wiz Exp $
+# $NetBSD: Makefile,v 1.73 2026/06/21 21:21:47 gdt Exp $
 #
 
-DISTNAME=	hamlib-3.0.1
-PKGREVISION=	1
+VERSION=	4.7.2
+DISTNAME=	hamlib-${VERSION}
 CATEGORIES=	ham
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=hamlib/}
+# hamlib is both at github and sourceforge, and upstream documents
+# that github is the canonical location.
+MASTER_SITES=	${MASTER_SITE_GITHUB:=Hamlib/}
+#MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=hamlib/}
+GITHUB_RELEASE=	${PKGVERSION_NOREV}
 
 MAINTAINER=	gdt@NetBSD.org
-HOMEPAGE=	http://hamlib.sourceforge.net/
+HOMEPAGE=	https://hamlib.github.io/
 COMMENT=	API for digital communications equipment
 LICENSE=	gnu-gpl-v2 AND gnu-lgpl-v2.1
 
-USE_LANGUAGES=	c c++
-USE_TOOLS+=	gmake
-GNU_CONFIGURE=	yes
-INFO_FILES=     yes
-USE_LIBTOOL=	yes
+USE_LANGUAGES=		c c++
+USE_CC_FEATURES=	c11
+USE_CXX_FEATURES=	c++11
+
+USE_TOOLS+=		gmake pkg-config
+GNU_CONFIGURE=		yes
+USE_LIBTOOL=		yes
 
 # \todo Consider language bindings.
-CONFIGURE_ARGS+=--without-tcl-binding \
-		--without-perl-binding \
-		--without-python-binding
+CONFIGURE_ARGS+=	--without-tcl-binding \
+			--without-perl-binding \
+			--without-python-binding
 
-.include "../../mk/bsd.prefs.mk"
+CHECK_PORTABILITY_SKIP+=	scripts/build-w64-jtsdk.sh
 
 TEST_TARGET=	check
 
-# \todo Consider adding readline.
+.include "../../mk/bsd.prefs.mk"
 
-.include "../../devel/libltdl/buildlink3.mk"
+.include "../../mk/pthread.buildlink3.mk"
+
+.include "../../devel/libusb1/buildlink3.mk"
+.include "../../devel/readline/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

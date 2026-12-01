@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 03:27:33 agc Exp $
+$NetBSD: distinfo,v 1.6 2022/02/12 04:45:11 pho Exp $
 
-SHA1 (monad-control-0.3.3.0.tar.gz) = e373d53c8632b9ab03bec889b4193b2b3bdeddfd
-RMD160 (monad-control-0.3.3.0.tar.gz) = 0b985b70c2282c6c2da53e5a0f26135ab8734b6a
-SHA512 (monad-control-0.3.3.0.tar.gz) = 734ca14baea74f9bd6f3603dc84426bd6d79ae23998ffcce5c8b994dfa8d58b8a573e7b0f68f7eaab07163c8806d8d5f95160f0439cc5fbd07b9509c84e4ef8a
-Size (monad-control-0.3.3.0.tar.gz) = 10518 bytes
+BLAKE2s (monad-control-1.0.3.1.tar.gz) = 96201a44d8267a755450639baf183a4e4f14cd5dba3ed95a11e0c5837a8769c8
+SHA512 (monad-control-1.0.3.1.tar.gz) = b82ac2d3b2ab1892f79bab1341c9ff17ea89b988438cfd40c246f5ffe4560cb2b77e4a1ed1aa9dc2bb64644b9d6da76eda7b40acf8cc34bb03e77b18127e93a1
+Size (monad-control-1.0.3.1.tar.gz) = 13985 bytes

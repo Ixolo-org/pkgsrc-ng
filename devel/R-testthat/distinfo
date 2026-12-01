@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.21 2026/06/17 21:39:06 mef Exp $
+
+BLAKE2s (R/testthat_3.3.2.tar.gz) = 84362bbbb9a9d81c535c5bdcdec7a3c43e0ec4da7109cfdb7679da834bdb6c17
+SHA512 (R/testthat_3.3.2.tar.gz) = b546297e5457c2d104b2c8efbbead23c66a0e0dcd6f3ef7527a6e4d8109b470d7f2e0d92bcaa30373dceb1f973ca86b65ac146e69ed345eeb5b7ff4833c45b36
+Size (R/testthat_3.3.2.tar.gz) = 834043 bytes

@@ -40,7 +40,7 @@
 #
 
 # RCSid:
-#	$Id: mkdeps.sh,v 1.3 2015/05/19 22:01:19 joerg Exp $
+#	$Id: mkdeps.sh,v 1.7 2024/09/17 11:52:26 jperkin Exp $
 #
 #	@(#) Copyright (c) 1993 Simon J. Gerraty
 #
@@ -118,6 +118,13 @@ else
     rm -f /tmp/f$$.c
   fi
 fi
+
+# some Linux systems have deprecated egrep in favor of grep -E
+# but not everyone supports that
+case "`echo bmake | egrep 'a|b' 2>&1`" in
+bmake) ;;
+*) egrep() { grep -E "$@"; }
+esac
 
 clean_up() {
   trap "" 2 3

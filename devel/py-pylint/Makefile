@@ -1,42 +1,38 @@
-# $NetBSD: Makefile,v 1.12 2016/08/29 15:44:26 darcy Exp $
+# $NetBSD: Makefile,v 1.122 2026/08/30 15:37:15 wiz Exp $
+#
+# Changes: https://github.com/pylint-dev/pylint/releases
 
-DISTNAME=	pylint-1.6.1
+DISTNAME=	pylint-4.0.8
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
 CATEGORIES=	devel python
 MASTER_SITES=	${MASTER_SITE_PYPI:=p/pylint/}
 
-MAINTAINER=	helgoman@users.sourceforge.net
+MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	https://www.pylint.org/
-COMMENT=	Python code static checker
-LICENSE=    	gnu-gpl-v2
+COMMENT=	Python source code analyzer
+LICENSE=	gnu-gpl-v2
 
-DEPENDS+=	${PYPKGPREFIX}-Tk-[0-9]*:../../x11/py-Tk
-DEPENDS+=	${PYPKGPREFIX}-astroid>=1.3.6:../../devel/py-astroid
-DEPENDS+=	${PYPKGPREFIX}-logilab-common>=0.53.0:../../devel/py-logilab-common
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+DEPENDS+=	${PYPKGPREFIX}-astroid>=4.0.2:../../devel/py-astroid
+DEPENDS+=	${PYPKGPREFIX}-dill>=0.3.7:../../textproc/py-dill
+DEPENDS+=	${PYPKGPREFIX}-isort>=5:../../devel/py-isort
+DEPENDS+=	${PYPKGPREFIX}-mccabe>=0.6:../../devel/py-mccabe
+DEPENDS+=	${PYPKGPREFIX}-platformdirs>=2.2:../../misc/py-platformdirs
+DEPENDS+=	${PYPKGPREFIX}-tomlkit>=0.10.1:../../textproc/py-tomlkit
+TEST_DEPENDS+=	${PYPKGPREFIX}-gitpython>=3:../../devel/py-gitpython
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-benchmark>=0:../../devel/py-test-benchmark
 
 USE_LANGUAGES=	# none
 
-DOCDIR=			${PREFIX}/share/doc/pylint
-INSTALLATION_DIRS=	${DOCDIR} ${PKGMANDIR}/man1
+PY_RENAME_BINARIES=	pylint pylint-config pyreverse symilar
 
-REPLACE_PYTHON+=	pylint/__main__.py pylint/test/data/ascript pylint/test/input/noext
+# as of 4.0.6
+# 25 failed, 1998 passed, 261 skipped, 5 xfailed
 
-post-install:
-	${MV} ${DESTDIR}${PREFIX}/bin/epylint \
-		${DESTDIR}${PREFIX}/bin/epylint-${PYVERSSUFFIX}
-	${MV} ${DESTDIR}${PREFIX}/bin/pylint \
-		${DESTDIR}${PREFIX}/bin/pylint-${PYVERSSUFFIX}
-	${MV} ${DESTDIR}${PREFIX}/bin/pylint-gui \
-		${DESTDIR}${PREFIX}/bin/pylint-gui-${PYVERSSUFFIX}
-	${MV} ${DESTDIR}${PREFIX}/bin/pyreverse \
-		${DESTDIR}${PREFIX}/bin/pyreverse-${PYVERSSUFFIX}
-	${MV} ${DESTDIR}${PREFIX}/bin/symilar \
-		${DESTDIR}${PREFIX}/bin/symilar-${PYVERSSUFFIX}
-	${INSTALL_MAN} ${WRKSRC}/man/*.1 ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1
+.include "../../lang/python/pyversion.mk"
+.if ${PYTHON_VERSION} < 311
+DEPENDS+=	${PYPKGPREFIX}-tomli>=1.1:../../textproc/py-tomli
+.endif
 
-do-test:
-	${RUN} cd ${WRKSRC}/pylint/test; ${SETENV} ${TEST_ENV} ${PYTHONBIN} -m unittest discover -p "unittest*.py"
-
-.include "../../lang/python/application.mk"
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

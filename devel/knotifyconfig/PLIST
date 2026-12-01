@@ -1,8 +1,8 @@
-@comment $NetBSD: PLIST,v 1.1 2016/05/26 08:29:05 markd Exp $
+@comment $NetBSD: PLIST,v 1.6 2023/07/29 02:01:56 markd Exp $
 include/KF5/KNotifyConfig/KNotifyConfigWidget
 include/KF5/KNotifyConfig/knotifyconfig_export.h
+include/KF5/KNotifyConfig/knotifyconfig_version.h
 include/KF5/KNotifyConfig/knotifyconfigwidget.h
-include/KF5/knotifyconfig_version.h
 lib/cmake/KF5NotifyConfig/KF5NotifyConfigConfig.cmake
 lib/cmake/KF5NotifyConfig/KF5NotifyConfigConfigVersion.cmake
 lib/cmake/KF5NotifyConfig/KF5NotifyConfigTargets-noconfig.cmake
@@ -14,7 +14,7 @@ qt5/mkspecs/modules/qt_KNotifyConfig.pri
 share/locale/af/LC_MESSAGES/knotifyconfig5.mo
 share/locale/ar/LC_MESSAGES/knotifyconfig5.mo
 share/locale/as/LC_MESSAGES/knotifyconfig5.mo
-share/locale/ast/LC_MESSAGES/knotifyconfig5.mo
+share/locale/az/LC_MESSAGES/knotifyconfig5.mo
 share/locale/be/LC_MESSAGES/knotifyconfig5.mo
 share/locale/be@latin/LC_MESSAGES/knotifyconfig5.mo
 share/locale/bg/LC_MESSAGES/knotifyconfig5.mo
@@ -111,3 +111,4 @@ share/locale/xh/LC_MESSAGES/knotifyconfig5.mo
 share/locale/zh_CN/LC_MESSAGES/knotifyconfig5.mo
 share/locale/zh_HK/LC_MESSAGES/knotifyconfig5.mo
 share/locale/zh_TW/LC_MESSAGES/knotifyconfig5.mo
+share/qlogging-categories5/knotifyconfig.categories

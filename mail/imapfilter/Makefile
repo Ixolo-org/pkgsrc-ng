@@ -1,17 +1,18 @@
-# $NetBSD: Makefile,v 1.45 2016/03/05 11:28:48 jperkin Exp $
+# $NetBSD: Makefile,v 1.54 2026/09/02 19:03:17 wiz Exp $
 
-DISTNAME=	imapfilter-2.6.2
+DISTNAME=	imapfilter-2.8.5
 PKGREVISION=	1
 CATEGORIES=	mail
 MASTER_SITES=	${MASTER_SITE_GITHUB:=lefcha/}
 GITHUB_TAG=	v${PKGVERSION_NOREV}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://imapfilter.hellug.gr/
+HOMEPAGE=	https://github.com/lefcha/imapfilter
 COMMENT=	Mail filtering utility for the IMAP
 LICENSE=	mit
 
 LDFLAGS.SunOS+=		-lsocket -lnsl
+LIBS.Linux+=		-ldl
 INSTALLATION_DIRS=	share/examples/imapfilter
 
 post-install:
@@ -20,7 +21,7 @@ post-install:
 		${DESTDIR}${PREFIX}/share/examples/imapfilter
 .endfor
 
-.include "../../devel/pcre/buildlink3.mk"
+.include "../../devel/pcre2/buildlink3.mk"
 .include "../../lang/lua/buildlink3.mk"
 .include "../../security/openssl/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

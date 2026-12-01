@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2016/08/18 13:40:58 mef Exp $
+$NetBSD: distinfo,v 1.10 2023/05/20 06:50:11 wiz Exp $
 
-SHA1 (File-ShareDir-Install-0.11.tar.gz) = 5074723aa4ca6f1b099d9bb0eb86a356f2040452
-RMD160 (File-ShareDir-Install-0.11.tar.gz) = cd2cde473fad8270a94653a14712ae5f21e0c3a3
-SHA512 (File-ShareDir-Install-0.11.tar.gz) = 6611f6c3221ec52db7582f30b2159dba22ca8d899666526c069298b3350ced9e3b46872baaceb30f7a27e3c744c929ca4967fa820d14bbfdb41e5ed5485a9f72
-Size (File-ShareDir-Install-0.11.tar.gz) = 31187 bytes
+BLAKE2s (File-ShareDir-Install-0.14.tar.gz) = e23f1ea9d15d1f3264f5bdc24dd34f95498053ba4020f350be442e7e4e1f3f21
+SHA512 (File-ShareDir-Install-0.14.tar.gz) = 92c1c3899bc58d3e1686fef775ac09e9aab7e3ce6b61d1a8e754127dc1f84627cf1e23e78a5d0042934e011685c0676c706ef7964778c06e073e8725155af34d
+Size (File-ShareDir-Install-0.14.tar.gz) = 31637 bytes

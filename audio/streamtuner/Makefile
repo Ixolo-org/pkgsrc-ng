@@ -1,17 +1,16 @@
-# $NetBSD: Makefile,v 1.77 2016/08/03 10:22:08 adam Exp $
-#
+# $NetBSD: Makefile,v 1.143 2026/09/02 19:01:01 wiz Exp $
 
 DISTNAME=	streamtuner-0.99.99
-PKGREVISION=	38
+PKGREVISION=	102
 CATEGORIES=	audio www
 MASTER_SITES=	http://savannah.nongnu.org/download/streamtuner/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.nongnu.org/streamtuner/
+HOMEPAGE=	https://www.nongnu.org/streamtuner/
 COMMENT=	Stream directory browser
 LICENSE=	modified-bsd
 
-BUILD_DEPENDS+=	hicolor-icon-theme-[0-9]*:../../graphics/hicolor-icon-theme
+TOOL_DEPENDS+=	hicolor-icon-theme-[0-9]*:../../graphics/hicolor-icon-theme
 
 USE_TOOLS+=		gmake msgfmt pkg-config intltool
 USE_LIBTOOL=		yes

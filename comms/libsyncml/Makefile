@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.11 2013/03/15 08:25:15 plunky Exp $
+# $NetBSD: Makefile,v 1.29 2026/09/02 19:01:12 wiz Exp $
 #
 
 DISTNAME=	libsyncml-0.4.5
-PKGREVISION=	6
+PKGREVISION=	23
 CATEGORIES=	comms
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=libsyncml/}
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://libsyncml.opensync.org/
+#HOMEPAGE=	http://libsyncml.opensync.org/
 COMMENT=	C library implementation of the SyncML protocol
 LICENSE=	gnu-lgpl-v2.1
 

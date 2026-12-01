@@ -1,8 +1,8 @@
-# $NetBSD: Makefile,v 1.61 2016/02/29 05:50:40 mlelstv Exp $
+# $NetBSD: Makefile,v 1.75 2026/09/02 19:04:22 wiz Exp $
 #
 
 PKGNAME=		amanda-client-${AMANDA_VERSION}
-PKGREVISION=		3
+PKGREVISION=		10
 
 COMMENT=		Client part of Amanda, a network backup system
 
@@ -38,6 +38,13 @@ DEPENDS+=		{samba>=2.0,ja-samba>=2.0}:../../net/samba
 
 .if !empty(PKG_OPTIONS:Mamanda-dump-snap)
 CONFIGURE_ARGS+=	--with-dump-use-snapshot --with-rundump
+.endif
+
+PLIST_VARS+=		amanda-bsdtar
+.if !empty(PKG_OPTIONS:Mamanda-bsdtar)
+MANPAGES+=		ambsdtar.8
+SPECIAL_PERMS+=		libexec/amanda/application/ambsdtar ${AM_PROG_PERMS}
+PLIST.amanda-bsdtar=	yes
 .endif
 
 SPECIAL_PERMS+=		libexec/amanda/application/amgtar ${AM_PROG_PERMS}

@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.29 2013/07/05 13:29:43 ryoon Exp $
+# $NetBSD: Makefile,v 1.36 2023/11/12 13:23:51 wiz Exp $
 #
 
 DISTNAME=	skippy-0.5.0
-PKGREVISION=	17
+PKGREVISION=	22
 CATEGORIES=	wm
 MASTER_SITES=	http://thegraveyard.org/files/
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://thegraveyard.org/skippy.php
+#HOMEPAGE=	https://thegraveyard.org/skippy.php
 COMMENT=	Fullscreen task switcher for X11
 
 USE_TOOLS+=		pkg-config

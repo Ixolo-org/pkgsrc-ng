@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.10 2016/06/08 19:23:53 wiz Exp $
+# $NetBSD: Makefile,v 1.21 2026/07/16 19:03:55 wiz Exp $
 
 DISTNAME=	GD-Graph3d-0.63
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	7
+PKGREVISION=	17
 CATEGORIES=	graphics perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=GD/}
 
 MAINTAINER=	damon@brodiefamily.org
 COMMENT=	GDGraph3d is a pkg to generate charts, using Lincoln Stein's GD.pm
-HOMEPAGE=	http://search.cpan.org/dist/GD-Graph3d/
+HOMEPAGE=	https://metacpan.org/release/GD-Graph3d
 LICENSE=	${PERL5_LICENSE}
 
 DEPENDS+=	p5-GD>=1.18:../../graphics/p5-GD

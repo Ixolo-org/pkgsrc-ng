@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.43 2016/08/03 10:23:23 adam Exp $
+# $NetBSD: Makefile,v 1.72 2026/09/02 19:04:29 wiz Exp $
 
 DISTNAME=	grun-0.9.3
-PKGREVISION=	22
+PKGREVISION=	47
 CATEGORIES=	misc
 MASTER_SITES=	http://grun.googlecode.com/files/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://code.google.com/p/grun/
+HOMEPAGE=	https://github.com/lrgc/grun
 COMMENT=	GTK+ based Run dialog
 
 GNU_CONFIGURE=		YES
@@ -19,11 +19,14 @@ CONF_FILES=		${EGDIR}/gassoc ${PKG_SYSCONFDIR}/gassoc
 CONF_FILES+=		${EGDIR}/consfile ${PKG_SYSCONFDIR}/consfile
 CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR}
 
+BUILDLINK_TRANSFORM.Darwin+=	rm:-Wl,--as-needed
+BUILDLINK_TRANSFORM.SunOS+=	rm:-Wl,--as-needed
+
 INSTALLATION_DIRS=	bin ${PKGMANDIR}/man1 share/examples/grun
 
 post-install:
 	${INSTALL_MAN} ${WRKSRC}/grun.1x \
-		${DESTDIR}/${PREFIX}/${PKGMANDIR}/man1/grun.1
+		${DESTDIR}${PREFIX}/${PKGMANDIR}/man1/grun.1
 	${INSTALL_DATA} ${WRKSRC}/gassoc ${DESTDIR}/${EGDIR}
 	${INSTALL_DATA} ${WRKSRC}/consfile ${DESTDIR}/${EGDIR}
 

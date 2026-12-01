@@ -1,6 +1,7 @@
-# $NetBSD: Makefile,v 1.4 2016/03/08 14:45:36 wiz Exp $
+# $NetBSD: Makefile,v 1.30 2026/08/24 08:42:12 adam Exp $
 
-DISTNAME=	libpagemaker-0.0.3
+DISTNAME=	libpagemaker-0.0.4
+PKGREVISION=	19
 CATEGORIES=	converters
 MASTER_SITES=	http://dev-www.libreoffice.org/src/libpagemaker/
 
@@ -12,7 +13,7 @@ LICENSE=	mpl-2.0
 GNU_CONFIGURE=	yes
 USE_LIBTOOL=	yes
 USE_TOOLS+=	pkg-config
-USE_LANGUAGES=	c c++
+USE_LANGUAGES=	c c++11
 
 CONFIGURE_ARGS+=	--without-docs
 
@@ -21,4 +22,5 @@ BUILDLINK_TRANSFORM+=	rm:-Werror
 
 .include "../../converters/librevenge/buildlink3.mk"
 .include "../../devel/boost-libs/buildlink3.mk"
+.include "../../devel/zlib/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

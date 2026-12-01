@@ -1,9 +1,8 @@
-$NetBSD: distinfo,v 1.21 2015/11/04 00:34:52 agc Exp $
+$NetBSD: distinfo,v 1.27 2026/06/24 13:37:09 adam Exp $
 
-SHA1 (aMule-2.3.1.tar.bz2) = 25bcef92b06cb34849afaf052e2cd66b4a8454c2
-RMD160 (aMule-2.3.1.tar.bz2) = 7bc5ceea196f9ba0aa0687a694cc82354a0210fc
-SHA512 (aMule-2.3.1.tar.bz2) = 3310aa6e92dde0e27df032da701bc28533c703277ddeec3766fb0e945725ed340b2d3fe54016172621a47559b6c13fb2893cba0d2469a1038ab35c3ee2d5a3c3
-Size (aMule-2.3.1.tar.bz2) = 4565232 bytes
-SHA1 (patch-aa) = af77036649caac372890c45840d24a404ab1a7d6
+BLAKE2s (amule-3.0.0.tar.gz) = 7b674fd9bb1cad92babf65c0621a165a4fb5e89dc6f781c21c576e37bf48562c
+SHA512 (amule-3.0.0.tar.gz) = 3f027c9a169e0e6fae2f6159d420e348e756e5dd5e1484197f9d66b6ebada6e0f9ed75c38ca7be61eb347bd02d6fbcd4fcb4e9781b98066ac633821bbde53790
+Size (amule-3.0.0.tar.gz) = 5444608 bytes
+SHA1 (patch-po_CMakeLists.txt) = be9a086d44cea420cc34b288a5761a37cdf42e86
+SHA1 (patch-src_CMakeLists.txt) = 8b1b40899aa41cd19881087e501a48f61c00c09f
 SHA1 (patch-src_OScopeCtrl.cpp) = d9ee907eeb49c3f54972b4d1cabdd64c6d4b88d5
-SHA1 (patch-src_ObservableQueue.h) = 7d6b402662a3b9b67f0324d1b6d3119623d8ea77

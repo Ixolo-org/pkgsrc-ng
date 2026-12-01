@@ -1,15 +1,24 @@
-# $NetBSD: Makefile,v 1.4 2015/04/22 10:12:41 markd Exp $
+# $NetBSD: Makefile,v 1.24 2026/03/29 00:06:56 markd Exp $
 
 DISTNAME=	beamer
-PKGNAME=	tex-${DISTNAME}-3.36
-TEXLIVE_REV=	36461
+PKGNAME=	tex-${DISTNAME}-3.77
+TEXLIVE_REV=	78101
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://ctan.org/pkg/beamer
 COMMENT=	LaTeX class for producing presentations and slides
-LICENSE=	lppl-1.3c
+LICENSE=	lppl-1.3c AND gnu-gpl-v2 AND gnu-fdl-v1.3
 
-CONFLICTS+=	teTeX-texmf<=3.0nb22
+DEPENDS+=	tex-amscls-[0-9]*:../../print/tex-amscls
+DEPENDS+=	tex-amsfonts-[0-9]*:../../fonts/tex-amsfonts
+DEPENDS+=	tex-amsmath-[0-9]*:../../print/tex-amsmath
+DEPENDS+=	tex-atbegshi-[0-9]*:../../print/tex-atbegshi
+DEPENDS+=	tex-etoolbox-[0-9]*:../../devel/tex-etoolbox
+DEPENDS+=	tex-geometry-[0-9]*:../../print/tex-geometry
+DEPENDS+=	tex-hyperref-[0-9]*:../../print/tex-hyperref
+DEPENDS+=	tex-iftex-[0-9]*:../../print/tex-iftex
 DEPENDS+=	tex-pgf-[0-9]*:../../print/tex-pgf
+DEPENDS+=	tex-translator-[0-9]*:../../print/tex-translator
 DEPENDS+=	tex-xcolor-[0-9]*:../../print/tex-xcolor
 
 .include "../../print/texlive/package.mk"

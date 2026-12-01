@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2024/08/16 15:28:28 ryoon Exp $
+
+BLAKE2s (ja-train-ttf-20210624/TrainOne-Regular.ttf) = 92f4bc9798b6a577b315f02d28d1a415855e0f4624a66a44e12a1a38797391d6
+SHA512 (ja-train-ttf-20210624/TrainOne-Regular.ttf) = cf7efbe650f91a0970fc258b36bb876ddf612da1179f95bf35c09c1431ee0a90b8015ac8794e17468fac2c33d0b4febff3fffe0158079bff3c3411a4c9d04967
+Size (ja-train-ttf-20210624/TrainOne-Regular.ttf) = 2152516 bytes

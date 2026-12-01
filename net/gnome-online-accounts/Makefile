@@ -1,35 +1,55 @@
-# $NetBSD: Makefile,v 1.7 2016/08/03 10:23:15 adam Exp $
+# $NetBSD: Makefile,v 1.76 2026/09/02 19:03:54 wiz Exp $
 
-DISTNAME=	gnome-online-accounts-3.16.3
-PKGREVISION=	5
-CATEGORIES=	net devel
-MASTER_SITES=	${MASTER_SITE_GNOME:=sources/gnome-online-accounts/3.16/}
+DISTNAME=	gnome-online-accounts-3.58.1
+PKGREVISION=	2
+CATEGORIES=	net gnome
+MASTER_SITES=	${MASTER_SITE_GNOME:=sources/${PKGBASE}/${PKGVERSION_NOREV:R}/}
 EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	https://wiki.gnome.org/Projects/GnomeOnlineAccounts
 COMMENT=	Service that allows online accounts to be used with GNOME
-LICENSE=	gnu-gpl-v2
+LICENSE=	gnu-lgpl-v2
 
-BUILD_DEPENDS+=	gtk-doc>=1.3:../../textproc/gtk-doc
-BUILD_DEPENDS+=	gdbus-codegen-[0-9]*:../../devel/gdbus-codegen
-
-GNU_CONFIGURE=		yes
-USE_LIBTOOL=		yes
+USE_TOOLS+=		gdbus-codegen pkg-config
 USE_PKGLOCALEDIR=	yes
-USE_TOOLS+=		gmake intltool pkg-config msgfmt
 
-.include "../../chat/telepathy-glib/buildlink3.mk"
-.include "../../devel/glib2/buildlink3.mk"
+TOOL_DEPENDS+=		glib2-introspection-[0-9]*:../../devel/glib2-introspection
+# required to generate man pages
+TOOL_DEPENDS+=		docbook-xsl-[0-9]*:../../textproc/docbook-xsl
+DOCBOOK_MANPAGE_XSL=	${PREFIX}/share/xsl/docbook/manpages/docbook.xsl
+
+SUBST_CLASSES+=		man
+SUBST_STAGE.man=	pre-configure
+SUBST_FILES.man=	doc/meson.build
+SUBST_VARS.man+=	DOCBOOK_MANPAGE_XSL
+
+MESON_ARGS+=		--localedir=${PKGLOCALEDIR}/locale
+
+.include "options.mk"
+
+PKGCONFIG_OVERRIDE_STAGE=	pre-install
+PKGCONFIG_OVERRIDE+=		output/meson-private/goa-1.0.pc \
+				output/meson-private/goa-backend-1.0.pc
+
+.for dep in gobject-introspection vala
+BUILDLINK_DEPMETHOD.${dep}=	build
+.endfor
+
 .include "../../devel/glib2/schemas.mk"
+.include "../../devel/gettext-tools/msgfmt-desktop.mk"
 .include "../../devel/gobject-introspection/buildlink3.mk"
 .include "../../graphics/hicolor-icon-theme/buildlink3.mk"
-.include "../../net/libsoup/buildlink3.mk"
+.include "../../lang/vala/buildlink3.mk"
+.include "../../net/libsoup3/buildlink3.mk"
+.include "../../security/gcr4/buildlink3.mk"
 .include "../../security/libsecret/buildlink3.mk"
 .include "../../sysutils/dbus-glib/buildlink3.mk"
+.include "../../sysutils/desktop-file-utils/desktopdb.mk"
 .include "../../textproc/json-glib/buildlink3.mk"
-.include "../../textproc/libxml2/buildlink3.mk"
-.include "../../www/librest07/buildlink3.mk"
-.include "../../www/webkit-gtk/buildlink3.mk"
-.include "../../x11/gtk3/buildlink3.mk"
+.include "../../textproc/libxslt/xsltproc-nonet.mk"
+.include "../../www/librest/buildlink3.mk"
+.include "../../x11/gtk4/buildlink3.mk"
+
+.include "../../devel/meson/build.mk"
 .include "../../mk/bsd.pkg.mk"

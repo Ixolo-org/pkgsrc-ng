@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2015/11/06 10:46:25 wiz Exp $
+$NetBSD: distinfo,v 1.29 2026/09/13 12:56:50 wiz Exp $
 
-SHA1 (PyJWT-1.4.0.tar.gz) = 5e8e0d23ccc626b3a37e0bc73799f2d1ad2826a4
-RMD160 (PyJWT-1.4.0.tar.gz) = 19491dd595b1fb1ac73bfe9778cc26342cc5cf1d
-SHA512 (PyJWT-1.4.0.tar.gz) = 1664864c0566dbeb1e35c977d30e746c844605e1ce90becda8771c4ff8a8dbad911075f5a41f445d405552b2d61bbb1e86011564027f68c6c4fcd332cf704ff1
-Size (PyJWT-1.4.0.tar.gz) = 34613 bytes
+BLAKE2s (pyjwt-2.14.0.tar.gz) = db0c5b3faedbe47055a9187e9a4adc67fc65952e25e3112fb0b3f4cbdb16fca2
+SHA512 (pyjwt-2.14.0.tar.gz) = 33b5ea83edb24fd4d73cc471c1d5ecbd0be45eef1d19c873a0a9a5615d2d52d8401176c71287a466c05f1086479dabeded203910c5815927574b8ebd07428936
+Size (pyjwt-2.14.0.tar.gz) = 113177 bytes

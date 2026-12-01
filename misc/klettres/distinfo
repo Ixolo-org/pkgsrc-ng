@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.9 2015/11/03 23:49:40 agc Exp $
+$NetBSD: distinfo,v 1.20 2026/09/06 11:03:00 markd Exp $
 
-SHA1 (klettres-4.14.3.tar.xz) = da001f8ada10f18a87f0c6be8c00b02d9b0106f5
-RMD160 (klettres-4.14.3.tar.xz) = ab2d7e91a14d34f698ed74d6019947a4a172b0c3
-SHA512 (klettres-4.14.3.tar.xz) = 7769f0e6efb842ab038066970188a46bb3d43c02af8d8f540c52bfba0f01a4f0e3bc65b7743d6bef9c92b6564f5656264aec352ba52937c7effabbc0d11a0a25
-Size (klettres-4.14.3.tar.xz) = 2814412 bytes
+BLAKE2s (klettres-26.08.0.tar.xz) = 9131f366bafac790eb608c5825ff0ae5c352a78240dd72705b857b411f6e43b0
+SHA512 (klettres-26.08.0.tar.xz) = 111fb459638b4b3d8fdbc9526b96107f252430d5887d194937e869c89f8671e6a73b3049eebadf37bab645fa67ea0e1036e22d8ee7947a7a9c3da9cefdadfdd9
+Size (klettres-26.08.0.tar.xz) = 47193208 bytes

@@ -1,13 +1,14 @@
-# $NetBSD: Makefile,v 1.19 2016/09/16 21:36:43 wiedi Exp $
+# $NetBSD: Makefile,v 1.24 2026/01/04 00:27:52 wiz Exp $
 #
 
 DISTNAME=		uno_v213
 PKGNAME=		uno-2.13
+PKGREVISION=		1
 CATEGORIES=		devel
-MASTER_SITES=		http://spinroot.com/uno/
+MASTER_SITES=		https://spinroot.com/uno/
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://spinroot.com/uno/
+HOMEPAGE=		https://spinroot.com/uno/
 COMMENT=		Tool for source code analysis
 
 WRKSRC=			${WRKDIR}/uno/src
@@ -17,6 +18,8 @@ MAKE_JOBS_SAFE=		no
 USE_LANGUAGES=		c99
 USE_TOOLS+=		bison gmake flex
 
+CFLAGS+=		-Wno-implicit-function-declaration
+
 .include "../../mk/bsd.prefs.mk"
 
 # These platforms cannot build 32-on-64 binaries.
@@ -24,18 +27,18 @@ NOT_FOR_PLATFORM+=	*-*-alpha
 NOT_FOR_PLATFORM+=	DragonFly-*-x86_64
 
 # This package always issues -m32 from its makefile; remove it if 32-bit.
-IS32=yes
+IS32=	yes
 .for P in ${LP64PLATFORMS}
-.if ${MACHINE_PLATFORM:M${P}}
-IS32=no
-.endif
+.  if ${MACHINE_PLATFORM:M${P}}
+IS32=	no
+.  endif
 .endfor
 .if ${IS32} == "yes"
 BUILDLINK_TRANSFORM+=	rm:-m32
 .endif
 
 SUBST_CLASSES+=		prefix
-SUBST_STAGE.prefix=	post-patch
+SUBST_STAGE.prefix=	pre-configure
 SUBST_FILES.prefix=	makefile
 SUBST_SED.prefix=	-e "s,/usr/bin,${PREFIX}/bin,g"
 SUBST_MESSAGE.prefix=	Fixing hardcoded paths.

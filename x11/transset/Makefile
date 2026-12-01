@@ -1,21 +1,17 @@
-# $NetBSD: Makefile,v 1.3 2013/05/18 13:33:05 wiz Exp $
+# $NetBSD: Makefile,v 1.7 2024/12/05 08:01:07 wiz Exp $
 
-DISTNAME=	transset-1.0.1
+DISTNAME=	transset-1.0.4
 CATEGORIES=	x11
 MASTER_SITES=	${MASTER_SITE_XORG:=app/}
+EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://xorg.freedesktop.org/
+HOMEPAGE=	https://xorg.freedesktop.org/
 COMMENT=	Utility for setting opacity property
 
 GNU_CONFIGURE=	yes
 
 USE_TOOLS+=	pkg-config
-
-#INSTALLATION_DIRS=	bin
-
-#do-install:
-#	${INSTALL_PROGRAM} ${WRKSRC}/transset-df ${DESTDIR}${PREFIX}/bin
 
 .include "../../x11/libXcomposite/buildlink3.mk"
 .include "../../x11/libXfixes/buildlink3.mk"

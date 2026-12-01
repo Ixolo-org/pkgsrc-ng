@@ -1,27 +1,33 @@
-# $NetBSD: Makefile,v 1.14 2016/04/30 20:57:23 joerg Exp $
-#
+# $NetBSD: Makefile,v 1.23 2023/10/24 22:08:19 wiz Exp $
 
-DISTNAME=	atheme-services-3.0.4
-PKGNAME=	${DISTNAME:S/-services//}
-PKGREVISION=	5
+DISTNAME=	atheme-services-v7.2.12
+PKGNAME=	${DISTNAME:S/-services//1:S/-v/-/1}
+PKGREVISION=	1
 CATEGORIES=	chat
-# Gives 401
-#MASTER_SITES=	http://distfiles.atheme.org/
-EXTRACT_SUFX=	.tbz2
+MASTER_SITES=	${MASTER_SITE_GITHUB:=atheme/}
+GITHUB_PROJECT=	atheme
+GITHUB_RELEASE=	v${PKGVERSION_NOREV}
+EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.atheme.org/
+HOMEPAGE=	https://atheme.github.io/atheme.html
 COMMENT=	Flexible IRC services system with proven scalability
+LICENSE=	isc
 
 .include "../../mk/bsd.prefs.mk"
 
-GNU_CONFIGURE=		yes
-USE_TOOLS+=		pkg-config
-BUILD_DEFS+=		VARBASE
+GNU_CONFIGURE=	yes
+USE_TOOLS+=	gmake pkg-config
+USE_TOOLS+=	msgfmt msgmerge xgettext
+MAKE_JOBS_SAFE=	NO
+
+BUILD_DEFS+=	VARBASE
+
 PKG_SYSCONFSUBDIR=	atheme
+
 EGDIR=			${PREFIX}/share/examples/atheme
-DOC_FILES=		INSTALL README
-MAKE_JOBS_SAFE=		NO
+DOC_FILES=		INSTALL README.md
+
 ATHEME_USER?=		atheme
 ATHEME_GROUP?=		atheme
 
@@ -46,13 +52,13 @@ PLIST_VARS+=		posixcrypt
 PLIST.posixcrypt=	yes
 .endif
 
-CFLAGS.SunOS+=		-Dfaultcode_t=foo_faultcode_t -Dboolean_t=foo_boolean_t
+CFLAGS.SunOS+=		-Dfaultcode_t=foo_faultcode_t
+CFLAGS.SunOS+=		-Dboolean_t=foo_boolean_t
 
-CONFIGURE_ARGS+=	--localstatedir=${VARBASE}
+CONFIGURE_ARGS+=	--enable-reproducible-builds
 CONFIGURE_ARGS+=	--enable-fhs-paths
+CONFIGURE_ARGS+=	--localstatedir=${VARBASE}
 CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR}
-
-PKGCONFIG_OVERRIDE+=	libmowgli/libmowgli.pc.in
 
 CONF_FILES_PERMS=	${EGDIR}/atheme.conf.example \
 			${PKG_SYSCONFDIR}/atheme.conf \
@@ -62,6 +68,9 @@ CONF_FILES_PERMS+=	${EGDIR}/atheme.cron.example \
 			${ATHEME_USER} ${ATHEME_GROUP} 0660
 CONF_FILES_PERMS+=	${EGDIR}/atheme.motd.example \
 			${PKG_SYSCONFDIR}/atheme.motd \
+			${ATHEME_USER} ${ATHEME_GROUP} 0660
+CONF_FILES_PERMS+=	${EGDIR}/atheme.conf.operserv-example \
+			${PKG_SYSCONFDIR}/atheme.conf.operserv \
 			${ATHEME_USER} ${ATHEME_GROUP} 0660
 CONF_FILES_PERMS+=	${EGDIR}/atheme.conf.userserv-example \
 			${PKG_SYSCONFDIR}/atheme.conf.userserv \
@@ -76,18 +85,37 @@ MAKE_DIRS_PERMS+=	${VARBASE}/run/atheme \
 
 INSTALLATION_DIRS+=	${EGDIR}
 
-post-install:
-	${INSTALL_DATA} ${WRKSRC}/dist/atheme.conf.example \
-	    ${DESTDIR}${EGDIR}/atheme.conf.example
-	${INSTALL_DATA} ${WRKSRC}/dist/atheme.conf.userserv-example \
-	    ${DESTDIR}${EGDIR}/atheme.conf.userserv-example
-	${INSTALL_DATA} ${WRKSRC}/dist/atheme.cron.example \
-	    ${DESTDIR}${EGDIR}/atheme.cron.example
-	${INSTALL_DATA} ${WRKSRC}/dist/atheme.motd.example \
-	    ${DESTDIR}${EGDIR}/atheme.motd.example
-.	for i in ${DOC_FILES}
-		${INSTALL_DATA} ${WRKSRC}/${i} ${DESTDIR}${PREFIX}/share/doc/atheme/
-.	endfor
+PKGCONFIG_OVERRIDE+=	atheme-services.pc.in
 
+# It tries to use git to generate this.
+pre-build:
+	${ECHO} '#define SERNO "${PKGVERSION_NOREV}-pkgsrc"' > ${WRKSRC}/include/serno.h
+
+post-install:
+	${MV} ${DESTDIR}${PREFIX}/bin/dbverify \
+	    ${DESTDIR}${PREFIX}/bin/atheme-dbverify
+	${MV} ${DESTDIR}${PREFIX}/bin/ecdsakeygen \
+	    ${DESTDIR}${PREFIX}/bin/atheme-ecdsakeygen
+	${MV} ${DESTDIR}${PKG_SYSCONFDIR}/atheme.conf.example \
+	    ${DESTDIR}${EGDIR}/atheme.conf.example
+	${MV} ${DESTDIR}${PKG_SYSCONFDIR}/atheme.conf.operserv-example \
+	    ${DESTDIR}${EGDIR}/atheme.conf.operserv-example
+	${MV} ${DESTDIR}${PKG_SYSCONFDIR}/atheme.conf.userserv-example \
+	    ${DESTDIR}${EGDIR}/atheme.conf.userserv-example
+	${MV} ${DESTDIR}${PKG_SYSCONFDIR}/atheme.cron.example \
+	    ${DESTDIR}${EGDIR}/atheme.cron.example
+	${MV} ${DESTDIR}${PKG_SYSCONFDIR}/atheme.motd.example \
+	    ${DESTDIR}${EGDIR}/atheme.motd.example
+	${MV} ${DESTDIR}${PKG_SYSCONFDIR}/atheme.motd \
+	    ${DESTDIR}${EGDIR}/atheme.motd
+.for i in ${DOC_FILES}
+	${INSTALL_DATA} ${WRKSRC}/${i} ${DESTDIR}${PREFIX}/share/doc/atheme/
+.endfor
+
+.include "../../devel/gettext-lib/buildlink3.mk"
 .include "../../devel/libmowgli/buildlink3.mk"
+.include "../../converters/libiconv/buildlink3.mk"
+.include "../../converters/qrencode/buildlink3.mk"
+.include "../../mk/dlopen.buildlink3.mk"
+.include "../../mk/pthread.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,9 +1,9 @@
-# $NetBSD: Makefile,v 1.29 2016/08/03 10:22:26 adam Exp $
+# $NetBSD: Makefile,v 1.54 2026/09/02 19:00:45 wiz Exp $
 
 .include "../../audio/aumix/Makefile.common"
 
 PKGNAME=	${DISTNAME:S/aumix/aumix-gtk/}
-PKGREVISION=	12
+PKGREVISION=	37
 
 COMMENT+=	(curses and GTK+ 2.0 interfaces)
 

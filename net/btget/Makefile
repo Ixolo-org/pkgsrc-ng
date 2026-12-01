@@ -1,19 +1,21 @@
-# $NetBSD: Makefile,v 1.17 2016/03/05 11:29:02 jperkin Exp $
+# $NetBSD: Makefile,v 1.55 2026/05/14 16:41:41 ryoon Exp $
 #
 
 DISTNAME=		libbt-1.05
 PKGNAME=		${DISTNAME:S/libbt/btget/}
-PKGREVISION=		9
+PKGREVISION=		43
 CATEGORIES=		net
 MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=libbt/}
 
 MAINTAINER=		reinoud@NetBSD.org
-HOMEPAGE=		http://libbt.sourceforge.net/
+HOMEPAGE=		https://libbt.sourceforge.net/
 COMMENT=		Fast bittorrent client and library written in C
 
 USE_TOOLS+=		makedepend
 USE_PKGLOCALEDIR=	yes
 GNU_CONFIGURE=		yes
+
+LDFLAGS.SunOS+=		-lcrypto -lsocket
 
 INSTALLATION_DIRS=	bin ${PKGMANDIR}/man1
 

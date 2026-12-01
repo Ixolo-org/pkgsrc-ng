@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.15 2012/10/31 11:16:37 asau Exp $
+# $NetBSD: Makefile,v 1.17 2025/02/15 22:54:17 mef Exp $
 
 DISTNAME=	argtable-1.2
 CATEGORIES=	devel
 MASTER_SITES=	http://www.ibiblio.org/pub/Linux/devel/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.ibiblio.org/pub/Linux/devel/argtable.html
+HOMEPAGE=	https://argtable.sourceforge.io/
 COMMENT=	Library for parsing command line arguments of a C/C++ program
 
 GNU_CONFIGURE=		YES

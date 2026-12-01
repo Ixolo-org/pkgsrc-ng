@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.18 2012/10/31 11:19:46 asau Exp $
+# $NetBSD: Makefile,v 1.22 2026/02/08 10:55:11 wiz Exp $
 
 DISTNAME=	silc-toolkit-1.1.10
+PKGREVISION=	1
 CATEGORIES=	devel chat security
-MASTER_SITES=	http://www.silcnet.org/download/toolkit/sources/ \
-		ftp://ftp.silcnet.org/silc/toolkit/sources/
+MASTER_SITES=	http://www.silcnet.org/download/toolkit/sources/
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	salo@NetBSD.org
-HOMEPAGE=	http://www.silcnet.org/
+#HOMEPAGE=	http://www.silcnet.org/
 COMMENT=	Secure Internet Live Conferencing (SILC) protocol Toolkit
 
 CONFLICTS+=		silc-client<1.0.1nb1

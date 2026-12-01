@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.11 2015/04/25 14:22:52 tnn Exp $
+# $NetBSD: Makefile,v 1.19 2023/08/02 19:21:51 nia Exp $
 #
 
 DISTNAME=	BillardGL-1.75
 PKGNAME=	${DISTNAME:S/BillardGL/billardgl/}
-PKGREVISION=	2
+PKGREVISION=	6
 CATEGORIES=	games
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=billardgl/}
 
 MAINTAINER=	wojtek@3miasto.net
-HOMEPAGE=	http://www.tobias-nopper.de/BillardGL/
+#HOMEPAGE=	http://www.tobias-nopper.de/BillardGL/
 COMMENT=	3D Billard using OpenGL hardware acceleration
 
 BUILD_DIRS=	src
@@ -16,6 +16,9 @@ USE_LANGUAGES=	c c++
 USE_TOOLS+=	gmake imake pax
 MAKE_ENV+=	PAX=${PAX:Q}
 LDFLAGS+=	${X11_LDFLAGS}
+
+# Fails with C++14 default language.
+FORCE_CXX_STD=	c++03
 
 SUBST_CLASSES+=			billardgl
 SUBST_STAGE.billardgl=		do-configure
@@ -33,5 +36,6 @@ INSTALLATION_DIRS=	bin
 
 .include "../../graphics/MesaLib/buildlink3.mk"
 .include "../../graphics/glu/buildlink3.mk"
-.include "../../graphics/glut/buildlink3.mk"
+.include "../../graphics/freeglut/buildlink3.mk"
+.include "../../x11/libXmu/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

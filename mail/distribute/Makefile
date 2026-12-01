@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.31 2016/08/15 11:30:31 maya Exp $
+# $NetBSD: Makefile,v 1.41 2026/08/03 13:12:28 wiz Exp $
 
 DISTNAME=	distribute-2.1-pl19
 PKGNAME=	distribute-2.1.26
-PKGREVISION=	6
+PKGREVISION=	12
 CATEGORIES=	mail
-MASTER_SITES=	ftp://ftp.foretune.co.jp/pub/network/mail/distribute/
+MASTER_SITES=	# ftp://ftp.foretune.co.jp/pub/network/mail/distribute/
 # AWOL
 
-PATCH_SITES=	ftp://ftp.foretune.co.jp/pub/network/mail/distribute/BETA/
+#PATCH_SITES=	ftp://ftp.foretune.co.jp/pub/network/mail/distribute/BETA/
 PATCHFILES=	patch.20.gz patch.21e.gz patch.22e.gz patch.23e.gz \
 		patch.24e.gz patch.25e.gz patch.26e.gz
 
@@ -22,9 +22,8 @@ INSTALLATION_DIRS=	libexec ${PKGMANDIR}/man1
 WRKSRC=		${WRKDIR}/distribute-pl19
 USE_TOOLS+=	perl:run
 
-MAN1=		distribute.1
-DIST_SUBDIR=	distribute
-PATCH_DIST_STRIP=	-p1
+MAN1=			distribute.1
+DIST_SUBDIR=		distribute
 
 # customize below if you would like to
 # this needs to be the same as majordomo uses
@@ -42,6 +41,13 @@ MAKE_ENV+=	DEFAULTCONFIG='-DDEF_SEQ_PATH="\"${MAILINGLIST_DIR}\"" \
 			-DDEF_ARCHIVE_PATH="\"${ARCHIVE_DIR}\""' \
 		INSTALL=${INSTALL:Q} \
 		INSTALL_MAN=${INSTALL_MAN:Q}
+
+.include "../../mk/bsd.prefs.mk"
+
+# Reported against Irix 5; assume all versions until proven otherwise
+.if ${OPSYS} == "IRIX"
+MAKE_ENV+=	MOREOPTIONS=-DSTRSEP_MISSING
+.endif
 
 pre-build:
 	${TOUCH} ${WRKSRC}/logging.h ${WRKSRC}/strsep.c

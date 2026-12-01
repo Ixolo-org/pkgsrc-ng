@@ -1,0 +1,6 @@
+$NetBSD: distinfo,v 1.4 2024/02/11 22:04:11 ryoon Exp $
+
+BLAKE2s (lwtools-4.22.tar.gz) = e0e742b02869c51ad1c1180d7f47876d19e54f001cc264149a67242700b2fb68
+SHA512 (lwtools-4.22.tar.gz) = 1f727ce84df197d06c45379ef88c4ecbea0f0bff6ed79187d1277821c20048a3f66a0daea80c7b68cf55299dd82157d66d170dc8b762727111496d42f0e8dbe5
+Size (lwtools-4.22.tar.gz) = 662796 bytes
+SHA1 (patch-Makefile) = 479b576ee1a5c302d70ea0244138360cdcae149e

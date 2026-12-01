@@ -1,8 +1,8 @@
-# $NetBSD: Makefile,v 1.15 2016/04/11 19:01:40 ryoon Exp $
+# $NetBSD: Makefile,v 1.79 2026/09/02 19:05:28 wiz Exp $
 
-DISTNAME=	qtquickcontrols-opensource-src-${QTVERSION}
+DISTNAME=	qtquickcontrols-everywhere-opensource-src-${QTVERSION}
 PKGNAME=	qt5-qtquickcontrols-${QTVERSION}
-PKGREVISION=	3
+PKGREVISION=	1
 COMMENT=	Qt5 module for QuickControls
 
 BUILD_TARGET=		sub-src

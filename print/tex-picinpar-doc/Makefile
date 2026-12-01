@@ -1,10 +1,11 @@
-# $NetBSD: Makefile,v 1.2 2016/01/27 09:46:17 markd Exp $
+# $NetBSD: Makefile,v 1.5 2026/03/31 08:04:04 markd Exp $
 
 DISTNAME=	picinpar.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-1.2a
-TEXLIVE_REV=	20374
+PKGNAME=	tex-${DISTNAME:S/./-/}-1.3a
+TEXLIVE_REV=	77682
 
 MAINTAINER=	minskim@NetBSD.org
+HOMEPAGE=	https://ctan.org/pkg/picinpar
 COMMENT=	Documentation for tex-picinpar
 LICENSE=	gnu-gpl-v2
 

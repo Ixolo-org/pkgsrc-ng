@@ -1,0 +1,19 @@
+$NetBSD: distinfo,v 1.3 2023/10/31 12:21:13 pho Exp $
+
+BLAKE2s (spago/docs-search-app-0.0.10.js) = 6688bba140b19751323a75faa6e3bc9919903ee83452af71b7cacb1de3de2cc2
+SHA512 (spago/docs-search-app-0.0.10.js) = 3489977e2f5bad60231ec866809cac156d085cdf4d6222fb1260c48ecee922d42a0ac2f81e99ddce57701ba278bc9cb05d99c924cb41aba21474553b74073e7c
+Size (spago/docs-search-app-0.0.10.js) = 468584 bytes
+BLAKE2s (spago/docs-search-app-0.0.11.js) = 750d14a501f26c367285755b1d17017faeeb69de84f952a91086e0b52a9e4729
+SHA512 (spago/docs-search-app-0.0.11.js) = 63c5753b458656b9b6464f8c3eda1fa51927016f261c3cb20decf204befedf35a13c167f09c56f377d31fc39894b38fd214cc9fe27c34f561da2e37a71ac1bd8
+Size (spago/docs-search-app-0.0.11.js) = 462590 bytes
+BLAKE2s (spago/purescript-docs-search-0.0.10) = fb9a13bfe1a29165621ae09cdf2bfadba289f3a7ad731cf6c2442d03f11860de
+SHA512 (spago/purescript-docs-search-0.0.10) = f5f8f2391f156d962f10ed930c1dce0a86ddfec88811c83f46b7dd2a33af9b62e2f774f1fa5c12337f5c9d40bf4f61ae0351111ee596cd1fd604d74041cf5d3d
+Size (spago/purescript-docs-search-0.0.10) = 421322 bytes
+BLAKE2s (spago/purescript-docs-search-0.0.11) = e5f03da04530b8ba4f56ec868c1aff5ab49b3239c4aa9a4bfee7e4ed0f5f0174
+SHA512 (spago/purescript-docs-search-0.0.11) = 1b3f659f04fafe13aa1b87f3e193875c359c377d48609be39a412f0b41dd668ebe18f65a423da05ba4ff6239d1dcd0d6e3c051b538452feeb3998d9ba6161cdf
+Size (spago/purescript-docs-search-0.0.11) = 426985 bytes
+BLAKE2s (spago/spago-0.21.0.tar.gz) = b983154f5d278f5363ffef6404f2e015b8e7da06b900a9c2e532a7a723d8e4c0
+SHA512 (spago/spago-0.21.0.tar.gz) = 134b265e032e64190e6a5584a5154d639b662a4b8a8ed94a787a58f6506ac3688cdd925385dc0538a82d43e6baf1f61ab8eb2341123b888d2904f19cfc3d54bb
+Size (spago/spago-0.21.0.tar.gz) = 207729 bytes
+SHA1 (patch-src_Spago_Version.hs) = 4b78ca114e56d16aa4796b33e2c17968b0627d6d
+SHA1 (patch-src_Spago_Watch.hs) = ab5bc44b39a38bc72eed85e520dfe19158af1d59

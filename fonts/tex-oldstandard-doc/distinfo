@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.3 2016/08/07 07:17:37 markd Exp $
+$NetBSD: distinfo,v 1.11 2024/03/20 11:04:31 markd Exp $
 
-SHA1 (tex-oldstandard-41735/oldstandard.doc.tar.xz) = 4d0bb197f8550c8913ea72ef09566d6256bf5407
-RMD160 (tex-oldstandard-41735/oldstandard.doc.tar.xz) = 68f0ce4a0a9682c6ae305628140b317712f91fb5
-SHA512 (tex-oldstandard-41735/oldstandard.doc.tar.xz) = a74995fd3e7761f166543187fe59214018297275ebb14dcb5180f229351b3471c689a25a5e1162410a19ae8b3accfcb073a052adc9f4bb80407a373da95101c7
-Size (tex-oldstandard-41735/oldstandard.doc.tar.xz) = 1197036 bytes
+BLAKE2s (oldstandard.doc.r70421.tar.xz) = a9cbc6fcd3468e00025ee01aa16111c278fba8d880992df3033f6c50642d57cc
+SHA512 (oldstandard.doc.r70421.tar.xz) = 0ab232aa7af2a308f92701d901690d1315c64ff7cb868deca6097ed7b59c9a40fb19a781ee142e1a7af0b625870e1e867306eb06bc8478c7e36f05171d4d08be
+Size (oldstandard.doc.r70421.tar.xz) = 1532180 bytes

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.9 2024/08/22 05:42:55 adam Exp $
+
+BLAKE2s (epam-1.0.14.tar.gz) = 316bb92ba73fbe30eb084f7d6a21b2ab0ca01e625c449ed26ad0804abf104ae8
+SHA512 (epam-1.0.14.tar.gz) = a8ff1e6095ad6f2cdf8a9766a7d846377e6ac5659851078a67a80595710fbd1552f900f0b4cad0baa54d63d3fbbe6009371f3a51dcaffe95c17565c0f7177678
+Size (epam-1.0.14.tar.gz) = 49229 bytes

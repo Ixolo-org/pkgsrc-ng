@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.10 2026/05/22 13:07:02 mef Exp $
+
+BLAKE2s (R/gss_2.2-10.tar.gz) = 1fb8682b5cdf57279f1765821dddcf49021aa819e93e1540d068518b99af5f0f
+SHA512 (R/gss_2.2-10.tar.gz) = 25398cccaf48d14baf06ce2ce3a3858e928b426dde4fd35af15f232a323f75793fde7e1505d302b943e54b37590e9a5acb0646eacce91d1adeecd82f5fa2bd61
+Size (R/gss_2.2-10.tar.gz) = 545241 bytes

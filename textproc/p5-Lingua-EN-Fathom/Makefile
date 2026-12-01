@@ -1,17 +1,18 @@
-# $NetBSD: Makefile,v 1.2 2016/06/08 19:24:29 wiz Exp $
+# $NetBSD: Makefile,v 1.18 2026/07/16 19:05:01 wiz Exp $
 
-DISTNAME=	Lingua-EN-Fathom-1.18
+DISTNAME=	Lingua-EN-Fathom-1.27
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	1
+PKGREVISION=	3
 CATEGORIES=	perl5 textproc
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Lingua/}
 
-MAINTAINER=	rodent@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/~kimryan/Lingua-EN-Fathom-1.18/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://metacpan.org/release/Lingua-EN-Fathom
 COMMENT=	Measure readability of English text
 LICENSE=	artistic AND gnu-gpl-v1
 
-DEPENDS+=	p5-Lingua-EN-Syllable>=0:../../textproc/p5-Lingua-EN-Syllable
+DEPENDS+=	p5-Lingua-EN-Syllable>=0.28:../../textproc/p5-Lingua-EN-Syllable
+DEPENDS+=	p5-Lingua-EN-Sentence>=0.28:../../textproc/p5-Lingua-EN-Sentence
 
 PERL5_PACKLIST=	auto/Lingua/EN/Fathom/.packlist
 USE_LANGUAGES=	# none

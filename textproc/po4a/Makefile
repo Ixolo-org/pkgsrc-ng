@@ -1,41 +1,72 @@
-# $NetBSD: Makefile,v 1.29 2016/08/18 12:52:39 ryoon Exp $
+# $NetBSD: Makefile,v 1.78 2026/07/16 19:05:31 wiz Exp $
 
-DISTNAME=		po4a-0.48
-CATEGORIES=		textproc
-MASTER_SITES=		https://alioth.debian.org/frs/download.php/file/4176/
+DISTNAME=	po4a-0.74
+PKGREVISION=	2
+CATEGORIES=	textproc
+MASTER_SITES=	${MASTER_SITE_GITHUB:=mquinson/}
+GITHUB_TAG=	v${PKGVERSION_NOREV}
 
-MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://po4a.alioth.debian.org/
-COMMENT=		Tool for using gettext where it was not intended to be used
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://po4a.org/
+COMMENT=	Tool for using gettext where it was not intended to be used
+LICENSE=	gnu-gpl-v2
 
-DEPENDS+=		p5-gettext>=1.01:../../devel/p5-gettext
-DEPENDS+=		p5-SGMLS-[0-9]*:../../textproc/p5-SGMLS
-DEPENDS+=		p5-Term-ReadKey-[0-9]*:../../devel/p5-Term-ReadKey
-DEPENDS+=		p5-Text-WrapI18N-[0-9]*:../../textproc/p5-Text-WrapI18N
-DEPENDS+=		p5-CPAN-Meta>=2.141170:../../devel/p5-CPAN-Meta
-DEPENDS+=		p5-PerlIO-utf8_strict-[0-9]*:../../devel/p5-PerlIO-utf8_strict
+DEPENDS+=	docbook-xsl-[0-9]*:../../textproc/docbook-xsl
+DEPENDS+=	p5-gettext>=1.01:../../devel/p5-gettext
+DEPENDS+=	p5-SGMLS-[0-9]*:../../textproc/p5-SGMLS
+DEPENDS+=	p5-Syntax-Keyword-Try-[0-9]*:../../devel/p5-Syntax-Keyword-Try
+DEPENDS+=	p5-Term-ReadKey-[0-9]*:../../devel/p5-Term-ReadKey
+DEPENDS+=	p5-Pod-Parser-[0-9]*:../../textproc/p5-Pod-Parser
+DEPENDS+=	p5-Text-WrapI18N-[0-9]*:../../textproc/p5-Text-WrapI18N
+DEPENDS+=	p5-PerlIO-utf8_strict-[0-9]*:../../devel/p5-PerlIO-utf8_strict
+DEPENDS+=	p5-Unicode-LineBreak-[0-9]*:../../textproc/p5-Unicode-LineBreak
+DEPENDS+=	p5-YAML-Tiny-[0-9]*:../../textproc/p5-YAML-Tiny
+TEST_DEPENDS+=	p5-Test-Pod-[0-9]*:../../devel/p5-Test-Pod
 
-USE_TOOLS+=		pkg-config perl:run msgmerge:run msgfmt:run
+.include "../../mk/bsd.prefs.mk"
+
+# sync with pkgtools/pkgdiff/Makefile
+.if	${OPSYS} == "SunOS" ||	\
+	${OPSYS} == "OSF1" ||	\
+	${OPSYS} == "Darwin" && empty(OSX_VERSION:M[0-9].*) && empty(OSX_VERSION:M1[0-2].*)
+DEPENDS+=		diffutils-[0-9]*:../../devel/diffutils
+DIFF?=			${PREFIX}/bin/gdiff
+TOOLS_PATH.diff=	${DIFF}
+.else
+DIFF?=			diff
+.endif
+
+.include "options.mk"
+
+USE_TOOLS+=		pkg-config perl:run diff:run
+USE_TOOLS+=		msgconv:run msgfmt:run msgmerge:run
 
 PERL5_MODULE_TYPE=	Module::Build
 PERL5_PACKLIST=		auto/po4a/.packlist
 
-REPLACE_PERL=		scripts/msguntypot po4a po4a-gettextize po4a-normalize
+REPLACE_PERL=		msguntypot po4a po4a-gettextize po4a-normalize
 REPLACE_PERL+=		po4a-translate po4a-updatepo
 REPLACE_PERL+=		lib/Locale/Po4a/*
 
-DEPENDS+=		docbook-xsl-[0-9]*:../../textproc/docbook-xsl
-
 MAKE_ENV+=		COLUMNS=76
 
-# work around not to set PATH to msgmerge, please somebody to fix correctly
-SUBST_CLASSES+=		path
-SUBST_FILES.path=	po4a
-SUBST_MESSAGE.path=	Fix msgmerge command path (not found)
-SUBST_STAGE.path=	pre-configure
-SUBST_SED.path=		-e 's|\"msgmerge\"|\"${PREFIX}/bin/msgmerge\"|;'
+.if ${OPSYS} == "SunOS"
+# If /dev/null is a symlink into /devices/pseudo/, msgfmt won't follow it
+# (maybe because it's in a different filesystem?)
+# So we expand the symlink (if any) before building.
+PO4A_DEVNULL_cmd=	readlink -f /dev/null | sed -e 's|@|\\@|'
+PO4A_DEVNULL=		${PO4A_DEVNULL_cmd:sh}
+.else
+PO4A_DEVNULL=		/dev/null
+.endif
 
+SUBST_CLASSES+=		paths
+SUBST_FILES.paths=	lib/Locale/Po4a/Po.pm Po4aBuilder.pm
+SUBST_FILES.paths+=	msguntypot po4a po4a-updatepo
+SUBST_STAGE.paths=	pre-configure
+SUBST_VARS.paths=	PREFIX DIFF SH PO4A_DEVNULL
+
+.include "../../devel/gettext-tools/buildlink3.mk"
 .include "../../lang/perl5/module.mk"
 .include "../../textproc/libxslt/buildlink3.mk"
-.include "../../devel/gettext-tools/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

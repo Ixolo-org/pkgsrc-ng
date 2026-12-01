@@ -1,25 +1,22 @@
-# $NetBSD: Makefile,v 1.3 2016/08/03 10:22:43 adam Exp $
+# $NetBSD: Makefile,v 1.72 2026/09/02 19:01:55 wiz Exp $
 
-DISTNAME=	fuse-1.1.1
+DISTNAME=	fuse-1.9.1
 PKGNAME=	${DISTNAME:S/fuse/fuse-emulator/}
-PKGREVISION=	9
+PKGREVISION=	1
 CATEGORIES=	emulators
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=fuse-emulator/}
 
 MAINTAINER=	adam@NetBSD.org
-HOMEPAGE=	http://fuse-emulator.sourceforge.net/
+HOMEPAGE=	https://fuse-emulator.sourceforge.net/
 COMMENT=	ZX Spectrum Emulator
 LICENSE=	gnu-gpl-v2
 
-USE_TOOLS+=		perl pkg-config
-GNU_CONFIGURE=		yes
-
-CPPFLAGS+=		-DDEVOSSAUDIO=\"${DEVOSSAUDIO}\"
-LIBS+=			${LIBOSSAUDIO}
+USE_TOOLS+=	gmake perl pkg-config
+GNU_CONFIGURE=	yes
 
 .include "options.mk"
 
-BUILDLINK_API_DEPENDS.libspectrum+=	libspectrum>=1.1.1
+.include "../../devel/SDL2/buildlink3.mk"
 .include "../../emulators/libspectrum/buildlink3.mk"
 .include "../../graphics/png/buildlink3.mk"
 .include "../../textproc/libxml2/buildlink3.mk"

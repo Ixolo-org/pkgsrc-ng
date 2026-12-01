@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 00:35:37 agc Exp $
+$NetBSD: distinfo,v 1.5 2021/10/26 11:06:56 nia Exp $
 
-SHA1 (snmptt_1.3.tgz) = 441077d806c877545c2ce5688e0c1ecf5cca9bbb
-RMD160 (snmptt_1.3.tgz) = 3f12f45720c263ccf0d27c8b391537da08083cbe
-SHA512 (snmptt_1.3.tgz) = 8a8917c07879007eddafbbaac83ddbf8954e43df9086b7b5b29d88680e739f5b48d231e76ff11548349f25eb271d483ebcce6ad9a20746ba61ddd6a55201e415
-Size (snmptt_1.3.tgz) = 146314 bytes
+BLAKE2s (snmptt_1.4.2.tgz) = da234c5ff0e9b3675f3fed8052b0e2edefe08658aa7fc111d438cde9664c9bd6
+SHA512 (snmptt_1.4.2.tgz) = b8782aa5789227253c1b65c98771de7eba319f1f29b56224415f89d0c687515cd099f0ba7d0e304d43a9d054fa66335fe09d99545f50415745ac86b8b56a2b9d
+Size (snmptt_1.4.2.tgz) = 142697 bytes

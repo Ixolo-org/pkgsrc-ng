@@ -1,15 +1,15 @@
-# $NetBSD: Makefile,v 1.29 2016/02/25 15:00:51 jperkin Exp $
+# $NetBSD: Makefile,v 1.34 2021/05/20 19:21:13 christos Exp $
 
 DISTNAME=	mush-7.2.5
 PKGNAME=	mush-7.2.6.b4.pl1
-PKGREVISION=	5
+PKGREVISION=	6
 CATEGORIES=	mail
 MASTER_SITES=	# ftp://cse.ogi.edu/pub/mush/
 EXTRACT_SUFX=	.tar.Z
 
-PATCH_SITES=	# ftp://cse.ogi.edu/pub/mush/CONTRIB/
+PATCH_SITES=		# ftp://cse.ogi.edu/pub/mush/CONTRIB/
 PATCH_DIST_ARGS=	-s -d ${WRKDIR} -E -p1
-PATCHFILES=	patch-7.2.6-alpha-1 \
+PATCHFILES=		patch-7.2.6-alpha-1 \
 		patch-7.2.6-alpha-2 \
 		patch-7.2.6-alpha-3 \
 		patch-7.2.6-beta-1 \
@@ -38,9 +38,15 @@ PLAT_MAKEFILE.*=		makefile.${LOWER_OPSYS}
 
 SUBST_CLASSES+=		paths
 SUBST_FILES.paths=	config.h-dist ${PLAT_MAKEFILE}
-SUBST_SED.paths+=	-e 's,@PREFIX@,${PREFIX},g'
+SUBST_VARS.paths=	PREFIX
 SUBST_SED.paths+=	-e 's,@MANDIR@,${PREFIX}/${PKGMANDIR},g'
-SUBST_STAGE.paths=	post-patch
+SUBST_STAGE.paths=	pre-configure
+
+# strings.c: In function 'ctrl_strcpy':
+# strings.c:510:24: error: array subscript has type 'char' [-Werror=char-subscripts]
+#       *s_out++ = _unctrl[*s_in][1];
+# Maybe fix this later.
+BUILDLINK_TRANSFORM+=	rm:-Werror=char-subscripts
 
 pre-configure:
 	${CP} ${WRKSRC}/config.h-dist ${WRKSRC}/config.h

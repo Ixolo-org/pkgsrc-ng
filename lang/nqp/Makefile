@@ -1,36 +1,50 @@
-# $NetBSD: Makefile,v 1.11 2016/07/09 06:38:26 wiz Exp $
+# $NetBSD: Makefile,v 1.61 2026/07/17 06:06:00 wiz Exp $
 
-DISTNAME=	nqp-2013.08
-PKGREVISION=	9
-CATEGORIES=	lang perl6
-MASTER_SITES=	http://rakudo.org/downloads/nqp/
+DISTNAME=	nqp-2026.05
+PKGREVISION=	1
+CATEGORIES=	lang
+MASTER_SITES=	${MASTER_SITE_GITHUB:=perl6/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://rakudo.org/
+HOMEPAGE=	https://rakudo.org/
 COMMENT=	Not Quite Perl -- lightweight Perl 6-like environment for VM
 LICENSE=	artistic-2.0
 
-MAKE_JOBS_SAFE=	no
+DEPENDS+=	MoarVM>=2022.03:../../devel/MoarVM
+
+# Is this necessary ? Trying to drop (2024.12, set in 2020)
+#AKE_JOBS_SAFE=	no
 
 .include "../../mk/bsd.prefs.mk"
 
 USE_LANGUAGES=		c c++
-USE_TOOLS+=		perl
-PLIST_SRC+=		${PLIST_SRC_DFLT}
-.if (${OPSYS} != "Darwin")
-PLIST_SRC+=		PLIST.shared
-.else
-USE_TOOLS+=		 gmake
-.endif
+USE_TOOLS+=		perl gmake
 
 HAS_CONFIGURE=		yes
 CONFIG_SHELL=		${PERL5}
 CONFIGURE_SCRIPT=	Configure.pl
 CONFIGURE_ARGS=		--prefix=${PREFIX:Q} \
-			--with-parrot=${PREFIX}/bin/parrot
+			--backends=moar
+PERL_SITE_LIB=		perl -MConfig -e 'print($$Config{"sitelib"} . "\n");'
 
-PLIST_SUBST+=		PARROT_VERSION=${PARROT_VERSION:Q}
-PRINT_PLIST_AWK+=        { gsub(/${PARROT_VERSION}/, "$${PARROT_VERSION}") }
+# lang/rakudo wants these two *.pm on @INC path as well as 3rdparty/nqp..
+EXTRA_MODULES+=		Config.pm Macros.pm
 
-.include "../../lang/parrot/buildlink3.mk"
+# strange, two files have been gone away, and still look necessary, picked from 2025.01 version
+pre-configure:
+	mkdir -p ${WRKSRC}/3rdparty/nqp-configure/lib/NQP
+	cp -p ${FILESDIR}/Config.pm \
+	      ${FILESDIR}/Macros.pm \
+	${WRKSRC}/3rdparty/nqp-configure/lib/NQP
+
+post-install:
+	${INSTALL_LIB_DIR} ${DESTDIR}${PERL_SITE_LIB:sh}/NQP
+	(cd ${WRKSRC} ; \
+	for i in ${EXTRA_MODULES} ; \
+	do \
+	${INSTALL}  3rdparty/nqp-configure/lib/NQP/$${i} ${DESTDIR}${PERL_SITE_LIB:sh}/NQP ; \
+	done ; \
+	)
+
+.include "../../devel/MoarVM/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

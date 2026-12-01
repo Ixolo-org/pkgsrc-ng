@@ -1,0 +1,9 @@
+UW ttyp0 is a family of monospaced bitmap fonts. It covers most of the Latin
+and Cyrillic alphabet, Greek, Armenian, Georgian (only Mkhedruli), Hebrew
+(without cantillation marks), Tifinagh, Thai, Braille, most of IPA (but no
+UPA), standard punctuation, common symbols, some mathematics, line graphics
+a few dingbats, and Powerline delimiter symbols (about 3800 Unicode characters).
+
+The UW ttyp0 fonts are available in bdf and pcf format for X11, and as
+console fonts for Linux and NetBSD. In addition to Unicode (ISO 10646-1),
+UW ttyp0 supports more than 50 8-bit encodings (code pages).

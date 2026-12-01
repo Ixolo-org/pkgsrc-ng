@@ -1,0 +1,6 @@
+$NetBSD: distinfo,v 1.9 2023/04/25 14:36:58 wiz Exp $
+
+BLAKE2s (path.py-12.5.0.tar.gz) = 694a2fdd8a1738a6e5374623fa072977dfe692e3c782a8ef2e1af896da70bb52
+SHA512 (path.py-12.5.0.tar.gz) = f0adba468be0d4db028a32f688d67e9c23e97293f135fcafb6fe373d0d50b0ec38a457d54e9169376e9c762f0191eb22f8262ce921a26107455dce462400594d
+Size (path.py-12.5.0.tar.gz) = 15713 bytes
+SHA1 (patch-pytest.ini) = 7b3001892cfdf89e0ff45f67911734b3c62279ec

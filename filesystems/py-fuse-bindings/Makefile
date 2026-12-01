@@ -1,31 +1,29 @@
-# $NetBSD: Makefile,v 1.13 2016/07/09 13:03:47 wiz Exp $
+# $NetBSD: Makefile,v 1.31 2026/06/14 23:10:53 gdt Exp $
 
-VERSION=		0.2.1
-DISTNAME=		fuse-python-${VERSION}
+VERSION=		1.0.9
+DISTNAME=		fuse_python-${VERSION}
 PKGNAME=		${PYPKGPREFIX}-fuse-bindings-${VERSION}
+PKGREVISION=		1
 CATEGORIES=		filesystems python
-MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=fuse/fuse-python}/
+MASTER_SITES=		${MASTER_SITE_PYPI:=f/fuse-python/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://sourceforge.net/apps/mediawiki/fuse/index.php?title=FusePython
+HOMEPAGE=		https://pypi.python.org/pypi/fuse-python
 COMMENT=		Python bindings for FUSE and refuse
 LICENSE=		gnu-lgpl-v2.1
 
-PYDISTUTILSPKG=		yes
-PY_PATCHLIST=		yes
+TOOL_DEPENDS+=		${PYPKGPREFIX}-setuptools-[0-9]*:../../devel/py-setuptools
+
 USE_TOOLS+=		pkg-config
 
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # not yet ported as of 0.2.1
+PYTHON_27_ACCEPTED=	yes
 
-INSTALLATION_DIRS=	share/examples/fuse-python
+PLIST_SUBST+=		PYPKGPREFIX=${PYPKGPREFIX}
+PRINT_PLIST_AWK+=	{ gsub("${PYPKGPREFIX}-", "$${PYPKGPREFIX}-"); }
 
-post-install:
-	${INSTALL_SCRIPT} ${WRKSRC}/example/hello.py \
-		${DESTDIR}${PREFIX}/share/examples/fuse-python/
-	${INSTALL_SCRIPT} ${WRKSRC}/example/xmp.py \
-		${DESTDIR}${PREFIX}/share/examples/fuse-python/
-
+# Do not convert to wheel.mk because that does not support 2.7, and
+# there are multiple (unmaintained by definition) fuse filesystems
+# that are still 2.7 only.
 .include "../../lang/python/egg.mk"
-
 .include "../../mk/fuse.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

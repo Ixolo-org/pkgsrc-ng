@@ -1,6 +1,8 @@
-@comment $NetBSD: PLIST,v 1.1 2011/10/20 16:32:57 drochner Exp $
+@comment $NetBSD: PLIST,v 1.12 2026/06/24 21:55:30 wiz Exp $
+include/poppler/cpp/poppler-destination.h
 include/poppler/cpp/poppler-document.h
 include/poppler/cpp/poppler-embedded-file.h
+include/poppler/cpp/poppler-font-private.h
 include/poppler/cpp/poppler-font.h
 include/poppler/cpp/poppler-global.h
 include/poppler/cpp/poppler-image.h
@@ -10,5 +12,8 @@ include/poppler/cpp/poppler-page.h
 include/poppler/cpp/poppler-rectangle.h
 include/poppler/cpp/poppler-toc.h
 include/poppler/cpp/poppler-version.h
-lib/libpoppler-cpp.la
+include/poppler/cpp/poppler_cpp_export.h
+lib/libpoppler-cpp.so
+lib/libpoppler-cpp.so.3
+lib/libpoppler-cpp.so.3.0.0
 lib/pkgconfig/poppler-cpp.pc

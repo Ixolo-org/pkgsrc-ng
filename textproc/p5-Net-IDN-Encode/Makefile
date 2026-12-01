@@ -1,18 +1,18 @@
-# $NetBSD: Makefile,v 1.7 2016/06/08 19:24:31 wiz Exp $
+# $NetBSD: Makefile,v 1.24 2026/07/16 19:05:04 wiz Exp $
 
-DISTNAME=	Net-IDN-Encode-2.300
+DISTNAME=	Net-IDN-Encode-2.500
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	1
+PKGREVISION=	8
 CATEGORIES=	textproc perl5
-MASTER_SITES=	http://search.cpan.org/CPAN/authors/id/C/CF/CFAERBER/
+MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/C/CF/CFAERBER/}
 MASTER_SITES+=	${MASTER_SITE_PERL_CPAN:=Encode/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Net-IDN-Encode/
-COMMENT=	IDN, Internationalized Domain Names (Encode,UTS46,Punycode)
+HOMEPAGE=	https://metacpan.org/release/Net-IDN-Encode
+COMMENT=	IDN, Internationalized Domain Names (Encode, UTS46, Punycode)
 LICENSE=	${PERL5_LICENSE}
 
-BUILD_DEPENDS+=	p5-Test-NoWarnings-[0-9]*:../../devel/p5-Test-NoWarnings
+TOOL_DEPENDS+=	p5-Test-NoWarnings-[0-9]*:../../devel/p5-Test-NoWarnings
 
 PERL5_REQD+=	5.7.3
 

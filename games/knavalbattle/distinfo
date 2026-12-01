@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/11/03 20:56:56 agc Exp $
+$NetBSD: distinfo,v 1.17 2026/09/06 11:02:49 markd Exp $
 
-SHA1 (knavalbattle-4.14.3.tar.xz) = a108cc2ce41affce027ccaad94307c2e971c72b3
-RMD160 (knavalbattle-4.14.3.tar.xz) = db263fa2a63ace3b51026a420f16255da0274a83
-SHA512 (knavalbattle-4.14.3.tar.xz) = d6c1d80d216f68b65a8acef20c6cda9254d399aae396d9d1bcc74da3eb1a46994a6bc217c518b76a89867801d65dec1fb0559db86e9c2a33a8843f1d946f8fb8
-Size (knavalbattle-4.14.3.tar.xz) = 854244 bytes
+BLAKE2s (knavalbattle-26.08.0.tar.xz) = d193660b543c834fbdd3a42d5beff9fac063009a5feddd044158594246f70244
+SHA512 (knavalbattle-26.08.0.tar.xz) = ef88f0d5a71caf01dc85f0712622b55bb2da6624bfa03436a0a512c48552d5c63de8e8b99a731c64b1160a4f3a22d923f767f93a5473308f042da11684de8031
+Size (knavalbattle-26.08.0.tar.xz) = 1050616 bytes

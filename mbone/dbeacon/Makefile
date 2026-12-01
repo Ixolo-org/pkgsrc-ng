@@ -1,17 +1,16 @@
-# $NetBSD: Makefile,v 1.8 2015/09/07 12:02:06 jperkin Exp $
-#
+# $NetBSD: Makefile,v 1.10 2025/12/04 12:57:54 wiz Exp $
 
 DISTNAME=	dbeacon-0.3.9.1
 PKGREVISION=	5
 CATEGORIES=	mbone
-MASTER_SITES=	http://fivebits.net/files/dbeacon/
+#MASTER_SITES=	http://fivebits.net/files/dbeacon/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://fivebits.net/proj/dbeacon/
+#HOMEPAGE=	http://fivebits.net/proj/dbeacon/
 COMMENT=	Distributed IPv4/IPv6 multicast beacon
 LICENSE=	gnu-gpl-v2
 
-USE_LANGUAGES=	c c++
+USE_LANGUAGES=	c c++03
 USE_TOOLS+=	gmake
 NO_CONFIGURE=	yes
 BUILD_DEFS+=	IPV6_READY

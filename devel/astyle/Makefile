@@ -1,26 +1,38 @@
-# $NetBSD: Makefile,v 1.18 2016/07/11 18:26:52 schmonz Exp $
+# $NetBSD: Makefile,v 1.29 2025/11/17 11:00:33 wiz Exp $
 
-DISTNAME=	astyle_2.05.1_linux
-PKGNAME=	${DISTNAME:S/_linux//:S/_/-/}
-CATEGORIES=	textproc devel
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=astyle/}
+DISTNAME=		astyle-3.6.13
+CATEGORIES=		devel textproc
+MASTER_SITES=		http://www.andre-simon.de/zip/
+EXTRACT_SUFX=		.tar.bz2
 
-MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://astyle.sourceforge.net/
-COMMENT=	Free, Fast and Small Automatic Formatter for C, C++, C++/CLI, C#, and Java
-LICENSE=	gnu-lgpl-v3
+MAINTAINER=		schmonz@NetBSD.org
+HOMEPAGE=		https://astyle.sourceforge.net/
+COMMENT=		Automatic formatter for C, C++, C++/CLI, C\#, and Java
+LICENSE=		gnu-lgpl-v3
 
-WRKSRC=		${WRKDIR}/astyle
-BUILD_DIRS=	build/gcc
-USE_TOOLS+=	gmake
-USE_LANGUAGES=	c++
+USE_TOOLS+=		gmake
+USE_LANGUAGES=		c++
+USE_CXX_FEATURES+=	c++17 filesystem
+AUTO_MKDIRS=		yes
 
-HTMLDIR=	${PREFIX}/share/doc/html/astyle
-INSTALLATION_DIRS=	bin ${HTMLDIR}
+CMAKE_CONFIGURE_ARGS+=	-DBUILD_JAVA_LIBS=OFF
+CMAKE_CONFIGURE_ARGS+=	-DBUILD_SHARED_LIBS=OFF
+CMAKE_CONFIGURE_ARGS+=	-DBUILD_STATIC_LIBS=OFF
+CMAKE_CONFIGURE_ARGS+=	-DINSTALL_DOC=ON
 
-do-install:
-	${INSTALL_PROGRAM} ${WRKSRC}/build/gcc/bin/astyle ${DESTDIR}${PREFIX}/bin
-	cd ${WRKSRC}/doc && ${INSTALL_DATA} * ${DESTDIR}${HTMLDIR}
+SUBST_CLASSES+=		paths
+SUBST_STAGE.paths=	pre-configure
+SUBST_FILES.paths=	CMakeLists.txt
+SUBST_VARS.paths=	PKGMANDIR
+
+post-install:
+	${INSTALL_DATA} ${WRKSRC}/sh-completion/astyle.bash \
+		${DESTDIR}${PREFIX}/share/bash-completion/completions/astyle
+	${INSTALL_DATA} ${WRKSRC}/sh-completion/astyle.fish \
+		${DESTDIR}${PREFIX}/share/fish/vendor_completions.d/
+	${INSTALL_DATA} ${WRKSRC}/sh-completion/astyle.zsh \
+		${DESTDIR}${PREFIX}/share/zsh/site-functions/_astyle
 
 .include "../../converters/libiconv/buildlink3.mk"
+.include "../../devel/cmake/build.mk"
 .include "../../mk/bsd.pkg.mk"

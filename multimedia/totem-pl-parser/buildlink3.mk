@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.38 2016/05/03 11:40:05 prlw1 Exp $
+# $NetBSD: buildlink3.mk,v 1.65 2026/09/02 19:03:49 wiz Exp $
 
 BUILDLINK_TREE+=	totem-pl-parser
 
@@ -6,12 +6,11 @@ BUILDLINK_TREE+=	totem-pl-parser
 TOTEM_PL_PARSER_BUILDLINK3_MK:=
 
 BUILDLINK_API_DEPENDS.totem-pl-parser+=	totem-pl-parser>=2.22.1
-BUILDLINK_ABI_DEPENDS.totem-pl-parser+=	totem-pl-parser>=3.4.5nb4
+BUILDLINK_ABI_DEPENDS.totem-pl-parser+=	totem-pl-parser>=3.26.6nb8
 BUILDLINK_PKGSRCDIR.totem-pl-parser?=	../../multimedia/totem-pl-parser
 
 .include "../../devel/glib2/buildlink3.mk"
-.include "../../mail/gmime/buildlink3.mk"
-.include "../../net/libsoup/buildlink3.mk"
+.include "../../archivers/libarchive/buildlink3.mk"
 .include "../../security/libgcrypt/buildlink3.mk"
 .include "../../textproc/libxml2/buildlink3.mk"
 .endif # TOTEM_PL_PARSER_BUILDLINK3_MK

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 20:45:04 agc Exp $
+$NetBSD: distinfo,v 1.6 2024/02/18 10:08:58 markd Exp $
 
-SHA1 (tex-heuristica-35964/heuristica.tar.xz) = 4f14e36eabe5ff23a2f284144674e517588b19aa
-RMD160 (tex-heuristica-35964/heuristica.tar.xz) = 3c86a83eef070c7015c12c5601635526c4dac6a8
-SHA512 (tex-heuristica-35964/heuristica.tar.xz) = ee2d9864f223a838b1aa494c45e1bac0efb48a25348120385146bc70f1ac76061ffa302fd62e504220272c8eaacc25899a16c440d44ccc7f759babca814a47fe
-Size (tex-heuristica-35964/heuristica.tar.xz) = 1078872 bytes
+BLAKE2s (heuristica.r69649.tar.xz) = e348a79f5e709dd10d4ed759d17885ff95162f4e0d48e9bc8ee3d8e81bee0e0e
+SHA512 (heuristica.r69649.tar.xz) = de0cae8f801f690e2d07ef7b63ad4c91d91ddafb8c3044441acb9d6a8e943f1c1667e17c0d2d9e4677b3a1a562b072747bebeeb01ded4bbd713b4e6103221a4f
+Size (heuristica.r69649.tar.xz) = 1079020 bytes

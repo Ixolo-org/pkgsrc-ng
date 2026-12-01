@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.23 2016/06/08 19:24:11 wiz Exp $
+# $NetBSD: Makefile,v 1.34 2026/07/16 19:04:28 wiz Exp $
 #
 
 DISTNAME=	Net-IP-1.26
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	4
+PKGREVISION=	14
 CATEGORIES=	net perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Net/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Net-IP/
+HOMEPAGE=	https://metacpan.org/release/Net-IP
 COMMENT=	Perl extension for manipulating IPv4/IPv6 addresses
 LICENSE=	${PERL5_LICENSE}
 

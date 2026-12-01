@@ -1,18 +1,18 @@
-# $NetBSD: Makefile,v 1.18 2016/07/27 12:22:13 leot Exp $
+# $NetBSD: Makefile,v 1.27 2026/08/23 07:40:58 wiz Exp $
 
-DISTNAME=	confuse-3.0
+DISTNAME=	confuse-3.4
 CATEGORIES=	devel
-MASTER_SITES=	${MASTER_SITE_GITHUB:=martinh/}
-GITHUB_TAG=	v${PKGVERSION_NOREV}
+MASTER_SITES=	${MASTER_SITE_GITHUB:=libconfuse/}
 GITHUB_PROJECT=	libconfuse
+GITHUB_RELEASE=	v${PKGVERSION_NOREV}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://github.org/martinh/libconfuse/
+HOMEPAGE=	https://github.com/libconfuse/libconfuse
 COMMENT=	Configuration file parser library
 LICENSE=	isc
 
-BUILD_DEPENDS+=		gettext-m4-[0-9]*:../../devel/gettext-m4
-BUILD_DEPENDS+=		gettext-tools-[0-9]*:../../devel/gettext-tools
+TOOL_DEPENDS+=		gettext-m4-[0-9]*:../../devel/gettext-m4
+TOOL_DEPENDS+=		gettext-tools-[0-9]*:../../devel/gettext-tools
 
 GNU_CONFIGURE=		YES
 CONFIGURE_ARGS+=	--enable-shared
@@ -23,12 +23,8 @@ USE_TOOLS+=		pkg-config msgfmt autoconf automake flex
 PKGCONFIG_OVERRIDE+=	libconfuse.pc.in
 INSTALLATION_DIRS=	lib include
 
-# the included, but generated, lexer.c includes a
-# definition of a function which is then not used.
-BUILDLINK_TRANSFORM+=	rm:-Werror
-
-pre-configure:
-	cd ${WRKSRC} && ./autogen.sh
+# as of 3.4, 1 test failure
+TEST_TARGET=		check
 
 .include "../../devel/gettext-lib/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

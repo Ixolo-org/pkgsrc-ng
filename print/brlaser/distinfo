@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.8 2025/10/14 16:40:28 schmonz Exp $
+
+BLAKE2s (brlaser-6.2.8.tar.gz) = a8bdf0d372bcf073a06f071573cd3ade5a88897c8c64db5d9799480060fc409f
+SHA512 (brlaser-6.2.8.tar.gz) = 6cbfb2376dbbc06f55a605a160b946ca810191d9a88c1380adb5fcbac10e37c36ec77604ab0ee0fb2595d86306f87d322b0cea314166a8a2d3999bd43b9365ce
+Size (brlaser-6.2.8.tar.gz) = 29401 bytes

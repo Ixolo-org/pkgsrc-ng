@@ -1,11 +1,13 @@
-# $NetBSD: Makefile,v 1.17 2016/04/11 19:01:47 ryoon Exp $
+# $NetBSD: Makefile,v 1.85 2026/08/24 08:42:14 adam Exp $
 
-DISTNAME=	gearmand-1.0.6
-PKGREVISION=	15
+DISTNAME=	gearmand-1.1.19.1
+PKGREVISION=	33
 CATEGORIES=	devel
-MASTER_SITES=	https://launchpad.net/gearmand/1.0/1.0.6/+download/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=gearman/}
+GITHUB_PROJECT=	gearmand
+GITHUB_RELEASE=	${PKGVERSION_NOREV}
 
-MAINTAINER=	filip@joyent.com
+MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	http://gearman.org/
 COMMENT=	Gearman C Server and Library
 LICENSE=	modified-bsd
@@ -15,8 +17,14 @@ USE_TOOLS+=	gmake pkg-config
 USE_LIBTOOL=	yes
 USE_LANGUAGES=	c c++
 
+FORCE_CXX_STD=	gnu++11
+
 CONFIGURE_ARGS+=	--enable-jobserver=no
 CONFIGURE_ARGS+=	--disable-libdrizzle
+CONFIGURE_ARGS+=	--with-boost=${BUILDLINK_PREFIX.boost-libs}
+
+CONFIGURE_ENV.SunOS+=	ax_cv_check_cflags__Werror__pie=no
+CONFIGURE_ENV.SunOS+=	ax_cv_check_cxxflags__Werror__pie=no
 
 .include "options.mk"
 
@@ -24,8 +32,10 @@ PKGCONFIG_OVERRIDE+=	support/gearmand.pc.in
 
 .include "../../devel/boost-headers/buildlink3.mk"
 .include "../../devel/boost-libs/buildlink3.mk"
+.include "../../devel/gperf/buildlink3.mk"
 .include "../../devel/libevent/buildlink3.mk"
 .include "../../devel/libexecinfo/buildlink3.mk"
+.include "../../devel/libuuid/buildlink3.mk"
 .include "../../security/libssh2/buildlink3.mk"
 .include "../../www/curl/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

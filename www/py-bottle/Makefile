@@ -1,16 +1,23 @@
-# $NetBSD: Makefile,v 1.4 2016/06/08 17:43:44 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.22 2025/06/30 19:43:07 adam Exp $
 
-DISTNAME=	bottle-0.12.7
-CATEGORIES=	www
+DISTNAME=	bottle-0.13.4
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
+CATEGORIES=	www python
 MASTER_SITES=	${MASTER_SITE_PYPI:=b/bottle/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://bottlepy.org/docs/stable/
+HOMEPAGE=	https://bottlepy.org/docs/stable/
 COMMENT=	Fast, simple and lightweight WSGI micro web-framework for Python
 LICENSE=	mit
 
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+
 USE_LANGUAGES=	# none
 
-.include "../../lang/python/distutils.mk"
+post-install:
+	${RM} -f ${DESTDIR}${PREFIX}/bin/bottle.py
+	cd ${DESTDIR}${PREFIX}/bin && \
+	${MV} bottle bottle-${PYVERSSUFFIX} || ${TRUE}
+
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

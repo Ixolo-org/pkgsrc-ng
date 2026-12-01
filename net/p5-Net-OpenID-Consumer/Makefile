@@ -1,13 +1,14 @@
-# $NetBSD: Makefile,v 1.19 2016/07/26 06:20:31 wen Exp $
+# $NetBSD: Makefile,v 1.31 2026/07/16 19:04:30 wiz Exp $
 #
 
 DISTNAME=	Net-OpenID-Consumer-1.18
 PKGNAME=	p5-${DISTNAME}
+PKGREVISION=	10
 CATEGORIES=	net perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Net/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Net-OpenID-Consumer/
+HOMEPAGE=	https://metacpan.org/release/Net-OpenID-Consumer
 COMMENT=	Perl library for consumers of OpenID identities
 LICENSE=	${PERL5_LICENSE}
 
@@ -21,8 +22,6 @@ DEPENDS+=	p5-XML-Simple-[0-9]*:../../textproc/p5-XML-Simple
 
 PERL5_PACKLIST=		auto/Net/OpenID/Consumer/.packlist
 USE_LANGUAGES=		# none
-
-REPLACE_PERL+=		lib/Net/OpenID/URIFetch.pm
 
 .include "../../lang/perl5/module.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.21 2012/10/23 18:16:35 asau Exp $
+# $NetBSD: Makefile,v 1.25 2026/06/23 09:52:56 wiz Exp $
 #
 
 DISTNAME=		lsh-2.0.4
-PKGREVISION=		2
+PKGREVISION=		3
 CATEGORIES=		security
-MASTER_SITES=		http://www.lysator.liu.se/~nisse/archive/ \
-			ftp://ftp.lysator.liu.se/pub/security/lsh/
+MASTER_SITES=		http://www.lysator.liu.se/~nisse/archive/
+MASTER_SITES+=		ftp://ftp.lysator.liu.se/pub/security/lsh/
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.lysator.liu.se/~nisse/lsh/
+HOMEPAGE=		https://www.lysator.liu.se/~nisse/lsh/
 COMMENT=		SSH2 client/server
 LICENSE=		gnu-gpl-v2
 
@@ -31,4 +31,5 @@ USE_OLD_DES_API=	yes
 .include "../../devel/gmp/buildlink3.mk"
 .include "../../devel/liboop/buildlink3.mk"
 .include "../../devel/zlib/buildlink3.mk"
+.include "../../mk/termcap.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

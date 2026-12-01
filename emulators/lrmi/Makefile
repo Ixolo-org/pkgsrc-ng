@@ -1,5 +1,4 @@
-# $NetBSD: Makefile,v 1.14 2015/01/01 10:31:01 dholland Exp $
-#
+# $NetBSD: Makefile,v 1.16 2025/04/21 20:18:02 wiz Exp $
 
 DISTNAME=		lrmi-0.8
 PKGREVISION=		1
@@ -7,14 +6,13 @@ CATEGORIES=		emulators
 MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=lrmi/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://sourceforge.net/projects/lrmi/
+HOMEPAGE=		https://sourceforge.net/projects/lrmi/
 COMMENT=		Wrapper to the i386 vm86 mode
 
 # Inherently x86-specific.
 # (XXX: should this be enabled on amd64 and ia64? it won't currently
 # work, but it probably ought to.)
 ONLY_FOR_PLATFORM=	*-*-i386
-NOT_FOR_PLATFORM+=	Interix-*-* # cannot call real mode from Windows
 
 MAKE_FILE=		Makefile.bsd
 INSTALLATION_DIRS=	bin include lib

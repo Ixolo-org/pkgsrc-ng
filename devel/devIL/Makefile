@@ -1,17 +1,18 @@
-# $NetBSD: Makefile,v 1.38 2015/04/25 14:20:33 tnn Exp $
+# $NetBSD: Makefile,v 1.50 2025/11/17 11:00:34 wiz Exp $
 #
 
 DISTNAME=	DevIL-${DEVIL_VERSION}
 PKGNAME=	${DISTNAME:S/D/d/}
-PKGREVISION=	13
+PKGREVISION=	21
 CATEGORIES=	devel
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=openil/}
 
 DEVIL_VERSION=	1.7.8
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://openil.sourceforge.net/
+HOMEPAGE=	https://openil.sourceforge.net/
 COMMENT=	Developer's Image Library
+LICENSE=	gnu-lgpl-v2.1
 
 WRKSRC=			${WRKDIR}/devil-${DEVIL_VERSION}
 GNU_CONFIGURE=		yes
@@ -24,9 +25,14 @@ INFO_FILES=		yes
 CONFIGURE_ARGS+=	--enable-ILU
 CONFIGURE_ARGS+=	--enable-ILUT
 
+.if (${MACHINE_ARCH} == "powerpc")
+# Uses __vector deep in the gcc10 includes...
+CFLAGS+=	-maltivec
+.endif
+
+.include "options.mk"
 .include "../../devel/SDL/buildlink3.mk"
 .include "../../graphics/glu/buildlink3.mk"
-.include "../../graphics/jasper/buildlink3.mk"
 .include "../../mk/jpeg.buildlink3.mk"
 .include "../../graphics/giflib/buildlink3.mk"
 .include "../../graphics/mng/buildlink3.mk"

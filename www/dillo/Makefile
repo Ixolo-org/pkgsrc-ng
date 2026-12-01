@@ -1,37 +1,46 @@
-# $NetBSD: Makefile,v 1.72 2016/07/09 06:39:12 wiz Exp $
+# $NetBSD: Makefile,v 1.101 2026/09/02 19:04:57 wiz Exp $
 
-DISTNAME=	dillo-3.0.5
-PKGREVISION=	2
+DISTNAME=	v3.3.0
+PKGNAME=	dillo-${DISTNAME:S/v//}
+PKGREVISION=	1
 CATEGORIES=	www
-MASTER_SITES=	http://www.dillo.org/download/
-EXTRACT_SUFX=	.tar.bz2
+MASTER_SITES=	https://git.sr.ht/~dillo/dillo/archive/
+DIST_SUBDIR=	dillo
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.dillo.org/
+HOMEPAGE=	https://dillo-browser.org/
 COMMENT=	Very small and fast graphical web-browser
 LICENSE=	gnu-gpl-v3
 
 USE_LANGUAGES=		c c++
 GNU_CONFIGURE=		yes
 CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFBASEDIR}
+# x11/fltk is >1.3, which requires this flag
+CONFIGURE_ARGS+=	--enable-experimental-fltk
+USE_FEATURES+=		snprintf vsnprintf
+USE_TOOLS+=		aclocal autoconf automake autoreconf gmake perl:run
 
-REPLACE_PERL+=	dpid/dpidc dillo-install-hyphenation
-USE_TOOLS+=	perl:run wget:run
+DEPENDS+=	wget-[0-9]*:../../net/wget
+
+REPLACE_PERL+=	dillo-install-hyphenation
 
 PKG_SYSCONFSUBDIR=	dillo
-EGDIR=		${PREFIX}/share/examples/dillo
-CONF_FILES=	${EGDIR}/dillorc ${PKG_SYSCONFDIR}/dillorc
-CONF_FILES+=	${EGDIR}/dpidrc ${PKG_SYSCONFDIR}/dpidrc
-CONF_FILES+=	${EGDIR}/keysrc ${PKG_SYSCONFDIR}/keysrc
-CONF_FILES+=	${EGDIR}/domainrc ${PKG_SYSCONFDIR}/domainrc
+EGDIR=			${PREFIX}/share/examples/dillo
+CONF_FILES=		${EGDIR}/dillorc ${PKG_SYSCONFDIR}/dillorc
+CONF_FILES+=		${EGDIR}/dpidrc ${PKG_SYSCONFDIR}/dpidrc
+CONF_FILES+=		${EGDIR}/keysrc ${PKG_SYSCONFDIR}/keysrc
+CONF_FILES+=		${EGDIR}/domainrc ${PKG_SYSCONFDIR}/domainrc
 
 INSTALLATION_DIRS=	share/doc/dillo ${EGDIR}
 
 INSTALL_MAKE_FLAGS+=	sysconfdir=${EGDIR}
 
-LIBS.SunOS+=	-liconv
-
 .include "options.mk"
+
+WRKSRC=		${WRKDIR}/dillo-${DISTNAME}
+
+pre-configure:
+	cd ${WRKSRC} && autoreconf -fiv
 
 post-install:
 	${INSTALL_DATA} ${WRKSRC}/doc/*.txt ${DESTDIR}${PREFIX}/share/doc/dillo
@@ -39,9 +48,9 @@ post-install:
 
 .include "../../converters/libiconv/buildlink3.mk"
 .include "../../devel/zlib/buildlink3.mk"
-.include "../../mk/jpeg.buildlink3.mk"
+.include "../../graphics/hicolor-icon-theme/buildlink3.mk"
 .include "../../graphics/png/buildlink3.mk"
-.include "../../x11/fltk13/buildlink3.mk"
-
+.include "../../mk/jpeg.buildlink3.mk"
+.include "../../x11/fltk/buildlink3.mk"
 .include "../../mk/pthread.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

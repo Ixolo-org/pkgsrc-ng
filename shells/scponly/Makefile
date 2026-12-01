@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.15 2012/09/11 23:25:09 asau Exp $
+# $NetBSD: Makefile,v 1.18 2020/05/20 06:09:08 rillig Exp $
 
 DISTNAME=	scponly-4.8
-PKGREVISION=	1
+PKGREVISION=	2
 CATEGORIES=	shells security
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=scponly/}
 EXTRACT_SUFX=	.tgz
 
-MAINTAINER=	snj@NetBSD.org
-HOMEPAGE=	http://sublimation.org/scponly/wiki/
+MAINTAINER=	sborrill@NetBSD.org
+#HOMEPAGE=	http://sublimation.org/scponly/wiki/
 COMMENT=	Shell that only permits sftp
 
 GNU_CONFIGURE=	yes
@@ -29,6 +29,14 @@ CONFIGURE_ENV+=		PROG_RM=${TOOLS_RM:Q}
 CONFIGURE_ENV+=		scponly_PROG_RM=${TOOLS_RM:Q}
 CONFIGURE_ENV+=		scponly_PROG_RMDIR=${TOOLS_RMDIR:Q}
 CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR:Q}
+CONFIGURE_ARGS+=	--enable-scp-compat
+
+# helper.c: In function 'mysetenv':
+# helper.c:565:14: error: array subscript has type 'char' [-Werror=char-subscripts]
+#   if ((safeenv[count] = strdup(buff))) {
+# Maybe fix this later.
+BUILDLINK_TRANSFORM+=	rm:-Werror=char-subscripts
+
 PKG_SHELL=		bin/scponly
 PKG_SYSCONFSUBDIR=	scponly
 

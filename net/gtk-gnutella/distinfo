@@ -1,8 +1,7 @@
-$NetBSD: distinfo,v 1.31 2015/11/04 00:35:03 agc Exp $
+$NetBSD: distinfo,v 1.39 2026/03/14 12:45:56 adam Exp $
 
-SHA1 (gtk-gnutella-0.96.6.tar.bz2) = 319417e8de104b33913e08a0aaec8c0f22a6129d
-RMD160 (gtk-gnutella-0.96.6.tar.bz2) = 0dae6af9ac64fa8d75980cafd55c5a3e9eb18dfe
-SHA512 (gtk-gnutella-0.96.6.tar.bz2) = ac888fc8a0f52fe8cf5869a3259123618127b578275d8b79b49cccbbf42070742becdfb10c85c8df98be6e609bbda3fe495a2037c28c79ea78d42e542aefac67
-Size (gtk-gnutella-0.96.6.tar.bz2) = 15739240 bytes
-SHA1 (patch-aa) = 0df2e52177c1601b0533862a841ef61b2ac440ca
-SHA1 (patch-ab) = 45d59a62acbfa38a952cf31e8ceecacc9c90f077
+BLAKE2s (gtk-gnutella-1.3.1.tar.xz) = 426ffb4193eae5efe6ccd10daa16da59dc7b718d1517851f2e8f57793485b88c
+SHA512 (gtk-gnutella-1.3.1.tar.xz) = 0cac8d97bc2710e7e7ea203e5f3ba6ccbf0e3b9cac345db6738a1e8dfa59098a874156bfda1b8977fd69069c19b6b62aaa6158a274beb5257ef42f4fa92680e0
+Size (gtk-gnutella-1.3.1.tar.xz) = 22506152 bytes
+SHA1 (patch-src_lib_prop.c) = 748393346a7b14505db56e0cae24072d87e62cb8
+SHA1 (patch-src_lib_symbols.c) = 770e412eb9586cbe8a6b054d8fd8f71d2866164a

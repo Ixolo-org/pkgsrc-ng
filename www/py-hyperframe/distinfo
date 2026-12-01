@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2016/02/16 13:47:31 leot Exp $
+$NetBSD: distinfo,v 1.9 2025/01/23 07:29:57 adam Exp $
 
-SHA1 (hyperframe-3.2.0.tar.gz) = affd9adc447fd2ae0a9749c843198d7fa1ee8101
-RMD160 (hyperframe-3.2.0.tar.gz) = 19b01ef7471430588388b7c69110271e7c0b3b9f
-SHA512 (hyperframe-3.2.0.tar.gz) = eee13a61b54555cd870cc576d07d33387cb61a5234be4b6a7c1ce1bd64636ac7b29f2ec982bebded639b9425c9733169c10f8f5ab06643d0d1b4b40085f27df4
-Size (hyperframe-3.2.0.tar.gz) = 16177 bytes
+BLAKE2s (hyperframe-6.1.0.tar.gz) = 058e416cff9dfba8bba0253f400513b0fecb118d6dc5fa65552bc11c1f1890c0
+SHA512 (hyperframe-6.1.0.tar.gz) = 83a986f0cf3e2a84fe7a2c907758e75be744aba7dfe03173ee6bcbe4c5e5a92a2b5e90d66c76c14a05ad4b342d02719a998600670befe7549a0a1edf0c7dd024
+Size (hyperframe-6.1.0.tar.gz) = 26566 bytes

@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.4 2016/06/08 19:24:30 wiz Exp $
+# $NetBSD: Makefile,v 1.18 2026/07/16 19:05:03 wiz Exp $
 #
 
-DISTNAME=	Locale-Maketext-Gettext-1.28
+DISTNAME=	Locale-Maketext-Gettext-1.32
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	3
+PKGREVISION=	5
 CATEGORIES=	textproc
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Locale/}
 
-MAINTAINER=	rodent@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/~imacat/Locale-Maketext-Gettext/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://metacpan.org/release/Locale-Maketext-Gettext
 COMMENT=	Joins the gettext and Maketext frameworks
 LICENSE=	${PERL5_LICENSE}
 

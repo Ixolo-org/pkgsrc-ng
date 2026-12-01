@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.15 2014/10/09 14:06:00 wiz Exp $
+# $NetBSD: Makefile,v 1.20 2024/08/22 17:05:59 gdt Exp $
 #
 
 DISTNAME=		hmmer-3.0
+PKGREVISION=		1
 CATEGORIES=		biology
-MASTER_SITES=		${MASTER_SITE_GENTOO:=distfiles/} \
-			http://selab.janelia.org/software/hmmer3/3.0/ \
-			ftp://selab.janelia.org/pub/software/hmmer3/3.0/
+MASTER_SITES=		http://eddylab.org/software/hmmer/
 
-MAINTAINER=		hdp@cs.nmsu.edu
-HOMEPAGE=		http://hmmer.janelia.org/
+MAINTAINER=		pkgsrc-users@NetBSD.org
+HOMEPAGE=		http://hmmer.org/
 COMMENT=		Implementation of profile HMM software for protein sequence analysis
 LICENSE=		gnu-gpl-v3
 

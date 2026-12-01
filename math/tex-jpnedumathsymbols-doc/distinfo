@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2025/05/10 00:56:34 markd Exp $
+
+BLAKE2s (jpnedumathsymbols.doc.r72959.tar.xz) = 99cb8ac04399f81be6c459206b9ce4c9ebcde07d96b75936a04e871bf1c08f75
+SHA512 (jpnedumathsymbols.doc.r72959.tar.xz) = 1a52b61f409a249e7a283750ddeb8a5208e6ef4160cf5a3f7168e664d087ccfeacad92fc31ad17cb26e4b039785bf40be612b3251430e0479e135497200482b3
+Size (jpnedumathsymbols.doc.r72959.tar.xz) = 339088 bytes

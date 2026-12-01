@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.16 2016/06/08 19:24:19 wiz Exp $
+# $NetBSD: Makefile,v 1.28 2026/07/16 19:04:42 wiz Exp $
 
 DISTNAME=		Crypt-DH-0.07
 PKGNAME=		p5-${DISTNAME}
-PKGREVISION=		3
+PKGREVISION=		13
 CATEGORIES=		security perl5
 MASTER_SITES=		${MASTER_SITE_PERL_CPAN:=Crypt/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://search.cpan.org/dist/Crypt-DH/
+HOMEPAGE=		https://metacpan.org/release/Crypt-DH
 COMMENT=		Perl5 module for the Diffie-Hellman key exchange system
 LICENSE=		${PERL5_LICENSE}
 
@@ -19,6 +19,8 @@ USE_LANGUAGES=		# empty
 
 PERL5_PACKLIST=		auto/Crypt/DH/.packlist
 MAKE_PARAMS+=		--skipdeps
+
+MAKE_ENV+=	PERL_USE_UNSAFE_INC=1
 
 .include "../../lang/perl5/module.mk"
 .include "../../mk/bsd.pkg.mk"

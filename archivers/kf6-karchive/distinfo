@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2026/09/06 10:05:11 markd Exp $
+
+BLAKE2s (karchive-6.29.0.tar.xz) = 0e84d3883179a9082981352d26f557c990ccddbadcc3ac91a2960a410b04f994
+SHA512 (karchive-6.29.0.tar.xz) = 42f42f3ed40e0636532d6c15833cfb4f96539ffefc5e17059b07c2776e239a6963a6fa974789f7eeee6e17151a494edc40583ec0cb4a3fff04e6232d22185003
+Size (karchive-6.29.0.tar.xz) = 830560 bytes

@@ -1,4 +1,6 @@
-Gambatte is an accuracy-focused, open-source, cross-platform Game
-Boy / Game Boy Color emulator written in C++. It is based on hundreds
-of corner case hardware tests, as well as previous documentation
-and reverse engineering efforts.
+Gambatte is a portable, open-source Game Boy Color emulator.
+
+The accuracy of the emulator is among the highest and is based off
+numerous reverse engineering tests and document studies.
+
+This package contains the command-line / SDL version.

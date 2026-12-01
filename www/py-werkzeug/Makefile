@@ -1,56 +1,39 @@
-# $NetBSD: Makefile,v 1.11 2016/01/06 17:28:31 kleink Exp $
+# $NetBSD: Makefile,v 1.36 2026/04/05 12:04:51 wiz Exp $
 
-PKGNAME=	${PYPKGPREFIX}-${DISTNAME:tl}
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
 
 COMMENT=	Python WSGI Utility Library
 
-USE_LANGUAGES=	# empty
+TOOL_DEPENDS+=	${PYPKGPREFIX}-flit_core>=3.11:../../devel/py-flit_core
+DEPENDS+=	${PYPKGPREFIX}-markupsafe>=2.1.1:../../textproc/py-markupsafe
+# optional
+#DEPENDS+=	${PYPKGPREFIX}-greenlet-[0-9]*:../../devel/py-greenlet
+TEST_DEPENDS+=	${PYPKGPREFIX}-cryptography-[0-9]*:../../security/py-cryptography
+TEST_DEPENDS+=	${PYPKGPREFIX}-watchdog-[0-9]*:../../sysutils/py-watchdog
+TEST_DEPENDS+=	${PYPKGPREFIX}-ephemeral_port_reserve-[0-9]*:../../net/py-ephemeral_port_reserve
+TEST_DEPENDS+=	${PYPKGPREFIX}-iniconfig-[0-9]*:../../devel/py-iniconfig
+TEST_DEPENDS+=	${PYPKGPREFIX}-pluggy-[0-9]*:../../devel/py-pluggy
+TEST_DEPENDS+=	${PYPKGPREFIX}-cparser-[0-9]*:../../devel/py-cparser
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-[0-9]*:../../devel/py-test
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-timeout-[0-9]*:../../devel/py-test-timeout
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-xprocess-[0-9]*:../../devel/py-test-xprocess
+
+# as of 3.1.8
+# 3 failed, 965 passed, 1 skipped, 1 warning
+
+EGDIR=			share/examples/${PKGBASE}
+PLIST_SUBST+=		EGDIR=${EGDIR}
+INSTALLATION_DIRS+=	${EGDIR}
+PRINT_PLIST_AWK+=	{ gsub(/${EGDIR:S,/,\\/,g}/, "$${EGDIR}") }
+
 USE_TOOLS+=	pax
 
-REPLACE_PYTHON=		examples/cookieauth.py
-REPLACE_PYTHON+=	examples/manage-coolmagic.py
-REPLACE_PYTHON+=	examples/manage-couchy.py
-REPLACE_PYTHON+=	examples/manage-cupoftee.py
-REPLACE_PYTHON+=	examples/manage-i18nurls.py
-REPLACE_PYTHON+=	examples/manage-plnt.py
-REPLACE_PYTHON+=	examples/manage-shorty.py
-REPLACE_PYTHON+=	examples/manage-simplewiki.py
-REPLACE_PYTHON+=	examples/manage-webpylike.py
-REPLACE_PYTHON+=	examples/upload.py
-REPLACE_PYTHON+=	examples/contrib/sessions.py
-REPLACE_PYTHON+=	tests/multipart/test_collect.py
-
-DOCFILES=	AUTHORS CHANGES
-
-EGDIR=		share/examples/${PKGBASE}
-
-PLIST_SUBST+=	EGDIR=${EGDIR}
-
-INSTALLATION_DIRS+=	${DOCDIR}
-INSTALLATION_DIRS+=	${EGDIR}
-
 post-install:
-.for i in console.png less.png more.png source.png
-	${CHMOD} ${SHAREMODE} \
-	    ${DESTDIR}${PREFIX}/${PYSITELIB}/werkzeug/debug/shared/${i}
-.endfor
-.for i in ${DOCFILES}
-	${INSTALL_DATA} ${WRKSRC}/${i} ${DESTDIR}${PREFIX}/${DOCDIR}
-.endfor
-	cd ${WRKSRC}/examples && pax -rwppm . ${DESTDIR}${PREFIX}/${EGDIR}
-.for i in manage-coolmagic.py manage-couchy.py manage-cupoftee.py \
-    manage-i18nurls.py manage-plnt.py manage-shorty.py manage-simplewiki.py \
-    manage-webpylike.py
-	${CHMOD} ${SHAREMODE} \
-	    ${DESTDIR}${PREFIX}/${EGDIR}/${i}
-.endfor
-.for i in down.png up.png
-	${CHMOD} ${SHAREMODE} \
-	    ${DESTDIR}${PREFIX}/${EGDIR}/cupoftee/shared/${i}
-.endfor
+	${CHMOD} ${SHAREMODE} ${DESTDIR}${PREFIX}/${PYSITELIB}/werkzeug/debug/shared/*.png
+	cd ${WRKSRC}/examples && ${PAX} -rwppm . ${DESTDIR}${PREFIX}/${EGDIR}
+	${CHMOD} ${SHAREMODE} ${DESTDIR}${PREFIX}/${EGDIR}/*.py
+	${CHMOD} ${SHAREMODE} ${DESTDIR}${PREFIX}/${EGDIR}/cupoftee/shared/*.png
 
 .include "../../www/py-werkzeug/Makefile.common"
-
-.include "../../lang/python/application.mk"
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

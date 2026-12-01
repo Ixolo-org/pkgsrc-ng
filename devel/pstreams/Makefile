@@ -1,22 +1,26 @@
-# $NetBSD: Makefile,v 1.9 2016/07/09 06:38:12 wiz Exp $
+# $NetBSD: Makefile,v 1.17 2025/11/17 11:00:39 wiz Exp $
 #
 
-DISTNAME=	pstreams-0.8.1
-PKGREVISION=	1
+DISTNAME=	pstreams-1.0.3
 CATEGORIES=	devel
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=pstreams/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://pstreams.sourceforge.net/
+HOMEPAGE=	https://pstreams.sourceforge.net/
 COMMENT=	POSIX Process Control in C++
-LICENSE=	gnu-lgpl-v3
+LICENSE=	boost-license
 
 USE_LANGUAGES=	c++
 
-USE_TOOLS+=	perl:build
-
-INSTALL_MAKE_FLAGS=	prefix=${PREFIX}
+USE_TOOLS+=	gmake
 
 TEST_TARGET=	test
+
+INSTALL_MAKE_FLAGS=	prefix=${PREFIX}
+INSTALLATION_DIRS=	share/doc/${PKGBASE}
+
+post-install:
+	${INSTALL_DATA} ${WRKSRC}/LICENSE_1_0.txt \
+		${DESTDIR}${PREFIX}/share/doc/${PKGBASE}
 
 .include "../../mk/bsd.pkg.mk"

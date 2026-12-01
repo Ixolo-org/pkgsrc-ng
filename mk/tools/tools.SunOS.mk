@@ -1,8 +1,7 @@
-# $NetBSD: tools.SunOS.mk,v 1.50 2016/05/10 08:54:49 jperkin Exp $
+# $NetBSD: tools.SunOS.mk,v 1.59 2025/08/28 12:11:57 pho Exp $
 #
-# System-supplied tools for the Solaris operating system.
+# System-supplied tools for the Solaris and illumos operating systems.
 #
-# We bootstrap a pdksh shell on this platform.
 
 TOOLS_PLATFORM.[?=		[			# shell builtin
 .if exists(/usr/bin/gawk)
@@ -59,10 +58,12 @@ TOOLS_PLATFORM.echo?=		echo			# shell builtin
 TOOLS_PLATFORM.grep?=		/usr/gnu/bin/grep
 TOOLS_PLATFORM.egrep?=		/usr/gnu/bin/grep -E
 TOOLS_PLATFORM.fgrep?=		/usr/gnu/bin/grep -F
+TOOLS_PLATFORM.ggrep?=		/usr/gnu/bin/grep
 .elif exists(/usr/sfw/bin/ggrep)
 TOOLS_PLATFORM.grep?=		/usr/sfw/bin/ggrep
 TOOLS_PLATFORM.egrep?=		/usr/sfw/bin/ggrep -E
 TOOLS_PLATFORM.fgrep?=		/usr/sfw/bin/ggrep -F
+TOOLS_PLATFORM.ggrep?=		/usr/sfw/bin/ggrep
 .else
 TOOLS_PLATFORM.grep?=		/usr/xpg4/bin/grep
 TOOLS_PLATFORM.egrep?=		/usr/xpg4/bin/grep -E
@@ -70,11 +71,7 @@ TOOLS_PLATFORM.fgrep?=		/usr/xpg4/bin/grep -F
 .endif
 TOOLS_PLATFORM.env?=		/usr/bin/env
 TOOLS_PLATFORM.expr?=		/usr/xpg4/bin/expr
-.if exists(/usr/gnu/bin/false)	# if we are using OpenSolaris
-TOOLS_PLATFORM.false?=		/usr/gnu/bin/false
-.else
 TOOLS_PLATFORM.false?=		false			# shell builtin
-.endif
 TOOLS_PLATFORM.file?=		/usr/bin/file
 .if exists(/usr/gnu/bin/find)
 TOOLS_PLATFORM.find?=		/usr/gnu/bin/find
@@ -128,7 +125,7 @@ TOOLS_PLATFORM.install-info?=	/usr/bin/install-info
 .elif exists(/usr/sfw/bin/install-info)
 TOOLS_PLATFORM.install-info?=	/usr/sfw/bin/install-info
 .endif
-.if exists(/usr/bin/ginstall)	# if we are using OpenSolaris
+.if exists(/usr/bin/ginstall)
 TOOLS_PLATFORM.install?=	/usr/bin/ginstall
 .else
 TOOLS_PLATFORM.install?=	/usr/ucb/install
@@ -148,6 +145,9 @@ TOOLS_PLATFORM.makeinfo?=	/usr/bin/makeinfo
 .elif exists(/usr/sfw/bin/makeinfo)
 TOOLS_PLATFORM.makeinfo?=	/usr/sfw/bin/makeinfo
 .endif
+.if exists(/usr/bin/mandoc)
+TOOLS_PLATFORM.mandoc?=		/usr/bin/mandoc
+.endif
 TOOLS_PLATFORM.mkdir?=		/usr/bin/mkdir -p
 .if exists(/usr/bin/mktemp)
 TOOLS_PLATFORM.mktemp?=		/usr/bin/mktemp
@@ -161,7 +161,7 @@ TOOLS_PLATFORM.nroff?=		/usr/bin/gnroff
 TOOLS_PLATFORM.openssl?=	/usr/bin/openssl
 .endif
 # Don't use GNU patch
-#TOOLS_PLATFORM.gpatch?=		/usr/bin/gpatch
+#TOOLS_PLATFORM.gpatch?=	/usr/bin/gpatch
 #TOOLS_PLATFORM.patch?=		/usr/bin/gpatch
 # Native pax doesn't support -O required by mk/extract/extract
 #TOOLS_PLATFORM.pax?=		/bin/pax
@@ -170,7 +170,7 @@ TOOLS_PLATFORM.openssl?=	/usr/bin/openssl
 #TOOLS_PLATFORM.pod2man?=	/usr/perl5/bin/pod2man
 #.endif
 TOOLS_PLATFORM.printf?=		/bin/printf
-TOOLS_PLATFORM.pwd?=		/bin/pwd
+TOOLS_PLATFORM.pwd?=		pwd			# shell builtin
 .if exists(/usr/gnu/bin/readelf)
 TOOLS_PLATFORM.readelf?=	/usr/gnu/bin/readelf
 .elif exists(/usr/sfw/bin/greadelf)
@@ -213,6 +213,12 @@ TOOLS_PLATFORM.unzip?=		/usr/bin/unzip
 .endif
 TOOLS_PLATFORM.wc?=		/usr/bin/wc
 TOOLS_PLATFORM.xargs?=		/usr/bin/xargs
+.if exists(/usr/bin/xz)
+TOOLS_PLATFORM.xz?=		/usr/bin/xz
+.endif
+.if exists(/usr/bin/xzcat)
+TOOLS_PLATFORM.xzcat?=		/usr/bin/xzcat
+.endif
 .if exists(/usr/bin/yacc)
 TOOLS_PLATFORM.yacc?=		/usr/bin/yacc
 .endif
@@ -221,4 +227,19 @@ TOOLS_PLATFORM.zip?=		/usr/bin/zip
 TOOLS_PLATFORM.zipcloak?=	/usr/bin/zipcloak
 TOOLS_PLATFORM.zipnote?=	/usr/bin/zipnote
 TOOLS_PLATFORM.zipsplit?=	/usr/bin/zipsplit
+.endif
+
+#
+# If we've bootstrapped with bash as the default shell then ensure print is a
+# broken wrapper to work around a bug in the libtool configure script that
+# assumes print, if available, is always a builtin.  bash does not have print
+# builtin and /usr/bin/print gets called instead, affecting performance.
+#
+# Also ensure we do use any bash builtins instead of separate commands.
+#
+.if ${TOOLS_PLATFORM.sh:M*bash}
+TOOLS_CREATE+=		print
+TOOLS_PATH.print=	${FALSE}
+
+TOOLS_PLATFORM.printf=	printf
 .endif

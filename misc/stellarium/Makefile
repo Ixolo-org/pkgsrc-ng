@@ -1,42 +1,56 @@
-# $NetBSD: Makefile,v 1.84 2016/07/09 06:38:37 wiz Exp $
+# $NetBSD: Makefile,v 1.184 2026/09/02 19:03:36 wiz Exp $
 
-DISTNAME=	stellarium-0.12.4
-PKGREVISION=	6
+DISTNAME=	stellarium-26.2
+PKGREVISION=	2
 CATEGORIES=	misc
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=stellarium/}
+MASTER_SITES=	${MASTER_SITE_GITHUB:=Stellarium/}
+GITHUB_RELEASE=	v${PKGVERSION_NOREV}
+EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.stellarium.org/
+HOMEPAGE=	https://stellarium.org/
 COMMENT=	Generate photorealistic skies with OpenGL
 LICENSE=	gnu-gpl-v2
 
-# XXX remove on next update
-WRKSRC=		${WRKDIR}/${DISTNAME:S/a$//}
-
-USE_CMAKE=		yes
+USE_CXX_FEATURES=	c++17
 USE_LANGUAGES=		c c++
 USE_TOOLS+=		msgfmt perl pod2man
+GCC_REQD+=		12 # std::from_chars
 
-SUBST_CLASSES+=		mac
-SUBST_MESSAGE.mac=	Disabling Mac OS X paths.
-SUBST_FILES.mac=	src/core/StelFileMgr.cpp
-SUBST_STAGE.mac=	pre-configure
-SUBST_SED.mac=		-e 's,Q_OS_MAC,Q_XX_MAC,'
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_CCACHE=OFF
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_GPS=OFF
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_SHOWMYSKY=OFF
+
+LDFLAGS.SunOS+=	-lnsl -lsocket
+
+PLIST_VARS+=		desktop
 
 .include "../../mk/bsd.prefs.mk"
-.if !empty(MACHINE_PLATFORM:MNetBSD-5*)
-BUILDLINK_TRANSFORM+=	rm:-Wno-unused-but-set-parameter
-BUILDLINK_TRANSFORM+=	rm:-Wno-unused-but-set-variable
+
+.if ${OPSYS} != "Darwin"
+PLIST.desktop=		yes
 .endif
 
-# needs phonon (Qt phonon, not KDE's)
-CMAKE_ARGS+=	-DENABLE_SOUND:BOOL=FALSE
-
 .include "../../converters/libiconv/buildlink3.mk"
+.include "../../devel/cmake/build.mk"
 .include "../../devel/gettext-lib/buildlink3.mk"
-.include "../../graphics/png/buildlink3.mk"
+.include "../../devel/qt6-qttools/buildlink3.mk"
+.include "../../geography/qt6-qtpositioning/buildlink3.mk"
+.include "../../graphics/exiv2/buildlink3.mk"
 .include "../../graphics/hicolor-icon-theme/buildlink3.mk"
+.include "../../graphics/png/buildlink3.mk"
+.include "../../graphics/qt6-qtcharts/buildlink3.mk"
+.include "../../lang/python/pyversion.mk"
+.include "../../math/QXlsx/buildlink3.mk"
+# libc++ does not support std::from_chars for floats
+# https://github.com/llvm/llvm-project/issues/92711
+.if ${PKGSRC_COMPILER:Mclang}
+.include "../../math/fast_float/buildlink3.mk"
+.endif
+.include "../../math/nlopt/buildlink3.mk"
+.include "../../misc/indi/buildlink3.mk"
+.include "../../multimedia/qt6-qtmultimedia/buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
-.include "../../x11/qt4-libs/buildlink3.mk"
-.include "../../x11/qt4-tools/buildlink3.mk"
+.include "../../textproc/md4c/buildlink3.mk"
+.include "../../x11/qt6-qtserialport/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

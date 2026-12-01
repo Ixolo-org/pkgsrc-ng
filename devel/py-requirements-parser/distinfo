@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2026/07/01 08:11:56 adam Exp $
+
+BLAKE2s (requirements_parser-0.13.1.tar.gz) = 41620d9f14a6ab87dd05d7502699b5147ee73e19851fd5d70f35a8f35333ff5a
+SHA512 (requirements_parser-0.13.1.tar.gz) = ae065afdbf8290af44d8a605eeed66fe5111c7461a1a5d8b89c8f4be633d6d2aad472dad85b934a6c0dc23ca9e7a6a31c5c3864b488588b81d522f584e734dad
+Size (requirements_parser-0.13.1.tar.gz) = 22783 bytes

@@ -1,6 +1,6 @@
-$NetBSD: distinfo,v 1.4 2016/05/26 14:44:17 khorben Exp $
+$NetBSD: distinfo,v 1.18 2026/09/07 10:57:26 adam Exp $
 
-SHA1 (yara/v3.4.0.tar.gz) = 70756b291a08254de751726ee565cf454a1eb566
-RMD160 (yara/v3.4.0.tar.gz) = b683037083c93ff4f2cc5ad80632d2ff535ce8b1
-SHA512 (yara/v3.4.0.tar.gz) = 27286107882c70de6f2c227d5307fbaa97437f8bbb221d4f0fcb17c4935f65ef01e772c18a14eb814727ca1854f5e3f9f219771706d9f4a748ae9433f475d669
-Size (yara/v3.4.0.tar.gz) = 7642695 bytes
+BLAKE2s (yara_python-4.5.5.tar.gz) = fc7674fa16e956f51cc3209f06686d32d41cdd20e6571f10b7d75fe9de28d431
+SHA512 (yara_python-4.5.5.tar.gz) = fb73b52b22d5fc7b91eff6847e53ce794e18ca303687d237ebd805dcddc991c714d15c0103c856717004a07c5f1753c0b119dbfc07578679de823ff302276f8f
+Size (yara_python-4.5.5.tar.gz) = 39314 bytes
+SHA1 (patch-setup.py) = be89b56b193900004dabbdcaba2faf99fcb75173

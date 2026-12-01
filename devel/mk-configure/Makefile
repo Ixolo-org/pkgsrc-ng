@@ -1,19 +1,18 @@
-# $NetBSD: Makefile,v 1.20 2016/06/12 15:30:17 cheusov Exp $
-#
+# $NetBSD: Makefile,v 1.50 2025/03/30 21:10:42 wiz Exp $
 
-DISTNAME=	mk-configure-0.29.1
+DISTNAME=	mk-configure-0.40.0
 CATEGORIES=	devel
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=mk-configure/} \
-		http://mova.org/~cheusov/pub/mk-configure/
+MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=mk-configure/}
 
 MAINTAINER=	cheusov@NetBSD.org
-HOMEPAGE=	http://sourceforge.net/projects/mk-configure
+HOMEPAGE=	https://github.com/cheusov/mk-configure
 COMMENT=	Lightweight but powerful replacement for GNU autotools
 LICENSE=	modified-bsd
 
 DEPENDS+=	bmake-[0-9]*:../../devel/bmake
 
-USE_LANGUAGES=		c
+USE_LANGUAGES=		c c++
+USE_TOOLS=		makeinfo pax
 
 BUILD_TARGET=		all all-doc
 INSTALL_TARGET=		install install-doc
@@ -22,31 +21,39 @@ MAKE_PROGRAM=		${PREFIX}/bin/bmake
 
 MAKE_ENV+=		MANDIR=${PREFIX}/${PKGMANDIR} \
 			SYSCONFDIR=${PKG_SYSCONFDIR} \
-			BMAKE=${PREFIX}/bin/bmake
-MAKE_FLAGS=		PROG.awk=${AWK:Q}
+			BMAKE=${PREFIX}/bin/bmake \
+			USE_INSTALL=mkc_install \
+			USE_AWK=${AWK:Q} \
+			USE_ID=${ID:Q}
 
-AUTO_MKDIRS=		yes
+# Fix the build on NetBSD 9 since it passes .MAKE.LEVEL.ENV via MAKEFLAGS,
+# and the pkgsrc make doesn't allow this variable.
+MAKE_ENV+=		MAKEFLAGS=
+
+PLIST_SRC+=		${WRKDIR}/PLIST-addon
+PLIST_SRC+=		PLIST
 
 EGDIR=			share/examples/mk-configure
+INSTALLATION_DIRS=	${EGDIR}
 
 TEST_TARGET=		test
 
+post-build:
+	set -e; cd ${WRKSRC}/mk; \
+	${FIND} . -name 'mkc_imp.cc_*' -o -name 'mkc_imp.cxx_*' | \
+		${SED} "s;^\([.]/\)*;share/mk-configure/mk/;g" > ${WRKDIR}/PLIST-addon
+
 post-install:
-	cp -Rp ${WRKSRC}/examples/* ${DESTDIR}${PREFIX}/${EGDIR}
-	cp ${WRKSRC}/presentation/*.pdf ${DESTDIR}${PREFIX}/share/doc/mk-configure
+	cd ${WRKSRC}/examples && ${PAX} -wr * ${DESTDIR}${PREFIX}/${EGDIR}
+	${INSTALL_DATA} ${WRKSRC}/presentation/*.pdf \
+		${DESTDIR}${PREFIX}/share/doc/mk-configure
 
 .include "../../mk/bsd.prefs.mk"
 
 CHECK_PERMS_SKIP=	*/foobar.in */hello_world3.in */prog1.awk.in
 
-.if ${OPSYS} == SunOS && exists(/usr/xpg4/bin/awk)
-REPLACE_INTERPRETER+=	awk
-REPLACE.awk.old=	/usr/bin/awk
-REPLACE.awk.new=	/usr/xpg4/bin/awk
-REPLACE_FILES.awk=	mkc_check_version
-.endif
-
-.if ${OPSYS} != NetBSD && ${OPSYS} != FreeBSD && ${OPSYS} != OpenBSD && ${OPSYS} != DragonFly && ${OPSYS} != MirBSD
+.if ${OPSYS} != NetBSD && ${OPSYS} != FreeBSD && ${OPSYS} != OpenBSD && ${OPSYS} != DragonFly
+# non-BSD system
 DEPENDS+=	bmkdep-[0-9]*:../../devel/bmkdep
 .endif
 

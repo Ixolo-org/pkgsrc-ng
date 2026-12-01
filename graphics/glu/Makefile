@@ -1,22 +1,23 @@
-# $NetBSD: Makefile,v 1.62 2015/04/25 14:23:11 tnn Exp $
+# $NetBSD: Makefile,v 1.70 2023/08/24 11:35:49 wiz Exp $
 
-DISTNAME=	glu-9.0.0
-PKGREVISION=	2
+DISTNAME=	glu-9.0.3
 CATEGORIES=	graphics
-MASTER_SITES=	ftp://ftp.freedesktop.org/pub/mesa/glu/
-EXTRACT_SUFX=	.tar.bz2
+MASTER_SITES=	https://mesa.freedesktop.org/archive/glu/
+EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://cgit.freedesktop.org/mesa/glu/
-COMMENT=	GLU polygon tessellation facility for Mesa
+HOMEPAGE=	https://gitlab.freedesktop.org/mesa/glu
+COMMENT=	OpenGL Utility Library
 LICENSE=	sgi-free-software-b-v2.0
 
-GNU_CONFIGURE=	yes
-USE_LIBTOOL=	yes
 USE_TOOLS+=	pkg-config
 USE_LANGUAGES=	c c++
 
-PKGCONFIG_OVERRIDE+=	glu.pc.in
+PKGCONFIG_OVERRIDE_STAGE=	pre-install
+PKGCONFIG_OVERRIDE+=		output/meson-private/glu.pc
 
+.include "../../devel/meson/build.mk"
+.include "../../converters/libiconv/buildlink3.mk"
+.include "../../devel/zlib/buildlink3.mk"
 .include "../../graphics/MesaLib/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

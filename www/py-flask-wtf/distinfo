@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.13 2015/11/04 02:47:28 agc Exp $
+$NetBSD: distinfo,v 1.22 2026/04/26 10:20:16 wiz Exp $
 
-SHA1 (Flask-WTF-0.12.tar.gz) = ae22d907a3ed58bed2df80e09a07e86be27f409b
-RMD160 (Flask-WTF-0.12.tar.gz) = d8856771e92c7f3986b57ee6c5eb829a9e41e054
-SHA512 (Flask-WTF-0.12.tar.gz) = d9861a4fa6ace46fb2a632ff51777bc30af9b63c4f2a35cbe4a68a2777468eb7b6e1813ce331472458c05ce7069f73d998b4e9d3fd9d6ef56fc3abf0bb219a9e
-Size (Flask-WTF-0.12.tar.gz) = 247397 bytes
+BLAKE2s (flask_wtf-1.3.0.tar.gz) = 9812037103afcecadad3834155a0b48c7e886ab4d4f67653da26a439e02c4731
+SHA512 (flask_wtf-1.3.0.tar.gz) = 88c9e49f60e3d75c2d3c0bd7becf7b0cd61218daf58a511232041397620ce0f1af0b97737bf711b21466a55f0d922d85e66b9a2104cae98d0ae6dfa738384b14
+Size (flask_wtf-1.3.0.tar.gz) = 50414 bytes

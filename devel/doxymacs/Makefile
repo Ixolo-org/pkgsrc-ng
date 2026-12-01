@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.10 2013/02/17 19:17:58 dholland Exp $
+# $NetBSD: Makefile,v 1.28 2026/01/07 08:46:28 wiz Exp $
 #
 
 DISTNAME=	doxymacs-1.8.0
 PKGNAME=	${EMACS_PKGNAME_PREFIX}${DISTNAME}
-PKGREVISION=	3
+PKGREVISION=	18
 CATEGORIES=	devel
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=doxymacs/}
 
 MAINTAINER=	dsainty@NetBSD.org
-HOMEPAGE=	http://doxymacs.sourceforge.net/
+HOMEPAGE=	https://doxymacs.sourceforge.net/
 COMMENT=	Doxygen editing support for Emacs
 
 .include "../../editors/emacs/modules.mk"

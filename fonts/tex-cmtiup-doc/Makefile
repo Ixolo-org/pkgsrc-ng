@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.2 2016/06/16 03:57:27 markd Exp $
+# $NetBSD: Makefile,v 1.5 2026/02/10 08:29:04 markd Exp $
 
 DISTNAME=	cmtiup.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-2.1
-TEXLIVE_REV=	39728
+PKGNAME=	tex-${DISTNAME:S/./-/}-2.2
+TEXLIVE_REV=	77050
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/cmtiup
+HOMEPAGE=	https://ctan.org/pkg/cmtiup
 COMMENT=	Documentation for tex-cmtiup
 LICENSE=	lppl-1.3c
 

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2025/01/04 15:06:50 mef Exp $
+
+BLAKE2s (R/timeSeries_4041.111.tar.gz) = 9dd7aa2cb252064422ea8529c256e99648f296c871cf4d9a871beb559d5d9fa5
+SHA512 (R/timeSeries_4041.111.tar.gz) = 4c0ed98c378317de47db93c773efdb695c94d056294d54a8f3aadb9e67da4ead6ff1122d7b2a0fe32b7b1d920b73959a91d064f5e4d3fd65d74305f47c2421cc
+Size (R/timeSeries_4041.111.tar.gz) = 1339628 bytes

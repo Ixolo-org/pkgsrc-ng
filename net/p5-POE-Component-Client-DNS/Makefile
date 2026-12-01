@@ -1,13 +1,14 @@
-# $NetBSD: Makefile,v 1.18 2016/07/29 11:40:10 wen Exp $
+# $NetBSD: Makefile,v 1.29 2026/07/16 19:04:33 wiz Exp $
 #
 
 DISTNAME=	POE-Component-Client-DNS-1.054
 PKGNAME=	p5-${DISTNAME}
+PKGREVISION=	10
 CATEGORIES=	net perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=POE/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/POE-Component-Client-DNS/
+HOMEPAGE=	https://metacpan.org/release/POE-Component-Client-DNS
 COMMENT=	Non-blocking, concurrent DNS requests
 LICENSE=	${PERL5_LICENSE}
 

@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.12 2016/06/18 11:30:35 mef Exp $
+# $NetBSD: Makefile,v 1.15 2025/03/02 00:20:06 mef Exp $
 
-DISTNAME=	cflow-1.5
+DISTNAME=	cflow-1.7
 CATEGORIES=	devel
 MASTER_SITES=	${MASTER_SITE_GNU:=cflow/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.gnu.org/software/cflow/
+HOMEPAGE=	https://www.gnu.org/software/cflow/
 COMMENT=	Code-path flow analyzer for C
 LICENSE=	gnu-gpl-v3
 

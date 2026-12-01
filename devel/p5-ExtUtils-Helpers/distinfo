@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2016/09/15 13:15:16 mef Exp $
+$NetBSD: distinfo,v 1.8 2024/09/08 08:26:01 wiz Exp $
 
-SHA1 (ExtUtils-Helpers-0.026.tar.gz) = 1a8b0c9cfe9dfe3df7aadf91e29af8637a00bdd4
-RMD160 (ExtUtils-Helpers-0.026.tar.gz) = bd6d179eaa3c84d8d390559d76880ac47a103321
-SHA512 (ExtUtils-Helpers-0.026.tar.gz) = 372d801f43003c571758823a84bfe418876f1b48e3d8c35f888ca41469f6771a33aa30cf893a4c4a68ea62c6e8c8c6ab2ef44ee783dbf9f25e18bc0389359399
-Size (ExtUtils-Helpers-0.026.tar.gz) = 15099 bytes
+BLAKE2s (ExtUtils-Helpers-0.028.tar.gz) = 37033908e5b15cafcfc44b84e0024a973aa4c5c0f0d97d993b116dd53d96bcc7
+SHA512 (ExtUtils-Helpers-0.028.tar.gz) = 8a14258aadcce0e64a212637fb2275cad7ba771415f42eefe407f00f22f3f5c0d21ca5d33f0b19b865492e71a623373fa25b6bee69920824f8ab75646764745e
+Size (ExtUtils-Helpers-0.028.tar.gz) = 16620 bytes

@@ -1,30 +1,36 @@
-# $NetBSD: Makefile,v 1.39 2016/09/19 13:04:24 wiz Exp $
+# $NetBSD: Makefile,v 1.68 2026/05/14 16:41:26 ryoon Exp $
 
-DISTNAME=		nullmailer-1.13
-PKGREVISION=		3
+DISTNAME=		nullmailer-2.2
+PKGREVISION=		20
 CATEGORIES=		mail
 MASTER_SITES=		${HOMEPAGE:Q}
-DIST_SUBDIR=		${PKGNAME_NOREV}
 
 MAINTAINER=		schmonz@NetBSD.org
-HOMEPAGE=		http://untroubled.org/nullmailer/
+HOMEPAGE=		https://untroubled.org/nullmailer/
 COMMENT=		Simple relay-only mail transport agent
-
 LICENSE=		gnu-gpl-v2
 
-PKG_DESTDIR_SUPPORT=	destdir
+.include "../../mk/bsd.prefs.mk"
+.if ${INIT_SYSTEM} == "rc.d"
+DEPENDS+=		daemontools-[0-9]*:../../sysutils/daemontools
+.endif
 
 USE_LANGUAGES=		c c++
+USE_TOOLS+=		gmake
 GNU_CONFIGURE=		yes
 CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR}
-CONFIGURE_ARGS+=	--localstatedir=${VARBASE}/spool
+CONFIGURE_ARGS+=	--localstatedir=${VARBASE}
 CONFIGURE_ARGS+=	--bindir=${PREFIX}/libexec/nullmailer
 CONFIGURE_ARGS+=	--sbindir=${PREFIX}/libexec/nullmailer
 
+TEST_TARGET=		check
+USE_TOOLS+=		bash
+
+# Fails with C++14 default language.
+FORCE_CXX_STD=		c++03
+
 .include "../../mk/bsd.prefs.mk"
 
-NULLMAILER_GROUP?=	nullmail
-NULLMAILER_USER?=	nullmail
 PKG_GROUPS=		${NULLMAILER_GROUP}
 PKG_USERS=		${NULLMAILER_USER}:${NULLMAILER_GROUP}
 PKG_GROUPS_VARS=	NULLMAILER_GROUP
@@ -34,6 +40,7 @@ MAKE_ENV+=		NULLMAILER_GROUP=${NULLMAILER_GROUP}
 MAKE_ENV+=		NULLMAILER_USER=${NULLMAILER_USER}
 
 FILES_SUBST+=		VARBASE=${VARBASE}				\
+			PKGNAME=${PKGNAME}				\
 			NULLMAILER_GROUP=${NULLMAILER_GROUP}		\
 			NULLMAILER_USER=${NULLMAILER_USER}
 
@@ -50,12 +57,11 @@ SPECIAL_PERMS+=		libexec/nullmailer/nullmailer-queue		\
 			${NULLMAILER_USER} ${NULLMAILER_GROUP} 4555
 
 SUBST_CLASSES+=		paths
-SUBST_FILES.paths=	${WRKDIR}/mailer.conf ${WRKDIR}/nullmailer-daemon
+SUBST_STAGE.paths=	pre-configure
+SUBST_FILES.paths=	mailer.conf README.pkgsrc
 SUBST_FILES.paths+=	doc/nullmailer-send.8 doc/nullmailer-queue.8
-SUBST_SED.paths+=	-e 's,@PREFIX@,${PREFIX},g'
-SUBST_SED.paths+=	-e 's,@VARBASE@,${VARBASE},g'
-SUBST_SED.paths+=	-e 's,@PKG_SYSCONFDIR@,${PKG_SYSCONFDIR},g'
-SUBST_STAGE.paths=	post-configure
+SUBST_FILES.paths+=	test/functions.in
+SUBST_VARS.paths=	PREFIX VARBASE PKG_SYSCONFDIR RCD_SCRIPTS_DIR
 
 INSTALLATION_DIRS=	share/doc/${PKGBASE} share/examples/${PKGBASE}
 BUILD_DEFS+=		VARBASE
@@ -63,15 +69,14 @@ BUILD_DEFS+=		VARBASE
 .include "options.mk"
 
 post-extract:
-	${CP} ${FILESDIR}/mailer.conf ${WRKDIR}/mailer.conf
-	${CP} ${FILESDIR}/nullmailer-daemon ${WRKDIR}/nullmailer-daemon
+	${CP} ${FILESDIR}/mailer.conf ${WRKSRC}/
+	${CP} ${FILESDIR}/README.pkgsrc ${WRKSRC}/
 
 post-install:
 	cd ${WRKSRC} && ${INSTALL_DATA} AUTHORS BUGS COPYING ChangeLog	\
-		HOWTO NEWS README TODO ${DESTDIR}${PREFIX}/share/doc/nullmailer
-	${INSTALL_DATA} ${WRKDIR}/mailer.conf				\
-		${DESTDIR}${PREFIX}/share/examples/nullmailer/
-	${INSTALL_SCRIPT} ${WRKDIR}/nullmailer-daemon			\
-		${DESTDIR}${PREFIX}/libexec/nullmailer/
+		HOWTO NEWS README README.pkgsrc TODO			\
+		${DESTDIR}${PREFIX}/share/doc/${PKGBASE}/
+	${INSTALL_DATA} ${WRKSRC}/mailer.conf				\
+		${DESTDIR}${PREFIX}/share/examples/${PKGBASE}/
 
 .include "../../mk/bsd.pkg.mk"

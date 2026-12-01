@@ -1,15 +1,25 @@
-# $NetBSD: Makefile,v 1.7 2015/05/30 10:37:38 wen Exp $
-
-CATEGORIES=	math
-MASTER_SITES=	${MASTER_SITE_R_CRAN:=contrib/}
-
-MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	${R_HOMEPAGE_BASE}/zoo/
-COMMENT=	S3 Infrastructure for Regular and Irregular Time Series
-LICENSE=	gnu-gpl-v2 OR gnu-gpl-v3
+# $NetBSD: Makefile,v 1.20 2026/06/12 12:51:57 mef Exp $
 
 R_PKGNAME=	zoo
-R_PKGVER=	1.7-12
+R_PKGVER=	1.8-15
+
+MAINTAINER=	pkgsrc-users@NetBSD.org
+COMMENT=	S3 infrastructure for regular and irregular time series
+LICENSE=	gnu-gpl-v2 OR gnu-gpl-v3
+
+# Packages suggested but not available:
+#   'AER', 'fts', 'mondate', 'stinepack', 'strucchange', 'tis'
+
+TEST_DEPENDS+=	R-chron-[0-9]*:../../math/R-chron
+TEST_DEPENDS+=	R-coda-[0-9]*:../../math/R-coda
+TEST_DEPENDS+=	R-ggplot2-[0-9]*:../../graphics/R-ggplot2
+TEST_DEPENDS+=	R-scales-[0-9]*:../../graphics/R-scales
+TEST_DEPENDS+=	R-timeDate-[0-9]*:../../time/R-timeDate
+TEST_DEPENDS+=	R-timeSeries-[0-9]*:../../finance/R-timeSeries
+TEST_DEPENDS+=	R-tseries-[0-9]*:../../finance/R-tseries
+TEST_DEPENDS+=	R-xts-[0-9]*:../../math/R-xts
+
+USE_LANGUAGES=	c
 
 .include "../../math/R/Makefile.extension"
 .include "../../mk/bsd.pkg.mk"

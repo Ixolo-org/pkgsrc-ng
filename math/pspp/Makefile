@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.78 2016/08/03 10:23:07 adam Exp $
-#
+# $NetBSD: Makefile,v 1.127 2026/09/02 19:03:24 wiz Exp $
 
 DISTNAME=	pspp-0.6.2
-PKGREVISION=	32
+PKGREVISION=	78
 CATEGORIES=	math
 MASTER_SITES=	${MASTER_SITE_GNU:=pspp/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.gnu.org/software/pspp/
+HOMEPAGE=	https://www.gnu.org/software/pspp/
 COMMENT=	Program for statistical analysis of sampled data
 LICENSE=	gnu-gpl-v3
 
@@ -20,13 +19,12 @@ CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR:Q}
 .include "options.mk"
 
 PKG_SYSCONFSUBDIR=	pspp
-EGDIR=		${PREFIX}/share/examples/pspp
-CONF_FILES=	${EGDIR}/devices ${PKG_SYSCONFDIR}/devices
-INFO_FILES=	YES
+EGDIR=			${PREFIX}/share/examples/pspp
+CONF_FILES=		${EGDIR}/devices ${PKG_SYSCONFDIR}/devices
+INFO_FILES=		YES
 
 TEST_TARGET=	check
 
-USE_NCURSES=	yes
 # we only want the charset.alias file, so no buildlinkery for libiconv
 DEPENDS+=       libiconv-[0-9]*:../../converters/libiconv
 .include "../../devel/ncurses/buildlink3.mk"

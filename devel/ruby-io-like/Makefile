@@ -1,11 +1,14 @@
-# $NetBSD: Makefile,v 1.3 2013/04/06 12:08:39 rodent Exp $
+# $NetBSD: Makefile,v 1.6 2025/06/08 16:41:07 taca Exp $
 
-DISTNAME=	io-like-0.3.0
+DISTNAME=	io-like-0.4.0
 CATEGORIES=	devel
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://io-like.rubyforge.org/
+HOMEPAGE=	https://github.com/javanthropus/io-like
 COMMENT=	Functionality of an IO object to any class
+LICENSE=	mit
+
+USE_LANGUAGES=	# none
 
 .include "../../lang/ruby/gem.mk"
 .include "../../mk/bsd.pkg.mk"

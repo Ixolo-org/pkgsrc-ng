@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.10 2016/06/05 12:05:03 mef Exp $
+$NetBSD: distinfo,v 1.14 2026/01/31 01:36:15 wen Exp $
 
-SHA1 (ExtUtils-F77-1.20.tar.gz) = 138da2c937bde0b9488d6900e2ffc20b10c4af51
-RMD160 (ExtUtils-F77-1.20.tar.gz) = 61d1b69fdec18d7324cbbb982adf8a5fdbcc97e1
-SHA512 (ExtUtils-F77-1.20.tar.gz) = 0d7cf351d84676d3dea2ec781b1e230ab4a737d34de4c15c5045603ac6e6e411b5d9b235e68bb9ba0552cc4de0ea67c8355c160840b3205429802ea1569f0400
-Size (ExtUtils-F77-1.20.tar.gz) = 12201 bytes
+BLAKE2s (ExtUtils-F77-1.26.tar.gz) = 66a5423d25d0f5b2d316992b3171a6533bd7bd1813a656d891d56a4ed66235e7
+SHA512 (ExtUtils-F77-1.26.tar.gz) = ed95922f261f3e4e917c06fc73a4ed2eee3501065d38587414a81a62aba4232a75e9045fd6890a55ece1808a0eb9af51d103ace2478684f3e5e8f017dbb975b0
+Size (ExtUtils-F77-1.26.tar.gz) = 13141 bytes

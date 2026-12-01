@@ -1,10 +1,11 @@
-@comment $NetBSD: PLIST,v 1.2 2016/06/13 12:03:01 wiz Exp $
-${PYSITELIB}/${EGG_INFODIR}/PKG-INFO
-${PYSITELIB}/${EGG_INFODIR}/SOURCES.txt
-${PYSITELIB}/${EGG_INFODIR}/dependency_links.txt
-${PYSITELIB}/${EGG_INFODIR}/not-zip-safe
-${PYSITELIB}/${EGG_INFODIR}/pbr.json
-${PYSITELIB}/${EGG_INFODIR}/top_level.txt
-${PYSITELIB}/decorator.py
-${PYSITELIB}/decorator.pyc
-${PYSITELIB}/decorator.pyo
+@comment $NetBSD: PLIST,v 1.5 2026/05/20 12:54:26 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE.txt
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/decorator/__init__.py
+${PYSITELIB}/decorator/__init__.pyc
+${PYSITELIB}/decorator/__init__.pyi
+${PYSITELIB}/decorator/__init__.pyo
+${PYSITELIB}/decorator/py.typed

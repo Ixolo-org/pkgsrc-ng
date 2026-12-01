@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2015/11/03 03:27:32 agc Exp $
+$NetBSD: distinfo,v 1.10 2023/10/27 04:44:02 pho Exp $
 
-SHA1 (cmdargs-0.10.13.tar.gz) = e9477122ccea8d2e0d77d961b191932b2f3e018e
-RMD160 (cmdargs-0.10.13.tar.gz) = 52ec121615ce553d7dbeb22c3c60b9383c0c16ff
-SHA512 (cmdargs-0.10.13.tar.gz) = d4d0b93ca19b9ecdcea472b38b836c254a5e8a5ffe488c95d98f16395579483993fe0f7266d80771b85f1ed4683e34a6a3b493fe8e23595c1ba4db68a8daa0df
-Size (cmdargs-0.10.13.tar.gz) = 64008 bytes
+BLAKE2s (cmdargs-0.10.22.tar.gz) = 835832c3365340749df117beb8c633599c5f19b2edb4dea6834ef70ecba9d3f4
+SHA512 (cmdargs-0.10.22.tar.gz) = 571d9584769fdb5bb77a57607c2f432b365604a2ca2e9b5c044c319499004f7fcb12f2f6e61091a245f1bf6a5d321d38ade1a54d5bc86831136fa85b9b898faa
+Size (cmdargs-0.10.22.tar.gz) = 65154 bytes

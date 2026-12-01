@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2023/01/25 04:21:42 pho Exp $
+
+BLAKE2s (network-uri-2.6.4.2.tar.gz) = 49557f63a6de401369adcb5cc297cbbbcea8b094a2ea5a7f54b0b9a260a61b0f
+SHA512 (network-uri-2.6.4.2.tar.gz) = 999e94a3053a101d1dc737a26ff93f832040365e949805b1ff5327ade9ab63d20f686c9f1bb3544d6d22c7c6d0b10bfcb64b30aa226d74ed6ad8bbb28fce6c0f
+Size (network-uri-2.6.4.2.tar.gz) = 31309 bytes

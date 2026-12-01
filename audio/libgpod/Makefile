@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.49 2016/08/03 10:22:08 adam Exp $
+# $NetBSD: Makefile,v 1.102 2026/09/02 19:00:54 wiz Exp $
 
-DISTNAME=	libgpod-0.8.2
-PKGREVISION=	26
+DISTNAME=	libgpod-0.8.3
+PKGREVISION=	27
 CATEGORIES=	audio
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=gtkpod/}
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	srp@tworoads.net
-HOMEPAGE=	http://www.gtkpod.org/wiki/Libgpod
+HOMEPAGE=	https://sourceforge.net/projects/gtkpod/
 COMMENT=	Library for accessing iPod onboard databases, playlists, etc
 LICENSE=	gnu-lgpl-v2
 
@@ -17,6 +17,11 @@ USE_LIBTOOL=		yes
 USE_PKGLOCALEDIR=	yes
 USE_TOOLS+=		gmake intltool msgfmt pkg-config
 GNU_CONFIGURE=		yes
+
+.include "../../mk/compiler.mk"
+.if !empty(CC_VERSION:Mgcc-14.*) || !empty(CC_VERSION:Mgcc-15.*)
+CFLAGS+=	-Wno-error=incompatible-pointer-types
+.endif
 
 .include "../../mk/bsd.prefs.mk"
 

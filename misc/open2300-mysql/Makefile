@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.15 2013/03/02 20:33:29 wiz Exp $
+# $NetBSD: Makefile,v 1.17 2021/06/23 20:33:13 nia Exp $
 #
 
 PKGNAME=	${DISTNAME:S/-/-mysql-/}
-PKGREVISION=	3
+PKGREVISION=	4
 COMMENT=	WS 23xx weather station MySQL support
 LICENSE=	gnu-gpl-v2
 
-BUILD_TARGET=	mysql2300
-INSTALL_TARGET=	install-mysql
+BUILD_TARGET=		mysql2300
+INSTALL_TARGET=		install-mysql
 INSTALLATION_DIRS+=	bin
 
 LIBS+=		-lmysqlclient

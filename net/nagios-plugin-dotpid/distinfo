@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/04 00:35:13 agc Exp $
+$NetBSD: distinfo,v 1.12 2022/02/03 08:03:58 wiz Exp $
 
-SHA1 (check_dotpid-0.4.tgz) = c75715fc43c9bc11070f9c60fec13845dc4747ac
-RMD160 (check_dotpid-0.4.tgz) = 5daa58b9d4bae6cf59010bb652e5441a58cea52e
-SHA512 (check_dotpid-0.4.tgz) = 8a1816a0a5934ee80a035924a2dc0c5b374102b37bec14087b271e01c505c9149037c74590e86ac6b46d88b8be5b922a42e8958ebd28e2a0ac8dbcc6d73910c8
-Size (check_dotpid-0.4.tgz) = 2258 bytes
+BLAKE2s (check_dotpid-0.7.tgz) = 190550f967fcd539b4d67def7e4e8466990f2fa80dca69c2b2ae92e505bd72e1
+SHA512 (check_dotpid-0.7.tgz) = deaf78644bc700cd78fd925a53200f51f93f925553c5fdd7d0cd782a148c21cb128d092f07d8b90088c2ecf8be969f9ab20ab46a6ba354711319b4ebba6c5426
+Size (check_dotpid-0.7.tgz) = 2567 bytes

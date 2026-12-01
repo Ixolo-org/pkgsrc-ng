@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.3 2016/06/16 04:06:01 markd Exp $
+$NetBSD: distinfo,v 1.12 2022/04/08 05:28:02 markd Exp $
 
-SHA1 (tex-cjk-gs-integrate-39391/cjk-gs-integrate.doc.tar.xz) = 552066a7e0e5659721298ca754c934072ff114cb
-RMD160 (tex-cjk-gs-integrate-39391/cjk-gs-integrate.doc.tar.xz) = bba12e08d9116c6b2204480a6e3366338319aea1
-SHA512 (tex-cjk-gs-integrate-39391/cjk-gs-integrate.doc.tar.xz) = b12d4e6a6f40f3fa9e3375ce8e8a91d7b6c5bdb0922771054450aefeb7656e8d78e44d306f96dbdebd82c5777cd95539285bcc963b5e90ce3476e0707dd30ece
-Size (tex-cjk-gs-integrate-39391/cjk-gs-integrate.doc.tar.xz) = 10660 bytes
+BLAKE2s (cjk-gs-integrate.doc.r59705.tar.xz) = 20bae1a763071d69760d8d654ae4bfe50fba09c3cc5f608310343283a27a2187
+SHA512 (cjk-gs-integrate.doc.r59705.tar.xz) = c1165f2ecd08b279cd0d0b028682eecbb3953659426a1885bbe5aab9838a90107c576a3b9bf80b0d54dbe3fc438c8af8a8c82f5faf79052c37d2c5e85ea9ae42
+Size (cjk-gs-integrate.doc.r59705.tar.xz) = 13400 bytes

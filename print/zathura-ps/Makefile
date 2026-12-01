@@ -1,19 +1,23 @@
-# $NetBSD: Makefile,v 1.3 2016/08/03 10:23:20 adam Exp $
-#
+# $NetBSD: Makefile,v 1.48 2026/09/02 19:04:13 wiz Exp $
 
-DISTNAME=	zathura-ps-0.2.3
+DISTNAME=	zathura-ps-2026.02.03
 PKGREVISION=	2
 CATEGORIES=	print
-MASTER_SITES=	http://pwmt.org/projects/zathura-ps/download/
+MASTER_SITES=	https://pwmt.org/projects/zathura-ps/download/
+EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	leot@NetBSD.org
-HOMEPAGE=	http://pwmt.org/projects/zathura-ps/
+HOMEPAGE=	https://pwmt.org/projects/zathura-ps/
 COMMENT=	Add PS support to zathura using libspectre library
 LICENSE=	zlib
 
-USE_TOOLS+=	pkg-config gmake
-USE_LIBTOOL=	yes
+USE_TOOLS+=	pkg-config
 
+USE_CC_FEATURES+=	c17
+
+PYTHON_FOR_BUILD_ONLY=	tool
+
+.include "../../devel/meson/build.mk"
 .include "../../graphics/cairo/buildlink3.mk"
 .include "../../print/libspectre/buildlink3.mk"
 .include "../../print/zathura/buildlink3.mk"

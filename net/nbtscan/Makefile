@@ -1,17 +1,15 @@
-# $NetBSD: Makefile,v 1.15 2014/11/23 00:05:30 dholland Exp $
-#
+# $NetBSD: Makefile,v 1.18 2026/08/03 13:12:30 wiz Exp $
 
 DISTNAME=	nbtscan-1.5.1
 PKGREVISION=	2
 CATEGORIES=	net
 MASTER_SITES=	http://www.inetcat.net/software/
 
-PATCHFILES=	nbtscan-jumbo-patch-20141122.gz
-PATCH_SITES=	http://www.NetBSD.org/~dholland/patchkits/nbtscan/
-PATCH_DIST_STRIP= -p1
+PATCHFILES=		nbtscan-jumbo-patch-20141122.gz
+PATCH_SITES=		http://www.NetBSD.org/~dholland/patchkits/nbtscan/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.inetcat.net/software/nbtscan.html
+#HOMEPAGE=	http://www.inetcat.net/software/nbtscan.html
 COMMENT=	NetBIOS name network scanner
 
 GNU_CONFIGURE=	yes

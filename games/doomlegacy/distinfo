@@ -1,0 +1,8 @@
+$NetBSD: distinfo,v 1.15 2025/05/19 12:21:27 micha Exp $
+
+BLAKE2s (doomlegacy_1.48.18_common.zip) = 621f0ad2f941ce1def6a964d61e38c02f76ebfe62fa21cc4670148c159799996
+SHA512 (doomlegacy_1.48.18_common.zip) = 36235e52ec553b7b280485c725fb5a25759e04b4ecef7be472323d770c500ac3c22c628dbb0bc1a87bcb89d40bb7c0a98ae2e3f288f64617a31acb3c98280362
+Size (doomlegacy_1.48.18_common.zip) = 1104556 bytes
+BLAKE2s (doomlegacy_1.48.18_source.tar.bz2) = f51d5912f62b089b3bdcd6704dfa79c9c3017c157b342f9069756de6985b2057
+SHA512 (doomlegacy_1.48.18_source.tar.bz2) = aa7945edacf094cdb50b5acf457b28a3c1701304fa9416df0152723d0ecc8d56169e4cdd31b92c0cbd643f94f9a6918532d5ada0aac96474cc848364562bcdd5
+Size (doomlegacy_1.48.18_source.tar.bz2) = 2803672 bytes

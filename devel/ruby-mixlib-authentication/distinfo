@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 03:29:25 agc Exp $
+$NetBSD: distinfo,v 1.10 2021/10/26 10:19:37 nia Exp $
 
-SHA1 (mixlib-authentication-1.3.0.gem) = 7934fa936c10cfb1d515103c1ff6e5a1d4a9e3a7
-RMD160 (mixlib-authentication-1.3.0.gem) = 96574369dd5c2658e0341bbab8290cad5d941c9b
-SHA512 (mixlib-authentication-1.3.0.gem) = d5cb5c45976639c93f0a28b081e677e19d0aa0b204fa3e6f36dfc10b4721c571e1159f7fcce989e302597a5e24274ff9a71a6c3fe69eb7db65d41fb58353c3a5
-Size (mixlib-authentication-1.3.0.gem) = 19456 bytes
+BLAKE2s (mixlib-authentication-3.0.10.gem) = de831eac377194885abf6caead6e7662b32483efd691963dcc4809ef774a2f17
+SHA512 (mixlib-authentication-3.0.10.gem) = 9566f680a699b573bdf6eea074827d4e9fadb01e5b1014ba7e893ba8a56a0acadd007fe680e401e52d1a16566e3b975b2659dda703baeb9d693cb0488dfad01b
+Size (mixlib-authentication-3.0.10.gem) = 15872 bytes

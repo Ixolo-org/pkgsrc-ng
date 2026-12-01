@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2026/02/02 08:05:19 adam Exp $
+
+BLAKE2s (SDL3_image-3.4.0.tar.gz) = 0b3a2ae27ccfa576d0aeafafad7b181f287e2f2f90c9a6540973f61867827b79
+SHA512 (SDL3_image-3.4.0.tar.gz) = 3a0e9bebc961daeafbab2dafc628c204fea7ac7b336f1db6e7d1ef0c2a80849150096d8b9886eabcf4393dec0b3b88b8f1049e9459a90eb984d04026a3a88bff
+Size (SDL3_image-3.4.0.tar.gz) = 11133814 bytes

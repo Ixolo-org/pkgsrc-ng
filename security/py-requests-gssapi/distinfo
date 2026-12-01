@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2025/10/30 15:24:40 adam Exp $
+
+BLAKE2s (requests_gssapi-1.4.0.tar.gz) = 69fe26de7d3d3e196bee3de0f4c5f4357a5036634cd1928c24057923dc8b7fcd
+SHA512 (requests_gssapi-1.4.0.tar.gz) = ea009fa2776beb7a4f1fcc743f132d91c2b31e99c5179b7d1b0b3aa980c524d27973f79ceeffd8fb2d5b4a1b05e9ea384e5db81e7e3002750192d754240e4bc3
+Size (requests_gssapi-1.4.0.tar.gz) = 19090 bytes

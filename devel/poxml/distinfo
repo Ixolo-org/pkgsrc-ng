@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/03 03:29:03 agc Exp $
+$NetBSD: distinfo,v 1.15 2026/09/06 11:02:45 markd Exp $
 
-SHA1 (poxml-4.14.3.tar.xz) = 3a03eab572698f2dfe4d7c29cf1aeac2cf560712
-RMD160 (poxml-4.14.3.tar.xz) = 4dd66d0c6dabd38d937e54304bca0067e882e949
-SHA512 (poxml-4.14.3.tar.xz) = 630f6c30c3d3b7bb98b833963235e03b0f71e4d9dba20e3f4c1463e909b9ea4e9e49d152151e4c289465213099fe08c6b82d04f611475f2fbad91adef1211a08
-Size (poxml-4.14.3.tar.xz) = 31396 bytes
+BLAKE2s (poxml-26.08.0.tar.xz) = 79d5981f835bdafba416fceaaea2922a65f2dac8dbb1a3c6099b02ef9423cfa7
+SHA512 (poxml-26.08.0.tar.xz) = d24fda58c50cbf3ab011a3a2f21356e22dbbdf0e6d9f854ed203840ca78be15800587aedeeb525299853560c7a09a00f841bfea708597a56a14e886bf55019f7
+Size (poxml-26.08.0.tar.xz) = 45212 bytes

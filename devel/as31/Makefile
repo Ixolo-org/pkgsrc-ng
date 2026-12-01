@@ -1,28 +1,20 @@
-# $NetBSD: Makefile,v 1.21 2013/04/06 12:03:59 rodent Exp $
+# $NetBSD: Makefile,v 1.25 2025/11/22 17:28:37 wiz Exp $
 
-DISTNAME=	asm.8051
-PKGNAME=	as31-19900126
-PKGREVISION=	2
+DISTNAME=	as31_${PKGVERSION_NOREV}.orig
+PKGNAME=	as31-2.3.1
 CATEGORIES=	devel
-MASTER_SITES=	ftp://ftp.uu.net/usenet/comp.sources.misc/volume10/
-EXTRACT_SUFX=	.Z
+# The actual master site (see HOMEPAGE) uses a strange URL scheme
+# that pkgsrc struggles to understand, so use Debian's mirror of
+# the original sources.
+MASTER_SITES=	${MASTER_SITE_DEBIAN:=pool/main/a/as31/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
+#HOMEPAGE=	http://wiki.erazor-zone.de/_media/wiki:projects:linux:as31
 COMMENT=	8031/8051 assembler
+LICENSE=	modified-bsd # assumed, they say "BSD license"
 
-WRKSRC=		${WRKDIR}
-EXTRACT_CMD=	${GZCAT} $$extract_file | \
-		${SED} '1,/^.! \/bin\/sh/d' | ${SH}
-USE_TOOLS+=	yacc
-MAKE_FILE=	makefile
-BUILD_TARGET=	as31
-MAKE_JOBS_SAFE=	no
-
-INSTALLATION_DIRS=	bin ${PKGMANDIR}/man1
-
-do-install:
-	${INSTALL_PROGRAM} ${WRKSRC}/as31 ${DESTDIR}${PREFIX}/bin/as31
-	${INSTALL_DATA} ${WRKSRC}/as31.man \
-		${DESTDIR}${PREFIX}/${PKGMANDIR}/man1/as31.1
+WRKSRC=		${WRKDIR}/${PKGNAME_NOREV}
+USE_TOOLS+=	bison
+GNU_CONFIGURE=	yes
 
 .include "../../mk/bsd.pkg.mk"

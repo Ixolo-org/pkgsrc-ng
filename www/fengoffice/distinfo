@@ -1,10 +1,9 @@
-$NetBSD: distinfo,v 1.25 2015/11/04 02:46:53 agc Exp $
+$NetBSD: distinfo,v 1.32 2026/02/11 08:18:58 taca Exp $
 
-SHA1 (fengoffice_3.2.2.1.zip) = dc5b947cf52cdd40ef97ac645255220c7a958a11
-RMD160 (fengoffice_3.2.2.1.zip) = 774c6273d00fff4a0ba768faac5f02ff9cdef193
-SHA512 (fengoffice_3.2.2.1.zip) = 07e77138f0d4419d85057771a49f67853de0a7608154263820ebec6a473da107918d159e7570fd747463fb94935b20009f7d5f6cc043a5592af20ee62064d1cf
-Size (fengoffice_3.2.2.1.zip) = 13937297 bytes
+BLAKE2s (fengoffice-3.11.13.11.tar.gz) = e1da96271536590e55aadece1e150ea6a24c857070082c02662fa370390e8657
+SHA512 (fengoffice-3.11.13.11.tar.gz) = 5e2206413ce8f89b84412431e3a3645e03545591570bfd6d6c0689be3c62c8e2fa4293c11afc0cebc323969da641db88079601a1f6e4c46f87d872f1d7cc68d8
+Size (fengoffice-3.11.13.11.tar.gz) = 17061524 bytes
 SHA1 (patch-aa) = 0162718439c36bbc4c867c943b78854f863929c5
 SHA1 (patch-ac) = 10cdae0fe56a08d0f04e4071ba2eb82112495fe5
 SHA1 (patch-ag) = 03f09610de1c7fd41641d4f08eb72876d82b2bbf
-SHA1 (patch-plugins_mail_application_helpers_MailUtilities.class.php) = 54988cf29233407ecb4dd1a06c05d2dd4bac444e
+SHA1 (patch-plugins_mail_application_helpers_MailUtilities.class.php) = 93741e3264a6e3233bf67bb01f12099f5e809eef

@@ -1,19 +1,22 @@
-# $NetBSD: Makefile,v 1.16 2016/09/11 17:03:29 taca Exp $
+# $NetBSD: Makefile,v 1.37.2.4 2026/11/20 14:02:29 maya Exp $
+#
+# when updating this, please run 'make upload'
 
 DISTNAME=		wordpress-${VERSION}-ja
 PKGNAME=		${PHP_PKG_PREFIX}-ja-wordpress-${VERSION}
-VERSION=		4.5.3
+VERSION=		7.0.9
 CATEGORIES=		www
 MASTER_SITES=		https://ja.wordpress.org/
 
 MAINTAINER=		ryoon@NetBSD.org
-HOMEPAGE=		http://ja.wordpress.org/
+HOMEPAGE=		https://ja.wordpress.org/
 COMMENT=		Blogging tool written in php (Localized for Japanese)
 LICENSE=		gnu-gpl-v2
+#DIST_SUBDIR=		php-ja-wordpress-20260924
 
 USE_TOOLS+=		pax
 
-PHP_VERSIONS_ACCEPTED=	56
+PHP_VERSIONS_ACCEPTED=	74 82 83 84 85
 
 .include "../../mk/bsd.prefs.mk"
 .include "../../lang/php/phpversion.mk"
@@ -31,7 +34,7 @@ BUILD_DEFS+=		WWW_USER WWW_GROUP APACHE_USER APACHE_GROUP
 EGDIR=			${PREFIX}/share/examples/ja-wordpress
 DOCDIR=			${PREFIX}/share/doc/ja-wordpress
 WPHOME=			${PREFIX}/share/ja-wordpress
-MESSAGE_SUBST+=		PKG_PHP_MAJOR_VERS=${PKG_PHP_MAJOR_VERS}
+FILES_SUBST+=		WPHOME=${WPHOME}
 MESSAGE_SUBST+=		DOCDIR=${DOCDIR}
 
 CONF_FILES+=		${EGDIR}/ja-wordpress.conf ${PKG_SYSCONFDIR}/ja-wordpress.conf
@@ -42,15 +45,28 @@ OWN_DIRS_PERMS+=	${WPHOME}/wp-content/uploads \
 
 INSTALLATION_DIRS+=	${DOCDIR} ${WPHOME} ${EGDIR}
 
-DEPENDS+=		${PHP_PKG_PREFIX}-mysql>=4.3.3:../../databases/php-mysql
+DEPENDS+=		${PHP_PKG_PREFIX}-mysqli>=${PHP_BASE_VERS}:../../databases/php-mysqli
+DEPENDS+=		${PHP_PKG_PREFIX}-gd>=${PHP_BASE_VERS}:../../graphics/php-gd
+DEPENDS+=		${PHP_PKG_PREFIX}-curl>=${PHP_BASE_VERS}:../../www/php-curl
+DEPENDS+=		${PHP_PKG_PREFIX}-zip>=${PHP_BASE_VERS}:../../archivers/php-zip
+DEPENDS+=		${PHP_PKG_PREFIX}-zlib>=${PHP_BASE_VERS}:../../archivers/php-zlib
 
-do-configure:
-	${SED} -e "s:@WPHOME@:${WPHOME}:g" <${FILESDIR}/wordpress.conf >${WRKDIR}/ja-wordpress.conf
+SUBST_CLASSES+=		conf
+SUBST_MESSAGE.conf=	Fixing pathnames in configuration file.
+SUBST_STAGE.conf=	pre-configure
+SUBST_FILES.conf=	../ja-wordpress.conf
+SUBST_VARS.conf=	WPHOME
+.if !empty(PKG_OPTIONS:Map-php) && ${PKG_APACHE} == "apache24"
+SUBST_SED.conf+=	-e "/Order allow,deny/d"
+SUBST_SED.conf+=	-e "s,Allow from all,Require all granted,g"
+.endif
+
+post-extract:
+	${CP} ${FILESDIR}/wordpress.conf ${WRKDIR}/ja-wordpress.conf
 
 do-install:
 	${INSTALL_DATA} ${WRKSRC}/readme.html ${DESTDIR}${DOCDIR}
 	${INSTALL_DATA} ${WRKSRC}/license.txt ${DESTDIR}${DOCDIR}
-
 	${INSTALL_DATA} ${WRKSRC}/wp-config-sample.php ${DESTDIR}${EGDIR}
 	${INSTALL_DATA} ${WRKDIR}/ja-wordpress.conf ${DESTDIR}${EGDIR}
 

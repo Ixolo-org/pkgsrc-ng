@@ -1,19 +1,36 @@
-# $NetBSD: Makefile,v 1.3 2016/08/03 10:22:10 adam Exp $
+# $NetBSD: Makefile,v 1.51 2026/09/02 19:01:35 wiz Exp $
 
-USE_GTK_VERSION=		2
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # py-gtk2
-
-PKGREVISION= 1
-.include "Makefile.common"
+DISTNAME=	libappindicator-12.10.0
+PKGREVISION=	33
+CATEGORIES=	devel
+MASTER_SITES=	https://launchpad.net/libappindicator/12.10/12.10.0/+download/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://launchpad.net/libappindicator/
 COMMENT=	Allow applications to export a menu into the panel
+LICENSE=	gnu-lgpl-v3 AND gnu-lgpl-v2.1
+
+CONFLICTS+=	libappindicator3-[0-9]*
+SUPERSEDES+=	libappindicator3-[0-9]*
+
+EXTRACT_USING=	gtar
+GNU_CONFIGURE=	yes
+USE_LIBTOOL=	yes
+USE_TOOLS+=	gmake pkg-config
+
+PKGCONFIG_OVERRIDE+=	bindings/mono/appindicator-sharp-0.1.pc.in
+PKGCONFIG_OVERRIDE+=	src/appindicator3-0.1.pc.in
+PKGCONFIG_OVERRIDE+=	src/appindicator-0.1.pc.in
+
+BUILDLINK_TRANSFORM+=	rm:-Werror
+
+CONFIGURE_ARGS+=	--with-gtk=3
+
+CFLAGS+=	-Wno-incompatible-pointer-types
 
 .include "../../devel/libindicator/buildlink3.mk"
-.include "../../devel/libdbusmenu-gtk/buildlink3.mk"
-.include "../../devel/glib2/buildlink3.mk"
-.include "../../devel/py-gobject/buildlink3.mk"
+.include "../../devel/libdbusmenu-gtk3/buildlink3.mk"
 .include "../../sysutils/dbus-glib/buildlink3.mk"
-.include "../../x11/gtk2/buildlink3.mk"
-.include "../../x11/py-gtk2/buildlink3.mk"
+.include "../../lang/python/extension.mk"
+.include "../../x11/gtk3/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

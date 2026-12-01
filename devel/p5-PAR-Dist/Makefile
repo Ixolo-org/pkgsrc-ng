@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.31 2016/06/08 19:23:20 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.46 2026/07/16 19:03:03 wiz Exp $
 
-DISTNAME=	PAR-Dist-0.49
+DISTNAME=	PAR-Dist-0.53
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	2
+PKGREVISION=	3
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=PAR/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/PAR-Dist/
+HOMEPAGE=	https://metacpan.org/dist/PAR-Dist
 COMMENT=	Perl module toolkit to create and manipulate PAR distributions
 LICENSE=	${PERL5_LICENSE}
 
@@ -19,10 +18,7 @@ DEPENDS+=	p5-libwww-[0-9]*:../../www/p5-libwww
 USE_LANGUAGES=		# empty
 PERL5_PACKLIST=		auto/PAR/Dist/.packlist
 
-PKG_OPTIONS_VAR=	PKG_OPTIONS.p5-PAR-Dist
-PKG_SUPPORTED_OPTIONS+=	# empty
-PKG_SUGGESTED_OPTIONS+=	# empty
-
+PKG_OPTIONS_VAR=		PKG_OPTIONS.p5-PAR-Dist
 PKG_OPTIONS_REQUIRED_GROUPS=	YAML
 PKG_OPTIONS_GROUP.YAML=		YAML LibYAML YAML-Tiny
 PKG_SUGGESTED_OPTIONS=		LibYAML
@@ -30,11 +26,11 @@ PKG_SUGGESTED_OPTIONS=		LibYAML
 .include "../../mk/bsd.options.mk"
 
 .if !empty(PKG_OPTIONS:MYAML-Tiny)
-BUILD_DEPENDS+=	p5-YAML-Tiny>=1.25:../../textproc/p5-YAML-Tiny
+TOOL_DEPENDS+=	p5-YAML-Tiny>=1.25:../../textproc/p5-YAML-Tiny
 .elif !empty(PKG_OPTIONS:MLibYAML)
-BUILD_DEPENDS+=	p5-YAML-LibYAML>=0.03:../../textproc/p5-YAML-LibYAML
+TOOL_DEPENDS+=	p5-YAML-LibYAML>=0.03:../../textproc/p5-YAML-LibYAML
 .elif !empty(PKG_OPTIONS:MYAML)
-BUILD_DEPENDS+=	p5-YAML>=0.60:../../textproc/p5-YAML
+TOOL_DEPENDS+=	p5-YAML>=0.60:../../textproc/p5-YAML
 .endif
 
 .include "../../lang/perl5/module.mk"

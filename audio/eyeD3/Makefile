@@ -1,24 +1,23 @@
-# $NetBSD: Makefile,v 1.4 2016/07/09 13:03:30 wiz Exp $
+# $NetBSD: Makefile,v 1.25 2025/12/26 12:42:32 adam Exp $
 
-DISTNAME=	eyeD3-0.7.5
-CATEGORIES=	audio
-MASTER_SITES=	http://eyed3.nicfit.net/releases/
-EXTRACT_SUFX=	.tgz
+DISTNAME=	eyed3-0.9.9
+PKGNAME=	${DISTNAME:S/d3/D3/}
+CATEGORIES=	audio python
+MASTER_SITES=	${MASTER_SITE_PYPI:=e/eyed3/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://eyed3.nicfit.net/
-COMMENT=	Python tool for working with audio files (in particular, mp3)
-LICENSE=	gnu-gpl-v2
+HOMEPAGE=	https://eyed3.readthedocs.io/
+COMMENT=	Python audio data toolkit (ID3 and MP3)
+LICENSE=	gnu-gpl-v3
+
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+DEPENDS+=	${PYPKGPREFIX}-deprecation>=2.1.0:../../devel/py-deprecation
+DEPENDS+=	${PYPKGPREFIX}-filetype>=1.2.0:../../sysutils/py-filetype
+TEST_DEPENDS+=	${PYPKGPREFIX}-factory_boy>=3.3.3:../../devel/py-factory_boy
+TEST_DEPENDS+=	${PYPKGPREFIX}-flake8>=7.2.0:../../devel/py-flake8
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-cov>=6.1.1:../../devel/py-test-cov
 
 USE_LANGUAGES=	# none
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # not yet ported as of 0.7.5
-REPLACE_SH+=		bin/eyeD3
 
-SUBST_CLASSES+=		python
-SUBST_SED.python+=	-e "s,python,${PYTHONBIN},"
-SUBST_MESSAGE.python=	Fixing path to python executable.
-SUBST_FILES.python+=	bin/eyeD3
-SUBST_STAGE.python+=	post-configure
-
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,18 +1,23 @@
-$NetBSD: patch-configure,v 1.1 2012/08/21 21:33:58 marino Exp $
+$NetBSD: patch-configure,v 1.4 2025/03/30 21:10:45 wiz Exp $
 
-New configure patch, no libtool
+Add support for DragonFly as FreeBSD.
+
+Upstream has support to use the version with or without dots as the
+shlib suffix, conditioned on TCL_LIB_VERSIONS_OK.  This patch forces
+that to be the "NODOTS" flavor always.  \todo Explain the plan; this
+seems likely to make the build the same on all pkgsrc platforms.
+
+Define PVNODOTS and use it to overwrite SHARED_LIB_SUFFIX and
+define UNSHARED_LIB_SUFFIX.  PVNODOTS appears to have the same value as
+PACKAGE_VERSION_NO_DOTS, that upstream configure already computes.
+\todo Explain why there is a new variable.
+
+Substitute the already-computed SHLIB_VERSION, for use in Makefile.in.
+
+\todo File changes upstream (but upstream is not functioning).
 
 --- configure.orig	2010-09-16 20:46:47.000000000 +0000
 +++ configure
-@@ -8007,7 +8007,7 @@ fi
- fi
- 
- 	    ;;
--	OpenBSD-*)
-+	OpenBSD-*|MirBSD-*)
- 	    SHLIB_CFLAGS="-fPIC"
- 	    SHLIB_LD='${CC} -shared ${SHLIB_CFLAGS}'
- 	    SHLIB_SUFFIX=".so"
 @@ -8099,11 +8099,11 @@ fi
  		;;
  	    esac
@@ -32,7 +37,7 @@ New configure patch, no libtool
  	    CYGWIN_*) ;;
  	    IRIX*) ;;
 -	    NetBSD-*|FreeBSD-*|OpenBSD-*) ;;
-+	    NetBSD-*|FreeBSD-*|OpenBSD-*|DragonFly-*|MirBSD-*) ;;
++	    NetBSD-*|FreeBSD-*|OpenBSD-*|DragonFly-*) ;;
  	    Darwin-*) ;;
  	    SCO_SV-3.2*) ;;
  	    windows) ;;
@@ -74,7 +79,7 @@ New configure patch, no libtool
      if test "${TEA_PLATFORM}" = "windows" ; then
  	if test "${SHARED_BUILD}" = "1" ; then
  	    # We force the unresolved linking of symbols that are really in
-@@ -17176,6 +17170,7 @@ s,@VC_MANIFEST_EMBED_EXE@,$VC_MANIFEST_E
+@@ -17176,6 +17168,7 @@ s,@VC_MANIFEST_EMBED_EXE@,$VC_MANIFEST_E
  s,@TCLSH_PROG@,$TCLSH_PROG,;t t
  s,@LIBOBJS@,$LIBOBJS,;t t
  s,@LTLIBOBJS@,$LTLIBOBJS,;t t

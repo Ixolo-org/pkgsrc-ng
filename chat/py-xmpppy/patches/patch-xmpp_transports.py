@@ -1,33 +1,21 @@
-$NetBSD: patch-xmpp_transports.py,v 1.1 2015/11/08 22:02:57 schnoebe Exp $
+$NetBSD: patch-xmpp_transports.py,v 1.7 2026/02/08 00:13:38 gdt Exp $
 
-Play better with python's after 2.6.
+Upstream disables validating certificates.  In 2025, this is a bug.
+Record how to address the bug, and why that fails.
 
-Change how we're creating the SSL object/socket.
-Change how we're getting information about the SSL/TLS connection.
+https://github.com/xmpppy/xmpppy/issues/71
 
-Changes taken from debian patch for the same purpose.
-
---- xmpp/transports.py.orig	2009-04-07 08:34:09.000000000 +0000
+--- xmpp/transports.py.orig	2026-02-07 23:48:17.000000000 +0000
 +++ xmpp/transports.py
-@@ -27,7 +27,7 @@ Transports are stackable so you - f.e. T
- Also exception 'error' is defined to allow capture of this module specific exceptions.
- """
- 
--import socket,select,base64,dispatcher,sys
-+import socket,ssl,select,base64,dispatcher,sys
- from simplexml import ustr
- from client import PlugIn
- from protocol import *
-@@ -312,9 +312,9 @@ class TLS(PlugIn):
-         """ Immidiatedly switch socket to TLS mode. Used internally."""
-         """ Here we should switch pending_data to hint mode."""
-         tcpsock=self._owner.Connection
--        tcpsock._sslObj    = socket.ssl(tcpsock._sock, None, None)
--        tcpsock._sslIssuer = tcpsock._sslObj.issuer()
--        tcpsock._sslServer = tcpsock._sslObj.server()
-+        tcpsock._sslObj    = ssl.wrap_socket(tcpsock._sock, None, None)
-+        tcpsock._sslIssuer = tcpsock._sslObj.getpeercert().get('issuer')
-+        tcpsock._sslServer = tcpsock._sslObj.getpeercert().get('server')
-         tcpsock._recv = tcpsock._sslObj.read
-         tcpsock._send = tcpsock._sslObj.write
+@@ -389,6 +389,11 @@ class TLS(PlugIn):
+         else:
+             protocol = ssl.PROTOCOL_TLS
+         context=ssl.SSLContext(protocol)
++        #pkgsrc:
++        #  - Choose defaults for 2025.
++        #  - https://github.com/xmpppy/xmpppy/issues/71
++        #  - \todo hostname is not set, and thus cannot be checked
++        #  - \todo "ssl.SSLCertVerificationError: (SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1010)'),)"
+         context.check_hostname = False
+         context.verify_mode = ssl.CERT_NONE
  

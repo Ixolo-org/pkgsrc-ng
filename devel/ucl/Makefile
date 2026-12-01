@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.23 2015/10/12 23:19:40 agc Exp $
+# $NetBSD: Makefile,v 1.26 2020/01/26 17:31:05 rillig Exp $
 #
 
 DISTNAME=	ucl-1.03
@@ -7,17 +7,17 @@ CATEGORIES=	devel archivers
 MASTER_SITES=	http://www.oberhumer.com/opensource/ucl/download/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.oberhumer.com/opensource/ucl/
+HOMEPAGE=	https://www.oberhumer.com/opensource/ucl/
 COMMENT=	Portable lossless data compression library
 LICENSE=	gnu-gpl-v2
 
-USE_LIBTOOL=	YES
-GNU_CONFIGURE=	YES
+USE_LIBTOOL=		YES
+GNU_CONFIGURE=		YES
 CONFIGURE_ARGS+=	--enable-shared=yes
 
 # Avoid path to build directory in example Makefile
 SUBST_CLASSES+=		example
-SUBST_STAGE.example=	post-patch
+SUBST_STAGE.example=	pre-configure
 SUBST_FILES.example=	examples/Makefile.in
 SUBST_SED.example=	-e "s|@MAKEINFO@||g"
 

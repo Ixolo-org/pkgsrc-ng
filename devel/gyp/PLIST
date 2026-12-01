@@ -1,10 +1,12 @@
-@comment $NetBSD: PLIST,v 1.3 2014/07/19 09:08:36 ryoon Exp $
+@comment $NetBSD: PLIST,v 1.6 2026/02/04 00:06:54 wiz Exp $
 bin/gyp
-${PYSITELIB}/${EGG_INFODIR}/PKG-INFO
-${PYSITELIB}/${EGG_INFODIR}/SOURCES.txt
-${PYSITELIB}/${EGG_INFODIR}/dependency_links.txt
-${PYSITELIB}/${EGG_INFODIR}/entry_points.txt
-${PYSITELIB}/${EGG_INFODIR}/top_level.txt
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/entry_points.txt
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/AUTHORS
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
 ${PYSITELIB}/gyp/MSVSNew.py
 ${PYSITELIB}/gyp/MSVSNew.pyc
 ${PYSITELIB}/gyp/MSVSNew.pyo
@@ -53,9 +55,6 @@ ${PYSITELIB}/gyp/generator/__init__.pyo
 ${PYSITELIB}/gyp/generator/analyzer.py
 ${PYSITELIB}/gyp/generator/analyzer.pyc
 ${PYSITELIB}/gyp/generator/analyzer.pyo
-${PYSITELIB}/gyp/generator/android.py
-${PYSITELIB}/gyp/generator/android.pyc
-${PYSITELIB}/gyp/generator/android.pyo
 ${PYSITELIB}/gyp/generator/cmake.py
 ${PYSITELIB}/gyp/generator/cmake.pyc
 ${PYSITELIB}/gyp/generator/cmake.pyo
@@ -107,9 +106,6 @@ ${PYSITELIB}/gyp/msvs_emulation.pyo
 ${PYSITELIB}/gyp/ninja_syntax.py
 ${PYSITELIB}/gyp/ninja_syntax.pyc
 ${PYSITELIB}/gyp/ninja_syntax.pyo
-${PYSITELIB}/gyp/ordered_dict.py
-${PYSITELIB}/gyp/ordered_dict.pyc
-${PYSITELIB}/gyp/ordered_dict.pyo
 ${PYSITELIB}/gyp/simple_copy.py
 ${PYSITELIB}/gyp/simple_copy.pyc
 ${PYSITELIB}/gyp/simple_copy.pyo

@@ -1,6 +1,6 @@
 #!@RCD_SCRIPTS_SHELL@
 #
-# $NetBSD: qmailsend.sh,v 1.8 2015/11/25 12:51:30 jperkin Exp $
+# $NetBSD: qmailsend.sh,v 1.19 2024/02/05 08:14:07 schmonz Exp $
 #
 # @PKGNAME@ script to control qmail-send (local and outgoing mail).
 #
@@ -12,10 +12,11 @@
 name="qmailsend"
 
 # User-settable rc.conf variables and their default values:
-: ${qmailsend_postenv:="PATH=@PREFIX@/bin:$PATH"}
+: ${qmailsend_postenv:="QMAILREMOTE=@PREFIX@/bin/qmail-dkimsign-remote"}
+: ${qmailsend_datalimit:="540000000"}
 : ${qmailsend_defaultdelivery:="`@HEAD@ -1 @PKG_SYSCONFDIR@/control/defaultdelivery`"}
 : ${qmailsend_log:="YES"}
-: ${qmailsend_logcmd:="logger -t nb${name} -p mail.info"}
+: ${qmailsend_logcmd:="logger -t nbqmail/send -p mail.info"}
 : ${qmailsend_nologcmd:="@PREFIX@/bin/multilog -*"}
 
 if [ -f /etc/rc.subr ]; then
@@ -26,7 +27,10 @@ rcvar=${name}
 required_files="@PKG_SYSCONFDIR@/control/defaultdelivery"
 required_files="${required_files} @PKG_SYSCONFDIR@/control/me"
 command="@PREFIX@/bin/qmail-send"
-start_precmd="qmailsend_precmd"
+start_precmd="qmailsend_prestart"
+start_postcmd="qmailsend_poststart"
+stop_postcmd="qmailsend_poststop"
+pidfile="@VARBASE@/run/${name}.pid"
 extra_commands="stat pause cont doqueue reload queue alrm flush hup"
 stat_cmd="qmailsend_stat"
 pause_cmd="qmailsend_pause"
@@ -37,25 +41,34 @@ alrm_cmd="qmailsend_doqueue"
 flush_cmd="qmailsend_doqueue"
 hup_cmd="qmailsend_hup"
 
-qmailsend_precmd()
-{
-	# qmail-start(8) starts the various qmail processes, then exits.
-	# qmail-send(8) is the process we want to signal later.
-	if [ -f /etc/rc.subr ]; then
-		checkyesno qmailsend_log || qmailsend_logcmd=${qmailsend_nologcmd}
+qmailsend_prestart() {
+	if [ -f /etc/rc.subr ] && ! checkyesno qmailsend_log; then
+		qmailsend_logcmd=${qmailsend_nologcmd}
 	fi
-	command="@SETENV@ - ${qmailsend_postenv} qmail-start '$qmailsend_defaultdelivery' ${qmailsend_logcmd}"
+	@MKDIR@ "@VARBASE@/run"
+	# qmail-start(8) starts the various qmail processes, then execs
+	# qmail-send(8). That's the process we want to signal later.
+	command="@PREFIX@/bin/pgrphack @SETENV@ - PATH=@PREFIX@/bin:$PATH ${qmailsend_postenv} \
+@PREFIX@/bin/softlimit -m ${qmailsend_datalimit} \
+qmail-start '$qmailsend_defaultdelivery' \
+${qmailsend_logcmd}"
 	command_args="&"
 	rc_flags=""
 }
 
-qmailsend_stat()
-{
+qmailsend_poststart() {
+	echo $! > ${pidfile}
+}
+
+qmailsend_poststop() {
+	rm -f ${pidfile}
+}
+
+qmailsend_stat() {
 	run_rc_command status
 }
 
-qmailsend_pause()
-{
+qmailsend_pause() {
 	if ! statusmsg=`run_rc_command status`; then
 		@ECHO@ $statusmsg
 		return 1
@@ -64,8 +77,7 @@ qmailsend_pause()
 	kill -STOP $rc_pid
 }
 
-qmailsend_cont()
-{
+qmailsend_cont() {
 	if ! statusmsg=`run_rc_command status`; then
 		@ECHO@ $statusmsg
 		return 1
@@ -74,8 +86,7 @@ qmailsend_cont()
 	kill -CONT $rc_pid
 }
 
-qmailsend_doqueue()
-{
+qmailsend_doqueue() {
 	if ! statusmsg=`run_rc_command status`; then
 		@ECHO@ $statusmsg
 		return 1
@@ -85,14 +96,12 @@ qmailsend_doqueue()
 	kill -ALRM $rc_pid
 }
 
-qmailsend_queue()
-{
+qmailsend_queue() {
 	@PREFIX@/bin/qmail-qstat
 	@PREFIX@/bin/qmail-qread
 }
 
-qmailsend_hup()
-{
+qmailsend_hup() {
 	run_rc_command reload
 }
 
@@ -101,6 +110,7 @@ if [ -f /etc/rc.subr ]; then
 	run_rc_command "$1"
 else
 	@ECHO_N@ " ${name}"
-	qmailsend_precmd
+	qmailsend_prestart
 	eval ${command} ${qmailsend_flags} ${command_args}
+	qmailsend_poststart
 fi

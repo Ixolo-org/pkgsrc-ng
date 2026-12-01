@@ -1,10 +1,11 @@
-# $NetBSD: Makefile,v 1.6 2016/06/16 04:06:00 markd Exp $
+# $NetBSD: Makefile,v 1.18 2026/03/29 01:17:37 markd Exp $
 
 DISTNAME=	biblatex.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-3.4
-TEXLIVE_REV=	41192
+PKGNAME=	tex-${DISTNAME:S/./-/}-3.21
+TEXLIVE_REV=	77682
 
-MAINTAINER=	markd@NetBSD.org
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://ctan.org/pkg/biblatex
 COMMENT=	Documentation for tex-biblatex
 LICENSE=	lppl-1.3c
 

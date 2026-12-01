@@ -1,16 +1,17 @@
-# $NetBSD: Makefile,v 1.29 2014/06/01 16:48:31 wiz Exp $
+# $NetBSD: Makefile,v 1.32 2020/01/26 17:31:10 rillig Exp $
 
 DISTNAME=	xbeeb-0.4.1
-PKGREVISION=	2
+PKGREVISION=	3
 CATEGORIES=	emulators x11
 MASTER_SITES=	http://bbc.nvg.org/emul/Xbeeb/
 EXTRACT_SUFX=	.tgz
 
 MAINTAINER=	dsainty@NetBSD.org
-HOMEPAGE=	http://www.cloud9.co.uk/james/BBCMicro/Xbeeb/
+HOMEPAGE=	https://www.cloud9.co.uk/james/BBCMicro/Xbeeb/
 COMMENT=	Acorn BBC Micro emulator with an X based interface
 
 USE_IMAKE=	yes
+MAKE_FLAGS+=	EXTRA_LDOPTIONS=${LDFLAGS:Q}
 USE_TOOLS+=	bdftopcf xmkmf mkfontdir
 MAN_PAGE=	${WRKDIR}/xbeeb.1
 
@@ -30,13 +31,13 @@ INSTALLATION_DIRS=	bin ${PKGMANDIR}/man1
 .if ${OSS_TYPE} != "none"
 
 SUBST_CLASSES+=		dsp
-SUBST_STAGE.dsp=	post-patch
+SUBST_STAGE.dsp=	pre-configure
 SUBST_MESSAGE.dsp=	Adjusting sound device path
 SUBST_FILES.dsp=	src/SoundOSS.c
 SUBST_SED.dsp=		-e "s|\"/dev/dsp\"|\"${DEVOSSAUDIO}\"|"
 
 SUBST_CLASSES+=		osslib
-SUBST_STAGE.osslib=	post-patch
+SUBST_STAGE.osslib=	pre-configure
 SUBST_MESSAGE.osslib=	Linking OSS library
 SUBST_FILES.osslib=	src/Imakefile
 SUBST_SED.osslib=	-e "s|\\(SYS_LIBRARIES[	 ]*=.*\\)|\\1 ${LIBOSSAUDIO}|"
@@ -44,7 +45,7 @@ SUBST_SED.osslib=	-e "s|\\(SYS_LIBRARIES[	 ]*=.*\\)|\\1 ${LIBOSSAUDIO}|"
 .else
 
 SUBST_CLASSES+=		nooss
-SUBST_STAGE.nooss=	post-patch
+SUBST_STAGE.nooss=	pre-configure
 SUBST_MESSAGE.nooss=	Disabling sound support: No OSS on this platform
 SUBST_FILES.nooss=	src/Config.h
 SUBST_SED.nooss=	-e "s|^\#define\\([	 ]*SOUND_OSS.*\\)\$$|\#undef\\1|"
@@ -52,7 +53,7 @@ SUBST_SED.nooss=	-e "s|^\#define\\([	 ]*SOUND_OSS.*\\)\$$|\#undef\\1|"
 .endif # OSS_TYPE
 
 SUBST_CLASSES+=		beebroot
-SUBST_STAGE.beebroot=	post-patch
+SUBST_STAGE.beebroot=	pre-configure
 SUBST_MESSAGE.beebroot=	Adjusting XBEEBROOT path
 SUBST_FILES.beebroot=	src/Config.h
 SUBST_SED.beebroot=	-e "s|^\\(\#define[	 ]*XBEEBROOT[	 ]*\\)[^	 ].*\$$|\\1\"${PREFIX}/${XBEEBROOT}/\"|"

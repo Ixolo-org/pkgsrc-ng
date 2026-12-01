@@ -1,9 +1,12 @@
-$NetBSD: distinfo,v 1.19 2016/09/19 12:28:31 fhajny Exp $
+$NetBSD: distinfo,v 1.51 2021/10/26 10:09:17 nia Exp $
 
-SHA1 (elasticsearch-2.4.0.tar.gz) = 5150c33ccd104a9ce8b7040eeb5b68cb9ee32a70
-RMD160 (elasticsearch-2.4.0.tar.gz) = 291398c95235b966147ee7114ad4b7af39bef0df
-SHA512 (elasticsearch-2.4.0.tar.gz) = 931f4d42cba43131718ec7480439b5fda0b9222a51cf9639d99ab4c00bdbedbe7e8da7a6016d88b848772cd416bc49fe7af09202160cecf839e39d803b45e869
-Size (elasticsearch-2.4.0.tar.gz) = 27364449 bytes
-SHA1 (patch-bin_elasticsearch.in.sh) = 0d2b864361902126ba0a66aff2be614d0723012b
-SHA1 (patch-bin_plugin) = 5ddd9b55797305c2c1e77b174ae410c00ecb7b89
-SHA1 (patch-config_elasticsearch.yml) = 7729dfb1ed106f0a34e6daaf7a46d0352d42f1f1
+BLAKE2s (elasticsearch-6.8.8.tar.gz) = 0f3dfd85b9e1ec31266a1e197809912923c3caa2cbc374b0d95e2a53cde91e56
+SHA512 (elasticsearch-6.8.8.tar.gz) = c703d6230a42b77fb0f169158afbc18517118375e341ef889c231acc0f096a44716ba4fc1a2558fd000b0ceff4d9c3aff2f2c792f2c2ae92f0e7f82c6a70eaec
+Size (elasticsearch-6.8.8.tar.gz) = 149927766 bytes
+BLAKE2s (jna-4.5.1.tar.gz) = 51ecf07e294b2eb37d342d46064585a8a059443798940215f60c48b012bda2ae
+SHA512 (jna-4.5.1.tar.gz) = 057e185011dc492fef3e9273f8df8dc9971752337bb39b6fa1d53d305bb2ff52e8408b96bddc288cbbd2ae08c126904fa278276dd79d93801bcac361adda8300
+Size (jna-4.5.1.tar.gz) = 73024055 bytes
+SHA1 (patch-bin_elasticsearch-env) = 7d8f71c6c1a99168cc4a7322e054ddc8fe94b68e
+SHA1 (patch-config_elasticsearch.yml) = f66dad65dec48a45a4d52b685d6e3ab29de62cf2
+SHA1 (patch-jna_build.xml) = d7c743ed8056109b9101c6550d9a4df7a7b05b58
+SHA1 (patch-jna_native_Makefile) = 617b669a8748c2ec3998275d8531500b8f2cda89

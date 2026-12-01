@@ -1,8 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/03 03:32:22 agc Exp $
+$NetBSD: distinfo,v 1.12 2026/06/13 09:03:21 markd Exp $
 
-SHA1 (texworks-0.4.5-r1281.tar.gz) = a4d4d53215c5b10d3c0adca779392b41e7b31fee
-RMD160 (texworks-0.4.5-r1281.tar.gz) = 20da04336e63ae5a476844424aaeae750d9e5283
-SHA512 (texworks-0.4.5-r1281.tar.gz) = 4ab6b1253e05e80c55788b4f6aa6673ede81dd39cdecd09823efbb8a377b73f403018d23e7f214358b6ac7bc86b9afac5ee7437203996e5bff36d9938c2f5dda
-Size (texworks-0.4.5-r1281.tar.gz) = 5335925 bytes
-SHA1 (patch-TeXworks.pro) = e3961a6993b6698853ed609b010f0d542de58abc
-SHA1 (patch-getDefaultBinPaths.sh) = 9d0b83ec65f2c01996ffeb24e142b1ecbde8c2e1
+BLAKE2s (texworks-0.6.11.tar.gz) = 5e6c42bb9b6a87d3bb446e0f7b3cfc424c936f28b1c4abc8d68d26d92e8db1a7
+SHA512 (texworks-0.6.11.tar.gz) = f281001fa28bb9b9d4d633d234b844f94b1d019dcdb8f9ea6794d5baa4844dffb663a43cc84db7bc0f2f60babcd0562c752e0ce198d1a2241ac58754f1dd962e
+Size (texworks-0.6.11.tar.gz) = 11509961 bytes

@@ -1,16 +1,16 @@
-# $NetBSD: Makefile,v 1.43 2016/07/09 06:39:03 wiz Exp $
+# $NetBSD: Makefile,v 1.64 2023/10/24 22:11:16 wiz Exp $
 
+PKGREVISION= 4
 .include "version.mk"
 
 DISTNAME=	webmin-${WBM_VERSION}
-PKGREVISION=	8
 CATEGORIES=	sysutils www
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=webadmin/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.webmin.com/
+HOMEPAGE=	https://www.webmin.com/
 COMMENT=	Perl web server and CGI for Unix system administration
-LICENSE=        modified-bsd
+LICENSE=	modified-bsd
 
 DEPENDS+=	p5-Net-SSLeay-[0-9]*:../../security/p5-Net-SSLeay
 
@@ -31,6 +31,19 @@ FILES_SUBST+=		WEBMIN_MINIMAL_MODULES=${WEBMIN_MINIMAL_MODULES:Q}
 FILES_SUBST+=		WEBMIN_VARDIR=${WEBMIN_VARDIR:Q}
 MESSAGE_SUBST+=		WEBMIN_DIR=${WEBMIN_DIR:Q}
 BUILD_DEFS+=		VARBASE
+
+# patching always fails due to version is written closed the patching line,
+SUBST_CLASSES+=		os
+SUBST_STAGE.os=		pre-configure
+SUBST_FILES.os=		man/module.info init/module.info
+SUBST_MESSAGE.os=	Add DragonFly
+SUBST_SED.os=		-e 's/macos netbsd/macos netbsd dragonfly/'
+
+SUBST_CLASSES+=			dragonfly
+SUBST_STAGE.dragonfly=		pre-configure
+SUBST_FILES.dragonfly=		cron/module.info
+SUBST_MESSAGE.dragonfly=	Add DragonFly
+SUBST_SED.dragonfly=		-e 's/macos openbsd/macos openbsd dragonfly/'
 
 WEBMIN_MINIMAL_MODULES=	acl cron init inittab man proc servers webmin webminlog
 
@@ -60,6 +73,20 @@ CONF_FILES_PERMS+=	${WEBMIN_EGDIR}/${f} ${PKG_SYSCONFDIR}/${f}	\
 .endfor
 RCD_SCRIPTS=		webmin
 
+REPLACE_PYTHON=	webmin/acme_tiny.py
+
+REPLACE_PERL=	\
+	bin/disable-proxy \
+	bin/disable-twofactor \
+	bin/enable-proxy \
+	bin/language-manager \
+	bin/list-config \
+	bin/passwd \
+	bin/set-config \
+	bin/update-devel \
+	bin/webmin
+
+
 CHECK_INTERPRETER_SKIP+=	share/webmin/webmin-gentoo-init
 
 ALL_ENV+=	tempdir=${WRKDIR}/.tmp
@@ -72,18 +99,19 @@ post-extract:
 	${CP} ${FILESDIR}/man_config-dragonfly ${WRKSRC}/man/config-dragonfly
 	${CP} ${FILESDIR}/proc_config-dragonfly ${WRKSRC}/proc/config-dragonfly
 	${RM} -r ${WRKSRC}/acl/Authen-SolarisRBAC-0.1*
+	${RM} ${WRKSRC}/update-from-repo.sh # contains lots of bashisms
 
 pre-configure:
 	cd ${WRKSRC} &&							\
-	ptn="@"`${ECHO} ${WEBMIN_MINIMAL_MODULES}|sed -e 's/ /@/g'`"@" &&	\
-	for m in `${ECHO} */module.info | sed -e 's/\/module.info//g'`; do \
-		case $${ptn} in						\
-		*@$${m}@*) ;;						\
-		*)	rm -rf $${m} ;;					\
+	for m in */module.info; do 					\
+		moduledir=$${m%/module.info};				\
+		case $${moduledir} in					\
+		${WEBMIN_MINIMAL_MODULES:ts|}) ;;			\
+		*)	rm -rf $${moduledir} ;;				\
 		esac;							\
 	done &&								\
-	for t in `${ECHO} */theme.info | sed -e 's/\/theme.info//g'`; do\
-		rm -rf $${t};						\
+	for t in */theme.info; do					\
+		rm -rf $${t%/theme.info};				\
 	done &&								\
 	touch ${WRKSRC}/minimal-install
 
@@ -139,4 +167,9 @@ do-install:
 	cd ${DESTDIR}${WEBMIN_DIR} &&					\
 				${CHMOD} 0400 setup.pl setup.sh setup-pre.sh
 
+	cd ${DESTDIR}${WEBMIN_DIR} &&  \
+	${CHMOD} -x *.pl */*.pl */*.gif */*/*.gif */*/*.html */*.ca lang/* \
+	*/lang/* */*.svg */*.png */*.eu
+
+.include "../../lang/python/application.mk"
 .include "../../mk/bsd.pkg.mk"

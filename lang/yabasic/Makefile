@@ -1,27 +1,27 @@
-# $NetBSD: Makefile,v 1.19 2015/10/04 13:21:49 wen Exp $
+# $NetBSD: Makefile,v 1.43 2024/05/06 08:40:28 jperkin Exp $
 
-DISTNAME=		yabasic-2.769
+DISTNAME=		yabasic-2.90.4
+PKGREVISION=		1
 CATEGORIES=		lang
-MASTER_SITES=	http://www.yabasic.de/download/
+MASTER_SITES=		https://2484.de/yabasic/download/
 
-MAINTAINER=		david@silicium.ath.cx
-HOMEPAGE=		http://www.yabasic.de/
+MAINTAINER=		pkgsrc-users@NetBSD.org
+HOMEPAGE=		https://2484.de/yabasic/
 COMMENT=		Yet another Basic for Unix and Windows
-LICENSE=		artistic OR gnu-gpl-v2
+LICENSE=		mit
 
-GNU_CONFIGURE=		YES
-USE_NCURSES=		YES
-
-INSTALLATION_DIRS+=	share/doc/html/yabasic
+GNU_CONFIGURE=		yes
+AUTO_MKDIRS=		yes
 
 TEST_TARGET=		check
 
 post-install:
 	${INSTALL_DATA} ${WRKSRC}/yabasic.htm \
-		${DESTDIR}${PREFIX}/share/doc/html/yabasic
+		${DESTDIR}${PREFIX}/share/doc/yabasic
 
 BUILDLINK_DEPMETHOD.libXt?=	build
 
+.include "../../devel/libffi/buildlink3.mk"
 .include "../../devel/ncurses/buildlink3.mk"
 .include "../../x11/libSM/buildlink3.mk"
 .include "../../x11/libX11/buildlink3.mk"

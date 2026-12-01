@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.9 2016/07/26 12:32:23 wen Exp $
+$NetBSD: distinfo,v 1.19 2026/09/19 18:33:02 wiz Exp $
 
-SHA1 (podlators-4.07.tar.gz) = d86eaadbd0e50be80d8656d8c416b3bd3ed2211d
-RMD160 (podlators-4.07.tar.gz) = 60b86647f532bee1b5efb35d81d6de168190420a
-SHA512 (podlators-4.07.tar.gz) = 733394f1553986b9cecf1e8a66616e5973aa11c09a26081b1a73e3635354bdb666746ad589ea3fe5d7c070fb145de1f77c4d261c046044d9e70b7c4d52d30224
-Size (podlators-4.07.tar.gz) = 123610 bytes
+BLAKE2s (podlators-v6.1.1.tar.gz) = 7c768ed75522a32d07b7881714c9741c2dbf5261d97043c32122f2032e1612c3
+SHA512 (podlators-v6.1.1.tar.gz) = eb2c186a1073b5489ebbb0685c425d1bd625f55f6fcba960932ba8254498b9277ed1b5cf6a8ba40d2ef38343417ffd58de10e123925b34cfffae05994797f7ed
+Size (podlators-v6.1.1.tar.gz) = 160845 bytes

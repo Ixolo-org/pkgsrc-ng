@@ -1,6 +1,7 @@
-# $NetBSD: Makefile,v 1.1 2014/05/17 20:56:10 szptvlfn Exp $
+# $NetBSD: Makefile,v 1.22 2025/08/13 11:07:00 pho Exp $
 
-DISTNAME=	tagged-0.7.2
+DISTNAME=	tagged-0.8.9
+PKGREVISION=	3
 CATEGORIES=	devel
 
 MAINTAINER=	pho@cielonegro.org

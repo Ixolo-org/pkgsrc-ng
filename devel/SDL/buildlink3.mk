@@ -1,13 +1,19 @@
-# $NetBSD: buildlink3.mk,v 1.33 2015/09/05 11:21:53 jperkin Exp $
+# $NetBSD: buildlink3.mk,v 1.36 2025/01/06 21:49:02 ktnb Exp $
+
+SDL12_TYPE?=		retro
+
+.if ${SDL12_TYPE:tl} == "compat"
+.  include "../../devel/sdl12-compat/buildlink3.mk"
+.else
 
 BUILDLINK_TREE+=	SDL
 
 .if !defined(SDL_BUILDLINK3_MK)
 SDL_BUILDLINK3_MK:=
-
 BUILDLINK_API_DEPENDS.SDL+=	SDL>=1.2.5nb5
-BUILDLINK_ABI_DEPENDS.SDL+=	SDL>=1.2.15nb17
+BUILDLINK_ABI_DEPENDS.SDL+=	SDL>=1.2.15nb44
 BUILDLINK_PKGSRCDIR.SDL?=	../../devel/SDL
+BUILDLINK_INCDIRS.SDL+=		include/SDL
 
 PTHREAD_OPTS+=	require
 
@@ -44,3 +50,5 @@ pkgbase := SDL
 .endif # SDL_BUILDLINK3_MK
 
 BUILDLINK_TREE+=	-SDL
+
+.endif # SDL12_TYPE

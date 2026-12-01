@@ -1,10 +1,9 @@
-# $NetBSD: Makefile,v 1.11 2015/03/19 19:16:31 joerg Exp $
+# $NetBSD: Makefile,v 1.14 2023/12/23 10:06:49 zafer Exp $
 
-DISTNAME=		bluez-5.27
+DISTNAME=		bluez-5.66
 PKGNAME=		netbt-hcidump-${BLUEZ_VERSION}
-PKGREVISION=		1
 CATEGORIES=		sysutils
-MASTER_SITES=		http://www.kernel.org/pub/linux/bluetooth/
+MASTER_SITES=		https://www.kernel.org/pub/linux/bluetooth/
 EXTRACT_SUFX=		.tar.xz
 
 MAINTAINER=		plunky@NetBSD.org
@@ -16,7 +15,7 @@ BLUEZ_VERSION=		${DISTNAME:S/bluez-//}
 
 EXTRACT_USING=		bsdtar
 
-ONLY_FOR_PLATFORM=	NetBSD-[4-9].*-*
+ONLY_FOR_PLATFORM=	NetBSD-[4-9].*-* NetBSD-[1-9][0-9].*-*
 CONFLICTS+=		hcidump-[0-9]* bluez-hcidump-[0-9]*
 
 INSTALLATION_DIRS=	bin ${PKGMANDIR}/man1

@@ -1,20 +1,22 @@
-# $NetBSD: Makefile,v 1.14 2016/09/11 17:03:25 taca Exp $
+# $NetBSD: Makefile,v 1.18 2025/02/08 03:27:04 taca Exp $
 #
 
 DISTNAME=	ampache-3.5.3
-PKGREVISION=	2
+PKGREVISION=	4
 CATEGORIES=	audio
-MASTER_SITES=	http://ampache.org/downloads/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=ampache/}
+GITHUB_PROJECT=	ampache
+GITHUB_RELEASE=	v${PKGVERSION_NOREV}
 
 MAINTAINER=	abs@NetBSD.org
-HOMEPAGE=	http://ampache.org/
+HOMEPAGE=	https://ampache.org/
 COMMENT=	Web-based Audio file manager
 
-DEPENDS+=	${APACHE_PKG_PREFIX}-${PHP_PKG_PREFIX}>=5.2:../../www/ap-php
-DEPENDS+=	${PHP_PKG_PREFIX}-gettext>=0:../../devel/php-gettext
-DEPENDS+=	${PHP_PKG_PREFIX}-iconv>=0:../../converters/php-iconv
-DEPENDS+=	${PHP_PKG_PREFIX}-mbstring>=0:../../converters/php-mbstring
-DEPENDS+=	${PHP_PKG_PREFIX}-mysql>=0:../../databases/php-mysql
+DEPENDS+=	${APACHE_PKG_PREFIX}-${PHP_PKG_PREFIX}>=${PHP_BASE_VERS}:../../www/ap-php
+DEPENDS+=	${PHP_PKG_PREFIX}-gettext>=${PHP_BASE_VERS}:../../devel/php-gettext
+DEPENDS+=	${PHP_PKG_PREFIX}-iconv>=${PHP_BASE_VERS}:../../converters/php-iconv
+DEPENDS+=	${PHP_PKG_PREFIX}-mbstring>=${PHP_BASE_VERS}:../../converters/php-mbstring
+DEPENDS+=	${PHP_PKG_PREFIX}-mysql>=${PHP_BASE_VERS}:../../databases/php-mysql
 
 PHP_VERSIONS_ACCEPTED=	56
 NO_BUILD=		yes
@@ -32,7 +34,7 @@ FILES_SUBST+=		INSTDIR=${INSTDIR:Q}
 SUBST_CLASSES+=		files
 SUBST_STAGE.files=	do-configure
 SUBST_FILES.files=	ampache.conf
-SUBST_SED.files=	-e "s|@INSTDIR@|${INSTDIR}|g"
+SUBST_VARS.files=	INSTDIR
 SUBST_MESSAGE.files=	Substituting paths into apache config fragment
 
 CONF_FILES=		${EGDIR}/ampache.conf \

@@ -1,24 +1,32 @@
-# $NetBSD: Makefile,v 1.7 2016/08/28 15:48:37 wiz Exp $
+# $NetBSD: Makefile,v 1.31 2026/06/28 15:41:49 wiz Exp $
 
-DISTNAME=	twill-1.8.0
+DISTNAME=	twill-3.3.1
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
-CATEGORIES=	python www
+CATEGORIES=	www python
 MASTER_SITES=	${MASTER_SITE_PYPI:=t/twill/}
 
-MAINTAINER=	rodent@NetBSD.org
-HOMEPAGE=	http://twill.idyll.org/
-COMMENT=	Python package for the twill Web browsing language
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://github.com/twill-tools/twill
+COMMENT=	Simple scripting language for web browsing
 LICENSE=	mit
+
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+DEPENDS+=	${PYPKGPREFIX}-httpx>=0.27.0:../../www/py-httpx
+DEPENDS+=	${PYPKGPREFIX}-lxml>=5.2:../../textproc/py-lxml
+DEPENDS+=	${PYPKGPREFIX}-pyparsing>=3.1:../../devel/py-pyparsing
+TEST_DEPENDS+=	${PYPKGPREFIX}-flask>=3.0:../../www/py-flask
+#TEST_DEPENDS+=	${PYPKGPREFIX}-pytidylib>=0.3
+TEST_DEPENDS+=	${PYPKGPREFIX}-tox>=4:../../devel/py-tox
 
 USE_LANGUAGES=	# none
 
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # setup fails for 1.8.0
+PYTHON_VERSIONS_INCOMPATIBLE=	310 311
 
 post-install:
-	${MV} ${DESTDIR}${PREFIX}/bin/twill-fork \
-		${DESTDIR}${PREFIX}/bin/twill-fork${PYVERSSUFFIX}
-	${MV} ${DESTDIR}${PREFIX}/bin/twill-sh \
-		${DESTDIR}${PREFIX}/bin/twill-sh${PYVERSSUFFIX}
+.for bin in twill twill-fork
+	cd ${DESTDIR}${PREFIX}/bin && \
+	${MV} ${bin} ${bin}-${PYVERSSUFFIX} || ${TRUE}
+.endfor
 
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

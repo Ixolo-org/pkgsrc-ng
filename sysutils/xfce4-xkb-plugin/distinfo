@@ -1,8 +1,5 @@
-$NetBSD: distinfo,v 1.11 2015/11/04 01:32:41 agc Exp $
+$NetBSD: distinfo,v 1.18 2025/02/22 17:27:17 gutteridge Exp $
 
-SHA1 (xfce4-xkb-plugin-0.7.1.tar.bz2) = 6aa958e73f72f3eeb1e68b90c2b74ac215015a9c
-RMD160 (xfce4-xkb-plugin-0.7.1.tar.bz2) = da5a56996e2e5e548e58c70aa3f36e5c7e39c2ad
-SHA512 (xfce4-xkb-plugin-0.7.1.tar.bz2) = a6d83a614f85ada6470efbca9d19073ecf31e6531dafff000c1c9d439d7e4a6d02188296810933f28f4cf9b61addd1f99a6a47c8adc6423c44adbf7ffa525094
-Size (xfce4-xkb-plugin-0.7.1.tar.bz2) = 837922 bytes
-SHA1 (patch-panel-plugin_Makefile.in) = b7188a910874beb8aadc66e136bc89faad686007
-SHA1 (patch-panel-plugin_xkb-plugin.desktop.in.in) = bd7d651b79b948c3dbb1575df62f8772f7966241
+BLAKE2s (xfce4-xkb-plugin-0.8.5.tar.bz2) = d1e63400b9c4768fb84e74c5ecad69dcf81059914fc9186ed8bf9f9969983e22
+SHA512 (xfce4-xkb-plugin-0.8.5.tar.bz2) = fa995ff9bb65d0b84f9099fa8d375a8ab070cb4b4a33adffd77bcfb9acef6057ffaa444088a3ed6af4c03967a63adb564638a7583082a3fcfa0cc33bc99fd3bb
+Size (xfce4-xkb-plugin-0.8.5.tar.bz2) = 1002610 bytes

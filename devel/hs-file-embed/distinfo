@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2024/04/29 03:05:29 pho Exp $
+
+BLAKE2s (file-embed-0.0.16.0.tar.gz) = 0574aadd80c3efc8eddb78b7ab8a0074113cfc493cbf93621da226e5d99a56ad
+SHA512 (file-embed-0.0.16.0.tar.gz) = 8ec2af584b22a5441ce6052cba07d23102a08e22f9ac4576422ad47a19fb85b0df9a245437d3d367a63be0c41d5a53482fbf943831bfd590b73ae266545b90b5
+Size (file-embed-0.0.16.0.tar.gz) = 7198 bytes

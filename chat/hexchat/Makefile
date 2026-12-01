@@ -1,41 +1,43 @@
-# $NetBSD: Makefile,v 1.10 2016/08/16 08:30:14 tnn Exp $
+# $NetBSD: Makefile,v 1.94 2026/09/02 19:01:07 wiz Exp $
 
-DISTNAME=	hexchat-2.12.1
+DISTNAME=	hexchat-2.16.2
+PKGREVISION=	10
 CATEGORIES=	chat
-MASTER_SITES=	http://dl.hexchat.net/hexchat/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=hexchat/}
+GITHUB_PROJECT=	hexchat
+GITHUB_RELEASE=	v${PKGVERSION_NOREV}
 EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://hexchat.github.io/
+HOMEPAGE=	https://hexchat.github.io/
 COMMENT=	IRC client based on XChat
 LICENSE=	gnu-gpl-v2 AND gnu-lgpl-v2.1 AND mit
 
-GNU_CONFIGURE=	yes
-USE_LIBTOOL=	yes
-USE_TOOLS+=	bison gmake intltool msgfmt msgmerge pkg-config xgettext
+USE_TOOLS+=	pkg-config msgfmt xgettext
+
 USE_LANGUAGES=	c c++
 
-PKGCONFIG_OVERRIDE+=	share/pkgconfig/hexchat-plugin.pc.in
+MESON_ARGS+=		-Dtext-frontend=true
+MESON_ARGS+=		-Dinstall-appdata=false
+
+REPLACE_PYTHON+=	plugins/perl/generate_header.py
+REPLACE_PYTHON+=	src/common/make-te.py
+
+LDFLAGS.SunOS+=		-lsocket -lnsl
+
+PKGCONFIG_OVERRIDE+=	data/pkgconfig/hexchat-plugin.pc.in
 
 .include "options.mk"
-
-CONFIGURE_ARGS+=	--enable-textfe
-
-.if ${OPSYS} == "Darwin"
-CONFIGURE_ARGS+=	--disable-xlib
-.else
-.include "../../x11/libX11/buildlink3.mk"
-.endif
-
-.if ${MACHINE_ARCH} == "i386"
-CONFIGURE_ARGS+=	--enable-mmx
-.endif
-
-.include "../../textproc/iso-codes/buildlink3.mk"
+.include "../../devel/meson/build.mk"
+.include "../../converters/libiconv/buildlink3.mk"
+.include "../../devel/gettext-tools/msgfmt-desktop.mk"
+.include "../../devel/glib2/buildlink3.mk"
 .include "../../devel/pango/buildlink3.mk"
+# Whether Python is required strictly as a build tool or also at runtime is
+# determined in options.mk, and PYTHON_FOR_BUILD_ONLY is set there, if needed.
+.include "../../lang/python/tool.mk"
+.include "../../textproc/iso-codes/buildlink3.mk"
 .include "../../textproc/libxml2/buildlink3.mk"
 .include "../../mk/dlopen.buildlink3.mk"
-.include "../../converters/libiconv/buildlink3.mk"
 .include "../../mk/pthread.buildlink3.mk"
-.include "../../devel/glib2/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,20 +1,21 @@
-# $NetBSD: Makefile,v 1.28 2015/02/02 02:47:02 mef Exp $
+# $NetBSD: Makefile,v 1.42 2026/06/07 13:07:35 wiz Exp $
 
-DISTNAME=	openobex-1.7.1-Source
+DISTNAME=	openobex-1.7.2-Source
 PKGNAME=	${DISTNAME:C/-Source//}
-PKGREVISION=	1
+PKGREVISION=	6
 CATEGORIES=	comms
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=openobex/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	https://gitorious.org/openobex
+#HOMEPAGE=	https://gitorious.org/openobex
 COMMENT=	Implementation of the Object Exchange (OBEX) protocol
 LICENSE=	gnu-lgpl-v2
 
-BUILD_DEPENDS+=	doxygen>=1.8.9.1:../../devel/doxygen
+TOOL_DEPENDS+=	doxygen>=1.17.0:../../devel/doxygen
 
-USE_CMAKE=	yes
-USE_TOOLS+=	cmake pkg-config
+USE_TOOLS+=	pkg-config
+
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_POLICY_VERSION_MINIMUM=3.5
 
 PKGCONFIG_OVERRIDE=	openobex.pc.in
 
@@ -35,5 +36,6 @@ post-install:
 	      ${DESTDIR}${PREFIX}/${EGDIR}/60-openobex.rules
 .endif
 
-.include "../../devel/libusb/buildlink3.mk"
+.include "../../devel/cmake/build.mk"
+.include "../../mk/libusb.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

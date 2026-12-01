@@ -1,4 +1,4 @@
-#	$NetBSD: OpenBSD.bsd.own.mk.in,v 1.5 2015/08/29 21:59:18 sevan Exp $
+#	$NetBSD: OpenBSD.bsd.own.mk.in,v 1.8 2024/12/03 12:58:09 jperkin Exp $
 
 .if !defined(_BSD_OWN_MK_)
 _BSD_OWN_MK_=1
@@ -34,7 +34,7 @@ MANDIR?=	/usr/share/man
 MANGRP?=	wheel
 MANOWN?=	root
 MANMODE?=	${NONBINMODE}
-MANINSTALL?=	maninstall catinstall
+MANINSTALL?=	${_MANINSTALL}
 
 INFODIR?=	/usr/share/info
 INFOGRP?=	wheel
@@ -97,21 +97,16 @@ NOPROFILE=1
 NOPIC?=1
 .endif
 
-# Data-driven table using make variables to control how 
+#
+# Data-driven table using make variables to control how
 # toolchain-dependent targets and shared libraries are built
 # for different platforms and object formats.
-# OBJECT_FMT:		currently either "ELF" or "a.out".
-# SHLIB_TYPE:		"ELF" or "a.out" or "" to force static libraries.
 #
-.if ${MACHINE_ARCH} == "alpha" || \
-    ${MACHINE_ARCH} == "powerpc" || \
-    ${MACHINE_ARCH} == "sparc" || \
-    ${OS_VERSION} >= 5.4 || \
-    ( ${MACHINE_ARCH} == "i386" && ${OS_VERSION} >= 3.4 )
-OBJECT_FMT?=ELF
-.else
-OBJECT_FMT?=a.out
-.endif
+# OBJECT_FMT:		currently either "ELF" or "a.out".
+#
+# All platforms are ELF.
+#
+OBJECT_FMT?=	ELF
 
 # Location of the file that contains the major and minor numbers of the
 # version of a shared library.  If this file exists a shared library
@@ -122,6 +117,7 @@ SHLIB_VERSION_FILE?= ${.CURDIR}/shlib_version
 # This table maps an architecture name to its GNU counterpart.
 # Use as so:  ${GNU_ARCH.${TARGET_ARCH}} or ${MACHINE_GNU_ARCH}
 .ifndef MACHINE_GNU_ARCH
+GNU_ARCH.aarch64=aarch64
 GNU_ARCH.alpha=alpha
 GNU_ARCH.arm26=arm
 GNU_ARCH.arm32=arm
@@ -190,7 +186,7 @@ PRINTOBJDIR=	printf "xxx: .MAKE\n\t@echo \$${.OBJDIR}\n" | ${MAKE} -B -s -f-
 # The NOxxx variables should only be used by Makefiles.
 #
 
-MKCATPAGES?=yes
+MKCATPAGES?=no
 
 .if defined(NODOC)
 MKDOC=no
@@ -198,6 +194,11 @@ MKDOC=no
 #MKDOC=yes
 .else
 MKDOC?=yes
+.endif
+
+_MANINSTALL=	maninstall
+.if ${MKCATPAGES} != "no"
+_MANINSTALL+=	catinstall
 .endif
 
 MKINFO?=yes

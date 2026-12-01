@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.41 2014/05/31 15:56:27 wiz Exp $
+# $NetBSD: Makefile,v 1.45 2025/04/24 14:14:31 wiz Exp $
 #
 
 DISTNAME=	mgl2-alpha-020
 PKGNAME=	mgl-0.2.0a
-PKGREVISION=	12
+PKGREVISION=	14
 CATEGORIES=	graphics
 MASTER_SITES=	http://at.sakura.ne.jp/~suz/arc/
 
 MAINTAINER=	fk200329@fsinet.or.jp
-HOMEPAGE=	http://www.NetBSD.org/ports/hpcmips/mgl2.html
+HOMEPAGE=	https://www.NetBSD.org/ports/hpcmips/mgl2.html
 COMMENT=	Graphics library for NEC Mobilegear/PocketBSD, NetBSD/hpcmips
 
 DEPENDS+=	mglfonts>=0.1:../../fonts/mglfonts
@@ -47,9 +47,10 @@ SUBST_VARS.prefix=	PREFIX
 SUBST_CLASSES+=		flex
 SUBST_STAGE.flex=	pre-configure
 SUBST_FILES.flex=	conf/config.mk-netbsd-i386-x
-SUBST_SED.flex=		-e 's,@PATCH_YY_BUF_SIZE_FLAG@,PATCH_YY_BUF_SIZE=y,'
 .if !empty(MACHINE_PLATFORM:MNetBSD-5.99*)
 SUBST_SED.flex=		-e 's,@PATCH_YY_BUF_SIZE_FLAG@,,'
+.else
+SUBST_SED.flex=		-e 's,@PATCH_YY_BUF_SIZE_FLAG@,PATCH_YY_BUF_SIZE=y,'
 .endif
 
 INSTALL_MAKE_FLAGS+=	PREFIX=${DESTDIR}${PREFIX}

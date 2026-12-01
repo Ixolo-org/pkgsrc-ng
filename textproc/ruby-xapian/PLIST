@@ -1,0 +1,4 @@
+@comment $NetBSD: PLIST,v 1.9 2026/02/03 13:25:02 taca Exp $
+${RUBY_SITEARCHLIB}/_xapian.a
+${RUBY_SITEARCHLIB}/_xapian.${RUBY_DLEXT}
+${RUBY_SITELIB}/xapian.rb

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2024/01/26 12:31:53 mef Exp $
+
+BLAKE2s (R/RcmdrMisc_2.9-1.tar.gz) = 2f3b4ed368d5387ba3ff495673792d4e4682044a325a8379c30538575b7c170a
+SHA512 (R/RcmdrMisc_2.9-1.tar.gz) = 9ca65c612a123507aedbeeaa2837fa3aacd877e2b4b4acb73f4643da077c3f37e877b3c9f8100ea6f1416bd2430db0d3ca7ac7aed2fde2cbd4f6c196d8f143fc
+Size (R/RcmdrMisc_2.9-1.tar.gz) = 38932 bytes

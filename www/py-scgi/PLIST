@@ -1,5 +1,9 @@
-@comment $NetBSD: PLIST,v 1.4 2012/04/08 20:22:00 wiz Exp $
-${PYSITELIB}/${EGG_FILE}
+@comment $NetBSD: PLIST,v 1.9 2025/04/14 20:28:02 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE.txt
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
 ${PYSITELIB}/scgi/__init__.py
 ${PYSITELIB}/scgi/__init__.pyc
 ${PYSITELIB}/scgi/__init__.pyo
@@ -10,6 +14,15 @@ ${PYSITELIB}/scgi/quixote_handler.pyo
 ${PYSITELIB}/scgi/scgi_server.py
 ${PYSITELIB}/scgi/scgi_server.pyc
 ${PYSITELIB}/scgi/scgi_server.pyo
+${PYSITELIB}/scgi/session_server.py
+${PYSITELIB}/scgi/session_server.pyc
+${PYSITELIB}/scgi/session_server.pyo
+${PYSITELIB}/scgi/systemd_socket.py
+${PYSITELIB}/scgi/systemd_socket.pyc
+${PYSITELIB}/scgi/systemd_socket.pyo
 ${PYSITELIB}/scgi/test_passfd.py
 ${PYSITELIB}/scgi/test_passfd.pyc
 ${PYSITELIB}/scgi/test_passfd.pyo
+${PYSITELIB}/scgi/util.py
+${PYSITELIB}/scgi/util.pyc
+${PYSITELIB}/scgi/util.pyo

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/11/03 23:27:16 agc Exp $
+$NetBSD: distinfo,v 1.12 2026/08/19 03:16:59 wen Exp $
 
-SHA1 (Sendmail-PMilter-1.00.tar.gz) = c17dc57794486d61153854ba90ebb411d3b484e5
-RMD160 (Sendmail-PMilter-1.00.tar.gz) = 4d00ac68475c6ad75ac60fe3b3e81475ec37e056
-SHA512 (Sendmail-PMilter-1.00.tar.gz) = 3e953985315b7a3416182be8feeb64e39d25c0857581614a2b1010f975c3f55031fafcdc3cbff587df2e1d249ee8e15123dc1922c246c697c79cac75da469d51
-Size (Sendmail-PMilter-1.00.tar.gz) = 29170 bytes
+BLAKE2s (Sendmail-PMilter-1.28.tar.gz) = 39d400e26fa9d53a8666270dbdbe72420413dc6fa4dd65502a52ff3d300aa11e
+SHA512 (Sendmail-PMilter-1.28.tar.gz) = e9834729dfe27f1987db7031fdb8c3039d4e5eca9a06238532c74b85e5e11a068a18f7bac828d48f917cfc03ec14288692277b24a88ee2c167da2670a0240b9e
+Size (Sendmail-PMilter-1.28.tar.gz) = 39605 bytes

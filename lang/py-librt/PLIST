@@ -1,0 +1,22 @@
+@comment $NetBSD: PLIST,v 1.4 2026/07/13 12:17:51 wiz Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/librt/__init__.pyi
+${PYSITELIB}/librt/base64.pyi
+${PYSITELIB}/librt/base64.so
+${PYSITELIB}/librt/internal.pyi
+${PYSITELIB}/librt/internal.so
+${PYSITELIB}/librt/py.typed
+${PYSITELIB}/librt/random.pyi
+${PYSITELIB}/librt/random.so
+${PYSITELIB}/librt/strings.pyi
+${PYSITELIB}/librt/strings.so
+${PYSITELIB}/librt/threading.pyi
+${PYSITELIB}/librt/threading.so
+${PYSITELIB}/librt/time.pyi
+${PYSITELIB}/librt/time.so
+${PYSITELIB}/librt/vecs.pyi
+${PYSITELIB}/librt/vecs.so

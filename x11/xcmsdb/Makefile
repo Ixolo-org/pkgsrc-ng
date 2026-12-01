@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.2 2015/08/06 07:18:58 wiz Exp $
+# $NetBSD: Makefile,v 1.6 2024/10/13 07:28:23 wiz Exp $
 
-DISTNAME=	xcmsdb-1.0.5
+DISTNAME=	xcmsdb-1.0.7
 CATEGORIES=	x11
 MASTER_SITES=	${MASTER_SITE_XORG:=app/}
-EXTRACT_SUFX=	.tar.bz2
+EXTRACT_SUFX=	.tar.xz
 
-MAINTAINER=	rodent@NetBSD.org
-HOMEPAGE=	http://xorg.freedesktop.org/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://xorg.freedesktop.org/
 COMMENT=	Loads, queries, or removes Device Color Characterization data
 LICENSE=	x11 # XXX and another
 

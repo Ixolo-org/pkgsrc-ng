@@ -1,16 +1,23 @@
-# $NetBSD: Makefile,v 1.43 2016/08/03 10:23:26 adam Exp $
+# $NetBSD: Makefile,v 1.85 2026/09/02 19:04:40 wiz Exp $
 
-PKGREVISION= 1
+PKGREVISION= 6
 .include "../../meta-pkgs/xfce4/Makefile.common"
 
-DISTNAME=	xfce4-systemload-plugin-1.1.99
+VERSION=	1.3.3
+DISTNAME=	xfce4-systemload-plugin-${VERSION}
 CATEGORIES=	sysutils
-MASTER_SITES=	http://archive.xfce.org/src/panel-plugins/xfce4-systemload-plugin/1.1/
+MASTER_SITES=	https://archive.xfce.org/src/panel-plugins/xfce4-systemload-plugin/${VERSION:R}/
 
-HOMEPAGE=	http://goodies.xfce.org/projects/panel-plugins/xfce4-systemload-plugin
+HOMEPAGE=	https://goodies.xfce.org/projects/panel-plugins/xfce4-systemload-plugin
 COMMENT=	Xfce system load plugin
+
+USE_LANGUAGES=		c c++
+FORCE_CXX_STD+=		c++11
+USE_CXX_FEATURES+=	c++11
 
 MAKE_ENV.DragonFly+=	OS_LIBS=-lkinfo
 
+.include "../../graphics/hicolor-icon-theme/buildlink3.mk"
+.include "../../x11/libxfce4util/buildlink3.mk"
 .include "../../x11/xfce4-panel/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

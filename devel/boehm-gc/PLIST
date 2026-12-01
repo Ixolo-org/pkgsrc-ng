@@ -1,4 +1,4 @@
-@comment $NetBSD: PLIST,v 1.17 2016/08/09 12:50:39 mef Exp $
+@comment $NetBSD: PLIST,v 1.22 2022/09/11 12:25:23 wiz Exp $
 include/gc.h
 include/gc/cord.h
 include/gc/cord_pos.h
@@ -18,11 +18,11 @@ include/gc/gc_typed.h
 include/gc/gc_version.h
 include/gc/javaxfc.h
 include/gc/leak_detector.h
-include/gc/weakpointer.h
 include/gc_cpp.h
 lib/libcord.la
 lib/libgc.la
 lib/libgccpp.la
+lib/libgctba.la
 lib/pkgconfig/bdw-gc.pc
 man/man3/gc.3
 share/doc/gc/AUTHORS
@@ -35,6 +35,7 @@ share/doc/gc/README.autoconf
 share/doc/gc/README.cmake
 share/doc/gc/README.cords
 share/doc/gc/README.darwin
+share/doc/gc/README.emscripten
 share/doc/gc/README.environment
 share/doc/gc/README.ews4800
 share/doc/gc/README.hp
@@ -48,14 +49,13 @@ share/doc/gc/README.symbian
 share/doc/gc/README.uts
 share/doc/gc/README.win32
 share/doc/gc/README.win64
-share/doc/gc/debugging.html
-share/doc/gc/finalization.html
-share/doc/gc/gc.man
-share/doc/gc/gcdescr.html
-share/doc/gc/gcinterface.html
-share/doc/gc/leak.html
-share/doc/gc/overview.html
-share/doc/gc/porting.html
-share/doc/gc/scale.html
-share/doc/gc/simple_example.html
-share/doc/gc/tree.html
+share/doc/gc/debugging.md
+share/doc/gc/finalization.md
+share/doc/gc/gcdescr.md
+share/doc/gc/gcinterface.md
+share/doc/gc/leak.md
+share/doc/gc/overview.md
+share/doc/gc/porting.md
+share/doc/gc/scale.md
+share/doc/gc/simple_example.md
+share/doc/gc/tree.md

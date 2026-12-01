@@ -1,16 +1,15 @@
-# $NetBSD: Makefile,v 1.41 2016/02/26 10:24:12 jperkin Exp $
-#
+# $NetBSD: Makefile,v 1.50 2025/04/19 07:58:25 wiz Exp $
 
 DISTNAME=		fam-2.7.0
-PKGREVISION=		9
+PKGREVISION=		10
 CATEGORIES=		sysutils devel
-MASTER_SITES=		ftp://oss.sgi.com/projects/fam/download/stable/	\
-			${MASTER_SITE_GENTOO:=distfiles/}
+#MASTER_SITES=		ftp://oss.sgi.com/projects/fam/download/stable/
+MASTER_SITES+=		${MASTER_SITE_GENTOO:=distfiles/}
 
 CONFLICTS+=		gamin-[0-9]*
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://oss.sgi.com/projects/fam/
+#HOMEPAGE=		http://oss.sgi.com/projects/fam/
 COMMENT=		File Alteration Monitor
 LICENSE=		gnu-gpl-v2 AND gnu-lgpl-v2.1 # fam and libfam
 
@@ -52,7 +51,11 @@ SUBST_SED.kqueue+=	-e 's,@LIBS@,@LIBS@ -lpthread,g'
 
 MESSAGE_SRC=		${.CURDIR}/MESSAGE ${.CURDIR}/MESSAGE.kqueue
 
-.include "../../mk/pthread.buildlink3.mk"
+.endif
+
+.if ${OPSYS} == "Linux"
+# glibc lacks RPC support. 
+.include "../../devel/libtirpc/buildlink3.mk"
 .endif
 
 CPPFLAGS.Darwin+=	-DNDEBUG
@@ -78,6 +81,11 @@ SUBST_SED.dirent+=	-e 's/struct direct/struct dirent/g'
 
 .include "../../mk/compiler.mk"
 
+# type 'unsigned long' to 'rpcprog_t' (aka 'unsigned int')
+.if !empty(PKGSRC_COMPILER:Mclang)
+CXXFLAGS.SunOS+=	-Wno-c++11-narrowing
+.endif
+
 .if !empty(PKGSRC_COMPILER:Msunpro)
 BUILDLINK_TRANSFORM+=	rm:-lstdc++
 .endif
@@ -86,4 +94,6 @@ post-extract:
 	${CP} ${FILESDIR}/IMonKQueue.c++ ${WRKSRC}/src
 	${CP} ${FILESDIR}/imon-compat.h ${WRKSRC}/src
 
+.include "../../mk/pthread.buildlink3.mk"
+.include "../../mk/krb5.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

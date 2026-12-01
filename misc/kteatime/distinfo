@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/03 23:49:41 agc Exp $
+$NetBSD: distinfo,v 1.15 2026/09/06 11:03:01 markd Exp $
 
-SHA1 (kteatime-4.14.3.tar.xz) = 712e7cad4692529dc8ce3aae18d533a64b1c4ead
-RMD160 (kteatime-4.14.3.tar.xz) = aac442d2bc0b2a48123ebf296176fb5e8b647ca4
-SHA512 (kteatime-4.14.3.tar.xz) = ef705dde345bded414b0edf4a25dc9a0b47eb5c55d6dbcec33ebb350c7fae3c82f81bf2e5f0c46993a026553551ccd32ea1cb9a6d5b644a8ef2d6f8b160f58ce
-Size (kteatime-4.14.3.tar.xz) = 100472 bytes
+BLAKE2s (kteatime-26.08.0.tar.xz) = aac9c3086b88549dcb4f00251f724d30ae90d28ca265696f6374221472f45cc4
+SHA512 (kteatime-26.08.0.tar.xz) = ef3262c64d63268ee18932ccd3a6f43964bfe8050fdc3f05811526601b79c30558a3d6fa18ce44b383a43ad35be45f6ffbe09fe4c7954c1b47fdab3f73c5354b
+Size (kteatime-26.08.0.tar.xz) = 311864 bytes

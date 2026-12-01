@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2025/02/01 13:48:35 pho Exp $
+
+BLAKE2s (cabal-install-solver-3.12.1.0.tar.gz) = 743302000a0d96044c011aefa289f7b0b379d9f171d436cbbd4552eee24203a1
+SHA512 (cabal-install-solver-3.12.1.0.tar.gz) = 9154cbfa0f184c8579ca9a2696f3eeda4b0876d218e0822c34f20c9b112c7dfe43a29023ac4ac9e554a63e36c0fe7078d65a93e43a63cbfdca2ba34b7482628d
+Size (cabal-install-solver-3.12.1.0.tar.gz) = 89563 bytes

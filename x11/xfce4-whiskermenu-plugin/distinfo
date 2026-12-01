@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2016/06/09 09:55:29 youri Exp $
+$NetBSD: distinfo,v 1.29 2025/03/12 21:58:11 gutteridge Exp $
 
-SHA1 (xfce4-whiskermenu-plugin-1.5.3.tar.bz2) = dc199fe116cc9ee6b6425f18a6a7ced7f3ec9eed
-RMD160 (xfce4-whiskermenu-plugin-1.5.3.tar.bz2) = 44b47c7870a1fad689969c30e272d8daf2f31614
-SHA512 (xfce4-whiskermenu-plugin-1.5.3.tar.bz2) = 03a9c801817ba35621666772a8649b4af76fcb0d6b4637f7171d8c093b9d3f81b518b3b277cfb955135e2fae5e8e03dfbdfcad38d619746f1cf3a117a9d53e06
-Size (xfce4-whiskermenu-plugin-1.5.3.tar.bz2) = 152134 bytes
+BLAKE2s (xfce4-whiskermenu-plugin-2.9.2.tar.bz2) = a69b6b4b67f230c4e157a91fae8105d7a33e5b10192e3fa34b5c8efe4e6cea17
+SHA512 (xfce4-whiskermenu-plugin-2.9.2.tar.bz2) = 771035b30afe9cd16dd466a957b6628c97bf2393c5eae97a187b880f0624421f0cc56e04f0b57c80dbe0c301d37552ad9a1b162434ab6b9864dceb5fa0109c0f
+Size (xfce4-whiskermenu-plugin-2.9.2.tar.bz2) = 193188 bytes

@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.15 2016/04/20 12:10:27 nros Exp $
+# $NetBSD: Makefile,v 1.21 2026/04/19 17:34:19 wiz Exp $
 
-DISTNAME=		ifp-line-0.3
+DISTNAME=		ifp-line-0.4.1
 CATEGORIES=		audio
 MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=ifp-driver/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://ifp-driver.sourceforge.net/
+HOMEPAGE=		https://ifp-driver.sourceforge.net/
 COMMENT=		Command-line interface to iRiver MP3 players
 LICENSE=		gnu-gpl-v2
 
@@ -17,5 +17,5 @@ GNU_CONFIGURE=		yes
 USE_FEATURES+=		fts_open
 
 .include "../../converters/libiconv/buildlink3.mk"
-.include "../../devel/libusb/buildlink3.mk"
+.include "../../mk/libusb.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

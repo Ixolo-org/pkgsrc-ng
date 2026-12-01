@@ -1,32 +1,30 @@
-# $NetBSD: Makefile,v 1.18 2012/10/02 23:47:57 asau Exp $
+# $NetBSD: Makefile,v 1.24 2024/08/05 12:01:52 tnn Exp $
 
-DISTNAME=		mbr301h
-PKGNAME=		mbrola-301h
-PKGREVISION=		2
-CATEGORIES=		audio
-MASTER_SITES=		http://tcts.fpms.ac.be/synthesis/mbrola/bin/netbsd/
-EXTRACT_SUFX=		.zip
+DISTNAME=	mbrola-3.3
+CATEGORIES=	audio
+MASTER_SITES=	${MASTER_SITE_GITHUB:=numediart/}
+GITHUB_PROJECT=	MBROLA
+GITHUB_TAG=	${PKGVERSION_NOREV}
 
-MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://tcts.fpms.ac.be/synthesis/mbrola/
-COMMENT=		MBROLA diphone synthesizer executable
-LICENSE=		no-commercial-use
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://github.com/numediart/MBROLA/
+COMMENT=	Speech synthesizer
+LICENSE=	gnu-agpl-v3
 
-WRKSRC=			${WRKDIR}
-DIST_SUBDIR=		mbrola-20010717
-BUILD_DIRS=		# empty
+WRKSRC=		${WRKDIR}/MBROLA-3.3
 
-EMUL_PLATFORMS=		netbsd-i386
-EMUL_REQD=		netbsd>=1.4
-EMUL_MODULES.netbsd=	base
+USE_TOOLS+=	gmake pax
+BUILD_TARGET=
 
-INSTALLATION_DIRS=	bin
+MAKE_JOBS_SAFE=	no
+
+INSTALLATION_DIRS=	bin share/doc/mbrola
+
+CFLAGS+=	-D_XOPEN_SOURCE=500	# swab(3)
 
 do-install:
-	${INSTALL_PROGRAM} ${WRKSRC}/mbrola-netbsd-i386 \
-		${DESTDIR}${PREFIX}/bin/mbrola
-	${INSTALL_DATA_DIR} ${DESTDIR}${PREFIX}/share/doc/mbrola
-	${INSTALL_DATA} ${WRKSRC}/readme.txt \
-		${DESTDIR}${PREFIX}/share/doc/mbrola
+	${INSTALL_PROGRAM} ${WRKSRC}/Bin/mbrola ${DESTDIR}${PREFIX}/bin
+	cd ${WRKSRC}/Documentation && pax -pp -rw * ${DESTDIR}${PREFIX}/share/doc/mbrola
+	${CHMOD} -R g-w ${DESTDIR}${PREFIX}/share/doc/mbrola
 
 .include "../../mk/bsd.pkg.mk"

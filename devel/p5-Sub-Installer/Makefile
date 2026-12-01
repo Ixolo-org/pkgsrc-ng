@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.13 2016/06/08 19:23:32 wiz Exp $
+# $NetBSD: Makefile,v 1.24 2026/07/16 19:03:21 wiz Exp $
 
 DISTNAME=	Sub-Installer-v0.0.3
 PKGNAME=	p5-Sub-Installer-0.0.3
-PKGREVISION=	9
+PKGREVISION=	19
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Sub/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Sub-Installer/
+HOMEPAGE=	https://metacpan.org/release/Sub-Installer
 COMMENT=	Perl 5 module prodiving a clean way to install package subroutines
 LICENSE=	${PERL5_LICENSE}
 

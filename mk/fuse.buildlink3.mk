@@ -1,4 +1,4 @@
-# $NetBSD: fuse.buildlink3.mk,v 1.19 2016/01/28 20:50:07 tron Exp $
+# $NetBSD: fuse.buildlink3.mk,v 1.28 2026/05/10 09:44:09 vins Exp $
 #
 # Makefile fragment for packages using the FUSE framework.
 #
@@ -8,16 +8,19 @@
 .if !defined(MK_FUSE_BUILDLINK3_MK)
 MK_FUSE_BUILDLINK3_MK=	# defined
 
+USE_FUSE3?=		# empty
+
 .include "bsd.fast.prefs.mk"
 
 .  if ${OPSYS} == "Darwin"
 
-# On Darwin, we only attempt to support "Fuse for OS X", known as
-# "OSXFUSE".  MacFuse is dead, and fuse4x is merging into OSXFUSE.
+# On Darwin, we only attempt to support macFUSE.
+# https://macfuse.io/
 
-.    if !exists(/usr/local/lib/pkgconfig/osxfuse.pc)
+.    if !exists(/usr/local/lib/pkgconfig/osxfuse.pc) && \
+	!exists(/usr/local/lib/pkgconfig/fuse.pc)
 PKG_FAIL_REASON+=	\
-	"Couldn't find fuse; please install OSXFUSE."
+	"Couldn't find fuse; please install macFUSE."
 .    endif
 
 do-configure-pre-hook: override-fuse-pkgconfig
@@ -27,18 +30,27 @@ override-message-fuse-pkgconfig:
 	@${STEP_MSG} "Setting up usage of native fuse."
 
 override-fuse-pkgconfig:
-	${RUN}						\
-	${MKDIR} ${BUILDLINK_DIR}/lib/pkgconfig;	\
+	${MKDIR} ${BUILDLINK_DIR}/lib/pkgconfig
+.if exists(/usr/local/lib/pkgconfig/osxfuse.pc)
 	${LN} -s /usr/local/lib/pkgconfig/osxfuse.pc	\
 	    ${BUILDLINK_DIR}/lib/pkgconfig/fuse.pc
+.elif exists(/usr/local/lib/pkgconfig/fuse.pc)
+	${LN} -s /usr/local/lib/pkgconfig/fuse.pc	\
+	    ${BUILDLINK_DIR}/lib/pkgconfig/fuse.pc
+.endif
 
 BUILDLINK_PASSTHRU_DIRS+=	/usr/local/include/osxfuse
+BUILDLINK_PASSTHRU_DIRS+=	/usr/local/include/fuse
 # Too much!  But allows -losxfuse to work.
 BUILDLINK_PASSTHRU_DIRS+=	/usr/local/lib
 
 .  elif ${OPSYS} == "Linux"
 
-.    include "../../filesystems/fuse/buildlink3.mk"
+.    if ${USE_FUSE3:tl} != yes
+.      include "../../filesystems/fuse/buildlink3.mk"
+.    else
+.      include "../../filesystems/fuse3/buildlink3.mk"
+.    endif
 
 .  elif !empty(MACHINE_PLATFORM:MSunOS-5.11-*)
 
@@ -49,22 +61,36 @@ PKG_FAIL_REASON+=	"Couldn't find fuse headers, please install libfuse."
 
 .  elif ${OPSYS} == "NetBSD" || ${OPSYS} == "Minix" || \
         !empty(MACHINE_PLATFORM:MDragonFly-[3-9]*-*)
-.     if !exists(/usr/include/fuse.h)
+H_FUSE=			/usr/include/fuse.h
+.      if !exists(${TOOLS_CROSS_DESTDIR}${H_FUSE})
 PKG_FAIL_REASON+=	"Couldn't find fuse headers, please install librefuse."
-.     endif
+.      endif
 
-CFLAGS.NetBSD+=		-D_KERNTYPES
+# XXX: -D_KERNTYPES can be removed when NetBSD 9 reaches its EOL.
+CFLAGS.NetBSD+=		-D_KERNTYPES -D_NETBSD_SOURCE
 LDFLAGS.DragonFly+=	-lpuffs
 
 .    if !empty(USE_TOOLS:C/:.*//:Mpkg-config)
 do-configure-pre-hook: override-fuse-pkgconfig
 
 BLKDIR_PKGCFG=	${BUILDLINK_DIR}/lib/pkgconfig
-FUSE_PKGCFGF=	fuse.pc
 
 override-fuse-pkgconfig: override-message-fuse-pkgconfig
 override-message-fuse-pkgconfig:
 	@${STEP_MSG} "Generating pkg-config file for builtin fuse package."
+
+BUILTIN_VERSION.fuse!=					\
+	${AWK} '/\#[ \t]+define/ { sub("\#[ \t]+define", "\#define", $$0); } \
+		/\#define[ \t]+_REFUSE_MAJOR_VERSION_[ \t]/ { major = $$3; } \
+		/\#define[ \t]+_REFUSE_MINOR_VERSION_[ \t]/ { minor = $$3; } \
+		/\#define[ \t]+FUSE_MAJOR_VERSION[ \t]/ { if (major == "") major = $$3; } \
+		/\#define[ \t]+FUSE_MINOR_VERSION[ \t]/ { if (minor == "") minor = $$3; } \
+		END { \
+			if (major != "" && minor != "") \
+				print major "." minor ".0"; \
+			else \
+				print ""; \
+		}' ${H_FUSE}
 
 override-fuse-pkgconfig:
 	${RUN}						\
@@ -77,10 +103,13 @@ override-fuse-pkgconfig:
 	${ECHO}	"";					\
 	${ECHO} "Name: FuSE";				\
 	${ECHO} "Description: Filesystem USEr Space";	\
-	${ECHO} "Version: 2.6.0";			\
+	${ECHO} "Version: ${BUILTIN_VERSION.fuse}";			\
 	${ECHO} "Libs: -Wl,-R\$${libdir} -L\$${libdir} -lrefuse";	\
 	${ECHO} "Cflags: -I\$${includedir}";		\
-	} >> ${BLKDIR_PKGCFG}/${FUSE_PKGCFGF};
+	} >> ${BLKDIR_PKGCFG}/fuse.pc;			\
+	if ${PKG_ADMIN} pmatch 'fuse>=3' 'fuse-${BUILTIN_VERSION.fuse}'; then	\
+		${LN} ${BLKDIR_PKGCFG}/fuse.pc ${BLKDIR_PKGCFG}/fuse3.pc;	\
+	fi
 
 .    endif # pkg-config
 
@@ -93,6 +122,7 @@ SUBST_CLASSES+=		refuse
 SUBST_STAGE.refuse=	pre-configure
 SUBST_FILES.refuse=	configure configure.ac configure.in
 SUBST_SED.refuse=	-e "s|fuse_main|fuse_exit|g"
+SUBST_NOOP_OK.refuse=	yes # only some packages need this hack
 .    endif
 
 .  else # !NetBSD

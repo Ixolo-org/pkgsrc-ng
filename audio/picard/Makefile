@@ -1,35 +1,36 @@
-# $NetBSD: Makefile,v 1.31 2016/08/17 00:06:41 ryoon Exp $
+# $NetBSD: Makefile,v 1.54 2025/04/14 06:04:53 adam Exp $
 
-DISTNAME=	picard-1.3.2
+DISTNAME=	picard-2.13.3
 PKGREVISION=	1
-CATEGORIES=	audio
-MASTER_SITES=	ftp://ftp.musicbrainz.org/pub/musicbrainz/picard/
+CATEGORIES=	audio python
+MASTER_SITES=	${MASTER_SITE_PYPI:=p/picard/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://musicbrainz.org/doc/Picard_Tagger
+HOMEPAGE=	https://picard.musicbrainz.org/
 COMMENT=	Audio file tagger
 LICENSE=	gnu-gpl-v2
 
-WRKSRC=		${WRKDIR}/picard-release-${PKGVERSION_NOREV}
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+DEPENDS+=	${PYPKGPREFIX}-JWT>=2.0:../../textproc/py-JWT
+DEPENDS+=	${PYPKGPREFIX}-charset-normalizer>=3.3:../../converters/py-charset-normalizer
+DEPENDS+=	${PYPKGPREFIX}-dateutil>=2.7:../../time/py-dateutil
+DEPENDS+=	${PYPKGPREFIX}-discid>=1.0:../../audio/py-discid
+DEPENDS+=	${PYPKGPREFIX}-fasteners>=0.14:../../devel/py-fasteners
+DEPENDS+=	${PYPKGPREFIX}-markdown>=3.2:../../textproc/py-markdown
+DEPENDS+=	${PYPKGPREFIX}-mutagen>=1.37:../../audio/py-mutagen
+DEPENDS+=	${PYPKGPREFIX}-qt5>=5.11:../../x11/py-qt5
+DEPENDS+=	${PYPKGPREFIX}-yaml>=5.1:../../textproc/py-yaml
 
-DEPENDS+=	${PYPKGPREFIX}-qt4>=4.5:../../x11/py-qt4
-DEPENDS+=	${PYPKGPREFIX}-mutagen>=1.20:../../audio/py-mutagen
+.include "../../mk/bsd.prefs.mk"
+.if ${OPSYS} == "Darwin"
+DEPENDS+=	${PYPKGPREFIX}-pyobjc-core>=6.2:../../devel/py-pyobjc-core
+DEPENDS+=	${PYPKGPREFIX}-pyobjc-framework-Cocoa>=6.2:../../devel/py-pyobjc-framework-Cocoa
+.endif
 
-USE_LANGUAGES=		c c++
-USE_TOOLS+=		msgfmt pkg-config
+USE_LANGUAGES=	c c++
+USE_TOOLS+=	msgfmt pkg-config
 
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # not yet ported as of 1.3.1
-
-HAS_CONFIGURE=		yes
-CONFIG_SHELL=		${PYTHONBIN}
-CONFIGURE_SCRIPT=	setup.py
-CONFIGURE_ARGS+=	config
-
-.include "../../lang/python/application.mk"
-.include "../../lang/python/distutils.mk"
-.include "../../audio/libofa/buildlink3.mk"
 .include "../../graphics/hicolor-icon-theme/buildlink3.mk"
-.include "../../multimedia/ffmpeg2/buildlink3.mk"
-.include "../../textproc/expat/buildlink3.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
 .include "../../mk/bsd.pkg.mk"

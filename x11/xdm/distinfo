@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/11/04 03:28:59 agc Exp $
+$NetBSD: distinfo,v 1.14 2025/03/09 06:36:01 wiz Exp $
 
-SHA1 (xdm-1.1.11.tar.bz2) = 8195a8e17d71d18cb89813d04b69a3750e9e818e
-RMD160 (xdm-1.1.11.tar.bz2) = 574b5bda0b46a43d0df474279d03e49fa93c9a92
-SHA512 (xdm-1.1.11.tar.bz2) = fe6f2b7817c0f7f07a1f5f497edcdfa15b93986fd87f314daa472dac8625327ef46ebbf40d27fe8d4a8a2f8d5af8a01c4438a29356740e0eb350f2bd0c7ec0d5
-Size (xdm-1.1.11.tar.bz2) = 446612 bytes
+BLAKE2s (xdm-1.1.17.tar.xz) = 1cc44c86f8dcc7a72c46d2e2f58a1beea1fdfa800b580e34f897aa6441c78f0a
+SHA512 (xdm-1.1.17.tar.xz) = 68499cdf73c9b6b48b974a724e5d045bb8333cfd17f1d7e36132e7aec51922c22260b361517c4f0d9fb7d28ce4909e0638e00180e93544bc7200d9bef55e822b
+Size (xdm-1.1.17.tar.xz) = 425804 bytes

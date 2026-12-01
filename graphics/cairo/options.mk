@@ -1,42 +1,40 @@
-# $NetBSD: options.mk,v 1.17 2016/02/17 10:05:41 dbj Exp $
+# $NetBSD: options.mk,v 1.28 2026/01/27 08:31:50 wiz Exp $
 
 PKG_OPTIONS_VAR=	PKG_OPTIONS.cairo
-PKG_SUPPORTED_OPTIONS=	x11 xcb
+PKG_SUPPORTED_OPTIONS=	lzo x11
 .if exists(/System/Library/Frameworks/Quartz.framework)
 PKG_SUPPORTED_OPTIONS+=	quartz
+PKG_SUGGESTED_OPTIONS+=	quartz
+.else
+PKG_SUGGESTED_OPTIONS=	x11
 .endif
-PKG_SUGGESTED_OPTIONS=	x11 xcb
+PKG_SUGGESTED_OPTIONS+=	lzo
+
+# remove after 2026Q2
+PKG_OPTIONS_LEGACY_OPTS+=	xcb:x11
 
 .include "../../mk/bsd.options.mk"
 
-PLIST_VARS+=		x11 xcb quartz
+PLIST_VARS+=	x11 quartz
+
+.if !empty(PKG_OPTIONS:Mlzo)
+.include "../../archivers/lzo/buildlink3.mk"
+.endif
 
 ###
-### X11 and XCB support (XCB implies X11)
+### X11 support
 ###
-.if !empty(PKG_OPTIONS:Mx11) || !empty(PKG_OPTIONS:Mxcb)
-CONFIGURE_ARGS+=	--enable-xlib
-CONFIGURE_ARGS+=	--enable-xlib-xrender
+.if !empty(PKG_OPTIONS:Mx11)
 PLIST.x11=		yes
-.include "../../graphics/MesaLib/buildlink3.mk"
+MESON_ARGS+=		-Dxlib=enabled
+MESON_ARGS+=		-Dxcb=enabled
 .include "../../x11/libX11/buildlink3.mk"
 .include "../../x11/libXext/buildlink3.mk"
 .include "../../x11/libXrender/buildlink3.mk"
-BUILDLINK_DEPMETHOD.libXt+=	build # only for configure
-.include "../../x11/libXt/buildlink3.mk"
-
-.  if !empty(PKG_OPTIONS:Mxcb)
-CONFIGURE_ARGS+=	--enable-xcb
-PLIST.xcb=		yes
-.  include "../../x11/libxcb/buildlink3.mk"
-.  else
-CONFIGURE_ARGS+=	--disable-xcb
-.  endif
-
+.include "../../x11/libxcb/buildlink3.mk"
 .else
-CONFIGURE_ARGS+=	--disable-xlib
-CONFIGURE_ARGS+=	--disable-xlib-xrender
-CONFIGURE_ARGS+=	--disable-xcb
+MESON_ARGS+=		-Dxlib=disabled
+MESON_ARGS+=		-Dxcb=disabled
 .endif
 
 ###
@@ -50,13 +48,9 @@ CONFIGURE_ARGS+=	--disable-xcb
 # fonts in MacOS X system-default paths too so sticking with it will
 # not be a problem.
 .if !empty(PKG_OPTIONS:Mquartz)
-CONFIGURE_ARGS+=	--enable-quartz
-CONFIGURE_ARGS+=	--enable-quartz-font
-CONFIGURE_ARGS+=	--enable-quartz-image
 PLIST.quartz=		yes
 WARNINGS+=		"You have enabled Quartz backend. No fonts installed with pkgsrc will be found."
+MESON_ARGS+=		-Dquartz=enabled
 .else
-CONFIGURE_ARGS+=	--disable-quartz
-CONFIGURE_ARGS+=	--disable-quartz-font
-CONFIGURE_ARGS+=	--disable-quartz-image
+MESON_ARGS+=		-Dquartz=disabled
 .endif

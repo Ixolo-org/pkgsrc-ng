@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.19 2026/09/03 11:29:08 adam Exp $
+
+BLAKE2s (pytest_rerunfailures-16.6.1.tar.gz) = a5ec487f0ac80bc580c9f817e365092c00f88b6ea13f69a18aac19b6a0879342
+SHA512 (pytest_rerunfailures-16.6.1.tar.gz) = cd623dba6a31dccffb577ec452495c6ca60f7868dd904316cdcad557e5a504cb3cd446d9b0ec4dbe579171fbe11c48419956165584bb9df8c038ee43eee10ef4
+Size (pytest_rerunfailures-16.6.1.tar.gz) = 47719 bytes

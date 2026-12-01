@@ -1,0 +1,15 @@
+$NetBSD: patch-configure,v 1.2 2026/07/19 08:23:59 adam Exp $
+
+Portability fix
+
+--- configure.orig	2026-04-27 14:22:54.000000000 +0000
++++ configure
+@@ -30067,7 +30067,7 @@ printf "%s\n" "$as_me: WARNING: python b
+ 
+ else $as_nop
+ 
+-                 if test "x$enable_shared" != "xyes" -o "$debug_static" == "yes" ; then
++                 if test "x$enable_shared" != "xyes" -o "$debug_static" = "yes" ; then
+                    { printf "%s\n" "$as_me:${as_lineno-$LINENO}: WARNING: Cannot build python binding without shared library support" >&5
+ printf "%s\n" "$as_me: WARNING: Cannot build python binding without shared library support" >&2;}
+                    local_python="no"

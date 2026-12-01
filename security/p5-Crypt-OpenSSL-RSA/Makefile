@@ -1,14 +1,12 @@
-# $NetBSD: Makefile,v 1.33 2016/06/08 19:24:20 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.56 2026/07/30 10:59:45 wen Exp $
 
-DISTNAME=		Crypt-OpenSSL-RSA-0.28
+DISTNAME=		Crypt-OpenSSL-RSA-0.41
 PKGNAME=		p5-${DISTNAME}
-PKGREVISION=		8
 CATEGORIES=		security perl5
-MASTER_SITES=		${MASTER_SITE_PERL_CPAN:=Crypt/}
+MASTER_SITES=		${MASTER_SITE_PERL_CPAN:=../../authors/id/T/TI/TIMLEGGE/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://perl-openssl.sourceforge.net/
+HOMEPAGE=		https://perl-openssl.sourceforge.net/
 COMMENT=		Perl5 wrapper module for the OpenSSL RSA functions
 LICENSE=		${PERL5_LICENSE}
 
@@ -16,6 +14,7 @@ DEPENDS+=		p5-Crypt-OpenSSL-Bignum-[0-9]*:../../security/p5-Crypt-OpenSSL-Bignum
 DEPENDS+=		p5-Crypt-OpenSSL-Random-[0-9]*:../../security/p5-Crypt-OpenSSL-Random
 
 USE_LANGUAGES=		c
+MAKE_ENV+=		DYLD_LIBRARY_PATH=${PREFIX}/lib # build on macOS
 
 PERL5_PACKLIST=		auto/Crypt/OpenSSL/RSA/.packlist
 

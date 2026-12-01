@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.11 2016/08/13 06:44:04 wen Exp $
+$NetBSD: distinfo,v 1.32 2024/02/28 08:18:02 wen Exp $
 
-SHA1 (SNMP-Info-3.33.tar.gz) = 3b522b969bdcbf15ae9f0d68bd9ca5fe32e60d7c
-RMD160 (SNMP-Info-3.33.tar.gz) = db301345db42ace658862c9c3837941e3fc4ebd3
-SHA512 (SNMP-Info-3.33.tar.gz) = e4c59dea6e081762c59b206a55bf1e43aecae06996aeb5d83ed58f7e169408b693296f076d14537ac4df34ebe27864e7a48c9b35198fd2cc240c64d4f5fc766b
-Size (SNMP-Info-3.33.tar.gz) = 325894 bytes
+BLAKE2s (SNMP-Info-3.97.tar.gz) = c988262eb4444d383da98e67150e058e2aa58c5e8ab179ea34baded9154225ee
+SHA512 (SNMP-Info-3.97.tar.gz) = 5b06b9c08d7e9ff18e451569225257200fbdef65a93c4f8cbe6645a16fb916a5e712b76fc83c819e1f07ce0abd0563cc6c786ca91e300933794f7f620ae46ac7
+Size (SNMP-Info-3.97.tar.gz) = 593368 bytes

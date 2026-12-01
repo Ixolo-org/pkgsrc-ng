@@ -1,24 +1,27 @@
-# $NetBSD: Makefile,v 1.27 2016/06/08 17:43:38 wiz Exp $
+# $NetBSD: Makefile,v 1.63 2026/05/24 06:17:51 adam Exp $
 
-DISTNAME=		paramiko-1.15.3
-PKGNAME=		${PYPKGPREFIX}-${DISTNAME}
-CATEGORIES=		security
-MASTER_SITES=		${MASTER_SITE_PYPI:=p/paramiko/}
+DISTNAME=	paramiko-5.0.0
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
+CATEGORIES=	security python
+MASTER_SITES=	${MASTER_SITE_PYPI:=p/paramiko/}
 
-MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		https://github.com/paramiko/paramiko/
-COMMENT=		SSH2 protocol library
-LICENSE=		gnu-lgpl-v2.1
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://www.paramiko.org/
+COMMENT=	SSH2 protocol library
+LICENSE=	gnu-lgpl-v2.1
 
-DEPENDS+=		${PYPKGPREFIX}-crypto>=2.1:../../security/py-crypto
-DEPENDS+=		${PYPKGPREFIX}-ecdsa>=0.11:../../security/py-ecdsa
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+DEPENDS+=	${PYPKGPREFIX}-invoke>=2.0:../../sysutils/py-invoke
+DEPENDS+=	${PYPKGPREFIX}-nacl>=1.5:../../security/py-nacl
+TEST_DEPENDS+=	${PYPKGPREFIX}-icecream>=2.1:../../misc/py-icecream
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-relaxed>=2:../../devel/py-test-relaxed
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-xdist>=3:../../devel/py-test-xdist
 
-PYDISTUTILSPKG=	yes
-REPLACE_PYTHON=	paramiko/rng*.py
+USE_LANGUAGES=	# none
 
-do-test:
-	(cd ${WRKSRC} && ${PYTHONBIN} test.py)
+PYTHON_VERSIONS_INCOMPATIBLE=	310
 
-.include "../../lang/python/application.mk"
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
+PYTHON_VERSIONED_DEPENDENCIES+=	bcrypt cryptography
+.include "../../lang/python/versioned_dependencies.mk"
 .include "../../mk/bsd.pkg.mk"

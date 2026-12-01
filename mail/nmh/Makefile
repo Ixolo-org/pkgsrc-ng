@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.92 2016/03/05 11:28:49 jperkin Exp $
+# $NetBSD: Makefile,v 1.129 2026/05/14 16:41:26 ryoon Exp $
 
-DISTNAME=		nmh-1.6
-PKGREVISION=		5
+DISTNAME=		nmh-1.8
+PKGREVISION=		14
 CATEGORIES=		mail
-MASTER_SITES=		http://savannah.nongnu.org/download/nmh/
+MASTER_SITES=		https://download.savannah.nongnu.org/releases/nmh/
 
 MAINTAINER=		leot@NetBSD.org
-HOMEPAGE=		http://www.nongnu.org/nmh/
+HOMEPAGE=		https://www.nongnu.org/nmh/
 COMMENT=		Cleaned up MH mailer suite
 LICENSE=		modified-bsd
 
@@ -14,18 +14,9 @@ CONFLICTS=		ja-mh-[0-9]*
 CONFLICTS+=		ja-mh6-[0-9]*
 
 USE_TOOLS+=		lex
-
-# We choose DOT_LOCKING in our patches because ".lock" files are
-# the most common locking mechanism supported by mail software.
-# It also works well over NFS.
-
-# Locks supported by `mail.local' are ".lock" and flock(2).
+USE_FEATURES+=		strnlen
 
 .include "../../mk/bsd.prefs.mk"
-# Avoids SEGV in nmh's private version of strcasecmp() under gcc4
-.if !empty(PKGSRC_COMPILER:Mgcc*)
-CFLAGS+=		-O1
-.endif
 
 .include "options.mk"
 
@@ -35,7 +26,7 @@ NMH_MTA?=		smtp
 GNU_CONFIGURE=		yes
 
 GNU_CONFIGURE_LIBDIR=	${PREFIX}/libexec/nmh
-CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR}
+CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFBASE}
 CONFIGURE_ARGS+=	--with-mts=${NMH_MTA:Q}
 CONFIGURE_ARGS+=	--without-readline
 
@@ -43,7 +34,7 @@ DOCDIR=			share/doc/nmh
 EGDIR=			${PREFIX}/share/examples/nmh
 INSTALLATION_DIRS=	${DOCDIR} ${EGDIR}
 
-BUILD_DEFS+=		NMH_MTA NMH_EDITOR NMH_PAGER NMH_HASH_BACKUP
+BUILD_DEFS+=		NMH_MTA NMH_EDITOR NMH_PAGER NMH_HASH_BACKUP PKG_SYSCONFBASE
 
 PKG_SYSCONFSUBDIR=	nmh
 CONF_FILES=		# empty
@@ -52,21 +43,28 @@ CONF_FILES=		# empty
 			digestcomps		\
 			distcomps		\
 			forwcomps		\
+			mhical.12hour		\
+			mhical.24hour		\
 			mhl.body		\
 			mhl.digest		\
 			mhl.format		\
 			mhl.forward		\
 			mhl.headers		\
 			mhl.reply		\
+			mhl.replywithoutbody	\
 			mhn.defaults		\
+			mhshow.marker		\
 			mts.conf		\
 			rcvdistcomps		\
 			rcvdistcomps.outbox	\
 			replcomps		\
 			replgroupcomps		\
+			rmmproc.messageid	\
 			scan.MMDDYY		\
 			scan.YYYYMMDD		\
+			scan.curses		\
 			scan.default		\
+			scan.highlighted	\
 			scan.mailx		\
 			scan.nomime		\
 			scan.size		\
@@ -86,11 +84,11 @@ CONF_FILES+=		${EGDIR}/${f} ${PKG_SYSCONFDIR}/${f}
 CONFIGURE_ENV+=		ac_cv_func_arc4random=no
 .endif
 
+TEST_TARGET=		check
+
 post-install:
 	${INSTALL_DATA} ${FILESDIR}/mhn.defaults.dist \
 	    ${DESTDIR}${EGDIR}/mhn.defaults
-
-.include "../../mk/bsd.prefs.mk"
 
 .if ${OPSYS} == "Linux"
 .include "../../databases/gdbm_compat/buildlink3.mk"

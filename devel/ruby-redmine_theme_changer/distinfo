@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 03:29:28 agc Exp $
+$NetBSD: distinfo,v 1.6 2024/12/11 15:09:28 taca Exp $
 
-SHA1 (redmine_theme_changer-0.2.0.zip) = 0c1ce1ccfd9e33ad3c5ccf224b01a0fe345d8542
-RMD160 (redmine_theme_changer-0.2.0.zip) = 111d32e795d15e0de7287cf66799e4f458c138d3
-SHA512 (redmine_theme_changer-0.2.0.zip) = 964ffebfbf8e909f6834643e3ae330b8e38a6dc9befe044a26d2d7767e1a84f7a7c136917e850db15be758bd004703accd5b92ab0015a75b3df5de2948818e6f
-Size (redmine_theme_changer-0.2.0.zip) = 20105 bytes
+BLAKE2s (redmine_theme_changer-0.7.0.tar.gz) = ae9c762b033485841348449c41a5df6e3db12ef48b7581b766dec386df045ddf
+SHA512 (redmine_theme_changer-0.7.0.tar.gz) = 2d60a267447cf003a98d7d4a40ffb423545ee058dd66aa7212340cc3035b12ec484fe642561c56b3753c6bd2f9e66b9288d0f55cb6560582cdb8e708614d8a2e
+Size (redmine_theme_changer-0.7.0.tar.gz) = 17470 bytes

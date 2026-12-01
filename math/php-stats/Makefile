@@ -1,11 +1,12 @@
-# $NetBSD: Makefile,v 1.2 2016/09/08 03:26:09 taca Exp $
+# $NetBSD: Makefile,v 1.10 2025/02/08 03:46:08 taca Exp $
 
-MODNAME=		stats
+MODNAME=	stats
 PECL_VERSION=	2.0.3
+PKGREVISION=	1
 CATEGORIES+=	math
-COMMENT=		PHP extension for statistical computation
+COMMENT=	PHP extension for statistical computation
 
-PHP_VERSIONS_ACCEPTED=	70 71
+PHP_VERSIONS_ACCEPTED=	74
 
 CONFIGURE_ARGS+=	--enable-${MODNAME}
 

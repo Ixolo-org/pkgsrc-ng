@@ -1,14 +1,12 @@
-# $NetBSD: Makefile,v 1.34 2012/10/03 11:43:37 asau Exp $
-#
+# $NetBSD: Makefile,v 1.37 2026/08/04 20:28:53 wiz Exp $
 
 DISTNAME=	manedit-0.8.1
 PKGREVISION=	1
 CATEGORIES=	editors
-MASTER_SITES=	ftp://gd.tuwien.ac.at/games/wolfpack/
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://wolfpack.twu.net/ManEdit/
+#HOMEPAGE=	http://wolfpack.twu.net/ManEdit/
 COMMENT=	UNIX Manual (man, manpage) page editor, viewer, and browser for X11
 
 WRKSRC=		${WRKDIR}/${DISTNAME}/manedit
@@ -37,6 +35,12 @@ do-install:
 		${DESTDIR}${PREFIX}/share/manedit/templates
 	cd ${WRKSRC} && ${INSTALL_DATA} manedit.xpm			\
 		${DESTDIR}${PREFIX}/share/manedit/icons
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../x11/gtk/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

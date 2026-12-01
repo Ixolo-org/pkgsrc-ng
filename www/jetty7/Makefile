@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.7 2016/02/26 14:03:22 jperkin Exp $
+# $NetBSD: Makefile,v 1.9 2023/12/30 01:47:08 zafer Exp $
 #
 
 JETTYVER=	7.6.8.v20121106
@@ -6,10 +6,10 @@ DISTNAME=	jetty-distribution-${JETTYVER}
 PKGNAME=	${DISTNAME:S/distribution-//:S/.v/./}
 PKGREVISION=	1
 CATEGORIES=	www
-MASTER_SITES=	http://download.eclipse.org/jetty/${JETTYVER}/dist/
+MASTER_SITES=	https://archive.eclipse.org/jetty/${JETTYVER}/dist/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://jetty.codehaus.org/jetty/
+#HOMEPAGE=	http://jetty.codehaus.org/jetty/
 COMMENT=	Jetty is a Java HTTP Server and Servlet Container
 LICENSE=	apache-2.0 OR epl-v1.0
 

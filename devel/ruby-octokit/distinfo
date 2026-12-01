@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2016/03/08 14:07:50 taca Exp $
+$NetBSD: distinfo,v 1.21 2023/04/27 14:03:18 taca Exp $
 
-SHA1 (octokit-4.3.0.gem) = 37b4b86550461946e759ec3a5dee547dcbddee1d
-RMD160 (octokit-4.3.0.gem) = 428bf1b990e7f5a67a615138b7af7bb9c9a5282d
-SHA512 (octokit-4.3.0.gem) = a1fd607bdcfd03e74c8c69135248c64dec42f45a0c031244d2374db964ed2039cb8a4690b6dda6aa56e6179cfb12dc7873b0d64423fd5eaea137e9b984932e54
-Size (octokit-4.3.0.gem) = 66560 bytes
+BLAKE2s (octokit-6.1.1.gem) = eeca348087bb7407d7c018a2c9acc70dce380bfd5b9d8158279ac9d1759be30d
+SHA512 (octokit-6.1.1.gem) = 40d06943d13d692aedab14e31d981d81b2319c68cb60ce50251ee3f666674110d84bc39f80d95cf00410b4fc931797438c82859008b0bc731f81b897dd43c37e
+Size (octokit-6.1.1.gem) = 86016 bytes

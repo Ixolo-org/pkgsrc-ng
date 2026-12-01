@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.12 2016/07/09 06:38:15 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.23 2025/11/17 11:00:44 wiz Exp $
 
 DISTNAME=	kegs.0.91
 PKGNAME=	kegs-0.91
-PKGREVISION=	5
+PKGREVISION=	12
 CATEGORIES=	emulators
 MASTER_SITES=	http://kegs.sourceforge.net/
 
 MAINTAINER=	christtrekker@users.sourceforge.net
-HOMEPAGE=	http://kegs.sourceforge.net/
+HOMEPAGE=	https://kegs.sourceforge.net/
 COMMENT=	Apple IIgs emulator for Mac OS X, Win32, Linux, and Unix/X11
 
 # These platforms are officially supported
@@ -21,9 +20,9 @@ BROKEN_EXCEPT_ON_PLATFORM+=	*-*-i386 *-*-x86_64 *-*-ia64 \
 				*-*-powerpc *-*-mips *-*-m68k
 
 #WRKSRC=		${WRKDIR}/${DISTNAME}/src
-CONFIGURE_DIRS=	src
-BUILD_DIRS=	src
-USE_TOOLS+=     gmake perl
+CONFIGURE_DIRS=		src
+BUILD_DIRS=		src
+USE_TOOLS+=		gmake perl
 INSTALLATION_DIRS+=	bin share/doc/${PKGBASE} share/${PKGBASE}
 
 # Has problems finding shared libs on some platforms...
@@ -54,7 +53,7 @@ do-install:
 	${INSTALL_DATA} ${WRKSRC}/*txt ${DESTDIR}${PREFIX}/share/doc/${PKGBASE}
 	${INSTALL_DATA} ${WRKSRC}/config.kegs ${DESTDIR}${PREFIX}/share/${PKGBASE}
 
-.include "../../x11/xproto/buildlink3.mk"
+.include "../../x11/xorgproto/buildlink3.mk"
 .include "../../x11/libX11/buildlink3.mk"
 .include "../../x11/libXext/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

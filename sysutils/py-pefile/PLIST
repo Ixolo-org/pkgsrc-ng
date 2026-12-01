@@ -1,4 +1,9 @@
-@comment $NetBSD: PLIST,v 1.1 2014/05/17 16:57:55 khorben Exp $
+@comment $NetBSD: PLIST,v 1.5 2025/04/14 08:31:30 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
 ${PYSITELIB}/ordlookup/__init__.py
 ${PYSITELIB}/ordlookup/__init__.pyc
 ${PYSITELIB}/ordlookup/__init__.pyo
@@ -8,10 +13,9 @@ ${PYSITELIB}/ordlookup/oleaut32.pyo
 ${PYSITELIB}/ordlookup/ws2_32.py
 ${PYSITELIB}/ordlookup/ws2_32.pyc
 ${PYSITELIB}/ordlookup/ws2_32.pyo
-${PYSITELIB}/${EGG_INFODIR}/PKG-INFO
-${PYSITELIB}/${EGG_INFODIR}/SOURCES.txt
-${PYSITELIB}/${EGG_INFODIR}/dependency_links.txt
-${PYSITELIB}/${EGG_INFODIR}/top_level.txt
+${PYSITELIB}/ordlookup/wsock32.py
+${PYSITELIB}/ordlookup/wsock32.pyc
+${PYSITELIB}/ordlookup/wsock32.pyo
 ${PYSITELIB}/pefile.py
 ${PYSITELIB}/pefile.pyc
 ${PYSITELIB}/pefile.pyo

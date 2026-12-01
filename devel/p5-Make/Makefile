@@ -1,18 +1,20 @@
-# $NetBSD: Makefile,v 1.24 2016/06/08 19:23:09 wiz Exp $
+# $NetBSD: Makefile,v 1.42 2026/07/16 19:02:46 wiz Exp $
 
-DISTNAME=	Make-1.1.2
+DISTNAME=	Make-2.011
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	1
+PKGREVISION=	5
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Make/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.ni-s.u-net.com/
+#HOMEPAGE=	http://www.ni-s.u-net.com/
 COMMENT=	Perl5 module implementing 'make' in Perl
 LICENSE=	${PERL5_LICENSE}
 
-# for make test
-BUILD_DEPENDS+= p5-Test-Compile-[0-9]*:../../devel/p5-Test-Compile
+DEPENDS+=	p5-Graph>=0.9712:../../devel/p5-Graph
+
+TEST_DEPENDS+=	p5-Test-Compile-[0-9]*:../../devel/p5-Test-Compile \
+		p5-Test-Snapshot-[0-9]*:../../devel/p5-Test-Snapshot
 
 PERL5_PACKLIST=		auto/Make/.packlist
 

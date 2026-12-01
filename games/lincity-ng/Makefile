@@ -1,21 +1,21 @@
-# $NetBSD: Makefile,v 1.8 2015/04/25 14:23:00 tnn Exp $
+# $NetBSD: Makefile,v 1.27 2026/01/07 08:47:06 wiz Exp $
 #
 
 DISTNAME=	lincity-ng-2.0
-PKGREVISION=	6
+PKGREVISION=	23
 CATEGORIES=	games
 MASTER_SITES=	http://download.berlios.de/lincity-ng/
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	ryoon@NetBSD.org
-HOMEPAGE=	http://lincity-ng.berlios.de/wiki/index.php/Main_Page
+#HOMEPAGE=	http://lincity-ng.berlios.de/wiki/index.php/Main_Page
 COMMENT=	Open source SimCity like game
 LICENSE=	gnu-gpl-v2 #AND cc-by-sa-v2.0 AND Bitstream Vera Fonts
 
 GNU_CONFIGURE=	yes
 USE_LANGUAGES=	c c++
 
-BUILD_DEPENDS+=	jam-[0-9]*:../../devel/jam
+TOOL_DEPENDS+=	jam-[0-9]*:../../devel/jam
 
 USE_TOOLS+=	pkg-config
 

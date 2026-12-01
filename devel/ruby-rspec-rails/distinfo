@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.23 2016/02/16 16:02:35 taca Exp $
+$NetBSD: distinfo,v 1.53 2026/03/12 15:48:07 taca Exp $
 
-SHA1 (rspec-rails-3.4.2.gem) = 8a2508f94fa17d63e41737d135b1553ecafdfa9b
-RMD160 (rspec-rails-3.4.2.gem) = 955fd4e384a298c51f4002956b95b132f3166740
-SHA512 (rspec-rails-3.4.2.gem) = 08acfc651e13f314ac41c80d149501d4fa8b7e183f892b805d719959e910757d3e9671a6c8e2d944cc87fe2cbd78ba2878a0588c3b7e31021e44a0caa003fd58
-Size (rspec-rails-3.4.2.gem) = 52736 bytes
+BLAKE2s (rspec-rails-8.0.4.gem) = 02aa61ce543dbee7771a4744fe825e713d67ccd4add6d7bafb1ab250c5807c90
+SHA512 (rspec-rails-8.0.4.gem) = aed8e6e9d14249a5dc3b2977451dbf229c8c624327e02151f7d3ba465133cc6a058d8d49ad17fa53690f02e75b166620df2b940aad0433651a9a6e99b14967a3
+Size (rspec-rails-8.0.4.gem) = 74752 bytes

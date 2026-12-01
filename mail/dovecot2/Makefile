@@ -1,9 +1,6 @@
-# $NetBSD: Makefile,v 1.91 2016/09/19 13:04:18 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.112 2024/08/19 09:29:56 adam Exp $
 
 .include "../../mail/dovecot2/Makefile.common"
-
-PKGREVISION=		3
 
 RCD_SCRIPTS=		dovecot
 SMF_NAME=		dovecot
@@ -25,7 +22,7 @@ EGDIR=			${PREFIX}/share/examples/dovecot
 
 CNFS_cmd=		${SED} -ne "s,^share/examples/dovecot/,,p" PLIST
 CNFS=			${CNFS_cmd:sh}
-CONF_FILES=		${EGDIR}/dovecot.conf ${PKG_SYSCONFDIR}/dovecot/dovecot-example.conf
+CONF_FILES=		${EGDIR}/dovecot.conf ${PKG_SYSCONFDIR}/dovecot/dovecot.conf
 .for file in ${CNFS}
 CONF_FILES+=		${EGDIR}/${file:Q} ${PKG_SYSCONFDIR}/dovecot/${file:Q}
 .endfor
@@ -35,15 +32,19 @@ INSTALLATION_DIRS+=	share/examples/dovecot share/examples/dovecot/conf.d
 OWN_DIRS=		${PKG_SYSCONFDIR}/dovecot/
 OWN_DIRS+=		${PKG_SYSCONFDIR}/dovecot/conf.d
 
-BUILD_DEFS+=		VARBASE
+REPLACE_BASH+=		src/util/dovecot-sysreport
+REPLACE_BASH+=		src/util/health-check.sh
 
-post-install:
+.PHONY: enable-manz-by-replacing-roff-includes-with-symlinks
+enable-manz-by-replacing-roff-includes-with-symlinks:
+	cd ${DESTDIR}${PREFIX}/${PKGMANDIR} && \
+	for i in $$(${GREP} -lr ^\\.so .); do \
+		j=$$(${SED} -e 's|^\.so |../|' < $${i}); \
+		${RM} -f $${i} && ${LN} -s $${j} $${i}; \
+	done
+
+post-install: enable-manz-by-replacing-roff-includes-with-symlinks
 	${INSTALL_DATA} ${WRKSRC}/doc/dovecot-openssl.cnf ${DESTDIR}${EGDIR}
 	${INSTALL_SCRIPT} ${WRKSRC}/doc/mkcert.sh ${DESTDIR}${EGDIR}
-
-.include "options.mk"
-
-# Don't compress manual pages as they include each other.
-.undef MANZ
 
 .include "../../mk/bsd.pkg.mk"

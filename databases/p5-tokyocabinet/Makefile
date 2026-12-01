@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.34 2016/07/09 06:38:01 wiz Exp $
+# $NetBSD: Makefile,v 1.46 2026/07/16 19:01:47 wiz Exp $
 #
 
 DISTNAME=	tokyocabinet-perl-1.34
 PKGNAME=	p5-${DISTNAME:S/-perl-/-/}
-PKGREVISION=	4
+PKGREVISION=	14
 CATEGORIES=	databases
 MASTER_SITES=	${HOMEPAGE:S/perldoc/perlpkg/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://fallabs.com/tokyocabinet/perldoc/
+HOMEPAGE=	https://dbmx.net/tokyocabinet/index.html
 COMMENT=	Perl binding of Tokyo Cabinet
 LICENSE=	gnu-lgpl-v2.1
 

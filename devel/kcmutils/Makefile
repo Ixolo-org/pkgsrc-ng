@@ -1,6 +1,7 @@
-# $NetBSD: Makefile,v 1.4 2016/08/21 21:17:57 markd Exp $
+# $NetBSD: Makefile,v 1.80 2026/09/02 19:01:27 wiz Exp $
 
 DISTNAME=	kcmutils-${KF5VER}
+PKGREVISION=	11
 CATEGORIES=	devel
 
 HOMEPAGE=	https://community.kde.org/Frameworks
@@ -9,7 +10,7 @@ LICENSE=	gnu-lgpl-v2.1
 
 USE_TOOLS+=	msgmerge
 
-.include "../../meta-pkgs/kf5/Makefile.common"
+.include "../../meta-pkgs/kde/kf5.mk"
 
 .include "../../devel/kdeclarative/buildlink3.mk"
 .include "../../x11/qt5-qtbase/buildlink3.mk"

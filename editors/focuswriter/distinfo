@@ -1,0 +1,7 @@
+$NetBSD: distinfo,v 1.16 2026/08/06 13:16:19 pin Exp $
+
+BLAKE2s (focuswriter-1.9.1.tar.gz) = 4ba298596738be3f6df3be5cd09ebeef227879a74fb426fd9896a11cf2103225
+SHA512 (focuswriter-1.9.1.tar.gz) = 4ec5fb1d5f7d1a4459cbe2b50d1086c25b7f4a2f77f7cbdc0bf154abec5f2ef21f5f566251d4a537e775cd530fb03720c0f386836eafa0bdd455d277ee675407
+Size (focuswriter-1.9.1.tar.gz) = 10994797 bytes
+SHA1 (patch-CMakeLists.txt) = 2a8a424e16d3f4b3e41c8d6f5e34498be95eed13
+SHA1 (patch-src_text__codec.cpp) = e37c7b08316a86ef9a9637e39f59fa12aa660f01

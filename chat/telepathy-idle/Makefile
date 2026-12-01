@@ -1,18 +1,16 @@
-# $NetBSD: Makefile,v 1.32 2016/07/09 13:03:33 wiz Exp $
+# $NetBSD: Makefile,v 1.65 2026/09/02 19:01:11 wiz Exp $
 
 DISTNAME=	telepathy-idle-0.1.8
-PKGREVISION=	10
+PKGREVISION=	34
 CATEGORIES=	chat
-MASTER_SITES=	http://telepathy.freedesktop.org/releases/telepathy-idle/
+MASTER_SITES=	https://telepathy.freedesktop.org/releases/telepathy-idle/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://telepathy.freedesktop.org/wiki/Components
+HOMEPAGE=	https://telepathy.freedesktop.org/wiki/Components
 COMMENT=	Full-featured IRC connection manager for Telepathy
 LICENSE=	gnu-lgpl-v2.1
 
-BUILD_DEPENDS+=		${PYPKGPREFIX}-expat-[0-9]*:../../textproc/py-expat
-
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # not yet ported as of 0.1.8
+PYTHON_VERSIONS_ACCEPTED=	27 # not yet ported as of 0.1.8
 
 GNU_CONFIGURE=	yes
 USE_LIBTOOL=	yes
@@ -28,10 +26,10 @@ CONFIGURE_ENV+=		ac_cv_prog_PYTHON=${PYTHONBIN}
 # needs py-twisted
 # TEST_TARGET= check
 
+.include "../../lang/python/batteries-included.mk"
 .include "../../chat/telepathy-glib/buildlink3.mk"
 .include "../../devel/glib2/buildlink3.mk"
 .include "../../lang/python/application.mk"
-BUILDLINK_API_DEPENDS.openssl+=	openssl>=0.9.7
 .include "../../security/openssl/buildlink3.mk"
 .include "../../sysutils/dbus-glib/buildlink3.mk"
 .include "../../sysutils/dbus/buildlink3.mk"

@@ -1,9 +1,9 @@
-@comment $NetBSD: PLIST,v 1.1 2015/12/01 08:37:29 fhajny Exp $
-${PYSITELIB}/${EGG_INFODIR}/PKG-INFO
-${PYSITELIB}/${EGG_INFODIR}/SOURCES.txt
-${PYSITELIB}/${EGG_INFODIR}/dependency_links.txt
-${PYSITELIB}/${EGG_INFODIR}/requires.txt
-${PYSITELIB}/${EGG_INFODIR}/top_level.txt
+@comment $NetBSD: PLIST,v 1.4 2025/08/24 16:13:53 wiz Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE.txt
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
 ${PYSITELIB}/pyrfc3339/__init__.py
 ${PYSITELIB}/pyrfc3339/__init__.pyc
 ${PYSITELIB}/pyrfc3339/__init__.pyo
@@ -13,6 +13,7 @@ ${PYSITELIB}/pyrfc3339/generator.pyo
 ${PYSITELIB}/pyrfc3339/parser.py
 ${PYSITELIB}/pyrfc3339/parser.pyc
 ${PYSITELIB}/pyrfc3339/parser.pyo
+${PYSITELIB}/pyrfc3339/py.typed
 ${PYSITELIB}/pyrfc3339/utils.py
 ${PYSITELIB}/pyrfc3339/utils.pyc
 ${PYSITELIB}/pyrfc3339/utils.pyo

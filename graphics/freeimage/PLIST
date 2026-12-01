@@ -1,6 +1,6 @@
-@comment $NetBSD: PLIST,v 1.1 2015/02/12 22:40:05 snj Exp $
+@comment $NetBSD: PLIST,v 1.4 2025/05/14 13:05:52 adam Exp $
 include/FreeImage.h
-lib/libfreeimage-${PKGVERSION_NOREV}.so
+lib/libfreeimage-${PKGVERSION_NOREV}.${SHLIB_EXT}
 lib/libfreeimage.a
 lib/libfreeimage.so
 lib/libfreeimage.so.3

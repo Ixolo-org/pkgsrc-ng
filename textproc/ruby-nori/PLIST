@@ -1,0 +1,16 @@
+@comment $NetBSD: PLIST,v 1.4 2026/07/20 05:43:08 taca Exp $
+${GEM_HOME}/cache/${GEM_NAME}.gem
+${GEM_LIBDIR}/CHANGELOG.md
+${GEM_LIBDIR}/LICENSE
+${GEM_LIBDIR}/README.md
+${GEM_LIBDIR}/lib/nori.rb
+${GEM_LIBDIR}/lib/nori/core_ext.rb
+${GEM_LIBDIR}/lib/nori/core_ext/hash.rb
+${GEM_LIBDIR}/lib/nori/parser/nokogiri.rb
+${GEM_LIBDIR}/lib/nori/parser/rexml.rb
+${GEM_LIBDIR}/lib/nori/string_io_file.rb
+${GEM_LIBDIR}/lib/nori/string_utils.rb
+${GEM_LIBDIR}/lib/nori/string_with_attributes.rb
+${GEM_LIBDIR}/lib/nori/version.rb
+${GEM_LIBDIR}/lib/nori/xml_utility_node.rb
+${GEM_HOME}/specifications/${GEM_NAME}.gemspec

@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.24 2012/10/03 11:43:36 asau Exp $
-#
+# $NetBSD: Makefile,v 1.29 2025/01/06 21:49:04 ktnb Exp $
 
 DISTNAME=	lpe-1.2.6
-PKGREVISION=	3
+PKGREVISION=	5
 CATEGORIES=	editors
-MASTER_SITES=	ftp://ftp.twu.net/users/cdsmith/lpe/
+MASTER_SITES=	# ftp://ftp.twu.net/users/cdsmith/lpe/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://cdsmith.twu.net/professional/opensource/lpe.html
+#HOMEPAGE=	http://cdsmith.twu.net/professional/opensource/lpe.html
 COMMENT=	Small and efficient programmer's editor for UNIX systems
 
 MAKE_JOBS_SAFE=		no
@@ -26,9 +25,9 @@ MAKE_ENV=		EXPORT_SYMBOLS_LDFLAGS="${EXPORT_SYMBOLS_LDFLAGS}"
 CFLAGS=			-DPREFIX="\"${PREFIX}\""
 
 SUBST_CLASSES+=		paths
-SUBST_STAGE.paths=	post-patch
+SUBST_STAGE.paths=	pre-configure
 SUBST_FILES.paths=	man/lpe.1.cs man/lpe.1.de man/lpe.1.en man/lpe.1.es
-SUBST_SED.paths=	-e 's,@PREFIX@,${PREFIX},'
+SUBST_VARS.paths=	PREFIX
 
 .include "../../devel/libslang/buildlink3.mk"
 

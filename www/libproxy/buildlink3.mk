@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.5 2013/05/24 18:22:57 wiz Exp $
+# $NetBSD: buildlink3.mk,v 1.11 2026/09/02 19:04:59 wiz Exp $
 
 BUILDLINK_TREE+=	libproxy
 
@@ -6,8 +6,12 @@ BUILDLINK_TREE+=	libproxy
 LIBPROXY_BUILDLINK3_MK:=
 
 BUILDLINK_API_DEPENDS.libproxy+=	libproxy>=0.2.3
-BUILDLINK_ABI_DEPENDS.libproxy+=	libproxy>=0.4.11
-BUILDLINK_PKGSRCDIR.libproxy?=	../../www/libproxy
+BUILDLINK_ABI_DEPENDS.libproxy+=	libproxy>=0.5.12nb4
+BUILDLINK_PKGSRCDIR.libproxy?=		../../www/libproxy
+
+BUILDLINK_INCDIRS.libproxy+=		include/libroxy
+
+.include "../../devel/glib2/buildlink3.mk"
 .endif # LIBPROXY_BUILDLINK3_MK
 
 BUILDLINK_TREE+=	-libproxy

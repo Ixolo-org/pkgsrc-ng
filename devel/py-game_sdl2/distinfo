@@ -1,0 +1,7 @@
+$NetBSD: distinfo,v 1.4 2026/07/23 14:02:43 ryoon Exp $
+
+BLAKE2s (pygame_sdl2-renpy-8.5.3.26051504.tar.gz) = c5ef83b911521d8228251ca72effa0326b942be917deacd4db330d6a4d5aa5c5
+SHA512 (pygame_sdl2-renpy-8.5.3.26051504.tar.gz) = 9625c6cddfb77d3214bb81b1517a713b8d4b288923d25f0bfdefea423abd5240141e7b7f6262e3f14cfe153ea86b4c1ea1e8225258eabaef7bb0a50a5964fea2
+Size (pygame_sdl2-renpy-8.5.3.26051504.tar.gz) = 935003 bytes
+SHA1 (patch-setup.py) = 85773908c6b170ee54a0cbbc8dae358d97f4a4ed
+SHA1 (patch-src_pygame__sdl2_image.pyx) = 91bd8fb9da47d4e70837d78fabb9adeb3e2ea25b

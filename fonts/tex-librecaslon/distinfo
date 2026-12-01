@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 20:45:07 agc Exp $
+$NetBSD: distinfo,v 1.8 2022/10/12 22:34:01 markd Exp $
 
-SHA1 (tex-librecaslon-31929/librecaslon.tar.xz) = 13cb7da54f6e41dbfc1d3a38a64ad3aa67fe6c2e
-RMD160 (tex-librecaslon-31929/librecaslon.tar.xz) = c90f3cba9850be837ba3db3b51a111c08b53bb0d
-SHA512 (tex-librecaslon-31929/librecaslon.tar.xz) = d8f410aceb8a311b5e721dbe13c4d6d009489a7be50335580a99722c67a459ad31d4fac66e063f6c9a235e03678386b4985c332569153782001b33da6cec5e45
-Size (tex-librecaslon-31929/librecaslon.tar.xz) = 971900 bytes
+BLAKE2s (librecaslon.r64432.tar.xz) = 8beb4ca36fd661806cafe5247dbdfe4e44deffd3f7405721d868a87d1137a15b
+SHA512 (librecaslon.r64432.tar.xz) = 96c3193cfc16b5cb312ff67303825c7e9733642108a601ee2b8dccc6e8d6aaa0db28e2da7c84faf71eaa1576ddab230bb6f385972d95f4aaba547e57a82b1e54
+Size (librecaslon.r64432.tar.xz) = 693252 bytes

@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.4 2015/07/20 11:30:54 wiz Exp $
+# $NetBSD: buildlink3.mk,v 1.7 2024/08/25 06:18:56 wiz Exp $
 
 BUILDLINK_TREE+=	lua52
 
@@ -15,6 +15,14 @@ BUILDLINK_DEPMETHOD.lua52?=	${BUILDLINK_DEPMETHOD.lua}
 # -llua -> -llua5.2
 BUILDLINK_TRANSFORM+=		l:lua:lua5.2
 BUILDLINK_INCDIRS.lua52+=	include/lua-5.2
+
+.if defined(USE_CMAKE) || defined(BUILD_USES_CMAKE)
+# used by FindLua.cmake
+CMAKE_CONFIGURE_ARGS+=	-DLua_FIND_VERSION_EXACT=ON
+CMAKE_CONFIGURE_ARGS+=	-DLua_FIND_VERSION_COUNT=2
+CMAKE_CONFIGURE_ARGS+=	-DLua_FIND_VERSION_MAJOR=5
+CMAKE_CONFIGURE_ARGS+=	-DLua_FIND_VERSION_MINOR=2
+.endif
 
 .include "../../mk/readline.buildlink3.mk"
 .endif # LUA52_BUILDLINK3_MK

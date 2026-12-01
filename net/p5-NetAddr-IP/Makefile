@@ -1,18 +1,18 @@
-# $NetBSD: Makefile,v 1.40 2016/06/08 19:24:14 wiz Exp $
+# $NetBSD: Makefile,v 1.53 2026/07/16 19:04:33 wiz Exp $
 
 DISTNAME=	NetAddr-IP-4.079
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	1
+PKGREVISION=	11
 CATEGORIES=	net perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=NetAddr/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/NetAddr-IP/
+HOMEPAGE=	https://metacpan.org/release/NetAddr-IP
 COMMENT=	Perl5 module for managing IP addresses
 LICENSE=	artistic OR gnu-gpl-v2
 
 # This is for the 'test' target
-BUILD_DEPENDS+=	p5-Test-Pod-[0-9]*:../../devel/p5-Test-Pod
+TOOL_DEPENDS+=	p5-Test-Pod-[0-9]*:../../devel/p5-Test-Pod
 
 REPLACE_PERL+=	IP.pm
 REPLACE_PERL+=	Lite/Lite.pm
@@ -20,7 +20,7 @@ REPLACE_PERL+=	Lite/Util/Util.pm
 REPLACE_PERL+=	Lite/Util/lib/NetAddr/IP/UtilPP.pm
 REPLACE_PERL+=	Lite/Util/tlib/NetAddr/IP/Util_IS.pm
 
-SUBST_CLASSES+=	fixperl
+SUBST_CLASSES+=		fixperl
 SUBST_STAGE.fixperl=	pre-configure
 SUBST_MESSAGE.fixperl=	Fixing perl interpreter
 SUBST_FILES.fixperl+=	Lite/Util/Makefile.PL

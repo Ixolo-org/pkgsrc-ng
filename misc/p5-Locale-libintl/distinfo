@@ -1,7 +1,5 @@
-$NetBSD: distinfo,v 1.7 2016/07/15 08:11:19 wen Exp $
+$NetBSD: distinfo,v 1.20 2026/02/15 09:20:54 wiz Exp $
 
-SHA1 (libintl-perl-1.26.tar.gz) = 8b0adebe6322d9f8d8ca6c561bac1773ad83bafd
-RMD160 (libintl-perl-1.26.tar.gz) = 16375e88a566359d34ea5d1b2a148c6159c5e39a
-SHA512 (libintl-perl-1.26.tar.gz) = 036c4687bc736df7098f56ee4fb19e76e56318ac271f8c9602dd30b7973efb5276f1124f5ec69cab767848707c7ba34399e7afa5d3d09cdd2f9c1e383046593d
-Size (libintl-perl-1.26.tar.gz) = 463128 bytes
-SHA1 (patch-aa) = 56350d7948fbe342af4df5ebd838c7be080de2cc
+BLAKE2s (libintl-perl-1.37.tar.gz) = 6266c2b55e7f51d5495e62cb11ef06f54899249167f1ea9bc6c5e3773c4ad2f4
+SHA512 (libintl-perl-1.37.tar.gz) = 86591b61b05a54a9cbfdd0f040afb0f5a80b0d80fb5953298b764019a153ff7966a2d5479be9d43bd3b4d5797572da93faa738f730a59824cee300bd8f65153a
+Size (libintl-perl-1.37.tar.gz) = 583792 bytes

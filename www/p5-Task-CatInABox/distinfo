@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 02:47:18 agc Exp $
+$NetBSD: distinfo,v 1.5 2021/10/26 11:30:16 nia Exp $
 
-SHA1 (Task-CatInABox-0.03.tar.gz) = a28970a113161610f9a432dd836b7a7a661f3520
-RMD160 (Task-CatInABox-0.03.tar.gz) = 020b2338c28953a39d0e24515393e1445027d1c0
-SHA512 (Task-CatInABox-0.03.tar.gz) = c430fb2be65af2d6a5a7e99400938f830640b29a74303ac5b9a191d3121a6a74e621361c4c6afe6481cee850f9ecc61563b36136b6a813567d43f44a227a1b01
-Size (Task-CatInABox-0.03.tar.gz) = 23365 bytes
+BLAKE2s (Task-CatInABox-0.04.tar.gz) = 3caebfb56910ad9b459a1f057287b763fb6cb699127abd760c4f568e017efef1
+SHA512 (Task-CatInABox-0.04.tar.gz) = c554a46f66cc343b5a524aeb77c0f0de4c8362fbba814dc199d210b1f9e4f0ce04f02c3edeec97de79afe978945244c5729cb4057be49c111d9fdf20db7a32d0
+Size (Task-CatInABox-0.04.tar.gz) = 29767 bytes

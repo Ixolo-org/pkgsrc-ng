@@ -1,8 +1,8 @@
-# $NetBSD: Makefile,v 1.6 2016/09/19 13:04:20 wiz Exp $
+# $NetBSD: Makefile,v 1.40 2026/05/14 16:40:36 ryoon Exp $
 
-DISTNAME=	qore-sybase-modules-1.0.4
+DISTNAME=	qore-sybase-modules-1.2
 PKGNAME=	${DISTNAME:S/sybase-modules/freetds-module/}
-PKGREVISION=	1
+PKGREVISION=	15
 CATEGORIES=	databases
 MASTER_SITES=	${MASTER_SITE_GITHUB:=qorelanguage/}
 EXTRACT_SUFX=	.tar.bz2
@@ -16,12 +16,12 @@ LICENSE=	gnu-lgpl-v2.1
 
 GNU_CONFIGURE=	yes
 USE_LIBTOOL=	yes
-USE_LANGUAGES=	c c++
+USE_LANGUAGES=	c c++11
 USE_TOOLS+=	pax
 PTHREAD_OPTS+=	require
 
-CONFIGURE_ARGS+=--with-sybase=no
-CONFIGURE_ARGS+=--with-libsuffix=""
+CONFIGURE_ARGS+=	--with-sybase=no
+CONFIGURE_ARGS+=	--with-libsuffix=""
 
 INSTALLATION_DIRS+=     share/doc/${PKGBASE}
 post-install:

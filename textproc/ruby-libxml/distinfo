@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.17 2015/11/04 02:00:09 agc Exp $
+$NetBSD: distinfo,v 1.35 2026/04/12 15:06:57 taca Exp $
 
-SHA1 (libxml-ruby-2.8.0.gem) = 6eb8d10c1ec340939bc0e5610a145e4933c67635
-RMD160 (libxml-ruby-2.8.0.gem) = 4aa25398fb30ff2c464468866914bc0a3e4532b2
-SHA512 (libxml-ruby-2.8.0.gem) = 085670e0d343d47085d03d7d95a94498e7be049fbab5e60f1c5f43f9fc41222fe96315de7d5b12b221a3c866d0c178dbfbe2e717a206cce8c4471a2b3ddb9c42
-Size (libxml-ruby-2.8.0.gem) = 261120 bytes
+BLAKE2s (libxml-ruby-6.0.0.gem) = 537be99929efbdfdb36da931413c5ee30679b3aef5b101b1ad03d96cf8a87393
+SHA512 (libxml-ruby-6.0.0.gem) = 189a4d843b93a5fc05ad428ef7f2ab77feb517d45af726e058f0f15667848d0a21deea85fd159d44b02b7ae8965d7956476c736cbc626fc54e33fd05a9d3aae9
+Size (libxml-ruby-6.0.0.gem) = 277504 bytes

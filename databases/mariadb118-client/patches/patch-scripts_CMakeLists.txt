@@ -1,0 +1,44 @@
+$NetBSD: patch-scripts_CMakeLists.txt,v 1.3 2026/06/09 16:28:09 nia Exp $
+
+Allow building a server-only configuration.
+
+--- scripts/CMakeLists.txt.orig	2025-07-28 19:35:05.000000000 +0000
++++ scripts/CMakeLists.txt
+@@ -343,6 +343,19 @@ ELSE()
+       mariadbd-safe
+       ${SYSTEMD_SCRIPTS}
+     )
++  ELSE() 
++    SET(CLIENT_SCRIPTS
++      msql2mysql
++      mariadb-setpermission
++      mariadb-secure-installation
++      mariadb-access
++      mariadb-convert-table-format
++      mariadb-find-rows
++      mariadb-dumpslow
++      mysql_config
++      mytop
++      mariadb-hotcopy
++    )
+   ENDIF()
+   # Configure this one, for testing, but do not install it.
+   CONFIGURE_FILE(${CMAKE_CURRENT_SOURCE_DIR}/mysql_config.pl.in
+@@ -351,16 +364,7 @@ ELSE()
+     ${CMAKE_CURRENT_BINARY_DIR}/print_ddl_recovery_log.pl ESCAPE_QUOTES @ONLY)
+   # On Unix, most of the files end up in the bin directory
+   SET(BIN_SCRIPTS
+-    msql2mysql
+-    mariadb-setpermission
+-    mariadb-secure-installation
+-    mariadb-access
+-    mariadb-convert-table-format
+-    mariadb-find-rows
+-    mariadb-dumpslow
+-    mysql_config
+-    mytop
+-    mariadb-hotcopy
++    ${CLIENT_SCRIPTS}
+     ${SERVER_SCRIPTS}
+     ${WSREP_SCRIPTS}
+   )

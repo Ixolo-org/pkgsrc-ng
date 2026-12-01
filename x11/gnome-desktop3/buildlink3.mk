@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.19 2016/08/03 10:22:21 adam Exp $
+# $NetBSD: buildlink3.mk,v 1.52 2026/09/02 19:05:06 wiz Exp $
 
 BUILDLINK_TREE+=	gnome-desktop3
 
@@ -6,11 +6,14 @@ BUILDLINK_TREE+=	gnome-desktop3
 GNOME_DESKTOP3_BUILDLINK3_MK:=
 
 BUILDLINK_API_DEPENDS.gnome-desktop3+=	gnome-desktop3>=3.4.2
-BUILDLINK_ABI_DEPENDS.gnome-desktop3+=	gnome-desktop3>=3.20.1nb2
+BUILDLINK_ABI_DEPENDS.gnome-desktop3+=	gnome-desktop3>=41.0nb4
 BUILDLINK_PKGSRCDIR.gnome-desktop3?=	../../x11/gnome-desktop3
 
+BUILDLINK_API_DEPENDS.gsettings-desktop-schemas+=	gsettings-desktop-schemas>=3.27.0
+.include "../../sysutils/gsettings-desktop-schemas/buildlink3.mk"
 .include "../../x11/gtk3/buildlink3.mk"
-.include "../../x11/libxkbfile/buildlink3.mk"
-.endif # GNOME_DESKTOP_BUILDLINK3_MK
+.include "../../x11/xkeyboard-config/buildlink3.mk"
+.include "../../textproc/iso-codes/buildlink3.mk"
+.endif
 
 BUILDLINK_TREE+=	-gnome-desktop3

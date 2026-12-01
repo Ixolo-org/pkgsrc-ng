@@ -1,6 +1,6 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 03:28:33 agc Exp $
+$NetBSD: distinfo,v 1.8 2023/01/25 16:48:33 pho Exp $
 
-SHA1 (X11-1.6.1.2.tar.gz) = a20014d9d7f21ce08cb0d957f6054e3763fdafc9
-RMD160 (X11-1.6.1.2.tar.gz) = bd4f2654e56653aed8c074f7c76d354c2671fa14
-SHA512 (X11-1.6.1.2.tar.gz) = f8d01c806f59a20ad6d6632367b80ca972ebc2df9ba65fe23338d5fa1b933049c08609d25be690d87ba6dbe9cd1ba0f5a95e491c8abaca9eaec078ca03e0e01b
-Size (X11-1.6.1.2.tar.gz) = 188612 bytes
+BLAKE2s (X11-1.10.3.tar.gz) = 04c328ffcbb1ff163a87505647eb47533fe64acdf89103d7ea7609c12b6587d9
+SHA512 (X11-1.10.3.tar.gz) = 5ce575568ec8db465f57d5e2901edf93b1f123f2a8828d397fbf20f4a46189b4c61a009fa0adbff4ceaa0a64d18d5bb6e38da9f3a4381f2462246426f9ecebfb
+Size (X11-1.10.3.tar.gz) = 192921 bytes
+SHA1 (patch-Graphics_X11_Xlib_Event.hsc) = 271c3cc4c3106fa6eaacc36c336e5f3aa73508e4

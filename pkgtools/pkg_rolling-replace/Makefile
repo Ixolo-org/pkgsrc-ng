@@ -1,9 +1,9 @@
-# $NetBSD: Makefile,v 1.38 2015/02/12 08:22:16 abs Exp $
+# $NetBSD: Makefile,v 1.53 2025/04/20 22:35:47 js Exp $
 
-PKGNAME=	pkg_rolling-replace-0.24.2
+PKGNAME=	pkg_rolling-replace-0.24.15
 CATEGORIES=	pkgtools
 
-MAINTAINER=	ngoffee@bbn.com
+MAINTAINER=	gdt@NetBSD.org
 COMMENT=	Replace/upgrade packages in-place
 LICENSE=	modified-bsd
 
@@ -24,13 +24,13 @@ SUBST_CLASSES+=		tools
 SUBST_STAGE.tools=	pre-configure
 SUBST_MESSAGE.tools=	Substituting tool locations.
 SUBST_FILES.tools=	pkg_rolling-replace.sh
-SUBST_VARS.tools=	PKG_INFO_CMD MAKE PKG_CHK AWK MKDIR SETENV
+SUBST_VARS.tools=	PREFIX PKG_ADMIN_CMD PKG_INFO_CMD MAKE PKG_CHK AWK MKDIR SETENV
 
 SUBST_CLASSES+=		prefix
 SUBST_STAGE.prefix=	pre-configure
 SUBST_MESSAGE.prefix=	Substituting PREFIX location.
 SUBST_FILES.prefix=	pkg_rolling-replace.8
-SUBST_VARS.prefix=	PREFIX
+SUBST_VARS.prefix=	PKG_DBDIR PREFIX
 
 SUBST_CLASSES+=		makeconf
 SUBST_STAGE.makeconf=	pre-configure

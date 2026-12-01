@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.18 2013/03/14 17:23:12 kim Exp $
+# $NetBSD: Makefile,v 1.20 2023/12/19 12:33:03 zafer Exp $
 #
 
 DISTNAME=		sdist-1.9
 CATEGORIES=		net
-MASTER_SITES=		http://oss.gw.com/people/kim/
+MASTER_SITES=		https://software.kimmo.suominen.com/
 
-MAINTAINER=		kim@tac.nyc.ny.us
+MAINTAINER=		pkgsrc-users@NetBSD.org
 COMMENT=		Invoke rdist to distribute files to a set of hosts
 
 DEPENDS+=		netname-[0-9]*:../../net/netname

@@ -1,19 +1,17 @@
-# $NetBSD: Makefile,v 1.24 2012/10/25 06:56:55 asau Exp $
-#
+# $NetBSD: Makefile,v 1.28 2026/08/03 13:12:32 wiz Exp $
 
 DISTNAME=		RTF-1.10
 PKGNAME=		rtf-tools-1.10
 PKGREVISION=		3
 CATEGORIES=		textproc
-MASTER_SITES=		http://www.snake.net/software/RTF/
+MASTER_SITES=		#
 EXTRACT_SUFX=		.tar.Z
 
-PATCHFILES=		rtf-tools-jumbo-patch-20111006.gz
 PATCH_SITES=		http://www.NetBSD.org/~dholland/patchkits/rtf-tools/
-PATCH_DIST_STRIP=	-p1
+PATCHFILES=		rtf-tools-jumbo-patch-20111006.gz
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		${MASTER_SITES}
+#HOMEPAGE=		${MASTER_SITES}
 COMMENT=		RTF to troff/groff/text converter
 
 WRKSRC=			${WRKDIR}/rtf
@@ -31,11 +29,17 @@ SUBST_SED.rtf+=		-e 's|\(LOCALBINDIR =.*\)|\1/bin|'
 
 # turn this on when hacking or debugging the package
 #WARNFLAGS=		-O2 -Wall -Wextra -Wwrite-strings -Wmissing-prototypes
-#SUBST_CLASSES+= 	warn
+#SUBST_CLASSES+=	warn
 #SUBST_STAGE.warn=	pre-build
 #SUBST_MESSAGE.warn=	Enabling lots of warnings.
 #SUBST_FILES.warn=	Makefile */Makefile
-#SUBST_SED.warn= 	-e '/CDEBUGFLAGS/s/-O/${WARNFLAGS}/'
+#SUBST_SED.warn=	-e '/CDEBUGFLAGS/s/-O/${WARNFLAGS}/'
+
+SUBST_CLASSES+=		ar
+SUBST_STAGE.ar=		pre-build
+SUBST_MESSAGE.ar=	Fix ar arguments for portability.
+SUBST_FILES.ar=		Makefile */Makefile
+SUBST_SED.ar=		-e 's/ar clq/ar cq/'
 
 do-install:
 	${INSTALL_DATA} ${WRKSRC}/h/standard-names ${DESTDIR}${PREFIX}/lib/rtf-tools

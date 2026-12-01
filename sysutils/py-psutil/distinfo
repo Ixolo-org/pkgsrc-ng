@@ -1,8 +1,9 @@
-$NetBSD: distinfo,v 1.16 2016/04/29 15:33:57 prlw1 Exp $
+$NetBSD: distinfo,v 1.68 2026/04/18 10:25:07 fox Exp $
 
-SHA1 (psutil-release-4.1.0.tar.gz) = 3f1c5f9c75fcaad72ce9f3465e77d7b9e191c732
-RMD160 (psutil-release-4.1.0.tar.gz) = c092eaff3d575c5e4f73206026d2f2087c2f025d
-SHA512 (psutil-release-4.1.0.tar.gz) = 98becc6d150de8580699ea348396f843f552f50a95acdebb42ff30c6a9d968a3b69b2e0162404fcb2e27a3573feaa1f03a12d1715899c0759c5aeb03f5635c43
-Size (psutil-release-4.1.0.tar.gz) = 292325 bytes
-SHA1 (patch-psutil___psutil__bsd.c) = 20665e0e5cf13280a61064a29a8b77eeb38a3ad4
-SHA1 (patch-psutil_arch_bsd_netbsd.c) = fbbabddd7a548e8ff1e8e958298f543c3fd1a4cd
+BLAKE2s (psutil-7.2.2.tar.gz) = 21da95acab2183abcd1363b4adbd71899b2901afa3253e12fe424276a7b35dd9
+SHA512 (psutil-7.2.2.tar.gz) = 2de05c69d152a8582a4d8f1f02233cae5927baaa35f8797e4b0745f33e6b3c7239b9a54b719b0582b0b6c5b4bbc86d2e1e226c3e9854e4e5be9c5e349c704961
+Size (psutil-7.2.2.tar.gz) = 493740 bytes
+SHA1 (patch-psutil___psbsd.py) = 21ac2042b41669e15aad27e78ee70133a7d5dac0
+SHA1 (patch-psutil_arch_netbsd_cpu.c) = 4c8e4f8bad3c0f00a36985ffe7657969b6c3879d
+SHA1 (patch-psutil_arch_netbsd_mem.c) = e1fbdc49451f8931a579d78b7de852967e096d49
+SHA1 (patch-psutil_arch_netbsd_proc.c) = e1298ef850ce59bed47edf8e6d2b604148ceb92c

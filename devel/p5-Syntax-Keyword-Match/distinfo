@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2024/07/07 06:25:34 wiz Exp $
+
+BLAKE2s (Syntax-Keyword-Match-0.15.tar.gz) = 74555530c2daf5aad66fbcb84ca5e5f2b1895f7a9c5e183f83508eb0e66cada8
+SHA512 (Syntax-Keyword-Match-0.15.tar.gz) = 45a71bb041203646c6aba482cee55a7effebb74e12cdc598ccc63f08b0dea95d9e46f96ede541642e8f7a6eea9fb1923fdb4d6cd9f899cc038219c25460fd7e7
+Size (Syntax-Keyword-Match-0.15.tar.gz) = 34851 bytes

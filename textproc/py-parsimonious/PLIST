@@ -1,0 +1,45 @@
+@comment $NetBSD: PLIST,v 1.4 2025/11/12 14:09:59 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/parsimonious/__init__.py
+${PYSITELIB}/parsimonious/__init__.pyc
+${PYSITELIB}/parsimonious/__init__.pyo
+${PYSITELIB}/parsimonious/exceptions.py
+${PYSITELIB}/parsimonious/exceptions.pyc
+${PYSITELIB}/parsimonious/exceptions.pyo
+${PYSITELIB}/parsimonious/expressions.py
+${PYSITELIB}/parsimonious/expressions.pyc
+${PYSITELIB}/parsimonious/expressions.pyo
+${PYSITELIB}/parsimonious/grammar.py
+${PYSITELIB}/parsimonious/grammar.py pre-rewriting-resolve_refs.py
+${PYSITELIB}/parsimonious/grammar.py pre-rewriting-resolve_refs.pyc
+${PYSITELIB}/parsimonious/grammar.py pre-rewriting-resolve_refs.pyo
+${PYSITELIB}/parsimonious/grammar.pyc
+${PYSITELIB}/parsimonious/grammar.pyo
+${PYSITELIB}/parsimonious/nodes.py
+${PYSITELIB}/parsimonious/nodes.pyc
+${PYSITELIB}/parsimonious/nodes.pyo
+${PYSITELIB}/parsimonious/tests/__init__.py
+${PYSITELIB}/parsimonious/tests/__init__.pyc
+${PYSITELIB}/parsimonious/tests/__init__.pyo
+${PYSITELIB}/parsimonious/tests/benchmarks.py
+${PYSITELIB}/parsimonious/tests/benchmarks.pyc
+${PYSITELIB}/parsimonious/tests/benchmarks.pyo
+${PYSITELIB}/parsimonious/tests/test_benchmarks.py
+${PYSITELIB}/parsimonious/tests/test_benchmarks.pyc
+${PYSITELIB}/parsimonious/tests/test_benchmarks.pyo
+${PYSITELIB}/parsimonious/tests/test_expressions.py
+${PYSITELIB}/parsimonious/tests/test_expressions.pyc
+${PYSITELIB}/parsimonious/tests/test_expressions.pyo
+${PYSITELIB}/parsimonious/tests/test_grammar.py
+${PYSITELIB}/parsimonious/tests/test_grammar.pyc
+${PYSITELIB}/parsimonious/tests/test_grammar.pyo
+${PYSITELIB}/parsimonious/tests/test_nodes.py
+${PYSITELIB}/parsimonious/tests/test_nodes.pyc
+${PYSITELIB}/parsimonious/tests/test_nodes.pyo
+${PYSITELIB}/parsimonious/utils.py
+${PYSITELIB}/parsimonious/utils.pyc
+${PYSITELIB}/parsimonious/utils.pyo

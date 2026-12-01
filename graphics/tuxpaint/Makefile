@@ -1,7 +1,7 @@
-# $NetBSD: Makefile,v 1.86 2016/08/03 10:22:56 adam Exp $
+# $NetBSD: Makefile,v 1.134 2026/09/02 19:02:56 wiz Exp $
 
-DISTNAME=	tuxpaint-0.9.22
-PKGREVISION=	2
+DISTNAME=	tuxpaint-0.9.34
+PKGREVISION=	10
 CATEGORIES=	graphics
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=tuxpaint/}
 
@@ -11,62 +11,57 @@ COMMENT=	Drawing program for small children
 # program itself is gnu-gpl-v2, other licenses are packaged fonts
 LICENSE=	gnu-gpl-v2 AND gnu-lgpl-v2.1 AND public-domain AND modified-bsd
 
-BUILD_DEPENDS+=	gperf-[0-9]*:../../devel/gperf
+TOOL_DEPENDS+=	gperf-[0-9]*:../../devel/gperf
+# composite
+TOOL_DEPENDS+=	ImageMagick-[0-9]*:../../graphics/ImageMagick
 
 USE_TOOLS+=		bash:run gmake gsed msgfmt pkg-config
-USE_PKGLOCALEDIR=	YES
-MANCOMPRESSED=		YES
 
 CONFLICTS+=		tuxpaint-stamps<2003.12.23
 
-BROKEN_GETTEXT_DETECTION=	yes
 REPLACE_BASH=		src/tuxpaint-import.sh
 
 PKG_SYSCONFSUBDIR=	tuxpaint
-MAKE_FLAGS+=		CONFDIR=${PKG_SYSCONFDIR:Q}
-MAKE_FLAGS+=		CP=${CP:Q}
-MAKE_FLAGS+=		CFLAGS=${CFLAGS:Q}
-MAKE_FLAGS+=		CPPFLAGS=${CPPFLAGS:Q}
-MAKE_FLAGS+=		LDFLAGS=${LDFLAGS:Q}
-MAKE_FLAGS+=		CHMOD=${CHMOD:Q}
+MAKE_FLAGS+=		CONFDIR=${PKG_SYSCONFDIR}
 MAKE_FLAGS+=		PREFIX=${PREFIX}
-MAKE_FLAGS+=		LOCALE_PREFIX=$(DESTDIR)$(PREFIX)/$(PKGLOCALEDIR)/locale
-MAKE_FLAGS+=		MAN_PREFIX=$(DESTDIR)$(PREFIX)/${PKGMANDIR}/
+MAKE_FLAGS+=		LOCALE_PREFIX=${DESTDIR}${PREFIX}/${PKGLOCALEDIR}/locale
+MAKE_FLAGS+=		MAN_PREFIX=${DESTDIR}${PREFIX}/${PKGMANDIR}/
 MAKE_FLAGS+=		GPERF=${PREFIX}/bin/gperf
+# autodetection of libpaper fails
+MAKE_FLAGS+=		PAPER_LIB=-lpaper
 EGDIR=			${PREFIX}/share/examples/tuxpaint
 CONF_FILES=		${EGDIR}/tuxpaint.conf ${PKG_SYSCONFDIR}/tuxpaint.conf
 
-INSTALL_MAKE_FLAGS+=	PKG_ROOT=${DESTDIR}
 INSTALL_MAKE_FLAGS+=	CONFDIR=${DESTDIR}${PREFIX}/share/examples/tuxpaint
 
-CPPFLAGS.NetBSD+=	-DHAVE_STRCASESTR
+# src/tuxpaint.c:233:2: warning: #warning "Attempting to define strcasestr(); if errors, build with -DHAVE_STRCASESTR" [-Wcpp]
+MAKE_FLAGS.NetBSD+=		linux_ARCH_CFLAGS=-DHAVE_STRCASESTR
 
-# this uses iconv and png functions directly, so link against them
-# explicitly.
-MAKE_FLAGS+=		LIBS=${LIBS:M*:Q}
-LIBS+=			-liconv
-LIBS+=			-lpng
+# TODO: still needed?
 LIBS.SunOS+=		-lsocket -lnsl
 LDFLAGS.SunOS+=		-lsocket
 
-pre-build:
-	${MKDIR} ${WRKSRC}/trans
+# python2, fontforge - will not realistically be run by users
+CHECK_INTERPRETER_SKIP+=	share/tuxpaint/fonts/locale/zh_tw_docs/maketuxfont.py
+CHECK_INTERPRETER_SKIP+=	share/tuxpaint/fonts/locale/zh_tw_docs/tuxpaintsubset.pe
 
-post-install:
-	${RM} -f ${DESTDIR}${PREFIX}/share/tuxpaint/fonts/locale/zh_tw_docs/maketuxfont.py
-	${RM} -f ${DESTDIR}${PREFIX}/share/tuxpaint/fonts/locale/zh_tw_docs/tuxpaintsubset.pe
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
-BUILDLINK_API_DEPENDS.SDL_mixer+=	SDL_mixer>=1.2.6
-.include "../../audio/SDL_mixer/buildlink3.mk"
+.include "../../audio/SDL2_mixer/buildlink3.mk"
 .include "../../converters/libiconv/buildlink3.mk"
 .include "../../converters/fribidi/buildlink3.mk"
-.include "../../devel/SDL/buildlink3.mk"
-.include "../../devel/SDL_Pango/buildlink3.mk"
-BUILDLINK_API_DEPENDS.SDL_ttf+=	SDL_ttf>=2.0.7
-.include "../../devel/SDL_ttf/buildlink3.mk"
+.include "../../devel/SDL2/buildlink3.mk"
+.include "../../devel/SDL2_Pango/buildlink3.mk"
+.include "../../devel/pango/buildlink3.mk"
+.include "../../fonts/SDL2_ttf/buildlink3.mk"
 .include "../../devel/gettext-lib/buildlink3.mk"
-BUILDLINK_API_DEPENDS.SDL_image+=	SDL_image>=1.2.4
-.include "../../graphics/SDL_image/buildlink3.mk"
+.include "../../graphics/SDL2_gfx/buildlink3.mk"
+.include "../../graphics/SDL2_image/buildlink3.mk"
+.include "../../graphics/libimagequant/buildlink3.mk"
 .include "../../graphics/png/buildlink3.mk"
 .include "../../graphics/librsvg/buildlink3.mk"
 .include "../../graphics/cairo/buildlink3.mk"

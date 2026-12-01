@@ -1,17 +1,17 @@
-# $NetBSD: Makefile,v 1.9 2016/07/09 13:04:10 wiz Exp $
+# $NetBSD: Makefile,v 1.16 2026/01/25 07:28:44 wiz Exp $
 
 DISTNAME=	cmTemplate-0.3.2
 PKGNAME=	${PYPKGPREFIX}-cmTemplate-0.3.2
 CATEGORIES=	textproc python
-MASTER_SITES=	http://www.bouncingchairs.net/oss/
+#MASTER_SITES=	http://www.bouncingchairs.net/oss/
 
-MAINTAINER=	joerg@NetBSD.org
-HOMEPAGE=	http://www.bouncingchairs.net/oss/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+#HOMEPAGE=	http://www.bouncingchairs.net/oss/
 COMMENT=	Simple and fast Python template engine
 
 PY_PATCHPLIST=	# empty
 PLIST_SUBST+=	PYPKGPREFIX=${PYPKGPREFIX}
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # not yet ported as of 0.3.2
+PYTHON_VERSIONS_ACCEPTED=	27 # not yet ported as of 0.3.2
 
 INSTALLATION_DIRS=	${PYSITELIB} share/doc/${PYPKGPREFIX}-cmTemplate
 

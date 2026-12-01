@@ -1,6 +1,7 @@
-$NetBSD: distinfo,v 1.1 2016/05/21 19:18:11 youri Exp $
+$NetBSD: distinfo,v 1.15 2023/05/11 00:05:57 gutteridge Exp $
 
-SHA1 (mate-utils-1.14.0.tar.xz) = 4a6f4803432204b74d6d48e4a4325b7b9e1ea4d5
-RMD160 (mate-utils-1.14.0.tar.xz) = 937d492e89d4ca7bcff1977ff1c0f5799fe9f93a
-SHA512 (mate-utils-1.14.0.tar.xz) = acb0e347b8c98e207842881c77f4e773771c3f230b437059d08916c8a559f6da33f4681b6b87be7d02f8775ec6cfa00d18079dcce66a23612f79cce2c3dececb
-Size (mate-utils-1.14.0.tar.xz) = 6526244 bytes
+BLAKE2s (mate-utils-1.26.1.tar.xz) = 19557d256aca7df86190d5d2723e6175acc3c607eec1e709604ed79869d963e5
+SHA512 (mate-utils-1.26.1.tar.xz) = b8ec7b510ff872a0427e074ee09824e90ad62fe76ab1dac038ecbe86fd361b15acf57769e58df2c8c9c6acb57d9f1cd0718d178a2a2d1262de1476956d446dd3
+Size (mate-utils-1.26.1.tar.xz) = 8022244 bytes
+SHA1 (patch-gsearchtool_help_Makefile.in) = 2b72f1cd2e87315f2f3d7b831d7274ef402d574a
+SHA1 (patch-logview_src_logview-utils.c) = 218670ddcc013c31d75e7654acf138e4153c0be9

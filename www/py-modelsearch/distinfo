@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.3 2026/08/18 18:31:31 adam Exp $
+
+BLAKE2s (modelsearch-1.3.2.tar.gz) = bb7346165db6f220017db2da46a52f558c12127f78bfcb11cc26e89b4fd4ba57
+SHA512 (modelsearch-1.3.2.tar.gz) = 7e460a60b36677c229923cd0666a08f9dea7f5998cd21cab70998a680677a946d753e962afa3b1d9e32968668584822358646d5743172d39507faefc58c4a2c0
+Size (modelsearch-1.3.2.tar.gz) = 105253 bytes

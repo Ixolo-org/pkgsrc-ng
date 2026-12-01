@@ -1,31 +1,33 @@
-# $NetBSD: Makefile,v 1.28 2016/09/11 17:03:27 taca Exp $
+# $NetBSD: Makefile,v 1.38 2026/01/23 05:43:46 wiz Exp $
 
+PKGREVISION= 4
 .include "../../multimedia/ming/Makefile.common"
 PECL_VERSION=		${MING_VERSION}
 MODNAME=		ming
-PKGREVISION=		2
 CATEGORIES+=		multimedia
 DIST_SUBDIR?=		#empty
 EXTRACT_SUFX=		.tar.gz
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.libming.org/
 COMMENT=		PHP extension for Ming library
 LICENSE=		php
 
+PHP_VERSIONS_ACCEPTED=	56 74
+
 CONFLICTS=	php-ming-[0-9]*
 
-PHP_VERSIONS_ACCEPTED=	56
-
 CONFIGURE_ARGS+=	--with-${MODNAME}=${BUILDLINK_PREFIX.ming}
+CONFIGURE_ARGS+=	MING_DIR=${PREFIX}
 PHPSETUPSUBDIR=		php_ext
 MODULESDIR=		${WRKSRC}/${PHPSETUPSUBDIR}/modules
 CONFIGURE_DIRS=		${PHPSETUPSUBDIR}
+USE_TOOLS+=		aclocal autoconf automake autoheader pkg-config
 
-# missing in 0.4.4 release tarball.
-post-extract:
-		${CP} ${FILESDIR}/config.m4 ${WRKSRC}/${PHPSETUPSUBDIR}
+pre-configure:
+	cd ${WRKSRC}; sh ./autogen.sh
+
 
 .include "../../lang/php/ext.mk"
+DISTNAME=		ming-${MING_VERSION:S/./_/g}
 .include "../../multimedia/ming/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

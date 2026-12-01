@@ -1,9 +1,10 @@
-@comment $NetBSD: PLIST,v 1.2 2014/02/01 23:28:09 rodent Exp $
-${PYSITELIB}/${EGG_INFODIR}/PKG-INFO
-${PYSITELIB}/${EGG_INFODIR}/SOURCES.txt
-${PYSITELIB}/${EGG_INFODIR}/dependency_links.txt
-${PYSITELIB}/${EGG_INFODIR}/requires.txt
-${PYSITELIB}/${EGG_INFODIR}/top_level.txt
+@comment $NetBSD: PLIST,v 1.6 2025/04/14 12:50:21 adam Exp $
+bin/relatorio-render-${PYVERSSUFFIX}
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
 ${PYSITELIB}/relatorio/__init__.py
 ${PYSITELIB}/relatorio/__init__.pyc
 ${PYSITELIB}/relatorio/__init__.pyo
@@ -34,6 +35,7 @@ ${PYSITELIB}/relatorio/tests/templates/include.tmpl
 ${PYSITELIB}/relatorio/tests/templates/other.tmpl
 ${PYSITELIB}/relatorio/tests/templates/test.tmpl
 ${PYSITELIB}/relatorio/tests/templates/time.tmpl
+${PYSITELIB}/relatorio/tests/test.fodt
 ${PYSITELIB}/relatorio/tests/test.odt
 ${PYSITELIB}/relatorio/tests/test_api.py
 ${PYSITELIB}/relatorio/tests/test_api.pyc

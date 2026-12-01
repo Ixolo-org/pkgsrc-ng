@@ -1,0 +1,64 @@
+$NetBSD: patch-src_common.mf,v 1.4 2026/04/20 16:06:01 vins Exp $
+
+* Use standard CFLAGS and LDFLAGS.
+* Provide a pkgsrc-compliant install target.
+
+--- src/common.mf.orig	2026-04-08 12:57:57.000000000 +0000
++++ src/common.mf
+@@ -4,8 +4,6 @@
+ X_LIBS = -lX11 -lXinerama -lXm -lXt -lXpm
+ SYS_LIBS = -lm -lc
+ 
+-CFLAGS += -DPREFIX='"$(PREFIX)"' $(INCDIRS)
+-
+ XFILE_OBJS = main.o menu.o defaults.o comdlgs.o guiutil.o typedb.o \
+ 	path.o listw.o pathw.o filemgr.o graphics.o cbproc.o exec.o \
+ 	stack.o fsutil.o mbstr.o attrib.o mount.o fsproc.o fstab.o \
+@@ -13,10 +11,10 @@ XFILE_OBJS = main.o menu.o defaults.o co
+ 
+ .PHONY: clean install uninstall
+ 
+-all: .depend xfile.ad xfile.1 xfile
++all:: .depend xfile.ad xfile.1 xfile
+ 
+ xfile: icons.h $(XFILE_OBJS)
+-	$(CC) $(LDFLAGS) $(LIBDIRS) -o $@ $(XFILE_OBJS) $(X_LIBS) $(SYS_LIBS)
++	$(CC) $(LDFLAGS) -o $@ $(XFILE_OBJS) $(X_LIBS) $(SYS_LIBS)
+ 
+ # Built-in icons
+ icons.h: mkicons.sh icons/*.xpm
+@@ -52,20 +50,20 @@ clean:
+ 	$(CC) -MM $(INCDIRS) $(XFILE_OBJS:.o=.c) > .depend
+ 
+ # Install
+-common_install: xfile xfile.ad xfile.1
+-	install -o 0 -g 0 -m755 -d $(PREFIX)
+-	install -o 0 -g 0 -m755 xfile $(PREFIX)/bin/xfile
+-	-ln -s $(PREFIX)/bin/xfile $(PREFIX)/bin/xfile-open
+-	install -o 0 -g 0 -m 755 -d $(MANDIR)/man1
+-	install -o 0 -g 0 -m 644 xfile.1 $(MANDIR)/man1/xfile.1
+-	install -o 0 -g 0 -m 755 -d $(APPLRESDIR)
+-	install -o 0 -g 0 -m 644 xfile.ad $(APPLRESDIR)/XFile
+-	install -o 0 -g 0 -m 755 -d $(SHAREDIR)/types
+-	install -o 0 -g 0 -m 644 default.db $(SHAREDIR)/types/system.db
+-	install -o 0 -g 0 -m 755 -d $(SHAREDIR)/icons
+-	for n in icons/*.xpm; do install -o 0 -g 0 -m 664 $$n $(SHAREDIR)/$$n; done
+-	install -o 0 -g 0 -m 644 icons/README $(SHAREDIR)/README.icons
+-	-install -o 0 -g 0 -m 644 xbm/cabinet.xpm $(PREFIX)/share/pixmaps/xfile_48x48.xpm
++common_install:: xfile xfile.ad xfile.1
++	$(BSD_INSTALL_PROGRAM_DIR) $(DESTDIR)$(BINDIR)
++	$(BSD_INSTALL_PROGRAM) xfile $(DESTDIR)$(BINDIR)
++	$(BSD_INSTALL_MAN_DIR) $(DESTDIR)$(MANDIR)/man1
++	$(BSD_INSTALL_MAN) xfile.1 $(DESTDIR)$(MANDIR)/man1
++	$(BSD_INSTALL_DATA_DIR) $(DESTDIR)$(SHAREDIR) $(DESTDIR)$(APPLRESDIR)
++	$(BSD_INSTALL_DATA) xfile.ad $(DESTDIR)$(APPLRESDIR)/XFile
++	$(BSD_INSTALL_DATA_DIR) $(DESTDIR)$(SHAREDIR)/icons $(DESTDIR)$(SHAREDIR)/types
++	$(BSD_INSTALL_DATA) default.db $(DESTDIR)$(SHAREDIR)/types/system.db
++	for n in icons/*.xpm; do $(BSD_INSTALL_DATA) $$n $(DESTDIR)$(SHAREDIR)/$$n; done
++	$(BSD_INSTALL_DATA_DIR) $(DESTDIR)$(PIXMAPDIR) $(DESTDIR)$(DOCDIR)
++	$(BSD_INSTALL_DATA) xbm/cabinet.xpm $(DESTDIR)$(PIXMAPDIR)/xfile_48x48.xpm
++	$(BSD_INSTALL_DATA) ../README $(DESTDIR)$(DOCDIR)
++	$(BSD_INSTALL_DATA) icons/README $(DESTDIR)$(DOCDIR)/README.icons
+ 
+ # Removal
+ uninstall:

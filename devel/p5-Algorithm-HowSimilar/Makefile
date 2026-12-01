@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.9 2016/06/08 19:22:32 wiz Exp $
+# $NetBSD: Makefile,v 1.20 2026/07/16 19:01:49 wiz Exp $
 
 DISTNAME=	Algorithm-HowSimilar-0.01
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	6
+PKGREVISION=	16
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Algorithm/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Algorithm-HowSimilar/
+HOMEPAGE=	https://metacpan.org/release/Algorithm-HowSimilar
 COMMENT=	Perl module for computation of similarity amongst values
 LICENSE=	${PERL5_LICENSE}
 

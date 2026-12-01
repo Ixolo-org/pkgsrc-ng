@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2026/03/28 00:02:53 markd Exp $
+
+BLAKE2s (tzplot.r77181.tar.xz) = 0ec1fdf33f8e8de731db2e36bc6b1f879413e6630544af03189a317796b73253
+SHA512 (tzplot.r77181.tar.xz) = 515392b4af5bfc92a5bc83c60dc02eb1eda551ab7fedcb3e6d39382e0e588ff653ece8d4ed07ca476956c26787e56ffeb0139971e79b6f110add475b6f7b7bc9
+Size (tzplot.r77181.tar.xz) = 25924 bytes

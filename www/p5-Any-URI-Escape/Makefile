@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.3 2016/06/08 19:24:53 wiz Exp $
+# $NetBSD: Makefile,v 1.16 2026/07/16 19:05:41 wiz Exp $
 
 DISTNAME=	Any-URI-Escape-0.01
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	2
+PKGREVISION=	12
 CATEGORIES=	devel
-MASTER_SITES=	http://search.cpan.org/CPAN/authors/id/P/PH/PHRED/
+MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/P/PH/PHRED/}
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Any/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/CPAN/authors/id/P/PH/PHRED/
+HOMEPAGE=	https://metacpan.org/pod/Any::URI::Escape
 COMMENT=	Load URI::Escape::XS preferentially over URI::Escape
 LICENSE=	${PERL5_LICENSE}
 

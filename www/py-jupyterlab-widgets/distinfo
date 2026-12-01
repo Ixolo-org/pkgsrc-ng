@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2026/09/03 05:43:58 adam Exp $
+
+BLAKE2s (jupyterlab_widgets-3.0.17.tar.gz) = a9dacd19996d1e5f8eba3227f8377cbfe765f144d4202e9af8b76082aefde098
+SHA512 (jupyterlab_widgets-3.0.17.tar.gz) = 5da52b2a4df8803616c592dcad8ff24505123f5418afa7a4e318f8d50bd428f03c0b24d03e76390b1f2f506424e6cdcd1619363e65ae7586d23840331bbca52b
+Size (jupyterlab_widgets-3.0.17.tar.gz) = 213919 bytes

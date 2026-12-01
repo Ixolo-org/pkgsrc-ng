@@ -1,9 +1,10 @@
-$NetBSD: distinfo,v 1.57 2016/09/02 12:22:46 wiz Exp $
+$NetBSD: distinfo,v 1.168 2026/08/03 19:39:59 wiz Exp $
 
-SHA1 (mame-0.177.tar.gz) = f2f03b8489cb568005584347501737b042137830
-RMD160 (mame-0.177.tar.gz) = 92e39e2d8342baec07189839b1bf8ef72232881a
-SHA512 (mame-0.177.tar.gz) = 83a08796db5dc4ae7feecab6bd41fc3035638cf468c47b11198d3f4409c8eef397bc5e9c99036207ca7db8328a1d7f52399ad644df7735411b9b885fea8fc7a0
-Size (mame-0.177.tar.gz) = 112261386 bytes
-SHA1 (patch-3rdparty_bgfx_examples_common_font_font__manager.cpp) = e39b2dff553505531adb5f0a31b0a22306b8e2e4
-SHA1 (patch-makefile) = 0b42791f1d6a11b6ce168bd57a995987e692ab52
-SHA1 (patch-scripts_genie.lua) = bd402f8127cf5d5bd5d70e12f5a6bd04cb8d7a73
+BLAKE2s (mame-0.289.tar.gz) = 4558be3df048d3bd891c2f27c9b33e49b615b3a322e6acad3a7a3bcd5c7afbe5
+SHA512 (mame-0.289.tar.gz) = d113b8a9b00bd00744e254f57d6d255ea085e46e6067ca83520556cc1b691f9be0ed5a2cbe91915c7167e49b0319127cfc626edcc9290b1d0aca54225f6e5a4e
+Size (mame-0.289.tar.gz) = 213237316 bytes
+SHA1 (patch-3rdparty_bx_src_thread.cpp) = 03d4b6918ee91c600748fe8d518fd62c630c33a7
+SHA1 (patch-3rdparty_genie_build_gmake.darwin_genie.make) = 00c25eea732f4cc72e0846cadbf8254260b65506
+SHA1 (patch-makefile) = 865b1513a86567352570aeba5f12251486c65052
+SHA1 (patch-scripts_src_3rdparty.lua) = 906d1024907ff6577bcf232bf9e384f852535781
+SHA1 (patch-scripts_toolchain.lua) = df383dab4787f58348d62e1c5f25ddaa45eb8199

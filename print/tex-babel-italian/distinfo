@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 01:01:48 agc Exp $
+$NetBSD: distinfo,v 1.11 2026/03/28 23:48:30 markd Exp $
 
-SHA1 (tex-babel-italian-36645/babel-italian.tar.xz) = d399ee7370da9df5679c8b223477ecb20c355e5b
-RMD160 (tex-babel-italian-36645/babel-italian.tar.xz) = 99bb0a149c0cc4033e9eb9dccd7a966726aac551
-SHA512 (tex-babel-italian-36645/babel-italian.tar.xz) = a18ac309cf0cc54051a868d17b38cf8608c675bd9942a3b0d5b0063c07c7915b2a96cf2cc8b408f6c71621ac7d9d578f952261c7b2cc800430c1f62dc4272855
-Size (tex-babel-italian-36645/babel-italian.tar.xz) = 3820 bytes
+BLAKE2s (babel-italian.r77371.tar.xz) = ed6f7bcbde2212111156d0c786e8064d9013d79f1bbe9b9dbe6340495d7365ad
+SHA512 (babel-italian.r77371.tar.xz) = 0b7eb3f2b8115c8b4b170cdf7b0d16d465d20aac5f38c76716a206e63cb2c7e72365465843bd3a7bd5ddb95389be43346ddc450e009e69b43ceb52ba69deb6e5
+Size (babel-italian.r77371.tar.xz) = 3944 bytes

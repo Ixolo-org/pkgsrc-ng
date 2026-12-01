@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.16 2026/08/05 09:18:34 pin Exp $
+
+BLAKE2s (Arqiver-1.0.2.tar.gz) = a6466688247ac199e8af1cbacd7ab1525042524f58bc1c86d366086a14400aea
+SHA512 (Arqiver-1.0.2.tar.gz) = ecaca3b433cf73e796b231763306bd1a9bce7cf3e43b4509e84b6bd733d0af71d571f8dd81ed1fd0119d8a1b422d5cb24a9bedc425957abba5ef5de9341c1df9
+Size (Arqiver-1.0.2.tar.gz) = 201147 bytes

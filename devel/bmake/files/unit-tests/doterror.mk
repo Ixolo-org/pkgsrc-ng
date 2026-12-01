@@ -1,4 +1,4 @@
-# $Id: doterror.mk,v 1.2 2015/05/19 22:01:19 joerg Exp $
+# $NetBSD: doterror.mk,v 1.5 2024/09/17 11:52:31 jperkin Exp $
 
 
 .BEGIN:
@@ -17,4 +17,3 @@ happy:
 
 sad:
 	@echo and now: $@; exit 1
-

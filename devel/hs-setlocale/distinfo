@@ -1,6 +1,6 @@
-$NetBSD: distinfo,v 1.1 2016/01/04 12:25:08 szptvlfn Exp $
+$NetBSD: distinfo,v 1.7 2023/10/24 11:24:31 pho Exp $
 
-SHA1 (setlocale-1.0.0.3.tar.gz) = c9f024b9c03d4522412cf14f087c65108c4916da
-RMD160 (setlocale-1.0.0.3.tar.gz) = 53be149596a40a386ceff8ed43a9c8c88619b32d
-SHA512 (setlocale-1.0.0.3.tar.gz) = a0bbb989572050e3e256e7b7e3782abfee74faf74eb81a99706c5ae88894694b6101a9725ad367b57f56ea5077dad41ca7a7988e292e4403d94f0a3cb5c40b49
-Size (setlocale-1.0.0.3.tar.gz) = 2136 bytes
+BLAKE2s (setlocale-1.0.0.10.tar.gz) = 1b497e3583ec33880341a3ecabee9b8277804d49ed9b325b05dfc3a5c5854dff
+SHA512 (setlocale-1.0.0.10.tar.gz) = ef05da7ed2acfa6f4b7acd988282d545897428272e5d5a9818563afc5138df32268f705946093ba33628ad42de2c19ed9cce139f0e1fa15e4a87c6cd18da02ef
+Size (setlocale-1.0.0.10.tar.gz) = 2096 bytes
+SHA1 (patch-System_Locale_SetLocale.hsc) = b0b9d233b0c1e022d2caaf845799f79a1970b333

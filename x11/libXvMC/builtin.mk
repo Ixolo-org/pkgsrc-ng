@@ -1,4 +1,4 @@
-# $NetBSD: builtin.mk,v 1.2 2014/03/10 11:05:53 jperkin Exp $
+# $NetBSD: builtin.mk,v 1.5 2026/01/26 10:34:35 wiz Exp $
 
 .include "../../mk/bsd.fast.prefs.mk"
 
@@ -7,7 +7,7 @@ BUILTIN_PKG:=	libXvMC
 BUILTIN_FIND_FILES_VAR:=	PC_LIBXVMC LIB_XVMCW
 BUILTIN_FIND_FILES.PC_LIBXVMC=	${X11BASE}/lib/pkgconfig/xvmc.pc
 BUILTIN_FIND_FILES.PC_LIBXVMC+=	${X11BASE}/lib${LIBABISUFFIX}/pkgconfig/xvmc.pc
-.if ${_OPSYS_SHLIB_TYPE} == "dylib"
+.if ${SHLIB_TYPE} == "dylib"
 BUILTIN_FIND_FILES.LIB_XVMCW=	${X11BASE}/lib/libXvMCW.dylib
 .else
 BUILTIN_FIND_FILES.LIB_XVMCW=	${X11BASE}/lib/libXvMCW.so
@@ -28,7 +28,7 @@ IS_BUILTIN.libXvMC=	no
 IS_BUILTIN.libXvMC=	yes
 .  endif
 .endif
-MAKEVARS+=	IS_BUILTIN.libXvMC
+MAKEVARS+=		IS_BUILTIN.libXvMC
 
 ###
 ### Determine whether we should use the built-in implementation if it
@@ -40,10 +40,10 @@ USE_BUILTIN.libXvMC=	no
 .  else
 USE_BUILTIN.libXvMC=	${IS_BUILTIN.libXvMC}
 .    if defined(BUILTIN_PKG.libXvMC) && \
-        !empty(IS_BUILTIN.libXvMC:M[yY][eE][sS])
+        ${IS_BUILTIN.libXvMC:tl} == yes
 USE_BUILTIN.libXvMC=	yes
 .      for _dep_ in ${BUILDLINK_API_DEPENDS.libXvMC}
-.        if !empty(USE_BUILTIN.libXvMC:M[yY][eE][sS])
+.        if ${USE_BUILTIN.libXvMC:tl} == yes
 USE_BUILTIN.libXvMC!=							\
 	if ${PKG_ADMIN} pmatch ${_dep_:Q} ${BUILTIN_PKG.libXvMC:Q}; then \
 		${ECHO} yes;						\
@@ -55,6 +55,6 @@ USE_BUILTIN.libXvMC!=							\
 .    endif
 .  endif  # PREFER.libXvMC
 .endif
-MAKEVARS+=	USE_BUILTIN.libXvMC
+MAKEVARS+=		USE_BUILTIN.libXvMC
 
 .include "../../mk/x11.builtin.mk"

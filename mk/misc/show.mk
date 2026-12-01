@@ -1,4 +1,4 @@
-# $NetBSD: show.mk,v 1.12 2015/01/30 16:45:33 jperkin Exp $
+# $NetBSD: show.mk,v 1.29 2022/11/23 13:12:58 jperkin Exp $
 #
 # This file contains some targets that print information gathered from
 # variables. They do not modify any variables.
@@ -44,10 +44,11 @@ pre-depends-hook: show-build-defs
 
 show-build-defs: .PHONY
 .if !empty(BUILD_DEFS:M*)
-	@${ECHO} "=========================================================================="
-	@${ECHO} "The following variables will affect the build process of this package,"
-	@${ECHO} "${PKGNAME}.  Their current value is shown below:"
-	@${ECHO} ""
+	${RUN}								\
+	${ECHO} "=========================================================================="; \
+	${ECHO} "The following variables will affect the build process of this package,"; \
+	${ECHO} "${PKGNAME}.  Their current value is shown below:";	\
+	${ECHO} ""
 .  for var in ${BUILD_DEFS:O:u}
 .    if !defined(${var})
 	@${ECHO} "        * ${var} (not defined)"
@@ -58,9 +59,10 @@ show-build-defs: .PHONY
 .    endif
 .  endfor
 .  if !empty(BUILD_DEFS_EFFECTS:M*)
-	@${ECHO} ""
-	@${ECHO} "Based on these variables, the following variables have been set:"
-	@${ECHO} ""
+	${RUN}								\
+	${ECHO} "";							\
+	${ECHO} "Based on these variables, the following variables have been set:"; \
+	${ECHO} ""
 .  endif
 .  for var in ${BUILD_DEFS_EFFECTS:O:u}
 .    if !defined(${var})
@@ -71,29 +73,47 @@ show-build-defs: .PHONY
 	@${ECHO} "        * ${var} = "${${var}:Q}
 .    endif
 .  endfor
-	@${ECHO} ""
-	@${ECHO} "You may want to abort the process now with CTRL-C and change their value"
-	@${ECHO} "before continuing.  Be sure to run \`${MAKE} clean' after"
-	@${ECHO} "the changes."
-	@${ECHO} "=========================================================================="
+	${RUN}								\
+	${ECHO} "";							\
+	${ECHO} "You may want to abort the process now with CTRL-C and change the value"; \
+	${ECHO} "of variables in the first group before continuing.  Be sure to run"; \
+	${ECHO} "\`${MAKE} clean' after the changes.";			\
+	${ECHO} "=========================================================================="
 .endif
 
 # show-all:
 #	Prints a list of (hopefully) all pkgsrc variables that are visible
 #	to the user or the package developer. It is intended to give
 #	interested parties a better insight into the inner workings of
-#	pkgsrc. Each variable name is prefixed with a "category":
+#	pkgsrc. Each variable name is prefixed with a "scope":
 #
 #		* "usr" for user-settable variables,
 #		* "pkg" for package-settable variables,
 #		* "sys" for system-defined variables.
 #
-#	CAVEAT: Some few variable values that are shown here may be
-#	misleading. For example, make(1)'s := operator leaves references
-#	to undefined variables as-is, so they may be resolved later. So
-#	if you want to take a snapshot of the exact value of a variable,
-#	you have to use "snapshot!=printf %s ''${var:q}" instead of
-#	"snapshot:=${var}".
+#	The variables are listed in groups (e.g. "build", "extract").
+#	For each of these groups, a specialized target show-all-${group}
+#	is defined, e.g. "show-all-extract" for the "extract" group.
+#
+#	CAVEAT: There are a few extreme edge cases in which the variable
+#	values that are shown here are not 100% correct. The closest you
+#	can get are the following:
+#
+#		* To see the unexpanded definition of a variable while the
+#		  Makefile or an included file is parsed, run "bmake -dcpv",
+#		  which adds a lot of debug logging.
+#		* To see the unexpanded definition of a variable at the end
+#		  of parsing the Makefile, run "bmake -V VARNAME".
+#		* To see the expanded value of a variable while the Makefile
+#		  or an included file is parsed, add a line of the form
+#		  ".info ${VARNAME}" to that makefile.
+#		* To see the expanded value of a variable at the end of
+#		  parsing the Makefile, run "bmake -v VARNAME".
+#
+#	In some cases, the actual value of a variable depends on the targets
+#	that are given on the command line, or whether bmake is run
+#	recursively, or whether a directory inside WRKSRC already exists.
+#	There is nothing the pkgsrc infrastructure can do about this.
 #
 # Keywords: debug show _vargroups
 #
@@ -120,6 +140,27 @@ show-build-defs: .PHONY
 #	All variables that are used by this file, whether internal or
 #	not, primary or not.
 #
+# _IGN_VARS.*
+#	All variables that are used or defined by this file, but which
+#	are not worth being documented. These are listed to enable pkglint
+#	to check whether all variables are covered properly.
+#
+# Variables that control the presentation of individual variables:
+#
+# _SORTED_VARS.*
+#	A list of patterns describing the variable names to be shown as
+#	lists, one word per line, sorted alphabetically.
+#
+#	Default: # none
+#	Example: *_ENV *_FILES SUBST_VARS.*
+#
+# _LISTED_VARS.*
+#	A list of patterns describing the variable names to be shown as
+#	lists, one word per line, in the given order.
+#
+#	Default: # none
+#	Example: *_ARGS *_CMD SUBST_SED.*
+#
 _SHOW_ALL_CATEGORIES=	_USER_VARS _PKG_VARS _SYS_VARS _USE_VARS _DEF_VARS
 _LABEL._USER_VARS=	usr
 _LABEL._PKG_VARS=	pkg
@@ -128,34 +169,71 @@ _LABEL._USE_VARS=	use
 _LABEL._DEF_VARS=	def
 
 show-all: .PHONY
-.for g in ${_VARGROUPS:O:u}
+.for grp in ${"${.TARGETS:Mshow-all*}":?${_VARGROUPS:O:u}:}
+.  for width in ${_VARGROUP_WIDTH.${grp}:U23}
 
-show-all: show-all-${g}
+show-all: show-all-${grp}
 
-show-all-${g}: .PHONY
-	@echo "${g}:"
-.  for c in ${_SHOW_ALL_CATEGORIES}
-.    for v in ${${c}.${g}}
-.      if defined(${v})
-# Be careful not to evaluate variables too early. Some may use the :sh
-# modifier, which can end up taking much time and issuing unexpected
-# warnings and error messages.
+# In the following code, the variables are evaluated as late as possible.
+# This is especially important for variables that use the :sh modifier,
+# like SUBST_FILES.pkglocaledir from mk/configure/replace-localedir.mk.
 #
-# When finally showing the variables, it is unavoidable that those
-# variables requiring ${WRKDIR} to exist will show a warning.
-#
-	@value=${${v}:M*:Q};						\
-	if [ "$$value" ]; then						\
-	  echo "  ${_LABEL.${c}}	${v} = $$value";		\
+# When finally showing the variables, it is unavoidable that variables
+# using the :sh modifier may show warnings, for example because ${WRKDIR}
+# doesn't exist.
+
+show-all-${grp}: .PHONY
+	@${RUN} printf '%s:\n' ${grp:Q}
+
+.    for cat in ${_SHOW_ALL_CATEGORIES}
+.      for var in ${${cat}.${grp}}
+
+.        if ${_SORTED_VARS.${grp}:U:@pattern@ ${var:M${pattern}} @:M*}
+
+# multi-valued variables, values are sorted
+	${RUN}								\
+	if ${!defined(${var}) :? true : false}; then			\
+	  printf '  %-6s%-${width}s # undefined\n' ${_LABEL.${cat}} ${var:Q}; \
+	elif value=${${var}:U:M*:Q} && test "x$$value" = "x"; then	\
+	  printf '  %-6s%-${width}s # empty\n' ${_LABEL.${cat}} ${var:Q}=; \
 	else								\
-	  echo "  ${_LABEL.${c}}	${v} (defined, but empty)";	\
+	  printf '  %-6s%-${width}s \\''\n' ${_LABEL.${cat}} ${var:Q}=;	\
+	  printf '        %-${width}s %s \\''\n' ${${var}:O:C,\\\$,\$\$\$\$,g:@word@'' ${word:Q}@}; \
+	  printf '        %-${width}s # end of %s (sorted)\n' '' ${var:Q}; \
 	fi
-.      else
-	@echo "  ${_LABEL.${c}}	${v} (undefined)"
-.      endif
+
+.        elif ${_LISTED_VARS.${grp}:U:@pattern@ ${var:M${pattern}} @:M*}
+
+# multi-valued variables, preserving original order
+	${RUN}								\
+	if ${!defined(${var}) :? true : false}; then			\
+	  printf '  %-6s%-${width}s # undefined\n' ${_LABEL.${cat}} ${var:Q}; \
+	elif value=${${var}:U:M*:Q} && test "x$$value" = "x"; then	\
+	  printf '  %-6s%-${width}s # empty\n' ${_LABEL.${cat}} ${var:Q}=; \
+	else								\
+	  printf '  %-6s%-${width}s \\''\n' ${_LABEL.${cat}} ${var:Q}=;	\
+	  printf '        %-${width}s %s \\''\n' ${${var}:C,\\\$,\$\$\$\$,g:@word@'' ${word:Q}@}; \
+	  printf '        %-${width}s # end of %s\n' '' ${var:Q};	\
+	fi
+
+.        else
+
+# single-valued variables
+	${RUN}								\
+	if ${!defined(${var}) :? true : false}; then			\
+	  printf '  %-6s%-${width}s # undefined\n' ${_LABEL.${cat}} ${var:Q}; \
+	elif value=${${var}:U:C,\\\$,\$\$,gW:Q} && test "x$$value" = "x"; then \
+	  printf '  %-6s%-${width}s # empty\n' ${_LABEL.${cat}} ${var:Q}=; \
+	else								\
+	  case "$$value" in (*[\	\ ]) eol="# ends with space";; (*) eol=""; esac; \
+	  printf '  %-6s%-${width}s %s\n' ${_LABEL.${cat}} ${var:Q}= "$$value$$eol"; \
+	fi
+
+.        endif
+.      endfor
 .    endfor
+	${RUN} printf '\n'
 .  endfor
-	@echo ""
 .endfor
 
 .PHONY: show-depends-options
@@ -167,4 +245,3 @@ show-depends-options:
 		cd ${.CURDIR}/../../$$dir &&                            \
 		${RECURSIVE_MAKE} ${MAKEFLAGS} show-options;            \
 	done
-

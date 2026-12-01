@@ -1,6 +1,11 @@
-@comment $NetBSD: PLIST,v 1.1 2016/04/29 11:54:54 wiz Exp $
+@comment $NetBSD: PLIST,v 1.9 2023/10/01 16:57:45 adam Exp $
 include/pugiconfig.hpp
 include/pugixml.hpp
-lib/cmake/pugixml/pugixml-config-noconfig.cmake
+lib/cmake/pugixml/pugixml-config-version.cmake
 lib/cmake/pugixml/pugixml-config.cmake
-lib/libpugixml.a
+lib/cmake/pugixml/pugixml-targets-noconfig.cmake
+lib/cmake/pugixml/pugixml-targets.cmake
+lib/libpugixml.so
+lib/libpugixml.so.${PKGVERSION}
+lib/libpugixml.so.1
+lib/pkgconfig/pugixml.pc

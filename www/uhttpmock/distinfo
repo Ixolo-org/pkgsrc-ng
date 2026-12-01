@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 02:47:40 agc Exp $
+$NetBSD: distinfo,v 1.6 2024/07/22 20:38:12 adam Exp $
 
-SHA1 (uhttpmock-0.4.0.tar.xz) = 6692e1618f026470dc6ffd250392052232fcab72
-RMD160 (uhttpmock-0.4.0.tar.xz) = 3b0323dc7bbac3a613cd8c80e6fd9738c82006d9
-SHA512 (uhttpmock-0.4.0.tar.xz) = 0f98db886aa02a911fc94c957a371651f9be5784602ea0492d04798dcf12c4a519a292ede9d37b25a965832e5d96ca9da7ce0ca8127af74d3986c4ef74e1f527
-Size (uhttpmock-0.4.0.tar.xz) = 295392 bytes
+BLAKE2s (uhttpmock-0.11.0.tar.xz) = 1bdb2affe26c78d2d1071547b3a0ebf90b1541f84e88e6c513125b3d07a38e1a
+SHA512 (uhttpmock-0.11.0.tar.xz) = 25a9048ae54f3b67d85c614efff26e9d958dd5e1e7527f60fd8f0e0a4e1b6d5ae12286482d0a6b39d5c703f276c359399ec946cc486d98b3fd429202acaebe4b
+Size (uhttpmock-0.11.0.tar.xz) = 48192 bytes

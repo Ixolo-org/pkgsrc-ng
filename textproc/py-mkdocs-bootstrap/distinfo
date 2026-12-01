@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2016/01/21 20:32:27 jperkin Exp $
+$NetBSD: distinfo,v 1.5 2024/01/20 10:08:59 adam Exp $
 
-SHA1 (mkdocs-bootstrap-0.1.1.tar.gz) = c6ac1c68e82a56acbc66787b5a7437e67c70bac2
-RMD160 (mkdocs-bootstrap-0.1.1.tar.gz) = 6eb68756ca722f0866011b3d966bf57c3bfa7678
-SHA512 (mkdocs-bootstrap-0.1.1.tar.gz) = c3f91ea22f0393f4ffcb5158ae5401e74abe6f937cc964c605e1ba40ecf0b17a27841558c49d9a79f302fdc8198fff5b8c5d278374ab0c59646b243488cbf719
-Size (mkdocs-bootstrap-0.1.1.tar.gz) = 366609 bytes
+BLAKE2s (mkdocs-bootstrap-1.1.1.tar.gz) = 66ddaadc1df179cc4c21aa1cb45fc80bfa3727f76c93eb0a8bd3b114d344088f
+SHA512 (mkdocs-bootstrap-1.1.1.tar.gz) = 590b6ab2b449c65e26a90a76cae2b10d3a6681c99b33c0ff91c48ca3e2e90c2c4cf3cb0588d9c13775568b084bec56862dc212e9b30bd081e78e4ff3da2c8cbe
+Size (mkdocs-bootstrap-1.1.1.tar.gz) = 27956 bytes

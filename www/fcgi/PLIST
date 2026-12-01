@@ -1,11 +1,18 @@
-@comment $NetBSD: PLIST,v 1.2 2004/09/22 08:09:56 jlam Exp $
+@comment $NetBSD: PLIST,v 1.4 2025/04/24 10:13:19 wiz Exp $
 bin/cgi-fcgi
 include/fastcgi.h
+include/fcgi_config.h
 include/fcgi_stdio.h
-include/fcgio.h
-include/fcgios.h
 include/fcgiapp.h
 include/fcgimisc.h
-include/fcgi_config.h
-lib/libfcgi.la
+include/fcgio.h
+include/fcgios.h
 lib/libfcgi++.la
+lib/libfcgi.la
+lib/pkgconfig/fcgi++.pc
+lib/pkgconfig/fcgi.pc
+man/man1/cgi-fcgi.1
+man/man3/FCGI_Accept.3
+man/man3/FCGI_Finish.3
+man/man3/FCGI_SetExitStatus.3
+man/man3/FCGI_StartFilterData.3

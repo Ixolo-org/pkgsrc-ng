@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2022/08/31 16:05:38 taca Exp $
+
+BLAKE2s (request_store-1.5.1.gem) = be9811c013a56595dd4c7d544fa758dfbc790ec5e0710ae567de56c20325ebe3
+SHA512 (request_store-1.5.1.gem) = 89ba2df4169a23c60546081c5d872c26f09ce6edbb6bfdb9bb03ba3e194ca36b7f588e3f77deaa82ae6465e2ab8c372c9199fd49232ba37bd8e5d0cdcac785f1
+Size (request_store-1.5.1.gem) = 9728 bytes

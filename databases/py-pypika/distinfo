@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.26 2026/02/15 13:30:33 adam Exp $
+
+BLAKE2s (pypika-0.51.1.tar.gz) = 3816accee1314762950de6db3f794959102344468ecf07128fa721700f189aed
+SHA512 (pypika-0.51.1.tar.gz) = d56ac771b66884ce8fe881bc0d29f18048e3da0af0e882265e022f025adbc7af326d2e0c9c8e867c7d95d0b50cd2f825229cebd8ed8037e6806699cf992631d5
+Size (pypika-0.51.1.tar.gz) = 80919 bytes

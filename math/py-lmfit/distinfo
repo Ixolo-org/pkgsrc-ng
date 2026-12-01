@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2016/09/16 15:20:31 prlw1 Exp $
+$NetBSD: distinfo,v 1.15 2025/08/26 13:23:07 adam Exp $
 
-SHA1 (lmfit-0.9.5.tar.gz) = e18d8f5c2fc21c327780a13e50051fcd13401ac4
-RMD160 (lmfit-0.9.5.tar.gz) = 3e9c32c8fe88987e35211e4d7ed694eff292dc7d
-SHA512 (lmfit-0.9.5.tar.gz) = 9bbc38f7837d139877d344f293c070a16b53876a982e578558690fb833724bb3373075c0c8e8829610c76aeb5d5500c629f51090e8deb5fee42762a5294ed25d
-Size (lmfit-0.9.5.tar.gz) = 1128987 bytes
+BLAKE2s (lmfit-1.3.4.tar.gz) = 6686289e41eb9e8b29b0dea6cec084161dbdd7f4a2b54e8b97259813e9c329ef
+SHA512 (lmfit-1.3.4.tar.gz) = 787ebdbc489884d4c391775e5ab4fba21f0e95866139b6b3effe7f3d02b4d5adc9297f923e63820259b42c6678188317c1f23524ab11f05c053a89efa600d3d4
+Size (lmfit-1.3.4.tar.gz) = 630720 bytes

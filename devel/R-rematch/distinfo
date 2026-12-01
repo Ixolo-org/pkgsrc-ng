@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2024/01/22 12:37:56 mef Exp $
+
+BLAKE2s (R/rematch_2.0.0.tar.gz) = 7fb8f1eeb56af7655f3b26217d97846439682d39467f29bf4d99e0fd5686b6e3
+SHA512 (R/rematch_2.0.0.tar.gz) = cb2a297c36c68180a8d9ef24bebc176e9270d876698dbc3bab9d7667a82f7e1fbadf8b8444d44f5bd01fad1f44192b1226036449975105ca3fe062d15d1362a6
+Size (R/rematch_2.0.0.tar.gz) = 4781 bytes

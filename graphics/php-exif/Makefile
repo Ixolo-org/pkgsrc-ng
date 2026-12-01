@@ -1,10 +1,10 @@
-# $NetBSD: Makefile,v 1.14 2015/03/20 16:33:28 taca Exp $
+# $NetBSD: Makefile,v 1.16 2025/02/08 03:16:33 taca Exp $
 
 MODNAME=		exif
+PKGREVISION=		1
 CATEGORIES+=		graphics
 COMMENT=		PHP extension to extract information from EXIF headers
 
-CONFIGURE_ARGS+=	--with-${MODNAME}=shared
 USE_PHP_EXT_PATCHES=	yes
 
 .include "../../lang/php/ext.mk"

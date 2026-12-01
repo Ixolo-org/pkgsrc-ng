@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.3 2025/05/07 20:35:31 markd Exp $
+
+BLAKE2s (ctex.doc.r71527.tar.xz) = 00a5ee4e746d065deb31e3327f0c0aaeeb3ded707226af23a4839b0ee0bfaea7
+SHA512 (ctex.doc.r71527.tar.xz) = bd390e8716fd3df9a5bb856ba1a943cc2495e7614370da388f0f423562033a6ebb0720ecbcbaecb2f7a4e6a4c9b392b3425b1cb590e71de120b62aa27facd6e5
+Size (ctex.doc.r71527.tar.xz) = 1143636 bytes

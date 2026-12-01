@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/11/04 03:29:01 agc Exp $
+$NetBSD: distinfo,v 1.9 2022/11/05 22:36:27 wiz Exp $
 
-SHA1 (xf86-input-void-1.4.1.tar.bz2) = 40c4e9aa7997ee24626aa0b8ecd9e7ac82a5fd63
-RMD160 (xf86-input-void-1.4.1.tar.bz2) = aa2ff7d1dbf3389d29775860939ff0fa968abacc
-SHA512 (xf86-input-void-1.4.1.tar.bz2) = 3cbcba9510635fc4a3b610fb940584417d4b3fcace88670b1289906a7da15614e9a286590cecd1840af4bb3bd0c62f246522b1203700067ec384c3cc11b7e94a
-Size (xf86-input-void-1.4.1.tar.bz2) = 271597 bytes
+BLAKE2s (xf86-input-void-1.4.2.tar.xz) = c839b542cb8e9ae67fd71137429753eac9f44edfc73285c6f20b8b4a10c8b66c
+SHA512 (xf86-input-void-1.4.2.tar.xz) = f266494bd0ab62d2e20048d5557cb4724cc704be06b7f04f55970aad070887ca8940341c4a4929bb48a46b4d040e03c4d09ce3ae85b94ce23c70faf28486005d
+Size (xf86-input-void-1.4.2.tar.xz) = 257888 bytes

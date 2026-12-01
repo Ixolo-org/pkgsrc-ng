@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2026/07/23 10:21:08 adam Exp $
+
+BLAKE2s (wagtailmenus-4.1.tar.gz) = 7a65a38f1d49626068aac61559210184b692a51bbc5f2e0fcd8052e2a09e5e83
+SHA512 (wagtailmenus-4.1.tar.gz) = b8ef0991a58e581ac2efc70f697961c3ef03637ed093aa163bf4b418edc88f41cd1e486fe69e15a512d1fa2d3a6c89b42e43a3eb0bc77db506a7e519d83df4a4
+Size (wagtailmenus-4.1.tar.gz) = 120497 bytes

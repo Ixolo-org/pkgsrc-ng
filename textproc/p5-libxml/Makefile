@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.28 2016/07/09 06:39:07 wiz Exp $
+# $NetBSD: Makefile,v 1.39 2026/07/16 19:05:30 wiz Exp $
 
 DISTNAME=	libxml-perl-0.08
 PKGNAME=	p5-libxml-0.08
-PKGREVISION=	12
+PKGREVISION=	22
 CATEGORIES=	textproc perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=XML/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/libxml-perl/
+HOMEPAGE=	https://metacpan.org/release/libxml-perl
 COMMENT=	Perl module collection for working with XML
 
 DEPENDS+=	p5-XML-Parser>=2.29:../../textproc/p5-XML-Parser

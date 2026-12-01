@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2025/05/10 23:01:07 markd Exp $
+
+BLAKE2s (pxcjkcat.doc.r74144.tar.xz) = 1155364ca619e9f915a61dd5ca90d8d7933aba55e1117fe9254e9bb0eb97fc04
+SHA512 (pxcjkcat.doc.r74144.tar.xz) = e30f393200f2db26c4b7d082a83927e5adbb7ebc46c1127298234c99ad5988c7d3a47768ae8d56105a8eb53c19fdc88115d1da197c8df8dc52ab76c7d7e9ab46
+Size (pxcjkcat.doc.r74144.tar.xz) = 219168 bytes

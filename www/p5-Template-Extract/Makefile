@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.30 2016/06/08 19:25:15 wiz Exp $
+# $NetBSD: Makefile,v 1.42 2026/07/16 19:06:17 wiz Exp $
 
 DISTNAME=		Template-Extract-0.41
 PKGNAME=		p5-${DISTNAME}
-PKGREVISION=		10
+PKGREVISION=		20
 CATEGORIES=		www perl5
 MASTER_SITES=		${MASTER_SITE_PERL_CPAN:=Template/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://search.cpan.org/dist/Template-Extract/
+HOMEPAGE=		https://metacpan.org/release/Template-Extract
 COMMENT=		Perl5 module for extracting data structure from TT2-rendered documents
 LICENSE=		mit
 
@@ -26,6 +26,7 @@ DEPENDS+=	p5-XML-Parser>=2.30:../../textproc/p5-XML-Parser
 DEPENDS+=	p5-XML-RSS>=0.9:../../textproc/p5-XML-RSS
 DEPENDS+=	p5-XML-XPath>=1.08:../../textproc/p5-XML-XPath
 
+MAKE_ENV+=		PERL_USE_UNSAFE_INC=1
 PERL5_PACKLIST=		auto/Template/Extract/.packlist
 
 .include "../../lang/perl5/module.mk"

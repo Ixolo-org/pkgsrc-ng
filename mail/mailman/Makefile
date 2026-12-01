@@ -1,17 +1,19 @@
-# $NetBSD: Makefile,v 1.78 2016/07/09 13:03:54 wiz Exp $
+# $NetBSD: Makefile,v 1.100 2024/08/27 16:56:57 gdt Exp $
 
-DISTNAME=	mailman-2.1.20
-PKGNAME=	mailman-2.1.20
+VERSION_MINOR=	2.1
+VERSION_MICRO=	39
+VERSION=	${VERSION_MINOR}.${VERSION_MICRO}
+DISTNAME=	mailman-${VERSION}
 CATEGORIES=	mail www
-MASTER_SITES=	http://launchpad.net/mailman/2.1/2.1.20/+download/
+MASTER_SITES=	https://launchpad.net/mailman/${VERSION_MINOR}/${VERSION}/+download/
 EXTRACT_SUFX=	.tgz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.list.org/
+HOMEPAGE=	https://www.list.org/
 COMMENT=	The GNU Mailing List Manager
 LICENSE=	gnu-gpl-v2
 
-DEPENDS+=	${PYPKGPREFIX}-dns-[0-9]*:../../net/py-dns
+DEPENDS+=	${PYPKGPREFIX}-dns-[0-9]*:../../net/py-dns1
 
 .include "../../mk/bsd.prefs.mk"
 
@@ -30,8 +32,7 @@ DOCDIR=			${PREFIX}/share/doc/mailman
 MAILMAN_USER?=		mailman
 MAILMAN_GROUP?=		mailman
 MAILMAN_CGIGROUP?=	${APACHE_GROUP}
-MAILMAN_MAILGROUP?=	daemon	# group sendmail runs under;
-                                # use 'nobody' for postfix
+MAILMAN_MAILGROUP?=	daemon	# group sendmail runs under; use 'nobody' for postfix
 MAILMAN_CGIEXT?=	.cgi
 
 MESSAGE_SUBST+=		EGDIR=${EGDIR}
@@ -68,10 +69,10 @@ RCD_SCRIPTS=		mailman
 INSTALL_TEMPLATES+=	${FILESDIR}/INSTALL
 DEINSTALL_TEMPLATES+=	${FILESDIR}/DEINSTALL
 
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # not yet ported as of 2.1.14.1
-REPLACE_PYTHON+=	Mailman/Archiver/pipermail.py
-REPLACE_PYTHON+=	Mailman/Post.py
-REPLACE_PYTHON+=	bin/msgfmt.py
+PYTHON_VERSIONS_ACCEPTED=	27 # Mailman 2.1.x is stuck in Python 2.7
+REPLACE_PYTHON+=		Mailman/Archiver/pipermail.py
+REPLACE_PYTHON+=		Mailman/Post.py
+REPLACE_PYTHON+=		bin/msgfmt.py
 
 CONFIGURE_ARGS+=	--with-cgi-gid=${MAILMAN_CGIGROUP:Q}
 .if ${MAILMAN_CGIEXT} != "none"
@@ -90,12 +91,13 @@ CONFIGURE_ARGS+=	--with-urlhost=localhost
 
 BUILD_DEFS+=		MAILMAN_DATADIR
 BUILD_DEFS+=		MAILMAN_CGIEXT
+BUILD_DEFS+=		VARBASE
 
 SUBST_CLASSES+=		paths
 SUBST_FILES.paths=	${WRKDIR}/mailman.conf.dist
-SUBST_SED.paths+=	-e 's,@EXECDIR@,${EXECDIR},g'
-SUBST_SED.paths+=	-e 's,@MAILMAN_DATADIR@,${MAILMAN_DATADIR},g'
-SUBST_STAGE.paths=	post-patch
+SUBST_VARS.paths=	EXECDIR
+SUBST_VARS.paths+=	MAILMAN_DATADIR
+SUBST_STAGE.paths=	pre-configure
 
 DOCFILELIST=	ACKNOWLEDGMENTS BUGS FAQ INSTALL NEWS README \
 		README-I18N.en README.CONTRIB README.NETSCAPE \
@@ -118,6 +120,7 @@ pre-install:
 	${INSTALL_DATA_DIR} ${DESTDIR}${EXECDIR}/support
 
 post-install:
+	${INSTALL_DATA} files/README.pkgsrc ${DESTDIR}${DOCDIR}
 	cd ${WRKSRC} && for i in ${DOCFILELIST}; do \
 		${INSTALL_DATA} $$i ${DESTDIR}${DOCDIR}/; \
 	done

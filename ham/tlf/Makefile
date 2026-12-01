@@ -1,20 +1,20 @@
-# $NetBSD: Makefile,v 1.20 2015/09/02 21:17:02 mef Exp $
+# $NetBSD: Makefile,v 1.25 2024/05/06 08:40:27 jperkin Exp $
 #
 
 DISTNAME=	tlf-0.9.31-2
 PKGNAME=	${DISTNAME:C/([0-9])-/\1./}
+PKGREVISION=	1
 CATEGORIES=	ham
-MASTER_SITES=	http://sharon.pi8zaa.ampr.org/pub/linux/ham/tlf/
+MASTER_SITES=	https://www.aydogan.net/distfiles/ham/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://home.iae.nl/users/reinc/TLF-0.2.html
+HOMEPAGE=	https://tlf.github.io/
 COMMENT=	Advanced hamradio logging and contest program
 LICENSE=	gnu-gpl-v2
 
-USE_NCURSES=	yes
-USE_TOOLS+=	gmake msgfmt
-GNU_CONFIGURE=	yes
-PTHREAD_OPTS+=	require
+USE_TOOLS+=		gmake msgfmt
+GNU_CONFIGURE=		yes
+PTHREAD_OPTS+=		require
 PTHREAD_AUTO_VARS=	yes
 
 # 0.9.31-2 -> 0.9.31

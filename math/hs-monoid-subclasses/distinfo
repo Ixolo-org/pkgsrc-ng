@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2025/01/31 13:38:52 pho Exp $
+
+BLAKE2s (monoid-subclasses-1.2.5.1.tar.gz) = 82285f2a5af2174087511c527857a2a92acb81878b34765a4748ac4d507e89a8
+SHA512 (monoid-subclasses-1.2.5.1.tar.gz) = f8eb5f8b2af86dd858f2a607bc9b8ff2f239cc96b0e524c00a9ecfb3be3ae679bba7f389dac9098c7b0902f2c3dad5189cae533574e6372b3021021b3abd22d1
+Size (monoid-subclasses-1.2.5.1.tar.gz) = 60564 bytes

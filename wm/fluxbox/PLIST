@@ -1,4 +1,4 @@
-@comment $NetBSD: PLIST,v 1.21 2012/04/17 20:08:06 bsiegert Exp $
+@comment $NetBSD: PLIST,v 1.24 2018/01/01 22:30:01 rillig Exp $
 bin/fbrun
 bin/fbsetbg
 bin/fbsetroot
@@ -21,11 +21,10 @@ share/fluxbox/apps
 share/fluxbox/init
 share/fluxbox/keys
 share/fluxbox/menu
-share/fluxbox/overlay
 ${PLIST.nls}share/fluxbox/nls/C/fluxbox.cat
 ${PLIST.nls}share/fluxbox/nls/be_BY.CP1251/fluxbox.cat
 ${PLIST.nls}share/fluxbox/nls/be_BY.UTF-8/fluxbox.cat
-${PLIST.nls}share/fluxbox/nls/bg_BG.ISO-8859-1/fluxbox.cat
+${PLIST.nls}share/fluxbox/nls/bg_BG.CP1251/fluxbox.cat
 ${PLIST.nls}share/fluxbox/nls/bg_BG.UTF-8/fluxbox.cat
 ${PLIST.nls}share/fluxbox/nls/cs_CZ.ISO-8859-2/fluxbox.cat
 ${PLIST.nls}share/fluxbox/nls/cs_CZ.UTF-8/fluxbox.cat
@@ -54,6 +53,7 @@ ${PLIST.nls}share/fluxbox/nls/fr_CH.ISO-8859-15/fluxbox.cat
 ${PLIST.nls}share/fluxbox/nls/fr_CH.UTF-8/fluxbox.cat
 ${PLIST.nls}share/fluxbox/nls/fr_FR.ISO-8859-15/fluxbox.cat
 ${PLIST.nls}share/fluxbox/nls/fr_FR.UTF-8/fluxbox.cat
+${PLIST.nls}share/fluxbox/nls/he_IL.UTF-8/fluxbox.cat
 ${PLIST.nls}share/fluxbox/nls/it_IT.ISO-8859-1/fluxbox.cat
 ${PLIST.nls}share/fluxbox/nls/it_IT.UTF-8/fluxbox.cat
 ${PLIST.nls}share/fluxbox/nls/ja_JP.UTF-8/fluxbox.cat
@@ -93,6 +93,7 @@ ${PLIST.nls}share/fluxbox/nls/zh_CN.GB2312/fluxbox.cat
 ${PLIST.nls}share/fluxbox/nls/zh_CN.GBK/fluxbox.cat
 ${PLIST.nls}share/fluxbox/nls/zh_CN.UTF-8/fluxbox.cat
 ${PLIST.nls}share/fluxbox/nls/zh_TW.UTF-8/fluxbox.cat
+share/fluxbox/overlay
 share/fluxbox/styles/Artwiz
 share/fluxbox/styles/BlueFlux/pixmaps/button_close_active.xpm
 share/fluxbox/styles/BlueFlux/pixmaps/button_close_pressed.xpm

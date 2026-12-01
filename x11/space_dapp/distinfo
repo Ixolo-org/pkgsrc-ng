@@ -1,7 +1,6 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 03:28:54 agc Exp $
+$NetBSD: distinfo,v 1.4 2021/10/26 11:34:28 nia Exp $
 
-SHA1 (space_dapp.c) = 64c7c592459a0e29b06b00c68e3d35e4224ac93e
-RMD160 (space_dapp.c) = 65ba055800b04a69da3519b3230944d6f3d12017
+BLAKE2s (space_dapp.c) = cb7175e1681c0447d3cf9738f053ef211e364d5dd2de8bf3a5c49116f9303650
 SHA512 (space_dapp.c) = 844a293619a2757c5bcee96ce3dbe33d20c1b267f3d8ef2c3d820d0c1fe374dfce4ceefbb125770f093e4260dcdb256db1ef7c00fba41279c1fa350f8108b26d
 Size (space_dapp.c) = 4938 bytes
 SHA1 (patch-space_dapp.c) = 1220ee13501986e99a89001bb4a567f148c93443

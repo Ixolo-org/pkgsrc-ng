@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.13 2015/11/04 02:00:10 agc Exp $
+$NetBSD: distinfo,v 1.18 2024/03/24 14:36:30 taca Exp $
 
-SHA1 (RedCloth-4.2.9.gem) = 6e509c5bac68314e84725c99bff680a1897251ab
-RMD160 (RedCloth-4.2.9.gem) = 539772118e68a4faafafc2505e12602253038d60
-SHA512 (RedCloth-4.2.9.gem) = 3e73c44ca7d07c1c796a65c41b86d87ba85118cdc77788e528843a588c0f7ddb3cbdbbf7ae1ae1ff4ab9210a7ae5fc35b655d13335dc229af75fb3514f4b8e24
-Size (RedCloth-4.2.9.gem) = 830976 bytes
+BLAKE2s (RedCloth-4.3.4.gem) = 5a8956f61eb26f76b3236295dc1bd4597c4df996b74ed55ad4bf0f46f66a5627
+SHA512 (RedCloth-4.3.4.gem) = 868972d90450606c8d4918d02765b2730cdb87243f0cb118992ebf1457df31c42821f0e79c1f9e93b2d924174d2d0d5514d2bc0ba5169eb0c10c3748d5d7a698
+Size (RedCloth-4.3.4.gem) = 234496 bytes

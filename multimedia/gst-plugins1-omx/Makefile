@@ -1,13 +1,14 @@
-# $NetBSD: Makefile,v 1.3 2016/07/09 06:38:39 wiz Exp $
+# $NetBSD: Makefile,v 1.15 2026/09/02 19:03:42 wiz Exp $
 
 DISTNAME=	gst-omx-1.2.0
-PKGREVISION=	2
+PKGNAME=	${DISTNAME:S/omx/plugins1-omx/}
+PKGREVISION=	11
 CATEGORIES=	multimedia
-MASTER_SITES=	http://gstreamer.freedesktop.org/src/gst-omx/
+MASTER_SITES=	https://gstreamer.freedesktop.org/src/gst-omx/
 EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://gstreamer.freedesktop.org/src/gst-omx/
+HOMEPAGE=	https://gstreamer.freedesktop.org/src/gst-omx/
 COMMENT=	GStreamer OpenMAX IL wrapper plugin
 
 USE_PKGLOCALEDIR=	yes
@@ -38,8 +39,6 @@ SUBST_MESSAGE.config=	Fixing plugin config shared library paths.
 SUBST_FILES.config=	config/rpi/gstomx.conf
 SUBST_SED.config=	-e 's,/opt/vc,${PREFIX},g'
 .include "../../misc/raspberrypi-userland/buildlink3.mk"
-
-BUILDLINK_API_DEPENDS.gstreamer1+=	gstreamer1>=1.2.0
 .include "../../multimedia/gstreamer1/buildlink3.mk"
 .include "../../multimedia/gst-plugins1-base/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

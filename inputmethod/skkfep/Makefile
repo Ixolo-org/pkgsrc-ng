@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.14 2012/10/06 14:25:18 asau Exp $
+# $NetBSD: Makefile,v 1.16 2023/07/10 08:12:15 nia Exp $
 
 DISTNAME=	skkfep0.86c
 PKGNAME=	skkfep-0.86c
-PKGREVISION=	1
+PKGREVISION=	2
 CATEGORIES=	japanese inputmethod
 MASTER_SITES=	# ftp://ei5nazha.yz.yamagata-u.ac.jp/skkfep/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ei5nazha.yz.yamagata-u.ac.jp/~aito/aito-soft.html
+#HOMEPAGE=	http://ei5nazha.yz.yamagata-u.ac.jp/~aito/aito-soft.html
 COMMENT=	Terminal based SKK-like Kana-to-Kanji FrontEnd Processor
 
 BUILD_DEFS+=	IPV6_READY
@@ -28,4 +28,5 @@ do-install:
 	${INSTALL_DATA} ${FILESDIR}/skk.conf \
 		${DESTDIR}${PREFIX}/share/examples/skk/skk.conf
 
+.include "../../mk/termcap.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

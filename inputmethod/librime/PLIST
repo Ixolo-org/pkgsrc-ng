@@ -1,9 +1,14 @@
-@comment $NetBSD: PLIST,v 1.1 2014/11/29 09:31:49 obache Exp $
+@comment $NetBSD: PLIST,v 1.4 2025/02/18 10:05:00 adam Exp $
 bin/rime_deployer
 bin/rime_dict_manager
+bin/rime_patch
+bin/rime_table_decompiler
 include/rime_api.h
+include/rime_api_deprecated.h
+include/rime_api_stdbool.h
+include/rime_levers_api.h
 lib/librime.so
+lib/librime.so.${PKGVERSION}
 lib/librime.so.1
-lib/librime.so.${PKGVERSION}.0
 lib/pkgconfig/rime.pc
 share/cmake/rime/RimeConfig.cmake

@@ -1,14 +1,12 @@
-# $NetBSD: Makefile,v 1.76 2016/08/03 10:23:13 adam Exp $
+# $NetBSD: Makefile,v 1.118 2026/09/02 19:03:50 wiz Exp $
 
-DISTNAME=	aMule-2.3.1
-PKGNAME=	${DISTNAME:tl}
-PKGREVISION=	11
+DISTNAME=	amule-3.0.0
+PKGREVISION=	2
 CATEGORIES=	net
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=amule/}
-EXTRACT_SUFX=	.tar.bz2
+MASTER_SITES=	${MASTER_SITE_GITHUB:=amule-project/}
 
 MAINTAINER=	tripledes@eslack.org
-HOMEPAGE=	http://www.amule.org/
+HOMEPAGE=	https://www.amule.org/
 COMMENT=	Another Emule P2P client
 LICENSE=	gnu-gpl-v2
 
@@ -16,30 +14,25 @@ CONFLICTS=		xmule-[0-9]*
 
 USE_LANGUAGES=		c c++
 USE_PKGLOCALEDIR=	yes
-USE_TOOLS+=		gmake intltool msgfmt pkg-config perl:run
-GNU_CONFIGURE=		yes
-CONFIGURE_ARGS+=	--with-wx-config=${BUILDLINK_PREFIX.wxGTK28}/bin/wx-config
-CONFIGURE_ARGS+=	--with-crypto-prefix=${BUILDLINK_PREFIX.cryptopp}
-CONFIGURE_ARGS+=	--with-language=all
-CONFIGURE_ARGS+=	--enable-xas
+USE_TOOLS+=		gmake intltool msgfmt perl:run pkg-config
+CMAKE_CONFIGURE_ARGS+=	-DBUILD_TESTING=OFF # needs some options
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_NLS=ON
 
 .include "options.mk"
 
-REPLACE_PERL=		src/libs/ec/file_generator.pl		\
-			src/utils/scripts/kadnodescreate.pl	\
-			src/utils/scripts/stats.pl		\
-			src/utils/scripts/mldonkey_importer.pl	\
-			src/utils/xas/xas.pl
+REPLACE_PERL+=	src/libs/ec/file_generator.pl
+REPLACE_PERL+=	src/utils/scripts/kadnodescreate.pl
+REPLACE_PERL+=	src/utils/scripts/stats.pl
+REPLACE_PERL+=	src/utils/scripts/mldonkey_importer.pl
+REPLACE_PERL+=	src/utils/xas/xas.pl
 
-LIBS+=			-lm	# for pow(3)
-
-UNLIMIT_RESOURCES+=	datasize
-
-TEST_TARGET=		check
-
+.include "../../devel/boost-libs/buildlink3.mk"
+.include "../../devel/cmake/build.mk"
 .include "../../devel/gettext-lib/buildlink3.mk"
 .include "../../devel/zlib/buildlink3.mk"
+.include "../../graphics/hicolor-icon-theme/buildlink3.mk"
+.include "../../net/libupnp/buildlink3.mk"
 .include "../../security/crypto++/buildlink3.mk"
-.include "../../x11/wxGTK28/buildlink3.mk"
+.include "../../x11/wxGTK32/buildlink3.mk"
 .include "../../mk/pthread.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

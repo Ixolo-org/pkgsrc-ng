@@ -1,19 +1,19 @@
-# $NetBSD: Makefile,v 1.3 2016/08/03 10:23:34 adam Exp $
+# $NetBSD: Makefile,v 1.38 2026/09/02 19:05:06 wiz Exp $
 
 DISTNAME=	gcolor2-0.4
-PKGREVISION=	2
+PKGREVISION=	32
 CATEGORIES=	x11
-MASTER_SITES=	${MASTER_SITE_GENTOO:=distfiles/}
+MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=gcolor2/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://gcolor2.sourceforge.net/
+HOMEPAGE=	https://gcolor2.sourceforge.net/
 COMMENT=	Simple color selector
 LICENSE=	gnu-gpl-v2
 
 GNU_CONFIGURE=	yes
 USE_TOOLS+=	gmake perl pkg-config
 
-BUILD_DEPENDS+=	p5-XML-Parser>=2.31nb1:../../textproc/p5-XML-Parser
+TOOL_DEPENDS+=	p5-XML-Parser>=2.31nb1:../../textproc/p5-XML-Parser
 
 SUBST_CLASSES+=		df
 SUBST_STAGE.df=		post-configure

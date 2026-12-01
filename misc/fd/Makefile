@@ -1,30 +1,31 @@
-# $NetBSD: Makefile,v 1.31 2015/01/06 11:27:15 ryoon Exp $
-#
+# $NetBSD: Makefile,v 1.36 2026/01/23 12:30:46 wiz Exp $
 
 DISTNAME=	FD-3.01b
 PKGNAME=	${DISTNAME:tl}
+PKGREVISION=	2
 CATEGORIES=	misc shells
-MASTER_SITES=	http://hp.vector.co.jp/authors/VA012337/soft/fd/
+#MASTER_SITES=	http://hp.vector.co.jp/authors/VA012337/soft/fd/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://hp.vector.co.jp/authors/VA012337/soft/fd/
+#HOMEPAGE=	https://hp.vector.co.jp/authors/VA012337/soft/fd/
 COMMENT=	File and directory management tool
 
 MAKE_FLAGS+=	CONFDIR=${PKG_SYSCONFDIR}
 MAKE_FLAGS+=	PREFIX=${PREFIX}
+MAKE_FLAGS+=	CFLAGS=${CFLAGS:Q}
+MAKE_FLAGS+=	LDFLAGS=${LDFLAGS:Q}
 
 .include "../../mk/bsd.prefs.mk"
 
 MANLANG?=	ja_JP.eucJP
 MAKE_ENV+=	LANGDIR=${MANLANG:Q} DATADIR=${DATADIR}
 
-PLIST_SUBST+=	FD_CONFIG=${FD_CONFIG:Q} MANLANG=${MANLANG:Q}
+PLIST_SUBST+=	FD_CONFIG=${FD_CONFIG:Q}
 
-DATADIR=	${PREFIX}/share/fd
-DOCDIR=		${PREFIX}/share/doc/fd
-EXAMPLESDIR=	${PREFIX}/share/examples/fd
+DATADIR=	${PREFIX}/share/fdclone
+DOCDIR=		${PREFIX}/share/doc/fdclone
+EXAMPLESDIR=	${PREFIX}/share/examples/fdclone
 
-CFLAGS+=	-DUSEMANLANG -DUSEDATADIR
 DESTDIR_VARNAME=	BUILD
 
 DOCS=		FAQ LICENSES HISTORY README TECHKNOW ToAdmin
@@ -41,6 +42,12 @@ post-configure:
 .endif
 
 post-install:
+	cd ${DESTDIR}${PREFIX}/bin && ${MV} fd fdclone
+	cd ${DESTDIR}${PREFIX}/bin && ${MV} fdsh fdclonesh
+	cd ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1 && ${MV} fd.1 fdclone.1
+	cd ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1 && ${MV} fdsh.1 fdclonesh.1
+	cd ${DESTDIR}${PREFIX}/${PKGMANDIR}/ja_JP.eucJP/man1 && ${MV} fd.1 fdclone.1
+	cd ${DESTDIR}${PREFIX}/${PKGMANDIR}/ja_JP.eucJP/man1 && ${MV} fdsh.1 fdclonesh.1
 	${INSTALL_DATA_DIR} ${DESTDIR}${DOCDIR}/ja
 	${RUN}cd ${WRKSRC}; \
 	for i in ${DOCS}; do \

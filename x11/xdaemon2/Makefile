@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.19 2012/10/29 05:07:01 asau Exp $
+# $NetBSD: Makefile,v 1.21 2025/01/27 11:11:40 wiz Exp $
 
 DISTNAME=	xdaemon-2.1
 PKGREVISION=	1
@@ -7,10 +7,10 @@ MASTER_SITES=	${MASTER_SITE_LOCAL}
 DISTFILES=	${IMAGES:=.png} Daemon.README
 
 MAINTAINER=	hubertf@NetBSD.org
-HOMEPAGE=	http://www.NetBSD.org/
+HOMEPAGE=	https://www.NetBSD.org/
 COMMENT=	BSD Daemon sticking on your desktop (like xteddy)
 
-DEPENDS+=	xteddy-2.*:../../x11/xteddy2
+DEPENDS+=	xteddy>=2:../../x11/xteddy
 
 CONFLICTS+=	xdaemon-1.*
 

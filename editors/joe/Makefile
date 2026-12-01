@@ -1,11 +1,12 @@
-# $NetBSD: Makefile,v 1.38 2015/10/19 09:15:54 adam Exp $
+# $NetBSD: Makefile,v 1.43 2026/01/20 09:10:26 wiz Exp $
 
-DISTNAME=	joe-4.1
+DISTNAME=	joe-4.6
+PKGREVISION=	1
 CATEGORIES=	editors
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=joe-editor/}
 
 MAINTAINER=	adam@NetBSD.org
-HOMEPAGE=	http://joe-editor.sourceforge.net/
+HOMEPAGE=	https://joe-editor.sourceforge.io/
 COMMENT=	Joe's own editor
 LICENSE=	gnu-gpl-v1
 
@@ -14,6 +15,8 @@ GNU_CONFIGURE=		yes
 CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFBASEDIR}
 
 PKG_SYSCONFSUBDIR=	joe
+
+CFLAGS+=	-Wno-implicit-function-declaration
 
 EGDIR=		${PREFIX}/share/examples/joe
 CONF_FILES=	${EGDIR}/ftyperc ${PKG_SYSCONFDIR}/ftyperc
@@ -25,4 +28,5 @@ CONF_FILES+=	${EGDIR}/jstarrc ${PKG_SYSCONFDIR}/jstarrc
 CONF_FILES+=	${EGDIR}/rjoerc ${PKG_SYSCONFDIR}/rjoerc
 
 .include "../../mk/termcap.buildlink3.mk"
+.include "../../sysutils/desktop-file-utils/desktopdb.mk"
 .include "../../mk/bsd.pkg.mk"

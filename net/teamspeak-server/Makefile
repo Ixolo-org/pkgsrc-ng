@@ -1,24 +1,23 @@
-# $NetBSD: Makefile,v 1.12 2013/07/12 10:45:01 jperkin Exp $
+# $NetBSD: Makefile,v 1.16 2020/01/26 17:31:56 rillig Exp $
 
 PKGNAME=		teamspeak-server-2.0.24.01
 DISTNAME=		ts2_server_rc2_202319
 PKGREVISION=		1
 CATEGORIES=		net audio
-MASTER_SITES=		ftp://ftp.freenet.de/pub/4players/teamspeak.org/developer/server/202401/ \
-			ftp://ftp.freenet.de/pub/4players/teamspeak.org/developer/server/202319/
+MASTER_SITES=		#
 EXTRACT_SUFX=		.tar.bz2
 EXTRACT_ONLY=		${DISTNAME}${EXTRACT_SUFX}
 DISTFILES=		${DISTNAME}${EXTRACT_SUFX} server_linux
 
 MAINTAINER=		abs@NetBSD.org
-HOMEPAGE=		http://www.goteamspeak.com/
+HOMEPAGE=		https://www.goteamspeak.com/
 COMMENT=		Teamspeak group VoIP server
 LICENSE=		teamspeak-license-200700213
 
-RESTRICTED=             Redistribution to third parties is expressly prohibited
-NO_SRC_ON_CDROM=        ${RESTRICTED}
-NO_BIN_ON_FTP=          ${RESTRICTED}
-NO_BIN_ON_CDROM=        ${RESTRICTED}
+RESTRICTED=		Redistribution to third parties is expressly prohibited
+NO_SRC_ON_CDROM=	${RESTRICTED}
+NO_BIN_ON_FTP=		${RESTRICTED}
+NO_BIN_ON_CDROM=	${RESTRICTED}
 
 EMUL_PLATFORMS=		linux-i386
 EMUL_MODULES.linux=	base
@@ -52,7 +51,7 @@ PKG_GECOS.${TSUSER}=	Teamspeak server user
 PKG_HOME.${TSUSER}=	${TSHOME}
 PKG_SHELL.${TSUSER}=	${SH}
 
-FILES_SUBST+=   	TSUSER=${TSUSER}
+FILES_SUBST+=		TSUSER=${TSUSER}
 
 INSTALLATION_DIRS=	${LIB_DIR} share/examples/rc.d ${SHARE_DIR}/httpdocs \
 			${SHARE_DIR}/tcpquerydocs ${SHARE_DIR}/mysql_sql \

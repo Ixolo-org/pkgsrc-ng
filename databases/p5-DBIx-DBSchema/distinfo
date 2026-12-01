@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.9 2016/04/16 09:53:16 wen Exp $
+$NetBSD: distinfo,v 1.12 2024/03/04 00:54:45 wen Exp $
 
-SHA1 (DBIx-DBSchema-0.45.tar.gz) = b15677914e33f8dd435cd9179252742bd657e2ae
-RMD160 (DBIx-DBSchema-0.45.tar.gz) = d5889b57d66f15e3274cf3ccbe28c8a89c4752e0
-SHA512 (DBIx-DBSchema-0.45.tar.gz) = 808d83898b1265b6dcdd5e9727fb0fed50935dba893cae40ead5d0d344edcf6f342a3ed2e7ad63efbb94e0cc07c0615153c29d14132c13ac9b071d77a9069770
-Size (DBIx-DBSchema-0.45.tar.gz) = 29144 bytes
+BLAKE2s (DBIx-DBSchema-0.47.tar.gz) = 25822c11b5e70107f94f67d0889febdc47e809f3dfb21b5960f68d5465b3f08a
+SHA512 (DBIx-DBSchema-0.47.tar.gz) = f40342d586f3c2665c3eb38cd52bb47ed33fde18363d3377e47b63be5262e542e140ac45b5ed059b9b8d41d50bb04d2de6c51ef1cb8c8a35a55ec969dca8673f
+Size (DBIx-DBSchema-0.47.tar.gz) = 29763 bytes

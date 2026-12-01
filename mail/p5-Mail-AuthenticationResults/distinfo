@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.11 2026/08/19 00:49:57 wen Exp $
+
+BLAKE2s (Mail-AuthenticationResults-2.20260216.tar.gz) = 24fe7f8ca978de5ffd6f6efd47f4c6e092196e8065c37b6a57f7c49b33ea9c95
+SHA512 (Mail-AuthenticationResults-2.20260216.tar.gz) = 960ac7d77a2f65c44a1ea29347e2d5895a90ee12b43c5fb5210dc24fd74ecaad13ced86d19325cbf6b2e43de161907d54822f4b4541e1f6196ac86c4c17f8367
+Size (Mail-AuthenticationResults-2.20260216.tar.gz) = 34119 bytes

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2015/11/03 03:29:10 agc Exp $
+$NetBSD: distinfo,v 1.16 2025/12/08 12:43:45 adam Exp $
 
-SHA1 (modulegraph-0.12.1.tar.gz) = c7196047c5294888071b907439cb232cec5b9efa
-RMD160 (modulegraph-0.12.1.tar.gz) = a74cd318b635c2fc6498fda74cc24e35188e0059
-SHA512 (modulegraph-0.12.1.tar.gz) = 0cc99023f047ffc6519a6117f6eead99bfcbb05e36e4cb345bb215bb838f495fa77acb51addc681f54f34a617ed5bc42dd210b1060d757262dd11631c439a4f5
-Size (modulegraph-0.12.1.tar.gz) = 677132 bytes
+BLAKE2s (modulegraph-0.19.7.tar.gz) = 9ab5feab549e4292ccd58721cd83a3197a6e7b32b41385ab6f14b978f9e00b3a
+SHA512 (modulegraph-0.19.7.tar.gz) = ffa53ab9901ec1223ed1769c370d3a3c9ba750af1c10dcd3927876ece9313caa3789f0d1a5a673a7ddf4c8e88022680bf3ee06e84f0ad552777a5701aaaa2e72
+Size (modulegraph-0.19.7.tar.gz) = 88618 bytes

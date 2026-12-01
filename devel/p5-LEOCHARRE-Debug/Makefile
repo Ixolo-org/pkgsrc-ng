@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.8 2016/06/08 19:23:06 wiz Exp $
+# $NetBSD: Makefile,v 1.19 2026/07/16 19:02:41 wiz Exp $
 #
 
 DISTNAME=	LEOCHARRE-Debug-1.03
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	6
+PKGREVISION=	16
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../by-authors/id/L/LE/LEOCHARRE/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/LEOCHARRE-Debug/
+HOMEPAGE=	https://metacpan.org/release/LEOCHARRE-Debug
 COMMENT=	Leo Charre's debug sub
 LICENSE=	${PERL5_LICENSE}
 

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.11 2026/01/15 06:08:50 adam Exp $
+
+BLAKE2s (dict2xml-1.7.8.tar.gz) = f26843482ea9c4c67a95f985deb6090231706afc16aacecfc86549f544a0cdfa
+SHA512 (dict2xml-1.7.8.tar.gz) = 8c5390e160b6a734a65a81463e2dceb053a241fca030258edac45b3ff501629c1d895b14a4da6dd474ebf21aad31293cb48107973dee61eaa05f31cfc98a8ab8
+Size (dict2xml-1.7.8.tar.gz) = 15644 bytes

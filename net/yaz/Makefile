@@ -1,8 +1,7 @@
-# $NetBSD: Makefile,v 1.66 2016/09/04 10:41:05 mef Exp $
-#
+# $NetBSD: Makefile,v 1.94 2026/01/07 08:48:30 wiz Exp $
 
-DISTNAME=	yaz-4.1.6
 DISTNAME=	yaz-5.16.0
+PKGREVISION=	25
 CATEGORIES=	net
 MASTER_SITES=	http://ftp.indexdata.dk/pub/yaz/
 
@@ -16,11 +15,9 @@ LICENSE=	modified-bsd
 #../include/yaz/z-opac.h:37:2: error: unknown type name 'Z_External'
 MAKE_JOBS_SAFE=	no
 
-GNU_CONFIGURE=	YES
-USE_LIBTOOL=	YES
-USE_TOOLS+=	pkg-config tclsh
-CONFIGURE_ARGS+=	--with-iconv=${BUILDLINK_PREFIX.libiconv}
-CONFIGURE_ARGS+=	--with-openssl=${BUILDLINK_PREFIX.openssl}
+GNU_CONFIGURE=		YES
+USE_LIBTOOL=		YES
+USE_TOOLS+=		pkg-config tclsh
 CONFIGURE_ARGS+=	--with-xml2=${BUILDLINK_PREFIX.libxml2}
 
 # backtrace and backtrace_symbols

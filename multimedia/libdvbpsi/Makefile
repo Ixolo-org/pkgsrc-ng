@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.23 2015/02/23 18:28:52 joerg Exp $
+# $NetBSD: Makefile,v 1.27 2020/03/24 14:56:46 nia Exp $
 
-DISTNAME=	libdvbpsi-1.2.0
+DISTNAME=	libdvbpsi-1.3.3
 CATEGORIES=	multimedia
-MASTER_SITES=	http://www.videolan.org/pub/libdvbpsi/${PKGVERSION_NOREV}/
+MASTER_SITES=	https://www.videolan.org/pub/libdvbpsi/${PKGVERSION_NOREV}/
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.videolan.org/
+HOMEPAGE=	https://www.videolan.org/
 COMMENT=	PSI decoder and generator library for MPEG2 and DVB streams
 LICENSE=	gnu-lgpl-v2.1
 
@@ -19,13 +19,5 @@ LIBS.SunOS+=	-lsocket -lnsl
 
 CONFIG_GUESS_OVERRIDE=	.auto/config.guess
 CONFIG_SUB_OVERRIDE=	.auto/config.sub
-
-.include "../../mk/compiler.mk"
-.if !empty(PKGSRC_COMPILER:Mclang)
-_WRAP_EXTRA_ARGS.CC+=	-Wno-error=tautological-constant-out-of-range-compare \
-			-Wno-error=tautological-compare
-CWRAPPERS_APPEND.cc+=	-Wno-error=tautological-constant-out-of-range-compare \
-			-Wno-error=tautological-compare
-.endif
 
 .include "../../mk/bsd.pkg.mk"

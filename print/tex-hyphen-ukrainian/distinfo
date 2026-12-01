@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2016/06/16 04:06:09 markd Exp $
+$NetBSD: distinfo,v 1.13 2026/03/26 08:07:48 markd Exp $
 
-SHA1 (tex-hyphen-ukrainian-40340/hyphen-ukrainian.tar.xz) = 3a5bb4d2b019632fa3719f84fe1e5cf2bbc745a2
-RMD160 (tex-hyphen-ukrainian-40340/hyphen-ukrainian.tar.xz) = cca3312e980eee64c3fc2fcc09b86621e99ee760
-SHA512 (tex-hyphen-ukrainian-40340/hyphen-ukrainian.tar.xz) = 16f48904891369265b94c99cfd10b91e3f3492fbcea1941c34d6306f57f4a83d556bfe72cf394deb68af4a26e886674c234082716e23808290f4a722a2dfd1b3
-Size (tex-hyphen-ukrainian-40340/hyphen-ukrainian.tar.xz) = 18960 bytes
+BLAKE2s (hyphen-ukrainian.r78069.tar.xz) = f610b557476e3b5eb7412e30e317b77343aace13714a6ddc77972b5e469b9ba0
+SHA512 (hyphen-ukrainian.r78069.tar.xz) = b767d00fe5ec0e804e4e3a851f9486fee1202cba1c793499b7da5c773fe8eb7b8cf26e16e832c806b4e2fe9171682b952c0d8f66484ef68e60229ef1660815a9
+Size (hyphen-ukrainian.r78069.tar.xz) = 18720 bytes

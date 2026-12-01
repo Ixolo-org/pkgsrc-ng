@@ -1,8 +1,9 @@
-# $NetBSD: Makefile,v 1.13 2015/06/13 20:40:30 tsutsui Exp $
+# $NetBSD: Makefile,v 1.15 2026/07/10 23:32:36 tsutsui Exp $
 
 .include "Makefile.common"
 
 PKGNAME=	ja-FreeWnn-lib-1.11alpha23
+PKGREVISION=	2
 
 COMMENT+=	(Japanese client library)
 

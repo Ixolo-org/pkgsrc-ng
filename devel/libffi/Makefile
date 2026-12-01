@@ -1,9 +1,9 @@
-# $NetBSD: Makefile,v 1.28 2016/01/25 17:56:38 jperkin Exp $
+# $NetBSD: Makefile,v 1.62.2.1 2026/11/20 14:00:22 maya Exp $
 
-DISTNAME=	libffi-3.2.1
-PKGREVISION=	1
+DISTNAME=	libffi-3.8.1
 CATEGORIES=	devel
-MASTER_SITES=	ftp://sourceware.org/pub/libffi/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=libffi/}
+GITHUB_RELEASE=	v${PKGVERSION_NOREV}
 
 MAINTAINER=	asau@inbox.ru
 HOMEPAGE=	https://www.sourceware.org/libffi/
@@ -12,11 +12,15 @@ LICENSE=	mit
 
 USE_LANGUAGES=		c c++
 USE_LIBTOOL=		yes
-USE_TOOLS+=		pkg-config
+USE_TOOLS+=		gmake pkg-config readelf
+USE_TOOLS.SunOS+=	perl
 GNU_CONFIGURE=		yes
-CONFIGURE_ARGS=		--includedir=${PREFIX}/include
+CONFIGURE_ARGS+=	--disable-multi-os-directory
+CONFIGURE_ARGS+=	--includedir=${PREFIX}/include
 PKGCONFIG_OVERRIDE+=	libffi.pc.in
 INFO_FILES=		yes
+TEST_DEPENDS+=		dejagnu-[0-9]*:../../devel/dejagnu
+TEST_TARGET=		check
 
 .include "../../mk/compiler.mk"
 # The Compaq C frontend groks .s, but not .S. Assemble osf.S directly w/ as(1).
@@ -25,29 +29,22 @@ pre-build:
 	cd ${WRKSRC} && ./libtool --mode=compile --tag=CC as -I. -Iinclude -o src/alpha/osf.lo -c src/alpha/osf.S
 .endif
 
-# Since we don't have "TEST_DEPENDS", we implement it as a hack:
 .include "../../mk/bsd.prefs.mk"
 
-.if !empty(PKGSRC_RUN_TEST:M[Yy][Ee][Ss])
-TEST_TARGET=	check
-TEST_ENV=	# empty?
-BUILD_DEPENDS+=	dejagnu-[0-9]*:../../devel/dejagnu
-.endif
-
-# patch-aj uses m68k_sync_icache(2)
-.if !empty(MACHINE_PLATFORM:MNetBSD-*-m68k)
+# patch-src_m68k_ffi.c uses m68k_sync_icache(2)
+.if ${MACHINE_PLATFORM:MNetBSD-*-m68k}
 LIBS+=		-lm68k
 .endif
 
 # fix http://gnats.netbsd.org/42865
-.if !empty(MACHINE_PLATFORM:MSunOS-*-i386) && !empty(CC_VERSION:Mgcc-[23]*)
+.if ${MACHINE_PLATFORM:MSunOS-*-i386} && ${CC_VERSION:Mgcc-[23]*}
 CPPFLAGS+=	-D__PIC__
 .endif
 
-# irix fixes from PR 48587
-.if !empty(OPSYS:MIRIX)
-USE_TOOLS+=		bash gmake
-MAKE_FLAGS+=		SHELL=${TOOLS_DIR}/bin/bash
+# On platforms where ld(1) is LLVM ld, relocations against read-only
+# segments has to be explicitly allowed.
+.if ${MACHINE_PLATFORM:MFreeBSD-1[2-9].*-*}
+CFLAGS+=	-Wl,-z,notext
 .endif
 
 .include "../../mk/pthread.buildlink3.mk"

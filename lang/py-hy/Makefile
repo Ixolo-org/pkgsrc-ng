@@ -1,29 +1,33 @@
-# $NetBSD: Makefile,v 1.4 2016/08/28 15:48:32 wiz Exp $
+# $NetBSD: Makefile,v 1.22 2026/04/27 10:22:49 wiz Exp $
 
-DISTNAME=	hy-0.10.1
+DISTNAME=	hy-1.2.0
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
+PKGREVISION=	1
 CATEGORIES=	lang python
 MASTER_SITES=	${MASTER_SITE_PYPI:=h/hy/}
 
-MAINTAINER=	rodent@NetBSD.org
-HOMEPAGE=	http://hylang.org/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://docs.hylang.org/
 COMMENT=	Lisp and Python love each other
 LICENSE=	mit
 
-DEPENDS+=	${PYPKGPREFIX}-rply>=0.7.0:../../devel/py-rply
-DEPENDS+=	${PYPKGPREFIX}-astor>=0.3:../../devel/py-astor
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+DEPENDS+=	${PYPKGPREFIX}-funcparserlib>=1.0:../../devel/py-funcparserlib
 
 USE_LANGUAGES=	# none
 
-PY_PATCHPLIST=	yes
-
 post-install:
-	${MV} ${DESTDIR}${PREFIX}/bin/hy \
-		${DESTDIR}${PREFIX}/bin/hy${PYVERSSUFFIX}
-	${MV} ${DESTDIR}${PREFIX}/bin/hy2py \
-		${DESTDIR}${PREFIX}/bin/hy2py${PYVERSSUFFIX}
-	${MV} ${DESTDIR}${PREFIX}/bin/hyc \
-		${DESTDIR}${PREFIX}/bin/hyc${PYVERSSUFFIX}
+.for bin in hy hy2py hyc
+	cd ${DESTDIR}${PREFIX}/bin && \
+	${MV} ${bin} ${bin}-${PYVERSSUFFIX} || ${TRUE}
+.endfor
 
-.include "../../lang/python/egg.mk"
+pre-test:
+	${TOUCH} ${WRKSRC}/tests/__init__.py
+	cd ${BUILDLINK_DIR}/bin && \
+		${LN} -f -s ${PREFIX}/bin/hy-${PYVERSSUFFIX} hy && \
+		${LN} -f -s ${PREFIX}/bin/hy2py-${PYVERSSUFFIX} hy2py && \
+		${LN} -f -s ${PREFIX}/bin/hyc-${PYVERSSUFFIX} hyc
+
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,20 +1,20 @@
-# $NetBSD: Makefile,v 1.11 2016/07/09 06:38:13 wiz Exp $
+# $NetBSD: Makefile,v 1.41 2026/02/10 08:09:33 wiz Exp $
 
 DISTNAME=	starbug1-1.6.01
-PKGREVISION=	8
+PKGREVISION=	36
 CATEGORIES=	devel
 MASTER_SITES=	${MASTER_SITE_OSDN:=starbug1/57514/}
 
 MAINTAINER=	ryoon@NetBSD.org
-HOMEPAGE=	http://starbug1.com/
+HOMEPAGE=	https://starbug1.com/
 COMMENT=	Light weight Bug Tracking System written in C and Perl
 LICENSE=	gnu-gpl-v2
 
 .include "options.mk"
 
-BUILD_DEPENDS+=	p5-JSON-[0-9]*:../../converters/p5-JSON
-BUILD_DEPENDS+=	p5-Locale-PO-[0-9]*:../../devel/p5-Locale-PO
-BUILD_DEPENDS+=	rsync-[0-9]*:../../net/rsync
+TOOL_DEPENDS+=	p5-JSON-[0-9]*:../../converters/p5-JSON
+TOOL_DEPENDS+=	p5-Locale-PO-[0-9]*:../../devel/p5-Locale-PO
+TOOL_DEPENDS+=	rsync-[0-9]*:../../net/rsync
 
 DEPENDS+=	p5-HTTP-Date-[0-9]*:../../www/p5-HTTP-Date
 DEPENDS+=	p5-YAML-Syck-[0-9]*:../../textproc/p5-YAML-Syck

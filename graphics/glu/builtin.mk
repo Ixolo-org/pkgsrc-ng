@@ -1,4 +1,4 @@
-# $NetBSD: builtin.mk,v 1.14 2013/06/17 05:27:50 dholland Exp $
+# $NetBSD: builtin.mk,v 1.19 2024/01/13 20:07:33 riastradh Exp $
 
 BUILTIN_PKG:=	glu
 
@@ -28,11 +28,12 @@ MAKEVARS+=	IS_BUILTIN.glu
 ### a package name to represent the built-in package.
 ###
 .if !defined(BUILTIN_PKG.glu) && \
-    !empty(IS_BUILTIN.glu:M[yY][eE][sS])
+    ${IS_BUILTIN.glu:tl} == yes
 .  if empty(PC_GLU:M__nonexistent__)
-BUILTIN_VERSION.Mesa!= ${SED} -n -e 's/Version: //p' ${PC_GLU}
+BUILTIN_VERSION.Mesa!= \
+	${SED} -n -e 's/Version: //p' ${_CROSS_DESTDIR:U:Q}${PC_GLU:Q}
 .  elif empty(H_GLU:M__nonexistent__)
-.    include "../../graphics/Mesa/version.mk"
+.    include "../../graphics/MesaLib/version.mk"
 .  else # ?
 BUILTIN_VERSION.Mesa:= 0.something-weird-happened
 .  endif
@@ -51,12 +52,12 @@ USE_BUILTIN.glu=	no
 .  else
 USE_BUILTIN.glu=	${IS_BUILTIN.glu}
 .    if defined(BUILTIN_PKG.glu) && \
-        !empty(IS_BUILTIN.glu:M[yY][eE][sS])
+        ${IS_BUILTIN.glu:tl} == yes
 USE_BUILTIN.glu=	yes
 .      for dep in ${BUILDLINK_API_DEPENDS.glu}
-.        if !empty(USE_BUILTIN.glu:M[yY][eE][sS])
+.        if ${USE_BUILTIN.glu:tl} == yes
 USE_BUILTIN.glu!=							\
-	if ${PKG_ADMIN} pmatch ${dep:Q} ${BUILTIN_PKG.glu:Q}; then	\
+	if ${PKG_ADMIN} pmatch ${dep:Q} ${BUILTIN_PKG.glu}; then	\
 		${ECHO} yes;						\
 	else								\
 		${ECHO} no;						\
@@ -66,7 +67,7 @@ USE_BUILTIN.glu!=							\
 .    endif
 .  endif  # PREFER.glu
 .endif
-MAKEVARS+=	USE_BUILTIN.glu
+MAKEVARS+=		USE_BUILTIN.glu
 
 ###
 ### The section below only applies if we are not including this file
@@ -76,9 +77,9 @@ MAKEVARS+=	USE_BUILTIN.glu
 .include "../../mk/x11.builtin.mk"
 
 CHECK_BUILTIN.glu?=	no
-.if !empty(CHECK_BUILTIN.glu:M[nN][oO])
+.if ${CHECK_BUILTIN.glu:tl} == no
 
-.  if !empty(USE_BUILTIN.glu:M[nN][oO])
+.  if ${USE_BUILTIN.glu:tl} == no
 BUILDLINK_API_DEPENDS.glu+=	glu>=6.0
 .  endif
 

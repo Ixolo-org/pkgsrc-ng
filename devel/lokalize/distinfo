@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/03 03:27:47 agc Exp $
+$NetBSD: distinfo,v 1.15 2026/09/06 11:02:45 markd Exp $
 
-SHA1 (lokalize-4.14.3.tar.xz) = 6ce02aa67bbcbfa2e1d6beee6080f336cd89de6d
-RMD160 (lokalize-4.14.3.tar.xz) = eeab40bb3861625d9dc56e96b962ee475e403fd0
-SHA512 (lokalize-4.14.3.tar.xz) = 543aa2464fd2d793084b8c3307df55d33a51c223846009142212e0750f3a7b2ecd309be1dc03c8313b8d14ea8ccefa08e3aa6d237f8298256919449864e13b11
-Size (lokalize-4.14.3.tar.xz) = 846236 bytes
+BLAKE2s (lokalize-26.08.0.tar.xz) = 7602d36acc528bcf1106098234667e1aa27597d42732b8312a2e3631289ab528
+SHA512 (lokalize-26.08.0.tar.xz) = 292ee5d68de981bfd78aa28799f1e4acd708746462f6b6d011d93e7d1da66e11a85fcd3eaadb50e7dbebfe29e6dc189abe6b8b900f8f16e6e42a046c64e5c601
+Size (lokalize-26.08.0.tar.xz) = 2118884 bytes

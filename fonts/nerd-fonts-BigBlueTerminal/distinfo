@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.8 2026/08/23 08:31:44 wiz Exp $
+
+BLAKE2s (nerd-fonts/3.5.1/BigBlueTerminal.tar.xz) = f903d4724512121224726e22b5c54fbcf527e3408ae3821810addfbfbbb8408d
+SHA512 (nerd-fonts/3.5.1/BigBlueTerminal.tar.xz) = b1710f612ef6a073ded1014dfb8f9c697b6fa33d95724d79e6779534ed3666062b9c44daf26e5c6786ff8da96f8dbe8aad87f25d3f83556e445a4d97b05e97dd
+Size (nerd-fonts/3.5.1/BigBlueTerminal.tar.xz) = 2163648 bytes

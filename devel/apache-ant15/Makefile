@@ -1,25 +1,25 @@
-# $NetBSD: Makefile,v 1.12 2012/10/31 11:16:34 asau Exp $
+# $NetBSD: Makefile,v 1.15 2025/02/08 23:47:00 rillig Exp $
 #
 # NOTE: if you are depending on ant from another package, please be aware that
 # the ant team has CHANGED the version numbering scheme.  A previous version
 # of ant was 3.1.  Do NOT use dependency patterns such as >=1.3 which could pick
-# up this version by mistake.
+# up that version by mistake.
 
 DISTNAME=	apache-ant-1.5.4
-PKGREVISION=	2
+PKGREVISION=	3
 CATEGORIES=	devel java
 MASTER_SITES=	http://archive.apache.org/dist/ant/binaries/
 EXTRACT_SUFX=	.zip
 DISTFILES=	${DISTNAME}-bin${EXTRACT_SUFX}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ant.apache.org/
-COMMENT=	"Apache Project's Java-Based make(1) replacement"
+HOMEPAGE=	https://ant.apache.org/
+COMMENT=	Apache Project's Java-based make(1) replacement
 
 DEPENDS+=	crimson>=1.1.3:../../textproc/crimson
 
 # Up to version 1.5.1 inclusive this was known as "jakarta-ant".
-CONFLICTS=	jakarta-ant*
+CONFLICTS=	jakarta-ant*-[0-9]*
 
 WRKSRC=		${WRKDIR}/${PKGNAME_NOREV}
 USE_JAVA=	run

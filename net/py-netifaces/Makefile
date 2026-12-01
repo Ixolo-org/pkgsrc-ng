@@ -1,16 +1,17 @@
-# $NetBSD: Makefile,v 1.6 2016/07/09 13:04:00 wiz Exp $
+# $NetBSD: Makefile,v 1.14 2025/04/25 11:42:07 adam Exp $
 
-DISTNAME=	netifaces-0.8
+DISTNAME=	netifaces-0.11.0
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
-CATEGORIES=	net
-MASTER_SITES=	http://alastairs-place.net/projects/netifaces/
+PKGREVISION=	2
+CATEGORIES=	net python
+MASTER_SITES=	${MASTER_SITE_PYPI:=n/netifaces/}
 
 MAINTAINER=	ryoon@NetBSD.org
-HOMEPAGE=	http://alastairs-place.net/projects/netifaces/
+HOMEPAGE=	https://github.com/al45tair/netifaces
 COMMENT=	Portable access to network interfaces from Python
 LICENSE=	mit
 
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # not yet ported as of 0.8
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
 
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

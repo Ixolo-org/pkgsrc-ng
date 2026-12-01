@@ -1,0 +1,2 @@
+bin/gunicorn @PREFIX@/bin/gunicorn-@PYVERSSUFFIX@
+bin/gunicornc @PREFIX@/bin/gunicornc-@PYVERSSUFFIX@

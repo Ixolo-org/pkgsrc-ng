@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.11 2026/08/03 09:47:31 adam Exp $
+
+BLAKE2s (rarfile-4.5.tar.gz) = 0f88cbedf42e973507d5991dc983e4e4fadf712dd5a5dff1cfa97afd7b8d5ac3
+SHA512 (rarfile-4.5.tar.gz) = f6b9ec0b5096f8d4ea31da9bbf40a4115be16de3fbaae2ff8fb0a99b289d498a4c27a8daaffe8d803bb1930522bef8a88581a1f053309c7ffb9306a114ad2972
+Size (rarfile-4.5.tar.gz) = 155541 bytes

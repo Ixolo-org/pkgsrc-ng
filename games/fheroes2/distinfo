@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2026/07/16 05:53:08 wiz Exp $
+
+BLAKE2s (fheroes2-1.1.17.tar.gz) = 64eae42ac41cddb2a4afea154bc49056ebd40769a8885f3cff6246230b3ee2e3
+SHA512 (fheroes2-1.1.17.tar.gz) = 0ff7a352773c8b87d6c398f811cfc9752f60781026944fb0c29737b216c89a635635546de01138af59ac750a7634b22e59c603286ee0294aa8935fad30d039a1
+Size (fheroes2-1.1.17.tar.gz) = 13141365 bytes

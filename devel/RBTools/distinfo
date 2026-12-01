@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2016/05/26 17:42:47 richard Exp $
+$NetBSD: distinfo,v 1.8 2025/04/23 14:57:52 wiz Exp $
 
-SHA1 (RBTools-0.7.6.tar.gz) = 87d7ef5b07e73691396582c255a391850a3a4c0b
-RMD160 (RBTools-0.7.6.tar.gz) = b7065bc2b8b19daab2e15d5444e1c07aba07c08f
-SHA512 (RBTools-0.7.6.tar.gz) = 46a141370f79f4a9bcf417a2fca0fae6f1cc3d0ce2de9fd5f06df7162ecf051b418d12795adce9b12ed8244800da17f87df8b3f04c79c269b3b292a2033bc958
-Size (RBTools-0.7.6.tar.gz) = 162080 bytes
+BLAKE2s (RBTools-5.2.tar.gz) = 660d3ddd50d8fe6c9dea10e4020d195cf3a72483691c1d820c6d20a8936425b9
+SHA512 (RBTools-5.2.tar.gz) = 3039717633cd90cc565633cd679d69f02afb38cd817ce71ca7c418be2f43bc7f6a39635ee01d341209d919b0f9c930b1fe6d35f4b953909328f9033f8be83713
+Size (RBTools-5.2.tar.gz) = 682271 bytes

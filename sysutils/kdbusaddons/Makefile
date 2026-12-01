@@ -1,13 +1,14 @@
-# $NetBSD: Makefile,v 1.3 2016/08/21 21:24:50 markd Exp $
+# $NetBSD: Makefile,v 1.79 2026/09/02 19:04:30 wiz Exp $
 
 DISTNAME=	kdbusaddons-${KF5VER}
+PKGREVISION=	10
 CATEGORIES=	sysutils
 
 HOMEPAGE=	https://community.kde.org/Frameworks
 COMMENT=	Addons to QtDBus
 LICENSE=	gnu-lgpl-v2.1
 
-.include "../../meta-pkgs/kf5/Makefile.common"
+.include "../../meta-pkgs/kde/kf5.mk"
 
 .include "../../x11/qt5-qtbase/buildlink3.mk"
 .include "../../x11/qt5-qtx11extras/buildlink3.mk"

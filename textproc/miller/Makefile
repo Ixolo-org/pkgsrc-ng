@@ -1,21 +1,31 @@
-# $NetBSD: Makefile,v 1.8 2016/09/01 16:25:51 wiz Exp $
+# $NetBSD: Makefile,v 1.60.2.2 2026/11/11 20:32:23 maya Exp $
 
-DISTNAME=	mlr-4.5.0
-PKGNAME=	${DISTNAME:S/mlr/miller/}
+DISTNAME=	miller-6.9.0
+PKGREVISION=	33
 CATEGORIES=	devel
 MASTER_SITES=	${MASTER_SITE_GITHUB:=johnkerl/}
-GITHUB_PROJECT=	miller
-GITHUB_RELEASE=	v${PKGVERSION_NOREV}
+GITHUB_TAG=	v${PKGVERSION_NOREV}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://github.com/johnkerl/miller/
+HOMEPAGE=	https://github.com/johnkerl/miller/
 COMMENT=	Command-line CSV processor
 LICENSE=	2-clause-bsd
 
-BUILD_DEPENDS+=	asciidoc-[0-9]*:../../textproc/asciidoc
+USE_TOOLS+=	flex sed
 
-GNU_CONFIGURE=	yes
-USE_LIBTOOL=	yes
-TEST_TARGET=	check
+INSTALLATION_DIRS+=	bin
+INSTALLATION_DIRS+=	${PKGMANDIR}/man1
 
+pre-configure:
+	${MKDIR} ${DESTDIR}${PREFIX}
+
+do-install:
+	${INSTALL_PROGRAM} ${WRKDIR}/.gopath/bin/mlr ${DESTDIR}${PREFIX}/bin/
+	${INSTALL_DATA} ${WRKSRC}/man/mlr.1 ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1/
+	
+GO_BUILD_PATTERN+=	github.com/johnkerl/miller/cmd/mlr
+
+.include "go-modules.mk"
+
+.include "../../lang/go/go-module.mk"
 .include "../../mk/bsd.pkg.mk"

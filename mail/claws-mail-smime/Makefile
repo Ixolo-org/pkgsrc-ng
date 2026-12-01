@@ -1,8 +1,9 @@
-# $NetBSD: Makefile,v 1.49 2016/09/19 13:04:23 wiz Exp $
+# $NetBSD: Makefile,v 1.92 2024/08/09 09:42:21 ryoon Exp $
 #
 
 PLUGIN_NAME=	smime
-PKGREVISION= 1
+
+PKGREVISION= 7
 .include "../../mail/claws-mail/plugins.mk"
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
@@ -10,7 +11,7 @@ COMMENT=	This plugin handles S/MIME signed and/or encrypted mails
 
 PLIST_SRC+=	PLIST
 
-DEPENDS+=	gnupg2>=2.0<2.1:../../security/gnupg2
+DEPENDS+=	gnupg2-[0-9]*:../../security/gnupg2
 
 CONFIGURE_ARGS+=	--enable-smime-plugin
 CONFIGURE_ARGS+=	--enable-pgpcore-plugin

@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.1 2016/09/13 15:58:57 taca Exp $
+# $NetBSD: Makefile,v 1.18 2025/02/09 08:40:17 taca Exp $
 
 PLUGIN=		enigma
 
@@ -6,9 +6,9 @@ MAINTAINER=	taca@NetBSD.org
 COMMENT=	Enigma Plugin for Roundcube
 LICENSE=	gnu-gpl-v3
 
-PLUGIN=		enigma
+DEPENDS+=	${PHP_PKG_PREFIX}-pear-Crypt_GPG>=1.4.3:../../security/pear-Crypt_GPG
 
-do-install: plugin-install
+REPLACE_PHP=	${PLUGIN_DIR}/import_keys.sh
 
 .include "../../mail/roundcube/plugins.mk"
 .include "../../lang/python/application.mk"

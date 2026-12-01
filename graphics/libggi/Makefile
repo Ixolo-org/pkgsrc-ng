@@ -1,19 +1,21 @@
-# $NetBSD: Makefile,v 1.55 2015/08/18 07:31:01 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.63 2026/04/08 12:45:15 wiz Exp $
 
 DISTNAME=	libggi-2.2.2.src
 PKGNAME=	${DISTNAME:S/.src//}
-PKGREVISION=	3
+PKGREVISION=	5
 CATEGORIES=	graphics
-MASTER_SITES=	http://www.ggi-project.org/ftp/ggi/v2.2/ \
-		${MASTER_SITE_SOURCEFORGE:=ggi/}
+#MASTER_SITES=	http://www.ggi-project.org/ftp/ggi/v2.2/
+MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=ggi/}
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.ggi-project.org/
+#HOMEPAGE=	http://www.ggi-project.org/
+HOMEPAGE=	https://ibiblio.org/ggicore/
 COMMENT=	General Graphics Interface library is a flexible drawing library
 
 MAKE_JOBS_SAFE=		no
+
+CFLAGS+=		-Wno-incompatible-pointer-types
 
 WRKSRC=			${WRKDIR}/${PKGNAME_NOREV}
 USE_LIBTOOL=		yes
@@ -21,7 +23,7 @@ USE_LIBTOOL=		yes
 GNU_CONFIGURE=		yes
 CONFIGURE_ARGS+=	--disable-debug
 CONFIGURE_ARGS+=	--with-x
-CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR:Q}
+CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR}
 
 PKG_SYSCONFSUBDIR=	ggi
 EGDIR=			${PREFIX}/share/examples/ggi
@@ -33,15 +35,7 @@ CONF_FILES=		${EGDIR}/libggi.conf ${PKG_SYSCONFDIR}/libggi.conf
 CONF_FILES+=	${EGDIR}/fbdev.conf ${PKG_SYSCONFDIR}/ggi/ggi/targets/fbdev.conf
 .endif
 
-PLIST_VARS+=		libvgl terminfo xf86dga
-
-.if ${OPSYS} == "NetBSD"
-.  if empty(OS_VERSION:M1.[56].*)
-PLIST.terminfo=		yes
-.  endif
-.else
-PLIST.terminfo=		yes
-.endif
+PLIST_VARS+=		libvgl xf86dga
 
 .if ${OPSYS} == "DragonFly" || ${OPSYS} == "FreeBSD"
 PLIST.libvgl=		yes
@@ -51,7 +45,7 @@ PLIST.libvgl=		yes
 	exists(${X11BASE}/include/X11/extensions/xf86dga.h)
 .include "../../x11/libXxf86dga/buildlink3.mk"
 .include "../../x11/libXxf86vm/buildlink3.mk"
-.include "../../x11/xf86dgaproto/buildlink3.mk"
+.include "../../x11/xorgproto/buildlink3.mk"
 PLIST.xf86dga=		yes
 .endif
 

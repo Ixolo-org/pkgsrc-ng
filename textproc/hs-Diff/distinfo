@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2025/01/31 02:20:14 pho Exp $
+
+BLAKE2s (Diff-1.0.2.tar.gz) = ba4200b5ad9fcc7e3d6b5d2828eb12d99c737b22527dea419dbfffdfd755b322
+SHA512 (Diff-1.0.2.tar.gz) = 93b693e1117aa45d7c168d592b44feea49337f8f6df13e6f6910b6676b8aff1f7b3d67dab2e24254af238a61eb53603a8665c23f233d0dc4f59ca10d194c82f1
+Size (Diff-1.0.2.tar.gz) = 10936 bytes

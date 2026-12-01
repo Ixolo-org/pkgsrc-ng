@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.22 2015/04/25 14:22:53 tnn Exp $
+# $NetBSD: Makefile,v 1.25 2025/01/06 21:49:10 ktnb Exp $
 #
 
 DISTNAME=	d2x-0.2.5
-PKGREVISION=	14
+PKGREVISION=	15
 CATEGORIES=	games x11
 MASTER_SITES=	http://icculus.org/d2x/src/
 
 MAINTAINER=	airhead@users.sourceforge.net
-HOMEPAGE=	http://icculus.org/d2x/
+HOMEPAGE=	https://icculus.org/d2x/
 COMMENT=	Descent II port
 
 GNU_CONFIGURE=	yes
@@ -22,7 +22,7 @@ MESSAGE_SUBST+=		D2X_DATA=${D2X_DATA}
 # support
 #
 CONFIGURE_ARGS+=	--disable-network
-CONFIGURE_ARGS+=	--prefix=${PREFIX:Q}
+CONFIGURE_ARGS+=	--prefix=${PREFIX}
 CONFIGURE_ARGS+=	--with-sharepath=${D2X_DATA:Q}
 
 .include "../../devel/SDL/buildlink3.mk"

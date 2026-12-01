@@ -1,0 +1,26 @@
+@comment $NetBSD: PLIST,v 1.10 2025/04/12 10:59:19 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE.txt
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/frozendict/__init__.py
+${PYSITELIB}/frozendict/__init__.pyc
+${PYSITELIB}/frozendict/__init__.pyi
+${PYSITELIB}/frozendict/__init__.pyo
+${PYSITELIB}/frozendict/_frozendict_py.py
+${PYSITELIB}/frozendict/_frozendict_py.pyc
+${PYSITELIB}/frozendict/_frozendict_py.pyo
+${PYSITELIB}/frozendict/cool.py
+${PYSITELIB}/frozendict/cool.pyc
+${PYSITELIB}/frozendict/cool.pyo
+${PYSITELIB}/frozendict/core.py
+${PYSITELIB}/frozendict/core.pyc
+${PYSITELIB}/frozendict/core.pyo
+${PYSITELIB}/frozendict/monkeypatch.py
+${PYSITELIB}/frozendict/monkeypatch.pyc
+${PYSITELIB}/frozendict/monkeypatch.pyo
+${PYSITELIB}/frozendict/py.typed
+${PYSITELIB}/frozendict/version.py
+${PYSITELIB}/frozendict/version.pyc
+${PYSITELIB}/frozendict/version.pyo

@@ -1,20 +1,13 @@
-# $NetBSD: Makefile,v 1.2 2016/06/08 17:43:31 wiz Exp $
+# $NetBSD: Makefile,v 1.9 2025/07/11 09:04:05 adam Exp $
+
+PYOBJC_FRAMEWORK=	OpenDirectory
 
 .include "../../devel/py-pyobjc/Makefile.common"
 
-DISTNAME=	pyobjc-framework-OpenDirectory-${PYOBJC_VERS}
-PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
-CATEGORIES=	devel
-MASTER_SITES=	${MASTER_SITE_PYPI:=p/pyobjc-framework-OpenDirectory/}
-
-MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	https://pythonhosted.org/pyobjc/
-COMMENT=	Bridge between Python and Objective-C (OpenDirectory framework)
-LICENSE=	mit
-
-USE_LANGUAGES=	c objc
+NOT_FOR_PLATFORM=	Darwin-[0-9].*-* # 10.6+
 
 DEPENDS+=	${PYPKGPREFIX}-pyobjc-core>=${PYOBJC_VERS}:../../devel/py-pyobjc-core
+DEPENDS+=	${PYPKGPREFIX}-pyobjc-framework-Cocoa>=${PYOBJC_VERS}:../../devel/py-pyobjc-framework-Cocoa
 
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

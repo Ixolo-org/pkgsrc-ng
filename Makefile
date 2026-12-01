@@ -1,8 +1,7 @@
-# $NetBSD: Makefile,v 1.86 2014/06/02 10:24:05 wiz Exp $
+# $NetBSD: Makefile,v 1.90 2026/04/13 16:30:06 kikadf Exp $
 #
-# This is the top-level Makefile of pkgsrc. It contains a list of the
-# categories of packages, as well as some targets that operate on the
-# whole pkgsrc system.
+# This is the top-level Makefile of pkgsrc.
+# See README.md for a more detailed introduction.
 #
 # User-settable variables:
 #
@@ -79,12 +78,13 @@ SUBDIR+=	news
 SUBDIR+=	parallel
 SUBDIR+=	pkgtools
 SUBDIR+=	print
-#SUBDIR+=	regress		# regression tests must be started manually
+SUBDIR+=	science
 SUBDIR+=	security
 SUBDIR+=	shells
 SUBDIR+=	sysutils
 SUBDIR+=	textproc
 SUBDIR+=	time
+SUBDIR+=	wayland
 SUBDIR+=	wm
 SUBDIR+=	www
 .endif

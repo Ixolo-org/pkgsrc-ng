@@ -1,30 +1,23 @@
-# $NetBSD: Makefile,v 1.11 2016/07/09 06:37:58 wiz Exp $
+# $NetBSD: Makefile,v 1.18 2020/12/08 11:32:00 nia Exp $
 #
 
-DISTNAME=	cc65-sources-2.13.3
-PKGNAME=	${DISTNAME:S/-sources//}
-PKGREVISION=	4
+DISTNAME=	cc65-2.19
 CATEGORIES=	cross lang
-MASTER_SITES=	ftp://ftp.musoftware.de/pub/uz/cc65/
-EXTRACT_SUFX=	.tar.bz2
+MASTER_SITES=	${MASTER_SITE_GITHUB:=cc65/}
+GITHUB_PROJECT=	cc65
+GITHUB_TAG=	V${PKGVERSION_NOREV}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.cc65.org/
+HOMEPAGE=	https://cc65.github.io/
 COMMENT=	C cross compiler for 6502 target systems
+LICENSE=	zlib
 
-MAKE_JOBS_SAFE=		no
+WRKSRC=		${WRKDIR}/${DISTNAME}
+USE_TOOLS+=	gmake
+REPLACE_PERL=	util/ca65html
 
-WRKSRC=		${WRKDIR}/${PKGNAME_NOREV}
-MAKE_FILE=	make/gcc.mak
-USE_TOOLS+=	gmake perl
-REPLACE_PERL=	src/ca65html/ca65html
+MAKE_FLAGS+=	BUILD_ID=${PKGVERSION}
 
-INSTALL_MAKE_FLAGS+=	PREFIX=${DESTDIR}${PREFIX}
-
-SUBST_CLASSES+=		perl
-SUBST_MESSAGE.perl=	Fixing the path of perl.
-SUBST_STAGE.perl=	post-patch
-SUBST_FILES.perl=	src/ca65/macpack/cvt-mac.pl src/ld65/cfg/cvt-cfg.pl
-SUBST_SED.perl=		-e "s,/usr/bin/perl,${PREFIX}/bin/perl,g"
+INSTALL_MAKE_FLAGS+=	PREFIX=${PREFIX}
 
 .include "../../mk/bsd.pkg.mk"

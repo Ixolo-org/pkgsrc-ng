@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.8 2024/02/17 01:32:35 markd Exp $
+
+BLAKE2s (tkz-base.doc.r69460.tar.xz) = e940ce8e687f191492bbc5923e5e5eb004620a6a74eb7ba109ab6ffdab72b772
+SHA512 (tkz-base.doc.r69460.tar.xz) = 9da2aa2bad4901e14cb4c8fa747af000de891005c38175bdce88d706fe83166b534f0d5b39c8557e5ae5975b8b58212cfafee7d2d22c07e76d41ba77ce1403fe
+Size (tkz-base.doc.r69460.tar.xz) = 368052 bytes

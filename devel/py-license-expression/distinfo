@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.8 2025/07/27 08:35:52 adam Exp $
+
+BLAKE2s (license_expression-30.4.4.tar.gz) = 563899bd986b97d7a4830bda02ac73bc144079282a9037190156944d6b4d81c7
+SHA512 (license_expression-30.4.4.tar.gz) = f46dd4cf524b3962115fe26f5545bfdd6767275b482724af51e7ca07da79244969a3bfc5d2fd5b95bc0f19d1b95a26a8f3ab36c676e56ec302178d7166588066
+Size (license_expression-30.4.4.tar.gz) = 186402 bytes

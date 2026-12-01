@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.32 2026/05/25 06:18:13 adam Exp $
+
+BLAKE2s (qtconnectivity-everywhere-opensource-src-5.15.19.tar.xz) = 3134a84774e59ade49ba0e73f46e156a9bed1c6751e6bb0b50a35b845aaf2709
+SHA512 (qtconnectivity-everywhere-opensource-src-5.15.19.tar.xz) = 63e91a7b2096aa23554b87ffc6e5907124dce808949e8b4377969f1d1254e8020d86378fe49bd8bb65a863555eed8eaaaff6802bf562a0572ff4ef5cdfdc67c5
+Size (qtconnectivity-everywhere-opensource-src-5.15.19.tar.xz) = 2807796 bytes

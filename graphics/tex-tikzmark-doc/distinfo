@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2016/06/16 04:00:48 markd Exp $
+$NetBSD: distinfo,v 1.10 2023/04/01 22:30:08 markd Exp $
 
-SHA1 (tex-tikzmark-40372/tikzmark.doc.tar.xz) = 595be26c631b37c040edf817375f853883376b6c
-RMD160 (tex-tikzmark-40372/tikzmark.doc.tar.xz) = e4e1ced3c23fa69a02dc006ff81d4122c3634e51
-SHA512 (tex-tikzmark-40372/tikzmark.doc.tar.xz) = c73e089e471da735cc370b0272de65c700710670b50aff4338f0b946ad6778938e58cce95fed8c2eb9f48cc97030f87b42fcde89fc4a801e7048d245c10ce9f5
-Size (tex-tikzmark-40372/tikzmark.doc.tar.xz) = 411884 bytes
+BLAKE2s (tikzmark.doc.r64819.tar.xz) = 11094e7369c17d58f382ba2bb7bdb6916aecef7de2904047d56a58eb40b9359c
+SHA512 (tikzmark.doc.r64819.tar.xz) = c8222246f56882479a84f834b47332fa9a66d0dbb21ee3fb4018835aa9fcb26fa2204d70ca17d7c4609352648d76b1bcb4dd5a32eb7cb504035711643c944141
+Size (tikzmark.doc.r64819.tar.xz) = 510816 bytes

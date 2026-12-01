@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.13 2023/09/03 10:56:24 kleink Exp $
+
+BLAKE2s (googlemaps-4.10.0.tar.gz) = 7964601d1503539e1029ae3dfd010781b7fd7b6d28d375f8fe1bf5a215e070ee
+SHA512 (googlemaps-4.10.0.tar.gz) = bc195cd8f644eecc6a11e41de8f2257e61fe72e25185241c4e69704d6c736c23832a651561d60887076bb4a089dab738ea0e0326a7bf47f5e21ebc07aa21bb5b
+Size (googlemaps-4.10.0.tar.gz) = 33056 bytes

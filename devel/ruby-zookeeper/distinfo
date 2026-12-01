@@ -1,8 +1,6 @@
-$NetBSD: distinfo,v 1.1 2016/01/08 12:53:11 fhajny Exp $
+$NetBSD: distinfo,v 1.5 2023/01/09 05:42:32 taca Exp $
 
-SHA1 (zookeeper-1.4.11.gem) = 5f52d51207926aadd83e285250cc8d0bda71b8ac
-RMD160 (zookeeper-1.4.11.gem) = 3d597e963677c9b4ed56ac1b31e4bdbdd73b47dd
-SHA512 (zookeeper-1.4.11.gem) = 101d3e50b7f3f800454e4c2d5b3c0c1d1516ba71f55584609551d9770f56703e45b049feb93a66097d601937f407ebeec7b7dfd3b34d1e6a5e7c3cbfd4c752ff
-Size (zookeeper-1.4.11.gem) = 933888 bytes
-SHA1 (patch-ext_c__zookeeper.rb) = 787f51a72b00b9375f0b86d0752cf4f876b4f2b6
-SHA1 (patch-ext_extconf.rb) = ad70116a048ef299f886fae37f9cf14eff081ffd
+BLAKE2s (zookeeper-1.5.5.gem) = b37cf8aab55261f518c839ba86ea390718165a6b3b0cee264240af68299f4cf5
+SHA512 (zookeeper-1.5.5.gem) = 4448d9d35e7aea418e0027622aad5c4423803da7da0e4d6199b7e4cb41afe08cc3684d0a60abad730c66644c3afcc35ccd1617b7d55ffe4b2b8a9db5ec70b14d
+Size (zookeeper-1.5.5.gem) = 971264 bytes
+SHA1 (patch-ext_extconf.rb) = d3c9fa7af8464dbfe51295f73ed4abd66aa2d620

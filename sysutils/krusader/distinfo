@@ -1,12 +1,6 @@
-$NetBSD: distinfo,v 1.10 2015/11/04 01:32:18 agc Exp $
+$NetBSD: distinfo,v 1.18 2025/09/03 14:54:00 kikadf Exp $
 
-SHA1 (krusader-1.90.0.tar.gz) = 96b490d27a55e9502a427764284f56135c5ae617
-RMD160 (krusader-1.90.0.tar.gz) = 9e6b089f2baf02be1108f07bfa85c214c175419a
-SHA512 (krusader-1.90.0.tar.gz) = 73f81bbd73dd03f8a87c3477d44abd63b8e9ff0c7d1d8d5620a29aa5e5b8db7095e3aeb207731266ec018d2afdb54d3c9e0a93035305c3d3fb904570a8ba53f3
-Size (krusader-1.90.0.tar.gz) = 4784153 bytes
-SHA1 (patch-krusader_Dialogs_checksumdlg.cpp) = d4c5bbdbfb3b1a43f048ee965e5056a08645a632
-SHA1 (patch-krusader_Konfigurator_kgstartup.cpp) = f7fec960e9c21744c0eb34efba5aa49fb5aab6ca
-SHA1 (patch-krusader_Panel_krview.h) = 0425ea8c9b17e718f9a7885d84a59afe066a42ab
-SHA1 (patch-krusader_UserAction_tstring.h) = 17bd2a46ba04db42c119ac766422e35971d9f9de
-SHA1 (patch-krusader_VFS_temp__vfs.cpp) = 7bbec468aa064b609be324361b3e8cf1e88cb090
-SHA1 (patch-krusader_VFS_temp__vfs.h) = d9b2fbf8797cbbc8f9b42d7d0438030f5c86f6d8
+BLAKE2s (krusader-2.9.0.tar.xz) = 831efedb361cb58dd05f1cabd620fdb813262fe3586ce51e9f58d05a97ac060a
+SHA512 (krusader-2.9.0.tar.xz) = 9f0fd1f1d85accdd2df46cda128f30660fcd6d8601a889fb003f1d959221ea5c850c3e523e6163cbf30997f7df607051030cb2bca076eedb895c1fc336c338ce
+Size (krusader-2.9.0.tar.xz) = 3221844 bytes
+SHA1 (patch-plugins_krarc_krarc.cpp) = 2bcf25d80367f1c176ded26dd27bc88377a7f038

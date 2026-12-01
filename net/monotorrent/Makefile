@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.20 2016/04/11 19:01:37 ryoon Exp $
+# $NetBSD: Makefile,v 1.45 2026/01/07 08:48:23 wiz Exp $
 
 DISTNAME=	monotorrent-0.72
-PKGREVISION=	14
+PKGREVISION=	37
 CATEGORIES=	net
 MASTER_SITES=	http://projects.qnetp.net/attachments/download/13/
 
 MAINTAINER=	kefren@NetBSD.org
-HOMEPAGE=	http://monotorrent.com/
+HOMEPAGE=	https://github.com/alanmcgovern/monotorrent
 COMMENT=	Open source bittorrent library
 
 GNU_CONFIGURE=	yes
@@ -15,7 +15,7 @@ USE_TOOLS+=	gmake bsdtar pkg-config
 EXTRACT_USING=	bsdtar
 
 SUBST_CLASSES+=		fix-mcs
-SUBST_STAGE.fix-mcs=	post-patch
+SUBST_STAGE.fix-mcs=	pre-configure
 SUBST_MESSAGE.fix-mcs=	Fix compiler name
 SUBST_FILES.fix-mcs=	configure MonoTorrent/Makefile.in
 SUBST_SED.fix-mcs=	-e 's,gmcs,mcs,'

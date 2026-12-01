@@ -1,7 +1,7 @@
-# $NetBSD: Makefile,v 1.2 2016/09/11 17:03:27 taca Exp $
+# $NetBSD: Makefile,v 1.37 2026/05/14 16:42:02 ryoon Exp $
 
 MODNAME=		oauth
-PKGREVISION=		2
+PKGREVISION=		37
 PECL_VERSION=		1.2.3
 CATEGORIES+=		security
 

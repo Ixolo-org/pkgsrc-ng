@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2026/09/06 09:15:08 markd Exp $
+
+BLAKE2s (quazip-1.7.2.tar.gz) = a4fe2b938bda07c10fb0770abe056c4b42c4e159296873cbd91cde1c68e0c6f8
+SHA512 (quazip-1.7.2.tar.gz) = 423e38def8f93c4c3e7d261227ce0d38f9048d84e2aca029e21b5d0b71915a7ab14d3836a7ed3081cf9f6d3369aaf4eec44ffe2d652cc1a011c211bb940b7e91
+Size (quazip-1.7.2.tar.gz) = 195324 bytes

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2023/10/31 03:32:06 pho Exp $
+
+BLAKE2s (classy-prelude-1.5.0.3.tar.gz) = 839365c00e5b421ea505e8e273fbf17516299d86513d3e6eb651b2f0165bbd28
+SHA512 (classy-prelude-1.5.0.3.tar.gz) = 1f4d6ef002518e589d3a0e55e2aeb570b5dc58d5b8694b6da5656db976c9d98b5f0fe93dd7b447569a7616811f81a2381bada5e87a7bf224f46ec986607a409d
+Size (classy-prelude-1.5.0.3.tar.gz) = 12167 bytes

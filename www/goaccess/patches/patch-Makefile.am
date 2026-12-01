@@ -1,14 +1,15 @@
-$NetBSD: patch-Makefile.am,v 1.2 2015/06/04 21:32:35 wiedi Exp $
+$NetBSD: patch-Makefile.am,v 1.5 2021/01/27 08:17:31 schmonz Exp $
 
-deploy example config in the correct place
---- Makefile.am.orig	2015-05-25 17:21:15.000000000 +0000
+Deploy example config in the correct place.
+
+--- Makefile.am.orig	2020-05-17 12:34:51.000000000 +0000
 +++ Makefile.am
-@@ -2,7 +2,7 @@
- bin_PROGRAMS = goaccess
- AUTOMAKE_OPTIONS = subdir-objects
+@@ -114,7 +114,7 @@ if DEBUG
+ 	./bin2c $(srcdir)/resources/js/app.js src/appjs.h app_js
+ endif
  
--confdir = $(sysconfdir)
+-confdir = $(sysconfdir)/goaccess
 +confdir = $(PREFIX)/share/examples/goaccess
  dist_conf_DATA = config/goaccess.conf
- 
- goaccess_SOURCES = \
+ dist_conf_DATA += config/browsers.list
+ dist_conf_DATA += config/podcast.list

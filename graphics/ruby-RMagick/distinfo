@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.53 2015/11/03 21:34:19 agc Exp $
+$NetBSD: distinfo,v 1.93 2026/09/06 14:59:20 taca Exp $
 
-SHA1 (rmagick-2.15.4.gem) = 2b99d86d5dc1896dc43bae086bc0677fdd32f69d
-RMD160 (rmagick-2.15.4.gem) = eab8b9dfbd4742c093094229a3d7a6148014f304
-SHA512 (rmagick-2.15.4.gem) = 9cb43632e510e3592e3a643117d61020d6cbec932acecc19c1e977cca001ccc04bae46669895fa2f5f0e8d43c09f1c2c429595a9358a4a74cbdbb4ecd8957b80
-Size (rmagick-2.15.4.gem) = 1545216 bytes
+BLAKE2s (rmagick-7.1.4.gem) = 90bbf1272086d79e28e290c439f555b5f3df036d14f6547ad7ff9f1140b562bd
+SHA512 (rmagick-7.1.4.gem) = d903aaecc6e1bfdb07563616e3a5b18dec79501a6055d9016bd8755689157f4ed0eaef94a7285beaa43359140e80d7dac94c55cc34190ce98fa752bbbf56348d
+Size (rmagick-7.1.4.gem) = 267264 bytes

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.7 2016/02/23 02:27:18 wen Exp $
+$NetBSD: distinfo,v 1.11 2021/10/26 10:09:39 nia Exp $
 
-SHA1 (Redis-1.982.tar.gz) = 5508c3adefa751577a8881692b565c075c5d314c
-RMD160 (Redis-1.982.tar.gz) = 6cbb8103b413165bc0e06f4747a445e967d80e28
-SHA512 (Redis-1.982.tar.gz) = 50cffe25ba01a18726e69811586ae208b5fdfdc794836f2ef8bc0fd658c2fb9eca75ba46288f1412b721d84c077e64918c09f8fbac320f8fbcd14b9d3696f52e
-Size (Redis-1.982.tar.gz) = 46549 bytes
+BLAKE2s (Redis-1.998.tar.gz) = c66d75efdf3f77e8cae075220df20f41e7526e17ed4e12826547a9bf9548c9db
+SHA512 (Redis-1.998.tar.gz) = 232f0e602f6165da426ff6ee6a531f81eea3491c0312dae2813bdb15ac34469f6621c7683d5bd6b2be0cdcc09edf3f1f19cc03c848d43d41e630fe1306f62268
+Size (Redis-1.998.tar.gz) = 59660 bytes

@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.33 2012/10/23 10:24:02 wiz Exp $
+# $NetBSD: Makefile,v 1.35 2026/02/02 20:26:04 wiz Exp $
 
 DISTNAME=	RasMol_2.7.3
 PKGNAME=	rasmol-2.7.3
 PKGREVISION=	2
 CATEGORIES=	biology
-MASTER_SITES=	http://www.bernstein-plus-sons.com/software/
+#MASTER_SITES=	http://www.bernstein-plus-sons.com/software/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.bernstein-plus-sons.com/software/rasmol/
+#HOMEPAGE=	http://www.bernstein-plus-sons.com/software/rasmol/
 COMMENT=	Molecular Graphics Visualisation Tool
 
 WRKSRC=		${WRKDIR}/${DISTNAME}/src
@@ -17,10 +17,6 @@ USE_TOOLS+=	gunzip mkdirhier
 MAKE_ENV+=	DEPTHDEF=${DEPTHDEF:Q}
 
 .include "../../mk/bsd.prefs.mk"
-
-.if ${MACHINE_ARCH} == "arm" || ${MACHINE_ARCH} == "arm32"
-GCC_REQD+=		2.95.3
-.endif
 
 .if defined(RASMOL_DEPTH)
 .  if ${RASMOL_DEPTH} == 32

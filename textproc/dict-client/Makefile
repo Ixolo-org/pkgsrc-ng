@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.37 2012/07/22 15:32:50 cheusov Exp $
+# $NetBSD: Makefile,v 1.39 2020/03/30 13:38:57 cheusov Exp $
 
 .include "../../textproc/dict-server/Makefile.common"
 
@@ -18,7 +18,6 @@ BUILD_TARGET=		dict
 INSTALL_TARGET=		install.dict
 
 FILESDIR=	${.CURDIR}/../../textproc/dict-server/files
-PATCHDIR=	${.CURDIR}/../../textproc/dict-server/patches
 DISTINFO_FILE=	${.CURDIR}/../../textproc/dict-server/distinfo
 
 .include "../../devel/zlib/buildlink3.mk"

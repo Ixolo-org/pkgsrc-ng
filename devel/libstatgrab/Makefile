@@ -1,20 +1,15 @@
-# $NetBSD: Makefile,v 1.31 2016/07/09 06:38:09 wiz Exp $
+# $NetBSD: Makefile,v 1.40 2023/10/06 07:02:05 pin Exp $
 
-DISTNAME=	libstatgrab-0.91
-PKGREVISION=	1
+DISTNAME=	libstatgrab-0.92.1
 CATEGORIES=	devel
-MASTER_SITES=	ftp://ftp.uk.i-scream.org/pub/i-scream/libstatgrab/ \
-		ftp://ftp.i-scream.org/pub/i-scream/libstatgrab/ \
-		http://ftp.i-scream.org/pub/i-scream/libstatgrab/ \
-		http://www.mirrorservice.org/sites/ftp.i-scream.org/pub/i-scream/libstatgrab/ \
-		http://dl.ambiweb.de/mirrors/ftp.i-scream.org/libstatgrab/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=libstatgrab/}
+GITHUB_PROJECT=	libstatgrab
+GITHUB_RELEASE=	LIBSTATGRAB_${PKGVERSION_NOREV:S/./_/g}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.i-scream.org/libstatgrab/
+HOMEPAGE=	https://libstatgrab.org/
 COMMENT=	Provides a useful interface to system statistics
 LICENSE=	gnu-gpl-v2 AND gnu-lgpl-v2
-
-.include "options.mk"
 
 CPPFLAGS.NetBSD+=	-D_KERNTYPES
 
@@ -37,5 +32,6 @@ CHECK_BUILTIN.pthread:= yes
 .include "../../mk/pthread.builtin.mk"
 CHECK_BUILTIN.pthread:= no
 
+.include "options.mk"
 .include "../../devel/log4cplus/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 20:44:40 agc Exp $
+$NetBSD: distinfo,v 1.8 2026/03/26 08:38:53 markd Exp $
 
-SHA1 (tex-adforn-20019/adforn.doc.tar.xz) = fc02f4226048c8157004604d47875abfbcc88bf5
-RMD160 (tex-adforn-20019/adforn.doc.tar.xz) = c2162f423ce859004318ddb5f5611238000603fe
-SHA512 (tex-adforn-20019/adforn.doc.tar.xz) = edc8fe705cd124726053ce931a4e8137b30d0ae88459374cc45ab2b2a4bb026ec20362010dded83b5044d6c7837a314931f60c57aa7b159d92cb6b686403006d
-Size (tex-adforn-20019/adforn.doc.tar.xz) = 360280 bytes
+BLAKE2s (adforn.doc.r78315.tar.xz) = 4c666618e8b59f04a2c87655407afa13f7dd936da79bd5cea9415b115ad82fb1
+SHA512 (adforn.doc.r78315.tar.xz) = 05a0e34d656fbcdaf65b6b8f154a39360f723b56e542353e95aa83fe279c4ec23b40b2294f1c1242448eb3f9ced92225b45d752be819beb470971fdcf940bf9b
+Size (adforn.doc.r78315.tar.xz) = 536764 bytes

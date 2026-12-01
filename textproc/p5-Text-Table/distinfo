@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.3 2016/07/30 23:40:47 wen Exp $
+$NetBSD: distinfo,v 1.9 2023/07/04 07:07:30 wen Exp $
 
-SHA1 (Text-Table-1.131.tar.gz) = f8c4af74088d8f9d06f7b44fcd319906750f8c9c
-RMD160 (Text-Table-1.131.tar.gz) = a7c1ca09cd7c03004ee48ea81dae5cb985f70164
-SHA512 (Text-Table-1.131.tar.gz) = efd224a44f09df76e59745d7aecdf22aceea06674f21bd3354882f5a80f86914bf6bf14ede89f144ea6f0f569133576b7c4ab2badb8136a453f1eff66235ccc3
-Size (Text-Table-1.131.tar.gz) = 28481 bytes
+BLAKE2s (Text-Table-1.135.tar.gz) = d641b65d86b662c4d2f596c00d77a1e4c783c9c56462f0f755193a7cd231a71c
+SHA512 (Text-Table-1.135.tar.gz) = 1cbacfe2325c8d28aa27590da1d86db75e478321382518319ae16b93daf1e92c3767ad250a739d59d8fb76f6101dcdff23e0e5f1f817100576f69b2f82c8ae7d
+Size (Text-Table-1.135.tar.gz) = 31059 bytes

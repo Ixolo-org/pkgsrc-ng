@@ -1,3 +1,7 @@
-@comment $NetBSD: PLIST,v 1.1 2002/04/08 17:07:53 kent Exp $
+@comment $NetBSD: PLIST,v 1.5 2026/03/26 08:59:02 adam Exp $
 bin/ccache
 man/man1/ccache.1
+share/doc/ccache/AUTHORS.html
+share/doc/ccache/LICENSE.html
+share/doc/ccache/MANUAL.html
+share/doc/ccache/NEWS.html

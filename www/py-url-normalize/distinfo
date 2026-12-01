@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2026/04/28 09:04:50 adam Exp $
+
+BLAKE2s (url_normalize-3.0.0.tar.gz) = b97a74c95d072e58172e9fb9d402fd74b95f37acb750bfadc4b8ae5148cfd65e
+SHA512 (url_normalize-3.0.0.tar.gz) = a6183d0399f9560c9b9b8a5caa1a7c62703d5f1022f12e22ae2794fb6fa6455063a0005d9a6d8c48d72e8d765b1084db67f3d911a0606d77097167c6066eeb58
+Size (url_normalize-3.0.0.tar.gz) = 21777 bytes

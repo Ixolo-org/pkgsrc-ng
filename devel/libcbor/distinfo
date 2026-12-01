@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.11 2026/07/19 10:20:18 wiz Exp $
+
+BLAKE2s (libcbor-0.14.0.tar.gz) = 01a5eebb832e990a5d8df8a0fe6eee2047ec995e5db6544c732bf4a1507a3134
+SHA512 (libcbor-0.14.0.tar.gz) = e580543d9cb567d484e14c3057c5c1672f012879abe3f04ead64bf0f14b95b986fcc26602b0ffc2b247e9bfbd8a914d676c25d4f62230ac8fd5a6727f7d34595
+Size (libcbor-0.14.0.tar.gz) = 317101 bytes

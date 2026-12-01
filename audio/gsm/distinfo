@@ -1,9 +1,8 @@
-$NetBSD: distinfo,v 1.10 2015/11/03 01:12:34 agc Exp $
+$NetBSD: distinfo,v 1.17 2025/10/12 04:07:04 mrg Exp $
 
-SHA1 (gsm-1.0.13.tar.gz) = 668b0a180039a50d379b3d5a22e78da4b1d90afc
-RMD160 (gsm-1.0.13.tar.gz) = e44f70d481328038b3b16a25cc99b7855113db61
-SHA512 (gsm-1.0.13.tar.gz) = 0d0cf9e1e81e64cd84f588c1e4f0cb74b849d45e41fdebf860f63588084c73c7c5198bfe73a6c976bda5735ee516661d3db00afbb5cc5886a7ee3a7b31d673aa
-Size (gsm-1.0.13.tar.gz) = 65318 bytes
-SHA1 (patch-aa) = e50ac3bba1c8a6ccd54d6d035232eca739d3f9fa
-SHA1 (patch-ab) = b9af8e40884aeac19e7e5b11df27819408465b65
-SHA1 (patch-ac) = 60d0f6cb6b119fdaf8dd23fbadf7cb6a64c95a4e
+BLAKE2s (gsm-1.0.22.tar.gz) = 4af72a479341e85539c2844cefde727fd4993a636e0c19b0fcfb2a7602aaae76
+SHA512 (gsm-1.0.22.tar.gz) = f4284f096ed4d606ddece5c1b28edb63feacc26a0b664f1350c040dbf50113d27bedfd9896bf1620cb4fc3a6c8f6a5244955a6c625ded833dcee607c63c97dd2
+Size (gsm-1.0.22.tar.gz) = 66583 bytes
+SHA1 (patch-Makefile) = 2464498f4084410c73c1671aaa3e6416ab1dbd17
+SHA1 (patch-inc_toast.h) = 096b856e1007dad24c40abdb97afa05d3dd0c3b5
+SHA1 (patch-src_toast.c) = acdbc4a3bd15acfd468f1a9d82dbb14b7b9ed5f7

@@ -1,25 +1,27 @@
-# $NetBSD: Makefile,v 1.57 2015/07/04 16:18:43 joerg Exp $
+# $NetBSD: Makefile,v 1.77 2026/09/02 19:05:34 wiz Exp $
 
 DISTNAME=	wterm-6.2.9
-PKGREVISION=	24
+PKGREVISION=	39
 CATEGORIES=	x11 windowmaker
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=wterm/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://wterm.sourceforge.net/
+HOMEPAGE=	https://wterm.sourceforge.net/
 COMMENT=	NeXTStep(tm) style X11 terminal emulator for WindowMaker
 
 MAKE_JOBS_SAFE=	no
 
 GNU_CONFIGURE=	YES
 
-CONFIGURE_ARGS+= --enable-utmp --enable-wtmp
-CONFIGURE_ARGS+= --enable-xpm-background --enable-transparency
-CONFIGURE_ARGS+= --enable-menubar --enable-graphics --enable-next-scroll
-CONFIGURE_ARGS+= --enable-half-shadow
-CONFIGURE_ARGS+= --with-xpm-library=${BUILDLINK_PREFIX.libXpm}
+CONFIGURE_ARGS+=	--enable-utmp --enable-wtmp
+CONFIGURE_ARGS+=	--enable-xpm-background --enable-transparency
+CONFIGURE_ARGS+=	--enable-menubar --enable-graphics --enable-next-scroll
+CONFIGURE_ARGS+=	--enable-half-shadow
+CONFIGURE_ARGS+=	--with-xpm-library=${BUILDLINK_PREFIX.libXpm}
 
 INSTALLATION_DIRS+=	share/WindowMaker/Icons
+
+CFLAGS+=	-Wno-implicit-function-declaration
 
 post-install:
 	${INSTALL_DATA} ${WRKSRC}/wterm.tiff \

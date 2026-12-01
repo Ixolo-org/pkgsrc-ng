@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2016/08/24 23:34:42 markd Exp $
+$NetBSD: distinfo,v 1.6 2023/12/17 05:49:51 mef Exp $
 
-SHA1 (Log-Any-Adapter-Screen-0.12.tar.gz) = 1b4cf35027d11b2ee3df6871c3c6643edc3b42ff
-RMD160 (Log-Any-Adapter-Screen-0.12.tar.gz) = 7c803ce2ed7399cbb3104c89a6662a59d1efd74e
-SHA512 (Log-Any-Adapter-Screen-0.12.tar.gz) = 40d4ad0f74d2b1e1772bd3bf3422e290d393fd480ae2d29c4c5333275e68e7b04a50f3134a164361db0bd70643f1606daff544104c7a64bb66328f2242120793
-Size (Log-Any-Adapter-Screen-0.12.tar.gz) = 16282 bytes
+BLAKE2s (Log-Any-Adapter-Screen-0.141.tar.gz) = f3d44f95ceb4e60975f7b55ecfc8bdc69821a7040690ecc203d62d5e6e4cd472
+SHA512 (Log-Any-Adapter-Screen-0.141.tar.gz) = 825a3b71bf418c3f79723e96fb5db985182cf054fb07517bc4e1e2594efbfff37f94f3ca69e122b818feb6f8b5e6eca8fdb63b7997cf54a9ce099cce5d096471
+Size (Log-Any-Adapter-Screen-0.141.tar.gz) = 19359 bytes

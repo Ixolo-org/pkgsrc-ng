@@ -1,4 +1,4 @@
-#	$NetBSD: bsd.pkg.mk,v 1.2021 2016/08/26 16:51:56 joerg Exp $
+#	$NetBSD: bsd.pkg.mk,v 1.2061 2026/04/10 08:41:35 wiz Exp $
 #
 # This file is in the public domain.
 #
@@ -45,12 +45,28 @@ PKGNAME_NOREV=		${PKGNAME}
 .endif
 PKGVERSION_NOREV=	${PKGNAME_NOREV:C/^.*-//}
 
+_VARGROUPS+=		pkgname
+_DEF_VARS.pkgname=	PKGBASE PKGVERSION PKGNAME_NOREV PKGNAME PKGVERSION_NOREV
+
 # Fail-safe in the case of circular dependencies
 .if defined(_PKGSRC_DEPS) && defined(PKGNAME) && !empty(_PKGSRC_DEPS:M${PKGNAME})
-PKG_FAIL_REASON+=	"Circular dependency detected"
+PKG_FAIL_REASON+=	"[bsd.pkg.mk] Circular dependency detected"
 .endif
 
-####
+# Some packages are now hitting ARG_MAX limits as they contain thousands of
+# distfiles.  Versions of bmake prior to 20240711 cannot handle this, and so
+# temporary input files are used for various targets when the limit exceeds
+# ARG_MAX and an older version of bmake is detected.
+#
+# USE_TMPFILES is checked in various bsd.*-vars.mk so needs to be set early.
+#
+USE_TMPFILES=	no
+.if defined(ARGMAX_REQ) && ${MAKE_VERSION:U0} < 20240711
+ARGMAX_cmd=	getconf ARG_MAX || ${ECHO} 0
+.  if ${ARGMAX_cmd:sh} < ${ARGMAX_REQ:U0}
+USE_TMPFILES=	yes
+.  endif
+.endif
 
 ############################################################################
 # Allow various phases to define the default variables
@@ -80,8 +96,6 @@ PKG_FAIL_REASON+=	"Circular dependency detected"
 # Transform package Makefile variables and set defaults
 ############################################################################
 
-MKCRYPTO?=		YES	# build crypto packages by default
-
 ##### Others
 
 BUILD_DEPENDS?=		# empty
@@ -89,12 +103,9 @@ COMMENT?=		(no description)
 DEPENDS?=		# empty
 DESCR_SRC?=		${PKGDIR}/DESCR
 INTERACTIVE_STAGE?=	none
-.if defined(OWNER)
-MAINTAINER=${OWNER}
-.else
 MAINTAINER?=		pkgsrc-users@NetBSD.org
-.endif
 PKGWILDCARD?=		${PKGBASE}-[0-9]*
+TEST_DEPENDS?=		# empty
 TOOL_DEPENDS?=		# empty
 .if defined(GITHUB_TAG)
 WRKSRC?=		${WRKDIR}/${GITHUB_PROJECT}-${GITHUB_TAG:C/^v//}
@@ -122,24 +133,24 @@ _INSTALL_UNSTRIPPED=	# set (flag used by platform/*.mk)
 
 .if defined(BUILDLINK_DEPTH) || defined(BUILDLINK_PACKAGES) || \
     defined(BUILDLINK_DEPENDS) || defined(BUILDLINK_ORDER)
-PKG_FAIL_REASON+=	"Out-dated buildlink3.mk detected, please update"
+PKG_FAIL_REASON+=	'[bsd.pkg.mk] Out-dated buildlink3.mk detected, please update'
 .endif
 
 .if !defined(CATEGORIES)
-PKG_FAIL_REASON+='CATEGORIES are mandatory.'
+PKG_FAIL_REASON+=	'[bsd.pkg.mk] CATEGORIES are mandatory.'
 .endif
 
 .if !defined(PKGNAME) && !defined(DISTNAME)
-PKG_FAIL_REASON+='PKGNAME and/or DISTNAME are mandatory.'
+PKG_FAIL_REASON+=	'[bsd.pkg.mk] PKGNAME and/or DISTNAME are mandatory.'
 .endif
 
 .if defined(PKG_PATH)
-PKG_FAIL_REASON+='Please unset PKG_PATH before doing pkgsrc work!'
+PKG_FAIL_REASON+=	'[bsd.pkg.mk] Please unset PKG_PATH before doing pkgsrc work!'
 .endif
 
 # Allow variables to be set on a per-OS basis
 OPSYSVARS+=	CFLAGS CXXFLAGS CPPFLAGS LDFLAGS LIBS
-OPSYSVARS+=	CMAKE_ARGS CONFIGURE_ARGS CONFIGURE_ENV
+OPSYSVARS+=	CMAKE_CONFIGURE_ARGS CONFIGURE_ARGS CONFIGURE_ENV
 OPSYSVARS+=	BUILDLINK_TRANSFORM SUBST_CLASSES
 OPSYSVARS+=	BUILD_TARGET MAKE_ENV MAKE_FLAGS USE_TOOLS
 .for _var_ in ${OPSYSVARS:O}
@@ -152,7 +163,7 @@ ${_var_}+=	${${_var_}.*}
 
 CPPFLAGS+=	${CPP_PRECOMP_FLAGS}
 
-# To sanitise environment set PKGSRC_SETENV=${SETENV} -i
+# To sanitize the environment, set PKGSRC_SETENV=${SETENV} -i.
 # This will however cause build failures (e.g. "www/firefox"). Settings
 # like "ALLOW_VULNERABLE_PACKAGES" will also not be correctly passed
 # to dependence builds.
@@ -177,10 +188,31 @@ ALL_ENV+=	LC_NUMERIC=C
 ALL_ENV+=	LC_TIME=C
 ALL_ENV+=	LDFLAGS=${LDFLAGS:M*:Q}
 ALL_ENV+=	LINKER_RPATH_FLAG=${LINKER_RPATH_FLAG:Q}
-ALL_ENV+=	PATH=${PATH:Q}:${LOCALBASE}/bin:${X11BASE}/bin
+ALL_ENV+=	PATH=${PATH:Q}:${TOOLBASE}/bin:${X11BASE}/bin
 ALL_ENV+=	PREFIX=${PREFIX}
 ALL_ENV+=	MAKELEVEL=0
-ALL_ENV+=	CONFIG_SITE=
+ALL_ENV+=	CONFIG_SITE=${PKGSRC_CONFIG_SITE:U}
+.if !defined(ALLOW_NETWORK_ACCESS)
+
+#ALLOW_NETWORK_ACCESS=
+#	If defined network access is permitted also outside the "fetch" phase.
+#
+#	Network access should be permitted only during the "fetch" phase.
+#	By defining this variable fetching is permitted also in other phases.
+#	This can be useful to MAINTAINERs for fetching distfiles to initialize
+#	a package or for custom packages.
+#
+#	Possible: defined, not defined
+#	Default: undefined
+#
+# Keywords: fetch download network
+
+# try stopping downloads during configure/build/...
+ALL_ENV+=	ftp_proxy=downloads-forbidden-except-during-fetch
+ALL_ENV+=	http_proxy=downloads-forbidden-except-during-fetch
+ALL_ENV+=	https_proxy=downloads-forbidden-except-during-fetch
+ALL_ENV+=	no_proxy=
+.endif
 
 # This variable can be added to MAKE_ENV to ease installation of packages
 # that use BSD-style Makefiles.
@@ -206,30 +238,30 @@ _BUILD_DEFS+=		PKGINFODIR
 _BUILD_DEFS+=		PKGMANDIR
 _BUILD_DEFS+=		_USE_DESTDIR
 
-# Store the result in the +BUILD_INFO file so we can query for the build
-# options using "pkg_info -Q PKG_OPTIONS <pkg>".
+# Store the result in the +BUILD_INFO file so mk/pkg-build-options.mk
+# can query for the build options using "pkg_info -Q PKG_OPTIONS <pkg>".
 #
 .if defined(PKG_SUPPORTED_OPTIONS) && defined(PKG_OPTIONS)
-_BUILD_DEFS+=            PKG_OPTIONS
+_BUILD_DEFS+=		PKG_OPTIONS
 .endif
 
 # Store the build options for multi-packages, i.e. packages that can
 # be built with multiple versions of Apache, Python, Ruby, PHP etc.
 #
 .if defined(MULTI)
-_BUILD_DEFS+=            MULTI
+_BUILD_DEFS+=		MULTI
 .endif
 
-# ZERO_FILESIZE_P exits with a successful return code if the given file
+# _ZERO_FILESIZE_P exits with a successful return code if the given file
 #	has zero length.
-# NONZERO_FILESIZE_P exits with a successful return code if the given file
+# _NONZERO_FILESIZE_P exits with a successful return code if the given file
 #	has nonzero length.
 #
 _ZERO_FILESIZE_P=	${AWK} 'END { exit (NR > 0) ? 1 : 0; }'
 _NONZERO_FILESIZE_P=	${AWK} 'END { exit (NR > 0) ? 0 : 1; }'
 
 # Automatically increase process limit where necessary for building.
-_ULIMIT_CMD=		${UNLIMIT_RESOURCES:@_lim_@${ULIMIT_CMD_${_lim_}};@}
+_ULIMIT_CMD=		${UNLIMIT_RESOURCES:@_lim_@${ULIMIT_CMD_${_lim_}:U\:};@}
 
 _NULL_COOKIE=		${WRKDIR}/.null
 
@@ -242,31 +274,31 @@ TOUCH_FLAGS?=		-f
 
 # A few aliases for *-install targets
 INSTALL=		${TOOLS_INSTALL}	# XXX override sys.mk
-INSTALL_PROGRAM?= 	\
+INSTALL_PROGRAM?=	\
 	${INSTALL} ${COPY} ${_STRIPFLAG_INSTALL} -o ${BINOWN} -g ${BINGRP} -m ${BINMODE}
 INSTALL_GAME?=		\
 	${INSTALL} ${COPY} ${_STRIPFLAG_INSTALL} -o ${GAMEOWN} -g ${GAMEGRP} -m ${GAMEMODE}
-INSTALL_SCRIPT?= 	\
+INSTALL_SCRIPT?=	\
 	${INSTALL} ${COPY} -o ${BINOWN} -g ${BINGRP} -m ${BINMODE}
-INSTALL_LIB?= 		\
+INSTALL_LIB?=		\
 	${INSTALL} ${COPY} -o ${BINOWN} -g ${BINGRP} -m ${BINMODE}
-INSTALL_DATA?= 		\
+INSTALL_DATA?=		\
 	${INSTALL} ${COPY} -o ${SHAREOWN} -g ${SHAREGRP} -m ${SHAREMODE}
-INSTALL_GAME_DATA?= 	\
+INSTALL_GAME_DATA?=	\
 	${INSTALL} ${COPY} -o ${GAMEOWN} -g ${GAMEGRP} -m ${GAMEDATAMODE}
-INSTALL_MAN?= 		\
+INSTALL_MAN?=		\
 	${INSTALL} ${COPY} -o ${MANOWN} -g ${MANGRP} -m ${MANMODE}
-INSTALL_PROGRAM_DIR?= 	\
+INSTALL_PROGRAM_DIR?=	\
 	${INSTALL} -d -o ${BINOWN} -g ${BINGRP} -m ${PKGDIRMODE}
-INSTALL_GAME_DIR?=		\
+INSTALL_GAME_DIR?=	\
 	${INSTALL} -d -o ${GAMEOWN} -g ${GAMEGRP} -m ${GAMEDIRMODE}
-INSTALL_SCRIPT_DIR?= 	\
+INSTALL_SCRIPT_DIR?=	\
 	${INSTALL_PROGRAM_DIR}
-INSTALL_LIB_DIR?= 	\
+INSTALL_LIB_DIR?=	\
 	${INSTALL_PROGRAM_DIR}
-INSTALL_DATA_DIR?= 	\
+INSTALL_DATA_DIR?=	\
 	${INSTALL} -d -o ${SHAREOWN} -g ${SHAREGRP} -m ${PKGDIRMODE}
-INSTALL_MAN_DIR?= 	\
+INSTALL_MAN_DIR?=	\
 	${INSTALL} -d -o ${MANOWN} -g ${MANGRP} -m ${PKGDIRMODE}
 
 INSTALL_MACROS=	BSD_INSTALL_PROGRAM=${INSTALL_PROGRAM:Q}		\
@@ -309,9 +341,15 @@ OVERRIDE_DIRDEPTH?=	2
 
 # Handle alternative init systems
 #
+.if ${_USE_NEW_PKGINSTALL:Uno} == "no"
 .if ${INIT_SYSTEM} == "smf"
 .  include "smf.mk"
 .endif
+.endif
+
+# Handle Reproducible Builds
+#
+.include "repro/repro.mk"
 
 # Define SMART_MESSAGES in /etc/mk.conf for messages giving the tree
 # of dependencies for building, and the current target.
@@ -331,10 +369,11 @@ ERROR_CAT?=		${SED} -e "s|^|ERROR: |" 1>&2
 
 # How to do nothing.  Override if you, for some strange reason, would rather
 # do something.
-DO_NADA?=		${TRUE}
+DO_NADA?=
 
 # the FAIL command executes its arguments and then exits with a non-zero
 # status.
+# Example: ${FAIL} ${ERROR_MSG} "This is unexpected."
 FAIL?=			${SH} ${PKGSRCDIR}/mk/scripts/fail
 
 #
@@ -371,16 +410,19 @@ USE_TOOLS+=								\
 # bsd.wrapper.mk
 USE_TOOLS+=	expr
 
-# scripts/shlib-type
-.if ${_OPSYS_SHLIB_TYPE} == "ELF/a.out"
-USE_TOOLS+=	file
-.endif
+.if ${_USE_NEW_PKGINSTALL:Uno} != "no"
+# Init services framework
+.include "init/bsd.init.mk"
 
+# Package tasks framework
+.include "pkgtasks/bsd.pkgtasks.mk"
+.else
 # INSTALL/DEINSTALL script framework
 .include "pkginstall/bsd.pkginstall.mk"
+.endif
 
 # Locking
-.include "internal/locking.mk"
+.include "misc/locking.mk"
 
 # Tools
 .include "tools/bsd.tools.mk"
@@ -408,7 +450,7 @@ ALL_ENV+=		HOME=${FAKEHOMEDIR}
 .PHONY: fake-home
 fake-home: ${FAKEHOMEDIR}
 ${FAKEHOMEDIR}:
-	${RUN} ${MKDIR} ${.TARGET}
+	@${MKDIR} ${.TARGET}
 
 # Use C-based wrappers or legacy shell versions.
 .if ${_USE_CWRAPPERS} == "yes"
@@ -431,16 +473,10 @@ _PATH_ORIG:=		${PATH}
 MAKEFLAGS+=		_PATH_ORIG=${_PATH_ORIG:Q}
 .endif
 
-.if !empty(PREPEND_PATH:M*)
-# This is very Special.  Because PREPEND_PATH is set with += in reverse order,
-# this command reverses the order again (since bootstrap bmake doesn't
-# yet support the :[-1..1] construct).
-_PATH_CMD= \
-	path=${_PATH_ORIG:Q};						\
-	for i in ${PREPEND_PATH}; do path="$$i:$$path"; done;		\
-	${ECHO} "$$path"
-PATH=	${_PATH_CMD:sh} # DOES NOT use :=, to defer evaluation
-.endif
+_PATH_COMPONENTS= \
+	${PREPEND_PATH:[-1..1]} \
+	${_PATH_ORIG:S, ,__space_in_path__,gW:S,:, ,g}
+PATH=	${_PATH_COMPONENTS:ts::S,__space_in_path__, ,g}
 
 ################################################################
 # Many ways to disable a package.
@@ -450,43 +486,40 @@ PATH=	${_PATH_CMD:sh} # DOES NOT use :=, to defer evaluation
 # Don't build a package if it's restricted and we don't want to
 # get into that.
 #
-# Don't build any package that utilizes strong cryptography, for
-# when the law of the land forbids it.
-#
 # Don't attempt to build packages against X if we don't have X.
 #
 # Don't build a package if it's broken.
 ################################################################
 .if ${X11_TYPE} == "xorg"
-PKG_FAIL_REASON+=	"Support for X11_TYPE=xorg was removed."
-PKG_FAIL_REASON+=	"Please switch to X11_TYPE=modular."
+PKG_FAIL_REASON+=	"[bsd.pkg.mk] Support for X11_TYPE=xorg was removed."
+PKG_FAIL_REASON+=	"[bsd.pkg.mk] Please switch to X11_TYPE=modular."
 X11_TYPE:=		native
 X11BASE:=		/usr
 .endif
 
 .if !defined(NO_SKIP)
 .  if (defined(NO_BIN_ON_CDROM) && defined(FOR_CDROM))
-PKG_SKIP_REASON+= "${PKGNAME} may not be placed in binary form on a CDROM:" \
+PKG_SKIP_REASON+=	\
+	"[bsd.pkg.mk] ${PKGNAME} may not be distributed on physical media in binary form:" \
          "    "${NO_BIN_ON_CDROM:Q}
 .  endif
 .  if (defined(NO_SRC_ON_CDROM) && defined(FOR_CDROM))
-PKG_SKIP_REASON+= "${PKGNAME} may not be placed in source form on a CDROM:" \
+PKG_SKIP_REASON+=	\
+	"[bsd.pkg.mk] ${PKGNAME} may not be distributed on physical media in source form:" \
          "    "${NO_SRC_ON_CDROM:Q}
 .  endif
 .  if (defined(RESTRICTED) && defined(NO_RESTRICTED))
-PKG_SKIP_REASON+= "${PKGNAME} is restricted:" \
+PKG_SKIP_REASON+=	\
+	"[bsd.pkg.mk] ${PKGNAME} is restricted:" \
 	 "    "${RESTRICTED:Q}
 .  endif
-.  if !(${MKCRYPTO} == "YES" || ${MKCRYPTO} == yes)
-.    if defined(CRYPTO)
-PKG_SKIP_REASON+= "${PKGNAME} may not be built, because it utilizes strong cryptography"
-.    endif
+.  if defined(USE_X11) && (${USE_X11} != "weak") && (${X11_TYPE} == "native") && !exists(${X11BASE})
+PKG_FAIL_REASON+=	\
+	"[bsd.pkg.mk] ${PKGNAME} uses X11, but ${X11BASE} not found"
 .  endif
-.  if defined(USE_X11) && (${X11_TYPE} == "native") && !exists(${X11BASE})
-PKG_FAIL_REASON+= "${PKGNAME} uses X11, but ${X11BASE} not found"
-.  endif
-.  if defined(BROKEN)
-PKG_FAIL_REASON+= "${PKGNAME} is marked as broken:" ${BROKEN:Q}
+.  if ${BROKEN:U:M*}
+PKG_FAIL_REASON+=	"[bsd.pkg.mk] ${PKGNAME} is marked as broken:"
+PKG_FAIL_REASON+=	${BROKEN}
 .  endif
 
 .include "license.mk"
@@ -535,15 +568,17 @@ __PLATFORM_OK?=	yes
 
 # Check OK (NOT_FOR/ONLY_FOR) before WORKS (BROKEN_ON)
 .  if !defined(__PLATFORM_OK)
-PKG_SKIP_REASON+= "${PKGNAME} is not available for ${MACHINE_PLATFORM}"
+PKG_SKIP_REASON+=	\
+	"[bsd.pkg.mk] ${PKGNAME} is not available for ${MACHINE_PLATFORM}"
 .  endif	# !__PLATFORM_OK
 .  if !defined(__PLATFORM_WORKS)
-PKG_FAIL_REASON+= "${PKGNAME} is marked broken on ${MACHINE_PLATFORM}"
+PKG_FAIL_REASON+=	\
+	"[bsd.pkg.mk] ${PKGNAME} is marked broken on ${MACHINE_PLATFORM}"
 .  endif	# !__PLATFORM_WORKS
 
 .endif # NO_SKIP
 
-# Add these defs to the ones dumped into +BUILD_DEFS
+# Add these defs to the ones dumped into +BUILD_INFO
 _BUILD_DEFS+=	PKGPATH
 _BUILD_DEFS+=	OPSYS OS_VERSION MACHINE_ARCH MACHINE_GNU_ARCH
 _BUILD_DEFS+=	ABI
@@ -578,7 +613,7 @@ all: ${_PKGSRC_BUILD_TARGETS}
 .endif
 
 .PHONY: makedirs
-makedirs: ${WRKDIR} ${FAKEHOMEDIR}
+makedirs: ${WRKDIR} ${FAKEHOMEDIR} _check-wrkdir-canonical
 
 ${WRKDIR}:
 .if !defined(KEEP_WRKDIR)
@@ -588,9 +623,23 @@ ${WRKDIR}:
 .endif
 	${RUN} umask 077 && ${MKDIR} ${WRKDIR}
 
+# If the WRKDIR is not canonical (such as when it contains a symlink),
+# various packages such as databases/mysql57-client will not find their
+# include files. See also checkarg_sane_absolute_path in bootstrap/bootstrap.
+.PHONY: _check-wrkdir-canonical
+_check-wrkdir-canonical: ${WRKDIR}
+	${RUN} cd ${WRKDIR}; d=`exec pwd -P`; ${TEST} "$$d" = ${WRKDIR}	\
+	|| ${FAIL_MSG} "[bsd.pkg.mk] The path to WRKDIR ${WRKDIR} must be canonical ($$d)."
+
 # Create a symlink from ${WRKDIR} to the package directory if
 # CREATE_WRKDIR_SYMLINK is "yes".
 #
+# This symlink is not used by pkgsrc and is only created for convenience.
+# Most other pkgsrc pathnames must not contain symlinks, to prevent
+# spurious build failures (see checkarg_sane_absolute_path in
+# bootstrap/bootstrap).
+#
+# Keywords: work wrkdir symlink
 CREATE_WRKDIR_SYMLINK?=	no
 
 .if defined(WRKOBJDIR) && !empty(CREATE_WRKDIR_SYMLINK:M[Yy][Ee][Ss])
@@ -628,22 +677,24 @@ ${.CURDIR}/${WRKDIR_BASENAME}:
 # MAKEFLAGS.su-${.TARGET}
 #	The additional flags that are passed to the make process.
 #
+# PRE_CMD.su-${.TARGET}
+#	Shell command executed before running the command that requires
+#	root privileges.  This may "exit 0" to short-circuit the command
+#	list and skip executing the command that requires the root
+#	privileges.
+#
 
 _ROOT_CMD=	cd ${.CURDIR} &&					\
-		${PKGSRC_SETENV} ${PKGSRC_MAKE_ENV}				\
+		${PKGSRC_SETENV} ${PKGSRC_MAKE_ENV}			\
 			PATH=${_PATH_ORIG:Q}:${SU_CMD_PATH_APPEND:Q}	\
 		${MAKE} ${MAKEFLAGS} _PKGSRC_BARRIER=yes		\
 			PKG_DEBUG_LEVEL=${PKG_DEBUG_LEVEL:Q}		\
-			${USE_CROSS_COMPILE:DUSE_CROSS_COMPILE=${USE_CROSS_COMPILE:Q}}	\
+			${USE_CROSS_COMPILE:DUSE_CROSS_COMPILE=${USE_CROSS_COMPILE:Q}} \
 			su-${.TARGET} ${MAKEFLAGS.su-${.TARGET}}
 
 .PHONY: su-target
 su-target: .USE
-	${RUN} \
-	case ${PRE_CMD.su-${.TARGET}:Q}"" in				\
-	"")	;;							\
-	*)	${PRE_CMD.su-${.TARGET}} ;;				\
-	esac;								\
+	${RUN}${PRE_CMD.su-${.TARGET}:U${TRUE}};			\
 	if ${_IS_ROOT_CMD}; then					\
 		${_ROOT_CMD};						\
 	else								\
@@ -664,7 +715,7 @@ su-target: .USE
 # Run pkglint:
 .PHONY: lint
 lint:
-	${RUN} ${LOCALBASE}/bin/pkglint
+	${RUN} ${TOOLBASE}/bin/pkglint
 
 # List of flags to pass to pkg_add(1) for bin-install:
 
@@ -738,6 +789,19 @@ show-license show-licence: .PHONY
 	fi
 .endif
 
+.if !target(show-license-status)
+show-license-status show-licence-status: .PHONY
+	@${ECHO} "The license of this package is ${LICENSE}."
+.if defined(DEFAULT_ACCEPTABLE_LICENSES) && ${DEFAULT_ACCEPTABLE_LICENSES:M${LICENSE}}
+	@${ECHO}; \
+	${ECHO} "This license is in DEFAULT_ACCEPTABLE_LICENSES."
+.endif
+.if ${ACCEPTABLE_LICENSES:M${LICENSE}}
+	@${ECHO}; \
+	${ECHO} "This license is in ACCEPTABLE_LICENSES."
+.endif
+.endif
+
 # This target is defined in bsd.options.mk for packages that use
 # the options framework.
 .if !target(show-options)
@@ -775,7 +839,8 @@ tags:
 # a make target.
 #
 .for _class_ in ${PKG_ERROR_CLASSES}
-PKG_ERROR_HANDLER.${_class_}?=	{					\
+PKG_ERROR_HANDLER.${_class_}?= \
+	{								\
 		ec=$$?;							\
 		for str in ${PKG_ERROR_MSG.${_class_}}; do		\
 			${PHASE_MSG} "$$str";				\
@@ -790,25 +855,16 @@ PKG_ERROR_HANDLER.${_class_}?=	{					\
 #
 .for _phase_ in ${_ALL_PHASES}
 ${_MAKEVARS_MK.${_phase_}}: ${WRKDIR}
-	${RUN}${RM} -f ${.TARGET}.tmp
-.  for _var_ in ${MAKEVARS:O:u}
-.    if defined(${_var_})
-	${RUN}					\
-	${ECHO} ${_var_}"=	"${${_var_}:Q} >> ${.TARGET}.tmp
-.    endif
-.  endfor
-	${RUN}					\
-	if ${TEST} -f ${.TARGET}.tmp; then				\
-		( ${ECHO} ".if !defined(_MAKEVARS_MK)";			\
-		  ${ECHO} "_MAKEVARS_MK=	defined";		\
-		  ${ECHO} "";						\
-		  ${CAT} ${.TARGET}.tmp;				\
-		  ${ECHO} "";						\
-		  ${ECHO} ".endif # _MAKEVARS_MK";			\
-		) > ${.TARGET};						\
-		${RM} -f ${.TARGET}.tmp;				\
-	fi
-	${RUN}${TOUCH} ${TOUCH_FLAGS} ${.TARGET}
+	${RUN} {							\
+		${ECHO} ".if !defined(_MAKEVARS_MK)";			\
+		${ECHO} "_MAKEVARS_MK=	defined";			\
+		${ECHO} "";						\
+		${MAKEVARS:O:u:@_v_@					\
+			${${_v_}:D${ECHO} ${_v_}"=	"${${_v_}:Q};}	\
+		@}							\
+		${ECHO} "";						\
+		${ECHO} ".endif # _MAKEVARS_MK";			\
+	} > ${.TARGET}
 .endfor
 
 .if make(pbulk-index) || make(pbulk-index-item) || make(pbulk-save-wrkdir)
@@ -825,11 +881,9 @@ ${_MAKEVARS_MK.${_phase_}}: ${WRKDIR}
 .  include "misc/developer.mk"
 .endif
 .include "misc/show.mk"
-.if make(debug)
+.if make(debug) || make(debug-barrier)
 .  include "bsd.pkg.debug.mk"
 .endif
 .include "misc/warnings.mk"
-.if make(import)
-.include "misc/import.mk"
-.endif
 .include "misc/can-be-built-here.mk"
+.include "misc/cpe.mk"

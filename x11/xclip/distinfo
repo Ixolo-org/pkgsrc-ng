@@ -1,6 +1,6 @@
-$NetBSD: distinfo,v 1.7 2015/11/04 03:28:58 agc Exp $
+$NetBSD: distinfo,v 1.11 2021/10/26 11:34:35 nia Exp $
 
-SHA1 (xclip-0.12.tar.gz) = aed2cff18b9aecfe3377ad064c6a67518bbec211
-RMD160 (xclip-0.12.tar.gz) = 8c19557031295e041d2f952d6706717a3d125cd8
-SHA512 (xclip-0.12.tar.gz) = 6c769878004c02d87b9eca2b33dc34edb40acc59be767a6481f207a74d52fca3725a040b0c8deffa1419b687bd73cf3124a090413c06787c0dd137b0ede795e0
-Size (xclip-0.12.tar.gz) = 63420 bytes
+BLAKE2s (xclip-0.13.tar.gz) = 7d85a4c3593f48d68b66d2f7117bf10d9e78c480cb09ba254b3ea205934e41cb
+SHA512 (xclip-0.13.tar.gz) = 191a86194a1503a47c6641a55855dc4aaa8c2c99d2e6f1d46e727feec85a6639041f37ec2265c05c178c0c7d791d3e88bde89223f879effa878812f078485ed2
+Size (xclip-0.13.tar.gz) = 30461 bytes
+SHA1 (patch-xclip-pastefile) = a7f465d2f1344855bfbe3badd4eb3b7337da629c

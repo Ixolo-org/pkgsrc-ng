@@ -1,22 +1,23 @@
-# $NetBSD: Makefile,v 1.5 2016/09/22 04:47:37 mef Exp $
+# $NetBSD: Makefile,v 1.29 2026/06/28 15:41:10 wiz Exp $
 
-VERSION=	1.0
-DISTNAME=	gdspy-${VERSION}
-PKGNAME=        ${PYPKGPREFIX}-gds-${VERSION}
-CATEGORIES=	cad
-MASTER_SITES=	${MASTER_SITE_GITHUB:=heitzmann/}
-GITHUB_PROJECT=	gdspy
-GITHUB_TAG=	v${VERSION}
+DISTNAME=	gdspy-1.6.13
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME:S/py//}
+PKGREVISION=	1
+CATEGORIES=	cad python
+MASTER_SITES=	${MASTER_SITE_PYPI:=g/gdspy/}
+EXTRACT_SUFX=	.zip
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	https://github.com/heitzmann/gdspy
 COMMENT=	Python module for creating GDSII stream files
-LICENSE=	gnu-gpl-v3
+LICENSE=	boost-license
 
-USE_LANGUAGES+=	c c++
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
 
-DEPENDS+=	${PYPKGPREFIX}-numpy-[0-9]*:../../math/py-numpy
+USE_LANGUAGES=	c c++
 
-.include "../../lang/python/egg.mk"
+PYTHON_VERSIONS_INCOMPATIBLE=	310 311
 
+.include "../../lang/python/wheel.mk"
+.include "../../math/py-numpy/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

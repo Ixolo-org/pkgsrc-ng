@@ -1,22 +1,22 @@
-# $NetBSD: Makefile,v 1.26 2016/08/03 10:22:09 adam Exp $
+# $NetBSD: Makefile,v 1.61 2026/09/02 19:01:12 wiz Exp $
 
-DISTNAME=	Phone-0.5.0
-PKGNAME=	deforaos-phone-0.5.0
-PKGREVISION=	2
+DISTNAME=	Phone-0.6.0
+PKGNAME=	deforaos-phone-0.6.0
+PKGREVISION=	23
 CATEGORIES=	comms net
-MASTER_SITES=	http://www.defora.org/os/download/download/4421/
+MASTER_SITES=	https://ftp.defora.org/pub/DeforaOS/Apps/Desktop/src/Phone/
 
 MAINTAINER=	khorben@defora.org
-HOMEPAGE=	http://www.defora.org/
+HOMEPAGE=	https://www.defora.org/
 COMMENT=	DeforaOS desktop telephony
 
-LICENSE=	gnu-gpl-v3
+LICENSE=	2-clause-bsd
 
 USE_TOOLS+=	pkg-config
 USE_TOOLS+=	xgettext
 
-BUILD_DEPENDS+=	libxslt-[0-9]*:../../textproc/libxslt
-BUILD_DEPENDS+=	docbook-xsl-[0-9]*:../../textproc/docbook-xsl
+TOOL_DEPENDS+=	libxslt-[0-9]*:../../textproc/libxslt
+TOOL_DEPENDS+=	docbook-xsl-[0-9]*:../../textproc/docbook-xsl
 
 MAKE_FLAGS+=	DESTDIR=${DESTDIR}
 MAKE_FLAGS+=	PREFIX=${PREFIX}
@@ -39,6 +39,9 @@ post-install:
 	${RMDIR} ${DESTDIR}${PREFIX}/share/man
 .endif
 
+.if ${OPSYS} == "Linux"
+.include "../../audio/alsa-lib/buildlink3.mk"
+.endif
 .include "../../graphics/hicolor-icon-theme/buildlink3.mk"
 .include "../../security/openssl/buildlink3.mk"
 .include "../../x11/deforaos-libdesktop/buildlink3.mk"

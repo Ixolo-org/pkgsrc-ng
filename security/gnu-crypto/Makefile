@@ -1,15 +1,15 @@
-# $NetBSD: Makefile,v 1.12 2013/04/06 20:27:28 rodent Exp $
+# $NetBSD: Makefile,v 1.14 2025/03/03 21:32:26 nia Exp $
 #
 
 DISTNAME=		gnu-crypto-2.0.1-bin
 PKGNAME=		${DISTNAME:S/-bin$//}
 PKGREVISION=		1
 CATEGORIES=		security
-MASTER_SITES=		ftp://ftp.gnupg.org/GnuPG/gnu-crypto/
+MASTER_SITES=		${MASTER_SITE_GNUPG:=gnu-crypto/}
 EXTRACT_SUFX=		.tar.bz2
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.gnu.org/software/gnu-crypto/
+HOMEPAGE=		https://www.gnu.org/software/gnu-crypto/
 COMMENT=		GPL implementation of the Java Crypto Extensions
 
 USE_JAVA2=		yes

@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.10 2015/07/04 16:18:38 joerg Exp $
-#
+# $NetBSD: Makefile,v 1.13 2026/01/16 06:51:34 wiz Exp $
 
 DISTNAME=	pconsole-1.0
-PKGREVISION=	1
+PKGREVISION=	2
 CATEGORIES=	net
-MASTER_SITES=	http://www.heiho.net/pconsole/
+#MASTER_SITES=	http://www.heiho.net/pconsole/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.heiho.net/pconsole/
+#HOMEPAGE=	http://www.heiho.net/pconsole/
 COMMENT=	Parallel console tool to access several host via one input tty
 LICENSE=	gnu-gpl-v2
 
@@ -18,7 +17,7 @@ USE_TOOLS+=	ksh:run
 REPLACE_KSH=	pconsole.sh.in
 
 SUBST_CLASSES=		path
-SUBST_STAGE.path=	post-patch
+SUBST_STAGE.path=	pre-configure
 SUBST_FILES.path=	pconsole.sh.in
 SUBST_VARS.path=	PREFIX X11BASE
 

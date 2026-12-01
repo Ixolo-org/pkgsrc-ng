@@ -1,0 +1,7 @@
+$NetBSD: distinfo,v 1.2 2025/10/12 19:12:34 dkazankov Exp $
+
+BLAKE2s (libadalang-tools-25.2.tar.gz) = 11ce56b38542c280d7c0d63d2510e2b779ad078aacdee02a0a019be168bed400
+SHA512 (libadalang-tools-25.2.tar.gz) = 8a86f84470fa556bca8bc8d6f891356d08a56b33e40567e57b208fd1b264eb66874624bc747c416282e5f274285a7781092e85d962a6fa67d71c4565f820082d
+Size (libadalang-tools-25.2.tar.gz) = 1162829 bytes
+SHA1 (patch-Makefile) = 0dd7485496ec748b1dffc3a73d4e8c35836859c6
+SHA1 (patch-src_utils-versions.ads) = 29e5e0b68abb19101d47bb175bbe1bee2f2abd61

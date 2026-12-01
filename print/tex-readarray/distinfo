@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2016/08/07 09:09:40 markd Exp $
+$NetBSD: distinfo,v 1.8 2022/04/09 07:51:45 markd Exp $
 
-SHA1 (tex-readarray-41652/readarray.tar.xz) = 8384919d923144e22aa425b5f7091b5f5b60160a
-RMD160 (tex-readarray-41652/readarray.tar.xz) = 2b1befb4652d265b52304cc84663b55403a22042
-SHA512 (tex-readarray-41652/readarray.tar.xz) = 335c0af716009f8778787502f89cd301c63354374fd72205b82e4e0423e102fde17dc7e0c278a77f2e61903c420740cdab0dc1413461092777780a1b2b679904
-Size (tex-readarray-41652/readarray.tar.xz) = 2924 bytes
+BLAKE2s (readarray.r60540.tar.xz) = e56af56ba4d5ab49b9fec42360d776af1064746caa28369f4eef7d23b43cbc6d
+SHA512 (readarray.r60540.tar.xz) = 615f0be7efb7cd6954d36ad1dafc9f0f0a1632159247e7d6feb064e272c5753b26c5e07af709240a6e5f8bd7ceb7ca2c2c29842a5bd6e9e9efae2470f7a94107
+Size (readarray.r60540.tar.xz) = 5492 bytes

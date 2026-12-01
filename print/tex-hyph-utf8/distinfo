@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.10 2016/06/16 04:06:09 markd Exp $
+$NetBSD: distinfo,v 1.18 2026/03/26 08:07:48 markd Exp $
 
-SHA1 (tex-hyph-utf8-41189/hyph-utf8.tar.xz) = 44248ced18f98cbc1f4b4b600dbab6c9863623f7
-RMD160 (tex-hyph-utf8-41189/hyph-utf8.tar.xz) = 500ace429caa30235e4c5b136aca32c6f95cbe14
-SHA512 (tex-hyph-utf8-41189/hyph-utf8.tar.xz) = feecb2a15d98922e49da7e910013ae6c97ff64f24e4b00789bb74230045d741a5a92ada4fa7008ae93ee0b35862af16c8bf541f1a1237e36c031cd5fd6c5712c
-Size (tex-hyph-utf8-41189/hyph-utf8.tar.xz) = 15964 bytes
+BLAKE2s (hyph-utf8.r78069.tar.xz) = c909c4a7088871dd8742770c130aa825a39d8fbaa9e45e7cc14fa9507f9b23d6
+SHA512 (hyph-utf8.r78069.tar.xz) = d13dc265727549ee9f303a3f8617b353eb931b20aff22fcea473384582bdbb7a8cdc80ad0b42114558d19e76cd121d43bc303effe8a5d872234069ebb1db2368
+Size (hyph-utf8.r78069.tar.xz) = 16000 bytes

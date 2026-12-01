@@ -1,12 +1,11 @@
-# $NetBSD: Makefile,v 1.68 2016/03/22 23:24:10 ryoon Exp $
+# $NetBSD: Makefile,v 1.72 2025/05/17 02:49:42 gutteridge Exp $
 
-DISTNAME=	minicom-2.7
-PKGREVISION=	1
+DISTNAME=	minicom-2.7.1
 CATEGORIES=	comms
-MASTER_SITES=	http://alioth.debian.org/frs/download.php/file/3977/
+#MASTER_SITES=	https://alioth.debian.org/frs/download.php/file/4215/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://alioth.debian.org/projects/minicom/
+HOMEPAGE=	https://salsa.debian.org/minicom-team/minicom
 COMMENT=	MS-DOS Telix serial communication program "workalike"
 LICENSE=	gnu-gpl-v2
 
@@ -25,7 +24,7 @@ EGDIR=			${PREFIX}/share/examples/minicom
 
 SUBST_CLASSES+=		minicom
 SUBST_MESSAGE.minicom=	Fixing hardcoded paths.
-SUBST_STAGE.minicom=	post-patch
+SUBST_STAGE.minicom=	pre-configure
 SUBST_FILES.minicom=	src/rwconf.c
 SUBST_VARS.minicom=	PREFIX
 

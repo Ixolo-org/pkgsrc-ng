@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.38 2026/08/31 09:58:03 wiz Exp $
+
+BLAKE2s (pydantic-2.13.5.tar.gz) = 0e9e66d966cbacbbc3c719725c450f6fd6fc2a00f6744f15c77593599cec9271
+SHA512 (pydantic-2.13.5.tar.gz) = 3fe65b5610e4aa0bd91c4a97d80cd3f16546f3f35a9d39650ca1d953e403edf17a226f28b9bac5e9a9040e6e67121b99289fee5905dfd00e9fdfcbdebb522a42
+Size (pydantic-2.13.5.tar.gz) = 845750 bytes

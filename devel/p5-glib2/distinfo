@@ -1,6 +1,8 @@
-$NetBSD: distinfo,v 1.23 2016/09/19 11:38:05 mef Exp $
+$NetBSD: distinfo,v 1.33 2021/10/26 10:17:56 nia Exp $
 
-SHA1 (Glib-1.322.tar.gz) = 4967a273c014c41f28ff1989a3d53fe4686b4a4c
-RMD160 (Glib-1.322.tar.gz) = 7a7cd438706139b22c8d57f3ee66f86498e0f6af
-SHA512 (Glib-1.322.tar.gz) = 13fd21be640caea2d2d37e2cf494b4defcd558f4afff80d8f0848616554830df9fd9885731c2514c24be2e89d5b7b604a5c6e63576e605c0271dba60516705d2
-Size (Glib-1.322.tar.gz) = 297045 bytes
+BLAKE2s (Glib-1.3293.tar.gz) = c0adbe0bf66c54cfde0b1b34de5b455d804a20bcff453ea3b831978680aae152
+SHA512 (Glib-1.3293.tar.gz) = 139033e207ba9b12eb8701ea9e6e363f6d36e68320cb1a8b4d5943722fe80330594e42fd6d8061794d97dbdb06fdcdd48efea480a254a1e8981ea70e933346d4
+Size (Glib-1.3293.tar.gz) = 302831 bytes
+SHA1 (patch-Makefile.PL) = 55400eef8f24b5d636ce49ad63c7d492b4b52594
+SHA1 (patch-apidoc.pl) = 9f43715a0b01e0b87bd20dd1dcde3ee6330b0f87
+SHA1 (patch-lib_Glib_GenPod.pm) = f014c271f5aad140592d810c1d407988f33ab54b

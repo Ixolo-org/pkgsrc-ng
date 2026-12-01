@@ -1,8 +1,7 @@
-$NetBSD: distinfo,v 1.18 2016/04/30 14:14:17 schmonz Exp $
+$NetBSD: distinfo,v 1.48 2026/01/13 17:21:25 schmonz Exp $
 
-SHA1 (xapian-omega-1.2.23.tar.xz) = 8102ea0f74dc2671c459831301ca649875ae55d2
-RMD160 (xapian-omega-1.2.23.tar.xz) = e5531201838f1cc8cad5784851b7b473675ce2ab
-SHA512 (xapian-omega-1.2.23.tar.xz) = 1ea2b090b75f7ab530bbb6af79eb26931684796f9b0a987530f44e7f7f9527929644880f7528198e0ea22f69feabd014783c0b01edaa6673b54f83091e9a5428
-Size (xapian-omega-1.2.23.tar.xz) = 437912 bytes
-SHA1 (patch-aa) = 3a76634c8fa525d2cc049e10c11520442d986dfa
-SHA1 (patch-ab) = f84d1d457218186dff2a31e7d621085b58c891c8
+BLAKE2s (xapian-omega-1.4.30.tar.xz) = d7aa92ed62029b1372bc858bee6f05970ec57577ca43b3a1fd62f8d2134ff49f
+SHA512 (xapian-omega-1.4.30.tar.xz) = 7da87fb35bc7b98aea0496b25af41e3e38ec9023ec578704a77b3c424b70a76342fddce6a92b4bef031ad6625ace7a0d62faf2d83b241248c7f04ef3c129da21
+Size (xapian-omega-1.4.30.tar.xz) = 588760 bytes
+SHA1 (patch-Makefile.in) = 6ef8d525f10028afc4dfa1cafed8861c0289ac4d
+SHA1 (patch-omega.conf) = f1e941dac326de7005cad0a5a4a2848e401855c4

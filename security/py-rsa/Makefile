@@ -1,18 +1,26 @@
-# $NetBSD: Makefile,v 1.4 2016/04/13 17:54:10 wiz Exp $
+# $NetBSD: Makefile,v 1.18 2025/09/22 07:40:24 wiz Exp $
 
-DISTNAME=	rsa-3.4.1
+DISTNAME=	rsa-4.9.1
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
+PKGREVISION=	1
 CATEGORIES=	security python
 MASTER_SITES=	${MASTER_SITE_PYPI:=r/rsa/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://stuvel.eu/rsa
+HOMEPAGE=	https://github.com/sybrenstuvel/python-rsa
 COMMENT=	Pure-Python RSA implementation
 LICENSE=	apache-2.0
 
-DEPENDS+=	${PYPKGPREFIX}-asn1-[0-9]*:../../security/py-asn1
-BUILD_DEPENDS+=	${PYPKGPREFIX}-constants-[0-9]*:../../devel/py-constants
-BUILD_DEPENDS+=	${PYPKGPREFIX}-unittest2-[0-9]*:../../devel/py-unittest2
+TOOL_DEPENDS+=	${PYPKGPREFIX}-poetry-core>=2.2.1:../../devel/py-poetry-core
+DEPENDS+=	${PYPKGPREFIX}-asn1>=0.1.3:../../security/py-asn1
 
-.include "../../lang/python/egg.mk"
+USE_LANGUAGES=	# none
+
+post-install:
+.for bin in decrypt encrypt keygen priv2pub sign verify
+	cd ${DESTDIR}${PREFIX}/bin && \
+	${MV} pyrsa-${bin} pyrsa-${bin}-${PYVERSSUFFIX} || ${TRUE}
+.endfor
+
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

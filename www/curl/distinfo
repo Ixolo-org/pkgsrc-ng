@@ -1,9 +1,5 @@
-$NetBSD: distinfo,v 1.123 2016/09/14 07:12:12 wiz Exp $
+$NetBSD: distinfo,v 1.228.2.1 2026/10/21 00:39:16 maya Exp $
 
-SHA1 (curl-7.50.3.tar.bz2) = 18ae1e5429d5bcf9a35832eda5b4762a1041f715
-RMD160 (curl-7.50.3.tar.bz2) = 15db3008862eff79fa7ed472f26054a615a93177
-SHA512 (curl-7.50.3.tar.bz2) = 59012f0d9abd38d00e0b2db0cd5d8b513c08000354d31e7318007b688dc1eb71a0ac71a13acd40b0becc6199299091697b448d2e6895f90e103a23cd23f7f621
-Size (curl-7.50.3.tar.bz2) = 7478393 bytes
-SHA1 (patch-aa) = 793701d5ecc3343170fb437906c9adb74763cd13
-SHA1 (patch-curl-config.in) = d0cc7bb6a5bf0b9257f40dcffce7093cc0098eb7
-SHA1 (patch-lib_hostcheck.c) = 8e772d3f91cdafae17281cc19004269ece0cf308
+BLAKE2s (curl-8.23.0.tar.xz) = 0c41b4d76dc6da7c5b9848bd8ad08cb41058a31c030ba2b934b824247de8aa30
+SHA512 (curl-8.23.0.tar.xz) = 69cf0feafdc79fbad007cf2fc977b777ce6ccb05d01afd17b5a42f8bedbfcc342fc3a48193faa7f3eafe6800cd7d07948916e8733db1b9de60287ed06219b840
+Size (curl-8.23.0.tar.xz) = 2990916 bytes

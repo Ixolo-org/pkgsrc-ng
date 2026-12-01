@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 01:02:47 agc Exp $
+$NetBSD: distinfo,v 1.7 2021/10/26 11:14:43 nia Exp $
 
-SHA1 (tex-subfiles-26645/subfiles.tar.xz) = 27f862381d352983aa8213e70f915737d66a5ed7
-RMD160 (tex-subfiles-26645/subfiles.tar.xz) = b8ee32953a5a824e51ba524d0d9c4b89add32856
-SHA512 (tex-subfiles-26645/subfiles.tar.xz) = c7a5a9f5072604027121cffa330f00b1fe4588bde5686d691eee88ed0f47de4f203c4713fc73b6847f7778c5240d08d983eba294f9ec31c6884f9828bd27722f
-Size (tex-subfiles-26645/subfiles.tar.xz) = 1388 bytes
+BLAKE2s (subfiles.r56977.tar.xz) = df18d77fae053c841f9db872d7d8f9bc9b5ce7bd5cb3246479074e705549f368
+SHA512 (subfiles.r56977.tar.xz) = 8f842b0debcae3110f0a4b2f59047cd55c2726d128bf3e159f2745a4b8a645c3f8471fe218ca34c32f2b35d42d1c5023a25f09fc3bf0c1a4f0c33197776b1cec
+Size (subfiles.r56977.tar.xz) = 2284 bytes

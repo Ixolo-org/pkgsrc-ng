@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.12 2014/06/10 19:50:11 wiz Exp $
+# $NetBSD: Makefile,v 1.20 2024/08/02 07:07:17 wiz Exp $
 
-DISTNAME=		libXtst-1.2.2
-PKGREVISION=		1
+DISTNAME=		libXtst-1.2.5
 CATEGORIES=		x11 devel
 MASTER_SITES=		${MASTER_SITE_XORG:=lib/}
-EXTRACT_SUFX=		.tar.bz2
+EXTRACT_SUFX=		.tar.xz
 
-MAINTAINER=		joerg@NetBSD.org
-HOMEPAGE=		http://xorg.freedesktop.org/
+MAINTAINER=		pkgsrc-users@NetBSD.org
+HOMEPAGE=		https://xorg.freedesktop.org/
 COMMENT=		X Tst Library
 
 USE_LIBTOOL=		yes
@@ -33,16 +32,13 @@ SUBST_FILES.sofix+=	man/XTestCompareCursorWithWindow.man
 SUBST_STAGE.sofix=	post-configure
 SUBST_MESSAGE.sofix=	Fix .so arguments.
 
+X11_LIB_NAME?=		libXtst
+.include "../../meta-pkgs/modular-xorg/avoid-duplicate.mk"
 .include "../../meta-pkgs/modular-xorg/hacks.mk"
-
-.include "../../x11/inputproto/buildlink3.mk"
-BUILDLINK_API_DEPENDS.recordproto+=	recordproto>=1.13.99.1
-.include "../../x11/recordproto/buildlink3.mk"
-BUILDLINK_API_DEPENDS.xextproto+=	xextproto>=7.0.99.3
-.include "../../x11/xextproto/buildlink3.mk"
+.include "../../x11/xorgproto/buildlink3.mk"
+BUILDLINK_API_DEPENDS.libX11+=	libX11>=1.6
 .include "../../x11/libX11/buildlink3.mk"
 BUILDLINK_API_DEPENDS.libXext+=		libXext>=1.0.99.4
 .include "../../x11/libXext/buildlink3.mk"
 .include "../../x11/libXi/buildlink3.mk"
-
 .include "../../mk/bsd.pkg.mk"

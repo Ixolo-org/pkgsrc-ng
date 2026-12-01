@@ -1,10 +1,9 @@
-$NetBSD: distinfo,v 1.14 2016/07/16 04:14:03 markd Exp $
+$NetBSD: distinfo,v 1.22 2026/05/12 06:52:27 wiz Exp $
 
-SHA1 (kstars-4.14.3.tar.xz) = 108b204308d464f03f3119b08d2e53c203615c05
-RMD160 (kstars-4.14.3.tar.xz) = 6e0ae12cc2b7c9277294c720ebab6502d3fffd29
-SHA512 (kstars-4.14.3.tar.xz) = c843506ae0d85e03b9ac3b11be73f35b66f9fc64adddf7a4643cb397fc59628920254aa056d7bf968b54893ce035d40d0c17a7d0fc576d3dae5799fd0f16ec3e
-Size (kstars-4.14.3.tar.xz) = 12374500 bytes
-SHA1 (patch-kstars_fitsviewer_fitsimage.cpp) = 006d16c81f6eaf897cc65233409b3b9af4b07868
-SHA1 (patch-kstars_skyobjects_satellite.cpp) = a30cd6139fff8e5968d704b901dd2a059548d527
-SHA1 (patch-kstars_tools_altvstime.cpp) = 24b8d4c31216fd08353e29825c6213349cfa6287
-SHA1 (patch-kstars_widgets_moonphasecalendarwidget.h) = c3c507447ea4586b2d1224e49cb4c44ba0a13918
+BLAKE2s (kstars-3.8.2.tar.xz) = 9d1b54c2e6890ba2a000f7ae86faab76b51f2918686885576c3c7737c98a972c
+SHA512 (kstars-3.8.2.tar.xz) = 81f468d779055f7a38b4d6e204f0e51663a845197d7ab31a2e7343c8885494398628da2627794082e107d4472a4370a9447956beaddbbbb7055fc67cb9bd56a3
+Size (kstars-3.8.2.tar.xz) = 52049284 bytes
+SHA1 (patch-kstars_ekos_focus_curvefit.cpp) = 6b90358ab6e717efff2075cf73e6f91fd7783171
+SHA1 (patch-kstars_indi_servermanager.cpp) = 6d59d0d9703d77f375f69ccf4da8d844cfafef6a
+SHA1 (patch-kstars_skyobjects_mosaictiles.cpp) = 84180d22b6bbe8c4a70285c24df9e375dbb2cbee
+SHA1 (patch-kstars_skyqpainter.cpp) = ce0ad0119feb333faf05790b81159883fe2424f4

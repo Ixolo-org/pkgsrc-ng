@@ -1,20 +1,23 @@
-# $NetBSD: Makefile,v 1.2 2016/06/08 17:43:43 wiz Exp $
+# $NetBSD: Makefile,v 1.19 2026/06/29 09:03:48 adam Exp $
 
-DISTNAME=	tzlocal-1.1.2
+DISTNAME=	tzlocal-5.4.4
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
 CATEGORIES=	time python
 MASTER_SITES=	${MASTER_SITE_PYPI:=t/tzlocal/}
-EXTRACT_SUFX=	.zip
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	https://pypi.python.org/pypi/tzlocal
+HOMEPAGE=	https://github.com/regebro/tzlocal
 COMMENT=	Python tzinfo object for the local timezone
-LICENSE=	public-domain
+LICENSE=	mit
 
-DEPENDS+=	${PYPKGPREFIX}-pytz-[0-9]*:../../time/py-pytz
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-cov-[0-9]*:../../devel/py-test-cov
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-mock>=3.3:../../devel/py-test-mock
 
 USE_LANGUAGES=	# none
 
-.include "../../lang/python/application.mk"
-.include "../../lang/python/egg.mk"
+# tests need 'make install'
+# 3 failed, 17 passed
+
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

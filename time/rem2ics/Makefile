@@ -1,8 +1,8 @@
-# $NetBSD: Makefile,v 1.9 2016/07/09 06:39:08 wiz Exp $
+# $NetBSD: Makefile,v 1.14 2022/06/28 11:36:59 wiz Exp $
 #
 
 DISTNAME=	rem2ics-0.93
-PKGREVISION=	7
+PKGREVISION=	12
 CATEGORIES=	time
 MASTER_SITES=	http://mark.atwood.name/code/rem2ics/
 EXTRACT_SUFX=	.zip

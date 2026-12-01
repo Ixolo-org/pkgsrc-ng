@@ -1,24 +1,26 @@
-# $NetBSD: Makefile,v 1.5 2016/08/03 10:23:20 adam Exp $
-#
+# $NetBSD: Makefile,v 1.96 2026/09/02 19:04:13 wiz Exp $
 
-DISTNAME=	zathura-pdf-poppler-0.2.6
+DISTNAME=	zathura-pdf-poppler-2026.02.03
 PKGREVISION=	4
 CATEGORIES=	print
-MASTER_SITES=	http://pwmt.org/projects/zathura/plugins/download/
+MASTER_SITES=	https://pwmt.org/projects/zathura-pdf-poppler/download/
+EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	degroote@NetBSD.org
-HOMEPAGE=	http://pwmt.org/projects/zathura/
+HOMEPAGE=	https://pwmt.org/projects/zathura-pdf-poppler/
 COMMENT=	Add PDF support to zathura using poppler rendering engine
 LICENSE=	zlib
 
-CONFLICTS+=	zathura-pdf-mupdf-[0-9]*
+USE_TOOLS+=	pkg-config
 
-USE_TOOLS+=	pkg-config gmake
-USE_LIBTOOL=	yes
+USE_CC_FEATURES+=	c17
 
-.include "../../graphics/cairo/buildlink3.mk"
-.include "../../print/poppler-glib/buildlink3.mk"
+PYTHON_FOR_BUILD_ONLY=	tool
+
+.include "../../devel/meson/build.mk"
+.include "../../graphics/girara/buildlink3.mk"
+BUILDLINK_API_DEPENDS.poppler+=	poppler>=23.12.0
+.include "../../print/poppler/buildlink3.mk"
 .include "../../print/zathura/buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
-.include "../../x11/gtk3/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

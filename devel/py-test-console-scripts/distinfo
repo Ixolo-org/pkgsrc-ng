@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.3 2023/06/12 09:30:55 adam Exp $
+
+BLAKE2s (pytest-console-scripts-1.4.1.tar.gz) = 000990e887c1c29aa328fcf28112a43029ee8822f269c2ea4801d8574c07a3da
+SHA512 (pytest-console-scripts-1.4.1.tar.gz) = b96def518a8c2930f092f68c1ba4a0ea55757c38cfa9dd39dd0ffdc54127bca3a2333c39159d7723ad1b412047244fde08753652e1945509b80dcbfa00dacfbb
+Size (pytest-console-scripts-1.4.1.tar.gz) = 20994 bytes

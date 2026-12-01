@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.9 2024/10/20 01:42:33 mef Exp $
+
+BLAKE2s (R/rio_1.2.3.tar.gz) = 5bd1f1087b4a042dd4277390c340bdff30a5b7db6ff4728f28782d4485adb861
+SHA512 (R/rio_1.2.3.tar.gz) = 396a233d3bb6f6ecd5d0551ef2310e437d0cb667f59b99876a553428baadad6c2b4672f4d0a2696cbcbaa6a0e732102e3ab69c48f811bbbe2d64ad5b8aeb6a5a
+Size (R/rio_1.2.3.tar.gz) = 531681 bytes

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2026/07/21 05:39:37 adam Exp $
+
+BLAKE2s (oath-1.4.5.tar.gz) = 3340bcd3fe7eaace48c966f6fa09cc236c572379804e803e2a3663f2f9ac42c9
+SHA512 (oath-1.4.5.tar.gz) = 6aa4bcb92842952561f5ef506cb102c3449db08f75a4be475edaefeb168d12d256104950516c1bce784535170d2e952e9378ee91cc159c13c12891bfc57f8993
+Size (oath-1.4.5.tar.gz) = 112131 bytes

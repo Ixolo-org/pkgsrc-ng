@@ -1,28 +1,39 @@
-# $NetBSD: Makefile,v 1.31 2016/07/09 06:38:18 wiz Exp $
+# $NetBSD: Makefile,v 1.101 2026/09/02 19:02:08 wiz Exp $
 
-DISTNAME=	crossfire-1.11.0
-PKGNAME=	crossfire-server-1.11.0
-PKGREVISION=	22
-CATEGORIES=	games x11
+DISTNAME=	crossfire-1.75.0
+PKGNAME=	${DISTNAME:S/crossfire-/crossfire-server-/1}
+PKGREVISION=	13
+CATEGORIES=	games
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=crossfire/}
 DISTFILES=	${DISTNAME}${EXTRACT_SUFX}
-DISTFILES+=	${DISTNAME}.arch.tar.gz ${DISTNAME}.maps.tar.bz2
+DISTFILES+=	crossfire-1.71.0.arch.tar.bz2
+DISTFILES+=	${DISTNAME:S/-/-maps-/}${EXTRACT_SUFX}
 
 MAINTAINER=	adam@NetBSD.org
-HOMEPAGE=	http://crossfire.real-time.com/
-COMMENT=	X11 multi/single player game similar to gauntlet and nethack
+HOMEPAGE=	https://crossfire.real-time.com/
+COMMENT=	Multi-player graphical arcade and adventure game (server)
+LICENSE=	gnu-gpl-v2
 
-PKG_SYSCONFSUBDIR=	crossfire
-
+CONFIG_SHELL=		ksh
 USE_LIBTOOL=		yes
-USE_TOOLS+=		gmake perl:run bash:run csh:run
+USE_TOOLS+=		gmake bash:run csh:run ksh perl:run pkg-config
 GNU_CONFIGURE=		yes
+CONFIGURE_ARGS+=	--disable-check
 CONFIGURE_ARGS+=	--localstatedir=${VARBASE}/games
 CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR}
-CONFIGURE_ARGS+=	--x-libraries=${X11BASE}/lib
-CONFIGURE_ARGS+=	--x-includes=${X11BASE}/include
-CONFIGURE_ENV+=		ac_cv_path_GZIP=${GZIP_CMD:Q}
-PLIST_SRC=		${WRKDIR}/PLIST PLIST
+PKG_SYSCONFSUBDIR=	crossfire
+
+PLIST_SRC=	${WRKDIR}/PLIST PLIST
+
+REPLACE_PYTHON+=	../maps/python/CFReputation/utils/gods2factions
+REPLACE_PYTHON+=	utils/cfdb_convert
+
+#PYTHON_VERSIONS_ACCEPTED=	39 # node.h is required
+BROKEN=		"Supports Python 3.9 only"
+
+BUILD_DEFS+=	VARBASE
+
+CHECK_PORTABILITY_SKIP+=	utils/get_release.in
 
 INSTALLATION_DIRS=	share/crossfire/arch
 INSTALLATION_DIRS+=	share/crossfire/maps
@@ -36,17 +47,10 @@ REPLACE_PERL+=	doc/scripts/makeps.pl
 REPLACE_PERL+=	doc/scripts/monster-extract.pl
 REPLACE_PERL+=	lib/adm/archsearch.pl
 REPLACE_PERL+=	lib/adm/collect_images.pl
-REPLACE_PERL+=	lib/adm/map_expand.pl
-REPLACE_PERL+=	lib/adm/mapslitter.pl
-REPLACE_PERL+=	lib/checkarch.pl
-REPLACE_PERL+=	lib/collect.pl
-REPLACE_PERL+=	lib/util.pl
-REPLACE_PERL+=	utils/metaserver.pl
 REPLACE_PERL+=	utils/player_dl.pl.in
-REPLACE_PERL+=	utils/metaserver.pl.in
 REPLACE_PERL+=	utils/mktable.script
-REPLACE_PERL+=	lib/adm/map_info
 # arch
+REPLACE_BASH+=	../arch/dev/png_recompress.sh
 REPLACE_CSH+=	../arch/dev/xpmtopng
 REPLACE_CSH+=	../arch/dev/merge.csh
 REPLACE_CSH+=	../arch/dev/scripts/updatearch
@@ -78,18 +82,21 @@ CONF_FILES+=	${EGDIR}/news ${PKG_SYSCONFDIR}/news
 CONF_FILES+=	${EGDIR}/rules ${PKG_SYSCONFDIR}/rules
 CONF_FILES+=	${EGDIR}/settings ${PKG_SYSCONFDIR}/settings
 
+SUBST_CLASSES+=		py3path
+SUBST_STAGE.py3path=	pre-configure
+SUBST_MESSAGE.py3path=	Fixing path to Python.
+SUBST_FILES.py3path=	configure
+SUBST_SED.py3path=	-e 's,"python3","python-${PYVERSSUFFIX}",g'
+
 post-install:
-	cd ${WRKDIR} && cp -R arch maps ${DESTDIR}${PREFIX}/share/crossfire
+	cd ${WRKDIR} && ${CP} -R arch maps ${DESTDIR}${PREFIX}/share/crossfire
 	cd ${DESTDIR}${PREFIX} && \
 		${FIND} share/crossfire/arch -type f -print >> ${WRKDIR}/PLIST
 	cd ${DESTDIR}${PREFIX} && \
 		${FIND} share/crossfire/maps -type f -print >> ${WRKDIR}/PLIST
 
-.include "options.mk"
-
-.include "../../graphics/png/buildlink3.mk"
+.include "../../graphics/gd/buildlink3.mk"
+.include "../../lang/python/application.mk"
 .include "../../textproc/libxslt/buildlink3.mk"
 .include "../../www/curl/buildlink3.mk"
-
-.include "../../lang/python/application.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,19 +1,20 @@
-# $NetBSD: Makefile,v 1.1 2016/09/17 02:34:01 mef Exp $
+# $NetBSD: Makefile,v 1.16 2026/07/16 19:01:43 wiz Exp $
 
 DISTNAME=	Net-FileMaker-0.064
 PKGNAME=	p5-${DISTNAME}
+PKGREVISION=	10
 CATEGORIES=	databases perl5
-MASTER_SITES=	http://search.cpan.org/CPAN/authors/id/S/SQ/SQUEEK/
+MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/S/SQ/SQUEEK/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/CPAN/authors/id/S/SQ/SQUEEK/
+HOMEPAGE=	https://metacpan.org/pod/Net::FileMaker
 COMMENT=	Perl Module to interact with FileMaker services
 LICENSE=	${PERL5_LICENSE}
 
 # for make test
-BUILD_DEPENDS+=p5-XML-Twig-[0-9]*:../../textproc/p5-XML-Twig
-BUILD_DEPENDS+=p5-DateTime-[0-9]*:../../time/p5-DateTime
-BUILD_DEPENDS+=p5-DateTime-Format-CLDR-[0-9]*:../../time/p5-DateTime-Format-CLDR
+TOOL_DEPENDS+=	p5-XML-Twig-[0-9]*:../../textproc/p5-XML-Twig
+TOOL_DEPENDS+=	p5-DateTime-[0-9]*:../../time/p5-DateTime
+TOOL_DEPENDS+=	p5-DateTime-Format-CLDR-[0-9]*:../../time/p5-DateTime-Format-CLDR
 
 PERL5_PACKLIST=	auto/Net/FileMaker/.packlist
 

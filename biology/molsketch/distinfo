@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.11 2025/10/11 16:17:00 pin Exp $
+
+BLAKE2s (Molsketch-0.8.4-src.tar.gz) = 691b677151d0e819fbc62fa8e3498b31e11067f26b5b4513580eae657995d8c7
+SHA512 (Molsketch-0.8.4-src.tar.gz) = 14f544c8fc30ee9b11ff056c248890ca33bbc02a19d93142ae0106539cbba73eae04ba3c6506df8a3e6d997ef4a1f75c7a3490467a2023cd32c20e186e8a0188
+Size (Molsketch-0.8.4-src.tar.gz) = 1855977 bytes

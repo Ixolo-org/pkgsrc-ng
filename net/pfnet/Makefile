@@ -1,9 +1,9 @@
-# $NetBSD: Makefile,v 1.20 2016/07/09 06:38:44 wiz Exp $
+# $NetBSD: Makefile,v 1.25 2022/06/28 11:35:18 wiz Exp $
 #
 
 DISTNAME=	fnet.pl-1.4
 PKGNAME=	pfnet-1.4
-PKGREVISION=	6
+PKGREVISION=	11
 CATEGORIES=	chat net
 MASTER_SITES=	${MASTER_SITE_LOCAL}
 

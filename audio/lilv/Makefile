@@ -1,62 +1,47 @@
-# $NetBSD: Makefile,v 1.5 2016/08/03 10:22:30 adam Exp $
+# $NetBSD: Makefile,v 1.58 2026/08/12 12:52:34 wiz Exp $
 
-DISTNAME=	lilv-0.20.0
+DISTNAME=	lilv-0.28.0
 PKGREVISION=	2
 CATEGORIES=	audio
-MASTER_SITES=	http://download.drobilla.net/
-EXTRACT_SUFX=	.tar.bz2
+MASTER_SITES=	https://download.drobilla.net/
+EXTRACT_SUFX=	.tar.xz
 
-MAINTAINER=	rodent@NetBSD.org
-HOMEPAGE=	http://drobilla.net/software/lilv/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://gitlab.com/lv2/lilv
 COMMENT=	C library to make the use of LV2 plugins as simple as possible
 LICENSE=	isc
 
-#BUILD_DEPENDS+=	swig-[0-9]*:../../devel/swig2 # python --bindings BROKEN
+USE_CXX_FEATURES=	c++11
+USE_LANGUAGES=		c c++
+USE_TOOLS+=		gsed pkg-config
+FORCE_CXX_STD=		c++11
 
-USE_LANGUAGES=	c c++
-USE_TOOLS+=	gsed pkg-config
+MESON_ARGS+=	-Dbindings_py=disabled
 
-PKGCONFIG_OVERRIDE+=	lilv.pc.in
-CONFIGURE_ENV+=		LV2_PATH=${BUILDLINK_PREFIX.lv2}/lib/lv2
-EGDIR=			share/examples/lilv
-CONF_FILES=		${EGDIR}/lilv ${PKG_SYSCONFDIR}/bash_completion.d/lilv
-INSTALLATION_DIRS+=	${PKG_SYSCONFDIR}/bash_completion.d ${EGDIR}
+CPPFLAGS.SunOS+=	-D__EXTENSIONS__
+
+PKGCONFIG_OVERRIDE_STAGE=	pre-install
+PKGCONFIG_OVERRIDE+=		output/meson-private/lilv-0.pc
 
 .include "../../mk/bsd.prefs.mk"
 
-PLIST_VARS+= lv2bench
-.if ${OPSYS} != "Darwin"
-# Darwin doesn't have CLOCK_GETTIME so it doesn't compile this
-PLIST.lv2bench=	yes
-.endif
+SUBST_CLASSES+=		sphinx
+SUBST_STAGE.sphinx=	pre-configure
+SUBST_FILES.sphinx=	doc/meson.build
+SUBST_MESSAGE.sphinx=	Fixing Python binary names.
+SUBST_SED.sphinx+=	-e "s,'sphinx-build','sphinx-build-${PYVERSSUFFIX}',"
+SUBST_SED.sphinx+=	-e "s,'sphinxygen','sphinxygen-${PYVERSSUFFIX}',"
 
 .include "options.mk"
 
-BUILD_OPTIONS=	${BUILD_DEBUG} ${BUILD_DOC} ${BUILD_TESTS} # --bindings BROKEN
-
-do-configure:
-	cd ${WRKSRC} && \
-		${SETENV} ${CONFIGURE_ENV} ${PYTHONBIN} ./waf configure \
-			--configdir=${PKG_SYSCONFDIR:Q} \
-			--destdir=${DESTDIR} --mandir=${PREFIX}/${PKGMANDIR} \
-				--default-lv2-path=${BUILDLINK_PREFIX.lv2}/lib/lv2 \
-					${BUILD_OPTIONS}
-do-build:
-	cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} ${PYTHONBIN} ./waf build
-
-do-install:
-	cd ${WRKSRC} && ${SETENV} ${INSTALL_ENV} ${PYTHONBIN} ./waf install
-	${INSTALL_DATA} ${WRKSRC}/utils/lilv.bash_completion \
-		${DESTDIR}${PREFIX}/${EGDIR}/lilv
-	${RM} ${DESTDIR}${PKG_SYSCONFDIR}/bash_completion.d/lilv
-
-BUILDLINK_API_DEPENDS.sratom+=	sratom>=0.4.0
-.include "../../converters/sratom/buildlink3.mk"
-BUILDLINK_API_DEPENDS.lv2+=	lv2>=1.8.0
+.include "../../audio/libsndfile/buildlink3.mk"
+BUILDLINK_API_DEPENDS.lv2+=	lv2>=1.18.0
 .include "../../audio/lv2/buildlink3.mk"
-BUILDLINK_API_DEPENDS.sord+=	sord>=0.12.0
-.include "../../textproc/sord/buildlink3.mk"
-BUILDLINK_API_DEPENDS.serd+=	serd>=0.14.0
+.include "../../converters/sratom/buildlink3.mk"
+.include "../../devel/meson/build.mk"
+.include "../../lang/python/tool.mk"
+BUILDLINK_API_DEPENDS.serd+=	serd>=0.30.10
 .include "../../textproc/serd/buildlink3.mk"
-.include "../../lang/python/application.mk"
+BUILDLINK_API_DEPENDS.sord+=	sord>=0.16.20
+.include "../../textproc/sord/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

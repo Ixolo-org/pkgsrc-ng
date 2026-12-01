@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2025/02/23 14:35:29 taca Exp $
+
+BLAKE2s (rex-ole-0.1.9.gem) = 5ce5c1bdd8142dd76253aaa7d36b7786b3e3779cb92a5fb5df7f6cb69a178fd2
+SHA512 (rex-ole-0.1.9.gem) = a7f17a7abb95dc39e5c1eaa47cf598dce29f3dfd39950d0622a33d27e66ecf20f68619d174d63e3930c89547f32601ff60dd29c183ebf1a3d2e15e4d7365cb39
+Size (rex-ole-0.1.9.gem) = 24576 bytes

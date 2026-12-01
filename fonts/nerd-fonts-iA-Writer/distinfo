@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.8 2026/08/23 08:31:45 wiz Exp $
+
+BLAKE2s (nerd-fonts/3.5.1/iA-Writer.tar.xz) = 8f2c92675218e527044e262fd74bbca81ae1a1e845e5eaa433e6a9e4bbd34a2c
+SHA512 (nerd-fonts/3.5.1/iA-Writer.tar.xz) = 54236acd07aeacf8ff36f7a5c30312458961c6d9bc767c42ed557c0a5bbe04f1904ec6ce5dd04ab6b35290ffc6bde5d5a0d5467e67211f5b91be0edef88ba82e
+Size (nerd-fonts/3.5.1/iA-Writer.tar.xz) = 4418088 bytes

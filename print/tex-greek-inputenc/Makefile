@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.1 2016/09/20 12:57:36 markd Exp $
+# $NetBSD: Makefile,v 1.4 2023/04/08 10:20:08 markd Exp $
 
 DISTNAME=	greek-inputenc
-PKGNAME=	tex-${DISTNAME}-1.6
-TEXLIVE_REV=	40613
+PKGNAME=	tex-${DISTNAME}-1.9
+TEXLIVE_REV=	66634
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/greek-inputenc
+HOMEPAGE=	https://ctan.org/pkg/greek-inputenc
 COMMENT=	Greek encoding support for inputenc
 LICENSE=	lppl-1.3c
 

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2015/11/03 03:28:29 agc Exp $
+$NetBSD: distinfo,v 1.11 2025/04/27 05:18:52 wiz Exp $
 
-SHA1 (Module-Runtime-0.014.tar.gz) = 04f24d17ee75860d1bd86325913cf6106ca63c92
-RMD160 (Module-Runtime-0.014.tar.gz) = c40e8ab43676acf6a6f3093b795923cf07294580
-SHA512 (Module-Runtime-0.014.tar.gz) = 5431d9aeb092bb357bafed4e4cf216e9eda4bbbdd0c27547a1729adbb2f6f5a114ac25580a814f2d07844d6b742b9df3ca8d5972668bcacab2f791d617c1d32b
-Size (Module-Runtime-0.014.tar.gz) = 17396 bytes
+BLAKE2s (Module-Runtime-0.018.tar.gz) = 298df0ff4189d4720ab06a4ccb56f4c1f8485a96a80e496b7808d736b949ffc8
+SHA512 (Module-Runtime-0.018.tar.gz) = 67dcf637576570c7ab92d0d0a54f61918b9102e7e53b077dfbfdd907e9377ecdb124ac62224372eb5dbf1c02fb07086c6d8458b73fe0a01dd23926c91b11898d
+Size (Module-Runtime-0.018.tar.gz) = 27428 bytes

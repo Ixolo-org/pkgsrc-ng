@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.42 2016/08/03 10:22:34 adam Exp $
+# $NetBSD: Makefile,v 1.92 2026/09/02 19:01:09 wiz Exp $
 #
 
 DISTNAME=	pidgin-libnotify-0.14
-PKGREVISION=	39
+PKGREVISION=	86
 CATEGORIES=	chat
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=gaim-libnotify/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://gaim-libnotify.sourceforge.net/
+HOMEPAGE=	https://gaim-libnotify.sourceforge.net/
 COMMENT=	Pidgin plugin that adds popup support
 LICENSE=	gnu-gpl-v3
 

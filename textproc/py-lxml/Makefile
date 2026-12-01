@@ -1,27 +1,44 @@
-# $NetBSD: Makefile,v 1.38 2016/08/22 14:01:35 wiz Exp $
+# $NetBSD: Makefile,v 1.133 2026/09/02 19:31:15 adam Exp $
 
-DISTNAME=	lxml-3.6.4
+DISTNAME=	lxml-6.1.3
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
-CATEGORIES=	textproc
-MASTER_SITES=	http://lxml.de/files/
-EXTRACT_SUFX=	.tgz
+CATEGORIES=	textproc python
+MASTER_SITES=	${MASTER_SITE_PYPI:=l/lxml/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://lxml.de/
+HOMEPAGE=	https://lxml.de/
 COMMENT=	Python binding for libxml2 and libxslt
 LICENSE=	modified-bsd
 
-# as of 3.6.1, two test failures on NetBSD, see
-# https://bugs.launchpad.net/lxml/+bug/1522052
-# third error in 3.6.1
-# https://bugs.launchpad.net/lxml/+bug/1608479
-TEST_TARGET=	test_inplace
+TOOL_DEPENDS+=	${PYPKGPREFIX}-cython>=3.2.9:../../devel/py-cython
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+TEST_DEPENDS+=	${PYPKGPREFIX}-cssselect>=0.7:../../textproc/py-cssselect
 
-.include "../../lang/python/egg.mk"
-BUILDLINK_API_DEPENDS.libxml2+=	libxml2>=2.7.8
+USE_CC_FEATURES=	c99
+
+# pycore_frame.h:134:5: error:
+# 'for' loop initial declarations are only allowed in C99 mode
+FORCE_C_STD=		gnu99
+
+# as of 5.3.0, tests only work if lxml is built in-tree
+# pkgsrc defaults to out-of-src-tree though
+#
+# to manually test:
+# make patch
+# cd ${WRKSRC}
+# python3.13 setup.py build_ext -i
+# python3.13 test.py
+
+# as of 6.0.0 this gives:
+# Ran 2003 tests in 5.956s
+
+PYTHON_VERSIONS_INCOMPATIBLE=	310 311
+
+.include "../../devel/zlib/buildlink3.mk"
+.include "../../lang/python/batteries-included.mk"
+.include "../../lang/python/wheel.mk"
+BUILDLINK_API_DEPENDS.libxml2+=	libxml2>=2.9.12
 .include "../../textproc/libxml2/buildlink3.mk"
-BUILDLINK_API_DEPENDS.libxslt+=	libxslt>=1.1.26
+BUILDLINK_API_DEPENDS.libxslt+=	libxslt>=1.1.34
 .include "../../textproc/libxslt/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"
-# needed for "make test" with python-3.x -- fixes first two errors noted above
-#MAKE_ENV+=     LC_ALL=en_US.UTF-8

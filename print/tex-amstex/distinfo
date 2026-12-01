@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 01:01:44 agc Exp $
+$NetBSD: distinfo,v 1.6 2025/05/07 20:32:39 markd Exp $
 
-SHA1 (tex-amstex-33736/amstex.tar.xz) = b3c671378b23c19076b8b481a150cb49373fd6a8
-RMD160 (tex-amstex-33736/amstex.tar.xz) = a3efaff1c6601612145f2bd0a9ce74ac048e2c77
-SHA512 (tex-amstex-33736/amstex.tar.xz) = 450bc98a3b3afa6a90ce00d32a742e5f26f7fa92c3c7b87b31304a841a35bc64232c64765e314337569d3c00a5b3c503e277b947a623df7b36c27926114f1cee
-Size (tex-amstex-33736/amstex.tar.xz) = 38036 bytes
+BLAKE2s (amstex.r73848.tar.xz) = 53a8af361187346cf7d8bdcd087b01e0661f1cdd604b85ed562748be151480e2
+SHA512 (amstex.r73848.tar.xz) = cb349e81c36d37769619b7d38a850aab5effa33c9069c791026dd53c86870dd0285eaabc422974133bdc9c2b6d248a5a37083323df6c1e4ce226fe868d0f6650
+Size (amstex.r73848.tar.xz) = 38380 bytes

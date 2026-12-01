@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.9 2026/05/27 04:23:35 adam Exp $
+
+BLAKE2s (libavif-1.4.2.tar.gz) = d00a418fbf41591ba945658f79b41b5115af0a4e3136eef5de5fc30aa08dc419
+SHA512 (libavif-1.4.2.tar.gz) = cbf31827884058acc54d3b1fa0f2059f022691609a76e0f913981d5b8c1be60f52069a25b61c888c09e963161d1f4c9bf692c0716ab0ee067a4ccaa4e36d9ce1
+Size (libavif-1.4.2.tar.gz) = 14665927 bytes

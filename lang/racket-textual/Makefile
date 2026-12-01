@@ -1,19 +1,17 @@
-# $NetBSD: Makefile,v 1.27 2016/04/06 12:39:37 joerg Exp $
+# $NetBSD: Makefile,v 1.50 2026/08/17 15:35:43 ktnb Exp $
 
-PKGNAME=	racket-minimal-6.4
-DISTNAME=	$(PKGNAME_NOREV)-src
-CATEGORIES=	lang
-MASTER_SITES_PLT=	http://download.racket-lang.org/installers/$(PKGVERSION_NOREV)/ \
-		http://www.eecs.northwestern.edu/racket/$(PKGVERSION_NOREV)/ \
-		http://www.cs.utah.edu/plt/installers/$(PKGVERSION_NOREV)/ \
-		http://mirror.informatik.uni-tuebingen.de/mirror/racket/$(PKGVERSION_NOREV)/ \
-		ftp://infogroep.be/pub/racket/installers/$(PKGVERSION_NOREV)/ \
-		http://russell.cs.bilgi.edu.tr/racket-installers/$(PKGVERSION_NOREV)/
-MASTER_SITES=	$(MASTER_SITES_PLT)
-EXTRACT_SUFX=	.tgz
+DISTNAME=		racket-minimal-9.3-src
+PKGNAME=		${DISTNAME:S/-src$//}
+CATEGORIES=		lang
+MASTER_SITES_PLT=	https://mirror.racket-lang.org/installers/${PKGVERSION_NOREV}/
+MASTER_SITES_PLT+=	https://www-old.cs.utah.edu/plt/installers/${PKGVERSION_NOREV}/
+# Pre-release:
+#MASTER_SITES_PLT=	http://pre-release.racket-lang.org/installers/
+MASTER_SITES=		${MASTER_SITES_PLT}
+EXTRACT_SUFX=		.tgz
 
-MAINTAINER=	asau@inbox.ru
-HOMEPAGE=	http://racket-lang.org/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://racket-lang.org/
 COMMENT=	Scheme-based dialect of Lisp
 LICENSE=	gnu-lgpl-v2
 
@@ -21,37 +19,60 @@ CONFLICTS+=	drscheme-[0-9]* mzscheme-[0-9]* racket-[0-9]*
 
 PATCHDIR=	${.CURDIR}/../../lang/racket/patches
 
-WRKSRC=		$(WRKDIR)/racket-$(PKGVERSION_NOREV)
+WRKSRC=		${WRKDIR}/racket-${PKGVERSION_NOREV}
 
-GNU_CONFIGURE=	yes
-CONFIGURE_DIRS=	src
-CONFIGURE_ARGS=	--enable-pthread
-USE_LANGUAGES=	c c++
-MAKE_JOBS_SAFE=	no
+GNU_CONFIGURE=		yes
+CONFIGURE_DIRS=		src
+CONFIGURE_ARGS=		--enable-pthread
+CONFIGURE_ARGS+=	--enable-curses
+CONFIGURE_ARGS+=	--enable-iconv
+CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR:Q}
+
+# On macOS, Racket insists that we choose between Unix-style or
+# Mac-style installation:
+#
+# ERROR: --prefix not allowed for a Mac OS build, unless either
+#          --enable-xonx is supplied (to create a Unix-style
+#            build), or
+#          --enable-macprefix is supplied (to allow a Mac-style
+#            installation, even though --prefix is normally used
+#            for Unix-style installations)
+CONFIGURE_ARGS.Darwin+=	--enable-xonx
+
+USE_LANGUAGES=		c c++
+USE_TOOLS+=		pkg-config gmake
+USE_TOOLS.NetBSD+=	paxctl
+MAKE_JOBS_SAFE=		no
 UNLIMIT_RESOURCES=	datasize
 OVERRIDE_DIRDEPTH=	3
+CONFIGURE_ENV.NetBSD+=	PAXCTL=${TOOLS_PLATFORM.paxctl:Q}
+PLIST_SUBST+=		PREFIX=${PREFIX:Q}
 
+CPPFLAGS.SunOS+=	-D_POSIX_PTHREAD_SEMANTICS
 LDFLAGS.DragonFly+=	-rdynamic
 
-CHECK_INTERPRETER_SKIP=	lib/racket/collects/meta/build/sitemap/setup.py \
-			lib/racket/collects/meta/build/sitemap/sitemap_gen.py \
-			lib/racket/collects/meta/build/sitemap/test_sitemap_gen.py
+# REPLACE_INTERPRETER+=	racket
+# REPLACE.racket.old=	.*racket
+# REPLACE.racket.new=	${PREFIX}/bin/racket
+# REPLACE_FILES.racket=	${REPLACE_RACKET}
 
-CHECK_INTERPRETER_SKIP+=	lib/racket/collects/tests/jpr/mon-script.ss
-
-.for f in use-c-printf.rkt use-crypt.rkt use-esd.rkt use-magick.rkt use-sndfile.rkt use-tcl.rkt use-xmmsctrl.rkt use-xosd.rkt
-REPLACE_RACKET+=	collects/ffi/examples/${f}
-.endfor
-
-REPLACE_INTERPRETER+=	racket
-REPLACE.racket.old=	.*racket
-REPLACE.racket.new=	$(LOCALBASE)/bin/racket
-REPLACE_FILES.racket=	$(REPLACE_RACKET)
+EGDIR=			share/examples/racket
+INSTALLATION_DIRS+=	${EGDIR}
+OWN_DIRS+=		${PKG_SYSCONFDIR}/racket
+CONF_FILES+=		${EGDIR}/config.rktd \
+			${PKG_SYSCONFDIR}/racket/config.rktd
 
 post-install:
-	$(RM) -f $(DESTDIR)$(PREFIX)/lib/racket/collects/racket/draw/unsafe/png.rkt.orig
-	$(RM) -f $(DESTDIR)$(PREFIX)/lib/racket/collects/racket/draw/unsafe/jpeg.rkt.orig
+	${MV} -f ${DESTDIR:Q}${PKG_SYSCONFDIR:Q}/racket/config.rktd \
+		${DESTDIR:Q}${PREFIX:Q}/${EGDIR:Q}
+
+PRINT_PLIST_AWK+=	{ sub(/${PREFIX:S,/,\\/,g}/, "$${PREFIX}") }
+
+.include "../../converters/libiconv/buildlink3.mk"
+.include "../../devel/libffi/buildlink3.mk"
 
 PTHREAD_AUTO_VARS=	yes
 .include "../../mk/pthread.buildlink3.mk"
+.include "../../mk/terminfo.buildlink3.mk"
+.include "../../mk/curses.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

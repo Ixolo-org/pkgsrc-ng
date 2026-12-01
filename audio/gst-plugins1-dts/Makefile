@@ -1,9 +1,15 @@
-# $NetBSD: Makefile,v 1.2 2014/08/08 21:31:06 wiz Exp $
+# $NetBSD: Makefile,v 1.8 2026/09/02 19:00:50 wiz Exp $
 
-GST_PLUGINS1_NAME=	dts
-GST_PLUGINS1_DIRS=	ext/dts
+PKGNAME=	${DISTNAME:S/plugins/plugins1/:S/-bad/-dts/}
+PKGREVISION=	1
+CATEGORIES=	audio gnome
+
+COMMENT=	Open source multimedia framework - DTS plugin
+
+GST_EXT_BUILD=	# defined
+GST_PLUGINS+=	gpl
+GST_PLUGINS+=	dts
 
 .include "../../multimedia/gst-plugins1-bad/Makefile.common"
-
 .include "../../audio/libdca/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

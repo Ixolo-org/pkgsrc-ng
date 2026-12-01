@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.8 2024/12/29 09:28:48 adam Exp $
+
+BLAKE2s (jaraco_path-3.7.2.tar.gz) = eb40b4bf69871dce11b36b07dd1e176cad599cb3999894f9353516c8441a0ae2
+SHA512 (jaraco_path-3.7.2.tar.gz) = 7869308504601368ef94c414e4d0c19d6115dccbb0d50b5287a15d3d31948c93ccfd01db71c95d534f670fdf61b2e2c00deb873ee1e81b7f6bc1bdf0d3a1f9a9
+Size (jaraco_path-3.7.2.tar.gz) = 12360 bytes

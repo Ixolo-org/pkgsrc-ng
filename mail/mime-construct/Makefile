@@ -1,8 +1,8 @@
-# $NetBSD: Makefile,v 1.9 2016/07/09 06:38:30 wiz Exp $
+# $NetBSD: Makefile,v 1.19 2026/07/16 19:04:00 wiz Exp $
 #
 
-DISTNAME=	mime-construct-1.10
-PKGREVISION=	7
+DISTNAME=	mime-construct-1.11
+PKGREVISION=	5
 CATEGORIES=	mail
 MASTER_SITES=	http://www.argon.org/~roderick/
 

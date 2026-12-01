@@ -1,0 +1,6 @@
+$NetBSD: distinfo,v 1.2 2024/01/24 23:49:00 adam Exp $
+
+BLAKE2s (unrardll-0.1.7.tar.gz) = a21b6bb0645b7bb99aed250681f44fc56b0cb88687c64d66cbc01447bcda192c
+SHA512 (unrardll-0.1.7.tar.gz) = 23da519c37e52e5cc032d119d1b723c0f4b4ec2c8a08b8ec24a193395d5530780c65a1c20f69aa58f6976ea5e7481c11b92a472cfbce8c477af14673be2189fc
+Size (unrardll-0.1.7.tar.gz) = 10780032 bytes
+SHA1 (patch-src_unrardll_wrapper.cpp) = 433fdae1f60c8340e97efa91b57c93529693838c

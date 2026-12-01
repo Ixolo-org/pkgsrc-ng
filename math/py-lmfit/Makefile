@@ -1,18 +1,26 @@
-# $NetBSD: Makefile,v 1.1 2016/09/16 15:20:31 prlw1 Exp $
+# $NetBSD: Makefile,v 1.28 2026/06/28 15:41:29 wiz Exp $
 
-DISTNAME=	lmfit-0.9.5
+DISTNAME=	lmfit-1.3.4
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
-CATEGORIES=	math
+CATEGORIES=	math python
 MASTER_SITES=	${MASTER_SITE_PYPI:=l/lmfit/}
 
 MAINTAINER=	prlw1@cam.ac.uk
-HOMEPAGE=	https://pypi.python.org/pypi/lmfit/
+HOMEPAGE=	https://lmfit.github.io/lmfit-py/
 COMMENT=	Least-squares minimization with bounds and constraints
 LICENSE=	modified-bsd
 
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools_scm>=6.2:../../devel/py-setuptools_scm
+DEPENDS+=	${PYPKGPREFIX}-asteval>=1.0:../../math/py-asteval
+DEPENDS+=	${PYPKGPREFIX}-dill>=0.3.4:../../textproc/py-dill
+DEPENDS+=	${PYPKGPREFIX}-numpy>=1.24:../../math/py-numpy
+DEPENDS+=	${PYPKGPREFIX}-scipy>=1.10.0:../../math/py-scipy
+DEPENDS+=	${PYPKGPREFIX}-uncertainties>=3.2.2:../../math/py-uncertainties
+
 USE_LANGUAGES=	# none
 
-DEPENDS+=	${PYPKGPREFIX}-scipy-[0-9]*:../../math/py-scipy
+PYTHON_VERSIONS_INCOMPATIBLE=	310 311
 
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

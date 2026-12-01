@@ -1,17 +1,22 @@
-# $NetBSD: Makefile,v 1.3 2016/06/26 12:17:14 kamil Exp $
+# $NetBSD: Makefile,v 1.12 2026/09/07 04:54:54 adam Exp $
 
-DISTNAME=	nanomsg-1.0.0
-PKGREVISION=	1
+DISTNAME=	nanomsg-1.2.5
 CATEGORIES=	net
 MASTER_SITES=	${MASTER_SITE_GITHUB:=nanomsg/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://nanomsg.org/
+HOMEPAGE=	https://nanomsg.org/
 COMMENT=	Scalability protocols library
 LICENSE=	x11
 
-USE_CMAKE=	yes
+USE_LANGUAGES=	c
+
+TEST_ENV+=	LD_LIBRARY_PATH=${WRKSRC}/${CMAKE_BUILD_DIR}
+# For Darwin
+TEST_ENV+=	DYLD_LIBRARY_PATH=${WRKSRC}/${CMAKE_BUILD_DIR}
+TEST_TARGET=	test
 
 PKGCONFIG_OVERRIDE+=	src/pkgconfig.in
 
+.include "../../devel/cmake/build.mk"
 .include "../../mk/bsd.pkg.mk"

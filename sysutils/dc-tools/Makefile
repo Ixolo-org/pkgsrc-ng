@@ -1,34 +1,35 @@
-# $NetBSD: Makefile,v 1.13 2016/07/08 08:30:30 abs Exp $
+# $NetBSD: Makefile,v 1.17 2020/01/26 17:32:09 rillig Exp $
 
 DISTNAME=	dc-tools-1.6
+PKGREVISION=	1
 CATEGORIES=	sysutils
-MASTER_SITES=	http://mc.pp.se/dc/files/ \
-		https://github.com/abs0/dc-burn-netbsd/archive/
+MASTER_SITES=	http://mc.pp.se/dc/files/
+MASTER_SITES+=	https://github.com/abs0/dc-burn-netbsd/archive/
 DIST_SUBDIR=	dc-tools
 DISTFILES=	makeip.tar.gz scramble.c ip_slave.tar.gz serial_slave.tar.gz \
 		${DCBURN_DISTFILE}
 
 MAINTAINER=	abs@absd.org
-HOMEPAGE=	http://mc.pp.se/dc/sw.html
+HOMEPAGE=	https://mc.pp.se/dc/sw.html
 COMMENT=	Dreamcast bootable CDs tools (mainly from Marcus Comstedt)
 #LICENSE=	# TODO: (see mk/license.mk)
 
-DCBURN_TAG=	1.6
-DCBURN_DISTFILE=${DCBURN_TAG}.tar.gz
+DCBURN_TAG=		1.6
+DCBURN_DISTFILE=	${DCBURN_TAG}.tar.gz
 
 DEPENDS+=	cdrtools>=2.01:../../sysutils/cdrtools
 
 # The filenames in the _slave.tar.gz files overlap
 EXTRACT_CMD=	${CP} ${DISTDIR}/${DIST_SUBDIR}/scramble.c ${WRKSRC} && \
-	${TAR} -xzf ${DISTDIR}/${DIST_SUBDIR}/makeip.tar.gz && \
-	${TAR} -xzf ${DISTDIR}/${DIST_SUBDIR}/${DCBURN_DISTFILE} && \
-	mkdir ip && \
-	${TAR} -xzf ${DISTDIR}/${DIST_SUBDIR}/ip_slave.tar.gz -C ip && \
-	mkdir serial && \
-	${TAR} -xzf ${DISTDIR}/${DIST_SUBDIR}/serial_slave.tar.gz -C serial
+		${TAR} -xzf ${DISTDIR}/${DIST_SUBDIR}/makeip.tar.gz && \
+		${TAR} -xzf ${DISTDIR}/${DIST_SUBDIR}/${DCBURN_DISTFILE} && \
+		mkdir ip && \
+		${TAR} -xzf ${DISTDIR}/${DIST_SUBDIR}/ip_slave.tar.gz -C ip && \
+		mkdir serial && \
+		${TAR} -xzf ${DISTDIR}/${DIST_SUBDIR}/serial_slave.tar.gz -C serial
 
 SUBST_CLASSES+=		IP_TMPL
-SUBST_STAGE.IP_TMPL=	post-patch
+SUBST_STAGE.IP_TMPL=	pre-configure
 SUBST_FILES.IP_TMPL=	makeip.c
 SUBST_SED.IP_TMPL=	-e "s|"IP.TMPL"|"${PREFIX}/share/dc-tools/IP.TMPL"|"
 SUBST_MESSAGE.IP_TMPL=	Update path to IP.TMPL
@@ -47,8 +48,8 @@ NO_SRC_ON_FTP=		${RESTRICTED}
 NO_BIN_ON_FTP=		${RESTRICTED}
 
 do-build:
-	cd ${WRKSRC} && ${CC} ${CFLAGS} -o dc-makeip makeip.c
-	cd ${WRKSRC} && ${CC} ${CFLAGS} -o dc-scramble scramble.c
+	cd ${WRKSRC} && ${CC} ${CFLAGS} ${LDFLAGS} -o dc-makeip makeip.c
+	cd ${WRKSRC} && ${CC} ${CFLAGS} ${LDFLAGS} -o dc-scramble scramble.c
 
 do-install:
 	${INSTALL_PROGRAM} ${WRKSRC}/dc-makeip ${DESTDIR}${PREFIX}/bin

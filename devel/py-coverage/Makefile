@@ -1,29 +1,31 @@
-# $NetBSD: Makefile,v 1.10 2016/08/28 15:48:29 wiz Exp $
+# $NetBSD: Makefile,v 1.95 2026/09/02 07:30:00 adam Exp $
 
-DISTNAME=	coverage-4.0.2
+DISTNAME=	coverage-7.16.0
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
 CATEGORIES=	devel python
 MASTER_SITES=	${MASTER_SITE_PYPI:=c/coverage/}
 
 MAINTAINER=	kamel.derouiche@gmail.com
-HOMEPAGE=	http://nedbatchelder.com/code/coverage/
+HOMEPAGE=	https://coverage.readthedocs.io/
 COMMENT=	Python module that measures code coverage for Python
-LICENSE=	modified-bsd
+LICENSE=	apache-2.0
 
-BUILD_DEPENDS+=	${PYPKGPREFIX}-nose-[0-9]*:../../devel/py-nose
-BUILD_DEPENDS+=	${PYPKGPREFIX}-mock-[0-9]*:../../devel/py-mock
-BUILD_DEPENDS+=	${PYPKGPREFIX}-greenlet-[0-9]*:../../devel/py-greenlet
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+TEST_DEPENDS+=	${PYPKGPREFIX}-flaky>=3.7.0:../../devel/py-flaky
+TEST_DEPENDS+=	${PYPKGPREFIX}-hypothesis>=4.57.1:../../devel/py-hypothesis
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-xdist>=1.34.0:../../devel/py-test-xdist
 
-USE_LANGUAGES=	c
-
-post-extract:
-	${CHMOD} +r ${WRKSRC}/coverage.egg-info/*
+.include "../../lang/python/pyversion.mk"
+.if ${PYTHON_VERSION} < 311
+DEPENDS+=	${PYPKGPREFIX}-tomli>=0:../../textproc/py-tomli
+.endif
 
 post-install:
-	${RM} ${DESTDIR}${PREFIX}/bin/coverage
+	${RM} -f ${DESTDIR}${PREFIX}/bin/coverage ${DESTDIR}${PREFIX}/bin/coverage3
 
-do-test:
-	cd ${WRKSRC} && nosetests-${PYVERSSUFFIX}
+# Testing: AssertionError: assert None
+# 'fixed' by running as root, needs to find a writeable directory
 
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/batteries-included.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

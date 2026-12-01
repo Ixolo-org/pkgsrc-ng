@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.8 2013/10/18 11:41:18 bsiegert Exp $
+# $NetBSD: Makefile,v 1.10 2024/03/01 06:34:45 kim Exp $
 #
 
 DISTNAME=		mit-scheme-7.7.1-ix86-gnu-linux
 PKGNAME=		mit-scheme-bin-7.7.1
 CATEGORIES=		lang
-MASTER_SITES=		http://ftp.gnu.org/gnu/mit-scheme/stable.pkg/7.7.1/
+MASTER_SITES=		${MASTER_SITE_GNU:=mit-scheme/stable.pkg/7.7.1/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.gnu.org/software/mit-scheme/
+HOMEPAGE=		https://www.gnu.org/software/mit-scheme/
 COMMENT=		MIT/GNU Scheme (Linux binary)
 
 EMUL_PLATFORMS=		linux-i386

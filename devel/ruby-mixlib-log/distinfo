@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 03:29:25 agc Exp $
+$NetBSD: distinfo,v 1.11 2025/05/17 06:40:20 taca Exp $
 
-SHA1 (mixlib-log-1.6.0.gem) = b9ea96a598f0725c146f41987436056d92023167
-RMD160 (mixlib-log-1.6.0.gem) = 0d3163d26111099a7018d9449b524ac97aec5c78
-SHA512 (mixlib-log-1.6.0.gem) = 59103c7bc5383a30a393b290ae293a210d15c072a85a9085189c4697345469d251a32528cad963378458b16acf9c0cf1bd452afb90b989c13a3e024778141c2a
-Size (mixlib-log-1.6.0.gem) = 12288 bytes
+BLAKE2s (mixlib-log-3.2.3.gem) = 46f91840c456b65effc3893d7d71d15377515a315934e0d8ccd4c6dbb9d3b95d
+SHA512 (mixlib-log-3.2.3.gem) = 2a4f4a85b2b2e0b59d1d9dede9675fbc118a4db9028d840440b9dbdff3b9ff18e3bb57c5f1006b16dad02f5d1fd1b06da6ac9d54508f25d528cdb4e6645ee848
+Size (mixlib-log-3.2.3.gem) = 12288 bytes

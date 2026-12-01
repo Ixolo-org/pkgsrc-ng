@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.1 2016/09/19 14:36:01 wiz Exp $
+# $NetBSD: Makefile,v 1.4 2023/04/01 11:32:03 markd Exp $
 
 DISTNAME=	ifoddpage.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-1.1
-TEXLIVE_REV=	40726
+PKGNAME=	tex-${DISTNAME:S/./-/}-1.2
+TEXLIVE_REV=	64967
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/ifoddpage
+HOMEPAGE=	https://ctan.org/pkg/ifoddpage
 COMMENT=	Documentation for tex-ifoddpage
 LICENSE=	lppl-1.3c
 

@@ -1,4 +1,4 @@
-# $NetBSD: Makefile.common,v 1.5 2014/12/03 14:08:40 joerg Exp $
+# $NetBSD: Makefile.common,v 1.10 2025/11/17 11:01:25 wiz Exp $
 # used by archivers/heirloom-tar/Makefile
 # used by devel/heirloom-common/Makefile
 # used by devel/heirloom-getopt/Makefile
@@ -113,7 +113,7 @@
 DISTNAME=	heirloom-${HEIRLOOM_VER}
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=heirloom/}
 EXTRACT_SUFX=	.tar.bz2
-HOMEPAGE=	http://heirloom.sourceforge.net/
+HOMEPAGE=	https://heirloom.sourceforge.net/
 MAINTAINER=	cheusov@NetBSD.org
 COMMENT?=	Collection of standard Unix utilities (${PKGBASE:S/heirloom-//})
 
@@ -133,8 +133,6 @@ PLIST_SUBST+=	HLROOT=${HLROOT}
 .include "../../mk/bsd.prefs.mk"
 
 CFLAGS.Linux+=		-D_GNU_SOURCE -D_FILE_OFFSET_BITS=64L
-CFLAGS.Interix+=	-Dstrtoll=strtol -Dstrtoull=strtoul
-CFLAGS.Interix+=	-Dintptr_t=int -Datoll=atol -Dinitgroups="(0)"
 
 .if ${NEED_LIBKVM:U0}
 LDFLAGS.NetBSD+=	-lkvm
@@ -155,7 +153,7 @@ LCRYPT=
 .endif
 
 .if ${NEED_LIBCURSES:U0}
-LCURS=-lcurses
+LCURS=	-lcurses
 
 .  if ${OPSYS} == "NetBSD"
 CFLAGS+=	-DUSE_TERMCAP

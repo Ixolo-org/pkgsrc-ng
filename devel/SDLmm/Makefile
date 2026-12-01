@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.17 2015/04/25 14:20:32 tnn Exp $
+# $NetBSD: Makefile,v 1.21 2025/11/17 11:00:33 wiz Exp $
 #
 
 DISTNAME=	SDLmm-0.1.8
-PKGREVISION=	7
+PKGREVISION=	8
 CATEGORIES=	devel
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=sdlmm/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://sdlmm.sourceforge.net/
+HOMEPAGE=	https://sdlmm.sourceforge.net/
 COMMENT=	C++ Wrapper for the Simple DirectMedia Layer
 
 GNU_CONFIGURE=	YES

@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.13 2016/03/05 11:27:44 jperkin Exp $
-#
+# $NetBSD: Makefile,v 1.57 2026/05/14 16:40:39 ryoon Exp $
 
-DISTNAME=	ecore-1.7.7
-PKGREVISION=	2
+DISTNAME=	ecore-1.7.10
+PKGREVISION=	24
 CATEGORIES=	devel
-MASTER_SITES=	http://download.enlightenment.org/releases/
+MASTER_SITES=	https://download.enlightenment.org/att/releases/
 EXTRACT_SUFX=	.tar.bz2
 
-MAINTAINER=	joerg@NetBSD.org
-HOMEPAGE=	http://enlightenment.org/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://enlightenment.org/
 COMMENT=	Event Abstraction and Modular Convenience Library
 LICENSE=	2-clause-bsd
 
@@ -16,9 +15,7 @@ GNU_CONFIGURE=	yes
 USE_LIBTOOL=	yes
 USE_TOOLS+=	pkg-config
 
-CONFIGURE_ARGS+=	--disable-ecore-directfb \
-			--enable-ecore-desktop \
-			--disable-ecore-evas-sdl
+CONFIGURE_ARGS+=	--disable-ecore-directfb
 
 # Explicitly disable epoll/inotify on illumos, provided for Linux compat only.
 CONFIGURE_ARGS.SunOS+=	--disable-epoll
@@ -42,7 +39,6 @@ post-install:
 .include "../../x11/libXcursor/buildlink3.mk"
 .include "../../x11/libXdamage/buildlink3.mk"
 .include "../../x11/libXinerama/buildlink3.mk"
-.include "../../x11/libXp/buildlink3.mk"
 .include "../../x11/libXrandr/buildlink3.mk"
 .include "../../x11/libXrender/buildlink3.mk"
 .include "../../x11/libXtst/buildlink3.mk"

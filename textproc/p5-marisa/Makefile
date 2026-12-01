@@ -1,9 +1,9 @@
-# $NetBSD: Makefile,v 1.4 2016/06/08 19:24:47 wiz Exp $
+# $NetBSD: Makefile,v 1.15 2026/07/16 19:05:30 wiz Exp $
 
+PKGREVISION= 5
 .include "../../textproc/marisa/Makefile.common"
 
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	3
 CATEGORIES+=	perl5
 
 COMMENT=	MARISA perl module

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/11/03 20:56:56 agc Exp $
+$NetBSD: distinfo,v 1.17 2026/09/06 11:02:50 markd Exp $
 
-SHA1 (kshisen-4.14.3.tar.xz) = c65e667485262df0f299949508d9df9c2c1f8072
-RMD160 (kshisen-4.14.3.tar.xz) = 1670e07287baf366b9af3e91395bcd1fa433a976
-SHA512 (kshisen-4.14.3.tar.xz) = fb6ef71d9a215496fc2d30fae133bf4aa1983f766e18d1e0e92cf3761219057331a8faf0fe3c0874627e846f72e766d348b933a1f7704ffd6298ad79b31c12db
-Size (kshisen-4.14.3.tar.xz) = 136012 bytes
+BLAKE2s (kshisen-26.08.0.tar.xz) = 619d6e49d0615b78cf2265d1ade41ec11af0cabcf7317787db9a655cd1ccd64d
+SHA512 (kshisen-26.08.0.tar.xz) = f250be9fef68ec265f0743ad0531ac2781ae86ce128daefc6ea8334e158a0c33c8705b584a797c9015dd554cff7ff44e458191e29a577d4300004ae9dd076c39
+Size (kshisen-26.08.0.tar.xz) = 975696 bytes

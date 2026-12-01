@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.8 2013/03/02 20:33:29 wiz Exp $
+# $NetBSD: Makefile,v 1.11 2021/06/23 20:33:13 nia Exp $
 
 DISTNAME=	barnyard-0.2.0
-PKGREVISION=	3
+PKGREVISION=	5
 CATEGORIES=	net
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=barnyard/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.snort.org/
+HOMEPAGE=	https://www.snort.org/
 COMMENT=	Fast output system for snort
 
 GNU_CONFIGURE=		YES

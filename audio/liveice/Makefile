@@ -1,18 +1,18 @@
-# $NetBSD: Makefile,v 1.20 2015/08/18 07:31:02 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.24 2026/07/13 04:19:06 wiz Exp $
 
 DISTNAME=	liveice
 PKGNAME=	liveice-0.20001121
 PKGREVISION=	3
 CATEGORIES=	audio
-MASTER_SITES=	http://star.arm.ac.uk/~spm/software/
+MASTER_SITES=	#
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://star.arm.ac.uk/~spm/software/liveice.html
+#HOMEPAGE=	http://star.arm.ac.uk/~spm/software/liveice.html
 COMMENT=	Source client for Icecast
+LICENSE=	gnu-gpl-v2
 
 DEPENDS+=	mpg123-1.*:../../audio/mpg123
-DEPENDS+=	lame-3.*:../../audio/lame
+DEPENDS+=	lame>=3:../../audio/lame
 DEPENDS+=	tk>=8.0:../../x11/tk
 
 GNU_CONFIGURE=	YES

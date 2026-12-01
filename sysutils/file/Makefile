@@ -1,19 +1,23 @@
-# $NetBSD: Makefile,v 1.39 2016/06/16 15:27:49 fhajny Exp $
+# $NetBSD: Makefile,v 1.51 2022/08/16 12:46:39 wiz Exp $
 
-DISTNAME=		file-5.28
+DISTNAME=		file-5.42
 CATEGORIES=		sysutils
-MASTER_SITES=		ftp://ftp.astron.com/pub/file/
+MASTER_SITES=		http://ftp.astron.com/pub/file/
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.darwinsys.com/file/
+HOMEPAGE=		https://www.darwinsys.com/file/
 COMMENT=		Tool for determining file type
 LICENSE=		2-clause-bsd
 
-USE_LIBTOOL=		YES
-
-GNU_CONFIGURE=		YES
+USE_LIBTOOL=		yes
+GNU_CONFIGURE=		yes
 CONFIGURE_ARGS+=	--enable-fsect-man5
 CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR:Q}
+
+SUBST_CLASSES+=		paths
+SUBST_STAGE.paths=	pre-configure
+SUBST_FILES.paths=	magic/myfile
+SUBST_VARS.paths=	SH
 
 MESSAGE_SUBST+=		PKG_SYSCONFDIR=${PKG_SYSCONFDIR}
 
@@ -34,5 +38,4 @@ BUILDLINK_TRANSFORM+=	rm:-Wunused-parameter
 CFLAGS.AIX+=	-D_LINUX_SOURCE_COMPAT
 
 .include "../../devel/zlib/buildlink3.mk"
-
 .include "../../mk/bsd.pkg.mk"

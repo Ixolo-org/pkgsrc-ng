@@ -1,22 +1,87 @@
-$NetBSD: patch-src_ProcessInfo.cpp,v 1.3 2014/11/13 10:53:49 markd Exp $
+$NetBSD: patch-src_ProcessInfo.cpp,v 1.7 2025/12/21 20:19:56 markd Exp $
 
---- src/ProcessInfo.cpp.orig	2014-11-01 04:17:02.000000000 +0000
+NetBSD support and QT fixes.
+
+--- src/ProcessInfo.cpp.orig	2025-10-31 21:34:06.000000000 +0000
 +++ src/ProcessInfo.cpp
-@@ -1012,6 +1012,171 @@ private:
-         }
+@@ -889,6 +889,227 @@ private:
      }
  };
+ 
 +#elif defined(Q_OS_NETBSD)
 +class NetBSDProcessInfo : public UnixProcessInfo
 +{
 +public:
-+    NetBSDProcessInfo(int pid, bool env) :
-+        UnixProcessInfo(pid,env)
++    explicit NetBSDProcessInfo(int pid)
++        : UnixProcessInfo(pid)
 +    {
 +    }
 +
 +private:
-+    virtual bool readProcInfo(int pid)
++    bool readProcessName(int aPid) override
++    {
++        // indicies of various fields within the process status file which
++        // contain various information about the process
++        const int PROCESS_NAME_FIELD = 0;
++
++        QString processNameString;
++
++        // read process status file ( /proc/<pid/status )
++        //
++        // the expected file format is a list of fields separated by spaces, using
++        // parenthesies to escape fields such as the process name which may itself contain
++        // spaces:
++        //
++        // FIELD FIELD (FIELD WITH SPACES) FIELD FIELD
++        //
++        QFile processInfo( QStringLiteral("/proc/%1/status").arg(aPid) );
++        if ( processInfo.open(QIODevice::ReadOnly) )
++        {
++           QTextStream stream(&processInfo);
++            QString data = stream.readAll();
++
++            int stack = 0;
++            int field = 0;
++            int pos = 0;
++
++            while (pos < data.count()) {
++                QChar c = data[pos];
++
++                if ( c == QLatin1Char('(')) {
++                    stack++;
++                } else if ( c == QLatin1Char(')')) {
++                    stack--;
++                } else if ( stack == 0 && c == QLatin1Char(' ')) {
++                    field++;
++                } else {
++                    switch ( field )
++                    {
++                        case PROCESS_NAME_FIELD:
++                            processNameString.append(c);
++                            break;
++                    }
++                }
++
++                pos++;
++            }
++        }
++        else
++        {
++            setFileError( processInfo.error() );
++            return false;
++        }
++
++        // check that data was read successfully
++        bool ok = false;
++
++        if (!processNameString.isEmpty())
++            setName(processNameString);
++
++        return ok;
++    }
++
++private:
++    bool readProcInfo(int aPid) override
 +    {
 +        // indicies of various fields within the process status file which
 +        // contain various information about the process
@@ -38,7 +103,7 @@ $NetBSD: patch-src_ProcessInfo.cpp,v 1.3 2014/11/13 10:53:49 markd Exp $
 +        //
 +        // FIELD FIELD (FIELD WITH SPACES) FIELD FIELD
 +        //
-+        QFile processInfo( QString("/proc/%1/status").arg(pid) );
++        QFile processInfo( QStringLiteral("/proc/%1/status").arg(aPid) );
 +        if ( processInfo.open(QIODevice::ReadOnly) )
 +        {
 +            QTextStream stream(&processInfo);
@@ -48,18 +113,16 @@ $NetBSD: patch-src_ProcessInfo.cpp,v 1.3 2014/11/13 10:53:49 markd Exp $
 +            int field = 0;
 +            int pos = 0;
 +
-+            while (pos < data.count())
-+            {
++            while (pos < data.count()) {
 +                QChar c = data[pos];
 +
-+                if ( c == '(' )
++                if ( c == QLatin1Char('(')) {
 +                    stack++;
-+                else if ( c == ')' )
++                } else if ( c == QLatin1Char(')')) {
 +                    stack--;
-+                else if ( stack == 0 && c == ' ' )
++                } else if ( stack == 0 && c == QLatin1Char(' ')) {
 +                    field++;
-+                else
-+                {
++                } else {
 +                    switch ( field )
 +                    {
 +                        case PARENT_PID_FIELD:
@@ -110,26 +173,26 @@ $NetBSD: patch-src_ProcessInfo.cpp,v 1.3 2014/11/13 10:53:49 markd Exp $
 +            setName(processNameString);
 +
 +        // update object state
-+        setPid(pid);
++        setPid(aPid);
 +
 +        return ok;
 +    }
 +
-+    virtual bool readArguments(int pid)
++    bool readArguments(int aPid) override
 +    {
 +        // read command-line arguments file found at /proc/<pid>/cmdline
 +        // the expected format is a list of strings delimited by null characters,
 +        // and ending in a double null character pair.
 +
-+        QFile argumentsFile( QString("/proc/%1/cmdline").arg(pid) );
++        QFile argumentsFile( QStringLiteral("/proc/%1/cmdline").arg(aPid) );
 +        if ( argumentsFile.open(QIODevice::ReadOnly) )
 +        {
 +            QTextStream stream(&argumentsFile);
-+            QString data = stream.readAll();
++            const QString &data = stream.readAll();
 +
-+            QStringList argList = data.split( QChar('\0') );
++            const QStringList &argList = data.split( QLatin1Char('\0') );
 +
-+            foreach ( const QString &entry , argList )
++            for ( const QString &entry : argList )
 +            {
 +                if (!entry.isEmpty())
 +                    addArgument(entry);
@@ -143,9 +206,9 @@ $NetBSD: patch-src_ProcessInfo.cpp,v 1.3 2014/11/13 10:53:49 markd Exp $
 +        return true;
 +    }
 +
-+    virtual bool readCurrentDir(int pid)
++    bool readCurrentDir(int aPid) override
 +    {
-+        QFileInfo info( QString("/proc/%1/cwd").arg(pid) );
++        QFileInfo info( QStringLiteral("/proc/%1/cwd").arg(aPid) );
 +
 +        const bool readable = info.isReadable();
 +
@@ -164,22 +227,51 @@ $NetBSD: patch-src_ProcessInfo.cpp,v 1.3 2014/11/13 10:53:49 markd Exp $
 +            return false;
 +        }
 +    }
++};
 +
-+    virtual bool readEnvironment(int pid)
-+    {
-+        // Not supported in NetBSD
-+        return true;
-+    }
-+} ;
- #endif
+ #elif defined(Q_OS_OPENBSD)
+ class OpenBSDProcessInfo : public UnixProcessInfo
+ {
+@@ -1214,7 +1435,7 @@ protected:
+     // version uses readlink.
+     bool readCurrentDir(int pid) override
+     {
+-        QFileInfo info(QString("/proc/%1/path/cwd").arg(pid));
++        QFileInfo info(QStringLiteral("/proc/%1/path/cwd").arg(pid));
+         const bool readable = info.isReadable();
  
- SSHProcessInfo::SSHProcessInfo(const ProcessInfo& process)
-@@ -1168,6 +1333,8 @@ ProcessInfo* ProcessInfo::newInstance(in
-     return new LinuxProcessInfo(aPid, enableEnvironmentRead);
- #elif defined(Q_OS_SOLARIS)
-     return new SolarisProcessInfo(aPid, enableEnvironmentRead);
-+#elif defined(Q_OS_NETBSD)
-+    return new NetBSDProcessInfo(aPid, enableEnvironmentRead);
- #elif defined(Q_OS_MAC)
-     return new MacProcessInfo(aPid, enableEnvironmentRead);
+         if (readable && info.isSymLink()) {
+@@ -1244,7 +1465,7 @@ protected:
+ private:
+     bool readProcInfo(int pid) override
+     {
+-        QFile psinfo(QString("/proc/%1/psinfo").arg(pid));
++        QFile psinfo(QStringLiteral("/proc/%1/psinfo").arg(pid));
+         if (psinfo.open(QIODevice::ReadOnly)) {
+             struct psinfo info;
+             if (psinfo.read((char *)&info, sizeof(info)) != sizeof(info)) {
+@@ -1253,12 +1474,13 @@ private:
+ 
+             setParentPid(info.pr_ppid);
+             setForegroundPid(info.pr_pgid);
+-            setName(info.pr_fname);
++            //setName(info.pr_fname);
++            setName(QString::fromUtf8(info.pr_fname));
+             setPid(pid);
+ 
+             // Bogus, because we're treating the arguments as one single string
+             info.pr_psargs[PRARGSZ - 1] = 0;
+-            addArgument(info.pr_psargs);
++            addArgument(QString::fromUtf8(info.pr_psargs));
+         }
+ 
+         _execNameFile = std::make_unique(new QFile());
+@@ -1283,6 +1505,8 @@ ProcessInfo *ProcessInfo::newInstance(in
+     info = new MacProcessInfo(pid);
  #elif defined(Q_OS_FREEBSD)
+     info = new FreeBSDProcessInfo(pid);
++#elif defined(Q_OS_NETBSD)
++    info = new NetBSDProcessInfo(pid);
+ #elif defined(Q_OS_OPENBSD)
+     info = new OpenBSDProcessInfo(pid);
+ #else

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/11/03 20:45:10 agc Exp $
+$NetBSD: distinfo,v 1.11 2024/03/24 10:49:09 markd Exp $
 
-SHA1 (tex-mfware-36017/mfware.tar.xz) = 167c2236bc3bbabad7e15abe0850fdc92be3b792
-RMD160 (tex-mfware-36017/mfware.tar.xz) = 2f3145f5152ebc107422c788f32cb97ee70e16b0
-SHA512 (tex-mfware-36017/mfware.tar.xz) = 5898830f12485ad4b8d5c701b6a4717cfe81f326b3820be824ff3df3db286ae692f29105ce92cbe29515a3417bf3c90e7bc99bd1eece8111054261ac30cdaf6c
-Size (tex-mfware-36017/mfware.tar.xz) = 3116 bytes
+BLAKE2s (mfware.r70015.tar.xz) = d12fb707ec23a6be9e7f4c0d56f9f3937d1cd0678a7c0e0910ddf40a673cfe32
+SHA512 (mfware.r70015.tar.xz) = a175c2f4fa69a9c73e2194c8bcfeef23c545a34fb25b60e65095d65e6faf94549cd1a115bc49d2c3ed7a67548c054cf14a7fb6aaf78861f6d55fc3ce20362dc9
+Size (mfware.r70015.tar.xz) = 3180 bytes

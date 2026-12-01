@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2025/08/17 09:30:50 wiz Exp $
+
+BLAKE2s (Data-Float-0.015.tar.gz) = 9aba6750f33923ba738e77284b59a5b199b84f4cc7a84f98dd5a6f36da4a65b0
+SHA512 (Data-Float-0.015.tar.gz) = 9a757a2398e7213ea172ab444de0aa1d06ee69d5d2447e8cd071ee8c2a8749ce4ee8616e479d0bf4c42e2db6acdf2bb3c80c82c0a28b28c54d38021239672515
+Size (Data-Float-0.015.tar.gz) = 24156 bytes

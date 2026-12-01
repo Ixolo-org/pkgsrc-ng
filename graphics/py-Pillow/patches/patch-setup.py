@@ -1,28 +1,18 @@
-$NetBSD: patch-setup.py,v 1.7 2016/08/13 08:07:22 wen Exp $
+$NetBSD: patch-setup.py,v 1.27 2025/04/13 08:51:00 wiz Exp $
 
-* Prevent to detect optional tkinter.
-* Disable demo programs.
+Do not look for xcb.
 
---- setup.py.orig	2016-08-13 07:58:03.000000000 +0000
+--- setup.py.orig	2025-04-12 17:02:40.000000000 +0000
 +++ setup.py
-@@ -103,11 +103,7 @@ def _read(file):
-     return open(file, 'rb').read()
+@@ -844,11 +844,6 @@ class pil_build_ext(build_ext):
+                         feature.set("webp", prefix + "webp")
+                         break
  
+-        if feature.want("xcb"):
+-            _dbg("Looking for xcb")
+-            if _find_include_file(self, "xcb/xcb.h"):
+-                if _find_library_file(self, "xcb"):
+-                    feature.set("xcb", "xcb")
  
--try:
--    import _tkinter
--except (ImportError, OSError):
--    # pypy emits an oserror
--    _tkinter = None
-+_tkinter = None
- 
- NAME = 'Pillow'
- PILLOW_VERSION = '3.3.0'
-@@ -746,7 +742,6 @@ setup(name=NAME,
-       ext_modules=[Extension("PIL._imaging", ["_imaging.c"])],
-       include_package_data=True,
-       packages=find_packages(),
--      scripts=glob.glob("Scripts/*.py"),
-       test_suite='nose.collector',
-       keywords=["Imaging", ],
-       license='Standard PIL License',
+         if feature.want("avif"):
+             _dbg("Looking for avif")

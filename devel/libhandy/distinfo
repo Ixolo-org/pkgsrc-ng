@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2022/10/25 08:02:56 prlw1 Exp $
+
+BLAKE2s (libhandy-1.8.0.tar.xz) = e20fd2d9499e428afb68fa0da106b2783ff81cc47dd8853d843c42ec33318697
+SHA512 (libhandy-1.8.0.tar.xz) = 88f37d310ddc26a26612648d9f7beff6e77347a2cf59f682690dc838c3ec1bad9408ed39571c6cd779bea3d334a9c275ba3789d45c11c0a3e454617d41cc0035
+Size (libhandy-1.8.0.tar.xz) = 1796032 bytes

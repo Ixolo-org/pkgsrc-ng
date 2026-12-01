@@ -1,7 +1,8 @@
-# $NetBSD: Makefile,v 1.17 2012/10/06 14:25:10 asau Exp $
+# $NetBSD: Makefile,v 1.19 2026/09/15 13:00:15 wiz Exp $
 
 .include	"../../inputmethod/anthy/Makefile.common"
 
+PKGREVISION=	2
 EXTRACT_ONLY=	${DISTNAME}.tar.gz
 
 MAINTAINER=	taya@NetBSD.org

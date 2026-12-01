@@ -1,5 +1,4 @@
-# $NetBSD: Makefile,v 1.8 2015/07/04 16:18:31 joerg Exp $
-#
+# $NetBSD: Makefile,v 1.10 2025/12/13 15:15:24 wiz Exp $
 
 DISTNAME=	IPAfont00303
 PKGNAME=	${DISTNAME:S/IPAfont/ipafont-/}
@@ -9,7 +8,7 @@ MASTER_SITES=	http://dl.ipafont.ipa.go.jp/IPAfont/
 EXTRACT_SUFX=	.zip
 
 MAINTAINER=	ryoon@NetBSD.org
-HOMEPAGE=	http://ipafont.ipa.go.jp/
+#HOMEPAGE=	https://ipafont.ipa.go.jp/
 COMMENT=	IPA JIS X 0213 fonts (Gothic, P Gothic, Mincho, and P Mincho)
 LICENSE=	ipafont
 

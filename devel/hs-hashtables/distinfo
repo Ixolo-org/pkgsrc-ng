@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.8 2025/02/01 08:42:15 pho Exp $
+
+BLAKE2s (hashtables-1.4.2.tar.gz) = c8fc1a7bd79ece7e01730dbf0bdcc8c9fbe3394129c9781e42f4a6d3041a3fb2
+SHA512 (hashtables-1.4.2.tar.gz) = cbf277fbd5a173299e38b729b4afea9e0fb417c4c835416c15857be3149989e2cf70be84646cb55495f40ba4dba702ebf29d897096481ee21dde31318cba3307
+Size (hashtables-1.4.2.tar.gz) = 58869 bytes

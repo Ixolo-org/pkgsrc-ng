@@ -1,39 +1,40 @@
-# $NetBSD: Makefile,v 1.122 2016/07/22 18:51:41 shattered Exp $
+# $NetBSD: Makefile,v 1.159 2026/05/14 16:42:22 ryoon Exp $
 
-DISTNAME=	lynx2.8.8rel.2
+DISTNAME=	lynx2.9.2
 PKGNAME=	${DISTNAME:S/lynx/lynx-/:S/rel//}
-PKGREVISION=	4
+PKGREVISION=	8
 CATEGORIES=	www
-MASTER_SITES=	http://lynx.isc.org/${SUBDIR:Q}/ \
-		ftp://ftp.cyf-kr.edu.pl/pub/unix/lynx/${SUBDIR:Q}/
+MASTER_SITES=	https://invisible-mirror.net/archives/lynx/tarballs/
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://lynx.isc.org/
+HOMEPAGE=	https://lynx.invisible-island.net/
 COMMENT=	Alphanumeric display oriented World-Wide Web Client
-LICENSE=	gnu-gpl-v2
+LICENSE=	gnu-gpl-v2 # OpenSSL exception
 
 # problem with WWW/Library/Implementation
 MAKE_JOBS_SAFE=		no
 
-SUBDIR=			current
-WRKSRC=			${WRKDIR}/lynx2-8-8
-USE_PKGLOCALEDIR=	yes
-GNU_CONFIGURE=		yes
-BROKEN_GETTEXT_DETECTION= yes
-INSTALL_TARGET=		install-full
-MAKE_FILE=		makefile
+SUBDIR=				current
+USE_PKGLOCALEDIR=		yes
+GNU_CONFIGURE=			yes
+BROKEN_GETTEXT_DETECTION=	yes
+INSTALL_TARGET=			install-full
+MAKE_FILE=			makefile
 
 CONFIGURE_ENV+=		GZIP=${TOOLS_GZIP_CMD:Q}
 CONFIGURE_ENV+=		UNZIP=${TOOLS_PATH.unzip:Q}
-USE_TOOLS+=		gzip msgfmt msginit unzip:run
+USE_TOOLS+=		gzip msgfmt unzip:run
 
 CONF_FILES+=		share/examples/lynx/lynx.cfg ${PKG_SYSCONFDIR}/lynx.cfg
 CONF_FILES+=		share/examples/lynx/lynx.lss ${PKG_SYSCONFDIR}/lynx.lss
 
 # But no dependency on Perl.
 REPLACE_PERL+=			samples/mailto-form.pl
+REPLACE_PERL+=			samples/mhtml-tool
 CHECK_INTERPRETER_SKIP+=	share/lynx/lynx_doc/samples/mailto-form.pl
+CHECK_INTERPRETER_SKIP+=	share/lynx/lynx_doc/samples/mhtml-tool
+CHECK_WRKREF_SKIP+=		bin/lynx
 
 .include "options.mk"
 
@@ -41,10 +42,6 @@ CHECK_INTERPRETER_SKIP+=	share/lynx/lynx_doc/samples/mailto-form.pl
 CONFIGURE_ARGS+=	--enable-nls
 CONFIGURE_ARGS+=	--with-nls-datadir=${PREFIX}/${PKGLOCALEDIR}
 CONFIGURE_ARGS+=	--without-included-gettext
-
-# With SSL, lynx can get https:// and snews:// URL's.
-CONFIGURE_ARGS+=	--with-ssl
-CPPFLAGS+=		-I${BUILDLINK_PREFIX.openssl}/include/openssl
 
 # Note: --enable-{default-colors,scrollbar} are simply ignored
 # for certain settings of --with-screen.
@@ -73,8 +70,9 @@ CONFIGURE_ARGS+=	--enable-read-eta
 CONFIGURE_ENV+=		BUILD_CC=${NATIVE_CC:Q}
 .endif
 
+CONFIGURE_ENV.SunOS+=	cf_cv_xopen_source=no
+
 .include "../../devel/gettext-tools/buildlink3.mk"
 .include "../../devel/gettext-lib/buildlink3.mk"
 .include "../../devel/zlib/buildlink3.mk"
-.include "../../security/openssl/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

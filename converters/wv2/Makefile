@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.39 2016/08/03 10:22:09 adam Exp $
+# $NetBSD: Makefile,v 1.65 2026/09/02 19:01:15 wiz Exp $
 #
 
 DISTNAME=		wv2-0.2.3
-PKGREVISION=		12
+PKGREVISION=		34
 CATEGORIES=		converters
 MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=wvware/}
 EXTRACT_SUFX=		.tar.bz2
 
 MAINTAINER=		markd@NetBSD.org
-HOMEPAGE=		http://wvware.sourceforge.net/
+HOMEPAGE=		https://wvware.sourceforge.net/
 COMMENT=		Library to access Microsoft Word files
 
 USE_PKGLOCALEDIR=	yes
@@ -29,6 +29,12 @@ CONFIGURE_ARGS+=	--disable-debug
 CONFIGURE_ARGS+=	${CONFIGURE_ARGS.${ICONV_TYPE}-iconv}
 
 CONFIGURE_ARGS.gnu-iconv=	--with-libiconv=${BUILDLINK_PREFIX.iconv}
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../converters/libiconv/buildlink3.mk"
 .include "../../devel/libgsf/buildlink3.mk"

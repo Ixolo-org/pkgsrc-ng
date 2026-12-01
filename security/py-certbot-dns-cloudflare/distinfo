@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.22 2026/09/02 09:13:20 adam Exp $
+
+BLAKE2s (certbot_dns_cloudflare-5.8.0.tar.gz) = f799c4c15c1aa4aa02f4bf471aba2be01aaeaa46c8536f276be8db7e08b3983c
+SHA512 (certbot_dns_cloudflare-5.8.0.tar.gz) = 2be37491fda6144687d09c4aa12c6df86e9d74b8424d7c9e9cddf72f5bfc4f25fb61fc93dee354e4726f2fbe7209e13897160813ba1211e1ead6004961242232
+Size (certbot_dns_cloudflare-5.8.0.tar.gz) = 18001 bytes

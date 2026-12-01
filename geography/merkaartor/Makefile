@@ -1,53 +1,62 @@
-# $NetBSD: Makefile,v 1.56 2016/03/05 11:28:36 jperkin Exp $
-#
+# $NetBSD: Makefile,v 1.167 2026/09/02 19:02:27 wiz Exp $
 
-DISTNAME=	merkaartor-0.17.2
-PKGREVISION=	31
+DISTNAME=	merkaartor-0.20.0
+PKGREVISION=	29
 CATEGORIES=	geography
-MASTER_SITES=	http://merkaartor.be/attachments/download/253/
-EXTRACT_SUFX=	.tar.bz2
+MASTER_SITES=	${MASTER_SITE_GITHUB:=openstreetmap/}
+GITHUB_PROJECT=	merkaartor
+GITHUB_TAG=	${PKGVERSION_NOREV}
 
-MAINTAINER=	jkunz@NetBSD.org
-HOMEPAGE=	http://www.merkaartor.be/
-COMMENT=	Merkaartor is an OpenStreetMap mapping program
+MAINTAINER=	gdt@NetBSD.org
+HOMEPAGE=	https://www.merkaartor.be/
+COMMENT=	OpenStreetMap mapping program
+LICENSE=	gnu-gpl-v2
 
 USE_LANGUAGES=		c c++
-USE_LIBTOOL=		yes
-QMAKE=			${QTDIR}/bin/qmake
-CONFIGURE_ARGS=		PREFIX=${PREFIX} NODEBUG=1 OSMARENDER=1 PROJ=1 GDAL=1 \
-			GEOIMAGE=1 GPSDLIB=1 RELEASE=1
+# Not documented, but in CMakeLists.txt.
+USE_CXX_FEATURES+=	c++17
 
-SUBST_CLASSES+=			installtarget
-SUBST_MESSAGE.installtarget=	Fixing wrong install target
-SUBST_STAGE.installtarget=	post-configure
-SUBST_FILES.installtarget=	${WRKSRC}/src/Makefile
-SUBST_SED.installtarget=	-e 's:--mode=install cp "$$(QMAKE_TARGET)":--mode=install cp "$$(TARGET)":'
+USE_TOOLS+=	pkg-config
 
-INSTALL_ENV+=	INSTALL_ROOT=${DESTDIR}
+.include "../../devel/cmake/build.mk"
 
-do-configure:
-	cd ${WRKSRC} && \
-		${QTDIR}/bin/lrelease src/src.pro
-	cd ${WRKSRC} && \
-		${QMAKE} ${CONFIGURE_ARGS} Merkaartor.pro && \
-		${MAKE} qmake
+CMAKE_CONFIGURE_ARGS+=	-DGPSD=ON
 
-.include "../../mk/compiler.mk"
-.if !empty(PKGSRC_COMPILER:Mclang)
-_WRAP_EXTRA_ARGS.CXX+=	-std=c++11
-CWRAPPERS_APPEND.cxx+=	-std=c++11
-.endif
+# Remediate 'apple is special' code.
+SUBST_CLASSES+=		macfix
+SUBST_STAGE.macfix=	pre-configure
+SUBST_FILES.macfix=	CMakeLists.txt
+SUBST_SED.macfix=	-e 's/APPLE/APP_SKIP_LE/'
 
-.include "../../devel/boost-headers/buildlink3.mk"
+# Dependencies, generally in the order they are searched for, or
+# ordered following pkgsrc conventions.
+
+.include "../../x11/qt5-qtbase/buildlink3.mk"
+.include "../../x11/qt5-qttools/buildlink3.mk" # Qt5LinguistTools
+# qt5 fragments not searched for but used during the build.
+.include "../../x11/qt5-qtnetworkauth/buildlink3.mk"
+.include "../../x11/qt5-qtsvg/buildlink3.mk"
+# qt5 fragments not searched for and apparently not used, but were
+# listed in earlier versions of the package.  Left as hints for future
+# debugging.
+#.include "../../x11/qt5-qtconnectivity/buildlink3.mk"
+#.include "../../x11/qt5-qtdeclarative/buildlink3.mk"
+#.include "../../x11/qt5-qtimageformats/buildlink3.mk"
+#.include "../../x11/qt5-qtquickcontrols/buildlink3.mk"
+#.include "../../x11/qt5-qtserialport/buildlink3.mk"
+#.include "../../x11/qt5-qtxmlpatterns/buildlink3.mk"
+
 .include "../../geography/gdal-lib/buildlink3.mk"
-.include "../../geography/gpsd/buildlink3.mk"
 .include "../../geography/proj/buildlink3.mk"
 .include "../../graphics/exiv2/buildlink3.mk"
-.include "../../graphics/tiff/buildlink3.mk"
-.include "../../textproc/libxml2/buildlink3.mk"
-.include "../../textproc/libxslt/buildlink3.mk"
-.include "../../x11/qt4-libs/buildlink3.mk"
-.include "../../x11/qt4-tools/buildlink3.mk"
+.include "../../devel/zlib/buildlink3.mk"
+.include "../../devel/protobuf-c/buildlink3.mk"
+
+# Due to GPSD=ON.
+.include "../../geography/gpsd/buildlink3.mk"
+
+# Standard pkgsrc.
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
 .include "../../graphics/hicolor-icon-theme/buildlink3.mk"
+
 .include "../../mk/bsd.pkg.mk"

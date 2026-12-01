@@ -1,7 +1,6 @@
-$NetBSD: distinfo,v 1.27 2015/11/03 21:34:33 agc Exp $
+$NetBSD: distinfo,v 1.32 2024/11/29 22:55:50 wiz Exp $
 
-SHA1 (tuxpaint-0.9.22.tar.gz) = 62ab3069f5a8e81edb83912fe3d9906c1e9b138f
-RMD160 (tuxpaint-0.9.22.tar.gz) = 4a122b87f01babb988c250f51d006a5dd59bf1de
-SHA512 (tuxpaint-0.9.22.tar.gz) = 6f92dec27dc7ecfeb9dbc039d74d7b530436785fb99ead2e5e3eba8f8d01ed1792ef058b4c508d231ce80b7cac8b08395e4e3edd62031dbfa3046cd1d4e9c6d9
-Size (tuxpaint-0.9.22.tar.gz) = 13301628 bytes
-SHA1 (patch-src_tuxpaint.c) = 893092f9978feacb868c0897aa2e9be513350109
+BLAKE2s (tuxpaint-0.9.34.tar.gz) = a9eb9aa6416bac87bf483b3141445d0013849288b465c62ead8c771ea4513225
+SHA512 (tuxpaint-0.9.34.tar.gz) = acc31be12609edd36ea584396ddf3d39ead06ae0a7fed57db779c77fee886e8db788bd7201276da85499d116bb224387468f46cf1775834757dd022729dc7b55
+Size (tuxpaint-0.9.34.tar.gz) = 25147692 bytes
+SHA1 (patch-Makefile) = 52016d4954d5ca9a02a739d4c18a852455e3534a

@@ -1,19 +1,18 @@
-# $NetBSD: Makefile,v 1.3 2013/01/23 14:16:04 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.6 2019/11/04 21:43:35 rillig Exp $
 
 DISTNAME=	epubpreflight-0.1.0
 CATEGORIES=	textproc
-MASTER_SITES=	http://epubcheck.googlecode.com/files/
+#MASTER_SITES=	http://epubcheck.googlecode.com/files/
 EXTRACT_SUFX=	.zip
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://epubcheck.googlecode.com/
+HOMEPAGE=	https://github.com/IDPF/epubcheck
 COMMENT=	Tool to validate IDPF EPUB files
 LICENSE=	modified-bsd AND mit
 
-WRKSRC=		${WRKDIR}
-USE_JAVA=	run
-INSTALLATION_DIRS=      bin libexec/epubpreflight/lib share/doc/epubpreflight
+WRKSRC=			${WRKDIR}
+USE_JAVA=		run
+INSTALLATION_DIRS=	bin libexec/epubpreflight/lib share/doc/epubpreflight
 
 do-build:
 	${ECHO} "#!/bin/sh" > ${WRKSRC}/epubpreflight

@@ -1,4 +1,4 @@
-# $NetBSD: find-files.mk,v 1.8 2010/05/03 06:58:27 obache Exp $
+# $NetBSD: find-files.mk,v 1.10 2024/01/13 20:26:47 riastradh Exp $
 #
 # Copyright (c) 2005 The NetBSD Foundation, Inc.
 # All rights reserved.
@@ -14,13 +14,6 @@
 # 2. Redistributions in binary form must reproduce the above copyright
 #    notice, this list of conditions and the following disclaimer in the
 #    documentation and/or other materials provided with the distribution.
-# 3. All advertising materials mentioning features or use of this software
-#    must display the following acknowledgement:
-#        This product includes software developed by the NetBSD
-#        Foundation, Inc. and its contributors.
-# 4. Neither the name of The NetBSD Foundation nor the names of its
-#    contributors may be used to endorse or promote products derived
-#    from this software without specific prior written permission.
 #
 # THIS SOFTWARE IS PROVIDED BY THE NETBSD FOUNDATION, INC. AND CONTRIBUTORS
 # ``AS IS'' AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED
@@ -83,12 +76,14 @@ USE_TOOLS+=	grep
 .  if !defined(${_var_})
 ${_var_}=	__nonexistent__
 .    for _file_ in ${BUILTIN_FIND_FILES.${_var_}}
-.      if !empty(${_var_}:M__nonexistent__) && exists(${_file_})
+.      if !empty(${_var_}:M__nonexistent__) && \
+          exists(${TOOLS_CROSS_DESTDIR}${_file_})
 .        if !defined(BUILTIN_FIND_GREP.${_var_})
 ${_var_}=	${_file_}
 .        else
 ${_var_}!=								\
-	if ${GREP} -q ${BUILTIN_FIND_GREP.${_var_}:Q} ${_file_:Q}; then	\
+	if ${GREP} -q ${BUILTIN_FIND_GREP.${_var_}:Q}			\
+	    ${TOOLS_CROSS_DESTDIR:Q}${_file_:Q}; then			\
 		${ECHO} ${_file_:Q};					\
 	else								\
 		${ECHO} __nonexistent__;				\

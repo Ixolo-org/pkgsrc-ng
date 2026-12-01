@@ -1,9 +1,9 @@
-$NetBSD: distinfo,v 1.2 2016/08/21 21:17:58 markd Exp $
+$NetBSD: distinfo,v 1.19 2024/06/07 23:55:44 markd Exp $
 
-SHA1 (kpty-5.25.0.tar.xz) = 2fc52b8e21ad855beeb8e4d83e744d9ef2d98c89
-RMD160 (kpty-5.25.0.tar.xz) = 83e5eff01bc3b7d61eea321bc4a1a0db59e8eff7
-SHA512 (kpty-5.25.0.tar.xz) = 6f575fcb9bdef04e47decb6ca83f3b9c1a703925a990417bd0886f60972d60d69463a260fbdf5e509040f5e36165235d4418e1c2cda2248f942eab155a13c475
-Size (kpty-5.25.0.tar.xz) = 57296 bytes
+BLAKE2s (kpty-5.116.0.tar.xz) = ab464e1012be05a47096f82c2ba6abf5d5dca4937b1c64f07f20e6eece6c801b
+SHA512 (kpty-5.116.0.tar.xz) = 5aebb2a66be19dfadc2896b26864b9b0b4074d8c46ead97c7857b035cfe370a7fbf144c7e1b52725ec20339e64a0d08f6c913fe6c3a1ec614b557b4d950a3f21
+Size (kpty-5.116.0.tar.xz) = 2416656 bytes
 SHA1 (patch-src_ConfigureCheck.cmake) = aa44e7b76545c450bc41265a8077877e9f69506b
-SHA1 (patch-src_kpty.cpp) = 2a5db5ad0f936766750b269f193de9e81ebde9a3
-SHA1 (patch-src_kptydevice.cpp) = 1c28c0dd04a87aba8e676685262ef8421ccdbb85
+SHA1 (patch-src_kgrantpty.c) = 81787e45e3399871387d9f665b5430500bf96992
+SHA1 (patch-src_kpty.cpp) = da6e41dbfc4256e2474d144dc4b14aa32523e6b1
+SHA1 (patch-src_kptydevice.cpp) = 7c9dcf4ce662996286444c393a1f377bbbf88511

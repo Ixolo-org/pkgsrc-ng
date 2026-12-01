@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.17 2026/07/20 05:11:09 taca Exp $
+
+BLAKE2s (airbrussh-1.6.2.gem) = 63bbb6cbcf38d4f50a97836eada8a5a5fc5c17a39f18fea12e74ed8a360c85cf
+SHA512 (airbrussh-1.6.2.gem) = 35846384198bd4f38578c2fe30d54d7e8441338c925059f211d5b4effce830c596b05b7a543b090d2c8323013dd0ac1751c7a2077a852beb7c6f41ce1afef2d1
+Size (airbrussh-1.6.2.gem) = 15360 bytes

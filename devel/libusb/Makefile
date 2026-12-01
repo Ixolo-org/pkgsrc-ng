@@ -1,17 +1,16 @@
-# $NetBSD: Makefile,v 1.38 2016/04/10 15:26:57 richard Exp $
+# $NetBSD: Makefile,v 1.48 2025/11/17 11:00:37 wiz Exp $
 
 DISTNAME=	libusb-0.1.12
-PKGREVISION=	4
+PKGREVISION=	7
 CATEGORIES=	devel
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=libusb/}
 
-MAINTAINER=	drochner@NetBSD.org
-HOMEPAGE=	http://libusb.sourceforge.net/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://libusb.sourceforge.net/
 COMMENT=	USB access library (version 0)
 LICENSE=	gnu-lgpl-v2.1
 
 USE_LANGUAGES=		c c++
-GCC_REQD+=		3.3
 USE_LIBTOOL=		yes
 GNU_CONFIGURE=		yes
 CONFIGURE_ARGS+=	--disable-build-docs
@@ -22,7 +21,7 @@ PKGCONFIG_OVERRIDE+=	libusb.pc.in
 # supports one of these APIs, add it here and also in the configure
 # script. Solaris support has been hacked on separately.
 ONLY_FOR_PLATFORM=	Linux-*-*
-ONLY_FOR_PLATFORM+=	NetBSD-*-* OpenBSD-*-* FreeBSD-*-* DragonFly-*-*
+ONLY_FOR_PLATFORM+=	NetBSD-*-* OpenBSD-*-* FreeBSD-*-*
 ONLY_FOR_PLATFORM+=	Darwin-*-*
 ONLY_FOR_PLATFORM+=	SunOS-*-*
 
@@ -79,5 +78,7 @@ do-install:
 	    ${DESTDIR}${PREFIX}/lib
 	${INSTALL_DATA} ${WRKSRC}/libusb.pc ${DESTDIR}${PREFIX}/lib/pkgconfig
 .endif
+
+BUILDLINK_TRANSFORM+=	rm:-Werror
 
 .include "../../mk/bsd.pkg.mk"

@@ -1,19 +1,19 @@
-# $NetBSD: bsd.options.mk,v 1.72 2016/03/23 11:50:01 jperkin Exp $
+# $NetBSD: bsd.options.mk,v 1.79 2021/06/11 20:21:01 gutteridge Exp $
 #
 # This Makefile fragment provides boilerplate code for standard naming
 # conventions for handling per-package build options.
 #
 # Before including this file, the following variables can be defined:
 #
+#	PKG_OPTIONS_VAR (must be defined)
+#               The variable the user can set to enable or disable
+#		options specifically for this package.
+#
 #	PKG_SUPPORTED_OPTIONS
 #		This is a list of build options supported by the package.
 #		This variable should be set in a package Makefile.  E.g.,
 #
 #			PKG_SUPPORTED_OPTIONS=	kerberos ldap ssl
-#
-#	PKG_OPTIONS_VAR (must be defined)
-#               The variable the user can set to enable or disable
-#		options specifically for this package.
 #
 #	PKG_OPTIONS_OPTIONAL_GROUPS
 #		This is a list of names of groups of mutually exclusive
@@ -53,7 +53,7 @@
 #		A list of options implied by deprecated variables
 #		used.  This can be used for cases that neither
 #		PKG_OPTIONS_LEGACY_VARS nor PKG_OPTIONS_LEGACY_OPTS
-#		can handle, e. g. when PKG_OPTIONS_VAR is renamed.
+#		can handle, e.g., when PKG_OPTIONS_VAR is renamed.
 #
 #	PKG_OPTIONS_DEPRECATED_WARNINGS
 #		A list of warnings about deprecated variables or
@@ -84,6 +84,10 @@
 #	PKG_OPTIONS
 #		This is the list of the selected build options, properly
 #		filtered to remove unsupported and duplicate options.
+#
+#	PKG_DISABLED_OPTIONS
+#		This is the list of the disabled build options; this is
+#               the complement of PKG_OPTIONS.
 #
 
 .if !defined(BSD_OPTIONS_MK)
@@ -121,7 +125,7 @@ BSD_OPTIONS_MK=		# defined
 # .if !empty(PKG_OPTIONS:Mwibble-foo)
 # CONFIGURE_ARGS+=	--enable-foo
 # .endif
-
+#
 # ###
 # ### LDAP support
 # ###
@@ -158,13 +162,11 @@ _PKG_VARS.options=	PKG_SUPPORTED_OPTIONS PKG_OPTIONS_VAR		\
 	PKG_OPTIONS_NONEMPTY_SETS PKG_SUGGESTED_OPTIONS			\
 	PKG_OPTIONS_LEGACY_VARS PKG_OPTIONS_LEGACY_OPTS			\
 	PKG_LEGACY_OPTIONS PKG_OPTIONS_DEPRECATED_WARNINGS
+_PKG_VARS.options+=	PKG_DISABLED_OPTIONS
 _SYS_VARS.options=	PKG_OPTIONS
+_LISTED_VARS.options=	*S *S.*
 
 .include "bsd.prefs.mk"
-
-# Define PKG_OPTIONS, no matter if we have an error or not, to suppress
-# further make(1) warnings.
-PKG_OPTIONS=		# empty
 
 # Check for variable definitions required before including this file.
 .if !defined(PKG_OPTIONS_VAR)
@@ -215,6 +217,8 @@ PKG_SUPPORTED_OPTIONS+=	${_opt_}
 _PKG_OPTIONS_ALL_SETS+=	${_opt_}
 .  endfor
 .endfor
+
+PKG_DISABLED_OPTIONS:=	${PKG_SUPPORTED_OPTIONS:O:u}
 
 #
 # include deprecated variable to options mapping
@@ -279,6 +283,8 @@ _OPTIONS_DEFAULT_SUPPORTED:=${_OPTIONS_DEFAULT_SUPPORTED} ${_opt_}
 # process options from generic to specific
 #
 
+# Define PKG_OPTIONS, no matter if we have an error or not, to suppress
+# further make(1) warnings.
 PKG_OPTIONS:=		# empty
 _OPTIONS_UNSUPPORTED:=	#empty
 .for _o_ in ${PKG_SUGGESTED_OPTIONS} ${PKG_LEGACY_OPTIONS} \
@@ -360,6 +366,10 @@ PKG_FAIL_REASON+=	"[bsd.options.mk] The following selected options are not suppo
 .undef _OPTIONS_DEFAULT_SUPPORTED
 PKG_OPTIONS:=	${PKG_OPTIONS:O:u}
 
+.for _opt_ in ${PKG_OPTIONS}
+PKG_DISABLED_OPTIONS:=	${PKG_DISABLED_OPTIONS:N${_opt_}}
+.endfor
+
 _PKG_OPTIONS_WORDWRAP_FILTER=						\
 	${XARGS} -n 1 |							\
 	${AWK} '							\
@@ -415,7 +425,7 @@ show-options:
 	@set args ${PKG_OPTIONS_DEPRECATED_WARNINGS}; shift; \
 	[ $$# -eq 0 ] || ${ECHO}; \
 	for l in "$$@"; do \
-		${ECHO} "$$l"; \
+		${ERROR_MSG} "$$l"; \
 	done
 
 .if defined(PKG_SUPPORTED_OPTIONS)
@@ -442,13 +452,13 @@ supported-options-message:
 .    else
 	@${ECHO} "	${PKG_OPTIONS_VAR} = "${${PKG_OPTIONS_VAR}:Q}
 .    endif
+	@${ECHO} ""
+	@${ECHO} "=========================================================================="
 	@set args ${PKG_OPTIONS_DEPRECATED_WARNINGS}; shift; \
 	[ $$# -eq 0 ] || ${ECHO}; \
 	for l in "$$@"; do \
-		${ECHO} "$$l"; \
+		${ERROR_MSG} "$$l"; \
 	done
-	@${ECHO} ""
-	@${ECHO} "=========================================================================="
 .  endif
 .endif
 

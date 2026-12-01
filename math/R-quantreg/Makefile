@@ -1,22 +1,25 @@
-# $NetBSD: Makefile,v 1.2 2016/04/09 11:08:45 wen Exp $
-#
-
-CATEGORIES=	math
-MASTER_SITES=	${MASTER_SITE_R_CRAN:=contrib/}
-
-MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	${R_HOMEPAGE_BASE}/quantreg/
-COMMENT=	Quantile Regression
-LICENSE=	gnu-gpl-v2 OR gnu-gpl-v3
+# $NetBSD: Makefile,v 1.12 2025/02/15 06:10:54 mef Exp $
 
 R_PKGNAME=	quantreg
-R_PKGVER=	5.21
+R_PKGVER=	6.00
+
+MAINTAINER=	pkgsrc-users@NetBSD.org
+COMMENT=	Quantile regression
+LICENSE=	gnu-gpl-v2 OR gnu-gpl-v3
+
+DEPENDS+=	R-MatrixModels>=0:../../math/R-MatrixModels
+DEPENDS+=	R-SparseM>=1.77:../../math/R-SparseM
+
+# Packages suggested but not available:
+#  'logspline', 'nor1mix', 'R.rsp', 'conquer'
+
+TEST_DEPENDS+=	R-Formula-[0-9]*:../../math/R-Formula
+TEST_DEPENDS+=	R-interp-[0-9]*:../../graphics/R-interp
+TEST_DEPENDS+=	R-rgl-[0-9]*:../../graphics/R-rgl
+TEST_DEPENDS+=	R-zoo-[0-9]*:../../math/R-zoo
 
 USE_LANGUAGES=	c fortran
 
-DEPENDS+=	R-SparseM>=0:../../math/R-SparseM \
-		R-MatrixModels>=0:../../math/R-MatrixModels
-
-.include "../../math/blas/buildlink3.mk"
 .include "../../math/R/Makefile.extension"
+.include "../../mk/blas.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

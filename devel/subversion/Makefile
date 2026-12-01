@@ -1,7 +1,7 @@
-# $NetBSD: Makefile,v 1.60 2016/07/09 06:38:13 wiz Exp $
+# $NetBSD: Makefile,v 1.78 2026/07/24 15:56:04 taca Exp $
 
 PKGNAME=	subversion-${SVNVER}
-PKGREVISION=	1
+PKGREVISION=	2
 COMMENT=	Version control system, meta-package
 
 META_PACKAGE=	yes

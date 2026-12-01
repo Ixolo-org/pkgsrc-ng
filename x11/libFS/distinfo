@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.9 2015/11/04 03:28:44 agc Exp $
+$NetBSD: distinfo,v 1.14 2024/08/02 07:05:56 wiz Exp $
 
-SHA1 (libFS-1.0.7.tar.bz2) = 6af3035d9cbca31562e42a1060f6ce7b86a5d1d3
-RMD160 (libFS-1.0.7.tar.bz2) = b4ab136e2f4f2a3906d5b805072df73654c709e4
-SHA512 (libFS-1.0.7.tar.bz2) = 3596e87710c14706ab345377799e9b2dbab79500fd75b4213f9615bf7db7df3265b4dbc65fdeca9d32343b848013780cfa1a43e76229665ce80246332bb8b96f
-Size (libFS-1.0.7.tar.bz2) = 315569 bytes
+BLAKE2s (libFS-1.0.10.tar.xz) = 08bf17044ff78fce3755061ff1dbd0c108b76768462973094886a3aa4912a722
+SHA512 (libFS-1.0.10.tar.xz) = f4dc361b7e1dcc1f348ea86e96c5a60ff40c5168b6097f00d8a5db2b86d089cfca12ac13dbde5ce3b53279b7eb8773ed6dcd9c678c2e95363ffa5127ecaacee7
+Size (libFS-1.0.10.tar.xz) = 293016 bytes

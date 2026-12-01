@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/11/03 20:56:55 agc Exp $
+$NetBSD: distinfo,v 1.17 2026/09/06 11:02:49 markd Exp $
 
-SHA1 (kmines-4.14.3.tar.xz) = cd5e9271b46dd748f26e2c03fe0c83a203e3fbab
-RMD160 (kmines-4.14.3.tar.xz) = 1186bd50b77cf8f94debc9c7d238c840d9c6b8f4
-SHA512 (kmines-4.14.3.tar.xz) = bbbc1225ecc74882b16cbd9f372eff684930fbafc9dbbaa397c24632082c26384090370b5e400874847c47417282826c7a43f76542d4a2d5f49544fbfc3f923a
-Size (kmines-4.14.3.tar.xz) = 628204 bytes
+BLAKE2s (kmines-26.08.0.tar.xz) = 5512c04caa6fd15574054dc230c00e2d15a5e5553eaf94466181784984f7651d
+SHA512 (kmines-26.08.0.tar.xz) = 494cebd411ae77e6bc77e64f5ddce2d5c83d7251cf13381cd29c7221d5d5958a6060a326d0ba96f35b3ddc3e89b55fb10b5452a932c9054cf034eaea2416bf38
+Size (kmines-26.08.0.tar.xz) = 952460 bytes

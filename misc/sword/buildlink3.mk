@@ -1,12 +1,12 @@
-# $NetBSD: buildlink3.mk,v 1.5 2016/04/11 19:01:36 ryoon Exp $
+# $NetBSD: buildlink3.mk,v 1.63 2026/08/24 08:42:26 adam Exp $
 
 BUILDLINK_TREE+=	sword
 
 .if !defined(SWORD_BUILDLINK3_MK)
 SWORD_BUILDLINK3_MK:=
 
-BUILDLINK_API_DEPENDS.sword+=	sword>=1.7.4
-BUILDLINK_ABI_DEPENDS.sword?=	sword>=1.7.4nb5
+BUILDLINK_API_DEPENDS.sword+=	sword>=1.8.1
+BUILDLINK_ABI_DEPENDS.sword+=	sword>=1.9.0nb27
 BUILDLINK_PKGSRCDIR.sword?=	../../misc/sword
 
 .include "../../textproc/icu/buildlink3.mk"

@@ -1,21 +1,20 @@
-@comment $NetBSD: PLIST,v 1.2 2014/10/05 20:24:57 rodent Exp $
-${PYSITELIB}/${EGG_INFODIR}/PKG-INFO
-${PYSITELIB}/${EGG_INFODIR}/SOURCES.txt
-${PYSITELIB}/${EGG_INFODIR}/dependency_links.txt
-${PYSITELIB}/${EGG_INFODIR}/requires.txt
-${PYSITELIB}/${EGG_INFODIR}/top_level.txt
+@comment $NetBSD: PLIST,v 1.5 2025/02/23 20:58:52 wiz Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
 ${PYSITELIB}/cairocffi/__init__.py
 ${PYSITELIB}/cairocffi/__init__.pyc
 ${PYSITELIB}/cairocffi/__init__.pyo
-${PYSITELIB}/cairocffi/compat.py
-${PYSITELIB}/cairocffi/compat.pyc
-${PYSITELIB}/cairocffi/compat.pyo
 ${PYSITELIB}/cairocffi/constants.py
 ${PYSITELIB}/cairocffi/constants.pyc
 ${PYSITELIB}/cairocffi/constants.pyo
 ${PYSITELIB}/cairocffi/context.py
 ${PYSITELIB}/cairocffi/context.pyc
 ${PYSITELIB}/cairocffi/context.pyo
+${PYSITELIB}/cairocffi/ffi.py
+${PYSITELIB}/cairocffi/ffi.pyc
+${PYSITELIB}/cairocffi/ffi.pyo
 ${PYSITELIB}/cairocffi/fonts.py
 ${PYSITELIB}/cairocffi/fonts.pyc
 ${PYSITELIB}/cairocffi/fonts.pyo
@@ -34,6 +33,9 @@ ${PYSITELIB}/cairocffi/surfaces.pyo
 ${PYSITELIB}/cairocffi/test_cairo.py
 ${PYSITELIB}/cairocffi/test_cairo.pyc
 ${PYSITELIB}/cairocffi/test_cairo.pyo
+${PYSITELIB}/cairocffi/test_numpy.py
+${PYSITELIB}/cairocffi/test_numpy.pyc
+${PYSITELIB}/cairocffi/test_numpy.pyo
 ${PYSITELIB}/cairocffi/test_pixbuf.py
 ${PYSITELIB}/cairocffi/test_pixbuf.pyc
 ${PYSITELIB}/cairocffi/test_pixbuf.pyo

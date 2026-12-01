@@ -1,21 +1,19 @@
-# $NetBSD: Makefile,v 1.8 2016/08/03 10:22:59 adam Exp $
-#
+# $NetBSD: Makefile,v 1.41 2026/09/02 19:03:05 wiz Exp $
 
-DISTNAME=	ibus-libthai-0.1.2
-PKGREVISION=	3
+DISTNAME=	ibus-libthai-0.1.4
+PKGREVISION=	26
 CATEGORIES=	inputmethod
-MASTER_SITES=	http://linux.thai.net/pub/thailinux/software/libthai/ \
-		ftp://linux.thai.net/pub/ThaiLinux/software/libthai/
+MASTER_SITES=	http://linux.thai.net/pub/thailinux/software/libthai/
 EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://linux.thai.net/projects/ibus-libthai
+HOMEPAGE=	https://linux.thai.net/projects/ibus-libthai
 COMMENT=	Thai imput method engine for IBus based on libthai library
 LICENSE=	gnu-gpl-v2
 
-GNU_CONFIGURE=		yes
 USE_PKGLOCALEDIR=	yes
 USE_TOOLS+=		pkg-config
+GNU_CONFIGURE=		yes
 
 .include "../../devel/gettext-lib/buildlink3.mk"
 .include "../../devel/glib2/buildlink3.mk"

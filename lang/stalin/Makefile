@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.40 2015/04/25 14:23:26 tnn Exp $
+# $NetBSD: Makefile,v 1.44 2026/02/10 08:09:08 wiz Exp $
 
 DISTNAME=		stalin-0.9
-PKGREVISION=		8
+PKGREVISION=		10
 CATEGORIES=		lang
 MASTER_SITES=		ftp://ftp.ecn.purdue.edu/qobi/
 EXTRACT_SUFX=		.tgz
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://cobweb.ecn.purdue.edu/~qobi/software.html
+#HOMEPAGE=		http://cobweb.ecn.purdue.edu/~qobi/software.html
 #HOMEPAGE+=		https://github.com/barak/stalin
 COMMENT=		Aggressively optimizing Scheme compiler
 
@@ -43,5 +43,7 @@ do-install:
 		stalin.el ${DESTDIR}${PREFIX}/share/doc/stalin/
 
 .include "../../devel/boehm-gc/buildlink3.mk"
-.include "../../graphics/Mesa/buildlink3.mk"
+.include "../../graphics/MesaLib/buildlink3.mk"
+.include "../../graphics/glu/buildlink3.mk"
+.include "../../graphics/freeglut/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

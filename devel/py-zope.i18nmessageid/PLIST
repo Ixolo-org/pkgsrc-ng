@@ -1,0 +1,17 @@
+@comment $NetBSD: PLIST,v 1.4 2025/09/15 11:53:29 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE.txt
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/zope/i18nmessageid/__init__.py
+${PYSITELIB}/zope/i18nmessageid/__init__.pyc
+${PYSITELIB}/zope/i18nmessageid/__init__.pyo
+${PYSITELIB}/zope/i18nmessageid/_zope_i18nmessageid_message.c
+${PYSITELIB}/zope/i18nmessageid/_zope_i18nmessageid_message.so
+${PYSITELIB}/zope/i18nmessageid/message.py
+${PYSITELIB}/zope/i18nmessageid/message.pyc
+${PYSITELIB}/zope/i18nmessageid/message.pyo
+${PYSITELIB}/zope/i18nmessageid/tests.py
+${PYSITELIB}/zope/i18nmessageid/tests.pyc
+${PYSITELIB}/zope/i18nmessageid/tests.pyo

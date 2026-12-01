@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.3 2016/04/16 14:52:15 wen Exp $
+$NetBSD: distinfo,v 1.9 2023/06/03 13:51:56 mef Exp $
 
-SHA1 (R/formatR_1.3.tar.gz) = 69ac9993027bdbc3fbf7f23e9f56f642dfd11094
-RMD160 (R/formatR_1.3.tar.gz) = 9f452446faba9f967d3c3cb5166dfe2f35c62cd3
-SHA512 (R/formatR_1.3.tar.gz) = 8390d5a2e676371e9aab8ed087054b76f9458f6a1237ef166287de5d585cbcc0322d8d47b0f8ba7fe1a34ea487797e86fb2c54b8256dc2e77b7fab535f841421
-Size (R/formatR_1.3.tar.gz) = 28139 bytes
+BLAKE2s (R/formatR_1.14.tar.gz) = ff07fb5ff191a7dfb57bb25b45d61e2018f36bd0a6b055fc2500a977b6d60548
+SHA512 (R/formatR_1.14.tar.gz) = bbf5791f677f843fbe63e817eb54e8f727103ca1cc6e92f403380ab4812c07bc7c5b3f1db0a848be986b525ee5c71121079a5f0f688fbd2c9978555482a91197
+Size (R/formatR_1.14.tar.gz) = 96077 bytes

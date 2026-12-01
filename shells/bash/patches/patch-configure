@@ -1,25 +1,14 @@
-$NetBSD: patch-configure,v 1.2 2015/03/07 22:40:48 rodent Exp $
+$NetBSD: patch-configure,v 1.4 2025/10/05 11:18:27 js Exp $
 
-Use -Wl,-R instead of just -R to avoid breaking the build on FreeBSD.
-From Dennis Lindroos in PR 49375.
-
---- configure.orig	2014-02-11 15:38:00.000000000 +0000
+--- configure.orig	2025-06-30 14:05:30.000000000 +0000
 +++ configure
-@@ -8047,7 +8047,7 @@ fi
-   fi
-   if test "X$ltrpathdirs" != "X"; then
-             for found_dir in $ltrpathdirs; do
--      LTLIBICONV="${LTLIBICONV}${LTLIBICONV:+ }-R$found_dir"
-+      LTLIBICONV="${LTLIBICONV}${LTLIBICONV:+ }-Wl,-R$found_dir"
-     done
-   fi
- 
-@@ -8837,7 +8837,7 @@ fi
-   fi
-   if test "X$ltrpathdirs" != "X"; then
-             for found_dir in $ltrpathdirs; do
--      LTLIBINTL="${LTLIBINTL}${LTLIBINTL:+ }-R$found_dir"
-+      LTLIBINTL="${LTLIBINTL}${LTLIBINTL:+ }-Wl,-R$found_dir"
-     done
-   fi
- 
+@@ -23152,8 +23152,7 @@ linux*)		LOCAL_LDFLAGS=-rdynamic		 # all
+ 		esac ;;
+ netbsd*|openbsd*)	LOCAL_CFLAGS="-DDEV_FD_STAT_BROKEN" ;;
+ freebsd*|midnightbsd*)	LOCAL_CFLAGS='-DHEREDOC_PIPESIZE=4096' ;;
+-*qnx[67]*)	LOCAL_LIBS="-lncurses" ;;
+-*qnx*)		LOCAL_CFLAGS="-Dqnx -F -3s" LOCAL_LDFLAGS="-3s" LOCAL_LIBS="-lunix -lncurses" ;;
++*qnx*)		LOCAL_LIBS="-lncurses" ;;
+ powerux*)	LOCAL_LIBS="-lgen" ;;
+ cygwin*|msys*)	LOCAL_CFLAGS=-DRECYCLES_PIDS ;;
+ opennt*|interix*) LOCAL_CFLAGS="-DNO_MAIN_ENV_ARG -DBROKEN_DIRENT_D_INO -D_POSIX_SOURCE -D_ALL_SOURCE -DRECYCLES_PIDS" ;;

@@ -1,34 +1,26 @@
-# $NetBSD: Makefile,v 1.48 2013/08/30 11:01:06 jperkin Exp $
+# $NetBSD: Makefile,v 1.64 2026/08/23 07:41:52 wiz Exp $
 
-DISTNAME=	faad2-2.7
-PKGREVISION=	2
+DISTNAME=	faad2-2.11.3
 CATEGORIES=	audio
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=faac/}
+MASTER_SITES=	${MASTER_SITE_GITHUB:=knik0/}
+GITHUB_TAG=	${PKGVERSION_NOREV}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.audiocoding.com/
+HOMEPAGE=	https://github.com/knik0/faad2
 COMMENT=	AAC decoding library
-
 LICENSE=	gnu-gpl-v2
 
-USE_TOOLS+=	autoconf automake autoreconf gmake
-USE_LANGUAGES=	c c++
-USE_LIBTOOL=	YES
+USE_LANGUAGES=		c c++
 
-AUTOCONF_REQD=	2.50
-GNU_CONFIGURE=	YES
+CPPFLAGS.SunOS+=	-D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE=1
 
-CONFIGURE_ARGS+=	--includedir=${PREFIX}/include/faad2
+INSTALLATION_DIRS=	${PKGMANDIR}/man1 ${PKGMANDIR}/man3
 
-LIBS+=		-lm
+PKGCONFIG_OVERRIDE=	libfaad/faad2.pc.in
 
-CPPFLAGS.SunOS+=-D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE=1
+post-install:
+	${INSTALL_DATA} ${WRKSRC}/docs/libfaad.3 ${DESTDIR}${PREFIX}/${PKGMANDIR}/man3
+	${INSTALL_DATA} ${WRKSRC}/frontend/faad.man ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1/faad.1
 
-post-extract:
-	mv ${WRKSRC}/frontend/faad.man ${WRKSRC}/frontend/faad.1
-
-pre-configure:
-	cp ${WRKSRC}/common/faad/getopt.* ${WRKSRC}/frontend
-	cd ${WRKSRC} && autoreconf -if
-
+.include "../../devel/cmake/build.mk"
 .include "../../mk/bsd.pkg.mk"

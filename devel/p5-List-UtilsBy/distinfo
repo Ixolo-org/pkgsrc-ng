@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/03 03:28:24 agc Exp $
+$NetBSD: distinfo,v 1.8 2023/05/20 06:26:26 wiz Exp $
 
-SHA1 (List-UtilsBy-0.10.tar.gz) = babe5d5d8a3365e5b4bba77d7750675bb4ca940f
-RMD160 (List-UtilsBy-0.10.tar.gz) = ccc6df404ba2d9217e5d8652c900f748f2907540
-SHA512 (List-UtilsBy-0.10.tar.gz) = 3e73ca8a99da111ff8869fce9561f52163bd4173589f0ff5c17913afea080279765a1f306af50b11040e26eea0f8ae9d993a93b0f0908ed15fa301e421dc0384
-Size (List-UtilsBy-0.10.tar.gz) = 21845 bytes
+BLAKE2s (List-UtilsBy-0.12.tar.gz) = 1a221d4e9b8a9e175244cd1466cc6e1df7d865509facb5593536449e298396f1
+SHA512 (List-UtilsBy-0.12.tar.gz) = 8be14ef99a49f3e6ff524d08244522a8724857f7aa7af70db4475befcfc7ab34c75041942ef7c737565567c7f578a0d8ecdde1a61d193572e0010838fb1db0de
+Size (List-UtilsBy-0.12.tar.gz) = 23469 bytes

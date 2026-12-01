@@ -1,15 +1,16 @@
-# $NetBSD: Makefile,v 1.7 2016/08/17 12:33:50 richard Exp $
+# $NetBSD: Makefile,v 1.41 2026/01/25 08:35:12 adam Exp $
 
-DISTNAME=	pyparsing-2.1.8
+DISTNAME=	pyparsing-3.3.2
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
 CATEGORIES=	devel python
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=pyparsing/pyparsing/${DISTNAME}/}
-MASTER_SITES+=	${MASTER_SITE_PYPI:=p/pyparsing/}
+MASTER_SITES=	${MASTER_SITE_PYPI:=p/pyparsing/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://pyparsing.wikispaces.com/
-COMMENT=	Pyparsing module for Python
+HOMEPAGE=	https://github.com/pyparsing/pyparsing
+COMMENT=	Parsing module for Python
 LICENSE=	mit
 
-.include "../../lang/python/egg.mk"
+USE_LANGUAGES=	# none
+
+.include "../../lang/python/bootstrap.mk"
 .include "../../mk/bsd.pkg.mk"

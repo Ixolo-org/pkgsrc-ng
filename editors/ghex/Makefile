@@ -1,29 +1,29 @@
-# $NetBSD: Makefile,v 1.39 2016/08/03 10:22:41 adam Exp $
-#
+# $NetBSD: Makefile,v 1.84 2026/09/02 19:01:48 wiz Exp $
 
-DISTNAME=	ghex-2.24.0
-PKGREVISION=	34
-CATEGORIES=	editors
-MASTER_SITES=	${MASTER_SITE_GNOME:=sources/ghex/2.24/}
-EXTRACT_SUFX=	.tar.bz2
+DISTNAME=	ghex-3.18.4
+PKGREVISION=	22
+CATEGORIES=	editors gnome
+MASTER_SITES=	${MASTER_SITE_GNOME:=sources/ghex/3.18/}
+EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.gnome.org/
+HOMEPAGE=	https://wiki.gnome.org/Apps/Ghex
 COMMENT=	Hex editor
+LICENSE=	gnu-gpl-v2
 
-GNU_CONFIGURE=	yes
-USE_LIBTOOL=	yes
-USE_TOOLS+=	pkg-config intltool msgfmt gmake
+USE_TOOLS+=	pkg-config msgfmt itstool
 
-PKGCONFIG_OVERRIDE+=	gtkhex.pc.in
-GCONF_SCHEMAS=	ghex2.schemas
+PYTHON_FOR_BUILD_ONLY=	tool
 
-.include "../../textproc/gnome-doc-utils/buildlink3.mk"
-.include "../../x11/gtk2/buildlink3.mk"
-.include "../../devel/atk/buildlink3.mk"
-.include "../../devel/libgnomeui/buildlink3.mk"
-.include "../../print/libgnomeprintui/buildlink3.mk"
-.include "../../devel/GConf/schemas.mk"
+PKGCONFIG_OVERRIDE_STAGE=	pre-install
+PKGCONFIG_OVERRIDE+=		output/data/gtkhex-3.pc
+
+BUILDLINK_TRANSFORM.Darwin+=	rm:-Wl,--no-undefined
+
+.include "../../devel/meson/build.mk"
+.include "../../devel/gettext-tools/msgfmt-desktop.mk"
+.include "../../devel/glib2/schemas.mk"
 .include "../../graphics/hicolor-icon-theme/buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
+.include "../../x11/gtk3/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

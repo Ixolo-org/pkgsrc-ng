@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.10 2016/06/08 19:23:57 wiz Exp $
+# $NetBSD: Makefile,v 1.21 2026/07/16 19:04:03 wiz Exp $
 
 DISTNAME=		Email-Valid-Loose-0.05
 PKGNAME=		p5-${DISTNAME}
-PKGREVISION=		8
+PKGREVISION=		18
 CATEGORIES=		mail perl5
 MASTER_SITES=		${MASTER_SITE_PERL_CPAN:=Email/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://search.cpan.org/perldoc?Email::Valid::Loose
+HOMEPAGE=		https://metacpan.org/pod/Email::Valid::Loose
 COMMENT=		Email::Valid which allows dot before at mark
 
 DEPENDS+=		p5-Email-Valid>=0.17:../../mail/p5-Email-Valid

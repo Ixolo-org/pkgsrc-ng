@@ -1,0 +1,4 @@
+Seaward is a concurrent crawler used for searching word matches in a website,
+think of it as grep for the web.
+
+Run seaward -h to show the available options and get started.

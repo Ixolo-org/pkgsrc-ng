@@ -1,7 +1,5 @@
-$NetBSD: distinfo,v 1.3 2016/08/12 09:53:01 fhajny Exp $
+$NetBSD: distinfo,v 1.22 2026/02/07 00:51:22 gdt Exp $
 
-SHA1 (stun-1.0.7.tar.gz) = 1755da7b13b759c1144b751036d8b45c9911b1ae
-RMD160 (stun-1.0.7.tar.gz) = e87efda42feea4e11d3cf36050e9ce106c9680d7
-SHA512 (stun-1.0.7.tar.gz) = 989a7dde06a32915d10943d8ffa21bfdc25d7670aa71c645e7b54422e0b67ddfa484691aa49afb962d4d151b3be442f378cdf6ee7c4a26318ecbedeb935dd4ea
-Size (stun-1.0.7.tar.gz) = 28688 bytes
-SHA1 (patch-rebar.config) = 1767cb6cb47be3678ba8cce71c36d0f10b05d06f
+BLAKE2s (stun-1.2.21.tar.gz) = eb66e417eb68e2072b0b8cd9bfe3be144a0f8da4fb9cda4e20629c39eca17c35
+SHA512 (stun-1.2.21.tar.gz) = 9a0474f959c93e5d80af6c6b8983fe2f8f1b08c7ff2706e8893ce6439f4870e6498b0524b67a569c96e073c1a87d2fd6943707817bba0bbd592558410f316848
+Size (stun-1.2.21.tar.gz) = 41981 bytes

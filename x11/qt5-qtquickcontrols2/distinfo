@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.38 2026/05/25 06:18:15 adam Exp $
+
+BLAKE2s (qtquickcontrols2-everywhere-opensource-src-5.15.19.tar.xz) = a66444d46ec5a21e0e8d8e4fd3bc0f60f41eb067a51becbc010a79d91b397cdd
+SHA512 (qtquickcontrols2-everywhere-opensource-src-5.15.19.tar.xz) = 20eae9bdd6111611d5fbbf1398834627023b181e846fe6ff320627c517c51ff693abd0206e9e66885a09e0ae2bbc81862a791089ff92ca2cc15833b37576b839
+Size (qtquickcontrols2-everywhere-opensource-src-5.15.19.tar.xz) = 8272204 bytes

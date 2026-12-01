@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/03 03:28:09 agc Exp $
+$NetBSD: distinfo,v 1.8 2026/01/18 09:18:49 wen Exp $
 
-SHA1 (Devel-Events-0.08.tar.gz) = f64fbc59a913f373c84adaa6aa1d6ea8baa18dcb
-RMD160 (Devel-Events-0.08.tar.gz) = 74379845a8d1652e6276814d7c04a1bd320d3ce9
-SHA512 (Devel-Events-0.08.tar.gz) = 3c2dd7d2c08cdaaa8d4f1484474ebd3696bfe97cc7553b2ca3abce35e2a32636dc8428a14ecb45d646eda91f788fc672cd72bda499dc6da9c7be67ce8bbbb214
-Size (Devel-Events-0.08.tar.gz) = 17417 bytes
+BLAKE2s (Devel-Events-0.10.tar.gz) = 2242b0684cd37ce2366ca1f50e7617a7e8f6f15b76f6d666561d89fc2b4b9af1
+SHA512 (Devel-Events-0.10.tar.gz) = d8f4af0929600b5a2d50753a48422db489d1dcd5cb0b8d78ff1eeb84b25ad884a3e92b939092f1ef99f35c01ad7b1e0e6147f09c452857a1fbf88bc1bf1ca376
+Size (Devel-Events-0.10.tar.gz) = 43778 bytes

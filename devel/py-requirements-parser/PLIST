@@ -1,0 +1,22 @@
+@comment $NetBSD: PLIST,v 1.5 2025/09/28 19:38:26 wiz Exp $
+${PYSITELIB}/requirements/__init__.py
+${PYSITELIB}/requirements/__init__.pyc
+${PYSITELIB}/requirements/__init__.pyo
+${PYSITELIB}/requirements/fragment.py
+${PYSITELIB}/requirements/fragment.pyc
+${PYSITELIB}/requirements/fragment.pyo
+${PYSITELIB}/requirements/parser.py
+${PYSITELIB}/requirements/parser.pyc
+${PYSITELIB}/requirements/parser.pyo
+${PYSITELIB}/requirements/py.typed
+${PYSITELIB}/requirements/requirement.py
+${PYSITELIB}/requirements/requirement.pyc
+${PYSITELIB}/requirements/requirement.pyo
+${PYSITELIB}/requirements/vcs.py
+${PYSITELIB}/requirements/vcs.pyc
+${PYSITELIB}/requirements/vcs.pyo
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/AUTHORS.md
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE

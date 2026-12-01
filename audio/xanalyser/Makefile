@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.23 2016/04/20 12:10:33 nros Exp $
+# $NetBSD: Makefile,v 1.25 2023/08/02 19:20:17 nia Exp $
 #
 
 DISTNAME=	xanalyser-1.32
@@ -13,6 +13,9 @@ LICENSE=	gnu-gpl-v2
 
 USE_LANGUAGES=		c c++
 GNU_CONFIGURE=		yes
+
+# Fails with C++14 default language
+FORCE_CXX_STD=		c++03
 
 .include "../../x11/libICE/buildlink3.mk"
 .include "../../x11/libSM/buildlink3.mk"

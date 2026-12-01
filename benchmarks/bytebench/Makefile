@@ -1,10 +1,10 @@
-# $NetBSD: Makefile,v 1.29 2016/07/09 06:37:50 wiz Exp $
+# $NetBSD: Makefile,v 1.36 2026/09/09 11:23:19 mef Exp $
 
 DISTNAME=		unixbench-4.1.0
 PKGNAME=		${DISTNAME:S/unix/byte/}
-PKGREVISION=		8
+PKGREVISION=		14
 CATEGORIES=		benchmarks
-MASTER_SITES=		http://www.tux.org/pub/tux/benchmarks/System/unixbench/
+MASTER_SITES=		https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/byte-unixbench/
 EXTRACT_SUFX=		.tgz
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
@@ -33,6 +33,7 @@ post-patch:
 	${CHMOD} +x ${WRKSRC}/run-byte
 
 pre-install:
+	mv ${WRKSRC}/Makefile.orig ${WRKSRC}/Makefile.orig-keep
 	${FIND} ${WRKSRC} -name "*.orig" -print | ${XARGS} ${RM} -f
 
 do-install:

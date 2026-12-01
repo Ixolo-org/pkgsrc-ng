@@ -1,26 +1,31 @@
-# $NetBSD: Makefile,v 1.37 2016/02/14 10:19:22 jperkin Exp $
+# $NetBSD: Makefile,v 1.52 2025/10/08 15:18:58 adam Exp $
 
-DISTNAME=	unixODBC-2.3.4
+DISTNAME=	unixODBC-2.3.14
 PKGNAME=	${DISTNAME:S/ODBC/odbc/}
 CATEGORIES=	databases
 MASTER_SITES=	ftp://ftp.unixodbc.org/pub/unixODBC/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.unixodbc.org/
+HOMEPAGE=	https://www.unixodbc.org/
 COMMENT=	ODBC 2.x/3.x driver manager
 LICENSE=	gnu-lgpl-v2.1
 
 CONFLICTS+=		iodbc<3.52.7nb2
 
 USE_LIBTOOL=		yes
-USE_TOOLS+=		flex yacc # to get libodbctxt.la
+USE_TOOLS+=		gmake flex yacc # to get libodbctxt.la
 GNU_CONFIGURE=		yes
+GNU_CONFIGURE_STRICT=	no # has sub-configures
 CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR}
 CONFIGURE_ARGS+=	--disable-gui
-CONFIGURE_ARGS+=	--enable-driverc
 CONFIGURE_ARGS+=	--enable-drivers
 CONFIGURE_ARGS+=	--enable-threads
+PKGCONFIG_OVERRIDE+=	DriverManager/odbc.pc.in
+PKGCONFIG_OVERRIDE+=	cur/odbccr.pc.in
+PKGCONFIG_OVERRIDE+=	odbcinst/odbcinst.pc.in
 PTHREAD_OPTS+=		require
+USE_CC_FEATURES+=	gnu99	# intptr_t, strdup
+FORCE_C_STD=		gnu99	# fails with gnu23
 
 .include "../../mk/pthread.buildlink3.mk"
 .if defined(PTHREAD_TYPE) && (${PTHREAD_TYPE} == "pth")
@@ -28,6 +33,7 @@ CONFIGURE_ARGS+=	--enable-gnuthreads
 CONFIGURE_ARGS+=	--with-pth=${PTHREADBASE:Q}
 .endif
 
+CFLAGS.SunOS+=		-D_POSIX_PTHREAD_SEMANTICS
 LIBS.SunOS+=		-lsocket -lnsl
 
 # Override the local definitions that point to the self-contained libtool
@@ -51,8 +57,8 @@ OWN_DIRS=		${PKG_SYSCONFDIR}/ODBCDataSources
 SUBST_CLASSES+=		paths
 SUBST_STAGE.paths=	pre-configure
 SUBST_FILES.paths=	${WRKDIR}/odbc.ini
-SUBST_SED.paths+=	-e 's,@PREFIX@,${PREFIX},g'
-SUBST_SED.paths+=	-e 's,@UNIXODBC_DRIVERS_DIR@,${UNIXODBC_DRIVERS_DIR},g'
+SUBST_VARS.paths=	PREFIX
+SUBST_VARS.paths+=	UNIXODBC_DRIVERS_DIR
 
 SUBST_CLASSES+=		mutex
 SUBST_STAGE.mutex=	pre-configure

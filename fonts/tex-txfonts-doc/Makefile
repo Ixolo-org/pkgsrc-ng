@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.4 2016/01/30 04:56:44 markd Exp $
+# $NetBSD: Makefile,v 1.6 2019/12/06 19:32:29 markd Exp $
 
 DISTNAME=	txfonts.doc
 PKGNAME=	tex-${DISTNAME:S/./-/}-2009
@@ -8,7 +8,6 @@ MAINTAINER=	minskim@NetBSD.org
 COMMENT=	Documentation for tex-txfonts
 LICENSE=	gnu-gpl-v2
 
-CONFLICTS+=	teTeX-texmf<=3.0nb19
-
+TEXLIVE_UNVERSIONED=	yes
 .include "../../print/texlive/package.mk"
 .include "../../mk/bsd.pkg.mk"

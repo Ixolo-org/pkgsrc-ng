@@ -1,8 +1,8 @@
-# $NetBSD: Makefile,v 1.24 2016/07/09 06:38:48 wiz Exp $
+# $NetBSD: Makefile,v 1.29 2022/06/28 11:35:25 wiz Exp $
 #
 
 PKGNAME=	pkgdep-1.0
-PKGREVISION=	6
+PKGREVISION=	11
 CATEGORIES=	pkgtools
 
 MAINTAINER=	pkgsrc-users@NetBSD.org

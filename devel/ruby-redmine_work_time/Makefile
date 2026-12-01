@@ -1,25 +1,24 @@
-# $NetBSD: Makefile,v 1.1 2015/07/06 04:12:49 rodent Exp $
-#
+# $NetBSD: Makefile,v 1.6 2026/02/06 08:38:00 wiz Exp $
 
-PLUGIN_NAME=	redmine_work_time
-DISTNAME=	${PLUGIN_NAME}-0.3.0
-PKGNAME=	${RUBY_PKGPREFIX}-${DISTNAME}
-CATEGORIES=	devel
-MASTER_SITES=	https://bitbucket.org/tkusukawa/${PLUGIN_NAME}/downloads/
-EXTRACT_SUFX=	.zip
+DISTNAME=	${PLUGIN_NAME}-0.4.1
+PKGNAME=	${RUBY_PKGPREFIX}-${DISTNAME:S/redmine_/redmine${RM_VER}-/}
+MASTER_SITES=	${MASTER_SITE_GITHUB:=tkusukawa/}
+GITHUB_PROJECT=	${PLUGIN_NAME}
 
-MAINTAINER=	rodent@NetBSD.org
-HOMEPAGE=	http://www.r-labs.org/projects/worktime/wiki/WorkTime
+MAINTAINER=	pkgsrc-users@NetBSD.org
+#HOMEPAGE=	http://www.r-labs.org/projects/worktime/wiki/WorkTime
 COMMENT=	Redmine plugin to view and update Spent time by each user
 LICENSE=	gnu-gpl-v2
 
+PLUGIN_NAME=	redmine_work_time
+
 .include "../../meta-pkgs/ruby-redmine-plugins/Makefile.common"
 
-WRKSRC=		${WRKDIR}/${PLUGIN_NAME}
+WRKSRC=		${WRKDIR}/${DISTNAME}
 NO_CONFIGURE=	yes
 NO_BUILD=	yes
 
-WORK_TIME_PLUGIN_DIR=	${REDMINE_PLUGINDIR}/${PLUGIN_NAME}
+WORK_TIME_PLUGIN_DIR=	${RM_PLUGINDIR}/${PLUGIN_NAME}
 
 INSTALLATION_DIRS+=	${WORK_TIME_PLUGIN_DIR}/app/controllers
 INSTALLATION_DIRS+=	${WORK_TIME_PLUGIN_DIR}/app/helpers
@@ -30,6 +29,7 @@ INSTALLATION_DIRS+=	${WORK_TIME_PLUGIN_DIR}/assets/javascripts
 INSTALLATION_DIRS+=	${WORK_TIME_PLUGIN_DIR}/assets/stylesheets
 INSTALLATION_DIRS+=	${WORK_TIME_PLUGIN_DIR}/config/locales
 INSTALLATION_DIRS+=	${WORK_TIME_PLUGIN_DIR}/db/migrate
+INSTALLATION_DIRS+=	${WORK_TIME_PLUGIN_DIR}/lib
 INSTALLATION_DIRS+=	${WORK_TIME_PLUGIN_DIR}/test/fixtures
 INSTALLATION_DIRS+=	${WORK_TIME_PLUGIN_DIR}/test/functional
 INSTALLATION_DIRS+=	${WORK_TIME_PLUGIN_DIR}/test/unit
@@ -55,6 +55,8 @@ do-install:
 		 ${DESTDIR}${PREFIX}/${WORK_TIME_PLUGIN_DIR}/config/locales
 	${INSTALL_DATA} ${WRKSRC}/db/migrate/*.rb \
 		 ${DESTDIR}${PREFIX}/${WORK_TIME_PLUGIN_DIR}/db/migrate
+	${INSTALL_DATA} ${WRKSRC}/lib/*.rb \
+		 ${DESTDIR}${PREFIX}/${WORK_TIME_PLUGIN_DIR}/lib
 	${INSTALL_DATA} ${WRKSRC}/test/test_helper.rb \
 		 ${DESTDIR}${PREFIX}/${WORK_TIME_PLUGIN_DIR}/test
 	for i in fixtures functional unit; do \

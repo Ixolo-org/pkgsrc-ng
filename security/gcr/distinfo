@@ -1,0 +1,6 @@
+$NetBSD: distinfo,v 1.8 2026/05/01 14:23:28 vins Exp $
+
+BLAKE2s (gcr-3.41.2.tar.xz) = e1ac700fe6f78c3d4f789f66c4a7769a7ab03a8cf3425ff3fecd04c229aeee27
+SHA512 (gcr-3.41.2.tar.xz) = 056c6c6a3910dae6997cef34fc95d22510ddea37be0ccc329996575a95e20582fa428bd491389aa77f8b6ffbd8674a2b3ba444cb83bdf3a2be5fd7aed276606d
+Size (gcr-3.41.2.tar.xz) = 1034532 bytes
+SHA1 (patch-gcr_test-secure-memory.c) = e8002f64467d001e06c8af28f16b0c1ffe7211ad

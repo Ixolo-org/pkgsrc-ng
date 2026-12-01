@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.2 2015/12/11 16:31:06 adam Exp $
+# $NetBSD: Makefile,v 1.8 2022/08/10 13:39:46 taca Exp $
 
 .include "../../security/clamav/Makefile.common"
 
@@ -10,15 +10,13 @@ NO_CONFIGURE=	yes
 USE_TOOLS+=	pax
 
 DOCDIR=		${PREFIX}/share/doc/clamav
-PDFDOC=		clamav-mirror-howto.pdf clamdoc.pdf phishsigs_howto.pdf \
-		signatures.pdf
 
 INSTALLATION_DIRS+=	${DOCDIR}/html
 
+pre-install:
+	${CHMOD} -x ${WRKSRC}/docs/html/images/flamegraph.svg
+
 do-install:
-	cd ${WRKSRC}/docs && for f in ${PDFDOC}; do \
-		${INSTALL_DATA} $$f ${DESTDIR}${DOCDIR}; \
-	done
 	cd ${WRKSRC}/docs && ${FIND} html -type f -print | \
 		pax -rw ${DESTDIR}${DOCDIR}
 

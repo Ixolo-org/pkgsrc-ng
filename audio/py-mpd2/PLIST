@@ -1,0 +1,22 @@
+@comment $NetBSD: PLIST,v 1.4 2025/04/14 06:04:54 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE.txt
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/${WHEEL_INFODIR}/zip-safe
+${PYSITELIB}/mpd/__init__.py
+${PYSITELIB}/mpd/__init__.pyc
+${PYSITELIB}/mpd/__init__.pyo
+${PYSITELIB}/mpd/asyncio.py
+${PLIST.py3x}${PYSITELIB}/mpd/asyncio.pyc
+${PLIST.py3x}${PYSITELIB}/mpd/asyncio.pyo
+${PYSITELIB}/mpd/base.py
+${PYSITELIB}/mpd/base.pyc
+${PYSITELIB}/mpd/base.pyo
+${PYSITELIB}/mpd/tests.py
+${PYSITELIB}/mpd/tests.pyc
+${PYSITELIB}/mpd/tests.pyo
+${PYSITELIB}/mpd/twisted.py
+${PYSITELIB}/mpd/twisted.pyc
+${PYSITELIB}/mpd/twisted.pyo

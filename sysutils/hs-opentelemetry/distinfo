@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2023/01/25 14:25:20 pho Exp $
+
+BLAKE2s (opentelemetry-0.8.0.tar.gz) = e587b82f2f991d59c49a78588195645f8fae750119ae9fb89c028cb7729fb93c
+SHA512 (opentelemetry-0.8.0.tar.gz) = c81c41e65ec0d9c0d2cb232012516aea944d40bb5dd160d21c932975618822e98c1efcd210eeb377874a06a970ba46ed13ba5b60772cdefee61bfb63b0226037
+Size (opentelemetry-0.8.0.tar.gz) = 6769 bytes

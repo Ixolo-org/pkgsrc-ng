@@ -1,0 +1,24 @@
+@comment $NetBSD: PLIST,v 1.4 2025/04/14 19:31:54 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/mechanicalsoup/__init__.py
+${PYSITELIB}/mechanicalsoup/__init__.pyc
+${PYSITELIB}/mechanicalsoup/__init__.pyo
+${PYSITELIB}/mechanicalsoup/__version__.py
+${PYSITELIB}/mechanicalsoup/__version__.pyc
+${PYSITELIB}/mechanicalsoup/__version__.pyo
+${PYSITELIB}/mechanicalsoup/browser.py
+${PYSITELIB}/mechanicalsoup/browser.pyc
+${PYSITELIB}/mechanicalsoup/browser.pyo
+${PYSITELIB}/mechanicalsoup/form.py
+${PYSITELIB}/mechanicalsoup/form.pyc
+${PYSITELIB}/mechanicalsoup/form.pyo
+${PYSITELIB}/mechanicalsoup/stateful_browser.py
+${PYSITELIB}/mechanicalsoup/stateful_browser.pyc
+${PYSITELIB}/mechanicalsoup/stateful_browser.pyo
+${PYSITELIB}/mechanicalsoup/utils.py
+${PYSITELIB}/mechanicalsoup/utils.pyc
+${PYSITELIB}/mechanicalsoup/utils.pyo

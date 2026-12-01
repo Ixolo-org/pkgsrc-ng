@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.10 2012/10/31 11:17:32 asau Exp $
+# $NetBSD: Makefile,v 1.16 2026/08/04 20:28:51 wiz Exp $
 #
 
 DISTNAME=		nqc-2.3.r1
@@ -7,15 +7,24 @@ CATEGORIES=		devel
 MASTER_SITES=		http://bricxcc.sourceforge.net/nqc/release/
 
 MAINTAINER=		nathanw@NetBSD.org
-HOMEPAGE=		http://bricxcc.sourceforge.net/nqc/
+HOMEPAGE=		https://bricxcc.sourceforge.net/nqc/
 COMMENT=		Development system for the Lego Mindstorms RCX embedded computer
 
 MAKE_JOBS_SAFE=		no
 
-USE_LANGUAGES=		c++
+USE_LANGUAGES=		c c++
 USE_TOOLS+=		flex yacc
+
+# Fails with C++14 default language
+FORCE_CXX_STD=		c++03
 
 INSTALL_MAKE_FLAGS+=	BINDIR=${DESTDIR}${PREFIX}/bin \
 			MANDIR=${DESTDIR}${PREFIX}/${PKGMANDIR}/man1
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../mk/bsd.pkg.mk"

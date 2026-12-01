@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.12 2012/10/25 06:56:53 asau Exp $
+# $NetBSD: Makefile,v 1.14 2021/05/14 11:14:42 nia Exp $
 #
 
 DISTNAME=	qsubst-20010422
@@ -13,6 +13,9 @@ USE_TOOLS+=		groff nroff
 
 WRKSRC=		${WRKDIR}/qsubst
 
+BUILDLINK_TRANSFORM+=	rm:-Werror
+
 INSTALLATION_DIRS=	bin ${PKGMANDIR}/cat1 ${PKGMANDIR}/man1
 
+.include "../../mk/termcap.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

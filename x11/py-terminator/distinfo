@@ -1,7 +1,6 @@
-$NetBSD: distinfo,v 1.4 2016/04/21 11:17:26 jperkin Exp $
+$NetBSD: distinfo,v 1.11 2024/08/10 11:39:12 wiz Exp $
 
-SHA1 (terminator-0.98.tar.gz) = a35561ef4fec3d2f34e909bb7284f0b770a4e607
-RMD160 (terminator-0.98.tar.gz) = cddb24240b74fba3eb6694d9d4aaff11329a14b6
-SHA512 (terminator-0.98.tar.gz) = c40ac1929bb446239f769d33f37a6d49ee79ea10755dda4bbbd228763f13661f0ef7efd950a592462150237e516077311318e2a19c9f08adac76a418cf633573
-Size (terminator-0.98.tar.gz) = 6007243 bytes
-SHA1 (patch-setup.py) = a94be7d3c4fa03ec36250c408646229b768fc81d
+BLAKE2s (terminator-2.1.4.tar.gz) = 2d428380aa7134e9f0a91bd83c165e46a041ac0697dbe7974e81c9b15729ee81
+SHA512 (terminator-2.1.4.tar.gz) = 6a6d441fa849695a5c4919db6d553ce8572f75ef66bfb6d4c7cd044d2e952428841c315a90aca0906592bdfff28ff93a17e8a0d6a72287563d1a6d3d6a319db9
+Size (terminator-2.1.4.tar.gz) = 1064970 bytes
+SHA1 (patch-setup.py) = cc42f3c4bd03becb9511911c0ff6785332cac47c

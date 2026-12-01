@@ -1,23 +1,18 @@
-# $NetBSD: Makefile,v 1.16 2016/06/16 04:06:11 markd Exp $
+# $NetBSD: Makefile,v 1.29 2026/04/03 06:01:02 markd Exp $
 
 DISTNAME=	kpathsea.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-2016
-TEXLIVE_REV=	41139
+PKGNAME=	tex-${DISTNAME:S/./-/}-2026
+TEXLIVE_REV=	77861
 
 MAINTAINER=	minskim@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/kpathsea
+HOMEPAGE=	https://ctan.org/pkg/kpathsea
 COMMENT=	Documentation for tex-kpathsea
-LICENSE=	gnu-lgpl-v2
+LICENSE=	gnu-lgpl-v2.1
 
 CONFLICTS+=	texlive-tetex<=2011nb1
 
-INFO_FILES=	yes
-
-TEXLIVE_IGNORE_PATTERNS=	texmf-dist/doc/info/[kw]* \
-				texmf-dist/doc/man/man1/k* \
-				texmf-dist/doc/man/man1/mko* \
-				texmf-dist/doc/man/man1/mktex[l-z]* \
-				texmf-dist/doc/man/man1/t*
+TEXLIVE_IGNORE_PATTERNS=	texmf-dist/doc/info \
+				texmf-dist/doc/man
 
 .include "../../print/texlive/package.mk"
 .include "../../mk/bsd.pkg.mk"

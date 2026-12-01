@@ -1,21 +1,25 @@
-# $NetBSD: Makefile,v 1.1 2016/03/11 21:30:55 fhajny Exp $
-#
+# $NetBSD: Makefile,v 1.13 2023/10/24 22:08:31 wiz Exp $
 
-DISTNAME=	pgpool-II-3.5.0
-PKGNAME=	postgresql${PGSQL_VERSION}-${DISTNAME:S/pgpool-II/pgpool2/}
+DISTNAME=	pgpool-II-4.3.2
+PKGNAME=	postgresql${PGSQL_VERSION}-${DISTNAME:S/-II/2/}
+PKGREVISION=	1
 CATEGORIES=	databases
-MASTER_SITES=	http://www.pgpool.net/mediawiki/images/
+MASTER_SITES=	https://www.pgpool.net/mediawiki/images/
 
-MAINTAINER=	filip@joyent.com
-HOMEPAGE=	http://www.pgpool.net/mediawiki/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://www.pgpool.net/mediawiki/index.php/Main_Page
 COMMENT=	Middleware between PostgreSQL servers and a PostgreSQL database client
 LICENSE=	modified-bsd
 
 DEPENDS+=	postgresql${PGSQL_VERSION}-server>=0:../../databases/postgresql${PGSQL_VERSION}-server
 
-GNU_CONFIGURE=	yes
-USE_LIBTOOL=	yes
-USE_TOOLS+=	gmake
+USE_LIBTOOL=		yes
+USE_TOOLS+=		bash:run gmake
+CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR}
+GNU_CONFIGURE=		yes
+
+BUILDLINK_TRANSFORM.SunOS+=	rm:-Wl,--as-needed
+BUILDLINK_TRANSFORM.SunOS+=	rm:-Wl,--enable-new-dtags
 
 .include "options.mk"
 .include "../../mk/bsd.prefs.mk"
@@ -26,8 +30,6 @@ EGDIR=			share/examples/pgpool2
 
 PGPOOL_USER?=		pgpool
 PGPOOL_GROUP?=		${PGGROUP}
-PGGROUP?=		pgsql
-PGHOME?=		${PREFIX}/${PGGROUP}
 
 PKG_GROUPS=			${PGPOOL_GROUP}
 PKG_USERS=			${PGPOOL_USER}:${PGPOOL_GROUP}
@@ -48,10 +50,10 @@ SUBST_STAGE.path=	pre-configure
 SUBST_FILES.path=	src/sample/pgpool.conf.sample src/include/pool.h
 SUBST_VARS.path=	PGPOOL_LOGDIR PGPOOL_PIDDIR
 
-CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR}
+REPLACE_BASH+=		src/test/pgpool_setup.in
+REPLACE_BASH+=		src/test/watchdog_setup.in
 
 BUILD_DIRS=		. src/sql
-
 INSTALL_MAKE_FLAGS+=	sysconfdir=${PREFIX}/${EGDIR}
 
 RCD_SCRIPTS+=		pgpool2
@@ -68,6 +70,11 @@ CONF_FILES_PERMS+=	${EGDIR}/pool_passwd ${PKG_SYSCONFDIR}/pool_passwd \
 post-install:
 	${TOUCH} ${DESTDIR}${PREFIX}/share/examples/pgpool2/pool_passwd
 
+PLIST_VARS+=	llvm
 .include "../../mk/pgsql.buildlink3.mk"
+.if !empty(PKG_OPTIONS.postgresql${PGSQL_VERSION}:Mllvm)
+PLIST.llvm=	yes
+.endif
+
 .include "../../mk/pthread.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

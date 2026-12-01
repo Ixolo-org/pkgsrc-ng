@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/03 20:45:11 agc Exp $
+$NetBSD: distinfo,v 1.8 2023/04/01 12:12:45 markd Exp $
 
-SHA1 (tex-musixtex-fonts-37762/musixtex-fonts.doc.tar.xz) = c9601910f28d6469cf1072d55d6ead907af80a03
-RMD160 (tex-musixtex-fonts-37762/musixtex-fonts.doc.tar.xz) = 758471e2bf87edecb10079ea7d25a3dda466f05f
-SHA512 (tex-musixtex-fonts-37762/musixtex-fonts.doc.tar.xz) = 89f9fb79547d6fa6139875e2370200d0d9298222bc925208778bc755e15dcb87049f190c0eb6611625522cada98d7b274dd9769133e73fcbe7392db0d8df2f24
-Size (tex-musixtex-fonts-37762/musixtex-fonts.doc.tar.xz) = 78172 bytes
+BLAKE2s (musixtex-fonts.doc.r65517.tar.xz) = dcfe9a240f3dc2e25c8bdd2e0d0da69981ddd1d1878957d10430416cff075351
+SHA512 (musixtex-fonts.doc.r65517.tar.xz) = eff2e4596dd426f1f57003d6441eb0632f7b9bbbb216ab4e2b069a1a624e77e06f032f191ba13afd2e55b472f5a719936f34fcf2ba6997336a3c3716c4d936c3
+Size (musixtex-fonts.doc.r65517.tar.xz) = 313048 bytes

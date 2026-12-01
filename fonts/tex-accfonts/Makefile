@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.3 2016/07/09 06:38:17 wiz Exp $
+# $NetBSD: Makefile,v 1.10 2022/06/28 11:33:54 wiz Exp $
 
 DISTNAME=	accfonts
 PKGNAME=	tex-${DISTNAME}-0.25
-PKGREVISION=	2
+PKGREVISION=	7
 TEXLIVE_REV=	18835
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/accfonts
+HOMEPAGE=	https://ctan.org/pkg/accfonts
 COMMENT=	Utilities to derive new fonts from existing ones
 LICENSE=	gnu-gpl-v2
 
@@ -17,6 +17,7 @@ REPLACE_PERL=	bin/mkt1font bin/vpl2ovp  bin/vpl2vpl
 
 INSTALLATION_DIRS+=	bin
 
+TEXLIVE_UNVERSIONED=	yes
 .include "../../print/texlive/package.mk"
 
 post-extract:

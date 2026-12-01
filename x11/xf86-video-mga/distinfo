@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.10 2015/11/04 03:29:02 agc Exp $
+$NetBSD: distinfo,v 1.17 2024/10/13 07:33:47 wiz Exp $
 
-SHA1 (xf86-video-mga-1.6.4.tar.bz2) = 2f8cecdb6fe3f0addb47a3a50928ff0705a31352
-RMD160 (xf86-video-mga-1.6.4.tar.bz2) = b04508bf4731397fa2881c180fc3555d400a70e5
-SHA512 (xf86-video-mga-1.6.4.tar.bz2) = 714bc477f7c72d640b045a4033fc49a7045ee239395f9aa8c622e9d4f5ca9098ba4ec28eaec5b839666eed37acb60c198d6ff606222c145c007fb320b52fff55
-Size (xf86-video-mga-1.6.4.tar.bz2) = 475858 bytes
+BLAKE2s (xf86-video-mga-2.1.0.tar.xz) = 84d2ebe7bbf5fab84e69300459f0249dda8f31aed92d3b79aa2a513a891b59a5
+SHA512 (xf86-video-mga-2.1.0.tar.xz) = b5c83ad96004cfecd1a081440d2d0bb4a43d1ce1cd202c0ab69c0ded92cbedbc8fbe2d3e06fcb960fcac9719c56b45465b4a853f6e7d80ffb47af371403294b6
+Size (xf86-video-mga-2.1.0.tar.xz) = 395480 bytes

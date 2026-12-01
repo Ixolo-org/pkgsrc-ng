@@ -1,8 +1,7 @@
-$NetBSD: distinfo,v 1.19 2016/09/03 17:56:37 nros Exp $
+$NetBSD: distinfo,v 1.26 2021/10/26 10:54:04 nia Exp $
 
-SHA1 (libetpan-1.7.2.tar.gz) = 599a0219872d50ef8e45a365ab56c886b007de13
-RMD160 (libetpan-1.7.2.tar.gz) = abaea1740a4c29f133bcb35f2df7a6ef5a4922ef
-SHA512 (libetpan-1.7.2.tar.gz) = b7b7c201d65bc2ad595b93d310d2569ca3bf61e599010e0f46a7e776da6ebc6a897df6e073a4878cb134d6d4bec6ea65b2a3e02d44b60f9045b5aa58b689cdca
-Size (libetpan-1.7.2.tar.gz) = 6186628 bytes
-SHA1 (patch-aa) = e783adf544c9a63df584815ee4b033249cecf0ff
-SHA1 (patch-configure.ac) = 45ec1bd4384e3bdd31c1dd7ebef1d855b5c962c6
+BLAKE2s (libetpan-1.9.4.tar.gz) = be63e52c74fad06e999851dd91e23a39ee0aae2bc2ab8840f8672ff7d002b20a
+SHA512 (libetpan-1.9.4.tar.gz) = 7b7047d084fb4ce0c91821c2ad78e921d6d009106851afb7f5b068713c84ebe6926f6bf7a7423f263eeebef617511e44f6b65448d892bbc058c447235fd55c0f
+Size (libetpan-1.9.4.tar.gz) = 5000025 bytes
+SHA1 (patch-configure.ac) = 9d1562b4dd016fb26372bb437e3f4a0749ab2592
+SHA1 (patch-src_low-level_feed_newsfeed.c) = 962f2059bb13a8f9c40cb6845276ee52e3bcd937

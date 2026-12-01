@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2023/02/07 10:30:24 nia Exp $
+
+BLAKE2s (busted-2.1.1.tar.gz) = 72a86c938ee89626e069cfbd6eba21128a5c9f894966b144a36b74f59fb51c76
+SHA512 (busted-2.1.1.tar.gz) = 80a362094398b85f2783ca11adfae1f7ead38b9de7d11d2c2f8234f2d8f1289dc853f58c11c375b8edd6ea87807a65cc8bce01ebcf7cdf75701796ee528a75a0
+Size (busted-2.1.1.tar.gz) = 62594 bytes

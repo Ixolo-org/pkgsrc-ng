@@ -1,15 +1,13 @@
-# $NetBSD: Makefile,v 1.19 2013/05/19 17:45:04 wiz Exp $
+# $NetBSD: Makefile,v 1.22 2025/11/27 08:56:46 wiz Exp $
 
 DISTNAME=	cd-discid-1.4
 CATEGORIES=	audio
-MASTER_SITES=	http://linukz.org/download/
+#MASTER_SITES=	http://linukz.org/download/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://github.com/taem/cd-discid
 COMMENT=	Read CD to obtain CDDB discid information
-HOMEPAGE=	http://linukz.org/cd-discid.shtml
 LICENSE=	gnu-gpl-v2
-
-NOT_FOR_PLATFORM=	Interix-*-*
 
 WRKSRC=		${WRKDIR}/${PKGNAME_NOREV}
 

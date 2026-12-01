@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.47 2016/07/09 06:38:31 wiz Exp $
+# $NetBSD: Makefile,v 1.56 2022/06/28 11:34:33 wiz Exp $
 
-DISTNAME=	postgrey-1.36
-PKGREVISION=	2
+DISTNAME=	postgrey-1.37
+PKGREVISION=	1
 CATEGORIES=	mail
 MASTER_SITES=	http://postgrey.schweikert.ch/pub/
 
-MAINTAINER=	kim@tac.nyc.ny.us
-HOMEPAGE=	http://postgrey.schweikert.ch/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://postgrey.schweikert.ch/
 COMMENT=	Postfix Greylist Policy Server
 LICENSE=	gnu-gpl-v2
 

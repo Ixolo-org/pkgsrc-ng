@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.11 2015/11/03 21:34:17 agc Exp $
+$NetBSD: distinfo,v 1.15 2021/10/26 10:46:48 nia Exp $
 
-SHA1 (seqdiag-0.9.5.tar.gz) = 4786055de2c7f1eef92b1bf28e863aa27b2ff08b
-RMD160 (seqdiag-0.9.5.tar.gz) = f115c16b182cb835b00924b739da193c10f413dc
-SHA512 (seqdiag-0.9.5.tar.gz) = 1f7222b769937a68592d406b7fd73446bf6c2bf6b1acc7ef9814eb04359c5e12cc7084a75cb38c3d84e76bfc55ce480ae9e74d1bb2cef62a14c52dd2f59e0a7f
-Size (seqdiag-0.9.5.tar.gz) = 2618903 bytes
+BLAKE2s (seqdiag-2.0.0.tar.gz) = 46b41ab9598f1c69fae8587a35cf5913a7f350b2dde80dbcf8651d083c958c23
+SHA512 (seqdiag-2.0.0.tar.gz) = 944fbacffefb496a3ac4959af7681122f686b9a5d4a019659128c8b999314e52860068474c67265c328f31fd3e750f3d2e3e7c633c50f5d4bcbe1880feb94804
+Size (seqdiag-2.0.0.tar.gz) = 2619184 bytes

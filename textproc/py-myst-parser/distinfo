@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2026/05/28 12:26:39 adam Exp $
+
+BLAKE2s (myst_parser-5.1.0.tar.gz) = 07b0f272c3838b5ce56582daaa9c0bd11bd084555973917df3638b3a40784ef7
+SHA512 (myst_parser-5.1.0.tar.gz) = cd1da145d6652f15c57a7142edc39ebf85aa0ffa972e3f7c29fd3574b42b0c0cf46e5036e3dcd9a6daea40b0d4c63f27e9df824c2d7f2844cb687f71e476fcaf
+Size (myst_parser-5.1.0.tar.gz) = 101182 bytes

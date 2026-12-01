@@ -1,6 +1,6 @@
-$NetBSD: distinfo,v 1.5 2016/04/13 17:59:34 wiz Exp $
+$NetBSD: distinfo,v 1.16 2026/05/19 09:25:21 jperkin Exp $
 
-SHA1 (jbig2dec-0.13.tar.gz) = d7b07ef308e95dc44a83f2193ca4f445630e6355
-RMD160 (jbig2dec-0.13.tar.gz) = 84b4c9730d3a62e75524f4a251379b884cfe00d3
-SHA512 (jbig2dec-0.13.tar.gz) = ef64a65c54bec65f61602de7130dc9594aae58aaea7958f7cc987f25d0794511e15a423e86501ace4f40c0364796fb97ceab72edb0b69232926767ba16c1b05d
-Size (jbig2dec-0.13.tar.gz) = 442571 bytes
+BLAKE2s (jbig2dec-0.20.tar.gz) = 1e06a46c7e4586385f4f96a6e8edb0f1f45c2c0630b287211ec388e4d79d1b4a
+SHA512 (jbig2dec-0.20.tar.gz) = 8b8a28b93b23e4284ca229e6c8935fd161ce5c597f7470a46ec06a3241d0ac23cf921aecdd4e0c1bd3c904591409054236f2ce25b6d8ae40db742559c7f4dbe9
+Size (jbig2dec-0.20.tar.gz) = 149782 bytes
+SHA1 (patch-getopt.h) = a557943ef1055f241842603ab04dfde2f31d3255

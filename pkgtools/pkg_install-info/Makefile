@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.23 2014/10/09 14:06:49 wiz Exp $
+# $NetBSD: Makefile,v 1.26 2025/07/02 08:26:47 jperkin Exp $
 #
 
 PKGNAME=		pkg_install-info-${VERSION}
@@ -6,11 +6,14 @@ PKGREVISION=		3
 CATEGORIES=		pkgtools
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.gnu.org/software/texinfo/texinfo.html
+HOMEPAGE=		https://www.gnu.org/software/texinfo/texinfo.html
 COMMENT=		Standalone GNU info file installation utility
 LICENSE=		gnu-gpl-v2 # or later
 
 GNU_CONFIGURE=		yes
+FORCE_C_STD=		c99
+
+CFLAGS.SunOS+=		-D__EXTENSIONS__
 
 CHECK_PERMS=		no
 

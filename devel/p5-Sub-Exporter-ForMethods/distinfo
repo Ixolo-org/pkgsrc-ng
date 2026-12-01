@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/03 03:28:45 agc Exp $
+$NetBSD: distinfo,v 1.8 2023/06/12 13:07:27 wen Exp $
 
-SHA1 (Sub-Exporter-ForMethods-0.100052.tar.gz) = b01239059d0516b53a17d8bb2ef5532bc99a8b31
-RMD160 (Sub-Exporter-ForMethods-0.100052.tar.gz) = be1e58006343eb8816b316b9add5926026d68ae4
-SHA512 (Sub-Exporter-ForMethods-0.100052.tar.gz) = 75dc9d150f0d0fe33f727363582f99f1ca5c4b76e789e33e640f648588c23531516a99affd9097bc38e175e099dac817d307406dd2380f422aae401f3b5405ca
-Size (Sub-Exporter-ForMethods-0.100052.tar.gz) = 16421 bytes
+BLAKE2s (Sub-Exporter-ForMethods-0.100055.tar.gz) = f2351321c7e44ae7552b6b75254c51c29ead50f47e4fc64404e33e691f1099e8
+SHA512 (Sub-Exporter-ForMethods-0.100055.tar.gz) = d4e2a02d7628f5d51b3d17937ba3f14ae4efead8e1ca298ae7c901e15177fa2e6df4367543303f21307137d857e232190a8b2c286ff6fe64fbae11e26172868d
+Size (Sub-Exporter-ForMethods-0.100055.tar.gz) = 17446 bytes

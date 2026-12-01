@@ -1,10 +1,11 @@
-# $NetBSD: Makefile,v 1.2 2016/01/30 04:05:52 markd Exp $
+# $NetBSD: Makefile,v 1.4 2022/04/10 06:15:33 markd Exp $
 
 DISTNAME=	pst-fill
-PKGNAME=	tex-${DISTNAME}-1.01
-TEXLIVE_REV=	15878
+PKGNAME=	tex-${DISTNAME}-1.02
+TEXLIVE_REV=	60671
 
 MAINTAINER=	minskim@NetBSD.org
+HOMEPAGE=	https://ctan.org/pkg/pst-fill
 COMMENT=	Fill or tile areas with PSTricks
 LICENSE=	lppl-1.3c
 

@@ -1,0 +1,12 @@
+$NetBSD: distinfo,v 1.11 2023/12/09 13:26:49 otis Exp $
+
+BLAKE2s (zabbix-5.0.40.tar.gz) = 23af0533b14b501a3f7cd0ae434afdc9c24a489a6ccce3abe213e76f718c3b5d
+SHA512 (zabbix-5.0.40.tar.gz) = 6af0c5b88932b4c6d778abb7498a99e09234377d642591ed3c15baf8818f8b11d33accf48fb02be75c9fb067fcbc4e870932ea1f0a5d3f7c4d9ceaf9d90c8f77
+Size (zabbix-5.0.40.tar.gz) = 21821906 bytes
+SHA1 (patch-configure) = fc43e4f9d441a7f095c0e0171dc080d227e35d90
+SHA1 (patch-m4_ax__lib__mysql.m4) = 9786c6bff3d22334263921c201bf241a207a46bc
+SHA1 (patch-m4_libssh.m4) = 8b4ac3964caf94bb0e4939d265dcefc08a07a0df
+SHA1 (patch-src_libs_zbxsysinfo_netbsd_net.c) = bc928301fc099d907b83127e2670abf1d6c33553
+SHA1 (patch-src_zabbix__agent_Makefile.in) = efbd804ecee4b99db36db5f4fd61583b2ef96a86
+SHA1 (patch-src_zabbix__proxy_Makefile.am) = 9d2c3d5ca06e676154653b70f0931ed2ea281cf5
+SHA1 (patch-src_zabbix__server_Makefile.am) = d139b4fedf8f443fbe9966256e98374d5e5cdb67

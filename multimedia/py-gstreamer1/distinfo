@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 23:54:32 agc Exp $
+$NetBSD: distinfo,v 1.54 2026/08/06 19:11:10 adam Exp $
 
-SHA1 (gst-python-1.2.1.tar.bz2) = 47fe5be08432b6be7b88e375e54f8ce8336bdf2e
-RMD160 (gst-python-1.2.1.tar.bz2) = 1391c17c3175345c72d83fdaa5588b55b38bfca4
-SHA512 (gst-python-1.2.1.tar.bz2) = ed318d94831d34687224d82b84735984b946c6f33704e6bda56847b633af06212f394b709257007cec5d3a3597b200fbe6b19eade6b76e7855e8668c5ebc270e
-Size (gst-python-1.2.1.tar.bz2) = 410887 bytes
+BLAKE2s (gst-python-1.28.6.tar.xz) = 8fc67f81cd20c4a4d70de48035151e34946fd899f02330da879c43667f2cb4b2
+SHA512 (gst-python-1.28.6.tar.xz) = b79db9bbb950b4ded8501dfca05a5e79b580e26d81d17a703117a8764e922430bae8eda46f4d35bb5bbd274a32deed1e2f9512bb9b174a894060085550cad621
+Size (gst-python-1.28.6.tar.xz) = 153784 bytes

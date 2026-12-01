@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.14 2016/03/05 11:28:21 jperkin Exp $
+# $NetBSD: Makefile,v 1.19 2025/11/17 11:00:36 wiz Exp $
 
 DISTNAME=		gsoap_2.7.17
 PKGNAME=		${DISTNAME:S/_/-/}
-PKGREVISION=		3
+PKGREVISION=		5
 CATEGORIES=		devel
 MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=gsoap2/}
 EXTRACT_SUFX=		.zip
 
 MAINTAINER=		chriswareham@chriswareham.demon.co.uk
-HOMEPAGE=		http://gsoap2.sourceforge.net/
+HOMEPAGE=		https://gsoap2.sourceforge.net/
 COMMENT=		Tools for coding SOAP XML Web Services in C and C++
 
 MAKE_JOBS_SAFE=		no

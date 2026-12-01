@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2026/02/24 19:35:30 adam Exp $
+
+BLAKE2s (dbf-0.99.11.tar.gz) = e15cc526db910498fea68cc8a7c2c67e50526d78ee2e4007c6052c80a91cb4ec
+SHA512 (dbf-0.99.11.tar.gz) = ad78383a939abed684ff927eb30ff4fe5811d017adc97f4c85914e3f228c4f3e2d76be81cd98c0e5b7da1bdef69c86222f9230b679a70a1506839e1722714142
+Size (dbf-0.99.11.tar.gz) = 104747 bytes

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.14 2026/03/30 07:32:21 markd Exp $
+
+BLAKE2s (latex-base-dev.doc.r77483.tar.xz) = 0d40e8f6206ad748deeb880d4af6bba05c46ba0da39709811c07684e30190d4b
+SHA512 (latex-base-dev.doc.r77483.tar.xz) = 1dea0286a96b28c141f62439f6de23dd24a5406fba56c9943dabc1c81559ca93b9393a64eeb9f0054388082a72f5472178d955790c66cca565f3488232a91cac
+Size (latex-base-dev.doc.r77483.tar.xz) = 39408488 bytes

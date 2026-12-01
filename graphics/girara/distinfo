@@ -1,8 +1,6 @@
-$NetBSD: distinfo,v 1.2 2016/04/20 06:57:21 leot Exp $
+$NetBSD: distinfo,v 1.17 2026/03/02 13:28:36 yhardy Exp $
 
-SHA1 (girara-0.2.6.tar.gz) = 674e4294fe091fe93a1c186d95b3263b30cd8a5e
-RMD160 (girara-0.2.6.tar.gz) = 872889a2d5abcb907d8dbe2a27e7c9bb238963b8
-SHA512 (girara-0.2.6.tar.gz) = a55702fc85594c6b8ee2cf3cdcde659b2b85559d1d5d2eff9ff05247b9762d0ee4ccc8e5e2fbb12ad174fb85bca7941a413c866aafa419765ed88cc1c4efa901
-Size (girara-0.2.6.tar.gz) = 75841 bytes
-SHA1 (patch-Makefile) = 26e28108f3d448ee4305cd4e3d8f7e9e3b24d343
-SHA1 (patch-macros.h) = f9467ab009a53feec710a5f3d984c7b67b6747be
+BLAKE2s (girara-2026.02.04.tar.xz) = 554c65077beef190091ef2f6c11e3ea3a00a7f44b0dcb6b44af976690122bb14
+SHA512 (girara-2026.02.04.tar.xz) = 860f3e48a2d645eead556bb921298d0ae39a11200523f4c7c1088cafa4a02a1c732d78a4abe47485b09e2beb928f6902e46649a2ab50f033235184975a9c9f4e
+Size (girara-2026.02.04.tar.xz) = 19576 bytes
+SHA1 (patch-girara_macros.h) = d2b573dd38f9e519dd2cf7f281d9d1bc913baf14

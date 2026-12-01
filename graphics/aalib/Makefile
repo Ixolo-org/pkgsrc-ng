@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.27 2015/08/18 07:31:00 wiz Exp $
+# $NetBSD: Makefile,v 1.33 2025/11/17 11:00:54 wiz Exp $
 
 DISTNAME=	aalib-1.4rc5
 PKGNAME=	${DISTNAME:S/rc5/.0.5/}
-PKGREVISION=	4
+PKGREVISION=	5
 CATEGORIES=	graphics
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=aa-project/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://aa-project.sourceforge.net/aalib/
+HOMEPAGE=	https://aa-project.sourceforge.net/aalib/
 COMMENT=	ASCII Art library
 LICENSE=	gnu-lgpl-v2
 
@@ -16,8 +16,8 @@ GNU_CONFIGURE=		yes
 USE_LIBTOOL=		yes
 INFO_FILES=		yes
 
-CONFIGURE_ENV+=		SLANG_PREFIX=${BUILDLINK_PREFIX.libslang:Q}
-CONFIGURE_ENV+=		NCURSES_PREFIX=${BUILDLINK_PREFIX.curses:Q}
+CONFIGURE_ENV+=		SLANG_PREFIX=${BUILDLINK_PREFIX.libslang}
+CONFIGURE_ENV+=		NCURSES_PREFIX=${BUILDLINK_PREFIX.curses}
 
 SUBST_CLASSES+=		malloc
 SUBST_STAGE.malloc=	pre-configure
@@ -28,5 +28,7 @@ SUBST_FILES.malloc=	src/aalinux.c src/aax.c src/aaxkbd.c		\
 SUBST_SED.malloc=	-e 's|<malloc.h>|<stdlib.h>|g'
 
 .include "options.mk"
+
+#CFLAGS.NetBSD+= -Wno-implicit-int -Wno-implicit-function-declaration -Wno-builtin-declaration-mismatch -Wno-incompatible-pointer-types -Wno-int-conversion
 
 .include "../../mk/bsd.pkg.mk"

@@ -1,7 +1,8 @@
-@comment $NetBSD: PLIST,v 1.1 2016/06/11 21:03:41 kamil Exp $
+@comment $NetBSD: PLIST,v 1.3 2021/02/10 10:35:13 adam Exp $
 bin/kstool
 include/keystone/arm.h
 include/keystone/arm64.h
+include/keystone/evm.h
 include/keystone/hexagon.h
 include/keystone/keystone.h
 include/keystone/mips.h
@@ -11,3 +12,4 @@ include/keystone/systemz.h
 include/keystone/x86.h
 lib/libkeystone.so
 lib/libkeystone.so.0
+lib/pkgconfig/keystone.pc

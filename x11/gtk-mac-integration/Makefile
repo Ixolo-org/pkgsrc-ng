@@ -1,22 +1,24 @@
-# $NetBSD: Makefile,v 1.4 2016/08/03 10:22:21 adam Exp $
+# $NetBSD: Makefile,v 1.37 2026/09/02 19:05:08 wiz Exp $
 
-DISTNAME=	gtk-mac-integration-2.0.5
-PKGREVISION=	3
+DISTNAME=	gtk-mac-integration-3.0.1
+PKGREVISION=	18
 CATEGORIES=	x11
 MASTER_SITES=	${MASTER_SITE_GNOME:=sources/gtk-mac-integration/${PKGVERSION_NOREV:R}/}
 EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	adam@NetBSD.org
-HOMEPAGE=	http://www.gtk.org/download/macos.php
+HOMEPAGE=	https://gitlab.gnome.org/GNOME/gtk-mac-integration
 COMMENT=	OS X integration for GTK
 LICENSE=	gnu-lgpl-v2.1
 
 ONLY_FOR_PLATFORM=	Darwin-*-*
 
 USE_LIBTOOL=		yes
-USE_TOOLS+=		pkg-config #gmake
+USE_TOOLS+=		pkg-config
 GNU_CONFIGURE=		yes
-CONFIGURE_ARGS+=	--disable-python
+CONFIGURE_ARGS+=	--with-gtk2
+CONFIGURE_ARGS+=	--with-gtk3
 
 .include "../../x11/gtk2/buildlink3.mk"
+.include "../../x11/gtk3/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

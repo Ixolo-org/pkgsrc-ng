@@ -1,11 +1,35 @@
-# $NetBSD: bsd.depends.mk,v 1.26 2016/07/09 16:32:54 rillig Exp $
+# $NetBSD: bsd.depends.mk,v 1.33 2022/11/23 13:30:38 jperkin Exp $
 #
 # This Makefile fragment is included by bsd.pkg.mk and provides all
 # variables and targets related to dependencies.
 #
 # The following are the "public" targets provided by this module:
 #
-#    depends, bootstrap-depends, install-depends
+#    depends, bootstrap-depends, install-depends, show-depends
+#
+# The following variables may be set in a package Makefile:
+#
+# DEPENDS
+#	List of dependencies of the form "pattern:dir" needed by the
+#	package at run-time.
+#
+# BUILD_DEPENDS
+#	List of build dependencies of the form "pattern:dir" needed by the
+#	package at build-time.  When cross-compiling, build dependencies
+#	are `target' packages, i.e. architecture for which the package is
+#	built.
+#
+# TEST_DEPENDS
+#	List of test dependencies of the form "pattern:dir" needed by the
+#	package at test-time.  When cross-compiling, test dependencies
+#	are `native' packages, i.e. architecture where the package is
+#	built.
+#
+# TOOL_DEPENDS
+#	List of tool dependencies of the form "pattern:dir" needed by the
+#	package at build-time.  When cross-compiling, tool dependencies
+#	are `native' packages, i.e. architecture where the package is
+#	built.
 #
 # The following variables may be set by the pkgsrc user:
 #
@@ -48,7 +72,7 @@ DEPENDS_TARGET=		reinstall
 .if ${SKIP_DEPENDS:M[Nn][Oo]} != ""
 .  include "depends.mk"
 .elif !target(depends)
-.  if exists(${_COOKIE.depends})
+.  if exists(${_COOKIE.depends}) && !${_CLEANING}
 depends:
 	@${DO_NADA}
 .  else
@@ -88,8 +112,8 @@ install-depends: depends depends-clean
 ### target so that "depends" may be re-invoked.
 ###
 depends-clean:
-	${RUN}${RM} -f ${_COOKIE.depends}
-	${RUN}					\
+	${RUN}								\
+	${RM} -f ${_COOKIE.depends};					\
 	${RMDIR} -p ${_COOKIE.depends:H} 2>/dev/null || ${TRUE}
 
 ######################################################################
@@ -100,16 +124,25 @@ depends-clean:
 ###
 .PHONY: depends-cookie
 depends-cookie:
-	${RUN}${TEST} ! -f ${_COOKIE.depends} || ${FALSE}
-	${RUN}${MKDIR} ${_COOKIE.depends:H}
-	${RUN}${TOUCH} ${TOUCH_ARGS} ${_COOKIE.depends}
+	${RUN}								\
+	${TEST} ! -f ${_COOKIE.depends} || ${FALSE};			\
+	${TEST} -d ${_COOKIE.depends:H} || ${MKDIR} ${_COOKIE.depends:H}; \
+	${TOUCH} ${TOUCH_ARGS} ${_COOKIE.depends}
 
 # show-depends:
-#	Prints a list of dependencies.
+#	Prints the dependencies that need to be installed before this
+#	package can be installed.  Each line of the output has the format
+#	'dependency:directory', as in DEPENDS and the related variables.
 #
 #	Command line variables:
 #
 #	VARNAME
-#		DEPENDS, BUILD_DEPENDS, or TOOL_DEPENDS.
+#		DEPENDS, BUILD_DEPENDS, TEST_DEPENDS, or TOOL_DEPENDS.
 #
+# See also:
+#	show-depends-pkgpaths	Prints the PKGPATH of all direct dependencies.
+#	show-depends-recursive	Prints the PKGPATH of all direct and
+#				indirect dependencies.
+#
+# Keywords: depends dependencies
 show-depends: .PHONY _pkgformat-show-depends

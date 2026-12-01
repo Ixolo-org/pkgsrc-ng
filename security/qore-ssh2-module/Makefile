@@ -1,9 +1,10 @@
-# $NetBSD: Makefile,v 1.6 2016/08/07 11:44:43 nros Exp $
+# $NetBSD: Makefile,v 1.22 2025/08/20 11:35:11 wiz Exp $
 
-DISTNAME=	qore-ssh2-module-1.0
+DISTNAME=	qore-ssh2-module-1.4.2
+PKGREVISION=	4
 CATEGORIES=	security
-MASTER_SITES=   ${MASTER_SITE_GITHUB:=qorelanguage/}
-EXTRACT_SUFX=   .tar.bz2
+MASTER_SITES=	${MASTER_SITE_GITHUB:=qorelanguage/}
+EXTRACT_SUFX=	.tar.bz2
 GITHUB_RELEASE=	v${PKGVERSION_NOREV}
 GITHUB_PROJECT=	module-ssh2
 
@@ -12,13 +13,13 @@ COMMENT=	SSH2 module for Qore
 HOMEPAGE=	http://www.qore.org/
 LICENSE=	gnu-lgpl-v2.1 OR mit
 
-GNU_CONFIGURE=	yes
-USE_LIBTOOL=	yes
-USE_LANGUAGES=	c c++
-USE_TOOLS+=	gmake pax
+USE_LANGUAGES=	c c++11
+USE_TOOLS+=	gmake pax pkg-config
 PTHREAD_OPTS+=	native
 
-CONFIGURE_ARGS+=--with-libsuffix=""
+CMAKE_USE_GNU_INSTALL_DIRS=	no
+
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_POLICY_VERSION_MINIMUM=3.5
 
 #This is needed in order to comply the with MIT license and binary distribution
 #Install docs
@@ -28,13 +29,8 @@ post-install:
 		${DESTDIR}${PREFIX}/share/doc/${PKGBASE}
 	${INSTALL_DATA} ${WRKSRC}/COPYING.MIT \
 		${DESTDIR}${PREFIX}/share/doc/${PKGBASE}
-	cd ${WRKSRC}/docs/ssh2 && ${PAX} -wr * \
-		${DESTDIR}${PREFIX}/share/doc/${PKGBASE}
-	${CHOWN} -R ${SHAREOWN}:${SHAREGRP} \
-		${DESTDIR}${PREFIX}/share/doc/${PKGBASE}
 
-.include "options.mk"
-
+.include "../../devel/cmake/build.mk"
 .include "../../mk/pthread.buildlink3.mk"
 .include "../../security/libssh2/buildlink3.mk"
 .include "../../lang/qore/buildlink3.mk"

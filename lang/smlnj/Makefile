@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.34 2016/07/03 19:38:27 dholland Exp $
+# $NetBSD: Makefile,v 1.43 2026/07/21 14:03:27 ryoon Exp $
 #
 
 DISTNAME=	boot.${BOX}-unix
@@ -12,11 +12,13 @@ DISTFILES=	MLRISC.tgz			\
 		cml.tgz				\
 		compiler.tgz			\
 		config.tgz			\
+		doc.tgz				\
 		eXene.tgz			\
 		ml-burg.tgz			\
 		ml-lex.tgz			\
 		nlffi.tgz			\
 		ml-yacc.tgz			\
+		old-basis.tgz			\
 		runtime.tgz			\
 		smlnj-lib.tgz			\
 		system.tgz			\
@@ -27,11 +29,10 @@ DISTFILES=	MLRISC.tgz			\
 		smlnj-c.tgz
 
 MAINTAINER=	richards+netbsd@CS.Princeton.EDU
-HOMEPAGE=	http://www.smlnj.org/index.html
+HOMEPAGE=	https://www.smlnj.org/index.html
 COMMENT=	Popular functional language from Bell Labs
 
-SML_VERSION=	110.73
-PKGREVISION=	2
+SML_VERSION=	110.99.9
 
 WRKSRC=		${WRKDIR}
 DIST_SUBDIR=	smlnj-${SML_VERSION}
@@ -41,21 +42,32 @@ USE_TOOLS+=	gmake pax
 CONFLICTS=	sml-nj-[0-9]*
 
 SML_BASE=	${PREFIX}/lib/smlnj
-SML_LIBDIR=	${SML_BASE}/lib
-SML_BINDIR=	${SML_BASE}/bin
 SML_SCRIPTS=	_link-sml _run-sml _ml-build _ml-makedepend
 
+# -ansi does not know 'inline' keyword.
+BUILDLINK_TRANSFORM+=	rm:-ansi
+.include "../../mk/dlopen.buildlink3.mk"
+BUILDLINK_TRANSFORM+=   opt:-ldl:${BUILDLINK_LDADD.dl:Q}
+
 # while building, the work directory is the "installation"
-BUILD_ENV+=	SMLNJ_HOME="${WRKDIR}"
+PKGSRC_MAKE_ENV+=	SMLNJ_HOME="${WRKDIR}"
 
 # the build uses patch directly (yuk)
-BUILD_ENV+=	PATCH=${PATCH:Q} PATCH_ARGS=${PATCH_ARGS:Q}
+PKGSRC_MAKE_ENV+=	PATCH=${PATCH:Q} PATCH_ARGS=${PATCH_ARGS:Q}
 
 # useful for debugging
 #CFLAGS+=	-Wall
 
 # note that this includes bsd.prefs.mk
 .include "../../lang/smlnj/Makefile.common"
+
+BOXES=	amd64 x86 ppc sparc
+
+.if make(distinfo) || make(makesum) || make(mdi)
+.  for b in ${BOXES}
+DISTFILES+=	boot.${b}-unix.tgz
+.  endfor
+.endif
 
 #
 # For smlnj reasons the runtime system needs to be unpacked twice, once
@@ -74,36 +86,22 @@ pre-extract:
 
 # make it easier to patch the runtime system
 do-extract:
-	${RUN} extract_file="${_DISTDIR}/config.tgz";	\
+	${RUN} extract_file="${DISTDIR}/${DIST_SUBDIR}/config.tgz";	\
 		export extract_file;			\
 		cd ${WRKDIR}; ${EXTRACT_CMD}
-	${RUN} extract_file="${_DISTDIR}/runtime.tgz";	\
+	${RUN} extract_file="${DISTDIR}/${DIST_SUBDIR}/runtime.tgz";	\
 		export extract_file;			\
 		cd ${WRKDIR}/src; ${EXTRACT_CMD}
 
 # symlink the rest of the distfiles
-# also copy in new configs 
+# also copy in new configs
 post-extract:
-	cd ${WRKDIR} && ${LN} -sf ${_DISTDIR}/* .
+	cd ${WRKDIR} && ${LN} -sf ${DISTDIR}/${DIST_SUBDIR}/* .
 	cp ${FILESDIR}/mk.* ${WRKDIR}/src/runtime/objs/
 
 # make the necessary copy of the runtime, _after_ patching src
 post-patch:
 	cd ${WRKDIR}/src && pax -rw runtime ${WRKDIR}/base/
-
-# Turn of nlffi on powerpc (I guess it doesn't work?)
-#
-# XXX: this switch doesn't work any more as the line in question doesn't
-# exist in the current version. Someone with a PPC build machine,
-# please check it out and either change it to match the file if still
-# needed, or get rid of it.
-.if ${MACHINE_ARCH} == "powerpc"
-SUBST_CLASSES+=		nlffi
-SUBST_STAGE.nlffi=	pre-configure
-SUBST_MESSAGE.nlffi=	Turning off nlffi
-SUBST_FILES.nlffi=	config/targets
-SUBST_SED.nlffi=	-e '/^request nlffi$$/d'
-.endif # powerpc
 
 # resolve definition of SML_BASE
 SUBST_CLASSES+=		smlbase
@@ -116,9 +114,9 @@ SUBST_VARS.smlbase=	SML_BASE
 # (note that we need to do this in both src/runtime and base/runtime)
 SUBST_CLASSES+=		cflags
 SUBST_STAGE.cflags=	pre-configure
-SUBST_MESSAGE.cflags=	Setting CFLAGS
+SUBST_MESSAGE.cflags=	Setting CFLAGS and LDFLAGS
 SUBST_FILES.cflags=	src/runtime/objs/* base/runtime/objs/*
-SUBST_VARS.cflags=	CFLAGS
+SUBST_VARS.cflags=	CFLAGS LDFLAGS
 
 # use the proper shell
 SUBST_CLASSES+=		shell
@@ -133,7 +131,7 @@ do-configure:
 
 # The build target needs to run $WRKDIR/config/install.sh
 do-build:
-	cd ${WRKDIR} && unset PWD && ${SETENV} ${BUILD_ENV} \
+	cd ${WRKDIR} && unset PWD && ${SETENV} ${PKGSRC_MAKE_ENV} \
 		${CONFIG_SHELL} ./config/install.sh
 
 # install target

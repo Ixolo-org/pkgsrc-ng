@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.2 2016/01/27 09:46:17 markd Exp $
+# $NetBSD: Makefile,v 1.6 2026/03/31 08:04:04 markd Exp $
 
 DISTNAME=	picinpar
-PKGNAME=	tex-${DISTNAME}-1.2a
-TEXLIVE_REV=	20374
+PKGNAME=	tex-${DISTNAME}-1.3a
+TEXLIVE_REV=	77682
 
 MAINTAINER=	minskim@NetBSD.org
+HOMEPAGE=	https://ctan.org/pkg/picinpar
 COMMENT=	Insert pictures into paragraphs
 LICENSE=	gnu-gpl-v2
-
-CONFLICTS=	teTeX-texmf<=3.0nb29
 
 .include "../../print/texlive/package.mk"
 .include "../../mk/bsd.pkg.mk"

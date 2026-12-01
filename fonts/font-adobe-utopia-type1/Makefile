@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.10 2012/10/03 18:28:19 asau Exp $
-#
+# $NetBSD: Makefile,v 1.13 2023/02/28 06:51:22 wiz Exp $
 
-DISTNAME=		font-adobe-utopia-type1-1.0.4
+DISTNAME=		font-adobe-utopia-type1-1.0.5
 CATEGORIES=		fonts
 MASTER_SITES=		${MASTER_SITE_XORG:=font/}
-EXTRACT_SUFX=		.tar.bz2
+EXTRACT_SUFX=		.tar.xz
 
-MAINTAINER=		joerg@NetBSD.org
-HOMEPAGE=		http://xorg.freedesktop.org/
+MAINTAINER=		pkgsrc-users@NetBSD.org
+HOMEPAGE=		https://xorg.freedesktop.org/
 COMMENT=		Adobe Utopia Type1 fonts
 
 GNU_CONFIGURE=		yes

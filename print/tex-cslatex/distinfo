@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 01:01:59 agc Exp $
+$NetBSD: distinfo,v 1.6 2023/06/17 11:40:31 markd Exp $
 
-SHA1 (tex-cslatex-28596/cslatex.tar.xz) = 7e9d1b0a25d2bf3a65dde4d37ecae9fe9d274df9
-RMD160 (tex-cslatex-28596/cslatex.tar.xz) = 0dbce635c1e219ccaa60d9c5760b6629fb9faa51
-SHA512 (tex-cslatex-28596/cslatex.tar.xz) = 21c89bde1e922eb5cb1a8ca83112656d67e53b23b1aa918b2c72d1e9282fc6bc6cdcbec1b910084eac018788009b35bac2e455944722b1d11ab66edab188f52f
-Size (tex-cslatex-28596/cslatex.tar.xz) = 12592 bytes
+BLAKE2s (cslatex.r67061.tar.xz) = c506036c46ccb6466393eec30737a9185fb444ccbc930a2d692a401cea7b089f
+SHA512 (cslatex.r67061.tar.xz) = 61f7e2079e8bf41d751a1f942a47ec3a3dadb0a909a0ba6d9382dc855a80ef8ccda9d58dc0c070d81bd1f6050d855a07cdc4328e67e7db71f5affc9ce539c7f9
+Size (cslatex.r67061.tar.xz) = 12752 bytes

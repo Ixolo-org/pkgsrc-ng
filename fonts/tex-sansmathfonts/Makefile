@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.1 2015/05/08 11:27:55 wiz Exp $
+# $NetBSD: Makefile,v 1.11 2026/03/26 10:07:28 markd Exp $
 
 DISTNAME=	sansmathfonts
-PKGNAME=	tex-${DISTNAME}-1
-TEXLIVE_REV=	30173
+PKGNAME=	tex-${DISTNAME}-2025
+TEXLIVE_REV=	77723
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/sansmathfonts
-COMMENT=	Correct placement of accents in sans-serif maths
+HOMEPAGE=	https://ctan.org/pkg/sansmathfonts
+COMMENT=	Extended Computer Modern sans serif fonts
 LICENSE=	lppl-1.3c
 
 TEX_MAP_FILES+=	sansmathfonts.map

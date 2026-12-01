@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.2 2016/05/17 10:32:09 fhajny Exp $
+# $NetBSD: Makefile,v 1.4 2023/12/23 09:36:04 zafer Exp $
 #
 
 DISTNAME=	slocate-3.1
 PKGREVISION=	1
 CATEGORIES=	sysutils
-MASTER_SITES=	http://fossies.org/unix/misc/old/
+MASTER_SITES=	https://fossies.org/linux/misc/old/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://sourceforge.net/projects/slocate/
+HOMEPAGE=	https://sourceforge.net/projects/slocate/
 COMMENT=	Secure Locate
 LICENSE=	gnu-gpl-v2
 

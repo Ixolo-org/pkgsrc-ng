@@ -1,15 +1,15 @@
-$NetBSD: patch-lib_Net_ManageSieve.pm,v 1.1 2016/01/04 02:20:45 markd Exp $
+$NetBSD: patch-lib_Net_ManageSieve.pm,v 1.3 2026/03/22 21:32:01 markd Exp $
 
-Unescaped braces in regexp are deprecated and issue a warning
-when used in Perl 5.22.
---- lib/Net/ManageSieve.pm.orig	2012-01-12 15:35:27.000000000 +0000
+If checking certificate, need to explicitly set the hostname we should use
+
+--- lib/Net/ManageSieve.pm.orig	2016-01-04 10:51:50.000000000 +0000
 +++ lib/Net/ManageSieve.pm
-@@ -1034,7 +1034,7 @@ sub _token {
- 		$l =~ s/\A[[:blank:]]+//;
+@@ -340,7 +340,7 @@ sub starttls {
+ 		}
  	}
  
--	if($l =~ /\A{(\d+)\+?}\r*\Z/) {	# The next $1 octets are the token
-+	if($l =~ /\A\{(\d+)\+?\}\r*\Z/) {	# The next $1 octets are the token
- 		my $cnt = $1;
- 		$l = '';
- 		while($cnt > 0) {	# Need some characters still
+-	IO::Socket::SSL->start_SSL($self->{fh} , %opts);
++	IO::Socket::SSL->start_SSL($self->{fh} , SSL_hostname => $self->{host} , %opts);
+ 	# In-place upgrade of socket
+ 	return undef unless ref($self->{fh}) eq 'IO::Socket::SSL';
+ 

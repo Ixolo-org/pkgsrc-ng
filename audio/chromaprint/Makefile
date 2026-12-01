@@ -1,24 +1,31 @@
-# $NetBSD: Makefile,v 1.16 2016/08/17 00:06:39 ryoon Exp $
+# $NetBSD: Makefile,v 1.48 2026/08/02 01:43:28 adam Exp $
 
-DISTNAME=	chromaprint-1.3.2
-PKGREVISION=	1
+DISTNAME=	chromaprint-1.6.1
 CATEGORIES=	audio
-MASTER_SITES=	https://bitbucket.org/acoustid/chromaprint/downloads/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=acoustid/}
+GITHUB_TAG=	v${PKGVERSION_NOREV}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://acoustid.org/chromaprint
+HOMEPAGE=	https://acoustid.org/chromaprint
 COMMENT=	Audio fingerprinting
-LICENSE=	gnu-lgpl-v2
+LICENSE=	mit
 
-USE_LANGUAGES=	c c++
-USE_CMAKE=	yes
+USE_CXX_FEATURES=	c++14
+USE_LANGUAGES=		c c++
 # build and install "fpcalc"
-CMAKE_ARGS+=	-DBUILD_EXAMPLES:BOOL=on
-# tell it where to find ffmpeg
-CMAKE_ARGS+=	-DFFMPEG_ROOT:PATH=${BUILDLINK_PREFIX.ffmpeg2}
+CMAKE_CONFIGURE_ARGS+=	-DBUILD_TOOLS=ON
+CMAKE_CONFIGURE_ARGS+=	-DFFT_LIB=fftw3
+
+.for lib in AVCODEC AVFORMAT AVUTIL SWRESAMPLE
+CMAKE_CONFIGURE_ARGS+=	-DFFMPEG_LIB${lib}_INCLUDE_DIRS=${BUILDLINK_PREFIX.ffmpeg8}/include/ffmpeg8
+CMAKE_CONFIGURE_ARGS+=	-DFFMPEG_LIB${lib}_LIBRARIES=${BUILDLINK_PREFIX.ffmpeg8}/lib/ffmpeg8/lib${lib:tl}.${SHLIB_EXT}
+.endfor
 
 PKGCONFIG_OVERRIDE=	libchromaprint.pc.cmake
 
+.include "options.mk"
+.include "../../devel/cmake/build.mk"
+.include "../../math/fftw/buildlink3.mk"
 # On Darwin, chromaprint uses Accelerate.framework, but fpcalc still needs FFmpeg
-.include "../../multimedia/ffmpeg2/buildlink3.mk"
+.include "../../multimedia/ffmpeg8/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

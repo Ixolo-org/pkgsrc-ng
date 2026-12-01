@@ -1,6 +1,7 @@
-# $NetBSD: Makefile,v 1.5 2016/08/31 06:45:22 wiz Exp $
+# $NetBSD: Makefile,v 1.56 2026/09/02 19:03:40 wiz Exp $
 
 PKGNAME=	${DISTNAME:S/ffmpeg/ffplay3/}
+PKGREVISION=	5
 MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	https://ffmpeg.org/
 COMMENT=	Simple SDL frontend for FFmpeg
@@ -12,6 +13,7 @@ CONFIGURE_ARGS+=	--disable-ffprobe
 CONFIGURE_ARGS+=	--disable-ffserver
 CONFIGURE_ARGS+=	--disable-encoders
 CONFIGURE_ARGS+=	--disable-decoders
+CONFIGURE_ARGS+=	--disable-htmlpages
 CONFIGURE_ARGS+=	--disable-hwaccels
 CONFIGURE_ARGS+=	--disable-muxers
 CONFIGURE_ARGS+=	--disable-demuxers
@@ -31,6 +33,6 @@ do-install:
 	${INSTALL_PROGRAM} ${WRKSRC}/ffplay3 ${DESTDIR}${PREFIX}/bin
 	${INSTALL_MAN} ${WRKSRC}/doc/ffplay3.1 ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1
 
-.include "../../devel/SDL/buildlink3.mk"
+.include "../../devel/SDL2/buildlink3.mk"
 .include "../../multimedia/ffmpeg3/buildlink3.mk"
 .include "../../multimedia/ffmpeg3/Makefile.common"

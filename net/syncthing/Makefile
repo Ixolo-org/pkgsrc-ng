@@ -1,66 +1,35 @@
-# $NetBSD: Makefile,v 1.28 2016/09/10 19:07:15 abs Exp $
+# $NetBSD: Makefile,v 1.213.2.2 2026/11/11 20:32:09 maya Exp $
 
-# Upstream regularly breaks protocol compatibility.  While users of
-# pkgsrc syncthing on multiple systems can update synchronously, an
-# important use case is interoperating with syncthing-android.
-# Therefore, pkgsrc will update to a new major version (e.g. 0.12.x vs
-# 0.11.x) when a corresponding syncthing-android version becomes
-# available in the f-droid.org repository:
-# https://f-droid.org/repository/browse/?fdid=com.nutomic.syncthingandroid
-# Updates to new major versions must be tested against the android
-# version from f-droid prior to commiting.  (This is an attempt to
-# avoid having to version syncthing in pkgsrc.)
-# Note that the android versioning is disconnected from syncthing versioning;
-# see https://github.com/syncthing/syncthing-android/issues/652 for
-# a fuller explanation.
-DISTNAME=	syncthing-0.14.6
+DISTNAME=	syncthing-source-v2.0.16
+PKGNAME=	${DISTNAME:S,source-v,,}
+PKGREVISION=	9
 CATEGORIES=	net
 MASTER_SITES=	${MASTER_SITE_GITHUB:=syncthing/}
+GITHUB_RELEASE=	v${PKGVERSION_NOREV}
 
-# Minor version updates may be committed without asking.  Major
-# updates not following the above policy will be reverted.
 COMMENT=	Keeps directories in sync across hosts
-HOMEPAGE=	http://syncthing.net/
+HOMEPAGE=	https://syncthing.net/
 MAINTAINER=	gdt@NetBSD.org
 LICENSE=	mpl-2.0
 
-# System pax fails on NetBSD 6.  Just use gtar until this is understood.
-EXTRACT_USING=		gtar
+# This package is broken on NetBSD i386 and probably armv[67], because
+#   github.com/shirou/gopsutil/v3/disk
+#   vendor/github.com/shirou/gopsutil/v3/disk/disk_netbsd.go:45:13: undefined: sizeOfStatvfs
+#   vendor/github.com/shirou/gopsutil/v3/disk/disk_netbsd.go:46:16: undefined: Statvfs
+#   vendor/github.com/shirou/gopsutil/v3/disk/disk_netbsd.go:105:10: undefined: Statvfs
+#   vendor/github.com/shirou/gopsutil/v3/disk/disk_netbsd.go:142:21: undefined: Statvfs
 
-GITHUB_TAG=	v${PKGVERSION_NOREV}
+# The 'zillode' dependency calls the compiler on certain archs.
+USE_LANGUAGES=		c
 
-BUILD_DEPENDS+=		go-[0-9]*:../../lang/go
+# Otherwise binary fails to start with "Cannot write-enable text segment"
+MKPIE_SUPPORTED=	no
 
-USE_LANGUAGES=		# go
+WRKSRC=			${WRKDIR}/syncthing
 NO_CONFIGURE=		yes
+INSTALLATION_DIRS=	bin share/applications
 
-INSTALLATION_DIRS=	bin
-
-# Go has very strong notions of how building is supposed to work, and
-# paths.  Until 0.14, syncthing had symlink workarounds to have
-# sources be found via a gopath directory.  Then, building failed
-# because the sources are not a subdirectory of a component of GOPATH..
-# See the following discussion for some hints.
-# http://stackoverflow.com/questions/18149601/go-install-always-fails-no-install-directory-outside-gopath#18164310
-
-# Upstream's build instructions say to place tarball contents under a
-# particular named subdirectory of gopath:
-# https://docs.syncthing.net/dev/building.html
-# We attempt to follow their instructions as closely as possible.
-
-# We set up a gopath directory, and a directory where we will place
-# the tarball contents.  We use the non-standard variable name
-# WRKPLACE so that we can let WRKSRC refer to where pkgsrc naturally
-# unpacked the tarball.
-GOPATH=			${WRKDIR}/gopath
-WRKPLACEP=		${GOPATH}/src/github.com/syncthing
-WRKPLACE=		${WRKPLACEP}/syncthing
-
-MAKE_ENV+=		GOPATH=${GOPATH}
-
-# This used to be set; there seems to be no reason any longer.  To be
-# pruned on 2016-11-04.
-# INSTALL_UNSTRIPPED= yes
+CHECK_RELRO_SKIP+=	bin/syncthing
 
 SUBST_CLASSES+=		version
 SUBST_STAGE.version=	pre-build
@@ -68,22 +37,48 @@ SUBST_MESSAGE.version=	Fixing version string
 SUBST_FILES.version=	build.go
 SUBST_SED.version=	-e 's|runError("git", "describe", "--always", "--dirty")|runError("echo","v${PKGVERSION_NOREV}")|'
 SUBST_SED.version+=	-e 's|runError("git", "show", "-s", "--format=%ct")|runError("false")|'
+SUBST_SED.version+=	-e 's|"go"|"${GO}"|'
 
-# Create WRKPLACE's parent, but not WRKPLACE.  Move the contents of
-# the distribution tarball to the directory name desired by upstream's
-# build instructions.  Make a symlink so that the rest of the pkgsrc
-# machinery that expects ${WRKSRC} to contain the tarball contents
-# works.
-post-extract:
-	${MKDIR} ${GOPATH}/src/github.com/syncthing/
-	${MV} ${WRKSRC} ${WRKPLACE}
-	${LN} -s ${WRKPLACE} ${WRKSRC}
+.include "../../mk/bsd.prefs.mk"
+
+PKG_SYSCONFSUBDIR=	syncthing
+
+SYNCTHING_USER?=	syncthing
+SYNCTHING_GROUP?=	syncthing
+
+PKG_GROUPS_VARS+=	SYNCTHING_GROUP
+PKG_USERS_VARS+=	SYNCTHING_USER
+
+BUILD_DEFS+=		VARBASE
+
+OWN_DIRS_PERMS+=	${PKG_SYSCONFDIR} ${SYNCTHING_USER} ${SYNCTHING_GROUP} 0755
+OWN_DIRS_PERMS+=	${VARBASE}/db/syncthing ${SYNCTHING_USER} ${SYNCTHING_GROUP} 0755
+
+PKG_GROUPS=			${SYNCTHING_GROUP}
+PKG_USERS=			${SYNCTHING_USER}:${SYNCTHING_GROUP}
+PKG_HOME.${SYNCTHING_USER}=	${VARBASE}/db/syncthing
+
+FILES_SUBST+=		SYNCTHING_USER=${SYNCTHING_USER}
+FILES_SUBST+=		SYNCTHING_GROUP=${SYNCTHING_GROUP}
+
+RCD_SCRIPTS+=		syncthing
 
 do-build:
-	cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} ${PREFIX}/bin/go run build.go
+	cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} ${GO} run build.go -no-upgrade build syncthing
 
 # Binaries other than syncthing proper should perhaps be installed.
 do-install:
-	${INSTALL_PROGRAM} ${WRKSRC}/bin/syncthing ${DESTDIR}/${PREFIX}/bin
+	${INSTALL_PROGRAM} ${WRKSRC}/syncthing ${DESTDIR}${PREFIX}/bin
+	${INSTALL_DATA} ${WRKSRC}/etc/linux-desktop/*.desktop ${DESTDIR}${PREFIX}/share/applications
+.for s in 512 256 128 64 32
+	${INSTALL_DATA_DIR} ${DESTDIR}${PREFIX}/share/icons/hicolor/${s}x${s}/apps
+	${INSTALL_DATA} ${WRKSRC}/assets/logo-${s}.png  \
+		${DESTDIR}${PREFIX}/share/icons/hicolor/${s}x${s}/apps/syncthing.png
+.endfor
 
+.include "go-modules.mk"
+
+.include "../../lang/go/go-module.mk"
+.include "../../graphics/hicolor-icon-theme/buildlink3.mk"
+.include "../../sysutils/desktop-file-utils/desktopdb.mk"
 .include "../../mk/bsd.pkg.mk"

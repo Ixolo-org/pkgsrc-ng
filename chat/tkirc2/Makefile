@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.15 2014/10/09 14:06:03 wiz Exp $
+# $NetBSD: Makefile,v 1.17 2020/01/26 17:30:49 rillig Exp $
 
 DISTNAME=	tkirc2.46
 PKGNAME=	tkirc2-2.46
@@ -7,7 +7,7 @@ CATEGORIES=	chat x11
 MASTER_SITES=	# ftp://ftp.netsplit.de/pub/tcltk/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://netsplit.de/tkirc2/
+HOMEPAGE=	https://netsplit.de/tkirc2/
 COMMENT=	GUI for the ircII Internet Relay Chat client
 
 DEPENDS+=	ircII-[0-9]*:../../chat/ircII
@@ -19,7 +19,7 @@ NO_BUILD=	yes
 
 SUBST_CLASSES+=		paths
 SUBST_MESSAGE.paths=	Fixing hardcoded command names.
-SUBST_STAGE.paths=	post-patch
+SUBST_STAGE.paths=	pre-configure
 SUBST_FILES.paths=	tkirc2
 SUBST_SED.paths=	-e 's,wish8.3,wish,g'
 

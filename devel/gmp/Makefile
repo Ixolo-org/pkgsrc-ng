@@ -1,34 +1,33 @@
-# $NetBSD: Makefile,v 1.79 2016/08/23 05:10:48 adam Exp $
+# $NetBSD: Makefile,v 1.93 2025/05/22 09:45:47 nia Exp $
 
-DISTNAME=	gmp-6.1.1
+DISTNAME=	gmp-6.3.0
 CATEGORIES=	devel math
-MASTER_SITES=	https://gmplib.org/download/gmp/ \
-		${MASTER_SITE_GNU:=gmp/}
+MASTER_SITES=	https://gmplib.org/download/gmp/
+MASTER_SITES+=	${MASTER_SITE_GNU:=gmp/}
 # Use .tar.bz2 distfile so that no extra dependency on archivers/xz
 # is needed when building lang/gcc* with option gcc-inplace-math.
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://gmplib.org/
+HOMEPAGE=	https://gmplib.org/
 COMMENT=	Library for arbitrary precision arithmetic
 LICENSE=	gnu-lgpl-v3 OR gnu-gpl-v2
 
-INFO_FILES=		yes
 USE_LANGUAGES=		c c++ c99
 USE_LIBTOOL=		yes
-USE_TOOLS+=		gm4 autoconf makeinfo
+USE_TOOLS+=		autoconf gm4 makeinfo
 GNU_CONFIGURE=		yes
 CONFIGURE_ARGS+=	--without-readline
-
-WRKSRC=		${WRKDIR}/${DISTNAME:S/a$//}
-
+INFO_FILES=		yes
 TEST_TARGET=		check
+PKGCONFIG_OVERRIDE+=	gmp.pc.in
+PKGCONFIG_OVERRIDE+=	gmpxx.pc.in
 
 PLIST_VARS+=		cxx
 
 .include "../../mk/bsd.prefs.mk"
 
-.if !empty(USE_CROSS_COMPILE:M[yY][eE][sS])
+.if ${USE_CROSS_COMPILE:U:tl} == yes
 CONFIGURE_ENV+=		CC_FOR_BUILD=${NATIVE_CC:Q}
 .endif
 
@@ -37,18 +36,16 @@ CONFIGURE_ARGS+=	--enable-cxx
 PLIST.cxx=		yes
 .endif
 
-.if !empty(MACHINE_PLATFORM:MIRIX-5*) && !empty(ABI)
+.if ${MACHINE_PLATFORM:MIRIX-5.*} && !empty(ABI)
 ABI=			o32
 .endif
 
-.if ${MACHINE_ARCH} == "arm" || ${MACHINE_ARCH} == "arm32"
-# The configure script thinks gcc 2.95 for ARM is too buggy to use.
-GCC_REQD+=		3.0
+.if ${MACHINE_ARCH:Mmipsn64*}
+CONFIGURE_ENV+=		ABI=64
 .endif
 
-.if ${MACHINE_ARCH} == "i386"
-# XXX SunOS should work, but currently bombs in mpn/fat.c
-.  if ${OPSYS} == "Darwin" || ${OPSYS} == "SunOS" || !empty(PKGSRC_COMPILER:Msunpro)
+.if ${MACHINE_ARCH} == "i386" || ${MACHINE_ARCH} == "x86_64"
+.  if !empty(PKGSRC_COMPILER:Msunpro)
 # don't use x86 assembly (it doesn't build)
 CONFIGURE_ENV+=		MPN_PATH="generic"
 .  else
@@ -58,7 +55,6 @@ PKG_SUGGESTED_OPTIONS=	gmp-fat
 .    include "../../mk/bsd.options.mk"
 ###
 ### Support for a "fat" binary on i386, with CPU autodetection.
-### XXX this option should be provided for amd64 too!
 ###
 ### XXX	Currently, the 'mmx' and 'simd' options imply the same thing,
 ###	as cpu detection is done at runtime.  Is there a more elegant
@@ -75,6 +71,6 @@ CONFIGURE_ARGS+=	--enable-fat
 .endif
 
 pre-configure:
-	cd ${WRKSRC} && type autoconf && autoconf
+	cd ${WRKSRC} && autoconf
 
 .include "../../mk/bsd.pkg.mk"

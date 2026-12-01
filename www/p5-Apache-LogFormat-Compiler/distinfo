@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2016/05/21 11:01:31 wen Exp $
+$NetBSD: distinfo,v 1.8 2021/10/26 11:29:44 nia Exp $
 
-SHA1 (Apache-LogFormat-Compiler-0.33.tar.gz) = 154a0ed10604b2d440410432a654bae7ee6c9e59
-RMD160 (Apache-LogFormat-Compiler-0.33.tar.gz) = f627e29038ab59fb71c3f6bc77a7478aed46189a
-SHA512 (Apache-LogFormat-Compiler-0.33.tar.gz) = 2d098316d02dd9d81dbdb9b4852917430fad0e8e8599464500ee838b5eb6b26ec30fff04f1a9d0fad87141f38b6262c0a0a9bb14c13c559c9b92b53649225e21
-Size (Apache-LogFormat-Compiler-0.33.tar.gz) = 16431 bytes
+BLAKE2s (Apache-LogFormat-Compiler-0.36.tar.gz) = 768ad7172d882f554321a9f16972b72c2d612d644ad022aeb9fd3fba0c46a53b
+SHA512 (Apache-LogFormat-Compiler-0.36.tar.gz) = a6f7f0f9f98401a70e4bb6bd4862e9e520e8b968c5e0f25853da57b12bf6d67357ddc8d2fe985668520758e5745b5d7783f6c656c35efd823f4325f267fdbfee
+Size (Apache-LogFormat-Compiler-0.36.tar.gz) = 16063 bytes

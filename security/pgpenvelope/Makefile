@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.21 2016/07/09 06:38:56 wiz Exp $
+# $NetBSD: Makefile,v 1.33 2026/07/16 19:04:51 wiz Exp $
 #
 
 DISTNAME=		pgpenvelope-2.10.2
-PKGREVISION=		13
+PKGREVISION=		22
 CATEGORIES=		security mail
 MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=pgpenvelope/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://pgpenvelope.sourceforge.net/
+HOMEPAGE=		https://pgpenvelope.sourceforge.net/
 COMMENT=		GnuPG and Pine/Procmail integration tool
 
 DEPENDS+=		p5-AppConfig>=1.52:../../devel/p5-AppConfig

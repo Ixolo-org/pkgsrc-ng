@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/11/03 03:29:05 agc Exp $
+$NetBSD: distinfo,v 1.26 2026/02/02 10:07:36 adam Exp $
 
-SHA1 (Babel-1.3.tar.gz) = 7a43b1ee1539dca0baa37e9cb0706d1ba6631415
-RMD160 (Babel-1.3.tar.gz) = ea1796b29a8bd563d78e9848416e9c72332f8826
-SHA512 (Babel-1.3.tar.gz) = 3173d578c36d7a20d14ffcf6406ec9fe301e71a199069b3d2e53bd0c66e7f83d6e94f071dc08f2708202ec1ace4d14f4476234cc8347a37b05317302f0cfe0cf
-Size (Babel-1.3.tar.gz) = 3401237 bytes
+BLAKE2s (babel-2.18.0.tar.gz) = 02549f6bdce9a08c3871c89679430f559365fd5ce60eb60abe601c1e6c1b170d
+SHA512 (babel-2.18.0.tar.gz) = e8fafa5d026dbb3aa02eca0ca2c08bb80adf78825a4b4d71c15a1c6d142bac058adfe38b8b52ce3fab42fcea615c8e543ee28dfe3ad50b4598e6b1b587be59fe
+Size (babel-2.18.0.tar.gz) = 9959554 bytes

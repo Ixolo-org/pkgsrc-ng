@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.20 2015/04/25 14:22:54 tnn Exp $
+# $NetBSD: Makefile,v 1.22 2025/01/06 21:49:11 ktnb Exp $
 #
 
 DISTNAME=		digger-20020314
-PKGREVISION=		7
+PKGREVISION=		8
 CATEGORIES=		games
 MASTER_SITES=		http://www.digger.org/
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.digger.org/
+HOMEPAGE=		https://www.digger.org/
 COMMENT=		Digger Remastered
 
 .include "../../mk/bsd.prefs.mk"

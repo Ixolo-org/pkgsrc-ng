@@ -1,4 +1,4 @@
-# $NetBSD: NEWS,v 1.11 2014/06/21 16:01:17 alnsn Exp $
+# $NetBSD: NEWS,v 1.33 2025/12/03 21:57:26 leot Exp $
 
 PKGSRC NEWS
 ===========
@@ -6,6 +6,149 @@ PKGSRC NEWS
   This file contains information about important infrastructural changes in
   pkgsrc. The intended readers are the pkgsrc developers as well as anyone
   tracking pkgsrc-current.
+
+m68k softfloat (m68ksf) support [nat 2025-10-22]
+
+        Support for m68k softfloat was added to pkgsrc.
+
+Default versions bumped [wiz 2025-10-06]
+
+	PYTHON_VERSION_DEFAULT is now 313.
+
+Default MySQL implementation changed to MariaDB 11.4 [nia 2024-12-25]
+
+	The default version of MySQL as set by the pkgsrc infrastructure
+	was changed from MariaDB 10.11 to MariaDB 11.4.
+
+Default versions bumped [wiz 2024-08-12]
+
+	PYTHON_VERSION_DEFAULT is now 312.
+
+Default versions bumped [taca 2024-02-10]
+
+	RUBY_VERSION_DEFAULT is now 32.
+
+Default MySQL implementation changed to MariaDB 10.11 [nia 2024-01-23]
+
+	The default version of MySQL as set by the pkgsrc infrastructure
+	was changed from MariaDB 10.6 to MariaDB 10.11.
+
+Default versions bumped [wiz 2023-08-14]
+
+	PYTHON_VERSION_DEFAULT is now 311.
+
+Support for USE_CC_FEATURES and USE_CXX_FEAUTRES [nia 2023-07-18]
+
+	USE_CC_FEATURES and USE_CXX_FEATURES can now be used
+	to specify a minimum level of C and C++ support required
+	to compile a package, including specific libstdc++ features.
+
+	ALLOW_NEWER_COMPILER can be set to no in mk.conf to skip
+	building packages that require a newer compiler than the system
+	provides.
+
+Default versions bumped [nia 2022-06-30]
+
+	PYTHON_VERSION_DEFAULT is now 310.
+	PGSQL_VERSION_DEFAULT is now 14.
+	LUA_VERSION_DEFAULT is now 54.
+
+Dropped support for compiling glib2-using packages without introspection
+support [wiz 2022-06-07]
+
+PKGSRC_USE_MKTOOLS support added [jperkin 2022-06-07]
+
+        Added C-based tools to speed up various parts of the
+        mk infrastructure via PKGSRC_USE_MKTOOLS=yes in mk.conf.
+
+        For packages with large numbers of dependencies, you should see
+        anywhere up to around 10x speed-up for the 'wrapper' phase, and
+        perhaps more importantly a huge reduction in system time usage.
+
+Linux infrastructure adapted to non-standard distributions [nia 2022-05-01]
+
+        The Linux pkgsrc infrastructure was adapted to support Linux
+        distributions where binaries and shared objects are not
+        stored in a normal Unix-like file system layout.  It's hoped
+        that this will be useful for pkgsrc development on platforms
+        like NixOS and Gobo Linux.
+
+UnixWare support [nia 2021-12-26]
+
+        Support for SCO/Xinuos UnixWare was improved to the point where
+        it is possible to complete a bootstrap on this platform.
+
+SHA1 distfile hashes deprecated [nia 2021-10-07]
+
+        Distfile hash algorithms have been changed, keeping SHA512,
+        adding BLAKE2s, and removing SHA1 and RMD160.  New packages
+        and updates will only generate SHA512 and BLAKE2s, and the
+        stored hashes have been adjusted.
+
+Default Python version changed to 3.9 [nia 2021-10-01]
+
+Increased enabled-by-default hardening options [nia 2021-09-27]
+
+	PKGSRC_USE_MKPIE was enabled on some architectures.
+	Packages that provide static libraries to other packages
+	should be rebuilt with MKPIE enabled.
+	Some packages may experience runtime errors on platforms
+	like i386 - usually this is due to unsafe assembly code,
+	which should be disabled when MKPIE is enabled.
+
+	PKGSRC_USE_SSP was bumped from "yes" to "strong".  This
+	is not expected to have a noticable effect.
+
+	More information:
+	https://www.NetBSD.org/docs/pkgsrc/hardening.html
+	(or see "Security hardening" section of doc/pkgsrc.txt)
+
+Default MySQL implementation changed to MariaDB 10.6 [nia 2021-09-27]
+
+Default PostgreSQL changed to 13 [nia 2021-06-28]
+
+Default MySQL implementation changed to MariaDB [nia 2021-06-24]
+
+	The default version of MySQL as set by the pkgsrc infrastructure
+	was changed from MySQL 5.7 to MariaDB 10.5.
+
+	This is configurable by setting MYSQL_VERSION_DEFAULT in mk.conf.
+
+	PHP packages are no longer tied to a specific MySQL version
+	due to the native driver being enabled by default.
+
+Python 3.8 default [nia 2020-12-04]
+	The default Python version was switched to 3.8.
+
+Default database location changed for NetBSD [wiz 2020-12-02]
+	The database of installed packages now defaults to ${PREFIX}/pkgdb
+	instead of /var/db/pkg on NetBSD. This matches the default on
+	other operating systems and cases where a non-default bootstrap
+	is used.
+
+	To deal with this change, see this blog post:
+
+	https://pkgsrc.org/news/pkgdb-change/
+
+	Since this change affects the packaging tools only, there is no change
+	to binary packages and they do not need to be rebuilt.
+
+lua 5.3 default [nia 2020-03-30]
+	The default Lua version was switched to 5.3.
+	Since many packages specify a preferred Lua version, this is mainly
+	expected to affect users of Lua modules who were using the default
+	settings.
+
+gfortran default [nia 2020-03-30]
+	gfortran is now the default Fortran compiler instead of g95.
+	gfortran is expected to support more pkgsrc platforms and be
+	better at compiling newer Fortran code.
+
+python 3.7 default [maya 2019-04-24]
+	As Python 2.x versions are nearing end of life, we have switched
+	the default to a newer version.
+	Python 2.7 packages are still available, and most python packages
+	are built for all available python versions.
 
 Lua multiversion support [alnsn 2014-05-03]
 	Lua packages lang/lua51 and lang/lua52 have been modified
@@ -48,7 +191,7 @@ Check for stripped/unstripped binaries [rillig 20080213]
 
 OpenSSL update [tnn 20080118]
 	OpenSSL in pkgsrc switched from the 0.9.7 to the 0.9.8 branch. To
-	accomodate for this, 596 packages dependent on openssl had their
+	accommodate for this, 596 packages dependent on openssl had their
 	revisions bumped.
 
 pkgsrc-2007Q4 released [agc 20080105]

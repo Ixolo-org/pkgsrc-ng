@@ -1,40 +1,48 @@
-# $NetBSD: Makefile,v 1.12 2016/07/09 13:03:33 wiz Exp $
+# $NetBSD: Makefile,v 1.39 2026/06/10 01:12:25 gdt Exp $
 
-DISTNAME=	xmpppy-0.5.0rc1
+DISTNAME=	xmpppy-0.7.4
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
-PKGREVISION=	3
 CATEGORIES=	chat python
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=xmpppy/}
+MASTER_SITES=	${MASTER_SITE_GITHUB:=xmpppy/}
+GITHUB_PROJECT=	xmpppy
 
-MAINTAINER=	schnoebe@NetBSD.org
-HOMEPAGE=	http://xmpppy.sourceforge.net/
+MAINTAINER=	gdt@NetBSD.org
+HOMEPAGE=	https://xmpppy.sourceforge.net/
 COMMENT=	XMPP (Jabber) library for Python
 LICENSE=	gnu-gpl-v2
 
-DEPENDS+=	${PYPKGPREFIX}-dns-[0-9]*:../../net/py-dns
-DEPENDS+=	${PYPKGPREFIX}-expat>=0nb4:../../textproc/py-expat
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools-[0-9]*:../../devel/py-setuptools
 
 USE_LANGUAGES=	# none
 
-PYDISTUTILSPKG=		yes
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # not yet ported as of 0.5.0rc1
+USE_PKG_RESOURCES=	yes
 
 DOCDIR=		${PREFIX}/share/doc/py-xmpppy
 EXDIR=		${PREFIX}/share/examples/py-xmpppy
 
 INSTALLATION_DIRS+=	${DOCDIR} ${EXDIR}
 
+.include "../../lang/python/pyversion.mk"
+
+# Upstream says install_requires, but it is used at runtime.
+DEPENDS+=	${PYPKGPREFIX}-six>=1.15.0:../../lang/py-six
+DEPENDS+=	${PYPKGPREFIX}-dns-[0-9]*:../../net/py-dns
+
+TEST_DEPENDS+=	${PYPKGPREFIX}-pytz-[0-9]*:../../time/py-pytz
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-cov-[0-9]*:../../devel/py-test-cov
+
 post-install:
 	${INSTALL_SCRIPT_DIR} ${DESTDIR}${EXDIR}
-	${INSTALL_SCRIPT} ${WRKSRC}/doc/examples/*.py \
+	${INSTALL_SCRIPT} ${WRKSRC}/docs/examples/*.py \
 		${DESTDIR}${EXDIR}
 	${INSTALL_DATA_DIR} ${DESTDIR}${DOCDIR}
-	${INSTALL_DATA} ${WRKSRC}/doc/*.html \
+	${INSTALL_DATA} ${WRKSRC}/docs/*.html \
 		${DESTDIR}${DOCDIR}
-	${INSTALL_DATA} ${WRKSRC}/doc/*.png \
+	${INSTALL_DATA} ${WRKSRC}/docs/*.png \
 		${DESTDIR}${DOCDIR}
-	${INSTALL_DATA} ${WRKSRC}/doc/*.css \
+	${INSTALL_DATA} ${WRKSRC}/docs/*.css \
 		${DESTDIR}${DOCDIR}
 
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/batteries-included.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

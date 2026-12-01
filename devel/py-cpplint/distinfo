@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.9 2025/04/12 10:04:44 adam Exp $
+
+BLAKE2s (cpplint-2.0.2.tar.gz) = a54bf93af43fa951ea11826c9c058e23d6f6b69dc4800113f5cccc9a8e7912ec
+SHA512 (cpplint-2.0.2.tar.gz) = 83e012bdd939d8237953c5c1254479c2b55b503ca5742fd2f25320cdd960e3f54b012e4a88a1ea4c1423bedcad80fc4ecb08401f07fada86154e5d310d138f84
+Size (cpplint-2.0.2.tar.gz) = 373781 bytes

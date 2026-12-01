@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.29 2016/09/17 13:39:36 mef Exp $
+$NetBSD: distinfo,v 1.34 2021/10/26 10:16:01 nia Exp $
 
-SHA1 (AnyEvent-7.13.tar.gz) = a4c6c045866d16a025a3df3038ce00b933eb12c9
-RMD160 (AnyEvent-7.13.tar.gz) = 8b438339c89e73830a1c58e4a9623ec8ac80ae79
-SHA512 (AnyEvent-7.13.tar.gz) = 7a3b10028641358cb5a7c09c01583ee7a7d7c8d02529a0e4682ff426246f3675a1e82cb46c31d0b7ea1c130c11b4f4f392be2592d961f1c03d66803287ddb089
-Size (AnyEvent-7.13.tar.gz) = 299596 bytes
+BLAKE2s (AnyEvent-7.17.tar.gz) = 5a64d1861d9dfc2ba7c1d6ab89f48b8293217e23683015d9c622eede400a9097
+SHA512 (AnyEvent-7.17.tar.gz) = c553cce80fa14e2f91031c569d1c30acf470871ddd1c122fa3dd36cd1ba5b7002e7ba1dea4c950d889c7c661b81042dd97975e195a5325190ad644babff81e0a
+Size (AnyEvent-7.17.tar.gz) = 304845 bytes

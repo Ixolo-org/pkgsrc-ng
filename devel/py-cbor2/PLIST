@@ -1,0 +1,17 @@
+@comment $NetBSD: PLIST,v 1.7 2026/07/22 08:24:14 adam Exp $
+bin/cbor2-${PYVERSSUFFIX}
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/entry_points.txt
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE.txt
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/cbor2/__init__.py
+${PYSITELIB}/cbor2/__init__.pyc
+${PYSITELIB}/cbor2/__init__.pyi
+${PYSITELIB}/cbor2/__init__.pyo
+${PYSITELIB}/cbor2/_cbor2.so
+${PYSITELIB}/cbor2/py.typed
+${PYSITELIB}/cbor2/tool.py
+${PYSITELIB}/cbor2/tool.pyc
+${PYSITELIB}/cbor2/tool.pyo

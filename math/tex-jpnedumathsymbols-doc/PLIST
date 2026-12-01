@@ -1,0 +1,4 @@
+@comment $NetBSD: PLIST,v 1.2 2025/05/10 00:56:34 markd Exp $
+share/texmf-dist/doc/latex/jpnedumathsymbols/README.md
+share/texmf-dist/doc/latex/jpnedumathsymbols/jpnedumathsymbols-doc.pdf
+share/texmf-dist/doc/latex/jpnedumathsymbols/jpnedumathsymbols-doc.tex

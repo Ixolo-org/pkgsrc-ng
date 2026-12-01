@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.6 2012/10/29 05:06:09 asau Exp $
+# $NetBSD: Makefile,v 1.11 2025/01/13 16:47:24 ktnb Exp $
 #
 
-VERSION=	1.1.5
+VERSION=	1.1.8
 DISTNAME=	desklaunch_${VERSION}
 PKGNAME=	desklaunch-${VERSION}
 CATEGORIES=	x11
-MASTER_SITES=	http://www.oroborus.org/debian/dists/sid/main/source/x11/
+MASTER_SITES=	${MASTER_SITE_DEBIAN:=pool/main/d/desklaunch/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.oroborus.org/?node=Download
+HOMEPAGE=	https://web.archive.org/web/20191129172107/https://www.oroborus.org/
 COMMENT=	X utility for binding commands to pixmap icons
 
 WRKSRC=		${WRKDIR}/${PKGNAME_NOREV}

@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.34 2016/06/08 19:24:46 wiz Exp $
+# $NetBSD: Makefile,v 1.46 2026/07/16 19:05:28 wiz Exp $
 
-DISTNAME=	XML-Writer-0.625
+DISTNAME=	XML-Writer-0.900
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	2
+PKGREVISION=	6
 CATEGORIES=	textproc perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=XML/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://xml-writer-perl.berlios.de/
+#HOMEPAGE=	http://xml-writer-perl.berlios.de/
 COMMENT=	Perl module for writing XML documents
 #LICENSE=	?
 # Redistribution and use in source and compiled forms, with or without

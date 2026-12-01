@@ -1,7 +1,6 @@
-$NetBSD: distinfo,v 1.8 2015/11/03 21:34:09 agc Exp $
+$NetBSD: distinfo,v 1.11 2021/10/26 10:46:29 nia Exp $
 
-SHA1 (libvideogfx-1.0.3.tar.gz) = 1f78e185a05bf063a5f2c9ea4afae1a2d2715b89
-RMD160 (libvideogfx-1.0.3.tar.gz) = db64375cc2e298b2cd0c7ff95401b913d4cc5236
+BLAKE2s (libvideogfx-1.0.3.tar.gz) = c66ce6c5293e0f34f50c9661f48fc89a49eff546f1b2ce7b7531386934fb703c
 SHA512 (libvideogfx-1.0.3.tar.gz) = 3aff7df2da0a0accb6d0953db59b8e82743dc18bfccb8635949cde961d8e16525ef031a4765ea995e42a25800814d0ff1eb294ebc07f9a9f341a014e0eef80b9
 Size (libvideogfx-1.0.3.tar.gz) = 332532 bytes
 SHA1 (patch-aa) = 35f558789c9a8704a0324691c1ab53dbc5310850
@@ -13,4 +12,5 @@ SHA1 (patch-af) = 9d439e6cd14be344dd4ca39e2a319ee9b6b990d1
 SHA1 (patch-ag) = f089e49bc735fb107013760cc77a0cd323f8caf2
 SHA1 (patch-libvideogfx_graphics_fileio_png.cc) = d2f0d228b5f3f2a9478709ef9228dd1fa5d62a55
 SHA1 (patch-libvideogfx_graphics_fileio_png.hh) = 9c2a64f38f4941e796bbb7338aeedbbc4aabf708
+SHA1 (patch-libvideogfx_utility_bitstream_bitreader.cc) = 54ed91bbf65983cfd68e2ca1ed64baa938892f7c
 SHA1 (patch-libvideogfx_utility_math.cc) = 5f64829688f1cfaa68e8d5083417248a32bb2c3c

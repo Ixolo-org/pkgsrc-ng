@@ -1,15 +1,14 @@
-# $NetBSD: Makefile,v 1.9 2013/01/21 13:20:45 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.14 2024/03/03 23:12:22 wiz Exp $
 
-DISTNAME=		xmessage-1.0.4
+DISTNAME=		xmessage-1.0.7
 CATEGORIES=		x11
 MASTER_SITES=		${MASTER_SITE_XORG:=app/}
-EXTRACT_SUFX=		.tar.bz2
+EXTRACT_SUFX=		.tar.xz
 
-MAINTAINER=		joerg@NetBSD.org
-HOMEPAGE=		http://xorg.freedesktop.org/
-LICENSE=		mit
+MAINTAINER=		pkgsrc-users@NetBSD.org
+HOMEPAGE=		https://xorg.freedesktop.org/
 COMMENT=		X11 message utility
+LICENSE=		mit
 
 GNU_CONFIGURE=		yes
 USE_TOOLS+=		pkg-config

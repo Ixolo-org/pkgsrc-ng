@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.13 2016/07/05 18:49:23 ryoon Exp $
+$NetBSD: distinfo,v 1.17 2023/04/05 10:13:24 nikita Exp $
 
-SHA1 (gitolite-3.6.5.tar.gz) = 90273d462d85ebbe8c4522777df1c4b5d527bce2
-RMD160 (gitolite-3.6.5.tar.gz) = 8f73fca9ddc936211f964b9deee7922a9a6dfce2
-SHA512 (gitolite-3.6.5.tar.gz) = 60796663a87c2b169c08e4e26edfb76408428887d3e932677f4ca95a8c7f82e9e300a7400d3d900c371628b23972be063444b7c036218f6ff0ab13626a886f90
-Size (gitolite-3.6.5.tar.gz) = 182496 bytes
+BLAKE2s (gitolite-3.6.12.tar.gz) = 21b930159b32accb9397c354981e4562f701f37701d665bfd82779741d66b021
+SHA512 (gitolite-3.6.12.tar.gz) = f6a7f4daf8a6f73db823a95cd677c1c436e04a05460a239b5844468cf0f3e6f8da1b1cd86d98c84bb8e80e5ca446c9afd0ca221cce622398c0d0a3ce18062c22
+Size (gitolite-3.6.12.tar.gz) = 203704 bytes

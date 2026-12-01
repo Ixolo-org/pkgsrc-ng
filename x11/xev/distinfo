@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.7 2015/11/04 03:29:00 agc Exp $
+$NetBSD: distinfo,v 1.14 2026/05/19 07:11:45 wiz Exp $
 
-SHA1 (xev-1.2.2.tar.bz2) = e737bc46c58b9bb10f0af9883dce203bbed708aa
-RMD160 (xev-1.2.2.tar.bz2) = 09cc057d9547ba345210898c10dea765601793cc
-SHA512 (xev-1.2.2.tar.bz2) = 453fc18072e4d4fd088a1b2e918f3772aaa2c56b36c082deb41ec4d434d1579de75f447fc4e0507086c170152e02d6db8b60dc7fd87ae18a2e817448bd628fca
-Size (xev-1.2.2.tar.bz2) = 132596 bytes
+BLAKE2s (xev-1.2.7.tar.xz) = cae6fa010b01ecf945ed46d9b9f69ed01da16db13a3b3757d2714355bdb063e9
+SHA512 (xev-1.2.7.tar.xz) = e6537827972b80bd58af4569054d44028cbb8a86e94445e9e99c7a6299500454da7b7dad0783bd49e937ca43e39cde1bf564762576ae3f2c52dc4a5c7c68b333
+Size (xev-1.2.7.tar.xz) = 136784 bytes

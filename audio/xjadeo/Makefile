@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.3 2016/08/17 00:06:41 ryoon Exp $
+# $NetBSD: Makefile,v 1.28 2026/07/13 04:35:25 wiz Exp $
 
-DISTNAME=	xjadeo-0.8.5
-PKGREVISION=	2
+DISTNAME=	xjadeo-0.8.9
+PKGREVISION=	15
 CATEGORIES=	audio
 MASTER_SITES=	${MASTER_SITE_GITHUB:=x42/}
 GITHUB_TAG=	v${PKGVERSION_NOREV}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://xjadeo.sourceforge.net/
+HOMEPAGE=	https://xjadeo.sourceforge.net/
 COMMENT=	X JAck viDEo mOnitor
 LICENSE=	gnu-gpl-v2
 
@@ -17,12 +17,18 @@ USE_TOOLS+=	automake aclocal autoheader autoconf pkg-config
 
 GNU_CONFIGURE=	yes
 
+CONFIGURE_ARGS+=	--disable-ltc
+CONFIGURE_ARGS+=	--disable-sdl
+
 pre-configure:
 	${RUN} cd ${WRKSRC} && ./autogen.sh
 
 .include "../../audio/jack/buildlink3.mk"
+.include "../../graphics/freetype2/buildlink3.mk"
 .include "../../graphics/glu/buildlink3.mk"
-.include "../../multimedia/ffmpeg3/buildlink3.mk"
+.include "../../graphics/imlib2/buildlink3.mk"
+.include "../../multimedia/ffmpeg4/buildlink3.mk"
+.include "../../x11/libX11/buildlink3.mk"
 .include "../../x11/libXpm/buildlink3.mk"
 .include "../../x11/libXv/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

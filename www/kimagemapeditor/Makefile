@@ -1,0 +1,21 @@
+# $NetBSD: Makefile,v 1.67 2026/09/06 11:03:09 markd Exp $
+
+DISTNAME=	kimagemapeditor-${KAPPSVER}
+CATEGORIES=	www
+
+HOMEPAGE=	https://www.kde.org/
+COMMENT=	HTML Image Map Editor
+LICENSE=	gnu-lgpl-v2 AND gnu-gpl-v2 AND gnu-fdl-v1.1
+
+.include "../../meta-pkgs/kde/applications.mk"
+
+TOOL_DEPENDS+=	kf6-kdoctools>=6.18.0:../../devel/kf6-kdoctools
+
+USE_TOOLS+=	msgmerge pkg-config
+
+.include "../../devel/kf6-kparts/buildlink3.mk"
+.include "../../graphics/hicolor-icon-theme/buildlink3.mk"
+.include "../../sysutils/desktop-file-utils/desktopdb.mk"
+.include "../../www/qt6-qtwebengine/buildlink3.mk"
+.include "../../x11/qt6-qtbase/buildlink3.mk"
+.include "../../mk/bsd.pkg.mk"

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.3 2015/11/04 01:02:26 agc Exp $
+$NetBSD: distinfo,v 1.8 2022/04/14 02:13:20 markd Exp $
 
-SHA1 (tex-lipsum-34800/lipsum.tar.xz) = 57409d5eb7602ad536fec25eb34a7a4116ad03c4
-RMD160 (tex-lipsum-34800/lipsum.tar.xz) = e3f41ac4e2f7e267c699fdfc7bf04fcccd425467
-SHA512 (tex-lipsum-34800/lipsum.tar.xz) = 7758258d3125c3f66ec9998286f108d06e3a976bdc4aa29bc66887a13c21f6bc6988acc8d72edc4c83b6d58b4b0c07c3be3046c8c058f491a17998f64e31d677
-Size (tex-lipsum-34800/lipsum.tar.xz) = 24968 bytes
+BLAKE2s (lipsum.r60561.tar.xz) = 5b19aeec91d0850a3cfd65d1de6f17f3c2706cc58d8092fed9c61c9c6317f14d
+SHA512 (lipsum.r60561.tar.xz) = 24697be378aa490bf71194c8622400c11e27d5c6549caf2362250017ac97b4443986a4ad5f8d2d96aa53cfd7bcf5cd7ada0e1ddbbbfd27135e2a23bbad21563a
+Size (lipsum.r60561.tar.xz) = 125324 bytes

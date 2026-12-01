@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2026/02/12 11:09:59 adam Exp $
+
+BLAKE2s (pytest_html-4.2.0.tar.gz) = 52bf10771d5b215960df350dd2332e08c5866d9c64afb6282a84ff035c064246
+SHA512 (pytest_html-4.2.0.tar.gz) = 4f53b0a7f5e0b08eb5021e427b9ad870093faf99702568b5da9927b9d54b690ab25ca7c551950ef16ca176b59d571fd00b3eebbedf831b9d6acbb346f8890b6f
+Size (pytest_html-4.2.0.tar.gz) = 108634 bytes

@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.4 2014/10/20 11:15:38 wiz Exp $
+# $NetBSD: Makefile,v 1.6 2022/10/18 22:07:05 wiz Exp $
 
-DISTNAME=	xcb-util-image-0.4.0
+DISTNAME=	xcb-util-image-0.4.1
 CATEGORIES=	x11
-MASTER_SITES=	http://xcb.freedesktop.org/dist/
-EXTRACT_SUFX=	.tar.bz2
+MASTER_SITES=	https://xorg.freedesktop.org/archive/individual/lib/
+EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://xcb.freedesktop.org/
+HOMEPAGE=	https://xcb.freedesktop.org/
 COMMENT=	XCB port of Xlib's XImage and XShmImage
 LICENSE=	mit
 

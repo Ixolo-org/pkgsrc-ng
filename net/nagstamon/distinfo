@@ -1,7 +1,6 @@
-$NetBSD: distinfo,v 1.5 2015/11/04 00:35:14 agc Exp $
+$NetBSD: distinfo,v 1.9.8.1 2026/09/30 18:25:18 bsiegert Exp $
 
-SHA1 (Nagstamon-1.0.1.tar.gz) = fa71cb176e5bce0d788ded33f206b679cedb1c77
-RMD160 (Nagstamon-1.0.1.tar.gz) = e89233bfe2b931a3fe8cccf26f9765f1c0465fe2
-SHA512 (Nagstamon-1.0.1.tar.gz) = 040f3ac03c4945b25345f36d4749903238e05001f40f2777afe5277588aababb24212b538890c4b0ff0e1edef9a950804deb93fb2111bc25c8a773a84b69c353
-Size (Nagstamon-1.0.1.tar.gz) = 455110 bytes
-SHA1 (patch-setup.py) = e7f495c8c76846d2888c38a653eddf49c072d4db
+BLAKE2s (nagstamon-3.18.2.tar.gz) = 410a616bfe58446d00720ee1e47bf5acd1683b4ffd04cf6ef9a801cd0e1c583d
+SHA512 (nagstamon-3.18.2.tar.gz) = d4f3c50d7fe4b443ddbfbf1f7328f0541fa922195411c2310f3836534da8a1683963e5b8e04fb091bff72e3db75d48389defd521f06899349a61061683c83d70
+Size (nagstamon-3.18.2.tar.gz) = 1224683 bytes
+SHA1 (patch-setup.py) = 25b20e4a9968e0fb5cab64b56e1a914b83440068

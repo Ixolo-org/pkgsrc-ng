@@ -1,26 +1,30 @@
-$NetBSD: patch-src_zm__utils.cpp,v 1.1 2013/03/24 16:47:47 joerg Exp $
+$NetBSD: patch-src_zm__utils.cpp,v 1.5 2026/07/30 12:36:00 gdt Exp $
 
---- src/zm_utils.cpp.orig	2011-06-21 09:19:11.000000000 +0000
+Fix time types.
+
+Hack around arm detection woes.
+
+\todo Send time upstream and fix arm problems.
+
+--- src/zm_utils.cpp.orig	2026-05-28 12:42:49.000000000 +0000
 +++ src/zm_utils.cpp
-@@ -38,21 +38,6 @@ const std::string stringtf( const char *
-     return( tempString );
+@@ -215,7 +215,7 @@ std::string TimevalToString(timeval tv) 
+     return "";
+   }
+ 
+-  return stringtf("%s.%06ld", tm_buf.data(), tv.tv_usec);
++  return stringtf("%s.%06ld", tm_buf.data(), (long) tv.tv_usec);
  }
  
--const std::string stringtf( const std::string &format, ... )
--{
--    va_list ap;
--    char tempBuffer[8192];
--    std::string tempString;
--
--    va_start(ap, format );
--    vsnprintf( tempBuffer, sizeof(tempBuffer), format.c_str() , ap );
--    va_end(ap);
--
--    tempString = tempBuffer;
--
--    return( tempString );
--}
--
- bool startsWith( const std::string &haystack, const std::string &needle )
- {
-     return( haystack.substr( 0, needle.length() ) == needle );
+ /* Detect special hardware features, such as SIMD instruction sets */
+@@ -264,8 +264,8 @@ void HwCapsDetect() {
+   elf_aux_info(AT_HWCAP, &auxval, sizeof(auxval));
+   if (auxval & HWCAP_NEON) {
+ #else
+-  {
+-#error Unsupported OS.
++#   warning COULD NOT DETECT NEON - ASSUMING NOT PRESENT
++    if (0) {
+ #endif
+     Debug(1,"Detected ARM (AArch32) processor with Neon");
+     neonversion = 1;

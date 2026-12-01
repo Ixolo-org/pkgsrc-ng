@@ -1,9 +1,9 @@
-# $NetBSD: Makefile,v 1.12 2016/07/09 06:38:11 wiz Exp $
+# $NetBSD: Makefile,v 1.18 2026/08/04 20:28:51 wiz Exp $
 #
 
 DISTNAME=		uuid-1.6.2
 PKGNAME=		ossp-${DISTNAME}
-PKGREVISION=		6
+PKGREVISION=		11
 CATEGORIES=		devel
 MASTER_SITES=		ftp://ftp.ossp.org/pkg/lib/uuid/
 
@@ -25,5 +25,11 @@ CONFIGURE_ARGS+=	--without-perl
 CONFIGURE_ARGS+=	--without-perl-compat
 CONFIGURE_ARGS+=	--without-php
 CONFIGURE_ARGS+=	--without-pgsql
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../mk/bsd.pkg.mk"

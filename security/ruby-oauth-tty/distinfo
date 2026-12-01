@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2026/07/20 05:30:23 taca Exp $
+
+BLAKE2s (oauth-tty-1.0.13.gem) = d59bab6ceedfb6f19d8ee52d7854ba54406f0c71e42752ea74e288abe37ea416
+SHA512 (oauth-tty-1.0.13.gem) = 7ccc0c34ace81bb27f0173c517a4f8264d10160d6387f13c29a914d02bcc2e0c9addd58034a22e5a6f4e260f35400ed134bee86099249e0d06c14d7332682012
+Size (oauth-tty-1.0.13.gem) = 42496 bytes

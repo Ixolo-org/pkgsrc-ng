@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.15 2010/11/29 17:58:37 drochner Exp $
+# $NetBSD: Makefile,v 1.17 2019/11/26 19:13:26 nia Exp $
 #
 META_PACKAGE=	yes
 

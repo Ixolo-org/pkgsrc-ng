@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2016/02/04 11:38:10 leot Exp $
+$NetBSD: distinfo,v 1.9 2026/02/02 23:25:12 wiz Exp $
 
-SHA1 (glfw-3.1.2.tar.gz) = 3033c604e3109c59cf04918bc473268fe18c828b
-RMD160 (glfw-3.1.2.tar.gz) = c149915bb724f99bde579da153c192163b9e6cc7
-SHA512 (glfw-3.1.2.tar.gz) = 07e8dcc2623fa87558f44e8a01e0f12c0fbbf8b67798337a500c8208ebebedfb545156feb11cba16fa6a4ae1ef0ae21c7ebf934791e4f62a953b727c48f9d150
-Size (glfw-3.1.2.tar.gz) = 461929 bytes
+BLAKE2s (glfw-3.4.tar.gz) = 679985bd43142b0364d244308139b5dffc7d49addf1564fb2a65edb6229bc95a
+SHA512 (glfw-3.4.tar.gz) = 39ad7a4521267fbebc35d2ff0c389a56236ead5fa4bdff33db113bd302f70f5f2869ff4e6db1979512e1542813292dff5a482e94dfce231750f0746c301ae9ed
+Size (glfw-3.4.tar.gz) = 936948 bytes

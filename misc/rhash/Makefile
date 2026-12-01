@@ -1,29 +1,62 @@
-# $NetBSD: Makefile,v 1.3 2016/03/05 11:28:58 jperkin Exp $
+# $NetBSD: Makefile,v 1.26 2025/05/14 05:22:59 adam Exp $
 
-DISTNAME=	rhash-1.3.3
-PKGREVISION=	1
-CATEGORIES=	security
+DISTNAME=	rhash-1.4.6
+CATEGORIES=	misc
 MASTER_SITES=	${MASTER_SITE_GITHUB:=rhash/}
 GITHUB_PROJECT=	RHash
-GITHUB_TAG=     v1.3.3
+GITHUB_TAG=	v${PKGVERSION_NOREV}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	https://github.com/rhash/RHash
 COMMENT=	Calculate/check CRC32, MD5, SHA1, GOST, TTH, BTIH or other hash sums
 LICENSE=	mit
 
-WRKSRC=                 ${WRKDIR}/${DISTNAME:S/rh/RH/}
-INSTALLATION_DIRS=	bin include lib ${PKGMANDIR}/man1 share/examples/rhash
+WRKSRC=			${WRKDIR}/${DISTNAME:S/rh/RH/}
+HAS_CONFIGURE=		yes
+USE_GCC_RUNTIME=	yes
+USE_TOOLS+=		gmake
+CONFIGURE_ARGS+=	--disable-gettext
+CONFIGURE_ARGS+=	--disable-symlinks
+CONFIGURE_ARGS+=	--enable-lib-shared
+CONFIGURE_ARGS+=	--enable-lib-static
+CONFIGURE_ARGS+=	--enable-openssl
+CONFIGURE_ARGS+=	--mandir=${PREFIX}/${PKGMANDIR}
+CONFIGURE_ARGS+=	--prefix=${PREFIX}
+CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR}
+CONFIGURE_ARGS+=	--extra-cflags=-I${BUILDLINK_PREFIX.openssl}/include
+CONFIGURE_ARGS+=	--extra-ldflags=-L${BUILDLINK_PREFIX.openssl}/lib\ ${COMPILER_RPATH_FLAG}${BUILDLINK_PREFIX.openssl}/lib\ ${LDFLAGS:Q}
+INSTALL_TARGET=		build-install-binary install-man
+INSTALL_TARGET+=	install-pkg-config install-lib-shared
+INSTALL_TARGET+=	install-lib-headers
+INSTALLATION_DIRS=	share/examples/rhash
 
-CONF_FILES+=		${PREFIX}/share/examples/rhash/rhashrc ${PKG_SYSCONFDIR}/rhashrc
+USE_LIBTOOL=		yes
+BUILD_TARGET+=		librhash/librhash.la rhash
+TEST_TARGET=		test
 
-do-install:
-	cd ${WRKSRC} && \
-	${INSTALL_PROGRAM} rhash ${DESTDIR}${PREFIX}/bin && \
-	${INSTALL_LIB} librhash/librhash.a ${DESTDIR}${PREFIX}/lib && \
-	${INSTALL_DATA} librhash/rhash.h librhash/rhash_timing.h ${DESTDIR}${PREFIX}/include && \
-	${INSTALL_DATA} dist/rhash.1 ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1 && \
-	${INSTALL_DATA} dist/rhashrc.sample ${DESTDIR}${PREFIX}/share/examples/rhash/rhashrc
+MAKE_FLAGS+=		LIBRHASH_SHARED=librhash/librhash.la
+MAKE_FLAGS+=		CFLAGS=${CFLAGS:Q}
+MAKE_FLAGS+=		LDFLAGS=${LDFLAGS:Q}
 
+.include "../../mk/bsd.prefs.mk"
+
+# posix_memalign
+.if ${OPSYS} == "Darwin" && ${OPSYS_VERSION} < 100600
+LDFLAGS+=	-lMacportsLegacySupport
+.  include "../../devel/macports-legacy-support/buildlink3.mk"
+.endif
+
+LDFLAGS+=	-lcrypto
+
+PKGCONFIG_OVERRIDE=		dist/librhash.pc
+PKGCONFIG_OVERRIDE_STAGE=	post-configure
+
+CONF_FILES+=	${PREFIX}/share/examples/rhash/rhashrc ${PKG_SYSCONFDIR}/rhashrc
+
+post-install:
+	${INSTALL_DATA} ${WRKSRC}/dist/rhashrc.sample \
+		${DESTDIR}${PREFIX}/share/examples/rhash/rhashrc
+
+.include "../../devel/gettext-lib/buildlink3.mk"
 .include "../../security/openssl/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,6 +1,7 @@
-# $NetBSD: Makefile,v 1.3 2012/10/02 21:25:39 asau Exp $
+# $NetBSD: Makefile,v 1.6 2025/02/08 03:10:22 taca Exp $
 
 MODNAME=		oci8
+PKGREVISION=		1
 CATEGORIES+=		databases
 COMMENT=		PHP extension for Oracle 8 (and above) databases
 
@@ -14,8 +15,10 @@ PKG_FAIL_REASON+=	"You must set ORACLE_HOME to the location of your Oracle insta
 PKG_FAIL_REASON+=	"The location of ORACLE_HOME does not exist"
 .endif
 
-BUILDLINK_PASSTHRU_DIRS+=       ${ORACLE_HOME}
+BUILDLINK_PASSTHRU_DIRS+=	${ORACLE_HOME}
 CONFIGURE_ARGS+=		--with-${MODNAME}=shared,${ORACLE_HOME}
+
+ONLY_FOR_PLATFORM=	Linux-*-* SunOS-*-*
 
 .include "../../lang/php/ext.mk"
 .include "../../mk/bsd.pkg.mk"

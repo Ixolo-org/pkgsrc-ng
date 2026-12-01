@@ -1,38 +1,17 @@
-# $NetBSD: Makefile,v 1.4 2015/08/09 11:17:00 wiz Exp $
+# $NetBSD: Makefile,v 1.14 2026/03/31 10:46:00 adam Exp $
 
-DISTNAME=	glm-0.9.7.0
-CATEGORIES=	graphics
+DISTNAME=	glm-1.0.3
+PKGREVISION=	1
+CATEGORIES=	graphics math
 MASTER_SITES=	${MASTER_SITE_GITHUB:=g-truc/}
-EXTRACT_SUFX=	.zip
 
 MAINTAINER=	ryoon@NetBSD.org
-HOMEPAGE=	http://glm.g-truc.net/
-COMMENT=	C++ mathematics library for graphics programming
+HOMEPAGE=	https://glm.g-truc.net/
+COMMENT=	C++ mathematics library for software based on the OpenGL GLSL
 LICENSE=	mit
-# in "Happy Bunny" variation, adding:
-# Restrictions: By making use of the Software for military purposes,
-# you choose to make a Bunny unhappy.
 
-NO_BUILD=	yes
-NO_CONFIGURE=	yes
+USE_LANGUAGES=		c c++
+CMAKE_CONFIGURE_ARGS=	-DBUILD_SHARED_LIBS=ON
 
-USE_TOOLS+=	pax
-
-GLM_DIR=		include/glm
-INSTALLATION_DIRS=	${GLM_DIR}
-
-do-install:
-	${RUN}cd ${WRKSRC}/glm && \
-		${CHMOD} 644 *hpp detail/* gtc/* gtx/*
-	${RUN}cd ${WRKSRC}/glm && \
-		pax -rw *hpp detail gtc gtx \
-			${DESTDIR}${PREFIX}/${GLM_DIR}
-
-# for test target
-USE_LANGUAGES=	c c++
-do-test:
-	${RUN}cd ${WRKSRC} && \
-		cmake -DGLM_TEST_MODE=ON CMakeLists.txt && \
-		make
-
+.include "../../devel/cmake/build.mk"
 .include "../../mk/bsd.pkg.mk"

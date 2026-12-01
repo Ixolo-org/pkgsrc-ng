@@ -1,6 +1,5 @@
-# $NetBSD: Makefile,v 1.16 2015/10/25 12:17:36 tsutsui Exp $
+# $NetBSD: Makefile,v 1.20 2026/08/04 20:29:02 wiz Exp $
 
-PKGREVISION=	1
 CANNA_MODULE=	lib
 
 .include "../../inputmethod/canna/Makefile.common"
@@ -13,11 +12,6 @@ post-patch:
 	@${SED}	-e 's|\(SUBDIRS = lib canna\).*\( misc\)|\1 cmd/forcpp cmd/kpdic dic/phono\2|' \
 		-e 's|\(SGSDIR = \).*|\1 lib canna dic/phono misc doc|'	\
 		${WRKSRC}/Imakefile.orig > ${WRKSRC}/Imakefile
-.for f in forcpp kpdic
-	@${MV} ${WRKSRC}/cmd/${f}/Imakefile ${WRKSRC}/cmd/${f}/Imakefile.orig
-	@${SED} -e '/^#define TargetName/a\${.newline}#define DontInstallProgram' ${WRKSRC}/cmd/${f}/Imakefile.orig \
-		> ${WRKSRC}/cmd/${f}/Imakefile
-.endfor
 
 MAKE_ENV+=	AWK=${AWK:Q}
 
@@ -25,6 +19,16 @@ post-extract:
 	${CP} ${FILESDIR}/dic-phono-filter.awk ${WRKSRC}/dic/phono/
 
 post-configure:
+	# prepare necessary symlinks to build without configure in server dir
 	@${LN} -s ${WRKSRC}/server/*.h ${WRKSRC}/include
+
+post-install:
+	${RM} ${DESTDIR}${PREFIX}/bin/forcpp ${DESTDIR}${PREFIX}/bin/kpdic
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../mk/bsd.pkg.mk"

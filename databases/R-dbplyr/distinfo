@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2024/12/14 13:38:41 mef Exp $
+
+BLAKE2s (R/dbplyr_2.5.0.tar.gz) = b86ae28dbbe4af660dca21f965ebe9eb5f0a6c1d457baeab009bf5c07158af96
+SHA512 (R/dbplyr_2.5.0.tar.gz) = ac8768b112fb3c1dbaa70f2468ee2efe745ec766bc87133fca927551db2ec4cd3cb4205760669e5b98f6f973d6bfe85cbdfcda61d60cf8d896431c75460868a0
+Size (R/dbplyr_2.5.0.tar.gz) = 770647 bytes

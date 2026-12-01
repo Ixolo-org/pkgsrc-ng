@@ -1,0 +1,6 @@
+$NetBSD: distinfo,v 1.5 2024/05/05 14:31:31 ktnb Exp $
+
+BLAKE2s (nudoku-4.0.0.tar.gz) = d4f6fb487457cb71e4aad6a548a5378ee10b4890ee54ec469ab511da23a49db7
+SHA512 (nudoku-4.0.0.tar.gz) = 809af4b235e2fc84dbab846188b00517e594d24798a573a72b33a3d7845d20762b8e56e8ea3cf6c300432188e0d15060c2d02908a31e38c41e7b58ea7b057e2c
+Size (nudoku-4.0.0.tar.gz) = 32748 bytes
+SHA1 (patch-src_main.c) = b31c65451946649e794d0cf580ad4a8f95bdcbf7

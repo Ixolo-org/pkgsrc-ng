@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.17.2.2 2026/11/23 15:12:18 maya Exp $
+
+BLAKE2s (rack-2.2.26.gem) = fea8467dab6ed361d944c9bf68c8dc52832a6b11ba0c4c3a404b08682a0a88dd
+SHA512 (rack-2.2.26.gem) = 1bc16e825e6a9b6aa60e9dfe72a8c9d3bd42f1a1d16a3dc69d8165d4f261e4a113790799e04649f84ce76d6adfd5564cf2bf9a42101e3deac1e815be1e1ddbaa
+Size (rack-2.2.26.gem) = 159744 bytes

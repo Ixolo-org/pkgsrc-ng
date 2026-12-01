@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2026/09/17 20:23:53 wiz Exp $
+
+BLAKE2s (R/webfakes_1.5.0.tar.gz) = 9dae39c28a8b39f72d40e9cc13acae15ef4d7f436393057d0d401e4a0e85cd05
+SHA512 (R/webfakes_1.5.0.tar.gz) = 7d05353283e074014b2a4c31b21a84532f77a6785ff95a5582a5411dc6b260e849db8be605ba65d440be2d6e6a4fbf2793d9321d87cf18861b1f09462e13f341
+Size (R/webfakes_1.5.0.tar.gz) = 1884047 bytes

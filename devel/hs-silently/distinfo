@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2025/01/30 23:58:33 pho Exp $
+
+BLAKE2s (silently-1.2.5.4.tar.gz) = b9fde671c3be2f89d41de79cb0d15892cc0f95c3f2d1c7af4e859857fafb787e
+SHA512 (silently-1.2.5.4.tar.gz) = 213a80196a33f15c9dd7cb28915bb266fd148fdcc7d3f67576baa681e0c423f6753f68e5f6f31f4d8a374f07fff231f70fac8964a7991a4425b16fa8b8b50ceb
+Size (silently-1.2.5.4.tar.gz) = 4640 bytes

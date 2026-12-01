@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.9 2026/01/06 12:22:01 adam Exp $
+
+BLAKE2s (pynacl-1.6.2.tar.gz) = f4ab4cd02b8b3bbebe0a0bdb15c842ff23b33e2a8cced75335c09ef34bf0b4f7
+SHA512 (pynacl-1.6.2.tar.gz) = 66adf76028461ec63958dbb418cc6539b143ae83e84f053f9e752342f869c70977c5fd12f02af863851636997e2d94efe39c1421918b41a0c0fbfe9477d1791e
+Size (pynacl-1.6.2.tar.gz) = 3511692 bytes

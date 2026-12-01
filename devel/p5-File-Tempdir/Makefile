@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.11 2016/06/08 19:22:58 wiz Exp $
+# $NetBSD: Makefile,v 1.22 2026/07/16 19:02:30 wiz Exp $
 #
 
 DISTNAME=	File-Tempdir-0.02
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	8
+PKGREVISION=	18
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=File/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/File-Tempdir/
+HOMEPAGE=	https://metacpan.org/release/File-Tempdir
 COMMENT=	Object interface for tempdir() from Perl module File::Temp
 
 PERL5_PACKLIST=		auto/File/Tempdir/.packlist

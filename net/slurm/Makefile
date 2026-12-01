@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.18 2015/08/18 07:31:15 wiz Exp $
+# $NetBSD: Makefile,v 1.21 2020/12/03 13:04:11 zafer Exp $
 #
 
 DISTNAME=	slurm-0.3.3
 PKGREVISION=	2
 CATEGORIES=	net
-MASTER_SITES=	http://distfiles.aydogan.net/net/
+MASTER_SITES=	https://www.aydogan.net/distfiles/net/
 
 MAINTAINER=	mail@eckigesauge.de
-HOMEPAGE=	http://www.raisdorf.net/projects/slurm/
+#HOMEPAGE=	http://www.raisdorf.net/projects/slurm/
 COMMENT=	Realtime traffic statistics
 
 GNU_CONFIGURE=	YES
@@ -22,5 +22,5 @@ do-install:
 		    ${DESTDIR}${PREFIX}/share/slurm ;		 \
 	done
 
-.include "../../devel/ncurses/buildlink3.mk"
+.include "../../mk/curses.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

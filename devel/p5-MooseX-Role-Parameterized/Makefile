@@ -1,8 +1,9 @@
-# $NetBSD: Makefile,v 1.22 2016/08/26 23:37:38 mef Exp $
+# $NetBSD: Makefile,v 1.36 2026/07/16 19:02:58 wiz Exp $
 #
 
-DISTNAME=	MooseX-Role-Parameterized-1.09
+DISTNAME=	MooseX-Role-Parameterized-1.11
 PKGNAME=	p5-${DISTNAME}
+PKGREVISION=	7
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=MooseX/}
 
@@ -14,25 +15,22 @@ LICENSE=	${PERL5_LICENSE}
 DEPENDS+=	p5-Module-Runtime-[0-9]*:../../devel/p5-Module-Runtime
 DEPENDS+=	p5-Moose>=2.0300:../../devel/p5-Moose
 
-BUILD_DEPENDS+=	p5-CPAN-Meta-Check>=0.007:../../devel/p5-CPAN-Meta-Check
-BUILD_DEPENDS+=	p5-namespace-autoclean-[0-9]*:../../devel/p5-namespace-autoclean
-BUILD_DEPENDS+=	p5-namespace-clean-[0-9]*:../../devel/p5-namespace-clean
-BUILD_DEPENDS+=	p5-Module-Build-Tiny>=0.037:../../devel/p5-Module-Build-Tiny
-BUILD_DEPENDS+=	p5-MooseX-Role-WithOverloading-[0-9]*:../../devel/p5-MooseX-Role-WithOverloading
-BUILD_DEPENDS+=	p5-Test-Fatal-[0-9]*:../../devel/p5-Test-Fatal
-BUILD_DEPENDS+=	p5-Test-Requires-[0-9]*:../../devel/p5-Test-Requires
+TEST_DEPENDS+=	p5-CPAN-Meta-Check>=0.007:../../devel/p5-CPAN-Meta-Check
+TEST_DEPENDS+=	p5-namespace-autoclean-[0-9]*:../../devel/p5-namespace-autoclean
+TEST_DEPENDS+=	p5-namespace-clean-[0-9]*:../../devel/p5-namespace-clean
+TEST_DEPENDS+=	p5-Module-Build-Tiny>=0.037:../../devel/p5-Module-Build-Tiny
+TEST_DEPENDS+=	p5-Test-Fatal-[0-9]*:../../devel/p5-Test-Fatal
+TEST_DEPENDS+=	p5-Test-Requires-[0-9]*:../../devel/p5-Test-Requires
 #     Module::Build::Tiny 0.037 missing
 #     CPAN::Meta::Check             0.007  missing
 #     MooseX::Role::WithOverloading   any  missing
 #     Test::Requires                  any  missing
 # for make test
-BUILD_DEPENDS+=	p5-Package-DeprecationManager-[0-9]*:../../devel/p5-Package-DeprecationManager
+TEST_DEPENDS+=	p5-Package-DeprecationManager-[0-9]*:../../devel/p5-Package-DeprecationManager
 
-USE_LANGUAGES=	# empty
-PERL5_PACKLIST=	auto/MooseX/Role/Parameterized/.packlist
-PERL5_MODULE_TYPE=	Module::Install::Bundled
-
-PERL5_PACKLIST=	auto/MooseX/Role/Parameterized/.packlist
+USE_LANGUAGES=		# empty
+PERL5_MODULE_TYPE=	Module::Build::Tiny
+PERL5_PACKLIST=		auto/MooseX/Role/Parameterized/.packlist
 
 .include "../../lang/perl5/module.mk"
 .include "../../mk/bsd.pkg.mk"

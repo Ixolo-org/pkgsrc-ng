@@ -1,4 +1,4 @@
-# $NetBSD: builtin.mk,v 1.2 2008/10/05 21:36:33 cube Exp $
+# $NetBSD: builtin.mk,v 1.4 2022/12/26 22:11:05 wiz Exp $
 
 BUILTIN_PKG:=	libSM
 
@@ -19,7 +19,7 @@ IS_BUILTIN.libSM=	no
 IS_BUILTIN.libSM=	yes
 .  endif
 .endif
-MAKEVARS+=	IS_BUILTIN.libSM
+MAKEVARS+=		IS_BUILTIN.libSM
 
 ###
 ### Determine whether we should use the built-in implementation if it
@@ -31,10 +31,10 @@ USE_BUILTIN.libSM=	no
 .  else
 USE_BUILTIN.libSM=	${IS_BUILTIN.libSM}
 .    if defined(BUILTIN_PKG.libSM) && \
-        !empty(IS_BUILTIN.libSM:M[yY][eE][sS])
+        ${IS_BUILTIN.libSM:tl} == yes
 USE_BUILTIN.libSM=	yes
 .      for _dep_ in ${BUILDLINK_API_DEPENDS.libSM}
-.        if !empty(USE_BUILTIN.libSM:M[yY][eE][sS])
+.        if ${USE_BUILTIN.libSM:tl} == yes
 USE_BUILTIN.libSM!=							\
 	if ${PKG_ADMIN} pmatch ${_dep_:Q} ${BUILTIN_PKG.libSM:Q}; then \
 		${ECHO} yes;						\
@@ -46,6 +46,6 @@ USE_BUILTIN.libSM!=							\
 .    endif
 .  endif  # PREFER.libSM
 .endif
-MAKEVARS+=	USE_BUILTIN.libSM
+MAKEVARS+=		USE_BUILTIN.libSM
 
 .include "../../mk/x11.builtin.mk"

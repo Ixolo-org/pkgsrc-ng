@@ -1,22 +1,21 @@
-# $NetBSD: Makefile,v 1.14 2015/08/18 07:31:05 wiz Exp $
+# $NetBSD: Makefile,v 1.30 2025/02/10 10:58:25 nonaka Exp $
 
-DISTNAME=	tig-1.2.1
-PKGREVISION=	2
+DISTNAME=	tig-2.5.12
 CATEGORIES=	devel scm
-MASTER_SITES=	http://jonas.nitro.dk/tig/releases/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=jonas/}
+GITHUB_RELEASE=	${DISTNAME}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://jonas.nitro.dk/tig/
+HOMEPAGE=	https://jonas.github.io/tig/
 COMMENT=	Ncurses-based GIT repository tool
 LICENSE=	gnu-gpl-v2
 
-BUILD_DEPENDS+=	asciidoc-[0-9]*:../../textproc/asciidoc
-BUILD_DEPENDS+=	xmlto-[0-9]*:../../textproc/xmlto
+TOOL_DEPENDS+=	asciidoc-[0-9]*:../../textproc/asciidoc
+TOOL_DEPENDS+=	xmlto-[0-9]*:../../textproc/xmlto
 DEPENDS+=	git-base-[0-9]*:../../devel/git-base
 
 GNU_CONFIGURE=	yes
-USE_TOOLS+=	gmake
-USE_NCURSES=	yes
+USE_TOOLS+=	gmake gsed pkg-config
 
 CONF_FILES=	${EGDIR}/tigrc ${PKG_SYSCONFDIR}/tigrc
 EGDIR=		${PREFIX}/share/examples/${PKGBASE}
@@ -26,6 +25,9 @@ CONFIGURE_ENV+=	GIT_CONFIG=${GIT_CONFIG:Q}
 
 CONFIGURE_ARGS+=		${CONFIGURE_ARGS.${ICONV_TYPE}-iconv}
 CONFIGURE_ARGS.gnu-iconv=	--with-libiconv=${BUILDLINK_PREFIX.iconv}
+
+# FIXME:
+MAKE_FLAGS+=	XMLTO_FLAGS=--skip-validation
 
 .include "../../mk/bsd.prefs.mk"
 .if !empty(GLIBC_VERSION)
@@ -39,12 +41,13 @@ CFLAGS+=	-D_BSD_SOURCE
 
 BUILD_TARGET=	all doc
 INSTALL_TARGET=	install install-doc
+TEST_TARGET=	test
 
 post-install:
 	${INSTALL_DATA_DIR} ${DESTDIR}/${EGDIR} && \
-	${INSTALL_DATA} ${WRKSRC}/contrib/tigrc ${DESTDIR}/${EGDIR}
-
-.include "options.mk"
+	${INSTALL_DATA} ${WRKSRC}/tigrc ${DESTDIR}/${EGDIR}
 
 .include "../../converters/libiconv/buildlink3.mk"
+.include "../../devel/ncurses/buildlink3.mk"
+.include "../../devel/readline/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2015/11/03 01:43:51 agc Exp $
+$NetBSD: distinfo,v 1.11 2024/09/15 06:13:52 wiz Exp $
 
-SHA1 (Convert-Color-0.11.tar.gz) = c555c9e708587022cb2d5cfd12ebc094cee6e708
-RMD160 (Convert-Color-0.11.tar.gz) = dbd10441e5f6218bcd6744648e8f40883fbae2bb
-SHA512 (Convert-Color-0.11.tar.gz) = add90dff917a8fbc553fbd67826bb66b59319f7331dc7e13c79c525b1cbc6ab2f01161a20caacf2de90b28794451b34e3f60b5f21a413177ba7e92a349fffaf6
-Size (Convert-Color-0.11.tar.gz) = 37659 bytes
+BLAKE2s (Convert-Color-0.18.tar.gz) = 8a7c2f6ab5f8dbe74d8c3faf97f99b3ec89e7773f2acc166aa3206e7cf064b8e
+SHA512 (Convert-Color-0.18.tar.gz) = 4b790e4c935b4d5a95ae91cb7c8a8f4a4d61ed2d2a8e1669eddbd0aa196e4b05309d87a2dc6d5587f654b4334a618469e731b4eb40d14d80c51fe14d0a49a80c
+Size (Convert-Color-0.18.tar.gz) = 36546 bytes

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.7 2016/07/28 06:49:50 wen Exp $
+$NetBSD: distinfo,v 1.11 2023/02/11 23:08:51 wen Exp $
 
-SHA1 (InlineX-C2XS-0.25.tar.gz) = 092e58378c2f866d4dc6ed7fd273d9f9a9947e91
-RMD160 (InlineX-C2XS-0.25.tar.gz) = 504e0941c5b39690c1e52678be38c38c436f81cd
-SHA512 (InlineX-C2XS-0.25.tar.gz) = 5db01a786c6f5a1bf042538a1ba9cdbb13898b945e42e128ae2b077c96e8f27a155195fdd47b99bf9fbea975aa38c8644ae9762b59c0b661b10641ccb43ec823
-Size (InlineX-C2XS-0.25.tar.gz) = 30794 bytes
+BLAKE2s (InlineX-C2XS-0.27.tar.gz) = 2072e7863d6b49c66fb4780841b3730c9eab95bd1ccccf476d809d24fecbd4d2
+SHA512 (InlineX-C2XS-0.27.tar.gz) = 841bf597fcf1adef726fc6124dbec8d4427d1f91ffafb60038fc955c3cfb914f8b0a1339a98097d8dd61f3528377abba1c1548a764dae22532b458c60a33d9d5
+Size (InlineX-C2XS-0.27.tar.gz) = 31143 bytes

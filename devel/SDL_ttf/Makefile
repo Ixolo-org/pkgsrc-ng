@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.35 2015/04/25 14:20:31 tnn Exp $
+# $NetBSD: Makefile,v 1.39 2025/01/06 21:49:03 ktnb Exp $
 
 DISTNAME=	SDL_ttf-2.0.11
-PKGREVISION=	4
+PKGREVISION=	7
 CATEGORIES=	devel
 MASTER_SITES=	http://www.libsdl.org/projects/SDL_ttf/release/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.libsdl.org/projects/SDL_ttf/
+HOMEPAGE=	https://www.libsdl.org/projects/SDL_ttf/
 COMMENT=	Use TrueType fonts in your SDL applications
 LICENSE=	zlib
 

@@ -1,37 +1,34 @@
-# $NetBSD: Makefile,v 1.4 2016/09/10 19:47:21 bsiegert Exp $
+# $NetBSD: Makefile,v 1.128.2.2 2026/11/11 20:32:16 maya Exp $
 
-DISTNAME=	vault-0.6.1
-PKGREVISION=	1
+DISTNAME=	vault-1.6.6
+PKGREVISION=	59
 CATEGORIES=	security
 MASTER_SITES=	${MASTER_SITE_GITHUB:=hashicorp/}
 
-MAINTAINER=	filip@joyent.com
-HOMEPAGE=	http://www.vaultproject.io/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://www.vaultproject.io/
 COMMENT=	Tool for managing secrets
 LICENSE=	mpl-2.0
 
 GITHUB_TAG=	v${PKGVERSION_NOREV}
 
-WRKSRC=		${WRKDIR}/src/github.com/hashicorp/vault
-
-.include "../../lang/go/version.mk"
-
-BUILD_DEPENDS+=		go-${GO_VERSION}*:../../lang/go
+GO_BUILD_PATTERN=	-mod=readonly .
 
 USE_TOOLS+=		bash gmake
 
-MAKE_ENV+=		GOPATH=${WRKDIR}:${PREFIX}/gopkg
-
 INSTALLATION_DIRS+=	bin
 
-post-extract:
-	${MKDIR} ${WRKSRC}
-	${MV} ${WRKDIR}/${DISTNAME}/* ${WRKSRC}
-
-do-build:
-	cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} go build -o bin/vault
+# Clumsy workaround for https://github.com/golang/go/issues/22409
+pre-build:
+	${RM} -rf ${WRKSRC}/vault/external_tests
 
 do-install:
-	${INSTALL_PROGRAM} ${WRKSRC}/bin/vault ${DESTDIR}${PREFIX}/bin
+	${INSTALL_PROGRAM} ${WRKDIR}/.gopath/bin/vault ${DESTDIR}${PREFIX}/bin
 
+do-test:
+	cd ${WRKSRC} && ${SETENV} GOPATH=${WRKDIR}:${BUILDLINK_DIR}/gopkg ${GO} test -v ./vault
+
+.include "go-modules.mk"
+
+.include "../../lang/go/go-module.mk"
 .include "../../mk/bsd.pkg.mk"

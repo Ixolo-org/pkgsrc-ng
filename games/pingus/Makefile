@@ -1,40 +1,44 @@
-# $NetBSD: Makefile,v 1.20 2015/04/25 14:23:02 tnn Exp $
+# $NetBSD: Makefile,v 1.55 2026/08/24 08:42:19 adam Exp $
 
-DISTNAME=	pingus-0.7.3
-PKGREVISION=	14
+DISTNAME=	pingus-0.7.6
+PKGREVISION=	20
 CATEGORIES=	games
-MASTER_SITES=	http://pingus.seul.org/files/
-EXTRACT_SUFX=	.tar.bz2
+MASTER_SITES=	${MASTER_SITE_GITHUB:=Pingus/}
+GITHUB_TAG=	v${PKGVERSION_NOREV}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://pingus.seul.org/
+HOMEPAGE=	https://pingus.seul.org/
 COMMENT=	Lemmings(TM) Clone
+LICENSE=	gnu-gpl-v3
 
-BUILD_DEPENDS+=		scons>=0.96:../../devel/scons
-USE_LANGUAGES+=		c c++
+MAKE_ENV+=	FIND=${TOOLS_CMD.find:Q} MKDIR=${TOOLS_CMD.mkdir:Q}
+MAKE_ENV+=	RM=${TOOLS_CMD.rm:Q} SCONSBIN=${SCONSBIN:Q}
+USE_LANGUAGES=	c c++11
+USE_TOOLS=	pkg-config
 
-MAKE_JOBS?=	1
-.include "../../mk/compiler.mk"
-.if !empty(PKGSRC_COMPILER:Mclang)
-SCONS_CXX=	${CXX} -std=c++11
-.else
-SCONS_CXX=	${CXX}
-.endif
+DATADIR=	${PREFIX}/share/pingus
 
-do-configure:
-	cd ${WRKSRC} && \
-	${PKGSRC_SETENV} ${MAKE_ENV} scons configure CXX=${SCONS_CXX:Q} CPPPATH=${PREFIX}/include LIBPATH=${PREFIX}/lib
+SUBST_CLASSES+=		data
+SUBST_MESSAGE.data=	Set default --datadir for pingus executable to ${DATADIR}
+SUBST_STAGE.data=	pre-configure
+SUBST_FILES.data=	src/pingus/pingus_main.cpp
+SUBST_VARS.data=	DATADIR
 
-do-build:
-	cd ${WRKSRC} && \
-	${PKGSRC_SETENV} ${MAKE_ENV} scons ${_MAKE_JOBS}
-
+SCONS_DO_INSTALL=	no
 do-install:
-	cd ${WRKSRC} && ./install.sh ${DESTDIR}${PREFIX}
+	cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} ${INSTALL_ENV} ${MAKE} install
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../audio/SDL_mixer/buildlink3.mk"
 .include "../../converters/libiconv/buildlink3.mk"
 .include "../../devel/boost-libs/buildlink3.mk"
+PYTHON_FOR_BUILD_ONLY=	yes
+.include "../../devel/scons4/build.mk"
 .include "../../graphics/SDL_image/buildlink3.mk"
 .include "../../graphics/png/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

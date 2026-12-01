@@ -1,0 +1,16 @@
+# $NetBSD: buildlink3.mk,v 1.20 2026/09/02 19:02:44 wiz Exp $
+
+BUILDLINK_TREE+=	ksanecore
+
+.if !defined(KSANECORE_BUILDLINK3_MK)
+KSANECORE_BUILDLINK3_MK:=
+
+BUILDLINK_API_DEPENDS.ksanecore+=	ksanecore>=25.08.2
+BUILDLINK_ABI_DEPENDS.ksanecore?=	ksanecore>=25.08.3nb4
+BUILDLINK_PKGSRCDIR.ksanecore?=		../../graphics/ksanecore
+
+.include "../../devel/kf6-ki18n/buildlink3.mk"
+.include "../../x11/qt6-qtbase/buildlink3.mk"
+.endif	# KSANECORE_BUILDLINK3_MK
+
+BUILDLINK_TREE+=	-ksanecore

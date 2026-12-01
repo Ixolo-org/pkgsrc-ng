@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2025/01/31 10:07:23 pho Exp $
+
+BLAKE2s (hls-plugin-api-2.9.0.0.tar.gz) = b0bc0919065085785ebbce1a88994a6356eebced413108a8af7b554fbd9a6c8a
+SHA512 (hls-plugin-api-2.9.0.0.tar.gz) = 95e46e4dd47ad15404791cbbc1180d56dbf069d2709828f540a685943f4fb29a96a215a9fbf1310a2b0cf7de0c3b56fda424175be2c4ed971db28f7fbc508327
+Size (hls-plugin-api-2.9.0.0.tar.gz) = 44750 bytes

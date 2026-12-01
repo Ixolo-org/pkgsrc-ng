@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.33 2016/08/03 10:22:11 adam Exp $
-#
+# $NetBSD: Makefile,v 1.64 2026/09/02 19:01:39 wiz Exp $
 
-DISTNAME=	m17n-lib-1.7.0
-PKGREVISION=	4
+DISTNAME=	m17n-lib-1.8.0
+PKGREVISION=	26
 CATEGORIES=	devel converters editors inputmethod textproc time
-MASTER_SITES=	http://download.savannah.gnu.org/releases/m17n/
+MASTER_SITES=	https://download.savannah.gnu.org/releases/m17n/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.nongnu.org/m17n/
+HOMEPAGE=	https://www.nongnu.org/m17n/
 COMMENT=	Multilingualization library
 LICENSE=	gnu-lgpl-v2.1
 
@@ -15,6 +14,11 @@ MAKE_JOBS_SAFE=	no
 GNU_CONFIGURE=	yes
 USE_LIBTOOL=	yes
 USE_TOOLS+=	pkg-config
+
+# doesn't include <alloca.h> which is needed on SunOS,
+# just define the function to the compiler builtin to avoid
+# needing a patch.
+CFLAGS.SunOS+=	-Dalloca=__builtin_alloca
 
 PKGCONFIG_OVERRIDE+=	m17n-core.pc.in m17n-shell.pc.in m17n-flt.pc.in
 PKGCONFIG_OVERRIDE+=	m17n-gui.pc.in

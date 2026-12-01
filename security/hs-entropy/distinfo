@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.3 2025/01/31 09:05:38 pho Exp $
+
+BLAKE2s (entropy-0.4.1.11.tar.gz) = 259f85e013d6f15ecae78d49bdfe1019998fbc920bb762583ee901c466ff4272
+SHA512 (entropy-0.4.1.11.tar.gz) = ef3e31ce3500d81ed055f1c073649907c480fae3132175043d1ce40fe2a9eae7d54d934be12d2fabb041e0ff1b2b11237b88cef3fdcaad15bb0a45c8ec44a44e
+Size (entropy-0.4.1.11.tar.gz) = 9112 bytes

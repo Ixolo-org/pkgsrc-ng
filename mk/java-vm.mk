@@ -1,16 +1,31 @@
-# $NetBSD: java-vm.mk,v 1.107 2016/07/13 14:16:17 jperkin Exp $
+# $NetBSD: java-vm.mk,v 1.142 2025/08/11 18:13:33 pho Exp $
 #
-# This Makefile fragment handles Java dependencies and make variables,
-# and is meant to be included by packages that require Java either at
-# build-time or at run-time.
+# This Makefile fragment provides a Java VM, either at build-time or at
+# run-time, depending on the package's needs.
+#
+# Note: We should never choose a non LTS JDK when an LTS one is available
+# (unless a user has overridden)
+#
+# Adding a JVM MM in version NN requires setting the following variables:
+#
+#       _PKG_JVMS.NN
+#	_ONLY_FOR_PLATFORMS.MM
+#	_JAVA_PKGBASE.MM
+#	_JAVA_NAME.MM
+#
+# as well as setting the variables _JDK_PKGSRCDIR, _JRE_PKGSRCDIR,
+# _JAVA_HOME and UNLIMIT_RESOURCES based on ${_PKG_JVM} == MM
 #
 # User-settable variables:
 #
 # PKG_JVM_DEFAULT
 #	The JVM that should be used if nothing particular is specified.
 #
-#	Possible values: kaffe openjdk7 openjdk8
-#		sun-jdk6 sun-jdk7 oracle-jdk8
+#	Possible values: kaffe openjdk8
+#		adoptopenjdk11-bin
+#		openjdk-bin openjdk11
+#		openjdk17 oracle-jdk17
+#		openjdk21 oracle-jdk21
 #	Default value: (platform-dependent)
 #
 # Package-settable variables:
@@ -26,10 +41,10 @@
 #
 # USE_JAVA2
 #	When the package needs a Java 2 implementation, this variable
-#	should be set to "yes". It can also be set to "1.4", "1.5", "6".
-#	"7" or "8" require an even more recent implementation.
+#	should be set to "yes". It can also be set to "1.4", "1.5", "6",
+#       "7", "8", "11" and "17" require an even more recent implementation.
 #
-#	Possible values: yes no 1.4 1.5 6 7 8
+#	Possible values: yes no 1.4 1.5 6 7 8 11 17 21
 #	Default value: no
 #
 # PKG_JVMS_ACCEPTED
@@ -47,6 +62,7 @@
 #
 # PKG_JVM
 #	The name of the selected Java implementation.
+#	See PKG_JVMS_ACCEPTED for the possible values.
 #
 # PKG_JAVA_HOME
 #	The directory where the JVM is installed.
@@ -59,6 +75,7 @@ _VARGROUPS+=		java
 _USER_VARS.java=	PKG_JVM_DEFAULT
 _PKG_VARS.java=		USE_JAVA USE_JAVA2 PKG_JVMS_ACCEPTED
 _SYS_VARS.java=		PKG_JVM PKG_JAVA_HOME JAVA_BINPREFIX
+_SORTED_VARS.java=	PKG_JVMS_ACCEPTED
 
 .include "../../mk/bsd.prefs.mk"
 
@@ -70,9 +87,17 @@ PKG_JVMS_ACCEPTED?=	${_PKG_JVMS}
 
 # This is a list of all of the JDKs that may be used.
 #
-_PKG_JVMS.8=		openjdk8 oracle-jdk8
-_PKG_JVMS.7=		${_PKG_JVMS.8} openjdk7 sun-jdk7
-_PKG_JVMS.6=		${_PKG_JVMS.7} sun-jdk6 jdk16
+# adoptopenjdk11-bin and openjdk-bin do not provide native NetBSD binaries
+_PKG_JVMS.21=		openjdk21 openjdk-bin oracle-jdk21
+_PKG_JVMS.17=		${_PKG_JVMS.21} openjdk17 oracle-jdk17
+.if ${OPSYS} == "NetBSD"
+_PKG_JVMS.11=		${_PKG_JVMS.17} openjdk11 adoptopenjdk11-bin
+.else
+_PKG_JVMS.11=		${_PKG_JVMS.17} adoptopenjdk11-bin openjdk11
+.endif
+_PKG_JVMS.8=		${_PKG_JVMS.11} openjdk8
+_PKG_JVMS.7=		${_PKG_JVMS.8}
+_PKG_JVMS.6=		${_PKG_JVMS.7} jdk16
 _PKG_JVMS.1.5=		${_PKG_JVMS.6} jdk15
 _PKG_JVMS.1.4=		${_PKG_JVMS.1.5}
 _PKG_JVMS.yes=		${_PKG_JVMS.1.4} kaffe
@@ -94,24 +119,33 @@ _PKG_JVM_DEFAULT:=	${PKG_JVM}
 _PKG_JVM_DEFAULT=	${PKG_JVM_DEFAULT}
 .endif
 .if !defined(_PKG_JVM_DEFAULT)
-.  if   !empty(MACHINE_PLATFORM:MNetBSD-[56789].*-i386) || \
-        !empty(MACHINE_PLATFORM:MNetBSD-[56789].*-x86_64)
+.  if	!empty(MACHINE_PLATFORM:MNetBSD-7.*-i386) || \
+	!empty(MACHINE_PLATFORM:MNetBSD-7.*-x86_64) || \
+	!empty(MACHINE_PLATFORM:MNetBSD-*-sparc64) || \
+	((!empty(MACHINE_PLATFORM:MNetBSD-*-aarch64) || \
+	  !empty(MACHINE_PLATFORM:MNetBSD-*-earmv[67]hf)) && \
+	  ${OPSYS_VERSION} < 099983)
 _PKG_JVM_DEFAULT?=	openjdk8
-.  elif !empty(MACHINE_PLATFORM:MNetBSD-[789].*-sparc64) || \
-	!empty(MACHINE_PLATFORM:MNetBSD-[789].*-earmv[67]hf)
-_PKG_JVM_DEFAULT?=	openjdk8
-.  elif !empty(MACHINE_PLATFORM:MNetBSD-[1234].*-i386)
-_PKG_JVM_DEFAULT?=	sun-jdk6
-.  elif !empty(MACHINE_PLATFORM:MLinux-*-i[3456]86) || \
-        !empty(MACHINE_PLATFORM:MLinux-*-x86_64)
-_PKG_JVM_DEFAULT?=	oracle-jdk8
-.  elif !empty(MACHINE_PLATFORM:MDarwin-*-*)
-_PKG_JVM_DEFAULT?=	sun-jdk6
+.  elif !empty(MACHINE_PLATFORM:MNetBSD-8.*-i386) || \
+	!empty(MACHINE_PLATFORM:MNetBSD-8.*-x86_64)
+_PKG_JVM_DEFAULT?=	openjdk11
+.  elif !empty(MACHINE_PLATFORM:MNetBSD-*-i386) || \
+	!empty(MACHINE_PLATFORM:MNetBSD-*-x86_64) || \
+	!empty(MACHINE_PLATFORM:MNetBSD-*-earmv[67]hf) || \
+	!empty(MACHINE_PLATFORM:MNetBSD-*-aarch64)
+_PKG_JVM_DEFAULT?=	openjdk17
+.  elif ${MACHINE_PLATFORM:MLinux-*-aarch64} || \
+        ${MACHINE_PLATFORM:MLinux-*-x86_64} || \
+        ${MACHINE_PLATFORM:MDarwin-*-aarch64} || \
+        ${MACHINE_PLATFORM:MDarwin-*-x86_64}
+_PKG_JVM_DEFAULT?=	oracle-jdk17
 .  elif !empty(MACHINE_PLATFORM:MSunOS-5.11-i386)
-_PKG_JVM_DEFAULT?=	openjdk7
+_PKG_JVM_DEFAULT?=	openjdk8
 .  elif !empty(MACHINE_PLATFORM:MSunOS-5.11-x86_64)
 _PKG_JVM_DEFAULT?=	openjdk8
 .  elif !empty(MACHINE_PLATFORM:MDragonFly-*-*)
+_PKG_JVM_DEFAULT?=	openjdk8
+.  elif !empty(MACHINE_PLATFORM:MFreeBSD-*-*)
 _PKG_JVM_DEFAULT?=	openjdk8
 .  else
 _PKG_JVM_DEFAULT?=	kaffe
@@ -122,56 +156,44 @@ _PKG_JVM_DEFAULT?=	kaffe
 _ONLY_FOR_PLATFORMS.kaffe= \
 	*-*-alpha *-*-arm *-*-arm32 *-*-i386 *-*-m68k \
 	*-*-mipsel* *-*-sparc *-*-powerpc
-# exclude *-*-x86_64 from kaffe list as it apparently doesn't work
-_ONLY_FOR_PLATFORMS.sun-jdk6= \
-	Darwin-9.*-i386 Darwin-9.*-x86_64 \
-	Darwin-10.*-i386 Darwin-10.*-x86_64 \
-	Darwin-11.*-i386 Darwin-11.*-x86_64 \
-	DragonFly-*-i386 \
-	FreeBSD-6.*-i386 \
-	Linux-*-i[3-6]86 \
+_ONLY_FOR_PLATFORMS.adoptopenjdk11-bin= \
 	Linux-*-x86_64 \
-	NetBSD-*-i386 NetBSD-*-x86_64 \
-	SunOS-5.10-i386 \
-	SunOS-5.10-sparc \
-	SunOS-5.10-x86_64 \
-	SunOS-5.11-i386 \
-	SunOS-5.11-x86_64
-_ONLY_FOR_PLATFORMS.openjdk7= \
-	DragonFly-*-* \
-	NetBSD-[5-9]*-i386 \
-	NetBSD-[5-9]*-x86_64 \
-	NetBSD-[7-9]*-sparc64 \
-	NetBSD-[7-9]*-earmv[67]hf \
-	SunOS-*-i386 \
-	SunOS-*-x86_64
+	NetBSD-[6-9].*-x86_64		NetBSD-1[0-9].*-x86_64
+_ONLY_FOR_PLATFORMS.openjdk-bin= \
+	Linux-*-x86_64 \
+	NetBSD-[6-9].*-x86_64		NetBSD-1[0-9].*-x86_64
 _ONLY_FOR_PLATFORMS.openjdk8= \
 	DragonFly-*-* \
-	NetBSD-[5-9]*-i386 \
-	NetBSD-[5-9]*-x86_64 \
-	NetBSD-[7-9]*-sparc64 \
-	NetBSD-[7-9]*-earmv[67]hf \
-	SunOS-*-i386 \
-	SunOS-*-x86_64
-_ONLY_FOR_PLATFORMS.sun-jdk7= \
-	Darwin-9.*-i386 Darwin-9.*-x86_64 \
-	Darwin-[1-9][0-9].*-i386 Darwin-[1-9][0-9].*-x86_64 \
-	DragonFly-*-i386 \
-	FreeBSD-6.*-i386 \
-	Linux-*-i[3-6]86 \
-	Linux-*-x86_64 \
-	NetBSD-[6-9]*-i386 NetBSD-[6-9]*-x86_64 \
-	SunOS-5.11-i386 \
-	SunOS-5.11-x86_64
-_ONLY_FOR_PLATFORMS.oracle-jdk8= \
-	Darwin-9.*-i386 Darwin-9.*-x86_64 \
-	Darwin-[1-9][0-9].*-i386 Darwin-[1-9][0-9].*-x86_64 \
-	DragonFly-*-i386 \
-	FreeBSD-6.*-i386 \
-	Linux-*-i[3-6]86 \
-	Linux-*-x86_64 \
-	NetBSD-[6-9]*-i386 NetBSD-[6-9]*-x86_64 \
-	SunOS-5.11-x86_64
+	Linux-*-x86_64			Linux-*-i[3-6]86		\
+	NetBSD-[7-9].*-x86_64		NetBSD-1[0-9].*-x86_64		\
+	NetBSD-[7-9].*-i386		NetBSD-1[0-9].*-i386		\
+	NetBSD-[7-9].*-sparc64		NetBSD-1[0-9].*-sparc64		\
+	NetBSD-[8-9].*-aarch64		NetBSD-1[0-9].*-aarch64		\
+        NetBSD-[8-9].*-earmv[67]hf	NetBSD-1[0-9].*-earmv[67]hf	\
+	SunOS-*-x86_64			SunOS-*-i386			\
+	FreeBSD-10.*-x86_64
+_ONLY_FOR_PLATFORMS.openjdk11= \
+	NetBSD-[8-9].*-x86_64		NetBSD-1[0-9].*-x86_64		\
+        NetBSD-[8-9].*-i386		NetBSD-1[0-9].*-i386		\
+	NetBSD-9.[4-9].*-aarch64	NetBSD-1[0-9].*-aarch64		\
+        NetBSD-9.*-earmv[67]hf		NetBSD-1[0-9].*-earmv[67]hf
+_ONLY_FOR_PLATFORMS.openjdk17= \
+	NetBSD-9.*-x86_64		NetBSD-1[0-9].*-x86_64		\
+        NetBSD-9.*-i386			NetBSD-1[0-9].*-i386		\
+	NetBSD-9.[4-9].*-aarch64	NetBSD-1[0-9].*-aarch64		\
+        NetBSD-9.*-earmv[67]hf		NetBSD-1[0-9].*-earmv[67]hf
+_ONLY_FOR_PLATFORMS.oracle-jdk17= \
+	NetBSD-9.*-x86_64		NetBSD-1[0-9].*-x86_64		\
+	Darwin-*-aarch64		Darwin-*-x86_64			\
+	Linux-*-aarch64			Linux-*-x86_64
+_ONLY_FOR_PLATFORMS.openjdk21= \
+	NetBSD-9.*-x86_64		NetBSD-1[0-9].*-x86_64		\
+	NetBSD-9.*-i386			NetBSD-1[0-9].*-i386		\
+	NetBSD-9.[4-9]-aarch64		NetBSD-1[0-9].*-aarch64
+_ONLY_FOR_PLATFORMS.oracle-jdk21= \
+	NetBSD-9.*-x86_64		NetBSD-1[0-9].*-x86_64		\
+	Darwin-*-aarch64		Darwin-*-x86_64			\
+	Linux-*-aarch64			Linux-*-x86_64
 
 # Set ONLY_FOR_PLATFORM based on accepted JVMs
 .for _jvm_ in ${PKG_JVMS_ACCEPTED}
@@ -188,19 +210,25 @@ _PKG_JVMS_ACCEPTED+=	${PKG_JVMS_ACCEPTED:M${_jvm_}}
 .endfor
 
 _JAVA_PKGBASE.kaffe=		kaffe
-_JAVA_PKGBASE.openjdk7=		openjdk7
 _JAVA_PKGBASE.openjdk8=		openjdk8
-_JAVA_PKGBASE.sun-jdk6=		sun-jre6
-_JAVA_PKGBASE.sun-jdk7=		sun-jre7
-_JAVA_PKGBASE.oracle-jdk8=	oracle-jre8
+_JAVA_PKGBASE.adoptopenjdk11-bin=	adoptopenjdk11-bin
+_JAVA_PKGBASE.openjdk-bin=	openjdk-bin
+_JAVA_PKGBASE.openjdk11=	openjdk11
+_JAVA_PKGBASE.openjdk17=	openjdk17
+_JAVA_PKGBASE.oracle-jdk17=	oracle-jdk17
+_JAVA_PKGBASE.openjdk21=	openjdk21
+_JAVA_PKGBASE.oracle-jdk21=	oracle-jdk21
 
 # The following is copied from the respective JVM Makefiles.
 _JAVA_NAME.kaffe=		kaffe
-_JAVA_NAME.openjdk7=		openjdk7
 _JAVA_NAME.openjdk8=		openjdk8
-_JAVA_NAME.sun-jdk6=		sun6
-_JAVA_NAME.sun-jdk7=		sun7
-_JAVA_NAME.oracle-jdk8=		oracle8
+_JAVA_NAME.adoptopenjdk11-bin=		adoptopenjdk11-bin
+_JAVA_NAME.openjdk-bin=		openjdk-bin
+_JAVA_NAME.openjdk11=		openjdk11
+_JAVA_NAME.openjdk17=		openjdk17
+_JAVA_NAME.oracle-jdk17=	oracle-jdk17
+_JAVA_NAME.openjdk21=		openjdk21
+_JAVA_NAME.oracle-jdk21=	oracle-jdk21
 
 # Mark the acceptable JVMs and check which JVM packages are installed.
 .for _jvm_ in ${_PKG_JVMS_ACCEPTED}
@@ -249,21 +277,23 @@ _PKG_JVM=		"none"
 .endif
 
 BUILDLINK_API_DEPENDS.kaffe?=		kaffe>=1.1.4
-BUILDLINK_API_DEPENDS.openjdk7?=	openjdk7-[0-9]*
 BUILDLINK_API_DEPENDS.openjdk8?=	openjdk8-[0-9]*
-BUILDLINK_API_DEPENDS.sun-jdk6?=	sun-jdk6-[0-9]*
-BUILDLINK_API_DEPENDS.sun-jre6?=	sun-jre6-[0-9]*
-BUILDLINK_API_DEPENDS.sun-jdk7?=	sun-jdk7-[0-9]*
-BUILDLINK_API_DEPENDS.sun-jre7?=	sun-jre7-[0-9]*
-BUILDLINK_API_DEPENDS.oracle-jdk8?=	oracle-jdk8-[0-9]*
-BUILDLINK_API_DEPENDS.oracle-jre8?=	oracle-jre8-[0-9]*
+BUILDLINK_API_DEPENDS.adoptopenjdk11-bin?=	adoptopenjdk11-bin-[0-9]*
+BUILDLINK_API_DEPENDS.openjdk-bin?=	openjdk-bin-[0-9]*
+BUILDLINK_API_DEPENDS.openjdk11?=	openjdk11-[0-9]*
+BUILDLINK_API_DEPENDS.openjdk17?=	openjdk17-[0-9]*
+BUILDLINK_API_DEPENDS.oracle-jdk17?=	oracle-jdk17-[0-9]*
+BUILDLINK_API_DEPENDS.openjdk21?=	openjdk21-[0-9]*
+BUILDLINK_API_DEPENDS.oracle-jdk21?=	oracle-jdk21-[0-9]*
 
 _JRE.kaffe=		kaffe
-_JRE.openjdk7=		openjdk7
 _JRE.openjdk8=		openjdk8
-_JRE.sun-jdk6=		sun-jre6
-_JRE.sun-jdk7=		sun-jre7
-_JRE.oracle-jdk8=	oracle-jre8
+_JRE.adoptopenjdk11-bin=	adoptopenjdk11-bin
+_JRE.openjdk-bin=	openjdk-bin
+_JRE.openjdk11=		openjdk11
+_JRE.openjdk17=		openjdk17
+_JRE.oracle-jdk17=	oracle-jdk17
+_JRE.openjdk21=		openjdk21
 
 _JAVA_BASE_CLASSES=	classes.zip
 
@@ -271,29 +301,44 @@ _JAVA_BASE_CLASSES=	classes.zip
 _JDK_PKGSRCDIR=		../../lang/kaffe
 _JRE_PKGSRCDIR=		${_JDK_PKGSRCDIR}
 _JAVA_HOME=		${LOCALBASE}/java/kaffe
-.elif ${_PKG_JVM} == "openjdk7"
-_JDK_PKGSRCDIR=		../../lang/openjdk7
-_JRE_PKGSRCDIR=		${_JDK_PKGSRCDIR}
-_JAVA_HOME=		${LOCALBASE}/java/openjdk7
 .elif ${_PKG_JVM} == "openjdk8"
 _JDK_PKGSRCDIR=		../../lang/openjdk8
 _JRE_PKGSRCDIR=		${_JDK_PKGSRCDIR}
 _JAVA_HOME=		${LOCALBASE}/java/openjdk8
-.elif ${_PKG_JVM} == "sun-jdk6"
-_JDK_PKGSRCDIR=		../../lang/sun-jdk6
-_JRE_PKGSRCDIR=		../../lang/sun-jre6
-_JAVA_HOME=		${LOCALBASE}/java/sun-6
-UNLIMIT_RESOURCES+=	datasize
-.elif ${_PKG_JVM} == "sun-jdk7"
-_JDK_PKGSRCDIR=		../../lang/sun-jdk7
-_JRE_PKGSRCDIR=		../../lang/sun-jre7
-_JAVA_HOME=		${LOCALBASE}/java/sun-7
-UNLIMIT_RESOURCES+=	datasize
-.elif ${_PKG_JVM} == "oracle-jdk8"
-_JDK_PKGSRCDIR=		../../lang/oracle-jdk8
-_JRE_PKGSRCDIR=		../../lang/oracle-jre8
-_JAVA_HOME=		${LOCALBASE}/java/oracle-8
-UNLIMIT_RESOURCES+=	datasize
+.elif ${_PKG_JVM} == "adoptopenjdk11-bin"
+_JDK_PKGSRCDIR=		../../lang/adoptopenjdk11-bin
+_JRE_PKGSRCDIR=		../../lang/adoptopenjdk11-bin
+_JAVA_HOME=		${LOCALBASE}/java/adoptopenjdk11-bin
+.elif ${_PKG_JVM} == "openjdk-bin"
+_JDK_PKGSRCDIR=		../../lang/openjdk-bin
+_JRE_PKGSRCDIR=		../../lang/openjdk-bin
+_JAVA_HOME=		${LOCALBASE}/java/openjdk-bin
+UNLIMIT_RESOURCES+=	datasize virtualsize
+.elif ${_PKG_JVM} == "openjdk11"
+_JDK_PKGSRCDIR=		../../lang/openjdk11
+_JRE_PKGSRCDIR=		../../lang/openjdk11
+_JAVA_HOME=		${LOCALBASE}/java/openjdk11
+UNLIMIT_RESOURCES+=	datasize virtualsize
+.elif ${_PKG_JVM} == "openjdk17"
+_JDK_PKGSRCDIR=		../../lang/openjdk17
+_JRE_PKGSRCDIR=		../../lang/openjdk17
+_JAVA_HOME=		${LOCALBASE}/java/openjdk17
+UNLIMIT_RESOURCES+=	datasize virtualsize
+.elif ${_PKG_JVM} == "oracle-jdk17"
+_JDK_PKGSRCDIR=		../../lang/oracle-jdk17
+_JRE_PKGSRCDIR=		../../lang/oracle-jdk17
+_JAVA_HOME=		${LOCALBASE}/java/oracle-jdk17
+UNLIMIT_RESOURCES+=	datasize virtualsize
+.elif ${_PKG_JVM} == "openjdk21"
+_JDK_PKGSRCDIR=		../../lang/openjdk21
+_JRE_PKGSRCDIR=		../../lang/openjdk21
+_JAVA_HOME=		${LOCALBASE}/java/openjdk21
+UNLIMIT_RESOURCES+=	datasize virtualsize
+.elif ${_PKG_JVM} == "oracle-jdk21"
+_JDK_PKGSRCDIR=		../../lang/oracle-jdk21
+_JRE_PKGSRCDIR=		../../lang/oracle-jdk21
+_JAVA_HOME=		${LOCALBASE}/java/oracle-jdk21
+UNLIMIT_RESOURCES+=	datasize virtualsize
 .endif
 
 # If we are not using Java for building, then we need a run-time dependency on
@@ -334,7 +379,7 @@ CLASSPATH?=		${CLASSPATH_cmd:sh}
 .endif
 
 ALL_ENV+=		CLASSPATH=${CLASSPATH:Q}
-ALL_ENV+=		JAVA_HOME=${PKG_JAVA_HOME}
+ALL_ENV+=		JAVA_HOME=${PKG_JAVA_HOME:Q}
 BUILD_DEFS+=		${_USER_VARS.java}
 BUILD_DEFS_EFFECTS+=	${_SYS_VARS.java}
 MAKEFLAGS+=		PKG_JVM=${PKG_JVM:Q}

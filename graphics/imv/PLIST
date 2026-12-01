@@ -1,0 +1,13 @@
+@comment $NetBSD: PLIST,v 1.4 2023/02/01 12:29:41 nia Exp $
+bin/imv
+bin/imv-dir
+bin/imv-msg
+bin/imv-wayland
+bin/imv-x11
+man/man1/imv-dir.1
+man/man1/imv-msg.1
+man/man1/imv.1
+man/man5/imv.5
+share/applications/imv-dir.desktop
+share/applications/imv.desktop
+share/examples/imv/imv_config

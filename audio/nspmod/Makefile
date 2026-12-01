@@ -1,5 +1,4 @@
-# $NetBSD: Makefile,v 1.20 2016/04/20 12:10:30 nros Exp $
-#
+# $NetBSD: Makefile,v 1.22 2025/04/21 16:21:40 wiz Exp $
 
 DISTNAME=	nspmod-0.1
 CATEGORIES=	audio
@@ -10,9 +9,9 @@ MAINTAINER=	pkgsrc-users@NetBSD.org
 COMMENT=	MOD/S3M/MTM tracker that does its own DSP, uses VoxWare v2.90+
 LICENSE=	gnu-gpl-v2
 
-NOT_FOR_PLATFORM=	Interix-*-*
-
 INSTALLATION_DIRS=	bin ${PKGMANDIR}/man1
+
+MAKE_ENV+=		OPSYS=${OPSYS:Q}
 
 do-install:
 	${INSTALL_PROGRAM} ${WRKSRC}/nspmod ${DESTDIR}${PREFIX}/bin

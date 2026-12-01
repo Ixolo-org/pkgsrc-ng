@@ -1,15 +1,21 @@
-# $NetBSD: Makefile,v 1.12 2016/03/05 11:29:31 jperkin Exp $
+# $NetBSD: Makefile,v 1.80 2026/09/06 11:03:07 markd Exp $
 
-DISTNAME=	ksystemlog-${_KDE_VERSION}
-PKGREVISION=	3
+DISTNAME=	ksystemlog-${KAPPSVER}
 CATEGORIES=	sysutils
+
+HOMEPAGE=	https://kde.org/applications/system/ksystemlog/
 COMMENT=	System log viewer tool
+LICENSE=	gnu-gpl-v2 AND gnu-fdl-v1.2
 
-.include "../../meta-pkgs/kde4/Makefile.kde4"
+.include "../../meta-pkgs/kde/applications.mk"
 
-.include "../../meta-pkgs/kde4/kde4.mk"
+TOOL_DEPENDS+=	kf6-kdoctools>=6.18.0:../../devel/kf6-kdoctools
 
+USE_TOOLS+=	msgmerge pkg-config
+
+.include "../../devel/kf6-kio/buildlink3.mk"
+.include "../../graphics/hicolor-icon-theme/buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
-.include "../../x11/kdelibs4/buildlink3.mk"
-
+.include "../../x11/kf6-kxmlgui/buildlink3.mk"
+.include "../../x11/qt6-qtbase/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

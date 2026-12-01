@@ -1,24 +1,28 @@
-# $NetBSD: Makefile,v 1.15 2016/07/09 13:03:38 wiz Exp $
+# $NetBSD: Makefile,v 1.31 2026/07/04 06:39:26 taca Exp $
 
-SVN_REVISION=	2019
+GIT_VERSION=	20240206.1615ec326858f8c2bd8f30b3a86ea71830409ce4
 DIST_VERSION=	0.1
-DISTNAME=	gyp-${DIST_VERSION}pre${SVN_REVISION}
-PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
+PKGREVISION=	1
+DISTNAME=	gyp-${DIST_VERSION}pre${GIT_VERSION}
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME:C/.[^.]*$//}
 CATEGORIES=	devel
 MASTER_SITES=	${MASTER_SITE_LOCAL}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://code.google.com/p/gyp/
+HOMEPAGE=	https://gyp.gsrc.io/
 COMMENT=	GYP can Generate Your Projects
 LICENSE=	modified-bsd
 
-PYTHON_VERSIONS_INCOMPATIBLE=  34 35 # not yet ported as of 0.1pre1718
-EGG_NAME=	gyp-${DIST_VERSION}
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools-[0-9]*:../../devel/py-setuptools
+
+WRKSRC=		${WRKDIR}/gyp
+
+WHEEL_NAME=	gyp-${DIST_VERSION}
 
 # REPLACE_PYTHON settings farmed out due to size...
-.include "Makefile.replace-python"
+.include "replace-python.mk"
 
-SUBST_CLASSES+=	python
+SUBST_CLASSES+=		python
 SUBST_STAGE.python=	pre-build
 SUBST_MESSAGE.python=	Fix python invocation
 SUBST_FILES.python+=	gyp
@@ -37,10 +41,13 @@ USE_TOOLS+=	bash:run
 USE_TOOLS+=	gmake
 USE_LANGUAGES=	c c++
 
+pre-configure:
+	cd ${WRKSRC}; rm -fr .git
+
 do-test:
 	${RUN}cd ${WRKSRC}; LANG=C ${SETENV} ${TEST_ENV} ${PYTHONBIN} gyptest.py -a -f make --passed
 
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../lang/python/application.mk"
 .include "../../lang/python/tool.mk"
 .include "../../mk/bsd.pkg.mk"

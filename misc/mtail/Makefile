@@ -1,8 +1,8 @@
-# $NetBSD: Makefile,v 1.18 2014/05/17 16:10:47 wiz Exp $
+# $NetBSD: Makefile,v 1.23 2023/08/14 05:24:54 wiz Exp $
 #
 
 DISTNAME=	mtail-1.1.1
-PKGREVISION=	4
+PKGREVISION=	8
 CATEGORIES=	misc
 MASTER_SITES=	http://matt.immute.net/src/mtail/
 EXTRACT_SUFX=	.tgz
@@ -13,7 +13,7 @@ COMMENT=	Small tail workalike that performs output coloring
 
 NO_BUILD=	yes
 
-REPLACE_PYTHON=	mtail
+REPLACE_PYTHON=		mtail
 INSTALLATION_DIRS=	bin share/doc share/examples
 
 do-install:

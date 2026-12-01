@@ -1,25 +1,28 @@
-# $NetBSD: Makefile,v 1.70 2016/06/08 19:23:50 wiz Exp $
+# $NetBSD: Makefile,v 1.87 2026/07/16 19:03:51 wiz Exp $
 
-DISTNAME=		vile-9.8
+DISTNAME=		vile-9.8za
 PKGNAME=		x${DISTNAME}
-PKGREVISION=		6
+PKGREVISION=		2
 CATEGORIES=		editors
-MASTER_SITES=		ftp://invisible-island.net/vile/
+MASTER_SITES=		https://invisible-island.net/archives/vile/current/
+MASTER_SITES+=		ftp://ftp.invisible-island.net/vile/current/
+MASTER_SITES+=		https://invisible-mirror.net/archives/vile/current/
 EXTRACT_SUFX=		.tgz
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://invisible-island.net/vile/
+HOMEPAGE=		https://invisible-island.net/vile/
 COMMENT=		VI Like Emacs, X11 version -- a fully "X aware" vi work-alike
 LICENSE=		gnu-gpl-v2
 
 DISTINFO_FILE=		${.CURDIR}/../../editors/vile/distinfo
-PATCHDIR=		${.CURDIR}/../../editors/vile/patches
+#PATCHDIR=		${.CURDIR}/../../editors/vile/patches
 
 GNU_CONFIGURE=		yes
 CONFIGURE_ARGS+=	--disable-imake
 CONFIGURE_ARGS+=	--with-perl
-CONFIGURE_ARGS+=	--datadir=${DATADIR:Q}
+CONFIGURE_ARGS+=	--datadir=${PREFIX}/share
 CONFIGURE_ARGS+=	--with-libdir-path=${FILTERDIR:Q}
+CONFIGURE_ARGS+=	--with-startup-path=${DATADIR:Q}
 
 MAKE_FILE=		makefile
 INSTALL_TARGET=		install install-doc install-perl
@@ -42,10 +45,20 @@ CONFIGURE_ARGS+=	--with-Xaw3d
 CONFIGURE_ARGS+=	--with-screen=Xaw
 .endif
 CONFIGURE_ARGS+=	--with-xpm
+BUILD_DEFS+=		XAW_TYPE
+
+pre-configure:
+	for f in							\
+		${WRKDIR}/${DISTNAME}/makefile.in			\
+		${WRKDIR}/${DISTNAME}/filters/makefile.in; do		\
+		${MV} $$f $$f.bak;					\
+		sed -e '/^datadir[ 	]*=[ 	]*@datadir@/s%/vile%/xvile%' $$f.bak >$$f; \
+	done
 
 post-install:
 	${INSTALL_SCRIPT} ${WRKSRC}/perl/vileget 			\
 		${DESTDIR}${PREFIX}/bin/xvileget
+	${RM} -f ${DESTDIR}${PREFIX}/bin/vileget
 	${INSTALL_DATA_DIR} ${DESTDIR}${EGDIR}
 	set -e;								\
 	for f in filters/spell.rc filters/filters.rc			\

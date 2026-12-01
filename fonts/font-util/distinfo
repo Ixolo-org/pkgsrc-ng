@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.7 2015/11/03 20:44:33 agc Exp $
+$NetBSD: distinfo,v 1.14 2026/04/26 04:37:40 wiz Exp $
 
-SHA1 (font-util-1.3.1.tar.bz2) = 0b16add3637c64b0bbaf1dd223b71b0421100c20
-RMD160 (font-util-1.3.1.tar.bz2) = 313cc0f59ed1edd3a1577aca38c50819a0764426
-SHA512 (font-util-1.3.1.tar.bz2) = 9fd6dd4c0a01ede5f0b09ec0f9d316267ca086e2ee9526a43a4e4d6ce3cd67c977293bd3cf440328ca417292fcae1579888b24b7259eaf012230890210d74889
-Size (font-util-1.3.1.tar.bz2) = 153289 bytes
+BLAKE2s (font-util-1.4.2.tar.xz) = 3d1d1f32eeb6679f1816c8f516ac8f50322e1aa57b6aa6c8bbf5101d2deb10d3
+SHA512 (font-util-1.4.2.tar.xz) = 3def5f08bcb30ec3e0008f648478ebe1f65127d03e821613de550e95247812751b4ff31383739ad120123b2f69c87d819c18d44d1edee2ca51075a3c031e3a6f
+Size (font-util-1.4.2.tar.xz) = 152764 bytes

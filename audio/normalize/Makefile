@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.32 2016/07/09 06:37:49 wiz Exp $
+# $NetBSD: Makefile,v 1.39 2022/06/28 11:30:55 wiz Exp $
 
 DISTNAME=	normalize-0.7.7
-PKGREVISION=	7
+PKGREVISION=	12
 CATEGORIES=	audio
 MASTER_SITES=	http://savannah.nongnu.org/download/normalize/
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://normalize.nongnu.org/
+HOMEPAGE=	https://normalize.nongnu.org/
 COMMENT=	Audio file volume normalizer (wav,mp3,ogg)
 LICENSE=	gnu-gpl-v2
 
@@ -22,6 +22,9 @@ CONFIGURE_ARGS+=	--with-mad
 CPPFLAGS+=		-I${BUILDLINK_PREFIX.libaudiofile}/include
 LDFLAGS+=		-L${BUILDLINK_PREFIX.libaudiofile}/lib
 LDFLAGS+=		${COMPILER_RPATH_FLAG}${BUILDLINK_PREFIX.libaudiofile}/lib -laudiofile
+
+# Hardcodes _POSIX_C_SOURCE=2 everywhere
+CFLAGS.SunOS+=	-std=gnu89
 
 # is a generated file which doesn't exist when REPLACE_PERL happens
 #REPLACE_PERL=		src/normalize-mp3

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.10 2025/04/29 15:46:22 adam Exp $
+
+BLAKE2s (markups-4.1.1.tar.gz) = 1746352240c550a111bfd60a79be2d667704258b3a80221b960f5f8a416c51de
+SHA512 (markups-4.1.1.tar.gz) = 2cbcc04acac56566af6a7845c7f0afa93181305a474a5cb990ca753995ae9cf8123dca51b1cb5b786afe23d0aadb1782084bb583f92fabdcb41a35f710095b0b
+Size (markups-4.1.1.tar.gz) = 22985 bytes

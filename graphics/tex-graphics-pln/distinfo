@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 21:34:25 agc Exp $
+$NetBSD: distinfo,v 1.13 2025/05/07 20:28:40 markd Exp $
 
-SHA1 (tex-graphics-pln-16917/graphics-pln.tar.xz) = bea7c1b69efd3ec247467274bb3fa417d66c84b6
-RMD160 (tex-graphics-pln-16917/graphics-pln.tar.xz) = d4436dcecf08bc9db89dea3fa87ba9884098da25
-SHA512 (tex-graphics-pln-16917/graphics-pln.tar.xz) = eb4dbae8bd4c3a5bd60426b7ab2422caf2808a52c4e06afd19ca4e40b6f3d339844045850033add4087399918b49bb6a6f1d847a333495f7e4510d7bca70ca7c
-Size (tex-graphics-pln-16917/graphics-pln.tar.xz) = 9076 bytes
+BLAKE2s (graphics-pln.r71575.tar.xz) = 5ff6881b2b498596d7ee22e2d3722ceb0db46b32809452d0faabf736117e6764
+SHA512 (graphics-pln.r71575.tar.xz) = 9a163b6bb7376f1acf318c59e9076bbaef8ce1b63e296f7c693d4331d0a944ab8cb3d99b4d1dca360c9b589c72700ccdfc99476a93c6c07076ceb2f4058ef653
+Size (graphics-pln.r71575.tar.xz) = 9084 bytes

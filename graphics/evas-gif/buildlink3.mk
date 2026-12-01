@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.6 2016/03/05 11:27:48 jperkin Exp $
+# $NetBSD: buildlink3.mk,v 1.15 2025/04/24 14:14:16 wiz Exp $
 
 BUILDLINK_TREE+=	evas-gif
 
@@ -6,8 +6,8 @@ BUILDLINK_TREE+=	evas-gif
 EVAS_GIF_BUILDLINK3_MK:=
 
 BUILDLINK_API_DEPENDS.evas-gif+=	evas-gif>=1.7.7
-BUILDLINK_ABI_DEPENDS.evas-gif?=	evas-gif>=1.7.7nb5
-BUILDLINK_PKGSRCDIR.evas-gif?=	../../graphics/evas-gif
+BUILDLINK_ABI_DEPENDS.evas-gif?=	evas-gif>=1.7.10nb6
+BUILDLINK_PKGSRCDIR.evas-gif?=		../../graphics/evas-gif
 
 .include "../../fonts/fontconfig/buildlink3.mk"
 .include "../../graphics/evas/buildlink3.mk"

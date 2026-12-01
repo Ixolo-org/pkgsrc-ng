@@ -1,91 +1,95 @@
-# $NetBSD: Makefile,v 1.21 2016/08/19 10:54:12 wiz Exp $
+# $NetBSD: Makefile,v 1.109 2026/08/24 12:25:38 adam Exp $
 
-DISTNAME=	scipy-0.18.0
+DISTNAME=	scipy-1.18.1
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
 CATEGORIES=	math python
 MASTER_SITES=	${MASTER_SITE_PYPI:=s/scipy/}
 
-MAINTAINER=	markd@NetBSD.org
-HOMEPAGE=	http://www.scipy.org/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://scipy.org/
 COMMENT=	Scientific Algorithms Library for Python
 LICENSE=	modified-bsd
 
-USE_LANGUAGES+=	c c++ fortran
-MAKE_ENV+=	ATLAS=None
+TOOL_DEPENDS+=	${PYPKGPREFIX}-cython>=3.0.8:../../devel/py-cython
+TOOL_DEPENDS+=	meson>=1.5.0:../../devel/meson
+TOOL_DEPENDS+=	${PYPKGPREFIX}-meson_python>=0.15.0:../../devel/py-meson_python
+TOOL_DEPENDS+=	${PYPKGPREFIX}-wheel-[0-9]*:../../devel/py-wheel
+TOOL_DEPENDS+=	${PYPKGPREFIX}-pythran>=0.14.0:../../math/py-pythran
+TEST_DEPENDS+=	${PYPKGPREFIX}-gmpy2-[0-9]*:../../math/py-gmpy2
+TEST_DEPENDS+=	${PYPKGPREFIX}-hypothesis>=6.30:../../devel/py-hypothesis
+TEST_DEPENDS+=	${PYPKGPREFIX}-mpmath-[0-9]*:../../math/py-mpmath
+TEST_DEPENDS+=	${PYPKGPREFIX}-pooch-[0-9]*:../../devel/py-pooch
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-cov-[0-9]*:../../devel/py-test-cov
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-timeout-[0-9]*:../../devel/py-test-timeout
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-xdist-[0-9]*:../../devel/py-test-xdist
+
+USE_LANGUAGES=		c c++ fortran
+USE_CC_FEATURES=	c17
+USE_CXX_FEATURES=	c++17
+USE_TOOLS+=		pkg-config
+MAKE_ENV+=		ATLAS=None
+# Upstream explicitly checks for 9; see meson.build.
+# gcc does not clearly document what version is needed for c17, but
+# our gcc.mk says 8 works and chooses 10.
+# gcc documents that 8 is suitable for c++17; our gcc.mk chooses 10.
+# Thus, this GCC_REQD is a no-op at the moment, but required for
+# correctness.
+GCC_REQD+=		9
+
+SUBST_CLASSES+=		f2py
+SUBST_STAGE.f2py=	pre-configure
+SUBST_MESSAGE.f2py=	Fixing f2py binary name.
+SUBST_FILES.f2py=	scipy/meson.build
+SUBST_SED.f2py=		-e "s,('f2py'),('f2py-${PYVERSSUFFIX}'),"
+SUBST_SED.f2py+=	-e "s,\['f2py',\['f2py-${PYVERSSUFFIX}',"
+
+SUBST_CLASSES+=		pythran
+SUBST_STAGE.pythran=	pre-configure
+SUBST_MESSAGE.pythran=	Fixing pythran binary name.
+SUBST_FILES.pythran=	meson.build
+SUBST_SED.pythran=	-e "s,'pythran','pythran-${PYVERSSUFFIX}',"
+
+# meson apparently lacks --with-cython=
+SUBST_CLASSES+=		cython
+SUBST_STAGE.cython=	pre-configure
+SUBST_MESSAGE.cython=	Fixing cython binary name.
+SUBST_FILES.cython=	meson.build
+SUBST_SED.cython=	-e "s,cython = find_program.*,cython=find_program('cython-${PYVERSSUFFIX}'),"
 
 # XXX Avoid picking up other compilers when installed
 .include "../../mk/compiler.mk"
 
-.if defined(PKGSRC_FORTRAN) && !empty(PKGSRC_FORTRAN:Mg95)
-PYSETUPBUILDARGS+=	--fcompiler=g95
-.elif defined(PKGSRC_FORTRAN) && !empty(PKGSRC_FORTRAN:Mgfortran)
+.if defined(PKGSRC_FORTRAN) && ${PKGSRC_FORTRAN} == "gfortran"
 PYSETUPBUILDARGS+=	--fcompiler=gnu95
-LDFLAGS.Darwin+=	-undefined dynamic_lookup
 .else
-BROKEN=		Requires fortran 95
+BROKEN=			"Requires fortran 95"
 .endif
+
+.include "options.mk"
 
 CPPFLAGS+=	-D__STDC_FORMAT_MACROS
 FFLAGS+=	-fPIC
 
-REPLACE_PYTHON+=	scipy/cluster/setup.py
-REPLACE_PYTHON+=	scipy/cluster/tests/test_hierarchy.py
-REPLACE_PYTHON+=	scipy/cluster/tests/test_vq.py
-REPLACE_PYTHON+=	scipy/fftpack/setup.py
-REPLACE_PYTHON+=	scipy/fftpack/tests/test_basic.py
-REPLACE_PYTHON+=	scipy/fftpack/tests/test_helper.py
-REPLACE_PYTHON+=	scipy/fftpack/tests/test_pseudo_diffs.py
-REPLACE_PYTHON+=	scipy/fftpack/tests/test_real_transforms.py
-REPLACE_PYTHON+=	scipy/integrate/setup.py
-REPLACE_PYTHON+=	scipy/interpolate/fitpack.py
-REPLACE_PYTHON+=	scipy/interpolate/setup.py
-REPLACE_PYTHON+=	scipy/interpolate/tests/test_fitpack.py
-REPLACE_PYTHON+=	scipy/interpolate/tests/test_fitpack2.py
-REPLACE_PYTHON+=	scipy/interpolate/tests/test_rbf.py
-REPLACE_PYTHON+=	scipy/io/arff/arffread.py
-REPLACE_PYTHON+=	scipy/io/arff/setup.py
-REPLACE_PYTHON+=	scipy/io/arff/tests/test_arffread.py
-REPLACE_PYTHON+=	scipy/io/harwell_boeing/setup.py
-REPLACE_PYTHON+=	scipy/io/matlab/setup.py
-REPLACE_PYTHON+=	scipy/io/matlab/tests/test_mio.py
-REPLACE_PYTHON+=	scipy/io/matlab/tests/test_mio_funcs.py
-REPLACE_PYTHON+=	scipy/io/setup.py
-REPLACE_PYTHON+=	scipy/io/tests/test_mmio.py
-REPLACE_PYTHON+=	scipy/lib/blas/setup.py
-REPLACE_PYTHON+=	scipy/lib/blas/tests/test_blas.py
-REPLACE_PYTHON+=	scipy/lib/lapack/setup.py
-REPLACE_PYTHON+=	scipy/lib/lapack/tests/test_lapack.py
-REPLACE_PYTHON+=	scipy/lib/setup.py
-REPLACE_PYTHON+=	scipy/linalg/setup.py
-REPLACE_PYTHON+=	scipy/linalg/tests/test_basic.py
-REPLACE_PYTHON+=	scipy/linalg/tests/test_blas.py
-REPLACE_PYTHON+=	scipy/linalg/tests/test_decomp.py
-REPLACE_PYTHON+=	scipy/linalg/tests/test_lapack.py
-REPLACE_PYTHON+=	scipy/linalg/tests/test_matfuncs.py
-REPLACE_PYTHON+=	scipy/odr/setup.py
-REPLACE_PYTHON+=	scipy/optimize/setup.py
-REPLACE_PYTHON+=	scipy/optimize/tests/test_zeros.py
-REPLACE_PYTHON+=	scipy/signal/setup.py
-REPLACE_PYTHON+=	scipy/sparse/generate_sparsetools.py
-REPLACE_PYTHON+=	scipy/sparse/linalg/dsolve/setup.py
-REPLACE_PYTHON+=	scipy/sparse/linalg/eigen/arpack/setup.py
-REPLACE_PYTHON+=	scipy/sparse/linalg/eigen/arpack/tests/test_arpack.py
-REPLACE_PYTHON+=	scipy/sparse/linalg/eigen/lobpcg/setup.py
-REPLACE_PYTHON+=	scipy/sparse/linalg/eigen/lobpcg/tests/test_lobpcg.py
-REPLACE_PYTHON+=	scipy/sparse/linalg/eigen/setup.py
-REPLACE_PYTHON+=	scipy/sparse/linalg/isolve/setup.py
-REPLACE_PYTHON+=	scipy/sparse/linalg/isolve/tests/test_iterative.py
-REPLACE_PYTHON+=	scipy/sparse/linalg/isolve/tests/test_lgmres.py
-REPLACE_PYTHON+=	scipy/sparse/linalg/setup.py
-REPLACE_PYTHON+=	scipy/sparse/linalg/tests/test_matfuncs.py
-REPLACE_PYTHON+=	scipy/sparse/setup.py
-REPLACE_PYTHON+=	scipy/spatial/setup.py
-REPLACE_PYTHON+=	scipy/spatial/tests/test_distance.py
-REPLACE_PYTHON+=	scipy/special/generate_ufuncs.py
-REPLACE_PYTHON+=	scipy/special/setup.py
-REPLACE_PYTHON+=	scipy/special/spfun_stats.py
-REPLACE_PYTHON+=	scipy/stats/setup.py
-REPLACE_PYTHON+=	scipy/weave/setup.py
+LDFLAGS.Darwin+=	-headerpad_max_install_names
+
+# Same as for py-numpy.
+# Except that py-scipy needs explicit linkage to libblas.so for
+# netlib (otherwise there will be missing symbols in _superlu.so (vendored).
+# Meson will locate libcblas itself with -Dblas=blas by guesswork,
+# satisfying the meson setup. Proper fix is a future meson build where
+# one can specify blas and cblas separately. The distinction
+# does not matter for openblas.
+BLAS_ACCEPTED=		${_BLAS_TYPES}
+# next line is needed, don't believe pkglint
+BLAS_C_INTERFACE=	yes
+WHEEL_ARGS+=		-Csetup-args=-Dblas=${BLAS_PC}
+WHEEL_ARGS+=		-Csetup-args=-Dlapack=${LAPACK_PC}
+WHEEL_ARGS+=		-Ccompile-args=-j${MAKE_JOBS:U1}
+
+PYTHON_VERSIONS_INCOMPATIBLE=	310 311
+
+pre-configure:
+	${LN} -sf ${PREFIX}/bin/f2py-${PYVERSSUFFIX} ${BUILDLINK_DIR}/bin/f2py
 
 .include "../../mk/bsd.prefs.mk"
 
@@ -93,27 +97,28 @@ REPLACE_PYTHON+=	scipy/weave/setup.py
 .PHONY: fix-darwin-install-name
 post-install: fix-darwin-install-name
 fix-darwin-install-name:
-	${FIND} ${DESTDIR}${PREFIX} -name "*.so" | while read lib; do   \
-		libname=`basename $${lib}`;                             \
-		libdir=`dirname $${lib} | sed -e 's,${DESTDIR},,'`;     \
-		install_name_tool -id $${libdir}/$${libname} $${lib};   \
+	${FIND} ${DESTDIR}${PREFIX}/${PYSITELIB} -name "*.so" |			\
+		while read lib; do						\
+		libname=`basename $${lib}`;					\
+		libdir=`dirname $${lib} | sed -e 's,${DESTDIR},,'`;		\
+		install_name_tool -id $${libdir}/$${libname} $${lib};		\
 	done
 .endif
 
-# TEST_DEPENDS
-BUILD_DEPENDS+=	${PYPKGPREFIX}-nose-[0-9]*:../../devel/py-nose
-
-# support files for tests missing in 0.18.0 on pypi
-# https://github.com/scipy/scipy/issues/6498
-# self test failures reported at
-# https://github.com/scipy/scipy/issues/6499
+# self test failures for 1.1.0 reported at
+# https://github.com/scipy/scipy/issues/9196
+# needs 'make install' first!
 do-test:
-	cd ${WRKSRC} && ${PYTHONBIN} runtests.py -v
+	cd ${WRKDIR} && \
+	${PYTHONBIN} -c "import scipy; scipy.test('full')"
 
-.include "../../lang/python/application.mk"
-.include "../../lang/python/distutils.mk"
 .include "../../devel/py-cython/buildlink3.mk"
+.include "../../devel/py-pybind11/buildlink3.mk"
+.include "../../lang/python/application.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../math/fftw/buildlink3.mk"
-BUILDLINK_API_DEPENDS.py-numpy+=	${PYPKGPREFIX}-numpy>=1.7.1
+.include "../../mk/blas.buildlink3.mk"
+BUILDLINK_API_DEPENDS.py-numpy+=	${PYPKGPREFIX}-numpy>=2.0.0
 .include "../../math/py-numpy/buildlink3.mk"
+.include "../../math/py-pythran/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

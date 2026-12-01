@@ -1,18 +1,19 @@
-# $NetBSD: Makefile,v 1.10 2016/06/08 19:23:15 wiz Exp $
+# $NetBSD: Makefile,v 1.22 2026/07/16 19:02:55 wiz Exp $
 #
 
 DISTNAME=	MooseX-Attributes-Curried-0.03
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	8
+PKGREVISION=	18
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=MooseX/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/MooseX-Attributes-Curried/
+HOMEPAGE=	https://metacpan.org/release/MooseX-Attributes-Curried
 COMMENT=	Perl 5 module to define curried versions of "has" in Moose
 LICENSE=	${PERL5_LICENSE}
 
 USE_LANGUAGES=	# empty
+MAKE_ENV+=	PERL_USE_UNSAFE_INC=1
 PERL5_PACKLIST=	auto/MooseX/Attributes/Curried/.packlist
 
 DEPENDS+=	p5-Moose>=0.84:../../devel/p5-Moose

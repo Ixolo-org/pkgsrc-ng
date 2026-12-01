@@ -1,0 +1,8 @@
+@comment $NetBSD: PLIST,v 1.5 2026/03/19 10:55:04 kikadf Exp $
+bin/alacritty
+man/man1/alacritty-msg.1
+man/man1/alacritty.1
+man/man5/alacritty-bindings.5
+man/man5/alacritty.5
+share/applications/Alacritty.desktop
+share/pixmaps/Alacritty.svg

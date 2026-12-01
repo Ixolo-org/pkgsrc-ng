@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.3 2016/09/12 07:38:43 wiz Exp $
+$NetBSD: distinfo,v 1.7 2021/10/26 10:15:39 nia Exp $
 
-SHA1 (mdds-1.2.2.tar.bz2) = 3d2e5fc0e00650cdd3c385ebacacb15bd364ea4f
-RMD160 (mdds-1.2.2.tar.bz2) = 1143b5e78086c3191fd3d37383a42ec916b6854e
-SHA512 (mdds-1.2.2.tar.bz2) = 552cb1b65c03cd18eb679c95821e47c1151e1b3015043de4b3a7bc14d27734772fa4d80fd90ab48998d0bc75385a3d29c4dd7ce826cf84b012685573c623bf01
-Size (mdds-1.2.2.tar.bz2) = 286185 bytes
+BLAKE2s (mdds-1.3.1.tar.bz2) = e80c4637bf509f9a551db8bc84e27abf307c050a80edb1b214ce1002c88706c5
+SHA512 (mdds-1.3.1.tar.bz2) = c7ed422c8e0bfb00debd43a12638efc6706d25f9aee0b7cfc15dc711693c4d555e262ae47ff00797c9601c12c0a7eced0f753b263b5f61623470f842814970a8
+Size (mdds-1.3.1.tar.bz2) = 287612 bytes

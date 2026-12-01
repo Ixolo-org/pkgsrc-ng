@@ -1,8 +1,8 @@
-# $NetBSD: Makefile,v 1.11 2015/08/18 07:31:05 wiz Exp $
+# $NetBSD: Makefile,v 1.21 2024/05/18 08:37:04 nia Exp $
 #
 
 DISTNAME=		ncc-2.8
-PKGREVISION=		7
+PKGREVISION=		13
 CATEGORIES=		devel
 MASTER_SITES=		http://students.ceid.upatras.gr/~sxanth/ncc/
 
@@ -13,13 +13,18 @@ COMMENT=		Compiler that produces program analysis information
 BUILD_TARGET=		tout
 CFLAGS+=		-DNOGNU='"${PREFIX}/share/ncc/nognu"'
 
+FAKE_NCURSES=		yes
+
 USE_LANGUAGES=		c c++
+
+# Fails with C++14 default language
+FORCE_CXX_STD=		c++03
 
 SUBST_CLASSES+=		prefix
 SUBST_STAGE.prefix=	pre-configure
 SUBST_MESSAGE.prefix=	Fixing hardcoded paths
 SUBST_FILES.prefix=	config.h
-SUBST_SED.prefix=	-e 's,@PREFIX@,${PREFIX},g'
+SUBST_VARS.prefix=	PREFIX
 
 REPLACE_PYTHON+=	scripts/nccstrip2.py
 
@@ -40,6 +45,8 @@ do-install:
 	${INSTALL_DATA} ${WRKSRC}/doc/hacking.* ${DESTDIR}${PREFIX}/share/doc/ncc
 	${INSTALL_DATA} ${WRKSRC}/README ${DESTDIR}${PREFIX}/share/doc/ncc
 
-.include "../../devel/ncurses/buildlink3.mk"
+FAKE_NCURSES=		yes
+
 .include "../../lang/python/application.mk"
+.include "../../mk/curses.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

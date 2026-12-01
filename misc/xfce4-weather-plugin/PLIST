@@ -1,6 +1,10 @@
-@comment $NetBSD: PLIST,v 1.8 2015/04/21 08:56:39 jperkin Exp $
+@comment $NetBSD: PLIST,v 1.10 2023/05/03 23:41:58 gutteridge Exp $
 lib/xfce4/panel/plugins/libweather.la
-share/icons/hicolor/48x48/apps/xfce4-weather.png
+share/icons/hicolor/128x128/apps/org.xfce.panel.weather.png
+share/icons/hicolor/16x16/apps/org.xfce.panel.weather.png
+share/icons/hicolor/32x32/apps/org.xfce.panel.weather.png
+share/icons/hicolor/48x48/apps/org.xfce.panel.weather.png
+share/icons/hicolor/scalable/apps/org.xfce.panel.weather.svg
 share/locale/ar/LC_MESSAGES/xfce4-weather-plugin.mo
 share/locale/ast/LC_MESSAGES/xfce4-weather-plugin.mo
 share/locale/be/LC_MESSAGES/xfce4-weather-plugin.mo
@@ -13,6 +17,7 @@ share/locale/el/LC_MESSAGES/xfce4-weather-plugin.mo
 share/locale/en_AU/LC_MESSAGES/xfce4-weather-plugin.mo
 share/locale/en_GB/LC_MESSAGES/xfce4-weather-plugin.mo
 share/locale/es/LC_MESSAGES/xfce4-weather-plugin.mo
+share/locale/et/LC_MESSAGES/xfce4-weather-plugin.mo
 share/locale/eu/LC_MESSAGES/xfce4-weather-plugin.mo
 share/locale/fi/LC_MESSAGES/xfce4-weather-plugin.mo
 share/locale/fr/LC_MESSAGES/xfce4-weather-plugin.mo
@@ -20,6 +25,7 @@ share/locale/gl/LC_MESSAGES/xfce4-weather-plugin.mo
 share/locale/he/LC_MESSAGES/xfce4-weather-plugin.mo
 share/locale/hr/LC_MESSAGES/xfce4-weather-plugin.mo
 share/locale/hu/LC_MESSAGES/xfce4-weather-plugin.mo
+share/locale/hye/LC_MESSAGES/xfce4-weather-plugin.mo
 share/locale/id/LC_MESSAGES/xfce4-weather-plugin.mo
 share/locale/is/LC_MESSAGES/xfce4-weather-plugin.mo
 share/locale/it/LC_MESSAGES/xfce4-weather-plugin.mo

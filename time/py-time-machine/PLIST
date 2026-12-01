@@ -1,0 +1,18 @@
+@comment $NetBSD: PLIST,v 1.4 2025/08/10 08:18:57 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/entry_points.txt
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/_time_machine.so
+${PYSITELIB}/time_machine/__init__.py
+${PYSITELIB}/time_machine/__init__.pyc
+${PYSITELIB}/time_machine/__init__.pyo
+${PYSITELIB}/time_machine/__main__.py
+${PYSITELIB}/time_machine/__main__.pyc
+${PYSITELIB}/time_machine/__main__.pyo
+${PYSITELIB}/time_machine/cli.py
+${PYSITELIB}/time_machine/cli.pyc
+${PYSITELIB}/time_machine/cli.pyo
+${PYSITELIB}/time_machine/py.typed

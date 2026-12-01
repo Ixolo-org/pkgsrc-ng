@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2026/03/31 09:13:02 markd Exp $
+
+BLAKE2s (simplekv.doc.r77682.tar.xz) = e4252a0e505965f6eb6cce4d7b1878f813ecd9fda20919d7facf09014d236275
+SHA512 (simplekv.doc.r77682.tar.xz) = 402ccc2b2f58f887e9ba05638a75772260abb0cb4aaed0664ff3a54055b417a2648bc0749bee6221f14ee133bb3073987c4d03937a3a410c2296b66fa75daba2
+Size (simplekv.doc.r77682.tar.xz) = 103480 bytes

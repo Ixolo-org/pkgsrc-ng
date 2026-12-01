@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.5 2012/10/06 11:54:50 asau Exp $
-#
+# $NetBSD: Makefile,v 1.7 2026/01/22 08:44:18 wiz Exp $
 
 DISTNAME=		polyglot_14
 PKGNAME=		polyglot-1.4
 CATEGORIES=		games
-MASTER_SITES=		http://wbec-ridderkerk.nl/html/download/fruit/
+#MASTER_SITES=		http://wbec-ridderkerk.nl/html/download/fruit/
 EXTRACT_SUFX=		.zip
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://wbec-ridderkerk.nl/html/details/PolyGlot.html
+#HOMEPAGE=		http://wbec-ridderkerk.nl/html/details/PolyGlot.html
 COMMENT=		UCI to WB adapter (for chess engines)
 
 WRKSRC=			${WRKDIR}/polyglot_14
@@ -24,7 +23,7 @@ post-extract:
 SUBST_CLASSES+=		ini
 SUBST_STAGE.ini=	post-configure
 SUBST_FILES.ini=	fruit.ini
-SUBST_SED.ini=		-e 's,@LOCALBASE@,${LOCALBASE},g'
+SUBST_VARS.ini=		LOCALBASE
 
 SRCS=		adapter.cpp attack.cpp board.cpp book.cpp book_make.cpp \
 		book_merge.cpp colour.cpp engine.cpp epd.cpp fen.cpp	\

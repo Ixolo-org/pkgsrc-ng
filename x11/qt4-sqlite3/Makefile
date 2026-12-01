@@ -1,6 +1,6 @@
-# $NetBSD: Makefile,v 1.48 2016/04/11 19:02:07 ryoon Exp $
+# $NetBSD: Makefile,v 1.85 2026/09/02 19:05:26 wiz Exp $
 
-PKGREVISION= 3
+PKGREVISION= 38
 .include "../../x11/qt4-libs/Makefile.common"
 
 PKGNAME=	qt4-sqlite3-${QTVERSION}
@@ -12,13 +12,14 @@ CONFIGURE_ARGS+=	-system-sqlite
 
 BUILD_QT4=		yes
 USE_TOOLS+=		pkg-config
+TOOLS_BROKEN+=		perl
 
 do-build:
 	cd ${WRKSRC}/src/tools/bootstrap && env ${MAKE_ENV} ${GMAKE}
 	cd ${WRKSRC}/src/tools/moc && env ${MAKE_ENV} ${GMAKE}
 	cd ${WRKSRC}/src/plugins/sqldrivers/sqlite && env ${MAKE_ENV} ${GMAKE}
 
-SQLDRVDIR=	${QTPREFIX}/plugins/sqldrivers
+SQLDRVDIR=		${QTPREFIX}/plugins/sqldrivers
 INSTALLATION_DIRS=	${SQLDRVDIR}
 
 do-install:

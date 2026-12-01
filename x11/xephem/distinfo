@@ -1,8 +1,21 @@
-$NetBSD: distinfo,v 1.15 2016/06/18 21:32:09 jakllsch Exp $
+$NetBSD: distinfo,v 1.22 2026/06/28 00:51:58 gdt Exp $
 
-SHA1 (xephem-3.7.7.tar.gz) = 05c33df75dcd8e746062c64c32ace4e0b3463160
-RMD160 (xephem-3.7.7.tar.gz) = 6e451ee5291561bfeb63043ec30ae3b3928e2207
-SHA512 (xephem-3.7.7.tar.gz) = d9cfecf0ce8aa495f66fcf6772ca7df0638cef8b9f18d9d6cbf013846a7575786ae9b5c515abc2058783baa7610320c893ddbc6f68bae28c65661a1c73b88634
-Size (xephem-3.7.7.tar.gz) = 18128523 bytes
-SHA1 (patch-aa) = 50da33421f5773483e7b6078bf01369c74681596
-SHA1 (patch-ab) = 16f179076e80797c6708b80287e5402dd269ff69
+BLAKE2s (XEphem-4.2.0.tar.gz) = 28bfc97fcd86769c3e9926695e9c77ac19da95c2f5d162ad63bc928cb875b77a
+SHA512 (XEphem-4.2.0.tar.gz) = 97756bc299821e95cbc06facc3091795feb245db033193fdf587bcfd7a83142a15552a1f8aa53c040c87cb75021424b94bbed5a747fb9783f5a0cac6fb4ddb3e
+Size (XEphem-4.2.0.tar.gz) = 17317398 bytes
+SHA1 (patch-GUI_xephem_Makefile) = 4f89c84f08872f6c284e6c486c1e41bc35be7f62
+SHA1 (patch-GUI_xephem_compiler.c) = 23f55da2963f44eded971679b9c14da3863fb9d9
+SHA1 (patch-GUI_xephem_gallerymenu.c) = 513fbf4742b26ef54fdbe27abd2d719647a1e3eb
+SHA1 (patch-GUI_xephem_homeio.c) = 72efb030597fba36b20c6df3d4e4a435c940d4fe
+SHA1 (patch-GUI_xephem_indimenu.c) = b5e000d13b1a64755e4106dde39ea29e16533121
+SHA1 (patch-GUI_xephem_mainmenu.c) = 81ba3f5153e4598c94080caabbf2a9f8978874cf
+SHA1 (patch-GUI_xephem_marsmenu.c) = 8cde999adda36aceb8a18d6a5886032a9d910124
+SHA1 (patch-GUI_xephem_saveres.c) = b85cb930e4ed24da1f2b943a4e44b0e757907478
+SHA1 (patch-GUI_xephem_sites.c) = d4780dac06761614905de9ffb84fd28f03c36327
+SHA1 (patch-GUI_xephem_skyip.c) = fbb76d74418d1cd3f4c9e7e8e26568b78b94bfb0
+SHA1 (patch-GUI_xephem_skyviewmenu.c) = 40aa9c2d0f46277a5ef11ec2209df584e432ffe7
+SHA1 (patch-GUI_xephem_tools_xedb_xedb.c) = 0bcc5658f84edd8462b95f41e5cb20188086c92f
+SHA1 (patch-GUI_xephem_xmisc.c) = d476ead200112a0507ea83a26924daba5aa3ceea
+SHA1 (patch-libastro_constel.c) = b7dde8620fa262fc80b4a0c3077cd2a39db6ffec
+SHA1 (patch-libastro_dbfmt.c) = 6ab59159f09d871a463a62f384e1a1f8b20bf3d3
+SHA1 (patch-liblilxml_base64.c) = 9faeff6663c5d5b10e01f97b52531e6504ec98fd

@@ -1,15 +1,14 @@
-# $NetBSD: Makefile,v 1.14 2015/04/25 14:20:45 tnn Exp $
-#
+# $NetBSD: Makefile,v 1.17 2025/01/06 21:49:06 ktnb Exp $
 
 DISTNAME=	generator-0.35-cbiere-r4
 PKGNAME=	generator-cbiere-0.35r4
-PKGREVISION=	3
+PKGREVISION=	4
 CATEGORIES=	emulators
-MASTER_SITES=	http://www.squish.net/generator/cbiere/generator/
+#MASTER_SITES=	http://www.squish.net/generator/cbiere/generator/
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://squish.net/generator/
+HOMEPAGE=	https://segaretro.org/Generator_(emulator)
 COMMENT=	Sega Mega drive genesis emulator (Improved)
 
 MAKE_JOBS_SAFE=		no
@@ -17,7 +16,7 @@ MAKE_JOBS_SAFE=		no
 GNU_CONFIGURE=		yes
 
 .if (${MACHINE_ARCH} == "i386")
-BUILD_DEPENDS+=		nasm-[0-9]*:../../devel/nasm
+TOOL_DEPENDS+=		nasm-[0-9]*:../../devel/nasm
 CONFIGURE_ARGS+=	--with-gtk --with-raze
 .else
 CONFIGURE_ARGS+=	--with-gtk --with-cmz80

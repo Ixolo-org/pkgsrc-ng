@@ -1,6 +1,5 @@
-# $NetBSD: Makefile,v 1.18 2015/09/14 16:38:15 tnn Exp $
+# $NetBSD: Makefile,v 1.22 2025/12/13 15:12:03 wiz Exp $
 #
-
 # The "vera-ttf" package must always contain unmodified TTF files according
 # to the terms of the license.
 # If you need to alter the TTF files you must import the package under a
@@ -8,28 +7,24 @@
 
 DISTNAME=	ttf-bitstream-vera-1.10
 PKGNAME=	vera-ttf-1.10
-PKGREVISION=	5
+PKGREVISION=	6
 CATEGORIES=	fonts
 MASTER_SITES=	${MASTER_SITE_GNOME:=sources/ttf-bitstream-vera/1.10/}
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.gnome.org/fonts/
+#HOMEPAGE=	https://www.gnome.org/fonts/
 COMMENT=	Bitstream Vera TrueType fonts
 LICENSE=	vera-ttf-license
 
-NO_CONFIGURE=	YES
-NO_BUILD=	YES
+INSTALLATION_DIRS+=	share/doc/vera-ttf share/examples/vera-ttf
 
-USE_TOOLS+=	pax
-
-INSTALLATION_DIRS=	share/fonts/X11/TTF \
-			share/doc/vera-ttf share/examples/vera-ttf
-FONTS_DIRS.ttf=	${PREFIX}/share/fonts/X11/TTF
+NO_CONFIGURE=	yes
+NO_BUILD=	yes
 
 do-install:
-	cd ${WRKSRC} && pax -rw -pm *.ttf ${DESTDIR}${FONTS_DIRS.ttf}
 	${INSTALL_DATA} ${WRKSRC}/local.conf ${DESTDIR}${PREFIX}/share/examples/vera-ttf
 	cd ${WRKSRC} && ${INSTALL_DATA} *.TXT ${DESTDIR}${PREFIX}/share/doc/vera-ttf
 
+.include "../../mk/fonts.mk"
 .include "../../mk/bsd.pkg.mk"

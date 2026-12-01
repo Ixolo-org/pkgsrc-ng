@@ -1,13 +1,14 @@
-# $NetBSD: Makefile,v 1.3 2016/06/30 03:17:52 taca Exp $
+# $NetBSD: Makefile,v 1.12 2026/07/24 15:48:19 taca Exp $
 #
 
 DISTNAME=	z-push-${ZPUSH_VERSION}
 ZPUSH_VERSION=	2.2.10
+PKGREVISION=	6
 CATEGORIES=	www
 MASTER_SITES=	http://download.z-push.org/final/2.2/
 
 MAINTAINER=	jym@NetBSD.org
-HOMEPAGE=	http://z-push.org/
+HOMEPAGE=	https://z-push.org/
 COMMENT=	Open-source ActiveSync server
 
 LICENSE=	gnu-agpl-v3
@@ -23,9 +24,7 @@ ZPUSHLOGDIR=	${VARBASE}/log/z-push
 BUILD_DEFS=	APACHE_USER APACHE_GROUP VARBASE
 USE_TOOLS=	pax
 
-INSTALLATION_DIRS=	${DOCDIR} ${EGDIR} bin
-
-.include "../../lang/php/phpversion.mk"
+INSTALLATION_DIRS=	${DOCDIR} ${EGDIR} bin ${ZPUSHDIR}
 
 DEPENDS+=	${PHP_PKG_PREFIX}-soap>=${PHP_BASE_VERS}:../../net/php-soap
 DEPENDS+=	${PHP_PKG_PREFIX}-pcntl>=${PHP_BASE_VERS}:../../devel/php-pcntl
@@ -44,21 +43,18 @@ MESSAGE_SUBST+=		DOCDIR=${DOCDIR:Q}
 
 OWN_DIRS_PERMS+=	${ZPUSHSTATEDIR}	\
 			${APACHE_USER} ${APACHE_GROUP} 0750
-OWN_DIRS_PERMS+=	${ZPUSHLOGDIR}		\
+OWN_DIRS_PERMS+=	${ZPUSHLOGDIR} \
 			${APACHE_USER} ${APACHE_GROUP} 0750
 
-CONF_FILES_PERMS+=	${EGDIR}/config.php ${PKG_SYSCONFDIR}/config.php   \
-			${ROOT_USER} ${APACHE_GROUP} 0640
+CONF_FILES_PERMS+=	${EGDIR}/config.php ${PKG_SYSCONFDIR}/config.php \
+			${REAL_ROOT_USER} ${APACHE_GROUP} 0640
 CONF_FILES_PERMS+=	${EGDIR}/z-push.conf ${PKG_SYSCONFDIR}/z-push.conf \
-			${ROOT_USER} ${APACHE_GROUP} 0640
+			${REAL_ROOT_USER} ${APACHE_GROUP} 0640
 
-REPLACE_INTERPRETER+=	php
-REPLACE.php.old=	.*php
-REPLACE.php.new=	${PREFIX}/bin/php
-REPLACE_FILES.php=	z-push-admin.php
-REPLACE_FILES.php+=	z-push-top.php
-REPLACE_FILES.php+=	backend/zarafa/listfolders.php
-REPLACE_FILES.php+=	tools/migrate-2.0.x-2.1.0.php
+REPLACE_PHP+=	z-push-admin.php
+REPLACE_PHP+=	z-push-top.php
+REPLACE_PHP+=	backend/zarafa/listfolders.php
+REPLACE_PHP+=	tools/migrate-2.0.x-2.1.0.php
 
 SUBST_CLASSES+=		conf
 SUBST_STAGE.conf=	pre-configure
@@ -66,11 +62,11 @@ SUBST_FILES.conf=	${WRKDIR}/z-push.conf
 SUBST_VARS.conf=	ZPUSHDIR
 SUBST_MESSAGE.conf=	Fixing Z-push directory path for apache configuration.
 
-SUBST_CLASSES+=		state-dir
-SUBST_STAGE.state-dir=	pre-configure
-SUBST_FILES.state-dir=	config.php
-SUBST_VARS.state-dir=	ZPUSHSTATEDIR
-SUBST_MESSAGE.state-dir=Fixing Z-push state directory path.
+SUBST_CLASSES+=			state-dir
+SUBST_STAGE.state-dir=		pre-configure
+SUBST_FILES.state-dir=		config.php
+SUBST_VARS.state-dir=		ZPUSHSTATEDIR
+SUBST_MESSAGE.state-dir=	Fixing Z-push state directory path.
 
 post-extract:
 	${CP} ${FILESDIR}/z-push.conf ${WRKDIR}/z-push.conf
@@ -87,9 +83,9 @@ do-install:
 
 	cd ${WRKSRC} && pax -rwpam . ${DESTDIR}${ZPUSHDIR}
 
-.	for f in INSTALL LICENSE
-		${MV} ${DESTDIR}${ZPUSHDIR}/${f} ${DESTDIR}${DOCDIR}
-.	endfor
+.for f in INSTALL LICENSE
+	${MV} ${DESTDIR}${ZPUSHDIR}/${f} ${DESTDIR}${DOCDIR}
+.endfor
 
 	${LN} -sf ${ZPUSHDIR}/z-push-top.php	\
 		${DESTDIR}${PREFIX}/bin/z-push-top

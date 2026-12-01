@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.3 2025/12/03 12:15:40 adam Exp $
+
+BLAKE2s (sphinxcontrib_spelling-8.0.2.tar.gz) = 199523d7ae3fb4c944f625b3e97ac8184651a5289e3da12b747f556904107824
+SHA512 (sphinxcontrib_spelling-8.0.2.tar.gz) = 9e8a681ff04e959446fb6a294273609d62f17fa4deb5e38ab7b4965e1498dbbcb8faeeef654bfcd9689158bb7f952a031387c9469bf26aaef2d97df9e55b31ed
+Size (sphinxcontrib_spelling-8.0.2.tar.gz) = 30955 bytes

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 03:29:15 agc Exp $
+$NetBSD: distinfo,v 1.27 2026/08/12 08:52:51 adam Exp $
 
-SHA1 (pyobjc-framework-SyncServices-3.0.4.tar.gz) = 7656b1aae930790054117879a9d52a4b66a17044
-RMD160 (pyobjc-framework-SyncServices-3.0.4.tar.gz) = 0a712ce1f66378094f58c4a49eb1c913db5e9f0b
-SHA512 (pyobjc-framework-SyncServices-3.0.4.tar.gz) = f11889f4dc8a4446266303d48cf92958087065432e5996b8587fe98da5ff9193ab8a647b9b0b17b6472cb4a24f6e8817ae961b3e390d0fa96b31a3f980ce0ed9
-Size (pyobjc-framework-SyncServices-3.0.4.tar.gz) = 33934 bytes
+BLAKE2s (pyobjc_framework_syncservices-12.2.2.tar.gz) = 5c4d96741bf2c181a31762d263dc0367afb14ed55b619387a1dff05b2dc3ba17
+SHA512 (pyobjc_framework_syncservices-12.2.2.tar.gz) = 9f03fb232c8c37ddcb521cd005df1ee465e9db0b09c11dca45bbae4552950db15b6eea6baff984a06da70307ae97ccdc728becb82f3090d788d8d63f1e426154
+Size (pyobjc_framework_syncservices-12.2.2.tar.gz) = 35103 bytes

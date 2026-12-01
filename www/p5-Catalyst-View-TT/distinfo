@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.12 2016/01/18 03:49:08 mef Exp $
+$NetBSD: distinfo,v 1.16 2023/10/22 09:57:51 wen Exp $
 
-SHA1 (Catalyst-View-TT-0.44.tar.gz) = 5edf55ca9b73a89c01dbd82aee4f2e22d285801d
-RMD160 (Catalyst-View-TT-0.44.tar.gz) = 188e902f39868669168f489234fd67538c334590
-SHA512 (Catalyst-View-TT-0.44.tar.gz) = b3bd246b8286562c453d8b62d0d7c93fd220652309519fb3522cc08db067fe782627a1c4a8d2dd28fa2d993a75c80d14fccfcdd842336e12d3ed5a4c48756a22
-Size (Catalyst-View-TT-0.44.tar.gz) = 26933 bytes
+BLAKE2s (Catalyst-View-TT-0.46.tar.gz) = d0ecd435641640aa44a514d8e7c634beb39f1cd39654d19bfcc5a61183696f07
+SHA512 (Catalyst-View-TT-0.46.tar.gz) = 104f1637362d7ecfe0c35fc0457c188045daf9faa91cee826aa18da5bd10a065cadc9d11fe2c272d6d1e1953c2167d2faddef15ef08a85afa596a9ca31efd931
+Size (Catalyst-View-TT-0.46.tar.gz) = 33448 bytes

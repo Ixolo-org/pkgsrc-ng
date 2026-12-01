@@ -1,19 +1,18 @@
-# $NetBSD: Makefile,v 1.42 2016/07/09 06:38:32 wiz Exp $
+# $NetBSD: Makefile,v 1.53 2023/10/24 22:09:51 wiz Exp $
 
 DISTNAME=	teapop-0.3.8
-PKGREVISION=	15
+PKGREVISION=	24
 CATEGORIES=	mail
 MASTER_SITES=	# ftp://ftp.toontown.org/pub/teapop/
 
 MAINTAINER=	dawszy@arhea.net
-HOMEPAGE=	http://www.toontown.org/teapop/
+#HOMEPAGE=	http://www.toontown.org/teapop/
 COMMENT=	Yet another RFC1939 compliant POP3 server
 
 USE_TOOLS+=	perl:run
 
 GNU_CONFIGURE=		YES
 
-CONFIGURE_ARGS+=	--enable-flock
 CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR:Q}
 CONFIGURE_ARGS+=	--enable-piddir=${VARBASE}/run
 

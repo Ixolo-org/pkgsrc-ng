@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.40 2026/09/01 13:54:59 adam Exp $
+
+BLAKE2s (cachetools-7.1.8.tar.gz) = d2b594f2c9185a22e8f7a0affcc01496d70f9baf574974f6fdff1919c90b5924
+SHA512 (cachetools-7.1.8.tar.gz) = 702f07689e1f6a0fd7f2bd614d198f936df85408cc0ca8ef15b96cc4e35dfb0a511377f0a62f92e3b388162e9975e45fbadf0130679b175c2cea853ace531ecf
+Size (cachetools-7.1.8.tar.gz) = 40909 bytes

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2025/08/26 13:20:27 adam Exp $
+
+BLAKE2s (blurhash-1.1.5.tar.gz) = 1dd91c885abf155c996a3b1a9611cef1e34fd54f2985cdd573bf2cb113909523
+SHA512 (blurhash-1.1.5.tar.gz) = 84fef618a5bbb6b91a6e63665938e5b9c03a453dc1bd637863e2ffe560685b29a7a720309ebedb85a51db5686f8e22f6f399aeaede22b6578016e1d0ec410e63
+Size (blurhash-1.1.5.tar.gz) = 50859 bytes

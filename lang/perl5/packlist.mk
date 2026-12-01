@@ -1,4 +1,4 @@
-# $NetBSD: packlist.mk,v 1.19 2014/11/13 17:48:59 tron Exp $
+# $NetBSD: packlist.mk,v 1.25 2024/01/19 00:01:35 rillig Exp $
 #
 # This Makefile fragment is intended to be included by packages that
 # create packlist files.  This file is automatically included by
@@ -11,12 +11,16 @@
 #	When set to "yes" (the default), automatically generates the
 #	PLIST for the pkgsrc package from the Perl packlist.
 #
-# PERL5_PACKLIST_DIR	"install*arch" directory under which packlist
-#			files are installed; defaults to
-#			${PERL5_INSTALLVENDORARCH}.
+# PERL5_PACKLIST_DIR
+#	The "install*arch" directory under which packlist files are
+#	installed. Only needs to be overridden in very special cases.
 #
-# PERL5_PACKLIST	list of packlist files relative to
-#			${PERL5_PACKLIST_DIR}.
+#	Default: ${PERL5_INSTALLVENDORARCH}
+#
+# PERL5_PACKLIST
+#	The list of packlist files relative to ${PERL5_PACKLIST_DIR}.
+#
+#	Example: auto/Text/Trim/.packlist
 
 .if !defined(_PERL5_PACKLIST_MK)
 _PERL5_PACKLIST_MK=	# defined
@@ -24,7 +28,7 @@ _PERL5_PACKLIST_MK=	# defined
 .include "../../mk/bsd.prefs.mk"
 
 PERL5_USE_PACKLIST?=	yes
-.if !empty(PERL5_USE_PACKLIST:M[Yy][Ee][Ss])
+.if ${PERL5_USE_PACKLIST:tl} == yes
 # XXX: still experimental, but many packages already work
 #PERL5_PACKLIST?=	auto/${DISTNAME:C/-[0-9].*$//:C,-,/,g}/.packlist
 .endif
@@ -58,7 +62,7 @@ FILES_SUBST+=		PERL5_PACKLIST=${_PERL5_REAL_PACKLIST:Q}
 PERL5_PLIST_COMMENT_CMD= \
 	{ ${ECHO} "@comment The following lines are automatically generated"; \
 	  ${ECHO} "@comment from the installed .packlist files."; }
-PERL5_PLIST_FILES_CMD= \
+PERL5_PLIST_FILES_CMD=	\
 	{ ${CAT} ${_PERL5_PACKLIST}; for f in ${_PERL5_REAL_PACKLIST}; do ${TEST} ! -f "${DESTDIR}$$f" || ${ECHO} "$$f"; done; } \
 	| ${SED} -e "s,[ 	].*,," -e "s,/\\./,/,g" -e "s,${PREFIX}/,," \
 	| ${SORT} -u
@@ -91,7 +95,7 @@ _PERL5_PACKLIST_AWK_STRIP_DESTDIR=
 ###
 
 _PERL5_PACKLIST_MANPAGE_RE=	\
-  ^(\/[^ \/]*)+\/(man[1-9ln]\/[^ \/]*\.[1-9ln]|cat[1-9ln]\/[^ \/]*\.[0-9])$$
+	^(\/[^ \/]*)+\/(man[1-9ln]\/[^ \/]*\.[1-9ln]|cat[1-9ln]\/[^ \/]*\.[0-9])$$
 
 _PERL5_PACKLIST_AWK_STRIP_MANZ=						\
 	/${_PERL5_PACKLIST_MANPAGE_RE}\.gz/				\
@@ -121,5 +125,23 @@ perl-packlist:
 			$$file > $$file.new;				\
 		${MV} -f $$file.new $$file;				\
 	done
+
+_VARGROUPS+=	perl5-packlist
+_PKG_VARS.perl5-packlist= \
+	PERL5_USE_PACKLIST PERL5_PACKLIST
+_DEF_VARS.perl5-packlist= \
+	PERL5_PACKLIST_DESTDIR PERL5_PACKLIST_DIR \
+	INSTALL_TEMPLATES DEINSTALL_TEMPLATES \
+	PERL5_GENERATE_PLIST GENERATE_PLIST \
+	_PERL5_REAL_PACKLIST _PERL5_PACKLIST
+_USE_VARS.perl5-packlist= \
+	PERL5_INSTALLVENDORARCH DESTDIR PREFIX \
+	_MANZ
+_IGN_VARS.perl5-packlist= \
+	.CURDIR FILES_SUBST \
+	_PERL5_PACKLIST_AWK_* \
+	_PERL5_PACKLIST_MANPAGE_RE
+_SORTED_VARS.perl5-packlist= \
+	FILES_SUBST
 
 .endif	# _PERL5_PACKLIST_MK

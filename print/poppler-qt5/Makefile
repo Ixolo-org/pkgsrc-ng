@@ -1,36 +1,30 @@
-# $NetBSD: Makefile,v 1.9 2016/04/15 14:36:21 wiz Exp $
+# $NetBSD: Makefile,v 1.98 2026/09/02 19:04:11 wiz Exp $
 
-.include "../../print/poppler/Makefile.common"
+PKGNAME=	poppler-qt5-${POPPLER_VERS}
+PKGREVISION=	2
+COMMENT=	PDF rendering library (Qt5 wrapper)
 
-PKGNAME=		poppler-qt5-${POPPLER_VERS}
-COMMENT=		PDF rendering library (QT5 wrapper)
-MAINTAINER=		pkgsrc-users@NetBSD.org
+CMAKE_CONFIGURE_ARGS+=	-DBUILD_GTK_TESTS=OFF
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_GLIB=OFF
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_UTILS=OFF
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_CPP=OFF
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_QT5=ON
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_QT6=OFF
 
-GNU_CONFIGURE=		yes
-CONFIGURE_ARGS+=	--disable-cairo-output
-CONFIGURE_ARGS+=	--enable-poppler-qt5
-CONFIGURE_ARGS+=	--disable-poppler-qt4
-CONFIGURE_ARGS+=	--disable-gtk-test
-CONFIGURE_ARGS+=	--disable-utils
-CONFIGURE_ENV+=		MOCQT5=${QTDIR}/bin/moc
-
-USE_TOOLS+=		gmake
-
-BUILDLINK_API_DEPENDS.poppler+= poppler>=${POPPLER_VERS}
-.include "../../print/poppler/buildlink3.mk"
-
-PKGCONFIG_OVERRIDE+=	${WRKSRC}/poppler-qt5.pc.in
+PKGCONFIG_OVERRIDE+=	${WRKSRC}/poppler-qt5.pc.cmake
 
 INSTALLATION_DIRS+=	lib include/poppler lib/pkgconfig
 
-BUILD_DIRS=		qt5/src
-
-pre-build:
-	cd ${WRKSRC}/qt5/src && ${BUILD_MAKE_CMD}
+BUILD_DIRS=	qt5/src
+.include "../../print/poppler/Makefile.common"
 
 post-install:
-	${INSTALL_DATA} ${WRKSRC}/poppler-qt5.pc ${DESTDIR}${PREFIX}/lib/pkgconfig
+	${INSTALL_DATA} ${WRKSRC}/${CMAKE_BUILD_DIR}/poppler-qt5.pc \
+		${DESTDIR}${PREFIX}/lib/pkgconfig
 
+.include "../../devel/boost-headers/buildlink3.mk"
+BUILDLINK_API_DEPENDS.poppler+= poppler>=${POPPLER_VERS}
+.include "../../print/poppler/buildlink3.mk"
 .include "../../x11/qt5-qtbase/buildlink3.mk"
 .include "../../mk/pthread.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,23 +1,52 @@
-# $NetBSD: Makefile,v 1.120 2016/08/03 10:22:17 adam Exp $
-#
+# $NetBSD: Makefile,v 1.204 2026/09/02 19:04:08 wiz Exp $
 
-.include "../../print/evince/Makefile.common"
-PKGREVISION=	50
+DISTNAME=	evince-48.4
+PKGREVISION=	1
+CATEGORIES=	print gnome
+MASTER_SITES=	${MASTER_SITE_GNOME:=sources/evince/${PKGVERSION_NOREV:R}/}
+EXTRACT_SUFX=	.tar.xz
 
-COMMENT=		Document viewer
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://gitlab.gnome.org/GNOME/evince
+COMMENT=	Document viewer for multiple document formats
+LICENSE=	gnu-gpl-v2
+
+TOOL_DEPENDS+=	glib2-introspection-[0-9]*:../../devel/glib2-introspection
+
+USE_PKGLOCALEDIR=	yes
+USE_TOOLS=		itstool msgfmt pkg-config
+
+.include "../../mk/bsd.prefs.mk"
+
+# msgfmt: unknown option -- xml
+.if ${OPSYS} == "NetBSD"
+TOOLS_PLATFORM.msgfmt=
+.endif
 
 .include "options.mk"
 
-CONFIGURE_ARGS+=	--enable-comics
-CONFIGURE_ARGS+=	--disable-nautilus
+MESON_ARGS+=	-Dcomics=disabled
+MESON_ARGS+=	-Dgspell=disabled
+MESON_ARGS+=	-Dintrospection=true
+MESON_ARGS+=	-Dnautilus=false
+MESON_ARGS+=	-Dthumbnail_cache=disabled
 
-USE_TOOLS+=	gsed
-
+BUILDLINK_API_DEPENDS.glib2+=	glib2>=2.44.0
 .include "../../devel/glib2/schemas.mk"
+.include "../../devel/gobject-introspection/buildlink3.mk"
+BUILDLINK_API_DEPENDS.libhandy+=	libhandy>=1.5.0
+.include "../../devel/libhandy/buildlink3.mk"
+.include "../../devel/py-gi-docgen/buildlink3.mk"
+.include "../../graphics/adwaita-icon-theme/buildlink3.mk"
 .include "../../graphics/hicolor-icon-theme/buildlink3.mk"
-BUILDLINK_DEPMETHOD.libXt?=	build
-.include "../../x11/libXt/buildlink3.mk"
-.include "../../x11/libSM/buildlink3.mk"
-.include "../../x11/libICE/buildlink3.mk"
+BUILDLINK_API_DEPENDS.poppler+=	poppler>=23.12.0
+.include "../../print/poppler/buildlink3.mk"
+.include "../../sysutils/desktop-file-utils/desktopdb.mk"
+.include "../../sysutils/desktop-file-utils/buildlink3.mk"
+# PDF backend no longer requires libxml2 (others do)
+.include "../../textproc/libxml2/buildlink3.mk"
+BUILDLINK_API_DEPENDS.gtk3+=	gtk3+>=3.22.0
+.include "../../x11/gtk3/buildlink3.mk"
 
+.include "../../devel/meson/build.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.9 2016/01/17 03:50:11 mef Exp $
+$NetBSD: distinfo,v 1.12 2026/08/27 11:36:34 wen Exp $
 
-SHA1 (Catalyst-Plugin-Session-Store-DBIC-0.14.tar.gz) = c4bb9ced6064869a1c2e3b06a61daf07462f8566
-RMD160 (Catalyst-Plugin-Session-Store-DBIC-0.14.tar.gz) = aac4d8903bf047f4ee70b9b39a0e918deeba59f0
-SHA512 (Catalyst-Plugin-Session-Store-DBIC-0.14.tar.gz) = 0cdbb8d8f1cacc931fd37432fab07f18e3d7edaa0d4305b50486df63ab799ffc977bae7144f83947a0ee72eca7ae3d195a64ee60f5293f96d2b46c0baad0b88a
-Size (Catalyst-Plugin-Session-Store-DBIC-0.14.tar.gz) = 9898 bytes
+BLAKE2s (Catalyst-Plugin-Session-Store-DBIC-0.15.tar.gz) = 162a686ff560a1547c5af6d8461898b615391cf5d63ddb0b082ded8083a91b19
+SHA512 (Catalyst-Plugin-Session-Store-DBIC-0.15.tar.gz) = c0a5208d9d2e6a50822ac86cfbe7961373a2d7ffba53cfcd6da9f3b1bc39eb97004480262f6cb017646474ddeb32b8622b7d0069d3dc9a842ea73ed5d92f4bc6
+Size (Catalyst-Plugin-Session-Store-DBIC-0.15.tar.gz) = 16803 bytes

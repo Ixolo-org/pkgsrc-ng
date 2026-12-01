@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.9 2016/07/09 06:38:37 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.15 2026/02/14 08:31:50 wiz Exp $
 
 DISTNAME=	topless-1.52
-PKGREVISION=	5
+PKGREVISION=	10
 CATEGORIES=	misc sysutils
 MASTER_SITES=	http://people.freebsd.org/~daichi/src/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://bloghome.lovepeers.org/daymemo2/files/2005/0613/topless.html
+#HOMEPAGE=	http://bloghome.lovepeers.org/daymemo2/files/2005/0613/topless.html
 COMMENT=	Display command output on the whole screen like ``top''
 LICENSE=	2-clause-bsd
 

@@ -1,23 +1,26 @@
-# $NetBSD: Makefile,v 1.39 2016/01/23 05:56:39 zafer Exp $
+# $NetBSD: Makefile,v 1.43 2025/03/09 07:45:07 pho Exp $
 
 DISTNAME=	hpack79src
 PKGNAME=	hpack-0.79
 PKGREVISION=	2
 CATEGORIES=	archivers
 MASTER_SITES=	ftp://ftp.csc.fi/index/crypt/archive/idea.sec.dsi.unimi.it/code/
+DIST_SUBDIR=	${PKGNAME_NOREV}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 COMMENT=	Multi-System Archiver with open keys PGP-based security
 
-CRYPTO=		yes
+CONFLICTS+=	hs-hpack-[0-9]*	# devel/hs-hpack
 
-DIST_SUBDIR=	${PKGNAME_NOREV}
 WRKSRC=		${WRKDIR}
 MAKE_FILE=	makefile
 MAKE_FLAGS+=	CFLAGS=${HPACK_CFLAGS:Q} CMDL=${HPACK_LDFLAGS:Q}
 BUILD_TARGET=	hpack
+USE_LANGUAGES=	c
 
 .include "../../mk/bsd.prefs.mk"
+
+CFLAGS+=	-std=gnu89
 
 .if ${OPSYS} == "Linux"
 HPACK_CFLAGS=	-DLINUX

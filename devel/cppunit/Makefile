@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.25 2013/11/29 16:52:12 wiz Exp $
+# $NetBSD: Makefile,v 1.34 2023/12/30 01:22:35 zafer Exp $
 
-DISTNAME=	cppunit-1.13.2
+DISTNAME=	cppunit-1.15.1
 CATEGORIES=	devel
-MASTER_SITES=	http://dev-www.libreoffice.org/src/
+MASTER_SITES=	https://dev-www.libreoffice.org/src/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.freedesktop.org/wiki/Software/cppunit
+HOMEPAGE=	https://www.freedesktop.org/wiki/Software/cppunit
 COMMENT=	C++ unit testing framework
 LICENSE=	gnu-lgpl-v2.1
 
@@ -14,14 +14,11 @@ USE_LIBTOOL=		yes
 USE_TOOLS+=		gmake
 GNU_CONFIGURE=		yes
 
+USE_CXX_FEATURES+=	c++11
+
+CONFIGURE_ARGS+=	--disable-werror
+
 PKGCONFIG_OVERRIDE=	cppunit.pc.in
 
-SUBST_CLASSES+=		rpath
-SUBST_SED.rpath=	-e s';-L@libdir@;${COMPILER_RPATH_FLAG}@libdir@ -L@libdir@;g'
-SUBST_FILES.rpath=	cppunit-config.in
-SUBST_STAGE.rpath=	pre-configure
-SUBST_MESSAGE.rpath=	Adding rpath to cppunit-config.
-
 .include "options.mk"
-
 .include "../../mk/bsd.pkg.mk"

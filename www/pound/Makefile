@@ -1,19 +1,20 @@
-# $NetBSD: Makefile,v 1.12 2016/03/05 11:29:39 jperkin Exp $
+# $NetBSD: Makefile,v 1.21 2026/09/02 19:05:01 wiz Exp $
 
-DISTNAME=	Pound-2.7f
-PKGNAME=	${DISTNAME:S/Pound/pound/}
+DISTNAME=	pound-4.23
 PKGREVISION=	1
 CATEGORIES=	www
-MASTER_SITES=	http://www.apsis.ch/pound/
-EXTRACT_SUFX=	.tgz
+MASTER_SITES=	${MASTER_SITE_GITHUB:=graygnuorg/}
+GITHUB_TAG=	v${PKGVERSION_NOREV}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.apsis.ch/pound/
-COMMENT=	Reverse proxy, load balancer and HTTPS front-end
+HOMEPAGE=	https://github.com/graygnuorg/pound
+COMMENT=	Light-weight reverse proxy, load balancer and HTTPS front-end for Web servers
 LICENSE=	gnu-gpl-v3
 
 GNU_CONFIGURE=		yes
-CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR:Q}
+USE_LIBTOOL=		yes
+INFO_FILES=		yes
+CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR}
 USE_FEATURES.openssl=	threads
 
 RCD_SCRIPTS=		pound
@@ -21,10 +22,24 @@ RCD_SCRIPTS=		pound
 SUBST_CLASSES=		config
 SUBST_MESSAGE.config=	Fixing path to default config file.
 SUBST_STAGE.config=	post-build
-SUBST_FILES.config=	pound.8
-SUBST_SED.config=	-e "s,/usr/local/etc/,"${PKG_SYSCONFDIR:Q}"/,g"
+SUBST_FILES.config=	doc/pound.8
+SUBST_SED.config=	-e "s,/usr/local/etc/,"${PKG_SYSCONFDIR}"/,g"
 
-.include "../../devel/pcre/buildlink3.mk"
+USE_TOOLS+=		autoconf automake autoreconf makeinfo perl
+
+TEXINFO_REQD+=		7.0
+
+LUA_VERSIONS_ACCEPTED=	54 53
+.include "../../lang/lua/luaversion.mk"
+
+# from 'bootstrap'
+pre-configure:
+	cd ${WRKSRC} && \
+	perl md2txt.pl -l 4 README.md > README && \
+	autoreconf -fiv
+
+.include "../../devel/pcre2/buildlink3.mk"
+.include "../../lang/lua/buildlink3.mk"
 .include "../../security/openssl/buildlink3.mk"
 CONFIGURE_ARGS+=	--with-ssl=${SSLBASE}
 .include "../../mk/pthread.buildlink3.mk"

@@ -1,10 +1,9 @@
-# $NetBSD: Makefile,v 1.15 2015/10/18 03:58:31 tsutsui Exp $
+# $NetBSD: Makefile,v 1.21 2026/07/04 08:27:42 wiz Exp $
 
 CANNA_MODULE=	canuum
+PKGREVISION=	2
 
 .include "../../inputmethod/canna/Makefile.common"
-
-MAINTAINER=		pkgsrc-users@NetBSD.org
 
 INSTALLATION_DIRS=	${PKGMANDIR}/ja_JP.EUC/man1
 
@@ -12,19 +11,14 @@ CONFIGURE_DIRS=		${WRKSRC}/canuum
 
 INSTALL_MAKE_FLAGS+=	INSTUGIDFLAGS=
 
+# XXX
+# canuum determines whether to use TERMCAP or TERMINFO by configure script,
+# but Imakefile cannot use library names checked by the configure because
+# the ${CONFIGURE_CMD} is invoked via Makefile generated from Imakefile.
+# Force canuum's imake-side terminal library choice to match pkgsrc's
+# curses framework so that proper TERMCAP_LIB is used here.
 .include "../../mk/curses.buildlink3.mk"
-SUBST_CLASSES+=		fix_curs
-SUBST_STAGE.fix_curs=	post-patch
-SUBST_MESSAGE.fix_curs=	Fixing curses
-SUBST_FILES.fix_curs+=	canuum/Imakefile
-SUBST_SED.fix_curs+=	-e 's/TERMCAP_LIB = .*/TERMCAP_LIB = -l'${BUILDLINK_LIBNAME.curses}'/g'
+IMAKEOPTS+=	-DTermcapLibrary=-l${BUILDLINK_LIBNAME.curses}
 
 .include "../../inputmethod/canna-lib/buildlink3.mk"
-
-pre-configure:
-	${CP} ${PKGSRCDIR}/mk/gnu-config/config.guess ${WRKSRC}/canuum
-	${CP} ${PKGSRCDIR}/mk/gnu-config/config.sub ${WRKSRC}/canuum
-	${LN} -fs ${WRKSRC}/cannaconf.h ${WRKSRC}/canuum
-	${LN} -fs ${WRKSRC}/canna/ccompat.h ${WRKSRC}/canuum
-
 .include "../../mk/bsd.pkg.mk"

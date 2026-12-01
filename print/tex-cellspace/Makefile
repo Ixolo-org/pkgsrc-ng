@@ -1,10 +1,11 @@
-# $NetBSD: Makefile,v 1.2 2016/01/30 03:26:10 markd Exp $
+# $NetBSD: Makefile,v 1.8 2026/03/29 01:33:46 markd Exp $
 
 DISTNAME=	cellspace
-PKGNAME=	tex-${DISTNAME}-1.6
-TEXLIVE_REV=	15878
+PKGNAME=	tex-${DISTNAME}-1.9.1a
+TEXLIVE_REV=	77682
 
 MAINTAINER=	minskim@NetBSD.org
+HOMEPAGE=	https://ctan.org/pkg/cellspace
 COMMENT=	Ensure minimal spacing of table cells
 LICENSE=	lppl-1.3c
 

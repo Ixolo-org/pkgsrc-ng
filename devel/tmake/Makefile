@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.19 2016/07/09 06:38:13 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.27 2022/06/28 11:33:44 wiz Exp $
 
 DISTNAME=	tmake-1.13
-PKGREVISION=	5
+PKGREVISION=	10
 CATEGORIES=	devel
-MASTER_SITES=	ftp://ftp.qtsoftware.com/freebies/tmake/
+MASTER_SITES=	# ftp://ftp.qtsoftware.com/freebies/tmake/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.qtsoftware.com/developer/downloads/qt/freebies/
+#HOMEPAGE=	http://www.qtsoftware.com/developer/downloads/qt/freebies/
 COMMENT=	Cross-platform Makefile Tool
 
 USE_TOOLS+=	perl:run
@@ -20,14 +19,14 @@ INSTALLATION_DIRS=	bin
 SUBST_CLASSES+=		tmake
 SUBST_STAGE.tmake=	do-build
 SUBST_FILES.tmake=	bin/tmake
-SUBST_SED.tmake+=	-e 's;@TMAKEPATH@;'${TMAKEPATH:Q}';g'
+SUBST_VARS.tmake=	TMAKEPATH
 
 SUBST_CLASSES+=		tmakeconf
 SUBST_STAGE.tmakeconf=	do-build
 SUBST_FILES.tmakeconf=	lib/netbsd-g++/tmake.conf
-SUBST_SED.tmakeconf=	-e 's;@LOCALBASE@;${LOCALBASE};g'
-SUBST_SED.tmakeconf+=	-e 's;@X11BASE@;${X11BASE};g'
-SUBST_SED.tmakeconf+=	-e 's;@GLBASE@;${GLBASE};g'
+SUBST_VARS.tmakeconf=	LOCALBASE
+SUBST_VARS.tmakeconf+=	X11BASE
+SUBST_VARS.tmakeconf+=	GLBASE
 
 REPLACE_PERL+=		bin/tmake bin/progen
 

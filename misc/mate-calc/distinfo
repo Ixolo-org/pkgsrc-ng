@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.10 2022/11/27 05:00:44 gutteridge Exp $
+
+BLAKE2s (mate-calc-1.26.0.tar.xz) = 209ba8607ab3b0624e9cd9f73996374989d89e3c9a600874862ae8082f00a75f
+SHA512 (mate-calc-1.26.0.tar.xz) = 142c496f8fcf1180f28e02b6a5d6d31ff00b7751783415c7d18e4086e316ca7d23ed0da0f9ecc0705773eb5e01f21e639f15d475aa1da1a7b5b03742ba45cb2f
+Size (mate-calc-1.26.0.tar.xz) = 983272 bytes

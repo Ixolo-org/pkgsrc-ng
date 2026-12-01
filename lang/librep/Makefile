@@ -1,14 +1,17 @@
-# $NetBSD: Makefile,v 1.63 2015/06/22 16:22:21 jperkin Exp $
+# $NetBSD: Makefile,v 1.69 2025/09/30 14:29:17 gutteridge Exp $
 #
 
-DISTNAME=		librep-0.92.3
+DISTNAME=		librep_0.92.7
+PKGNAME=		${DISTNAME:S/_/-/}
+PKGREVISION=		3
 CATEGORIES=		lang devel
-MASTER_SITES=		http://download.tuxfamily.org/librep/
-EXTRACT_SUFX=		.tar.bz2
+MASTER_SITES=		https://www.aydogan.net/distfiles/lang/
+EXTRACT_SUFX=		.tar.xz
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
 HOMEPAGE=		http://sawfish.wikia.com/
 COMMENT=		Emacs Lisp-like runtime library, interpreter, compiler and VM
+LICENSE=		gnu-gpl-v2
 
 USE_TOOLS+=		gmake makeinfo gzip
 USE_LIBTOOL=		yes
@@ -23,10 +26,6 @@ CONFIGURE_ARGS+=	--with-gmp
 CONFIGURE_ARGS+=	--enable-static
 
 .include "../../mk/bsd.prefs.mk"
-
-.if ${MACHINE_ARCH} == "x86_64"
-CONFIGURE_ARGS+=	--with-stack-direction=-1
-.endif
 
 REPLACE_INTERPRETER+=	rep
 REPLACE.rep.old=	.*/bin/rep

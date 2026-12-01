@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2025/02/08 08:12:35 mef Exp $
+
+BLAKE2s (R/textshaping_1.0.0.tar.gz) = ed9cca654d9f95bc39784a6b3f582f49bdd924ef989a20377c648b58a7795ea9
+SHA512 (R/textshaping_1.0.0.tar.gz) = 1ab864aaa843f10dddd0159bd07d15848a8de958b16342e52e38ac9d8f623fe1f6cb27ef38cc1f0744735fe37eaaf70c33b8de5eefeaada0eefb604af7eac6dd
+Size (R/textshaping_1.0.0.tar.gz) = 75510 bytes

@@ -1,4 +1,4 @@
-# $NetBSD: options.mk,v 1.2 2011/06/11 18:49:31 shattered Exp $
+# $NetBSD: options.mk,v 1.4 2023/09/06 16:00:15 vins Exp $
 
 PKG_OPTIONS_VAR=	PKG_OPTIONS.screen
 
@@ -10,19 +10,19 @@ PKG_SUPPORTED_OPTIONS=		# undef
 .include "../../mk/bsd.options.mk"
 
 ###
-### Override the default curses implemenation
+### Override the default curses implementation
 ###
 .if !empty(PKG_OPTIONS:Mcurses)
 CURSES_DEFAULT=	curses
 .endif
 
 .if !empty(PKG_OPTIONS:Mncurses)
-CURSES_DEFAULT=	ncurses
+CURSES_DEFAULT=		ncurses
 CONFIGURE_ARGS+=	--enable-colors256
 .endif
 
 .if !empty(PKG_OPTIONS:Mpdcurses)
-CURSES_DEFAULT=	pdcurses
+CURSES_DEFAULT=		pdcurses
 CONFIGURE_ARGS+=	--enable-colors256
 .endif
 

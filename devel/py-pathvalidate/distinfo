@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2025/07/15 18:31:32 adam Exp $
+
+BLAKE2s (pathvalidate-3.3.1.tar.gz) = 3e5fd37f5113ad786327201368d3910950c72efebc7111d6c17e08029dc63f1e
+SHA512 (pathvalidate-3.3.1.tar.gz) = c3a318207825350e76744b0917a26226555dd25233389394e49c0e07fd8e15bffa43bbd2d83482b839ba905618dd8bec0409c0d60af13bd3c9abe25605b5268d
+Size (pathvalidate-3.3.1.tar.gz) = 63262 bytes

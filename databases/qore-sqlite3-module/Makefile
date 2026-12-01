@@ -1,9 +1,11 @@
-# $NetBSD: Makefile,v 1.7 2016/08/07 11:44:42 nros Exp $
+# $NetBSD: Makefile,v 1.46 2026/01/07 08:46:21 wiz Exp $
 
-DISTNAME=	qore-sqlite3-module-1.0.1
-PKGREVISION=	9
+DISTNAME=	qore-sqlite3-module-1.0.2
+PKGREVISION=	18
 CATEGORIES=	databases
-MASTER_SITES=   ${MASTER_SITE_SOURCEFORGE:=qore/}
+MASTER_SITES=	${MASTER_SITE_GITHUB:=qorelanguage/}
+GITHUB_PROJECT=	module-sqlite3
+GITHUB_RELEASE=	v${PKGVERSION_NOREV}
 
 MAINTAINER=	nros@NetBSD.org
 HOMEPAGE=	http://www.qore.org/
@@ -12,10 +14,11 @@ LICENSE=	gnu-lgpl-v2.1
 
 GNU_CONFIGURE=	yes
 USE_LIBTOOL=	yes
-USE_LANGUAGES=	c c++
+USE_LANGUAGES=	c c++11
 PTHREAD_OPTS+=	native
 
-CONFIGURE_ARGS+=--with-sqlite3=${BUILDLINK_PREFIX.sqlite3}
+CONFIGURE_ARGS+=	--with-sqlite3=${BUILDLINK_PREFIX.sqlite3}
+CONFIGURE_ARGS+=	--with-libsuffix=""
 
 INSTALLATION_DIRS+=     share/doc/${PKGBASE}
 post-install:

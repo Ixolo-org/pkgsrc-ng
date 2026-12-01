@@ -1,0 +1,35 @@
+# $NetBSD: Makefile,v 1.51.2.2 2026/11/11 20:31:52 maya Exp $
+
+DISTNAME=	senpai-0.5.0
+PKGREVISION=	7
+CATEGORIES=	chat
+MASTER_SITES=	${MASTER_SITE_GITHUB:=delthas/}
+GITHUB_TAG=	v${PKGVERSION_NOREV}
+
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://git.sr.ht/~delthas/senpai/
+COMMENT=	Modern terminal IRC client
+LICENSE=	isc
+
+TOOL_DEPENDS+=		scdoc-[0-9]*:../../textproc/scdoc
+
+INSTALLATION_DIRS=	bin ${PKGMANDIR}/man1 ${PKGMANDIR}/man5
+GO_BUILD_PATTERN=	./...
+
+do-install:
+	${INSTALL_PROGRAM} ${WRKDIR}/.gopath/bin/senpai \
+		${DESTDIR}${PREFIX}/bin
+
+# Generate manpages and install them
+post-install:
+	scdoc < ${WRKSRC}/doc/senpai.1.scd > ${WRKSRC}/doc/senpai.1
+	scdoc < ${WRKSRC}/doc/senpai.5.scd > ${WRKSRC}/doc/senpai.5
+	${INSTALL_MAN} ${WRKSRC}/doc/senpai.1 \
+		${DESTDIR}${PREFIX}/${PKGMANDIR}/man1/senpai.1
+	${INSTALL_MAN} ${WRKSRC}/doc/senpai.5 \
+		${DESTDIR}${PREFIX}/${PKGMANDIR}/man5/senpai.5
+
+.include "go-modules.mk"
+
+.include "../../lang/go/go-module.mk"
+.include "../../mk/bsd.pkg.mk"

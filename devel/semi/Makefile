@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.36 2015/11/25 12:49:46 jperkin Exp $
+# $NetBSD: Makefile,v 1.40 2023/12/24 14:24:52 zafer Exp $
 #
 
 DISTNAME=	semi-1.14.6
 PKGNAME=	${EMACS_PKGNAME_PREFIX}${DISTNAME}
-PKGREVISION=	7
+PKGREVISION=	8
 CATEGORIES=	devel
-MASTER_SITES=	http://www.kanji.zinbun.kyoto-u.ac.jp/~tomo/comp/emacsen/lisp/semi/semi-1.14-for-flim-1.14/
+MASTER_SITES=	#
 
 # This fix will be unnecessary for the next release.
 PATCH_SITES=		${MASTER_SITE_LOCAL}
@@ -17,7 +17,7 @@ HOMEPAGE=	http://git.chise.org/elisp/semi/
 COMMENT=	Emacs lisp library to provide MIME feature
 LICENSE=	gnu-gpl-v2 OR gnu-gpl-v3
 
-BUILD_DEPENDS+=	qkc-[0-9]*:../../converters/qkc
+TOOL_DEPENDS+=	qkc-[0-9]*:../../converters/qkc
 
 INSTALLATION_DIRS+=	${EMACS_LISPPREFIX:C|^${PREFIX}/||}/semi \
 			${EMACS_INFOPREFIX:C|^${PREFIX}/||}
@@ -29,8 +29,8 @@ MAKEFLAGS=	${MAKEFLAGS.${EMACS_FLAVOR}}
 USE_TOOLS+=	makeinfo
 INFO_FILES=	yes
 
-EMACS_MODULES=	base
-EMACS_BUILDLINK=# defined
+EMACS_MODULES=		base
+EMACS_BUILDLINK=	# defined
 
 BUILD_TARGET.emacs=	elc
 BUILD_TARGET.xemacs=	package

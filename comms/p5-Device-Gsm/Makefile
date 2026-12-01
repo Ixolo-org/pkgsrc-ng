@@ -1,13 +1,14 @@
-# $NetBSD: Makefile,v 1.33 2016/07/24 23:30:13 wen Exp $
+# $NetBSD: Makefile,v 1.44 2026/07/16 19:01:28 wiz Exp $
 #
 
 DISTNAME=	Device-Gsm-1.61
 PKGNAME=	p5-${DISTNAME}
+PKGREVISION=	10
 CATEGORIES=	comms perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Device/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Device-Gsm/
+HOMEPAGE=	https://metacpan.org/release/Device-Gsm
 COMMENT=	Perl module to interface GSM cellular / modems
 LICENSE=	${PERL5_LICENSE}
 

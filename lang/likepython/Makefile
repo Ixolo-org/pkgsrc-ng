@@ -1,10 +1,10 @@
-# $NetBSD: Makefile,v 1.6 2014/05/17 16:10:46 wiz Exp $
+# $NetBSD: Makefile,v 1.12 2025/06/16 16:43:44 ryoon Exp $
 #
 
-VER=            0.1
-DISTNAME=       likepython_${VER}
-PKGNAME=        likepython-${VER}
-PKGREVISION=	2
+VER=		0.1
+DISTNAME=	likepython_${VER}
+PKGNAME=	likepython-${VER}
+PKGREVISION=	6
 
 CATEGORIES=	lang
 MASTER_SITES=	http://www.staringispolite.com/likepython/
@@ -15,9 +15,9 @@ HOMEPAGE=	http://www.staringispolite.com/likepython/
 COMMENT=	OMG! It's like Python, but like, you know, casual!
 LICENSE=	mit
 
-WRKSRC=		${WRKDIR} # More than one possibility -- please check manually.
+WRKSRC=		${WRKDIR}
 
-REPLACE_PYTHON=  likepython
+REPLACE_PYTHON=	likepython
 
 SUBST_CLASSES+=			fix-runt-interp
 SUBST_STAGE.fix-runt-interp=	pre-configure
@@ -26,7 +26,7 @@ SUBST_FILES.fix-runt-interp=	likepython
 SUBST_SED.fix-runt-interp=	-e '/call/s,python,${PYTHONBIN},g'
 
 
-NO_BUILD=      		yes
+NO_BUILD=		yes
 
 INSTALLATION_DIRS=	bin share/examples/likepython share/doc/likepython
 

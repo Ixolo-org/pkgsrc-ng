@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2016/08/21 21:22:06 markd Exp $
+$NetBSD: distinfo,v 1.20 2024/06/07 23:55:46 markd Exp $
 
-SHA1 (knewstuff-5.25.0.tar.xz) = dd8e3b46ec2921fb545df8d45d6adf429d154551
-RMD160 (knewstuff-5.25.0.tar.xz) = ac8be7cdce73ae22686df3c2a05725441228a35f
-SHA512 (knewstuff-5.25.0.tar.xz) = 050f2b581d969b855be304106fbdd487968fd8c750a808a178cb4f8138556cde17e2f12445731aad655d3303b393b653edb67f084de634abe171705046454d8d
-Size (knewstuff-5.25.0.tar.xz) = 862340 bytes
+BLAKE2s (knewstuff-5.116.0.tar.xz) = 783b77e878ba8b79ddbb8214966967a9a434f2e9bfe032e3198bfd0ad689789b
+SHA512 (knewstuff-5.116.0.tar.xz) = c66f8905c622964a81609d384ea64c0614714b4d760ee908e2efcdaab4ef146fc2af099625e81b83c2e43e4f97a0f5960dae345cbf9d8453a15b465536c06152
+Size (knewstuff-5.116.0.tar.xz) = 3359252 bytes

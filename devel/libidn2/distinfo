@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.15 2024/02/10 16:39:00 wiz Exp $
+
+BLAKE2s (libidn2-2.3.7.tar.gz) = 1d6c72799ebf230e86b4fcc6f4907aeced8a97d07ed30e2ffa97def50fcafe4d
+SHA512 (libidn2-2.3.7.tar.gz) = eab5702bc0baed45492f8dde43a4d2ea3560ad80645e5f9e0cfa8d3b57bccd7fd782d04638e000ba07924a5d9f85e760095b55189188c4017b94705bef9b4a66
+Size (libidn2-2.3.7.tar.gz) = 2155214 bytes

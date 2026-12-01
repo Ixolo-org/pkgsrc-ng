@@ -1,5 +1,4 @@
-# $NetBSD: Makefile,v 1.15 2016/02/02 20:32:18 fhajny Exp $
-#
+# $NetBSD: Makefile,v 1.18 2026/01/01 09:28:20 wiz Exp $
 
 DISTNAME=	tokyocabinet-java-1.24
 PKGNAME=	java-${DISTNAME:S/-java//}
@@ -7,7 +6,7 @@ CATEGORIES=	databases
 MASTER_SITES=	${HOMEPAGE:S/javadoc/javapkg/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://fallabs.com/tokyocabinet/javadoc/
+HOMEPAGE=	https://dbmx.net/tokyocabinet/
 COMMENT=	Java binding of Tokyo Cabinet
 LICENSE=	gnu-lgpl-v2.1
 
@@ -17,6 +16,8 @@ USE_LANGUAGES=	c
 MAKE_ENV+=	INCLUDEDIR=${BUILDLINK_PREFIX.tokyocabinet}/include
 
 TEST_TARGET=	check
+
+PKG_JVMS_ACCEPTED=	openjdk8
 
 CPPFLAGS.SunOS+=	-D__EXTENSIONS__
 

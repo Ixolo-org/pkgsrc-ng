@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 00:08:44 agc Exp $
+$NetBSD: distinfo,v 1.9 2026/07/06 12:36:09 gdt Exp $
 
-SHA1 (proj-pdf-docs.tar.gz) = c83a154ac00058fba5097eb39cfc8d27706be4d8
-RMD160 (proj-pdf-docs.tar.gz) = 9424d98c27690b089ad083c03f5134c2598cf09a
-SHA512 (proj-pdf-docs.tar.gz) = 51d998163701ad5a23a94f940809c7e4bddad30178be6100c18248b07c492be549b15369e8b82718b9d252d9880eeb3a74be333a3d470773294389dca8b96f05
-Size (proj-pdf-docs.tar.gz) = 6918448 bytes
+BLAKE2s (proj-doc-9.8.1.pdf) = e9d4bdeacbd0cab31f3035ca55f44205a6378ba98c9c465db3538ff41696feb4
+SHA512 (proj-doc-9.8.1.pdf) = 6b191a48eb09483cce085bb2b8ff04609bbfaf450576c3fee1a34188b2fe9f62f2ba9b03131f2e3dd99fb95e88da64b6a863eb7a667ee938860ebcfd72e625fa
+Size (proj-doc-9.8.1.pdf) = 48630679 bytes

@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.31 2012/10/06 11:54:59 asau Exp $
+# $NetBSD: Makefile,v 1.34 2025/11/17 11:00:53 wiz Exp $
 #
 
 DISTNAME=		xblast-2.10.4
@@ -13,7 +13,7 @@ DISTFILES=		${DISTNAME}${EXTRACT_SUFX} \
 			sounds${EXTRACT_SUFX}
 
 MAINTAINER=		dsainty@NetBSD.org
-HOMEPAGE=		http://xblast.sourceforge.net/
+HOMEPAGE=		https://xblast.sourceforge.net/
 COMMENT=		2-6 player kill the other guy with bombs game. A real blast!
 LICENSE=		gnu-gpl-v2 # or later
 

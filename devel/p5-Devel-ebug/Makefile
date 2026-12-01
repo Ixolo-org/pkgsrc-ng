@@ -1,12 +1,13 @@
-# $NetBSD: Makefile,v 1.13 2016/08/19 13:18:59 mef Exp $
+# $NetBSD: Makefile,v 1.29 2026/07/16 19:02:21 wiz Exp $
 
-DISTNAME=	Devel-ebug-0.57
+DISTNAME=	Devel-ebug-0.64
 PKGNAME=	p5-${DISTNAME}
+PKGREVISION=	5
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Devel/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Devel-ebug/
+HOMEPAGE=	https://metacpan.org/release/Devel-ebug
 COMMENT=	Simple, extensible Perl 5 debugger
 LICENSE=	${PERL5_LICENSE}
 
@@ -18,12 +19,15 @@ DEPENDS+=	p5-String-Koremutake-[0-9]*:../../textproc/p5-String-Koremutake
 DEPENDS+=	p5-YAML-Syck>=0.85:../../textproc/p5-YAML-Syck
 
 # for test target
-BUILD_DEPENDS+=	p5-Test-Expect-[0-9]*:../../devel/p5-Test-Expect
+TOOL_DEPENDS+=	p5-Test-Expect-[0-9]*:../../devel/p5-Test-Expect
+TOOL_DEPENDS+=	p5-Test-Pod-[0-9]*:../../devel/p5-Test-Pod
+TOOL_DEPENDS+=	p5-YAML-[0-9]*:../../textproc/p5-YAML
+TOOL_DEPENDS+=	p5-Module-Pluggable-[0-9]*:../../devel/p5-Module-Pluggable
 
 USE_LANGUAGES=		# empty
 PERL5_MODULE_TYPE=	Module::Install
 PERL5_PACKLIST=		auto/Devel/ebug/.packlist
-REPLACE_PERL+=	bin/ebug bin/ebug_backend_perl
+REPLACE_PERL+=		bin/ebug bin/ebug_backend_perl
 
 .include "../../lang/perl5/module.mk"
 .include "../../mk/bsd.pkg.mk"

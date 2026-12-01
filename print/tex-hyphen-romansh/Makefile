@@ -1,16 +1,15 @@
-# $NetBSD: Makefile,v 1.3 2016/07/10 10:34:16 rillig Exp $
+# $NetBSD: Makefile,v 1.11 2026/03/26 08:07:46 markd Exp $
 
 DISTNAME=	hyphen-romansh
-PKGNAME=	tex-${DISTNAME}-2016
-PKGREVISION=	1
-TEXLIVE_REV=	40340
+PKGNAME=	tex-${DISTNAME}-2026
+TEXLIVE_REV=	78069
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 COMMENT=	Romansh hyphenation patterns
 LICENSE=	lppl-1.3c
 
-DEPENDS+=	tex-hyphen-base-[0-9]*:../../print/tex-hyphen-base
 DEPENDS+=	tex-hyph-utf8-[0-9]*:../../print/tex-hyph-utf8
+DEPENDS+=	tex-hyphen-base-[0-9]*:../../print/tex-hyphen-base
 
 TEX_HYPHEN_DAT+=	romansh loadhyph-rm.tex
 TEX_HYPHEN_DEF+=	\\addlanguage{romansh}{loadhyph-rm.tex}{}{2}{2}

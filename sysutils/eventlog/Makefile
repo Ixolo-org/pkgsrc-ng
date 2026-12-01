@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.3 2014/10/09 14:06:57 wiz Exp $
+# $NetBSD: Makefile,v 1.5 2025/12/10 08:11:35 wiz Exp $
 
 VERS=		0.2.12
 DISTNAME=	eventlog_${VERS}
 PKGNAME=	eventlog-${VERS}
 CATEGORIES=	sysutils
-MASTER_SITES=	http://www.balabit.com/downloads/files/syslog-ng/open-source-edition/3.2.4/source/
+MASTER_SITES=	#
 WRKSRC=		${WRKDIR}/${PKGNAME}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.balabit.com/network-security/syslog-ng/
+#HOMEPAGE=	http://www.balabit.com/network-security/syslog-ng/
 COMMENT=	Support library for syslog-ng
 LICENSE=	modified-bsd
 

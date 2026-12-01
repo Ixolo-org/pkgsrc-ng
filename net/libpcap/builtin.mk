@@ -1,12 +1,12 @@
-# $NetBSD: builtin.mk,v 1.17 2011/01/29 21:17:48 markd Exp $
+# $NetBSD: builtin.mk,v 1.20 2023/01/16 08:17:30 adam Exp $
 
 BUILTIN_PKG:=	libpcap
 
 .include "../../mk/bsd.fast.prefs.mk"
 
-BUILTIN_FIND_FILES_VAR:=	H_LIBPCAP
-BUILTIN_FIND_FILES.H_LIBPCAP=	/usr/include/pcap/pcap.h
-BUILTIN_FIND_FILES.H_LIBPCAP+=	/usr/include/pcap.h
+BUILTIN_FIND_HEADERS_VAR:=		H_LIBPCAP
+BUILTIN_FIND_HEADERS.H_LIBPCAP=		pcap/pcap.h
+BUILTIN_FIND_HEADERS.H_LIBPCAP+=	pcap.h
 
 .include "../../mk/buildlink3/bsd.builtin.mk"
 
@@ -20,14 +20,14 @@ IS_BUILTIN.libpcap=	no
 IS_BUILTIN.libpcap=	yes
 .  endif
 .endif
-MAKEVARS+=	IS_BUILTIN.libpcap
+MAKEVARS+=		IS_BUILTIN.libpcap
 
 ###
 ### If there is a built-in implementation, then set BUILTIN_PKG.<pkg> to
 ### a package name to represent the built-in package.
 ###
 .if !defined(BUILTIN_PKG.libpcap) && \
-    !empty(IS_BUILTIN.libpcap:M[yY][eE][sS]) && \
+    ${IS_BUILTIN.libpcap:tl} == yes && \
     empty(H_LIBPCAP:M__nonexistent__)
 _BLTN_PCAP_111!=	\
 	${GREP} -c PCAP_NETMASK_UNKNOWN ${H_LIBPCAP} || ${TRUE}
@@ -77,9 +77,9 @@ BUILTIN_VERSION.libpcap=	0.5.0
 .  else
 BUILTIN_VERSION.libpcap=	0.4.0
 .  endif
-BUILTIN_PKG.libpcap=	libpcap-${BUILTIN_VERSION.libpcap}
+BUILTIN_PKG.libpcap=		libpcap-${BUILTIN_VERSION.libpcap}
 .endif
-MAKEVARS+=	BUILTIN_PKG.libpcap
+MAKEVARS+=			BUILTIN_PKG.libpcap
 
 ###
 ### Determine whether we should use the built-in implementation if it
@@ -91,12 +91,12 @@ USE_BUILTIN.libpcap=	no
 .  else
 USE_BUILTIN.libpcap=	${IS_BUILTIN.libpcap}
 .    if defined(BUILTIN_PKG.libpcap) && \
-        !empty(IS_BUILTIN.libpcap:M[yY][eE][sS])
+        ${IS_BUILTIN.libpcap:tl} == yes
 USE_BUILTIN.libpcap=	yes
 .      for _dep_ in ${BUILDLINK_API_DEPENDS.libpcap}
-.        if !empty(USE_BUILTIN.libpcap:M[yY][eE][sS])
+.        if ${USE_BUILTIN.libpcap:tl} == yes
 USE_BUILTIN.libpcap!=							\
-	if ${PKG_ADMIN} pmatch ${_dep_:Q} ${BUILTIN_PKG.libpcap:Q}; then \
+	if ${PKG_ADMIN} pmatch ${_dep_:Q} ${BUILTIN_PKG.libpcap}; then \
 		${ECHO} yes;						\
 	else								\
 		${ECHO} no;						\
@@ -106,4 +106,4 @@ USE_BUILTIN.libpcap!=							\
 .    endif
 .  endif  # PREFER.libpcap
 .endif
-MAKEVARS+=	USE_BUILTIN.libpcap
+MAKEVARS+=		USE_BUILTIN.libpcap

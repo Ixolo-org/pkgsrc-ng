@@ -1,29 +1,30 @@
-$NetBSD: patch-configure,v 1.1 2014/07/21 06:53:24 dbj Exp $
-Fix shell script portability
-Add dragonfly support
-tweak SEARCH_LIB
+$NetBSD: patch-configure,v 1.10 2022/07/31 12:07:23 wiz Exp $
 
---- configure.orig	2014-06-14 21:48:48.000000000 +0000
+Remove install program overrides on Darwin
+Tweak SEARCH_LIB.
+Don't call install_name_tool on symlinks
+Avoid -Werror.
+Fix png library name.
+
+--- configure.orig	2020-05-02 14:03:18.000000000 +0000
 +++ configure
-@@ -3947,7 +3947,7 @@ case "${host}" in
+@@ -19327,15 +19327,6 @@ ac_compiler_gnu=$ac_cv_c_compiler_gnu
+ fi
  
-     DEFAULT_DEFAULT_wxUSE_MOTIF=1
-   ;;
--  *-*-freebsd*)
-+  *-*-freebsd* | *-*-dragonfly*)
-     USE_BSD=1
-     USE_FREEBSD=1
-     $as_echo "#define __FREEBSD__ 1" >>confdefs.h
-@@ -19447,7 +19447,7 @@ $as_echo_n "checking SDK deployment vers
-         MACOSX_SDK_PLIST_VERSION_MIN=`defaults read "$wxUSE_MACOSX_SDK/SDKSettings" buildSettings | grep '^ *"\{0,1\}MACOSX_DEPLOYMENT_TARGET"\{0,1\} *= *"\{0,1\}[^"]*"\{0,1\}; *$' | sed 's/^ *"\{0,1\}MACOSX_DEPLOYMENT_TARGET"\{0,1\} *= *"\{0,1\}\([^"]*\)"\{0,1\} *; *$/\1/'`
+ fi
+-case "${host}" in
+-
+-                *-*-darwin* )
+-        INSTALL_PROGRAM="cp -fp"
+-        INSTALL_DATA="cp -fp"
+-        ;;
+-    *)
+-        ;;
+-esac
  
-         # If that failed, try again with the new key
--        if test "x$MACOSX_SDK_PLIST_VERSION_MIN" == "x"; then
-+        if test "x$MACOSX_SDK_PLIST_VERSION_MIN" = "x"; then
  
-             MACOSX_SDK_PLIST_VERSION_MIN=`defaults read "$wxUSE_MACOSX_SDK/SDKSettings" DefaultProperties | grep '^ *"\{0,1\}MACOSX_DEPLOYMENT_TARGET"\{0,1\} *= *"\{0,1\}[^"]*"\{0,1\}; *$' | sed 's/^ *"\{0,1\}MACOSX_DEPLOYMENT_TARGET"\{0,1\} *= *"\{0,1\}\([^"]*\)"\{0,1\} *; *$/\1/'`
- 
-@@ -22015,7 +22015,7 @@ fi
+ if test "$USE_LINUX" = 1 -o "$USE_GNU" = 1; then
+@@ -21778,7 +21769,7 @@ fi
  { $as_echo "$as_me:${as_lineno-$LINENO}: result: $wx_cv_std_libfullpath" >&5
  $as_echo "$wx_cv_std_libfullpath" >&6; }
  
@@ -32,48 +33,58 @@ tweak SEARCH_LIB
  
  if test "$build" != "$host" -a "$GCC" = yes; then
                      if cross_root=`$CC -print-prog-name=ld 2>/dev/null`; then
-@@ -31852,6 +31852,9 @@ $as_echo "$as_me: WARNING: BeOS threads 
-                                         THREAD_OPTS="-pthreads $THREAD_OPTS"
-                 fi
-                 ;;
-+	  *-*-dragonfly*)
-+                THREAD_OPTS="-pthread $THREAD_OPTS"
-+                ;;
-           *-*-freebsd*)
-                                                 THREAD_OPTS="-kthread lthread $THREAD_OPTS c_r"
-                 ;;
-@@ -31971,7 +31974,7 @@ $as_echo_n "checking if more special fla
-                 WXCONFIG_LDFLAGS="-L/usr/lib/threads $WXCONFIG_LDFLAGS"
-                 flag="-D_THREAD_SAFE"
-                 ;;
--            *-freebsd*)
-+            *-freebsd*|*-*-dragonfly*)
-                 flag="-D_THREAD_SAFE"
-                 ;;
-             *-hp-hpux* )
-@@ -38819,7 +38822,7 @@ $as_echo "$bakefile_cv_gcc31" >&6; }
-             SHARED_LD_CXX="\${CXX} -dynamiclib -single_module -headerpad_max_install_names -o"
+@@ -22454,13 +22445,13 @@ fi
+ 
+ 
+         if test "$ac_cv_header_png_h" = "yes"; then
+-            { $as_echo "$as_me:${as_lineno-$LINENO}: checking for png_sig_cmp in -lpng" >&5
+-$as_echo_n "checking for png_sig_cmp in -lpng... " >&6; }
++            { $as_echo "$as_me:${as_lineno-$LINENO}: checking for png_sig_cmp in -lpng16" >&5
++$as_echo_n "checking for png_sig_cmp in -lpng16... " >&6; }
+ if ${ac_cv_lib_png_png_sig_cmp+:} false; then :
+   $as_echo_n "(cached) " >&6
+ else
+   ac_check_lib_save_LIBS=$LIBS
+-LIBS="-lpng -lz -lm $LIBS"
++LIBS="-lpng16 -lz -lm $LIBS"
+ cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+ /* end confdefs.h.  */
+ 
+@@ -22491,7 +22482,7 @@ fi
+ { $as_echo "$as_me:${as_lineno-$LINENO}: result: $ac_cv_lib_png_png_sig_cmp" >&5
+ $as_echo "$ac_cv_lib_png_png_sig_cmp" >&6; }
+ if test "x$ac_cv_lib_png_png_sig_cmp" = xyes; then :
+-  PNG_LINK=" -lpng -lz"
++  PNG_LINK=" -lpng16 -lz"
+ fi
+ 
          fi
+@@ -28844,7 +28835,7 @@ for dep in \${libnames} ; do
+     changes="\${changes} -change \${4}/\${dep} \${3}/\${dep}"
+ done
+ for i in \${libnames} ; do
+-    ${HOST_PREFIX}install_name_tool \${changes} -id \${3}/\${i} \${1}/\${i}
++    [ -h \${1}/\${i} ] || ${HOST_PREFIX}install_name_tool \${changes} -id \${3}/\${i} \${1}/\${i}
+ done
+ EOF
+             chmod +x change-install-names
+@@ -35158,9 +35149,6 @@ if ac_fn_cxx_try_compile "$LINENO"; then
+ else
  
--        if test "x$GCC" == "xyes"; then
-+        if test "x$GCC" = "xyes"; then
-             PIC_FLAG="-dynamic -fPIC"
-         fi
-         if test "x$XLCC" = "xyes"; then
-@@ -39388,6 +39391,7 @@ EOF
+                                                                                                                                                                         CFLAGS_OLD="$CFLAGS"
+-                        if test "$GCC" = yes ; then
+-                            CFLAGS="-Werror $CFLAGS"
+-                        fi
  
-       powerpc-apple-macos* | \
-       *-*-freebsd* | *-*-openbsd* | *-*-netbsd* | *-*-gnu* | *-*-k*bsd*-gnu | \
-+      *-*-dragonfly* | \
-       *-*-mirbsd* | \
-       *-*-sunos4* | \
-       *-*-osf* | \
-@@ -39429,7 +39433,7 @@ EOF
+                         cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+ /* end confdefs.h.  */
+@@ -39056,7 +39044,8 @@ fi
+       *-*-solaris2* )
+         SONAME_FLAG="-h "
+         USE_SOVERSION=1
+-        USE_SOVERSOLARIS=1
++        USE_SOVERLINUX=1
++        USE_SOTWOSYMLINKS=1
+       ;;
  
-     case "${BAKEFILE_HOST}" in
-       *-*-linux* | *-*-freebsd* | *-*-openbsd* | *-*-netbsd* | \
--      *-*-k*bsd*-gnu | *-*-mirbsd* | *-*-gnu* )
-+      *-*-k*bsd*-gnu | *-*-mirbsd* | *-*-gnu* | *-*-dragonfly*)
-         if test "x$SUNCXX" = "xyes"; then
-             SONAME_FLAG="-h "
-         else
+       *-*-darwin* )

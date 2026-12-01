@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.11 2015/11/03 01:34:56 agc Exp $
+$NetBSD: distinfo,v 1.14 2021/10/26 10:06:03 nia Exp $
 
-SHA1 (Device-Modem-1.57.tar.gz) = a7ac35b28424219af594731598b5006293238e1f
-RMD160 (Device-Modem-1.57.tar.gz) = e14875d50684494cd6f9b37a39f9921dd4ba8b2c
-SHA512 (Device-Modem-1.57.tar.gz) = 5c8370b87893095c08883c80ea277a337dbbc6358f8095e8ae2bf63f45f33447455b7fe73cbce2e3577e72437224b434b70c1f8f45195d6a0e249bd9449ff346
-Size (Device-Modem-1.57.tar.gz) = 37969 bytes
+BLAKE2s (Device-Modem-1.59.tar.gz) = 70a925d86d2fdd1c4b449f4e3c52f396908b733819ec0203765b47e1b9628e0f
+SHA512 (Device-Modem-1.59.tar.gz) = 4108655d9bc969c75f6c96ddfd2f1a2bac0c884dc5e9c809dd1118dc5abba711933f720c333735877faf7aae9dcd2fbbdf4f99c23d90cc34c3c88a13a583267a
+Size (Device-Modem-1.59.tar.gz) = 44499 bytes

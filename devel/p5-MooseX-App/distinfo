@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2016/05/15 08:10:10 wen Exp $
+$NetBSD: distinfo,v 1.15 2023/12/18 13:40:25 mef Exp $
 
-SHA1 (MooseX-App-1.35.tar.gz) = 94941f18c87ffcae447cf8fc1a772360e0b2de10
-RMD160 (MooseX-App-1.35.tar.gz) = ad224ab2a2427877384ccdacfabea91d6340ee9e
-SHA512 (MooseX-App-1.35.tar.gz) = d2d11949b13179525b3748fb830d7eb5040f772d787d90a76e824dc17e3506ed7d7658e554af9e218329a8e113be964c098af22bc1f02232dc8f77875f3c42d5
-Size (MooseX-App-1.35.tar.gz) = 86139 bytes
+BLAKE2s (MooseX-App-1.43.tar.gz) = e464bb3616345a057c7c1f44d137d93d9e2d7fd0f13f8af1cf613e405ac25ee6
+SHA512 (MooseX-App-1.43.tar.gz) = 0a69aad7f9a835d8c44933be083693bef88fca5a939de2b862aa9f6d8908ca9a1c7fb0f8db5c2028a281bbc7879105c0bc1cdc27070100c9b7eef44f0446f5f2
+Size (MooseX-App-1.43.tar.gz) = 74975 bytes

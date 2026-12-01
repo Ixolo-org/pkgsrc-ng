@@ -1,38 +1,26 @@
-# $NetBSD: Makefile,v 1.46 2016/08/07 15:04:55 nils Exp $
+# $NetBSD: Makefile,v 1.60 2026/05/24 06:11:24 adam Exp $
 
-VERSION=		1.12.0
-DISTNAME=		Fabric-${VERSION}
-PKGNAME=		${DISTNAME:S/F/f/}
-CATEGORIES=		sysutils net
-MASTER_SITES=		${MASTER_SITE_PYPI:=F/Fabric/}
+DISTNAME=	fabric-3.2.3
+CATEGORIES=	sysutils net python
+MASTER_SITES=	${MASTER_SITE_PYPI:=F/Fabric/}
 
-MAINTAINER=		gls@NetBSD.org
-HOMEPAGE=		http://fabfile.org/
-COMMENT=		Simple Pythonic remote deployment tool
-LICENSE=		2-clause-bsd
+MAINTAINER=	gls@NetBSD.org
+HOMEPAGE=	https://fabfile.org/
+COMMENT=	Simple Pythonic remote deployment tool
+LICENSE=	2-clause-bsd
 
-DEPENDS+=		${PYPKGPREFIX}-paramiko>=1.10.0:../../security/py-paramiko
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+DEPENDS+=	${PYPKGPREFIX}-decorator>=5:../../devel/py-decorator
+DEPENDS+=	${PYPKGPREFIX}-deprecated>=1.2:../../devel/py-deprecated
+DEPENDS+=	${PYPKGPREFIX}-invoke>=2.0:../../sysutils/py-invoke
+DEPENDS+=	${PYPKGPREFIX}-paramiko>=2.4:../../security/py-paramiko
+TEST_DEPENDS+=	${PYPKGPREFIX}-icecream>=2.1:../../misc/py-icecream
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-cov>=4:../../devel/py-test-cov
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-relaxed>=2.0.1:../../devel/py-test-relaxed
 
-PYTHON_VERSIONS_INCOMPATIBLE=	33 34 35 # no support yet
+USE_LANGUAGES=		# none
 
-USE_TOOLS+=		pax
+PYTHON_SELF_CONFLICT=	yes
 
-INSTALLATION_DIRS+=	${PKGMANDIR}/man1
-INSTALLATION_DIRS+=	share/doc/fabric
-INSTALLATION_DIRS+=	share/doc/fabric/api
-INSTALLATION_DIRS+=	share/doc/fabric/api/contrib
-INSTALLATION_DIRS+=	share/doc/fabric/api/core
-INSTALLATION_DIRS+=	share/doc/fabric/changes
-INSTALLATION_DIRS+=	share/doc/fabric/usage
-
-post-install:
-	${INSTALL_MAN} files/fab.1 ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1/
-
-	cd ${WRKSRC}/sites/docs && pax -wr -pma *.rst api/contrib/*.rst \
-		api/core/*.rst usage/* \
-		${DESTDIR}${PREFIX}/share/doc/fabric/.
-	cd ${WRKSRC}/sites/www && pax -wr -pma *.rst \
-		${DESTDIR}${PREFIX}/share/doc/fabric/.
-
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

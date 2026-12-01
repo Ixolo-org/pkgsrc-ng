@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2016/06/16 04:06:16 markd Exp $
+$NetBSD: distinfo,v 1.22 2026/03/31 09:15:48 markd Exp $
 
-SHA1 (tex-siunitx-39922/siunitx.doc.tar.xz) = 641a51547eaa6a70af75a6bba899a439eb0f702f
-RMD160 (tex-siunitx-39922/siunitx.doc.tar.xz) = ab886fa64f1cb93b910bc9979583fec8fd14af1d
-SHA512 (tex-siunitx-39922/siunitx.doc.tar.xz) = 188e239314f5523b96941587d2aa4feb55c2beb9040b5756270ef369ad96c7b6e2dacb1079a347aa78f6189df29fca27a694a006b9f9e5f7d8fcc0245b78855c
-Size (tex-siunitx-39922/siunitx.doc.tar.xz) = 609004 bytes
+BLAKE2s (siunitx.doc.r78509.tar.xz) = b6dd7471789c6bd90663112cec5d6f9730e18c3e30f7b5e17d1ec2158b464900
+SHA512 (siunitx.doc.r78509.tar.xz) = 4d9102c8cd2d8f7a0cd22f4e4bbbba1ca0cee0d39693cc9cda1bb79c90f0d71abe5e0e44238f04bbfb3be944eed2bc09791ba9353ddab965a10feac9f885130f
+Size (siunitx.doc.r78509.tar.xz) = 763812 bytes

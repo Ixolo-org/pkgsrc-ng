@@ -1,0 +1,24 @@
+@comment $NetBSD: PLIST,v 1.3 2025/02/23 18:49:06 wiz Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/mdurl/__init__.py
+${PYSITELIB}/mdurl/__init__.pyc
+${PYSITELIB}/mdurl/__init__.pyo
+${PYSITELIB}/mdurl/_decode.py
+${PYSITELIB}/mdurl/_decode.pyc
+${PYSITELIB}/mdurl/_decode.pyo
+${PYSITELIB}/mdurl/_encode.py
+${PYSITELIB}/mdurl/_encode.pyc
+${PYSITELIB}/mdurl/_encode.pyo
+${PYSITELIB}/mdurl/_format.py
+${PYSITELIB}/mdurl/_format.pyc
+${PYSITELIB}/mdurl/_format.pyo
+${PYSITELIB}/mdurl/_parse.py
+${PYSITELIB}/mdurl/_parse.pyc
+${PYSITELIB}/mdurl/_parse.pyo
+${PYSITELIB}/mdurl/_url.py
+${PYSITELIB}/mdurl/_url.pyc
+${PYSITELIB}/mdurl/_url.pyo
+${PYSITELIB}/mdurl/py.typed

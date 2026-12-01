@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.14 2012/10/03 11:24:41 asau Exp $
+# $NetBSD: Makefile,v 1.18 2025/05/26 14:10:19 zafer Exp $
 
 DISTNAME=		libmal-0.44
-PKGREVISION=		1
+PKGREVISION=		2
 CATEGORIES=		comms
-MASTER_SITES=		http://www.jlogday.com/code/libmal/archive/
+MASTER_SITES=		https://www.aydogan.net/distfiles/comms/
 
 MAINTAINER=		markd@NetBSD.org
-HOMEPAGE=		http://jasonday.home.att.net/code/libmal/
+#HOMEPAGE=		http://jasonday.home.att.net/code/libmal/
 COMMENT=		MAL convenience library
 
 CONFLICTS+=		malsync-[0-9]*

@@ -1,9 +1,8 @@
-$NetBSD: distinfo,v 1.15 2015/11/04 00:34:56 agc Exp $
+$NetBSD: distinfo,v 1.22 2025/02/12 12:09:58 adam Exp $
 
-SHA1 (dante-1.4.1.tar.gz) = 17ded4322d78b7b031da23cd4e03dbb14f397d71
-RMD160 (dante-1.4.1.tar.gz) = b01a09375f45d226ffc564ca0d26e0285721fda3
-SHA512 (dante-1.4.1.tar.gz) = 1c8e2966ba68c8584fb99ff76ae1d9c8dfe669c7e5e61c7e6e7f87295d1280c3e7849491a6369ce27795040f951dcc11f4f2b3d7e46c54219594c89315d0487e
-Size (dante-1.4.1.tar.gz) = 1284288 bytes
-SHA1 (patch-aa) = a201b0ec844a2dd610cd4bfb5ffce2f37132fc77
-SHA1 (patch-ab) = baedbd12c4b77031e58167a0ecba2f286a504822
-SHA1 (patch-dlib_Makefile.in) = cb3af4c1549a6581698b3702fb7af58352c7683a
+BLAKE2s (dante-1.4.4.tar.gz) = dba20f1b0afbb63d8f4f7dbdeea48f99260986e516cd33f66808c888a012c90f
+SHA512 (dante-1.4.4.tar.gz) = bf6b82fcad63d0920b77cebe360612a639c8532fbda6dc84f1bc88e89671e358f4819bf9759b1ba3bb7fbe703eec7e59d9cef620b6e65f177686d5b00e5f221a
+Size (dante-1.4.4.tar.gz) = 1378352 bytes
+SHA1 (patch-ab) = 9566cf94bd52d3df4214232c8bdf77ccb71b0fd3
+SHA1 (patch-capi_Makefile.in) = ebeb34bfb769de1f4254c7c43f86bb077baa6df6
+SHA1 (patch-dlib_interposition.c) = 8c75c04b218a420a38a31319fcabcc7188b1431b

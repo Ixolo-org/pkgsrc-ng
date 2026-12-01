@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 02:47:28 agc Exp $
+$NetBSD: distinfo,v 1.14 2026/01/26 16:30:24 adam Exp $
 
-SHA1 (Flask-Limiter-0.7.9.tar.gz) = c5cb4b5a8b9be727635834ccc7c069f94b987374
-RMD160 (Flask-Limiter-0.7.9.tar.gz) = d8fc210d23aa9bc8c87421f152c2a2c5f08c5c67
-SHA512 (Flask-Limiter-0.7.9.tar.gz) = db6a07e792d4d9d2cc14065a13c5035fc74482220469516c965f649b062332b8b7196c14118e8f7c956419eab054690dffa097f48f7e562aaa3fe2bbad45d249
-Size (Flask-Limiter-0.7.9.tar.gz) = 73864 bytes
+BLAKE2s (flask_limiter-4.1.1.tar.gz) = 6b976b8f59939d731ef43f713767970075604aa6892d81ba0a7363cd57ad9a1d
+SHA512 (flask_limiter-4.1.1.tar.gz) = 78e8cf7276458b7383eaffe74d00b4453aba1099316bb2696abeb825ea7ff627b1bdf91036477684b031b4185a8e9282a851b0c455d545e34d741592d930a5e5
+Size (flask_limiter-4.1.1.tar.gz) = 403198 bytes

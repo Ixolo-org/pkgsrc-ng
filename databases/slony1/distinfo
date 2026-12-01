@@ -1,8 +1,10 @@
-$NetBSD: distinfo,v 1.17 2015/11/03 01:56:35 agc Exp $
+$NetBSD: distinfo,v 1.28 2022/11/08 12:44:56 adam Exp $
 
-SHA1 (slony1-2.2.2.tar.bz2) = d219a22d5c5557c06b40eb41b12366cf762c4d04
-RMD160 (slony1-2.2.2.tar.bz2) = 21857338f8af6fa8b6ad988e502ece29471791e7
-SHA512 (slony1-2.2.2.tar.bz2) = 320d871fc0fa58bd8c7bc4af50f160ff8d8ea008fed3cb69aa15de14adc6bcfbee2d9659fbf196140af8764d192a5914f2a0b1e486c43533b101b91a73dca36c
-Size (slony1-2.2.2.tar.bz2) = 1466576 bytes
-SHA1 (patch-aa) = 4d384c712e1ba42564eb13ef6a3d08b7360e2298
-SHA1 (patch-ab) = 8937bed61506b48fb15ba76ea30dcd06aa6bd760
+BLAKE2s (slony1-2.2.11.tar.bz2) = ba6ae779d7cb5f70182dbc114f997f684ec50c36abbe8a12ef7ac21d4e39999a
+SHA512 (slony1-2.2.11.tar.bz2) = 4fca359eaa8294ca674c0afcff0e7cf8a68f1654bd47aef46f064f8cb3b42e3469b0cc97698a291adc31d610ceacdcb5a4b064e3d38d4c4ad3d5e7831f7ef45c
+Size (slony1-2.2.11.tar.bz2) = 1464951 bytes
+SHA1 (patch-config.h.in) = 7348475c942c06d8d668f8b1a5d4fc4a03189017
+SHA1 (patch-configure) = 67eba0a1a45ef1f68a5a62627deb9e68f967b012
+SHA1 (patch-makefiles_Makefile.netbsd) = 29f668c0a8c58d02c9c832e5d30c3ef08a1b354c
+SHA1 (patch-src_slonik_slonik.c) = 301e6a401b9f0158e3c6f471d294dbd910f8897b
+SHA1 (patch-tools_start__slon.sh) = 449e381de530cd9485e48e780cab0990d9fef6f4

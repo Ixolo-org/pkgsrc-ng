@@ -1,5 +1,7 @@
-@comment $NetBSD: PLIST,v 1.2 2016/05/14 13:50:37 prlw1 Exp $
+@comment $NetBSD: PLIST,v 1.6 2023/06/26 19:34:16 adam Exp $
+bin/mm-common-get
 bin/mm-common-prepare
+man/man1/mm-common-get.1
 man/man1/mm-common-prepare.1
 share/aclocal/mm-ax_cxx_compile_stdcxx.m4
 share/aclocal/mm-ax_cxx_compile_stdcxx_11.m4
@@ -9,15 +11,23 @@ share/aclocal/mm-doc.m4
 share/aclocal/mm-module.m4
 share/aclocal/mm-pkg.m4
 share/aclocal/mm-warnings.m4
-share/doc/mm-common/README
-share/doc/mm-common/skeletonmm.tar.gz
+share/doc/mm-common/OVERVIEW.md
+share/doc/mm-common/README.md
+share/doc/mm-common/skeletonmm.tar.xz
+share/mm-common/build/check-dllexport-usage.py
 share/mm-common/build/compile-binding.am
+share/mm-common/build/dist-build-scripts.py
 share/mm-common/build/dist-changelog.am
+share/mm-common/build/dist-changelog.py
 share/mm-common/build/doc-reference.am
+share/mm-common/build/doc-reference.py
 share/mm-common/build/generate-binding.am
+share/mm-common/build/generate-binding.py
 share/mm-common/doctags/libstdc++.tag
 share/mm-common/doctool/doc-install.pl
 share/mm-common/doctool/doc-postprocess.pl
+share/mm-common/doctool/doc_install.py
+share/mm-common/doctool/doc_postprocess.py
 share/mm-common/doctool/doxygen-extra.css
 share/mm-common/doctool/doxygen.css
 share/mm-common/doctool/tagfile-to-devhelp2.xsl

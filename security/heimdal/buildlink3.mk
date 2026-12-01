@@ -1,6 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.50 2016/04/11 19:01:38 ryoon Exp $
-
-.include "../../mk/bsd.fast.prefs.mk"
+# $NetBSD: buildlink3.mk,v 1.79 2026/01/07 08:48:40 wiz Exp $
 
 BUILDLINK_TREE+=	heimdal
 
@@ -8,25 +6,27 @@ BUILDLINK_TREE+=	heimdal
 HEIMDAL_BUILDLINK3_MK:=
 
 BUILDLINK_API_DEPENDS.heimdal+=	heimdal>=0.4e
-BUILDLINK_ABI_DEPENDS.heimdal+=	heimdal>=1.5.3nb12
+BUILDLINK_ABI_DEPENDS.heimdal+=	heimdal>=7.8.0nb14
 BUILDLINK_PKGSRCDIR.heimdal?=	../../security/heimdal
 BUILDLINK_INCDIRS.heimdal?=	include/krb5
+
+.include "../../mk/bsd.fast.prefs.mk"
 
 pkgbase := heimdal
 .include "../../mk/pkg-build-options.mk"
 
-.if !empty(PKG_BUILD_OPTIONS.heimdal:Mldap)
+.if ${PKG_BUILD_OPTIONS.heimdal:Mldap}
 .  include "../../databases/openldap-client/buildlink3.mk"
 .endif
-.include "../../security/openssl/buildlink3.mk"
 
 CHECK_BUILTIN.heimdal:=	yes
 .include "../../security/heimdal/builtin.mk"
 CHECK_BUILTIN.heimdal:=	no
-.if !empty(USE_BUILTIN.heimdal:M[nN][oO])
+.if ${USE_BUILTIN.heimdal:tl} == no
 .include "../../databases/sqlite3/buildlink3.mk"
 .include "../../mk/bdb.buildlink3.mk"
 .endif
+.include "../../security/openssl/buildlink3.mk"
 .endif # HEIMDAL_BUILDLINK3_MK
 
 BUILDLINK_TREE+=	-heimdal

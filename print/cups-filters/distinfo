@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.38 2016/09/18 22:00:17 wiz Exp $
+$NetBSD: distinfo,v 1.82 2025/08/16 01:09:55 ryoon Exp $
 
-SHA1 (cups-filters-1.11.3.tar.xz) = bf64a98d7e185092a7d6abf6d084687358fdb514
-RMD160 (cups-filters-1.11.3.tar.xz) = 48b9054d139cbf038dfde013ab3732abcbe5c3d2
-SHA512 (cups-filters-1.11.3.tar.xz) = 95b7c55ae459036afa2df1493d5f28e889929e59a702563c2761db0bde2fb807bd62e380683dc0ee0ee366fe416e1872b17566d01a26124256471a241c397957
-Size (cups-filters-1.11.3.tar.xz) = 1408372 bytes
+BLAKE2s (cups-filters-2.0.1.tar.xz) = e664634e48d19ef991cc7b6001619a02657773791227134e600f83193003ea9a
+SHA512 (cups-filters-2.0.1.tar.xz) = e80783a03722228fdd67ab5041082d1c2ad9c5c5d59a60ac1aee51a4600b2e9c0c90b78f6fdbc2c7928c2bf2bb634df7c1ec5db23de65e867a0498372f7a2c00
+Size (cups-filters-2.0.1.tar.xz) = 447288 bytes

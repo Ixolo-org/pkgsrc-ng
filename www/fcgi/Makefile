@@ -1,20 +1,24 @@
-# $NetBSD: Makefile,v 1.19 2015/05/20 04:10:38 kim Exp $
+# $NetBSD: Makefile,v 1.25 2025/11/30 13:52:38 wiz Exp $
 
-DISTNAME=		fcgi-2.4.0
-PKGREVISION=		2
+DISTNAME=		fcgi2-2.4.7
+PKGNAME=		${DISTNAME:S/fcgi2/fcgi/}
 CATEGORIES=		www devel
-MASTER_SITES=		http://fastcgi.com/dist/
+MASTER_SITES=		${MASTER_SITE_GITHUB:=FastCGI-Archives/}
+GITHUB_PROJECT=		fcgi2
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://fastcgi.com/
+HOMEPAGE=		https://github.com/FastCGI-Archives/fcgi2
 COMMENT=		FastCGI application development kit
 
-MAKE_JOBS_SAFE=		no
-
 USE_LANGUAGES=		c c++
-GNU_CONFIGURE=		YES
-USE_LIBTOOL=		YES
-PTHREAD_OPTS+=		require
+GNU_CONFIGURE=		yes
+USE_LIBTOOL=		yes
+USE_TOOLS+=		autoconf automake autoreconf
+
+PKGCONFIG_OVERRIDE+=	*.pc.in
+
+pre-configure:
+	cd ${WRKSRC} && autoreconf -fiv
 
 .include "../../mk/pthread.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

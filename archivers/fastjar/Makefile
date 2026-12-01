@@ -1,9 +1,9 @@
-# $NetBSD: Makefile,v 1.21 2016/09/18 11:17:41 wiz Exp $
+# $NetBSD: Makefile,v 1.27 2022/11/12 09:10:22 nikita Exp $
 
 DISTNAME=	fastjar-0.98
-PKGREVISION=	1
+PKGREVISION=	3
 CATEGORIES=	archivers
-MASTER_SITES=	http://download.savannah.gnu.org/releases/fastjar/
+MASTER_SITES=	https://download.savannah.gnu.org/releases/fastjar/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	https://savannah.nongnu.org/projects/fastjar
@@ -11,8 +11,9 @@ COMMENT=	C language version of the 'jar' archiver normally used by Java
 LICENSE=	gnu-gpl-v2
 
 GNU_CONFIGURE=	YES
+TOOLS_BROKEN=	perl
 
-INFO_FILES=	YES
+INFO_FILES=		YES
 INSTALLATION_DIRS=	${PKGMANDIR}/man1
 
 post-install:

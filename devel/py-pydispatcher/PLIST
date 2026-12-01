@@ -1,0 +1,23 @@
+@comment $NetBSD: PLIST,v 1.3 2026/07/01 10:16:19 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/pydispatch/__init__.py
+${PYSITELIB}/pydispatch/__init__.pyc
+${PYSITELIB}/pydispatch/__init__.pyo
+${PYSITELIB}/pydispatch/dispatcher.py
+${PYSITELIB}/pydispatch/dispatcher.pyc
+${PYSITELIB}/pydispatch/dispatcher.pyo
+${PYSITELIB}/pydispatch/errors.py
+${PYSITELIB}/pydispatch/errors.pyc
+${PYSITELIB}/pydispatch/errors.pyo
+${PYSITELIB}/pydispatch/robust.py
+${PYSITELIB}/pydispatch/robust.pyc
+${PYSITELIB}/pydispatch/robust.pyo
+${PYSITELIB}/pydispatch/robustapply.py
+${PYSITELIB}/pydispatch/robustapply.pyc
+${PYSITELIB}/pydispatch/robustapply.pyo
+${PYSITELIB}/pydispatch/saferef.py
+${PYSITELIB}/pydispatch/saferef.pyc
+${PYSITELIB}/pydispatch/saferef.pyo

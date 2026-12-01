@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.1 2015/05/08 11:27:55 wiz Exp $
+# $NetBSD: Makefile,v 1.10 2026/03/26 10:07:29 markd Exp $
 
 DISTNAME=	sansmathfonts.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-1
-TEXLIVE_REV=	30173
+PKGNAME=	tex-${DISTNAME:S/./-/}-2025
+TEXLIVE_REV=	77723
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/sansmathfonts
+HOMEPAGE=	https://ctan.org/pkg/sansmathfonts
 COMMENT=	Documentation for tex-sansmathfonts
 LICENSE=	lppl-1.3c
 

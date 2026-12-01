@@ -1,31 +1,41 @@
-# $NetBSD: Makefile,v 1.104 2016/07/09 06:39:06 wiz Exp $
+# $NetBSD: Makefile,v 1.147 2026/02/19 15:10:30 wiz Exp $
 
-PKGREVISION= 1
 .include "Makefile.common"
 
-BUILD_DEPENDS+=	docbook-xml-[0-9]*:../../textproc/docbook-xml
-BUILD_DEPENDS+=	docbook-xsl-[0-9]*:../../textproc/docbook-xsl
+TOOL_DEPENDS+=	docbook-xml-[0-9]*:../../textproc/docbook-xml
+TOOL_DEPENDS+=	docbook-xsl-[0-9]*:../../textproc/docbook-xsl
 
 USE_LIBTOOL=		yes
 USE_TOOLS+=		gmake perl
 GNU_CONFIGURE=		yes
+GNU_CONFIGURE_ICONV=	no
 CONFIGURE_ARGS+=	--with-libxml-prefix=${BUILDLINK_PREFIX.libxml2}
 CONFIGURE_ARGS+=	--without-python
-CONFIGURE_ARGS+=	--with-html-subdir=libxslt
 
 PKGCONFIG_OVERRIDE=	libxslt.pc.in
 PKGCONFIG_OVERRIDE+=	libexslt.pc.in
 TEST_TARGET=		check
 
-BUILDLINK_TRANSFORM.SunOS+=	opt:-Wl,./libxslt.syms:-Wl,./libxslt_solaris.syms
-
 .include "../../mk/bsd.prefs.mk"
-.if !empty(MACHINE_PLATFORM:MIRIX-5*)
-CPPFLAGS+=	-Dsocklen_t=int
+
+BUILDLINK_TRANSFORM.SunOS+=	rm:-Wl,-M rm:-Wl,./libxslt.syms
+
+.if ${USE_CROSS_COMPILE:tl} == "yes"
+# Both libgcrypt and libxml2 install scripts in the _target_ system,
+# that are expected to be run on the _build_ system when compiling
+# downstream dependencies like libxslt.  I don't see a way to use
+# pkg-config or anything reasonable to override this, so, we do the
+# nonsense thing instead of executing cross-compiled `binaries' on the
+# build system.
+CONFIGURE_ARGS+=	LIBGCRYPT_CONFIG=${CROSS_DESTDIR:Q}${LOCALBASE:Q}/bin/libgcrypt-config
+CONFIGURE_ARGS+=	XML_CONFIG=${CROSS_DESTDIR:Q}${LOCALBASE:Q}/bin/xml2-config
 .endif
 
-BUILDLINK_API_DEPENDS.libxml2+=	libxml2>=2.6.27
+# matching old build system defaults
+CONFIGURE_ARGS+=	--with-crypto
+CONFIGURE_ARGS+=	--with-plugins
 
 .include "../../security/libgcrypt/buildlink3.mk"
+BUILDLINK_API_DEPENDS.libxml2+=	libxml2>=2.15
 .include "../../textproc/libxml2/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

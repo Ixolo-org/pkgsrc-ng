@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.3 2016/06/08 19:22:59 wiz Exp $
+# $NetBSD: Makefile,v 1.14 2026/07/16 19:02:31 wiz Exp $
 
 DISTNAME=	Find-Lib-1.04
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	2
+PKGREVISION=	12
 CATEGORIES=	devel
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Find/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/~yannk/Find-Lib/
+HOMEPAGE=	https://metacpan.org/release/Find-Lib
 COMMENT=	Helper to smartly find libs to use in the filesystem tree
 LICENSE=	${PERL5_LICENSE}
 

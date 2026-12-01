@@ -1,8 +1,5 @@
-@comment $NetBSD: PLIST,v 1.21 2015/10/16 10:42:23 adam Exp $
+@comment $NetBSD: PLIST,v 1.24 2023/08/09 17:46:26 adam Exp $
 bin/convertfonts
-bin/get-wings-flags
-bin/get-wraster-flags
-bin/get-wutil-flags
 bin/geticonset
 bin/getstyle
 bin/seticons
@@ -31,6 +28,7 @@ lib/libWUtil.la
 lib/libwraster.la
 lib/pkgconfig/WINGs.pc
 lib/pkgconfig/WUtil.pc
+lib/pkgconfig/wmlib.pc
 lib/pkgconfig/wrlib.pc
 man/cs/man1/geticonset.1
 man/cs/man1/getstyle.1
@@ -43,9 +41,6 @@ man/cs/man1/wxcopy.1
 man/cs/man1/wxpaste.1
 man/man1/WPrefs.1
 man/man1/WindowMaker.1
-man/man1/get-wings-flags.1
-man/man1/get-wraster-flags.1
-man/man1/get-wutil-flags.1
 man/man1/geticonset.1
 man/man1/getstyle.1
 man/man1/seticons.1
@@ -60,7 +55,6 @@ man/man1/wmmenugen.1
 man/man1/wmsetbg.1
 man/man1/wxcopy.1
 man/man1/wxpaste.1
-man/man8/upgrade-windowmaker-defaults.8
 man/ru/man1/geticonset.1
 man/ru/man1/getstyle.1
 man/ru/man1/seticons.1
@@ -95,6 +89,7 @@ share/GNUstep/Applications/WPrefs.app/tiff/drawer.tiff
 share/GNUstep/Applications/WPrefs.app/tiff/ergonomic.tiff
 share/GNUstep/Applications/WPrefs.app/tiff/expert.tiff
 share/GNUstep/Applications/WPrefs.app/tiff/fonts.tiff
+share/GNUstep/Applications/WPrefs.app/tiff/hotcorners.tiff
 share/GNUstep/Applications/WPrefs.app/tiff/iconprefs.tiff
 share/GNUstep/Applications/WPrefs.app/tiff/keyboard.tiff
 share/GNUstep/Applications/WPrefs.app/tiff/keyboardprefs.tiff
@@ -238,6 +233,7 @@ share/WindowMaker/README
 share/WindowMaker/README.themes
 share/WindowMaker/SoundSets/.directory
 share/WindowMaker/Sounds/.directory
+share/WindowMaker/Styles/Adwaita.style
 share/WindowMaker/Styles/Autumn.style
 share/WindowMaker/Styles/Black.style
 share/WindowMaker/Styles/BlackTexture.style
@@ -279,8 +275,12 @@ share/WindowMaker/Themes/OpenStep.style
 share/WindowMaker/Themes/Pastel.style
 share/WindowMaker/Themes/SteelBlueSilk.style
 share/WindowMaker/appearance.menu
+share/WindowMaker/appearance.menu.fy
+share/WindowMaker/appearance.menu.nl
 share/WindowMaker/autostart.sh
 share/WindowMaker/background.menu
+share/WindowMaker/background.menu.fy
+share/WindowMaker/background.menu.nl
 share/WindowMaker/exitscript.sh
 share/WindowMaker/menu
 share/WindowMaker/menu.bg
@@ -331,6 +331,7 @@ share/WindowMaker/plmenu.sk
 share/WindowMaker/plmenu.zh_CN
 share/WindowMaker/plmenu.zh_TW
 share/WindowMaker/wmmacros
+share/applications/WPrefs.desktop
 share/examples/WindowMaker/WMGLOBAL
 share/examples/WindowMaker/WMRootMenu
 share/examples/WindowMaker/WMState
@@ -360,6 +361,7 @@ share/locale/fi/LC_MESSAGES/WPrefs.mo
 share/locale/fi/LC_MESSAGES/WindowMaker.mo
 share/locale/fr/LC_MESSAGES/WINGs.mo
 share/locale/fr/LC_MESSAGES/WPrefs.mo
+share/locale/fr/LC_MESSAGES/WRaster.mo
 share/locale/fr/LC_MESSAGES/WindowMaker.mo
 share/locale/fr/LC_MESSAGES/wmgenmenu.mo
 share/locale/gl/LC_MESSAGES/WindowMaker.mo
@@ -391,8 +393,10 @@ share/locale/sk/LC_MESSAGES/WINGs.mo
 share/locale/sk/LC_MESSAGES/WPrefs.mo
 share/locale/sk/LC_MESSAGES/WindowMaker.mo
 share/locale/sv/LC_MESSAGES/WindowMaker.mo
+share/locale/tr/LC_MESSAGES/WPrefs.mo
 share/locale/tr/LC_MESSAGES/WindowMaker.mo
 share/locale/zh_CN/LC_MESSAGES/WPrefs.mo
 share/locale/zh_CN/LC_MESSAGES/WindowMaker.mo
 share/locale/zh_TW/LC_MESSAGES/WPrefs.mo
 share/locale/zh_TW/LC_MESSAGES/WindowMaker.mo
+share/xsessions/wmaker.desktop

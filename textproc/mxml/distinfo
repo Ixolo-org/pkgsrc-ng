@@ -1,8 +1,7 @@
-$NetBSD: distinfo,v 1.6 2016/07/15 13:14:10 mef Exp $
+$NetBSD: distinfo,v 1.9 2024/11/14 12:10:03 nros Exp $
 
-SHA1 (mxml-2.10.tar.gz) = 9145980cac61f3ced592db8876b4a61cc187dce3
-RMD160 (mxml-2.10.tar.gz) = b06a20ed436a7b6845acc66f523985cae8a175eb
+BLAKE2s (mxml-2.10.tar.gz) = 44a512f196be191bb8a678843db0eeada2e58b3c016f5a597a878c280c46136f
 SHA512 (mxml-2.10.tar.gz) = c3838611979c4228df476166e4e987fc1ff8f9b8bd30139066b475dcd99e25be81ecc5171235bc80b1c2291c9d78c9ceae9a1dfc928272a983740d6a67372f5c
 Size (mxml-2.10.tar.gz) = 265398 bytes
-SHA1 (patch-aa) = c728536a8813e455579a8aa816adcdb575063079
+SHA1 (patch-aa) = 076392b590b50b6a24c0b2caff4cb1f63499c840
 SHA1 (patch-configure) = 250eb883c8c6c44e223e31f55e669e74d3269888

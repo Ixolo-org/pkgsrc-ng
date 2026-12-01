@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.9 2025/01/31 23:39:00 sjmulder Exp $
+
+BLAKE2s (libxls-1.6.3.tar.gz) = 97060b650ba14e1359abb36b3c7285fcb6cad61463d8ba875f490c3c76e46c61
+SHA512 (libxls-1.6.3.tar.gz) = 003794f48f642674c90e5ad64ba9361ad7c4c6ccd3436b51bea3a6f2110629a33571d83d33e313cef0866f966bbb65046b8e7f4197b5893c8cc3a8fb4d003681
+Size (libxls-1.6.3.tar.gz) = 469013 bytes

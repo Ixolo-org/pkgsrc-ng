@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2024/11/16 18:04:29 adam Exp $
+
+BLAKE2s (manuel-1.13.0.tar.gz) = 03d3ad7da5449cb2681f92e03ed2baa7471a1cf726016ffbe45d09141a7d805d
+SHA512 (manuel-1.13.0.tar.gz) = f3da52838d74954bfb9e63abca92ec51eabfe354c54a6cc2508faf4bd97904b14224980d4bb27dd72b418ef3ca0e3de35480f8650bf480840014709bf3863b12
+Size (manuel-1.13.0.tar.gz) = 46185 bytes

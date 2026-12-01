@@ -1,7 +1,7 @@
-# $NetBSD: Makefile,v 1.7 2012/10/08 09:25:50 asau Exp $
+# $NetBSD: Makefile,v 1.10 2023/07/19 13:53:15 manu Exp $
 #
 
-DISTNAME=	mdd-20050318
+DISTNAME=	mdd-20230428
 CATEGORIES=	mbone
 MASTER_SITES=	http://ftp.espci.fr/pub/mdd/
 EXTRACT_SUFX=	.tgz

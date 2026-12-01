@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.41 2026/08/28 14:15:57 adam Exp $
+
+BLAKE2s (jupyter_client-8.10.0.tar.gz) = ec61fd0edc0f73e290234d9b62011a5d9ff5fc8d7abd0fb047b71e6a7a2eab0e
+SHA512 (jupyter_client-8.10.0.tar.gz) = f8f1966b1aacd997fd3876dd4f213e782906db13d01e2a27a8f8ebaa9b3974887aab945288e0de52657b358ac5dfadbb8d7fe9bb6af16041739d7b3366a02fed
+Size (jupyter_client-8.10.0.tar.gz) = 360653 bytes

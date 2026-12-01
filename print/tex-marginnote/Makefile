@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.5 2016/08/07 09:09:39 markd Exp $
+# $NetBSD: Makefile,v 1.11 2026/03/30 08:01:54 markd Exp $
 
 DISTNAME=	marginnote
-PKGNAME=	tex-${DISTNAME}-1.2
-TEXLIVE_REV=	41382
+PKGNAME=	tex-${DISTNAME}-1.4d
+TEXLIVE_REV=	77682
 
 MAINTAINER=	minskim@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/marginnote
+HOMEPAGE=	https://ctan.org/pkg/marginnote
 COMMENT=	Notes in the margin, even where \marginpar fails
 LICENSE=	lppl-1.3c
 

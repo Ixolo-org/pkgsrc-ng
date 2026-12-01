@@ -1,13 +1,14 @@
-# $NetBSD: Makefile,v 1.84 2016/09/28 08:15:30 jperkin Exp $
+# $NetBSD: Makefile,v 1.110 2026/06/09 18:10:58 wiz Exp $
 
-DISTNAME=	gc-7.6.0
+DISTNAME=	gc-8.2.12
 PKGNAME=	${DISTNAME:S/gc/boehm-gc/}
-PKGREVISION=	1
 CATEGORIES=	devel
-MASTER_SITES=	http://www.hboehm.info/gc/gc_source/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=bdwgc/}
+GITHUB_PROJECT=	bdwgc
+GITHUB_RELEASE=	v${PKGVERSION_NOREV}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.hboehm.info/gc/
+HOMEPAGE=	https://www.hboehm.info/gc/
 COMMENT=	Garbage collection and memory leak detection for C and C++
 
 USE_TOOLS+=		gmake pkg-config
@@ -23,7 +24,7 @@ TEST_TARGET=		check
 
 .include "../../mk/bsd.prefs.mk"
 
-.if !empty(MACHINE_PLATFORM:MDarwin-10.6*)
+.if ${MACHINE_PLATFORM:MDarwin-10.6.*}
 CFLAGS+=		-D_XOPEN_SOURCE
 .endif
 
@@ -31,8 +32,13 @@ CFLAGS+=		-D_XOPEN_SOURCE
 
 post-install:
 	${INSTALL_MAN} ${WRKSRC}/doc/gc.man ${DESTDIR}${PREFIX}/${PKGMANDIR}/man3/gc.3
+# as of 8.2.0, these are installed conditionally, but something is wrong - make sure they get installed
+	${INSTALL_DATA} ${WRKSRC}/include/gc_gcj.h ${DESTDIR}${PREFIX}/include/gc
+	${INSTALL_DATA} ${WRKSRC}/include/gc_pthread_redirects.h ${DESTDIR}${PREFIX}/include/gc
 
-do-test:
+# historical pkgsrc test target, can be removed in one of the next updates
+.PHONY: manual-do-test
+manual-do-test:
 	cd ${WRKSRC} && \
 	${RM} -f gctest && ${MAKE_PROGRAM} gctest && ./gctest && \
 	${RM} -f test_cpp && ${MAKE_PROGRAM} test_cpp && ./test_cpp 10

@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.22 2016/04/20 12:10:34 nros Exp $
-#
+# $NetBSD: Makefile,v 1.24 2026/08/04 20:28:44 wiz Exp $
 
 DISTNAME=		xmms-meta-input-0.4
 PKGREVISION=		8
 CATEGORIES=		audio
-MASTER_SITES=		http://www.corbac.com/Data/Sources/
+MASTER_SITES=		https://www.corbac.com/Data/Sources/
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.corbac.com/page3.html
+HOMEPAGE=		https://www.corbac.com/page3.html
 COMMENT=		XMMS plugin wrapper for shell scripts
 LICENSE=		gnu-gpl-v2
 
@@ -26,6 +25,12 @@ do-install:
 	cd ${WRKSRC}/Examples && ${INSTALL_SCRIPT} dsp_input esound_link midi \
 		modules mp3 spc vorbis \
 		${DESTDIR}${PREFIX}/share/examples/xmms-meta-input
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../audio/xmms/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

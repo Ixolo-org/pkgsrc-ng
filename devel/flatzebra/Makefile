@@ -1,11 +1,12 @@
-# $NetBSD: Makefile,v 1.1 2016/07/28 20:26:46 kamil Exp $
+# $NetBSD: Makefile,v 1.11 2026/09/02 19:01:24 wiz Exp $
 
-DISTNAME=	flatzebra-0.1.6
+DISTNAME=	flatzebra-0.2.0
+PKGREVISION=	2
 CATEGORIES=	devel
-MASTER_SITES=	http://perso.b2b2c.ca/~sarrazip/dev/
+MASTER_SITES=	http://gvlsywt.cluster051.hosting.ovh.net/dev/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://perso.b2b2c.ca/~sarrazip/dev/afternoonstalker.html
+HOMEPAGE=	http://gvlsywt.cluster051.hosting.ovh.net/dev/burgerspace.html
 COMMENT=	Generic game engine for 2D double-buffering animation
 LICENSE=	gnu-gpl-v2
 
@@ -14,9 +15,16 @@ USE_LIBTOOL=	yes
 USE_TOOLS+=	pkg-config
 USE_LANGUAGES=	c c++
 
-PKGCONFIG_OVERRIDE+=	flatzebra-0.1.pc.in
+# Fails with C++14 default language
+FORCE_CXX_STD=	c++03
 
-.include "../../audio/SDL_mixer/buildlink3.mk"
-.include "../../devel/SDL/buildlink3.mk"
-.include "../../graphics/SDL_image/buildlink3.mk"
+CONFIGURE_ARGS+=	--disable-sdltest
+
+PKGCONFIG_OVERRIDE+=	flatzebra-0.2.pc.in
+
+.include "../../audio/SDL2_mixer/buildlink3.mk"
+.include "../../devel/SDL2/buildlink3.mk"
+.include "../../fonts/SDL2_ttf/buildlink3.mk"
+.include "../../graphics/SDL2_image/buildlink3.mk"
+.include "../../graphics/SDL2_gfx/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

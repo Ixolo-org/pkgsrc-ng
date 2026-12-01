@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.47 2013/05/22 07:44:03 sbd Exp $
+# $NetBSD: Makefile,v 1.53 2026/02/09 07:11:53 wiz Exp $
 
 DISTNAME=	sp3f4.kit
 PKGNAME=	spice-3f5.1
 PKGREVISION=	6
 CATEGORIES=	cad
-MASTER_SITES=	ftp://ic.eecs.berkeley.edu/pub/Spice3/
+#MASTER_SITES=	ftp://ic.eecs.berkeley.edu/pub/Spice3/
 EXTRACT_SUFX=	.tar.Z
 
-MAINTAINER=	dmcmahill@NetBSD.org
-HOMEPAGE=	http://bwrc.eecs.berkeley.edu/Classes/IcBook/SPICE/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+#HOMEPAGE=	http://bwrc.eecs.berkeley.edu/Classes/IcBook/SPICE/
 COMMENT=	General-purpose circuit simulation program
 
 WRKSRC=			${WRKDIR}
@@ -16,6 +16,11 @@ WRKSRC=			${WRKDIR}
 # with 4 clause BSD license used by spice.
 #BUILDLINK_API_DEPENDS.readline=	readline>=4.0
 #USE_GNU_READLINE=	uses rl_* interface
+
+CFLAGS+=	-Wno-implicit-function-declaration
+CFLAGS+=	-Wno-implicit-int
+CFLAGS+=	-Wno-incompatible-pointer-types
+CFLAGS+=	-Wno-int-conversion
 
 # documentation in ftp://ic.eecs.berkeley.edu/pub/Spice3/um.3f3.ps
 
@@ -25,7 +30,7 @@ WRKSRC=			${WRKDIR}
 
 INSTALLATION_DIRS=	bin ${PKGMANDIR}/man1 ${PKGMANDIR}/man3 ${PKGMANDIR}/man5
 
-MAKE_ENV+=	WRKSRC=${WRKSRC:Q}
+MAKE_ENV+=	WRKSRC=${WRKSRC}
 
 .include "../../mk/bsd.prefs.mk"
 .if ${OPSYS} == "Linux"
@@ -42,13 +47,19 @@ SUBST_STAGE.conf=	pre-configure
 SUBST_FILES.conf=	conf/NetBSD conf/defaults
 SUBST_VARS.conf=	MAKE_PROGRAM CFLAGS LDFLAGS WRKSRC PREFIX X11BASE
 
+# src/lib/cp//modify.c: In function 'cp_init':
+# src/lib/cp//modify.c:26:17: error: array subscript has type 'char' [-Werror=char-subscripts]
+#          cp_chars[*s] = (CPC_BRR | CPC_BRL);
+# Maybe fix this later.
+BUILDLINK_TRANSFORM+=	rm:-Werror=char-subscripts
+
 do-configure:
 	rm -f ${WRKSRC}/makefile
 
 do-build:
 	cd ${WRKSRC} && env ${MAKE_ENV} util/build NetBSD default
 
-INSTALLATION_DIRS+=share/examples/spice3
+INSTALLATION_DIRS+=	share/examples/spice3
 
 do-install:
 	cd ${WRKSRC} && env ${MAKE_ENV} ${INSTALL_ENV} util/build NetBSD install

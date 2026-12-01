@@ -1,19 +1,19 @@
-# $NetBSD: Makefile,v 1.4 2016/06/08 19:22:43 wiz Exp $
+# $NetBSD: Makefile,v 1.16 2026/07/16 19:02:06 wiz Exp $
 
 DISTNAME=	Config-Any-Merge-0.08
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	3
+PKGREVISION=	13
 CATEGORIES=	perl5 devel textproc
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Config/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Config-Any-Merge/
+HOMEPAGE=	https://metacpan.org/release/Config-Any-Merge
 COMMENT=	Overrinding of configuration variables based on file order
 LICENSE=	${PERL5_LICENSE}
 
 DEPENDS+=	p5-Config-Any>=0.15:../../devel/p5-Config-Any
 DEPENDS+=	p5-Hash-Merge-[0-9]*:../../devel/p5-Hash-Merge
-BUILD_DEPENDS+=	p5-Config-Tiny-[0-9]*:../../devel/p5-Config-Tiny
+TOOL_DEPENDS+=	p5-Config-Tiny-[0-9]*:../../devel/p5-Config-Tiny
 
 PERL5_PACKLIST=	auto/Config/Any/Merge/.packlist
 

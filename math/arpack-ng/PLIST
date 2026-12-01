@@ -1,0 +1,19 @@
+@comment $NetBSD: PLIST,v 1.5 2023/11/06 10:57:52 adam Exp $
+include/arpack/arpackdef.h
+include/arpack/arpackicb.h
+include/arpack/debug.h
+include/arpack/debugF90.h
+include/arpack/stat.h
+include/arpack/statF90.h
+lib/cmake/arpackng/arpackng-config-version.cmake
+lib/cmake/arpackng/arpackng-config.cmake
+lib/cmake/arpackng/arpackngTargets-release.cmake
+lib/cmake/arpackng/arpackngTargets.cmake
+lib/libarpack.so
+lib/libarpack.so.2
+lib/libarpack.so.2.1.0
+${PLIST.mpi}lib/libparpack.so
+${PLIST.mpi}lib/libparpack.so.2
+${PLIST.mpi}lib/libparpack.so.2.1.0
+lib/pkgconfig/arpack.pc
+${PLIST.mpi}lib/pkgconfig/parpack.pc

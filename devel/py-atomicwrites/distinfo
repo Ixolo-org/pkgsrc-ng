@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.9 2016/08/22 14:08:43 wiz Exp $
+$NetBSD: distinfo,v 1.16 2022/07/11 10:27:09 adam Exp $
 
-SHA1 (atomicwrites-1.1.5.tar.gz) = 89bfd295abb2c03e20f611a7c2205fc5c09e8509
-RMD160 (atomicwrites-1.1.5.tar.gz) = 117bf8ef21093908639500c95dd3232cc1b0113e
-SHA512 (atomicwrites-1.1.5.tar.gz) = 4de8ab93dcb226c55e8ae1b0ef883c2e1eeae50ac6596afe036ca51dbf6b094c13dbf2d792972312d4c53551886aaa2713aac54bfab42b85abef4d1146e039ac
-Size (atomicwrites-1.1.5.tar.gz) = 18951 bytes
+BLAKE2s (atomicwrites-1.4.1.tar.gz) = 838535d3d673bb94e04ba05f3f9cb77c28b4eeebb28dce58c094f5f3c723bff7
+SHA512 (atomicwrites-1.4.1.tar.gz) = d02f58ba639a3ba677eedd78016d366a6e77c79d31903ad34f0a50202aba9b9616f933e9763c42da197ada124abd3510c54d0b10099159308c186bccc6270f32
+Size (atomicwrites-1.4.1.tar.gz) = 14227 bytes

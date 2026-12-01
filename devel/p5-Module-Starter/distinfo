@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.8 2015/11/03 03:28:29 agc Exp $
+$NetBSD: distinfo,v 1.15 2021/10/26 10:17:00 nia Exp $
 
-SHA1 (Module-Starter-1.71.tar.gz) = af98912c4d9d244025c863251a7c1b0f8172056d
-RMD160 (Module-Starter-1.71.tar.gz) = 77b340f62f356d23e9429877ef485bcc604b4160
-SHA512 (Module-Starter-1.71.tar.gz) = 7139ac3f9cc0f5453d02062cad09add87b627b0ebdd8f22aabb2b9bc3fd9357e0debf80d72b59830054d94e626da10548fef79e0345dcc93129034ffb6497903
-Size (Module-Starter-1.71.tar.gz) = 54687 bytes
+BLAKE2s (Module-Starter-1.77.tar.gz) = 62a39f303207372e558c5f333d575f54dc235042df2d4068991ccbacd1253f69
+SHA512 (Module-Starter-1.77.tar.gz) = 89e4b8c26c4f5df372736a6070026a81c3038a55b20f9be00ea1a064eb7d363c70c53def3ea179a62e871a1fa775a2cbb588b3ed8c3484243c137006fb24d80c
+Size (Module-Starter-1.77.tar.gz) = 60328 bytes

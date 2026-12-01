@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.1 2015/05/08 11:27:41 wiz Exp $
+# $NetBSD: Makefile,v 1.5 2022/09/01 10:33:24 markd Exp $
 
 DISTNAME=	feyn.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-0.3.3
-TEXLIVE_REV=	15878
+PKGNAME=	tex-${DISTNAME:S/./-/}-0.4.3
+TEXLIVE_REV=	63945
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/feyn
+HOMEPAGE=	https://ctan.org/pkg/feyn
 COMMENT=	Documentation for tex-feyn
-LICENSE=	gnu-gpl-v2
+LICENSE=	2-clause-bsd
 
 .include "../../print/texlive/package.mk"
 .include "../../mk/bsd.pkg.mk"

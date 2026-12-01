@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.2 2016/09/15 13:56:58 wiedi Exp $
-#
+# $NetBSD: Makefile,v 1.10 2025/11/17 11:00:18 wiz Exp $
 
-DISTNAME=	liblo-0.28
+DISTNAME=	liblo-0.31
+PKGREVISION=	1
 CATEGORIES=	audio
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=liblo/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://liblo.sourceforge.net/
+HOMEPAGE=	https://liblo.sourceforge.net/
 COMMENT=	Lightweight Open Sound Control implementation
 LICENSE=	gnu-lgpl-v2.1
 
@@ -19,13 +19,6 @@ CFLAGS+=		${PTHREAD_CFLAGS}
 PKGCONFIG_OVERRIDE+=	liblo.pc.in
 PTHREAD_OPTS+=		require
 RESOLV_AUTO_VARS=	yes	# gethostbyname and friends
-
-SUBST_CLASSES+=		conf
-SUBST_FILES.conf=	configure Makefile.in src/Makefile.in liblo.pc.in
-SUBST_MESSAGE.conf=	Performing build-time configuration substitutions.
-SUBST_SED.conf=		-e 's,-lpthread,$${PTHREAD_LDFLAGS} $${PTHREAD_LIBS},'
-SUBST_STAGE.conf=	post-patch
-SUBST_VARS.conf=	PTHREAD_CFLAGS PTHREAD_LDFLAGS PTHREAD_LIBS
 
 LDFLAGS.SunOS+=		-lsocket -lnsl
 

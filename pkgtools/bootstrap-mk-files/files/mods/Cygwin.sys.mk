@@ -1,7 +1,6 @@
-#	$NetBSD: Cygwin.sys.mk,v 1.1 2013/02/10 06:15:52 obache Exp $
+#	$NetBSD: Cygwin.sys.mk,v 1.3 2025/04/12 08:46:05 nia Exp $
 
 unix?=		We run Unix
-OS!=		uname -s
 
 .SUFFIXES: .out .a .ln .o .s .S .c .cc .cpp .cxx .C .F .f .r .y .l .cl .p .h
 .SUFFIXES: .sh .m4
@@ -51,7 +50,7 @@ LINK.F?=	${FC} ${FFLAGS} ${CPPFLAGS} ${LDFLAGS}
 COMPILE.r?=	${FC} ${FFLAGS} ${RFLAGS} -c
 LINK.r?=	${FC} ${FFLAGS} ${RFLAGS} ${LDFLAGS}
 
-INSTALL?=	${LOCALBASE}/bin/install-sh
+INSTALL?=	${PREFIX}/bin/bsdinstall
 
 LEX?=		lex
 LFLAGS?=

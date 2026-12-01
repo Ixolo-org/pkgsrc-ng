@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 01:12:47 agc Exp $
+$NetBSD: distinfo,v 1.15 2026/07/06 06:59:11 wiz Exp $
 
-SHA1 (pylast-0.5.11.tar.gz) = 0e432279ccbed69580d313db15c1a03a7a39c42c
-RMD160 (pylast-0.5.11.tar.gz) = 895a663d093cbac8f643f9872d19fa4cb024e96b
-SHA512 (pylast-0.5.11.tar.gz) = 4b313156aff927f1ec61a848d1ee4c74fde348e1faef6d8dcf9578b164d65621c85bac3de0288d7aae0147157cc2c01a048d7293c191e9c1ede1197527d987e6
-Size (pylast-0.5.11.tar.gz) = 26146 bytes
+BLAKE2s (pylast-7.1.0.tar.gz) = 9192381dba01fb51198668e3dc0f889635af8a4d22c6cbbb61f093f417b4a584
+SHA512 (pylast-7.1.0.tar.gz) = 454356b7880f53dc7f9289d5e2d0a9d977bfe69a701c1c586f2c9820e8e874298fed131856dd82c4fd35881e2cc431b938c0dcea93048ebc3fc2e57dfe4e203d
+Size (pylast-7.1.0.tar.gz) = 437205 bytes

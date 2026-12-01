@@ -1,7 +1,6 @@
-$NetBSD: distinfo,v 1.49 2016/04/12 21:27:25 adam Exp $
+$NetBSD: distinfo,v 1.68 2026/07/06 12:06:39 adam Exp $
 
-SHA1 (glibmm-2.48.1.tar.xz) = 41e4d148da88e458889044421e31b1eaa35d8b0b
-RMD160 (glibmm-2.48.1.tar.xz) = 297bf029a55b880feb2a448e8240ad50385f5e85
-SHA512 (glibmm-2.48.1.tar.xz) = 280949315e592ff8f3f7cfa6376d129211ffb6832146578d6533c4792aafef8b4ea5354943d5623ebf34ce31b8c71b6055a51de2b8ae8cfb419e6e033d9f98fa
-Size (glibmm-2.48.1.tar.xz) = 6235724 bytes
-SHA1 (patch-glib_glibmm_ustring.cc) = b4fc8965bc5fc1bcc5ea1ac377a13b22659557ee
+BLAKE2s (glibmm-2.66.9.tar.xz) = 94866bc19c987153e8a1a4a4cc04e56af4a3c4838569632462b87d1341c0873d
+SHA512 (glibmm-2.66.9.tar.xz) = 0983d606f3bac6271699fcfed22c63937778e024c7666a55b03d831ebd8637c385ce1c6bef78ece4d0f73ec05e8e9bfa47df2f524c9bd34ccf6d8192f6717610
+Size (glibmm-2.66.9.tar.xz) = 9750684 bytes
+SHA1 (patch-glib_glibmm_ustring.cc) = 626bedb16baa7664eade41afd585f0db339f99af

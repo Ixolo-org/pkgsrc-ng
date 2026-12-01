@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2016/03/12 09:42:48 fhajny Exp $
+$NetBSD: distinfo,v 1.9 2025/10/22 16:29:22 taca Exp $
 
-SHA1 (php-oauth/oauth-2.0.1.tgz) = 9e6cc27823a3e6055199580769d66638252a1d18
-RMD160 (php-oauth/oauth-2.0.1.tgz) = d50d585731a68da9099b5538cdb0e08a747c8158
-SHA512 (php-oauth/oauth-2.0.1.tgz) = 904eb945303fdbe4c36fa7ba80ebe56796eb2d3b506140827ddcb50fce94b3fab98ed67e7b93b6b56acb20251e79dd8de6218bbfe064ae4cdbe78d9720ac93f7
-Size (php-oauth/oauth-2.0.1.tgz) = 49064 bytes
+BLAKE2s (php-oauth/oauth-2.0.10.tgz) = 63dd8a39232276e9e7075079543c9d6e0b34a4414751d95a36baa8213a441a07
+SHA512 (php-oauth/oauth-2.0.10.tgz) = 288d03eca7c295f65004023366ccc3e9dc9016a59bf86e16decabf12c36c361e5f12e550fc2d3e16ef2061ac948035456d16989595f42d239308bc39435e94e9
+Size (php-oauth/oauth-2.0.10.tgz) = 79513 bytes

@@ -1,20 +1,29 @@
-# $NetBSD: Makefile,v 1.5 2016/06/09 05:55:35 wiz Exp $
+# $NetBSD: Makefile,v 1.27 2026/04/01 12:37:13 adam Exp $
 
-DISTNAME=	SoftLayer-3.0.2
-PKGNAME=	${PYPKGPREFIX}-${DISTNAME:S/SoftLayer/softlayer/}
-PKGREVISION=	1
-CATEGORIES=	net
+DISTNAME=	softlayer-6.2.9
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
+CATEGORIES=	net python
 MASTER_SITES=	${MASTER_SITE_PYPI:=S/SoftLayer/}
 
 MAINTAINER=	imil@NetBSD.org
-HOMEPAGE=	https://pypi.python.org/pypi/SoftLayer
+HOMEPAGE=	https://github.com/softlayer/softlayer-python
 COMMENT=	SoftLayer API bindings for Python
 LICENSE=	mit
 
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+DEPENDS+=	${PYPKGPREFIX}-click>=8.0.4:../../devel/py-click
+DEPENDS+=	${PYPKGPREFIX}-prettytable>=2.5.0:../../textproc/py-prettytable
+DEPENDS+=	${PYPKGPREFIX}-prompt_toolkit>=2:../../devel/py-prompt_toolkit
+DEPENDS+=	${PYPKGPREFIX}-pygments>=2.0.0:../../textproc/py-pygments
+DEPENDS+=	${PYPKGPREFIX}-requests>=2.32.2:../../devel/py-requests
+DEPENDS+=	${PYPKGPREFIX}-rich>=14.3.3:../../comms/py-rich
+DEPENDS+=	${PYPKGPREFIX}-urllib3>=1.24:../../www/py-urllib3
+
 USE_LANGUAGES=	# none
 
-DEPENDS+=	${PYPKGPREFIX}-prettytable>=0.7.2:../../textproc/py-prettytable
-DEPENDS+=	${PYPKGPREFIX}-docopt>=0.6.1:../../devel/py-docopt
+post-install:
+	cd ${DESTDIR}${PREFIX}/bin && \
+	${MV} slcli slcli-${PYVERSSUFFIX} || ${TRUE}
 
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

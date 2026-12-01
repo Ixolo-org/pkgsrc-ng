@@ -1,25 +1,25 @@
-# $NetBSD: Makefile,v 1.11 2014/12/09 11:52:03 fhajny Exp $
-#
+# $NetBSD: Makefile,v 1.21 2026/09/17 13:27:50 wiz Exp $
 
-DISTNAME=	apache-maven-3.2.3
+DISTNAME=	apache-maven-3.9.10
+PKGREVISION=	1
 CATEGORIES=	devel java
 MASTER_SITES=	${MASTER_SITE_APACHE:=maven/maven-3/${PKGVERSION_NOREV}/binaries/}
 DISTFILES=	${DISTNAME}-bin${EXTRACT_SUFX}
 
 MAINTAINER=	yyamano@NetBSD.org
-HOMEPAGE=	http://maven.apache.org/
+HOMEPAGE=	https://maven.apache.org/
 COMMENT=	Apache Project's software project management and comprehension tool
 LICENSE=	apache-2.0
 
 USE_JAVA=	run
-USE_JAVA2=	1.5
+USE_JAVA2=	yes
 USE_TOOLS+=	pax
 NO_BUILD=	yes
 
 SUBST_CLASSES+=		maven
 SUBST_FILES.maven=	bin/m2.conf bin/mvn
 SUBST_STAGE.maven=	pre-configure
-SUBST_VARS.maven=	PKG_JAVA_HOME PKG_SYSCONFDIR PREFIX
+SUBST_VARS.maven=	PKG_JAVA_HOME PKG_SYSCONFDIR
 
 INSTALLATION_DIRS=	bin etc/maven lib/java/maven lib/java/maven/boot \
 			share/doc/java/maven share/examples/maven \

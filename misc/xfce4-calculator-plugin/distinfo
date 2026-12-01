@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2016/06/09 09:50:15 youri Exp $
+$NetBSD: distinfo,v 1.9 2025/02/13 03:20:00 gutteridge Exp $
 
-SHA1 (xfce4-calculator-plugin-0.5.2.tar.bz2) = 8309a1ae0396cc7419fce0cfd9b5eb979d757e7c
-RMD160 (xfce4-calculator-plugin-0.5.2.tar.bz2) = 7f6687bffccdacf659e41b02a63178c818ff866a
-SHA512 (xfce4-calculator-plugin-0.5.2.tar.bz2) = 3cb4d4b326c401dc1de8a3f6c32718b1487d2651cc9af50b88a043fcccca2b8918561dda9b2f842e8b01fd20c975e370e4fd16138245e36e5f6f2762c238cdcc
-Size (xfce4-calculator-plugin-0.5.2.tar.bz2) = 376725 bytes
+BLAKE2s (xfce4-calculator-plugin-0.7.3.tar.bz2) = 747af27ff5d7ee56fef09afac3e17636d0e9260fbcda5f76ed2b130fd94023b6
+SHA512 (xfce4-calculator-plugin-0.7.3.tar.bz2) = f4479cf65e35c1491792d7e74674e41d3e13bf59c73f43fa7b25b83731326ef2627ddfa34a190a799c83a424b3a80760716cb5bcd3fa3dc371a4e42255332dd5
+Size (xfce4-calculator-plugin-0.7.3.tar.bz2) = 481917 bytes

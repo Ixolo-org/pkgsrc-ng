@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.7 2015/11/04 02:47:11 agc Exp $
+$NetBSD: distinfo,v 1.28 2026/07/26 17:52:28 wiz Exp $
 
-SHA1 (HTTP-Message-6.11.tar.gz) = 74999f3f33c22f88d0b489970109b9d16eca5853
-RMD160 (HTTP-Message-6.11.tar.gz) = fd3d98dfe6ae3c36e6347a2763e8df76e9c8cd51
-SHA512 (HTTP-Message-6.11.tar.gz) = 6fc923b7dbdcce7269a03700a8776fe85522287f409fffac40936a77d951a70d957642eda8d2a0367af60d176c89654b3bb6249c23f458c0cd9d44031e6b6dc2
-Size (HTTP-Message-6.11.tar.gz) = 59981 bytes
+BLAKE2s (HTTP-Message-7.04.tar.gz) = 9924211ce76edceb243115dcc31091483a996ef8d74093503300fe344a88ff05
+SHA512 (HTTP-Message-7.04.tar.gz) = 36e0f2a3819bcba799fa3cd424266c5667af943adf6e3dae2bff0f6cdb3b63a9bda47ac627e1fe3f4da2adb8f9f090dd0a1c810ceb340e842221a07d18159f14
+Size (HTTP-Message-7.04.tar.gz) = 96779 bytes

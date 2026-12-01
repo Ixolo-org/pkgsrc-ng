@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.16 2016/02/26 11:40:29 jperkin Exp $
-#
+# $NetBSD: Makefile,v 1.18 2025/12/15 07:50:08 wiz Exp $
 
 DISTNAME=		garmin-utils-2.5
 PKGREVISION=		1
 CATEGORIES=		geography
-MASTER_SITES=		ftp://ftp.snafu.org/pub/
+#MASTER_SITES=		ftp://ftp.snafu.org/pub/
 
 MAINTAINER=		gson@NetBSD.org
 # also gdt@NetBSD.org is helping
-HOMEPAGE=		http://www.snafu.org/
+HOMEPAGE=		https://www.snafu.org/
 COMMENT=		Utilities for Garmin GPS receivers
 
 INSTALLATION_DIRS=	bin lib ${PKGMANDIR}/cat1 ${PKGMANDIR}/man1

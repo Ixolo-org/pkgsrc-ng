@@ -1,6 +1,6 @@
-# $NetBSD: Makefile,v 1.8 2016/06/08 19:22:59 wiz Exp $
+# $NetBSD: Makefile,v 1.34 2026/07/16 19:02:32 wiz Exp $
 
-DISTNAME=	Future-0.33
+DISTNAME=	Future-0.52
 PKGNAME=	p5-${DISTNAME}
 PKGREVISION=	1
 CATEGORIES=	devel perl5
@@ -11,14 +11,12 @@ HOMEPAGE=	https://metacpan.org/release/Future
 COMMENT=	Represent an operation awaiting completion
 LICENSE=	${PERL5_LICENSE}
 
-BUILD_DEPENDS+=	p5-Test-Fatal-[0-9]*:../../devel/p5-Test-Fatal
-BUILD_DEPENDS+=	p5-Test-Identity-[0-9]*:../../devel/p5-Test-Identity
-BUILD_DEPENDS+=	p5-Test-Refcount-[0-9]*:../../devel/p5-Test-Refcount
+TEST_DEPENDS+=	p5-Test2-Suite-[0-9]*:../../devel/p5-Test2-Suite
 
-USE_LANGUAGES=	#empty
+USE_LANGUAGES=		#empty
 PERL5_MODULE_TYPE=	Module::Build
 PERL5_PACKLIST=		auto/Future/.packlist
-PERL5_REQD+=	5.10.1	# Test::More >= 0.88
+PERL5_REQD+=		5.10.1	# Test::More >= 0.88
 
 .include "../../lang/perl5/module.mk"
 .include "../../mk/bsd.pkg.mk"

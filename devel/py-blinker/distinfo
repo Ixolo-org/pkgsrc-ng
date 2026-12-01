@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/03 03:29:05 agc Exp $
+$NetBSD: distinfo,v 1.14 2024/11/11 07:54:01 wiz Exp $
 
-SHA1 (blinker-1.4.tar.gz) = 4d3db2e1866a30687479d163a05ae6b1a0598fea
-RMD160 (blinker-1.4.tar.gz) = 54a649ae37e54924ebfe75149c3d19b0d25aa1a4
-SHA512 (blinker-1.4.tar.gz) = 2f5f71b05c7cc27f5761ba698b05c78c8a491f5285c120e532d24be0c8256daa14e075f3f30e15fb18e7c3f16579af9378a155d058f170e3af9ffdb89e49f56e
-Size (blinker-1.4.tar.gz) = 111476 bytes
+BLAKE2s (blinker-1.9.0.tar.gz) = 8bbc86e502c52f0e5619af41ed1baf25f329a54c2c5555a61ac49a8ce0635287
+SHA512 (blinker-1.9.0.tar.gz) = 587eaead4750eb742209703d792498293579dc55afc855498066b49a067527b6b3eccbe9a35ddbacc2cb1b7ced0bb3bb7a5716dba82d87b434a6ca8281bd76e5
+Size (blinker-1.9.0.tar.gz) = 22460 bytes

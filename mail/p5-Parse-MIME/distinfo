@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2016/04/15 11:43:26 wiz Exp $
+$NetBSD: distinfo,v 1.6 2022/12/03 01:12:41 wen Exp $
 
-SHA1 (Parse-MIME-1.003.tar.gz) = 2b32288af08382baa15e2c4cb4a8824a7a88c70d
-RMD160 (Parse-MIME-1.003.tar.gz) = f81f7cddb749034d9d1d3cbb6bd612c3ce6c4224
-SHA512 (Parse-MIME-1.003.tar.gz) = 6ffec28a1450134a3e6f9564a25b3e5e3910ff3b65b3edaf710bb24f178a6655cc1726e3513eec3e1bd59d7e2ab766d0e0657e10e718e23eabdbb23181594cab
-Size (Parse-MIME-1.003.tar.gz) = 13282 bytes
+BLAKE2s (Parse-MIME-1.006.tar.gz) = 829e96e657c6313a44d74fbdd5f0d7798e62d9a86e9958bb0fc45ebd0301dc2d
+SHA512 (Parse-MIME-1.006.tar.gz) = 8646668c90649800afa2a4342d8a2993cbb9056aba426238d3b02fb5de4f344e5de4b63a871488dfca116f172ff6c906c20fa4374cb4b169f0f25c2fd92e931f
+Size (Parse-MIME-1.006.tar.gz) = 13490 bytes

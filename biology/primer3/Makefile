@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.4 2015/01/31 06:21:39 mef Exp $
+# $NetBSD: Makefile,v 1.10 2026/08/04 20:28:45 wiz Exp $
 #
 
 VERS=		2.3.6
@@ -9,7 +9,7 @@ CATEGORIES=	biology
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=primer3/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://primer3.sourceforge.net/
+HOMEPAGE=	https://primer3.sourceforge.net/
 COMMENT=	Design PCR primers
 LICENSE=	gnu-gpl-v2
 
@@ -26,6 +26,9 @@ DOCFILES+=	primer3web_v0_4_0_default_settings.txt example
 BINDIR=		${PREFIX}/bin
 DOCDIR=		${PREFIX}/share/doc/primer3
 
+# Fails with C++14 default language.
+FORCE_CXX_STD=	c++03
+
 INSTALLATION_DIRS+=	${BINDIR} ${DOCDIR}
 
 do-install:
@@ -35,5 +38,11 @@ do-install:
 .for f in ${DOCFILES}
 	${INSTALL_DATA} ${WRKSRC}/${f} ${DESTDIR}${DOCDIR}
 .endfor
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../mk/bsd.pkg.mk"

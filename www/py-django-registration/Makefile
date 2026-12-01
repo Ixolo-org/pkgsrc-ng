@@ -1,19 +1,20 @@
-# $NetBSD: Makefile,v 1.7 2016/03/06 14:53:14 adam Exp $
+# $NetBSD: Makefile,v 1.17 2025/10/31 09:48:42 adam Exp $
 
-DISTNAME=	django-registration-2.0.4
-PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
+DISTNAME=	django_registration-5.2.1
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME:S/_/-/}
 CATEGORIES=	www python
 MASTER_SITES=	${MASTER_SITE_PYPI:=d/django-registration/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://bitbucket.org/ubernostrum/django-registration/wiki/Home
+HOMEPAGE=	https://github.com/ubernostrum/django-registration
 COMMENT=	User-registration application for Django
 LICENSE=	modified-bsd
 
-DEPENDS+=	${PYPKGPREFIX}-django>=1:../../www/py-django
+TOOL_DEPENDS+=	${PYPKGPREFIX}-pdm_backend-[0-9]*:../../devel/py-pdm_backend
+DEPENDS+=	${PYPKGPREFIX}-confusable_homoglyphs>=3.0:../../converters/py-confusable_homoglyphs
+DEPENDS+=	${PYPKGPREFIX}-django>=4.2:../../www/py-django
 
-USE_LANGUAGES=		# none
-USE_PKGLOCALEDIR=	yes
+USE_LANGUAGES=	# none
 
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

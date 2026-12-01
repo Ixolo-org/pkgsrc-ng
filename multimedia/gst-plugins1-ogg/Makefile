@@ -1,10 +1,15 @@
-# $NetBSD: Makefile,v 1.2 2014/08/08 21:31:08 wiz Exp $
+# $NetBSD: Makefile,v 1.8 2026/09/02 19:03:42 wiz Exp $
 
-GST_PLUGINS1_NAME=	ogg
-GST_PLUGINS1_DIRS=	ext/ogg
-GST_PLUGINS1_FLAGS=	ogg
+PKGNAME=	${DISTNAME:S/plugins/plugins1/:S/-base/-ogg/}
+PKGREVISION=	1
+CATEGORIES=	multimedia gnome
+
+COMMENT=	Open source multimedia framework - Ogg plugin
+
+GST_EXT_BUILD=	# defined
+GST_PLUGINS+=	ogg
 
 .include "../../multimedia/gst-plugins1-base/Makefile.common"
-
+.include "../../multimedia/gst-plugins1-base/buildlink3.mk"
 .include "../../multimedia/libogg/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

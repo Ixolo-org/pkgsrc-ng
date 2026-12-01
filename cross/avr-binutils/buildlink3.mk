@@ -1,13 +1,13 @@
-# $NetBSD: buildlink3.mk,v 1.2 2013/08/08 03:29:59 mef Exp $
+# $NetBSD: buildlink3.mk,v 1.7 2024/04/26 11:48:09 micha Exp $
 
 BUILDLINK_TREE+=	avr-binutils
 
 .if !defined(AVR_BINUTILS_BUILDLINK3_MK)
 AVR_BINUTILS_BUILDLINK3_MK:=
 
-BUILDLINK_API_DEPENDS.avr-binutils+=	avr-binutils>=2.23
+BUILDLINK_API_DEPENDS.avr-binutils+=		avr-binutils>=2.37
+BUILDLINK_ABI_DEPENDS.avr-binutils?=		avr-binutils>=2.42
 BUILDLINK_PKGSRCDIR.avr-binutils?=		../../cross/avr-binutils
-#BUILDLINK_FNAME_TRANSFORM.avr-binutils+=	-e "s,${AVR_TARGET}/lib,lib/,g"
 
 .endif # AVR_BINUTILS_BUILDLINK3_MK
 

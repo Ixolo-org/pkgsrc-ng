@@ -1,20 +1,21 @@
-# $NetBSD: Makefile,v 1.18 2016/04/11 19:01:44 ryoon Exp $
+# $NetBSD: Makefile,v 1.70 2026/08/24 08:42:12 adam Exp $
 
-DISTNAME=	libmspub-0.1.2
-PKGREVISION=	5
+DISTNAME=	libmspub-0.1.4
+PKGREVISION=	38
 CATEGORIES=	converters
 MASTER_SITES=	http://dev-www.libreoffice.org/src/libmspub/
 EXTRACT_SUFX=	.tar.xz
 
-MAINTAINER=	jaapb@NetBSD.org
+MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	https://wiki.documentfoundation.org/DLP/Libraries/libmspub
 COMMENT=	Library for importing Microsoft Publisher content
 LICENSE=	mpl-1.1 OR gnu-lgpl-v2 OR gnu-gpl-v2
 
-GNU_CONFIGURE=	yes
-USE_LIBTOOL=	yes
-USE_TOOLS+=	pkg-config
-USE_LANGUAGES=	c c++
+GNU_CONFIGURE=		yes
+USE_LIBTOOL=		yes
+USE_TOOLS+=		pkg-config
+USE_LANGUAGES=		c c++
+FORCE_CXX_STD=		c++17
 CONFIGURE_ARGS+=	--without-docs
 
 BUILDLINK_TRANSFORM+=	rm:-Werror

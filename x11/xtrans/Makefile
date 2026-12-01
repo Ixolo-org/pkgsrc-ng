@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.26 2014/10/09 14:07:16 wiz Exp $
+# $NetBSD: Makefile,v 1.35 2025/03/09 06:33:20 wiz Exp $
 
-DISTNAME=		xtrans-1.3.5
+DISTNAME=		xtrans-1.6.0
 CATEGORIES=		x11 net
 MASTER_SITES=		${MASTER_SITE_XORG:=lib/}
-EXTRACT_SUFX=		.tar.bz2
+EXTRACT_SUFX=		.tar.xz
 
-MAINTAINER=		joerg@NetBSD.org
-HOMEPAGE=		http://xorg.freedesktop.org/
+MAINTAINER=		pkgsrc-users@NetBSD.org
+HOMEPAGE=		https://xorg.freedesktop.org/
 COMMENT=		Network API translation layer to insulate X
 
 GNU_CONFIGURE=		yes

@@ -1,26 +1,85 @@
-# $NetBSD: Makefile,v 1.9 2016/09/10 19:47:20 bsiegert Exp $
-#
+# $NetBSD: Makefile,v 1.120.2.2 2026/11/11 20:31:57 maya Exp $
 
-DISTNAME=		tools
-PKGNAME=		go-tools-1.5
-PKGREVISION=		5
+DISTNAME=		tools-0.39.0
+PKGNAME=		go-${DISTNAME}
+PKGREVISION=		13
 CATEGORIES=		devel
 MASTER_SITES=		${MASTER_SITE_GITHUB:=golang/}
-GITHUB_PROJECT=		${DISTNAME}
-GITHUB_TAG=		d02228d
+GITHUB_PROJECT=		tools
+GITHUB_TAG=		v${PKGVERSION_NOREV}
 
 MAINTAINER=		bsiegert@NetBSD.org
-HOMEPAGE=		http://golang.org/
+HOMEPAGE=		https://golang.org/
 COMMENT=		Tools for use with Go, including godoc
 LICENSE=		modified-bsd
 
-GO_SRCPATH=		golang.org/x/tools
-GO_DIST_BASE=		${DISTNAME}-${GITHUB_TAG}*
+GO_BUILD_PATTERN=	./cmd/...
 
-USE_TOOLS+=		bash
-REPLACE_BASH+=		cmd/godoc/setup-godoc-app.bash
-REPLACE_BASH+=		cmd/oracle/emacs-test.bash
+CHECK_RELRO_SKIP+=	bin/benchcmp
+CHECK_RELRO_SKIP+=	bin/bundle
+CHECK_RELRO_SKIP+=	bin/callgraph
+CHECK_RELRO_SKIP+=	bin/cover
+CHECK_RELRO_SKIP+=	bin/digraph
+CHECK_RELRO_SKIP+=	bin/eg
+CHECK_RELRO_SKIP+=	bin/file2fuzz
+CHECK_RELRO_SKIP+=	bin/fiximports
+CHECK_RELRO_SKIP+=	bin/fuzz-driver
+CHECK_RELRO_SKIP+=	bin/fuzz-runner
+CHECK_RELRO_SKIP+=	bin/godex
+CHECK_RELRO_SKIP+=	bin/godoc
+CHECK_RELRO_SKIP+=	bin/goimports
+CHECK_RELRO_SKIP+=	bin/gomvpkg
+CHECK_RELRO_SKIP+=	bin/gorename
+CHECK_RELRO_SKIP+=	bin/gotype
+CHECK_RELRO_SKIP+=	bin/goyacc
+CHECK_RELRO_SKIP+=	bin/guru
+CHECK_RELRO_SKIP+=	bin/heapview
+CHECK_RELRO_SKIP+=	bin/html2article
+CHECK_RELRO_SKIP+=	bin/present
+CHECK_RELRO_SKIP+=	bin/ssadump
+CHECK_RELRO_SKIP+=	bin/stress
+CHECK_RELRO_SKIP+=	bin/stringer
+CHECK_RELRO_SKIP+=	bin/tip
+CHECK_RELRO_SKIP+=	bin/toolstash
+CHECK_RELRO_SKIP+=	bin/benchcmp
+CHECK_RELRO_SKIP+=	bin/bundle
+CHECK_RELRO_SKIP+=	bin/callgraph
+CHECK_RELRO_SKIP+=	bin/compilebench
+CHECK_RELRO_SKIP+=	bin/cover
+CHECK_RELRO_SKIP+=	bin/deadcode
+CHECK_RELRO_SKIP+=	bin/digraph
+CHECK_RELRO_SKIP+=	bin/eg
+CHECK_RELRO_SKIP+=	bin/fiximports
+CHECK_RELRO_SKIP+=	bin/go-contrib-init
+CHECK_RELRO_SKIP+=	bin/godex
+CHECK_RELRO_SKIP+=	bin/godoc
+CHECK_RELRO_SKIP+=	bin/goimports
+CHECK_RELRO_SKIP+=	bin/gomvpkg
+CHECK_RELRO_SKIP+=	bin/gotype
+CHECK_RELRO_SKIP+=	bin/goyacc
+CHECK_RELRO_SKIP+=	bin/html2article
+CHECK_RELRO_SKIP+=	bin/present
+CHECK_RELRO_SKIP+=	bin/present2md
+CHECK_RELRO_SKIP+=	bin/server
+CHECK_RELRO_SKIP+=	bin/splitdwarf
+CHECK_RELRO_SKIP+=	bin/ssadump
+CHECK_RELRO_SKIP+=	bin/stress
+CHECK_RELRO_SKIP+=	bin/stringer
+CHECK_RELRO_SKIP+=	bin/toolstash
+CHECK_RELRO_SKIP+=	bin/bisect
+CHECK_RELRO_SKIP+=	bin/gonew
 
-.include "../../lang/go/go-package.mk"
-.include "../../devel/google-api-go-client/buildlink3.mk"
+.include "go-modules.mk"
+
+.include "../../lang/go/go-module.mk"
+
+# XXX: breaks PIE if included before go-module.mk
+
+.include "../../mk/bsd.fast.prefs.mk"
+
+PLIST_VARS+=		splitdwarf
+.if ${OPSYS} != "SunOS"
+PLIST.splitdwarf=	yes
+.endif
+
 .include "../../mk/bsd.pkg.mk"

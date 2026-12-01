@@ -1,4 +1,4 @@
-# $NetBSD: bsd.pkginstall.mk,v 1.69 2016/06/17 08:53:42 jaapb Exp $
+# $NetBSD: bsd.pkginstall.mk,v 1.81 2025/04/21 15:57:34 wiz Exp $
 #
 # This Makefile fragment is included by bsd.pkg.mk and implements the
 # common INSTALL/DEINSTALL scripts framework.  To use the pkginstall
@@ -11,14 +11,9 @@
 #	noting the actions taken if PKG_UPDATE_FONTS_DB is YES.  It is either
 #	YES or NO and defaults to YES for PKG_DEVELOPERs, otherwise NO.
 #
-# INFO_FILES_VERBOSE indicates whether the +INFO_FILES scriptlet will output
-#	a message noting the actions taken.  It is either YES or NO and
-#	defaults to  YES for PKG_DEVELOPERs, otherwise NO.
-#
 _VARGROUPS+=		pkginstall
 _USER_VARS.pkginstall= \
 	FONTS_VERBOSE \
-	INFO_FILES_VERBOSE \
 	OCAML_FINDLIB_REGISTER_VERBOSE \
 	PKG_CREATE_USERGROUP \
 	PKG_CONFIG PKG_CONFIG_PERMS \
@@ -47,17 +42,20 @@ _PKG_VARS.pkginstall+= \
 	PKG_SYSCONFDIR_PERMS \
 	PKG_SHELL \
 	FONTS_DIRS.ttf FONTS_DIRS.type1 FONTS_DIRS.x11 \
+	ICON_THEMES
 _SYS_VARS.pkginstall= \
 	SETUID_ROOT_PERMS \
 	SETGID_GAMES_PERMS \
 	SHLIB_TYPE \
 	LDCONFIG_ADD_CMD \
 	LDCONFIG_REMOVE_CMD
+_LISTED_VARS.pkginstall=	*_SRC CONF_FILES MAKE_DIRS
+_SORTED_VARS.pkginstall=	*_SUBST
 
 # The Solaris /bin/sh does not know the ${foo#bar} shell substitution.
 # This shell function serves a similar purpose, but is specialized on
 # stripping ${PREFIX}/ from a pathname.
-_FUNC_STRIP_PREFIX= \
+_PKGINSTALL_FUNCS_SH= \
 	strip_prefix() {						\
 	  ${AWK} 'END {							\
 	    plen = length(prefix);					\
@@ -66,6 +64,10 @@ _FUNC_STRIP_PREFIX= \
 	      }								\
 	      print s;							\
 	    }' s="$$1" prefix=${PREFIX:Q}/ /dev/null;			\
+	};								\
+									\
+	shquote_backslash() {						\
+	  ${ECHO} "$$1" | ${SED} 's,[^-A-Za-z0-9.\/_],\\&,g';		\
 	}
 
 _PKGINSTALL_DIR=	${WRKDIR}/.pkginstall
@@ -139,6 +141,7 @@ INSTALL_SRC?=		${_INSTALL_TEMPLATES}
 #
 FILES_SUBST+=		PREFIX=${PREFIX:Q}
 FILES_SUBST+=		LOCALBASE=${LOCALBASE:Q}
+FILES_SUBST+=		SYSCONFBASE=${SYSCONFBASE:Q}
 FILES_SUBST+=		X11BASE=${X11BASE:Q}
 FILES_SUBST+=		VARBASE=${VARBASE:Q}
 FILES_SUBST+=		PKG_SYSCONFBASE=${PKG_SYSCONFBASE:Q}
@@ -216,20 +219,6 @@ PKG_USERS+=	${GAMES_USER}:${GAMES_GROUP}
 _BUILD_DEFS+=	GAMES_GROUP GAMES_USER GAMEDATAMODE GAMEDIRMODE GAMEMODE
 .endif
 
-# Interix is very special in that users and groups cannot have the
-# same name.  Interix.mk tries to work around this by overriding
-# some specific package defaults.  If we get here and there's still a
-# conflict, add a breakage indicator to make sure the package won't
-# compile without changing something.
-#
-.if !empty(OPSYS:MInterix)
-.  for user in ${PKG_USERS:C/\\\\//g:C/:.*//}
-.    if !empty(PKG_GROUPS:M${user})
-PKG_FAIL_REASON+=	"User and group '${user}' cannot have the same name on Interix"
-.    endif
-.  endfor
-.endif
-
 .if !empty(PKG_USERS) || !empty(PKG_GROUPS)
 DEPENDS+=		${_USER_DEPENDS}
 .endif
@@ -271,17 +260,15 @@ _PKG_USERS+=	${_entry_}:${PKG_UID.${e}}:${PKG_GECOS.${e}:Q}:${PKG_HOME.${e}:Q}:$
 .endfor
 
 ${_INSTALL_USERGROUP_DATAFILE}:
-	${RUN}${MKDIR} ${.TARGET:H}
 	${RUN}								\
-	set -- dummy ${_PKG_GROUPS:C/\:*$//}; shift;			\
+	${TEST} -d ${.TARGET:H} || ${MKDIR} ${.TARGET:H};		\
 	exec 1>>${.TARGET};						\
+	set -- dummy ${_PKG_GROUPS:C/\:*$//}; shift;			\
 	while ${TEST} $$# -gt 0; do					\
 		i="$$1"; shift;						\
 		${ECHO} "# GROUP: $$i";					\
-	done
-	${RUN}								\
+	done;								\
 	set -- dummy ${_PKG_USERS:C/\:*$//}; shift;			\
-	exec 1>>${.TARGET};						\
 	while ${TEST} $$# -gt 0; do					\
 		i="$$1"; shift;						\
 		${ECHO} "# USER: $$i";					\
@@ -291,13 +278,13 @@ ${_INSTALL_USERGROUP_FILE}: ${_INSTALL_USERGROUP_DATAFILE}
 ${_INSTALL_USERGROUP_FILE}:						\
 		../../mk/pkginstall/usergroup				\
 		${INSTALL_USERGROUPFUNCS_FILE}
-	${RUN}${MKDIR} ${.TARGET:H}
 	${RUN}								\
-	${SED}	-e "/^# platform-specific adduser\/addgroup functions/r${_INSTALL_USERGROUPFUNCS_FILE}" ../../mk/pkginstall/usergroup |			\
-	${SED} ${FILES_SUBST_SED} > ${.TARGET}
-	${RUN}								\
-	if ${_ZERO_FILESIZE_P} ${_INSTALL_USERGROUP_DATAFILE}; then	\
-		${RM} -f ${.TARGET};					\
+	${TEST} -d ${.TARGET:H} || ${MKDIR} ${.TARGET:H};		\
+	if [ -s ${_INSTALL_USERGROUP_DATAFILE} ]; then			\
+		${SED} -e "/^# platform-specific adduser\/addgroup functions/r${_INSTALL_USERGROUPFUNCS_FILE}" \
+		    ../../mk/pkginstall/usergroup |			\
+			${SED} ${FILES_SUBST_SED} > ${.TARGET};		\
+	else								\
 		${TOUCH} ${TOUCH_ARGS} ${.TARGET};			\
 	fi
 
@@ -306,8 +293,8 @@ _INSTALL_USERGROUP_UNPACKER=	${_PKGINSTALL_DIR}/usergroup-unpack
 ${_INSTALL_USERGROUP_UNPACKER}:						\
 		${_INSTALL_USERGROUP_FILE}				\
 		${_INSTALL_USERGROUP_DATAFILE}
-	${RUN}${MKDIR} ${.TARGET:H}
 	${RUN}								\
+	${TEST} -d ${.TARGET:H} || ${MKDIR} ${.TARGET:H};		\
 	exec 1>${.TARGET};						\
 	${ECHO} "#!${SH}";						\
 	${ECHO} "";							\
@@ -318,9 +305,8 @@ ${_INSTALL_USERGROUP_UNPACKER}:						\
 	${ECHO} "SELF=\$$0";						\
 	${ECHO} "STAGE=UNPACK";						\
 	${ECHO} "";							\
-	${CAT}	${_INSTALL_USERGROUP_FILE}				\
-		${_INSTALL_USERGROUP_DATAFILE}
-	${RUN}${CHMOD} +x ${.TARGET}
+	${CAT} ${_INSTALL_USERGROUP_FILE} ${_INSTALL_USERGROUP_DATAFILE}; \
+	${CHMOD} +x ${.TARGET}
 
 .if defined(USERGROUP_PHASE)
 .  if !empty(USERGROUP_PHASE:M*configure)
@@ -414,8 +400,9 @@ _INSTALL_UNPACK_TMPL+=		${_INSTALL_PERMS_FILE}
 _INSTALL_DATA_TMPL+=		${_INSTALL_PERMS_DATAFILE}
 
 ${_INSTALL_PERMS_DATAFILE}:
-	${RUN}${MKDIR} ${.TARGET:H}
-	${RUN}${_FUNC_STRIP_PREFIX};					\
+	${RUN}								\
+	${TEST} -d ${.TARGET:H} || ${MKDIR} ${.TARGET:H};		\
+	${_PKGINSTALL_FUNCS_SH};					\
 	set -- dummy ${SPECIAL_PERMS}; shift;				\
 	exec 1>>${.TARGET};						\
 	while ${TEST} $$# -gt 0; do					\
@@ -427,12 +414,12 @@ ${_INSTALL_PERMS_DATAFILE}:
 
 ${_INSTALL_PERMS_FILE}: ${_INSTALL_PERMS_DATAFILE}
 ${_INSTALL_PERMS_FILE}: ../../mk/pkginstall/perms
-	${RUN}${MKDIR} ${.TARGET:H}
 	${RUN}								\
-	${SED} ${FILES_SUBST_SED} ../../mk/pkginstall/perms > ${.TARGET}
-	${RUN}								\
-	if ${_ZERO_FILESIZE_P} ${_INSTALL_PERMS_DATAFILE}; then		\
-		${RM} -f ${.TARGET};					\
+	${TEST} -d ${.TARGET:H} || ${MKDIR} ${.TARGET:H};		\
+	if [ -s ${_INSTALL_PERMS_DATAFILE} ]; then			\
+		${SED} ${FILES_SUBST_SED} ../../mk/pkginstall/perms	\
+			> ${.TARGET};					\
+	else								\
 		${TOUCH} ${TOUCH_ARGS} ${.TARGET};			\
 	fi
 
@@ -502,7 +489,7 @@ _INSTALL_RCD_SCRIPTS=	${RCD_SCRIPTS}
 privileged-install-hook: _pkginstall-postinstall-check
 _pkginstall-postinstall-check: .PHONY
 	${RUN} p="${DESTDIR}${PREFIX}";					\
-	${_FUNC_STRIP_PREFIX};						\
+	${_PKGINSTALL_FUNCS_SH};					\
 	canon() { f=`strip_prefix "$$1"`; case $$f in [!/]*) f="$$p/$$f"; esac; echo "$$f"; }; \
 	needargs() { [ $$3 -ge $$2 ] || ${FAIL_MSG} "[bsd.pkginstall.mk] $$1 must have a multiple of $$2 words. Rest: $$4"; }; \
 	set args ${_INSTALL_RCD_SCRIPTS}; shift;				\
@@ -536,39 +523,36 @@ _pkginstall-postinstall-check: .PHONY
 	done
 
 ${_INSTALL_FILES_DATAFILE}:
-	${RUN}${MKDIR} ${.TARGET:H}
-	${RUN}${_FUNC_STRIP_PREFIX};					\
-	set -- dummy ${_INSTALL_RCD_SCRIPTS}; shift;			\
+	${RUN}								\
+	${TEST} -d ${.TARGET:H} || ${MKDIR} ${.TARGET:H};		\
+	${_PKGINSTALL_FUNCS_SH};					\
 	exec 1>>${.TARGET};						\
+	set -- dummy ${_INSTALL_RCD_SCRIPTS}; shift;			\
 	while ${TEST} $$# -gt 0; do					\
 		script="$$1"; shift;					\
 		file="${RCD_SCRIPTS_DIR:S/^${PREFIX}\///}/$$script";	\
 		egfile="${RCD_SCRIPTS_EXAMPLEDIR}/$$script";		\
 		${ECHO} "# FILE: $$file cr $$egfile ${RCD_SCRIPTS_MODE}"; \
-	done
-	${RUN}${_FUNC_STRIP_PREFIX};					\
+	done;								\
 	set -- dummy ${CONF_FILES}; shift;				\
-	exec 1>>${.TARGET};						\
 	while ${TEST} $$# -gt 0; do					\
 		egfile="$$1"; file="$$2";				\
 		shift; shift;						\
 		egfile=`strip_prefix "$$egfile"`;			\
+		egfile=`shquote_backslash "$$egfile"`;			\
 		file=`strip_prefix "$$file"`;				\
+		file=`shquote_backslash "$$file"`;			\
 		${ECHO} "# FILE: $$file c $$egfile ${CONF_FILES_MODE}"; \
-	done
-	${RUN}${_FUNC_STRIP_PREFIX};					\
+	done;								\
 	set -- dummy ${REQD_FILES}; shift;				\
-	exec 1>>${.TARGET};						\
 	while ${TEST} $$# -gt 0; do					\
 		egfile="$$1"; file="$$2";				\
 		shift; shift;						\
 		egfile=`strip_prefix "$$egfile"`;			\
 		file=`strip_prefix "$$file"`;				\
 		${ECHO} "# FILE: $$file cf $$egfile ${REQD_FILES_MODE}"; \
-	done
-	${RUN}${_FUNC_STRIP_PREFIX};					\
+	done;								\
 	set -- dummy ${CONF_FILES_PERMS}; shift;			\
-	exec 1>>${.TARGET};						\
 	while ${TEST} $$# -gt 0; do					\
 		egfile="$$1"; file="$$2";				\
 		owner="$$3"; group="$$4"; mode="$$5";			\
@@ -576,10 +560,8 @@ ${_INSTALL_FILES_DATAFILE}:
 		egfile=`strip_prefix "$$egfile"`;			\
 		file=`strip_prefix "$$file"`;				\
 		${ECHO} "# FILE: $$file c $$egfile $$mode $$owner $$group"; \
-	done
-	${RUN}${_FUNC_STRIP_PREFIX};					\
+	done;								\
 	set -- dummy ${REQD_FILES_PERMS}; shift;			\
-	exec 1>>${.TARGET};						\
 	while ${TEST} $$# -gt 0; do					\
 		egfile="$$1"; file="$$2";				\
 		owner="$$3"; group="$$4"; mode="$$5";			\
@@ -591,12 +573,12 @@ ${_INSTALL_FILES_DATAFILE}:
 
 ${_INSTALL_FILES_FILE}: ${_INSTALL_FILES_DATAFILE}
 ${_INSTALL_FILES_FILE}: ../../mk/pkginstall/files
-	${RUN}${MKDIR} ${.TARGET:H}
 	${RUN}								\
-	${SED} ${FILES_SUBST_SED} ../../mk/pkginstall/files > ${.TARGET}
-	${RUN}								\
-	if ${_ZERO_FILESIZE_P} ${_INSTALL_FILES_DATAFILE}; then		\
-		${RM} -f ${.TARGET};					\
+	${TEST} -d ${.TARGET:H} || ${MKDIR} ${.TARGET:H};		\
+	if [ -s ${_INSTALL_FILES_DATAFILE} ]; then			\
+		${SED} ${FILES_SUBST_SED} ../../mk/pkginstall/files	\
+			> ${.TARGET};					\
+	else								\
 		${TOUCH} ${TOUCH_ARGS} ${.TARGET};			\
 	fi
 
@@ -614,7 +596,7 @@ ${_INSTALL_FILES_FILE}: ../../mk/pkginstall/files
 #	is used the same way but the package admin isn't prompted to remove
 #	the directory at post-deinstall time if it isn't empty.
 #	REQD_DIRS_PERMS is like MAKE_DIRS_PERMS but the value of PKG_CONFIG is
-#	ignored; however, all directories listed in REQD_DIRS should be
+#	ignored; however, all directories listed in REQD_DIRS_PERMS should be
 #	under ${PREFIX}.
 #
 # PKG_SYSCONFDIR_PERMS contains a list of "owner group mode" for
@@ -639,8 +621,9 @@ _INSTALL_UNPACK_TMPL+=	${_INSTALL_DIRS_FILE}
 _INSTALL_DATA_TMPL+=	${_INSTALL_DIRS_DATAFILE}
 
 ${_INSTALL_DIRS_DATAFILE}:
-	${RUN}${MKDIR} ${.TARGET:H}
-	${RUN}${_FUNC_STRIP_PREFIX};					\
+	${RUN}								\
+	${TEST} -d ${.TARGET:H} || ${MKDIR} ${.TARGET:H};		\
+	${_PKGINSTALL_FUNCS_SH};					\
 	exec 1>>${.TARGET};						\
 	case ${PKG_SYSCONFSUBDIR:M*:Q}${CONF_FILES:M*:Q}${CONF_FILES_PERMS:M*:Q}"" in \
 	"")	;;							\
@@ -657,58 +640,44 @@ ${_INSTALL_DIRS_DATAFILE}:
 			;;						\
 		esac;							\
 		;;							\
-	esac
-	${RUN}								\
-	exec 1>>${.TARGET};						\
+	esac;								\
 	case ${_INSTALL_RCD_SCRIPTS:M*:Q}"" in				\
 	"")	;;							\
 	*)	${ECHO} "# DIR: ${RCD_SCRIPTS_DIR:S/${PREFIX}\///} m" ;; \
-	esac
-	${RUN}${_FUNC_STRIP_PREFIX};					\
+	esac;								\
 	set -- dummy ${MAKE_DIRS}; shift;				\
-	exec 1>>${.TARGET};						\
 	while ${TEST} $$# -gt 0; do					\
 		dir="$$1"; shift;					\
 		dir=`strip_prefix "$$dir"`;				\
 		${ECHO} "# DIR: $$dir m";				\
-	done
-	${RUN}${_FUNC_STRIP_PREFIX};					\
+	done;								\
 	set -- dummy ${REQD_DIRS}; shift;				\
-	exec 1>>${.TARGET};						\
 	while ${TEST} $$# -gt 0; do					\
 		dir="$$1"; shift;					\
 		dir=`strip_prefix "$$dir"`;				\
 		${ECHO} "# DIR: $$dir fm";				\
-	done
-	${RUN}${_FUNC_STRIP_PREFIX};					\
+	done;								\
 	set -- dummy ${OWN_DIRS}; shift;				\
-	exec 1>>${.TARGET};						\
 	while ${TEST} $$# -gt 0; do					\
 		dir="$$1"; shift;					\
 		dir=`strip_prefix "$$dir"`;				\
 		${ECHO} "# DIR: $$dir mo";				\
-	done
-	${RUN}${_FUNC_STRIP_PREFIX};					\
+	done;								\
 	set -- dummy ${MAKE_DIRS_PERMS}; shift;				\
-	exec 1>>${.TARGET};						\
 	while ${TEST} $$# -gt 0; do					\
 		dir="$$1"; owner="$$2"; group="$$3"; mode="$$4";	\
 		shift; shift; shift; shift;				\
 		dir=`strip_prefix "$$dir"`;				\
 		${ECHO} "# DIR: $$dir m $$mode $$owner $$group";	\
-	done
-	${RUN}${_FUNC_STRIP_PREFIX};					\
+	done;								\
 	set -- dummy ${REQD_DIRS_PERMS}; shift;				\
-	exec 1>>${.TARGET};						\
 	while ${TEST} $$# -gt 0; do					\
 		dir="$$1"; owner="$$2"; group="$$3"; mode="$$4";	\
 		shift; shift; shift; shift;				\
 		dir=`strip_prefix "$$dir"`;				\
 		${ECHO} "# DIR: $$dir fm $$mode $$owner $$group";	\
-	done
-	${RUN}${_FUNC_STRIP_PREFIX};					\
+	done;								\
 	set -- dummy ${OWN_DIRS_PERMS}; shift;				\
-	exec 1>>${.TARGET};						\
 	while ${TEST} $$# -gt 0; do					\
 		dir="$$1"; owner="$$2"; group="$$3"; mode="$$4";	\
 		shift; shift; shift; shift;				\
@@ -718,12 +687,12 @@ ${_INSTALL_DIRS_DATAFILE}:
 
 ${_INSTALL_DIRS_FILE}: ${_INSTALL_DIRS_DATAFILE}
 ${_INSTALL_DIRS_FILE}: ../../mk/pkginstall/dirs
-	${RUN}${MKDIR} ${.TARGET:H}
 	${RUN}								\
-	${SED} ${FILES_SUBST_SED} ../../mk/pkginstall/dirs > ${.TARGET}
-	${RUN}								\
-	if ${_ZERO_FILESIZE_P} ${_INSTALL_DIRS_DATAFILE}; then		\
-		${RM} -f ${.TARGET};					\
+	${TEST} -d ${.TARGET:H} || ${MKDIR} ${.TARGET:H};		\
+	if [ -s ${_INSTALL_DIRS_DATAFILE} ]; then			\
+		${SED} ${FILES_SUBST_SED} ../../mk/pkginstall/dirs	\
+			> ${.TARGET};					\
+	else								\
 		${TOUCH} ${TOUCH_ARGS} ${.TARGET};			\
 	fi
 
@@ -746,18 +715,18 @@ FILES_SUBST+=	INSTALL_INFO=${INSTALL_INFO:Q}
 .endif
 
 ${_INSTALL_INFO_FILES_DATAFILE}:
-	${RUN}${MKDIR} ${.TARGET:H}
-	${RUN}${RM} -f ${.TARGET}
-	${RUN}${TOUCH} ${TOUCH_ARGS} ${.TARGET}
+	${RUN}								\
+	${TEST} -d ${.TARGET:H} || ${MKDIR} ${.TARGET:H};		\
+	${TOUCH} ${TOUCH_ARGS} ${.TARGET}
 
 ${_INSTALL_INFO_FILES_FILE}: ${_INSTALL_INFO_FILES_DATAFILE}
 ${_INSTALL_INFO_FILES_FILE}: ../../mk/pkginstall/info-files
-	${RUN}${MKDIR} ${.TARGET:H}
 	${RUN}								\
+	${TEST} -d ${.TARGET:H} || ${MKDIR} ${.TARGET:H};		\
 	${SED} ${FILES_SUBST_SED} ../../mk/pkginstall/info-files > ${.TARGET}
 .if !defined(INFO_FILES)
 	${RUN}								\
-	if ${_ZERO_FILESIZE_P} ${_INSTALL_INFO_FILES_DATAFILE}; then	\
+	if [ ! -s ${_INSTALL_INFO_FILES_DATAFILE} ]; then		\
 		${RM} -f ${.TARGET};					\
 		${TOUCH} ${TOUCH_ARGS} ${.TARGET};			\
 	fi
@@ -767,7 +736,7 @@ ${_INSTALL_INFO_FILES_FILE}: ../../mk/pkginstall/info-files
 install-script-data: install-script-data-info-files
 install-script-data-info-files:
 .if defined(INFO_FILES)
-	${RUN}${_FUNC_STRIP_PREFIX};					\
+	${RUN}${_PKGINSTALL_FUNCS_SH};					\
 	if ${TEST} -x ${INSTALL_FILE}; then				\
 		${INFO_FILES_cmd} |					\
 		while read file; do					\
@@ -791,7 +760,7 @@ _INSTALL_OFR_FILE=	${_PKGINSTALL_DIR}/ocaml-findlib-register
 _INSTALL_UNPACK_TMPL+=		${_INSTALL_OFR_FILE}
 
 ${_INSTALL_OFR_FILE}: ../../mk/pkginstall/ocaml-findlib-register
-	${RUN}${MKDIR} ${.TARGET:H}
+	${RUN} ${TEST} -d ${.TARGET:H} || ${MKDIR} ${.TARGET:H}
 .if !empty(OCAML_FINDLIB_REGISTER:M[Yy][Ee][Ss])
 	${RUN}${SED} ${FILES_SUBST_SED} \
 		../../mk/pkginstall/ocaml-findlib-register > ${.TARGET}
@@ -822,8 +791,9 @@ _INSTALL_UNPACK_TMPL+=		${_INSTALL_SHELL_FILE}
 _INSTALL_DATA_TMPL+=		${_INSTALL_SHELL_DATAFILE}
 
 ${_INSTALL_SHELL_DATAFILE}:
-	${RUN}${MKDIR} ${.TARGET:H}
-	${RUN}${_FUNC_STRIP_PREFIX};					\
+	${RUN}								\
+	${TEST} -d ${.TARGET:H} || ${MKDIR} ${.TARGET:H};		\
+	${_PKGINSTALL_FUNCS_SH};					\
 	set -- dummy ${PKG_SHELL}; shift;				\
 	exec 1>>${.TARGET};						\
 	while ${TEST} $$# -gt 0; do					\
@@ -834,20 +804,15 @@ ${_INSTALL_SHELL_DATAFILE}:
 
 ${_INSTALL_SHELL_FILE}: ${_INSTALL_SHELL_DATAFILE}
 ${_INSTALL_SHELL_FILE}: ../../mk/pkginstall/shell
-	${RUN}${MKDIR} ${.TARGET:H}
 	${RUN}								\
-	${SED} ${FILES_SUBST_SED} ../../mk/pkginstall/shell > ${.TARGET}
-	${RUN}								\
-	if ${_ZERO_FILESIZE_P} ${_INSTALL_SHELL_DATAFILE}; then		\
-		${RM} -f ${.TARGET};					\
+	${TEST} -d ${.TARGET:H} || ${MKDIR} ${.TARGET:H};		\
+	if [ -s ${_INSTALL_SHELL_DATAFILE} ]; then			\
+		${SED} ${FILES_SUBST_SED} ../../mk/pkginstall/shell	\
+			> ${.TARGET};					\
+	else								\
 		${TOUCH} ${TOUCH_ARGS} ${.TARGET};			\
 	fi
 
-# SHLIB_TYPE
-#	The type of shared library supported by the platform.
-#
-#	Default value: ${_OPSYS_SHLIB_TYPE}
-#
 # LDCONFIG_ADD_CMD
 # LDCONFIG_REMOVE_CMD
 #	Command-line to be invoked to update the system run-time library
@@ -855,11 +820,6 @@ ${_INSTALL_SHELL_FILE}: ../../mk/pkginstall/shell
 #
 #	Default value: ${LDCONFIG}
 #
-SHLIB_TYPE=		${_SHLIB_TYPE_cmd:sh}
-_SHLIB_TYPE_cmd=							\
-	sh ${.CURDIR}/../../mk/scripts/shlib-type			\
-		${_OPSYS_SHLIB_TYPE:Q} ${PKG_INFO_CMD:Q}
-
 LDCONFIG_ADD_CMD?=		${_LDCONFIG_ADD_CMD.${OPSYS}}
 LDCONFIG_REMOVE_CMD?=		${_LDCONFIG_REMOVE_CMD.${OPSYS}}
 _LDCONFIG_ADD_CMD.${OPSYS}?=	${LDCONFIG}
@@ -879,8 +839,8 @@ _INSTALL_UNPACK_TMPL+=		${_INSTALL_SHLIBS_FILE}
 .endif
 
 ${_INSTALL_SHLIBS_FILE}: ../../mk/pkginstall/shlibs
-	${RUN}${MKDIR} ${.TARGET:H}
 	${RUN}								\
+	${TEST} -d ${.TARGET:H} || ${MKDIR} ${.TARGET:H};		\
 	${SED} ${FILES_SUBST_SED} ../../mk/pkginstall/shlibs > ${.TARGET}
 
 # FONTS_DIRS.<type> are lists of directories in which the font databases
@@ -938,26 +898,23 @@ DEPENDS+=		encodings-[0-9]*:../../fonts/encodings
 FILES_SUBST+=		X11_ENCODINGSDIR=${X11_ENCODINGSDIR:Q}
 
 ${_INSTALL_FONTS_DATAFILE}:
-	${RUN}${MKDIR} ${.TARGET:H}
-	${RUN}${_FUNC_STRIP_PREFIX};					\
+	${RUN}								\
+	${TEST} -d ${.TARGET:H} || ${MKDIR} ${.TARGET:H};		\
+	${_PKGINSTALL_FUNCS_SH};					\
 	set -- dummy ${FONTS_DIRS.ttf}; shift;				\
 	exec 1>>${.TARGET};						\
 	while ${TEST} $$# -gt 0; do					\
 		dir="$$1"; shift;					\
 		dir=`strip_prefix "$$dir"`;				\
 		${ECHO} "# FONTS: $$dir ttf";				\
-	done
-	${RUN}${_FUNC_STRIP_PREFIX};					\
+	done;								\
 	set -- dummy ${FONTS_DIRS.type1}; shift;			\
-	exec 1>>${.TARGET};						\
 	while ${TEST} $$# -gt 0; do					\
 		dir="$$1"; shift;					\
 		dir=`strip_prefix "$$dir"`;				\
 		${ECHO} "# FONTS: $$dir type1";				\
-	done
-	${RUN}${_FUNC_STRIP_PREFIX};					\
+	done;								\
 	set -- dummy ${FONTS_DIRS.x11}; shift;				\
-	exec 1>>${.TARGET};						\
 	while ${TEST} $$# -gt 0; do					\
 		dir="$$1"; shift;					\
 		dir=`strip_prefix "$$dir"`;				\
@@ -966,14 +923,69 @@ ${_INSTALL_FONTS_DATAFILE}:
 
 ${_INSTALL_FONTS_FILE}: ${_INSTALL_FONTS_DATAFILE}
 ${_INSTALL_FONTS_FILE}: ../../mk/pkginstall/fonts
-	${RUN}${MKDIR} ${.TARGET:H}
 	${RUN}								\
-	${SED} ${FILES_SUBST_SED} ../../mk/pkginstall/fonts > ${.TARGET}
+	${TEST} -d ${.TARGET:H} || ${MKDIR} ${.TARGET:H};		\
+	if [ -s ${_INSTALL_FONTS_DATAFILE} ]; then			\
+		${SED} ${FILES_SUBST_SED} ../../mk/pkginstall/fonts	\
+			> ${.TARGET};					\
+	else								\
+		${TOUCH} ${TOUCH_ARGS} ${.TARGET};			\
+	fi
+
+# ICON_THEMES indicates whether icon theme cache files should be automatically
+#	updated with the gtk-update-con-cache tool from a GTK+ package if available.
+#	It is either YES or NO and defaults to NO.
+#
+ICON_THEMES?=	NO
+
+_INSTALL_ICON_THEMES_FILE=	${_PKGINSTALL_DIR}/icon-themes
+_INSTALL_ICON_THEMES_DATAFILE=	${_PKGINSTALL_DIR}/icon-themes-data
+_INSTALL_UNPACK_TMPL+=		${_INSTALL_ICON_THEMES_FILE}
+_INSTALL_DATA_TMPL+=		${_INSTALL_ICON_THEMES_DATAFILE}
+
+# The icon theme cache is used by GTK+2 and GTK3+ applications.
+# List their update-icon-cache tools.
+#
+.if !empty(ICON_THEMES:M[Yy][Ee][Ss])
+FILES_SUBST+=		GTK2_UPDATE_ICON_CACHE=${LOCALBASE}/bin/gtk2-update-icon-cache
+FILES_SUBST+=		GTK3_UPDATE_ICON_CACHE=${LOCALBASE}/bin/gtk-update-icon-cache
+.endif
+
+${_INSTALL_ICON_THEMES_DATAFILE}:
 	${RUN}								\
-	if ${_ZERO_FILESIZE_P} ${_INSTALL_FONTS_DATAFILE}; then		\
+	${TEST} -d ${.TARGET:H} || ${MKDIR} ${.TARGET:H};		\
+	${TOUCH} ${TOUCH_ARGS} ${.TARGET}
+
+.if !empty(ICON_THEMES:M[Yy][Ee][Ss])
+.PHONY: install-script-data-icon-themes
+install-script-data: install-script-data-icon-themes
+install-script-data-icon-themes:
+	${RUN}${_PKGINSTALL_FUNCS_SH};					\
+	if ${TEST} -x ${INSTALL_FILE}; then				\
+		${ICON_THEMES_cmd} |					\
+		while read theme; do					\
+			theme=`strip_prefix "$$theme"`;			\
+			${ECHO} "# ICON_THEME: $$theme"			\
+				>> ${INSTALL_FILE};			\
+		done;							\
+		cd ${PKG_DB_TMPDIR} && ${PKGSRC_SETENV} ${INSTALL_SCRIPTS_ENV} \
+		${_PKG_DEBUG_SCRIPT} ${INSTALL_FILE} ${PKGNAME}		\
+			UNPACK +ICON_THEMES;				\
+	fi
+.endif
+
+${_INSTALL_ICON_THEMES_FILE}: ${_INSTALL_ICON_THEMES_DATAFILE}
+${_INSTALL_ICON_THEMES_FILE}: ../../mk/pkginstall/icon-themes
+	${RUN}								\
+	${TEST} -d ${.TARGET:H} || ${MKDIR} ${.TARGET:H};		\
+	${SED} ${FILES_SUBST_SED} ../../mk/pkginstall/icon-themes > ${.TARGET}
+.if empty(ICON_THEMES:M[Yy][Ee][Ss])
+	${RUN}								\
+	if [ ! -s ${_INSTALL_ICON_THEMES_DATAFILE} ]; then		\
 		${RM} -f ${.TARGET};					\
 		${TOUCH} ${TOUCH_ARGS} ${.TARGET};			\
 	fi
+.endif
 
 # PKG_CREATE_USERGROUP indicates whether the INSTALL script should
 #	automatically add any needed users/groups to the system using
@@ -994,6 +1006,9 @@ ${_INSTALL_FONTS_FILE}: ../../mk/pkginstall/fonts
 # PKG_RCD_SCRIPTS indicates whether to automatically install rc.d scripts
 #	to ${RCD_SCRIPTS_DIR}.  It is either YES or NO and defaults to
 #	NO.  This variable only takes effect if ${PKG_CONFIG} == "YES".
+#	Unmodified scripts are removed upon deinstall.  Modified scripts
+#	are left in-place and will not be replaced if the package is
+#	reinstalled or upgraded.	
 #
 # PKG_REGISTER_SHELLS indicates whether to automatically register shells
 #	in /etc/shells.  It is either YES or NO and defaults to YES.
@@ -1007,11 +1022,9 @@ ${_INSTALL_FONTS_FILE}: ../../mk/pkginstall/fonts
 #
 .if ${PKG_DEVELOPER:Uno} != "no"
 FONTS_VERBOSE?=		YES
-INFO_FILES_VERBOSE?=	YES
 OCAML_FINDLIB_REGISTER_VERBOSE?=	YES
 .else
 FONTS_VERBOSE?=		NO
-INFO_FILES_VERBOSE?=	NO
 OCAML_FINDLIB_REGISTER_VERBOSE?=	NO
 .endif
 PKG_CREATE_USERGROUP?=	YES
@@ -1027,7 +1040,6 @@ FILES_SUBST+=		PKG_RCD_SCRIPTS=${PKG_RCD_SCRIPTS:Q}
 FILES_SUBST+=		PKG_REGISTER_SHELLS=${PKG_REGISTER_SHELLS:Q}
 FILES_SUBST+=		PKG_UPDATE_FONTS_DB=${PKG_UPDATE_FONTS_DB:Q}
 FILES_SUBST+=		FONTS_VERBOSE=${FONTS_VERBOSE:Q}
-FILES_SUBST+=		INFO_FILES_VERBOSE=${INFO_FILES_VERBOSE:Q}
 FILES_SUBST+=		OCAML_FINDLIB_REGISTER_VERBOSE=${OCAML_FINDLIB_REGISTER_VERBOSE:Q}
 
 # Substitute for various programs used in the DEINSTALL/INSTALL scripts and
@@ -1054,7 +1066,7 @@ FILES_SUBST+=		GTAR=${GTAR:Q}
 FILES_SUBST+=		HEAD=${HEAD:Q}
 FILES_SUBST+=		ID=${ID:Q}
 FILES_SUBST+=		INSTALL_INFO=${INSTALL_INFO:Q}
-FILES_SUBST+=		LINKFARM=${LINKFARM:Q}
+FILES_SUBST+=		LINKFARM=${LINKFARM_CMD:Q}
 FILES_SUBST+=		LN=${LN:Q}
 FILES_SUBST+=		LS=${LS:Q}
 FILES_SUBST+=		MKDIR=${MKDIR:Q}
@@ -1100,16 +1112,15 @@ generate-install-scripts:						\
 		${_DEINSTALL_FILE} ${_INSTALL_FILE}			\
 		${_DEINSTALL_FILE_DFLT} ${_INSTALL_FILE_DFLT}
 .if !exists(${DEINSTALL_FILE}) || !exists(${INSTALL_FILE})
-	${RUN}${MKDIR} ${INSTALL_FILE:H}
-	${RUN}${MKDIR} ${DEINSTALL_FILE:H}
 	${RUN}								\
+	${TEST} -d ${INSTALL_FILE:H} || ${MKDIR} ${INSTALL_FILE:H};	\
+	${TEST} -d ${DEINSTALL_FILE:H} || ${MKDIR} ${DEINSTALL_FILE:H};	\
 	if ${CMP} -s ${_INSTALL_FILE_DFLT:Q} ${_INSTALL_FILE:Q}; then	\
 		${TRUE};						\
 	else								\
 		${CP} -f ${_INSTALL_FILE} ${INSTALL_FILE};		\
 		${CP} -f ${_DEINSTALL_FILE} ${DEINSTALL_FILE};		\
-	fi
-	${RUN}								\
+	fi;								\
 	if ${CMP} -s ${_DEINSTALL_FILE_DFLT:Q} ${_DEINSTALL_FILE:Q}; then \
 		${TRUE};						\
 	else								\
@@ -1118,36 +1129,38 @@ generate-install-scripts:						\
 .endif
 
 ${_DEINSTALL_FILE_DFLT}: ${_DEINSTALL_TEMPLATES_DFLT}
-	${RUN}${MKDIR} ${.TARGET:H}
-	${RUN}${CAT} ${.ALLSRC} | ${SED} ${FILES_SUBST_SED} > ${.TARGET}
-	${RUN}${CHMOD} +x ${.TARGET}
+	${RUN}								\
+	${TEST} -d ${.TARGET:H} || ${MKDIR} ${.TARGET:H};		\
+	${SED} ${FILES_SUBST_SED} ${.ALLSRC} > ${.TARGET};		\
+	${CHMOD} +x ${.TARGET}
 
 ${_INSTALL_FILE_DFLT}: ${_INSTALL_TEMPLATES_DFLT}
-	${RUN}${MKDIR} ${.TARGET:H}
-	${RUN}${CAT} ${.ALLSRC} | ${SED} ${FILES_SUBST_SED} > ${.TARGET}
-	${RUN}${CHMOD} +x ${.TARGET}
+	${RUN}								\
+	${TEST} -d ${.TARGET:H} || ${MKDIR} ${.TARGET:H};		\
+	${SED} ${FILES_SUBST_SED} ${.ALLSRC} > ${.TARGET};		\
+	${CHMOD} +x ${.TARGET}
 
 ${_DEINSTALL_FILE}: ${DEINSTALL_SRC}
-	${RUN}${MKDIR} ${.TARGET:H}
 	${RUN}								\
+	${TEST} -d ${.TARGET:H} || ${MKDIR} ${.TARGET:H};		\
 	exec 1>>${.TARGET};						\
 	case ${.ALLSRC:Q}"" in						\
 	"")	${ECHO} "#!${SH}" ;					\
 		${ECHO} "exit 0" ;;					\
-	*)	${CAT} ${.ALLSRC} | ${SED} ${FILES_SUBST_SED} ;;	\
-	esac
-	${RUN}${CHMOD} +x ${.TARGET}
+	*)	${SED} ${FILES_SUBST_SED} ${.ALLSRC} ;;			\
+	esac;								\
+	${CHMOD} +x ${.TARGET}
 
 ${_INSTALL_FILE}: ${INSTALL_SRC}
-	${RUN}${MKDIR} ${.TARGET:H}
 	${RUN}								\
+	${TEST} -d ${.TARGET:H} || ${MKDIR} ${.TARGET:H};		\
 	exec 1>>${.TARGET};						\
 	case ${.ALLSRC:Q}"" in						\
 	"")	${ECHO} "#!${SH}" ;					\
 		${ECHO} "exit 0" ;;					\
-	*)	${CAT} ${.ALLSRC} | ${SED} ${FILES_SUBST_SED} ;;	\
-	esac
-	${RUN}${CHMOD} +x ${.TARGET}
+	*)	${SED} ${FILES_SUBST_SED} ${.ALLSRC} ;;			\
+	esac;								\
+	${CHMOD} +x ${.TARGET}
 
 # rc.d scripts are automatically generated and installed into the rc.d
 # scripts example directory at the post-install step.  The following
@@ -1177,10 +1190,11 @@ RCD_SCRIPT_WRK.${_script_}?=	${WRKDIR}/.rc.d/${_script_}
 .  if !empty(RCD_SCRIPT_SRC.${_script_})
 generate-rcd-scripts: ${RCD_SCRIPT_WRK.${_script_}}
 ${RCD_SCRIPT_WRK.${_script_}}: ${RCD_SCRIPT_SRC.${_script_}}
-	@${STEP_MSG} "Creating ${.TARGET}"
-	${RUN}${MKDIR} ${.TARGET:H}
-	${RUN}${CAT} ${.ALLSRC} | ${SED} ${FILES_SUBST_SED} > ${.TARGET}
-	${RUN}${CHMOD} +x ${.TARGET}
+	${RUN}								\
+	${STEP_MSG} "Creating ${.TARGET}";				\
+	${TEST} -d ${.TARGET:H} || ${MKDIR} ${.TARGET:H};		\
+	${SED} ${FILES_SUBST_SED} ${.ALLSRC} > ${.TARGET};		\
+	${CHMOD} +x ${.TARGET}
 
 install-rcd-scripts: install-rcd-${_script_}
 install-rcd-${_script_}: ${RCD_SCRIPT_WRK.${_script_}}

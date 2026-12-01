@@ -1,24 +1,29 @@
-# $NetBSD: Makefile,v 1.24 2016/07/09 13:04:12 wiz Exp $
+# $NetBSD: Makefile,v 1.56 2026/09/02 19:04:52 wiz Exp $
 
 DISTNAME=	bmpanel2-2.1pre1
-PKGREVISION=	17
-CATEGORIES=	sysutils
+PKGREVISION=	41
+CATEGORIES=	wm sysutils
 MASTER_SITES=	http://bmpanel2.googlecode.com/files/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://code.google.com/p/bmpanel2/
+HOMEPAGE=	https://github.com/nsf/bmpanel2
 COMMENT=	NETWM-compatible panel for X11
 LICENSE=	mit
 
-BUILD_DEPENDS+=	asciidoc-[0-9]*:../../textproc/asciidoc
+TOOL_DEPENDS+=	asciidoc-[0-9]*:../../textproc/asciidoc
 
 USE_CMAKE=	yes
 USE_LANGUAGES=	c c++
-USE_TOOLS+=	pkg-config gzip
+USE_TOOLS+=	pkg-config
 
-PY_PATCHPLIST=	yes
-REPLACE_PYTHON=	extra/py/bmpanel2.py
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # not yet ported as of 2.1pre1
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_POLICY_VERSION_MINIMUM=3.5
+
+REPLACE_PYTHON=			extra/py/bmpanel2.py
+PYDISTUTILSPKG=			no
+
+EGG_NAME=	bmpanel2cfg-1.0
+
+INSTALLATION_DIRS+=	${PKGMANDIR}/man1
 
 SUBST_CLASSES+=		prefix
 SUBST_SED.prefix=	-e "s,/usr/local,${PREFIX},g"
@@ -29,7 +34,7 @@ SUBST_MESSAGE.prefix=	Fixing path to themes.
 .include "../../devel/glib2/buildlink3.mk"
 .include "../../devel/pango/buildlink3.mk"
 .include "../../lang/python/application.mk"
-.include "../../lang/python/extension.mk"
+.include "../../lang/python/egg.mk"
 .include "../../graphics/cairo/buildlink3.mk"
 .include "../../x11/libX11/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

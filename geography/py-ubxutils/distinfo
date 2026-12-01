@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.3 2026/05/16 12:29:31 gdt Exp $
+
+BLAKE2s (pyubxutils-1.0.6.tar.gz) = 512adf0ffa81aae18ae743467578356b0d0c614f9427531096fd3b13c2484a77
+SHA512 (pyubxutils-1.0.6.tar.gz) = 446cad540737f5b87cc6894ddfaab909ff30b70f9cfa1fa8969a871bf84d6a69fc1b8fa4a895916754689dc6ca1dc0a2103613741b822b0058177b7042a503f9
+Size (pyubxutils-1.0.6.tar.gz) = 36304 bytes

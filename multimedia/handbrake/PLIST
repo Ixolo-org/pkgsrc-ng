@@ -1,11 +1,2 @@
-@comment $NetBSD: PLIST,v 1.2 2009/06/14 18:08:06 joerg Exp $
+@comment $NetBSD: PLIST,v 1.9 2025/08/30 04:45:32 ryoon Exp $
 bin/HandBrakeCLI
-bin/ghb
-share/applications/ghb.desktop
-share/doc/ghb/AUTHORS
-share/doc/ghb/COPYING
-share/doc/ghb/ChangeLog
-share/doc/ghb/INSTALL
-share/doc/ghb/NEWS
-share/doc/ghb/README
-share/icons/hicolor/128x128/apps/hb-icon.png

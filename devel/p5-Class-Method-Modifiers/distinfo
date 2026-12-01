@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.11 2016/03/06 08:54:06 bsiegert Exp $
+$NetBSD: distinfo,v 1.15 2023/05/20 07:12:00 wiz Exp $
 
-SHA1 (Class-Method-Modifiers-2.12.tar.gz) = 89ebf05cb56d76daa823a5dd6cd3b591c3d90220
-RMD160 (Class-Method-Modifiers-2.12.tar.gz) = d4dee4ac8695299757afb6ecdc1f2b91f83ab5d2
-SHA512 (Class-Method-Modifiers-2.12.tar.gz) = 18c7cdff214d39a475b116cc5e6dda043c31765bcdfa9a1fa7242ce61e42583c4981d41a43ba556fb5a057e0cfbd5e52dd60048ea7dfae0fec3618dc47876dd4
-Size (Class-Method-Modifiers-2.12.tar.gz) = 38979 bytes
+BLAKE2s (Class-Method-Modifiers-2.15.tar.gz) = 389006d5954852917eaaf11f9870eb553fd5b1319ccf81cf3c0c983a71432d5f
+SHA512 (Class-Method-Modifiers-2.15.tar.gz) = 427d21418516ff296b5a536a2d1f13b81b92d36f1c17c2366bc65fd2f05bf6afc7d02a4257033f53ee14d806b43e8d4322c6eac256d1c0e892926c4e7f878995
+Size (Class-Method-Modifiers-2.15.tar.gz) = 41167 bytes

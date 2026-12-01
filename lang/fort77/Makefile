@@ -1,8 +1,8 @@
-# $NetBSD: Makefile,v 1.31 2016/07/24 21:01:27 rillig Exp $
+# $NetBSD: Makefile,v 1.36 2022/06/28 11:34:10 wiz Exp $
 #
 
 DISTNAME=		fort77-1.18
-PKGREVISION=		7
+PKGREVISION=		12
 CATEGORIES=		lang
 MASTER_SITES=		${MASTER_SITE_SUNSITE:=devel/lang/fortran/}
 

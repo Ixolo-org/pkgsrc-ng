@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.14 2026/09/11 08:10:30 adam Exp $
+
+BLAKE2s (aiormq-7.0.0.tar.gz) = 260b394de5a174fb03e02a7e30e0941abfcdc5bec912a38625747b0cc78cc723
+SHA512 (aiormq-7.0.0.tar.gz) = 781cefbcdb9fd1ef7ae0040e5186c274953a542de080658e324a2d6e36159ba056c35fb5f8e06c75106d038d325c366fbff996aadd9bee3c236de18ac256a3a4
+Size (aiormq-7.0.0.tar.gz) = 49231 bytes

@@ -1,4 +1,4 @@
-# $NetBSD: toplevel.mk,v 1.7 2016/07/11 22:53:48 wiz Exp $
+# $NetBSD: toplevel.mk,v 1.10 2025/05/05 06:31:58 wiz Exp $
 #
 # This file contains the make targets that can be used from the
 # top-level Makefile. They are in this separate file to keep the
@@ -65,17 +65,16 @@ ${.CURDIR}/PKGDB:
 		npkg=`${EXPR} $$npkg + 1` ; \
 		cd $$PKGSRCDIR  ; \
 	done
+	@${ECHO_MSG}
 
 .PHONY: index
 index:
-	@${RM} -f ${.CURDIR}/INDEX
-	@${MAKE} ${.CURDIR}/INDEX
+	@${MAKE} ${.CURDIR}/PKGDB
+	@${AWK} -f ./mk/scripts/genindex.awk -v SORT=${SORT} -v INDEX=${.CURDIR}/INDEX.new ${.CURDIR}/PKGDB && ${MV} ${.CURDIR}/INDEX.new ${.CURDIR}/INDEX
+	@${RM} -f ${.CURDIR}/PKGDB
 
 ${.CURDIR}/INDEX:
-	@${MAKE} ${.CURDIR}/PKGDB
-	@${RM} -f ${.CURDIR}/INDEX
-	@${AWK} -f ./mk/scripts/genindex.awk PKGSRCDIR=${.CURDIR} SORT=${SORT} ${.CURDIR}/PKGDB
-	@${RM} -f ${.CURDIR}/PKGDB
+	@${MAKE} index
 
 print-index: ${.CURDIR}/INDEX
 	@${AWK} -F\| '{ printf("Pkg:\t%s\nPath:\t%s\nInfo:\t%s\nMaint:\t%s\nIndex:\t%s\nB-deps:\t%s\nR-deps:\t%s\nArch:\t%s\n\n", $$1, $$2, $$4, $$6, $$7, $$8, $$9, $$10); }' < ${.CURDIR}/INDEX

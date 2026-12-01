@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.8.4.1 2026/11/11 10:48:45 maya Exp $
+
+BLAKE2s (jekyll-seo-tag-2.9.1.gem) = 22f79a1fc664d5d209dadf39834389377ca2f4f337337611e5b10e1774dfe9ce
+SHA512 (jekyll-seo-tag-2.9.1.gem) = 877a909275d4fb1f61add6548ea79ca10cd274c1c80990a683dea587f0c1e7d32c120f2b3e10fd72a577cbc279dab849226937d36fdf4e4cb3db640feede0361
+Size (jekyll-seo-tag-2.9.1.gem) = 23552 bytes

@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.8 2016/06/08 19:24:11 wiz Exp $
+# $NetBSD: Makefile,v 1.19 2026/07/16 19:04:28 wiz Exp $
 
 DISTNAME=		Net-Google-AuthSub-0.5
 PKGNAME=		p5-${DISTNAME}
-PKGREVISION=		6
+PKGREVISION=		16
 CATEGORIES=		net perl5
 MASTER_SITES=		${MASTER_SITE_PERL_CPAN:=Net/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://search.cpan.org/dist/Net-Google-AuthSub/
+HOMEPAGE=		https://metacpan.org/release/Net-Google-AuthSub
 COMMENT=		Perl module for interacting with sites using Google-style AuthSub
 LICENSE=		${PERL5_LICENSE}
 

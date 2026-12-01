@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 03:29:13 agc Exp $
+$NetBSD: distinfo,v 1.27 2026/08/12 08:52:40 adam Exp $
 
-SHA1 (pyobjc-framework-DictionaryServices-3.0.4.tar.gz) = 295f0c5ff6f3c5d704b4ec1a416a121d227bca1e
-RMD160 (pyobjc-framework-DictionaryServices-3.0.4.tar.gz) = d55140b5a56392a95342a486e4179e0edef906a2
-SHA512 (pyobjc-framework-DictionaryServices-3.0.4.tar.gz) = dc0d256df7e06191060fdb61f0a1a3f64b0addec955ab4fbcff730cfeae058b0d194741e42860001986a9e39b17a9fbbca4940234197774c0663c567b01d1790
-Size (pyobjc-framework-DictionaryServices-3.0.4.tar.gz) = 9052 bytes
+BLAKE2s (pyobjc_framework_dictionaryservices-12.2.2.tar.gz) = be7654bad254af4ed49e65e24849f37a6ee00275e6360df0d1e8d77a61437294
+SHA512 (pyobjc_framework_dictionaryservices-12.2.2.tar.gz) = 60a1416e9ffca04caf6f925fbfb63bbbb873f04d0f09db629de906354655b3491987862f0b9ab78756acc4f86f558480703d91ef9d5341ca2c1cd02d8e82f39b
+Size (pyobjc_framework_dictionaryservices-12.2.2.tar.gz) = 10777 bytes

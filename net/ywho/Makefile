@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.16 2013/03/14 17:09:10 kim Exp $
+# $NetBSD: Makefile,v 1.18 2023/12/19 12:31:08 zafer Exp $
 #
 
 DISTNAME=		ywho-1.3
 CATEGORIES=		net
-MASTER_SITES=		http://oss.gw.com/people/kim/
+MASTER_SITES=		https://software.kimmo.suominen.com/
 
-MAINTAINER=		kim@tac.nyc.ny.us
+MAINTAINER=		pkgsrc-users@NetBSD.org
 COMMENT=		Who, users, uptime on clients in a sun-RPC network
 
 NO_CONFIGURE=		yes

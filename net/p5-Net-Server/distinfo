@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.14 2015/11/04 00:35:23 agc Exp $
+$NetBSD: distinfo,v 1.24 2026/02/22 07:33:23 wiz Exp $
 
-SHA1 (Net-Server-2.008.tar.gz) = ee8d6bda51c905a70f3a0ebaa7dca6c2d73d5f85
-RMD160 (Net-Server-2.008.tar.gz) = 1fc5cf50985e1d7555170e8d9e404416442192f7
-SHA512 (Net-Server-2.008.tar.gz) = cbc7697f598db10931a10701a23aa5e98a6eba377bbc6c17d3d77baf26e0e83cf4e9c163e954faca3d3145b33264fd5a10cc2f7c6e219a7d6425ed3cc73f254a
-Size (Net-Server-2.008.tar.gz) = 119565 bytes
+BLAKE2s (Net-Server-2.018.tar.gz) = a487e622605b7071b2d2d5520214d64d6dee4a52b973a976c7f048294a6d619a
+SHA512 (Net-Server-2.018.tar.gz) = a7045397431d8f986e755a7abb208ac73c2ec9bd2ea2100a846684bd6afc49a4354d77b02bba8e29f793021c0aa8f3dfd2c5721dadb01b242877a74c3e5171c8
+Size (Net-Server-2.018.tar.gz) = 171468 bytes

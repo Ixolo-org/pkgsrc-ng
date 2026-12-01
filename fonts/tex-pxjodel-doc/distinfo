@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2026/03/26 10:03:46 markd Exp $
+
+BLAKE2s (pxjodel.doc.r77682.tar.xz) = 7b8003511fe6c941693520eb14545b1662c2074a5b61763cfba28e7272bc2e6c
+SHA512 (pxjodel.doc.r77682.tar.xz) = 34ade4c0b4670328435a5146ee9f3d9b2bd65137878d9e9fcfcced053045cad8d360bbd09cb4108c8c9a9806835b90cd36fe2ba7b5f809ab185b1b975f6f2d40
+Size (pxjodel.doc.r77682.tar.xz) = 111900 bytes

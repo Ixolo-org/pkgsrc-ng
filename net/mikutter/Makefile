@@ -1,46 +1,39 @@
-# $NetBSD: Makefile,v 1.126 2016/09/17 19:31:41 tsutsui Exp $
-#
+# $NetBSD: Makefile,v 1.238 2026/09/02 19:04:00 wiz Exp $
 
-DISTNAME=	mikutter.3.4.3
-PKGNAME=	${RUBY_PKGPREFIX}-${DISTNAME:S/./-/}
+DISTNAME=	mikutter-5.1.2
+PKGNAME=	${RUBY_PKGPREFIX}-${DISTNAME}
+PKGREVISION=	2
 CATEGORIES=	net
-MASTER_SITES=	http://mikutter.hachune.net/bin/
+MASTER_SITES=	https://mikutter.hachune.net/bin/
 
 MAINTAINER=	tsutsui@NetBSD.org
-HOMEPAGE=	http://mikutter.hachune.net/
-COMMENT=	Simple, powerful, and moeful twitter client
-LICENSE=	mit AND cc-by-sa-v3.0
+HOMEPAGE=	https://mikutter.hachune.net/
+COMMENT=	Simple, powerful, and moeful mastodon client
+LICENSE=	mit AND apache-2.0 AND cc-by-sa-v3.0
 
 .include "../../lang/ruby/rubyversion.mk"
 
-DEPENDS+=	${RUBY_PKGPREFIX}-pluggaloid>=1.1.1:../../net/ruby-pluggaloid
-DEPENDS+=	${RUBY_PKGPREFIX}-gnome2-gtk>=3.0.8:../../x11/ruby-gnome2-gtk
-DEPENDS+=	${RUBY_PKGPREFIX}-gettext>=3.0.1:../../devel/ruby-gettext
-DEPENDS+=	${RUBY_PKGPREFIX}-oauth>=0.5.1:../../security/ruby-oauth
-DEPENDS+=	${RUBY_PKGPREFIX}-addressable>=2.3:../../net/ruby-addressable
-DEPENDS+=	${RUBY_PKGPREFIX}-memoist-[0-9]*:../../devel/ruby-memoist
-DEPENDS+=	${RUBY_PKGPREFIX}-hmac>=0.4:../../security/ruby-hmac
-DEPENDS+=	${RUBY_PKGPREFIX}-typed-array>=0.1:../../misc/ruby-typed-array
-DEPENDS+=	${RUBY_PKGPREFIX}-delayer-[0-9]*:../../devel/ruby-delayer
-DEPENDS+=	${RUBY_PKGPREFIX}-delayer-deferred>=1.0.4:../../devel/ruby-delayer-deferred
+DEPENDS+=	${RUBY_PKGPREFIX}-addressable>=2.8.0:../../net/ruby-addressable
+DEPENDS+=	${RUBY_PKGPREFIX}-delayer>=1.2.1:../../devel/ruby-delayer
+DEPENDS+=	${RUBY_PKGPREFIX}-delayer-deferred>=2.2.0:../../devel/ruby-delayer-deferred
+DEPENDS+=	${RUBY_PKGPREFIX}-diva>=2.0.1:../../devel/ruby-diva
+DEPENDS+=	${RUBY_PKGPREFIX}-gettext>=3.4.1:../../devel/ruby-gettext
+DEPENDS+=	${RUBY_PKGPREFIX}-httpclient>=2.8.3nb1:../../www/ruby-httpclient
+DEPENDS+=	${RUBY_PKGPREFIX}-memoist>=0.16.2:../../devel/ruby-memoist
+DEPENDS+=	${RUBY_PKGPREFIX}-moneta-[0-9]*:../../databases/ruby-moneta
 DEPENDS+=	${RUBY_PKGPREFIX}-nokogiri-[0-9]*:../../textproc/ruby-nokogiri
-DEPENDS+=	${RUBY_PKGPREFIX}-httpclient-[0-9]*:../../www/ruby-httpclient
-DEPENDS+=	${RUBY_PKGPREFIX}-moneta>=0.7:../../databases/ruby-moneta
-DEPENDS+=	${RUBY_PKGPREFIX}-twitter-text-[0-9]*:../../net/ruby-twitter-text
+DEPENDS+=	${RUBY_PKGPREFIX}-pluggaloid>=1.7.0:../../net/ruby-pluggaloid
+DEPENDS+=	${RUBY_PKGPREFIX}-typed-array>=0.1.2:../../misc/ruby-typed-array
 
-WRKSRC=		${WRKDIR}/mikutter
 USE_LANGUAGES=	# none
 USE_TOOLS+=	pax
 
-REPLACE_RUBY=	mikutter.rb devel/makechi.rb
+REPLACE_RUBY=		mikutter.rb
 REPLACE_RUBY_DIRS=	core
-.include "../../lang/ruby/replace.mk"
 
 INSTALLATION_DIRS+=	bin share/doc/mikutter share/applications share/mikutter
 
 do-build:
-	cd ${WRKSRC}/devel && \
-		${RM} -rf debian
 	${RM} -rf ${WRKSRC}/vendor
 	${SED} -e 's,@PREFIX@,${PREFIX},g' < ${FILESDIR}/desktop.in > ${WRKDIR}/desktop
 	${SED} -e 's,@PREFIX@,${PREFIX},g' < ${FILESDIR}/mikutter.sh.in > ${WRKDIR}/mikutter.sh
@@ -48,12 +41,11 @@ do-build:
 do-install:
 	${INSTALL_SCRIPT} ${WRKSRC}/mikutter.rb ${DESTDIR}${PREFIX}/share/mikutter
 	${INSTALL_DATA} ${WRKSRC}/Gemfile ${DESTDIR}${PREFIX}/share/mikutter
-	cd ${WRKSRC} && pax -rwpp -s '/.*\.orig//' core devel plugin ${DESTDIR}${PREFIX}/share/mikutter
+	cd ${WRKSRC} && pax -rwpp -s ':^.*\.orig$$::' -s ':^.*\.orig_dist$$::' core plugin ${DESTDIR}${PREFIX}/share/mikutter
 	${INSTALL_DATA} ${WRKSRC}/README ${DESTDIR}${PREFIX}/share/doc/mikutter
 	${INSTALL_SCRIPT} ${WRKDIR}/mikutter.sh ${DESTDIR}${PREFIX}/bin/mikutter
 	${INSTALL_DATA} ${WRKDIR}/desktop ${DESTDIR}${PREFIX}/share/applications/mikutter.desktop
 
-RUBY_JSON_TYPE=	pure
-RUBY_JSON_REQD=	1.8
-.include "../../lang/ruby/json.mk"
+.include "../../x11/ruby-gtk3/buildlink3.mk"
+.include "../../lang/ruby/replace.mk"
 .include "../../mk/bsd.pkg.mk"

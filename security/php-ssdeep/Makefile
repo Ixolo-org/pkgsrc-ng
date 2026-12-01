@@ -1,16 +1,17 @@
-# $NetBSD: Makefile,v 1.5 2016/09/11 17:03:27 taca Exp $
+# $NetBSD: Makefile,v 1.9 2025/02/08 03:52:44 taca Exp $
 #
 
 MODNAME=		ssdeep
-PECL_VERSION=		1.0.4
+PECL_VERSION=		1.1.0
+PKGREVISION=		1
 CATEGORIES+=		security
 
 MAINTAINER=		khorben@defora.org
-HOMEPAGE=		http://treffynnon.github.io/php_ssdeep/
+HOMEPAGE=		https://github.com/php/pecl-text-ssdeep
 COMMENT=		PHP extension for ssdeep
 LICENSE=		artistic
 
-PHP_VERSIONS_ACCEPTED=	56
+PHP_VERSIONS_ACCEPTED=	56 74
 
 CONFIGURE_ARGS+=	--with-ssdeep=${PREFIX}
 

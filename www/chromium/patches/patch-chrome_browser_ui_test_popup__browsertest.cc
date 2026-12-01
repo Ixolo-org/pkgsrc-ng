@@ -1,0 +1,26 @@
+$NetBSD: patch-chrome_browser_ui_test_popup__browsertest.cc,v 1.25 2026/09/02 13:13:25 kikadf Exp $
+
+* Part of patchset to build chromium on NetBSD
+* Based on OpenBSD's chromium patches, and
+  pkgsrc's qt5-qtwebengine patches
+
+--- chrome/browser/ui/test/popup_browsertest.cc.orig	2026-08-31 22:47:51.000000000 +0000
++++ chrome/browser/ui/test/popup_browsertest.cc
+@@ -79,7 +79,7 @@ IN_PROC_BROWSER_TEST_F(PopupTest, OpenLe
+   const display::Display display = GetDisplayNearestBrowser(popup);
+   gfx::Rect expected(popup->GetWindow()->GetBounds().size());
+   expected.AdjustToFit(display.work_area());
+-#if BUILDFLAG(IS_LINUX)
++#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
+   // TODO(crbug.com/40815883) Desktop Linux window bounds are inaccurate.
+   expected.Outset(50);
+   EXPECT_TRUE(expected.Contains(popup->GetWindow()->GetBounds()))
+@@ -111,7 +111,7 @@ IN_PROC_BROWSER_TEST_F(PopupTest, OpenCl
+     // The popup should be constrained to the opener's available display space.
+     EXPECT_EQ(display, GetDisplayNearestBrowser(popup));
+     gfx::Rect work_area(display.work_area());
+-#if BUILDFLAG(IS_LINUX)
++#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
+     // TODO(crbug.com/40815883) Desktop Linux bounds flakily extend outside the
+     // work area on trybots, when opening with excessive width and height, e.g.:
+     // width=${screen.availWidth+300},height=${screen.availHeight+300} yields:

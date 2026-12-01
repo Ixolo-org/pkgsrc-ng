@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.18 2026/05/26 07:06:54 adam Exp $
+
+BLAKE2s (parse-1.22.1.tar.gz) = 267c34711bddf20389a27a91bfd6593744038c3585eb24bde23b169234b4dc2f
+SHA512 (parse-1.22.1.tar.gz) = 42aac258a9de08fc91816a97af04c378e3e1f9bcee554fb421185e799e2c4b1e2cd0cad5602ffb3043bb347851f0b2c1571a11c4a9cd82d3d0011d12cbbc0496
+Size (parse-1.22.1.tar.gz) = 36970 bytes

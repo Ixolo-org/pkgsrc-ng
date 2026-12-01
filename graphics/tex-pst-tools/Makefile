@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.1 2016/04/23 22:32:02 markd Exp $
+# $NetBSD: Makefile,v 1.8 2022/04/10 06:30:44 markd Exp $
 
 DISTNAME=	pst-tools
-PKGNAME=	tex-${DISTNAME}-0.05
-TEXLIVE_REV=	34067
+PKGNAME=	tex-${DISTNAME}-0.12
+TEXLIVE_REV=	60621
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/pst-tools
-COMMENT=	PStricks support functions
+HOMEPAGE=	https://ctan.org/pkg/pst-tools
+COMMENT=	PSTricks support functions
 LICENSE=	lppl-1.3c
 
 .include "../../print/texlive/package.mk"

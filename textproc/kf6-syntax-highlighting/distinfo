@@ -1,0 +1,6 @@
+$NetBSD: distinfo,v 1.5 2026/09/06 10:05:19 markd Exp $
+
+BLAKE2s (syntax-highlighting-6.29.0.tar.xz) = b31da0ab48c8cefa8b3fadb5e2f0722ed0faf5904246557289f6d25b2ed78240
+SHA512 (syntax-highlighting-6.29.0.tar.xz) = f45ee16a8ff5d2f4971a92cc3485166d552b9ba4550745ffd0d502275bdc79e8159ea4e0e95b246711a281b852a6500cb609c08f830ac976b16f289af7f09a24
+Size (syntax-highlighting-6.29.0.tar.xz) = 3938932 bytes
+SHA1 (patch-autotests_input_highlight.sh) = a03c2d3a389b066d914a1c1aab97977013af4626

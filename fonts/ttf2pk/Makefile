@@ -1,31 +1,24 @@
-# $NetBSD: Makefile,v 1.32 2016/06/16 03:57:26 markd Exp $
+# $NetBSD: Makefile,v 1.46 2026/04/03 03:25:16 markd Exp $
 
-DISTNAME=	texlive-20160523-source
+.include "../../print/texlive/Makefile.common"
+
 PKGNAME=	ttf2pk-2.0
-PKGREVISION=	2
+PKGREVISION=	14
 CATEGORIES=	fonts print
-MASTER_SITES=	ftp://tug.org/historic/systems/texlive/2016/
-EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	bernhard@SDG.de
-HOMEPAGE=	http://www.freetype.org/
+HOMEPAGE=	https://www.freetype.org/
 COMMENT=	TrueType to TeX PK font converter
+LICENSE=	gnu-gpl-v2
 
-EXTRACT_ELEMENTS=	${DISTNAME}/build-aux \
-			${DISTNAME}/texk/ttf2pk2
+EXTRACT_ELEMENTS+=	${DISTNAME}/texk/ttf2pk2
 
-GNU_CONFIGURE=	yes
-USE_LIBTOOL=	yes
-USE_TOOLS+=	pkg-config
 WRKSRC=		${WRKDIR}/${DISTNAME}/texk/ttf2pk2
 
-CONFIG_GUESS_OVERRIDE+=	${WRKDIR}/${DISTNAME}/build-aux/config.guess
-CONFIG_SUB_OVERRIDE+=	${WRKDIR}/${DISTNAME}/build-aux/config.sub
-
 CONFIGURE_ARGS+=	--with-system-kpathsea
-CONFIGURE_ARGS+=	--with-system-zlib \
-		--with-zlib-includes=${BUILDLINK_PREFIX.zlib}/include \
-		--with-zlib-libdir=${BUILDLINK_PREFIX.zlib}/lib
+CONFIGURE_ARGS+=	--with-system-zlib
+CONFIGURE_ARGS+=	--with-zlib-includes=${BUILDLINK_PREFIX.zlib}/include
+CONFIGURE_ARGS+=	--with-zlib-libdir=${BUILDLINK_PREFIX.zlib}/lib
 CONFIGURE_ARGS+=	--with-system-freetype2
 
 .include "../../devel/zlib/buildlink3.mk"

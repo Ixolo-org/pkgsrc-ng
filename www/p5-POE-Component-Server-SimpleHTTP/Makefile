@@ -1,20 +1,22 @@
-# $NetBSD: Makefile,v 1.7 2016/07/09 08:08:05 wen Exp $
+# $NetBSD: Makefile,v 1.23 2026/07/16 19:06:12 wiz Exp $
 
-DISTNAME=	POE-Component-Server-SimpleHTTP-2.22
+DISTNAME=	POE-Component-Server-SimpleHTTP-2.30
 PKGNAME=	p5-${DISTNAME}
+PKGREVISION=	3
 CATEGORIES=	www perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=POE/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/POE-Component-Server-SimpleHTTP/
+HOMEPAGE=	https://metacpan.org/release/POE-Component-Server-SimpleHTTP
 COMMENT=	Simple HTTP Server implementation for POE
 LICENSE=	${PERL5_LICENSE}
 
 USE_LANGUAGES=	# empty
-PERL5_PACKLIST= auto/POE/Component/Server/SimpleHTTP/.packlist
+MAKE_ENV+=	PERL_USE_UNSAFE_INC=1
+PERL5_PACKLIST=	auto/POE/Component/Server/SimpleHTTP/.packlist
 
-BUILD_DEPENDS+=	p5-POE-Filter-HTTP-Parser>=1.06:../../www/p5-POE-Filter-HTTP-Parser
-BUILD_DEPENDS+=	p5-Test-POE-Client-TCP>=0.10:../../devel/p5-Test-POE-Client-TCP
+TOOL_DEPENDS+=	p5-POE-Filter-HTTP-Parser>=1.06:../../www/p5-POE-Filter-HTTP-Parser
+TOOL_DEPENDS+=	p5-Test-POE-Client-TCP>=0.10:../../devel/p5-Test-POE-Client-TCP
 DEPENDS+=	p5-POE>=1.0:../../devel/p5-POE
 DEPENDS+=	p5-HTTP-Date-[0-9]*:../../www/p5-HTTP-Date
 #DEPENDS+=	p5-Storable-[0-9]*:../../devel/p5-Storable

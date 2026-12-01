@@ -1,8 +1,6 @@
-$NetBSD: distinfo,v 1.10 2015/11/03 03:27:21 agc Exp $
+$NetBSD: distinfo,v 1.14 2021/10/26 10:14:29 nia Exp $
 
-SHA1 (cvs-fast-export-1.33.tar.gz) = 597d764e4c662d026d930407f45d3bc0f5edadfc
-RMD160 (cvs-fast-export-1.33.tar.gz) = 7993851464ab168d31632ed7525e98b55bdc3883
-SHA512 (cvs-fast-export-1.33.tar.gz) = b1b6e3b2fdea4e55469770a3a67aba59eebee73deda03655461e354773c9518fe05afa2253eb5656d496220907f9819e20beefee46d550a6275c6193a2797bff
-Size (cvs-fast-export-1.33.tar.gz) = 369144 bytes
-SHA1 (patch-Makefile) = 2098247b7de10f99ce7305fd11ed5ea504b8b408
-SHA1 (patch-lex.l) = b266670431711088f6d86b258304b37b0f91e744
+BLAKE2s (cvs-fast-export-1.44.tar.gz) = 47f864f86132cdb29f9d5a9df97814ebca685278e32f1ba6c8849d2af0d5d6b7
+SHA512 (cvs-fast-export-1.44.tar.gz) = 66209589c692d2b0b2e60494386cb4dbae04f5f6676c89733d3ad6e5ce8b76d3cb70d7b03430be643e44eaff5848fdb7413795e10716a9ed8b4f2a4043f822a5
+Size (cvs-fast-export-1.44.tar.gz) = 512435 bytes
+SHA1 (patch-Makefile) = 9dae05ef78bfc1c3a5e3b2ea9b01144413b9b66e

@@ -1,0 +1,7 @@
+===========================================================================
+$NetBSD: MESSAGE,v 1.2 2023/10/23 06:37:38 wiz Exp $
+
+bzr requires security/py-paramiko in order to push branches over sftp
+and www/py-curl to verify https certificates.
+
+===========================================================================

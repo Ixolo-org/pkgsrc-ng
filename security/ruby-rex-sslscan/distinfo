@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.10 2025/05/18 09:41:53 taca Exp $
+
+BLAKE2s (rex-sslscan-0.1.13.gem) = bf3e607b7fabc1d37ea22fd641f242a7ef86b2595b84f3428dbb7b8b84d9472e
+SHA512 (rex-sslscan-0.1.13.gem) = 397947433e0abf2ee0f38d2ca8b820b7febd4323431ac1e07f9d82215f3186473751121d0dcd7315dba30ef9b46078cd845bfc2129bf2ff4ae637b639e44fe8b
+Size (rex-sslscan-0.1.13.gem) = 12288 bytes

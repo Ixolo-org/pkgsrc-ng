@@ -1,20 +1,42 @@
-# $NetBSD: Makefile,v 1.35 2016/09/20 12:36:20 adam Exp $
+# $NetBSD: Makefile,v 1.97 2026/08/24 07:49:01 adam Exp $
 
-DISTNAME=	ccache-3.3.1
+DISTNAME=	ccache-4.14
 CATEGORIES=	devel
-MASTER_SITES=	http://samba.org/ftp/ccache/
-# do not use xz distfile here, xz needs gettext-lib which leads to circular
-# dependencies on some platforms.
-#EXTRACT_SUFX=	.tar.gz
+MASTER_SITES=	${MASTER_SITE_GITHUB:=ccache/}
+GITHUB_RELEASE=	v${PKGVERSION_NOREV}
+# We choose gzip to minimize dependencies; some platforms do not have
+# xz builtin.
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ccache.samba.org/
+HOMEPAGE=	https://ccache.dev/
 COMMENT=	Cache for C/C++ compilers
 LICENSE=	gnu-gpl-v3 AND modified-bsd AND public-domain AND zlib
 
-GNU_CONFIGURE=		yes
+USE_CXX_FEATURES=	c++17 filesystem
+USE_LANGUAGES=		c c++
+USE_TOOLS+=		perl:build pkg-config
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_TESTING=OFF
+TEST_TARGET=		test
 
-INSTALLATION_DIRS=	bin ${PKGMANDIR}/man1
+REPLACE_SH+=		doc/scripts/generate-html
+REPLACE_SH+=		doc/scripts/generate-manpage
+REPLACE_SH+=		doc/scripts/generate-markdown
 
-.include "../../devel/zlib/buildlink3.mk"
+LDFLAGS.SunOS+=	-lsocket
+
+.include "../../lang/ruby/rubyversion.mk"
+TOOL_DEPENDS+=	${RUBY_PKGPREFIX}-asciidoctor>=2.0.0:../../textproc/ruby-asciidoctor
+
+SUBST_CLASSES+=		rubyver
+SUBST_SED.rubyver+=	-e "s/asciidoctor/asciidoctor${RUBY_SUFFIX}/"
+SUBST_FILES.rubyver+=	doc/CMakeLists.txt
+SUBST_STAGE.rubyver=	pre-configure
+SUBST_MESSAGE.rubyver=	Fixing asciidoctor executable name.
+
+.include "../../archivers/zstd/buildlink3.mk"
+.include "../../databases/hiredis/buildlink3.mk"
+.include "../../devel/cmake/build.mk"
+.include "../../devel/xxhash/buildlink3.mk"
+.include "../../textproc/fmtlib/buildlink3.mk"
+.include "../../mk/atomic64.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,16 +1,16 @@
-# $NetBSD: Makefile,v 1.12 2016/07/09 06:39:04 wiz Exp $
+# $NetBSD: Makefile,v 1.20 2024/01/09 13:34:50 sborrill Exp $
 #
 
 DISTNAME=	Markdown_1.0.1
 PKGNAME=	Markdown-1.0.1
-PKGREVISION=	5
+PKGREVISION=	11
 CATEGORIES=	textproc converters
 MASTER_SITES=	http://daringfireball.net/projects/downloads/
 EXTRACT_SUFX=	.zip
 DIST_SUBDIR=	${PKGNAME_NOREV}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://daringfireball.net/projects/markdown/
+HOMEPAGE=	https://daringfireball.net/projects/markdown/
 COMMENT=	Text-to-HTML conversion tool for web writers
 
 USE_LANGUAGES=	# none
@@ -19,8 +19,8 @@ USE_TOOLS+=	perl:run
 
 REPLACE_PERL+=	Markdown.pl
 
-PERL5_SITELIB=	${PERL5_SUB_INSTALLVENDORLIB:Q}
-PLIST_SUBST+=	PERL5_SITELIB=${PERL5_SITELIB:Q}
+PERL5_SITELIB=		${PERL5_SUB_INSTALLVENDORLIB:Q}
+PLIST_SUBST+=		PERL5_SITELIB=${PERL5_SITELIB:Q}
 INSTALLATION_DIRS=	bin ${PERL5_INSTALLVENDORLIB} share/doc/Markdown
 
 .include "../../mk/bsd.prefs.mk"

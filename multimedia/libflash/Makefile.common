@@ -1,14 +1,14 @@
-# $NetBSD: Makefile.common,v 1.10 2014/10/05 16:41:08 wiz Exp $
+# $NetBSD: Makefile.common,v 1.14 2025/11/17 11:01:10 wiz Exp $
 #
 # used by multimedia/flashplayer/Makefile
 
 DISTNAME=	flash-0.4.10
 CATEGORIES=	multimedia
-MASTER_SITES=	http://www.swift-tools.com/Flash/
+#MASTER_SITES=	http://www.swift-tools.com/Flash/
 EXTRACT_SUFX=	.tgz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://gplflash.sourceforge.net/
+HOMEPAGE=	https://gplflash.sourceforge.net/
 
 USE_LANGUAGES=	c c++
 

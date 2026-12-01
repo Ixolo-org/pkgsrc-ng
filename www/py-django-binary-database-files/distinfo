@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.9 2026/01/28 11:24:40 adam Exp $
+
+BLAKE2s (django_binary_database_files-1.0.19.tar.gz) = 120b05406f27ef6462ac20abe5fd0b475c344548fcc74b1e6f9027ed031315c7
+SHA512 (django_binary_database_files-1.0.19.tar.gz) = 3f6f238f3b1978e931c49c450520ea24be99fb5561341b0b4acd710d2c326d827ed9b6a83357e7741c0f3e37f14e4ca72fb89c0ba6bb8d1b4afe536d8823e73d
+Size (django_binary_database_files-1.0.19.tar.gz) = 36535 bytes

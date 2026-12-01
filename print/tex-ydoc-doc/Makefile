@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.2 2015/04/27 16:06:16 joerg Exp $
+# $NetBSD: Makefile,v 1.4 2023/04/03 11:55:12 markd Exp $
 
 DISTNAME=	ydoc.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-0.6alpha
-PKGREVISION=	1
-TEXLIVE_REV=	26202
+PKGNAME=	tex-${DISTNAME:S/./-/}-0.7alpha
+TEXLIVE_REV=	64887
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://ctan.org/pkg/ydoc
 COMMENT=	Documentation for tex-ydoc
 LICENSE=	lppl-1.3c
 

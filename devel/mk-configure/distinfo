@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.16 2016/06/12 15:30:17 cheusov Exp $
+$NetBSD: distinfo,v 1.42 2024/10/06 09:16:16 cheusov Exp $
 
-SHA1 (mk-configure-0.29.1.tar.gz) = c783f19bf9a2fc4b65030a53f054747bb09686a3
-RMD160 (mk-configure-0.29.1.tar.gz) = 0f5bc0ca8ce364e8bd0d1d7567ab6c5205531508
-SHA512 (mk-configure-0.29.1.tar.gz) = 4dec7cfa1fc982caf91e6592ce00ed8591c5af1ad223a98b75c0b620c3a7f603702d6592e94f5e92c126713d19f5bbfa49816503303fdd92edf97483be6e25ca
-Size (mk-configure-0.29.1.tar.gz) = 295553 bytes
+BLAKE2s (mk-configure-0.40.0.tar.gz) = bf3341f67f18f2955b37c0cfe6a3c7f46248be340e01c3bb3cce90cddf7bab41
+SHA512 (mk-configure-0.40.0.tar.gz) = 8c07028952ce7b34e97fbfe6b465191379c663afd795f0e2f647830a13bdfbbee563076fce09955b3aa3424ad2c38778332ae48769f3ed58e5a2936890ee8be5
+Size (mk-configure-0.40.0.tar.gz) = 366236 bytes

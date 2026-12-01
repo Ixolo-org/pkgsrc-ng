@@ -1,17 +1,20 @@
-$NetBSD: distinfo,v 1.57 2016/04/12 21:33:49 adam Exp $
+$NetBSD: distinfo,v 1.108 2026/06/24 21:57:17 wiz Exp $
 
-SHA1 (inkscape-0.91.tar.bz2) = 9941ee467af570ac71a70f965cd9c48d4993b8f3
-RMD160 (inkscape-0.91.tar.bz2) = 77421bcb96c6ad4fe17e775e86b77d576b90cf32
-SHA512 (inkscape-0.91.tar.bz2) = 3778ef7d4a1c759a7afc093e55eefb69a78dcb60332655cc8ab8c481f54a3e6550df6070178390eb08588245531906b8bef33301f0765a4d28d6c7506fcf3bc7
-Size (inkscape-0.91.tar.bz2) = 25858909 bytes
-SHA1 (patch-ag) = 6b6000f3940ec6db9404a206f9757928c1d5740b
-SHA1 (patch-aj) = 31d6cc8bb179629023bd04bcac0fd935b2c9636d
-SHA1 (patch-ap) = 412509a03d26e925548e3371529a1273db958611
-SHA1 (patch-aq) = fb7de44d33fdc5895ce84ca8d44ff6a6c328c402
-SHA1 (patch-configure) = bda42cbbe460ab19ee3dfa6dcdf212300b1f7694
-SHA1 (patch-src_extension_internal_pdfinput_pdf-parser.cpp) = 7a1aab18cc36756fad1cddbb18cab1ef1431f590
-SHA1 (patch-src_extension_internal_pdfinput_pdf-parser.h) = ba408f45544853f9323f8bd879bd55604072bb7a
-SHA1 (patch-src_io_inkjar.cpp) = 060d59225cfe7b66db5e9f41e76860df9ce12d01
-SHA1 (patch-src_trace_siox.cpp) = daeff4626dace6997f64ab9c96b0bfb304e724c8
-SHA1 (patch-src_ui_clipboard.cpp) = 06fd0f4b15b0c282027db36690d163e90aac06ed
-SHA1 (patch-src_ui_tool_node.h) = 2900ab737d6b9245aabefee5e79564bdbaec57bc
+BLAKE2s (inkscape-1.4.4.tar.xz) = ae725108a91a427e3f6425f27d846663f35e1109160823ee6374f8289dba8f55
+SHA512 (inkscape-1.4.4.tar.xz) = 6ccaad4c63f8f654529a801dfe649501afd8b1243094e0222afbf8141258ab139f418efc112c0a2061a1bba7230ae13a0fc9fdc55ce9052630607a94500c9edd
+Size (inkscape-1.4.4.tar.xz) = 53861940 bytes
+SHA1 (patch-CMakeScripts_DefineDependsandFlags.cmake) = b88c1980a4ab2d844edb936d7f4cd76d104eb512
+SHA1 (patch-src_extension_implementation_script.cpp) = da46549f688da5c9c0ecbeaeac7962e4f261cae4
+SHA1 (patch-src_extension_internal_pdfinput_pdf-input.cpp) = 76a949ea3698fc0b9ef7275690538a816ee33380
+SHA1 (patch-src_extension_internal_pdfinput_pdf-parser.cpp) = 008a5d53af5167863fd5d7001794b00cd5f7713f
+SHA1 (patch-src_extension_internal_pdfinput_pdf-parser.h) = d224141d0960f2415200aebd7d8304d412ae09bd
+SHA1 (patch-src_extension_internal_pdfinput_pdf-utils.cpp) = 7788b29ab9eb5202e07edb8a14862bc818786a4a
+SHA1 (patch-src_extension_internal_pdfinput_pdf-utils.h) = 5671ed14bccd1e4b85401aaae9a07ee9e0f0ab60
+SHA1 (patch-src_extension_internal_pdfinput_poppler-cairo-font-engine.cpp) = f771b03f72c81b2e792fc72af8bf4775536db214
+SHA1 (patch-src_extension_internal_pdfinput_poppler-transition-api.h) = 8aad92e664378bafafb8dbeb3048249d89baa6d7
+SHA1 (patch-src_extension_internal_pdfinput_poppler-utils.cpp) = 8d59a164f3f52b613390a725a49b814df980da22
+SHA1 (patch-src_extension_internal_pdfinput_svg-builder.cpp) = f744b9ecc3fd6e0e0933b380b980bf3b083f278f
+SHA1 (patch-src_extension_internal_pdfinput_svg-builder.h) = e9c93779954bc8c53cc3d8b6b145dc55a4277369
+SHA1 (patch-src_path_splinefit_splinefit.c) = 6c4482891567215a9b2cb5b2a4fb63ca54b24f9f
+SHA1 (patch-src_path_splinefit_splinefont.c) = 43f67ea3c25d64d323899718d6adf26225f24da0
+SHA1 (patch-src_path_splinefit_splinefont.h) = 170bec433cfbf98f54717e09433f6def5a7a9afe

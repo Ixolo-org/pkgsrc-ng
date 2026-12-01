@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.21 2016/07/09 06:37:49 wiz Exp $
+# $NetBSD: Makefile,v 1.29 2023/12/16 15:59:41 zafer Exp $
 #
 
 DISTNAME=	mstream-1.3
-PKGREVISION=	5
+PKGREVISION=	10
 CATEGORIES=	audio
-MASTER_SITES=	http://oss.gw.com/people/kim/
+MASTER_SITES=	https://software.kimmo.suominen.com/
 
-MAINTAINER=	kim@tac.nyc.ny.us
-HOMEPAGE=	http://kimmo.suominen.com/gwradio/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://kimmo.suominen.com/gwradio/
 COMMENT=	Mserv player package to queue tracks to IceS
 
 DEPENDS+=	ices-mp3>=0.3:../../audio/ices-mp3

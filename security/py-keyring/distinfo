@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.8 2015/11/04 01:18:04 agc Exp $
+$NetBSD: distinfo,v 1.30 2025/11/24 09:23:18 wiz Exp $
 
-SHA1 (keyring-5.3.zip) = 0c55f45144181adc634ce20309a5a60dfd0cd54b
-RMD160 (keyring-5.3.zip) = 44596ec4d492c662675a07110046284c0a350731
-SHA512 (keyring-5.3.zip) = d7e028471dd52fece857788ac21adc202ea2a1545d97487f39bedeb4e72cbd51f717a015b31b64ee7c27c447c9dcaddf83f24698ed0fc9a2b357c7ce033c160b
-Size (keyring-5.3.zip) = 87921 bytes
+BLAKE2s (keyring-25.7.0.tar.gz) = c5a8a43ab90a3a1cca05e4f06bae4e582dc8b4e8a8f8d8103b6764a4d2477c3d
+SHA512 (keyring-25.7.0.tar.gz) = 24471413c4980c2bde3b4d1e4f8e4e196656f8898882cd5f9f3b3e088561ee4a365a54556c243bc1d0be5e85438113545ff6809791dbe3ed38998984e00227a5
+Size (keyring-25.7.0.tar.gz) = 63516 bytes

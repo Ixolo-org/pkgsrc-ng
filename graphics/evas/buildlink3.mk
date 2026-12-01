@@ -1,12 +1,12 @@
-# $NetBSD: buildlink3.mk,v 1.15 2016/03/05 11:27:48 jperkin Exp $
+# $NetBSD: buildlink3.mk,v 1.23 2025/04/24 14:14:16 wiz Exp $
 
 BUILDLINK_TREE+=	evas
 
 .if !defined(EVAS_BUILDLINK3_MK)
 EVAS_BUILDLINK3_MK:=
 
-BUILDLINK_API_DEPENDS.evas+=	evas>=1.7.7
-BUILDLINK_ABI_DEPENDS.evas?=	evas>=1.7.7nb3
+BUILDLINK_API_DEPENDS.evas+=	evas>=1.7.10
+BUILDLINK_ABI_DEPENDS.evas?=	evas>=1.7.10nb5
 BUILDLINK_PKGSRCDIR.evas?=	../../graphics/evas
 
 .include "../../devel/eet/buildlink3.mk"

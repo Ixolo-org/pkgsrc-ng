@@ -1,7 +1,7 @@
-# $NetBSD: Makefile,v 1.14 2016/07/09 06:39:06 wiz Exp $
+# $NetBSD: Makefile,v 1.20 2022/06/28 11:36:12 wiz Exp $
 
 DISTNAME=	namazu-2.0.21
-PKGREVISION=	6
+PKGREVISION=	12
 CATEGORIES=	japanese textproc www
 MASTER_SITES=	http://www.namazu.org/stable/
 

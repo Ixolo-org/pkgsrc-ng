@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.3 2015/11/03 20:44:30 agc Exp $
+$NetBSD: distinfo,v 1.8 2021/10/26 10:27:06 nia Exp $
 
-SHA1 (cyr-rfx/cyr-rfx-koi8-1-1.1.tgz) = 8a0ae52c4228325932a216de86f7a66280ac158b
-RMD160 (cyr-rfx/cyr-rfx-koi8-1-1.1.tgz) = f91209da8a54513a1cfa1d1ef1df6eedfcfcdaf2
-SHA512 (cyr-rfx/cyr-rfx-koi8-1-1.1.tgz) = a6c8a8cb2cd98da58ae2b5d3d75220f4168d7d3e292994a070508e08ee6f2bda05cff5ae3496aa36121c568cff9ea2769fea9cb2e6543880cc899c8859dca595
-Size (cyr-rfx/cyr-rfx-koi8-1-1.1.tgz) = 468444 bytes
+BLAKE2s (cyr-rfx-20001007/cyr-rfx-koi8-1-1.1.tgz) = d2d0be38752d18fc391a1b6eff85190e0f9daac646e6899fc8d018980bd91f5d
+SHA512 (cyr-rfx-20001007/cyr-rfx-koi8-1-1.1.tgz) = bb96ab7f8104e408c1c09b05b58a47d438ad278f19d3825690c29a907e347c366f52798c35868bfa60b7a51ee294116e66bd179ba3d99bacc200cc0cc140e034
+Size (cyr-rfx-20001007/cyr-rfx-koi8-1-1.1.tgz) = 468668 bytes

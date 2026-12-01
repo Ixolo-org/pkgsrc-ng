@@ -1,12 +1,13 @@
-# $NetBSD: Makefile,v 1.2 2016/06/08 17:43:26 wiz Exp $
+# $NetBSD: Makefile,v 1.4 2022/01/04 20:53:39 wiz Exp $
 
 DISTNAME=	speaklater-1.3
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
+PKGREVISION=	1
 CATEGORIES=	www python
 MASTER_SITES=	${MASTER_SITE_PYPI:=s/speaklater/}
 
 MAINTAINER=	kleink@NetBSD.org
-HOMEPAGE=	http://github.com/mitsuhiko/speaklater
+HOMEPAGE=	https://github.com/mitsuhiko/speaklater
 COMMENT=	Implements a lazy string for python useful for use with gettext
 LICENSE=	modified-bsd
 

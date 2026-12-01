@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.77 2015/07/17 12:33:47 sevan Exp $
+# $NetBSD: Makefile,v 1.99 2026/01/07 08:47:23 wiz Exp $
 
 DISTNAME=	libwmf-0.2.8.4
-PKGREVISION=	16
+PKGREVISION=	34
 CATEGORIES=	graphics devel
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=wvware/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://wvware.sourceforge.net/libwmf.html
+HOMEPAGE=	https://wvware.sourceforge.net/libwmf.html
 COMMENT=	Library for reading and converting WMF (Windows Meta Files)
 LICENSE=	gnu-gpl-v2
 
@@ -15,6 +15,8 @@ USE_TOOLS+=		pkg-config
 GNU_CONFIGURE=		yes
 CONFIGURE_ARGS+=	--disable-gd
 CONFIGURE_ARGS+=	--with-docdir=${PREFIX}/share/doc/${PKGNAME_NOREV}
+CONFIGURE_ARGS+=	--with-freetype=${BUILDLINK_PREFIX.freetype2}
+CONFIGURE_ENV+=		ac_cv_path_FREETYPE_CONFIG=""
 
 post-install:
 	${RMDIR} ${DESTDIR}${PREFIX}/include/libwmf/gd

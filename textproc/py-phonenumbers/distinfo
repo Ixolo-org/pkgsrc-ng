@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/11/04 02:00:04 agc Exp $
+$NetBSD: distinfo,v 1.43 2026/03/13 13:17:36 adam Exp $
 
-SHA1 (phonenumbers-7.0.4.tar.gz) = 41a4982cc4b40317cb0e37ba2ed073a74dc63a02
-RMD160 (phonenumbers-7.0.4.tar.gz) = 64e21e635b4adbde2c7230513c571f3a863adca2
-SHA512 (phonenumbers-7.0.4.tar.gz) = 434dfd133dd981a87256e35ae3f863246c36e5913ac5e6d0be4822d23e1d5c7141fd3fad09d1e6aef0566e2c2f70635ab09133c229b63faf188fa5f0ba5d2de5
-Size (phonenumbers-7.0.4.tar.gz) = 2066425 bytes
+BLAKE2s (phonenumbers-9.0.26.tar.gz) = ade7ff37201db3a5ff7a95236b45bd443f9290968550e531fc112d49f70d74b4
+SHA512 (phonenumbers-9.0.26.tar.gz) = a1821cb641b1d3c7f5a29472581c66f27ab4728fad12274d6bf0de8d63b4b032130b428429742f82644df0e40a089d97983305e5b6695aef9a214663508bcf4e
+Size (phonenumbers-9.0.26.tar.gz) = 2298587 bytes

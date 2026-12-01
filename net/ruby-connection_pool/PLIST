@@ -1,0 +1,11 @@
+@comment $NetBSD: PLIST,v 1.4 2022/09/16 06:13:53 taca Exp $
+${GEM_HOME}/cache/${GEM_NAME}.gem
+${GEM_LIBDIR}/Changes.md
+${GEM_LIBDIR}/LICENSE
+${GEM_LIBDIR}/README.md
+${GEM_LIBDIR}/connection_pool.gemspec
+${GEM_LIBDIR}/lib/connection_pool.rb
+${GEM_LIBDIR}/lib/connection_pool/timed_stack.rb
+${GEM_LIBDIR}/lib/connection_pool/version.rb
+${GEM_LIBDIR}/lib/connection_pool/wrapper.rb
+${GEM_HOME}/specifications/${GEM_NAME}.gemspec

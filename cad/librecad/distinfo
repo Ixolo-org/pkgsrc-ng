@@ -1,10 +1,7 @@
-$NetBSD: distinfo,v 1.6 2016/09/05 21:13:21 plunky Exp $
+$NetBSD: distinfo,v 1.15 2025/01/20 23:39:20 gdt Exp $
 
-SHA1 (LibreCAD-2.1.1.tar.gz) = 378b04e430b011012c94cf7f90dab7031cda3ea7
-RMD160 (LibreCAD-2.1.1.tar.gz) = b723d3f0eb3e85fc58d61007dcc8bd1e5a538cc8
-SHA512 (LibreCAD-2.1.1.tar.gz) = f481770600eec2bdd6f307b3156265c67adb451c2936ba07fb77369b06b3bb141cd9a23a9d7fc084131503efb5932fd8579d1766210631cac39308291686cfca
-Size (LibreCAD-2.1.1.tar.gz) = 22414262 bytes
-SHA1 (patch-librecad_src_lib_engine_rs__color.h) = f20d193e4fcdfd933d25430f66be71b4468ab2c3
-SHA1 (patch-librecad_src_lib_engine_rs__system.cpp) = 8a31fb54946c06460b2328c8a3490ec26f60f33c
-SHA1 (patch-librecad_src_main_qc__applicationwindow.cpp) = cadee00f00d10d27c201375f06e14f8cd56a9cdc
-SHA1 (patch-scripts_postprocess-unix.sh) = e98c0a2d114e2730b2cb53eb6f137080253377a3
+BLAKE2s (LibreCAD-2.2.0.2.tar.gz) = b66270f58aaaef889a18657c5c75fffca64e9a855dfa565e19b2cc337d5b725d
+SHA512 (LibreCAD-2.2.0.2.tar.gz) = 054c6e6cf35a30099e71dd022574864c42d99db8bfa73b544113573723f8e6db2c92f9b7a827b947528f8ad9c743bca73a77a81bc50a9dc66f290480bb38db05
+Size (LibreCAD-2.2.0.2.tar.gz) = 13645528 bytes
+SHA1 (patch-librecad_src_main_qc__applicationwindow.cpp) = 1234b3b4e087c651da76c1d8d7770bebaa71dddc
+SHA1 (patch-scripts_postprocess-unix.sh) = 16f2768867da15b6309bd1e1368b3bf833eec6d7

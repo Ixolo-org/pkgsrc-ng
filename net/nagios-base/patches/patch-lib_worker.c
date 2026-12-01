@@ -1,25 +1,17 @@
-$NetBSD: patch-lib_worker.c,v 1.2 2016/02/09 10:12:53 bouyer Exp $
+$NetBSD: patch-lib_worker.c,v 1.4 2023/01/08 23:33:59 sekiya Exp $
 
-64bit time_t workaround
-Workaround for poll(2) returning spurious POLLIN
+64-bit time_t workaround
 
---- lib/worker.c.orig	2014-08-12 17:00:01.000000000 +0200
-+++ lib/worker.c	2016-02-08 12:31:57.000000000 +0100
-@@ -194,7 +194,7 @@
- 
- #define kvvec_add_tv(kvv, key, value) \
- 	do { \
--		const char *buf = mkstr("%ld.%06ld", value.tv_sec, value.tv_usec); \
-+		const char *buf = mkstr("%ld.%06ld", (unsigned long)value.tv_sec, (unsigned long)value.tv_usec); \
- 		kvvec_addkv_wlen(kvv, key, sizeof(key) - 1, buf, strlen(buf)); \
- 	} while (0)
- 
-@@ -439,6 +439,8 @@
- 
- 		rd = read(io->fd, buf, sizeof(buf));
- 		if (rd < 0) {
-+			if (!final && errno == EAGAIN)
-+				return;
- 			if (errno == EINTR || errno == EAGAIN)
- 				continue;
- 			if (!final && errno != EAGAIN)
+--- lib/worker.c.orig	2022-11-17 05:52:51.000000000 +0900
++++ lib/worker.c	2023-01-09 07:17:21.535874106 +0900
+@@ -304,8 +304,8 @@
+ 		kvvec_addkv_wlen(&resp, kv->key, kv->key_len, kv->value, kv->value_len);
+ 	}
+ 	kvvec_addkv(&resp, "wait_status", mkstr("%d", cp->ret));
+-	kvvec_add_tv(&resp, "start", cp->ei->start);
+-	kvvec_add_tv(&resp, "stop", cp->ei->stop);
++	kvvec_add_tv(&resp, "start", (unsigned long)cp->ei->start);
++	kvvec_add_tv(&resp, "stop", (unsigned long)cp->ei->stop);
+ 	kvvec_addkv(&resp, "runtime", mkstr("%f", cp->ei->runtime));
+ 	if (!reason) {
+ 		/* child exited nicely */

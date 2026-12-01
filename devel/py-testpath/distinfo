@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2025/04/20 21:56:23 wiz Exp $
+
+BLAKE2s (testpath-0.6.0.tar.gz) = 7dc87290c5147936d74eb75e8f9f62540b47cd76a04ab05739a5743c691dbaa2
+SHA512 (testpath-0.6.0.tar.gz) = 64ec7ee32ed766e518eabcbb552a0675b2495cac6b94adb2972dd0db97d747146d3a181e8fac59d847dbaaa4f573c349e51a4e3bf3991eb33207bb2176736649
+Size (testpath-0.6.0.tar.gz) = 93348 bytes

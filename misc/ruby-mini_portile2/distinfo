@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2016/01/10 11:51:36 tsutsui Exp $
+$NetBSD: distinfo,v 1.16 2025/05/24 18:09:45 tsutsui Exp $
 
-SHA1 (mini_portile2-2.1.0.gem) = aea77f06baad406f15e156c86098bdcd140756c2
-RMD160 (mini_portile2-2.1.0.gem) = e30fee1ed631e44ce2dcb4843ffc53664a59cacb
-SHA512 (mini_portile2-2.1.0.gem) = 175ba73cccaf25daa89fb4c9054c4be1951e912bcb7b226a847aef6fca0ca08aa2568f225cc15a70e122b0c3355dd9c09b93505c3b3acd2c03e36941e2923dc8
-Size (mini_portile2-2.1.0.gem) = 17920 bytes
+BLAKE2s (mini_portile2-2.8.9.gem) = bd5cb1116cfd0855a93543f15aaf60eb578cb3e70e0bcd0789b9e46438552d5b
+SHA512 (mini_portile2-2.8.9.gem) = 7107b3eb3376e19bcf083ece525a5241f6c2f5253cba0d20f4fbdaccf156a7ea8ac15b3d8275c2b0b91720642d24e10de61c31628640a6e0cd49de697219d7be
+Size (mini_portile2-2.8.9.gem) = 36864 bytes

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2026/09/06 10:05:11 markd Exp $
+
+BLAKE2s (kbookmarks-6.29.0.tar.xz) = 8d73aff6c39ce8ea50fbb7ea7ba8d85ceb06b417ce6710c9bc72e1a8ee6cc547
+SHA512 (kbookmarks-6.29.0.tar.xz) = 4b29d95f7d648176398c5b02ddb044ea2285fe9455def59c74c49da0991a1abd1f07bfe37c38c15d97749360fe19e570fd7a9e9623fdbfd9c2581b1a5338e2fc
+Size (kbookmarks-6.29.0.tar.xz) = 1093784 bytes

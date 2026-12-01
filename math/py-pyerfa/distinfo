@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2024/11/28 13:23:45 adam Exp $
+
+BLAKE2s (pyerfa-2.0.1.5.tar.gz) = 6505700346b702a870f88b8674ad0752893c938119f9a8be9ea92e83d625d160
+SHA512 (pyerfa-2.0.1.5.tar.gz) = 627264f13aec3448d665b63e035f3fd0e41b1c52bef595dd1f5622c646e7a0b5c998577f39a9ee76b511b8da77254c957ebda357350f9ea1cfc9d541964cf4ae
+Size (pyerfa-2.0.1.5.tar.gz) = 818430 bytes

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 20:44:53 agc Exp $
+$NetBSD: distinfo,v 1.6 2026/03/26 08:50:36 markd Exp $
 
-SHA1 (tex-dictsym-20031/dictsym.doc.tar.xz) = 4c38eaecde531c3e21406729b7e4fdd1f6c116e1
-RMD160 (tex-dictsym-20031/dictsym.doc.tar.xz) = 667829c1a62dcccc0c456f9deb2f3d58eca127ce
-SHA512 (tex-dictsym-20031/dictsym.doc.tar.xz) = 95ce96aa441cad9e41ae105e95c4a587d0784c540f3535b3b55d64578c46c37fd8988b93782477f931dfa11f6bf5a33867cfa62848c94b29ec7d64b65b571ed6
-Size (tex-dictsym-20031/dictsym.doc.tar.xz) = 19780 bytes
+BLAKE2s (dictsym.doc.r78251.tar.xz) = 4ff46e69fd2099dc4b425b3ef196d5e42a5ad91c2410c8a44cf1e819457300ac
+SHA512 (dictsym.doc.r78251.tar.xz) = 9f143d639e5fb60bfbf54b22317ce18d9e8e8b10f004a20d8dffe0958b2a4b675a0afbde6943b8bed57ae9e3664db5627983df4674f0f8390f54c6d3d786525e
+Size (dictsym.doc.r78251.tar.xz) = 19788 bytes

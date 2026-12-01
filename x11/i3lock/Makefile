@@ -1,29 +1,51 @@
-# $NetBSD: Makefile,v 1.3 2016/09/19 17:23:10 wiedi Exp $
-#
+# $NetBSD: Makefile,v 1.20 2026/09/02 19:05:11 wiz Exp $
 
-DISTNAME=	i3lock-2.8
+DISTNAME=	i3lock-2.16
+PKGREVISION=	1
 CATEGORIES=	x11
-MASTER_SITES=	http://i3wm.org/i3lock/
-EXTRACT_SUFX=	.tar.bz2
+MASTER_SITES=	https://i3wm.org/i3lock/
+EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://i3wm.org/i3lock/
+HOMEPAGE=	https://i3wm.org/i3lock/
 COMMENT=	Slightly improved screen locker based on slock
 LICENSE=	modified-bsd
 
-USE_TOOLS+=	gmake pkg-config
-USE_LANGUAGES=	c99
+USE_TOOLS+=	pkg-config
 
-MAKE_FLAGS+=	PREFIX=${PREFIX}
-MAKE_FLAGS+=	EGDIR=${EGDIR}
-MAKE_FLAGS+=	MANDIR=${PKGMANDIR}
+USE_CC_FEATURES+=	c11
 
-EGDIR=	${PREFIX}/share/examples/${PKGBASE}
+INSTALLATION_DIRS+=	share/examples/i3lock/pam.d
 
-CPPFLAGS.SunOS+=	-Du_int32_t=uint32_t
+CFLAGS.SunOS+=	-Du_int32_t=uint32_t
+CFLAGS.SunOS+=	-D__EXTENSIONS__
 
-MESSAGE_SUBST+=	EGDIR=${EGDIR}
+BUILD_DEFS+=	SYSCONFBASE
 
+.include "../../mk/bsd.prefs.mk"
+
+.if ${OPSYS} == "NetBSD"
+SUBST_CLASSES+=		pam
+SUBST_STAGE.pam=	pre-configure
+SUBST_FILES.pam+=	pam/i3lock
+SUBST_SED.pam+=		-e "s,login,system,g"
+.elif ${OPSYS} == "Linux"
+SUBST_CLASSES+=		pam
+SUBST_STAGE.pam=	pre-configure
+SUBST_FILES.pam+=	pam/i3lock
+SUBST_SED.pam+=		-e "s,login,system-auth,g"
+.endif
+
+.if ${UNPRIVILEGED:tl} != "yes"
+CONF_FILES+=		${PREFIX}/share/examples/i3lock/pam.d/i3lock \
+			${SYSCONFBASE}/pam.d/i3lock
+SPECIAL_PERMS+=		bin/i3lock ${SETUID_ROOT_PERMS}
+.endif
+
+post-install:
+	${MV} ${DESTDIR}${PKG_SYSCONFDIR}/pam.d/i3lock ${DESTDIR}${PREFIX}/share/examples/i3lock/pam.d/
+
+.include "../../devel/meson/build.mk"
 .include "../../devel/libev/buildlink3.mk"
 .include "../../graphics/cairo/buildlink3.mk"
 .include "../../x11/libxcb/buildlink3.mk"
@@ -31,5 +53,6 @@ MESSAGE_SUBST+=	EGDIR=${EGDIR}
 .include "../../x11/xcb-util/buildlink3.mk"
 .include "../../x11/xcb-util-image/buildlink3.mk"
 .include "../../x11/xcb-util-keysyms/buildlink3.mk"
+.include "../../x11/xcb-util-xrm/buildlink3.mk"
 .include "../../mk/pam.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

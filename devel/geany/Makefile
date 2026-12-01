@@ -1,26 +1,29 @@
-# $NetBSD: Makefile,v 1.46 2016/08/03 10:22:37 adam Exp $
+# $NetBSD: Makefile,v 1.96 2026/09/02 19:01:25 wiz Exp $
 
-DISTNAME=	geany-1.28
-PKGREVISION=	1
-CATEGORIES=	devel
-MASTER_SITES=	http://download.geany.org/
+DISTNAME=	geany-2.1
+PKGREVISION=	5
+CATEGORIES=	devel editors
+MASTER_SITES=	https://download.geany.org/
+EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.geany.org/
-COMMENT=	Geany integrated development environment (IDE)
-#LICENSE=	gnu-gpl-v2 (or later) AND internal scintilla License.
+HOMEPAGE=	https://www.geany.org/
+COMMENT=	Small and lightweight integrated development environment (IDE)
+LICENSE=	gnu-gpl-v2 # AND internal Scintilla License.
 
 GNU_CONFIGURE=		yes
 USE_LIBTOOL=		yes
 USE_PKGLOCALEDIR=	yes
 USE_TOOLS+=		pkg-config msgfmt gmake perl:run intltool
 USE_LANGUAGES=		c c++
+USE_CXX_FEATURES+=	c++17
 
 PKGCONFIG_OVERRIDE+=	geany.pc.in
 
 CONFIGURE_ARGS+=	--enable-plugins
 CONFIGURE_ARGS+=	--enable-vte
 CONFIGURE_ARGS+=	--enable-socket
+CONFIGURE_ARGS+=	--disable-gtkdoc-header
 
 MAKE_FLAGS+=		CCLD=${CXX:Q}
 
@@ -31,9 +34,12 @@ CONFIGURE_ARGS+=	CC=sunpro
 BUILDLINK_TRANSFORM+=	rm:-lstdc++
 .endif
 
-.include "../../graphics/hicolor-icon-theme/buildlink3.mk"
+.include "../../devel/gettext-tools/msgfmt-desktop.mk"
 .include "../../devel/gettext-lib/buildlink3.mk"
 .include "../../devel/glib2/buildlink3.mk"
+.include "../../graphics/adwaita-icon-theme/buildlink3.mk"
+.include "../../graphics/hicolor-icon-theme/buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
-.include "../../x11/gtk2/buildlink3.mk"
+BUILDLINK_API_DEPENDS.gtk3+=	gtk3+>=3.24.0
+.include "../../x11/gtk3/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.17 2015/01/07 12:50:47 cheusov Exp $
+# $NetBSD: Makefile,v 1.22 2024/05/29 18:42:05 cheusov Exp $
 #
 
-DISTNAME=	runawk-1.6.0
+DISTNAME=	runawk-1.6.1
 CATEGORIES=	lang devel
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=runawk/} \
-		http://mova.org/~cheusov/pub/runawk/
+MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=runawk/}
 
 MAINTAINER=	cheusov@NetBSD.org
-HOMEPAGE=	http://sourceforge.net/projects/runawk
+HOMEPAGE=	https://github.com/cheusov/runawk
 COMMENT=	AWK wrapper that provides support for modules
 
 LICENSE=		mit

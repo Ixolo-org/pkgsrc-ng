@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.3 2016/06/16 04:06:17 markd Exp $
+# $NetBSD: Makefile,v 1.9 2021/06/05 07:04:21 markd Exp $
 
 DISTNAME=	udesoftec
-PKGNAME=	tex-${DISTNAME}-1.5.2
-TEXLIVE_REV=	40613
+PKGNAME=	tex-${DISTNAME}-1.7.1
+TEXLIVE_REV=	57866
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/udesoftec
+HOMEPAGE=	https://ctan.org/pkg/udesoftec
 COMMENT=	Thesis class for the University of Duisburg-Essen
 LICENSE=	lppl-1.3c
 

@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.44 2016/03/05 11:28:36 jperkin Exp $
+# $NetBSD: Makefile,v 1.84 2026/08/04 20:28:58 wiz Exp $
 
 DISTNAME=	GMT4.1.4
 PKGNAME=	GMT-4.1.4
-PKGREVISION=	7
+PKGREVISION=	42
 CATEGORIES=	graphics
-MASTER_SITES=	ftp://ftp.scc.u-tokai.ac.jp/pub/gmt/4/	\
-				ftp://ftp.iris.washington.edu/pub/gmt/4/
+MASTER_SITES=	ftp://ftp.scc.u-tokai.ac.jp/pub/gmt/4/
+MASTER_SITES+=	ftp://ftp.iris.washington.edu/pub/gmt/4/
 DISTFILES=	GMT4.1.4_man.tar.bz2 GMT4.1.4_pdf.tar.bz2	\
 		GMT4.1.4_scripts.tar.bz2 GMT4.1.4_share.tar.bz2 \
 		GMT4.1.4_src.tar.bz2 GMT4.1.4_suppl.tar.bz2	\
@@ -16,6 +16,7 @@ DISTFILES=	GMT4.1.4_man.tar.bz2 GMT4.1.4_pdf.tar.bz2	\
 MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	http://gmt.soest.hawaii.edu/
 COMMENT=	Generic Mapping Tools
+LICENSE=	gnu-gpl-v2
 
 MAKE_JOBS_SAFE=		no
 
@@ -26,16 +27,16 @@ GNU_CONFIGURE=	yes
 USE_LIBTOOL=	yes
 USE_TOOLS+=	pax
 
-CONFIGURE_ARGS+=--includedir=${PREFIX}/include/gmt
-CONFIGURE_ARGS+=--datadir=${PREFIX}/share/gmt
-CONFIGURE_ARGS+=--enable-eps
-CONFIGURE_ARGS+=--enable-netcdf=${BUILDLINK_PREFIX.netcdf}
-CONFIGURE_ARGS+=--enable-www=${PREFIX}/share/doc
-CONFIGURE_ARGS+=--enable-mansect=1
-CONFIGURE_ARGS+=--disable-mex
+CONFIGURE_ARGS+=	--includedir=${PREFIX}/include/gmt
+CONFIGURE_ARGS+=	--datadir=${PREFIX}/share/gmt
+CONFIGURE_ARGS+=	--enable-eps
+CONFIGURE_ARGS+=	--enable-netcdf=${BUILDLINK_PREFIX.netcdf}
+CONFIGURE_ARGS+=	--enable-www=${PREFIX}/share/doc
+CONFIGURE_ARGS+=	--enable-mansect=1
+CONFIGURE_ARGS+=	--disable-mex
 
 BUILD_TARGET=	all suppl
-INSTALL_TARGET= install-all
+INSTALL_TARGET=	install-all
 LIBS+=		${X11_LDFLAGS} # XXX: LDFLAGS doesn't work
 
 post-extract:
@@ -56,7 +57,12 @@ post-install:
 	cd ${WRKDIR}/share && pax -rw . ${DESTDIR}${PREFIX}/share/gmt
 	cd ${WRKSRC}/examples && pax -rw . ${DESTDIR}${PREFIX}/share/examples/gmt
 
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
+
 .include "../../devel/netcdf/buildlink3.mk"
 .include "../../x11/libXaw/buildlink3.mk"
-#.include "../../x11/libXp/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

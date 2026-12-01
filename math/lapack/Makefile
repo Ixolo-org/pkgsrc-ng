@@ -1,28 +1,20 @@
-# $NetBSD: Makefile,v 1.37 2014/08/19 13:37:14 joerg Exp $
+# $NetBSD: Makefile,v 1.48 2025/01/14 11:40:59 wiz Exp $
 
-.include "Makefile.common"
+MAINTAINER=	thomas.orgis@uni-hamburg.de
+COMMENT=	Linear Algebra PACKage (Netlib reference implementation)
 
-PKGREVISION=	1
-COMMENT=	Linear Algebra PACKage
+LAPACK_COMPONENT=	lapack
+LAPACK_COMPONENT_CMAKE_CONFIGURE_ARGS= \
+	-DUSE_OPTIMIZED_BLAS=ON \
+	-DBLAS_LIBRARIES=-lblas \
+	-DUSE_OPTIMIZED_LAPACK=OFF \
+	-DCBLAS=OFF -DLAPACKE=OFF -DLAPACK=ON
 
-BUILD_TARGET=	lapacklib
-
-#FFLAGS+=		-ffloat-store
-
-# With f2c-20090411nb4, libf2c-20090201nb3, we need EXT_ETIME but gcc44-4.4.1nb3
-# needs INT_ETIME.  Rather than trying to enumerate all possible fortran compilers,
-# just do a test for it.
-do-configure:
-	@${ECHO_N} "Checking if fortran compiler has etime() as an intrinsic: "
-	@cd ${WRKDIR} && ${FC} -o etime_test ${FILESDIR}/etime_test.f >${WRKDIR}/etime_test.log 2>&1; \
-	if test $$? -eq 0 ; then \
-	${ECHO} "TIMER=INT_ETIME" >> ${WRKSRC}/make.inc ; ${ECHO} "YES" ; else \
-	${ECHO} "TIMER=EXT_ETIME" >> ${WRKSRC}/make.inc ; ${ECHO} "NO" ; fi
-	@${ECHO} "See ${WRKDIR}/etime_test.log for details on the test"
-
-do-install:
-	${LIBTOOL} --mode=install ${INSTALL_DATA} ${WRKSRC}/liblapack.la \
-		${DESTDIR}${PREFIX}/lib
-
+# This always uses Netlib BLAS. Other optimized BLAS packages bring
+# their own LAPACK, hence cblas and lapacke packages use
+# mk/blas.buildlink3.mk instead.
 .include "../../math/blas/buildlink3.mk"
+# Always require the same current version of all netlib packages.
+BUILDLINK_API_DEPENDS.blas+=	blas>=${PKGVERSION_NOREV}
+.include "../../math/lapack/Makefile.common"
 .include "../../mk/bsd.pkg.mk"

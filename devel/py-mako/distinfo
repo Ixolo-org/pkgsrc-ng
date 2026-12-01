@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.7 2016/08/18 14:53:24 richard Exp $
+$NetBSD: distinfo,v 1.35 2026/08/09 16:21:08 wiz Exp $
 
-SHA1 (Mako-1.0.4.tar.gz) = 64f9cadffd5cc264ea91d81df6e24ce660a15836
-RMD160 (Mako-1.0.4.tar.gz) = e5a4ce6a05102ef031b66106d82cf01583cc243d
-SHA512 (Mako-1.0.4.tar.gz) = 2494dba2a947e179f71b663b1efd534ef8edd4085a504c7d2e18670fd1a5d712bbd922433de97dbece3deacf4c8c20dc58408e15df68701cabc153dbcb501193
-Size (Mako-1.0.4.tar.gz) = 574213 bytes
+BLAKE2s (mako-1.4.1.tar.gz) = c3359b13a439353aaf263282b6ee421777a2573c22269139449619f10cf8d193
+SHA512 (mako-1.4.1.tar.gz) = 5129ff5335dc2b5d90941905b6b4de12bbba766a5ad91032a4adf362428e71e48e11998ead598d9f19140e7a1f4f84be91a02cfa47b7a8933f23a6c1ffda658e
+Size (mako-1.4.1.tar.gz) = 410165 bytes

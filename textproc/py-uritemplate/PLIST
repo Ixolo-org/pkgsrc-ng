@@ -1,5 +1,22 @@
-@comment $NetBSD: PLIST,v 1.1 2014/11/24 14:06:12 wiz Exp $
-${PYSITELIB}/${EGG_FILE}
+@comment $NetBSD: PLIST,v 1.5 2025/06/04 14:20:50 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
 ${PYSITELIB}/uritemplate/__init__.py
 ${PYSITELIB}/uritemplate/__init__.pyc
 ${PYSITELIB}/uritemplate/__init__.pyo
+${PYSITELIB}/uritemplate/api.py
+${PYSITELIB}/uritemplate/api.pyc
+${PYSITELIB}/uritemplate/api.pyo
+${PYSITELIB}/uritemplate/orderedset.py
+${PYSITELIB}/uritemplate/orderedset.pyc
+${PYSITELIB}/uritemplate/orderedset.pyo
+${PYSITELIB}/uritemplate/py.typed
+${PYSITELIB}/uritemplate/template.py
+${PYSITELIB}/uritemplate/template.pyc
+${PYSITELIB}/uritemplate/template.pyo
+${PYSITELIB}/uritemplate/variable.py
+${PYSITELIB}/uritemplate/variable.pyc
+${PYSITELIB}/uritemplate/variable.pyo

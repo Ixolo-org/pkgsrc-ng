@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.5 2016/06/08 19:23:15 wiz Exp $
+# $NetBSD: Makefile,v 1.18 2026/07/16 19:02:55 wiz Exp $
 #
 
-DISTNAME=	MooseX-Attribute-Chained-1.0.2
+DISTNAME=	MooseX-Attribute-Chained-1.0.3
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	1
+PKGREVISION=	10
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=MooseX/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/MooseX-Attribute-Chained/
+HOMEPAGE=	https://metacpan.org/release/MooseX-Attribute-Chained
 COMMENT=	Attribute that returns the instance to allow for chaining
 LICENSE=	${PERL5_LICENSE}
 
@@ -19,6 +19,8 @@ PERL5_PACKLIST=		auto/MooseX/Attribute/Chained/.packlist
 
 DEPENDS+=		p5-Moose>=0:../../devel/p5-Moose
 DEPENDS+=		p5-Try-Tiny>=0:../../devel/p5-Try-Tiny
+# for make test
+TOOL_DEPENDS+=		p5-Package-DeprecationManager-[0-9]*:../../devel/p5-Package-DeprecationManager
 
 .include "../../lang/perl5/module.mk"
 .include "../../mk/bsd.pkg.mk"

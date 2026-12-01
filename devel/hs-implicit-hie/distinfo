@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2023/01/28 02:32:44 pho Exp $
+
+BLAKE2s (implicit-hie-0.1.4.0.tar.gz) = 3b548ac25042ec3a4d3c6230cc45b7ed8bf3eb83c4204b277b812014fcf130a6
+SHA512 (implicit-hie-0.1.4.0.tar.gz) = 55d96274a61911b86e5154977c639ceb202aaecc0f7e12a4167bd907867cad5b585e99ca43de0673aca8b208d4172eeab5acf689568ec6299865fa38153326cf
+Size (implicit-hie-0.1.4.0.tar.gz) = 9973 bytes

@@ -1,4 +1,4 @@
-# $NetBSD: builtin.mk,v 1.2 2015/07/04 16:18:43 joerg Exp $
+# $NetBSD: builtin.mk,v 1.5 2024/03/03 21:00:07 wiz Exp $
 
 BUILTIN_PKG:=	xauth
 
@@ -18,14 +18,14 @@ IS_BUILTIN.xauth=	yes
 IS_BUILTIN.xauth=	no
 .  endif
 .endif
-MAKEVARS+=	IS_BUILTIN.xauth
+MAKEVARS+=		IS_BUILTIN.xauth
 
 ###
 ### If there is a built-in implementation, then set BUILTIN_PKG.<pkg> to
 ### a package name to represent the built-in package.
 ###
 .if !defined(BUILTIN_PKG.xauth) && \
-    !empty(IS_BUILTIN.xauth:M[yY][eE][sS]) && \
+    ${IS_BUILTIN.xauth:tl} == yes && \
     empty(XAUTH:M__nonexistent__)
 
 # we're more worried about existence, rather than actual version
@@ -33,7 +33,7 @@ BUILTIN_VERSION.xauth=	11.7
 
 BUILTIN_PKG.xauth=	xauth-${BUILTIN_VERSION.xauth}
 .endif
-MAKEVARS+=	BUILTIN_PKG.xauth
+MAKEVARS+=		BUILTIN_PKG.xauth
 
 ###
 ### Determine whether we should use the built-in implementation if it
@@ -45,11 +45,11 @@ USE_BUILTIN.xauth=	no
 .  else
 USE_BUILTIN.xauth=	${IS_BUILTIN.xauth}
 .    if defined(BUILTIN_PKG.xauth) && \
-        !empty(IS_BUILTIN.xauth:M[yY][eE][sS])
+        ${IS_BUILTIN.xauth:tl} == yes
 USE_BUILTIN.xauth=	yes
 .      for _dep_ in ${BUILDLINK_API_DEPENDS.xauth}
-.        if !empty(USE_BUILTIN.xauth:M[yY][eE][sS])
-USE_BUILTIN.xauth!=						\
+.        if ${USE_BUILTIN.xauth:tl} == yes
+USE_BUILTIN.xauth!=							\
 	if ${PKG_ADMIN} pmatch ${_dep_:Q} ${BUILTIN_PKG.xauth:Q}; then \
 		${ECHO} yes;						\
 	else								\
@@ -62,7 +62,7 @@ USE_BUILTIN.xauth!=						\
 .endif
 
 # Now set up the appropriate prefix for xauth
-.if !empty(USE_BUILTIN.xauth:M[yY][eE][sS])
+.if ${USE_BUILTIN.xauth:tl} == yes
 XAUTHBASE=		${X11BASE}
 .else
 XAUTHBASE=		${PREFIX}

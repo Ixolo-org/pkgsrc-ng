@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.3 2026/09/02 20:21:17 adam Exp $
+
+BLAKE2s (durationpy-0.11.tar.gz) = fa567bfc04064bbadce8703bffab5d62d3ab18fff8dbb226de9343b1a0943920
+SHA512 (durationpy-0.11.tar.gz) = 33cd26196c29c30fa90c0e384f1ed2b6f4b586898e3870faaf556640469762327c61a9dfe301c707deea0b6c64efc736f1b082b0cb3d02072434f580e07e8e6b
+Size (durationpy-0.11.tar.gz) = 3582 bytes

@@ -1,11 +1,13 @@
-# $NetBSD: Makefile,v 1.13 2012/10/06 14:11:13 asau Exp $
+# $NetBSD: Makefile,v 1.17 2025/02/08 03:43:10 taca Exp $
 
-DISTNAME=	Image_Canvas-0.3.5
+DISTNAME=	Image_Canvas-0.5.0
+PKGREVISION=	1
 CATEGORIES=	graphics
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://pear.php.net/package/Image_Color/
+HOMEPAGE=	https://pear.php.net/package/Image_Color/
 COMMENT=	Common interface to image drawing, making image source code
+LICENSE=	gnu-lgpl-v2.1
 
 CONFLICTS=	php-pear-Image_Canvas-[0-9]*
 

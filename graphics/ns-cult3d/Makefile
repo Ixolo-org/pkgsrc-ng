@@ -1,5 +1,4 @@
-# $NetBSD: Makefile,v 1.16 2015/01/04 03:12:59 dholland Exp $
-#
+# $NetBSD: Makefile,v 1.19 2025/04/21 20:22:12 wiz Exp $
 
 DISTNAME=	Cult3D_NS4_5.2b1
 PKGNAME=	ns-cult3d-5.2
@@ -7,11 +6,10 @@ PKGREVISION=	1
 CATEGORIES=	www graphics
 
 MAINTAINER=	abs@NetBSD.org
-HOMEPAGE=	http://www.cult3d.com/
+#HOMEPAGE=	http://www.cult3d.com/
 COMMENT=	Netscape plugin for cult 3d files
 
 # Linux binary plugin
-NOT_FOR_PLATFORM+=	Interix-*-*
 ONLY_FOR_PLATFORM=	*-*-i386
 
 # Politically incorrect on Dragonfly:
@@ -23,7 +21,6 @@ NO_CONFIGURE=		yes
 NO_BUILD=		yes
 USE_TOOLS+=		pax
 CHECK_SHLIBS_SUPPORTED=	no
-CRYPTO=			yes
 
 INSTALLATION_DIRS=	lib/netscape/plugins share/doc
 

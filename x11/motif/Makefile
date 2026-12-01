@@ -1,28 +1,22 @@
-# $NetBSD: Makefile,v 1.12 2016/02/26 11:27:16 jperkin Exp $
+# $NetBSD: Makefile,v 1.25 2025/04/24 14:16:22 wiz Exp $
 
-PKGVER=		2.3.4
-PKGREVISION=	7
-DISTNAME=	motif-${PKGVER}-src
-PKGNAME=	motif-${PKGVER}
-CATEGORIES=	x11
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=motif/}
-EXTRACT_SUFX=	.tgz
+DISTNAME=		motif-2.3.8
+PKGREVISION=		4
+CATEGORIES=		x11
+MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=motif/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://motif.ics.com/
+HOMEPAGE=		https://motif.ics.com/
 COMMENT=		LGPLed Motif toolkit for the X Window System
 LICENSE=		gnu-lgpl-v2.1
-
-WRKSRC=			${WRKDIR}/motif-${PKGVER}
 
 .include "../../mk/bsd.prefs.mk"
 
 CONFLICTS+=		lesstif-[0-9]* openmotif-[0-9]*
 
 USE_LIBTOOL=		yes
-USE_TOOLS+=		flex gmake tbl pkg-config automake yacc
+USE_TOOLS+=		flex gmake tbl pkg-config yacc
 GNU_CONFIGURE=		yes
-MAKE_JOBS_SAFE=		no # PR 37233
 
 CFLAGS.SunOS+=		-Dsun
 
@@ -34,15 +28,15 @@ SUBST_SED.man_rename=		-e 's: Core.3: XCore.3:g'
 SUBST_SED.man_rename+=		-e 's: Object.3: XObject.3:g'
 SUBST_SED.man_rename+=		-e 's: Shell.3: XShell.3:g'
 
-CONFIGURE_ARGS+= \
-		--enable-jpeg --enable-png \
-		--with-libjpeg-includes=${JPEGBASE}/include \
-		--with-libjpeg-lib=${JPEGBASE}/lib \
-		--with-libpng-includes=${BUILDLINK_PREFIX.png}/include \
-		--with-libpng-lib=${BUILDLINK_PREFIX.png}/lib \
-		--x-libraries=${X11BASE}/lib
+CONFIGURE_ARGS+=	--enable-jpeg
+CONFIGURE_ARGS+=	--enable-png
+CONFIGURE_ARGS+=	--with-libjpeg-includes=${JPEGBASE}/include
+CONFIGURE_ARGS+=	--with-libjpeg-lib=${JPEGBASE}/lib
+CONFIGURE_ARGS+=	--with-libpng-includes=${BUILDLINK_PREFIX.png}/include
+CONFIGURE_ARGS+=	--with-libpng-lib=${BUILDLINK_PREFIX.png}/lib
+CONFIGURE_ARGS+=	--x-libraries=${X11BASE}/lib
 
-CONFIGURE_ARGS+= --disable-printing
+CONFIGURE_ARGS+=	--disable-printing
 
 BUILDLINK_TRANSFORM+=	l:Xft:Xft:fontconfig
 
@@ -53,9 +47,53 @@ CONFIGURE_ENV.NetBSD+=	ac_cv_func_setpgrp_void=no
 CONFIGURE_ARGS+=	--enable-xft
 CFLAGS.SunOS+=		-D_POSIX_PTHREAD_SEMANTICS
 
-.if !empty(USE_CROSS_COMPILE:M[yY][eE][sS])
-MAKE_FLAGS+=	CROSS_COMPILING=yes CC_FOR_BUILD=${NATIVE_CC:Q} \
-    CPPFLAGS_FOR_BUILD=-I${PREFIX}/include
+MAKE_FLAGS+=		CC_FOR_BUILD=${NATIVE_CC:Q:U${CC:Q}}
+MAKE_FLAGS+=		AR_FOR_BUILD=${NATIVE_AR:Q:U${AR:Q}}
+MAKE_FLAGS+=		RANLIB_FOR_BUILD=${NATIVE_RANLIB:Q:U${RANLIB:Q}}
+MAKE_FLAGS+=		CPPFLAGS_FOR_BUILD=${CPPFLAGS_FOR_BUILD:Q}
+MAKE_FLAGS+=		LDFLAGS_FOR_BUILD=${LDFLAGS_FOR_BUILD:Q}
+MAKE_FLAGS+=		LIBS_FOR_BUILD=-lXt
+
+# wml.c has
+#
+#	#ifdef HAVE_CONFIG_H
+#	#include <config.h>
+#	#endif
+#	...
+#	#ifdef HAVE_FCNTL_H
+#	#include <fcntl.h>
+#	#else
+#	#include <sys/file.h>
+#	#endif
+#
+# Using config.h doesn't make sense for cross-builds because it
+# describes the target system, not the native system.  But <fcntl.h> is
+# in POSIX and has been for a very long time.  If there are any systems
+# that _don't_ have it and really need <sys/file.h>, and still run
+# pkgsrc, we can make this conditional or find another way to do it.
+#
+CPPFLAGS_FOR_BUILD+=	-DHAVE_FCNTL_H
+
+.if empty(USE_CROSS_COMPILE:M[yY][eE][sS])
+CPPFLAGS_FOR_BUILD+=	${BUILDLINK_CPPFLAGS}
+LDFLAGS_FOR_BUILD+=	${BUILDLINK_LDFLAGS}
+.else
+MAKE_FLAGS+=		CROSS_COMPILING=yes
+# XXX should support independent cross PREFIX
+CPPFLAGS_FOR_BUILD+=	-I${PREFIX:Q}/include
+LDFLAGS_FOR_BUILD+=	-L${PREFIX:Q}/lib
+LDFLAGS_FOR_BUILD+=	${COMPILER_RPATH_FLAG:Q}${PREFIX:Q}/lib
+CONFIGURE_ARGS.NetBSD+=	ac_cv_file__usr_X_include_X11_X_h=no
+CONFIGURE_ARGS.NetBSD+=	ac_cv_file__usr_X11R6_include_X11_X_h=no
+.  if ${X11_TYPE} != "native"
+# Motif's build involves building and running tools, wml*, that are
+# linked against libXt.  Thus we need libXt as a tool dependency, not
+# as a build or run dependency.  This occurs for both native and cross
+# builds -- but missing this dependency only causes problems for cross
+# builds, because the build dependency on libXmu effectively brings in
+# libXt for this purpose in native builds.
+TOOL_DEPENDS+=		libXt>=0:../../x11/libXt
+.  endif
 .endif
 
 # 1) Fix the man pages to refer to the correct sections.
@@ -73,7 +111,6 @@ post-patch:
 			$${manpage} > $${manpage}.fixed;		\
 		${MV} -f $${manpage}.fixed $${manpage};			\
 	done;								\
-	${CP} -f man4/mwmrc.4 man5/mwmrc.5
 	set -e; \
 	cd ${WRKSRC}/doc/man/man3;					\
 	for name in Core Object Shell; do                               \
@@ -87,9 +124,6 @@ post-patch:
 		done;							\
 	done
 	${ECHO} "#include <X11/Xos_r.h>" > ${WRKSRC}/lib/Xm/Xmos_r.h
-
-pre-configure:
-	set -e; cd ${WRKSRC} ; sh ./autogen.sh
 
 # Filter the manpages through tbl.
 post-build:

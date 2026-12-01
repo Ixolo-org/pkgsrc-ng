@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.31 2016/08/03 10:23:02 adam Exp $
+# $NetBSD: Makefile,v 1.62 2026/09/02 19:03:10 wiz Exp $
 #
 
 DISTNAME=		scim-tables-0.5.14.1
-PKGREVISION=		2
+PKGREVISION=		31
 CATEGORIES=		inputmethod
 MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=scim/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.scim-im.org/
+HOMEPAGE=		https://github.com/scim-im/scim
 COMMENT=		Data files for SCIM Generic Table Input Method module
 LICENSE=		gnu-gpl-v2
 
@@ -19,7 +19,7 @@ GNU_CONFIGURE=		yes
 
 USE_SCIM_GTKUTILS=	yes
 
-BUILD_DEPENDS+=	gettext-m4-[0-9]*:../../devel/gettext-m4
+TOOL_DEPENDS+=	gettext-m4-[0-9]*:../../devel/gettext-m4
 
 pre-configure:
 	${RUN}cd ${WRKSRC}; ${SETENV} ${CONFIGURE_ENV} ${SH} bootstrap

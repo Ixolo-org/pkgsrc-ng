@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.6 2016/06/16 03:57:26 markd Exp $
+# $NetBSD: Makefile,v 1.14 2020/04/26 12:21:11 markd Exp $
 
 DISTNAME=	adobemapping
-PKGNAME=	tex-${DISTNAME}-2016
-CATEGORIES=	fonts
-TEXLIVE_REV=	41067
+PKGNAME=	tex-${DISTNAME}-2020
+TEXLIVE_REV=	51787
 
 MAINTAINER=	minskim@NetBSD.org
+HOMEPAGE=	https://ctan.org/pkg/adobemapping
 COMMENT=	Adobe cmap and pdfmapping files
 LICENSE=	modified-bsd
 

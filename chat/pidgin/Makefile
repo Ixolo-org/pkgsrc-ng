@@ -1,13 +1,15 @@
-# $NetBSD: Makefile,v 1.67 2016/08/03 10:22:34 adam Exp $
+# $NetBSD: Makefile,v 1.126 2026/09/02 19:01:09 wiz Exp $
 
-COMMENT=		Multi-protocol Instant Messaging client GTK frontend
-PKGREVISION=		1
+COMMENT=		Multi-protocol GTK instant messaging client
+PKGREVISION=		7
+#PKGREVISION=		0
 
 .include		"../../chat/libpurple/Makefile.common"
 
 USE_TOOLS+=		msgfmt intltool
 
 CONFIGURE_ARGS+=	--enable-gtkui
+CONFIGURE_ARGS+=	--disable-gevolution
 
 BUILD_DIRS=		pidgin
 INSTALLATION_DIRS=	share/applications
@@ -25,9 +27,9 @@ pre-build:
 INSTALL_DIRS=		pidgin doc
 
 # was an option, but is not as of 2.10.12
-.  include "../../multimedia/gstreamer1/buildlink3.mk"
-.  include "../../multimedia/gst-plugins1-base/buildlink3.mk"
-.  include "../../chat/farstream/buildlink3.mk"
+.include "../../multimedia/gstreamer1/buildlink3.mk"
+.include "../../multimedia/gst-plugins1-base/buildlink3.mk"
+.include "../../chat/farstream/buildlink3.mk"
 
 .include "../../chat/libpurple/buildlink3.mk"
 .include "../../devel/gettext-lib/buildlink3.mk"

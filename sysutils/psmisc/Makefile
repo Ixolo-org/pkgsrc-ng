@@ -1,47 +1,40 @@
-# $NetBSD: Makefile,v 1.29 2015/08/10 07:31:31 dholland Exp $
+# $NetBSD: Makefile,v 1.36 2026/07/03 18:49:13 wiz Exp $
 
-DISTNAME=		psmisc-20.1
-CATEGORIES=		sysutils
-PKGREVISION=		3
-MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=psmisc/}
+DISTNAME=	psmisc-v23.7
+PKGNAME=	${DISTNAME:S/-v/-/}
+CATEGORIES=	sysutils
+MASTER_SITES=	${MASTER_SITE_GITLAB:=psmisc/psmisc/-/archive/v${PKGVERSION_NOREV}/}
+EXTRACT_SUFX=	.tar.bz2
 
-MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://psmisc.sourceforge.net/
-COMMENT=		Miscellaneous procfs tools: killall, pidof, and pstree
-LICENSE=		gnu-gpl-v2
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://gitlab.com/psmisc/psmisc
+COMMENT=	Miscellaneous procfs tools: killall, pidof, and pstree
+LICENSE=	gnu-gpl-v2
 
-CONFLICTS+=		pstree<=2.16
+TOOL_DEPENDS+=	gettext-m4-[0-9]*:../../devel/gettext-m4
+TOOL_DEPENDS+=	gettext-tools-[0-9]*:../../devel/gettext-tools
 
+CONFLICTS+=	pstree<=2.16
+
+USE_LANGUAGES=		c
+USE_TOOLS+=		autoconf automake autoreconf gmake
 GNU_CONFIGURE=		yes
-PLIST_VARS+=		fuser
-LIBS+=			${BUILDLINK_LDADD.getopt}
+CONFIGURE_ARGS+=	--disable-harden-flags
+CONFIGURE_ARGS+=	--disable-statx
 
-#
+PLIST_VARS+=	fuser
+
 # fuser works only on Linux.
-#
 .include "../../mk/bsd.prefs.mk"
 .if ${OPSYS} == "Linux"
 PLIST.fuser=		yes
-
-.else
-SUBST_CLASSES+=		fuser
-SUBST_STAGE.fuser=	pre-configure
-SUBST_FILES.fuser=	src/Makefile.in doc/Makefile.in
-SUBST_SED.fuser=	-e '/^man_MANS =/s/fuser.1//' \
-			-e '/^bin_PROGRAMS =/s/fuser//'
 .endif
 
-#
-# "make install" doesn't install the link from killall -> pidof.
-#
-post-install:
-	${RM} -f ${DESTDIR}${PREFIX}/bin/pidof
-	${LN} -f ${DESTDIR}${PREFIX}/bin/killall ${DESTDIR}${PREFIX}/bin/pidof
+pre-configure:
+	cd ${WRKSRC} && autoreconf -fiv && ${SH} po/update-potfiles
 
-.include "../../mk/termcap.buildlink3.mk"
-# XXX configure only tests for ncurses and termcap.
-.if empty(BUILDLINK_TREE:Mncurses)
-BUILDLINK_TRANSFORM+=	l:ncurses:curses
-.endif
+.include "../../converters/libiconv/buildlink3.mk"
+.include "../../devel/gettext-lib/buildlink3.mk"
 .include "../../devel/libgetopt/buildlink3.mk"
+.include "../../mk/termcap.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

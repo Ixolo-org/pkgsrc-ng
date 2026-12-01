@@ -1,4 +1,4 @@
-# $NetBSD: perl.mk,v 1.24 2015/11/25 13:05:47 jperkin Exp $
+# $NetBSD: perl.mk,v 1.27 2023/06/27 10:27:21 riastradh Exp $
 #
 # Copyright (c) 2005 The NetBSD Foundation, Inc.
 # All rights reserved.
@@ -14,13 +14,6 @@
 # 2. Redistributions in binary form must reproduce the above copyright
 #    notice, this list of conditions and the following disclaimer in the
 #    documentation and/or other materials provided with the distribution.
-# 3. All advertising materials mentioning features or use of this software
-#    must display the following acknowledgement:
-#        This product includes software developed by the NetBSD
-#        Foundation, Inc. and its contributors.
-# 4. Neither the name of The NetBSD Foundation nor the names of its
-#    contributors may be used to endorse or promote products derived
-#    from this software without specific prior written permission.
 #
 # THIS SOFTWARE IS PROVIDED BY THE NETBSD FOUNDATION, INC. AND CONTRIBUTORS
 # ``AS IS'' AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED
@@ -35,10 +28,17 @@
 # POSSIBILITY OF SUCH DAMAGE.
 #
 
+# Packages that need perl as a tool should:
 #
-# This Makefile fragment defines additional variables that are used by
-# packages that use the perl tool.
+#	USE_TOOLS+=	perl	# (or perl:run)
 #
+# Otherwise they get a warning whenever the perl tool is used, usually in
+# the configure phase.  To suppress this warning in case perl is not
+# actually needed:
+#
+#	TOOLS_BROKEN+=	perl
+#
+# Keywords: perl USE_TOOLS
 
 .if defined(_USE_TOOLS) && !empty(_USE_TOOLS:Mperl)
 #
@@ -47,7 +47,7 @@
 # and existing on the filesystem.
 #
 .  include "../../lang/perl5/vars.mk"
-.else
+.elif !${TOOLS_BROKEN:U:Mperl}
 #
 # If a package doesn't explicitly say it uses perl, then create a "broken"
 # perl in the tools directory.
@@ -61,7 +61,7 @@ TOOLS_PATH.perl=	${TOOLS_CMD.perl}
 .  if defined(TOOLS_PLATFORM.perl) && !empty(TOOLS_PLATFORM.perl)
 TOOLS_${_TOOLS_VARNAME.perl}?=	${TOOLS_PLATFORM.perl}
 .  else
-TOOLS_${_TOOLS_VARNAME.perl}?=	${LOCALBASE}/bin/perl
+TOOLS_${_TOOLS_VARNAME.perl}?=	${TOOLBASE}/bin/perl
 .  endif
 .  if !defined(${_TOOLS_VARNAME.perl})
 ${_TOOLS_VARNAME.perl}?=	${TOOLS_${_TOOLS_VARNAME.perl}}

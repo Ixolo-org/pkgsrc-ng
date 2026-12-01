@@ -1,10 +1,10 @@
-@comment $NetBSD: PLIST,v 1.2 2014/11/09 21:57:00 rodent Exp $
-${PYSITELIB}/${EGG_INFODIR}/PKG-INFO
-${PYSITELIB}/${EGG_INFODIR}/SOURCES.txt
-${PYSITELIB}/${EGG_INFODIR}/dependency_links.txt
-${PYSITELIB}/${EGG_INFODIR}/not-zip-safe
-${PYSITELIB}/${EGG_INFODIR}/requires.txt
-${PYSITELIB}/${EGG_INFODIR}/top_level.txt
+@comment $NetBSD: PLIST,v 1.8 2025/04/14 14:16:21 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/AUTHORS
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
 ${PYSITELIB}/tastypie/__init__.py
 ${PYSITELIB}/tastypie/__init__.pyc
 ${PYSITELIB}/tastypie/__init__.pyo
@@ -71,6 +71,9 @@ ${PYSITELIB}/tastypie/management/commands/backfill_api_keys.pyo
 ${PYSITELIB}/tastypie/migrations/0001_initial.py
 ${PYSITELIB}/tastypie/migrations/0001_initial.pyc
 ${PYSITELIB}/tastypie/migrations/0001_initial.pyo
+${PYSITELIB}/tastypie/migrations/0002_api_access_url_length.py
+${PYSITELIB}/tastypie/migrations/0002_api_access_url_length.pyc
+${PYSITELIB}/tastypie/migrations/0002_api_access_url_length.pyo
 ${PYSITELIB}/tastypie/migrations/__init__.py
 ${PYSITELIB}/tastypie/migrations/__init__.pyc
 ${PYSITELIB}/tastypie/migrations/__init__.pyo
@@ -86,15 +89,6 @@ ${PYSITELIB}/tastypie/resources.pyo
 ${PYSITELIB}/tastypie/serializers.py
 ${PYSITELIB}/tastypie/serializers.pyc
 ${PYSITELIB}/tastypie/serializers.pyo
-${PYSITELIB}/tastypie/south_migrations/0001_initial.py
-${PYSITELIB}/tastypie/south_migrations/0001_initial.pyc
-${PYSITELIB}/tastypie/south_migrations/0001_initial.pyo
-${PYSITELIB}/tastypie/south_migrations/0002_add_apikey_index.py
-${PYSITELIB}/tastypie/south_migrations/0002_add_apikey_index.pyc
-${PYSITELIB}/tastypie/south_migrations/0002_add_apikey_index.pyo
-${PYSITELIB}/tastypie/south_migrations/__init__.py
-${PYSITELIB}/tastypie/south_migrations/__init__.pyc
-${PYSITELIB}/tastypie/south_migrations/__init__.pyo
 ${PYSITELIB}/tastypie/templates/tastypie/basic.html
 ${PYSITELIB}/tastypie/templates/tastypie/detail.html
 ${PYSITELIB}/tastypie/templates/tastypie/list.html
@@ -107,9 +101,6 @@ ${PYSITELIB}/tastypie/throttle.pyo
 ${PYSITELIB}/tastypie/utils/__init__.py
 ${PYSITELIB}/tastypie/utils/__init__.pyc
 ${PYSITELIB}/tastypie/utils/__init__.pyo
-${PYSITELIB}/tastypie/utils/dict.py
-${PYSITELIB}/tastypie/utils/dict.pyc
-${PYSITELIB}/tastypie/utils/dict.pyo
 ${PYSITELIB}/tastypie/utils/formatting.py
 ${PYSITELIB}/tastypie/utils/formatting.pyc
 ${PYSITELIB}/tastypie/utils/formatting.pyo

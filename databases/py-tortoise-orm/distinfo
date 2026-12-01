@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.40 2026/08/11 05:40:26 adam Exp $
+
+BLAKE2s (tortoise_orm-1.1.8.tar.gz) = 8119b4c485dc7246efe3cdd5233333fe58a126da7147fce1269d096505eb1d0c
+SHA512 (tortoise_orm-1.1.8.tar.gz) = f8d23ef8c4768286b5800156ea9594a44498ffc67211a7da107a6a4eb4918d604d9217559b85f83aadd954846d0efbeaf243274900f396790409d4d06817ffc0
+Size (tortoise_orm-1.1.8.tar.gz) = 398141 bytes

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2016/06/16 03:54:43 markd Exp $
+$NetBSD: distinfo,v 1.24 2026/03/28 22:28:15 markd Exp $
 
-SHA1 (tex-l3packages-41246/l3packages.tar.xz) = c5afe1287dc33a8988e2c27670184aaaf04773cb
-RMD160 (tex-l3packages-41246/l3packages.tar.xz) = 21ed12239f463a7e2eb49296ac03a76c2cb712ce
-SHA512 (tex-l3packages-41246/l3packages.tar.xz) = ab9d9e89fd7100d15a05aec7884dece8dd8aad2dcb4cad9d5c00e052839f2c24b137a65a92c5478558e387146415d2dd1ef56d49acba8a5b83f11f1c10391de1
-Size (tex-l3packages-41246/l3packages.tar.xz) = 17420 bytes
+BLAKE2s (l3packages.r76637.tar.xz) = d8072d34bcb36658223876ad62247a7d4f0b32cfe6998a743456aaba318480e2
+SHA512 (l3packages.r76637.tar.xz) = 47a7365cb7d3c00ccc6a88917d7500d45cc5c1eb5faa6a6ea9b263dfe43426284fa6f2091a7f20b6a8cc82313ec8248f6137f97853c0a36049ca0f20a13cdc8c
+Size (l3packages.r76637.tar.xz) = 20448 bytes

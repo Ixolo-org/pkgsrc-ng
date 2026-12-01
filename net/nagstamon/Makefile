@@ -1,48 +1,43 @@
-# $NetBSD: Makefile,v 1.40 2016/08/03 10:23:17 adam Exp $
+# $NetBSD: Makefile,v 1.83.2.1 2026/09/30 18:25:17 bsiegert Exp $
 
-VERSION=	1.0.1
-DISTNAME=	Nagstamon-${VERSION}
-PKGNAME=	${DISTNAME:S/N/n/}
-PKGREVISION=	2
-#PKGREVISION=	14
+DISTNAME=	nagstamon-3.18.2
 CATEGORIES=	net python
-MASTER_SITES=	https://nagstamon.ifw-dresden.de/files-nagstamon/stable/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=HenriWahl/}
+GITHUB_TAG=	v${PKGVERSION_NOREV}
 
 MAINTAINER=	imil@gcu.info
-HOMEPAGE=	http://nagstamon.ifw-dresden.de/
+HOMEPAGE=	https://nagstamon.de/
 COMMENT=	Nagios status monitor which takes place in systray or on desktop
-LICENSE=	gnu-gpl-v2
+LICENSE=	gnu-gpl-v2 AND gnu-lgpl-v2.1
 
-DEPENDS+=	${PYPKGPREFIX}-lxml>=2.2.4:../../textproc/py-lxml
-DEPENDS+=	${PYPKGPREFIX}-libxslt>=1.1.24:../../textproc/py-libxslt
-DEPENDS+=	sox>=14.0.1:../../audio/sox
+DEPENDS+=	${PYPKGPREFIX}-beautifulsoup4-[0-9]*:../../www/py-beautifulsoup4
+DEPENDS+=	${PYPKGPREFIX}-arrow-[0-9]*:../../time/py-arrow
+#        'python3-crypto '
+DEPENDS+=	${PYPKGPREFIX}-cryptography-[0-9]*:../../security/py-cryptography
+DEPENDS+=	${PYPKGPREFIX}-dateutil-[0-9]*:../../time/py-dateutil
+DEPENDS+=	${PYPKGPREFIX}-keyring-[0-9]*:../../security/py-keyring
+DEPENDS+=	${PYPKGPREFIX}-lxml-[0-9]*:../../textproc/py-lxml
+DEPENDS+=	${PYPKGPREFIX}-psutil-[0-9]*:../../sysutils/py-psutil
+# right socks?
+DEPENDS+=	${PYPKGPREFIX}-python-socks-[0-9]*:../../net/py-python-socks
+DEPENDS+=	${PYPKGPREFIX}-qt5-[0-9]*:../../x11/py-qt5
+DEPENDS+=	${PYPKGPREFIX}-qt5-webengine-[0-9]*:../../x11/py-qt5-webengine
+DEPENDS+=	${PYPKGPREFIX}-requests-[0-9]*:../../devel/py-requests
+DEPENDS+=	${PYPKGPREFIX}-requests-gssapi-[0-9]*:../../security/py-requests-gssapi
+DEPENDS+=	${PYPKGPREFIX}-secretstorage-[0-9]*:../../security/py-secretstorage
+DEPENDS+=	${PYPKGPREFIX}-tzlocal-[0-9]*:../../time/py-tzlocal
 
-USE_LANGUAGES=		# none
-PYDISTUTILSPKG=		yes
+SUBST_CLASSES+=         manpath
+SUBST_STAGE.manpath=    pre-configure
+SUBST_FILES.manpath=    setup.py
+SUBST_VARS.manpath=     PKGMANDIR
 
-WRKSRC=			${WRKDIR}/Nagstamon
+WRKSRC=		${WRKDIR}/${DISTNAME:S/^n/N/}
 
-INSTALLATION_DIRS+=	${PKGMANDIR}/man1
-REPLACE_PYTHON=		${WRKSRC}/*.py
-REPLACE_PYTHON+=	${WRKSRC}/Nagstamon/Server/Multisite.py
+INSTALLATION_DIRS=	${PKGMANDIR}/man1
 
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # py-libxslt, py-ORBit via py-gnome2, py-gtk2
-
-SUBST_CLASSES+=		mandir
-SUBST_STAGE.mandir=	pre-configure
-SUBST_SED.mandir=	-e s,@PKGMANDIR@,${PKGMANDIR},g
-SUBST_FILES.mandir=	setup.py
-
-# Upstream renamed script from nagstamon to nagstamon.py
-# Preserve compatibility with previous version of the package
-post-install:
-	${LN} -s ${DESTDIR}${PREFIX}/bin/nagstamon.py \
-		${DESTDIR}${PREFIX}/bin/nagstamon
-
-.include "../../graphics/librsvg/buildlink3.mk"
-.include "../../textproc/py-libxml2/buildlink3.mk"
-.include "../../x11/py-gtk2/buildlink3.mk"
-.include "../../x11/py-gnome2-extras/buildlink3.mk"
+.include "../../x11/qt5-qtmultimedia/buildlink3.mk"
+.include "../../x11/qt5-qtsvg/buildlink3.mk"
 .include "../../lang/python/application.mk"
-.include "../../lang/python/extension.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

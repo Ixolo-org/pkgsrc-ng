@@ -1,21 +1,24 @@
-# $NetBSD: Makefile,v 1.1 2015/12/02 17:22:18 wiz Exp $
+# $NetBSD: Makefile,v 1.5 2025/08/20 11:34:53 wiz Exp $
 
-USE_CMAKE=	yes
-CONFIGURE_DIRS=	build/release
-CMAKE_ARG_PATH=	../..
-USE_LANGUAGES=	c c++
-# all tests fail
-#TEST_TARGET=	test
+DISTNAME=		tlsh-4.8.2
+CATEGORIES=		devel
+MASTER_SITES=		${MASTER_SITE_GITHUB:=trendmicro/}
+GITHUB_TAG=		${PKGVERSION_NOREV}
 
-INSTALLATION_DIRS=	bin include lib
+MAINTAINER=		pkgsrc-users@NetBSD.org
+HOMEPAGE=		https://github.com/trendmicro/tlsh/
+COMMENT=		Fuzzy matching library
+LICENSE=		apache-2.0
 
-post-extract:
-	mkdir ${WRKSRC}/build/release
+CMAKE_CONFIGURE_ARGS+=	-DTLSH_SHARED_LIBRARY=1
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_POLICY_VERSION_MINIMUM=3.5
+USE_LANGUAGES=		c c++
+TEST_TARGET=		test
 
-do-install:
-	${INSTALL_DATA} ${WRKSRC}/bin/tlsh_unittest ${DESTDIR}${PREFIX}/bin
+INSTALLATION_DIRS=	include
+
+post-install:
 	${INSTALL_DATA} ${WRKSRC}/include/*.h ${DESTDIR}${PREFIX}/include
-	${INSTALL_DATA} ${WRKSRC}/lib/libtlsh* ${DESTDIR}${PREFIX}/lib
 
-.include "Makefile.common"
+.include "../../devel/cmake/build.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,19 +1,21 @@
-# $NetBSD: Makefile,v 1.7 2016/08/03 10:22:47 adam Exp $
+# $NetBSD: Makefile,v 1.71 2026/09/02 19:02:14 wiz Exp $
 
-DISTNAME=	klavaro-2.01
-PKGREVISION=	5
+DISTNAME=	klavaro-3.13
+PKGREVISION=	32
 CATEGORIES=	games
 MASTER_SITES=	http://downloads.sourceforge.net/project/klavaro/
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	ryoon@NetBSD.org
-HOMEPAGE=	http://klavaro.sourceforge.net/
+HOMEPAGE=	https://klavaro.sourceforge.io/
 COMMENT=	Touch Typing Tutor
 LICENSE=	gnu-gpl-v2
 
 GNU_CONFIGURE=		yes
 USE_PKGLOCALEDIR=	yes
 USE_TOOLS+=		gettext gmake intltool pkg-config
+
+BUILDLINK_TRANSFORM.SunOS+=	rm:-Wl,--export-dynamic
 
 .include "../../graphics/hicolor-icon-theme/buildlink3.mk"
 .include "../../www/curl/buildlink3.mk"

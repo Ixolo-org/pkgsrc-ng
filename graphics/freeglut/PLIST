@@ -1,5 +1,16 @@
-@comment $NetBSD: PLIST,v 1.4 2009/06/14 20:05:41 joerg Exp $
+@comment $NetBSD: PLIST,v 1.12 2025/08/13 06:05:51 wiz Exp $
 include/GL/freeglut.h
 include/GL/freeglut_ext.h
 include/GL/freeglut_std.h
-lib/libfreeglut.la
+include/GL/freeglut_ucall.h
+include/GL/glut.h
+lib/cmake/FreeGLUT/FreeGLUTConfig.cmake
+lib/cmake/FreeGLUT/FreeGLUTConfigVersion.cmake
+lib/cmake/FreeGLUT/FreeGLUTTargets-release.cmake
+lib/cmake/FreeGLUT/FreeGLUTTargets.cmake
+lib/libglut.a
+lib/libglut.so
+lib/libglut.so.3
+lib/libglut.so.3.12.1
+lib/pkgconfig/freeglut.pc
+lib/pkgconfig/glut.pc

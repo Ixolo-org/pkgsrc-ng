@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.25 2016/09/20 12:36:20 adam Exp $
+$NetBSD: distinfo,v 1.77 2026/08/24 07:49:01 adam Exp $
 
-SHA1 (ccache-3.3.1.tar.gz) = 0242640dd7fd00e9bfaf7230fff200e899ade99f
-RMD160 (ccache-3.3.1.tar.gz) = af7c2f300b81f6c77d773146ebf1318e4b0fe891
-SHA512 (ccache-3.3.1.tar.gz) = 4024a0f9d7a210fe80d3bd97675d4ce4916587aecdbf57bae7b9bdc3c501dd9427e7e6bfda3c0203e463b03d6217b40b1181f2efba8e35e3e718ed13eadb74fa
-Size (ccache-3.3.1.tar.gz) = 445375 bytes
+BLAKE2s (ccache-4.14.tar.gz) = 4e99dca91bbd18e9160399c608e5bdc139d37ed133def50efb1543555bb3ede3
+SHA512 (ccache-4.14.tar.gz) = c79feb91d84fbb6eb133c7053ae1fa2d898194d1b4bba527f4895d843ff6701819545a5f78c44c1bb20f9d2f0d407b9e5870b708a032e4a704c5433ca68d8c45
+Size (ccache-4.14.tar.gz) = 758532 bytes

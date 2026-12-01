@@ -1,21 +1,30 @@
-# $NetBSD: Makefile,v 1.6 2012/10/04 09:19:21 asau Exp $
-#
+# $NetBSD: Makefile,v 1.13 2026/03/25 23:34:15 gdt Exp $
 
-DISTNAME=		shapelib-1.2.10
-PKGREVISION=		1
+VERSION=		1.6.3
+#VERSION_RC=		rc2
+DISTNAME=		shapelib-${VERSION}${VERSION_RC}
 CATEGORIES=		geography
-MASTER_SITES=		http://shapelib.maptools.org/dl/
+MASTER_SITES=		https://download.osgeo.org/shapelib/
 
-MAINTAINER=		mchittur@cs.nmsu.edu
+MAINTAINER=		gdt@NetBSD.org
 HOMEPAGE=		http://shapelib.maptools.org/
 COMMENT=		Library for reading, writing and updating (limited) ESRI Shapefiles
+LICENSE=		gnu-lgpl-v2 OR mit
 
+WRKSRC=			${WRKDIR}/shapelib-${VERSION}
+
+USE_LANGUAGES=		c c++
+USE_CC_FEATURES=	c99
+
+GNU_CONFIGURE=		YES
 USE_LIBTOOL=		YES
+# Upstream does not document that gmake is required, but building with
+# BSD make tries to build things that need shplib.la before it is built.
+USE_TOOLS+=		gmake
 
-NO_CONFIGURE=		YES
+# We patch out contrib.   Resolve this with upstream:
+#   https://github.com/OSGeo/shapelib/issues/151
 
-BUILD_TARGET=		lib
-INSTALL_TARGET=		lib_install
-INSTALLATION_DIRS=	lib
+TEST_TARGET=		check
 
 .include "../../mk/bsd.pkg.mk"

@@ -1,18 +1,17 @@
-# $NetBSD: Makefile,v 1.2 2016/06/08 17:43:29 wiz Exp $
+# $NetBSD: Makefile,v 1.14 2025/12/30 14:18:13 adam Exp $
+
+DISTNAME=	pyobjc_core-${PYOBJC_VERS}
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME:S/_/-/g}
+MASTER_SITES=	${MASTER_SITE_PYPI:=p/pyobjc-core/}
+
+COMMENT=	Bridge between Python and Objective-C
 
 .include "../../devel/py-pyobjc/Makefile.common"
 
-DISTNAME=	pyobjc-core-${PYOBJC_VERS}
-PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
-CATEGORIES=	devel
-MASTER_SITES=	${MASTER_SITE_PYPI:=p/pyobjc-core/}
+# pyobjc_setup.py does not exist here
+SUBST_NOOP_OK.pysetup=	yes
 
-MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	https://pythonhosted.org/pyobjc/
-COMMENT=	Bridge between Python and Objective-C
-LICENSE=	mit
-
-USE_LANGUAGES=		c
-
-.include "../../lang/python/egg.mk"
+# Must use system libffi (for ffi_find_closure_for_code_np()).
+#.include "../../devel/libffi/buildlink3.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

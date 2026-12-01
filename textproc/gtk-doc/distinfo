@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.23 2015/11/04 01:59:30 agc Exp $
+$NetBSD: distinfo,v 1.32 2026/07/06 13:50:09 adam Exp $
 
-SHA1 (gtk-doc-1.21.tar.xz) = 49b4fc9d4cf618c53f39f35f4cf2fc27b7b3dae4
-RMD160 (gtk-doc-1.21.tar.xz) = a746d8aeac6472f63912507f3a556121fe9fa21e
-SHA512 (gtk-doc-1.21.tar.xz) = caef8f6fd42f2961b6703af6d8b9f003b6e6ba2e9e955b94d9c0ecce8d267b7f4c2315d273dbdca1aff244e81867e675434b09a9410248e93101e86105f60f9d
-Size (gtk-doc-1.21.tar.xz) = 647484 bytes
+BLAKE2s (gtk-doc-1.36.1.tar.xz) = 1d9495ba2cde8d65c0d9df24ea3cb58c6a4676b11186d91a71996ca7b782e216
+SHA512 (gtk-doc-1.36.1.tar.xz) = 20caee6904220785369e768a2dfa73f52e8a0f0672e44dab9553888c6755e92a5a5bae6d659a445c80935fc3a368f3f82111baeb8546c33ad95bcfd1e00d117f
+Size (gtk-doc-1.36.1.tar.xz) = 594020 bytes

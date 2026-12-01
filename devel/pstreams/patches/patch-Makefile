@@ -1,11 +1,21 @@
-$NetBSD: patch-Makefile,v 1.2 2015/09/24 23:08:42 ryoon Exp $
+$NetBSD: patch-Makefile,v 1.4 2023/07/09 14:56:58 nia Exp $
 
 * disable documents generation
 * BSD install does not support -v option
 
---- Makefile.orig	2014-02-07 13:18:56.000000000 +0000
+--- Makefile.orig	2020-06-10 20:17:32.000000000 +0000
 +++ Makefile
-@@ -27,7 +27,7 @@ CXXFLAGS=$(CFLAGS) -std=c++98 -Woverload
+@@ -9,16 +9,15 @@
+ 
+ # TODO configure script (allow doxygenating of EVISCERATE functions)
+ 
+-OPTIM= -O1 -g3
+ EXTRA_CXXFLAGS=
+ 
+-CFLAGS=-pedantic -Wall -Wextra -Wpointer-arith -Wcast-qual -Wcast-align -Wredundant-decls -Wshadow $(OPTIM)
++CFLAGS+=-pedantic -Wall -Wextra -Wpointer-arith -Wcast-qual -Wcast-align -Wredundant-decls -Wshadow $(OPTIM)
+ CXXFLAGS=$(CFLAGS) -std=c++98 -Woverloaded-virtual
+ 
  prefix = /usr/local
  includedir = $(prefix)/include
  INSTALL = install
@@ -13,13 +23,4 @@ $NetBSD: patch-Makefile,v 1.2 2015/09/24 23:08:42 ryoon Exp $
 +INSTALL_DATA = $(INSTALL) -p -m 0644
  
  SOURCES = pstream.h
- GENERATED_FILES = ChangeLog MANIFEST
-@@ -38,7 +38,7 @@ DIST_FILES = $(SOURCES) $(GENERATED_FILE
- 
- VERS := $(shell awk -F' ' '/^\#define *PSTREAMS_VERSION/{ print $$NF }' pstream.h)
- 
--all: docs $(GENERATED_FILES)
-+all: $(GENERATED_FILES)
- 
- check: test_pstreams test_minimum | pstreams.wout
- 	@for test in $^ ; do echo $$test ; ./$$test >/dev/null 2>&1 || echo "$$test EXITED WITH STATUS $$?" ; done
+ TESTS = test_pstreams test_minimum

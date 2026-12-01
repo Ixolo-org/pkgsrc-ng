@@ -1,20 +1,11 @@
-# $NetBSD: Makefile,v 1.2 2016/06/08 17:43:31 wiz Exp $
+# $NetBSD: Makefile,v 1.10 2025/07/11 09:04:01 adam Exp $
+
+PYOBJC_FRAMEWORK=	LaunchServices
 
 .include "../../devel/py-pyobjc/Makefile.common"
 
-DISTNAME=	pyobjc-framework-LaunchServices-${PYOBJC_VERS}
-PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
-CATEGORIES=	devel
-MASTER_SITES=	${MASTER_SITE_PYPI:=p/pyobjc-framework-LaunchServices/}
-
-MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	https://pythonhosted.org/pyobjc/
-COMMENT=	Bridge between Python and Objective-C (LaunchServices framework)
-LICENSE=	mit
-
-USE_LANGUAGES=	c objc
-
 DEPENDS+=	${PYPKGPREFIX}-pyobjc-core>=${PYOBJC_VERS}:../../devel/py-pyobjc-core
+DEPENDS+=	${PYPKGPREFIX}-pyobjc-framework-CoreServices>=${PYOBJC_VERS}:../../devel/py-pyobjc-framework-CoreServices
 
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

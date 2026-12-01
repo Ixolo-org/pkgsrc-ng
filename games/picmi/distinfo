@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/11/03 20:57:01 agc Exp $
+$NetBSD: distinfo,v 1.17 2026/09/06 11:02:52 markd Exp $
 
-SHA1 (picmi-4.14.3.tar.xz) = 67de1625da3621a3109e3a84d2117b3f5668339d
-RMD160 (picmi-4.14.3.tar.xz) = b8f7ea3835d8b2b6c263df084411cd5b611c1fb8
-SHA512 (picmi-4.14.3.tar.xz) = 123e9df27da424f12a14b75299113d40c35da8e1825e30ea59f2a887a9e5aed3128bbe78fe39dbb82ff767352e3f99217dbe9facf8d3535f09eb19946a192e98
-Size (picmi-4.14.3.tar.xz) = 731476 bytes
+BLAKE2s (picmi-26.08.0.tar.xz) = a1500bfe94a62b611aba20c98710ab4430d17ec7cf08bb61692a2d0d28aaea26
+SHA512 (picmi-26.08.0.tar.xz) = f99df2c564f6eb7f92001242f983415922bbd9cbafe2ea74fe3f31b9ade6f4eab4261e420ee7f080b170d7280646c09505fd8e48d38831d56f096b8227936031
+Size (picmi-26.08.0.tar.xz) = 1524112 bytes

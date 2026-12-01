@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.7 2015/11/04 01:01:35 agc Exp $
+$NetBSD: distinfo,v 1.22 2026/05/17 14:15:52 wiz Exp $
 
-SHA1 (libpaper_1.1.24.tar.gz) = 6927f75d126373d32d89751d2a7fe3e99cc9b4a1
-RMD160 (libpaper_1.1.24.tar.gz) = 12e7234616bfe648337381c7c07e7de7bcfbea28
-SHA512 (libpaper_1.1.24.tar.gz) = f90816723dafa9ce0aef652e027b13174d2430208003d3715d6f96226130bc66cfc36465f1a5a3f855697708c389f219b964a5534a64a8c98ac53662040df67b
-Size (libpaper_1.1.24.tar.gz) = 355272 bytes
+BLAKE2s (libpaper-2.2.8.tar.gz) = a683d37b168e33c6c27d3f0959af05969b806f5f542be94b7711bad73bd4ce42
+SHA512 (libpaper-2.2.8.tar.gz) = f216c35624cc4d0a5f947880943028f03d3ecfe445b71630ab680ef4c63ee1ad8e6a8852ab469d9e416f5283db2468eb1f52ed82ae47600949d0312ce9250afd
+Size (libpaper-2.2.8.tar.gz) = 1353814 bytes

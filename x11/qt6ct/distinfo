@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2025/10/11 13:16:51 pin Exp $
+
+BLAKE2s (qt6ct-0.11.tar.gz) = f924aad82123135eb397cbad7f35e56959b927edaa92b40ee5c7166a54900d8c
+SHA512 (qt6ct-0.11.tar.gz) = 58d00f658360e7a7dd8d09a6a873bd9b21f112e596a72ce3ca9caeaba2a4336fbba18c93a8bdb1560f2875f40de1991d9500c5c52a8d8621c060f3bcc8d5545f
+Size (qt6ct-0.11.tar.gz) = 154383 bytes

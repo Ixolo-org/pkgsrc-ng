@@ -1,53 +1,47 @@
-# $NetBSD: Makefile,v 1.496 2016/09/17 23:58:04 rillig Exp $
+# $NetBSD: Makefile,v 1.818.2.2 2026/11/11 20:32:12 maya Exp $
 
-PKGNAME=	pkglint-5.4.9
-DISTFILES=	# none
+DISTNAME=	pkglint-23.21.1
+PKGREVISION=	7
 CATEGORIES=	pkgtools
+MASTER_SITES=	${MASTER_SITE_GITHUB:=rillig/}
+GITHUB_TAG=	refs/tags/v${PKGVERSION_NOREV}
 
-OWNER=		rillig@NetBSD.org
-HOMEPAGE=	http://www.NetBSD.org/docs/pkgsrc/
+MAINTAINER=	rillig@NetBSD.org
+HOMEPAGE=	https://github.com/rillig/pkglint
 COMMENT=	Verifier for NetBSD packages
 LICENSE=	2-clause-bsd
 CONFLICTS+=	pkglint4-[0-9]*
 
-WRKSRC=		${WRKDIR}/netbsd.org/pkglint
-NO_CHECKSUM=	yes
-USE_LANGUAGES=	# none
-USE_TOOLS+=	pax
-AUTO_MKDIRS=	yes
-GO_SRCPATH=	netbsd.org/pkglint
+USE_TOOLS+=		pax
+CHECK_RELRO_SKIP+=	bin/pkglint
+
+WRKSRC=		${WRKDIR}/${DISTNAME}/v${PKGVERSION_NOREV:C,\..*,,}
 
 SUBST_CLASSES+=		pkglint
 SUBST_STAGE.pkglint=	post-configure
-SUBST_FILES.pkglint+=	main.go package_test.go
-SUBST_SED.pkglint+=	-e s\|@VERSION@\|${PKGNAME:S/pkglint-//}\|g
-SUBST_SED.pkglint+=	-e s\|@BMAKE@\|${MAKE:Q}\|g
+SUBST_FILES.pkglint+=	pkglint.go
+SUBST_SED.pkglint+=	-e s\|@VERSION@\|${PKGVERSION}\|g
+SUBST_SED.pkglint+=	-e s\|@BMAKE@\|${MAKE:T:Q}\|g
 
-do-extract:
-	${RUN} mkdir -p ${WRKDIR}/pkglint/plist-clash
-	${RUN} cd ${FILESDIR} && ${PAX} -rw *.go *.y */*.go pkglint.[01] ${WRKDIR}/pkglint
+do-test:
+	cd ${WRKSRC} && ${PKGSRC_SETENV} ${MAKE_ENV} ${GO} test ${GO_BUILD_PATTERN}
 
-pre-build:
-	${RUN} env GOPATH=${WRKDIR}:${BUILDLINK_DIR}/gopkg go generate ${GO_BUILD_PATTERN}
+post-install: do-install-man
 
-do-install: do-install-man
+.include "go-modules.mk"
+
+# This needs to come before bsd.prefs.mk so that SSP_SUPPORTED is properly set.
+.include "../../lang/go/go-module.mk"
 
 .include "../../mk/bsd.prefs.mk"
 
-do-install-man: .PHONY
-.if !empty(MANINSTALL:Mcatinstall)
-.  if defined(CATMAN_SECTION_SUFFIX) && !empty(CATMAN_SECTION_SUFFIX:M[Yy][Ee][Ss])
-	${INSTALL_MAN} ${WRKSRC}/pkglint.0 ${DESTDIR}${PREFIX}/${PKGMANDIR}/cat1/pkglint.1
-.  else
-	${INSTALL_MAN} ${WRKSRC}/pkglint.0 ${DESTDIR}${PREFIX}/${PKGMANDIR}/cat1
-.  endif
-.endif
-.if !empty(MANINSTALL:Mmaninstall)
-	${INSTALL_MAN} ${WRKSRC}/pkglint.1 ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1
+PLIST_VARS+=		maninstall
+.if ${MANINSTALL:Mmaninstall}
+INSTALLATION_DIRS+=	man/man1
+PLIST.maninstall=	yes
 .endif
 
-.include "../../lang/go/go-package.mk"
-.if !empty(PKGSRC_RUN_TEST:M[yY][eE][sS])
-.include "../../devel/go-check/buildlink3.mk"
-.endif
+do-install-man: .PHONY
+	${PLIST.maninstall:D:U\:} ${INSTALL_MAN} ${WRKDIR}/${DISTNAME}/pkglint.1 ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1/
+
 .include "../../mk/bsd.pkg.mk"

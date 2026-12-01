@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.12 2025/01/12 14:12:10 mef Exp $
+
+BLAKE2s (R/withr_3.0.2.tar.gz) = 4539d9858d3583d359b42d9c52d61bb2937806b8b6427bfd2f8b176e7b5849b4
+SHA512 (R/withr_3.0.2.tar.gz) = 3c03059c3ab4bc7501fa1eaba04bc64ad588e8a08ceeac5e6962af0dbd5aa59ab7680c21da73b6d6a844e14b3108ceeba9857373fbfacd3b89a8028787fb7e17
+Size (R/withr_3.0.2.tar.gz) = 103240 bytes

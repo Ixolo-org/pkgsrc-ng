@@ -1,18 +1,26 @@
-# $NetBSD: Makefile,v 1.2 2016/06/08 17:43:49 wiz Exp $
+# $NetBSD: Makefile,v 1.18 2025/10/09 08:02:00 wiz Exp $
 
-DISTNAME=	SPARQLWrapper-1.6.4
+DISTNAME=	SPARQLWrapper-2.0.0
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME:tl}
-CATEGORIES=	python www
+PKGREVISION=	2
+CATEGORIES=	www python
 MASTER_SITES=	${MASTER_SITE_PYPI:=S/SPARQLWrapper/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://rdflib.github.io/sparqlwrapper/
+HOMEPAGE=	https://rdflib.github.io/sparqlwrapper/
 COMMENT=	SPARQL endpoint interface to Python
 LICENSE=	w3c
 
-DEPENDS+=	${PYPKGPREFIX}-rdflib>=2.4.2:../../textproc/py-rdflib
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+DEPENDS+=	${PYPKGPREFIX}-rdflib>=6.1.1:../../textproc/py-rdflib
 
 USE_LANGUAGES=	# none
 
-.include "../../lang/python/egg.mk"
+WHEEL_NAME=	${DISTNAME:tl}
+
+post-install:
+	cd ${DESTDIR}${PREFIX}/bin && \
+	${MV} rqw rqw-${PYVERSSUFFIX} || ${TRUE}
+
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

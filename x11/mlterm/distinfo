@@ -1,8 +1,8 @@
-$NetBSD: distinfo,v 1.66 2016/08/17 14:14:00 tsutsui Exp $
+$NetBSD: distinfo,v 1.105 2026/08/04 15:42:49 tsutsui Exp $
 
-SHA1 (mlterm-3.7.2.tar.gz) = 7d9411f653a80097860f7e138400a48e5200f0fe
-RMD160 (mlterm-3.7.2.tar.gz) = 396afb78e403c5f1498dc38c3c4c64554086a1dc
-SHA512 (mlterm-3.7.2.tar.gz) = 48d06dd12cfad77db8a384414283fc50f57187cafd4e5299515551da7aa2527ff44a478ba4d12a2d67d4bd2f28a0b2f7b45697d62f45893619a25ab682ac3eba
-Size (mlterm-3.7.2.tar.gz) = 3740947 bytes
-SHA1 (patch-configure) = 54643fa501cc65d3513c1e21ece6c2a234a7798a
-SHA1 (patch-etc_font-fb) = 03f0b2ecee20ef3201c8e4ce17f03ac90f657b00
+BLAKE2s (mlterm-3.9.5.tar.gz) = 0e6ccf1d89fdea15805a5bf86581fc8edc99d6663b9f4ea7a96c7d74786a0a5d
+SHA512 (mlterm-3.9.5.tar.gz) = f26964603d8faf8502243063789e1faddbce20ecd680f0068e8b5807b6d69bb7cd0517ff1a062dfc54c860617a157bddb24570e60620dd2c0fd122d562111576
+Size (mlterm-3.9.5.tar.gz) = 4279053 bytes
+SHA1 (patch-configure) = bc36ec849b8fa3ee7e9fff971e75f9078b0b738a
+SHA1 (patch-etc_font-fb) = 52c18f512c67ff530c0c326394fdf43956d71cb0
+SHA1 (patch-uitoolkit_xlib_ui__window.c) = 9f1f8d7196d2dc08a0f5f12600b03372ffba7453

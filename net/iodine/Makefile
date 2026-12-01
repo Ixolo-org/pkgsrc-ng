@@ -1,11 +1,12 @@
-# $NetBSD: Makefile,v 1.3 2014/06/26 18:54:09 wiz Exp $
+# $NetBSD: Makefile,v 1.6 2026/03/25 23:36:34 gdt Exp $
 
-DISTNAME=		iodine-0.7.0
+DISTNAME=		iodine-0.8.0
 CATEGORIES=		net
-MASTER_SITES=		http://code.kryo.se/iodine/
+MASTER_SITES=		https://code.kryo.se/iodine/
 
-MAINTAINER=		mwilhelmy@users.sourceforge.net
-HOMEPAGE=		http://code.kryo.se/iodine/
+MAINTAINER=		gdt@NetBSD.org
+#MAINTAINER+=		mwilhelmy@users.sourceforge.net
+HOMEPAGE=		https://code.kryo.se/iodine/
 COMMENT=		Tool to tunnel IPv4 over DNS
 LICENSE=		mit
 

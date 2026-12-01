@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.24 2025/03/31 06:05:54 adam Exp $
+
+BLAKE2s (libansilove-1.4.2.tar.gz) = 450ffd0a180c1729219c1523bc7496df2f0df644393fcc35572edba14d35e33b
+SHA512 (libansilove-1.4.2.tar.gz) = 3c15c06dd66b1d92db6f144c6e89fda43229c92188ff5f8eb55e0d172be5c540835cd7e793a6fa094027575aacc19bac64a032f4e2f2e3dd6fb9ef1f8b775cfd
+Size (libansilove-1.4.2.tar.gz) = 62575 bytes

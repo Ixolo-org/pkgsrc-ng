@@ -1,14 +1,15 @@
-# $NetBSD: Makefile,v 1.2 2012/10/23 17:18:09 asau Exp $
+# $NetBSD: Makefile,v 1.5 2020/01/18 23:33:13 rillig Exp $
 #
 
 APOLLOVERS=	1.4
 DISTNAME=	apache-apollo-${APOLLOVERS}-unix-distro
 PKGNAME=	apollo-${APOLLOVERS}
+PKGREVISION=	1
 CATEGORIES=	net java
 MASTER_SITES=	${MASTER_SITE_APACHE:=activemq/activemq-apollo/1.4/}
 
 MAINTAINER=	imil@NetBSD.org
-HOMEPAGE=	http://activemq.apache.org/apollo/
+HOMEPAGE=	https://activemq.apache.org/apollo/
 COMMENT=	Messaging broker built from the foundations of ActiveMQ
 LICENSE=	apache-2.0
 
@@ -18,18 +19,18 @@ USE_JAVA=	run
 NO_BUILD=	yes
 USE_TOOLS+=	pax
 
-EGDIR=		share/examples/apollo
+INSTALLATION_DIRS=	bin lib/apollo ${EGDIR}
 
-INSTALLATION_DIRS=	bin lib/apollo ${EGDIR} ${PKG_SYSCONFDIR}/apollo
-
+PKG_SYSCONFSUBDIR=	apollo
+EGDIR=			share/examples/apollo
 CONF_FILES=		${PREFIX}/${EGDIR}/jul.properties	\
-			${PKG_SYSCONFDIR}/apollo/jul.properties
+			${PKG_SYSCONFDIR}/jul.properties
 
 SUBST_CLASSES+=		home
 SUBST_FILES.home=	${WRKSRC}/bin/apollo
 SUBST_SED.home=		-e 's,@APOLLO_HOME@,${PREFIX},'
 SUBST_SED.home+=	-e 's,@JAVA_HOME@,${PKG_JAVA_HOME},'
-SUBST_STAGE.home=	post-patch
+SUBST_STAGE.home=	pre-configure
 
 do-install:
 	${INSTALL_SCRIPT} ${WRKSRC}/bin/apollo ${DESTDIR}${PREFIX}/bin

@@ -1,8 +1,7 @@
-$NetBSD: distinfo,v 1.4 2016/01/28 11:34:48 jperkin Exp $
+$NetBSD: distinfo,v 1.14 2025/12/30 10:53:46 adam Exp $
 
-SHA1 (liblinear-2.1.tar.gz) = 071e1c86c400bfa3605b1a5e45dace250c6a4574
-RMD160 (liblinear-2.1.tar.gz) = bb325a017a0044039c3ad2a058d56af7dc063ade
-SHA512 (liblinear-2.1.tar.gz) = e70d96c8119682258066433e0e79bcc55e20a8f6cb229da555b225a4677e19b17961b32e3502d8f85e5638dff56314aa83e0fdcda059df6d0cb056bb2a2b0495
-Size (liblinear-2.1.tar.gz) = 382326 bytes
-SHA1 (patch-Makefile) = 88e7188f9e5a8bb5da90a1cac23a5de98dbe5817
-SHA1 (patch-blas_Makefile) = 48a27b5b7bc285ebb65d87cab027b9f7ed5e2183
+BLAKE2s (liblinear-2.50.tar.gz) = 9d49a1356e04eeaa1cb6352a66e54e5dd8eb9ec8ca919635ecaa18768e9df633
+SHA512 (liblinear-2.50.tar.gz) = 5c51f614f9dfe6e0338b0c34d4b3b7a8941425db5e0b902c3308cca4cc23407e64ed4679f7ec70c1d0e500e4a4139ca86af2d02c28efb5b3b5f9d323f403f513
+Size (liblinear-2.50.tar.gz) = 73776 bytes
+SHA1 (patch-Makefile) = 0fde548c715d7da2266336f6aaac1cadd0b1cb83
+SHA1 (patch-blas_Makefile) = 98f05f989f9ebdbc98caa566d6c26ef58cb3dbe8

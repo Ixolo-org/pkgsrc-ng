@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.22 2015/11/03 03:28:34 agc Exp $
+$NetBSD: distinfo,v 1.27 2021/10/26 10:17:08 nia Exp $
 
-SHA1 (MooseX-Types-0.46.tar.gz) = b72149564bfda9788b86bbbf7d146a3dbaf317e4
-RMD160 (MooseX-Types-0.46.tar.gz) = a9c45cef09143f8aba930d03515ea4021d7b33f6
-SHA512 (MooseX-Types-0.46.tar.gz) = 9eee2afb7122d63a43af8c193c82fd9bf3600245956b7878badedf42280aa38814bf7370da31ede0f437e44f368d68d9c600a4f90bf42f95fa8fdb16b1056d4e
-Size (MooseX-Types-0.46.tar.gz) = 54112 bytes
+BLAKE2s (MooseX-Types-0.50.tar.gz) = bb015d6220bb8159f235d39ef8b5490aa1a639f039099e5cd5d32a0d58fbf6f3
+SHA512 (MooseX-Types-0.50.tar.gz) = 42606b1caeb6423acaaa9288239c63512f398a2fba45492443d3e003c6ae3e93cbd8ea2631d487e428ea7d25b63744e4c2096a1e53012e262c99ff4b0c29484b
+Size (MooseX-Types-0.50.tar.gz) = 57252 bytes

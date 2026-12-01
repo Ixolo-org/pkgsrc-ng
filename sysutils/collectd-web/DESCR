@@ -1,0 +1,6 @@
+Collectd-web provides a sleek, intuitive, and customizable web
+interface for Collectd - the robust resource monitoring tool.
+Originally, Collectd's bundled frontend was designed only for
+testing, leaving its full potential untapped. Collectd-web bridges
+that gap by offering an efficient, user-centered experience for
+monitoring system statistics.

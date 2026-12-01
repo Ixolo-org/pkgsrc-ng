@@ -1,23 +1,24 @@
-# $NetBSD: Makefile,v 1.4 2016/06/08 17:43:41 wiz Exp $
+# $NetBSD: Makefile,v 1.20 2026/09/08 05:45:32 adam Exp $
 
-DISTNAME=	pyquery-1.2.9
+DISTNAME=	pyquery-2.1.0
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
-CATEGORIES=	python textproc
+CATEGORIES=	textproc python
 MASTER_SITES=	${MASTER_SITE_PYPI:=p/pyquery/}
-EXTRACT_SUFX=	.zip
 
-MAINTAINER=	rodent@NetBSD.org
+MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	https://github.com/gawel/pyquery
 COMMENT=	Python jquery-like library
 LICENSE=	modified-bsd
 
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+DEPENDS+=	${PYPKGPREFIX}-cssselect>=1.5.0:../../textproc/py-cssselect
 DEPENDS+=	${PYPKGPREFIX}-lxml>=2.1:../../textproc/py-lxml
-DEPENDS+=	${PYPKGPREFIX}-cssselect-[0-9]*:../../textproc/py-cssselect
+TEST_DEPENDS+=	${PYPKGPREFIX}-WebTest>=0:../../www/py-WebTest
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-cov>=0:../../devel/py-test-cov
 
 USE_LANGUAGES=	# none
 
-post-install:
-	${CHMOD} -x ${DESTDIR}${PREFIX}/${PYSITELIB}/${EGG_INFODIR}/*
+PYTHON_VERSIONS_INCOMPATIBLE=	310 311
 
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

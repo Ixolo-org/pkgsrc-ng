@@ -1,4 +1,4 @@
-# $NetBSD: options.mk,v 1.2 2015/02/05 17:32:20 dholland Exp $
+# $NetBSD: options.mk,v 1.6 2025/01/24 17:40:08 riastradh Exp $
 
 PKG_OPTIONS_VAR=	PKG_OPTIONS.smalltalk
 PKG_SUPPORTED_OPTIONS=	cairo curses expat gdbm gtk opengl readline sdl sqlite tk
@@ -44,23 +44,25 @@ CONFIGURE_ARGS+=	--without-gdbm
 .if !empty(PKG_OPTIONS:Mgtk)
 PLIST.gtk=		yes
 PLIST.blox=		yes
-.  include "../../devel/atk/buildlink3.mk"
+BUILDLINK_API_DEPENDS.at-spi2-core+=	at-spi2-core>=2.54
+.  include "../../devel/at-spi2-core/buildlink3.mk"
 .  include "../../devel/glib2/buildlink3.mk"
 .  include "../../devel/pango/buildlink3.mk"
 .  include "../../x11/gtk2/buildlink3.mk"
-.else
-CONFIGURE_ARGS+=	--without-glib --without-gtk
-.endif
-
-.if !empty(PKG_OPTIONS:Mopengl)
+# turning off gtk option also turns off opengl
+.  if !empty(PKG_OPTIONS:Mopengl)
 PLIST.opengl=		yes
-.  include "../../graphics/MesaLib/buildlink3.mk"
-.  include "../../graphics/glu/buildlink3.mk"
-.  include "../../graphics/glut/buildlink3.mk"
-.  include "../../x11/libICE/buildlink3.mk"
-.else
+.    include "../../graphics/MesaLib/buildlink3.mk"
+.    include "../../graphics/glu/buildlink3.mk"
+.    include "../../graphics/freeglut/buildlink3.mk"
+.    include "../../x11/libICE/buildlink3.mk"
+.    include "../../x11/libSM/buildlink3.mk"
+.  else
 CONFIGURE_ARGS+=	--disable-opengl
 CONFIGURE_ARGS+=	--disable-glut
+.  endif
+.else
+CONFIGURE_ARGS+=	--without-glib --without-gtk
 .endif
 
 .if !empty(PKG_OPTIONS:Mreadline)

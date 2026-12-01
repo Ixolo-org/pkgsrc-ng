@@ -1,9 +1,8 @@
-# $NetBSD: Makefile,v 1.1 2016/07/24 15:43:50 kamil Exp $
-#
+# $NetBSD: Makefile,v 1.22 2026/01/07 08:46:57 wiz Exp $
 
+PKGREVISION= 15
 .include "Makefile.common"
 
-PKGNAME=	${DISTNAME:S/.src//}
 COMMENT=	Tron clone in 3D with advanced gameplay and multiplayer
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
@@ -21,7 +20,10 @@ INSTALL_MAKE_FLAGS+=	sysconfdir=${EGDIR}
 MAKE_DIRS+=	${PKG_SYSCONFDIR}/examples
 MAKE_DIRS+=	${PKG_SYSCONFDIR}/examples/cvs_test
 
-.for f in aiplayers.cfg default.cfg master.srv rc.config settings.cfg settings_authentication.cfg settings_dedicated.cfg settings_visual.cfg subcultures.srv
+.for f in aiplayers.cfg keys_cursor.cfg keys_cursor_single.cfg \
+    keys_twohand.cfg keys_wasd.cfg keys_x.cfg keys_zqsd.cfg default.cfg \
+    master.srv rc.config settings.cfg settings_authentication.cfg \
+    settings_dedicated.cfg settings_visual.cfg subcultures.srv
 CONF_FILES+=	${EGDIR}/armagetronad/${f} ${PKG_SYSCONFDIR}/${f}
 .endfor
 

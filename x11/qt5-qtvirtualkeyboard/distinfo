@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.29 2026/05/25 06:18:16 adam Exp $
+
+BLAKE2s (qtvirtualkeyboard-everywhere-opensource-src-5.15.19.tar.xz) = 0f52f08e7ed6325e57e2711dffe42621f52344d4c911dce6aca441c4db7f26f4
+SHA512 (qtvirtualkeyboard-everywhere-opensource-src-5.15.19.tar.xz) = 46ddcfe6cb29712212f44b550ced2b7dad27d9d007bf3c6f9fe120889085fd64092047f89136bef379bc381437331c0a3a54d2334ca1bbbabfa139c3ba0d1d4a
+Size (qtvirtualkeyboard-everywhere-opensource-src-5.15.19.tar.xz) = 10938160 bytes

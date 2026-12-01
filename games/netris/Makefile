@@ -1,18 +1,16 @@
-# $NetBSD: Makefile,v 1.18 2015/08/18 07:31:09 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.22 2026/08/03 13:12:26 wiz Exp $
 
 DISTNAME=		netris-0.52
 PKGREVISION=		4
 CATEGORIES=		games
-MASTER_SITES=		ftp://ftp.netris.org/pub/netris/
+#MASTER_SITES=		ftp://ftp.netris.org/pub/netris/
 
 PATCH_SITES=		ftp://ftp2.v6.linux.or.jp/pub/Linux/IPv6-2/netris/ \
 			http://ftp2.v6.linux.or.jp/pub/Linux/IPv6-2/netris/
 PATCHFILES=		netris-0.5-v6-19991206a.diff.gz
-PATCH_DIST_STRIP=	-p1
 
 MAINTAINER=		uebs@gmx.at
-HOMEPAGE=		http://www.netris.org/
+#HOMEPAGE=		https://www.netris.org/
 COMMENT=		Everybody's darling T*tris in a networked version
 
 USE_TOOLS+=		gmake
@@ -33,4 +31,5 @@ do-install:
 	${INSTALL_DATA} ${WRKSRC}/robot_desc ${DESTDIR}${PREFIX}/share/doc/netris
 
 .include "../../mk/curses.buildlink3.mk"
+.include "../../mk/termcap.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

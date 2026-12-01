@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2015/11/04 01:02:08 agc Exp $
+$NetBSD: distinfo,v 1.9 2021/10/26 11:13:21 nia Exp $
 
-SHA1 (tex-fixme-29362/fixme.tar.xz) = 91778830e003340eb71ccbf320ea3ec7b9b6df26
-RMD160 (tex-fixme-29362/fixme.tar.xz) = aec94c4b8584c1c70ef7ed3f1198a9141d2b1c80
-SHA512 (tex-fixme-29362/fixme.tar.xz) = ed8a17e8addb3d4c4ec9ffeb94e65e62aa5753700891f59fd1edb955af28b5dfb523e410a542946040df98f797f3194820ddab6a65c53d9e9b07b6df91e4e740
-Size (tex-fixme-29362/fixme.tar.xz) = 8252 bytes
+BLAKE2s (tex-fixme-49591/fixme.tar.xz) = a58b2d634e0968ddaabb9638497d7db20084fa472f329a43bbdf7e8d4c385a74
+SHA512 (tex-fixme-49591/fixme.tar.xz) = 00f83022db74a076029f954aaaeb19fbb3dc0315aab9cc52523d0c4cb6d5adc512dc1dac6ce16acdf30acfd1e2fd1c483c039842d81ad5b4f1bdce8cb7cedb4d
+Size (tex-fixme-49591/fixme.tar.xz) = 8672 bytes

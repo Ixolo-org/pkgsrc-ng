@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.10 2026/07/13 19:24:28 adam Exp $
+
+BLAKE2s (py-tree-sitter/tree_sitter-0.26.0.tar.gz) = a33e072ec050cdc7a24ca3a93cb618075f362897928d836efe6658ab03a1b350
+SHA512 (py-tree-sitter/tree_sitter-0.26.0.tar.gz) = 0442da43ca6deba37a899ed51211b059b8d34acba6f60bc2c7f6931d5bad22d8b6f1cdb20b7a956331906c7a69746c2ffe225118ea52564aea4deb0f192f25b9
+Size (py-tree-sitter/tree_sitter-0.26.0.tar.gz) = 191423 bytes

@@ -1,20 +1,20 @@
-# $NetBSD: Makefile,v 1.9 2012/09/11 19:47:01 asau Exp $
+# $NetBSD: Makefile,v 1.12 2025/01/27 19:12:38 rillig Exp $
 #
 
 DISTNAME=	linunace25
 PKGNAME=	unace-bin-2.50
 CATEGORIES=	archivers
-MASTER_SITES=	http://www.winace.com/files/
+#MASTER_SITES=	http://www.winace.com/files/
 EXTRACT_SUFX=	.tgz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.winace.com/
+#HOMEPAGE=	http://www.winace.com/
 COMMENT=	Extract, list and test files in ACE archives (Linux binary)
-LICENSE=		unace-license
+LICENSE=	unace-license
 
 RESTRICTED=		Only original file distribution.
-NO_BIN_ON_FTP=		${RESTRICTED}
 NO_BIN_ON_CDROM=	${RESTRICTED}
+NO_BIN_ON_FTP=		${RESTRICTED}
 
 EMUL_PLATFORMS=		linux-i386
 EMUL_MODULES.linux=	base compat

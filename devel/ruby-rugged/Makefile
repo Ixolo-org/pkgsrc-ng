@@ -1,6 +1,7 @@
-# $NetBSD: Makefile,v 1.9 2016/03/08 15:35:59 taca Exp $
+# $NetBSD: Makefile,v 1.39 2026/09/02 19:01:44 wiz Exp $
 
-DISTNAME=	rugged-0.24.0
+DISTNAME=	rugged-1.9.6
+PKGREVISION=	1
 CATEGORIES=	devel
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
@@ -13,5 +14,6 @@ USE_TOOLS+=	cmake pkg-config
 CONFIGURE_ARGS+=	--use-system-libraries
 
 .include "../../devel/libgit2/buildlink3.mk"
+.include "../../security/openssl/buildlink3.mk"
 .include "../../lang/ruby/gem.mk"
 .include "../../mk/bsd.pkg.mk"

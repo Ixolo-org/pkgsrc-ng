@@ -1,7 +1,7 @@
-$NetBSD: patch-aa,v 1.2 1998/08/07 10:40:28 agc Exp $
+$NetBSD: patch-aa,v 1.4 2023/07/09 15:09:01 nia Exp $
 
---- makefile-orig	Sat Dec 20 00:00:00 1997
-+++ makefile	Sun Aug  2 00:16:15 1998
+--- makefile.orig	1997-12-19 23:00:00.000000000 +0000
++++ makefile
 @@ -10,18 +10,18 @@
  ###############################################################################
  
@@ -18,15 +18,15 @@ $NetBSD: patch-aa,v 1.2 1998/08/07 10:40:28 agc Exp $
 -#MATHS   = -lm
 -#HERE    = ./
 -#OBJ_ONLY = -c
-+CC      = g++
++#CC     = g++
 +OBJ     = .o
 +EXE     =
 +DIFF    = diff -s
 +RM      = rm
 +CP      = cp
 +SUPP_DIR = ./rdp_supp/
-+CFLAGS = -I$(SUPP_DIR) -D_POSIX_SOURCE -Wmissing-prototypes -Wstrict-prototypes -fno-common -Wall -ansi -pedantic -g
-+LINK    = $(CC) -o ./
++CFLAGS += -I$(SUPP_DIR) -D_POSIX_SOURCE -Wmissing-prototypes -Wstrict-prototypes -fno-common -Wall -ansi -pedantic
++LINK    = $(CC) $(LDFLAGS) -o ./
 +MATHS   = -lm
 +HERE    = ./
 +OBJ_ONLY = -c
@@ -64,3 +64,12 @@ $NetBSD: patch-aa,v 1.2 1998/08/07 10:40:28 agc Exp $
  # End of Borland C++ 5.0 under Windows-95 configuration
  
  # Configuration for Borland C 3.1 on MS-DOS
+@@ -217,7 +217,7 @@ mvmasm$(EXE): mvmasm$(OBJ) mvm_aux$(OBJ)
+ 
+ # compile the mvmsim simulator
+ mvmsim$(EXE): mvmsim$(OBJ) $(RDP_SUPP)
+-	$(LINK)mvmsim$(EXE) mvmsim$(OBJ) $(RDP_SUPP)
++	$(LINK)mvmsim$(EXE) mvmsim$(OBJ) $(RDP_SUPP) $(MATHS)
+ 
+ # test the single-pass compiler, assembler and simulator
+ ml_test: miniloop$(EXE) mvmasm$(EXE) mvmsim$(EXE) testloop.m

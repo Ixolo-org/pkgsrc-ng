@@ -1,14 +1,15 @@
-$NetBSD: patch-scripts_postprocess-unix.sh,v 1.3 2016/09/05 21:13:21 plunky Exp $
+$NetBSD: patch-scripts_postprocess-unix.sh,v 1.5 2025/01/20 23:29:25 gdt Exp $
 
-* Set Qt tools path
+Fix QTDIR.
 
---- scripts/postprocess-unix.sh.orig	2016-06-20 18:43:27.000000000 +0000
+--- scripts/postprocess-unix.sh.orig	2022-12-17 11:13:13.000000000 +0000
 +++ scripts/postprocess-unix.sh
-@@ -8,7 +8,7 @@ APPDATADIR="${THISDIR}/unix/appdata"
- TSDIRLC="${LCDIR}/ts"
+@@ -9,7 +9,7 @@ TSDIRLC="${LCDIR}/ts"
  TSDIRPI="${PIDIR}/ts"
  SPTDIR="${LCDIR}/support"
+ DESKTOPDIR="${THISDIR}/desktop"
 -LRELEASE="lrelease"
 +LRELEASE="@QTDIR@/bin/lrelease"
-
+ 
  cd "${THISDIR}"
+ 

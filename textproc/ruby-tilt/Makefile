@@ -1,13 +1,14 @@
-# $NetBSD: Makefile,v 1.10 2015/03/14 07:54:52 taca Exp $
+# $NetBSD: Makefile,v 1.28 2026/09/06 16:08:06 taca Exp $
 
-DISTNAME=	tilt-1.4.1
-PKGREVISION=	1
+DISTNAME=	tilt-2.9.0
 CATEGORIES=	textproc
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://github.com/rtomayko/tilt/
+HOMEPAGE=	https://github.com/jeremyevans/tilt
 COMMENT=	Generic interface to multiple Ruby template engines
 LICENSE=	mit
+
+USE_LANGUAGES=	# none
 
 RUBYGEM_OPTIONS+=	--format-executable
 

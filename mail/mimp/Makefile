@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.5 2016/09/11 17:03:26 taca Exp $
+# $NetBSD: Makefile,v 1.10 2025/02/08 03:44:46 taca Exp $
 
 DISTNAME=	mimp-h3-${MIMPVER}
 PKGNAME=	mimp-${MIMPVER}
-PKGREVISION=	2
+PKGREVISION=	3
 CATEGORIES=	mail www
-MASTER_SITES=	http://ftp.horde.org/pub/mimp/ \
-		ftp://ftp.horde.org/pub/mimp/
+#MASTER_SITES+=	ftp://ftp.horde.org/pub/mimp/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.horde.org/apps/mimp/
+HOMEPAGE=	https://www.horde.org/apps/mimp/
 COMMENT=	Internet Messaging Program for mobile devices
 LICENSE=	gnu-gpl-v2
 
@@ -53,7 +52,7 @@ CONF_FILES_PERMS+=	${MIMPDIR}/config/prefs.php.dist \
 SUBST_CLASSES+=		files
 SUBST_STAGE.files=	post-build
 SUBST_FILES.files=	mimp.conf.dist
-SUBST_SED.files=	-e "s|@MIMPDIR@|${MIMPDIR}|g"
+SUBST_VARS.files=	MIMPDIR
 SUBST_MESSAGE.files=	Fixing configuration files.
 
 REPLACE_INTERPRETER+=	php

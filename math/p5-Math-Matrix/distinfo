@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2023/01/27 04:12:37 wen Exp $
+
+BLAKE2s (Math-Matrix-0.94.tar.gz) = 41831477bb7aac24affcf58d0198dfb145ee73389d2ebf10c17793e83e2dc22d
+SHA512 (Math-Matrix-0.94.tar.gz) = 2810d3d44f11c29683b3a33a073522f1bfff423e6a64bf34a6f15e611053c351a5d2380f5fc4356f4b6b262d36c29bc6f4c10240719808d83a7a334c0bcc2731
+Size (Math-Matrix-0.94.tar.gz) = 112797 bytes

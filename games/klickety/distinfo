@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/11/03 20:56:55 agc Exp $
+$NetBSD: distinfo,v 1.17 2026/09/06 11:02:48 markd Exp $
 
-SHA1 (klickety-4.14.3.tar.xz) = 4dcc4f91e41a44b4e7794f4d996bcc49b402b3c2
-RMD160 (klickety-4.14.3.tar.xz) = 0ce861944441fe355676644794ef9f59e8e32565
-SHA512 (klickety-4.14.3.tar.xz) = e89408db89294374bcc810c195c6564876dab0ff29db58b573123503b895b421b583779dcae8a67e289440d9b6c2e33165e0c12a50ab4a1f8df6cac2f2c74341
-Size (klickety-4.14.3.tar.xz) = 784020 bytes
+BLAKE2s (klickety-26.08.0.tar.xz) = 07a756deb33d8546f5dc52802fa4d1d52e53bce7df2e576181dc5114a257e990
+SHA512 (klickety-26.08.0.tar.xz) = b7966ae8930e705e0e4af8bd535f83938718a1b33c5021766c89dc7afbccf0b12fdfde928f51a624c2e0f2eb332040eebd6b4d7338a477187d2aa4ae0513f679
+Size (klickety-26.08.0.tar.xz) = 1506244 bytes

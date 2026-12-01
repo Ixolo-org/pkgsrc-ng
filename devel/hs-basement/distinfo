@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2023/10/26 02:53:48 pho Exp $
+
+BLAKE2s (basement-0.0.16.tar.gz) = 64cbd0573999b105e10a980f9ea8b658ad7a2f8d2ae4fd23eb444ec56e7993e9
+SHA512 (basement-0.0.16.tar.gz) = dde9a98047e8bece8d938161c95cc25a5924193a271e40120d3a96f02927b5050a8d3abed6c34ae1910bb17c07feb46664dca39d7ba594afc78c055ed27023d9
+Size (basement-0.0.16.tar.gz) = 134837 bytes

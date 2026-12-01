@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2024/10/30 21:07:24 mef Exp $
+
+BLAKE2s (R/broom_1.0.7.tar.gz) = 8b2e2fd52904e32a19912534b5c4e82e3c713482920817b8ace148cc4ad3737d
+SHA512 (R/broom_1.0.7.tar.gz) = 2587813660142fb36d8855188da4a248fe33e1d1b0f7ea67e9ebbef5ff4bfb6007e7ee8a2ca151ffe1fec4354d5340ecfd19c181ad9ea63571ba6b68b97a7bdf
+Size (R/broom_1.0.7.tar.gz) = 644384 bytes

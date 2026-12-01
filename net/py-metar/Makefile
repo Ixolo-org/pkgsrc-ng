@@ -1,16 +1,17 @@
-# $NetBSD: Makefile,v 1.6 2016/08/30 03:25:40 maya Exp $
+# $NetBSD: Makefile,v 1.14 2026/01/26 09:52:07 wiz Exp $
 
 DISTNAME=	pymetar-0.21
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME:S/py//}
+PKGREVISION=	1
 CATEGORIES=	net python
-MASTER_SITES=	http://www.schwarzvogel.de/pkgs/
+MASTER_SITES=	https://www.schwarzvogel.de/pkgs/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.schwarzvogel.de/software-pymetar.shtml
+HOMEPAGE=	https://www.schwarzvogel.de/software/pymetar/
 COMMENT=	Downloads weather reports
 LICENSE=	gnu-gpl-v2 # or later
 
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # not yet ported as of 0.19
+PYTHON_VERSIONS_ACCEPTED=	27 # not yet ported as of 0.19
 
 SUBST_CLASSES+=		manpath
 SUBST_SED.manpath=	-e 's,share/man,${PKGMANDIR},'
@@ -21,6 +22,6 @@ SUBST_MESSAGE.manpath=	Fix man page installation path.
 post-extract:
 	${MV} ${WRKSRC}/bin/pymetar ${WRKSRC}/bin/pymetar${PYVERSSUFFIX}
 
-.include "../../lang/python/distutils.mk"
+.include "../../lang/python/egg.mk"
 .include "../../lang/python/application.mk"
 .include "../../mk/bsd.pkg.mk"

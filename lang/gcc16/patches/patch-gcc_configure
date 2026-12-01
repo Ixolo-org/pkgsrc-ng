@@ -1,0 +1,22 @@
+$NetBSD: patch-gcc_configure,v 1.2 2026/09/16 13:12:46 wiz Exp $
+
+This is a workaround.
+
+gcc16 introduces *asneeded.so libraries. When using gcc16-libjit
+with the base compiler, that compiler doesn't know about the asneeded
+libraries.
+
+So disable these ld scripts for easier use of gcc16-libjit.
+
+--- gcc/configure.orig	2026-08-31 17:46:27.753488730 +0000
++++ gcc/configure
+@@ -33278,6 +33278,9 @@ elif test x$gcc_cv_ld != x; then
+       gcc_cv_ld_no_as_needed_option="-z record"
+       gcc_cv_ld_use_as_needed_ldscript=no
+       ;;
++    *-*-netbsd*:*)
++      gcc_cv_ld_use_as_needed_ldscript=no
++      ;;
+   esac
+ fi
+ 

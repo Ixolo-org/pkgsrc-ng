@@ -1,7 +1,7 @@
-# $NetBSD: Makefile,v 1.35 2016/07/09 06:38:23 wiz Exp $
+# $NetBSD: Makefile,v 1.40 2022/06/28 11:34:08 wiz Exp $
 
 DISTNAME=	xplot-0.90.7.1
-PKGREVISION=	11
+PKGREVISION=	16
 CATEGORIES=	graphics x11
 MASTER_SITES=	http://www.xplot.org/xplot/
 HOMEPAGE=	http://www.xplot.org/

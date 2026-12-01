@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2024/11/02 21:53:16 mef Exp $
+
+BLAKE2s (R/estimability_1.5.1.tar.gz) = f7df08e29d573794ca19553ad02cee329e707236470529dd284654497c4c34d3
+SHA512 (R/estimability_1.5.1.tar.gz) = 7e7e9dde609b69c2a951d625b5a6dbb6462c9367537236fbf66c650ebb3315d0fd0fcc3986fa1a9ab28f9c833aa4ac111e8e2d6df33d58080c52253f11798e08
+Size (R/estimability_1.5.1.tar.gz) = 15968 bytes

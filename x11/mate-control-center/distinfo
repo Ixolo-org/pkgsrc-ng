@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2016/05/21 18:51:11 youri Exp $
+$NetBSD: distinfo,v 1.13 2023/05/08 00:41:23 gutteridge Exp $
 
-SHA1 (mate-control-center-1.14.0.tar.xz) = 4e02c9461fbdf7acf4bca015199e8bfedb11a278
-RMD160 (mate-control-center-1.14.0.tar.xz) = c61f2b94a15600e7a1d3feed5e3cb599aa94ba9f
-SHA512 (mate-control-center-1.14.0.tar.xz) = b0739d782b08c380dce5ffe3fd3fa97ae4c6e0ba7225f9af5f72bea160ffecd0d14ee27d9187df88326c77b5e8537aaad072321d2cd23d50e34c14f794efa878
-Size (mate-control-center-1.14.0.tar.xz) = 1380000 bytes
+BLAKE2s (mate-control-center-1.26.1.tar.xz) = 3cb81ebd41d20c66d3b7fdce7a1f8ec5ade0f77d812e28a76a999347f613110e
+SHA512 (mate-control-center-1.26.1.tar.xz) = f359173596035a5ac3a73b17ab590bd9da5e202af9f203f0d6d4621877c6946e496d9a850823f8fa49bae6eac3035df7c7888c71d881c97acaa21b5e262da1a6
+Size (mate-control-center-1.26.1.tar.xz) = 3495636 bytes

@@ -1,5 +1,9 @@
-@comment $NetBSD: PLIST,v 1.7 2015/06/29 14:47:31 youri Exp $
-libexec/xfce4/panel/plugins/xfce4-xkb-plugin
+@comment $NetBSD: PLIST,v 1.11 2022/07/25 02:00:39 gutteridge Exp $
+lib/xfce4/panel/plugins/libxkb.la
+share/icons/hicolor/128x128/apps/org.xfce.panel.xkb.png
+share/icons/hicolor/16x16/apps/org.xfce.panel.xkb.png
+share/icons/hicolor/32x32/apps/org.xfce.panel.xkb.png
+share/icons/hicolor/scalable/apps/org.xfce.panel.xkb.svg
 share/locale/ar/LC_MESSAGES/xfce4-xkb-plugin.mo
 share/locale/ast/LC_MESSAGES/xfce4-xkb-plugin.mo
 share/locale/be/LC_MESSAGES/xfce4-xkb-plugin.mo
@@ -10,8 +14,10 @@ share/locale/da/LC_MESSAGES/xfce4-xkb-plugin.mo
 share/locale/de/LC_MESSAGES/xfce4-xkb-plugin.mo
 share/locale/el/LC_MESSAGES/xfce4-xkb-plugin.mo
 share/locale/en_AU/LC_MESSAGES/xfce4-xkb-plugin.mo
+share/locale/en_CA/LC_MESSAGES/xfce4-xkb-plugin.mo
 share/locale/en_GB/LC_MESSAGES/xfce4-xkb-plugin.mo
 share/locale/es/LC_MESSAGES/xfce4-xkb-plugin.mo
+share/locale/et/LC_MESSAGES/xfce4-xkb-plugin.mo
 share/locale/eu/LC_MESSAGES/xfce4-xkb-plugin.mo
 share/locale/fi/LC_MESSAGES/xfce4-xkb-plugin.mo
 share/locale/fr/LC_MESSAGES/xfce4-xkb-plugin.mo
@@ -19,10 +25,14 @@ share/locale/gl/LC_MESSAGES/xfce4-xkb-plugin.mo
 share/locale/he/LC_MESSAGES/xfce4-xkb-plugin.mo
 share/locale/hr/LC_MESSAGES/xfce4-xkb-plugin.mo
 share/locale/hu/LC_MESSAGES/xfce4-xkb-plugin.mo
+share/locale/hy_AM/LC_MESSAGES/xfce4-xkb-plugin.mo
+share/locale/hye/LC_MESSAGES/xfce4-xkb-plugin.mo
 share/locale/id/LC_MESSAGES/xfce4-xkb-plugin.mo
+share/locale/ie/LC_MESSAGES/xfce4-xkb-plugin.mo
 share/locale/is/LC_MESSAGES/xfce4-xkb-plugin.mo
 share/locale/it/LC_MESSAGES/xfce4-xkb-plugin.mo
 share/locale/ja/LC_MESSAGES/xfce4-xkb-plugin.mo
+share/locale/ka/LC_MESSAGES/xfce4-xkb-plugin.mo
 share/locale/kk/LC_MESSAGES/xfce4-xkb-plugin.mo
 share/locale/ko/LC_MESSAGES/xfce4-xkb-plugin.mo
 share/locale/lt/LC_MESSAGES/xfce4-xkb-plugin.mo
@@ -37,6 +47,7 @@ share/locale/pt_BR/LC_MESSAGES/xfce4-xkb-plugin.mo
 share/locale/ro/LC_MESSAGES/xfce4-xkb-plugin.mo
 share/locale/ru/LC_MESSAGES/xfce4-xkb-plugin.mo
 share/locale/sk/LC_MESSAGES/xfce4-xkb-plugin.mo
+share/locale/sl/LC_MESSAGES/xfce4-xkb-plugin.mo
 share/locale/sq/LC_MESSAGES/xfce4-xkb-plugin.mo
 share/locale/sr/LC_MESSAGES/xfce4-xkb-plugin.mo
 share/locale/sv/LC_MESSAGES/xfce4-xkb-plugin.mo
@@ -50,7 +61,7 @@ share/locale/uz/LC_MESSAGES/xfce4-xkb-plugin.mo
 share/locale/uz@Latn/LC_MESSAGES/xfce4-xkb-plugin.mo
 share/locale/zh_CN/LC_MESSAGES/xfce4-xkb-plugin.mo
 share/locale/zh_TW/LC_MESSAGES/xfce4-xkb-plugin.mo
-share/xfce4/panel/plugins/xkb-plugin.desktop
+share/xfce4/panel/plugins/xkb.desktop
 share/xfce4/xkb/flags/ae.svg
 share/xfce4/xkb/flags/al.svg
 share/xfce4/xkb/flags/am.svg
@@ -69,7 +80,6 @@ share/xfce4/xkb/flags/ch.svg
 share/xfce4/xkb/flags/cu.svg
 share/xfce4/xkb/flags/cz.svg
 share/xfce4/xkb/flags/de.svg
-share/xfce4/xkb/flags/dev.svg
 share/xfce4/xkb/flags/dj.svg
 share/xfce4/xkb/flags/dk.svg
 share/xfce4/xkb/flags/dvorak.svg
@@ -89,6 +99,7 @@ share/xfce4/xkb/flags/hr.svg
 share/xfce4/xkb/flags/hu.svg
 share/xfce4/xkb/flags/ie.svg
 share/xfce4/xkb/flags/il.svg
+share/xfce4/xkb/flags/in.svg
 share/xfce4/xkb/flags/iq.svg
 share/xfce4/xkb/flags/ir.svg
 share/xfce4/xkb/flags/is.svg

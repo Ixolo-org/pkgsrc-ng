@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.14 2026/08/12 08:52:40 adam Exp $
+
+BLAKE2s (pyobjc_framework_executionpolicy-12.2.2.tar.gz) = 03b5d83945f6637f9f755d82e5bdd0f07139f84533b72a09bcd3fd6a57e4dd98
+SHA512 (pyobjc_framework_executionpolicy-12.2.2.tar.gz) = b4aedff5c48ac3779f36fa8df1308953ed4a8ae021a7b2a93069a69c76749dfec5de6feda1efe8c2fbae5a3f8b94d06d3c63d35b8106c91b11558deee39312b7
+Size (pyobjc_framework_executionpolicy-12.2.2.tar.gz) = 13167 bytes

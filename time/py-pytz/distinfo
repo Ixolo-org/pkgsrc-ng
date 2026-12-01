@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.28 2016/08/20 07:38:08 richard Exp $
+$NetBSD: distinfo,v 1.65 2026/08/03 17:56:12 wiz Exp $
 
-SHA1 (pytz-2016.6.1.tar.bz2) = 22746a2b7c71697992c491c57d397329af708637
-RMD160 (pytz-2016.6.1.tar.bz2) = cba4fd482d3e8a6742a718d392eae1d762b23d62
-SHA512 (pytz-2016.6.1.tar.bz2) = 89a1e19861a15884aa0ddc68ad7221e362994a0457e2e178e80fee539bd52dd9dcdf94a5bb3aa33e60e7523b803860f8fe01f90236f2a8f0c2a8da0a62bb61b2
-Size (pytz-2016.6.1.tar.bz2) = 172223 bytes
+BLAKE2s (pytz-2026.3.post1.tar.gz) = f0f424d5f628d2bd1c7063ad61413befac13770811cc4960212589dc6ac8c374
+SHA512 (pytz-2026.3.post1.tar.gz) = 0b76709e7cfa79e88642b45150e74c217cd7262b1ef978f3b6054ce360b39a1cb096ab1e6f8e3d0781e4555ae0e2f672d04d8ed0ed6eacd436cbff993cd02176
+Size (pytz-2026.3.post1.tar.gz) = 319745 bytes

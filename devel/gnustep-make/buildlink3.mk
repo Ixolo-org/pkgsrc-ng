@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.20 2012/10/22 02:06:19 rh Exp $
+# $NetBSD: buildlink3.mk,v 1.22 2025/02/20 15:28:28 manu Exp $
 
 BUILDLINK_TREE+=	gnustep-make
 

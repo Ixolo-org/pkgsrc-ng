@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2026/06/12 13:42:27 mef Exp $
+
+BLAKE2s (R/spatstat.univar_3.2-0.tar.gz) = 01f4ff9ea997ddb9fa6389d3bf867ab9165b614077a502bbec07845065b96ed6
+SHA512 (R/spatstat.univar_3.2-0.tar.gz) = 4c4c9b96dd3af914c7060f910730e7774e8520ac723a75409002b8509e590db1b2364aea2a051856e7e9b21c1f736f16e80719c4bf2402d8fc8ca4c15031c995
+Size (R/spatstat.univar_3.2-0.tar.gz) = 82177 bytes

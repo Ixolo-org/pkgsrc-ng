@@ -1,9 +1,8 @@
-# $NetBSD: Makefile,v 1.31 2016/05/23 05:25:14 msaitoh Exp $
+# $NetBSD: Makefile,v 1.60 2026/05/06 09:27:00 pin Exp $
 
-DISTNAME=	pciutils-3.5.1
+DISTNAME=	pciutils-3.15.0
 CATEGORIES=	sysutils
-MASTER_SITES=	ftp://atrey.karlin.mff.cuni.cz/pub/linux/pci/ \
-		ftp://ftp.kernel.org/pub/software/utils/pciutils/
+MASTER_SITES+=	https://www.kernel.org/pub/software/utils/pciutils/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	http://mj.ucw.cz/pciutils.shtml
@@ -14,18 +13,26 @@ MAKE_JOBS_SAFE=		no
 ONLY_FOR_PLATFORM=	AIX-*-* Darwin-*-* FreeBSD-*-* Linux-*-* NetBSD-*-*
 ONLY_FOR_PLATFORM+=	DragonFly-*-* OpenBSD-*-* SunOS-5.11-* Haiku-*-*
 
+CFLAGS+=		-fPIC
+MAKE_FLAGS+=		PREFIX=${PREFIX:Q}
+MAKE_FLAGS+=		SHAREDIR=${PREFIX:Q}/share/pciutils
+MAKE_FLAGS+=		MANDIR=${PREFIX:Q}/${PKGMANDIR}
+MAKE_FLAGS+=		CC=${CC:Q}
 MAKE_FLAGS+=		CFLAGS=${CFLAGS:Q}
 MAKE_FLAGS+=		LDFLAGS=${LDFLAGS:Q}
+MAKE_FLAGS+=		SHARED=yes
 
 INSTALL_TARGET=		install install-lib
-USE_TOOLS+=		gmake pkg-config
+USE_TOOLS+=		gmake
 REPLACE_SH=		*.sh
 
 PKGCONFIG_OVERRIDE=	lib/libpci.pc.in
 
-OPSYSVARS+=			PCIUTILS_LIBNAME
-PCIUTILS_LIBNAME.NetBSD=	pciutils
-PCIUTILS_LIBNAME.*=		pci
+# "error: 'for' loop initial declarations are only allowed in C99 mode"
+# cannot be standard c99, uses symbol versions
+FORCE_C_STD=		gnu99
+
+.include "../../sysutils/pciutils/libname.mk"
 
 PLIST_SUBST+=		PCIUTILS_LIBNAME=${PCIUTILS_LIBNAME}
 
@@ -40,5 +47,7 @@ SUBST_MESSAGE.dns=	Disabling DNS support on Solaris
 SUBST_STAGE.dns=	pre-configure
 SUBST_FILES.dns=	Makefile
 SUBST_SED.dns=		-e 's/^DNS=/DNS=no/'
+
+BUILDLINK_TRANSFORM.SunOS+=	rm:-Wl,--version-script=libpci.ver
 
 .include "../../mk/bsd.pkg.mk"

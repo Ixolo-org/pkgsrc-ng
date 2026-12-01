@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2024/05/23 10:05:16 cheusov Exp $
+
+BLAKE2s (sets2rootfs-0.2.0.tar.gz) = 8aa424b39ace6c1a0f0e75d5bd2733a0fcf5bcb632bb4d72358ac4cde83b1a81
+SHA512 (sets2rootfs-0.2.0.tar.gz) = 5bedea44d7cefcc48eb49eeb13d9fddbfef9085fa17cedec6da6767bd10eb190033792d315246cada4e2e1296e285c7281248847d2eebdb25fb8bac50f73d538
+Size (sets2rootfs-0.2.0.tar.gz) = 3844 bytes

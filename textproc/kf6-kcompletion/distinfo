@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2026/09/06 10:05:18 markd Exp $
+
+BLAKE2s (kcompletion-6.29.0.tar.xz) = 8fea11b14a8d599b23c712bed23619a38cece1833bead9d10621b4e9e41af9a2
+SHA512 (kcompletion-6.29.0.tar.xz) = 1d1193b830767b78e13c097b1a4a2f9645d17febb5ab07f16ec1bd0747af3bdcfee5cc4ace9eb34034b1a6272890294bc6de1ee467c8ec24152e2a47c736c6dc
+Size (kcompletion-6.29.0.tar.xz) = 2256668 bytes

@@ -1,21 +1,22 @@
-# $NetBSD: Makefile,v 1.7 2016/08/24 10:47:08 wiz Exp $
+# $NetBSD: Makefile,v 1.19 2025/05/17 19:41:31 zafer Exp $
 
-DISTNAME=	spice-protocol-0.12.12
+DISTNAME=	spice-protocol-0.14.4
+PKGREVISION=	1
 CATEGORIES=	sysutils
-MASTER_SITES=	http://spice-space.org/download/releases/
-EXTRACT_SUFX=	.tar.bz2
+MASTER_SITES=	https://spice-space.org/download/releases/
+EXTRACT_SUFX=	.tar.xz
 
-MAINTAINER=	rodent@NetBSD.org
-HOMEPAGE=	http://spice-space.org/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://spice-space.org/
 COMMENT=	Headers defining protocols for SPICE server code
-LICENSE=	modified-bsd
+LICENSE=	modified-bsd AND mit
 
-GNU_CONFIGURE=	yes
-USE_TOOLS+=	pkg-config
 USE_LANGUAGES=	# none
 
-PKGCONFIG_OVERRIDE+=	spice-protocol.pc.in
-REPLACE_PYTHON+=	python_modules/*.py *.py
+PKGCONFIG_OVERRIDE_STAGE=	pre-install
+PKGCONFIG_OVERRIDE+=		output/meson-private/spice-protocol.pc
 
-.include "../../lang/python/application.mk"
+PYTHON_FOR_BUILD_ONLY=	tool
+
+.include "../../devel/meson/build.mk"
 .include "../../mk/bsd.pkg.mk"

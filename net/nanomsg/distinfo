@@ -1,6 +1,6 @@
-$NetBSD: distinfo,v 1.1 2016/06/18 08:16:27 kamil Exp $
+$NetBSD: distinfo,v 1.9 2026/09/07 04:54:54 adam Exp $
 
-SHA1 (nanomsg-1.0.0.tar.gz) = 57f90778a9bb7b95a7fd73910fd41894f3ee9cab
-RMD160 (nanomsg-1.0.0.tar.gz) = fb5b2218aafe90951354d30baeaf0d06a6f9722a
-SHA512 (nanomsg-1.0.0.tar.gz) = 06fc4eadac29439024bd24230c73f43ddc46e6b6848ad75952b67bf301066be5752a844173597c1b42e55c1ebb66a2d2cb7693e4cbfc07584b4398597cbc9200
-Size (nanomsg-1.0.0.tar.gz) = 305040 bytes
+BLAKE2s (nanomsg-1.2.5.tar.gz) = 31db67105a3abf572b637bbbc12ae415362cb7e033d52f97dbb1f6747de265d1
+SHA512 (nanomsg-1.2.5.tar.gz) = e0eaed79b249aa7d7eaa437459085c3cb98231e63601ca24440f7c99c0ae4d602075bcbe11dc058690112b67084a1af9f1f5b9f35c064f45c0d0e4e77f7241a9
+Size (nanomsg-1.2.5.tar.gz) = 310613 bytes
+SHA1 (patch-src_aio_poller__kqueue.inc) = 25a441800ae6a51e015f40d50bf5ee8fec6a072c

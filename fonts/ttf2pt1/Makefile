@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.23 2016/07/09 06:38:17 wiz Exp $
+# $NetBSD: Makefile,v 1.33 2025/11/17 11:00:47 wiz Exp $
 #
 
 DISTNAME=	ttf2pt1-3.4.4
-PKGREVISION=	11
+PKGREVISION=	18
 CATEGORIES=	fonts
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=ttf2pt1/}
 EXTRACT_SUFX=	.tgz
 
 MAINTAINER=	reinoud@NetBSD.org
-HOMEPAGE=	http://ttf2pt1.sourceforge.net/
+HOMEPAGE=	https://ttf2pt1.sourceforge.net/
 COMMENT=	TrueType font converter to Postscript type 1
 
 DEPENDS+=	t1utils-[0-9]*:../../fonts/t1utils

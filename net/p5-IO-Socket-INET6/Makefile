@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.20 2016/06/08 19:24:09 wiz Exp $
+# $NetBSD: Makefile,v 1.33 2026/07/16 19:04:23 wiz Exp $
 
-DISTNAME=		IO-Socket-INET6-2.72
+DISTNAME=		IO-Socket-INET6-2.73
 PKGNAME=		p5-${DISTNAME}
-PKGREVISION=		2
+PKGREVISION=		5
 CATEGORIES=		net perl5
 MASTER_SITES=		${MASTER_SITE_PERL_CPAN:=IO/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://search.cpan.org/dist/IO-Socket-INET6/
-COMMENT=		Perl object interface for AF_INET|AF_INET6 domain sockets
+HOMEPAGE=		https://metacpan.org/release/IO-Socket-INET6
+COMMENT=		Perl object interface for AF_INET/AF_INET6 domain sockets
 LICENSE=		${PERL5_LICENSE}
 
 DEPENDS+=		p5-Socket6>=0.12:../../net/p5-Socket6

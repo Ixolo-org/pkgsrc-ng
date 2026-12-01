@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.7 2016/08/22 14:22:30 wiz Exp $
+$NetBSD: distinfo,v 1.21 2026/02/17 18:53:37 wiz Exp $
 
-SHA1 (baikal-0.4.6.zip) = bc2850281223da9cc7471a157de754f8feb03783
-RMD160 (baikal-0.4.6.zip) = 98bc26a0fbbfdceb59958f6ef94827bea82b3bb8
-SHA512 (baikal-0.4.6.zip) = 8cb4141deb4233858764e6bd0eb44691c5e31677dd6dde09e8249675a331115af8bbcf181c4371338165a0ef40f894dfc4ed0502b46a6bc8387924f6a65725a1
-Size (baikal-0.4.6.zip) = 3288478 bytes
+BLAKE2s (baikal-0.11.1.zip) = 2ace2b00a5bf859ab109d30371dbade425cfb228c4d40f487ef62117ac0eb0f4
+SHA512 (baikal-0.11.1.zip) = 41803b68890a9677ec9ae8e912364be37de32479fa64d0e0df0f9ed10bfd1385ae92adc51efa88f19224fa696f554f5e20e4bae75af1b2d4fcaa2e9c14907671
+Size (baikal-0.11.1.zip) = 2912380 bytes

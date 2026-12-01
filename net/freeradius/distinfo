@@ -1,12 +1,12 @@
-$NetBSD: distinfo,v 1.31 2015/11/04 00:35:00 agc Exp $
+$NetBSD: distinfo,v 1.53 2026/06/04 06:24:53 adam Exp $
 
-SHA1 (freeradius-1.1.8.tar.gz) = c6dcebd09af1c9e4df75e05c800d8b42bdd5f0af
-RMD160 (freeradius-1.1.8.tar.gz) = a21a50657fc3bc525d837e432a6d867c03276793
-SHA512 (freeradius-1.1.8.tar.gz) = 955bd8e2dde01547a2e2526d1f7e09e7d2bf13716197d5d37d1c0f00ec3fb0e0cce7f26b8a5ca2cbf5bef9ce7bbba505ee93fbda3fae16d9c299ea9f81f8e58a
-Size (freeradius-1.1.8.tar.gz) = 3130766 bytes
-SHA1 (patch-ab) = 7a23eb75a9818b073263fd36cbf17b692fa19a9f
-SHA1 (patch-ae) = 8fa500de8c24ec4a8e3bfa043ebb2fb574b0fe7e
-SHA1 (patch-ai) = 8e74a07cde8134881cfd2e5fe661e42cfa3e9fbf
-SHA1 (patch-aj) = 422c9dfbde08c26acf41a040c57508ab9725004e
-SHA1 (patch-ak) = 7be986e3949a6f8368f7e01ba93521fac48eff7d
-SHA1 (patch-al) = d334e29e475202ab1dc66bd2c77db459c7ea73f4
+BLAKE2s (freeradius-server-3.2.10.tar.bz2) = f576a2bfd1218ed9e4972f7548ca3e6afc88d51467906dcf91cd997c72b14652
+SHA512 (freeradius-server-3.2.10.tar.bz2) = c1928f6123848549797b7f527841b0bfcd61f2da02ddfe6c1cb49dd36af2da05c06c8f33c95330ad43f0326e3d1c893e3dff1797f499eac452bb5ef1ada00b16
+Size (freeradius-server-3.2.10.tar.bz2) = 3727834 bytes
+SHA1 (patch-configure) = ddafb5aafec43d2c9d2c81a824fa514224243ac0
+SHA1 (patch-configure.ac) = ffec1f851d23f560797c12eba5092f2940e4d662
+SHA1 (patch-raddb_radiusd.conf.in) = 353cbed35013777bf055a77cc610b50a637ae7b7
+SHA1 (patch-src_lib_udpfromto.c) = 2457f0a7223b1f3ef86d0af020290b26380e6319
+SHA1 (patch-src_main_command.c) = 1c79b29eb13df341906c710c8dd41860a27473dd
+SHA1 (patch-src_main_listen.c) = 73999cf056fa6458809eed17e1c7754763a67a94
+SHA1 (patch-src_main_util.c) = 0262dd82992e21715f844e1ab50e2328aa10a471

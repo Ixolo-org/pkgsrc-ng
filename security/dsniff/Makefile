@@ -1,8 +1,8 @@
-# $NetBSD: Makefile,v 1.41 2016/04/18 08:34:35 leot Exp $
+# $NetBSD: Makefile,v 1.48 2026/09/02 19:04:14 wiz Exp $
 
 .include "Makefile.common"
 
-PKGREVISION=	15
+PKGREVISION=	22
 COMMENT=	Password sniffer (webspy)
 
 DEPENDS+=	dsniff-nox11-[0-9]*:../../security/dsniff-nox11

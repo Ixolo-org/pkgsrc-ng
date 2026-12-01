@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2022/12/09 21:59:15 wiz Exp $
+
+BLAKE2s (xf86-video-sunleo-1.2.3.tar.xz) = 8a0983bb88a5ff8958e687b7aa95c90413e99646d93afbd445cc1c799aa3c671
+SHA512 (xf86-video-sunleo-1.2.3.tar.xz) = 9ba8da706e77ed781ed7a59aae6152609c9f3dcad74c5b1b5b40d82b75b67b8a252beb175c7b4449d18d0d77694b17a1adfa17f96d9d61d79f336bc49f19e06c
+Size (xf86-video-sunleo-1.2.3.tar.xz) = 265328 bytes

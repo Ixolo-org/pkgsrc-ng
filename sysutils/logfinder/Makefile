@@ -1,8 +1,8 @@
-# $NetBSD: Makefile,v 1.12 2014/05/17 16:10:48 wiz Exp $
+# $NetBSD: Makefile,v 1.16 2023/08/14 05:25:17 wiz Exp $
 #
 
 DISTNAME=		logfinder-0.1
-PKGREVISION=		5
+PKGREVISION=		9
 CATEGORIES=		sysutils
 MASTER_SITES=		http://www.eff.org/osp/
 

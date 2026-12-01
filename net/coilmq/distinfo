@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 00:34:56 agc Exp $
+$NetBSD: distinfo,v 1.5 2021/10/26 11:05:28 nia Exp $
 
-SHA1 (CoilMQ-0.6.1.tar.gz) = 347ec03cc3a4baecd6aa6ff211ad85ea49a2ecaf
-RMD160 (CoilMQ-0.6.1.tar.gz) = bdc6832b6916cda983816e8450b901cd4432d8c7
-SHA512 (CoilMQ-0.6.1.tar.gz) = f419bf1c1bfab9cec8e7b9537474c1408afee858c5fe171eb1bb3d1a81056dff085f54038629a197e2686180904b0cc0453c88a8ba21fea325a813b1508833ff
-Size (CoilMQ-0.6.1.tar.gz) = 39648 bytes
+BLAKE2s (CoilMQ-1.0.1.tar.gz) = 40e6cdf40ca23e5324c8e18d02c09fd12ebf432b17e7bd514f3aff2692c20ee7
+SHA512 (CoilMQ-1.0.1.tar.gz) = e639b97cc4aea40b1c951c73a404966aa073884eb8356fbadbe686ec168798dacb1e11e5b7e20d18a935c350e098eb4e0a2a2f11b6ca0bf0584cd4333c8d00d8
+Size (CoilMQ-1.0.1.tar.gz) = 30521 bytes

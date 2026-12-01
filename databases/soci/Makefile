@@ -1,25 +1,26 @@
-# $NetBSD: Makefile,v 1.14 2016/04/11 19:01:46 ryoon Exp $
-#
+# $NetBSD: Makefile,v 1.71 2026/08/24 08:42:14 adam Exp $
 
-DISTNAME=	soci-3.2.2
-PKGREVISION=	11
+DISTNAME=	soci-4.0.3
+PKGREVISION=	15
 CATEGORIES=	databases
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=soci/}
 
-MAINTAINER=	joerg@NetBSD.org
-HOMEPAGE=	http://soci.sourceforge.net/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://soci.sourceforge.net/
 COMMENT=	C++ database access library
 LICENSE=	boost-license
 
-USE_CMAKE=	yes
-USE_LANGUAGES=	c c++
+USE_LANGUAGES=	c gnu++11
 
-CMAKE_ARGS+=	-DSOCI_LIBDIR=lib
-
-.include "../../mk/bsd.prefs.mk"
-
-CXXFLAGS.Cygwin+=	-std=gnu++11
-CMAKE_ARGS+=	-DCMAKE_CXX_FLAGS=${CXXFLAGS:Q}
+CMAKE_CONFIGURE_ARGS+=	-DSOCI_LIBDIR=lib
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_CXX_FLAGS=${CXXFLAGS:Q}
+CMAKE_CONFIGURE_ARGS+=	-DWITH_ODBC=OFF
+CMAKE_CONFIGURE_ARGS+=	-DWITH_ORACLE=OFF
+CMAKE_CONFIGURE_ARGS+=	-DWITH_FIREBIRD=OFF
+CMAKE_CONFIGURE_ARGS+=	-DWITH_DB2=OFF
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_POLICY_VERSION_MINIMUM=3.5
 
 .include "options.mk"
+
+.include "../../devel/cmake/build.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.25 2016/02/25 15:49:43 jperkin Exp $
+# $NetBSD: Makefile,v 1.29 2025/11/17 11:01:10 wiz Exp $
 
 DISTNAME=	libmpeg2-0.5.1
 PKGNAME=	libmpeg2-0.5.1
@@ -6,11 +6,11 @@ CATEGORIES=	multimedia
 MASTER_SITES=	http://libmpeg2.sourceforge.net/files/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://libmpeg2.sourceforge.net/
+HOMEPAGE=	https://libmpeg2.sourceforge.net/
 COMMENT=	Library for decoding mpeg-2 and mpeg-1 video streams
 
 GNU_CONFIGURE=	yes
-USE_TOOLS+=	gmake pkg-config
+USE_TOOLS+=	gmake
 USE_LIBTOOL=	yes
 
 PKGCONFIG_OVERRIDE+=	libmpeg2/convert/libmpeg2convert.pc.in

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2016/04/10 01:34:09 mef Exp $
+$NetBSD: distinfo,v 1.9 2025/05/02 00:17:00 wen Exp $
 
-SHA1 (Convert-Binary-C-0.78.tar.gz) = fd54a13c15c51fc91d79911842f8ef2fdcd3aafb
-RMD160 (Convert-Binary-C-0.78.tar.gz) = 8c8c972d19a605ca3262afb4160ff5da0287ae3b
-SHA512 (Convert-Binary-C-0.78.tar.gz) = d9b85ce2ae870c2de6c2fa0838a6b20000ec8d33f19a989f8ebe1b026f2796ae7e924391a0fe387310a3217c75dcd797ea819ff964a9c3e448d007c16d41040c
-Size (Convert-Binary-C-0.78.tar.gz) = 1564698 bytes
+BLAKE2s (Convert-Binary-C-0.85.tar.gz) = 1be79b3464ad5db1742b7792cd3782fd7de862cbcbc687909c51f51c5ca2c434
+SHA512 (Convert-Binary-C-0.85.tar.gz) = 892287e313a5d13656c6ffed2eb5dbbabe8db2f3628404d05223130fb2396d8d6cd4365d134c37f17793b9168a926f3df1b00ca29fa5e56d5da343c18250633e
+Size (Convert-Binary-C-0.85.tar.gz) = 1365702 bytes

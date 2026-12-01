@@ -1,15 +1,15 @@
-# $NetBSD: Makefile,v 1.6 2015/12/06 00:25:26 alnsn Exp $
+# $NetBSD: Makefile,v 1.10 2025/05/18 09:14:56 zafer Exp $
 
 DISTNAME=	lua-${LUA_VERSION}
 PKGNAME=	lua51-${LUA_VERSION}
 PKGREVISION=	3
-CATEGORIES=	lang
-MASTER_SITES=	http://www.lua.org/ftp/ \
-		http://www.tecgraf.puc-rio.br/lua/ftp/
+CATEGORIES=	lang lua
+MASTER_SITES=	https://www.lua.org/ftp/
+MASTER_SITES+=	https://www.tecgraf.puc-rio.br/lua/ftp/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.lua.org/
-COMMENT=	Powerful light-weight language for extending applications
+HOMEPAGE=	https://www.lua.org/
+COMMENT=	Lightweight, embeddable scripting language (v5.1)
 LICENSE=	mit
 
 .include "../../lang/lua51/version.mk"

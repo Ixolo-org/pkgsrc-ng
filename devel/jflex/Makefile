@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.7 2014/10/06 13:33:54 ryoon Exp $
+# $NetBSD: Makefile,v 1.9 2023/12/30 20:53:47 zafer Exp $
 #
 
 DISTNAME=	jflex-1.6.0
 CATEGORIES=	devel
-MASTER_SITES=	http://jflex.de/
+MASTER_SITES=	https://jflex.de/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://jflex.de/
+HOMEPAGE=	https://jflex.de/
 COMMENT=	Fast lexical analyzer generator for Java
 
 USE_LANGUAGES=	# none

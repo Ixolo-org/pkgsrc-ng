@@ -1,0 +1,4 @@
+@comment $NetBSD: PLIST,v 1.2 2026/02/17 11:01:54 markd Exp $
+share/texmf-dist/tex/context/third/sudoku/meta-imp-sudoku.lmt
+share/texmf-dist/tex/context/third/sudoku/meta-imp-sudoku.mkxl
+share/texmf-dist/tex/context/third/sudoku/t-sudoku.mklx

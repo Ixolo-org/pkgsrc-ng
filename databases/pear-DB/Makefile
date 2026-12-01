@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.12 2016/06/13 07:51:52 wen Exp $
+# $NetBSD: Makefile,v 1.20 2025/11/11 13:36:58 taca Exp $
 
-DISTNAME=	DB-1.9.2
+DISTNAME=	DB-1.12.3
 CATEGORIES=	databases
 
 CONFLICTS=	php-pear-DB-[0-9]*
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://pear.php.net/package/DB
+HOMEPAGE=	https://pear.php.net/package/DB
 COMMENT=	PHP Database Abstraction Layer
 LICENSE=	php
 

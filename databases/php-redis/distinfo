@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/03 01:56:25 agc Exp $
+$NetBSD: distinfo,v 1.13 2025/12/14 03:35:18 taca Exp $
 
-SHA1 (php-redis/2.2.7.tar.gz) = 2dc2a65b69c232221d5e42124d0bf5f7a3c64193
-RMD160 (php-redis/2.2.7.tar.gz) = eb2c41889d124548749d50cc8f4e056cc6db36db
-SHA512 (php-redis/2.2.7.tar.gz) = eddca71c76fc39f46a316ac204521f352cba30cb2999a7b91fe907bdb0f17e287be025df2f7c3b7115790b1c2a781c162b32c77d29daf30b246bd4d163e5404e
-Size (php-redis/2.2.7.tar.gz) = 137790 bytes
+BLAKE2s (php-redis/6.3.0.tar.gz) = 5173843f1870380dfd699722a250054d29624c356b9420b05875183c7516fe99
+SHA512 (php-redis/6.3.0.tar.gz) = 44050095de7815547ca6f0ae263ea3a71eb7d1db9164cbc1df496ac25698546ae8fd3b9bd98863039b8ea5116f36f2d0fb3063370ab427b15472628939d8c7c5
+Size (php-redis/6.3.0.tar.gz) = 436470 bytes

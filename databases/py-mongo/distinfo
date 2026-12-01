@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 01:56:27 agc Exp $
+$NetBSD: distinfo,v 1.19 2024/04/02 18:27:52 adam Exp $
 
-SHA1 (pymongo-2.7.1.tar.gz) = f2c716a1773cd56c1583df5ba98369fa379c7522
-RMD160 (pymongo-2.7.1.tar.gz) = ab11e6b4c5316d7c7f82eb6194ead65bf6c0897c
-SHA512 (pymongo-2.7.1.tar.gz) = 76fbeeedfe15a8b905983f056e93a340c604d55161df541e1c465ad6b6907578a3ba6b89d5b335c5ba0bacb19393c3ffd071763ec75da5a62266a4bf89c1708d
-Size (pymongo-2.7.1.tar.gz) = 378724 bytes
+BLAKE2s (pymongo-4.6.3.tar.gz) = 94aa868663b89310ccb1bb90b3cad24fd1b5cc57b7c87b00faad1a638bb445d2
+SHA512 (pymongo-4.6.3.tar.gz) = cfdbf0081b313a5d66fcec8a0e5ed30dda3ad81219b1326e4d0e21417520d0fb290019e8928c60278fd5aa3acff79ea33834e6e8ec570ff5b87987c17d1cf100
+Size (pymongo-4.6.3.tar.gz) = 1431391 bytes

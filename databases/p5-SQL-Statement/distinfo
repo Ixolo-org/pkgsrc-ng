@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.24 2016/04/16 13:48:54 wen Exp $
+$NetBSD: distinfo,v 1.28 2021/10/26 10:09:41 nia Exp $
 
-SHA1 (SQL-Statement-1.410.tar.gz) = a9b2eeaa28e3c9aac5ae9da1ebbf13c03d6c39b5
-RMD160 (SQL-Statement-1.410.tar.gz) = c75a1da826558682d89224105b00a0ce02881820
-SHA512 (SQL-Statement-1.410.tar.gz) = 1e97a3abf97de5064fd136e42b05c9dbf934affdfca93753fde82d04ddb2ee667bbcdf68cf7a69c069eb9b07c2e49df66abe71d62e51d9e485558611565d0772
-Size (SQL-Statement-1.410.tar.gz) = 153271 bytes
+BLAKE2s (SQL-Statement-1.414.tar.gz) = 9c3c8081e190bead955fa3e08a614efa9b673f36972bf655c88f3ede1c16c58e
+SHA512 (SQL-Statement-1.414.tar.gz) = c8a9e93979d3f775b1e8981fff0cb958791f0a513432133bd376a20eca73da27c40d2dd74b27f3f8f7d326897e3a8b776053080eff40221fd525f546bf474c5b
+Size (SQL-Statement-1.414.tar.gz) = 159512 bytes

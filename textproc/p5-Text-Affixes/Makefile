@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.8 2016/06/08 19:24:36 wiz Exp $
+# $NetBSD: Makefile,v 1.19 2026/07/16 19:05:12 wiz Exp $
 #
 
 DISTNAME=	Text-Affixes-0.09
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	1
+PKGREVISION=	11
 CATEGORIES=	textproc
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Text/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Text-Affixes/
+HOMEPAGE=	https://metacpan.org/release/Text-Affixes
 COMMENT=	Prefixes and suffixes analysis of text
 LICENSE=	${PERL5_LICENSE}
 

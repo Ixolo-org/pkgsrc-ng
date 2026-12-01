@@ -1,17 +1,17 @@
-@comment $NetBSD: PLIST.Darwin,v 1.4 2016/08/15 09:36:31 jperkin Exp $
-@comment 
+@comment $NetBSD: PLIST.Darwin,v 1.15 2026/03/12 11:22:57 mef Exp $
+@comment
 @comment The configure script has explicit check for darwin and sets
 @comment   --with-internal-tzcode=yes
 @comment which results in these files in lib/R/share/zoneinfo
-@comment 
+@comment
 @comment This source file:
 @comment   https://svn.r-project.org/R/trunk/src/extra/tzone/Notes
 @comment explains that osx has problems stemming from 32 bit limitations in zic.
 @comment Some further discussion found at
 @comment   https://github.com/tzinfo/tzinfo-data/issues/1
-@comment 
+@comment
 @comment Even darwin 10.10.3 (osx 14D131) still shows zic --version of 7.116
-@comment 
+@comment
 lib/R/share/zoneinfo/Africa/Abidjan
 lib/R/share/zoneinfo/Africa/Accra
 lib/R/share/zoneinfo/Africa/Addis_Ababa
@@ -107,9 +107,11 @@ lib/R/share/zoneinfo/America/Cayenne
 lib/R/share/zoneinfo/America/Cayman
 lib/R/share/zoneinfo/America/Chicago
 lib/R/share/zoneinfo/America/Chihuahua
+lib/R/share/zoneinfo/America/Ciudad_Juarez
 lib/R/share/zoneinfo/America/Coral_Harbour
 lib/R/share/zoneinfo/America/Cordoba
 lib/R/share/zoneinfo/America/Costa_Rica
+lib/R/share/zoneinfo/America/Coyhaique
 lib/R/share/zoneinfo/America/Creston
 lib/R/share/zoneinfo/America/Cuiaba
 lib/R/share/zoneinfo/America/Curacao
@@ -187,6 +189,7 @@ lib/R/share/zoneinfo/America/Noronha
 lib/R/share/zoneinfo/America/North_Dakota/Beulah
 lib/R/share/zoneinfo/America/North_Dakota/Center
 lib/R/share/zoneinfo/America/North_Dakota/New_Salem
+lib/R/share/zoneinfo/America/Nuuk
 lib/R/share/zoneinfo/America/Ojinaga
 lib/R/share/zoneinfo/America/Panama
 lib/R/share/zoneinfo/America/Pangnirtung
@@ -197,6 +200,7 @@ lib/R/share/zoneinfo/America/Port_of_Spain
 lib/R/share/zoneinfo/America/Porto_Acre
 lib/R/share/zoneinfo/America/Porto_Velho
 lib/R/share/zoneinfo/America/Puerto_Rico
+lib/R/share/zoneinfo/America/Punta_Arenas
 lib/R/share/zoneinfo/America/Rainy_River
 lib/R/share/zoneinfo/America/Rankin_Inlet
 lib/R/share/zoneinfo/America/Recife
@@ -252,6 +256,7 @@ lib/R/share/zoneinfo/Asia/Aqtau
 lib/R/share/zoneinfo/Asia/Aqtobe
 lib/R/share/zoneinfo/Asia/Ashgabat
 lib/R/share/zoneinfo/Asia/Ashkhabad
+lib/R/share/zoneinfo/Asia/Atyrau
 lib/R/share/zoneinfo/Asia/Baghdad
 lib/R/share/zoneinfo/Asia/Bahrain
 lib/R/share/zoneinfo/Asia/Baku
@@ -272,6 +277,7 @@ lib/R/share/zoneinfo/Asia/Dhaka
 lib/R/share/zoneinfo/Asia/Dili
 lib/R/share/zoneinfo/Asia/Dubai
 lib/R/share/zoneinfo/Asia/Dushanbe
+lib/R/share/zoneinfo/Asia/Famagusta
 lib/R/share/zoneinfo/Asia/Gaza
 lib/R/share/zoneinfo/Asia/Harbin
 lib/R/share/zoneinfo/Asia/Hebron
@@ -310,6 +316,7 @@ lib/R/share/zoneinfo/Asia/Phnom_Penh
 lib/R/share/zoneinfo/Asia/Pontianak
 lib/R/share/zoneinfo/Asia/Pyongyang
 lib/R/share/zoneinfo/Asia/Qatar
+lib/R/share/zoneinfo/Asia/Qostanay
 lib/R/share/zoneinfo/Asia/Qyzylorda
 lib/R/share/zoneinfo/Asia/Rangoon
 lib/R/share/zoneinfo/Asia/Riyadh
@@ -337,6 +344,7 @@ lib/R/share/zoneinfo/Asia/Ust-Nera
 lib/R/share/zoneinfo/Asia/Vientiane
 lib/R/share/zoneinfo/Asia/Vladivostok
 lib/R/share/zoneinfo/Asia/Yakutsk
+lib/R/share/zoneinfo/Asia/Yangon
 lib/R/share/zoneinfo/Asia/Yekaterinburg
 lib/R/share/zoneinfo/Asia/Yerevan
 lib/R/share/zoneinfo/Atlantic/Azores
@@ -382,7 +390,6 @@ lib/R/share/zoneinfo/CET
 lib/R/share/zoneinfo/CST6CDT
 lib/R/share/zoneinfo/Canada/Atlantic
 lib/R/share/zoneinfo/Canada/Central
-lib/R/share/zoneinfo/Canada/East-Saskatchewan
 lib/R/share/zoneinfo/Canada/Eastern
 lib/R/share/zoneinfo/Canada/Mountain
 lib/R/share/zoneinfo/Canada/Newfoundland
@@ -456,6 +463,7 @@ lib/R/share/zoneinfo/Europe/Jersey
 lib/R/share/zoneinfo/Europe/Kaliningrad
 lib/R/share/zoneinfo/Europe/Kiev
 lib/R/share/zoneinfo/Europe/Kirov
+lib/R/share/zoneinfo/Europe/Kyiv
 lib/R/share/zoneinfo/Europe/Lisbon
 lib/R/share/zoneinfo/Europe/Ljubljana
 lib/R/share/zoneinfo/Europe/London
@@ -476,6 +484,7 @@ lib/R/share/zoneinfo/Europe/Rome
 lib/R/share/zoneinfo/Europe/Samara
 lib/R/share/zoneinfo/Europe/San_Marino
 lib/R/share/zoneinfo/Europe/Sarajevo
+lib/R/share/zoneinfo/Europe/Saratov
 lib/R/share/zoneinfo/Europe/Simferopol
 lib/R/share/zoneinfo/Europe/Skopje
 lib/R/share/zoneinfo/Europe/Sofia
@@ -549,6 +558,7 @@ lib/R/share/zoneinfo/Pacific/Guadalcanal
 lib/R/share/zoneinfo/Pacific/Guam
 lib/R/share/zoneinfo/Pacific/Honolulu
 lib/R/share/zoneinfo/Pacific/Johnston
+lib/R/share/zoneinfo/Pacific/Kanton
 lib/R/share/zoneinfo/Pacific/Kiritimati
 lib/R/share/zoneinfo/Pacific/Kosrae
 lib/R/share/zoneinfo/Pacific/Kwajalein
@@ -593,7 +603,6 @@ lib/R/share/zoneinfo/US/Indiana-Starke
 lib/R/share/zoneinfo/US/Michigan
 lib/R/share/zoneinfo/US/Mountain
 lib/R/share/zoneinfo/US/Pacific
-lib/R/share/zoneinfo/US/Pacific-New
 lib/R/share/zoneinfo/US/Samoa
 lib/R/share/zoneinfo/UTC
 lib/R/share/zoneinfo/Universal
@@ -603,3 +612,4 @@ lib/R/share/zoneinfo/WET
 lib/R/share/zoneinfo/Zulu
 lib/R/share/zoneinfo/iso3166.tab
 lib/R/share/zoneinfo/zone.tab
+lib/R/share/zoneinfo/zone1970.tab

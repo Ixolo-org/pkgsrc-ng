@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.16 2016/06/16 04:06:11 markd Exp $
+$NetBSD: distinfo,v 1.28 2026/04/03 06:01:02 markd Exp $
 
-SHA1 (tex-kpathsea-41139/kpathsea.doc.tar.xz) = 591975f9155c67b38866c66c692fabd22c539e6c
-RMD160 (tex-kpathsea-41139/kpathsea.doc.tar.xz) = cf133d61df3edc9a3fba1cca89f54c19a52a46c3
-SHA512 (tex-kpathsea-41139/kpathsea.doc.tar.xz) = e8e0c97620a6ee8112034f9db1c2af14012b4322d0253fa3917a45769b3a987e182e2ca1c01c5f8132bbaf12f4959ad04ad52b6ad81db07f47c74406ba80a7fd
-Size (tex-kpathsea-41139/kpathsea.doc.tar.xz) = 1135224 bytes
+BLAKE2s (kpathsea.doc.r77861.tar.xz) = 6c852d1a0fab04b27b38a34799c4deb587f5fd2ad8610c7fe04cc29db55aee18
+SHA512 (kpathsea.doc.r77861.tar.xz) = 338d11b03b2a87b11dd962c83eb7fe8aefe23d581bf57862725a8551f956e88b6d93eea86372ab06cf4d0999a59f738b8e0f2892d794bb55ce62897f8b9da7a8
+Size (kpathsea.doc.r77861.tar.xz) = 1287828 bytes

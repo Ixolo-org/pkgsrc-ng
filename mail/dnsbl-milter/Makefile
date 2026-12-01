@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.4 2015/04/10 01:48:37 mef Exp $
+# $NetBSD: Makefile,v 1.8 2023/08/02 19:21:55 nia Exp $
 #
 
 VERSION=	6.45
@@ -8,18 +8,21 @@ CATEGORIES=	mail
 MASTER_SITES=	http://www.five-ten-sg.com/dnsbl/packages/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.five-ten-sg.com/dnsbl/
+HOMEPAGE=	https://www.five-ten-sg.com/dnsbl/
 COMMENT=	DNSBL Sendmail milter
 LICENSE=	gnu-gpl-v3
 
-GNU_CONFIGURE=	yes
+GNU_CONFIGURE=		yes
 PKG_SYSCONFSUBDIR?=	dnsbl-milter
 CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR}/${PKG_SYSCONFSUBDIR}
 CONFIGURE_ARGS+=	ac_cv_path_BASH=${SH}
 
-USE_LANGUAGES=	c c++
+USE_LANGUAGES=		c c++
 
 RCD_SCRIPTS=		dnsbl-milter
+
+# Fails with C++14 default language.
+FORCE_CXX_STD=		c++03
 
 SUBST_CLASSES+=		conf
 SUBST_STAGE.conf=	pre-configure
@@ -33,11 +36,11 @@ EGDIR=		share/examples/dnsbl-milter
 
 CONFS=		dnsbl.conf hosts-ignore.conf tld.conf html-tags.conf
 .for f in ${CONFS}
-CONF_FILES+=		${EGDIR}/${f} ${PKG_SYSCONFDIR}/${f}
+CONF_FILES+=	${EGDIR}/${f} ${PKG_SYSCONFDIR}/${f}
 .endfor
 
 INSTALLATION_DIRS=	${EGDIR} ${PKGMANDIR}/man1 ${PKGMANDIR}/man5
-INSTALL_DIRS=	src man
+INSTALL_DIRS=		src man
 
 post-install:
 	cd ${WRKSRC} && ${INSTALL_DATA} ${CONFS} ${DESTDIR}${PREFIX}/${EGDIR}

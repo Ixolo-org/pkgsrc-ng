@@ -1,15 +1,13 @@
-# $NetBSD: Makefile,v 1.69 2016/03/26 23:52:37 joerg Exp $
-#
+# $NetBSD: Makefile,v 1.73 2026/08/03 13:12:29 wiz Exp $
 
 DISTNAME=		qpopper${VERSION}
 PKGNAME=		qpopper-${VERSION}
-PKGREVISION=		5
+PKGREVISION=		7
 CATEGORIES=		mail
 MASTER_SITES=		${QPOPPER_MASTER_SITES}
 
 PATCH_SITES=		${QPOPPER_PATCHSITES}
 PATCHFILES=		${QPOPPER_PATCHFILES}
-PATCH_DIST_STRIP=	-p1
 
 MAINTAINER=		mellon@fugue.com
 HOMEPAGE=		${QPOPPER_HOMEPAGE}
@@ -44,12 +42,12 @@ PKG_USERS=		${QPOPPER_USER}:${QPOPPER_GROUP}
 SUBST_CLASSES+=		prefix
 SUBST_STAGE.prefix=	pre-configure
 SUBST_FILES.prefix=	man/popper.8
-SUBST_SED.prefix=	-e "s|@PREFIX@|${PREFIX}|g"
+SUBST_VARS.prefix=	PREFIX
 
 SUBST_CLASSES+=		sysconf
 SUBST_STAGE.sysconf=	pre-configure
 SUBST_FILES.sysconf=	man/popauth.8
-SUBST_SED.sysconf=	-e "s|@PKG_SYSCONFDIR@|${PKG_SYSCONFDIR}|g"
+SUBST_VARS.sysconf=	PKG_SYSCONFDIR
 
 SUBST_CLASSES+=		varbase
 SUBST_STAGE.varbase=	pre-configure

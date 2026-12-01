@@ -1,7 +1,13 @@
-$NetBSD: distinfo,v 1.14 2016/08/03 04:18:33 msaitoh Exp $
+$NetBSD: distinfo,v 1.36 2023/07/24 15:07:57 msaitoh Exp $
 
-SHA1 (dmidecode-3.0.tar.gz) = 1bc5e9a400729f50aba5b441d14131aaa1ed42dd
-RMD160 (dmidecode-3.0.tar.gz) = f1475c66abbc3aeb5c14ff82f9aa87a89c0fd1a4
-SHA512 (dmidecode-3.0.tar.gz) = 91c70bedee6a16776ae152c0c4522910d40daaea04044582da4d314b711fc37f406dfaecf1549ce1a404295894e36cfc0d5db270cc8d307f83554cba6b83f1c9
-Size (dmidecode-3.0.tar.gz) = 71373 bytes
-SHA1 (patch-aa) = 6c861b3742b1627a1b60dbaea9df0843f2ed603d
+BLAKE2s (dmidecode-3.5.tar.xz) = 2b8eb57d5a5e3f74c928db69ea69389e41dd8a735132cfe374eed84cda638d3a
+SHA512 (dmidecode-3.5.tar.xz) = 690c9bea391f6bbfc8cd48e8db408a61d5b551a07a2823c29d03a09607fc2043cc1bea44ee9fd27fd0e7bc0b287bf9de9f22a1a66053f5b1e63d77c03d93e1ae
+Size (dmidecode-3.5.tar.xz) = 65068 bytes
+SHA1 (patch-aa) = 4ffeddeb647d07d8d712bab9983c1530e59e6f37
+SHA1 (patch-biosdecode.c) = 76366037a20d7bed2f90771343fbe777ac1e1059
+SHA1 (patch-config.h) = d06c1d45b60e0c687a39b76b4beb007ffa1b4ee4
+SHA1 (patch-dmidecode.c) = fe63079df824753a2aca9b9d0371523a36bb08ce
+SHA1 (patch-dmiopt.c) = d2ac52bf638a0c1177056c11efe9abbadb482890
+SHA1 (patch-ownership.c) = 4417df76809b187be5c2c3ef691cba2285278df2
+SHA1 (patch-util.c) = d87f60f232e3facbd9aa8fae2e2a2be6bfe4ade5
+SHA1 (patch-vpdopt.c) = 1237207adb8db7aae294153f1bdc27a4e7941737

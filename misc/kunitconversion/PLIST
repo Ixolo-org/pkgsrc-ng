@@ -1,4 +1,4 @@
-@comment $NetBSD: PLIST,v 1.1 2016/05/26 08:51:13 markd Exp $
+@comment $NetBSD: PLIST,v 1.6 2023/07/29 02:18:55 markd Exp $
 include/KF5/KUnitConversion/KUnitConversion/Converter
 include/KF5/KUnitConversion/KUnitConversion/Unit
 include/KF5/KUnitConversion/KUnitConversion/UnitCategory
@@ -8,7 +8,7 @@ include/KF5/KUnitConversion/kunitconversion/kunitconversion_export.h
 include/KF5/KUnitConversion/kunitconversion/unit.h
 include/KF5/KUnitConversion/kunitconversion/unitcategory.h
 include/KF5/KUnitConversion/kunitconversion/value.h
-include/KF5/kunitconversion_version.h
+include/KF5/KUnitConversion/kunitconversion_version.h
 lib/cmake/KF5UnitConversion/KF5UnitConversionConfig.cmake
 lib/cmake/KF5UnitConversion/KF5UnitConversionConfigVersion.cmake
 lib/cmake/KF5UnitConversion/KF5UnitConversionTargets-noconfig.cmake
@@ -18,7 +18,7 @@ lib/libKF5UnitConversion.so.5
 lib/libKF5UnitConversion.so.${PKGVERSION}
 qt5/mkspecs/modules/qt_KUnitConversion.pri
 share/locale/ar/LC_MESSAGES/kunitconversion5.mo
-share/locale/ast/LC_MESSAGES/kunitconversion5.mo
+share/locale/az/LC_MESSAGES/kunitconversion5.mo
 share/locale/bg/LC_MESSAGES/kunitconversion5.mo
 share/locale/bs/LC_MESSAGES/kunitconversion5.mo
 share/locale/ca/LC_MESSAGES/kunitconversion5.mo
@@ -40,13 +40,16 @@ share/locale/gl/LC_MESSAGES/kunitconversion5.mo
 share/locale/hr/LC_MESSAGES/kunitconversion5.mo
 share/locale/hu/LC_MESSAGES/kunitconversion5.mo
 share/locale/ia/LC_MESSAGES/kunitconversion5.mo
+share/locale/id/LC_MESSAGES/kunitconversion5.mo
 share/locale/is/LC_MESSAGES/kunitconversion5.mo
 share/locale/it/LC_MESSAGES/kunitconversion5.mo
 share/locale/ja/LC_MESSAGES/kunitconversion5.mo
+share/locale/ka/LC_MESSAGES/kunitconversion5.mo
 share/locale/kk/LC_MESSAGES/kunitconversion5.mo
 share/locale/ko/LC_MESSAGES/kunitconversion5.mo
 share/locale/lt/LC_MESSAGES/kunitconversion5.mo
 share/locale/lv/LC_MESSAGES/kunitconversion5.mo
+share/locale/ml/LC_MESSAGES/kunitconversion5.mo
 share/locale/mr/LC_MESSAGES/kunitconversion5.mo
 share/locale/ms/LC_MESSAGES/kunitconversion5.mo
 share/locale/nb/LC_MESSAGES/kunitconversion5.mo
@@ -68,9 +71,11 @@ share/locale/sr@ijekavianlatin/LC_MESSAGES/kunitconversion5.mo
 share/locale/sr@latin/LC_MESSAGES/kunitconversion5.mo
 share/locale/sv/LC_MESSAGES/kunitconversion5.mo
 share/locale/ta/LC_MESSAGES/kunitconversion5.mo
+share/locale/tg/LC_MESSAGES/kunitconversion5.mo
 share/locale/th/LC_MESSAGES/kunitconversion5.mo
 share/locale/tr/LC_MESSAGES/kunitconversion5.mo
 share/locale/ug/LC_MESSAGES/kunitconversion5.mo
 share/locale/uk/LC_MESSAGES/kunitconversion5.mo
 share/locale/zh_CN/LC_MESSAGES/kunitconversion5.mo
 share/locale/zh_TW/LC_MESSAGES/kunitconversion5.mo
+share/qlogging-categories5/kunitconversion.categories

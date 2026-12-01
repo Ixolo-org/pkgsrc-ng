@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.29 2016/06/08 19:22:59 wiz Exp $
+# $NetBSD: Makefile,v 1.40 2026/07/16 19:02:32 wiz Exp $
 #
 
 DISTNAME=	FreezeThaw-0.5001
 PKGNAME=	p5-FreezeThaw-0.50.01
-PKGREVISION=	7
+PKGREVISION=	17
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=FreezeThaw/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/FreezeThaw/
+HOMEPAGE=	https://metacpan.org/release/FreezeThaw
 COMMENT=	Converting Perl structures to strings and back
 LICENSE=	${PERL5_LICENSE}
 

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2016/01/18 03:55:04 mef Exp $
+$NetBSD: distinfo,v 1.12 2024/06/26 22:55:46 wen Exp $
 
-SHA1 (Cookie-Baker-0.06.tar.gz) = 9ea582082039fbc76ad9b2631cb670a0014c189a
-RMD160 (Cookie-Baker-0.06.tar.gz) = a7ff60b11995da273d5120c4dba95203a3cc5ada
-SHA512 (Cookie-Baker-0.06.tar.gz) = f8bc6f57f9318dd43e014a548a345a5c4def0ed0fe77dabff6ff6a7e77e497a496fc542f48f7defcb961aa53a78b06cf5f25b3011c22abad142dfeefc723f2b3
-Size (Cookie-Baker-0.06.tar.gz) = 11976 bytes
+BLAKE2s (Cookie-Baker-0.12.tar.gz) = 17207810b2c257fcec6db3701a37ca84a52afaaf04863d12f664d62c8c4b101e
+SHA512 (Cookie-Baker-0.12.tar.gz) = 5b859652ff258b47c2078109275264e6d00619ac69b86b245c916c9b93e420ba253628df5d7d8c7a4c3321519cd63981435e571cb87ef8776ee3a94112b8c408
+Size (Cookie-Baker-0.12.tar.gz) = 12845 bytes

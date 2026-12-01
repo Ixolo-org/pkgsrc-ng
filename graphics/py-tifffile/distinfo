@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.69 2026/09/09 10:48:29 adam Exp $
+
+BLAKE2s (tifffile-2026.9.9.tar.gz) = d39e4ab7ece0f6d64ab0e833d1f035f2c9cf011d9dc11a03ef9b10430671d34e
+SHA512 (tifffile-2026.9.9.tar.gz) = 1dd83d7e21dc65c260bcce802bb83892286c4e6fb1fda8f893f9a6a78e5d77160f127d8fdbb547c93050267eb4073b47ea5f05ee968cc9fb81bcb149b425653d
+Size (tifffile-2026.9.9.tar.gz) = 442579 bytes

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2025/01/19 14:36:00 taca Exp $
+
+BLAKE2s (pecl-networking-gearman/gearman-2.1.4.tar.gz) = 9b659fba103c268dcf80db780acaef9a6f6e8d06a6146bd30897c5f20cf71335
+SHA512 (pecl-networking-gearman/gearman-2.1.4.tar.gz) = 4bdffc6781af336c44cc0c53be4129d040a6fd8ab3d28b94e110a170b73c7d9937fcb6695a1ec423a62aaaccae57e7925e2cf5cec1bdd7c467c47effe4838a42
+Size (pecl-networking-gearman/gearman-2.1.4.tar.gz) = 47028 bytes

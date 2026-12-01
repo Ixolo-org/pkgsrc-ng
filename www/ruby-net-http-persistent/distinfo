@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.10 2015/11/04 02:47:35 agc Exp $
+$NetBSD: distinfo,v 1.22 2026/01/18 15:20:32 taca Exp $
 
-SHA1 (net-http-persistent-2.9.4.gem) = c5476a2800cf9d99e422b6f465e54ea84fabe6b6
-RMD160 (net-http-persistent-2.9.4.gem) = f57834b35fbc7cbd67e2e0f4bca50e80e8658b78
-SHA512 (net-http-persistent-2.9.4.gem) = 9251e8422c2f43e7ecd8bc287fa9fff682fac84ed95d143425b0e7e7678a06c9be01db56e6a956588d6c33ddccbd1eff45a6f399f43d452de8e3134e6c50b74e
-Size (net-http-persistent-2.9.4.gem) = 31232 bytes
+BLAKE2s (net-http-persistent-4.0.8.gem) = 2cce3099d7db67041590bc374e8a69a2b2b8d85598a4404a36a85422118e20d0
+SHA512 (net-http-persistent-4.0.8.gem) = 37b7c1934919824bd72782dfda9978645b049b450b2b2b3064dc7d4b8d7a3db45aaf07ebe04141142b43bcf1a5e6127da0315acdbab17ddbd103df63adbbd59e
+Size (net-http-persistent-4.0.8.gem) = 27648 bytes

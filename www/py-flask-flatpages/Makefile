@@ -1,7 +1,7 @@
-# $NetBSD: Makefile,v 1.6 2016/06/08 17:43:45 wiz Exp $
+# $NetBSD: Makefile,v 1.28 2026/06/28 15:41:46 wiz Exp $
 
-DISTNAME=	Flask-FlatPages-0.6
-PKGNAME=	${PYPKGPREFIX}-${DISTNAME:tl}
+DISTNAME=	flask_flatpages-0.9.0
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME:S/_/-/}
 CATEGORIES=	www python
 MASTER_SITES=	${MASTER_SITE_PYPI:=F/Flask-FlatPages/}
 
@@ -10,11 +10,18 @@ HOMEPAGE=	https://github.com/SimonSapin/Flask-FlatPages
 COMMENT=	Provides flat static pages to a Flask application
 LICENSE=	modified-bsd
 
-USE_LANGUAGES=	# empty
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+DEPENDS+=	${PYPKGPREFIX}-flask>1.0:../../www/py-flask
+DEPENDS+=	${PYPKGPREFIX}-jinja2>=2.10.2:../../textproc/py-jinja2
+DEPENDS+=	${PYPKGPREFIX}-markdown>=2.5:../../textproc/py-markdown
+DEPENDS+=	${PYPKGPREFIX}-yaml>5.3.1:../../textproc/py-yaml
+TEST_DEPENDS+=	${PYPKGPREFIX}-pygments-[0-9]*:../../textproc/py-pygments
 
-DEPENDS+=	${PYPKGPREFIX}-flask-[0-9]*:../../www/py-flask
-DEPENDS+=	${PYPKGPREFIX}-markdown-[0-9]*:../../textproc/py-markdown
-DEPENDS+=	${PYPKGPREFIX}-yaml-[0-9]*:../../textproc/py-yaml
+USE_LANGUAGES=	# none
 
-.include "../../lang/python/egg.mk"
+PYTHON_VERSIONS_INCOMPATIBLE=	310 311
+
+.include "options.mk"
+
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

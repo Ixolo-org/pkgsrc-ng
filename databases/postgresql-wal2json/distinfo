@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2024/11/30 20:56:01 wiz Exp $
+
+BLAKE2s (wal2json-2.6.tar.gz) = 4f0c97e81f23349ac319ac0656f96bc3e5c87bb64957cc996eb233cb3126b5eb
+SHA512 (wal2json-2.6.tar.gz) = 73c89b1251696fad269019050e1cd479ee114e671714a4aecae12f862fc339b1d30faa44a298da64f972ca028687e0d9e7baaec64b35117bb13702afa8f00ca3
+Size (wal2json-2.6.tar.gz) = 94958 bytes

@@ -1,6 +1,7 @@
-$NetBSD: distinfo,v 1.9 2015/11/02 23:31:47 agc Exp $
+$NetBSD: distinfo,v 1.17 2025/04/02 23:20:58 gutteridge Exp $
 
-SHA1 (orage-4.12.1.tar.bz2) = c856ad30f7a17a732d5cc794ef90aedf98575699
-RMD160 (orage-4.12.1.tar.bz2) = a3d40692e851c96ee409eed03ac3a2f66bbc8f11
-SHA512 (orage-4.12.1.tar.bz2) = 3fec0201171140586cdc9bcf151450a7086515e18b5815afe4fe4c4726ba554c50582b0479e52985b330140c51b7233ef81f678f986f848afbeee74c66b2d196
-Size (orage-4.12.1.tar.bz2) = 2590788 bytes
+BLAKE2s (orage-4.20.1.tar.bz2) = 001531e8859cc39c9104bcdf4fd96ea51a5fccfcdda5bd4b718ccdfbcb7c777a
+SHA512 (orage-4.20.1.tar.bz2) = b0f5b5e35be430b36dba4ff9dc2330b7177a95fa39ed920a4a1ef766c1a1503d25c1ab48a9d2182a3d5d358ba4f11dc79b8f5fc0b26b5bb373b8d302b00e7bc2
+Size (orage-4.20.1.tar.bz2) = 2353452 bytes
+SHA1 (patch-src_functions.c) = c832ed3fe093026cfe174577cc267c6b4a747172
+SHA1 (patch-src_orage-appointment-window.c) = 412f6b7fc7a0850b11c678cdc3ac89875ceb5551

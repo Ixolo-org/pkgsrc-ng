@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.11 2023/06/25 22:51:36 js Exp $
+
+BLAKE2s (canonicaljson-2.0.0.tar.gz) = 4e04da5f0dbc2f31b18ee87eae7499149f31b54482d26bb446898b1e7bd64e94
+SHA512 (canonicaljson-2.0.0.tar.gz) = aa9bed50f8d0c7c32451ec5f701c8a8b7d1139eb41797842eea1a86e7d86a52ddec6b1e0254469aa3c92ed1fc462bec647580d60d96c38be7d8bd8ee641b51b7
+Size (canonicaljson-2.0.0.tar.gz) = 10716 bytes

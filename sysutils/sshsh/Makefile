@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.8 2013/03/14 16:09:20 kim Exp $
+# $NetBSD: Makefile,v 1.10 2023/12/19 17:25:32 zafer Exp $
 #
 
 DISTNAME=		sshsh-1.0
 CATEGORIES=		sysutils
-MASTER_SITES=		http://oss.gw.com/people/kim/
+MASTER_SITES=		https://software.kimmo.suominen.com/
 
-MAINTAINER=		kim@tac.nyc.ny.us
+MAINTAINER=		pkgsrc-users@NetBSD.org
 COMMENT=		Run a new shell with an SSH identity
 
 NO_CONFIGURE=		yes

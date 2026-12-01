@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2024/03/21 10:17:55 markd Exp $
+
+BLAKE2s (luajittex.doc.r70015.tar.xz) = bed71206190a8bf1e23dc05cd0ddd4f44974907812acd2c144d68a57c8064480
+SHA512 (luajittex.doc.r70015.tar.xz) = 1573cf044205a49869527252335173c93dea300154444dc72a66c13e6d6a4e96b10fda7ab0c5a92290a72215be0ac94e39c7c78d1c4cd66e1b197d0fba46d1f3
+Size (luajittex.doc.r70015.tar.xz) = 30360 bytes

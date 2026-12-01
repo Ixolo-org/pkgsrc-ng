@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/11/03 03:28:01 agc Exp $
+$NetBSD: distinfo,v 1.10 2024/10/27 09:30:13 wiz Exp $
 
-SHA1 (Class-Data-Inheritable-0.08.tar.gz) = 522c7e948f126c0d0ab1f37b5e993f4fc5ce65de
-RMD160 (Class-Data-Inheritable-0.08.tar.gz) = c6b0677b90b72527ea728a7cd58ce4176548ce99
-SHA512 (Class-Data-Inheritable-0.08.tar.gz) = bddc61096158b21d4cfa69538d5db0f53617a66c71447ee193141064f4f58194462b21e0a849510e24e4c263b13be3ee1bc6bb8504320e0a86c02b67ad1652c8
-Size (Class-Data-Inheritable-0.08.tar.gz) = 5660 bytes
+BLAKE2s (Class-Data-Inheritable-0.10.tar.gz) = 7e89bf9c47f9d1093079f85f6b8664a9ba9cf1d349df1e7d5f0a9a0e1804e02f
+SHA512 (Class-Data-Inheritable-0.10.tar.gz) = fa415aece575fdf805b80479d6a24277a067ddc0c7392b88aeb02bd6efa2e5047288b287a9c2f2e67fd8576c12ee4567a07f42903a33b6215afc8551959b4ef1
+Size (Class-Data-Inheritable-0.10.tar.gz) = 6462 bytes

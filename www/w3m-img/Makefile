@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.28 2016/03/05 11:29:40 jperkin Exp $
+# $NetBSD: Makefile,v 1.39 2026/05/01 14:45:28 wiz Exp $
 
-PKGNAME=	w3m-img-${W3M_VERS}
-PKGREVISION=	6
+PKGNAME=	${DISTNAME:S/w3m-v/w3m-img-/}
+PKGREVISION=	1
 COMMENT=	Multilingualized version of w3m with inline image support
 
 CONFLICTS+=	w3m-[0-9]*
 
 DISTINFO_FILE=	${.CURDIR}/../../www/w3m/distinfo
 PATCHDIR=	${.CURDIR}/../../www/w3m/patches
-PLIST_SRC=	${.CURDIR}/../../www/w3m/PLIST
+PLIST_SRC=	${.CURDIR}/../../www/w3m/PLIST ${.CURDIR}/PLIST
 
 USE_TOOLS+=	msgfmt
 
@@ -16,3 +16,4 @@ USE_TOOLS+=	msgfmt
 _W3M_USE_IMAGE=	YES
 
 .include "../../www/w3m/Makefile.common"
+.include "../../mk/bsd.pkg.mk"

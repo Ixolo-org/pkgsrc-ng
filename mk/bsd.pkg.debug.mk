@@ -1,12 +1,18 @@
-# $NetBSD: bsd.pkg.debug.mk,v 1.21 2008/02/07 21:36:13 rillig Exp $
+# $NetBSD: bsd.pkg.debug.mk,v 1.23 2025/04/30 20:35:28 rillig Exp $
 #
 # Public targets:
 #
 # debug:
-#	outputs the values of some commonly used variables and the
+#	Outputs the values of some commonly used variables and the
 #	contents of some files which are useful for tracking bugs,
 #	especially for packages that use the GNU autotools.
 #
+# debug-barrier:
+#	Like "debug", but after the pkgsrc barrier.
+#
+#	See bsd.pkg.barrier.mk.
+#
+# Keywords: barrier
 
 PRINTF?=	printf
 
@@ -20,6 +26,7 @@ PRINTF?=	printf
 # character has to be quoted.
 
 .PHONY: \
+	debug-barrier \
 	debug \
 	_show-dbginfo-file-versions \
 	_show-dbginfo-tools \
@@ -29,6 +36,9 @@ PRINTF?=	printf
 	_show-dbginfo-build \
 	_show-dbginfo-install \
 	_show-dbginfo-plist-subst
+
+debug-barrier:
+	${RUN} _PKGSRC_BARRIER=yes ${MAKE} -f ${MAKEFILE} debug
 
 debug: \
 	_show-dbginfo-file-versions \
@@ -65,6 +75,8 @@ _show-dbginfo-configure:
 	@${PRINTF} "CONFIGURE_DIRS:\\n"; ${CONFIGURE_DIRS:@x@${PRINTF} "\\t%s\\n" ${x};@}
 	@${PRINTF} "\\n"
 	@${PRINTF} "CONFIGURE_ENV (sorted alphabetically):\\n"; ${CONFIGURE_ENV:O:@x@${PRINTF} "\\t%s\\n" ${x};@}
+	@${PRINTF} "\\n"
+	@${PRINTF} "CONFIGURE_ENV PATH:\\n"; ${CONFIGURE_ENV:MPATH=*:S,PATH=,,:S,:, ,g:@dir@${PRINTF} "\\t%s\\n" ${dir};@}
 	@${PRINTF} "\\n"
 	@${PRINTF} "CONFIGURE_SCRIPT:\\n\\t%s\\n" ${CONFIGURE_SCRIPT}
 	@${PRINTF} "\\n"
@@ -128,6 +140,8 @@ _show-dbginfo-build:
 	@${PRINTF} "BUILD_DIRS:\\n"; ${BUILD_DIRS:@x@${PRINTF} "\\t%s\\n" ${x};@}
 	@${PRINTF} "\\n"
 	@${PRINTF} "MAKE_ENV (sorted alphabetically):\\n"; ${MAKE_ENV:O:@x@${PRINTF} "\\t%s\\n" ${x};@}
+	@${PRINTF} "\\n"
+	@${PRINTF} "MAKE_ENV PATH:\\n"; ${MAKE_ENV:MPATH=*:S,PATH=,,:S,:, ,g:@dir@${PRINTF} "\\t%s\\n" ${dir};@}
 	@${PRINTF} "\\n"
 	@${PRINTF} "MAKE_PROGRAM:\\n\\t%s\\n" ${MAKE_PROGRAM:Q}
 	@${PRINTF} "\\n"

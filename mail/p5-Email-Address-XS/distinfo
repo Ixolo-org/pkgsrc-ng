@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.8 2022/09/30 12:00:15 wen Exp $
+
+BLAKE2s (Email-Address-XS-1.05.tar.gz) = d195e6fc36c0a08d9c6456cbd6f4084c1caf8a84cf9723030501c4d8d1bcd04d
+SHA512 (Email-Address-XS-1.05.tar.gz) = 129841de4e945f935529e4b67a325b78c1aa9ca2f7623078450ed4d3516dffa4791a1f5ea37c8647ee15677414761475593d17073171623ea322023c9cef44eb
+Size (Email-Address-XS-1.05.tar.gz) = 30413 bytes

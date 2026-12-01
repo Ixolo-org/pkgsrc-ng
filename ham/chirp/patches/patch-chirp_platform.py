@@ -1,22 +1,19 @@
-$NetBSD: patch-chirp_platform.py,v 1.1 2014/07/21 07:57:21 dbj Exp $
-This software contains darwin specific tweaks which do not apply to pkgsrc
+$NetBSD: patch-chirp_platform.py,v 1.3 2023/08/28 10:37:40 gdt Exp $
 
---- chirp/platform.py.orig	2014-04-29 03:55:43.000000000 +0000
+Don't look for share other than in the right place.
+\todo File upstream.
+\todo Make upstream respect a configured share dir.
+
+--- chirp/platform.py.orig	2023-02-23 10:01:01.000000000 +0000
 +++ chirp/platform.py
-@@ -249,16 +249,6 @@ class UnixPlatform(Platform):
- 
-         Platform.__init__(self, basepath)
- 
--	# This is a hack that needs to be properly fixed by importing the
--	# latest changes to this module from d-rats.  In the interest of
--	# time, however, I'll throw it here
--        if sys.platform == "darwin":
--            if not os.environ.has_key("DISPLAY"):
--                print "Forcing DISPLAY for MacOS"
--                os.environ["DISPLAY"] = ":0"
--
--            os.environ["PANGO_RC_FILE"] = "../Resources/etc/pango/pangorc"
--
-     def default_dir(self):
-         return os.path.abspath(os.getenv("HOME"))
- 
+@@ -117,10 +117,7 @@ class Platform:
+         """Searches for files installed to a share/ prefix."""
+         execpath = self.executable_path()
+         share_candidates = [
+-            os.path.join(execpath, "share"),
+             os.path.join(sys.prefix, "share"),
+-            "/usr/local/share",
+-            "/usr/share",
+         ]
+         pkgshare_candidates = [os.path.join(i, "chirp")
+                                for i in share_candidates]

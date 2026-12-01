@@ -1,34 +1,35 @@
-# $NetBSD: Makefile,v 1.44 2016/07/09 13:03:33 wiz Exp $
+# $NetBSD: Makefile,v 1.95 2026/09/02 19:01:10 wiz Exp $
 
 DISTNAME=	telepathy-glib-0.24.1
-PKGREVISION=	4
+PKGREVISION=	42
 CATEGORIES=	chat
-MASTER_SITES=	http://telepathy.freedesktop.org/releases/telepathy-glib/
+MASTER_SITES=	https://telepathy.freedesktop.org/releases/telepathy-glib/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://telepathy.freedesktop.org/wiki/Telepathy%20GLib
+HOMEPAGE=	https://telepathy.freedesktop.org/components/telepathy-glib/
 COMMENT=	GObject-based C binding for the Telepathy D-Bus API
 LICENSE=	gnu-gpl-v2 AND modified-bsd
 
-BUILD_DEPENDS+=		${PYPKGPREFIX}-expat-[0-9]*:../../textproc/py-expat
+TOOL_DEPENDS+=		glib2-introspection-[0-9]*:../../devel/glib2-introspection
 
-GNU_CONFIGURE=	yes
-CONFIGURE_ARGS+= --enable-vala-bindings
-USE_LIBTOOL=	yes
-USE_TOOLS+=	gmake pkg-config
+GNU_CONFIGURE=		yes
+CONFIGURE_ARGS+=	--enable-vala-bindings
+USE_LIBTOOL=		yes
+USE_TOOLS+=		gmake pkg-config
 
 PKGCONFIG_OVERRIDE+=	telepathy-glib/telepathy-glib.pc.in
 
-PYTHON_FOR_BUILD_ONLY=	yes
-CONFIGURE_ENV+=		ac_cv_prog_PYTHON=${PYTHONBIN}
-REPLACE_PYTHON+=	tests/all-errors-documented.py
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # not yet ported as of 0.24.1
-TEST_TARGET=		check
+PYTHON_FOR_BUILD_ONLY=		yes
+CONFIGURE_ENV+=			ac_cv_prog_PYTHON=${PYTHONBIN}
+REPLACE_PYTHON+=		tests/all-errors-documented.py
+PYTHON_VERSIONS_ACCEPTED=	27 # not yet ported as of 0.24.1
+TEST_TARGET=			check
 
 BUILDLINK_API_DEPENDS.glib2+=		glib2>=2.36
 .include "../../devel/glib2/buildlink3.mk"
 BUILDLINK_API_DEPENDS.gobject-introspection+=	gobject-introspection>=1.30.0
 .include "../../devel/gobject-introspection/buildlink3.mk"
+.include "../../lang/python/batteries-included.mk"
 .include "../../lang/python/application.mk"
 .include "../../lang/vala/buildlink3.mk"
 BUILDLINK_API_DEPENDS.dbus-glib+=	dbus-glib>=0.90

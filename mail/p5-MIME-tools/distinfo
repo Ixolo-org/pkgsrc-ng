@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.22 2016/08/31 06:07:14 wiz Exp $
+$NetBSD: distinfo,v 1.29.2.1 2026/11/11 10:04:07 maya Exp $
 
-SHA1 (MIME-tools-5.508.tar.gz) = 377553755993abaf7abfd7d60c93c12eb663b3be
-RMD160 (MIME-tools-5.508.tar.gz) = e06e58521a568354dd78e38c09f0558fee47220d
-SHA512 (MIME-tools-5.508.tar.gz) = b51a9941c9d8efece2f8fcf8e08b4e987973ff1750ebe268b2f2ad4ada9f306d21a3aa3ea536c0a693b032141e13f46b6e2a9696a93778f1b20d0f5ffece2c04
-Size (MIME-tools-5.508.tar.gz) = 406808 bytes
+BLAKE2s (MIME-tools-5.522.tar.gz) = 9edf58b362877757dfbd4bc697b04dae9541e6153da09c0f89128bcb1f0c8452
+SHA512 (MIME-tools-5.522.tar.gz) = ced238b1b40b855edcf803cc86b95d92a2fd88002fa07c8ef2e590e32340239f603b631ed97116d4d165e0b6fb0430a4d72f92f9ce19ff6cab2b085b42a6b1a8
+Size (MIME-tools-5.522.tar.gz) = 441525 bytes

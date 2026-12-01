@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2023/01/26 10:30:06 pho Exp $
+
+BLAKE2s (rio-0.1.22.0.tar.gz) = dda53aad6ee76f91a162249c89b5539314856616a179b7bc0832d10fd9fb8941
+SHA512 (rio-0.1.22.0.tar.gz) = a324bdc62341f7da9300c429712963de3926d5585a5772d412ba50d75503fd1c08edb7e6712d9ddc5d825910a5d59e13d9f0c48a2dca98efe33fead44ec7f8bd
+Size (rio-0.1.22.0.tar.gz) = 59262 bytes

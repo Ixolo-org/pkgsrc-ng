@@ -1,31 +1,21 @@
-# $NetBSD: Makefile,v 1.2 2015/02/05 16:57:53 wiz Exp $
+# $NetBSD: Makefile,v 1.13 2024/04/26 09:04:31 nia Exp $
 
-DISTNAME=	picodrive-libretro-20150203
-PKGNAME=	libretro-picodrive-20150203
+DISTNAME=	libretro-picodrive-20200527
+PKGREVISION=	2
 CATEGORIES=	emulators
-MASTER_SITES=	http://ftp.NetBSD.org/pub/NetBSD/misc/jmcneill/retroarch/
-EXTRACT_SUFX=	.zip
+GITHUB_PROJECT=	picodrive
+GITHUB_TAG=	b8fb8f285317632f42ecbbd36cf4fe18ea9189f1
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	https://github.com/libretro/picodrive
-COMMENT=	Fast MegaDrive/MegaCD/32X emulator
-LICENSE=	picodrive-license
+HOMEPAGE=	https://docs.libretro.com/library/picodrive/
+COMMENT=	Libretro core based on the Picodrive MegaDrive/MegaCD/32X emulator
+LICENSE=	mame-license
 
-WRKSRC=		${WRKDIR}/picodrive
 MAKE_FILE=	Makefile.libretro
-USE_TOOLS+=	gmake
 
-.if !empty(MACHINE_ARCH:M*armv6*)
-MAKE_ENV+=	HAVE_ARMV6=1
-.endif
-.if !empty(MACHINE_ARCH:M*armv7*)
-MAKE_ENV+=	HAVE_ARMV7=1
-.endif
+LIBRETRO_CORE=	picodrive
 
-INSTALLATION_DIRS+=	${PREFIX}/lib/libretro
-
-do-install:
-	${INSTALL_LIB} ${WRKSRC}/picodrive_libretro.so \
-	    ${DESTDIR}${PREFIX}/lib/libretro/picodrive_libretro.so
-
+.include "../../emulators/picodrive/Makefile.common"
+.include "../../emulators/retroarch/core.mk"
+.include "../../devel/zlib/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

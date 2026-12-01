@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.9 2016/01/22 08:08:49 zafer Exp $
+# $NetBSD: Makefile,v 1.12 2020/11/28 01:20:03 gutteridge Exp $
 
 DISTNAME=	mplayer-fonts-20030714
 PKGREVISION=	1
 CATEGORIES=	fonts
-MASTER_SITES=	ftp://ftp1.mplayerhq.hu/MPlayer/releases/fonts/ \
-		http://www1.mplayerhq.hu/MPlayer/releases/fonts/ \
-		http://www2.mplayerhq.hu/MPlayer/releases/fonts/
+MASTER_SITES=	ftp://ftp1.mplayerhq.hu/MPlayer/releases/fonts/
+MASTER_SITES+=	http://www1.mplayerhq.hu/MPlayer/releases/fonts/
+MASTER_SITES+=	http://www2.mplayerhq.hu/MPlayer/releases/fonts/
 DISTFILES=	font-arial-iso-8859-1.tar.bz2 \
 		font-arial-iso-8859-2.tar.bz2 \
 		font-arial-iso-8859-7.tar.bz2 \
@@ -24,13 +24,13 @@ NO_CONFIGURE=	YES
 
 USE_TOOLS+=	pax
 
-INSTALLATION_DIRS= share/mplayer/fonts
+INSTALLATION_DIRS=	share/mplayer/fonts
 
 do-install:
 	for D in font-arial-cp1250 font-arial-iso-8859-1 \
 		font-arial-iso-8859-2 font-arial-iso-8859-7; do \
 		(cd ${WRKDIR}/$$D && \
-			pax -rwpppm * ${DESTDIR}${PREFIX}/share/mplayer/fonts); \
+			pax -rwppm * ${DESTDIR}${PREFIX}/share/mplayer/fonts); \
 	done
 	${LN} -s ${PREFIX}/share/mplayer/fonts/font-arial-18-iso-8859-1 \
 		${DESTDIR}${PREFIX}/share/mplayer/font

@@ -1,95 +1,147 @@
-# $NetBSD: Makefile,v 1.178 2016/09/18 12:35:06 ryoon Exp $
+# $NetBSD: Makefile,v 1.368 2026/09/02 19:03:21 wiz Exp $
 
 DISTNAME=	thunderbird-${TB_VER}.source
-PKGNAME=	thunderbird-${TB_VER}
-TB_VER=		45.3.0
+PKGNAME=	thunderbird-${TB_VER:S/esr//}
+PKGREVISION=	1
+TB_VER=		154.0
 CATEGORIES=	mail
 MASTER_SITES=	${MASTER_SITE_MOZILLA:=thunderbird/releases/${TB_VER}/source/}
 EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.mozillamessaging.com/en-US/thunderbird/
+HOMEPAGE=	https://www.thunderbird.net/en-US/
 COMMENT=	Organize, secure and customize your mail
+LICENSE=	mpl-1.1
+
+# As of 2023-08 on netbsd-10 amd64, this package required 22G of space
+# in WRKDIR (noted because it is egregiously and unexpectedly large,
+# overflowing even a biggish tmpfs).
 
 USE_TOOLS+=	unzip pax
-WRKSRC=		${WRKDIR}/${PKGNAME_NOREV}
-MOZILLA_DIR=	mozilla/
+WRKSRC=		${WRKDIR}/thunderbird-${TB_VER:C/b.*//:S/esr//}
+MOZILLA_DIR=	# empty
 PLIST_SRC+=	${PLIST_SRC_DFLT}
 
-CONFIG_GUESS_OVERRIDE+=	ldap/sdks/c-sdk/config/autoconf/config.guess
-CONFIG_SUB_OVERRIDE+=	ldap/sdks/c-sdk/config/autoconf/config.sub
+DEPENDS+=	libotr-[0-9]*:../../chat/libotr
 
-CONFIGURE_ARGS+=	--enable-application=mail
-# Disable WebRTC support for Thunderbird unconditionally.
-CONFIGURE_ARGS+=	--disable-webrtc
+ALL_ENV+=	MOZ_APP_NAME=${MOZILLA}
 
-NOT_PAX_MPROTECT_SAFE+=	lib/thunderbird/thunderbird
-NOT_PAX_MPROTECT_SAFE+=	lib/thunderbird/thunderbird-bin
+CONFIG_GUESS_OVERRIDE+=	comm/ldap/sdks/c-sdk/config/autoconf/config.guess
+CONFIG_SUB_OVERRIDE+=	comm/ldap/sdks/c-sdk/config/autoconf/config.sub
 
-ALL_ENV+=		MOZILLA_PKG_NAME=thunderbird
+CONFIGURE_ARGS+=	--enable-application=comm/mail
+CONFIGURE_ARGS+=	--enable-webrtc
+CONFIGURE_ARGS+=	--with-app-name=${MOZILLA}
+
+NOT_PAX_MPROTECT_SAFE+=	lib/${MOZILLA_NAME}/${MOZILLA_NAME}
+NOT_PAX_MPROTECT_SAFE+=	lib/${MOZILLA_NAME}/${MOZILLA_NAME}-bin
+
+# Do not use uselocale() in third_party/pipewire.
+CFLAGS.NetBSD+=	-D__LOCALE_C_ONLY
+
+LDFLAGS+=		${COMPILER_RPATH_FLAG}${PREFIX}/lib/${MOZILLA_NAME}
+
+# Workaround for https://bugs.llvm.org/show_bug.cgi?id=46366
+BUILDLINK_TRANSFORM.NetBSD+=	rm:-fexperimental-new-pass-manager
+
+BUILDLINK_TRANSFORM.SunOS+=	rm:-Wl,-rpath-link,${WRKDIR}/build/dist/bin
+BUILDLINK_TRANSFORM.SunOS+=	rm:-Wl,-rpath-link,${PREFIX}/lib
 
 .include "../../mk/bsd.prefs.mk"
 
-#SUBST_CLASSES+=			ext-compat
-#SUBST_STAGE.ext-compat=		pre-configure
-#SUBST_MESSAGE.ext-compat=	Fixing extension compatibility
-#SUBST_FILES.ext-compat=		mailnews/extensions/enigmail/package/install.rdf
-#SUBST_FILES.ext-compat+=	calendar/*/install.rdf
-#SUBST_FILES.ext-compat+=	calendar/*/*/install.rdf
-#SUBST_SED.ext-compat=		-e 's,\(<em:maxVersion>\).*<,\19.0<,g'
+CHECK_WRKREF_SKIP+=	lib/${MOZILLA_NAME}/omni.ja
 
-SUBST_CLASSES+=		sys-dic
-SUBST_STAGE.sys-dic=	pre-configure
-SUBST_MESSAGE.sys-dic=	Reference to system hunspell dictionaries.
-SUBST_FILES.sys-dic=	mozilla/extensions/spellcheck/hunspell/src/mozHunspell.cpp
-SUBST_VARS.sys-dic=	PREFIX
+#
+# Generate list of subst entries for various .cargo-checksum.json files.  These
+# are all handled together in one big substitution to simplify things rather
+# than one substitution entry per file, but are kept separate below to ease
+# updating and verification.
+#
 
-CHECK_INTERPRETER_SKIP+=lib/thunderbird-sdk/sdk/bin/header.py
-CHECK_INTERPRETER_SKIP+=lib/thunderbird-sdk/sdk/bin/typelib.py
-CHECK_INTERPRETER_SKIP+=lib/thunderbird-sdk/sdk/bin/xpidl.py
-CHECK_INTERPRETER_SKIP+=lib/thunderbird-sdk/sdk/bin/xpt.py
+#CKSUM_CRATES+=	comm/third_party/rust/minimal-lexical
+#
+## touch comm/third_party/rust/minimal-lexical/.gitmodules
+#CKSUMS+=	6976207a02c7160a3a1d076c5fae10fe4b78f58cdc0aa66ae47f3855b3c392fb
+#CKSUMS+=	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+#CKSUM_CRATES+=	comm/third_party/rust/sfv
+#
+## touch comm/third_party/rust/sfv/.gitmodules
+#CKSUMS+=	caa4f75b6a87c4a0f2e7d8d0d5fa2ef3f726fb0ae7797af09bfa3d57c4721148
+#CKSUMS+=	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+#CKSUM_CRATES+=	comm/third_party/rust/glslopt
+#
+## touch comm/third_party/rust/glslopt/.gitmodules
+#CKSUMS+=	ffc0cce90e856d4f4bdb3bd3c950c9e59501a45ebd5022b91cfe8c07c79ef1ac
+#CKSUMS+=	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+CKSUM_CRATES+=	third_party/rust/mtu
+
+CKSUMS+=	9fbb89ab042627182477b35adc61eed71cffada9d3d5d522766d6d369ad02d80
+CKSUMS+=	986f84f01a44521224c7a7c1b1883cc6a4f89cbcb24b36844bfffea5f285747e
+
+SUBST_CLASSES+=		cksum
+SUBST_STAGE.cksum=	pre-configure
+.for crate in ${CKSUM_CRATES}
+SUBST_FILES.cksum+=	${crate}/.cargo-checksum.json
+.endfor
+.for from to in ${CKSUMS}
+SUBST_SED.cksum+=	-e 's,${from},${to},g'
+.endfor
+
+PRINT_PLIST_AWK+=	/\/${MOZILLA}\// { gsub(/\/${MOZILLA}\//, "/$${MOZILLA}/") }
+PRINT_PLIST_AWK+=	/\/${MOZILLA}.png$$/ { gsub(/\/${MOZILLA}.png$$/, "/$${MOZILLA}.png") }
+PRINT_PLIST_AWK+=	/\/${MOZILLA}.desktop$$/ { gsub(/\/${MOZILLA}.desktop$$/, "/$${MOZILLA}.desktop") }
+PRINT_PLIST_AWK+=	/\/${MOZILLA}$$/ { gsub(/\/${MOZILLA}$$/, "/$${MOZILLA}") }
+PRINT_PLIST_AWK+=	/\/${MOZILLA}-bin$$/ { gsub(/\/${MOZILLA}-bin$$/, "/$${MOZILLA}-bin") }
+PLIST_SUBST+=		MOZILLA=${MOZILLA}
+
+post-extract:
+	#${TOUCH} ${WRKSRC}/comm/third_party/rust/minimal-lexical/.gitmodules
+	#${TOUCH} ${WRKSRC}/comm/third_party/rust/sfv/.gitmodules
+	#${TOUCH} ${WRKSRC}/comm/third_party/rust/glslopt/.gitmodules
+	#${CP} ${FILESDIR}/cubeb_sun.c ${WRKSRC}/media/libcubeb/src/cubeb_sun.c
+
+pre-patch:
+	for f in $$(find ${WRKSRC}/third_party/libwebrtc -name moz.build -type f) ; \
+	do \
+		${AWK} -f ${FILESDIR}/replace-moz.build.awk $$f > $$f.new; mv $$f.new $$f ; \
+	done
+	for f in $$(find ${WRKSRC}/third_party/abseil-cpp -name moz.build -type f) ; \
+	do \
+		${AWK} -f ${FILESDIR}/replace-moz.build.awk $$f > $$f.new; mv $$f.new $$f ; \
+	done
 
 pre-configure:
-	cd ${WRKSRC} && mkdir ${OBJDIR}
-	cd ${WRKSRC} && ${SETENV} ${CONFIGURE_ENV} autoconf
-	cd ${WRKSRC}/mozilla && ${SETENV} ${CONFIGURE_ENV} autoconf
-	cd ${WRKSRC}/mozilla/js/src && ${SETENV} ${CONFIGURE_ENV} autoconf
-	touch ${WRKSRC}/.mozconfig
+	cd ${WRKSRC} && mkdir -p ${OBJDIR}
 
 do-build:
 # XXX for some reason it doesn't work unless -j is explicitly specified
-	cd ${WRKSRC}/${OBJDIR} && ${SETENV} ${MAKE_ENV} ${MAKE_PROGRAM} -j${MAKE_JOBS:U1}
+	${_ULIMIT_CMD} cd ${WRKSRC}/${OBJDIR} && ${SETENV} ${MAKE_ENV} ${MAKE_PROGRAM} -j${_MAKE_JOBS_N:U1}
 
-MOZILLA=thunderbird
-MOZILLA_NAME=thunderbird
+MOZILLA=	${PKGBASE}
+MOZILLA_NAME=	${PKGBASE}
 post-build:
 	${SED} -e 's|@MOZILLA@|${MOZILLA}|g'				\
 	  -e 's|@MOZILLA_NAME@|${MOZILLA_NAME}|g'			\
-	  -e 's|@MOZILLA_ICON@|${MOZILLA}.png|g'			\
+	  -e 's|@MOZILLA_ICON@|${MOZILLA_NAME}.png|g'			\
 	  < ${FILESDIR}/desktop.in					\
 	  > ${WRKDIR}/desktop
 
-INSTALLATION_DIRS+=	lib/${MOZILLA}/extensions
+INSTALLATION_DIRS+=	lib/${MOZILLA_NAME}/extensions
 INSTALLATION_DIRS+=	share/applications share/pixmaps
 post-install:
+	${ECHO} '#! /bin/sh' > ${DESTDIR}${PREFIX}/bin/${MOZILLA_NAME}
+	${ECHO} '${PREFIX}/lib/${MOZILLA_NAME}/${MOZILLA_NAME} "$$@"' >> \
+		${DESTDIR}${PREFIX}/bin/${MOZILLA_NAME}
+	${CHMOD} 755 ${DESTDIR}${PREFIX}/bin/${MOZILLA_NAME}
 	${INSTALL_DATA} ${WRKDIR}/desktop				\
-	  ${DESTDIR}${PREFIX}/share/applications/${MOZILLA}.desktop
-	${INSTALL_DATA} ${WRKSRC}/${OBJDIR}/dist/thunderbird/chrome/icons/default/default48.png	\
-	  ${DESTDIR}${PREFIX}/share/pixmaps/${MOZILLA}.png
-	@${STEP_MSG} "Installing bundled thunderbird extensions."
-	rm -rf ${WRKDIR}/extensions
-	${MKDIR} ${WRKDIR}/extensions
-	${RUN} for e in ${XPI_FILES}; do				\
-	  subdir="`${UNZIP_CMD} -c "$$e" install.rdf | awk '/^    <em:id>/ {sub(".*<em:id>","");sub("</em:id>.*","");print;exit;}'`" &&	\
-	  ${MKDIR} "${WRKDIR}/extensions/$$subdir" &&			\
-	  cd "${WRKDIR}/extensions/$$subdir" &&				\
-	  ${UNZIP_CMD} -aqo $$e;					\
-	done
-	cd ${WRKDIR}/extensions && pax -rw .				\
-	   ${DESTDIR}${PREFIX}/lib/${MOZILLA}/extensions/.
-	rm -rf ${WRKDIR}/extensions
+	  ${DESTDIR}${PREFIX}/share/applications/${MOZILLA_NAME}.desktop
+	${INSTALL_DATA} ${WRKSRC}/${OBJDIR}/dist/${MOZILLA_NAME}/chrome/icons/default/default48.png	\
+	  ${DESTDIR}${PREFIX}/share/pixmaps/${MOZILLA_NAME}.png
 
-.include "../../www/firefox45/mozilla-common.mk"
+.include "mozilla-common.mk"
 .include "options.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,20 +1,23 @@
-# $NetBSD: Makefile,v 1.12 2015/09/25 05:46:56 taca Exp $
+# $NetBSD: Makefile,v 1.32 2026/04/12 13:51:54 taca Exp $
 
-DISTNAME=	activeldap-3.2.2
+DISTNAME=	activeldap-7.2.3
+PKGNAME=	${RUBY_PKGPREFIX}-${DISTNAME:S/activeldap-/activeldap${RUBY_RAILS}-/}
 CATEGORIES=	databases
 
 MAINTAINER=	taca@NetBSD.org
-HOMEPAGE=	http://activeldap.github.io/
+HOMEPAGE=	https://activeldap.github.io/
 COMMENT=	Object oriented interface to LDAP
 LICENSE=	ruby-license OR gnu-gpl-v2 OR gnu-gpl-v3
 
 DEPENDS+=	${RUBY_ACTIVEMODEL_DEPENDS}
 DEPENDS+=	${RUBY_PKGPREFIX}-locale>=0:../../devel/ruby-locale
+DEPENDS+=	${RUBY_PKGPREFIX}-gettext>=0:../../devel/ruby-gettext
 DEPENDS+=	${RUBY_PKGPREFIX}-gettext_i18n_rails>=0:../../devel/ruby-gettext_i18n_rails
-# gettext_i18n_rails depends on fast_gettext
-#DEPENDS+=	${RUBY_PKGPREFIX}-fast_gettext>=0:../../devel/ruby-fast_gettext
+DEPENDS+=	${RUBY_PKGPREFIX}-builder>=0:../../textproc/ruby-builder
 
-RUBY_RAILS_SUPPORTED=	32
+USE_LANGUAGES=	# none
+
+RUBY_RAILS_ACCEPTED=	72
 
 .include "../../lang/ruby/gem.mk"
 .include "../../mk/bsd.pkg.mk"

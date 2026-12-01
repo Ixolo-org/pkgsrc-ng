@@ -1,4 +1,4 @@
-# $NetBSD: build.mk,v 1.21 2012/05/27 14:32:29 cheusov Exp $
+# $NetBSD: build.mk,v 1.35 2026/07/30 16:16:31 jperkin Exp $
 #
 # This file defines what happens in the build phase, excluding the
 # self-test, which is defined in test.mk.
@@ -16,6 +16,15 @@
 #
 # BUILD_TARGET is the target from ${MAKE_FILE} that should be invoked
 #	to build the sources.
+#
+# MAKE_JOBS_METHOD
+#	How the MAKE_JOBS value should be passed to the build.  The vast
+#	majority of packages use the "-j" argument to make, and so the
+#	default is "make-j".  This variable is left deliberately open-ended
+#	to allow for future build system support.  If a package has its own
+#	method for using MAKE_JOBS, it should set this value to "manual".
+#
+#	Keywords: parallel
 #
 # MAKE_JOBS_SAFE
 #	Whether the package supports parallel builds. If set to yes,
@@ -38,12 +47,17 @@
 # Keywords: build make
 
 _VARGROUPS+=		build
+_DEF_VARS.build=	_MAKE_JOBS_N
 _USER_VARS.build=	MAKE_JOBS BUILD_ENV_SHELL
-_PKG_VARS.build=	MAKE_ENV MAKE_FLAGS BUILD_MAKE_FLAGS BUILD_TARGET MAKE_JOBS_SAFE
+_PKG_VARS.build=	MAKE_ENV MAKE_FLAGS BUILD_MAKE_FLAGS BUILD_TARGET
+_PKG_VARS.build+=	MAKE_JOBS_METHOD MAKE_JOBS_SAFE
 _SYS_VARS.build=	BUILD_MAKE_CMD
+_SORTED_VARS.build=	*_ENV
+_LISTED_VARS.build=	*_FLAGS *_CMD
 
 BUILD_MAKE_FLAGS?=	# none
 BUILD_TARGET?=		all
+MAKE_JOBS_METHOD?=	make-j
 
 BUILD_MAKE_CMD= \
 	${PKGSRC_SETENV} ${MAKE_ENV}					\
@@ -51,10 +65,21 @@ BUILD_MAKE_CMD= \
 			${MAKE_FLAGS} ${BUILD_MAKE_FLAGS}		\
 			-f ${MAKE_FILE}
 
-.if defined(MAKE_JOBS_SAFE) && !empty(MAKE_JOBS_SAFE:M[nN][oO])
+.if ${MAKE_JOBS_SAFE:U:tl} == no
 _MAKE_JOBS=	# nothing
+_MAKE_JOBS_N=	1
+.elif defined(MAKE_JOBS.${PKGPATH})
+.  if ${MAKE_JOBS_METHOD} == "make-j"
+_MAKE_JOBS=	-j${MAKE_JOBS.${PKGPATH}}
+.  endif
+_MAKE_JOBS_N=	${MAKE_JOBS.${PKGPATH}}
 .elif defined(MAKE_JOBS)
+.  if ${MAKE_JOBS_METHOD} == "make-j"
 _MAKE_JOBS=	-j${MAKE_JOBS}
+.  endif
+_MAKE_JOBS_N=	${MAKE_JOBS}
+.else
+_MAKE_JOBS_N=	1
 .endif
 
 ######################################################################
@@ -67,11 +92,13 @@ _BUILD_TARGETS+=	configure
 _BUILD_TARGETS+=	acquire-build-lock
 _BUILD_TARGETS+=	${_COOKIE.build}
 _BUILD_TARGETS+=	release-build-lock
+.if ${_USE_NEW_PKGINSTALL:Uno} == "no"
 _BUILD_TARGETS+=	pkginstall
+.endif
 
 .PHONY: build
 .if !target(build)
-.  if exists(${_COOKIE.build})
+.  if exists(${_COOKIE.build}) && !${_CLEANING}
 build:
 	@${DO_NADA}
 .  elif defined(_PKGSRC_BARRIER)
@@ -85,7 +112,7 @@ build: barrier
 acquire-build-lock: acquire-lock
 release-build-lock: release-lock
 
-.if exists(${_COOKIE.build})
+.if exists(${_COOKIE.build}) && !${_CLEANING}
 ${_COOKIE.build}:
 	@${DO_NADA}
 .else
@@ -178,12 +205,29 @@ post-build:
 	@${DO_NADA}
 .endif
 
+# build-env:
+#	Starts an interactive shell in WRKSRC.
+#
+#	This is only used during development and testing of a package
+#	to work in the environment (MAKE_ENV) that is used by default
+#	for building the packages.
+#
+# User-settable variables:
+#
+# BUILD_ENV_SHELL
+#	The shell to start.
+#
+#	Default: ${SH}, to realistically match the build environment.
+#
+# Keywords: debug build
+
 BUILD_ENV_SHELL?=	${SH}
-.if defined(_PKGSRC_BARRIER)
-build-env: .PHONY configure
+build-env: .PHONY ${_PKGSRC_BARRIER:Ubarrier:D_build-env}
+_build-env: .PHONY configure
 	@${STEP_MSG} "Entering the build environment for ${PKGNAME}"
+.if ${BUILD_DIRS:[#]} > 1 || ${BUILD_DIRS} != ${WRKSRC}
+	@${ECHO_MSG} "The BUILD_DIRS are:" \
+		${BUILD_DIRS:S,^${WRKSRC}$,.,:S,^${WRKSRC}/,,:Q}
+.endif
 	${RUN}${_ULIMIT_CMD}						\
 	cd ${WRKSRC} && ${PKGSRC_SETENV} ${MAKE_ENV} ${BUILD_ENV_SHELL}
-.else
-build-env: barrier
-.endif

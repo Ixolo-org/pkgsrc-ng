@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.6 2016/06/16 04:03:15 markd Exp $
+# $NetBSD: Makefile,v 1.20 2026/04/04 05:45:08 markd Exp $
 
 DISTNAME=	collection-metapost
-PKGNAME=	texlive-${DISTNAME}-2016pre1
+PKGNAME=	texlive-${DISTNAME}-2026pre1
 CATEGORIES=	meta-pkgs
 MASTER_SITES=	# empty
-TEXLIVE_REV=	39729
+TEXLIVE_REV=	73627
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.tug.org/texlive/
+HOMEPAGE=	https://www.tug.org/texlive/
 COMMENT=	MetaPost and Metafont packages
 
 DEPENDS+=	texlive-collection-basic>=2014:../../meta-pkgs/texlive-collection-basic
@@ -26,23 +26,33 @@ DEPENDS+=	tex-exteps-[0-9]*:../../graphics/tex-exteps
 DEPENDS+=	tex-featpost-[0-9]*:../../graphics/tex-featpost
 DEPENDS+=	tex-feynmf-[0-9]*:../../graphics/tex-feynmf
 DEPENDS+=	tex-feynmp-auto-[0-9]*:../../graphics/tex-feynmp-auto
+DEPENDS+=	tex-fiziko-[0-9]*:../../graphics/tex-fiziko
 DEPENDS+=	tex-garrigues-[0-9]*:../../graphics/tex-garrigues
 DEPENDS+=	tex-gmp-[0-9]*:../../graphics/tex-gmp
 DEPENDS+=	tex-hatching-[0-9]*:../../graphics/tex-hatching
+DEPENDS+=	tex-hershey-mp-[0-9]*:../../graphics/tex-hershey-mp
+DEPENDS+=	tex-huffman-[0-9]*:../../graphics/tex-huffman
 DEPENDS+=	tex-latexmp-[0-9]*:../../graphics/tex-latexmp
 DEPENDS+=	tex-mcf2graph-[0-9]*:../../graphics/tex-mcf2graph
 DEPENDS+=	tex-metago-[0-9]*:../../graphics/tex-metago
 DEPENDS+=	tex-metaobj-[0-9]*:../../graphics/tex-metaobj
 DEPENDS+=	tex-metaplot-[0-9]*:../../graphics/tex-metaplot
 DEPENDS+=	tex-metapost-[0-9]*:../../graphics/tex-metapost
+DEPENDS+=	tex-metapost-colorbrewer-[0-9]*:../../graphics/tex-metapost-colorbrewer
 DEPENDS+=	tex-metauml-[0-9]*:../../graphics/tex-metauml
 DEPENDS+=	tex-mfpic-[0-9]*:../../graphics/tex-mfpic
 DEPENDS+=	tex-mfpic4ode-[0-9]*:../../graphics/tex-mfpic4ode
+DEPENDS+=	tex-minim-hatching-[0-9]*:../../graphics/tex-minim-hatching
+# depend mp-geom2d
+# depend mp-neuralnetwork
 DEPENDS+=	tex-mp3d-[0-9]*:../../graphics/tex-mp3d
-# depend mparrows
+DEPENDS+=	tex-mparrows-[0-9]*:../../graphics/tex-mparrows
 DEPENDS+=	tex-mpattern-[0-9]*:../../graphics/tex-mpattern
+DEPENDS+=	tex-mpchess-[0-9]*:../../graphics/tex-mpchess
 DEPENDS+=	tex-mpcolornames-[0-9]*:../../graphics/tex-mpcolornames
 DEPENDS+=	tex-mpgraphics-[0-9]*:../../graphics/tex-mpgraphics
+# depend mpkiviat
+DEPENDS+=	tex-mptrees-[0-9]*:../../graphics/tex-mptrees
 DEPENDS+=	tex-piechartmp-[0-9]*:../../graphics/tex-piechartmp
 DEPENDS+=	tex-repere-[0-9]*:../../graphics/tex-repere
 DEPENDS+=	tex-roex-[0-9]*:../../graphics/tex-roex

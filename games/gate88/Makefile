@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.4 2012/10/06 11:54:39 asau Exp $
+# $NetBSD: Makefile,v 1.6 2020/01/26 17:31:15 rillig Exp $
 #
 
 DISTNAME=	Gate88_Mar19_05
@@ -7,11 +7,11 @@ CATEGORIES=	games
 MASTER_SITES=	http://www.queasygames.com/gate88/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.queasygames.com/gate88/
+HOMEPAGE=	https://www.queasygames.com/gate88/
 COMMENT=	Deep space intergalactic battle
 LICENSE=	gate88-license
 
-RESTRICTED=	${LICENSE}
+RESTRICTED=		${LICENSE}
 NO_BIN_ON_CDROM=	${RESTRICTED}
 NO_SRC_ON_CDROM=	${RESTRICTED}
 NO_BIN_ON_FTP=		${RESTRICTED}

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.3 2015/11/04 01:02:56 agc Exp $
+$NetBSD: distinfo,v 1.7 2025/05/11 00:06:35 markd Exp $
 
-SHA1 (tex-undolabl-36681/undolabl.tar.xz) = 5d78b3958a64feb572b2126ecf39769c3a88601b
-RMD160 (tex-undolabl-36681/undolabl.tar.xz) = cef4117c9230e82df33cf4592ceb3f073d7adf38
-SHA512 (tex-undolabl-36681/undolabl.tar.xz) = db01f8a42c969b0180d5d1365b5b10fa628034869c0c63418dc0f9c1cdd6d265468387b97255ffe10e4e16c4ffb8a4ad64987ded8c0371049fa76e95c38d60a9
-Size (tex-undolabl-36681/undolabl.tar.xz) = 2344 bytes
+BLAKE2s (undolabl.r73633.tar.xz) = fec3b439a22fda50ed25162a2b9430c89ab3a9082412a4772345207ff1e32d4c
+SHA512 (undolabl.r73633.tar.xz) = 809321a17a3bd433f8373290fb5a78ae4cf99ce888b3cabb2874fd3fab635092224c0455805e3ccc241e6899fbede9b65f3b8044825914b273c8639dfd277929
+Size (undolabl.r73633.tar.xz) = 2316 bytes

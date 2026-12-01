@@ -1,21 +1,21 @@
-# $NetBSD: Makefile,v 1.23 2013/10/18 11:41:17 bsiegert Exp $
+# $NetBSD: Makefile,v 1.25 2024/01/30 18:01:40 jperkin Exp $
 
 DISTNAME=	festvox_us1
-PKGNAME=	festvox-us1-1.4.0
-PKGREVISION=	2
+PKGNAME=	festvox-us1-1.96
 CATEGORIES=	audio
-MASTER_SITES=	http://www.speech.cs.cmu.edu/festival/cstr/festival/1.4.1/
+MASTER_SITES=	http://festvox.org/packed/festival/${PKGVERSION_NOREV}/
+DIST_SUBDIR=	${PKGNAME_NOREV}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.cstr.ed.ac.uk/projects/festival/
+HOMEPAGE=	http://festvox.org/festival/index.html
 COMMENT=	MBROLA based American English female voice for festival
 LICENSE=	no-commercial-use
 
 DEPENDS+=	festival>=1.4.0:../../audio/festival
 DEPENDS+=	festlex-poslex>=1.4.0:../../audio/festlex-poslex
 DEPENDS+=	festlex-cmu>=1.4.0:../../audio/festlex-cmu
-DEPENDS+=	mbrola-301h{,nb[0-9]*}:../../audio/mbrola
-DEPENDS+=	mbrolavox-us1-980512{,nb[0-9]*}:../../audio/mbrolavox-us1
+DEPENDS+=	mbrola-[0-9]*:../../audio/mbrola
+DEPENDS+=	mbrolavox-us1-[0-9]*:../../audio/mbrolavox-us1
 
 USE_TOOLS+=	pax
 

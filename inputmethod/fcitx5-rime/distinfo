@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2024/02/10 12:14:03 ryoon Exp $
+
+BLAKE2s (fcitx5-rime-5.1.4.tar.xz) = 990ab07a65829fec2fff221e452e37805095bfcd580edaa0ee73b5daaf64f6f9
+SHA512 (fcitx5-rime-5.1.4.tar.xz) = 1dc20c801e1ce4fa5e63f06554340af4616b044964d4235995e51dc6074223e30e66da74f354b2b05f77d2e0041af1e720bf2f2b214492ae4516d30761b2e092
+Size (fcitx5-rime-5.1.4.tar.xz) = 49508 bytes

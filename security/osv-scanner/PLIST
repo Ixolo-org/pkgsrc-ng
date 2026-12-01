@@ -1,0 +1,2 @@
+@comment $NetBSD: PLIST,v 1.4 2024/12/12 10:51:49 leot Exp $
+bin/osv-scanner

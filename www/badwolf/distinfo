@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.11 2025/12/14 09:14:44 wiz Exp $
+
+BLAKE2s (badwolf-1.4.0.tar.gz) = 825933f0dc71fd0ebdf7ab30961dafcdc27a58969e4204ff4efd65ed9417b394
+SHA512 (badwolf-1.4.0.tar.gz) = 5528572fab02b36727b90dce5ec758862c684777bef291c70b99bae0941debd20f717a7d50942152e3f7017c900a5c8fec8e825c86a18f499e7f35bb37c02d0c
+Size (badwolf-1.4.0.tar.gz) = 129205 bytes

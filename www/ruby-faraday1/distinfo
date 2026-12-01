@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.3.18.1 2026/10/20 22:57:35 maya Exp $
+
+BLAKE2s (faraday-1.10.6.gem) = 08ccf290c315039e4d5aee9f47a173047dcb6370c38aa41a1b98f43e281c0916
+SHA512 (faraday-1.10.6.gem) = 1e6f9851fbeab1f69475ebb8124a2b74495dcbbfe2f02b749684b3751650a1e550cf58dc4c91768a61f7e40a18757a1af987d679e46381304e96bcb82b6c7f98
+Size (faraday-1.10.6.gem) = 72704 bytes

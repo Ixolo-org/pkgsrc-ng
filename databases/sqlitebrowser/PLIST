@@ -1,5 +1,6 @@
-@comment $NetBSD: PLIST,v 1.2 2016/03/05 07:45:21 ryoon Exp $
+@comment $NetBSD: PLIST,v 1.4 2024/07/25 06:47:24 adam Exp $
 bin/sqlitebrowser
-share/appdata/sqlitebrowser.desktop.appdata.xml
 share/applications/sqlitebrowser.desktop
 share/icons/hicolor/256x256/apps/sqlitebrowser.png
+share/icons/hicolor/scalable/apps/sqlitebrowser.svg
+share/metainfo/sqlitebrowser.desktop.appdata.xml

@@ -1,17 +1,17 @@
-# $NetBSD: Makefile,v 1.53 2016/07/09 06:39:03 wiz Exp $
+# $NetBSD: Makefile,v 1.116 2026/09/02 19:04:37 wiz Exp $
 
 DISTNAME=	strigi-0.7.8
-PKGREVISION=	15
+PKGREVISION=	70
 CATEGORIES=	sysutils
-MASTER_SITES=	http://www.vandenoever.info/software/strigi/
+MASTER_SITES=	https://www.vandenoever.info/software/strigi/
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	markd@NetBSD.org
-HOMEPAGE=	http://strigi.sourceforge.net/
+HOMEPAGE=	https://strigi.sourceforge.net/
 COMMENT=	Small fast desktop searching program
 LICENSE=	gnu-lgpl-v2
 
-USE_LANGUAGES=	c c++
+USE_LANGUAGES=	c c++11
 USE_TOOLS+=	gmake pkg-config perl
 USE_CMAKE=	yes
 
@@ -34,12 +34,14 @@ LDFLAGS.Linux+=		-lclucene-shared
 CFLAGS.SunOS+=	-DCMAKE_HAVE_PTHREAD_CREATE
 LDFLAGS.SunOS+=	-mimpure-text -lrt -lsocket -lclucene-shared
 
-CMAKE_ARGS+=	-DENABLE_FFMPEG=OFF
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_EXIV2=OFF
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_FFMPEG=OFF
 .if !empty(RT_LIB_SCHED)
 # these use sched_setscheduler
-CMAKE_ARGS+=	-Dstrigidaemon_LIBS=${RT_LIB_SCHED}
-CMAKE_ARGS+=	-Dtest_LIBS=${RT_LIB_SCHED}
+CMAKE_CONFIGURE_ARGS+=	-Dstrigidaemon_LIBS=${RT_LIB_SCHED}
+CMAKE_CONFIGURE_ARGS+=	-Dtest_LIBS=${RT_LIB_SCHED}
 .endif
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_POLICY_VERSION_MINIMUM=3.5
 
 pre-configure:
 	${LN} -sf ${QTDIR}/bin/qmake ${BUILDLINK_DIR}/bin/
@@ -49,7 +51,6 @@ BUILDLINK_API_DEPENDS.libclucene+=	libclucene>=2.3.3.4
 .include "../../converters/libiconv/buildlink3.mk"
 .include "../../devel/cppunit/buildlink3.mk"
 .include "../../devel/zlib/buildlink3.mk"
-.include "../../graphics/exiv2/buildlink3.mk"
 .include "../../textproc/libclucene/buildlink3.mk"
 .include "../../textproc/libxml2/buildlink3.mk"
 .include "../../sysutils/dbus/buildlink3.mk"

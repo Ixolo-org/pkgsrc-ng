@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.13 2025/07/25 11:11:51 adam Exp $
+
+BLAKE2s (py_serializable-2.1.0.tar.gz) = ad7b0822eca9fb1eb35b50f8f64acdf647cb185d92964c84687538350bef2750
+SHA512 (py_serializable-2.1.0.tar.gz) = 9adb4db11c8a0338a64bd4da9846253e833ae862a5000212125f035e3b96260887d67dd923eb6462049ea9f72994944d71d49733ecab44bdc64a9054130558bc
+Size (py_serializable-2.1.0.tar.gz) = 52368 bytes

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 20:45:07 agc Exp $
+$NetBSD: distinfo,v 1.6 2022/10/12 22:31:26 markd Exp $
 
-SHA1 (tex-librebaskerville-31741/librebaskerville.doc.tar.xz) = e6e87fc3ec79b8eddbc0f00db725c980a46bcee7
-RMD160 (tex-librebaskerville-31741/librebaskerville.doc.tar.xz) = 8bca281ae4212ef32fe15fb98f1e526ee37e0b3f
-SHA512 (tex-librebaskerville-31741/librebaskerville.doc.tar.xz) = 8efcff9578896d44cea0768c9a6e62de93ab4e05cce6053877880114f63d9201d3f0ea9023dcd2c05b38058cc50ac209827fc73d2ce2c7ffbc1ac4d909997709
-Size (tex-librebaskerville-31741/librebaskerville.doc.tar.xz) = 35468 bytes
+BLAKE2s (librebaskerville.doc.r64421.tar.xz) = 0c368cb7b3e9e1ed4dc5b1df6f0c2600bb41f28f90158c5acae7f622f6ff31fe
+SHA512 (librebaskerville.doc.r64421.tar.xz) = 9cfecbbfea90ff99af78bac088674061c7123ea046aa42da806fc09d6fe5e88c94fbaa3053bf87b563e55f514eda5cda108d5bf6b096253e79fa0d09567221ee
+Size (librebaskerville.doc.r64421.tar.xz) = 33184 bytes

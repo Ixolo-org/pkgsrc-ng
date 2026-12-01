@@ -1,28 +1,30 @@
-# $NetBSD: Makefile,v 1.47 2016/07/09 06:39:05 wiz Exp $
+# $NetBSD: Makefile,v 1.70 2026/09/02 19:04:42 wiz Exp $
 
-DISTNAME=	grep-2.24
-PKGREVISION=	1
+DISTNAME=	grep-3.12
+PKGREVISION=	2
 CATEGORIES=	textproc
 MASTER_SITES=	${MASTER_SITE_GNU:=grep/}
 EXTRACT_SUFX=	.tar.xz
 
-MAINTAINER=	bouyer@NetBSD.org
-HOMEPAGE=	http://www.gnu.org/software/grep/grep.html
+MAINTAINER=	pkgsrc-users@pkgsrc.org
+HOMEPAGE=	https://www.gnu.org/software/grep/grep.html
 COMMENT=	GNU grep
 LICENSE=	gnu-gpl-v3 # or later
 
 USE_PKGLOCALEDIR=	yes
-USE_TOOLS+=		makeinfo msgfmt
+USE_TOOLS+=		bash makeinfo msgfmt
 GNU_CONFIGURE=		yes
-CONFIGURE_ARGS+=	--disable-perl-regexp
+CONFIGURE_ARGS+=	--enable-perl-regexp
 CONFIGURE_ARGS+=	--program-prefix=g
 CONFIGURE_ENV+=		MKDIR_P=${INSTALL_DATA_DIR:Q}
+CONFIGURE_ENV+=		PERL= # none
 INFO_FILES=		yes
 TEXINFO_REQD=		4.0
 
 INSTALLATION_DIRS=	${PKGGNUDIR}bin ${PKGGNUDIR}${PKGMANDIR}/man1
 
 .include "../../mk/bsd.prefs.mk"
+.include "options.mk"
 
 .if ${OS_VARIANT} == "SCOOSR5"
 # SCO OpenServer 5.0.7/3.2's pthread is builtin GNU pth.
@@ -38,5 +40,5 @@ post-install:
 	${LN} -sf ${PREFIX}/${g} ${DESTDIR}${PREFIX}/${n}
 .endfor
 
-.include "../../devel/gettext-lib/buildlink3.mk"
+.include "../../devel/pcre2/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

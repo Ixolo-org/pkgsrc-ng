@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2016/06/16 04:06:08 markd Exp $
+$NetBSD: distinfo,v 1.13 2026/03/26 08:07:47 markd Exp $
 
-SHA1 (tex-hyphen-russian-40340/hyphen-russian.tar.xz) = 5f723a7b9d49c2808db129956af670a52090d38f
-RMD160 (tex-hyphen-russian-40340/hyphen-russian.tar.xz) = 08c522124ca5ea81b22cfc5c7e93741beef0f2ec
-SHA512 (tex-hyphen-russian-40340/hyphen-russian.tar.xz) = 3a63fbda19e177edd316bd92520dba62caab08fb2208d8fcd99c0ed2e8872f6d63133f0010f5d5f0b021a5f636da708b6bbac1ff006abb293c49078ffa3ae2e2
-Size (tex-hyphen-russian-40340/hyphen-russian.tar.xz) = 34548 bytes
+BLAKE2s (hyphen-russian.r78069.tar.xz) = a39381939021c20a14394ccc0b2c6a3d07ca59ecd5ef43a7cadb8da7e5aeb894
+SHA512 (hyphen-russian.r78069.tar.xz) = e117b8f6d33bc8dcb0af3c77c55c4ea9c8ec3918c2eaf1be7cf1f81f89d5ad9757ddb000c7f4900e5dad71d548395aeda2e410396a69a695505c9e14c0029e5c
+Size (hyphen-russian.r78069.tar.xz) = 34300 bytes

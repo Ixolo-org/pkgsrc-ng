@@ -1,6 +1,6 @@
-$NetBSD: distinfo,v 1.16 2016/09/19 11:56:10 fhajny Exp $
+$NetBSD: distinfo,v 1.30 2026/02/19 08:21:09 wiz Exp $
 
-SHA1 (python-driver-3.7.0.tar.gz) = 1d4c9897efa4d28ba810b9a372ac195a2373fefc
-RMD160 (python-driver-3.7.0.tar.gz) = e535e0a04e034854bedef206d2d269f903c972af
-SHA512 (python-driver-3.7.0.tar.gz) = 59fae3628ab888ac819a9e11a57bf208230c05ad0333ed934f5c0fc8040d36b48c2878e0acb7ec707a8b09df4f2743b4a12a4e6248e46c09a0e24a89aebe4e6a
-Size (python-driver-3.7.0.tar.gz) = 513296 bytes
+BLAKE2s (python-driver-3.29.3.tar.gz) = 4969401c300d545d5281a077b6c0ce2812ea16fe87f73be8dea4e4b831e0ee3b
+SHA512 (python-driver-3.29.3.tar.gz) = 0db384c021c033af6a5afb34f04ac4f58a2c677415679a895bff6ab53734c74f6b404dd2221065835d838689219fcd28e6c0d6e8c90148aff74e8cd49178fb86
+Size (python-driver-3.29.3.tar.gz) = 793850 bytes
+SHA1 (patch-setup.py) = 11cb383bd6b2a0d826296d22ba995a9a4f6d2b2c

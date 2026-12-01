@@ -1,31 +1,23 @@
-# $NetBSD: Makefile,v 1.2 2014/09/27 10:11:20 jperkin Exp $
+# $NetBSD: Makefile,v 1.5 2023/09/01 10:06:35 nia Exp $
 
-DISTNAME=	HElib-20130501
+DISTNAME=	HElib-1.0.1
 CATEGORIES=	security
-MASTER_SITES=	${MASTER_SITE_LOCAL}
-EXTRACT_SUFX=	.zip
+MASTER_SITES=	${MASTER_SITE_GITHUB:=homenc/}
+GITHUB_TAG=	v${PKGVERSION_NOREV}
 
 MAINTAINER=	agc@NetBSD.org
-HOMEPAGE=	http://github.com/shaih/HElib/
+HOMEPAGE=	https://github.com/homenc/HElib/
 COMMENT=	Homeomorphic Encryption library
-LICENSE=	gnu-gpl-v2
+LICENSE=	apache-2.0
 
-WRKSRC=		${WRKDIR}/HElib-master/src
+WRKSRC=		${WRKDIR}/${DISTNAME}/src
 
-USE_LANGUAGES+=	c++
-USE_TOOLS+=	gmake
+USE_CMAKE=	yes
+USE_LANGUAGES+=	c c++
 
-TEST_TARGET=	check
-
-AUTO_MKDIRS=	yes
-
-pre-patch:
-	for f in ${WRKSRC}/Makefile ${WRKSRC}/NumbTh.h; do	\
-		${TR} -d '\r' < $${f} > $${f}.new;		\
-		${MV} $${f}.new $${f};				\
-	done
+FORCE_CXX_STD+=		c++14
+USE_CXX_FEATURES+=	c++14
 
 .include "../../devel/gmp/buildlink3.mk"
 .include "../../math/ntl/buildlink3.mk"
-
 .include "../../mk/bsd.pkg.mk"

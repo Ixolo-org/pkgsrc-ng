@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.3 2016/06/16 04:06:18 markd Exp $
+$NetBSD: distinfo,v 1.8 2021/10/26 11:15:07 nia Exp $
 
-SHA1 (tex-xcjk2uni-41121/xcjk2uni.tar.xz) = 99922981811d5481e90cb521f4cabe18ee2084ac
-RMD160 (tex-xcjk2uni-41121/xcjk2uni.tar.xz) = baf48866d47595804e0a6a5981d0ed8971730d4e
-SHA512 (tex-xcjk2uni-41121/xcjk2uni.tar.xz) = 2228187004d769886cc228d3b0134e56e98ca6679f04f1b48fd133d56118752258e90566b6f330240e5a62c35cd46027aba56b40114988b24f1b3f487be97cba
-Size (tex-xcjk2uni-41121/xcjk2uni.tar.xz) = 212240 bytes
+BLAKE2s (xcjk2uni.r54958.tar.xz) = a6939ff6a34f9c595838df89395ca636ee5b8d8b93a7ac03edc57f733438ee28
+SHA512 (xcjk2uni.r54958.tar.xz) = db0be3360dc3d6373866c9d27900f8dba9353bcf92d219f9f0b82532e2855210230a06b87d1ab6eef7e1f96c54e46884e6827395affb9375120b7cf8d2fbb99b
+Size (xcjk2uni.r54958.tar.xz) = 200052 bytes

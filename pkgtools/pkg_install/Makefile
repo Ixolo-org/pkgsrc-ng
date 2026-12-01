@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.218 2016/06/21 12:23:01 joerg Exp $
+# $NetBSD: Makefile,v 1.245 2025/07/01 12:16:14 jperkin Exp $
 
 # Notes to package maintainers:
 #
@@ -7,15 +7,16 @@
 # change in the pkg_* tools that pkgsrc relies on for proper operation.
 
 PKGNAME=		pkg_install-${VERSION}
-PKGREVISION=		1
 CATEGORIES=		pkgtools
 
 MAINTAINER=		agc@NetBSD.org
-HOMEPAGE=		http://www.pkgsrc.org/
+HOMEPAGE=		https://www.pkgsrc.org/
 COMMENT=		Package management and administration tools for pkgsrc
 LICENSE=		modified-bsd
 
-BOOTSTRAP_PKG=	yes
+POLICY_UPDATE_LIMITED=	bootstrap
+
+BOOTSTRAP_PKG=		yes
 SKIP_LICENSE_CHECK=	yes
 
 CONFLICTS+=		audit-packages-[0-9]*
@@ -31,7 +32,7 @@ NBCOMPAT_CONFIGURE_ARGS+=	--enable-bsd-getopt --enable-db
 SKIP_AUDIT_PACKAGES=	yes
 NO_PKGTOOLS_REQD_CHECK=	yes
 PKG_PRESERVE=		yes
-CHECK_PERMS=		no
+CHECK_PERMS_SKIP=	*
 
 # These are needed to solve a chicken-and-egg problem where pkgsrc uses
 # newer features of pkg_install, but older NetBSD installations won't
@@ -81,19 +82,18 @@ MAKE_ENV+=		PKGSRC_MACHINE_ARCH=${MACHINE_ARCH}
 MAKE_ENV+=		OPSYS=${OPSYS}
 MAKE_ENV+=		CATMAN_SECTION_SUFFIX=${CATMAN_SECTION_SUFFIX:Q}
 MAKE_ENV+=		MANINSTALL=${MANINSTALL:Q}
+MAKE_ENV+=		SED=${SED:Q}
 
-PKG_DBDIR?=		/var/db/pkg
+PKG_DBDIR?=		${PREFIX}/pkgdb
 EGDIR=			${PREFIX}/share/examples/pkg_install
 
 PLIST_SUBST+=		PKG_DBDIR=${PKG_DBDIR}
 
-DEINSTALL_SRC=		# empty
+DEINSTALL_SRC=		${PKGDIR}/DEINSTALL
 INSTALL_SRC=		${PKGDIR}/INSTALL
 FILES_SUBST+=		PKG_DBDIR=${PKG_DBDIR}			\
 			PKG_TOOLS_BIN=${PKG_TOOLS_BIN:Q}	\
 			MKDIR=${MKDIR:Q}
-MESSAGE_SUBST+=		PKGVULNDIR=${PKG_DBDIR}			\
-			EGDIR=${EGDIR}
 
 .include "../../mk/compiler.mk"
 
@@ -104,8 +104,8 @@ MAKE_FLAGS+=		ACTIVE_CC=clang
 VERSION!=		${AWK} '/PKGTOOLS_VERSION/ {print $$3}' \
 			${FILESDIR}/lib/version.h
 
-# raw format appeared in libarchive 2.8.
-BUILDLINK_API_DEPENDS.libarchive+=	libarchive>=2.8.0
+# Requires 3.x filter API and bugfixes.
+BUILDLINK_API_DEPENDS.libarchive+=	libarchive>=3.3.1
 
 .include "../../archivers/bzip2/builtin.mk"
 .include "../../archivers/xz/builtin.mk"
@@ -114,12 +114,6 @@ BUILDLINK_API_DEPENDS.libarchive+=	libarchive>=2.8.0
 .include "../../security/openssl/builtin.mk"
 
 .include "options.mk"
-
-.if !empty(USE_BUILTIN.openssl:M[yY][eE][sS])
-CONFIGURE_ARGS+=	--with-ssl
-
-.include "../../security/openssl/buildlink3.mk"
-.endif
 
 .if empty(USE_BUILTIN.bzip2:M[yY][eE][sS]) || \
     empty(USE_BUILTIN.zlib:M[yY][eE][sS])
@@ -144,12 +138,6 @@ LDFLAGS+=	-L${WRKDIR}/zlib
 CPPFLAGS+=	-I${WRKDIR}/libarchive/libarchive
 LDFLAGS+=	-L${WRKDIR}/libarchive/.libs
 
-# Until we support pkgsrc openssl at bootstrap time, disable it completely
-# if asked to avoid the builtin.
-.  if empty(USE_BUILTIN.openssl:M[Yy][Ee][Ss])
-LIBARCHIVE_CONFIGURE_ARGS+=	--without-openssl
-.  endif
-
 # Only use XZ if we actually have builtin support for it. Some systems
 # install the header, but without usable library or prefer to not use
 # the system version, so give them some control.
@@ -158,8 +146,8 @@ LIBARCHIVE_CONFIGURE_ARGS+=	--without-lzma
 .  endif
 
 LIBARCHIVE_LIBS=	${SED} -n -e 's/^Libs.private://p' \
-    ${WRKDIR}/libarchive/build/pkgconfig/libarchive.pc 2>/dev/null || echo
-LIBS+=		${LIBARCHIVE_LIBS:sh}
+			${WRKDIR}/libarchive/build/pkgconfig/libarchive.pc 2>/dev/null || echo
+LIBS+=			${LIBARCHIVE_LIBS:sh}
 
 CONFIG_GUESS_OVERRIDE+=	${WRKDIR}/libarchive/build/autoconf/config.guess \
 			${WRKSRC}/config.guess
@@ -181,11 +169,19 @@ pre-configure: config-guess-override config-sub-override
 CPPFLAGS+=	-I${WRKDIR}/libfetch
 LDFLAGS+=	-L${WRKDIR}/libfetch
 # Avoid duplicate and conflicting headers, pull in any we need
-# directly with <netpgpgverify/*.h>
+# directly with <netpgpg/*.h>
 CPPFLAGS+=	-I${WRKDIR}
-LDFLAGS+=	-L${WRKDIR}/netpgpverify
+LDFLAGS+=	-L${WRKDIR}/netpgp
 
 CONFIGURE_ENV+=	LIBS=${LIBS:Q}
+
+# XXX: libnbcompat provides this function, so libarchive configure thinks it
+# is available, but does not use nbcompat headers and thus falls foul of GCC
+# 14 implicit declaration checks later on.
+#
+# TODO: provide a sane environment for each inplace build, this is just
+# papering over cracks, libarchive should not be using libnbcompat at all.
+CONFIGURE_ENV.SunOS+=	ac_cv_func_lchmod=no
 
 do-extract:
 	@${CP} -R ${FILESDIR} ${WRKSRC}
@@ -199,7 +195,7 @@ do-extract:
 	@${CP} -R ${FILESDIR.libarchive} ${WRKDIR}/libarchive
 .endif
 	@${CP} -R ${FILESDIR.libfetch} ${WRKDIR}/libfetch
-	@${CP} -R ${FILESDIR.netpgpverify} ${WRKDIR}/netpgpverify
+	@${CP} -R ${FILESDIR.netpgpverify} ${WRKDIR}/netpgp
 
 pre-configure:
 .if empty(USE_BUILTIN.bzip2:M[yY][eE][sS])
@@ -211,11 +207,11 @@ pre-configure:
 .if empty(USE_BUILTIN.libarchive:M[yY][eE][sS])
 	cd ${WRKDIR}/libarchive && ${SETENV} ${_CONFIGURE_SCRIPT_ENV}	\
 		${CONFIG_SHELL} ${CONFIG_SHELL_FLAGS} ./configure	\
-		--disable-bsdcpio --disable-bsdtar --disable-shared	\
-		--disable-dependency-tracking --without-expat		\
-		--disable-maintainer-mode \
-		--without-iconv --without-lzo2 --without-nettle		\
-		--without-xml2	\
+		--disable-bsdcat --disable-bsdcpio --disable-bsdtar	\
+		--disable-bsdunzip --disable-shared			\
+		--disable-dependency-tracking --disable-maintainer-mode	\
+		--without-expat --without-xml2 --without-lz4 --without-lzo2 \
+		--without-iconv --without-nettle --without-zstd --without-cng \
 		${LIBARCHIVE_CONFIGURE_ARGS}
 	cd ${WRKDIR}/libarchive && ${BUILD_MAKE_CMD}
 .endif
@@ -223,9 +219,7 @@ pre-configure:
 		${SETENV} ${MAKE_ENV} ${BSD_MAKE_ENV}			\
 		${MAKE_PROGRAM} ${MAKE_FLAGS} ${BUILD_MAKE_FLAGS}	\
 			-f ${MAKE_FILE} depend all
-	cd ${WRKDIR}/netpgpverify &&					\
-	${SED} -e '/zlib/d' Makefile.lib.in >Makefile.in &&		\
-	${RM} -f bzlib.h zlib.h &&					\
+	cd ${WRKDIR}/netpgp && ${CP} Makefile.lib.in Makefile.in &&	\
 	${CONFIG_SHELL} ${CONFIG_SHELL_FLAGS} ./configure &&		\
 	${SETENV} ${MAKE_ENV} ${BSD_MAKE_ENV} ${MAKE_PROGRAM}		\
 		${MAKE_FLAGS} ${BUILD_MAKE_FLAGS} -f ${MAKE_FILE} all
@@ -243,10 +237,10 @@ update-catpages:
 	for f in lib/pkgsrc.7 add/pkg_add.1 admin/pkg_admin.1 \
 	    create/pkg_create.1 delete/pkg_delete.1 info/pkg_info.1 \
 	    lib/pkg_summary.5 lib/pkgsrc.7; do \
-		nroff -mdoc ${FILESDIR}/$$f > \
+	    mandoc -I os=pkgsrc -Tascii ${FILESDIR}/$$f > \
 		    ${FILESDIR}/$${f%%.[157]}.cat; \
 	done
-	nroff -mdoc ${FILESDIR}/lib/pkg_install.conf.5.in > \
+	mandoc -I os=pkgsrc -Tascii ${FILESDIR}/lib/pkg_install.conf.5.in > \
 	    ${FILESDIR}/lib/pkg_install.conf.cat.in
 
 .include "../../mk/bsd.pkg.mk"

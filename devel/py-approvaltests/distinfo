@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.62 2023/07/02 18:32:46 schmonz Exp $
+
+BLAKE2s (approvaltests-8.3.1.tar.gz) = f56c1101d566024786d575b97acf07231ce445d34808551ae7a33f2676820272
+SHA512 (approvaltests-8.3.1.tar.gz) = 37757cb4e05bec7b18b9eff0a2b5f45a941c23556a911a3b4e9e5820479d7325ea0f14ac892126963016c6cac2f0f30d9c2e2c9d8a7e2c0e0de1861ce7ab65c1
+Size (approvaltests-8.3.1.tar.gz) = 36163 bytes

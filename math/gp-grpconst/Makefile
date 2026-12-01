@@ -1,15 +1,14 @@
-# $NetBSD: Makefile,v 1.14 2014/10/09 13:44:49 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.16 2021/04/24 00:16:04 wiz Exp $
 
 DISTNAME=	grpconst
 PKGNAME=	gp-grpconst-2.0
 PKGREVISION=	1
 CATEGORIES=	math
-MASTER_SITES=	ftp://ftp-gap.dcs.st-and.ac.uk/pub/gap/gap4/share/
+#MASTER_SITES=	ftp://ftp-gap.dcs.st-and.ac.uk/pub/gap/gap4/share/
 EXTRACT_SUFX=	.zoo
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.gap-system.org/Share/grpconst.html
+#HOMEPAGE=	http://www.gap-system.org/Share/grpconst.html
 COMMENT=	GAP package for finding isomorphism classes of finite groups
 
 WRKSRC=		${WRKDIR}/grpconst

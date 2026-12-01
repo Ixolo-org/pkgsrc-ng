@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.11 2025/08/26 10:33:55 adam Exp $
+
+BLAKE2s (pylint_plugin_utils-0.9.0.tar.gz) = a6c6cd64581344ccf218ad3419c3fb3566f6d7a4fe6a44b1ce9bc8d984e3ebcc
+SHA512 (pylint_plugin_utils-0.9.0.tar.gz) = 7de45b741094dde7bbde79cb873883b0d971d1ed4da43766f51ee17baaf3ce0e10d6224a0809d242338609f3afe08152ce109f92c05d68532a51d66daacab1d8
+Size (pylint_plugin_utils-0.9.0.tar.gz) = 10474 bytes

@@ -1,12 +1,12 @@
-# $NetBSD: buildlink3.mk,v 1.4 2016/03/05 11:27:58 jperkin Exp $
+# $NetBSD: buildlink3.mk,v 1.42 2026/05/14 16:42:25 ryoon Exp $
 
 BUILDLINK_TREE+=	enlightenment
 
 .if !defined(ENLIGHTENMENT_BUILDLINK3_MK)
 ENLIGHTENMENT_BUILDLINK3_MK:=
 
-BUILDLINK_API_DEPENDS.enlightenment+=	enlightenment>=0.17.3
-BUILDLINK_ABI_DEPENDS.enlightenment?=	enlightenment>=0.17.3nb7
+BUILDLINK_API_DEPENDS.enlightenment+=	enlightenment>=0.17.6
+BUILDLINK_ABI_DEPENDS.enlightenment?=	enlightenment>=0.17.6nb24
 BUILDLINK_PKGSRCDIR.enlightenment?=	../../x11/enlightenment
 
 .include "../../devel/ecore/buildlink3.mk"

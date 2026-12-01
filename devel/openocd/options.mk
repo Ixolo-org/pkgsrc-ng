@@ -1,7 +1,7 @@
-# $NetBSD: options.mk,v 1.1 2015/04/04 00:26:42 rodent Exp $
+# $NetBSD: options.mk,v 1.5 2023/05/17 15:29:13 nikita Exp $
 
 PKG_OPTIONS_VAR=	PKG_OPTIONS.openocd
-PKG_SUPPORTED_OPTIONS=	libhidapi libusb libusb1
+PKG_SUPPORTED_OPTIONS=	libhidapi libusb libusb1 libftdi1 capstone
 PKG_SUGGESTED_OPTIONS+=	${PKG_SUPPORTED_OPTIONS}
 PLIST_VARS+=		libusb1
 
@@ -9,17 +9,21 @@ PLIST_VARS+=		libusb1
 
 .if !empty(PKG_OPTIONS:Mlibhidapi)
 .include "../../comms/libhidapi/buildlink3.mk"
-HIDAPI_CFLAGS=		-I${BUILDLINK_PREFIX.libhidapi}/include/hidapi
-HIDAPI_LIBS=		-L/usr/pkgsrc/pkg/lib -Wl,-R/usr/pkgsrc/pkg/lib -lhidapi
-CONFIGURE_ENV+=		HIDAPI_CFLAGS=${HIDAPI_CFLAGS:Q}
-CONFIGURE_ENV+=		HIDAPI_LIBS=${HIDAPI_LIBS:Q}
 .endif
 
 .if !empty(PKG_OPTIONS:Mlibusb)
-.include "../../devel/libusb/buildlink3.mk"
+.include "../../mk/libusb.buildlink3.mk"
 .endif
 
 .if !empty(PKG_OPTIONS:Mlibusb1)
 .include "../../devel/libusb1/buildlink3.mk"
 PLIST.libusb1=		yes
+.endif
+
+.if !empty(PKG_OPTIONS:Mlibftdi1)
+.include "../../devel/libftdi1/buildlink3.mk"
+.endif
+
+.if !empty(PKG_OPTIONS:Mcapstone)
+.include "../../devel/capstone/buildlink3.mk"
 .endif

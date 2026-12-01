@@ -1,0 +1,14 @@
+@comment $NetBSD: PLIST,v 1.13 2026/04/13 12:44:47 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/entry_points.txt
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE.txt
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/certbot_nginx/__init__.py
+${PYSITELIB}/certbot_nginx/__init__.pyc
+${PYSITELIB}/certbot_nginx/__init__.pyo
+${PYSITELIB}/certbot_nginx/_internal/entrypoint.py
+${PYSITELIB}/certbot_nginx/_internal/entrypoint.pyc
+${PYSITELIB}/certbot_nginx/_internal/entrypoint.pyo
+${PYSITELIB}/certbot_nginx/py.typed

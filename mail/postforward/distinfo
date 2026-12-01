@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2023/11/23 19:03:48 bsiegert Exp $
+
+BLAKE2s (postforward-1.1.1.tar.gz) = b1bca72cb1d51423da6be7c9711d4151d30c8f5b2c19407ebcea539edab77577
+SHA512 (postforward-1.1.1.tar.gz) = 1f29e1731ef9fd1292f932a8e195577ce238f69c2e6ae1ffac81a577607fda98563b454564841011ce077cc8453e5ad78d2ab904fdf0fea67c15a69f6b2a3d92
+Size (postforward-1.1.1.tar.gz) = 6086 bytes

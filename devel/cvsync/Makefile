@@ -1,17 +1,16 @@
-# $NetBSD: Makefile,v 1.96 2016/03/05 11:28:21 jperkin Exp $
-#
+# $NetBSD: Makefile,v 1.102 2025/03/31 14:13:21 wiz Exp $
 
 DISTNAME=	cvsync-0.24.19
-PKGREVISION=	9
+PKGREVISION=	11
 CATEGORIES=	devel scm
-MASTER_SITES=	ftp://ftp.cvsync.org/pub/cvsync/
+MASTER_SITES=	# ftp://ftp.cvsync.org/pub/cvsync/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.cvsync.org/
+HOMEPAGE=	https://www.cvsync.org/
 COMMENT=	Portable incremental cvs repository syncer
 
-USE_TOOLS+=	gmake
-USE_LANGUAGES=	c99
+USE_TOOLS+=		gmake
+USE_LANGUAGES=		c99
 INSTALLATION_DIRS=	bin ${PKGMANDIR}/man1 share/examples/cvsync
 
 MAKE_ENV+=	BINOWN=${BINOWN:Q} BINGRP=${BINGRP:Q} BINMODE=${BINMODE:Q}
@@ -29,7 +28,7 @@ CONF_FILES+=	${EGDIR}/cvsync.conf ${PKG_SYSCONFDIR}/cvsync.conf
 
 PKG_OPTIONS_VAR=	PKG_OPTIONS.cvsync
 PKG_SUPPORTED_OPTIONS=	libgcrypt mhash openssl
-.if ${OPSYS} == "AIX" || ${OPSYS} == "BSDOS" || ${OPSYS} == "Darwin" || \
+.if ${OPSYS} == "AIX" || ${OPSYS} == "Darwin" || \
 	${OPSYS} == "Linux" || ${OPSYS} == "SunOS"
 PKG_SUGGESTED_OPTIONS=	openssl
 .else

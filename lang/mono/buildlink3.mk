@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.53 2016/04/11 19:01:35 ryoon Exp $
+# $NetBSD: buildlink3.mk,v 1.80 2026/01/07 08:47:38 wiz Exp $
 
 BUILDLINK_TREE+=	mono
 
@@ -6,9 +6,9 @@ BUILDLINK_TREE+=	mono
 MONO_BUILDLINK3_MK:=
 
 BUILDLINK_API_DEPENDS.mono+=	mono>=4
-BUILDLINK_ABI_DEPENDS.mono?=	mono>=4.0.4.1nb3
+BUILDLINK_ABI_DEPENDS.mono+=	mono>=6.12.0.199nb6
 BUILDLINK_PKGSRCDIR.mono?=	../../lang/mono
-ALL_ENV+=			MONO_SHARED_DIR=${WRKDIR:Q}
+ALL_ENV+=			MONO_SHARED_DIR=${WRKDIR}
 BUILDLINK_CONTENTS_FILTER.mono=	${EGREP} '(^include/|^lib/)'
 
 .include "../../textproc/icu/buildlink3.mk"

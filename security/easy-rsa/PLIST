@@ -1,0 +1,19 @@
+@comment $NetBSD: PLIST,v 1.4 2023/06/07 11:10:38 leot Exp $
+bin/easyrsa
+share/doc/easyrsa/COPYING.md
+share/doc/easyrsa/EasyRSA-Advanced.md
+share/doc/easyrsa/EasyRSA-Contributing.md
+share/doc/easyrsa/EasyRSA-Readme.md
+share/doc/easyrsa/EasyRSA-Renew-and-Revoke.md
+share/doc/easyrsa/EasyRSA-Upgrade-Notes.md
+share/doc/easyrsa/Hacking.md
+share/doc/easyrsa/Intro-To-PKI.md
+share/doc/easyrsa/README.md
+share/doc/easyrsa/README.quickstart.md
+share/examples/easyrsa/openssl-easyrsa.cnf
+share/examples/easyrsa/vars
+share/examples/easyrsa/x509-types/COMMON
+share/examples/easyrsa/x509-types/ca
+share/examples/easyrsa/x509-types/client
+share/examples/easyrsa/x509-types/code-signing
+share/examples/easyrsa/x509-types/server

@@ -1,69 +1,72 @@
-# $NetBSD: Makefile,v 1.12 2016/09/21 13:16:06 bouyer Exp $
-#
+# $NetBSD: Makefile,v 1.124 2026/09/02 19:01:04 wiz Exp $
 
-V=		4.0.4
+V=		8.0.9
 DISTNAME=	kicad-${V}
-PKGREVISION=	1
+PKGREVISION=	8
 CATEGORIES=	cad
-MASTER_SITES=	https://launchpad.net/kicad/4.0/${V}/+download/
-EXTRACT_SUFX=	.tar.xz
+MASTER_SITES=	${MASTER_SITE_GITLAB:=kicad/code/}
+GITLAB_PROJECT=	kicad
+GITLAB_RELEASE=	${V}
+EXTRACT_SUFX=	.tar.bz2
 
-MAINTAINER=	bouyer@NetBSD.org
-HOMEPAGE=	http://www.kicad-pcb.org/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://www.kicad.org/
 COMMENT=	Schematic and PCB CAD software (stable branch)
-LICENSE=	gnu-gpl-v2
+LICENSE=	gnu-gpl-v3
 
+TOOL_DEPENDS+=	swig4-[0-9]*:../../devel/swig4
+DEPENDS+=	git-base-[0-9]*:../../devel/git-base
+
+USE_CXX_FEATURES=	charconv filesystem c++17
 USE_PKGLOCALEDIR=	yes
 USE_LANGUAGES=		c c++
-USE_CMAKE=		yes
+USE_TOOLS+=		pkg-config msgfmt msgmerge xgettext
 
-CMAKE_ARGS+=		-DKICAD_REPO_NAME=stable -DKICAD_BUILD_VERSION=${V}
-CMAKE_ARGS+=		-DCMAKE_BUILD_TYPE=Release -DKICAD_SKIP_BOOST=ON
+CMAKE_CONFIGURE_ARGS+=		-DCMAKE_BUILD_TYPE=Release
+CMAKE_CONFIGURE_ARGS+=		-DKICAD_SCRIPTING_WXPYTHON=OFF
+CMAKE_CONFIGURE_ARGS+=		-DKICAD_BUILD_I18N=ON
 
-CMAKE_MODULE_PATH_OVERRIDE = \
-			bitmaps_png/CMakeLists.txt \
-			new/CMakeLists.txt \
-			tools/CMakeLists.txt
-
-SUBST_CLASSES+=		macosx
-SUBST_STAGE.macosx=	pre-configure
-SUBST_MESSAGE.macosx=	Eliminating Mac OS X build specific for ${PKGNAME}
-SUBST_FILES.macosx=	cvpcb/CMakeLists.txt \
-			eeschema/CMakeLists.txt \
-			gerbview/CMakeLists.txt \
-			kicad/CMakeLists.txt \
-			pagelayout_editor/CMakeLists.txt \
-			pcbnew/CMakeLists.txt \
-			pcb_calculator/CMakeLists.txt
-SUBST_SED.macosx=	-e 's/[[:<:]]MACOSX_BUNDLE[[:>:]]//'
-
-.include "../../mk/bsd.prefs.mk"
-
-# PR 48980: no fabsl on netbsd-5
-.if !empty(MACHINE_PLATFORM:MNetBSD-5.*)
-SUBST_CLASSES+=		netbsd5
-SUBST_STAGE.netbsd5=	pre-patch
-SUBST_MESSAGE.netbsd5=	Substituting fabs() for fabsl() for NetBSD-5
-SUBST_FILES.netbsd5=	pcbnew/legacy_plugin.cpp        \
-			tools/test-nm-biu-to-ascii-mm-round-tripping.cpp
-SUBST_SED.netbsd5=	-e 's/fabsl/fabs/g'
+# KICAD_USE_EGL must be defined if wxWidgets was compiled with EGL canvas.
+.include "../../graphics/MesaLib/features.mk"
+.if !empty(MESALIB_SUPPORTS_EGL:Myes)
+CMAKE_CONFIGURE_ARGS+=		-DKICAD_USE_EGL=ON
+.else
+CMAKE_CONFIGURE_ARGS+=		-DKICAD_USE_EGL=OFF
 .endif
 
-.include "../../mk/compiler.mk"
-.if !empty(PKGSRC_COMPILER:Mclang)
-CXXFLAGS+=	-Wno-error=non-pod-varargs
-.endif
-CXXFLAGS+=	-std=c++11
+PY_PATCHPLIST=		yes
 
-.include "../../devel/swig/buildlink3.mk"
+PYTHON_VERSIONS_INCOMPATIBLE=	314 # Fails to find Python libs
+
+# The package tries to build a native .app bundle. This doesn't work
+# in pkgsrc context because they don't support DESTDIR installation,
+# which is a requirement in pkgsrc. It also tries to use native Python
+# frameworks, but has to use pkgsrc's. Getting this to build requires 15
+# additional patches. Ping if you you want the patches.
+# I didn't commit them yet because it segfaults. -tnn 20220102
+NOT_FOR_PLATFORM+=	Darwin-*-*
+
+.include "options.mk"
+
+.include "../../cad/occt/buildlink3.mk"
+.include "../../databases/unixodbc/buildlink3.mk"
 .include "../../devel/boost-libs/buildlink3.mk"
-.include "../../devel/cmake/buildlink3.mk"
+.include "../../devel/cmake/build.mk"
+.include "../../devel/gettext-tools/msgfmt-desktop.mk"
+.include "../../devel/libgit2/buildlink3.mk"
 .include "../../devel/zlib/buildlink3.mk"
-.include "../../graphics/Mesa/buildlink3.mk"
-.include "../../graphics/glew/buildlink3.mk"
+.include "../../graphics/MesaLib/buildlink3.mk"
 .include "../../graphics/cairo/buildlink3.mk"
-.include "../../x11/wxGTK30/buildlink3.mk"
-.include "../../sysutils/desktop-file-utils/desktopdb.mk"
+.include "../../graphics/glew/buildlink3.mk"
+BUILDLINK_API_DEPENDS.glm+=	glm>=0.9.9.8
+.include "../../graphics/glm/buildlink3.mk"
+.include "../../graphics/glu/buildlink3.mk"
 .include "../../graphics/hicolor-icon-theme/buildlink3.mk"
-.include "../../mk/bsd.prefs.mk"
+.include "../../lang/python/extension.mk"
+.include "../../security/libsecret/buildlink3.mk"
+.include "../../sysutils/desktop-file-utils/desktopdb.mk"
+.include "../../www/curl/buildlink3.mk"
+.include "../../x11/wxGTK32/buildlink3.mk"
+# needs 64-bit CAS for std::atomic<size_t>
+.include "../../mk/atomic64.mk"
 .include "../../mk/bsd.pkg.mk"

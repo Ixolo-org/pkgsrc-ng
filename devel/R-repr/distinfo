@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.12 2024/10/20 01:29:10 mef Exp $
+
+BLAKE2s (R/repr_1.1.7.tar.gz) = 918f3a515b03a96db4c8512e61cc7a6d6d008e1d2398e9855d636d76f790f3e8
+SHA512 (R/repr_1.1.7.tar.gz) = f210e8a262da4f99c8fce7b4d262ec5e48e21338cc18b7f2eb5f89d59cb9dcaa3c3139ad988421c03c4e89e9b16ec728f1775cdb9621f6cb16356a685eac3baf
+Size (R/repr_1.1.7.tar.gz) = 32736 bytes

@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.17 2016/06/08 19:24:29 wiz Exp $
+# $NetBSD: Makefile,v 1.29 2026/07/16 19:05:01 wiz Exp $
 #
 
-DISTNAME=		Lingua-EN-Numbers-Ordinate-1.04
+DISTNAME=		Lingua-EN-Numbers-Ordinate-1.05
 PKGNAME=		p5-${DISTNAME}
-PKGREVISION=		1
+PKGREVISION=		4
 CATEGORIES=		textproc perl5
 MASTER_SITES=		${MASTER_SITE_PERL_CPAN:=Lingua/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://search.cpan.org/dist/Lingua-EN-Numbers-Ordinate/
+HOMEPAGE=		https://metacpan.org/release/Lingua-EN-Numbers-Ordinate
 COMMENT=		Go from cardinal number (3) to ordinal ("3rd")
 
 #DEPENDS+=		p5-Array-Compare-[0-9]*:../../devel/p5-Array-Compare

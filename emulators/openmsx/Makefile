@@ -1,73 +1,58 @@
-# $NetBSD: Makefile,v 1.44 2016/07/09 13:03:46 wiz Exp $
+# $NetBSD: Makefile,v 1.81 2026/09/02 19:01:57 wiz Exp $
 
-DISTNAME=		openmsx-0.9.0
-PKGREVISION=		5
+DISTNAME=		openmsx-17.0
+PKGREVISION=		17
 CATEGORIES=		emulators
-MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=openmsx/}
+MASTER_SITES=		${MASTER_SITE_GITHUB:=openMSX/}
+GITHUB_PROJECT=		openMSX
+GITHUB_TAG=		RELEASE_17_0
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://openmsx.sourceforge.net/
+HOMEPAGE=		https://openmsx.org/
 COMMENT=		MSX emulator that aims for perfection
 LICENSE=		gnu-gpl-v2
 
-USE_TOOLS+=		gmake
-USE_LANGUAGES+=		c++
-HAS_CONFIGURE=		yes
+USE_LANGUAGES=		c c++
+USE_TOOLS+=		pkg-config pax
 
-MAKE_FILE=		GNUmakefile
-MAKE_ENV+=		OPENMSX_FLAVOUR=opt
-CONFIGURE_ENV+= 	OPENMSX_FLAVOUR=opt
-CONFIGURE_ENV+= 	LOCALBASE=${PREFIX}
-INSTALLATION_DIRS+=	bin
-INSTALL_MAKE_FLAGS+=	SYMLINK_FOR_BINARY=false
-INSTALL_MAKE_FLAGS+=	INSTALL_BASE=${PREFIX}/openmsx
-MAKE_ENV+=		OPENMSX_INSTALL=${PREFIX}/openmsx
+USE_CXX_FEATURES+=	c++17 charconv
 
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # not yet ported as of 0.9.0
+# Not sure why this is necessary to find components.hh...
+CXXFLAGS+=		-I${WRKSRC}/output
 
-.include "../../mk/bsd.prefs.mk"
+INSTALLATION_DIRS+=	share/applications
+INSTALLATION_DIRS+=	share/pixmaps
 
-.if "${PKGSRC_COMPILER}" == "clang"
-# As a result of predefining CXX, .wrapper/bin/clang++ is automatically
-# hardlinked to c++, g++, which is exactly what we what!
-CXX=clang++
-.elif "${PKGSRC_COMPILER}" == "gcc"
-CXX=g++
-.endif
-
-post-extract:
-	${CP} ${WRKSRC}/build/platform-freebsd.mk \
-	      ${WRKSRC}/build/platform-dragonfly.mk
-	# Fix permission problem specific to release 0.9.0 and below
-	${CHMOD} 644 ${WRKSRC}/share/extensions/debugdevice/hardwareconfig.xml
-	${CHMOD} 644 ${WRKSRC}/share/extensions/gfx9000/hardwareconfig.xml
-
-post-build:
-	(							\
-	${ECHO} "#!${SH}";					\
-	${ECHO} 'exec ${PREFIX}/openmsx/bin/openmsx $$@'	\
-	) > ${WRKSRC}/openmsx.sh
+PYTHON_FOR_BUILD_ONLY=		tool
+PYTHON_VERSIONS_INCOMPATIBLE=	27
 
 post-install:
-	${INSTALL_SCRIPT} ${WRKSRC}/openmsx.sh ${DESTDIR}${PREFIX}/bin/openmsx
-	@${ECHO_MSG} "======================================================================"
-	@${ECHO_MSG} "  Don't forget to have sound driver loaded before running openMSX."
-	@${ECHO_MSG} "  Otherwise, aRts will throw an exception when launching OpenMSX or"
-	@${ECHO_MSG} "  fail to create a directory called '.mcoprc' in the home directory."
-	@${ECHO_MSG} "  However, you may execute OpenMSX without sound support like this:"
-	@${ECHO_MSG} "  # env SDL_AUDIODRIVER=dummy openmsx <args>"
-	@${ECHO_MSG} "======================================================================"
+	cd ${WRKSRC}/Contrib/cbios && ${PAX} -rw -pp . \
+		${DESTDIR}${PREFIX}/share/openmsx/machines
+	cd ${WRKSRC}/share && ${PAX} -rw -pp . \
+		${DESTDIR}${PREFIX}/share/openmsx
+	cd ${WRKSRC}/doc && ${PAX} -rw -pp . \
+		${DESTDIR}${PREFIX}/share/doc/openmsx
+# in testing through xfce4-appfinder these icons wouldn't appear...
+#.for s in 16 32 48 64 128 256
+#	${INSTALL_DATA_DIR} ${DESTDIR}${PREFIX}/share/icons/hicolor/${s}x${s}/apps
+#	${INSTALL_DATA} ${WRKSRC}/share/icons/openMSX-logo-${s}.png \
+#		${DESTDIR}${PREFIX}/share/icons/hicolor/${s}x${s}/apps/openmsx.png
+#.endfor
+	${INSTALL_DATA} ${WRKSRC}/share/icons/openMSX-logo-256.png \
+		${DESTDIR}${PREFIX}/share/pixmaps/openmsx.png
+	${INSTALL_DATA} ${FILESDIR}/openmsx.desktop \
+		${DESTDIR}${PREFIX}/share/applications
+	${FIND} ${DESTDIR}${PREFIX}/share -name '.gitignore' -exec rm '{}' ';'
 
-.include "../../audio/libao/buildlink3.mk"
-.include "../../devel/SDL/buildlink3.mk"
-.include "../../devel/SDL_ttf/buildlink3.mk"
+.include "options.mk"
+.include "../../devel/meson/build.mk"
+.include "../../devel/SDL2/buildlink3.mk"
 .include "../../devel/zlib/buildlink3.mk"
-.include "../../graphics/glew/buildlink3.mk"
-.include "../../graphics/SDL_image/buildlink3.mk"
+.include "../../fonts/SDL2_ttf/buildlink3.mk"
+#.include "../../graphics/hicolor-icon-theme/buildlink3.mk"
 .include "../../graphics/png/buildlink3.mk"
-.include "../../lang/python/application.mk"
+.include "../../lang/python/tool.mk"
 .include "../../lang/tcl/buildlink3.mk"
-.include "../../multimedia/libogg/buildlink3.mk"
-.include "../../multimedia/libtheora/buildlink3.mk"
-.include "../../textproc/libxml2/buildlink3.mk"
+.include "../../sysutils/desktop-file-utils/desktopdb.mk"
 .include "../../mk/bsd.pkg.mk"

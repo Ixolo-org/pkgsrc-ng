@@ -1,24 +1,22 @@
-# $NetBSD: Makefile,v 1.24 2016/04/30 14:14:07 schmonz Exp $
-#
+# $NetBSD: Makefile,v 1.36 2019/08/02 21:28:12 schmonz Exp $
+
+.include "../../textproc/xapian/Makefile.common"
 
 DISTNAME=		xapian-core-${VERSION}
-VERSION=		1.2.23
-PKGNAME=		xapian-${VERSION}
-CATEGORIES=		textproc
-MASTER_SITES=		http://oligarchy.co.uk/xapian/${VERSION}/
-EXTRACT_SUFX=		.tar.xz
+PKGNAME=		${DISTNAME:S/-core-/-/}
 
-MAINTAINER=		schmonz@NetBSD.org
-HOMEPAGE=		http://xapian.org/
+HOMEPAGE=		https://xapian.org/
 COMMENT=		Probabilistic Information Retrieval search engine
-LICENSE=		gnu-gpl-v2
-
-GNU_CONFIGURE=		yes
-USE_LIBTOOL=		yes
-USE_LANGUAGES=		c c++
 
 TEST_TARGET=		check
 
+LDFLAGS.SunOS+=		-lsocket -lnsl
+
+SUBST_CLASSES+=		rpath
+SUBST_STAGE.rpath=	pre-configure
+SUBST_MESSAGE.rpath=	Include rpath to xapian-config
+SUBST_FILES.rpath=	xapian-config.in
+SUBST_VARS.rpath=	COMPILER_RPATH_FLAG
+
 .include "../../devel/libuuid/buildlink3.mk"
-.include "../../devel/zlib/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

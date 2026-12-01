@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2026/08/03 23:42:31 wen Exp $
+
+BLAKE2s (Encode-IMAPUTF7-1.07.tar.gz) = e37c4a05060dc3cef70c3946b64d1d885cec410592b3e05dba07f1ec10d10d6d
+SHA512 (Encode-IMAPUTF7-1.07.tar.gz) = 8c63a50c05c8a36cd1134bcc9a3ab1c7dc59efaec131fce421382286023eac2811de6b2a2dadda7937973c6dc508312c1ea8edf9e1f5b23c7cf7d5f474ae63e4
+Size (Encode-IMAPUTF7-1.07.tar.gz) = 40048 bytes

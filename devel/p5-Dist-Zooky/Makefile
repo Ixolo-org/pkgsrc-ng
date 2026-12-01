@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.11 2016/06/08 19:22:52 wiz Exp $
+# $NetBSD: Makefile,v 1.24 2026/07/16 19:02:21 wiz Exp $
 
-DISTNAME=	Dist-Zooky-0.16
+DISTNAME=	Dist-Zooky-0.24
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	1
+PKGREVISION=	10
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Dist/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Dist-Zooky/
+HOMEPAGE=	https://metacpan.org/release/Dist-Zooky
 COMMENT=	Perl 5 module to convert a distribution to Dist::Zilla
 LICENSE=	${PERL5_LICENSE}
 

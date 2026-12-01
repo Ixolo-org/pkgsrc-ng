@@ -1,26 +1,25 @@
-# $NetBSD: Makefile,v 1.5 2015/10/20 12:13:33 fhajny Exp $
+# $NetBSD: Makefile,v 1.13 2025/03/27 19:35:54 wiz Exp $
 
-DISTNAME=	snappy-java-${SNAPPYVER}
-PKGNAME=	${DISTNAME:S/java/java10/}
-PKGREVISION=	1
+DISTNAME=	snappy-java-${SNAPVER}${SNAPJVER}
 CATEGORIES=	devel
 MASTER_SITES=	${MASTER_SITE_GITHUB:=xerial/}
 
 MAINTAINER=	ryoon@NetBSD.org
-HOMEPAGE=	http://github.com/xerial/snappy-java/
+HOMEPAGE=	https://github.com/xerial/snappy-java/
 COMMENT=	Snappy compressor/decompressor for Java
 LICENSE=	apache-2.0
 
 GITHUB_PROJECT=	snappy-java
-SNAPPYVER=	1.0.5
+SNAPVER=	1.0.5
+SNAPJVER=	.4
 
-DIST_SUBDIR=	${PKGBASE}
-DISTFILES=	${DEFAULT_DISTFILES}
-DISTFILES+=	snappy-java-${SNAPPYVER}-deps.tar.gz
-DISTFILES+=	snappy-${SNAPPYVER}.tar.gz
-SITES.snappy-${SNAPPYVER}.tar.gz=		https://snappy.googlecode.com/files/
-SITES.snappy-java-${SNAPPYVER}-deps.tar.gz=	ftp://ftp.NetBSD.org/pub/NetBSD/misc/fhajny/
-EXTRACT_DIR.snappy-${SNAPPYVER}.tar.gz=		${WRKSRC}/target
+DIST_SUBDIR=				${PKGBASE}
+DISTFILES=				${DEFAULT_DISTFILES}
+DISTFILES+=				snappy-java-deps-${SNAPVER}${SNAPJVER}.tar.gz
+DISTFILES+=				snappy-${SNAPVER}.tar.gz
+SITES.snappy-${SNAPVER}.tar.gz=		ftp://ftp.NetBSD.org/pub/NetBSD/misc/fhajny/
+SITES.snappy-java-deps-${SNAPVER}${SNAPJVER}.tar.gz=	ftp://ftp.NetBSD.org/pub/NetBSD/misc/fhajny/
+EXTRACT_DIR.snappy-${SNAPVER}.tar.gz=	${WRKSRC}/target
 
 TOOL_DEPENDS+=	apache-maven-[0-9]*:../../devel/apache-maven
 
@@ -29,9 +28,21 @@ USE_TOOLS+=	gmake
 USE_JAVA=	yes
 USE_JAVA2=	6
 
+PKG_JVMS_ACCEPTED=	openjdk8
+
+.include "../../mk/java-vm.mk"
+
 MAVEN_FLAGS+=	-Duser.home=${FAKEHOMEDIR}
 MAVEN_FLAGS+=	-Dmaven.repo.local=${WRKDIR}/deps
 MAVEN_FLAGS+=	--offline
+# Java 11 doesn't support Java 1.5 compatibility.
+.if ${PKG_JVM} == "openjdk8"
+MAVEN_FLAGS+=	-Dmaven.compiler.source=1.5
+MAVEN_FLAGS+=	-Dmaven.compiler.target=1.5
+.else
+MAVEN_FLAGS+=	-Dmaven.compiler.source=1.6
+MAVEN_FLAGS+=	-Dmaven.compiler.target=1.6
+.endif
 
 MAKE_FLAGS+=	JAVA_HOME=${PKG_JAVA_HOME}
 MAKE_FLAGS+=	MVN="mvn ${MAVEN_FLAGS}"
@@ -41,11 +52,11 @@ INSTALLATION_DIRS+=	lib/java/snappy-java
 
 post-extract:
 	${TOUCH} ${WRKSRC}/target/snappy-extracted.log
+	${RM} -rf ${WRKSRC}/src/main/resources/org/xerial/snappy/native/*
 
 do-install:
-	${INSTALL_DATA} ${WRKSRC}/target/snappy-java-${SNAPPYVER}.jar \
-		${DESTDIR}${PREFIX}/lib/java/snappy-java
+	${INSTALL_DATA} ${WRKSRC}/target/snappy-java-${SNAPVER}${SNAPJVER}.jar \
+		${DESTDIR}${PREFIX}/lib/java/snappy-java/snappy-java.jar
 
 .include "../../mk/java-env.mk"
-.include "../../mk/java-vm.mk"
 .include "../../mk/bsd.pkg.mk"

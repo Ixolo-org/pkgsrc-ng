@@ -1,16 +1,17 @@
-# $NetBSD: Makefile,v 1.2 2016/06/08 17:43:41 wiz Exp $
+# $NetBSD: Makefile,v 1.16 2025/04/14 11:57:57 adam Exp $
 
-DISTNAME=	acora-1.8
+DISTNAME=	acora-2.5
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
-CATEGORIES=	textproc
+PKGREVISION=	1
+CATEGORIES=	textproc python
 MASTER_SITES=	${MASTER_SITE_PYPI:=a/acora/}
 
-MAINTAINER=	rodent@NetBSD.org
-HOMEPAGE=	http://pypi.python.org/pypi/acora
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://github.com/scoder/acora
 COMMENT=	Fast multi-keyword search engine for text strings in Python
 LICENSE=	modified-bsd
 
-USE_LANGUAGES=	c
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
 
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

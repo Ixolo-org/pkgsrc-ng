@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.33 2016/08/03 10:22:23 adam Exp $
-#
+# $NetBSD: Makefile,v 1.62 2026/09/02 19:05:17 wiz Exp $
 
 DISTNAME=	libunique-1.1.6
-PKGREVISION=	22
+PKGREVISION=	47
 CATEGORIES=	devel
 MASTER_SITES=	${MASTER_SITE_GNOME:=sources/libunique/1.1/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://live.gnome.org/LibUnique
-COMMENT=	Library for writing single instance applications
+HOMEPAGE=	https://wiki.gnome.org/Attic/LibUnique
+COMMENT=	Library for writing single instance applications (deprecated)
 LICENSE=	gnu-lgpl-v2.1
 
 GNU_CONFIGURE=		yes

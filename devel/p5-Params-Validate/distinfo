@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.35 2016/05/18 12:26:13 wiz Exp $
+$NetBSD: distinfo,v 1.44 2023/05/20 07:27:21 wiz Exp $
 
-SHA1 (Params-Validate-1.24.tar.gz) = 39281e6a969393753c5429483f733fe257a0cc4b
-RMD160 (Params-Validate-1.24.tar.gz) = 461084249674ab1748ff6cbc3651ec4f611245e9
-SHA512 (Params-Validate-1.24.tar.gz) = cc80d7e5b516f86166e142f4a388a6afe50f11f1d1e362a86c0dcdaca6b57ef389a9b3a8e9a5316f550d7dbc7a3c147c5f668948678463968e032ac035449733
-Size (Params-Validate-1.24.tar.gz) = 130994 bytes
+BLAKE2s (Params-Validate-1.31.tar.gz) = e323abb7f38737e26710cc2e17a272034528fb65c3a007657c02ada80894ca80
+SHA512 (Params-Validate-1.31.tar.gz) = 8b20db8725df35b4dd9201dea764254d993cfa8a73b2ccebd7a9ba492cde36b589f66c26b287fe2f0ec1ebfafd53872cd164bee1727d1453265e030a927556d9
+Size (Params-Validate-1.31.tar.gz) = 213438 bytes

@@ -1,6 +1,6 @@
-# $NetBSD: Makefile,v 1.19 2016/02/25 16:20:52 jperkin Exp $
+# $NetBSD: Makefile,v 1.22 2025/06/30 11:03:53 jperkin Exp $
 
-.include "../../net/powerdns/Makefile.backend"
+.include "../../net/powerdns/backend.mk"
 
 PKGNAME=		${DISTNAME:S/pdns/powerdns-pgsql/}
 COMMENT=		PostgreSQL backend module for PowerDNS

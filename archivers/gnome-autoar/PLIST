@@ -1,0 +1,22 @@
+@comment $NetBSD: PLIST,v 1.3 2024/01/24 23:22:34 adam Exp $
+include/gnome-autoar-0/gnome-autoar/autoar-compressor.h
+include/gnome-autoar-0/gnome-autoar/autoar-enum-types.h
+include/gnome-autoar-0/gnome-autoar/autoar-extractor.h
+include/gnome-autoar-0/gnome-autoar/autoar-format-filter.h
+include/gnome-autoar-0/gnome-autoar/autoar-gtk-chooser.h
+include/gnome-autoar-0/gnome-autoar/autoar-gtk.h
+include/gnome-autoar-0/gnome-autoar/autoar-mime-types.h
+include/gnome-autoar-0/gnome-autoar/autoar-misc.h
+include/gnome-autoar-0/gnome-autoar/gnome-autoar.h
+lib/girepository-1.0/GnomeAutoar-0.1.typelib
+lib/girepository-1.0/GnomeAutoarGtk-0.1.typelib
+lib/libgnome-autoar-0.so
+lib/libgnome-autoar-0.so.0
+lib/libgnome-autoar-0.so.0.2.0
+lib/libgnome-autoar-gtk-0.so
+lib/libgnome-autoar-gtk-0.so.0
+lib/libgnome-autoar-gtk-0.so.0.2.0
+lib/pkgconfig/gnome-autoar-0.pc
+lib/pkgconfig/gnome-autoar-gtk-0.pc
+share/gir-1.0/GnomeAutoar-0.1.gir
+share/gir-1.0/GnomeAutoarGtk-0.1.gir

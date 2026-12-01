@@ -1,24 +1,24 @@
-# $NetBSD: Makefile,v 1.7 2016/03/05 11:29:11 jperkin Exp $
+# $NetBSD: Makefile,v 1.14 2023/10/24 22:10:30 wiz Exp $
 #
 
 DISTNAME=	proxytunnel-1.9.0
-PKGREVISION=	4
+PKGREVISION=	7
 CATEGORIES=	net
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=proxytunnel/}
 EXTRACT_SUFX=	.tgz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://proxytunnel.sourceforge.net/
+HOMEPAGE=	https://proxytunnel.sourceforge.io/
 COMMENT=	Connect stdin/stdout to a remote host through a standard HTTPS proxy
 
 .include "../../mk/bsd.prefs.mk"
 
-USE_TOOLS+=	gmake
-BUILD_TARGET=	proxytunnel
+USE_TOOLS+=		gmake
+BUILD_TARGET=		proxytunnel
 INSTALLATION_DIRS+=	${PKGMANDIR}/man1 bin
 
 SUBST_CLASSES+=			fix-paths
-SUBST_STAGE.fix-paths=		post-patch
+SUBST_STAGE.fix-paths=		pre-configure
 SUBST_MESSAGE.fix-paths=	Fixing absolute paths.
 SUBST_FILES.fix-paths=		proxytunnel.1
 SUBST_SED.fix-paths=		-e 's,/usr,${PREFIX},g'

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2026/08/21 09:43:15 adam Exp $
+
+BLAKE2s (zope_i18nmessageid-8.3.tar.gz) = e02468bf7dda65f1270fe5e0a93810e7bb49214b3fe48c3c4c36fcd96e6a0b15
+SHA512 (zope_i18nmessageid-8.3.tar.gz) = 854471d79ef4856106da1fb3d30281ae74ef0c1c11f0a7c4bb2e2234e6ea384534b4a32da69cc2c006e9ca7c3b421eb19d57c8833e9dab51ce4aa34e11b26d39
+Size (zope_i18nmessageid-8.3.tar.gz) = 26850 bytes

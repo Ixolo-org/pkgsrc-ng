@@ -1,0 +1,6 @@
+$NetBSD: distinfo,v 1.19 2026/09/12 20:28:26 wiz Exp $
+
+BLAKE2s (hwdata-0.411.tar.gz) = 92f6f14f83cdbeb7361d5bc99a7042d748891640ec794fd83dd1dc4124e5bfce
+SHA512 (hwdata-0.411.tar.gz) = 63ecfe9dd2e8e37e1854cabbcbfdb56b8b510abbe4ea3d66c6ff824bb61219a061e35a8f2bcd092d7ff4d9416a7dce49d84eecd66d5f13b4191f68d7c863de69
+Size (hwdata-0.411.tar.gz) = 2651418 bytes
+SHA1 (patch-Makefile) = b8d6fb8d4f8db0c634eba59085ef49db399f7c92

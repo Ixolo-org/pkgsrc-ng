@@ -1,0 +1,6 @@
+$NetBSD: distinfo,v 1.3 2026/05/03 18:08:20 vins Exp $
+
+BLAKE2s (acme-client-1.3.7.tar.gz) = 1e3e4650446e0e1a63826457cf8c91d033584c5067d22af65f8996b045c5f785
+SHA512 (acme-client-1.3.7.tar.gz) = b8ed8a31815ed7a12872113a6aba16af39d9086f3883c1bf0402015187ba9f8e957131c871a5b054ba574cf0779b32fb2047602264e81996750fefbf4ed7a9e3
+Size (acme-client-1.3.7.tar.gz) = 221059 bytes
+SHA1 (patch-compat__vis.c) = 0a2db8965e1a8d8c66418db8189d5871487794fa

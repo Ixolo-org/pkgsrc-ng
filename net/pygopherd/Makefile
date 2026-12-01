@@ -1,7 +1,7 @@
-# $NetBSD: Makefile,v 1.29 2016/07/09 13:04:01 wiz Exp $
+# $NetBSD: Makefile,v 1.41 2023/08/14 05:25:03 wiz Exp $
 
 DISTNAME=	pygopherd_2.0.16
-PKGREVISION=	4
+PKGREVISION=	9
 PKGNAME=	${DISTNAME:S/_/-/}
 CATEGORIES=	net
 MASTER_SITES=	http://gopher.quux.org:70/devel/gopher/Downloads/pygopherd/
@@ -12,8 +12,8 @@ COMMENT=	Gopher server
 LICENSE=	gnu-gpl-v2
 
 PKG_SYSCONFSUBDIR=	pygopherd
-EXAMPLEDIR=	${PREFIX}/share/examples/pygopherd
-RUNTIMEDIR=	${VARBASE}/gopher
+EXAMPLEDIR=		${PREFIX}/share/examples/pygopherd
+RUNTIMEDIR=		${VARBASE}/gopher
 
 BUILD_DEFS+=	VARBASE
 
@@ -33,16 +33,16 @@ RCD_SCRIPTS=	pygopherd
 FILES_SUBST+=	RUNTIMEDIR=${RUNTIMEDIR:Q}
 FILES_SUBST+=	PYTHONBIN=${PYTHONBIN:Q}
 
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # not yet ported as of 2.0.16
-REPLACE_PYTHON=	bin/pygopherd
-REPLACE_PYTHON+=	pygopherd/GopherExceptionsTest.py
-REPLACE_PYTHON+=	pygopherd/fileextTest.py
-REPLACE_PYTHON+=	pygopherd/gopherentryTest.py
-REPLACE_PYTHON+=	pygopherd/initializationTest.py
-REPLACE_PYTHON+=	pygopherd/testutil.py
+PYTHON_VERSIONS_ACCEPTED=	27 # not yet ported as of 2.0.16
+REPLACE_PYTHON=			bin/pygopherd
+REPLACE_PYTHON+=		pygopherd/GopherExceptionsTest.py
+REPLACE_PYTHON+=		pygopherd/fileextTest.py
+REPLACE_PYTHON+=		pygopherd/gopherentryTest.py
+REPLACE_PYTHON+=		pygopherd/initializationTest.py
+REPLACE_PYTHON+=		pygopherd/testutil.py
 
 SUBST_CLASSES+=		man
-SUBST_STAGE.man=	post-patch
+SUBST_STAGE.man=	pre-configure
 SUBST_FILES.man=	setup.py
 SUBST_FILES.man+=	bin/pygopherd
 SUBST_FILES.man+=	conf/pygopherd.conf
@@ -64,6 +64,6 @@ post-install:
 	done
 	${INSTALL_MAN} ${WRKSRC}/doc/pygopherd.8 ${DESTDIR}${PREFIX}/${PKGMANDIR}/man8
 
-.include "../../lang/python/distutils.mk"
+.include "../../lang/python/egg.mk"
 .include "../../lang/python/application.mk"
 .include "../../mk/bsd.pkg.mk"

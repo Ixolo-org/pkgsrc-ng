@@ -1,0 +1,41 @@
+# $NetBSD: Makefile,v 1.12 2025/04/12 19:31:49 adam Exp $
+
+DISTNAME=	pip_run-15.0.0
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME:S/_/-/}
+CATEGORIES=	devel python
+MASTER_SITES=	${MASTER_SITE_PYPI:=p/pip-run/}
+
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://github.com/jaraco/pip-run
+COMMENT=	Install packages and run Python with them
+LICENSE=	mit
+
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools_scm>=3.4.1:../../devel/py-setuptools_scm
+DEPENDS+=	${PYPKGPREFIX}-autocommand-[0-9]*:../../misc/py-autocommand
+DEPENDS+=	${PYPKGPREFIX}-jaraco.context-[0-9]*:../../devel/py-jaraco.context
+DEPENDS+=	${PYPKGPREFIX}-jaraco.env-[0-9]*:../../devel/py-jaraco.env
+DEPENDS+=	${PYPKGPREFIX}-jaraco.functools>=3.7:../../devel/py-jaraco.functools
+DEPENDS+=	${PYPKGPREFIX}-jaraco.text-[0-9]*:../../textproc/py-jaraco.text
+DEPENDS+=	${PYPKGPREFIX}-more-itertools>=8.3:../../devel/py-more-itertools
+DEPENDS+=	${PYPKGPREFIX}-packaging-[0-9]*:../../devel/py-packaging
+DEPENDS+=	${PYPKGPREFIX}-path>=15.1:../../devel/py-path
+DEPENDS+=	${PYPKGPREFIX}-pip>=19.3:../../devel/py-pip
+DEPENDS+=	${PYPKGPREFIX}-platformdirs-[0-9]*:../../misc/py-platformdirs
+TEST_DEPENDS+=	${PYPKGPREFIX}-jaraco.path-[0-9]*:../../devel/py-jaraco.path
+TEST_DEPENDS+=	${PYPKGPREFIX}-nbformat-[0-9]*:../../www/py-nbformat
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-cov-[0-9]*:../../devel/py-test-cov
+
+USE_LANGUAGES=	# none
+
+.include "../../lang/python/pyversion.mk"
+.if ${PYTHON_VERSION} < 311
+DEPENDS+=	${PYPKGPREFIX}-tomli>=1.0.0:../../textproc/py-tomli
+.endif
+
+post-install:
+	cd ${DESTDIR}${PREFIX}/bin && \
+	${MV} pip-run pip-run-${PYVERSSUFFIX} || ${TRUE}
+
+.include "../../lang/python/wheel.mk"
+.include "../../mk/bsd.pkg.mk"

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2016/06/16 04:06:17 markd Exp $
+$NetBSD: distinfo,v 1.10 2021/10/26 11:14:59 nia Exp $
 
-SHA1 (tex-udesoftec-40613/udesoftec.tar.xz) = 761915e254d233c4a5157e734d5afaece58bf59e
-RMD160 (tex-udesoftec-40613/udesoftec.tar.xz) = 4b37d9b174403093ad4413a7b6bf68424eca26d5
-SHA512 (tex-udesoftec-40613/udesoftec.tar.xz) = fd51b1be5ba30fab0589e1eae67364545fe748c5765448f295a6484255195b73bd14f013067718ce0465306353d97946234c908b223331aecb7336243c3b18df
-Size (tex-udesoftec-40613/udesoftec.tar.xz) = 108220 bytes
+BLAKE2s (udesoftec.r57866.tar.xz) = 34f9f3d1d562dda7726ea2e6ef358139c8369f6561ddae8d0f0b0bbc61685c5b
+SHA512 (udesoftec.r57866.tar.xz) = 56171faa46267dbd99185807f619a673cc1ace837eea3c0e8659c4d7fb50aab7f8842e259f433070b8eb54390d3426542c3443a62d37a1aa9ae7029f4d7f022a
+Size (udesoftec.r57866.tar.xz) = 108164 bytes

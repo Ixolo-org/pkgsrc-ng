@@ -1,30 +1,35 @@
-# $NetBSD: Makefile,v 1.2 2016/09/29 12:10:21 joerg Exp $
+# $NetBSD: Makefile,v 1.17 2026/09/02 19:02:30 wiz Exp $
 
-GITHUB_PROJECT=	adaptagrams
-GITHUB_TAG=	0503f7524f5b2aa96b356dfdd817f9f9869d2b20
 # Date of the latest git commit
-DISTNAME=	adaptagrams-0.20160901
+DISTNAME=	adaptagrams-0.20231102
+PKGREVISION=	4
 CATEGORIES=	graphics
 MASTER_SITES=	${MASTER_SITE_GITHUB:=mjwybrow/}
+GITHUB_TAG=	d00ce5936c12ec80e2070e894d9124fdc5ccd506
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.adaptagrams.org/
+HOMEPAGE=	https://www.adaptagrams.org/
 COMMENT=	Tools for adaptive diagrams
 LICENSE=	gnu-lgpl-v2.1
 
-EXTRACT_USING+=	bsdtar
-
 WRKSRC=		${WRKDIR}/adaptagrams-${GITHUB_TAG}/cola
 
-USE_TOOLS+=	aclocal autoconf autoheader automake autoreconf
-USE_LANGUAGES=	c c++
+USE_TOOLS+=		aclocal autoconf autoheader automake autoreconf pkg-config
+USE_LIBTOOL=		yes
+USE_LANGUAGES=		c c++
+# Does not set -std=c++XX, but sigc++ (via cairomm) uses C++11 features in
+# its headers.
+FORCE_CXX_STD=		c++11
+USE_CXX_FEATURES+=	c++11
 
 GNU_CONFIGURE=	yes
+
+PKGCONFIG_OVERRIDE=	*/*.pc.in
 
 TEST_TARGET=	check
 
 pre-configure:
-# ./autogen.sh runs ./configure && make && make check and sets questionable shebang
 	${RUN} cd ${WRKSRC} && ${MKDIR} -p m4 && autoreconf -fiv
 
+.include "../../graphics/cairomm/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

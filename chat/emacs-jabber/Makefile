@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.3 2013/02/17 19:17:56 dholland Exp $
+# $NetBSD: Makefile,v 1.10 2026/09/12 14:31:49 wiz Exp $
 
-DISTNAME=		emacs-jabber-0.8.0
-PKGREVISION=		1
+DISTNAME=		emacs-jabber-0.8.92
 CATEGORIES=		chat
 MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=emacs-jabber/}
 EXTRACT_SUFX=		.tar.bz2
 
 MAINTAINER=		aran@100acres.us
-HOMEPAGE=		http://emacs-jabber.sourceforge.net/
+HOMEPAGE=		https://emacs-jabber.sourceforge.net/
 COMMENT=		Jabber client for Emacs
 LICENSE=		gnu-gpl-v2 # or later
 
@@ -20,6 +19,8 @@ CONFIGURE_ARGS+=	--disable-schemas-install
 CONFIGURE_ENV+=		EMACS=${EMACS_BIN}
 
 TEST_TARGET=		check
+
+EMACS_VERSIONS_ACCEPTED=	emacs20 xemacs215 xemacs215nox xemacs214 xemacs214nox
 
 # net-utils, mule-ucs for xemacs
 EMACS_MODULES=		base

@@ -1,22 +1,24 @@
-# $NetBSD: Makefile,v 1.3 2012/09/12 00:24:42 asau Exp $
-#
+# $NetBSD: Makefile,v 1.12 2026/04/19 17:31:59 wiz Exp $
 
-DISTNAME=	libifp-1.0.0.2
+DISTNAME=	libifp-1.0.1.0
 CATEGORIES=	audio
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=ifp-driver/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ifp-driver.sourceforge.net/
+HOMEPAGE=	https://ifp-driver.sourceforge.net/
 COMMENT=	General-purpose library-driver for iRiver's iFP portable players
 LICENSE=	gnu-gpl-v2
 
-GNU_CONFIGURE=	yes
-CONFIGURE_ARGS+=	--with-libusb=${BUILDLINK_PREFIX.libusb}
-USE_LIBTOOL=	yes
-USE_LANGUAGES=	c c++
-USE_FEATURES+=	fts_open
+GNU_CONFIGURE=		yes
+CONFIGURE_ARGS+=	--with-libusb=${PREFIX}
+USE_LIBTOOL=		yes
+USE_LANGUAGES=		c c++
+USE_FEATURES+=		fts_open
+# needs hardware plugged in
+#TEST_TARGET=		check
 
 CFLAGS.SunOS+=	-fPIC
 
-.include "../../devel/libusb/buildlink3.mk"
+.include "../../converters/libiconv/buildlink3.mk"
+.include "../../mk/libusb.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

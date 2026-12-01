@@ -1,4 +1,8 @@
-@comment $NetBSD: PLIST,v 1.1.1.1 2009/03/05 20:28:24 hasso Exp $
+@comment $NetBSD: PLIST,v 1.4 2021/04/10 08:25:08 nia Exp $
 include/libp11.h
+include/p11_err.h
+lib/engines-1.1/libpkcs11.so
+lib/engines-1.1/pkcs11.la
 lib/libp11.la
 lib/pkgconfig/libp11.pc
+share/doc/libp11/NEWS

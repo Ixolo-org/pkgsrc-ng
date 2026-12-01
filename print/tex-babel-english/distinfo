@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 01:01:47 agc Exp $
+$NetBSD: distinfo,v 1.6 2025/05/07 12:23:34 markd Exp $
 
-SHA1 (tex-babel-english-30264/babel-english.tar.xz) = ecaad43e494e7310481e56ea2c7d0e18339d9ae3
-RMD160 (tex-babel-english-30264/babel-english.tar.xz) = aa1611c9d2bd1b175197e4f2baa2cef3f2451b4c
-SHA512 (tex-babel-english-30264/babel-english.tar.xz) = a98aecbe1e9ff3f0dca073b7b05c2e60471698ecdacfde875cbfa8a58e8c55a5b0ce89c31e6671f7226f55de1ef016d64d19fe161e78e28307b41f4f04a06c0a
-Size (tex-babel-english-30264/babel-english.tar.xz) = 2680 bytes
+BLAKE2s (babel-english.r70799.tar.xz) = 79a29b170b235b5370d912c8f259ce6e7681ce2024d3e39a8735aa13ea5d598d
+SHA512 (babel-english.r70799.tar.xz) = 7e49d8e22659d0ddca946f4dba4ff29e5beacec15afdeadccf37c7b4e65a9cb64b827213d7be2cb4839dbb30390fef8d5991753c73bf7ae38e4dbfeeed1e8656
+Size (babel-english.r70799.tar.xz) = 3036 bytes

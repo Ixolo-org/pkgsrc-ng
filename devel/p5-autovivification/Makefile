@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.5 2016/06/08 19:23:46 wiz Exp $
+# $NetBSD: Makefile,v 1.19 2026/07/16 19:03:45 wiz Exp $
 
-DISTNAME=	autovivification-0.16
+DISTNAME=	autovivification-0.18
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	1
+PKGREVISION=	9
 CATEGORIES=	devel
-MASTER_SITES=	http://search.cpan.org/CPAN/authors/id/V/VP/VPIT/
+MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/V/VP/VPIT/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Tie-Cycle/lib/Tie/Cycle.pm
+HOMEPAGE=	https://metacpan.org/pod/distribution/Tie-Cycle/lib/Tie/Cycle.pm
 COMMENT=	Perl5 module to lexically disable autovivification
 LICENSE=	${PERL5_LICENSE}
 

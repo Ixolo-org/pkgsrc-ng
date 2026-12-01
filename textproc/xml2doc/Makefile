@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.20 2013/02/16 11:24:40 wiz Exp $
+# $NetBSD: Makefile,v 1.41 2026/01/07 08:49:09 wiz Exp $
 #
 
 DISTNAME=	xml2doc-20030510
-PKGREVISION=	12
+PKGREVISION=	30
 CATEGORIES=	textproc
 MASTER_SITES=	http://xml2doc.sourceforge.net/src/
 EXTRACT_SUFX=	.tgz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://xml2doc.sourceforge.net/
+HOMEPAGE=	https://xml2doc.sourceforge.net/
 COMMENT=	Xml to document formats converter
 
 WRKSRC=			${WRKDIR}/xml2doc

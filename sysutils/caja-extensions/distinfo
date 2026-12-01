@@ -1,6 +1,6 @@
-$NetBSD: distinfo,v 1.1 2016/05/21 19:19:16 youri Exp $
+$NetBSD: distinfo,v 1.13 2023/08/31 06:05:38 wiz Exp $
 
-SHA1 (caja-extensions-1.14.0.tar.xz) = f6861379fd3ae72eae1394eb2f70f3db65cc85c7
-RMD160 (caja-extensions-1.14.0.tar.xz) = 6565a0ae1b915f602955a0a8037b7e81c7e1ac4b
-SHA512 (caja-extensions-1.14.0.tar.xz) = 3ee4641cca0e19d38f07af36c0a4adf2c6097a04254eba9bb6ebf3a127ba0bdb60ff40c22d66b7cda1645a0c8c559b628237621eaffc766a1b8706fa7c10612c
-Size (caja-extensions-1.14.0.tar.xz) = 398768 bytes
+BLAKE2s (caja-extensions-1.26.1.tar.xz) = 75fde86a51f539ab468d59efc7641efe7acdf226915881a3f1b3a8359bb00b39
+SHA512 (caja-extensions-1.26.1.tar.xz) = 0b4df2b141f1a5b2e06b9c426f9605b900e9ed61c8725930165465265938740725f3e49f27788cb41728ab6d559245fc1ce6e44ef97b229d1456b191892c1ef0
+Size (caja-extensions-1.26.1.tar.xz) = 573240 bytes
+SHA1 (patch-configure) = d355197ca493715b2ec5889fe64d08448d2eddec

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2023/11/13 11:21:06 wiz Exp $
+
+BLAKE2s (priority-2.0.0.tar.gz) = 8b14e60ccc4ddef5f1da3dccff09447e22aaa5e2dfa71d5039ff714dc22c119b
+SHA512 (priority-2.0.0.tar.gz) = f90648a3ff1ee4131f30e99ecd8c36110abf484733f507edefcede8fdcb9ec3a618b9278e85724855709f41facee438061e4c5cae201b6e916c22f4a451db575
+Size (priority-2.0.0.tar.gz) = 24792 bytes

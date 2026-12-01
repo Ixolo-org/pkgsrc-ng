@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 01:02:32 agc Exp $
+$NetBSD: distinfo,v 1.8 2026/03/30 10:23:45 markd Exp $
 
-SHA1 (tex-ntgclass-15878/ntgclass.tar.xz) = 90cee99137481f7c7f0239b8be90322e296a709f
-RMD160 (tex-ntgclass-15878/ntgclass.tar.xz) = e234e69b75cd498ce27f260984fb0c169c4c1ab0
-SHA512 (tex-ntgclass-15878/ntgclass.tar.xz) = ec6c9caa7f068a73d0f0af4292b32f0538c50f97c2a3bc2e22b74a17491c27972e3828604b7e2c1624867564ad8bf632f369abd48af8ac6543eb469ec6b141e8
-Size (tex-ntgclass-15878/ntgclass.tar.xz) = 16412 bytes
+BLAKE2s (ntgclass.r77239.tar.xz) = 16b2b65e4f130bce12773ad4fd9ab3631ead151319db556b34ee41bfb9992b8a
+SHA512 (ntgclass.r77239.tar.xz) = 745a44b97bf9aba75f1053bd2f146124c679cc3cbfd3ce8b74572269bb48b2acf208eec7c619516a622bf20d977a0abc78d3982c441541d911fe9c9b26328ac7
+Size (ntgclass.r77239.tar.xz) = 16104 bytes

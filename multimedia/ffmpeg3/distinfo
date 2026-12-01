@@ -1,12 +1,14 @@
-$NetBSD: distinfo,v 1.9 2016/08/31 06:45:21 wiz Exp $
+$NetBSD: distinfo,v 1.43 2025/09/22 14:27:16 adam Exp $
 
-SHA1 (ffmpeg-3.1.3.tar.bz2) = 8a698b61ee42fb159ecc8808ea226d1cd0712a0b
-RMD160 (ffmpeg-3.1.3.tar.bz2) = 75d398d023dd04cc8015c1d1511726ee90a38268
-SHA512 (ffmpeg-3.1.3.tar.bz2) = 2c17414b11ea54bc5360e54651daa1c21c4138da86a13900214c5f0209305c6315f9ee81deedffae90f61b2684295e9050a87b3c64d34193ee1695f5ae1a7d96
-Size (ffmpeg-3.1.3.tar.bz2) = 9333069 bytes
-SHA1 (patch-Makefile) = e3cb5cedccd2840f36ab90cd2f4b7987e1098a56
-SHA1 (patch-configure) = b881b648812f96cfd772e6a5de69db98adc08303
+BLAKE2s (ffmpeg-3.4.14.tar.xz) = c4183a04498b19abd7b811b11171513f6ad216386dd506b1e9255a4bd40da305
+SHA512 (ffmpeg-3.4.14.tar.xz) = 8417b2ab8f79916e5bc076e0f5485d004138573c0ad6d6aa9ef28531f987153fb02c2ebc445de791eb0c34d7d11f0f1721192bde91041c995d9a82b5023e42b7
+Size (ffmpeg-3.4.14.tar.xz) = 8526220 bytes
+SHA1 (patch-Makefile) = 0c35f53878b0420aeea49d8ccb249279e705eb40
+SHA1 (patch-configure) = 227a9f6ab69c18b9dbebc512dff2989e865808e2
 SHA1 (patch-doc_Makefile) = 50ee7aaf74f8a5c439b11f141b5408322659543a
-SHA1 (patch-libavutil_common.h) = de36efed3a8a2069e170e5afe77eb122a46d14b2
-SHA1 (patch-libavutil_x86_asm.h) = 85c5403e97449639253d3c97391dfbb4cadb2548
-SHA1 (patch-libavutil_x86_cpu.c) = 499b0fc3081971a2bba2724bd051aab14c531239
+SHA1 (patch-libavcodec_libfdk-aacenc.c) = 92406d7370d784515177299395a9cc7d052db7b8
+SHA1 (patch-libavcodec_x86_mathops.h) = d70bbbfac56cf7d37ef8789ec4a7964ec82a2c7b
+SHA1 (patch-libavutil_common.h) = d0f1093bc82567807b39dde990ee347f90a082c9
+SHA1 (patch-libavutil_ppc_cpu.c) = be6ece342b061c3ef9b1836bf55ec4f2e0cdc81b
+SHA1 (patch-libavutil_x86_asm.h) = 8f48f9e8ec08b5176bb40fc0021f3bb913dbef22
+SHA1 (patch-libavutil_x86_cpu.c) = 9c97e68fde0fcb19741e034a803d509040ea4487

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/04 03:29:08 agc Exp $
+$NetBSD: distinfo,v 1.9 2024/11/14 07:36:36 wiz Exp $
 
-SHA1 (xlogo-1.0.4.tar.bz2) = 8087ca621c48506b26bb2cf3219a957b31537267
-RMD160 (xlogo-1.0.4.tar.bz2) = 025f1446e2cdf749a7ec85c5486b6fa7de4053e1
-SHA512 (xlogo-1.0.4.tar.bz2) = cbfcd48425e697950907ddeaec2f06e0607ebf2e93e6799bd263230f036b3021279c2f379de55fae15b403af5f18292caa79159ed544a4a3314b90c85ac9804d
-Size (xlogo-1.0.4.tar.bz2) = 125967 bytes
+BLAKE2s (xlogo-1.0.7.tar.xz) = 631d41f21cbcf74b525a6b537d418bf0a7f3da657f43cbe2c2ebc2e55cfd1eda
+SHA512 (xlogo-1.0.7.tar.xz) = dfea0d42aeec7394c487e009c22ebb24af9501fa8144079d4fe1f32931cfad6bd1eb3830a1d211b9785a9f89fe22c61d4d4b6d6b881af42f3f916ccc5eb9ce66
+Size (xlogo-1.0.7.tar.xz) = 133996 bytes

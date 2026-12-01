@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2016/06/16 04:06:06 markd Exp $
+$NetBSD: distinfo,v 1.13 2026/03/26 08:07:43 markd Exp $
 
-SHA1 (tex-hyphen-finnish-40340/hyphen-finnish.tar.xz) = ad6dc229e4a2f0babb5e92ccae03bcd515bbc265
-RMD160 (tex-hyphen-finnish-40340/hyphen-finnish.tar.xz) = 43e736b207ea6ee4322efd076b59fecff4b95571
-SHA512 (tex-hyphen-finnish-40340/hyphen-finnish.tar.xz) = a1fb2964f4dbd1396e8c9ee3bd8d4b64aaea4e8b19aa57dfcedbc95dcf6b20b7288e39e59eb4207e9f72d46badb7aa30a2dd5d25501e5d8ac930a9bb7bdb5615
-Size (tex-hyphen-finnish-40340/hyphen-finnish.tar.xz) = 3732 bytes
+BLAKE2s (hyphen-finnish.r78069.tar.xz) = bad18215b2ea14ddf3c0d27efd1429731858471283c6a47b6cb32a408fa3b0e9
+SHA512 (hyphen-finnish.r78069.tar.xz) = 0707b2f9bba508427a9ac564a9d8406c8696249c49cd5d8094c0a0ecc65db443322ae49e8b147159d3813396758b2cb03afcb9ddd1687b86597fbdb90190cf92
+Size (hyphen-finnish.r78069.tar.xz) = 4668 bytes

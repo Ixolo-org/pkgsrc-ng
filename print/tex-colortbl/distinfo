@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2015/11/04 01:01:58 agc Exp $
+$NetBSD: distinfo,v 1.13 2026/03/29 02:53:34 markd Exp $
 
-SHA1 (tex-colortbl-29803/colortbl.tar.xz) = 3d578d81fe3a3c4c920b484d2572245b59523a6b
-RMD160 (tex-colortbl-29803/colortbl.tar.xz) = 398e728c3ed1c55630cd591af698e330409d9312
-SHA512 (tex-colortbl-29803/colortbl.tar.xz) = e4b5a3ae9e0aba477861aa0606dda07a97a81bf23516606c7bf1b3fabfa93e69b5ffb098147dbf50b854fc5345dbcc30d1509fcbd495eb08349cdf4f8c09a996
-Size (tex-colortbl-29803/colortbl.tar.xz) = 3188 bytes
+BLAKE2s (colortbl.r77682.tar.xz) = b8f78206c34b36f9a84fa0592465d1abc939cbaea178f2f7892fc408a9aa6a87
+SHA512 (colortbl.r77682.tar.xz) = 37734763f6fce19e87f306997851b264a4c4e738aa8924d27a59234d2ff305edcf82281b0b4244f04a98297ddcab417e5bce4eb8706b8ede44b9d4d81c442044
+Size (colortbl.r77682.tar.xz) = 3752 bytes

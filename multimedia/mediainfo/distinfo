@@ -1,7 +1,8 @@
-$NetBSD: distinfo,v 1.12 2016/01/13 20:20:06 wiz Exp $
+$NetBSD: distinfo,v 1.21 2025/11/25 11:29:13 abs Exp $
 
-SHA1 (mediainfo_0.7.81_AllInclusive.7z) = 0f46eef5872218213a786b0fb6ed78f22713fa30
-RMD160 (mediainfo_0.7.81_AllInclusive.7z) = 11c81c6a6de88963d82d6b4eee367a89997aa27a
-SHA512 (mediainfo_0.7.81_AllInclusive.7z) = 5018f90c07a6cce980dcbc584406bd85a092eb947ca70338207728111017991bb2f189a934625fa7f8a97fb6b3c979e1cd90d88521ec5d764743be9cfbd838de
-Size (mediainfo_0.7.81_AllInclusive.7z) = 2677253 bytes
-SHA1 (patch-MediaInfoLib_Source_MediaInfo_MediaInfo__Config.h) = c55f25c0781c1902dd2459d138a88117e3f43de5
+BLAKE2s (mediainfo_25.10_AllInclusive.7z) = 3a4676b9626f50ee4233a2b408ae9435a0b9b2828b0d8010ce7c9501e377c37f
+SHA512 (mediainfo_25.10_AllInclusive.7z) = 1ee322d2d5ade8f3eceb8093f5ac734df83ba0238a679c7dc1ced24577beacf9122d6e881165434e9c0a661145a80627afe2b310ec762b7c127d34c14bc9e2c4
+Size (mediainfo_25.10_AllInclusive.7z) = 21386327 bytes
+SHA1 (patch-MediaInfoLib_Source_MediaInfo_MediaInfo__Config.h) = 19d6cba816c9e282e31fac527cbc39b9303f9f08
+SHA1 (patch-wxWidgets_configure) = 1e66f21dd53cab7777650b82e0a030bd557c1de1
+SHA1 (patch-wxWidgets_src_tiff_configure) = 42c668792c114d17426f0c34ffff972bf1c90e0f

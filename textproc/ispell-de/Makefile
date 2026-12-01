@@ -1,14 +1,15 @@
-# $NetBSD: Makefile,v 1.8 2016/07/30 12:54:52 mef Exp $
+# $NetBSD: Makefile,v 1.14 2022/06/28 11:36:11 wiz Exp $
 #
 
 DISTNAME=	igerman98-20160407
 PKGNAME=	${DISTNAME:S/german98/spell-de/1}
+PKGREVISION=	5
 CATEGORIES=	textproc
 MASTER_SITES=	http://j3e.de/ispell/igerman98/dict/
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://j3e.de/ispell/igerman98/
+HOMEPAGE=	https://j3e.de/ispell/igerman98/
 COMMENT=	German dictionary for interactive spelling checker
 LICENSE=	gnu-gpl-v3 OR gnu-gpl-v2
 

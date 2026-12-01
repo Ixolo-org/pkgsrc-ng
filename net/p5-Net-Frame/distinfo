@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2016/07/26 06:07:12 wen Exp $
+$NetBSD: distinfo,v 1.10 2021/10/26 11:06:19 nia Exp $
 
-SHA1 (Net-Frame-1.16.tar.gz) = f58c7d63fd5e990591c83d25a6858bdfa309dd5e
-RMD160 (Net-Frame-1.16.tar.gz) = 0fb71d860ad3d5de959b2ac0bcd169223e6e7861
-SHA512 (Net-Frame-1.16.tar.gz) = da51915da18117464528c1f0f3c0e376d904b9d23d6d32d0a454358aaa00759312043d3993e7391fb0f3fbe28fa8dcbc255c65fc286e78d921226a1543fc6bae
-Size (Net-Frame-1.16.tar.gz) = 29792 bytes
+BLAKE2s (Net-Frame-1.21.tar.gz) = b30e1e65ffe1bbd6e7de5b6da232329bd312b7cfb4392afba52c05ed51d856bb
+SHA512 (Net-Frame-1.21.tar.gz) = a0c8a8a7825bd82b5ef7bcb1872a53b38199adcc601fbf7a16653f57923659fd46454539b616a1aacb17a175363c005a88ef2948f41cecf32d6edbf46cdcca4f
+Size (Net-Frame-1.21.tar.gz) = 30151 bytes

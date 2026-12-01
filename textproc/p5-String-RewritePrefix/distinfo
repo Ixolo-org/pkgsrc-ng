@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2015/11/04 01:59:48 agc Exp $
+$NetBSD: distinfo,v 1.9 2023/07/04 03:26:15 wen Exp $
 
-SHA1 (String-RewritePrefix-0.007.tar.gz) = c218c11dcb406e5ca9931e5ddbde5cbeb4f008e3
-RMD160 (String-RewritePrefix-0.007.tar.gz) = bd148887912e6764230e0747f6892de2b07a6920
-SHA512 (String-RewritePrefix-0.007.tar.gz) = c5f2eb6c7661809b4783378a4a33445dfd91fea22cd0a11c9e8d42683879fd6f95c465f7902db2573d5939dc18b250c1fd787d63e3c8a2e15febfd2c8fbd5a10
-Size (String-RewritePrefix-0.007.tar.gz) = 13553 bytes
+BLAKE2s (String-RewritePrefix-0.009.tar.gz) = b061280732eaf852d30897f50e01db0d40121af2477a8ea70edc680ffe2c2435
+SHA512 (String-RewritePrefix-0.009.tar.gz) = e2498aebb2c9fbb8fe32a8e8aceb29e0e1d514092385b14d72cc5c2c9921dacff4dc7c4ec1e3d0b27e89ebca4cd0226b416c3aa99ca57174d845cec7fceceb8d
+Size (String-RewritePrefix-0.009.tar.gz) = 17175 bytes

@@ -1,14 +1,15 @@
-# $NetBSD: Makefile,v 1.1 2014/08/12 05:00:34 schmonz Exp $
+# $NetBSD: Makefile,v 1.7 2023/10/14 16:52:54 schmonz Exp $
 
 DISTNAME=	nacl-20110221
+PKGREVISION=	3
 CATEGORIES=	security
-MASTER_SITES=	${HOMEPAGE}
+MASTER_SITES=	https://hyperelliptic.org/nacl/
 EXTRACT_SUFX=	.tar.bz2
 
-MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://hyperelliptic.org/nacl/
+MAINTAINER=	schmonz@NetBSD.org
+HOMEPAGE=	https://nacl.cr.yp.to/
 COMMENT=	Secure, usable, fast networking and cryptography library
-LICENSE=	djb-nonlicense
+LICENSE=	public-domain
 
 USE_LANGUAGES=	c c++
 
@@ -20,10 +21,17 @@ do-build:
 	${AR} -r build/*/lib/*/libnacl.a build/*/lib/*/randombytes.o
 
 do-install:
-	cd ${WRKSRC}/build/* && \
-	${INSTALL_PROGRAM} bin/nacl-sha256 ${DESTDIR}${PREFIX}/bin &&	\
-	${INSTALL_PROGRAM} bin/nacl-sha512 ${DESTDIR}${PREFIX}/bin &&	\
-	${INSTALL_LIB} lib/*/* ${DESTDIR}${PREFIX}/lib &&		\
-	${INSTALL_DATA} include/*/* ${DESTDIR}${PREFIX}/include
+	cd ${WRKSRC}/build/* &&						\
+	for i in nacl-sha256 nacl-sha512				\
+		curvecpclient curvecpserver				\
+		curvecpmakekey curvecpprintkey curvecpmessage; do	\
+		${INSTALL_PROGRAM} bin/$${i} ${DESTDIR}${PREFIX}/bin;	\
+	done &&								\
+	for i in lib/*/*; do						\
+		${INSTALL_LIB} $${i} ${DESTDIR}${PREFIX}/lib;		\
+	done &&								\
+	for i in include/*/*; do					\
+		${INSTALL_DATA} $${i} ${DESTDIR}${PREFIX}/include;	\
+	done
 
 .include "../../mk/bsd.pkg.mk"

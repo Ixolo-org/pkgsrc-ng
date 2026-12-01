@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.15 2026/05/11 12:51:19 adam Exp $
+
+BLAKE2s (guppy3-3.1.7.tar.gz) = 51d1a3e06eb99e69f302a3ec945da2a052a48340544ba4deef638e17e3e4fd05
+SHA512 (guppy3-3.1.7.tar.gz) = 6061fa5808071b19840e52ff9ece4d60bb40fb46d28411a301935d6d2e07c373f4914595cdc7b34cf9ed939864229bde48f383f0b738fe8ed44d104638e88b43
+Size (guppy3-3.1.7.tar.gz) = 351522 bytes

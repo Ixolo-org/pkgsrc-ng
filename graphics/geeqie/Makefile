@@ -1,39 +1,65 @@
-# $NetBSD: Makefile,v 1.59 2016/08/03 10:22:51 adam Exp $
+# $NetBSD: Makefile,v 1.173 2026/09/02 19:02:36 wiz Exp $
 
-DISTNAME=	geeqie-1.3
-EXTRACT_SUFX=	.tar.xz
-PKGREVISION=	1
+DISTNAME=	geeqie-3.1
+PKGREVISION=	2
 CATEGORIES=	graphics
-MASTER_SITES=	http://www.geeqie.org/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=BestImageViewer/}
+EXTRACT_SUFX=	.tar.xz
+GITHUB_RELEASE=	v${PKGVERSION_NOREV}
 
 MAINTAINER=	gdt@NetBSD.org
-HOMEPAGE=	http://www.geeqie.org/
+#MAINTAINER=	wiz@NetBSD.org
+HOMEPAGE=	https://www.geeqie.org/
 COMMENT=	Image viewer
 LICENSE=	gnu-gpl-v2
 
-GNU_CONFIGURE=		yes
+TOOL_DEPENDS+=	gettext-m4-[0-9]*:../../devel/gettext-m4
+DEPENDS+=	webp-pixbuf-loader-[0-9]*:../../graphics/webp-pixbuf-loader
+
+CONFLICTS=	geeqie-gtk3-[0-9]*
 
 LDFLAGS.SunOS+=		-lm -lsocket -lnsl
 
+MESON_ARGS+=	-Ddoxygen=disabled
+MESON_ARGS+=	-Dpandoc=disabled
+# Do not build html documentation.
+# \todo Consider depending on yelp instead
+MESON_ARGS+=	-Dyelp-build=disabled
+
 USE_PKGLOCALEDIR=	yes
 USE_LANGUAGES=		c c++
-USE_TOOLS=		bash:run gmake intltool msgfmt pkg-config automake autoconf autoreconf
+USE_CXX_FEATURES=	c++17
+# awk -W
+USE_TOOLS=		bash:run gawk msgfmt pkg-config
 
-REPLACE_BASH=		plugins/rotate/geeqie-rotate
-REPLACE_BASH+=		plugins/ufraw/geeqie-ufraw
-REPLACE_BASH+=		plugins/import/geeqie-import
+REPLACE_BASH+=		data/plugins/resize-image/downsize
 
-pre-configure:
-	cd ${WRKSRC} && NOCONFIGURE=yes ${SH} ./autogen.sh
+MESON_ARGS+=	-Dgq_localedir='${PREFIX}/${PKGLOCALEDIR}/locale'
+MESON_ARGS+=	--localedir='${PKGLOCALEDIR}/locale'
 
-post-build:
-	cd ${WRKSRC}/doc && ${MAKE_PROGRAM} html
+INSTALLATION_DIRS=	${PKGMANDIR}/man1
+
+# test status as of 3.1
+# Ok:                1058
+# Fail:              1
+
+.include "../../mk/bsd.fast.prefs.mk"
+
+post-install:
+.if ${PKGMANDIR} != "share/man"
+	${MV} ${DESTDIR}${PREFIX}/share/man/man1/*.1 ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1
+.endif
 
 .include "options.mk"
 
+.include "../../devel/meson/build.mk"
 .include "../../graphics/exiv2/buildlink3.mk"
+.include "../../graphics/hicolor-icon-theme/buildlink3.mk"
 .include "../../graphics/lcms2/buildlink3.mk"
+.include "../../graphics/libheif/buildlink3.mk"
+.include "../../graphics/libjxl/buildlink3.mk"
+.include "../../graphics/openjpeg/buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
-.include "../../textproc/gnome-doc-utils/buildlink3.mk"
-.include "../../x11/gtk2/buildlink3.mk"
+.include "../../devel/gettext-tools/msgfmt-desktop.mk"
+.include "../../x11/gtk4/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

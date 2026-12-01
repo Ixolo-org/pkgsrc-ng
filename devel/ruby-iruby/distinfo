@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.10 2026/07/07 14:05:56 taca Exp $
+
+BLAKE2s (iruby-0.8.3.gem) = ca1f5c7c2c43e4af04bce73649781454bd7798a2c9894b9e1912d5ca7b74e5ec
+SHA512 (iruby-0.8.3.gem) = 3d1ff243bec663175569b2fac60af04bdd38f2d93e268cc5a70329cf1a1bd02eb98b5dfc23df55a838339e876e61a9c2105658e77d030e9b062e2c3c8ac5939c
+Size (iruby-0.8.3.gem) = 113152 bytes

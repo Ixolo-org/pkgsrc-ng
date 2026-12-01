@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.3 2015/04/19 13:30:35 tnn Exp $
+# $NetBSD: Makefile,v 1.6 2017/10/27 20:59:59 khorben Exp $
 #
 PROGS=	as-wrapper cc-wrapper c++-wrapper cpp-wrapper f77-wrapper \
 	imake-wrapper ld-wrapper libtool-wrapper shlibtool-wrapper
@@ -16,7 +16,7 @@ LDADD+=		-lnbcompat
 
 CC_SRCS=	${LIB_SRCS} generic-transform-cc.c normalise-cc.c
 
-SRCS.as-wrapper=	${CC_SRCS} as-wrapper.c
+SRCS.as-wrapper=	${CC_SRCS} as-wrapper.c normalise-as.c
 SRCS.cc-wrapper=	${CC_SRCS} cc-wrapper.c transform-cc.c
 SRCS.c++-wrapper=	${CC_SRCS} c++-wrapper.c transform-cc.c
 SRCS.cpp-wrapper=	${CC_SRCS} cpp-wrapper.c
@@ -39,7 +39,9 @@ CLEANFILES+=	.work-new.log \
 
 transform-cc.c: transform-gcc.c
 
+.ifdef MAINTAINER_MODE
 transform-gcc.c: transform-gcc-rules rules2src.awk
 	awk -v output=transform-gcc.c -f rules2src.awk transform-gcc-rules
+.endif
 
 .include <bsd.prog.mk>

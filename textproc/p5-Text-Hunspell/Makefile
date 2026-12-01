@@ -1,19 +1,23 @@
-# $NetBSD: Makefile,v 1.5 2016/06/08 19:24:38 wiz Exp $
+# $NetBSD: Makefile,v 1.23 2026/07/16 19:05:15 wiz Exp $
 
-DISTNAME=	Text-Hunspell-2.11
+DISTNAME=	Text-Hunspell-2.16
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	2
+PKGREVISION=	4
 CATEGORIES=	textproc perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Text/}
 
-MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Text-Hunspell
+MAINTAINER=	gutteridge@NetBSD.org
+HOMEPAGE=	https://metacpan.org/release/Text-Hunspell
 COMMENT=	Perl module to interface with GNU Hunspell
 LICENSE=	${PERL5_LICENSE}
 
-BUILD_DEPENDS+=	p5-ExtUtils-PkgConfig-[0-9]*:../../devel/p5-ExtUtils-PkgConfig
+TOOL_DEPENDS+=	p5-Alien-Hunspell-[0-9]*:../../textproc/p5-Alien-Hunspell
 
-USE_LANGUAGES=          c c++
+USE_LANGUAGES=		c c++
+
+# Mostly needed due to hunspell headers making c++98 default unacceptable.
+FORCE_CXX_STD=		c++11
+USE_CXX_FEATURES+=	c++11
 
 PERL5_PACKLIST=	auto/Text/Hunspell/.packlist
 

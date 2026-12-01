@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2022/10/01 08:31:02 wen Exp $
+
+BLAKE2s (Test-Lib-0.003.tar.gz) = 2d5a8b810926b52defa442adc9e953ed6b4237465907a83276957d8682c0546d
+SHA512 (Test-Lib-0.003.tar.gz) = f7c8aca697d07fe05bac38c8dd509eed32ea5698d4d449af73106ba0b0a17e297396aa656097e8e1027c9254e890b1a5d9da75e62fa888ecd52d74caa5f7e718
+Size (Test-Lib-0.003.tar.gz) = 10518 bytes

@@ -1,7 +1,6 @@
-$NetBSD: distinfo,v 1.27 2016/08/21 21:19:53 markd Exp $
+$NetBSD: distinfo,v 1.47 2026/08/16 11:44:29 wiz Exp $
 
-SHA1 (oxygen-icons5-5.25.0.tar.xz) = 13631f7644c3e52e9d961960ee4a229bc5469c04
-RMD160 (oxygen-icons5-5.25.0.tar.xz) = ea41cac96083110fe8e97e377bbc296f2c2850fa
-SHA512 (oxygen-icons5-5.25.0.tar.xz) = b8ca6e771ce3e60a419603978065cd1562ab0928e4c011fb0531e58073635cd4b27469706b5132c4d58e36e91bbc9b095dcc45c5e01af151088cf27a4ca4aed3
-Size (oxygen-icons5-5.25.0.tar.xz) = 233293644 bytes
-SHA1 (patch-CMakeLists.txt) = 0e12ca7ce8c297911e2ab58541768f5f9560bb01
+BLAKE2s (oxygen-icons-6.29.0.tar.xz) = 74cc78ff2483a9377af77345aa74060f4a081c7b04b910204478a2da0d52b5ed
+SHA512 (oxygen-icons-6.29.0.tar.xz) = 90cb06df1100f8a6fb61aa30b24a08689762c59ba16f1d58412a74fa8c598e1ec912b89f7ac430a0ed1cffdb5bfba9ab31702eb64ad4bd9294aeb25bd94d1189
+Size (oxygen-icons-6.29.0.tar.xz) = 264890988 bytes
+SHA1 (patch-CMakeLists.txt) = d12b54ae71f2934192dea1a75eb22301060179a3

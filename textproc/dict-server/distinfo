@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.23 2015/11/04 01:59:27 agc Exp $
+$NetBSD: distinfo,v 1.29 2024/11/17 13:16:34 cheusov Exp $
 
-SHA1 (dictd-1.12.1.tar.gz) = 5870cc0f727f89091d0ae8a054b37e891f4cf145
-RMD160 (dictd-1.12.1.tar.gz) = 6c8b2ea5a8afa26fde019dea686d52ab5007ea17
-SHA512 (dictd-1.12.1.tar.gz) = 51bceba36f9e34ffcbbf42a6235aab6097fe66ba8ed086ea60d0df8b7daf91c6449fdf7c5605150c77035d98029053233db106f9188786b30e02ecd61748209b
-Size (dictd-1.12.1.tar.gz) = 423870 bytes
+BLAKE2s (dictd-1.13.3.tar.gz) = a82dbe156cf6abcdd60bc6b35e232ca6923afcda40eca21037ca764480e3e09f
+SHA512 (dictd-1.13.3.tar.gz) = 41091fa3c9ae5d9b6139ea765d20f1f9f801e25e97ffb5aba6bb7e9fbddb4c2b2018d25092b341af430a80c6051db1e35a9d93d5ee8f97760006053ed30f4d58
+Size (dictd-1.13.3.tar.gz) = 390047 bytes

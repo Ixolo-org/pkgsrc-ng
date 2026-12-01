@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2025/05/06 12:43:22 wiz Exp $
+
+BLAKE2s (pyfxa-0.8.1.tar.gz) = 577e52b9263c6dee8c982328324a34c7a6a24dd69664106dcd25177df22848c4
+SHA512 (pyfxa-0.8.1.tar.gz) = db30a2e9346588a6efb92d7cdb0e103c4c5f5510abdeb9903d5ce1d6a02c1dae4fc6884678f31fda4ee04f0feedb5a5cdb8bcc1ca6e31690760e0323702515a8
+Size (pyfxa-0.8.1.tar.gz) = 39903 bytes

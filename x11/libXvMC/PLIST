@@ -1,6 +1,14 @@
-@comment $NetBSD: PLIST,v 1.3 2010/01/15 18:32:19 tnn Exp $
+@comment $NetBSD: PLIST,v 1.5 2024/02/09 21:17:01 wiz Exp $
 include/X11/extensions/XvMClib.h
-lib/libXvMC.la
-lib/libXvMCW.la
+include/X11/extensions/vldXvMC.h
+lib/libXvMC.a
+lib/libXvMC.so
+lib/libXvMC.so.1
+lib/libXvMC.so.1.0.0
+lib/libXvMCW.a
+lib/libXvMCW.so
+lib/libXvMCW.so.1
+lib/libXvMCW.so.1.0.0
+lib/pkgconfig/xvmc-wrapper.pc
 lib/pkgconfig/xvmc.pc
 share/doc/libXvMC/XvMC_API.txt

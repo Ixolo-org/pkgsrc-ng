@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.3 2016/06/05 04:57:39 wen Exp $
+$NetBSD: distinfo,v 1.7 2021/10/26 10:17:11 nia Exp $
 
-SHA1 (Object-Declare-0.23.tar.gz) = 331543a4a297eeb2eaea6861fbf86018e445abc7
-RMD160 (Object-Declare-0.23.tar.gz) = 78fa8b5e230b5c87700907678b28002e3daf2721
-SHA512 (Object-Declare-0.23.tar.gz) = 39071a5f0913edadd10e2604ebfa3656a9dcfa4d88ab7b63a2426c40a16508f9f772b30019144d5be4e493b3bd962777f7ea24393e146daa9c4617a4bf9a20dc
-Size (Object-Declare-0.23.tar.gz) = 11610 bytes
+BLAKE2s (Object-Declare-0.25.tar.gz) = 1c35ab86c10b2a7778202bb62443231616a1ee5d616ae040cb10d44b93fab246
+SHA512 (Object-Declare-0.25.tar.gz) = 0c474378b9dc721ef4ed3e80fa31c3668c7d7d3cb24091dca0b35a79d51c836981ea63993bf56af0eb19f67417da5f0bb7acfb48df2f9f84181f9103418cb971
+Size (Object-Declare-0.25.tar.gz) = 15317 bytes

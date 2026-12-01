@@ -1,33 +1,21 @@
-# $NetBSD: Makefile,v 1.11 2016/08/28 15:48:34 wiz Exp $
+# $NetBSD: Makefile,v 1.31 2025/10/16 09:37:17 adam Exp $
 
-DISTNAME=	v0.7.6
-PROPERNAME=	${DISTNAME:S/v/xattr-/}
-PKGNAME=	${PYPKGPREFIX}-${PROPERNAME}
-CATEGORIES=	sysutils
-MASTER_SITES=	https://github.com/xattr/xattr/archive/
+DISTNAME=	xattr-1.3.0
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
+CATEGORIES=	sysutils python
+MASTER_SITES=	${MASTER_SITE_PYPI:=x/xattr/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	https://github.com/xattr/xattr/
+HOMEPAGE=	https://github.com/xattr/xattr
 COMMENT=	Python wrapper for extended filesystem attributes
 LICENSE=	mit
 
-DEPENDS+=	${PYPKGPREFIX}-cffi>=0.8.1:../../devel/py-cffi
-DEPENDS+=	${PYPKGPREFIX}-cparser-[0-9]*:../../devel/py-cparser
-
-DIST_SUBDIR=	xattr
-
-WRKSRC=		${WRKDIR}/${PROPERNAME}
-EGG_NAME=	${PROPERNAME}
-USE_LANGUAGES=	c
-REPLACE_PYTHON=	xattr/tool.py
-
-# XXX: builds, installs, but cannot be executed
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+DEPENDS+=	${PYPKGPREFIX}-cffi>=1.16.0:../../devel/py-cffi
 
 post-install:
-	${MV} ${DESTDIR}${PREFIX}/bin/xattr \
-		${DESTDIR}${PREFIX}/bin/xattr-${PYVERSSUFFIX}
+	cd ${DESTDIR}${PREFIX}/bin && \
+	${MV} xattr xattr-${PYVERSSUFFIX} || ${TRUE}
 
-.include "../../lang/python/application.mk"
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.8 2026/01/18 14:10:50 taca Exp $
+
+BLAKE2s (rqrcode-3.1.1.gem) = 18d32fdfbad34d78fa33c2b7161985a1e53c9d74ca5b49e3c5595a0544ad0641
+SHA512 (rqrcode-3.1.1.gem) = a5f2836d2bcd5a80fb03a0029717eb9b036c92a286f1b57355ce30d7fbf6fc5dfe1b04647d43c8bb10dacd50fbfb6b9e7dbe1c805c606291a6014427697398f5
+Size (rqrcode-3.1.1.gem) = 106496 bytes

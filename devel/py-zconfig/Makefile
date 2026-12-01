@@ -1,24 +1,30 @@
-# $NetBSD: Makefile,v 1.14 2016/07/09 13:03:44 wiz Exp $
+# $NetBSD: Makefile,v 1.33 2025/11/28 12:13:29 adam Exp $
 
-DISTNAME=		ZConfig-2.6.1
-PKGNAME=		${PYPKGPREFIX}-${DISTNAME:tl}
-CATEGORIES=		devel python
-MASTER_SITES=		${MASTER_SITE_PYPI:=Z/ZConfig/}
+DISTNAME=	zconfig-4.3
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
+CATEGORIES=	devel python
+MASTER_SITES=	${MASTER_SITE_PYPI:=Z/ZConfig/}
 
-MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.zope.org/Members/fdrake/zconfig/
-COMMENT=		Configuration library
-#LICENSE=		zope-public-license-v2.1
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://github.com/zopefoundation/ZConfig
+COMMENT=	Configuration library
+LICENSE=	zpl-2.1
 
-USE_LANGUAGES=		# empty
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+TEST_DEPENDS+=	${PYPKGPREFIX}-docutils-[0-9]*:../../textproc/py-docutils
+TEST_DEPENDS+=	${PYPKGPREFIX}-manuel-[0-9]*:../../textproc/py-manuel
+TEST_DEPENDS+=	${PYPKGPREFIX}-zope.exceptions-[0-9]*:../../devel/py-zope.exceptions
+TEST_DEPENDS+=	${PYPKGPREFIX}-zope.testrunner-[0-9]*:../../devel/py-zope.testrunner
 
-INSTALLATION_DIRS+=	share/doc/py-zconfig
-
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35
+USE_LANGUAGES=	# none
 
 post-install:
-	${INSTALL_DATA} ${WRKSRC}/doc/zconfig.pdf \
-		${DESTDIR}${PREFIX}/share/doc/py-zconfig
+	cd ${DESTDIR}${PREFIX}/bin && \
+	${MV} zconfig zconfig-${PYVERSSUFFIX} && \
+	${MV} zconfig_schema2html zconfig_schema2html-${PYVERSSUFFIX} || ${TRUE}
 
-.include "../../lang/python/egg.mk"
+do-test:
+	cd ${WRKSRC} && ${SETENV} ${TEST_ENV} zope-testrunner-${PYVERSSUFFIX} --test-path=src
+
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

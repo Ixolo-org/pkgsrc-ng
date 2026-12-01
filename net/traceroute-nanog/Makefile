@@ -1,17 +1,17 @@
-# $NetBSD: Makefile,v 1.8 2016/02/25 16:20:53 jperkin Exp $
+# $NetBSD: Makefile,v 1.15 2026/08/03 13:12:30 wiz Exp $
 
 DISTNAME=	traceroute-nanog_6.4.2.orig
 PKGNAME=	${DISTNAME:S/.orig//:S/_/-/}
+PKGREVISION=	1
 CATEGORIES=	net
-MASTER_SITES=	ftp://unix.hensa.ac.uk/sites/archive.ubuntu.com/ubuntu/pool/universe/t/traceroute-nanog/ \
-		http://www.ftp.uni-erlangen.de/pub/pc/TheOpenCD/old-images/ubuntu/pool/universe/t/traceroute-nanog/ \
-		http://traceroute-nanog.sourcearchive.com/downloads/6.4.2-1/
+MASTER_SITES=	http://archive.debian.org/debian//pool/main/t/traceroute-nanog/
 
 # for the man page:
 PATCH_SITES=	${MASTER_SITES}
 PATCHFILES=	traceroute-nanog_6.4.2-1.diff.gz
+PATCH_DIST_STRIP=	-p0
 
-COMMENT=	Traceroute implementation with extend features
+COMMENT=	Traceroute implementation with extended features
 MAINTAINER=	schwarz@NetBSD.org
 
 WRKSRC=		${WRKDIR}/${DISTNAME:S/_/-/}
@@ -33,7 +33,7 @@ LIBS.SunOS+=		-lresolv -lsocket -lnsl
 
 .if ${OPSYS} == "Darwin"
 CPPFLAGS+=	-DBIND_8_COMPAT -DRA_SERVICE=\"nicname\"
-.  if !empty(OS_VERSION:M10.*) # MacOS X 10.6.X aka Snow Leopard
+.  if !empty(OS_VERSION:M1[0-9].*) # MacOS X 10.6.X aka Snow Leopard, or later
 LIBS+=		-lresolv
 .  endif
 .endif
@@ -44,11 +44,13 @@ CPPFLAGS+=	-Dsocklen_t=int
 
 INSTALLATION_DIRS=	sbin ${PKGMANDIR}/man8
 
+SPECIAL_PERMS+=		sbin/traceroute-nanog ${SETUID_ROOT_PERMS}
+
 do-build:
-		cd ${WRKSRC} && ${CC} ${CPPFLAGS} ${CFLAGS} traceroute.c -o traceroute-nanog ${LDFLAGS} -lm ${LIBS}
+	cd ${WRKSRC} && ${CC} ${CPPFLAGS} ${CFLAGS} traceroute.c -o traceroute-nanog ${LDFLAGS} -lm ${LIBS}
 
 do-install:
-		${INSTALL_PROGRAM} ${WRKSRC}/traceroute-nanog ${DESTDIR}${PREFIX}/sbin
-		${INSTALL_MAN} ${WRKSRC}/${PKGNAME}/debian/traceroute-nanog.genuine.8 ${DESTDIR}${PREFIX}/${PKGMANDIR}/man8/traceroute-nanog.8
+	${INSTALL_PROGRAM} ${WRKSRC}/traceroute-nanog ${DESTDIR}${PREFIX}/sbin
+	${INSTALL_MAN} ${WRKSRC}/traceroute-nanog-${PKGVERSION_NOREV}/debian/traceroute-nanog.genuine.8 ${DESTDIR}${PREFIX}/${PKGMANDIR}/man8/traceroute-nanog.8
 
 .include "../../mk/bsd.pkg.mk"

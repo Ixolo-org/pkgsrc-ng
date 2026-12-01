@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2026/02/10 08:53:30 markd Exp $
+
+BLAKE2s (modes.doc.r77365.tar.xz) = 190d553f210b0d7278696ca6a7452636155078d2cfecab6a76faba49348f00d5
+SHA512 (modes.doc.r77365.tar.xz) = cd639b246b25876061d90538dc7b70f4057b1cb222c98654e54093ed97d4643ffb0fc0929cfd6b8fc71a86ffcc76cc78eb84c38b3838aa6ae993ff501263a375
+Size (modes.doc.r77365.tar.xz) = 265132 bytes

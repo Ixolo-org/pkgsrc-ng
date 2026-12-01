@@ -1,19 +1,18 @@
-# $NetBSD: Makefile,v 1.5 2016/06/08 17:43:47 wiz Exp $
+# $NetBSD: Makefile,v 1.12 2025/02/23 21:06:10 wiz Exp $
 
-DISTNAME=	Flask-DebugToolbar-0.9.2
-PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
-CATEGORIES=	python www
+DISTNAME=	flask_debugtoolbar-0.16.0
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME:S/_/-/}
+PKGREVISION=	1
+CATEGORIES=	www python
 MASTER_SITES=	${MASTER_SITE_PYPI:=F/Flask-DebugToolbar/}
 
-MAINTAINER=	rodent@NetBSD.org
-HOMEPAGE=	http://flask-debugtoolbar.rtfd.org/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://flask-debugtoolbar.readthedocs.io/
 COMMENT=	Port of the Django debug toolbar to Flask
 LICENSE=	apache-2.0 AND gnu-gpl-v3 AND gnu-lgpl-v2.1 AND mit AND modified-bsd
 
-DEPENDS+=	${PYPKGPREFIX}-flask>0.8:../../www/py-flask
-DEPENDS+=	${PYPKGPREFIX}-blinker-[0-9]*:../../devel/py-blinker
-DEPENDS+=	${PYPKGPREFIX}-itsdangerous-[0-9]*:../../security/py-itsdangerous
-DEPENDS+=	${PYPKGPREFIX}-werkzeug-[0-9]*:../../www/py-werkzeug
+TOOL_DEPENDS+=	${PYPKGPREFIX}-flit_core>=3.11:../../devel/py-flit_core
+DEPENDS+=	${PYPKGPREFIX}-flask>=2.3.0:../../www/py-flask
 
 USE_LANGUAGES=	# none
 
@@ -23,5 +22,5 @@ post-install:
 	${CHMOD} -x ${DESTDIR}${PREFIX}/${PYSITELIB}/flask_debugtoolbar/static/img/tick-red.png
 	${CHMOD} -x ${DESTDIR}${PREFIX}/${PYSITELIB}/flask_debugtoolbar/static/img/tick.png
 
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,12 +1,13 @@
-# $NetBSD: Makefile,v 1.1 2016/08/24 23:28:47 markd Exp $
+# $NetBSD: Makefile,v 1.16 2026/07/16 19:06:15 wiz Exp $
 
-DISTNAME=	Role-REST-Client-0.18
+DISTNAME=	Role-REST-Client-0.23
 PKGNAME=	p5-${DISTNAME}
+PKGREVISION=	8
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/K/KA/KAARE/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Role-REST-Client
+HOMEPAGE=	https://metacpan.org/release/Role-REST-Client
 COMMENT=	REST Client Role
 LICENSE=	${PERL5_LICENSE}
 
@@ -16,6 +17,18 @@ DEPENDS+=	p5-Try-Tiny-[0-9]*:../../devel/p5-Try-Tiny
 DEPENDS+=	p5-Type-Tiny>=0.024:../../devel/p5-Type-Tiny
 DEPENDS+=	p5-HTTP-Thin-[0-9]*:../../www/p5-HTTP-Thin
 DEPENDS+=	p5-URI-Escape-XS>=0.11:../../www/p5-URI-Escape-XS
+DEPENDS+=	p5-Moo>=1.003000:../../devel/p5-Moo
+DEPENDS+=	p5-Moose-[0-9]*:../../devel/p5-Moose
+DEPENDS+=	p5-Plack-[0-9]*:../../www/p5-Plack
+DEPENDS+=	p5-JSON>=2.00:../../converters/p5-JSON
+DEPENDS+=	p5-JSON-MaybeXS-[0-9]*:../../converters/p5-JSON-MaybeXS
+DEPENDS+=	p5-YAML-[0-9]*:../../textproc/p5-YAML
+DEPENDS+=	p5-XML-Simple-[0-9]*:../../textproc/p5-XML-Simple
+
+TOOL_DEPENDS+=	p5-Test-Deep-[0-9]*:../../devel/p5-Test-Deep
+TOOL_DEPENDS+=	p5-Test-Exception-[0-9]*:../../devel/p5-Test-Exception
+TOOL_DEPENDS+=	p5-Test-TCP-[0-9]*:../../net/p5-Test-TCP
+TOOL_DEPENDS+=	p5-Test-Warnings-[0-9]*:../../devel/p5-Test-Warnings
 
 PERL5_PACKLIST=	auto/Role/REST/Client/.packlist
 

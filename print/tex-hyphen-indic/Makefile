@@ -1,15 +1,15 @@
-# $NetBSD: Makefile,v 1.2 2016/06/16 04:06:07 markd Exp $
+# $NetBSD: Makefile,v 1.10 2026/03/26 08:07:44 markd Exp $
 
 DISTNAME=	hyphen-indic
-PKGNAME=	tex-${DISTNAME}-2016
-TEXLIVE_REV=	40340
+PKGNAME=	tex-${DISTNAME}-2026
+TEXLIVE_REV=	78069
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 COMMENT=	Indic hyphenation patterns
 LICENSE=	lppl-1.3c
 
-DEPENDS+=	tex-hyphen-base-[0-9]*:../../print/tex-hyphen-base
 DEPENDS+=	tex-hyph-utf8-[0-9]*:../../print/tex-hyph-utf8
+DEPENDS+=	tex-hyphen-base-[0-9]*:../../print/tex-hyphen-base
 
 TEX_HYPHEN_DAT+=	assamese loadhyph-as.tex
 TEX_HYPHEN_DEF+=	\\addlanguage{assamese}{loadhyph-as.tex}{}{1}{1}
@@ -99,6 +99,16 @@ TEX_HYPHEN_LUA+=	['panjabi']={ \
 			  righthyphenmin=1, \
 			  synonyms={}, \
 			  patterns='hyph-pa.pat.txt', \
+			  hyphenation='', \
+			},
+TEX_HYPHEN_DAT+=	pali loadhyph-pi.tex
+TEX_HYPHEN_DEF+=	\\addlanguage{pali}{loadhyph-pi.tex}{}{1}{2}
+TEX_HYPHEN_LUA+=	['pali']={ \
+			  loader='loadhyph-pi.tex', \
+			  lefthyphenmin=1, \
+			  righthyphenmin=2, \
+			  synonyms={}, \
+			  patterns='hyph-pi.pat.txt', \
 			  hyphenation='', \
 			},
 TEX_HYPHEN_DAT+=	tamil loadhyph-ta.tex

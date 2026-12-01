@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.3 2016/08/07 09:09:41 markd Exp $
+# $NetBSD: Makefile,v 1.11 2025/05/11 00:00:54 markd Exp $
 
 DISTNAME=	toptesi.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-5.92
-TEXLIVE_REV=	41656
+PKGNAME=	tex-${DISTNAME:S/./-/}-6.4.07
+TEXLIVE_REV=	73464
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/toptesi
+HOMEPAGE=	https://ctan.org/pkg/toptesi
 COMMENT=	Documentation for tex-toptesi
 LICENSE=	lppl-1.3c
 

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2016/06/16 03:54:43 markd Exp $
+$NetBSD: distinfo,v 1.14 2026/03/28 22:19:33 markd Exp $
 
-SHA1 (tex-etoolbox-38031/etoolbox.tar.xz) = 63ab61a7049f951bbc0ab4e7ac60fd15fa50a753
-RMD160 (tex-etoolbox-38031/etoolbox.tar.xz) = 0c8846f7788746e8aa31431a715c9019157769b8
-SHA512 (tex-etoolbox-38031/etoolbox.tar.xz) = db6b3c19c32bd5566c11ed99e7c4e3200fa381e595114ea3fd4b3d34bd9ee6cf6b2deb00046874e32a56ab1b7efbf2f5e89ff234187931317007e2a4d8be5b00
-Size (tex-etoolbox-38031/etoolbox.tar.xz) = 8040 bytes
+BLAKE2s (etoolbox.r77682.tar.xz) = 924b34edd6208a44ff2de8d3a9831a264608c4d2917e65df2394dbb6c03df558
+SHA512 (etoolbox.r77682.tar.xz) = 0de30a7f0329add368a764d28d5be57b23a5c552e80472d48b5e0c78be6c13c6e032bd09620ad2690198f88dbfcaa723dd22bdbf3054da1b63a8e115f7a45ecb
+Size (etoolbox.r77682.tar.xz) = 8780 bytes

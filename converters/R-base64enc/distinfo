@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2026/05/19 21:43:22 mef Exp $
+
+BLAKE2s (R/base64enc_0.1-6.tar.gz) = a506f22d8e93572079aa2fbb2fbbb90776455df243623c9e7809e9ee94a2f9a5
+SHA512 (R/base64enc_0.1-6.tar.gz) = 56dbf99765a78587a203e4f163cefb417cfcfe7e7ae7bed7d286fd03637710169deb97f15701c6130ee5aefbd35be1b1a33c34083ba0d009403e5f7eacff02db
+Size (R/base64enc_0.1-6.tar.gz) = 9418 bytes

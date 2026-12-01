@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.2 2016/09/20 12:59:25 wiz Exp $
+# $NetBSD: Makefile,v 1.6 2024/10/10 17:55:25 nia Exp $
 
-DISTNAME=	sysvinit-2.88dsf
+DISTNAME=	sysvinit-2.96
 PKGNAME=	${DISTNAME:S/sysvinit/pidof/}
 CATEGORIES=	sysutils
-MASTER_SITES=	http://download.savannah.gnu.org/releases/sysvinit/
-EXTRACT_SUFX=	.tar.bz2
+MASTER_SITES=	https://download.savannah.gnu.org/releases/sysvinit/
+EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://download.savannah.gnu.org/releases/sysvinit/
+HOMEPAGE=	https://download.savannah.gnu.org/releases/sysvinit/
 COMMENT=	Linux pidof(8) command
 LICENSE=	gnu-gpl-v2
 
@@ -15,6 +15,9 @@ USE_TOOLS+=	gmake
 BUILD_DIRS=	src
 BUILD_TARGET=	killall5
 AUTO_MKDIRS=	yes
+
+CFLAGS.NetBSD+=	-D_NETBSD_SOURCE
+CFLAGS.SunOS+=	-D__EXTENSIONS__
 
 do-install:
 	${INSTALL_PROGRAM} ${WRKSRC}/src/killall5	\

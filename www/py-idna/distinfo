@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2016/04/08 15:23:33 wiz Exp $
+$NetBSD: distinfo,v 1.28 2026/08/23 08:11:44 wiz Exp $
 
-SHA1 (idna-2.1.tar.gz) = 0ddbcf032e8eb2166ab040e6a92f1efcb43b5852
-RMD160 (idna-2.1.tar.gz) = 35dac9642f026e21279678a5af5d951c56dc584b
-SHA512 (idna-2.1.tar.gz) = b275f48f46694d54915cb48fcc65b683895ff9834bb267c77535aba0c9c6d8ca10dc207cf5ec53c167e66e236d943a3ec577c140aa5cfc8ad286800b7c67b63b
-Size (idna-2.1.tar.gz) = 128996 bytes
+BLAKE2s (idna-3.19.tar.gz) = bb6ea49815ce460438ae3f8abd801c04319fc9fe48eb9dd4be1dbce9fa72f581
+SHA512 (idna-3.19.tar.gz) = 9d80b04098d59eb2f2c82a91d1b8153aa5cf135dafc9f792b69d5efee05a1b7f441a907286741f85992a67b175e2910b2233bdf7492c61a3dc204ff74aed3aca
+Size (idna-3.19.tar.gz) = 215237 bytes

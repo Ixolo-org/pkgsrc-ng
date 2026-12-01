@@ -1,15 +1,14 @@
-# $NetBSD: Makefile,v 1.12 2016/04/13 14:23:29 wen Exp $
-
-CATEGORIES=	math
-MASTER_SITES=	${MASTER_SITE_R_CRAN:=contrib/}
-
-MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	${R_HOMEPAGE_BASE}/mvtnorm/
-COMMENT=	Computes the multivariate normal and t distribution
-LICENSE=	gnu-gpl-v2
+# $NetBSD: Makefile,v 1.26 2025/02/15 04:40:08 mef Exp $
 
 R_PKGNAME=	mvtnorm
-R_PKGVER=	1.0-5
+R_PKGVER=	1.3-3
+
+MAINTAINER=	pkgsrc-users@NetBSD.org
+COMMENT=	Multivariate normal and t distributions
+LICENSE=	gnu-gpl-v2
+
+# Package suggested but not available: 'qrng'
+TEST_DEPENDS+=	R-numDeriv-[0-9]*:../../math/R-numDeriv
 
 USE_LANGUAGES=	c fortran
 

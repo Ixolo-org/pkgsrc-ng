@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/11/04 02:47:31 agc Exp $
+$NetBSD: distinfo,v 1.11 2025/12/09 09:31:14 adam Exp $
 
-SHA1 (webassets-0.11.1.tar.gz) = 50a500d8cd742ad4f933962cea88dbde059b1d18
-RMD160 (webassets-0.11.1.tar.gz) = 5b995e5011601e35de7ad7dadff5d5217431de3e
-SHA512 (webassets-0.11.1.tar.gz) = 67923b121bded325201b89e5a6d6b352dc117f9d68ccd7ab2cbe3d3fd1d58b84901bda0b85c1eabfd74e0e0ebac79c8879b597f128ac23b74e6f5512a56f2a16
-Size (webassets-0.11.1.tar.gz) = 171063 bytes
+BLAKE2s (webassets-3.0.0.tar.gz) = d8926eae057bfc51919041f66c687df670f571dcb07cf888a04c27c7c511f13b
+SHA512 (webassets-3.0.0.tar.gz) = b872b87bd0c6e6eb57f338bfb3185f9da1905c94380aa77eefd5e2f72d184d2deb9e3fe4e96aa75cc6929f4658db2855275ada04540a9ccc332ade667d347d75
+Size (webassets-3.0.0.tar.gz) = 295280 bytes

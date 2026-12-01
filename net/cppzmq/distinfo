@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2025/07/21 08:50:22 adam Exp $
+
+BLAKE2s (cppzmq-4.11.0.tar.gz) = 90cc596899ebe3f633c406b0046a21234a262f3bc3a8efabbcb2b443f2320ced
+SHA512 (cppzmq-4.11.0.tar.gz) = 7ef3866fe0a337771be40153dd744306fa951214329670a068a0344e909b1128fabce22676561d68bed270716e6fabda53e8bcc839184565db634b38d11bdbac
+Size (cppzmq-4.11.0.tar.gz) = 49666 bytes

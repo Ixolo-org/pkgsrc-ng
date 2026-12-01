@@ -1,11 +1,13 @@
-# $NetBSD: options.mk,v 1.14 2016/02/26 10:57:45 jperkin Exp $
+# $NetBSD: options.mk,v 1.32 2026/07/25 20:58:53 wiz Exp $
 
-PKG_OPTIONS_VAR=	PKG_OPTIONS.curl
-PKG_SUPPORTED_OPTIONS=	inet6 libssh2 gssapi ldap rtmp libidn http2
-PKG_SUGGESTED_OPTIONS=	inet6 libidn
-
-# Kerberos is built in - no additional dependency
-PKG_SUGGESTED_OPTIONS.NetBSD+=	gssapi
+PKG_OPTIONS_VAR=		PKG_OPTIONS.curl
+PKG_SUPPORTED_OPTIONS=		inet6 openssl libssh2 gssapi ldap idn http2
+PKG_SUPPORTED_OPTIONS+=		brotli zstd
+PKG_SUGGESTED_OPTIONS=		http2 inet6 idn
+.if ${OPSYS} != "QNX"
+PKG_SUGGESTED_OPTIONS+=		openssl
+.endif
+PKG_OPTIONS_LEGACY_OPTS=	libidn:idn
 
 .include "../../mk/bsd.options.mk"
 
@@ -13,6 +15,13 @@ PKG_SUGGESTED_OPTIONS.NetBSD+=	gssapi
 CONFIGURE_ARGS+=	--enable-ipv6
 .else
 CONFIGURE_ARGS+=	--disable-ipv6
+.endif
+
+.if !empty(PKG_OPTIONS:Mopenssl)
+BUILDLINK_API_DEPENDS.openssl+=	openssl>=3.0
+.include "../../security/openssl/buildlink3.mk"
+.else
+CONFIGURE_ARGS+=	--without-ssl
 .endif
 
 .if !empty(PKG_OPTIONS:Mlibssh2)
@@ -23,6 +32,8 @@ CONFIGURE_ARGS+=	--without-libssh2
 .endif
 
 .if !empty(PKG_OPTIONS:Mgssapi)
+# does not support heimdal after 8.17.0
+KRB5_ACCEPTED=		mit-krb5
 .include "../../mk/krb5.buildlink3.mk"
 CONFIGURE_ARGS+=	--with-gssapi=${KRB5BASE}
 CONFIGURE_ARGS+=	--with-gssapi-includes=${KRB5BASE}/include/gssapi
@@ -38,23 +49,44 @@ CONFIGURE_ARGS+=	--enable-ldaps
 CONFIGURE_ARGS+=	--disable-ldap
 .endif
 
-.if !empty(PKG_OPTIONS:Mrtmp)
-.include "../../net/rtmpdump/buildlink3.mk"
-CONFIGURE_ARGS+=	--with-librtmp
+.if !empty(PKG_OPTIONS:Midn)
+.include "../../devel/libidn2/buildlink3.mk"
+CONFIGURE_ARGS+=	--with-libidn2
 .else
-CONFIGURE_ARGS+=	--without-librtmp
-.endif
-
-.if !empty(PKG_OPTIONS:Mlibidn)
-.include "../../devel/libidn/buildlink3.mk"
-CONFIGURE_ARGS+=	--with-libidn
-.else
-CONFIGURE_ARGS+=	--without-libidn
+CONFIGURE_ARGS+=	--without-libidn2
 .endif
 
 .if !empty(PKG_OPTIONS:Mhttp2)
+USE_TOOLS+=		pkg-config
 CONFIGURE_ARGS+=	--with-nghttp2=${BUILDLINK_PREFIX.nghttp2}
+TEST_DEPENDS+=		nghttp2-tools-[0-9]*:../../www/nghttp2-tools
 .include "../../www/nghttp2/buildlink3.mk"
 .else
 CONFIGURE_ARGS+=	--without-nghttp2
+.endif
+
+# XXX: nghttp3, cmake and curl cause circular dependency
+#.if !empty(PKG_OPTIONS:Mhttp3)
+#USE_TOOLS+=		pkg-config
+#CONFIGURE_ARGS+=	--with-nghttp3=${BUILDLINK_PREFIX.nghttp3}
+#CONFIGURE_ARGS+=	--with-ngtcp2=${BUILDLINK_PREFIX.ngtcp2}
+#TEST_DEPENDS+=		nghttp3-tools-[0-9]*:../../www/nghttp3-tools
+#.include "../../net/ngtcp2/buildlink3.mk"
+#.include "../../www/nghttp3/buildlink3.mk"
+#.else
+#CONFIGURE_ARGS+=	--without-nghttp3
+#.endif
+
+.if !empty(PKG_OPTIONS:Mbrotli)
+.include "../../archivers/brotli/buildlink3.mk"
+CONFIGURE_ARGS+=	--with-brotli
+.else
+CONFIGURE_ARGS+=	--without-brotli
+.endif
+
+.if !empty(PKG_OPTIONS:Mzstd)
+.include "../../archivers/zstd/buildlink3.mk"
+CONFIGURE_ARGS+=	--with-zstd
+.else
+CONFIGURE_ARGS+=	--without-zstd
 .endif

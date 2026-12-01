@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.4 2015/04/25 14:23:42 tnn Exp $
+# $NetBSD: Makefile,v 1.23 2026/09/02 19:03:50 wiz Exp $
 
-DISTNAME=	SDL2_net-2.0.0
-PKGREVISION=	2
+DISTNAME=	SDL2_net-2.2.0
+PKGREVISION=	9
 CATEGORIES=	net
 MASTER_SITES=	http://www.libsdl.org/projects/SDL_net/release/
 
-MAINTAINER=	rodent@NetBSD.org
-HOMEPAGE=	http://www.libsdl.org/projects/SDL_net/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://www.libsdl.org/projects/SDL_net/
 COMMENT=	Small sample cross-platform networking library
 LICENSE=	zlib
 

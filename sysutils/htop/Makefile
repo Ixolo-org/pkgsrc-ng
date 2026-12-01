@@ -1,39 +1,22 @@
-# $NetBSD: Makefile,v 1.14 2016/07/22 05:45:05 wiz Exp $
+# $NetBSD: Makefile,v 1.38 2026/04/29 16:10:16 fox Exp $
 
-DISTNAME=	htop-2.0.2
+DISTNAME=	htop-3.5.1
 CATEGORIES=	sysutils
-MASTER_SITES=	http://hisham.hm/htop/releases/${PKGVERSION_NOREV}/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=htop-dev/}
+GITHUB_RELEASE=	${PKGVERSION_NOREV}
+EXTRACT_SUFX=	.tar.xz
 
-MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://hisham.hm/htop/
+MAINTAINER=	nia@NetBSD.org
+HOMEPAGE=	https://htop.dev/
 COMMENT=	Enhanced version of top utility
 LICENSE=	gnu-gpl-v2
 
-USE_TOOLS+=	automake aclocal autoheader autoconf
 GNU_CONFIGURE=	yes
-USE_NCURSES=	yes # uses ncurses mouse definitions
-
 USE_LIBTOOL=	yes
+USE_CURSES=	getmouse
 
-#ONLY_FOR_PLATFORM=     Linux-*-* FreeBSD-*-* NetBSD-*-*
+.include "options.mk"
 
-pre-configure:
-	set -e; cd ${WRKSRC}; \
-	aclocal; \
-	autoconf; \
-	automake
-
-.include "../../mk/bsd.prefs.mk"
-
-.if ${OPSYS} == "SunOS" && exists(/system/lxproc)
-ONLY_FOR_PLATFORM+=	SunOS-*-*
-CONFIGURE_ARGS+=	--with-proc=/system/lxproc
-.endif
-
-REPLACE_PYTHON+=	scripts/MakeHeader.py
-CONFIGURE_ENV+=		ac_cv_file__proc_stat=yes ac_cv_file__proc_meminfo=yes
-
-.include "../../lang/python/application.mk"
-.include "../../devel/ncursesw/buildlink3.mk"
+.include "../../graphics/hicolor-icon-theme/buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
 .include "../../mk/bsd.pkg.mk"

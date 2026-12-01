@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.3 2024/05/02 10:03:18 pho Exp $
+
+BLAKE2s (apply-refact-0.14.0.0.tar.gz) = 550104b2ec7c0faa8bddf209db0c39cce9fe3b39001f1a74030a0ab13560efdc
+SHA512 (apply-refact-0.14.0.0.tar.gz) = 92c3360aa8ac21994fe14dde71539ce1d999434ff5df9f0cc75bf5fabb34bf27da31ca1f50eee17f2c6f13cbe35aad25aa4c66b38f370e5c1155a51e5e268bca
+Size (apply-refact-0.14.0.0.tar.gz) = 70937 bytes

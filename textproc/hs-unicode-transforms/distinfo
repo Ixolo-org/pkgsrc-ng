@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2023/01/25 02:26:37 pho Exp $
+
+BLAKE2s (unicode-transforms-0.4.0.1.tar.gz) = b98c3118f4158feeec291f35659506e69ab4745c1492913a3d3d4a66b136766b
+SHA512 (unicode-transforms-0.4.0.1.tar.gz) = 3d1347209d2b50fefac1b8bef3a4a82ab8e5f2addc361a338399225e37c933c1e5495f7a7c658c052d818dcc4bee20b48aa37c351fbfdaa926d98ae80f9dab14
+Size (unicode-transforms-0.4.0.1.tar.gz) = 648836 bytes

@@ -1,13 +1,15 @@
-$NetBSD: patch-lib_rpmrc.c,v 1.1 2013/09/15 12:32:22 joerg Exp $
+$NetBSD: patch-lib_rpmrc.c,v 1.3 2025/02/07 15:06:19 adam Exp $
 
---- lib/rpmrc.c.orig	2013-09-14 21:00:41.000000000 +0000
+For macros use a path with _arch.
+
+--- lib/rpmrc.c.orig	2024-10-07 09:35:46.000000000 +0000
 +++ lib/rpmrc.c
-@@ -991,7 +991,7 @@ static void defaultMachine(const char **
- 	else if(rstreq(un.sysname, "Darwin")) { 
- #ifdef __ppc__
- 	    strcpy(un.machine, "ppc");
--#else ifdef __i386__
-+#elif defined(__i386__)
- 	    strcpy(un.machine, "i386");
- #endif 
- 	}
+@@ -493,7 +493,7 @@ static void setDefaults(void)
+     if (!macrofiles) {
+ 	macrofiles = rstrscat(NULL, confdir, "/macros", ":",
+ 				confdir, "/macros.d/macros.*", ":",
+-				confdir, "/platform/%{_target}/macros", ":",
++				confdir, "/platform/%{_arch}/macros", ":",
+ 				confdir, "/fileattrs/*.attr", ":",
+ 				confdir, "/" RPM_VENDOR "/macros", ":",
+ 				SYSCONFDIR "/rpm/macros.*", ":",

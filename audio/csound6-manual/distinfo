@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 01:12:28 agc Exp $
+$NetBSD: distinfo,v 1.6 2021/10/26 09:58:51 nia Exp $
 
-SHA1 (csound6-manual-6.02/manual_src.tar.gz) = c1621be706e0f3d8bceb3878a106630dfccfc056
-RMD160 (csound6-manual-6.02/manual_src.tar.gz) = 3475ccd1f3fd2f255d1a6ebbd63097daf5d6d264
-SHA512 (csound6-manual-6.02/manual_src.tar.gz) = cc16a55f647d3f1262e811ab0d7edd9d539f12989c185141216061180287bfc16c74695f58f5f0c18709ef8903bee5069b14c66ad1c6a2126a95ce769b7397fc
-Size (csound6-manual-6.02/manual_src.tar.gz) = 17840173 bytes
+BLAKE2s (Csound6.15.0_manual_html.zip) = e93915d777e1f4844213a658fb43c01d9c3dfb62439d7615d0076670e7ed419e
+SHA512 (Csound6.15.0_manual_html.zip) = cf7df42f3b6d869a5e9f531c64a50287f9385927b26c48ff3c334b2ed95d17334be85a3ef671008504d1a365b1412e2715dcff61a41e3c83b60621df25d67946
+Size (Csound6.15.0_manual_html.zip) = 20674415 bytes

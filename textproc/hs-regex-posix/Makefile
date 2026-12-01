@@ -1,12 +1,17 @@
-# $NetBSD: Makefile,v 1.2 2014/11/23 12:52:33 szptvlfn Exp $
+# $NetBSD: Makefile,v 1.18 2025/08/13 11:07:34 pho Exp $
 
-DISTNAME=	regex-posix-0.95.2
-PKGREVISION=	1
+DISTNAME=	regex-posix-0.96.0.1
+PKGREVISION=	9
 CATEGORIES=	textproc
 
 MAINTAINER=	pho@cielonegro.org
-COMMENT=	Replaces/Enhances Haskell Text.Regex
+COMMENT=	POSIX Backend for "Text.Regex" (regex-base)
 LICENSE=	modified-bsd
+
+HASKELL_UNRESTRICT_DEPENDENCIES+=	\
+	base	\
+	bytestring	\
+	containers
 
 .include "../../mk/haskell.mk"
 .include "../../textproc/hs-regex-base/buildlink3.mk"

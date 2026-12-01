@@ -1,0 +1,2 @@
+@comment $NetBSD: PLIST,v 1.6 2026/03/30 16:06:23 adam Exp $
+lib/libretro/ppsspp_libretro.${SHLIB_EXT}

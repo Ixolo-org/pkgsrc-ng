@@ -1,7 +1,11 @@
-$NetBSD: distinfo,v 1.10 2016/08/18 12:52:39 ryoon Exp $
+$NetBSD: distinfo,v 1.37 2025/07/12 15:34:12 adam Exp $
 
-SHA1 (po4a-0.48.tar.gz) = 2da707eb1b56998e4c2db84a871d8d5b7c256524
-RMD160 (po4a-0.48.tar.gz) = bd59a7df1ad7ab6029b71d2850978d9e6f656dd2
-SHA512 (po4a-0.48.tar.gz) = aed3203a5030e47af018a46f236001b585673050c9418a7c8d542e6d2426f109c1ecafedce7354c2e538743baa3241653f63c3927b1cdd32500ea00f51ae73cf
-Size (po4a-0.48.tar.gz) = 2383567 bytes
-SHA1 (patch-Po4aBuilder.pm) = 642d3155c5ebd1d85d70dc3359651c602b17fb56
+BLAKE2s (po4a-0.74.tar.gz) = 595a886a782c91bfafdf2119f2556972a8f6319f59da5264d228ff4b77acf9c6
+SHA512 (po4a-0.74.tar.gz) = 0af7099ea25ac3bc8667c84acf0e0b3c9bbcfd45661dc9befe88b2f3363d6c6c428699ca740a470eaefbe1bf9d55fb218844e0e69104a424fbde71eb240cbdd4
+Size (po4a-0.74.tar.gz) = 4769421 bytes
+SHA1 (patch-Po4aBuilder.pm) = d462349a6b4bf18182a8cd0fe54cf3c1aaf5b172
+SHA1 (patch-lib_Locale_Po4a_Po.pm) = 649b19ed250c663019dfb98723c61e13b47e6512
+SHA1 (patch-msguntypot) = 0f53ba5a0a76021c52becec9f0d31e67c998ae0a
+SHA1 (patch-po4a) = b589f42086f3a6471bba30b13face9e6983797bd
+SHA1 (patch-po4a-updatepo) = 1426fac95251eb8aa0ff6b74e3183e8fce470743
+SHA1 (patch-t_Testhelper.pm) = aba5ef8b4d57348f4a1ec8bb63cd9608cf8caf64

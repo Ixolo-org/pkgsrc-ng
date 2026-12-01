@@ -1,12 +1,10 @@
-$NetBSD: distinfo,v 1.30 2016/09/03 18:09:32 nros Exp $
+$NetBSD: distinfo,v 1.40 2025/08/14 01:23:43 ktnb Exp $
 
-SHA1 (claws-mail-3.14.0.tar.xz) = fe5464abeab7391d6947a4570895fd834e52b871
-RMD160 (claws-mail-3.14.0.tar.xz) = 816dbc76325a8fcf704582d12f6de1c837dcd979
-SHA512 (claws-mail-3.14.0.tar.xz) = c127110749af6f5d584f59c3b5800c54a4b06e0b4a8b236d70ef516b7b39c40c870109d58c1d4f13fae6a10176083e948757d95a03c7f1fd526c00cd0c488600
-Size (claws-mail-3.14.0.tar.xz) = 5795536 bytes
-SHA1 (patch-ab) = d1c89842cedad037c9ac3836da630244fe8ff9c9
-SHA1 (patch-af) = 2655fac7e0e7bfb2d50291537eab9481dbc83691
-SHA1 (patch-ah) = cdfd816669c0c1ae6dba0d97a6d1fe5a8c2e4626
-SHA1 (patch-ai) = e2da8ef08afc0543cbbd00b71720d0002f8b9faf
-SHA1 (patch-bb) = 2d432d7c1c3869b76965adea77f05127796a27f5
-SHA1 (patch-ca) = eea9ff85a304f0f66bf6c6cc9b1161f0c36d04f6
+BLAKE2s (claws-mail-4.3.1.tar.xz) = e4764ea37eb66106fe06573d3e2ce349e11f628a61773ab0e49126e37dac5809
+SHA512 (claws-mail-4.3.1.tar.xz) = 1ecd34c9d4b529dbad42febdd873a1cb06c965fbfd9c0677b20b13ccfed7dae23602bdcf63285ff267a55c4b07a5565d9e8c60622b849e1ece1b9e3046995fa9
+Size (claws-mail-4.3.1.tar.xz) = 6782236 bytes
+SHA1 (patch-po_Makefile.in.in) = 88cb5106595d2959f31d7825b7474861281b290c
+SHA1 (patch-src_Makefile.in) = 8e8cc2d08ab640aa51c6a761bb8913f518d1ad65
+SHA1 (patch-src_common_unmime.c) = b572895a8a3be4d6d78b34f6466cc2e80fa9d96f
+SHA1 (patch-src_plugins_vcalendar_vcal__folder.c) = 41978f0e0e390e3665fd92c5200b04ec06aa3e9d
+SHA1 (patch-src_prefs__other.c) = 871782f31872ec459598caa667b6cb518f7a8b35

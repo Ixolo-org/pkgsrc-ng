@@ -1,0 +1,9 @@
+@comment $NetBSD: PLIST,v 1.2 2026/02/08 12:00:01 leot Exp $
+bin/age
+bin/age-inspect
+bin/age-keygen
+bin/age-plugin-batchpass
+man/man1/age-inspect.1
+man/man1/age-keygen.1
+man/man1/age-plugin-batchpass.1
+man/man1/age.1

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2024/04/29 04:00:13 pho Exp $
+
+BLAKE2s (hslua-core-2.3.2.tar.gz) = 4073a34e1f3d9d35b1b3ed9e1404eb9125336a84c1e986795605084ee9d87756
+SHA512 (hslua-core-2.3.2.tar.gz) = 498629479ad9059f134d9c7dae68ead5eba02eb8c8bafeaca7b9229aeb262a5b93f2ae5a7fc324478b92240249cb7d0eaeb55d172e40708c210b8eb34edef20b
+Size (hslua-core-2.3.2.tar.gz) = 39648 bytes

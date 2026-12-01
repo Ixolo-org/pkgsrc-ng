@@ -1,19 +1,18 @@
-# $NetBSD: Makefile,v 1.32 2016/06/08 19:24:53 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.46 2026/07/16 19:05:39 wiz Exp $
 
-DISTNAME=	TimeDate-2.30
+DISTNAME=	TimeDate-2.35
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	3
-CATEGORIES=	textproc perl5
-MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Date/}
+PKGREVISION=	1
+CATEGORIES=	time perl5
+MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/A/AT/ATOOMIC/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://metacpan.org/release/TimeDate
 COMMENT=	Perl5 TimeDate distribution
-HOMEPAGE=	http://search.cpan.org/dist/TimeDate/
 LICENSE=	${PERL5_LICENSE}
 
 USE_LANGUAGES=		# empty
-PERL5_PACKLIST=		auto/Date/Parse/.packlist
+PERL5_PACKLIST=		auto/TimeDate/.packlist
 
 post-extract:
 	cd ${WRKSRC};							\

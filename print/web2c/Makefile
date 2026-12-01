@@ -1,38 +1,43 @@
-# $NetBSD: Makefile,v 1.54 2016/08/01 14:23:58 wiz Exp $
+# $NetBSD: Makefile,v 1.122 2026/09/02 19:04:12 wiz Exp $
 
-DISTNAME=	texlive-20160523-source
-PKGNAME=	web2c-2016
-PKGREVISION=	1
+PKGREVISION= 1
+.include "../../print/texlive/Makefile.common"
+
+PKGNAME=	web2c-2026
 CATEGORIES=	print
-MASTER_SITES=	ftp://tug.org/historic/systems/texlive/2016/
-EXTRACT_SUFX=	.tar.xz
 
-MAINTAINER=	minskim@NetBSD.org
-HOMEPAGE=	http://www.tug.org/web2c/
+HOMEPAGE=	https://www.tug.org/web2c/
 COMMENT=	TeX implementation translating WEB to C
+LICENSE=	public-domain
 
-CONFLICTS+=	ja-ptex-bin-[0-9]*
-CONFLICTS+=	teTeX-bin<=3.0nb28
-CONFLICTS+=	texlive-tetex<2010
 DEPENDS+=	kpathsea>=6.2.1:../../print/kpathsea
-DEPENDS+=	ptexenc>=1.3.4:../../print/ptexenc
+DEPENDS+=	ptexenc>=1.4.0:../../print/ptexenc
 
-EXTRACT_ELEMENTS=	${DISTNAME}/build-aux \
-			${DISTNAME}/texk/web2c
+EXTRACT_ELEMENTS+=	${DISTNAME}/libs/xpdf
+EXTRACT_ELEMENTS+=	${DISTNAME}/texk/web2c
 
-GNU_CONFIGURE=	yes
-INFO_FILES=	yes
-USE_LANGUAGES=	c c++
-USE_LIBTOOL=	yes
-USE_TOOLS+=	gmake lex yacc pkg-config
-WRKSRC=		${WRKDIR}/${DISTNAME}/texk/web2c
-
-CONFIG_GUESS_OVERRIDE+=	${WRKDIR}/${DISTNAME}/build-aux/config.guess
-CONFIG_SUB_OVERRIDE+=	${WRKDIR}/${DISTNAME}/build-aux/config.sub
+USE_LANGUAGES=		c c++14
+USE_TOOLS+=		gmake lex yacc
+GNU_CONFIGURE_STRICT=	no # texk/web2c/web2c doesn't know the options
 PKGCONFIG_OVERRIDE=	synctexdir/synctex.pc.in
 
+USE_CXX_FEATURES+=	c++14
+
+USE_TOOLS+=		perl:run
+REPLACE_PERL=		cwebdir/ctwill-proofsort cwebdir/twill-refsort
+
+INFO_FILES=		yes
+WRKSRC=			${WRKDIR}/${DISTNAME}/texk/web2c
+
+#CXXFLAGS+=		-fpermissive
+
+CONFIGURE_ENV+=		enable_texlive_build=yes
+CONFIGURE_ARGS+=	--with-banner-add="/pkgsrc"
 CONFIGURE_ARGS+=	--disable-luatex
+CONFIGURE_ARGS+=	--disable-luahbtex
+CONFIGURE_ARGS+=	--disable-luatex53
 CONFIGURE_ARGS+=	--disable-luajittex
+CONFIGURE_ARGS+=	--disable-luajithbtex
 CONFIGURE_ARGS+=	--disable-mflua
 CONFIGURE_ARGS+=	--disable-mfluajit
 CONFIGURE_ARGS+=	--disable-xetex
@@ -41,31 +46,36 @@ CONFIGURE_ARGS+=	--without-mf-x-toolkit
 CONFIGURE_ARGS+=	--with-system-kpathsea
 CONFIGURE_ARGS+=	--with-system-libpng
 CONFIGURE_ARGS+=	--with-system-cairo
-CONFIGURE_ARGS+=	--with-system-gmp \
-			--with-gmp-includes=${BUILDLINK_PREFIX.gmp}/include \
-			--with-gmp-libdir=${BUILDLINK_PREFIX.gmp}/lib
-CONFIGURE_ARGS+=	--with-system-mpfr \
-			--with-mpfr-includes=${BUILDLINK_PREFIX.mpfr}/include \
-			--with-mpfr-libdir=${BUILDLINK_PREFIX.mpfr}/lib
+CONFIGURE_ARGS+=	--with-system-gmp
+CONFIGURE_ARGS+=	--with-gmp-includes=${BUILDLINK_PREFIX.gmp}/include
+CONFIGURE_ARGS+=	--with-gmp-libdir=${BUILDLINK_PREFIX.gmp}/lib
+CONFIGURE_ARGS+=	--with-system-graphite2
+CONFIGURE_ARGS+=	--with-system-harfbuzz
+CONFIGURE_ARGS+=	--with-system-mpfi
+CONFIGURE_ARGS+=	--with-system-mpfr
+CONFIGURE_ARGS+=	--with-mpfr-includes=${BUILDLINK_PREFIX.mpfr}/include
+CONFIGURE_ARGS+=	--with-mpfr-libdir=${BUILDLINK_PREFIX.mpfr}/lib
 CONFIGURE_ARGS+=	--with-system-pixman
-CONFIGURE_ARGS+=	--with-system-poppler
 CONFIGURE_ARGS+=	--with-system-ptexenc
-CONFIGURE_ARGS+=	--with-system-xpdf
-CONFIGURE_ARGS+=	--with-system-zlib \
-			--with-zlib-includes=${BUILDLINK_PREFIX.zlib}/include \
-			--with-zlib-libdir=${BUILDLINK_PREFIX.zlib}/lib
+CONFIGURE_ARGS+=	--with-system-zlib
+CONFIGURE_ARGS+=	--with-zlib-includes=${BUILDLINK_PREFIX.zlib}/include
+CONFIGURE_ARGS+=	--with-zlib-libdir=${BUILDLINK_PREFIX.zlib}/lib
+CONFIGURE_ARGS+=	--with-system-zziplib
 LIBTOOL_OVERRIDE=	../*/libtool */libtool
 
-CONFIGURE_DIRS=	${WRKDIR}/${DISTNAME}/texk/web2c
-INSTALL_DIRS=	${WRKDIR}/${DISTNAME}/texk/web2c
+CONFIGURE_DIRS=		${WRKDIR}/${DISTNAME}/libs/xpdf
+CONFIGURE_DIRS+=	${WRKDIR}/${DISTNAME}/texk/web2c
+INSTALL_DIRS=		${WRKDIR}/${DISTNAME}/texk/web2c
 
+.include "../../archivers/zziplib/buildlink3.mk"
 .include "../../devel/zlib/buildlink3.mk"
+.include "../../fonts/harfbuzz/buildlink3.mk"
 .include "../../graphics/cairo/buildlink3.mk"
+.include "../../graphics/graphite2/buildlink3.mk"
 .include "../../graphics/png/buildlink3.mk"
+.include "../../math/mpfi/buildlink3.mk"
 .include "../../math/mpfr/buildlink3.mk"
 .include "../../print/kpathsea/buildlink3.mk"
-.include "../../print/poppler/buildlink3.mk"
-.include "../../print/poppler-includes/buildlink3.mk"
 .include "../../print/ptexenc/buildlink3.mk"
 .include "../../x11/pixman/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

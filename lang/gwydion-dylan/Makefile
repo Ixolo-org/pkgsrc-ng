@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.21 2016/07/09 06:38:25 wiz Exp $
+# $NetBSD: Makefile,v 1.27 2022/06/28 11:34:13 wiz Exp $
 #
 
 DISTNAME=		gwydion-dylan-${DYLAN_VERSION}
-PKGREVISION=		8
+PKGREVISION=		13
 CATEGORIES=		lang
-MASTER_SITES=		ftp://ftp.fu-berlin.de/pub/unix/languages/dylan/src/tar/ \
-			ftp://ftp.ntua.gr/pub/lang/gwydion/src/tar/
+MASTER_SITES=		ftp://ftp.fu-berlin.de/pub/unix/languages/dylan/src/tar/
+MASTER_SITES+=		ftp://ftp.ntua.gr/pub/lang/gwydion/src/tar/
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
 HOMEPAGE=		http://www.opendylan.org/

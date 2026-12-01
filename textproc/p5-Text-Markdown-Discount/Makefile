@@ -1,24 +1,33 @@
-# $NetBSD: Makefile,v 1.12 2016/06/08 19:24:38 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.33 2026/07/16 19:05:16 wiz Exp $
 
-DISTNAME=		Text-Markdown-Discount-0.11
+DISTNAME=		Text-Markdown-Discount-0.18
 PKGNAME=		p5-${DISTNAME}
-PKGREVISION=		3
+PKGREVISION=		2
 CATEGORIES=		textproc perl5
 MASTER_SITES=		${MASTER_SITE_PERL_CPAN:=Text/}
 
 MAINTAINER=		schmonz@NetBSD.org
-HOMEPAGE=		http://search.cpan.org/dist/Text-Markdown-Discount/
+HOMEPAGE=		https://metacpan.org/release/Text-Markdown-Discount
 COMMENT=		Convert Markdown to (X)HTML
 LICENSE=		${PERL5_LICENSE}
 
 PERL5_PACKLIST=		auto/Text/Markdown/Discount/.packlist
-USE_LANGUAGES=		c
 
-MAKE_JOBS_SAFE=		no
+PERL5_MODULE_TYPE=	Module::Build
 
-post-extract:
-	cd ${WRKSRC} && mv discount/VERSION discount/MYVERSION
+SUBST_CLASSES+=		paths
+SUBST_FILES.paths=	builder/MyBuilder.pm
+SUBST_VARS.paths=	PREFIX
+SUBST_STAGE.paths=	pre-configure
 
+# Avoid extracting the vendored discount library. We don't use it at all
+# (instead buildlinking textproc/discount), and it sometimes contains
+# macOS xattrs that break extraction as root on other systems.
+EXTRACT_OPTS=		-X ${WRKDIR}/excludefile
+pre-extract:
+	${_EXTRACT_TAR} -ztf ${DISTDIR}/${DISTFILES} \
+		| sort | grep /discount-2 > ${WRKDIR}/excludefile
+
+.include "../../textproc/discount/buildlink3.mk"
 .include "../../lang/perl5/module.mk"
 .include "../../mk/bsd.pkg.mk"

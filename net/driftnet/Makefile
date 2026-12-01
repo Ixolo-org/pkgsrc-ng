@@ -1,7 +1,7 @@
-# $NetBSD: Makefile,v 1.32 2016/09/18 21:57:33 wiedi Exp $
+# $NetBSD: Makefile,v 1.34 2025/04/24 14:15:22 wiz Exp $
 
 DISTNAME=	driftnet-0.1.6
-PKGREVISION=	12
+PKGREVISION=	14
 CATEGORIES=	net graphics
 MASTER_SITES=	http://www.ex-parrot.com/~chris/driftnet/
 

@@ -1,7 +1,6 @@
-$NetBSD: distinfo,v 1.6 2016/04/01 13:05:37 jperkin Exp $
+$NetBSD: distinfo,v 1.11 2023/01/21 11:03:39 fcambus Exp $
 
-SHA1 (jpeginfo-1.6.1.tar.gz) = 8fd998c3090908d1b100ed38d5d7fc2600e5742b
-RMD160 (jpeginfo-1.6.1.tar.gz) = d145384f4bfc002eb93da6ab9053965164394492
-SHA512 (jpeginfo-1.6.1.tar.gz) = 9cc9367b8b3e38ba46bff9477b8f61e63b55bd41a67ea2895cca9c097abba2a7a3ae068c235ecfea72c99af52bba91cbb1eb92feb019ba4eb08e826a7083c68b
-Size (jpeginfo-1.6.1.tar.gz) = 64856 bytes
-SHA1 (patch-aa) = c7926744637b3810bba5a9e817ac4959cdab21af
+BLAKE2s (jpeginfo-1.7.0.tar.gz) = a4f4bcac94e71c53cb7d88ec30c7b00dea8e8c217a4099572d98223c46e111e5
+SHA512 (jpeginfo-1.7.0.tar.gz) = ff83fa4684cbfc6540cdc7caedeec423518fc1ab575ebccff4f837020f664c4d9e110c33e01524e18f9e270bf0b64408409b8adde170b0c13c70e3f5715897cf
+Size (jpeginfo-1.7.0.tar.gz) = 105449 bytes
+SHA1 (patch-aa) = 5ec0fe68575adf430d23a10e9689aae14b80a229

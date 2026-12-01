@@ -1,4 +1,4 @@
-# $NetBSD: fetch.mk,v 1.68 2016/01/06 07:38:25 dholland Exp $
+# $NetBSD: fetch.mk,v 1.80 2024/12/26 20:23:07 maya Exp $
 
 .if empty(INTERACTIVE_STAGE:Mfetch) && empty(FETCH_MESSAGE:U)
 _MASTER_SITE_BACKUP=	${MASTER_SITE_BACKUP:=${DIST_SUBDIR}${DIST_SUBDIR:D/}}
@@ -73,7 +73,7 @@ SITES.${fetchfile:T:S/=/--/}?= ${PATCH_SITES}
 ###
 _FETCH_TARGETS+=	${_PKG_INSTALL_DEPENDS:Dpkg_install-depends}
 _FETCH_TARGETS+=	bootstrap-depends
-_FETCH_TARGETS+=	check-vulnerable
+#_FETCH_TARGETS+=	check-vulnerable
 _FETCH_TARGETS+=	pre-fetch
 _FETCH_TARGETS+=	do-fetch
 _FETCH_TARGETS+=	post-fetch
@@ -94,7 +94,29 @@ fetch: ${_FETCH_TARGETS}
 .if !target(do-fetch)
 .  if !empty(_ALLFILES)
 do-fetch: ${_ALLFILES:S/^/${DISTDIR}\//}
+.    if ${FETCH_USING} == "mktool" && !empty(TOOLS_PLATFORM.mktool)
+.      if ${USE_TMPFILES} == yes
+	${_FETCHFILES_INPUT::=${_FETCHFILES_INPUT_cmd:sh}}
+.        for file in ${_ALLFILES}
+	${RUN}								\
+	unsorted_sites="${SITES.${file:T}}";				\
+	sites="${_ORDERED_SITES} ${_MASTER_SITE_BACKUP}";		\
+	${ECHO} ${file} ${DISTDIR} $$sites >>${_FETCHFILES_INPUT}
+.        endfor
+	@${TOOLS_PLATFORM.mktool} fetch -I ${_FETCHFILES_INPUT}		\
+		${_MKTOOL_FETCH_ARGS}
+	@${RM} -f ${_FETCHFILES_INPUT}
+.      else
+	@{ ${_ALLFILES:@file@						\
+		unsorted_sites="${SITES.${file:T}}";			\
+		sites="${_ORDERED_SITES} ${_MASTER_SITE_BACKUP}";	\
+		echo ${file} ${DISTDIR} $$sites;			\
+	@} } | ${TOOLS_PLATFORM.mktool} fetch -I ${_FETCHFILES_INPUT}	\
+		${_MKTOOL_FETCH_ARGS}
+.      endif
+.    else
 	@${DO_NADA}
+.    endif
 .  else
 do-fetch:
 	@${DO_NADA}
@@ -120,7 +142,11 @@ ${DISTDIR}/${_file_}:
 .    if empty(IGNORE_INTERACTIVE_FETCH:Uno:M[yY][eE][sS])
 ${DISTDIR}/${_file_}: fetch-check-interactive
 .    endif
+.    if ${FETCH_USING} == "mktool" && !empty(TOOLS_PLATFORM.mktool)
+${DISTDIR}/${_file_}: error-check
+.    else
 ${DISTDIR}/${_file_}: do-fetch-file error-check
+.    endif
 .  endif
 .endfor
 
@@ -193,13 +219,31 @@ fetch-check-interactive: .USEBEFORE
 #	to try to resume interrupted file transfers to avoid downloading
 #	the whole file.  The default is set in pkgsrc/mk/defaults/mk.conf.
 #
+# FETCH_INSECURE, if defined, will cause the fetch command to not validate
+#	TLS certificates.
+#
 # FETCH_TIMEOUT, if defined, will cause the fetch command to quit on stalled
 #	connections after the given amount of seconds.
 #       The specific behavior depends on the command used.
 #
+# FETCH_PROXY
+# FETCH_PROXY.ftp
+# FETCH_PROXY.http
+# FETCH_PROXY.https
+#	If defined, will cause the fetch command to connect over
+#	the specified proxy.
+#	The specific behavior depends on the command used.
+#
 # FETCH_USE_IPV4_ONLY, if defined, will cause the fetch command to force
 #	connecting to only IPv4 addresses.
 #
+# Keywords: ip4 ipv4 ip6 ipv6
+
+.if defined(FETCH_PROXY)
+FETCH_PROXY.ftp?=	${FETCH_PROXY}
+FETCH_PROXY.http?=	${FETCH_PROXY}
+FETCH_PROXY.https?=	${FETCH_PROXY}
+.endif
 
 # If this host is behind a filtering firewall, use passive ftp(1)
 _FETCH_BEFORE_ARGS.ftp=		${PASSIVE_FETCH:D-p} \
@@ -208,35 +252,63 @@ _FETCH_BEFORE_ARGS.ftp=		${PASSIVE_FETCH:D-p} \
 _FETCH_AFTER_ARGS.ftp=		# empty
 _FETCH_RESUME_ARGS.ftp=		-R
 _FETCH_OUTPUT_ARGS.ftp=		-o
-_FETCH_CMD.ftp=			${TOOLS_PATH.ftp}
+_FETCH_CMD.ftp=			${PKGSRC_SETENV} \
+				${FETCH_PROXY.ftp:Dftp_proxy=${FETCH_PROXY.ftp:Q}} \
+				${FETCH_PROXY.http:Dhttp_proxy=${FETCH_PROXY.http:Q}} \
+				${FETCH_PROXY.https:Dhttps_proxy=${FETCH_PROXY.https:Q}} \
+				${TOOLS_PATH.ftp}
 
 _FETCH_BEFORE_ARGS.fetch=	${FETCH_TIMEOUT:D-T ${FETCH_TIMEOUT}} \
 				${FETCH_USE_IPV4_ONLY:D-4}
 _FETCH_AFTER_ARGS.fetch=	# empty
 _FETCH_RESUME_ARGS.fetch=	-r
 _FETCH_OUTPUT_ARGS.fetch=	-o
-_FETCH_CMD.fetch=		${TOOLS_PATH.fetch}
+_FETCH_CMD.fetch=		${PKGSRC_SETENV} \
+				${FETCH_PROXY.ftp:Dftp_proxy=${FETCH_PROXY.ftp:Q}} \
+				${FETCH_PROXY.http:Dhttp_proxy=${FETCH_PROXY.http:Q}} \
+				${FETCH_PROXY.https:Dhttps_proxy=${FETCH_PROXY.https:Q}} \
+				${TOOLS_PATH.fetch}
 
 _FETCH_BEFORE_ARGS.wget=	${PASSIVE_FETCH:D--passive-ftp} \
-				--no-check-certificate \
+				${FETCH_INSECURE:D--no-check-certificate} \
 				${FETCH_TIMEOUT:D--timeout=${FETCH_TIMEOUT}} \
 				${FETCH_USE_IPV4_ONLY:D--inet4-only}
 _FETCH_AFTER_ARGS.wget=		# empty
 _FETCH_RESUME_ARGS.wget=	-c
 _FETCH_OUTPUT_ARGS.wget=	-O
-_FETCH_CMD.wget=		${TOOLS_PATH.wget}
+_FETCH_CMD.wget=		${PKGSRC_SETENV} \
+				${FETCH_PROXY.ftp:Dftp_proxy=${FETCH_PROXY.ftp:Q}} \
+				${FETCH_PROXY.http:Dhttp_proxy=${FETCH_PROXY.http:Q}} \
+				${FETCH_PROXY.https:Dhttps_proxy=${FETCH_PROXY.https:Q}} \
+				${TOOLS_PATH.wget}
 
+_FETCH_BEFORE_ARGS.ofhttp=	-f # (or --insecure to ignore SSL errors)
+_FETCH_AFTER_ARGS.ofhttp=	# empty
+_FETCH_RESUME_ARGS.ofhttp=	-c
+_FETCH_OUTPUT_ARGS.ofhttp=	-o
+_FETCH_CMD.ofhttp=		${PKGSRC_SETENV} ofhttp
+
+# Protocol-specific variables are passed as environment variables.
+# Generic FETCH_PROXY is passed via the --proxy argument to support
+# other protocols like socks4/socks5.
 _FETCH_BEFORE_ARGS.curl=	${PASSIVE_FETCH:D--ftp-pasv} \
-				--fail --insecure --location --remote-time \
+				--fail --location --remote-time \
+				${FETCH_INSECURE:D--insecure} \
 				${FETCH_TIMEOUT:D--connect-timeout ${FETCH_TIMEOUT}} \
 				${FETCH_TIMEOUT:D--speed-time ${FETCH_TIMEOUT}} \
+				${FETCH_PROXY:D--proxy ${FETCH_PROXY:Q}} \
 				${FETCH_USE_IPV4_ONLY:D--ipv4}
-_FETCH_AFTER_ARGS.curl=		-O # must be here to honor -o option
+_FETCH_AFTER_ARGS.curl=		# empty
 _FETCH_RESUME_ARGS.curl=	-C -
 _FETCH_OUTPUT_ARGS.curl=	-o
-_FETCH_CMD.curl=		${TOOLS_PATH.curl}
+_FETCH_CMD.curl=		${PKGSRC_SETENV} \
+				${FETCH_PROXY.ftp:Dftp_proxy=${FETCH_PROXY.ftp:Q}} \
+				${FETCH_PROXY.http:Dhttp_proxy=${FETCH_PROXY.http:Q}} \
+				${FETCH_PROXY.https:Dhttps_proxy=${FETCH_PROXY.https:Q}} \
+				${TOOLS_PATH.curl}
 
 _FETCH_CMD.manual=		${TOOLS_PATH.false}
+_FETCH_CMD.mktool=		${TOOLS_PATH.false}
 
 _FETCH_CMD.custom=		${FETCH_CMD}
 _FETCH_BEFORE_ARGS.custom=	${FETCH_BEFORE_ARGS}
@@ -258,9 +330,13 @@ _FETCH_CMD=	${PKGSRC_SETENV} CHECKSUM=${_CHECKSUM_CMD:Q}	\
 		WC=${TOOLS_WC:Q}				\
 		${SH} ${PKGSRCDIR}/mk/fetch/fetch
 
+_MKTOOL_FETCH_ARGS=	-d ${DISTDIR}
+
 _FETCH_ARGS+=	${PKG_VERBOSE:D-v}
-.if exists(${DISTINFO_FILE})
+.if exists(${DISTINFO_FILE}) && !make(distinfo) && !make(makesum) \
+    && !make(makedistinfo) && !make(mdi)
 _FETCH_ARGS+=	${FAILOVER_FETCH:D-c} -f ${DISTINFO_FILE:tA:Q}
+_MKTOOL_FETCH_ARGS+=	-f ${DISTINFO_FILE:tA:Q}
 .endif
 .if !empty(PKG_RESUME_TRANSFERS:M[yY][eE][sS])
 _FETCH_ARGS+=	-r
@@ -281,7 +357,7 @@ do-fetch-file: .USE
 		case $$d in						\
 		""|${DISTDIR})	continue ;;				\
 		esac;							\
-		file="$$d/${DIST_SUBDIR}/${.TARGET:T}";			\
+		file="$$d/${DIST_SUBDIR:D${DIST_SUBDIR}/}${.TARGET:T}";	\
 		if ${TEST} -f $$file; then				\
 			${ECHO} "Using $$file";				\
 			${RM} -f ${.TARGET};				\

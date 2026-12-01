@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.12 2015/12/13 17:23:25 taca Exp $
+$NetBSD: distinfo,v 1.26 2026/09/06 15:06:19 taca Exp $
 
-SHA1 (sprockets-3.5.2.gem) = 4ca5beaae95c58fbaa9371da733d61a3b506cf0d
-RMD160 (sprockets-3.5.2.gem) = afeecd7d98427335a612fe1e0e769e9c9be0cb8f
-SHA512 (sprockets-3.5.2.gem) = 67f9d951a43434b81f544ddb0fd601b51233460be87c94e3854bf3cb18c733778130b36c456b4e1746eed85a6fc5c70a9c09cb0aa6d461f33ba39e7569a1a4f7
-Size (sprockets-3.5.2.gem) = 70144 bytes
+BLAKE2s (sprockets-4.4.1.gem) = 8eaf550606afebae321c17e8d13b472ed9e06c1ca9d5fda057ae5ff0af026f7d
+SHA512 (sprockets-4.4.1.gem) = 845be8f90122949e93b90b0d4f0105f1afd97d22af32bb8197222feaefcb42522bd604f7c4985fa55276c4e8e5957ea9c2f0f289a6c61db30de724252c729d53
+Size (sprockets-4.4.1.gem) = 83968 bytes

@@ -194,7 +194,7 @@ verify(unsigned char *buff, size_t used, enum vtype type, struct fns *fns)
 	 */
 	assertEqualIntA(a, ARCHIVE_EOF, archive_read_next_header(a, &ae));
 	assertEqualIntA(a, ARCHIVE_OK, archive_read_close(a));
-	assertEqualIntA(a, ARCHIVE_OK, archive_read_free(a));
+	assertEqualInt(ARCHIVE_OK, archive_read_free(a));
 }
 
 static int
@@ -297,7 +297,7 @@ create_iso_image(unsigned char *buff, size_t buffsize, size_t *used,
 
 	/* Close out the archive. */
 	assertEqualIntA(a, ARCHIVE_OK, archive_write_close(a));
-	assertEqualIntA(a, ARCHIVE_OK, archive_write_free(a));
+	assertEqualInt(ARCHIVE_OK, archive_write_free(a));
 
 	return (fcnt);
 }
@@ -321,7 +321,7 @@ DEFINE_TEST(test_write_format_iso9660_filename)
 	 */
 	fcnt = create_iso_image(buff, buffsize, &used, NULL);
 
-	fns.names = (char **)malloc(sizeof(char *) * fcnt);
+	fns.names = malloc(sizeof(char *) * fcnt);
 	assert(fns.names != NULL);
 	if (fns.names == NULL) {
 		free(buff);

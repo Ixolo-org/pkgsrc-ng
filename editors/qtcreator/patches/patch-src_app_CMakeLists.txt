@@ -1,0 +1,34 @@
+$NetBSD: patch-src_app_CMakeLists.txt,v 1.4 2026/05/13 06:50:50 adam Exp $
+
+Disable application bundle.
+
+--- src/app/CMakeLists.txt.orig	2026-04-21 01:35:02.000000000 +0000
++++ src/app/CMakeLists.txt
+@@ -12,9 +12,6 @@ configure_file(app_logo.qrc.cmakein app_
+ # This needs to be explicit like this, to avoid issues with the path
+ # to the binary in generated SBOMs.
+ set(qtcreator_props "")
+-if(APPLE)
+-  list(APPEND qtcreator_props MACOSX_BUNDLE ON)
+-endif()
+ if(WIN32)
+   list(APPEND qtcreator_props WIN32_EXECUTABLE ON)
+ endif()
+@@ -111,7 +108,7 @@ if (WIN32)
+   target_sources(qtcreator PRIVATE qtcreator.rc)
+ endif()
+ 
+-if (APPLE)
++if (FALSE)
+   if (CMAKE_OSX_DEPLOYMENT_TARGET)
+     set(MACOSX_DEPLOYMENT_TARGET ${CMAKE_OSX_DEPLOYMENT_TARGET})
+   endif()
+@@ -226,7 +223,7 @@ extend_qtc_executable(qtcreator
+     QTC_FORCE_XCB
+ )
+ 
+-if ((NOT WIN32) AND (NOT APPLE))
++if (NOT WIN32)
+   # install logo
+   foreach(size 16 24 32 48 64 128 256 512)
+     install(

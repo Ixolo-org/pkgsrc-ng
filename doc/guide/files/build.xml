@@ -1,4 +1,4 @@
-<!-- $NetBSD: build.xml,v 1.77 2016/03/29 11:32:58 tnn Exp $ -->
+<!-- $NetBSD: build.xml,v 1.93 2026/02/08 09:42:35 wiz Exp $ -->
 
 <chapter id="build">
   <title>The build process</title>
@@ -64,10 +64,10 @@
       </listitem>
 
       <listitem>
-	<para><varname>LOCALBASE</varname> is where all non-X11 pkgs
+	<para><varname>LOCALBASE</varname> is where all pkgs
 	are installed.  If you need to construct a -I or -L argument
 	to the compiler to find includes and libraries installed by
-	another non-X11 pkg, use <quote>${LOCALBASE}</quote>. The name
+	another pkg, use <quote>${LOCALBASE}</quote>. The name
 	<varname>LOCALBASE</varname> stems from FreeBSD, which
 	installed all packages in <filename>/usr/local</filename>. As
 	pkgsrc leaves <filename>/usr/local</filename> for the system
@@ -85,41 +85,6 @@
 	<para>X11-based packages using imake must set
 	<varname>USE_IMAKE</varname> to be installed correctly under
 	<varname>LOCALBASE</varname>.</para>
-      </listitem>
-
-      <listitem>
-	<para>To determine the prefix of an
-	installed package, the <varname>EVAL_PREFIX</varname>
-	definition can be used. It takes pairs in the format
-	<quote>DIRNAME=&lt;package&gt;</quote>, and the &man.make.1;
-	variable <varname>DIRNAME</varname> will be set to the prefix
-	of the installed package &lt;package&gt;, or
-	<quote>${PREFIX}</quote> if the package is not
-	installed.</para>
-
-	<para>This is best illustrated by example.</para>
-
-	<para>The following lines are taken from
-	<filename>pkgsrc/wm/scwm/Makefile</filename>:</para>
-
-<programlisting>
-EVAL_PREFIX+=           GTKDIR=gtk+
-CONFIGURE_ARGS+=        --with-guile-prefix=${LOCALBASE:Q}
-CONFIGURE_ARGS+=        --with-gtk-prefix=${GTKDIR:Q}
-CONFIGURE_ARGS+=        --enable-multibyte
-</programlisting>
-
-	<para>Specific defaults can be defined for the packages
-	evaluated using <varname>EVAL_PREFIX</varname>, by using a
-	definition of the form:</para>
-
-<programlisting>
-GTKDIR_DEFAULT= ${LOCALBASE}
-</programlisting>
-
-	<para>where <varname>GTKDIR</varname> corresponds
-	to the first definition in
-	the <varname>EVAL_PREFIX</varname> pair.</para>
       </listitem>
 
       <listitem>
@@ -157,8 +122,19 @@ GTKDIR_DEFAULT= ${LOCALBASE}
 
       <varlistentry><term><varname>PKGPATH</varname></term>
       <listitem><para>This is a pathname relative to
-      <varname>PKGSRCDIR</varname> that points to the current
-      package.</para></listitem></varlistentry>
+      <varname>PKGSRCDIR</varname> that points to the current package.
+      It is defined after including <filename>bsd.prefs.mk</filename>
+      and can be used in makefile fragments that are used by several
+      packages to distinguish between these packages. Other variables
+      that would serve the same purpose are <varname>PKGBASE</varname>
+      and <varname>PKGNAME</varname>, but these are only defined after
+      including <filename>bsd.pkg.mk</filename>, which is too
+      late.</para>
+
+      <para>In &mk.conf;, the pkgsrc user can use
+      <varname>PKGPATH</varname> to tweak variables like
+      <varname>MAKE_JOBS</varname> and
+      <varname>CFLAGS</varname>.</para></listitem></varlistentry>
 
       <varlistentry><term><varname>WRKDIR</varname></term>
       <listitem><para>This is an absolute pathname pointing to the directory
@@ -190,10 +166,11 @@ GTKDIR_DEFAULT= ${LOCALBASE}
     <title>Running a phase</title>
 
     <para>You can run a particular phase by typing <command>make
-    phase</command>, where <emphasis>phase</emphasis> is the name of the
-    phase. This will automatically run all phases that are required for this
-    phase. The default phase is <varname>build</varname>, that is, when you
-    run <command>make</command> without parameters in a package directory,
+    <replaceable>phase</replaceable></command>, where
+    <replaceable>phase</replaceable> is the name of the phase. This will
+    automatically run all phases that are required for this phase. The
+    default phase is <varname>build</varname>, that is, when you run
+    <command>make</command> without parameters in a package directory,
     the package will be built, but not installed.</para>
 
   </sect1>
@@ -245,8 +222,8 @@ DISTFILES=      ${DEFAULT_DISTFILES} additional-files.tar.gz
 DISTFILES=      ${DISTNAME}${EXTRACT_SUFX}
 DISTFILES+=     foo-file.tar.gz
 SITES.foo-file.tar.gz= \
-http://www.somewhere.com/somehow/ \
-http://www.somewhereelse.com/mirror/somehow/
+https://www.somewhere.com/somehow/ \
+https://www.somewhereelse.com/mirror/somehow/
 </programlisting>
 
       <para>When actually fetching the distfiles, each item from
@@ -260,7 +237,7 @@ http://www.somewhereelse.com/mirror/somehow/
       case, the definition would look like:</para>
 
 <programlisting>
-MASTER_SITES=   http://www.example.com/download.cgi?file=
+MASTER_SITES=   https://www.example.com/download.cgi?file=
 </programlisting>
 
       <para> The exception to this rule are URLs starting with a dash.
@@ -276,7 +253,7 @@ MASTER_SITES=   http://www.example.com/download.cgi?file=
 
 <programlisting>
 DISTNAME=       foo-1.0.0
-MASTER_SITES=   -http://www.example.com/archive/v1.0.0.tar.gz
+MASTER_SITES=   -https://www.example.com/archive/v1.0.0.tar.gz
 </programlisting>
 
       <para>There are some predefined values for
@@ -284,41 +261,7 @@ MASTER_SITES=   -http://www.example.com/archive/v1.0.0.tar.gz
       packages.  The names of the variables should speak for
       themselves.</para>
 
-      <!-- sort mk/fetch/sites.mk | sed -n 's/\(^MA[A-Z_]*\).*/    ${\1}/p' -->
-
-<programlisting>
-${MASTER_SITE_APACHE}
-${MASTER_SITE_BACKUP}
-${MASTER_SITE_CYGWIN}
-${MASTER_SITE_DEBIAN}
-${MASTER_SITE_FREEBSD}
-${MASTER_SITE_FREEBSD_LOCAL}
-${MASTER_SITE_GENTOO}
-${MASTER_SITE_GNOME}
-${MASTER_SITE_GNU}
-${MASTER_SITE_GNUSTEP}
-${MASTER_SITE_HASKELL_HACKAGE}
-${MASTER_SITE_IFARCHIVE}
-${MASTER_SITE_KDE}
-${MASTER_SITE_MOZILLA}
-${MASTER_SITE_MOZILLA_ALL}
-${MASTER_SITE_MOZILLA_ESR}
-${MASTER_SITE_MYSQL}
-${MASTER_SITE_NETLIB}
-${MASTER_SITE_OPENOFFICE}
-${MASTER_SITE_OSDN}
-${MASTER_SITE_PERL_CPAN}
-${MASTER_SITE_PGSQL}
-${MASTER_SITE_RUBYGEMS}
-${MASTER_SITE_R_CRAN}
-${MASTER_SITE_SOURCEFORGE}
-${MASTER_SITE_SUNSITE}
-${MASTER_SITE_SUSE}
-${MASTER_SITE_TEX_CTAN}
-${MASTER_SITE_XCONTRIB}
-${MASTER_SITE_XEMACS}
-${MASTER_SITE_XORG}
-</programlisting>
+@master_sites@
 
       <para>Some explanations for the less self-explaining ones:
       <varname>MASTER_SITE_BACKUP</varname> contains backup sites
@@ -463,12 +406,10 @@ ${FETCH_CMD} ${FETCH_BEFORE_ARGS} ${site}${file} ${FETCH_AFTER_ARGS}
     <varname>PATCH_DIST_ARGS</varname>.  See <xref
     linkend="components.patches"/> for more details.</para>
 
-    <para>By default &man.patch.1; is given special args to make
-    it fail if the patches apply with some lines of fuzz. Please
-    fix (regen) the patches so that they apply cleanly. The
-    rationale behind this is that patches that don't apply cleanly
-    may end up being applied in the wrong place, and cause severe
-    harm there.</para>
+    <para>By default &man.patch.1; is given special arguments to make it
+    fail if the expected text from the patch context is not found in the
+    patched file. If that happens, fix the patch file by comparing it
+    with the actual text in the file to be patched.</para>
 
   </sect1>
 
@@ -520,19 +461,6 @@ ${FETCH_CMD} ${FETCH_BEFORE_ARGS} ${site}${file} ${FETCH_AFTER_ARGS}
       before <literal>-l<replaceable>lib2</replaceable></literal>.
       </para></listitem></varlistentry>
 
-      <varlistentry><term><varname>WRAPPER_TRANSFORM_CMDS</varname></term>
-      <listitem><para>A list of transformation commands. [TODO:
-      investigate further]</para></listitem></varlistentry>
-
-      <!-- These should probably be internal variables
-	   <varlistentry><term><varname>WRAPPEES</varname></term>
-	   <listitem><para></para></listitem></varlistentry>
-	   <varlistentry><term><varname>UNWRAP_PATTERNS</varname></term>
-	   <listitem><para></para></listitem></varlistentry>
-	   <varlistentry><term><varname>UNWRAP_FILES</varname></term>
-	   <listitem><para></para></listitem></varlistentry>
-      -->
-
     </variablelist>
   </sect1>
 
@@ -551,14 +479,19 @@ ${FETCH_CMD} ${FETCH_BEFORE_ARGS} ${site}${file} ${FETCH_AFTER_ARGS}
     invoked by setting <varname>HAS_CONFIGURE</varname> to
     <quote>yes</quote>. If the configure script is a GNU autoconf
     script, you should set <varname>GNU_CONFIGURE</varname> to
-    <quote>yes</quote> instead. What happens in the
-    <emphasis>configure</emphasis> phase is roughly:</para>
+    <quote>yes</quote> instead.</para>
+
+    <para>In the <literal>do-configure</literal> stage, a rough
+    equivalent of the following command is run. See
+    <filename>mk/configure/configure.mk</filename>, target
+    <literal>do-configure-script</literal> for the exact
+    definition.</para>
 
 <programlisting>
-.for d in ${CONFIGURE_DIRS}
-        cd ${WRKSRC} \
-        &amp;&amp; cd ${d} \
-        &amp;&amp; env ${CONFIGURE_ENV} ${CONFIGURE_SCRIPT} ${CONFIGURE_ARGS}
+.for dir in ${CONFIGURE_DIRS}
+        cd ${WRKSRC} &amp;&amp; cd ${dir} \
+        &amp;&amp; env ${CONFIGURE_ENV} \
+            ${CONFIG_SHELL} ${CONFIGURE_SCRIPT} ${CONFIGURE_ARGS}
 .endfor
 </programlisting>
 
@@ -590,13 +523,26 @@ ${FETCH_CMD} ${FETCH_BEFORE_ARGS} ${site}${file} ${FETCH_AFTER_ARGS}
 
     <para>If the program uses <filename>cmake</filename>
     for configuration, the appropriate steps can be invoked by
-    setting <varname>USE_CMAKE</varname> to <quote>yes</quote>.
+    including <filename>../../devel/cmake/build.mk</filename>.
     You can add variables to cmake's environment by adding them to the
     <varname>CONFIGURE_ENV</varname> variable and arguments to cmake
-    by adding them to the <varname>CMAKE_ARGS</varname> variable.
-    The top directory argument is given by the
-    <varname>CMAKE_ARG_PATH</varname> variable, that defaults to
-    <quote>.</quote> (relative to <varname>CONFIGURE_DIRS</varname>)</para>
+    by adding them to the <varname>CMAKE_CONFIGURE_ARGS</varname> variable.
+    If you want to add arguments only for particular stages, you can use the
+    <varname>CMAKE_CONFIGURE_ARGS</varname>,
+    <varname>CMAKE_BUILD_ARGS</varname>, and
+    <varname>CMAKE_INSTALL_ARGS</varname> variables.
+    You can set the <varname>CONFIGURE_DIRS</varname> variable to the
+    directories in which CMake should be run, relative to
+    <varname>WRKSRC</varname>. This defaults to to <quote>.</quote>.
+    </para>
+
+    <para>Any package using the now-deprecated
+    <varname>USE_CMAKE=yes</varname> should be converted.
+    Essentially, replace with an include of
+    <filename>../../devel/cmake/build.mk</filename>, prune creation of a build
+    directory and settings to use it, and check/fix settings that
+    intend to perform the build in a subdirectory.
+    </para>
 
     <para>If there is no configure step at all, set
     <varname>NO_CONFIGURE</varname> to <quote>yes</quote>.</para>
@@ -605,15 +551,15 @@ ${FETCH_CMD} ${FETCH_BEFORE_ARGS} ${site}${file} ${FETCH_AFTER_ARGS}
   <sect1 id="build.build">
     <title>The <emphasis>build</emphasis> phase</title>
 
-    <para>For building a package, a rough equivalent of the
-    following code is executed.</para>
+    <para>For building a package, a rough equivalent of the following
+    code is executed; see <filename>mk/build/build.mk</filename>, target
+    <literal>do-build</literal> for the exact definition.</para>
 
 <programlisting>
-.for d in ${BUILD_DIRS}
-        cd ${WRKSRC} \
-        &amp;&amp; cd ${d} \
+.for dir in ${BUILD_DIRS}
+        cd ${WRKSRC} &amp;&amp; cd ${dir} \
         &amp;&amp; env ${MAKE_ENV} \
-            ${MAKE_PROGRAM} ${BUILD_MAKE_FLAGS} \
+            ${MAKE_PROGRAM} ${MAKE_FLAGS} ${BUILD_MAKE_FLAGS} \
                 -f ${MAKE_FILE} \
                 ${BUILD_TARGET}
 .endfor
@@ -645,8 +591,18 @@ ${FETCH_CMD} ${FETCH_BEFORE_ARGS} ${site}${file} ${FETCH_AFTER_ARGS}
   <sect1 id="build.test">
     <title>The <emphasis>test</emphasis> phase</title>
 
-    <para>[TODO]</para>
-
+    <para>The test phase is for running a program's self
+    tests. Dependencies that are only required for testing can be
+    specified using <varname>TEST_DEPENDS</varname>.</para>
+    <para>For packages using &man.make.1; for building, you can set
+    <varname>TEST_TARGET</varname>. Often, the proper value is
+    <quote>check</quote> or <quote>test</quote>. If more elaborate
+    steps are needed, you can define a <literal>do-test</literal>
+    target.</para>
+    <para>To run the tests, call <quote>make test</quote>.</para>
+    <para>When building a package, the tests are not run
+    automatically, except if <varname>PKGSRC_RUN_TEST</varname> is set
+    to <quote>yes</quote>.</para>
   </sect1>
 
   <sect1 id="build.install">
@@ -656,19 +612,20 @@ ${FETCH_CMD} ${FETCH_BEFORE_ARGS} ${site}${file} ${FETCH_AFTER_ARGS}
     install the software in public directories, so users can
     access the programs and files.</para>
 
-    <para>In the <emphasis>install</emphasis> phase, a rough
-    equivalent of the following code is executed. Additionally,
-    before and after this code, much magic is performed to do
-    consistency checks, registering the package, and so on.</para>
+    <para>In the <emphasis>install</emphasis> phase, a rough equivalent
+    of the following code is executed; see
+    <filename>mk/install/install.mk</filename>, target
+    <literal>do-install</literal> for the exact definition. Additionally,
+    before and after this code, several consistency checks are run
+    against the files-to-be-installed, see
+    <filename>mk/check/*.mk</filename> for details.</para>
 
 <programlisting>
-.for d in ${INSTALL_DIRS}
-        cd ${WRKSRC} \
-        &amp;&amp; cd ${d} \
-        &amp;&amp; env ${MAKE_ENV} \
-            ${MAKE_PROGRAM} ${INSTALL_MAKE_FLAGS} \
-                -f ${MAKE_FILE} \
-                ${INSTALL_TARGET}
+.for dir in ${INSTALL_DIRS}
+        cd ${WRKSRC} &amp;&amp; cd ${dir} \
+        &amp;&amp; env ${INSTALL_ENV} ${MAKE_ENV} \
+            ${MAKE_PROGRAM} ${MAKE_FLAGS} ${INSTALL_MAKE_FLAGS} \
+                -f ${MAKE_FILE} ${INSTALL_TARGET}
 .endfor
 </programlisting>
 
@@ -801,8 +758,9 @@ ${FETCH_CMD} ${FETCH_BEFORE_ARGS} ${site}${file} ${FETCH_AFTER_ARGS}
 	<term>pre/post-*</term>
 
 	<listitem>
-	  <para>For any of the main targets described in the
-	  previous section, two auxiliary targets exist with
+	  <para>For any of the main targets described in the previous
+	  section (configure, build, install, etc.), two auxiliary
+	  targets exist with
 	  <quote>pre-</quote> and <quote>post-</quote> used as a
 	  prefix for the main target's name.  These targets are
 	  invoked before and after the main target is called,
@@ -810,6 +768,11 @@ ${FETCH_CMD} ${FETCH_BEFORE_ARGS} ${site}${file} ${FETCH_AFTER_ARGS}
 	  performed from a package's Makefile, for example, which
 	  a program's configure script or install target
 	  omitted.</para>
+
+	  <para>About 5% of the pkgsrc packages define their custom
+	  post-extract target, another 5% define pre-configure, and 10%
+	  define post-install. The other pre/post-* targets are defined
+	  even less often.</para>
 	</listitem>
       </varlistentry>
 
@@ -822,8 +785,11 @@ ${FETCH_CMD} ${FETCH_BEFORE_ARGS} ${site}${file} ${FETCH_AFTER_ARGS}
 	  redefine it with the do-* target.  (Note that redefining
 	  the target itself instead of the do-* target is a bad
 	  idea, as the pre-* and post-* targets won't be called
-	  anymore, etc.) You will not usually need to do
-	  this.</para>
+	  anymore, etc.)</para>
+
+	  <para>About 15% of the pkgsrc packages override the default
+	  do-install, the other do-* targets are overridden even less
+	  often.</para>
 	</listitem>
       </varlistentry>
 
@@ -1138,7 +1104,7 @@ ${FETCH_CMD} ${FETCH_BEFORE_ARGS} ${site}${file} ${FETCH_AFTER_ARGS}
 
 	<listitem>
 	  <para>This target generates a
-	  <filename>README.html</filename> file, which can be
+	  <filename>index.html</filename> file, which can be
 	  viewed using a browser such as <filename
 	  role="pkg">www/firefox</filename> or <filename
 	  role="pkg">www/links</filename>.  The generated files
@@ -1147,7 +1113,7 @@ ${FETCH_CMD} ${FETCH_BEFORE_ARGS} ${site}${file} ${FETCH_AFTER_ARGS}
 	  host. The generated files can be made to refer to URLs
 	  based on <varname>FTP_PKG_URL_HOST</varname> and
 	  <varname>FTP_PKG_URL_DIR</varname>. For example, if I
-	  wanted to generate <filename>README.html</filename>
+	  wanted to generate <filename>index.html</filename>
 	  files which pointed to binary packages on the local
 	  machine, in the directory
 	  <filename>/usr/packages</filename>, set
@@ -1172,7 +1138,7 @@ ${FETCH_CMD} ${FETCH_BEFORE_ARGS} ${site}${file} ${FETCH_AFTER_ARGS}
 	  list of all packages currently available in the &os;
 	  Packages Collection, together with the category they belong
 	  to and a short description. This file is compiled from the
-	  <filename>pkgsrc/*/README.html</filename> files, so be sure
+	  <filename>pkgsrc/*/index.html</filename> files, so be sure
 	  to run this <emphasis>after</emphasis> a <command>make
 	  readme</command>.</para>
 	</listitem>
@@ -1186,7 +1152,7 @@ ${FETCH_CMD} ${FETCH_BEFORE_ARGS} ${site}${file} ${FETCH_AFTER_ARGS}
 	  <quote>readme</quote> target (see above), but is to be
 	  used when generating a pkgsrc tree to be written to a
 	  CD-ROM.  This target also produces
-	  <filename>README.html</filename> files, and can be made
+	  <filename>index.html</filename> files, and can be made
 	  to refer to URLs based on
 	  <varname>CDROM_PKG_URL_HOST</varname> and
 	  <varname>CDROM_PKG_URL_DIR</varname>.</para>
@@ -1303,55 +1269,41 @@ ${FETCH_CMD} ${FETCH_BEFORE_ARGS} ${site}${file} ${FETCH_AFTER_ARGS}
       </varlistentry>
 
       <varlistentry>
-	<!-- TODO: old bulk build? --> 
-	<term>bulk-package</term>
+	<term>rebuild</term>
 
 	<listitem>
-	  <para>Used to do bulk builds. If an appropriate binary
-	  package already exists, no action is taken. If not, this
-	  target will compile, install and package it (and its
-	  depends, if <varname>PKG_DEPENDS</varname> is set
-	  properly. See <xref linkend="bulk"/>).
-	  After creating the binary package, the sources, the
-	  just-installed package and its required packages are
-	  removed, preserving free disk space.</para>
-
-	  <para><emphasis>Beware that this target may deinstall
-	  all packages installed on a system!</emphasis></para>
+	  <para>If you did a <command>make build</command> and you
+	  noticed some further modifications of sources are needed,
+	  you can repeat the build with this target, which will ignore
+	  the <quote>already built</quote> flag. This target is
+	  helpful while working with patches.</para>
 	</listitem>
       </varlistentry>
 
       <varlistentry>
-	<term>bulk-install</term>
+	<term>repackage</term>
 
 	<listitem>
-	  <para>Used during bulk-installs to install required
-	  packages. If an up-to-date binary package is available,
-	  it will be installed via &man.pkg.add.1;. If not,
-	  <command>make bulk-package</command> will be executed,
-	  but the installed binary won't be removed.</para>
-
-	  <para>A binary package is considered
-	  <quote>up-to-date</quote> to be installed via
-	  &man.pkg.add.1; if:</para>
-
-	  <itemizedlist>
-	    <listitem>
-	      <para>None of the package's files
-	      (<filename>Makefile</filename>, ...) were modified
-	      since it was built.</para>
-	    </listitem>
-
-	    <listitem>
-	      <para>None of the package's required (binary)
-	      packages were modified since it was built.</para>
-	    </listitem>
-	  </itemizedlist>
-
-	  <para><emphasis>Beware that this target may deinstall
-	  all packages installed on a system!</emphasis></para>
+	  <para>If you did a <command>make package</command> and you
+	  noticed some further modifications of sources are needed,
+	  you can repeat the package with this target, which will ignore
+	  the <quote>already packaged</quote> flag. This target is
+	  helpful while working with patches, PLIST* files etc.</para>
 	</listitem>
       </varlistentry>
+
+      <varlistentry>
+	<term>retest</term>
+
+	<listitem>
+	  <para>If you did a <command>make test</command> and you
+	  noticed some further modifications of sources are needed,
+	  you can repeat the test with this target, which will ignore
+	  the <quote>already tested</quote> flag. This target is
+	  helpful while working with patches.</para>
+	</listitem>
+      </varlistentry>
+
     </variablelist>
   </sect1>
 </chapter>

@@ -1,19 +1,23 @@
-# $NetBSD: options.mk,v 1.14 2014/06/18 09:26:12 wiz Exp $
+# $NetBSD: options.mk,v 1.21 2026/05/15 17:01:06 wiz Exp $
 
-PKG_OPTIONS_VAR=	PKG_OPTIONS.gtk2
-PKG_SUPPORTED_OPTIONS=	cups debug
+PKG_OPTIONS_VAR=		PKG_OPTIONS.gtk2
+PKG_SUPPORTED_OPTIONS=		cups debug introspection
 PKG_OPTIONS_REQUIRED_GROUPS=	gdk-target
 PKG_OPTIONS_GROUP.gdk-target=	x11
 .if exists(/System/Library/Frameworks/Quartz.framework)
 PKG_OPTIONS_GROUP.gdk-target+=	quartz
-.endif
+PKG_SUGGESTED_OPTIONS=		quartz
+.else
 PKG_SUGGESTED_OPTIONS=		x11
+.endif
+
+PKG_SUGGESTED_OPTIONS+=	${${USE_CROSS_COMPILE:tl} == "yes":?:introspection}
 
 .include "../../mk/bsd.options.mk"
 
 PLIST_VARS+=		cups
 .if !empty(PKG_OPTIONS:Mcups)
-.include "../../print/cups15/buildlink3.mk"
+.include "../../print/cups-base/buildlink3.mk"
 PLIST.cups=		yes
 .else
 CONFIGURE_ENV+=		ac_cv_path_CUPS_CONFIG=no
@@ -21,6 +25,18 @@ CONFIGURE_ENV+=		ac_cv_path_CUPS_CONFIG=no
 
 .if !empty(PKG_OPTIONS:Mdebug)
 CONFIGURE_ARGS+=	--enable-debug=yes
+.endif
+
+PLIST_VARS+=		introspection
+.if !empty(PKG_OPTIONS:Mintrospection)
+CONFIGURE_ARGS+=	--enable-introspection=yes
+PLIST.introspection=	yes
+TOOL_DEPENDS+=		glib2-introspection-[0-9]*:../../devel/glib2-introspection
+BUILDLINK_DEPMETHOD.gobject-introspection:=	build
+BUILDLINK_API_DEPENDS.gobject-introspection+=	gobject-introspection>=0.9.3
+.include "../../devel/gobject-introspection/buildlink3.mk"
+.else
+CONFIGURE_ARGS+=	--enable-introspection=no
 .endif
 
 ###
@@ -41,6 +57,7 @@ BUILDLINK_API_DEPENDS.Xft2+=	Xft2>=2.1.2nb2
 
 .include "../../x11/libX11/buildlink3.mk"
 .include "../../x11/libXcursor/buildlink3.mk"
+.include "../../x11/libXdamage/buildlink3.mk"
 .include "../../x11/libXft/buildlink3.mk"
 .include "../../x11/libXfixes/buildlink3.mk"
 .include "../../x11/libXinerama/buildlink3.mk"

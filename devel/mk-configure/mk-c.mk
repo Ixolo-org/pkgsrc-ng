@@ -1,16 +1,24 @@
-# $NetBSD: mk-c.mk,v 1.5 2014/09/14 13:11:39 cheusov Exp $
+# $NetBSD: mk-c.mk,v 1.12 2025/03/26 20:26:26 rillig Exp $
 
 TOOL_DEPENDS+=	${BUILDLINK_API_DEPENDS.mk-c}:${BUILDLINK_PKGSRCDIR.mk-c}
 
-MAKE_PROGRAM=	mkcmake
-MAKE_ENV+=	MANDIR=${PREFIX}/${PKGMANDIR} INSTALL=${INSTALL:Q}
-MAKE_ENV+=	SYSCONFDIR=${PKG_SYSCONFDIR}
+MAKE_PROGRAM=		${PREFIX}/bin/mkcmake
+MAKE_ENV+=		MANDIR=${PREFIX}/${PKGMANDIR}
+MAKE_ENV+=		SYSCONFDIR=${PKG_SYSCONFDIR}
+MAKE_ENV+=		MKCOMPILERSETTINGS=yes
+CONFIGURE_TARGET?=	configure
 
+# Fix the build on NetBSD 9 since it passes .MAKE.LEVEL.ENV via MAKEFLAGS,
+# and the pkgsrc make doesn't allow this variable.
+MAKE_ENV+=		MAKEFLAGS=
+
+.if !target(do-configure)
 do-configure:
 	set -e; cd ${WRKSRC}; \
 	env ${MAKE_ENV} \
 	    ${MAKE_PROGRAM} ${MAKE_FLAGS} ${BUILD_MAKE_FLAGS} \
-		-f ${MAKE_FILE} errorcheck
+		-f ${MAKE_FILE} ${CONFIGURE_TARGET}
+.endif
 
 ###
 BUILDLINK_TREE+=	mk-c

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2025/04/15 15:39:03 adam Exp $
+
+BLAKE2s (intelhex-2.3.0.tar.gz) = 358a179bafb5da69b69e8bdf9bcacdbec2bcb71d428efa22be544548a23a839b
+SHA512 (intelhex-2.3.0.tar.gz) = 41b50feb7505474d74a2b6293d755d118b6dfd23a5c9b995791e7dcb7a97fc6f39d8f804b72f6372ba8e136684f9c979c7ce9ef2ff9796b6202eefc9d18f4424
+Size (intelhex-2.3.0.tar.gz) = 44513 bytes

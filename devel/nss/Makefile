@@ -1,28 +1,74 @@
-# $NetBSD: Makefile,v 1.117 2016/07/09 06:38:11 wiz Exp $
+# $NetBSD: Makefile,v 1.303.2.1 2026/10/21 23:26:27 maya Exp $
+#
+# Release Notes
+# https://firefox-source-docs.mozilla.org/security/nss/releases/index.html
 
-DISTNAME=		nss-${NSS_RELEASE:S/.0$//}
-NSS_RELEASE=		3.25.0
-PKGREVISION=		1
-CATEGORIES=		security
-MASTER_SITES=		${MASTER_SITE_MOZILLA_ALL:=security/nss/releases/NSS_${NSS_MAJOR_VERSION}_${NSS_MINOR_VERSION}_RTM/src/}
+DISTNAME=		nss-3.131.1
+CATEGORIES=		devel security
+MASTER_SITES=		${MASTER_SITE_MOZILLA_ALL:=security/nss/releases/NSS_${PKGVERSION_NOREV:S/./_/g}_RTM/src/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.mozilla.org/projects/security/pki/nss/
+HOMEPAGE=		https://firefox-source-docs.mozilla.org/security/nss/
 COMMENT=		Libraries to support development of security-enabled applications
 LICENSE=		mpl-2.0
 
-CHECK_PORTABILITY_SKIP+=${MOZILLA_DIR}nss/tests/libpkix/libpkix.sh
-CHECK_PORTABILITY_SKIP+=${MOZILLA_DIR}nss/tests/multinit/multinit.sh
-CHECK_PORTABILITY_SKIP+=${MOZILLA_DIR}js/src/configure
-CHECK_PORTABILITY_SKIP+=${MOZILLA_DIR}configure
+CHECK_PORTABILITY_SKIP+=	nss/tests/*/*.sh
+CHECK_PORTABILITY_SKIP+=	js/src/configure
+CHECK_PORTABILITY_SKIP+=	configure
+
+CTF_SUPPORTED=		no # https://smartos.org/bugview/OS-6510
 
 USE_GCC_RUNTIME=	yes
-USE_TOOLS+=		gmake perl pax pkg-config
+USE_LANGUAGES=		c
+USE_TOOLS+=		bash:test gmake perl pax pkg-config
+# Fails to detect jobserver on systems where /bin/make and /bin/gmake both
+# exist. This is because nss uses "gmake" explicitly rather than $MAKE to
+# launch subprocesses.
 MAKE_JOBS_SAFE=		no
 
 BUILD_DIRS=		nss
 
 .include "../../mk/bsd.prefs.mk"
+
+.if ${USE_CROSS_COMPILE:U:tl} == yes
+
+MAKE_FLAGS+=		CROSS_COMPILE=1
+MAKE_FLAGS+=		NATIVE_CC=${NATIVE_CC:Q}
+MAKE_FLAGS+=		NATIVE_CFLAGS=
+MAKE_FLAGS+=		NATIVE_LDFLAGS=
+MAKE_FLAGS+=		NATIVE_EXTRA_SHARED_LIBS=
+
+NSS_CPU_ARCH.aarch64eb=		aarch64
+NSS_CPU_ARCH.amd64=		x86_64
+NSS_CPU_ARCH.arm26?=		arm
+NSS_CPU_ARCH.arm32?=		arm
+NSS_CPU_ARCH.earm?=		arm
+NSS_CPU_ARCH.earmeb?=		arm
+NSS_CPU_ARCH.earmhf?=		arm
+NSS_CPU_ARCH.earmhfeb?=		arm
+NSS_CPU_ARCH.earmv4?=		arm
+NSS_CPU_ARCH.earmv4eb?=		arm
+NSS_CPU_ARCH.earmv5?=		arm
+NSS_CPU_ARCH.earmv5eb?=		arm
+NSS_CPU_ARCH.earmv6?=		arm
+NSS_CPU_ARCH.earmv6eb?=		arm
+NSS_CPU_ARCH.earmv6hf?=		arm
+NSS_CPU_ARCH.earmv6hfeb?=	arm
+NSS_CPU_ARCH.earmv7?=		arm
+NSS_CPU_ARCH.earmv7eb?=		arm
+NSS_CPU_ARCH.earmv7hf?=		arm
+NSS_CPU_ARCH.earmv7hfeb?=	arm
+NSS_CPU_ARCH.i386=		x86
+NSS_CPU_ARCH.i486=		x86
+NSS_CPU_ARCH.i586=		x86
+NSS_CPU_ARCH.i686=		x86
+NSS_CPU_ARCH.powerpc64=		ppc64
+NSS_CPU_ARCH.powerpc=		ppc
+
+NSS_CPU_ARCH=		${NSS_CPU_ARCH.${MACHINE_ARCH}:U${MACHINE_ARCH}}
+MAKE_FLAGS+=		CPU_ARCH=${NSS_CPU_ARCH:Q}
+
+.endif
 
 SUBST_CLASSES.Darwin+=		exec_path
 SUBST_STAGE.exec_path=		pre-configure
@@ -38,6 +84,7 @@ SUBST_SED.zlib=			-e 's,^ZLIB_LIBS,\#ZLIB_LIBS,g'
 
 BUILDLINK_TRANSFORM+=	rm:-Werror
 BUILDLINK_TRANSFORM+=	rm:-ansi
+LDFLAGS.NetBSD+=	-lrt # sem_wait(3)
 
 MAKE_ENV.Linux+=	FREEBL_NO_DEPEND=0
 
@@ -50,10 +97,22 @@ SO_SUFFIX=		so.1.0
 .endif
 PLIST_SUBST+=		SO_SUFFIX=${SO_SUFFIX:Q}
 
-.if ${OPSYS} == "SunOS" && (${PKGSRC_COMPILER} == "clang" || ${PKGSRC_COMPILER} == "gcc")
-MAKE_ENV+=	NS_USE_GCC=YES
+.if !empty(PKGSRC_COMPILER:Mclang) || !empty(PKGSRC_COMPILER:Mgcc)
+MAKE_ENV+=		NS_USE_GCC=YES
 .endif
 
+.if !empty(PKGSRC_COMPILER:Mclang)
+MAKE_ENV+=		CC_IS_CLANG=YES
+.endif
+
+SUBST_CLASSES+=		64bit
+SUBST_STAGE.64bit=	pre-configure
+SUBST_FILES.64bit=	nss/lib/freebl/*
+SUBST_SED.64bit=	-e 's,NSS_USE_64,_LP64,g'
+SUBST_MESSAGE.64bit=	Use a generic 64bit check
+
+# Just to be safe, do this as well as the _LP64 replacement
+# NSS has a lot more logic for USE_64
 .for platform in ${LP64PLATFORMS}
 .  if ${MACHINE_PLATFORM:M${platform}}
 MAKE_ENV+=	USE_64=1
@@ -66,50 +125,82 @@ MAKE_ENV+=	INCLUDES=-I${BUILDLINK_PREFIX.nspr}/include/nspr
 MAKE_ENV+=	NSS_USE_SYSTEM_SQLITE=1
 MAKE_ENV+=	ZLIB_LIBS="${COMPILER_RPATH_FLAG}${BUILDLINK_PREFIX.zlib}/lib -L${BUILDLINK_PREFIX.zlib}/lib -lz"
 MAKE_ENV+=	USE_SYSTEM_ZLIB=1
-MAKE_ENV+=	EXTRA_SHARED_LIBS="${COMPILER_RPATH_FLAG}${BUILDLINK_PREFIX.nspr}/lib/nspr ${COMPILER_RPATH_FLAG}${PREFIX}/lib/nss -L${BUILDLINK_PREFIX.nspr}/lib/nspr -lplc4 -lplds4 -lnspr4"
+MAKE_ENV+=	EXTRA_SHARED_LIBS="${COMPILER_RPATH_FLAG}${BUILDLINK_PREFIX.nspr}/lib/nspr ${COMPILER_RPATH_FLAG}${PREFIX}/lib/nss -L${BUILDLINK_PREFIX.nspr}/lib/nspr -lplc4 -lplds4 -lnspr4 "${LDFLAGS:Q}
 MAKE_ENV+=	NSS_DISABLE_GTESTS=yes
+MAKE_ENV+=	NSS_ENABLE_TLS_1_3=1
 .include "../../mk/compiler.mk"
-.if !empty(CC_VERSION:Mgcc-4.[0-7]*)
+.if ${CC_VERSION:Mgcc-4.[0-7]*}
 CFLAGS+=	-DNSS_NO_GCC48
 .endif
 
-NSS_MAJOR_VERSION=	${NSS_RELEASE:C/\.[0-9.]*//}
-NSS_MINOR_VERSION=	${NSS_RELEASE:S/3.//:C/\.[0-9]*//}
-NSS_PATCH_VERSION=	${NSS_RELEASE:C/[0-9.]*\.//}
+NSPR_MINIMUM_VERSION=	4.39
+
+PKGCONFIG_OVERRIDE=	nss.pc
 
 SUBST_CLASSES+=		config
-SUBST_SED.config+=	-e "s,@PREFIX@,${PREFIX},g"
-SUBST_SED.config+=	-e "s,@NSS_MAJOR_VERSION@,${NSS_MAJOR_VERSION},"
-SUBST_SED.config+=	-e "s,@NSS_MINOR_VERSION@,${NSS_MINOR_VERSION},"
-SUBST_SED.config+=	-e "s,@NSS_PATCH_VERSION@,${NSS_PATCH_VERSION},"
-SUBST_SED.config+=	-e "s!@COMPILER_RPATH_FLAG@!${COMPILER_RPATH_FLAG}!"
+# nss.pc
 SUBST_SED.config+=	-e "s,@PTHREAD@,${BUILDLINK_LIBS.pthread:Q},"
+SUBST_SED.config+=	-e "s,%prefix%,${PREFIX},"
+SUBST_SED.config+=	-e "s,%exec_prefix%,${PREFIX},"
+SUBST_SED.config+=	-e "s,%libdir%,${PREFIX}/lib/nss,"
+SUBST_SED.config+=	-e "s,%includedir%,${PREFIX}/include/nss,"
+SUBST_SED.config+=	-e "s,%NSS_VERSION%,${PKGVERSION_NOREV},"
+SUBST_SED.config+=	-e "s,%NSPR_VERSION%,${NSPR_MINIMUM_VERSION},"
+# nss-config
+SUBST_SED.config+=	-e "s,@prefix@,${PREFIX},"
+SUBST_VARS.config+=	MOD_MAJOR_VERSION
+SUBST_VARS.config+=	MOD_MINOR_VERSION
+SUBST_VARS.config+=	MOD_PATCH_VERSION
 SUBST_STAGE.config=	pre-build
 SUBST_MESSAGE.config=	Preparing *-config files.
 SUBST_FILES.config+=	nss.pc nss-config
 
 INSTALLATION_DIRS=	bin include/nss lib/nss lib/pkgconfig
-DIST=	${WRKSRC}/dist
+
+INSTALL_CMDS+=		certutil cmsutil crlutil derdump makepqg \
+			mangle modutil ocspclnt oidcalc p7content p7env p7sign \
+			p7verify pk12util rsaperf shlibsign signtool signver \
+			ssltap strsclnt symkeyutil vfychain vfyserv
 
 post-extract:
 	find ${WRKSRC} -type f | xargs ${CHMOD} 644
 	find ${WRKSRC} -type d | xargs ${CHMOD} 755
-	${CP} ${FILESDIR}/nss.pc.in ${WRKSRC}/nss.pc
-	${CP} ${FILESDIR}/nss-config.in ${WRKSRC}/nss-config
+	${CP} ${WRKSRC}/nss/pkg/pkg-config/nss.pc.in ${WRKSRC}/nss.pc
+	${CP} ${WRKSRC}/nss/pkg/pkg-config/nss-config.in ${WRKSRC}/nss-config
 
 do-install:
-	(cd ${DIST}/public && pax -Lrw . ${DESTDIR}${PREFIX}/include/nss/ )
-	(cd ${DIST}/*_OPT.OBJ/lib && \
+	(cd ${WRKSRC}/dist/public/nss && pax -Lrw . ${DESTDIR}${PREFIX}/include/nss )
+	(cd ${WRKSRC}/dist/*_OPT.OBJ/lib && \
 		pax -Lrw *.${SO_SUFFIX} ${DESTDIR}${PREFIX}/lib/nss/ )
-	${INSTALL_LIB} ${DIST}/*_OPT.OBJ/lib/libcrmf.a \
-		${DESTDIR}${PREFIX}/lib/nss/
 	${INSTALL_DATA} ${WRKSRC}/nss.pc ${DESTDIR}${PREFIX}/lib/pkgconfig/nss.pc
 	${INSTALL_SCRIPT} ${WRKSRC}/nss-config ${DESTDIR}${PREFIX}/bin/nss-config
+.for cmd in ${INSTALL_CMDS}
+	${INSTALL_PROGRAM} ${WRKSRC}/dist/*_OPT.OBJ/bin/${cmd} ${DESTDIR}${PREFIX}/bin
+.endfor
+
+# needed if host is not in DNS
+TEST_ENV+=	HOST=localhost DOMSUF=localdomain
+# as of 3.129
+# Tests summary:
+# --------------
+# Passed:             5950
+# Failed:             5
+# Failed with core:   0
+# ASan failures:      0
+# UBSan failures:     0
+# Unknown status:     13
+# TinderboxPrint:Unknown: 13
+# Failed tests:
+#   - STANDARD/ssl
+#   - STANDARD/ssl_gtests
+
+do-test:
+	cd ${WRKSRC}/nss/tests && ${SETENV} ${TEST_ENV} bash ./all.sh
 
 # For consistency of libxul.so link in www/firefox.
 BUILDLINK_API_DEPENDS.sqlite3+=	sqlite3>=3.8.4.2
 .include "../../databases/sqlite3/buildlink3.mk"
-BUILDLINK_API_DEPENDS.nspr+=	nspr>=4.12
+BUILDLINK_API_DEPENDS.nspr+=	nspr>=${NSPR_MINIMUM_VERSION}
 .include "../../devel/nspr/buildlink3.mk"
 .include "../../devel/zlib/buildlink3.mk"
 .include "../../mk/pthread.buildlink3.mk"

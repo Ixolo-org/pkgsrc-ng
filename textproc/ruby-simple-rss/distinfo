@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2015/11/04 02:00:10 agc Exp $
+$NetBSD: distinfo,v 1.10 2026/04/12 15:19:07 taca Exp $
 
-SHA1 (simple-rss-1.3.1.gem) = 0681d2d5ff8ded36d80fc7eba5d67cd4b9e2acca
-RMD160 (simple-rss-1.3.1.gem) = 7c025ed3e331d7623f9a1ae0990d1e93e5cd8b1a
-SHA512 (simple-rss-1.3.1.gem) = a24eca178f0777ba1747e420a883fae7650767cb212fd3dbb89ea35d81d1d0766ab6ac891d19abcc88ed7a2209890a4fbf3827eab6ffb0c11ffe69e4abaa6f4a
-Size (simple-rss-1.3.1.gem) = 35840 bytes
+BLAKE2s (simple-rss-2.2.0.gem) = faa429bbe151387361409ca933e014d3cd25946e52b3d91035bca20d65dece6c
+SHA512 (simple-rss-2.2.0.gem) = e8e751941158fba4cec9bc01f908597bab44cb4e64d3a1400a96925857b5b5c5bdf4f49c11d01761610a17d99fcc7c10408d380e1097c925456fe44aecde1553
+Size (simple-rss-2.2.0.gem) = 51712 bytes

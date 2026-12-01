@@ -1,19 +1,13 @@
-$NetBSD$
+$NetBSD: patch-base_logging.c,v 1.6 2023/01/09 04:29:12 sekiya Exp $
 
-64bit time_t workaround
+64-bit time_t workaround
 
---- base/logging.c.orig	2014-08-12 17:00:01.000000000 +0200
-+++ base/logging.c	2016-02-07 21:57:26.000000000 +0100
-@@ -184,7 +184,7 @@
- 	strip(buffer);
- 
- 	/* write the buffer to the log file */
--	fprintf(fp, "[%lu] %s\n", log_time, buffer);
-+	fprintf(fp, "[%lu] %s\n", (u_long)log_time, buffer);
- 	fflush(fp);
- 
- #ifdef USE_EVENT_BROKER
-@@ -495,7 +495,7 @@
+Note: this file will fail the pkglint CVS ID check.  Fixing it in the repo will
+cause other issues, so we just leave it as-is.  [sekiya@ 2022-01-09]
+
+--- base/logging.c.orig	2022-11-17 05:52:51.000000000 +0900
++++ base/logging.c	2023-01-09 06:59:17.162183952 +0900
+@@ -533,7 +533,7 @@
  
  	/* write the timestamp */
  	gettimeofday(&current_time, NULL);

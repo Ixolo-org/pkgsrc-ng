@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.30 2016/02/26 11:27:17 jperkin Exp $
+# $NetBSD: Makefile,v 1.44 2025/03/09 06:36:01 wiz Exp $
 
-DISTNAME=	xdm-1.1.11
-PKGREVISION=	5
+DISTNAME=	xdm-1.1.17
 CATEGORIES=	x11
 MASTER_SITES=	${MASTER_SITE_XORG:=app/}
-EXTRACT_SUFX=	.tar.bz2
+EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	blair.sadewitz@gmail.com
-HOMEPAGE=	http://xorg.freedesktop.org/
+HOMEPAGE=	https://xorg.freedesktop.org/
 COMMENT=	X Display Manager from modular X.org
 
 DEPENDS+=	sessreg-[0-9]*:../../x11/sessreg
@@ -24,7 +23,6 @@ CONF_FILES+=		${EGDIR}/Xaccess	${PKG_SYSCONFDIR}/Xaccess
 CONF_FILES+=		${EGDIR}/Xresources	${PKG_SYSCONFDIR}/Xresources
 CONF_FILES+=		${EGDIR}/Xservers	${PKG_SYSCONFDIR}/Xservers
 
-CONFIGURE_ARGS+=	--enable-dynamic-greeter
 CONFIGURE_ARGS+=	--enable-tcp-transport
 CONFIGURE_ARGS+=	--enable-unix-transport
 CONFIGURE_ARGS+=	--enable-xdmshell
@@ -44,7 +42,9 @@ OWN_DIRS_PERMS+=	${VARBASE}/lib/xdm \
 			  ${REAL_ROOT_USER} ${REAL_ROOT_GROUP} 0755
 
 TOOL_DEPENDS+=		tradcpp-[0-9]*:../../devel/tradcpp
-CONFIGURE_ENV+=		ac_cv_path_RAWCPP="${PREFIX}/bin/tradcpp -Uunix"
+CONFIGURE_ENV+=		ac_cv_path_RAWCPP="${TOOLBASE}/bin/tradcpp -Uunix"
+
+CONFIGURE_ENV+=		ADMIN_MAN_SUFFIX=8
 
 CONFIGURE_ARGS.NetBSD+=	--with-random-device=/dev/urandom
 

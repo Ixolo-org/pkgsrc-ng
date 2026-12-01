@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2016/06/16 04:06:18 markd Exp $
+$NetBSD: distinfo,v 1.11 2025/05/11 04:02:21 markd Exp $
 
-SHA1 (tex-xetex-40963/xetex.doc.tar.xz) = 6d7cc981dfad7340a62bde3178825bc5228ce1a3
-RMD160 (tex-xetex-40963/xetex.doc.tar.xz) = 8c3af65ba5bc865bba4cb0c3a7a39d4e3a10b269
-SHA512 (tex-xetex-40963/xetex.doc.tar.xz) = da43e7ee8a1ebe60eab7d812705d78df6edacedc9adcb8f7a1146c69a9479815d9912d7a40062e2c1d7669f2ea4512cc94d3e2a7699866095b6c9e8c2966ac83
-Size (tex-xetex-40963/xetex.doc.tar.xz) = 581632 bytes
+BLAKE2s (xetex.doc.r73850.tar.xz) = 180fdf29ae78c1c9f1a29232a7086fc6fbc5e250d56c4f53ea712e98a5a5685e
+SHA512 (xetex.doc.r73850.tar.xz) = 64791f43f64fa9204750c06b40f92515155097d637ba54cdd93ab25bec85ce218c9a841c9b79089749c014500583643ac31672aac273e64993911caae7e33e19
+Size (xetex.doc.r73850.tar.xz) = 637368 bytes

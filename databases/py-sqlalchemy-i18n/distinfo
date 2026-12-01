@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 01:56:28 agc Exp $
+$NetBSD: distinfo,v 1.6 2024/03/06 20:35:15 wiz Exp $
 
-SHA1 (SQLAlchemy-i18n-1.0.1.tar.gz) = 013889825f2e2ea4640b50a9a1081171ed1dbd18
-RMD160 (SQLAlchemy-i18n-1.0.1.tar.gz) = 6ba493f2d818639b44f2e1c0ac2b505784778aec
-SHA512 (SQLAlchemy-i18n-1.0.1.tar.gz) = 7c3fb356b5acd19790329f0a8ef46fb373c64e451f389d008bbbe4a7a8226a554f1b08c78916dc67f4c9de40353f62d8c462f8f64ba307460ff6cfe0bb60584a
-Size (SQLAlchemy-i18n-1.0.1.tar.gz) = 25506 bytes
+BLAKE2s (SQLAlchemy-i18n-1.1.0.tar.gz) = 6728d11face3e5ca7badd3f49d3f3afb7499dfdf8f9409611247524a5e8297a4
+SHA512 (SQLAlchemy-i18n-1.1.0.tar.gz) = dbf04ed4b5935b99a80637bd68e07a68d31f6cea597c38678dfb08df227290dd6aac3bd50017d49fe72a7c726b4b3c44bf72de473de06104d04d1cf5397275fc
+Size (SQLAlchemy-i18n-1.1.0.tar.gz) = 28197 bytes

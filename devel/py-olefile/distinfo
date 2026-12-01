@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2023/12/07 08:25:33 wiz Exp $
+
+BLAKE2s (olefile-0.47.zip) = 3fd73d76afbafeea8cb76566404df26ee056f5e439e7b6471df84c0c4d9e003c
+SHA512 (olefile-0.47.zip) = b797c0e419132fbd469b121b6d6a9f69a83d156b3b14be0ea227776ecbd6a912be5c38e74ec5fbced79eacbb4a19c7c6365b6fde2167e02bd92031c5f8b3f928
+Size (olefile-0.47.zip) = 112240 bytes

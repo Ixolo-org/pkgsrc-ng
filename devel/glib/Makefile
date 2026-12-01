@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.92 2016/04/24 10:48:06 wiz Exp $
+# $NetBSD: Makefile,v 1.98 2025/07/11 10:19:27 jperkin Exp $
 
 DISTNAME=		glib-1.2.10
 PKGREVISION=		11
@@ -6,7 +6,7 @@ CATEGORIES=		devel
 MASTER_SITES=		${MASTER_SITE_GNOME:=sources/glib/1.2/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://developer.gnome.org/glib/
+HOMEPAGE=		https://developer.gnome.org/glib/
 COMMENT=		Some useful routines for C programming (glib1)
 LICENSE=		gnu-lgpl-v2.1
 
@@ -32,14 +32,16 @@ PTHREAD_OPTS+=		require
 CONFIGURE_ENV.NetBSD+=	glib_cv_rtldglobal_broken=no
 
 # Tests are insufficient, override with correct values.
-.if ${OPSYS} == "Darwin" && ${PKGSRC_COMPILER} == "clang"
+.if ${OPSYS} == "Darwin" && ${PKGSRC_COMPILER:Mclang}
 CONFIGURE_ENV+=		glib_cv_has__inline=yes
 CONFIGURE_ENV+=		glib_cv_has__inline__=yes
 CONFIGURE_ENV+=		glib_cv_hasinline=yes
 .endif
 
-.if ${MACHINE_ARCH} == "arm" || ${MACHINE_ARCH} == "arm32"
-GCC_REQD+=		3.0
+# Way too many hardcoded issues to patch
+.if ${PKGSRC_COMPILER:Mgcc}
+CFLAGS+=		-Wno-error=implicit-function-declaration
+CFLAGS+=		-Wno-error=implicit-int
 .endif
 
 GLIB_VERSION=		${DISTNAME:S/glib-//}
@@ -52,7 +54,7 @@ SUBST_MESSAGE.shlib1=	Fixing shared library versions (part 1)
 SUBST_STAGE.shlib1=	pre-configure
 SUBST_FILES.shlib1=	glib-config.in docs/glib-config.1.in glib.pc.in \
 			gmodule.pc.in gthread.pc.in
-SUBST_SED.shlib1=	-e "s|@GLIB_VERSION@|${GLIB_VERSION}|g"
+SUBST_VARS.shlib1=	GLIB_VERSION
 SUBST_SED.shlib1+=	-e "s|@VERSION@|${GLIB_VERSION}|g"
 
 SUBST_CLASSES+=		shlib2
@@ -62,6 +64,11 @@ SUBST_FILES.shlib2=	config.status config.h glibconfig.h
 SUBST_SED.shlib2=	-e "s|^\\(\#define.*GLIB_MAJOR_VERSION\\).*|\\1	${GLIB_MAJOR_VERSION}|"
 SUBST_SED.shlib2+=	-e "s|^\\(\#define.*GLIB_MINOR_VERSION\\).*|\\1	${GLIB_MINOR_VERSION}|"
 SUBST_SED.shlib2+=	-e "s|^\\(\#define.*GLIB_MICRO_VERSION\\).*|\\1	${GLIB_MICRO_VERSION}|"
+
+SUBST_CLASSES+=		rpath
+SUBST_STAGE.rpath=	pre-configure
+SUBST_FILES.rpath=	glib-config.in
+SUBST_VARS.rpath=	COMPILER_RPATH_FLAG
 
 #post-configure:
 #	${CHMOD} +x config.status

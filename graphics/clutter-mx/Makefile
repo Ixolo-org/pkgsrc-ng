@@ -1,15 +1,15 @@
-# $NetBSD: Makefile,v 1.24 2016/08/03 10:22:13 adam Exp $
+# $NetBSD: Makefile,v 1.50 2026/09/02 19:02:32 wiz Exp $
 #
 
 DISTNAME=	mx-1.0.4
 PKGNAME=	clutter-mx-1.0.4
-PKGREVISION=	20
+PKGREVISION=	45
 CATEGORIES=	graphics
 MASTER_SITES=	http://source.clutter-project.org/sources/mx/1.0/
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://blogs.gnome.org/thos/2010/05/20/mx-toolkit-1-0/
+HOMEPAGE=	https://blogs.gnome.org/thos/2010/05/20/mx-toolkit-1-0/
 COMMENT=	Clutter-based widget set
 #LICENSE=	# TODO: (see mk/license.mk)
 

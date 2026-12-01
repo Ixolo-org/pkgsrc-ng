@@ -1,16 +1,17 @@
-# $NetBSD: Makefile,v 1.5 2016/06/08 19:23:33 wiz Exp $
+# $NetBSD: Makefile,v 1.18 2026/07/16 19:03:24 wiz Exp $
 
-DISTNAME=		Term-Encoding-0.02
+DISTNAME=		Term-Encoding-0.03
 PKGNAME=		p5-${DISTNAME}
-PKGREVISION=		3
+PKGREVISION=		8
 CATEGORIES=		textproc perl5
 MASTER_SITES=		${MASTER_SITE_PERL_CPAN:=Term/}
 
 MAINTAINER=		hiramatu@boreas.dti.ne.jp
-HOMEPAGE=		http://search.cpan.org/dist/Term-Encoding/
+HOMEPAGE=		https://metacpan.org/release/Term-Encoding
 COMMENT=		Detect encoding of the current terminal
 LICENSE=		${PERL5_LICENSE}
 
+MAKE_ENV+=		PERL_USE_UNSAFE_INC=1
 PERL5_PACKLIST=		auto/Term/Encoding/.packlist
 
 .include "../../lang/perl5/module.mk"

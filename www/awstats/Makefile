@@ -1,17 +1,19 @@
-# $NetBSD: Makefile,v 1.59 2016/07/09 06:39:11 wiz Exp $
+# $NetBSD: Makefile,v 1.69 2024/06/05 20:27:46 hauke Exp $
 
-DISTNAME=	awstats-7.5
-PKGREVISION=	1
+DISTNAME=	awstats-7.9
 CATEGORIES=	www
-MASTER_SITES=	http://www.awstats.org/files/
+MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=awstats/}
 
 MAINTAINER=	minskim@NetBSD.org
-HOMEPAGE=	http://www.awstats.org/
+HOMEPAGE=	https://awstats.sourceforge.io/
 COMMENT=	Free real-time logfile analyzer to get advanced web statistics
 LICENSE=	gnu-gpl-v3
 
-NO_BUILD=		yes
+DEPENDS+=	p5-Geo-IPfree-[0-9]*:../../net/p5-Geo-IPfree
+DEPENDS+=	p5-Net-DNS-[0-9]*:../../net/p5-Net-DNS
+DEPENDS+=	p5-Net-XWhois-[0-9]*:../../net/p5-Net-XWhois
 
+NO_BUILD=		yes
 USE_TOOLS+=		perl:run pax
 REPLACE_PERL+=		tools/*.pl
 REPLACE_PERL+=		wwwroot/cgi-bin/*.pl
@@ -19,10 +21,6 @@ REPLACE_PERL+=		wwwroot/cgi-bin/plugins/*.pm
 REPLACE_PERL+=		wwwroot/classes/src/*.pl
 
 .include "../../mk/bsd.prefs.mk"
-.include "options.mk"
-
-APACHE_USER?=	www
-APACHE_GROUP?=	www
 
 PKG_GROUPS_VARS+=	APACHE_GROUP
 PKG_USERS_VARS=		APACHE_USER
@@ -39,9 +37,10 @@ SUBST_FILES.conf=	tools/awstats_configure.pl \
 			tools/awstats_updateall.pl \
 			wwwroot/cgi-bin/awstats.model.conf \
 			wwwroot/cgi-bin/awstats.pl
-SUBST_SED.conf=		-e "s|@PREFIX@|${PREFIX}|g"
-SUBST_SED.conf+=	-e "s|@VARBASE@|${VARBASE}|g"
-SUBST_SED.conf+=	-e "s|@PKG_SYSCONFDIR@|${PKG_SYSCONFDIR}|g"
+SUBST_VARS.conf=	PREFIX
+SUBST_VARS.conf+=	VARBASE
+SUBST_VARS.conf+=	PKG_SYSCONFDIR
+SUBST_VARS.conf+=	PKG_SYSCONFBASE
 SUBST_SED.conf+=	-e "s|\"/etc/awstats|\"${PKG_SYSCONFDIR}|g"
 SUBST_SED.conf+=	-e "s|\"/usr/local/awstats/wwwroot|\"${PREFIX}/awstats|g"
 SUBST_SED.conf+=	-e "s|/var/log/httpd/mylog.log|${VARBASE}/log/httpd/access_log|g"
@@ -57,9 +56,6 @@ INSTALLATION_DIRS+=	awstats/cgi-bin/plugins
 INSTALLATION_DIRS+=	share/doc/awstats
 INSTALLATION_DIRS+=	share/examples/awstats
 
-post-extract:
-	find ${WRKSRC} -name .cvsignore -exec rm {} \;
-
 do-install:
 	${INSTALL_SCRIPT} ${WRKSRC}/tools/*.pl ${DESTDIR}${PREFIX}/awstats/bin
 	${FIND} ${WRKSRC}/wwwroot/cgi-bin -name \*.orig -exec ${RM} {} \;
@@ -73,26 +69,20 @@ do-install:
 	    ${DESTDIR}${PREFIX}/awstats/cgi-bin/plugins
 .for d in lang lib
 	cd ${WRKSRC}/wwwroot/cgi-bin					\
-		&& pax -rwpppm ${d} ${DESTDIR}${PREFIX}/awstats/cgi-bin/
+		&& ${PAX} -rwpppm ${d} ${DESTDIR}${PREFIX}/awstats/cgi-bin/
 	chown -R ${SHAREOWN}:${SHAREGRP} ${DESTDIR}${PREFIX}/awstats/cgi-bin/${d}
-	find ${DESTDIR}${PREFIX}/awstats/cgi-bin/${d} -type d -print	\
-		| xargs chmod ${PKGDIRMODE}
-	find ${DESTDIR}${PREFIX}/awstats/cgi-bin/${d} -type f -print	\
-		| xargs chmod ${SHAREMODE}
+	${FIND} ${DESTDIR}${PREFIX}/awstats/cgi-bin/${d} -type d -exec ${CHMOD} ${PKGDIRMODE} {} +
+	${FIND} ${DESTDIR}${PREFIX}/awstats/cgi-bin/${d} -type f -exec ${CHMOD} ${SHAREMODE} {} +
 .endfor
 .for d in classes css icon js
-	cd ${WRKSRC}/wwwroot && pax -rwpppm ${d} ${DESTDIR}${PREFIX}/awstats/
-	chown -R ${SHAREOWN}:${SHAREGRP} ${DESTDIR}${PREFIX}/awstats/${d}
-	find ${DESTDIR}${PREFIX}/awstats/${d} -type d -print	\
-		| xargs chmod ${PKGDIRMODE}
-	find ${DESTDIR}${PREFIX}/awstats/${d} -type f -print	\
-		| xargs chmod ${SHAREMODE}
+	cd ${WRKSRC}/wwwroot && ${PAX} -rwpppm ${d} ${DESTDIR}${PREFIX}/awstats/
+	${CHOWN} -R ${SHAREOWN}:${SHAREGRP} ${DESTDIR}${PREFIX}/awstats/${d}
+	${FIND} ${DESTDIR}${PREFIX}/awstats/${d} -type d -exec ${CHMOD} ${PKGDIRMODE} {} +
+	${FIND} ${DESTDIR}${PREFIX}/awstats/${d} -type f -exec ${CHMOD} ${SHAREMODE} {} +
 .endfor
-	cd ${WRKSRC}/docs && pax -rwpppm . ${DESTDIR}${PREFIX}/share/doc/awstats/
-	chown -R ${DOCOWN}:${DOCGRP} ${DESTDIR}${PREFIX}/share/doc/awstats/
-	find ${DESTDIR}${PREFIX}/share/doc/awstats/ -type d -print	\
-		| xargs chmod ${PKGDIRMODE}
-	find ${DESTDIR}${PREFIX}/share/doc/awstats/ -type f -print	\
-		| xargs chmod ${DOCMODE}
+	cd ${WRKSRC}/docs && ${PAX} -rwpppm . ${DESTDIR}${PREFIX}/share/doc/awstats/
+	${CHOWN} -R ${DOCOWN}:${DOCGRP} ${DESTDIR}${PREFIX}/share/doc/awstats/
+	${FIND} ${DESTDIR}${PREFIX}/share/doc/awstats/ -type d -exec ${CHMOD} ${PKGDIRMODE} {} +
+	${FIND} ${DESTDIR}${PREFIX}/share/doc/awstats/ -type f -exec ${CHMOD} ${DOCMODE} {} +
 
 .include "../../mk/bsd.pkg.mk"

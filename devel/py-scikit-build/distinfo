@@ -1,0 +1,6 @@
+$NetBSD: distinfo,v 1.9 2026/06/29 12:43:59 adam Exp $
+
+BLAKE2s (scikit_build-0.19.1.tar.gz) = 4b9f5a02c50d9144f84f31bec233206137ee3df1c45f889b2b6099f80424f552
+SHA512 (scikit_build-0.19.1.tar.gz) = 9404b9503936267f969dfa2e9f53ff808f1ffd90047b62f526bf02c2bfcbb877f5822e516340b3e0a1f6d9aca95e8f732f57ab4e04f5d9757ed419569fe96078
+Size (scikit_build-0.19.1.tar.gz) = 276708 bytes
+SHA1 (patch-skbuild_platform__specifics_platform__factory.py) = ea04f09b42e0e9dafae97bbd74ff9cc5b2ba10e7

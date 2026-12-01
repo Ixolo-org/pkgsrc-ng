@@ -1,42 +1,60 @@
-# $NetBSD: Makefile,v 1.64 2016/09/19 13:04:20 wiz Exp $
+# $NetBSD: Makefile,v 1.167 2026/08/14 09:35:12 nia Exp $
 
-DISTNAME=	weechat-1.5
-PKGREVISION=	2
+DISTNAME=	weechat-4.10.0
 CATEGORIES=	chat
-MASTER_SITES=	http://www.weechat.org/files/src/
-EXTRACT_SUFX=	.tar.bz2
+MASTER_SITES=	https://www.weechat.org/files/src/
+EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	tonio@NetBSD.org
-HOMEPAGE=	http://www.weechat.org/
+HOMEPAGE=	https://www.weechat.org/
 COMMENT=	Lightweight and user friendly curses based IRC client
 LICENSE=	gnu-gpl-v3
 
-BUILD_DEPENDS+=	asciidoc-[0-9]*:../../textproc/asciidoc
+.include "../../lang/ruby/rubyversion.mk"
+
+TOOL_DEPENDS+=	${RUBY_PKGPREFIX}-asciidoctor-[0-9]*:../../textproc/ruby-asciidoctor
+
+USE_CC_FEATURES=	c99
+USE_TOOLS+=		msgfmt msgmerge xgettext pkg-config
+FAKE_NCURSES=		yes
+
+CMAKE_CONFIGURE_ARGS+=	-DASCIIDOCTOR_FOUND=ON
+CMAKE_CONFIGURE_ARGS+=	-DASCIIDOCTOR_EXECUTABLE=${PREFIX}/bin/asciidoctor${RUBY_VER}
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_GUILE=OFF
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_TCL=OFF
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_JAVASCRIPT=OFF
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_PHP=OFF
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_SPELL=OFF
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_CHARSET=ON
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_MAN=ON
+CMAKE_CONFIGURE_ARGS+=	-DLOCALEDIR=${PKGLOCALEDIR}/locale
+CMAKE_CONFIGURE_ARGS+=	-DMANDIR=${PREFIX}/${PKGMANDIR}
 
 USE_PKGLOCALEDIR=	yes
-USE_TOOLS+=		msgfmt pkg-config
-USE_LANGUAGES=		c99
-USE_LIBTOOL=		yes
-USE_CMAKE=		yes
 
-CMAKE_ARGS+=		-DENABLE_ASPELL:BOOL=OFF
-CMAKE_ARGS+=		-DENABLE_GUILE:BOOL=OFF
-CMAKE_ARGS+=		-DENABLE_TCL:BOOL=OFF
-CMAKE_ARGS+=		-DENABLE_MAN:BOOL=ON
-CMAKE_ARGS+=		-DENABLE_V8:BOOL=OFF
-CMAKE_ARGS+=		-DMANDIR:STRING=${PKGMANDIR}
-CMAKE_ARGS+=		-DLOCALEDIR:STRING=${PKGLOCALEDIR}/locale
-CMAKE_ARGS+=		-DENABLE_CHARSET:BOOL=ON
-
+CFLAGS.SunOS+=		-D__EXTENSIONS__
 LDFLAGS+=		${BUILDLINK_LDADD.gettext}
+LDFLAGS.Darwin+=	-lresolv
+LDFLAGS.SunOS+=		-lresolv
+LDFLAGS.NetBSD+=	-Wl,--copy-dt-needed-entries
+
+BUILDLINK_TRANSFORM+=	rm:-Werror-implicit-function-declaration
 
 .include "options.mk"
 
+pre-configure:
+	# Use the standard cmake mechanism for finding Lua.
+	${RM} -f ${WRKSRC}/cmake/FindLua.cmake
+
+.include "../../archivers/zstd/buildlink3.mk"
 .include "../../graphics/hicolor-icon-theme/buildlink3.mk"
 .include "../../devel/gettext-lib/buildlink3.mk"
-#.include "../../devel/readline/buildlink3.mk"
-.include "../../devel/libidn/buildlink3.mk"
+.include "../../devel/zlib/buildlink3.mk"
 .include "../../www/curl/buildlink3.mk"
 .include "../../converters/libiconv/buildlink3.mk"
+.include "../../security/gnutls/buildlink3.mk"
 .include "../../security/libgcrypt/buildlink3.mk"
+.include "../../textproc/cJSON/buildlink3.mk"
+.include "../../devel/cmake/build.mk"
+.include "../../mk/curses.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

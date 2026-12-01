@@ -1,15 +1,15 @@
-# $NetBSD: Makefile,v 1.2 2016/06/08 19:23:47 wiz Exp $
+# $NetBSD: Makefile,v 1.13 2026/07/16 19:03:47 wiz Exp $
 
 DISTNAME=	inc-0.06
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	1
+PKGREVISION=	11
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:S/${MODULE_DIR}/${AUTHOR_DIR}/}
 MODULE_DIR=	modules/by-module
 AUTHOR_DIR=	authors/id/I/IN/INGY
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/inc/
+HOMEPAGE=	https://metacpan.org/release/inc
 COMMENT=	Smart @INC Processing
 LICENSE=	${PERL5_LICENSE}
 

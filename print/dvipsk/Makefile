@@ -1,29 +1,24 @@
-# $NetBSD: Makefile,v 1.15 2016/06/16 04:06:19 markd Exp $
+# $NetBSD: Makefile,v 1.34 2026/04/03 03:32:22 markd Exp $
 
-DISTNAME=	texlive-20160523-source
-PKGNAME=	dvipsk-5.996
+.include "../../print/texlive/Makefile.common"
+
+PKGNAME=	dvipsk-2026.1
 CATEGORIES=	print
-MASTER_SITES=	ftp://tug.org/historic/systems/texlive/2016/
-EXTRACT_SUFX=	.tar.xz
 
-MAINTAINER=	minskim@NetBSD.org
-HOMEPAGE=	http://www.radicaleye.com/dvips.html
+HOMEPAGE=	https://tug.org/texinfohtml/dvips.html
 COMMENT=	DVI-to-PostScript translator
+LICENSE=	gnu-gpl-v2
 
-CONFLICTS+=	teTeX-bin<3.0nb24
-CONFLICTS+=	teTeX-texmf<3.0nb9
-BUILD_DEPENDS+=	tex-texconfig-[0-9]*:../../print/tex-texconfig
+#TOOL_DEPENDS+=	tex-texlive-scripts-[0-9]*:../../print/tex-texlive-scripts
 DEPENDS+=	tex-dvips>=2013:../../print/tex-dvips
 
-EXTRACT_ELEMENTS=	${DISTNAME}/build-aux \
-			${DISTNAME}/texk/dvipsk
+EXTRACT_ELEMENTS+=	${DISTNAME}/texk/dvipsk
 
-GNU_CONFIGURE=	yes
 INFO_FILES=	yes
-USE_LIBTOOL=	yes
-USE_TOOLS+=	pkg-config
-CONFIGURE_DIRS=	texk/dvipsk
 
+# texk/dvipsk/squeeze/configure doesn't know --with-system-kpathsea
+GNU_CONFIGURE_STRICT=	no
+CONFIGURE_DIRS=		texk/dvipsk
 CONFIGURE_ARGS+=	--with-system-kpathsea
 
 PKG_SYSCONFSUBDIR=	texmf
@@ -41,21 +36,21 @@ INSTALLATION_DIRS+=	share/examples/dvipsk
 TEX_TEXMF_DIRS+=	${PKG_SYSCONFDIR}
 TEX_TEXMF_DIRS+=	${PREFIX}/share/texmf-dist
 
-BUILDLINK_API_DEPENDS.kpathsea+= kpathsea>=6.2.1
-.include "../../print/kpathsea/buildlink3.mk"
-.include "../../print/kpathsea/texmf.mk"
-
 post-build:
-	${MKDIR} -p ${WRKSRC}/texk/dvipsk/texmf-dist/dvips/config
+	${MKDIR} ${WRKSRC}/texk/dvipsk/texmf-dist/dvips/config
 	${CP} ${LOCALBASE}/share/texmf-dist/dvips/config/config.ps \
 		${WRKSRC}/texk/dvipsk/texmf-dist/dvips/config
-	env TEXMFCONFIG=${LOCALBASE}/share/texmf-dist \
-		TFC_TEXMFCONFIG=${WRKSRC}/texk/dvipsk/texmf \
-		configPsFile=${WRKSRC}/texk/dvipsk/texmf-dist/dvips/config/config.ps \
-		${LOCALBASE}/bin/texconfig dvips paper ${LOWER_PAPERSIZE}
+#	${SETENV} TEXMFCONFIG=${LOCALBASE}/share/texmf-dist \
+#		TFC_TEXMFCONFIG=${WRKSRC}/texk/dvipsk/texmf \
+#		configPsFile=${WRKSRC}/texk/dvipsk/texmf-dist/dvips/config/config.ps \
+#		${LOCALBASE}/bin/texconfig dvips paper ${LOWER_PAPERSIZE}
 
 post-install:
 	${INSTALL_DATA} ${WRKSRC}/texk/dvipsk/texmf-dist/dvips/config/config.ps \
 		${DESTDIR}${PREFIX}/share/examples/dvipsk
+	${RM} -rf ${DESTDIR}${PREFIX}/share/texmf-dist/fonts
 
+BUILDLINK_API_DEPENDS.kpathsea+= kpathsea>=6.2.1
+.include "../../print/kpathsea/buildlink3.mk"
+.include "../../print/kpathsea/texmf.mk"
 .include "../../mk/bsd.pkg.mk"

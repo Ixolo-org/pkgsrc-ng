@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.11 2025/01/14 16:46:15 adam Exp $
+
+BLAKE2s (pysmbc-1.0.25.1.tar.gz) = ef64f09bd35f35b8bba7643f8af4a4f736f222a0c3d05c5132db590ebc4ef785
+SHA512 (pysmbc-1.0.25.1.tar.gz) = 29283ee11b2640ff295ae7451119b51db7d86a427c9964e395b5ff53d1c48e23cf939e3c78d51b1904f0b05c9e9045cd71cbd051e6564c9878b2363a40dbf3e1
+Size (pysmbc-1.0.25.1.tar.gz) = 33192 bytes

@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.41 2016/07/09 06:38:43 wiz Exp $
+# $NetBSD: Makefile,v 1.49 2026/01/10 07:48:11 wiz Exp $
 
 DISTNAME=	mirror-2.9
-PKGREVISION=	8
+PKGREVISION=	15
 CATEGORIES=	net
 MASTER_SITES=	# ftp://src.doc.ic.ac.uk/computing/archiving/mirror/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.sunsite.org.uk/packages/mirror/
+#HOMEPAGE=	http://www.sunsite.org.uk/packages/mirror/
 COMMENT=	Mirror packages on remote sites
 LICENSE=	mit
 

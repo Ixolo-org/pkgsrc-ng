@@ -1,8 +1,7 @@
-$NetBSD: distinfo,v 1.3 2016/04/01 11:30:16 jperkin Exp $
+$NetBSD: distinfo,v 1.11 2023/02/08 21:16:30 fcambus Exp $
 
-SHA1 (xa-2.3.5.tar.gz) = d8f4564953adfcee69faacfa300b954875fabe21
-RMD160 (xa-2.3.5.tar.gz) = 7b03a1b217dc855064f7b2b952bdb3762bfed014
-SHA512 (xa-2.3.5.tar.gz) = 5dc2c8d673f853eed7ad1672fc23edfc6cef73bb37e63d8c67a797bd38609923964a1d349e1314a84e15b3939f542316c3c7e501dc37add1e2ae3acc7c53ab95
-Size (xa-2.3.5.tar.gz) = 132551 bytes
-SHA1 (patch-Makefile) = 29baed7ac2a6cc4c1fc32dc3c2aed9627bdf1344
-SHA1 (patch-src_xa.c) = 1c42a07c14cfb4771d29a7f2774368fa57edb5b8
+BLAKE2s (xa-2.3.14.tar.gz) = c60aa25502075b5aad43d716df4631fa2d83e4ce30dc992b1bbaa7fc9023ccf2
+SHA512 (xa-2.3.14.tar.gz) = 71d4631cb3e698b6522ca76c4b34078ded0632533bdaaa8b8d584eb27f0958ed288a6765136ff0ad03cd861a2dccbb76c6d8db0abf277a61ae864ad23212653d
+Size (xa-2.3.14.tar.gz) = 156876 bytes
+SHA1 (patch-Makefile) = 573a62f60824429176b1da47b89803899a674bfb
+SHA1 (patch-misc_Makefile) = 488705f516aec448fb51db6ab788b788bfbd31bc

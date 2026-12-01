@@ -1,34 +1,33 @@
-# $NetBSD: Makefile,v 1.13 2016/06/08 17:43:36 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.24 2025/11/17 11:01:16 wiz Exp $
 
-PYIRCVERS=	11.1.1
-DISTNAME=	irc-${PYIRCVERS}
-PKGNAME=	${PYPKGPREFIX}-irclib-${PYIRCVERS}
+DISTNAME=	irc-20.5.0
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME:S/irc/irclib/}
+PKGREVISION=	1
 CATEGORIES=	net python
 MASTER_SITES=	${MASTER_SITE_PYPI:=i/irc/}
-EXTRACT_SUFX=	.zip
-EXTRACT_OPTS_ZIP=-aa -q -o
 
 MAINTAINER=	imil@NetBSD.org
-HOMEPAGE=	http://python-irclib.sourceforge.net/
+HOMEPAGE=	https://python-irclib.sourceforge.net/
 COMMENT=	Internet Relay Chat (IRC) protocol client library
 LICENSE=	gnu-gpl-v2
 
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools_scm>0:../../devel/py-setuptools_scm
+DEPENDS+=	${PYPKGPREFIX}-jaraco.collections>0:../../devel/py-jaraco.collections
+DEPENDS+=	${PYPKGPREFIX}-jaraco.functools>=1.20:../../devel/py-jaraco.functools
+DEPENDS+=	${PYPKGPREFIX}-jaraco.logging>=0:../../devel/py-jaraco.logging
+DEPENDS+=	${PYPKGPREFIX}-jaraco.stream>=0:../../devel/py-jaraco.stream
+DEPENDS+=	${PYPKGPREFIX}-jaraco.text>=3.14:../../textproc/py-jaraco.text
+DEPENDS+=	${PYPKGPREFIX}-pytz>=0:../../time/py-pytz
+DEPENDS+=	${PYPKGPREFIX}-more-itertools>0:../../devel/py-more-itertools
+DEPENDS+=	${PYPKGPREFIX}-tempora>=1.6:../../time/py-tempora
+
 USE_LANGUAGES=	# none
 
-DEPENDS+=	${PYPKGPREFIX}-six>=1.5.2:../../lang/py-six
-DEPENDS+=	${PYPKGPREFIX}-jaraco_util>=10.0.2:../../devel/py-jaraco_util
-
-BUILD_DEPENDS+=	${PYPKGPREFIX}-hgtools>=5:../../devel/py-hgtools
-
-.include "../../lang/python/distutils.mk"
-
-PLIST_VARS+=	requires
-.if ${PYVERSSUFFIX} == "2.5" || ${PYVERSSUFFIX} == "2.6"
-PLIST.requires=	yes
+.include "../../lang/python/pyversion.mk"
+.if ${PYTHON_VERSION} < 312
+DEPENDS+=	${PYPKGPREFIX}-importlib-resources>0:../../devel/py-importlib-resources
 .endif
 
-post-extract:
-	cd ${WRKSRC} && ${CHMOD} ${SHAREMODE} irc.egg-info/*
-
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

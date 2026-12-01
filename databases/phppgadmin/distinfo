@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.14 2015/11/03 01:56:25 agc Exp $
+$NetBSD: distinfo,v 1.19 2025/06/19 00:01:05 khorben Exp $
 
-SHA1 (phpPgAdmin-5.1.tar.bz2) = d7a1f42f79370e1006dcdf558ab888275a70c3c9
-RMD160 (phpPgAdmin-5.1.tar.bz2) = d802641475f6ba7f07196b84123666603134e1a1
-SHA512 (phpPgAdmin-5.1.tar.bz2) = 3a1eebfc4e07a620ea3ec5d65e1fd1f07cb19f12db470f163430ded20542107c828cebbd5d5ae23c470fbe5aa0e2358b8c4d3ba66834009a39ac74440cc751c0
-Size (phpPgAdmin-5.1.tar.bz2) = 583620 bytes
+BLAKE2s (phpPgAdmin-7.14.7.tar.gz) = 1c56ec1e58ebbef4b0e8318ee103826c2573a1de570cba3a6c758eb774670fbe
+SHA512 (phpPgAdmin-7.14.7.tar.gz) = b5c6dd52e1458184a0bdb693650157c69f36d72a43df0645fde87ec7e0b3b75216dd4e1dcb3f34f95e8a0acb4bf3ec6bd9a9086a72a3ad526b80431acb476054
+Size (phpPgAdmin-7.14.7.tar.gz) = 1154132 bytes

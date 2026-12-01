@@ -1,13 +1,15 @@
-# $NetBSD: Makefile,v 1.1 2015/05/08 11:27:39 wiz Exp $
+# $NetBSD: Makefile,v 1.11 2026/03/26 08:54:00 markd Exp $
 
 DISTNAME=	ebgaramond
-PKGNAME=	tex-${DISTNAME}-0.16
-TEXLIVE_REV=	35662
+PKGNAME=	tex-${DISTNAME}-2025
+TEXLIVE_REV=	78251
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/ebgaramond
+HOMEPAGE=	https://ctan.org/pkg/ebgaramond
 COMMENT=	LaTeX support for EBGaramond fonts
-LICENSE=	ofl-v1.1
+LICENSE=	ofl-v1.1 AND lppl-1.3c
+
+DEPENDS+=	tex-xkeyval-[0-9]*:../../print/tex-xkeyval
 
 TEX_MAP_FILES+=	EBGaramond.map
 

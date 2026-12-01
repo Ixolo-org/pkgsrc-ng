@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.10 2026/05/20 09:58:11 adam Exp $
+
+BLAKE2s (django_modelcluster-6.5.tar.gz) = 355558dfea3960c9d8828922cef3e5f25a71876de0c23fd3b7c126d615d3b939
+SHA512 (django_modelcluster-6.5.tar.gz) = 7dd457875de3af6b9a95d3665b25d234f3fc259de148549ad6e06daf60f314477af9bd951e10c0acab24228be0752038fb3c23ac8ca37abba854831bc84f4c79
+Size (django_modelcluster-6.5.tar.gz) = 29707 bytes

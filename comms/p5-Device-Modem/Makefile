@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.29 2016/06/08 19:22:19 wiz Exp $
+# $NetBSD: Makefile,v 1.41 2026/07/16 19:01:28 wiz Exp $
 
-DISTNAME=	Device-Modem-1.57
+DISTNAME=	Device-Modem-1.59
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	3
+PKGREVISION=	6
 CATEGORIES=	comms perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Device/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Device-Modem/
+HOMEPAGE=	https://metacpan.org/release/Device-Modem
 COMMENT=	Perl module to talk to modem devices connected via serial port
 LICENSE=	${PERL5_LICENSE}
 

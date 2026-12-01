@@ -1,21 +1,19 @@
-# $NetBSD: Makefile,v 1.63 2016/06/08 19:25:17 wiz Exp $
+# $NetBSD: Makefile,v 1.95 2026/09/12 20:47:28 wiz Exp $
 
-DISTNAME=	URI-1.71
+DISTNAME=	URI-5.37
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	1
 CATEGORIES=	www net perl5
-MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=URI/}
+MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/O/OA/OALDERS/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/URI/
+HOMEPAGE=	https://metacpan.org/release/URI
 COMMENT=	Perl5 Uniform Resource Identifiers class (URI, RFC 2396)
 LICENSE=	${PERL5_LICENSE}
 
-#DEPENDS+=	{perl>=5.7,p5-MIME-Base64>=2.12}:../../converters/p5-MIME-Base64
-# recommended
-DEPENDS+=	p5-Business-ISBN-[0-9]*:../../misc/p5-Business-ISBN
-
-CONFLICTS+=	p5-libwww-5.36{,nb*}	# URI used to be part of that package
+DEPENDS+=	p5-MIME-Base32-[0-9]*:../../converters/p5-MIME-Base32
+TEST_DEPENDS+=	p5-Test-Fatal-[0-9]*:../../devel/p5-Test-Fatal
+TEST_DEPENDS+=	p5-Test-Needs-[0-9]*:../../devel/p5-Test-Needs
+TEST_DEPENDS+=	p5-Test-Warnings-[0-9]*:../../devel/p5-Test-Warnings
 
 USE_LANGUAGES=		# empty
 PERL5_PACKLIST=		auto/URI/.packlist

@@ -1,0 +1,22 @@
+@comment $NetBSD: PLIST,v 1.3 2024/02/04 06:40:19 taca Exp $
+${GEM_HOME}/cache/${GEM_NAME}.gem
+${GEM_LIBDIR}/CHANGELOG.md
+${GEM_LIBDIR}/LICENSE.txt
+${GEM_LIBDIR}/VERSION
+${GEM_LIBDIR}/lib/aws-sdk-secretsmanager.rb
+${GEM_LIBDIR}/lib/aws-sdk-secretsmanager/client.rb
+${GEM_LIBDIR}/lib/aws-sdk-secretsmanager/client_api.rb
+${GEM_LIBDIR}/lib/aws-sdk-secretsmanager/customizations.rb
+${GEM_LIBDIR}/lib/aws-sdk-secretsmanager/endpoint_parameters.rb
+${GEM_LIBDIR}/lib/aws-sdk-secretsmanager/endpoint_provider.rb
+${GEM_LIBDIR}/lib/aws-sdk-secretsmanager/endpoints.rb
+${GEM_LIBDIR}/lib/aws-sdk-secretsmanager/errors.rb
+${GEM_LIBDIR}/lib/aws-sdk-secretsmanager/plugins/endpoints.rb
+${GEM_LIBDIR}/lib/aws-sdk-secretsmanager/resource.rb
+${GEM_LIBDIR}/lib/aws-sdk-secretsmanager/types.rb
+${GEM_LIBDIR}/sig/client.rbs
+${GEM_LIBDIR}/sig/errors.rbs
+${GEM_LIBDIR}/sig/resource.rbs
+${GEM_LIBDIR}/sig/types.rbs
+${GEM_LIBDIR}/sig/waiters.rbs
+${GEM_HOME}/specifications/${GEM_NAME}.gemspec

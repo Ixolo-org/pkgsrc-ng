@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2026/07/30 15:23:10 taca Exp $
+
+BLAKE2s (actioncable-8.0.5.1.gem) = daab6ace7629d44c8e1e79a8bb4ab6c45cdd383bd1bd4dd1f1747ba67e1d72fd
+SHA512 (actioncable-8.0.5.1.gem) = 08313cc3ebae13d348111c3ae4ba4c9587019dc8af7833814468266dd5224edaaefd00d12947d1304a343aff5b6d608cc966ba75a65908c411756e78fa05438d
+Size (actioncable-8.0.5.1.gem) = 47616 bytes

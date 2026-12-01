@@ -1,8 +1,7 @@
-# $NetBSD: Makefile,v 1.21 2015/04/25 14:23:20 tnn Exp $
-#
+# $NetBSD: Makefile,v 1.24 2026/02/16 08:24:09 wiz Exp $
 
 DISTNAME=		vp-1.8
-PKGREVISION=		1
+PKGREVISION=		2
 CATEGORIES=		graphics
 MASTER_SITES=		http://elfga.com/~erik/files/
 

@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.28 2016/03/05 11:27:51 jperkin Exp $
+# $NetBSD: buildlink3.mk,v 1.39 2026/09/02 19:03:48 wiz Exp $
 
 BUILDLINK_TREE+=	phonon
 
@@ -6,7 +6,7 @@ BUILDLINK_TREE+=	phonon
 PHONON_BUILDLINK3_MK:=
 
 BUILDLINK_API_DEPENDS.phonon+=	phonon>=4.5.0
-BUILDLINK_ABI_DEPENDS.phonon+=	phonon>=4.8.3nb3
+BUILDLINK_ABI_DEPENDS.phonon+=	phonon>=4.10.3nb23
 BUILDLINK_PKGSRCDIR.phonon?=	../../multimedia/phonon
 
 .include "../../x11/qt4-libs/buildlink3.mk"

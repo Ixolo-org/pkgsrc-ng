@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/11/03 20:56:56 agc Exp $
+$NetBSD: distinfo,v 1.17 2026/09/06 11:02:49 markd Exp $
 
-SHA1 (kolf-4.14.3.tar.xz) = 0c1fa511e6c403f1e3debc87bafcd45ca48096fd
-RMD160 (kolf-4.14.3.tar.xz) = 589cdaffc4d498f68e93008b94a7ef2fbfb82281
-SHA512 (kolf-4.14.3.tar.xz) = f978daea8e1978f4ad19d187c67a5d608cb5d8a76cc2bf52db43160dc8103e2ffe93fce18aa4f8b27bb5acb4d3a40121f043f65427fb8e8b896bc4919958f0e8
-Size (kolf-4.14.3.tar.xz) = 766892 bytes
+BLAKE2s (kolf-26.08.0.tar.xz) = 91f36982fe9676acab5ffd420b073c0c82b74893188e80187dfa78573cd942d8
+SHA512 (kolf-26.08.0.tar.xz) = 84c42d10be23433af752f1ff7573509cb7d9dcae75ab407a0407d336f22c4ebf1ffc34484507d5738e0e11a59540a16d942d6e8c0e4997cfa6f0f773f2dc5b1d
+Size (kolf-26.08.0.tar.xz) = 1085312 bytes

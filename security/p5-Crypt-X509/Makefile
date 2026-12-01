@@ -1,19 +1,23 @@
-# $NetBSD: Makefile,v 1.4 2016/06/08 19:24:21 wiz Exp $
+# $NetBSD: Makefile,v 1.21 2026/07/16 19:04:47 wiz Exp $
 
-DISTNAME=	Crypt-X509-0.51
+DISTNAME=	Crypt-X509-0.55
 PKGNAME=	p5-${DISTNAME}
 PKGREVISION=	3
 CATEGORIES=	security
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Crypt/}
 
 MAINTAINER=	ryoon@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Crypt-X509/
+HOMEPAGE=	https://metacpan.org/release/Crypt-X509
 COMMENT=	Perl 5 module to parse a X.509 certificate
 LICENSE=	${PERL5_LICENSE}
 
 DEPENDS+=	p5-Convert-ASN1-[0-9]*:../../textproc/p5-Convert-ASN1
 
 PERL5_PACKLIST=	auto/Crypt/X509/.packlist
+
+# Cannot restore extended attributes: com.apple.*
+EXTRACT_USING=					bsdtar
+EXTRACT_OPTS_TAR.Crypt-X509-0.55.tar.gz=	--no-xattr
 
 .include "../../lang/perl5/module.mk"
 .include "../../mk/bsd.pkg.mk"

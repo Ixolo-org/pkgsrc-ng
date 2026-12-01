@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.15 2026/09/07 16:27:59 adam Exp $
+
+BLAKE2s (nbxmpp-7.4.0.tar.gz) = 4d0d342382f1f1da10dcd890038febf3d271430d62fb9aeae20d4de6de123a22
+SHA512 (nbxmpp-7.4.0.tar.gz) = 1e72e44b0ed0348adef894694a5bbfb76c16c487ee7c561ca0e8b8834ed78f6bb45a3b05c132ff514006a3702b736693ee94cf4cde5f0e5a5b6281c93b1c4bcb
+Size (nbxmpp-7.4.0.tar.gz) = 189612 bytes

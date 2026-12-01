@@ -1,23 +1,22 @@
-# $NetBSD: Makefile,v 1.5 2016/07/26 12:47:24 wiz Exp $
+# $NetBSD: Makefile,v 1.51 2026/04/16 06:35:33 wiz Exp $
 
-DISTNAME=	include-what-you-use-0.6.src
-PKGNAME=	${DISTNAME:.src=}
+DISTNAME=	include-what-you-use-0.25
 CATEGORIES=	devel
-MASTER_SITES=	http://include-what-you-use.org/downloads/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=include-what-you-use/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://include-what-you-use.org/downloads/
+HOMEPAGE=	https://include-what-you-use.org/
 COMMENT=	Analyze \#includes in C and C++ source files
-#LICENSE=	# TODO: (see mk/license.mk)
+LICENSE=	modified-bsd
 
-WRKSRC=		${WRKDIR}/include-what-you-use
-USE_CMAKE=	yes
-CMAKE_ARGS=     -DIWYU_LLVM_ROOT_PATH:PATH=${BUILDLINK_PREFIX.clang}
-USE_LANGUAGES=	c c++
-GCC_REQD+=	4.8
+USE_CXX_FEATURES+=	c++17
+USE_LANGUAGES=		c c++
 
-REPLACE_PYTHON= *.py
+CMAKE_CONFIGURE_ARGS=	-DIWYU_LLVM_ROOT_PATH:PATH=${BUILDLINK_PREFIX.clang}
 
+REPLACE_PYTHON=	*.py
+
+.include "../../devel/cmake/build.mk"
 .include "../../lang/clang/buildlink3.mk"
 .include "../../lang/python/application.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,7 +1,7 @@
 Cross-compilation in pkgsrc (user's guide)              -*- outline -*-
 Taylor R. Campbell <riastradh@NetBSD.org>
 
-$NetBSD: HOWTO-use-crosscompile,v 1.4 2016/05/04 02:05:22 riastradh Exp $
+$NetBSD: HOWTO-use-crosscompile,v 1.18 2024/06/06 02:38:02 riastradh Exp $
 
 The following steps enable you to build binary packages for a machine
 architecture other than the one you are building on.  For example, you
@@ -34,68 +34,57 @@ running NetBSD 6.1 on amd64.
 
 In addition to whatever else you want in your mk.conf for pkgsrc, add:
 
-   # Cross-compile by default.
+   # Cross-compile by default.  (Alternatively, instead of having this
+   # setting in mk.conf, you can cross-build packages by just running
+   # `make package USE_CROSS_COMPILE=yes'.)
    #
-   # XXX This currently can't be set to `yes' on the command line,
-   # which is a bug.
+   # Note: This must use `?=' so it doesn't override pkgsrc's internal
+   # USE_CROSS_COMPILE=no when recursively building toolchain packages
+   # that have to run on the host.
    USE_CROSS_COMPILE?=  yes
 
-   # This is a kludge for cross-libtool.
-   #
-   # XXX Should not need this.
-   CROSSBASE=           ${LOCALBASE}/cross-${TARGET_ARCH:U${MACHINE_ARCH}}
-
-   .if !empty(USE_CROSS_COMPILE:M[yY][eE][sS])
-   # Specify the machine architecture of target packages.
-   #
-   # XXX This currently can't be set on the command line, which is a
-   # bug.
-   MACHINE_ARCH=        powerpc
-
-   # Point pkgsrc at the NetBSD tooldir and destdir.
-   #
-   # XXX There is no obvious variable that is set to amd64 so that we
-   # could use
-   #
-   #    TOOLDIR=        /usr/obj/tooldir.${OPSYS}-${OS_VERSION}-${NATIVE_xyz}
-   #
-   # MACHINE is amd64 but, since it's not NATIVE_xyz, it's wrong.
-   # NATIVE_MACHINE_ARCH is x86_64, not amd64.
+   # Point pkgsrc at the NetBSD tooldir and destdir for cross builds.
    TOOLDIR=             /usr/obj/tooldir.NetBSD-6.1-amd64
    CROSS_DESTDIR=       /usr/obj/destdir.evbppc
 
-   # Put target work and packages in separate directories.  (You might
-   # use OBJMACHINE=yes or WRKOBJDIR=/tmp/work.${MACHINE_ARCH} instead
-   # for the work directories.)
-   #
-   # XXX Should not need this.
-   PACKAGES=            ${PKGSRCDIR}/packages.${MACHINE_ARCH}
-   WRKDIR_BASENAME=     work.${MACHINE_ARCH}
-   .endif
+   # Specify the machine architecture of target packages.
+   CROSS_MACHINE_ARCH=  powerpc
+
+   # Specify the OS of target packages.
+   CROSS_OPSYS=		NetBSD
+   CROSS_OS_VERSION=	10.0
+   CROSS_OPSYS_VERSION=	100000
+   CROSS_LOWER_OPSYS=   netbsd
+   CROSS_LOWER_OPSYS_VERSUFFIX= # empty
+   CROSS_LOWER_OS_VARIANT=      # empty
+   CROSS_LOWER_VARIANT_VERSION= # empty
+   CROSS_LOWER_VENDOR=          # empty
+   CROSS_OBJECT_FMT=	ELF
+
+Optionally, you can set CROSS_LOCALBASE, CROSS_SYSCONFBASE, and
+CROSS_VARBASE for cross-compiled packages separately from LOCALBASE,
+SYSCONFBASE, and VARBASE for natively compiled packages.  For example,
+you can use an unprivileged pkgsrc build into /home/user/cross/pkg that
+will create packages which install to /opt/pkg:
+
+   LOCALBASE=		/home/user/cross/pkg
+   CROSS_LOCALBASE=	/opt/pkg
+
+By default, pkgsrc will assume:
+
+   CROSS_LOCALBASE=	/usr/pkg
+   CROSS_SYSCONFBASE=	/etc
+   CROSS_VARBASE=	/var
+
+That is, no matter what you set LOCALBASE, SYSCONFBASE, and VARBASE to
+in mk.conf for native packages, like directores under /home/user, by
+default cross-compiled packages will see LOCALBASE=/usr/pkg,
+SYSCONFBASE=/etc, and VARBASE=/var.
+
+** Bootstrapped pkgsrc
 
 You can bootstrap pkgsrc or not; it shouldn't make a difference for
-cross-compilation.  If you do, replace `make' by `bmake' below, of
-course.
-
-XXX Some variables, notably LOCALBASE and other paths that get baked
-into packages, cannot currently be set differently for native and
-target packages.
-
-* Work around libtool
-
-Libtool's build system is broken -- it misuses the GNU build system
-build/host/target settings.  For now we need to kludge around it
-manually:
-
-   $ cd /usr/pkgsrc/cross/libtool-base
-   $ make package
-   $ pkg_add -m powerpc /usr/pkgsrc/packages.powerpc/All/cross-libtool-base-powerpc-2.4.2.tgz
-
-(This builds a libtool package for the target, and then installs the
-target package natively.  This *shouldn't* work, and pkg_add normally
-refuses this, but it does work because libtool is a shell script, and
-`pkg_add -m powerpc' makes pkg_add pretend we are powerpc to suppress
-its refusal.)
+cross-compilation.  If you do, replace `make' by `bmake' below:
 
 * Make some packages
 
@@ -112,10 +101,6 @@ built and installed automatically, but if for some reason you want to
 build a native package, you can run
 
    $ cd /usr/pkgsrc/net/isc-dhcpd4 && make package USE_CROSS_COMPILE=no
-
-XXX Note that currently you cannot omit USE_CROSS_COMPILE?=yes from
-your mk.conf and pass USE_CROSS_COMPILE=yes on the make command line.
-This is a bug.
 
 * Unprivileged notes
 

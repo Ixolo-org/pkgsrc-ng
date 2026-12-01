@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/04 02:47:22 agc Exp $
+$NetBSD: distinfo,v 1.8 2024/12/20 14:35:01 manu Exp $
 
-SHA1 (piwigo-2.7.4.zip) = 9e5b3c85dbc994136e9b25eb7c274b226c9fbd72
-RMD160 (piwigo-2.7.4.zip) = f0792583bd21afddb7b51f9d9ee58c88f7ab8a90
-SHA512 (piwigo-2.7.4.zip) = f1d364187a1a5315f02beef526c4ff2da2c00743cd63f65368d05ebaa50824455d4a7e7d32dfd06c6fcd679bc7feed3206c0a190c75a635f05eeb39bddca5fe3
-Size (piwigo-2.7.4.zip) = 7233466 bytes
+BLAKE2s (piwigo-15.1.0.zip) = 6d093c47a89ff7890b73528e344d7b11d683cc7899e3854dd8908440bd09988e
+SHA512 (piwigo-15.1.0.zip) = e82ca793ba42946929931c2f285ae380c67d839ebdc97dd02560b4c0a2dc21ca53a08d47289039c8bc8fb5292af97e7063de8a2c96696062fef0e20f8579be0c
+Size (piwigo-15.1.0.zip) = 18651677 bytes

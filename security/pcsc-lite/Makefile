@@ -1,50 +1,50 @@
-# $NetBSD: Makefile,v 1.27 2016/08/11 05:01:05 richard Exp $
+# $NetBSD: Makefile,v 1.59 2026/09/02 19:04:18 wiz Exp $
 
-DISTNAME=	pcsc-lite-1.8.18
+DISTNAME=	pcsc-lite-2.5.1
+PKGREVISION=	1
 CATEGORIES=	security
-# Note that the MASTER_SITES URL is not stable with version changes,
-# and one can end up with an old version if DISTNAME is changed but
-# not the magic number in MASTER_SITES.
-# https://alioth.debian.org/frs/?group_id=30105&release_id=2031#pcsclite-_1.8.18-title-content
-MASTER_SITES=	https://alioth.debian.org/frs/download.php/file/4179/
-EXTRACT_SUFX=	.tar.bz2
+MASTER_SITES=	https://pcsclite.apdu.fr/files/
+EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://pcsclite.alioth.debian.org/
-
+HOMEPAGE=	https://pcsclite.apdu.fr/
 COMMENT=	Middleware to access a smart card using SCard API (PC/SC)
 LICENSE=	modified-bsd
 
-GNU_CONFIGURE=	yes
-USE_LIBTOOL=	yes
-USE_TOOLS+=	pkg-config gmake
 USE_LANGUAGES=	c c++
+# perl for pod2man
+USE_TOOLS+=	flex perl pkg-config
 
 .include "../../mk/bsd.prefs.mk"
+.include "options.mk"
 
-PLIST_VARS+=    spy
-#REPLACE_PYTHON=		src/spy/pcsc-spy
-#.include "../../lang/python/application.mk"
+MESON_ARGS+=	-Dipcdir=${VARBASE}/pcsc-lite
+MESON_ARGS+=	-Dlibsystemd=false
+MESON_ARGS+=	-Dlibudev=false
+MESON_ARGS+=	-Dserialconfdir=${PKG_SYSCONFDIR}/reader.conf.d
+MESON_ARGS+=	-Dusbdropdir=${PREFIX}/lib/pcsc-lite/drivers
+.if ${OPSYS} != "Linux" && ${OPSYS} != "Darwin"
+MESON_ARGS+=	-Dlibusb=true	# use libusb for hotplug
+.endif
 
-CONFIGURE_ARGS+=	--sharedstatedir=${VARBASE:Q}
-CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR:Q}
-CONFIGURE_ARGS+=	--enable-confdir=${PKG_SYSCONFDIR:Q}/reader.conf.d
-CONFIGURE_ARGS+=	--enable-ipcdir=${VARBASE}/pcsc-lite
-CONFIGURE_ARGS+=	--enable-usbdropdir=${PREFIX}/lib/pcsc-lite/drivers
-CONFIGURE_ARGS+=	--disable-libudev
-MAKE_DIRS+=		${VARBASE}/pcsc-lite
-MAKE_DIRS+=		${PREFIX}/lib/pcsc-lite
-MAKE_DIRS+=		${PREFIX}/lib/pcsc-lite/drivers
-MAKE_DIRS+=		${PKG_SYSCONFDIR}/reader.conf.d
+MAKE_DIRS+=	${VARBASE}/pcsc-lite
+MAKE_DIRS+=	${PREFIX}/lib/pcsc-lite
+MAKE_DIRS+=	${PREFIX}/lib/pcsc-lite/drivers
+MAKE_DIRS+=	${PKG_SYSCONFDIR}/reader.conf.d
+
+LDFLAGS.SunOS+=	-lsocket
 
 EGDIR=			${PREFIX}/share/examples/pcsc-lite
 
 PKGCONFIG_OVERRIDE+=	src/libpcsclite.pc.in
+REPLACE_PYTHON+=	src/spy/pcsc-spy
 
 BUILD_DEFS+=		VARBASE
 RCD_SCRIPTS=		pcscd
 
 .include "../../devel/libusb1/buildlink3.mk"
+.include "../../devel/meson/build.mk"
+.include "../../lang/python/application.mk"
 .include "../../mk/dlopen.buildlink3.mk"
 .include "../../mk/pthread.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,23 +1,28 @@
-# $NetBSD: Makefile,v 1.12 2012/09/11 23:04:16 asau Exp $
+# $NetBSD: Makefile,v 1.14 2025/10/06 07:56:40 wiz Exp $
 
-DISTNAME=		admesh-0.95
+DISTNAME=		admesh-0.98.5
+PKGREVISION=		1
 CATEGORIES=		math
-MASTER_SITES=		http://www.varlog.com/products/admesh/files/
+MASTER_SITES=		${MASTER_SITE_GITHUB:=admesh/}
+GITHUB_TAG=		v${PKGVERSION_NOREV}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.varlog.com/index.html
+HOMEPAGE=		https://admesh.readthedocs.io/en/latest/
 COMMENT=		Program for processing triangulated solid meshes
+LICENSE=		gnu-gpl-v2
 
 GNU_CONFIGURE=		yes
-CONFIGURE_HAS_MANDIR=	no
-INSTALLATION_DIRS=	bin
+INSTALLATION_DIRS+=	share/examples/admesh
+USE_LIBTOOL=		yes
+USE_TOOLS+=		autoheader automake autoreconf
+USE_LANGUAGES=		c
 
-do-install:
-	${INSTALL_PROGRAM} ${WRKSRC}/admesh ${DESTDIR}${PREFIX}/bin
-	${INSTALL_DATA_DIR} ${DESTDIR}${PREFIX}/share/doc/admesh
-	cd ${WRKSRC} && ${INSTALL_DATA} README ADMESH.DOC \
-		${DESTDIR}${PREFIX}/share/doc/admesh/
-	${INSTALL_DATA_DIR} ${DESTDIR}${PREFIX}/share/examples/admesh
+PKGCONFIG_OVERRIDE+=	libadmesh.pc.in
+
+pre-configure:
+	cd ${WRKSRC} && autoreconf -fiv
+
+post-install:
 	${INSTALL_DATA} ${WRKSRC}/block.stl \
 		${DESTDIR}${PREFIX}/share/examples/admesh
 

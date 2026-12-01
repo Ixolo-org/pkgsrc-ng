@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.9 2016/06/08 19:24:25 wiz Exp $
+# $NetBSD: Makefile,v 1.21 2026/07/16 19:04:54 wiz Exp $
 
 DISTNAME=	Mac-AppleScript-0.04
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	7
+PKGREVISION=	17
 CATEGORIES=	sysutils perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Mac/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Mac-AppleScript/
+HOMEPAGE=	https://metacpan.org/release/Mac-AppleScript
 COMMENT=	Perl 5 module to execute applescript commands on OS X
 
 ONLY_FOR_PLATFORM=	Darwin-*-*
@@ -17,7 +17,7 @@ ONLY_FOR_PLATFORM=	Darwin-*-*
 # upstream's Makefile.PL's OTHERFLAGS
 LDFLAGS+=	-framework AppleScriptKit -framework Carbon
 
-PERL5_PACKLIST= auto/Mac/AppleScript/.packlist
+PERL5_PACKLIST=	auto/Mac/AppleScript/.packlist
 
 .include "../../lang/perl5/module.mk"
 .include "../../mk/bsd.pkg.mk"

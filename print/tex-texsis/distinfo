@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 01:02:51 agc Exp $
+$NetBSD: distinfo,v 1.5 2025/05/08 08:15:44 markd Exp $
 
-SHA1 (tex-texsis-31958/texsis.tar.xz) = bdcf63dcb81e1d10f99ec84c0de0809b06fb34fd
-RMD160 (tex-texsis-31958/texsis.tar.xz) = 46bdb125b469d176c8924569afe6176b3614cb06
-SHA512 (tex-texsis-31958/texsis.tar.xz) = b71da690b716a587703238f867c13f7e870657347d26b3f5ad120bf07c109535f00191239f10e4ddcb160b723641a49ada07d01b7161f69964644eaf32e8f0c6
-Size (tex-texsis-31958/texsis.tar.xz) = 111056 bytes
+BLAKE2s (texsis.r69742.tar.xz) = 67e0067bcbff540c656d900c15e812738516c986022a5bc7ebaddf19de5f522f
+SHA512 (texsis.r69742.tar.xz) = f6ad2f3d49377de738bf37bcfa1658a2977ea3d399aa4625e2482c5292e65596c67c8912ed1b2d23b1a4611ea2cc2281585b558ba2a5e7f65638899f714c267a
+Size (texsis.r69742.tar.xz) = 111108 bytes

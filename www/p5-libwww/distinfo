@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.45 2015/12/06 10:48:09 wiz Exp $
+$NetBSD: distinfo,v 1.88 2026/05/12 18:33:50 wiz Exp $
 
-SHA1 (libwww-perl-6.15.tar.gz) = 9e27f58108135b7871bbe406e39353a1dbc99462
-RMD160 (libwww-perl-6.15.tar.gz) = 0b02a56c43a1a3858e53899cae727f97ad62a1ed
-SHA512 (libwww-perl-6.15.tar.gz) = b031f1b6766fe5433940abbda438013211e0f82713bfbe8f3512fd3dd64d2c7b1236d19bb9414094726a37ee91908ebca5269855a639d0fd921423163b227aed
-Size (libwww-perl-6.15.tar.gz) = 141936 bytes
+BLAKE2s (libwww-perl-6.83.tar.gz) = 052922e2e9441f5a8061c8826aeba7de606b7446d161ca974f4f0ecf586cf065
+SHA512 (libwww-perl-6.83.tar.gz) = 23d62d7319ae055f8bd3b103fd2b2d5f9a4d0f5d24e9a60448fba15f323d1b209c30ae2e276c7f5c295b41acee928af40316ae2c111a3f022aba7718e483ac62
+Size (libwww-perl-6.83.tar.gz) = 190640 bytes

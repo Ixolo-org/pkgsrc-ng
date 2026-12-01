@@ -1,17 +1,16 @@
-# $NetBSD: Makefile,v 1.48 2016/07/09 06:38:42 wiz Exp $
+# $NetBSD: Makefile,v 1.76 2024/05/17 10:24:27 jperkin Exp $
 
 DISTNAME=		kismet-2008-05-R1
 PKGNAME=		kismet-2008.05.01
-PKGREVISION=		35
+PKGREVISION=		58
 CATEGORIES=		net
-MASTER_SITES=		http://www.kismetwireless.net/code/
+MASTER_SITES=		https://www.kismetwireless.net/code/
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.kismetwireless.net/
+HOMEPAGE=		https://www.kismetwireless.net/
 COMMENT=		802.11 wireless network detector, sniffer and IDS
 
 USE_LANGUAGES=		c c++
-USE_NCURSES=		yes # needs libpanel
 USE_TOOLS+=		gmake perl:run pkg-config
 GNU_CONFIGURE=		yes
 CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR}
@@ -19,30 +18,30 @@ CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR}
 REPLACE_PERL+=		scripts/gpsmap-helper-earthamaps
 LIBS.NetBSD+=		-lm
 
-# might be appended to in options.mk
-PLIST_SRC=		PLIST
+# Ugly hack to get this ancient package building with newer ncurses.
+CPPFLAGS+=		-DNCURSES_INTERNALS
 
 .include "../../mk/bsd.prefs.mk"
 
-KISMET_USER?=		kismet
-KISMET_GROUP?=		kismet
-PKG_GROUPS=		${KISMET_GROUP}
-PKG_USERS=		${KISMET_USER}:${KISMET_GROUP}
+KISMET_USER?=			kismet
+KISMET_GROUP?=			kismet
+PKG_GROUPS=			${KISMET_GROUP}
+PKG_USERS=			${KISMET_USER}:${KISMET_GROUP}
 PKG_GECOS.${KISMET_USER}=	Kismet user
 PKG_HOME.${KISMET_USER}=	${VARBASE}/log/kismet
-PKG_GROUPS_VARS+=	KISMET_GROUP
-PKG_USERS_VARS+=	KISMET_USER
-BUILD_DEFS+=		VARBASE
+PKG_GROUPS_VARS+=		KISMET_GROUP
+PKG_USERS_VARS+=		KISMET_USER
+BUILD_DEFS+=			VARBASE
 
 PKG_SYSCONFSUBDIR=	${PKGBASE}
 EGDIR=			${PREFIX}/share/examples/${PKGBASE}
 CONF_FILES+=		${EGDIR}/ap_manuf ${PKG_SYSCONFDIR}/ap_manuf
 CONF_FILES+=		${EGDIR}/client_manuf ${PKG_SYSCONFDIR}/client_manuf
-CONF_FILES+=		${EGDIR}/kismet.conf.default		\
+CONF_FILES+=		${EGDIR}/kismet.conf.default \
 				${PKG_SYSCONFDIR}/kismet.conf
 CONF_FILES+=		${EGDIR}/kismet_drone.conf.default	\
 				${PKG_SYSCONFDIR}/kismet_drone.conf
-CONF_FILES+=		${EGDIR}/kismet_ui.conf.default		\
+CONF_FILES+=		${EGDIR}/kismet_ui.conf.default \
 				${PKG_SYSCONFDIR}/kismet_ui.conf
 OWN_DIRS_PERMS+=	${VARBASE}/log/kismet ${KISMET_USER} ${KISMET_GROUP} 0700
 
@@ -64,8 +63,6 @@ post-install:
 	${INSTALL_DATA} ${WRKSRC}/conf/kismet_ui.conf		\
 	    ${DESTDIR}${EGDIR}/kismet_ui.conf.default
 
-.include "options.mk"
-
 .if exists(/usr/include/net/bpf.h)
 CFLAGS+=	-DHAVE_NET_BPF_H
 .endif
@@ -73,6 +70,5 @@ CFLAGS+=	-DHAVE_NET_BPF_H
 .include "../../devel/ncurses/buildlink3.mk"
 .include "../../devel/zlib/buildlink3.mk"
 .include "../../net/libpcap/buildlink3.mk"
-
 .include "../../mk/pthread.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

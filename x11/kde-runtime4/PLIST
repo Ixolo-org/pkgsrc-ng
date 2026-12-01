@@ -1,4 +1,4 @@
-@comment $NetBSD: PLIST,v 1.9 2016/04/22 08:04:23 jperkin Exp $
+@comment $NetBSD: PLIST,v 1.15 2025/08/24 15:27:26 wiz Exp $
 bin/kcmshell4
 bin/kde-cp
 bin/kde-mv
@@ -9,7 +9,6 @@ bin/kdebugdialog
 bin/keditfiletype
 bin/kfile4
 bin/kglobalaccel
-bin/khelpcenter
 bin/khotnewstuff-upload
 bin/khotnewstuff4
 bin/kiconfinder
@@ -37,7 +36,6 @@ lib/kconf_update_bin/phonon_deviceuids_update
 lib/kde4/comicbookthumbnail.so
 ${PLIST.x11}lib/kde4/cursorthumbnail.so
 lib/kde4/djvuthumbnail.so
-lib/kde4/exrthumbnail.so
 lib/kde4/fixhosturifilter.so
 lib/kde4/htmlthumbnail.so
 lib/kde4/imagethumbnail.so
@@ -167,17 +165,11 @@ lib/kde4/kio_trash.so
 lib/kde4/kshorturifilter.so
 lib/kde4/kuriikwsfilter.so
 lib/kde4/kurisearchfilter.so
-lib/kde4/libexec/drkonqi
 lib/kde4/libexec/kcmremotewidgetshelper
 lib/kde4/libexec/kdeeject
 lib/kde4/libexec/kdesu
 ${PLIST.x11}lib/kde4/libexec/kdesud
 lib/kde4/libexec/kdontchangethehostname
-lib/kde4/libexec/khc_docbookdig.pl
-lib/kde4/libexec/khc_htdig.pl
-lib/kde4/libexec/khc_htsearch.pl
-lib/kde4/libexec/khc_indexbuilder
-lib/kde4/libexec/khc_mansearch.pl
 lib/kde4/libexec/kioexec
 lib/kde4/libexec/knetattach
 lib/kde4/libkmanpart.so
@@ -251,7 +243,6 @@ lib/kde4/windowsexethumbnail.so
 lib/kde4/windowsimagethumbnail.so
 lib/libkdeinit4_kcmshell4.so
 lib/libkdeinit4_kglobalaccel.so
-lib/libkdeinit4_khelpcenter.so
 lib/libkdeinit4_kuiserver.so
 lib/libkdeinit4_kwalletd.so
 lib/libknotifyplugin.so
@@ -263,15 +254,12 @@ lib/libmolletnetwork.so.4
 lib/libmolletnetwork.so.${KDELIBSVER}
 man/man1/kdesu.1
 man/man1/plasmapkg.1
-${PLIST.polkit}share/PolicyKit/policy/org.kde.kcontrol.kcmremotewidgets.policy
-share/applications/kde4/Help.desktop
 share/applications/kde4/knetattach.desktop
 share/dbus-1/interfaces/org.kde.KTimeZoned.xml
-share/dbus-1/interfaces/org.kde.khelpcenter.kcmhelpcenter.xml
 share/dbus-1/interfaces/org.kde.network.kioslavenotifier.xml
 share/dbus-1/services/org.kde.knotify.service
 share/dbus-1/services/org.kde.kuiserver.service
-share/dbus-1/system-services/org.kde.kcontrol.kcmremotewidgets.service
+@comment share/dbus-1/system-services/org.kde.kcontrol.kcmremotewidgets.service
 share/desktop-directories/kde-development-translation.directory
 share/desktop-directories/kde-development-webdevelopment.directory
 share/desktop-directories/kde-development.directory
@@ -612,7 +600,7 @@ share/emoticons/kde4/unlove.png
 share/emoticons/kde4/wilted_rose.png
 share/emoticons/kde4/wink.png
 share/examples/kde-runtime4/kde-information.menu
-share/examples/kde4-dbus/org.kde.kcontrol.kcmremotewidgets.conf
+@comment share/examples/kde4-dbus/org.kde.kcontrol.kcmremotewidgets.conf
 share/icons/default.kde4
 share/icons/hicolor/128x128/apps/knetattach.png
 share/icons/hicolor/16x16/apps/knetattach.png
@@ -760,13 +748,6 @@ share/kde/apps/desktoptheme/oxygen/widgets/toolbox.svgz
 share/kde/apps/desktoptheme/oxygen/widgets/tooltip.svgz
 share/kde/apps/desktoptheme/oxygen/widgets/translucentbackground.svgz
 share/kde/apps/desktoptheme/oxygen/widgets/viewitem.svgz
-share/kde/apps/drkonqi/debuggers/external/gdbrc
-share/kde/apps/drkonqi/debuggers/external/kdbgrc
-share/kde/apps/drkonqi/debuggers/internal/dbxrc
-share/kde/apps/drkonqi/debuggers/internal/gdbrc
-share/kde/apps/drkonqi/debuggers/internal/kdbgwinrc
-share/kde/apps/drkonqi/mappings
-share/kde/apps/drkonqi/pics/crash.png
 share/kde/apps/hardwarenotifications/hardwarenotifications.notifyrc
 share/kde/apps/kcm_componentchooser/kcm_browser.desktop
 share/kde/apps/kcm_componentchooser/kcm_filemanager.desktop
@@ -776,43 +757,10 @@ share/kde/apps/kcm_componentchooser/kcm_wm.desktop
 share/kde/apps/kcm_phonon/listview-background.png
 share/kde/apps/kcmlocale/pics/background.png
 share/kde/apps/kconf_update/devicepreference.upd
-share/kde/apps/kconf_update/drkonqi-rename-config-section.upd
 share/kde/apps/kconf_update/kuriikwsfilter.upd
 share/kde/apps/kconf_update/kwallet-4.13.upd
 share/kde/apps/kde/kde.notifyrc
 share/kde/apps/kglobalaccel/kglobalaccel.notifyrc
-share/kde/apps/khelpcenter/glossary.html.in
-share/kde/apps/khelpcenter/glossary.xslt
-share/kde/apps/khelpcenter/index.html.in
-share/kde/apps/khelpcenter/khelpcenterui.rc
-share/kde/apps/khelpcenter/plugins/Applications/.directory
-share/kde/apps/khelpcenter/plugins/Manpages/.directory
-share/kde/apps/khelpcenter/plugins/Manpages/man1.desktop
-share/kde/apps/khelpcenter/plugins/Manpages/man2.desktop
-share/kde/apps/khelpcenter/plugins/Manpages/man3.desktop
-share/kde/apps/khelpcenter/plugins/Manpages/man4.desktop
-share/kde/apps/khelpcenter/plugins/Manpages/man5.desktop
-share/kde/apps/khelpcenter/plugins/Manpages/man6.desktop
-share/kde/apps/khelpcenter/plugins/Manpages/man7.desktop
-share/kde/apps/khelpcenter/plugins/Manpages/man8.desktop
-share/kde/apps/khelpcenter/plugins/Scrollkeeper/.directory
-share/kde/apps/khelpcenter/plugins/Scrollkeeper/scrollkeeper.desktop
-share/kde/apps/khelpcenter/plugins/browsercontrolmodules.desktop
-share/kde/apps/khelpcenter/plugins/filemanagercontrolmodules.desktop
-share/kde/apps/khelpcenter/plugins/fundamentals.desktop
-share/kde/apps/khelpcenter/plugins/info.desktop
-share/kde/apps/khelpcenter/plugins/kcontrolmodules.desktop
-share/kde/apps/khelpcenter/plugins/kicmodules.desktop
-share/kde/apps/khelpcenter/plugins/kioslaves.desktop
-share/kde/apps/khelpcenter/plugins/konquerorcontrolmodules.desktop
-share/kde/apps/khelpcenter/plugins/onlinehelp.desktop
-share/kde/apps/khelpcenter/plugins/othercontrolmodules.desktop
-share/kde/apps/khelpcenter/plugins/plasma.desktop
-share/kde/apps/khelpcenter/searchhandlers/docbook.desktop
-share/kde/apps/khelpcenter/searchhandlers/htdig.desktop
-share/kde/apps/khelpcenter/searchhandlers/htdig/htdig_long.html
-share/kde/apps/khelpcenter/searchhandlers/man.desktop
-share/kde/apps/khelpcenter/table-of-contents.xslt
 share/kde/apps/kio_bookmarks/kio_bookmarks.css
 share/kde/apps/kio_desktop/DesktopLinks/Home.desktop
 share/kde/apps/kio_desktop/directory.desktop
@@ -834,7 +782,6 @@ share/kde/apps/phonon/phonon.notifyrc
 share/kde/apps/remoteview/network.desktop
 ${PLIST.smb}share/kde/apps/remoteview/smb-network.desktop
 share/kde/config.kcfg/jpegcreatorsettings.kcfg
-share/kde/config.kcfg/khelpcenter.kcfg
 share/kde/config/emoticons.knsrc
 share/kde/config/icons.knsrc
 share/kde/config/khotnewstuff.knsrc
@@ -856,7 +803,6 @@ share/kde4/services/device_automounter_kcm.desktop
 share/kde4/services/directorythumbnail.desktop
 share/kde4/services/djvuthumbnail.desktop
 share/kde4/services/emoticons.desktop
-share/kde4/services/exrthumbnail.desktop
 share/kde4/services/filetypes.desktop
 share/kde4/services/finger.protocol
 ${PLIST.md5}share/kde4/services/fish.protocol
@@ -887,7 +833,6 @@ share/kde4/services/kded/remotedirnotify.desktop
 share/kde4/services/kded/solidautoeject.desktop
 share/kde4/services/kded/soliduiserver.desktop
 share/kde4/services/kglobalaccel.desktop
-share/kde4/services/khelpcenter.desktop
 share/kde4/services/kmanpart.desktop
 share/kde4/services/knotify4.desktop
 share/kde4/services/kshorturifilter.desktop
@@ -1768,6 +1713,7 @@ share/locale/l10n/zw/entry.desktop
 share/locale/l10n/zw/flag.png
 share/mime/packages/network.xml
 share/mime/packages/webp.xml
+@comment ${PLIST.polkit}share/polkit-1/actions/org.kde.kcontrol.kcmremotewidgets.policy
 share/sounds/KDE-Im-Cant-Connect.ogg
 share/sounds/KDE-Im-Connection-Lost.ogg
 share/sounds/KDE-Im-Contact-In.ogg

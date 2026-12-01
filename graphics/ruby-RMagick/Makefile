@@ -1,8 +1,7 @@
-# $NetBSD: Makefile,v 1.102 2016/05/25 12:50:00 ryoon Exp $
+# $NetBSD: Makefile,v 1.211 2026/09/06 14:59:20 taca Exp $
 
-DISTNAME=	rmagick-2.15.4
+DISTNAME=	rmagick-7.1.4
 PKGNAME=	${RUBY_PKGPREFIX}-${DISTNAME:S/rmagick/RMagick/}
-PKGREVISION=	2
 CATEGORIES=	graphics
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
@@ -10,13 +9,15 @@ HOMEPAGE=	https://github.com/rmagick/rmagick
 COMMENT=	Ruby binding to ImageMagick
 LICENSE=	mit
 
-USE_TOOLS+=	pkg-config
+DEPENDS+=	${RUBY_PKGPREFIX}-pkg-config>=1.4<2:../../devel/ruby-pkg-config
 
 USE_GCC_RUNTIME=	yes
+USE_LANGUAGES=		c c++
+FORCE_C_STD=		c99
 
+BUILDLINK_TRANSFORM.Darwin+=	rm:-Wl,--no-as-needed
+
+.include "../../devel/ruby-pkg-config/tool.mk"
 .include "../../lang/ruby/gem.mk"
-
-BUILDLINK_API_DEPENDS.ImageMagick6+=	ImageMagick6>=6.3.5.10
-
-.include "../../graphics/ImageMagick6/buildlink3.mk"
+.include "../../graphics/ImageMagick/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

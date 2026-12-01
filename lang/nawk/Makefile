@@ -1,14 +1,16 @@
-# $NetBSD: Makefile,v 1.42 2014/10/09 14:06:38 wiz Exp $
+# $NetBSD: Makefile,v 1.48 2025/07/26 05:37:46 rillig Exp $
 
-DISTNAME=	nawk-20121220
-PKGREVISION=	1
+DISTNAME=	nawk-20250726
 CATEGORIES=	lang
 MASTER_SITES=	# empty
 DISTFILES=	# empty
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.cs.princeton.edu/~bwk/btl.mirror/
+HOMEPAGE=	https://www.cs.princeton.edu/~bwk/btl.mirror/
 COMMENT=	Brian Kernighan's pattern-directed scanning and processing language
+LICENSE=	mit
+
+POLICY_UPDATE_LIMITED=	bootstrap
 
 BOOTSTRAP_PKG=	yes
 
@@ -20,7 +22,7 @@ BUILD_TARGET=	a.out
 INSTALLATION_DIRS=	bin ${PKGMANDIR}/man1
 
 do-extract:
-	@${CP} -R ${FILESDIR} ${WRKSRC}
+	${RUN}${CP} -R ${FILESDIR} ${WRKSRC}
 
 do-install:
 	${INSTALL_PROGRAM} ${WRKSRC}/a.out ${DESTDIR}${PREFIX}/bin/nawk

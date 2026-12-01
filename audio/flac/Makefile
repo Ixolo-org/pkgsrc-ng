@@ -1,51 +1,46 @@
-# $NetBSD: Makefile,v 1.50 2014/11/29 20:42:12 adam Exp $
+# $NetBSD: Makefile,v 1.63 2025/02/13 10:59:45 triaxx Exp $
 
-DISTNAME=	flac-1.3.1
+DISTNAME=	flac-1.5.0
+PKGREVISION=	1
 CATEGORIES=	audio archivers
-MASTER_SITES=	http://downloads.xiph.org/releases/flac/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=xiph/}
+GITHUB_PROJECT=	flac
+GITHUB_RELEASE=	${PKGVERSION_NOREV}
 EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://xiph.org/flac/
+HOMEPAGE=	https://xiph.org/flac/
 COMMENT=	Free lossless audio codec
 LICENSE=	modified-bsd AND gnu-gpl-v2 AND gnu-lgpl-v2.1
 
-WRKSRC=			${WRKDIR}/${PKGNAME_NOREV}
 USE_LIBTOOL=		yes
 USE_TOOLS+=		gmake
 USE_LANGUAGES=		c c++
 GNU_CONFIGURE=		yes
+CONFIGURE_ARGS+=	--disable-doxygen-docs
+CONFIGURE_ENV+=		ac_cv_prog_PANDOC=
+PKGCONFIG_OVERRIDE+=	src/libFLAC++/flac++.pc.in
+PKGCONFIG_OVERRIDE+=	src/libFLAC/flac.pc.in
+TEST_TARGET=		check
 
-CONFIGURE_ENV+=		ac_cv_path_XMMS_CONFIG="no"
-CONFIGURE_ENV+=		ac_cv_prog_DOXYGEN=""
-
-PKGCONFIG_OVERRIDE+=	src/libFLAC++/flac++.pc.in src/libFLAC/flac.pc.in
+BUILD_DEFS+=		PKGSRC_MKPIE
 
 .include "../../mk/bsd.prefs.mk"
 
-.if !empty(MACHINE_PLATFORM:MNetBSD-*-i386)
-BUILD_DEPENDS+=		nasm>=0.98:../../devel/nasm
+.if ${MACHINE_ARCH} == "i386"
+.  if ${PKGSRC_MKPIE:tl} == "yes" || ${OPSYS} == "Darwin"
+CONFIGURE_ARGS+=	--disable-asm-optimizations
+.  endif
 .endif
 
-.if !empty(MACHINE_PLATFORM:M*-*-powerpc)
+.if ${MACHINE_PLATFORM:M*-*-powerpc}
 .  if ${OPSYS} != "Darwin"
 CONFIGURE_ARGS+=	--disable-asm-optimizations
 CONFIGURE_ARGS+=	--disable-altivec
 .  endif
 .endif
 
-.if !empty(MACHINE_PLATFORM:MDarwin-*-i386)
-CONFIGURE_ARGS+=	--disable-asm-optimizations
-.endif
-
 .include "../../mk/compiler.mk"
-
-# Version 1.1.2 of flac doesn't seem to build correctly with -O3 using
-# the MIPSpro compiler.
-# XXX: retry for 1.1.3
-.if !empty(PKGSRC_COMPILER:Mmipspro)
-BUILDLINK_TRANSFORM+=	rm:-O3
-.endif
 
 # SunPro does not support __inline
 .if !empty(PKGSRC_COMPILER:Msunpro)
@@ -58,5 +53,4 @@ BUILDLINK_TRANSFORM+=	rm:-fgnu89-inline
 .endif
 
 .include "../../multimedia/libogg/buildlink3.mk"
-
 .include "../../mk/bsd.pkg.mk"

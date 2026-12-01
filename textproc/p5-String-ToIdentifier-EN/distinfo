@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/04 01:59:49 agc Exp $
+$NetBSD: distinfo,v 1.7 2021/10/26 11:22:37 nia Exp $
 
-SHA1 (String-ToIdentifier-EN-0.11.tar.gz) = 5ba4b67a1c37f768a778f298f8d28a09a9f496bc
-RMD160 (String-ToIdentifier-EN-0.11.tar.gz) = 63277521e6836d2c6f336a3f6aebee70f96f0309
-SHA512 (String-ToIdentifier-EN-0.11.tar.gz) = aa62dd59fd3a09b019f0dfd34a047d26c6f35ec465fbbdece88c74ca06307299c98976b8a5f32dc55839be72389e93311e536158503a34a2def6b18d40d71df3
-Size (String-ToIdentifier-EN-0.11.tar.gz) = 19204 bytes
+BLAKE2s (String-ToIdentifier-EN-0.12.tar.gz) = 00b1dccdc57780f06c8e7585ffc4df1bbcc23fcf23bb98f54e64958855f74482
+SHA512 (String-ToIdentifier-EN-0.12.tar.gz) = 1fac41b16d284dacb81412d6f22171d795272f53d18bfe3b048af9bcc11b6844515fb27a389abfabcd18ffd3e6c5cf6905d5e2440a6cd38ef0ea8eda549a43c4
+Size (String-ToIdentifier-EN-0.12.tar.gz) = 18777 bytes

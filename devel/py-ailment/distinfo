@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.11 2025/04/17 16:06:22 adam Exp $
+
+BLAKE2s (ailment-9.2.150.tar.gz) = 4788c5dce638df80c16a13380edc6db2507ffc49a860d3851ad832944080f887
+SHA512 (ailment-9.2.150.tar.gz) = ab99efb553bb221f7261d31d298daf00fc4d28b952facc6d4c04cc1ae41f1e90a3c2c46e39e51924ad82e909b691a7c07294932bf0744ac46d695c53450839a2
+Size (ailment-9.2.150.tar.gz) = 31350 bytes

@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.24 2013/01/26 21:37:07 adam Exp $
+# $NetBSD: Makefile,v 1.32 2025/09/21 21:22:39 wiz Exp $
 #
 
 DISTNAME=	xchiplogo
 PKGNAME=	xchiplogo-19991222
-PKGREVISION=	9
+PKGREVISION=	14
 CATEGORIES=	cad
-MASTER_SITES=	http://www.eleceng.adelaide.edu.au/Personal/moini/
+MASTER_SITES=	#http://www.eleceng.adelaide.edu.au/Personal/moini/
 
-MAINTAINER=	dmcmahill@NetBSD.org
-HOMEPAGE=	http://www.eleceng.adelaide.edu.au/Personal/moini/chiplogo.html
+MAINTAINER=	pkgsrc-users@NetBSD.org
+#HOMEPAGE=	http://www.eleceng.adelaide.edu.au/Personal/moini/chiplogo.html
 COMMENT=	Program for generating pretty logos on VLSI chips
 
 INSTALLATION_DIRS=	bin

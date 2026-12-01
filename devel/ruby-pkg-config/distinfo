@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.11 2016/01/06 15:28:31 taca Exp $
+$NetBSD: distinfo,v 1.44 2026/01/13 15:29:36 taca Exp $
 
-SHA1 (pkg-config-1.1.7.gem) = bc3f208d88b3d7efd7fe197fbad43fc39c829ca0
-RMD160 (pkg-config-1.1.7.gem) = 40ecedd2a3e3bbe83ea489f2346c1f453aac3cf5
-SHA512 (pkg-config-1.1.7.gem) = 9f515874d3edabdfff5f4c8d624bbc91e9c5032e79c241412cd073f0a049e35a2e2a660d5503eaae9640286d74cb98510bbbb34f757c702e220f728fba1c2337
-Size (pkg-config-1.1.7.gem) = 19456 bytes
+BLAKE2s (pkg-config-1.6.5.gem) = ddbb442dd039da04e95795d5f05c1d2282f8e9be3d668700c3591b3b12272bbb
+SHA512 (pkg-config-1.6.5.gem) = 38c9064402c2f7ca30dc0dd19f946fa45deffb77761c8eda932515219e079975669b51511f0888fc58c75e66dbea85dba5fc7977c7effca198b1e5f1e9d9826e
+Size (pkg-config-1.6.5.gem) = 24576 bytes

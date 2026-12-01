@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.10 2016/06/08 19:23:33 wiz Exp $
+# $NetBSD: Makefile,v 1.21 2026/07/16 19:03:23 wiz Exp $
 #
 
 DISTNAME=	Template-Plugin-Handy-0.003
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	7
+PKGREVISION=	17
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Template/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Template-Plugin-Handy/
+HOMEPAGE=	https://metacpan.org/release/Template-Plugin-Handy
 COMMENT=	Handy virtual methods for Template Toolkit
 LICENSE=	gnu-gpl-v2 # OR artistic
 

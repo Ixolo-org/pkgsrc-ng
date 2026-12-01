@@ -1,4 +1,4 @@
-# $NetBSD: builtin.mk,v 1.5 2013/11/23 12:10:13 obache Exp $
+# $NetBSD: builtin.mk,v 1.7 2024/07/23 05:54:47 wiz Exp $
 
 BUILTIN_PKG:=	skey
 
@@ -17,21 +17,21 @@ IS_BUILTIN.skey=	no
 IS_BUILTIN.skey=	yes
 .  endif
 .endif
-MAKEVARS+=	IS_BUILTIN.skey
+MAKEVARS+=		IS_BUILTIN.skey
 
 ###
 ### If there is a built-in implementation, then set BUILTIN_PKG.<pkg> to
 ### a package name to represent the built-in package.
 ###
 .if !defined(BUILTIN_PKG.skey) && \
-    !empty(IS_BUILTIN.skey:M[yY][eE][sS) && \
+    !empty(IS_BUILTIN.skey:M[yY][eE][sS]) && \
     empty(H_SKEY:M__nonexistent__)
 # XXX
 # XXX Consider the native skey to be skey-1.1.5.
 # XXX
 BUILTIN_PKG.skey=	skey-1.1.5
 .endif
-MAKEVARS+=	BUILTIN_PKG.skey
+MAKEVARS+=		BUILTIN_PKG.skey
 
 ###
 ### Determine whether we should use the built-in implementation if it
@@ -58,4 +58,4 @@ USE_BUILTIN.skey!=							\
 .    endif
 .  endif  # PREFER.skey
 .endif
-MAKEVARS+=	USE_BUILTIN.skey
+MAKEVARS+=		USE_BUILTIN.skey

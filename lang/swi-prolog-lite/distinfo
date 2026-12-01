@@ -1,10 +1,6 @@
-$NetBSD: distinfo,v 1.21 2015/12/29 23:34:56 dholland Exp $
+$NetBSD: distinfo,v 1.28 2025/03/30 15:43:52 wiz Exp $
 
-SHA1 (swi-prolog/pl-6.6.6.tar.gz) = 38cc6772a48fd412f50fc06e24e6e4673eb71d3b
-RMD160 (swi-prolog/pl-6.6.6.tar.gz) = 0bb257d261189f09fe1a49262ce0f03774a6e8f5
-SHA512 (swi-prolog/pl-6.6.6.tar.gz) = a850b0f6b283d34aa77d5e9d8a0053161fa534fa6d8935c7472362ff7b59ea6035de0658d9e38c317e2d92ed810370f2adc3e92b6346fc0ff392d18f1c8012a6
-Size (swi-prolog/pl-6.6.6.tar.gz) = 14838653 bytes
-SHA1 (patch-ad) = a6c0b88f4e2f2a26ba1f2e56eb620d8a467f939f
-SHA1 (patch-packages_Dialect.defs.in) = f75ceac51bae428a81ba2001d39d8408ccb099f9
-SHA1 (patch-packages_clib_sha1_brg_endian.h) = e7bc21953cedafce67e0070b9ec326446bf474fa
-SHA1 (patch-src_pl-funcs.h) = fd821e245ca49a42e595096d05a21ee20d25c41c
+BLAKE2s (swi-prolog/swipl-8.0.2.tar.gz) = b21610d4f93d707ab07be59d671101775cb5c363a945ff2601b89919083ec236
+SHA512 (swi-prolog/swipl-8.0.2.tar.gz) = 88b42846edefa45d67cf016f2d8bca5dfbf153667dcec36785dc441208e09c1e45cf979a7b6862de2bdf3dce4947f2d8c2e445714798de84f5e1841df57dbe96
+Size (swi-prolog/swipl-8.0.2.tar.gz) = 10413446 bytes
+SHA1 (patch-packages_clib_sha1_brg_endian.h) = 520da70e84d3875f8c57bd1e459edce10029343c

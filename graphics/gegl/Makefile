@@ -1,44 +1,74 @@
-# $NetBSD: Makefile,v 1.58 2016/08/03 10:22:14 adam Exp $
+# $NetBSD: Makefile,v 1.167 2026/09/12 21:49:46 wiz Exp $
 
-DISTNAME=	gegl-0.3.4
-PKGREVISION=	1
+DISTNAME=	gegl-0.4.72
 CATEGORIES=	graphics
-MASTER_SITES=	http://download.gimp.org/pub/gegl/0.3/
-EXTRACT_SUFX=	.tar.bz2
+MASTER_SITES=	https://download.gimp.org/pub/gegl/${PKGVERSION_NOREV:R}/
+EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	adam@NetBSD.org
-HOMEPAGE=	http://gegl.org/
+HOMEPAGE=	https://gegl.org/
 COMMENT=	Graph based image processing framework
 LICENSE=	gnu-gpl-v3
 
-USE_LANGUAGES=		c c++
-USE_LIBTOOL=		yes
-USE_TOOLS+=		gmake pkg-config intltool msgfmt
-GNU_CONFIGURE=		yes
-CONFIGURE_ARGS+=	--disable-docs
-CONFIGURE_ENV+=		ac_cv_path_ASCIIDOC=no
-CONFIGURE_ENV+=		ac_cv_path_ENSCRIPT=no
-CONFIGURE_ENV+=		ac_cv_path_SDL_CONFIG=no
-CONFIGURE_ENV+=		ac_cv_prog_RUBY=no
-PKGCONFIG_OVERRIDE+=	gegl.pc.in
+TOOL_DEPENDS+=	glib2-introspection-[0-9]*:../../devel/glib2-introspection
+
+MESON_ARGS+=	-Dlibv4l=disabled
+MESON_ARGS+=	-Dlibv4l2=disabled
+# Some binaries that are required to generate docs
+# are built with RPATH $ORIGIN. Disable docs explicitly.
+MESON_ARGS+=	-Ddocs=false
+MESON_ARGS+=	-Dgi-docgen=disabled
+
+USE_LANGUAGES=	c c++
+USE_TOOLS+=	bash pkg-config xgettext
+MAKE_ENV+=	LD_LIBRARY_PATH=${WRKSRC}/output/gegl
+# For Darwin
+MAKE_ENV+=	DYLD_LIBRARY_PATH=${WRKSRC}/output/gegl
+
+PKGCONFIG_OVERRIDE+=	output/meson-private/gegl-0.4.pc
+PKGCONFIG_OVERRIDE+=	output/meson-private/gegl-sc-0.4.pc
+
+PKGCONFIG_OVERRIDE_STAGE=	post-configure
+
+PYTHON_FOR_BUILD_ONLY=	tool
 
 .include "../../mk/bsd.prefs.mk"
 
-PLIST_VARS+=	v4l
+PLIST_VARS+=		darwin notdarwin
+.if ${OPSYS} == "Darwin"
+PLIST.darwin=		yes
+PRINT_PLIST_AWK+=	{ gsub(/\.dylib$$/, ".$${SHLIB_EXT}"); }
+.else
+PLIST.notdarwin=	yes
+PRINT_PLIST_AWK+=	{ gsub(/\.so$$/, ".$${SHLIB_EXT}"); }
+.endif
 
-.if ${OPSYS} == "Linux" && exists(/usr/include/linux/videodev.h)
-PLIST.v4l=	yes
+PLIST_SRC+=		${PLIST_SRC_DFLT}
+.if ${MACHINE_ARCH} == "x86_64"
+PRINT_PLIST_AWK+=	{ if (/x86_64-v/) $$0 = "$${PLIST.x86_64}" $$0 }
+.endif
+
+.if ${MACHINE_ARCH:Mearmv[67]*}
+PLIST_SRC+=		PLIST.neon
+PRINT_PLIST_AWK+=	{ if (/arm-neon/) $$0 = "$${PLIST.neon}" $$0 }
 .endif
 
 .include "options.mk"
-
-BUILDLINK_API_DEPENDS.babl+=	babl>=0.1.12
+.include "../../devel/meson/build.mk"
+.include "../../devel/pango/buildlink3.mk"
+.include "../../devel/SDL2/buildlink3.mk"
+BUILDLINK_API_DEPENDS.babl+=	babl>=0.1.92nb1
+.include "../../devel/gobject-introspection/buildlink3.mk"
 .include "../../graphics/babl/buildlink3.mk"
-.include "../../mk/jpeg.buildlink3.mk"
-.include "../../graphics/jasper/buildlink3.mk"
+.include "../../graphics/gdk-pixbuf2/buildlink3.mk"
+.include "../../graphics/lcms2/buildlink3.mk"
 .include "../../graphics/openexr/buildlink3.mk"
 .include "../../graphics/png/buildlink3.mk"
+.include "../../graphics/tiff/buildlink3.mk"
+.include "../../graphics/libwebp/buildlink3.mk"
+.include "../../lang/vala/buildlink3.mk"
+.include "../../lang/python/tool.mk"
 .include "../../textproc/json-glib/buildlink3.mk"
-.include "../../x11/gtk2/buildlink3.mk"
 .include "../../mk/dlopen.buildlink3.mk"
+.include "../../mk/jpeg.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

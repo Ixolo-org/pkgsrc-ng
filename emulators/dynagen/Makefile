@@ -1,27 +1,27 @@
-# $NetBSD: Makefile,v 1.6 2014/05/17 16:10:44 wiz Exp $
+# $NetBSD: Makefile,v 1.14 2023/08/14 05:24:20 wiz Exp $
 
 DISTNAME=	dynagen-0.11.0
-PKGREVISION=	4
+PKGREVISION=	8
 CATEGORIES=	emulators
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=dyna-gen/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://dynagen.org/
+#HOMEPAGE=	http://dynagen.org/
 COMMENT=	Network configuration generator for Dynamips
 LICENSE=	gnu-gpl-v2
 
 DEPENDS+=	dynamips>=0.2.8rc1:../../emulators/dynamips
 
-NO_BUILD=	yes
-PY_PATCHPLIST=	yes
-REPLACE_PYTHON+= dynagen confConsole.py console.py dynamips_lib.py pemu_lib.py \
-		pemubin.py pemuwrapper.py
+NO_BUILD=		yes
+PY_PATCHPLIST=		yes
+REPLACE_PYTHON+=	dynagen confConsole.py console.py dynamips_lib.py pemu_lib.py \
+			pemubin.py pemuwrapper.py
 
 SUBST_CLASSES+=		paths
-SUBST_STAGE.paths=	post-patch
+SUBST_STAGE.paths=	pre-configure
 SUBST_FILES.paths=	dynagen
 SUBST_SED.paths=	-e "s|@SYSCONFDIR@|${PKG_SYSCONFDIR}|"
-SUBST_SED.paths+=	-e "s|@PREFIX@|${PREFIX}|"
+SUBST_VARS.paths=	PREFIX
 
 CONF_FILES+=		share/examples/dynagen/dynagen.ini ${PKG_SYSCONFDIR}/dynagen.ini
 

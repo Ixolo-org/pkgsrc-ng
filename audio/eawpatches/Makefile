@@ -1,19 +1,19 @@
-# $NetBSD: Makefile,v 1.25 2012/09/11 23:59:30 asau Exp $
+# $NetBSD: Makefile,v 1.28 2025/01/27 20:21:13 rillig Exp $
 #
 
 DISTNAME=	eawpats12_full
 PKGNAME=	eawpatches-12
 PKGREVISION=	3
 CATEGORIES=	audio
-MASTER_SITES=	${MASTER_SITE_GENTOO:=distfiles/}
+MASTER_SITES=	${MASTER_SITE_GENTOO:=distfiles/85/}
 
 MAINTAINER=	adam@NetBSD.org
 COMMENT=	Eric A. Welsh' patches (audio samples) for TiMidity
 LICENSE=	generic-nonlicense
 
-RESTRICTED=	Some patches are copyrighted, some marked no-commercial-use
-NO_BIN_ON_FTP=		${RESTRICTED}
+RESTRICTED=		Some patches are copyrighted, some marked no-commercial-use
 NO_BIN_ON_CDROM=	${RESTRICTED}
+NO_BIN_ON_FTP=		${RESTRICTED}
 
 WRKSRC=			${WRKDIR}
 NO_BUILD=		yes

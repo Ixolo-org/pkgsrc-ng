@@ -1,16 +1,19 @@
-# $NetBSD: Makefile,v 1.9 2016/06/08 17:43:47 wiz Exp $
+# $NetBSD: Makefile,v 1.16 2025/06/03 11:44:42 markd Exp $
 
-DISTNAME=	Flask-Bootstrap-3.3.2.1
+DISTNAME=	Flask-Bootstrap-3.3.7.1
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME:tl}
-CATEGORIES=	python www
+PKGREVISION=	1
+CATEGORIES=	www python
 MASTER_SITES=	${MASTER_SITE_PYPI:=F/Flask-Bootstrap/}
 
-MAINTAINER=	rodent@NetBSD.org
-HOMEPAGE=	http://github.com/mbr/flask-bootstrap
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://github.com/mbr/flask-bootstrap
 COMMENT=	Flask extension for Twitter's Bootstrap
 LICENSE=	apache-2.0 AND mit AND modified-bsd
 
+DEPENDS+=	${PYPKGPREFIX}-dominate-[0-9]*:../../textproc/py-dominate
 DEPENDS+=	${PYPKGPREFIX}-flask>=0.8:../../www/py-flask
+DEPENDS+=	${PYPKGPREFIX}-visitor-[0-9]*:../../devel/py-visitor
 
 USE_LANGUAGES=	# none
 

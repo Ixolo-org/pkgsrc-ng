@@ -1,8 +1,8 @@
-# $NetBSD: check-wrkref.mk,v 1.24 2015/04/29 13:39:43 jperkin Exp $
+# $NetBSD: check-wrkref.mk,v 1.29 2023/12/28 22:27:27 rillig Exp $
 #
 # This file checks that the installed files don't contain any strings
 # that point to the directory where the package had been built, to make
-# sure that the package still works after the source code has been
+# sure that the package still works after the working directory has been
 # cleaned up.
 #
 # User-settable variables:
@@ -10,17 +10,20 @@
 # CHECK_WRKREF
 #	The list of directory names that must not appear in installed files.
 #
-#	* "tools" for the tool wrapper directory
-#	* "wrappers" for the wrappers directory
-#	* "home" for FAKEHOMEDIR
-#	* "wrksrc" for WRKSRC
-#	* "work" for WRKDIR
-#	* "wrkobjdir" for WRKOBJDIR
-#	* "pkgsrc" for PKGSRCDIR
-#	* "buildlink" for BUILDLINK_DIR and BUILDLINK_X11_DIR
-#	* "extra" for CHECK_WRKREF_EXTRA_DIRS
+#		tools		the tool wrappers
+#		wrappers	the compiler wrappers
+#		home		FAKEHOMEDIR
+#		wrksrc		WRKSRC
+#		work		WRKDIR
+#		wrkobjdir	WRKOBJDIR
+#		pkgsrc		PKGSRCDIR
+#		buildlink	BUILDLINK_DIR and BUILDLINK_X11_DIR
+#		destdir		DESTDIR
+#		extra		see CHECK_WRKREF_EXTRA_DIRS
+#		cross		TOOLBASE (only if distinct from LOCALBASE)
 #
-#	Default value: "tools home" for PKG_DEVELOPERs, "no" otherwise.
+#	Default value: "tools home cross" for PKG_DEVELOPERs, "no" otherwise.
+#
 #	The "buildlink" option works best in combination with
 #	STRIP_DEBUG=yes.
 #
@@ -38,11 +41,11 @@
 #
 
 _VARGROUPS+=			check-wrkref
-_USER_VARS.check-wrkref=	CHECK_WRKREF
+_USER_VARS.check-wrkref=	CHECK_WRKREF CHECK_WRKREF_EXTRA_DIRS
 _PKG_VARS.check-wrkref=		CHECK_WRKREF_SKIP
 
 .if ${PKG_DEVELOPER:Uno} != "no"
-CHECK_WRKREF?=		tools home
+CHECK_WRKREF?=		tools home cross
 .else
 CHECK_WRKREF?=		no
 .endif
@@ -62,14 +65,17 @@ _CHECK_WRKREF_DIR.buildlink=	${BUILDLINK_DIR}
 .if defined(USE_X11) && ${X11_TYPE} != "modular"
 _CHECK_WRKREF_DIR.buildlink+=	${BUILDLINK_X11_DIR}
 .endif
+_CHECK_WRKREF_DIR.destdir=	${DESTDIR}
 _CHECK_WRKREF_DIR.extra=	${CHECK_WRKREF_EXTRA_DIRS}
+_CHECK_WRKREF_DIR.cross=	\
+	${${TOOLBASE} != ${LOCALBASE}:?${TOOLBASE}:}
 
 _CHECK_WRKREF_DIRS=	# none
 .for d in ${CHECK_WRKREF}
 .  if !defined(_CHECK_WRKREF_DIR.${d})
 PKG_FAIL_REASON+=	"[check-wrkref.mk] Invalid value \"${d:Q}\" for CHECK_WRKREF."
 PKG_FAIL_REASON+=	"[check-wrkref.mk] Valid options are:"
-.    for refvar in work tools wrappers home wrkobjdir wrksrc pkgsrc buildlink extra
+.    for refvar in work tools wrappers home wrkobjdir wrksrc pkgsrc buildlink destdir extra cross
 PKG_FAIL_REASON+=	"[check-wrkref.mk]	${refvar}"
 .    endfor
 .  else
@@ -82,10 +88,8 @@ privileged-install-hook: _check-wrkref
 .endif
 
 _check-wrkref: error-check .PHONY
-	@${STEP_MSG} "Checking for work-directory references in ${PKGNAME}"
-	${RUN} rm -f ${ERROR_DIR}/${.TARGET}
-	${RUN}					\
-	exec 1>${ERROR_DIR}/${.TARGET};					\
+	${RUN}								\
+	${STEP_MSG} "Checking for work-directory references in ${PKGNAME}"; \
 	${_CHECK_WRKREF_FILELIST_CMD} | ${SORT} |			\
 	while read file; do						\
 		case "$$file" in					\
@@ -93,12 +97,16 @@ _check-wrkref: error-check .PHONY
 		*) ;;							\
 		esac;							\
 		${SHCOMMENT} "[$$file]";				\
-		${EGREP} "${_CHECK_WRKREF_DIRS:ts|}" "${DESTDIR}$$file" \
-		    2>/dev/null | ${SED} -e "s|^|$$file:	|";	\
-	done
-	${RUN}								\
+		${ECHO} "${DESTDIR}$$file" >>${ERROR_DIR}/${.TARGET}.tmp; \
+	done;								\
+	if [ -s ${ERROR_DIR}/${.TARGET}.tmp ]; then			\
+		${XARGS} -n 256 ${EGREP} ${_CHECK_WRKREF_DIRS:ts|:Q}	\
+			< ${ERROR_DIR}/${.TARGET}.tmp 2>/dev/null	\
+			>${ERROR_DIR}/${.TARGET} || ${TRUE};		\
+		${RM} -f ${ERROR_DIR}/${.TARGET}.tmp;			\
+	fi;								\
 	exec 1>>${ERROR_DIR}/${.TARGET};				\
-	if ${_NONZERO_FILESIZE_P} ${ERROR_DIR}/${.TARGET}; then		\
+	if [ -s ${ERROR_DIR}/${.TARGET} ]; then				\
 		${ECHO} "*** The above files still have references to the build directory."; \
 		${ECHO} "    This is possibly an error that should be fixed by unwrapping"; \
 		${ECHO} "    the files or adding missing tools to the package makefile!"; \

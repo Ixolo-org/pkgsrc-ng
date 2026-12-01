@@ -1,7 +1,6 @@
-$NetBSD: distinfo,v 1.6 2016/08/18 10:07:41 jaapb Exp $
+$NetBSD: distinfo,v 1.14 2022/05/30 09:52:47 jaapb Exp $
 
-SHA1 (batteries-2.5.2.tar.gz) = 348d9dccfe9a64f9e5897c31824a8388896975bb
-RMD160 (batteries-2.5.2.tar.gz) = 2efd4f323f1b29e292cc9630c5a96d0d399c7d77
-SHA512 (batteries-2.5.2.tar.gz) = 310a2c88986cefe06424d428579203a5e147515fcd839a19daaedeca25803ef593d8eeb68027f26509fd820794b7928bf5ae56ff1aef852523ee91a4ce0d4d0d
-Size (batteries-2.5.2.tar.gz) = 750624 bytes
-SHA1 (patch-Makefile) = 916f5bb2eeffca3830865e0a63dfdb9a48e1e40f
+BLAKE2s (batteries-3.5.1.tar.gz) = 82a39884db576effdb72e3831d85b79be9600ce9cc901762f67bc51dbf422cd8
+SHA512 (batteries-3.5.1.tar.gz) = 36c8561079aa9fefc864c2f03bd8ae20aa05987bb67e7a9beac3ab4f440dbf7d44f141c172b05fddb1a5b618fc55a27962bb45fc39bd7b3a15d56e0ed3ff3870
+Size (batteries-3.5.1.tar.gz) = 835112 bytes
+SHA1 (patch-Makefile) = c16d33d86c36bb050aab1c58d1823691fad3876f

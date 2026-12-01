@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.45 2016/08/03 10:22:16 adam Exp $
+# $NetBSD: Makefile,v 1.86 2026/09/02 19:03:08 wiz Exp $
 #
 
-DISTNAME=		scim-1.4.15
-PKGREVISION=		5
+DISTNAME=		scim-1.4.17
+PKGREVISION=		21
 CATEGORIES=		inputmethod
 MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=scim/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.scim-im.org/
+HOMEPAGE=		https://github.com/scim-im/scim
 COMMENT=		Smart Common Input Method
 LICENSE=		gnu-lgpl-v2.1
 
@@ -16,14 +16,14 @@ SUPERSEDES+=		scim-bridge-[0-9]*
 PKG_SYSCONFSUBDIR=	scim
 
 USE_PKGLOCALEDIR=	yes
-USE_LANGUAGES=		c c++
+USE_LANGUAGES=		c gnu++03
 USE_LIBTOOL=		yes
 USE_TOOLS+=		msgfmt pkg-config
 USE_TOOLS+=		gmake	# make scim-setup.desktop
 USE_TOOLS+=		perl intltool
 USE_TOOLS+=		autopoint autoconf automake
 
-BUILD_DEPENDS+=		gettext>=0.19.4:../../devel/gettext
+TOOL_DEPENDS+=		gettext>=0.19.4:../../devel/gettext
 
 PKGCONFIG_OVERRIDE=	scim-gtkutils.pc.in
 PKGCONFIG_OVERRIDE+=	scim-x11utils.pc.in

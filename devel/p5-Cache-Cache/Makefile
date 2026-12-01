@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.26 2016/06/08 19:22:37 wiz Exp $
+# $NetBSD: Makefile,v 1.40 2026/07/16 19:01:58 wiz Exp $
 
 DISTNAME=	Cache-Cache-1.08
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	2
+PKGREVISION=	12
 CATEGORIES=	devel perl5
-MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Cache/} \
-		${MASTER_SITE_SOURCEFORGE:=perl-cache/}
+MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Cache/}
+MASTER_SITES+=	${MASTER_SITE_SOURCEFORGE:=perl-cache/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://perl-cache.sourceforge.net/
+HOMEPAGE=	https://perl-cache.sourceforge.net/
 COMMENT=	The Cache interface
 LICENSE=	${PERL5_LICENSE}
 

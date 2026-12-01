@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2023/04/01 11:36:29 markd Exp $
+
+BLAKE2s (kvsetkeys.doc.r64632.tar.xz) = 086e6e9d940b67cde87d4c7bf27b384eb462aee2fe5d9ec9318d4fa8a43cc3e9
+SHA512 (kvsetkeys.doc.r64632.tar.xz) = 127d4a03b26c9adb92254b08f0aac6039e39ff961539e253bccfdc1ee3598dd5e10608b8c8909708c041f5134c549f9af550bd1371a1e7b90003f77ef53bbf33
+Size (kvsetkeys.doc.r64632.tar.xz) = 390776 bytes

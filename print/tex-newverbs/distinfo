@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2023/04/01 12:16:54 markd Exp $
+
+BLAKE2s (newverbs.r64833.tar.xz) = 9894b64b538f8c3d6f75b22dd37dcfd5dbd4eeef10f1c7b0a321e19f256b437e
+SHA512 (newverbs.r64833.tar.xz) = f2e2cd3fd2712d3333c7caa9e74a16300d7f08327b9bc7f44362570377feed31a206e6b09df15c524dcbfe39ffc54388de4fca90e180e38d28cf9cfbba79ab2e
+Size (newverbs.r64833.tar.xz) = 2848 bytes

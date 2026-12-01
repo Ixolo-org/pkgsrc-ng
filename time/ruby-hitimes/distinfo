@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2016/09/18 23:47:13 mef Exp $
+$NetBSD: distinfo,v 1.14 2026/05/31 14:13:11 taca Exp $
 
-SHA1 (hitimes-1.2.4.gem) = 4ed388ebe02c238bbd495e645996c0bfb20bb7e6
-RMD160 (hitimes-1.2.4.gem) = 6a3f2ac11f6e6fa05e068cd77bd2377427188824
-SHA512 (hitimes-1.2.4.gem) = a4da8590297f4472ec6e98db0083e5fb5923284fea15e9c2da62476c1200f9cb6d12b77f369c374706457b5ce260dd1d9bfc93bf4c256cb1fbc63a4c463185c3
-Size (hitimes-1.2.4.gem) = 32256 bytes
+BLAKE2s (hitimes-3.2.0.gem) = e96a0bf6384dad34154f8e57dd4ed4a7c9081ea0bc8abcf0acd764238703ae48
+SHA512 (hitimes-3.2.0.gem) = 782fbfa0e4b373a5ebf111a4162cc7006517ce23950b728c36cae1bb01eed3ff07e879fa7f03871d7c5b2865744eb38506ccb8c7667e785da097b0e6df05000c
+Size (hitimes-3.2.0.gem) = 18944 bytes

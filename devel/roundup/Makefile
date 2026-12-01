@@ -1,47 +1,32 @@
-# $NetBSD: Makefile,v 1.50 2016/07/09 13:03:45 wiz Exp $
+# $NetBSD: Makefile,v 1.67 2026/07/17 07:23:08 adam Exp $
 
-DISTNAME=	roundup-1.4.19
-PKGREVISION=	2
-CATEGORIES=	devel
+DISTNAME=	roundup-2.6.0
+CATEGORIES=	devel python
 MASTER_SITES=	${MASTER_SITE_PYPI:=r/roundup/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://roundup.sourceforge.net/
+HOMEPAGE=	https://www.roundup-tracker.org/
 COMMENT=	Issue tracking system with command-line, web and email clients
 LICENSE=	mit AND zpl-2.0
 
-USE_LANGUAGES=	# empty
-USE_TOOLS+=	pax
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
 
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # not yet ported as of 1.4.19
-REPLACE_PYTHON+=	cgi-bin/roundup.cgi demo.py roundup/admin.py
+USE_LANGUAGES=	# none
+
 REPLACE_PYTHON+=	frontends/roundup.cgi
-REPLACE_PYTHON+=	roundup/backends/locking.py
-REPLACE_PYTHON+=	roundup/cgi/TAL/talgettext.py
-REPLACE_PYTHON+=	roundup/msgfmt.py
-REPLACE_PYTHON+=	roundup/scripts/roundup_demo.py
-REPLACE_PYTHON+=	roundup/scripts/roundup_gettext.py
-REPLACE_PYTHON+=	roundup/scripts/roundup_xmlrpc_server.py
-REPLACE_PYTHON+=	roundup/version_check.py run_tests.py
-REPLACE_PYTHON+=	scripts/add-issue scripts/copy-user.py
-REPLACE_PYTHON+=	scripts/imapServer.py scripts/roundup-reminder
-REPLACE_PYTHON+=	scripts/schema_diagram.py tools/load_tracker.py
-REPLACE_PYTHON+=	tools/migrate-queries.py tools/pygettext.py
 
-ROUNDUPDOCDIR=	${PREFIX}/share/doc/roundup
+SUBST_CLASSES+=		manpath
+SUBST_STAGE.manpath=	pre-configure
+SUBST_MESSAGE.manpath=	Fixing manpath.
+SUBST_FILES.manpath=	setup.py
+SUBST_SED.manpath=	-e 's,share/man/man1,${PKGMANDIR}/man1,g'
 
-INSTALLATION_DIRS+=	${ROUNDUPDOCDIR} ${PKGMANDIR}/man1
+# as of 2.5.0
+# 1 failed, 1268 passed, 1119 skipped, 2 warnings
 
-post-install:
-	${INSTALL_MAN} ${WRKSRC}/share/man/man1/roundup-admin.1 ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1
-	${INSTALL_MAN} ${WRKSRC}/share/man/man1/roundup-demo.1 ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1
-	${INSTALL_MAN} ${WRKSRC}/share/man/man1/roundup-mailgw.1 ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1
-	${INSTALL_MAN} ${WRKSRC}/share/man/man1/roundup-server.1 ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1
-	${INSTALL_DATA} ${WRKSRC}/CHANGES.txt ${DESTDIR}${ROUNDUPDOCDIR}
-	${INSTALL_DATA} ${WRKSRC}/COPYING.txt ${DESTDIR}${ROUNDUPDOCDIR}
-	${INSTALL_DATA} ${WRKSRC}/README.txt ${DESTDIR}${ROUNDUPDOCDIR}
-	cd ${WRKSRC}/doc && pax -s '/.*\.1//g' -rw -pp -pm . ${DESTDIR}${ROUNDUPDOCDIR}
+pre-configure:
+	${MV} ${WRKSRC}/share/man ${WRKSRC}/man
 
-.include "../../lang/python/distutils.mk"
 .include "../../lang/python/application.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

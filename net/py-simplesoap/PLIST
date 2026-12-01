@@ -1,9 +1,9 @@
-@comment $NetBSD: PLIST,v 1.3 2016/08/18 21:05:35 richard Exp $
-${PYSITELIB}/${EGG_INFODIR}/dependency_links.txt
-${PYSITELIB}/${EGG_INFODIR}/PKG-INFO
-${PYSITELIB}/${EGG_INFODIR}/SOURCES.txt
-${PYSITELIB}/${EGG_INFODIR}/dependency_links.txt
-${PYSITELIB}/${EGG_INFODIR}/top_level.txt
+@comment $NetBSD: PLIST,v 1.7 2022/01/19 17:50:46 wiz Exp $
+${PLIST.py2x}${PYSITELIB}/${EGG_INFODIR}
+${PLIST.py3x}${PYSITELIB}/${EGG_INFODIR}/PKG-INFO
+${PLIST.py3x}${PYSITELIB}/${EGG_INFODIR}/SOURCES.txt
+${PLIST.py3x}${PYSITELIB}/${EGG_INFODIR}/dependency_links.txt
+${PLIST.py3x}${PYSITELIB}/${EGG_INFODIR}/top_level.txt
 ${PYSITELIB}/pysimplesoap/__init__.py
 ${PYSITELIB}/pysimplesoap/__init__.pyc
 ${PYSITELIB}/pysimplesoap/__init__.pyo
@@ -16,9 +16,6 @@ ${PYSITELIB}/pysimplesoap/client.pyo
 ${PYSITELIB}/pysimplesoap/helpers.py
 ${PYSITELIB}/pysimplesoap/helpers.pyc
 ${PYSITELIB}/pysimplesoap/helpers.pyo
-${PYSITELIB}/pysimplesoap/plugins.py
-${PYSITELIB}/pysimplesoap/plugins.pyc
-${PYSITELIB}/pysimplesoap/plugins.pyo
 ${PYSITELIB}/pysimplesoap/server.py
 ${PYSITELIB}/pysimplesoap/server.pyc
 ${PYSITELIB}/pysimplesoap/server.pyo
@@ -34,7 +31,3 @@ ${PYSITELIB}/pysimplesoap/wsse.pyo
 ${PYSITELIB}/pysimplesoap/xmlsec.py
 ${PYSITELIB}/pysimplesoap/xmlsec.pyc
 ${PYSITELIB}/pysimplesoap/xmlsec.pyo
-${PYSITELIB}/soap2py-${PKGVERSION}-py${PYVERSSUFFIX}.egg-info/PKG-INFO
-${PYSITELIB}/soap2py-${PKGVERSION}-py${PYVERSSUFFIX}.egg-info/SOURCES.txt
-${PYSITELIB}/soap2py-${PKGVERSION}-py${PYVERSSUFFIX}.egg-info/dependency_links.txt
-${PYSITELIB}/soap2py-${PKGVERSION}-py${PYVERSSUFFIX}.egg-info/top_level.txt

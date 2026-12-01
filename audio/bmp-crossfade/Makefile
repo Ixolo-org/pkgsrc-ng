@@ -1,16 +1,14 @@
-# $NetBSD: Makefile,v 1.10 2016/08/03 10:22:27 adam Exp $
-#
+# $NetBSD: Makefile,v 1.45 2026/09/02 19:00:45 wiz Exp $
 
-PKGNAME=		bmp-crossfade-0.3.11
 DISTNAME=		xmms-crossfade-0.3.11
-PKGREVISION=		5
+PKGNAME=		bmp-crossfade-0.3.11
+PKGREVISION=		36
 CATEGORIES=		audio
-MASTER_SITES=		http://www.eisenlohr.org/xmms-crossfade/
+MASTER_SITES=		https://www.eisenlohr.org/xmms-crossfade/
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.eisenlohr.org/xmms-crossfade/
+HOMEPAGE=		https://www.eisenlohr.org/xmms-crossfade/
 COMMENT=		Crossfading/Gapless Plugin for BMP
-
 LICENSE=		gnu-gpl-v2
 
 GNU_CONFIGURE=		YES
@@ -21,10 +19,12 @@ LDFLAGS+=		${LIBOSSAUDIO}
 OSS_DEFS+=		-DDEFAULT_OSS_ALT_AUDIO_DEVICE='"${DEVOSSSOUND}"'
 MAKE_ENV+=		OSS_DEFS=${OSS_DEFS:Q}
 
+CHECK_PORTABILITY_SKIP+=	configure.in
+
 .include "../../audio/bmp/buildlink3.mk"
 .include "../../mk/oss.buildlink3.mk"
 
-CONFIGURE_ARGS+=	--enable-player=bmp
+CONFIGURE_ARGS+=		--enable-player=bmp
 GNU_CONFIGURE_LIBSUBDIR=	bmp/Output
 
 .if ${OSS_TYPE} == "none"

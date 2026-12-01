@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.9 2016/01/30 04:56:41 markd Exp $
+# $NetBSD: Makefile,v 1.13 2022/04/07 02:48:30 markd Exp $
 
 DISTNAME=	courier
-PKGNAME=	tex-${DISTNAME}-2014
-TEXLIVE_REV=	35058
+PKGNAME=	tex-${DISTNAME}-2021
+TEXLIVE_REV=	61719
 
 MAINTAINER=	minskim@NetBSD.org
-COMMENT=	Adobe Type 1 "free" copies of Courier
+HOMEPAGE=	https://ctan.org/pkg/urw-base35
+COMMENT=	Courier font from URW 'Base 35' font pack for LaTeX
 LICENSE=	gnu-gpl-v2
-
-CONFLICTS+=	teTeX-texmf<=3.0nb19
 
 TEX_MAP_FILES+=	ucr.map
 

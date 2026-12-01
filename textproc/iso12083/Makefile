@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.22 2013/12/23 11:57:06 wiz Exp $
+# $NetBSD: Makefile,v 1.24 2025/12/31 09:00:04 wiz Exp $
 
 DISTNAME=	iso12083-1993
 PKGREVISION=	5
 CATEGORIES=	textproc
-MASTER_SITES=	ftp://ftp.ifi.uio.no/pub/SGML/ISO12083/
+#MASTER_SITES=	ftp://ftp.ifi.uio.no/pub/SGML/ISO12083/
 DISTFILES=	article.dtd book.dtd maths.dtd serial.dtd
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://xml.coverpages.org/sgml-xml.html
+HOMEPAGE=	https://xml.coverpages.org/sgml-xml.html
 COMMENT=	SGML DTDs from the The Electronic Publishing Special Interest Group
 
 DIST_SUBDIR=	iso12083

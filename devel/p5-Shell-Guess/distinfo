@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2025/12/31 23:11:11 wen Exp $
+
+BLAKE2s (Shell-Guess-0.10.tar.gz) = 8cb20cf8c744149abc865f200c8eb958a678ee22578a8d9c7528c99306424015
+SHA512 (Shell-Guess-0.10.tar.gz) = 060caba58126e4eb7f1f87ce62760d580a2d8b395ddba0bbdce6d96a73b2eab170ab4148f2560b47cda60fa57ff34c6ac5a80dfb8c56cb040ea4c0469fd5489b
+Size (Shell-Guess-0.10.tar.gz) = 21335 bytes

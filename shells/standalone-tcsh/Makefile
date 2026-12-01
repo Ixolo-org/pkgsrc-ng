@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.27 2016/09/07 21:03:21 joerg Exp $
+# $NetBSD: Makefile,v 1.44 2026/09/01 08:58:01 jperkin Exp $
 #
 
 # FIXME: This is because of PREFIX=/ below.
@@ -7,13 +7,14 @@ NOT_FOR_UNPRIVILEGED=	yes
 
 PKGNAME=		standalone-${DISTNAME}
 
-WRKSRC=			${WRKDIR}/${DISTNAME}
-PATCHDIR=		${.CURDIR}/../../shells/tcsh/patches
+.include "../../shells/tcsh/Makefile.common"
 
 # This package only makes sense on platforms that don't themselves ship tcsh
 # in /bin. Otherwise it clobbers the native copy, which really isn't what
 # anyone wants.
 ONLY_FOR_PLATFORM+=	NetBSD-*-* OpenBSD-*-* SunOS-*-*
+
+MKPIE_SUPPORTED=	no
 
 .include "../../mk/bsd.prefs.mk"
 
@@ -21,24 +22,25 @@ ONLY_FOR_PLATFORM+=	NetBSD-*-* OpenBSD-*-* SunOS-*-*
 NOT_FOR_PLATFORM+=	SunOS-*-*
 .endif
 
-.include "../../shells/tcsh/Makefile"
-
-INSTALLATION_DIRS+=	usr/share/man/man1
+.include "../../mk/bsd.pkg.mk"
 
 COMMENT:=		Standalone version of the Extended C-shell
 MAINTAINER=		agc@NetBSD.org
 
 # FIXME: Packages shall only install into ${LOCALBASE} or a subdirectory.
 PREFIX=			/
+PKGMANDIR=		usr/share/man
+EGDIR=			usr/share/examples/tcsh
+NLSDIR=			usr/share/nls
 NOT_FOR_BULK_PLATFORM=	*-*-*
 
-NLSDIR=			usr/share/nls
 CONFIGURE_ARGS+=	--prefix=${PREFIX:Q}
-CONFIGURE_ARGS+=	--bindir=/bin
-CONFIGURE_ARGS+=	--mandir=/usr/share/man
+CONFIGURE_ARGS+=	--bindir=${PREFIX:S/\/$//:Q}/bin
+CONFIGURE_ARGS+=	--localedir=${PREFIX:S/\/$//:Q}/${NLSDIR}
+CONFIGURE_ARGS+=	--mandir=${PREFIX:S/\/$//:Q}/${PKGMANDIR}
 
-DISTINFO_FILE=		${.CURDIR}/../../shells/tcsh/distinfo
+PLIST_AWK+=		-f ${.CURDIR}/plist-examples.awk
+PLIST_AWK_ENV+=		EGDIR=${EGDIR}
 
-.if ${OPSYS} != "SunOS"
-LDFLAGS+=		-static
-.endif
+PLIST_AWK+=		-f ${.CURDIR}/plist-nls.awk
+PLIST_AWK_ENV+=		NLSDIR=${NLSDIR}

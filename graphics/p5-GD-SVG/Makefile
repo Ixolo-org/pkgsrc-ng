@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.13 2016/06/08 19:23:53 wiz Exp $
+# $NetBSD: Makefile,v 1.24 2026/07/16 19:03:55 wiz Exp $
 #
 
 DISTNAME=	GD-SVG-0.33
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	7
+PKGREVISION=	17
 CATEGORIES=	graphics perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=GD/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/GD-SVG/
+HOMEPAGE=	https://metacpan.org/release/GD-SVG
 COMMENT=	Enables SVG output from scripts written using GD
 LICENSE=	${PERL5_LICENSE}
 

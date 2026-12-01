@@ -1,4 +1,4 @@
-# $NetBSD: Makefile.common,v 1.9 2015/03/15 17:09:00 hiramatsu Exp $
+# $NetBSD: Makefile.common,v 1.14 2025/11/17 11:01:31 wiz Exp $
 #
 # used by textproc/java-native-hyperestraier/Makefile
 # used by textproc/java-pure-hyperestraier/Makefile
@@ -6,14 +6,14 @@
 # used by textproc/ruby-native-hyperestraier/Makefile
 # used by textproc/ruby-pure-hyperestraier/Makefile
 
-DISTNAME=	hyperestraier-${HYPERESTRAIER_VERSION}
-CATEGORIES=	japanese textproc www
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=hyperestraier/}		\
-		http://hyperestraier.sourceforge.net/
-HYPERESTRAIER_VERSION=1.4.13
+DISTNAME=		hyperestraier-${HYPERESTRAIER_VERSION}
+CATEGORIES=		japanese textproc www
+MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=hyperestraier/}
+MASTER_SITES+=		http://hyperestraier.sourceforge.net/
+HYPERESTRAIER_VERSION=	1.4.13
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://hyperestraier.sourceforge.net/
+HOMEPAGE=	https://hyperestraier.sourceforge.net/
 
 DISTINFO_FILE=	${.CURDIR}/../../textproc/hyperestraier/distinfo
 PATCHDIR=	${.CURDIR}/../../textproc/hyperestraier/patches

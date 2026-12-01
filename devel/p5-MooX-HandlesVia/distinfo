@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2015/11/03 03:28:30 agc Exp $
+$NetBSD: distinfo,v 1.8 2021/10/26 10:17:01 nia Exp $
 
-SHA1 (MooX-HandlesVia-0.001008.tar.gz) = 907fa945eaa27c7634fec00ebc3ab5e102c1bd65
-RMD160 (MooX-HandlesVia-0.001008.tar.gz) = 62f5aa23ff7a530d47d8f1e1a4a3ae7d849d9612
-SHA512 (MooX-HandlesVia-0.001008.tar.gz) = ad5dd6c5a05d6f44788e31a74d595c3a6c1b8bf62f51d59bab2d65f6963c2995205ad64f6930b103026d3497d3d2a83bd192b7566228c31bf944265e060703c0
-Size (MooX-HandlesVia-0.001008.tar.gz) = 24385 bytes
+BLAKE2s (MooX-HandlesVia-0.001009.tar.gz) = f5c16822ebc4eb92a06f4fa3ba2873ef50ebb3955c275a7afaf40a45bc87f9e1
+SHA512 (MooX-HandlesVia-0.001009.tar.gz) = ea3521bf04c52db09068d4fa7cedd3642fd54fc40b5c88cde9340f0a3bb0da03f2aabbe22788a4f33ffedc628fc510c4fb57bdf3f7c9ce1b9316dd1408c2dd40
+Size (MooX-HandlesVia-0.001009.tar.gz) = 24754 bytes

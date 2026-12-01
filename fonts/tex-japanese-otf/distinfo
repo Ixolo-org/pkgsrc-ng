@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2016/08/07 07:17:37 markd Exp $
+$NetBSD: distinfo,v 1.17 2026/03/26 09:24:02 markd Exp $
 
-SHA1 (tex-japanese-otf-41546/japanese-otf.tar.xz) = 685effce35e270bbbe40caae3490dead5b6b2d5c
-RMD160 (tex-japanese-otf-41546/japanese-otf.tar.xz) = 7a8cc21f2c298345c66a4e19a110c4cff87d26cc
-SHA512 (tex-japanese-otf-41546/japanese-otf.tar.xz) = 00f0a34719a01c5a2a2b668cd227d11a024b773634dd399608da50197f077d50de743ccdb6ecd6b6d7e4fff01e5ae7105fb804358f2a3128fb130013050cb902
-Size (tex-japanese-otf-41546/japanese-otf.tar.xz) = 390752 bytes
+BLAKE2s (japanese-otf.r78329.tar.xz) = 32d3d44494aad5d0eeabdc8fc51b16af546ba37ebc66364c37a8dbd9bc9b07b3
+SHA512 (japanese-otf.r78329.tar.xz) = 4c0445d742963e53c587a4d03f5bdde1bb2d1dc70d219cc9d3c12d5303371b2bd4f1381fb423b9e537238e2487998fe585c4745a277945d67556a914dc2b3cb3
+Size (japanese-otf.r78329.tar.xz) = 150368 bytes

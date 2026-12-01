@@ -1,33 +1,52 @@
-# $NetBSD: Makefile,v 1.118 2016/08/03 10:23:02 adam Exp $
-#
+# $NetBSD: Makefile,v 1.205 2026/09/02 19:03:11 wiz Exp $
 
+PKGREVISION= 6
 .include "../../inputmethod/uim/Makefile.common"
 
-PKGREVISION=		31
-COMMENT=		Multilingual input method library
-#LICENSE=		See ${WRKSRC}/COPYING
+COMMENT=	Multilingual input method library
+LICENSE=	modified-bsd
 
-CONFLICTS+=		uim-qt4-immodule-[0-9]*
+CONFLICTS+=	uim-qt4-immodule-[0-9]*
 
-USE_LIBTOOL=		YES
-USE_PKGLOCALEDIR=	YES
-USE_TOOLS+=		gmake intltool pkg-config msgfmt
-USE_LANGUAGES=		c c++
-PKGCONFIG_OVERRIDE+=	${WRKSRC}/uim.pc.in
-GNU_CONFIGURE=		YES
-CONFIGURE_ARGS+=	--disable-emacs
-CONFIGURE_ARGS+=	--with-libgcroots=installed
-CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFBASE}
+.include "../../graphics/librsvg/tool.mk"
 
-BUILDLINK_TRANSFORM+=	rm:-O2
+GNU_CONFIGURE=	YES
+USE_LIBTOOL=	YES
+
+# Do not segfault uim-module-manager during build
+BUILDLINK_TRANSFORM+=	opt:-O2:-O1
+
+USE_TOOLS+=	gmake pkg-config
+USE_TOOLS+=	intltool msgfmt msgmerge xgettext
+USE_TOOLS+=	autopoint
+USE_LANGUAGES=	c c++
+
+# alloca
+FORCE_C_STD=	gnu99
+
+# Avoid finding mono tool and breaking.
+MAKE_FLAGS+=	CSI=
 
 LDFLAGS.SunOS+=	-mimpure-text
-CFLAGS.SunOS+=	-std=c99 -D__EXTENSIONS__
+CFLAGS.SunOS+=	-D__EXTENSIONS__
 
-.include "options.mk"
+UIM_MODULES=	anthy-utf8 skk tutcode byeoru latin elatin xmload \
+		pyload py pyunihan viqr ipa-x-sampa look ajax-ime \
+		google-cgiapi-jp baidu-olime-jp
 
-PKG_SYSCONFSUBDIR=	uim
-INSTALLATION_DIRS+=	share/doc/uim
+BUILD_DEFS+=	PKG_SYSCONFBASE
+
+CONFIGURE_ARGS+=	--disable-emacs
+CONFIGURE_ARGS+=	--disable-kde4-applet
+CONFIGURE_ARGS+=	--disable-gnome-applet
+CONFIGURE_ARGS+=	--disable-gnome3-applet
+CONFIGURE_ARGS+=	--enable-maintainer-mode # for source code from Git
+CONFIGURE_ARGS+=	--with-libgcroots=installed
+CONFIGURE_ARGS+=	--with-anthy-utf8
+CONFIGURE_ARGS+=	--with-sqlite3
+CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFBASE}
+
+PKGCONFIG_OVERRIDE+=	${WRKSRC}/uim.pc.in
 
 INSTALL_MAKE_FLAGS+=	sysconfdir=${PREFIX}/share/examples
 
@@ -36,6 +55,9 @@ CONF_FILES=		${EGDIR}/loader.scm \
 			${PKG_SYSCONFDIR}/loader.scm
 CONF_FILES+=		${EGDIR}/installed-modules.scm \
 			${PKG_SYSCONFDIR}/installed-modules.scm
+
+PKG_SYSCONFSUBDIR=	uim
+INSTALLATION_DIRS+=	share/doc/uim
 
 post-install:
 	${INSTALL_DATA} ${WRKSRC}/README ${DESTDIR}${PREFIX}/share/doc/uim
@@ -48,11 +70,21 @@ post-install:
 	${INSTALL_DATA} ${WRKSRC}/doc/PLUGIN ${DESTDIR}${PREFIX}/share/doc/uim
 	${INSTALL_DATA} ${WRKSRC}/doc/UIM-SCM ${DESTDIR}${PREFIX}/share/doc/uim
 	${INSTALL_DATA} ${WRKSRC}/doc/UIM-SH ${DESTDIR}${PREFIX}/share/doc/uim
-_BUILDING_UIM=	YES
-.include "modules.mk"
 
+.include "options.mk"
+
+.include "modules.mk"
 .include "../../converters/libiconv/buildlink3.mk"
+.include "../../databases/sqlite3/buildlink3.mk"
+.include "../../mk/terminfo.buildlink3.mk"
+.include "../../mk/curses.buildlink3.mk"
+.include "../../devel/editline/buildlink3.mk"
 .include "../../devel/gettext-lib/buildlink3.mk"
 BUILDLINK_API_DEPENDS.libgcroots+=	libgcroots>=0.2.3
 .include "../../devel/libgcroots/buildlink3.mk"
+.include "../../inputmethod/anthy/buildlink3.mk"
+.include "../../lang/ruby/rubyversion.mk"
+BUILDLINK_DEPMETHOD.${RUBY_BASE}=	build
+.include "../../lang/ruby/buildlink3.mk"
+.include "../../mk/curses.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

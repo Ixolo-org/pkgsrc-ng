@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.8 2025/11/03 07:23:18 taca Exp $
+
+BLAKE2s (roadie-rails-3.4.0.gem) = b2a2805383269bd52c6e4bf935af4241af3bdf6219e8a866ec268b8465aa4b8c
+SHA512 (roadie-rails-3.4.0.gem) = 86e327161a46e4a4af920ff4fa428cdf2a3870100f889a1aca033c11924871dac112488f2613d67cc546f3c1035cd43184fe5021e4264a56765abd1bfdcc6e21
+Size (roadie-rails-3.4.0.gem) = 17920 bytes

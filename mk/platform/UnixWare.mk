@@ -1,4 +1,4 @@
-# $NetBSD: UnixWare.mk,v 1.34 2016/03/10 16:58:19 jperkin Exp $
+# $NetBSD: UnixWare.mk,v 1.38 2025/04/12 08:36:36 nia Exp $
 #
 # Variable definitions for the UnixWare 7 operating system.
 
@@ -27,19 +27,17 @@ ULIMIT_CMD_stacksize?=	ulimit -s `ulimit -H -s`
 ULIMIT_CMD_memorysize?=	ulimit -v `ulimit -H -v`
 USERADD?=		/usr/sbin/useradd
 
+# This is commonly needed in packages that use GNU's getopt.c
+# since they duplicate optarg definitions from libc.
+LDFLAGS+=		-Wl,-zmuldefs
+
 _OPSYS_SYSTEM_RPATH?=	/usr/lib
 _OPSYS_LIB_DIRS?=	/usr/lib
 _OPSYS_INCLUDE_DIRS?=	/usr/include
 
-.if exists(/usr/include/netinet/in6.h)
-_OPSYS_HAS_INET6=	yes		# IPv6 is standard
-.else
 _OPSYS_HAS_INET6=	no		# IPv6 is not standard
-.endif
 _OPSYS_HAS_JAVA=	no		# Java is not standard
 _OPSYS_HAS_MANZ=	no		# no MANZ for gzipping of man pages
-_OPSYS_HAS_OSSAUDIO=	no		# libossaudio is available
-_OPSYS_PERL_REQD=		# no base version of perl required
 _OPSYS_PTHREAD_AUTO=	no		# -lpthread needed for pthreads
 _OPSYS_SHLIB_TYPE=	ELF		# shared lib type
 _PATCH_CAN_BACKUP=	yes		# native patch(1) can make backups
@@ -66,3 +64,6 @@ _OPSYS_CAN_CHECK_SHLIBS=	no # can't use readelf in check/bsd.check-vars.mk
 # to avoid a test required by the libtool script that takes forever.
 # FIXME: Adjust to work on this system and enable the lines below.
 #_OPSYS_MAX_CMDLEN_CMD=	/sbin/sysctl -n kern.argmax
+
+_OPSYS_PREFER.curses?=	pkgsrc
+_OPSYS_PREFER.termcap?=	pkgsrc

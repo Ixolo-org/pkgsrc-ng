@@ -1,14 +1,15 @@
-# $NetBSD: Makefile,v 1.43 2016/08/01 14:23:57 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.138 2026/09/02 19:04:10 wiz Exp $
 
-DISTNAME=	pdf2djvu-0.9.4
-PKGREVISION=	3
+DISTNAME=	pdf2djvu-0.9.19
+PKGREVISION=	17
 CATEGORIES=	print
-MASTER_SITES=	https://bitbucket.org/jwilk/pdf2djvu/downloads/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=jwilk/}
+GITHUB_PROJECT=	pdf2djvu
+GITHUB_RELEASE=	${PKGVERSION_NOREV}
 EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	ryoon@NetBSD.org
-HOMEPAGE=	http://jwilk.net/software/pdf2djvu
+HOMEPAGE=	https://jwilk.net/software/pdf2djvu
 COMMENT=	Creates DjVu files from PDF files
 LICENSE=	gnu-gpl-v2
 
@@ -18,11 +19,18 @@ WRKSRC=			${WRKDIR}/${PKGNAME_NOREV}
 GNU_CONFIGURE=		yes
 USE_PKGLOCALEDIR=	yes
 USE_LANGUAGES=		c++
+USE_CXX_FEATURES=	c++20
+FORCE_CXX_STD=		c++20 # For poppler-24.10.0
+
 USE_TOOLS+=		pkg-config gmake intltool msgfmt xgettext
+
 CONFIGURE_ARGS+=	--localedir=${PREFIX}/${PKGLOCALEDIR}/locale
 
-.include "../../graphics/djvulibre-lib/buildlink3.mk"
-.include "../../print/poppler/buildlink3.mk"
-.include "../../print/poppler-includes/buildlink3.mk"
+CFLAGS+=		-fno-permissive
+
+.include "../../converters/libiconv/buildlink3.mk"
 .include "../../graphics/GraphicsMagick/buildlink3.mk"
+.include "../../graphics/djvulibre-lib/buildlink3.mk"
+.include "../../print/poppler-includes/buildlink3.mk"
+.include "../../print/poppler/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

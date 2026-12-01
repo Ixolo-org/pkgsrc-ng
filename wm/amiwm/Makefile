@@ -1,44 +1,40 @@
-# $NetBSD: Makefile,v 1.31 2015/02/28 23:46:35 joerg Exp $
-#
+# $NetBSD: Makefile,v 1.37 2024/01/14 15:56:01 rillig Exp $
 
-DISTNAME=	amiwm0.20pl48
-PKGNAME=	amiwm-0.20p48
-PKGREVISION=	3
-CATEGORIES=	x11 wm
+DISTNAME=	amiwm0.22pl2
+PKGNAME=	amiwm-0.22pl2
+PKGREVISION=	1
+CATEGORIES=	wm x11
 MASTER_SITES=	ftp://ftp.lysator.liu.se/pub/X11/wm/amiwm/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.lysator.liu.se/~marcus/amiwm.html
+HOMEPAGE=	https://www.lysator.liu.se/~marcus/amiwm.html
 COMMENT=	X window manager with Amiga look and feel
 LICENSE=	amiwm-license
 
-RESTRICTED=	Distribution limited to non-commercial purposes, unmodified binaries only.
+RESTRICTED=		Distribution limited to non-commercial purposes, unmodified source only.
+NO_BIN_ON_CDROM=	${RESTRICTED}
 NO_BIN_ON_FTP=		${RESTRICTED}
 NO_SRC_ON_CDROM=	${RESTRICTED}
-NO_BIN_ON_CDROM=	${RESTRICTED}
-
-# Extensive use of 32-bit values to hold pointers
-BROKEN_ON_PLATFORM+=	${LP64PLATFORMS}
 
 USE_TOOLS+=	ksh:run yacc lex
 REPLACE_KSH=	Xsession.in Xsession2.in
 
-.include "../../mk/bsd.prefs.mk"
-
 GNU_CONFIGURE=	yes
-CFLAGS+=	-DHAVE_X11_EXTENSIONS_SHAPE_H=1
-CFLAGS+=	-O
-CONFIGURE_ENV+=	CFLAGS=${CFLAGS:M*:Q}
-CONFIGURE_ENV+=	X_PRE_LIBS=${X_PRE_LIBS:Q}
-CONFIGURE_ENV+=	X_EXTRA_LIBS=-lXt
-
-X_PRE_LIBS=	${COMPILER_RPATH_FLAG}${X11BASE}/lib -L${X11BASE}/lib
-
-INSTALLATION_DIRS=	bin
+MAKE_JOBS_SAFE=	no
 
 INSTALL_MAKE_FLAGS+=	prefix=${DESTDIR}${PREFIX} \
 			mandir=${DESTDIR}${PREFIX}/${PKGMANDIR}
 
+SUBST_CLASSES+=		destdir
+SUBST_STAGE.destdir=	post-install
+SUBST_FILES.destdir=	${DESTDIR}${PREFIX}/lib/amiwm/Xinitrc \
+			${DESTDIR}${PREFIX}/lib/amiwm/Xsession \
+			${DESTDIR}${PREFIX}/lib/amiwm/Xsession2
+SUBST_SED.destdir=	-e 's|${DESTDIR}${PREFIX}|${PREFIX}|g'
+
+.include "../../x11/libICE/buildlink3.mk"
+.include "../../x11/libSM/buildlink3.mk"
 .include "../../x11/libXext/buildlink3.mk"
 .include "../../x11/libXmu/buildlink3.mk"
+.include "../../x11/libX11/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

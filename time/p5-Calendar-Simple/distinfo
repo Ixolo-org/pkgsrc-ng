@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/02 23:31:38 agc Exp $
+$NetBSD: distinfo,v 1.11 2024/08/11 01:54:53 wen Exp $
 
-SHA1 (Calendar-Simple-1.21.tar.gz) = a61ad8b1c9032862598b0d3987905c276e1ef6c6
-RMD160 (Calendar-Simple-1.21.tar.gz) = 069a3791321272dbb7d414ac8ef7fd9eba707817
-SHA512 (Calendar-Simple-1.21.tar.gz) = 29ec836e774c5d3879c309eb58fdedddb12b146b382ed3c3cf014b602dd31edc7f4eff8929bd485968fa328931a589b4bde5cd87c3456b5665480ed51466252b
-Size (Calendar-Simple-1.21.tar.gz) = 7007 bytes
+BLAKE2s (Calendar-Simple-v2.1.0.tar.gz) = e25044358c30c7b1e1a3470a672df5cd56d60932c9753eaf6fe9419af3e91774
+SHA512 (Calendar-Simple-v2.1.0.tar.gz) = 4d3665c505b5ef39e675f0ced0002d3510b48a6183f6c74f99e33c968d5934cb32967946216b51336f28bb4ee129685d0a90850d22b520767a26b9b5fbf6e012
+Size (Calendar-Simple-v2.1.0.tar.gz) = 7413 bytes

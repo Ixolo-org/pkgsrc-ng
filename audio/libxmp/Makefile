@@ -1,16 +1,17 @@
-# $NetBSD: Makefile,v 1.10 2016/02/25 10:15:45 jperkin Exp $
+# $NetBSD: Makefile,v 1.18 2026/06/30 16:27:52 adam Exp $
 
-DISTNAME=	libxmp-4.3.11
+DISTNAME=	libxmp-4.7.0
 CATEGORIES=	audio
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=xmp/}
 
 MAINTAINER=	rxg@NetBSD.org
-HOMEPAGE=	http://xmp.sourceforge.net/
+HOMEPAGE=	https://xmp.sourceforge.net/
 COMMENT=	Player for many different Amiga and PC module formats
 LICENSE=	gnu-gpl-v2
 
-USE_TOOLS+=		gmake pkg-config
-GNU_CONFIGURE=		yes
+USE_TOOLS+=	gmake
+GNU_CONFIGURE=	yes
+TEST_TARGET=	check
 
 INSTALLATION_DIRS=	bin lib
 INSTALL_MAKE_FLAGS+=	INSTALL=${INSTALL:Q}

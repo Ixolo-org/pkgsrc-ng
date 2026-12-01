@@ -1,37 +1,41 @@
-# $NetBSD: Makefile,v 1.34 2016/08/28 15:48:29 wiz Exp $
+# $NetBSD: Makefile,v 1.122 2026/08/25 10:50:00 wiz Exp $
 
-DISTNAME=	Cython-0.24
-PKGNAME=	${PYPKGPREFIX}-${DISTNAME:S/Cy/cy/}
-CATEGORIES=	lang python
-MASTER_SITES=	${MASTER_SITE_PYPI:=c/cython/}
+DISTNAME=	cython-3.3.0
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
+PKGREVISION=	1
+CATEGORIES=	devel python
+MASTER_SITES=	${MASTER_SITE_PYPI:=C/Cython/}
 
-MAINTAINER=	jihbed.research@gmail.com
-HOMEPAGE=	http://cython.org/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://cython.org/
 COMMENT=	C-Extensions for Python
-LICENSE=	apache-1.1
+LICENSE=	apache-2.0
 
-USE_LANGUAGES=	c
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+TEST_DEPENDS+=	${PYPKGPREFIX}-numpy-[0-9]*:../../math/py-numpy
 
-PLIST_VARS=	cygdb
-
-REPLACE_PYTHON+=	Cython/Build/Cythonize.py
 REPLACE_PYTHON+=	Cython/Debugger/Cygdb.py
 REPLACE_PYTHON+=	Cython/Debugger/libpython.py
 REPLACE_PYTHON+=	cython.py
 
-# for test only
-#USE_LANGUAGES+= c++
-do-test:
-	(cd ${WRKSRC} && ${PYTHONBIN} runtests.py)
+PY_RENAME_BINARIES=	cython cythonize cygdb
 
-post-install:
-	cd ${DESTDIR}${PREFIX}/bin && \
-		${MV} cython cython${PYVERSSUFFIX} && \
-		${MV} cythonize cythonize${PYVERSSUFFIX} && \
-		${MV} cygdb cygdb${PYVERSSUFFIX}
+PYTHON_VERSIONS_INCOMPATIBLE=	310 311
+
+USE_CC_FEATURES=	c99
+# error: 'for' loop initial declarations are only allowed in C99 mode
+FORCE_C_STD+=		c99
+
+# as of 3.3.0
+# 13 failed, 859 passed, 13 skipped, 3 warnings
+
+# remove tests that are so broken they break collecting the other tests
+pre-test:
+	${RM} -f ${WRKSRC}/Cython/Debugger/Tests/test_libcython_in_gdb.py
+	${RM} -f ${WRKSRC}/Cython/Debugger/Tests/test_libpython_in_gdb.py
+	${RM} -f ${WRKSRC}/docs/examples/tutorial/clibraries/test_queue.py
+	${RM} -f ${WRKSRC}/pyximport/test/test_reload.py
 
 .include "../../lang/python/application.mk"
-.include "../../lang/python/egg.mk"
-# for test only
-#.include "../../math/py-numpy/buildlink3.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

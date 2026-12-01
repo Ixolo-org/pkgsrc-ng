@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.2 2016/01/27 10:53:21 markd Exp $
+# $NetBSD: Makefile,v 1.4 2019/12/06 20:19:33 markd Exp $
 
 DISTNAME=	euler
 PKGNAME=	tex-${DISTNAME}-2.5
@@ -8,8 +8,8 @@ MAINTAINER=	minskim@NetBSD.org
 COMMENT=	Use AMS Euler fonts for math
 LICENSE=	lppl-1.3c
 
-CONFLICTS+=	teTeX-texmf<3.0nb29
 DEPENDS+=	tex-latex-bin>=2010:../../print/tex-latex-bin
 
+TEXLIVE_UNVERSIONED=	yes
 .include "../../print/texlive/package.mk"
 .include "../../mk/bsd.pkg.mk"

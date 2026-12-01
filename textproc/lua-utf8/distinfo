@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2023/02/01 12:32:33 nia Exp $
+
+BLAKE2s (lua-utf8-0.1.5.tar.gz) = 2ee6bd36ff2f4189c91b0677836f28a426ce34841f1bfabcec76ee1fe0090e6f
+SHA512 (lua-utf8-0.1.5.tar.gz) = 2f7f1e80c27012d2ebcf3da8e9367f00dda9f7b1a7d4adee265ee37ab12a78ef7c94930945e88f060f0ec4186174dd87af80a50917d3b22a71c84f67b0df12d0
+Size (lua-utf8-0.1.5.tar.gz) = 47986 bytes

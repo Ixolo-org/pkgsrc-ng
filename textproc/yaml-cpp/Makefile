@@ -1,27 +1,22 @@
-# $NetBSD: Makefile,v 1.4 2016/09/23 08:39:53 roy Exp $
-#
+# $NetBSD: Makefile,v 1.14 2026/02/05 08:32:58 adam Exp $
 
-DISTNAME=	yaml-cpp-0.5.3
+DISTNAME=	yaml-cpp-0.9.0
 CATEGORIES=	textproc
 MASTER_SITES=	${MASTER_SITE_GITHUB:=jbeder/}
+GITHUB_TAG=	${PKGNAME_NOREV}
+EXTRACT_USING=	bsdtar
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	https://github.com/jbeder/yaml-cpp/
+HOMEPAGE=	https://github.com/jbeder/yaml-cpp
 COMMENT=	YAML parser and emitter for C++
 LICENSE=	mit
 
-GITHUB_TAG=	${DISTNAME}
-
-EXTRACT_USING=		bsdtar
-USE_CMAKE=		yes
+USE_CXX_FEATURES=	c++11
 USE_LANGUAGES=		c c++
-
-CMAKE_ARGS+=		-DBUILD_SHARED_LIBS=ON
-
 PKGCONFIG_OVERRIDE+=	yaml-cpp.pc.cmake
 
-TEST_ENV+=	LD_LIBRARY_PATH=${WRKSRC}
-TEST_TARGET=	test
+CMAKE_CONFIGURE_ARGS+=	-DYAML_BUILD_SHARED_LIBS=ON
+CMAKE_CONFIGURE_ARGS+=	-DYAML_CPP_BUILD_TESTS=OFF # issue 539
 
-.include "../../devel/boost-headers/buildlink3.mk"
+.include "../../devel/cmake/build.mk"
 .include "../../mk/bsd.pkg.mk"

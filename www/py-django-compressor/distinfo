@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2025/11/11 10:48:51 adam Exp $
+
+BLAKE2s (django_compressor-4.6.0.tar.gz) = 2112d6127d6a71556a99492e35bb9a9f468b49a190b1e9f03f0fe2e3057e3195
+SHA512 (django_compressor-4.6.0.tar.gz) = 5bb5fc01b3beb022623b6409f710640eb51196349c0268c1d85239ce2c6a8889761c3efb16e9cc4e7b1d6bdd7f3a16ea8abf4ba9083a03500bcd10344457e0a2
+Size (django_compressor-4.6.0.tar.gz) = 99735 bytes

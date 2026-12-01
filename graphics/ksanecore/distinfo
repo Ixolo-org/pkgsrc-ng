@@ -1,0 +1,6 @@
+$NetBSD: distinfo,v 1.5 2026/09/06 11:02:53 markd Exp $
+
+BLAKE2s (ksanecore-26.08.0.tar.xz) = 7d1a97475217684a8cb44d0bc9b89bbfa11bd3484dbcf925869e649a1eedbfb3
+SHA512 (ksanecore-26.08.0.tar.xz) = 3cb46325989d285440576277f170ced91299c15223eb4ad73cf00dafdd4d757c8d997e743f5fc00fd80ae1baae8f5e557a68fa9fbb51be274673b9110d1352eb
+Size (ksanecore-26.08.0.tar.xz) = 57752 bytes
+SHA1 (patch-src_options_baseoption.cpp) = 2402e18faa2bfda9c926416387355a08e2b7b3c3

@@ -1,9 +1,9 @@
-# $NetBSD: Makefile,v 1.20 2016/07/09 06:38:53 wiz Exp $
+# $NetBSD: Makefile,v 1.25 2022/06/28 11:35:33 wiz Exp $
 #
 
 DISTNAME=		yup-r1-rel
 PKGNAME=		yup-1.0
-PKGREVISION=		5
+PKGREVISION=		10
 CATEGORIES=		print
 MASTER_SITES=		# http://redback.spyda.net/~mjch/yup/
 EXTRACT_SUFX=		.tgz

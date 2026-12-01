@@ -1,14 +1,16 @@
-# $NetBSD: Makefile,v 1.12 2016/05/05 11:45:40 jaapb Exp $
+# $NetBSD: Makefile,v 1.27 2026/08/03 13:12:28 wiz Exp $
 
 DISTNAME=	pict-4.1
-PKGREVISION=	8
+PKGREVISION=	20
 CATEGORIES=	lang
 MASTER_SITES=	http://www.cis.upenn.edu/~bcpierce/papers/pict/pict-4.1/
 
-MAINTAINER=	dholland@NetBSD.org
-HOMEPAGE=	http://www.cis.upenn.edu/~bcpierce/papers/pict/Html/Pict.html
-COMMENT=	Concurrent language based on Milner's pi calculus
+PATCH_SITES=		http://www.NetBSD.org/~dholland/patchkits/pict/
+PATCHFILES=		pict-jumbo-patch-20180316.gz
 
+MAINTAINER=	dholland@NetBSD.org
+HOMEPAGE=	https://www.cis.upenn.edu/~bcpierce/papers/pict/Html/Pict.html
+COMMENT=	Concurrent language based on Milner's pi calculus
 LICENSE=	gnu-gpl-v2
 
 MAKE_JOBS_SAFE=		no
@@ -21,9 +23,14 @@ MAKE_ENV+=		X11INCLUDE=${X11BASE}/include \
 
 TEST_TARGET=	test
 
+.include "../../lang/ocaml/ocaml.mk"
+
+.if !empty(OCAML_USE_OPT_COMPILER:Myes)
+MAKE_ENV+=		OCAMLOPT=yes
+.endif
+
 post-install:
 	${INSTALL_DATA} ${WRKSRC}/Doc/*.ps ${DESTDIR}${PREFIX}/share/doc/pict/
 
-.include "../../lang/ocaml/buildlink3.mk"
 .include "../../x11/libX11/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

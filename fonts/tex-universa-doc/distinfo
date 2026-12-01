@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 20:45:21 agc Exp $
+$NetBSD: distinfo,v 1.5 2021/10/26 10:28:34 nia Exp $
 
-SHA1 (tex-universa-15878/universa.doc.tar.xz) = c4fbb227297a509a15a668f232ccda2e565f114c
-RMD160 (tex-universa-15878/universa.doc.tar.xz) = 1c718f66c72b43aece2e2bad369d560bff8aa914
-SHA512 (tex-universa-15878/universa.doc.tar.xz) = 9e67dcc7ea516765e0a9ba8605748085d9b005d157da7ed6a26cd09fc376feb128ff65a5b332f2487ed07d4418e592292af01a2483b3005bc46ffc126959ed8c
-Size (tex-universa-15878/universa.doc.tar.xz) = 10752 bytes
+BLAKE2s (universa.doc.r51984.tar.xz) = d422a81a0cda0ab9f0bf3d78c5e1d7fea4fb2986f7d5e7ab46e2ba8dbd15a33f
+SHA512 (universa.doc.r51984.tar.xz) = 3d5ae6da093d5671b369f7db4920baab6fea25e58e11926e2fffaedf1b0699885005f3d0158eb2a6afea9ac4f08ec63c577e99da7cbb75e33727f9a97c8157cd
+Size (universa.doc.r51984.tar.xz) = 595332 bytes

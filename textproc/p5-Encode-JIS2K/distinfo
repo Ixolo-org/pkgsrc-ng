@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2024/01/07 12:47:31 wen Exp $
+
+BLAKE2s (Encode-JIS2K-0.05.tar.gz) = e2f8ff57768ad1e4a0b31ce49149db37fdbbdcfbb774a2ad8c9f09cdd91a12d8
+SHA512 (Encode-JIS2K-0.05.tar.gz) = 967849b89f7ece6488ceb7ea394a6f4c1659f8d62939b3cf6e9ba8ec8328ba7c180194dcef534450af0f110c786e67489d39f914e015330d16cd4414e3440afe
+Size (Encode-JIS2K-0.05.tar.gz) = 416222 bytes

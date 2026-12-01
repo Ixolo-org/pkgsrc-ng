@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.18 2012/10/06 11:55:00 asau Exp $
+# $NetBSD: Makefile,v 1.23 2026/08/03 13:12:26 wiz Exp $
 
 DISTNAME=	xemeraldia-0.3
 PKGNAME=	xemeraldia-0.31
 PKGREVISION=	6
 CATEGORIES=	games
-MASTER_SITES=	ftp://ftp.lab.kdd.co.jp/Usenet/fj.sources/1995/mar/
+#MASTER_SITES=	ftp://ftp.lab.kdd.co.jp/Usenet/fj.sources/1995/mar/
 
-PATCH_SITES=	ftp://ftp.lab.kdd.co.jp/Usenet/fj.sources/1995/apr/
-PATCHFILES=	xemeraldia-0.3to0.31.patch.gz
-PATCH_DIST_STRIP=	-p1
+#PATCH_SITES=		ftp://ftp.lab.kdd.co.jp/Usenet/fj.sources/1995/apr/
+PATCHFILES=		xemeraldia-0.3to0.31.patch.gz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 COMMENT=	Game of breaking blocks
@@ -17,12 +16,12 @@ USE_IMAKE=	yes
 BUILD_TARGET=	xemeraldia
 
 GAMES_DIR=	share/games
-MAKE_ENV+=	GAMES_DIR=${GAMES_DIR:Q}
-PLIST_SUBST=	GAMES_DIR=${GAMES_DIR:Q}
+MAKE_ENV+=	GAMES_DIR=${GAMES_DIR}
+PLIST_SUBST=	GAMES_DIR=${GAMES_DIR}
 
 SETGIDGAME=	yes
 
-SPECIAL_PERMS+=	bin/xemeraldia ${SETGID_GAMES_PERMS}
+SPECIAL_PERMS+=		bin/xemeraldia ${SETGID_GAMES_PERMS}
 CONF_FILES_PERMS+=	/dev/null ${PREFIX}/${GAMES_DIR}/xemeraldia/xemeraldia.scores \
 			${GAMES_USER} ${GAMES_GROUP} ${GAMEMODE}
 

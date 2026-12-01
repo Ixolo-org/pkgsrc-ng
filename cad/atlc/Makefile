@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.14 2012/10/08 13:25:11 asau Exp $
+# $NetBSD: Makefile,v 1.19 2025/11/17 11:00:25 wiz Exp $
 #
 
 DISTNAME=	atlc-4.6.0
@@ -6,8 +6,8 @@ PKGREVISION=	1
 CATEGORIES=	cad
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=atlc/}
 
-MAINTAINER=	dmcmahill@NetBSD.org
-HOMEPAGE=	http://atlc.sourceforge.net/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://atlc.sourceforge.net/
 COMMENT=	Calculates the impedance of arbitrary cross section transmission lines
 
 MAKE_JOBS_SAFE=		no
@@ -16,7 +16,7 @@ GNU_CONFIGURE=	YES
 # note:  the check target builds some of the
 # example files which get installed.
 BUILD_TARGET=	all check
-TEST_DIRS=	${WRKSRC}
+TEST_DIRS=	.
 TEST_TARGET=	check
 
 INSTALLATION_DIRS=	share/examples/atlc

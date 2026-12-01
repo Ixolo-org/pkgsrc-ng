@@ -1,15 +1,15 @@
-$NetBSD: patch-configure,v 1.1 2015/12/21 06:46:04 dbj Exp $
+$NetBSD: patch-configure,v 1.8 2021/02/10 11:55:22 nia Exp $
 
-Recognize solaris, dragonfly, and darwin.
+Shell portability.
 
---- configure.orig	2015-04-22 14:11:11.000000000 +0000
+--- configure.orig	2021-01-24 13:41:01.000000000 +0000
 +++ configure
-@@ -497,7 +497,7 @@ else
- 	echo_n "Checking hosttype... "
- 	echo $_host_os
- 	case $_host_os in
--		linux* | openbsd* | freebsd* | kfreebsd* | netbsd* | bsd* | gnu0.* | sunos* | hpux* | beos*)
-+		linux* | openbsd* | freebsd* | kfreebsd* | netbsd* | bsd* | gnu0.* | sunos* | hpux* | beos* | solaris* | dragonfly* | darwin*)
- 			DEFINES="$DEFINES -DUNIX"
- 			_host_os=unix
+@@ -804,7 +804,7 @@ case $_host_os in
+ 			DEFINES="$DEFINES -DBSPF_UNIX -DMACOS_KEYS"
+ 			MODULES="$MODULES $SRC/unix"
+ 			INCLUDES="$INCLUDES -I$SRC/unix"
+-			if test "$have_clang" == yes; then
++			if test "$have_clang" = yes; then
+ 				CXXFLAGS="$CXXFLAGS -Wno-poison-system-directories"
+ 			fi
  			;;

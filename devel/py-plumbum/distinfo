@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.14 2026/07/22 12:56:39 adam Exp $
+
+BLAKE2s (plumbum-2.0.2.tar.gz) = fbde0e0f3e2278039f7422b8b437f28503965fa959a96ae18af3bafd3c9c6fcf
+SHA512 (plumbum-2.0.2.tar.gz) = 49a4234ddc6e94289dff23ee0186dffb87b10500c30ebf2cf9867ff9487ba08a19e12dce5e0740ddb90aebe9f42f7283f4cd8aabaa79d95fcb969bce0dc8de24
+Size (plumbum-2.0.2.tar.gz) = 390799 bytes

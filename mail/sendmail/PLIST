@@ -1,4 +1,4 @@
-@comment $NetBSD: PLIST,v 1.24 2015/07/11 10:08:32 jnemeth Exp $
+@comment $NetBSD: PLIST,v 1.28 2026/03/02 07:39:29 jnemeth Exp $
 bin/hoststat
 bin/mailq
 bin/newaliases
@@ -101,12 +101,16 @@ share/sendmail/feature/bestmx_is_local.m4
 share/sendmail/feature/bitdomain.m4
 share/sendmail/feature/blacklist_recipients.m4
 share/sendmail/feature/block_bad_helo.m4
+share/sendmail/feature/blocklist_recipients.m4
+share/sendmail/feature/check_cert_altnames.m4
+share/sendmail/feature/check_other.m4
 share/sendmail/feature/compat_check.m4
 share/sendmail/feature/conncontrol.m4
 share/sendmail/feature/delay_checks.m4
 share/sendmail/feature/dnsbl.m4
 share/sendmail/feature/domaintable.m4
 share/sendmail/feature/enhdnsbl.m4
+share/sendmail/feature/fips3.m4
 share/sendmail/feature/generics_entire_domain.m4
 share/sendmail/feature/genericstable.m4
 share/sendmail/feature/greet_pause.m4
@@ -141,8 +145,11 @@ share/sendmail/feature/relay_hosts_only.m4
 share/sendmail/feature/relay_local_from.m4
 share/sendmail/feature/relay_mail_from.m4
 share/sendmail/feature/require_rdns.m4
+share/sendmail/feature/same_domain_only.m4
 share/sendmail/feature/smrsh.m4
 share/sendmail/feature/stickyhost.m4
+share/sendmail/feature/sts.m4
+share/sendmail/feature/tls_failures.m4
 share/sendmail/feature/tls_session_features.m4
 share/sendmail/feature/use_client_ptr.m4
 share/sendmail/feature/use_ct_file.m4

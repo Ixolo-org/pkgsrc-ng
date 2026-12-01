@@ -1,0 +1,15 @@
+$NetBSD: patch-launcher_lib_innoextract_CMakeLists.txt,v 1.2 2025/10/16 20:21:55 adam Exp $
+
+Fix typo.
+
+--- launcher/lib/innoextract/CMakeLists.txt.orig	2025-08-17 14:23:54.000000000 +0000
++++ launcher/lib/innoextract/CMakeLists.txt
+@@ -173,7 +173,7 @@ if(Boost_MAJOR_VERSION EQUAL 1 AND Boost
+ endif()
+ list(APPEND LIBRARIES ${Boost_LIBRARIES})
+ link_directories(${Boost_LIBRARY_DIRS})
+-include_directories(SYSTEM ${Boost_INCLUDE_DIR})
++include_directories(SYSTEM ${Boost_INCLUDE_DIRS})
+ if(NOT Boost_VERSION_MACRO)
+ 	# CMP0093 changed Boost_VERSION to x.y.z format and provide the old format in Boost_VERSION_MACRO
+ 	set(Boost_VERSION_MACRO ${Boost_VERSION})

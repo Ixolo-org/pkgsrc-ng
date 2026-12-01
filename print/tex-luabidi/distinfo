@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2024/02/04 10:19:31 markd Exp $
+
+BLAKE2s (luabidi.r68432.tar.xz) = 6c4636472a629b9920557cb6bf45a81de03ad9eddb5474e75ca2c45b0a53c80e
+SHA512 (luabidi.r68432.tar.xz) = 10a304c8844ad7b8f5e1832d59e678599f503c1eda38e1a1e29438abf6304fc44d8d4235e1308d661fa0879494c1779b7110853305b645ff1d2d35cf575bf07f
+Size (luabidi.r68432.tar.xz) = 2748 bytes

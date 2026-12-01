@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.7 2016/05/18 11:42:15 mef Exp $
+$NetBSD: distinfo,v 1.15 2025/07/13 21:20:36 wiz Exp $
 
-SHA1 (Test-Differences-0.64.tar.gz) = f8dba7e8cdd0021a9c8b506349824413032a44cb
-RMD160 (Test-Differences-0.64.tar.gz) = 0fed75879a6b144d0afad15f755c9aa7609247f3
-SHA512 (Test-Differences-0.64.tar.gz) = 118a4b8e3f61f64d6676c82913bb605a843a408f3fc5d960b40cc86f10423380a203b2a5604e15ba8d4e0cff96af88b551fba1c7aa2ada3c0ef408a27ee5f069
-Size (Test-Differences-0.64.tar.gz) = 12577 bytes
+BLAKE2s (Test-Differences-0.72.tar.gz) = 3152c6cc79b17a8fc063ddd8915644b27719724fbb6ee0aa7bcceaaf9e07b3e4
+SHA512 (Test-Differences-0.72.tar.gz) = 0fb85d3a92c7db381338b935da6b617877fb2179a9a1693d981632c594aa680c49ab5119b08021186a70b3a97f9190b27fc656601439d67ac055489728fdba7d
+Size (Test-Differences-0.72.tar.gz) = 15469 bytes

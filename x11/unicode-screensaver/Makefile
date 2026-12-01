@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.8 2013/08/10 12:47:53 shattered Exp $
-#
+# $NetBSD: Makefile,v 1.15 2023/11/12 13:24:31 wiz Exp $
 
-DISTNAME=	unicode-screensaver-0.4
+DISTNAME=	unicode-screensaver-0.5
+PKGREVISION=	5
 CATEGORIES=	x11
 MASTER_SITES=	http://www.joachim-breitner.de/archive/unicode-screensaver/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.joachim-breitner.de/projects#unicode-screensaver
+HOMEPAGE=	https://www.joachim-breitner.de/projects#unicode-screensaver
 COMMENT=	Screensaver that repeatedly randomly picks an unicode character
 
 GNU_CONFIGURE=	yes
@@ -23,5 +23,5 @@ post-install:
 .include "../../x11/libXmu/buildlink3.mk"
 .include "../../x11/libXt/buildlink3.mk"
 .include "../../x11/libXft/buildlink3.mk"
-.include "../../x11/xextproto/buildlink3.mk"
+.include "../../x11/xorgproto/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

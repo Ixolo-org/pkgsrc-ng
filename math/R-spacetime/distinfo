@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2015/11/03 23:33:30 agc Exp $
+$NetBSD: distinfo,v 1.12 2024/11/03 02:36:10 mef Exp $
 
-SHA1 (R/spacetime_1.1-4.tar.gz) = 495aaf322c6cc43d82292ac0fc093d14a1c02173
-RMD160 (R/spacetime_1.1-4.tar.gz) = 1a59a4e6e1e47c044e9456be7660e51d01c7c6f8
-SHA512 (R/spacetime_1.1-4.tar.gz) = ba6e185f4d506d5e734bb41dadc5bb1a779bf9bd7f00b9c4dfb8dd5ed780f3ec8f978ce019628266e9117665855c85244168ef14e068217e18ac4efed6f124f5
-Size (R/spacetime_1.1-4.tar.gz) = 3013768 bytes
+BLAKE2s (R/spacetime_1.3-2.tar.gz) = 0f6c0c2c67db09092319ac16ff00636a80820e9e0ce15dee5b445e966f018506
+SHA512 (R/spacetime_1.3-2.tar.gz) = 4f6ac2d8dfe3783dd1d21bd8c7a7b46a90188016de3df86fd68b984262465ffa92c2c8829ad80713c40e004c375ec345b1aac264155c94311aaae9abee21235c
+Size (R/spacetime_1.3-2.tar.gz) = 2499973 bytes

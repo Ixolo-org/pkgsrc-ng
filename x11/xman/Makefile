@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.17 2016/02/26 11:27:22 jperkin Exp $
+# $NetBSD: Makefile,v 1.22 2024/04/03 21:20:18 wiz Exp $
 
-DISTNAME=		xman-1.1.4
+DISTNAME=		xman-1.2.0
 CATEGORIES=		x11
 MASTER_SITES=		${MASTER_SITE_XORG:=app/}
-EXTRACT_SUFX=		.tar.bz2
+EXTRACT_SUFX=		.tar.xz
 
-MAINTAINER=		joerg@NetBSD.org
-HOMEPAGE=		http://xorg.freedesktop.org/
+MAINTAINER=		pkgsrc-users@NetBSD.org
+HOMEPAGE=		https://xorg.freedesktop.org/
 COMMENT=		Manual page browser
 
 GNU_CONFIGURE=		yes

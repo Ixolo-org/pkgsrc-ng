@@ -1,0 +1,24 @@
+$NetBSD: patch-CMakeLists.txt,v 1.2 2026/05/07 17:16:19 adam Exp $
+
+On Dawrin, don't make application bundle.
+
+--- CMakeLists.txt.orig	2026-03-01 04:17:00.000000000 +0000
++++ CMakeLists.txt
+@@ -586,7 +586,7 @@ if(WIN32) # on Win everything goes into
+ 	set(BIN_DIR "." CACHE STRING "Where to install binaries")
+ 	set(LIB_DIR "." CACHE STRING "Where to install main library")
+ 	set(DATA_DIR "." CACHE STRING "Where to install data files")
+-elseif(APPLE)
++elseif(FALSE)
+ 	# includes lib path which determines where to install shared libraries (either /lib or /lib64)
+ 	include(GNUInstallDirs)
+ 
+@@ -847,7 +847,7 @@ if(WIN32)
+ 	if(NOT (${CMAKE_CROSSCOMPILING}))
+ 		add_subdirectory(win)
+ 	endif()
+-elseif(MACOS AND NOT ENABLE_MONOLITHIC_INSTALL)
++elseif(FALSE)
+ 	set(CPACK_MONOLITHIC_INSTALL 1)
+ 	set(CPACK_GENERATOR "DragNDrop")
+ 	set(CPACK_DMG_BACKGROUND_IMAGE "${CMAKE_SOURCE_DIR}/osx/dmg_background.png")

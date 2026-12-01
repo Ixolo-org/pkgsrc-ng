@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2024/05/01 07:17:48 pho Exp $
+
+BLAKE2s (concurrent-output-1.10.21.tar.gz) = aa56b0403e653fcb47d154c6a7fb92c55936326b0b1a4668cc65bbf07ab73292
+SHA512 (concurrent-output-1.10.21.tar.gz) = 86d1ba10d0eabad54cffbc7d98ced86b7b367764035eb25feea1c2f6f6379df3bbc5b292af38a841996c97c9984a8f6d6a42f5edc9f9adf2033abfe02d0bbbc6
+Size (concurrent-output-1.10.21.tar.gz) = 23875 bytes

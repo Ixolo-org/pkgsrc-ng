@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 20:44:54 agc Exp $
+$NetBSD: distinfo,v 1.5 2021/10/26 10:27:49 nia Exp $
 
-SHA1 (tex-droid-23912/droid.tar.xz) = ef07f2bfa07bfe9ff05238a4c290e001d1735717
-RMD160 (tex-droid-23912/droid.tar.xz) = 36d9527cee979421e45e8ad179ca9e95bcb9781c
-SHA512 (tex-droid-23912/droid.tar.xz) = a653bdcf3572f736f5b228404b1740abcf679264ef2e03236c2704397b305b07bd55360afdd2f829e504477b5aaee35fb998acfaf4c07a30895dd6c59f438ef5
-Size (tex-droid-23912/droid.tar.xz) = 1658648 bytes
+BLAKE2s (tex-droid-51468/droid.tar.xz) = 710950ac6d05df51bb3f82e0789c11da38f0d905537bbc59f896cafc0e341937
+SHA512 (tex-droid-51468/droid.tar.xz) = e2fa1b84bde04858b16b39a559478005a6585d71ddc9879d6e54130970a1f0f6e45e584f9635f457af8143093872541dda0ad98fd647ef2af309b0d0badc813f
+Size (tex-droid-51468/droid.tar.xz) = 3195452 bytes

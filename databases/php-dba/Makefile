@@ -1,16 +1,16 @@
-# $NetBSD: Makefile,v 1.16 2012/10/02 21:25:38 asau Exp $
+# $NetBSD: Makefile,v 1.20 2025/02/08 03:10:21 taca Exp $
 
 MODNAME=		dba
+PKGREVISION=		1
 CATEGORIES+=		databases
 COMMENT=		PHP extension for DBM database access
 
-CONFLICTS=	php-dba-[0-9]*
+CONFLICTS=		php-dba-[0-9]*
 
 CONFIGURE_ARGS+=	--enable-${MODNAME}=shared
 
 CONFIGURE_ARGS+=	--with-cdb
 CONFIGURE_ARGS+=	--without-dbm
-CONFIGURE_ARGS+=	--with-inifile
 
 .if exists(/usr/include/ndbm.h)
 CONFIGURE_ARGS+=	--with-ndbm=/usr

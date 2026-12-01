@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2025/11/11 14:07:13 adam Exp $
+
+BLAKE2s (ldapdomaindump-0.10.0.tar.gz) = 7bdfe7f639c1d35eb23f28d61c967a93747538e8908f972e26200cf0aa192951
+SHA512 (ldapdomaindump-0.10.0.tar.gz) = 6503f4f00b06edae916ad897891b6238dadbaba03b2380857a386dd3b0a0daa86220aceea29d4f632032bc25c8e953614b616bb97bb4535d74a69057b6edca0f
+Size (ldapdomaindump-0.10.0.tar.gz) = 19445 bytes

@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.16 2016/06/08 19:25:11 wiz Exp $
+# $NetBSD: Makefile,v 1.29 2026/07/16 19:06:09 wiz Exp $
 
 DISTNAME=	LWP-Authen-Negotiate-0.08
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	8
+PKGREVISION=	18
 CATEGORIES=	perl5 www
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=LWP/}
 
 MAINTAINER=	markd@NetBSD.org
-HOMEPAGE=	http://perlgssapi.sourceforge.net/
+HOMEPAGE=	https://perlgssapi.sourceforge.net/
 COMMENT=	Library for enabling GSSAPI authentication in LWP
 LICENSE=	${PERL5_LICENSE}
 

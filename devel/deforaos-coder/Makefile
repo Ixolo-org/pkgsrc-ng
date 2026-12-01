@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.19 2016/08/03 10:22:37 adam Exp $
+# $NetBSD: Makefile,v 1.51 2026/09/02 19:01:23 wiz Exp $
 
-DISTNAME=	Coder-0.2.0
-PKGNAME=	deforaos-coder-0.2.0
-PKGREVISION=	3
+DISTNAME=	Coder-0.3.0
+PKGNAME=	deforaos-coder-0.3.0
+PKGREVISION=	22
 CATEGORIES=	devel
-MASTER_SITES=	http://www.defora.org/os/download/download/4420/
+MASTER_SITES=	https://ftp.defora.org/pub/DeforaOS/Apps/Desktop/src/Coder/
 
 MAINTAINER=	khorben@defora.org
-HOMEPAGE=	http://www.defora.org/
+HOMEPAGE=	https://www.defora.org/
 COMMENT=	DeforaOS Coder
 
 LICENSE=	gnu-gpl-v3
@@ -15,8 +15,8 @@ LICENSE=	gnu-gpl-v3
 USE_TOOLS+=	pkg-config
 USE_TOOLS+=	xgettext
 
-BUILD_DEPENDS+=	libxslt-[0-9]*:../../textproc/libxslt
-BUILD_DEPENDS+=	docbook-xsl-[0-9]*:../../textproc/docbook-xsl
+TOOL_DEPENDS+=	libxslt-[0-9]*:../../textproc/libxslt
+TOOL_DEPENDS+=	docbook-xsl-[0-9]*:../../textproc/docbook-xsl
 
 DEPENDS+=	modular-xorg-xephyr-[0-9]*:../../x11/modular-xorg-xephyr
 
@@ -31,10 +31,12 @@ AUTO_MKDIRS=	yes
 .if ${PKGMANDIR} != "share/man"
 post-install:
 	${MV} ${DESTDIR}${PREFIX}/share/man/html1/coder.html ${DESTDIR}${PREFIX}/${PKGMANDIR}/html1/coder.html
+	${MV} ${DESTDIR}${PREFIX}/share/man/html1/debugger.html ${DESTDIR}${PREFIX}/${PKGMANDIR}/html1/debugger.html
 	${MV} ${DESTDIR}${PREFIX}/share/man/html1/sequel.html ${DESTDIR}${PREFIX}/${PKGMANDIR}/html1/sequel.html
 	${MV} ${DESTDIR}${PREFIX}/share/man/html1/simulator.html ${DESTDIR}${PREFIX}/${PKGMANDIR}/html1/simulator.html
 	${RMDIR} ${DESTDIR}${PREFIX}/share/man/html1
 	${MV} ${DESTDIR}${PREFIX}/share/man/man1/coder.1 ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1/coder.1
+	${MV} ${DESTDIR}${PREFIX}/share/man/man1/debugger.1 ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1/debugger.1
 	${MV} ${DESTDIR}${PREFIX}/share/man/man1/sequel.1 ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1/sequel.1
 	${MV} ${DESTDIR}${PREFIX}/share/man/man1/simulator.1 ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1/simulator.1
 	${RMDIR} ${DESTDIR}${PREFIX}/share/man/man1
@@ -44,6 +46,7 @@ post-install:
 .include "../../graphics/hicolor-icon-theme/buildlink3.mk"
 .include "../../databases/deforaos-libdatabase/buildlink3.mk"
 .include "../../devel/deforaos-asm/buildlink3.mk"
+.include "../../devel/deforaos-configure/deforaos-configure.mk"
 .include "../../x11/libXtst/buildlink3.mk"
 .include "../../x11/deforaos-libdesktop/buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"

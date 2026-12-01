@@ -1,27 +1,31 @@
-# $NetBSD: Makefile,v 1.22 2016/09/16 22:36:21 wiedi Exp $
+# $NetBSD: Makefile,v 1.47 2026/09/02 19:02:09 wiz Exp $
 
-DISTNAME=	exult-1.4.9rc1
-PKGREVISION=	1
+DISTNAME=	exult-1.6
+PKGREVISION=	16
 CATEGORIES=	games
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=exult/exult-all-versions/}
 
 MAINTAINER=	nikkohigashi@gmail.com
-HOMEPAGE=	http://exult.sourceforge.net/
+HOMEPAGE=	https://exult.sourceforge.net/
 COMMENT=	Open-source Ultima 7 engine
 LICENSE=	gnu-gpl-v2
 
 GNU_CONFIGURE=	yes
 USE_LANGUAGES=	c c++
-USE_TOOLS+=	yacc
+USE_TOOLS+=	pkg-config yacc flex
 
-CFLAGS+=	-fpermissive
-LDFLAGS+=	-lz
-CONFIGURE_ARGS+=	--disable-sdltest --disable-oggtest --disable-vorbistest
+USE_CXX_FEATURES+=	c++17
+
+CONFIGURE_ARGS+=	--with-sdl=sdl2
+CONFIGURE_ARGS+=	--disable-timidity-midi
+CONFIGURE_ARGS+=	--disable-alsa
 
 .include "../../devel/zlib/buildlink3.mk"
-.include "../../devel/SDL/buildlink3.mk"
-.include "../../audio/SDL_mixer/buildlink3.mk"
+.include "../../devel/SDL2/buildlink3.mk"
+.include "../../audio/SDL2_mixer/buildlink3.mk"
+.include "../../audio/fluidsynth/buildlink3.mk"
 .include "../../graphics/freetype2/buildlink3.mk"
+.include "../../graphics/png/buildlink3.mk"
 .include "../../audio/libvorbis/buildlink3.mk"
 .include "../../multimedia/libogg/buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"

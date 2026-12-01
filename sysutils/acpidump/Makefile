@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.9 2014/02/16 01:19:32 wiedi Exp $
+# $NetBSD: Makefile,v 1.11 2025/11/14 06:54:14 pgoyette Exp $
 #
 
 DISTNAME=	pacpidump
 PKGNAME=	acpidump-20020711
 PKGREVISION=	1
 CATEGORIES=	sysutils
-MASTER_SITES=	http://people.freebsd.org/~takawata/
+MASTER_SITES=	https://people.freebsd.org/~takawata/
 
 MAINTAINER=	uebayasi@NetBSD.org
 HOMEPAGE=	${MASTER_SITES}	# Just a directory list. :-)
@@ -13,6 +13,11 @@ COMMENT=	Portable ACPI table dumper
 
 USE_TOOLS+=	gmake
 BUILD_TARGET=	# null
+
+.include "../../mk/compiler.mk"
+.if !empty(CC_VERSION:Mgcc-14.*) || !empty(CC_VERSION:Mgcc-15.*)
+CFLAGS+=	-Wno-error=implicit-function-declaration
+.endif
 
 INSTALLATION_DIRS=	bin ${PKGMANDIR}/man8
 

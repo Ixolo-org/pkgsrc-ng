@@ -1,19 +1,18 @@
-# $NetBSD: Makefile,v 1.26 2016/07/09 06:37:56 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.33 2023/07/03 13:10:39 wiz Exp $
 
 DISTNAME=	doc2html
 PKGNAME=	doc2html-3.0
-PKGREVISION=	9
+PKGREVISION=	15
 CATEGORIES=	converters
-MASTER_SITES=	http://www.htdig.org/files/contrib/parsers/
+#MASTER_SITES=	http://www.htdig.org/files/contrib/parsers/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.htdig.org/
+#HOMEPAGE=	http://www.htdig.org/
 COMMENT=	PERL external filter for htdig to convert numerous doc formats to HTML
 
 DEPENDS+=	xlhtml-[0-9]*:../../converters/xlhtml
 DEPENDS+=	rtf2html-[0-9]*:../../converters/rtf2html
-DEPENDS+=	xpdf-[0-9]*:../../print/xpdf
+DEPENDS+=	xpdf-[0-9]*:../../print/xpdf4
 DEPENDS+=	catdoc-[0-9]*:../../textproc/catdoc
 
 USE_TOOLS+=	gs:run perl:run

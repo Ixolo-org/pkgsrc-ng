@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.7 2015/11/04 02:47:00 agc Exp $
+$NetBSD: distinfo,v 1.10 2021/10/26 11:29:43 nia Exp $
 
-SHA1 (Apache-ASP-2.62.tar.gz) = d2022798e6651b5117551504e404e13f20605176
-RMD160 (Apache-ASP-2.62.tar.gz) = 37f3ed73cc71048f0b1a03ed2515879f668a6fc1
-SHA512 (Apache-ASP-2.62.tar.gz) = 4e31c76cee66fa024c59a6e1c3b698ec8ef734fc8cdb2bc7631ab0fb3527163a35ba5e73648bc2c7fd5079d1b1797bc8d58da4811ae2b1fdf80998a0b419ddb3
-Size (Apache-ASP-2.62.tar.gz) = 514687 bytes
+BLAKE2s (Apache-ASP-2.63.tar.gz) = 7136bee1e3c3365a5133e0fc5f2c7ecc1a23ed4d50f4c8387c4f1532dc6937b5
+SHA512 (Apache-ASP-2.63.tar.gz) = 492033af496a7d7dccc9052e5a85336008cb1cd55566fee6cd06f8416297ebd1b6c7b8145afa4321d8e993edb9312c4075820640e116261ab48f85c2311aeff3
+Size (Apache-ASP-2.63.tar.gz) = 513869 bytes

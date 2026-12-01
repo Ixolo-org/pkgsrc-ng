@@ -1,25 +1,18 @@
-# $NetBSD: Makefile,v 1.6 2015/09/01 04:14:55 mef Exp $
+# $NetBSD: Makefile,v 1.92 2026/09/02 19:03:01 wiz Exp $
 
 PKGNAME=	gnuradio-zeromq-${VERSION}
+PKGREVISION=	14
 COMMENT=	All of the zeromq blocks, utilities, and examples
 
-#  zmq.hpp: No such file or directory
-# https://github.com/zeromq/cppzmq.git
+.include "../../ham/gnuradio-core/Makefile.common"
 
-#GIT_REPOSITORIES=	master
-#GIT_REPO.master=	https://github.com/zeromq/cppzmq.git
-#GIT_MODULE.master=	cppzmq
-# for work around, the file is copied to files directory
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_GR_ZEROMQ=ON
+CMAKE_CONFIGURE_ARGS+=	-DZEROMQ_INCLUDE_DIRS=${PREFIX}/include
 
-.include	"../../ham/gnuradio-core/Makefile.common"
-.include	"../../ham/gnuradio-core/Nocore.mk"
+REPLACE_PYTHON+=	gr-zeromq/examples/python/*.py
+REPLACE_PYTHON+=	gr-zeromq/python/zeromq/*.py
 
-CMAKE_ARGS+=	-DENABLE_DEFAULT=False
-CMAKE_ARGS+=	-DENABLE_GR_ZEROMQ=True
-CMAKE_ARGS+=	-DZEROMQ_INCLUDE_DIRS=${PREFIX}/include
-
-post-patch:
-	${CP}	${PKGDIR}/files/zmq.hpp ${WRKSRC}/gr-zeromq/include/
-
-.include	"../../net/zeromq/buildlink3.mk"
-.include	"../../mk/bsd.pkg.mk"
+.include "../../net/zeromq/buildlink3.mk"
+.include "../../net/cppzmq/buildlink3.mk"
+.include "../../ham/gnuradio-core/buildlink3.mk"
+.include "../../mk/bsd.pkg.mk"

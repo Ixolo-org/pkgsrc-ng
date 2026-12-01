@@ -1,25 +1,25 @@
-# $NetBSD: Makefile,v 1.14 2016/08/03 10:22:39 adam Exp $
+# $NetBSD: Makefile,v 1.78 2026/09/02 19:01:40 wiz Exp $
 
-DISTNAME=	ocamlgraph-1.8.7
-PKGREVISION=	2
+DISTNAME=	ocamlgraph-1.8.8
+PKGREVISION=	52
 CATEGORIES=	devel
 MASTER_SITES=	http://ocamlgraph.lri.fr/download/
 
-MAINTAINER=	jaapb@NetBSD.org
+MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	http://ocamlgraph.lri.fr/
 COMMENT=	Graph library for OCaml
 LICENSE=	gnu-lgpl-v2.1
 
-GNU_CONFIGURE=	yes
-USE_TOOLS+=	gmake
-INSTALL_TARGET=	install-findlib
+GNU_CONFIGURE=		yes
+USE_TOOLS+=		gmake
+INSTALL_TARGET=		install-findlib
 OCAML_USE_FINDLIB=	yes
 
 .include "options.mk"
 
 MAKE_ENV+=	USE_LABLGTK="${USE_LABLGTK}"
 
-.include "../../mk/ocaml.mk"
+.include "../../lang/ocaml/ocaml.mk"
 
 .if ${OCAML_USE_OPT_COMPILER} == "yes"
 MAKE_ENV+=	OCAMLBEST="opt"
@@ -29,13 +29,13 @@ MAKE_ENV+=	OCAMLBEST="byte"
 
 post-install:
 .if ${USE_LABLGTK} == "yes"
-.if ${OCAML_USE_OPT_COMPILER} == "yes"
+.  if ${OCAML_USE_OPT_COMPILER} == "yes"
 	${INSTALL_PROGRAM} ${WRKSRC}/editor/editor.opt ${DESTDIR}${PREFIX}/bin/graph-editor
 	${INSTALL_PROGRAM} ${WRKSRC}/dgraph/dgraph.opt ${DESTDIR}${PREFIX}/bin/graph-viewer
-.else
-	${INSTALL_PROGRAM} ${WKRSRC}/editor/editor.byte ${DESTDIR}${PREFIX}/bin/graph-editor
-	${INSTALL_PROGRAM} ${WKRSRC}/dgraph/dgraph.byte ${DESTDIR}${PREFIX}/bin/graph-viewer
-.endif
+.  else
+	${INSTALL_PROGRAM} ${WRKSRC}/editor/editor.byte ${DESTDIR}${PREFIX}/bin/graph-editor
+	${INSTALL_PROGRAM} ${WRKSRC}/dgraph/dgraph.byte ${DESTDIR}${PREFIX}/bin/graph-viewer
+.  endif
 .endif
 
 .include "../../mk/bsd.pkg.mk"

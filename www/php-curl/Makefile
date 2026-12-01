@@ -1,6 +1,7 @@
-# $NetBSD: Makefile,v 1.26 2016/04/02 09:05:23 taca Exp $
+# $NetBSD: Makefile,v 1.69 2026/05/14 16:42:22 ryoon Exp $
 
 MODNAME=		curl
+PKGREVISION=		28
 CATEGORIES+=		www
 COMMENT=		PHP extension for curl functions
 

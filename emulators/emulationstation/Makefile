@@ -1,45 +1,40 @@
-# $NetBSD: Makefile,v 1.7 2016/07/05 00:19:59 maya Exp $
+# $NetBSD: Makefile,v 1.73 2026/09/02 19:01:54 wiz Exp $
 
-DISTNAME=	abba19584636c28cd98e3810e857f493cb63d06c
-PKGNAME=	emulationstation-2.0.0_rc1_20150210
-PKGREVISION=	3
-CATEGORIES=	emulators games
-MASTER_SITES=	https://github.com/Aloshi/EmulationStation/archive/
-EXTRACT_SUFX=	.zip
+DISTNAME=	emulationstation-2.11.2
+PKGREVISION=	10
+CATEGORIES=	emulators
+MASTER_SITES=	${MASTER_SITE_GITHUB:=RetroPie/}
+GITHUB_PROJECT=	EmulationStation
+GITHUB_TAG=	v${PKGVERSION_NOREV}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.emulationstation.org/
+HOMEPAGE=	https://github.com/RetroPie/EmulationStation
 COMMENT=	Themeable multi-system emulator frontend
-
 LICENSE=	mit
 
-USE_CMAKE=	yes
-USE_LANGUAGES+=	c c++
-GCC_REQD+=	4.7 # C++11
+USE_CXX_FEATURES=	c++11
+USE_LANGUAGES=		c c++
+USE_TOOLS+=		pkg-config
 
-.include "../../mk/compiler.mk"
-.if !empty(PKGSRC_COMPILER:Mclang)
-CXXFLAGS+=	-std=c++11
-.endif
-
-WRKSRC=		${WRKDIR}/EmulationStation-${DISTNAME}
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_POLICY_VERSION_MINIMUM=3.5
 
 INSTALLATION_DIRS=	bin share/doc/emulationstation
+INSTALLATION_DIRS+=	share/emulationstation/resources/help
 
 SUBST_CLASSES+=		fceu
-SUBST_STAGE.fceu=	post-patch
+SUBST_STAGE.fceu=	pre-configure
 SUBST_MESSAGE.fceu=	Adjusting config file path to retroarch backend
 SUBST_FILES.fceu=	es-app/src/SystemData.cpp
 SUBST_SED.fceu=		-e "s|~/cores/libretro-fceumm.so|${PREFIX}/lib/libretro/fceumm_libretro.so|"
 
 SUBST_CLASSES+=		ra
-SUBST_STAGE.ra=		post-patch
+SUBST_STAGE.ra=		pre-configure
 SUBST_MESSAGE.ra=	Adjusting path to retroarch backends in documentation
 SUBST_FILES.ra=		SYSTEMS.md
 SUBST_SED.ra=		-e "s|/usr|${PREFIX}|"
 
 SUBST_CLASSES+=		etc
-SUBST_STAGE.etc=	post-patch
+SUBST_STAGE.etc=	pre-configure
 SUBST_MESSAGE.etc=	Adjusting path to global configuration files
 SUBST_FILES.etc=	es-app/src/SystemData.cpp es-core/src/ThemeData.cpp
 SUBST_FILES.etc+=	GAMELISTS.md README.md THEMES.md
@@ -53,19 +48,29 @@ SUBST_SED.vc+=		-e 's;/opt/vc;${PREFIX};g'
 
 .include "options.mk"
 
+# Deal with emulationstation's expectations for the location of the
+# pugixml header.
+post-configure:
+	cd ${BUILDLINK_DIR} && ${MKDIR} -p include/pugixml/src
+	cd ${BUILDLINK_DIR} && ${CP} include/pugixml.hpp include/pugixml/src/pugixml.hpp
+
 post-install:
 	${INSTALL_DATA} ${WRKSRC}/GAMELISTS.md ${WRKSRC}/README.md \
-	    ${WRKSRC}/SYSTEMS.md ${WRKSRC}/THEMES.md \
-	    ${DESTDIR}${PREFIX}/share/doc/emulationstation
+		${WRKSRC}/SYSTEMS.md ${WRKSRC}/THEMES.md \
+		${DESTDIR}${PREFIX}/share/doc/emulationstation
+	cd ${WRKSRC} && ${FIND} resources -type f -print | while read f; do \
+		${INSTALL_DATA} "$${f}" ${DESTDIR}${PREFIX}/share/emulationstation/"$${f}"; \
+	done
 
 .include "../../devel/SDL2/buildlink3.mk"
 .include "../../devel/boost-libs/buildlink3.mk"
+.include "../../devel/cmake/build.mk"
 .include "../../graphics/freeimage/buildlink3.mk"
 .include "../../graphics/freetype2/buildlink3.mk"
-.include "../../math/eigen3/buildlink3.mk"
+.include "../../graphics/glu/buildlink3.mk"
+.include "../../multimedia/vlc/buildlink3.mk"
+.include "../../textproc/pugixml/buildlink3.mk"
+.include "../../textproc/rapidjson/buildlink3.mk"
 .include "../../www/curl/buildlink3.mk"
-.include "../../x11/libICE/buildlink3.mk"
-.include "../../x11/libSM/buildlink3.mk"
-
 .include "../../mk/pthread.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

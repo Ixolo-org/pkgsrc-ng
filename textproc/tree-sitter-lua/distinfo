@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2025/04/11 07:48:47 wiz Exp $
+
+BLAKE2s (tree-sitter-lua-0.3.0.tar.gz) = f7fab88f823c795087e4f8ebfa2ed31ff5535b615d2c909ef865619c63752562
+SHA512 (tree-sitter-lua-0.3.0.tar.gz) = 6b7701432f265509f6d68283c20f5fdb91a5111ac12119f51d7cd36d24ac630e6c4e2aa82938fec181b3e41eaacc86658c5b32d24d93f03566b5af69280b66cc
+Size (tree-sitter-lua-0.3.0.tar.gz) = 62157 bytes

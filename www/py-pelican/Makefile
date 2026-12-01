@@ -1,63 +1,36 @@
-# $NetBSD: Makefile,v 1.4 2016/08/28 15:48:36 wiz Exp $
+# $NetBSD: Makefile,v 1.23 2026/04/22 09:05:05 adam Exp $
 
-DISTNAME=		pelican-3.6.3
-GITHUB_PROJECT=		pelican
-PKGNAME=		${PYPKGPREFIX}-${DISTNAME}
-CATEGORIES=		www textproc
-MASTER_SITES=		${MASTER_SITE_GITHUB:=getpelican/}
-EXTRACT_SUFX=		.zip
+DISTNAME=	pelican-4.12.0
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
+CATEGORIES=	www python
+MASTER_SITES=	${MASTER_SITE_PYPI:=p/pelican/}
 
-MAINTAINER=		nils@NetBSD.org
-HOMEPAGE=		http://blog.getpelican.com/
-COMMENT=		Static site generator that supports Markdown and reST syntax
-LICENSE=		gnu-agpl-v3
+MAINTAINER=	nils@NetBSD.org
+HOMEPAGE=	https://blog.getpelican.com/
+COMMENT=	Static site generator that supports Markdown and reST syntax
+LICENSE=	gnu-agpl-v3
 
-DEPENDS+=		${PYPKGPREFIX}-docutils-[0-9]*:../../textproc/py-docutils
-DEPENDS+=		${PYPKGPREFIX}-markdown-[0-9]*:../../textproc/py-markdown
-DEPENDS+=		${PYPKGPREFIX}-jinja2>=2.7:../../textproc/py-jinja2
-DEPENDS+=		${PYPKGPREFIX}-pygments>=1.4:../../textproc/py-pygments
-DEPENDS+=		${PYPKGPREFIX}-feedgenerator>=1.6:../../www/py-feedgenerator
-DEPENDS+=		${PYPKGPREFIX}-pytz>=0a:../../time/py-pytz
-DEPENDS+=		${PYPKGPREFIX}-blinker-[0-9]*:../../devel/py-blinker
-DEPENDS+=		${PYPKGPREFIX}-Unidecode-[0-9]*:../../textproc/py-Unidecode
-DEPENDS+=		${PYPKGPREFIX}-six>=1.4:../../lang/py-six
-DEPENDS+=		${PYPKGPREFIX}-dateutil-[0-9]*:../../time/py-dateutil
-BUILD_DEPENDS+=		${PYPKGPREFIX}-sphinx>=1.2.3nb1:../../textproc/py-sphinx
-USE_TOOLS+=		bash:run make:build
+TOOL_DEPENDS+=	${PYPKGPREFIX}-pdm_backend-[0-9]*:../../devel/py-pdm_backend
+DEPENDS+=	${PYPKGPREFIX}-Unidecode>=1.3.7:../../textproc/py-Unidecode
+DEPENDS+=	${PYPKGPREFIX}-blinker>=1.7.0:../../devel/py-blinker
+DEPENDS+=	${PYPKGPREFIX}-dateutil>=2.8.2:../../time/py-dateutil
+DEPENDS+=	${PYPKGPREFIX}-docutils>=0.22.0:../../textproc/py-docutils
+DEPENDS+=	${PYPKGPREFIX}-feedgenerator>=2.1.0:../../www/py-feedgenerator
+DEPENDS+=	${PYPKGPREFIX}-jinja2>=3.1.2:../../textproc/py-jinja2
+DEPENDS+=	${PYPKGPREFIX}-ordered-set>=4.1.0:../../devel/py-ordered-set
+DEPENDS+=	${PYPKGPREFIX}-pygments>=2.16.1:../../textproc/py-pygments
+DEPENDS+=	${PYPKGPREFIX}-rich>=13.6.0:../../comms/py-rich
+DEPENDS+=	${PYPKGPREFIX}-watchfiles>=0.21.0:../../misc/py-watchfiles
+
+USE_LANGUAGES=	# none
+
+PYTHON_SELF_CONFLICT=	yes
 
 REPLACE_PYTHON+=	pelican/tools/pelican_import.py
 REPLACE_PYTHON+=	pelican/tools/pelican_quickstart.py
 REPLACE_PYTHON+=	pelican/tools/pelican_themes.py
-REPLACE_PYTHON+=	pelican/tools/templates/pelicanconf.py.in
-REPLACE_PYTHON+=	pelican/tools/templates/publishconf.py.in
-
-REPLACE_INTERPRETER+=		bash
-REPLACE.bash.old=			/usr/bin/env bash
-REPLACE.bash.new=			${TOOLS_PATH.bash}
-REPLACE_FILES.bash=			pelican/tools/templates/develop_server.sh.in
-
-DOCDIR=			${PREFIX}/share/doc/pelican
-INSTALLATION_DIRS+=	${PKGMANDIR}/man1/ ${DOCDIR}
-MANPAGES=		pelican-themes.1 pelican-theming.1 pelican.1
-
-TXTDOCFILES=		changelog.txt content.txt contribute.txt faq.txt \
-			importer.txt index.txt install.txt internals.txt \
-			pelican-themes.txt plugins.txt publish.txt quickstart.txt \
-			report.txt settings.txt themes.txt tips.txt
-
-AUTO_MKDIRS=		yes
-
-post-build:
-	cd ${WRKSRC}/docs/ && make SPHINXBUILD=${PREFIX}/bin/sphinx-build${PYVERSSUFFIX} text man
-
-post-install:
-.for f in ${MANPAGES}
-	${INSTALL_DATA} ${WRKSRC}/docs/_build/man/${f} ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1/
-.endfor
-.for i in ${TXTDOCFILES}
-	${INSTALL_DATA} ${WRKSRC}/docs/_build/text/${i} ${DESTDIR}${DOCDIR}/
-.endfor
+REPLACE_PYTHON+=	pelican/tools/templates/publishconf.py.jinja2
 
 .include "../../lang/python/application.mk"
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

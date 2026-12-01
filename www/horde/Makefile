@@ -1,30 +1,30 @@
-# $NetBSD: Makefile,v 1.77 2016/05/17 10:32:09 fhajny Exp $
+# $NetBSD: Makefile,v 1.89 2025/02/08 04:00:54 taca Exp $
 
 DISTNAME=	horde-3.3.13
-PKGREVISION=	2
+PKGREVISION=	6
 CATEGORIES=	www
-MASTER_SITES=	http://ftp.horde.org/pub/horde/ \
-		ftp://ftp.horde.org/pub/horde/
+#MASTER_SITES+=	ftp://ftp.horde.org/pub/horde/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.horde.org/
+HOMEPAGE=	https://www.horde.org/
 COMMENT=	PHP application framework
 LICENSE=	gnu-lgpl-v2
 
-CONFLICTS+=	horde-2.*{,nb*}
+CONFLICTS+=	horde-2.*
+
+PHP_VERSIONS_ACCEPTED=	56 # php-mysql, default-on option
 
 .include "../../lang/php/phpversion.mk"
 
-DEPENDS+=	${PHP_PKG_PREFIX}-gettext>=4.3.3:../../devel/php-gettext
-DEPENDS+=	${PHP_PKG_PREFIX}-mcrypt>=4.3.3:../../security/php-mcrypt
-DEPENDS+=	${PHP_PKG_PREFIX}-iconv>=4.3.3:../../converters/php-iconv
-DEPENDS+=	${PHP_PKG_PREFIX}-gd>=4.3.3:../../graphics/php-gd
+DEPENDS+=	${PHP_PKG_PREFIX}-gettext>=${PHP_BASE_VERS}:../../devel/php-gettext
+DEPENDS+=	${PHP_PKG_PREFIX}-mcrypt>=${PHP_BASE_VERS}:../../security/php-mcrypt
+DEPENDS+=	${PHP_PKG_PREFIX}-iconv>=${PHP_BASE_VERS}:../../converters/php-iconv
+DEPENDS+=	${PHP_PKG_PREFIX}-gd>=${PHP_BASE_VERS}:../../graphics/php-gd
 DEPENDS+=	${PHP_PKG_PREFIX}-pear-Log-[0-9]*:../../sysutils/pear-Log
 DEPENDS+=	${PHP_PKG_PREFIX}-pear-Mail_Mime-[0-9]*:../../mail/pear-Mail_Mime
 DEPENDS+=	${PHP_PKG_PREFIX}-pear-DB-[0-9]*:../../databases/pear-DB
-DEPENDS+=	${APACHE_PKG_PREFIX}-${PHP_PKG_PREFIX}>=4.3.3:../../www/ap-php
-DEPENDS+=	${PHP_PKG_PREFIX}-dom-[0-9]*:../../textproc/php-dom
-DEPENDS+=	${PHP_PKG_PREFIX}-zlib>=4.3.3:../../archivers/php-zlib
+DEPENDS+=	${APACHE_PKG_PREFIX}-${PHP_PKG_PREFIX}>=${PHP_BASE_VERS}:../../www/ap-php
+DEPENDS+=	${PHP_PKG_PREFIX}-zlib>=${PHP_BASE_VERS}:../../archivers/php-zlib
 DEPENDS+=	${PHP_PKG_PREFIX}-pear-Console_Table-[0-9]*:../../textproc/pear-Console_Table
 DEPENDS+=	${PHP_PKG_PREFIX}-pear-File_Find-[0-9]*:../../textproc/pear-File_Find
 DEPENDS+=	${PHP_PKG_PREFIX}-pear-HTTP_Request-[0-9]*:../../www/pear-HTTP_Request
@@ -33,13 +33,13 @@ USE_TOOLS+=	pax
 
 .include "../../mk/bsd.prefs.mk"
 
-DOCDIR=		${PREFIX}/share/doc/horde
-EGDIR=		${PREFIX}/share/examples/horde
-HORDEDIR=	${PREFIX}/share/horde
-PAXDIRS=	js lib locale po scripts services templates themes util admin \
+DOCDIR=			${PREFIX}/share/doc/horde
+EGDIR=			${PREFIX}/share/examples/horde
+HORDEDIR=		${PREFIX}/share/horde
+PAXDIRS=		js lib locale po scripts services templates themes util admin \
 		rpc
-SENDMAIL?=	/usr/sbin/sendmail
-PKG_USERS_VARS+=APACHE_USER
+SENDMAIL?=		/usr/sbin/sendmail
+PKG_USERS_VARS+=	APACHE_USER
 
 PKG_SYSCONFSUBDIR?=	httpd
 MESSAGE_SUBST+=		HORDEDIR=${HORDEDIR}
@@ -87,9 +87,8 @@ CONF_FILES_PERMS+=	${EGDIR}/config/hooks.php \
 
 SUBST_CLASSES+=		files
 SUBST_STAGE.files=	post-build
-SUBST_FILES.files=	horde.conf.dist config/conf.xml config/conf.xml.dist \
-			scripts/set_perms.sh
-SUBST_SED.files=	-e "s|@HORDEDIR@|${HORDEDIR}|g"
+SUBST_FILES.files=	horde.conf.dist config/conf.xml config/conf.xml.dist
+SUBST_VARS.files=	HORDEDIR
 SUBST_SED.files+=	-e "s|/usr/lib/sendmail|${SENDMAIL}|g"
 SUBST_SED.files+=	-e "s|/bin/sh|${SH}|g"
 SUBST_MESSAGE.files=	Fixing configuration files.
@@ -112,10 +111,10 @@ do-install:
 	${INSTALL_DATA} ${WRKSRC}/README ${DESTDIR}${DOCDIR}
 	${INSTALL_DATA} ${WRKSRC}/docs/* ${DESTDIR}${DOCDIR}
 .for d in ${PAXDIRS}
-		${INSTALL_DATA_DIR} ${DESTDIR}${HORDEDIR}/${d}
+	${INSTALL_DATA_DIR} ${DESTDIR}${HORDEDIR}/${d}
 .endfor
 .for d in ${PAXDIRS}
-		cd ${WRKSRC}/${d} && pax -rwpam . ${DESTDIR}${HORDEDIR}/${d}
+	cd ${WRKSRC}/${d} && pax -rwpam . ${DESTDIR}${HORDEDIR}/${d}
 .endfor
 	cd ${WRKSRC}/config && for f in *.dist; do \
 		${INSTALL_DATA} $$f ${DESTDIR}${EGDIR}/config/$${f%.dist}; \

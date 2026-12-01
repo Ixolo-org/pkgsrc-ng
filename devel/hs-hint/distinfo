@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.3 2016/01/04 12:23:05 szptvlfn Exp $
+$NetBSD: distinfo,v 1.10 2023/10/29 07:57:30 pho Exp $
 
-SHA1 (hint-0.4.2.3.tar.gz) = 076b16672b2726a4c46140ac4a79b41dfc536cc7
-RMD160 (hint-0.4.2.3.tar.gz) = 7de0ce6953ee7865818a3727e955292867f25648
-SHA512 (hint-0.4.2.3.tar.gz) = e70d49cb3c7af54c5eb8d189c80d2ac92f64befc51e38f538cca28f0d74b6b43761c8fc8ebd5c8eeb295060b245e1351cfc3a1667413715cb533f49109831b24
-Size (hint-0.4.2.3.tar.gz) = 30117 bytes
+BLAKE2s (hint-0.9.0.8.tar.gz) = ae342a78171d3c9a8741d59539d244dd6e97caf7985080936f72cafdfe9faa4b
+SHA512 (hint-0.9.0.8.tar.gz) = ff972f98163fa955b9e1a07bdc184ed8d5835c94282056458da2db31b1f11fb71577971ed48974b88147985a1eedd6b25dcb8d3ee64f96d034131803f9ce875a
+Size (hint-0.9.0.8.tar.gz) = 38672 bytes

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2026/03/31 19:58:33 markd Exp $
+
+BLAKE2s (xepersian.r77682.tar.xz) = f0bd744b09fc2f923d4a59b31b8dc22dbb9114cd8d58b86f6a7dcf03bea6f6c8
+SHA512 (xepersian.r77682.tar.xz) = e0fa440d65ed41424be2ca62a6241a021f2f76d1f2d6daa2b92873e126f4b7cdf9598649e55b35881fab3a48221a9134d0a7536cb67af69b9fc4e8ea036e4da5
+Size (xepersian.r77682.tar.xz) = 61040 bytes

@@ -1,24 +1,27 @@
-@comment $NetBSD: PLIST,v 1.7 2016/06/18 10:23:16 youri Exp $
+@comment $NetBSD: PLIST,v 1.11 2023/10/13 12:34:00 pin Exp $
 bin/ck-history
 bin/ck-launch-session
 bin/ck-list-sessions
 include/ConsoleKit/ck-connector/ck-connector.h
+include/ConsoleKit/libconsolekit.h
+include/ConsoleKit/sd-login.h
 lib/ConsoleKit/scripts/ck-system-hibernate
 lib/ConsoleKit/scripts/ck-system-hybridsleep
 lib/ConsoleKit/scripts/ck-system-restart
 lib/ConsoleKit/scripts/ck-system-stop
 lib/ConsoleKit/scripts/ck-system-suspend
 lib/libck-connector.la
+lib/libconsolekit.la
 lib/pkgconfig/ck-connector.pc
-lib/security/pam_ck_connector.la
+lib/pkgconfig/libconsolekit.pc
 libexec/ck-collect-session-info
 libexec/ck-get-x11-display-device
 libexec/ck-get-x11-server-pid
+libexec/ck-remove-directory
 man/man1/ck-history.1
 man/man1/ck-launch-session.1
 man/man1/ck-list-sessions.1
 man/man1/console-kit-daemon.1m
-man/man8/pam_ck_connector.8
 sbin/ck-log-system-restart
 sbin/ck-log-system-start
 sbin/ck-log-system-stop
@@ -34,6 +37,7 @@ share/examples/consolekit/logrotate.d/consolekit
 share/locale/bg/LC_MESSAGES/ConsoleKit2.mo
 share/locale/es/LC_MESSAGES/ConsoleKit2.mo
 share/locale/es_419/LC_MESSAGES/ConsoleKit2.mo
+share/locale/fr/LC_MESSAGES/ConsoleKit2.mo
 share/locale/ru/LC_MESSAGES/ConsoleKit2.mo
 share/polkit-1/actions/org.freedesktop.consolekit.policy
 share/polkit-1/rules.d/50-shutdown.rules

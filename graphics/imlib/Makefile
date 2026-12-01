@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.123 2015/07/04 16:18:35 joerg Exp $
+# $NetBSD: Makefile,v 1.135 2025/08/30 22:45:24 wiz Exp $
 
 DISTNAME=	imlib-1.9.15
-PKGREVISION=	20
+PKGREVISION=	26
 CATEGORIES=	graphics
 MASTER_SITES=	${MASTER_SITE_GNOME:=sources/imlib/1.9/}
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.nl.rasterman.com/imlib.html
+#HOMEPAGE=	http://www.nl.rasterman.com/imlib.html
 COMMENT=	Image manipulation library for X11
 
 DEPENDS+=	netpbm-[0-9]*:../../graphics/netpbm
@@ -19,10 +19,9 @@ PKGCONFIG_OVERRIDE=	imlib.pc.in
 UNLIMIT_RESOURCES=	datasize
 
 CPPFLAGS+=		-DENABLE_NLS
-CONFIGURE_ENV+=		ac_cv_path_CONVERT_PROG="${LOCALBASE}/bin/convert"
+CONFIGURE_ENV+=		ac_cv_path_CONVERT_PROG="${PREFIX}/bin/convert"
 CONFIGURE_ENV+=		X_LDFLAGS=${X_LDFLAGS:Q}
-CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR:Q}
-# breaks kde3 kuickshow if shm and other than XAA acceleration
+CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR}
 CONFIGURE_ARGS+=	--disable-shm
 
 PKG_SYSCONFSUBDIR=	imlib
@@ -36,11 +35,6 @@ CONF_FILES+=		${EGDIR}/im_palette-small.pal \
 CONF_FILES+=		${EGDIR}/im_palette-tiny.pal \
 			${PKG_SYSCONFDIR}/im_palette-tiny.pal
 
-SUBST_CLASSES+=		imlib-config
-SUBST_FILES.imlib-config=	imlib-config
-SUBST_SED.imlib-config=	-e 's,no --,${PREFIX}/bin/gtk-config --,'
-SUBST_STAGE.imlib-config=	post-configure
-
 # The following ensures that `imlib-config --libs' includes the correct
 # linker flags for linking the X11 libs.
 #
@@ -53,8 +47,6 @@ post-install:
 	cd ${WRKSRC}/doc; ${INSTALL_DATA} *.gif *.html \
 		${DESTDIR}${PREFIX}/share/doc/imlib
 
-BUILDLINK_DEPMETHOD.libXt?=	build
-
 .include "../../devel/gettext-lib/buildlink3.mk"
 .include "../../mk/jpeg.buildlink3.mk"
 .include "../../graphics/giflib/buildlink3.mk"
@@ -62,5 +54,4 @@ BUILDLINK_DEPMETHOD.libXt?=	build
 .include "../../graphics/tiff/buildlink3.mk"
 .include "../../x11/libXext/buildlink3.mk"
 .include "../../x11/libXt/buildlink3.mk"
-
 .include "../../mk/bsd.pkg.mk"

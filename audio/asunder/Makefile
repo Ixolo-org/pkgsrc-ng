@@ -1,7 +1,7 @@
-# $NetBSD: Makefile,v 1.5 2016/08/03 10:22:26 adam Exp $
+# $NetBSD: Makefile,v 1.34 2026/09/02 19:00:44 wiz Exp $
 
-DISTNAME=	asunder-2.5
-PKGREVISION=	2
+DISTNAME=	asunder-3.0.1
+PKGREVISION=	9
 CATEGORIES=	audio
 MASTER_SITES=	http://littlesvr.ca/asunder/releases/
 EXTRACT_SUFX=	.tar.bz2
@@ -12,12 +12,13 @@ COMMENT=	Graphical CD ripper
 LICENSE=	gnu-gpl-v2
 
 DEPENDS+=	cdparanoia-[0-9]*:../../audio/cdparanoia
-DEPENDS+=	lame-[0-9]*:../../audio/lame
-DEPENDS+=	flac-[0-9]*:../../audio/flac
 
 GNU_CONFIGURE=		yes
 USE_PKGLOCALEDIR=	yes
-USE_TOOLS+=		gmake pkg-config intltool msgfmt
+USE_TOOLS+=		gmake pkg-config
+USE_TOOLS+=		intltool msgfmt msgmerge xgettext
+
+.include "options.mk"
 
 BUILDLINK_API_DEPENDS.libcddb+=	libcddb>=0.9.5
 .include "../../audio/libcddb/buildlink3.mk"

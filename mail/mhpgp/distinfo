@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2026/02/01 09:42:33 leot Exp $
+
+BLAKE2s (mhpgp-20070530/gnupg-scripts-for-mh.tar.gz) = bb7c93afa586c15dd29d0ace6ddc1a94bcd084b3febda2613929927fffa93c4e
+SHA512 (mhpgp-20070530/gnupg-scripts-for-mh.tar.gz) = a4d153a25835a0517d9bc50ce6e4bd2f1e4cf4e5370a2742421dabf4ce4115c0b4a3ad5036c7cf77b6c2769b69befcef6947fbe8578ce6dbe2fda7b49f5b6a75
+Size (mhpgp-20070530/gnupg-scripts-for-mh.tar.gz) = 7736 bytes

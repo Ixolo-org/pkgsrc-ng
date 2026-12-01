@@ -1,6 +1,6 @@
-$NetBSD: distinfo,v 1.9 2015/08/20 23:39:44 mef Exp $
+$NetBSD: distinfo,v 1.13 2021/10/26 10:05:16 nia Exp $
 
-SHA1 (icbirc-1.9.tar.gz) = bf59e8bacefee6df7f7e7941484658ec9506c595
-RMD160 (icbirc-1.9.tar.gz) = 42d53e01463b0562d1254c855b347180b29787d4
-Size (icbirc-1.9.tar.gz) = 11070 bytes
+BLAKE2s (icbirc-2.1.tar.gz) = dcf38dec0e41384d826da300760b40f5dfd3645491b6c1315240480d72116c15
+SHA512 (icbirc-2.1.tar.gz) = 65307ea451849dab06a59614e4183f4bbb3eb391b5c36a729bc86864d5aeda025ddc22f4d101181e8ebedc8927e83a8d27b33b12e246dab7a04f8b763b5e526d
+Size (icbirc-2.1.tar.gz) = 11257 bytes
 SHA1 (patch-aa) = 19aa0b6fae7f7f85af3546116e0c7d76f5b9c523

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/03 20:44:39 agc Exp $
+$NetBSD: distinfo,v 1.8 2022/04/24 15:30:43 tnn Exp $
 
-SHA1 (SourceSansPro_FontsOnly-1.038.zip) = 7c98900f5c83f5e5ab0fad88b1eb393ee51c971b
-RMD160 (SourceSansPro_FontsOnly-1.038.zip) = 59a556af9f201029ce3b0262169ce50ea91e4a54
-SHA512 (SourceSansPro_FontsOnly-1.038.zip) = 2fe6543eebf07fc94c347c788a6f6d571f0382cba13be7edd46da059b322c4c018b95e71b8ac52f01db1481f6809b1105561c6aa593a1eb74c7d7a998fcbdfc7
-Size (SourceSansPro_FontsOnly-1.038.zip) = 1548271 bytes
+BLAKE2s (OTF-source-sans-3.046R.zip) = 8ecf80bed2c05d93f8cc20abb025728b3e1ec5f5d2de1c3491c4259fb80386f3
+SHA512 (OTF-source-sans-3.046R.zip) = 13f369ab4ca1491a48d206f534f34ee6a42e62ee82caedd70bff7da35ebd7a9a5382a1fb73910363aa9fc4faa7d0becec717f7b94c4d1fffb67a3f6266330f8c
+Size (OTF-source-sans-3.046R.zip) = 2066530 bytes

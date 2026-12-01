@@ -1,11 +1,12 @@
-# $NetBSD: Makefile,v 1.2 2016/07/28 23:41:36 kamil Exp $
+# $NetBSD: Makefile,v 1.10 2026/09/02 19:02:07 wiz Exp $
 
-DISTNAME=	cosmosmash-1.4.7
+DISTNAME=	cosmosmash-1.5.0
+PKGREVISION=	2
 CATEGORIES=	games
-MASTER_SITES=	http://perso.b2b2c.ca/~sarrazip/dev/
+MASTER_SITES=	http://gvlsywt.cluster051.hosting.ovh.net/dev/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://perso.b2b2c.ca/~sarrazip/dev/cosmosmash.html
+HOMEPAGE=	http://gvlsywt.cluster051.hosting.ovh.net/dev/cosmosmash.html
 COMMENT=	Space rock shooting video game
 LICENSE=	gnu-gpl-v2
 
@@ -15,4 +16,5 @@ USE_LANGUAGES=	c c++
 USE_TOOLS+=	pkg-config
 
 .include "../../devel/flatzebra/buildlink3.mk"
+.include "../../sysutils/desktop-file-utils/desktopdb.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.8 2025/02/08 08:50:36 mef Exp $
+
+BLAKE2s (R/spData_2.3.4.tar.gz) = ac0d0b4ae5a38ee92320ad1de3530e7c6902d1c61abb0737d9c9348e4dc1d395
+SHA512 (R/spData_2.3.4.tar.gz) = aef8b319d740a0409b70df382e1eb5817f0a09ba45d1ba925d57613d4534fc83022e7423258e8c03bdcd1b1eee553374234cf0f357345d0d49b2a5477d15abc4
+Size (R/spData_2.3.4.tar.gz) = 3806775 bytes

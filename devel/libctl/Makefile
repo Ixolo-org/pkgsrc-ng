@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.32 2016/09/15 14:32:40 wiz Exp $
+# $NetBSD: Makefile,v 1.39 2026/01/03 07:45:53 wiz Exp $
 
 DISTNAME=	libctl-3.2.2
-PKGREVISION=	1
+PKGREVISION=	5
 CATEGORIES=	devel
 MASTER_SITES=	http://ab-initio.mit.edu/libctl/
 
-MAINTAINER=	jwbacon@tds.net
-HOMEPAGE=	http://ab-initio.mit.edu/libctl/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://libctl.readthedocs.io/en/latest/
 COMMENT=	Guile-based flexible control file library for scientific simulations
 LICENSE=	gnu-gpl-v2
 

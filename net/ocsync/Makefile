@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.8 2016/04/11 19:01:37 ryoon Exp $
+# $NetBSD: Makefile,v 1.44 2026/07/23 09:26:52 wiz Exp $
 
 DISTNAME=	ocsync-0.90.4
-PKGREVISION=	7
+PKGREVISION=	41
 CATEGORIES=	net
 MASTER_SITES=	http://download.owncloud.com/desktop/stable/
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	ryoon@NetBSD.org
-HOMEPAGE=	http://owncloud.org/sync-clients/
+HOMEPAGE=	https://owncloud.org/sync-clients/
 COMMENT=	File synchronization program for OwnCloud
 LICENSE=	gnu-gpl-v2
 
@@ -19,6 +19,8 @@ USE_CMAKE=	yes
 OBJDIR=		../build
 CONFIGURE_DIRS=	${OBJDIR}
 CMAKE_ARG_PATH=	../${DISTNAME}
+
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_POLICY_VERSION_MINIMUM=3.5
 
 EGDIR=		${PREFIX}/share/examples/ocsync
 CONF_FILES+=	${EGDIR}/ocsync.conf.default ${PKG_SYSCONFDIR}/ocsync.conf

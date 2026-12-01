@@ -1,15 +1,11 @@
-# $NetBSD: Makefile.common,v 1.4 2016/05/26 14:41:48 khorben Exp $
+# $NetBSD: Makefile.common,v 1.19 2026/09/13 06:51:55 adam Exp $
 #
 # used by security/yara/Makefile
 # used by security/py-yara/Makefile
 
-DISTNAME=	v3.4.0
-YAVER=		${DISTNAME:S/v//}
+YARA_VERSION=	4.5.8
+MASTER_SITES=	${MASTER_SITE_GITHUB:=VirusTotal/}
+GITHUB_TAG=	v${PKGVERSION_NOREV}
 
-MASTER_SITES=	${MASTER_SITE_GITHUB:=plusvic/yara/archive/}
-
-DIST_SUBDIR=	yara
-
-MAINTAINER=	pettai@NetBSD.org
-HOMEPAGE=	https://plusvic.github.io/yara/
-LICENSE=	apache-2.0
+MAINTAINER=	khorben@defora.org
+HOMEPAGE=	https://virustotal.github.io/yara/

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2026/09/06 10:05:16 markd Exp $
+
+BLAKE2s (kunitconversion-6.29.0.tar.xz) = cc280e8bd7a0b11e4270ad32e29e5a384aea7eecb49806ba15e27a4b3510079a
+SHA512 (kunitconversion-6.29.0.tar.xz) = f1b61d014caa778081748a5c831f0344516933da9a8c8bb67f16a0956acd33d4c7691fc4d31450493b1385c9932e4d66cb5ee23a56b41619ef3290d20bdbbb36
+Size (kunitconversion-6.29.0.tar.xz) = 1005332 bytes

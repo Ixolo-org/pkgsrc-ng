@@ -1,28 +1,27 @@
-$NetBSD: patch-misc_fts.c,v 1.2 2013/09/20 17:26:14 ryoon Exp $
+$NetBSD: patch-misc_fts.c,v 1.4 2025/02/07 15:06:19 adam Exp $
 
-* Detect dirfd(3) and setprogname(3) in configure script.
+Detect dirfd(3) and setprogname(3) in configure script.
 
---- misc/fts.c.orig	2012-11-18 08:21:06.000000000 +0000
+--- misc/fts.c.orig	2024-10-07 09:35:46.000000000 +0000
 +++ misc/fts.c
-@@ -52,7 +52,9 @@ static char sccsid[] = "@(#)fts.c	8.6 (B
+@@ -37,7 +37,7 @@ static char sccsid[] = "@(#)fts.c	8.6 (B
  #endif
- #if defined(sun)
- #   define __errno_location()	(&errno)
-+# if defined(HAVE_DIRFD)
- #   define dirfd(dirp)		-1
-+# endif
- #   define _STAT_VER		0
- #   define __fxstat64(_stat_ver, _fd, _sbp)	fstat((_fd), (_sbp))
+ 
+ /* Conditional to set up proper fstat64 implementation */
+-#if defined(hpux) || defined(sun) || (defined(__APPLE__) && defined(_DARWIN_FEATURE_ONLY_64_BIT_INODE))
++#if defined(hpux) || defined(sun) || (defined(__APPLE__) && defined(_DARWIN_FEATURE_ONLY_64_BIT_INODE)) || defined(__NetBSD__)
+ #   define FTS_FSTAT64(_fd, _sbp)   fstat((_fd), (_sbp))
+ #else
+ #   define FTS_FSTAT64(_fd, _sbp)   fstat64((_fd), (_sbp))
+@@ -72,6 +72,11 @@ static char sccsid[] = "@(#)fts.c	8.6 (B
+ #		define stat64	stat
  #endif
-@@ -61,6 +63,11 @@ static char sccsid[] = "@(#)fts.c	8.6 (B
- #   define _STAT_VER		0
- #   define __fxstat64(_stat_ver, _fd, _sbp) fstat64((_fd), (_sbp))
  #endif
 +#if defined(__NetBSD__)
-+#   define __errno_location() 	(&errno)
-+#   define stat64		stat
-+#   define __fxstat64(_stat_ver, _fd, _sbp)	fstat((_fd), (_sbp))
++#   define __errno_location()  (&errno)
++#   define stat64              stat
++#   define __fxstat64(_stat_ver, _fd, _sbp) fstat((_fd), (_sbp))
 +#endif
+ 
  #include "system.h"
- #include <stdlib.h>
- #include <string.h>
+ #include <fcntl.h>

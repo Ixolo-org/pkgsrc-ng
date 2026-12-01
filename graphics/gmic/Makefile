@@ -1,41 +1,44 @@
-# $NetBSD: Makefile,v 1.5 2016/09/18 06:57:24 dholland Exp $
+# $NetBSD: Makefile,v 1.86 2026/09/02 19:02:38 wiz Exp $
 
-DISTNAME=	gmic_1.5.9.3
+DISTNAME=	gmic_3.2.3
 PKGNAME=	${DISTNAME:S/_/-/}
-PKGREVISION=	4
+PKGREVISION=	45
 CATEGORIES=	graphics
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=gmic/}
+MASTER_SITES=	https://gmic.eu/files/source/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://sourceforge.net/projects/gmic/
+HOMEPAGE=	https://gmic.eu/
 COMMENT=	Full-featured image processing framework
-LICENSE=	gnu-gpl-v2
+LICENSE=	cecill-2.1 AND cecill-c-v1
 
 WRKSRC=		${WRKDIR}/${PKGNAME_NOREV}
 BUILD_DIRS=	src
-USE_LANGUAGES=	c++
-USE_TOOLS+=	gmake gunzip pkg-config
-CFLAGS+=	-I${BUILDLINK_PREFIX.openexr}/include/OpenEXR
-MAKE_ENV+=	BUILDLINK_PREFIX.fftw3=${BUILDLINK_PREFIX.fftw3}
+USE_LANGUAGES=	c c++11
+USE_TOOLS+=	gmake pkg-config bash
+MAKE_FLAGS+=	USR=${PREFIX}
+# TODO: make it an option
+#MAKE_FLAGS+=	HOST=gimp # default
+MAKE_FLAGS+=	HOST=gimp3
+MAKE_FLAGS+=	QMAKE=${QTDIR}/bin/qmake
+# zart is not in distfile, but would be downloaded with git, so we can't use 'all' target
+BUILD_TARGET=	cli lib gmic_qt
+
+MANCOMPRESSED=	yes
+
+INSTALLATION_DIRS+=	${PKGMANDIR}/man1
+INSTALLATION_DIRS+=	${PKGMANDIR}/fr/man1
 
 post-install:
-	cd ${DESTDIR}${PREFIX}/${PKGMANDIR}/fr/man1 && gunzip gmic.1.gz
-	cd ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1 && gunzip gmic.1.gz
+	cd ${DESTDIR}${PREFIX} && ${MV} share/man/man1/* ${PKGMANDIR}/man1/
+	cd ${DESTDIR}${PREFIX} && ${MV} share/man/fr/man1/* ${PKGMANDIR}/fr/man1/
 
-.include "../../devel/atk/buildlink3.mk"
-.include "../../devel/glib2/buildlink3.mk"
-.include "../../devel/pango/buildlink3.mk"
-.include "../../fonts/fontconfig/buildlink3.mk"
-.include "../../graphics/cairo/buildlink3.mk"
-.include "../../graphics/freetype2/buildlink3.mk"
-.include "../../graphics/gdk-pixbuf2/buildlink3.mk"
-.include "../../mk/jpeg.buildlink3.mk"
-.include "../../graphics/png/buildlink3.mk"
-.include "../../graphics/tiff/buildlink3.mk"
-.include "../../graphics/openexr/buildlink3.mk"
 .include "../../graphics/gimp/buildlink3.mk"
+.include "../../graphics/hicolor-icon-theme/buildlink3.mk"
+.include "../../graphics/openexr/buildlink3.mk"
+.include "../../graphics/tiff/buildlink3.mk"
 .include "../../math/fftw/buildlink3.mk"
-.include "../../x11/libX11/buildlink3.mk"
-.include "../../x11/libXfixes/buildlink3.mk"
-.include "../../x11/gtk2/buildlink3.mk"
+.include "../../mk/jpeg.buildlink3.mk"
+.include "../../www/curl/buildlink3.mk"
+.include "../../x11/qt5-qtbase/buildlink3.mk"
+.include "../../x11/qt5-qttools/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

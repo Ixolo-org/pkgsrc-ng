@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.23 2016/07/09 06:38:23 wiz Exp $
+# $NetBSD: Makefile,v 1.102 2026/09/02 19:03:01 wiz Exp $
 
-DISTNAME=		tqsl-2.2.1
-PKGREVISION=		1
+DISTNAME=		tqsl-2.8.5
+PKGREVISION=		2
 CATEGORIES=		ham
-MASTER_SITES=		http://sourceforge.net/projects/trustedqsl/files/TrustedQSL/v${PKGVERSION_NOREV}/
+MASTER_SITES=		http://www.arrl.org/files/file/LoTW%20Instructions/
 
 MAINTAINER=		makoto@ki.nu
-HOMEPAGE=		http://sourceforge.net/projects/trustedqsl/
+HOMEPAGE=		http://www.arrl.org/quick-start-tqsl
 COMMENT=		TrustedQSL, uploading QSL Data to LoTW of ARRL
 LICENSE=		arrl-license
 
@@ -14,38 +14,37 @@ LICENSE=		arrl-license
 # NOT_FOR_PLATFORM+=   NetBSD-5.*
 
 USE_TOOLS+=		perl gmake cmake
+# \todo tqsl is not documented to require c++11, but uses c++11 constructs
+# \todo tqsl does not add --std=c++11
 USE_LANGUAGES+=		c c++
+USE_CXX_FEATURES+=	c++11
 USE_LIBTOOL=		yes
-USE_CMAKE=		yes
 
-# There is an unresolved build failure, where -R for /usr/pkg/lib does
-# not precede /usr/X11R7/lib, and on a netbsd-5 system with base xorg,
-# an old version of pixman is found by the pkgsrc cairo.  The root
-# cause (aside from having two pixman versions installed) is ad hoc -L
-# usage in Makefile.am, without matching -R.
+CHECK_PORTABILITY_SKIP+=	osx_createdmg.sh
 
-do-configure:
-	(cd ${WRKSRC} ; \
-	cmake \
-	-DBDB_PREFIX=${PREFIX} \
-	-DBDB_INCLUDE_DIR=${PREFIX}/include \
-	-DCMAKE_BUILD_WITH_INSTALL_RPATH=TRUE \
-	-DCMAKE_INSTALL_PREFIX=${PREFIX} \
-	-DCMAKE_INSTALL_RPATH=${PREFIX}/lib \
-	-DCMAKE_INSTALL_RPATH_USE_LINK_PATH=FALSE \
-	-DCMAKE_INSTALL_MANDIR:PATH=${PKGMANDIR} \
-	.)
+.include "../../devel/cmake/build.mk"
+# \todo Check/rationalize
+CMAKE_CONFIGURE_ARGS+=	-DBDB_PREFIX=${PREFIX}
+CMAKE_CONFIGURE_ARGS+=	-DBDB_INCLUDE_DIR=${PREFIX}/include/db5
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_CONFIGURE_BUILD_WITH_INSTALL_RPATH=TRUE
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_CONFIGURE_INSTALL_PREFIX=${PREFIX}
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_CONFIGURE_INSTALL_RPATH=${PREFIX}/lib
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_CONFIGURE_INSTALL_RPATH_USE_LINK_PATH=FALSE
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_INSTALL_MANDIR:PATH=${PKGMANDIR}
 
+# \todo Move to doc
 post-install:
 	(cd ${WRKSRC} ;\
 	${INSTALL_DATA} LICENSE.txt ${DESTDIR}${PREFIX}/share/TrustedQSL/ \
 	)
-	# Conflicting PLIST with wxGTK28-2.8.12nb8:
-	${RM} -f ${DESTDIR}${PREFIX}/share/locale/*/LC_MESSAGES/wxstd.mo
+
+# \todo Perhaps change to lmdb, and (unlikely) consider an option.
+.include "../../devel/cmake/build.mk"
+.include "../../databases/db5/buildlink3.mk"
+#.include "../../databases/lmdb/buildlink3.mk"
 
 .include "../../textproc/expat/buildlink3.mk"
-.include "../../databases/db5/buildlink3.mk"
-.include "../../mk/wxGTK.mk"
+.include "../../security/openssl/buildlink3.mk"
 .include "../../www/curl/buildlink3.mk"
-
+.include "../../x11/wxGTK30/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

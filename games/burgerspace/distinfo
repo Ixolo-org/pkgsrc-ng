@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2016/07/28 23:18:26 kamil Exp $
+$NetBSD: distinfo,v 1.6 2026/01/05 21:37:12 ktnb Exp $
 
-SHA1 (burgerspace-1.9.2.tar.gz) = 0d1e62df6ab2abdfdaa2301c2fbadd0439e107c3
-RMD160 (burgerspace-1.9.2.tar.gz) = 9c5955a01fbc9fe517deb75cf41c9493e4b3bb3f
-SHA512 (burgerspace-1.9.2.tar.gz) = b2af53d6fcf1d52164870147aa8a5b08941ecb62f3d9bbce5c2872885923057481c21bc34f1e19b8aeb8a76acadd9a11c11fa7b6304438610e8a23e043b7deee
-Size (burgerspace-1.9.2.tar.gz) = 505314 bytes
+BLAKE2s (burgerspace-1.10.0.tar.gz) = 4606c718a8e4c843accd817a949769c181f2399fcb388ea7ed1deb500af65b54
+SHA512 (burgerspace-1.10.0.tar.gz) = 7ce6fa48829414ff7a48cb038b87842112c18829769105f34a842bffcfe99072ed6201ba3772f98efd115b8ffd9de0d1d15dc9f8b80a5f978f5763b72a358d8c
+Size (burgerspace-1.10.0.tar.gz) = 251038 bytes

@@ -1,22 +1,20 @@
-# $NetBSD: Makefile,v 1.4 2016/07/09 06:38:53 wiz Exp $
+# $NetBSD: Makefile,v 1.13 2022/06/28 11:35:33 wiz Exp $
 
 DISTNAME=	thumbpdf
-PKGNAME=	tex-${DISTNAME}-3.16
-PKGREVISION=	2
-TEXLIVE_REV=	34621
+PKGNAME=	tex-${DISTNAME}-3.17
+PKGREVISION=	4
+TEXLIVE_REV=	48625
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 COMMENT=	Thumbnails for pdfTeX and dvips/ps2pdf
 LICENSE=	lppl-1.3c
 
 USE_TOOLS+=	perl:run
-REPLACE_PERL=   bin/thumbpdf
-
-CONFLICTS+=	teTeX-bin<=3.0nb56
-CONFLICTS+=	teTeX-texmf<=3.0nb43
+REPLACE_PERL=	bin/thumbpdf
 
 INSTALLATION_DIRS+=	bin
 
+TEXLIVE_UNVERSIONED=	yes
 .include "../../print/texlive/package.mk"
 
 post-extract:

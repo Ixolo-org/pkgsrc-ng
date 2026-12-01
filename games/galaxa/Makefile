@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.21 2012/10/06 11:54:39 asau Exp $
-#
+# $NetBSD: Makefile,v 1.24 2021/04/21 15:44:25 wiz Exp $
 
 DISTNAME=	galaxa.0.1
 PKGNAME=	galaxa-0.1
 PKGREVISION=	3
 CATEGORIES=	games x11
-MASTER_SITES=	ftp://ftp.billsgames.com/unix/x/galaxa/
+#MASTER_SITES=	ftp://ftp.billsgames.com/unix/x/galaxa/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://web.archive.org/web/2/http://www.newbreedsoftware.com/galaxa/
+#HOMEPAGE=	http://web.archive.org/web/2/http://www.newbreedsoftware.com/galaxa/
 COMMENT=	Space game based loosely on "Galaga"
 
 WRKSRC=		${WRKDIR}/galaxa
@@ -19,7 +18,7 @@ INSTALL_MAKE_FLAGS+=	INSTALLROOT=${DESTDIR}${PREFIX}
 
 SETGIDGAME=	yes
 
-SPECIAL_PERMS+=	bin/galaxa ${SETGID_GAMES_PERMS}
+SPECIAL_PERMS+=		bin/galaxa ${SETGID_GAMES_PERMS}
 CONF_FILES_PERMS+=	${PREFIX}/share/examples/galaxa/galaxa-highs.dat \
 			/var/games/galaxa-highs.dat \
 			${GAMES_USER} ${GAMES_GROUP} ${GAMEDATAMODE}

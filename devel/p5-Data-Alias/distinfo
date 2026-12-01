@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.10 2015/11/04 17:41:17 agc Exp $
+$NetBSD: distinfo,v 1.16 2026/07/18 08:50:56 wiz Exp $
 
-SHA1 (Data-Alias-1.20.tar.gz) = 677484377e465e15a1eeb75917a52186cedcd127
-RMD160 (Data-Alias-1.20.tar.gz) = dbd5dfc58274979e239412444c803f7bb72d8dd3
-SHA512 (Data-Alias-1.20.tar.gz) = dd3b7d2dab328c27664ad170d949eb63a1abe95cfeed1998c2208aaa5758399c3c8188fa60e783566d43178dda8e50b78e0233b1810904733718d66eb25005d1
-Size (Data-Alias-1.20.tar.gz) = 63667 bytes
+BLAKE2s (Data-Alias-1.30.tar.gz) = 06edfefe2e50ea6a902510fa7fccc9efb18e15fdecfd8cb9e0592a85354e27d7
+SHA512 (Data-Alias-1.30.tar.gz) = 7ce382de7962946346f8452b41a8f2817865f4ea0ea015e1728d9b5094b91a5156ba602c6bb61f7750a783dd6e96eda890990ae4f553100f8660709fa81f2763
+Size (Data-Alias-1.30.tar.gz) = 57120 bytes

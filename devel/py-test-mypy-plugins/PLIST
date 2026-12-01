@@ -1,0 +1,24 @@
+@comment $NetBSD: PLIST,v 1.3 2025/04/12 21:10:57 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/entry_points.txt
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/pytest_mypy_plugins/__init__.py
+${PYSITELIB}/pytest_mypy_plugins/__init__.pyc
+${PYSITELIB}/pytest_mypy_plugins/__init__.pyo
+${PYSITELIB}/pytest_mypy_plugins/collect.py
+${PYSITELIB}/pytest_mypy_plugins/collect.pyc
+${PYSITELIB}/pytest_mypy_plugins/collect.pyo
+${PYSITELIB}/pytest_mypy_plugins/configs.py
+${PYSITELIB}/pytest_mypy_plugins/configs.pyc
+${PYSITELIB}/pytest_mypy_plugins/configs.pyo
+${PYSITELIB}/pytest_mypy_plugins/item.py
+${PYSITELIB}/pytest_mypy_plugins/item.pyc
+${PYSITELIB}/pytest_mypy_plugins/item.pyo
+${PYSITELIB}/pytest_mypy_plugins/py.typed
+${PYSITELIB}/pytest_mypy_plugins/schema.json
+${PYSITELIB}/pytest_mypy_plugins/utils.py
+${PYSITELIB}/pytest_mypy_plugins/utils.pyc
+${PYSITELIB}/pytest_mypy_plugins/utils.pyo

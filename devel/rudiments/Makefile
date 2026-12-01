@@ -1,29 +1,23 @@
-# $NetBSD: Makefile,v 1.38 2016/07/01 17:00:15 fhajny Exp $
-#
+# $NetBSD: Makefile,v 1.84 2026/05/14 16:40:48 ryoon Exp $
 
-DISTNAME=		rudiments-0.55.0
-CATEGORIES=		devel
-MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=rudiments/}
+DISTNAME=	rudiments-1.4.2
+PKGREVISION=	14
+CATEGORIES=	devel
+MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=rudiments/}
 
-MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://rudiments.sourceforge.net/
-COMMENT=		C++ class library for client/server/daemon applications
-LICENSE=		gnu-lgpl-v2
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://rudiments.sourceforge.net/
+COMMENT=	C++ class library for client/server/daemon applications
+LICENSE=	gnu-lgpl-v2
 
-GNU_CONFIGURE=		YES
-USE_TOOLS+=		gmake
 USE_LANGUAGES=		c c++
-USE_LIBTOOL=		YES
-USE_PKGLOCALEDIR=	YES
-PTHREAD_AUTO_VARS=	YES
-
-BUILDLINK_TRANSFORM+=	rm:-Wno-long-double
-
-.include "../../mk/compiler.mk"
-.if !empty(PKGSRC_COMPILER:Mclang)
-_WRAP_EXTRA_ARGS.CXX+=	-Wno-error=unused-private-field
-CWRAPPERS_APPEND.cxx+=	-Wno-error=unused-private-field
-.endif
+USE_LIBTOOL=		yes
+USE_PKGLOCALEDIR=	yes
+USE_TOOLS+=		gmake
+GNU_CONFIGURE=		yes
+CONFIGURE_ARGS+=	--disable-apache2
+CONFIGURE_ARGS+=	--disable-werror
+PTHREAD_AUTO_VARS=	yes
 
 .include "../../devel/pcre/buildlink3.mk"
 .include "../../security/openssl/buildlink3.mk"

@@ -1,10 +1,10 @@
-# $NetBSD: Makefile,v 1.20 2013/04/06 20:27:22 rodent Exp $
+# $NetBSD: Makefile,v 1.25 2026/09/02 19:03:11 wiz Exp $
 
 .include "Makefile.common"
 
-PKGREVISION=		5
+PKGREVISION=		9
 
-USE_TOOLS+=		makeinfo zip
+USE_TOOLS+=	makeinfo zip
 INFO_FILES=	yes
 
 CONFIGURE_ARGS+=	--disable-gtk-peer

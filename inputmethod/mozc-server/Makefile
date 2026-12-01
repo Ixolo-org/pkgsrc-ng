@@ -1,18 +1,36 @@
-# $NetBSD: Makefile,v 1.27 2016/08/03 10:23:00 adam Exp $
+# $NetBSD: Makefile,v 1.105 2026/09/02 19:03:07 wiz Exp $
 
 PKGNAME=	${DISTNAME:S/mozc-/mozc-server-/}
-PKGREVISION=	1
+PKGREVISION=	14
 
 INSTALLATION_DIRS+=	libexec
 
+post-configure:
+	cd ${WRKSRC}/dist && \
+		unzip -d ../dictionary jigyosyo.zip && \
+		unzip -d ../dictionary ken_all.zip
+
 do-build:
 	cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} \
-		${PYTHONBIN} build_mozc.py build \
-		-c ${MOZC_BUILD_MODE} \
-			server/server.gyp:mozc_server
+		${PREFIX}/bin/bazel \
+			--output_user_root=${WRKDIR}/bazel \
+			--client_debug \
+			build \
+			server:mozc_server \
+			--host_action_env=CWRAPPERS_CONFIG_DIR=${CWRAPPERS_CONFIG_DIR} \
+			--action_env=CWRAPPERS_CONFIG_DIR=${CWRAPPERS_CONFIG_DIR} \
+			--host_action_env=PATH=${PATH} \
+			--action_env=PATH=${PATH} \
+			--sandbox_debug \
+			--verbose_failures \
+			--subcommands \
+			--distdir=${WRKSRC}/dist \
+			--jobs=${MAKE_JOBS:U1} \
+			--config oss_linux --compilation_mode opt
 
 do-install:
-	${INSTALL_PROGRAM} ${WRKSRC}/out_${OSDEST}/${MOZC_BUILD_MODE}/mozc_server \
+	${INSTALL_PROGRAM} ${WRKSRC}/bazel-out/${OSDEST}/bin/server/mozc_server \
 		${DESTDIR}${PREFIX}/libexec/mozc_server
 
 .include "../../inputmethod/mozc-server/Makefile.common"
+.include "../../mk/bsd.pkg.mk"

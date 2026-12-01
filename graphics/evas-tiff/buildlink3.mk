@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.3 2016/03/05 11:27:48 jperkin Exp $
+# $NetBSD: buildlink3.mk,v 1.14 2025/08/30 22:45:18 wiz Exp $
 
 BUILDLINK_TREE+=	evas-tiff
 
@@ -6,8 +6,8 @@ BUILDLINK_TREE+=	evas-tiff
 EVAS_TIFF_BUILDLINK3_MK:=
 
 BUILDLINK_API_DEPENDS.evas-tiff+=	evas-tiff>=1.7.7
-BUILDLINK_ABI_DEPENDS.evas-tiff?=	evas-tiff>=1.7.7nb2
-BUILDLINK_PKGSRCDIR.evas-tiff?=	../../graphics/evas-tiff
+BUILDLINK_ABI_DEPENDS.evas-tiff?=	evas-tiff>=1.7.10nb8
+BUILDLINK_PKGSRCDIR.evas-tiff?=		../../graphics/evas-tiff
 
 .include "../../fonts/fontconfig/buildlink3.mk"
 .include "../../graphics/evas/buildlink3.mk"

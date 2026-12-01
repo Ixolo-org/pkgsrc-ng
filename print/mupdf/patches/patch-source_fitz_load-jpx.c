@@ -1,28 +1,53 @@
-$NetBSD: patch-source_fitz_load-jpx.c,v 1.3 2016/07/15 12:32:33 leot Exp $
+$NetBSD: patch-source_fitz_load-jpx.c,v 1.11 2026/03/03 21:49:01 yhardy Exp $
 
- o Restrict OPJ_STATIC to Windows (avoid linking errors due to hidden symbols)
- o Fix build with openjpeg-2.1.
-   I have misgivings about the code though.
+- MuPDF does some locking around its allocation calls; it overrides openjpeg's
+  allocators to do this locking too. However mupdf tries to manually align things
+  in a way that doesn't match what openjpeg does, which we noticed when frees
+  were segfaulting because the addresses didn't match up.
 
---- source/fitz/load-jpx.c.orig	2016-04-21 11:14:32.000000000 +0000
+  In the case of the openjpeg port it's relying on malloc(3)'s guarantee
+  "The allocated space is suitably aligned (after possible pointer coercion)
+  for storage of any type of object" so patch mupdf to do the same.
+
+  Fixes crash noticed by jca@ in https://www.broadband-forum.org/technical/download/TR-177.pdf
+
+  From OpenBSD ports textproc/mupdf/patch-source_fitz_load-jpx_c,v 1.5.
+
+--- source/fitz/load-jpx.c.orig	2026-02-18 16:24:19.000000000 +0000
 +++ source/fitz/load-jpx.c
-@@ -3,7 +3,9 @@
- /* Without the definition of OPJ_STATIC, compilation fails on windows
-  * due to the use of __stdcall. We believe it is required on some
-  * linux toolchains too. */
-+#ifdef _WIN32
- #define OPJ_STATIC
-+#endif
- #ifndef _MSC_VER
- #define OPJ_HAVE_STDINT_H
- #endif
-@@ -117,7 +119,8 @@ fz_load_jpx(fz_context *ctx, unsigned ch
- 	opj_stream_set_read_function(stream, fz_opj_stream_read);
- 	opj_stream_set_skip_function(stream, fz_opj_stream_skip);
- 	opj_stream_set_seek_function(stream, fz_opj_stream_seek);
--	opj_stream_set_user_data(stream, &sb);
-+	/* XXX: sb is on the stack, so no user data free-er needed; I'm not sure that placing it on the stack will work though? */
-+	opj_stream_set_user_data(stream, &sb, NULL);
- 	/* Set the length to avoid an assert */
- 	opj_stream_set_user_data_length(stream, size);
+@@ -163,19 +163,7 @@ static void * fz_opj_aligned_malloc_n(size_t alignment
  
+ static void * fz_opj_aligned_malloc_n(size_t alignment, size_t size)
+ {
+-	uint8_t *ptr;
+-	size_t off;
+-
+-	if (size == 0)
+-		return NULL;
+-
+-	size += alignment + sizeof(uint8_t);
+-	ptr = fz_opj_malloc(size);
+-	if (ptr == NULL)
+-		return NULL;
+-	off = alignment-(((int)(intptr_t)ptr) & (alignment - 1));
+-	ptr[off-1] = (uint8_t)off;
+-	return ptr + off;
++	return fz_opj_malloc(size);
+ }
+ 
+ void * fz_opj_aligned_malloc(size_t size)
+@@ -190,13 +178,7 @@ void fz_opj_aligned_free(void* ptr_)
+ 
+ void fz_opj_aligned_free(void* ptr_)
+ {
+-	uint8_t *ptr = (uint8_t *)ptr_;
+-	uint8_t off;
+-	if (ptr == NULL)
+-		return;
+-
+-	off = ptr[-1];
+-	fz_opj_free((void *)(((unsigned char *)ptr) - off));
++	fz_opj_free(ptr_);
+ }
+ 
+ #if 0

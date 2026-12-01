@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2026/01/18 14:30:28 ryoon Exp $
+
+BLAKE2s (libopusenc-0.3.tar.gz) = 7d4314fcbfe413400fd56255496114b90096cae2f94ffc06617a001cfa5f07e9
+SHA512 (libopusenc-0.3.tar.gz) = 41aae6b0a3d359335728a49537a42a4573de9f2d3d39ad875cda501be88307bf6d63060f19efed34e65bb5a5b08ec22299e21e2047d1963b55d280ca91f5f6fa
+Size (libopusenc-0.3.tar.gz) = 408391 bytes

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.11 2016/03/15 16:46:50 taca Exp $
+$NetBSD: distinfo,v 1.44 2025/08/11 15:45:03 taca Exp $
 
-SHA1 (puma-2.16.0.gem) = b25ed1528acd909fd42301d3f1f1548047cceda9
-RMD160 (puma-2.16.0.gem) = 6045a0c59ea31a6d3bf312e0ccbfac9ebdb24527
-SHA512 (puma-2.16.0.gem) = 04a8230d18662669452b14febcc9d07ca6daa1a718f3fd38c9dbead975822e28344ff83dd0c9816321a6d95d552433fe1401c0e4534e3dd267664018d06fff02
-Size (puma-2.16.0.gem) = 100352 bytes
+BLAKE2s (puma-6.6.1.gem) = 53343063bd6e34e63d2425a9c4094ad80c82bca1d53feabcde14ad7e1939eb43
+SHA512 (puma-6.6.1.gem) = 0b48d68ec40c3683ec07f4d55b3bb41d4373ab62dcba77044047b7b5317bb312f276d7c27ee39895097042b885dfe3342f30f18f83434af0a4a3abf48f2eb2a9
+Size (puma-6.6.1.gem) = 239104 bytes

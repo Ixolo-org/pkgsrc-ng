@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.26 2016/02/22 10:11:22 roy Exp $
-#
+# $NetBSD: Makefile,v 1.43 2025/12/24 22:46:50 roy Exp $
 
-DISTNAME=		openresolv-3.7.3
+DISTNAME=		openresolv-3.17.4
 CATEGORIES=		net
-MASTER_SITES=		ftp://roy.marples.name/pub/openresolv/
-MASTER_SITES+=		http://roy.aydogan.net/openresolv/
+MASTER_SITES=		${MASTER_SITE_GITHUB:=NetworkConfiguration/}
+GITHUB_PROJECT=		openresolv
+GITHUB_RELEASE=		v${PKGVERSION_NOREV}
 EXTRACT_SUFX=		.tar.xz
 
 MAINTAINER=		roy@NetBSD.org
-HOMEPAGE=		http://roy.marples.name/projects/openresolv/
+HOMEPAGE=		https://roy.marples.name/projects/openresolv/
 COMMENT=		Framework for managing /etc/resolv.conf
 LICENSE=		modified-bsd
 

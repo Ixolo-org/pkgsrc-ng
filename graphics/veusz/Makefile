@@ -1,14 +1,19 @@
-# $NetBSD: Makefile,v 1.53 2016/03/05 11:28:41 jperkin Exp $
+# $NetBSD: Makefile,v 1.101 2026/09/02 19:02:57 wiz Exp $
 
-DISTNAME=		veusz-1.21
-PKGREVISION=		2
+DISTNAME=		veusz-3.5.3
+PKGREVISION=		18
 CATEGORIES=		graphics
-MASTER_SITES=		http://download.gna.org/veusz/
+MASTER_SITES=		${MASTER_SITE_GITHUB:=veusz/}
+GITHUB_RELEASE=		${DISTNAME}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://home.gna.org/veusz/
+#HOMEPAGE=		https://veusz.github.io/
 COMMENT=		Scientific plotting package
 LICENSE=		gnu-gpl-v2
+
+TOOL_DEPENDS+=		${PYPKGPREFIX}-sip6-[0-9]*:../../x11/py-sip6
+TOOL_DEPENDS+=		${PYPKGPREFIX}-tomli-[0-9]*:../../textproc/py-tomli
+DEPENDS+=		${PYPKGPREFIX}-qt5-[0-9]*:../../x11/py-qt5
 
 USE_LANGUAGES=		c c++
 
@@ -24,6 +29,11 @@ INSTALLATION_DIRS+=	share/icons/hicolor/48x48/apps
 INSTALLATION_DIRS+=	share/icons/hicolor/64x64/apps
 INSTALLATION_DIRS+=	share/icons/hicolor/scalable/apps
 INSTALLATION_DIRS+=	share/mime/packages
+
+ALL_ENV+=		QMAKE_EXE=${QTDIR}/bin/qmake
+ALL_ENV+=		SIP_DIR=${PREFIX}/share/sip${PYVERSSUFFIX}
+
+PYTHON_VERSIONS_INCOMPATIBLE=	310 311
 
 post-install:
 	${INSTALL_DATA} ${WRKSRC}/support/veusz.desktop \
@@ -41,9 +51,7 @@ post-install:
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
 .include "../../graphics/hicolor-icon-theme/buildlink3.mk"
 .include "../../lang/python/application.mk"
-.include "../../lang/python/distutils.mk"
-.include "../../x11/qt4-libs/buildlink3.mk"
-.include "../../x11/py-qt4/buildlink3.mk"
-.include "../../x11/py-sip/buildlink3.mk"
+.include "../../lang/python/egg.mk"
+.include "../../x11/qt5-qtbase/buildlink3.mk"
 .include "../../math/py-numpy/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

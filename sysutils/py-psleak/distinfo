@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2026/07/23 11:44:13 adam Exp $
+
+BLAKE2s (psleak-0.1.6.tar.gz) = 65c6da5a9a431912a4787ebb90c9ed9dbf572d4104bb1c9a2b7ba742d6fcc465
+SHA512 (psleak-0.1.6.tar.gz) = a6cce6a3aceaa2b2628c4b70bb4c8c17763782a412a1ee0ae6d405612781c687f072f363d0cf896ad47c3595534289e26d6a38e117aeb42b0f6e6651969b7417
+Size (psleak-0.1.6.tar.gz) = 30480 bytes

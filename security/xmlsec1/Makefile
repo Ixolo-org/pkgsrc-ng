@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.31 2016/03/05 11:27:55 jperkin Exp $
-#
+# $NetBSD: Makefile,v 1.53 2026/01/07 08:48:47 wiz Exp $
 
-DISTNAME=		xmlsec1-1.2.19
+DISTNAME=		xmlsec1-1.2.41
 PKGREVISION=		1
 CATEGORIES=		security
-MASTER_SITES=		http://www.aleksey.com/xmlsec/download/
+MASTER_SITES=		https://www.aleksey.com/xmlsec/download/
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.aleksey.com/xmlsec/
+HOMEPAGE=		https://www.aleksey.com/xmlsec/
 COMMENT=		XML signature and encryption library
 LICENSE=		mit AND mpl-1.1 # plus advertising clause
 
@@ -16,11 +15,14 @@ USE_TOOLS+=		pkg-config
 USE_PKGLOCALEDIR=	yes
 USE_LIBTOOL=		yes
 
-PKGCONFIG_OVERRIDE+=	${WRKSRC}/xmlsec-gcrypt.pc.in
-PKGCONFIG_OVERRIDE+=	${WRKSRC}/xmlsec-gnutls.pc.in
-PKGCONFIG_OVERRIDE+=	${WRKSRC}/xmlsec-nss.pc.in
-PKGCONFIG_OVERRIDE+=	${WRKSRC}/xmlsec-openssl.pc.in
-PKGCONFIG_OVERRIDE+=	${WRKSRC}/xmlsec.pc.in
+# error: 'for' loop initial declarations are only allowed in C99 mode
+FORCE_C_STD=		c99
+
+PKGCONFIG_OVERRIDE+=	xmlsec-gcrypt.pc.in
+PKGCONFIG_OVERRIDE+=	xmlsec-gnutls.pc.in
+PKGCONFIG_OVERRIDE+=	xmlsec-nss.pc.in
+PKGCONFIG_OVERRIDE+=	xmlsec-openssl.pc.in
+PKGCONFIG_OVERRIDE+=	xmlsec.pc.in
 
 CONFIGURE_ARGS+=	--with-openssl=${BUILDLINK_PREFIX.openssl}
 CONFIGURE_ARGS+=	--without-gnutls

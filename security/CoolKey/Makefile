@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.6 2013/02/01 22:21:09 wiz Exp $
+# $NetBSD: Makefile,v 1.8 2019/11/04 21:12:51 rillig Exp $
 #
 
 DISTNAME=	coolkey-1.1.0
@@ -7,7 +7,7 @@ CATEGORIES=	security
 MASTER_SITES=	http://directory.fedora.redhat.com/download/coolkey/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://directory.fedora.redhat.com/wiki/CoolKey
+#HOMEPAGE=	http://directory.fedora.redhat.com/wiki/CoolKey
 COMMENT=	Driver support for the CoolKey and CAC products
 LICENSE=	gnu-lgpl-v2
 
@@ -31,9 +31,9 @@ USE_TOOLS+=	gsed
 USE_LANGUAGES=	c c++
 AUTOCONF_REQD=	2.59
 
-CONFIGURE_ARGS+=        --sharedstatedir=${VARBASE:Q}
-CONFIGURE_ARGS+=        --localstatedir=${VARBASE:Q}
-CONFIGURE_ARGS+=        --sysconfdir=${PKG_SYSCONFDIR:Q}
+CONFIGURE_ARGS+=	--sharedstatedir=${VARBASE:Q}
+CONFIGURE_ARGS+=	--localstatedir=${VARBASE:Q}
+CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR:Q}
 CONFIGURE_ARGS+=	--disable-dependency-tracking
 
 PKGCONFIG_OVERRIDE+=	src/libckyapplet/libckyapplet.pc.in

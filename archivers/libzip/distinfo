@@ -1,6 +1,6 @@
-$NetBSD: distinfo,v 1.22 2016/05/28 09:59:43 wiz Exp $
+$NetBSD: distinfo,v 1.51.12.1 2026/10/21 00:36:19 maya Exp $
 
-SHA1 (libzip-1.1.3.tar.xz) = 3d856dd6c547cd47b05a41ffa936b02a3550456a
-RMD160 (libzip-1.1.3.tar.xz) = 52967da10cfb7a028097611a3a2cacbff4a8de09
-SHA512 (libzip-1.1.3.tar.xz) = a3be13a98ab28d5a2c3729ba6b01891c1fdbee724e6827d208a8d33dad7108a57c82108409f8073002a4fddae97490bdbe7697dccb70ac9601ee862d4271f138
-Size (libzip-1.1.3.tar.xz) = 460128 bytes
+BLAKE2s (libzip-1.12.1.tar.xz) = 6cee5faaa8f3caa81dd958d086260ffa53f9d728e57ac2014bf90558d2b2e319
+SHA512 (libzip-1.12.1.tar.xz) = acc848242e8c0fc85c7e7984f633d898443156024cb67ee4facb657c80dd397b01326e5c32bc3955eba7ffcecdc39bebabfd27ea2d38e80603dae15581cf00e1
+Size (libzip-1.12.1.tar.xz) = 813384 bytes
+SHA1 (patch-regress_support_nihtest.conf.in) = c73430f947353220980c5ed4b25bb7714c677d39

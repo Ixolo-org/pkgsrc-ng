@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 01:02:48 agc Exp $
+$NetBSD: distinfo,v 1.5 2021/10/26 11:14:45 nia Exp $
 
-SHA1 (tex-tabu-21534/tabu.doc.tar.xz) = e888069443dd596f1210e232215ea644dbde1fd5
-RMD160 (tex-tabu-21534/tabu.doc.tar.xz) = d0b5b2eff55e8811ca150e3d9f4a81fec35a0646
-SHA512 (tex-tabu-21534/tabu.doc.tar.xz) = b4ed7a52d478dc35cf244ef4ed785ef7c4d4490f84ae1d3c8f949ff0359b96039c9e011f6cd55804a754c42bc308d13c907b43cd1b6589e8b86ac68a836d4a0e
-Size (tex-tabu-21534/tabu.doc.tar.xz) = 1409568 bytes
+BLAKE2s (tex-tabu-49707/tabu.doc.tar.xz) = e07c1de19d66c2cbcbdd456268730a6375073f86448bc1b373d07e5894660d9e
+SHA512 (tex-tabu-49707/tabu.doc.tar.xz) = c95b8520cdbb3f87eebeecd7491a26915d579fa685e0e70205a569d70cf8eeaf9d56cdcb2c6d8ffddb0224c7c2cbe61cab24cb344c83111be8d9180dd262904a
+Size (tex-tabu-49707/tabu.doc.tar.xz) = 1458864 bytes

@@ -1,44 +1,48 @@
-# $NetBSD: Makefile,v 1.29 2016/07/09 13:03:36 wiz Exp $
+# $NetBSD: Makefile,v 1.60 2026/01/22 21:00:42 adam Exp $
 
-DISTNAME=	tdb-1.3.8
+DISTNAME=	tdb-1.4.15
 CATEGORIES=	databases
-MASTER_SITES=	http://www.samba.org/ftp/tdb/
+MASTER_SITES=	https://www.samba.org/ftp/tdb/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://tdb.samba.org/
+HOMEPAGE=	https://tdb.samba.org/
 COMMENT=	Small database system which uses files to store data
 LICENSE=	gnu-gpl-v3
 
-BUILD_DEPENDS+=	libxslt-[0-9]*:../../textproc/libxslt
-BUILD_DEPENDS+=	docbook-xsl-[0-9]*:../../textproc/docbook-xsl
+TOOL_DEPENDS+=	libxslt-[0-9]*:../../textproc/libxslt
+TOOL_DEPENDS+=	docbook-xsl-[0-9]*:../../textproc/docbook-xsl
 
 # both install tdbtool and tdbdump
 CONFLICTS+=	samba<3.6.6nb3
 
 USE_TOOLS+=		gmake
 HAS_CONFIGURE=		yes
-CONFIGURE_ARGS+=	--disable-python
 CONFIGURE_ARGS+=	--mandir=${PREFIX}/${PKGMANDIR}
-
+CONFIGURE_ARGS+=	--abi-check-disable
+CONFIGURE_ARGS+=	--disable-symbol-versions
+.if defined(MAKE_JOBS) && !empty(MAKE_JOBS) && !(defined(MAKE_JOBS_SAFE) && ${MAKE_JOBS_SAFE:U:tl} == no)
+CONFIGURE_ARGS+=	--jobs=${MAKE_JOBS}
+.else
+CONFIGURE_ARGS+=	--jobs=1
+.endif
 PKGCONFIG_OVERRIDE=	tdb.pc.in
-
-PYTHON_FOR_BUILD_ONLY=	yes
-REPLACE_PYTHON+= buildtools/bin/waf
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # not yet ported as of 1.2.12
+TEST_TARGET=		test
 
 USE_GCC_RUNTIME=	yes
 
-.include "../../mk/bsd.prefs.mk"
+PY_PATCHPLIST=		yes
+REPLACE_PYTHON+=	buildtools/bin/waf
+MAKE_FLAGS+=		WAF_BINARY=${PYTHONBIN}\ ${WRKSRC}/buildtools/bin/waf
 
-.if ${OPSYS} == "Darwin"
-post-build:
-	@install_name_tool -id ${PREFIX}/lib/libtdb.dylib \
-		${WRKSRC}/bin/default/libtdb.dylib
+SUBST_CLASSES+=		docbook
+SUBST_MESSAGE.docbook=	Fixing docbook URLs.
+SUBST_FILES.docbook+=	buildtools/wafsamba/samba_conftests.py
+SUBST_FILES.docbook+=	buildtools/wafsamba/wafsamba.py
+SUBST_STAGE.docbook=	pre-configure
+SUBST_SED.docbook+=	-e 's,http://docbook.sourceforge.net/release/xsl/current,${PREFIX}/share/xsl/docbook,g'
 
-post-install:
-	@install_name_tool -id ${PREFIX}/lib/libtdb.dylib \
-		${DESTDIR}${PREFIX}/lib/libtdb.${PKGVERSION_NOREV}.dylib
-.endif
-
+.include "../../devel/gettext-lib/buildlink3.mk"
 .include "../../lang/python/application.mk"
+.include "../../lang/python/extension.mk"
+.include "../../mk/pthread.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

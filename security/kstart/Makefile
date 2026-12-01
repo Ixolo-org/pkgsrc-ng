@@ -1,17 +1,17 @@
-# $NetBSD: Makefile,v 1.3 2012/10/23 18:16:31 asau Exp $
+# $NetBSD: Makefile,v 1.8 2025/04/19 07:58:21 wiz Exp $
 
-DISTNAME=	kstart-4.1
+DISTNAME=	kstart-4.2
+PKGREVISION=	2
 CATEGORIES=	sysutils
 MASTER_SITES=	http://archives.eyrie.org/software/kerberos/
 
 MAINTAINER=	jakllsch@NetBSD.org
-HOMEPAGE=	http://www.eyrie.org/~eagle/software/kstart/
+HOMEPAGE=	https://www.eyrie.org/~eagle/software/kstart/
 COMMENT=	Kerberos v5 kinit daemon that uses keytabs
 LICENSE=	mit
 
 GNU_CONFIGURE=	yes
 
-CONFIGURE_ARGS+=	--disable-k4start
 CONFIGURE_ARGS+=	--enable-setpag
 
 # As the NetBSD base system doesn't ship with afslog

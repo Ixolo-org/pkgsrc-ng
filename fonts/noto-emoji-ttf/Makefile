@@ -1,19 +1,18 @@
-# $NetBSD: Makefile,v 1.2 2016/07/09 06:24:05 ryoon Exp $
+# $NetBSD: Makefile,v 1.12 2025/09/30 16:07:37 wiz Exp $
 
-DISTNAME=		NotoEmoji-Regular
-PKGNAME=		noto-emoji-ttf-1.05
+DISTNAME=		noto-emoji-2.051
+PKGNAME=		${DISTNAME:S/emoji/emoji-ttf/}
 CATEGORIES=		fonts
-MASTER_SITES=		${MASTER_SITE_GITHUB:=googlei18n/}
+MASTER_SITES=		${MASTER_SITE_GITHUB:=googlefonts/}
+GITHUB_PROJECT=		noto-emoji
+GITHUB_TAG=		v${PKGVERSION_NOREV}
 
 MAINTAINER=		ryoon@NetBSD.org
-HOMEPAGE=		https://www.google.com/get/noto/
+HOMEPAGE=		https://fonts.google.com/noto/specimen/Noto+Color+Emoji
 COMMENT=		Noto Emoji Font from Google
-LICENSE=		apache-2.0
+LICENSE=		ofl-v1.1
 
-GITHUB_PROJECT=		noto-emoji
-GITHUB_TAG=		2f1ffdd6fbbd05d6f382138a3d3adcd89c5ce800
-
-DIST_SUBDIR=		${PKGNAME_NOREV}
+CONFLICTS+=		noto-ttf-[0-9]*
 
 NO_BUILD=		yes
 USE_LANGUAGES=		# none
@@ -23,7 +22,6 @@ FONTSDIR=		share/fonts/X11/TTF
 INSTALLATION_DIRS=	${FONTSDIR}
 
 do-install:
-	${INSTALL_DATA} ${WRKSRC}/fonts/NotoEmoji-Regular.ttf \
-		${DESTDIR}/${PREFIX}/${FONTSDIR}
+	${INSTALL_DATA} ${WRKSRC}/fonts/NotoColorEmoji.ttf ${DESTDIR}${PREFIX}/${FONTSDIR}
 
 .include "../../mk/bsd.pkg.mk"

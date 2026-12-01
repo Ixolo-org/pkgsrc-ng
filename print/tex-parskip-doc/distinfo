@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 01:02:34 agc Exp $
+$NetBSD: distinfo,v 1.8 2021/10/26 11:14:16 nia Exp $
 
-SHA1 (tex-parskip-19963/parskip.doc.tar.xz) = c3bf091987e771213537695d73cc6c4b678c5c9b
-RMD160 (tex-parskip-19963/parskip.doc.tar.xz) = 703829ea951cbcc5ef12da3cf401546cae1c54cf
-SHA512 (tex-parskip-19963/parskip.doc.tar.xz) = e9c7d7d51834fec74abea860649041be749a71d2b68c0ddc1c0f87c57dc9a83570e85a59b2f6520573ab21a7a67d688c9198bb14cf887807986aff8548a944d7
-Size (tex-parskip-19963/parskip.doc.tar.xz) = 176612 bytes
+BLAKE2s (parskip.doc.r58358.tar.xz) = 3a46cb07c8cce056050d6525f2ebf51bdf22caaa01356f44b41167d3f4dcfa79
+SHA512 (parskip.doc.r58358.tar.xz) = 759e9e8d698f8ad77ce388ec127f158a7280586338c6e56e1f9188a9a2e8106cb482f8ebc4e252749331e65ac2a771884124b16e3ea5e9ac76005439ca85876b
+Size (parskip.doc.r58358.tar.xz) = 312668 bytes

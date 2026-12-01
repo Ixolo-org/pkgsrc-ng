@@ -1,23 +1,26 @@
-# $NetBSD: Makefile,v 1.8 2016/07/21 12:24:33 wiz Exp $
+# $NetBSD: Makefile,v 1.24 2026/09/15 06:29:15 wiz Exp $
 
-DISTNAME=	opus-1.1.3
+DISTNAME=	opus-1.6.1
 PKGNAME=	lib${DISTNAME}
+PKGREVISION=	1
 CATEGORIES=	audio
-MASTER_SITES=	http://downloads.xiph.org/releases/opus/
+MASTER_SITES=	https://downloads.xiph.org/releases/opus/
 
 MAINTAINER=	ryoon@NetBSD.org
-HOMEPAGE=	http://opus-codec.org/
+HOMEPAGE=	https://opus-codec.org/
 COMMENT=	Totally open, royalty-free, highly versatile audio codec library
 LICENSE=	modified-bsd
 
-CONFLICTS=	opus<=1.0.2
 SUPERSEDES=	opus<=1.0.2
 
-GNU_CONFIGURE=	yes
 USE_LIBTOOL=	yes
-USE_TOOLS+=	gmake pkg-config
+USE_TOOLS+=	gmake perl
+GNU_CONFIGURE=	yes
+TEST_TARGET=	check
 
 PKGCONFIG_OVERRIDE+=	opus.pc.in
+
+REPLACE_PERL+=	celt/arm/arm2gnu.pl
 
 .include "options.mk"
 

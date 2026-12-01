@@ -1,15 +1,15 @@
-# $NetBSD: Makefile.common,v 1.10 2016/08/13 08:15:47 bsiegert Exp $
+# $NetBSD: Makefile.common,v 1.71 2026/09/10 20:52:28 drixter Exp $
 #
 # used by archivers/libunrar/Makefile
 # used by archivers/unrar/Makefile
 
-DISTNAME=	unrarsrc-5.4.4
+DISTNAME=	unrarsrc-7.3.1
 PKGNAME=	${DISTNAME:S/src//}
 CATEGORIES=	archivers
-MASTER_SITES=	http://www.rarlab.com/rar/
+MASTER_SITES=	https://www.rarlab.com/rar/
 
-MAINTAINER=	wiz@NetBSD.org
-HOMEPAGE=	http://www.rarlab.com/
+MAINTAINER=	drixter@e-utp.net
+HOMEPAGE=	https://www.rarlab.com/rar_add.htm
 COMMENT=	Extract, view & test RAR archives
 LICENSE=	unrar-license
 # From private mail addressed to pkgsrc maintainers:
@@ -18,10 +18,12 @@ LICENSE=	unrar-license
 # From: Eugene Roshal <roshal@rarlab.com>
 # You can redistribute either original or modified binaries or sources.
 
-NO_CONFIGURE=	YES
-USE_LANGUAGES=	c++
+NO_CONFIGURE=		yes
+USE_LANGUAGES=		c++
+USE_CXX_FEATURES=	c++11
+FORCE_CXX_STD=		c++11
 # XXX: makefile has DOS line endings
-USE_TOOLS+=	gmake
+USE_TOOLS+=		gmake
 
 MAKE_FILE=	makefile
 MAKE_FLAGS+=	CXX=${CXX:Q} CXXFLAGS=${CXXFLAGS:Q} LDFLAGS=${LDFLAGS:Q}

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2015/11/03 03:28:41 agc Exp $
+$NetBSD: distinfo,v 1.8 2021/10/26 10:17:21 nia Exp $
 
-SHA1 (Proc-InvokeEditor-1.07.tar.gz) = 301c6e08278b147dee354127c61dffe721a6dafd
-RMD160 (Proc-InvokeEditor-1.07.tar.gz) = d8391020e434e6e390b059e033c10593723df105
-SHA512 (Proc-InvokeEditor-1.07.tar.gz) = e732b8e1bd9311a39de18c53a735bab2e45035454c5bb8bad5aff244a8a09a6bfade9acc9a7ffccb1967ce4f0c7f1338db4e567c367dd710456bc13c609e80ec
-Size (Proc-InvokeEditor-1.07.tar.gz) = 6580 bytes
+BLAKE2s (Proc-InvokeEditor-1.13.tar.gz) = da07c58db0ffddef298866be1a9eca828af3d6ee6a80eec2ecf18f5d2782b882
+SHA512 (Proc-InvokeEditor-1.13.tar.gz) = 1048f2e825ef9324f566393dcc808a6b6c3a2080d202399369e05a266f97b8174f4f3e2a39fa75c55aafb2d2913da4909b1112acd2e804dc479a81ebd7a9348f
+Size (Proc-InvokeEditor-1.13.tar.gz) = 14032 bytes

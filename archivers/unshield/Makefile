@@ -1,19 +1,22 @@
-# $NetBSD: Makefile,v 1.6 2013/10/23 18:22:44 adam Exp $
+# $NetBSD: Makefile,v 1.18 2025/04/03 16:22:13 adam Exp $
 
-DISTNAME=	unshield-0.6
+DISTNAME=	unshield-1.6.2
 CATEGORIES=	archivers
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=synce/}
+MASTER_SITES=	${MASTER_SITE_GITHUB:=twogood/}
 
-MAINTAINER=	martin@NetBSD.org
-HOMEPAGE=	http://sourceforge.net/projects/synce/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://github.com/twogood/unshield
 COMMENT=	Extract InstallShield .CAB files
 LICENSE=	mit
 
-USE_LIBTOOL=		yes
+USE_LANGUAGES=		c c++
 USE_TOOLS+=		pkg-config
-GNU_CONFIGURE=		yes
+CMAKE_CONFIGURE_ARGS+=	-DBUILD_SHARED=ON
 
-PKGCONFIG_OVERRIDE+=	libunshield.pc.in
+LDFLAGS+=	-liconv
 
+.include "../../converters/libiconv/buildlink3.mk"
+.include "../../devel/cmake/build.mk"
 .include "../../devel/zlib/buildlink3.mk"
+.include "../../security/openssl/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.15 2026/06/08 13:12:26 mef Exp $
+
+BLAKE2s (R/usethis_3.2.1.tar.gz) = acc1bedff2979c427f53418bf2221d6c7f94bb42aa70533bdd053e6e6c5a3880
+SHA512 (R/usethis_3.2.1.tar.gz) = a10a678fa16d7d84170f4c4545b3418c6dc7bd6e5fd7bec7cfc1d63d0ec128b62af637c43f8b27f76b96b9679360faad03b6081989d9223431f65bb56cc23ad1
+Size (R/usethis_3.2.1.tar.gz) = 393912 bytes

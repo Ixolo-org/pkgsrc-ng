@@ -1,91 +1,74 @@
-# $NetBSD: Makefile,v 1.37 2016/09/12 15:43:00 taca Exp $
+# $NetBSD: Makefile,v 1.72 2026/01/28 14:06:18 taca Exp $
+#
+# This is super confusing, but the PEAR tarball does not include an installer,
+# it is only available in a different installer package which bundles the PEAR
+# tarball along with its dependencies.  So our distfile is pearweb_phars, and
+# we override the version to whatever PEAR it bundles.
 #
 
-DISTNAME=	PEAR-1.10.1
-PKGNAME=	${PHP_PKG_PREFIX}-${DISTNAME:S/PEAR/pear/}
-PKGREVISION=	1
+DISTNAME=	pearweb_phars-1.10.26
+PKGNAME=	${PHP_PKG_PREFIX}-pear-1.10.18
 CATEGORIES=	lang
 MASTER_SITES=	http://download.pear.php.net/package/
 EXTRACT_SUFX=	.tgz
-DIST_SUBDIR=	pear20151210
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://pear.php.net/
+HOMEPAGE=	https://pear.php.net/
 COMMENT=	PEAR Base System for PHP
 LICENSE=	2-clause-bsd
 
 USE_LANGUAGES=	# none
-EXTRACT_ONLY=	# none
-USE_TOOLS+=	gzcat
 
-.include "../../lang/php/phpversion.mk"
+.include "../../lang/php/common.mk"
 
 CONFLICTS+=	php<5.2.1nb2
 
 PKG_SYSCONFVAR=	php
-CONF_FILES=	${PREFIX}/share/examples/pear/pear.conf \
+CONF_FILES=	${PREFIX}/${PHP_EGDIR}/pear.conf \
 		${PKG_SYSCONFDIR}/pear.conf
 
-BUNDLE=		${WRKSRC}/install/go-pear-bundle
-
-# everything else that forms a part of the "base" PEAR install
-#
-PEAR_SRCS=		${DISTNAME}${EXTRACT_SUFX}
-DISTFILES+=		${PEAR_SRCS}
-EXTRACT_ONLY+=		${PEAR_SRCS}
-
-ARCHIVE_SRCS=		Archive_Tar-1.4.2${EXTRACT_SUFX}
-ARCHIVE_WRKSRC=		${WRKDIR}/${ARCHIVE_SRCS:S/${EXTRACT_SUFX}//}
-DISTFILES+=		${ARCHIVE_SRCS}
-EXTRACT_ONLY+=		${ARCHIVE_SRCS}
-
-CONSOLE_SRCS=		Console_Getopt-1.4.1${EXTRACT_SUFX}
-CONSOLE_WRKSRC=		${WRKDIR}/${CONSOLE_SRCS:S/${EXTRACT_SUFX}//}
-DISTFILES+=		${CONSOLE_SRCS}
-EXTRACT_ONLY+=		${CONSOLE_SRCS}
-
-STRUCTURES_SRCS=	Structures_Graph-1.1.1${EXTRACT_SUFX}
-DISTFILES+=		${STRUCTURES_SRCS}
-
-XMLUTIL_SRCS=		XML_Util-1.3.0${EXTRACT_SUFX}
-DISTFILES+=		${XMLUTIL_SRCS}
-
-#
-# end of base components
-
 SUBST_CLASSES+=		config
-SUBST_STAGE.config=	post-patch
-SUBST_FILES.config=	install/go-pear.php
-SUBST_SED.config=	-e "s|@WRKSRC@|${WRKSRC}|g"
-SUBST_SED.config+=	-e "s|@PREFIX@|${PREFIX}|g"
+SUBST_STAGE.config=	pre-configure
+SUBST_FILES.config=	src/PEAR/Start.php ${WRKDIR}/README-pear.pkgsrc
+SUBST_VARS.config+=	PHP_LIBDIR PKGMANDIR PREFIX WRKSRC PHP_VER
 SUBST_MESSAGE.config=	Fixing configuration files.
 
-REPLACE_SH+=		script/pear.sh
+PEAR_COMMANDS=		pear peardev pecl
+INSTALLATION_DIRS+=	${PHP_EGDIR} ${PHP_SHAREDIR}
 
-INSTALLATION_DIRS+=	share/examples/pear
+# TODO: This should probably be set in lang/php
+PHPBIN=		${PREFIX}/bin/php${PHP_VER}
 
+# Unpack the .phar archive so that we can patch the source files.
 post-extract:
-	${RM} ${WRKSRC}/INSTALL
-	${MKDIR} ${WRKSRC}/install
-	${MKDIR} ${BUNDLE}
-	${CP} ${FILESDIR}/go-pear.php ${WRKSRC}/install
-	${CP} ${FILESDIR}/PEAR.php ${BUNDLE}
+	cd ${WRKSRC} && ${PHPBIN} -d phar.readonly=0 -r \
+		'$$p = new Phar("go-pear.phar"); \
+		 $$p->extractTo("src");'
+	${MV} ${WRKSRC}/go-pear.phar ${WRKSRC}/go-pear-orig.phar
+	${CP} ${FILESDIR}/README.pkgsrc ${WRKDIR}/README-pear.pkgsrc
 
+# This does not actually build anything, just packs our patched source files
+# back to an updated .phar.
 do-build:
-.for f in ${DISTFILES}
-	${GZCAT} ${DISTDIR}/${DIST_SUBDIR}/${f} > \
-		${BUNDLE}/${f:S/${EXTRACT_SUFX}/.tar/}
-.endfor
-	${CP} ${ARCHIVE_WRKSRC}/Archive/Tar.php ${BUNDLE}
-	${CP} ${CONSOLE_WRKSRC}/Console/Getopt.php ${BUNDLE}
+	cd ${WRKSRC} && ${PHPBIN} -d phar.readonly=0 -r \
+		'$$p = new Phar("go-pear.phar", 0, "go-pear.phar"); \
+		 $$p->buildFromDirectory(dirname(__FILE__) . "/src"); \
+		 $$p->setStub($$p->createDefaultStub("index.php"));'
+
+INSTALL_ENV+=	PHP_PEAR_PHP_BIN=${PHPBIN}
 
 do-install:
-	${SETENV} ${INSTALL_ENV} ${PREFIX}/bin/php ${WRKSRC}/install/go-pear.php local
+	cd ${WRKSRC} && \
+		${PKGSRC_SETENV} ${INSTALL_ENV} ${PHPBIN} go-pear.phar
 	${INSTALL_DATA} ${WRKSRC}/pear.conf \
-		${DESTDIR}${PREFIX}/share/examples/pear/pear.conf
+		${DESTDIR}${PREFIX}/${PHP_EGDIR}/pear.conf
+	${INSTALL_DATA} ${WRKDIR}/README-pear.pkgsrc \
+		${DESTDIR}${PREFIX}/${PHP_SHAREDIR}
+
+post-install:
+	cd ${DESTDIR}${PREFIX}/bin && for f in ${PEAR_COMMANDS}; do \
+		${MV} -f $${f} $${f}${PHP_VER}; \
+	done
 
 .include "${PHPPKGSRCDIR}/buildlink3.mk"
-
-BUILDLINK_API_DEPENDS.php+=	php>=5.2.1nb2
-
 .include "../../mk/bsd.pkg.mk"

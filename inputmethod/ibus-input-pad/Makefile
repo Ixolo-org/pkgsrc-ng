@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.32 2016/08/03 10:22:59 adam Exp $
+# $NetBSD: Makefile,v 1.75 2026/09/02 19:03:04 wiz Exp $
 #
 
 DISTNAME=	ibus-input-pad-1.4.2
-PKGREVISION=	4
+PKGREVISION=	46
 CATEGORIES=	inputmethod
 MASTER_SITES=	http://input-pad.googlecode.com/files/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://code.google.com/p/input-pad/
+HOMEPAGE=	https://github.com/fujiwarat/input-pad/wiki
 COMMENT=	Input Pad for IBus
 LICENSE=	gnu-gpl-v2
 

@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.5 2015/09/15 08:22:39 joerg Exp $
+# $NetBSD: Makefile,v 1.7 2025/05/31 20:21:28 zafer Exp $
 
 DISTNAME=	xeukleides.1.0.1
 PKGNAME=	xeukleides-1.0.1
 PKGREVISION=	2
 CATEGORIES=	math
-MASTER_SITES=	http://www.eukleides.org/download/
+MASTER_SITES=	#http://www.eukleides.org/download/
 
 MAINTAINER=	tsadowski@gmx.net
-HOMEPAGE=	http://www.eukleides.or/
+#HOMEPAGE=	http://www.eukleides.or/
 COMMENT=	X-Frontend for A Euclidean geometry drawing language
 
 MAKE_JOBS_SAFE=		no

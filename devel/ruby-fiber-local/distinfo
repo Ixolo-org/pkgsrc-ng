@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2024/05/05 16:20:10 taca Exp $
+
+BLAKE2s (fiber-local-1.1.0.gem) = 0f928ef5ea718f26dd91ed162ad660919bd4829d155faa9bfd03d2217d2d698b
+SHA512 (fiber-local-1.1.0.gem) = 2c6563bc72a3fdcb9e640ae6b190e1f6b59d697d7a45dfa14811d03ee18e4ba5f8f659305f917a26c47b2495449ae7d6bd654ec12cea39509e4b205e720c67c5
+Size (fiber-local-1.1.0.gem) = 10752 bytes

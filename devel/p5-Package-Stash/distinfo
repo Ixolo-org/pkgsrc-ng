@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.10 2015/11/03 03:28:38 agc Exp $
+$NetBSD: distinfo,v 1.15 2023/05/20 06:56:36 wiz Exp $
 
-SHA1 (Package-Stash-0.37.tar.gz) = 43fc4e362ac1a45eb27fe779806cbd96c891e2dc
-RMD160 (Package-Stash-0.37.tar.gz) = b8fff25fb3c0cfd90e0c76ec7d718a1cd0554e32
-SHA512 (Package-Stash-0.37.tar.gz) = d10321903591568d4ac4db91ad9e4dfcffe564ab22a5ecdd8fa103749c9708da082ffb3ca478e98ac120a23e51c0ab0ccf799c0da10fe2be194e9cace1f16b06
-Size (Package-Stash-0.37.tar.gz) = 40309 bytes
+BLAKE2s (Package-Stash-0.40.tar.gz) = 3bd31d1fa8d81edc5cbeecb0b2038706943c301a3e62286766b80f1fd4dcb61a
+SHA512 (Package-Stash-0.40.tar.gz) = 1a1e358c8409ba0bcc2fee9b3cc86b6cd42297c9bd0641a57872bec498567ee18075ad71f7e79bb9b3a789cb47ebbf852163886f8babaf3aa23e7ff9eb2e7080
+Size (Package-Stash-0.40.tar.gz) = 55402 bytes

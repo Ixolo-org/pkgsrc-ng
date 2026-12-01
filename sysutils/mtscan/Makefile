@@ -1,16 +1,14 @@
-# $NetBSD: Makefile,v 1.12 2012/10/23 19:51:14 asau Exp $
+# $NetBSD: Makefile,v 1.15 2025/04/21 21:23:07 wiz Exp $
 
 DISTNAME=	mtscan-20050129
-PKGREVISION=	1
+PKGREVISION=	2
 CATEGORIES=	sysutils
 MASTER_SITES=	# empty
 DISTFILES=	# empty
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://mail-index.NetBSD.org/port-i386/2005/01/29/0011.html
+HOMEPAGE=	https://mail-index.NetBSD.org/port-i386/2005/01/29/0011.html
 COMMENT=	Magtape scanner - reports record and file-mark structure
-
-NOT_FOR_PLATFORM=	Interix-*-* # no local tape ioctls
 
 CPPFLAGS+=	-DMTIO
 

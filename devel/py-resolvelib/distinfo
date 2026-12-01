@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2025/10/20 14:21:48 adam Exp $
+
+BLAKE2s (resolvelib-1.2.1.tar.gz) = 0408568a7981291f22de3d21154f6e869dda4803de54eb1429e7e9f576f485ee
+SHA512 (resolvelib-1.2.1.tar.gz) = 1b5d5bab358ca4c79ec9f548f5f908c73c4f82a862e80776c117243fcb3a9ae0ea4c7e4b4ed4cd0ff04e04371ae80b9b5cd2afa29c565cf8da66e85f95244728
+Size (resolvelib-1.2.1.tar.gz) = 24575 bytes

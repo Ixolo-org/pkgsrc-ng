@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.18 2016/08/03 10:22:10 adam Exp $
+# $NetBSD: buildlink3.mk,v 1.40 2026/09/19 13:47:56 wiz Exp $
 
 BUILDLINK_TREE+=	libextractor
 
@@ -6,11 +6,12 @@ BUILDLINK_TREE+=	libextractor
 LIBEXTRACTOR_BUILDLINK3_MK:=
 
 BUILDLINK_API_DEPENDS.libextractor+=	libextractor>=0.3.10
-BUILDLINK_ABI_DEPENDS.libextractor+=	libextractor>=0.5.20cnb25
+BUILDLINK_ABI_DEPENDS.libextractor+=	libextractor>=1.13nb28
 BUILDLINK_PKGSRCDIR.libextractor?=	../../devel/libextractor
 
 .include "../../devel/libltdl/buildlink3.mk"
-.include "../../devel/libgsf/buildlink3.mk"
+.include "../../devel/gettext-lib/buildlink3.mk"
+.include "../../www/tidy/buildlink3.mk"
 .endif # LIBEXTRACTOR_BUILDLINK3_MK
 
 BUILDLINK_TREE+=	-libextractor

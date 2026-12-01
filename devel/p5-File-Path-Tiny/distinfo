@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2016/04/10 05:49:15 mef Exp $
+$NetBSD: distinfo,v 1.8 2021/10/26 10:16:37 nia Exp $
 
-SHA1 (File-Path-Tiny-0.8.tar.gz) = 402237692f2eabc2630ea434d479ffd66c710d2e
-RMD160 (File-Path-Tiny-0.8.tar.gz) = 0354b07dafcb5e406b9ede985afecbc7ca7bacda
-SHA512 (File-Path-Tiny-0.8.tar.gz) = 7c2f9b482e5cb680dcb5b13dc05cf4aec6644c7dc76d566d4dd57d8cadf63225e6ffcaa265733ea115abb7059b33b51a329a517555fa7abbb39fcedac2543533
-Size (File-Path-Tiny-0.8.tar.gz) = 7723 bytes
+BLAKE2s (File-Path-Tiny-1.0.tar.gz) = 66569c89419f5300e9974d3725b068535b9e5ce7db2671226bbd334f7c72e81c
+SHA512 (File-Path-Tiny-1.0.tar.gz) = 8d29d022a3ac9a0f71126c5ce90f1bb28c50fef58502002e18a6d29c000b265bcc25fc5bb2308c1bfeddfc4a5461707a188cd4956c33f8094be0ef7f9ff8acdb
+Size (File-Path-Tiny-1.0.tar.gz) = 9902 bytes

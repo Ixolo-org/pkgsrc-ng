@@ -1,19 +1,20 @@
-# $NetBSD: Makefile,v 1.39 2013/07/05 13:29:44 ryoon Exp $
-#
+# $NetBSD: Makefile,v 1.49 2026/02/23 09:17:15 wiz Exp $
 
 DISTNAME=	fbdesk-1.4.1
-PKGREVISION=	13
+PKGREVISION=	17
 CATEGORIES=	x11 wm
 MASTER_SITES=	http://fluxbox.sourceforge.net/download/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://fluxbox.sourceforge.net/fbdesk/
+#HOMEPAGE=	https://fluxbox.sourceforge.net/fbdesk/
 COMMENT=	Application that creates and manage icons on your desktop
 
 USE_LANGUAGES=	c c++
 USE_TOOLS+=	pkg-config
 USE_LIBTOOL=	YES
 GNU_CONFIGURE=	YES
+
+FORCE_CXX_STD=	c++03
 
 INSTALLATION_DIRS=	share/doc/fbdesk
 

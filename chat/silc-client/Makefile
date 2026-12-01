@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.67 2016/06/08 19:22:19 wiz Exp $
+# $NetBSD: Makefile,v 1.82 2026/07/16 19:01:27 wiz Exp $
 
 DISTNAME=		${SILC_CLIENT_DISTNAME}
-PKGREVISION=		8
+PKGREVISION=		18
 CATEGORIES=		chat security
-MASTER_SITES=		http://www.silcnet.org/download/client/sources/ \
-			ftp://ftp.silcnet.org/silc/client/sources/
+MASTER_SITES=		http://www.silcnet.org/download/client/sources/
 EXTRACT_SUFX=		${SILC_CLIENT_EXTRACT_SUFX}
 
 MAINTAINER=		salo@NetBSD.org
-HOMEPAGE=		http://www.silcnet.org/
+#HOMEPAGE=		http://www.silcnet.org/
 COMMENT=		Client for the Secure Internet Live Conferencing (SILC) protocol
 
 .include "../../mk/bsd.prefs.mk"
@@ -27,16 +26,12 @@ MAKE_ENV+=		examplesdir=${EGDIR}
 
 CONF_FILES+=		${EGDIR}/silc.conf.default ${PKG_SYSCONFDIR}/silc.conf
 
-GNU_CONFIGURE_LIBSUBDIR=${PKGBASE}
-CONFIGURE_ARGS+=	--with-helpdir=${PREFIX}/share/${PKGBASE}/help
-CONFIGURE_ARGS+=	--with-docdir=${PREFIX}/share/doc/${PKGBASE}
-CONFIGURE_ARGS+=	--with-etcdir=${PKG_SYSCONFDIR}
-CONFIGURE_ARGS+=	--with-simdir=${PREFIX}/lib/${PKGBASE}/modules
-CONFIGURE_ARGS+=	--with-iconv=${BUILDLINK_DIR}
-CONFIGURE_ARGS+=	--enable-shared
-CONFIGURE_ARGS+=	--with-terminfo
-CONFIGURE_ARGS+=	--without-ncurses
-CONFIGURE_ARGS+=	--without-libtoolfix
+GNU_CONFIGURE_LIBSUBDIR=	${PKGBASE}
+CONFIGURE_ARGS+=		--with-helpdir=${PREFIX}/share/${PKGBASE}/help
+CONFIGURE_ARGS+=		--with-iconv=${BUILDLINK_DIR}
+CONFIGURE_ARGS+=		--enable-shared
+CONFIGURE_ARGS+=		--with-terminfo
+CONFIGURE_ARGS+=		--without-ncurses
 
 # Assembler optimizations.
 #

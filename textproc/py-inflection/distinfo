@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2024/01/18 18:14:09 adam Exp $
+
+BLAKE2s (inflection-0.5.1.tar.gz) = e90d1cb2f7a392f3fe7d141fee03b506c3da6193d4534b7b085432154fc9ff1d
+SHA512 (inflection-0.5.1.tar.gz) = 82f70e2b81fb166260191a464383f6674e3b21504a35ee605ac6ce4bb163c8f3bbe6d06379575178d7196701459506dd541f32e48f24b32f42d5cfb717158d50
+Size (inflection-0.5.1.tar.gz) = 15091 bytes

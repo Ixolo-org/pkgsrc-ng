@@ -1,55 +1,65 @@
-# $NetBSD: check-portability.mk,v 1.8 2014/10/12 23:39:17 joerg Exp $
+# $NetBSD: check-portability.mk,v 1.22 2024/10/11 10:13:13 jperkin Exp $
 #
-# This file contains some checks that are applied to the configure
-# scripts to check for certain constructs that are known to cause
-# problems on some platforms.
+# This file checks that the extracted shell programs don't contain
+# bashisms or other constructs that only work on some platforms.
 #
-# The following variables may be set by the pkgsrc user in mk.conf:
+# User-settable variables:
 #
 # CHECK_PORTABILITY
-#	Whether to enable some portability checks for the configure
-#	scripts before they are run.
+#	Whether to enable the portability checks.
 #
 #	Default value: yes for PKG_DEVELOPERs, no otherwise.
 #
-# The following variables may be set by the package:
-#
-# SKIP_PORTABILITY_CHECK
-#	Whether the above checks should be skipped for the current
-#	package.
+# CHECK_PORTABILITY_EXPERIMENTAL
+#	Enable additional experimental portability checks. New checks
+#	may be added without further notice, so expect some packages
+#	that previously succeeded to suddenly fail to build.
 #
 #	Default value: no
-#	Deprecated: Use CHECK_PORTABILITY_SKIP instead.
-#	Obsolete since 2008-02-20.
+#
+# Package-settable variables:
 #
 # CHECK_PORTABILITY_SKIP
-#	The list of files that should be skipped in the portability
-#	check.
+#	The filename patterns that should not be checked.
+#	Note that a * in a pattern also matches a slash in a pathname.
 #
-#	Default value: empty.
-#	Example: debian/*
+#	Default value: ${REPLACE_BASH}
+#	Examples: debian/* test/* *.bash
 
 _VARGROUPS+=			check-portability
-_USER_VARS.check-portability=	CHECK_PORTABILITY
-_PKG_VARS.check-portability=	CHECK_PORTABILITY_SKIP
+_USER_VARS.check-portability=	CHECK_PORTABILITY \
+				CHECK_PORTABILITY_EXPERIMENTAL
+_PKG_VARS.check-portability=	CHECK_PORTABILITY_SKIP REPLACE_BASH
+_USE_VARS.check-portability=	PKG_DEVELOPER
+_LISTED_VARS.check-portability=	REPLACE_BASH
 
 .if ${PKG_DEVELOPER:Uno} != "no"
 CHECK_PORTABILITY?=		yes
 .endif
 CHECK_PORTABILITY?=		no
-.if defined(SKIP_PORTABILITY_CHECK)
-PKG_FAIL_REASON+=		"[check-portability.mk] SKIP_PORTABILITY_CHECK is obsolete."
-.endif
-CHECK_PORTABILITY_SKIP?=	# none
+CHECK_PORTABILITY_SKIP?=	${REPLACE_BASH}
 
-.if ${CHECK_PORTABILITY:M[Yy][Ee][Ss]} != ""
+.if ${CHECK_PORTABILITY:tl} == yes && ${CHECK_PORTABILITY_SKIP} != "*"
 pre-configure-checks-hook: _check-portability
 .endif
+
+.if !empty(TOOLS_PLATFORM.mktool)
+CHECK_PORTABILITY_PROGRAM=	${TOOLS_PLATFORM.mktool} check-portability
+.else
+CHECK_PORTABILITY_PROGRAM=	${SH} ${PKGSRCDIR}/mk/check/check-portability.sh
+.endif
+
 .PHONY: _check-portability
 _check-portability:
-	@${STEP_MSG} "Checking for portability problems in extracted files"
 	${RUN}								\
+	${STEP_MSG} "Checking for portability problems in extracted files"; \
 	[ -d ${WRKSRC}/. ] || exit 0;					\
 	cd ${WRKSRC};							\
-	env	SKIP_FILTER=${CHECK_PORTABILITY_SKIP:@p@${p}) skip=yes;;@:Q} \
-		sh ${PKGSRCDIR}/mk/check/check-portability.sh
+	${SETENV}							\
+		SKIP_FILTER=${CHECK_PORTABILITY_SKIP:@p@${p}) skip=yes;;@:Q} \
+		PREFIX=${PREFIX}					\
+		PATCHDIR=${PATCHDIR}					\
+		CHECK_PORTABILITY_EXPERIMENTAL=${CHECK_PORTABILITY_EXPERIMENTAL:Uno} \
+		CHECK_PORTABILITY_SKIP=${CHECK_PORTABILITY_SKIP:Q}	\
+		LC_ALL=C \
+		${CHECK_PORTABILITY_PROGRAM}

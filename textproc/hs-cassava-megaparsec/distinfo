@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.9 2025/02/01 10:11:10 pho Exp $
+
+BLAKE2s (cassava-megaparsec-2.1.1.tar.gz) = dcd3c3cb99eef12e4964a2afb62e6e4d6dd4838bc2cd6544fd476b6bcba0c052
+SHA512 (cassava-megaparsec-2.1.1.tar.gz) = 6e35e59e300480261dc8a96773975ae234b7a0e0533358bd1daef86377b6446eaff8b2c6326fd656140361a9ba3094a76238c2dc9b8644b355d00474560e4983
+Size (cassava-megaparsec-2.1.1.tar.gz) = 7428 bytes

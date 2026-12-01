@@ -1,15 +1,12 @@
-# $NetBSD: Makefile,v 1.7 2016/06/16 04:06:02 markd Exp $
+# $NetBSD: Makefile,v 1.24 2026/04/03 05:50:40 markd Exp $
 
 DISTNAME=	context.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-2016
-TEXLIVE_REV=	41282
+PKGNAME=	tex-${DISTNAME:S/./-/}-20260325
+TEXLIVE_REV=	78526
 
 MAINTAINER=	minskim@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/context
+HOMEPAGE=	https://ctan.org/pkg/context
 COMMENT=	Documentation for tex-context
-
-CONFLICTS+=	teTeX-texmf<=3.0nb29
-CONFLICTS+=	texlive-tetex<=2009
 
 .include "../../print/texlive/package.mk"
 .include "../../mk/bsd.pkg.mk"

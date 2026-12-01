@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.10 2016/01/10 19:30:19 markd Exp $
+$NetBSD: distinfo,v 1.22 2026/09/06 11:03:00 markd Exp $
 
-SHA1 (kmousetool-15.12.0.tar.xz) = 6a9cf18a30f5ead7dd3748c57fc280e2267c957b
-RMD160 (kmousetool-15.12.0.tar.xz) = f4f3d43ce14330f9c55f8c7459d47856b5e3f283
-SHA512 (kmousetool-15.12.0.tar.xz) = c59167f1b8becaeb248f2071b44183a6f733b5ae99059126ae78d946820872a2f8c199547f05d71a1acae20ce621a1ef672af0ad7d8dfb6b5372fcc2a6d41ba2
-Size (kmousetool-15.12.0.tar.xz) = 35860 bytes
+BLAKE2s (kmousetool-26.08.0.tar.xz) = 8895cdd6b84049bb22024b23feaf7a81bb14edba93ee77d91c9d6e4164e7ade8
+SHA512 (kmousetool-26.08.0.tar.xz) = 1dc1e9d645231620b9eef13c0a7ca83428828f8dd442fdf1b2044ee4c3b42aad0dff4a2092450494b0823e7c6d36f584f1e87aa6856f9c3f9258e17e806eb219
+Size (kmousetool-26.08.0.tar.xz) = 136716 bytes

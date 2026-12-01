@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.14 2026/02/25 10:26:17 adam Exp $
+
+BLAKE2s (bandit-1.9.4.tar.gz) = 7f97d123ecbfc07fdd920e49e7813683092f161aa891108351799a2e693f36ef
+SHA512 (bandit-1.9.4.tar.gz) = c7708f63800daaace130c08abae4c131f488baef4b81dde9b05959abfef88d1a28667c3abcbe258cf01e234bb4d5352b5c0d7a9e433d8a9ff58149e5bd48c8fa
+Size (bandit-1.9.4.tar.gz) = 4242677 bytes

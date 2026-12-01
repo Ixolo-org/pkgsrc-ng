@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/10/26 19:04:00 adam Exp $
+$NetBSD: distinfo,v 1.40 2026/05/25 06:18:14 adam Exp $
 
-SHA1 (qtmacextras-opensource-src-5.5.1.tar.xz) = bd42e329ae70585e746edff70ce594ca486fc8d3
-RMD160 (qtmacextras-opensource-src-5.5.1.tar.xz) = e31be686e79c1cf4a70357921f0caad4cd496c79
-SHA512 (qtmacextras-opensource-src-5.5.1.tar.xz) = a132e2e4227b27625ac550d9cee4e1d4c334f69026d74b8e86444501afdb3165a2dd7f7f8ffe97a251792c263c1164505e21c0749cc4cc606cefc3ce51787f30
-Size (qtmacextras-opensource-src-5.5.1.tar.xz) = 46312 bytes
+BLAKE2s (qtmacextras-everywhere-opensource-src-5.15.19.tar.xz) = ed4a4f45afb972254763657246a28f7322b0a43ad83bc049de620440f0aa51f2
+SHA512 (qtmacextras-everywhere-opensource-src-5.15.19.tar.xz) = a442e48b669003556ae39a2d6f936fb7a89525b8da39b92ab58b9d2098c935c8f2731fc0a7f42ea81a660d42b21f851216af2a3140eac4a0ffc996c57a93c974
+Size (qtmacextras-everywhere-opensource-src-5.15.19.tar.xz) = 49600 bytes

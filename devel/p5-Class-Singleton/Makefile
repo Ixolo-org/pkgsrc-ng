@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.18 2016/06/08 19:22:41 wiz Exp $
+# $NetBSD: Makefile,v 1.30 2026/07/16 19:02:04 wiz Exp $
 
-DISTNAME=	Class-Singleton-1.5
+DISTNAME=	Class-Singleton-1.6
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	2
+PKGREVISION=	6
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Class/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Class-Singleton/
+HOMEPAGE=	https://metacpan.org/release/Class-Singleton
 COMMENT=	Perl module to implement Singleton classes
 LICENSE=	${PERL5_LICENSE}
 

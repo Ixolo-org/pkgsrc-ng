@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.4 2016/06/08 19:24:24 wiz Exp $
+# $NetBSD: Makefile,v 1.16 2026/07/16 19:04:53 wiz Exp $
 #
 
 DISTNAME=	File-Inplace-0.20
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	3
+PKGREVISION=	13
 CATEGORIES=	sysutils
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=File/}
 
-MAINTAINER=	rodent@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/~chipt/File-Inplace/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://metacpan.org/release/File-Inplace
 COMMENT=	Perl module for in-place editing of files
 LICENSE=	${PERL5_LICENSE}
 

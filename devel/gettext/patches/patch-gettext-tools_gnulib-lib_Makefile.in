@@ -1,0 +1,13 @@
+$NetBSD: patch-gettext-tools_gnulib-lib_Makefile.in,v 1.1 2026/07/21 12:55:54 adam Exp $
+
+--- gettext-tools/gnulib-lib/Makefile.in.orig	2023-11-19 20:23:04.000000000 +0000
++++ gettext-tools/gnulib-lib/Makefile.in
+@@ -6571,7 +6571,7 @@ info: info-am
+ 
+ info-am:
+ 
+-install-data-am: install-pkgdataDATA
++install-data-am:
+ 
+ install-dvi: install-dvi-am
+ 

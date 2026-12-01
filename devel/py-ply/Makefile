@@ -1,22 +1,19 @@
-# $NetBSD: Makefile,v 1.1 2015/12/02 18:22:10 drochner Exp $
-#
+# $NetBSD: Makefile,v 1.4 2025/04/22 20:09:48 wiz Exp $
 
-PYMODULENAME=		ply
-PYMODULEVER=		3.8
-DISTNAME=		${PYMODULENAME}-${PYMODULEVER}
-PKGNAME=		${PYPKGPREFIX}-${DISTNAME}
-CATEGORIES=		devel
-MASTER_SITES=		http://www.dabeaz.com/ply/
+DISTNAME=	ply-3.11
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
+PKGREVISION=	2
+CATEGORIES=	devel python
+MASTER_SITES=	${MASTER_SITE_PYPI:=p/ply/}
 
-MAINTAINER=		ura@jp.NetBSD.org
-HOMEPAGE=		http://www.dabeaz.com/ply/
-COMMENT=		Lex an yacc parsing tools for Python
-LICENSE=		gnu-lgpl-v2.1
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	http://www.dabeaz.com/ply/
+COMMENT=	Lex an yacc parsing tools for Python
+LICENSE=	modified-bsd
 
-do-test:
-	cd ${WRKSRC}/test; \
-	${SETENV} PYTHONPATH=${WRKSRC} ${PYTHONBIN} testlex.py; \
-	${SETENV} PYTHONPATH=${WRKSRC} ${PYTHONBIN} testyacc.py
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
 
-.include "../../lang/python/egg.mk"
+USE_LANGUAGES=	# none
+
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

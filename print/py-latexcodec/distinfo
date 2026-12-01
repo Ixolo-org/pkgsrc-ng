@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2025/07/25 11:20:10 adam Exp $
+
+BLAKE2s (latexcodec-3.0.1.tar.gz) = cf1cb9169304874a3c64022f949fc170c4f74ec6a1771f9d408fa1d0385c69f7
+SHA512 (latexcodec-3.0.1.tar.gz) = d4adb96c74dfe29ca957ed8f49d224af79fa6268faa1fb443da588e5219ba08a57640d726b6f31516e1a154239f0f869efd8be66ac87805b6742a9dd1dcdc5bf
+Size (latexcodec-3.0.1.tar.gz) = 31222 bytes

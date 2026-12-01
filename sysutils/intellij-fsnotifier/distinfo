@@ -1,0 +1,7 @@
+$NetBSD: distinfo,v 1.4 2024/12/12 15:21:57 ryoon Exp $
+
+BLAKE2s (fsnotifier-b96f269f637058461df482f4cf55037a5968d7a8.tar.gz) = d1da6c0fb626a80a9c64c3d7a266987a5dafac9186096acd6cc742ea0c9c0469
+SHA512 (fsnotifier-b96f269f637058461df482f4cf55037a5968d7a8.tar.gz) = c21860dd1163c4dffff275caf0bfcef486513096c12f1bf1efa4c5d0d68a4a61c90fa94711ef7550e1baf86cb2ee0801311cd3e18925f73fffe8623083054d05
+Size (fsnotifier-b96f269f637058461df482f4cf55037a5968d7a8.tar.gz) = 14932 bytes
+SHA1 (patch-inotify.c) = 8a3714dbd8706ab3c41dee72edd513a2ddbf8882
+SHA1 (patch-main.c) = 87ded462a7f383b11f4da7ae99e7a2a95f0e6484

@@ -1,40 +1,76 @@
-# $NetBSD: Makefile,v 1.17 2016/08/04 17:03:35 ryoon Exp $
+# $NetBSD: Makefile,v 1.114 2026/09/02 19:01:20 wiz Exp $
 
-DISTNAME=	SDL2-2.0.4
-PKGREVISION=	1
+DISTNAME=	SDL2-2.32.10
+PKGREVISION=	4
 CATEGORIES=	devel
-MASTER_SITES=	http://www.libsdl.org/release/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=libsdl-org/}
+GITHUB_PROJECT=	SDL
+GITHUB_RELEASE=	release-${PKGVERSION_NOREV}
 
-MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.libsdl.org/
-COMMENT=	Simple DirectMedia Layer is a cross-platform multimedia library
+MAINTAINER=	nia@NetBSD.org
+HOMEPAGE=	https://www.libsdl.org/
+COMMENT=	Simple DirectMedia Layer - cross-platform multimedia library
 LICENSE=	zlib
 
-USE_LANGUAGES=	c c++
-GNU_CONFIGURE=	YES
-USE_LIBTOOL=	YES
-USE_TOOLS+=	gmake pkg-config autoconf automake autoreconf
+# For GNU sort. This package requires -V option of GNU sort.
+TOOL_DEPENDS+=		coreutils-[0-9]*:../../sysutils/coreutils
+TOOLS_PLATFORM.sort=	# empty
 
-PKGCONFIG_OVERRIDE+=	sdl2.pc.in
+USE_LANGUAGES=	c c++
+USE_LIBTOOL=	yes
+USE_TOOLS+=	gmake pkg-config
+GNU_CONFIGURE=	yes
+GNU_CONFIGURE_ICONV=	no
+
+# See devel/SDL2-legacy-darwin
+NOT_FOR_PLATFORM+=	Darwin-*-powerpc*
+
+# Let pkgsrc handle the rpath.
+CONFIGURE_ARGS+=	--disable-rpath
+
+# Explicitly link against libraries.
+CONFIGURE_ARGS+=	--disable-alsa-shared
+CONFIGURE_ARGS+=	--disable-jack-shared
+CONFIGURE_ARGS+=	--disable-pulseaudio-shared
+CONFIGURE_ARGS+=	--disable-libsamplerate-shared
+CONFIGURE_ARGS+=	--disable-wayland-shared
+CONFIGURE_ARGS+=	--disable-x11-shared
+
+# Deprecated, removed from pkgsrc.
+CONFIGURE_ARGS+=	--disable-esd
+
+# SDL has native audio(4) support, avoid building ossaudio(4) support.
+CONFIGURE_ARGS.NetBSD+=	--disable-oss
+
+SUBST_CLASSES+=		rpath
+SUBST_STAGE.rpath=	pre-configure
+SUBST_FILES.rpath=	sdl2-config.in
+SUBST_VARS.rpath=	COMPILER_RPATH_FLAG
+
+LDFLAGS.FreeBSD+=	-lusb
 
 .include "../../mk/bsd.prefs.mk"
 
-.if ${OPSYS} != "Linux"
-BUILDLINK_TRANSFORM+=	rm:-ldl
+# Runtime detection is lacking and illegal instruction faults happen
+# on e.g. QEMU with -cpu pentium.
+.if ${MACHINE_ARCH} == "i386"
+CONFIGURE_ARGS+=	--disable-sse
+CONFIGURE_ARGS+=	--disable-ssemath
+CONFIGURE_ARGS+=	--disable-sse2
+.endif
+.if ${MACHINE_ARCH} == "powerpc"
+CONFIGURE_ARGS+=	--disable-altivec
 .endif
 
-SUBST_CLASSES+=		vc
-SUBST_STAGE.vc=		pre-configure
-SUBST_MESSAGE.vc=	Fixing path to VideoCore libraries.
-SUBST_FILES.vc=		configure
-SUBST_SED.vc+=		-e 's;/opt/vc;${PREFIX};g'
+PKGCONFIG_OVERRIDE+=	sdl2.pc.in
 
-CFLAGS+=	-DPREFIX=\"${PREFIX}\"
+CHECK_PORTABILITY_SKIP+=	build-scripts/androidbuildlibs.sh
+CHECK_PORTABILITY_SKIP+=	build-scripts/iosbuild.sh
 
 .include "options.mk"
-
+.include "../../audio/libsamplerate/buildlink3.mk"
 .include "../../converters/libiconv/buildlink3.mk"
-.include "../../devel/libusb/buildlink3.mk"
 .include "../../mk/dlopen.buildlink3.mk"
+BUILDLINK_TRANSFORM+=	opt:-ldl:${BUILDLINK_LDADD.dl:Q}
 .include "../../mk/pthread.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

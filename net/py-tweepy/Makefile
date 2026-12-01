@@ -1,16 +1,21 @@
-# $NetBSD: Makefile,v 1.4 2016/07/09 13:04:01 wiz Exp $
+# $NetBSD: Makefile,v 1.12 2024/10/14 06:45:54 wiz Exp $
 
-DISTNAME=	tweepy-2.3.0
+DISTNAME=	tweepy-3.10.0
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
+PKGREVISION=	1
 CATEGORIES=	net python
 MASTER_SITES=	${MASTER_SITE_PYPI:=t/tweepy/}
 
 MAINTAINER=	riz@NetBSD.org
-HOMEPAGE=	http://www.tweepy.org/
-COMMENT=	A basic Python API for Twitter
+HOMEPAGE=	https://github.com/tweepy/tweepy
+COMMENT=	Basic Python API for Twitter
 LICENSE=	mit
 
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35
+DEPENDS+=	${PYPKGPREFIX}-requests>=2.11.1:../../devel/py-requests
+DEPENDS+=	${PYPKGPREFIX}-requests-oauthlib>=0.7.0:../../security/py-requests-oauthlib
+DEPENDS+=	${PYPKGPREFIX}-six>=1.10.0:../../lang/py-six
+
+USE_LANGUAGES=	# none
 
 .include "../../lang/python/egg.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.73 2016/07/10 10:07:16 rillig Exp $
-#
+# $NetBSD: Makefile,v 1.84 2026/08/04 20:28:46 wiz Exp $
 
 DISTNAME=	fidogate-4.4.10
-PKGREVISION=	10
+PKGREVISION=	15
 CATEGORIES=	comms
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=fidogate/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.fidogate.org/
+HOMEPAGE=	https://fidogate.sourceforge.net/
 COMMENT=	FidoNet (FTN) <-> Internet mail and news gateway
 
 MAKE_JOBS_SAFE=		no
@@ -30,9 +29,9 @@ NO_CONFIGURE=	yes
 
 SUBST_CLASSES+=		paths
 SUBST_FILES.paths=	config.make
-SUBST_SED.paths=	-e "s,@PREFIX@,${PREFIX},g"
-SUBST_SED.paths+=	-e "s,@PKG_SYSCONFDIR@,${PKG_SYSCONFDIR},g"
-SUBST_SED.paths+=	-e "s,@PKGINFODIR@,${PKGINFODIR},g"
+SUBST_VARS.paths=	PREFIX
+SUBST_VARS.paths+=	PKG_SYSCONFDIR
+SUBST_VARS.paths+=	PKGINFODIR
 SUBST_SED.paths+=	-e "s,@PERL@,${TOOLS_PATH.perl},g"
 SUBST_STAGE.paths=	pre-build
 
@@ -67,5 +66,11 @@ post-install:
 		${DESTDIR}${PREFIX}/share/fidogate/sendmail/mailer
 	${INSTALL_DATA} ${WRKSRC}/doc/fidogate.txt ${DESTDIR}${PREFIX}/share/doc/fidogate
 	${INSTALL_DATA} ${WRKSRC}/fidogate.conf ${DESTDIR}${EGDIR}
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../mk/bsd.pkg.mk"

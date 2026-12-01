@@ -1,45 +1,89 @@
-# $NetBSD: INSTALL,v 1.6 2014/05/30 21:35:04 schmonz Exp $
+# $NetBSD: INSTALL,v 1.17 2019/08/29 22:04:21 schmonz Exp $
 
 DOCDIR=@DOCDIR@
 EGDIR=@EGDIR@
-OPENSSL=@OPENSSL@
 PKGMANDIR=@PKGMANDIR@
 QMAILDIR=@QMAILDIR@
 QMAIL_QUEUE_DIR=@QMAIL_QUEUE_DIR@
-QMAIL_QUEUE_EXTRA=@QMAIL_QUEUE_EXTRA@
 
 VAR_QMAIL_DIRS="alias bin boot control doc man queue users"
 
-case ${STAGE} in
+error_qmaildir() {
+	local _qmaildir
+	_qmaildir="$1"
 
-PRE-INSTALL)
-	for dir in $VAR_QMAIL_DIRS; do
-		if [ -e ${QMAILDIR}/$dir ]; then
-			${CAT} <<EOF
+	${CAT} <<EOF
 ===========================================================================
 
-ERROR: ${QMAILDIR} exists and is non-empty.
+ERROR: ${_qmaildir} exists and is non-empty.
 
 Please remove or rename it, then try again.
 
 ===========================================================================
 EOF
-		exit 1
-		fi
-	done
+	exit 1
+}
 
-	if ${ECHO} ${QMAIL_QUEUE_DIR} | ${GREP} -q "^${QMAILDIR}/"; then
-		${CAT} <<EOF
+error_instchown() {
+	local _exitcode
+	_exitcode="$1"
+
+	${CAT} <<EOF
 ===========================================================================
 
-ERROR: QMAIL_QUEUE_DIR must not be under ${QMAILDIR}.
+ERROR: instchown exited ${_exitcode}.
 
-Please adjust your definition of QMAIL_QUEUE_DIR, then try again.
+Permissions are likely wrong, and/or the queue may be uninitialized.
 
 ===========================================================================
 EOF
-		exit 1
-	fi
+	exit 1
+}
+
+error_instcheck() {
+	local _output
+	_output="$1"
+
+	${CAT} <<EOF
+===========================================================================
+
+ERROR: instcheck issued warnings:
+
+${_output}
+
+Permissions are likely wrong, and/or the queue may be uninitialized.
+
+===========================================================================
+EOF
+	exit 1
+}
+
+warning_fqdn() {
+	local _command _name
+	_command="$1"
+	_name="$2"
+
+	${CAT} <<EOF
+===========================================================================
+
+WARNING: "${_name}" is not a fully qualified name.
+
+To configure basic qmail control files, run this command as root:
+
+# ${_command} ${_name}.yourdomain.tld
+
+===========================================================================
+EOF
+}
+
+case "${STAGE}" in
+
+PRE-INSTALL)
+	for dir in $VAR_QMAIL_DIRS; do
+		if [ -e ${QMAILDIR}/$dir ]; then
+			error_qmaildir ${QMAILDIR}
+		fi
+	done
 
 	# keep in sync with Makefile:pre-install
 	${LN} -s ${PKG_SYSCONFDIR}/alias	${QMAILDIR}/alias
@@ -54,34 +98,29 @@ EOF
 	;;
 
 POST-INSTALL)
-	if ! [ -z ${QMAIL_QUEUE_EXTRA} ]; then
-		${CAT} <<EOF
-===========================================================================
-
-NOTE: Before using qmail, create a .qmail file corresponding with the local
-user or alias "${QMAIL_QUEUE_EXTRA}" that meets the requirements for
-QUEUE_EXTRA.
-
-===========================================================================
-EOF
+	# create the queue
+	${PREFIX}/share/qmail/setup/instpackage >/dev/null 2>&1
+	${PREFIX}/share/qmail/setup/instchown
+	QMAIL_SETUP_EXITCODE=$?
+	if [ ${QMAIL_SETUP_EXITCODE} -ne 0 ]; then
+		error_instchown ${QMAIL_SETUP_EXITCODE}
 	fi
 
-	SERVERCERT=${PKG_SYSCONFDIR}/control/servercert.pem
-	if ! [ -z ${OPENSSL} ] && ! [ -s ${SERVERCERT} ]; then
-		${CAT} <<EOF
-===========================================================================
-
-NOTE: If you don't already have an SSL certificate for qmail:
-
-# ${OPENSSL} req -new -x509 -nodes -days 366 -out ${SERVERCERT} -keyout ${SERVERCERT}
-# chmod 640 ${SERVERCERT}
-# chown qmaild:qmail ${SERVERCERT}
-# ln -s ${SERVERCERT} ${PKG_SYSCONFDIR}/control/clientcert.pem
-# update_tmprsadh
-
-===========================================================================
-EOF
+	QMAIL_CHECK_OUTPUT=$(${PREFIX}/share/qmail/setup/instcheck 2>&1)
+	if [ -n "${QMAIL_CHECK_OUTPUT}" ]; then
+		error_instcheck "${QMAIL_CHECK_OUTPUT}"
 	fi
+
+	QMAIL_CONFIG_CMD="${PREFIX}/share/qmail/setup/config-fast-pkgsrc"
+	QMAIL_FQDN=$(${PREFIX}/share/qmail/setup/hostname)
+	case "${QMAIL_FQDN}" in
+	*.*)
+		${QMAIL_CONFIG_CMD} "${QMAIL_FQDN}"
+		;;
+	*)
+		warning_fqdn "${QMAIL_CONFIG_CMD}" "${QMAIL_FQDN}"
+		;;
+	esac
 
 	;;
 

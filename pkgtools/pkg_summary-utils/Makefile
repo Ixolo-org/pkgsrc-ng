@@ -1,12 +1,11 @@
-# $NetBSD: Makefile,v 1.36 2015/03/01 14:58:47 cheusov Exp $
+# $NetBSD: Makefile,v 1.45 2024/06/15 09:38:55 cheusov Exp $
 
-DISTNAME=	pkg_summary-utils-0.66.0
+DISTNAME=	pkg_summary-utils-0.69.0
 CATEGORIES=	pkgtools
-MASTER_SITES=	ftp://ftp.NetBSD.org/pub/NetBSD/misc/cheusov/psu/ \
-		http://www.mova.org/~cheusov/pub/pkg_summary-utils/
+MASTER_SITES=	ftp://ftp.NetBSD.org/pub/NetBSD/misc/cheusov/psu/
 
 MAINTAINER=	cheusov@NetBSD.org
-HOMEPAGE=	http://www.mova.org/~cheusov/pub/pkg_summary-utils/
+HOMEPAGE=	https://github.com/cheusov/pkg_summary-utils
 COMMENT=	Utilities for manipulating pkg_summary(5) files
 LICENSE=	2-clause-bsd
 
@@ -15,7 +14,7 @@ DEPENDS+=	runawk>=1.1.0:../../lang/runawk
 DEPENDS+=	pipestatus-[0-9]*:../../devel/pipestatus
 DEPENDS+=	digest-[0-9]*:../../pkgtools/digest
 
-BUILD_DEPENDS+=	mk-configure>=0.26.0:../../devel/mk-configure
+TOOL_DEPENDS+=	mk-configure>=0.26.0:../../devel/mk-configure
 
 CONFLICTS+=	awk-pkgsrc-dewey-[0-9]*
 CONFLICTS+=	pkg_src_summary-[0-9]*
@@ -40,16 +39,16 @@ EGDIR=		${PREFIX}/share/examples/pkg_summary-utils
 
 CONF_FILES=	${EGDIR}/pkg_digger.conf ${PKG_SYSCONFDIR}/pkg_digger.conf
 
-REPLACE_SH=	tests/test.sh scripts/pkg_digger.in scripts/pkg_digger_backend.in \
+REPLACE_SH=	tests/test.sh scripts/pkg_digger.in \
 		scripts/pkg_summary2build_graph.in
 
 REPLACE_INTERPRETER+=	runawk
 REPLACE.runawk.old=	.*runawk
 REPLACE.runawk.new=	${PREFIX}/bin/runawk
 REPLACE_FILES.runawk=	scripts/get_processed_pkgs.in scripts/pkg_*.in \
-	scripts/XB2bin_summary.in scripts/direct_deps.in \
-	scripts/summary2multi_variants.in scripts/enrich_summary.in \
-	scripts/makefiles2deps.in
+			scripts/XB2bin_summary.in scripts/direct_deps.in \
+			scripts/summary2multi_variants.in scripts/enrich_summary.in \
+			scripts/makefiles2deps.in
 
 MAKE_ENV+=	AWKMODDIR=${PREFIX}/share/runawk
 MAKE_ENV+=	EGDIR=${EGDIR}

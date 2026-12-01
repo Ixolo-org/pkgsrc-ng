@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2023/12/16 09:17:47 mef Exp $
+
+BLAKE2s (Carton-v1.0.35.tar.gz) = 17a308265eb6658d536882a290c170b4ac8aca005dcedebb0adc676eee719b12
+SHA512 (Carton-v1.0.35.tar.gz) = 06fc855d587015ba1a7619032f3aa4d0f63c06465e31957772ec6e5b3879123ed14e37d281e72cfa34416f15c404d9fec21f5e8a03f31b4a63d6343d44df76b9
+Size (Carton-v1.0.35.tar.gz) = 85887 bytes

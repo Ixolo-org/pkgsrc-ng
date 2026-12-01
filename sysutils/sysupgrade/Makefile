@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.9 2014/10/09 14:07:00 wiz Exp $
+# $NetBSD: Makefile,v 1.23 2025/12/18 19:25:14 christos Exp $
 
 DISTNAME=	sysupgrade-1.5
-PKGREVISION=	1
+PKGREVISION=	12
 CATEGORIES=	sysutils
-MASTER_SITES=	https://github.com/jmmv/sysupgrade/releases/download/sysupgrade-1.5/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=jmmv/}
 
-MAINTAINER=	jmmv@NetBSD.org
+MAINTAINER=	pkgsrc-users@NetBSD.org
 COMMENT=	Automate upgrades of NetBSD
 LICENSE=	modified-bsd
 
@@ -16,7 +16,8 @@ USE_TOOLS=		pkg-config
 
 BUILD_DEFS+=		VARBASE
 SYSUPGRADE_CACHEDIR=	${VARBASE}/cache/sysupgrade
-OWN_DIRS=		${SYSUPGRADE_CACHEDIR} root wheel
+OWN_DIRS_PERMS=		${SYSUPGRADE_CACHEDIR} \
+			${REAL_ROOT_USER} ${REAL_ROOT_GROUP} 0755
 CONFIGURE_ARGS+=	SYSUPGRADE_CACHEDIR=${SYSUPGRADE_CACHEDIR}
 
 CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR}
@@ -30,7 +31,7 @@ PKG_SUGGESTED_OPTIONS=	tests
 
 .include "../../mk/bsd.options.mk"
 
-.if $(PKG_OPTIONS:Mtests)
+.if !empty(PKG_OPTIONS:Mtests)
 .  include "../../devel/atf/buildlink3.mk"
 PLIST_SUBST+=	TESTS=
 .else

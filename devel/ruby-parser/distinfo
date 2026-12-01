@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.20 2016/03/08 14:30:43 taca Exp $
+$NetBSD: distinfo,v 1.47 2026/01/17 16:15:04 taca Exp $
 
-SHA1 (ruby_parser-3.8.1.gem) = 2ef6e40e527bdd1a6e663e73064af5b1375befdc
-RMD160 (ruby_parser-3.8.1.gem) = 9e2af1e756c5bd0cadd7f5f715e39f3a711c9891
-SHA512 (ruby_parser-3.8.1.gem) = 43f445f5c04a24c7864b7618622a785fac2998e3c241fa7f7171ebea97d88f966be29cde0dd0b5ada247788c3e34a8d041d99db6d1e03722cf963604c4a3961e
-Size (ruby_parser-3.8.1.gem) = 360960 bytes
+BLAKE2s (ruby_parser-3.22.0.gem) = 6b0f139a3f4a53ae65a1f2fc84562ebdad28f3ed276717a0eb17a41e52281298
+SHA512 (ruby_parser-3.22.0.gem) = 62b3791143ed8d315bd4d80d9fb814e32ae4b0942b8f516f1fd006311e81a24f63a7aba03338cc138fbee42d36e9499625edc85a57cd89b28c12b15cda5b1d62
+Size (ruby_parser-3.22.0.gem) = 827392 bytes

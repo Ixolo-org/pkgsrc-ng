@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.10 2016/08/03 10:23:35 adam Exp $
-#
+# $NetBSD: Makefile,v 1.36 2026/09/02 19:05:10 wiz Exp $
 
 DISTNAME=	gxmessage-2.20.0
-PKGREVISION=	9
+PKGREVISION=	34
 CATEGORIES=	x11
-MASTER_SITES=	http://homepages.ihug.co.nz/~trmusson/stuff/
+#MASTER_SITES=	http://homepages.ihug.co.nz/~trmusson/stuff/
 MASTER_SITES+=	${MASTER_SITE_GNU:=gxmessage/}
 
 MAINTAINER=	pkgsrc.gnome@gmail.com
-HOMEPAGE=	http://homepages.ihug.co.nz/~trmusson/programs.html
+#HOMEPAGE=	http://homepages.ihug.co.nz/~trmusson/programs.html
 COMMENT=	GTK2+ based xmessage clone
 LICENSE=	gnu-gpl-v3
 

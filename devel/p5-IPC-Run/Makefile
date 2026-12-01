@@ -1,20 +1,19 @@
-# $NetBSD: Makefile,v 1.29 2016/06/08 19:23:05 wiz Exp $
+# $NetBSD: Makefile,v 1.49 2026/07/16 19:02:39 wiz Exp $
 
-DISTNAME=	IPC-Run-0.94
+DISTNAME=	IPC-Run-20250809.0
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	2
+PKGREVISION=	1
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=IPC/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/IPC-Run/
+HOMEPAGE=	https://metacpan.org/release/IPC-Run
 COMMENT=	Perl module for interacting with child processes
 LICENSE=	gnu-gpl-v2 OR artistic
 
-# XXX Win32 will need Win32::Process while all others IO::Pty
-#     How about Interix?
 DEPENDS+=	p5-IO-tty>=1.08:../../devel/p5-IO-Tty
 
+USE_TOOLS+=		perl # for self-tests (!?)
 USE_LANGUAGES=		# empty
 PERL5_PACKLIST=		auto/IPC/Run/.packlist
 

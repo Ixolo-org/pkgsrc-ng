@@ -1,10 +1,10 @@
-# $NetBSD: Makefile,v 1.1 2016/08/21 20:20:59 fhajny Exp $
+# $NetBSD: Makefile,v 1.41 2026/05/14 16:42:11 ryoon Exp $
 
 SYSLOG_MOD=		http
-SYSLOG_MOD_TARGET=	curl
 COMMENT=		Syslog-ng curl module
+PKGREVISION=		14
 
-.include "../../sysutils/syslog-ng/Makefile.module"
+.include "../../sysutils/syslog-ng/module.mk"
 
 CONFIGURE_ARGS+=	--enable-http
 CONFIGURE_ARGS+=	--with-libcurl=${BUILDLINK_PREFIX.curl}

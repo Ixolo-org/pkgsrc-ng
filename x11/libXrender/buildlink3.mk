@@ -1,12 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.5 2014/03/10 11:05:52 jperkin Exp $
-
-.include "../../mk/bsd.fast.prefs.mk"
-
-.if ${X11_TYPE} != "modular" && \
-    !exists(${X11BASE}/lib/pkgconfig/xrender.pc) && \
-    !exists(${X11BASE}/lib${LIBABISUFFIX}/pkgconfig/xrender.pc)
-.include "../../x11/Xrender/buildlink3.mk"
-.else
+# $NetBSD: buildlink3.mk,v 1.9 2022/10/22 16:54:53 wiz Exp $
 
 BUILDLINK_TREE+=	libXrender
 
@@ -16,10 +8,8 @@ LIBXRENDER_BUILDLINK3_MK:=
 BUILDLINK_API_DEPENDS.libXrender+=	libXrender>=0.9.2
 BUILDLINK_PKGSRCDIR.libXrender?=	../../x11/libXrender
 
-.include "../../x11/renderproto/buildlink3.mk"
+.include "../../x11/xorgproto/buildlink3.mk"
 .include "../../x11/libX11/buildlink3.mk"
 .endif # LIBXRENDER_BUILDLINK3_MK
 
 BUILDLINK_TREE+=	-libXrender
-
-.endif

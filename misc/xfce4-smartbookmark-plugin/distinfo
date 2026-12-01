@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.3 2016/06/09 08:39:06 youri Exp $
+$NetBSD: distinfo,v 1.9 2025/03/12 22:04:40 gutteridge Exp $
 
-SHA1 (xfce4-smartbookmark-plugin-0.4.99.tar.bz2) = ccfb760e6e7649f624cd53a11c3fb2adf68a3ed0
-RMD160 (xfce4-smartbookmark-plugin-0.4.99.tar.bz2) = 1fc33754556e4aa114542ef4d4f142b0d8f9cf36
-SHA512 (xfce4-smartbookmark-plugin-0.4.99.tar.bz2) = a7dd7284ed9a3c80033dc6ad6ec971f9ab24aec6fbecfc9c55f8727e5d2bbe6859b0577ea3120d35f5c4cf88957e485fe61bd2af7c18ae2619e998638a94dc36
-Size (xfce4-smartbookmark-plugin-0.4.99.tar.bz2) = 293553 bytes
+BLAKE2s (xfce4-smartbookmark-plugin-0.5.3.tar.bz2) = 762e717e221203abc39f5f838eb605aede82af59d1d6d1d87bb30ed2af9b2387
+SHA512 (xfce4-smartbookmark-plugin-0.5.3.tar.bz2) = bb88d2ab7c0f4b792eb8fb899f4364dcee379ea90f5a3b64c3c149afc6e7e668a5820bc40003f2fdab51eced864bb3da76e1829080f4d58ae0e38e6d1bb56c0c
+Size (xfce4-smartbookmark-plugin-0.5.3.tar.bz2) = 396301 bytes

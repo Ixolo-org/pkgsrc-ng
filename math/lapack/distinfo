@@ -1,10 +1,20 @@
-$NetBSD: distinfo,v 1.18 2015/11/03 23:33:35 agc Exp $
+$NetBSD: distinfo,v 1.38 2026/02/28 08:38:00 thor Exp $
 
-SHA1 (lapack-3.5.0.tgz) = 5870081889bf5d15fd977993daab29cf3c5ea970
-RMD160 (lapack-3.5.0.tgz) = d803308ef28f3c6cffb051850823395e2cb29b6a
-SHA512 (lapack-3.5.0.tgz) = b948a0a0db032bda455ec4f519d4e89e4c29e29cecb5b6258ca61f68faaeeac9fdf4ece5c39ffcd0154c5505facbc392c7d09c8348b1d60bdd2685153ab2543f
-Size (lapack-3.5.0.tgz) = 6313139 bytes
-SHA1 (patch-BLAS_SRC_Makefile) = e0ee6f76e94352b05edac151c0a47f82e8773210
-SHA1 (patch-aa) = 54680fd0af562f21e2cfc4917c4f72c91dc504d7
-SHA1 (patch-ac) = 14945f2d5d18a6e310a2237ca413967dc5bdf4ff
-SHA1 (patch-ad) = c8768f0efd2473b06251f2234b8b14951a9a877c
+BLAKE2s (lapack-3.12.1.tar.gz) = c895dbfbfb25d8ee6e2b55d506f6878f731c1d3fe2b39cd53a40fa791cb4ae4a
+SHA512 (lapack-3.12.1.tar.gz) = 9749976d773830eb635498611c7f1247af8dece23fe8c08446243aa39bdcc20dd35fdc670345643cd1ec6828e379d5c2152009817e0b486c10fd89a06602e0fb
+Size (lapack-3.12.1.tar.gz) = 8067087 bytes
+SHA1 (patch-BLAS_CMakeLists.txt) = fe453f02836357dc265126c2eb4db5d79c370a8a
+SHA1 (patch-CBLAS_src_CMakeLists.txt) = d400dc4ec02620f8c4fc99331b7e4d69362c810e
+SHA1 (patch-CMakeLists.txt) = 3bf36bf9ea55f21fd90b6ddb0cb7298ed74b333b
+SHA1 (patch-SRC_DEPRECATED_cgelqs.f) = 769795fb4de33def23fea77d5298560d3cc4e5a5
+SHA1 (patch-SRC_DEPRECATED_cgelsx.f) = caed1228e6fb7315142a1652afcab2b99cce77fd
+SHA1 (patch-SRC_DEPRECATED_cgeqrs.f) = 7113a0a7d4e8c8418d763b8c26192580f1b6f5cb
+SHA1 (patch-SRC_DEPRECATED_dgelqs.f) = ea1fc83151119e3569e5b211380d0d65e8b0e33a
+SHA1 (patch-SRC_DEPRECATED_dgeqpf.f) = d360f18579b82e2ae71023679064fecdd71cf760
+SHA1 (patch-SRC_DEPRECATED_dgeqrs.f) = 23b1c27931987294738692cdf4eb18376488d3f4
+SHA1 (patch-SRC_DEPRECATED_dlahrd.f) = 2c01fee5b705b885423d3fb2113ff25ebd8229c4
+SHA1 (patch-SRC_DEPRECATED_sgelqs.f) = 04f1363903efe7954b89635f5f1c1ffb5b43a1dd
+SHA1 (patch-SRC_DEPRECATED_sgeqpf.f) = f1872d61ef8f680d283977ec25de6fca6d679166
+SHA1 (patch-SRC_DEPRECATED_sgeqrs.f) = 500be13b406187cc26a4f87c060cb5abc5d638f7
+SHA1 (patch-SRC_DEPRECATED_zgelqs.f) = 9fa5df97ac3275dbd74fd87dc48ee59561e099c0
+SHA1 (patch-SRC_DEPRECATED_zgeqrs.f) = d03ead725a9762fdc39006337ebf079b62236e80

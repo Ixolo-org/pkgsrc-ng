@@ -1,7 +1,5 @@
-$NetBSD: distinfo,v 1.3 2016/08/12 10:02:59 fhajny Exp $
+$NetBSD: distinfo,v 1.21 2026/02/06 21:51:19 gdt Exp $
 
-SHA1 (esip-1.0.8.tar.gz) = 96302283534ae6c94156f7655c001b06bbcdd7ba
-RMD160 (esip-1.0.8.tar.gz) = 7d5989ec7b2c56822d4c3125cf764ef805737bac
-SHA512 (esip-1.0.8.tar.gz) = c5ed3e4e25d8db7aa67002e7b0bc0f6e7355e4227339ed507064832c3f329d78f6aa7d71eaa80108629b7bb6141f68c2f079decc4799517ac886e7bb3c1415e6
-Size (esip-1.0.8.tar.gz) = 84534 bytes
-SHA1 (patch-rebar.config) = 203e82fdaaecdf4f2feefe736f38d696e235ce00
+BLAKE2s (esip-1.0.59.tar.gz) = b1f097f5b19c5a0f1fa70ce8a8e8352215856ae620596f61973b2cd54fbdd674
+SHA512 (esip-1.0.59.tar.gz) = 5622e41e3bbfdeb2de356af7f9964390780372393ead20956edb1cd1e3777f10591decfb7309a947ccdb5085d5deb802d450b81d2a3d223e3b599c958b8337be
+Size (esip-1.0.59.tar.gz) = 91385 bytes

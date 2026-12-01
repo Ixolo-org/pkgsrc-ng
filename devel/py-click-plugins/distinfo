@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2025/08/02 10:30:22 adam Exp $
+
+BLAKE2s (click_plugins-1.1.1.2.tar.gz) = 4caf5927b0def42fca5cb4e381122a175e5c245eb083bcc51e07629feb040eaf
+SHA512 (click_plugins-1.1.1.2.tar.gz) = cdf5fd2cbe878ecd6c580a502904eec7ab4ee545e83af7599995572d0455324339bdbe316a03c20f90800ed62084c8778c5ceea375c031382169a49996279619
+Size (click_plugins-1.1.1.2.tar.gz) = 8343 bytes

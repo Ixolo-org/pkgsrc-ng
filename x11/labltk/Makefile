@@ -1,24 +1,32 @@
-# $NetBSD: Makefile,v 1.27 2016/05/05 11:45:42 jaapb Exp $
+# $NetBSD: Makefile,v 1.47 2026/03/01 12:38:42 gdt Exp $
 
-DISTNAME=	labltk-8.06.0
+DISTNAME=	labltk-8.06.12
 PKGREVISION=	4
 CATEGORIES=	x11
-MASTER_SITES=	http://forge.ocamlcore.org/frs/download.php/1455/
-LICENSE=	gnu-lgpl-v2.1
+MASTER_SITES=	${MASTER_SITE_GITHUB:=garrigue/}
+
+# 8.06.13 and 8.06.14 fail to build, but they are for newer ocaml:
+#   https://github.com/garrigue/labltk/issues/29
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	https://forge.ocamlcore.org/projects/labltk/
+HOMEPAGE=	https://github.com/garrigue/labltk/
 COMMENT=	Tk bindings for ocaml
+LICENSE=	gnu-lgpl-v2.1
 
 USE_TOOLS+=	gmake
+MAKE_ENV+=	BYTECC='cc  -fPIC'
+
+# With 48 jobs, fails in browser/ with "No rule to make target
+# 'dummy.cmi', needed by 'shell.cmo'."
 MAKE_JOBS_SAFE=	no
 
-HAS_CONFIGURE=	yes
-CONFIGURE_ARGS+=	-x11include ${X11BASE}/include
-CONFIGURE_ARGS+=	-x11lib ${X11BASE}/lib
+HAS_CONFIGURE=		yes
 CONFIGURE_ARGS+=	-use-findlib
 CONFIGURE_ARGS+=	-tkdefs "-I${BUILDLINK_PREFIX.tk}/include  -I${BUILDLINK_PREFIX.tcl}/include"
 CONFIGURE_ARGS+=	-tklibs "`${SH} -c '. ${TCLCONFIG_SH}; . ${TKCONFIG_SH}; ${ECHO} $$TK_LD_FLAGS $$TCL_LD_FLAGS $$TK_LIBS $$TCL_LIBS'`"
+
+# Arguably ranlib should be a TOOL, and labltk should search for it.
+INSTALL_ENV+=		RANLIB=${RANLIB:Q}
 
 BUILD_TARGET=		all
 INSTALL_TARGET=		install

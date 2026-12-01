@@ -1,5 +1,4 @@
-# $NetBSD: Makefile,v 1.36 2013/07/12 10:44:53 jperkin Exp $
-#
+# $NetBSD: Makefile,v 1.38 2025/12/31 08:58:43 wiz Exp $
 
 DISTNAME=	ircu2.10.12.12
 PKGNAME=	${DISTNAME:S/ircu2/ircu-2/}
@@ -8,7 +7,7 @@ CATEGORIES=	chat
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=undernet-ircu/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://coder-com.undernet.org/
+HOMEPAGE=	https://github.com/undernetirc/ircu2
 COMMENT=	Internet Relay Chat server customized for Undernet
 
 CONFLICTS+=	ircd-hybrid-[0-9]*
@@ -47,7 +46,7 @@ PKG_SYSCONFDIR_PERMS=	${IRCD_USER} ${IRCD_GROUP} 0700
 
 RCD_SCRIPTS=		ircd
 
-FILES_SUBST+=		IRCD_USER=${IRCD_USER:Q}
+FILES_SUBST+=		IRCD_USER=${IRCD_USER}
 MESSAGE_SUBST+=		IRCD_USER=${IRCD_USER}
 MESSAGE_SUBST+=		IRCD_GROUP=${IRCD_GROUP}
 

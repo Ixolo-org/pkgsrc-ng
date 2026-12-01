@@ -1,28 +1,27 @@
-# $NetBSD: Makefile,v 1.4 2016/06/16 04:06:09 markd Exp $
+# $NetBSD: Makefile,v 1.15 2026/03/26 08:07:47 markd Exp $
 
 DISTNAME=	hyphen-spanish
-PKGNAME=	tex-${DISTNAME}-4.5.2016
-TEXLIVE_REV=	40340
+PKGNAME=	tex-${DISTNAME}-5.0.2026
+TEXLIVE_REV=	78069
 
 MAINTAINER=	minskim@NetBSD.org
-COMMENT=	Hyphenation patterns for Spanish
-LICENSE=	lppl-1.3c
+COMMENT=	Spanish hyphenation patterns
+LICENSE=	mit
 
-CONFLICTS+=	teTeX-texmf<=3.0nb12
-DEPENDS+=	tex-hyphen-base-[0-9]*:../../print/tex-hyphen-base
 DEPENDS+=	tex-hyph-utf8-[0-9]*:../../print/tex-hyph-utf8
+DEPENDS+=	tex-hyphen-base-[0-9]*:../../print/tex-hyphen-base
 
 TEX_HYPHEN_DAT+=	spanish loadhyph-es.tex
 TEX_HYPHEN_DAT+=	= espanol
 TEX_HYPHEN_DEF+=	\\addlanguage{spanish}{loadhyph-es.tex}{}{2}{2}
 TEX_HYPHEN_DEF+=	\\addlanguage{espanol}{loadhyph-es.tex}{}{2}{2}
-TEX_HYPHEN_LUA+=	['spanish'] = { \
-			  loader = 'loadhyph-es.tex', \
-			  lefthyphenmin = 2, \
-			  righthyphenmin = 2, \
-			  synonyms = { 'espanol' }, \
-			  patterns = 'hyph-es.pat.txt', \
-			  hyphenation = '', \
+TEX_HYPHEN_LUA+=	['spanish']={ \
+			  loader='loadhyph-es.tex', \
+			  lefthyphenmin=2, \
+			  righthyphenmin=2, \
+			  synonyms={'espanol'}, \
+			  patterns='hyph-es.pat.txt', \
+			  hyphenation='', \
 			},
 
 .include "../../print/texlive/package.mk"

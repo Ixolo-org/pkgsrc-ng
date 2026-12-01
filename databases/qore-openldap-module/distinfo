@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.3 2016/07/20 13:27:43 nros Exp $
+$NetBSD: distinfo,v 1.7 2023/04/20 12:55:20 nros Exp $
 
-SHA1 (qore-openldap-module-1.1.tar.bz2) = f10325ce5d5eee2ca8b25cf295230410dfc61ea2
-RMD160 (qore-openldap-module-1.1.tar.bz2) = 34ef15f2f54808e3b72b708e55b76892db8f87a2
-SHA512 (qore-openldap-module-1.1.tar.bz2) = 8d2b4feaead1dad1464020477e5e72d84d0b6276b0f9833f0b116520d5b36ed6baa6e3849648687a68405b1a4957b27356323b9ac1e671176b316ab8999175b0
-Size (qore-openldap-module-1.1.tar.bz2) = 403641 bytes
+BLAKE2s (qore-openldap-module-1.2.3.tar.bz2) = 119d28715a8c9149a991952eb1da6a6cfd366de1661197941b879a1271d27969
+SHA512 (qore-openldap-module-1.2.3.tar.bz2) = 9dfdd43100af127a22645acbc71b6213034be06845bc87000005758de33f67a42f6d2a530aae69ebd9aadcbbdd4c614c37b6955ac83536ae125ce3ddc6857101
+Size (qore-openldap-module-1.2.3.tar.bz2) = 685595 bytes

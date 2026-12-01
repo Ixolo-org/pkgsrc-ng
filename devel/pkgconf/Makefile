@@ -1,35 +1,56 @@
-# $NetBSD: Makefile,v 1.9 2016/08/31 06:11:25 wiz Exp $
+# $NetBSD: Makefile,v 1.43 2026/09/07 05:15:17 adam Exp $
 
-DISTNAME=	pkgconf-1.0.1
+DISTNAME=	pkgconf-3.0.7
 CATEGORIES=	devel
-MASTER_SITES=	http://rabbit.dereferenced.org/~nenolod/distfiles/
-#EXTRACT_SUFX=	.tar.bz2
+MASTER_SITES=	https://distfiles.dereferenced.org/pkgconf/
 
 MAINTAINER=	nico@orgrim.net
 HOMEPAGE=	https://github.com/pkgconf/pkgconf
 COMMENT=	API-driven pkg-config replacement
 LICENSE=	modified-bsd
 
+TEST_DEPENDS+=	kyua>=0:../../devel/kyua
+
 CONFLICTS+=	pkg-config-[0-9]*
 
-.include "../../mk/bsd.prefs.mk"
+USE_LIBTOOL=		yes
+GNU_CONFIGURE=		yes
+CONFIGURE_ARGS+=	--with-system-libdir=/usr/lib
+CONFIGURE_ARGS+=	--with-system-includedir=/usr/include
 
-GNU_CONFIGURE=	yes
-CONFIGURE_ARGS=	--with-system-libdir=/usr/lib \
-		--with-system-includedir=/usr/include
 MAKE_FLAGS+=	MANDIR=${PREFIX}/${PKGMANDIR}/man1
 
 PKGCONFIG_PATHS=	${PREFIX}/lib/pkgconfig
 PKGCONFIG_PATHS+=	${PREFIX}/share/pkgconfig
 PKGCONFIG_PATHS+=	/usr/lib/pkgconfig
 
+TEST_TARGET=	check
+
+.include "../../mk/bsd.prefs.mk"
+
 .if ${LOCALBASE} != ${X11BASE}
 PKGCONFIG_PATHS+=	${X11BASE}/lib/pkgconfig
 .endif
 
-CONFIGURE_ARGS+=	--with-pkg-config-dir='${PKGCONFIG_PATHS:ts::Q}'
+.if ${OPSYS} == "Linux"
+PKGCONFIG_PATHS+=	/usr/share/pkgconfig
+.endif
+
+CONFIGURE_ARGS+=	--with-pkg-config-dir=${PKGCONFIG_PATHS:ts::Q}
+
+# configure script incorrectly sets only _FILE_OFFSET_BITS=64
+CPPFLAGS.SunOS+=	-D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE
+
+# readlinkat() arrived in Mac OS X 10.10 Yosemite
+.if ${OPSYS} == "Darwin" && ${OPSYS_VERSION} < 101000
+LDFLAGS+=		-lMacportsLegacySupport
+.  include "../../devel/macports-legacy-support/buildlink3.mk"
+.endif
 
 post-install:
-	${LN} -s ${PREFIX}/bin/pkgconf ${DESTDIR}${PREFIX}/bin/pkg-config
+	${LN} -s pkgconf ${DESTDIR}${PREFIX}/bin/pkg-config
+	${LN} -s pkgconf.1 ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1/pkg-config.1
 
 .include "../../mk/bsd.pkg.mk"
+# PKG_CONFIG* variables in test environment break tests
+TEST_ENV=	HOME=${FAKEHOMEDIR}

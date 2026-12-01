@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.10 2016/09/17 01:57:35 mef Exp $
+$NetBSD: distinfo,v 1.29 2025/08/10 02:39:26 wen Exp $
 
-SHA1 (Log-Any-1.042.tar.gz) = 6dc0d66cc39ae1377a5caebac641b461b759871f
-RMD160 (Log-Any-1.042.tar.gz) = 4449caf3a0c62290f1328b713ba6da03e1fe78fa
-SHA512 (Log-Any-1.042.tar.gz) = aa25adab677ef9ec3d4420fa3481aa31e7109812c9735a04f39b462fe40cf07a268b8074fc0cef4ae18ff1b407479dff8949277988f890e0c1de05051fce21c1
-Size (Log-Any-1.042.tar.gz) = 44244 bytes
+BLAKE2s (Log-Any-1.718.tar.gz) = 011034bc7cf10b6b35e8d462914d42d2128ff38e15ba577caa1ef0bbd27bc698
+SHA512 (Log-Any-1.718.tar.gz) = 393af200df6957c9d23945a35bd086045b8a7f11e75bdbc1293f4b0441df97642aeb2ec63067af107397a910dc062d564f75cd00911233aad343bd591805809b
+Size (Log-Any-1.718.tar.gz) = 63520 bytes

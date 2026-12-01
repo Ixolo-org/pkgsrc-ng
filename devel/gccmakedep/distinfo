@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 03:27:27 agc Exp $
+$NetBSD: distinfo,v 1.6 2026/07/12 20:08:35 wiz Exp $
 
-SHA1 (gccmakedep-1.0.3.tar.bz2) = 03018e2fb9d7df4fec1623cedb1c090bc224f971
-RMD160 (gccmakedep-1.0.3.tar.bz2) = 52bba35ccad3ae7057b5987d2c924984a00f7ae9
-SHA512 (gccmakedep-1.0.3.tar.bz2) = 563b2897770a4df2792ea3eae8183a1f9e78192b7efc9c8296ee68d1cba6e72fa962a88e3251bb780df776e2aa7e80d74d5096675c61526c232aefa4f9e6a5fc
-Size (gccmakedep-1.0.3.tar.bz2) = 104766 bytes
+BLAKE2s (gccmakedep-1.0.5.tar.xz) = 6b7161c9afe500654d779355b31fb086abf577e25441f79dcf23b819b11c1e53
+SHA512 (gccmakedep-1.0.5.tar.xz) = 118e338852c222cb809c4f0672aa867734ce098b06899186c7f6ddb8ba2773d1dadebcedb85829de5e60bec6f277887f4684794ded91102a2295426ecd0a7f55
+Size (gccmakedep-1.0.5.tar.xz) = 108564 bytes

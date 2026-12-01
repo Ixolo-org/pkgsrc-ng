@@ -1,0 +1,21 @@
+@comment $NetBSD: PLIST,v 1.2 2025/04/15 15:17:49 adam Exp $
+bin/prichunkpng-${PYVERSSUFFIX}
+bin/pricolpng-${PYVERSSUFFIX}
+bin/priditherpng-${PYVERSSUFFIX}
+bin/priforgepng-${PYVERSSUFFIX}
+bin/prigreypng-${PYVERSSUFFIX}
+bin/pripalpng-${PYVERSSUFFIX}
+bin/pripamtopng-${PYVERSSUFFIX}
+bin/priplan9topng-${PYVERSSUFFIX}
+bin/pripnglsch-${PYVERSSUFFIX}
+bin/pripngtopam-${PYVERSSUFFIX}
+bin/prirowpng-${PYVERSSUFFIX}
+bin/priweavepng-${PYVERSSUFFIX}
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENCE
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/png.py
+${PYSITELIB}/png.pyc
+${PYSITELIB}/png.pyo

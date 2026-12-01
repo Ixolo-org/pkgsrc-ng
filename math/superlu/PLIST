@@ -1,13 +1,20 @@
-@comment $NetBSD: PLIST,v 1.3 2009/06/14 18:05:49 joerg Exp $
-include/superlu/Cnames.h
-include/superlu/colamd.h
-include/superlu/csp_defs.h
-include/superlu/dcomplex.h
-include/superlu/dsp_defs.h
-include/superlu/scomplex.h
-include/superlu/ssp_defs.h
-include/superlu/supermatrix.h
-include/superlu/util.h
-include/superlu/zsp_defs.h
-lib/libsuperlu.a
-share/doc/superlu/ug.ps
+@comment $NetBSD: PLIST,v 1.5 2023/12/19 10:34:09 thor Exp $
+include/slu_Cnames.h
+include/slu_cdefs.h
+include/slu_dcomplex.h
+include/slu_ddefs.h
+include/slu_scomplex.h
+include/slu_sdefs.h
+include/slu_util.h
+include/slu_zdefs.h
+include/superlu_config.h
+include/superlu_enum_consts.h
+include/supermatrix.h
+lib/cmake/superlu/superluConfig.cmake
+lib/cmake/superlu/superluConfigVersion.cmake
+lib/cmake/superlu/superluTargets-noconfig.cmake
+lib/cmake/superlu/superluTargets.cmake
+lib/libsuperlu.so
+lib/libsuperlu.so.6
+lib/libsuperlu.so.${PKGVERSION}
+lib/pkgconfig/superlu.pc

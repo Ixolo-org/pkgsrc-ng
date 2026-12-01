@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.18 2026/04/15 06:48:14 adam Exp $
+
+BLAKE2s (respx-0.23.1.tar.gz) = a0fb5af2c056948497488a13d8ef3cb6aeef33eecbe9c55d23f4c5fd0468c1b5
+SHA512 (respx-0.23.1.tar.gz) = a28efb6cb9ae86d4c36d3d3de90bbf80c4a6fc58629e558ec8196d6171a91c85de15c6f6322709561e61480eae4a240dbd2a5d16278f1980a6a01b5287db1737
+Size (respx-0.23.1.tar.gz) = 29243 bytes

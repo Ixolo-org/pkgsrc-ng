@@ -1,53 +1,70 @@
-# $NetBSD: Makefile,v 1.58 2016/08/03 10:23:25 adam Exp $
+# $NetBSD: Makefile,v 1.148 2026/09/02 19:04:34 wiz Exp $
 
-DISTNAME=	open-vm-tools-2008.08.08-109361
-PKGNAME=	open-vm-tools-2008.08.08.109361
-PKGREVISION=	45
+OVTVER=		12.5.4
+DISTNAME=	open-vm-tools-${OVTVER}-24964629
+PKGNAME=	open-vm-tools-${OVTVER}
+PKGREVISION=	4
 CATEGORIES=	sysutils
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=open-vm-tools/}
+MASTER_SITES=	${MASTER_SITE_GITHUB:=vmware/}
+GITHUB_RELEASE=	stable-${OVTVER}
 
 MAINTAINER=	agc@NetBSD.org
-HOMEPAGE=	http://open-vm-tools.sourceforge.net/
+HOMEPAGE=	https://github.com/vmware/open-vm-tools
 COMMENT=	Open source VMware tools
+LICENSE=	gnu-lgpl-v2.1
 
-ONLY_FOR_PLATFORM=	NetBSD-*-i386 NetBSD-*-x86_64
+BROKEN_EXCEPT_ON_PLATFORM=	*-*-aarch64 *-*-i386 *-*-x86_64
 
-GNU_CONFIGURE=	yes
-USE_LANGUAGES+=	c c++
-USE_LIBTOOL=	yes
-USE_TOOLS+=	pkg-config autoconf automake
+# Workaround for glib2-2.68.0 c++ fallout.
+CXXFLAGS+=	-DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_66
 
-PLIST_SRC=	PLIST.common
+BUILDLINK_TRANSFORM+=	rm:-Werror
 
-CONFIGURE_ARGS+=		--disable-unity --sysconfdir=${PKG_SYSCONFDIR:Q}
+USE_CXX_FEATURES=	gnu++11
+USE_LANGUAGES=		c c++
+USE_LIBTOOL=		yes
+USE_TOOLS+=		autoconf automake pkg-config
+GNU_CONFIGURE=		yes
+CONFIGURE_ARGS+=	--disable-docs # Requires doxygen
+CONFIGURE_ARGS+=	--disable-vgauth
+CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR}
 
-INSTALLATION_DIRS+=		${PKG_SYSCONFDIR} share/examples/vmware-tools
+INSTALLATION_DIRS+=	share/examples/vmware-tools
 
-PKG_SYSCONFSUBDIR=		vmware-tools
-EGDIR=				${PREFIX}/share/examples/vmware-tools
-CONF_FILES_PERMS+=		${EGDIR}/poweroff-vm-default ${PKG_SYSCONFDIR}/poweroff-vm-default ${REAL_ROOT_USER} ${REAL_ROOT_GROUP} 755
-CONF_FILES_PERMS+=		${EGDIR}/poweron-vm-default ${PKG_SYSCONFDIR}/poweron-vm-default ${REAL_ROOT_USER} ${REAL_ROOT_GROUP} 755
-CONF_FILES_PERMS+=		${EGDIR}/resume-vm-default ${PKG_SYSCONFDIR}/resume-vm-default ${REAL_ROOT_USER} ${REAL_ROOT_GROUP} 755
-CONF_FILES_PERMS+=		${EGDIR}/suspend-vm-default ${PKG_SYSCONFDIR}/suspend-vm-default ${REAL_ROOT_USER} ${REAL_ROOT_GROUP} 755
-CONF_FILES_PERMS+=		${EGDIR}/tools.conf ${PKG_SYSCONFDIR}/tools.conf ${REAL_ROOT_USER} ${REAL_ROOT_GROUP} 644
-RCD_SCRIPTS=			vmtools
+PKG_SYSCONFSUBDIR=	vmware-tools
+EGDIR=			${PREFIX}/share/examples/vmware-tools
+CONF_FILES_PERMS+=	${EGDIR}/poweroff-vm-default ${PKG_SYSCONFDIR}/poweroff-vm-default ${REAL_ROOT_USER} ${REAL_ROOT_GROUP} 755
+CONF_FILES_PERMS+=	${EGDIR}/poweron-vm-default ${PKG_SYSCONFDIR}/poweron-vm-default ${REAL_ROOT_USER} ${REAL_ROOT_GROUP} 755
+CONF_FILES_PERMS+=	${EGDIR}/resume-vm-default ${PKG_SYSCONFDIR}/resume-vm-default ${REAL_ROOT_USER} ${REAL_ROOT_GROUP} 755
+CONF_FILES_PERMS+=	${EGDIR}/statechange.subr ${PKG_SYSCONFDIR}/statechange.subr ${REAL_ROOT_USER} ${REAL_ROOT_GROUP} 755
+CONF_FILES_PERMS+=	${EGDIR}/suspend-vm-default ${PKG_SYSCONFDIR}/suspend-vm-default ${REAL_ROOT_USER} ${REAL_ROOT_GROUP} 755
+CONF_FILES_PERMS+=	${EGDIR}/tools.conf ${PKG_SYSCONFDIR}/tools.conf ${REAL_ROOT_USER} ${REAL_ROOT_GROUP} 644
+RCD_SCRIPTS=		vmtools
+
+SUBST_CLASSES+=			fix-etc-path
+SUBST_STAGE.fix-etc-path=	pre-configure
+SUBST_MESSAGE.fix-etc-path=	Fixing PREFIX
+SUBST_FILES.fix-etc-path+=	lib/guestApp/guestApp.c
+SUBST_FILES.fix-etc-path+=	lib/procMgr/procMgrPosix.c
+SUBST_VARS.fix-etc-path+=	PREFIX
+
+CHECK_PORTABILITY_SKIP+=	scripts/solaris/network
 
 pre-configure:
-	cd ${WRKSRC} && autoreconf -f
+	cd ${WRKSRC} && autoreconf -f -i
 
-.include "../../mk/compiler.mk"
-.if !empty(PKGSRC_COMPILER:Mclang)
-_WRAP_EXTRA_ARGS.CC+=	-Wno-error=unused-local-typedef
-CWRAPPERS_APPEND.cc+=	-Wno-error=unused-local-typedef
-.elif !empty(PKGSRC_COMPILER:Mgcc) && empty(CC_VERSION:U:Mgcc-[1-3].*) && empty(CC_VERSION:U:Mgcc-4.[0-7]*)
-_WRAP_EXTRA_ARGS.CC+=	-Wno-error=unused-local-typedefs -Wno-error=unused-but-set-variable
-CWRAPPERS_APPEND.cc+=	-Wno-error=unused-local-typedefs -Wno-error=unused-but-set-variable
-.endif
-
-.include "../../net/libdnet/buildlink3.mk"
-.include "../../security/openssl/buildlink3.mk"
-.include "../../textproc/icu/buildlink3.mk"
+post-install:
+	${MV} ${DESTDIR}${PKG_SYSCONFDIR}/tools.conf.example \
+		${DESTDIR}${EGDIR}/tools.conf
 
 .include "options.mk"
 
+.include "../../archivers/libmspack/buildlink3.mk"
+.include "../../devel/glib2/buildlink3.mk"
+.include "../../net/libdnet/buildlink3.mk"
+.include "../../security/openssl/buildlink3.mk"
+.include "../../security/xml-security-c/buildlink3.mk"
+.include "../../mk/dlopen.buildlink3.mk"
+.include "../../mk/fuse.buildlink3.mk"
+.include "../../mk/pam.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

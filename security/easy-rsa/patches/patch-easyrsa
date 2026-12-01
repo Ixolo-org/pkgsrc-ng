@@ -1,0 +1,15 @@
+$NetBSD: patch-easyrsa,v 1.6 2024/06/08 07:14:37 adam Exp $
+
+Set a sane default for config file. Needs to be SUBSTed.
+
+--- easyrsa.orig	2024-05-18 12:20:59.000000000 +0000
++++ easyrsa
+@@ -1475,7 +1475,7 @@ locate_support_files() {
+ 		"${0%/*}" \
+ 		'/usr/local/share/easy-rsa' \
+ 		'/usr/share/easy-rsa' \
+-		'/etc/easy-rsa' \
++		'@SYSCONFDIR@' \
+ 		# EOL
+ 	do
+ 		# Find x509-types

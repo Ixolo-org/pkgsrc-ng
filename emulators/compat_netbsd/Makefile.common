@@ -1,4 +1,4 @@
-# $NetBSD: Makefile.common,v 1.12 2014/10/05 16:41:06 wiz Exp $
+# $NetBSD: Makefile.common,v 1.18 2026/02/11 01:20:29 gutteridge Exp $
 #
 # Common infrastructure for NetBSD compat* packages.
 #
@@ -9,30 +9,24 @@
 # used by emulators/compat13/Makefile
 # used by emulators/compat14/Makefile
 # used by emulators/compat15-extras/Makefile
-# used by emulators/compat15-extras/Makefile
-# used by emulators/compat15/Makefile
 # used by emulators/compat15/Makefile
 # used by emulators/compat16-extras/Makefile
-# used by emulators/compat16-extras/Makefile
-# used by emulators/compat16/Makefile
 # used by emulators/compat16/Makefile
 # used by emulators/compat20-extras/Makefile
-# used by emulators/compat20-extras/Makefile
-# used by emulators/compat20/Makefile
 # used by emulators/compat20/Makefile
 # used by emulators/compat30-extras/Makefile
-# used by emulators/compat30-extras/Makefile
-# used by emulators/compat30/Makefile
 # used by emulators/compat30/Makefile
 # used by emulators/compat40-extras/Makefile
-# used by emulators/compat40-extras/Makefile
-# used by emulators/compat40/Makefile
 # used by emulators/compat40/Makefile
 # used by emulators/compat50-x11/Makefile
 # used by emulators/compat50/Makefile
 # used by emulators/compat51-x11/Makefile
 # used by emulators/compat51/Makefile
 # used by emulators/compat60/Makefile
+# used by emulators/compat61/Makefile
+# used by emulators/compat61-x11/Makefile
+# used by emulators/compat80/Makefile
+# used by emulators/compat90/Makefile
 
 CATEGORIES=		emulators
 MASTER_SITES=		${MASTER_SITE_LOCAL:=${DIST_SUBDIR}${DIST_SUBDIR:D/}}
@@ -40,14 +34,15 @@ EXTRACT_SUFX=		.tar.bz2
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
 
-PKG_DESTDIR_SUPPORT=	destdir
-
 NO_SRC_ON_FTP=		Already in MASTER_SITE_LOCAL
 
 USE_TOOLS+=	pax
 
 NETBSD_PKG=		yes
 EMUL_REQD=		netbsd>=${NETBSD_VERSION}
+
+CHECK_PIE_SUPPORTED=	no
+CHECK_RELRO_SUPPORTED=	no
 
 .include "../../mk/bsd.prefs.mk"
 
@@ -98,9 +93,7 @@ PLIST_SRC+=		${PKGDIR}/PLIST
 # Directly set NATIVE_EXEC_FMT and include the correct emulator.mk file
 # to define EMUL_EXEC_FMT.
 #
-NATIVE_EXEC_FMT=	${_NATIVE_EXEC_FMT_cmd:sh}
-_NATIVE_EXEC_FMT_cmd=	sh ${.CURDIR}/../../mk/scripts/shlib-type	\
-				${_OPSYS_SHLIB_TYPE:Q} ${MAKE:Q}
+NATIVE_EXEC_FMT=	${SHLIB_TYPE}
 
 .include "${PKGSRCDIR}/emulators/${COMPAT_PKG}/emulator.mk"
 

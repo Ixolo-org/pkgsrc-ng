@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.4 2016/06/16 03:57:30 markd Exp $
+# $NetBSD: Makefile,v 1.17 2026/03/26 09:52:50 markd Exp $
 
 DISTNAME=	newpx
-PKGNAME=	tex-${DISTNAME}-1.295
-TEXLIVE_REV=	39698
+PKGNAME=	tex-${DISTNAME}-1.551
+TEXLIVE_REV=	77682
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/newpx
+HOMEPAGE=	https://ctan.org/pkg/newpx
 COMMENT=	Alternative uses of the PX fonts, with improved metrics
-LICENSE=	lppl-1.3c
+LICENSE=	lppl-1.3c AND gfsl
 
 TEX_MAP_FILES+=	newpx.map
 

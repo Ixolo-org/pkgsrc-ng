@@ -1,12 +1,13 @@
-# $NetBSD: Makefile,v 1.18 2014/03/14 01:06:39 wiedi Exp $
+# $NetBSD: Makefile,v 1.30 2021/06/23 18:51:03 schmonz Exp $
 #
 
-DISTNAME=		cvm-0.96
+DISTNAME=		cvm-0.97
+PKGREVISION=		3
 CATEGORIES=		security
 MASTER_SITES=		${HOMEPAGE}
 
 MAINTAINER=		schmonz@NetBSD.org
-HOMEPAGE=		http://untroubled.org/cvm/
+HOMEPAGE=		https://untroubled.org/cvm/
 COMMENT=		Credential Validation Modules
 LICENSE=		gnu-gpl-v2
 
@@ -14,7 +15,6 @@ MAKE_JOBS_SAFE=		no
 
 DEPENDS+=		daemontools-[0-9]*:../../sysutils/daemontools
 
-DJB_RESTRICTED=		NO
 DJB_MAKE_TARGETS=	NO
 INSTALL_ENV+=		install_prefix=${DESTDIR:Q}
 
@@ -29,7 +29,7 @@ SUBST_MESSAGE.paths=	Fixing paths.
 SUBST_CLASSES+=		shlibs
 SUBST_STAGE.shlibs=	do-configure
 SUBST_FILES.shlibs=	INSTHIER
-SUBST_SED.shlibs=	-e 's|@CVM_LIB_EXT@|${CVM_LIB_EXT}|g'
+SUBST_VARS.shlibs=	CVM_LIB_EXT
 SUBST_MESSAGE.shlibs=	Fixing shlibs.
 
 RCD_SCRIPTS=		cvm
@@ -41,14 +41,14 @@ PLIST_SUBST+=		CVM_LIB_EXT=${CVM_LIB_EXT:Q}
 
 DJB_CONFIG_CMDS=							\
 	${ECHO} ${DJB_CONFIG_PREFIX}/include > conf-include;		\
-	${ECHO} ${DJB_CONFIG_PREFIX}/lib > conf-lib
+	${ECHO} ${DJB_CONFIG_PREFIX}/lib > conf-lib;
 
 .include "../../mk/bsd.prefs.mk"
 
-.if ${_OPSYS_SHLIB_TYPE} == "dylib"
-CVM_LIB_EXT=dylib
+.if ${SHLIB_TYPE} == "dylib"
+CVM_LIB_EXT=	dylib
 .else
-CVM_LIB_EXT=so
+CVM_LIB_EXT=	so
 .endif
 
 LDFLAGS.SunOS+=	-lsocket -lnsl

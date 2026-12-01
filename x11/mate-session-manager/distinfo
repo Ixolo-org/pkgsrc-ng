@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2016/05/22 13:03:21 youri Exp $
+$NetBSD: distinfo,v 1.16 2023/05/08 00:45:57 gutteridge Exp $
 
-SHA1 (mate-session-manager-1.14.0.tar.xz) = 65057b49c823368c176bb13dcc7c87a002d6b34b
-RMD160 (mate-session-manager-1.14.0.tar.xz) = c698accd6064aedbc3d9d4604dc6041f939e826b
-SHA512 (mate-session-manager-1.14.0.tar.xz) = bca0379e41c597a823c90ea9c56e13328a4e7066d4d1bc96e6a1dc2fc849f71891b6d626c7241a2ebf5b74221e23f6592913358c2de2f2ac23da31d761a6219e
-Size (mate-session-manager-1.14.0.tar.xz) = 583132 bytes
+BLAKE2s (mate-session-manager-1.26.1.tar.xz) = c7bfb86159c03dd4765168ac33b9208aebf41670da012b2407b28ab95bef262b
+SHA512 (mate-session-manager-1.26.1.tar.xz) = cc3ce559693b3b182e73fb9303e784c63918fabe5fee14f1f254357dc0897c3d325f15fbe363b9bb401218b2ad1864848749f536e9d69d100227b444e174a832
+Size (mate-session-manager-1.26.1.tar.xz) = 728192 bytes

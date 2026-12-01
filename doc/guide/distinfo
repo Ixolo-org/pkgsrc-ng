@@ -1,5 +1,5 @@
-$NetBSD: distinfo,v 1.12 2011/12/01 22:23:33 minskim Exp $
+$NetBSD: distinfo,v 1.40 2026/06/24 22:39:03 leot Exp $
 
-SHA1 (pkgsrc-guide/htdocs-share-20111201.tar.gz) = b64f542c5611765836f6c467177d91bf07ef6905
-RMD160 (pkgsrc-guide/htdocs-share-20111201.tar.gz) = a772eaef953034284ddf6af02db951a05437d327
-Size (pkgsrc-guide/htdocs-share-20111201.tar.gz) = 103709 bytes
+BLAKE2s (pkgsrc-guide/htdocs-share-20260625.tar.gz) = b986afa4063c42b07002d227b3322bc64970a0205f655a013dfffa906168f9e5
+SHA512 (pkgsrc-guide/htdocs-share-20260625.tar.gz) = 3c5d80dfe46a95328852da8e62e3ce25b5487c75783b814b41e0e08e3e6ad77309b1fcf1cda9f22f81c3455265ade9009a49abe3ed5363ddf8cf88816fddfcf4
+Size (pkgsrc-guide/htdocs-share-20260625.tar.gz) = 105753 bytes

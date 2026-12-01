@@ -1,19 +1,14 @@
-# $NetBSD: Makefile,v 1.7 2016/01/09 14:12:48 wen Exp $
-#
+# $NetBSD: Makefile,v 1.12 2020/09/20 23:00:09 mef Exp $
 
-CATEGORIES=		databases math
-MASTER_SITES=		${MASTER_SITE_R_CRAN:=contrib/}
+R_PKGNAME=	PHYLOGR
+R_PKGVER=	1.0.11
+CATEGORIES+=	databases
 
-MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		${R_HOMEPAGE_BASE}/PHYLOGR/
-COMMENT=		Manipulation of phylogenetically simulated data sets using GLS
-LICENSE=		gnu-gpl-v2
+MAINTAINER=	pkgsrc-users@NetBSD.org
+COMMENT=	Functions for phylogenetically based statistical analyses
+LICENSE=	gnu-gpl-v2 OR gnu-gpl-v3
 
-R_PKGNAME=		PHYLOGR
-R_PKGVER=		1.0.8
-
-post-extract:
-	echo 'exportPattern("^[^\\.]")' > ${WRKSRC}/NAMESPACE
+USE_LANGUAGES=	# none
 
 .include "../../math/R/Makefile.extension"
 .include "../../mk/bsd.pkg.mk"

@@ -1,4 +1,4 @@
-# $NetBSD: builtin.mk,v 1.15 2014/02/22 09:50:47 obache Exp $
+# $NetBSD: builtin.mk,v 1.23 2026/09/10 09:39:18 markd Exp $
 
 BUILTIN_PKG:=	heimdal
 
@@ -20,48 +20,31 @@ IS_BUILTIN.heimdal=	no
 .  if empty(H_HEIMDAL:M__nonexistent__) && empty(H_HEIMDAL:M${LOCALBASE}/*)
 IS_BUILTIN.heimdal=	yes
 .  endif
+# heimdal in NetBSD<10 links against sqlite3, which might lead to linking
+# against multiple versions of sqlite3.
+# For that reason, do not accept that version as built-in.
+.if ${OPSYS} == "NetBSD" && ${OPSYS_VERSION} < 100000
+IS_BUILTIN.heimdal=	no
 .endif
-MAKEVARS+=	IS_BUILTIN.heimdal
+.endif
+MAKEVARS+=		IS_BUILTIN.heimdal
 
 ###
 ### If there is a built-in implementation, then set BUILTIN_PKG.<pkg> to
 ### a package name to represent the built-in package.
 ###
 .if !defined(BUILTIN_PKG.heimdal) && \
-    !empty(IS_BUILTIN.heimdal:M[yY][eE][sS])
+    ${IS_BUILTIN.heimdal:tl} == yes
 .  if empty(SH_KRB5_CONFIG:M__nonexistent__)
-BUILTIN_VERSION.heimdal!=	${SH_KRB5_CONFIG} --version |		\
-				${AWK} '{ print $$2; exit }'
+BUILTIN_VERSION.heimdal!=						\
+	${_CROSS_DESTDIR:U:Q}${SH_KRB5_CONFIG:Q} --version |		\
+	${AWK} '{ print $$2; exit }'
 .  else
-#
-# heimdal<=0.6.x doesn't have a method of checking files to discover
-# the version number of the software.  Match up heimdal versions with
-# OS versions for an approximate determination of the heimdal version.
-#
-_BLTN_HEIMDAL_VERSIONS=	0.6.3  0.6.2  0.6.1  0.6  0.5  0.4e  0.3f  0.3e
-_BLTN_HEIMDAL_0.6.3=	NetBSD-2.* NetBSD-[3-9]*-*
-_BLTN_HEIMDAL_0.6.2=	# empty
-_BLTN_HEIMDAL_0.6.1=	NetBSD-1.6[U-Z]-* NetBSD-1.6Z*-*
-_BLTN_HEIMDAL_0.6=	NetBSD-1.6[U-Z]-* NetBSD-1.6Z*-*
-_BLTN_HEIMDAL_0.5=	NetBSD-1.6[I-T]-*
-_BLTN_HEIMDAL_0.4e=	NetBSD-1.6[A-H]-*				\
-			NetBSD-1.6-* NetBSD-1.6_*-* NetBSD-1.6.*-*	\
-			NetBSD-1.5[YZ]-* NetBSD-1.5Z*-*
-_BLTN_HEIMDAL_0.3f=	NetBSD-1.5X-*
-_BLTN_HEIMDAL_0.3e=	NetBSD-1.5[UVW]-*				\
-			NetBSD-1.5.*-*
-.    for _heimdal_version_ in ${_BLTN_HEIMDAL_VERSIONS}
-.      for _pattern_ in ${_BLTN_HEIMDAL_${_heimdal_version_}}
-.        if !empty(MACHINE_PLATFORM:M${_pattern_})
-BUILTIN_VERSION.heimdal?=	${_heimdal_version_}
-.        endif
-.      endfor
-.    endfor
 BUILTIN_VERSION.heimdal?=	0.2t
 .  endif
 BUILTIN_PKG.heimdal=		heimdal-${BUILTIN_VERSION.heimdal}
 .endif
-MAKEVARS+=	BUILTIN_PKG.heimdal
+MAKEVARS+=			BUILTIN_PKG.heimdal
 
 ###
 ### Determine whether we should use the built-in implementation if it
@@ -72,21 +55,21 @@ MAKEVARS+=	BUILTIN_PKG.heimdal
 USE_BUILTIN.heimdal=	no
 .  else
 USE_BUILTIN.heimdal=	${IS_BUILTIN.heimdal}
-.    if !empty(USE_BUILTIN.heimdal:M[yY][eE][sS])
+.    if ${USE_BUILTIN.heimdal:tl} == yes
 CHECK_BUILTIN.openssl:=	yes
 .      include "../../security/openssl/builtin.mk"
 CHECK_BUILTIN.openssl:=	no
-.      if !empty(USE_BUILTIN.openssl:M[Nn][Oo])
+.      if ${USE_BUILTIN.openssl:tl} == no
 USE_BUILTIN.heimdal=	no
 .      endif
 .    endif
 .    if defined(BUILTIN_PKG.heimdal) && \
-        !empty(IS_BUILTIN.heimdal:M[yY][eE][sS])
+       ${IS_BUILTIN.heimdal:tl} == yes
 USE_BUILTIN.heimdal?=	yes
 .      for _dep_ in ${BUILDLINK_API_DEPENDS.heimdal}
-.        if !empty(USE_BUILTIN.heimdal:M[yY][eE][sS])
+.        if ${USE_BUILTIN.heimdal:tl} == yes
 USE_BUILTIN.heimdal!=							\
-	if ${PKG_ADMIN} pmatch ${_dep_:Q} ${BUILTIN_PKG.heimdal:Q}; then \
+	if ${PKG_ADMIN} pmatch ${_dep_:Q} ${BUILTIN_PKG.heimdal}; then	\
 		${ECHO} yes;						\
 	else								\
 		${ECHO} no;						\
@@ -103,22 +86,50 @@ MAKEVARS+=	USE_BUILTIN.heimdal
 ### solely to determine whether a built-in implementation exists.
 ###
 CHECK_BUILTIN.heimdal?=	no
-.if !empty(CHECK_BUILTIN.heimdal:M[nN][oO])
+.if ${CHECK_BUILTIN.heimdal:tl} == no
 
-.  if !empty(USE_BUILTIN.heimdal:M[nN][oO])
+.  if ${USE_BUILTIN.heimdal:tl} == no
 BUILDLINK_API_DEPENDS.heimdal+=	heimdal>=0.6
 
-KRB5_CONFIG?=	${BUILDLINK_PREFIX.heimdal}/bin/krb5-config
+KRB5_CONFIG?=	${_CROSS_DESTDIR:U}${BUILDLINK_PREFIX.heimdal}/bin/krb5-config
 CONFIGURE_ENV+=	KRB5_CONFIG=${KRB5_CONFIG:Q}
 MAKE_ENV+=	KRB5_CONFIG=${KRB5_CONFIG:Q}
 .  endif
 
-.  if !empty(USE_BUILTIN.heimdal:M[yY][eE][sS])
+.  if ${USE_BUILTIN.heimdal:tl} == yes
+BUILDLINK_TARGETS+=	fake-heimdal-gssapi-pc
+
+.PHONY:	fake-heimdal-gssapi-pc
+fake-heimdal-gssapi-pc:
+	${RUN}	\
+        for ff in heimdal-gssapi heimdal-krb5 heimdal-kadm-client heimdal-kadm-server krb5-gssapi; do\
+	sedsrc=../../security/heimdal/files/$${ff}.pc.in;		\
+	src=${BUILDLINK_PREFIX.heimdal:Q}/lib${LIBABISUFFIX}/pkgconfig/$${ff}.pc;\
+	dst=${BUILDLINK_DIR}/lib/pkgconfig/$${ff}.pc;			\
+	${MKDIR} ${BUILDLINK_DIR}/lib/pkgconfig;\
+	if [ ! -f $${dst} ]; then	\
+		if [ -f $${src} ]; then	\
+			${ECHO_BUILDLINK_MSG} "Symlinking $${src}";	\
+			${LN} -sf $${src} $${dst};			\
+		else	\
+			${ECHO_BUILDLINK_MSG} "Creating $${dst}";	\
+			${SED}  -e s,@prefix@,${BUILDLINK_PREFIX.heimdal:Q},\
+					-e s,@exec_prefix@,${BUILDLINK_PREFIX.heimdal:Q},\
+					-e s,@libdir@,${BUILDLINK_PREFIX.heimdal:Q}/lib${LIBABISUFFIX},\
+					-e s,@VERSION@,${BUILTIN_VERSION.heimdal},\
+					-e s,@includedir@,${BUILDLINK_PREFIX.heimdal:Q}/include,\
+					-e s,@sharedlibdir@,${BUILDLINK_PREFIX.heimdal:Q}/lib,\
+				$${sedsrc} > $${dst};			\
+		fi	\
+	fi;	\
+	done
+
 .    if !empty(SH_KRB5_CONFIG:M__nonexistent__)
 BUILDLINK_TARGETS+=	fake-krb5-config
 
+.PHONY: fake-krb5-config
 fake-krb5-config:
-	${_PKG_SILENT}${_PKG_DEBUG} \
+	${RUN} \
 	src=../../security/heimdal/files/krb5-config \
         dst=${BUILDLINK_DIR}/bin/krb5-config; \
 	${SED} -e s/@HEIMDAL_VERSION@/${BUILTIN_VERSION.heimdal}/ \
@@ -127,7 +138,7 @@ fake-krb5-config:
 
 KRB5_CONFIG?=	${BUILDLINK_DIR}/bin/krb5-config
 .    else
-KRB5_CONFIG?=	${SH_KRB5_CONFIG}
+KRB5_CONFIG?=	${_CROSS_DESTDIR:U}${SH_KRB5_CONFIG}
 .    endif
 CONFIGURE_ENV+=	KRB5_CONFIG=${KRB5_CONFIG:Q}
 MAKE_ENV+=	KRB5_CONFIG=${KRB5_CONFIG:Q}

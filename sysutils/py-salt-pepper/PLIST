@@ -1,0 +1,25 @@
+@comment $NetBSD: PLIST,v 1.4 2025/04/27 07:31:37 wiz Exp $
+bin/pepper-${PYVERSSUFFIX}
+${PYSITELIB}/pepper/__init__.py
+${PYSITELIB}/pepper/__init__.pyc
+${PYSITELIB}/pepper/__init__.pyo
+${PYSITELIB}/pepper/cli.py
+${PYSITELIB}/pepper/cli.pyc
+${PYSITELIB}/pepper/cli.pyo
+${PYSITELIB}/pepper/exceptions.py
+${PYSITELIB}/pepper/exceptions.pyc
+${PYSITELIB}/pepper/exceptions.pyo
+${PYSITELIB}/pepper/libpepper.py
+${PYSITELIB}/pepper/libpepper.pyc
+${PYSITELIB}/pepper/libpepper.pyo
+${PYSITELIB}/pepper/retcode.py
+${PYSITELIB}/pepper/retcode.pyc
+${PYSITELIB}/pepper/retcode.pyo
+${PYSITELIB}/pepper/script.py
+${PYSITELIB}/pepper/script.pyc
+${PYSITELIB}/pepper/script.pyo
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt

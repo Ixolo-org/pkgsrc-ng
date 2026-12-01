@@ -1,0 +1,6 @@
+BSD/Linux terminal email client with support for multiple accounts and
+backends: Maildir / mbox / notmuch / IMAP / JMAP / NNTP.
+
+A variety of email workflows and software stacks should be usable with
+meli. Integrate e-mail storage, sync, tagging system, SMTP client,
+contact management and editor of your choice to replace the defaults.

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.7 2015/11/03 03:28:10 agc Exp $
+$NetBSD: distinfo,v 1.10 2021/10/26 10:16:28 nia Exp $
 
-SHA1 (Devel-PartialDump-0.18.tar.gz) = 274d3bf6871d458c7972d1571c8bee8aea9c4572
-RMD160 (Devel-PartialDump-0.18.tar.gz) = 408c4170ecc86807f024d27a1eaf8fa7301a3a25
-SHA512 (Devel-PartialDump-0.18.tar.gz) = 706639f5d5b5f67fd76fefd68a8019be08f44b58c3ce38a979101cd96053eef36977a78c14be91dbdf0b0e728f9b29941fc74b4d52a9925492e57a5897a1fec1
-Size (Devel-PartialDump-0.18.tar.gz) = 30047 bytes
+BLAKE2s (Devel-PartialDump-0.20.tar.gz) = 7f3b781f022288e0bcd31359e4d9591d7796f5d62012a3e7ec00dda706b09809
+SHA512 (Devel-PartialDump-0.20.tar.gz) = 1229fb82c62815eb030ddc3cdf037a877e46a1a00c6b6f6f99a562865649067757fe1e42e8242bdf8107b43197c5e47915da5fb6f502a2c90977022b47579b95
+Size (Devel-PartialDump-0.20.tar.gz) = 31601 bytes

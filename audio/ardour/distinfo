@@ -1,19 +1,16 @@
-$NetBSD: distinfo,v 1.2 2016/08/27 18:09:16 joerg Exp $
+$NetBSD: distinfo,v 1.15 2025/02/01 10:01:19 wiz Exp $
 
-SHA1 (ardour-4.7.tar.gz) = 95047ccb3fc599ce11c473a0fd7f1eb012c3e440
-RMD160 (ardour-4.7.tar.gz) = 366f7057fab9878ac425dd70a751899984abc030
-SHA512 (ardour-4.7.tar.gz) = 5daff563ec0b2dc38ec6ca55bb12526ef54da9d8d5a29a9fd6d869f54b83e6fe5ff3c28ef654e6700455110b4a46ce42a33902eb66d96330c6c0948eb3cd3096
-Size (ardour-4.7.tar.gz) = 9863149 bytes
-SHA1 (patch-gtk2__ardour_ardour.sh.in) = 4949797546a2644604aa70e24742b529512d3ad6
-SHA1 (patch-gtk2__ardour_wscript) = ab2e95282d82ba08aad83b59f8d2acf9fe45e3c6
-SHA1 (patch-libs_ardour_session__state.cc) = 168f67f4af32181d2e3d85d2759383f9acfcbf29
-SHA1 (patch-libs_ardouralsautil_wscript) = 7867f29bc2590219ad0cca387bae27bc503374f4
-SHA1 (patch-libs_backends_alsa_zita-alsa-pcmi.cc) = bb9efc33e62e840ba253031b60d4de323b7c3e21
-SHA1 (patch-libs_backends_jack_wscript) = a048453911b72c9005a5821a5227443e9f78c2e6
-SHA1 (patch-libs_fst_wscript) = b94e18a903fe3fc0bc71edefa1fd690adc17ee6d
-SHA1 (patch-libs_pbd_fpu.cc) = ebdb6d345bf2e3db0402165412978cb1c9043950
-SHA1 (patch-libs_pbd_mountpoint.cc) = 001b8112c08086d32989c82ab699335ecb92ede6
-SHA1 (patch-libs_pbd_wscript) = 0caa774358b511d9790e146e92454a0c34a8d5ef
-SHA1 (patch-libs_ptformat_ptfformat.cc) = 8ad676c452e2504e02bc72df7a7f705dc98c542a
-SHA1 (patch-libs_vfork_wscript) = 1d357b3bed8a2006cdc50fcdfa387ebca8c699c7
-SHA1 (patch-wscript) = e3f64b19c9bf92784139feb0640c3cee39233af8
+BLAKE2s (Ardour-8.10.0.tar.bz2) = 97bd16f9004040c247fe25da6a14f256cc23b505237d87dc5b708c6cc0fff7b6
+SHA512 (Ardour-8.10.0.tar.bz2) = 744e4bc73e35a758fce46c0035a11b430b70aa77503446a0118aba62b86b62fb293be1418ec8cfc0e1495a3a005bb71445f48661d9302a3b5bacc1a7f6c2874b
+Size (Ardour-8.10.0.tar.bz2) = 17811275 bytes
+SHA1 (patch-gtk2__ardour_wscript) = 18241b4e68a807792c3f48f29784d7c30a251c8d
+SHA1 (patch-libs_aaf_aaf_LibCFB.h) = 56ed1d50058985d1d372322f6005ced82c9adde7
+SHA1 (patch-libs_aaf_utils.c) = 212e33040450215dbe2827615277bed7a741ff40
+SHA1 (patch-libs_ardour_plugin__manager.cc) = ce0d65f175646bab7e5e2dcde42df7cb167502c6
+SHA1 (patch-libs_backends_jack_jack__utils.cc) = cbbfd8b41e4ea37ac39b84777cabbfa8d1cfa596
+SHA1 (patch-libs_pbd_cpus.cc) = 9aca1f9b994b27af176b0f550d179bef4e9434a1
+SHA1 (patch-libs_qm-dsp_wscript) = 84a6ae4ca9c696e862a4408a69856aafb0067073
+SHA1 (patch-libs_tk_ydk_config.h) = 84634ba461c3c80d64b6f1c78970b457dfd5ea46
+SHA1 (patch-libs_tk_ytk_config.h) = 221a13e78fbca569a99cd31b0938fa601ca1f519
+SHA1 (patch-libs_vst3_pluginterfaces_base_fplatform.h) = 024e3fea2093b3b4dc40d109648f5a3480f91ec3
+SHA1 (patch-wscript) = cc2b59aa3a556129bcf0d26dd25937124c60dc73

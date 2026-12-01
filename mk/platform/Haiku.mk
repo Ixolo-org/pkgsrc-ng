@@ -1,4 +1,4 @@
-# $NetBSD: Haiku.mk,v 1.14 2016/03/10 16:58:19 jperkin Exp $
+# $NetBSD: Haiku.mk,v 1.19 2025/04/12 08:36:35 nia Exp $
 #
 # Variable definitions for the Haiku operating system.
 
@@ -9,7 +9,7 @@ PS?=		/bin/ps
 # and remove this comment.
 SU?=		/bin/su
 TYPE?=		type			# Shell builtin
- 
+
 # Use symlink for wrapper in mk/wrapper/bsd.wrapper.mk,
 # due to lack of hard link support.
 WRAPPER_USE_SYMLINK=	# defined
@@ -49,8 +49,6 @@ _OPSYS_INCLUDE_DIRS?=	/boot/common/include \
 _OPSYS_HAS_INET6=	yes	# IPv6 is standard
 _OPSYS_HAS_JAVA=	no	# Java is not standard
 _OPSYS_HAS_MANZ=	no	# no MANZ for gzipping of man pages
-_OPSYS_HAS_OSSAUDIO=	no	# libossaudio is available
-_OPSYS_PERL_REQD=		# no base version of perl required
 _OPSYS_PTHREAD_AUTO=	yes	# -lpthread not needed for pthreads
 _OPSYS_SHLIB_TYPE=	ELF	# shared lib type
 _PATCH_CAN_BACKUP=	yes	# native patch(1) can make backups
@@ -61,6 +59,11 @@ _STRIPFLAG_CC?=		${_INSTALL_UNSTRIPPED:D:U-s}	# cc(1) option to strip
 _STRIPFLAG_INSTALL?=	${_INSTALL_UNSTRIPPED:D:U-s}	# install(1) option to strip
 
 _OPSYS_CAN_CHECK_SHLIBS=	no # can't use readelf in check/bsd.check-vars.mk
+
+# Haiku does not support hardlink as of R1/beta2. Use symlink always.
+TOOLS_ARGS.ln=			-s
+
+_OPSYS_SUPPORTS_CWRAPPERS=	yes
 
 # check for maximum command line length and set it in configure's environment,
 # to avoid a test required by the libtool script that takes forever.

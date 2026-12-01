@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.2 2016/01/30 03:26:06 markd Exp $
+# $NetBSD: Makefile,v 1.6 2020/01/18 23:33:31 rillig Exp $
 
 DISTNAME=	adrconv
-PKGNAME=	tex-${DISTNAME}-1.3
-TEXLIVE_REV=	17683
+PKGNAME=	tex-${DISTNAME}-1.4
+TEXLIVE_REV=	46817
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://ctan.org/pkg/adrconv
 COMMENT=	BibTeX styles to implement an address database
 LICENSE=	lppl-1.3c
 
-CONFLICTS+=	teTeX-texmf<=3.0nb42
-
+TEXLIVE_UNVERSIONED=	yes
 .include "../../print/texlive/package.mk"
 .include "../../mk/bsd.pkg.mk"

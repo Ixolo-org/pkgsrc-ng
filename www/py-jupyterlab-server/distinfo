@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2025/11/03 11:55:17 adam Exp $
+
+BLAKE2s (jupyterlab_server-2.28.0.tar.gz) = 0042984b7cbd2ca426e6dd1016ce2b533743e37130d1c55dad5d5e5e108ed1ec
+SHA512 (jupyterlab_server-2.28.0.tar.gz) = b12119ca8c43dce3a4bbc385d944f70c391b95b55ba79cf9c7319e90a1e1fdb13d92dbac159fea147866accf5a2e29b3cff0ae3534f81af8ff763c688af75712
+Size (jupyterlab_server-2.28.0.tar.gz) = 76996 bytes

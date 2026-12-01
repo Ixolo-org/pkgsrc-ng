@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.14 2026/08/14 11:54:44 adam Exp $
+
+BLAKE2s (stone-3.5.4.tar.gz) = a74009065d5f1b1ce3f85a8877c3e06a41a86bf7d944d712990c858a18c2fbe8
+SHA512 (stone-3.5.4.tar.gz) = ca4a2d14d2b45f7366b6bdb4693fd94d1bd89ee1d2c077ea18ecab013558d5a2a52bde419916f796a9f5b76f0149b5ceb44b008b39b2d254c3f209b377161da9
+Size (stone-3.5.4.tar.gz) = 335941 bytes

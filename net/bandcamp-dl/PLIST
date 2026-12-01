@@ -1,0 +1,27 @@
+@comment $NetBSD: PLIST,v 1.5 2026/06/06 06:46:19 adam Exp $
+bin/bandcamp-dl
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/entry_points.txt
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/AUTHORS.rst
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/bandcamp_dl/__init__.py
+${PYSITELIB}/bandcamp_dl/__init__.pyc
+${PYSITELIB}/bandcamp_dl/__init__.pyo
+${PYSITELIB}/bandcamp_dl/__main__.py
+${PYSITELIB}/bandcamp_dl/__main__.pyc
+${PYSITELIB}/bandcamp_dl/__main__.pyo
+${PYSITELIB}/bandcamp_dl/bandcamp.py
+${PYSITELIB}/bandcamp_dl/bandcamp.pyc
+${PYSITELIB}/bandcamp_dl/bandcamp.pyo
+${PYSITELIB}/bandcamp_dl/bandcampdownloader.py
+${PYSITELIB}/bandcamp_dl/bandcampdownloader.pyc
+${PYSITELIB}/bandcamp_dl/bandcampdownloader.pyo
+${PYSITELIB}/bandcamp_dl/bandcampjson.py
+${PYSITELIB}/bandcamp_dl/bandcampjson.pyc
+${PYSITELIB}/bandcamp_dl/bandcampjson.pyo
+${PYSITELIB}/bandcamp_dl/config.py
+${PYSITELIB}/bandcamp_dl/config.pyc
+${PYSITELIB}/bandcamp_dl/config.pyo

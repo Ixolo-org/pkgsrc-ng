@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.2 2011/10/09 10:02:48 cheusov Exp $
+# $NetBSD: Makefile,v 1.4 2026/08/04 20:28:51 wiz Exp $
 
 PKGNAME=	libuxre-${HEIRLOOM_VER}
 CATEGORIES=	devel
@@ -15,8 +15,8 @@ INSTALLATION_DIRS+=	include/uxre share/doc/${PKGBASE} lib
 DOC_FILES=	NOTES COPYING.LGPL
 DOC_DIR=	${PREFIX}/share/doc/${PKGBASE}
 
-SRCFILES=	onefile    regfree    regerror    btowc
-LOFILES=	onefile.lo regfree.lo regerror.lo btowc.lo
+SRCFILES=	onefile    regfree    regerror
+LOFILES=	onefile.lo regfree.lo regerror.lo
 
 NEED_PRE_BUILD=	0
 
@@ -44,6 +44,12 @@ do-install:
 .for i in ${DOC_FILES}
 	${INSTALL_DATA} ${WRKSRC}/libuxre/"${i}" ${DESTDIR}${DOC_DIR}
 .endfor
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../devel/heirloom-libcommon/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.3 2016/06/16 03:57:29 markd Exp $
+# $NetBSD: Makefile,v 1.6 2021/06/05 07:22:34 markd Exp $
 
 DISTNAME=	knuth-local
-PKGNAME=	tex-${DISTNAME}-2016
-TEXLIVE_REV=	38627
+PKGNAME=	tex-${DISTNAME}-2021
+TEXLIVE_REV=	57963
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/knuth-local
+HOMEPAGE=	https://ctan.org/pkg/knuth-local
 COMMENT=	Knuth's local information
-#LICENSE=	knuth
+LICENSE=	public-domain
 
 DEPENDS+=	web2c-[0-9]*:../../print/web2c
 

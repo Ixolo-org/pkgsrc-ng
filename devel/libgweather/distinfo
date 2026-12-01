@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.15 2015/11/03 03:27:41 agc Exp $
+$NetBSD: distinfo,v 1.19 2021/10/26 10:15:21 nia Exp $
 
-SHA1 (libgweather-2.30.3.tar.bz2) = e89aadc89d3405d1a3de12005fa839d9da5adbc1
-RMD160 (libgweather-2.30.3.tar.bz2) = 84158a5099c41b028a5f8d15ce99534dbd992051
-SHA512 (libgweather-2.30.3.tar.bz2) = 4cbed97a65d02dfdb015fced22cc58d681cd508473add0fc9060206e2736e2c97aa80d3a70923a6e46e0f8de566baffbd56bb86faa875fa565ae52630a05a071
-Size (libgweather-2.30.3.tar.bz2) = 7449487 bytes
+BLAKE2s (libgweather-40.0.tar.xz) = b732a21eb24b0e31a19fe0ef330477ab7b45548bbffc6cceefb31807a5c3da77
+SHA512 (libgweather-40.0.tar.xz) = 72e295246bf03550039a70bd4bf5b8f06357a6b70e04308c197fba309e406d410a97d128d849d97a29a6a114faa1ef5452e6632870b7ea45223a0c305c228cc1
+Size (libgweather-40.0.tar.xz) = 2704404 bytes

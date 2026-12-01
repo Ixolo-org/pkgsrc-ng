@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.17 2016/04/11 19:01:44 ryoon Exp $
+# $NetBSD: Makefile,v 1.70 2026/09/02 19:01:14 wiz Exp $
 
-DISTNAME=	libe-book-0.1.2
-PKGREVISION=	5
+DISTNAME=	libe-book-0.1.3
+PKGREVISION=	41
 CATEGORIES=	converters
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=libebook/}
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	ryoon@NetBSD.org
-HOMEPAGE=	http://sourceforge.net/projects/libebook/
+HOMEPAGE=	https://sourceforge.net/projects/libebook/
 COMMENT=	Library for importing non-HTML reflowable e-book formats
 LICENSE=	mpl-2.0 OR gnu-lgpl-v2.1
 
@@ -17,6 +17,7 @@ GNU_CONFIGURE=	yes
 USE_LIBTOOL=	yes
 USE_TOOLS+=	gmake pkg-config
 USE_LANGUAGES=	c c++
+FORCE_CXX_STD=	c++17
 
 BUILDLINK_TRANSFORM+=	rm:-Werror
 
@@ -29,6 +30,7 @@ PKGCONFIG_OVERRIDE+=	libe-book.pc.in
 .include "../../converters/librevenge/buildlink3.mk"
 .include "../../devel/boost-libs/buildlink3.mk"
 .include "../../devel/zlib/buildlink3.mk"
+.include "../../devel/liblangtag/buildlink3.mk"
 .include "../../textproc/icu/buildlink3.mk"
 .include "../../textproc/libxml2/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

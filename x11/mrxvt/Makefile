@@ -1,19 +1,21 @@
-# $NetBSD: Makefile,v 1.34 2016/02/26 11:27:16 jperkin Exp $
-#
+# $NetBSD: Makefile,v 1.45 2026/08/03 13:12:33 wiz Exp $
 
 DISTNAME=	mrxvt-0.5.4
-PKGREVISION=	10
+PKGREVISION=	18
 CATEGORIES=	x11
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=materm/}
+
 PATCH_SITES=	${MASTER_SITES}
 PATCHFILES=	mrxvt-0.5.4-001-fix-segfault-when-wd-empty.patch
+PATCH_DIST_STRIP=	-p0
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	https://code.google.com/p/mrxvt/
 COMMENT=	Multi-tabbed terminal emulator with Xft support
+LICENSE=	gnu-gpl-v2
 
 GNU_CONFIGURE=		YES
-USE_TOOLS+=		gmake
+USE_TOOLS+=		gmake pkg-config
 USE_FEATURES+=		snprintf
 
 CONFIGURE_ARGS+=	--enable-xft

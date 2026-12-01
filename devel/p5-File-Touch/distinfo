@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2016/04/10 05:51:20 mef Exp $
+$NetBSD: distinfo,v 1.7 2021/10/26 10:16:38 nia Exp $
 
-SHA1 (File-Touch-0.11.tar.gz) = dacbc7131baad068a483d6a713283daf48e546af
-RMD160 (File-Touch-0.11.tar.gz) = 039b6b194038b5b68ba1a5b6b5005ffaeb0536c1
-SHA512 (File-Touch-0.11.tar.gz) = 7f1d46fe26de863388854e222b0229e29f0575ee0d8ed59f8cc447a39bc40d7fda425a394a4c3bbc9f561370b6c82cec9c65f4bb784ebba4ff72dbcb5c0a4cd0
-Size (File-Touch-0.11.tar.gz) = 11749 bytes
+BLAKE2s (File-Touch-0.12.tar.gz) = b212c691fc34fd3e6f26ba7ba5ec267c3229093cb9b4e8bbfd8c4d7dcd616eb2
+SHA512 (File-Touch-0.12.tar.gz) = 0a13b4a2260fb134ba8ab2fc521aa9d92c9724773c06626e90bdb8b67c3ffab99679cb7f9ef6bfa5335c1d4fdf9bdbcfd8a8927f6fed5a0800dd3c9504904b40
+Size (File-Touch-0.12.tar.gz) = 12297 bytes

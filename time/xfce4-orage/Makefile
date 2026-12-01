@@ -1,18 +1,22 @@
-# $NetBSD: Makefile,v 1.35 2016/09/17 10:37:49 richard Exp $
+# $NetBSD: Makefile,v 1.94 2026/09/02 19:04:50 wiz Exp $
 
-PKGREVISION= 2
-.include "../../meta-pkgs/xfce4/Makefile.common"
-
-VERSION=	4.12.1
+VERSION=	4.20.1
 DISTNAME=	orage-${VERSION}
 PKGNAME=	xfce4-orage-${VERSION}
+PKGREVISION=	8
 CATEGORIES=	time
-MASTER_SITES=	http://archive.xfce.org/src/apps/orage/4.12/
+MASTER_SITES=	https://archive.xfce.org/src/apps/orage/${VERSION:R}/
 
-HOMEPAGE=	http://www.kolumbus.fi/~w408237/orage/
+HOMEPAGE=	https://docs.xfce.org/apps/orage/start
+LICENSE=	gnu-gpl-v2
 COMMENT=	Xfce time managing application
 
-CONFIGURE_ARGS+=	--disable-libxfce4mcs
+EXTRACT_SUFX=	.tar.bz2
+
+USE_PKGLOCALEDIR=	yes
+USE_LIBTOOL=		yes
+GNU_CONFIGURE=		yes
+USE_TOOLS+=		gmake pkg-config msgfmt msgmerge perl intltool xgettext
 
 # avoid picking up native libpopt, e.g. on Linux
 CONFIGURE_ENV+=	ac_cv_lib_popt_poptGetContext=no
@@ -20,7 +24,7 @@ CONFIGURE_ENV+=	ac_cv_lib_popt_poptGetContext=no
 MAKE_DIRS+=	${PREFIX}/libexec/xfce4 ${PREFIX}/libexec/xfce4/panel-plugins
 MAKE_DIRS+=	${PREFIX}/share/xfce4 ${PREFIX}/share/xfce4/panel-plugins
 
-# solaris does it differently, so help orage out a bit
+# Solaris does it differently, so help Orage out a bit
 .if !exists(/usr/share/zoneinfo) && exists(/usr/share/lib/zoneinfo) \
 	&& exists(/usr/share/lib/zoneinfo/tab/zone_sun.tab)
 SUBST_CLASSES+=		zoneinfo
@@ -34,9 +38,18 @@ SUBST_SED.zoneinfo+=	-e 's|zone\.tab|tab/zone_sun.tab|g'
 SUBST_SED.zoneinfo+=	-e 's|iso3166\.tab|tab/country.tab|g'
 .endif
 
+.include "../../devel/gettext-tools/msgfmt-desktop.mk"
+BUILDLINK_API_DEPENDS.glib2+=	glib2>=2.52.0
+.include "../../devel/glib2/buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
+.include "../../sysutils/dbus/buildlink3.mk"
+.include "../../sysutils/dbus-glib/buildlink3.mk"
 .include "../../sysutils/libnotify/buildlink3.mk"
+BUILDLINK_API_DEPENDS.gtk3+=	gtk3+>=3.24.0
+.include "../../x11/gtk3/buildlink3.mk"
+.include "../../x11/libxfce4ui/buildlink3.mk"
 .include "../../x11/xfce4-panel/buildlink3.mk"
 .include "../../graphics/hicolor-icon-theme/buildlink3.mk"
+BUILDLINK_API_DEPENDS.libical+=	libical>=3.0
 .include "../../time/libical/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

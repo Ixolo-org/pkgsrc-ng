@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.24 2016/08/03 10:22:32 adam Exp $
+# $NetBSD: Makefile,v 1.38 2026/09/02 19:01:03 wiz Exp $
 #
 
 DISTNAME=		zelibm
 PKGNAME=		zelibm-0
-PKGREVISION=		17
+PKGREVISION=		30
 CATEGORIES=		benchmarks
-MASTER_SITES=		http://people.redhat.com/drepper/libm/
+MASTER_SITES=		https://akkadia.org/drepper/libm/
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
 HOMEPAGE=		http://people.redhat.com/drepper/libm/

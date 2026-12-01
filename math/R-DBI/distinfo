@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/03 23:33:26 agc Exp $
+$NetBSD: distinfo,v 1.15 2026/06/13 00:04:19 mef Exp $
 
-SHA1 (R/DBI_0.3.1.tar.gz) = 380bbcda870269d3850bcbb01ef25aba92888cad
-RMD160 (R/DBI_0.3.1.tar.gz) = 8f2016b8eb5222efbf7cb49e690c9a31c6b79525
-SHA512 (R/DBI_0.3.1.tar.gz) = 424eb52ba1ed47e109b72e6e490f7658f81b980adffbfefbd0a5e7f4d25aaa27c2d81d72d94bbedb0e20962f12ce363545d4e50290c7a91c412c83b88f53ea60
-Size (R/DBI_0.3.1.tar.gz) = 30106 bytes
+BLAKE2s (R/DBI_1.3.0.tar.gz) = 4aa65ac24d1c2b8e909f41633a39f7f73d2cd430d5a71374397a958bbd45e054
+SHA512 (R/DBI_1.3.0.tar.gz) = b18a4baa85dfa33995c752c4ffa6a04125838c8ed19e0a686b3d3416d711c9e70437fa3463e6d6dfd766e13a1a3658d3cf2525fa7bf35efa27e892ecf58c8c1a
+Size (R/DBI_1.3.0.tar.gz) = 744704 bytes

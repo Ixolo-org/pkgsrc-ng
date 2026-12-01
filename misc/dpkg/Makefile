@@ -1,54 +1,54 @@
-# $NetBSD: Makefile,v 1.36 2016/07/09 06:38:35 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.83 2026/09/11 13:14:17 adam Exp $
 
-DISTNAME=	dpkg_1.16.17
+DISTNAME=	dpkg_1.23.11
 PKGNAME=	${DISTNAME:S/_/-/}
-PKGREVISION=	1
 CATEGORIES=	misc
 MASTER_SITES=	${MASTER_SITE_DEBIAN:=pool/main/d/dpkg/}
 EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://wiki.debian.org/Teams/Dpkg
+HOMEPAGE=	https://wiki.debian.org/Teams/Dpkg
 COMMENT=	Package maintenance system for Debian
 LICENSE=	gnu-gpl-v2
 
-BUILD_DEPENDS+=		po4a>=0:../../textproc/po4a
+DEPENDS+=	patch>=0:../../devel/patch
+TOOL_DEPENDS+=	po4a>=0:../../textproc/po4a
+TEST_DEPENDS+=	p5-IO-String>=0:../../devel/p5-IO-String
 
 WRKSRC=		${WRKDIR}/${PKGNAME_NOREV}
 BUILD_DEFS+=	VARBASE
 
 USE_PKGLOCALEDIR=	yes
-GNU_CONFIGURE=		yes
 USE_LANGUAGES=		c c++
-USE_TOOLS+=		gmake msgfmt perl:run gtar:run pod2man
-USE_NCURSES=		yes	# needs tigetstr()
-
-REPLACE_PERL=		scripts/*.pl
-REPLACE_PERL+=		dselect/methods/ftp/install
-REPLACE_PERL+=		dselect/methods/ftp/setup
-REPLACE_PERL+=		dselect/methods/ftp/update
-
-CONFIGURE_ARGS+=	--with-zlib
-CONFIGURE_ARGS+=	--disable-start-stop-daemon
+USE_LIBTOOL=		yes
+USE_TOOLS+=		gmake gtar:run msgfmt perl:run pkg-config pod2man
+GNU_CONFIGURE=		yes
 CONFIGURE_ARGS+=	--with-admindir=${VARBASE}/db/dpkg
 CONFIGURE_ARGS+=	--sysconfdir=${PREFIX}/share/dpkg
-# or uses GCC version specific warning flags unconditionally. 
-CONFIGURE_ARGS+=	--disable-compiler-warnings
+CONFIGURE_ARGS+=	--enable-shared
+CONFIGURE_ARGS+=	--with-zshcompletionsdir=${PREFIX}/share/zsh/site-functions
 
-CONFIGURE_ARGS.Darwin+=	--enable-linker-optimisations=no
+CONFIGURE_ARGS.Darwin+=	--enable-linker-optimizations=no
+CONFIGURE_ENV+=		PATCH=${PREFIX}/bin/gpatch
+TEST_TARGET=		check
+INCOMPAT_CURSES+=	NetBSD-[0-5].*-*
+LIBS.NetBSD+=		-lterminfo
 
-SUBST_CLASSES+=		tool-path
-SUBST_STAGE.tool-path=	pre-build
-SUBST_VARS.tool-path=	GTAR
-SUBST_FILES.tool-path=	lib/dpkg/dpkg.h
+REPLACE_PERL=		scripts/*.pl
+
+CONFIGURE_ARGS+=	DPKG_DEVEL_MODE=1
 
 .include "../../archivers/bzip2/buildlink3.mk"
 .include "../../archivers/xz/buildlink3.mk"
+.include "../../archivers/zstd/buildlink3.mk"
 .include "../../converters/libiconv/buildlink3.mk"
 .include "../../devel/gettext-lib/buildlink3.mk"
-.include "../../devel/ncurses/buildlink3.mk"
 .include "../../devel/zlib/buildlink3.mk"
 PERL5_CONFIGURE=	no
 .include "../../lang/perl5/module.mk"
+.include "../../security/openssl/buildlink3.mk"
+.include "../../mk/curses.buildlink3.mk"
+.include "../../mk/terminfo.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"
+# override the default
+CONFIGURE_ENV+=		TAR=${GTAR:Q}

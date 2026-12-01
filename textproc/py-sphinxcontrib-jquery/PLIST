@@ -1,0 +1,12 @@
+@comment $NetBSD: PLIST,v 1.4 2026/08/10 07:47:05 wiz Exp $
+${PYSITELIB}/sphinxcontrib/jquery/__init__.py
+${PYSITELIB}/sphinxcontrib/jquery/__init__.pyc
+${PYSITELIB}/sphinxcontrib/jquery/__init__.pyo
+${PYSITELIB}/sphinxcontrib/jquery/_sphinx_javascript_frameworks_compat.js
+${PYSITELIB}/sphinxcontrib/jquery/jquery-3.6.0.js
+${PYSITELIB}/sphinxcontrib/jquery/jquery.js
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/AUTHORS
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENCE

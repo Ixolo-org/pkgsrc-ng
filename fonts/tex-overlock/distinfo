@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 20:45:13 agc Exp $
+$NetBSD: distinfo,v 1.8 2022/10/12 22:45:33 markd Exp $
 
-SHA1 (tex-overlock-34409/overlock.tar.xz) = 156949897ddcc2fe4a4810144876fbc4ba35f101
-RMD160 (tex-overlock-34409/overlock.tar.xz) = 2f69655ebf56d4cf09831ff493f2e632a0bbcd91
-SHA512 (tex-overlock-34409/overlock.tar.xz) = 9089ba0ee7278a7f51949940f7c1d4b2090d39d61fb0b272cee7ca1d001478b3772b9f68a42854c0d1da5405b008900ae63b135546e14c43bf9297f5d6171a29
-Size (tex-overlock-34409/overlock.tar.xz) = 530768 bytes
+BLAKE2s (overlock.r64495.tar.xz) = 8b3e8f4db52d9efed1f2c0d87f0d3c114c16d3e079cab44663772718c93e8883
+SHA512 (overlock.r64495.tar.xz) = 0c934c6f34922772336f39dae801a83c705197d7a7dbcf95cb890c25b8209697b3cfacc6899c57016ff32066979b665198d30ae45caf60748599e4c6ac052ad2
+Size (overlock.r64495.tar.xz) = 590276 bytes

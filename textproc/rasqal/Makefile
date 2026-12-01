@@ -1,7 +1,7 @@
-# $NetBSD: Makefile,v 1.25 2016/03/05 11:27:56 jperkin Exp $
+# $NetBSD: Makefile,v 1.68 2026/05/14 16:42:14 ryoon Exp $
 
 DISTNAME=	rasqal-0.9.33
-PKGREVISION=	1
+PKGREVISION=	42
 CATEGORIES=	textproc
 MASTER_SITES=	http://download.librdf.org/source/
 
@@ -14,12 +14,19 @@ USE_TOOLS+=	gmake pkg-config
 GNU_CONFIGURE=	yes
 USE_LIBTOOL=	yes
 
+CONFIGURE_ARGS+=	--with-regex-library=posix
+
 PKGCONFIG_OVERRIDE+=	rasqal.pc.in
+
+# XXX: Kludge to avoid uncoditionally pick up some gtkdoc-* tools if gtk-doc
+# XXX: package is installed and then fails in the installation phase.
+CONFIGURE_ENV+=		ac_cv_path_GTKDOC_CHECK= \
+			ac_cv_path_GTKDOC_REBASE= \
+			ac_cv_path_GTKDOC_MKPDF=
 
 .include "../../devel/gmp/buildlink3.mk"
 .include "../../math/mpfr/buildlink3.mk"
 BUILDLINK_API_DEPENDS.raptor2+=	raptor2>=2.0.7
 .include "../../textproc/raptor2/buildlink3.mk"
-.include "../../devel/pcre/buildlink3.mk"
 .include "../../textproc/libxml2/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

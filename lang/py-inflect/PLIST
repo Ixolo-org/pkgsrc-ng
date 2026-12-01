@@ -1,0 +1,16 @@
+@comment $NetBSD: PLIST,v 1.7 2025/04/14 10:04:42 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/inflect/__init__.py
+${PYSITELIB}/inflect/__init__.pyc
+${PYSITELIB}/inflect/__init__.pyo
+${PYSITELIB}/inflect/compat/__init__.py
+${PYSITELIB}/inflect/compat/__init__.pyc
+${PYSITELIB}/inflect/compat/__init__.pyo
+${PYSITELIB}/inflect/compat/py38.py
+${PYSITELIB}/inflect/compat/py38.pyc
+${PYSITELIB}/inflect/compat/py38.pyo
+${PYSITELIB}/inflect/py.typed

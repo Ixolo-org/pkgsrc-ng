@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.4 2016/08/07 07:17:37 markd Exp $
+# $NetBSD: Makefile,v 1.18 2026/03/26 09:24:02 markd Exp $
 
 DISTNAME=	japanese-otf.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-1.7b6.41546
-TEXLIVE_REV=	41546
+PKGNAME=	tex-${DISTNAME:S/./-/}-20260309
+TEXLIVE_REV=	78329
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/japanese-otf
+HOMEPAGE=	https://ctan.org/pkg/japanese-otf
 COMMENT=	Documentation for tex-japanese-otf
-LICENSE=	modifed-bsd
+LICENSE=	modified-bsd
 
 .include "../../print/texlive/package.mk"
 .include "../../mk/bsd.pkg.mk"

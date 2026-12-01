@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.43 2016/07/09 06:39:14 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.55 2026/08/04 20:29:19 wiz Exp $
 
 DISTNAME=	screws-0.56
-PKGREVISION=	21
+PKGREVISION=	29
 CATEGORIES=	www
-MASTER_SITES=	ftp://ftp.nopcode.org/prj/screws/
+MASTER_SITES=	# ftp://ftp.nopcode.org/prj/screws/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.nopcode.org/?t=screws
+#HOMEPAGE=	http://www.nopcode.org/?t=screws
 COMMENT=	SCRipt Enhanced Web Server
 LICENSE=	gnu-gpl-v2
 
@@ -19,8 +18,9 @@ PKG_USERS_VARS+=	SCREWS_USER
 PKG_USERS=	${SCREWS_USER}:${SCREWS_GROUP}
 PKG_GROUPS=	${SCREWS_GROUP}
 
-MAKE_ENV+=	ETCPREFIX=${PKG_SYSCONFDIR:Q}
-MAKE_ENV+=	PERL=${PERL5:Q}
+MAKE_ENV+=		ETCPREFIX=${PKG_SYSCONFDIR:Q}
+MAKE_ENV+=		PERL=${PERL5:Q}
+MAKE_ENV+=		COMPILER_RPATH_FLAG=${COMPILER_RPATH_FLAG}
 INSTALL_MAKE_FLAGS+=	PREFIX=${DESTDIR}${PREFIX}
 
 EGDIR=		${PREFIX}/share/examples/screws
@@ -53,6 +53,12 @@ CHECK_INTERPRETER_SKIP+=	*.hsml
 
 post-extract:
 	${CP} ${FILESDIR}/*.[158] ${WRKSRC}/doc/manpage/
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "options.mk"
 

@@ -1,24 +1,27 @@
-# $NetBSD: Makefile,v 1.42 2016/09/19 13:04:28 wiz Exp $
+# $NetBSD: Makefile,v 1.102 2026/09/02 19:04:32 wiz Exp $
 
 DISTNAME=		libvirt-1.2.9
-PKGREVISION=		11
+PKGREVISION=		63
 CATEGORIES=		sysutils
 MASTER_SITES=		http://libvirt.org/sources/
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://libvirt.org/
+HOMEPAGE=		https://libvirt.org/
 COMMENT=		Virtualisation toolkit for host operating systems
 LICENSE=		gnu-lgpl-v2
 
 GNU_CONFIGURE=		yes
 CONFIGURE_ARGS+=	--with-vbox=no --sysconfdir=${EGDIR} --localstatedir=${VARBASE}
 CONFIGURE_ARGS+=	--without-macvtap
+CONFIGURE_ARGS+=	--without-polkit
 USE_TOOLS+=		gmake pkg-config perl
 USE_LIBTOOL=		yes
 
 BUILD_DEFS+=		VARBASE
 
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # py-xml
+PYTHON_VERSIONS_ACCEPTED=	27 # py-xml
+
+CHECK_PORTABILITY_SKIP+=	docs/news.html.in
 
 PY_PATCHPLIST=		yes
 REPLACE_PYTHON+=	docs/apibuild.py

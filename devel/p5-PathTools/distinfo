@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.13 2016/02/11 14:51:24 he Exp $
+$NetBSD: distinfo,v 1.17 2021/10/26 10:17:18 nia Exp $
 
-SHA1 (PathTools-3.62.tar.gz) = 356530987ccfb61779ce038978a614aa64679d72
-RMD160 (PathTools-3.62.tar.gz) = 28d04689c65bf91f3154a43805e78d4a2bf11c3a
-SHA512 (PathTools-3.62.tar.gz) = c2c39bf57286d11131d027d97e4486698a4ffbb917a8b0fd7466a8c469c009fee1f70bfe4f51d5b6feef4d57de0c9be3145aa3a35625a5f26bbe7788c0ba66aa
-Size (PathTools-3.62.tar.gz) = 146566 bytes
+BLAKE2s (PathTools-3.75.tar.gz) = 9a373d914eb0c604e3828bd9e9e659849dd4384529950349865345c9fed44fa4
+SHA512 (PathTools-3.75.tar.gz) = bab592a64df391a50b70717cd5fa042ca395e83790dbc447abd72ef81f0e7caf7b8ce1158102d77d470765c572e6773cd907e4884532350bd2f15da667b9a993
+Size (PathTools-3.75.tar.gz) = 119064 bytes

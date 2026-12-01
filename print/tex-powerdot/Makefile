@@ -1,10 +1,11 @@
-# $NetBSD: Makefile,v 1.3 2016/06/16 04:06:15 markd Exp $
+# $NetBSD: Makefile,v 1.8 2021/06/05 05:42:52 markd Exp $
 
 DISTNAME=	powerdot
-PKGNAME=	tex-${DISTNAME}-1.5a
-TEXLIVE_REV=	38984
+PKGNAME=	tex-${DISTNAME}-1.7
+TEXLIVE_REV=	59272
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://ctan.org/pkg/powerdot
 COMMENT=	A presentation class
 LICENSE=	lppl-1.3c
 

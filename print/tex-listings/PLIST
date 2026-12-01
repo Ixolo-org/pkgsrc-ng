@@ -1,9 +1,12 @@
-@comment $NetBSD: PLIST,v 1.2 2015/04/23 12:06:26 markd Exp $
+@comment $NetBSD: PLIST,v 1.6 2026/03/30 07:48:26 markd Exp $
 share/texmf-dist/tex/latex/listings/listings-acm.prf
 share/texmf-dist/tex/latex/listings/listings-bash.prf
 share/texmf-dist/tex/latex/listings/listings-fortran.prf
+share/texmf-dist/tex/latex/listings/listings-hansl.prf
 share/texmf-dist/tex/latex/listings/listings-lua.prf
 share/texmf-dist/tex/latex/listings/listings-python.prf
+share/texmf-dist/tex/latex/listings/listings-rexx.prf
+share/texmf-dist/tex/latex/listings/listings-riscv.prf
 share/texmf-dist/tex/latex/listings/listings.cfg
 share/texmf-dist/tex/latex/listings/listings.sty
 share/texmf-dist/tex/latex/listings/lstdoc.sty
@@ -11,3 +14,4 @@ share/texmf-dist/tex/latex/listings/lstlang1.sty
 share/texmf-dist/tex/latex/listings/lstlang2.sty
 share/texmf-dist/tex/latex/listings/lstlang3.sty
 share/texmf-dist/tex/latex/listings/lstmisc.sty
+share/texmf-dist/tex/latex/listings/lstpatch.sty

@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.14 2016/06/08 19:23:42 wiz Exp $
+# $NetBSD: Makefile,v 1.25 2026/07/16 19:03:38 wiz Exp $
 #
 
 DISTNAME=		Test-Weaken-3.022000
 PKGNAME=		p5-${DISTNAME:S/020000/020.000/}
-PKGREVISION=		4
+PKGREVISION=		14
 CATEGORIES=		devel perl5
 MASTER_SITES=		${MASTER_SITE_PERL_CPAN:=Test/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://search.cpan.org/dist/Test-Weaken/
+HOMEPAGE=		https://metacpan.org/release/Test-Weaken
 COMMENT=		Test that freed memory objects were, indeed, freed
 LICENSE=		${PERL5_LICENSE}
 

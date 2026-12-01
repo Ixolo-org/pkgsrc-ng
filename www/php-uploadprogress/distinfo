@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/04 02:47:23 agc Exp $
+$NetBSD: distinfo,v 1.8 2021/12/13 14:46:09 taca Exp $
 
-SHA1 (php-uploadprogress/uploadprogress-1.0.3.1.tgz) = 5fd50a1d5d3ee485e31e16d76b686873125e8dec
-RMD160 (php-uploadprogress/uploadprogress-1.0.3.1.tgz) = 41eca2504c467a3bacc716db06ff8e42501586a8
-SHA512 (php-uploadprogress/uploadprogress-1.0.3.1.tgz) = c317a30ed81430184b643e2755867cdccf9848312aa31a5527e4fe229ac19ee3099121de8e253207b55dd7e788c28720bd3c477663c4ca15100478647a6dc1bb
-Size (php-uploadprogress/uploadprogress-1.0.3.1.tgz) = 9040 bytes
+BLAKE2s (php-uploadprogress/uploadprogress-2.0.2.tgz) = d4d1a6e41a85acaa4b396f9bed5c0911acba0591a985c3d5f1358eeb509ed8c7
+SHA512 (php-uploadprogress/uploadprogress-2.0.2.tgz) = b9ee5a09c3de78d58abd34da2d25d7b0cad38416309a9a69192f07e0c3fe2259de261bb3dee571e64e042753f861738ebcd67fa7fafeb595ec32ed3034c773cd
+Size (php-uploadprogress/uploadprogress-2.0.2.tgz) = 19969 bytes

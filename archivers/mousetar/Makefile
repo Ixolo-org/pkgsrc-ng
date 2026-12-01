@@ -1,17 +1,14 @@
-# $NetBSD: Makefile,v 1.25 2016/02/25 09:28:36 jperkin Exp $
-#
+# $NetBSD: Makefile,v 1.29 2025/04/21 16:19:15 wiz Exp $
 
 DISTNAME=	mousetar-20021217
 PKGREVISION=	1
 CATEGORIES=	sysutils
-MASTER_SITES=	ftp://sparkle.rodents.montreal.qc.ca/pub/mouse/ftp.netbsd.org/tar/
+MASTER_SITES=	ftp://ftp.rodents-montreal.org/pub/mouse/ftp.netbsd.org/tar/
 DISTFILES=	tar.c tar.man
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 #HOMEPAGE=	none
 COMMENT=	Version of tar program from der Mouse
-
-NOT_FOR_PLATFORM+=	Interix-*-* # no sys/mtio.h tape support
 
 WRKSRC=		${WRKDIR}
 
@@ -22,9 +19,7 @@ CPPFLAGS.SunOS+=	-DTAR_INODE_NONE -DLINUX_NAMLEN
 CPPFLAGS.SunOS+=	-DL_SET=SEEK_SET -DL_INCR=SEEK_CUR -DL_XTND=SEEK_END
 CPPFLAGS.Linux+=	-DLINUX_NAMLEN
 
-.if !empty(MACHINE_PLATFORM:MNetBSD-[2-9].*-*)
-CPPFLAGS+=	-DTAR_INODE_INTERNAL
-.endif
+CPPFLAGS.NetBSD+=	-DTAR_INODE_INTERNAL
 
 INSTALLATION_DIRS=	bin ${PKGMANDIR}/man1
 

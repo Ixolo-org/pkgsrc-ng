@@ -1,16 +1,15 @@
-$NetBSD: distinfo,v 1.55 2016/08/19 12:52:30 wiz Exp $
+$NetBSD: distinfo,v 1.82.2.2 2026/11/19 19:50:51 maya Exp $
 
-SHA1 (fontconfig-2.12.1.tar.bz2) = 30d832b754fb10a3b70ebac750a38a0275438ad8
-RMD160 (fontconfig-2.12.1.tar.bz2) = 66907dbb317309bcb5013ea45c53dbf5050e6376
-SHA512 (fontconfig-2.12.1.tar.bz2) = a5ba2c1a52272b39aad20394dcc85c202159af0d3d2c1b34b24cbdbc8babb3157005a79d25c21a9bf6ec0459681b1ab05af102b2c0594f485c49e3b3b531067e
-Size (fontconfig-2.12.1.tar.bz2) = 1608901 bytes
-SHA1 (patch-aa) = ae9a465321dcaee634faf016e2dd01e2f544af12
-SHA1 (patch-ac) = 4a0b7b55aa4b5c106fd256c4ef81df2240224803
-SHA1 (patch-af) = d351265c894738284215f0bb38d47cc1c8f28ec7
-SHA1 (patch-configure) = 4256c69b24e57d92e7b3bc9b4640d822d782ec3e
+BLAKE2s (fontconfig-2.18.4.tar.xz) = bd694eda19a56ebeaf8e9e03da1ee815a9787ca220ac4355e3ea7baf99922ff0
+SHA512 (fontconfig-2.18.4.tar.xz) = 53b2759536963c649ef3950a94eb9971e9f2e3b96d8cc4e3265d4c3c2d14cb5cffa528435f04d5b22d0f43534e24e11c6e05822c933c77a58cb3a70dad2608d5
+Size (fontconfig-2.18.4.tar.xz) = 1178564 bytes
+SHA1 (patch-conf.d_60-latin.conf) = 1b91549d1199a2e76c4807aa25f1fd3456f10848
+SHA1 (patch-conf.d_README.in) = 14f32bf6f2870cea0d7b4f6bbcb817105255ce09
+SHA1 (patch-conf.d_meson.build) = d4cda841bc0be5ba04fe63207bc8c3845bbad520
+SHA1 (patch-meson.build) = 8639b6a571a545aad1cf2e09352e2d3651d5b4fc
 SHA1 (patch-scandir.c) = e35f4c005f635dd0d8bb949cd32aa34f5e314200
-SHA1 (patch-src_fccharset.c) = f3855554b3b3cab2530b46bc1ccec6a33303de7a
-SHA1 (patch-src_fcftint.h) = d629fd7ef9713ccc56800d033ba2e09c5a9e2bff
-SHA1 (patch-src_fcint.h) = 13602cc605d7dadd2f7c30633236454bb134a50a
-SHA1 (patch-src_fcstat.c) = 3aaa5b1a174644e5d655a9c5890998c9d80e8da9
-SHA1 (patch-test_test-migration.c) = 0fcbae562f8ebdef807978755c252626ade44a09
+SHA1 (patch-src_fccharset.c) = a292088633030a67627cc73db501c504bc4ffd94
+SHA1 (patch-src_fcftint.h) = 28086bf5f6a1d397512699d7dc61b3716c971c89
+SHA1 (patch-src_fcint.h) = 2f7062dad03431fdf820f7bc61cdd767789d2caa
+SHA1 (patch-src_fcstat.c) = bbd650ce6f6a777393acb4fa33f211c2189e1f7d
+SHA1 (patch-test_test-migration.c) = 11496da155a685a42d962d50e682a448358b8698

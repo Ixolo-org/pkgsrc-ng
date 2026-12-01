@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.77 2026/08/13 11:02:29 adam Exp $
+
+BLAKE2s (ansible_lint-26.8.0.tar.gz) = 015f68a5d2f6804e96c2e86de60ea17ffc4f0b00731f17d080fa3df4be2c3c25
+SHA512 (ansible_lint-26.8.0.tar.gz) = 67046df1c2746e293ecae3f6c8475642f081b5d8a92fcf3df4614d83bad22bee149dbba931e52a67e18878073731e868e49875f6e0e3811cb614cc22782cce09
+Size (ansible_lint-26.8.0.tar.gz) = 776383 bytes

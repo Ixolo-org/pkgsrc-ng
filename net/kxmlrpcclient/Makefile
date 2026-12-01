@@ -1,13 +1,15 @@
-# $NetBSD: Makefile,v 1.3 2016/08/21 21:22:06 markd Exp $
+# $NetBSD: Makefile,v 1.80 2026/09/02 19:03:58 wiz Exp $
 
 DISTNAME=	kxmlrpcclient-${KF5VER}
+PKGREVISION=	11
 CATEGORIES=	net
 
 HOMEPAGE=	https://community.kde.org/Frameworks
 COMMENT=	XML-RPC client library for KDE
 LICENSE=	2-clause-bsd AND gnu-lgpl-v2.1
 
-.include "../../meta-pkgs/kf5/Makefile.common"
+.include "../../meta-pkgs/kde/kf5.mk"
+MASTER_SITES=	${MASTER_SITE_KDE:=frameworks/${KF5VER:R}/portingAids/}
 
 USE_TOOLS+=	msgmerge
 

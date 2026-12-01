@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.8 2015/11/04 03:28:44 agc Exp $
+$NetBSD: distinfo,v 1.14 2024/12/14 12:40:39 wiz Exp $
 
-SHA1 (libICE-1.0.9.tar.bz2) = 3c3a857a117ce48a1947a16860056e77cd494fdf
-RMD160 (libICE-1.0.9.tar.bz2) = 933e67f69cef94b03fc96a026222013060323c03
-SHA512 (libICE-1.0.9.tar.bz2) = daa8126ee5279c08f801274a2754132762dea2a40f4733c4b0bf8e8bdad61cba826939a2e067beb3524e256a98a2b83f23c8d4643f3e75a284ab02cc73da41b7
-Size (libICE-1.0.9.tar.bz2) = 384921 bytes
+BLAKE2s (libICE-1.1.2.tar.xz) = f481971f96e1eec51cca2484cec7e02a2dcc201c4cb3cb7f0d033d7880d076b7
+SHA512 (libICE-1.1.2.tar.xz) = 340f51ffa1f14ed442ab8bcea92dd63df147c48242e232e818cafe02f43de7ab6e99c5430b9cb8d0dc661295239d2b3f6bdb6a092ce51a98afa06235257e9b1f
+Size (libICE-1.1.2.tar.xz) = 342900 bytes

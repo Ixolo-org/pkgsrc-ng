@@ -1,12 +1,12 @@
-# $NetBSD: buildlink3.mk,v 1.21 2016/09/19 13:04:18 wiz Exp $
+# $NetBSD: buildlink3.mk,v 1.43 2026/05/14 16:40:33 ryoon Exp $
 
 BUILDLINK_TREE+=	freetds
 
 .if !defined(FREETDS_BUILDLINK3_MK)
 FREETDS_BUILDLINK3_MK:=
 
-BUILDLINK_API_DEPENDS.freetds+=	freetds>=0.82
-BUILDLINK_ABI_DEPENDS.freetds+=	freetds>=0.91nb6
+BUILDLINK_API_DEPENDS.freetds+=	freetds>=1.00
+BUILDLINK_ABI_DEPENDS.freetds+=	freetds>=1.5.10nb1
 BUILDLINK_PKGSRCDIR.freetds?=	../../databases/freetds
 
 .include "../../converters/libiconv/buildlink3.mk"
@@ -14,11 +14,11 @@ BUILDLINK_PKGSRCDIR.freetds?=	../../databases/freetds
 pkgbase := freetds
 .include "../../mk/pkg-build-options.mk"
 
-.if !empty(PKG_BUILD_OPTIONS.freetds:Mgnutls)
+.if ${PKG_BUILD_OPTIONS.freetds:Mgnutls}
 .  include "../../security/gnutls/buildlink3.mk"
 .endif
 
-.if !empty(PKG_BUILD_OPTIONS.freetds:Mopenssl)
+.if ${PKG_BUILD_OPTIONS.freetds:Mopenssl}
 .  include "../../security/openssl/buildlink3.mk"
 .endif
 .endif # FREETDS_BUILDLINK3_MK

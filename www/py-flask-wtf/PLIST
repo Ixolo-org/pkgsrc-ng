@@ -1,10 +1,8 @@
-@comment $NetBSD: PLIST,v 1.2 2013/10/27 21:55:23 kleink Exp $
-${PYSITELIB}/${EGG_INFODIR}/PKG-INFO
-${PYSITELIB}/${EGG_INFODIR}/SOURCES.txt
-${PYSITELIB}/${EGG_INFODIR}/dependency_links.txt
-${PYSITELIB}/${EGG_INFODIR}/not-zip-safe
-${PYSITELIB}/${EGG_INFODIR}/requires.txt
-${PYSITELIB}/${EGG_INFODIR}/top_level.txt
+@comment $NetBSD: PLIST,v 1.4 2024/01/28 20:31:47 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE.rst
 ${PYSITELIB}/flask_wtf/__init__.py
 ${PYSITELIB}/flask_wtf/__init__.pyc
 ${PYSITELIB}/flask_wtf/__init__.pyo
@@ -20,9 +18,6 @@ ${PYSITELIB}/flask_wtf/file.pyo
 ${PYSITELIB}/flask_wtf/form.py
 ${PYSITELIB}/flask_wtf/form.pyc
 ${PYSITELIB}/flask_wtf/form.pyo
-${PYSITELIB}/flask_wtf/html5.py
-${PYSITELIB}/flask_wtf/html5.pyc
-${PYSITELIB}/flask_wtf/html5.pyo
 ${PYSITELIB}/flask_wtf/i18n.py
 ${PYSITELIB}/flask_wtf/i18n.pyc
 ${PYSITELIB}/flask_wtf/i18n.pyo

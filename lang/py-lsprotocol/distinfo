@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2025/07/01 19:45:19 wiz Exp $
+
+BLAKE2s (lsprotocol-2025.0.0.tar.gz) = d204cc13754dbf680a0b3bbfcb691d41e16d6999d5a8f4312f8edc6e4a0179fe
+SHA512 (lsprotocol-2025.0.0.tar.gz) = 82d99f4176c85e8fcae0bb34d4fb6648d7212467b7b9d4edc108fab46e0b5e63c0e41c70a7d5d5888807115429d28cb59c17ce60abb16def09ec93605e95a6e1
+Size (lsprotocol-2025.0.0.tar.gz) = 74896 bytes

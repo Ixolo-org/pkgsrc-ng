@@ -1,30 +1,46 @@
-# $NetBSD: Makefile,v 1.54 2016/08/01 14:23:57 wiz Exp $
+# $NetBSD: Makefile,v 1.179 2026/09/06 11:03:05 markd Exp $
 
-DISTNAME=	okular-15.12.0
-PKGREVISION=	6
+DISTNAME=	okular-${KAPPSVER}
 CATEGORIES=	print
+
+HOMEPAGE=	https://kde.org/applications/graphics/okular/
 COMMENT=	KDE universal document viewer
-MASTER_SITES=	${MASTER_SITE_KDE:=applications/15.12.0/src/}
+LICENSE=	gnu-gpl-v2 AND gnu-fdl-v1.2
 
-CFLAGS.SunOS+=	-D__EXTENSIONS__
+.include "../../meta-pkgs/kde/applications.mk"
 
-.include "../../meta-pkgs/kde4/Makefile.kde4"
+TOOL_DEPENDS+=	kf6-kdoctools>=5.19.0:../../devel/kf6-kdoctools
 
-.include "../../meta-pkgs/kde4/kde4.mk"
+USE_TOOLS+=	msgmerge pkg-config
+
+GCC_REQD+=	8 # std::optional
+
+# generation of kded.moc fails when ${PREFIX}/include in the moc include path
+SUBST_CLASSES+=		fix-moc
+SUBST_STAGE.fix-moc=	post-configure
+SUBST_MESSAGE.fix-moc=	Cleaning up MOC includes
+SUBST_FILES.fix-moc=	_KDE_build/generators/*/CMakeFiles/okularGenerator_*_autogen.dir/AutogenInfo.json
+SUBST_FILES.fix-moc+=	_KDE_build/CMakeFiles/okularpart_autogen.dir/AutogenInfo.json
+SUBST_NOOP_OK.fix-moc=	yes
+SUBST_SED.fix-moc=	-e 's;"${PREFIX}/include",;;g'
 
 .include "../../devel/chmlib/buildlink3.mk"
+.include "../../devel/kf6-kparts/buildlink3.mk"
+.include "../../devel/kf6-kpty/buildlink3.mk"
+.include "../../devel/kf6-purpose/buildlink3.mk"
+.include "../../devel/kf6-threadweaver/buildlink3.mk"
 .include "../../graphics/djvulibre-lib/buildlink3.mk"
 .include "../../graphics/hicolor-icon-theme/buildlink3.mk"
-.include "../../graphics/libkexiv2/buildlink3.mk"
-.include "../../graphics/qimageblitz/buildlink3.mk"
-.include "../../graphics/tiff/buildlink3.mk"
-.include "../../print/libspectre/buildlink3.mk"
-.include "../../print/poppler-qt4/buildlink3.mk"
-.include "../../security/qca2/buildlink3.mk"
-.include "../../sysutils/desktop-file-utils/desktopdb.mk"
-.include "../../textproc/ebook-tools/buildlink3.mk"
-.include "../../x11/libkactivities4/buildlink3.mk"
-.include "../../x11/kdelibs4/buildlink3.mk"
 .include "../../graphics/kdegraphics-mobipocket/buildlink3.mk"
-
+.include "../../graphics/tiff/buildlink3.mk"
+.include "../../graphics/libkexiv2/buildlink3.mk"
+.include "../../multimedia/phonon-qt6/buildlink3.mk"
+.include "../../print/libspectre/buildlink3.mk"
+.include "../../print/poppler-qt6/buildlink3.mk"
+.include "../../security/qca2-qt6/buildlink3.mk"
+.include "../../sysutils/desktop-file-utils/desktopdb.mk"
+.include "../../textproc/discount/buildlink3.mk"
+.include "../../textproc/ebook-tools/buildlink3.mk"
+.include "../../x11/plasma6-plasma-activities/buildlink3.mk"
+.include "../../x11/qt6-qtbase/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2023/01/26 09:35:13 pho Exp $
+
+BLAKE2s (text-conversions-0.3.1.1.tar.gz) = da0e48206dba939a8ce00426c14e2ca0ace8e54745a16786031e3975b94d6e73
+SHA512 (text-conversions-0.3.1.1.tar.gz) = b04fff74f2541120718c377ff820a9e882c3e49e3423f581113ebcf02b13c58b3360be82fdd5e7a039da0077219d9ff64d02ef523b1a16fae89cfab0ac86a4ac
+Size (text-conversions-0.3.1.1.tar.gz) = 5258 bytes

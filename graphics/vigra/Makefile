@@ -1,27 +1,29 @@
-# $NetBSD: Makefile,v 1.28 2016/07/21 19:24:26 adam Exp $
+# $NetBSD: Makefile,v 1.55 2026/08/03 18:10:28 wiz Exp $
 
-DISTNAME=	vigra-1.11.0-src
+DISTNAME=	vigra-1.12.4-src
 PKGNAME=	${DISTNAME:S/-src//}
+PKGREVISION=	3
 CATEGORIES=	graphics
 MASTER_SITES=	${MASTER_SITE_GITHUB:=ukoethe/}
+GITHUB_TAG=	Version-${PKGVERSION_NOREV:S/./-/g}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	https://ukoethe.github.io/vigra/
 COMMENT=	Computer vision library
 LICENSE=	mit
 
-GITHUB_PROJECT=	vigra
-GITHUB_RELEASE=	Version-1-11-0
 EXTRACT_USING=	bsdtar
-WRKSRC=		${WRKDIR}/${PKGNAME_NOREV}
+WRKSRC=		${WRKDIR}/vigra-${GITHUB_TAG}
 
-USE_CMAKE=		yes
+TOOL_DEPENDS+=	doxygen-[0-9]*:../../devel/doxygen
+
+USE_CXX_FEATURES=	c++11
 USE_LANGUAGES=		c c++
 USE_TOOLS+=		pkg-config
 
-CMAKE_ARGS+=	-D DOCINSTALL:PATH=${PREFIX}/share/doc
-CMAKE_ARGS+=	-D WITH_OPENEXR=YES
-CMAKE_ARGS+=	-D WITH_VIGRANUMPY=NO
+CMAKE_CONFIGURE_ARGS+=	-DDOCINSTALL:PATH=${PREFIX}/share/doc
+CMAKE_CONFIGURE_ARGS+=	-DWITH_OPENEXR=ON
+CMAKE_CONFIGURE_ARGS+=	-DWITH_VIGRANUMPY=OFF
 
 SUBST_CLASSES+=		python
 SUBST_STAGE.python=	pre-configure
@@ -33,11 +35,16 @@ SUBST_MESSAGE.python=	Fixing path to python.
 
 # Package doesn't need dependency, only packages using the script,
 # usually during configure, so don't depend on python.
-CHECK_INTERPRETER_SKIP=	bin/vigra-config
+CHECK_INTERPRETER_SKIP+=	bin/vigra-config
+
+# Don't have permissions for that anyway
+CHECK_PORTABILITY_SKIP+=	config/update-gh-pages.sh.in
 
 pre-install:
 	${RM} -f ${WRKSRC}/include/vigra/*.orig
 
+.include "../../devel/cmake/build.mk"
+.include "../../devel/hdf5/buildlink3.mk"
 .include "../../devel/zlib/buildlink3.mk"
 .include "../../graphics/openexr/buildlink3.mk"
 .include "../../graphics/png/buildlink3.mk"

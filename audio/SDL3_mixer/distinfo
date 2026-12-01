@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2026/06/30 16:26:29 adam Exp $
+
+BLAKE2s (SDL3_mixer-3.2.4.tar.gz) = 74e5d423c612546e2a0206304b088418904c909f1b308bf24afec11e4c981604
+SHA512 (SDL3_mixer-3.2.4.tar.gz) = cfbd23bc1a730371b8b8232b8b72f6187a84e0fc6fb80ae0e546b023e1a7acb6115da3e010a4e1cdc3a6a8f7a4506ee1c110127cbb91f1094807da9c462e5b77
+Size (SDL3_mixer-3.2.4.tar.gz) = 5161139 bytes

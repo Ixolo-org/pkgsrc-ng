@@ -1,18 +1,24 @@
-# $NetBSD: Makefile,v 1.19 2016/08/24 10:51:53 wiz Exp $
+# $NetBSD: Makefile,v 1.99 2026/09/02 19:05:21 wiz Exp $
 
-DISTNAME=	lablgtk-2.18.5
+GITHUB_PROJECT=	lablgtk
+DISTNAME=	${GITHUB_PROJECT}-2.18.13
 PKGNAME=	ocaml-${DISTNAME}
+PKGREVISION=	26
 CATEGORIES=	x11
-MASTER_SITES=	https://forge.ocamlcore.org/frs/download.php/1627/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=garrigue/}
 
-MAINTAINER=	jaapb@NetBSD.org
-HOMEPAGE=	http://lablgtk.forge.ocamlcore.org/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://github.com/garrigue/lablgtk
 COMMENT=	GTK+ 2.x bindings for Objective Caml
 # for installed files; more restrictions on applications/
 LICENSE=	gnu-lgpl-v2
 
 GNU_CONFIGURE=		yes
 CONFIGURE_ARGS+=	--enable-debug
+CONFIGURE_ARGS+=	--without-gnomecanvas
+CONFIGURE_ARGS+=	--without-gnomeui
+CONFIGURE_ARGS+=	--without-gtksourceview
+CONFIGURE_ARGS+=	--without-panel
 USE_TOOLS+=		gmake pkg-config
 OCAML_USE_FINDLIB=	yes
 OCAML_FINDLIB_DIRS=	lablgtk2
@@ -25,6 +31,8 @@ BUILDLINK_DEPMETHOD.ocaml=	full
 CONFLICTS=	lablgtk-[0-9]*
 SUPERSEDES=	lablgtk-[0-9]*
 
+CONFIGURE_ENV+=	OCAML_SITELIBDIR="${OCAML_SITELIBDIR}"
+
 .include "../../mk/bsd.prefs.mk"
 
 # Stub libraries for functions missing from base system.
@@ -36,9 +44,17 @@ PLIST_VARS+=	stubs
 PLIST.stubs=	yes
 .endif
 
-.include "../../mk/ocaml.mk"
+.include "../../lang/ocaml/ocaml.mk"
 
 .include "options.mk"
 
+BUILDLINK_API_DEPENDS.at-spi2-core+=	at-spi2-core>=2.54
+.include "../../devel/at-spi2-core/buildlink3.mk"
+.include "../../devel/glib2/buildlink3.mk"
+.include "../../devel/pango/buildlink3.mk"
+.include "../../graphics/cairo/buildlink3.mk"
+.include "../../graphics/gdk-pixbuf2/buildlink3.mk"
+.include "../../graphics/libart/buildlink3.mk"
+.include "../../textproc/libxml2/buildlink3.mk"
 .include "../../x11/gtk2/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,22 +1,13 @@
-# $NetBSD: options.mk,v 1.5 2014/02/24 16:14:58 joerg Exp $
+# $NetBSD: options.mk,v 1.8 2025/02/17 22:00:48 nia Exp $
 
 PKG_OPTIONS_VAR=		PKG_OPTIONS.libcaca
-PKG_SUPPORTED_OPTIONS=		imlib2
 PKG_OPTIONS_REQUIRED_GROUPS=	driver
 PKG_OPTIONS_GROUP.driver=	ncurses slang x11
 PKG_SUGGESTED_OPTIONS=		ncurses
 
 .include "../../mk/bsd.options.mk"
 
-.if !empty(PKG_OPTIONS:Mimlib2)
-.  include "../../graphics/imlib2/buildlink3.mk"
-CONFIGURE_ARGS+=	--enable-imlib2
-.else
-CONFIGURE_ARGS+=	--disable-imlib2
-.endif
-
 .if !empty(PKG_OPTIONS:Mncurses)
-USE_NCURSES=		yes
 .  include "../../devel/ncurses/buildlink3.mk"
 CONFIGURE_ARGS+=	--enable-ncurses
 .else
@@ -35,7 +26,7 @@ CONFIGURE_ARGS+=	--disable-slang
 CONFIGURE_ARGS+=	--enable-x11
 .  if ${X11_TYPE} == "modular"
 CONFIGURE_ARGS+=	--x-libraries=${BUILDLINK_PREFIX.libX11}/lib
-.endif
+.  endif
 .else
 CONFIGURE_ARGS+=	--disable-x11
 .endif

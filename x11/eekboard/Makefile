@@ -1,9 +1,9 @@
-# $NetBSD: Makefile,v 1.39 2016/08/03 10:22:21 adam Exp $
+# $NetBSD: Makefile,v 1.99 2026/09/02 19:05:06 wiz Exp $
 
 DISTNAME=	eekboard-1.0.8
-PKGREVISION=	9
+PKGREVISION=	66
 MASTER_SITES=	${MASTER_SITE_GITHUB:=ueno/}
-GITHUB_PROJECT= eekboard
+GITHUB_PROJECT=	eekboard
 GITHUB_TAG=	${DISTNAME}
 CATEGORIES=	x11
 
@@ -12,10 +12,16 @@ HOMEPAGE=	https://github.com/ueno/eekboard
 COMMENT=	Virtual keyboard for GNOME
 LICENSE=	gnu-gpl-v3
 
+TOOL_DEPENDS+=		glib2-introspection-[0-9]*:../../devel/glib2-introspection
+
 GNU_CONFIGURE=		yes
 USE_LIBTOOL=		yes
 USE_PKGLOCALEDIR=	yes
 USE_TOOLS+=		gmake pkg-config intltool msgfmt msgmerge xgettext
+
+CONFIGURE_ARGS+=	--enable-introspection=yes
+
+CFLAGS+=	-Wno-incompatible-pointer-types
 
 WRKSRC=		${WRKDIR}/${DISTNAME}
 
@@ -43,6 +49,8 @@ TEST_TARGET=		check
 .include "../../devel/at-spi2-core/buildlink3.mk"
 .include "../../devel/gettext-lib/buildlink3.mk"
 .include "../../devel/glib2/buildlink3.mk"
+BUILDLINK_DEPMETHOD.gobject-introspection=	build
+.include "../../devel/gobject-introspection/buildlink3.mk"
 .include "../../devel/pango/buildlink3.mk"
 .include "../../graphics/hicolor-icon-theme/buildlink3.mk"
 .include "../../textproc/libcroco/buildlink3.mk"

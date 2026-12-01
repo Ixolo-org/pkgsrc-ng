@@ -1,19 +1,21 @@
-# $NetBSD: Makefile,v 1.2 2016/07/28 22:48:52 wiz Exp $
+# $NetBSD: Makefile,v 1.9 2026/09/02 19:02:21 wiz Exp $
 
-DISTNAME=	quadrupleback-0.1.0
+DISTNAME=	quadrupleback-0.2.0
+PKGREVISION=	2
 CATEGORIES=	games
-MASTER_SITES=	http://perso.b2b2c.ca/~sarrazip/dev/
+MASTER_SITES=	http://gvlsywt.cluster051.hosting.ovh.net/dev/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://perso.b2b2c.ca/~sarrazip/dev/quadrupleback.html
+HOMEPAGE=	http://gvlsywt.cluster051.hosting.ovh.net/dev/quadrupleback.html
 COMMENT=	Game where intruders must be circled
 LICENSE=	gnu-gpl-v2
 
 GNU_CONFIGURE=	yes
 USE_LIBTOOL=	yes
-USE_LANGUAGES=	c c++
+USE_LANGUAGES=	c c++03
 USE_TOOLS+=	pkg-config
 
-.include "../../devel/SDL_gfx/buildlink3.mk"
+.include "../../graphics/SDL2_gfx/buildlink3.mk"
 .include "../../devel/flatzebra/buildlink3.mk"
+.include "../../sysutils/desktop-file-utils/desktopdb.mk"
 .include "../../mk/bsd.pkg.mk"

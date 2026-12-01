@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.14 2026/03/28 22:45:19 markd Exp $
+
+BLAKE2s (latexbug.doc.r78389.tar.xz) = f54ddcd588a6708f622adfb68b74a300281570673f37effb22ae3918629d88b8
+SHA512 (latexbug.doc.r78389.tar.xz) = e2f543bfd525577d2176c4b0f9ce6329dffd53e20c555ca4d2e263fc9b220b6c7074bdf00ee2fa3a91bd626e7778840e570c0615e078775a64208562b89bdc6a
+Size (latexbug.doc.r78389.tar.xz) = 219440 bytes

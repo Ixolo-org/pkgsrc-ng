@@ -1,15 +1,15 @@
-# $NetBSD: Makefile,v 1.53 2016/07/10 11:31:31 rillig Exp $
+# $NetBSD: Makefile,v 1.61 2025/12/08 09:57:33 wiz Exp $
 
 DISTNAME=	eb-4.3
-PKGREVISION=	8
+PKGREVISION=	13
 CATEGORIES=	textproc japanese
-MASTER_SITES=	ftp://ftp.sra.co.jp/pub/misc/eb/appendix/ \
-		ftp://ftp.sra.co.jp/pub/misc/eb/
+MASTER_SITES=	ftp://ftp.sra.co.jp/pub/misc/eb/appendix/
+MASTER_SITES+=	ftp://ftp.sra.co.jp/pub/misc/eb/
 DISTFILES=	${EB_DISTFILES} \
 		${EB_APPENDICES}
 
 MAINTAINER=	uebayasi@NetBSD.org
-HOMEPAGE=	http://www.sra.co.jp/people/m-kasahr/eb/
+#HOMEPAGE=	http://www.sra.co.jp/people/m-kasahr/eb/
 COMMENT=	C library for accessing EB, EBG, EBXA and EPWING CD-ROM dictionaries
 
 EB_DISTFILES=	${DISTNAME}.tar.bz2
@@ -65,7 +65,7 @@ EGDIR=		${PREFIX}/share/examples/eb
 # -    ZLIBLIBS="-L$z_libdir -lz"
 # +    ZLIBLIBS="-Wl,-R$z_libdir -L$z_libdir -lz"
 SUBST_CLASSES+=		runpath
-SUBST_STAGE.runpath=	post-patch
+SUBST_STAGE.runpath=	pre-configure
 SUBST_FILES.runpath=	configure configure.ac
 SUBST_SED.runpath=	-e 's|^\(.*LIBS=['\''"]\)-L\(\$$[^[:blank:]][^[:blank:]]*\)\(.*\)$$|\1${COMPILER_RPATH_FLAG}\2 -L\2\3|'
 

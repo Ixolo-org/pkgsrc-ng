@@ -1,12 +1,13 @@
-# $NetBSD: Makefile,v 1.2 2016/06/08 17:43:23 wiz Exp $
+# $NetBSD: Makefile,v 1.5 2022/01/04 20:53:17 wiz Exp $
 
 DISTNAME=	MiniMock-1.2.8
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME:tl}
+PKGREVISION=	1
 CATEGORIES=	devel python
 MASTER_SITES=	${MASTER_SITE_PYPI:=M/MiniMock/}
 
-MAINTAINER=	rodent@NetBSD.org
-HOMEPAGE=	http://pypi.python.org/pypi/MiniMock
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://pypi.python.org/pypi/MiniMock
 COMMENT=	Simplest possible mock library
 LICENSE=	mit
 

@@ -1,0 +1,19 @@
+@comment $NetBSD: PLIST,v 1.10 2025/04/15 09:51:03 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/responses/__init__.py
+${PYSITELIB}/responses/__init__.pyc
+${PYSITELIB}/responses/__init__.pyo
+${PYSITELIB}/responses/_recorder.py
+${PYSITELIB}/responses/_recorder.pyc
+${PYSITELIB}/responses/_recorder.pyo
+${PYSITELIB}/responses/matchers.py
+${PYSITELIB}/responses/matchers.pyc
+${PYSITELIB}/responses/matchers.pyo
+${PYSITELIB}/responses/py.typed
+${PYSITELIB}/responses/registries.py
+${PYSITELIB}/responses/registries.pyc
+${PYSITELIB}/responses/registries.pyo

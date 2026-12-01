@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.4 2016/06/16 04:06:10 markd Exp $
+# $NetBSD: Makefile,v 1.7 2022/09/01 10:46:47 markd Exp $
 
 DISTNAME=	kotex-utf.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-2.1.2
-TEXLIVE_REV=	38558
+PKGNAME=	tex-${DISTNAME:S/./-/}-3.0.0
+TEXLIVE_REV=	63690
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/kotex-utf
+HOMEPAGE=	https://ctan.org/pkg/kotex-utf
 COMMENT=	Documentation for tex-kotex-utf
 LICENSE=	lppl-1.3c
 

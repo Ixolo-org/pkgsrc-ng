@@ -1,14 +1,19 @@
-$NetBSD: patch-setup.py,v 1.2 2015/07/03 14:41:42 bouyer Exp $
+$NetBSD: patch-setup.py,v 1.4.8.1 2026/09/30 18:25:18 bsiegert Exp $
 
-Install manpage in the proper location.
+Fix paths for pkgsrc
 
---- setup.py.orig	2014-09-22 09:34:25.000000000 +0200
-+++ setup.py	2015-05-21 12:42:03.000000000 +0200
-@@ -50,6 +50,6 @@
-     packages = ['Nagstamon', 'Nagstamon.Server', 'Nagstamon.thirdparty'],
-     package_dir = {'Nagstamon':'Nagstamon'},
-     package_data = {'Nagstamon':['resources/*']},
--    data_files = [('%s/share/man/man1' % sys.prefix, ['Nagstamon/resources/nagstamon.1'])]
-+    data_files = [('%s/@PKGMANDIR@/man1' % sys.prefix, ['Nagstamon/resources/nagstamon.1'])]
- )
- 
+--- setup.py.orig	2026-03-14 09:57:55.000000000 +0100
++++ setup.py	2026-09-21 15:32:54.141535197 +0200
+@@ -155,9 +155,9 @@
+                                   'resources/qui/*',
+                                   'resources/LICENSE',
+                                   'resources/CREDITS']},
+-      data_files=[(f'{sys.prefix}/share/man/man1', ['Nagstamon/resources/nagstamon.1.gz']),
+-                  (f'{sys.prefix}/share/pixmaps', ['Nagstamon/resources/nagstamon.svg']),
+-                  (f'{sys.prefix}/share/applications', ['Nagstamon/resources/nagstamon.desktop'])],
++      data_files=[('@PKGMANDIR@/man1', ['Nagstamon/resources/nagstamon.1.gz']),
++                  ('share/pixmaps', ['Nagstamon/resources/nagstamon.svg']),
++                  ('share/applications', ['Nagstamon/resources/nagstamon.desktop'])],
+       options=dict(build_exe=build_exe_options,
+                    bdist_mac=bdist_mac_options,
+                    bdist_dmg=bdist_dmg_options,

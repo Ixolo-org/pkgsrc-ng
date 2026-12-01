@@ -1,6 +1,6 @@
-$NetBSD: distinfo,v 1.10 2016/06/07 17:55:51 joerg Exp $
+$NetBSD: distinfo,v 1.21 2026/07/08 10:56:45 hauke Exp $
 
-SHA1 (libawl-0.56.tar.gz) = 9d88cdd139349e2b2330565c656e7c631adc3d77
-RMD160 (libawl-0.56.tar.gz) = 8f6b2265c7c95242c7fb251b2aa731dc675662d6
-SHA512 (libawl-0.56.tar.gz) = 6336d6f938330eee0b51f04665776269d974086ba56a3c8f4b7f53e7e17b637d899e9b329aeba3dcd690673a1a95a8cf03ae8417ebb9f356294314790915886a
-Size (libawl-0.56.tar.gz) = 769208 bytes
+BLAKE2s (libawl-0.65.tar.gz) = 33ea142561fdbe5e21dc0b22db59337c21da52332f93b77307c978c867f2afe9
+SHA512 (libawl-0.65.tar.gz) = e8124de5c76853c68aa85058eabe347ee024b26bb4cb14d3a04650539ea8248e6e28f5e70684ce310763422b6f2e0438a52f94713f6861b695f2ceb7bdbd8935
+Size (libawl-0.65.tar.gz) = 614980 bytes
+SHA1 (patch-Makefile) = 288ef49b4af863f560bc6ec7754527a0b306bf9a

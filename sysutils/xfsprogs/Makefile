@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.14 2015/03/15 15:10:01 tnn Exp $
+# $NetBSD: Makefile,v 1.17 2026/08/04 20:29:16 wiz Exp $
 
 DISTNAME=	xfsprogs-2.7.3.src
 PKGNAME=	${DISTNAME:S/.src//}
 PKGREVISION=	3
 CATEGORIES=	sysutils
-MASTER_SITES=	ftp://oss.sgi.com/projects/xfs/cmd_tars/
+#MASTER_SITES=	ftp://oss.sgi.com/projects/xfs/cmd_tars/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://oss.sgi.com/projects/xfs/
+#HOMEPAGE=	http://oss.sgi.com/projects/xfs/
 COMMENT=	XFS filesystem manipulation utilities
 
 GNU_CONFIGURE=	yes
@@ -27,6 +27,13 @@ INSTALL_MAKE_FLAGS+=	prefix=${DESTDIR}${PREFIX} \
 WRKSRC=		${WRKDIR}/${PKGNAME_NOREV}
 BUILD_TARGET=
 
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
+
+.include "../../devel/libuuid/buildlink3.mk"
 .include "../../mk/pthread.buildlink3.mk"
 .include "../../mk/readline.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

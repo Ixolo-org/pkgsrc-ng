@@ -1,0 +1,21 @@
+@comment $NetBSD: PLIST,v 1.3 2025/04/12 21:37:05 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/whatthepatch/__init__.py
+${PYSITELIB}/whatthepatch/__init__.pyc
+${PYSITELIB}/whatthepatch/__init__.pyo
+${PYSITELIB}/whatthepatch/apply.py
+${PYSITELIB}/whatthepatch/apply.pyc
+${PYSITELIB}/whatthepatch/apply.pyo
+${PYSITELIB}/whatthepatch/exceptions.py
+${PYSITELIB}/whatthepatch/exceptions.pyc
+${PYSITELIB}/whatthepatch/exceptions.pyo
+${PYSITELIB}/whatthepatch/patch.py
+${PYSITELIB}/whatthepatch/patch.pyc
+${PYSITELIB}/whatthepatch/patch.pyo
+${PYSITELIB}/whatthepatch/snippets.py
+${PYSITELIB}/whatthepatch/snippets.pyc
+${PYSITELIB}/whatthepatch/snippets.pyo

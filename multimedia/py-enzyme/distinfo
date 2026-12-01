@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2024/10/22 07:55:12 adam Exp $
+
+BLAKE2s (enzyme-0.5.2.tar.gz) = 62234c888ceb42adf1c146215fe4d378e54b192c787fde5a4d319587f927b413
+SHA512 (enzyme-0.5.2.tar.gz) = f85d5ee536f2a60d401bc57640b6c989ec94b325dcc6b2a70c27deab2b7336b0fd6cdd3d93790128d6fb3fa72a783dd7814da8ca3665da19593c065af2b07131
+Size (enzyme-0.5.2.tar.gz) = 50543 bytes

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2016/06/16 04:06:11 markd Exp $
+$NetBSD: distinfo,v 1.10 2024/03/20 10:35:33 markd Exp $
 
-SHA1 (tex-leaflet-39683/leaflet.tar.xz) = 57cdcf3e2ad245649e2b30493984dc324c77d2e9
-RMD160 (tex-leaflet-39683/leaflet.tar.xz) = 0dc2fb91972904bbe5265559949b99120b49215b
-SHA512 (tex-leaflet-39683/leaflet.tar.xz) = 70b2b3de3dd13b84a6e4b5097567b2ec3d1010bc3fb9b52f57b3a8ddf54dd2014be9ae317b403bfaf5f08d127a9b6ba95d3bb4884f4b9bc71b8e66349237589d
-Size (tex-leaflet-39683/leaflet.tar.xz) = 5440 bytes
+BLAKE2s (leaflet.r70652.tar.xz) = e5183e0edbeb57d9b29937c66c009e14f0d3a59d5f12e2154a54079f1b228c04
+SHA512 (leaflet.r70652.tar.xz) = 1ed3bd2dca1caa150f217e1eaf41fdceaad8f9e488f72c46a56a1d24e533789a08c4a5a2e587d67076aaea8cef6d7a50eebddeaf53e09ccb3b29b1a395a68d01
+Size (leaflet.r70652.tar.xz) = 5688 bytes

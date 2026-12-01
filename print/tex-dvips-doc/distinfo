@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.18 2016/08/07 09:09:38 markd Exp $
+$NetBSD: distinfo,v 1.22 2021/10/26 11:13:09 nia Exp $
 
-SHA1 (tex-dvips-41704/dvips.doc.tar.xz) = 6281a1e666c55936c3ba96961d03a8ccb5b75910
-RMD160 (tex-dvips-41704/dvips.doc.tar.xz) = a86f5136f80ef65886d7ec5218bf3a0f675b2cf2
-SHA512 (tex-dvips-41704/dvips.doc.tar.xz) = 2ae0715ea43cc9fcd100d3d69e6465300bd5fa3ce253322942f42204c2df4e86b1535d70c847a076133ca708a5d9e06df46850f009fa824e87fa73530cf55a8d
-Size (tex-dvips-41704/dvips.doc.tar.xz) = 513004 bytes
+BLAKE2s (dvips.doc.r54279.tar.xz) = 930a7cc58f88812d9a4b718f4e09c68d91fb87e9a179ef28f83077debc91a3bd
+SHA512 (dvips.doc.r54279.tar.xz) = 6f97f38327335ea711ec467133d1fa4e3124f3362d177e19af2cca06a50be1cf1de4d9e5b1aacbd1ba9779e0062a49a7572d47c5de918030fd5f78476e2bfac1
+Size (dvips.doc.r54279.tar.xz) = 521496 bytes

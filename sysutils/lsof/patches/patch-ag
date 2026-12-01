@@ -1,8 +1,20 @@
-$NetBSD: patch-ag,v 1.8 2015/12/29 12:42:57 bsiegert Exp $
+$NetBSD: patch-ag,v 1.17 2025/06/09 19:43:19 gutteridge Exp $
 
---- Configure.orig	2014-10-13 22:31:13.000000000 +0000
+Handle newer NetBSD versions.  Default to NetBSD 10 if we can't guess,
+not NetBSD 1.6.
+
+--- Configure.orig	2018-02-14 14:18:55.000000000 +0000
 +++ Configure
-@@ -2966,32 +2966,62 @@ return(0); }
+@@ -3038,7 +3038,7 @@ return(0); }
+ 	LSOF_TSTBIGF=" "
+ 	LSOF_VERS="1006000"
+ 	;;
+-      1*)
++      1.*)
+ 	LSOF_VERS="1006000"
+ 	echo "!!!WARNING!!!  Unsupported NetBSD version: $LSOF_VSTR"
+ 	echo "!!!WARNING!!!  Configuring for NetBSD 1.6"
+@@ -3077,32 +3077,98 @@ return(0); }
  	echo "!!!WARNING!!!  Unsupported NetBSD version: $LSOF_VSTR"
  	echo "!!!WARNING!!!  Configuring for NetBSD 3.0"
  	;;
@@ -48,12 +60,48 @@ $NetBSD: patch-ag,v 1.8 2015/12/29 12:42:57 bsiegert Exp $
 +	LSOF_TSTBIGF=" "
 +	LSOF_VERS="7099000"
 +	;;
++      8.99.*)
++	LSOF_TSTBIGF=" "
++	LSOF_VERS="8099000"
++	;;
++      8.*)
++	LSOF_TSTBIGF=" "
++	LSOF_VERS="8000000"
++	;;
++      9.99.10[45678])
++	LSOF_TSTBIGF=" "
++	LSOF_VERS="9099104"
++	;;
++      9.99.*)
++	LSOF_TSTBIGF=" "
++	LSOF_VERS="9099000"
++	;;
++      9.*)
++	LSOF_TSTBIGF=" "
++	LSOF_VERS="9000000"
++	;;
++      10.99.*)
++	LSOF_TSTBIGF=" "
++	LSOF_VERS="10099000"
++	;;
++      10.*)
++	LSOF_TSTBIGF=" "
++	LSOF_VERS="10000000"
++	;;
++      11.99.*)
++	LSOF_TSTBIGF=" "
++	LSOF_VERS="11099000"
++	;;
++      11.*)
++	LSOF_TSTBIGF=" "
++	LSOF_VERS="11000000"
++	;;
        *)
  	echo "Unknown NetBSD release: $LSOF_VSTR"
 -	echo Assuming NetBSD 1.6
 -	LSOF_VERS="1006000"
-+	echo Assuming NetBSD 7.0
-+	LSOF_VERS="7000000"
++	echo Assuming NetBSD 10.0
++	LSOF_VERS="10000000"
  	;;
        esac	# }
      fi	# }
@@ -83,7 +131,7 @@ $NetBSD: patch-ag,v 1.8 2015/12/29 12:42:57 bsiegert Exp $
      then
        grep -q getbootfile ${LSOF_INCLUDE}/util.h
        if test $? -eq 0	# {
-@@ -3390,6 +3420,7 @@ return(0); }
+@@ -3501,6 +3567,7 @@ return(0); }
      fi	# }
      LSOF_TMP2="sys/vnode.h"
      LSOF_NBSD_PTYFS=0
@@ -91,11 +139,10 @@ $NetBSD: patch-ag,v 1.8 2015/12/29 12:42:57 bsiegert Exp $
      if test -r ${LSOF_INCLUDE}/$LSOF_TMP2	# {
      then
        LSOF_TMP3="${LSOF_INCLUDE}/$LSOF_TMP2"
-@@ -3467,7 +3498,25 @@ return(0); }
+@@ -3578,16 +3645,29 @@ return(0); }
  	  fi	# }
  	fi	# }
        fi	# }
--      if test "X$NETBSD_UVM" = "X"	# {
 +      grep -q VT_TMPFS $LSOF_TMP3
 +      if test $? -eq 0   # {
 +      then
@@ -114,11 +161,22 @@ $NetBSD: patch-ag,v 1.8 2015/12/29 12:42:57 bsiegert Exp $
 +         fi    # }
 +       fi      # }
 +      fi       # }
-+     if test "X$NETBSD_UVM" = "X"	# {
+       if test "X$NETBSD_UVM" = "X"	# {
        then
- 	grep -q UVM $LSOF_TMP3
- 	if test $? -ne 0	# {
-@@ -3752,6 +3801,28 @@ return(0); }
+-	grep -q UVM $LSOF_TMP3
+-	if test $? -ne 0	# {
++	if test -r ${LSOF_INCLUDE}/uvm	# {
+ 	then
+-	  egrep -q "v_uvm;|v_uobj;" $LSOF_TMP3
+-	  if test $? -eq 0	# {
+-	  then
+-	    NETBSD_UVM="Y"
+-	  fi	# }
++	  NETBSD_UVM="Y"
+ 	fi	# }
+       fi	# }
+     fi	# }
+@@ -3863,6 +3943,28 @@ return(0); }
  	LSOF_CFGF="$LSOF_CFGF -I`pwd`/dialects/n+obsd/include"
        fi	# }
      fi	# }
@@ -147,7 +205,7 @@ $NetBSD: patch-ag,v 1.8 2015/12/29 12:42:57 bsiegert Exp $
      LSOF_CFGL="$LSOF_CFGL -lkvm"
      LSOF_DIALECT_DIR=n+obsd
      ;;
-@@ -5488,7 +5559,7 @@ fi	# }
+@@ -5607,7 +5709,7 @@ fi	# }
  echo "" >> $LSOF_MKFC
  if test "X$LSOF_DEBUG" = "X"	# {
  then

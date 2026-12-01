@@ -1,13 +1,36 @@
-$NetBSD: distinfo,v 1.45 2016/09/05 16:03:38 jperkin Exp $
+$NetBSD: distinfo,v 1.117 2026/02/15 18:14:31 gdt Exp $
 
-SHA1 (erlang/otp_src_19.0.tar.gz) = 3be958b529de4be19d77eb77f587a76210b43bfd
-RMD160 (erlang/otp_src_19.0.tar.gz) = 9278e1ccfa441ae760b3f713e8b9949f87b318b7
-SHA512 (erlang/otp_src_19.0.tar.gz) = fdab82883f7be04cca91041819d15e0b065bdd049b134d056fe4ea12657f1c6f77aeebd778c09b4064e6d974734fe087592739181e14fe60597dbe37f492684f
-Size (erlang/otp_src_19.0.tar.gz) = 68022550 bytes
-SHA1 (patch-ab) = 5f1602f3a49c05fd4c45884a7cd6be8d3f287ac3
-SHA1 (patch-am) = b2124f362657d5c6c0c17f0ede74448573fe7912
-SHA1 (patch-ao) = e5801f2a1f1f7e8b75dc35abbc485dc310666a37
-SHA1 (patch-ay) = f5f1accdb11e404ba4779b056228431e3080e4cd
-SHA1 (patch-erts_configure) = dba8d72974e8c493cf2bb90e6b149a84dd9073da
-SHA1 (patch-erts_emulator_drivers_common_inet__drv.c) = b7784e5e8e025ca75d5279a63e0cb3f74c54bd6a
+BLAKE2s (erlang-27.3.4.7.tar.gz) = b78b369fa021b7ec647810bbb3b5007fc8b80dc266c6ffc5a893f5b13e64a248
+SHA512 (erlang-27.3.4.7.tar.gz) = e2627e346be13588cbe142d4918fa2f6eb9c4c43e8a208f5cd84b9d8c840355e440ca2537e2a018d66ec160fce77372a79057b700c744ff898736e3761bd247c
+Size (erlang-27.3.4.7.tar.gz) = 62290067 bytes
+SHA1 (patch-erts_emulator_Makefile.in) = 73b983936f6c52643e26530f133fbd32cdaf7b7e
+SHA1 (patch-erts_emulator_beam_erl__init.c) = ccbf4330a0774b97a3aca611fc57ba60062e1390
+SHA1 (patch-erts_emulator_beam_packet__parser.c) = 13cb7fb1d65ddac93221d85df1a44d76332b1cec
+SHA1 (patch-erts_emulator_drivers_common_inet__drv.c) = 14f7a9743303dc205497d63ebb63d6f7e0ab55ec
+SHA1 (patch-erts_emulator_drivers_common_ram__file__drv.c) = 5c3c05c27b2eec0f5be1e31f2e8fbdee0d9b8885
+SHA1 (patch-erts_emulator_drivers_win32_registry__drv.c) = 5d66b9be1c09f7c471d9675f376df3c8ec3d39be
+SHA1 (patch-erts_emulator_nifs_common_prim__tty__nif.c) = 580607af8bec00b1f618834c24dfc4b924812dce
+SHA1 (patch-erts_emulator_nifs_unix_unix__socket__syncio.c) = 6bad5f82ca72c46d3b8e4e0c5a4a7622ff85d3bf
+SHA1 (patch-erts_emulator_sys_unix_sys.c) = 47c96638408b0a75546114931316181fd3f57909
+SHA1 (patch-erts_emulator_sys_unix_sys__uds.c) = ee131143c177b2bc1453d94097cbf6b3d3cfb899
+SHA1 (patch-erts_etc_common_dialyzer.c) = abeb5377dcb1a438ded5e7013e9f3664e35c9ddb
+SHA1 (patch-erts_etc_common_erlc.c) = 8f15065389b3b16448095888c4a3575f73d2253b
+SHA1 (patch-erts_etc_common_typer.c) = 43b6ad1fa6e4e4be4a08463d13170a47c1098039
+SHA1 (patch-erts_etc_unix_run__erl.c) = b888aaed44cab4eea87474f7f02adba1f904e033
+SHA1 (patch-erts_etc_unix_setuid__socket__wrap.c) = ceb1466192b31c27453e80454f5cf15a9c368909
+SHA1 (patch-erts_lib__src_common_erl__printf.c) = e156722b0617a4a9eb1eb7ea63365cb52ff2e2c9
+SHA1 (patch-erts_lib__src_common_erl__printf__format.c) = 2d5b98a5450c36b0eda4e2161ac3aefa6c08f6bc
+SHA1 (patch-erts_lib__src_pthread_ethread.c) = d4c6e55818061ac465cc022e748cd072abbc2825
+SHA1 (patch-lib_asn1_c__src_Makefile) = d47870e58de5e10a94dfa9f4a274c88261633e5b
+SHA1 (patch-lib_crypto_c__src_Makefile.in) = 025efecaa05f8a190a9024c475cbe5e9ab9286d9
+SHA1 (patch-lib_erl__interface_src_misc_ei__format.c) = 255ad04bd60e1aefe6668f1c6fcefc790d0564df
+SHA1 (patch-lib_erl__interface_src_misc_ei__printterm.c) = 587f17c256c62aa29fda7d36d8056875b4b4193f
+SHA1 (patch-lib_erl__interface_src_prog_erl__call.c) = 3d585d4dbb2a45e1d177b9417fba0c261e5de3fd
+SHA1 (patch-lib_inets_test_inets__socketwrap__SUITE__data_setuid__socket__wrap.c) = d2e0f9f439f641fda53f7226f787678e04ae59d6
+SHA1 (patch-lib_megaco_src_flex_Makefile.in) = 06eb5a76cc2e5adb4294c7db6919bb7c083c425c
+SHA1 (patch-lib_megaco_src_flex_megaco__flex__scanner__drv.flex.src) = de57f4a94cdce3782592b4767a731b3693ba0224
+SHA1 (patch-lib_odbc_c__src_Makefile.in) = c34dd513e693839a8cf8cceac4655def300e7da4
+SHA1 (patch-lib_odbc_c__src_odbcserver.c) = 59960575f8ea8f6e65b2ad1f89632d48d40e2cfd
+SHA1 (patch-lib_runtime__tools_c__src_Makefile.in) = 98d351192902d5f6d3bd506c6e382caa06642383
+SHA1 (patch-make_otp.mk.in) = 9d1e33ab3660b5cf0faa2b74129158b71aae408f
 SHA1 (patch-make_output.mk.in) = d7b3da58bfb471d52c41242e2a03d1598ce24e62

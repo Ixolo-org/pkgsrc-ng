@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.12 2016/04/20 12:10:29 nros Exp $
+# $NetBSD: Makefile,v 1.16 2025/11/17 11:00:20 wiz Exp $
 #
 
 DISTNAME=	mp3asm-0.1.3-1
@@ -8,14 +8,14 @@ MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=mp3asm/}
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	rxg@NetBSD.org
-HOMEPAGE=	http://mp3asm.sourceforge.net/
+HOMEPAGE=	https://mp3asm.sourceforge.net/
 COMMENT=	MPEG 1/2/2.5 audio layer 1,2,3 frame level editor
 LICENSE=	gnu-gpl-v2
 
 WRKSRC=		${WRKDIR}/mp3asm-0.1
 GNU_CONFIGURE=	yes
 
-INSTALLATION_DIRS+= share/doc/mp3asm
+INSTALLATION_DIRS+=	share/doc/mp3asm
 
 post-patch:
 	${SED} "s/getprogname/_getprogname/g" ${WRKSRC}/src/mp3asm.c		\

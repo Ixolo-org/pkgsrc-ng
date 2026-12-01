@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2026/08/23 08:31:45 wiz Exp $
+
+BLAKE2s (nerd-fonts/3.5.1/SourceCodePro.tar.xz) = b732565592a2fcb1232dcc7a1a4fda8f8cd92956aed5cb24eb37c430b6f4aeae
+SHA512 (nerd-fonts/3.5.1/SourceCodePro.tar.xz) = 41ae0cafde590e6dc7661e01a8b26a2f5431870f2f73cb3865e7d3020a7e762990886ab1372d00267a85a7d92b8f0118b08ffa80eab9b777a05d4ab2141a8125
+Size (nerd-fonts/3.5.1/SourceCodePro.tar.xz) = 3308312 bytes

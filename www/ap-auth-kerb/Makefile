@@ -1,20 +1,20 @@
-# $NetBSD: Makefile,v 1.11 2014/08/05 18:47:31 spz Exp $
+# $NetBSD: Makefile,v 1.21 2025/11/17 11:01:37 wiz Exp $
 
 DISTNAME=	mod_auth_kerb-5.4
 PKGNAME=	${DISTNAME:S/mod/${APACHE_PKG_PREFIX}/:S/_/-/g}
+PKGREVISION=	3
 CATEGORIES=	www
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=modauthkerb/}
 
 MAINTAINER=	markd@NetBSD.org
-HOMEPAGE=	http://modauthkerb.sourceforge.net/
+HOMEPAGE=	https://modauthkerb.sourceforge.net/
 COMMENT=	Module to allow Apache authentication using Kerberos
 LICENSE=	modified-bsd
-
-PKG_APACHE_ACCEPTED=	apache22 apache24
 
 CONFLICTS=	ap-auth-kerb-[0-9]*
 
 GNU_CONFIGURE=		yes
+GNU_CONFIGURE_APXS2=	no
 CONFIGURE_ARGS+=	--without-krb4
 CONFIGURE_ARGS+=	--with-apache=${BUILDLINK_PREFIX.apache}
 CONFIGURE_ARGS+=	APXS=${APXS}

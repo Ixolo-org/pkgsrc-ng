@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2016/08/18 11:51:45 richard Exp $
+$NetBSD: distinfo,v 1.6 2023/11/05 00:42:06 wiz Exp $
 
-SHA1 (cycler/cycler-0.10.0.tar.gz) = c7591a281ddd0a30c542d04ea8ff671f1dc5503f
-RMD160 (cycler/cycler-0.10.0.tar.gz) = 0bac2a6eb44639f667ace99aeef391c7352afe19
-SHA512 (cycler/cycler-0.10.0.tar.gz) = 685231d455dfdde70eb71415dfe561e07c34579d7b31ef7197f4c1441301635b387fec903d610b35406b619264f4c0cc616562de8f02b8192414c29274b63c01
-Size (cycler/cycler-0.10.0.tar.gz) = 21672 bytes
+BLAKE2s (cycler-0.12.1.tar.gz) = ffcf18fe83dc0217867bd533b3cb2fb6619319b8a728280374be62568a843e43
+SHA512 (cycler-0.12.1.tar.gz) = 4d37939b8b4daa0028009500ace7b148cc8aa76e65d3ef94487c9462b457cfff62af82277c6505130a9e7de5850f8d78240a723d2da1e8c42377a4699ae55254
+Size (cycler-0.12.1.tar.gz) = 7615 bytes

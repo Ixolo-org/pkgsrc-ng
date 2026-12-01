@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2015/12/14 13:53:27 taca Exp $
+$NetBSD: distinfo,v 1.8 2025/11/03 07:01:53 taca Exp $
 
-SHA1 (sawyer-0.6.0.gem) = f1fc364c9a74aa0bc206a2a972534f77ced860b7
-RMD160 (sawyer-0.6.0.gem) = 8fda1f0204139a4dbf66e567ee4eb7f7a3792990
-SHA512 (sawyer-0.6.0.gem) = 079a5b4b350cbd52a22ae2dbe291f21823f3bbf70d39866f60c8d7470b0d09a7faa60c289dd67c4e178e360a73fb8de46a5567ff54eeb4423eea34edb603a5c8
-Size (sawyer-0.6.0.gem) = 15872 bytes
+BLAKE2s (sawyer-0.9.3.gem) = eaefe1fc0cc2ba6b45043e5e5f5b1b04911af02fa1da95e4496895ef4aa0088b
+SHA512 (sawyer-0.9.3.gem) = 88cf5d502fd644be53f6f61b55d988c0ae28f1c5f5c3e8b46f054ef418d1e9c8e6cd374ea56813e6cdf4c153d17512379076ee11b0ddc8c11434c0d5c1ea926c
+Size (sawyer-0.9.3.gem) = 13312 bytes

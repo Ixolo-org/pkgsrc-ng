@@ -1,15 +1,20 @@
-# $NetBSD: Makefile,v 1.32 2016/04/20 12:10:31 nros Exp $
+# $NetBSD: Makefile,v 1.35 2022/01/01 09:20:40 dholland Exp $
 
 DISTNAME=	rosegarden-2.1pl4
 PKGNAME=	rosegarden-2.1.4
-PKGREVISION=	6
+PKGREVISION=	7
 CATEGORIES=	audio
-MASTER_SITES=	http://www.cannam.demon.co.uk/rosegarden/distribution/
-LICENSE=	gnu-gpl-v2
+#MASTER_SITES=	http://www.cannam.demon.co.uk/rosegarden/distribution/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.rosegardenmusic.com/
+# This package is the (now really old) X11 version of Rosegarden, which
+# upstream now barely admits ever existed and had its own version number
+# sequence. The following *is* the project home page. Note: if anyone
+# gets around to importing a modern Rosegarden, it's probably a good idea
+# to keep a copy of this package as rosegarden-x11.
+HOMEPAGE=	https://www.rosegardenmusic.com/
 COMMENT=	Notation editor & MIDI sequencer
+LICENSE=	gnu-gpl-v2
 
 MAKE_JOBS_SAFE=		no
 

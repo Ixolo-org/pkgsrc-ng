@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.3 2026/01/25 07:04:06 wiz Exp $
+
+BLAKE2s (Test-Future-IO-Impl-0.17.tar.gz) = c5753b6ad90c66500f0c45f9152c410e8d854e04080649b6f8032b60f8c80f4d
+SHA512 (Test-Future-IO-Impl-0.17.tar.gz) = 987900cc03a6e747416b7f49fc60c5911688807e16d9f0c1f161a0e5c8acec8c37c0b5d5dcba4817e1c8dcd8da899df02bb62efbd9a497fdd3f899162e77dc1a
+Size (Test-Future-IO-Impl-0.17.tar.gz) = 16392 bytes

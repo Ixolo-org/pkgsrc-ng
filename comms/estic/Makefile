@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.34 2012/11/16 00:37:06 joerg Exp $
+# $NetBSD: Makefile,v 1.41 2023/08/02 19:20:18 nia Exp $
 
 DISTNAME=	estic-1.61
 PKGREVISION=	2
@@ -8,9 +8,9 @@ EXTRACT_SUFX=	.zip
 DISTFILES=	${EXTRACT_ONLY} ${ESTICPATCH}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.von-bassewitz.de/uz/estic/estic.html
+HOMEPAGE=	https://www.von-bassewitz.de/uz/estic/estic.html
 COMMENT=	German language configuration tool for ISTEC 1003/1008 ISDN systems
-LICENSE=		estic-license
+LICENSE=	estic-license
 
 EXTRACT_ONLY=	estic-1.60-sources${EXTRACT_SUFX}
 
@@ -25,12 +25,22 @@ MAKE_FILE=	make/freebsd-x.mak
 
 BUILD_DIRS=	${WRKDIR}/${PKGNAME_NOREV:C/-.*//}
 
+# Fails with C++14 default language.
+FORCE_CXX_STD=	gnu++03
+
 .include "../../mk/bsd.prefs.mk"
 .if ${OPSYS} == "SunOS"
 CPPFLAGS+=	-DSOLARIS
 .else
 CPPFLAGS+=	-DFREEBSD
 .endif
+
+# str.cc: In function 'String ShowControls(const String&, unsigned int)':
+# str.cc:1145:57: error: array subscript has type 'char' [-Werror=char-subscripts]
+#                      T += (Style & ccOct)? OctCodes [*Str] : HexCodes [*Str];
+#                                                         ^
+# Maybe fix this later.
+BUILDLINK_TRANSFORM+=	rm:-Werror=char-subscripts
 
 INSTALLATION_DIRS=	bin
 
@@ -51,5 +61,6 @@ do-install:
 	cd ${BUILD_DIRS}/samples && \
 	${INSTALL_DATA} * ${DESTDIR}${PREFIX}/share/examples/estic
 
+.include "../../mk/termcap.buildlink3.mk"
 .include "../../x11/libX11/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

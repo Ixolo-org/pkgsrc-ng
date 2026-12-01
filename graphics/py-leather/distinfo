@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2025/12/27 08:21:00 adam Exp $
+
+BLAKE2s (leather-0.4.1.tar.gz) = 83246e5db60460d02a1cf0bef1a3c033955bcf0af7fec933c16a223014b48475
+SHA512 (leather-0.4.1.tar.gz) = 538485668a1eac7f4238524852b695e1cc7c54408eede5c27092a6f85ec39feffd853a16484f1b393d8eee49beb995aa420ef1263206b221b1143f202f078d97
+Size (leather-0.4.1.tar.gz) = 44072 bytes

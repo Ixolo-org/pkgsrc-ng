@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.2 2015/08/02 10:09:52 markd Exp $
+# $NetBSD: Makefile,v 1.8 2026/02/10 08:32:29 markd Exp $
 
 DISTNAME=	dozenal
-PKGNAME=	tex-${DISTNAME}-6.0
-TEXLIVE_REV=	37698
+PKGNAME=	tex-${DISTNAME}-7.2.75722
+TEXLIVE_REV=	75722
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/dozenal
+HOMEPAGE=	https://ctan.org/pkg/dozenal
 COMMENT=	Typeset documents using base twelve numbering (also called "dozenal")
 LICENSE=	lppl-1.3c
 

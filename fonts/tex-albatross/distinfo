@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2024/02/18 09:44:44 markd Exp $
+
+BLAKE2s (albatross.r69879.tar.xz) = 12c03fc647e17a16a54683e6a8260e22761a8a0a3312fa2bb5853e3049bfd8fd
+SHA512 (albatross.r69879.tar.xz) = 6bb925eff84c6d3fc3ab1b81ae50cf5fcafbc8dcadd5ae6076bc1280c427ed03896e8dcc5ccefe05e911b513a5da470312128c488a694c602a2cd9b3a94148b2
+Size (albatross.r69879.tar.xz) = 5011008 bytes

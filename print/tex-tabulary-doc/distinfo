@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2025/05/08 08:31:07 markd Exp $
+
+BLAKE2s (tabulary.doc.r71463.tar.xz) = c6a8cf5de428d9832ccd8d959c414b479f77d08f3d3a914730c73a9485c815e1
+SHA512 (tabulary.doc.r71463.tar.xz) = c1e8dc6c22b48ddc334e785af030c231ae09acaee723c6c493b8affa66c594a39282ea286e9774d09525dd26a701d64fbbccd5f922119ee78cebcec7819db989
+Size (tabulary.doc.r71463.tar.xz) = 314932 bytes

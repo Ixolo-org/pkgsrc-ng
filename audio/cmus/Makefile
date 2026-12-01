@@ -1,34 +1,39 @@
-# $NetBSD: Makefile,v 1.64 2016/09/10 23:23:20 szptvlfn Exp $
+# $NetBSD: Makefile,v 1.122 2026/09/02 19:00:46 wiz Exp $
 
-DISTNAME=		cmus-2.7.1
-PKGREVISION=		3
+DISTNAME=		cmus-2.10.0
+PKGREVISION=		15
 CATEGORIES=		audio
-MASTER_SITES=		-https://github.com/cmus/cmus/archive/v${PKGVERSION_NOREV}${EXTRACT_SUFX}
+MASTER_SITES=		${MASTER_SITE_GITHUB:=cmus/}
+GITHUB_TAG=		v${PKGVERSION_NOREV}
 
-MAINTAINER=		ahoka@NetBSD.org
-HOMEPAGE=		http://cmus.github.io/
-COMMENT=		Cmus is a small, fast and powerful text mode music player
+MAINTAINER=		pkgsrc-users@NetBSD.org
+HOMEPAGE=		https://cmus.github.io/
+COMMENT=		Small, fast and powerful text mode music player
 LICENSE=		gnu-gpl-v2
 
+EXTRACT_USING=		bsdtar
 HAS_CONFIGURE=		yes
 USE_TOOLS+=		gmake pkg-config
+USE_CC_FEATURES+=	c11
 
 REPLACE_SH+=		cmus-status-display
 
 CONFIGURE_ARGS+=	prefix=${PREFIX}
-CONFIGURE_ARGS+=	CONFIG_ALSA=n
-CONFIGURE_ARGS+=	mandir=${PREFIX}/${PKGMANDIR}/
-PLIST_VARS+=		sunaudio oss
+# not in pkgsrc yet
+CONFIGURE_ARGS+=	CONFIG_ROAR=n
+# requires systemd
+CONFIGURE_ARGS+=	CONFIG_MPRIS=n
+CONFIGURE_ARGS+=	mandir=${PREFIX}/${PKGMANDIR}
+PLIST_VARS+=		coreaudio sunaudio oss
 
 .include "../../mk/oss.buildlink3.mk"
-.if ${OSS_TYPE} != "none"
+.if ${OPSYS} != "NetBSD" && ${OSS_TYPE} != "none"
 PLIST.oss=	yes
 CONFIGURE_ARGS+=	CONFIG_OSS=y
 .else
 CONFIGURE_ARGS+=	CONFIG_OSS=n
 .endif
 
-.include "../../mk/bsd.prefs.mk"
 .if ${OPSYS} == "SunOS" || exists(/usr/include/sys/audioio.h)
 CONFIGURE_ARGS+=	CONFIG_SUN=y
 PLIST.sunaudio=		yes
@@ -36,11 +41,13 @@ PLIST.sunaudio=		yes
 CONFIGURE_ARGS+=	CONFIG_SUN=n
 .endif
 
-NOT_PAX_MPROTECT_SAFE+=	bin/cmus
+.if ${OPSYS} == "Darwin"
+PLIST.coreaudio=	yes
+.endif
 
 .include "options.mk"
-
+.include "../../mk/atomic64.mk"
 .include "../../mk/dlopen.buildlink3.mk"
 .include "../../converters/libiconv/buildlink3.mk"
-.include "../../devel/ncursesw/buildlink3.mk"
+.include "../../devel/ncurses/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

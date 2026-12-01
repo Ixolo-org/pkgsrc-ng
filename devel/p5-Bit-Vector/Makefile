@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.41 2016/06/08 19:22:36 wiz Exp $
+# $NetBSD: Makefile,v 1.53 2026/07/16 19:01:55 wiz Exp $
 
 DISTNAME=	Bit-Vector-7.4
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	2
+PKGREVISION=	13
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Bit/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Bit-Vector/
+HOMEPAGE=	https://metacpan.org/release/Bit-Vector
 COMMENT=	Efficient base class implementing bit vectors
 LICENSE=	${PERL5_LICENSE}
 

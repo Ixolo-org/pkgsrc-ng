@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.9 2014/10/09 14:06:37 wiz Exp $
+# $NetBSD: Makefile,v 1.13 2025/11/17 11:01:01 wiz Exp $
 #
 
 DISTNAME=		ccsh-0.0.4
@@ -7,14 +7,14 @@ CATEGORIES=		lang
 MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=ccsh/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://ccsh.sourceforge.net/
+HOMEPAGE=		https://ccsh.sourceforge.net/
 COMMENT=		C-like syntax scripting
 
 USE_TOOLS+=		gmake
 
 SUBST_CLASSES+=		options
 SUBST_MESSAGE.options=	Preventing CFLAGS from being overridden.
-SUBST_STAGE.options=	post-patch
+SUBST_STAGE.options=	pre-configure
 SUBST_FILES.options=	Makefile
 SUBST_SED.options=	-e 's,^CFLAGS =,\#CFLAGS =,g'
 

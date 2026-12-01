@@ -1,8 +1,6 @@
-# $NetBSD: Makefile,v 1.19 2016/04/20 12:10:26 nros Exp $
-#
+# $NetBSD: Makefile,v 1.23 2025/12/25 09:20:42 wiz Exp $
 
-DISTNAME=	gramofile-1.6
-PKGREVISION=	4
+DISTNAME=	gramofile-1.6P
 CATEGORIES=	audio
 MASTER_SITES=	http://www.opensourcepartners.nl/~costar/gramofile/
 
@@ -25,7 +23,7 @@ do-install:
 	cd ${DESTDIR}${PREFIX}/bin && ${LN} -s bplay_gramo brec_gramo
 
 SUBST_CLASSES+=		snd
-SUBST_STAGE.snd=	post-patch
+SUBST_STAGE.snd=	pre-configure
 SUBST_FILES.snd=	bplaysrc/sndfunc.c
 SUBST_SED.snd=		-e "s,/dev/dsp,${DEVOSSAUDIO},g"
 SUBST_MESSAGE.snd=	Fixing harcoded audio device.

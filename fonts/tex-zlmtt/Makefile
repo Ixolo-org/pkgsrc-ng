@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.1 2015/05/08 11:27:58 wiz Exp $
+# $NetBSD: Makefile,v 1.5 2022/09/01 05:56:14 markd Exp $
 
 DISTNAME=	zlmtt
-PKGNAME=	tex-${DISTNAME}-1.01
-TEXLIVE_REV=	34485
+PKGNAME=	tex-${DISTNAME}-1.032
+TEXLIVE_REV=	64076
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/zlmtt
+HOMEPAGE=	https://ctan.org/pkg/zlmtt
 COMMENT=	Use Latin Modern Typewriter fonts
 LICENSE=	lppl-1.3c
 

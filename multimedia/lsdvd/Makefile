@@ -1,12 +1,13 @@
-# $NetBSD: Makefile,v 1.19 2014/10/13 18:29:54 snj Exp $
+# $NetBSD: Makefile,v 1.21 2020/05/22 12:43:53 adam Exp $
 
 DISTNAME=	lsdvd-0.17
+PKGREVISION=	1
 CATEGORIES=	multimedia
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=lsdvd/}
 DIST_SUBDIR=	${PKGNAME_NOREV}
 
 MAINTAINER=	snj@NetBSD.org
-HOMEPAGE=	http://sourceforge.net/projects/lsdvd/
+HOMEPAGE=	https://sourceforge.net/projects/lsdvd/
 COMMENT=	Application displaying the contents of DVDs
 LICENSE=	gnu-gpl-v2
 

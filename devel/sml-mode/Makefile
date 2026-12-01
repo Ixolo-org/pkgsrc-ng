@@ -1,10 +1,10 @@
-# $NetBSD: Makefile,v 1.20 2013/04/06 20:27:19 rodent Exp $
+# $NetBSD: Makefile,v 1.22 2022/05/14 22:25:35 dholland Exp $
 
 DISTNAME=	sml-mode-3.9.5
 PKGNAME=	${EMACS_PKGNAME_PREFIX}${DISTNAME}
-PKGREVISION=	3
+PKGREVISION=	4
 CATEGORIES=	devel editors
-MASTER_SITES=	ftp://flint.cs.yale.edu/pub/monnier/sml-mode/
+MASTER_SITES=	# ftp://flint.cs.yale.edu/pub/monnier/sml-mode/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 COMMENT=	Emacs mode for editing Standard ML source code

@@ -1,13 +1,14 @@
-# $NetBSD: Makefile,v 1.10 2016/07/24 23:40:31 wen Exp $
+# $NetBSD: Makefile,v 1.22 2026/07/16 19:01:28 wiz Exp $
 #
 
 DISTNAME=	Device-XBee-API-0.8
 PKGNAME=	p5-${DISTNAME}
+PKGREVISION=	10
 CATEGORIES=	comms
-MASTER_SITES=	http://search.cpan.org/CPAN/authors/id/J/JE/JEAGLE/
+MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/J/JE/JEAGLE/}
 
 MAINTAINER=	dsainty@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/perldoc?Device::XBee::API
+HOMEPAGE=	https://metacpan.org/pod/Device::XBee::API
 COMMENT=	Object-oriented Perl interface to Digi XBee module API mode
 LICENSE=	${PERL5_LICENSE}
 

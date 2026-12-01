@@ -1,6 +1,9 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 01:10:18 leot Exp $
+$NetBSD: distinfo,v 1.22 2026/01/19 07:58:15 wiz Exp $
 
-SHA1 (discount-2.1.8a.tar.bz2) = 5415057067238f445f767f0c23b33e0b5420f9ff
-RMD160 (discount-2.1.8a.tar.bz2) = 3b5fcfdde3b42056cc87c17cd4dfbe8876aa2dd3
-SHA512 (discount-2.1.8a.tar.bz2) = a1eba7076a27da56136b8057189c5474a36bf11f8233cbae270c8a0cf9b070332b4dcdbbbecfbfbe1d8c19961ccaf87cee27ebe855c6bc6558d8ccc423553c96
-Size (discount-2.1.8a.tar.bz2) = 85161 bytes
+BLAKE2s (discount-2.2.7e.tar.bz2) = 561a612daabc8709d180b0fa62ae034722285bf7dacf148db3ee89291cd9b228
+SHA512 (discount-2.2.7e.tar.bz2) = 2b2e253d709fb48a836e58d981246c9d8ec9f7127c9d4b964b8d808d0586c526bb7aa1b25bc3a606633fe6671aa4f7fb7837651a16b51a5aa1e3a1a16e422cb5
+Size (discount-2.2.7e.tar.bz2) = 106259 bytes
+SHA1 (patch-Makefile.in) = 7919a26def7f5aceb7fa0570824fd183ac0bb856
+SHA1 (patch-generate.c) = 41a6d7e1dea9c52b24df5853ed0db5b17030b51e
+SHA1 (patch-main.c) = 71e2a3f2c3ccdfbae587d11235d008257e7bfaf5
+SHA1 (patch-markdown.c) = 4bb9971a04c2f7320d62b4c1fb478faac4a5d0c9

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2016/08/07 09:09:37 markd Exp $
+$NetBSD: distinfo,v 1.17 2025/05/08 12:10:08 markd Exp $
 
-SHA1 (tex-csquotes-41696/csquotes.tar.xz) = f930cc8a3bcf20567534e659efbe0150a92ae058
-RMD160 (tex-csquotes-41696/csquotes.tar.xz) = e3ad3d256915efee3a4e444819352ee7854be3d2
-SHA512 (tex-csquotes-41696/csquotes.tar.xz) = 47d4da45d8d24f1e5343d390fadb0ecd5bf48a50a4d2fed2d9cc9d0a813157996d462698d21bd60ebcd23726c435f62355056f4554cf5e1ae127423935c4dd30
-Size (tex-csquotes-41696/csquotes.tar.xz) = 17644 bytes
+BLAKE2s (csquotes.r71053.tar.xz) = ec5cd1001b11aad81b9f5c5bd147ee7bfb6a4e7a11807f0a0b2b64f38486e653
+SHA512 (csquotes.r71053.tar.xz) = 237c2c7034b1c676e17ef1dacf70462c7c6e995adff22f59bd4d17125de47a13ee7ad84f6fbf83a659e226b88ae13c6333977f3acf0fab6bf0cc11d091b9055e
+Size (csquotes.r71053.tar.xz) = 18152 bytes

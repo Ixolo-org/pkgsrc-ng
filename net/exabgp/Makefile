@@ -1,50 +1,34 @@
-# $NetBSD: Makefile,v 1.18 2016/07/09 13:03:58 wiz Exp $
+# $NetBSD: Makefile,v 1.47 2026/04/12 12:21:09 he Exp $
 
-VERSION=	3.4.11
-DISTNAME=	${VERSION}
-PKGNAME=	exabgp-${VERSION}
-PKGREVISION=	2
-EGG_NAME=	exabgp-${VERSION}
+DISTNAME=	exabgp-5.0.9
 CATEGORIES=	net
-MASTER_SITES=	${MASTER_SITE_GITHUB:=Exa-Networks/exabgp/archive/}
-DIST_SUBDIR=	exabgp
+MASTER_SITES=	${MASTER_SITE_GITHUB:=Exa-Networks/}
 
-MAINTAINER=	pettai@NetBSD.org
+MAINTAINER=	he@NetBSD.org
 HOMEPAGE=	https://github.com/Exa-Networks/exabgp/
-COMMENT=	ExaBGP is a userspace BGP daemon written in python
+COMMENT=	BGP swiss army knife
 LICENSE=	modified-bsd
 
-WRKSRC=		${WRKDIR}/exabgp-${VERSION}
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
 
 USE_TOOLS+=	perl:run
 
-DEPENDS+=	${PYPKGPREFIX}-ipaddr>=0:../../devel/py-ipaddr
-DEPENDS+=	${PYPKGPREFIX}-setuptools-[0-9]*:../../devel/py-setuptools
+REPLACE_PERL+=		etc/exabgp/run/dynamic-1.pl
+REPLACE_PERL+=		etc/exabgp/run/watchdog-1.pl
 
-REPLACE_PERL+=		etc/exabgp/processes/dynamic-1.pl
-REPLACE_PERL+=		etc/exabgp/processes/watchdog-1.pl
+REPLACE_PYTHON+=	etc/exabgp/run/*.run
+REPLACE_PYTHON+=	etc/exabgp/run/*.py
+REPLACE_PYTHON+=	etc/exabgp/example-api-program.run
 
-REPLACE_PYTHON+=	etc/exabgp/processes/healthcheck.py
-REPLACE_PYTHON+=	etc/exabgp/processes/read-write.py
-REPLACE_PYTHON+=	etc/exabgp/processes/stderr-1.py
-REPLACE_PYTHON+=	etc/exabgp/processes/syslog-1.py
-REPLACE_PYTHON+=	etc/exabgp/processes/tcp-server
-REPLACE_PYTHON+=	lib/exabgp/application/bmp.py
-REPLACE_PYTHON+=	lib/exabgp/application/cli.py
-REPLACE_PYTHON+=	lib/exabgp/application/netlink.py
-REPLACE_PYTHON+=	lib/exabgp/netlink/old.py
-REPLACE_PYTHON+=	lib/exabgp/netlink/route.py
-REPLACE_PYTHON+=	lib/exabgp/reactor/api/encoding.py
+CHECK_PORTABILITY_SKIP+=	dev/release/google
 
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # not yet ported as of 3.2.19
-
-USE_LANGUAGES=  # none
+USE_LANGUAGES=	# none
 
 INSTALLATION_DIRS+=	share/exabgp bin
 INSTALLATION_DIRS+=	${PKGMANDIR}/man1 ${PKGMANDIR}/man5
 
 pre-install:
-	find ${WRKDIR} -name "*.orig" | xargs rm -f
+	${FIND} ${WRKDIR} -name "*.orig" | xargs ${RM} -f
 
 post-install:
 	${INSTALL_MAN} ${WRKSRC}/doc/man/exabgp.1 \
@@ -52,7 +36,9 @@ post-install:
 	${INSTALL_MAN} ${WRKSRC}/doc/man/exabgp.conf.5 \
 		${DESTDIR}${PREFIX}/${PKGMANDIR}/man5
 
-.include "../../lang/python/distutils.mk"
+TEST_ENV+=	PYTHONPATH=${WRKSRC}/build/lib
+
+.include "../../lang/python/wheel.mk"
 .include "../../lang/python/application.mk"
 .include "../../lang/python/pyversion.mk"
 .include "../../mk/bsd.pkg.mk"

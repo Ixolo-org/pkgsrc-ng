@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.58 2016/03/05 11:29:21 jperkin Exp $
+# $NetBSD: Makefile,v 1.96 2026/09/02 19:04:15 wiz Exp $
 #
 
-DISTNAME=	honeyd-1.5b
-PKGREVISION=	37
+DISTNAME=	honeyd-1.5c
+PKGREVISION=	23
 CATEGORIES=	security net
-MASTER_SITES=	http://www.citi.umich.edu/u/provos/honeyd/
+MASTER_SITES=	https://www.honeyd.org/uploads/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.honeyd.org/
+HOMEPAGE=	https://www.honeyd.org/
 COMMENT=	Small daemon that creates virtual hosts on a network
 LICENSE=	gnu-gpl-v2 # or later
 

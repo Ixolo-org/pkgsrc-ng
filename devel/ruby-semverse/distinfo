@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2022/08/26 11:30:22 taca Exp $
+
+BLAKE2s (semverse-3.0.2.gem) = a09dfb904334006bdce9b98d457ed4f70d312725337aa5569596bc4668c21e46
+SHA512 (semverse-3.0.2.gem) = 1f4fa18004b3c4a575e8b2d4f47dcc2d55c580eebb515eec0f8630f0f75f158e1ab614cc450ece3fa37513cba7c6f578a2f8f2e4b4a01f5fb42f13b3499409dc
+Size (semverse-3.0.2.gem) = 11264 bytes

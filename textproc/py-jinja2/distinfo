@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.10 2015/11/04 02:00:03 agc Exp $
+$NetBSD: distinfo,v 1.26 2025/03/06 08:08:52 adam Exp $
 
-SHA1 (Jinja2-2.7.3.tar.gz) = 25ab3881f0c1adfcf79053b58de829c5ae65d3ac
-RMD160 (Jinja2-2.7.3.tar.gz) = e84a4c27dfb4cdd58c4f9625fcc48b0851a2b5c9
-SHA512 (Jinja2-2.7.3.tar.gz) = 2810db2b52fe800e2a4a47ea41a07f997b1647a2b7ad05fe564f9d554d6a402283c84c4e2491e5dad8d22acd83d3ca420f0983ed2effc732f6d79600a846071b
-Size (Jinja2-2.7.3.tar.gz) = 378470 bytes
+BLAKE2s (jinja2-3.1.6.tar.gz) = ca27e79ba02b5a6692b896c08bb2d7cba8da70c376078bd80544eb6b0479a7fb
+SHA512 (jinja2-3.1.6.tar.gz) = bddd5e142f1462426c57b2efafdfafdfc6b66de257668707940896feae71eabdf19e0b6e34ef49b965153baf9b1eb59bb5a97349bb287ea0921dd2a751e967ab
+Size (jinja2-3.1.6.tar.gz) = 245115 bytes

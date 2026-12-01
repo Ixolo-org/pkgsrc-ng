@@ -1,4 +1,4 @@
-@comment $NetBSD: PLIST,v 1.2 2009/06/14 17:35:53 joerg Exp $
+@comment $NetBSD: PLIST,v 1.4 2022/12/22 15:22:14 wiz Exp $
 bin/busgen
 bin/capgen
 bin/cubegen
@@ -39,7 +39,3 @@ share/examples/fastcap/sphere3.neu
 share/examples/fastcap/testgen.sh
 share/examples/fastcap/testrun.sh
 share/examples/fastcap/via.neu
-share/doc/fastcap/mtt.ps
-share/doc/fastcap/tcad.ps
-share/doc/fastcap/ug.ps
-share/doc/fastcap/README.docs

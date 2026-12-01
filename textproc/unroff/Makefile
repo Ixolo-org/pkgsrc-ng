@@ -1,16 +1,15 @@
-# $NetBSD: Makefile,v 1.31 2012/10/25 06:57:05 asau Exp $
+# $NetBSD: Makefile,v 1.35 2026/08/04 20:29:18 wiz Exp $
 
 DISTNAME=		unroff-1.0
 PKGNAME=		unroff-1.0.2
 PKGREVISION=		1
 CATEGORIES=		textproc
-MASTER_SITES=		http://www-rn.informatik.uni-bremen.de/software/unroff/dist/
+#MASTER_SITES=		http://www-rn.informatik.uni-bremen.de/software/unroff/dist/
 
 PATCHFILES=		me-misc-patch misc-patch-2
-PATCH_DIST_STRIP=	-p1
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www-rn.informatik.uni-bremen.de/software/unroff/
+#HOMEPAGE=		https://www-rn.informatik.uni-bremen.de/software/unroff/
 COMMENT=		Programmable troff translator with backend for HTML
 
 DIST_SUBDIR=		unroff
@@ -34,6 +33,12 @@ do-install:
 	cd ${WRKSRC} && ${INSTALL_DATA} doc/manual.ms ${DESTDIR}${LIBDIR}/doc
 	cd ${WRKSRC} && ${INSTALL_DATA} doc/tmac.hyper misc/sample.unroff ${DESTDIR}${LIBDIR}/misc
 	cd ${WRKSRC} && ${INSTALL_MAN} doc/*.1 ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../lang/elk/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

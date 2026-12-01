@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/02 23:31:43 agc Exp $
+$NetBSD: distinfo,v 1.6 2025/01/21 14:29:39 manu Exp $
 
-SHA1 (mrbs-1.4.11.tar.gz) = 154392261befaae2aa39ae7457283c17feb03ca1
-RMD160 (mrbs-1.4.11.tar.gz) = 37db5cddacb89eaa2622c914f4d5e3edee313a09
-SHA512 (mrbs-1.4.11.tar.gz) = 20e2859a5fd56f92ed8de86294198991c7d9f1f9d9a76011cab6dd5fe829c8baf6611e0370cd7437c8b443440d5f19b4325c5ebf136623ce075fe6bab2571906
-Size (mrbs-1.4.11.tar.gz) = 1081223 bytes
+BLAKE2s (mrbs-1.11.6.tar.gz) = 497a92a9b981e90cdb07180dd6d147cd27387d46d27417ae3a5c4650f5e933e1
+SHA512 (mrbs-1.11.6.tar.gz) = c0466fdc462a7aee8c91612b5d610375a0f72752fe20a9172f0e08ca3e58c4f35d5ac2508e84e0bdcd85148ee7d8ef5b5e75e68d0660396be75e94838ce46877
+Size (mrbs-1.11.6.tar.gz) = 8284048 bytes

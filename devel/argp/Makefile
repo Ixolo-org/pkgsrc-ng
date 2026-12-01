@@ -1,22 +1,18 @@
-# $NetBSD: Makefile,v 1.4 2012/10/31 11:16:37 asau Exp $
+# $NetBSD: Makefile,v 1.13 2026/06/26 06:15:09 wiz Exp $
 
-DISTNAME=	argp-standalone-1.3
-PKGNAME=	argp-1.3
+DISTNAME=	argp-standalone-1.5.0
+PKGNAME=	${DISTNAME:S/-standalone//}
 PKGREVISION=	1
 CATEGORIES=	devel
-MASTER_SITES=	http://www.lysator.liu.se/~nisse/misc/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=argp-standalone/}
+GITHUB_PROJECT=	argp-standalone
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.gnu.org/software/libc/manual/html_node/Argp.html
+HOMEPAGE=	https://github.com/argp-standalone/argp-standalone
 COMMENT=	Argument parsing function from glibc
+LICENSE=	gnu-lgpl-v2.1
 
-GNU_CONFIGURE=	yes
-USE_LIBTOOL=	yes
+FORCE_C_STD=	gnu99
 
-INSTALLATION_DIRS=	include lib
-
-do-install:
-	libtool --mode=install ${INSTALL_LIB} ${WRKSRC}/libargp.la ${DESTDIR}${PREFIX}/lib/
-	${INSTALL_DATA} ${WRKSRC}/argp.h ${DESTDIR}${PREFIX}/include/
-
+.include "../../devel/meson/build.mk"
 .include "../../mk/bsd.pkg.mk"

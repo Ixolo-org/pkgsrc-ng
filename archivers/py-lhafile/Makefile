@@ -1,20 +1,17 @@
-# $NetBSD: Makefile,v 1.1 2015/11/04 17:25:19 adam Exp $
+# $NetBSD: Makefile,v 1.8 2025/04/13 08:06:22 adam Exp $
 
-DISTNAME=	python-lhafile
-PKGNAME=	${PYPKGPREFIX}-${DISTNAME:S/python-//}-0.2.1
+DISTNAME=	lhafile-0.3.1
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
+PKGREVISION=	1
 CATEGORIES=	archivers python
-MASTER_SITES=	${MASTER_SITE_GITHUB:=FrodeSolheim/}
-GITHUB_PROJECT=	${DISTNAME}
-GITHUB_TAG=	a7341c16a2028bce547b6c06df8d455af29fcab6
-EXTRACT_SUFX=	.zip
+MASTER_SITES=	${MASTER_SITE_PYPI:=l/lhafile/}
 
 MAINTAINER=	adam@NetBSD.org
-HOMEPAGE=	http://fs-uae.net/
+HOMEPAGE=	https://github.com/FrodeSolheim/python-lhafile
 COMMENT=	LHA(.lzh) file extract interface
 LICENSE=	modified-bsd
 
-USE_LANGUAGES=		c
-PYDISTUTILSPKG=		yes
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
 
-.include "../../lang/python/extension.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

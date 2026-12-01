@@ -1,6 +1,6 @@
-$NetBSD: distinfo,v 1.8 2016/09/07 13:56:24 adam Exp $
+$NetBSD: distinfo,v 1.13 2023/10/10 16:24:44 adam Exp $
 
-SHA1 (django-sekizai-0.10.0.tar.gz) = d3d741d6208246d9fe30d4067acef31834ab6b67
-RMD160 (django-sekizai-0.10.0.tar.gz) = 1cff7a00ad3529a7ade33d6aa38405b0d761205a
-SHA512 (django-sekizai-0.10.0.tar.gz) = f7e336fce652094394aa3d3f94f53dae0eb80bb3cc7715013f1c8d227b9f36b97746f572a8c5bfe278e41d73783b7a978f86967ec23a7a423f1c014d658347c2
-Size (django-sekizai-0.10.0.tar.gz) = 18731 bytes
+BLAKE2s (django-sekizai-4.1.0.tar.gz) = bb7b49d54b22be51c11e695c826967e1b7da48132c9a1fcedc1bcefeaf5eadfe
+SHA512 (django-sekizai-4.1.0.tar.gz) = cc4a3523d9be4d72c6ead38f62f7792c465ff22d784aca6241b297f67907aa6eec82d1195242404598aefd177fd630d694ebf8fd792d5218e5dda2bc2de86dab
+Size (django-sekizai-4.1.0.tar.gz) = 14591 bytes
+SHA1 (patch-setup.py) = 72b759dd6a16883c119741479d2db5f861c82fec

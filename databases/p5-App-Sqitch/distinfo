@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.9 2016/07/28 12:40:58 wen Exp $
+$NetBSD: distinfo,v 1.28 2026/01/13 17:02:48 schmonz Exp $
 
-SHA1 (App-Sqitch-0.9995.tar.gz) = 59c2062229b37c91969a2f02597669e2868eaf0e
-RMD160 (App-Sqitch-0.9995.tar.gz) = 0897acf76bda2724bf695eda772b532801c9169f
-SHA512 (App-Sqitch-0.9995.tar.gz) = 15681566b321fc3f7cd0d4aac817bac69cabae4655cdaff862e85dcc80db771adf512ad354f21102e8a760bc8b54d306050c9bfbcca34bf243ab6af7e497b9f3
-Size (App-Sqitch-0.9995.tar.gz) = 476617 bytes
+BLAKE2s (App-Sqitch-v1.6.1.tar.gz) = 8f814ed7478fcc9b05a78e9ed9db0d97c4765052ee5b355c2dfecf9518b02537
+SHA512 (App-Sqitch-v1.6.1.tar.gz) = ae254d93ef6bd9d4cef0d365d4ca209fdd358a27e21109caef550a9345bc028cab2d8372c7e0622d8ab7adb3c8367a7d3e1fdb47df24ca2df9106c231f376ba7
+Size (App-Sqitch-v1.6.1.tar.gz) = 686528 bytes

@@ -1,0 +1,6 @@
+$NetBSD: distinfo,v 1.8 2024/09/15 09:43:42 adam Exp $
+
+BLAKE2s (google_i18n_address-3.1.1.tar.gz) = aa03dfe3df356446fb626a3d555de6cdd68756f78a7fabf8867f2ee4f1d12bf8
+SHA512 (google_i18n_address-3.1.1.tar.gz) = 841aeebab372ea3a351006bc24a194bc40cacdcc6a897d8b920852a94de70a61980d9cbd323eeb1b5d3ffcdcc37d4e0beaf0ee4a0276463b2773d33ef8b00296
+Size (google_i18n_address-3.1.1.tar.gz) = 721615 bytes
+SHA1 (patch-pyproject.toml) = b95e3c683d912bc041157d37cd48bbcaf71cdcf2

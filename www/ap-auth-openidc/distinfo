@@ -1,0 +1,6 @@
+$NetBSD: distinfo,v 1.4 2026/06/13 10:51:14 markd Exp $
+
+BLAKE2s (mod_auth_openidc-2.4.19.3.tar.gz) = 4c409c3d3d186e41a9fae5c42b0c8c265a18e68c170485a3ce82a74887255f59
+SHA512 (mod_auth_openidc-2.4.19.3.tar.gz) = 4e61941055c4d04a294eb29856a1b11fd38c61669250311f4941b300654e58d36380c77475de36f6c150ada4017d41350edf109d0a2d9101d6e8203e1a8bb1e0
+Size (mod_auth_openidc-2.4.19.3.tar.gz) = 855838 bytes
+SHA1 (patch-configure) = ed00826cc407c4fcb98c13ef24ce230f27002349

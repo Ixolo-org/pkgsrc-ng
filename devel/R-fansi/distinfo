@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2026/01/04 00:39:17 mef Exp $
+
+BLAKE2s (R/fansi_1.0.7.tar.gz) = ca11fa8694fe01372239ea28272bc91f5b4d9bf04b96bfabac0f82481fa0be6e
+SHA512 (R/fansi_1.0.7.tar.gz) = ab1447372c00bfbfd30dd4be9cdb70d9252587a0eef302814c574a6f684f8173304b4f8021083e8155cffc066388db301ee9eda7519ed39dd8814398986503da
+Size (R/fansi_1.0.7.tar.gz) = 685932 bytes

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.10 2016/03/06 15:45:44 bsiegert Exp $
+$NetBSD: distinfo,v 1.18 2022/03/20 09:32:03 wen Exp $
 
-SHA1 (Net-Amazon-S3-0.80.tar.gz) = 9277713c58207fcfcde5614493c8f4c1c2625b43
-RMD160 (Net-Amazon-S3-0.80.tar.gz) = 279e67388fa7ef9a3d532df32d67f03c68ae24fa
-SHA512 (Net-Amazon-S3-0.80.tar.gz) = 0a6a60e9c227e5646c21585b90c6d2cc437cb7c898cc69b8d4165ee426b9b22e14c94c5c95cffcbfc4b1f310a910dbcd2a03eba06d0eb86192d25458856ed254
-Size (Net-Amazon-S3-0.80.tar.gz) = 60202 bytes
+BLAKE2s (Net-Amazon-S3-0.99.tar.gz) = a2b5f49ced91bb35cdcca47a13833a734f02f891aa1219eefb89d59490540139
+SHA512 (Net-Amazon-S3-0.99.tar.gz) = d48359730477a1ee08159ba0d16ebb3a3bbc15d891304915cdb479a3f7ff8358cb5240f4d018a515be9c5fd91b46d0a643ed4f305670593f079e5011a1b34e4f
+Size (Net-Amazon-S3-0.99.tar.gz) = 133057 bytes

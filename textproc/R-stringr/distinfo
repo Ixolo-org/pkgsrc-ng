@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.3 2016/01/01 13:38:34 wen Exp $
+$NetBSD: distinfo,v 1.10 2025/01/04 00:39:28 mef Exp $
 
-SHA1 (R/stringr_1.0.0.tar.gz) = 1b135f1084752c3a094243f151e197a1dc0149f7
-RMD160 (R/stringr_1.0.0.tar.gz) = 7909d4d85f6990bd07ac415ff74dfcaab019e469
-SHA512 (R/stringr_1.0.0.tar.gz) = 51696fe4d312e9bd30f18cc9ccf137493c2b88800599d623a878450f2fa88172c0d2c7d42a97dd1d696eb1ba4ad7b249a65238166024a3330b77f70969717002
-Size (R/stringr_1.0.0.tar.gz) = 34880 bytes
+BLAKE2s (R/stringr_1.5.1.tar.gz) = b8d5ae3526fc04a4201dcf3d032f114f70bee65ecb255f35aa0a2b2ef500b150
+SHA512 (R/stringr_1.5.1.tar.gz) = de985ada08e9095cd264b86bd5bda1ae416822c4a808a271ed8994c44b85f0edaf204f0de94fc51abfbafa0e9b2ca4116d7fb97133fe96885dbf812565db326e
+Size (R/stringr_1.5.1.tar.gz) = 176599 bytes

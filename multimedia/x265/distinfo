@@ -1,6 +1,14 @@
-$NetBSD: distinfo,v 1.12 2016/08/21 11:42:02 adam Exp $
+$NetBSD: distinfo,v 1.46 2026/06/27 22:53:56 he Exp $
 
-SHA1 (x265_2.0.tar.gz) = 358d7208a071c811d72fc100890ac86b0fde1255
-RMD160 (x265_2.0.tar.gz) = 5cc519463d3bdb2ce79b0c2f96b4369e7958d13c
-SHA512 (x265_2.0.tar.gz) = 4262a32cf9a34c494770c7917fbaba88e8211c332a91932f4cd096ce25394979e1d43ae641be0aa480af1d0580e842ca70f58005dd41361b78dfd25870035a1e
-Size (x265_2.0.tar.gz) = 1028299 bytes
+BLAKE2s (x265_4.2.tar.gz) = cb25b083232b66c93aa916ed714ff3f91a05473b58638179e8c504dcdc7ef5d0
+SHA512 (x265_4.2.tar.gz) = 0c4ded0388b79ecdfe28b7f48da095ecb12a7e1fc7cd92f8d35a850087de562081582de69846a7d64e03889d6b8da620b5fa084dac3ab8734a05552f68bf8623
+Size (x265_4.2.tar.gz) = 1833442 bytes
+SHA1 (patch-CMakeLists.txt) = 26e5380e59c3fa3c44f766049d1172463d8e66dc
+SHA1 (patch-common_common.h) = eece838c76a1f199af29de88d9fc5c5a7a7243c0
+SHA1 (patch-common_cpu.cpp) = 9848fdb3664f3403f4c0c540fe77a41b4accb5ea
+SHA1 (patch-common_cpu.h) = 000f9b6e40a459db4e3428730c8a9f5eeb6d9449
+SHA1 (patch-common_quant.cpp) = 648e21479e7af9007e5aca1db86a7f1de50047ea
+SHA1 (patch-common_threading.h) = f25b8f99d5dc3c69bca67519f558eaef61042154
+SHA1 (patch-common_version.cpp) = b7deaf67279a391e79e1820078bfd248fb66759a
+SHA1 (patch-encoder_analysis.cpp) = c9661f34f73b03055273331065052f1f6bb41507
+SHA1 (patch-encoder_encoder.cpp) = 7305a5b065d02eb5f3824b1af1ab4a85a14cb4c4

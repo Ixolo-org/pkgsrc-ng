@@ -1,4 +1,4 @@
-#	$NetBSD: pbulk-index.mk,v 1.22 2016/09/08 15:19:18 joerg Exp $
+#	$NetBSD: pbulk-index.mk,v 1.31 2026/03/17 09:35:48 jperkin Exp $
 
 # This Makefile fragment is included by bsd.pkg.mk and provides all
 # variables and targets related to the parallel bulk build
@@ -16,7 +16,7 @@
 #	_PBULK_MULTI_VAR.foo forces a specific version
 #	_PBULK_MULTI_DEFAULT.foo contains the default value
 
-_PBULK_MULTI?=	apache lua mysql php postgresql python ruby
+_PBULK_MULTI?=	apache lua mysql php postgresql python rails ruby
 
 _PBULK_MULTI_LIST.apache=	PKG_APACHE_ACCEPTED
 _PBULK_MULTI_VAR.apache=	PKG_APACHE
@@ -41,6 +41,10 @@ _PBULK_MULTI_DEFAULT.postgresql=	PGSQL_VERSION_DEFAULT
 _PBULK_MULTI_LIST.python=	_PYTHON_VERSIONS_ACCEPTED
 _PBULK_MULTI_VAR.python=	PYTHON_VERSION_REQD
 _PBULK_MULTI_DEFAULT.python=	PYTHON_VERSION_DEFAULT
+
+_PBULK_MULTI_LIST.rails=	RUBY_RAILS_ACCEPTED
+_PBULK_MULTI_VAR.rails=		RUBY_RAILS_REQD
+_PBULK_MULTI_DEFAULT.rails=	RUBY_RAILS_DEFAULT
 
 _PBULK_MULTI_LIST.ruby=		_RUBY_VERSIONS_ACCEPTED
 _PBULK_MULTI_VAR.ruby=		RUBY_VERSION_REQD
@@ -75,15 +79,10 @@ _PBULK_SORTED_LIST.${_t}:= \
 pbulk-index: pbulk-index-item
 .else
 #
-# Use an ODE for loop to compute the carthesian product of
+# Use an ODE for loop to compute the Cartesian product of
 # the support settings.  This expands to something like
 #
-#	for apache in apache22 apache24; do \
-#		_PBULK_MULTI_VALUE.apache=$apache; \
-#		export _PBULK_MULTI_VALUE.apache; \
-#		PKG_APACHE=$apache; \
-#		export PKG_APACHE; \
-#		for php in 4 5; do \
+#	for php in 4 5; do \
 #		_PBULK_MULTI_VALUE.php=$php; \
 #		export _PBULK_MULTI_VALUE.php; \
 #		PHP_VERSION_REQD=$php; \
@@ -104,25 +103,43 @@ pbulk-index:
 		${_PBULK_MULTI_NEEDED:@._t.@;done@}
 .endif
 
+_PBULK_SCAN_DEPENDS=	${.MAKE.MAKEFILES}
+
+.if defined(PBULK_CACHE_DIRECTORY)
+_PBULK_SCAN_DEPENDS:=	${_PBULK_SCAN_DEPENDS:N${PBULK_CACHE_DIRECTORY}/*}
+.endif
+
+.if defined(SCAN_DEPENDS_SKIP)
+.  for _dir_ in ${SCAN_DEPENDS_SKIP}
+_PBULK_SCAN_DEPENDS:=	${_PBULK_SCAN_DEPENDS:N${_dir_}}
+.  endfor
+.endif
+
 pbulk-index-item:
-	@echo "PKGNAME="${PKGNAME:Q}
-	@echo "ALL_DEPENDS="${_ALL_DEPENDS:Q}
-	@echo "PKG_SKIP_REASON="${PKG_SKIP_REASON:Q}
-	@echo "PKG_FAIL_REASON="${PKG_FAIL_REASON:Q}
-	@echo "NO_BIN_ON_FTP="${NO_BIN_ON_FTP:Q}
-	@echo "RESTRICTED="${RESTRICTED:Q}
-	@echo "CATEGORIES="${CATEGORIES:Q}
-	@echo "MAINTAINER="${MAINTAINER:Q}
-	@echo "USE_DESTDIR="${_USE_DESTDIR:Q}
-	@echo "BOOTSTRAP_PKG="${BOOTSTRAP_PKG}
-	@echo "USERGROUP_PHASE="${USERGROUP_PHASE:Q}
-	@echo "SCAN_DEPENDS="${.MAKE.MAKEFILES:Q}
+	${RUN} { \
+		echo "PKGNAME="${PKGNAME:Q}; \
+		echo "ALL_DEPENDS="${_ALL_DEPENDS:Q}; \
+		echo "PKG_SKIP_REASON="${PKG_SKIP_REASON:Q}; \
+		echo "PKG_FAIL_REASON="${PKG_FAIL_REASON:Q}; \
+		echo "NO_BIN_ON_FTP="${NO_BIN_ON_FTP:Q}; \
+		echo "RESTRICTED="${RESTRICTED:Q}; \
+		echo "CATEGORIES="${CATEGORIES:Q}; \
+		echo "MAINTAINER="${MAINTAINER:Q}; \
+		echo "USE_DESTDIR="${_USE_DESTDIR:Q}; \
+		echo "BOOTSTRAP_PKG="${BOOTSTRAP_PKG}; \
+		echo "USERGROUP_PHASE="${USERGROUP_PHASE:Q}; \
+		echo "SCAN_DEPENDS="${_PBULK_SCAN_DEPENDS:O:u:Q}; \
+		[ -z ${MAKE_JOBS_SAFE:Q} ] || echo "MAKE_JOBS_SAFE="${MAKE_JOBS_SAFE:Q}; \
+		[ -z ${PBULK_WEIGHT:Q} ] || echo "PBULK_WEIGHT="${PBULK_WEIGHT:Q}; \
+	}
 .if defined(_PBULK_MULTI_NEEDED)
-	@printf "MULTI_VERSION="
-.for _t in ${_PBULK_MULTI_NEEDED}
-	@printf " %s=%s" ${_PBULK_MULTI_VAR.${_t}:Q} ${_PBULK_MULTI_VALUE_${_t}:Q}
-.endfor
-	@printf "\n"
+	${RUN} { \
+		printf "MULTI_VERSION="; \
+		${_PBULK_MULTI_NEEDED:@_t@ \
+			printf " %s=%s" ${_PBULK_MULTI_VAR.${_t}:Q} ${_PBULK_MULTI_VALUE_${_t}:Q}; \
+		@} \
+		printf "\n"; \
+	}
 .endif
 
 pbulk-save-wrkdir:

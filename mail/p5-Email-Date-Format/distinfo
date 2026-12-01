@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/03 23:27:12 agc Exp $
+$NetBSD: distinfo,v 1.8 2023/01/27 00:15:05 wen Exp $
 
-SHA1 (Email-Date-Format-1.005.tar.gz) = 77c43a69cfe96a2258da083c88a7aae6d68ebbd9
-RMD160 (Email-Date-Format-1.005.tar.gz) = 019fab73c93e48bf4763e6d6acdec779bc5f16e6
-SHA512 (Email-Date-Format-1.005.tar.gz) = 23daefa45874211f053d05ac3c3f3c7c3a86d9b623fdcec3bd9f6f7b4c8e5ad1ac8038146bdc85cc950b21b43b0ad843f8a52ad2183d868d3a62ea96292e34ca
-Size (Email-Date-Format-1.005.tar.gz) = 14324 bytes
+BLAKE2s (Email-Date-Format-1.008.tar.gz) = a6a1354e70d01eea8fc3244a7141257fdba32002e92f9283ddfaa3bc8efd065a
+SHA512 (Email-Date-Format-1.008.tar.gz) = 24c97cd3b739c2f3c298b9ec168c4614bb71b13a0106f351990443cc86506e4e121f9c647bde6f08080a876f36adeb3fcef566d87ded9bddcbec6f3191f508be
+Size (Email-Date-Format-1.008.tar.gz) = 17284 bytes

@@ -1,13 +1,14 @@
-# $NetBSD: Makefile,v 1.13 2016/08/01 12:35:58 mef Exp $
+# $NetBSD: Makefile,v 1.25 2026/07/16 19:04:25 wiz Exp $
 #
 
-DISTNAME=	Net-DBus-1.1.0
+DISTNAME=	Net-DBus-1.2.0
 PKGNAME=	p5-${DISTNAME}
+PKGREVISION=	7
 CATEGORIES=	net perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Net/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Net-DBus/
+HOMEPAGE=	https://metacpan.org/release/Net-DBus
 COMMENT=	Perl extension for the DBus message system
 LICENSE=	${PERL5_LICENSE}
 

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.66 2026/06/30 20:29:58 adam Exp $
+
+BLAKE2s (xmlschema-4.3.2.tar.gz) = b169830766d634b512702e783445910750038df8343e963c01e794daf5b6803e
+SHA512 (xmlschema-4.3.2.tar.gz) = fe85d46a371a7014a6e9f39d77f686801a601455da1cfb8ac719cab8da639dbc77338d22d0a687d1219f9863df79afffbeb12c2100529e731e443e347668e584
+Size (xmlschema-4.3.2.tar.gz) = 682724 bytes

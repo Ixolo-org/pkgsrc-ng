@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2016/09/20 12:37:25 markd Exp $
+$NetBSD: distinfo,v 1.4 2021/10/26 10:47:16 nia Exp $
 
-SHA1 (tex-texdraw-31894/texdraw.tar.xz) = 370a66d41d0279d84a1e321dc73c0d557bb62bc6
-RMD160 (tex-texdraw-31894/texdraw.tar.xz) = 4c54b455af10fd81066df98274b1d31acd3e96de
-SHA512 (tex-texdraw-31894/texdraw.tar.xz) = f2363bdd0f0f20851771ebb10606d23505bb8b898c227a22f7baea2f410fb9ad3aef75ccec923f7e2c0794e65032b511dd8ee65618792dccbae21cc8af11f1fa
-Size (tex-texdraw-31894/texdraw.tar.xz) = 18200 bytes
+BLAKE2s (tex-texdraw-51030/texdraw.tar.xz) = 1f909d9eb8280c04006a135452deba709246b858389c91bb88b7f7188c1dba8d
+SHA512 (tex-texdraw-51030/texdraw.tar.xz) = 30cc546b259f93bec3f5d3efea5e73cdf7e34f9f76cac8946d82fff3123abb6f5bc7c70c48987bab24e154c56f6145fef0680b416e7cf2aaa79f5aa673600f59
+Size (tex-texdraw-51030/texdraw.tar.xz) = 15548 bytes

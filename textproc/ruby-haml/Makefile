@@ -1,14 +1,18 @@
-# $NetBSD: Makefile,v 1.17 2015/09/13 15:18:07 taca Exp $
+# $NetBSD: Makefile,v 1.34 2026/09/06 15:58:09 taca Exp $
 
-DISTNAME=	haml-4.0.7
+DISTNAME=	haml-7.5.1
 CATEGORIES=	textproc
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://haml.info/
+HOMEPAGE=	https://haml.info/
 COMMENT=	XHTML & CSS markup language & template engine
 LICENSE=	mit
 
+DEPENDS+=	${RUBY_PKGPREFIX}-temple>=0.8.2:../../textproc/ruby-temple
+DEPENDS+=	${RUBY_PKGPREFIX}-thor>=0:../../devel/ruby-thor
 DEPENDS+=	${RUBY_PKGPREFIX}-tilt>=0:../../textproc/ruby-tilt
+
+USE_LANGUAGES=	# none
 
 RUBYGEM_OPTIONS+=	--format-executable
 

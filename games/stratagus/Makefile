@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.34 2016/02/25 13:19:47 jperkin Exp $
+# $NetBSD: Makefile,v 1.41 2026/08/04 20:28:57 wiz Exp $
 #
 
 DISTNAME=		stratagus-2.1-src
 PKGNAME=		${DISTNAME:S/-src//}
-PKGREVISION=		21
+PKGREVISION=		24
 CATEGORIES=		games
 MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=stratagus/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://stratagus.sourceforge.net/
+HOMEPAGE=		https://stratagus.sourceforge.net/
 COMMENT=		Real-time strategy engine
 
 MAKE_JOBS_SAFE=		no
@@ -36,6 +36,12 @@ do-install:
 	${INSTALL_DATA} ${WRKSRC}/doc/*.* ${DESTDIR}${PREFIX}/share/doc/stratagus
 	${INSTALL_DATA} ${WRKSRC}/doc/graphics/* \
 		${DESTDIR}${PREFIX}/share/doc/stratagus/graphics
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../archivers/bzip2/buildlink3.mk"
 .include "../../audio/flac/buildlink3.mk"

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2024/12/01 12:55:51 gdt Exp $
+
+BLAKE2s (ocaml-safepass-3.1.tar.gz) = c457f2e1ffd3f3a0900c889f3d4b2f798eaf8996767cca9fdec6c844044a49fd
+SHA512 (ocaml-safepass-3.1.tar.gz) = 87eef5f9c39067c9581cca56cdc7dec7d3e412c8ec0474a7dc6150ef9dc76aebfd791cfc3dc0256a887fa24f78be9c82d452743f1152b1635fbc555487c50327
+Size (ocaml-safepass-3.1.tar.gz) = 28480 bytes

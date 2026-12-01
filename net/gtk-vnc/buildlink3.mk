@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.31 2016/09/19 13:04:18 wiz Exp $
+# $NetBSD: buildlink3.mk,v 1.83 2026/09/02 19:03:55 wiz Exp $
 
 BUILDLINK_TREE+=	gtk-vnc
 
@@ -6,17 +6,23 @@ BUILDLINK_TREE+=	gtk-vnc
 GTK_VNC_BUILDLINK3_MK:=
 
 BUILDLINK_API_DEPENDS.gtk-vnc+=	gtk-vnc>=0.5.1
-BUILDLINK_ABI_DEPENDS.gtk-vnc+=	gtk-vnc>=0.5.2nb14
+BUILDLINK_ABI_DEPENDS.gtk-vnc+=	gtk-vnc>=1.3.1nb22
 BUILDLINK_PKGSRCDIR.gtk-vnc?=	../../net/gtk-vnc
 
 pkgbase := gtk-vnc
 .include "../../mk/pkg-build-options.mk"
-.if !empty(PKG_BUILD_OPTIONS.gtk-vnc:Mvnc-sasl)
+.if ${PKG_BUILD_OPTIONS.gtk-vnc:Msasl}
 .include "../../security/cyrus-sasl/buildlink3.mk"
 .endif
 
+.if ${PKG_BUILD_OPTIONS.gtk-vnc:Mpulseaudio}
+.include "../../audio/pulseaudio/buildlink3.mk"
+.endif
+
 .include "../../devel/glib2/buildlink3.mk"
+BUILDLINK_API_DEPENDS.zlib+=	zlib>=1.2.11
 .include "../../devel/zlib/buildlink3.mk"
+.include "../../security/libgcrypt/buildlink3.mk"
 .include "../../security/gnutls/buildlink3.mk"
 .include "../../x11/gtk3/buildlink3.mk"
 .endif # GTK_VNC_BUILDLINK3_MK

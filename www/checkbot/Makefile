@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.38 2016/07/09 06:39:11 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.49 2026/07/16 19:05:40 wiz Exp $
 
-DISTNAME=	checkbot-1.79
-PKGREVISION=	9
+DISTNAME=	checkbot-1.80
+PKGREVISION=	7
 CATEGORIES=	www net perl5
 MASTER_SITES=	http://degraaff.org/checkbot/
 
 MAINTAINER=	abs@NetBSD.org
-HOMEPAGE=	http://degraaff.org/checkbot/
+HOMEPAGE=	https://degraaff.org/checkbot/
 COMMENT=	Verify links on a set of HTML pages
 
 DEPENDS+=	p5-MailTools>=1.03:../../mail/p5-MailTools

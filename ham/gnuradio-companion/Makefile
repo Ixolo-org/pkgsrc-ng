@@ -1,32 +1,24 @@
-# $NetBSD: Makefile,v 1.10 2016/08/03 10:22:58 adam Exp $
+# $NetBSD: Makefile,v 1.107 2026/09/02 19:02:59 wiz Exp $
 
 PKGNAME=	gnuradio-companion-${VERSION}
-PKGREVISION=	1
+PKGREVISION=	14
 COMMENT=	User interface entry of GNU Radio
-
-#CONF_FILES+=	${EGDIR}/grc.conf	${PKG_SYSCONFDIR}/grc.conf
 
 DEPENDS+=	${PYPKGPREFIX}-lxml-[0-9]*:../../textproc/py-lxml
 DEPENDS+=	xdg-utils-[0-9]*:../../misc/xdg-utils
+
 REPLACE_BASH=	grc/scripts/freedesktop/grc_setup_freedesktop.in
 
-.include	"../../ham/gnuradio-core/Makefile.common"
-.include	"../../ham/gnuradio-core/Nocore.mk"
+.include "../../ham/gnuradio-core/Makefile.common"
 
-# gnuradio-companion
-CMAKE_ARGS+=	-DENABLE_DEFAULT=OFF
-CMAKE_ARGS+=	-DENABLE_GRC=ON
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_GRC=ON
 
-.include	"../../x11/py-gtk2/buildlink3.mk"
-.include	"../../mk/bsd.pkg.mk"
+ICON_THEMES=	yes
 
-# -- Configuring gnuradio-companion support...
-# --   Dependency ENABLE_GNURADIO_RUNTIME = ON
-# --   Dependency ENABLE_PYTHON = ON
-# --   Dependency PYTHON_MIN_VER_FOUND = TRUE
-# --   Dependency CHEETAH_FOUND = TRUE
-# --   Dependency LXML_FOUND = TRUE
-# --   Dependency PYGTK_FOUND = TRUE
-# --   Dependency NUMPY_FOUND = TRUE
-# --   Enabling gnuradio-companion support.
-# --   Override with -DENABLE_GRC=ON/OFF
+REPLACE_PYTHON+=	grc/blocks/variable_struct.block.yml.py
+REPLACE_PYTHON+=	grc/main.py
+
+.include "../../graphics/hicolor-icon-theme/buildlink3.mk"
+.include "../../graphics/gnome-icon-theme/buildlink3.mk"
+.include "../../ham/gnuradio-core/buildlink3.mk"
+.include "../../mk/bsd.pkg.mk"

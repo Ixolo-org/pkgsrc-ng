@@ -1,4 +1,4 @@
-@comment $NetBSD: PLIST,v 1.1 2016/05/26 08:29:04 markd Exp $
+@comment $NetBSD: PLIST,v 1.8 2023/07/29 01:50:34 markd Exp $
 include/KF5/KBookmarks/KBookmark
 include/KF5/KBookmarks/KBookmarkAction
 include/KF5/KBookmarks/KBookmarkActionInterface
@@ -26,8 +26,8 @@ include/KF5/KBookmarks/kbookmarkmanager.h
 include/KF5/KBookmarks/kbookmarkmenu.h
 include/KF5/KBookmarks/kbookmarkowner.h
 include/KF5/KBookmarks/kbookmarks_export.h
+include/KF5/KBookmarks/kbookmarks_version.h
 include/KF5/KBookmarks/konqbookmarkmenu.h
-include/KF5/kbookmarks_version.h
 lib/cmake/KF5Bookmarks/KF5BookmarksConfig.cmake
 lib/cmake/KF5Bookmarks/KF5BookmarksConfigVersion.cmake
 lib/cmake/KF5Bookmarks/KF5BookmarksTargets-noconfig.cmake
@@ -38,7 +38,7 @@ lib/libKF5Bookmarks.so.${PKGVERSION}
 qt5/mkspecs/modules/qt_KBookmarks.pri
 share/locale/af/LC_MESSAGES/kbookmarks5_qt.qm
 share/locale/ar/LC_MESSAGES/kbookmarks5_qt.qm
-share/locale/ast/LC_MESSAGES/kbookmarks5_qt.qm
+share/locale/az/LC_MESSAGES/kbookmarks5_qt.qm
 share/locale/be/LC_MESSAGES/kbookmarks5_qt.qm
 share/locale/be@latin/LC_MESSAGES/kbookmarks5_qt.qm
 share/locale/bg/LC_MESSAGES/kbookmarks5_qt.qm
@@ -72,9 +72,11 @@ share/locale/hr/LC_MESSAGES/kbookmarks5_qt.qm
 share/locale/hsb/LC_MESSAGES/kbookmarks5_qt.qm
 share/locale/hu/LC_MESSAGES/kbookmarks5_qt.qm
 share/locale/ia/LC_MESSAGES/kbookmarks5_qt.qm
+share/locale/id/LC_MESSAGES/kbookmarks5_qt.qm
 share/locale/is/LC_MESSAGES/kbookmarks5_qt.qm
 share/locale/it/LC_MESSAGES/kbookmarks5_qt.qm
 share/locale/ja/LC_MESSAGES/kbookmarks5_qt.qm
+share/locale/ka/LC_MESSAGES/kbookmarks5_qt.qm
 share/locale/kk/LC_MESSAGES/kbookmarks5_qt.qm
 share/locale/km/LC_MESSAGES/kbookmarks5_qt.qm
 share/locale/ko/LC_MESSAGES/kbookmarks5_qt.qm
@@ -120,3 +122,5 @@ share/locale/wa/LC_MESSAGES/kbookmarks5_qt.qm
 share/locale/xh/LC_MESSAGES/kbookmarks5_qt.qm
 share/locale/zh_CN/LC_MESSAGES/kbookmarks5_qt.qm
 share/locale/zh_TW/LC_MESSAGES/kbookmarks5_qt.qm
+share/qlogging-categories5/kbookmarks.categories
+share/qlogging-categories5/kbookmarks.renamecategories

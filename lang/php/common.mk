@@ -1,7 +1,11 @@
-# $NetBSD: common.mk,v 1.5 2016/09/11 17:14:46 taca Exp $
+# $NetBSD: common.mk,v 1.16 2026/01/08 14:34:35 taca Exp $
+# used by lang/pear/Makefile
 # used by lang/php56/Makefile.common
-# used by lang/php70/Makefile.common
-# used by lang/php71/Makefile.common
+# used by lang/php74/Makefile.common
+# used by lang/php82/Makefile.common
+# used by lang/php83/Makefile.common
+# used by lang/php84/Makefile.common
+# used by lang/php85/Makefile.common
 # 
 .if !defined(PHPCOMMON_MK)
 PHPCOMMON_MK=	defined
@@ -9,17 +13,14 @@ PHPCOMMON_MK=	defined
 DISTNAME?=		php-${PHP_VERSION}
 
 .if !defined(PECL_VERSION)
-MASTER_SITES?=		http://www.php.net/distributions/ \
-			http://uk.php.net/distributions/ \
-			http://de.php.net/distributions/ \
-			http://us.php.net/distributions/
-EXTRACT_SUFX?=		.tar.bz2
+MASTER_SITES?=		https://www.php.net/distributions/
+EXTRACT_SUFX?=		.tar.xz
 .endif
 
-HOMEPAGE?=		http://www.php.net/
-
-PLIST_SUBST+=		PHP_EXTENSION_DIR=${PHP_EXTENSION_DIR}
-PKG_SYSCONFVAR?=	php
+HOMEPAGE?=		https://www.php.net/
 
 .include "../../lang/php/phpversion.mk"
+
+PKG_SYSCONFSUBDIR?=	php/${PHP_API_VERS}
+
 .endif	# PHPCOMMON_MK

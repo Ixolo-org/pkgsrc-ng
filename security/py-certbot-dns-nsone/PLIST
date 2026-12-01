@@ -1,0 +1,23 @@
+@comment $NetBSD: PLIST,v 1.7 2025/04/28 09:02:35 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/entry_points.txt
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE.txt
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/certbot_dns_nsone/__init__.py
+${PYSITELIB}/certbot_dns_nsone/__init__.pyc
+${PYSITELIB}/certbot_dns_nsone/__init__.pyo
+${PYSITELIB}/certbot_dns_nsone/_internal/__init__.py
+${PYSITELIB}/certbot_dns_nsone/_internal/__init__.pyc
+${PYSITELIB}/certbot_dns_nsone/_internal/__init__.pyo
+${PYSITELIB}/certbot_dns_nsone/_internal/dns_nsone.py
+${PYSITELIB}/certbot_dns_nsone/_internal/dns_nsone.pyc
+${PYSITELIB}/certbot_dns_nsone/_internal/dns_nsone.pyo
+${PYSITELIB}/certbot_dns_nsone/_internal/tests/__init__.py
+${PYSITELIB}/certbot_dns_nsone/_internal/tests/__init__.pyc
+${PYSITELIB}/certbot_dns_nsone/_internal/tests/__init__.pyo
+${PYSITELIB}/certbot_dns_nsone/_internal/tests/dns_nsone_test.py
+${PYSITELIB}/certbot_dns_nsone/_internal/tests/dns_nsone_test.pyc
+${PYSITELIB}/certbot_dns_nsone/_internal/tests/dns_nsone_test.pyo
+${PYSITELIB}/certbot_dns_nsone/py.typed

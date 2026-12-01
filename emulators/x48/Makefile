@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.18 2013/07/11 13:15:57 wiz Exp $
+# $NetBSD: Makefile,v 1.20 2019/11/03 19:24:34 rillig Exp $
 
 DISTNAME=	x48-0.6.4
 PKGREVISION=	1
@@ -9,7 +9,7 @@ DISTFILES+=	sxrom-e.bz2 gxrom-r.bz2
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://x48.berlios.de/
+#HOMEPAGE=	http://x48.berlios.de/
 COMMENT=	HP48 emulator
 LICENSE=	gnu-gpl-v3
 
@@ -32,7 +32,7 @@ CONFIGURE_ARGS=	--disable-shm
 CPPFLAGS+=	-DHAVE_STDLIB
 CPPFLAGS+=	-DX11APPDEFS=\"${PREFIX}/${APPDEFS}\"
 
-SUBST_CLASSES=	fix-ad
+SUBST_CLASSES=		fix-ad
 SUBST_STAGE.fix-ad=	post-configure
 SUBST_MESSAGE.fix-ad=	Fix default rom path
 SUBST_FILES.fix-ad=	src/X48.ad

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2024/07/29 12:32:38 wen Exp $
+
+BLAKE2s (Algorithm-Backoff-0.010.tar.gz) = 26fd4d0f8372f5bc82d2307e44daac2ad5104e6ec7bbb248594127e254cd49e8
+SHA512 (Algorithm-Backoff-0.010.tar.gz) = 11849a4f27caf6bfc03bafa39b641cfa258804b93a70b607523fce215b3f143322ff7731418727264ab86f63db38844d0b3cf8d0096acda1f3815ac1504066bb
+Size (Algorithm-Backoff-0.010.tar.gz) = 24913 bytes

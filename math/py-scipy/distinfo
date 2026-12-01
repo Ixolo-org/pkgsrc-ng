@@ -1,6 +1,9 @@
-$NetBSD: distinfo,v 1.9 2016/08/19 10:54:12 wiz Exp $
+$NetBSD: distinfo,v 1.67 2026/08/24 12:25:38 adam Exp $
 
-SHA1 (scipy-0.18.0.tar.gz) = 800c21e3593366c96b2c768c2c2d8b93bd95a7b9
-RMD160 (scipy-0.18.0.tar.gz) = 613f7bccf21386ae3f1d6c8911aa243cbb894354
-SHA512 (scipy-0.18.0.tar.gz) = f73b2cbdce9d6de48af53b65b7e49cbe4513160f1f3b1d6a872a75c071b20e95d28cdbecfd24cb123a39121f0b3f751944666b6e0cb587aada40dac383e8d1e7
-Size (scipy-0.18.0.tar.gz) = 13158573 bytes
+BLAKE2s (scipy-1.18.1.tar.gz) = 152f3bc0272d4c792a09c3be5ff7c16d80f52ea3c2c19ba742e8ca1347311553
+SHA512 (scipy-1.18.1.tar.gz) = d9e4d014dfef23990128ed29dfc4f0a8c6173b193640d9c059e0c1f02945c91ffb79b4b87286c3b8d7314eb1c6b07e6c4f4084a0180a2c768aa64cd3e2f2ea7b
+Size (scipy-1.18.1.tar.gz) = 30781235 bytes
+SHA1 (patch-scipy_ndimage_src___rank__filter__1d.cpp) = 937e0d4308146a4035cf7e17909dcc21f9f7323f
+SHA1 (patch-scipy_spatial___ckdtree.pyx) = b5fac327f753ad625f61129a7db8f49621653e78
+SHA1 (patch-scipy_special_boost__special__functions.h) = eaf46deb56b012ffe467e2e38805c609ba551cff
+SHA1 (patch-scipy_special_wright.hh) = 56d65f9ed4bec96f0b927bbe42edd30fc6546454

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2023/06/27 13:00:21 mef Exp $
+
+BLAKE2s (R/hms_1.1.3.tar.gz) = 31a00412616dbfd8182dacef149a13af43dfc1e67b9e0e5a0fbd1b4122371892
+SHA512 (R/hms_1.1.3.tar.gz) = ea0b8b242e9d441893214c1a973f1f664895a58a8063e6f66ecd7c9459272cf594bb39960f6d9b5ff4d5bdc084b18fab4bcaf3a1bd663647fbb5bfe5740d48df
+Size (R/hms_1.1.3.tar.gz) = 43379 bytes

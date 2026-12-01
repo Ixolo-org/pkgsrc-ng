@@ -1,17 +1,29 @@
-# $NetBSD: Makefile,v 1.43 2016/03/10 15:01:52 tnn Exp $
+# $NetBSD: Makefile,v 1.97 2026/08/21 09:38:08 wiz Exp $
 
-PKGNAME=		${DISTNAME:S/.src//:S/cfe/clang/}
-PYTHON_FOR_BUILD_ONLY=	yes
+.include "Makefile.common"
 
-CMAKE_ARGS+=	-DCLANG_ENABLE_STATIC_ANALYZER=OFF
+PKGNAME=	clang-${LLVM_VERSION}
+PKGREVISION=	1
 
-# There are some contrib utilities written in python here.
-# We don't want to add a python runtime dependency for that.
-CHECK_INTERPRETER_SKIP+=	share/clang/*
+COMMENT=	C language family frontend for LLVM
 
-.PHONY: install-clang-cpp
-post-install: install-clang-cpp
-install-clang-cpp:
-	${LN} -s clang ${DESTDIR}${PREFIX}/bin/clang-cpp
+USE_TOOLS+=	perl:run
 
-.include "../../lang/clang/Makefile.common"
+# Certain header files are generated, and can only be generated
+# if llvm has support for the target.
+PLIST_VARS+=	RISCV
+.if ${PKG_BUILD_OPTIONS.llvm:Mllvm-target-riscv}
+PLIST.RISCV=	yes
+.endif
+
+PLIST_VARS+=	ARM
+.if	${PKG_BUILD_OPTIONS.llvm:Mllvm-target-arm} ||	\
+	${PKG_BUILD_OPTIONS.llvm:Mllvm-target-aarch64}
+PLIST.ARM=	yes
+.endif
+
+# libclang-cpp.so uses connect(), socket(), ...
+LDFLAGS.SunOS+=	-lsocket
+
+.include "../../mk/atomic64.mk"
+.include "../../mk/bsd.pkg.mk"

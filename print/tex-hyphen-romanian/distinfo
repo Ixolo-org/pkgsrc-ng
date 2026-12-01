@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2016/06/16 04:06:08 markd Exp $
+$NetBSD: distinfo,v 1.13 2026/03/26 08:07:46 markd Exp $
 
-SHA1 (tex-hyphen-romanian-40340/hyphen-romanian.tar.xz) = 5d7858ad5867c6bbc9677391ebca6c36915128aa
-RMD160 (tex-hyphen-romanian-40340/hyphen-romanian.tar.xz) = 53c4f48a2fb3f106a246e15a1613fd6c84e2690a
-SHA512 (tex-hyphen-romanian-40340/hyphen-romanian.tar.xz) = 8ae79b24812fc22f238dc60911f61acaad49625a29a77a35ba330a2e9084c52b17712e202c9c347d8c9955ef2ff9ccf083f6ac8006a0247d38ba9ac3e06d9c2d
-Size (tex-hyphen-romanian-40340/hyphen-romanian.tar.xz) = 4828 bytes
+BLAKE2s (hyphen-romanian.r78069.tar.xz) = b246328495b191f6824dfd2b5da0375abfb9570347948501096f318471c55f3b
+SHA512 (hyphen-romanian.r78069.tar.xz) = 24f4dcf3a955e6556d687560391b65f6417e2ee88e0ed3eccf8bdb629fa405d177a85dd947ff76b4d614ca417d765d8abd33e6a7df463c0088ba2380f89df852
+Size (hyphen-romanian.r78069.tar.xz) = 4340 bytes

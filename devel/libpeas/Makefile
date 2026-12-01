@@ -1,40 +1,48 @@
-# $NetBSD: Makefile,v 1.27 2016/08/03 10:22:11 adam Exp $
+# $NetBSD: Makefile,v 1.74 2026/09/02 19:01:38 wiz Exp $
 
-DISTNAME=	libpeas-1.18.0
-PKGREVISION=	1
+DISTNAME=	libpeas-1.26.0
+PKGREVISION=	23
 CATEGORIES=	devel gnome
 MASTER_SITES=	${MASTER_SITE_GNOME:=sources/libpeas/${PKGVERSION_NOREV:R}/}
 EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://wiki.gnome.org/Projects/Libpeas
+HOMEPAGE=	https://wiki.gnome.org/Projects/Libpeas
 COMMENT=	GObject-based plugins engine
 LICENSE=	gnu-lgpl-v2.1
 
-USE_PKGLOCALEDIR=	yes
+TOOL_DEPENDS+=	glib2-introspection-[0-9]*:../../devel/glib2-introspection
+DEPENDS+=	${PYPKGPREFIX}-gobject3-[0-9]*:../../devel/py-gobject3
 
-GNU_CONFIGURE=	yes
-USE_LIBTOOL=	yes
-USE_TOOLS+=	gmake intltool msgfmt pkg-config gsed
+USE_TOOLS+=	msgfmt pkg-config
+
+MESON_ARGS+=	-Dpython3=true
+# XXX: revisit at later date if something needs this
+MESON_ARGS+=	-Dpython2=false
+MESON_ARGS+=	-Dlua51=false
 
 PYTHON_VERSIONS_INCOMPATIBLE=	27
 
-.include "../../lang/python/pyversion.mk"
-CONFIGURE_ARGS+=	--disable-python2
-CONFIGURE_ENV+=		PYTHON3_CONFIG=${PYTHONCONFIG}
-CONFIGURE_ARGS+=	--disable-lua5.1 # looks for lua5.1.pc
-CONFIGURE_ARGS+=	--disable-luajit
+PKGCONFIG_OVERRIDE+=	output/meson-private/libpeas-gtk-1.0.pc
+PKGCONFIG_OVERRIDE+=	output/meson-private/libpeas-1.0.pc
 
+PKGCONFIG_OVERRIDE_STAGE=	post-configure
 
-PKGCONFIG_OVERRIDE+=	data/libpeas-gtk-1.0.pc.in
-PKGCONFIG_OVERRIDE+=	data/libpeas-1.0.pc.in
+MAKE_ENV+=	LD_LIBRARY_PATH=${WRKSRC}/output/libpeas:${WRKSRC}/output/libpeas-gtk:${WRKSRC}/output/tests/libpeas/introspection
+
+SUBST_CLASSES+=		python
+SUBST_STAGE.python=	pre-configure
+SUBST_FILES.python+=	meson.build
+SUBST_SED.python+=	-e "s/python3-embed/python-${PYVERSSUFFIX}-embed/"
+SUBST_MESSAGE.python=	Fix path for python configure tool.
 
 BUILDLINK_API_DEPENDS.glib2+=	glib2>=2.38.0
 .include "../../devel/glib2/buildlink3.mk"
 BUILDLINK_API_DEPENDS.gobject-introspection+=	gobject-introspection>=1.39.0
 .include "../../devel/gobject-introspection/buildlink3.mk"
-.include "../../devel/py-gobject3/buildlink3.mk"
 .include "../../graphics/hicolor-icon-theme/buildlink3.mk"
-.include "../../lang/python/extension.mk"
 .include "../../x11/gtk3/buildlink3.mk"
+.include "../../devel/meson/build.mk"
+.include "../../devel/py-gobject3-common/buildlink3.mk"
+.include "../../lang/python/pyversion.mk"
 .include "../../mk/bsd.pkg.mk"

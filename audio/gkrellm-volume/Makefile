@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.55 2016/08/03 10:22:28 adam Exp $
+# $NetBSD: Makefile,v 1.92 2026/09/02 19:00:47 wiz Exp $
 
 DISTNAME=	gkrellm-volume-2.1.13
-PKGREVISION=	30
+PKGREVISION=	66
 CATEGORIES=	audio
 MASTER_SITES=	http://gkrellm.luon.net/files/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://gkrellm.luon.net/volume.phtml
+#HOMEPAGE=	http://gkrellm.luon.net/volume.phtml
 COMMENT=	Gkrellm2 volume mixer plugin
 LICENSE=	gnu-gpl-v2
 

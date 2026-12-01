@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.81 2014/10/09 14:06:44 wiz Exp $
+# $NetBSD: Makefile,v 1.91 2026/09/02 19:03:50 wiz Exp $
 
 DISTNAME=		ORBit2-2.14.19
-PKGREVISION=		4
+PKGREVISION=		8
 CATEGORIES=		net gnome
 MASTER_SITES=		${MASTER_SITE_GNOME:=sources/ORBit2/2.14/}
 EXTRACT_SUFX=		.tar.bz2
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://orbit-resource.sourceforge.net/
+HOMEPAGE=		https://gitlab.gnome.org/Archive/orbit2
 COMMENT=		High-performance CORBA ORB with C language support
 LICENSE=		gnu-gpl-v2 AND gnu-lgpl-v2
 
@@ -22,6 +22,9 @@ GNU_CONFIGURE=		YES
 # needs interaction
 #TEST_TARGET=		check
 
+# patched in configure
+CHECK_PORTABILITY_SKIP+=	configure.in
+
 CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR:Q}
 
 PKG_OPTIONS_VAR=	PKG_OPTIONS.ORBit2
@@ -30,6 +33,12 @@ PKG_SUGGESTED_OPTIONS=	inet6
 
 .include "../../mk/bsd.prefs.mk"
 .include "../../mk/bsd.options.mk"
+
+# Way too many hardcoded issues to patch
+.if ${PKGSRC_COMPILER:Mgcc}
+CFLAGS+=		-Wno-error=implicit-int
+CFLAGS+=		-Wno-error=incompatible-pointer-types
+.endif
 
 .if !empty(PKG_OPTIONS:Minet6)
 CPPFLAGS+=		-DINET6

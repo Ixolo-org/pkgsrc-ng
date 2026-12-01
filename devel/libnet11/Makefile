@@ -1,23 +1,21 @@
-# $NetBSD: Makefile,v 1.11 2014/10/09 14:06:10 wiz Exp $
+# $NetBSD: Makefile,v 1.14 2021/05/28 14:21:26 wiz Exp $
 
 DISTNAME=	libnet-1.1.2.1
 PKGNAME=	${DISTNAME:S/libnet/libnet11/}
 CATEGORIES=	devel net
-MASTER_SITES=	http://www.packetfactory.net/libnet/dist/
+#MASTER_SITES=	http://www.packetfactory.net/libnet/dist/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.packetfactory.net/libnet/
+#HOMEPAGE=	http://www.packetfactory.net/libnet/
 COMMENT=	C library for portable packet creation and injection
 LICENSE=	2-clause-bsd
-
-CONFLICTS=	libnet-[0-9]*
 
 USE_LIBTOOL=	yes
 GNU_CONFIGURE=	yes
 WRKSRC=		${WRKDIR}/libnet
 
-GNU_CONFIGURE_LIBSUBDIR=libnet11
-CONFIGURE_ARGS+=	--includedir=${PREFIX}/include/libnet11
+GNU_CONFIGURE_LIBSUBDIR=	libnet11
+CONFIGURE_ARGS+=		--includedir=${PREFIX}/include/libnet11
 
 LNDOCS=		DESIGN_NOTES MIGRATION PACKET_BUILDING RAWSOCKET_NON_SEQUITUR
 LNMAN=		libnet-functions.h.3 libnet-headers.h.3 libnet-macros.h.3 \
@@ -40,12 +38,12 @@ post-install:
 	${INSTALL_DATA} ${WRKSRC}/sample/*.c \
 		${DESTDIR}${PREFIX}/share/examples/libnet11
 .for f in ${LNMAN}
-		${INSTALL_MAN} ${WRKSRC}/doc/man/man3/${f} \
-			${DESTDIR}${PREFIX}/${PKGMANDIR}/man3/${f:S/libnet/libnet11/}
+	${INSTALL_MAN} ${WRKSRC}/doc/man/man3/${f} \
+		${DESTDIR}${PREFIX}/${PKGMANDIR}/man3/${f:S/libnet/libnet11/}
 .endfor
 .for f in ${LNDOCS}
-		${INSTALL_DATA} ${WRKSRC}/doc/${f} \
-			${DESTDIR}${PREFIX}/share/doc/libnet11/
+	${INSTALL_DATA} ${WRKSRC}/doc/${f} \
+		${DESTDIR}${PREFIX}/share/doc/libnet11/
 .endfor
 	${INSTALL_SCRIPT} ${WRKSRC}/libnet-config \
 		${DESTDIR}${PREFIX}/bin/libnet11-config

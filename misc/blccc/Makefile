@@ -1,8 +1,8 @@
-# $NetBSD: Makefile,v 1.38 2016/09/18 16:47:44 wiedi Exp $
+# $NetBSD: Makefile,v 1.64 2026/09/02 19:03:25 wiz Exp $
 #
 
 DISTNAME=		blccc-1.99
-PKGREVISION=		27
+PKGREVISION=		52
 CATEGORIES=		misc
 MASTER_SITES=		http://sven.gimp.org/blinkenlights/
 
@@ -20,6 +20,7 @@ EGDIR=			${PREFIX}/share/examples/blccc
 INSTALLATION_DIRS=	${EGDIR}/movies ${EGDIR}/on-demand
 
 CPPFLAGS.SunOS+=	-Du_int16_t=uint16_t -Du_int32_t=uint32_t
+LDFLAGS.SunOS+=		-lsocket -lnsl
 
 .include "../../devel/blib/buildlink3.mk"
 

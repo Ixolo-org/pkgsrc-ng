@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2026/09/06 10:05:15 markd Exp $
+
+BLAKE2s (kiconthemes-6.29.0.tar.xz) = bd9ad667fec4cbf8ba0a49abc71e6b8e94ffad38692c8ecbdad993807fd67fa2
+SHA512 (kiconthemes-6.29.0.tar.xz) = 6518281b8c171ffef67c534a5f876b4a69c8acf511b3653e317c67a6231df83cf4b1362db491fcb736e8214752b0721d72f5cfa2096dc1af43f12666cd7be18c
+Size (kiconthemes-6.29.0.tar.xz) = 1254988 bytes

@@ -1,17 +1,19 @@
-# $NetBSD: Makefile,v 1.1 2015/12/01 08:37:29 fhajny Exp $
+# $NetBSD: Makefile,v 1.9 2025/08/24 16:13:53 wiz Exp $
 
-DISTNAME=	pyRFC3339-1.0
-PKGNAME=	${PYPKGPREFIX}-${DISTNAME:tl:S/py//}
-CATEGORIES=	time
-MASTER_SITES=	${MASTER_SITE_GITHUB:=kurtraschke/}
+DISTNAME=	pyrfc3339-2.1.0
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME:S/py//}
+CATEGORIES=	time python
+MASTER_SITES=	${MASTER_SITE_PYPI:=p/pyRFC3339/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://github.com/kurtraschke/pyRFC3339/
+HOMEPAGE=	https://github.com/kurtraschke/pyRFC3339
 COMMENT=	Library for generating and parsing RFC 3339-compliant timestamps
 LICENSE=	mit
 
-GITHUB_PROJECT=	pyRFC3339
-GITHUB_RELEASE=	v${PKGVERSION_NOREV}
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools_scm>=0:../../devel/py-setuptools_scm
 
-.include "../../lang/python/egg.mk"
+USE_LANGUAGES=	# none
+
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

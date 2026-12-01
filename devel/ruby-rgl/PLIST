@@ -1,14 +1,11 @@
-@comment $NetBSD: PLIST,v 1.6 2015/09/13 11:50:46 taca Exp $
+@comment $NetBSD: PLIST,v 1.13 2023/07/02 05:28:59 taca Exp $
 ${GEM_HOME}/cache/${GEM_NAME}.gem
-${GEM_LIBDIR}/ChangeLog
+${GEM_LIBDIR}/CHANGELOG.md
 ${GEM_LIBDIR}/Gemfile
-${GEM_LIBDIR}/README.rdoc
+${GEM_LIBDIR}/README.md
 ${GEM_LIBDIR}/Rakefile
 ${GEM_LIBDIR}/examples/canvas.rb
 ${GEM_LIBDIR}/examples/examples.rb
-${GEM_LIBDIR}/examples/images/example.jpg
-${GEM_LIBDIR}/examples/images/module_graph.jpg
-${GEM_LIBDIR}/examples/images/rgl_modules.png
 ${GEM_LIBDIR}/examples/insel_der_tausend_gefahren.rb
 ${GEM_LIBDIR}/examples/north.rb
 ${GEM_LIBDIR}/examples/north/Graph.log
@@ -80,10 +77,12 @@ ${GEM_LIBDIR}/examples/north/g.12.8.graphml
 ${GEM_LIBDIR}/examples/north/g.14.9.graphml
 ${GEM_LIBDIR}/examples/north2.rb
 ${GEM_LIBDIR}/examples/rdep-rgl.rb
+${GEM_LIBDIR}/examples/unix.dot
 ${GEM_LIBDIR}/lib/rgl/adjacency.rb
 ${GEM_LIBDIR}/lib/rgl/base.rb
 ${GEM_LIBDIR}/lib/rgl/bellman_ford.rb
 ${GEM_LIBDIR}/lib/rgl/bidirectional.rb
+${GEM_LIBDIR}/lib/rgl/bidirectional_adjacency.rb
 ${GEM_LIBDIR}/lib/rgl/bipartite.rb
 ${GEM_LIBDIR}/lib/rgl/condensation.rb
 ${GEM_LIBDIR}/lib/rgl/connected_components.rb
@@ -92,13 +91,13 @@ ${GEM_LIBDIR}/lib/rgl/dijkstra_visitor.rb
 ${GEM_LIBDIR}/lib/rgl/dot.rb
 ${GEM_LIBDIR}/lib/rgl/edge_properties_map.rb
 ${GEM_LIBDIR}/lib/rgl/edmonds_karp.rb
-${GEM_LIBDIR}/lib/rgl/enumerable_ext.rb
 ${GEM_LIBDIR}/lib/rgl/graph_iterator.rb
 ${GEM_LIBDIR}/lib/rgl/graph_visitor.rb
 ${GEM_LIBDIR}/lib/rgl/graph_wrapper.rb
 ${GEM_LIBDIR}/lib/rgl/graphxml.rb
 ${GEM_LIBDIR}/lib/rgl/implicit.rb
 ${GEM_LIBDIR}/lib/rgl/mutable.rb
+${GEM_LIBDIR}/lib/rgl/path.rb
 ${GEM_LIBDIR}/lib/rgl/path_builder.rb
 ${GEM_LIBDIR}/lib/rgl/prim.rb
 ${GEM_LIBDIR}/lib/rgl/rdot.rb
@@ -106,11 +105,14 @@ ${GEM_LIBDIR}/lib/rgl/topsort.rb
 ${GEM_LIBDIR}/lib/rgl/transitiv_closure.rb
 ${GEM_LIBDIR}/lib/rgl/transitivity.rb
 ${GEM_LIBDIR}/lib/rgl/traversal.rb
+${GEM_LIBDIR}/lib/rgl/version.rb
 ${GEM_LIBDIR}/rakelib/dep_graph.rake
 ${GEM_LIBDIR}/test/bellman_ford_test.rb
+${GEM_LIBDIR}/test/bidirectional_graph_test.rb
 ${GEM_LIBDIR}/test/bipartite_test.rb
 ${GEM_LIBDIR}/test/components_test.rb
 ${GEM_LIBDIR}/test/cycles_test.rb
+${GEM_LIBDIR}/test/dijkstra_issue24_test.rb
 ${GEM_LIBDIR}/test/dijkstra_test.rb
 ${GEM_LIBDIR}/test/directed_graph_test.rb
 ${GEM_LIBDIR}/test/dot_test.rb
@@ -120,10 +122,12 @@ ${GEM_LIBDIR}/test/edmonds_karp_test.rb
 ${GEM_LIBDIR}/test/graph_test.rb
 ${GEM_LIBDIR}/test/graph_xml_test.rb
 ${GEM_LIBDIR}/test/implicit_test.rb
+${GEM_LIBDIR}/test/path_test.rb
 ${GEM_LIBDIR}/test/prim_test.rb
 ${GEM_LIBDIR}/test/rdot_test.rb
 ${GEM_LIBDIR}/test/test_helper.rb
 ${GEM_LIBDIR}/test/transitivity_test.rb
+${GEM_LIBDIR}/test/traversal_bfs_require.rb
 ${GEM_LIBDIR}/test/traversal_test.rb
 ${GEM_LIBDIR}/test/undirected_graph_test.rb
 ${GEM_HOME}/specifications/${GEM_NAME}.gemspec

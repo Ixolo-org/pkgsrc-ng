@@ -1,38 +1,30 @@
-# $NetBSD: Makefile,v 1.17 2016/08/03 10:22:14 adam Exp $
+# $NetBSD: Makefile,v 1.41 2026/09/02 19:02:36 wiz Exp $
 
-DISTNAME=	gdk-pixbuf-${PIXBUF2_VERSION}
-PKGNAME=	gdk-pixbuf2-xlib-${PIXBUF2_VERSION}
-PKGREVISION=	1
+DISTNAME=	gdk-pixbuf-xlib-2.40.2
+# historical reasons
+PKGNAME=	${DISTNAME:S/pixbuf/pixbuf2/}
+PKGREVISION=	8
 CATEGORIES=	graphics
-MASTER_SITES=	${MASTER_SITE_GNOME:=sources/gdk-pixbuf/${MSITE_VERSION}/}
+MASTER_SITES=	${MASTER_SITE_GNOME:=sources/gdk-pixbuf-xlib/${PKGVERSION_NOREV:R}/}
 EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.gnome.org/
-COMMENT=	Image loaders for gtk2
+HOMEPAGE=	https://gitlab.gnome.org/Archive/gdk-pixbuf-xlib
+COMMENT=	Deprecated Xlib integration for GdkPixbuf
 LICENSE=	gnu-gpl-v2
-
-PATCHDIR=	${.CURDIR}/../../graphics/gdk-pixbuf2/patches
-DISTINFO_FILE=	${.CURDIR}/../../graphics/gdk-pixbuf2/distinfo
-BUILD_DIRS=	contrib/gdk-pixbuf-xlib
-INSTALL_DIRS=	contrib/gdk-pixbuf-xlib
 
 CONFLICTS+=	gtk2+<2.22
 
-.include "../../graphics/gdk-pixbuf2/Makefile.version"
+USE_TOOLS+=	msgfmt pkg-config
+MAKE_ENV+=	LD_LIBRARY_PATH=${WRKSRC}/output/gdk-pixbuf-xlib
 
-GNU_CONFIGURE=		yes
-CONFIGURE_ARGS+=	--without-libtiff --without-libjpeg --without-libpng
-CONFIGURE_ARGS+=	--with-x11
-USE_LIBTOOL=		yes
-USE_TOOLS+=		pkg-config
-USE_PKGLOCALEDIR=	yes
+PKGCONFIG_OVERRIDE_STAGE=	pre-install
+PKGCONFIG_OVERRIDE=		output/meson-private/gdk-pixbuf-xlib-2.0.pc
 
-PKGCONFIG_OVERRIDE+=	contrib/gdk-pixbuf-xlib/gdk-pixbuf-xlib-2.0.pc.in
-PKGCONFIG_OVERRIDE+=	gdk-pixbuf-2.0.pc.in
+PYTHON_FOR_BUILD_ONLY=	tool
 
-.include "../../graphics/gdk-pixbuf2/buildlink3.mk"
-BUILDLINK_API_DEPENDS.glib2+= glib2>=2.26.0
+.include "../../devel/meson/build.mk"
 .include "../../devel/glib2/buildlink3.mk"
+.include "../../graphics/gdk-pixbuf2/buildlink3.mk"
 .include "../../x11/libX11/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

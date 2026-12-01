@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.12 2026/08/14 08:29:09 adam Exp $
+
+BLAKE2s (progressbar2-4.6.0.tar.gz) = 9ce61438c7782455cda0f64eb7fb679b2e5c0353379ceadb9c4a07cdc5381317
+SHA512 (progressbar2-4.6.0.tar.gz) = c5c60867fa46a2d1828d6cacef06b1d6b41563aa5e3e188b312b74a7dd745b89ad4c11b7147dd02d9a8ab8a80d2c366ca7348dcb9a677e2efe91dd4fa2dbd3bf
+Size (progressbar2-4.6.0.tar.gz) = 542464 bytes

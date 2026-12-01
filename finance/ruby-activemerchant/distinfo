@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.8 2015/11/03 00:12:15 agc Exp $
+$NetBSD: distinfo,v 1.23 2024/09/18 15:36:56 taca Exp $
 
-SHA1 (activemerchant-1.20.0.gem) = f008c4bb9051fb350f6d73f3d45219f64f9093d6
-RMD160 (activemerchant-1.20.0.gem) = ac45d41aec1788930f82e4741cf2b55a0337bde8
-SHA512 (activemerchant-1.20.0.gem) = 27a75cd608f024878e31b8a962e9deb98e5a51f90219b5d6e25e9848b60dcada4350a4d4de2d1fd66878ceb42294d207ce116ffc420c3a87d3abcf3a7987e7a5
-Size (activemerchant-1.20.0.gem) = 231424 bytes
+BLAKE2s (activemerchant-1.137.0.gem) = 825a4de741674693eca6c4e4ac851e62215241a958ab8a208eb9c425c6790d49
+SHA512 (activemerchant-1.137.0.gem) = 02a7cdddbb645a1c9d702f896e746c7b21b2a19f9bdfaf3689f811c0bfc4014e6be125face692a0d737c42ebcbfdd10666a30b5d66e0246c014a07172b7aed1c
+Size (activemerchant-1.137.0.gem) = 797696 bytes

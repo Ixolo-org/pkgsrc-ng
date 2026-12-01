@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.14 2013/09/01 12:14:06 obache Exp $
+# $NetBSD: buildlink3.mk,v 1.16 2021/06/07 11:52:48 adam Exp $
 
 BUILDLINK_TREE+=	hdf5
 
@@ -12,8 +12,8 @@ BUILDLINK_PKGSRCDIR.hdf5?=	../../devel/hdf5
 pkgbase := hdf5
 .include "../../mk/pkg-build-options.mk"
 
-.if !empty(PKG_BUILD_OPTIONS.hdf5:Mszip)
-.include "../../archivers/szip/buildlink3.mk"
+.if ${PKG_BUILD_OPTIONS.hdf5:Mszip}
+.include "../../archivers/libaec/buildlink3.mk"
 .endif
 
 .include "../../devel/zlib/buildlink3.mk"

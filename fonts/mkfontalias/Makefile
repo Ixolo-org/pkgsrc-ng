@@ -1,22 +1,22 @@
-# $NetBSD: Makefile,v 1.15 2014/05/17 16:10:44 wiz Exp $
+# $NetBSD: Makefile,v 1.23 2023/08/14 05:24:24 wiz Exp $
 #
 
 DISTNAME=	mkfontalias.py
 PKGNAME=	mkfontalias-20000521
-PKGREVISION=	5
+PKGREVISION=	11
 CATEGORIES=	fonts
 MASTER_SITES=	http://home.c2i.net/dark/
 EXTRACT_SUFX=	# empty
 
 MAINTAINER=	rxg@NetBSD.org
-HOMEPAGE=	http://home.c2i.net/dark/linux.html#fuzzy
+#HOMEPAGE=	http://home.c2i.net/dark/linux.html#fuzzy
 COMMENT=	Creates a fonts.alias from the fonts.dir for TrueType fonts
 
 WRKSRC=		${WRKDIR}
 EXTRACT_ONLY=	# empty
 NO_BUILD=	yes
 
-REPLACE_PYTHON=	${DISTNAME}
+REPLACE_PYTHON=		${DISTNAME}
 INSTALLATION_DIRS=	bin
 
 do-extract:

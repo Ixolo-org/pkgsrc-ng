@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.50 2016/09/29 18:02:09 morr Exp $
+$NetBSD: distinfo,v 1.103.2.4 2026/11/20 14:01:38 maya Exp $
 
-SHA1 (wordpress-4.6.1.tar.gz) = 027e065d30a64720624a7404a1820e6c6fff1202
-RMD160 (wordpress-4.6.1.tar.gz) = fb28f4e3a357ce346fe6cbeecf2b56a227716699
-SHA512 (wordpress-4.6.1.tar.gz) = 303c8fe8ec877baf7380677dc22505062613dfc33c03f8858f7c6b9ce7a5825ba00a13395730fa554da9d2b3ccab8c3441e40fbc29fee45f7da44f46aa400981
-Size (wordpress-4.6.1.tar.gz) = 7961036 bytes
+BLAKE2s (wordpress-7.0.9.tar.gz) = 5cedd357a285cb2f2907928c0fe49431de21d7208b6e1af48e637d3c876cef81
+SHA512 (wordpress-7.0.9.tar.gz) = 5521db644d19d1f62d864b02a6657ffc933f7ddfe4003d18bfb0f2142f083b812dd4d66421090e8fcb4eaf7391ea68180544136a8186c53b69ba3963f029e395
+Size (wordpress-7.0.9.tar.gz) = 29554223 bytes

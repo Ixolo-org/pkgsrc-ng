@@ -1,20 +1,20 @@
-# $NetBSD: Makefile,v 1.17 2016/07/09 07:05:56 wen Exp $
+# $NetBSD: Makefile,v 1.31.2.1 2026/11/11 19:11:09 maya Exp $
 
-DISTNAME=	Starlet-0.30
+DISTNAME=	Starlet-0.33
 PKGNAME=	p5-${DISTNAME}
 CATEGORIES=	www perl5
-MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Plack/}
+MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/K/KA/KAZUHO/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Starlet/
+HOMEPAGE=	https://metacpan.org/release/Starlet
 COMMENT=	Perl 5 Plack based standalone HTTP/1.0 server
 LICENSE=	${PERL5_LICENSE}
 
 USE_LANGUAGES=	# empty
-PERL5_PACKLIST= auto/Starlet/.packlist
+PERL5_PACKLIST=	auto/Starlet/.packlist
 
-BUILD_DEPENDS+=	p5-Test-TCP>=2.10:../../net/p5-Test-TCP
-DEPENDS+=	p5-Parallel-Prefork>=0.17:../../devel/p5-Parallel-Prefork
+TOOL_DEPENDS+=	p5-Test-TCP>=2.10:../../net/p5-Test-TCP
+DEPENDS+=	p5-Parallel-Prefork>=0.18:../../devel/p5-Parallel-Prefork
 DEPENDS+=	p5-Plack>=0.992:../../www/p5-Plack
 DEPENDS+=	p5-Server-Starter>=0.06:../../sysutils/p5-Server-Starter
 

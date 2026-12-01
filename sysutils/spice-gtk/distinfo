@@ -1,0 +1,6 @@
+$NetBSD: distinfo,v 1.6 2025/07/01 11:35:06 adam Exp $
+
+BLAKE2s (spice-gtk-0.42.tar.xz) = b8cd475d17f7a4a970fbeae6889535bb44d991bdf800e5708f890a5bca14e739
+SHA512 (spice-gtk-0.42.tar.xz) = fd567e35f6d4ebfe6ef004f358dca4c41254336f55f7dd26cf67b62b2acb4866907186bd0526b7cb52b0c24020cdc8809251127498a8d357555bb0c5d3b8f137
+Size (spice-gtk-0.42.tar.xz) = 812776 bytes
+SHA1 (patch-src_meson.build) = 8b54554a69ce51c1d3f947d0200845b3c2eb6555

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.7 2015/11/03 01:12:41 agc Exp $
+$NetBSD: distinfo,v 1.12 2025/01/20 10:24:10 adam Exp $
 
-SHA1 (mikmod-3.2.6.tar.gz) = 55677382ab3e6d5ed35c520669e2cedd395a8ebb
-RMD160 (mikmod-3.2.6.tar.gz) = 6adfe5ec76bb57aab8f8a589248fc0d9cd8924b1
-SHA512 (mikmod-3.2.6.tar.gz) = 7a3fbbf7b0ceff92448224a7d9d58660c8f0ecdb26fe08b1b318abf2b07dd18d472467c226c72fcefd73aa9c42da813c65b236c91f5c582e41fad33b6ee96cc5
-Size (mikmod-3.2.6.tar.gz) = 278754 bytes
+BLAKE2s (mikmod-3.2.9.tar.gz) = d5e8f2f393365893abcd99b1bb4c7e6422c15b3a4077acb99b8b5dceb94d9882
+SHA512 (mikmod-3.2.9.tar.gz) = 0740f0dcc05f9d8ce9697e5a141c1525fd5c6baa7102bfb3b9fcb16f1257f0829e06ee4e8638af82230e34035e87bb24ebc05728d5cb0ae33ddb7695df242c32
+Size (mikmod-3.2.9.tar.gz) = 277032 bytes

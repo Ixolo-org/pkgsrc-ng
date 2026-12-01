@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.12 2016/06/08 19:25:05 wiz Exp $
+# $NetBSD: Makefile,v 1.23 2026/07/16 19:05:59 wiz Exp $
 
 DISTNAME=		HTML-TokeParser-Simple-3.16
 PKGNAME=		p5-${DISTNAME}
-PKGREVISION=		3
+PKGREVISION=		13
 CATEGORIES=		www perl5
 MASTER_SITES=		${MASTER_SITE_PERL_CPAN:=HTML/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://search.cpan.org/dist/HTML-TokeParser-Simple/
+HOMEPAGE=		https://metacpan.org/release/HTML-TokeParser-Simple
 COMMENT=		Perl 5 module prodiving an easy to use HTML::TokeParser interface
 LICENSE=		${PERL5_LICENSE}
 

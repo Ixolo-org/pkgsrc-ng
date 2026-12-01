@@ -1,16 +1,16 @@
-# $NetBSD: Makefile,v 1.38 2016/08/03 10:23:25 adam Exp $
+# $NetBSD: Makefile,v 1.79 2026/09/02 19:04:36 wiz Exp $
 
 DISTNAME=	screentest-2.0
-PKGREVISION=	22
+PKGREVISION=	60
 CATEGORIES=	sysutils x11
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=screentest/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://screentest.sourceforge.net/
+HOMEPAGE=	https://screentest.sourceforge.io/
 COMMENT=	CRT/LCD screen testing utility using GTK+
 
-GNU_CONFIGURE=	yes
-USE_TOOLS+=	pkg-config msgfmt
+GNU_CONFIGURE=		yes
+USE_TOOLS+=		pkg-config msgfmt
 USE_PKGLOCALEDIR=	yes
 
 INSTALLATION_DIRS+=	share/doc/screentest

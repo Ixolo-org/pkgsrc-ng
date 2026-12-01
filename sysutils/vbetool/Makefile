@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.10 2012/10/23 19:51:28 asau Exp $
-#
+# $NetBSD: Makefile,v 1.14 2026/02/16 08:21:28 wiz Exp $
 
 DISTNAME=	vbetool_0.7-1
 PKGNAME=	vbetool-0.7.1
-PKGREVISION=	2
+PKGREVISION=	4
 CATEGORIES=	sysutils
-MASTER_SITES=	http://www.codon.org.uk/~mjg59/vbetool/download/
+#MASTER_SITES=	http://www.codon.org.uk/~mjg59/vbetool/download/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.codon.org.uk/~mjg59/vbetool/
+#HOMEPAGE=	https://www.codon.org.uk/~mjg59/vbetool/
 COMMENT=	Run real-mode video BIOS code to alter hardware state
 
 ONLY_FOR_PLATFORM+=	Linux-*-i386 NetBSD-*-i386 NetBSD-*-x86_64
@@ -25,5 +24,6 @@ CONFIGURE_ARGS=	--with-x86emu
 # This gives us libi386 and libx86_64.
 LIBS.NetBSD+=	-l${MACHINE_ARCH}
 
+BUILDLINK_API_DEPENDS.pciutils+=	pciutils>=3.8
 .include "../../sysutils/pciutils/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

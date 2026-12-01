@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.24 2014/10/09 14:06:03 wiz Exp $
+# $NetBSD: Makefile,v 1.26 2023/12/30 01:53:28 zafer Exp $
 
 DISTNAME=	base64-1.5
 CATEGORIES=	converters
-MASTER_SITES=	http://www.fourmilab.ch/webtools/base64/
+MASTER_SITES=	https://www.fourmilab.ch/webtools/base64/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.fourmilab.ch/webtools/base64/
+HOMEPAGE=	https://www.fourmilab.ch/webtools/base64/
 COMMENT=	Encode and decode base64 files
 
 GNU_CONFIGURE=		yes

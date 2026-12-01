@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.11 2016/06/08 19:24:43 wiz Exp $
+# $NetBSD: Makefile,v 1.23 2026/07/16 19:05:24 wiz Exp $
 #
 
-DISTNAME=	XML-Generator-1.04
+DISTNAME=	XML-Generator-1.13
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	5
+PKGREVISION=	4
 CATEGORIES=	textproc perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=XML/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/XML-Generator/
+HOMEPAGE=	https://metacpan.org/release/XML-Generator
 COMMENT=	Perl 5 module for generating XML
 LICENSE=	${PERL5_LICENSE}
 

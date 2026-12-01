@@ -1,0 +1,2 @@
+@comment $NetBSD: PLIST,v 1.2 2024/05/28 13:14:28 manu Exp $
+libexec/nagios/check_apachecerts

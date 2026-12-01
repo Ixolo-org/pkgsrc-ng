@@ -1,7 +1,6 @@
-$NetBSD: distinfo,v 1.7 2015/12/29 23:34:55 dholland Exp $
+$NetBSD: distinfo,v 1.11 2025/01/14 20:42:55 ktnb Exp $
 
-SHA1 (sigscheme-0.8.5.tar.gz) = 846199d443fea5f716505825328c06e4f8f139d8
-RMD160 (sigscheme-0.8.5.tar.gz) = f1b32f37edcd536f51a01bee22571caf99055c0c
-SHA512 (sigscheme-0.8.5.tar.gz) = 4798a536bbd7708e1feabd0aac6fde81fd279540421c2e2493603e341e6df78b1f0c11a963b3a900ae328800b8d8ed76a30e3e9265b869da19f7c3d3503cc4dc
-Size (sigscheme-0.8.5.tar.gz) = 1491144 bytes
-SHA1 (patch-aa) = 82c57e23d6d410100b933b85473d14eb63085fcc
+BLAKE2s (sigscheme-0.9.1.tar.gz) = 76425ed35165fcc594ff1df1bb9443ff165c25b6b62cebc554ee4b9ba1b114af
+SHA512 (sigscheme-0.9.1.tar.gz) = 4454299f21f6ed831681782411b0ec7e0cd47cc192774bde75471aa62e1ec7937f98c33a5754279dcf71d3dfd30aa3f6620393ea35d96490293a656b117e05db
+Size (sigscheme-0.9.1.tar.gz) = 1476166 bytes
+SHA1 (patch-configure.ac) = 9349387423c110aa1211c2f0165c3ea6a5a80a74

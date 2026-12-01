@@ -1,33 +1,33 @@
-# $NetBSD: Makefile,v 1.18 2014/12/27 00:00:26 mef Exp $
-#
+# $NetBSD: Makefile,v 1.27 2024/04/05 10:29:43 wiz Exp $
 
-DISTNAME=		ltm-0.42.0
-PKGREVISION=		1
+DISTNAME=		ltm-1.3.0
 CATEGORIES=		math
-MASTER_SITES=		http://libtom.net/files/
-EXTRACT_SUFX=		.tar.bz2
+MASTER_SITES=		${MASTER_SITE_GITHUB:=libtom/}
+GITHUB_PROJECT=		libtommath
+GITHUB_RELEASE=		v${PKGVERSION_NOREV}
+EXTRACT_SUFX=		.tar.xz
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://libtom.net/
+HOMEPAGE=		https://www.libtom.net/LibTomMath/
 COMMENT=		Number theoretic multiple-precision integer library
-LICENSE=		public-domain
+LICENSE=		unlicense
 
-WRKSRC=			${WRKDIR}/libtommath-0.42.0
+WRKSRC=			${WRKDIR}/libtommath-${PKGVERSION_NOREV}
 USE_LIBTOOL=		yes
 MAKE_FILE=		makefile.shared
 BUILD_TARGET=		default
 USE_TOOLS+=		gmake
 
-AUTO_MKDIRS=		yes
+PKGCONFIG_OVERRIDE+=	libtommath.pc.in
 
-do-install:
-	${INSTALL_DATA} ${WRKSRC}/tommath.h ${DESTDIR}${PREFIX}/include
-	${INSTALL_DATA} ${WRKSRC}/tommath_class.h ${DESTDIR}${PREFIX}/include
-	${INSTALL_DATA} ${WRKSRC}/tommath_superclass.h ${DESTDIR}${PREFIX}/include
-	${LIBTOOL} --mode=install ${INSTALL_LIB} ${WRKSRC}/libtommath.la \
-		${DESTDIR}${PREFIX}/lib
-	${INSTALL_DATA} ${WRKSRC}/bn.pdf ${DESTDIR}${PREFIX}/share/doc/ltm
-	${INSTALL_DATA} ${WRKSRC}/poster.pdf ${DESTDIR}${PREFIX}/share/doc/ltm
-	${INSTALL_DATA} ${WRKSRC}/tommath.pdf ${DESTDIR}${PREFIX}/share/doc/ltm
+INSTALLATION_DIRS=	share/doc/ltm
+
+do-test:
+	(cd ${WRKSRC};  \
+	 gmake -f makefile mtest/mtest test; \
+	 ./mtest/mtest | ./test)
+
+post-install:
+	${INSTALL_DATA} ${WRKSRC}/doc/bn.pdf ${DESTDIR}${PREFIX}/share/doc/ltm
 
 .include "../../mk/bsd.pkg.mk"

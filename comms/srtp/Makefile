@@ -1,21 +1,29 @@
-# $NetBSD: Makefile,v 1.1 2015/09/06 14:02:08 joerg Exp $
+# $NetBSD: Makefile,v 1.10 2026/03/15 09:22:13 adam Exp $
 
-DISTNAME=		srtp-1.4.4
-CATEGORIES=		comms security
-MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=srtp/}
-EXTRACT_SUFX=		.tgz
+DISTNAME=	srtp-2.8.0
+CATEGORIES=	comms security
+MASTER_SITES=	${MASTER_SITE_GITHUB:=cisco/}
+GITHUB_PROJECT=	libsrtp
+GITHUB_TAG=	v${PKGVERSION_NOREV}
 
-MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://srtp.sourceforge.net/
-COMMENT=		Secure Real-time Transport Protocol library
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://github.com/cisco/libsrtp
+COMMENT=	Secure Real-time Transport Protocol library
+LICENSE=	modified-bsd
 
-USE_TOOLS+=		gmake
-USE_LIBTOOL=		yes
-GNU_CONFIGURE=		yes
+PKGCONFIG_OVERRIDE=	libsrtp2.pc.in
 
-LDFLAGS.SunOS+=		-lsocket -lnsl
-TEST_TARGET=		runtest
+TEST_TARGET=	test
+TEST_ENV+=	LD_LIBRARY_PATH=${WRKSRC}/${CMAKE_BUILD_DIR}
+# For Darwin
+TEST_ENV+=	DYLD_LIBRARY_PATH=${WRKSRC}/${CMAKE_BUILD_DIR}
 
-WRKSRC=			${WRKDIR}/srtp
+CMAKE_CONFIGURE_ARGS+=	-DBUILD_SHARED_LIBS=ON
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_OPENSSL=ON
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_WARNINGS_AS_ERRORS=OFF
 
+LDFLAGS.SunOS+=	-lsocket -lnsl
+
+.include "../../devel/cmake/build.mk"
+.include "../../security/openssl/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

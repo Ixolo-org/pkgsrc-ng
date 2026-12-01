@@ -1,7 +1,6 @@
-$NetBSD: distinfo,v 1.4 2016/04/20 06:59:24 leot Exp $
+$NetBSD: distinfo,v 1.20 2026/03/02 13:29:45 yhardy Exp $
 
-SHA1 (zathura-0.3.6.tar.gz) = db5e76815fdfd0c2d6b5d5c16492995720268440
-RMD160 (zathura-0.3.6.tar.gz) = a8614748399daac49a871b345c14d6f3f5390472
-SHA512 (zathura-0.3.6.tar.gz) = 6eb8a8ac4589aa03ddfbe652c7700b354c0156a615493c3efdd730c4c5d72e295ad666f406541b664c17eae65c4079697fd4c4d0b9b1f04b8743a7518b123723
-Size (zathura-0.3.6.tar.gz) = 169560 bytes
-SHA1 (patch-zathura_database-plain.c) = 28b107ce014947dfb90377268ee0fc6cba3d2b4f
+BLAKE2s (zathura-2026.02.22.tar.xz) = da122370d55814fa2965ec698fff6e9578549027881dd458340694bebd015b8f
+SHA512 (zathura-2026.02.22.tar.xz) = a4491b8c1752ff5942f2efbc3aed4f5fc258ea823d73e0418586de5e344295c7abed5925c5e8cd9186c4bf159f456aacab7ec3c4cf659af05b8f241483bca8df
+Size (zathura-2026.02.22.tar.xz) = 266772 bytes
+SHA1 (patch-doc_meson.build) = 18b2f9d78e9d249bde5c8dea8825b89a17a6ab3a

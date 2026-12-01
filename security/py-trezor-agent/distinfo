@@ -1,0 +1,6 @@
+$NetBSD: distinfo,v 1.2 2026/03/01 15:12:22 js Exp $
+
+BLAKE2s (trezor-agent-0.16.0.tar.gz) = e60c537b032bb2f9eae6d8dbc73ececc7e537f7fcad872c38b288b0645e829e1
+SHA512 (trezor-agent-0.16.0.tar.gz) = afa91d7ebe5e9582b5ad42823c538f8891906b1da531fc74280c66cbc0f534f1421d12d7313aeea5d9a7393f646d778e58a92d176f15526513c9b4b0dcade14d
+Size (trezor-agent-0.16.0.tar.gz) = 923834 bytes
+SHA1 (patch-setup.py) = bc0377560b88ee5c88a5249e42c2c505be9a0b59

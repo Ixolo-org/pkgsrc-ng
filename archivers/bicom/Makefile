@@ -1,23 +1,22 @@
-# $NetBSD: Makefile,v 1.32 2014/10/09 14:05:51 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.35 2025/11/24 08:20:10 wiz Exp $
 
 DISTNAME=		bicom101
 PKGNAME=		bicom-1.01
 PKGREVISION=		2
 CATEGORIES=		archivers
-MASTER_SITES=		http://www3.sympatico.ca/mt0000/bicom/
+MASTER_SITES=		https://www.aydogan.net/distfiles/archivers/
 EXTRACT_SUFX=		.zip
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www3.sympatico.ca/mt0000/bicom/bicom.html
+#HOMEPAGE=		http://www3.sympatico.ca/mt0000/bicom/bicom.html
 COMMENT=		Data compressor in the PPM family
 LICENSE=		bicom-license
 
 RESTRICTED=		No commercial use without prior arrangement, no permission to distribute granted.
-NO_SRC_ON_FTP=		${RESTRICTED}
-NO_SRC_ON_CDROM=	${RESTRICTED}
-NO_BIN_ON_FTP=		${RESTRICTED}
 NO_BIN_ON_CDROM=	${RESTRICTED}
+NO_BIN_ON_FTP=		${RESTRICTED}
+NO_SRC_ON_CDROM=	${RESTRICTED}
+NO_SRC_ON_FTP=		${RESTRICTED}
 
 WRKSRC=			${WRKDIR}
 USE_LANGUAGES=		c++

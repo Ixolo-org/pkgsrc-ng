@@ -1,0 +1,6 @@
+$NetBSD: distinfo,v 1.7 2025/12/26 10:11:53 adam Exp $
+
+BLAKE2s (djangocms_icon-2.1.1.tar.gz) = 4bc2a60d6afcc101eb1dc0d4d9cdcf0ed9cbfa67658802dfd7ad22f3a1c95935
+SHA512 (djangocms_icon-2.1.1.tar.gz) = 3b1f27eac15576ac83d5f4c8d8eda39f3ed7fcec58a7271149244bbcf4105f77e5d2130da70f9a07ff1ed8dfe6b48474b5e2ccaec5136719a9fde4dada723f34
+Size (djangocms_icon-2.1.1.tar.gz) = 146457 bytes
+SHA1 (patch-setup.py) = 1c7dbb5845dd7ff6ab349bc170bdf1e25053564d

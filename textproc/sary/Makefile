@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.8 2015/03/15 17:20:19 hiramatsu Exp $
+# $NetBSD: Makefile,v 1.15 2026/09/02 19:04:46 wiz Exp $
 #
 
 DISTNAME=	sary-1.2.0
-PKGREVISION=	4
+PKGREVISION=	8
 CATEGORIES=	textproc
 MASTER_SITES=	http://sary.sourceforge.net/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://sary.sourceforge.net/
+HOMEPAGE=	https://sary.sourceforge.net/
 COMMENT=	Suffix array library and tools
 LICENSE=	gnu-lgpl-v2.1
 

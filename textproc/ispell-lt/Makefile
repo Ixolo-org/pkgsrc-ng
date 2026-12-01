@@ -1,8 +1,9 @@
-# $NetBSD: Makefile,v 1.5 2016/07/09 13:04:09 wiz Exp $
+# $NetBSD: Makefile,v 1.16 2023/08/14 05:25:22 wiz Exp $
 
 DISTNAME=	ispell-lt-1.3
+PKGREVISION=	4
 CATEGORIES=	textproc
-MASTER_SITES=	ftp://ftp.akl.lt/ispell-lt/
+#MASTER_SITES=	ftp://ftp.akl.lt/ispell-lt/
 
 MAINTAINER=	tomas.furmonavicius@takas.lt
 HOMEPAGE=	https://launchpad.net/ispell-lt
@@ -11,9 +12,9 @@ LICENSE=	modified-bsd
 
 DEPENDS+=	ispell-[0-9]*:../../textproc/ispell
 
-USE_TOOLS+=		gmake
-REPLACE_PYTHON+=	tools/*.py
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # not yet ported as of 1.3
+USE_TOOLS+=			gmake
+REPLACE_PYTHON+=		tools/*.py
+PYTHON_VERSIONS_ACCEPTED=	27 # not yet ported as of 1.3
 
 SUBST_CLASSES+=		install
 SUBST_FILES.install=	Makefile

@@ -1,34 +1,28 @@
-# $NetBSD: Makefile,v 1.9 2016/03/05 11:27:53 jperkin Exp $
-#
+# $NetBSD: Makefile,v 1.34 2026/06/07 17:30:05 adam Exp $
 
-DISTNAME=	rtmpdump-2.4
+DISTNAME=	rtmpdump-2.6-git-6f6bb1353fc84f4cc37138baa99f586750028a01
+PKGNAME=	${DISTNAME:C/-git-.*/.0.0.20240301/}
 PKGREVISION=	3
 CATEGORIES=	net multimedia
-MASTER_SITES=	http://rtmpdump.mplayerhq.hu/download/
+#MASTER_SITES=	# manually created tarball from https://git.ffmpeg.org/rtmpdump
 
 MAINTAINER=	ryoon@NetBSD.org
-HOMEPAGE=	http://rtmpdump.mplayerhq.hu/
+HOMEPAGE=	https://rtmpdump.mplayerhq.hu/
 COMMENT=	Tools for handling RTMP stream
 LICENSE=	gnu-gpl-v2 AND gnu-lgpl-v2.1
 
 USE_LIBTOOL=	yes
-
 USE_TOOLS+=	pkg-config
-USE_LIBTOOL=	yes
 BUILD_DIRS=	. librtmp
+MAKE_ENV+=	XCFLAGS=${CFLAGS:Q}
+MAKE_ENV+=	XLDFLAGS=${LDFLAGS:Q}
 
 WRKSRC=		${WRKDIR}/rtmpdump
+
 PKGCONFIG_OVERRIDE+=	librtmp/librtmp.pc.in
 
 LDFLAGS.SunOS+=	-lnsl -lsocket
 
-SUBST_CLASSES+=			fix-paths
-SUBST_STAGE.fix-paths=		pre-configure
-SUBST_MESSAGE.fix-paths=	Fixing absolute paths.
-SUBST_FILES.fix-paths=		Makefile
-SUBST_FILES.fix-paths+=		librtmp/Makefile
-SUBST_SED.fix-paths=		-e 's,/usr/local,${PREFIX},g'
-
-.include "../../security/openssl/buildlink3.mk"
 .include "../../devel/zlib/buildlink3.mk"
+.include "../../security/openssl/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

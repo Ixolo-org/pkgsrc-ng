@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2016/01/15 08:58:21 wiz Exp $
+$NetBSD: distinfo,v 1.11 2026/03/27 22:55:09 markd Exp $
 
-SHA1 (tex-latexdiff-39223/latexdiff.tar.xz) = cd1d393c9166da25e5d9a9815c97bf7c09f7f091
-RMD160 (tex-latexdiff-39223/latexdiff.tar.xz) = a9fcfca85c66cf8c494faa2f89f74554a21775c2
-SHA512 (tex-latexdiff-39223/latexdiff.tar.xz) = 41152fa2c67a1209899d4354652bba54cc8930586ab39f117334ba0b2206bb1a64bac1b28fbadae2524a3438b04d74de6d9c7bd963539a82ffa4d89845a64584
-Size (tex-latexdiff-39223/latexdiff.tar.xz) = 54364 bytes
+BLAKE2s (latexdiff.r77278.tar.xz) = 75424ae9b07b0c64af5a42039039f36234ce35a7aa8ff0ce87c4bc3fc9f94850
+SHA512 (latexdiff.r77278.tar.xz) = a319e76b5fdc0069ef295534a023094db53535ba36a8943ba3d6af9035726dfa38809769e9082c72b56b7d97ccdda73774deb1c5eede5bb0a7fe74df35d7ae05
+Size (latexdiff.r77278.tar.xz) = 82136 bytes

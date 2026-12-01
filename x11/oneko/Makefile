@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.12 2012/10/29 05:06:42 asau Exp $
+# $NetBSD: Makefile,v 1.14 2026/08/03 13:12:33 wiz Exp $
 
 DISTNAME=		oneko-1.1b
 PKGNAME=		oneko-1.2
@@ -7,9 +7,8 @@ CATEGORIES=		x11 games
 MASTER_SITES=		${MASTER_SITE_XCONTRIB:S/contrib/R5contrib/}
 EXTRACT_SUFX=		.tar.Z
 
-PATCHFILES=		oneko-1.2.diff.gz
 PATCH_SITES=		http://www.bsddiary.net/oneko/
-PATCH_DIST_STRIP=	-p1
+PATCHFILES=		oneko-1.2.diff.gz
 
 MAINTAINER=		johnam@mail.kemper.org
 COMMENT=		Like xneko except on the desktop and with other animals

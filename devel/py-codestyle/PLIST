@@ -1,0 +1,11 @@
+@comment $NetBSD: PLIST,v 1.4 2025/04/12 08:21:18 adam Exp $
+bin/pycodestyle-${PYVERSSUFFIX}
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/entry_points.txt
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/pycodestyle.py
+${PYSITELIB}/pycodestyle.pyc
+${PYSITELIB}/pycodestyle.pyo

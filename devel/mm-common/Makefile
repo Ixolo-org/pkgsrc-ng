@@ -1,23 +1,26 @@
-# $NetBSD: Makefile,v 1.3 2016/05/14 13:50:37 prlw1 Exp $
+# $NetBSD: Makefile,v 1.18 2026/07/02 09:03:55 adam Exp $
 
-DISTNAME=	mm-common-0.9.10
+DISTNAME=	mm-common-1.0.8
 CATEGORIES=	devel gnome
 MASTER_SITES=	${MASTER_SITE_GNOME:=sources/mm-common/${PKGVERSION_NOREV:R}/}
 EXTRACT_SUFX=	.tar.xz
 
-MAINTAINER=	rodent@NetBSD.org
-HOMEPAGE=	http://www.gtkmm.org/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://www.gtkmm.org/
 COMMENT=	Provides build infrastructure utilities for GNOME C++ libraries
 LICENSE=	gnu-gpl-v2
 
-GNU_CONFIGURE=	yes
-USE_TOOLS+=	gzip pkg-config
 USE_LANGUAGES=	c++
+USE_TOOLS+=	gzip pkg-config
 
-PKGCONFIG_OVERRIDE+=	doctags/mm-common-libstdc++-uninstalled.pc.in
-PKGCONFIG_OVERRIDE+=	doctags/mm-common-libstdc++.pc.in
-PKGCONFIG_OVERRIDE+=	skeletonmm/skeleton/skeletonmm-uninstalled.pc.in
-PKGCONFIG_OVERRIDE+=	skeletonmm/skeleton/skeletonmm.pc.in
-PKGCONFIG_OVERRIDE+=	util/mm-common-util.pc.in
+REPLACE_PYTHON+=	util/build_scripts/dist-build-scripts.py
+REPLACE_PYTHON+=	util/build_scripts/dist-changelog.py
+REPLACE_PYTHON+=	util/build_scripts/doc-reference.py
+REPLACE_PYTHON+=	util/build_scripts/generate-binding.py
+REPLACE_PYTHON+=	util/doc_install.py
+REPLACE_PYTHON+=	util/doc_postprocess.py
+REPLACE_PYTHON+=	util/mm-common-get.in
 
+.include "../../devel/meson/build.mk"
+.include "../../lang/python/application.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.8 2015/01/10 15:21:41 prlw1 Exp $
+# $NetBSD: buildlink3.mk,v 1.13 2024/05/11 18:58:52 adam Exp $
 #
 # provided mostly for pkg-config
 
@@ -8,11 +8,10 @@ BUILDLINK_TREE+=	gtk-doc
 GTK_DOC_BUILDLINK3_MK:=
 
 BUILDLINK_API_DEPENDS.gtk-doc+=	gtk-doc>=1.18
+BUILDLINK_ABI_DEPENDS.gtk-doc+=	gtk-doc>=1.32nb13
 BUILDLINK_PKGSRCDIR.gtk-doc?=	../../textproc/gtk-doc
-# needed together with pkg-config by gtkdoc-depscan at runtime
-.include "../../devel/glib2/buildlink3.mk"
-
 BUILDLINK_DEPMETHOD.gtk-doc?=	build
+
 .endif # GTK_DOC_BUILDLINK3_MK
 
 BUILDLINK_TREE+=	-gtk-doc

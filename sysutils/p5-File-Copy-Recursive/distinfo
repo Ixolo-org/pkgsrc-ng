@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/11/04 01:32:23 agc Exp $
+$NetBSD: distinfo,v 1.13 2021/10/26 11:19:56 nia Exp $
 
-SHA1 (File-Copy-Recursive-0.38.tar.gz) = 6c3a48c8ba70ad6b1ea97c4aac6b1f2d310a8e8d
-RMD160 (File-Copy-Recursive-0.38.tar.gz) = b2d3a9f1f9682ae9ca8a74f30c2716bf0220a71c
-SHA512 (File-Copy-Recursive-0.38.tar.gz) = 49e5dbfc5bdbc554ad8a019c25db85ebfa55765a73758d95271b5f3de9550fd68b4d99aa287898d86bc6c11ea8de97469a85c53d4ad8534594b411be1f18eb87
-Size (File-Copy-Recursive-0.38.tar.gz) = 10843 bytes
+BLAKE2s (File-Copy-Recursive-0.45.tar.gz) = b4dc8f4bfd24c91ecfdc57fdac138ff899a10ff41c5f7787a0a38038c64b8b03
+SHA512 (File-Copy-Recursive-0.45.tar.gz) = 6d8a6c55bc54bfe5ce3834527776c6b1466d5672f5f8901c27053188bbc78e87dd62bed8d330c04079b02d0967be0a8d0cd779e67973cf79a2c6ff87d5921c60
+Size (File-Copy-Recursive-0.45.tar.gz) = 19256 bytes

@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.11 2012/10/23 18:16:24 asau Exp $
+# $NetBSD: Makefile,v 1.13 2023/12/22 18:13:23 zafer Exp $
 #
 
 DISTNAME=	destroy-20040415
 CATEGORIES=	security
-MASTER_SITES=	http://www.impurity.org/mirrors/destroy/
+MASTER_SITES=	#
 
 MAINTAINER=	shane@freebsdhackers.net
-HOMEPAGE=	http://www.freebsdhackers.net/destroy/
+#HOMEPAGE=	http://www.freebsdhackers.net/destroy/
 COMMENT=	Program to securely destroy files on the hard disk
 
 INSTALLATION_DIRS=	bin ${PKGMANDIR}/man1

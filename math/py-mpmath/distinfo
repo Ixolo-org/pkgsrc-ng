@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.7 2015/11/03 23:33:42 agc Exp $
+$NetBSD: distinfo,v 1.15 2026/03/15 09:25:15 adam Exp $
 
-SHA1 (mpmath-0.19.tar.gz) = 65da0ed4ed01d067f0f5b890ca28ad2f2fb56343
-RMD160 (mpmath-0.19.tar.gz) = 96c4f24528e8785209242cb9c36686c42248213f
-SHA512 (mpmath-0.19.tar.gz) = aeaef19f28b0c8a72d5bb093e23a8b1a8d6843f9087711e646b857c8a7722b11611fda76d3fe03c7fee042d0b69fc8f8bbbbb13a97c116a147346f36cdb4f8bf
-Size (mpmath-0.19.tar.gz) = 498564 bytes
+BLAKE2s (mpmath-1.4.1.tar.gz) = 104e29fccf38881c5947b6a91ee357d907d63f4d95ed023585ea164702b172da
+SHA512 (mpmath-1.4.1.tar.gz) = aef995ece7db9168142d2041e7bad1596713de0de4dcfde1d7ea173cd628edd791335db68bb6d73cda7bece78e42e1fb4c595bac69d084afaca59a6e3a22af16
+Size (mpmath-1.4.1.tar.gz) = 2093211 bytes

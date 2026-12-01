@@ -1,59 +1,69 @@
-$NetBSD: patch-texmf-dist_web2c_fmtutil.cnf,v 1.3 2016/06/16 04:06:11 markd Exp $
+$NetBSD: patch-texmf-dist_web2c_fmtutil.cnf,v 1.11 2026/04/03 06:01:02 markd Exp $
 
---- texmf-dist/web2c/fmtutil.cnf.orig	2016-05-15 01:17:09.000000000 +0000
+start with nothing set. populated by TEX_FORMATS
+
+--- texmf-dist/web2c/fmtutil.cnf.orig	2026-02-16 00:40:46.000000000 +0000
 +++ texmf-dist/web2c/fmtutil.cnf
-@@ -35,102 +35,3 @@
- # 
- # 4) usual comments start with "# ", whereas disabled configurations
- #    start with "#! " in this file.
--
--#
+@@ -41,118 +41,3 @@
+ # 5) The entries in the main TeX Live fmtutil.cnf are created from the
+ #    AddFormat directives in (ultimately) the *.tlpsrc files. Don't edit here.
+ #
 -# from aleph:
 -aleph aleph - *aleph.ini
--lamed aleph language.dat *lambda.ini
 -#
 -# from amstex:
 -amstex pdftex - -translate-file=cp227.tcx *amstex.ini
 -#
--# from context:
--cont-en pdftex cont-usr.tex -8bit *cont-en.mkii
--cont-en xetex cont-usr.tex -8bit *cont-en.mkii
--#! cont-fr pdftex cont-usr.tex -8bit *cont-fr.mkii
--#! cont-it pdftex cont-usr.tex -8bit *cont-it.mkii
--#! cont-nl pdftex cont-usr.tex -8bit *cont-nl.mkii
--#! cont-ro pdftex cont-usr.tex -8bit *cont-ro.mkii
+-# from context-legacy:
+-cont-en pdftex - -8bit *cont-en.mkii
+-cont-en xetex - -8bit *cont-en.mkii
 -#
 -# from cslatex:
--cslatex pdftex - -etex cslatex.ini
--pdfcslatex pdftex - -etex cslatex.ini
+-#! cslatex pdftex - -etex cslatex.ini
+-#! pdfcslatex pdftex - -etex cslatex.ini
 -#
 -# from csplain:
 -csplain pdftex - -etex -enc csplain-utf8.ini
+-luacsplain luatex - -etex csplain.ini
+-pdfcsplain luatex - -etex csplain.ini
 -pdfcsplain pdftex - -etex -enc csplain-utf8.ini
 -pdfcsplain xetex - -etex csplain.ini
--pdfcsplain luatex - -etex csplain.ini
 -#
 -# from eplain:
 -eplain pdftex language.dat -translate-file=cp227.tcx *eplain.ini
+-#
+-# from hitex:
+-hitex hitex language.def -etex -ltx hitex.ini
 -#
 -# from jadetex:
 -jadetex pdftex language.dat *jadetex.ini
 -pdfjadetex pdftex language.dat *pdfjadetex.ini
 -#
 -# from latex-bin:
--latex pdftex language.dat -translate-file=cp227.tcx *latex.ini
--pdflatex pdftex language.dat -translate-file=cp227.tcx *pdflatex.ini
 -dvilualatex luatex language.dat,language.dat.lua dvilualatex.ini
--lualatex luatex language.dat,language.dat.lua lualatex.ini
--#! luajitlatex luajittex language.dat,language.dat.lua lualatex.ini
+-latex pdftex language.dat -translate-file=cp227.tcx *latex.ini
+-lualatex luahbtex language.dat,language.dat.lua lualatex.ini
+-pdflatex pdftex language.dat -translate-file=cp227.tcx *pdflatex.ini
+-#
+-# from latex-bin-dev:
+-dvilualatex-dev luatex language.dat,language.dat.lua dvilualatex.ini
+-latex-dev pdftex language.dat -translate-file=cp227.tcx *latex.ini
+-lualatex-dev luahbtex language.dat,language.dat.lua lualatex.ini
+-pdflatex-dev pdftex language.dat -translate-file=cp227.tcx *pdflatex.ini
 -#
 -# from lollipop:
 -lollipop tex - lollipop.ini
 -#
--# from luatex:
--luatex luatex language.def,language.dat.lua luatex.ini
--dviluatex luatex language.def,language.dat.lua dviluatex.ini
+-# from luahbtex:
+-luahbtex luahbtex language.def,language.dat.lua luatex.ini
+-#
+-# from luajittex:
+-luajithbtex luajithbtex language.def,language.dat.lua luatex.ini
 -luajittex luajittex language.def,language.dat.lua luatex.ini
+-#
+-# from luatex:
+-dviluatex luatex language.def,language.dat.lua dviluatex.ini
+-luatex luatex language.def,language.dat.lua luatex.ini
 -#
 -# from metafont:
 -mf mf-nowin - -translate-file=cp227.tcx mf.ini
@@ -73,17 +83,21 @@ $NetBSD: patch-texmf-dist_web2c_fmtutil.cnf,v 1.3 2016/06/16 04:06:11 markd Exp 
 -# from mptopdf:
 -mptopdf pdftex - -translate-file=cp227.tcx mptopdf.tex
 -#
+-# from optex:
+-optex luahbtex - optex.ini
+-#
 -# from pdftex:
--pdftex pdftex language.def -translate-file=cp227.tcx *pdfetex.ini
 -etex pdftex language.def -translate-file=cp227.tcx *etex.ini
 -pdfetex pdftex language.def -translate-file=cp227.tcx *pdfetex.ini
+-pdftex pdftex language.def -translate-file=cp227.tcx *pdfetex.ini
 -#
 -# from platex:
--platex eptex language.dat *platex.ini
+-platex euptex language.dat *platex.ini
+-platex-dev euptex language.dat *platex.ini
 -#
 -# from ptex:
--ptex ptex - ptex.ini
--eptex eptex language.def *eptex.ini
+-eptex euptex language.def *eptex.ini
+-ptex euptex - ptex.ini
 -#
 -# from tex:
 -tex tex - tex.ini
@@ -93,15 +107,19 @@ $NetBSD: patch-texmf-dist_web2c_fmtutil.cnf,v 1.3 2016/06/16 04:06:11 markd Exp 
 -#
 -# from uplatex:
 -uplatex euptex language.dat *uplatex.ini
+-uplatex-dev euptex language.dat *uplatex.ini
 -#
 -# from uptex:
--uptex uptex - uptex.ini
 -euptex euptex language.def *euptex.ini
+-uptex euptex - uptex.ini
+-#
+-# from xelatex-dev:
+-xelatex-dev xetex language.dat -etex xelatex.ini
 -#
 -# from xetex:
--xetex xetex language.def -etex xetex.ini
 -xelatex xetex language.dat -etex xelatex.ini
+-xetex xetex language.def -etex xetex.ini
 -#
 -# from xmltex:
--xmltex pdftex language.dat *xmltex.ini
 -pdfxmltex pdftex language.dat *pdfxmltex.ini
+-xmltex pdftex language.dat *xmltex.ini

@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.33 2016/08/03 10:23:06 adam Exp $
+# $NetBSD: Makefile,v 1.61 2026/09/02 19:03:22 wiz Exp $
 #
 
 DISTNAME=		calcoo-1.3.18
-PKGREVISION=		22
+PKGREVISION=		47
 CATEGORIES=		math
 MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=calcoo/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://calcoo.sourceforge.net/
+HOMEPAGE=		https://calcoo.sourceforge.net/
 COMMENT=		Scientific calculator
 
 GNU_CONFIGURE=		yes

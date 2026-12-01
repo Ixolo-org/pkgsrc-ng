@@ -1,22 +1,22 @@
-# $NetBSD: Makefile,v 1.32 2016/03/05 11:27:40 jperkin Exp $
+# $NetBSD: Makefile,v 1.70 2026/05/14 16:40:22 ryoon Exp $
 
 DISTNAME=	libcomprex-0.3.3
-PKGREVISION=	9
+PKGREVISION=	43
 CATEGORIES=	archivers
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=gnupdate/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://gnupdate.sourceforge.net/components/libcomprex/index.xml
+HOMEPAGE=	https://gnupdate.sourceforge.net/components/libcomprex/index.xml
 COMMENT=	Library to handle (de)compression of files
 
-USE_LIBTOOL=		yes
-USE_TOOLS+=		pkg-config
-USE_PKGLOCALEDIR=	yes
-PKGCONFIG_OVERRIDE=	libcomprex.pc.in
-GNU_CONFIGURE=		yes
+USE_LIBTOOL=			yes
+USE_TOOLS+=			pkg-config
+USE_PKGLOCALEDIR=		yes
+PKGCONFIG_OVERRIDE=		libcomprex.pc.in
+GNU_CONFIGURE=			yes
 BROKEN_GETTEXT_DETECTION=	yes
-CONFIGURE_ENV+=		ac_cv_lib_curl_curl_formparse=yes
-REPLACE_SH=		comprex-config.in
+CONFIGURE_ENV+=			ac_cv_lib_curl_curl_formparse=yes
+REPLACE_SH=			comprex-config.in
 
 .include "../../archivers/bzip2/buildlink3.mk"
 .include "../../devel/gettext-lib/buildlink3.mk"

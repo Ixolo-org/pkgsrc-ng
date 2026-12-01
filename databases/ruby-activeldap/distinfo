@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.8 2015/11/03 01:56:30 agc Exp $
+$NetBSD: distinfo,v 1.21 2026/04/12 13:51:54 taca Exp $
 
-SHA1 (activeldap-3.2.2.gem) = d8784edc09dd29abc052bafa0f9ae3a6143ce767
-RMD160 (activeldap-3.2.2.gem) = 210ee4504357ea747b7bea67357e0b19025ee1be
-SHA512 (activeldap-3.2.2.gem) = f3a802fa1e05b2140fc0c14035ce4ec7037496a2de50908a1143bf3a2c89cf9de6a339ead075b38e7f8b8f7f78314cfd9fe414b64e71e89bdd8dce6b9ab7a1ad
-Size (activeldap-3.2.2.gem) = 218624 bytes
+BLAKE2s (activeldap-7.2.3.gem) = 4c5e2c2a5abc1381d44d164c27407148c4415ad271bce419c29123319cfd6195
+SHA512 (activeldap-7.2.3.gem) = c45f3e943d2f09d87ec696926e5fc97af716fb65be45a2e5819cdabc05d3f99aebd1806868baad449a94bc111b5b5e211b1ccca2e2bbe53a065637b6742c4a85
+Size (activeldap-7.2.3.gem) = 227328 bytes

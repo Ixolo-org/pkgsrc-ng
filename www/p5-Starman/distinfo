@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.11 2016/02/01 12:16:53 mef Exp $
+$NetBSD: distinfo,v 1.15 2026/04/29 06:52:22 wiz Exp $
 
-SHA1 (Starman-0.4014.tar.gz) = 810d3731c7f67b229dc9a16a5b6b4405896dfdec
-RMD160 (Starman-0.4014.tar.gz) = e522fb2cf0f52ca8c8bd2517b01c669c60441d0e
-SHA512 (Starman-0.4014.tar.gz) = 27e5735a1bd2c29944c469f19a6e05cae038da0f678ca6a12bdae87dd075e4e433e3f4126507f90284a71aa5baf1b8babd120603d265d8b1f3b7b1a6528e0c9f
-Size (Starman-0.4014.tar.gz) = 29002 bytes
+BLAKE2s (Starman-0.4018.tar.gz) = 865f38443edc5d98f51b6360c4c48cc617a454e175067586c78bffc15cfafbc0
+SHA512 (Starman-0.4018.tar.gz) = b839ea13b94ec9556145956a7d3f6973ed99579d30a6102c325e9eac6b306aa6f64f5ac000159a01142fa380a149f5c2be890c6fc3f8846f9922993c489c81fe
+Size (Starman-0.4018.tar.gz) = 33079 bytes

@@ -1,8 +1,5 @@
-$NetBSD: distinfo,v 1.14 2015/11/04 03:29:05 agc Exp $
+$NetBSD: distinfo,v 1.31 2024/12/26 18:28:45 bsiegert Exp $
 
-SHA1 (exo-0.10.7.tar.bz2) = 1edbd1eeda577ff0a0473145490b33eb8f9c24c4
-RMD160 (exo-0.10.7.tar.bz2) = a7722904640c96aafe69c5599d4bc55b3e52f1be
-SHA512 (exo-0.10.7.tar.bz2) = 5a872e6895595da027f403fb7951922c40481d53242cb4d9c3da2d36690c61dce2fdb34ba0eb39367558a5e3055733af25432d1f3a8f60984b7e2ed997408b60
-Size (exo-0.10.7.tar.bz2) = 1262301 bytes
-SHA1 (patch-af) = 60bcdb551f5c659b8335107ec77203fd9797aabf
-SHA1 (patch-exo-helper_helpers_Thunar.desktop.in.in) = dfeecc4d288f4d014d8ceb2c63b5625bddc40b12
+BLAKE2s (exo-4.20.0.tar.bz2) = b3f1c5155f8b8a50ea6f6e6ab9a21260c2d92cfbd0c1ad2405dbdddec61ec27e
+SHA512 (exo-4.20.0.tar.bz2) = 7481f47bb0c8eb5cdc8d7db3e67c1cdaa81e3ef0833281b5380f3eab41e3c2f7112a22b37a3ce305a052b261444fd9f11c130150663deb1b4a220a998321284b
+Size (exo-4.20.0.tar.bz2) = 1100703 bytes

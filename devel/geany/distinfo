@@ -1,6 +1,6 @@
-$NetBSD: distinfo,v 1.13 2016/07/31 18:30:21 schmonz Exp $
+$NetBSD: distinfo,v 1.25 2025/07/14 22:09:27 gutteridge Exp $
 
-SHA1 (geany-1.28.tar.gz) = 211fb5be9f83a2c7446c05b9b3b58613c825f642
-RMD160 (geany-1.28.tar.gz) = 155aa899193037241cb0c0815e9ea78c328d82bb
-SHA512 (geany-1.28.tar.gz) = 3f784143da56c842b66b9bec7796e5675e97da76126c60c12644ca69a9a32bd8a494c1e09af2850801076b12a799676d5fc49b96af4d0f805efa28cddfb79e0a
-Size (geany-1.28.tar.gz) = 5907522 bytes
+BLAKE2s (geany-2.1.tar.bz2) = 570c90de5553dc3b68613108c746d986698b0b83cd2de062583fd766cdc6f58d
+SHA512 (geany-2.1.tar.bz2) = 778e6322e0f3a684c3345fe7558b637999d8903a568ed55fa24016443ace6c9d755a988fc19e8b26ad3e5df205c7a8bd3aa01b0b24036fac7cee867e8ba199e7
+Size (geany-2.1.tar.bz2) = 6908595 bytes
+SHA1 (patch-scintilla_include_ScintillaTypes.h) = 2551117be6274e30e79bb22658d66bf252a35a53

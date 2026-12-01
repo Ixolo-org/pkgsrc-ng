@@ -1,16 +1,21 @@
-# $NetBSD: Makefile,v 1.70 2016/05/01 00:48:33 ryoon Exp $
+# $NetBSD: Makefile,v 1.112 2026/01/07 08:46:44 wiz Exp $
 
 PKGNAME=	${PYPKGPREFIX}-subversion-${SVNVER}
+PKGREVISION=	2
 COMMENT=	Python bindings and tools for Subversion
 
 .include "../../devel/subversion/Makefile.common"
 
 SHLIBTOOL_OVERRIDE=	# empty
+TOOLS_BROKEN+=		perl
 
-CONFIGURE_ENV+=		PYTHON2=${PYTHONBIN:Q}
+CPPFLAGS+=		-P # for APR_INT64_T_FMT
+CONFIGURE_ARGS+=	--with-py3c=${BUILDLINK_PREFIX.py-py3c}/${PYINC}/py3c
+CONFIGURE_ARGS+=	--with-swig=${PREFIX}/bin/swig3.0
+CONFIGURE_ENV+=		PYTHON=${PYTHONBIN:Q}
 
 PY_PATCHPLIST=		YES
-REPLACE_PYTHON=	tools/hook-scripts/mailer/mailer.py
+REPLACE_PYTHON=		tools/hook-scripts/mailer/mailer.py
 PYTHON_SELF_CONFLICT=	YES
 
 BUILD_TARGET=		swig-py
@@ -35,8 +40,12 @@ post-install:
 	${INSTALL_DATA} \
 		${WRKSRC}/tools/hook-scripts/mailer/mailer.conf.example \
 		${DESTDIR}${SVNEXAMPLES}/hook-scripts
+	${PY_COMPILE_O_ALL} ${DESTDIR}${PREFIX}/${PYSITELIB}/libsvn
+	${PY_COMPILE_O_ALL} ${DESTDIR}${PREFIX}/${PYSITELIB}/svn
 
 .include "../../devel/subversion-base/buildlink3.mk"
+.include "../../devel/swig3/buildlink3.mk"
+.include "../../lang/py-py3c/buildlink3.mk"
 .include "../../lang/python/application.mk"
 .include "../../lang/python/extension.mk"
 .include "../../mk/bsd.pkg.mk"

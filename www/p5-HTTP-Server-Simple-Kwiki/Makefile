@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.13 2016/06/08 19:25:07 wiz Exp $
+# $NetBSD: Makefile,v 1.24 2026/07/16 19:06:04 wiz Exp $
 
 DISTNAME=	HTTP-Server-Simple-Kwiki-0.29
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	8
+PKGREVISION=	18
 CATEGORIES=	www perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=HTTP/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/HTTP-Server-Simple-Kwiki/
+HOMEPAGE=	https://metacpan.org/release/HTTP-Server-Simple-Kwiki
 COMMENT=	Standalone HTTP server for Kwiki
 
 PERL5_MODULE_TYPE=	Module::Build

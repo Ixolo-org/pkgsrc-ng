@@ -1,4 +1,4 @@
-@comment $NetBSD: PLIST,v 1.11 2016/02/14 04:20:24 markd Exp $
+@comment $NetBSD: PLIST,v 1.15 2025/08/24 15:44:12 wiz Exp $
 bin/genkdmconf
 bin/kaccess
 bin/kapplymousetheme
@@ -156,7 +156,6 @@ lib/kde4/kcm_keys.so
 lib/kde4/kcm_krunner_kill.so
 lib/kde4/kcm_ksplashthemes.so
 lib/kde4/kcm_kwin4_effect_builtins.so
-${PLIST.gles}lib/kde4/kwin4_effect_gles_builtins.so
 lib/kde4/kcm_kwin4_genericscripted.so
 lib/kde4/kcm_kwin_scripts.so
 lib/kde4/kcm_kwincompositing.so
@@ -188,8 +187,8 @@ lib/kde4/kded_freespacenotifier.so
 lib/kde4/kded_kephal.so
 lib/kde4/kded_keyboard.so
 lib/kde4/kded_khotkeys.so
-${PLIST.utempter}lib/kde4/kded_kwrited.so
 lib/kde4/kded_ktouchpadenabler.so
+${PLIST.utempter}lib/kde4/kded_kwrited.so
 lib/kde4/kded_powerdevil.so
 lib/kde4/kded_randrmonitor.so
 lib/kde4/kded_statusnotifierwatcher.so
@@ -221,6 +220,7 @@ lib/kde4/kwin3_b2.so
 lib/kde4/kwin3_laptop.so
 lib/kde4/kwin3_oxygen.so
 lib/kde4/kwin4_effect_builtins.so
+${PLIST.gles}lib/kde4/kwin4_effect_gles_builtins.so
 lib/kde4/kwin_b2_config.so
 lib/kde4/kwin_oxygen_config.so
 lib/kde4/libexec/fontinst
@@ -281,10 +281,8 @@ lib/kde4/plasma_containmentactions_switchactivity.so
 lib/kde4/plasma_containmentactions_switchdesktop.so
 lib/kde4/plasma_containmentactions_switchwindow.so
 lib/kde4/plasma_engine_activities.so
-lib/kde4/plasma_engine_akonadi.so
 lib/kde4/plasma_engine_applicationjobs.so
 lib/kde4/plasma_engine_apps.so
-lib/kde4/plasma_engine_calendar.so
 lib/kde4/plasma_engine_devicenotifications.so
 lib/kde4/plasma_engine_dict.so
 lib/kde4/plasma_engine_executable.so
@@ -299,7 +297,6 @@ lib/kde4/plasma_engine_notifications.so
 lib/kde4/plasma_engine_nowplaying.so
 lib/kde4/plasma_engine_places.so
 lib/kde4/plasma_engine_powermanagement.so
-lib/kde4/plasma_engine_rss.so
 lib/kde4/plasma_engine_searchlaunch.so
 lib/kde4/plasma_engine_share.so
 lib/kde4/plasma_engine_soliddevice.so
@@ -426,10 +423,6 @@ lib/libweather_ion.so.6.0.0
 ${PYSITELIB}/PyKDE4/plasmascript.py
 ${PYSITELIB}/PyKDE4/plasmascript.pyc
 lib/strigi/strigita_font.so
-share/PolicyKit/policy/org.kde.fontinst.policy
-share/PolicyKit/policy/org.kde.kcontrol.kcmclock.policy
-share/PolicyKit/policy/org.kde.kcontrol.kcmkdm.policy
-share/PolicyKit/policy/org.kde.ksysguard.processlisthelper.policy
 share/applications/kde4/kdesystemsettings.desktop
 share/applications/kde4/kfontview.desktop
 share/applications/kde4/kinfocenter.desktop
@@ -1838,8 +1831,8 @@ share/kde4/services/kded/freespacenotifier.desktop
 share/kde4/services/kded/kephal.desktop
 share/kde4/services/kded/keyboard.desktop
 share/kde4/services/kded/khotkeys.desktop
-${PLIST.utempter}share/kde4/services/kded/kwrited.desktop
 share/kde4/services/kded/ktouchpadenabler.desktop
+${PLIST.utempter}share/kde4/services/kded/kwrited.desktop
 share/kde4/services/kded/powerdevil.desktop
 share/kde4/services/kded/randrmonitor.desktop
 share/kde4/services/kded/statusnotifierwatcher.desktop
@@ -1991,7 +1984,6 @@ share/kde4/services/plasma-containmentactions-switchdesktop.desktop
 share/kde4/services/plasma-containmentactions-switchwindow.desktop
 share/kde4/services/plasma-dataengine-applicationjobs.desktop
 share/kde4/services/plasma-dataengine-apps.desktop
-share/kde4/services/plasma-dataengine-calendar.desktop
 share/kde4/services/plasma-dataengine-devicenotifications.desktop
 share/kde4/services/plasma-dataengine-dict.desktop
 share/kde4/services/plasma-dataengine-executable.desktop
@@ -2006,7 +1998,6 @@ share/kde4/services/plasma-dataengine-notifications.desktop
 share/kde4/services/plasma-dataengine-nowplaying.desktop
 share/kde4/services/plasma-dataengine-places.desktop
 share/kde4/services/plasma-dataengine-powermanagement.desktop
-share/kde4/services/plasma-dataengine-rss.desktop
 share/kde4/services/plasma-dataengine-share-addon-im9.desktop
 share/kde4/services/plasma-dataengine-share-addon-imgsusepasteorg.desktop
 share/kde4/services/plasma-dataengine-share-addon-imgur.desktop
@@ -2025,7 +2016,6 @@ share/kde4/services/plasma-dataengine-tasks.desktop
 share/kde4/services/plasma-dataengine-time.desktop
 share/kde4/services/plasma-dataengine-weather.desktop
 share/kde4/services/plasma-engine-activities.desktop
-share/kde4/services/plasma-engine-akonadi.desktop
 share/kde4/services/plasma-engine-searchlaunch.desktop
 share/kde4/services/plasma-geolocation-ip.desktop
 share/kde4/services/plasma-layout-org.kde.plasma-desktop.SaL.desktop
@@ -2147,5 +2137,9 @@ share/kde4/servicetypes/solid-device-type.desktop
 share/kde4/servicetypes/systemsettingscategory.desktop
 share/kde4/servicetypes/systemsettingsexternalapp.desktop
 share/kde4/servicetypes/systemsettingsview.desktop
+@comment share/polkit-1/actions/org.kde.fontinst.policy
+@comment share/polkit-1/actions/org.kde.kcontrol.kcmclock.policy
+@comment share/polkit-1/actions/org.kde.kcontrol.kcmkdm.policy
+@comment share/polkit-1/actions/org.kde.ksysguard.processlisthelper.policy
 share/sounds/pop.wav
 @pkgdir share/kde/config/kdm/sessions

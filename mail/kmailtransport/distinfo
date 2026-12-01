@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2026/09/06 11:02:55 markd Exp $
+
+BLAKE2s (kmailtransport-26.08.0.tar.xz) = 0d8a654547b7f3a1a6357ae337a52f446d3983ce1ec41de3fdbb2637f34123a1
+SHA512 (kmailtransport-26.08.0.tar.xz) = 84dcd83a1aafbc620e9ac396f8b438bb773658fe991c0894e4dbd3323dedb51b3bed312b5c401adce6e31bd8d5b8071428d451bd025a6b464b19eb2127194604
+Size (kmailtransport-26.08.0.tar.xz) = 202332 bytes

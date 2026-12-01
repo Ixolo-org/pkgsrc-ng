@@ -1,25 +1,22 @@
-# $NetBSD: Makefile,v 1.92 2016/05/31 15:04:51 mef Exp $
-#
-# Please run 'make files/gtar.1' when updating version of this package
-# to regenerate the man page. converters/help2man is needed.
+# $NetBSD: Makefile,v 1.101 2025/04/21 16:17:51 wiz Exp $
 
 .include "../../archivers/gtar/Makefile.common"
 
 PKGNAME=	${DISTNAME:S/tar/gtar-base/}
-COMMENT=	The GNU tape archiver with remote magnetic tape support
-LICENSE=	gnu-gpl-v3
 
 CONFLICTS=	gcpio-[0-9]*
 
 USE_PKGLOCALEDIR=	yes
 USE_TOOLS+=		msgfmt
 GNU_CONFIGURE=		yes
+TEST_TARGET=		check
 
 INSTALLATION_DIRS=	${PKGMANDIR}/man1
 INSTALLATION_DIRS+=	${PKGGNUDIR}bin ${PKGGNUDIR}libexec
 INSTALLATION_DIRS+=	${PKGGNUDIR}${PKGMANDIR}/man1
 
 .include "../../mk/bsd.prefs.mk"
+.include "options.mk"
 
 CONFIGURE_ARGS+=	--program-prefix=g
 
@@ -35,12 +32,19 @@ CONFIGURE_ENV+=		ac_cv_have_decl_strtoimax=no
 LDFLAGS.SCO_SV+=	-lsocket
 .endif
 
-PLIST_VARS+=		gtar rmt
+.if ${OPSYS} == "FreeBSD"
+.  for p in ${LP32PLATFORMS}
+.    if !empty(MACHINE_PLATFORM:M${p})
+# Required on platforms where time_t is signed 32-bit.
+CONFIGURE_ARGS+=	--disable-year2038
+.    endif
+.  endfor
+.endif
 
-TEST_TARGET=		check
+PLIST_VARS+=		rmt
 
 # don't include rmt if gtar won't build it
-.if ${OPSYS} != "Interix" && ${OPSYS} != "Darwin" && ${OS_VARIANT} != "SCOOSR5" && ${OPSYS} != "AIX"
+.if ${OPSYS} != "Darwin" && ${OS_VARIANT} != "SCOOSR5" && ${OPSYS} != "AIX"
 PLIST.rmt=		yes
 .endif
 
@@ -49,7 +53,9 @@ PLIST.rmt=		yes
 CONFIGURE_ENV+=		gt_cv_func_gnugettext3_libintl=yes
 .endif
 
-CPPFLAGS.MirBSD+=	-Dstrtoimax=strtoll -Dstrtoumax=strtoull
+# From sigwait(3):
+CFLAGS.OpenBSD+=	-pthread
+LDFLAGS.OpenBSD+=	-pthread
 
 #bug 20453 in bug-gzip list, passed onto gnulib
 CONFIGURE_ENV.AIX+=	ac_cv_header_wctype_h=no
@@ -67,5 +73,4 @@ post-install:
 	${LN} -sf ${PREFIX}/${o} ${DESTDIR}${PREFIX}/${n}
 .endfor
 
-.include "../../devel/gettext-lib/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

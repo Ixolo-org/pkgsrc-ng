@@ -1,15 +1,28 @@
-# $NetBSD: Makefile,v 1.2 2014/03/31 08:31:44 wiz Exp $
+# $NetBSD: Makefile,v 1.18 2024/04/02 17:26:45 ktnb Exp $
 
-DISTNAME=	uncrustify-0.60
+DISTNAME=	uncrustify-0.78.1
 CATEGORIES=	textproc
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=uncrustify/}
+MASTER_SITES=	${MASTER_SITE_GITHUB:=uncrustify/}
+GITHUB_TAG=	${DISTNAME}
 
 MAINTAINER=	ryoon@NetBSD.org
-HOMEPAGE=	http://uncrustify.sourceforge.net/
+HOMEPAGE=	https://uncrustify.sourceforge.net/
 COMMENT=	Source Code Beautifier for C-like languages
 LICENSE=	gnu-gpl-v2
 
-GNU_CONFIGURE=	yes
+USE_CMAKE=	yes
 USE_LANGUAGES=	c c++
 
+USE_CXX_FEATURES+=	regex
+
+OBJDIR=			${WRKSRC}/build
+CONFIGURE_DIRS=		${OBJDIR}
+CMAKE_ARG_PATH=		${WRKSRC}
+
+PYTHON_FOR_BUILD_ONLY=		tool
+
+pre-configure:
+	${MKDIR} ${WRKSRC}/build
+
+.include "../../lang/python/pyversion.mk"
 .include "../../mk/bsd.pkg.mk"

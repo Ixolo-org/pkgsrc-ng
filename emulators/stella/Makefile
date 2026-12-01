@@ -1,31 +1,23 @@
-# $NetBSD: Makefile,v 1.46 2015/12/21 06:46:04 dbj Exp $
+# $NetBSD: Makefile,v 1.70 2026/09/02 19:01:59 wiz Exp $
 
-STELLA_VERSION=	4.6.7
-DISTNAME=	stella-${STELLA_VERSION}-src
-PKGNAME=	stella-${STELLA_VERSION}
-CATEGORIES=	emulators
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=stella/}
+PKGREVISION= 10
+.include "Makefile.common"
+
+PKGNAME=	${DISTNAME:S/-src//1}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://stella.sourceforge.net/
+HOMEPAGE=	https://stella-emu.github.io/
 COMMENT=	Multi-platform Atari 2600 VCS emulator
-LICENSE=	gnu-gpl-v2
 
-WRKSRC=			${WRKDIR}/${PKGNAME_NOREV}
-USE_LANGUAGES=		c c++
-USE_TOOLS+=		gmake
-UNLIMIT_RESOURCES=	datasize
+USE_TOOLS+=	gmake
 
 HAS_CONFIGURE=		YES
 CONFIGURE_ARGS+=	--prefix=${PREFIX}
 
-.if ${MACHINE_ARCH} == "arm" || ${MACHINE_ARCH} == "arm32"
-GCC_REQD+=	3.0
-.endif
-
-.include "../../sysutils/desktop-file-utils/desktopdb.mk"
 .include "../../devel/SDL2/buildlink3.mk"
 .include "../../devel/zlib/buildlink3.mk"
 .include "../../graphics/hicolor-icon-theme/buildlink3.mk"
 .include "../../graphics/png/buildlink3.mk"
+.include "../../sysutils/desktop-file-utils/desktopdb.mk"
+.include "../../mk/pthread.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

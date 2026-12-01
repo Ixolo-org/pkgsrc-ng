@@ -1,35 +1,28 @@
-# $NetBSD: Makefile,v 1.8 2016/06/19 23:23:02 jaapb Exp $
+# $NetBSD: Makefile,v 1.63 2026/08/25 18:07:44 wiz Exp $
 
-VERSION=	1.2.2
-GITHUB_PROJECT=	opam
-DISTNAME=	${GITHUB_PROJECT}-${VERSION}
-PKGNAME=	ocaml-${DISTNAME}
+DISTNAME=	opam-full-2.5.2
+PKGNAME=	ocaml-${DISTNAME:S/-full//}
 CATEGORIES=	misc
-MASTER_SITES=	${MASTER_SITE_GITHUB:=ocaml/}
+MASTER_SITES=	${MASTER_SITE_GITHUB:=ocaml/opam/releases/download/${PKGVERSION_NOREV}/}
 
-MAINTAINER=	jaapb@NetBSD.org
-HOMEPAGE=	http://opam.ocaml.org/
+MAINTAINER=	kit-ty-kate@exn.st
+HOMEPAGE=	https://opam.ocaml.org/
 COMMENT=	OCaml package manager
 LICENSE=	gnu-lgpl-v3
+
+TOOL_DEPENDS+=	ocaml-dune-[0-9]*:../../devel/ocaml-dune
+
+DEPENDS+=	curl-[0-9]*:../../www/curl
+DEPENDS+=	rsync-[0-9]*:../../net/rsync
+
 MAKE_JOBS_SAFE=	no
-
+USE_LANGUAGES+=	c c++
 HAS_CONFIGURE=	yes
-USE_TOOLS+=	gawk gmake
+USE_TOOLS+=	gmake
 
-CONFIGURE_ARGS+=	--prefix=${PREFIX} --mandir=${PREFIX}/${PKGMANDIR}
+CONFIGURE_ARGS+=	--prefix=${PREFIX}
+CONFIGURE_ARGS+=	--mandir=${PREFIX}/${PKGMANDIR}
+CONFIGURE_ARGS+=	--with-vendored-deps --with-mccs
 
-BUILD_TARGET=	all
-INSTALL_TARGET=	install libinstall
-INSTALL_ENV+=	LIBINSTALL_DIR=${DESTDIR}${PREFIX}/${OCAML_SITELIBDIR}
-
-.include "../../devel/ocaml-cmdliner/buildlink3.mk"
-.include "../../devel/ocaml-extlib/buildlink3.mk"
-.include "../../devel/ocaml-re/buildlink3.mk"
-.include "../../devel/ocamlgraph/buildlink3.mk"
-.include "../../lang/camlp4/buildlink3.mk"
-.include "../../misc/dose3/buildlink3.mk" # with ocamlgraph option
-.include "../../misc/ocaml-cudf/buildlink3.mk"
-.include "../../textproc/ocaml-jsonm/buildlink3.mk"
-.include "../../www/curl/buildlink3.mk"
-.include "../../mk/ocaml.mk"
+.include "../../lang/ocaml/ocaml.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,21 +1,17 @@
-# $NetBSD: Makefile,v 1.23 2016/05/17 10:32:07 fhajny Exp $
+# $NetBSD: Makefile,v 1.32 2022/03/01 19:15:38 schmonz Exp $
 #
 
 DISTNAME=		qmail-qfilter-2.1
-PKGREVISION=		3
+PKGREVISION=		7
 CATEGORIES=		mail
 MASTER_SITES=		${HOMEPAGE}
 
 MAINTAINER=		schmonz@NetBSD.org
-HOMEPAGE=		http://untroubled.org/qmail-qfilter/
+HOMEPAGE=		https://untroubled.org/qmail-qfilter/
 COMMENT=		Multi-filter front end for qmail-queue
-LICENSE=		gnu-gpl-v2
+LICENSE=		unlicense
 
 DEPENDS+=		qmail>=1.03nb9:../../mail/qmail
-
-PKG_DESTDIR_SUPPORT=	destdir
-
-OWN_DIRS_PERMS+=	${QMAIL_QFILTER_TMPDIR} qmaild ${REAL_ROOT_GROUP} 700
 
 REPLACE_PERL=		samples/block-long-dates			\
 			samples/deny-filetypes				\
@@ -24,25 +20,29 @@ REPLACE_PERL=		samples/block-long-dates			\
 SUBST_CLASSES+=		paths
 SUBST_STAGE.paths=	do-configure
 SUBST_FILES.paths=	qmail-qfilter.c
-SUBST_SED.paths=	-e 's|/tmp|${QMAIL_QFILTER_TMPDIR}|g'
 SUBST_SED.paths+=	-e 's|/var/qmail|${QMAILDIR}|g'
 SUBST_MESSAGE.paths=	Fixing paths.
 
-INSTALLATION_DIRS=	bin man ${PKGMANDIR}/man1 share/examples/qmail-qfilter
-INSTALL_ENV+=		install_prefix=${DESTDIR:Q}
-BUILD_DEFS+=		QMAILDIR QMAIL_QFILTER_TMPDIR
+INSTALLATION_DIRS=	bin ${PKGMANDIR}/man1 share/examples/qmail-qfilter
+BUILD_DEFS+=		QMAILDIR
 
-DJB_RESTRICTED=		NO
 DJB_MAKE_TARGETS=	NO
+BUILD_TARGET=		programs
 
 .include "../../mk/bsd.prefs.mk"
 
-post-install:
+post-extract:
+	${RM} -f ${WRKSRC}/COPYING
+
+do-install:
+	${INSTALL_PROGRAM} ${WRKSRC}/qmail-qfilter			\
+		${DESTDIR}${PREFIX}/bin
 	for i in ${REPLACE_PERL}; do					\
 		${INSTALL_SCRIPT} ${WRKSRC}/$${i}			\
 			${DESTDIR}${PREFIX}/share/examples/qmail-qfilter; \
 	done
+	${INSTALL_MAN} ${WRKSRC}/qmail-qfilter.1			\
+		${DESTDIR}${PREFIX}/${PKGMANDIR}/man1
 
-.include "../../devel/bglibs/buildlink3.mk"
 .include "../../mk/djbware.mk"
 .include "../../mk/bsd.pkg.mk"

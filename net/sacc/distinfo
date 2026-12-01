@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.9 2023/10/19 19:06:11 leot Exp $
+
+BLAKE2s (sacc-1.07.tar.gz) = 13523c149431ed3199b9962dae543ab0da6e5bd001ef75b77cd54222502e609a
+SHA512 (sacc-1.07.tar.gz) = df4ea8ba797a0ff826cd6afa3840106bdb0e3d358d790ffbece9537b01819d7f60e13f92318cf1a6d18cf1e0408c6ac4518bb9bd7552a941bd2e9ec3a9c37aa8
+Size (sacc-1.07.tar.gz) = 15850 bytes

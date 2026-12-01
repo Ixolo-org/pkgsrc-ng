@@ -1,37 +1,29 @@
-# $NetBSD: Makefile,v 1.150 2016/08/23 15:53:14 taca Exp $
+# $NetBSD: Makefile,v 1.171 2026/07/30 16:19:20 taca Exp $
 
-DISTNAME=	phpMyAdmin-4.6.4-all-languages
-PKGNAME=	${DISTNAME:S/-all-languages//:tl}
+DISTNAME=	phpMyAdmin-4.9.10-all-languages
+PKGNAME=	${PHP_PKG_PREFIX}-${DISTNAME:S/-all-languages//:tl}
+PKGREVISION=	1
 CATEGORIES=	databases www
 MASTER_SITES=	https://files.phpmyadmin.net/phpMyAdmin/${PKGVERSION_NOREV}/
 EXTRACT_SUFX=	.tar.xz
 
-MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.phpmyadmin.net/
+MAINTAINER=	tm@NetBSD.org
+HOMEPAGE=	https://www.phpmyadmin.net/
 COMMENT=	Set of PHP-scripts to adminstrate MySQL over the WWW
 LICENSE=	gnu-gpl-v2
 
-DEPENDS+=	${PHP_PKG_PREFIX}-bz2>=5.3.0:../../archivers/php-bz2
-DEPENDS+=	${PHP_PKG_PREFIX}-zip>=5.3.0:../../archivers/php-zip
-DEPENDS+=	${PHP_PKG_PREFIX}-zlib>=5.3.0:../../archivers/php-zlib
-DEPENDS+=	${PHP_PKG_PREFIX}-mbstring>=5.3.0:../../converters/php-mbstring
-DEPENDS+=	${PHP_PKG_PREFIX}-gettext>=5.3.0:../../devel/php-gettext
-DEPENDS+=	${PHP_PKG_PREFIX}-mysqli>=5.3.0:../../databases/php-mysqli
-DEPENDS+=	${PHP_PKG_PREFIX}-gd>=5.3.0:../../graphics/php-gd
-DEPENDS+=	${PHP_PKG_PREFIX}-mcrypt>=5.3.0:../../security/php-mcrypt
-DEPENDS+=	${PHP_PKG_PREFIX}-json>=5.3.0:../../textproc/php-json
+DEPENDS+=	${PHP_PKG_PREFIX}-bz2>=${PHP_BASE_VERS}:../../archivers/php-bz2
+DEPENDS+=	${PHP_PKG_PREFIX}-zip>=${PHP_BASE_VERS}:../../archivers/php-zip
+DEPENDS+=	${PHP_PKG_PREFIX}-zlib>=${PHP_BASE_VERS}:../../archivers/php-zlib
+DEPENDS+=	${PHP_PKG_PREFIX}-mbstring>=${PHP_BASE_VERS}:../../converters/php-mbstring
+DEPENDS+=	${PHP_PKG_PREFIX}-gettext>=${PHP_BASE_VERS}:../../devel/php-gettext
+DEPENDS+=	${PHP_PKG_PREFIX}-mysqli>=${PHP_BASE_VERS}:../../databases/php-mysqli
+DEPENDS+=	${PHP_PKG_PREFIX}-gd>=${PHP_BASE_VERS}:../../graphics/php-gd
 
+PHP_REQUIRE_MODULE=	mcrypt
+
+USE_LANGUAGES=	# none
 USE_TOOLS+=	pax
-
-FILES_SUBST+=	APACHE_GROUP=${APACHE_GROUP} APACHE_USER=${APACHE_USER}
-FILES_SUBST+=	PMSETUPDIR=${PMSETUPDIR} PMSETUPFILE=${PMSETUPFILE}
-MESSAGE_SUBST+=	CONF_INC_PHP=${CONF_INC_PHP} PMCONFFILE=${PMCONFFILE}
-
-CONF_INC_PHP=	${PREFIX}/share/phpmyadmin/config.inc.php
-DOC_FILES=	CONTRIBUTING.md ChangeLog DCO LICENSE README \
-		RELEASE-DATE-${PKGVERSION_NOREV}
-
-.include "../../mk/bsd.prefs.mk"
 
 APACHE_USER?=	www
 APACHE_GROUP?=	www
@@ -43,55 +35,63 @@ BUILD_DEFS+=	APACHE_USER APACHE_GROUP VARBASE
 PKG_USERS_VARS=		APACHE_USER
 PKG_GROUPS_VARS=	APACHE_GROUP
 
+PKG_SYSCONFSUBDIR=	phpmyadmin
+
+FILES_SUBST+=	APACHE_GROUP=${APACHE_GROUP} APACHE_USER=${APACHE_USER}
+FILES_SUBST+=	PMCONFDIR=${PMCONFDIR} PMVARDIR=${PMVARDIR}
+MESSAGE_SUBST+=	PMCONFDIR=${PMCONFDIR} PMCONFFILE=${PMCONFFILE}
+
+DOC_FILES=	ChangeLog CONTRIBUTING.md LICENSE \
+		README RELEASE-DATE-${PKGVERSION_NOREV}
+
 EXDIR=		${PREFIX}/share/examples/phpmyadmin
+PMCONFDIR=	${PKG_SYSCONFDIR}
 PMCONFFILE=	${PKG_SYSCONFDIR}/config.inc.php
-PMSETUPDIR=	${VARBASE}/phpmyadmin
-PMSETUPFILE=	${PMSETUPDIR}/config.inc.php
 PMDIR=		${PREFIX}/share/phpmyadmin
+PMVARDIR=	${VARBASE}/phpmyadmin
+
+REPLACE_PHP+=	vendor/phpmyadmin/sql-parser/bin/highlight-query
+REPLACE_PHP+=	vendor/bin/highlight-query
+REPLACE_PHP+=	vendor/phpmyadmin/sql-parser/bin/lint-query
+REPLACE_PHP+=	vendor/bin/lint-query
+REPLACE_PHP+=	vendor/phpmyadmin/sql-parser/bin/tokenize-query
+REPLACE_PHP+=	vendor/bin/tokenize-query
+
+REPLACE_SH+=	vendor/twig/twig/drupal_test.sh
 
 CONF_FILES+=	${EXDIR}/apache.conf ${PKG_SYSCONFDIR}/apache.conf
 
-SRCS=		*.css *.ico *.php *.txt doc/html js libraries locale setup \
-		sql templates test themes
-
-PKG_SYSCONFSUBDIR=	phpmyadmin
+SRCS=		*.css *.ico *.php *.txt doc js libraries locale setup \
+		sql templates themes vendor
 
 NO_BUILD=		yes
 
-CHECK_INTERPRETER_SKIP=	share/phpmyadmin/test/install-runkit
-
 SUBST_CLASSES+=		paths
 SUBST_FILES.paths+=	${WRKDIR}/phpmyadmin.conf
-SUBST_FILES.paths+=	${WRKSRC}/libraries/vendor_config.php
-SUBST_SED.paths+=	-e "s|@PMDIR@|${PMDIR}|g"
-SUBST_SED.paths+=	-e 's|@@PMSETUPFILE@@|${PMSETUPFILE}|g'
+SUBST_FILES.paths+=	libraries/vendor_config.php
+SUBST_VARS.paths=	PMDIR
+SUBST_VARS.paths+=	PMVARDIR
+SUBST_SED.paths+=	-e "s|@PMCONFDIR@|${PMCONFDIR}/|g"
 SUBST_STAGE.paths=	post-configure
 
 INSTALLATION_DIRS+=	${PREFIX}/share/doc/phpmyadmin \
-			${PREFIX}/share/examples/phpmyadmin \
-			${PMDIR}/doc ${PMDIR}/scripts
+			${PREFIX}/share/examples/phpmyadmin
+
+.include "../../lang/php/phpversion.mk"
 
 post-extract:
 	${CP} ${FILESDIR}/phpmyadmin.conf ${WRKDIR}
 
-do-configure:
-	cd ${WRKSRC}/libraries; \
-	${MV} ${WRKSRC}/config.sample.inc.php ${WRKDIR}/config.inc.php
-
-pre-install:
-	cd ${WRKSRC}; \
-		${FIND} . -type f \( -name .buildinfo -o -name .jshintrc -o -name '*.orig' \) -exec ${RM} -f -- {} \;
-
 do-install:
+	${RM} -f ${WRKSRC}/libraries/vendor_config.php.orig
 	cd ${WRKSRC} && pax -rw ${SRCS} ${DESTDIR}${PMDIR}
-	${INSTALL_DATA} ${WRKDIR}/config.inc.php ${DESTDIR}${EXDIR}
+	${INSTALL_DATA} ${WRKSRC}/config.sample.inc.php ${DESTDIR}${EXDIR}
 	${INSTALL_DATA} ${WRKSRC}/examples/* ${DESTDIR}${EXDIR}
-	${LN} -fs ${EXDIR} ${DESTDIR}${PREFIX}/share/phpmyadmin/examples
+	${LN} -fs ${EXDIR} ${DESTDIR}${PMDIR}/examples
 	cd ${WRKSRC} && \
 		${INSTALL_DATA} ${DOC_FILES} \
 			${DESTDIR}${PREFIX}/share/doc/phpmyadmin
 	${INSTALL_DATA} ${WRKDIR}/phpmyadmin.conf ${DESTDIR}${EXDIR}/apache.conf
-	${LN} -fs ${PMCONFFILE} ${DESTDIR}${CONF_INC_PHP}
 
-.include "../../lang/php/phpversion.mk"
+.include "../../lang/php/compat.mk"
 .include "../../mk/bsd.pkg.mk"

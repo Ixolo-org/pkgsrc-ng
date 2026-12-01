@@ -1,33 +1,60 @@
-# $NetBSD: Makefile,v 1.56 2016/09/17 23:22:59 wiedi Exp $
+# $NetBSD: Makefile,v 1.204 2026/09/02 19:02:22 wiz Exp $
 
-DISTNAME=	simgear-2.8.0
-PKGREVISION=	29
+DISTNAME=	simgear-2020.3.11
+PKGREVISION=	75
 CATEGORIES=	games devel
-MASTER_SITES=	ftp://mirrors.ibiblio.org/pub/mirrors/simgear/ftp/Source/ \
-		ftp://ftp.goflyflightgear.com/simgear/
+MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=flightgear/release-${PKGVERSION_NOREV:R}/}
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://simgear.sourceforge.net/
+HOMEPAGE=	https://www.flightgear.org/
 COMMENT=	Simulator Construction Tools
 LICENSE=	gnu-lgpl-v2
 
 USE_LANGUAGES=		c c++
-USE_PKGLOCALEDIR=	yes
 USE_CMAKE=		yes
 
-CMAKE_ARGS+=		-DENABLE_LIBSVN:BOOL=OFF
+BROKEN=		"Needs updating for supporting boost 1.89+"
+
+CONFIGURE_DIRS=		sgbuild
+BUILD_DIRS=		sgbuild
+CMAKE_ARG_PATH=		..
+
+CMAKE_CONFIGURE_ARGS+=		-DCMAKE_BUILD_TYPE=Release
+CMAKE_CONFIGURE_ARGS+=		-DSIMGEAR_SHARED=ON
+CMAKE_CONFIGURE_ARGS+=		-DSYSTEM_EXPAT=ON
+CMAKE_CONFIGURE_ARGS+=		-DSYSTEM_UDNS=ON
+CMAKE_CONFIGURE_ARGS+=		-DCMAKE_POLICY_VERSION_MINIMUM=3.5
+
+SUBST_CLASSES+=			wrkdir
+SUBST_FILES.wrkdir+=		sgbuild/CMakeFiles/Export/*/SimGearTargets.cmake
+SUBST_STAGE.wrkdir=		post-configure
+SUBST_SED.wrkdir+=		-e "s,;${WRKDIR},,"
+SUBST_MESSAGE.wrkdir=		Removing WRKDIR reference from installed file.
+
+.include "../../mk/bsd.prefs.mk"
+
+.if ${MACHINE_ARCH} != "x86_64"
+CMAKE_CONFIGURE_ARGS+=		-DENABLE_SIMD=OFF
+.endif
 
 LDFLAGS.SunOS+=		-lsocket -lnsl
 
-BUILDLINK_API_DEPENDS.plib+= plib>=1.8.5
+# The cmake script warns against building in the source directory.
+pre-configure:
+	cd ${WRKSRC} && ${MKDIR} sgbuild
 
-.include "../../audio/freealut/buildlink3.mk"
 .include "../../audio/openal-soft/buildlink3.mk"
 .include "../../devel/boost-headers/buildlink3.mk"
+.include "../../devel/boost-libs/buildlink3.mk"
 .include "../../devel/zlib/buildlink3.mk"
-.include "../../games/plib/buildlink3.mk"
-.include "../../mk/jpeg.buildlink3.mk"
+.if ${OPSYS} != "Darwin"
+.include "../../graphics/MesaLib/buildlink3.mk"
+.include "../../graphics/glu/buildlink3.mk"
+.endif
 .include "../../graphics/osg/buildlink3.mk"
+.include "../../net/udns/buildlink3.mk"
+.include "../../textproc/expat/buildlink3.mk"
+.include "../../www/curl/buildlink3.mk"
 .include "../../mk/pthread.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

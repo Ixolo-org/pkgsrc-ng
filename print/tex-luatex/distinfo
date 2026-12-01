@@ -1,7 +1,5 @@
-$NetBSD: distinfo,v 1.15 2016/07/13 11:17:21 markd Exp $
+$NetBSD: distinfo,v 1.30 2026/04/03 06:05:48 markd Exp $
 
-SHA1 (tex-luatex-40963/luatex.tar.xz) = 87fd4854e5fdc7633274045de464b2e927f1a0ac
-RMD160 (tex-luatex-40963/luatex.tar.xz) = eeffd6a3859c5e17335fa82b08253c12367da4f0
-SHA512 (tex-luatex-40963/luatex.tar.xz) = d9dd87af58c88283cb0fcb46e1fdb6e3496d31862b52417b065ae3873c3d42c9a69b10ab7b0e9170947e57750b30beb7825285dcdf10e25ea2e1bb0c4a70550f
-Size (tex-luatex-40963/luatex.tar.xz) = 12828 bytes
-SHA1 (patch-texmf-dist_web2c_texmfcnf.lua) = 175b357ba0ffe59a0544c5b80ba7330660f8cbe0
+BLAKE2s (luatex.r78218.tar.xz) = 8a6eb6159b8a8e3be73a1ae5009e9ef49079225ab39bfcf6929fefcccac6819f
+SHA512 (luatex.r78218.tar.xz) = 958355b105ff2f603dfd682555aef27c9a7794e6a69f2fce4a6363cc0f835bc884ef60db114b3664e76d26965d41b0516264daf0fcbcdb618022a7a3680f9118
+Size (luatex.r78218.tar.xz) = 9844 bytes

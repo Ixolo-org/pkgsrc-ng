@@ -1,27 +1,29 @@
-# $NetBSD: Makefile.common,v 1.9 2016/08/31 06:45:21 wiz Exp $
+# $NetBSD: Makefile.common,v 1.48 2026/06/23 13:50:22 ryoon Exp $
 # used by multimedia/ffmpeg3/Makefile
 # used by multimedia/ffplay3/Makefile
 
-DISTNAME=	ffmpeg-3.1.3
+DISTNAME=	ffmpeg-3.4.14
 CATEGORIES=	multimedia
 MASTER_SITES=	http://www.ffmpeg.org/releases/
-EXTRACT_SUFX=	.tar.bz2
+EXTRACT_SUFX=	.tar.xz
 
 LICENSE=	gnu-lgpl-v2.1 AND gnu-gpl-v2
 
 PATCHDIR=	${.CURDIR}/../../multimedia/ffmpeg3/patches
 
-USE_LANGUAGES=		c99
+USE_CC_FEATURES=	c99
+USE_LANGUAGES=		c
 USE_LIBTOOL=		yes
-USE_TOOLS+=		gmake pod2man perl
+USE_TOOLS+=		gmake pod2man perl pkg-config
 HAS_CONFIGURE=		yes
 CONFIGURE_ARGS+=	--cc=${CC:Q}
 CONFIGURE_ARGS+=	--disable-debug
 CONFIGURE_ARGS+=	--disable-optimizations
 CONFIGURE_ARGS+=	--disable-stripping
-CONFIGURE_ARGS+=	--enable-shared
-CONFIGURE_ARGS+=	--enable-pthreads
 CONFIGURE_ARGS+=	--enable-gpl
+CONFIGURE_ARGS+=	--enable-libxml2
+CONFIGURE_ARGS+=	--enable-pthreads
+CONFIGURE_ARGS+=	--enable-shared
 CONFIGURE_ARGS+=	--mandir=${PREFIX}/${PKGMANDIR}
 CONFIGURE_ARGS+=	--prefix=${PREFIX}
 
@@ -31,11 +33,41 @@ CONFIGURE_ARGS+=	--docdir=${PREFIX}/share/doc/ffmpeg3
 CONFIGURE_ARGS+=	--incdir=${PREFIX}/include/ffmpeg3
 CONFIGURE_ARGS+=	--libdir=${PREFIX}/lib/ffmpeg3
 CONFIGURE_ARGS+=	--shlibdir=${PREFIX}/lib/ffmpeg3
+CFLAGS+=		-Wno-incompatible-pointer-types
 LDFLAGS+=		${COMPILER_RPATH_FLAG}${PREFIX}/lib/ffmpeg3
+
+.if ${USE_CROSS_COMPILE:tl} == yes
+CONFIGURE_ARGS+=	--enable-cross-compile
+CONFIGURE_ARGS+=	--host-cc=${NATIVE_CC:Q}
+CONFIGURE_ARGS+=	--host-ld=${NATIVE_CC:Q}
+CONFIGURE_ARGS+=	--target-os=${LOWER_OPSYS}
+.  include "../../mk/endian.mk"
+.  if ${MACHINE_ENDIAN} == "big"
+CONFIGURE_ENV+=		bigendian=yes
+.  endif
+.endif
+
+# fails otherwise due to movz/movn in assembler code
+.if ${MACHINE_ARCH:Mmips64*} || ${MACHINE_ARCH:Mmipsn64*}
+CFLAGS.NetBSD+=		-march=mips4
+.endif
+
+# altivec support is detected at runtime, and only code that is gated
+# on the runtime detection can use it.  The code in ffmpeg that is
+# gated on the runtime detection doesn't need -maltivec -mabi=altivec.
+# But passing -maltivec -mabi=altivec tells the compiler that _any_
+# code, whether or not gated on runtime detection, can be done with
+# altivec -- and the compiler will quietly take advantage of this,
+# e.g. to zero-initialize objects on the stack.  This doesn't work too
+# well on powerpc CPUs without altivec, so nix the arguments.
+.if ${MACHINE_ARCH:Mpowerpc*}
+BUILDLINK_TRANSFORM+=	rm:-maltivec
+BUILDLINK_TRANSFORM+=	rm:-mabi=altivec
+.endif
 
 PLIST_VARS+=		opencl
 
-.if !empty(MACHINE_PLATFORM:MDarwin-1[2-9].*-*)
+.if ${MACHINE_PLATFORM:MDarwin-1[2-9].*-*}
 CONFIGURE_ARGS+=	--enable-opencl
 PLIST.opencl=		yes
 .endif
@@ -47,17 +79,12 @@ CONFIG_SHELL=	${TOOLS_PATH.bash}
 
 CONFIGURE_ARGS+=	--enable-runtime-cpudetect
 
-# No posix_memalign() in NetBSD 4.0 and earlier
-.if !empty(MACHINE_PLATFORM:MNetBSD-[1-4].*-*)
-CONFIGURE_ARGS+=	--enable-memalign-hack
-.endif
-
 # Let's not put garbage into /tmp
 CONFIGURE_ENV+=		TMPDIR=${WRKSRC}/tmp
 
 .include "../../mk/compiler.mk"
 
-.if ${OPSYS} == "SunOS" && empty(CC_VERSION:Mgcc*)
+.if !empty(PKGSRC_COMPILER:Msunpro)
 SUBST_CLASSES+=		sunwspro
 SUBST_MESSAGE.sunwspro=	Fixing compiler options for SunStudio C compiler.
 SUBST_STAGE.sunwspro=	post-configure
@@ -68,14 +95,16 @@ SUBST_SED.sunwspro+=	-e "s/-std=c99/-xc99=all/"
 SUBST_SED.sunwspro+=	-e "s/-Wl,-rpath-link,/-L /g"
 .endif
 
-BUILD_DEPENDS+=	yasm>=0.7.2:../../devel/yasm
+.if ${MACHINE_ARCH} == x86_64 || ${MACHINE_ARCH} == i386
+TOOL_DEPENDS+=	nasm>=2.13:../../devel/nasm
+.endif
 
 REPLACE_PERL+=	doc/texi2pod.pl
-REPLACE_SH+=	configure version.sh
+REPLACE_SH+=	configure ffbuild/version.sh
 
 SUBST_CLASSES+=		conf
-SUBST_STAGE.conf=	post-patch
-SUBST_FILES.conf=	ffserver.c
+SUBST_STAGE.conf=	pre-configure
+SUBST_FILES.conf=	fftools/ffserver.c
 SUBST_SED.conf=		-e 's,/etc/ffserver.conf,${PKG_SYSCONFDIR}/ffserver.conf,g'
 SUBST_MESSAGE.conf=	Fixing configuration path.
 
@@ -90,5 +119,6 @@ pre-configure:
 .include "../../archivers/xz/buildlink3.mk"
 .include "../../devel/libgetopt/buildlink3.mk"
 .include "../../devel/zlib/buildlink3.mk"
+.include "../../textproc/libxml2/buildlink3.mk"
 .include "../../mk/pthread.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

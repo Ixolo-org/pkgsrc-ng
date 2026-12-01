@@ -1,0 +1,16 @@
+@comment $NetBSD: PLIST,v 1.5 2026/05/18 13:17:52 adam Exp $
+bin/zipserver
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/entry_points.txt
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/zipstream/__init__.py
+${PYSITELIB}/zipstream/__init__.pyc
+${PYSITELIB}/zipstream/__init__.pyo
+${PYSITELIB}/zipstream/ng.py
+${PYSITELIB}/zipstream/ng.pyc
+${PYSITELIB}/zipstream/ng.pyo
+${PYSITELIB}/zipstream/server.py
+${PYSITELIB}/zipstream/server.pyc
+${PYSITELIB}/zipstream/server.pyo

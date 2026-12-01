@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.8 2016/08/21 07:42:18 prlw1 Exp $
+$NetBSD: distinfo,v 1.13 2023/11/04 00:15:11 wiz Exp $
 
-SHA1 (gnome-calculator-3.21.90.tar.xz) = dfe97a9e3e0de47e38f97de01333f5ddb2f0bc8b
-RMD160 (gnome-calculator-3.21.90.tar.xz) = c451a1b18f93183a051ecbadd8aa0d3f52d6fdbd
-SHA512 (gnome-calculator-3.21.90.tar.xz) = a1bc0d2e95099a1a40ba6ddd3000c85e0f2f6374ea4e32e40b0f7c09328e50acfc2877daddc0e3a3cc36c8ec507deba8a3e699eab27ad2c65df19a75c6213e12
-Size (gnome-calculator-3.21.90.tar.xz) = 1352456 bytes
+BLAKE2s (gnome-calculator-45.0.2.tar.xz) = baa4d3452b938ed30774fd3b14d14147d64cb9414d41ae3eaea631c37cdc4035
+SHA512 (gnome-calculator-45.0.2.tar.xz) = 93248846f285badd4ef4303a31cfa6926deb1d37b0ba8ef7b1971795e092c115004c6bb666469a9e8e02a8e55e8f44d34cff6b88c0816888dc42c36fa1148b2e
+Size (gnome-calculator-45.0.2.tar.xz) = 1100744 bytes

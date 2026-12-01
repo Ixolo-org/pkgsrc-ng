@@ -1,6 +1,6 @@
-$NetBSD: distinfo,v 1.39 2015/11/04 02:46:52 agc Exp $
+$NetBSD: distinfo,v 1.48 2026/05/05 15:20:13 ktnb Exp $
 
-SHA1 (dillo-3.0.5.tar.bz2) = 1f6646f03e3c99f03a4e4abeeb5110bf7f7b3e6a
-RMD160 (dillo-3.0.5.tar.bz2) = 404d7b1a0e60526a53a02d4d49ed5b747f4e43fb
-SHA512 (dillo-3.0.5.tar.bz2) = d0e86f57e50da762debf592b6deb94de5ee58f84e0cae1159890262540a463aea8143d2b99c634021c1f273f91c2fe0918f30d72c3eaf91fdb541e741469b155
-Size (dillo-3.0.5.tar.bz2) = 734472 bytes
+BLAKE2s (dillo/v3.3.0.tar.gz) = 18370169f8669451e745cef9877d2fdb4788689c6efd6478d0286fa52fb56768
+SHA512 (dillo/v3.3.0.tar.gz) = 189d73122ba0f557ca295c147d82b525ba779d1a468c730d167a1be6b2ae1beda7de717e8941378f7fe21a4a935f593c31993df4f0e5dc55a6b235cb7c9c8e1f
+Size (dillo/v3.3.0.tar.gz) = 1496988 bytes
+SHA1 (patch-dillo-install-hyphenation) = 0ac1d1eca64ba876fd0206459edfea82cee647f0

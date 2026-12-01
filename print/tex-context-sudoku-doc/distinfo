@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2026/02/17 11:01:54 markd Exp $
+
+BLAKE2s (context-sudoku.doc.r77885.tar.xz) = 248ddfff69bdfe476191247025577d488192867edbc0be81b98ddf6dbc2fa154
+SHA512 (context-sudoku.doc.r77885.tar.xz) = b624a3443ee97f95f5f14aab066faf22671a58810e37556770aaa974cbee6903897557a97658eeea5a57af600f844e1d5d192aa197c22952c96823eb7a8acec1
+Size (context-sudoku.doc.r77885.tar.xz) = 60988 bytes

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2023/11/07 23:16:43 wiz Exp $
+
+BLAKE2s (PageEdit-2.0.2.tar.gz) = 90947091165ef3a20512f4da0340fe97125225d738fd70053d4b2a57fc4594f9
+SHA512 (PageEdit-2.0.2.tar.gz) = 3cb5db69d535b78a0f654149fb7eb18b5684701332daa8127fb117c8619f520c04fe8951bb9c2c1078f04cf8e3d96ef505ab84549a9a1c3051fb334f182fb268
+Size (PageEdit-2.0.2.tar.gz) = 7579603 bytes

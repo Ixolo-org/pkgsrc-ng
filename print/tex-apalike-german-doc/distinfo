@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2023/04/01 10:19:46 markd Exp $
+
+BLAKE2s (apalike-german.doc.r65403.tar.xz) = 03d31d402f6e2ea38c4a74ae5791e4eb15cd6d9daa66545b067d0f3e9fed77ab
+SHA512 (apalike-german.doc.r65403.tar.xz) = eae2fa13afb28c51926a1fc4aa8e8e39da35d9a6b3297eb2a1b42bd39580daaf45a782c4cbba16dba6c7a4c315873d6ad1a7b6dd61b4de06cf5628f8d381c63a
+Size (apalike-german.doc.r65403.tar.xz) = 13368 bytes

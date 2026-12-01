@@ -1,6 +1,11 @@
-$NetBSD: distinfo,v 1.26 2016/08/31 13:57:45 leot Exp $
+$NetBSD: distinfo,v 1.85 2025/12/24 15:34:22 leot Exp $
 
-SHA1 (mpv-0.20.0.tar.gz) = ef1d0046cfe9392957d5c5833fc86153a69dfb92
-RMD160 (mpv-0.20.0.tar.gz) = 7870ef1cbe4919111a87255b166cc02725c4dc26
-SHA512 (mpv-0.20.0.tar.gz) = 6b00bde2aa802cbc104a7c3e85dc0165010113f9942f881b023434f8ead04a2cb5486cd3dd32c14ea86c54ed9a2b976124bd007e8e40e3d8754c48bb33c4b512
-Size (mpv-0.20.0.tar.gz) = 2775740 bytes
+BLAKE2s (mpv-0.41.0.tar.gz) = d8c2cb67997fefd5e4660afd4ff0d3539f7fe0b9a8393500faf9b6234ce61e95
+SHA512 (mpv-0.41.0.tar.gz) = d8806ef04455aeb65d45c5956b4589d7a9728f869b74b9bcd8c9ab08475c28538334399ddc7fc2aee6a31fd178fe4b87ec755cd99ffa6e29ab4b6b61757b9320
+Size (mpv-0.41.0.tar.gz) = 7262018 bytes
+SHA1 (patch-audio_out_ao__alsa.c) = c4661d0d22550d6e4eb2b7a42dd04dbcc58123b0
+SHA1 (patch-etc_mpv.conf) = 9e41b2f4bf59c3bfc5ad84af05538661981ed111
+SHA1 (patch-meson.build) = 482d9ace47968e741cf4abf995d812b4a8fcf3f4
+SHA1 (patch-osdep_threads-posix.h) = b7e2626ba490742858bb979ddbc5a541550ecb6b
+SHA1 (patch-stream_stream__libarchive.c) = 2025f994b7f82cc868608ab7e8df0ae89b549922
+SHA1 (patch-video_out_drm__common.c) = cdb827cbbcdfb667329cdbee7ebbb2c5f6acef2f

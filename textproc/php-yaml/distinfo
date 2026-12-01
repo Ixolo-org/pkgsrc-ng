@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2026/01/02 06:13:57 taca Exp $
+
+BLAKE2s (php-yaml/yaml-2.3.0.tgz) = 5c737e3121c29d5927424abfb92d95b84e98256809e8fb57902ceb3fef2ca296
+SHA512 (php-yaml/yaml-2.3.0.tgz) = d1dca645bbf3bcf92e5725c1a4d680aa00a97f1560099daefb20f619058b99d587ec9c7234c72d929141db1a53877c9e17e4afcb123c5d7c1be2199559651b38
+Size (php-yaml/yaml-2.3.0.tgz) = 41819 bytes

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/11/03 03:28:27 agc Exp $
+$NetBSD: distinfo,v 1.21 2025/08/10 07:15:47 wen Exp $
 
-SHA1 (Modern-Perl-1.20150127.tar.gz) = 13f7e2a875a519f63dce186d9cc48b8f4c7fa639
-RMD160 (Modern-Perl-1.20150127.tar.gz) = 932c4f6019a3a769047923cd40886b6fc4a94642
-SHA512 (Modern-Perl-1.20150127.tar.gz) = e57a0542937fccc1dfff37bd08a1f2d80725548beddb3439811697de3dc9ca4cb80e4ca96e383ffcdc2d3ec2e9fb6dfe167df95fd974d75a17b5228b7962e1c3
-Size (Modern-Perl-1.20150127.tar.gz) = 13336 bytes
+BLAKE2s (Modern-Perl-1.20250607.tar.gz) = 28e2d9f7e2d2863db59b149ce15121e7f8cafbd5b94f2b95c44a88c49cc354e6
+SHA512 (Modern-Perl-1.20250607.tar.gz) = 5c75783615ac780290ba24c327ba1e399183f24c06f9ff3ca8df841ed6896d7f1f36c7e8063d9d86c699dd8226e780131b69099b34ccff5479c1c65a27e19116
+Size (Modern-Perl-1.20250607.tar.gz) = 17011 bytes

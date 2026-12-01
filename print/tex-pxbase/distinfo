@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2023/04/09 06:11:04 markd Exp $
+
+BLAKE2s (pxbase.r66187.tar.xz) = c8696a50b34fac954a1664c4c4082266448e92386216fadaaaa43e6442763350
+SHA512 (pxbase.r66187.tar.xz) = 34fef6f30f53ea2c67394f931168025f7dae7f6e12904b862ef821040a15eb3eac0949ebfab7b1b3dfae8e9944fdb85b99294fc6214df0ce8c1b82eac2702ed2
+Size (pxbase.r66187.tar.xz) = 12464 bytes

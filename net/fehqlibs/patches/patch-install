@@ -1,0 +1,20 @@
+$NetBSD: patch-install,v 1.5 2024/10/07 00:40:58 schmonz Exp $
+
+Fix build.
+
+--- install.orig	2024-09-21 08:28:39.000000000 +0000
++++ install
+@@ -2,10 +2,10 @@
+ 
+ # We are in ./src:
+ 
+-. ../conf-build
++. ./conf-build
+ 
+-install_libs() { cp *.a $OFILES "$LIBDIR" ; }
+-install_hdrs() { cp ../include/*.h "$HDRDIR" ; }
++install_libs() { ( cd src; cp *.a $OFILES "$LIBDIR" ; ) }
++install_hdrs() { ( cd src; cp ../include/*.h "$HDRDIR" ; ) }
+ 
+ echo -n "Installing qlibs ..."
+ mkdir -p "$LIBDIR" "$HDRDIR" 2>/dev/null

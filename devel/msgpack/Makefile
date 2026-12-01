@@ -1,30 +1,22 @@
-# $NetBSD: Makefile,v 1.8 2015/03/15 16:47:19 hiramatsu Exp $
-#
+# $NetBSD: Makefile,v 1.27 2026/08/25 09:43:55 adam Exp $
 
-DISTNAME=	msgpack-0.5.9
+DISTNAME=	msgpack-c-7.0.2
+PKGNAME=	${DISTNAME:S/-c-/-/}
 CATEGORIES=	devel
-MASTER_SITES=	https://github.com/msgpack/msgpack-c/releases/download/cpp-${PKGVERSION_NOREV}/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=msgpack/}
+GITHUB_PROJECT=	msgpack-c
+GITHUB_RELEASE=	c-${PKGVERSION_NOREV}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://msgpack.org/
+HOMEPAGE=	https://msgpack.org/
 COMMENT=	Binary-based efficient object serialization library
-LICENSE=	apache-2.0
+LICENSE=	boost-license
 
-GNU_CONFIGURE=	yes
-USE_LANGUAGES=	c c++
-USE_LIBTOOL=	yes
+USE_LANGUAGES=		c
+PKGCONFIG_OVERRIDE=	msgpack-c.pc.in
 
-PKGCONFIG_OVERRIDE=	msgpack.pc.in
-
-GCC_REQD+=	4.1
-
-.include "../../mk/bsd.prefs.mk"
-
-.if ${MACHINE_ARCH} == "i386"
-CFLAGS+=	-march=i686
-CXXFLAGS+=	-march=i686
-.endif
-
-.include "options.mk"
-
+.include "../../devel/cmake/build.mk"
+.include "../../devel/googletest/buildlink3.mk"
+.include "../../textproc/cJSON/buildlink3.mk"
+.include "../../devel/zlib/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

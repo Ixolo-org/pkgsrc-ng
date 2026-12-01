@@ -1,18 +1,20 @@
-# $NetBSD: Makefile,v 1.3 2016/08/19 15:27:48 wiz Exp $
+# $NetBSD: Makefile,v 1.18 2026/07/16 19:02:42 wiz Exp $
 
-DISTNAME=	List-SomeUtils-0.53
+DISTNAME=	List-SomeUtils-0.59
 PKGNAME=	p5-${DISTNAME}
+PKGREVISION=	4
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=List/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/List-SomeUtils/
+HOMEPAGE=	https://metacpan.org/release/List-SomeUtils
 COMMENT=	Provide the stuff missing in List::Util
 LICENSE=	${PERL5_LICENSE}
 
 DEPENDS+=	p5-List-SomeUtils-XS>=0.50:../../devel/p5-List-SomeUtils-XS
 DEPENDS+=	p5-Module-Implementation-[0-9]*:../../devel/p5-Module-Implementation
-BUILD_DEPENDS+=	p5-Test-LeakTrace-[0-9]*:../../devel/p5-Test-LeakTrace
+
+TEST_DEPENDS+=	p5-Test-LeakTrace-[0-9]*:../../devel/p5-Test-LeakTrace
 
 PERL5_PACKLIST=	auto/List/SomeUtils/.packlist
 

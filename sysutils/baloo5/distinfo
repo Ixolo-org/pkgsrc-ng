@@ -1,9 +1,7 @@
-$NetBSD: distinfo,v 1.2 2016/08/21 21:24:50 markd Exp $
+$NetBSD: distinfo,v 1.19 2024/06/07 23:55:46 markd Exp $
 
-SHA1 (baloo-5.25.0.tar.xz) = 97159ec2dba426f25521610169413f808a40c5de
-RMD160 (baloo-5.25.0.tar.xz) = ee7fbfa3584d7771bd3691a7866cccb38c14c0df
-SHA512 (baloo-5.25.0.tar.xz) = 3d5426f3964d563db1a7859b1db94ad74e7262c46762b286f413288f9409802ae6298fb8912d6a52304e68659491896242806cd825a6e539dde5148cbff5f86d
-Size (baloo-5.25.0.tar.xz) = 186448 bytes
-SHA1 (patch-CMakeLists.txt) = 4f0d89c560ab534a304ff7dee397447f2a3197b6
-SHA1 (patch-src_file_CMakeLists.txt) = a0a51f7f4d69357561369ccecbd4542b1d9def66
-SHA1 (patch-src_file_extractor_iohandler.h) = 96ac721e6526f4731ac1e5df15fd9dcaa2262936
+BLAKE2s (baloo-5.116.0.tar.xz) = a4766a95340e73ce0b5f03cd3b1e688ef6bda1247f0ca98347e27129aaf2b289
+SHA512 (baloo-5.116.0.tar.xz) = 956a07009fa83f852fa88a7bcabffc73343072e30650cc7000e385f73e467aa2c7c440b41715405fc0a59d68ad8e533c2587e06de8475f24b49e1fa35d8b2486
+Size (baloo-5.116.0.tar.xz) = 311500 bytes
+SHA1 (patch-CMakeLists.txt) = 6ee8651d42703842cae8a58823f0fd758142fb52
+SHA1 (patch-src_file_timeestimator.cpp) = 9da24f4493911c543cf1f3f65c63c8cc3a96e4f9

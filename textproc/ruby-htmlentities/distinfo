@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2026/01/18 14:00:19 taca Exp $
+
+BLAKE2s (htmlentities-4.4.2.gem) = 532d03b9adbf595b2ed75ecafbb77e9b63a8fca83e9d834024558938471a4106
+SHA512 (htmlentities-4.4.2.gem) = c9a9a44eb5fc6a9a0c03ce560600952178901dab74d1eab57b977cf073c3388850b948688b4c78f3513125a88e2dd8f2f103efd3d0057f4bc72d74eab0d74760
+Size (htmlentities-4.4.2.gem) = 28160 bytes

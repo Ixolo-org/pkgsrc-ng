@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2026/07/05 10:34:40 adam Exp $
+
+BLAKE2s (pdf2svg-0.2.4.tar.gz) = e5061ab322f3325d62d4f5dc2ad9a1ec46409b7a45ed8b61584a52460c99282c
+SHA512 (pdf2svg-0.2.4.tar.gz) = 1278e32975ac1218eb83b9595cd28d057ac2e203970ebc40b2169406db54d4fab349196360f9080aeeed723c523f3f57a417e8cdb38d28373d220804f63f9c59
+Size (pdf2svg-0.2.4.tar.gz) = 89494 bytes

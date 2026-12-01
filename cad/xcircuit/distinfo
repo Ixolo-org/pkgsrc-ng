@@ -1,8 +1,8 @@
-$NetBSD: distinfo,v 1.18 2015/11/03 00:21:20 agc Exp $
+$NetBSD: distinfo,v 1.25 2022/09/18 06:12:57 mef Exp $
 
-SHA1 (xcircuit-3.7.50.tgz) = f3d0d7213d42bf7db1110454f8a3f74239d338f5
-RMD160 (xcircuit-3.7.50.tgz) = 2c416e939810a3e0fd82fa7411e89c3f12bc890e
-SHA512 (xcircuit-3.7.50.tgz) = 2407b8d5f71d4fd28aabcbddeba7f2e31451c0516f2aec1c0b956dc8dbb27331fbc266ae0875020bbb73c76c49f4a47dc3ed98f3d5d7949854527f5390598c0a
-Size (xcircuit-3.7.50.tgz) = 1649046 bytes
-SHA1 (patch-aa) = 27b15c9105873f5ebe4b2ae7c04ed041a480d0f4
-SHA1 (patch-ab) = cc339aaa2ceda954c43efc8e76c96cbe253ee032
+BLAKE2s (xcircuit-3.10.30.tgz) = d6d9f5f1eacb7b0a176e1d427615c820dcc4c29c235e738047554ed09caad7f0
+SHA512 (xcircuit-3.10.30.tgz) = 52bf65fa9b5c095092f60abe32b3c88180365cc8043a8e95652ea9ab20e01c3e790989fe41171ecd1b2c60684016f6963c4851105b17a1c8a3bac8d75db84a8e
+Size (xcircuit-3.10.30.tgz) = 1619256 bytes
+SHA1 (patch-aa) = 40e5caea7f6e6294eebff214f47aa9dc01498133
+SHA1 (patch-ab) = 74e579c36c9e463d9d2b442a230101346ffa5e42
+SHA1 (patch-lib_tcl_xcircuit.sh.in) = 0c9882162bdd1cbd7f43d2e4aa2f329f3f91f958

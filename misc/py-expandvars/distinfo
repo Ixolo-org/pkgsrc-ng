@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2025/09/21 15:46:27 wiz Exp $
+
+BLAKE2s (expandvars-1.1.2.tar.gz) = bfed1d7cb29f06890f1a058738d86e9bcc8c079815683444d02b66a3e26bff91
+SHA512 (expandvars-1.1.2.tar.gz) = e04a9f5233a960f6e8bc2cedb922ed5f044768bfaf69b6eb7d8dc0d2013d22ae947b0f9c3d50fd83d04d5ebbd845f1b1f6e93bb6881a310a2e31eaf6b9e50fec
+Size (expandvars-1.1.2.tar.gz) = 70842 bytes

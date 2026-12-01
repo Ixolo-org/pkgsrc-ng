@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.26 2016/07/09 06:38:00 wiz Exp $
+# $NetBSD: Makefile,v 1.36 2026/07/16 19:01:33 wiz Exp $
 
 DISTNAME=	mytop-1.6
-PKGREVISION=	9
+PKGREVISION=	18
 CATEGORIES=	databases
 MASTER_SITES=	http://jeremy.zawodny.com/mysql/mytop/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://jeremy.zawodny.com/mysql/mytop/
+HOMEPAGE=	https://jeremy.zawodny.com/mysql/mytop/
 COMMENT=	Console-based tool for monitoring the threads and performance of MySQL
 LICENSE=	gnu-gpl-v2
 

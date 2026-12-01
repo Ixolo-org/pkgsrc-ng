@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.1 2015/05/04 12:28:01 markd Exp $
+# $NetBSD: Makefile,v 1.4 2026/03/28 23:37:10 markd Exp $
 
 DISTNAME=	babel-esperanto
-PKGNAME=	tex-${DISTNAME}-1.4t
-TEXLIVE_REV=	30265
+PKGNAME=	tex-${DISTNAME}-1.5a
+TEXLIVE_REV=	77682
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/babel-esperanto
+HOMEPAGE=	https://ctan.org/pkg/babel-esperanto
 COMMENT=	Babel support for Esperanto
 LICENSE=	lppl-1.3c
 

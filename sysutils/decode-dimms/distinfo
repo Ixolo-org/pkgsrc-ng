@@ -1,0 +1,7 @@
+$NetBSD: distinfo,v 1.25 2025/03/31 14:07:36 pgoyette Exp $
+
+BLAKE2s (i2c-tools-c20cd0b4be78e7b84104452b7fc9c570f00f92bf.tar.gz) = 3331daedf257078273444fd6e7ee943f4bdf02facaec5954e2e4b980220bac70
+SHA512 (i2c-tools-c20cd0b4be78e7b84104452b7fc9c570f00f92bf.tar.gz) = 96111782e6439143e4415bafe630644de335f2a4342e11f1008f6b723524183e53f97d0e96a04acaf05837eb0624b101626a1eb2586bad0dfe0ca810825b8442
+Size (i2c-tools-c20cd0b4be78e7b84104452b7fc9c570f00f92bf.tar.gz) = 95241 bytes
+SHA1 (patch-decode-dimms) = b964e5df41acb192d04cea01c21ec95222aefc99
+SHA1 (patch-decode-dimms.1) = 349c0af6c639f7752e03f78d089bbb414bc1a2e7

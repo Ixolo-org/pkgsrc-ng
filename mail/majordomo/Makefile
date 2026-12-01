@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.51 2016/07/09 06:38:30 wiz Exp $
+# $NetBSD: Makefile,v 1.62 2026/01/09 07:37:25 wiz Exp $
 
 DISTNAME=		majordomo-1.94.5
-PKGREVISION=		21
+PKGREVISION=		28
 CATEGORIES=		mail
-MASTER_SITES=		ftp://ftp.sgi.com/other/majordomo/1.94.5/ \
-			ftp://ftp-europe.sgi.com/other/majordomo/1.94.5/
+MASTER_SITES+=		# ftp://ftp-europe.sgi.com/other/majordomo/1.94.5/
 EXTRACT_SUFX=		.tgz
 
 MAINTAINER=		spz@NetBSD.org
-HOMEPAGE=		http://www.greatcircle.com/majordomo/
+#HOMEPAGE=		https://www.greatcircle.com/majordomo/
 COMMENT=		The Majordomo mailing list manager
 
 LICENSE=		majordomo-license

@@ -1,0 +1,4 @@
+@comment $NetBSD: PLIST,v 1.2 2026/03/31 09:22:46 markd Exp $
+share/texmf-dist/doc/latex/sjtutex/CHANGELOG.md
+share/texmf-dist/doc/latex/sjtutex/README.md
+share/texmf-dist/doc/latex/sjtutex/sjtutex.pdf

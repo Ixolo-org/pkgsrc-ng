@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.8 2016/09/11 12:46:46 mef Exp $
+$NetBSD: distinfo,v 1.12 2026/06/14 08:30:30 drixter Exp $
 
-SHA1 (6tunnel-0.11.tar.gz) = acfa602bf244c38be276efd15be60c7bc0fc7ad5
-RMD160 (6tunnel-0.11.tar.gz) = e05efbf2edaa7d4f58af86be14d0b8f4f7a79881
-SHA512 (6tunnel-0.11.tar.gz) = 3b0084a1c2c7bc9c74f50fe3e03ee3f11af6923cfbe21beb4c2b833a26f1ca747b1597c719594b3ba6fcc83fac776b89a8f3ca520547cca1aad63c703219e2b9
-Size (6tunnel-0.11.tar.gz) = 95346 bytes
+BLAKE2s (6tunnel-0.14.tar.gz) = 744fd3f73cebcb34cb2382ab770bd07418099984290d611852abf62bff1527ab
+SHA512 (6tunnel-0.14.tar.gz) = 9c38ceccf6e50d26f07a10740228c5e5bbec45f8334fcc54468f53ab8d0db725a4f7249bf8b22088b24291397386ef7b56c6734d26063c252431db7c5eeaec27
+Size (6tunnel-0.14.tar.gz) = 104488 bytes

@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.38 2016/08/03 10:22:34 adam Exp $
+# $NetBSD: Makefile,v 1.81 2026/09/02 19:01:09 wiz Exp $
 
 DISTNAME=	pidgin-icb-20070505
-PKGREVISION=	35
+PKGREVISION=	77
 CATEGORIES=	chat
 MASTER_SITES=	http://nic.com.pl/~alek/pidgin-icb/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://nic.com.pl/~alek/
+HOMEPAGE=	https://nic.com.pl/~alek/
 COMMENT=	ICB protocol plugin for the Pidgin instant messenger
 
 USE_TOOLS+=	pkg-config

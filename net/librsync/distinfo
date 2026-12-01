@@ -1,7 +1,6 @@
-$NetBSD: distinfo,v 1.5 2016/09/20 08:26:50 wiz Exp $
+$NetBSD: distinfo,v 1.11 2025/12/19 12:27:03 nia Exp $
 
-SHA1 (librsync-2.0.0.tar.gz) = c24a623bba5f9eae48bd3b6cb99ee43d2a40b8c6
-RMD160 (librsync-2.0.0.tar.gz) = f44284c0d33b9fb6a9b8c107169549cf2d121273
-SHA512 (librsync-2.0.0.tar.gz) = 1a88dcc3aa60949e058c57eb0df3e0086823c493de40fed927246f5aada6274db57202074456a0ce5d9aa8b81b41836b0d6221ded6a75d43829572584177e8c0
-Size (librsync-2.0.0.tar.gz) = 155049 bytes
-SHA1 (patch-src_search.c) = 8da2885849e39999f36f9d7ce3824bc177033a53
+BLAKE2s (librsync-2.3.4.tar.gz) = 0b78cd762e5a969a2409f6a4a9348feb7d41733ce46521721b39465abe6d3bbc
+SHA512 (librsync-2.3.4.tar.gz) = ac01413b875e774db9fec3888210a4b9a5f3d32c081f1ed5f2cf9dc29cfae6ecedf6eac42062631e6dcf188853313fce4520430549768a0f68993419b07e58d9
+Size (librsync-2.3.4.tar.gz) = 201307 bytes
+SHA1 (patch-src_fileutil.c) = d5dc9101ac66e59e5db1c48efeaf32441d59869e

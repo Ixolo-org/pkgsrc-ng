@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.16 2016/01/30 02:47:11 mef Exp $
+$NetBSD: distinfo,v 1.19 2021/10/26 11:30:04 nia Exp $
 
-SHA1 (HTTP-Server-Simple-0.51.tar.gz) = 251a3f9c8405ffb7aeb2b3f8c7fb5271c53dbcae
-RMD160 (HTTP-Server-Simple-0.51.tar.gz) = 2f58d08b37e498b65da61a98ca06f7f9aae4643a
-SHA512 (HTTP-Server-Simple-0.51.tar.gz) = 92cb45fc8b57237c064b780ccdfd3ca959daff73cb054590574053cc3dedc81e14627c2aee6d26da48f717f31925d099dd9d11b0e9cd0a98cb3b06221820fabd
-Size (HTTP-Server-Simple-0.51.tar.gz) = 35056 bytes
+BLAKE2s (HTTP-Server-Simple-0.52.tar.gz) = be570ec553f1530e0c6743876736db492a28074ff436065d42986a7ce5b8fcbc
+SHA512 (HTTP-Server-Simple-0.52.tar.gz) = 57c0aa4ceb7e0f430f577e24c275d96d54ceb15ddf6e53710067f57dac50e8a57661399d0093edf28c1ff7b6ed313471cded48f5792349191b8d60d8d7cde2d1
+Size (HTTP-Server-Simple-0.52.tar.gz) = 36722 bytes

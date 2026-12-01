@@ -1,8 +1,5 @@
-$NetBSD: distinfo,v 1.13 2016/06/09 09:20:25 youri Exp $
+$NetBSD: distinfo,v 1.20 2025/02/28 03:43:26 gutteridge Exp $
 
-SHA1 (xfce4-netload-plugin-1.2.99.tar.bz2) = 6d951cd2c41e388848ebdffe7659d1630053408c
-RMD160 (xfce4-netload-plugin-1.2.99.tar.bz2) = fc6e11c08ed6a8c9974ccdc11f5ce86452d89bd2
-SHA512 (xfce4-netload-plugin-1.2.99.tar.bz2) = a85fccbb0c1ae85c8b7fbf97e9b5302fccde81dc75d760eef49a8f28e37963ce48c24c8f80c5421aeddc7a20c9ce04732f23cfc8a6549e9b130354cadd41126d
-Size (xfce4-netload-plugin-1.2.99.tar.bz2) = 366110 bytes
-SHA1 (patch-panel-plugin_net.c) = fbe62641a28154cf9b3ee8c9e5a5ba0c5691f09b
-SHA1 (patch-panel-plugin_net.h) = 5626f945ad552f313f07be857d74fe42604ab963
+BLAKE2s (xfce4-netload-plugin-1.4.2.tar.bz2) = eed6f023d571e56fe480a2a8f182934104731f646f33a44cdd9d7242deb9d7ce
+SHA512 (xfce4-netload-plugin-1.4.2.tar.bz2) = d7214380f468cbf1dc266c6834b38ef060c24997553a96917836e46cade6c6f5eb3e8c4a9deee410e024a3c4ff4ab6520737619871462073ea2e442172c8934b
+Size (xfce4-netload-plugin-1.4.2.tar.bz2) = 490871 bytes

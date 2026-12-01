@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.27 2016/07/25 05:10:03 christos Exp $
-#
+# $NetBSD: Makefile,v 1.30 2025/11/17 11:00:34 wiz Exp $
 
 DISTNAME=	cvsps-2.1
 PKGREVISION=	4
 CATEGORIES=	devel scm
-MASTER_SITES=	${HOMEPAGE}
+MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=cvsps/}
 
 MAINTAINER=	schmonz@NetBSD.org
-HOMEPAGE=	http://www.cobite.com/cvsps/
+HOMEPAGE=	https://cvsps.sourceforge.net/
 COMMENT=	Generates 'patchset' information from a CVS repository
 LICENSE=	gnu-gpl-v2
 

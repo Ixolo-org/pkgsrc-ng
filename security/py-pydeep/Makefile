@@ -1,15 +1,16 @@
-# $NetBSD: Makefile,v 1.2 2016/06/08 17:43:39 wiz Exp $
+# $NetBSD: Makefile,v 1.5 2022/01/10 20:42:38 wiz Exp $
 
-DISTNAME=	pydeep-0.2
+DISTNAME=	pydeep-0.4
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
-CATEGORIES=	python security
+PKGREVISION=	1
+CATEGORIES=	security python
 MASTER_SITES=	${MASTER_SITE_PYPI:=p/pydeep/}
 
-MAINTAINER=	rodent@NetBSD.org
-HOMEPAGE=	http://www.github.com/kbandla/pydeep
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://github.com/kbandla/pydeep
 COMMENT=	Python bindings for ssdeep
 LICENSE=	modified-bsd
 
 .include "../../security/ssdeep/buildlink3.mk"
-.include "../../lang/python/distutils.mk"
+.include "../../lang/python/egg.mk"
 .include "../../mk/bsd.pkg.mk"

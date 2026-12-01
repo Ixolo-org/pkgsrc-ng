@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2026/01/25 15:41:49 vins Exp $
+
+BLAKE2s (xcursor-core-hr-20241226/xc-core-hr.tar.xz) = a126621a6383cd0961855c34497715df9a4015d627265a9b28abedbe120ea5e7
+SHA512 (xcursor-core-hr-20241226/xc-core-hr.tar.xz) = 7ab052c7edc7e4e06359a1bd865c96bb6af72a0587274032abe262eaba6a45c365a854ae1492f7c47b57741b68b22d91f602d59a97f1677ed31b88c59d752ec2
+Size (xcursor-core-hr-20241226/xc-core-hr.tar.xz) = 11368 bytes

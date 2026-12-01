@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2024/06/05 12:13:51 mef Exp $
+
+BLAKE2s (R/haven_2.5.4.tar.gz) = 627c3c5000ebab51e1cf38c0cc290e711edbb2aafb4756a25f9d34b218e044b1
+SHA512 (R/haven_2.5.4.tar.gz) = f778f099d8eb3fe4d0ae9fdc3dbe0a928603d0e4258843f6b72d7e4ecca7dff3b0ddd946c5445027e4f4187f1f5182ac874de46d4a6cb029e7cf18f51ddf8a3b
+Size (R/haven_2.5.4.tar.gz) = 313332 bytes

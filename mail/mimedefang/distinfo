@@ -1,8 +1,7 @@
-$NetBSD: distinfo,v 1.29 2015/11/03 23:27:10 agc Exp $
+$NetBSD: distinfo,v 1.35 2023/06/17 01:33:43 markd Exp $
 
-SHA1 (mimedefang-2.78.tar.gz) = 9b8d004c7d4720864a2a6860f4554683ff11d0c2
-RMD160 (mimedefang-2.78.tar.gz) = be42cadf9bc2588ce9731c4dcd616e544c7461d5
-SHA512 (mimedefang-2.78.tar.gz) = 037a6f33a6a721e923c8d7242e6cd7eac6d249b4024e9fbe5aa2583675fd1fd710c8ff0ffd3ed331d1637c5e07373b264781b378b2e44e50ae13d30c1b7bff47
-Size (mimedefang-2.78.tar.gz) = 364501 bytes
-SHA1 (patch-ac) = 8733dca9408f29f63d71f6a0f3af817ef6b9a148
-SHA1 (patch-ad) = 1130dad09875d069ca246db8f8f567366e0af5be
+BLAKE2s (mimedefang-3.4.1.tar.gz) = 93f97ff59080302ec660780d2d4b7ed498971ef5af2c15cc7af7a10f211ff3e1
+SHA512 (mimedefang-3.4.1.tar.gz) = 2734834774c44d53a4e5632d113385e13e4e2ae8e94d5a766dca4f5a08b974373dbd6ee8a815a5b12d967b485154344ddbc9b70eb5ffe4988f061523e60ac0ab
+Size (mimedefang-3.4.1.tar.gz) = 501547 bytes
+SHA1 (patch-Makefile.in) = 14d53b305bc1bb099624d02cc8bca63ab7226ace
+SHA1 (patch-mimedefang.pl.in) = d46c79ad616a6abc5c2791d32c678c5988ed64c9

@@ -1,0 +1,14 @@
+@comment $NetBSD: PLIST,v 1.4 2025/04/23 12:45:18 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE.txt
+${PYSITELIB}/${WHEEL_INFODIR}/pyobjc-build-info.txt
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/LocalAuthentication/_LocalAuthentication.so
+${PYSITELIB}/LocalAuthentication/__init__.py
+${PYSITELIB}/LocalAuthentication/__init__.pyc
+${PYSITELIB}/LocalAuthentication/__init__.pyo
+${PYSITELIB}/LocalAuthentication/_metadata.py
+${PYSITELIB}/LocalAuthentication/_metadata.pyc
+${PYSITELIB}/LocalAuthentication/_metadata.pyo

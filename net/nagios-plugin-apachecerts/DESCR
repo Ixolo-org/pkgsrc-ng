@@ -1,0 +1,4 @@
+$NetBSD: DESCR,v 1.2 2024/05/28 13:14:28 manu Exp $
+
+This Nagios plugin checks certificate expiration from Apache
+configuration.

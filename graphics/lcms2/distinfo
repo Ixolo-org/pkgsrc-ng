@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.8 2016/09/13 11:09:34 adam Exp $
+$NetBSD: distinfo,v 1.18 2026/05/12 16:09:35 gdt Exp $
 
-SHA1 (lcms2-2.8.tar.gz) = e9535ec4a572b8fc7a1c405c35e6f4dc97714197
-RMD160 (lcms2-2.8.tar.gz) = 6d09bf8974cc02c6c75b3807a656ae0574ab1a07
-SHA512 (lcms2-2.8.tar.gz) = a9478885b4892c79314a2ef9ab560e6655ac8f2d17abae0805e8b871138bb190e21f0e5c805398449f9dad528dc50baaf9e3cce8b8158eb8ff74179be5733f8f
-Size (lcms2-2.8.tar.gz) = 6687005 bytes
+BLAKE2s (lcms2-2.19.1.tar.gz) = 009ee5035d8d7bafc83514ea8e7ac9552f293e8d1dec41ee114d4fe981ffff3d
+SHA512 (lcms2-2.19.1.tar.gz) = 0c476a0c2ed7a4eabd149767c6e6fb372090dfd582b93ae738c9bd3dda94a2fc1c0b7da4b400422a3bc3650c9b98c9956ba9181b29f9b7c57f08763e20b7c8ac
+Size (lcms2-2.19.1.tar.gz) = 5728743 bytes

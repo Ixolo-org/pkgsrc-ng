@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.15 2012/09/15 10:04:10 obache Exp $
+# $NetBSD: buildlink3.mk,v 1.25 2026/09/02 19:01:26 wiz Exp $
 
 BUILDLINK_TREE+=	glibmm
 
@@ -6,8 +6,10 @@ BUILDLINK_TREE+=	glibmm
 GLIBMM_BUILDLINK3_MK:=
 
 BUILDLINK_API_DEPENDS.glibmm+=	glibmm>=2.24.2
-BUILDLINK_ABI_DEPENDS.glibmm+=	glibmm>=2.32.1nb1
+BUILDLINK_ABI_DEPENDS.glibmm+=	glibmm>=2.66.9nb1
 BUILDLINK_PKGSRCDIR.glibmm?=	../../devel/glibmm
+
+USE_CXX_FEATURES+=	regex c++11
 
 .include "../../devel/glib2/buildlink3.mk"
 .include "../../devel/libsigc++/buildlink3.mk"

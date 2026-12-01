@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.1 2015/05/04 12:26:57 markd Exp $
+# $NetBSD: Makefile,v 1.4 2021/06/03 04:12:06 markd Exp $
 
 DISTNAME=	babel-danish
-PKGNAME=	tex-${DISTNAME}-1.3r
-TEXLIVE_REV=	30262
+PKGNAME=	tex-${DISTNAME}-1.3s
+TEXLIVE_REV=	57642
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/babel-danish
+HOMEPAGE=	https://ctan.org/pkg/babel-danish
 COMMENT=	Babel contributed support for Danish
 LICENSE=	lppl-1.3c
 

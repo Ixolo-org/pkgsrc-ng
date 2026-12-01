@@ -1,9 +1,10 @@
-# $NetBSD: Makefile,v 1.18 2015/01/04 06:11:03 dholland Exp $
+# $NetBSD: Makefile,v 1.21 2022/12/31 22:03:37 dholland Exp $
 
 DISTNAME=		new_brain
 PKGNAME=		knightcap-brain-19980616
+PKGREVISION=		1
 CATEGORIES=		games
-MASTER_SITES=		ftp://ftp.samba.org/pub/KnightCap/
+#MASTER_SITES=		ftp://ftp.samba.org/pub/KnightCap/
 EXTRACT_SUFX=		.dat
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
@@ -32,24 +33,23 @@ NO_CONFIGURE=		yes
 # translate the posted one to a portable format (e.g. compressed JSON
 # or something, or just plain text) and provide a loader for that
 # format upstream.
-
 .include "../../mk/bsd.prefs.mk"
-ONLY_FOR_PLATFORM=	${LITTLEENDIANPLATFORMS}
-NOT_FOR_PLATFORM=	NetBSD-[6-9].*-* NetBSD-1[1-9].*-*
-NOT_FOR_PLATFORM+=	Linux-*-alpha
+BROKEN_EXCEPT_ON_PLATFORM=	${LITTLEENDIANPLATFORMS}
+BROKEN_ON_PLATFORM=		NetBSD-[6-9].*-* NetBSD-[1-9][0-9].*-*
+BROKEN_ON_PLATFORM+=		Linux-*-alpha
 
 EGDIR=			${PREFIX}/share/examples/knightcap
 INSTALLATION_DIRS=	bin
 
 do-build:
-	${SED} -e "s,@PREFIX@,${PREFIX},g" < ${FILESDIR:Q}/newbrain.sh \
-		> ${WRKSRC:Q}/newbrain.sh
+	${SED} -e "s,@PREFIX@,${PREFIX},g" < ${FILESDIR}/newbrain.sh \
+		> ${WRKSRC}/newbrain.sh
 
 do-install:
-	${INSTALL_SCRIPT} ${WRKSRC:Q}/newbrain.sh \
-		${DESTDIR}${PREFIX:Q}/bin/newbrain
-	${INSTALL_DATA_DIR} ${DESTDIR}${EGDIR:Q}
-	${INSTALL_DATA} ${DISTDIR:Q}/${DIST_SUBDIR:Q}/new_brain.dat \
-		${DESTDIR}${EGDIR:Q}/brain.dat
+	${INSTALL_SCRIPT} ${WRKSRC}/newbrain.sh \
+		${DESTDIR}${PREFIX}/bin/newbrain
+	${INSTALL_DATA_DIR} ${DESTDIR}${EGDIR}
+	${INSTALL_DATA} ${DISTDIR}/${DIST_SUBDIR}/new_brain.dat \
+		${DESTDIR}${EGDIR}/brain.dat
 
 .include "../../mk/bsd.pkg.mk"

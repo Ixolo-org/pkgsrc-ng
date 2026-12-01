@@ -1,15 +1,14 @@
-# $NetBSD: Makefile,v 1.11 2016/03/05 11:27:45 jperkin Exp $
-#
+# $NetBSD: Makefile,v 1.52 2026/05/14 16:40:45 ryoon Exp $
 
 VERSION=	6.2.0
 DISTNAME=	XenServer-${VERSION}-SDK
 PKGNAME=	libxenserver-${VERSION}
-PKGREVISION=	2
+PKGREVISION=	42
 CATEGORIES=	devel
 MASTER_SITES=	http://downloadns.citrix.com.edgesuite.net/7289/
 
 MAINTAINER=	sborrill@NetBSD.org
-HOMEPAGE=	http://community.citrix.com/cdn/xs/sdks/
+HOMEPAGE=	https://docs.xenserver.com/en-us/xenserver/developer/sdk-guide.html
 COMMENT=	Citrix XenServer SDK for C
 LICENSE=	2-clause-bsd
 

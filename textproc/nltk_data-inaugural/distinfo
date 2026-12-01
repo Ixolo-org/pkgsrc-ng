@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2023/05/03 09:33:42 wiz Exp $
+
+BLAKE2s (nltk_data-inaugural-20230502/inaugural.zip) = 92dd0bec0ac06b22773b5f6a79ba7fe3fe0473cf96e05c7c9c25cd52b179bc68
+SHA512 (nltk_data-inaugural-20230502/inaugural.zip) = 5440bff001209e42ee86c2501d2cd628cf639734c194c11097a862f6759f09a6adef1da0702b77211774f84d5d9d4ee55e89085b39d8a911811def1bd07ac8e2
+Size (nltk_data-inaugural-20230502/inaugural.zip) = 346476 bytes

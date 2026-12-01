@@ -1,13 +1,11 @@
-# $NetBSD: Makefile,v 1.11 2015/06/12 10:50:27 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.13 2026/02/10 08:16:46 wiz Exp $
 
-DISTNAME=	t-prot-2.15
-PKGREVISION=	4
+DISTNAME=	t-prot-3.4
 CATEGORIES=	mail
-MASTER_SITES=	http://www.escape.de/users/tolot/mutt/t-prot/downloads/
+#MASTER_SITES=	http://www.escape.de/users/tolot/mutt/t-prot/downloads/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.escape.de/users/tolot/mutt/t-prot/
+#HOMEPAGE=	http://www.escape.de/users/tolot/mutt/t-prot/
 COMMENT=	TOFU enhancement to mutt for condensing quoted text
 
 DEPENDS+=	p5-Getopt-Mixed>=1.10:../../devel/p5-Getopt-Mixed

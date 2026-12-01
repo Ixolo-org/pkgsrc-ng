@@ -1,26 +1,28 @@
-# $NetBSD: Makefile,v 1.13 2013/03/16 07:21:21 obache Exp $
+# $NetBSD: Makefile,v 1.18 2026/01/20 07:29:29 wiz Exp $
 
 DISTNAME=	squirrelmail-decode-1.2
-PKGREVISION=	2
+PKGNAME=	${PHP_PKG_PREFIX}-${DISTNAME}
+PKGREVISION=	1
 CATEGORIES=	mail
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=squirrelmail/}
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.squirrelmail.org/
+HOMEPAGE=	https://www.squirrelmail.org/
 COMMENT=	Extra decoding library for SquirrelMail
 LICENSE=	gnu-gpl-v2
 
 NO_BUILD=	yes
 
-DEPENDS+=	${PHP_PKG_PREFIX}-iconv>=4.3.3:../../converters/php-iconv
+DEPENDS+=	${PHP_PKG_PREFIX}-iconv>=${PHP_BASE_VERS}:../../converters/php-iconv
+DEPENDS+=	${PHP_PKG_PREFIX}-squirrelmail>=1.4.23pre14997:../../mail/squirrelmail
 
 do-install:
 	${INSTALL_DATA_DIR} \
-		${DESTDIR}${PREFIX:Q}/share/squirrelmail/functions/decode
-	${INSTALL_DATA} ${WRKSRC:Q}/eastasia/*.php ${WRKSRC:Q}/x-mac/*.php \
-		${DESTDIR}${PREFIX:Q}/share/squirrelmail/functions/decode
+		${DESTDIR}${PREFIX}/${SMDIR}/functions/decode
+	${INSTALL_DATA} ${WRKSRC}/eastasia/*.php ${WRKSRC}/x-mac/*.php \
+		${DESTDIR}${PREFIX}/${SMDIR}/functions/decode
 
+.include "../../mail/squirrelmail/squirrelmail.mk"
 .include "../../lang/php/phpversion.mk"
-.include "../../mail/squirrelmail/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

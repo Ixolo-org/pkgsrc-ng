@@ -1,6 +1,7 @@
-$NetBSD: distinfo,v 1.18 2016/07/03 11:17:15 wiz Exp $
+$NetBSD: distinfo,v 1.29 2025/03/05 06:14:11 adam Exp $
 
-SHA1 (xerces-c-3.1.4.tar.gz) = eb7711ba3c079f45a443238665a5e7d612fd1b0c
-RMD160 (xerces-c-3.1.4.tar.gz) = 3f5671262e542afefbc5964ddc0373a11a95791d
-SHA512 (xerces-c-3.1.4.tar.gz) = 8afd775bac0345a2714b77a1ae2cfb8ae67f0239ec7370de7d89612dec64d2e1df48612c875fe239ab6f2eb31914c2d3914617e6b34a1bae0bbb14e4dbc787b5
-Size (xerces-c-3.1.4.tar.gz) = 6992545 bytes
+BLAKE2s (xerces-c-3.3.0.tar.xz) = 0dc50fd1a1c455d65ddbc1e0235f32e17586686015de78abe25ce9e2d6cd4c5b
+SHA512 (xerces-c-3.3.0.tar.xz) = 8d4dc27a6c97d04703e60a5473163e2616ae68f0917ce11a621a60221970ab599c5f3085eb07a70e545394022ef5029997028e9b5747d4048c541ff75fe92ec1
+Size (xerces-c-3.3.0.tar.xz) = 4311396 bytes
+SHA1 (patch-src_xercesc_util_Base64.cpp) = 56cc5074564fd43bef11e458a037746e0a8b1bc4
+SHA1 (patch-src_xercesc_util_Xerces__autoconf__config.hpp.cmake.in) = 2a356b223ecd0e693fecd325b6bb8677022d54cb

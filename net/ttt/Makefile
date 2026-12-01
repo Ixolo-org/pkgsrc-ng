@@ -1,21 +1,20 @@
-# $NetBSD: Makefile,v 1.30 2014/02/04 00:19:54 joerg Exp $
-#
+# $NetBSD: Makefile,v 1.40 2026/08/04 20:29:12 wiz Exp $
 
 DISTNAME=	ttt-1.8.2
-PKGREVISION=	8
+PKGREVISION=	12
 CATEGORIES=	net
-MASTER_SITES=	ftp://ftp.sonycsl.co.jp/pub/kjc/
+#MASTER_SITES=	ftp://ftp.sonycsl.co.jp/pub/kjc/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.sonycsl.co.jp/person/kjc/software.html
+#HOMEPAGE=	https://www.sonycsl.co.jp/person/kjc/software.html
 COMMENT=	Tele Traffic Tapper
 
-GNU_CONFIGURE=	yes
+GNU_CONFIGURE=		yes
 CONFIGURE_ARGS+=	--with-tcl=${BUILDLINK_PREFIX.tcl}
 CONFIGURE_ARGS+=	--with-tk=${BUILDLINK_PREFIX.tk}
 
 INSTALLATION_DIRS+=	bin ${PKGMANDIR}/man1
-INSTALL_TARGET=	install install-man
+INSTALL_TARGET=		install install-man
 INSTALL_MAKE_FLAGS+=	prefix=${DESTDIR}${PREFIX} \
 			exec_prefix=${DESTDIR}${PREFIX} \
 			mandir=${DESTDIR}${PREFIX}/${PKGMANDIR}
@@ -25,21 +24,18 @@ REPLACE.sys-BLTWISH.old=	.*bltwish
 REPLACE.sys-BLTWISH.new=	${PREFIX}/bin/bltwish
 REPLACE_FILES.sys-BLTWISH=	ttt.tcl
 
-
-.include "../../mk/bsd.prefs.mk"
-
-CFLAGS+=	-DUSE_INTERP_RESULT
+CFLAGS+=		-DUSE_INTERP_RESULT
 CONFIGURE_ARGS+=	ttt_cv_prog_cflags=${CFLAGS:Q}
 
-.if ${OPSYS} == "NetBSD"
-.if empty(OS_VERSION:M1.[56]*)
-.include "../../mk/pthread.buildlink3.mk"
-.endif
-.endif
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "options.mk"
-
 .include "../../net/libpcap/buildlink3.mk"
 .include "../../x11/blt/buildlink3.mk"
 .include "../../x11/tk/buildlink3.mk"
+.include "../../mk/pthread.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

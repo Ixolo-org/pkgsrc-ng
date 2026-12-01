@@ -1,30 +1,35 @@
-# $NetBSD: Makefile,v 1.24 2016/09/19 13:04:24 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.56 2026/09/02 19:03:19 wiz Exp $
 
-DISTNAME=	mpop-1.2.5
-PKGREVISION=	1
-CATEGORIES=	mail
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=mpop/}
-EXTRACT_SUFX=	.tar.xz
+DISTNAME=		mpop-1.4.21
+PKGREVISION=		7
+CATEGORIES=		mail
+MASTER_SITES=		${HOMEPAGE}releases/
+EXTRACT_SUFX=		.tar.xz
 
-MAINTAINER=	reed@reedmedia.net
-HOMEPAGE=	http://mpop.sourceforge.net/
-COMMENT=	Small, fast and portable POP3 client
-LICENSE=	gnu-gpl-v3
+MAINTAINER=		reed@reedmedia.net
+HOMEPAGE=		https://marlam.de/mpop/
+COMMENT=		Small, fast and portable POP3 client
+LICENSE=		gnu-gpl-v3
 
 GNU_CONFIGURE=		yes
 USE_PKGLOCALEDIR=	yes
 USE_TOOLS+=		pkg-config
 INFO_FILES=		yes
 
+CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR}
 CONFIGURE_ARGS+=	--enable-nls
+CONFIGURE_ARGS.Darwin+=	--with-macosx-keyring
 
-EGDIR=		${PREFIX}/share/examples/mpop
+TEST_TARGET=		check
+
+EGDIR=			${PREFIX}/share/examples/mpop
 INSTALLATION_DIRS+=	${EGDIR}
+CONF_FILES=		${EGDIR}/mpoprc.example \
+			${PKG_SYSCONFDIR}/mpoprc
 
 .include "options.mk"
 
-post-install:
+post-install: install-mpop-scripts
 	${INSTALL_DATA} ${WRKSRC}/doc/mpoprc.example ${DESTDIR}${EGDIR}
 
 .include "../../devel/gettext-lib/buildlink3.mk"

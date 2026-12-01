@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2024/05/28 13:14:28 manu Exp $
+
+BLAKE2s (check_apachecerts-0.7.tgz) = 311e9d14445e65262aabeef3d4920f495e56147144502f4e70bdbee1689269ed
+SHA512 (check_apachecerts-0.7.tgz) = e6eae9ae301d606adff956ba11c6fb701561f4d3816558967ca8208e5fc7287a1e6a3f73c012f70f5de6db270fe9ee6d9696cf0cc97815fed8b0e6c19ccf77da
+Size (check_apachecerts-0.7.tgz) = 6254 bytes

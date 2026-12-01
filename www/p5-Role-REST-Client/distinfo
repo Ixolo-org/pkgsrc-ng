@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2016/08/24 23:28:47 markd Exp $
+$NetBSD: distinfo,v 1.6 2021/10/26 11:30:14 nia Exp $
 
-SHA1 (Role-REST-Client-0.18.tar.gz) = e8d00612f485f14ac48db49bcf98f42067d40f9e
-RMD160 (Role-REST-Client-0.18.tar.gz) = b676dec1f8bd51781b7b70c3faa2a30d70658202
-SHA512 (Role-REST-Client-0.18.tar.gz) = e823c31c99bdce0b38c51d24c5b435c1e875b7f8a47fc0d69346c07b6fa7155f4eb2986b495d458f6d608579ae377d23754f2a2191fc2aa186b112b9cf3253d8
-Size (Role-REST-Client-0.18.tar.gz) = 18057 bytes
+BLAKE2s (Role-REST-Client-0.23.tar.gz) = a9b9cca9ee21661453d4ed6b4aa1099330e950abd8e1fe2c504ca8b715ba8f34
+SHA512 (Role-REST-Client-0.23.tar.gz) = 2eeedfb566f5191ed50ffd89355d9c61f625aa47cf2407893252c80cca8c1df0cfc88442b3adbfa6123d54eb72d955c13db9826b4a7facadb6ec79b620ceb8c2
+Size (Role-REST-Client-0.23.tar.gz) = 20221 bytes

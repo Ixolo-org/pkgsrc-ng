@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2026/03/26 19:35:18 markd Exp $
+
+BLAKE2s (xint-regression.doc.r77909.tar.xz) = 03b6f4292744ada35884b43912d207984349867c4e6741fddbabc96895b0579a
+SHA512 (xint-regression.doc.r77909.tar.xz) = 5a256c0598c62675f238e0c71d4c35e053ad38288db95f74f4983b95b3d642edc5209b09ef2b6ea9f69a53299ccaa6436244fec26a9ceff18e1f3f7d2002a973
+Size (xint-regression.doc.r77909.tar.xz) = 401216 bytes

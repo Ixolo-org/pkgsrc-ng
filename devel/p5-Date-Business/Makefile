@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.22 2016/06/08 19:22:47 wiz Exp $
+# $NetBSD: Makefile,v 1.34 2026/07/16 19:02:14 wiz Exp $
 
 DISTNAME=	Date-Business-1.2
 PKGNAME=	${DISTNAME:S/Date-Business/p5-Date-Business/}
-PKGREVISION=	10
+PKGREVISION=	20
 CATEGORIES=	textproc perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Date/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.cpan.org/
+HOMEPAGE=	https://metacpan.org/release/Date-Business
 COMMENT=	Perl5 module for fast calendar and business date calculations
 LICENSE=	morganstanley-license
 

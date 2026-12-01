@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2023/01/25 13:29:23 adam Exp $
+
+BLAKE2s (py-cpuinfo-9.0.0.tar.gz) = bd16eac1ca113ff6dae7e4d0db7e2316738070bf8a9739c2aae760ea2499bf7d
+SHA512 (py-cpuinfo-9.0.0.tar.gz) = c7711137d60ad52bcbef8738a70fb48ceaa69e1e1632d135d0ee95c282b02df6170c3dd88a1e14b3e9a386d3286a15ca9722fcfb596107da022161a7cf84509a
+Size (py-cpuinfo-9.0.0.tar.gz) = 104716 bytes

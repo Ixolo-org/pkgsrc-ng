@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2024/02/10 08:55:26 ryoon Exp $
+
+BLAKE2s (xcb-imdkit-1.0.6.tar.xz) = 39345e29d979850ea68d9926e72f8b90b3e4af0d530538391299fd7212e0a578
+SHA512 (xcb-imdkit-1.0.6.tar.xz) = 9e27843543e2d7ec4ed6d59e272640fd64809827baa01aaacc9f0a38fc347b4966ef48cb9a8d915a9f52243e97c16a112036d5f1504e660adef0c3b82a4dca1c
+Size (xcb-imdkit-1.0.6.tar.xz) = 347508 bytes

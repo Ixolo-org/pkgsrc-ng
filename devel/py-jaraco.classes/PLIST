@@ -1,0 +1,19 @@
+@comment $NetBSD: PLIST,v 1.7 2025/04/12 11:18:39 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/jaraco/classes/__init__.py
+${PYSITELIB}/jaraco/classes/__init__.pyc
+${PYSITELIB}/jaraco/classes/__init__.pyo
+${PYSITELIB}/jaraco/classes/ancestry.py
+${PYSITELIB}/jaraco/classes/ancestry.pyc
+${PYSITELIB}/jaraco/classes/ancestry.pyo
+${PYSITELIB}/jaraco/classes/meta.py
+${PYSITELIB}/jaraco/classes/meta.pyc
+${PYSITELIB}/jaraco/classes/meta.pyo
+${PYSITELIB}/jaraco/classes/properties.py
+${PYSITELIB}/jaraco/classes/properties.pyc
+${PYSITELIB}/jaraco/classes/properties.pyo
+${PYSITELIB}/jaraco/classes/py.typed

@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.10 2015/08/18 07:31:17 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.17 2025/03/03 20:29:32 wiz Exp $
 
-DISTNAME=	zkt-1.1.2
+DISTNAME=	zkt-1.1.6
 PKGREVISION=	1
 CATEGORIES=	security
 MASTER_SITES=	http://www.hznet.de/dns/zkt/
 
-MAINTAINER=	pettai@NetBSD.org
-HOMEPAGE=	http://www.hznet.de/dns/zkt/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://www.hznet.de/dns/zkt/
 COMMENT=	DNSSEC Zone Key Tool
 LICENSE=	original-bsd
 
@@ -31,7 +30,7 @@ CONFIGURE_ARGS+=	--enable-bind_util_path=/usr/sbin
 
 .if ${OPSYS} == "DragonFly"
 CONFIGURE_ARGS+=	--enable-bind_util_path=${BUILDLINK_PREFIX.bind}/sbin
-.include "../../net/bind99/buildlink3.mk"
+.include "../../net/bind918/buildlink3.mk"
 .endif
 
 do-install:
@@ -53,8 +52,8 @@ do-install:
 		${DESTDIR}${PREFIX}/${PKGMANDIR}/man8/zkt-keyman.8
 	${INSTALL_MAN} ${WRKSRC}/man/zkt-signer.8 \
 		${DESTDIR}${PREFIX}/${PKGMANDIR}/man8/zkt-signer.8
-	${INSTALL_DATA} ${WRKSRC}/README \
-		${DESTDIR}${PREFIX}/share/doc/zkt/README
+	${INSTALL_DATA} ${WRKSRC}/README.md \
+		${DESTDIR}${PREFIX}/share/doc/zkt/README.md
 	${INSTALL_DATA} ${WRKSRC}/README.logging \
 		${DESTDIR}${PREFIX}/share/doc/zkt/README.logging
 

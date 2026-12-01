@@ -1,34 +1,24 @@
-# $NetBSD: Makefile,v 1.23 2015/08/14 20:08:43 wiz Exp $
+# $NetBSD: Makefile,v 1.37.16.1 2026/11/11 10:30:21 maya Exp $
 
-DISTNAME=		fribidi-0.19.7
-CATEGORIES=		converters
-MASTER_SITES=		http://fribidi.org/download/
-LICENSE=		gnu-gpl-v2
-EXTRACT_SUFX=		.tar.bz2
+DISTNAME=	fribidi-1.0.18
+CATEGORIES=	converters
+MASTER_SITES=	${MASTER_SITE_GITHUB:=fribidi/}
+GITHUB_RELEASE=	v${PKGVERSION_NOREV}
+EXTRACT_SUFX=	.tar.xz
 
-MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://fribidi.org/
-COMMENT=		Free Implementation of the Unicode Bidirectional Algorithm
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://github.com/fribidi/fribidi
+COMMENT=	Free Implementation of the Unicode Bidirectional Algorithm
+LICENSE=	gnu-gpl-v2
 
-REPLACE_INTERPRETER+=	bash
-REPLACE.bash.old=	/bin/bash
-REPLACE.bash.new=	${SH}
-REPLACE_FILES.bash=	run.tests
+TOOL_DEPENDS+=	help2man-[0-9]*:../../converters/help2man
 
-USE_LIBTOOL=		yes
-GNU_CONFIGURE=		yes
-USE_TOOLS+=		pkg-config gmake
+USE_LIBTOOL=	yes
+GNU_CONFIGURE=	yes
+USE_TOOLS+=	gmake pkg-config
+
+TEST_TARGET=	check
 
 PKGCONFIG_OVERRIDE=	fribidi.pc.in
-
-TEST_TARGET=		check
-
-# avoid installing empty man pages
-# (makemandb reports errors for them, and they have no use)
-# https://bugs.freedesktop.org/show_bug.cgi?id=67714
-
-post-install:
-	cd ${DESTDIR}${PREFIX}/${PKGMANDIR}/man3 && \
-		rm fribidi_set_debug.3 fribidi_unicode_version.3 fribidi_version_info.3
 
 .include "../../mk/bsd.pkg.mk"

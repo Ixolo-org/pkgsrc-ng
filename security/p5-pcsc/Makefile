@@ -1,25 +1,24 @@
-# $NetBSD: Makefile,v 1.18 2016/07/09 06:38:56 wiz Exp $
+# $NetBSD: Makefile,v 1.31 2026/07/16 19:04:51 wiz Exp $
 
-DISTNAME=	pcsc-perl-1.4.13
+DISTNAME=	pcsc-perl-1.4.14
 PKGNAME=	p5-${DISTNAME:S/-perl//}
-PKGREVISION=	4
+PKGREVISION=	10
 CATEGORIES=	security
-MASTER_SITES=	http://ludovic.rousseau.free.fr/softwares/pcsc-perl/
+MASTER_SITES=	https://pcsc-perl.apdu.fr/
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ludovic.rousseau.free.fr/softwares/pcsc-perl/
+HOMEPAGE=	https://pcsc-perl.apdu.fr/
 COMMENT=	Allows communication with a smart card from a Perl script
-
-PERL5_MODULE_TYPE=	MakeMaker
-LICENSE=		gnu-gpl-v2
+LICENSE=	gnu-gpl-v2
 
 SUBST_CLASSES+=		perl
-SUBST_STAGE.perl=	post-patch
+SUBST_STAGE.perl=	pre-configure
 SUBST_FILES.perl=	Card/t/test.t examples/test_iso_error.pl examples/gsm_directory.pl t/test.t test/multiple_readers.pl test/single_reader.pl
 SUBST_SED.perl=		-e 's,/usr/bin/perl,${PERL5},'
 
-PERL5_USE_PACKLIST=	yes
+CPPFLAGS+=	-I${BUILDLINK_PREFIX.pcsc-lite}/include/PCSC
+
 MAKE_PARAMS+=		INSTALLDIRS=vendor
 PERL5_PACKLIST=		auto/Chipcard/PCSC/.packlist
 

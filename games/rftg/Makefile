@@ -1,22 +1,29 @@
-# $NetBSD: Makefile,v 1.35 2016/08/03 10:22:47 adam Exp $
+# $NetBSD: Makefile,v 1.62 2026/09/02 19:02:22 wiz Exp $
 
-DISTNAME=	rftg-0.9.4
-PKGREVISION=	2
+DISTNAME=	rftg-0.9.5
+PKGREVISION=	8
 CATEGORIES=	games
-MASTER_SITES=	http://keldon.net/rftg/
-EXTRACT_SUFX=	.tar.bz2
+MASTER_SITES=	${MASTER_SITE_GITHUB:=bnordli/}
+EXTRACT_SUFX=	.zip
 
-MAINTAINER=	wiz@NetBSD.org
+MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	http://keldon.net/rftg/
 COMMENT=	AI opponent(s) for the card game Race for the Galaxy
-#LICENSE=	gnu-gpl-v2 AND ??? (but allowed)
+LICENSE=	gnu-gpl-v2 AND rftg-license
 
 GNU_CONFIGURE=	yes
-USE_TOOLS+=	pkg-config
+USE_TOOLS+=	pkg-config autoconf automake autoreconf
 
 LIBS.SunOS+=	-lsocket -lnsl
 
 INSTALLATION_DIRS+=	libexec share/doc/rftg
+
+CHECK_PORTABILITY_SKIP+=	osx/bundle/launcher.sh
+
+WRKSRC=	${WRKDIR}/${DISTNAME}/src/
+
+pre-configure:
+	cd ${WRKSRC} && autoreconf -fiv
 
 post-build:
 	${ECHO} '#!/bin/sh' > ${WRKSRC}/rftg.sh

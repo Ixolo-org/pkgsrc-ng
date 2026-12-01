@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.45 2026/09/02 15:15:02 adam Exp $
+
+BLAKE2s (sphinx_autodoc_typehints-3.13.5.tar.gz) = 5858906bc0579e0ebccd51c3153f9a9d5aad620a35c7c1fb0c374509a0c1283a
+SHA512 (sphinx_autodoc_typehints-3.13.5.tar.gz) = b09a7a9599cc4b3f1ed2938c7abc06128c87813e0a83192bb50e7eb36f8346583493740a3c83aee768f441d996ae21c05c6c20db676bb791aac02e7cf78756bb
+Size (sphinx_autodoc_typehints-3.13.5.tar.gz) = 92932 bytes

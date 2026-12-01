@@ -1,0 +1,12 @@
+$NetBSD: patch-toolkit_library_rust_moz.build,v 1.2 2025/04/14 15:33:04 nia Exp $
+
+Fix a configure error.
+
+--- toolkit/library/rust/moz.build.orig	2022-08-24 19:55:14.000000000 +0000
++++ toolkit/library/rust/moz.build
+@@ -13,4 +13,4 @@ RustLibrary('gkrust', gkrust_features, '
+ # +RUST_TESTS = [
+ # +    'stylo_tests',
+ # +]
+-RUST_TEST_FEATURES = gkrust_features
++#RUST_TEST_FEATURES = gkrust_features

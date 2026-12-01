@@ -1,19 +1,21 @@
-# $NetBSD: Makefile,v 1.4 2016/06/08 17:43:44 wiz Exp $
+# $NetBSD: Makefile,v 1.34 2026/06/11 13:17:07 adam Exp $
 
-DISTNAME=	bleach-1.4
+DISTNAME=	bleach-6.4.0
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
-CATEGORIES=	www
+CATEGORIES=	www python
 MASTER_SITES=	${MASTER_SITE_PYPI:=b/bleach/}
 
 MAINTAINER=	ryoon@NetBSD.org
-HOMEPAGE=	http://pypi.python.org/pypi/bleach
+HOMEPAGE=	https://github.com/mozilla/bleach
 COMMENT=	Easy whitelist-based HTML-sanitizing tool
-LICENSE=	modified-bsd
+LICENSE=	apache-2.0
 
-DEPENDS+=	${PYPKGPREFIX}-nose-[0-9]*:../../devel/py-nose
-DEPENDS+=	${PYPKGPREFIX}-html5lib-[0-9]*:../../textproc/py-html5lib
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+DEPENDS+=	${PYPKGPREFIX}-webencodings-[0-9]*:../../textproc/py-webencodings
 
 USE_LANGUAGES=	# none
 
-.include "../../lang/python/distutils.mk"
+REPLACE_SH+=	bleach/_vendor/vendor_install.sh
+
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.13 2016/06/08 19:23:36 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.29 2026/07/16 19:03:27 wiz Exp $
 
-DISTNAME=	Test-CheckManifest-1.29
+DISTNAME=	Test-CheckManifest-1.43
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	2
+PKGREVISION=	4
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Test/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Test-CheckManifest/
+HOMEPAGE=	https://metacpan.org/release/Test-CheckManifest
 COMMENT=	Check if MANIFEST of perl module matches it's distro
 LICENSE=	artistic-2.0
 

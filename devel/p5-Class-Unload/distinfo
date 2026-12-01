@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/11/03 03:28:03 agc Exp $
+$NetBSD: distinfo,v 1.10 2025/08/17 09:24:08 wiz Exp $
 
-SHA1 (Class-Unload-0.09.tar.gz) = 8b64dde7f7d8bc22126218051971bc5c6b18dcbf
-RMD160 (Class-Unload-0.09.tar.gz) = be7b04719ab273eca3b789ee20ff0042080b76c1
-SHA512 (Class-Unload-0.09.tar.gz) = 313079257b5e5b1029c92271c0ba5e2506f2f9c27a16b895816f2339066e4733553d5011ad7b9ed0f439cb0afdccef0e7dcd49ab100d34dc7869ad1d12794378
-Size (Class-Unload-0.09.tar.gz) = 11085 bytes
+BLAKE2s (Class-Unload-0.12.tar.gz) = 68692edd73ef7dc2e71c9b8b30b155172a9c7534bc3a03f6e8e51ec64b007102
+SHA512 (Class-Unload-0.12.tar.gz) = 53c0636e7b6f211288edcdba77721ab2e7015df183f85d524c8980638d641f2db29f72ae08e1b76313aaf1aecef35d1e4319fd13a893ef12356f0f61d8d599c9
+Size (Class-Unload-0.12.tar.gz) = 12085 bytes

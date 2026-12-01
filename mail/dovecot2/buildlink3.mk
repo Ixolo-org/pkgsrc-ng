@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.18 2016/09/19 13:04:18 wiz Exp $
+# $NetBSD: buildlink3.mk,v 1.40 2023/10/24 22:09:42 wiz Exp $
 
 BUILDLINK_TREE+=	dovecot
 
@@ -7,15 +7,13 @@ DOVECOT_BUILDLINK3_MK:=
 
 BUILDLINK_API_DEPENDS.dovecot+=		dovecot>=2.2.0
 # must match current package version for plugins to load
-BUILDLINK_ABI_DEPENDS.dovecot+=		dovecot>=2.2.25nb3
+BUILDLINK_ABI_DEPENDS.dovecot+=		dovecot>=2.3.21nb1
 BUILDLINK_PKGSRCDIR.dovecot?=		../../mail/dovecot2
 
 pkgbase:=	dovecot
 .include "../../mk/pkg-build-options.mk"
-.if !empty(PKG_BUILD_OPTIONS.dovecot:Mssl)
+.if ${PKG_BUILD_OPTIONS.dovecot:Mssl}
 .  include "../../security/openssl/buildlink3.mk"
-.elif !empty(PKG_BUILD_OPTIONS.dovecot:Mgnutls)
-.  include "../../security/gnutls/buildlink3.mk"
 .endif
 .include "../../archivers/bzip2/buildlink3.mk"
 .include "../../devel/zlib/buildlink3.mk"

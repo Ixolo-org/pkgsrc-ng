@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 03:28:54 agc Exp $
+$NetBSD: distinfo,v 1.7 2021/10/26 11:34:29 nia Exp $
 
-SHA1 (sxhkd-0.5.5.tar.gz) = 953ac57272adca3258ba0609a9f8c9d85450cd21
-RMD160 (sxhkd-0.5.5.tar.gz) = 0cef5d17cd55408102f319ac5d1ef608e112ed9f
-SHA512 (sxhkd-0.5.5.tar.gz) = a0ea812e4cbd63330768349045547f330cdaeec7edc3270af7e7acc4b025f7aa1d2550214db0aef9621ba619e82ee9459ee76b050cc23f780f67ed0f26e9550b
-Size (sxhkd-0.5.5.tar.gz) = 34634 bytes
+BLAKE2s (sxhkd-0.6.2.tar.gz) = 89e5c2c880a5bc75b8897cb57adf7898ec0cfd80331bd9f1da6d42e2798bf897
+SHA512 (sxhkd-0.6.2.tar.gz) = 3f758aec3de76c6336a9008e997317ed7a05db0fcd81025d8f856694c2b8162022e25d9a48876de99056748a2dbe6a561a0e1594973c854ac2c98d44af6b03aa
+Size (sxhkd-0.6.2.tar.gz) = 35711 bytes

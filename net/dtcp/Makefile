@@ -1,15 +1,13 @@
-# $NetBSD: Makefile,v 1.30 2016/03/13 09:36:58 taca Exp $
+# $NetBSD: Makefile,v 1.37 2026/07/24 15:56:06 taca Exp $
 #
 
 DISTNAME=	dtcp-20130602
-PKGREVISION=	1
+PKGREVISION=	6
 CATEGORIES=	net
-MASTER_SITES=	http://www.mahoroba.org/~ume/ipv6/
-MASTER_SITES+=	http://home.jp.FreeBSD.org/~ume/ipv6/
-MASTER_SITES+=	http://www.imasy.or.jp/~ume/ipv6/
+MASTER_SITES=	https://www.mahoroba.org/~ume/ipv6/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.imasy.or.jp/~ume/dtcp/
+#HOMEPAGE=	http://www.imasy.or.jp/~ume/dtcp/
 COMMENT=	Dynamic Tunnel Configuration Protocol daemon and client
 LICENSE=	modified-bsd
 

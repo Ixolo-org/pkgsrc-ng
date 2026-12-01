@@ -1,7 +1,7 @@
-# $NetBSD: Makefile,v 1.2 2015/04/25 14:22:57 tnn Exp $
+# $NetBSD: Makefile,v 1.4 2025/01/06 21:49:13 ktnb Exp $
 
 DISTNAME=	ioquake3-raspberrypi-20150118
-PKGREVISION=	1
+PKGREVISION=	2
 CATEGORIES=	games
 MASTER_SITES=	http://www.invisible.ca/packages/distfiles/
 EXTRACT_SUFX=	.zip
@@ -18,7 +18,7 @@ BUILD_TARGET=	release
 
 ONLY_FOR_PLATFORM=	NetBSD-*-*arm*
 
-INSTALLATION_DIRS+= lib/ioquake3
+INSTALLATION_DIRS+=	lib/ioquake3
 
 WRKSRC=	${WRKDIR}/quake3-master
 

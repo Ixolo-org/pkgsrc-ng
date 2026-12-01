@@ -1,18 +1,19 @@
-# $NetBSD: Makefile,v 1.62 2016/01/22 08:33:09 zafer Exp $
+# $NetBSD: Makefile,v 1.67 2024/01/04 00:10:36 gutteridge Exp $
 
 DISTNAME=	analog-6.0
-PKGREVISION=	2
+PKGREVISION=	3
 CATEGORIES=	www
-MASTER_SITES=	${HOMEPAGE} \
-		http://www.web42.com/analog/
+MASTER_SITES=	${HOMEPAGE}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.analog.cx/
+HOMEPAGE=	https://www.web42.com/analog/
 COMMENT=	Extremely fast program for analysing WWW logfiles
+LICENSE=	gnu-gpl-v2 # and others, for included 3rd party code
 
 WRKSRC=		${WRKDISTDIR}/src
 BUILD_TARGET=	analog
-MAKE_ENV+=	PREFIX=${PREFIX:Q} SYSCONFDIR=${PKG_SYSCONFDIR:Q}
+BUILD_DEFS+=	VARBASE
+MAKE_ENV+=	PREFIX=${PREFIX:Q} SYSCONFDIR=${PKG_SYSCONFDIR:Q} VARBASE=${VARBASE:Q}
 WRKDISTDIR=	${WRKDIR}/${DISTNAME}
 
 EGDIR=		${PREFIX}/share/examples

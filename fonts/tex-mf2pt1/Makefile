@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.3 2016/07/09 06:38:17 wiz Exp $
+# $NetBSD: Makefile,v 1.13 2025/05/08 10:05:28 markd Exp $
 
 DISTNAME=	mf2pt1
-PKGNAME=	tex-${DISTNAME}-2.5a
-PKGREVISION=	2
-TEXLIVE_REV=	33802
+PKGNAME=	tex-${DISTNAME}-2.8
+TEXLIVE_REV=	71883
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/mf2pt1
-COMMENT=	Produce PostScript Type 1 fonts from Metafont source
+HOMEPAGE=	https://ctan.org/pkg/mf2pt1
+COMMENT=	Convert stylized Metafont to PostScript Type 1
 LICENSE=	lppl-1.3c
 
 USE_TOOLS+=	perl:run

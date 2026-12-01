@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.7 2015/11/04 01:01:44 agc Exp $
+$NetBSD: distinfo,v 1.11 2021/10/26 11:12:24 nia Exp $
 
-SHA1 (tex-amscls-36804/amscls.doc.tar.xz) = ec140b96e43789532c7d9e8b2e46ccbfa1786b89
-RMD160 (tex-amscls-36804/amscls.doc.tar.xz) = 14983e0401591581f076d800b8a78150365f0428
-SHA512 (tex-amscls-36804/amscls.doc.tar.xz) = 612477b71196557b58bf41fee7494dac93e359105cee9daeb6dc0bb37a89c4e000572a18dbfe6f02055ca2dc39a6a88431c868b959d473d64723ae9d8af1f9e4
-Size (tex-amscls-36804/amscls.doc.tar.xz) = 1186080 bytes
+BLAKE2s (amscls.doc.r55378.tar.xz) = dc6964a854222fab148d7d2fa5ce047bbb89b80d9f9ab326d64ba13ce449921a
+SHA512 (amscls.doc.r55378.tar.xz) = c2e563bd239f36b0db3bdbfe1ccb4a0adec0c22af25b557ed748897a99672f05f36f2bba6e51827c6fdd60b351079809b15c0367d075566c5e48682c23108fe2
+Size (amscls.doc.r55378.tar.xz) = 1072480 bytes

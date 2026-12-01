@@ -1,7 +1,5 @@
-$NetBSD: distinfo,v 1.5 2015/11/03 21:34:21 agc Exp $
+$NetBSD: distinfo,v 1.9 2021/10/26 10:46:56 nia Exp $
 
-SHA1 (tex-a2ping-29725/a2ping.doc.tar.xz) = 5234c3246cc575080f6baa4773538947c6e34eb8
-RMD160 (tex-a2ping-29725/a2ping.doc.tar.xz) = ddd5c87b029e4b1a18df88c38e952a03498f8e9c
-SHA512 (tex-a2ping-29725/a2ping.doc.tar.xz) = b209027336a226b08def7864548ddd5e68c15d1ce7cc54f4fd54182baf0500a34012841736ea75c82bd9879ff3c0cdd0501502e69252d1b93d7436274b18284a
-Size (tex-a2ping-29725/a2ping.doc.tar.xz) = 17524 bytes
-SHA1 (patch-aa) = 7e9fc461392d76d78c930fa19f5de272a88e4cfe
+BLAKE2s (a2ping.doc.r52964.tar.xz) = c3c098ef8a3f95e231cf57c7904a7eb486990e0eb3305bbbff5f911b38450e32
+SHA512 (a2ping.doc.r52964.tar.xz) = 7a7b6474819b2715c131485472963b463163378d4ae4ac586f17a130b3327c6dda1f4132f4f2379388a8a493fb2374abfff6b7ad87513cbe9d04993572692aeb
+Size (a2ping.doc.r52964.tar.xz) = 39744 bytes

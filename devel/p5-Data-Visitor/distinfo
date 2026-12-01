@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.12 2015/11/03 03:28:08 agc Exp $
+$NetBSD: distinfo,v 1.16 2023/06/27 02:50:14 wen Exp $
 
-SHA1 (Data-Visitor-0.30.tar.gz) = 1b68132cae25963c6408e49e8419f552d7e75dfe
-RMD160 (Data-Visitor-0.30.tar.gz) = a237c27ecf1ff91c8a23f1d575fb7b2def2c1b8a
-SHA512 (Data-Visitor-0.30.tar.gz) = cdd3f5076dbbfb3afce714677e936417b96315dd50735c015795fb2c9d143d4e2ceeb305366f9985032b17899b911267dbafefa56493ff20f16c74da1a9330a8
-Size (Data-Visitor-0.30.tar.gz) = 24542 bytes
+BLAKE2s (Data-Visitor-0.32.tar.gz) = a043ba4dcf121c76099cf0565543a7490d1b77b50ab6ef5368fb1dd068bccc96
+SHA512 (Data-Visitor-0.32.tar.gz) = f192f851d0e31b432c89573d85a165c9bc7e7f687980610ed8841bc77d72a55d4d3a2c104bab04d0b797ebc18f4b134596683be865aa052cde2b837a02426632
+Size (Data-Visitor-0.32.tar.gz) = 39313 bytes

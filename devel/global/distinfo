@@ -1,6 +1,7 @@
-$NetBSD: distinfo,v 1.29 2016/04/08 15:01:08 wiz Exp $
+$NetBSD: distinfo,v 1.37 2021/10/26 10:14:43 nia Exp $
 
-SHA1 (global-6.5.4.tar.gz) = f214c9c6cdd2c72ddba44a9bafc22af30b4259c3
-RMD160 (global-6.5.4.tar.gz) = 6f4bba9136019ec186f6d3dd30482155b6006668
-SHA512 (global-6.5.4.tar.gz) = fe574b4b5fc0a289e500baffc90f57845653e874ba0d3271c1a17a92c91ccbfd5526517eab08d7a79a147687190ce4ed0a3524acb2bdd88eedaeeaa3221c8c0f
-Size (global-6.5.4.tar.gz) = 2933151 bytes
+BLAKE2s (global-6.6.2.tar.gz) = 20665db47ad9b747fcfe969ab6ec61fe1633a66ebb96487a0cc4881494b0dfaf
+SHA512 (global-6.6.2.tar.gz) = 9a58e4c2128bd420068754a5f93a472efa7ce12589dc291ebc0b6f4af8e2a5113d47ffa6887fc61ed1d6370529ced55826f25b484ac16416bced99235c01d744
+Size (global-6.6.2.tar.gz) = 2937594 bytes
+SHA1 (patch-configure) = 91803527b02b4ac2ff64c77a8bfb7f4eb96f30bd
+SHA1 (patch-libglibc_Makefile.in) = 1068764d2fc83ad4f1012c25d7dfd26da3022f98

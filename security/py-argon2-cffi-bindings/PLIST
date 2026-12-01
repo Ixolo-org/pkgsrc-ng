@@ -1,0 +1,13 @@
+@comment $NetBSD: PLIST,v 1.2 2025/08/08 16:42:22 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/_argon2_cffi_bindings/__init__.py
+${PYSITELIB}/_argon2_cffi_bindings/__init__.pyc
+${PYSITELIB}/_argon2_cffi_bindings/__init__.pyo
+${PYSITELIB}/_argon2_cffi_bindings/_ffi.abi3.so
+${PYSITELIB}/_argon2_cffi_bindings/_ffi_build.py
+${PYSITELIB}/_argon2_cffi_bindings/_ffi_build.pyc
+${PYSITELIB}/_argon2_cffi_bindings/_ffi_build.pyo

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.13 2016/07/26 06:25:42 wen Exp $
+$NetBSD: distinfo,v 1.18 2021/10/26 11:06:23 nia Exp $
 
-SHA1 (Net-Twitter-4.01020.tar.gz) = a9a95a2754afea802aee24d9d45ad32665041584
-RMD160 (Net-Twitter-4.01020.tar.gz) = 6881f0d3afd0fbd7b2db3353b6f9261e5c6010a4
-SHA512 (Net-Twitter-4.01020.tar.gz) = 7a3eebd5028fa026bba5136aa20b211da060d6203cfe56baa1a61fb2f9f415be3c4131790b8090068f3ef371caa114bc51ea7ec1a9495f9c060db4298923e07e
-Size (Net-Twitter-4.01020.tar.gz) = 131840 bytes
+BLAKE2s (Net-Twitter-4.01043.tar.gz) = d246d5daa084d441d79ef77d14056431bc70e4b7e6b94429b9b959b6289f28ba
+SHA512 (Net-Twitter-4.01043.tar.gz) = 498c83328064205b50923cd4d628b434dd32f62be649a00bc9776649b98f8b571cc6924671655c3460aaa0b362f76629c5336eff96d88b8aef45f6bc547a1790
+Size (Net-Twitter-4.01043.tar.gz) = 140431 bytes

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2025/03/02 20:23:42 wiz Exp $
+
+BLAKE2s (jeepney-0.9.0.tar.gz) = 076ffc5b5ebef61caca346517881188d057b9ddf12eb0224a790c02716c7d806
+SHA512 (jeepney-0.9.0.tar.gz) = 2d47ba3f8b652abe5b5b5cde5cb66600c2914207a45973e3ca28a0561e61d98827751ff32c6019ef9e2507ee5c2879ef1ef0d732870d208b500f7b52f3c6229c
+Size (jeepney-0.9.0.tar.gz) = 106758 bytes

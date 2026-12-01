@@ -1,6 +1,8 @@
-$NetBSD: distinfo,v 1.5 2015/11/03 01:12:40 agc Exp $
+$NetBSD: distinfo,v 1.12 2026/08/18 10:07:28 adam Exp $
 
-SHA1 (mbrola-20010717/mbr301h.zip) = 51cae305b5b39d0858a7bc035e9c113cb66e925e
-RMD160 (mbrola-20010717/mbr301h.zip) = 28f070aba106d3687e287050d7737be9d1690f00
-SHA512 (mbrola-20010717/mbr301h.zip) = 907358fba513fdcbf5fc428d51e662738488fa17ea96f4d33b6e8954f1abe0fdd6df704bdca4519fdeb58ea6a9bc9313b38dfb0d26be1aad2e83411bb6756062
-Size (mbrola-20010717/mbr301h.zip) = 72067 bytes
+BLAKE2s (mbrola-3.3.tar.gz) = 0b5fe781e2480a7ab03e84d79e9dc84cd38aeda35ba45335c580aeee59e514a6
+SHA512 (mbrola-3.3.tar.gz) = 4c15481d2afc7f459c511d2f2791ae1f0f89893ea86fcde113c73f9b5509b893bc7beac8ec5fa76ca0f4e0aca35982ff1db15e8611514d91991608aee004c3f2
+Size (mbrola-3.3.tar.gz) = 345444 bytes
+SHA1 (patch-Makefile) = 06c7df6e31adb407e97e86559d5976aabf192d26
+SHA1 (patch-Misc_common.c) = b31eda27abadc943f70463bcb809694879ec4c71
+SHA1 (patch-Misc_common.h) = 0b1f11b44002b4ce36387224e3f42f41e0011727

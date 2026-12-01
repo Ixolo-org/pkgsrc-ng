@@ -1,19 +1,17 @@
-# $NetBSD: Makefile,v 1.23 2016/07/09 13:03:32 wiz Exp $
+# $NetBSD: Makefile,v 1.36 2025/04/15 15:45:37 adam Exp $
 
-DISTNAME=	myhdl-0.8.1
+.include "Makefile.common"
+
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME:S/myhdl/MyHDL/}
-CATEGORIES=	cad python
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=myhdl/}
+PKGREVISION=	1
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://jandecaluwe.com/Tools/MyHDL/Overview.html
 COMMENT=	Hardware description in Python
-LICENSE=	gnu-gpl-v2
 
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # not yet ported as of 0.7
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
 
-do-test:
-	cd ${WRKSRC}/myhdl/test/core && ${PYTHONBIN} test_all.py
+post-install:
+	${FIND} ${DESTDIR} -name '*.orig' -exec rm -rf '{}' ';'
 
-.include "../../lang/python/distutils.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

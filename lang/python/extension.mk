@@ -1,78 +1,99 @@
-# $NetBSD: extension.mk,v 1.49 2016/08/27 20:42:47 wiz Exp $
+# $NetBSD: extension.mk,v 1.69 2026/05/28 03:58:33 adam Exp $
 
 .include "../../lang/python/pyversion.mk"
-
-# Packages that are a non-egg distutils extension should set
-# PYDISTUTILSPKG=YES and include this mk file.
 
 # This mk fragment is included to handle packages that create
 # extensions to python, which by definition are those that place files
 # in ${PYSITELIB}.  Extensions can be implemented via setuptools as
-# eggs (see egg.mk), via distutils (confusing, with an egg-info file,
-# even though they are not eggs), or via more ad hocs methods.
+# eggs (see egg.mk), via wheels (see wheel.mk), or via more ad hoc
+# methods.
+#
+# Do not included this file directly, use wheel.mk.
 
-.if defined(PYDISTUTILSPKG)
-.include "../../mk/bsd.prefs.mk"
+.if !empty(PYDISTUTILSPKG:M[yY][eE][sS])
 
 PYSETUP?=		setup.py
 PYSETUPBUILDTARGET?=	build
-PYSETUPBUILDARGS?=	#empty
-PYSETUPARGS?=		#empty
-PYSETUPINSTALLARGS?=	#empty
+PYSETUPBUILDARGS?=	# empty
+# Python 3.5+ supports parallel building
+.  if defined(MAKE_JOBS) && ${_PYTHON_VERSION} != 27
+.    if !defined(MAKE_JOBS_SAFE) || ${MAKE_JOBS_SAFE:U:tl} != no
+PYSETUPBUILDARGS+=	-j${MAKE_JOBS}
+.    endif
+.  endif
+.  if ${USE_CROSS_COMPILE:tl} == "yes"
+PYSETUPBUILDARGS+=	--executable=${PYTHONBIN:Q}
+.  endif
+PYSETUPARGS?=		# empty
+PYSETUPINSTALLARGS?=	# empty
 PYSETUPOPTARGS?=	-c -O1
 _PYSETUPINSTALLARGS=	${PYSETUPINSTALLARGS} ${PYSETUPOPTARGS} ${_PYSETUPTOOLSINSTALLARGS}
 _PYSETUPINSTALLARGS+=	--root=${DESTDIR:Q}
 PY_PATCHPLIST?=		yes
-PYSETUPINSTALLARGS?=	#empty
 PYSETUPTESTTARGET?=	test
-PYSETUPTESTARGS?=	#empty
-PYSETUPSUBDIR?=		#empty
+PYSETUPTESTARGS?=	# empty
+PYSETUPSUBDIR?=		# empty
 
 do-build:
-	(cd ${WRKSRC}/${PYSETUPSUBDIR} && ${SETENV} ${MAKE_ENV} ${PYTHONBIN} \
-	 ${PYSETUP} ${PYSETUPARGS} ${PYSETUPBUILDTARGET} ${PYSETUPBUILDARGS})
+	(cd ${WRKSRC}/${PYSETUPSUBDIR} && ${SETENV} ${MAKE_ENV} \
+	 ${TOOL_PYTHONBIN} ${PYSETUP} ${PYSETUPARGS} ${PYSETUPBUILDTARGET} \
+	 ${PYSETUPBUILDARGS})
 
 do-install:
 	(cd ${WRKSRC}/${PYSETUPSUBDIR} && ${SETENV} ${INSTALL_ENV} ${MAKE_ENV} \
-	 ${PYTHONBIN} ${PYSETUP} ${PYSETUPARGS} "install" ${_PYSETUPINSTALLARGS})
-.  if !target(do-test) && !(defined(TEST_TARGET) && !empty(TEST_TARGET))
+	 ${TOOL_PYTHONBIN} ${PYSETUP} ${PYSETUPARGS} "install" \
+	 ${_PYSETUPINSTALLARGS})
+
+.  if !target(do-test) && !(!empty(TEST_TARGET))
 do-test:
-	(cd ${WRKSRC}/${PYSETUPSUBDIR} && ${SETENV} ${MAKE_ENV} ${PYTHONBIN} \
-	 ${PYSETUP} ${PYSETUPARGS} ${PYSETUPTESTTARGET} ${PYSETUPTESTARGS})
+	(cd ${WRKSRC}/${PYSETUPSUBDIR} && ${SETENV} ${TEST_ENV} \
+	 ${TOOL_PYTHONBIN} ${PYSETUP} ${PYSETUPARGS} ${PYSETUPTESTTARGET} \
+	 ${PYSETUPTESTARGS})
 .  endif
 
 .endif
 
-# PY_NO_EGG suppress the installation of the egg info file (and
-# therefore its inclusion in the package).  Python practice is be to
-# use these files to let 'require' verify that python distributions
-# are present, and therefore the default value of PY_NO_EGG=yes causes
-# pkgsrc not to conform to python norms.  The reason for this behavior
-# appears to be that creating egg info files was new in Python 2.5.
-PY_NO_EGG?=		yes
-.if !empty(PY_NO_EGG:M[yY][eE][sS])
-# see python*/patches/patch-av
-INSTALL_ENV+=		PKGSRC_PYTHON_NO_EGG=defined
+# PYSOABISUFFIX should match the output of the following command
+# on the host, without the leading dot.
+# python -c "import importlib.machinery as m; print(m.EXTENSION_SUFFIXES[0])"
+.if !empty(MACHINE_PLATFORM:MLinux-*-*)
+PYSOABISUFFIX?=	cpython-${PYTHON_VERSION}-${MACHINE_ARCH}-linux-gnu.so
+.elif !empty(MACHINE_PLATFORM:MDarwin-*-*)
+PYSOABISUFFIX?=	cpython-${PYTHON_VERSION}-darwin.so
+.else
+PYSOABISUFFIX?=	cpython-${PYTHON_VERSION}.so
 .endif
 
 .if defined(PY_PATCHPLIST)
 PLIST_SUBST+=	PYINC=${PYINC} PYLIB=${PYLIB} PYSITELIB=${PYSITELIB}
-PLIST_SUBST+=	PYVERSSUFFIX=${PYVERSSUFFIX}
+PLIST_SUBST+=	PYVERSSUFFIX=${PYVERSSUFFIX} PYSOABISUFFIX=${PYSOABISUFFIX}
 .endif
 
 # mostly for ALTERNATIVES files
 FILES_SUBST+=	PYVERSSUFFIX=${PYVERSSUFFIX}
 
-# prepare Python>=3.2 bytecode file location change
+# Python>=3.2 bytecode file location change
 # http://www.python.org/dev/peps/pep-3147/
 .if empty(_PYTHON_VERSION:M2?)
-PY_PEP3147?=		yes
-.endif
-.if defined(PY_PEP3147) && !empty(PY_PEP3147:M[yY][eE][sS])
 PLIST_AWK+=		-f ${PKGSRCDIR}/lang/python/plist-python.awk
 PLIST_AWK_ENV+=		PYVERS="${PYVERSSUFFIX:S/.//}"
-PRINT_PLIST_AWK+=	/^[^@]/ && /[^\/]+\.py[co]$$/ {
-PRINT_PLIST_AWK+=	gsub(/__pycache__\//, "")
-PRINT_PLIST_AWK+=	gsub(/opt-1\.pyc$$/, "pyo")
-PRINT_PLIST_AWK+=	gsub(/\.cpython-${_PYTHON_VERSION}/, "")}
+EARLY_PRINT_PLIST_AWK+=	/lib\// { sub(/\.${PYSOABISUFFIX}$$/, ".$${PYSOABISUFFIX}") }
+EARLY_PRINT_PLIST_AWK+=	/^[^@]/ && /[^\/]+\.py[co]$$/ {
+EARLY_PRINT_PLIST_AWK+=	gsub(/__pycache__\//, "")
+EARLY_PRINT_PLIST_AWK+=	gsub(/opt-1\.pyc$$/, "pyo")
+EARLY_PRINT_PLIST_AWK+=	gsub(/\.cpython-${_PYTHON_VERSION}/, "")}
+PRINT_PLIST_AWK+=	/bin\// { sub(/${PYVERSSUFFIX}/, "$${PYVERSSUFFIX}") }
+PRINT_PLIST_AWK+=	/man\// { sub(/${PYVERSSUFFIX}/, "$${PYVERSSUFFIX}") }
+PRINT_PLIST_AWK+=	/share\/doc\// { sub(/${PYVERSSUFFIX}/, "$${PYVERSSUFFIX}") }
+.endif
+
+# For running tests before installation of the package,
+# this is sometimes needed; or setting
+# TEST_ENV+=	PYTHONPATH=${WRKSRC}/build/lib
+
+DISTUTILS_BUILDDIR_IN_TEST_ENV?=	no
+
+.if ${DISTUTILS_BUILDDIR_IN_TEST_ENV} == "yes"
+DISTUTILS_BUILDDIR_CMD=	cd ${WRKSRC} && ${TOOL_PYTHONBIN} ${.CURDIR}/../../lang/python/distutils-builddir.py
+TEST_ENV+=		PYTHONPATH=${DISTUTILS_BUILDDIR_CMD:sh:Q}
 .endif

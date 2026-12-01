@@ -1,84 +1,72 @@
-# $NetBSD: Makefile,v 1.43 2016/09/26 07:06:11 jperkin Exp $
+# $NetBSD: Makefile,v 1.91 2026/02/26 17:40:44 khorben Exp $
 
-DISTNAME=	salt-2016.3.3
-CATEGORIES=	sysutils
-MASTER_SITES=	${MASTER_SITE_PYPI:=s/salt/}
+.include "Makefile.common"
 
-MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://saltstack.org/
+PKGREVISION=	1
+
 COMMENT=	Remote execution and configuration management system
-LICENSE=	apache-2.0
 
-DEPENDS+= zeromq>=2.1.9:../../net/zeromq
-DEPENDS+= ${PYPKGPREFIX}-zmq>=2.1.9:../../net/py-zmq
-DEPENDS+= ${PYPKGPREFIX}-m2crypto-[0-9]*:../../security/py-m2crypto
-DEPENDS+= ${PYPKGPREFIX}-crypto-[0-9]*:../../security/py-crypto
-DEPENDS+= ${PYPKGPREFIX}-msgpack-[0-9]*:../../devel/py-msgpack
-DEPENDS+= ${PYPKGPREFIX}-yaml-[0-9]*:../../textproc/py-yaml
-DEPENDS+= ${PYPKGPREFIX}-jinja2-[0-9]*:../../textproc/py-jinja2
-DEPENDS+= ${PYPKGPREFIX}-apache-libcloud>=0.14.1:../../net/py-apache-libcloud
-DEPENDS+= ${PYPKGPREFIX}-requests>=2.5.0:../../devel/py-requests
-DEPENDS+= ${PYPKGPREFIX}-tornado>=4.3:../../www/py-tornado
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+TOOL_DEPENDS+=	${PYPKGPREFIX}-wheel-[0-9]*:../../devel/py-wheel
 
 BUILD_DEFS+=	VARBASE
 
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # py-m2crypto
+PYSETUPARGS+=	--salt-base-file-roots-dir=${VARBASE}/salt/file-roots
+PYSETUPARGS+=	--salt-base-pillar-roots-dir=${VARBASE}/salt/pillar-roots
+PYSETUPARGS+=	--salt-base-master-roots-dir=${VARBASE}/salt/master-roots
+PYSETUPARGS+=	--salt-cache-dir=${VARBASE}/cache/salt
+PYSETUPARGS+=	--salt-config-dir=${PKG_SYSCONFDIR}
+PYSETUPARGS+=	--salt-logs-dir=${VARBASE}/log/salt
+PYSETUPARGS+=	--salt-pidfile-dir=${VARBASE}/run
+PYSETUPARGS+=	--salt-sock-dir=${VARBASE}/run/salt
 
-PYSETUPINSTALLARGS+=	--salt-root-dir=${PREFIX}
-PYSETUPINSTALLARGS+=	--salt-config-dir=${PKG_SYSCONFDIR}
-PYSETUPINSTALLARGS+=	--salt-cache-dir=${VARBASE}/cache/salt
-PYSETUPINSTALLARGS+=	--salt-sock-dir=${VARBASE}/run/salt
-PYSETUPINSTALLARGS+=	--salt-base-file-roots-dir=${PKG_SYSCONFDIR}/states
-PYSETUPINSTALLARGS+=	--salt-base-pillar-roots-dir=${PKG_SYSCONFDIR}/pillar
-PYSETUPINSTALLARGS+=	--salt-base-master-roots-dir=${PKG_SYSCONFDIR}/salt-master
-PYSETUPINSTALLARGS+=	--salt-logs-dir=${VARBASE}/log/salt
-PYSETUPINSTALLARGS+=	--salt-pidfile-dir=${VARBASE}/run
-
-REPLACE_PYTHON=		*.py */*.py */*/*.py
 REPLACE_SH=		salt/templates/git/ssh-id-wrapper
 
 RCD_SCRIPTS+=		salt_master salt_minion salt_syndic
-SMF_INSTANCES=		master minion
+SMF_INSTANCES=		api master minion
 FILES_SUBST+=		PYTHON=${PYTHONBIN:Q}
 
 PKG_SYSCONFSUBDIR=	salt
 
 EGDIR=			${PREFIX}/share/examples/salt
-INSTALLATION_DIRS+= 	${EGDIR}
+INSTALLATION_DIRS+=	${EGDIR}
 CONF_FILES+=		${EGDIR}/master ${PKG_SYSCONFDIR}/master
 CONF_FILES+=		${EGDIR}/minion ${PKG_SYSCONFDIR}/minion
 
-OWN_DIRS+=		${PKG_SYSCONFDIR}/states ${PKG_SYSCONFDIR}/pillar
-OWN_DIRS+=		${PKG_SYSCONFDIR}/salt-master
+OWN_DIRS+=		${VARBASE}/salt/file-roots
+OWN_DIRS+=		${VARBASE}/salt/pillar-roots
+OWN_DIRS+=		${VARBASE}/salt/master-roots
 OWN_DIRS+=		${VARBASE}/cache/salt ${VARBASE}/run/salt
 OWN_DIRS+=		${VARBASE}/log/salt
 
-SUBST_CLASSES+=		fix-paths
-SUBST_STAGE.fix-paths=	pre-configure
-SUBST_MESSAGE.fix-paths=Fixing hardcoded paths
-SUBST_FILES.fix-paths=	conf/*
-SUBST_FILES.fix-paths+=	doc/man/* salt/modules/munin.py setup.py
-SUBST_FILES.fix-paths+=	salt/utils/rsax931.py salt/grains/core.py
-SUBST_SED.fix-paths=	-e 's,/etc/salt,${PKG_SYSCONFDIR},g'
-SUBST_SED.fix-paths+=	-e 's,/srv/salt,${PKG_SYSCONFDIR}/states,g'
-SUBST_SED.fix-paths+=	-e 's,/srv/pillar,${PKG_SYSCONFDIR}/pillar,g'
-SUBST_SED.fix-paths+=	-e 's,/etc/munin,${PKG_SYSCONFBASEDIR}/munin,g'
-SUBST_SED.fix-paths+=	-e 's,share/man,${PKGMANDIR},g'
-SUBST_SED.fix-paths+=	-e 's,/opt/local/lib,${PREFIX}/lib,g'
-SUBST_SED.fix-paths+=	-e 's,/opt/local/etc,${PKG_SYSCONFBASEDIR},g'
+SUBST_CLASSES+=		fix-path
+SUBST_STAGE.fix-path=	pre-configure
+SUBST_MESSAGE.fix-path=	Fixing hardcoded paths
+SUBST_FILES.fix-path=	conf/*
+SUBST_FILES.fix-path+=	doc/man/* salt/modules/munin.py setup.py
+SUBST_FILES.fix-path+=	salt/utils/rsax931.py salt/grains/core.py
+SUBST_SED.fix-path=	-e 's,/etc/salt,${PKG_SYSCONFDIR},g'
+SUBST_SED.fix-path+=	-e 's,/srv/salt,${VARBASE}/salt/file-roots,g'
+SUBST_SED.fix-path+=	-e 's,/srv/pillar,${VARBASE}/salt/pillar-roots,g'
+SUBST_SED.fix-path+=	-e 's,/etc/munin,${PKG_SYSCONFBASEDIR}/munin,g'
+SUBST_SED.fix-path+=	-e 's,share/man,${PKGMANDIR},g'
+SUBST_SED.fix-path+=	-e 's,/opt/local/lib,${PREFIX}/lib,g'
+SUBST_SED.fix-path+=	-e 's,/opt/local/etc,${PKG_SYSCONFBASEDIR},g'
+SUBST_SED.fix-path+=	-e 's,/var/run,${VARBASE}/run,g'
+SUBST_SED.fix-path+=	-e 's,/var/cache,${VARBASE}/cache,g'
+SUBST_SED.fix-path+=	-e 's,/var/log,${VARBASE}/log,g'
+SUBST_NOOP_OK.fix-path=	yes
+
+# Contains hardcoded paths to find installed libraries.
+CHECK_WRKREF_SKIP+=	*/__pycache__/*
+CHECK_WRKREF_SKIP+=	*/salt/utils/rsax931.py
+CHECK_WRKREF_SKIP+=	*/smartos.*
+
+CHECK_PORTABILITY_SKIP+=	pkg/*/* pkg/*/*/*
 
 post-install:
 	${INSTALL_DATA} ${WRKSRC}/conf/master ${DESTDIR}${EGDIR}/
 	${INSTALL_DATA} ${WRKSRC}/conf/minion ${DESTDIR}${EGDIR}/
 
-# Dependencies are documented at
-# http://docs.saltstack.org/en/latest/topics/installation/index.html#dependencies
-# Jinja2 is documented as an optional dependency, but it's small so we
-# include it unconditionally.
-#
-# There's also an optional dependency on gcc, for Cython support, but
-# we don't bother with that here.
-#
-.include "../../lang/python/application.mk"
-.include "../../lang/python/distutils.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

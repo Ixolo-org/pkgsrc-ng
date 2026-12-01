@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.3 2015/04/17 07:09:48 wiz Exp $
+# $NetBSD: Makefile,v 1.6 2024/12/05 08:01:54 wiz Exp $
 
-DISTNAME=		xkbevd-1.1.4
+DISTNAME=		xkbevd-1.1.6
 CATEGORIES=		x11
 MASTER_SITES=		${MASTER_SITE_XORG:=app/}
-EXTRACT_SUFX=		.tar.bz2
+EXTRACT_SUFX=		.tar.xz
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://xorg.freedesktop.org/
+HOMEPAGE=		https://xorg.freedesktop.org/
 COMMENT=		Possible replacement for xev (work in progress)
 
 GNU_CONFIGURE=		yes

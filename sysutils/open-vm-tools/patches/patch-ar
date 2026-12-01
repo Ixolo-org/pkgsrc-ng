@@ -1,13 +1,15 @@
-$NetBSD: patch-ar,v 1.2 2008/08/31 06:36:48 scottr Exp $
+$NetBSD: patch-ar,v 1.4 2024/04/09 01:12:36 pho Exp $
 
---- lib/include/iovector.h.orig	2008-08-08 02:01:52.000000000 -0500
+Fix build on NetBSD: struct iovec resides in <sys/uio.h>
+
+--- lib/include/iovector.h.orig	2024-02-06 15:08:41.000000000 +0000
 +++ lib/include/iovector.h
-@@ -32,7 +32,7 @@
- /*
+@@ -37,7 +37,7 @@ extern "C" {
   * Ugly definition of struct iovec.
   */
--#if __linux__ || sun || __APPLE__
-+#if __linux__ || sun || __APPLE__ || __NetBSD__
+ #if defined(__linux__) || defined(sun) || defined(__APPLE__) || \
+-    defined(__FreeBSD__) || defined(__EMSCRIPTEN__)
++    defined(__FreeBSD__) || defined(__NetBSD__) || defined(__EMSCRIPTEN__)
  #include <sys/uio.h>    // for struct iovec
- #else // if __linux__ || sun || __APPLE__
+ #else
  

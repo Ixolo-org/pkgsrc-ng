@@ -1,11 +1,9 @@
-$NetBSD: distinfo,v 1.9 2015/11/03 23:54:30 agc Exp $
+$NetBSD: distinfo,v 1.21 2026/09/06 09:56:09 markd Exp $
 
-SHA1 (mlt-0.9.0.tar.gz) = 76bf18f4442801fae963c5a676d6626e383d1617
-RMD160 (mlt-0.9.0.tar.gz) = c58b21463562367ad1fad46fa3e524f283bd4c82
-SHA512 (mlt-0.9.0.tar.gz) = 631ab41ee6e3673c712f784b9c02b567a5e3b982d49eabe032ef20e89be9424cf9ce6d97fe6906f03b0ac082544316ba8524ae041d017aeac009ab9b98d457d9
-Size (mlt-0.9.0.tar.gz) = 1167943 bytes
-SHA1 (patch-configure) = 0abcfe32e1e9c5505e00690226e7ae99349839bb
-SHA1 (patch-src_framework_mlt__properties.c) = 9a4f0351ddcbed4c431a65a16375a19357605d76
-SHA1 (patch-src_framework_mlt__property.c) = 7471031721b64dfcc8dccc828ca10b5eee1fb37d
-SHA1 (patch-src_framework_mlt__property.h) = 638ec43f6ad073b0f5dff48604f20e59dd0460e4
-SHA1 (patch-src_modules_gtk2_producer__pango.c) = 86d7df6d82fe795a0f94afb9fae1d025bb4a7f4a
+BLAKE2s (mlt-7.40.0.tar.gz) = ebcb775d712f3d834983918cfeaed7b9f501d05f83a4e320a18557d2346b85f1
+SHA512 (mlt-7.40.0.tar.gz) = 0f276c371a15decb0814008496206d3314b5d548389dc9e4913cfbc9ae03502f9268b8d22435d501232ac771ee69847ca78bcb707a95784fb9de21ac077128dc
+Size (mlt-7.40.0.tar.gz) = 1691509 bytes
+SHA1 (patch-src_framework_mlt__properties.c) = 387866d6ad5ffb5888a5f12c970c1f3b40dac202
+SHA1 (patch-src_framework_mlt__property.c) = 288d6f128094b281b2037d5ac6403f7ef83d585a
+SHA1 (patch-src_melt_io.c) = 461018d90e0e92551e57e15bd227473d59477d71
+SHA1 (patch-src_modules_openfx_factory.c) = 438f8111e6c13008958118ae58754490f87b626b

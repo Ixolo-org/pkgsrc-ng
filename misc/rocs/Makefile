@@ -1,24 +1,28 @@
-# $NetBSD: Makefile,v 1.40 2016/05/07 10:06:40 joerg Exp $
+# $NetBSD: Makefile,v 1.121 2026/09/06 11:03:02 markd Exp $
 
-DISTNAME=	rocs-${_KDE_VERSION}
-PKGREVISION=	5
+DISTNAME=	rocs-${KAPPSVER}
 CATEGORIES=	misc
+
+HOMEPAGE=	https://kde.org/applications/education/rocs/
 COMMENT=	KDE graph theory IDE
+LICENSE=	gnu-lgpl-v2 AND gnu-gpl-v2 AND gnu-fdl-v1.2
 
-.include "../../meta-pkgs/kde4/Makefile.kde4"
+.include "../../meta-pkgs/kde/applications.mk"
 
-CMAKE_ARGS+=	-DKDE4_BUILD_TESTS:BOOL=OFF
+TOOL_DEPENDS+=	kf6-kdoctools>=6.18.0:../../devel/kf6-kdoctools
 
-.include "../../mk/compiler.mk"
-.if !empty(PKGSRC_COMPILER:Mclang) || !empty(PKGSRC_COMPILER:Mgcc)
-CXXFLAGS+=	-std=c++11
-.endif
+USE_TOOLS+=	msgmerge
 
-.include "../../meta-pkgs/kde4/kde4.mk"
+# Boost tests to many things that aren defined
+BUILDLINK_TRANSFORM+=	rm:-Werror=undef
 
+.include "../../archivers/kf6-karchive/buildlink3.mk"
 .include "../../devel/boost-libs/buildlink3.mk"
-.include "../../devel/grantlee/buildlink3.mk"
+.include "../../devel/kf6-kdeclarative/buildlink3.mk"
+.include "../../devel/kf6-ktexteditor/buildlink3.mk"
+.include "../../graphics/hicolor-icon-theme/buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
-.include "../../x11/kdelibs4/buildlink3.mk"
-
+.include "../../textproc/kf6-ktexttemplate/buildlink3.mk"
+.include "../../x11/kf6-kxmlgui/buildlink3.mk"
+.include "../../x11/qt6-qtbase/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

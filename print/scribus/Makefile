@@ -1,60 +1,62 @@
-# $NetBSD: Makefile,v 1.106 2016/07/09 13:04:03 wiz Exp $
+# $NetBSD: Makefile,v 1.126 2026/09/02 19:04:12 wiz Exp $
 
-DISTNAME=		scribus-1.3.3.14
-PKGREVISION=		26
-CATEGORIES=		print
-MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=scribus/}
-EXTRACT_SUFX=		.tar.bz2
+DISTNAME=	scribus-1.7.0.20260624
+PKGREVISION=	3
+CATEGORIES=	print
+MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=scribus/}
+#EXTRACT_SUFX=	.tar.xz
 
-MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.scribus.net/
-COMMENT=		Publishing layout with graphical interface
-# plus exceptions for qt3 and Windows GDI+ linkage
-LICENSE=		gnu-gpl-v2
+MAINTAINER=	ryoon@NetBSD.org
+HOMEPAGE=	https://www.scribus.net/
+COMMENT=	Publishing layout with graphical interface (Qt5 port)
+LICENSE=	gnu-gpl-v2
 
-USE_LANGUAGES=		c c++
-USE_LIBTOOL=		YES
-USE_TOOLS+=		gmake perl pkg-config
-PTHREAD_OPTS+=		require
-SHLIBTOOL_OVERRIDE=	# empty
-USE_CMAKE=	yes
+USE_LANGUAGES=	c c++
+USE_TOOLS+=	pkg-config
 
-LDFLAGS.DragonFly=	-lX11
-LDFLAGS.SunOS+=		-lX11
+USE_CXX_FEATURES+=		c++17
+CMAKE_CONFIGURE_ARGS+=		-DWANT_CPP17=ON
 
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # not yet ported as of 1.3.3.14
+PREV_PKGPATH=	print/scribus-qt5
 
-CONFIGURE_ENV+=		FREETYPE_DIR=${BUILDLINK_PREFIX.freetype2}
-CONFIGURE_ARGS+=	--enable-cairo
-CONFIGURE_ARGS+=	--with-extra-includes=${PREFIX}/include
-CONFIGURE_ARGS+=	--with-extra-libs=${PREFIX}/lib
-CONFIGURE_ARGS+=	--with-qt-dir=${QTDIR}
-CONFIGURE_ARGS+=	--with-pythondir=${PREFIX}
-# XXX make an option
-CONFIGURE_ARGS+=	--disable-cups
+WRKSRC=		${WRKDIR}/scribus
 
-INSTALLATION_DIRS+=	share/pixmaps
-
-post-install:
-	${INSTALL_DATA} ${WRKSRC}/scribus/icons/scribus.png \
-		${DESTDIR}${PREFIX}/share/pixmaps
-
-.include "../../print/cups15/buildlink3.mk"
-.include "../../graphics/cairo/buildlink3.mk"
+.include "../../devel/cmake/build.mk"
+.include "../../converters/libcdr/buildlink3.mk"
+.include "../../converters/libfreehand/buildlink3.mk"
+.include "../../converters/libmspub/buildlink3.mk"
+.include "../../converters/libpagemaker/buildlink3.mk"
+.include "../../converters/libqxp/buildlink3.mk"
+.include "../../converters/librevenge/buildlink3.mk"
+.include "../../converters/libvisio/buildlink3.mk"
+.include "../../converters/libwpg/buildlink3.mk"
+.include "../../converters/libzmf/buildlink3.mk"
+.include "../../devel/boost-headers/buildlink3.mk"
+.include "../../devel/zlib/buildlink3.mk"
+.include "../../fonts/fontconfig/buildlink3.mk"
+.include "../../fonts/harfbuzz/buildlink3.mk"
+.include "../../fonts/harfbuzz-icu/buildlink3.mk"
 .include "../../mk/jpeg.buildlink3.mk"
-BUILDLINK_API_DEPENDS.libart+= libart>=2.3.19nb1
-.include "../../graphics/lcms/buildlink3.mk"
-.include "../../graphics/libart/buildlink3.mk"
+.include "../../graphics/cairo/buildlink3.mk"
+.include "../../graphics/freetype2/buildlink3.mk"
+.include "../../graphics/hicolor-icon-theme/buildlink3.mk"
+.include "../../graphics/lcms2/buildlink3.mk"
+.include "../../graphics/osg/buildlink3.mk"
 .include "../../graphics/tiff/buildlink3.mk"
+.include "../../print/libcups/buildlink3.mk"
+BUILDLINK_API_DEPENDS.podofo+=	podofo>=1.0
+.include "../../print/podofo/buildlink3.mk"
+.include "../../print/poppler-cpp/buildlink3.mk"
+.include "../../print/poppler-includes/buildlink3.mk"
+.include "../../security/openssl/buildlink3.mk"
+.include "../../textproc/hunspell/buildlink3.mk"
+.include "../../textproc/icu/buildlink3.mk"
 .include "../../textproc/libxml2/buildlink3.mk"
-.include "../../x11/libSM/buildlink3.mk"
-.include "../../x11/libX11/buildlink3.mk"
-.include "../../x11/libXt/buildlink3.mk"
-.include "../../x11/qt3-libs/buildlink3.mk"
-.include "../../x11/qt3-tools/buildlink3.mk"
+.include "../../x11/qt6-qtbase/buildlink3.mk"
+.include "../../devel/qt6-qttools/buildlink3.mk"
+.include "../../devel/qt6-qt5compat/buildlink3.mk"
+.include "../../mk/dlopen.buildlink3.mk"
+BUILDLINK_TRANSFORM+=	opt:-ldl:${BUILDLINK_LDADD.dl:Q}
 .include "../../mk/pthread.buildlink3.mk"
 .include "../../lang/python/application.mk"
-.include "../../databases/shared-mime-info/mimedb.mk"
-.include "../../sysutils/desktop-file-utils/desktopdb.mk"
-
 .include "../../mk/bsd.pkg.mk"

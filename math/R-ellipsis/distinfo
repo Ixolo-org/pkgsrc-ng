@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2026/06/08 20:55:26 mef Exp $
+
+BLAKE2s (R/ellipsis_0.3.3.tar.gz) = 32a2a155ba49b41cd74c7110fbc390eb21715ac4c123406cdce56f69242b6b9e
+SHA512 (R/ellipsis_0.3.3.tar.gz) = 55607714a32a5584a9840f5e70d03eb7df310acdae4d7539d6198d194ab82b00beed09d5dff2980a7b8c6205c85775435d43696e532c2006d783bb858d9fe4a0
+Size (R/ellipsis_0.3.3.tar.gz) = 5849 bytes

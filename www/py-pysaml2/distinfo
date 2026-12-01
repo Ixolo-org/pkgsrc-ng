@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2025/10/10 08:19:34 adam Exp $
+
+BLAKE2s (pysaml2-7.5.4.tar.gz) = 6990b0e555117be4918b12af4633e484d8891293d947c6258d5f705f7d9b2e7c
+SHA512 (pysaml2-7.5.4.tar.gz) = 7475db8b6aafa3cd7f9fd69b32c5c3b00d87d236adf501c77eada3cc8ee87ff90c53b751c2bee121a3268a660e0b1440ec281983690d5c1e717a3bf042d3539e
+Size (pysaml2-7.5.4.tar.gz) = 334172 bytes

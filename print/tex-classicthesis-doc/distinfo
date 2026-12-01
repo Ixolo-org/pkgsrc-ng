@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2025/05/09 23:24:38 markd Exp $
+
+BLAKE2s (classicthesis.doc.r73676.tar.xz) = 63bc8226d041c5e82bf331c7bbffa2375d109eceb583d5e6004f2d6fcce41111
+SHA512 (classicthesis.doc.r73676.tar.xz) = 2ee53c2d146c2cfaa8af69e71a0a70e3199cbab6e2eb4fef9e545e2841e615fe36d0aeaa45652ec0b9e0c1b0b300ceccdf0eb016e709533d3641e12a375e9fac
+Size (classicthesis.doc.r73676.tar.xz) = 600420 bytes

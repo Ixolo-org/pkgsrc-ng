@@ -1,14 +1,13 @@
-# $NetBSD: cwrappers.mk,v 1.26 2015/05/04 19:23:19 joerg Exp $
+# $NetBSD: cwrappers.mk,v 1.40 2023/06/27 10:27:20 riastradh Exp $
 #
 # This Makefile fragment implements integration of pkgtools/cwrappers.
 
 .include "../../mk/wrapper/wrapper-defs.mk"
 .include "../../mk/buildlink3/bsd.buildlink3.mk"
 
-BUILD_DEPENDS+=		cwrappers>=20150314:../../pkgtools/cwrappers
+TOOL_DEPENDS+=		cwrappers>=20150314:../../pkgtools/cwrappers
 
-# XXX This should be PREFIX, but USE_CROSSBASE overrides it.
-CWRAPPERS_SRC_DIR=	${LOCALBASE}/libexec/cwrappers
+CWRAPPERS_SRC_DIR=	${TOOLBASE}/libexec/cwrappers
 CWRAPPERS_CONFIG_DIR=	${WRKDIR}/.cwrapper/config
 CONFIGURE_ENV+=		CWRAPPERS_CONFIG_DIR=${CWRAPPERS_CONFIG_DIR}
 MAKE_ENV+=		CWRAPPERS_CONFIG_DIR=${CWRAPPERS_CONFIG_DIR}
@@ -36,6 +35,12 @@ CWRAPPERS_ALIASES.imake=	imake
 CWRAPPERS_ALIASES.ld=		ld
 CWRAPPERS_ALIASES.libtool=	libtool
 CWRAPPERS_ALIASES.shlibtool=	shlibtool
+
+.if !empty(TOOLS_USE_CROSS_COMPILE:M[yY][eE][sS])
+CWRAPPERS_ALIASES.cc+=		${CC:T}
+CWRAPPERS_ALIASES.cxx+=		${CXX:T}
+CWRAPPERS_ALIASES.ld+=		${LD:T}
+.endif
 
 CWRAPPERS_WRAPPEE.as=		${AS:Ufalse}
 CWRAPPERS_WRAPPEE.cxx=		${PKG_CXX:Ufalse}
@@ -65,26 +70,44 @@ generate-cwrappers: ${_target_}
 
 generate-cwrappers:
 .for wrappee in as cxx cc cpp f77 imake ld libtool shlibtool
-	${RUN}echo worklog=${WRKLOG:Q} > ${CWRAPPERS_CONFIG_DIR}/${CWRAPPERS_CONFIG.${wrappee}}
-	${RUN}echo wrksrc=${WRKSRC:Q} >> ${CWRAPPERS_CONFIG_DIR}/${CWRAPPERS_CONFIG.${wrappee}}
-	${RUN}case ${wrappee} in *libtool) ;; *) echo path=${_PATH_ORIG:Q} >> ${CWRAPPERS_CONFIG_DIR}/${CWRAPPERS_CONFIG.${wrappee}};; esac
-	${RUN}echo exec_path=${WRAPPER_BINDIR}/${CWRAPPERS_ALIASES.${wrappee}:[1]} >> ${CWRAPPERS_CONFIG_DIR}/${CWRAPPERS_CONFIG.${wrappee}}
-	${RUN}echo exec=${CWRAPPERS_WRAPPEE.${wrappee}:Q} >> ${CWRAPPERS_CONFIG_DIR}/${CWRAPPERS_CONFIG.${wrappee}}
-.  for cmd in ${WRAPPER_REORDER_CMDS}
-	${RUN}echo reorder=${cmd:S/^reorder://:Q} >> ${CWRAPPERS_CONFIG_DIR}/${CWRAPPERS_CONFIG.${wrappee}}
-.  endfor
-.  for cmd in ${CWRAPPERS_TRANSFORM.${wrappee}} ${_CWRAPPERS_TRANSFORM}
-	${RUN}echo transform=${cmd:u:Q} >> ${CWRAPPERS_CONFIG_DIR}/${CWRAPPERS_CONFIG.${wrappee}}
-.  endfor
-.  for cmd in ${CWRAPPERS_APPEND.${wrappee}:U}
-	${RUN}echo append=${cmd:Q} >> ${CWRAPPERS_CONFIG_DIR}/${CWRAPPERS_CONFIG.${wrappee}}
-.  endfor
-.  for cmd in ${_CWRAPPERS_UNWRAP}
-	${RUN}echo unwrap=${cmd:Q} >> ${CWRAPPERS_CONFIG_DIR}/${CWRAPPERS_CONFIG.${wrappee}}
-.  endfor
+	${RUN} { \
+		echo worklog=${WRKLOG:Q}; \
+		echo wrksrc=${WRKSRC:Q}; \
+		case ${wrappee} in \
+		*libtool) ;; \
+		*) echo path=${_PATH_COMPONENTS:N${WRAPPER_BINDIR}:ts::Q}; \
+		esac; \
+		echo exec_path=${WRAPPER_BINDIR}/${CWRAPPERS_ALIASES.${wrappee}:[1]}; \
+		echo exec=${CWRAPPERS_WRAPPEE.${wrappee}:Q}; \
+		${WRAPPER_REORDER_CMDS:@cmd@ \
+			echo reorder=${cmd:S/^reorder://:Q}; \
+		@} \
+		${CWRAPPERS_TRANSFORM.${wrappee}:@cmd@ \
+			echo transform=${cmd:Q}; \
+		@} \
+		${_CWRAPPERS_TRANSFORM:@cmd@ \
+			echo transform=${cmd:Q}; \
+		@} \
+		${CWRAPPERS_APPEND.${wrappee}:U:@cmd@ \
+			echo append=${cmd:Q}; \
+		@} \
+		${CWRAPPERS_PREPEND.${wrappee}:U:@cmd@ \
+			echo prepend=${cmd:Q}; \
+		@} \
+		${_CWRAPPERS_UNWRAP:@cmd@ \
+			echo unwrap=${cmd:Q}; \
+		@} \
+	} > ${CWRAPPERS_CONFIG_DIR}/${CWRAPPERS_CONFIG.${wrappee}}
 .  for alias in ${CWRAPPERS_ALIASES.${wrappee}}
 	${RUN}ln -s ${CWRAPPERS_SRC_DIR}/${CWRAPPERS_CONFIG.${wrappee}}-wrapper ${WRAPPER_BINDIR}/${alias}
 .  endfor
+. if ${_PKGSRC_MKPIE} == "yes"
+.  if ${PKGSRC_OVERRIDE_MKPIE:tl} == "no"
+.    for arg in ${_MKPIE_LDFLAGS}
+	${RUN}echo append_executable=${arg} >> ${CWRAPPERS_CONFIG_DIR}/${CWRAPPERS_CONFIG.${wrappee}}
+.    endfor
+.  endif
+. endif
 .endfor
 
 PREPEND_PATH+=		${WRAPPER_BINDIR}
@@ -93,7 +116,7 @@ _COOKIE.wrapper=	${WRKDIR}/.wrapper_done
 
 .PHONY: wrapper
 .if !target(wrapper)
-.  if exists(${_COOKIE.wrapper})
+.  if exists(${_COOKIE.wrapper}) && !${_CLEANING}
 wrapper:
 	@${DO_NADA}
 .  elif defined(_PKGSRC_BARRIER)
@@ -107,7 +130,7 @@ wrapper: barrier
 acquire-wrapper-lock: acquire-lock
 release-wrapper-lock: release-lock
 
-.if exists(${_COOKIE.wrapper})
+.if exists(${_COOKIE.wrapper}) && !${_CLEANING}
 ${_COOKIE.wrapper}:
 	@${DO_NADA}
 .else
@@ -123,7 +146,7 @@ wrapper-message:
 
 .PHONY: wrapper-dirs
 wrapper-dirs:
-	${RUN}${MKDIR} ${CWRAPPERS_CONFIG_DIR} ${WRAPPER_BINDIR}
+	@${MKDIR} ${CWRAPPERS_CONFIG_DIR} ${WRAPPER_BINDIR}
 
 .PHONY: pre-wrapper do-wrapper post-wrapper
 
@@ -146,6 +169,7 @@ post-wrapper:
 
 .PHONY: wrapper-cookie
 wrapper-cookie:
-	${RUN} [ ! -f ${_COOKIE.wrapper} ]
-	${RUN} ${MKDIR} ${_COOKIE.wrapper:H}
-	${RUN} ${ECHO} ${PKGNAME} > ${_COOKIE.wrapper}
+	${RUN}								\
+	[ ! -f ${_COOKIE.wrapper} ];					\
+	${TEST} -d ${_COOKIE.wrapper:H} || ${MKDIR} ${_COOKIE.wrapper:H}; \
+	${ECHO} ${PKGNAME} > ${_COOKIE.wrapper}

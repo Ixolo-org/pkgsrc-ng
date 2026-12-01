@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 01:01:45 agc Exp $
+$NetBSD: distinfo,v 1.6 2021/10/26 11:12:27 nia Exp $
 
-SHA1 (tex-arsclassica-25466/arsclassica.tar.xz) = 55bd6d4dbe797a31173f86ae141b50342e05e9d8
-RMD160 (tex-arsclassica-25466/arsclassica.tar.xz) = 6b7af8102ef705b7d79b16a22d7a85aadd22cec3
-SHA512 (tex-arsclassica-25466/arsclassica.tar.xz) = 37c0d177759a324b595b9ea614f676854946b6c1755a1a303c49aa9472ec60c7b0a216a02283d179c769a7b18a171a52f385f4c48b4c9aa7a88bbc5e740fa855
-Size (tex-arsclassica-25466/arsclassica.tar.xz) = 3128 bytes
+BLAKE2s (tex-arsclassica-45656/arsclassica.tar.xz) = 76a0a2ef724150bb6c18f1b9f41b421cd30ad596d3ae3865ed39548ab72a2ef6
+SHA512 (tex-arsclassica-45656/arsclassica.tar.xz) = 7808b77e8868ad2e4bc584408b3bfc15cb53c4b012be5ad205148a37901f98f99de7437d94b32af8254ab1cec51c7a3b442fc7bf65e40346810c4f68fa81eea3
+Size (tex-arsclassica-45656/arsclassica.tar.xz) = 2220 bytes

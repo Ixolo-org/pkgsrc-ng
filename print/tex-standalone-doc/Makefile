@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.2 2015/08/02 12:01:39 markd Exp $
+# $NetBSD: Makefile,v 1.7 2025/05/10 23:25:35 markd Exp $
 
 DISTNAME=	standalone.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-1.2
-TEXLIVE_REV=	37875
+PKGNAME=	tex-${DISTNAME:S/./-/}-1.5a
+TEXLIVE_REV=	74247
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/standalone
+HOMEPAGE=	https://ctan.org/pkg/standalone
 COMMENT=	Documentation for tex-standalone
 LICENSE=	lppl-1.3c
 

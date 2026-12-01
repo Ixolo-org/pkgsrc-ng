@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.29 2026/09/03 06:25:50 adam Exp $
+
+BLAKE2s (python_crontab-3.4.0.tar.gz) = 58abc84c815d3e4a739e3c702db4f54bc6629f68a3113bf6b2c9456abc664abe
+SHA512 (python_crontab-3.4.0.tar.gz) = 31b8902aaf764aa664db2283bce6d7ec0022d19adc21b3b156f46f91b48c301f794c94f3eeaf7784df1b73294921450bd2c0682d03dbac25d9050e4a02012ee1
+Size (python_crontab-3.4.0.tar.gz) = 58724 bytes

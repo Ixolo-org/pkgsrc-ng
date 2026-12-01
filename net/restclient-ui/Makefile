@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.1.1.1 2016/01/11 13:47:01 abs Exp $
+# $NetBSD: Makefile,v 1.4 2024/01/18 13:53:05 abs Exp $
 
-DISTNAME=	${PKGNAME}-jar-with-dependencies
-PKGNAME=	restclient-ui-3.5
+DISTNAME=	restclient-ui-fat-3.7.2
+PKGNAME=	restclient-ui-3.7.2
 CATEGORIES=	net
-MASTER_SITES=	${MASTER_SITE_GITHUB:=wiztools/}rest-client/releases/download/restclient-3.5/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=abs0/}rest-client/releases/download/3.7.2/
 EXTRACT_SUFX=	.jar
 
-MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	https://github.com/wiztools/rest-client
+MAINTAINER=	abs@NetBSD.org
+HOMEPAGE=	https://github.com/abs0/rest-client
 COMMENT=	Java application to test RESTful webservices
 LICENSE=	apache-2.0
 
@@ -17,7 +17,7 @@ USE_JAVA=	yes
 USE_JAVA2=	yes
 WRKSRC=		${WRKDIR}
 
-LIBDIR=		lib/java/restclient-ui
+LIBDIR=			lib/java/restclient-ui
 INSTALLATION_DIRS=	bin ${LIBDIR}
 
 do-build:

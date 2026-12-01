@@ -1,6 +1,6 @@
-$NetBSD: distinfo,v 1.6 2015/11/04 03:28:57 agc Exp $
+$NetBSD: distinfo,v 1.9 2025/09/19 06:24:25 mrg Exp $
 
-SHA1 (xcb-2.4.tar.gz) = 9c9075a45366b15c25692628e90cb383c0381ecb
-RMD160 (xcb-2.4.tar.gz) = a6edcdac89091d69d49aa176f05237fbf546d092
+BLAKE2s (xcb-2.4.tar.gz) = dafbc054bfc14773e0b3ba5be32a3a36586c33d42c41be11dcf36d2ab863c410
 SHA512 (xcb-2.4.tar.gz) = cc612231cd61507a1af1a12fab7684b074ec99ec87e82bcba13dba215d4569c0605d3861f40d858f87da9b027c440a02f03b18a968c1d73ab08b8ee41e644948
 Size (xcb-2.4.tar.gz) = 19830 bytes
+SHA1 (patch-xcb.c) = 4208ed9ce5e83858d13e2912d8fb499637045c5e

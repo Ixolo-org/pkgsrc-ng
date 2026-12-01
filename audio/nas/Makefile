@@ -1,12 +1,13 @@
-# $NetBSD: Makefile,v 1.96 2015/08/06 22:23:17 khorben Exp $
+# $NetBSD: Makefile,v 1.107 2026/04/08 12:35:58 wiz Exp $
 
 DISTNAME=	nas-1.9.4.src
 PKGNAME=	${DISTNAME:S/.src//}
+PKGREVISION=	1
 CATEGORIES=	audio
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=nas/}
 
 MAINTAINER=	markd@NetBSD.org
-HOMEPAGE=	http://nas.sourceforge.net/
+HOMEPAGE=	https://nas.sourceforge.net/
 COMMENT=	Network Audio System
 LICENSE=	mit # with no-advertisement clause
 
@@ -19,59 +20,43 @@ USE_TOOLS+=		yacc lex makedepend
 USE_IMAKE=		yes
 
 MAKE_FLAGS+=		CDEBUGFLAGS=${CFLAGS:Q}
+MAKE_FLAGS+=		EXTRA_LDOPTIONS=${LDFLAGS:Q}
+MAKE_FLAGS+=		SHLIBGLOBALSFLAGS=${LDFLAGS:Q}
+
+CFLAGS+=		-Wno-implicit-function-declaration
+CFLAGS+=		-Wno-implicit-int
 
 PKG_SYSCONFSUBDIR=	nas
 
 SUBST_CLASSES+=		sysconf
 SUBST_STAGE.sysconf=	pre-configure
 SUBST_FILES.sysconf=	config/NetAudio.def
-SUBST_SED.sysconf=	-e "s|@PKG_SYSCONFDIR@|${PKG_SYSCONFDIR}|g"
+SUBST_VARS.sysconf=	PKG_SYSCONFDIR
 
 SUBST_CLASSES+=		ossaudio
 SUBST_STAGE.ossaudio=	pre-configure
 SUBST_FILES.ossaudio=	server/nasd.conf.eg server/dda/voxware/auvoxware.c
-SUBST_SED.ossaudio=	-e "s|@DEVOSSAUDIO@|${DEVOSSAUDIO}|g"
+SUBST_VARS.ossaudio=	DEVOSSAUDIO
 
 SUBST_CLASSES+=		mungeman
 SUBST_STAGE.mungeman=	pre-configure
 SUBST_FILES.mungeman=	config/mungeman
 SUBST_SED.mungeman=	-e 's|^ *\#|\#|g'
 
-.include "../../mk/bsd.prefs.mk"
-
-.if defined(UNPRIVILEGED) && !empty(UNPRIVILEGED:M[Yy][Ee][Ss])
-SUBST_CLASSES+=		owngrp
-SUBST_MESSAGE.owngrp=	Fixing hardcoded owner/group.
-SUBST_STAGE.owngrp=	post-configure
-SUBST_FILES.owngrp=	clients/audio/auconvert/Makefile \
-			clients/audio/auctl/Makefile \
-			clients/audio/audemo/Makefile \
-			clients/audio/audial/Makefile \
-			clients/audio/auedit/Makefile \
-			clients/audio/auinfo/Makefile \
-			clients/audio/aupanel/Makefile \
-			clients/audio/auphone/Makefile \
-			clients/audio/auplay/Makefile \
-			clients/audio/aurecord/Makefile \
-			clients/audio/autool/Makefile \
-			clients/audio/auwave/Makefile \
-			clients/audio/examples/Makefile \
-			clients/audio/util/Makefile \
-			clients/audio/widgets/Makefile \
-			clients/audio/Makefile \
-			clients/Makefile config/Makefile doc/Makefile \
-			doc/man/lib/Makefile doc/man/Makefile \
-			include/audio/Makefile include/Makefile \
-			lib/Makefile lib/audio/Makefile \
-			Makefile server/Makefile
-SUBST_SED.owngrp=	-e 's/-c -o root -g wheel/-c -o ${UNPRIVILEGED_USER} -g ${UNPRIVILEGED_GROUP}/g'
-.endif
+SUBST_CLASSES+=		laudio
+SUBST_STAGE.laudio=	pre-configure
+SUBST_MESSAGE.laudio=	fix linking with not-yet-installed libaudio.so
+SUBST_FILES.laudio=	config/NetAudio.tmpl
+SUBST_FILES.laudio+=	Makefile */Makefile */*/Makefile */*/*/Makefile
+SUBST_SED.laudio=	-e 's,-laudio,-L$$(AUSRC) &,g'
 
 REPLACE_SH=		clients/audio/util/checkmail
 
 PLIST_SRC=	${PKGDIR}/PLIST.clients
 
-.if ${OPSYS} != "Darwin" && ${OPSYS} != "Interix"
+.include "../../mk/bsd.prefs.mk"
+
+.if ${OPSYS} != "Darwin"
 RCD_SCRIPTS=	nasd
 PLIST_SRC+=	${PKGDIR}/PLIST.server
 EGDIR=		${PREFIX}/share/examples/nas
@@ -79,7 +64,7 @@ CONF_FILES=	${EGDIR}/nasd.conf.eg ${PKG_SYSCONFDIR}/nasd.conf
 
 .  if ${OPSYS} == "NetBSD" || ${OPSYS} == "FreeBSD" || ${OPSYS} == "OpenBSD" \
    || ${OPSYS} == "DragonFly" || ${OPSYS} == "Linux" || ${OPSYS} == "UnixWare"
-.  include "../../mk/oss.buildlink3.mk"
+.    include "../../mk/oss.buildlink3.mk"
 .  endif
 .endif
 

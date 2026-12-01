@@ -1,34 +1,26 @@
-# $NetBSD: Makefile,v 1.50 2016/07/09 06:38:09 wiz Exp $
+# $NetBSD: Makefile,v 1.70 2023/08/14 05:24:12 wiz Exp $
 
-DISTNAME=	libsigc++-2.8.0
+DISTNAME=	libsigc++-2.10.8
 PKGREVISION=	1
-CATEGORIES=	devel
+CATEGORIES=	devel gnome
 MASTER_SITES=	${MASTER_SITE_GNOME:=sources/libsigc++/${PKGVERSION_NOREV:R}/}
 EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://libsigc.sourceforge.net/
-COMMENT=	Type-safe callback system for C++ programs
+HOMEPAGE=	https://github.com/libsigcplusplus/libsigcplusplus
+COMMENT=	Type-safe callback system for C++ programs (v2)
 LICENSE=	gnu-lgpl-v2.1
 
+CONFLICTS+=	libsigc++2-[0-9]*
+
 USE_LANGUAGES=		c c++
-USE_LIBTOOL=		yes
-USE_TOOLS+=		gm4 gmake perl:build
-GNU_CONFIGURE=		yes
+USE_TOOLS+=		gm4 pkg-config
 PKGCONFIG_OVERRIDE=	sigc++.pc.in
+PYTHON_FOR_BUILD_ONLY=	tool
 
-CONFLICTS+=		libsigc++2-[0-9]*
-GCC_REQD+=		4.7
+USE_CXX_FEATURES+=	c++11
 
-# use something that can extract long filenames in GNU format on NetBSD 1.6.x
-EXTRACT_USING=		bsdtar
-
-TEST_TARGET=		check
-
-.include "../../mk/pthread.buildlink3.mk"
-
-.if defined(PTHREAD_TYPE) && (${PTHREAD_TYPE} == "none")
-CONFIGURE_ARGS+=	--disable-threads
-.endif
-
+.include "../../devel/meson/build.mk"
+BUILDLINK_API_DEPENDS.mm-common+=	mm-common>=0.9.10
+.include "../../devel/mm-common/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

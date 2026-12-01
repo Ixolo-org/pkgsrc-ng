@@ -1,23 +1,21 @@
-# $NetBSD: Makefile,v 1.25 2016/08/03 10:22:16 adam Exp $
+# $NetBSD: Makefile,v 1.62 2026/09/02 19:03:16 wiz Exp $
 
-DISTNAME=	Mailer-0.1.8
-PKGNAME=	deforaos-mailer-0.1.8
-PKGREVISION=	1
+DISTNAME=	Mailer-0.2.0
+PKGNAME=	deforaos-mailer-0.2.0
+PKGREVISION=	26
 CATEGORIES=	mail
-MASTER_SITES=	http://www.defora.org/os/download/download/4439/
+MASTER_SITES=	https://ftp.defora.org/pub/DeforaOS/Apps/Desktop/src/Mailer/
 
 MAINTAINER=	khorben@defora.org
-HOMEPAGE=	http://www.defora.org/
+HOMEPAGE=	https://www.defora.org/
 COMMENT=	DeforaOS desktop e-mail client
-LICENSE=	modified-bsd
+LICENSE=	2-clause-bsd
 
-BUILD_DEPENDS+=	libxslt-[0-9]*:../../textproc/libxslt
-BUILD_DEPENDS+=	docbook-xsl-[0-9]*:../../textproc/docbook-xsl
+TOOL_DEPENDS+=	libxslt-[0-9]*:../../textproc/libxslt
+TOOL_DEPENDS+=	docbook-xsl-[0-9]*:../../textproc/docbook-xsl
 
 USE_TOOLS+=	pkg-config
 USE_TOOLS+=	xgettext
-
-MAKE_JOBS_SAFE=	no
 
 MAKE_FLAGS+=	DESTDIR=${DESTDIR}
 MAKE_FLAGS+=	PREFIX=${PREFIX}
@@ -47,7 +45,7 @@ post-install:
 .include "../../graphics/hicolor-icon-theme/buildlink3.mk"
 .include "../../security/openssl/buildlink3.mk"
 .include "../../x11/deforaos-libdesktop/buildlink3.mk"
-BUILDLINK_API_DEPENDS.gtk-doc+=	gtk-doc>=1.20
+BUILDLINK_API_DEPENDS.gtk-doc+=	gtk-doc>=1.32nb9
 .include "../../textproc/gtk-doc/buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
 .include "../../mk/bsd.pkg.mk"

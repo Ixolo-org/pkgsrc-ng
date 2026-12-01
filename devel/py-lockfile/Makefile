@@ -1,7 +1,8 @@
-# $NetBSD: Makefile,v 1.4 2015/10/17 11:09:58 adam Exp $
+# $NetBSD: Makefile,v 1.15 2026/06/28 20:23:59 adam Exp $
 
-DISTNAME=	lockfile-0.11.0
+DISTNAME=	lockfile-0.12.2
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
+PKGREVISION=	3
 CATEGORIES=	devel python
 MASTER_SITES=	${MASTER_SITE_PYPI:=l/lockfile/}
 
@@ -10,10 +11,13 @@ HOMEPAGE=	https://github.com/smontanaro/pylockfile/
 COMMENT=	Platform-independent file locking module
 LICENSE=	mit
 
-DEPENDS+=	${PYPKGPREFIX}-sqlite3>=0:../../databases/py-sqlite3
-DEPENDS+=	${PYPKGPREFIX}-pbr>=0.6:../../devel/py-pbr
+TOOL_DEPENDS+=	${PYPKGPREFIX}-pbr>=1.8:../../devel/py-pbr
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
 
 USE_LANGUAGES=	# none
 
-.include "../../lang/python/egg.mk"
+PYTHON_VERSIONS_INCOMPATIBLE=	310 311 # py-sphinx via py-pbr
+
+.include "../../lang/python/batteries-included.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

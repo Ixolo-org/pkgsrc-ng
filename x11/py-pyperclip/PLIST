@@ -1,17 +1,13 @@
-@comment $NetBSD: PLIST,v 1.2 2015/12/30 15:03:45 leot Exp $
-${PYSITELIB}/${EGG_INFODIR}/PKG-INFO
-${PYSITELIB}/${EGG_INFODIR}/SOURCES.txt
-${PYSITELIB}/${EGG_INFODIR}/dependency_links.txt
-${PYSITELIB}/${EGG_INFODIR}/top_level.txt
+@comment $NetBSD: PLIST,v 1.6 2025/04/13 08:33:25 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/AUTHORS.txt
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE.txt
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
 ${PYSITELIB}/pyperclip/__init__.py
 ${PYSITELIB}/pyperclip/__init__.pyc
 ${PYSITELIB}/pyperclip/__init__.pyo
-${PYSITELIB}/pyperclip/clipboards.py
-${PYSITELIB}/pyperclip/clipboards.pyc
-${PYSITELIB}/pyperclip/clipboards.pyo
-${PYSITELIB}/pyperclip/exceptions.py
-${PYSITELIB}/pyperclip/exceptions.pyc
-${PYSITELIB}/pyperclip/exceptions.pyo
-${PYSITELIB}/pyperclip/windows.py
-${PYSITELIB}/pyperclip/windows.pyc
-${PYSITELIB}/pyperclip/windows.pyo
+${PYSITELIB}/pyperclip/__main__.py
+${PYSITELIB}/pyperclip/__main__.pyc
+${PYSITELIB}/pyperclip/__main__.pyo

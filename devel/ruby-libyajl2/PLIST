@@ -1,10 +1,8 @@
-@comment $NetBSD: PLIST,v 1.2 2015/03/08 16:42:28 taca Exp $
+@comment $NetBSD: PLIST,v 1.4 2021/05/04 14:08:30 taca Exp $
 ${GEM_HOME}/cache/${GEM_NAME}.gem
 ${GEM_EXTSDIR}/gem.build_complete
-${GEM_LIBDIR}/CONTRIBUTING.md
 ${GEM_LIBDIR}/Gemfile
 ${GEM_LIBDIR}/LICENSE
-${GEM_LIBDIR}/README.md
 ${GEM_LIBDIR}/Rakefile
 ${GEM_LIBDIR}/bootstrap.sh
 ${GEM_LIBDIR}/ext/libyajl2/api/yajl_common.h

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2024/07/22 05:48:52 adam Exp $
+
+BLAKE2s (pure_eval-0.2.3.tar.gz) = 213ccfb5d6583dcc5ccd159ffdf03305e19968990bb5afcd175d967908de16e6
+SHA512 (pure_eval-0.2.3.tar.gz) = 8575f54aa7e522a3db86b80fdbe1f8518ef4ef17a160b2541f74d0853e123cffcbc9f04df9faeddfc7ed92bb6b1d27fb7b3ce2de1c66b6b13e453b7b2bf72052
+Size (pure_eval-0.2.3.tar.gz) = 19752 bytes

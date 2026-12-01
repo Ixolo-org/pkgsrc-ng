@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.3 2012/10/06 11:54:32 asau Exp $
+# $NetBSD: Makefile,v 1.5 2019/09/27 22:40:39 mef Exp $
 #
 
 DISTNAME=	chest-3.19
@@ -9,12 +9,12 @@ DISTFILES=	${DISTNAME}${EXTRACT_SUFX} answer.c analyse.c fac.c \
 		mate2.c input.c
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.drb.insel.de/~heiner/Chess/chest.html
+#HOMEPAGE=	http://www.drb.insel.de/~heiner/Chess/chest.html
 COMMENT=	Chess problem solver
 
 MAKE_FILE=	Templates/Makefile.simple
 
-DIST_SUBDIR=	${PKGNAME_NOREV}
+DIST_SUBDIR=	${PKGNAME_NOREV}a
 
 INSTALLATION_DIRS=	bin share/doc/chest share/examples/chest
 

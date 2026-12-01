@@ -1,5 +1,11 @@
-@comment $NetBSD: PLIST,v 1.2 2009/06/14 18:05:41 joerg Exp $
+@comment $NetBSD: PLIST,v 1.4 2025/10/06 07:56:40 wiz Exp $
 bin/admesh
-share/doc/admesh/ADMESH.DOC
-share/doc/admesh/README
+include/admesh/stl.h
+lib/libadmesh.la
+lib/pkgconfig/libadmesh.pc
+man/man1/admesh.1
+share/doc/admesh/COPYING
+share/doc/admesh/ChangeLog.old
+share/doc/admesh/README.md
+share/doc/admesh/admesh-doc.txt
 share/examples/admesh/block.stl

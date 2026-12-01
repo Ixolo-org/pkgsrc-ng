@@ -1,4 +1,4 @@
-# $NetBSD: SunOS.mk,v 1.72 2016/08/25 12:08:29 jperkin Exp $
+# $NetBSD: SunOS.mk,v 1.98 2025/08/28 12:11:57 pho Exp $
 #
 # Variable definitions for the SunOS/Solaris operating system.
 
@@ -23,10 +23,26 @@ ROOT_GROUP?=		root
 ROOT_USER?=		root
 SERIAL_DEVICES?=	/dev/null
 ULIMIT_CMD_datasize?=	ulimit -d `${SETENV} LC_MESSAGES=C ulimit -H -d`
-ULIMIT_CMD_stacksize?=	ulimit -s `${SETENV} LC_MESSAGES=C ulimit -H -s`
 ULIMIT_CMD_cputime?=	ulimit -t `${SETENV} LC_MESSAGES=C ulimit -H -t`
 ULIMIT_CMD_memorysize?=	ulimit -v `${SETENV} LC_MESSAGES=C ulimit -H -v`
 USERADD?=		/usr/sbin/useradd
+
+# stack_getbounds(3C) with a stacksize of "unlimited" will return the top of
+# stack as the address and a size of zero.  This can confuse stack guards such
+# as the one used by lang/rust, so instead just set it to a very large value.
+ULIMIT_CMD_stacksize?=	ulimit -s 131072
+
+.if ${OS_VARIANT:U} == "OmniOS"
+# The native tar(1) is a pre-POSIX one which truncates paths longer than
+# 100 bytes.
+EXTRACT_USING?=		bsdtar
+# But bsdtar chokes on UTF-8 file names on the C locale.
+EXTRACT_ENV+=		LC_CTYPE=en_US.UTF-8
+
+# The native cpp is at /usr/lib/cpp but it doesn't support the -o flag,
+# which is required by some packages including devel/gobject-introspection.
+CPP=			${CC} -E
+.endif
 
 .if exists(/usr/openwin/include/X11/X.h)
 X11_TYPE?=		native
@@ -40,16 +56,19 @@ MOTIF_TYPE_DEFAULT?=	motif
 .endif
 
 # Use SMF by default if available.
-.if ${OS_VERSION} >= 5.10
+.if ${OPSYS_VERSION} >= 051000
 INIT_SYSTEM?=		smf
 .endif
 
-# Comes with a builtin implementation based on mit-krb5
-KRB5_DEFAULT?=		mit-krb5
+# check for posix_spawn(3) support, added in SunOS-5.10
+.if ${OPSYS_VERSION} >= 051000
+OPSYS_HAS_POSIX_SPAWN=	# defined
+.endif
 
 # Builtin defaults which make sense for this platform.
 _OPSYS_PREFER.getopt?=		native
 _OPSYS_PREFER.libexecinfo?=	native
+_OPSYS_PREFER.mit-krb5?=	pkgsrc	# builtin is old
 _OPSYS_PREFER.openssl?=		pkgsrc
 _OPSYS_PREFER.solaris-pam?=	native
 
@@ -64,37 +83,36 @@ _OPSYS_HAS_INET6=	no		# IPv6 is not standard
 .endif
 _OPSYS_HAS_JAVA=	no		# Java is not standard
 _OPSYS_HAS_MANZ=	no		# no MANZ for gzipping of man pages
-_OPSYS_HAS_OSSAUDIO=	no		# libossaudio is available
-_OPSYS_PERL_REQD=			# no base version of perl required
 _OPSYS_PTHREAD_AUTO=	no		# -lpthread needed for pthreads
 _OPSYS_SHLIB_TYPE=	ELF		# shared lib type
-_OPSYS_MISSING_FEATURES=asprintf
+
+_OPSYS_MISSING_FEATURES=	asprintf
+
 .if !exists(/usr/include/err.h)
-_OPSYS_MISSING_FEATURES+=err
+_OPSYS_MISSING_FEATURES+=	err
 .endif
+
+.if ${OPSYS_VERSION} < 051100
+_OPSYS_MISSING_FEATURES+=	strnlen
+_OPSYS_MISSING_FEATURES+= 	memrchr
+.endif
+
 _PATCH_CAN_BACKUP=	yes		# native patch(1) can make backups
 _PATCH_BACKUP_ARG?= 	-b -V simple -z	# switch to patch(1) for backup suffix
 _USE_RPATH=		yes		# add rpath to LDFLAGS
-
-# Remove flags specific to GNU ld.
-BUILDLINK_TRANSFORM+=	rm:-Wl,--as-needed
-BUILDLINK_TRANSFORM+=	rm:-Wl,--disable-new-dtags
-BUILDLINK_TRANSFORM+=	rm:-Wl,--enable-new-dtags
-BUILDLINK_TRANSFORM+=	rm:-Wl,--export-dynamic
-BUILDLINK_TRANSFORM+=	rm:-Wl,--gc-sections
-BUILDLINK_TRANSFORM+=	rm:-Wl,--no-as-needed
-BUILDLINK_TRANSFORM+=	rm:-Wl,--warn-common
-BUILDLINK_TRANSFORM+=	rm:-Wl,--warn-shared-textrel
-BUILDLINK_TRANSFORM+=	rm:-Wl,-export-dynamic
-BUILDLINK_TRANSFORM+=	rm:-export-dynamic
-
-# Convert GNU ld flags to native SunOS ld flags where possible.
-BUILDLINK_TRANSFORM+=	opt:-Wl,--rpath:-Wl,-R
 
 # Remove GCC-specific flags if using clang
 .if ${PKGSRC_COMPILER} == "clang"
 BUILDLINK_TRANSFORM+=	rm:-mimpure-text
 .endif
+
+# The native curses implementations are reasonably old and can cause lots of
+# issues with software which assumes newer interfaces, so it's easier to just
+# use pkgsrc curses at this point.  Both curses and terminfo should be in sync
+# otherwise it's possible to end up with conflicting buildlink transforms.
+#
+_INCOMPAT_CURSES=		SunOS-*-*
+_OPSYS_PREFER.terminfo?=	pkgsrc
 
 # Solaris has /usr/include/iconv.h, but it's not GNU iconv, so mark it
 # incompatible.
@@ -105,20 +123,33 @@ _STRIPFLAG_INSTALL?=	${_INSTALL_UNSTRIPPED:D:U-s}	# install(1) option to strip
 
 PKG_TOOLS_BIN?=		${LOCALBASE}/sbin
 
-.if ${MACHINE_ARCH} == "x86_64"
-LIBABISUFFIX=		/amd64
-.endif
+LIBABISUFFIX.sparc64=	/sparcv9
+LIBABISUFFIX.x86_64=	/amd64
+LIBABISUFFIX?=		${LIBABISUFFIX.${MACHINE_ARCH}}
 _OPSYS_SYSTEM_RPATH?=	/lib${LIBABISUFFIX}:/usr/lib${LIBABISUFFIX}
 _OPSYS_LIB_DIRS?=	/lib${LIBABISUFFIX} /usr/lib${LIBABISUFFIX}
 _OPSYS_INCLUDE_DIRS?=	/usr/include
 
-# support FORTIFY (with GCC)
-_OPSYS_SUPPORTS_FORTIFY=yes
+# Sun Studio support is untested at this time, but would be strongly desired.
+.if ${PKGSRC_COMPILER} != "sunpro"
+_OPSYS_SUPPORTS_CWRAPPERS=	yes
+.endif
 
-# support stack protection (with GCC)
-_OPSYS_SUPPORTS_SSP=	yes
+_OPSYS_SUPPORTS_CTF=		yes # Compact Type Format conversion.
+_OPSYS_SUPPORTS_FORTIFY=	yes # Requires GCC
+.if ${OPSYS_VERSION} >= 051100
+_OPSYS_SUPPORTS_MKTOOLS=	yes # Requires err.h
+.endif
+_OPSYS_SUPPORTS_SSP?=		yes # Requires GCC
+_OPSYS_CAN_CHECK_SHLIBS=	yes # Requires readelf
 
-_OPSYS_CAN_CHECK_SHLIBS=	yes # requires readelf
+.if ${OS_VARIANT} == "OmniOS"
+# libssp doesn't get linked in because its symbols are in libc.
+_OPSYS_CAN_CHECK_SSP=		no
+.endif
+
+# The Solaris/illumos linker requires explicit library dependencies.
+OPSYS_EXPLICIT_LIBDEPS=		yes
 
 # check for maximum command line length and set it in configure's environment,
 # to avoid a test required by the libtool script that takes forever.

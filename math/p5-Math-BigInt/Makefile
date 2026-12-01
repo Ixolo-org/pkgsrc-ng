@@ -1,12 +1,13 @@
-# $NetBSD: Makefile,v 1.1 2016/08/08 23:51:38 wen Exp $
+# $NetBSD: Makefile,v 1.29 2026/07/16 19:04:12 wiz Exp $
 
-DISTNAME=		Math-BigInt-1.999726
+DISTNAME=		Math-BigInt-2.005003
 PKGNAME=		p5-${DISTNAME}
+PKGREVISION=		1
 CATEGORIES=		math perl5
 MASTER_SITES=		${MASTER_SITE_PERL_CPAN:=Math/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://search.cpan.org/dist/Math-BigInt/
+HOMEPAGE=		https://metacpan.org/release/Math-BigInt
 COMMENT=		Arbitrary size integer math perl package
 LICENSE=		${PERL5_LICENSE}
 

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2016/09/12 17:31:55 adam Exp $
+$NetBSD: distinfo,v 1.46 2026/09/04 05:13:54 adam Exp $
 
-SHA1 (setuptools_scm-1.11.1.tar.gz) = 3caea1245d704727ce8a651cb25fbf1b64da5a0b
-RMD160 (setuptools_scm-1.11.1.tar.gz) = f42e52048d1a911fcf8c3f4d93622e91d28f78fb
-SHA512 (setuptools_scm-1.11.1.tar.gz) = f5d814e65e273c78ef0aa8a8b479deb25322b0d23d08b0787441611cefcfeab1c6449459caa729453774b599f2c9dec807bbb2df308d26dde0b4af3357034023
-Size (setuptools_scm-1.11.1.tar.gz) = 21262 bytes
+BLAKE2s (setuptools_scm-10.2.3.tar.gz) = c7c956e477e23e95ba8bda349aadc0e37f63370079780b3509accad9ecb32177
+SHA512 (setuptools_scm-10.2.3.tar.gz) = 845403e925247c70f9399dc98da08e13fd5bbdbabb339ed380abccc07590eaf35efc592c04f5b8b44e55bbbf63d5c92e423fc12cf06534efafff20fb70c53f57
+Size (setuptools_scm-10.2.3.tar.gz) = 67696 bytes

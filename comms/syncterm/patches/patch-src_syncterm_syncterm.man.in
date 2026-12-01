@@ -1,0 +1,15 @@
+$NetBSD: patch-src_syncterm_syncterm.man.in,v 1.4 2026/04/20 16:34:27 vins Exp $
+
+Do not embed DESTDIR in installed man paths.
+
+--- src/syncterm/syncterm.man.in.orig	2026-04-18 20:39:38.000000000 +0000
++++ src/syncterm/syncterm.man.in
+@@ -139,7 +139,7 @@ In edit submenus (Edit Directory Entry, 
+ press \fB[\fP or \fB]\fP to navigate to the previous or next item
+ without returning to the parent list.
+ .SH FILES
+-.IP \fI%%DESTDIR%%%%PREFIX%%/etc/syncterm.lst\fR
++.IP \fI%%SYSTEM_LIST_DIR%%/syncterm.lst\fR
+ The system wide dialing directory.
+ .IP \fIsyncterm.lst\fR
+ The users dialing directory.

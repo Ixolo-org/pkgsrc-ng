@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.2 2015/12/13 15:52:14 taca Exp $
+# $NetBSD: Makefile,v 1.8 2023/01/04 15:33:36 taca Exp $
 
 DISTNAME=	padrino-gen-${RUBY_PADRINO_VERS}
 CATEGORIES=	www
@@ -9,7 +9,10 @@ COMMENT=	Generators for easily creating and building padrino applications
 LICENSE=	mit
 
 DEPENDS+=	${RUBY_PKGPREFIX}-padrino-core>=${RUBY_PADRINO_VERS}:../../www/ruby-padrino-core
-DEPENDS+=	${RUBY_PKGPREFIX}-bundler>=1.0<2:../../misc/ruby-bundler
+# bundlerd with ruby*-base
+#DEPENDS+=	${RUBY_PKGPREFIX}-bundler>=1.0:../../misc/ruby-bundler
+
+USE_LANGUAGES=	# empty
 
 RUBYGEM_OPTIONS+=	--format-executable
 

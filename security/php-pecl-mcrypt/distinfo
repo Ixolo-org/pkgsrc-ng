@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.11 2025/08/11 09:19:41 taca Exp $
+
+BLAKE2s (php-mcrypt/mcrypt-1.0.9.tgz) = 49e05f96bc3eafe119a1bc08f9a506adb62decd86b577333d8a519a94d62004b
+SHA512 (php-mcrypt/mcrypt-1.0.9.tgz) = 21eec7dd286016ef5e853e6004a87a9e5a01f641e848643b2202832e5daad54b2bc24389d724ea01f453c1a8da2109738f3dde173dfcabd5d014c722c4aedd0f
+Size (php-mcrypt/mcrypt-1.0.9.tgz) = 27142 bytes

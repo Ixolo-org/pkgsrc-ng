@@ -1,22 +1,38 @@
-# $NetBSD: Makefile,v 1.37 2016/07/01 17:55:22 jperkin Exp $
+# $NetBSD: Makefile,v 1.114 2026/09/06 11:02:43 markd Exp $
 
-DISTNAME=	ark-${_KDE_VERSION}
-PKGREVISION=	6
+DISTNAME=	ark-${KAPPSVER}
 CATEGORIES=	archivers
+
+HOMEPAGE=	https://kde.org/applications/utilities/ark/
 COMMENT=	Manages various archive formats within the KDE environment
+LICENSE=	gnu-gpl-v2 AND gnu-lgpl-v2 AND gnu-fdl-v1.2
 
-.include "../../meta-pkgs/kde4/Makefile.kde4"
+.include "../../meta-pkgs/kde/applications.mk"
 
-CMAKE_ARGS+=	-DWITH_QJSON:BOOL=OFF
+TOOL_DEPENDS+=	kf6-kdoctools>=6.18.0:../../devel/kf6-kdoctools
 
-.include "../../meta-pkgs/kde4/kde4.mk"
+USE_TOOLS+=	msgmerge
+
+SUBST_CLASSES+=		xdg
+SUBST_STAGE.xdg=	pre-configure
+SUBST_MESSAGE.xdg=	Install via examples dir.
+SUBST_FILES.xdg=	app/CMakeLists.txt
+SUBST_SED.xdg=		-e 's:{KDE_INSTALL_CONFDIR}:{KDE_INSTALL_XDG_EX_DIR}:'
+
+MAKE_DIRS+=	${PKG_SYSCONFDIR}/xdg
+CONF_FILES+=	${PREFIX}/share/examples/kde-xdg/arkrc \
+		${PKG_SYSCONFDIR}/xdg/arkrc
 
 .include "../../archivers/bzip2/buildlink3.mk"
-BUILDLINK_API_DEPENDS.libarchive+=	libarchive>=2.6.0
+BUILDLINK_API_DEPENDS.libarchive+=	libarchive>=3.3.3
 .include "../../archivers/libarchive/buildlink3.mk"
+.include "../../archivers/libzip/buildlink3.mk"
 .include "../../archivers/xz/buildlink3.mk"
+.include "../../devel/kf6-kitemmodels/buildlink3.mk"
+.include "../../devel/kf6-kparts/buildlink3.mk"
+.include "../../devel/kf6-kpty/buildlink3.mk"
+.include "../../graphics/hicolor-icon-theme/buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
-.include "../../x11/kdelibs4/buildlink3.mk"
-.include "../../x11/kde-baseapps4/buildlink3.mk"
-
+.include "../../sysutils/kf6-kfilemetadata/buildlink3.mk"
+.include "../../x11/qt6-qtbase/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,10 +1,11 @@
-# $NetBSD: Makefile,v 1.4 2016/01/27 10:42:26 markd Exp $
+# $NetBSD: Makefile,v 1.16 2026/03/29 03:23:07 markd Exp $
 
 DISTNAME=	fancyvrb.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-2.8
-TEXLIVE_REV=	18492
+PKGNAME=	tex-${DISTNAME:S/./-/}-4.6
+TEXLIVE_REV=	77682
 
 MAINTAINER=	minskim@NetBSD.org
+HOMEPAGE=	https://ctan.org/pkg/fancyvrb
 COMMENT=	Documentation for tex-fancyvrb
 LICENSE=	lppl-1.3c
 

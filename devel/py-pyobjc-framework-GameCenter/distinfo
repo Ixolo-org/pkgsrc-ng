@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.25 2026/08/12 08:52:41 adam Exp $
+
+BLAKE2s (pyobjc_framework_gamecenter-12.2.2.tar.gz) = d82c6f6fd92e8a1834ecd5d97c87f7b683ffc853e2b774f9dd9df3b45a3e2e61
+SHA512 (pyobjc_framework_gamecenter-12.2.2.tar.gz) = 5bcf80ac3a618a65712d0f72aad9d7d2249cc2119513d065a1b4396a73892cbca6ac3837f79a7eaae771da75618cb288d4579da78e37aa2a6aef7d4fa4789ed0
+Size (pyobjc_framework_gamecenter-12.2.2.tar.gz) = 32549 bytes

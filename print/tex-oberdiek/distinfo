@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.10 2016/08/07 09:09:40 markd Exp $
+$NetBSD: distinfo,v 1.23 2026/03/30 10:45:36 markd Exp $
 
-SHA1 (tex-oberdiek-41346/oberdiek.tar.xz) = 47103b09997a94424050f29d9dc6760fc238d456
-RMD160 (tex-oberdiek-41346/oberdiek.tar.xz) = 45ad15c9a88919b8c2cb70827c6d548d23defb27
-SHA512 (tex-oberdiek-41346/oberdiek.tar.xz) = 349a27087b799a02be96a613dfd17ce01f13a0d00b6a79601ad53c99bbdef0a1fb511235c7ce7e7a4126a78c706ba608c2b68d5261089f5627a1ad3b257c8d31
-Size (tex-oberdiek-41346/oberdiek.tar.xz) = 226148 bytes
+BLAKE2s (oberdiek.r78315.tar.xz) = 91d05e5587f7cdec5846fac3e437efba75ed892bc2097456b0af1e0928cf2845
+SHA512 (oberdiek.r78315.tar.xz) = addb459b884e173e3e249519c3ddf8039f4449adeb762cae92ba041d1b78a4df74d60e1ca2d5d8d172e2649f2267ad12d375c73dc9bd942e0e9f0efac954a2b4
+Size (oberdiek.r78315.tar.xz) = 35164 bytes

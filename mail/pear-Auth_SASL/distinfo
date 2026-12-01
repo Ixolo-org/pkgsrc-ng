@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2015/11/03 23:27:16 agc Exp $
+$NetBSD: distinfo,v 1.9 2024/01/07 15:43:09 taca Exp $
 
-SHA1 (pear/Auth_SASL-1.0.6.tgz) = 81473b16de0a8fd10eafc3cceaaf9fa3979ec292
-RMD160 (pear/Auth_SASL-1.0.6.tgz) = 55c26d68c79e0b344c1f8d20c43e3144426af547
-SHA512 (pear/Auth_SASL-1.0.6.tgz) = af1376ba54349ee3cba9e1cacfaf33fff96ac4eb45682447e1b5862136c774e1737d2206341264bf4d74ad4203e8d465407fdcd5c23670e40eed4678864030cb
-Size (pear/Auth_SASL-1.0.6.tgz) = 9119 bytes
+BLAKE2s (pear/Auth_SASL-1.2.0.tgz) = b55e329d33ad6fdc7cff1c7828af7f4e63faa26cb972f4c05692b5f0a1222482
+SHA512 (pear/Auth_SASL-1.2.0.tgz) = 47f74d43a1081260771ebb32cebd4ce1b2b87d4fe09d3b84d16e60c2bde9be97b1f0d1962e10528c39d58ec5b88dcbef62bedcc22ca73d960a89f64b15d3c31d
+Size (pear/Auth_SASL-1.2.0.tgz) = 9524 bytes

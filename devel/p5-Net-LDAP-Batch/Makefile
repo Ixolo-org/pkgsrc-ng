@@ -1,19 +1,19 @@
-# $NetBSD: Makefile,v 1.12 2016/06/08 19:23:19 wiz Exp $
+# $NetBSD: Makefile,v 1.24 2026/07/16 19:03:01 wiz Exp $
 #
 
 DISTNAME=	Net-LDAP-Batch-0.02
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	8
+PKGREVISION=	18
 CATEGORIES=	databases devel net perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Net/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Net-LDAP-Batch/
+HOMEPAGE=	https://metacpan.org/release/Net-LDAP-Batch
 COMMENT=	Perl 5 module to perform a batch of LDAP actions
 
 DEPENDS+=	p5-Class-Accessor-[0-9]*:../../devel/p5-Class-Accessor
 DEPENDS+=	p5-perl-ldap-[0-9]*:../../databases/p5-perl-ldap
-BUILD_DEPENDS+=	p5-Net-LDAP-Server-Test>=0.4:../../devel/p5-Net-LDAP-Server-Test
+TOOL_DEPENDS+=	p5-Net-LDAP-Server-Test>=0.4:../../devel/p5-Net-LDAP-Server-Test
 
 USE_LANGUAGES=		# empty
 

@@ -1,0 +1,14 @@
+@comment $NetBSD: PLIST,v 1.4 2025/08/12 11:35:55 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/COPYING
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/fastbencode/__init__.py
+${PYSITELIB}/fastbencode/__init__.pyc
+${PYSITELIB}/fastbencode/__init__.pyo
+${PYSITELIB}/fastbencode/_bencode_py.py
+${PYSITELIB}/fastbencode/_bencode_py.pyc
+${PYSITELIB}/fastbencode/_bencode_py.pyo
+${PYSITELIB}/fastbencode/_bencode_rs.so
+${PYSITELIB}/fastbencode/py.typed

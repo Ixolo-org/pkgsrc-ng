@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2016/09/15 12:55:51 mef Exp $
+$NetBSD: distinfo,v 1.7 2021/10/26 10:16:17 nia Exp $
 
-SHA1 (Config-Grammar-1.12.tar.gz) = 5eff9982b95dc66eb0ec2e8961bf964b6082fb03
-RMD160 (Config-Grammar-1.12.tar.gz) = 20c699d62a2fef9f4429a6f1d17fa8109194d225
-SHA512 (Config-Grammar-1.12.tar.gz) = 44d46019b32d891830d224b6002c2c73fd59c772b0308ac27ab68b5899bb921c74184a0c354a41c8bef3eb876eb1fdc0f07334bcaf4394d907059fae903ba12e
-Size (Config-Grammar-1.12.tar.gz) = 26163 bytes
+BLAKE2s (Config-Grammar-1.13.tar.gz) = e2197af97b336d33d6d8554541d625953f1cc246d116ff6d7753d99627ffbbcf
+SHA512 (Config-Grammar-1.13.tar.gz) = 51b165ccec452e48906d3c8972bb68841de93f0ece11104fea837eebefa1569e921a7532f7e4a3d204e73cf4c9b592f8707fc4741481c99b67d1b7a3eb5644d9
+Size (Config-Grammar-1.13.tar.gz) = 26281 bytes

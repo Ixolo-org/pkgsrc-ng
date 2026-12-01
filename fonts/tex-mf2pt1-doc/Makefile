@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.1 2015/05/17 06:16:23 markd Exp $
+# $NetBSD: Makefile,v 1.6 2025/05/08 10:05:28 markd Exp $
 
 DISTNAME=	mf2pt1.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-2.5a
-TEXLIVE_REV=	33802
+PKGNAME=	tex-${DISTNAME:S/./-/}-2.8
+TEXLIVE_REV=	71883
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/mf2pt1
+HOMEPAGE=	https://ctan.org/pkg/mf2pt1
 COMMENT=	Documentation for tex-mf2pt1
 LICENSE=	lppl-1.3c
 

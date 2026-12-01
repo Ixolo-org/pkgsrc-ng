@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.12 2016/08/03 10:23:36 adam Exp $
+# $NetBSD: Makefile,v 1.45 2026/09/02 19:05:19 wiz Exp $
 
-DISTNAME=	lxsession-0.5.2
-PKGREVISION=	1
+DISTNAME=	lxsession-0.5.5
+PKGREVISION=	15
 CATEGORIES=	x11
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=lxde/}
 EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	youri@NetBSD.org
-HOMEPAGE=	http://lxde.org/
+HOMEPAGE=	https://github.com/lxde/lxsession
 COMMENT=	Session manager for LXDE
 LICENSE=	gnu-gpl-v2
 
@@ -22,14 +22,29 @@ MAKE_DIRS+=		${PKG_SYSCONFDIR}/autostart
 CONF_FILES+=	${LXDE_CONF}/lxpolkit.desktop \
 		${PKG_SYSCONFDIR}/autostart/lxpolkit.desktop
 
+CFLAGS+=	-Wno-incompatible-pointer-types
+
+SUBST_CLASSES+=		prefix
+SUBST_MESSAGE.prefix=	Fixing paths.
+SUBST_STAGE.prefix=	pre-configure
+SUBST_FILES.prefix=	lxsession/environement.c
+SUBST_FILES.prefix+=	lxsession/app.c
+SUBST_FILES.prefix+=	lxsession/settings.c
+SUBST_FILES.prefix+=	lxsession-db/desktop-files-backend.c
+SUBST_FILES.prefix+=	data/desktop.conf.example
+SUBST_SED.prefix=	-e 's,/etc/xdg,${PKG_SYSCONFDIR},g'
+SUBST_SED.prefix+=	-e 's,/usr/share,${PREFIX}/share,g'
+SUBST_SED.prefix+=	-e 's,/usr/lib,${PREFIX}/lib,g'
+SUBST_SED.prefix+=	-e 's,/usr/bin/pkexec,${PREFIX}/bin/pkexec,g'
+
 post-install:
 	${INSTALL_DATA} ${WRKSRC}/README \
 		${DESTDIR}${PREFIX}/share/doc/lxsession/
 
+.include "../../devel/glib2/buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
 .include "../../sysutils/dbus/buildlink3.mk"
 .include "../../sysutils/dbus-glib/buildlink3.mk"
 .include "../../security/polkit/buildlink3.mk"
 .include "../../x11/gtk2/buildlink3.mk"
-.include "../../x11/libunique/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

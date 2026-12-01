@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.1 2016/05/26 09:09:25 markd Exp $
+# $NetBSD: buildlink3.mk,v 1.58 2026/09/02 19:04:16 wiz Exp $
 
 BUILDLINK_TREE+=	kwallet
 
@@ -6,6 +6,7 @@ BUILDLINK_TREE+=	kwallet
 KWALLET_BUILDLINK3_MK:=
 
 BUILDLINK_API_DEPENDS.kwallet+=	kwallet>=5.19.0
+BUILDLINK_ABI_DEPENDS.kwallet?=	kwallet>=5.116.0nb12
 BUILDLINK_PKGSRCDIR.kwallet?=	../../security/kwallet
 
 .include "../../devel/knotifications/buildlink3.mk"

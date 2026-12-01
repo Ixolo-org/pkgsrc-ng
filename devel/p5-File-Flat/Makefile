@@ -1,17 +1,17 @@
-# $NetBSD: Makefile,v 1.21 2016/06/08 19:22:56 wiz Exp $
+# $NetBSD: Makefile,v 1.36 2026/07/16 19:02:27 wiz Exp $
 
-DISTNAME=	File-Flat-1.04
+DISTNAME=	File-Flat-1.07
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	9
+PKGREVISION=	6
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=File/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/File-Flat/
+HOMEPAGE=	https://metacpan.org/release/File-Flat
 COMMENT=	Implements a flat file system
 LICENSE=	${PERL5_LICENSE}
 
-BUILD_DEPENDS+=	p5-Test-ClassAPI>=1.02:../../devel/p5-Test-ClassAPI
+TOOL_DEPENDS+=	p5-Test-ClassAPI>=1.02:../../devel/p5-Test-ClassAPI
 DEPENDS+=	p5-File-Remove>=0.21:../../sysutils/p5-File-Remove
 #DEPENDS+=	{perl>=5.6.2,p5-File-Temp>=0.14}:../../devel/p5-File-Temp
 DEPENDS+=	p5-File-Copy-Recursive>=0.28:../../sysutils/p5-File-Copy-Recursive

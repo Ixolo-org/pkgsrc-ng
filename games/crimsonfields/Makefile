@@ -1,27 +1,30 @@
-# $NetBSD: Makefile,v 1.43 2015/04/25 14:22:53 tnn Exp $
-#
+# $NetBSD: Makefile,v 1.51 2025/12/01 09:21:14 wiz Exp $
 
-DISTNAME=		crimson-0.5.2
-PKGNAME=		${DISTNAME:S/crimson/crimsonfields/}
-PKGREVISION=		5
-CATEGORIES=		games
-MASTER_SITES=		http://crimson.seul.org/files/
-EXTRACT_SUFX=		.tar.bz2
+DISTNAME=	crimson-0.5.3
+PKGNAME=	${DISTNAME:S/crimson/crimsonfields/}
+PKGREVISION=	3
+CATEGORIES=	games
+MASTER_SITES=	https://crimson.seul.org/files/
 
-MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://crimson.seul.org/
-COMMENT=		Tactical war game in the tradition of Battle Isle
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://crimson.seul.org/
+COMMENT=	Tactical war game in the tradition of Battle Isle
+LICENSE=	gnu-gpl-v2
 
-USE_LANGUAGES=		c c++
-USE_TOOLS+=		gmake
-# not standard locale files
-#USE_PKGLOCALEDIR=	no
-GNU_CONFIGURE=		yes
+USE_LANGUAGES=	c c++
+USE_TOOLS+=	gmake
+GNU_CONFIGURE=	yes
+
+# Fails with C++14 default language.
+FORCE_CXX_STD=	c++03
 
 CONFIGURE_ARGS+=	--enable-bi2cf
 CONFIGURE_ARGS+=	--enable-cf2bmp
 CONFIGURE_ARGS+=	--enable-cfed
 CONFIGURE_ARGS+=	--enable-comet
+
+# Hangs in "../tools/mkunitset ../tools/default.usrc default.units ../gfx"
+NOT_FOR_BULK_PLATFORM+=	Darwin-*-*
 
 .include "../../audio/SDL_mixer/buildlink3.mk"
 .include "../../devel/SDL/buildlink3.mk"

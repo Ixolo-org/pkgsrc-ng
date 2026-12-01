@@ -1,9 +1,6 @@
-$NetBSD: distinfo,v 1.25 2016/07/02 10:17:18 jaapb Exp $
+$NetBSD: distinfo,v 1.40 2025/02/24 03:41:02 dholland Exp $
 
-SHA1 (coq-8.5pl1.tar.gz) = 92722ffc2be6948e0074b211bb556ad4b911ebd6
-RMD160 (coq-8.5pl1.tar.gz) = 04c540ab1033fd6b0e4c121b73ed56557708e7a5
-SHA512 (coq-8.5pl1.tar.gz) = c9a5bba1abc3b2216cb43595230387751277412988b44af1555ffccdc109a9eef69422867e0062d92dfc73ffcbbe24f53ff583224c28cae3f9bda1ae21dd547b
-Size (coq-8.5pl1.tar.gz) = 5366774 bytes
-SHA1 (patch-Makefile.build) = 1b711ef9490a07c9d02b5a8ca9a38c252e322b4f
-SHA1 (patch-Makefile.common) = f53dd334d3e14a0e0c3ef91bac9a6c1745cbb591
-SHA1 (patch-configure.ml) = 6e2f44091216348a12131592bf29f0f7fd93a4fe
+BLAKE2s (coq-8.20.1.tar.gz) = 0a4ce018fa53c7ab28036d4d3e092292b02d473ea150617262a46f18b61842c0
+SHA512 (coq-8.20.1.tar.gz) = 8ee967c636b67b22a4f34115871d8f9b9114df309afc9ddf5f61275251088c6e21f6cf745811df75554d30f4cebb6682f23eeb2e88b771330c4b60ce3f6bf5e2
+Size (coq-8.20.1.tar.gz) = 7842928 bytes
+SHA1 (patch-tools_coqdoc_dune) = b2a1fdc3fd0bebc18754de5a0d7778e73a47c25d

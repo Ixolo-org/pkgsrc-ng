@@ -1,10 +1,9 @@
-$NetBSD: distinfo,v 1.21 2015/11/03 01:56:11 agc Exp $
+$NetBSD: distinfo,v 1.31 2026/02/07 18:22:48 adam Exp $
 
-SHA1 (freetds-0.91.tar.gz) = 3ab06c8e208e82197dc25d09ae353d9f3be7db52
-RMD160 (freetds-0.91.tar.gz) = 1d33d4c4414d0793d83c87a8224bac181528fdb0
-SHA512 (freetds-0.91.tar.gz) = 4dadafe49848ab5505b0fa5bd650e19e7652c3e1181d3c49f087c50ed055f395eaf5917a99744ed3594e4af9032c4e18f397af58fb1010e695ac2c0bc601b5e3
-Size (freetds-0.91.tar.gz) = 2136329 bytes
-SHA1 (patch-aa) = 3c1df8f94c18b88915795a3a7596d5c282782a4a
-SHA1 (patch-ac) = f5ae8f79adf5e2e227fb7b9e41334659713589ad
-SHA1 (patch-include_ctlib.h) = ed4a550228714373167b2548504003404847563f
-SHA1 (patch-src_apps_Makefile.in) = 490630759ae5a4c470d5151bf22217bfa218d8d8
+BLAKE2s (freetds-1.5.10.tar.bz2) = 37657453a3b39d70ef9302cad6f64ab6e1807ecec0e00f61266f913bc474c948
+SHA512 (freetds-1.5.10.tar.bz2) = 4004e13ddaaf9a5a26671f17b4acbca4455af7aa1553a63ae284f17f8f044d5738f5330ec741c7a0c71231b95d9827574f2c07fd2f1ae887cad4248e74b79791
+Size (freetds-1.5.10.tar.bz2) = 2443568 bytes
+SHA1 (patch-include_freetds_thread.h) = d6a418cf29feebc4655c228e7c653572d17143cd
+SHA1 (patch-src_apps_Makefile.in) = 7b7bc15949965256663d1e16028f526b4158258f
+SHA1 (patch-src_tds_gssapi.c) = 9adc4084c2e6e47a2dccb4bf2c0d4eae84b5f500
+SHA1 (patch-src_tds_tls.c) = 015c2637a84a44b11cc11ba5685d90f1c5a4739f

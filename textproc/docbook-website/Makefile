@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.28 2012/10/25 06:55:47 asau Exp $
+# $NetBSD: Makefile,v 1.31 2025/11/17 11:01:29 wiz Exp $
 #
 
 DISTNAME=	docbook-website-2.6.0
@@ -7,7 +7,7 @@ CATEGORIES=	textproc
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=docbook/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://docbook.sourceforge.net/
+HOMEPAGE=	https://docbook.sourceforge.net/
 COMMENT=	DocBook XML DTD for building websites
 
 DEPENDS+=	docbook-simple-[0-9]*:../../textproc/docbook-simple

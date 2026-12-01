@@ -1,11 +1,8 @@
-$NetBSD: distinfo,v 1.8 2015/11/03 21:34:10 agc Exp $
+$NetBSD: distinfo,v 1.15 2025/01/09 21:05:49 ktnb Exp $
 
-SHA1 (mypaint-1.1.0.tar.bz2) = 9e4f0bc2cee6c369f1a40d7c24435b7c26cc3795
-RMD160 (mypaint-1.1.0.tar.bz2) = c34aaf96c66fd62117379b6f2553645c94501fae
-SHA512 (mypaint-1.1.0.tar.bz2) = a3eef378ddcaa0a33f9afc49cc587489ecfff6f3e46e2238aab83f89d682f2407e2760e6029eaac3591f0a8955c95280c12839adcb42ec452cefbcdb142ab9b9
-Size (mypaint-1.1.0.tar.bz2) = 37416388 bytes
-SHA1 (patch-SConscript) = a1027dc48d9ccde6e8c273e7b28611bc9338534c
-SHA1 (patch-SConstruct) = 11111493804031c54b62f36b7eb290fae49d3630
-SHA1 (patch-brushlib_SConscript) = afab91876d916f5497017b3a4280d9d26afd280b
-SHA1 (patch-lib_SConscript) = 4f476bb0daf8bbb21a6a11cf1acc662c023f4140
-SHA1 (patch-lib_colorchanger__crossed__bowl.hpp) = b64b8695fe8b787df94ddc588a714b991954084b
+BLAKE2s (mypaint-2.0.1.tar.xz) = e2f8fb826f5c727fe61d0a18e388508cae1a7bb960c6454870ac1f3512b3053b
+SHA512 (mypaint-2.0.1.tar.xz) = 449beddcc6da5d720c9efbeac94a466ed0057bd1962d42ebb419190e8b7fd8ffd341327408467fc5da47920f9d0da1fd6d78233a0dda88de5f5d52d53d9ab562
+Size (mypaint-2.0.1.tar.xz) = 7295048 bytes
+SHA1 (patch-lib_gettext__setup.py) = 08a93e37a410f7a7392e575fa06c10bdd13e6ef6
+SHA1 (patch-lib_meta.py) = 1295dbaf9096ef2d483063ad8a0a38d7c2462c77
+SHA1 (patch-setup.py) = 18cc4b286550bf142a2769c45f53762367d114fe

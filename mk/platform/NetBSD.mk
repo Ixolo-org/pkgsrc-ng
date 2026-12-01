@@ -1,4 +1,4 @@
-# $NetBSD: NetBSD.mk,v 1.48 2016/03/11 23:54:09 khorben Exp $
+# $NetBSD: NetBSD.mk,v 1.90 2026/08/24 21:40:17 wiz Exp $
 #
 # Variable definitions for the NetBSD operating system.
 
@@ -13,6 +13,15 @@ PS?=		/bin/ps
 SU?=		/usr/bin/su
 TYPE?=		type				# Shell builtin
 
+# pax-as-tar, found on <=8, and optionally later, fails on many archives.
+EXTRACT_USING?=	bsdtar
+
+.if ${OPSYS_VERSION} < 100000
+EXTRACT_ENV+=	LC_CTYPE=en_US.UTF-8
+.else
+EXTRACT_ENV+=	LC_CTYPE=C.UTF-8
+.endif
+
 USERADD?=	/usr/sbin/useradd
 GROUPADD?=	/usr/sbin/groupadd
 
@@ -26,20 +35,26 @@ EXPORT_SYMBOLS_LDFLAGS?=-Wl,--export-dynamic
 MOTIF_TYPE_DEFAULT?=	motif	# default 2.0 compatible libs type
 NOLOGIN?=		/sbin/nologin
 # This must be lazy and using :? evaluation doesn't work due to a make bugs.
-PKG_TOOLS_BIN_cmd=	if [ -x ${LOCALBASE}/sbin/pkg_info ]; then echo ${LOCALBASE}/sbin; else echo /usr/sbin; fi
-PKG_TOOLS_BIN?=		${PKG_TOOLS_BIN_cmd:sh}
+NATIVE_PKG_TOOLS_BIN_cmd=	if [ -x ${TOOLBASE}/sbin/pkg_info ]; then echo ${TOOLBASE}/sbin; else echo /usr/sbin; fi
+NATIVE_PKG_TOOLS_BIN?=		${NATIVE_PKG_TOOLS_BIN_cmd:sh}
+.if ${USE_CROSS_COMPILE:tl} == "yes"
+PKG_TOOLS_BIN=			${CROSS_PKG_TOOLS_BIN:U/usr/sbin}
+.else
+PKG_TOOLS_BIN?=			${NATIVE_PKG_TOOLS_BIN}
+.endif
 ROOT_CMD?=		${SU} - root -c
 ROOT_USER?=		root
 ROOT_GROUP?=	wheel
-ULIMIT_CMD_datasize?=	ulimit -d `ulimit -H -d`
-ULIMIT_CMD_stacksize?=	ulimit -s `ulimit -H -s`
-ULIMIT_CMD_memorysize?=	ulimit -m `ulimit -H -m`
-ULIMIT_CMD_cputime?=	ulimit -t `ulimit -H -t`
+ULIMIT_CMD_virtualsize?=	ulimit -v `ulimit -H -v`
+ULIMIT_CMD_datasize?=		ulimit -d `ulimit -H -d`
+ULIMIT_CMD_stacksize?=		ulimit -s `ulimit -H -s`
+ULIMIT_CMD_memorysize?=		ulimit -m `ulimit -H -m`
+ULIMIT_CMD_cputime?=		ulimit -t `ulimit -H -t`
 
 # Native X11 is only supported on NetBSD-5 and later.
 # On NetBSD-5, native X11 has enough issues that we default
 # to modular.
-.if empty(MACHINE_PLATFORM:MNetBSD-[0-5].*)
+.if ${OPSYS_VERSION} >= 060000
 X11_TYPE?=		native
 .endif
 
@@ -61,26 +76,18 @@ _OPSYS_SYSTEM_RPATH?=		/usr/lib
 _OPSYS_LIB_DIRS?=		/usr/lib
 _OPSYS_INCLUDE_DIRS?=		/usr/include
 
-.if exists(/usr/include/netinet6)
+.if exists(${_CROSS_DESTDIR:U}/usr/include/netinet6)
 _OPSYS_HAS_INET6=	yes	# IPv6 is standard
 .else
 _OPSYS_HAS_INET6=	no	# IPv6 is not standard
 .endif
 _OPSYS_HAS_JAVA=	no	# Java is not standard
 _OPSYS_HAS_MANZ=	yes	# MANZ controls gzipping of man pages
-_OPSYS_HAS_OSSAUDIO=	yes	# libossaudio is available
-_OPSYS_PERL_REQD=		# no base version of perl required
 _OPSYS_PTHREAD_AUTO=	no	# -lpthread needed for pthreads
-_OPSYS_SHLIB_TYPE=	ELF/a.out	# shared lib type
+_OPSYS_SHLIB_TYPE=	ELF	# shared library type
 _PATCH_CAN_BACKUP=	yes	# native patch(1) can make backups
 _PATCH_BACKUP_ARG?=	-V simple --suffix # switch to patch(1) for backup suffix
 _USE_RPATH=		yes	# add rpath to LDFLAGS
-
-# for programs which use dlopen()
-# not necessary since 1.6 (shared libs are linked against libgcc_pic)
-.if !empty(OS_VERSION:M1.5*)
-LINK_ALL_LIBGCC_HACK=	-Wl,--whole-archive -lgcc -Wl,--no-whole-archive
-.endif
 
 _STRIPFLAG_CC?=		${_INSTALL_UNSTRIPPED:D:U-s}	# cc(1) option to strip
 _STRIPFLAG_INSTALL?=	${_INSTALL_UNSTRIPPED:D:U-s}	# install(1) option to strip
@@ -110,44 +117,126 @@ DEFAULT_SERIAL_DEVICE?=	/dev/null
 SERIAL_DEVICES?=	/dev/null
 .endif
 
-# Add -mieee to CFLAGS and FFLAGS for NetBSD->=1.5V-alpha
-.for __tmp__ in 1.5[V-Z] 1.5[A-Z][A-Z]* 1.[6-9]* [2-9].*
-.  if ${MACHINE_PLATFORM:MNetBSD-${__tmp__}-alpha} != ""
+.if (${MACHINE_ARCH} == alpha)
 CFLAGS+=	-mieee
 FFLAGS+=	-mieee
-.  endif	# MACHINE_PLATFORM
-.endfor		# __tmp__
+.endif
+
+# check for posix_spawn(3) support, added in NetBSD-6.0
+.if exists(${_CROSS_DESTDIR:U}/usr/include/spawn.h)
+OPSYS_HAS_POSIX_SPAWN=	# defined
+.endif
 
 # check for kqueue(2) support, added in NetBSD-1.6J
-.if exists(/usr/include/sys/event.h)
-PKG_HAVE_KQUEUE=	# defined
+.if exists(${_CROSS_DESTDIR:U}/usr/include/sys/event.h)
+OPSYS_HAS_KQUEUE=	# defined
+.endif
+
+# check for eventfd(2) support, added in NetBSD-9.99.x
+.if exists(${_CROSS_DESTDIR:U}/usr/include/sys/eventfd.h)
+OPSYS_HAS_EVENTFD=	# defined
+.endif
+
+# check for timerfd(2) support, added in NetBSD-9.99.x
+.if exists(${_CROSS_DESTDIR:U}/usr/include/sys/timerfd.h)
+OPSYS_HAS_TIMERFD=	# defined
+.endif
+
+# check for epoll(2) support, added in NetBSD-10.99.x
+.if exists(${_CROSS_DESTDIR:U}/usr/include/sys/epoll.h)
+OPSYS_HAS_EPOLL=	# defined
+.endif
+
+# CIRCLEQ support was removed in NetBSD 10 - some packages still
+# require it and need a shipped header.
+.if ${OPSYS_VERSION} < 099973
+OPSYS_HAS_CIRCLEQ=	# defined
 .endif
 
 # Register support for FORTIFY (with GCC)
+# Disable on older versions, see:
+# http://mail-index.netbsd.org/pkgsrc-users/2017/08/07/msg025435.html
+.if ${OPSYS_VERSION} >= 070000
 _OPSYS_SUPPORTS_FORTIFY=yes
+.endif
 
 # Register support for PIE on supported architectures (with GCC)
 .if (${MACHINE_ARCH} == "i386") || \
-    (${MACHINE_ARCH} == "x86_64")
+    (${MACHINE_ARCH} == "x86_64") || \
+    (${MACHINE_ARCH} == "aarch64") || \
+    (${MACHINE_ARCH} == "aarch64eb") || \
+    (${MACHINE_ARCH} == "sparc64") || \
+    (${MACHINE_ARCH} == "m68k") || \
+    (!empty(MACHINE_ARCH:Mearm*)) || \
+    (!empty(MACHINE_ARCH:Mmips*))
 _OPSYS_SUPPORTS_MKPIE=	yes
 .endif
 
-# Register support for RELRO on supported architectures (with GCC)
+.if (${MACHINE_ARCH} == "i386" || \
+    ${MACHINE_ARCH} == "x86_64") && \
+    ${OPSYS_VERSION} >= 090000
+OPSYS_HAS_STATIC_PIE=	# defined
+.endif
+
+# Register support for RELRO on supported architectures
 .if (${MACHINE_ARCH} == "i386") || \
-    (${MACHINE_ARCH} == "x86_64")
+    (${MACHINE_ARCH} == "x86_64") || \
+    (${MACHINE_ARCH} == "aarch64") || \
+    (${MACHINE_ARCH} == "aarch64eb") || \
+    (${MACHINE_ARCH} == "powerpc") || \
+    (${MACHINE_ARCH} == "sparc64") || \
+    (${MACHINE_ARCH:Mmips64*}) || (${MACHINE_ARCH:Mmipsn64*})
 _OPSYS_SUPPORTS_RELRO=	yes
 .endif
+
+# Register support for REPRO (with GCC)
+_OPSYS_SUPPORTS_MKREPRO=	yes
 
 # Register support for SSP on most architectures (with GCC)
 .if (${MACHINE_ARCH} != "alpha") && \
     (${MACHINE_ARCH} != "hppa") && \
-    (${MACHINE_ARCH} != "ia64") && \
-    (${MACHINE_ARCH} != "mips")
+    (${MACHINE_ARCH} != "ia64")
 _OPSYS_SUPPORTS_SSP=	yes
 .endif
 
-_OPSYS_CAN_CHECK_SHLIBS=	yes # use readelf in check/bsd.check-vars.mk
+# Register support for stack check on supported architectures (with GCC)
+.if (${MACHINE_ARCH} == "i386") || \
+    (${MACHINE_ARCH} == "x86_64")
+_OPSYS_SUPPORTS_STACK_CHECK=	yes
+.endif
+
+.if !defined(PKG_DBDIR) && exists(/var/db/pkg)
+PKG_DBDIR_ERROR=	Compatibility pkgdb location exists, but PKG_DBDIR not specified. \
+			This may cause unexpected issues. To avoid problems, add \
+			PKG_DBDIR=/var/db/pkg to /etc/mk.conf.
+.endif
+
+.if exists(/usr/bin/ctfconvert)
+_OPSYS_SUPPORTS_CTF=		yes # Compact Type Format conversion.
+.endif
+_OPSYS_SUPPORTS_CWRAPPERS=	yes
+_OPSYS_SUPPORTS_MKTOOLS=	yes
+
+# use readelf in check/bsd.check-vars.mk
+_OPSYS_CAN_CHECK_RELRO=		yes
+_OPSYS_CAN_CHECK_SHLIBS=	yes
+_OPSYS_CAN_CHECK_SSP=		no  # only supports libssp at this time
 
 # check for maximum command line length and set it in configure's environment,
 # to avoid a test required by the libtool script that takes forever.
 _OPSYS_MAX_CMDLEN_CMD=	/sbin/sysctl -n kern.argmax
+
+# Comes with a native heimdal implementation
+KRB5_DEFAULT?=		heimdal
+
+# ABI selection.  (XXX Can we do this in terms of ${ABI} instead of
+# ${MACHINE_ARCH} vs ${HOST_MACHINE_ARCH} (uname -m)?  Complication is
+# I don't know how to get the value of ${ABI} that ld is configured for
+# by default.)
+_OPSYS_LDEMUL.i386=		elf_i386
+
+.if ${MACHINE_ARCH} != ${HOST_MACHINE_ARCH} && \
+    defined(_OPSYS_LDEMUL.${MACHINE_ARCH})
+_WRAP_EXTRA_ARGS.LD+=	-m ${_OPSYS_LDEMUL.${MACHINE_ARCH}}
+CWRAPPERS_APPEND.ld+=	-m ${_OPSYS_LDEMUL.${MACHINE_ARCH}}
+.endif

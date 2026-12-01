@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2016/06/11 18:55:07 wiz Exp $
+$NetBSD: distinfo,v 1.9 2025/08/06 14:53:59 ryoon Exp $
 
-SHA1 (sourcecodepro-fonts-1.030/1.030R-it.tar.gz) = d266fb8cc558a85d76432ee0731144fade7b4be1
-RMD160 (sourcecodepro-fonts-1.030/1.030R-it.tar.gz) = fdcd19b5276887cb95b1688ac4daf582e0347195
-SHA512 (sourcecodepro-fonts-1.030/1.030R-it.tar.gz) = 0fdc27dbe99a19b85f1913fc256db51ae8776b0d5602a3a3efdef5e5ad4a15fd619c45600f6c6fd5a891de5e7b06f8f0588e2c56c5ccd1e03c26ce1801b4094b
-Size (sourcecodepro-fonts-1.030/1.030R-it.tar.gz) = 7682204 bytes
+BLAKE2s (OTF-source-code-pro-2.042R-u_1.062R-i.zip) = 1845169057b569cd199b29a2105c05081aa8de86e7146c4d97c9382d424f47aa
+SHA512 (OTF-source-code-pro-2.042R-u_1.062R-i.zip) = a961c607557f727ae1099d741318eac49bd177009faca4ff843da86075c2403ccb72fa633050edf86dccd014a7aaa8348260b2af36a7b5e964b1be7b9dabe3d6
+Size (OTF-source-code-pro-2.042R-u_1.062R-i.zip) = 1152928 bytes

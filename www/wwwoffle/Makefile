@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.83 2016/09/19 13:04:29 wiz Exp $
+# $NetBSD: Makefile,v 1.113 2026/05/14 16:42:24 ryoon Exp $
 
 DISTNAME=	wwwoffle-2.9j
-PKGREVISION=	1
+PKGREVISION=	26
 CATEGORIES=	www
-MASTER_SITES=   http://www.gedanken.org.uk/software/wwwoffle/download/
+MASTER_SITES=	https://www.gedanken.org.uk/software/wwwoffle/download/
 EXTRACT_SUFX=	.tgz
 
-MAINTAINER=     ginger@email.su
+MAINTAINER=	ginger@email.su
 HOMEPAGE=	http://www.gedanken.org.uk/software/wwwoffle
 LICENSE=	gnu-gpl-v2
 COMMENT=	WWW proxy with support for offline browsing
@@ -15,8 +15,12 @@ USE_TOOLS+=	gmake gzip perl tar lex
 GNU_CONFIGURE=	yes
 BUILD_DEFS+=	VARBASE
 
-CONFIGURE_ARGS+= --with-confdir=${PKG_SYSCONFDIR:Q}
-CONFIGURE_ARGS+= --with-spooldir=${VARBASE}/wwwoffle
+CONFIGURE_ARGS+=	--with-confdir=${PKG_SYSCONFDIR:Q}
+CONFIGURE_ARGS+=	--with-spooldir=${VARBASE}/wwwoffle
+
+LDFLAGS.SunOS+=	-lnsl
+
+CHECK_PORTABILITY_SKIP+=	configure.in
 
 PKG_SYSCONFSUBDIR=	wwwoffle
 CONF_FILES+=		${PREFIX}/share/examples/wwwoffle/wwwoffle.conf ${PKG_SYSCONFDIR}/wwwoffle.conf
@@ -32,7 +36,7 @@ SUBST_STAGE.fix-paths=		pre-configure
 SUBST_MESSAGE.fix-paths=	Fixing absolute paths.
 SUBST_FILES.fix-paths=		cache/search/namazu/scripts/wwwoffle-namazu
 SUBST_FILES.fix-paths+=		cache/search/hyperestraier/scripts/wwwoffle-estseek
-SUBST_SED.fix-paths=		-e 's,@PREFIX@,${PREFIX},g'
+SUBST_VARS.fix-paths=		PREFIX
 
 .include "options.mk"
 

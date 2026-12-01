@@ -1,34 +1,40 @@
-# $NetBSD: Makefile,v 1.16 2012/09/11 23:04:25 asau Exp $
+# $NetBSD: Makefile,v 1.20 2026/08/04 20:29:07 wiz Exp $
 
 DISTNAME=	otter-3.0.6
+PKGREVISION=	2
 CATEGORIES=	math
-MASTER_SITES=	ftp://info.mcs.anl.gov/pub/Otter/
+MASTER_SITES=	https://www.cs.unm.edu/~mccune/otter/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www-unix.mcs.anl.gov/AR/otter/
+HOMEPAGE=	https://www.cs.unm.edu/~mccune/otter/
 COMMENT=	Automated Deduction System
+LICENSE=	public-domain
 
+BUILD_DIRS=	source
 BUILD_TARGET=	otter
-WRKSRC=		${WRKDIR}/${PKGNAME_NOREV}/source
 
-INSTALLATION_DIRS=	bin
+AUTO_MKDIRS=	yes
 
 do-install:
-	${INSTALL_PROGRAM} ${WRKSRC}/otter ${DESTDIR}${PREFIX}/bin
-	${INSTALL_DATA_DIR} ${DESTDIR}${PREFIX}/share/examples/otter
-	${INSTALL_DATA_DIR} ${DESTDIR}${PREFIX}/share/doc/otter
-	cd ${WRKDIR}/${PKGNAME_NOREV} && ${INSTALL_DATA} Announce Changelog \
+	${INSTALL_PROGRAM} ${WRKSRC}/source/otter ${DESTDIR}${PREFIX}/bin
+	cd ${WRKSRC} && ${INSTALL_DATA} Announce Changelog		\
 		Copying README* ${DESTDIR}${PREFIX}/share/doc/otter
 	for d in auto fringe ivy kalman misc program split wos;	do	\
 	${INSTALL_DATA_DIR} ${DESTDIR}${PREFIX}/share/examples/otter/$$d;\
-	${INSTALL_DATA} ${WRKDIR}/${PKGNAME_NOREV}/examples/$$d/*	\
+	${INSTALL_DATA} ${WRKSRC}/examples/$$d/*			\
 		${DESTDIR}${PREFIX}/share/examples/otter/$$d;		\
 	done
-	cd ${WRKDIR}/${PKGNAME_NOREV}/examples && ${INSTALL_SCRIPT} Run_all \
+	cd ${WRKSRC}/examples && ${INSTALL_DATA} Run_all \
 		objects	summary ${DESTDIR}${PREFIX}/share/examples/otter
-	${INSTALL_DATA} ${WRKDIR}/${PKGNAME_NOREV}/examples/README 	\
+	${INSTALL_DATA} ${WRKSRC}/examples/README 			\
 		${DESTDIR}${PREFIX}/share/examples/otter
-	${INSTALL_DATA} ${WRKDIR}/${PKGNAME_NOREV}/document/* 		\
+	${INSTALL_DATA} ${WRKSRC}/document/* 				\
 		${DESTDIR}${PREFIX}/share/doc/otter
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../mk/bsd.pkg.mk"

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.3 2015/11/04 01:02:55 agc Exp $
+$NetBSD: distinfo,v 1.7 2024/02/17 01:40:11 markd Exp $
 
-SHA1 (tex-ucs-35853/ucs.doc.tar.xz) = a603a928cf3372dd11a8031a0c1f44953223e084
-RMD160 (tex-ucs-35853/ucs.doc.tar.xz) = 8ea1ed0b62b577517cb7a6f65c6c1b49c58b290e
-SHA512 (tex-ucs-35853/ucs.doc.tar.xz) = ce306274b1a21960b3e6505172d0f0b5163ac0b273a29d1cf44884472f4aa6b3b17ee448f69a13f8418a95743059228f9bbd8eab992bc1ed236d656bae7dd99e
-Size (tex-ucs-35853/ucs.doc.tar.xz) = 903064 bytes
+BLAKE2s (ucs.doc.r68759.tar.xz) = 82a39baeb2bbd2e0442829a890381b2ab242c04e7c5504ef345aafe4041bfc54
+SHA512 (ucs.doc.r68759.tar.xz) = 95dede76d97d0dce6cdaeb0acd128e89c2e98383e633925b40433c0d4e0e342fc3df94603f17370fb56b88c40effb99eacc4310e4de4231232a2be6892adbe87
+Size (ucs.doc.r68759.tar.xz) = 1251668 bytes

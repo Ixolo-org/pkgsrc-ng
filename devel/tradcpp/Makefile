@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.10 2016/09/04 21:21:35 dholland Exp $
+# $NetBSD: Makefile,v 1.14 2020/01/18 23:30:43 rillig Exp $
 #
 
-DISTNAME=	tradcpp-0.5.2
+DISTNAME=	tradcpp-0.5.3
 CATEGORIES=	devel
 MASTER_SITES=	http://ftp.NetBSD.org/pub/NetBSD/misc/dholland/
 
 MAINTAINER=	dholland@NetBSD.org
-#HOMEPAGE=	http://www.netbsd.org/~dholland/tradcpp/ (not yet)
+HOMEPAGE=	https://www.NetBSD.org/~dholland/tradcpp/
 COMMENT=	Traditional (K&R-style) C preprocessor
 LICENSE=	modified-bsd
 

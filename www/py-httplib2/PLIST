@@ -1,15 +1,25 @@
-@comment $NetBSD: PLIST,v 1.4 2014/06/08 23:26:35 rodent Exp $
-${PYSITELIB}/${EGG_INFODIR}/PKG-INFO
-${PYSITELIB}/${EGG_INFODIR}/SOURCES.txt
-${PYSITELIB}/${EGG_INFODIR}/dependency_links.txt
-${PYSITELIB}/${EGG_INFODIR}/top_level.txt
+@comment $NetBSD: PLIST,v 1.10 2026/06/26 12:34:20 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
 ${PYSITELIB}/httplib2/__init__.py
 ${PYSITELIB}/httplib2/__init__.pyc
 ${PYSITELIB}/httplib2/__init__.pyo
+${PYSITELIB}/httplib2/auth.py
+${PYSITELIB}/httplib2/auth.pyc
+${PYSITELIB}/httplib2/auth.pyo
 ${PYSITELIB}/httplib2/cacerts.txt
+${PYSITELIB}/httplib2/certs.py
+${PYSITELIB}/httplib2/certs.pyc
+${PYSITELIB}/httplib2/certs.pyo
+${PYSITELIB}/httplib2/decode.py
+${PYSITELIB}/httplib2/decode.pyc
+${PYSITELIB}/httplib2/decode.pyo
+${PYSITELIB}/httplib2/error.py
+${PYSITELIB}/httplib2/error.pyc
+${PYSITELIB}/httplib2/error.pyo
 ${PYSITELIB}/httplib2/iri2uri.py
 ${PYSITELIB}/httplib2/iri2uri.pyc
 ${PYSITELIB}/httplib2/iri2uri.pyo
-${PLIST.py2x}${PYSITELIB}/httplib2/socks.py
-${PLIST.py2x}${PYSITELIB}/httplib2/socks.pyc
-${PLIST.py2x}${PYSITELIB}/httplib2/socks.pyo

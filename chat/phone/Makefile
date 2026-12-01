@@ -1,7 +1,7 @@
-# $NetBSD: Makefile,v 1.7 2016/02/25 11:28:58 jperkin Exp $
+# $NetBSD: Makefile,v 1.9 2021/05/15 11:55:45 nia Exp $
 
 DISTNAME=	phone-2.0
-PKGREVISION=	3
+PKGREVISION=	4
 CATEGORIES=	chat
 MASTER_SITES=	ftp://ftp.astron.com/pub/phone/
 DIST_SUBDIR=	phone-2.0nb1
@@ -23,4 +23,5 @@ post-install:
 	${INSTALL_MAN} ${WRKSRC}/phone.1 \
 		${DESTDIR}${PREFIX}/${PKGMANDIR}/man1/phone.1
 
+.include "../../mk/curses.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

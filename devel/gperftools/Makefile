@@ -1,40 +1,39 @@
-# $NetBSD: Makefile,v 1.5 2016/07/09 06:38:08 wiz Exp $
+# $NetBSD: Makefile,v 1.30 2026/03/07 11:33:44 adam Exp $
 
-DISTNAME=	gperftools-2.4
-PKGREVISION=	2
+DISTNAME=	gperftools-2.18.1
 CATEGORIES=	devel
-MASTER_SITES=	https://googledrive.com/host/0B6NtGsLhIcf7MWxMMF9JdTN3UVk/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=gperftools/}
+GITHUB_RELEASE=	${DISTNAME}
 
 MAINTAINER=	cheusov@NetBSD.org
-HOMEPAGE=	https://code.google.com/p/gperftools/
+HOMEPAGE=	https://github.com/gperftools/gperftools
 COMMENT=	Fast, multi-threaded malloc() and nifty performance analysis tools
 LICENSE=	modified-bsd
 
-USE_TOOLS+=		perl:run
-REPLACE_PERL=		src/pprof
-
-GNU_CONFIGURE=		yes
-USE_LIBTOOL=		yes
+USE_CXX_FEATURES=	c++17
 USE_LANGUAGES=		c c++
+USE_LIBTOOL=		yes
+USE_TOOLS+=		gmake perl:run
+GNU_CONFIGURE=		yes
+TEST_TARGET=		check
 
-CONFIGURE_ARGS+=	--enable-frame-pointers # per README
-
+# for backtrace()
 .include "../../mk/bsd.prefs.mk"
-
-.if ${OPSYS} == "Darwin"
-post-install:
-	${INSTALL_DATA} ${WRKSRC}/doc/heap_checker.html ${DESTDIR}${PREFIX}/share/doc/${PKGNAME}/heap_checker.html
+.if (${OPSYS} == "NetBSD" || ${OPSYS} == "FreeBSD") && exists(/usr/include/execinfo.h)
+LIBS+=			-lexecinfo
+CONFIGURE_ARGS+=	--enable-stacktrace-via-backtrace
 .endif
 
-# http://code.google.com/p/gperftools/issues/detail?id=609
+# Don't look for asciidoctor
+CONFIGURE_ENV+=		ac_cv_path_ASCIIDOCTOR=""
 
-PKGCONFIG_OVERRIDE=	libprofiler.pc
-PKGCONFIG_OVERRIDE+=	libtcmalloc.pc
-PKGCONFIG_OVERRIDE+=	libtcmalloc_debug.pc
-PKGCONFIG_OVERRIDE+=	libtcmalloc_minimal.pc
-PKGCONFIG_OVERRIDE+=	libtcmalloc_minimal_debug.pc
+PKGCONFIG_OVERRIDE=		libprofiler.pc
+PKGCONFIG_OVERRIDE+=		libtcmalloc.pc
+PKGCONFIG_OVERRIDE+=		libtcmalloc_debug.pc
+PKGCONFIG_OVERRIDE+=		libtcmalloc_minimal.pc
+PKGCONFIG_OVERRIDE+=		libtcmalloc_minimal_debug.pc
 PKGCONFIG_OVERRIDE_STAGE=	post-build
 
-TEST_TARGET=		check
+REPLACE_PERL=		src/pprof
 
 .include "../../mk/bsd.pkg.mk"

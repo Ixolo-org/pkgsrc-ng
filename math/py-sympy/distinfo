@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.10 2016/08/16 04:08:31 maya Exp $
+$NetBSD: distinfo,v 1.29 2025/04/28 20:52:47 adam Exp $
 
-SHA1 (sympy-1.0.tar.gz) = 370707a29cda59b696433107d44048dfa3ebafcd
-RMD160 (sympy-1.0.tar.gz) = f94b86a9de7c4262ed0016b51409d4c2695c157b
-SHA512 (sympy-1.0.tar.gz) = 977db6e9bc6a5918cceb255981a57e85e7060c0922aefd2968b004d25d704e25a5cb5bbe09eb387e8695581e23e2825d9c40310068fe25ece7e9c23037a21f39
-Size (sympy-1.0.tar.gz) = 4281528 bytes
+BLAKE2s (sympy-1.14.0.tar.gz) = 48e5e6343abdc1d86460d6386fdd62972b90372d911597bf6fb2a5f9fc8ed6fe
+SHA512 (sympy-1.14.0.tar.gz) = 9960cb0e59526e9c56bd7a2d8efe36edb89d4d9d44dab3752cceca8972b8b4b63d89d688f79e5516a5f01d88632a5a34902caaeb331286b77618f8a60ffa3607
+Size (sympy-1.14.0.tar.gz) = 7793921 bytes

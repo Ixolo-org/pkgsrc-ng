@@ -1,27 +1,24 @@
-# $NetBSD: Makefile,v 1.8 2016/08/17 16:00:01 jaapb Exp $
+# $NetBSD: Makefile,v 1.26 2026/03/01 12:38:28 gdt Exp $
 
-GITHUB_PROJECT=	ppx_deriving
-DISTNAME=	${GITHUB_PROJECT}-4.0
+DISTNAME=	${GITHUB_PROJECT}-5.2.1
 PKGNAME=	ocaml-${DISTNAME}
+PKGREVISION=	2
 CATEGORIES=	devel
-MASTER_SITES=	${MASTER_SITE_GITHUB:=whitequark/}
+MASTER_SITES=	${MASTER_SITE_GITHUB:=ocaml-ppx/}
+GITHUB_PROJECT=	ppx_deriving
 GITHUB_TAG=	v${PKGVERSION_NOREV}
 
-MAINTAINER=	jaapb@NetBSD.org
-HOMEPAGE=	https://github.com/whitequark/ppx_deriving/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://github.com/ocaml-ppx/ppx_deriving/
 COMMENT=	Type-driven code generation for OCaml
 LICENSE=	mit
 
-DEPENDS+=	ocaml-ppx_tools-[0-9]*:../../devel/ocaml-ppx_tools
-
 USE_LANGUAGES=	c
-USE_TOOLS+=	gmake
-OCAML_USE_FINDLIB=	yes
-
-BUILD_TARGET=	build
+OCAML_USE_DUNE=	yes
 
 .include "../../devel/ocaml-cppo/buildlink3.mk"
+.include "../../devel/ocaml-ppx_derivers/buildlink3.mk"
+.include "../../devel/ocaml-ppxlib/buildlink3.mk"
 .include "../../devel/ocaml-result/buildlink3.mk"
-.include "../../devel/ocamlbuild/buildlink3.mk"
-.include "../../mk/ocaml.mk"
+.include "../../lang/ocaml/ocaml.mk"
 .include "../../mk/bsd.pkg.mk"

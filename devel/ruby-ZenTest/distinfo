@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2024/07/14 07:18:27 taca Exp $
+
+BLAKE2s (ZenTest-4.12.2.gem) = 13a5c1de2be7a2dbd42d3101c1a1b1fde79ce7e2d8a15e08ed87ce71aefba847
+SHA512 (ZenTest-4.12.2.gem) = aef529bde3304dc1d1070d5ced7b1de47822aea30471006659b1a1cca2429cab38f2624fea3c95c453fd850a973e516fb2bc065960539f21d66b5d628660e578
+Size (ZenTest-4.12.2.gem) = 48128 bytes

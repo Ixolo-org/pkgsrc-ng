@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/02 23:31:38 agc Exp $
+$NetBSD: distinfo,v 1.7 2024/12/05 08:00:25 wiz Exp $
 
-SHA1 (oclock-1.0.3.tar.bz2) = 1aa05864019a55610aca5471c5206858dde9a34a
-RMD160 (oclock-1.0.3.tar.bz2) = 5ea50b4b0b56bd66fb74bd29130981b64e5b9095
-SHA512 (oclock-1.0.3.tar.bz2) = 438e92c3ce79c4147dac687c7310f86e0839bff975eed9f19a75c0979e4d26f782a53af930dedc7c42b1f9ad5a37e853e3f10da0ab63d30526c0a23152825a62
-Size (oclock-1.0.3.tar.bz2) = 122758 bytes
+BLAKE2s (oclock-1.0.6.tar.xz) = 8dd7df5e60003c2c96d215c5190c0d172ccbff89e5092c88801896e990c5c9b4
+SHA512 (oclock-1.0.6.tar.xz) = 02d062745356ad09e2c5ef22c41f2f5c271e756c6a78cac78d459fdf8e4b107f4f8df1a657e16ecc3ae0c1801c2a913396133ba0628685c9ea4fe359c0d7dcc3
+Size (oclock-1.0.6.tar.xz) = 129580 bytes

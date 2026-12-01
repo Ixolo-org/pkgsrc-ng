@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.3 2025/02/07 09:48:20 adam Exp $
+
+BLAKE2s (wtforms_sqlalchemy-0.4.2.tar.gz) = 9ed0d80c124fd250276c5cb373875b295c8e7d1c9e7e468f6811d02010119f47
+SHA512 (wtforms_sqlalchemy-0.4.2.tar.gz) = 8e180ee6f013d2e1b36b2f3fdbc83650bb9ffc0520a1c38e03b7c2c95b0e17d73580c29a322a768c327c7168f4d01fa615a1d752fcb780cce6be0be8d6b1c950
+Size (wtforms_sqlalchemy-0.4.2.tar.gz) = 17412 bytes

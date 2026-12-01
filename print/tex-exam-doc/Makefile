@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.5 2015/06/14 12:50:02 markd Exp $
+# $NetBSD: Makefile,v 1.10 2024/02/03 04:50:36 markd Exp $
 
 DISTNAME=	exam.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-2.5
-TEXLIVE_REV=	37279
+PKGNAME=	tex-${DISTNAME:S/./-/}-2.704
+TEXLIVE_REV=	67600
 
 MAINTAINER=	minskim@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/exam
+HOMEPAGE=	https://ctan.org/pkg/exam
 COMMENT=	Documentation for tex-exam
 LICENSE=	lppl-1.3c
 

@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.10 2016/06/08 19:25:16 wiz Exp $
+# $NetBSD: Makefile,v 1.21 2026/07/16 19:06:18 wiz Exp $
 
 DISTNAME=	Template-Plugin-Clickable-0.06
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	7
+PKGREVISION=	17
 CATEGORIES=	www perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Template/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Template-Plugin-Clickable/
+HOMEPAGE=	https://metacpan.org/release/Template-Plugin-Clickable
 COMMENT=	TT2 plugin to make URLs clickable in HTML
 LICENSE=	${PERL5_LICENSE}
 

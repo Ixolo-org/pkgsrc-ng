@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 20:44:45 agc Exp $
+$NetBSD: distinfo,v 1.5 2023/04/08 06:08:16 markd Exp $
 
-SHA1 (tex-belleek-18651/belleek.tar.xz) = 53ec4c34315e82de8198fa7796c4ccdb917587de
-RMD160 (tex-belleek-18651/belleek.tar.xz) = 8b79ee16c30be685ac79be985a5074b837a60a3e
-SHA512 (tex-belleek-18651/belleek.tar.xz) = c176cef5c70a600d55a173ca22bec603bb6166bad33298605e10d3ca054dcf09da470fdbe0cc6a80ee64660b87a53c755058c38c7e05618ee268f4033f826a90
-Size (tex-belleek-18651/belleek.tar.xz) = 83260 bytes
+BLAKE2s (belleek.r66115.tar.xz) = 9e00a5a527c5928b3e54b1c940a2563368f84ae9faa022604e98bd89f22dff84
+SHA512 (belleek.r66115.tar.xz) = 4ae91c01e67fcefd46da99d6bc8379b3829e4e0e88f512f36bfc9743d075090d0c26d0eef11dde5125b344e85ccc3c5a31569f3a1078d00d364ea80120bec30d
+Size (belleek.r66115.tar.xz) = 83256 bytes

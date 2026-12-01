@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.85 2016/07/09 06:38:50 wiz Exp $
+# $NetBSD: Makefile,v 1.92 2022/06/28 11:35:28 wiz Exp $
 
 DISTNAME=	gv-3.7.4
-PKGREVISION=	7
+PKGREVISION=	12
 CATEGORIES=	print
 MASTER_SITES=	${MASTER_SITE_GNU:=gv/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.gnu.org/software/gv/
+HOMEPAGE=	https://www.gnu.org/software/gv/
 COMMENT=	PostScript and PDF previewer
 LICENSE=	gnu-gpl-v3
 
@@ -22,6 +22,17 @@ XAW_TYPE?=		3d
 .include "../../mk/bsd.prefs.mk"
 .if ${XAW_TYPE} == "standard"
 XAW_TYPE=		3d
+.endif
+
+.if ${XAW_TYPE} == "neXtaw"
+# The original configure links against Xaw3d, not Xaw.
+BUILDLINK_TRANSFORM+=	l:Xaw3d:neXtaw
+SUBST_CLASSES+=		gvnextaw
+SUBST_MESSAGE.gvnextaw=	Patching gv to use neXtaw
+SUBST_STAGE.gvnextaw=	pre-configure
+SUBST_FILES.gvnextaw=	configure
+SUBST_FILES.gvnextaw+=	src/paths.h
+SUBST_SED.gvnextaw=	-e 's,<X11/Xaw3d/,<X11/neXtaw/,g'
 .endif
 
 # Solaris-2.{8,9}/sparc are missing setenv() and unsetenv()

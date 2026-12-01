@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.3 2015/05/06 09:03:22 wiz Exp $
+# $NetBSD: Makefile,v 1.8 2022/04/09 03:14:52 markd Exp $
 
 DISTNAME=	skak
-PKGNAME=	tex-${DISTNAME}-1.5.2
-TEXLIVE_REV=	32758
+PKGNAME=	tex-${DISTNAME}-1.5.3.61719
+TEXLIVE_REV=	61719
 
 MAINTAINER=	minskim@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/skak
+HOMEPAGE=	https://ctan.org/pkg/skak
 COMMENT=	LaTeX fonts and macros for typesetting chess games
 LICENSE=	lppl-1.3c
 

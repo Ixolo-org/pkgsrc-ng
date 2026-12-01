@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.22 2013/06/06 12:55:10 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.27 2026/02/17 08:07:22 wiz Exp $
 
 DISTNAME=	wmi-10
-PKGREVISION=	6
+PKGREVISION=	10
 CATEGORIES=	wm
 MASTER_SITES=	http://www.suckless.org/download/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://wmi.suckless.org/
+HOMEPAGE=	https://oldgit.suckless.org/wmi/
 COMMENT=	Minimalist, flexible and highly customizable window manager
 
 USE_LANGUAGES=	c c++

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.13 2026/06/07 21:55:07 mef Exp $
+
+BLAKE2s (R/callr_3.8.0.tar.gz) = 0b61758015fc6802b58ed3bc4de1672e7f91ef28725543865913cfdc59bdf35e
+SHA512 (R/callr_3.8.0.tar.gz) = 0c86b7787189f58d12daef6bec0a3166dfb89bb211763ef21db43ec9cf3ac29fbf06f75f2b372432753e0182a07c53d9b0edabc4412656ec3a33b2d2c6ebdd13
+Size (R/callr_3.8.0.tar.gz) = 113258 bytes

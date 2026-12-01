@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 23:33:29 agc Exp $
+$NetBSD: distinfo,v 1.10 2026/09/15 10:06:24 wiz Exp $
 
-SHA1 (R/minqa_1.2.4.tar.gz) = 1f61420fc334a73a079d6b2b8c39c552826ca7d5
-RMD160 (R/minqa_1.2.4.tar.gz) = 347f9881f10d0136379235b5e75d32f892e6e40b
-SHA512 (R/minqa_1.2.4.tar.gz) = 1f21e661b6bb8bad5074d2ac579ec0fa031a149c52dc22bc5d73927bfc71ac9bfbf73b01730288f5f4a9930aca53e838e028772996b2860a4f5578a151f61967
-Size (R/minqa_1.2.4.tar.gz) = 53548 bytes
+BLAKE2s (R/minqa_1.2.8.tar.gz) = 8230b005cfe3f548588b5d2ae546ec16c75a9814e81df2ec1ef3845c444ebd38
+SHA512 (R/minqa_1.2.8.tar.gz) = e26ab71455b4f2b2de443cc4545b556ba88124d1b4057fbd58d123a305df9625149064df6c3ff60e6122ae60b2b70282c4df903c6a00ce719f5949fd89bd48f4
+Size (R/minqa_1.2.8.tar.gz) = 54644 bytes

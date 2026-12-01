@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2026/04/20 12:35:00 adam Exp $
+
+BLAKE2s (md4c-0.5.3.tar.gz) = 2908609b5e7d601f11fe476f4470d584670ddf0783f96ac2724e54f7ce41d935
+SHA512 (md4c-0.5.3.tar.gz) = 213d6b9fbad24b2bfb4fa0a8124cb4c20861da2cb57790882aa0e5ff8c18903450f1d9ffdbcc0547debd103137777059f27a526cd818294f698b5ffdbfe7fbcb
+Size (md4c-0.5.3.tar.gz) = 244633 bytes

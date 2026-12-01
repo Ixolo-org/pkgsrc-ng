@@ -1,10 +1,11 @@
-$NetBSD: patch-Makefile.in,v 1.2 2014/02/04 15:07:46 wiz Exp $
+$NetBSD: patch-Makefile.in,v 1.5 2026/02/05 22:29:45 wiz Exp $
 
 Target for misc/gnuls package.
+Install libstdbuf.so as shared object (unstripped on Darwin).
 
---- Makefile.in.orig	2013-12-13 15:20:00.000000000 +0000
+--- Makefile.in.orig	2026-02-04 12:19:53.000000000 +0000
 +++ Makefile.in
-@@ -4395,6 +4395,9 @@ pr_data = \
+@@ -9677,6 +9677,9 @@ all: $(BUILT_SOURCES)
  all: $(BUILT_SOURCES)
  	$(MAKE) $(AM_MAKEFLAGS) all-recursive
  
@@ -12,5 +13,16 @@ Target for misc/gnuls package.
 +	$(MAKE) $(AM_MAKEFLAGS) src/dircolors src/ls man/dircolors.1 man/ls.1
 +
  .SUFFIXES:
- .SUFFIXES: .1 .c .dvi .log .o .obj .pl .pl$(EXEEXT) .ps .sed .sh .sh$(EXEEXT) .sin .trs .x .xpl .xpl$(EXEEXT) .y
+ .SUFFIXES: .1 .c .dvi .log .o .obj .pl .pl$(EXEEXT) .ps .sh .sh$(EXEEXT) .trs .x .y
  am--refresh: Makefile
+@@ -9799,8 +9802,8 @@ install-pkglibexecPROGRAMS: $(pkglibexec_PROGRAMS)
+ 	while read type dir files; do \
+ 	    if test "$$dir" = .; then dir=; else dir=/$$dir; fi; \
+ 	    test -z "$$files" || { \
+-	      echo " $(INSTALL_PROGRAM_ENV) $(INSTALL_PROGRAM) $$files '$(DESTDIR)$(pkglibexecdir)$$dir'"; \
+-	      $(INSTALL_PROGRAM_ENV) $(INSTALL_PROGRAM) $$files "$(DESTDIR)$(pkglibexecdir)$$dir" || exit $$?; \
++	      echo " $(INSTALL_PROGRAM_ENV) ${BSD_INSTALL_LIB} $$files '$(DESTDIR)$(pkglibexecdir)$$dir'"; \
++	      $(INSTALL_PROGRAM_ENV) ${BSD_INSTALL_LIB} $$files "$(DESTDIR)$(pkglibexecdir)$$dir" || exit $$?; \
+ 	    } \
+ 	; done
+ 

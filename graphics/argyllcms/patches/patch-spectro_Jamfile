@@ -1,0 +1,15 @@
+$NetBSD: patch-spectro_Jamfile,v 1.2 2026/02/11 02:41:15 jakllsch Exp $
+
+Try to make linking work on NetBSD
+
+--- spectro/Jamfile.orig	2026-02-09 22:25:23.000000000 +0000
++++ spectro/Jamfile
+@@ -174,7 +174,7 @@ LINKLIBS = libinst libinstapp 
+ 		   ../ccast/libccast $(SSLLIB) ../yajl/libyajl
+            $(TIFFLIB) $(JPEGLIB) $(PNGLIB) $(ZLIB)
+            ../numlib/libui libconv ../numlib/libnum
+-           $(CMMLIBS) ;
++           $(CMMLIBS) libconv ;
+ 
+ if $(USE_USB) = true {
+ 	if $(LIBUSB_IS_DLL) = true {

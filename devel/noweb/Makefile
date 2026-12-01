@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.41 2013/10/30 02:58:19 minskim Exp $
+# $NetBSD: Makefile,v 1.44 2021/04/21 08:29:00 wiz Exp $
 
 DISTNAME=		noweb-2.11b
 PKGREVISION=		1
 CATEGORIES=		devel
-MASTER_SITES=		ftp://www.eecs.harvard.edu/pub/nr/
+MASTER_SITES=		# ftp://www.eecs.harvard.edu/pub/nr/
 EXTRACT_SUFX=		.tgz
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.cs.tufts.edu/~nr/noweb/
+HOMEPAGE=		https://www.cs.tufts.edu/~nr/noweb/
 COMMENT=		Simple, extensible literate-programming tool
 
 DEPENDS+=		icon>=9.3:../../lang/icon
@@ -25,7 +25,7 @@ SUBST_FILES.mktemp+=	src/shell/roff.mm contrib/conrado/d2tex
 SUBST_FILES.mktemp+=	contrib/jobling/correct-refs.nw
 SUBST_FILES.mktemp+=	contrib/norman/htmlgif/pstopbm
 SUBST_SED.mktemp+=	-e 's,@MKTEMP@,${TOOLS_PATH.mktemp},g'
-SUBST_STAGE.mktemp=	post-patch
+SUBST_STAGE.mktemp=	pre-configure
 
 .if ${OPSYS} != "SunOS"
 do-configure:

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.19 2015/11/03 21:34:34 agc Exp $
+$NetBSD: distinfo,v 1.23 2022/12/02 15:42:22 wiz Exp $
 
-SHA1 (veusz-1.21.tar.gz) = 6c970b4ca1f13d4cd0c5ce80e7249077d7092ec0
-RMD160 (veusz-1.21.tar.gz) = 3143c9dbcdd82b07398b4e4b7697c3d8ee65c034
-SHA512 (veusz-1.21.tar.gz) = 1fb061f31f258b2c17f5200c9d25b6aa94c1cf85b675097ab236e6772c87721b3bbe9d655c0ffe698f087e2e116aa371824a58ce380def9beadde37c8e49bf1c
-Size (veusz-1.21.tar.gz) = 1803048 bytes
+BLAKE2s (veusz-3.5.3.tar.gz) = 1382b1c8600a0e373065107a38319a939cfb50ca81c1c573954a9dca1e3d8f52
+SHA512 (veusz-3.5.3.tar.gz) = 26c245640b83a3e6d0d036e942774b15d47dcb4dd2af41025528781f63ecb2ba5357b3eeedcb7a3432bd2b54cce7bca0587f47b6f1208d08532f3a08cab19d32
+Size (veusz-3.5.3.tar.gz) = 3319834 bytes

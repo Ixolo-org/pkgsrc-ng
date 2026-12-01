@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.10 2016/01/07 11:29:17 wiz Exp $
+$NetBSD: distinfo,v 1.24.2.1 2026/10/21 14:59:02 maya Exp $
 
-SHA1 (Mozilla-CA-20160104.tar.gz) = 3f251d0eeb8e8bb3ab1c6baafe7b40245d12a9b3
-RMD160 (Mozilla-CA-20160104.tar.gz) = c8bf3128765c8ae956262e2821c6bfc438f5b01d
-SHA512 (Mozilla-CA-20160104.tar.gz) = 3b416d45ce82d2a0be5f8a3f61506deba48c9208e579e418addb2ff8920599aa4b4ab52f7ff4b8aaf274cf4cf2da8d30f7775f9663c6d9d3aae92f7a1cf6292b
-Size (Mozilla-CA-20160104.tar.gz) = 154435 bytes
+BLAKE2s (Mozilla-CA-20261020.tar.gz) = dfa36ed03e5286cb5af11bdc2f65964e613e9420be81e54eaf4c46d7e7951fb3
+SHA512 (Mozilla-CA-20261020.tar.gz) = a7934fd1c588eb66a618dff0bfb338a9e156f34cf480647d872c2a4b6c5bced57779aeaf2f06cfa9bf42d372d572bd366d7a8b230e9575da465973b77fb2a889
+Size (Mozilla-CA-20261020.tar.gz) = 130089 bytes

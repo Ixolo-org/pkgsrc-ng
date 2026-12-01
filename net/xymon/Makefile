@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.45 2016/03/05 11:29:14 jperkin Exp $
-#
+# $NetBSD: Makefile,v 1.89 2026/09/02 19:04:05 wiz Exp $
 
-DISTNAME=		xymon-4.3.25
-PKGREVISION=		1
+DISTNAME=		xymon-4.3.30
+PKGREVISION=		24
 CATEGORIES=		net
 MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=xymon/}
 
 MAINTAINER=		spz@NetBSD.org
-HOMEPAGE=		http://sourceforge.net/projects/xymon/
+HOMEPAGE=		https://sourceforge.net/projects/xymon/
 COMMENT=		Network services monitor a la Big Brother
 LICENSE=		gnu-gpl-v2
 
@@ -17,8 +16,7 @@ CONFLICTS+=		hobbitmon-[0-9]*
 CONFLICTS+=		hobbitclient-[0-9]*
 
 DEPENDS+=		fping>=2:../../net/fping
-	# xymonclient ought to be the same version as the server, modulo nbN
-DEPENDS+=		xymonclient>=4.3.0b2:../../net/xymonclient
+DEPENDS+=		xymonclient-${PKGVERSION_NOREV}{,nb*}:../../net/xymonclient
 
 HAS_CONFIGURE=		YES
 USE_TOOLS+=		gmake
@@ -91,12 +89,14 @@ MESSAGE_SUBST+=		EXAMPLEDIR=${EXAMPLEDIR}
 MESSAGE_SUBST+=		SECCGIDIR=${SECCGIDIR}
 
 CONFIGURE_ARGS+=	"--server"
+CONFIGURE_ARGS+=	"--caresinclude" "${BUILDLINK_PREFIX.libcares}/include"
+CONFIGURE_ARGS+=	"--careslib" "${BUILDLINK_PREFIX.libcares}/lib"
 CONFIGURE_ARGS+=	"--rrdinclude" "${BUILDLINK_PREFIX.rrdtool}/include"
 CONFIGURE_ARGS+=	"--rrdlib" "${BUILDLINK_PREFIX.rrdtool}/lib"
 CONFIGURE_ARGS+=	"--pngconfig" "${BUILDLINK_PREFIX.png}/bin/libpng-config"
 CONFIGURE_ARGS+=	"--pcreinclude" "${BUILDLINK_PREFIX.pcre}/include"
 CONFIGURE_ARGS+=	"--pcrelib" "${BUILDLINK_PREFIX.pcre}/lib"
-CONFIGURE_ARGS+=	"--fping" "${LOCALBASE}/sbin/fping"
+CONFIGURE_ARGS+=	"--fping" "${PREFIX}/sbin/fping"
 
 CONFIGURE_ENV+=		USEXYMONPING=n
 CONFIGURE_ENV+=		XYMONHOSTNAME=${XYMONSERVERNAME:Q}
@@ -125,7 +125,12 @@ CONFIGURE_ENV+=		MANROOT=${PREFIX}/${PKGMANDIR}/
 SUBST_CLASSES+=		bashpath
 SUBST_FILES.bashpath=	xymond/xymonreports.sh.DIST
 SUBST_SED.bashpath=	-e 's,/bin/bash,'${BASH:Q}','
-SUBST_STAGE.bashpath=	post-patch
+SUBST_STAGE.bashpath=	pre-configure
+
+SUBST_CLASSES+=		vars
+SUBST_STAGE.vars=	pre-configure
+SUBST_FILES.vars=	build/c-ares.sh
+SUBST_VARS.vars=	COMPILER_RPATH_FLAG
 
 USE_TOOLS+=	awk:run		cat:run		cp:run
 USE_TOOLS+=	cut:run		date:run	egrep:run
@@ -135,10 +140,14 @@ USE_TOOLS+=	mv:run		rm:run		sed:run
 USE_TOOLS+=	sort:run	tail:run	touch:run
 USE_TOOLS+=	tr:run		wc:run		bash:run
 
-
 MAKE_DIRS+=		${XYMONTOPDIR}
 MAKE_DIRS+=		${XYMONHOME}
 
+MAKE_DIRS_PERMS+=	${EXAMPLEDIR}/www/help/manpages root wheel 0755
+MAKE_DIRS_PERMS+=	${EXAMPLEDIR}/www/help/manpages/man1 root wheel 0755
+MAKE_DIRS_PERMS+=	${EXAMPLEDIR}/www/help/manpages/man5 root wheel 0755
+MAKE_DIRS_PERMS+=	${EXAMPLEDIR}/www/help/manpages/man7 root wheel 0755
+MAKE_DIRS_PERMS+=	${EXAMPLEDIR}/www/help/manpages/man8 root wheel 0755
 
 OWN_DIRS_PERMS+=	${XYEXTDIR} ${XYMONUSER} ${XYMONGROUP} 0755
 OWN_DIRS_PERMS+=	${XYMONLOGDIR} ${XYMONUSER} ${XYMONGROUP} 0755
@@ -171,15 +180,15 @@ CFILES+=		xymon-apache.conf xymonmenu.cfg xymonserver.cfg
 CONF_FILES_PERMS+=	${EXAMPLEDIR}/${file} ${PKG_SYSCONFDIR.xymon}/${file} ${XYMONUSER} ${XYMONGROUP} 0644
 .endfor
 
-CFILES2=		critical.cfg critical.cfg.bak
+CFILES2=		critical.cfg
 .for file in ${CFILES2}
 CONF_FILES_PERMS+=	${EXAMPLEDIR}/${file} ${PKG_SYSCONFDIR.xymon}/${file} ${XYMONUSER} ${XYMONGROUP} 0664
 .endfor
 
-SECCGIFILES=		ackinfo.sh acknowledge.sh criticaleditor.sh
-SECCGIFILES+=		enadis.sh useradm.sh
+SECCGIFILES=		ackinfo.cgi acknowledge.cgi criticaleditor.cgi
+SECCGIFILES+=		enadis.cgi useradm.cgi
 .for file in ${SECCGIFILES}
-SPECIAL_PERMS+=		${SECCGIDIR}/${file} ${XYMONUSER} ${XYMONGROUP} 0400
+SPECIAL_PERMS+=		${SECCGIDIR}/../${file} ${XYMONUSER} ${XYMONGROUP} 0400
 .endfor
 
 MAKE_ENV+=		MAKE=${MAKE_PROGRAM:Q}
@@ -192,6 +201,8 @@ MAKE_ENV+=		${TOOLS_ENV}
 MENUFILES=		b2t-blue.gif b2t-grey.gif t2b-blue.gif t2b-grey.gif
 MENUFILES+=		xymonmenu-blue.css xymonmenu-grey.css
 
+MANDIRS=		man1 man5 man7 man8
+
 post-patch:
 	${CP} ${WRKSRC}/build/Makefile.FreeBSD \
 	      ${WRKSRC}/build/Makefile.DragonFly
@@ -201,10 +212,20 @@ post-install:
 	chmod 0644 ${DESTDIR}${EXAMPLEDIR}/www/menu/${file}
 .endfor
 
+	chmod 0755 ${DESTDIR}${EXAMPLEDIR}/www/help/manpages
+
+.for dir in ${MANDIRS}
+	chmod 0644 ${DESTDIR}${PREFIX}/${PKGMANDIR}/${dir}/*
+	chmod 0755 ${DESTDIR}${EXAMPLEDIR}/www/help/manpages/${dir}
+	chmod 0644 ${DESTDIR}${EXAMPLEDIR}/www/help/manpages/${dir}/*
+.endfor
+	${RM} ${DESTDIR}${PREFIX}/share/examples/xymon/critical.cfg.bak
+
 .include "options.mk"
 .include "../../databases/rrdtool/buildlink3.mk"
 .include "../../graphics/png/buildlink3.mk"
 .include "../../devel/pcre/buildlink3.mk"
+.include "../../net/libcares/buildlink3.mk"
 .include "../../mk/apache.mk"
 
 .include "../../mk/bsd.pkg.mk"

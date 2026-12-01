@@ -1,6 +1,6 @@
-# $NetBSD: Makefile,v 1.1 2016/01/20 11:39:41 wiz Exp $
+# $NetBSD: Makefile,v 1.3 2019/11/02 22:24:38 rillig Exp $
 
-DISTNAME=	Hasklig-0.9
+DISTNAME=	Hasklig-1.1
 CATEGORIES=	fonts
 MASTER_SITES=	${MASTER_SITE_GITHUB:=i-tu/}
 GITHUB_RELEASE=	${DISTNAME:S/Hasklig-//}
@@ -11,10 +11,10 @@ HOMEPAGE=	https://github.com/i-tu/Hasklig/
 COMMENT=	Code font with monospaced ligatures
 LICENSE=	ofl-v1.1
 
-USE_LANGUAGES=	# none
-NO_BUILD=	yes
-WRKSRC=		${WRKDIR}
-FONTS_DIRS.ttf=	${PREFIX}/share/fonts/X11/OTF
+USE_LANGUAGES=		# none
+NO_BUILD=		yes
+WRKSRC=			${WRKDIR}
+FONTS_DIRS.ttf=		${PREFIX}/share/fonts/X11/OTF
 INSTALLATION_DIRS=	share/fonts/X11/OTF
 
 do-install:

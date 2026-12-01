@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.15 2015/11/03 00:12:13 agc Exp $
+$NetBSD: distinfo,v 1.29 2025/12/31 23:32:58 wen Exp $
 
-SHA1 (Finance-Quote-1.38.tar.gz) = bfa5a9164c1af113b4c865ea15c9c449be3e95ee
-RMD160 (Finance-Quote-1.38.tar.gz) = 7742c4a5e97c55cb3518a70cca21f5e9f78472f5
-SHA512 (Finance-Quote-1.38.tar.gz) = b55382d56ecf89eaf662f49ec6fd803e9e5e0163b63d3020ca3c875d4dff7607f502fa7600997c5db8d62fa671ea82e81597300443fc4b24bb3f94c80bd32439
-Size (Finance-Quote-1.38.tar.gz) = 327822 bytes
+BLAKE2s (Finance-Quote-1.68.tar.gz) = 3bdea54ec24c77db2e426738ddde4789367a001ed8fe1d6cdd5842ca4b5823ce
+SHA512 (Finance-Quote-1.68.tar.gz) = ee49ea9b6d3873eb78b6a928dd18c49f7d2c62d8646a8eb91d90455b4c345677b1dc3baa42d13ce4a7e692c3a426eb3fb51f73809e857a5dce41b2b34e1c47e2
+Size (Finance-Quote-1.68.tar.gz) = 279875 bytes

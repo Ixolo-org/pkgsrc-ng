@@ -1,6 +1,7 @@
-# $NetBSD: Makefile,v 1.9 2016/01/10 11:48:24 szptvlfn Exp $
+# $NetBSD: Makefile,v 1.33 2025/08/13 11:06:42 pho Exp $
 
-DISTNAME=	hashable-1.2.3.3
+DISTNAME=	hashable-1.5.0.0
+PKGREVISION=	3
 CATEGORIES=	devel
 
 MAINTAINER=	pho@cielonegro.org
@@ -8,5 +9,4 @@ COMMENT=	Class for types that can be converted to a hash value
 LICENSE=	modified-bsd
 
 .include "../../mk/haskell.mk"
-.include "../../devel/hs-text/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

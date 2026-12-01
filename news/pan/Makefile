@@ -1,34 +1,52 @@
-# $NetBSD: Makefile,v 1.88 2016/08/03 10:23:18 adam Exp $
+# $NetBSD: Makefile,v 1.170 2026/09/02 19:04:06 wiz Exp $
 
-DISTNAME=		pan-0.139
-PKGREVISION=		17
+PKGNAME=		pan-0.165
+PKGREVISION=		4
 CATEGORIES=		news
-MASTER_SITES=		http://pan.rebelbase.com/download/releases/${DISTNAME:C/pan-//}/source/
+TAG=			${PKGNAME_NOREV:S/pan-/v/} # e.g. v0.151
+MASTER_SITES=		https://gitlab.gnome.org/GNOME/pan/-/archive/${TAG}/
 EXTRACT_SUFX=		.tar.bz2
+DISTNAME=		pan-${TAG}
 
-MAINTAINER=		rhialto@falu.nl
-HOMEPAGE=		http://pan.rebelbase.com/
-COMMENT=		Newsreader for GTK2
+MAINTAINER=		rhialto@NetBSD.org
+HOMEPAGE=		https://gitlab.gnome.org/GNOME/pan
+COMMENT=		Newsreader for GTK3
 LICENSE=		gnu-gpl-v2
 
-USE_TOOLS+=		gmake intltool msgfmt pkg-config
-USE_TOOLS+=		msgmerge xgettext
+TOOL_DEPENDS+=		gettext-tools-[0-9]*:../../devel/gettext-tools
+TOOL_DEPENDS+=		gettext-m4-[0-9]*:../../devel/gettext-m4
+
+USE_TOOLS+=		gmake msgfmt perl pkg-config itstool
 USE_LANGUAGES=		c c++
+USE_CXX_FEATURES+=	c++17 filesystem
+FORCE_CXX_STD=		c++17
 USE_PKGLOCALEDIR=	YES
-GNU_CONFIGURE=		YES
 
 .include "../../mk/bsd.prefs.mk"
-.if (${OPSYS} != "Darwin" && ${OPSYS} != "SunOS" && ${OPSYS} != "Linux")
+.if ${OPSYS} != "Darwin" && ${OPSYS} != "SunOS" && ${OPSYS} != "Linux"
 LIBS+=			-lcompat
 .endif
 
-LIBS.SunOS+=	-lsocket -liconv
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_MANUAL=1
+CMAKE_CONFIGURE_ARGS+=	-DWANT_GKR=0
+CMAKE_CONFIGURE_ARGS+=	-DWANT_GMIME_CRYPTO=1
+CMAKE_CONFIGURE_ARGS+=	-DWANT_GNUTLS=1
+CMAKE_CONFIGURE_ARGS+=	-DWANT_GSPELL=1
+CMAKE_CONFIGURE_ARGS+=	-DWANT_NOTIFY=0
+CMAKE_CONFIGURE_ARGS+=	-DWANT_WEBKIT=0
 
+LDFLAGS.SunOS+=	-lsocket
+
+.include "options.mk"
+.include "../../devel/cmake/build.mk"
 .include "../../converters/libiconv/buildlink3.mk"
 .include "../../devel/gettext-lib/buildlink3.mk"
-.include "../../mail/gmime24/buildlink3.mk"
-.include "../../textproc/gtkspell/buildlink3.mk"
-BUILDLINK_API_DEPENDS.gtk2+=	gtk2+>=2.16.0
-.include "../../x11/gtk2/buildlink3.mk"
+.include "../../devel/zlib/buildlink3.mk"
+.include "../../graphics/hicolor-icon-theme/buildlink3.mk"
+.include "../../mail/gmime3/buildlink3.mk"
+.include "../../security/gnutls/buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
+.include "../../textproc/enchant2/buildlink3.mk"
+.include "../../textproc/gspell/buildlink3.mk"
+.include "../../x11/gtk3/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

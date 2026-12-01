@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2026/09/06 11:02:56 markd Exp $
+
+BLAKE2s (mailimporter-26.08.0.tar.xz) = 0906d055f1d389e91d3697029b20d33dc45913302b76de88c706028170c581d0
+SHA512 (mailimporter-26.08.0.tar.xz) = 8d4e082e3df9259ebf39feab8b6cfc2a80b997e17bdcd33546d79884b1c57fbce18e68e32290c5f58dbf4fe6715e79fcce33a620db6c85b9ac8aec689719b16b
+Size (mailimporter-26.08.0.tar.xz) = 612760 bytes

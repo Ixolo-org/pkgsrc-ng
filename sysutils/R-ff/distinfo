@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2025/02/02 13:52:01 mef Exp $
+
+BLAKE2s (R/ff_4.5.2.tar.gz) = c3f0862a3d6ce39ee00d21b28b146b1bc30f28dd266fc23ec6740a327b25998a
+SHA512 (R/ff_4.5.2.tar.gz) = d8dc9d8f05be65076cb7d7d810cee99b10f351b6c2b9e66706e8e500025088993382ff97d9d86228bee63ff6a05a9d123543583c7696d745f74d86a07e7e2327
+Size (R/ff_4.5.2.tar.gz) = 328698 bytes

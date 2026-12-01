@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.9 2025/12/26 11:56:58 adam Exp $
+
+BLAKE2s (crytic_compile-0.3.11.tar.gz) = 498cb10968f500aa29335403600cbee43db3c1d1d76cbd498575f038f8fd410c
+SHA512 (crytic_compile-0.3.11.tar.gz) = 21c8edb956c418d2fb25a292a6354467dc6faa9d12127fee1a013ae3f8aa217f08268236940c87c5d7df4f9089a98d9680ad293aec5d491f7b713dd4f90ac44a
+Size (crytic_compile-0.3.11.tar.gz) = 79374 bytes

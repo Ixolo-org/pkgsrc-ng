@@ -1,0 +1,24 @@
+@comment $NetBSD: PLIST,v 1.3 2025/04/15 16:31:39 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/sklearn_pandas/__init__.py
+${PYSITELIB}/sklearn_pandas/__init__.pyc
+${PYSITELIB}/sklearn_pandas/__init__.pyo
+${PYSITELIB}/sklearn_pandas/cross_validation.py
+${PYSITELIB}/sklearn_pandas/cross_validation.pyc
+${PYSITELIB}/sklearn_pandas/cross_validation.pyo
+${PYSITELIB}/sklearn_pandas/dataframe_mapper.py
+${PYSITELIB}/sklearn_pandas/dataframe_mapper.pyc
+${PYSITELIB}/sklearn_pandas/dataframe_mapper.pyo
+${PYSITELIB}/sklearn_pandas/features_generator.py
+${PYSITELIB}/sklearn_pandas/features_generator.pyc
+${PYSITELIB}/sklearn_pandas/features_generator.pyo
+${PYSITELIB}/sklearn_pandas/pipeline.py
+${PYSITELIB}/sklearn_pandas/pipeline.pyc
+${PYSITELIB}/sklearn_pandas/pipeline.pyo
+${PYSITELIB}/sklearn_pandas/transformers.py
+${PYSITELIB}/sklearn_pandas/transformers.pyc
+${PYSITELIB}/sklearn_pandas/transformers.pyo

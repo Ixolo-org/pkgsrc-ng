@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.1 2015/05/08 11:27:28 wiz Exp $
+# $NetBSD: Makefile,v 1.5 2023/04/01 10:03:01 markd Exp $
 
 DISTNAME=	accanthis
-PKGNAME=	tex-${DISTNAME}-2014
-TEXLIVE_REV=	32089
+PKGNAME=	tex-${DISTNAME}-2022
+TEXLIVE_REV=	64844
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/accanthis
+HOMEPAGE=	https://ctan.org/pkg/accanthis
 COMMENT=	Accanthis fonts, with LaTeX support
-LICENSE=	gnu-gpl-v2
+LICENSE=	gnu-gpl-v2 AND lppl-1.3c
 
 TEX_MAP_FILES+=	accanthis.map
 

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.29 2026/07/02 12:37:06 adam Exp $
+
+BLAKE2s (typing_extensions-4.16.0.tar.gz) = 867a8c1a90d99dec4e46f234a0ac606dd7fc71ebeb457f272108389e19e85d40
+SHA512 (typing_extensions-4.16.0.tar.gz) = a46564258597913027f8104ab84dc15cb09434f978e3cac423d2e7c916b400d24627351cd0cc7095e21b01246a6c7b0bcfc062e7c9c5e56e9b71fb4d659560bd
+Size (typing_extensions-4.16.0.tar.gz) = 113555 bytes

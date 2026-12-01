@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.8 2025/12/22 08:46:07 adam Exp $
+
+BLAKE2s (sphinx_automodapi-0.22.0.tar.gz) = f34050ecdaf3087573a702981c11785d44350e5685db9c1093db282af260b385
+SHA512 (sphinx_automodapi-0.22.0.tar.gz) = 3d7df0f316e78aaf617251af095e22e44cbf5e13a91330f76ce43a74c9f520c61296067d03506e37095f1d16222c148e53782e1a78a673e9a49a9125bc874ed4
+Size (sphinx_automodapi-0.22.0.tar.gz) = 56683 bytes

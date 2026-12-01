@@ -1,0 +1,27 @@
+$NetBSD: patch-src_CMakeLists.txt,v 1.12 2026/03/25 22:56:27 wiz Exp $
+
+- Fix building assembler files.
+  https://github.com/llvm/llvm-project/issues/59978
+
+- It checks for -nostdlib++ on the C++ compiler (g++) but then tries to
+  pass it to the C compiler (gcc). This does not work:
+  gcc: error: unrecognized command-line option '-nostdlib++'
+  So use the C++ compiler for linking.
+
+--- src/CMakeLists.txt.orig	2025-07-08 23:06:32.000000000 +0000
++++ src/CMakeLists.txt
+@@ -1,4 +1,5 @@
+ # Get sources
++enable_language(ASM)
+ 
+ set(LIBUNWIND_CXX_SOURCES
+     libunwind.cpp
+@@ -180,7 +181,7 @@ set_target_properties(unwind_shared
+   PROPERTIES
+     EXCLUDE_FROM_ALL "$<IF:$<BOOL:${LIBUNWIND_ENABLE_SHARED}>,FALSE,TRUE>"
+     LINK_FLAGS "${LIBUNWIND_LINK_FLAGS}"
+-    LINKER_LANGUAGE C
++    LINKER_LANGUAGE CXX
+     OUTPUT_NAME "${LIBUNWIND_SHARED_OUTPUT_NAME}"
+     VERSION     "${LIBUNWIND_LIBRARY_VERSION}"
+     SOVERSION   "1"

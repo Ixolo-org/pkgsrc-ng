@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2016/06/14 07:58:40 kamil Exp $
+$NetBSD: distinfo,v 1.4 2021/10/26 11:17:41 nia Exp $
 
-SHA1 (pyaes-1.6.0.tar.gz) = 9068e3e30e4ecc6dd91c96a4251fda810a2249c2
-RMD160 (pyaes-1.6.0.tar.gz) = c77341f48d8210fe4078f76aa062835802cc13ae
-SHA512 (pyaes-1.6.0.tar.gz) = e9886cd09e9c803ecd71d72716c33b2721daab940356300726e34951cae945c995b3057e9574299585b77a0bd96058b505a07bfd146dcaf04db63c0ac251d454
-Size (pyaes-1.6.0.tar.gz) = 28855 bytes
+BLAKE2s (pyaes-1.6.1.tar.gz) = 2bc3149388a5806d3477d72fa65280ece25a0cb2d654b68a89728a8918dcee7e
+SHA512 (pyaes-1.6.1.tar.gz) = 00ce3babf72ea18b0de369860cd884058c7c6f3bd8b961c3ff591ef7d3dc0a69fabad5311f61c9f91d2f1a480c8512e34eeced5ec7145ed9f963bf91c5f8838a
+Size (pyaes-1.6.1.tar.gz) = 28536 bytes

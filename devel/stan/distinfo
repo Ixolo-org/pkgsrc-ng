@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2025/01/31 11:07:04 pho Exp $
+
+BLAKE2s (stan-0.2.0.0.tar.gz) = b23cc9f5182c29083cffc4db9c550f400ae5168d136eecca2a221d36c07ecd06
+SHA512 (stan-0.2.0.0.tar.gz) = 93dfb3e0145c506fd1d299fc6e558d23c0e75342e3eeec2c0daa6bacd7115e661bfe3ad2100dd820c34dee20c9c88124754067f7569cb49637f39e01d7799166
+Size (stan-0.2.0.0.tar.gz) = 89358 bytes

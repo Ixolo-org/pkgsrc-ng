@@ -1,35 +1,31 @@
-# $NetBSD: Makefile,v 1.16 2016/08/03 10:22:36 adam Exp $
+# $NetBSD: Makefile,v 1.49 2026/01/06 11:18:15 wiz Exp $
 
-DISTNAME=	bpython-0.12
-PKGREVISION=	9
-CATEGORIES=	devel
-MASTER_SITES=	http://bpython-interpreter.org/releases/
+DISTNAME=	bpython-0.26
+CATEGORIES=	devel python
+MASTER_SITES=	${MASTER_SITE_PYPI:=b/bpython/}
 
 MAINTAINER=	imil@NetBSD.org
-HOMEPAGE=	http://bpython-interpreter.org/
+HOMEPAGE=	https://bpython-interpreter.org/
 COMMENT=	Fancy interface to the Python interpreter
 LICENSE=	mit
 
+TOOL_DEPENDS+=	${PYPKGPREFIX}-babel-[0-9]*:../../devel/py-babel
+TOOL_DEPENDS+=	${PYPKGPREFIX}-sphinx-[0-9]*:../../textproc/py-sphinx
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+DEPENDS+=	${PYPKGPREFIX}-curtsies>=0.4.0:../../devel/py-curtsies
+DEPENDS+=	${PYPKGPREFIX}-cwcwidth-[0-9]*:../../devel/py-cwcwidth
+DEPENDS+=	${PYPKGPREFIX}-greenlet-[0-9]*:../../devel/py-greenlet
+DEPENDS+=	${PYPKGPREFIX}-pygments-[0-9]*:../../textproc/py-pygments
+DEPENDS+=	${PYPKGPREFIX}-requests-[0-9]*:../../devel/py-requests
+DEPENDS+=	${PYPKGPREFIX}-xdg-[0-9]*:../../devel/py-xdg
+# urwid
+DEPENDS+=	${PYPKGPREFIX}-urwid-[0-9]*:../../devel/py-urwid
+
 USE_LANGUAGES=	# none
 
-DEPENDS+=	${PYPKGPREFIX}-curses>=0nb4:../../devel/py-curses
-DEPENDS+=	${PYPKGPREFIX}-pygments>=1.6:../../textproc/py-pygments
-DEPENDS+=	${PYPKGPREFIX}-readline>=0nb2:../../devel/py-readline
-DEPENDS+=	${PYPKGPREFIX}-urwid>=0.9.9.1:../../devel/py-urwid
+PYTHON_VERSIONS_INCOMPATIBLE=	310 311 # py-sphinx
 
-PKG_OPTIONS_VAR=	PKG_OPTIONS.bpython
-PKG_SUPPORTED_OPTIONS=  gtk
-PKG_SUGGESTED_OPTIONS=  # empty
-
-.include "../../mk/bsd.options.mk"
-
-.if !empty(PKG_OPTIONS:Mgtk)
-.include "../../devel/py-gobject/buildlink3.mk"
-.include "../../x11/py-gtk2/buildlink3.mk"
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # py-gtk2
-.endif
-
-.include "../../lang/python/distutils.mk"
-.include "../../lang/python/application.mk"
+.include "../../lang/python/batteries-included.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
 .include "../../mk/bsd.pkg.mk"

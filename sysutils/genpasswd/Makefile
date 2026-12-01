@@ -1,11 +1,12 @@
-# $NetBSD: Makefile,v 1.9 2016/02/26 10:24:12 jperkin Exp $
+# $NetBSD: Makefile,v 1.12 2026/09/03 14:38:31 leot Exp $
 #
 
 DISTNAME=		genpasswd-1.5
+PKGREVISION=		1
 CATEGORIES=		sysutils
-MASTER_SITES=		http://oss.gw.com/people/kim/
+MASTER_SITES=		https://software.kimmo.suominen.com/
 
-MAINTAINER=		kim@tac.nyc.ny.us
+MAINTAINER=		pkgsrc-users@NetBSD.org
 COMMENT=		Random password generator
 
 NO_CONFIGURE=		yes

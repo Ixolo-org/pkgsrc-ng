@@ -1,17 +1,16 @@
-# $NetBSD: Makefile,v 1.11 2016/06/08 19:23:12 wiz Exp $
+# $NetBSD: Makefile,v 1.27 2026/07/16 19:02:51 wiz Exp $
 
-DISTNAME=		Module-Runtime-0.014
+DISTNAME=		Module-Runtime-0.018
 PKGNAME=		p5-${DISTNAME}
-PKGREVISION=		3
+PKGREVISION=		2
 CATEGORIES=		devel perl5
 MASTER_SITES=		${MASTER_SITE_PERL_CPAN:=Module/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://search.cpan.org/dist/Module-Runtime/
+HOMEPAGE=		https://metacpan.org/release/Module-Runtime
 COMMENT=		Deal with runtime handling of Perl modules
 LICENSE=		${PERL5_LICENSE}
 
-PERL5_MODULE_TYPE=	Module::Build
 PERL5_PACKLIST=		auto/Module/Runtime/.packlist
 
 .include "../../lang/perl5/module.mk"

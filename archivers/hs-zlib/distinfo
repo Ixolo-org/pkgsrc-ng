@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 00:56:22 agc Exp $
+$NetBSD: distinfo,v 1.9 2024/04/29 03:48:16 pho Exp $
 
-SHA1 (zlib-0.5.4.1.tar.gz) = ac9b93c09801df507091eece3913d2102dbeabaf
-RMD160 (zlib-0.5.4.1.tar.gz) = 9ed49e79e239604958a9c385cca75747fafc2713
-SHA512 (zlib-0.5.4.1.tar.gz) = aa3522a5704978badcf634e1d99282144f01ddee4600bd146631a3ee8b98080914eb2887869a5fa404dc9d1e438a5df87cf7d44548c2f3e1ec13ba19004ef985
-Size (zlib-0.5.4.1.tar.gz) = 127760 bytes
+BLAKE2s (zlib-0.7.1.0.tar.gz) = 78869446940f5f37ffd2bb4d3520ffaafdc8cda8f5ace4a3d37393e01b853b76
+SHA512 (zlib-0.7.1.0.tar.gz) = cc83b1550092ba45595873cb66ce4bd65b4ca372bf0461f2337de9fe1765d95dd8e27e2696ee1fdfd6dc58f0f81c499002492e461f00fc928b11ede98a928c81
+Size (zlib-0.7.1.0.tar.gz) = 29318 bytes

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.10 2026/02/10 08:44:22 markd Exp $
+
+BLAKE2s (haranoaji.doc.r76078.tar.xz) = dd8e0105f9f693e0df12f2c93f319bb558cf114b91e76d3ba8056a7f6868addf
+SHA512 (haranoaji.doc.r76078.tar.xz) = 44103e14792e8a7559caa1c907e4d467c5f71036c01413ec96ecc5e7971b9abdb5f3547c88a8893e7d1848d8353acf5fa5be1e2320c9c210e6a3b316fff9dc01
+Size (haranoaji.doc.r76078.tar.xz) = 3032 bytes

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 03:29:24 agc Exp $
+$NetBSD: distinfo,v 1.6 2021/10/26 10:19:35 nia Exp $
 
-SHA1 (libyajl2-1.2.0.gem) = b60923cf401ba8b1885d499847df54cf38be501a
-RMD160 (libyajl2-1.2.0.gem) = 39c6e6d7c1c017e0ae9e282cb0c24f5820615b68
-SHA512 (libyajl2-1.2.0.gem) = d60c146f1c11b4b942c0c66b835b932d05dc31917d6ff6d5497a3e1dd2845fbd0f58000acdac82b272810e1265376febff4fc451e81243a4e8748f87b80b3d26
-Size (libyajl2-1.2.0.gem) = 129536 bytes
+BLAKE2s (libyajl2-2.1.0.gem) = bf94b706a50b827b0fa11839de6baf79027ec1d5aad8507f52e8c07f276b181b
+SHA512 (libyajl2-2.1.0.gem) = 39a96cfffeb234b7d305cef76dccd101fcc0499c55f9643d8531c3f6125401da2f8bfd1db7e08ee3b267734429fe4bc508f2d5bca77db34103dcc8a9e88b152c
+Size (libyajl2-2.1.0.gem) = 129024 bytes

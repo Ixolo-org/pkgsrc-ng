@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.3 2015/11/03 03:32:19 agc Exp $
+$NetBSD: distinfo,v 1.8 2021/10/26 10:21:35 nia Exp $
 
-SHA1 (PPIx-EditorTools-0.17.tar.gz) = 7f818fc643de829278d097af6f04920cf7b78d44
-RMD160 (PPIx-EditorTools-0.17.tar.gz) = 5021afb0f1d62eba663ff17d7fa6958e441d94f6
-SHA512 (PPIx-EditorTools-0.17.tar.gz) = 468576bc06ec5ee61e4c988622e1f3e70bdaed7e775a0de67db4194113fc110e7d5091d5de1c3ab785430f79745cf9431dc46a1feb4300461110c4e290e58f58
-Size (PPIx-EditorTools-0.17.tar.gz) = 37993 bytes
+BLAKE2s (PPIx-EditorTools-0.21.tar.gz) = 9171934d9dd22c3ef6d45e7f6cd2930120bb9e21391a4b1bd60c5e92156fd58c
+SHA512 (PPIx-EditorTools-0.21.tar.gz) = 16fd1b4144742debd6dce3f49215d3b24b896688f5f2150492c9e1ae0cb37a14a18f444b39d8cdf42c1895fff8b3123ed181582264df061a3acbb47ae90e5085
+Size (PPIx-EditorTools-0.21.tar.gz) = 36742 bytes

@@ -1,41 +1,39 @@
-# $NetBSD: Makefile,v 1.9 2016/04/11 04:22:34 dbj Exp $
-#
+# $NetBSD: Makefile,v 1.21 2023/08/14 05:24:56 wiz Exp $
 
-DISTNAME=	libvdpau-0.5
+DISTNAME=	libvdpau-1.4
+PKGREVISION=	1
 CATEGORIES=	multimedia
-MASTER_SITES=	http://people.freedesktop.org/~aplattner/vdpau/
+MASTER_SITES=	https://gitlab.freedesktop.org/vdpau/libvdpau/-/archive/${PKGVERSION_NOREV}/
+EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	cheusov@NetBSD.org
-HOMEPAGE=	http://http.download.nvidia.com/XFree86/vdpau/doxygen/html/index.html
+HOMEPAGE=	https://www.freedesktop.org/wiki/Software/VDPAU/
 COMMENT=	Video Decode and Presentation API for Unix
 LICENSE=	mit
 
-GNU_CONFIGURE=	yes
-USE_LIBTOOL=	yes
-USE_TOOLS+=	pkg-config gmake
+USE_TOOLS+=	pkg-config
 USE_LANGUAGES=	c c++
-CONFIGURE_ARGS+=	--disable-documentation
 
-AUTO_MKDIRS=	yes
-
-PKGCONFIG_OVERRIDE+=	vdpau.pc.in
-
-DOCDIR=		${PREFIX}/share/doc/libvdpau
 EGDIR=		${PREFIX}/share/examples/libvdpau
 CONF_FILES=	${EGDIR}/vdpau_wrapper.cfg \
 		${PKG_SYSCONFDIR}/vdpau_wrapper.cfg
 
-INSTALL_MAKE_FLAGS=	sysconfdir=${EGDIR}
+MESON_ARGS+=	-Degdir=${EGDIR}
+MESON_ARGS+=	-Ddocumentation=false
 
-DOCFILES=		README NEWS COPYING AUTHORS
-post-install:
-	set -e; cd ${WRKSRC}; \
-	${INSTALL_DATA} ${DOCFILES} ${DESTDIR}${DOCDIR}
+PYTHON_FOR_BUILD_ONLY=	tool
+
+PKGCONFIG_OVERRIDE_STAGE=	pre-install
+PKGCONFIG_OVERRIDE+=		output/meson-private/vdpau.pc
 
 .include "available.mk"
+
 .if ${VDPAU_AVAILABLE} == no
 PKG_SKIP_REASON+=	"VDPAU is not available on this platform"
 .endif
 
 .include "../../x11/libX11/buildlink3.mk"
+.include "../../x11/libXext/buildlink3.mk"
+.include "../../x11/xorgproto/buildlink3.mk"
+.include "../../devel/meson/build.mk"
 .include "../../mk/bsd.pkg.mk"

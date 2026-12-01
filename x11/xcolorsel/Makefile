@@ -1,8 +1,8 @@
-# $NetBSD: Makefile,v 1.25 2015/12/29 04:54:39 dholland Exp $
+# $NetBSD: Makefile,v 1.27 2020/05/01 23:30:25 rillig Exp $
 
 DISTNAME=	xcolorsel-1.1a-src
 PKGNAME=	xcolorsel-1.1a
-PKGREVISION=	4
+PKGREVISION=	5
 CATEGORIES=	x11
 MASTER_SITES=	${MASTER_SITE_XCONTRIB:=utilities/}
 
@@ -12,11 +12,11 @@ COMMENT=	Browse and select named X colors from rgb.txt
 WRKSRC=		${WRKDIR}/xcolorsel
 USE_IMAKE=	yes
 
-SUBST_CLASSES+=		xcolorsel
+SUBST_CLASSES+=			xcolorsel
 SUBST_STAGE.xcolorsel=		pre-configure
 SUBST_MESSAGE.xcolorsel=	Fixing hard-coded paths.
 SUBST_FILES.xcolorsel=		RgbText.c
-SUBST_SED.xcolorsel+=		-e "s,@X11BASE@,${X11BASE},g"
+SUBST_VARS.xcolorsel=		X11BASE
 
 #this requires Xaw3d
 XAW_TYPE=	3d

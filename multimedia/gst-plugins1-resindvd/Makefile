@@ -1,10 +1,15 @@
-# $NetBSD: Makefile,v 1.4 2014/11/23 15:54:00 wiz Exp $
+# $NetBSD: Makefile,v 1.12 2026/09/02 19:03:43 wiz Exp $
 
-GST_PLUGINS1_NAME=	resindvd
-GST_PLUGINS1_FLAGS=	dvdnav
-GST_PLUGINS1_DIRS=	ext/resindvd
+PKGNAME=	${DISTNAME:S/plugins/plugins1/:S/-bad/-resindvd/}
+PKGREVISION=	1
+CATEGORIES=	multimedia gnome
+
+COMMENT=	Open source multimedia framework - DVD navigation plugin
+
+GST_EXT_BUILD=	# defined
+GST_PLUGINS+=	gpl
+GST_PLUGINS+=	resindvd
 
 .include "../../multimedia/gst-plugins1-bad/Makefile.common"
-
 .include "../../multimedia/libdvdnav/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

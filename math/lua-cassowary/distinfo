@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2023/03/31 00:31:22 joerg Exp $
+
+BLAKE2s (cassowary-2.3.2.tar.gz) = 705eed64797e80c87a804e5eebd0e5c504ab64e04d633679bd23782b8416206f
+SHA512 (cassowary-2.3.2.tar.gz) = 8c13a17f4bc095c8807e8f3ce6bdb1fe262c5aed98d26b9f235343ab305879e03356dc46f2e3f60a832747e30de25425144a6f3d48e8b3c5f62078e159f06efd
+Size (cassowary-2.3.2.tar.gz) = 21929 bytes

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.11 2016/01/10 19:41:14 markd Exp $
+$NetBSD: distinfo,v 1.23 2026/09/06 11:02:54 markd Exp $
 
-SHA1 (svgpart-15.12.0.tar.xz) = a963d61e5bc6164f0af1a3687df0d4f42d62a7be
-RMD160 (svgpart-15.12.0.tar.xz) = 26d1f224e75411d55ba2cd84fc884b7374cdbd9b
-SHA512 (svgpart-15.12.0.tar.xz) = 1bff6300f23397f418158f97ef9bc937d4e404c1d857345b94752db2a571e9f804db6837d320531be65ec1944aecb4f5641c6103f9c6687241375b1b6379371c
-Size (svgpart-15.12.0.tar.xz) = 9028 bytes
+BLAKE2s (svgpart-26.08.0.tar.xz) = 09e038eccf509aadb5b6c7635c831323ef1a2f63a0781c4a9476e94cc8cc60af
+SHA512 (svgpart-26.08.0.tar.xz) = b545f3d606279d9f7c33cf8547d13eed09590dd7d4a887484e28586631aa82e37cbe0c603e419e0a203056d6b5cff515f79da3441250f17bb84d254edbc11381
+Size (svgpart-26.08.0.tar.xz) = 30536 bytes

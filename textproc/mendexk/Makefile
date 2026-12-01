@@ -1,29 +1,19 @@
-# $NetBSD: Makefile,v 1.9 2016/06/16 04:11:50 markd Exp $
+# $NetBSD: Makefile,v 1.20 2026/04/03 03:47:46 markd Exp $
 
-DISTNAME=	texlive-20160523-source
-PKGNAME=	mendexk-2.6f
-PKGREVISION=	6
+.include "../../print/texlive/Makefile.common"
+
+PKGNAME=	mendexk-3.10
 CATEGORIES=	textproc
-MASTER_SITES=	ftp://tug.org/historic/systems/texlive/2016/
-EXTRACT_SUFX=	.tar.xz
 
-MAINTAINER=	minskim@NetBSD.org
-HOMEPAGE=	http://www.tug.org/texlive/
+HOMEPAGE=	https://www.tug.org/texlive/
 COMMENT=	Replacement for makeindex with many enhancements
 LICENSE=	modified-bsd
 
 CONFLICTS+=	ja-ptex-bin-[0-9]*
 
-EXTRACT_ELEMENTS=	${DISTNAME}/build-aux \
-			${DISTNAME}/texk/mendexk
+EXTRACT_ELEMENTS+=	${DISTNAME}/texk/mendexk
 
-GNU_CONFIGURE=	yes
-USE_LIBTOOL=	yes
-USE_TOOLS+=	pkg-config
 WRKSRC=		${WRKDIR}/${DISTNAME}/texk/mendexk
-
-CONFIG_GUESS_OVERRIDE+=	${WRKDIR}/${DISTNAME}/build-aux/config.guess
-CONFIG_SUB_OVERRIDE+=	${WRKDIR}/${DISTNAME}/build-aux/config.sub
 
 CONFIGURE_ARGS+=	--with-system-kpathsea
 CONFIGURE_ARGS+=	--with-system-ptexenc

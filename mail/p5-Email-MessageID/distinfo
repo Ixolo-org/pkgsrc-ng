@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.8 2016/01/30 13:48:53 mef Exp $
+$NetBSD: distinfo,v 1.12 2023/01/27 00:17:14 wen Exp $
 
-SHA1 (Email-MessageID-1.406.tar.gz) = 44407fc66a6af04d8263b2ce07f8fac3a112e582
-RMD160 (Email-MessageID-1.406.tar.gz) = 776d12a0a7e113bb5f2181eca31ab4028efa3145
-SHA512 (Email-MessageID-1.406.tar.gz) = c36861267a127372076391e5e6458ee19bbdc8d09c3b1ce3131d0cad1a82a6f9b2bc5a29df8bafa2450ea0e5c06993abf98928f2246e694d05875e40b7e36109
-Size (Email-MessageID-1.406.tar.gz) = 16247 bytes
+BLAKE2s (Email-MessageID-1.408.tar.gz) = 99832fcf362be49210984c28d5c296fb142dad754361b34f97acbfea62276298
+SHA512 (Email-MessageID-1.408.tar.gz) = f2c5acda302a2db3766c3bc5f0ccd1c4a1adefd7c6ebc2ba5372821deff280e4680df0d3461c26acdf923fe20c12e0630b4efd4dedb9604c247f067ec7cfbcb9
+Size (Email-MessageID-1.408.tar.gz) = 17247 bytes

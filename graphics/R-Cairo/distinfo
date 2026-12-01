@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.9 2026/05/22 13:35:59 mef Exp $
+
+BLAKE2s (R/Cairo_1.7-0.tar.gz) = 57429a1d514a066a750e71a6f95fe8ca011cfa5d74640e00594a72170caa1228
+SHA512 (R/Cairo_1.7-0.tar.gz) = edcf1b38cb5857865af54e2bdef324830682614294d7b9f1df253b7361ea2284716b8d5699e42e81805169bf6762b1adc8b0c85fc119b78dd0ed7e747adc7ec4
+Size (R/Cairo_1.7-0.tar.gz) = 110573 bytes

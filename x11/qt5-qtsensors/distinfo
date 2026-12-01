@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/10/26 19:04:00 adam Exp $
+$NetBSD: distinfo,v 1.40 2026/05/25 06:18:15 adam Exp $
 
-SHA1 (qtsensors-opensource-src-5.5.1.tar.xz) = 12ea8c4df0bab03f2d8ef079ccfc04367c8ac94d
-RMD160 (qtsensors-opensource-src-5.5.1.tar.xz) = 9a3eaad761efaefc0a56258c0bd64e01d0889cba
-SHA512 (qtsensors-opensource-src-5.5.1.tar.xz) = a73cc4aa954e494cf27a17fdd9017b8c4386ab1b0bd2a259176db7a4b4fa1b3c5a3ec11ac65277bab16bff3bd751a7109098fa372965b3b935e165967c1c2049
-Size (qtsensors-opensource-src-5.5.1.tar.xz) = 1989556 bytes
+BLAKE2s (qtsensors-everywhere-opensource-src-5.15.19.tar.xz) = 909a98cf06fe7a1aa80ca49d6bb333052472434b0ce87e878e3c2721d3905c9d
+SHA512 (qtsensors-everywhere-opensource-src-5.15.19.tar.xz) = 16c60dd1f25eb7b55e2e46313456ff28d9dfb202debf25c77218803e4fb8d36f9c170c123e397105d1dc078158bca37623ca9b69c1e113d5716aae0e8f7e63f5
+Size (qtsensors-everywhere-opensource-src-5.15.19.tar.xz) = 2037596 bytes

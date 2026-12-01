@@ -1,0 +1,12 @@
+@comment $NetBSD: PLIST,v 1.2 2026/05/11 13:11:43 adam Exp $
+LICENSE
+README.md
+cmake/Squish/libsquishSquishConfig.cmake
+cmake/Squish/libsquishSquishTargets-noconfig.cmake
+cmake/Squish/libsquishSquishTargets.cmake
+cmake/libsquishConfig.cmake
+cmake/libsquishConfigVersion.cmake
+include/squish/squish/squish.h
+include/squish/squish/squish_export.h
+lib/libsquish.so
+lib/libsquish.so.${PKGVERSION}

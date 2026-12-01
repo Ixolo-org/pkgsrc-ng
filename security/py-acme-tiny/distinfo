@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.10 2026/04/28 09:55:08 adam Exp $
+
+BLAKE2s (acme_tiny-5.0.3.tar.gz) = fc0d007e2f93c3575333fb1b871396fb96b443c5329a45cdc67c251d2cbee350
+SHA512 (acme_tiny-5.0.3.tar.gz) = fa72f3c5a9d0b36b481a48b58e4bc1436af15e0c548c3133d5ffb2d723932e63a534ebc42831981851fb54117c8552c0873e83db0165e2aeb3f4c24ede932abd
+Size (acme_tiny-5.0.3.tar.gz) = 23327 bytes

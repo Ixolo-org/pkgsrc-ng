@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2024/04/22 14:44:53 thorpej Exp $
+
+BLAKE2s (cocofs-v1.0.1.tar.gz) = 53c89ba3748f7b212e68cec08ccc6154a1974efbbae14f37aa0f0858a83032f4
+SHA512 (cocofs-v1.0.1.tar.gz) = 544a6434660d167a0348fb2b64718f157347497f9273022c3e8ca6f8e1b075105c5e296b29b63848d0a1b309d406994c4e239cffb5b95969240bb6b0807c8172
+Size (cocofs-v1.0.1.tar.gz) = 11892 bytes

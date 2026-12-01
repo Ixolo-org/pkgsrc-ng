@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.13 2016/02/20 00:46:55 khorben Exp $
+$NetBSD: distinfo,v 1.21 2022/05/18 00:28:35 khorben Exp $
 
-SHA1 (Panel-0.3.6.tar.gz) = a87f49c638a2d8df210c21bd684b3fbdc01a375a
-RMD160 (Panel-0.3.6.tar.gz) = 31a25b60c60b0198352b3fa2f26ee4f59418620d
-SHA512 (Panel-0.3.6.tar.gz) = cafdeb2e9127520dd65f1cef5e24dadac063146868517173771e8d44eb742687d9d79fa2738086008628c9cadfa39188cc0eb5624bd5efafbc00556e1b58c487
-Size (Panel-0.3.6.tar.gz) = 146129 bytes
+BLAKE2s (Panel-0.4.3.tar.gz) = 29b056c3c0e2fde6b329ffdd8d71dab6727d4cf5ad20d4f7259f35ab1e335997
+SHA512 (Panel-0.4.3.tar.gz) = 8e9dc7af4f710a1a0fd83122062ee86c1c054587a0b967fb1f990eb8137d110860cb9872e8c942a0c7d8cdbf2f7a53b9525f92197b78e75352b7ec269946c161
+Size (Panel-0.4.3.tar.gz) = 162075 bytes

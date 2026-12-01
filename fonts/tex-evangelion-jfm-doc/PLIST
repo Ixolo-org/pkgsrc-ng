@@ -1,0 +1,14 @@
+@comment $NetBSD: PLIST,v 1.3 2024/02/03 04:47:33 markd Exp $
+share/texmf-dist/doc/luatex/evangelion-jfm/Eva-JFM_doc-en.pdf
+share/texmf-dist/doc/luatex/evangelion-jfm/Eva-JFM_doc-en.tex
+share/texmf-dist/doc/luatex/evangelion-jfm/Eva-JFM_doc-jp.pdf
+share/texmf-dist/doc/luatex/evangelion-jfm/Eva-JFM_doc-jp.tex
+share/texmf-dist/doc/luatex/evangelion-jfm/Eva-JFM_doc-sc.pdf
+share/texmf-dist/doc/luatex/evangelion-jfm/Eva-JFM_doc-sc.tex
+share/texmf-dist/doc/luatex/evangelion-jfm/LICENSE
+share/texmf-dist/doc/luatex/evangelion-jfm/README.md
+share/texmf-dist/doc/luatex/evangelion-jfm/figure/fig-jp.pdf
+share/texmf-dist/doc/luatex/evangelion-jfm/figure/fig-tc.pdf
+share/texmf-dist/doc/luatex/evangelion-jfm/figure/fig.tex
+share/texmf-dist/doc/luatex/evangelion-jfm/make.sh
+share/texmf-dist/doc/luatex/evangelion-jfm/makefile

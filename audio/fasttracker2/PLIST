@@ -1,0 +1,5 @@
+@comment $NetBSD: PLIST,v 1.4 2025/03/31 22:33:49 nia Exp $
+bin/fasttracker2
+share/appdata/fasttracker2.appdata.xml
+share/applications/fasttracker2.desktop
+share/pixmaps/fasttracker2.png

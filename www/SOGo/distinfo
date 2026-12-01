@@ -1,7 +1,8 @@
-$NetBSD: distinfo,v 1.17 2016/09/12 14:53:12 taca Exp $
+$NetBSD: distinfo,v 1.27 2025/02/24 16:43:49 manu Exp $
 
-SHA1 (SOGo-2.3.14.tar.gz) = 244769c047a8acc8345eeb0f08092b04bee27423
-RMD160 (SOGo-2.3.14.tar.gz) = 391b4bd27e8bcec0a1eb7069012716612eacaca1
-SHA512 (SOGo-2.3.14.tar.gz) = 2ff36b7a5dbe4a0397a96e3a7ff9840fd512b7d0598083a0e5a27438a9fd553eeb7b8c32fc0cd9ae72147343af009947ad02a4c170955a111b2de8c92ce68be9
-Size (SOGo-2.3.14.tar.gz) = 12374899 bytes
+BLAKE2s (sogo/SOGo-2.4.3.tar.gz) = cb6a8a300625c3681ee7c5e791d8501454907fddf7e57b6a5a0a598bdcf97153
+SHA512 (sogo/SOGo-2.4.3.tar.gz) = e2a0a9a3145c6767f9a5bc2c7c1053ad56490f3a3f90077aa00d41226a298cacb03e72c37eeb0676f79a0479dd636866e8865617d877ab0c7157c07584d55f73
+Size (sogo/SOGo-2.4.3.tar.gz) = 11965998 bytes
 SHA1 (patch-SoObjects_SOGo_NSData+Crypto.m) = 2b121f06f409f9d8ddfb717e5b3d13547c7d18a0
+SHA1 (patch-SoObjects_SOGo_NSString+Utilities.m) = 56822bf44f52deed518716eba082433fe9467683
+SHA1 (patch-general.make) = d1517f3fc9133c7edb4293612b87674504d3ac5f

@@ -1,16 +1,16 @@
-# $NetBSD: Makefile,v 1.6 2013/05/18 13:32:05 wiz Exp $
+# $NetBSD: Makefile,v 1.12 2024/06/16 19:02:47 wiz Exp $
 
-DISTNAME=		appres-1.0.4
+DISTNAME=		appres-1.0.7
 CATEGORIES=		x11
 MASTER_SITES=		${MASTER_SITE_XORG:=app/}
-EXTRACT_SUFX=		.tar.bz2
+EXTRACT_SUFX=		.tar.xz
 
-MAINTAINER=		joerg@NetBSD.org
-HOMEPAGE=		http://xorg.freedesktop.org/
+MAINTAINER=		pkgsrc-users@NetBSD.org
+HOMEPAGE=		https://xorg.freedesktop.org/
 COMMENT=		Print resources seen by an application
 
-GNU_CONFIGURE=		yes
 USE_TOOLS+=		pkg-config
 
+.include "../../devel/meson/build.mk"
 .include "../../x11/libXt/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

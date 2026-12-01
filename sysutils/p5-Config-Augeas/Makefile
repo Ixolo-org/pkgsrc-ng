@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.3 2016/06/08 19:24:24 wiz Exp $
+# $NetBSD: Makefile,v 1.28 2026/07/16 19:04:52 wiz Exp $
 
 DISTNAME=	Config-Augeas-1.000
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	2
+PKGREVISION=	26
 CATEGORIES=	perl5 sysutils
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/R/RA/RAPHINK/}
 
 MAINTAINER=	bsiegert@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Config-Augeas
+HOMEPAGE=	https://metacpan.org/release/Config-Augeas
 COMMENT=	Edit configuration files through Augeas C library
 LICENSE=	gnu-lgpl-v2.1
 

@@ -1,0 +1,17 @@
+$NetBSD: patch-content_test_BUILD.gn,v 1.25 2026/09/02 13:13:31 kikadf Exp $
+
+* Part of patchset to build chromium on NetBSD
+* Based on OpenBSD's chromium patches, and
+  pkgsrc's qt5-qtwebengine patches
+
+--- content/test/BUILD.gn.orig	2026-08-31 22:47:51.000000000 +0000
++++ content/test/BUILD.gn
+@@ -1843,7 +1843,7 @@ test("content_browsertests") {
+     "--disable-crashpad-for-testing",
+   ]
+ 
+-  if (is_linux) {
++  if ((is_linux) && !is_bsd) {
+     sources += [ "../browser/network/address_map_linux_browsertest.cc" ]
+   }
+ 

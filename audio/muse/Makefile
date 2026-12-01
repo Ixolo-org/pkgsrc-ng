@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.54 2016/08/03 10:22:30 adam Exp $
+# $NetBSD: Makefile,v 1.90 2026/09/02 19:00:56 wiz Exp $
 #
 
 DISTNAME=	MuSE-0.9
 PKGNAME=	${DISTNAME:S/MuSE/muse/}
-PKGREVISION=	32
+PKGREVISION=	63
 CATEGORIES=	audio
-MASTER_SITES=	ftp://ftp.dyne.org/muse/releases/ \
-		http://www.ljudmila.org/~jaromil/mirror/muse/releases/
+MASTER_SITES=	https://files.dyne.org/muse/releases/
+MASTER_SITES+=	http://www.ljudmila.org/~jaromil/mirror/muse/releases/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	http://muse.dyne.org/
@@ -25,10 +25,13 @@ LIBS+=			${LIBOSSAUDIO}
 MAKE_ENV+=		PKGLOCALEDIR=${PKGLOCALEDIR:Q}
 MAKE_FLAGS+=		docsdir=${PREFIX:Q}/share/doc/MuSE
 
+# Fails with C++14 default language
+FORCE_CXX_STD=		c++03
+
 LIBS.SunOS+=		-lsocket -lnsl
 
 SUBST_CLASSES+=		dsp
-SUBST_STAGE.dsp=	post-patch
+SUBST_STAGE.dsp=	pre-configure
 SUBST_FILES.dsp=	src/jmixer.cpp src/libmpeg/fileplayer.cc
 SUBST_SED.dsp=		-e "s,/dev/dsp,${DEVOSSAUDIO},g"
 SUBST_MESSAGE.dsp=	Fixing hardcoded audio device.

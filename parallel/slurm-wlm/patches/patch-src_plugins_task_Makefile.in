@@ -1,0 +1,15 @@
+$NetBSD: patch-src_plugins_task_Makefile.in,v 1.2 2026/01/07 18:30:07 adam Exp $
+
+affinity is not portable.
+
+--- src/plugins/task/Makefile.in.orig	2026-01-07 14:13:02.105589124 +0000
++++ src/plugins/task/Makefile.in
+@@ -467,7 +467,7 @@ target_vendor = @target_vendor@
+ top_build_prefix = @top_build_prefix@
+ top_builddir = @top_builddir@
+ top_srcdir = @top_srcdir@
+-SUBDIRS = affinity $(am__append_1)
++SUBDIRS = $(am__append_1)
+ all: all-recursive
+ 
+ .SUFFIXES:

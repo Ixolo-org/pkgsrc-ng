@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2025/09/29 12:10:39 adam Exp $
+
+BLAKE2s (textual_autocomplete-4.0.6.tar.gz) = df2bef774fbe00e2f67a20b2a4a12392be08d6787240bd8226f2b0bc96d51762
+SHA512 (textual_autocomplete-4.0.6.tar.gz) = 1559df6c72538a001ff227eddf9f37614b22bd2fdb4d160de7d14878b6cfc7dfbdf26ebd4ec54e4bafb1ef4d971c59e970690f5be9d5500ab788689b308b9278
+Size (textual_autocomplete-4.0.6.tar.gz) = 97967 bytes

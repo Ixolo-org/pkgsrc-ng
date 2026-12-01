@@ -1,8 +1,8 @@
-# $NetBSD: Makefile,v 1.15 2016/04/11 19:01:41 ryoon Exp $
+# $NetBSD: Makefile,v 1.81 2026/09/02 19:05:29 wiz Exp $
 
-DISTNAME=	qtsvg-opensource-src-${QTVERSION}
+DISTNAME=	qtsvg-everywhere-opensource-src-${QTVERSION}
 PKGNAME=	qt5-qtsvg-${QTVERSION}
-PKGREVISION=	3
+PKGREVISION=	1
 COMMENT=	Qt5 module for SVG
 
 BUILD_TARGET=		sub-src
@@ -16,7 +16,7 @@ INSTALLATION_DIRS+=	lib/pkgconfig
 post-install:
 .for i in Qt5Svg.pc
 	cd ${DESTDIR}${PREFIX}/lib/pkgconfig && \
-	ln -f -s ${QTPREFIX}/lib/pkgconfig/${i} ${i}
+	${LN} -f -s ${QTPREFIX}/lib/pkgconfig/${i} ${i}
 .endfor
 
 .include "../../x11/qt5-qtbase/buildlink3.mk"

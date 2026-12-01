@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.11 2026/06/01 10:59:46 adam Exp $
+
+BLAKE2s (pyelftools-0.33.tar.gz) = 1b98389f127c30810827edffc988afae42ce26c7f9e89479f7706fe30b2e085d
+SHA512 (pyelftools-0.33.tar.gz) = ee9ce022e42057477a26ce256e05774c23ea699a57a841d88266a96d708cfef4f9b97810070f7dbd3de7ff7dbbae277a749e2f65a4d511ebcd86f0f918557866
+Size (pyelftools-0.33.tar.gz) = 15068655 bytes

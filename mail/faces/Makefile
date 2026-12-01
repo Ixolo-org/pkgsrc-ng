@@ -1,7 +1,7 @@
-# $NetBSD: Makefile,v 1.65 2016/07/09 06:38:29 wiz Exp $
+# $NetBSD: Makefile,v 1.73 2026/08/04 20:29:04 wiz Exp $
 
 DISTNAME=	faces-1.6.1
-PKGREVISION=	10
+PKGREVISION=	15
 CATEGORIES=	mail
 MASTER_SITES=	ftp://ftp.cs.indiana.edu/pub/faces/faces/faces-1.6.1/
 EXTRACT_SUFX=	.tar.Z
@@ -10,7 +10,7 @@ MAINTAINER=	pkgsrc-users@NetBSD.org
 COMMENT=	Visual mail, user and print face server
 LICENSE=	faces-license
 
-RESTRICTED=	Distribution not allowed if money exchanged
+RESTRICTED=		Distribution not allowed if money exchanged
 NO_SRC_ON_CDROM=	${RESTRICTED}
 NO_BIN_ON_CDROM=	${RESTRICTED}
 
@@ -33,9 +33,7 @@ MAKE_ENV.SunOS+=	SYSV=-DSYSV32
 MAKE_ENV.SunOS+=	CC=gcc
 MAKE_ENV.SunOS+=	CPPFLAGS=
 
-.if ${OPSYS} != "Interix"
 MAKE_ENV+=	NISLOOKUP=-DNISLOOKUP
-.endif
 
 INSTALL_MAKE_FLAGS+=	PREFIX=${DESTDIR:Q}${PREFIX:Q}	\
 			MANDIR=${DESTDIR:Q}${PREFIX:Q}/${PKGMANDIR:Q}
@@ -59,6 +57,12 @@ SUBST_FILES.prefix=							\
 		scripts/facesall					\
 		scripts/mkfacesindex
 SUBST_VARS.prefix=	PREFIX
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../x11/libX11/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

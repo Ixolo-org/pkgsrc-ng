@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.20 2026/08/04 14:39:10 taca Exp $
+
+BLAKE2s (html-proofer-5.2.2.gem) = db44e1fc93923f074e84a244ff2cc32402280fc82abde842e68c3d1885169c26
+SHA512 (html-proofer-5.2.2.gem) = 20e43de954981f6aac754c814776f6dbfeaa5f78a6aa51512dd348441399e7f2b93303c431fcfbf915f94d416927946155702528d7873954ae2c739b82e47a95
+Size (html-proofer-5.2.2.gem) = 24576 bytes

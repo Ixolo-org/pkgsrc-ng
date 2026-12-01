@@ -1,12 +1,11 @@
-# $NetBSD: Makefile,v 1.2 2015/08/23 14:30:42 wiz Exp $
+# $NetBSD: Makefile,v 1.11 2026/05/15 11:15:36 abs Exp $
 
-DISTNAME=	rdfind-1.3.4
-PKGREVISION=	1
+DISTNAME=	rdfind-1.8.0
 CATEGORIES=	sysutils
-MASTER_SITES=	http://rdfind.pauldreik.se/
+MASTER_SITES=	https://rdfind.pauldreik.se/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://rdfind.pauldreik.se/
+HOMEPAGE=	https://rdfind.pauldreik.se/
 COMMENT=	Redundant data find
 LICENSE=	gnu-gpl-v2
 

@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.17 2016/03/05 11:27:44 jperkin Exp $
+# $NetBSD: buildlink3.mk,v 1.21 2023/10/24 22:08:42 wiz Exp $
 
 BUILDLINK_TREE+=	apr-util
 
@@ -6,8 +6,8 @@ BUILDLINK_TREE+=	apr-util
 APR_UTIL_BUILDLINK3_MK:=
 
 BUILDLINK_API_DEPENDS.apr-util+=	apr-util>=1.2.8
-BUILDLINK_ABI_DEPENDS.apr-util+=	apr-util>=1.5.4nb4
-BUILDLINK_PKGSRCDIR.apr-util?=	../../devel/apr-util
+BUILDLINK_ABI_DEPENDS.apr-util+=	apr-util>=1.6.3nb2
+BUILDLINK_PKGSRCDIR.apr-util?=		../../devel/apr-util
 
 BUILDLINK_FILES.apr-util+=	bin/apu-1-config
 BUILDLINK_FILES.apr-util+=	lib/aprutil.exp
@@ -15,6 +15,7 @@ BUILDLINK_FILES.apr-util+=	lib/aprutil.exp
 ${BUILDLINK_DIR}/bin/apu-config: buildlink-directories
 	${MKDIR} ${BUILDLINK_DIR}/bin && ${LN} -fs apu-1-config ${BUILDLINK_DIR}/bin/apu-config
 
+.PHONY: buildlink-apr-util-cookie
 buildlink-apr-util-cookie: ${BUILDLINK_DIR}/bin/apu-config
 
 .include "../../mk/bsd.fast.prefs.mk"
@@ -22,12 +23,12 @@ buildlink-apr-util-cookie: ${BUILDLINK_DIR}/bin/apu-config
 pkgbase := apr-util
 .include "../../mk/pkg-build-options.mk"
 
-.if !empty(PKG_BUILD_OPTIONS.apr-util:Mdb4)
+.if ${PKG_BUILD_OPTIONS.apr-util:Mdb4}
 BDB_ACCEPTED?=		db4 db5
 .  include "../../mk/bdb.buildlink3.mk"
 .endif
 
-.if !empty(PKG_BUILD_OPTIONS.apr-util:Mldap)
+.if ${PKG_BUILD_OPTIONS.apr-util:Mldap}
 .  include "../../databases/openldap-client/buildlink3.mk"
 .endif
 

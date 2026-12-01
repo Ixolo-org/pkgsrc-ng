@@ -1,6 +1,10 @@
-@comment $NetBSD: PLIST,v 1.3 2016/09/01 17:30:21 wiz Exp $
+@comment $NetBSD: PLIST,v 1.9 2025/04/25 11:09:36 wiz Exp $
 bin/syncthing-gtk
-${PYSITELIB}/${EGG_FILE}
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
 ${PYSITELIB}/syncthing_gtk/__init__.py
 ${PYSITELIB}/syncthing_gtk/__init__.pyc
 ${PYSITELIB}/syncthing_gtk/__init__.pyo
@@ -40,6 +44,9 @@ ${PYSITELIB}/syncthing_gtk/finddaemondialog.pyo
 ${PYSITELIB}/syncthing_gtk/foldereditor.py
 ${PYSITELIB}/syncthing_gtk/foldereditor.pyc
 ${PYSITELIB}/syncthing_gtk/foldereditor.pyo
+${PYSITELIB}/syncthing_gtk/http.py
+${PYSITELIB}/syncthing_gtk/http.pyc
+${PYSITELIB}/syncthing_gtk/http.pyo
 ${PYSITELIB}/syncthing_gtk/iddialog.py
 ${PYSITELIB}/syncthing_gtk/iddialog.pyc
 ${PYSITELIB}/syncthing_gtk/iddialog.pyo
@@ -79,9 +86,6 @@ ${PYSITELIB}/syncthing_gtk/uibuilder.pyo
 ${PYSITELIB}/syncthing_gtk/uisettingsdialog.py
 ${PYSITELIB}/syncthing_gtk/uisettingsdialog.pyc
 ${PYSITELIB}/syncthing_gtk/uisettingsdialog.pyo
-${PYSITELIB}/syncthing_gtk/watcher.py
-${PYSITELIB}/syncthing_gtk/watcher.pyc
-${PYSITELIB}/syncthing_gtk/watcher.pyo
 ${PYSITELIB}/syncthing_gtk/windows.py
 ${PYSITELIB}/syncthing_gtk/windows.pyc
 ${PYSITELIB}/syncthing_gtk/windows.pyo
@@ -118,8 +122,10 @@ share/icons/hicolor/16x16/status/si-syncthing-black-8.png
 share/icons/hicolor/16x16/status/si-syncthing-black-9.png
 share/icons/hicolor/16x16/status/si-syncthing-black-idle.png
 share/icons/hicolor/16x16/status/si-syncthing-black-unknown.png
+share/icons/hicolor/16x16/status/si-syncthing-black-warning.png
 share/icons/hicolor/16x16/status/si-syncthing-idle.png
 share/icons/hicolor/16x16/status/si-syncthing-unknown.png
+share/icons/hicolor/16x16/status/si-syncthing-warning.png
 share/icons/hicolor/16x16/status/si-syncthing-white-0.png
 share/icons/hicolor/16x16/status/si-syncthing-white-1.png
 share/icons/hicolor/16x16/status/si-syncthing-white-10.png
@@ -134,6 +140,7 @@ share/icons/hicolor/16x16/status/si-syncthing-white-8.png
 share/icons/hicolor/16x16/status/si-syncthing-white-9.png
 share/icons/hicolor/16x16/status/si-syncthing-white-idle.png
 share/icons/hicolor/16x16/status/si-syncthing-white-unknown.png
+share/icons/hicolor/16x16/status/si-syncthing-white-warning.png
 share/icons/hicolor/24x24/apps/syncthing-gtk.png
 share/icons/hicolor/24x24/status/si-syncthing-0.png
 share/icons/hicolor/24x24/status/si-syncthing-1.png
@@ -161,8 +168,10 @@ share/icons/hicolor/24x24/status/si-syncthing-black-8.png
 share/icons/hicolor/24x24/status/si-syncthing-black-9.png
 share/icons/hicolor/24x24/status/si-syncthing-black-idle.png
 share/icons/hicolor/24x24/status/si-syncthing-black-unknown.png
+share/icons/hicolor/24x24/status/si-syncthing-black-warning.png
 share/icons/hicolor/24x24/status/si-syncthing-idle.png
 share/icons/hicolor/24x24/status/si-syncthing-unknown.png
+share/icons/hicolor/24x24/status/si-syncthing-warning.png
 share/icons/hicolor/24x24/status/si-syncthing-white-0.png
 share/icons/hicolor/24x24/status/si-syncthing-white-1.png
 share/icons/hicolor/24x24/status/si-syncthing-white-10.png
@@ -177,6 +186,7 @@ share/icons/hicolor/24x24/status/si-syncthing-white-8.png
 share/icons/hicolor/24x24/status/si-syncthing-white-9.png
 share/icons/hicolor/24x24/status/si-syncthing-white-idle.png
 share/icons/hicolor/24x24/status/si-syncthing-white-unknown.png
+share/icons/hicolor/24x24/status/si-syncthing-white-warning.png
 share/icons/hicolor/256x256/apps/syncthing-gtk.png
 share/icons/hicolor/32x32/apps/syncthing-gtk.png
 share/icons/hicolor/32x32/status/si-syncthing-0.png
@@ -205,8 +215,10 @@ share/icons/hicolor/32x32/status/si-syncthing-black-8.png
 share/icons/hicolor/32x32/status/si-syncthing-black-9.png
 share/icons/hicolor/32x32/status/si-syncthing-black-idle.png
 share/icons/hicolor/32x32/status/si-syncthing-black-unknown.png
+share/icons/hicolor/32x32/status/si-syncthing-black-warning.png
 share/icons/hicolor/32x32/status/si-syncthing-idle.png
 share/icons/hicolor/32x32/status/si-syncthing-unknown.png
+share/icons/hicolor/32x32/status/si-syncthing-warning.png
 share/icons/hicolor/32x32/status/si-syncthing-white-0.png
 share/icons/hicolor/32x32/status/si-syncthing-white-1.png
 share/icons/hicolor/32x32/status/si-syncthing-white-10.png
@@ -221,22 +233,14 @@ share/icons/hicolor/32x32/status/si-syncthing-white-8.png
 share/icons/hicolor/32x32/status/si-syncthing-white-9.png
 share/icons/hicolor/32x32/status/si-syncthing-white-idle.png
 share/icons/hicolor/32x32/status/si-syncthing-white-unknown.png
+share/icons/hicolor/32x32/status/si-syncthing-white-warning.png
 share/icons/hicolor/64x64/apps/syncthing-gtk-error.png
 share/icons/hicolor/64x64/apps/syncthing-gtk.png
 share/icons/hicolor/64x64/emblems/emblem-syncthing-active.png
 share/icons/hicolor/64x64/emblems/emblem-syncthing-error.png
 share/icons/hicolor/64x64/emblems/emblem-syncthing-offline.png
 share/icons/hicolor/64x64/emblems/emblem-syncthing.png
-share/locale/cs/LC_MESSAGES/syncthing-gtk.mo
-share/locale/de/LC_MESSAGES/syncthing-gtk.mo
-share/locale/en/LC_MESSAGES/syncthing-gtk.mo
-share/locale/es/LC_MESSAGES/syncthing-gtk.mo
-share/locale/fr/LC_MESSAGES/syncthing-gtk.mo
-share/locale/lt/LC_MESSAGES/syncthing-gtk.mo
-share/locale/ru/LC_MESSAGES/syncthing-gtk.mo
-share/locale/sk/LC_MESSAGES/syncthing-gtk.mo
-share/locale/vi/LC_MESSAGES/syncthing-gtk.mo
-share/locale/zh/LC_MESSAGES/syncthing-gtk.mo
+share/metainfo/me.kozec.syncthingtk.appdata.xml
 share/pixmaps/syncthing-gtk.png
 share/syncthing-gtk/about.glade
 share/syncthing-gtk/app.glade

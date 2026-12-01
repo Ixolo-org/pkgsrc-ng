@@ -1,21 +1,22 @@
-# $NetBSD: Makefile,v 1.34 2016/08/03 10:22:47 adam Exp $
-#
+# $NetBSD: Makefile,v 1.94 2026/09/02 19:02:22 wiz Exp $
 
-DISTNAME=		scummvm-tools-1.4.0
-PKGREVISION=		21
-CATEGORIES=		games
-MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=scummvm/}
-EXTRACT_SUFX=		.tar.bz2
+DISTNAME=	scummvm-tools-2.9.0
+PKGREVISION=	4
+CATEGORIES=	games
+MASTER_SITES=	https://www.scummvm.org/frs/scummvm-tools/${PKGVERSION_NOREV}/
+EXTRACT_SUFX=	.tar.xz
 
-MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://scummvm.sourceforge.net/
-COMMENT=		Conversion and compression tools for ScummVM
-LICENSE=		gnu-gpl-v2
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://scummvm.sourceforge.net/
+COMMENT=	Conversion and compression tools for ScummVM
+LICENSE=	gnu-gpl-v2
 
-USE_LANGUAGES=	c c++
-USE_TOOLS+=	gmake
-HAS_CONFIGURE=	yes
-CONFIGURE_ARGS+=	--prefix=${PREFIX}
+USE_CXX_FEATURES=	c++11
+USE_LANGUAGES=		c c++
+USE_TOOLS+=		gmake
+HAS_CONFIGURE=		yes
+CONFIGURE_ARGS=		--prefix=${PREFIX}
+CONFIGURE_ARGS+=	--with-wx-prefix=${PREFIX}
 
 INSTALLATION_DIRS=	bin
 
@@ -25,7 +26,7 @@ INSTALLATION_DIRS=	bin
 .include "../../converters/libiconv/buildlink3.mk"
 .include "../../devel/boost-libs/buildlink3.mk"
 .include "../../devel/zlib/buildlink3.mk"
-.include "../../graphics/png/buildlink3.mk"
 .include "../../graphics/freetype2/buildlink3.mk"
-.include "../../x11/wxGTK28/buildlink3.mk"
+.include "../../graphics/png/buildlink3.mk"
+.include "../../x11/wxGTK32/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

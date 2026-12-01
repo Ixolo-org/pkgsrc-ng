@@ -1,8 +1,9 @@
-# $NetBSD: Makefile,v 1.1 2016/05/21 18:50:31 youri Exp $
+# $NetBSD: Makefile,v 1.40 2026/09/02 19:01:39 wiz Exp $
 
+PKGREVISION= 16
 .include "../../meta-pkgs/mate/Makefile.common"
 
-DISTNAME=	mate-common-${MATE_VERSION}
+DISTNAME=	mate-common-${VERSION:R}.0
 CATEGORIES=	devel
 
 COMMENT=	Sample files for MATE Application development

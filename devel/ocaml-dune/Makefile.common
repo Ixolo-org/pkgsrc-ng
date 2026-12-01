@@ -1,0 +1,14 @@
+# $NetBSD: Makefile.common,v 1.16 2026/07/26 06:18:14 wiz Exp $
+
+# used by devel/ocaml-dune-configurator/Makefile
+
+DUNE_VERSION=	3.23.1
+DISTNAME=	${GITHUB_PROJECT}-${DUNE_VERSION}
+
+LICENSE=	mit
+
+MASTER_SITES=	${MASTER_SITE_GITHUB:=ocaml/}
+GITHUB_PROJECT=	dune
+
+DISTINFO_FILE=	${PKGDIR}/../../devel/ocaml-dune/distinfo
+PATCHDIR=	${PKGDIR}/../../devel/ocaml-dune/patches

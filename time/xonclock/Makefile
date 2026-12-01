@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.22 2014/08/21 16:10:10 jperkin Exp $
+# $NetBSD: Makefile,v 1.33 2025/11/17 11:01:36 wiz Exp $
 #
 
 DISTNAME=	xonclock-0.0.9.4
-PKGREVISION=	7
+PKGREVISION=	15
 CATEGORIES=	time
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=xonclock/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://xonclock.sourceforge.net/
+HOMEPAGE=	https://xonclock.sourceforge.net/
 COMMENT=	Analog clock
 LICENSE=	gnu-gpl-v2
 

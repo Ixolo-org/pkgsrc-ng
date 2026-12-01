@@ -1,0 +1,9 @@
+@comment $NetBSD: PLIST,v 1.4 2025/09/23 00:13:33 gdt Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/unpaddedbase64/__init__.py
+${PYSITELIB}/unpaddedbase64/__init__.pyc
+${PYSITELIB}/unpaddedbase64/__init__.pyo
+${PYSITELIB}/unpaddedbase64/py.typed

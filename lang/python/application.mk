@@ -1,4 +1,4 @@
-# $NetBSD: application.mk,v 1.11 2014/01/25 10:45:50 wiz Exp $
+# $NetBSD: application.mk,v 1.15 2024/01/27 02:08:28 riastradh Exp $
 #
 # Replace the #! interpreter for Python scripts.
 #
@@ -10,7 +10,12 @@
 # Package-settable variables:
 #
 # REPLACE_PYTHON
-#	A list of Python scripts to be installed, relative to ${WRKSRC}.
+#	A list of filename patterns for Python scripts to be installed,
+#	relative to ${WRKSRC}.
+#
+# REPLACE_TOOL_PYTHON
+#	A list of filename patterns for Python scripts to be run at
+#	build time, relative to ${WRKSRC}.
 #
 # Keywords: python
 #
@@ -19,7 +24,14 @@
 
 .if defined(REPLACE_PYTHON)
 REPLACE_INTERPRETER+=	python
-REPLACE.python.old=	.*python[^ ]*
+REPLACE.python.old=	.*python3\{0,1\}[^ ]*
 REPLACE.python.new=	${PYTHONBIN}
 REPLACE_FILES.python=	${REPLACE_PYTHON}
+.endif
+
+.if defined(REPLACE_TOOL_PYTHON)
+REPLACE_INTERPRETER+=		tool-python
+REPLACE.tool-python.old=	.*python3\{0,1\}[^ ]*
+REPLACE.tool-python.new=	${TOOL_PYTHONBIN}
+REPLACE_FILES.tool-python=	${REPLACE_TOOL_PYTHON}
 .endif

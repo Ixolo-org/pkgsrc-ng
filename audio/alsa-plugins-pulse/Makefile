@@ -1,8 +1,8 @@
-# $NetBSD: Makefile,v 1.22 2016/08/04 17:03:32 ryoon Exp $
+# $NetBSD: Makefile,v 1.46 2026/09/02 19:00:44 wiz Exp $
 
-DISTNAME=	alsa-plugins-1.1.1
+DISTNAME=	alsa-plugins-1.2.7.1
 PKGNAME=	${DISTNAME:S/plugins/plugins-pulse/}
-PKGREVISION=	1
+PKGREVISION=	5
 CATEGORIES=	audio
 MASTER_SITES=	ftp://ftp.alsa-project.org/pub/plugins/
 EXTRACT_SUFX=	.tar.bz2

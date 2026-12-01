@@ -1,12 +1,14 @@
-# $NetBSD: Makefile,v 1.25 2014/10/09 14:06:37 wiz Exp $
+# $NetBSD: Makefile,v 1.40 2026/07/13 04:36:05 wiz Exp $
 
-DISTNAME=		simage-1.7.0
-PKGREVISION=		3
+DISTNAME=		simage-1.8.3
+PKGREVISION=		4
 CATEGORIES=		graphics
-MASTER_SITES=		https://bitbucket.org/Coin3D/coin/downloads/
+MASTER_SITES=		${MASTER_SITE_GITHUB:=coin3d/}
+GITHUB_PROJECT=		simage
+GITHUB_TAG=		v1.8.3
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.coin3d.org/
+HOMEPAGE=		https://www.coin3d.org/
 COMMENT=		Library for image format loaders and front-ends
 LICENSE=		public-domain
 
@@ -15,6 +17,8 @@ USE_LANGUAGES=		c c++
 USE_LIBTOOL=		yes
 
 CONFIGURE_ARGS+=	--with-xwd --with-mpeg2enc
+
+CFLAGS+=		-Wno-implicit-function-declaration
 
 .include "../../audio/libsndfile/buildlink3.mk"
 .include "../../audio/libvorbis/buildlink3.mk"

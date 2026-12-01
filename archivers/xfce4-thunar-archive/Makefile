@@ -1,20 +1,19 @@
-# $NetBSD: Makefile,v 1.3 2016/08/03 10:22:26 adam Exp $
-#
+# $NetBSD: Makefile,v 1.44 2026/09/02 19:00:43 wiz Exp $
 
-PKGREVISION= 2
+PKGREVISION= 6
 .include "../../meta-pkgs/xfce4/Makefile.common"
 
-DISTNAME=	thunar-archive-plugin-0.3.1
+DISTNAME=	thunar-archive-plugin-0.5.3
 PKGNAME=	xfce4-${DISTNAME}
 CATEGORIES=	archivers
-MASTER_SITES=	http://archive.xfce.org/src/thunar-plugins/thunar-archive-plugin/0.3/
+MASTER_SITES=	https://archive.xfce.org/src/thunar-plugins/thunar-archive-plugin/0.5/
 
-MAINTAINER=	gls@NetBSD.org
-HOMEPAGE=	http://goodies.xfce.org/projects/thunar-plugins/thunar-archive-plugin
+MAINTAINER=	youri@NetBSD.org
+HOMEPAGE=	https://goodies.xfce.org/projects/thunar-plugins/thunar-archive-plugin
 COMMENT=	Thunar archive plugin
 
-DEPENDS=	file-roller-[0-9]*:../../archivers/file-roller
+DEPENDS=	xarchiver-[0-9]*:../../archivers/xarchiver
 
-.include "../../sysutils/xfce4-thunar/buildlink3.mk"
 .include "../../graphics/hicolor-icon-theme/buildlink3.mk"
+.include "../../sysutils/xfce4-thunar/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

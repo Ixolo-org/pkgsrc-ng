@@ -1,0 +1,19 @@
+@comment $NetBSD: PLIST,v 1.5 2025/04/15 05:38:02 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/AUTHORS
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/AUTHORS.rst
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/${WHEEL_INFODIR}/pbr.json
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/aioresponses/__init__.py
+${PYSITELIB}/aioresponses/__init__.pyc
+${PYSITELIB}/aioresponses/__init__.pyo
+${PYSITELIB}/aioresponses/compat.py
+${PYSITELIB}/aioresponses/compat.pyc
+${PYSITELIB}/aioresponses/compat.pyo
+${PYSITELIB}/aioresponses/core.py
+${PYSITELIB}/aioresponses/core.pyc
+${PYSITELIB}/aioresponses/core.pyo
+${PYSITELIB}/aioresponses/py.typed

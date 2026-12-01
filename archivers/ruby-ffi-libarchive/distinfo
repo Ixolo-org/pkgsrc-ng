@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.10 2024/02/03 14:58:45 taca Exp $
+
+BLAKE2s (ffi-libarchive-1.1.14.gem) = ad2a0ba5feb12bd092ae689cb2f38d11a0db070b796e7471a5dbc2ef423bab84
+SHA512 (ffi-libarchive-1.1.14.gem) = 410efe981e5bb9fde5bc413d2f9ecd67a6bc64bc4cd7eef1425e077fe1ab339c8cb7ad8c4765ad334e638afe911602acb567c4fe2c6c9930abe42e8f9e3e6752
+Size (ffi-libarchive-1.1.14.gem) = 16384 bytes

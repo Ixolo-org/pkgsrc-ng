@@ -1,9 +1,10 @@
-# $NetBSD: Makefile,v 1.21 2013/02/26 10:21:46 joerg Exp $
+# $NetBSD: Makefile,v 1.25 2025/11/17 11:00:17 wiz Exp $
 
 DISTNAME=	gqmpeg-skins-20030712
 PKGREVISION=	6
 CATEGORIES=	audio
 MASTER_SITES=	http://gqmpeg.sourceforge.net/skins/
+DIST_SUBDIR=	gqmpeg-skins
 DISTFILES+=	\
 		2black.tar.gz \
 		4thTry.tar.gz \
@@ -75,12 +76,11 @@ DISTFILES+=	\
 		zoom-information.tar.gz
 
 MAINTAINER=	hubertf@NetBSD.org
-HOMEPAGE=	http://gqmpeg.sourceforge.net/
+HOMEPAGE=	https://gqmpeg.sourceforge.net/
 COMMENT=	Skins for gqmpeg
 
 DEPENDS+=	gqmpeg-[0-9]*:../../audio/gqmpeg-devel
 
-DIST_SUBDIR=	gqmpeg-skins
 WRKSRC=		${WRKDIR}
 NO_BUILD=	yes
 

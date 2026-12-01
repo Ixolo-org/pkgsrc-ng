@@ -1,18 +1,16 @@
-# $NetBSD: Makefile,v 1.22 2014/12/14 13:47:49 mef Exp $
-#
+# $NetBSD: Makefile,v 1.26 2023/07/03 13:11:48 wiz Exp $
 
 DISTNAME=	xpdf-latin2-2011-aug-15
 PKGNAME=	xpdf-latin2-20110815
 CATEGORIES=	print
-MASTER_SITES=	ftp://ftp.foolabs.com/pub/xpdf/ \
-		http://gd.tuwien.ac.at/publishing/xpdf/
+#MASTER_SITES=	https://dl.xpdfreader.com/xpdf-latin2.tar.gz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.foolabs.com/xpdf/
+HOMEPAGE=	https://www.xpdfreader.com/
 COMMENT=	Xpdf support files for Latin-2
 LICENSE=	gnu-gpl-v2 OR gnu-gpl-v3
 
-DEPENDS+=	xpdf>=2.02:../../print/xpdf
+DEPENDS+=	xpdf>=2.02<4:../../print/xpdf
 
 WRKSRC=		${WRKDIR}/xpdf-latin2
 NO_CONFIGURE=	yes

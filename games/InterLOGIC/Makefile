@@ -1,15 +1,15 @@
-# $NetBSD: Makefile,v 1.15 2015/04/25 14:22:51 tnn Exp $
+# $NetBSD: Makefile,v 1.17 2025/01/06 21:49:08 ktnb Exp $
 #
 
 DISTNAME=		interLOGIC-src-0.30
 # authors' preferred casing
 PKGNAME=		InterLOGIC-0.30
-PKGREVISION=		10
+PKGREVISION=		11
 CATEGORIES=		games
 MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=interlogic/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://sourceforge.net/projects/interlogic/
+HOMEPAGE=		https://sourceforge.net/projects/interlogic/
 COMMENT=		Logic/puzzle game based on the old Amiga game "Balls"
 
 WRKSRC=			${WRKDIR}/interlogic

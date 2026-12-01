@@ -1,6 +1,11 @@
-@comment $NetBSD: PLIST,v 1.7 2014/05/30 15:28:06 schmonz Exp $
+@comment $NetBSD: PLIST,v 1.12 2026/06/30 09:58:48 wiz Exp $
 bin/offlineimap
-${PYSITELIB}/${EGG_FILE}
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/entry_points.txt
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/COPYING
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
 ${PYSITELIB}/offlineimap/CustomConfig.py
 ${PYSITELIB}/offlineimap/CustomConfig.pyc
 ${PYSITELIB}/offlineimap/CustomConfig.pyo
@@ -10,9 +15,6 @@ ${PYSITELIB}/offlineimap/__init__.pyo
 ${PYSITELIB}/offlineimap/accounts.py
 ${PYSITELIB}/offlineimap/accounts.pyc
 ${PYSITELIB}/offlineimap/accounts.pyo
-${PYSITELIB}/offlineimap/emailutil.py
-${PYSITELIB}/offlineimap/emailutil.pyc
-${PYSITELIB}/offlineimap/emailutil.pyo
 ${PYSITELIB}/offlineimap/error.py
 ${PYSITELIB}/offlineimap/error.pyc
 ${PYSITELIB}/offlineimap/error.pyo
@@ -46,9 +48,6 @@ ${PYSITELIB}/offlineimap/folder/__init__.pyo
 ${PYSITELIB}/offlineimap/globals.py
 ${PYSITELIB}/offlineimap/globals.pyc
 ${PYSITELIB}/offlineimap/globals.pyo
-${PYSITELIB}/offlineimap/imaplib2.py
-${PYSITELIB}/offlineimap/imaplib2.pyc
-${PYSITELIB}/offlineimap/imaplib2.pyo
 ${PYSITELIB}/offlineimap/imaplibutil.py
 ${PYSITELIB}/offlineimap/imaplibutil.pyc
 ${PYSITELIB}/offlineimap/imaplibutil.pyo
@@ -88,9 +87,6 @@ ${PYSITELIB}/offlineimap/repository/Maildir.pyo
 ${PYSITELIB}/offlineimap/repository/__init__.py
 ${PYSITELIB}/offlineimap/repository/__init__.pyc
 ${PYSITELIB}/offlineimap/repository/__init__.pyo
-${PYSITELIB}/offlineimap/syncmaster.py
-${PYSITELIB}/offlineimap/syncmaster.pyc
-${PYSITELIB}/offlineimap/syncmaster.pyo
 ${PYSITELIB}/offlineimap/threadutil.py
 ${PYSITELIB}/offlineimap/threadutil.pyc
 ${PYSITELIB}/offlineimap/threadutil.pyo
@@ -121,6 +117,9 @@ ${PYSITELIB}/offlineimap/utils/__init__.pyo
 ${PYSITELIB}/offlineimap/utils/const.py
 ${PYSITELIB}/offlineimap/utils/const.pyc
 ${PYSITELIB}/offlineimap/utils/const.pyo
+${PYSITELIB}/offlineimap/utils/distro_utils.py
+${PYSITELIB}/offlineimap/utils/distro_utils.pyc
+${PYSITELIB}/offlineimap/utils/distro_utils.pyo
 ${PYSITELIB}/offlineimap/utils/stacktrace.py
 ${PYSITELIB}/offlineimap/utils/stacktrace.pyc
 ${PYSITELIB}/offlineimap/utils/stacktrace.pyo

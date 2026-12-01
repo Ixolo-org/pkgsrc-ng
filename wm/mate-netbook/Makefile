@@ -1,9 +1,9 @@
-# $NetBSD: Makefile,v 1.2 2016/08/03 10:23:29 adam Exp $
+# $NetBSD: Makefile,v 1.43 2026/09/02 19:04:53 wiz Exp $
 
-PKGREVISION= 1
+PKGREVISION= 16
 .include "../../meta-pkgs/mate/Makefile.common"
 
-DISTNAME=	mate-netbook-${MATE_VERSION}
+DISTNAME=	mate-netbook-${VERSION:R}.0
 CATEGORIES=	wm
 
 COMMENT=	Simple window management tool for MATE desktop
@@ -19,9 +19,7 @@ CONF_FILES+=	${PREFIX}/share/examples/mate-netbook/xdg/autostart/mate-maximus-au
 .include "../../x11/mate-desktop/buildlink3.mk"
 .include "../../x11/mate-panel/buildlink3.mk"
 .include "../../devel/glib2/buildlink3.mk"
-.include "../../devel/libwnck/buildlink3.mk"
-.include "../../x11/gtk2/buildlink3.mk"
-.include "../../x11/libXtst/buildlink3.mk"
+.include "../../devel/libwnck3/buildlink3.mk"
 .include "../../x11/libfakekey/buildlink3.mk"
 .include "../../x11/libunique/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

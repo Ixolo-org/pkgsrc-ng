@@ -1,30 +1,42 @@
-# $NetBSD: Makefile,v 1.16 2016/03/05 11:28:36 jperkin Exp $
+# $NetBSD: Makefile,v 1.69 2026/09/02 19:02:26 wiz Exp $
 #
 
-DISTNAME=	gpsbabel-1.5.2
-PKGREVISION=	1
+GITHUB_PROJECT=	gpsbabel
+VERSION=	1.9.0
+GH_VERSION=	1_9_0
+GITHUB_TAG=	refs/tags/gpsbabel_${GH_VERSION}
+DISTNAME=	gpsbabel_${GH_VERSION}
+PKGNAME=	gpsbabel-${VERSION}
+PKGREVISION=	11
 CATEGORIES=	geography
-MASTER_SITES=	${MASTER_SITE_LOCAL}
-# Download from official site apparently only via interactive form,
-# but code is gnu-gpl-v2 so hosted elsewhere.
-# older versions were at
-# MASTER_SITES+=	http://archlinux-stuff.googlecode.com/files/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=GPSBabel/}
 
-MAINTAINER=	gdt@NetBSD.org
-HOMEPAGE=	http://www.gpsbabel.org/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://www.gpsbabel.org/
+#HOMEPAGE=	https://github.com/gpsbabel/gpsbabel
 COMMENT=	Utility to convert and fetch GPS related data
 LICENSE=	gnu-gpl-v2
 
-USE_LANGUAGES=	c c++
+WRKSRC=		${WRKDIR}/${GITHUB_PROJECT}-${DISTNAME}
 
-TEST_TARGET=	check
+USE_LANGUAGES+=		c c++
+USE_CXX_FEATURES+=	c++11
+USE_TOOLS+=		pkg-config
 
-LIBS.Darwin+=	-lexpat
+INSTALLATION_DIRS+=	bin
+do-install:
+	${INSTALL} ${WRKSRC}/${CMAKE_BUILD_DIR}/gpsbabel ${DESTDIR}${PREFIX}/bin
 
-GNU_CONFIGURE=	yes
+.include "../../devel/cmake/build.mk"
 
-.include "../../devel/libusb/buildlink3.mk"
+.include "../../devel/libusb1/buildlink3.mk"
+.include "../../devel/zlib/buildlink3.mk"
 .include "../../textproc/expat/buildlink3.mk"
-.include "../../x11/qt4-libs/buildlink3.mk"
-.include "../../x11/qt4-tools/buildlink3.mk"
+.include "../../x11/qt5-qtbase/buildlink3.mk"
+.include "../../x11/qt5-qtserialport/buildlink3.mk"
+.include "../../x11/qt5-qttools/buildlink3.mk"
+# \todo Consider option 
+CMAKE_CONFIGURE_ARGS+=	-DGPSBABEL_MAPPREVIEW=OFF
+#.include "../../x11/qt5-qtwebengine/buildlink3.mk"
+
 .include "../../mk/bsd.pkg.mk"

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.3 2015/11/03 20:44:40 agc Exp $
+$NetBSD: distinfo,v 1.7 2022/04/14 04:36:03 markd Exp $
 
-SHA1 (tex-Asana-Math-37556/Asana-Math.doc.tar.xz) = 6f98b10278fcea77568e2ad477d26fc55418e3a1
-RMD160 (tex-Asana-Math-37556/Asana-Math.doc.tar.xz) = f6fbd279be762f5dd3a6e5d814b2246b98921e63
-SHA512 (tex-Asana-Math-37556/Asana-Math.doc.tar.xz) = 80f850a0c07c60d9917a2e6af1e444367683bb8129c49606f9aa379fa0d2998d728cd819c662982cc412552be6bd94d4a28c54132b02b05f96145e4f7b73e736
-Size (tex-Asana-Math-37556/Asana-Math.doc.tar.xz) = 1732 bytes
+BLAKE2s (asana-math.doc.r59629.tar.xz) = e1538d4814e49912fccfa7ab94edb3b69a19cbbc6667fcd917a3a6bc7fb465fd
+SHA512 (asana-math.doc.r59629.tar.xz) = 86b064ede8b8d77b9722d967de612e4a0e8758a29a6a3909b625fe2fa8ebe9551359a442376e8ee8a9dadf5d295d197328914411144c6f94e0b0fe16692eb128
+Size (asana-math.doc.r59629.tar.xz) = 3752 bytes

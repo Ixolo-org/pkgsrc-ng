@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.6 2012/10/23 19:51:39 asau Exp $
-#
+# $NetBSD: Makefile,v 1.9 2026/02/22 08:18:19 wiz Exp $
 
 DISTNAME=	zidrav4unix-1.2.0
 PKGNAME=	zidrav-1.20
+PKGREVISION=	1
 CATEGORIES=	sysutils
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=zidrav/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://sourceforge.net/projects/zidrav
+HOMEPAGE=	https://sourceforge.net/projects/zidrav/
 COMMENT=	File corruption detection and repair program
 
 USE_LANGUAGES=	c c++

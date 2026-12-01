@@ -1,0 +1,21 @@
+# $NetBSD: cargo-depends.mk,v 1.4 2024/05/10 17:25:52 adam Exp $
+
+CARGO_CRATE_DEPENDS+=	aho-corasick-1.1.3
+CARGO_CRATE_DEPENDS+=	binfarce-0.2.1
+CARGO_CRATE_DEPENDS+=	fallible-iterator-0.2.0
+CARGO_CRATE_DEPENDS+=	json-0.12.4
+CARGO_CRATE_DEPENDS+=	libc-0.2.154
+CARGO_CRATE_DEPENDS+=	memchr-2.7.2
+CARGO_CRATE_DEPENDS+=	memmap2-0.9.4
+CARGO_CRATE_DEPENDS+=	multimap-0.10.0
+CARGO_CRATE_DEPENDS+=	pdb-0.8.0
+CARGO_CRATE_DEPENDS+=	pico-args-0.5.0
+CARGO_CRATE_DEPENDS+=	regex-1.10.4
+CARGO_CRATE_DEPENDS+=	regex-automata-0.4.6
+CARGO_CRATE_DEPENDS+=	regex-syntax-0.8.3
+CARGO_CRATE_DEPENDS+=	scroll-0.11.0
+CARGO_CRATE_DEPENDS+=	term_size-0.3.2
+CARGO_CRATE_DEPENDS+=	uuid-1.8.0
+CARGO_CRATE_DEPENDS+=	winapi-0.3.9
+CARGO_CRATE_DEPENDS+=	winapi-i686-pc-windows-gnu-0.4.0
+CARGO_CRATE_DEPENDS+=	winapi-x86_64-pc-windows-gnu-0.4.0

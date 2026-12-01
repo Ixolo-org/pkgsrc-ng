@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.16 2015/11/26 13:40:13 mef Exp $
+$NetBSD: distinfo,v 1.21 2024/08/11 02:31:44 wen Exp $
 
-SHA1 (Catalyst-Manual-5.9009.tar.gz) = 23656cd36bc9db30f0d16bed19a36b8bd8469115
-RMD160 (Catalyst-Manual-5.9009.tar.gz) = cba2a59cb0feb7b889825f77a357927ad6dc3ef8
-SHA512 (Catalyst-Manual-5.9009.tar.gz) = b180fbf32ff73c8f9b939e976a451b757d89a50170d51ee4ba7c9ed1e87fe7ac494823fb87db6886952fe37851275dc71d616ac97540f4dfe2374821b156cade
-Size (Catalyst-Manual-5.9009.tar.gz) = 166731 bytes
+BLAKE2s (Catalyst-Manual-5.9013.tar.gz) = 6dc795683d47168afb7806722ff8fa3028d25c80249a6d27362c3b24257af3b9
+SHA512 (Catalyst-Manual-5.9013.tar.gz) = b83a57583bbbb280dcaa9a2b21f3d8d186daf39460e34a55e33d029ef753b022c9d2a0321de67cc666bccfc5959346889d7a2c0cd16a9a898e8d69def65bc157
+Size (Catalyst-Manual-5.9013.tar.gz) = 176896 bytes

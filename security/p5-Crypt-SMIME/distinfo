@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.9 2026/07/30 22:11:19 wen Exp $
+
+BLAKE2s (Crypt-SMIME-0.33.tar.gz) = 3b73d3f24db0418689ef53c1f1c8f00202dcc538d21c4908d2d2b280fe93fc83
+SHA512 (Crypt-SMIME-0.33.tar.gz) = 66995e4e729e809146e7ff36e969be4591786779b980af6f591dc53c6b250abd9c63c7b99d3fb3fc7cc2f1e4254fa1ad39f66f090d21f41419ddd971da7b1608
+Size (Crypt-SMIME-0.33.tar.gz) = 29766 bytes

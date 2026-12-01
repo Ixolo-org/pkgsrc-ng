@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.8 2015/11/28 10:12:57 alnsn Exp $
+$NetBSD: distinfo,v 1.15 2023/03/07 18:53:40 adam Exp $
 
-SHA1 (valgrind-3.11.0.tar.bz2) = 340757e91d9e83591158fe8bb985c6b11bc53de5
-RMD160 (valgrind-3.11.0.tar.bz2) = 2fe13f93a85d8008f99b955dbb98351549073bd1
-SHA512 (valgrind-3.11.0.tar.bz2) = a25f97fa80aef4ad1e86b303886cd7a97aac248820a4c24e3d3dc26567dd7d2d86db237866468fd43885a9fb8534cb0a8e301a3c752fffbc231a2842272999da
-Size (valgrind-3.11.0.tar.bz2) = 11910809 bytes
+BLAKE2s (valgrind-3.20.0.tar.bz2) = 714b0962777e6210b24ea5da6fbdf69fee2a65fb799f701854af41414c45724b
+SHA512 (valgrind-3.20.0.tar.bz2) = d6bfb9284d0410134ee7e2a5975b13c01508dd5587b562947d8197b3c113b76fdfac88c4072948be68bbf0dbeb17b4d1acb1412ce898adaa83c30ae2c6a1c12b
+Size (valgrind-3.20.0.tar.bz2) = 16469274 bytes

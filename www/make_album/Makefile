@@ -1,9 +1,9 @@
-# $NetBSD: Makefile,v 1.22 2016/07/09 06:39:13 wiz Exp $
+# $NetBSD: Makefile,v 1.27 2022/06/28 11:37:06 wiz Exp $
 #
 
 DISTNAME=	make_album_1_6
 PKGNAME=	make_album-1.6
-PKGREVISION=	11
+PKGREVISION=	16
 CATEGORIES=	www
 MASTER_SITES=	http://www.burren.cx/david/files/
 

@@ -1,15 +1,15 @@
-# $NetBSD: Makefile,v 1.30 2014/09/08 21:24:45 wiz Exp $
+# $NetBSD: Makefile,v 1.35 2025/08/30 22:46:25 wiz Exp $
 #
 
 DISTNAME=	subtitleripper-0.3-4
 PKGNAME=	subtitleripper-0.3.4
-PKGREVISION=	8
+PKGREVISION=	12
 CATEGORIES=	textproc graphics
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=subtitleripper/}
 EXTRACT_SUFX=	.tgz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://sourceforge.net/projects/subtitleripper/
+HOMEPAGE=	https://sourceforge.net/projects/subtitleripper/
 COMMENT=	Subtitle ripping program
 
 DEPENDS+=	gocr-[0-9]*:../../graphics/gocr

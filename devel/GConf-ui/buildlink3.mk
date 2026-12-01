@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.26 2016/08/03 10:22:09 adam Exp $
+# $NetBSD: buildlink3.mk,v 1.63 2026/09/02 19:01:20 wiz Exp $
 
 BUILDLINK_TREE+=	GConf-ui
 
@@ -6,8 +6,8 @@ BUILDLINK_TREE+=	GConf-ui
 GCONF_UI_BUILDLINK3_MK:=
 
 BUILDLINK_API_DEPENDS.GConf-ui+=	GConf-ui>=2.8.0.1
-BUILDLINK_ABI_DEPENDS.GConf-ui+=	GConf-ui>=2.32.4nb16
-BUILDLINK_PKGSRCDIR.GConf-ui?=	../../devel/GConf-ui
+BUILDLINK_ABI_DEPENDS.GConf-ui+=	GConf-ui>=3.2.5nb7
+BUILDLINK_PKGSRCDIR.GConf-ui?=		../../devel/GConf-ui
 
 .include "../../devel/GConf/buildlink3.mk"
 .include "../../x11/gtk2/buildlink3.mk"

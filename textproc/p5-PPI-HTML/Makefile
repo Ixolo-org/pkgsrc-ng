@@ -1,19 +1,21 @@
-# $NetBSD: Makefile,v 1.11 2016/06/08 19:24:31 wiz Exp $
+# $NetBSD: Makefile,v 1.23 2026/07/16 19:05:05 wiz Exp $
 
 DISTNAME=	PPI-HTML-1.08
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	7
+PKGREVISION=	17
 CATEGORIES=	textproc perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=PPI/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/PPI-HTML/
+HOMEPAGE=	https://metacpan.org/release/PPI-HTML
 COMMENT=	Perl 5 module to generate syntax-hightlighted HTML for Perl
 LICENSE=	${PERL5_LICENSE}
 
 USE_LANGUAGES=		# empty
 PERL5_PACKLIST=		auto/PPI/HTML/.packlist
 PERL5_MODULE_TYPE=	Module::Install::Bundled
+
+MAKE_ENV+=	PERL_USE_UNSAFE_INC=1
 
 DEPENDS+=	p5-CSS-Tiny>=1.10:../../www/p5-CSS-Tiny
 DEPENDS+=	p5-PPI>=0.990:../../devel/p5-PPI

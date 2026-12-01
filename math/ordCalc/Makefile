@@ -1,16 +1,15 @@
-# $NetBSD: Makefile,v 1.10 2015/08/18 07:31:12 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.16 2026/08/04 20:29:07 wiz Exp $
 
 ORDCALCVER=	0.2
 PKGNAME=	ordCalc-${ORDCALCVER}
 DISTNAME=	ordCalc_${ORDCALCVER}
-PKGREVISION=	6
+PKGREVISION=	8
 CATEGORIES=	math
-MASTER_SITES=	http://mtnmath.com/ord/
+#MASTER_SITES=	http://mtnmath.com/ord/
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	is@NetBSD.org
-HOMEPAGE=	http://mtnmath.com/ord/
+#HOMEPAGE=	https://mtnmath.com/ord/
 COMMENT=	Ordinal arithmetic calculator and research tool
 LICENSE=	gnu-gpl-v2
 
@@ -21,9 +20,9 @@ USE_LIBTOOL=	yes
 BUILD_TARGET=	EXE
 TEST_TARGET=	TEST
 
-DOCS=           ${DESTDIR}${PREFIX}/share/doc/ordCalc
+DOCS=		${DESTDIR}${PREFIX}/share/doc/ordCalc
 
-AUTO_MKDIRS=yes
+AUTO_MKDIRS=	yes
 
 do-install:
 	${INSTALL_PROGRAM} ${WRKSRC}/src/ord ${DESTDIR}${PREFIX}/bin
@@ -32,6 +31,12 @@ do-install:
 	${INSTALL_DATA} ${WRKSRC}/ordinal.pdf ${DOCS}
 
 
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../devel/gmp/buildlink3.mk"
 .include "../../devel/ncurses/buildlink3.mk"

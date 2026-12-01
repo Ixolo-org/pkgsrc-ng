@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.20 2016/06/08 19:22:22 wiz Exp $
+# $NetBSD: Makefile,v 1.31 2026/07/16 19:01:32 wiz Exp $
 
 DISTNAME=	Unicode-Map8-0.13
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	7
+PKGREVISION=	17
 CATEGORIES=	converters perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Unicode/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Unicode-Map8/
+HOMEPAGE=	https://metacpan.org/release/Unicode-Map8
 COMMENT=	Perl5 module providing mapping tables between charsets
 LICENSE=	${PERL5_LICENSE}
 

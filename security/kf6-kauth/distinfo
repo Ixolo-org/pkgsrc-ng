@@ -1,0 +1,6 @@
+$NetBSD: distinfo,v 1.5 2026/09/06 10:05:17 markd Exp $
+
+BLAKE2s (kauth-6.29.0.tar.xz) = 6def5836d22bf3c3f6c1d23fc871a6626f2858650d8b7ac74649105a99719828
+SHA512 (kauth-6.29.0.tar.xz) = 8f8808a25b9e44362c3d682073c3ee14bc269a993149fb414ce21e1c158a23f39c28cddfd70c2e40ee3caa74e17ed5583ee967f7ba361e51f9c6d8c333981752
+Size (kauth-6.29.0.tar.xz) = 2273680 bytes
+SHA1 (patch-cmake_KF6AuthMacros.cmake) = e29f400af5256b8507904bc3c981b2ee8c7d3904

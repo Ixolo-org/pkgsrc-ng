@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.10 2026/07/24 02:10:56 wen Exp $
+
+BLAKE2s (DateTime-Calendar-Julian-0.108.tar.gz) = 032fc389a63b1cccf77c183f7b882ef62e08616990652b84b351e66164742ed3
+SHA512 (DateTime-Calendar-Julian-0.108.tar.gz) = a8cd9467f76f51214e75e2c7149a7aac7b562f0e59a97406ad353d7d0ec58d374628228454bdb5e7a63ac5213b703974dc398ed87938653ad4fbb028a8a0aac7
+Size (DateTime-Calendar-Julian-0.108.tar.gz) = 21707 bytes

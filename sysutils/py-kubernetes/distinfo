@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.13 2026/09/08 05:51:13 adam Exp $
+
+BLAKE2s (kubernetes-36.0.3.tar.gz) = b25a6be187f5854a2b005a38830579eef3f0e214406718ea3733e62996fac010
+SHA512 (kubernetes-36.0.3.tar.gz) = fc53d0610eacb6b37169eeaf7a093e9e6d2c688bd13d9c85421e51e30771aec802ba6b9031e39ef6f4d3065c01c186eb3b871f7fc0dd666da4a48007c74675e5
+Size (kubernetes-36.0.3.tar.gz) = 2337528 bytes

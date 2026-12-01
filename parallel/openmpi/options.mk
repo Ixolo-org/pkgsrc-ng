@@ -1,7 +1,8 @@
-# $NetBSD: options.mk,v 1.9 2015/12/13 06:49:01 markd Exp $
+# $NetBSD: options.mk,v 1.11 2022/08/25 22:09:14 thor Exp $
 
 PKG_OPTIONS_VAR=	PKG_OPTIONS.openmpi
-PKG_SUPPORTED_OPTIONS=	debug f90 java sge
+PKG_SUPPORTED_OPTIONS=	debug f90 java sge slurm
+PKG_SUGGESTED_OPTIONS+=	f90
 
 .include "../../mk/bsd.options.mk"
 
@@ -9,23 +10,19 @@ PKG_SUPPORTED_OPTIONS=	debug f90 java sge
 CONFIGURE_ARGS+=	--enable-debug
 .endif
 
-PLIST_VARS+=		f90 java sge
+PLIST_VARS+=		f08 f90 java sge
 
 .if !empty(PKG_OPTIONS:Mf90)
+USE_LANGUAGES+=		fortran
 GCC_REQD+=		4.7
-GCCDIR=			${PREFIX}/gcc47
-CONFIGURE_ARGS+=	--enable-mpi-f90
-CONFIGURE_ENV+=		FC=${GCCDIR}/bin/gfortran
+CONFIGURE_ARGS+=	--enable-mpi-fortran=yes
+# Enabling fortran builds for Fortran 90, and also for Fortran 08 if
+# the toolchain is good enough.  In 2022, start by assuming that
+# USE_LANGUAGES=fortran gets us a sufficiently modern compiler.
 PLIST.f90=		yes
-
-SUBST_CLASSES+=		f90
-SUBST_STAGE.f90=	post-configure
-SUBST_FILES.f90=	ompi/tools/wrappers/mpif90-wrapper-data.txt
-SUBST_SED.f90=		-e 's,^compiler=.*$$,compiler=${GCCDIR}/bin/gfortran,'
-SUBST_SED.f90+=		-e 's,^linker_flags=,linker_flags= -R${GCCDIR}/lib ,'
-SUBST_SED.f90+=		-e 's,^linker_flags=,linker_flags= -L${GCCDIR}/lib ,'
+PLIST.f08=		yes
 .else
-CONFIGURE_ARGS+=	--disable-mpi-f90
+CONFIGURE_ARGS+=	--enable-mpi-fortran=no
 .endif
 
 .if !empty(PKG_OPTIONS:Mjava)
@@ -37,8 +34,14 @@ CONFIGURE_ARGS+=	--disable-mpi-java
 .endif
 
 .if !empty(PKG_OPTIONS:Msge)
-CONFIGURE_ARGS+=        --with-sge
+CONFIGURE_ARGS+=	--with-sge
 PLIST.sge=		yes
 .else
 CONFIGURE_ARGS+=	--without-sge
+.endif
+
+.if !empty(PKG_OPTIONS:Mslurm)
+CONFIGURE_ARGS+=	--with-slurm
+.else
+CONFIGURE_ARGS+=	--without-slurm
 .endif

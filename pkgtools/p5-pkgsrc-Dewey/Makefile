@@ -1,21 +1,27 @@
-# $NetBSD: Makefile,v 1.29 2016/06/08 19:24:17 wiz Exp $
+# $NetBSD: Makefile,v 1.44 2026/07/16 19:04:37 wiz Exp $
 
 PKGNAME=	p5-pkgsrc-Dewey-1.1
-PKGREVISION=	7
+PKGREVISION=	17
 CATEGORIES=	pkgtools perl5
 
-MAINTAINER=	wiz@NetBSD.org
-HOMEPAGE=	http://www.NetBSD.org/docs/pkgsrc/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://www.NetBSD.org/docs/pkgsrc/
 COMMENT=	Perl module to compare pkgsrc Dewey numbers
 LICENSE=	${PERL5_LICENSE} OR 2-clause-bsd
 
-CPPFLAGS+=	-DHAVE_CTYPE_H -DHAVE_STDLIB_H -DHAVE_STRING_H
+CPPFLAGS+=		-DHAVE_CTYPE_H -DHAVE_STDLIB_H -DHAVE_STRING_H
 CPPFLAGS.NetBSD+=	-DHAVE_ERR_H
-CPPFLAGS.Linux+=	-fPIC
+CPPFLAGS.Linux+=	-fPIC -DHAVE_ERR_H
 
-USE_LANGUAGES=		c
+USE_LANGUAGES=		c99
 USE_FEATURES+=		err
 MAKE_ENV+=		LIBS=${LIBS:Q}
+
+.include "../../mk/compiler.mk"
+
+.if ${PKGSRC_COMPILER:Msunpro}
+CPPFLAGS+=		-xcode=pic32
+.endif
 
 PERL5_PACKLIST=		auto/pkgsrc/Dewey/.packlist
 

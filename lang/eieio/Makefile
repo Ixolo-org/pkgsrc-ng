@@ -1,19 +1,14 @@
-# $NetBSD: Makefile,v 1.23 2013/04/06 20:27:22 rodent Exp $
-#
+# $NetBSD: Makefile,v 1.30 2025/11/17 11:01:01 wiz Exp $
 
 DISTNAME=	eieio-0.17
 PKGNAME=	${EMACS_PKGNAME_PREFIX}${DISTNAME}
-PKGREVISION=	4
+PKGREVISION=	5
 CATEGORIES=	lang editors
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=cedet/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://cedet.sourceforge.net/eieio.shtml
+HOMEPAGE=	https://cedet.sourceforge.net/eieio.shtml
 COMMENT=	Enhanced Integration of Emacs Interpreted Objects
-
-EMACS_VERSIONS_ACCEPTED= \
-	emacs20 emacs21 emacs21nox emacs22 emacs22nox \
-	xemacs214 xemacs214nox xemacs215 xemacs215nox
 
 EMACS_MODULES+=	base
 MAKEFLAGS+=	EMACS=${EMACS_BIN:Q}

@@ -1,21 +1,22 @@
-# $NetBSD: Makefile,v 1.6 2015/02/04 20:49:06 joerg Exp $
+# $NetBSD: Makefile,v 1.10 2026/03/18 10:09:21 nia Exp $
 #
 
-DISTNAME=		exifprobe-2.0.1
+DISTNAME=		exifprobe-2.1.0.20201230
 CATEGORIES=		graphics
-MASTER_SITES=		http://www.virtual-cafe.com/~dhh/tools.d/exifprobe.d/
+MASTER_SITES=		${MASTER_SITE_GITHUB:=hfiguiere/}
+GITHUB_TAG=		eee65ff3c62fed3fff35e690230820bd80c90381
 
-MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE= http://www.virtual-cafe.com/~dhh/tools.d/exifprobe.d/exifprobe.html
-COMMENT=		EXIF data extractor
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://github.com/hfiguiere/exifprobe
+COMMENT=	EXIF data extractor
+LICENSE=	modified-bsd
 
 # byteorder.h problems
 MAKE_JOBS_SAFE=	no
 
 CFLAGS.SunOS+=		-Du_int32_t=uint32_t
+CFLAGS.SunOS+=		-D__EXTENSIONS__
 
-INSTALL_MAKE_FLAGS+=	BINDIR=${DESTDIR}${PREFIX}/bin \
-			MANDIR=${DESTDIR}${PREFIX}/${PKGMANDIR}/man1
-INSTALLATION_DIRS+=	bin ${PKGMANDIR}/man1
+INSTALL_MAKE_FLAGS=	MANDIR=${PREFIX}/${PKGMANDIR}/man1
 
 .include "../../mk/bsd.pkg.mk"

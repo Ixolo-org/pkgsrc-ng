@@ -1,14 +1,15 @@
-# $NetBSD: Makefile,v 1.14 2016/04/11 19:01:35 ryoon Exp $
-#
+# $NetBSD: Makefile,v 1.41 2026/01/07 08:47:34 wiz Exp $
 
-DISTNAME=	libchewing-0.4.0
-PKGREVISION=	4
+GITHUB_PROJECT=	libchewing
+GITHUB_RELEASE=	v${PKGVERSION_NOREV}
+DISTNAME=	libchewing-0.5.1
+PKGREVISION=	12
 CATEGORIES=	chinese inputmethod
-MASTER_SITES=	https://github.com/chewing/libchewing/releases/download/v${PKGVERSION_NOREV}/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=chewing/}
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://chewing.im/
+HOMEPAGE=	https://chewing.im/
 COMMENT=	The intelligent phonetic input method library
 LICENSE=	gnu-lgpl-v2.1
 

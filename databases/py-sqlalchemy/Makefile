@@ -1,20 +1,22 @@
-# $NetBSD: Makefile,v 1.21 2016/09/07 13:43:05 adam Exp $
+# $NetBSD: Makefile,v 1.102 2026/09/02 15:13:36 adam Exp $
 
-DISTNAME=	SQLAlchemy-1.0.15
-PKGNAME=	${PYPKGPREFIX}-${DISTNAME:tl}
+DISTNAME=	sqlalchemy-2.0.52
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
 CATEGORIES=	databases python
 MASTER_SITES=	${MASTER_SITE_PYPI:=S/SQLAlchemy/}
 
-MAINTAINER=	tonnerre@NetBSD.org
-HOMEPAGE=	http://www.sqlalchemy.org/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://www.sqlalchemy.org/
 COMMENT=	Python SQL toolkit and Object Relational Mapper
 LICENSE=	mit
 
-BUILD_DEPENDS+=	${PYPKGPREFIX}-nose>=0.11:../../devel/py-nose
-BUILD_DEPENDS+=	${PYPKGPREFIX}-mock>=0:../../devel/py-mock
+TOOL_DEPENDS+=	${PYPKGPREFIX}-cython>=0.29.24:../../devel/py-cython
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+DEPENDS+=	${PYPKGPREFIX}-greenlet>=1:../../devel/py-greenlet
+DEPENDS+=	${PYPKGPREFIX}-typing-extensions>=4.6.0:../../devel/py-typing-extensions
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-xdist>=0:../../devel/py-test-xdist
 
-REPLACE_PYTHON=	lib/sqlalchemy/testing/runner.py
+PYTHON_VERSIONS_INCOMPATIBLE=	310 311
 
-.include "../../lang/python/application.mk"
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,16 +1,16 @@
-# $NetBSD: Makefile,v 1.7 2014/05/30 21:06:39 pettai Exp $
+# $NetBSD: Makefile,v 1.10 2025/09/30 16:07:38 wiz Exp $
 #
 
-DISTNAME=	rbldnsd-0.997a
-PKGNAME=	${DISTNAME:S/_/-/}
+DISTNAME=	rbldnsd-0.998
 CATEGORIES=	net
 MASTER_SITES=	http://www.corpit.ru/mjt/rbldnsd/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.corpit.ru/mjt/rbldnsd/
+HOMEPAGE=	https://www.corpit.ru/mjt/rbldnsd/
 COMMENT=	Efficient DNS daemon to serve DNSBL zones
+LICENSE=	gnu-gpl-v1
 
-WRKSRC=		${WRKDIR}/rbldnsd-0.997a
+WRKSRC=		${WRKDIR}/${DISTNAME}
 HAS_CONFIGURE=	yes
 
 .include "../../mk/bsd.prefs.mk"
@@ -43,7 +43,7 @@ do-install:
 	    ${DESTDIR}${PREFIX}/${PKGMANDIR}/man8/
 	set -e; for doc in ${RBLDNSD_DOCS}; do \
 	    ${INSTALL_DATA} ${WRKSRC}/"$$doc" \
-	    ${DESTDIR}/${PREFIX}/share/doc/rbldnsd/; \
+	    ${DESTDIR}${PREFIX}/share/doc/rbldnsd/; \
 	    done
 
 .include "../../mk/bsd.pkg.mk"

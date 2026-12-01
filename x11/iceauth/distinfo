@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.7 2015/11/04 03:28:33 agc Exp $
+$NetBSD: distinfo,v 1.13 2026/04/19 07:54:12 wiz Exp $
 
-SHA1 (iceauth-1.0.7.tar.bz2) = 83d67e47167de52192c679a0f0a41f4ba51a5b94
-RMD160 (iceauth-1.0.7.tar.bz2) = a5d042212fadfe4c5c96fc197c7789d7a7f517de
-SHA512 (iceauth-1.0.7.tar.bz2) = 4fe08b3137904c99219456716879cbdf5b49ca9bf390011ffb44b1e896f9a6e008b5f761346a533e682f5cfbf18d18a859c74ad4268ec8d40002ffb79c33bcd7
-Size (iceauth-1.0.7.tar.bz2) = 135656 bytes
+BLAKE2s (iceauth-1.0.11.tar.xz) = 863fa26e1d3492a7f461b5ec51d1df065a9e7f6a9d8427d7425928245d71ca0a
+SHA512 (iceauth-1.0.11.tar.xz) = 7b3dffb2c1209e00bc11301ace3f802f052ae1062fba20011787ac185e2fd3a6c96ede3ddf37d9be3e41fa91f381e42e71fd61a7e63e8e3945351e16af2f57a6
+Size (iceauth-1.0.11.tar.xz) = 140540 bytes

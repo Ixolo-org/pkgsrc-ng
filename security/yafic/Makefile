@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.9 2016/03/05 11:29:27 jperkin Exp $
+# $NetBSD: Makefile,v 1.14 2023/10/24 22:11:01 wiz Exp $
 
 DISTNAME=	yafic-1.2.2
-PKGREVISION=	1
+PKGREVISION=	3
 CATEGORIES=	security
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=yafic/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.saddi.com/software/yafic/
+HOMEPAGE=	https://www.saddi.com/software/yafic/
 COMMENT=	File integrity checker
 LICENSE=	modified-bsd
 

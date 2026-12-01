@@ -1,7 +1,7 @@
-# $NetBSD: Makefile,v 1.5 2016/03/25 21:13:51 joerg Exp $
+# $NetBSD: Makefile,v 1.30 2026/08/04 20:28:54 wiz Exp $
 
-DISTNAME=	ori-0.8.1
-PKGREVISION=	2
+DISTNAME=	ori-0.8.2
+PKGREVISION=	15
 CATEGORIES=	filesystems
 MASTER_SITES=	https://bitbucket.org/orifs/ori/downloads/
 EXTRACT_SUFX=	.tar.xz
@@ -11,10 +11,13 @@ HOMEPAGE=	http://ori.scs.stanford.edu/
 COMMENT=	Secure distributed file system
 LICENSE=	isc
 
-BUILD_DEPENDS+=	scons>=2.0:../../devel/scons
-
 USE_LANGUAGES=	c c++
 USE_TOOLS+=	pkg-config
+
+# (insert swearing)
+CWRAPPERS_APPEND.cxx+=	-Wno-narrowing
+
+SCONS_INSTALL_ARGS+=	DESTDIR=${DESTDIR}
 
 SUBST_CLASSES+=		man
 SUBST_SED.man+=		-e "s,share/man,${PKGMANDIR},"
@@ -29,18 +32,17 @@ _WRAP_EXTRA_ARGS.CXX+=	-D_KERNTYPES
 CWRAPPERS_APPEND.cxx+=	-D_KERNTYPES
 .endif
 
-do-build:
-	cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} ${PREFIX}/bin/scons
-
-do-install:
-	cd ${WRKSRC} && ${SETENV} ${INSTALL_ENV} ${PREFIX}/bin/scons install PREFIX=${DESTDIR}${PREFIX}
-
-# configure script demands libevent 2.0 or greater
-BUILDLINK_API_DEPENDS.libevent+=	libevent>=2.0
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../archivers/xz/buildlink3.mk"
-.include "../../devel/boost-headers/buildlink3.mk"
+BUILDLINK_API_DEPENDS.libevent+=	libevent>=2.0
 .include "../../devel/libevent/buildlink3.mk"
+PYTHON_FOR_BUILD_ONLY=	yes
+.include "../../devel/scons4/build.mk"
 .include "../../mk/fuse.buildlink3.mk"
 .include "../../net/mDNSResponder/buildlink3.mk"
 .include "../../security/openssl/buildlink3.mk"

@@ -1,8 +1,5 @@
-$NetBSD: distinfo,v 1.42 2016/09/11 16:06:53 taca Exp $
+$NetBSD: distinfo,v 1.48 2024/08/19 11:55:25 adam Exp $
 
-SHA1 (groonga-6.0.8.tar.gz) = e00954641ac1e8594f37853e6f9d2aab59496061
-RMD160 (groonga-6.0.8.tar.gz) = 18ffe56b547204f0a5cf891f2ffae83016f46324
-SHA512 (groonga-6.0.8.tar.gz) = 1f4effe375f58a2604851f5af58e004e5da098898a488a14a9da0e0806efb00ef01d0cbfae3312535241133e84707b2824dd88593d4ff29580ca22f7247ea7ec
-Size (groonga-6.0.8.tar.gz) = 13704493 bytes
-SHA1 (patch-data_scripts_Makefile.in) = 3ad802186af2d4a95286322546d29d33a1505928
-SHA1 (patch-vendor_nginx-1.11.3_auto_install) = bc3c0557e18dd41dad20ab36933e160f3c557c78
+BLAKE2s (groonga-14.0.6.tar.gz) = bed32dab1f72bcaa1b2f3d769ec6680c0db153f7c91215f7f8a9df1f8afb94b6
+SHA512 (groonga-14.0.6.tar.gz) = b4d980931b2d21a73f0ae8ce1fb7d61d1bef452c3d086124c3bcdaa761ae591517b0568003cf40d231ade5bdb7da74584fb1411efa21dc6a4a9b4e561562826c
+Size (groonga-14.0.6.tar.gz) = 48912876 bytes

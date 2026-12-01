@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2026/06/07 04:14:55 taca Exp $
+
+BLAKE2s (doorkeeper-i18n-5.2.9.gem) = bf0e0ad18a21b5310208a21768025180e7831146bfe8fcaf4c49885562d70b4a
+SHA512 (doorkeeper-i18n-5.2.9.gem) = 733410ea6e6da4042c2ab719e84ab925839793d19da8fb20168beaed4a065dcd7d5fbcf1e1457d0f0f8a90fca628e16eb7a6c8c7eb216abfe926860303cc75a6
+Size (doorkeeper-i18n-5.2.9.gem) = 45568 bytes

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2026/09/06 10:05:15 markd Exp $
+
+BLAKE2s (ksvg-6.29.0.tar.xz) = 0c9e6817c1a8602e22ff739f739019ab6e5e3b05825e3150e3f55f29e8df0934
+SHA512 (ksvg-6.29.0.tar.xz) = 7bad6fd91b032cd9f516b1391987d81969cd8a6f6ebf9b98eff17ddd27966b4d8cc9d50e93ffb6bb74e0f50afe09feaa4ba3772ef9f89b091c9611d73af571b1
+Size (ksvg-6.29.0.tar.xz) = 86412 bytes

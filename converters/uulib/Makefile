@@ -1,9 +1,8 @@
-# $NetBSD: Makefile,v 1.45 2012/10/03 00:20:18 asau Exp $
-#
+# $NetBSD: Makefile,v 1.47 2025/10/07 08:48:08 wiz Exp $
 
 DISTNAME=	uudeview-0.5.20
 PKGNAME=	uulib-0.5.20
-PKGREVISION=	5
+PKGREVISION=	6
 CATEGORIES=	converters
 MASTER_SITES=	http://www.fpx.de/fp/Software/UUDeview/download/
 
@@ -15,6 +14,8 @@ GNU_CONFIGURE=	yes
 CONFIGURE_DIRS=	uulib
 BUILD_DIRS=	uulib
 USE_LIBTOOL=	yes
+
+CFLAGS+=	-DSTDC_HEADERS=1
 
 BUILD_TARGET=	libuu.la
 

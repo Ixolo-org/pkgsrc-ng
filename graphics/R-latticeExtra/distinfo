@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.3 2016/04/09 11:02:10 wen Exp $
+$NetBSD: distinfo,v 1.8 2026/02/17 01:26:34 mef Exp $
 
-SHA1 (R/latticeExtra_0.6-28.tar.gz) = aa69ca76b26295a9fd1f037769725be74169703b
-RMD160 (R/latticeExtra_0.6-28.tar.gz) = f429ef40f9a9a10bd083715f46ec3d7bde8ea7a2
-SHA512 (R/latticeExtra_0.6-28.tar.gz) = a5d2532dc6f1d428035b07d220076055585fa8fab02ab50884c2076b90ffefa38ea854a1625cc3e6a705ff5ac82060fcdee9cb244dcf33545fbd90e7ccf90077
-Size (R/latticeExtra_0.6-28.tar.gz) = 1294369 bytes
+BLAKE2s (R/latticeExtra_0.6-31.tar.gz) = 8df53551757ae9c006c0447a70926c885229f1289a6ba3e2ae4e212dc6c2cc0a
+SHA512 (R/latticeExtra_0.6-31.tar.gz) = 3c07164f4c65851559c4d487bec1b7f55d36591cf4bca9e3294595dd4912bc7e297a555c3954c8b84847cee51a3b25411448649fac66a588ef052cfbda205951
+Size (R/latticeExtra_0.6-31.tar.gz) = 1294027 bytes

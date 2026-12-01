@@ -1,9 +1,8 @@
-$NetBSD: distinfo,v 1.24 2015/11/03 23:27:09 agc Exp $
+$NetBSD: distinfo,v 1.32 2024/08/27 16:56:57 gdt Exp $
 
-SHA1 (mailman-2.1.20.tgz) = 457fef0bc4f100af2512cc25a10b1d51dc287a01
-RMD160 (mailman-2.1.20.tgz) = b0147399baa57976a8eb5cc48b8ae6fb0aec7978
-SHA512 (mailman-2.1.20.tgz) = 2821ce9f22f7f927f3f3e51ad949b43066be4510aa781c63de1acdc8bec5408e242ece7e83bbf77affcdab61fa9715cb239ceed197cda647e8e56308ba9adce7
-Size (mailman-2.1.20.tgz) = 9204867 bytes
+BLAKE2s (mailman-2.1.39.tgz) = c94e24bb305546af36787b111f69f086332ab0c9ab7352bb5656499478c9c2a8
+SHA512 (mailman-2.1.39.tgz) = f5d6b16e4c8bae608d9c98182ec6a10b9bdd2cf4be7286d35991b5315b053be600e59753cc37444ebe9eacffc9b1d20bc5f64cf8ec6be953285b455ab1ba1356
+Size (mailman-2.1.39.tgz) = 9508474 bytes
 SHA1 (patch-aa) = 9684b1caeb52f31ee6967eae3f9a464de214879e
 SHA1 (patch-ab) = 39f6294e53110bd1fd09b1e90ab46820f4d48e3f
 SHA1 (patch-ad) = 665884b9dd1789e4abd430c762bdbfd707d48d30
@@ -12,4 +11,4 @@ SHA1 (patch-af) = 985a619a055151d998cefd0c1b7280a0d55f889e
 SHA1 (patch-ag) = fac40640db483c2e9db3a79ec0696dc60596e453
 SHA1 (patch-ah) = c7cde35f787c003ace550a98d8d5e166ba2d48dc
 SHA1 (patch-ai) = f3afeba664b0cca27f160fde3b94c7b7f8498e57
-SHA1 (patch-configure) = 3e5d61af86cad56c0c698c5093584fad508810f2
+SHA1 (patch-configure) = 0c4f29b7f5e5cb6c1c0f42f12022fcf6e0fa1309

@@ -1,7 +1,7 @@
-# $NetBSD: Makefile,v 1.24 2016/03/05 11:29:05 jperkin Exp $
+# $NetBSD: Makefile,v 1.28 2023/10/24 22:10:18 wiz Exp $
 
-DISTNAME=	httping-2.4
-PKGREVISION=	1
+DISTNAME=	httping-2.5
+PKGREVISION=	2
 CATEGORIES=	net
 MASTER_SITES=	http://www.vanheusden.com/httping/
 EXTRACT_SUFX=	.tgz
@@ -20,7 +20,7 @@ CONFIGURE_ARGS+=	--with-openssl
 
 LDFLAGS.Darwin=		-lintl
 LDFLAGS.NetBSD=		-lintl
-LDFLAGS.SunOS=		-lnsl -lsocket -lresolv -lintl
+LDFLAGS.SunOS=		-lnsl -lsocket -lresolv
 
 .include "../../devel/gettext-lib/buildlink3.mk"
 .include "../../security/openssl/buildlink3.mk"

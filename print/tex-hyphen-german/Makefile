@@ -1,16 +1,16 @@
-# $NetBSD: Makefile,v 1.6 2016/06/16 04:06:06 markd Exp $
+# $NetBSD: Makefile,v 1.20 2026/03/26 08:07:43 markd Exp $
 
 DISTNAME=	hyphen-german
-PKGNAME=	tex-${DISTNAME}-2016
-TEXLIVE_REV=	40340
+PKGNAME=	tex-${DISTNAME}-2026
+TEXLIVE_REV=	78069
 
 MAINTAINER=	minskim@NetBSD.org
 COMMENT=	Hyphenation patterns for German
 LICENSE=	lppl-1.3c
 
-CONFLICTS+=	teTeX-texmf<=3.0nb12
-DEPENDS+=	tex-hyphen-base-[0-9]*:../../print/tex-hyphen-base
+DEPENDS+=	tex-dehyph-[0-9]*:../../print/tex-dehyph
 DEPENDS+=	tex-hyph-utf8-[0-9]*:../../print/tex-hyph-utf8
+DEPENDS+=	tex-hyphen-base-[0-9]*:../../print/tex-hyphen-base
 
 TEX_HYPHEN_DAT+=	german loadhyph-de-1901.tex
 TEX_HYPHEN_DAT+=	ngerman loadhyph-de-1996.tex
@@ -19,29 +19,29 @@ TEX_HYPHEN_DEF+=	\\addlanguage{german}{loadhyph-de-1901.tex}{}{2}{2}
 TEX_HYPHEN_DEF+=	\\addlanguage{ngerman}{loadhyph-de-1996.tex}{}{2}{2}
 TEX_HYPHEN_DEF+=	\\addlanguage{swissgerman}{loadhyph-de-ch-1901.tex}{}{2}{2}
 
-TEX_HYPHEN_LUA+=	['german'] = { \
-			  loader = 'loadhyph-de-1901.tex', \
-			  lefthyphenmin = 2, \
-			  righthyphenmin = 2, \
-			  synonyms = {  }, \
-			  patterns = 'hyph-de-1901.pat.txt', \
-			  hyphenation = '', \
+TEX_HYPHEN_LUA+=	['german']={ \
+			  loader='loadhyph-de-1901.tex', \
+			  lefthyphenmin=2, \
+			  righthyphenmin=2, \
+			  synonyms={}, \
+			  patterns='hyph-de-1901.pat.txt', \
+			  hyphenation='', \
 			},
-TEX_HYPHEN_LUA+=	['ngerman'] = { \
-			  loader = 'loadhyph-de-1996.tex', \
-			  lefthyphenmin = 2, \
-			  righthyphenmin = 2, \
-			  synonyms = {  }, \
-			  patterns = 'hyph-de-1996.pat.txt', \
-			  hyphenation = '', \
+TEX_HYPHEN_LUA+=	['ngerman']={ \
+			  loader='loadhyph-de-1996.tex', \
+			  lefthyphenmin=2, \
+			  righthyphenmin=2, \
+			  synonyms={}, \
+			  patterns='hyph-de-1996.pat.txt', \
+			  hyphenation='', \
 			},
-TEX_HYPHEN_LUA+=	['swissgerman'] = { \
-			  loader = 'loadhyph-de-ch-1901.tex', \
-			  lefthyphenmin = 2, \
-			  righthyphenmin = 2, \
-			  synonyms = {  }, \
-			  patterns = 'hyph-de-ch-1901.pat.txt', \
-			  hyphenation = '', \
+TEX_HYPHEN_LUA+=	['swissgerman']={ \
+			  loader='loadhyph-de-ch-1901.tex', \
+			  lefthyphenmin=2, \
+			  righthyphenmin=2, \
+			  synonyms={}, \
+			  patterns='hyph-de-ch-1901.pat.txt', \
+			  hyphenation='', \
 			},
 
 .include "../../print/texlive/package.mk"

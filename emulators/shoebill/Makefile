@@ -1,7 +1,7 @@
-# $NetBSD: Makefile,v 1.7 2016/07/10 06:36:40 wiz Exp $
+# $NetBSD: Makefile,v 1.32 2026/09/02 19:01:59 wiz Exp $
 
 DISTNAME=	shoebill-0.0.5
-PKGREVISION=	1
+PKGREVISION=	22
 CATEGORIES=	emulators
 MASTER_SITES=	${MASTER_SITE_GITHUB:=pruten/}
 
@@ -9,9 +9,6 @@ MAINTAINER=	hauke@NetBSD.org
 HOMEPAGE=	https://github.com/pruten/shoebill/
 COMMENT=	Macintosh II emulator that runs A/UX
 LICENSE=	2-clause-bsd
-
-# Missing long double math functions
-NOT_FOR_PLATFORM=	NetBSD-[0-6]*-*
 
 USE_TOOLS+=	perl gtar
 EXTRACT_USING=	gtar
@@ -21,8 +18,17 @@ REPLACE_PERL+=	core/macro.pl
 DOCDIR=		share/doc/shoebill
 INSTALLATION_DIRS= bin ${DOCDIR}
 
-CFLAGS+=	-g3
-INSTALL_UNSTRIPPED= yes
+CFLAGS+=		-g3
+INSTALL_UNSTRIPPED=	yes
+
+.include "../../mk/bsd.prefs.mk"
+.if ${OPSYS} == "Darwin"
+LDFLAGS+=		-framework OpenGL
+.else
+LDFLAGS+=		-lGL
+.endif
+
+CFLAGS.SunOS+=		-D_POSIX_PTHREAD_SEMANTICS
 
 do-build:
 	( cd ${WRKSRC}/sdl-gui && \
@@ -35,4 +41,5 @@ do-install:
 	${INSTALL_PROGRAM} ${WRKSRC}/sdl-gui/shoebill ${DESTDIR}${PREFIX}/bin
 
 .include "../../devel/SDL2/buildlink3.mk"
+.include "../../devel/libuuid/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

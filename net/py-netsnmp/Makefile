@@ -1,19 +1,16 @@
-# $NetBSD: Makefile,v 1.4 2016/07/09 13:04:01 wiz Exp $
+# $NetBSD: Makefile,v 1.14.22.1 2026/10/01 18:53:04 bsiegert Exp $
 
 .include "../../net/net-snmp/Makefile.common"
 
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME:S/net-snmp/netsnmp/}
-CATEGORIES=     net python
+CATEGORIES=	net python
 
-MAINTAINER=     pkgsrc-users@NetBSD.org
-COMMENT=        Python bindings to extensible SNMP implementation
+MAINTAINER=	pkgsrc-users@NetBSD.org
+COMMENT=	Python bindings to extensible SNMP implementation
 
-PYTHON_VERSIONS_INCOMPATIBLE=   34 35
+PYSETUPSUBDIR=	python
+WHEEL_NAME=	netsnmp_python-1.0a1
 
-USE_LANGUAGES=  	c
-EGG_NAME=		netsnmp_python-1.0a1
-PYSETUPSUBDIR=		python
-
+.include "../../lang/python/wheel.mk"
 .include "../../net/net-snmp/buildlink3.mk"
-.include "../../lang/python/egg.mk"
 .include "../../mk/bsd.pkg.mk"

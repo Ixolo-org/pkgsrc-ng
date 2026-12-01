@@ -1,4 +1,4 @@
-# $NetBSD: extract.mk,v 1.37 2014/03/02 09:45:42 obache Exp $
+# $NetBSD: extract.mk,v 1.45 2024/04/28 18:07:33 wiz Exp $
 #
 # The following variables may be set by the package Makefile and
 # specify how extraction happens:
@@ -27,11 +27,6 @@
 #	when using EXTRACT_CMD_DEFAULT.  See the comments at the head of
 #	the "extract" script for a definitive list of the available
 #	options.  The default list is empty.
-#
-#    EXTRACT_USING specifies the tool used to extract tar/ustar-format
-#	archives when using EXTRACT_CMD_DEFAULT.  The possible values are
-#	"bsdtar", "gtar", "nbtar", and "pax".
-#	By default, we use the "nbtar" tool (pkgsrc's pax-as-tar).
 #
 #    EXTRACT_ELEMENTS is a list of files within the distfile to extract
 #	when using EXTRACT_CMD_DEFAULT.  By default, this is empty, which
@@ -71,7 +66,7 @@ _EXTRACT_TARGETS+=	release-extract-lock
 
 .PHONY: extract
 .if !target(extract)
-.  if exists(${_COOKIE.extract})
+.  if exists(${_COOKIE.extract}) && !${_CLEANING}
 extract:
 	@${DO_NADA}
 .  elif defined(_PKGSRC_BARRIER)
@@ -85,7 +80,7 @@ extract: barrier
 acquire-extract-lock: acquire-lock
 release-extract-lock: release-lock
 
-.if exists(${_COOKIE.extract})
+.if exists(${_COOKIE.extract}) && !${_CLEANING}
 ${_COOKIE.extract}:
 	@${DO_NADA}
 .else
@@ -117,9 +112,9 @@ extract-message:
 
 .PHONY: extract-dir
 extract-dir:
-	${RUN}${MKDIR} ${EXTRACT_DIR}
+	@${MKDIR} ${EXTRACT_DIR}
 .for f in ${EXTRACT_ONLY}
-	${RUN}${MKDIR} ${EXTRACT_DIR.${f}}
+	@${MKDIR} ${EXTRACT_DIR.${f}}
 .endfor
 
 ######################################################################
@@ -131,10 +126,11 @@ extract-dir:
 .PHONY: extract-check-interactive
 extract-check-interactive:
 .if !empty(INTERACTIVE_STAGE:Mextract) && defined(BATCH)
-	@${ERROR_MSG} "The extract stage of this package requires user interaction"
-	@${ERROR_MSG} "Please extract manually with:"
-	@${ERROR_MSG} "    \"cd ${.CURDIR} && ${MAKE} extract\""
-	${RUN} ${FALSE}
+	${RUN}								\
+	${ERROR_MSG} "The extract stage of this package requires user interaction"; \
+	${ERROR_MSG} "Please extract manually with:";			\
+	${ERROR_MSG} "    \"cd ${.CURDIR} && ${MAKE} extract\"";	\
+	${FALSE}
 .else
 	@${DO_NADA}
 .endif
@@ -147,9 +143,10 @@ extract-check-interactive:
 ###
 .PHONY: extract-cookie
 extract-cookie:
-	${RUN}${TEST} ! -f ${_COOKIE.extract} || ${FALSE}
-	${RUN}${MKDIR} ${_COOKIE.extract:H}
-	${RUN}${ECHO} ${PKGNAME} > ${_COOKIE.extract}
+	${RUN}								\
+	${TEST} ! -f ${_COOKIE.extract} || ${FALSE};			\
+	${TEST} -d ${_COOKIE.extract:H} || ${MKDIR} ${_COOKIE.extract:H}; \
+	${ECHO} ${PKGNAME} > ${_COOKIE.extract}
 
 ######################################################################
 ### pre-extract, do-extract, post-extract (PUBLIC, override)
@@ -159,7 +156,6 @@ extract-cookie:
 ###
 .PHONY: pre-extract do-extract post-extract
 
-EXTRACT_USING?=		nbtar
 EXTRACT_ELEMENTS?=	# empty
 
 ###
@@ -172,6 +168,7 @@ _EXTRACT_ENV+=	${EXTRACT_OPTS_RAR:D	EXTRACT_OPTS_RAR=${EXTRACT_OPTS_RAR:Q}}
 _EXTRACT_ENV+=	${EXTRACT_OPTS_RPM:D	EXTRACT_OPTS_LHA=${EXTRACT_OPTS_RPM:Q}}
 _EXTRACT_ENV+=	${EXTRACT_OPTS_TAR:D	EXTRACT_OPTS_TAR=${EXTRACT_OPTS_TAR:Q}}
 _EXTRACT_ENV+=	${EXTRACT_OPTS_ZIP:D	EXTRACT_OPTS_ZIP=${EXTRACT_OPTS_ZIP:Q}}
+_EXTRACT_ENV+=	${EXTRACT_OPTS_ZSTD:D	EXTRACT_OPTS_ZSTD=${EXTRACT_OPTS_ZSTD:Q}}
 _EXTRACT_ENV+=	${EXTRACT_OPTS_ZOO:D	EXTRACT_OPTS_ZOO=${EXTRACT_OPTS_ZOO:Q}}
 _EXTRACT_ENV+=	${TOOLS_CMDLINE_BZCAT:D		BZCAT=${TOOLS_CMDLINE_BZCAT:Q}}
 _EXTRACT_ENV+=	${TOOLS_CAT:D		CAT=${TOOLS_CAT:Q}}
@@ -191,6 +188,7 @@ _EXTRACT_ENV+=	${TOOLS_UNZIP_CMD:D	UNZIP_CMD=${TOOLS_UNZIP_CMD:Q}}
 _EXTRACT_ENV+=	${TOOLS_UNZOO:D		UNZOO=${TOOLS_UNZOO:Q}}
 _EXTRACT_ENV+=	${TOOLS_XZCAT:D		XZCAT=${TOOLS_XZCAT:Q}}
 _EXTRACT_ENV+=	${TOOLS_7ZA:D		P7ZA=${TOOLS_7ZA:Q}}
+_EXTRACT_ENV+=	${TOOLS_ZSTD:D		ZSTD=${TOOLS_ZSTD:Q}}
 _EXTRACT_ENV+=	${EXTRACT_ENV}
 
 .if !empty(EXTRACT_USING:Mbsdtar)
@@ -216,12 +214,13 @@ EXTRACT_CMD_DEFAULT=	\
 
 EXTRACT_CMD?=	${EXTRACT_CMD_DEFAULT}
 
-DOWNLOADED_DISTFILE=	$${extract_file}
+DOWNLOADED_DISTFILE=	"$${extract_file}"
 
 .if !target(do-extract)
 do-extract: ${WRKDIR}
 .  for f in ${EXTRACT_ONLY}
 	${RUN} extract_file=${_DISTDIR:Q}/${f:Q}; export extract_file;	\
+	if [ "" != "${EXTRACT_OPTS_TAR.${f}}" ]; then EXTRACT_OPTS_TAR=${EXTRACT_OPTS_TAR.${f}}; export EXTRACT_OPTS_TAR; fi; \
 	cd ${WRKDIR} && cd ${EXTRACT_DIR.${f}} && ${EXTRACT_CMD}
 .  endfor
 .endif

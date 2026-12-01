@@ -1,15 +1,15 @@
-# $NetBSD: Makefile,v 1.26 2016/03/25 21:02:26 joerg Exp $
+# $NetBSD: Makefile,v 1.34 2026/08/04 20:29:21 wiz Exp $
 #
 
 DISTNAME=	Tix${TIX_VERSION}-src
 TIX_VERSION=	8.4.3
 PKGNAME=	tk-Tix-${TIX_VERSION}
-PKGREVISION=	5
+PKGREVISION=	9
 CATEGORIES=	x11 tcl tk
 MASTER_SITES=	http://downloads.sourceforge.net/project/tix/tix/8.4.3/
 
 MAINTAINER=	he@NetBSD.org
-HOMEPAGE=	http://tix.sourceforge.net/
+HOMEPAGE=	https://tix.sourceforge.net/
 COMMENT=	Powerful widget library for Tcl/Tk
 LICENSE=	2-clause-bsd
 
@@ -46,6 +46,12 @@ post-install:
 	done
 	(cd ${WRKSRC}/docs; tar cf - . ) | \
 		(cd ${DESTDIR}${PREFIX}/lib/Tix${TIX_VERSION}/docs; tar xfpB -)
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../lang/tcl/buildlink3.mk"
 .include "../../x11/tk/buildlink3.mk"

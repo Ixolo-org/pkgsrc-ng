@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.31 2013/03/02 20:33:25 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.40 2026/08/04 20:28:49 wiz Exp $
 
 DISTNAME=	xsqlmenu-2.10
-PKGREVISION=	13
+PKGREVISION=	20
 CATEGORIES=	databases
-MASTER_SITES=	http://www.jlab.org/~saw/xsqlmenu/
+MASTER_SITES=	https://www.jlab.org/~saw/xsqlmenu/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.jlab.org/~saw/xsqlmenu/
+HOMEPAGE=	https://userweb.jlab.org/~saw/xsqlmenu/
 COMMENT=	X based GUI for MySQL
+LICENSE=	gnu-gpl-v2
 
 USE_TOOLS+=	gmake
 MAKE_ENV+=	MAKE=${MAKE_PROGRAM:Q}
@@ -22,12 +22,17 @@ do-install:
 		${DESTDIR}${PREFIX}/share/doc/xsqlmenu
 	${INSTALL_DATA} ${WRKSRC}/xsqlmenu.lsm \
 		${DESTDIR}${PREFIX}/share/doc/xsqlmenu
-	${INSTALL_DATA} ${WRKSRC}/[A-Z][A-Z]* \
+	cd ${WRKSRC} && ${INSTALL_DATA} AUTHORS CHANGES COPYING TODO \
 		${DESTDIR}${PREFIX}/share/doc/xsqlmenu
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../mk/mysql.buildlink3.mk"
 .include "../../mk/jpeg.buildlink3.mk"
 .include "../../x11/libXpm/buildlink3.mk"
 .include "../../x11/xforms/buildlink3.mk"
-
 .include "../../mk/bsd.pkg.mk"

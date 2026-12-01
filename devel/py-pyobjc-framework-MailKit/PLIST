@@ -1,0 +1,12 @@
+@comment $NetBSD: PLIST,v 1.3 2025/02/05 08:05:35 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/pyobjc-build-info.txt
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/MailKit/__init__.py
+${PYSITELIB}/MailKit/__init__.pyc
+${PYSITELIB}/MailKit/__init__.pyo
+${PYSITELIB}/MailKit/_metadata.py
+${PYSITELIB}/MailKit/_metadata.pyc
+${PYSITELIB}/MailKit/_metadata.pyo

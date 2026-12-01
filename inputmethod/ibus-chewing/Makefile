@@ -1,18 +1,19 @@
-# $NetBSD: Makefile,v 1.46 2016/08/03 10:22:59 adam Exp $
-#
+# $NetBSD: Makefile,v 1.99 2026/09/02 19:03:04 wiz Exp $
 
-DISTNAME=	ibus-chewing-1.4.12-Source
+GITHUB_PROJECT=	ibus-chewing
+GITHUB_RELEASE=	${PKGVERSION_NOREV}
+DISTNAME=	ibus-chewing-1.5.1-Source
 PKGNAME=	${DISTNAME:S/-Source//}
-PKGREVISION=	5
+PKGREVISION=	26
 CATEGORIES=	inputmethod chinese
-MASTER_SITES=	https://github.com/definite/ibus-chewing/releases/download/${PKGVERSION_NOREV}/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=definite/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://code.google.com/p/ibus/
+HOMEPAGE=	https://github.com/ibus/ibus/wiki
 COMMENT=	Chewing engine for IBus input platform
 LICENSE=	gnu-gpl-v2
 
-BUILD_DEPENDS+=		gob2-[0-9]*:../../devel/gob2
+TOOL_DEPENDS+=		gob2-[0-9]*:../../devel/gob2
 
 USE_CMAKE=		yes
 USE_LANGUAGES=		c c++
@@ -20,14 +21,13 @@ USE_PKGLOCALEDIR=	yes
 USE_TOOLS+=		msgfmt pkg-config
 TOOLS_NOOP+=		msgmerge xgettext
 
+MAKE_JOBS_SAFE=		no
+
 BUILD_TARGET=	all translations
 
-SUBST_CLASSES+=		libexecdir
-SUBST_STAGE.libexecdir=	post-configure
-SUBST_FILES.libexecdir=	data/ibus-setup-chewing.desktop
-SUBST_SED.libexecdir=	-e 's,/usr/libexec/,${PREFIX}/libexec/,g'
-
 TEST_TARGET=	test
+
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_POLICY_VERSION_MINIMUM=3.5
 
 .include "../../devel/glib2/schemas.mk"
 

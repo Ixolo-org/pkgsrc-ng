@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.5 2016/06/08 19:24:29 wiz Exp $
+# $NetBSD: Makefile,v 1.18 2026/07/16 19:05:00 wiz Exp $
 #
 
-DISTNAME=	HTML-FormatText-WithLinks-AndTables-0.06
+DISTNAME=	HTML-FormatText-WithLinks-AndTables-0.07
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	1
+PKGREVISION=	10
 CATEGORIES=	textproc
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=HTML/}
 
-MAINTAINER=	rodent@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/~sfryer/HTML-FormatText-WithLinks-AndTables/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://metacpan.org/release/SFRYER/HTML-FormatText-WithLinks-AndTables-0.02
 COMMENT=	Converts HTML to Text with tables in tact
 LICENSE=	${PERL5_LICENSE}
 

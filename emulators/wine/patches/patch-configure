@@ -1,32 +1,19 @@
-$NetBSD: patch-configure,v 1.1 2014/01/17 09:01:58 adam Exp $
+$NetBSD: patch-configure,v 1.4 2024/11/01 14:10:47 triaxx Exp $
 
-Configure for OSS v3 support for NetBSD.
+Add check for sys/midiio.h.
 
---- configure.orig	2013-11-15 19:30:24.000000000 +0000
+--- configure.orig	2024-01-16 20:55:47.000000000 +0000
 +++ configure
-@@ -11395,14 +11395,25 @@ then
- if test "x$ac_cv_header_sys_soundcard_h" = xyes; then :
-   ac_fn_c_check_member "$LINENO" "oss_sysinfo" "numaudioengines" "ac_cv_member_oss_sysinfo_numaudioengines" "#include <sys/soundcard.h>
- "
-+if test x`echo "$host_alias" | grep -iv netbsd` = x; then :
- if test "x$ac_cv_member_oss_sysinfo_numaudioengines" = xyes; then :
+@@ -8207,6 +8207,12 @@ then :
+   printf "%s\n" "#define HAVE_SYS_LINK_H 1" >>confdefs.h
  
- cat >>confdefs.h <<_ACEOF
- #define HAVE_OSS_SYSINFO_NUMAUDIOENGINES 1
-+#define HAVE_OSSv4 1
- _ACEOF
- 
- OSS4INCL="$ac_oss_incl"
- 
-+else
-+ac_cv_member_oss_sysinfo_numaudioengines=yes
-+cat >>confdefs.h <<_ACEOF
-+#define HAVE_OSS_SYSINFO_NUMAUDIOENGINES 1
-+_ACEOF
-+
-+OSS4INCL="$ac_oss_incl"
+ fi
++ac_fn_c_check_header_compile "$LINENO" "sys/midiio.h" "ac_cv_header_sys_midiio_h" "$ac_includes_default"
++if test "x$ac_cv_header_sys_midiio_h" = xyes
++then :
++  printf "%s\n" "#define HAVE_SYS_MIDIIO_H 1" >>confdefs.h
 +
 +fi
- fi
- 
- fi
+ ac_fn_c_check_header_compile "$LINENO" "sys/modem.h" "ac_cv_header_sys_modem_h" "$ac_includes_default"
+ if test "x$ac_cv_header_sys_modem_h" = xyes
+ then :

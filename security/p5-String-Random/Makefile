@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.17 2016/06/08 19:24:24 wiz Exp $
+# $NetBSD: Makefile,v 1.31 2026/07/16 19:04:51 wiz Exp $
 
-DISTNAME=	String-Random-0.29
+DISTNAME=	String-Random-0.32
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	1
+PKGREVISION=	5
 CATEGORIES=	perl5 security
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=String/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/String-Random/
+HOMEPAGE=	https://metacpan.org/release/String-Random
 COMMENT=	Perl module to generate random strings based on a pattern
 LICENSE=	${PERL5_LICENSE}
 

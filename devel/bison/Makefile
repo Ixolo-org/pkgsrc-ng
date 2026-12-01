@@ -1,23 +1,25 @@
-# $NetBSD: Makefile,v 1.103 2016/07/09 06:38:05 wiz Exp $
+# $NetBSD: Makefile,v 1.124 2022/06/28 11:31:40 wiz Exp $
 
-DISTNAME=	bison-3.0.4
-PKGREVISION=	3
+DISTNAME=	bison-3.8.2
+PKGREVISION=	1
 CATEGORIES=	devel
 MASTER_SITES=	${MASTER_SITE_GNU:=bison/}
 EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.gnu.org/software/bison/bison.html
+HOMEPAGE=	https://www.gnu.org/software/bison/bison.html
 COMMENT=	GNU yacc(1) replacement
 LICENSE=	gnu-gpl-v3
 
+CHECK_PORTABILITY_SKIP+=	tests/local.mk
+
 USE_LANGUAGES=		c c++
-USE_PKGLOCALEDIR=	yes
-USE_TOOLS+=		grep gm4:run msgfmt flex perl:build
+USE_TOOLS+=		grep gm4:run flex perl:build
 GNU_CONFIGURE=		yes
 CONFIGURE_ARGS+=	--disable-yacc
-CONFIGURE_ENV+=		gt_cv_func_gnugettext1_libintl=yes
 CONFIGURE_ENV+=		ac_cv_prog_M4=${TOOLS_PATH.gm4}
+
+.include "options.mk"
 
 INFO_FILES=		yes
 TEST_TARGET=		check
@@ -30,17 +32,4 @@ CONFIGURE_ARGS.Cygwin+=	ac_cv_func___fpending=yes
 pre-build:
 	${TOUCH} ${WRKSRC}/doc/bison.1
 
-# "bison" wants a recent version of "gettext" which at least some
-# NetBSD versions don't provide. Figure out whether it will install
-# the locale files or not.
-PLIST_SRC=	${WRKDIR}/PLIST
-
-post-configure:
-	if grep -q '^POSUB = po$$' ${WRKSRC}/Makefile; then		\
-	  ${CP} ${PKGDIR}/PLIST ${PLIST_SRC};				\
-	else								\
-	  ${GREP} -v '^share/locale/' ${PKGDIR}/PLIST >${PLIST_SRC};	\
-	fi
-
-.include "../../devel/gettext-lib/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

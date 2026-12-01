@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2015/11/03 00:56:23 agc Exp $
+$NetBSD: distinfo,v 1.15 2026/06/30 06:55:29 adam Exp $
 
-SHA1 (lziprecover-1.17.tar.gz) = 004ba46a0bc33e133326dc225a4f6ffdcdc18981
-RMD160 (lziprecover-1.17.tar.gz) = 37389b61739f68cb9a1c5a2abe3da5f2ea4da30c
-SHA512 (lziprecover-1.17.tar.gz) = 409a3634ef15238f8c87e6e69ecf0cf83c48274cff6c54a901a4f80bdc3d475b6bf03215cfee762ac64ca41b3e8a805ab620ceaaa1bec7fc22ffafad049b5f0f
-Size (lziprecover-1.17.tar.gz) = 75941 bytes
+BLAKE2s (lziprecover-1.26.tar.gz) = 25107791ac6d67fbfc9b144048ebf62fec472c2859b3de31458c04d0046dc4ad
+SHA512 (lziprecover-1.26.tar.gz) = ac7fac761cec6982bd3b21da805eb3002ae5d12a6db596837dfe9b348c3bd9d557549bcfd14ff77098a1b67dd45f4b658c26cffa9b461978caf69d47885e81c3
+Size (lziprecover-1.26.tar.gz) = 205713 bytes

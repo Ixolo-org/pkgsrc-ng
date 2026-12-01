@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2022/12/18 04:56:30 mef Exp $
+
+BLAKE2s (R/rversions_2.1.2.tar.gz) = 1f55061743386f81693bbafc2562e2a5fccd2b3514b949ca53e9f7cd4251c414
+SHA512 (R/rversions_2.1.2.tar.gz) = 5cdf7be40711bd136af6f36e03438d29f5bb25c4ee51dfb00cfa27a0935014e90721e2122c18013e1436c876432eac53151522ee6a1a6b07eead005b3ad24c67
+Size (R/rversions_2.1.2.tar.gz) = 42135 bytes

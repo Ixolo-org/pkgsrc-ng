@@ -1,38 +1,36 @@
-# $NetBSD: Makefile,v 1.90 2016/02/26 09:43:09 jperkin Exp $
-#
+# $NetBSD: Makefile,v 1.95 2026/08/03 13:12:31 wiz Exp $
 
 DISTNAME=	bash-2.05b
 PKGNAME=	bash-2.05.2.13
 CATEGORIES=	shells
-MASTER_SITES=	${MASTER_SITE_GNU:=bash/} \
-		ftp://ftp.cwru.edu/pub/bash/
+MASTER_SITES=	${MASTER_SITE_GNU:=bash/}
+MASTER_SITES+=	ftp://ftp.cwru.edu/pub/bash/
 
 PATCH_SITES=	${MASTER_SITES:=bash-2.05b-patches/}
+PATCH_DIST_STRIP=	-p0
 PATCHFILES=	bash205b-001 bash205b-002 bash205b-003 bash205b-004 \
 		bash205b-005 bash205b-006 bash205b-007 bash205b-008 \
 		bash205b-009 bash205b-010 bash205b-011 bash205b-012 \
 		bash205b-013
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.gnu.org/software/bash/bash.html
+HOMEPAGE=	https://www.gnu.org/software/bash/bash.html
 COMMENT=	The GNU Bourne Again Shell (version 2)
 
 CONFLICTS=	static-bash-[0-9]*
 
-GNU_CONFIGURE=		yes
-CONFIGURE_ARGS+=	--with-installed-readline
-USE_TOOLS+=		yacc
-MAKE_ENV+=		INSTALL_SCRIPT=${INSTALL_SCRIPT:Q}
-CPPFLAGS+=		-DDEFAULT_PATH_VALUE="\"/usr/bin:/bin:${LOCALBASE}/bin:/usr/local/bin\""
-TEST_TARGET=		test
-MAKE_JOBS_SAFE=		no
+GNU_CONFIGURE=			yes
+CONFIGURE_ARGS+=		--with-installed-readline
+USE_TOOLS+=			yacc
+MAKE_ENV+=			INSTALL_SCRIPT=${INSTALL_SCRIPT:Q}
+CPPFLAGS+=			-DDEFAULT_PATH_VALUE="\"/usr/bin:/bin:${LOCALBASE}/bin:/usr/local/bin\""
+TEST_TARGET=			test
+MAKE_JOBS_SAFE=			no
 BROKEN_GETTEXT_DETECTION=	yes
 
 PKG_SHELL=		bin/bash
 
 .include "../../mk/bsd.prefs.mk"
-
-CFLAGS.Interix+=	-DUSE_POSIX_GLOB_LIBRARY
 
 PKG_OPTIONS_VAR=	PKG_OPTIONS.bash
 PKG_SUPPORTED_OPTIONS=	multibyte static
@@ -44,7 +42,7 @@ PKG_SUGGESTED_OPTIONS=	multibyte
 ## Static link
 ##
 .if !empty(PKG_OPTIONS:Mstatic)
-CONFIGURE_ARGS+=	--enable-static-link
+CONFIGURE_ARGS+=		--enable-static-link
 BUILDLINK_DEPMETHOD.gettext=	build
 BUILDLINK_DEPMETHOD.readline=	build
 .endif

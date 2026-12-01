@@ -1,11 +1,13 @@
-# $NetBSD: Makefile,v 1.3 2016/06/16 04:06:18 markd Exp $
+# $NetBSD: Makefile,v 1.10 2025/05/11 04:02:21 markd Exp $
 
 DISTNAME=	xetex.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-2016
-TEXLIVE_REV=	40963
+PKGNAME=	tex-${DISTNAME:S/./-/}-2025
+TEXLIVE_REV=	73850
 
 MAINTAINER=	minskim@NetBSD.org
+HOMEPAGE=	https://ctan.org/pkg/xetex
 COMMENT=	Documentation for tex-xetex
+LICENSE=	x11
 
 TEX_TEXMF_DIRS+=	${PREFIX}/share/texmf-dist
 

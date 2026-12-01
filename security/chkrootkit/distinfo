@@ -1,10 +1,9 @@
-$NetBSD: distinfo,v 1.13 2015/11/04 01:17:42 agc Exp $
+$NetBSD: distinfo,v 1.17 2023/10/17 19:24:04 triaxx Exp $
 
-SHA1 (chkrootkit-0.50.tar.gz) = 0c3f40b2919d25421a90533c2fe6cca81321232c
-RMD160 (chkrootkit-0.50.tar.gz) = c038cc6ddbc0cf30d3492545bc02b1c95df973f1
-SHA512 (chkrootkit-0.50.tar.gz) = 9f26fd34e85b58b13dedc5f38a889ae258bb2c0f1ff40e99c149e23f93890e956f94204b1bb2241584454e99168c53b583f52777083454237f3ba343424dba1c
-Size (chkrootkit-0.50.tar.gz) = 38616 bytes
-SHA1 (patch-aa) = e047b8f102125c8bf3452943b90a72164ce6b1e1
-SHA1 (patch-ab) = 248f8bdd9dae2a8f81574346da32971600d8f4e4
-SHA1 (patch-ac) = fb0561e916d8b61e19636e301554c221adf115da
-SHA1 (patch-ad) = a24ebbbc726856cc1f6594d0e4c68afac6b77fc1
+BLAKE2s (chkrootkit-0.58b.tar.gz) = 9e5c3a51dda559e4389e66a0b3021e2a1411b30f8793c7cc6763a6c8cb53bb19
+SHA512 (chkrootkit-0.58b.tar.gz) = 50829446aa5a320ef3aa678c7bbc03ba2ebc14dca3b4c1f312fb46d3d8206345628d2e94b99cfea33e0d3971afbc025dbd387fb32c4e1135a7466c20eb3afab2
+Size (chkrootkit-0.58b.tar.gz) = 42957 bytes
+SHA1 (patch-aa) = 8cf763a4ca5c5c3cb762a6aaa9577fa71a02acf5
+SHA1 (patch-ab) = 189f68673366c55112f83c44f9c8769211301ea6
+SHA1 (patch-ac) = 16728c2b70e149411249621fc3f460c57aeba97f
+SHA1 (patch-ad) = b3ef8be84ae54c3a9f5531bff9e6b729fbb0ab87

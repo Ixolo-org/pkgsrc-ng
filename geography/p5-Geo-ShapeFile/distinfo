@@ -1,7 +1,6 @@
-$NetBSD: distinfo,v 1.4 2016/07/25 09:18:55 wen Exp $
+$NetBSD: distinfo,v 1.11 2023/06/30 09:39:26 wen Exp $
 
-SHA1 (Geo-ShapeFile-2.61.tar.gz) = cb1c705cc498ab256b2672e424a4f83d8d3aae57
-RMD160 (Geo-ShapeFile-2.61.tar.gz) = adf5b8246c77c8dad33e2db3f952bd5e54c31e01
-SHA512 (Geo-ShapeFile-2.61.tar.gz) = f2923eac8b566a8e95b3706c88074191ee9d5a97f2706940fba6ba663277134888381b25fa8d42d5ee9f48c6ce1aab9d0411b7d652cef6033803b659d3e3b5b9
-Size (Geo-ShapeFile-2.61.tar.gz) = 332726 bytes
-SHA1 (patch-t_main__tests.t) = a750d7cad89c1f4100ed83219e956b1b81787e9f
+BLAKE2s (Geo-ShapeFile-3.03.tar.gz) = f05379b2077033f3670556833ade136f5a7de108df39a2cd11d99d915db96bc4
+SHA512 (Geo-ShapeFile-3.03.tar.gz) = a55e0819014904fe44ebc823a60e1dfc877013b15d18f84e412e66707ab0a09c2e20665bfb55a09c65dbeea86d1d6d55037f4a42b140cb4ac77a6536b5be7dee
+Size (Geo-ShapeFile-3.03.tar.gz) = 351571 bytes
+SHA1 (patch-t_main__tests.t) = eab0bb1ff1eb506a0f2d93aa2a5fb36dacfe891f

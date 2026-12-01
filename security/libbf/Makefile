@@ -1,23 +1,22 @@
-# $NetBSD: Makefile,v 1.17 2016/01/24 16:14:45 jperkin Exp $
+# $NetBSD: Makefile,v 1.20 2020/09/02 22:16:49 kim Exp $
 #
 
 DISTNAME=	libbf-0.8.2b
 CATEGORIES=	security
-MASTER_SITES=	ftp://ftp.funet.fi/pub/mirrors/ftp.psy.uq.oz.au/libeay/
+MASTER_SITES=	http://ftp.funet.fi/pub/mirrors/ftp.psy.uq.oz.au/libeay/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	http://www.schneier.com/blowfish.html
 COMMENT=	Blowfish block cipher library
 
 WRKSRC=		${WRKDIR}/bf
-CRYPTO=		YES
 
 .include "../../mk/bsd.prefs.mk"
 
 .if ${MACHINE_ARCH} == "i386" && ${OBJECT_FMT} == "ELF"
-BF_ENC=asm/bx86-elf.o
+BF_ENC=	asm/bx86-elf.o
 .else
-BF_ENC=bf_enc.o
+BF_ENC=	bf_enc.o
 .endif
 
 MAKEFLAGS+=	BF_ENC=${BF_ENC:Q}

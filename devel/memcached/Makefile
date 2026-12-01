@@ -1,17 +1,17 @@
-# $NetBSD: Makefile,v 1.52 2016/07/09 06:38:10 wiz Exp $
+# $NetBSD: Makefile,v 1.98 2026/07/10 09:22:11 adam Exp $
 
-DISTNAME=	memcached-1.4.25
-PKGREVISION=	2
+DISTNAME=	memcached-1.6.45
 CATEGORIES=	devel
-MASTER_SITES=	http://www.memcached.org/files/
+MASTER_SITES=	https://memcached.org/files/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.memcached.org/
+HOMEPAGE=	https://memcached.org/
 COMMENT=	High-performance distributed memory object caching system
 LICENSE=	2-clause-bsd
 
 USE_TOOLS+=		perl
 GNU_CONFIGURE=		yes
+CONFIGURE_ARGS+=	--disable-coverage # coverage fails on some platforms
 CONFIGURE_ARGS+=	--with-libevent=${BUILDLINK_PREFIX.libevent}
 
 REPLACE_PERL=		scripts/memcached-tool
@@ -19,6 +19,17 @@ RCD_SCRIPTS=		memcached
 INSTALLATION_DIRS=	share/doc/${PKGBASE}
 
 .include "../../mk/bsd.prefs.mk"
+
+# Macs lacked clock_gettime way past its implement-by date.
+.if ${OPSYS} == "Darwin" && ${OPSYS_VERSION} < 101200
+LDFLAGS+=	-lMacportsLegacySupport
+.  include "../../devel/macports-legacy-support/buildlink3.mk"
+.endif
+
+SUBST_CLASSES+=		rpath
+SUBST_STAGE.rpath=	pre-configure
+SUBST_FILES.rpath+=	configure
+SUBST_SED.rpath+=	-e 's|-Wl,-rpath,|${COMPILER_RPATH_FLAG}|g'
 
 .include "options.mk"
 
@@ -28,10 +39,10 @@ MEMCACHED_USER?=	memcached
 MEMCACHED_GROUP?=	memcached
 MEMCACHED_HOME?=	${VARBASE}/chroot/${PKGBASE}
 
-PKG_GROUPS=		${MEMCACHED_GROUP}
-PKG_USERS=		${MEMCACHED_USER}:${MEMCACHED_GROUP}
-PKG_GROUPS_VARS+=	MEMCACHED_GROUP
-PKG_USERS_VARS+=	MEMCACHED_USER
+PKG_GROUPS=			${MEMCACHED_GROUP}
+PKG_USERS=			${MEMCACHED_USER}:${MEMCACHED_GROUP}
+PKG_GROUPS_VARS+=		MEMCACHED_GROUP
+PKG_USERS_VARS=			MEMCACHED_USER
 PKG_HOME.${MEMCACHED_USER}=	${MEMCACHED_HOME}
 PKG_GECOS.${MEMCACHED_USER}=	Memcached
 

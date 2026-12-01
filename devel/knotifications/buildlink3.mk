@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.1 2016/05/26 08:29:05 markd Exp $
+# $NetBSD: buildlink3.mk,v 1.52 2026/09/02 19:01:33 wiz Exp $
 
 BUILDLINK_TREE+=	knotifications
 
@@ -6,6 +6,7 @@ BUILDLINK_TREE+=	knotifications
 KNOTIFICATIONS_BUILDLINK3_MK:=
 
 BUILDLINK_API_DEPENDS.knotifications+=	knotifications>=5.19.0
+BUILDLINK_ABI_DEPENDS.knotifications?=	knotifications>=5.116.0nb16
 BUILDLINK_PKGSRCDIR.knotifications?=	../../devel/knotifications
 
 .include "../../devel/kconfig/buildlink3.mk"
@@ -15,6 +16,7 @@ BUILDLINK_PKGSRCDIR.knotifications?=	../../devel/knotifications
 .include "../../textproc/kcodecs/buildlink3.mk"
 .include "../../x11/kwindowsystem/buildlink3.mk"
 .include "../../x11/qt5-qtbase/buildlink3.mk"
+.include "../../x11/qt5-qtspeech/buildlink3.mk"
 .endif	# KNOTIFICATIONS_BUILDLINK3_MK
 
 BUILDLINK_TREE+=	-knotifications

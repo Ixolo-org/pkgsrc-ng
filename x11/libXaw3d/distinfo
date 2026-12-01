@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 03:28:45 agc Exp $
+$NetBSD: distinfo,v 1.8 2024/03/03 10:04:01 wiz Exp $
 
-SHA1 (libXaw3d-1.6.2.tar.bz2) = 0b1db72e9d5be0edae57cda213860c0289fac12f
-RMD160 (libXaw3d-1.6.2.tar.bz2) = 0837e67bcae5e7191f1fef5522d572cc3b397d1d
-SHA512 (libXaw3d-1.6.2.tar.bz2) = 11b15884e47efc139aa019f0a76086913535767fb2e20fcd837d810d3b6b4a7bda3408be5fa0cbe90ae16eeaebe5db9b0ec77a0e2b5767590662ef3a7c9c96ea
-Size (libXaw3d-1.6.2.tar.bz2) = 551851 bytes
+BLAKE2s (libXaw3d-1.6.6.tar.xz) = dc3368a736e4979deacde08f390335823e565c9734e772dd9d4eec708e4884fa
+SHA512 (libXaw3d-1.6.6.tar.xz) = f324ddb1117ae6f8d50137390b2e82b638b53a6b170cce8f7bd8108fd98ce956badc7dede6b49065419f1565f9f4304571880842e799f7f48fb36bebe3dc3603
+Size (libXaw3d-1.6.6.tar.xz) = 482040 bytes

@@ -1,20 +1,26 @@
-# $NetBSD: Makefile,v 1.16 2016/07/09 13:04:15 wiz Exp $
+# $NetBSD: Makefile,v 1.30 2026/06/12 07:57:09 adam Exp $
 
-DISTNAME=	web.py-0.37
-PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
+DISTNAME=	web_py-0.76
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME:S/web_py/webpy/}
 CATEGORIES=	www python
-MASTER_SITES=	http://webpy.org/static/
+MASTER_SITES=	${MASTER_SITE_PYPI:=w/web.py/}
 
-MAINTAINER=	darcy@NetBSD.org
-HOMEPAGE=	http://webpy.org/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://webpy.org/
 COMMENT=	Simple, public domain web publishing system
 LICENSE=	public-domain
 
-USE_LANGUAGES=	#none
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+DEPENDS+=	${PYPKGPREFIX}-cheroot>=6.0.0:../../www/py-cheroot
+DEPENDS+=	${PYPKGPREFIX}-more-itertools>=2.6:../../devel/py-more-itertools
+DEPENDS+=	${PYPKGPREFIX}-multipart>=0.2.4:../../www/py-multipart
 
-REPLACE_PYTHON+=	web/__init__.py web/utils.py
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # not yet ported as of 0.37
+USE_LANGUAGES=	# none
 
-.include "../../lang/python/application.mk"
-.include "../../lang/python/distutils.mk"
+# as of 0.70:
+# 57 passed, 132 warnings
+# but sometimes (DiskStoreTest.testStoreConcurrent)
+# 1 failed, 56 passed, 132 warnings
+
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

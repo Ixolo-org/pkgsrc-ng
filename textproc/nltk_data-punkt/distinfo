@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2023/05/03 09:36:00 wiz Exp $
+
+BLAKE2s (nltk_data-punkt-20230502/punkt.zip) = 2e54d9d204fa72f4c220705fa445bfd8e6493709f0d60a561c425f43b3de9bb2
+SHA512 (nltk_data-punkt-20230502/punkt.zip) = faaf7f37d18a0ced9fc4fb513d703141115cf5a769531f84c8bb9f227b5ff99cb01957be49bffbf3a7131182d66793282044a431a6bf80b19dd7ce63e542e48e
+Size (nltk_data-punkt-20230502/punkt.zip) = 13905355 bytes

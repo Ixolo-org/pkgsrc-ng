@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/11/04 02:47:30 agc Exp $
+$NetBSD: distinfo,v 1.29 2024/06/11 09:09:28 adam Exp $
 
-SHA1 (Paste-2.0.2.tar.gz) = 7fe739fbe391bb09afe1bd3327f320e29f27e2cc
-RMD160 (Paste-2.0.2.tar.gz) = 94d13e6db579a24ffde59c667ff0a1bb680316fa
-SHA512 (Paste-2.0.2.tar.gz) = 32eddeab1bab9d0b1a30848d89613b40ed02a77912f7ef5a86880e1c1a860c5637cd45114bd58cc5ac84410a569ede67e6ebd7afd2007c588433d54d6940f529
-Size (Paste-2.0.2.tar.gz) = 627842 bytes
+BLAKE2s (paste-3.10.1.tar.gz) = fa3cc3f6a77c91cf80832b312d2a5501a75ee83a71cb74472007250818503821
+SHA512 (paste-3.10.1.tar.gz) = 3d224fc017f8354a4737c83d3dcddd0dfa8baaa80a86f843e817ccba295b8e04d16bb10594f17f010da204a0854cf9d57c03a09d0dacb0e7af305a9b0f86422f
+Size (paste-3.10.1.tar.gz) = 652629 bytes

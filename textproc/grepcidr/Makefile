@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.4 2015/10/31 11:23:33 shattered Exp $
+# $NetBSD: Makefile,v 1.6 2020/01/26 17:32:14 rillig Exp $
 
 DISTNAME=	grepcidr-2.97
 DIST_SUBDIR=	grepcidr-2.97-20150828
@@ -6,8 +6,8 @@ CATEGORIES=	textproc
 MASTER_SITES=	http://www.taugh.com/grepcidr-2/
 EXTRACT_SUFX=	.tgz
 
-MAINTAINER=	pkgsrc-users@netbsd.org
-HOMEPAGE=	http://www.taugh.com/grepcidr-2/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://www.taugh.com/grepcidr-2/
 COMMENT=	Filter IP addresses matching IPv4 or IPv6 CIDR specification
 LICENSE=	gnu-gpl-v2
 

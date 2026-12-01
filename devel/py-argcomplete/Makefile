@@ -1,16 +1,30 @@
-# $NetBSD: Makefile,v 1.8 2016/06/17 11:54:09 fhajny Exp $
+# $NetBSD: Makefile,v 1.53 2026/08/07 08:18:14 adam Exp $
 
-DISTNAME=	argcomplete-1.4.1
+DISTNAME=	argcomplete-3.7.2
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
-CATEGORIES=	sysutils
+CATEGORIES=	devel python
 MASTER_SITES=	${MASTER_SITE_PYPI:=a/argcomplete/}
 
-MAINTAINER=	filip@joyent.com
-HOMEPAGE=	https://github.com/kislyuk/argcomplete/
-COMMENT=	Bash tab completion for argparse
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://github.com/kislyuk/argcomplete
+COMMENT=	Bash and other shells tab completion for argparse
 LICENSE=	apache-2.0
 
-USE_LANGUAGES=	# none
+TOOL_DEPENDS+=	${PYPKGPREFIX}-hatch-vcs-[0-9]*:../../devel/py-hatch-vcs
+TOOL_DEPENDS+=	${PYPKGPREFIX}-hatchling-[0-9]*:../../devel/py-hatchling
+TEST_DEPENDS+=	${PYPKGPREFIX}-coverage-[0-9]*:../../devel/py-coverage
+TEST_DEPENDS+=	${PYPKGPREFIX}-mypy-[0-9]*:../../lang/py-mypy
+TEST_DEPENDS+=	${PYPKGPREFIX}-pexpect-[0-9]*:../../devel/py-pexpect
 
-.include "../../lang/python/egg.mk"
+USE_LANGUAGES=	# none
+USE_TOOLS+=	bash:test
+
+PYTHON_SELF_CONFLICT=	yes
+REPLACE_PYTHON+=	argcomplete/scripts/*.py
+
+do-test:
+	cd ${WRKSRC} && ${SETENV} ${TEST_ENV} ${PYTHONBIN} -m unittest discover -v
+
+.include "../../lang/python/application.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

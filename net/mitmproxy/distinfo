@@ -1,7 +1,5 @@
-$NetBSD: distinfo,v 1.9 2016/04/21 08:20:45 leot Exp $
+$NetBSD: distinfo,v 1.37 2025/12/12 10:57:39 leot Exp $
 
-SHA1 (mitmproxy-0.17.tar.gz) = e6bec7da5e4b8ce81a879125d8db609fae77a068
-RMD160 (mitmproxy-0.17.tar.gz) = a1e13087fd26e0f7e35890fea7ceddec8d9aeb94
-SHA512 (mitmproxy-0.17.tar.gz) = 10358a335feb9a88d351f1623b4894c24e2c73f8a76d796191324e3b2b00bd8d8d64e26dc7c982b63136358c008b571a7fe2a713f427e54b297091d781a9497b
-Size (mitmproxy-0.17.tar.gz) = 26915176 bytes
-SHA1 (patch-setup.py) = 8219fee4c30ac0a8bb52a6c34ae6657bf59885cc
+BLAKE2s (mitmproxy-12.2.1.tar.gz) = f5cdeab5dbc95265c948685314c6f7525f3b8eee80e4fe21b49310b92f3f026b
+SHA512 (mitmproxy-12.2.1.tar.gz) = c32261ffae4e285b538a88ee2537f90a596c49356f2aaf24355c9d765b4c71d42e6d17d828f345601e58026963fe9126160021f32d86e14717dadc1b1ae0269e
+Size (mitmproxy-12.2.1.tar.gz) = 1556376 bytes

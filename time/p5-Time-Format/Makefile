@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.15 2016/06/08 19:24:52 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.28 2026/07/16 19:05:39 wiz Exp $
 
-DISTNAME=	Time-Format-1.12
+DISTNAME=	Time-Format-1.16
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	2
+PKGREVISION=	6
 CATEGORIES=	time
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Time/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Time-Format/
+HOMEPAGE=	https://metacpan.org/release/Time-Format
 COMMENT=	Easy-to-use date/time formatting
 
 DEPENDS+=	p5-Date-Manip-[0-9]*:../../devel/p5-Date-Manip

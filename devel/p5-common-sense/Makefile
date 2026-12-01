@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.21 2016/06/08 19:23:46 wiz Exp $
+# $NetBSD: Makefile,v 1.33 2026/07/16 19:03:45 wiz Exp $
 
-DISTNAME=	common-sense-3.74
+DISTNAME=	common-sense-3.75
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	1
+PKGREVISION=	7
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/M/ML/MLEHMANN/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/common-sense/
+HOMEPAGE=	https://metacpan.org/release/common-sense
 COMMENT=	Save a tree AND a kitten, use common::sense!
 LICENSE=	${PERL5_LICENSE}
 

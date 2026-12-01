@@ -1,17 +1,18 @@
-# $NetBSD: Makefile,v 1.13 2016/06/08 19:23:41 wiz Exp $
+# $NetBSD: Makefile,v 1.26 2026/07/16 19:03:37 wiz Exp $
 
-DISTNAME=	Test-SubCalls-1.09
+DISTNAME=	Test-SubCalls-1.10
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	7
+PKGREVISION=	9
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Test/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Test-SubCalls/
+HOMEPAGE=	https://metacpan.org/release/Test-SubCalls
 COMMENT=	Perl5 module to track the number of times subs are called
 
 DEPENDS+=	p5-Hook-LexWrap>=0.20:../../devel/p5-Hook-LexWrap
 
+MAKE_ENV+=	PERL_USE_UNSAFE_INC=1
 PERL5_PACKLIST=	auto/Test/SubCalls/.packlist
 
 .include "../../lang/perl5/module.mk"

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2025/02/01 12:47:22 pho Exp $
+
+BLAKE2s (witherable-0.5.tar.gz) = 51979b484fdb7f97db7f1cd6121de531ce71b924b768ef24e1bcf90438dfc928
+SHA512 (witherable-0.5.tar.gz) = 2f82f0b85928666a6ae24c08030ecfe4c9d94c87ae118e29ac8de73b7d7e9c9bccada0be40762ebd752864d79c3b862101f2ca7e59bd189d47ca6a67fae2d410
+Size (witherable-0.5.tar.gz) = 10819 bytes

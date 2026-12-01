@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.8 2014/06/04 11:22:04 adam Exp $
+# $NetBSD: buildlink3.mk,v 1.20 2026/09/02 19:03:45 wiz Exp $
 
 BUILDLINK_TREE+=	libass
 
@@ -6,7 +6,7 @@ BUILDLINK_TREE+=	libass
 LIBASS_BUILDLINK3_MK:=
 
 BUILDLINK_API_DEPENDS.libass+=	libass>=0.9.12
-BUILDLINK_ABI_DEPENDS.libass+=	libass>=0.11.2
+BUILDLINK_ABI_DEPENDS.libass+=	libass>=0.17.5nb1
 BUILDLINK_PKGSRCDIR.libass?=	../../multimedia/libass
 
 .include "../../converters/fribidi/buildlink3.mk"

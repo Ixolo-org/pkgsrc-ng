@@ -1,23 +1,30 @@
-# $NetBSD: Makefile,v 1.20 2011/06/01 11:20:30 wiz Exp $
+# $NetBSD: Makefile,v 1.22 2023/09/02 13:45:14 rhialto Exp $
 #
 
 .include "../../games/nethack-lib/Makefile.common"
 
 PKGNAME=		nethack-tty-${NETHACK_VERSION}
-PKGREVISION=		2
 
-COMMENT=		The tty/console based version of NetHack
-
-MAKE_JOBS_SAFE=		no
+COMMENT=		The tty and curses based version of NetHack
 
 DEPENDS+=		nethack-lib-${NETHACK_VERSION}{,nb*}:../../games/nethack-lib
 
 BUILD_TARGET=		nethack
-INSTALL_TARGET=		binfiles
-MAKE_ENV+=		GTYPE=-tty
+CONFIGURE_ARGS=		sys/unix/hints/pkgsrc
+MAKE_ENV+=		GAME=nethack
 
-DISTINFO_FILE?=		${.CURDIR}/../nethack-lib/distinfo
-PATCHDIR=		${.CURDIR}/../nethack-lib/patches
+pre-configure:
+	( ${ECHO} '#-PRE'; \
+	  ${ECHO} 'CFLAGS+=-DCURSES_GRAPHICS'; \
+	  ${ECHO} 'CURSES_GRAPHICS=1'; \
+	) > ${WRKSRC}/sys/unix/hints/pkgsrc
+
+INSTALLATION_DIRS+=	bin
+do-install:
+	${RUN}${INSTALL_PROGRAM} ${WRKSRC}/src/nethack ${DESTDIR}${PREFIX}/bin/nethack-tty
+
+DISTINFO_FILE?=		${.CURDIR}/../../games/nethack-lib/distinfo
+PATCHDIR=		${.CURDIR}/../../games/nethack-lib/patches
 
 SPECIAL_PERMS+=		${PREFIX}/bin/nethack-tty			\
 			    ${GAMEPERM}

@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.10 2016/04/11 19:01:33 ryoon Exp $
+# $NetBSD: Makefile,v 1.40 2026/09/02 19:01:15 wiz Exp $
 
 DISTNAME=	pyzy-0.1.0
-PKGREVISION=	5
+PKGREVISION=	32
 CATEGORIES=	converters chinese
 MASTER_SITES=	http://pyzy.googlecode.com/files/
 DISTFILES=	${DEFAULT_DISTFILES} ${DBTAR}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://code.google.com/p/pyzy/
+HOMEPAGE=	https://github.com/pyzy/pyzy
 COMMENT=	Chinese PinYin and Bopomofo conversion library
 LICENSE=	gnu-lgpl-v2.1
 
@@ -52,7 +52,7 @@ CONFIGURE_ARGS+=	--with-boost=${BUILDLINK_PREFIX.boost-headers}
 .include "../../devel/boost-headers/buildlink3.mk"
 .endif
 
-# http://code.google.com/p/pyzy/issues/detail?id=4
+# https://github.com/pyzy/pyzyissues/detail?id=4
 .include "../../inputmethod/ibus/bad-env-usage.mk"
 BUILDLINK_API_DEPENDS.glib2+=	glib2>=2.24.0
 .include "../../devel/glib2/buildlink3.mk"

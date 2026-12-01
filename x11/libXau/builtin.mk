@@ -1,4 +1,4 @@
-# $NetBSD: builtin.mk,v 1.5 2014/03/10 11:56:02 jperkin Exp $
+# $NetBSD: builtin.mk,v 1.9 2022/12/08 23:33:26 wiz Exp $
 
 BUILTIN_PKG:=	libXau
 
@@ -19,7 +19,7 @@ IS_BUILTIN.libXau=	no
 IS_BUILTIN.libXau=	yes
 .  endif
 .endif
-MAKEVARS+=	IS_BUILTIN.libXau
+MAKEVARS+=		IS_BUILTIN.libXau
 
 ###
 ### Determine whether we should use the built-in implementation if it
@@ -31,10 +31,10 @@ USE_BUILTIN.libXau=	no
 .  else
 USE_BUILTIN.libXau=	${IS_BUILTIN.libXau}
 .    if defined(BUILTIN_PKG.libXau) && \
-        !empty(IS_BUILTIN.libXau:M[yY][eE][sS])
+        ${IS_BUILTIN.libXau:tl} == yes
 USE_BUILTIN.libXau=	yes
 .      for _dep_ in ${BUILDLINK_API_DEPENDS.libXau}
-.        if !empty(USE_BUILTIN.libXau:M[yY][eE][sS])
+.        if ${USE_BUILTIN.libXau:tl} == yes
 USE_BUILTIN.libXau!=							\
 	if ${PKG_ADMIN} pmatch ${_dep_:Q} ${BUILTIN_PKG.libXau:Q}; then \
 		${ECHO} yes;						\
@@ -46,16 +46,16 @@ USE_BUILTIN.libXau!=							\
 .    endif
 .  endif  # PREFER.libXau
 .endif
-MAKEVARS+=	USE_BUILTIN.libXau
+MAKEVARS+=		USE_BUILTIN.libXau
 
 .include "../../mk/x11.builtin.mk"
 
 CHECK_BUILTIN.libXau?=	no
-.if !empty(CHECK_BUILTIN.libXau:M[nN][oO])
+.if ${CHECK_BUILTIN.libXau:tl} == no
 
 # If we are using the builtin version, check whether it has a xau.pc
 # file or not.  If the latter, generate a fake one.
-.  if !empty(USE_BUILTIN.libXau:M[Yy][Ee][Ss])
+.  if ${USE_BUILTIN.libXau:tl} == yes
 BUILDLINK_TARGETS+=	xau-fake-pc
 
 xau-fake-pc:
@@ -71,7 +71,7 @@ xau-fake-pc:
 	else \
 		req=""; \
 		if ${TEST} -f \
-			${BUILDLINK_PREFIX.xproto}/lib/pkgconfig/xproto.pc; then \
+			${BUILDLINK_PREFIX.xorgproto}/lib/pkgconfig/xproto.pc; then \
 			req="xproto"; \
 		fi; \
 		{ ${ECHO} "Name: Xau"; \

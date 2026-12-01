@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.28 2016/03/05 11:27:44 jperkin Exp $
+# $NetBSD: Makefile,v 1.35 2025/04/24 14:13:29 wiz Exp $
 #
 
-DISTNAME=	eet-1.7.7
+DISTNAME=	eet-1.7.10
 PKGREVISION=	2
 CATEGORIES=	devel archivers
-MASTER_SITES=	http://download.enlightenment.org/releases/
+MASTER_SITES=	https://download.enlightenment.org/att/releases/
 EXTRACT_SUFX=	.tar.bz2
 
-MAINTAINER=	joerg@NetBSD.org
-HOMEPAGE=	http://www.enlightenment.org/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://www.enlightenment.org/
 COMMENT=	Library for speedy storage, retrieval, and compression
 LICENSE=	2-clause-bsd
 
@@ -19,6 +19,8 @@ USE_LIBTOOL=	YES
 PKGCONFIG_OVERRIDE=	eet.pc.in
 
 INSTALLATION_DIRS=	share/doc/eet
+
+CONFIGURE_ARGS+=	--enable-tests
 
 post-install:
 	${INSTALL_DATA} ${WRKSRC}/COPYING ${WRKSRC}/AUTHORS \

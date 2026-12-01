@@ -1,59 +1,54 @@
-# $NetBSD: Makefile,v 1.15 2016/07/09 06:39:09 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.68 2026/09/02 19:04:53 wiz Exp $
 
-DISTNAME=	i3-4.12
+DISTNAME=	i3-4.25.1
 PKGREVISION=	1
 CATEGORIES=	wm
-MASTER_SITES=	http://i3wm.org/downloads/
-EXTRACT_SUFX=	.tar.bz2
+MASTER_SITES=	https://i3wm.org/downloads/
+EXTRACT_SUFX=	.tar.xz
 
-MAINTAINER=	tonnerre@NetBSD.org
-HOMEPAGE=	http://i3wm.org/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://i3wm.org/
 COMMENT=	Improved dynamic tiling window manager
 LICENSE=	modified-bsd
 
-USE_TOOLS+=	gmake bison lex yacc pkg-config perl
-USE_LANGUAGES=	c99
-MAKE_JOBS_SAFE=	no
+# for i3-save-tree
+DEPENDS+=	p5-AnyEvent-I3>=0.12:../../wm/p5-AnyEvent-I3
+DEPENDS+=	p5-JSON-XS-[0-9]*:../../converters/p5-JSON-XS
 
-PKG_SYSCONFSUBDIR=	i3
-INSTALLATION_DIRS=	${PKGMANDIR}/man1 share/doc/${PKGBASE}
+GNU_CONFIGURE=	yes
+USE_TOOLS+=	bash pkg-config perl:run
+USE_LANGUAGES=	c
+
+CFLAGS.SunOS+=	-D__EXTENSIONS__
+LDFLAGS.SunOS+=	-lgen -lsocket
 
 EGDIR=		${PREFIX}/share/examples/i3
-CONF_FILES=	${EGDIR}/config ${PKG_SYSCONFDIR}/config
-CONF_FILES+=	${EGDIR}/config.keycodes ${PKG_SYSCONFDIR}/config.keycodes
-
-MAKE_ENV+=	SYSCONFDIR=${PKG_SYSCONFDIR:C/\/i3//}
-MAKE_ENV+=	DEBUG=0
-MAKE_ENV+=	SHM_SUPPORT=0
+OWN_DIRS+=	${PKG_SYSCONFDIR}/i3
+CONF_FILES=	${EGDIR}/config ${PKG_SYSCONFDIR}/i3/config
+CONF_FILES+=	${EGDIR}/config.keycodes ${PKG_SYSCONFDIR}/i3/config.keycodes
 
 REPLACE_PERL+=	i3-dmenu-desktop
 REPLACE_PERL+=	i3-migrate-config-to-v4
 REPLACE_PERL+=	i3-save-tree
 
-SUBST_CLASSES+=		conf
-SUBST_STAGE.conf=	pre-install
-SUBST_MESSAGE.conf=	Change src/i3.mk to install conf files in share/examples
-SUBST_FILES.conf=	src/i3.mk
-SUBST_SED.conf=		-e s,$$\(SYSCONFDIR\),$$\(PREFIX\)/share/examples,g
-
 post-install:
-	${INSTALL_MAN} ${WRKSRC}/man/*.1 ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1/
 	${INSTALL_DATA} ${WRKSRC}/LICENSE ${DESTDIR}${PREFIX}/share/doc/${PKGBASE}
+	${FIND} ${DESTDIR}${PREFIX} -name '*.orig' -exec ${RM} '{}' ';'
 
+.include "../../devel/meson/build.mk"
 .include "../../devel/libev/buildlink3.mk"
-.include "../../devel/yajl/buildlink3.mk"
 .include "../../devel/pango/buildlink3.mk"
-.include "../../devel/pcre/buildlink3.mk"
+.include "../../devel/pcre2/buildlink3.mk"
+.include "../../devel/yajl/buildlink3.mk"
 .include "../../graphics/cairo/buildlink3.mk"
+.include "../../x11/libX11/buildlink3.mk"
+.include "../../x11/libXcursor/buildlink3.mk"
+.include "../../x11/libxcb/buildlink3.mk"
 .include "../../x11/libxkbcommon/buildlink3.mk"
+.include "../../x11/startup-notification/buildlink3.mk"
 .include "../../x11/xcb-util/buildlink3.mk"
 .include "../../x11/xcb-util-cursor/buildlink3.mk"
 .include "../../x11/xcb-util-keysyms/buildlink3.mk"
 .include "../../x11/xcb-util-wm/buildlink3.mk"
-.include "../../x11/libxcb/buildlink3.mk"
-.include "../../x11/libX11/buildlink3.mk"
-.include "../../x11/libXcursor/buildlink3.mk"
-.include "../../x11/startup-notification/buildlink3.mk"
-
+.include "../../x11/xcb-util-xrm/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

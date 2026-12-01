@@ -1,27 +1,35 @@
-# $NetBSD: Makefile,v 1.19 2016/05/03 11:40:06 prlw1 Exp $
-#
+# $NetBSD: Makefile,v 1.71 2026/09/02 19:03:54 wiz Exp $
 
-DISTNAME=	grilo-0.2.7
-PKGREVISION=	6
-CATEGORIES=	net
-MASTER_SITES=	ftp://ftp.gnome.org/pub/gnome/sources/grilo/0.2/
+DISTNAME=	grilo-0.3.16
+PKGREVISION=	9
+CATEGORIES=	net gnome
+MASTER_SITES=	${MASTER_SITE_GNOME:=sources/${PKGBASE}/${PKGVERSION_NOREV:R}/}
 EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.gnome.org/
+HOMEPAGE=	https://wiki.gnome.org/Projects/Grilo
 COMMENT=	Media browser framework
 LICENSE=	gnu-lgpl-v2
 
-GNU_CONFIGURE=	yes
-USE_LIBTOOL=	yes
-USE_TOOLS+=	pkg-config intltool msgfmt
-USE_LANGUAGES=	c99
-SET_LIBDIR=	yes
+TOOL_DEPENDS+=	glib2-introspection-[0-9]*:../../devel/glib2-introspection
 
-PKGCONFIG_OVERRIDE+=	grilo-0.2.pc.in
-PKGCONFIG_OVERRIDE+=	grilo-net-0.2.pc.in
+USE_TOOLS+=	pkg-config xgettext
 
+MESON_ARGS+=	-Denable-gtk-doc=false
+MESON_ARGS+=	-Denable-test-ui=false
+
+PYTHON_FOR_BUILD_ONLY=	tool
+
+PKGCONFIG_OVERRIDE_STAGE=	pre-install
+PKGCONFIG_OVERRIDE+=		output/meson-private/grilo-0.3.pc
+PKGCONFIG_OVERRIDE+=		output/meson-private/grilo-net-0.3.pc
+PKGCONFIG_OVERRIDE+=		output/meson-private/grilo-pls-0.3.pc
+
+.include "../../devel/meson/build.mk"
 .include "../../devel/glib2/buildlink3.mk"
-.include "../../textproc/libxml2/buildlink3.mk"
-.include "../../net/libsoup/buildlink3.mk"
+.include "../../devel/gobject-introspection/buildlink3.mk"
+.include "../../lang/python/tool.mk"
+.include "../../lang/vala/buildlink3.mk"
+.include "../../multimedia/totem-pl-parser/buildlink3.mk"
+.include "../../net/libsoup3/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

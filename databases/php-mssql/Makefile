@@ -1,9 +1,9 @@
-# $NetBSD: Makefile,v 1.26 2016/09/19 13:04:20 wiz Exp $
+# $NetBSD: Makefile,v 1.52 2026/05/14 16:40:35 ryoon Exp $
 
 MODNAME=		mssql
+PKGREVISION=		21
 CATEGORIES+=		databases
 COMMENT=		PHP extension for MS SQL databases
-PKGREVISION=		1
 
 USE_PHP_EXT_PATCHES=	yes
 

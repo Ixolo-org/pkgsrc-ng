@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/04 01:59:51 agc Exp $
+$NetBSD: distinfo,v 1.8 2023/06/08 21:41:15 gutteridge Exp $
 
-SHA1 (Text-Hunspell-2.11.tar.gz) = c59a0941635fec5defb2bd6221360ccf7b63681f
-RMD160 (Text-Hunspell-2.11.tar.gz) = e626ba757c489d332ee489afb116e7e9360ff297
-SHA512 (Text-Hunspell-2.11.tar.gz) = 886a0cad85c1955d776ac58aa73b000d250176f3204bd9528a32b62188b2224e0303a2581f0b11659ac151fde6a346093c5d532ebf55d518299b9ffeaabebb72
-Size (Text-Hunspell-2.11.tar.gz) = 19074 bytes
+BLAKE2s (Text-Hunspell-2.16.tar.gz) = 9901e3d86b0e2714c8e18acccc3525957ecd431eefa49720c88a36abba89dc3d
+SHA512 (Text-Hunspell-2.16.tar.gz) = 628f256d97fbc261e08228e2c54bcc7a8d170ed6e83b412cffba406a9191d3675d748219211147c2a50bce08066c3f0faf58002ded223ba47edda0ca3e7aadd6
+Size (Text-Hunspell-2.16.tar.gz) = 287931 bytes

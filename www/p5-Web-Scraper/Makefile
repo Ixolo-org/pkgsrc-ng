@@ -1,18 +1,18 @@
-# $NetBSD: Makefile,v 1.13 2016/06/08 19:25:19 wiz Exp $
+# $NetBSD: Makefile,v 1.25 2026/07/16 19:06:23 wiz Exp $
 
 DISTNAME=	Web-Scraper-0.38
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	2
+PKGREVISION=	12
 CATEGORIES=	www perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Web/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Web-Scraper/
+HOMEPAGE=	https://metacpan.org/release/Web-Scraper
 COMMENT=	Perl 5 Web Scraping Toolkit inspired by Scrapi
 LICENSE=	${PERL5_LICENSE}
 
-USE_LANGUAGES=	# empty
-PERL5_PACKLIST= auto/Web/Scraper/.packlist
+USE_LANGUAGES=		# empty
+PERL5_PACKLIST=		auto/Web/Scraper/.packlist
 PERL5_MODULE_TYPE=	Module::Build::Tiny
 
 DEPENDS+=	p5-HTML-Parser-[0-9]*:../../www/p5-HTML-Parser

@@ -1,20 +1,12 @@
-# $NetBSD: Makefile,v 1.2 2016/06/08 17:43:32 wiz Exp $
+# $NetBSD: Makefile,v 1.9 2025/07/11 09:04:09 adam Exp $
+
+PYOBJC_FRAMEWORK=	SyncServices
 
 .include "../../devel/py-pyobjc/Makefile.common"
 
-DISTNAME=	pyobjc-framework-SyncServices-${PYOBJC_VERS}
-PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
-CATEGORIES=	devel
-MASTER_SITES=	${MASTER_SITE_PYPI:=p/pyobjc-framework-SyncServices/}
-
-MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	https://pythonhosted.org/pyobjc/
-COMMENT=	Bridge between Python and Objective-C (SyncServices framework)
-LICENSE=	mit
-
-USE_LANGUAGES=	c objc
-
 DEPENDS+=	${PYPKGPREFIX}-pyobjc-core>=${PYOBJC_VERS}:../../devel/py-pyobjc-core
+DEPENDS+=	${PYPKGPREFIX}-pyobjc-framework-Cocoa>=${PYOBJC_VERS}:../../devel/py-pyobjc-framework-Cocoa
+DEPENDS+=	${PYPKGPREFIX}-pyobjc-framework-CoreData>=${PYOBJC_VERS}:../../devel/py-pyobjc-framework-CoreData
 
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

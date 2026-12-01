@@ -1,18 +1,17 @@
-# $NetBSD: Makefile,v 1.18 2016/08/28 15:48:33 wiz Exp $
+# $NetBSD: Makefile,v 1.43 2025/04/28 20:52:47 adam Exp $
 
-DISTNAME=	sympy-1.0
+DISTNAME=	sympy-1.14.0
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
-CATEGORIES=	math
-MASTER_SITES=	${MASTER_SITE_GITHUB:=sympy/}
-GITHUB_RELEASE=	${DISTNAME}
-GITHUB_PROJECT=	sympy
+CATEGORIES=	math python
+MASTER_SITES=	${MASTER_SITE_PYPI:=s/sympy/}
 
-MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.sympy.org/
+MAINTAINER=	minskim@NetBSD.org
+HOMEPAGE=	https://www.sympy.org/
 COMMENT=	Python library for symbolic mathematics
 LICENSE=	modified-bsd
 
-DEPENDS+=	${PYPKGPREFIX}-mpmath>=0.19:../../math/py-mpmath
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+DEPENDS+=	${PYPKGPREFIX}-mpmath>=1.1.0:../../math/py-mpmath
 
 USE_LANGUAGES=	# none
 
@@ -24,16 +23,11 @@ SUBST_FILES.manpath+=	setup.py
 SUBST_STAGE.manpath=	pre-configure
 SUBST_MESSAGE.manpath=	Fix man page installation path.
 
-# advanced.pidigits is broken, don't worry if it fails
-do-test:
-	(cd ${WRKSRC}/examples && ${PYTHONBIN} all.py)
-
 post-install:
 	cd ${DESTDIR}${PREFIX} && \
-		mv bin/isympy bin/isympy${PYVERSSUFFIX} && \
-		mv ${PKGMANDIR}/man1/isympy.1 \
-			${PKGMANDIR}/man1/isympy${PYVERSSUFFIX}.1
+	${MV} bin/isympy bin/isympy-${PYVERSSUFFIX} && \
+	${MV} ${PKGMANDIR}/man1/isympy.1 ${PKGMANDIR}/man1/isympy-${PYVERSSUFFIX}.1
 
 .include "../../lang/python/application.mk"
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

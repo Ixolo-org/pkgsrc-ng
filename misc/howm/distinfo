@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/03 23:49:37 agc Exp $
+$NetBSD: distinfo,v 1.8 2026/01/18 15:17:10 ryoon Exp $
 
-SHA1 (howm-1.4.1.tar.gz) = aa4187ff400fa2b072a226f78b323ccaecf34ae2
-RMD160 (howm-1.4.1.tar.gz) = 68ce81f472296c6dde814b6b9735928b8cec0f01
-SHA512 (howm-1.4.1.tar.gz) = 50a95dd70807cdf75f8ac1fe28b858c585af6c7c7fa6c5b8d8164cc9d4a52f51fc7e3123b99693ec4ab19c4df263c4d836b64b875aff113b9dc4f77df8657eef
-Size (howm-1.4.1.tar.gz) = 454620 bytes
+BLAKE2s (howm-1.5.6.tar.gz) = c446fa9e7499db7f82c8cbd9f2d385a3dd1f4a3a10e9c3415b0c9a2a99744b9f
+SHA512 (howm-1.5.6.tar.gz) = 6a1cf2074d8d95a90639f8050f3285f456904b0f3952c5d761257ed0001a3f9d6139ba915fce2adddbb344e71262d670e8732ddf5336861d401fe4deffef3b4b
+Size (howm-1.5.6.tar.gz) = 873398 bytes

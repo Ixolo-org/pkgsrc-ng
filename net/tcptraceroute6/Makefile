@@ -1,15 +1,15 @@
-# $NetBSD: Makefile,v 1.1 2015/10/23 09:52:35 he Exp $
+# $NetBSD: Makefile,v 1.3 2020/01/07 11:08:14 kim Exp $
 #
 
 DISTNAME=		ndisc6-${VERSION}
 PKGNAME=		tcptraceroute6-${VERSION}
-VERSION=		1.0.3
+VERSION=		1.0.4
 CATEGORIES=		net
 MASTER_SITES=		http://www.remlab.net/files/ndisc6/
 EXTRACT_SUFX=		.tar.bz2
 
 MAINTAINER=		he@NetBSD.org
-HOMEPAGE=		http://www.remlab.net/ndisc6/
+HOMEPAGE=		https://www.remlab.net/ndisc6/
 COMMENT=		Traceroute6 implementation using TCP packets
 LICENSE=		gnu-gpl-v2
 
@@ -31,7 +31,7 @@ INSTALL_MANS+=		rltraceroute6.8
 
 do-install:
 	for p in ${INSTALL_PROGS}; do \
-		${INSTALL_PROGRAM} ${WRKSRC}/src/$$p \
+		${INSTALL_PROGRAM} ${WRKSRC}/$$p \
 			${DESTDIR}${PREFIX}/sbin; \
 	done
 	for m in ${INSTALL_MANS}; do \

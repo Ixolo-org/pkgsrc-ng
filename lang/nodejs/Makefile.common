@@ -1,29 +1,34 @@
-# $NetBSD: Makefile.common,v 1.10 2016/08/27 18:12:01 joerg Exp $
+# $NetBSD: Makefile.common,v 1.66.2.1 2026/10/25 09:16:50 bsiegert Exp $
 # used by lang/nodejs/Makefile
-# used by lang/nodejs4/Makefile
+# used by lang/nodejs22/Makefile
+# used by lang/nodejs24/Makefile
 
-CATEGORIES=	devel
-MASTER_SITES=	http://nodejs.org/dist/${DISTNAME:S/node-//}/
+CATEGORIES=	lang
+MASTER_SITES=	https://nodejs.org/dist/${DISTNAME:S/node-//}/
 PKGNAME=	${DISTNAME:S/-v/js-/}
 
-MAINTAINER=	filip@joyent.com
-HOMEPAGE=	http://nodejs.org/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://nodejs.org/
 COMMENT=	V8 JavaScript for clients and servers
 LICENSE=	mit
 
 HAS_CONFIGURE=	yes
 USE_TOOLS+=	bash gmake pkg-config
-USE_LANGUAGES=	c c++
 
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # not yet ported as of 0.10.24
+PYTHON_FOR_BUILD_ONLY=	tool
 
-.include "../../mk/bsd.prefs.mk"
-.include "options.mk"
+CONFLICTS+=	npm-[0-9]*
+SUPERSEDES+=	npm-[0-9]*
 
-GCC_REQD+=		4.8
+GCC_REQD+=		5
 
 CONFIG_SHELL=		${PYTHONBIN}
 CONFIGURE_ARGS+=	--prefix=${PREFIX}
+CONFIGURE_ARGS+=	--shared-brotli
+CONFIGURE_ARGS+=	--shared-cares
+CONFIGURE_ARGS+=	--shared-libuv
+CONFIGURE_ARGS+=	--shared-nghttp2
+CONFIGURE_ARGS+=	--shared-sqlite
 CONFIGURE_ARGS+=	--shared-zlib
 CONFIGURE_ARGS+=	--with-intl=system-icu
 PTHREAD_AUTO_VARS=	yes
@@ -31,38 +36,48 @@ PTHREAD_AUTO_VARS=	yes
 CONFIGURE_ENV.NetBSD+=	GYP_DEFINES="OS=netbsd"
 MAKE_ENV.NetBSD+=	GYP_DEFINES="OS=netbsd"
 
+.if ${MACHINE_ARCH} == "powerpc"
+CONFIGURE_ARGS+=	--dest-cpu=ppc
+.endif
+
 .if ${OPSYS} == "Linux" && !exists(/usr/bin/gold)
 CONFIGURE_ENV+=		GYP_DEFINES="linux_use_gold_flags=0"
 .endif
 
+# see patch-configure.py and patch-tools_gyp_pylib_gyp_input.py
+TOOL_DEPENDS+=		${PYPKGPREFIX}-packaging>=0:../../devel/py-packaging
+
+REPLACE_NODEJS+=	deps/npm/bin/*.js
 REPLACE_PYTHON+=	configure
-REPLACE_PYTHON+=	tools/genv8constants.py
 REPLACE_PYTHON+=	tools/gyp/pylib/gyp/flock_tool.py
 
-CHECK_INTERPRETER_SKIP+=	lib/node_modules/npm/*
-
 .if ${OPSYS} == "NetBSD"
-BUILD_DEPENDS+=	lockf-[0-9]*:../../sysutils/lockf
+TOOL_DEPENDS+=		lockf>=0:../../sysutils/lockf
+BUILDLINK_TRANSFORM+=	rm:-ldl
 .endif
 
 TEST_TARGET=		check
 
+CHECK_INTERPRETER_SKIP+=	lib/node_modules/npm/*
+
 .if defined(TOOLS_PLATFORM.paxctl)
-post-configure:
-	${SED} 's|call do_cmd,link)|call do_cmd,link)\${.newline}	${TOOLS_PLATFORM.paxctl} +m $$@|' \
-	    < ${WRKSRC}/out/deps/v8/tools/gyp/mksnapshot.target.mk \
-	    > ${WRKSRC}/out/deps/v8/tools/gyp/mksnapshot.target.mk.tmp
-	${MV} ${WRKSRC}/out/deps/v8/tools/gyp/mksnapshot.target.mk.tmp \
-	      ${WRKSRC}/out/deps/v8/tools/gyp/mksnapshot.target.mk
+SUBST_CLASSES+=		mktools
+SUBST_STAGE.mktools=	post-configure
+SUBST_FILES.mktools+=	out/tools/v8_gypfiles/mksnapshot.target.mk
+SUBST_FILES.mktools+=	out/node_mksnapshot.target.mk
+SUBST_SED.mktools+=	-e 's|call do_cmd,link)|call do_cmd,link)\${.newline}	${TOOLS_PLATFORM.paxctl} +m $$@|'
+SUBST_NOOP_OK.mktools=	yes # because of the different affected files
 .endif
 
+CFLAGS.SunOS+=		-D_FILE_OFFSET_BITS=64
+CXXFLAGS.SunOS+=	-D_FILE_OFFSET_BITS=64
+
 pre-install:
-	${FIND} ${WRKSRC}/deps/npm -name '*.orig' | ${XARGS} ${RM} -f
 	${CHMOD} -R g-w ${WRKSRC}
 
-post-install:
-	cd ${DESTDIR}${PREFIX} && ${SETENV} ${BASH} \
-		./lib/node_modules/npm/scripts/relocate.sh ${PREFIX}/bin/node
+.PHONY: paxctl
+post-install: paxctl
+paxctl:
 .if defined(TOOLS_PLATFORM.paxctl)
 	${TOOLS_PLATFORM.paxctl} +m ${DESTDIR}${PREFIX}/bin/node
 .endif
@@ -70,8 +85,20 @@ post-install:
 .if ${OPSYS} != "Darwin"
 .include "../../devel/libexecinfo/buildlink3.mk"
 .endif
+BUILDLINK_API_DEPENDS.brotli+=	brotli>=1.2.1
+.include "../../archivers/brotli/buildlink3.mk"
+.include "../../databases/sqlite3/buildlink3.mk"
+BUILDLINK_API_DEPENDS.libuv+=	libuv>=1.49
+.include "../../devel/libuv/buildlink3.mk"
 .include "../../devel/zlib/buildlink3.mk"
+.include "../../lang/nodejs/application.mk"
 .include "../../lang/python/application.mk"
+.include "../../lang/python/batteries-included.mk"
 .include "../../lang/python/tool.mk"
+BUILDLINK_API_DEPENDS.libcares+=	libcares>=1.28.0
+.include "../../net/libcares/buildlink3.mk"
 .include "../../textproc/icu/buildlink3.mk"
+# Requires nghttp2_option_set_max_settings
+BUILDLINK_API_DEPENDS.nghttp2+=	nghttp2>=1.41.0
+.include "../../www/nghttp2/buildlink3.mk"
 .include "../../mk/pthread.buildlink3.mk"

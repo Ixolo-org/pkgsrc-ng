@@ -1,35 +1,29 @@
-# $NetBSD: Makefile,v 1.16 2016/01/08 17:05:47 kleink Exp $
+# $NetBSD: Makefile,v 1.34 2026/05/10 13:01:37 wiz Exp $
 
-DISTNAME=	Flask-Admin-1.4.0
-PKGNAME=	${PYPKGPREFIX}-${DISTNAME:tl}
+DISTNAME=	flask_admin-2.2.0
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME:S/_/-/}
 CATEGORIES=	www python
-MASTER_SITES=	${MASTER_SITE_PYPI:=F/Flask-Admin/}
+MASTER_SITES=	${MASTER_SITE_PYPI:=f/flask-admin/}
 
 MAINTAINER=	kleink@NetBSD.org
 HOMEPAGE=	https://github.com/flask-admin/flask-admin
 COMMENT=	Simple and extensible administrative interface framework for Flask
 LICENSE=	modified-bsd
 
-USE_LANGUAGES=	# empty
-USE_TOOLS+=	pax
-
+TOOL_DEPENDS+=	${PYPKGPREFIX}-flit_core-[0-9]*:../../devel/py-flit_core
 DEPENDS+=	${PYPKGPREFIX}-flask>=0.7:../../www/py-flask
 DEPENDS+=	${PYPKGPREFIX}-wtforms-[0-9]*:../../www/py-wtforms
+TEST_DEPENDS+=	${PYPKGPREFIX}-arrow-[0-9]*:../../time/py-arrow
+TEST_DEPENDS+=	${PYPKGPREFIX}-boto3-[0-9]*:../../net/py-boto3
+# unpackaged
+#TEST_DEPENDS+=	${PYPKGPREFIX}-citext-[0-9]*:../../time/py-citext
+TEST_DEPENDS+=	${PYPKGPREFIX}-flask-sqlalchemy-[0-9]*:../../www/py-flask-sqlalchemy
+TEST_DEPENDS+=	${PYPKGPREFIX}-sqlalchemy-utils-[0-9]*:../../databases/py-sqlalchemy-utils
+TEST_DEPENDS+=	${PYPKGPREFIX}-mongo-[0-9]*:../../databases/py-mongo
+TEST_DEPENDS+=	${PYPKGPREFIX}-peewee-[0-9]*:../../databases/py-peewee
+TEST_DEPENDS+=	${PYPKGPREFIX}-beautifulsoup4-[0-9]*:../../www/py-beautifulsoup4
 
-EGDIR=          	share/examples/${PKGBASE}
-PLIST_SUBST+=   	EGDIR=${EGDIR}
-INSTALLATION_DIRS+=     ${EGDIR}
+USE_LANGUAGES=	# none
 
-post-extract:
-	rm -f ${WRKSRC}/examples/__init__.py
-
-post-install:
-.for i in LICENSE select2.css select2.min.js
-	${CHMOD} -x \
-	    ${DESTDIR}${PREFIX}/${PYSITELIB}/flask_admin/static/vendor/select2/${i}
-.endfor
-	${TOUCH} ${DESTDIR}${PREFIX}/${EGDIR}/__init__.py
-	cd ${WRKSRC}/examples && pax -rwppm . ${DESTDIR}${PREFIX}/${EGDIR}
-
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

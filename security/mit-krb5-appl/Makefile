@@ -1,8 +1,8 @@
-# $NetBSD: Makefile,v 1.10 2016/03/05 11:29:22 jperkin Exp $
+# $NetBSD: Makefile,v 1.16 2026/01/20 09:53:44 wiz Exp $
 
 DISTNAME=	krb5-appl-1.0.3
 PKGNAME=	mit-${DISTNAME}
-PKGREVISION=	3
+PKGREVISION=	6
 CATEGORIES=	security
 MASTER_SITES=	http://web.mit.edu/kerberos/dist/krb5-appl/${PKGVERSION_NOREV:R}/
 EXTRACT_SUFX=	.tar
@@ -12,10 +12,13 @@ DISTFILES=	${DISTNAME}-signed${EXTRACT_SUFX}
 #PATCHFILES=	2011-005-patch.txt
 
 MAINTAINER=	tez@NetBSD.org
-HOMEPAGE=	http://web.mit.edu/kerberos/
+HOMEPAGE=	https://web.mit.edu/kerberos/
 COMMENT=	MIT Kerberos 5 authentication system applications
 
 MAKE_JOBS_SAFE=		no
+
+CFLAGS+=	-Wno-implicit-int
+CFLAGS+=	-Wno-implicit-function-declaration
 
 .include "../../mk/bsd.prefs.mk"
 
@@ -23,7 +26,7 @@ CONFLICTS+=	heimdal-[0-9]*
 CONFLICTS+=	kth-krb4-[0-9]*
 CONFLICTS+=	mit-krb5<1.8
 
-USE_TOOLS+=		autoconf autoheader yacc
+USE_TOOLS+=		yacc
 GNU_CONFIGURE=		yes
 CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR}
 
@@ -60,11 +63,6 @@ post-extract:
 	@${ECHO} "=> Extracting internal tarball";	\
 	extract_file="${WRKDIR}/${DISTNAME}.tar.gz";	\
 	cd ${WRKDIR} && ${EXTRACT_CMD}
-
-pre-configure:
-	@${ECHO} "=> Generating configure";		\
-	cd ${WRKSRC}; autoheader -I ${WRKSRC} -f;	\
-	cd ${WRKSRC}; autoconf -I ${WRKSRC} -f;
 
 .include "../../mk/termcap.buildlink3.mk"
 .include "../../security/openssl/buildlink3.mk"

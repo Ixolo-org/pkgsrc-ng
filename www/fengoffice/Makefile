@@ -1,11 +1,12 @@
-# $NetBSD: Makefile,v 1.37 2016/09/11 17:03:28 taca Exp $
-#
+# $NetBSD: Makefile,v 1.49 2026/07/30 16:17:52 taca Exp $
 
-DISTNAME=	fengoffice_3.2.2.1
-PKGNAME=	${DISTNAME:S/_/-/:C/.rc$/rc1/}
+DISTNAME=	fengoffice-${FO_VERSION}
+PKGNAME=	${PHP_PKG_PREFIX}-${DISTNAME:S/_/-/:C/.rc$/rc1/}
 CATEGORIES=	www
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=opengoo/}
-EXTRACT_SUFX=	.zip
+MASTER_SITES=	${MASTER_SITE_GITHUB:=fengoffice/}
+GITHUB_TYPE=	tag
+GITHUB_PROJECT=	fengoffice
+GITHUB_RELEASE=	${FO_VERSION}
 
 MAINTAINER=	taca@NetBSD.org
 HOMEPAGE=	http://fengoffice.com/web/community/community_index.php
@@ -14,24 +15,23 @@ LICENSE=	gnu-agpl-v3
 
 CONFLICTS+=	opengoo-[0-9]*
 
-DEPENDS+=	${PHP_PKG_PREFIX}-mysql>=5.1.0:../../databases/php-mysql
-DEPENDS+=	${PHP_PKG_PREFIX}-mbstring>=5.1.0:../../converters/php-mbstring
-DEPENDS+=	${PHP_PKG_PREFIX}-zip>=5.1.0:../../archivers/php-zip
-DEPENDS+=	${PHP_PKG_PREFIX}-gd>=5.1.0:../../graphics/php-gd
-DEPENDS+=	${PHP_PKG_PREFIX}-dom>=5.1.0:../../textproc/php-dom
-DEPENDS+=	${PHP_PKG_PREFIX}-imap>=5.1.0:../../mail/php-imap
+DEPENDS+=	${PHP_PKG_PREFIX}-pdo_mysql>=${PHP_BASE_VERS}:../../databases/php-pdo_mysql
+DEPENDS+=	${PHP_PKG_PREFIX}-mbstring>=${PHP_BASE_VERS}:../../converters/php-mbstring
+DEPENDS+=	${PHP_PKG_PREFIX}-zip>=${PHP_BASE_VERS}:../../archivers/php-zip
+DEPENDS+=	${PHP_PKG_PREFIX}-gd>=${PHP_BASE_VERS}:../../graphics/php-gd
 
-PHP_VERSIONS_ACCEPTED=	56
+PHP_REQUIRE_MODULE=	imap
 
-WRKSRC=		${WRKDIR}/fengoffice
+FO_VERSION=	3.11.13.11
+
 USE_TOOLS=	pax
 NO_BUILD=	yes
 
-OWN_DIRS_PERMS+= ${FO_DIR}/public/files ${REAL_ROOT_USER} ${APACHE_GROUP} 0775
-OWN_DIRS_PERMS+= ${FO_DIR}/upload ${REAL_ROOT_USER} ${APACHE_GROUP} 0770
-OWN_DIRS_PERMS+= ${FO_DIR}/cache ${REAL_ROOT_USER} ${APACHE_GROUP} 0770
-OWN_DIRS_PERMS+= ${FO_DIR}/config ${REAL_ROOT_USER} ${APACHE_GROUP} 0770
-OWN_DIRS_PERMS+=  ${FO_DIR}/tmp ${REAL_ROOT_USER} ${APACHE_GROUP} 0770
+OWN_DIRS_PERMS+=	${FO_DIR}/public/files ${REAL_ROOT_USER} ${APACHE_GROUP} 0775
+OWN_DIRS_PERMS+=	${FO_DIR}/upload ${REAL_ROOT_USER} ${APACHE_GROUP} 0770
+OWN_DIRS_PERMS+=	${FO_DIR}/cache ${REAL_ROOT_USER} ${APACHE_GROUP} 0770
+OWN_DIRS_PERMS+=	${FO_DIR}/config ${REAL_ROOT_USER} ${APACHE_GROUP} 0770
+OWN_DIRS_PERMS+=	${FO_DIR}/tmp ${REAL_ROOT_USER} ${APACHE_GROUP} 0770
 
 BUILD_DEFS+=	APACHE_GROUP APACHE_USER
 FILES_SUBST+=	FO_DIR=${FO_DIR} APACHE_USER=${APACHE_USER}
@@ -44,7 +44,7 @@ PRINT_PLIST_AWK+= \
 
 .include "../../mk/bsd.prefs.mk"
 
-FO_DIR?=	share/fengoffice
+FO_DIR?=		share/fengoffice
 INSTALLATION_DIRS=	${FO_DIR}
 
 post-extract:
@@ -65,5 +65,5 @@ do-install:
 	cd ${WRKSRC}; ${FIND} . -type f \! -name '*.orig' -print | \
 		pax -rw ${DESTDIR}${PREFIX}/${FO_DIR}
 
-.include "../../lang/php/phpversion.mk"
+.include "../../lang/php/compat.mk"
 .include "../../mk/bsd.pkg.mk"

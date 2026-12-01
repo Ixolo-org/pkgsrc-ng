@@ -1,7 +1,7 @@
-# $NetBSD: Makefile,v 1.65 2016/03/05 11:28:49 jperkin Exp $
+# $NetBSD: Makefile,v 1.103 2026/05/14 16:41:25 ryoon Exp $
 
-DISTNAME=	milter-greylist-4.4.3
-PKGREVISION=	3
+DISTNAME=	milter-greylist-4.6.4
+PKGREVISION=	15
 CATEGORIES=	mail
 MASTER_SITES=	ftp://ftp.espci.fr/pub/milter-greylist/
 EXTRACT_SUFX=	.tgz
@@ -36,15 +36,15 @@ INSTALLATION_DIRS+=	share/examples/milter-greylist
 
 OWN_DIRS_PERMS+=	${VARBASE}/milter-greylist ${MILTER_USER} ${MILTER_GROUP} 0755
 
-SUBST_CLASSES+=         paths
-SUBST_STAGE.paths=      pre-configure
-SUBST_FILES.paths=      greylist.conf greylist2.conf
-SUBST_SED.paths+=       -e "s|/var/run|${VARBASE}/run|g"
-SUBST_SED.paths+=       -e "s|/var/milter-greylist|${VARBASE}/milter-greylist|g"
-SUBST_MESSAGE.paths=    Fixing paths in conf examples.
+SUBST_CLASSES+=		paths
+SUBST_STAGE.paths=	pre-configure
+SUBST_FILES.paths=	greylist.conf greylist2.conf
+SUBST_SED.paths+=	-e "s|/var/run|${VARBASE}/run|g"
+SUBST_SED.paths+=	-e "s|/var/milter-greylist|${VARBASE}/milter-greylist|g"
+SUBST_MESSAGE.paths=	Fixing paths in conf examples.
 
-EGDIR=                  ${PREFIX}/share/examples/milter-greylist
-CONF_FILES=             ${EGDIR}/greylist.conf ${PKG_SYSCONFDIR}/greylist.conf
+EGDIR=			${PREFIX}/share/examples/milter-greylist
+CONF_FILES=		${EGDIR}/greylist.conf ${PKG_SYSCONFDIR}/greylist.conf
 
 
 post-install:

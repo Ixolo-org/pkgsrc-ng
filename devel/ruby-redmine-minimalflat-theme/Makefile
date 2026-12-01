@@ -1,24 +1,25 @@
-# $NetBSD: Makefile,v 1.2 2016/06/09 06:23:39 wiz Exp $
+# $NetBSD: Makefile,v 1.6 2021/02/28 16:14:30 taca Exp $
 #
 
-GITHUB_TAG=	v1.0.1
-DISTNAME=	${GITHUB_TAG}
-GITHUB_PROJECT=	redmine-theme-minimalflat
-PKGNAME=	${RUBY_PKGPREFIX}-redmine-minimalflat-theme-${DISTNAME:S/v//1}
+DISTNAME=	minimalflat-${GITHUB_RELEASE}
+PKGNAME=	${RUBY_PKGPREFIX}-redmine${RM_VER}-minimalflat-theme-${GITHUB_RELEASE:S/v//1}
 MASTER_SITES=	${MASTER_SITE_GITHUB:=akabekobeko/}
-DIST_SUBDIR=	ruby-redmine-minimalflat-theme
+GITHUB_PROJECT=	redmine-theme-minimalflat
+GITHUB_RELEASE=	v1.0.2
+EXTRACT_SUFX=	.zip
 
-MAINTAINER=	rodent@NetBSD.org
+MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	https://github.com/akabekobeko/redmine-theme-minimalflat
-COMMENT=	Minimal and flat design Redmine theme.
+COMMENT=	Minimal and flat design Redmine theme
 LICENSE=	gnu-gpl-v2
 
 .include "../../meta-pkgs/ruby-redmine-themes/Makefile.common"
 
-MINIMALFLAT_DIR=	${REDMINE_THEMEDIR}/minimalflat
+MINIMALFLAT_DIR=	${RM_THEMEDIR}/minimalflat
 
 INSTALLATION_DIRS+=	${MINIMALFLAT_DIR}/fonts ${MINIMALFLAT_DIR}/javascripts
 INSTALLATION_DIRS+=	${MINIMALFLAT_DIR}/stylesheets
+WRKSRC=			${WRKDIR}/minimalflat
 
 do-install:
 	for i in fonts javascripts stylesheets; do \

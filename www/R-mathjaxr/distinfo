@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2024/12/31 09:56:33 mef Exp $
+
+BLAKE2s (R/mathjaxr_1.6-0.tar.gz) = 3af52d49bbc65c592fce082d436b39fdea7097617a4fce62486d26cdb21fd929
+SHA512 (R/mathjaxr_1.6-0.tar.gz) = 4b35f5f707e5892c8fb4e498aa8177b1158eb5eea06f7cb905c43fa49ae748988c3cf6f442cb87ce75cf89a0b316e37859e0c3e2a35c18bb89c14c15b1db12b2
+Size (R/mathjaxr_1.6-0.tar.gz) = 1050221 bytes

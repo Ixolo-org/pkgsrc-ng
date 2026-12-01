@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.66 2016/08/03 10:22:57 adam Exp $
-#
+# $NetBSD: Makefile,v 1.94 2026/09/02 19:02:58 wiz Exp $
 
 DISTNAME=	xzgv-0.9.1
-PKGREVISION=	19
+PKGREVISION=	44
 CATEGORIES=	graphics
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=xzgv/}
 
-MAINTAINER=	shattered@NetBSD.org
-HOMEPAGE=	http://sourceforge.net/projects/xzgv
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://sourceforge.net/projects/xzgv/
 COMMENT=	Image viewer
 LICENSE=	gnu-gpl-v2
 

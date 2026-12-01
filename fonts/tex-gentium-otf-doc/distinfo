@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2026/03/26 09:15:37 markd Exp $
+
+BLAKE2s (gentium-otf.doc.r77682.tar.xz) = e97502559cd3692585fdcb5fd59e80ee413420cc0cf408c36dca0554887f073d
+SHA512 (gentium-otf.doc.r77682.tar.xz) = e2d105eba2455512585c4e3ca8f3caeab008c17f0021e6c1b60f84976fd3d91c8e5385febe9e63341f77f53e7974da1c0124d569688e4975356f4f09902a2141
+Size (gentium-otf.doc.r77682.tar.xz) = 1217256 bytes

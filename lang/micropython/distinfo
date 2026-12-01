@@ -1,9 +1,5 @@
-$NetBSD: distinfo,v 1.3 2016/03/25 21:11:16 joerg Exp $
+$NetBSD: distinfo,v 1.12 2025/01/30 12:01:27 wiz Exp $
 
-SHA1 (micropython-1.5.2/micropython-1.5.2.tar.gz) = 493cf36aa722b50b6034efb8de6433dcea546b0f
-RMD160 (micropython-1.5.2/micropython-1.5.2.tar.gz) = 0f5c316ecd716734fe8e1dbdf9a360ef6f126b85
-SHA512 (micropython-1.5.2/micropython-1.5.2.tar.gz) = 309dcb20a3369ac5bec92a6a5cd8af37d671fc2a8e3b6a36c4c49d1f4730eaaa46dffb2351eb5783de12f045069554c22ee70c0100cf98ab09138ef42594a65a
-Size (micropython-1.5.2/micropython-1.5.2.tar.gz) = 6673101 bytes
-SHA1 (patch-py_obj.h) = f148e1e88ef6347c93fca5d367b36be805267f74
-SHA1 (patch-unix_Makefile) = e40d7413ec1140e6a408b82708f1749b3cb879bb
-SHA1 (patch-unix_mpconfigport.h) = a93806f5db48cc61096a899ea3558afc46468ff1
+BLAKE2s (micropython-1.24.1.tar.xz) = c46fbe24b343a1b124c069d337652945924fcf45c87c88c1e70611b40581e6b1
+SHA512 (micropython-1.24.1.tar.xz) = 6a71c570f3ff45273316d43c6862378d16cea7cc01d00eb149f567fecb4607a9092ba3ea7c3a182ceffa8f04da1aefd603a2cd03a52bd28aa18a9c6f5f69a24e
+Size (micropython-1.24.1.tar.xz) = 86842340 bytes

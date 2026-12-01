@@ -1,5 +1,11 @@
-@comment $NetBSD: PLIST,v 1.7 2014/01/20 12:37:04 wiz Exp $
-${PYSITELIB}/${EGG_FILE}
+@comment $NetBSD: PLIST,v 1.12 2026/01/12 12:31:49 adam Exp $
+${PLIST.py2x}${PYSITELIB}/${EGG_INFODIR}
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/AUTHORS
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
 ${PYSITELIB}/pyx/__init__.py
 ${PYSITELIB}/pyx/__init__.pyc
 ${PYSITELIB}/pyx/__init__.pyo
@@ -97,6 +103,7 @@ ${PYSITELIB}/pyx/epsfile.pyo
 ${PYSITELIB}/pyx/font/__init__.py
 ${PYSITELIB}/pyx/font/__init__.pyc
 ${PYSITELIB}/pyx/font/__init__.pyo
+${PYSITELIB}/pyx/font/_t1code.c
 ${PYSITELIB}/pyx/font/afmfile.py
 ${PYSITELIB}/pyx/font/afmfile.pyc
 ${PYSITELIB}/pyx/font/afmfile.pyo
@@ -190,12 +197,19 @@ ${PYSITELIB}/pyx/pdfwriter.pyo
 ${PYSITELIB}/pyx/pswriter.py
 ${PYSITELIB}/pyx/pswriter.pyc
 ${PYSITELIB}/pyx/pswriter.pyo
+${PYSITELIB}/pyx/pykpathsea.c
 ${PYSITELIB}/pyx/reader.py
 ${PYSITELIB}/pyx/reader.pyc
 ${PYSITELIB}/pyx/reader.pyo
 ${PYSITELIB}/pyx/style.py
 ${PYSITELIB}/pyx/style.pyc
 ${PYSITELIB}/pyx/style.pyo
+${PYSITELIB}/pyx/svgfile.py
+${PYSITELIB}/pyx/svgfile.pyc
+${PYSITELIB}/pyx/svgfile.pyo
+${PYSITELIB}/pyx/svgwriter.py
+${PYSITELIB}/pyx/svgwriter.pyc
+${PYSITELIB}/pyx/svgwriter.pyo
 ${PYSITELIB}/pyx/text.py
 ${PYSITELIB}/pyx/text.pyc
 ${PYSITELIB}/pyx/text.pyo
@@ -205,6 +219,9 @@ ${PYSITELIB}/pyx/trafo.pyo
 ${PYSITELIB}/pyx/unit.py
 ${PYSITELIB}/pyx/unit.pyc
 ${PYSITELIB}/pyx/unit.pyo
+${PYSITELIB}/pyx/utils.py
+${PYSITELIB}/pyx/utils.pyc
+${PYSITELIB}/pyx/utils.pyo
 ${PYSITELIB}/pyx/version.py
 ${PYSITELIB}/pyx/version.pyc
 ${PYSITELIB}/pyx/version.pyo

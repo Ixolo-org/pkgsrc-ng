@@ -1,13 +1,14 @@
-# $NetBSD: Makefile,v 1.15 2016/09/19 10:29:45 mef Exp $
+# $NetBSD: Makefile,v 1.27 2026/07/16 19:03:42 wiz Exp $
 
-DISTNAME=	Tree-Simple-VisitorFactory-0.15
+DISTNAME=	Tree-Simple-VisitorFactory-0.16
 PKGNAME=	p5-${DISTNAME}
+PKGREVISION=	5
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Tree/}
 EXTRACT_SUFX=	.tgz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Tree-Simple-VisitorFactory/
+HOMEPAGE=	https://metacpan.org/release/Tree-Simple-VisitorFactory
 COMMENT=	Collection of visitor objects for use with Tree::Simple
 LICENSE=	${PERL5_LICENSE}
 

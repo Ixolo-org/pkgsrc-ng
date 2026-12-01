@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.1 2015/05/04 12:34:22 markd Exp $
+# $NetBSD: Makefile,v 1.10 2026/03/28 23:48:30 markd Exp $
 
 DISTNAME=	babel-italian
-PKGNAME=	tex-${DISTNAME}-1.3n
-TEXLIVE_REV=	36645
+PKGNAME=	tex-${DISTNAME}-1.5.02
+TEXLIVE_REV=	77371
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/babel-italian
+HOMEPAGE=	https://ctan.org/pkg/babel-italian
 COMMENT=	Babel support for Italian text
 LICENSE=	lppl-1.3c
 

@@ -1,13 +1,22 @@
-# $NetBSD: Makefile,v 1.14 2016/03/05 11:28:22 jperkin Exp $
+# $NetBSD: Makefile,v 1.73 2026/09/06 11:02:44 markd Exp $
 
-DISTNAME=	kde-dev-scripts-${_KDE_VERSION}
-PKGREVISION=	3
+DISTNAME=	kde-dev-scripts-${KAPPSVER}
 CATEGORIES=	devel
-COMMENT=	Scripts useful during development of KDE software
 
-.include "../../meta-pkgs/kde4/Makefile.kde4"
+HOMEPAGE=	https://kde.org/applications/development/
+COMMENT=	Scripts useful during development of KDE software
+LICENSE=	gnu-gpl-v2 AND gnu-fdl-v1.2
+
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_POLICY_VERSION_MINIMUM=3.5
+
+.include "../../meta-pkgs/kde/applications.mk"
+
+TOOL_DEPENDS+=	kf6-kdoctools>=6.18.0:../../devel/kf6-kdoctools
+
+USE_TOOLS+=	msgmerge bash:run perl:run
 
 REPLACE_BASH+= \
+	addmocincludes \
 	create_makefile \
 	create_svnignore \
 	draw_lib_dependencies \
@@ -42,6 +51,7 @@ REPLACE_PERL+= \
 	svnlastchange
 
 REPLACE_PYTHON+= \
+	grantlee_strings_extractor.py \
 	kde-systemsettings-tree.py \
 	kde_generate_export_header \
 	kdelnk2desktop.py \
@@ -53,13 +63,6 @@ REPLACE_SH+= \
 	build-progress.sh \
 	cvsaddcurrentdir
 
-INSTALLATION_DIRS+=	${PKGMANDIR}/man1
-
-USE_TOOLS+=	gmake bash:run
-
-.include "../../meta-pkgs/kde4/kde4.mk"
-
 .include "../../lang/python/application.mk"
-.include "../../x11/kdelibs4/buildlink3.mk"
-
+.include "../../x11/qt6-qtbase/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

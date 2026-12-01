@@ -1,12 +1,12 @@
-@comment $NetBSD: PLIST,v 1.1 2016/05/26 08:29:06 markd Exp $
+@comment $NetBSD: PLIST,v 1.5 2022/05/09 19:44:16 jperkin Exp $
 include/KF5/KPty/KPty
 include/KF5/KPty/KPtyDevice
 include/KF5/KPty/KPtyProcess
 include/KF5/KPty/kpty.h
 include/KF5/KPty/kpty_export.h
+include/KF5/KPty/kpty_version.h
 include/KF5/KPty/kptydevice.h
 include/KF5/KPty/kptyprocess.h
-include/KF5/kpty_version.h
 lib/cmake/KF5Pty/KF5PtyConfig.cmake
 lib/cmake/KF5Pty/KF5PtyConfigVersion.cmake
 lib/cmake/KF5Pty/KF5PtyTargets-noconfig.cmake
@@ -14,11 +14,12 @@ lib/cmake/KF5Pty/KF5PtyTargets.cmake
 lib/libKF5Pty.so
 lib/libKF5Pty.so.5
 lib/libKF5Pty.so.${PKGVERSION}
+${PLIST.grantpty}libexec/kf5/kgrantpty
 qt5/mkspecs/modules/qt_KPty.pri
 share/locale/af/LC_MESSAGES/kpty5.mo
 share/locale/ar/LC_MESSAGES/kpty5.mo
 share/locale/as/LC_MESSAGES/kpty5.mo
-share/locale/ast/LC_MESSAGES/kpty5.mo
+share/locale/az/LC_MESSAGES/kpty5.mo
 share/locale/be/LC_MESSAGES/kpty5.mo
 share/locale/be@latin/LC_MESSAGES/kpty5.mo
 share/locale/bg/LC_MESSAGES/kpty5.mo
@@ -115,3 +116,4 @@ share/locale/xh/LC_MESSAGES/kpty5.mo
 share/locale/zh_CN/LC_MESSAGES/kpty5.mo
 share/locale/zh_HK/LC_MESSAGES/kpty5.mo
 share/locale/zh_TW/LC_MESSAGES/kpty5.mo
+share/qlogging-categories5/kpty.categories

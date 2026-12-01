@@ -1,30 +1,66 @@
-# $NetBSD: Makefile,v 1.30 2016/08/03 10:22:33 adam Exp $
+# $NetBSD: Makefile,v 1.92 2026/09/02 19:01:07 wiz Exp $
 
-DISTNAME=	gajim-0.15
-PKGREVISION=	14
-CATEGORIES=	chat python
-MASTER_SITES=	http://www.gajim.org/downloads/0.15/
-EXTRACT_SUFX=	.tar.bz2
+DISTNAME=	gajim-2.1.1
+PKGREVISION=	5
+CATEGORIES=	chat
+MASTER_SITES=	https://www.gajim.org/downloads/${PKGVERSION_NOREV:R}/
 
-MAINTAINER=	vsevolod@highsecure.ru
-HOMEPAGE=	http://www.gajim.org/
-COMMENT=	Jabber client written in PyGTK
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://gajim.org/
+COMMENT=	XMPP/Jabber chat client written in Python/GTK3
 LICENSE=	gnu-gpl-v3
 
-DEPENDS=	${PYPKGPREFIX}-expat-[0-9]*:../../textproc/py-expat
-DEPENDS=	${PYPKGPREFIX}-dbus>=0.81:../../sysutils/py-dbus
-DEPENDS=	${PYPKGPREFIX}-sqlite3-[0-9]*:../../databases/py-sqlite3
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
 
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # py-gtk2
+# DEPENDS following README.md:
+DEPENDS+=	${PYPKGPREFIX}-css-parser-[0-9]*:../../textproc/py-css-parser
+DEPENDS+=	${PYPKGPREFIX}-emoji>=2.6.0:../../converters/py-emoji
+DEPENDS+=	${PYPKGPREFIX}-keyring-[0-9]*:../../security/py-keyring
+DEPENDS+=	${PYPKGPREFIX}-nbxmpp>=5.0.4:../../chat/py-nbxmpp
+DEPENDS+=	${PYPKGPREFIX}-omemo-dr>=1.0.0:../../security/py-omemo-dr
+DEPENDS+=	${PYPKGPREFIX}-packaging-[0-9]*:../../devel/py-packaging
+DEPENDS+=	${PYPKGPREFIX}-gobject3>=3.42.0:../../devel/py-gobject3
+DEPENDS+=	${PYPKGPREFIX}-Pillow>=9.1.0:../../graphics/py-Pillow
+DEPENDS+=	${PYPKGPREFIX}-cairo>=1.16.0:../../graphics/py-cairo
+DEPENDS+=	${PYPKGPREFIX}-precis-i18n>=1.0.0:../../textproc/py-precis-i18n
+DEPENDS+=	${PYPKGPREFIX}-qrcode>=7.3.1:../../graphics/py-qrcode
+DEPENDS+=	${PYPKGPREFIX}-sqlalchemy>=2.0.0:../../databases/py-sqlalchemy
+
+USE_TOOLS+=	gettext
+
+MANCOMPRESSED=	yes
+
+SUBST_CLASSES+=		manpath
+SUBST_STAGE.manpath=	pre-configure
+SUBST_MESSAGE.manpath=	Fixing man path.
+SUBST_FILES.manpath=	make.py
+SUBST_SED.manpath=	-e 's,share/man,${PKGMANDIR},'
+
+#.include "../../mk/bsd.prefs.mk"
+
+#.if ${OPSYS} == "Darwin"
+#DEPENDS+=	${PYPKGPREFIX}-pyobjc-framework-Cocoa-[0-9]*:../../devel/py-pyobjc-framework-Cocoa
+#.endif
 
 .include "options.mk"
 
-USE_TOOLS+=	gmake intltool pkg-config msgfmt
-GNU_CONFIGURE=	yes
+.include "../../devel/gettext-tools/msgfmt-desktop.mk"
+.include "../../graphics/hicolor-icon-theme/buildlink3.mk"
+.include "../../lang/python/batteries-included.mk"
+.include "../../lang/python/wheel.mk"
 
-.include "../../lang/python/application.mk"
-.include "../../lang/python/extension.mk"
-.include "../../sysutils/desktop-file-utils/desktopdb.mk"
-.include "../../x11/libXScrnSaver/buildlink3.mk"
-.include "../../x11/py-gtk2/buildlink3.mk"
+# bl3 following README.md
+# cairo
+# pango
+PYTHON_VERSIONED_DEPENDENCIES+=		cryptography
+# glib2
+# gtk4
+.include "../../x11/gtksourceview5/buildlink3.mk"
+# not documented
+PYTHON_VERSIONED_DEPENDENCIES+=		OpenSSL
+.include "../../lang/python/versioned_dependencies.mk"
+
+# optional
+.include "../../security/libsecret/buildlink3.mk"
+
 .include "../../mk/bsd.pkg.mk"

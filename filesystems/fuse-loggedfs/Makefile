@@ -1,18 +1,24 @@
-# $NetBSD: Makefile,v 1.7 2016/03/01 20:16:17 joerg Exp $
-#
+# $NetBSD: Makefile,v 1.23 2026/01/07 08:46:55 wiz Exp $
 
 DISTNAME=	loggedfs-0.4
 PKGNAME=	fuse-${DISTNAME}
-PKGREVISION=	3
+PKGREVISION=	17
 CATEGORIES=	filesystems
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=loggedfs/}
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	${MASTER_SITE_SOURCEFORGE:=loggedfs/}
+HOMEPAGE=	https://rflament.github.io/loggedfs/
 COMMENT=	FUSE file system which logs all operations
+LICENSE=	gnu-gpl-v2
 
-CPPFLAGS.NetBSD+=	-D_KERNTYPES
+# loggedfs performs a weird hack that obtains a reference to the
+# directory it is going to be mounted on, and then tries to inspect
+# the directory in filesystem callbacks. On Linux this can somehow
+# avoid deadlocks (possibly due to the way how Linux vfs is
+# implemented?), but on NetBSD it can't. As a result loggedfs
+# immediately hangs up upon being mounted.
+BROKEN_ON_PLATFORM+=	NetBSD-*-*
 
 .if exists(/usr/include/sys/statvfs.h)
 CPPFLAGS+=	-DHAVE_SYS_STATVFS_H

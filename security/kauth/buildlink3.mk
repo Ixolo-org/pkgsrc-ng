@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.1 2016/05/26 09:09:24 markd Exp $
+# $NetBSD: buildlink3.mk,v 1.42 2026/09/02 19:04:15 wiz Exp $
 
 BUILDLINK_TREE+=	kauth
 
@@ -6,7 +6,11 @@ BUILDLINK_TREE+=	kauth
 KAUTH_BUILDLINK3_MK:=
 
 BUILDLINK_API_DEPENDS.kauth+=	kauth>=5.19.0
+BUILDLINK_ABI_DEPENDS.kauth?=	kauth>=5.116.0nb10
 BUILDLINK_PKGSRCDIR.kauth?=	../../security/kauth
+
+BUILDLINK_FILES.kauth+=		libexec/kauth/*
+BUILDLINK_FILES.kauth+=		share/kf5/kauth/dbus*.stub
 
 .include "../../devel/kcoreaddons/buildlink3.mk"
 .include "../../security/polkit-qt5/buildlink3.mk"

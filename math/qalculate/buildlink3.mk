@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.17 2012/09/15 10:05:32 obache Exp $
+# $NetBSD: buildlink3.mk,v 1.46 2026/05/14 16:41:28 ryoon Exp $
 
 BUILDLINK_TREE+=	qalculate
 
@@ -6,12 +6,13 @@ BUILDLINK_TREE+=	qalculate
 QALCULATE_BUILDLINK3_MK:=
 
 BUILDLINK_API_DEPENDS.qalculate+=	qalculate>=0.8.2
-BUILDLINK_ABI_DEPENDS.qalculate+=	qalculate>=0.9.7nb6
-BUILDLINK_PKGSRCDIR.qalculate?=	../../math/qalculate
+BUILDLINK_ABI_DEPENDS.qalculate+=	qalculate>=5.1.1nb9
+BUILDLINK_PKGSRCDIR.qalculate?=		../../math/qalculate
 
-.include "../../devel/glib2/buildlink3.mk"
-.include "../../math/cln/buildlink3.mk"
+.include "../../math/mpfr/buildlink3.mk"
+.include "../../textproc/icu/buildlink3.mk"
 .include "../../textproc/libxml2/buildlink3.mk"
+.include "../../www/curl/buildlink3.mk"
 .endif # QALCULATE_BUILDLINK3_MK
 
 BUILDLINK_TREE+=	-qalculate

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 23:49:42 agc Exp $
+$NetBSD: distinfo,v 1.7 2021/11/21 13:30:15 gdt Exp $
 
-SHA1 (labelnation-1.212.tar.gz) = 65161fbc3e21beaacc3bee9402cbd90714580195
-RMD160 (labelnation-1.212.tar.gz) = bb42b573b2953529246cbff38738a9cc23020f15
-SHA512 (labelnation-1.212.tar.gz) = d1929c24f4e8b78a4be7a866f853e15d1801fce8ca068dc327d7257b8de70d2be266721cc50c7746a53acec76701f6c522f5dd32f2b67d7f7c32cc65696f44d6
-Size (labelnation-1.212.tar.gz) = 24819 bytes
+BLAKE2s (labelnation-1.231.tar.gz) = 90e3493703a889db2b6ee7381c25448417e6137746c2a6844850f5922a95969c
+SHA512 (labelnation-1.231.tar.gz) = 138681336af34b7a77081d2c9f0543a03ff08f090417cbdbf6e1724bb12f8a5304e81942b0ebd3ac9f5bd5dec977aa8f51fc143edb2533e382c3454c707736f6
+Size (labelnation-1.231.tar.gz) = 31721 bytes

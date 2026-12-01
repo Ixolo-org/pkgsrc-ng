@@ -1,16 +1,16 @@
-# $NetBSD: Makefile,v 1.27 2015/03/14 07:55:32 ryoon Exp $
-#
+# $NetBSD: Makefile,v 1.32 2025/04/21 21:26:46 wiz Exp $
 
-DISTNAME=	ispell-3.4.00
+.include	"Makefile.common"
+
 CATEGORIES=	textproc
-MASTER_SITES=	http://fmg-www.cs.ucla.edu/geoff/tars/
+MASTER_SITES=	https://www.cs.hmc.edu/~geoff/tars/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ficus-www.cs.ucla.edu/geoff/ispell.html
+HOMEPAGE=	https://www.cs.hmc.edu/~geoff/ispell.html
 COMMENT=	Interactive spelling checker
 
-CONFLICTS+=	ispell-base-[0-9]*
-USE_TOOLS+=	gmake mktemp:run yacc
+CONFLICTS+=		ispell-base-[0-9]*
+USE_TOOLS+=		gmake mktemp:run yacc
 INSTALLATION_DIRS=	bin lib ${PKGMANDIR}/man1 ${PKGMANDIR}/man5
 
 MAKE_FLAGS+=	TMPDIR=${WRKDIR:Q}
@@ -22,11 +22,10 @@ MAKE_JOBS_SAFE=	no
 CFLAGS+=	-DHAVE_INTTYPES_H
 .endif
 
-
 .if ${OPSYS} == "SunOS"
-EXTRADICT=/usr/dict/words
+EXTRADICT=	/usr/dict/words
 .else
-EXTRADICT=/usr/share/dict/words
+EXTRADICT=	/usr/share/dict/words
 .endif
 
 .if !exists(${EXTRADICT})
@@ -48,11 +47,6 @@ do-configure:
 .if ${OPSYS} == "SunOS"
 	cd ${WRKSRC};							\
 	${ECHO} "#define USG" >> local.h;
-.endif
-.if ${OPSYS} == "Interix"
-	cd ${WRKSRC};							\
-	${ECHO} "#define SORTTMP \"\"" >> local.h;			\
-	${ECHO} "#define MAKE_SORTTMP \"\"" >> local.h;
 .endif
 
 .include "../../mk/termcap.buildlink3.mk"

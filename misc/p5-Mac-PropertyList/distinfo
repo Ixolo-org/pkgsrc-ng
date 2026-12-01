@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.3 2015/11/03 23:49:46 agc Exp $
+$NetBSD: distinfo,v 1.9 2024/08/13 01:22:09 wen Exp $
 
-SHA1 (Mac-PropertyList-1.41.tar.gz) = 899fbd57e9c2f31936b13c5e4eb59e481504d805
-RMD160 (Mac-PropertyList-1.41.tar.gz) = 64c606e230b046a38290a1f77558db23ba244469
-SHA512 (Mac-PropertyList-1.41.tar.gz) = 0d47563be7d565e573b9422d7e6a1df6e0b9f254477c7dc7827e8c0fe9b8c9c528ebae40ef121932dae6f8e4cdec2c01a7ad48d48f83a34f3fa3435945492554
-Size (Mac-PropertyList-1.41.tar.gz) = 34167 bytes
+BLAKE2s (Mac-PropertyList-1.601.tar.gz) = 652694cc7678c5f8d60dfe0a3435c225a25cbf92a3d2c01c0dfd0482fb44e983
+SHA512 (Mac-PropertyList-1.601.tar.gz) = 2d4f9314c66e372c664905858a90560c529cea8e41d1810ca73dc75d107ff4c8081f524367a81807b5a651b97bf52c129598a473c34eb9d3017bd72bcc34696c
+Size (Mac-PropertyList-1.601.tar.gz) = 44798 bytes

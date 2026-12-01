@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.9 2015/11/04 01:59:53 agc Exp $
+$NetBSD: distinfo,v 1.22 2023/07/04 07:17:36 wen Exp $
 
-SHA1 (Text-Template-1.46.tar.gz) = 008df9cfa6f9ab8d0b4f38c3e59d4e8679280bc1
-RMD160 (Text-Template-1.46.tar.gz) = cfe2a00dd7ccabffb7cecad6fe639da04d84a2b7
-SHA512 (Text-Template-1.46.tar.gz) = 406c218d5d59dc74419749fb5151d011fb4d629e6de79378be1290db23a602a9f7897f04ac80080b8ec2661d997f9e05bed7861e480130750471166da0a94592
-Size (Text-Template-1.46.tar.gz) = 43952 bytes
+BLAKE2s (Text-Template-1.61.tar.gz) = c250ff554068bc49017765c3f75b82de8ec7df1b962175e2725a58c05e93d757
+SHA512 (Text-Template-1.61.tar.gz) = b527f587fc3fee48fed495b7dcbb1da0db1e423873ab99f9360f4b1a2727d85aa9b06ef8ab59a90d575d9731821e1a0263db8d0d357b01965633c58257c556b4
+Size (Text-Template-1.61.tar.gz) = 50421 bytes

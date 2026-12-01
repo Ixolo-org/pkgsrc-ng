@@ -1,22 +1,26 @@
-# $NetBSD: Makefile,v 1.8 2015/10/13 18:02:10 shattered Exp $
+# $NetBSD: Makefile,v 1.27 2026/01/07 08:45:49 wiz Exp $
 #
 
-DISTNAME=		ezstream-0.6.0
+DISTNAME=		ezstream-1.0.2
+PKGREVISION=		15
 CATEGORIES=		audio
-MASTER_SITES=		http://downloads.us.xiph.org/releases/ezstream/
-LICENSE=		gnu-gpl-v2
+MASTER_SITES=		https://downloads.xiph.org/releases/ezstream/
+MASTER_SITES+=		https://ezstream.mrsserver.net/releases/
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.icecast.org/ezstream.php
-COMMENT=		Streamming client of mp3 and oggvorbis for icecast
+HOMEPAGE=		https://www.icecast.org/ezstream/
+COMMENT=		Streaming client for Icecast
+LICENSE=		gnu-gpl-v2
 
 USE_PKGLOCALEDIR=	yes
 USE_LIBTOOL=		yes
 GNU_CONFIGURE=		yes
-USE_TOOLS+=		pkg-config
+USE_TOOLS+=		pkg-config gmake
 REPLACE_SH=		examples/meta.sh examples/play.sh
 
 .include "../../audio/libshout/buildlink3.mk"
 .include "../../audio/taglib/buildlink3.mk"
+BUILDLINK_DEPMETHOD.check?=	build
+.include "../../devel/check/buildlink3.mk"
 .include "../../textproc/libxml2/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

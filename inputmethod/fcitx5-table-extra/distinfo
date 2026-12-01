@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2024/02/10 12:17:23 ryoon Exp $
+
+BLAKE2s (fcitx5-table-extra-5.1.3.tar.xz) = 21b0f1a5802734a13ed9db4bd9db039f6558cf54110c2c42b23a395d8f3c02dc
+SHA512 (fcitx5-table-extra-5.1.3.tar.xz) = 14dc416c5d5936484fd0a940ee8e1e3ddd34064b48213e69d3e93ce63d60c95ceac727cf3925e2aa0457d001ef72276f647246b739b98a6480f27b47e356cc3b
+Size (fcitx5-table-extra-5.1.3.tar.xz) = 7557460 bytes

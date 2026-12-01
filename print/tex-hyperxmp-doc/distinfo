@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2026/03/29 11:03:39 markd Exp $
+
+BLAKE2s (hyperxmp.doc.r78281.tar.xz) = c01a737489c3278a64b5dfad897ba802825a1646faee8bcf626146b320598a49
+SHA512 (hyperxmp.doc.r78281.tar.xz) = a3e02810f9f8c9b5bf2391d61b030c670dac1355634e8eb369802ec6420052e1b0392cda55767f33d8170e32db654889145809938ff02ce4809190f3229faaf1
+Size (hyperxmp.doc.r78281.tar.xz) = 1203740 bytes

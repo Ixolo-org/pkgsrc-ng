@@ -1,12 +1,11 @@
-# $NetBSD: Makefile,v 1.17 2016/02/26 10:24:13 jperkin Exp $
-#
+# $NetBSD: Makefile,v 1.19 2021/04/24 07:43:10 wiz Exp $
 
 DISTNAME=		su2-1.3
 CATEGORIES=		sysutils security
-MASTER_SITES=		ftp://ftp.ccs.neu.edu/pub/sysadmin/
+#MASTER_SITES=		ftp://ftp.ccs.neu.edu/pub/sysadmin/
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		ftp://ftp.ccs.neu.edu/pub/sysadmin/
+#HOMEPAGE=		ftp://ftp.ccs.neu.edu/pub/sysadmin/
 COMMENT=		Enhanced su, users su with own password + more
 LICENSE=		su2-license
 
@@ -20,7 +19,7 @@ NO_CONFIGURE=		yes
 
 SUBST_CLASSES+=		preproc
 SUBST_MESSAGE.preproc=	Correcting C preprocessor directives.
-SUBST_STAGE.preproc=	post-patch
+SUBST_STAGE.preproc=	pre-configure
 SUBST_FILES.preproc=	su2.c
 SUBST_SED.preproc=	-e 's,^\(\# *else\).*,\1,'
 SUBST_SED.preproc=	-e 's,^\(\# *endif\).*,\1,'

@@ -1,19 +1,20 @@
-# $NetBSD: Makefile,v 1.2 2012/10/23 19:51:14 asau Exp $
+# $NetBSD: Makefile,v 1.8 2025/11/17 11:01:26 wiz Exp $
 
 DISTNAME=		neb-wipe-src-1.0
 PKGNAME=		neb-wipe-1.0
+PKGREVISION=		1
 CATEGORIES=		sysutils
 MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=neb-stoehr/}
 EXTRACT_SUFX=		.tgz
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://neb-stoehr.sourceforge.net/
+HOMEPAGE=		https://neb-stoehr.sourceforge.net/
 COMMENT=		Secure disk partition eraser
+LICENSE=		original-bsd
 
 NO_CONFIGURE=		yes
 
 ONLY_FOR_PLATFORM=	NetBSD-*-* OpenBSD-*-*
-LICENSE=     		original-bsd
 
 WRKSRC=			${WRKDIR}
 INSTALLATION_DIRS=	bin ${PKGMANDIR}/man1

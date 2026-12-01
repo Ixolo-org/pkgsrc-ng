@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.3 2015/05/06 09:04:02 wiz Exp $
+# $NetBSD: Makefile,v 1.7 2022/04/09 03:14:52 markd Exp $
 
 DISTNAME=	skak.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-1.5.2
-TEXLIVE_REV=	32758
+PKGNAME=	tex-${DISTNAME:S/./-/}-1.5.3.61719
+TEXLIVE_REV=	61719
 
 MAINTAINER=	minskim@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/skak
+HOMEPAGE=	https://ctan.org/pkg/skak
 COMMENT=	Documentation for tex-skak
 LICENSE=	lppl-1.3c
 

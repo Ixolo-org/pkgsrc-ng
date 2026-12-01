@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.9 2015/06/12 10:50:00 wiz Exp $
+# $NetBSD: Makefile,v 1.21 2026/02/10 08:14:13 wiz Exp $
 
 DISTNAME=	swig-2.0.12
 PKGNAME=	${DISTNAME:S/swig-/swig2-/}
-PKGREVISION=	1
+PKGREVISION=	7
 CATEGORIES=	devel
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=swig/}
 
-MAINTAINER=	jwbacon@tds.net
-HOMEPAGE=	http://www.swig.org/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://www.swig.org/
 COMMENT=	Simplified Wrapper and Interface Generator (version 2)
 LICENSE=	2-clause-bsd
 
@@ -39,11 +39,14 @@ BUILD_TARGET=		swig
 USE_LANGUAGES=		c c++
 USE_LIBTOOL=		yes
 USE_TOOLS+=		gmake pax
+TOOLS_BROKEN+=		perl
 GNU_CONFIGURE=		yes
+GNU_CONFIGURE_STRICT=	no # has sub-configures
 
 INSTALLATION_DIRS+=	share/doc/swig/2.0 share/examples/swig/2.0
 
 CHECK_INTERPRETER_SKIP+=	share/examples/swig/*
+CHECK_WRKREF_SKIP+=		share/examples/swig/*
 
 # configure fails to generate this on NetBSD
 LDFLAGS+=	-lpcre

@@ -1,15 +1,25 @@
-# $NetBSD: Makefile,v 1.1 2016/08/04 16:03:53 jdolecek Exp $
+# $NetBSD: Makefile,v 1.33.2.1 2026/11/11 13:17:50 maya Exp $
 
-MODNAME=		mongodb
-PECL_VERSION=		1.1.8
-CATEGORIES+=		databases
+MODNAME=	mongodb
+PECL_VERSION=	1.21.13
+CATEGORIES+=	databases
 
-MAINTAINER=		bartosz.kuzma@gmail.com
-HOMEPAGE=		http://docs.mongodb.org/ecosystem/drivers/php/
-COMMENT=		MongoDB database driver
-LICENSE=		apache-2.0
+MAINTAINER=	bartosz.kuzma@gmail.com
+HOMEPAGE=	https://www.mongodb.com/docs/php-library/current/
+COMMENT=	MongoDB database driver
+LICENSE=	apache-2.0
+
+PHP_VERSIONS_ACCEPTED=	82 83 84 85
+
+USE_TOOLS+=		pkg-config gmake
+# To use system mongodb library, we require libmongocrypt package.
+# So, currently bundled libraries.
+CONFIGURE_ARGS+=	--with-mongodb-system-libs=no
+CONFIGURE_ARGS+=	--with-openssl-dir=${BUILDLINK_PREFIX.openssl}
+CPPFLAGS.NetBSD+=	-D_POSIX_C_SOURCE=200809L -D_NETBSD_SOURCE
 
 .include "../../security/openssl/buildlink3.mk"
-.include "../../databases/libmongo-client/buildlink3.mk"
+#.include "../../databases/mongo-c-driver/buildlink3.mk"
+.include "../../devel/snappy/buildlink3.mk"
 .include "../../lang/php/ext.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.26 2016/06/08 19:23:07 wiz Exp $
+# $NetBSD: Makefile,v 1.40 2026/07/16 19:02:43 wiz Exp $
 
-DISTNAME=	Log-Agent-1.001
+DISTNAME=	Log-Agent-1.005
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	1
+PKGREVISION=	5
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Log/}
 EXTRACT_USING=	gtar
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Log-Agent/
+HOMEPAGE=	https://metacpan.org/release/Log-Agent
 COMMENT=	General logging framework aimed at reusable modules
 LICENSE=	artistic-2.0
 

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/04 01:32:18 agc Exp $
+$NetBSD: distinfo,v 1.15 2026/09/06 11:03:07 markd Exp $
 
-SHA1 (ksystemlog-4.14.3.tar.xz) = 78a4a45e99d3f6359ddff7cd9a30f12ae812651b
-RMD160 (ksystemlog-4.14.3.tar.xz) = 82aae603df9c7ca82deb2b9e464af1c71d040fc6
-SHA512 (ksystemlog-4.14.3.tar.xz) = 2054d1aeeb1c7b3f907a6446349d379580ded8ebe944f7a0f43a3b4727004b022bba63a378a8f5f3bfbddf15bf61773e07579e406185ce1c0e9368423f83d2d5
-Size (ksystemlog-4.14.3.tar.xz) = 382060 bytes
+BLAKE2s (ksystemlog-26.08.0.tar.xz) = dc452eff3f0703b3c3603b4689f22bd3662e316ca6787a0fa7dccc011ce70d5b
+SHA512 (ksystemlog-26.08.0.tar.xz) = 332f4195d25537c86e1a827529a920444247c19ea1f3a4c954eb0561ce6132396784c7bccfa46ee93022456ee5dea73b73b902070111aca00695e17496038053
+Size (ksystemlog-26.08.0.tar.xz) = 1886596 bytes

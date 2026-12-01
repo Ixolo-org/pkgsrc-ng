@@ -1,30 +1,25 @@
-# $NetBSD: Makefile,v 1.27 2016/09/12 09:00:10 wiz Exp $
+# $NetBSD: Makefile,v 1.81 2026/09/02 19:03:42 wiz Exp $
 
-DISTNAME=	gst-libav-1.8.3
+PKGREVISION= 1
+.include "../../multimedia/gstreamer1/version.mk"
+
+DISTNAME=	gst-libav-${GST_VERSION}
 PKGNAME=	${DISTNAME:S/gst/gst-plugins1/}
 CATEGORIES=	multimedia
-MASTER_SITES=	http://gstreamer.freedesktop.org/src/gst-libav/
+MASTER_SITES=	https://gstreamer.freedesktop.org/src/gst-libav/
 EXTRACT_SUFX=	.tar.xz
 
-MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://gstreamer.freedesktop.org/src/gst-libav/
+HOMEPAGE=	https://gstreamer.freedesktop.org/src/gst-libav/
 COMMENT=	GStreamer libav/ffmpeg plugin
 
-USE_PKGLOCALEDIR=	yes
-USE_LIBTOOL=		yes
-GNU_CONFIGURE=		yes
-USE_TOOLS+=		pkg-config gmake perl
-PKGSRC_MAKE_ENV+=	PERL=${PERL5}
+USE_LANGUAGES=	c c++
+USE_TOOLS+=	pkg-config perl
 
-#BUILD_DEPENDS+=		yasm>=0.7.2:../../devel/yasm
-
-BUILDLINK_API_DEPENDS.gstreamer1+=	gstreamer1>=1.8.0
+.include "../../devel/meson/build.mk"
+.include "../../lang/python/tool.mk"
 .include "../../multimedia/gstreamer1/buildlink3.mk"
 .include "../../multimedia/gst-plugins1-base/buildlink3.mk"
-# the upstream developers only want to support building against
-# the included ffmpeg version, since the ffmpeg API/ABI is unstable
-# and there are no releases
-.include "../../multimedia/ffmpeg3/buildlink3.mk"
-CONFIGURE_ARGS+=	--with-system-libav
+.include "../../multimedia/ffmpeg8/buildlink3.mk"
+BUILDLINK_API_DEPENDS.orc+=	orc>=0.4.42
 .include "../../devel/orc/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

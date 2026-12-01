@@ -1,29 +1,27 @@
-# $NetBSD: Makefile,v 1.20 2016/03/08 19:02:41 ryoon Exp $
+# $NetBSD: Makefile,v 1.51 2026/08/24 08:42:13 adam Exp $
 
-DISTNAME=	libwps-0.4.3
+DISTNAME=	libwps-0.4.12
+PKGREVISION=	12
 CATEGORIES=	converters
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=libwps/}
-EXTRACT_SUFX=	.tar.bz2
+EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://libwps.sourceforge.net/
+HOMEPAGE=	https://libwps.sourceforge.net/
 COMMENT=	Library for importing Microsoft Works documents
 LICENSE=	gnu-lgpl-v2.1
 
-USE_LANGUAGES=		c c++
-USE_LIBTOOL=		yes
-USE_TOOLS+=		pkg-config
-GNU_CONFIGURE=		yes
+GNU_CONFIGURE=	yes
+USE_LIBTOOL=	yes
+USE_LANGUAGES=	c c++
+USE_TOOLS+=	pkg-config
+
+USE_CXX_FEATURES+=	c++11
+
 CONFIGURE_ARGS+=	--without-docs
+CONFIGURE_ARGS+=	--disable-werror
+
 PKGCONFIG_OVERRIDE+=	libwps.pc.in
-
-BUILDLINK_TRANSFORM+=	rm:-Werror
-
-.include "../../mk/compiler.mk"
-.if !empty(PKGSRC_COMPILER:Mclang)
-_WRAP_EXTRA_ARGS.CXX+=	-Wno-unused-private-field -Wno-unused-const-variable
-CWRAPPERS_APPEND.cxx+=	-Wno-unused-private-field -Wno-unused-const-variable
-.endif
 
 .include "../../converters/librevenge/buildlink3.mk"
 .include "../../converters/libwpd/buildlink3.mk"

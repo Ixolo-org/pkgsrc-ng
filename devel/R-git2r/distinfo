@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.10 2026/06/01 22:21:24 mef Exp $
+
+BLAKE2s (R/git2r_0.36.2.tar.gz) = 7d3b387b4f6444b8bfd66f9047bb2bfa83f3bc1edf2c290122ec2002f3244b2d
+SHA512 (R/git2r_0.36.2.tar.gz) = 829fbe4333a61f3a0e2038fe2575b1bc2e158cf01b4cde6531d8e1647dae3d33e269ef4b0d79e843731aa7c839fc2d9ce9dfaff99c75a71adc859a5443376eaa
+Size (R/git2r_0.36.2.tar.gz) = 239417 bytes

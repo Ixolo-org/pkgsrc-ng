@@ -1,5 +1,9 @@
-@comment $NetBSD: PLIST,v 1.1 2014/06/01 23:26:30 rodent Exp $
-${PYSITELIB}/${EGG_FILE}
+@comment $NetBSD: PLIST,v 1.3 2025/04/22 20:34:56 wiz Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
 ${PYSITELIB}/defusedxml/ElementTree.py
 ${PYSITELIB}/defusedxml/ElementTree.pyc
 ${PYSITELIB}/defusedxml/ElementTree.pyo

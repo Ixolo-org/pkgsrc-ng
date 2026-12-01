@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.1 2015/07/02 12:38:33 rodent Exp $
+# $NetBSD: Makefile,v 1.3 2020/01/18 23:36:08 rillig Exp $
 #
 
 DISTNAME=	xf86dga-1.0.3
@@ -6,8 +6,8 @@ CATEGORIES=	x11
 MASTER_SITES=	${MASTER_SITE_XORG:=app/}
 EXTRACT_SUFX=	.tar.bz2
 
-MAINTAINER=	rodent@NetBSD.org
-HOMEPAGE=	http://xorg.freedesktop.org/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://xorg.freedesktop.org/
 COMMENT=	Simple test client for the XFree86-DGA extension
 #LICENSE=	# TODO: (see mk/license.mk)
 

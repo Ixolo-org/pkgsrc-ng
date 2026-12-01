@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.14 2016/06/08 19:24:32 wiz Exp $
+# $NetBSD: Makefile,v 1.26 2026/07/16 19:05:06 wiz Exp $
 
-DISTNAME=	Pod-Elemental-PerlMunger-0.200006
+DISTNAME=	Pod-Elemental-PerlMunger-0.200007
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	1
+PKGREVISION=	4
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Pod/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Pod-Elemental-PerlMunger/
+HOMEPAGE=	https://metacpan.org/release/Pod-Elemental-PerlMunger
 COMMENT=	Perl5 module that takes a string of Perl and rewrites its Pod
 LICENSE=	${PERL5_LICENSE}
 

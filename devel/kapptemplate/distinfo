@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/03 03:27:36 agc Exp $
+$NetBSD: distinfo,v 1.15 2026/09/06 11:02:43 markd Exp $
 
-SHA1 (kapptemplate-4.14.3.tar.xz) = 2ef0adee51e1522c39bb6b6dafbc20ebad21836f
-RMD160 (kapptemplate-4.14.3.tar.xz) = b89401366382566fc153011a9c724e9e1a5cabf6
-SHA512 (kapptemplate-4.14.3.tar.xz) = 85dfba8b7582a2adb9a61b98afa782e58e5c5bc0d61595f7effd468e14a19e08251789917ccafac7396bdc1beb5897efd9042b4ed700ad875274b39fe266a441
-Size (kapptemplate-4.14.3.tar.xz) = 709680 bytes
+BLAKE2s (kapptemplate-26.08.0.tar.xz) = 16bb456715cb4d075880565e05862d8e2827900722bff23a168cb3d77f1a29c3
+SHA512 (kapptemplate-26.08.0.tar.xz) = 8e1f469251259dc14a476de7f775c60ad0cb77601cbd9cffce12bfab1746923a344ef9640b5497e36bdb0c5b2ee52ea800bf48958851dd4dfa8ba3ae908fee8c
+Size (kapptemplate-26.08.0.tar.xz) = 482144 bytes

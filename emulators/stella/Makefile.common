@@ -1,0 +1,23 @@
+# $NetBSD: Makefile.common,v 1.16 2023/07/18 18:02:47 nia Exp $
+# used by emulators/stella/Makefile
+# used by emulators/libretro-stella/Makefile
+
+DISTNAME=	stella-6.7-src
+CATEGORIES=	emulators
+MASTER_SITES=	${MASTER_SITE_GITHUB:=stella-emu/}
+GITHUB_PROJECT=	stella
+GITHUB_RELEASE=	${PKGVERSION_NOREV}
+EXTRACT_SUFX=	.tar.xz
+
+LICENSE=	gnu-gpl-v2
+
+DISTINFO_FILE=	${.CURDIR}/../../emulators/stella/distinfo
+PATCHDIR=	${.CURDIR}/../../emulators/stella/patches
+
+WRKSRC=		${WRKDIR}/${DISTNAME:S/-src//1}
+
+USE_LANGUAGES=	c c++
+
+USE_CXX_FEATURES+=	c++17
+
+UNLIMIT_RESOURCES=	datasize

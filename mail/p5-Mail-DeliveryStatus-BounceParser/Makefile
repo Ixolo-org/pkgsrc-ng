@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.9 2016/06/08 19:23:58 wiz Exp $
+# $NetBSD: Makefile,v 1.22 2026/07/16 19:04:06 wiz Exp $
 #
 
-DISTNAME=	Mail-DeliveryStatus-BounceParser-1.542
+DISTNAME=	Mail-DeliveryStatus-BounceParser-1.543
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	1
+PKGREVISION=	5
 CATEGORIES=	mail
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Mail/}
 
-MAINTAINER=	rodent@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/~rjbs/Mail-DeliveryStatus-BounceParser-1.540/lib/Mail/DeliveryStatus/BounceParser.pm
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://metacpan.org/dist/Mail-DeliveryStatus-BounceParser
 COMMENT=	Perl extension to analyze bounce messages
 LICENSE=	${PERL5_LICENSE}
 

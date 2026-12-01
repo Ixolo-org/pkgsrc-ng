@@ -1,9 +1,9 @@
-# $NetBSD: Makefile,v 1.15 2016/07/09 06:38:26 wiz Exp $
+# $NetBSD: Makefile,v 1.22 2026/08/04 20:29:03 wiz Exp $
 #
 
 DISTNAME=	js-1.6.20070208
 PKGNAME=	ossp-${DISTNAME}
-PKGREVISION=	8
+PKGREVISION=	13
 CATEGORIES=	lang
 MASTER_SITES=	ftp://ftp.ossp.org/pkg/lib/js/
 
@@ -34,8 +34,8 @@ CONFIGURE_ARGS+=	--without-perl
 REPLACE_SH=		js-config.sh.in
 
 REPLACE_INTERPRETER+=	js
-REPLACE.js.old=	./js
-REPLACE.js.new=	${PREFIX}/bin/js
+REPLACE.js.old=		./js
+REPLACE.js.new=		${PREFIX}/bin/js
 REPLACE_FILES.js=	jslint.js jspack.js
 
 .include "libm.mk"
@@ -46,6 +46,12 @@ CONFIGURE_ENV+=		LIBM=""
 .else
 CONFIGURE_ENV+=		LIBM="-lm"
 .endif
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../mk/dlopen.buildlink3.mk"
 .include "../../mk/readline.buildlink3.mk"

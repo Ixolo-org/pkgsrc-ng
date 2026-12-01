@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.38 2016/08/03 10:22:33 adam Exp $
+# $NetBSD: Makefile,v 1.65 2026/09/02 19:01:04 wiz Exp $
 #
 
 DISTNAME=	gsmc-1.1
-PKGREVISION=	26
+PKGREVISION=	51
 CATEGORIES=	cad
-MASTER_SITES=	http://www.qsl.net/ik5nax/
+MASTER_SITES=	https://www.qsl.net/ik5nax/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.qsl.net/ik5nax/
+HOMEPAGE=	https://www.qsl.net/ik5nax/
 COMMENT=	Smith charting program
 
 GNU_CONFIGURE=	YES

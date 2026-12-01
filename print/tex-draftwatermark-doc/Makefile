@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.3 2015/08/02 11:09:07 markd Exp $
+# $NetBSD: Makefile,v 1.8 2024/03/20 10:01:36 markd Exp $
 
 DISTNAME=	draftwatermark.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-1.2
-TEXLIVE_REV=	37498
+PKGNAME=	tex-${DISTNAME:S/./-/}-3.3
+TEXLIVE_REV=	70393
 
 MAINTAINER=	reed@reedmedia.net
-HOMEPAGE=	http://ctan.org/pkg/draftwatermark
+HOMEPAGE=	https://ctan.org/pkg/draftwatermark
 COMMENT=	Documentation for tex-draftwatermark
 LICENSE=	lppl-1.3c
 

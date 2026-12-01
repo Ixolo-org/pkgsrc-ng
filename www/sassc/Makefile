@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.4 2016/06/09 08:47:42 adam Exp $
+# $NetBSD: Makefile,v 1.14 2026/02/07 08:24:31 wiz Exp $
 
-DISTNAME=	sassc-3.3.6
+DISTNAME=	sassc-3.6.2
 CATEGORIES=	www devel
 MASTER_SITES=	${MASTER_SITE_GITHUB:=sass/}
 
 MAINTAINER=	adam@NetBSD.org
-HOMEPAGE=	http://sass-lang.com/libsass/
+HOMEPAGE=	https://sass-lang.com/libsass/
 COMMENT=	Wrapper around libsass
 LICENSE=	mit
 
@@ -13,6 +13,7 @@ USE_LANGUAGES=		c c++
 USE_LIBTOOL=		yes
 USE_TOOLS+=		aclocal autoheader autoconf automake gmake
 GNU_CONFIGURE=		yes
+MAKE_FILE=		GNUmakefile
 
 pre-configure:
 	set -e; cd ${WRKSRC}; libtoolize -c -f; \

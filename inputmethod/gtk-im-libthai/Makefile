@@ -1,14 +1,12 @@
-# $NetBSD: Makefile,v 1.29 2016/08/03 10:22:58 adam Exp $
-#
+# $NetBSD: Makefile,v 1.61 2026/09/02 19:03:04 wiz Exp $
 
 DISTNAME=	gtk-im-libthai-0.2.1
-PKGREVISION=	16
+PKGREVISION=	45
 CATEGORIES=	inputmethod
-MASTER_SITES=	http://linux.thai.net/pub/thailinux/software/libthai/ \
-		ftp://linux.thai.net/pub/ThaiLinux/software/libthai/
+MASTER_SITES=	http://linux.thai.net/pub/thailinux/software/libthai/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://linux.thai.net/projects/gtk-im-libthai
+HOMEPAGE=	https://linux.thai.net/projects/gtk-im-libthai
 COMMENT=	GTK+-2.0 Thai Input Module
 LICENSE=	gnu-lgpl-v2.1
 

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 01:59:31 agc Exp $
+$NetBSD: distinfo,v 1.8 2023/10/31 16:31:14 pho Exp $
 
-SHA1 (cgrep-6.4.5.tar.gz) = 48600323a3b5cb970c2463b55294d488c64b7342
-RMD160 (cgrep-6.4.5.tar.gz) = 4d864f320d841638b3aaf6a020fb0f3d2ba3d9b9
-SHA512 (cgrep-6.4.5.tar.gz) = bc66380f0986de022d2e4d2f107f509c8dffb7c9152e103458a7414992c9baa57e6f3139059d494b46cd335ca2d448bae0fe1c67985cbedfca47c32c2ef97888
-Size (cgrep-6.4.5.tar.gz) = 30823 bytes
+BLAKE2s (cgrep-8.1.0.tar.gz) = 6f44c8d35766643445e7e11ef6844e92789fe6c5f7105d7babb6e36359b93e0a
+SHA512 (cgrep-8.1.0.tar.gz) = ccaf546dd4ab43f7d12694d14478fe237b05bf0efe6fc9c4775debf1b3d6f310bec99742df62accd70efba7357cb91d3922a00511e149ea15a0d8778a0e1e22c
+Size (cgrep-8.1.0.tar.gz) = 58629 bytes

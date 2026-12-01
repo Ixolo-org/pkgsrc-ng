@@ -1,19 +1,20 @@
-# $NetBSD: Makefile,v 1.9 2015/05/28 07:21:01 wiz Exp $
+# $NetBSD: Makefile,v 1.16 2026/01/06 12:19:09 wiz Exp $
 
-DISTNAME=	libconfig-1.5
+DISTNAME=	libconfig-1.8.2
 CATEGORIES=	devel
-MASTER_SITES=	http://www.hyperrealm.com/libconfig/
+MASTER_SITES=	http://hyperrealm.github.io/libconfig/dist/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.hyperrealm.com/libconfig/
+HOMEPAGE=	https://hyperrealm.github.io/libconfig/
 COMMENT=	Simple library for manipulating structured configuration files
 LICENSE=	gnu-lgpl-v2.1
 
+USE_LANGUAGES=	c c++
+USE_LIBTOOL=	yes
+USE_TOOLS+=	bison
 GNU_CONFIGURE=	yes
 INFO_FILES=	yes
-USE_LIBTOOL=	yes
-USE_TOOLS+=	bison pkg-config
-USE_LANGUAGES=	c c++
+TEST_TARGET=	check
 
 PKGCONFIG_OVERRIDE+=	lib/libconfig++.pc.in
 PKGCONFIG_OVERRIDE+=	lib/libconfig.pc.in

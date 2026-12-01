@@ -1,6 +1,8 @@
-# $NetBSD: Makefile,v 1.1 2014/08/18 21:20:36 szptvlfn Exp $
+# $NetBSD: Makefile,v 1.17 2025/08/13 11:07:31 pho Exp $
 
-DISTNAME=	hscolour-1.20.3
+DISTNAME=	hscolour-1.25
+# TODO: Rename this package to hscolour, not hs-hscolour
+PKGREVISION=	5
 CATEGORIES=	textproc
 
 MAINTAINER=	pho@cielonegro.org

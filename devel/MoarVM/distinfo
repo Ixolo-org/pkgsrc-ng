@@ -1,8 +1,6 @@
-$NetBSD: distinfo,v 1.1 2016/04/08 20:26:46 bsiegert Exp $
+$NetBSD: distinfo,v 1.45 2026/06/01 14:00:39 mef Exp $
 
-SHA1 (MoarVM-2016.03.tar.gz) = e0b92cad450b35b1db1c63e676bf94dfa5c742d1
-RMD160 (MoarVM-2016.03.tar.gz) = 0c627a21dc7dbaca2f0846520cb9719240623969
-SHA512 (MoarVM-2016.03.tar.gz) = 358c48f6b1803e39841e9f287f2fe3cdde743962d9d9c34e629c18b1b7290fd8a713917f24233dd092ed68adf9a6d0aadb25bda22b3e353d40bd57ae58d70216
-Size (MoarVM-2016.03.tar.gz) = 3318299 bytes
-SHA1 (patch-build_probe.pm) = 8ea9313c1d2329239f123fb4f6c28e1f7de566c2
+BLAKE2s (MoarVM-2026.05.1.tar.gz) = f923aa5011090568eeb1b5e6c08665cd510897e7a67baf608063dedc8a5bd65a
+SHA512 (MoarVM-2026.05.1.tar.gz) = 09ddcca5eb08fd366d0eff832b893a5f29c85d9d72b53d9259d1a9e9b220c971c90b4bb0095188ac377314cd56725af2f9776685226d551d7d1c67323ccb7946
+Size (MoarVM-2026.05.1.tar.gz) = 15610563 bytes
 SHA1 (patch-build_setup.pm) = fd53d47bd3126b2c89d4e8d82c6bc0b6db5f4fdf

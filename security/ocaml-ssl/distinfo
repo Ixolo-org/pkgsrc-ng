@@ -1,7 +1,5 @@
-$NetBSD: distinfo,v 1.9 2016/02/03 12:48:38 jaapb Exp $
+$NetBSD: distinfo,v 1.16 2022/05/04 09:08:23 jaapb Exp $
 
-SHA1 (ocaml-ssl-0.5.2.tar.gz) = 49f430a59c9ec56324697ffd682d39790347824c
-RMD160 (ocaml-ssl-0.5.2.tar.gz) = 04c85e2b861db131e1530b25e0ca4ba26592c3ac
-SHA512 (ocaml-ssl-0.5.2.tar.gz) = 3e1d31d0da9824549de706bf0ecb16b710a02f32a0d9ce8ce735d8bd7911cd9ea97b8543b56b8efeb030b944bd893154e8d510d54d5b0c8bc6f5bbb3b1813bb8
-Size (ocaml-ssl-0.5.2.tar.gz) = 46973 bytes
-SHA1 (patch-src_Makefile) = fa5e74f567aff37d8e25fd93ef2db7fdd5b0b17a
+BLAKE2s (ocaml-ssl-0.5.10.tar.gz) = eca411e128c391f677b6714d5962bacb40ccf2845aee8e70d5cc6b9a022eca32
+SHA512 (ocaml-ssl-0.5.10.tar.gz) = f2d0acc8dcdb0a36c8ad236f60c6e9d7f8f76ea25183017218953dbe3432a19de5b0be8214714add71b88b211ac78318f09429d4df7ecba1e19dc94d4414f0e1
+Size (ocaml-ssl-0.5.10.tar.gz) = 33951 bytes

@@ -1,7 +1,8 @@
-# $NetBSD: Makefile,v 1.25 2015/04/25 23:34:57 mef Exp $
+# $NetBSD: Makefile,v 1.30 2023/08/14 05:25:19 wiz Exp $
 #
 
 DISTNAME=	tdir-1.71
+PKGREVISION=	4
 CATEGORIES=	sysutils
 MASTER_SITES=	http://www.tundraware.com/Software/tdir/
 
@@ -10,7 +11,7 @@ COMMENT=	Display directories with files ordered by ending "extension"
 LICENSE=	tdir-license
 
 USE_TOOLS+=		gunzip
-REPLACE_PYTHON=	tdir
+REPLACE_PYTHON=		tdir
 INSTALLATION_DIRS=	bin ${PKGMANDIR}/man1 share/doc/tdir
 
 do-install:

@@ -1,10 +1,11 @@
-# $NetBSD: Makefile,v 1.5 2016/06/16 04:06:11 markd Exp $
+# $NetBSD: Makefile,v 1.10 2024/03/20 10:35:33 markd Exp $
 
 DISTNAME=	leaflet.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-1.1a
-TEXLIVE_REV=	39683
+PKGNAME=	tex-${DISTNAME:S/./-/}-2.1c
+TEXLIVE_REV=	70652
 
 MAINTAINER=	leot1990@users.sourceforge.net
+HOMEPAGE=	https://ctan.org/pkg/leaflet
 COMMENT=	Documentation for tex-leaflet
 LICENSE=	lppl-1.3c
 

@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.6 2016/08/07 09:09:38 markd Exp $
+# $NetBSD: Makefile,v 1.18 2026/03/29 10:42:15 markd Exp $
 
 DISTNAME=	glossaries.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-4.25
-TEXLIVE_REV=	41423
+PKGNAME=	tex-${DISTNAME:S/./-/}-5.0
+TEXLIVE_REV=	78288
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/glossaries
+HOMEPAGE=	https://ctan.org/pkg/glossaries
 COMMENT=	Documentation for tex-glossaries
 LICENSE=	lppl-1.3c
 

@@ -1,0 +1,15 @@
+$NetBSD: patch-autoconf_Makefile.common.lib.in,v 1.3 2023/07/10 22:18:38 gutteridge Exp $
+
+Fix unportable test expression.
+
+--- autoconf/Makefile.common.lib.in.orig	2013-05-01 13:34:11.000000000 +0000
++++ autoconf/Makefile.common.lib.in
+@@ -171,7 +171,7 @@ distclean:
+ 
+ indent:
+ 		@SRCS=`echo "$(LIB_OBJS) " | sed "s/.o /.c /g"`; \
+-		if test "x$$SRCS" == "x"; then exit; fi; \
++		if test "x$$SRCS" = "x"; then exit; fi; \
+ 		for i in $$SRCS; do \
+ #		  if (indent -di14 -ts4 -i4 -l120 -lc80 -bad -nbbb -bli0 -c48 -cd48 -ce -cli1 -ncs -nbs -nbbo -hnl < $$i > /tmp/$$i); then \
+ 		  if (indent -kr -ts2 -ut -bs -hnl -i2 -lc80 -lps -nbc -nbfda -ncs -nprs -pcs -pi2 -saf -sai -saw -ss < $$i > /tmp/$$i); then \

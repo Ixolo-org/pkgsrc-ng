@@ -1,39 +1,36 @@
-# $NetBSD: Makefile,v 1.18 2016/06/17 15:48:24 youri Exp $
+# $NetBSD: Makefile,v 1.104 2026/09/02 19:04:04 wiz Exp $
 
 PKGNAME=	transmission-qt-${VERSION}
-PKGREVISION=	1
+PKGREVISION=	3
+COMMENT=	Free, lightweight BitTorrent client (QT version)
 
-USE_LANGUAGES=		c c++
-MAKE_ENV+=		QTDIR=${QTDIR}
+DEPENDS+=	transmission-common>=${VERSION}:../../net/transmission-common
 
-.include "../../mk/bsd.fast.prefs.mk"
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_DAEMON=OFF
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_GTK=OFF
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_QT=ON
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_MAC=OFF
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_WEB=OFF
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_UTILS=OFF
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_CLI=OFF
+CMAKE_CONFIGURE_ARGS+=	-DINSTALL_DOC=OFF
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_TESTS=OFF
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_POLICY_VERSION_MINIMUM=3.5
 
-.if !empty(MACHINE_PLATFORM:MNetBSD-[6-9].*-*)
-MAKE_ENV+=		SUBLIBS=-lquota
-.endif
-
-INSTALL_ENV+=		INSTALL_ROOT=${DESTDIR}${PREFIX}
-
-CONFIGURE_ARGS+=	--disable-cli
-CONFIGURE_ARGS+=	--disable-daemon
-CONFIGURE_ARGS+=	--disable-mac
-CONFIGURE_ARGS+=	--without-gtk
+USE_CXX_FEATURES+=	filesystem
 
 CONFLICTS+=		Transmission-gui-[0-9]*
 
-.include "../../net/transmission/Makefile.common"
+INSTALLATION_DIRS=	share/applications
 
-post-build:
-	cd ${WRKSRC}/qt && ${SETENV} ${MAKE_ENV} ${QTDIR}/bin/qmake qtr.pro
-	cd ${WRKSRC}/qt && ${SETENV} ${MAKE_ENV} make
-
-do-install:
-	cd ${WRKSRC}/qt && ${SETENV} ${INSTALL_ENV} make install
-
+# https://github.com/transmission/transmission/issues/4864
 post-install:
-	${MKDIR} ${DESTDIR}${PREFIX}/share/applications &&		\
 	${INSTALL_DATA} ${FILESDIR}/transmission-qt.desktop		\
 	${DESTDIR}${PREFIX}/share/applications/transmission-qt.desktop
+	${RM} -R ${DESTDIR}${PREFIX}/share/transmission/public_html
 
-.include "../../x11/qt5-qtbase/buildlink3.mk"
+.include "options.mk"
+.include "../../net/transmission/Makefile.common"
+.include "../../devel/cmake/build.mk"
+.include "../../graphics/hicolor-icon-theme/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

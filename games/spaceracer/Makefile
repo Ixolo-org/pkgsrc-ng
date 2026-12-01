@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.13 2015/04/25 14:23:04 tnn Exp $
+# $NetBSD: Makefile,v 1.19 2025/11/17 11:00:53 wiz Exp $
 #
 
 DISTNAME=		spaceracer-0.2.4
-PKGREVISION=		7
+PKGREVISION=		8
 CATEGORIES=		games
 MASTER_SITES=		http://spaceracer.sourceforge.net/
 EXTRACT_SUFX=		.tgz
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://spaceracer.sourceforge.net/
+HOMEPAGE=		https://spaceracer.sourceforge.net/
 COMMENT=		3D car racing game
 
 USE_LANGUAGES=		c c++
@@ -17,10 +17,11 @@ GNU_CONFIGURE=		yes
 USE_TOOLS+=		automake autoconf
 
 pre-configure:
-	cd ${WRKSRC:Q} && autoreconf -i
+	cd ${WRKSRC} && autoreconf -i
 
 .include "../../audio/SDL_mixer/buildlink3.mk"
 .include "../../graphics/MesaLib/buildlink3.mk"
 .include "../../multimedia/smpeg/buildlink3.mk"
+.include "../../graphics/glu/buildlink3.mk"
 .include "../../graphics/png/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

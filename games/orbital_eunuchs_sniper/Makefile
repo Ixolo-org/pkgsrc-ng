@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.24 2015/04/25 14:23:01 tnn Exp $
+# $NetBSD: Makefile,v 1.28 2025/01/06 21:49:16 ktnb Exp $
 #
 
 DISTNAME=		orbital_eunuchs_sniper-1.30
-PKGREVISION=		6
+PKGREVISION=		7
 CATEGORIES=		games
 MASTER_SITES=		http://icculus.org/oes/
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://icculus.org/oes/
+HOMEPAGE=		https://icculus.org/oes/
 COMMENT=		Overhead shooting game
 
 GNU_CONFIGURE=		yes
@@ -23,8 +23,10 @@ REPLACE_FILES.bash=	src/snipe2d.in
 
 .include "../../mk/bsd.prefs.mk"
 
-.if ${MACHINE_ARCH} == "x86_64" && ${OPSYS} != "DragonFly"
+.if ${MACHINE_ARCH} == "x86_64" && ${OPSYS} != "DragonFly" && ${OPSYS} != "Linux"
 CPU=			amd64
+.elif ${MACHINE_ARCH} == "x86_64" && ${OPSYS} == "SunOS"
+CPU=			i86pc
 .elif ${OPSYS} == "NetBSD" && ${MACHINE_CPU:U} == "arm"
 CPU!=			uname -m
 .else

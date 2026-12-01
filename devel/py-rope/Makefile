@@ -1,21 +1,27 @@
-# $NetBSD: Makefile,v 1.11 2016/08/27 01:51:56 maya Exp $
+# $NetBSD: Makefile,v 1.48 2026/01/06 11:18:15 wiz Exp $
 
-VERS=		0.10.2
-DISTNAME=	rope-${VERS}
+DISTNAME=	rope-1.14.0
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
-CATEGORIES=	devel
+CATEGORIES=	devel python
 MASTER_SITES=	${MASTER_SITE_PYPI:=r/rope/}
 
-MAINTAINER=	helgoman@users.sourceforge.net
+MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	https://github.com/python-rope/rope
-COMMENT=	Rope is a python refactoring library
-LICENSE=	gnu-gpl-v2
+COMMENT=	Python refactoring library
+LICENSE=	gnu-lgpl-v3
 
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+DEPENDS+=	${PYPKGPREFIX}-toolconfig>=1.2.2:../../devel/py-toolconfig
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-cov>=4.1.0:../../devel/py-test-cov
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-timeout>=2.1.0:../../devel/py-test-timeout
 
-# XXX tests in contrib.codeassisttest fail
-do-test:
-	cd ${WRKSRC} && ${PYTHONBIN} setup.py test
+USE_LANGUAGES=	# none
 
-.include "../../lang/python/distutils.mk"
+PYTHON_VERSIONS_INCOMPATIBLE=	310 311 # py-toolconfig -> py-sphinx
+
+# as of 1.14.0
+# 2092 passed, 7 skipped, 5 xfailed, 1948 warnings, 1 error
+
+.include "../../lang/python/batteries-included.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

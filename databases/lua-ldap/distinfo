@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2026/01/09 15:28:05 sborrill Exp $
+
+BLAKE2s (lualdap-1.4.0.tar.gz) = 06e8d4e9337fb6673d105de1f59efb270f56b4dae368e7af9b2d7ce0650e8771
+SHA512 (lualdap-1.4.0.tar.gz) = 92d6cb81adfb9fc21ba21d6e765f70c1eb0e30bd04d5fabc2bec2a9e22850c5ab1586bf866f01a871e72a705de93d61be2545edf3d9b25011f74f2a5c4e46d32
+Size (lualdap-1.4.0.tar.gz) = 83205 bytes

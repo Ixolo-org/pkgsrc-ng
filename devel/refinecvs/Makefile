@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.14 2016/07/09 06:38:12 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.24 2026/07/16 19:03:49 wiz Exp $
 
 DISTNAME=		refinecvs-0.86.1251
-PKGREVISION=		8
+PKGREVISION=		17
 CATEGORIES=		devel scm
-MASTER_SITES=		http://lev.serebryakov.spb.ru/refinecvs/
+MASTER_SITES=		https://lev.serebryakov.spb.ru/refinecvs/
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://lev.serebryakov.spb.ru/refinecvs/
+HOMEPAGE=		https://lev.serebryakov.spb.ru/refinecvs/
 COMMENT=		Convert CVS repository to SVN dump
 
 do-configure:	# nothing

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2026/01/19 11:56:21 wiz Exp $
+
+BLAKE2s (happy-lib-2.2.tar.gz) = 58c6d7b5ac037c8abac1ac408aa221c265aee373ebb0dc5383ac16b685da8f72
+SHA512 (happy-lib-2.2.tar.gz) = b4c335672bebc3556d0285132591fd9a82b1ea0c8deea46e1284ea824963af3b0ddd25a35b323c65e5c87a3b3fef823f410a7dbc854e88a311f48c5a696e2a9a
+Size (happy-lib-2.2.tar.gz) = 94570 bytes

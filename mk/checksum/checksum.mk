@@ -1,14 +1,13 @@
-# $NetBSD: checksum.mk,v 1.22 2016/01/06 07:38:25 dholland Exp $
+# $NetBSD: checksum.mk,v 1.34 2026/01/11 16:12:49 wiz Exp $
 #
 # See bsd.checksum.mk for helpful comments.
 #
 
-_DIGEST_ALGORITHMS?=		SHA1 RMD160 SHA512
+_DIGEST_ALGORITHMS?=		BLAKE2s SHA512
 _PATCH_DIGEST_ALGORITHMS?=	SHA1
 
 # These variables are set by pkgsrc/mk/fetch/bsd.fetch-vars.mk.
 #_CKSUMFILES?=	# empty
-#_IGNOREFILES?=	# empty
 
 # _COOKIE.checksum
 #       The file whose presence determines whether or not the checksum
@@ -26,22 +25,30 @@ _PATCH_DIGEST_ALGORITHMS?=	SHA1
 #
 _COOKIE.checksum=	${_COOKIE.extract}
 
+.if !empty(TOOLS_PLATFORM.mktool)
+_CHECKSUM_CMD=	${TOOLS_PLATFORM.mktool} checksum
+.else
 _CHECKSUM_CMD=								\
-	${PKGSRC_SETENV} DIGEST=${TOOLS_DIGEST:Q} CAT=${TOOLS_CAT:Q}	\
-		ECHO=${TOOLS_ECHO:Q} SED=${TOOLS_CMDLINE_SED:Q}		\
-		TEST=${TOOLS_TEST:Q}					\
-	${SH} ${PKGSRCDIR}/mk/checksum/checksum				\
+	${PKGSRC_SETENV}						\
+	    DIGEST=${TOOLS_DIGEST:Q} SED=${TOOLS_CMDLINE_SED:Q}		\
+	    ${AWK} -f ${PKGSRCDIR}/mk/checksum/checksum.awk --
+.endif
 
 .if defined(NO_CHECKSUM) || empty(_CKSUMFILES)
 checksum checksum-phase:
 	@${DO_NADA}
 .else
 checksum checksum-phase:
+.  if ${USE_TMPFILES} == yes
+	${_CKSUMFILES_INPUT::=${_CKSUMFILES_INPUT_cmd:sh}}
+.    for file in ${_CKSUMFILES}
+	@${ECHO} ${file} >> ${_CKSUMFILES_INPUT}
+.    endfor
 	${RUN} set -e;							\
 	case ${.TARGET:Q} in						\
 	*-phase)	${TEST} ! -f ${_COOKIE.checksum} || exit 0 ;;	\
 	esac;								\
-	if cd ${DISTDIR} && ${_CHECKSUM_CMD} ${DISTINFO_FILE:tA} ${_CKSUMFILES}; then \
+	if cd ${DISTDIR} && ${_CHECKSUM_CMD} -I ${_CKSUMFILES_INPUT} ${DISTINFO_FILE:tA}; then \
 		${TRUE};						\
 	else								\
 		${ERROR_MSG} "Make sure the Makefile and checksum file (${DISTINFO_FILE})"; \
@@ -49,11 +56,32 @@ checksum checksum-phase:
 		${ERROR_MSG} "\"${MAKE} NO_CHECKSUM=yes [other args]\"."; \
 		exit 1;							\
 	fi
+	@${RM} -f ${_CKSUMFILES_INPUT}
+.  else
+	${RUN} set -e;							\
+	case ${.TARGET:Q} in						\
+	*-phase)	${TEST} ! -f ${_COOKIE.checksum} || exit 0 ;;	\
+	esac;								\
+	cd ${DISTDIR};							\
+	if { ${_CKSUMFILES:@f@ ${ECHO} ${f};@} }			\
+	    | ${_CHECKSUM_CMD} -I ${_CKSUMFILES_INPUT} ${DISTINFO_FILE:tA}; then \
+		${TRUE};						\
+	else								\
+		${ERROR_MSG} "Make sure the Makefile and checksum file (${DISTINFO_FILE})"; \
+		${ERROR_MSG} "are up to date.  If you want to override this check, type"; \
+		${ERROR_MSG} "\"${MAKE} NO_CHECKSUM=yes [other args]\"."; \
+		exit 1;							\
+	fi
+.  endif
 .endif
 
+.if !empty(TOOLS_PLATFORM.mktool)
+_DISTINFO_CMD=	${TOOLS_PLATFORM.mktool} distinfo
+.else
 _DISTINFO_CMD=	${PKGSRC_SETENV} DIGEST=${TOOLS_DIGEST:Q} SED=${TOOLS_SED:Q} \
 			TEST=${TOOLS_TEST:Q} WC=${TOOLS_WC:Q}	\
 		${AWK} -f ${PKGSRCDIR}/mk/checksum/distinfo.awk --
+.endif
 
 .if exists(${DISTDIR})
 _DISTINFO_ARGS_COMMON+=	-d ${DISTDIR}
@@ -68,40 +96,73 @@ _DISTINFO_ARGS_COMMON+=	${_DIGEST_ALGORITHMS:S/^/-a /}
 _DISTINFO_ARGS_COMMON+=	${_PATCH_DIGEST_ALGORITHMS:S/^/-p /}
 .endif
 
-.if defined(_CKSUMFILES) && !empty(_CKSUMFILES)
-_DISTINFO_ARGS_DISTSUM+=	${_CKSUMFILES:S/^/-c /}
-.endif
-.if defined(_IGNOREFILES) && !empty(_IGNOREFILES)
-_DISTINFO_ARGS_DISTSUM+=	${_IGNOREFILES:S/^/-i /}
-.endif
-
 _DISTINFO_ARGS_PATCHSUM+=	${PATCHDIR}/patch-*
-_DISTINFO_ARGS_PATCHSUM+=	${PATCHDIR}/emul-*-patch-*
 
 distinfo:
+.  if ${USE_TMPFILES} == yes
+	${_CKSUMFILES_INPUT::=${_CKSUMFILES_INPUT_cmd:sh}}
+.    for file in ${_CKSUMFILES}
+	@${ECHO} ${file} >> ${_CKSUMFILES_INPUT}
+.    endfor
 	${RUN}set -e;							\
 	newfile=${DISTINFO_FILE}.$$$$;					\
 	if ${_DISTINFO_CMD} ${_DISTINFO_ARGS_COMMON}			\
-		${_DISTINFO_ARGS_DISTSUM}				\
-		${_DISTINFO_ARGS_PATCHSUM} > $$newfile;			\
+		-I ${_CKSUMFILES_INPUT} ${_DISTINFO_ARGS_PATCHSUM} > $$newfile; \
 	then								\
 		${RM} -f $$newfile;					\
 		${ECHO_MSG} "=> distinfo: unchanged.";			\
 	else								\
+		${RM} -f ${DISTINFO_FILE};				\
 		${MV} -f $$newfile ${DISTINFO_FILE};			\
 	fi
+	@${RM} -f ${_CKSUMFILES_INPUT}
+.  else
+	${RUN}set -e;							\
+	newfile=${DISTINFO_FILE}.$$$$;					\
+	if { ${_CKSUMFILES:@f@ ${ECHO} ${f};@} }	\
+	    | ${_DISTINFO_CMD} ${_DISTINFO_ARGS_COMMON}			\
+		-I ${_CKSUMFILES_INPUT} ${_DISTINFO_ARGS_PATCHSUM} > $$newfile; \
+	then								\
+		${RM} -f $$newfile;					\
+		${ECHO_MSG} "=> distinfo: unchanged.";			\
+	else								\
+		${RM} -f ${DISTINFO_FILE};				\
+		${MV} -f $$newfile ${DISTINFO_FILE};			\
+	fi
+.  endif
 
 makesum:
+.  if ${USE_TMPFILES} == yes
+	${_CKSUMFILES_INPUT::=${_CKSUMFILES_INPUT_cmd:sh}}
+.    for file in ${_CKSUMFILES}
+	@${ECHO} ${file} >> ${_CKSUMFILES_INPUT}
+.    endfor
 	${RUN}set -e;							\
 	newfile=${DISTINFO_FILE}.$$$$;					\
 	if ${_DISTINFO_CMD} ${_DISTINFO_ARGS_COMMON}			\
-		${_DISTINFO_ARGS_DISTSUM} > $$newfile;			\
+		-I ${_CKSUMFILES_INPUT} > $$newfile;			\
 	then								\
 		${RM} -f $$newfile;					\
 		${ECHO_MSG} "=> distinfo: distfiles part unchanged.";	\
 	else								\
+		${RM} -f ${DISTINFO_FILE};				\
 		${MV} -f $$newfile ${DISTINFO_FILE};			\
 	fi
+	@${RM} -f ${_CKSUMFILES_INPUT}
+.  else
+	${RUN}set -e;							\
+	newfile=${DISTINFO_FILE}.$$$$;					\
+	if { ${_CKSUMFILES:@f@ ${ECHO} ${f};@} }			\
+	    | ${_DISTINFO_CMD} ${_DISTINFO_ARGS_COMMON}			\
+		-I ${_CKSUMFILES_INPUT} > $$newfile;			\
+	then								\
+		${RM} -f $$newfile;					\
+		${ECHO_MSG} "=> distinfo: distfiles part unchanged.";	\
+	else								\
+		${RM} -f ${DISTINFO_FILE};				\
+		${MV} -f $$newfile ${DISTINFO_FILE};			\
+	fi
+.  endif
 
 makepatchsum:
 	${RUN}set -e;							\
@@ -112,6 +173,7 @@ makepatchsum:
 		${RM} -f $$newfile;					\
 		${ECHO_MSG} "=> distinfo: patches part unchanged.";	\
 	else								\
+		${RM} -f ${DISTINFO_FILE};				\
 		${MV} -f $$newfile ${DISTINFO_FILE};			\
 	fi
 

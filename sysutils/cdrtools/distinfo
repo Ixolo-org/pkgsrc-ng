@@ -1,7 +1,7 @@
-$NetBSD: distinfo,v 1.89 2015/11/04 01:32:08 agc Exp $
+$NetBSD: distinfo,v 1.101 2026/06/15 07:17:11 nia Exp $
 
-SHA1 (cdrtools-3.01.tar.bz2) = 62766aa9bfeec91b3c78da7c59b5c96bfbec84d9
-RMD160 (cdrtools-3.01.tar.bz2) = 3696b1bc502905cbe7c06e492b42d2ffe2dba982
-SHA512 (cdrtools-3.01.tar.bz2) = 54f06496e47184e324fc9d8b1153d3c806ed43c3c57e2a8d79a79afe12aa5334e82fa500fe1b1bf49307ad7dfabe687f6e1ad914fc2f0c5c429d8e6a34c293eb
-Size (cdrtools-3.01.tar.bz2) = 2087416 bytes
-SHA1 (patch-cdda2wav-setuid.c) = f1a11b6c55c94701ca6bd4631f3ef7fddc898355
+BLAKE2s (schilytools/2024-03-21.tar.gz) = 8a8704f0b38175cb4171d6a3a2cfb661d63e5449cbc6313634ad85ac1e30327c
+SHA512 (schilytools/2024-03-21.tar.gz) = 3214fbe32556373e097cb4c08baca7b256ddc7c0be43c874e9df490cc63eae58fd58cb10b00cc0fda954b3308a0a040b5c51f14026fabdc88543ac212754c91d
+Size (schilytools/2024-03-21.tar.gz) = 5892015 bytes
+SHA1 (patch-RULES_MKLINKS) = 0c05cd69950d8d3af09a7551dde234739c7fd125
+SHA1 (patch-autoconf_configure) = bf5beee56fe7833403f559d8d6713e045bd7eb24

@@ -1,12 +1,6 @@
-$NetBSD: distinfo,v 1.8 2016/01/11 19:37:43 leot Exp $
+$NetBSD: distinfo,v 1.17 2026/04/24 16:26:02 wiz Exp $
 
-SHA1 (vms-empire-1.14.tar.gz) = 7f2957a5c79933bf4a191bdf9d8cb16727491111
-RMD160 (vms-empire-1.14.tar.gz) = 4136d9baeed8e34921fa08bd065356a1e9f618e6
-SHA512 (vms-empire-1.14.tar.gz) = 459b69c63814c4d343a780587653f6e96048d57369a6933612d9c7c7b1bf755af615c2a08514065d9e80047f28b9d9b1b559f26c41205bd9021e2f395ebfc1ab
-Size (vms-empire-1.14.tar.gz) = 109870 bytes
-SHA1 (patch-aa) = 4898d433cb15bf8321bbfc1a8bf612838f9a2bdc
-SHA1 (patch-edit.c) = 9d30f6dc22928b6e63a8e16f7630716f5b7bf410
-SHA1 (patch-game.c) = ea3bdb6db9daa6620d1d433066d6a5763e49313b
-SHA1 (patch-object.c) = 7a9bea57bcf57e80142041605464cd6c84509da3
-SHA1 (patch-term.c) = 0427a7a616e97b5be17ca532cdb2ff140c4f0015
-SHA1 (patch-usermove.c) = 8bd7127cdc4b2a156ae9937f637829a6edccd76e
+BLAKE2s (vms-empire-1.22.tar.gz) = 4ee1e471ba535efc4b8852b21ecf8725f5e0623af7673daf1985452afd6bc1e1
+SHA512 (vms-empire-1.22.tar.gz) = fff1a2b27dfcfcfa4dce861d58f4b2945e732e3cd9e7c9f56d7b5a3f5b58b85ec56c362ce531851f76b9400924a075ed01d021ec99439c30abe1cb10825df151
+Size (vms-empire-1.22.tar.gz) = 114407 bytes
+SHA1 (patch-Makefile) = 014f4d4700378fd58afacb6d4f004de7a7d82e11

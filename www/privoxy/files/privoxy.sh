@@ -1,17 +1,22 @@
 #!@RCD_SCRIPTS_SHELL@
 #
-# $NetBSD: privoxy.sh,v 1.5 2009/02/04 21:20:39 drochner Exp $
+# $NetBSD: privoxy.sh,v 1.7 2025/05/29 13:24:48 khorben Exp $
 #
-
+# Startup script for privoxy
+#
 # PROVIDE: privoxy
 # REQUIRE: DAEMON
+#
+# You will need to set some variables in @SYSCONFBASE@/rc.conf to start privoxy:
+#
+# privoxy=YES
 
-. /etc/rc.subr
+$_rc_subr_loaded . @SYSCONFBASE@/rc.subr
 
 name="privoxy"
 rcvar=$name
-command="/usr/pkg/sbin/${name}"
-pidfile="/var/run/${name}.pid"
+command="@PREFIX@/sbin/${name}"
+pidfile="@VARBASE@/run/${name}.pid"
 pconfig="@PKG_SYSCONFDIR@/config"
 puser="@PRIVOXY_USER@"
 required_files="$pconfig"

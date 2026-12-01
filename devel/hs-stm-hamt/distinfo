@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2025/01/31 07:55:41 pho Exp $
+
+BLAKE2s (stm-hamt-1.2.1.tar.gz) = d244ae3394779f94210cf7d9e044786dd4650fab8b912faea56ab196da086d3d
+SHA512 (stm-hamt-1.2.1.tar.gz) = 6f12cf150a35d56beebf96b258042a93cbcd72bcb6d7d28b1ed2d55d2a06c5e455acce618c1767d2748cca913ba973345134917049a79b82351a288443a53b91
+Size (stm-hamt-1.2.1.tar.gz) = 10318 bytes

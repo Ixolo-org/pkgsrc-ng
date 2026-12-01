@@ -1,16 +1,12 @@
-# $NetBSD: Makefile,v 1.19 2012/11/15 13:44:14 gdt Exp $
+# $NetBSD: Makefile,v 1.29 2025/04/24 14:16:03 wiz Exp $
 
-PKGNAME=	${PKGNAME_BASE:S/-/-x11-/}
-PKGREVISION=	2
+PKGNAME=	htmldoc-x11-${VERSION}
+PKGREVISION=	4
 
-FILESDIR=	${.CURDIR}/../../www/htmldoc/files
-PATCHDIR=	${.CURDIR}/../../www/htmldoc/patches
-PKGDIR=		${.CURDIR}/../../www/htmldoc
+CONFIGURE_ARGS+=	--with-gui
 
-DESCR_SRC=	${.CURDIR}/DESCR
-
-.include "../../mk/bsd.prefs.mk"
-
-PKG_OPTIONS.htmldoc+=	x11
-
-.include "../../www/htmldoc/Makefile"
+# FLTK version 1.4 is supported too
+.include "../../x11/fltk13/buildlink3.mk"
+.include "../../x11/libXpm/buildlink3.mk"
+.include "../../www/htmldoc/Makefile.common"
+.include "../../mk/bsd.pkg.mk"

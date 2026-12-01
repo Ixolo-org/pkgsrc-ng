@@ -1,7 +1,6 @@
-$NetBSD: distinfo,v 1.14 2016/09/06 19:20:31 pettai Exp $
+$NetBSD: distinfo,v 1.18 2021/10/26 11:06:47 nia Exp $
 
-SHA1 (rancid-3.5.1.tar.gz) = d8a84db82de5bdffcab0310297c8650ec005184a
-RMD160 (rancid-3.5.1.tar.gz) = 0b646e02ebe7ec631b56f591c77c7bd1f6254ff0
-SHA512 (rancid-3.5.1.tar.gz) = ae246797b181730939a2b54ee2be2e5e101f9dafa4ac56d4dee84cb4fa47798943811f2d0ca4976fdf7f07ac7c38e3439c6efb4d426bf7cd5b31927724f73cb3
-Size (rancid-3.5.1.tar.gz) = 501561 bytes
+BLAKE2s (rancid-3.6.2.tar.gz) = ff9a7795c0950b244dda9bcd766ac780525526f6d6c08fcdc56f097149e7f97f
+SHA512 (rancid-3.6.2.tar.gz) = 6f373969ae27e0d7893be19583d8147e1c14b17cd327304a8fe18fe1f44829741bb29073bbaa6ec07b5e7d5454055478e4b0f06a64909268ad947a48cc6a5ea7
+Size (rancid-3.6.2.tar.gz) = 511207 bytes
 SHA1 (patch-etc_Makefile.in) = 5400aa7c2a55ecb09577984e86e9f4dbc117f00d

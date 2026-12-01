@@ -1,17 +1,24 @@
-$NetBSD: distinfo,v 1.25 2016/08/02 18:57:36 schnoebe Exp $
+$NetBSD: distinfo,v 1.47 2026/08/27 09:42:47 wiz Exp $
 
-SHA1 (hplip-3.16.7.tar.gz) = 9d2efbdf80c9df96a7933efca95fd9fa3778d4f2
-RMD160 (hplip-3.16.7.tar.gz) = 6d3dbcd0c38755180285e5972a4a352f64394676
-SHA512 (hplip-3.16.7.tar.gz) = 68fb6748bd04809c58f0739c31487b79042f8ae89a642aa3fdcb9ee4474a319ab880c3e95b318465a70ff2ee112b576a398ef98ae3a0de45e60fba3357af6abb
-Size (hplip-3.16.7.tar.gz) = 22872438 bytes
+BLAKE2s (hplip-3.19.12.tar.gz) = 24ea25e3ac4ab3c521ae65acb27a88a65a164f3d93b088e33f13f97ee8ad6eae
+SHA512 (hplip-3.19.12.tar.gz) = 5552cd717ae082ee55cdb77d79e8d035d8ecb7cf23c79d659fda43468d8ed414a33c4d869eab4ab83dee836f0d1cceb74c3c4a249e26f904a5ab2350e08a5677
+Size (hplip-3.19.12.tar.gz) = 25676247 bytes
 SHA1 (patch-ab) = 82b8ab80f778a6a31c1031688d9a16dbd4c55462
-SHA1 (patch-ae) = c4bae69fce7d9061d4c7dc53f1f8c5404577c605
-SHA1 (patch-configure.in) = a155b9590a7ab93ca6922a3f55b09d8d531cb9e6
-SHA1 (patch-diagnose_queues.py) = 0ef5c12a3f3de217064d5b0c40611ba3f1e72c9e
-SHA1 (patch-installer_dcheck.py) = e381086ccdfbdcd84d3ffe29995d5d3643709be6
+SHA1 (patch-ae) = acd6d1462cd990f17ba7b8ffe79c25e747bb8bee
+SHA1 (patch-base_g.py) = b6c48a06ab9508223afb3160bcdebafccf3c08ce
+SHA1 (patch-base_mdns.py) = 6da9a57689ddf2d10bfae196d5c7b4b7220f9c48
+SHA1 (patch-base_slp.py) = 6a791adc3fb51f84ac3cee9fbb0c6186d36a1948
+SHA1 (patch-configure.in) = d6e20d8d4f0b1042a32149eeca45d2ddc319f65f
+SHA1 (patch-diagnose_queues.py) = 1f15cffafd602cc23bad0094fc5c485f24171797
+SHA1 (patch-installer_dcheck.py) = 3bfe3bd15c0a3fb968e03aa8250dc7939bfe14d1
 SHA1 (patch-io_hpmud_musb.h) = ad634f5a1f426877e1c88916b6468fcdb7598555
+SHA1 (patch-prnt_hpcups_HPCupsFilter.cpp) = 203a31bd49d8f79b63a23799c098f187128c6d82
 SHA1 (patch-prnt_hpijs_context2.cpp) = f81148c1c334a9074453b27ac055833cd1669bd0
-SHA1 (patch-prnt_hpijs_foomatic-rip-hplip) = a94c7bbdc90dd68d001ce0325b7aabcd470233eb
-SHA1 (patch-prnt_hpijs_hjzjscolor.cpp) = 5ca9c828ba4aff17a54a803d79c2dc169975d50c
-SHA1 (patch-protocol_discovery_mdns.c) = e2ca43f6ab13fe2124a38bcc0eff292a57b34b06
-SHA1 (patch-scan.py) = 4d942ee0580d5f1818e43164c07edd018529395d
+SHA1 (patch-prnt_hpijs_foomatic-rip-hplip) = cfec38607572af9536e7c21cfe2e491d07d3838d
+SHA1 (patch-prnt_hpijs_ljzjscolor.cpp) = 5ca9c828ba4aff17a54a803d79c2dc169975d50c
+SHA1 (patch-prnt_hpps_hppsfilter.c) = 5a3e7f3f5504fb88d58cf2b79fa138066859aa00
+SHA1 (patch-protocol_discovery_mdns.c) = 41427f6a381f6cdaa2f1d8f5c050d6b51eeb412e
+SHA1 (patch-scan.py) = 3ca05c3569ec78b5752af364e4d0728900076c3c
+SHA1 (patch-scan_sane_OrbliteScan_LinuxCommon.h) = d15937ef6381ad046009493b024d4edb8220933d
+SHA1 (patch-scan_sane_OrbliteScan_MacCommon.h) = 4a96cddccdaf8878c33f5523d9bf0ca4951a76dd
+SHA1 (patch-ui5_devmgr5.py) = b27b6bc2b6a16e0e9076f803d20a54f12716a57b

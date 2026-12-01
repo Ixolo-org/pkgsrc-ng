@@ -1,10 +1,9 @@
-# $NetBSD: Makefile,v 1.22 2016/06/08 19:25:04 wiz Exp $
+# $NetBSD: Makefile,v 1.36 2026/07/16 19:05:57 wiz Exp $
 #
 
-DISTNAME=	HTML-Scrubber-0.15
+DISTNAME=	HTML-Scrubber-0.19
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	1
-#PKGREVISION=	0
+PKGREVISION=	7
 CATEGORIES=	www perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=HTML/}
 
@@ -13,9 +12,12 @@ COMMENT=	Extension for scrubbing/sanitizing html
 LICENSE=	${PERL5_LICENSE}
 
 DEPENDS+=	p5-HTML-Parser>=3.47:../../www/p5-HTML-Parser
-BUILD_DEPENDS+=	p5-Test-NoTabs-[0-9]*:../../devel/p5-Test-NoTabs
+TOOL_DEPENDS+=	p5-Test-NoTabs-[0-9]*:../../devel/p5-Test-NoTabs
 
-PERL5_MODULE_TYPE=	Module::Build
+# for make test
+TOOL_DEPENDS+=	p5-Test-CPAN-Meta-[0-9]*:../../devel/p5-Test-CPAN-Meta
+TOOL_DEPENDS+=	p5-Test-EOL-[0-9]*:../../devel/p5-Test-EOL
+TOOL_DEPENDS+=	p5-Test-Memory-Cycle-[0-9]*:../../devel/p5-Test-Memory-Cycle
 
 USE_LANGUAGES=		# empty
 PERL5_PACKLIST=		auto/HTML/Scrubber/.packlist

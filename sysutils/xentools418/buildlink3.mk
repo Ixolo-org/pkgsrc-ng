@@ -1,0 +1,13 @@
+# $NetBSD: buildlink3.mk,v 1.2 2025/10/28 23:50:14 wiz Exp $
+
+BUILDLINK_TREE+=	xentools418
+
+.if !defined(XENTOOLS418_BUILDLINK3_MK)
+XENTOOLS418_BUILDLINK3_MK:=
+
+BUILDLINK_API_DEPENDS.xentools418+=	xentools418>=4.18
+BUILDLINK_PKGSRCDIR.xentools418?=	../../sysutils/xentools418
+
+.endif	# XENTOOLS418_BUILDLINK3_MK
+
+BUILDLINK_TREE+=	-xentools418

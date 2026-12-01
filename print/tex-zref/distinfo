@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2026/03/31 20:02:50 markd Exp $
+
+BLAKE2s (zref.r78317.tar.xz) = 5edf3fc48b0115bce762cd807e4e96b55dfed2b50430afbb72df8a54baf651c0
+SHA512 (zref.r78317.tar.xz) = b3eb227fc8513171a01c3c8951ddaa4856042d07add905490ab491652215b0a2bba45ba0531e05f18e7872e809b2ec753d21f4f27809448703a6b04d580dc214
+Size (zref.r78317.tar.xz) = 14468 bytes

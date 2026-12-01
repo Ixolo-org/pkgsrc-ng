@@ -1,7 +1,7 @@
-# $NetBSD: Makefile,v 1.5 2016/09/10 19:47:21 bsiegert Exp $
+# $NetBSD: Makefile,v 1.97.2.2 2026/11/11 20:32:23 maya Exp $
 
-DISTNAME=	sift-0.6.0
-PKGREVISION=	3
+DISTNAME=	sift-0.9.0
+PKGREVISION=	45
 CATEGORIES=	textproc
 MASTER_SITES=	${MASTER_SITE_GITHUB:=svent/}
 GITHUB_TAG=	v${PKGVERSION_NOREV}
@@ -11,11 +11,10 @@ HOMEPAGE=	https://sift-tool.org/
 COMMENT=	Fast and powerful open source alternative to grep
 LICENSE=	gnu-gpl-v3
 
-GO_DIST_BASE=	${DISTNAME}
-GO_SRCPATH=	github.com/svent/sift
+post-extract:
+	${CP} files/go.mod files/go.sum ${WRKSRC}/
 
-.include "../../security/go-crypto/buildlink3.mk"
-.include "../../devel/go-nbreader/buildlink3.mk"
-.include "../../devel/go-flags-svent/buildlink3.mk"
-.include "../../lang/go/go-package.mk"
+.include "go-modules.mk"
+
+.include "../../lang/go/go-module.mk"
 .include "../../mk/bsd.pkg.mk"

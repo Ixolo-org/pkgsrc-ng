@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.15 2016/08/03 10:23:27 adam Exp $
+# $NetBSD: Makefile,v 1.47 2026/09/02 19:04:47 wiz Exp $
 
-DISTNAME=	Todo-0.2.1
-PKGNAME=	deforaos-todo-0.2.1
-PKGREVISION=	1
+DISTNAME=	Todo-0.3.0
+PKGNAME=	deforaos-todo-0.3.0
+PKGREVISION=	21
 CATEGORIES=	time
-MASTER_SITES=	http://www.defora.org/os/download/download/4429/
+MASTER_SITES=	https://ftp.defora.org/pub/DeforaOS/Apps/Desktop/src/Todo/
 
 MAINTAINER=	khorben@defora.org
-HOMEPAGE=	http://www.defora.org/
+HOMEPAGE=	https://www.defora.org/
 COMMENT=	DeforaOS desktop todo list
 
 LICENSE=	2-clause-bsd
@@ -15,8 +15,8 @@ LICENSE=	2-clause-bsd
 USE_TOOLS+=	pkg-config
 USE_TOOLS+=	xgettext
 
-BUILD_DEPENDS+=	libxslt-[0-9]*:../../textproc/libxslt
-BUILD_DEPENDS+=	docbook-xsl-[0-9]*:../../textproc/docbook-xsl
+TOOL_DEPENDS+=	libxslt-[0-9]*:../../textproc/libxslt
+TOOL_DEPENDS+=	docbook-xsl-[0-9]*:../../textproc/docbook-xsl
 
 MAKE_FLAGS+=	DESTDIR=${DESTDIR}
 MAKE_FLAGS+=	PREFIX=${PREFIX}
@@ -38,7 +38,6 @@ post-install:
 .include "options.mk"
 
 .include "../../graphics/hicolor-icon-theme/buildlink3.mk"
-.include "../../x11/gtk2/buildlink3.mk"
 .include "../../x11/deforaos-libdesktop/buildlink3.mk"
 .include "../../mail/deforaos-mailer/buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"

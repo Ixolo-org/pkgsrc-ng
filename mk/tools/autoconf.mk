@@ -1,4 +1,4 @@
-# $NetBSD: autoconf.mk,v 1.18 2015/11/25 13:05:47 jperkin Exp $
+# $NetBSD: autoconf.mk,v 1.25 2024/12/01 16:09:09 taca Exp $
 #
 # Copyright (c) 2005 The NetBSD Foundation, Inc.
 # All rights reserved.
@@ -14,13 +14,6 @@
 # 2. Redistributions in binary form must reproduce the above copyright
 #    notice, this list of conditions and the following disclaimer in the
 #    documentation and/or other materials provided with the distribution.
-# 3. All advertising materials mentioning features or use of this software
-#    must display the following acknowledgement:
-#        This product includes software developed by the NetBSD
-#        Foundation, Inc. and its contributors.
-# 4. Neither the name of The NetBSD Foundation nor the names of its
-#    contributors may be used to endorse or promote products derived
-#    from this software without specific prior written permission.
 #
 # THIS SOFTWARE IS PROVIDED BY THE NETBSD FOUNDATION, INC. AND CONTRIBUTORS
 # ``AS IS'' AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED
@@ -64,38 +57,49 @@
 #
 #	AUTOMAKE_OVERRIDE=	no
 #
-# Keywords: autoconf autoreconf
+# Keywords: autoconf
+
+# If a package requires autoreconf, the package Makefile should contain
+# this line:
 #
+#	USE_TOOLS+=	autoreconf autoconf automake
+#
+# Keywords: autoreconf
 
 # Only allow one of "autoconf" and "autoconf213" in USE_TOOLS.
 .if !empty(USE_TOOLS:C/:.*//:Mautoconf) && \
-    !empty(USE_TOOLS:C/:.*//:Mautoconf213)
-PKG_FAIL_REASON+=	"\`\`autoconf'' and \`\`autoconf213'' conflict in USE_TOOLS."
+    !empty(USE_TOOLS:C/:.*//:Mautoconf213) && \
+    !empty(USE_TOOLS:C/:.*//:Mautoconf269)
+PKG_FAIL_REASON+=	"\`\`autoconf'', \`\`autoconf213'' and \`\`autoconf269'' conflict in USE_TOOLS."
 .endif
 
 # This is an exhaustive list of all of the scripts supplied by GNU
 # autoconf.
 #
-_TOOLS_AC_NAMES=	autoconf	autoconf-2.13
-_TOOLS_AC_NAMES+=	autoheader	autoheader-2.13
-_TOOLS_AC_NAMES+=	autom4te
-_TOOLS_AC_NAMES+=	autoreconf	autoreconf-2.13
-_TOOLS_AC_NAMES+=	autoscan	autoscan-2.13
-_TOOLS_AC_NAMES+=	autoupdate	autoupdate-2.13
-_TOOLS_AC_NAMES+=	ifnames		ifnames-2.13
+_TOOLS_AC_NAMES=	autoconf	autoconf-2.13	autoconf-2.69
+_TOOLS_AC_NAMES+=	autoheader	autoheader-2.13	autoheader-2.69
+_TOOLS_AC_NAMES+=	autom4te			autom4te-2.69
+_TOOLS_AC_NAMES+=	autoreconf	autoreconf-2.13	autoreconf-2.69
+_TOOLS_AC_NAMES+=	autoscan	autoscan-2.13	autoscan-2.69
+_TOOLS_AC_NAMES+=	autoupdate	autoupdate-2.13	autoupdate-2.69
+_TOOLS_AC_NAMES+=	ifnames		ifnames-2.13	ifnames-2.69
 
-.for _t_ in ${_TOOLS_AC_NAMES}
+.if defined(GNU_CONFIGURE)
+.  for _t_ in ${_TOOLS_AC_NAMES}
 _TOOLS_AC_TYPE.${_t_}?=	TOOLS_GNU_MISSING
-.endfor _t_
+.  endfor
+.endif
 
 .if !defined(TOOLS_IGNORE.autoconf) && !empty(USE_TOOLS:C/:.*//:Mautoconf)
-.  if !empty(PKGPATH:Mdevel/autoconf)
+.  if ${PKGPATH} == devel/autoconf
 MAKEFLAGS+=		TOOLS_IGNORE.autoconf=
 .  else
 AUTOCONF_REQD?=		2.50
 
 .    if !empty(USE_TOOLS:Mautoconf\:run)
 _TOOLS_DEPMETHOD.autoconf=	DEPENDS
+.    elif !empty(USE_TOOLS:Mautoconf\:test)
+_TOOLS_DEPMETHOD.autoconf=	TEST_DEPENDS
 .    else
 _TOOLS_DEPMETHOD.autoconf=	TOOL_DEPENDS
 .    endif
@@ -105,36 +109,38 @@ ${_TOOLS_DEPMETHOD.autoconf}+=	${TOOLS_DEPENDS.autoconf}
 .    endif
 
 _TOOLS_AC_TYPE.autoconf=	TOOLS_CREATE
-TOOLS_PATH.autoconf=		${LOCALBASE}/bin/autoconf
+TOOLS_PATH.autoconf=		${TOOLBASE}/bin/autoconf
 
 _TOOLS_AC_TYPE.autoheader=	TOOLS_CREATE
-TOOLS_PATH.autoheader=		${LOCALBASE}/bin/autoheader
+TOOLS_PATH.autoheader=		${TOOLBASE}/bin/autoheader
 
 _TOOLS_AC_TYPE.autom4te=	TOOLS_CREATE
-TOOLS_PATH.autom4te=		${LOCALBASE}/bin/autom4te
+TOOLS_PATH.autom4te=		${TOOLBASE}/bin/autom4te
 
 _TOOLS_AC_TYPE.autoreconf=	TOOLS_CREATE
-TOOLS_PATH.autoreconf=		${LOCALBASE}/bin/autoreconf
+TOOLS_PATH.autoreconf=		${TOOLBASE}/bin/autoreconf
 
 _TOOLS_AC_TYPE.autoscan=	TOOLS_CREATE
-TOOLS_PATH.autoscan=		${LOCALBASE}/bin/autoscan
+TOOLS_PATH.autoscan=		${TOOLBASE}/bin/autoscan
 
 _TOOLS_AC_TYPE.autoupdate=	TOOLS_CREATE
-TOOLS_PATH.autoupdate=		${LOCALBASE}/bin/autoupdate
+TOOLS_PATH.autoupdate=		${TOOLBASE}/bin/autoupdate
 
 _TOOLS_AC_TYPE.ifnames=		TOOLS_CREATE
-TOOLS_PATH.ifnames=		${LOCALBASE}/bin/ifnames
+TOOLS_PATH.ifnames=		${TOOLBASE}/bin/ifnames
 .  endif
 .endif
 
 .if !defined(TOOLS_IGNORE.autoconf213) && !empty(USE_TOOLS:C/:.*//:Mautoconf213)
-.  if !empty(PKGPATH:Mdevel/autoconf213)
+.  if ${PKGPATH} == devel/autoconf213
 MAKEFLAGS+=		TOOLS_IGNORE.autoconf213=
 .  else
 AUTOCONF_REQD?=		2.13
 
 .    if !empty(USE_TOOLS:Mautoconf213\:run)
 _TOOLS_DEPMETHOD.autoconf213=	DEPENDS
+.    elif !empty(USE_TOOLS:Mautoconf213\:test)
+_TOOLS_DEPMETHOD.autoconf=	TEST_DEPENDS
 .    else
 _TOOLS_DEPMETHOD.autoconf213=	TOOL_DEPENDS
 .    endif
@@ -145,33 +151,92 @@ ${_TOOLS_DEPMETHOD.autoconf213}+=	${TOOLS_DEPENDS.autoconf213}
 
 _TOOLS_AC_TYPE.autoconf-2.13=	TOOLS_CREATE
 _TOOLS_AC_TYPE.autoconf=	# empty
-TOOLS_PATH.autoconf-2.13=	${LOCALBASE}/bin/autoconf-2.13
+TOOLS_PATH.autoconf-2.13=	${TOOLBASE}/bin/autoconf-2.13
 TOOLS_ALIASES.autoconf-2.13=	autoconf
 
 _TOOLS_AC_TYPE.autoheader-2.13=	TOOLS_CREATE
 _TOOLS_AC_TYPE.autoheader=	# empty
-TOOLS_PATH.autoheader-2.13=	${LOCALBASE}/bin/autoheader-2.13
+TOOLS_PATH.autoheader-2.13=	${TOOLBASE}/bin/autoheader-2.13
 TOOLS_ALIASES.autoheader-2.13=	autoheader
 
 _TOOLS_AC_TYPE.autoreconf-2.13=	TOOLS_CREATE
 _TOOLS_AC_TYPE.autoreconf=	# empty
-TOOLS_PATH.autoreconf-2.13=	${LOCALBASE}/bin/autoreconf-2.13
+TOOLS_PATH.autoreconf-2.13=	${TOOLBASE}/bin/autoreconf-2.13
 TOOLS_ALIASES.autoreconf-2.13=	autoreconf
 
 _TOOLS_AC_TYPE.autoscan-2.13=	TOOLS_CREATE
 _TOOLS_AC_TYPE.autoscan=	# empty
-TOOLS_PATH.autoscan-2.13=	${LOCALBASE}/bin/autoscan-2.13
+TOOLS_PATH.autoscan-2.13=	${TOOLBASE}/bin/autoscan-2.13
 TOOLS_ALIASES.autoscan-2.13=	autoscan
 
 _TOOLS_AC_TYPE.autoupdate-2.13=	TOOLS_CREATE
 _TOOLS_AC_TYPE.autoupdate=	# empty
-TOOLS_PATH.autoupdate-2.13=	${LOCALBASE}/bin/autoupdate-2.13
+TOOLS_PATH.autoupdate-2.13=	${TOOLBASE}/bin/autoupdate-2.13
 TOOLS_ALIASES.autoupdate-2.13=	autoupdate
 
 _TOOLS_AC_TYPE.ifnames-2.13=	TOOLS_CREATE
 _TOOLS_AC_TYPE.ifnames=		# empty
-TOOLS_PATH.ifnames-2.13=	${LOCALBASE}/bin/ifnames-2.13
+TOOLS_PATH.ifnames-2.13=	${TOOLBASE}/bin/ifnames-2.13
 TOOLS_ALIASES.ifnames-2.13=	ifnames
+
+.    if defined(USE_LIBTOOL)
+pre-configure: tools-libtool-m4-override
+.    endif
+.  endif
+.endif
+
+.if !defined(TOOLS_IGNORE.autoconf269) && !empty(USE_TOOLS:C/:.*//:Mautoconf269)
+.  if ${PKGPATH} == devel/autoconf269
+MAKEFLAGS+=		TOOLS_IGNORE.autoconf269=
+.  else
+AUTOCONF_REQD?=		2.69
+
+.    if !empty(USE_TOOLS:Mautoconf269\:run)
+_TOOLS_DEPMETHOD.autoconf269=	DEPENDS
+.    elif !empty(USE_TOOLS:Mautoconf269\:test)
+_TOOLS_DEPMETHOD.autoconf=	TEST_DEPENDS
+.    else
+_TOOLS_DEPMETHOD.autoconf269=	TOOL_DEPENDS
+.    endif
+TOOLS_DEPENDS.autoconf269?=	autoconf269>=${AUTOCONF_REQD}:../../devel/autoconf269
+.    if empty(${_TOOLS_DEPMETHOD.autoconf269}:M${TOOLS_DEPENDS.autoconf269})
+${_TOOLS_DEPMETHOD.autoconf269}+=	${TOOLS_DEPENDS.autoconf269}
+.    endif
+
+_TOOLS_AC_TYPE.autoconf-2.69=	TOOLS_CREATE
+_TOOLS_AC_TYPE.autoconf=	# empty
+TOOLS_PATH.autoconf-2.69=	${TOOLBASE}/bin/autoconf-2.69
+TOOLS_ALIASES.autoconf-2.69=	autoconf
+
+_TOOLS_AC_TYPE.autoheader-2.69=	TOOLS_CREATE
+_TOOLS_AC_TYPE.autoheader=	# empty
+TOOLS_PATH.autoheader-2.69=	${TOOLBASE}/bin/autoheader-2.69
+TOOLS_ALIASES.autoheader-2.69=	autoheader
+
+_TOOLS_AC_TYPE.autom4te-2.69=	TOOLS_CREATE
+_TOOLS_AC_TYPE.autom4te=	# empty
+TOOLS_PATH.autom4te-2.69=	${TOOLBASE}/bin/autom4te-2.69
+TOOLS_ALIASES.autom4te-2.69=	autom4te
+
+_TOOLS_AC_TYPE.autoreconf-2.69=	TOOLS_CREATE
+_TOOLS_AC_TYPE.autoreconf=	# empty
+TOOLS_PATH.autoreconf-2.69=	${TOOLBASE}/bin/autoreconf-2.69
+TOOLS_ALIASES.autoreconf-2.69=	autoreconf
+
+_TOOLS_AC_TYPE.autoscan-2.69=	TOOLS_CREATE
+_TOOLS_AC_TYPE.autoscan=	# empty
+TOOLS_PATH.autoscan-2.69=	${TOOLBASE}/bin/autoscan-2.69
+TOOLS_ALIASES.autoscan-2.69=	autoscan
+
+_TOOLS_AC_TYPE.autoupdate-2.69=	TOOLS_CREATE
+_TOOLS_AC_TYPE.autoupdate=	# empty
+TOOLS_PATH.autoupdate-2.69=	${TOOLBASE}/bin/autoupdate-2.69
+TOOLS_ALIASES.autoupdate-2.69=	autoupdate
+
+_TOOLS_AC_TYPE.ifnames-2.69=	TOOLS_CREATE
+_TOOLS_AC_TYPE.ifnames=		# empty
+TOOLS_PATH.ifnames-2.69=	${TOOLBASE}/bin/ifnames-2.69
+TOOLS_ALIASES.ifnames-2.69=	ifnames
 
 .    if defined(USE_LIBTOOL)
 pre-configure: tools-libtool-m4-override
@@ -181,7 +246,7 @@ pre-configure: tools-libtool-m4-override
 
 # If the package wants to override the GNU auto* tools, then do it.
 AUTOMAKE_OVERRIDE?=	yes
-.if !empty(AUTOMAKE_OVERRIDE:M[yY][eE][sS])
+.if ${AUTOMAKE_OVERRIDE:M[yY][eE][sS]}
 .  for _t_ in ${_TOOLS_AC_NAMES}
 .    if !empty(_TOOLS_AC_TYPE.${_t_})
 ${_TOOLS_AC_TYPE.${_t_}}+=	${_t_}

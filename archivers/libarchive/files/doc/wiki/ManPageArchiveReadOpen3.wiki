@@ -5,7 +5,8 @@ ARCHIVE_READ_OPEN(3) manual page
 '''archive_read_open_fd''', 
 '''archive_read_open_FILE''', 
 '''archive_read_open_filename''', 
-'''archive_read_open_memory''', 
+'''archive_read_open_filenames''', 
+'''archive_read_open_memory''' 
 - functions for reading streaming archives 
 == LIBRARY == 
 Streaming Archive Library (libarchive, -larchive) 
@@ -34,7 +35,11 @@ Streaming Archive Library (libarchive, -larchive)
 <br> 
 ''int'' 
 <br> 
-'''archive_read_open_memory'''(''struct archive *'', ''void *buff'', ''size_t size''); 
+'''archive_read_open_filenames'''(''struct archive *'', ''const char **filenames'', ''size_t block_size''); 
+<br> 
+''int'' 
+<br> 
+'''archive_read_open_memory'''(''struct archive *'', ''const void *buff'', ''size_t size''); 
 == DESCRIPTION == 
 <dl> 
 <dt>'''archive_read_open'''()</dt><dd> 
@@ -80,6 +85,15 @@ Like
 except that it accepts a simple filename and a block size. 
 A NULL filename represents standard input. 
 This function is safe for use with tape drives or other blocked devices. 
+</dd><dt>'''archive_read_open_filenames'''()</dt><dd> 
+Like 
+'''archive_read_open'''(), 
+except that it accepts a NULL-terminated array of filenames to open in 
+sequence (as would be created by the 
+[[split(1)|http://www.freebsd.org/cgi/man.cgi?query=split&sektion=1]] 
+command) and a block size. 
+A NULL filename at the beginning of the array represents standard input. 
+This function is safe for use with tape drives or other blocked devices. 
 </dd><dt>'''archive_read_open_memory'''()</dt><dd> 
 Like 
 '''archive_read_open'''(), 
@@ -92,7 +106,7 @@ A complete description of the
 and 
 '''struct archive_entry''' 
 objects can be found in the overview manual page for 
-[[ManPageibarchive3]]. 
+[[ManPageLibarchive3]]. 
 == CLIENT CALLBACKS == 
 The callback functions must match the following prototypes: 
 <ul> 
@@ -166,7 +180,7 @@ On failure, the callback should invoke
 '''archive_set_error'''() 
 to register an error code and message and 
 return 
-'''ARCHIVE_FATAL.''' 
+'''ARCHIVE_FATAL'''. 
 == RETURN VALUES == 
 These functions return 
 '''ARCHIVE_OK''' 
@@ -180,11 +194,11 @@ and
 functions. 
 == SEE ALSO == 
 [[ManPageBsdtar1]], 
-[[ManPageibarchive3]], 
-[[ManPagerchiveead3]], 
-[[ManPagerchiveeadata3]], 
-[[ManPagerchiveeadilter3]], 
-[[ManPagerchiveeadormat3]], 
-[[ManPagerchiveeadetptions3]], 
-[[ManPagerchivetil3]], 
+[[ManPageArchiveRead3]], 
+[[ManPageArchiveReadData3]], 
+[[ManPageArchiveReadFilter3]], 
+[[ManPageArchiveReadFormat3]], 
+[[ManPageArchiveReadSetOptions3]], 
+[[ManPageArchiveUtil3]], 
+[[ManPageLibarchive3]], 
 [[ManPageTar5]] 

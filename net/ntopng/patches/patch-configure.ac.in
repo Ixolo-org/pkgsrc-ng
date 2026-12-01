@@ -1,0 +1,18 @@
+$NetBSD: patch-configure.ac.in,v 1.2 2023/06/29 18:06:21 adam Exp $
+
+On Darwin, install into man/.
+
+--- configure.ac.in.orig	2023-02-02 13:33:21.000000000 +0000
++++ configure.ac.in
+@@ -753,11 +753,7 @@ if test $INSTALL_DIR = "NONE"; then
+   INSTALL_DIR=${ac_default_prefix}
+ fi
+ 
+-if test $SYSTEM = "Darwin"; then
+-  MAN_DIR=$INSTALL_DIR/share/man
+-else
+   MAN_DIR=$INSTALL_DIR/man
+-fi
+ 
+ if test $SYSTEM = "OpenBSD"; then
+   INSTALL_DIR=${prefix}

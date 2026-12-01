@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.20 2026/04/22 07:27:28 adam Exp $
+
+BLAKE2s (django-4.2.30.tar.gz) = ded24c46f7cc4168776f05375bc3a1db69efe72c4ca4ca3ab2439c6a13072783
+SHA512 (django-4.2.30.tar.gz) = 62bbb451a3ab61ab1679ce9e86178147930cc711f01a0d983aa231ffbc4152f1926d3da240751ee4636f1c0c421248d2f3ee5ebd6827c45a4743adae7b46fbe8
+Size (django-4.2.30.tar.gz) = 10468707 bytes

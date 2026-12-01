@@ -1,8 +1,8 @@
-# $NetBSD: options.mk,v 1.12 2015/09/12 14:23:59 tnn Exp $
+# $NetBSD: options.mk,v 1.14 2026/01/02 17:57:31 tnn Exp $
 
 PKG_OPTIONS_VAR=	PKG_OPTIONS.dbmail
 PKG_SUPPORTED_OPTIONS=	ldap sieve
-PKG_SUGGESTED_OPTIONS=	sieve
+PKG_SUGGESTED_OPTIONS=	ldap sieve
 
 .include "../../mk/bsd.options.mk"
 
@@ -15,10 +15,11 @@ PLIST_VARS+=		ldap sieve
 .include "../../mail/libsieve/buildlink3.mk"
 CONFIGURE_ARGS+=	--with-sieve=${BUILDLINK_PREFIX.libsieve}
 PLIST.sieve=		yes
-FILES_SUBST+=		TIMSIEVED="dbmailtimsieved"
-RCD_SCRIPTS+=		dbmailtimsieved
+FILES_SUBST+=		SIEVED="dbmailsieved"
+RCD_SCRIPTS+=		dbmailsieved
 .else
-FILES_SUBST+=		TIMSIEVED=""
+CONFIGURE_ARGS+=	--without-sieve
+FILES_SUBST+=		SIEVED=""
 .endif
 
 ###
@@ -28,4 +29,6 @@ FILES_SUBST+=		TIMSIEVED=""
 .include "../../databases/openldap-client/buildlink3.mk"
 CONFIGURE_ARGS+=	--with-ldap=${BUILDLINK_PREFIX.openldap-client}
 PLIST.ldap=		yes
+.else
+CONFIGURE_ARGS+=	--without-ldap
 .endif

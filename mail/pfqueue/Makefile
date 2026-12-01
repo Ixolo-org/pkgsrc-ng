@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.14 2015/09/08 11:57:50 jperkin Exp $
+# $NetBSD: Makefile,v 1.33 2026/01/07 08:47:49 wiz Exp $
 #
 
 DISTNAME=	pfqueue-0.5.6
-PKGREVISION=	3
+PKGREVISION=	17
 CATEGORIES=	mail
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=pfqueue/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://pfqueue.sourceforge.net/
+HOMEPAGE=	https://pfqueue.sourceforge.net/
 COMMENT=	Real-time queue scanner for postfix
 LICENSE=	gnu-gpl-v2
 
@@ -32,9 +32,9 @@ SUBST_SED.make+=	-e 's,-module,,'
 
 SUBST_CLASSES+=		conf
 SUBST_MESSAGE.conf=	Fixing path to config file
-SUBST_STAGE.conf=	post-patch
+SUBST_STAGE.conf=	pre-configure
 SUBST_FILES.conf=	pfqconfig.c pfqueue.conf.5
-SUBST_SED.conf=		-e 's|@PKG_SYSCONFDIR@|${PKG_SYSCONFDIR}|g'
+SUBST_VARS.conf=	PKG_SYSCONFDIR
 
 post-install:
 	${INSTALL_DATA} ${FILESDIR}/pfqueue.conf ${DESTDIR}${PREFIX}/share/examples/pfqueue

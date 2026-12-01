@@ -1,0 +1,2 @@
+@comment $NetBSD: PLIST.SunOS,v 1.3 2026/04/12 08:46:30 nia Exp $
+lib/${PKGNAME}/libfreebl3.so

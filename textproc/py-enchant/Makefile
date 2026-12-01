@@ -1,32 +1,25 @@
-# $NetBSD: Makefile,v 1.13 2016/06/08 17:43:40 wiz Exp $
+# $NetBSD: Makefile,v 1.24 2025/12/27 14:27:04 adam Exp $
 
-DISTNAME=	pyenchant-1.6.6
-PKGNAME=	${DISTNAME:S/py/${PYPKGPREFIX}-/}
-CATEGORIES=	textproc
+DISTNAME=	pyenchant-3.3.0
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME:S/^py//}
+CATEGORIES=	textproc python
 MASTER_SITES=	${MASTER_SITE_PYPI:=p/pyenchant/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	https://pythonhosted.org/pyenchant/
+HOMEPAGE=	https://pyenchant.github.io/pyenchant/
 COMMENT=	Spellchecking library for Python
 LICENSE=	gnu-lgpl-v2.1
 
-.include "../../lang/python/pyversion.mk"
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+DEPENDS+=	enchant2-[0-9]*:../../textproc/enchant2
 
-DEPENDS+=	enchant-[0-9]*:../../textproc/enchant
+USE_LANGUAGES=	# none
 
-USE_LANGUAGES=	# empty
+SUBST_CLASSES+=		libpath
+SUBST_STAGE.libpath=	pre-configure
+SUBST_MESSAGE.libpath=	Fixing libenchant2 path.
+SUBST_FILES.libpath=	enchant/_enchant.py
+SUBST_SED.libpath=	-e 's,@PYENCHANT_LIBRARY_PATH@,${PREFIX}/lib/libenchant-2.${SHLIB_EXT},g'
 
-.include "../../mk/bsd.prefs.mk"
-
-DLEXT.dylib=	dylib
-DLEXT=		${DLEXT.${_OPSYS_SHLIB_TYPE}:Uso}
-PYENCHANT_LIBRARY_PATH=	${LOCALBASE}/lib/libenchant.${DLEXT}
-
-# fix the path of libenchant with patch-ab.
-SUBST_CLASSES+=		dlpath
-SUBST_STAGE.dlpath=	pre-configure
-SUBST_FILES.dlpath=	enchant/_enchant.py
-SUBST_VARS.dlpath=	PYENCHANT_LIBRARY_PATH
-
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

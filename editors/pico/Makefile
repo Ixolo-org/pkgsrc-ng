@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.78 2012/10/03 11:43:42 asau Exp $
+# $NetBSD: Makefile,v 1.84 2026/01/22 08:39:03 wiz Exp $
 #
 # NOTE:
 # When updating, it is necessary to change the shlib version, located in
@@ -10,29 +10,34 @@ DISTNAME=	pine4.64
 PKGNAME=	pico-4.10
 PKGREVISION=	2
 CATEGORIES=	editors
-MASTER_SITES=	ftp://ftp.cac.washington.edu/pine/ \
-		ftp://ftp.fu-berlin.de/unix/mail/pine/
+#MASTER_SITES=	ftp://ftp.cac.washington.edu/pine/
+MASTER_SITES+=	ftp://ftp.fu-berlin.de/unix/mail/pine/
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.washington.edu/pine/
+#HOMEPAGE=	http://www.washington.edu/pine/
 COMMENT=	Text editor (ships with Pine), and Pine's text editing lib
 LICENSE=	pine-license
 
 USE_LIBTOOL=		yes
+
+.include "../../mk/compiler.mk"
+.if !empty(CC_VERSION:Mgcc-14.*) || !empty(CC_VERSION:Mgcc-15.*)
+CFLAGS+=	-Wno-error=implicit-function-declaration
+CFLAGS+=	-Wno-error=implicit-int
+.endif
 
 .include "../../mk/bsd.prefs.mk"
 
 OPSYSVARS+=		BUILDNAME
 BUILDNAME.Darwin=	osx
 .if ${OPSYS} == "IRIX"
-.  if ${OS_VERSION} >= 6.5
+.  if ${OPSYS_VERSION} >= 060500
 BUILDNAME.IRIX=		sg6
 .  else
 BUILDNAME.IRIX=		sgi
 .  endif
 .endif
-BUILDNAME.Interix=	sfu
 BUILDNAME.Linux=	lnx
 BUILDNAME.SunOS=	so5
 BUILDNAME.NetBSD=	neb
@@ -45,18 +50,10 @@ MAKE_ENV+=	_STRIPFLAG_INSTALL=	# debug...
 
 INSTALLATION_DIRS=	bin include/pico lib ${PKGMANDIR}/man1
 
-# Create the OS-dependent files for Interix from the Solaris ones.
-post-extract:
-	${CP} -f ${WRKSRC}/pico/osdep/os-sol.h ${WRKSRC}/pico/osdep/os-sfu.h
-	${SED} -e 's,read.pol,read.sel,' \
-		${WRKSRC}/pico/osdep/os-sv4.ic >${WRKSRC}/pico/osdep/os-sfu.ic
-	${SED} -e 's,sv4,sfu,g' \
-		${WRKSRC}/pico/makefile.sv4 >${WRKSRC}/pico/makefile.sfu
-
 do-build:
 	@cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} ./build ${BUILDNAME} \
 		CC="${LIBTOOL} --mode=compile ${CC}" \
-		LDCC="${LIBTOOL} --mode=link ${CC}" \
+		LDCC="${LIBTOOL} --mode=link ${CC} ${LDFLAGS}" \
 		PREFIX=${PREFIX} OPTIMIZE="${CFLAGS}" \
 		EXTRALDFLAGS="${LIBS}"
 

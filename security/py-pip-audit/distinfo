@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.35 2026/06/11 13:19:40 adam Exp $
+
+BLAKE2s (pip_audit-2.10.1.tar.gz) = 4669d084294e265ee217be1435993eb92c728298ff65a2e5dc739f6e1ffaf96e
+SHA512 (pip_audit-2.10.1.tar.gz) = 58cff05dd763922f0cb57bde52cf65881913c71693945e6f2621e75f352200ec02263dcd9909ab27ced2c843e5038709ec167bd5d1e9684c495b37bb1f8de341
+Size (pip_audit-2.10.1.tar.gz) = 54275 bytes

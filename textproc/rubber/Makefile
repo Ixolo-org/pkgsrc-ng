@@ -1,7 +1,7 @@
-# $NetBSD: Makefile,v 1.30 2016/07/09 13:04:11 wiz Exp $
+# $NetBSD: Makefile,v 1.39 2023/08/14 05:25:24 wiz Exp $
 
 DISTNAME=	rubber-1.1
-PKGREVISION=	5
+PKGREVISION=	9
 CATEGORIES=	textproc
 MASTER_SITES=	http://ebeffara.free.fr/pub/
 
@@ -26,7 +26,7 @@ CONFIGURE_ARGS+=	--infodir=${PREFIX:Q}/${PKGINFODIR:Q}
 PLIST_SUBST+=		RUBBERVERSUFFIX=${PKGVERSION_NOREV}
 PLIST_SUBST+=		PYVERSSUFFIX=${PYVERSSUFFIX}
 
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # not yet ported as of 1.1
+PYTHON_VERSIONS_ACCEPTED=	27 # not yet ported as of 1.1
 
 .include "../../lang/python/application.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,17 +1,17 @@
-# $NetBSD: Makefile,v 1.27 2016/08/03 10:22:50 adam Exp $
+# $NetBSD: Makefile,v 1.44 2026/09/02 19:02:34 wiz Exp $
 
 DISTNAME=	dvipng-1.15
-PKGREVISION=	3
+PKGREVISION=	16
 CATEGORIES=	graphics
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=dvipng/} \
-		http://download.savannah.gnu.org/releases/dvipng/
+MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=dvipng/}
+MASTER_SITES+=	https://download.savannah.gnu.org/releases/dvipng/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://savannah.nongnu.org/projects/dvipng/
+HOMEPAGE=	https://savannah.nongnu.org/projects/dvipng/
 COMMENT=	Convert TeX DVI files to PNG or GIF
 LICENSE=	gnu-lgpl-v3
 
-GNU_CONFIGURE=		yes
+GNU_CONFIGURE=	yes
 CFLAGS+=	-I${BUILDLINK_PREFIX.kpathsea}/lib
 
 BUILD_TARGET=		dvipng

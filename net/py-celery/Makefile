@@ -1,31 +1,42 @@
-# $NetBSD: Makefile,v 1.7 2016/08/28 15:48:33 wiz Exp $
+# $NetBSD: Makefile,v 1.29 2025/04/28 20:44:05 adam Exp $
 
-DISTNAME=	celery-3.1.16
+DISTNAME=	celery-5.5.2
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
 CATEGORIES=	net python
 MASTER_SITES=	${MASTER_SITE_PYPI:=c/celery/}
 
-MAINTAINER=	rodent@NetBSD.org
-HOMEPAGE=	http://www.celeryproject.org/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://docs.celeryproject.org/
 COMMENT=	Asynchronous task/job queue based on distributed message passing
-LICENSE=	modified-bsd AND cc-by-nc-sa-v3.0-license
+LICENSE=	modified-bsd
 
-DEPENDS+=	${PYPKGPREFIX}-anyjson-[0-9]*:../../textproc/py-anyjson
-DEPENDS+=	${PYPKGPREFIX}-billiard>=3.3.0.18:../../parallel/py-billiard
-DEPENDS+=	${PYPKGPREFIX}-kombu>=3.0.22:../../net/py-kombu
-DEPENDS+=	${PYPKGPREFIX}-pytz-[0-9]*:../../time/py-pytz
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+DEPENDS+=	${PYPKGPREFIX}-billiard>=4.2.1:../../parallel/py-billiard
+DEPENDS+=	${PYPKGPREFIX}-click>=8.1.2:../../devel/py-click
+DEPENDS+=	${PYPKGPREFIX}-click-didyoumean>=0.3.0:../../devel/py-click-didyoumean
+DEPENDS+=	${PYPKGPREFIX}-click-plugins>=1.1.1:../../devel/py-click-plugins
+DEPENDS+=	${PYPKGPREFIX}-click-repl>=0.2.0:../../devel/py-click-repl
+DEPENDS+=	${PYPKGPREFIX}-dateutil>=2.8.2:../../time/py-dateutil
+DEPENDS+=	${PYPKGPREFIX}-kombu>=5.5.2:../../net/py-kombu
+DEPENDS+=	${PYPKGPREFIX}-tzdata>=2022.7:../../time/py-tzdata
+DEPENDS+=	${PYPKGPREFIX}-vine>=5.1.0:../../devel/py-vine
+TEST_DEPENDS+=	${PYPKGPREFIX}-boto3>=1.26.143:../../net/py-boto3
+TEST_DEPENDS+=	${PYPKGPREFIX}-moto>=4.1.11:../../net/py-moto
+# circular dependency
+#TEST_DEPENDS+=	${PYPKGPREFIX}-test-celery-[0-9]*:../../devel/py-test-celery
+#TEST_DEPENDS+=	${PYPKGPREFIX}-test-click-[0-9]*:../../
+#TEST_DEPENDS+=	${PYPKGPREFIX}-test-order-[0-9]*:../../
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-subtests>=0.11.0:../../devel/py-test-subtests
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-timeout>=2.2.0:../../devel/py-test-timeout
+# unlisted but needed
+TEST_DEPENDS+=	${PYPKGPREFIX}-dns-[0-9]*:../../net/py-dns
+TEST_DEPENDS+=	${PYPKGPREFIX}-mongo-[0-9]*:../../databases/py-mongo
 
-USE_LANGUAGES=	c
+USE_LANGUAGES=	# none
 
 post-install:
-	${MV} ${DESTDIR}${PREFIX}/bin/celery \
-		${DESTDIR}${PREFIX}/bin/celery${PYVERSSUFFIX}
-	${MV} ${DESTDIR}${PREFIX}/bin/celerybeat \
-		${DESTDIR}${PREFIX}/bin/celerybeat${PYVERSSUFFIX}
-	${MV} ${DESTDIR}${PREFIX}/bin/celeryd \
-		${DESTDIR}${PREFIX}/bin/celeryd${PYVERSSUFFIX}
-	${MV} ${DESTDIR}${PREFIX}/bin/celeryd-multi \
-		${DESTDIR}${PREFIX}/bin/celeryd-multi${PYVERSSUFFIX}
+	cd ${DESTDIR}${PREFIX}/bin && \
+	${MV} celery celery-${PYVERSSUFFIX} || ${TRUE}
 
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

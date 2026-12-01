@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2016/03/12 09:11:01 fhajny Exp $
+$NetBSD: distinfo,v 1.5 2025/09/23 15:41:54 taca Exp $
 
-SHA1 (php-raphf/raphf-2.0.0.tgz) = ad182cb7685cf519e926c4a7ce1f98e87b3d13f7
-RMD160 (php-raphf/raphf-2.0.0.tgz) = 57a3441c78769d652b19dbc14ecb959183cb7adb
-SHA512 (php-raphf/raphf-2.0.0.tgz) = 16b029b694d30817a68a1a9d80bdf031d058ada45a93a4b34b49ec5d61fa8af78d0dbf1a3e5e2f1b950b2a11ac0b86b5a467807551556ab2a77f7f99739ed11b
-Size (php-raphf/raphf-2.0.0.tgz) = 15715 bytes
+BLAKE2s (php-raphf/raphf-2.0.2.tgz) = f6440f0a8ef0606797a43adc06b88e0b57cc96dd9a533459238a82cb79ea0773
+SHA512 (php-raphf/raphf-2.0.2.tgz) = ca82e95bfaa9012de2c46334ff9095c8e214c108d58ed778c33541c9a39b53e2edc5539af1da075a11f025c209ea6cd1439f902be12f5726fb9fbc7c194e30b2
+Size (php-raphf/raphf-2.0.2.tgz) = 16262 bytes

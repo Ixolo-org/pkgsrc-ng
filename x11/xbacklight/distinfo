@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/11/04 03:28:57 agc Exp $
+$NetBSD: distinfo,v 1.11 2024/11/07 18:44:18 wiz Exp $
 
-SHA1 (xbacklight-1.2.1.tar.bz2) = 861c2ce6a9ff44e93dece8c69508af9d826c032a
-RMD160 (xbacklight-1.2.1.tar.bz2) = 60104d1d6cdff691f2db48c1b21dced064c113d5
-SHA512 (xbacklight-1.2.1.tar.bz2) = 9a0afebea2fe155ab7d1ad00ef27566daeb7dc4fd47523511f1b8e8ac30977f938a08783bc0c7443fe92ebff1c17c68c78d44db08b32768d7831128130e0637d
-Size (xbacklight-1.2.1.tar.bz2) = 117607 bytes
+BLAKE2s (xbacklight-1.2.4.tar.xz) = db56d0e9ee72401dad025254f9262158032a81ded92377cc048140beeade0050
+SHA512 (xbacklight-1.2.4.tar.xz) = 6aa39d8f4430b2b9da92afff462aebbd0f3fdef50bf6a4fc3e5c08e45ae18156dc2017b8a46cd3185b2e4b1b836d2bd7379821a6591afa3d6db395247c8193e3
+Size (xbacklight-1.2.4.tar.xz) = 121276 bytes

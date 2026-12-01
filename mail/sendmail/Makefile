@@ -1,7 +1,6 @@
-# $NetBSD: Makefile,v 1.128 2016/03/05 11:28:51 jperkin Exp $
+# $NetBSD: Makefile,v 1.153 2026/03/02 07:39:29 jnemeth Exp $
 
 PKGNAME=	sendmail-${DIST_VERS}
-PKGREVISION=	1
 COMMENT=	The well known Mail Transport Agent
 
 CONFLICTS+=	courier-mta-[0-9]* fastforward>=0.51nb2 postfix-[0-9]*
@@ -18,6 +17,7 @@ PLIST_SRC=	${WRKDIR}/.PLIST_SRC
 SMRSH_CMDDIR?=	${PREFIX}/libexec/sm.bin
 PLIST_SUBST+=	SMRSH_CMDDIR=${SMRSH_CMDDIR}
 RCD_SCRIPTS=	sendmail smmsp
+SMF_METHODS=	sendmail sendmail_include smmsp
 
 BUILD_DEFS+=	VARBASE
 
@@ -28,12 +28,14 @@ MAKE_DIRS_PERMS+=	/${VARBASE}/spool/clientmqueue smmsp smmsp 0770
 MAKE_DIRS_PERMS+=	/${VARBASE}/spool/mqueue ${REAL_ROOT_USER} ${REAL_ROOT_GROUP} 0700
 
 SPECIAL_PERMS+=		libexec/sendmail/sendmail ${REAL_ROOT_USER} smmsp 2555
+SPECIAL_PERMS+=		libexec/sendmail/mail.local ${REAL_ROOT_USER} ${REAL_ROOT_GROUP} 4555
 
 PKG_GROUPS=		smmsp
 PKG_USERS=		smmsp:smmsp
 PKG_GECOS.smmsp=	Sendmail Message Submission Program
 
-SUBST_CLASSES+=		paths cf-paths
+SUBST_CLASSES+=		paths
+SUBST_CLASSES+=		cf-paths
 
 SUBST_STAGE.paths=	pre-configure
 SUBST_FILES.paths=	../mailer.conf smrsh/smrsh.8 cf/cf/Makefile
@@ -54,10 +56,11 @@ SUBST_STAGE.cf-paths=	pre-build
 	cf/feature/msp.m4 cf/feature/smrsh.m4 cf/m4/proto.m4		\
 	cf/mailer/pop.m4 cf/mailer/usenet.m4 cf/ostype/a-ux.m4		\
 	cf/ostype/aix3.m4 cf/ostype/aix4.m4 cf/ostype/aix5.m4		\
-	cf/ostype/amdahl-uts.m4 cf/ostype/darwin.m4 cf/ostype/dgux.m4	\
-	cf/ostype/domainos.m4 cf/ostype/dragonfly.m4			\
-	cf/ostype/dynix3.2.m4 cf/ostype/freebsd4.m4			\
-	cf/ostype/freebsd5.m4 cf/ostype/freebsd6.m4 cf/ostype/hpux10.m4	\
+	cf/ostype/altos.m4 cf/ostype/amdahl-uts.m4 cf/ostype/bsd4.4.m4	\
+	cf/ostype/darwin.m4 cf/ostype/dgux.m4 cf/ostype/domainos.m4	\
+	cf/ostype/dragonfly.m4 cf/ostype/dynix3.2.m4			\
+	cf/ostype/freebsd4.m4 cf/ostype/freebsd5.m4			\
+	cf/ostype/freebsd6.m4 cf/ostype/hpux10.m4 cf/ostype/hpux9.m4	\
 	cf/ostype/irix4.m4 cf/ostype/irix5.m4 cf/ostype/irix6.m4	\
 	cf/ostype/isc4.1.m4 cf/ostype/maxion.m4 cf/ostype/nextstep.m4	\
 	cf/ostype/openbsd.m4 cf/ostype/ptx2.m4 cf/ostype/riscos4.5.m4	\
@@ -74,7 +77,7 @@ SUBST_SED.cf-paths+=	-e "s|/var/spool|${VARBASE}/spool|g"
 SUBST_SED.cf-paths+=	-e "s|/var/run|${VARBASE}/run|g"
 SUBST_SED.cf-paths+=	-e "s|/usr/libexec|${PREFIX}/libexec/sendmail|g"
 SUBST_SED.cf-paths+=	-e "s|/usr/lib|${PREFIX}/libexec/sendmail|g"
-SUBST_SED.cf-paths+=	-e "s|/system/volatile|${VARBASE}/run|g"
+SUBST_NOOP_OK.cf-paths=	yes # some files contain only /var
 
 REPLACE_PERL=		contrib/socketmapClient.pl contrib/socketmapServer.pl
 
@@ -101,6 +104,15 @@ post-patch: make-sendmail-siteconfig
 .endif
 .if !empty(PKG_OPTIONS:Msasl)
 	cat ${FILESDIR}/site.config.m4-sasl2 >>${SITECONFIG}
+.endif
+.if !empty(PKG_OPTIONS:Msendmail-ffr-badrcptshutdown)
+	cat ${FILESDIR}/site.config.m4-ffr_badrcptshutdown >>${SITECONFIG}
+.endif
+.if !empty(PKG_OPTIONS:Mblocklist)
+	cat ${FILESDIR}/site.config.m4-blocklistd >>${SITECONFIG}
+.endif
+.if !empty(PKG_OPTIONS:Msmtputf8)
+	cat ${FILESDIR}/site.config.m4-smtputf8 >>${SITECONFIG}
 .endif
 
 post-extract:

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.8 2025/08/29 11:04:36 adam Exp $
+
+BLAKE2s (easy_thumbnails-2.10.1.tar.gz) = f68e0b234d0d2f8b50111d6e37430d8c53e2088cb510d01b413941ab249ce194
+SHA512 (easy_thumbnails-2.10.1.tar.gz) = 925c2e73f7ba227cba07c57f0b359688401d9519553373e6d54b74f3adf1486eca84a17131bd23d8b1e73c5d7d71088f933918fd9ea890f4833a5712bd8e5ac8
+Size (easy_thumbnails-2.10.1.tar.gz) = 81446 bytes

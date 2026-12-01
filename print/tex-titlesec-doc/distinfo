@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2016/06/16 04:06:17 markd Exp $
+$NetBSD: distinfo,v 1.13 2025/05/10 23:55:00 markd Exp $
 
-SHA1 (tex-titlesec-40129/titlesec.doc.tar.xz) = f8fbc3327842bb9f9f0ced2e5a9ce437812030a4
-RMD160 (tex-titlesec-40129/titlesec.doc.tar.xz) = abb8d1cbcf32ad77ca4f73d65c600fc4eae98726
-SHA512 (tex-titlesec-40129/titlesec.doc.tar.xz) = eaa4591b21e1816859ec41ac5259075148a320542a497b6f0dc645e9d08c0043c4a1a7419671884c1aa44d8874bb52652cb1446958e453f6db39fed68c471d9b
-Size (tex-titlesec-40129/titlesec.doc.tar.xz) = 347456 bytes
+BLAKE2s (titlesec.doc.r73302.tar.xz) = faa92dff4477fb92319e1c97b6836fd03051c146e7a077de76c09b245edac02f
+SHA512 (titlesec.doc.r73302.tar.xz) = db06c719281a91056972b04572eb560e93829bd5d62ae98a98296a5cd612d953619c62b33063fbaac422ad42fa82c3050eebadb1843e60b28715c6f11335cc2c
+Size (titlesec.doc.r73302.tar.xz) = 683424 bytes

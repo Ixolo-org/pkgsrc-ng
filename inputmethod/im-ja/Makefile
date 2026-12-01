@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.49 2016/08/03 10:23:00 adam Exp $
+# $NetBSD: Makefile,v 1.105 2026/09/02 19:03:06 wiz Exp $
 #
 
 DISTNAME=	im-ja-1.5
-PKGREVISION=	46
+PKGREVISION=	99
 CATEGORIES=	inputmethod japanese
 MASTER_SITES=	http://im-ja.sourceforge.net/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://im-ja.sourceforge.net/
+HOMEPAGE=	https://im-ja.sourceforge.net/
 COMMENT=	Japanese input module for GTK2 and XIM server
 #LICENSE=	gnu-gpl-v2 AND gnu-lgpl-v2 # AND bsd?
 
@@ -20,14 +20,9 @@ GCONF_SCHEMAS+=	im-ja.schemas
 GTK2_IMMODULES=	yes
 
 CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR}
+CONFIGURE_ARGS+=	--disable-gnome
 
 .include "options.mk"
-
-SUBST_CLASSES+=		fixpkgcfg
-SUBST_STAGE.fixpkgcfg=	pre-configure
-SUBST_FILES.fixpkgcfg=	configure
-SUBST_SED.fixpkgcfg=	-e 's|libpanelapplet-2.0|libgnomeui-2.0 libpanelapplet-2.0|g'
-
 .include "../../devel/GConf/schemas.mk"
 .include "../../devel/libglade/buildlink3.mk"
 .include "../../devel/gettext-lib/buildlink3.mk"

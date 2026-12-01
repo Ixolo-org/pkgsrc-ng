@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.19 2016/08/03 10:22:15 adam Exp $
+# $NetBSD: Makefile,v 1.33 2026/09/02 19:02:46 wiz Exp $
 
 DISTNAME=	libpuzzle-0.11
-PKGREVISION=	15
+PKGREVISION=	28
 CATEGORIES=	graphics
 MASTER_SITES=	ftp://ftp.pureftpd.org/pub/pure-ftpd/misc/libpuzzle/releases/
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	imil@gcu.info
-HOMEPAGE=	http://libpuzzle.pureftpd.org/project/libpuzzle
+#HOMEPAGE=	http://libpuzzle.pureftpd.org/project/libpuzzle
 COMMENT=	Libpuzzle is designed to quickly find visually similar images
 LICENSE=	isc
 

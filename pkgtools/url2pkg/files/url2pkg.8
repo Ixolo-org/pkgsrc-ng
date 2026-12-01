@@ -1,10 +1,10 @@
-.\"	$NetBSD: url2pkg.8,v 1.11 2013/07/20 21:50:54 wiz Exp $
+.\"	$NetBSD: url2pkg.8,v 1.17 2024/09/17 17:18:13 rillig Exp $
 .\"
-.\" Copyright (c) 2001 The NetBSD Foundation, Inc.
+.\" Copyright (c) 2001, 2019 The NetBSD Foundation, Inc.
 .\" All rights reserved.
 .\"
 .\" This code is derived from software contributed to The NetBSD Foundation
-.\" by Emmanuel Dreyfus.
+.\" by Emmanuel Dreyfus and Roland Illig.
 .\"
 .\" Redistribution and use in source and binary forms, with or without
 .\" modification, are permitted provided that the following conditions
@@ -14,13 +14,6 @@
 .\" 2. Redistributions in binary form must reproduce the above copyright
 .\"    notice, this list of conditions and the following disclaimer in the
 .\"    documentation and/or other materials provided with the distribution.
-.\" 3. All advertising materials mentioning features or use of this software
-.\"    must display the following acknowledgement:
-.\" This product includes software developed by the NetBSD
-.\" Foundation, Inc. and its contributors.
-.\" 4. Neither the name of The NetBSD Foundation nor the names of its
-.\"    contributors may be used to endorse or promote products derived
-.\"    from this software without specific prior written permission.
 .\"
 .\" THIS SOFTWARE IS PROVIDED BY THE NETBSD FOUNDATION, INC. AND CONTRIBUTORS
 .\" ``AS IS'' AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED
@@ -34,7 +27,7 @@
 .\" ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 .\" POSSIBILITY OF SUCH DAMAGE.
 .\"
-.Dd May 29, 2013
+.Dd September 17, 2024
 .Dt URL2PKG 8
 .Os
 .Sh NAME
@@ -42,57 +35,29 @@
 .Nd Automatic pkgsrc package generator
 .Sh SYNOPSIS
 .Nm
-.Op Ar URL
+.Op Fl v|--verbose
+.Ar URL
 .Sh DESCRIPTION
 .Nm
 takes the
 .Ar URL
 to a package's distfile that should be turned into a package.
-The generated package includes a
-.Pa Makefile
-and a basic set of files to get the package going.
-Any customisations to get the package going need to be adjusted manually after
-.Nm
-has finished its job.
-.Pp
-.Nm
-is intended to help starting to create a package;
-it is not intended to fly on autopilot, though.
-.Pp
-The
-.Pa Makefile
-contains all the required variables, such as DISTNAME or MASTER_SITES,
-but some of them cannot be automatically set.
-Hence, the user's usual editor is invoked to edit the
+It fetches the distfile, extracts it, and by looking at the extracted files,
+fills in some variables in the package
 .Pa Makefile .
 .Pp
-After the
-.Pa Makefile
-is completed,
 .Nm
-fetches the archive, and computes its checksum via the
-.Ic make makesum
-target.
-Then, archive extraction is done, via the
-.Ic make extract
-target, and finally,
-.Nm
-attempts to detect if the software uses a
-.Ic configure
-script, and if it's from GNU
-.Ic autoconf .
+helps creating a package;
+it is not intended to fly on autopilot, though.
 .Pp
-If the user does not supply the
-.Ar URL
-on the command line, then
+For Perl and Python packages,
 .Nm
-will prompt for it.
+runs the package's configure phase with custom replacements for
+Module::Build, ExtUtils::MakeMaker, distutils and setuptools.
+Error messages from these packages or modules should be reported back to
+the author, as they indicate incomplete support.
 .Sh ENVIRONMENT
 .Bl -tag -width indent
-.It PKGEDITOR, EDITOR
-Editor used for
-.Pa Makefile
-edition.
 .It PKGMAINTAINER, REPLYTO
 Name used for the MAINTAINER field in the package
 .Pa Makefile .
@@ -100,17 +65,16 @@ Name used for the MAINTAINER field in the package
 .Sh EXAMPLES
 The following command will generate a template pkgsrc package
 for the software that can be found at
-.Lk http://www.example.com/bar/buz.tgz :
+.Lk https://www.example.org/download/buz-19.3.tar.gz :
 .Bd -literal
-url2pkg http://www.example.com/bar/buz.tgz
+url2pkg https://www.example.org/download/buz-19.3.tar.gz
 .Ed
 .Sh SEE ALSO
 .Xr pkgsrc 7
 .Sh AUTHORS
-.Nm
-was written by
-.An Roland Illig Aq Mt rillig@NetBSD.org ,
-enhancing the previous version by
-.An Hubert Feyrer Aq Mt hubertf@NetBSD.org .
-This man page was written by
-.An Emmanuel Dreyfus Aq Mt manu@NetBSD.org .
+.An Roland Illig Aq Mt rillig@NetBSD.org
+wrote the current version.
+.An Hubert Feyrer Aq Mt hubertf@NetBSD.org
+wrote the initial version.
+.An Emmanuel Dreyfus Aq Mt manu@NetBSD.org
+initially wrote this man page.

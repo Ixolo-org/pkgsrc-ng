@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2026/02/28 02:08:52 ryoon Exp $
+
+BLAKE2s (flatbuffers-25.12.19-2026-02-06-03fffb2.tar.gz) = 86ba9771dfaa6bace620af960f8de01741ff212091d3a600b6c0990f5d445d68
+SHA512 (flatbuffers-25.12.19-2026-02-06-03fffb2.tar.gz) = 61d71f830a249d16e5d9e3d7ffde40b123bddc3824c3431aeedc3c19eb9913ca5c6ae4d509a65824242b50b363037cd9d5b084170e4719d8b24762c13be054c4
+Size (flatbuffers-25.12.19-2026-02-06-03fffb2.tar.gz) = 2375289 bytes

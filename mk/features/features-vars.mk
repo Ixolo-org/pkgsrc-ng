@@ -1,4 +1,4 @@
-# $NetBSD: features-vars.mk,v 1.23 2014/07/17 13:07:14 ryoon Exp $
+# $NetBSD: features-vars.mk,v 1.29 2025/04/21 15:57:34 wiz Exp $
 #
 # The platforms that are supported by pkgsrc differ in the amount of
 # functions they provide in the C library (libc). Functions that are
@@ -29,7 +29,7 @@
 #	#include <err.h>
 #	#endif
 #
-# === Package-settable variables ===
+# Package-settable variables:
 #
 # USE_FEATURES
 #	Lists the system features required by the package.
@@ -46,12 +46,14 @@
 #	* glob
 #	* regcomp
 #	* snprintf, vsnprintf
+#	* strndup
+#	* strnlen
 #	* utimes
 #	* nbcompat: All of the above.
 #
 #	Default value: undefined
 #
-# === Variables defined by this file ===
+# System-defined variables:
 #
 # MISSING_FEATURES
 #	The features listed in USE_FEATURES that are missing on the
@@ -60,13 +62,14 @@
 #
 # Keywords: feature features asprintf vasprintf cdefs err errx warn warnx
 # Keywords: fts fts_open fts_read fts_set fts_close getopt_long
-# Keywords: getprogname setprogname glob regcomp setenv snprintf vsnprintf
-# Keywords: utimes libnbcompat nbcompat
+# Keywords: getprogname setprogname glob regcomp setenv snprintf strnlen
+# Keywords: vsnprintf utimes libnbcompat nbcompat
 
 _VARGROUPS+=		features
 _USER_VARS.features=	# none
 _PKG_VARS.features=	USE_FEATURES
 _SYS_VARS.features=	MISSING_FEATURES
+_SORTED_VARS.features=	*S
 
 MISSING_FEATURES=	# empty
 USE_FEATURES?=		# none
@@ -177,14 +180,6 @@ MISSING_FEATURES+=	${_feature_}
 .  if !empty(USE_FEATURES:M${_feature_})
 .    if ${OPSYS} == "IRIX" || !empty(MACHINE_PLATFORM:MHPUX-11.11-hppa) \
 	|| ${OS_VARIANT} == "SCOOSR5"
-MISSING_FEATURES+=	${_feature_}
-.    endif
-.  endif
-.endfor
-
-.for _feature_ in utimes
-.  if !empty(USE_FEATURES:M${_feature_})
-.    if ${OPSYS} == "Interix"
 MISSING_FEATURES+=	${_feature_}
 .    endif
 .  endif

@@ -1,0 +1,20 @@
+@comment $NetBSD: PLIST,v 1.5 2026/02/03 15:05:45 taca Exp $
+${GEM_HOME}/cache/${GEM_NAME}.gem
+${GEM_LIBDIR}/CHANGELOG.md
+${GEM_LIBDIR}/LICENSE
+${GEM_LIBDIR}/README.md
+${GEM_LIBDIR}/lib/cucumber/wire.rb
+${GEM_LIBDIR}/lib/cucumber/wire/add_hooks_filter.rb
+${GEM_LIBDIR}/lib/cucumber/wire/configuration.rb
+${GEM_LIBDIR}/lib/cucumber/wire/connection.rb
+${GEM_LIBDIR}/lib/cucumber/wire/connections.rb
+${GEM_LIBDIR}/lib/cucumber/wire/data_packet.rb
+${GEM_LIBDIR}/lib/cucumber/wire/exception.rb
+${GEM_LIBDIR}/lib/cucumber/wire/plugin.rb
+${GEM_LIBDIR}/lib/cucumber/wire/protocol.rb
+${GEM_LIBDIR}/lib/cucumber/wire/protocol/requests.rb
+${GEM_LIBDIR}/lib/cucumber/wire/request_handler.rb
+${GEM_LIBDIR}/lib/cucumber/wire/snippet.rb
+${GEM_LIBDIR}/lib/cucumber/wire/step_argument.rb
+${GEM_LIBDIR}/lib/cucumber/wire/step_definition.rb
+${GEM_HOME}/specifications/${GEM_NAME}.gemspec

@@ -1,15 +1,13 @@
-# $NetBSD: Makefile,v 1.20 2012/10/06 11:54:33 asau Exp $
+# $NetBSD: Makefile,v 1.23 2021/04/21 15:41:52 wiz Exp $
 
 DISTNAME=	civctp-demo-10251999
 PKGNAME=	civctp-demo-19991025
 PKGREVISION=	1
 CATEGORIES=	games x11
-MASTER_SITES=	ftp://ftp.linuxgames.com/loki/demos/civctp/ \
-		ftp://download.linuxlords.com/pub/demos/civctp/ \
-		ftp://ftp.linux.tucows.com/pub/Loki/demos/civctp/
+#MASTER_SITES+=	ftp://ftp.linux.tucows.com/pub/Loki/demos/civctp/
 
 MAINTAINER=	abs@NetBSD.org
-HOMEPAGE=	http://www.lokigames.com/products/civctp/
+HOMEPAGE=	https://www.lokigames.com/products/civctp/
 COMMENT=	Civilization: Call to Power - graphical strategy (linux demo)
 
 # Someone needs to look at alpha, powerpc and sparc compat_linux

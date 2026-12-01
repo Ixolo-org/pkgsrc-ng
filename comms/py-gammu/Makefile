@@ -1,20 +1,19 @@
-# $NetBSD: Makefile,v 1.12 2016/07/09 13:03:34 wiz Exp $
+# $NetBSD: Makefile,v 1.24 2026/08/21 11:53:47 adam Exp $
 
-DISTNAME=	python-gammu-2.5
-PKGNAME=	${PYPKGPREFIX}-${DISTNAME:S/python-//}
-MASTER_SITES=	http://dl.cihar.com/python-gammu/
-CATEGORIES=	comms
+DISTNAME=	python_gammu-3.4.1
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME:S/python_//}
+MASTER_SITES=	${MASTER_SITE_PYPI:=p/python-gammu/}
+CATEGORIES=	comms python
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://wammu.eu/gammu/
+HOMEPAGE=	https://wammu.eu/gammu/
 COMMENT=	Python bindings for gammu
 LICENSE=	gnu-gpl-v2
 
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+
 USE_TOOLS+=	pkg-config
 
-# UnicodeDecodeError: 'ascii' codec can't decode byte 0xc4 in position 1648: ordinal not in range(128)
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35
-
-.include "../../lang/python/egg.mk"
 .include "../../comms/gammu/buildlink3.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,4 +1,4 @@
-@comment $NetBSD: PLIST,v 1.36 2015/07/08 17:49:50 wiz Exp $
+@comment $NetBSD: PLIST,v 1.38 2025/04/21 21:48:47 wiz Exp $
 lib/pkgconfig/QtCLucene.pc
 lib/pkgconfig/QtDesigner.pc
 lib/pkgconfig/QtDesignerComponents.pc
@@ -19,7 +19,7 @@ qt4/bin/qhelpgenerator
 qt4/bin/qmake
 qt4/bin/qmlviewer
 qt4/bin/qt3to4
-${PLIST.unix}qt4/bin/qtconfig
+${PLIST.notdarwin}qt4/bin/qtconfig
 qt4/bin/qttracereplay
 qt4/bin/xmlpatterns
 qt4/bin/xmlpatternsvalidator
@@ -371,8 +371,6 @@ qt4/mkspecs/hpuxi-g++-64/qmake.conf
 qt4/mkspecs/hpuxi-g++-64/qplatformdefs.h
 qt4/mkspecs/hurd-g++/qmake.conf
 qt4/mkspecs/hurd-g++/qplatformdefs.h
-qt4/mkspecs/interix-g++/qmake.conf
-qt4/mkspecs/interix-g++/qplatformdefs.h
 qt4/mkspecs/irix-cc-64/qmake.conf
 qt4/mkspecs/irix-cc-64/qplatformdefs.h
 qt4/mkspecs/irix-cc/qmake.conf

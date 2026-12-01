@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.10 2012/10/04 09:19:18 asau Exp $
+# $NetBSD: Makefile,v 1.13 2024/08/22 17:05:58 gdt Exp $
 #
 
 DISTNAME=		gpsutils-0.4.0
 CATEGORIES=		geography
-MASTER_SITES=		http://wombat.ie/gps/
+#MASTER_SITES=		http://wombat.ie/gps/
 
-MAINTAINER=		hdp@cs.nmsu.edu
-HOMEPAGE=		http://wombat.ie/gps/
+MAINTAINER=		pkgsrc-users@NetBSD.org
+#HOMEPAGE=		http://wombat.ie/gps/
 COMMENT=		Capture and convert data from a Garmin GPS receiver
 
 WRKSRC=			${WRKDIR}/gpsutils-0.4.0/src

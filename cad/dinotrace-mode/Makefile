@@ -1,19 +1,24 @@
-# $NetBSD: Makefile,v 1.13 2013/06/01 14:05:13 shattered Exp $
+# $NetBSD: Makefile,v 1.21 2026/08/26 14:37:04 wiz Exp $
 #
 
-DISTNAME=	dinotrace-9.4c
-PKGNAME=	${EMACS_PKGNAME_PREFIX}dinotrace-mode-9.4c
+VERSION=	9.4f
+DISTNAME=	dinotrace-${VERSION}
+PKGREVISION=	3
+PKGNAME=	${EMACS_PKGNAME_PREFIX}dinotrace-mode-${VERSION}
 CATEGORIES=	cad editors
-MASTER_SITES=	http://www.veripool.org/ftp/
-EXTRACT_SUFX=	.tgz
+MASTER_SITES=	${MASTER_SITE_GITHUB:=veripool/}
+GITHUB_PROJECT=	dinotrace
+GITHUB_TAG=	v${VERSION}
 
-MAINTAINER=	dmcmahill@NetBSD.org
-HOMEPAGE=	http://www.veripool.org/dinotrace/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://github.com/veripool/dinotrace/blob/master/README.rst
 COMMENT=	Emacs major mode for dinotrace
-
 LICENSE=	gnu-gpl-v3
 
 DEPENDS+=	${EMACS_PKGNAME_PREFIX}verilog-mode>=3.13:../../cad/verilog-mode
+
+# failed to build with emacs28; needs athena widgets which are not enabled by default
+EMACS_VERSIONS_ACCEPTED=	emacs26 emacs29
 
 .include "../../mk/bsd.prefs.mk"
 .include "../../editors/emacs/modules.mk"
@@ -24,11 +29,15 @@ EMACS=	emacs
 EMACS=	xemacs
 .endif
 
-SRCS=	dinotrace.el sim-log.el
+SRCS=	dinotrace.el sim-log.el lucid.el
+
+pre-build:
+	${CP} ${PKGDIR}/files/lucid.el ${WRKSRC}/lisp/
 
 do-build:
 	for f in ${SRCS}; do						\
 		${EMACS} --no-init-file --no-site-file -batch		\
+	        --directory ${WRKSRC}/lisp/      \
 		-f batch-byte-compile ${WRKSRC}/lisp/$$f;		\
 	done
 

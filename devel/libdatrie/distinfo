@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.8 2015/11/03 03:27:39 agc Exp $
+$NetBSD: distinfo,v 1.17 2025/11/30 12:03:11 adam Exp $
 
-SHA1 (libdatrie-0.2.8.tar.xz) = cf064f97ef10ee297c15e45463fab87cc6fad0dc
-RMD160 (libdatrie-0.2.8.tar.xz) = b03871d76916b139d629d0f12fc484ef57e1aa3f
-SHA512 (libdatrie-0.2.8.tar.xz) = 6c561475b73e31e09316891fcdb3bed4501661e4d258ced523b5df54d6fe8014cf0c023caf0ac28b3732d65741973f8661b36235ee6ea71712cb08674d89f821
-Size (libdatrie-0.2.8.tar.xz) = 286428 bytes
+BLAKE2s (libdatrie-0.2.14.tar.xz) = 594f22f79986c7ac233fc07aae9efed93bf567dd255a3b5aee35bba2577192e0
+SHA512 (libdatrie-0.2.14.tar.xz) = c5df387a1c9b5fae65eff69102651f4f054d873194d97faa8e329282353156fa4fb41a1ea771b24ade3f0ad2a548d85d7950a4aa6ed4e5c356bc504720e792d1
+Size (libdatrie-0.2.14.tar.xz) = 325696 bytes

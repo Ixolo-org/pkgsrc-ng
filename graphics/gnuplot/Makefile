@@ -1,45 +1,38 @@
-# $NetBSD: Makefile,v 1.109 2016/08/03 10:22:53 adam Exp $
+# $NetBSD: Makefile,v 1.210 2026/09/02 19:02:38 wiz Exp $
 
-DISTNAME=	gnuplot-5.0.4
-API_VERSION=	${PKGVERSION_NOREV:C/([0-9])\.([0-9])\.([0-9])/\1.\2/}
+DISTNAME=	gnuplot-6.0.5
 CATEGORIES+=	graphics
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=gnuplot/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://gnuplot.sourceforge.net/
+HOMEPAGE=	https://gnuplot.sourceforge.net/
 COMMENT=	Portable interactive, function plotting utility
 PKGREVISION=	1
 #LICENSE=	gnuplot + BSD
 
-CONFLICTS+=		gnuplot-nox11-[0-9]*
+API_VERSION=	${PKGVERSION_NOREV:C/([0-9])\.([0-9])\.([0-9])+/\1.\2/}
 
-PATCHDIR=		${.CURDIR}/../../graphics/gnuplot/patches
-DISTINFO_FILE=		${.CURDIR}/../../graphics/gnuplot/distinfo
+CONFLICTS+=		gnuplot-nox11-[0-9]*
 
 USE_LANGUAGES=		c
 USE_TOOLS+=		makeinfo pkg-config gmake
 GNU_CONFIGURE=		yes
-#CONFIGURE_ARGS+=	--enable-history-file
 CONFIGURE_ARGS+=	--without-latex
-CONFIGURE_ARGS+=	--without-tutorial
 CONFIGURE_ARGS+=	ac_cv_prog_EMACS=
 INFO_FILES=		yes
-
-CONFIGURE_ARGS+=	--with-readline=bsd
-.include "../../mk/readline.buildlink3.mk"
-.include "../../mk/curses.buildlink3.mk"
+TEST_TARGET=		check
 
 PLIST_SUBST+=		API_VERSION=${API_VERSION}
-LDFLAGS.SunOS+=		-liconv
-
-# Make this available to patch-ah so the font path can include pkgsrc fonts.
-SUBST_CLASSES+=		fontpath
-SUBST_STAGE.fontpath=	pre-configure
-SUBST_MESSAGE.fontpath=	Fixing font path.
-SUBST_FILES.fontpath=	src/variable.c
-SUBST_SED.fontpath=	-e 's,@PKGSRC_PREFIX@,"${PREFIX}",'
 
 .include "options.mk"
 
+.include "../../mk/readline.buildlink3.mk"
+.if   ${READLINE_TYPE} == "editline"
+CONFIGURE_ARGS+=	--with-readline=bsd
+.elif ${READLINE_TYPE} == "readline"
+CONFIGURE_ARGS+=	--with-readline=gnu
+.endif
+
 .include "../../converters/libiconv/buildlink3.mk"
+.include "../../mk/curses.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

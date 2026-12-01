@@ -1,7 +1,7 @@
-$NetBSD: distinfo,v 1.6 2016/01/31 05:49:47 mef Exp $
+$NetBSD: distinfo,v 1.12 2021/10/26 11:17:33 nia Exp $
 
-SHA1 (Net-SSH-Perl-1.42.tar.gz) = 3aa6c110e06be7c2b6da3881fe8ad7b60459c9e2
-RMD160 (Net-SSH-Perl-1.42.tar.gz) = 4d778b2047640b286143e99e37259508e0996554
-SHA512 (Net-SSH-Perl-1.42.tar.gz) = 67275e99890948376c7f6feb5be1979f45b5fda2afe440108b3819db192fd41b43e9ee94e7e643671384b37972842f40ce3519cbeef98b6ee796a68e4bfe20dd
-Size (Net-SSH-Perl-1.42.tar.gz) = 120783 bytes
+BLAKE2s (Net-SSH-Perl-2.14.tar.gz) = 6bfd70f50faf83c795a71015fc36bb3887a46f6a1cfef0b602e0972c6af287ae
+SHA512 (Net-SSH-Perl-2.14.tar.gz) = 49fee3e7969260a97453adfdac7ed3852130a7404ca5016f6d16549e478b8f2808f47c5801f2dbf991cfb33b5f2653d55360ba938d9b36016620a46e1ffea879
+Size (Net-SSH-Perl-2.14.tar.gz) = 256963 bytes
 SHA1 (patch-aa) = d85b70f5f4d4ccb55aabef6671171bf64c6fcdb9
+SHA1 (patch-lib_Net_SSH_Perl_Kex.pm) = ebd933b7ee9510a8182083da97ef38433ee61102

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.69 2016/09/18 23:30:38 mef Exp $
+$NetBSD: distinfo,v 1.114 2026/07/12 20:01:44 wiz Exp $
 
-SHA1 (DateTime-TimeZone-2.03.tar.gz) = 7f9df43c9f21d585692d79ecd88c1d10746f74e9
-RMD160 (DateTime-TimeZone-2.03.tar.gz) = cbe0bf8aa1346b97f9feb3371d86e11712d7974c
-SHA512 (DateTime-TimeZone-2.03.tar.gz) = cbc06437edc6f1815b3d6fd35726f530f69eea4edf3a9a5f55aa455fba379d946e0cbd4b7a77b1ff0513a8ed38d54763fa4823b6c956593d60285991410a18bc
-Size (DateTime-TimeZone-2.03.tar.gz) = 930868 bytes
+BLAKE2s (DateTime-TimeZone-2.69.tar.gz) = 469287b0e579f3dc0b10c4ddad4bf8473bc3c07ecc64951494392c0761e8ddbf
+SHA512 (DateTime-TimeZone-2.69.tar.gz) = 8e5f0f9de424fa286338b9843caadfab1f92dfdca96c736e00e4695d14230c510b5ffedbbd02178f827d973cb2c38a0d68d8f6cb71f5c8b3582bd20b7a042eaf
+Size (DateTime-TimeZone-2.69.tar.gz) = 937909 bytes

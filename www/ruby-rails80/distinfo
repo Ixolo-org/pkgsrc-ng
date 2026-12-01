@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2026/07/30 15:23:11 taca Exp $
+
+BLAKE2s (rails-8.0.5.1.gem) = 96e5556fd261a5de15f621a97a05e1da1bab7bc20567fc0224b77749dd97e04c
+SHA512 (rails-8.0.5.1.gem) = b21fdf55580168e703e3a5039404cff4103a5b2b9878ce4c95f2c05013a220f48e8150da252f66bd2976ab6b5ea7e56ce0f113ae0b26c1917e456bb2a90ed59d
+Size (rails-8.0.5.1.gem) = 7168 bytes

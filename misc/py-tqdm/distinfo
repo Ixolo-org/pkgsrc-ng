@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.53 2026/08/11 05:26:44 adam Exp $
+
+BLAKE2s (tqdm-4.70.0.tar.gz) = b8fc42c0ff99324e9cdb048f99ccf6c5d84f0643a017bbc10b5ddb1ec9c59ccd
+SHA512 (tqdm-4.70.0.tar.gz) = 34f9cde7df0c9c914769c9254800ddf8668ca04a31316752253056a9cbbde9b0ae104517be51259e0220c7a1beb81587f9d91e920841fe7ecd8600c3e3570b51
+Size (tqdm-4.70.0.tar.gz) = 795438 bytes

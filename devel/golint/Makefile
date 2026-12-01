@@ -1,20 +1,20 @@
-# $NetBSD: Makefile,v 1.4 2016/09/10 19:47:20 bsiegert Exp $
+# $NetBSD: Makefile,v 1.98.2.2 2026/11/11 20:31:58 maya Exp $
 
-DISTNAME=		golint-20151230
-PKGREVISION=		3
+DISTNAME=		golint-20200301
+PKGREVISION=		70
 CATEGORIES=		devel
 MASTER_SITES=		${MASTER_SITE_GITHUB:=golang/}
 GITHUB_PROJECT=		lint
-GITHUB_TAG=		32a8716
+GITHUB_TAG=		738671d3881b9731cc63024d5d88cf28db875626
 
 MAINTAINER=		bsiegert@NetBSD.org
 HOMEPAGE=		https://golang.org/
 COMMENT=		Linter for Go source files
 LICENSE=		modified-bsd
 
-GO_SRCPATH=		github.com/golang/lint
-GO_DIST_BASE=		${GITHUB_PROJECT}-${GITHUB_TAG}*
+.include "go-modules.mk"
 
-.include "../../lang/go/go-package.mk"
-.include "../../devel/go-tools/buildlink3.mk"
+GO_BUILD_PATTERN=	./golint
+
+.include "../../lang/go/go-module.mk"
 .include "../../mk/bsd.pkg.mk"

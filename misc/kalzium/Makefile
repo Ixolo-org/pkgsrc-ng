@@ -1,19 +1,28 @@
-# $NetBSD: Makefile,v 1.31 2016/03/05 11:28:54 jperkin Exp $
+# $NetBSD: Makefile,v 1.104 2026/09/06 11:02:58 markd Exp $
 
-DISTNAME=	kalzium-15.12.0
-PKGREVISION=	1
+DISTNAME=	kalzium-${KAPPSVER}
 CATEGORIES=	misc
+
+HOMEPAGE=	https://kde.org/applications/education/kalzium/
 COMMENT=	Periodic table of elements
-MASTER_SITES=	${MASTER_SITE_KDE:=applications/15.12.0/src/}
+LICENSE=	gnu-lgpl-v2 AND gnu-gpl-v2 AND gnu-fdl-v1.2
 
-.include "../../meta-pkgs/kde4/Makefile.kde4"
+.include "../../meta-pkgs/kde/applications.mk"
 
-.include "../../meta-pkgs/kde4/kde4.mk"
+TOOL_DEPENDS+=	kf6-kdoctools>=5.19.0:../../devel/kf6-kdoctools
 
+USE_TOOLS+=	msgmerge pkg-config
+
+.include "../../devel/kf6-kio/buildlink3.mk"
+.include "../../devel/qt6-qt5compat/buildlink3.mk"
 .include "../../graphics/hicolor-icon-theme/buildlink3.mk"
-#BUILDLINK_API_DEPENDS.eigen2+=  eigen2>=2.0.3
+.include "../../graphics/kf6-kplotting/buildlink3.mk"
+.include "../../lang/python/tool.mk"
+.include "../../lang/qt6-qtscxml/buildlink3.mk"
 .include "../../math/eigen3/buildlink3.mk"
+.include "../../misc/kf6-kunitconversion/buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
-.include "../../x11/kdelibs4/buildlink3.mk"
-
+.include "../../x11/kf6-kwidgetsaddons/buildlink3.mk"
+.include "../../x11/kf6-kxmlgui/buildlink3.mk"
+.include "../../x11/qt6-qtbase/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

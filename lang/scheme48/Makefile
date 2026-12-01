@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.42 2015/11/14 14:14:46 leot Exp $
+# $NetBSD: Makefile,v 1.44 2026/01/25 23:12:38 gdt Exp $
 
 DISTNAME=		scheme48-1.9.2
 CATEGORIES=		lang
@@ -7,6 +7,7 @@ EXTRACT_SUFX=		.tgz
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
 HOMEPAGE=		http://s48.org/
+#HOMEPAGE+=		https://codeberg.org/s48/scheme48
 COMMENT=		The Scheme Underground implementation of R5RS
 LICENSE=		modified-bsd
 
@@ -31,7 +32,7 @@ REPLACE_FILES.scheme=	build/scheme48-config.in
 .include "../../mk/bsd.prefs.mk"
 .if ${OPSYS} == "FreeBSD" || ${OPSYS} == "DragonFly"
 SUBST_CLASSES+=		pthr
-SUBST_STAGE.pthr=	post-patch
+SUBST_STAGE.pthr=	pre-configure
 SUBST_FILES.pthr=	configure
 SUBST_MESSAGE.pthr=	Hardcoding -pthread in CFLAGS and LDFLAGS
 SUBST_SED.pthr=		-e 's,pthreads_done=\"no\",pthreads_done=\"yes\"; CFLAGS=\"$$CFLAGS -pthread\"; LDFLAGS=\"$$LDFLAGS -pthread\",'

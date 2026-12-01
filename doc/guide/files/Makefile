@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.17 2016/06/11 18:14:42 rillig Exp $
+# $NetBSD: Makefile,v 1.23 2025/04/17 22:00:11 wiz Exp $
 
 WEB_PREFIX?=		${.CURDIR}/../htdocs
 DBX_XML_CATALOG?=	${SGML_PREFIX}/docbook/4.5/catalog.xml
@@ -15,7 +15,6 @@ SRCS+=	bulk.xml
 SRCS+=	creating.xml
 SRCS+=	components.xml
 SRCS+=	configuring.xml
-SRCS+=	debug.xml
 SRCS+=	devfaq.xml
 SRCS+=	editing.xml
 SRCS+=	examples.xml
@@ -24,6 +23,10 @@ SRCS+=	files.xml
 SRCS+=	fixes.xml
 SRCS+=	ftp-layout.xml
 SRCS+=	getting.xml
+SRCS+=	hardening.xml
+SRCS+=	help-devel.xml
+SRCS+=	help-topics.xml
+SRCS+=	help-user.xml
 SRCS+=	infr.design.xml
 SRCS+=	introduction.xml
 SRCS+=	logs.xml
@@ -32,6 +35,7 @@ SRCS+=	options.xml
 SRCS+=	pkginstall.xml
 SRCS+=	platforms.xml
 SRCS+=	plist.xml
+SRCS+=	policies.xml
 SRCS+=	porting.xml
 SRCS+=	regression.xml
 SRCS+=	submit.xml
@@ -56,5 +60,6 @@ all:	# doing this as depends doesn't work
 
 netbsd.pdf: pdf
 netbsd.txt: ascii
+netbsd.epub: epub
 
 .include "${WEB_PREFIX}/share/mk/doc.docbook.mk"

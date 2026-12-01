@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.45 2016/03/05 11:28:09 jperkin Exp $
+# $NetBSD: Makefile,v 1.100 2026/09/02 19:01:11 wiz Exp $
 
-DISTNAME=	Unreal3.2.10.5
-PKGNAME=	${DISTNAME:tl:S/l/lircd-/1}
-PKGREVISION=	2
+DISTNAME=	unrealircd-5.2.4
+PKGREVISION=	17
 CATEGORIES=	chat
-MASTER_SITES=	http://unrealircd.org/downloads/
+MASTER_SITES=	https://www.unrealircd.org/downloads/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.unrealircd.org/
+HOMEPAGE=	https://www.unrealircd.org/
 COMMENT=	Advanced IRC server with IPv6 and SSL support
 LICENSE=	gnu-gpl-v2
 
@@ -16,29 +15,53 @@ CONFLICTS+=	ircu-[0-9]*
 GNU_CONFIGURE=	YES
 USE_TOOLS+=	gmake gunzip pkg-config
 
-CHECK_PORTABILITY_SKIP=	update
-
 .include "options.mk"
 
+SUBST_CLASSES+=		argon2
+SUBST_STAGE.argon2=	pre-configure
+SUBST_MESSAGE.argon2=	Fixing Argon2 version number
+SUBST_FILES.argon2+=	configure
+SUBST_SED.argon2+=	-e 's|0~20161029|ZERO|g'
+
+PKG_SYSCONFSUBDIR=	unrealircd
+
+# Quoth ./configure,
+# "noone knows if disabling dynamic linking actually does anything or not".
+# Also needed to configure non-interactively.
+CONFIGURE_ARGS+=	--enable-dynamic-linking
+
+CONFIGURE_ARGS+=	--enable-ssl=${BUILDLINK_PREFIX.openssl}
+
 CONFIGURE_ARGS+=	--with-system-cares
-CONFIGURE_ARGS+=	--with-system-tre
+CONFIGURE_ARGS+=	--with-system-pcre2
 
-CONFIGURE_ARGS+=	--with-dpath=${UIRCD_HOME}
-CONFIGURE_ARGS+=	--with-spath=${PREFIX}/sbin/ircd
 CONFIGURE_ARGS+=	--with-permissions=0660
+CONFIGURE_ARGS+=	--with-datadir=${PREFIX}/unrealircd/data
+CONFIGURE_ARGS+=	--with-cachedir=${PREFIX}/unrealircd/cache
+CONFIGURE_ARGS+=	--with-logdir=${PREFIX}/unrealircd/logs
+CONFIGURE_ARGS+=	--with-tmpdir=${PREFIX}/unrealircd/tmp
+CONFIGURE_ARGS+=	--with-pidfile=${PREFIX}/unrealircd/ircd.pid
+CONFIGURE_ARGS+=	--with-scriptdir=${PREFIX}/unrealircd/scripts
+CONFIGURE_ARGS+=	--with-bindir=${PREFIX}/bin
+CONFIGURE_ARGS+=	--with-modulesdir=${PREFIX}/lib/unrealircd/modules
+CONFIGURE_ARGS+=	--with-docdir=${PREFIX}/share/doc/unrealircd
+CONFIGURE_ARGS+=	--with-confdir=${PKG_SYSCONFDIR}
 
-CONFIGURE_ARGS+=	--with-listen=${UIRCD_LISTEN:Q}
-CONFIGURE_ARGS+=	--with-sendq=${UIRCD_SENDQ:Q}
-CONFIGURE_ARGS+=	--with-bufferpool=${UIRCD_BUFFER:Q}
-CONFIGURE_ARGS+=	--with-fd-setsize=${UIRCD_FDSIZE:Q}
+OWN_DIRS_PERMS+=	${PREFIX}/unrealircd ${UIRCD_USER} ${UIRCD_GROUP} 0755
+OWN_DIRS_PERMS+=	${PREFIX}/unrealircd/data ${UIRCD_USER} ${UIRCD_GROUP} 0700
+OWN_DIRS_PERMS+=	${PREFIX}/unrealircd/cache ${UIRCD_USER} ${UIRCD_GROUP} 0700
+OWN_DIRS_PERMS+=	${PREFIX}/unrealircd/logs ${UIRCD_USER} ${UIRCD_GROUP} 0700
+OWN_DIRS_PERMS+=	${PREFIX}/unrealircd/tmp ${UIRCD_USER} ${UIRCD_GROUP} 0700
+
 CONFIGURE_ARGS+=	--with-nick-history=${UIRCD_NICKHIST:Q}
 
-IRCD_DOCS=	${PREFIX}/share/doc/unrealircd
-IRCD_SHARE=	${PREFIX}/share/unrealircd
+CONFIGURE_ENV.SunOS+=	ac_cv_func_epoll_create=no
+CONFIGURE_ENV.SunOS+=	ac_cv_func_epoll_ctl=no
+CONFIGURE_ENV.SunOS+=	ac_cv_func_epoll_wait=no
+
 IRCD_EG=	${PREFIX}/share/examples/unrealircd
 
-BUILD_DEFS+=	UIRCD_SENDQ UIRCD_LISTEN UIRCD_BUFFER UIRCD_HOST
-BUILD_DEFS+=	UIRCD_HOME UIRCD_NICKHIST UIRCD_FDSIZE VARBASE
+BUILD_DEFS+=	UIRCD_NICKHIST VARBASE
 
 PTHREAD_OPTS+=	require
 
@@ -47,21 +70,9 @@ PTHREAD_OPTS+=	require
 # The defaults for most of these here are from the standard Conf
 # script supplied with the UnrealIRCd package.
 #
-UIRCD_SENDQ?=		3000000
-UIRCD_LISTEN?=		5
-UIRCD_BUFFER?=		18
 UIRCD_NICKHIST?=	2000
-UIRCD_FDSIZE?=		1024
 UIRCD_USER?=		uircd
 UIRCD_GROUP?=		uircd
-UIRCD_HOST?=		localhost
-UIRCD_HOME?=		${VARBASE}/unrealircd
-
-DOC_FILES=		doc/Authors doc/coding-guidelines doc/tao.of.irc LICENSE
-
-CONF_FILES_PERMS=	${IRCD_EG}/example.conf \
-			${UIRCD_HOME}/unrealircd.conf \
-			${UIRCD_USER} ${UIRCD_GROUP} 0660
 
 PKG_USERS_VARS+=	UIRCD_USER
 PKG_GROUPS_VARS+=	UIRCD_GROUP
@@ -70,56 +81,62 @@ PKG_GROUPS=		${UIRCD_GROUP}
 PKG_USERS=		${UIRCD_USER}:${UIRCD_GROUP}
 
 PKG_GECOS.${UIRCD_USER}=	UnrealIRCD user
-PKG_HOME.${UIRCD_USER}=		${UIRCD_HOME}
 
 RCD_SCRIPTS=	unrealircd
 
-FILES_SUBST+=	UIRCD_HOME=${UIRCD_HOME}
 FILES_SUBST+=	UIRCD_USER=${UIRCD_USER}
 FILES_SUBST+=	UIRCD_GROUP=${UIRCD_GROUP}
-
-SUBST_CLASSES+=		homedir
-SUBST_STAGE.homedir=	post-patch
-SUBST_FILES.homedir=	doc/example.conf
-SUBST_SED.homedir=	-e "s|src/modules|${IRCD_SHARE}/modules|g"
-SUBST_SED.homedir+=	-e "s|include \"|include \"${IRCD_SHARE}/|g"
-SUBST_MESSAGE.homedir=	Fixing home directory of the IRC server.
-
-.if !empty(PKG_OPTIONS:Munrealircd-chroot)
-SUBST_CLASSES+=		chroot
-SUBST_STAGE.chroot=	pre-install
-SUBST_FILES.chroot=	${WRKDIR}/unrealircd
-SUBST_SED.chroot=	-e "s|unrealircd_user=|\#unrealircd_user=|g"
-SUBST_SED.chroot+=	-e "s|unrealircd_group=|\#unrealircd_group=|g"
-SUBST_MESSAGE.chroot=	Fixing chroot installation.
-.endif
-
-OWN_DIRS_PERMS+=	${UIRCD_HOME}     ${UIRCD_USER} ${UIRCD_GROUP} 0770
-OWN_DIRS_PERMS+=	${UIRCD_HOME}/tmp ${UIRCD_USER} ${UIRCD_GROUP} 0770
-INSTALLATION_DIRS=	sbin ${IRCD_DOCS} ${IRCD_EG} ${IRCD_SHARE}/aliases \
-			${IRCD_SHARE}/modules
 
 CFLAGS.Darwin+=	-DUSE_LOCALE
 CFLAGS.SunOS+=	-DUSE_LOCALE
 
-.include "../../net/libcares/buildlink3.mk"
-.include "../../mk/pthread.buildlink3.mk"
-.include "../../devel/tre/buildlink3.mk"
+INSTALLATION_DIRS+=	bin
+INSTALLATION_DIRS+=	unrealircd/scripts
+INSTALLATION_DIRS+=	lib/unrealircd/modules
+INSTALLATION_DIRS+=	lib/unrealircd/modules/usermodes
+INSTALLATION_DIRS+=	lib/unrealircd/modules/chanmodes
+INSTALLATION_DIRS+=	lib/unrealircd/modules/snomasks
+INSTALLATION_DIRS+=	lib/unrealircd/modules/extbans
+INSTALLATION_DIRS+=	lib/unrealircd/modules/third
+INSTALLATION_DIRS+=	share/doc/unrealircd
+INSTALLATION_DIRS+=	${IRCD_EG}
+INSTALLATION_DIRS+=	${IRCD_EG}/aliases
+INSTALLATION_DIRS+=	${IRCD_EG}/help
+INSTALLATION_DIRS+=	${IRCD_EG}/tls
+
+OWN_DIRS_PERMS+=	unrealircd/tmp ${UIRCD_USER} ${UIRCD_GROUP} 0755
+OWN_DIRS_PERMS+=	unrealircd/logs ${UIRCD_USER} ${UIRCD_GROUP} 0755
+OWN_DIRS_PERMS+=	unrealircd/data ${UIRCD_USER} ${UIRCD_GROUP} 0755
+OWN_DIRS_PERMS+=	unrealircd/cache ${UIRCD_USER} ${UIRCD_GROUP} 0755
+OWN_DIRS_PERMS+=	${PKG_SYSCONFDIR} ${UIRCD_USER} ${UIRCD_GROUP} 0755
 
 do-install:
-	${INSTALL_PROGRAM} ${WRKSRC}/src/ircd ${DESTDIR}${PREFIX}/sbin
-	${INSTALL_DATA} ${WRKSRC}/aliases/*.conf \
-		${DESTDIR}${IRCD_SHARE}/aliases
-	${INSTALL_DATA} ${WRKSRC}/badwords*.conf ${DESTDIR}${IRCD_SHARE}
-	${INSTALL_DATA} ${WRKSRC}/help.* ${DESTDIR}${IRCD_SHARE}
-	${INSTALL_DATA} ${WRKSRC}/doc/help.* ${DESTDIR}${IRCD_SHARE}
-	${INSTALL_DATA} ${WRKSRC}/spamfilter.conf ${DESTDIR}${IRCD_SHARE}
-	${INSTALL_LIB} ${WRKSRC}/src/modules/*.so \
-		${DESTDIR}${IRCD_SHARE}/modules
-	${INSTALL_DATA} ${WRKSRC}/doc/unreal32docs.* ${DESTDIR}${IRCD_DOCS}
-	${INSTALL_DATA} ${WRKSRC}/doc/example.* ${DESTDIR}${IRCD_EG}
-.for f in ${DOC_FILES}
-	${INSTALL_DATA} ${WRKSRC}/${f} ${DESTDIR}${IRCD_DOCS}
-.endfor
+	${INSTALL_PROGRAM} ${WRKSRC}/src/ircd ${DESTDIR}${PREFIX}/bin/unrealircd
+	${INSTALL_DATA} ${WRKSRC}/doc/Authors ${DESTDIR}${PREFIX}/share/doc/unrealircd
+	${INSTALL_DATA} ${WRKSRC}/doc/coding-guidelines ${DESTDIR}${PREFIX}/share/doc/unrealircd
+	${INSTALL_DATA} ${WRKSRC}/doc/tao.of.irc ${DESTDIR}${PREFIX}/share/doc/unrealircd
+	${INSTALL_DATA} ${WRKSRC}/doc/conf/*.conf ${DESTDIR}${IRCD_EG}
+	${INSTALL_DATA} ${WRKSRC}/doc/conf/examples/*.conf ${DESTDIR}${IRCD_EG}
+	${INSTALL_DATA} ${WRKSRC}/doc/conf/aliases/*.conf ${DESTDIR}${IRCD_EG}/aliases
+	${INSTALL_DATA} ${WRKSRC}/doc/conf/help/*.conf ${DESTDIR}${IRCD_EG}/help
+	${INSTALL_DATA} ${WRKSRC}/doc/conf/tls/curl-ca-bundle.crt ${DESTDIR}${IRCD_EG}/tls
+	${INSTALL_SCRIPT} ${WRKSRC}/unrealircd ${DESTDIR}${PREFIX}/unrealircd/scripts
+	${INSTALL_LIB} ${WRKSRC}/src/modules/*.so ${DESTDIR}${PREFIX}/lib/unrealircd/modules
+	${INSTALL_LIB} ${WRKSRC}/src/modules/usermodes/*.so ${DESTDIR}${PREFIX}/lib/unrealircd/modules/usermodes
+	${INSTALL_LIB} ${WRKSRC}/src/modules/chanmodes/*.so ${DESTDIR}${PREFIX}/lib/unrealircd/modules/chanmodes
+	${INSTALL_LIB} ${WRKSRC}/src/modules/snomasks/*.so ${DESTDIR}${PREFIX}/lib/unrealircd/modules/snomasks
+	${INSTALL_LIB} ${WRKSRC}/src/modules/extbans/*.so ${DESTDIR}${PREFIX}/lib/unrealircd/modules/extbans
 
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
+
+.include "../../net/libcares/buildlink3.mk"
+.include "../../mk/pthread.buildlink3.mk"
+.include "../../devel/pcre2/buildlink3.mk"
+.include "../../security/argon2/buildlink3.mk"
+.include "../../security/libsodium/buildlink3.mk"
+.include "../../security/openssl/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

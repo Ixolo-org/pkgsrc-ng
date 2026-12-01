@@ -1,4 +1,4 @@
-$NetBSD: patch-bg,v 1.2 2012/03/05 07:29:36 dholland Exp $
+$NetBSD: patch-bg,v 1.4 2021/12/29 03:40:23 dholland Exp $
 
 --- configure.in.orig	2000-06-05 15:42:49.000000000 +0000
 +++ configure.in
@@ -11,7 +11,7 @@ $NetBSD: patch-bg,v 1.2 2012/03/05 07:29:36 dholland Exp $
  
  #### Make srcdir absolute, if it isn't already.  It's important to
  #### avoid running the path through pwd unnecessary, since pwd can
-@@ -152,15 +154,19 @@ case "${canonical}" in
+@@ -152,15 +154,21 @@ case "${canonical}" in
      opsys=netbsd
      case "${canonical}" in
        alpha*-*-netbsd*)	machine=alpha ;;
@@ -30,10 +30,38 @@ $NetBSD: patch-bg,v 1.2 2012/03/05 07:29:36 dholland Exp $
 +      sparc*-*-netbsd*)	machine=sparc ;;
        vax-*-netbsd*)	machine=vax ;;
 +      arm*-*-netbsd*)	machine=arm ;;
++      aarch64-*-netbsd*) machine=aarch64 ;;
++      x86_64-*-netbsd*)	machine=amd64 ;;
      esac
    ;;
  
-@@ -1594,6 +1600,14 @@ dnl tranle@intellicorp.com says libXmu.a
+@@ -175,6 +183,7 @@ case "${canonical}" in
+       ns32k-*-openbsd*)	machine=ns32000 ;;
+       sparc-*-openbsd*)	machine=sparc ;;
+       vax-*-openbsd*)	machine=vax ;;
++      x86_64-*-openbsd*) machine=amd64 ;;
+     esac
+   ;;
+ 
+@@ -964,6 +973,17 @@ case "${canonical}" in
+     esac
+   ;;
+ 
++  ## AMD/Intel x86_64 machines where we don't care about the manufacturer
++  x86_64-*-* )
++    machine=amd64
++    case "${canonical}" in
++      *-linux-gnu* )		opsys=gnu-linux ;;
++      *-freebsd* )	        opsys=freebsd ;;
++      *-dragonfly* )		opsys=dragonfly ;;
++      ## Otherwise, we'll fall through to the generic opsys code at the bottom.
++    esac
++  ;;
++
+   ## m68k Linux-based GNU system
+   m68k-*-linux-gnu* )
+     machine=m68k opsys=gnu-linux
+@@ -1594,6 +1614,14 @@ dnl tranle@intellicorp.com says libXmu.a
      LIBS="-lXt $LIBS"
    fi
    AC_CHECK_LIB(Xmu, XmuConvertStandardSelection)
@@ -48,7 +76,7 @@ $NetBSD: patch-bg,v 1.2 2012/03/05 07:29:36 dholland Exp $
    LIBS="$OLDLIBS"
  fi
  
-@@ -1747,6 +1761,10 @@ if test -f /usr/lpp/X11/bin/smt.exp; the
+@@ -1747,6 +1775,10 @@ if test -f /usr/lpp/X11/bin/smt.exp; the
    AC_DEFINE(HAVE_AIX_SMT_EXP)
  fi
  

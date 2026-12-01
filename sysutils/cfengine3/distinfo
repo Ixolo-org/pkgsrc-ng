@@ -1,11 +1,10 @@
-$NetBSD: distinfo,v 1.10 2016/04/11 12:48:37 fhajny Exp $
+$NetBSD: distinfo,v 1.15 2025/02/19 17:18:01 wiz Exp $
 
-SHA1 (cfengine-3.7.3.tar.gz) = a732d0ef60213b352602cb7d690fc06376b7ae02
-RMD160 (cfengine-3.7.3.tar.gz) = 6d482b17916e4ddaaa32dee914865cedec3b3231
-SHA512 (cfengine-3.7.3.tar.gz) = 28d02db5b81d05e257d5653b7bc306f31b9b9c5460cf381b16142e4f640ad8ff88aea58902db79a0460084c57ef257917ac324b1ac1b3777e3c4a4d4dac5f5c1
-Size (cfengine-3.7.3.tar.gz) = 2124667 bytes
-SHA1 (cfengine-masterfiles-3.7.3.tar.gz) = d2426074720f496ac87e2f86bbd8f4f8aa15c5ae
-RMD160 (cfengine-masterfiles-3.7.3.tar.gz) = 2c61521fd622182a654f5cb4d0ed51243bc950fb
-SHA512 (cfengine-masterfiles-3.7.3.tar.gz) = 27bd25b2eac3e2d1f74952685055f307da61f5371531481f1c56cb124addc8373f2c1f529d566824b327b92c056d2529fda35190110e18ccc0d368bbbee4cb2f
-Size (cfengine-masterfiles-3.7.3.tar.gz) = 451097 bytes
-SHA1 (patch-ext_Makefile.in) = b0f8c773b3351c949fe33028a3122c5673d8778d
+BLAKE2s (cfengine-community-3.24.1.tar.gz) = 77a58e3af8b206e2e46dc55e25b0d424fea1b0cdddd3791d5015e9e017f16499
+SHA512 (cfengine-community-3.24.1.tar.gz) = 9db2a9a037511bc4698f4aced096b008362cb542727be90a1b086b063a1d02a98440955c1844739efabe9be590cf9c874f987767ddb419376e465919ffae105c
+Size (cfengine-community-3.24.1.tar.gz) = 3385080 bytes
+BLAKE2s (cfengine-masterfiles-3.24.1.tar.gz) = ee0bc6200901a11e61e8c47ae7a147b09287da8aafc132e0208a24a958305ac6
+SHA512 (cfengine-masterfiles-3.24.1.tar.gz) = 1d0befcd3d7b10356c5629d3d7d80d0891b40a92e21ae5f0eac6e804626b31187445df571df8e0a7e581e93561464c3f67996b8dd38d65f116a236d2b5b39cf5
+Size (cfengine-masterfiles-3.24.1.tar.gz) = 534297 bytes
+SHA1 (patch-configure) = 084be6ef837fb4effb906f92888486f9229dc3f5
+SHA1 (patch-ext_Makefile.in) = 328ca88ed965d2ead6610966fe45414604c58aa3

@@ -1,9 +1,8 @@
-$NetBSD: distinfo,v 1.9 2015/11/04 02:46:52 agc Exp $
+$NetBSD: distinfo,v 1.16 2021/10/26 11:29:25 nia Exp $
 
-SHA1 (w3m-el-snapshot_1.4.554+0.20150609.orig.tar.gz) = f3affac607da4a41b5969dc6c8c41a1b0166869b
-RMD160 (w3m-el-snapshot_1.4.554+0.20150609.orig.tar.gz) = 5c4e7ed0762d487b1039567fb46f65760ade86e9
-SHA512 (w3m-el-snapshot_1.4.554+0.20150609.orig.tar.gz) = 3cbd53f41a281a8313ec7e1089736bd982f5d7346126657b3ed4b9adfaaefb8c15eb7f1b798152ff95cab9371296de01593fad93d2a219634fcb6ef31613c727
-Size (w3m-el-snapshot_1.4.554+0.20150609.orig.tar.gz) = 1052483 bytes
-SHA1 (patch-Makefile.in) = b580cf5969febf3e4bb3b4229369d601b7444638
+BLAKE2s (w3m-el-snapshot_1.4.632+0.20210106.2144.f29aada.orig.tar.gz) = 8d668a7277dc712572bfa52ba6571c164063d987cc690cf0efa003d10a35c2fb
+SHA512 (w3m-el-snapshot_1.4.632+0.20210106.2144.f29aada.orig.tar.gz) = 01c1932a1df084f8f43c47866c499b747f244dd136afba743991b763d4d1c8e631967eb5d131e41eafbd6bcc618af238510b434a74f100ba47b5575c9958b0b8
+Size (w3m-el-snapshot_1.4.632+0.20210106.2144.f29aada.orig.tar.gz) = 1069670 bytes
+SHA1 (patch-Makefile.in) = 5e3c1d6335c72c2644f3b6136dace3358a6ba347
 SHA1 (patch-w3m.el) = a4c14deed274e984f854255513ce49dbd320eb83
-SHA1 (patch-w3mhack.el) = ecb7448d7f79b37e2b3229e11f9079062728ebf7
+SHA1 (patch-w3mhack.el) = 1716431b4201ab9f672b900946dc874b928bd713

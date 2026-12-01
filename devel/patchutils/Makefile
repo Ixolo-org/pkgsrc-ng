@@ -1,25 +1,32 @@
-# $NetBSD: Makefile,v 1.19 2016/07/09 06:38:12 wiz Exp $
+# $NetBSD: Makefile,v 1.35 2026/02/26 18:36:41 adam Exp $
 
-DISTNAME=		patchutils-0.3.3
-PKGREVISION=		2
-CATEGORIES=		devel
-MASTER_SITES=		http://cyberelk.net/tim/data/patchutils/stable/
-EXTRACT_SUFX=		.tar.xz
+DISTNAME=	patchutils-0.4.5
+CATEGORIES=	devel
+MASTER_SITES=	${MASTER_SITE_GITHUB:=twaugh/}
+EXTRACT_SUFX=	.tar.xz
+GITHUB_RELEASE=	${PKGVERSION_NOREV}
 
-MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://cyberelk.net/tim/patchutils/index.html
-COMMENT=		Some programs for manipulating patch files
-LICENSE=		gnu-gpl-v2
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://cyberelk.net/tim/software/patchutils/
+COMMENT=	Some programs for manipulating patch files
+LICENSE=	gnu-gpl-v2
 
-DEPENDS+=		patch-[0-9]*:../../devel/patch
+# WARNING: xmlto not available so not building doc
+TOOL_DEPENDS+=	xmlto-[0-9]*:../../textproc/xmlto
+DEPENDS+=	patch-[0-9]*:../../devel/patch
 
 USE_PKGLOCALEDIR=	yes
-USE_TOOLS+=		perl:run
+USE_TOOLS+=		bash:run gmake perl:run
 GNU_CONFIGURE=		yes
 CONFIGURE_ARGS+=	--with-patch=${PREFIX}/bin/gpatch
+TEST_TARGET=		check
 
-CHECK_PORTABILITY_SKIP+=tests/rediff2/run-test
-REPLACE_BASH+=		editdiff.in espdiff.in
-USE_TOOLS+=		bash:run
+REPLACE_BASH+=		scripts/editdiff.in
+REPLACE_BASH+=		scripts/espdiff.in
+REPLACE_BASH+=		scripts/move-to-front.in
+REPLACE_PYTHON+=	patchview/patchview-wrapper
 
+CHECK_PORTABILITY_SKIP+=	tests/rediff2/run-test
+
+.include "../../lang/python/application.mk"
 .include "../../mk/bsd.pkg.mk"

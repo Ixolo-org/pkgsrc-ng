@@ -1,41 +1,28 @@
-$NetBSD: patch-src_mesa_main_context.c,v 1.3 2015/09/26 08:45:02 tnn Exp $
+$NetBSD: patch-src_mesa_main_context.c,v 1.6 2022/03/13 15:52:50 tnn Exp $
 
-* Fix exit time segfault of qt5 application with modular xorg
+atexit() is not a good idea in shared libraries.
 
---- src/mesa/main/context.c.orig	2015-09-11 17:41:47.000000000 +0000
+--- src/mesa/main/context.c.orig	2021-07-14 20:04:58.296035000 +0000
 +++ src/mesa/main/context.c
-@@ -350,11 +350,14 @@ mtx_t OneTimeLock = _MTX_INITIALIZER_NP;
+@@ -324,7 +324,11 @@ _mesa_destroy_visual( struct gl_config *
   * Calls all the various one-time-fini functions in Mesa
   */
  
--static void
-+static GLbitfield api_init_mask = 0x0;
++#if defined(HAVE_NOATEXIT)
 +static void __attribute__((__destructor__))
++#else
+ static void
++#endif
  one_time_fini(void)
  {
--   _mesa_destroy_shader_compiler();
--   _mesa_locale_fini();
-+   if (api_init_mask) {
-+      _mesa_destroy_shader_compiler();
-+      _mesa_locale_fini();
-+   }
- }
+    glsl_type_singleton_decref();
+@@ -357,7 +361,9 @@ one_time_init(void)
+       _mesa_ubyte_to_float_color_tab[i] = (float) i / 255.0F;
+    }
  
- /**
-@@ -369,7 +372,6 @@ one_time_fini(void)
- static void
- one_time_init( struct gl_context *ctx )
- {
--   static GLbitfield api_init_mask = 0x0;
++#if !defined(HAVE_NOATEXIT)
+    atexit(one_time_fini);
++#endif
  
-    mtx_lock(&OneTimeLock);
- 
-@@ -394,8 +396,6 @@ one_time_init( struct gl_context *ctx )
-          _mesa_ubyte_to_float_color_tab[i] = (float) i / 255.0F;
-       }
- 
--      atexit(one_time_fini);
--
- #if defined(DEBUG) && defined(__DATE__) && defined(__TIME__)
-       if (MESA_VERBOSE != 0) {
- 	 _mesa_debug(ctx, "Mesa %s DEBUG build %s %s\n",
+ #if defined(DEBUG)
+    if (MESA_VERBOSE != 0) {

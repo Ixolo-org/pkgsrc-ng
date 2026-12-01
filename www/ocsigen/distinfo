@@ -1,10 +1,9 @@
-$NetBSD: distinfo,v 1.8 2016/06/20 19:35:56 jaapb Exp $
+$NetBSD: distinfo,v 1.19 2022/05/20 07:04:06 jaapb Exp $
 
-SHA1 (ocsigenserver-2.7.tar.gz) = ce8319c61c368df3b8f7f31be4af8828c801b08d
-RMD160 (ocsigenserver-2.7.tar.gz) = 8839bdcb642ebf4631085803d1c6159e9af3d397
-SHA512 (ocsigenserver-2.7.tar.gz) = e31fa428e1d86232e4066a93fc948b592e80bb3e8374efee4f40d02c53e8a713ade8aa9904623c1129c892557ac4a451928278b808abe190bb254e6e43aab256
-Size (ocsigenserver-2.7.tar.gz) = 1262049 bytes
-SHA1 (patch-Makefile) = c91c9f739462e3ef79bcd3ee4f05acfcff1e4518
-SHA1 (patch-src_Makefile) = acbd4a0e9b6c4a853f18fdacd1625ee142b5c423
-SHA1 (patch-src_http_ocsigen_senders.ml) = 61fcd61531f955d169991692f44d532597057984
-SHA1 (patch-src_http_ocsigen_senders.mli) = 71dce72976e55a49c8111dea29ceaa8f0008bdd8
+BLAKE2s (ocsigenserver-5.0.1.tar.gz) = 4e9099cc070449ec80a80a395a18a3405e693cea17a36f16b43cde22d0dac84e
+SHA512 (ocsigenserver-5.0.1.tar.gz) = 1b8653487722ad26c0c0bfcf820402a783018039ce8b7c749ffb57bc80eeb1234464950ee639cb951c5b3dde1b4e85a992dfbbc782d55e7c2a356ff2f28a3917
+Size (ocsigenserver-5.0.1.tar.gz) = 1164098 bytes
+SHA1 (patch-Makefile) = b5c387136f7c0e89e7afd7166fd96b54b332a18b
+SHA1 (patch-src_baselib_dynlink__wrapper.nonatdynlink.ml) = 78d373be4873cf1a632adcb5af30e14891adaf1f
+SHA1 (patch-src_server_dune) = 6b683b96bf629d9a44eeddbe57313d0b6ad27b98
+SHA1 (patch-src_server_ocsigen__cohttp.ml) = 3fe88c9aebd1e22e9e9271ed381b4107e9b0d12d

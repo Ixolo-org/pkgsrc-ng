@@ -1,9 +1,11 @@
-$NetBSD: distinfo,v 1.8 2015/11/04 01:59:32 agc Exp $
+$NetBSD: distinfo,v 1.19 2026/05/07 16:34:35 adam Exp $
 
-SHA1 (hunspell-1.3.3.tar.gz) = 219b20f305d6690f666ff3864a16e4674908a553
-RMD160 (hunspell-1.3.3.tar.gz) = 6e45fdf0c602f0694f414b0cb33de34a5bf95683
-SHA512 (hunspell-1.3.3.tar.gz) = 7599981d002a4a032c41c83f6287243a4942b0e25c408049a3ba86c16f63ce964800a3ac325ace0402b0d7256690c4a4151a66f19a8f58cc455af0498bb1af04
-Size (hunspell-1.3.3.tar.gz) = 986081 bytes
-SHA1 (patch-aa) = b03a51d88bd57786f4a0ac01a3b760b4d8ba385a
-SHA1 (patch-ab) = 01ff90fc2ebf1049d791a0669ddcc3f5495729c0
-SHA1 (patch-ac) = 27cad6078b55bce7144f462ddebac9887392c93b
+BLAKE2s (hunspell-1.7.3.tar.gz) = b83173b9ea6ab62c11e4da75bce7ec2ef9e65d3f849d0b50e1504ef725e0e55a
+SHA512 (hunspell-1.7.3.tar.gz) = f279ae2c7cd71edc2a1a5977e27426205d58f6520011dfdce702073e4ca6ab439b4618dde4482cdb5b8176650d7b97c1275038b6c749134251094a59ef5a919a
+Size (hunspell-1.7.3.tar.gz) = 1036511 bytes
+SHA1 (patch-aa) = 75bc2e099acf2bf3b1caba75b616ef38ee851b70
+SHA1 (patch-ab) = 489e8e4f978ff531322a445612f836c2d90e4e64
+SHA1 (patch-ac) = 869175eceeaba245ddda65ce6043eb243c6dd039
+SHA1 (patch-configure.ac) = 9916f560fe6b3be4b999c9ba0a7639c84d3b6fcb
+SHA1 (patch-src_parsers_latexparser.cxx) = 0107d2b015cb85de3d535524be4429f68692dc20
+SHA1 (patch-src_tools_Makefile.am) = 4781ab63ffdd92236145918bb8800711a12b6dd0

@@ -1,34 +1,28 @@
-# $NetBSD: Makefile,v 1.12 2015/04/28 14:34:20 fhajny Exp $
+# $NetBSD: Makefile,v 1.33 2024/04/25 08:07:31 adam Exp $
 
-DISTNAME=		otp_doc_html_${DIST_VERSION_MAJOR}.${DIST_VERSION_MINOR}
-PKGNAME=		${DISTNAME:S/otp_doc_html_/erlang-doc-/}
-CATEGORIES=		lang
-MASTER_SITES=		http://www.erlang.org/download/
+DISTNAME=	otp_doc_html_${DIST_VERSION_MAJOR}.${DIST_VERSION_MINOR}${!empty(DIST_VERSION_PATCH):?.:}${DIST_VERSION_PATCH}
+PKGNAME=	${DISTNAME:S/otp_doc_html_/erlang-doc-/}
+CATEGORIES=	lang
+MASTER_SITES+=	${MASTER_SITE_GITHUB:=erlang/otp/releases/download/OTP-${PKGVERSION_NOREV}/}
 
-MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.erlang.org/
-COMMENT=		Documentation for Erlang, a concurrent functional programming language
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://www.erlang.org/
+COMMENT=	Documentation for Erlang, a concurrent functional programming language
+LICENSE=	apache-2.0
 
-DIST_SUBDIR=		erlang
+DIST_SUBDIR=	erlang
 
 # needs erlang installed for its directory structure
-DEPENDS+=		erlang-${PKGVERSION_NOREV}{,nb*}:../../lang/erlang
+DEPENDS+=	erlang>=${PKGVERSION_NOREV}:../../lang/erlang
 
-NO_CONFIGURE=		yes
-NO_BUILD=		yes
-
-USE_TOOLS+=		pax
-
-# these files are already installed by ../../lang/erlang:
-DUPLICATE_FILES=	lib/cosEvent-${VERSION.cosEvent}/info
-DUPLICATE_FILES+=	lib/cosEventDomain-${VERSION.cosEventDomain}/info
-DUPLICATE_FILES+=	lib/mnesia_session-${VERSION.mnesia_session}/info
+NO_CONFIGURE=	yes
+NO_BUILD=	yes
+USE_TOOLS+=	pax
 
 INSTALLATION_DIRS=	lib/erlang
 
 do-install:
-	cd ${WRKDIR} && pax ${DUPLICATE_FILES:=-s,%,,} -rw doc erts-${VERSION.erts} lib ${DESTDIR}${PREFIX}/lib/erlang/
+	cd ${WRKDIR} && ${PAX} -rw doc erts-* lib ${DESTDIR}${PREFIX}/lib/erlang/
 
 .include "../../lang/erlang/Makefile.versions"
-
 .include "../../mk/bsd.pkg.mk"

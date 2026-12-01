@@ -1,25 +1,28 @@
-# $NetBSD: Makefile,v 1.111 2016/08/25 07:57:24 wiz Exp $
+# $NetBSD: Makefile,v 1.201 2026/09/09 09:46:59 adam Exp $
 
-DISTNAME=		tor-0.2.8.7
-CATEGORIES=		net security
-MASTER_SITES=		http://www.torproject.org/dist/
+DISTNAME=	tor-0.4.9.12
+CATEGORIES=	net security
+MASTER_SITES=	https://dist.torproject.org/
 
-MAINTAINER=		athaba@users.sourceforge.net
-HOMEPAGE=		http://www.torproject.org/
-COMMENT=		Anonymizing overlay network for TCP
-LICENSE=		modified-bsd
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://www.torproject.org/
+COMMENT=	Anonymizing overlay network for TCP
+LICENSE=	modified-bsd
 
-.include "../../mk/bsd.prefs.mk"
-
-USE_LANGUAGES=		c99
+USE_CC_FEATURES=	c99
+USE_LANGUAGES=		c
 USE_PKGLOCALEDIR=	yes
-# https://trac.torproject.org/projects/tor/ticket/17818
-USE_TOOLS+=		gmake
+USE_TOOLS+=		perl:test pkg-config bash:test
 GNU_CONFIGURE=		yes
-
-CONFIGURE_ENV+=		CPP=${CPP:Q}
+CONFIGURE_ARGS+=	--localstatedir=${VARBASE}
 CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFBASEDIR}
+CONFIGURE_ENV+=		CPP=${CPP:Q}
+CONFIGURE_ENV+=		CONFDIR=${PKG_SYSCONFDIR}
 
+# https://gitlab.torproject.org/tpo/core/tor/-/issues/29520
+# Without this workaround, fails reliable with MAKE_JOBS=1 on
+# netbsd-9 amd64.
+BUILD_TARGET=		micro-revision.i all
 TEST_TARGET=		check
 
 TOR_USER?=		tor
@@ -40,31 +43,37 @@ USER_GROUP=		${TOR_USER} ${TOR_GROUP}
 
 OWN_DIRS_PERMS+=	${PKG_HOME.${TOR_USER}} ${USER_GROUP} 0700
 
-CONFIGURE_ARGS+=	--localstatedir=${VARBASE}
+CONF_FILES+=		${PREFIX}/share/examples/tor/torrc.sample \
+			${PKG_SYSCONFDIR}/torrc
 
-CONF_FILES+=		${PREFIX}/share/examples/tor/torrc.sample 	\
-				${PKG_SYSCONFDIR}/torrc
+PRINT_PLIST_AWK+=	/^man\/man/ { $$0 = "$${PLIST.doc}" $$0 }
+PRINT_PLIST_AWK+=	/^share\/doc/ { $$0 = "$${PLIST.doc}" $$0 }
 
 FILES_SUBST+=		PKG_HOME=${PKG_HOME.${TOR_USER}}
 FILES_SUBST+=		TOR_USER=${TOR_USER} TOR_GROUP=${TOR_GROUP}
 
 INSTALL_MAKE_FLAGS+=	sysconfdir=${PREFIX}/share/examples
 
-CHECK_PORTABILITY_SKIP+=contrib/*
+CHECK_PORTABILITY_SKIP+=	contrib/*
+
+REPLACE_BASH+=		scripts/maint/checkShellScripts.sh
+REPLACE_BASH+=		scripts/maint/run_check_subsystem_order.sh
+
+REPLACE_PERL+=		scripts/maint/checkOptionDocs.pl.in
+REPLACE_PERL+=		scripts/maint/checkSpace.pl
+REPLACE_PERL+=		scripts/coccinelle/test-operator-cleanup
+
+.include "options.mk"
+
+.include "../../mk/bsd.prefs.mk"
 
 .if !empty(PKGSRC_COMPILER:Mmipspro)
 CFLAGS+=		-c99
 .endif
 
+.include "../../archivers/zstd/buildlink3.mk"
 BUILDLINK_API_DEPENDS.libevent+= libevent>=2.0
 .include "../../devel/libevent/buildlink3.mk"
 .include "../../devel/zlib/buildlink3.mk"
-BUILDLINK_API_DEPENDS.openssl+=	openssl>=1.0
-.include "../../security/openssl/buildlink3.mk"
 .include "../../mk/pthread.buildlink3.mk"
-
-## We include this after other b3.mk files since we use PTHREAD_TYPE.
-##
-.include "options.mk"
-
 .include "../../mk/bsd.pkg.mk"

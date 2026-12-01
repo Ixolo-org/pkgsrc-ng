@@ -1,6 +1,7 @@
-$NetBSD: distinfo,v 1.8 2015/11/23 09:51:48 wiz Exp $
+$NetBSD: distinfo,v 1.17 2025/10/11 02:14:29 mrg Exp $
 
-SHA1 (libshout-2.4.1.tar.gz) = cca5606f38e84a4c46223796b06cf7483abaa32f
-RMD160 (libshout-2.4.1.tar.gz) = 4dc076d0d12161202110b4fd53954314db5e6ebf
-SHA512 (libshout-2.4.1.tar.gz) = 4d4b958947e020de3330d49d39d59220fc89315f25f653a7456b9aa24ca9566fca30bb3d65e6348e79958656096b6b864ea8885157d24e55c8d84d6604670219
-Size (libshout-2.4.1.tar.gz) = 516161 bytes
+BLAKE2s (libshout-2.4.6.tar.gz) = 692d3b2a76bde9ce15e3c901c002c9be17d1680939d30fb6c884a2b189c294ef
+SHA512 (libshout-2.4.6.tar.gz) = e8478cdbf9a27674c16a7b620d1576f2e31a47262b8e29b314d0f46d4e5be24b9a29790b7b226f48939bc34cacf5734fae0aa5686c7ed5879cdbd827ff8e0339
+Size (libshout-2.4.6.tar.gz) = 571153 bytes
+SHA1 (patch-configure) = 53ff991e6d47f713a13b57f77bf5488d007c5d2a
+SHA1 (patch-configure.ac) = ec29c4c78990c77d602acc580775d1adc90f5f60

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2016/06/16 04:06:12 markd Exp $
+$NetBSD: distinfo,v 1.18 2026/03/30 08:37:57 markd Exp $
 
-SHA1 (tex-microtype-41127/microtype.doc.tar.xz) = 1803c343fb5d566e7fd5091c5526bc4915c7717a
-RMD160 (tex-microtype-41127/microtype.doc.tar.xz) = 8eed01bb958019c5b1cde1cf222b47a7ca273b5e
-SHA512 (tex-microtype-41127/microtype.doc.tar.xz) = 8d32bd24b6ed0d6de81ef065c0f22c9028d8f5656332e26f20da3557546b87eca8bfb240362867731376ae9bfde7d566c42f520139e99ee8b060f19c25098445
-Size (tex-microtype-41127/microtype.doc.tar.xz) = 1573036 bytes
+BLAKE2s (microtype.doc.r78228.tar.xz) = 5a23d5a655770d7a9180086bf163fc08e7d8d44d85b8786a4e378e49fe75848b
+SHA512 (microtype.doc.r78228.tar.xz) = 376e4976b1355c7f25a76b5fe7b5610912be717b1a6b6b1a4044302c77ab2b62b00088009774059b9e072eb8c44c03d5700eb15fcebab0bcf6cb4c97edf46491
+Size (microtype.doc.r78228.tar.xz) = 2565204 bytes

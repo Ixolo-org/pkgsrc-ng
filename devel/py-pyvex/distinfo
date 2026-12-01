@@ -1,0 +1,6 @@
+$NetBSD: distinfo,v 1.15 2025/04/17 16:06:22 adam Exp $
+
+BLAKE2s (pyvex-9.2.150.tar.gz) = d2480c6e269dadbb10de9741927770f968ced33159668edc5577ace8c8933a0a
+SHA512 (pyvex-9.2.150.tar.gz) = 364ab152acf04771e603dc83ecba1edbeaf6afcec7be62d927fa30008410f62e34ab9527f03b9038a63b8d98f53d8b07d1c7eabba5b64b22ac2e2f426b3fa116
+Size (pyvex-9.2.150.tar.gz) = 3665328 bytes
+SHA1 (patch-pyvex__c_Makefile) = 03b1578f292915e9a24f6ea4fbe1910bdcd2456c

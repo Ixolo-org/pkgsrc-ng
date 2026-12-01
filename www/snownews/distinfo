@@ -1,7 +1,8 @@
-$NetBSD: distinfo,v 1.14 2015/11/04 02:47:39 agc Exp $
+$NetBSD: distinfo,v 1.24 2022/04/25 10:17:16 tnn Exp $
 
-SHA1 (snownews-1.5.12.tar.gz) = b3addaac25c2c093aa5e60b8b89e50e7d7450bcf
-RMD160 (snownews-1.5.12.tar.gz) = dbe9c6b88e77ce37bb23e4d3ddc8d63f8bd66151
-SHA512 (snownews-1.5.12.tar.gz) = 7a7ccd5ea57f8bbb73f1429ab931a38203e858c74a383c5347e66088b84f6a7240feeee99e179687ce0a7a89c6c1406ce20d6c5d6771d25a0a0301fa5526e220
-Size (snownews-1.5.12.tar.gz) = 167944 bytes
-SHA1 (patch-os-support_c) = 144a9c0910618ddd64d5d56eb62aa8a9e8155145
+BLAKE2s (snownews-1.9.tar.gz) = 741557a40d85ae97ecb01b1c8bbd93670ba258cfa83b37dfdabba8a53d131685
+SHA512 (snownews-1.9.tar.gz) = f833dbb41b5c0215c034b8388d787398360fac0ec9670f8f31b76c3ee2ffd974b4c6ebebc30aebb539b9904f513628124b393f4f473a92d4969f483caeca8596
+Size (snownews-1.9.tar.gz) = 149935 bytes
+SHA1 (patch-Config.mk.in) = 4e0ff89e7c9721bfbde23cbf3b51345f2f3097de
+SHA1 (patch-configure) = ed02a64c3f238aaf7e4c5ebe74a4129dad45bb98
+SHA1 (patch-conv.c) = 551b10ee98dd2ea8a83aed4a8a6d150caadd390d

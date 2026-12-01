@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.10 2026/01/23 21:42:01 wiz Exp $
+
+BLAKE2s (ghc-lib-parser-ex-9.14.2.0.tar.gz) = f3d0c8de9e523809012f0bdb1e892ccce6e42a13a282b35a58b623d9248a1e54
+SHA512 (ghc-lib-parser-ex-9.14.2.0.tar.gz) = 4f9a405522d7a18b0b5f44fa03099828ab0ad725e4d13b8e373b2bc52c0db30be8facf7c1abc376b0af8db5da0cee2810b7dd49c1005d57938be0602d918f61a
+Size (ghc-lib-parser-ex-9.14.2.0.tar.gz) = 27150 bytes

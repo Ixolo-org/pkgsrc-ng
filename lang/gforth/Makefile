@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.40 2016/07/09 06:38:25 wiz Exp $
+# $NetBSD: Makefile,v 1.51 2025/03/20 09:18:51 wiz Exp $
 
 DISTNAME=		gforth-0.7.3
-PKGREVISION=		2
+PKGREVISION=		10
 CATEGORIES=		lang
 MASTER_SITES=		${MASTER_SITE_GNU:=gforth/}
 MASTER_SITES+=		http://www.complang.tuwien.ac.at/forth/gforth/
 
 MAINTAINER=		simonb@NetBSD.org
-HOMEPAGE=		http://www.complang.tuwien.ac.at/forth/gforth/
+HOMEPAGE=		https://www.complang.tuwien.ac.at/forth/gforth/
 COMMENT=		Fast interpreter for the Forth language
 LICENSE=		gnu-gpl-v3
 
@@ -59,15 +59,15 @@ PLIST_SUBST+=	KERNEL_FI=${KERNEL_FI_cmd:sh:Q}
 # Owing to https://gcc.gnu.org/bugzilla/show_bug.cgi?id=31152,
 # demand at least gcc 4.3 for arm.
 .include "../../mk/bsd.prefs.mk"
-.if !empty(MACHINE_ARCH:Marm*) || !empty(MACHINE_ARCH:Mearm*)
-.if !empty(PKGSRC_COMPILER:Mgcc)
+.if ${MACHINE_ARCH:Marm*} || ${MACHINE_ARCH:Mearm*}
+.  if !empty(PKGSRC_COMPILER:Mgcc)
 GCC_REQD+=	4.3
-.endif
+.  endif
 .endif
 
 # XXX Need test.
 #.include "../../mk/dlopen.buildlink3.mk"
 .include "../../devel/libltdl/buildlink3.mk"
 .include "../../devel/libffi/buildlink3.mk"
-.include "../../devel/ffcall/buildlink3.mk"
+.include "../../devel/libffcall/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

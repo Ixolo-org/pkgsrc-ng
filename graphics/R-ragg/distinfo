@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2024/12/07 05:53:54 mef Exp $
+
+BLAKE2s (R/ragg_1.3.3.tar.gz) = bf1302f7ba8610b786350e97160bf7345cd8e0a1c2a06dfa0dbbd26106f6b95e
+SHA512 (R/ragg_1.3.3.tar.gz) = 36b3454fb3fa87d7fc32af11c55a0b3d3de2267c66f5eff6dd443956a29192d4d2b1bc1549f837f6af76957424eb9d56ba43f5446a39749f8c56b0b8453f3156
+Size (R/ragg_1.3.3.tar.gz) = 428945 bytes

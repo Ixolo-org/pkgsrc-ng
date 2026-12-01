@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2024/12/07 05:05:10 mef Exp $
+
+BLAKE2s (R/polyclip_1.10-7.tar.gz) = 26fc6477db1436413ecbf0b193c2da8fc1eff1deecff68f0b496c9e499435eb5
+SHA512 (R/polyclip_1.10-7.tar.gz) = d7fb1d560651a4687a7f9f06fd19a97fabf93f8356cbdc46c9ab90ca78699f28f7aead6719b2b673ed4387d75105a560197237328e9c5683a3621228183ad2b6
+Size (R/polyclip_1.10-7.tar.gz) = 80102 bytes

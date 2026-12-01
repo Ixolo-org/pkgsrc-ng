@@ -1,7 +1,5 @@
-$NetBSD: distinfo,v 1.2 2016/08/21 21:17:58 markd Exp $
+$NetBSD: distinfo,v 1.21 2024/06/07 23:55:44 markd Exp $
 
-SHA1 (kservice-5.25.0.tar.xz) = cdabee17256efb020b3f7ad6d678f881cbbe6483
-RMD160 (kservice-5.25.0.tar.xz) = e4e8f46e96e434972def82ff187e6ed2d4924223
-SHA512 (kservice-5.25.0.tar.xz) = 5ad213e4f91645dba34ac6cd937b888f07a339d61e94a82ad08b8a2ef387bb84672d52f06aa16ac0de2dcc7f5ac8a9ea3c3f0018529796bd5d29e8437a562b4e
-Size (kservice-5.25.0.tar.xz) = 245492 bytes
-SHA1 (patch-src_CMakeLists.txt) = 5aba4175867e285af4f24de9aea19c859f7bdf55
+BLAKE2s (kservice-5.116.0.tar.xz) = 4f0efd2371ce7b82b981ef8586c70e8c50cdc8f5dc2fbc54c2628ef3cdac2818
+SHA512 (kservice-5.116.0.tar.xz) = daadc5d0bfa2dbfc6ae0c6535f407851d1adc67529d2262d92c2e8dff8a45aa701790d8aa2e6d97d9c433409ffee4767214523f992937e244b02fb27d62ffea8
+Size (kservice-5.116.0.tar.xz) = 2538968 bytes

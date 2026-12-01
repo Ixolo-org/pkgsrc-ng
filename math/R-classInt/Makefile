@@ -1,19 +1,27 @@
-# $NetBSD: Makefile,v 1.7 2016/01/01 12:25:21 wen Exp $
-
-CATEGORIES=	math
-MASTER_SITES=	${MASTER_SITE_R_CRAN:=contrib/}
-
-MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	${R_HOMEPAGE_BASE}/genetics/
-COMMENT=	Package for choosing univariate class intervals for graphics
-LICENSE=	gnu-gpl-v2
+# $NetBSD: Makefile,v 1.18 2025/02/14 14:13:57 mef Exp $
 
 R_PKGNAME=	classInt
-R_PKGVER=	0.1-23
+R_PKGVER=	0.4-11
+
+MAINTAINER=	pkgsrc-users@NetBSD.org
+COMMENT=	Choose univariate class intervals
+LICENSE=	gnu-gpl-v2 OR gnu-gpl-v3
+
+DEPENDS+=	R-e1071>=1.7.2:../../math/R-e1071
+
+TEST_DEPENDS+=	R-spData-[0-9]*:../../geography/R-spData
+TEST_DEPENDS+=	R-units-[0-9]*:../../math/R-units
+TEST_DEPENDS+=	R-knitr-[0-9]*:../../print/R-knitr
+TEST_DEPENDS+=	R-rmarkdown-[0-9]*:../../textproc/R-rmarkdown
+TEST_DEPENDS+=	R-tinytest-[0-9]*:../../devel/R-tinytest
+
+TEST_DEPENDS+=	tex-ec-[0-9]*:../../fonts/tex-ec
+TEST_DEPENDS+=	tex-inconsolata-[0-9]*:../../fonts/tex-inconsolata
+TEST_DEPENDS+=	tex-latex-bin-[0-9]*:../../print/tex-latex-bin
+TEST_DEPENDS+=	tex-xkeyval-[0-9]*:../../print/tex-xkeyval
+TEST_DEPENDS+=	tex-url-[0-9]*:../../print/tex-url
 
 USE_LANGUAGES=	c fortran
-
-DEPENDS+=	R-e1071>=1.6:../../math/R-e1071
 
 .include "../../math/R/Makefile.extension"
 .include "../../mk/bsd.pkg.mk"

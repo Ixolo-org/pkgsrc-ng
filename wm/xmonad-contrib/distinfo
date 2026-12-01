@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.3 2016/01/04 12:52:42 szptvlfn Exp $
+$NetBSD: distinfo,v 1.13 2025/02/02 06:02:11 pho Exp $
 
-SHA1 (xmonad-contrib-0.12.tar.gz) = a294093ee35ba9dbc2f2ac5c49bcd4e8ac6d2d4c
-RMD160 (xmonad-contrib-0.12.tar.gz) = 5ba8aaee110f614aca06de4463621081220fc7dd
-SHA512 (xmonad-contrib-0.12.tar.gz) = 5bb145fc7d07ebc8e4dde5ba83b5340913fb089581d22e993663402fc6728eab9f6939466b7a262827c0098599073a928700e0acb8245b943b23e6cd01e63056
-Size (xmonad-contrib-0.12.tar.gz) = 464978 bytes
+BLAKE2s (xmonad-contrib-0.18.1.tar.gz) = fa9603236911dc2638f6f4afe7ddb4b1e570e8249588abbad6bbf511ea8daf6a
+SHA512 (xmonad-contrib-0.18.1.tar.gz) = 3d4c900f92fadd469042f5cbac73e37f89156194e6c90be12ee5946aa2287820dbac6c72392227460369cb81fe12156ce196ce1200e051c4032f3897e4be187a
+Size (xmonad-contrib-0.18.1.tar.gz) = 710400 bytes

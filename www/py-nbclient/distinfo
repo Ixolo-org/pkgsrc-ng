@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.15 2026/08/31 12:49:44 adam Exp $
+
+BLAKE2s (nbclient-0.11.0.tar.gz) = 7f9d056a4c3dea9c013a72e5d08dccc36910786db1a08fe2013d7310cdb4f2f4
+SHA512 (nbclient-0.11.0.tar.gz) = eb83cd9a1971b132ba4352d3f5bf2dcb9e97dd200481f829b57de06456b606d22c54793ea3ba8a979409a5f2a7f75a8edb676c6ea79789cc7fd894df208899e4
+Size (nbclient-0.11.0.tar.gz) = 62535 bytes

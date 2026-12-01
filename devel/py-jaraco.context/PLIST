@@ -1,0 +1,10 @@
+@comment $NetBSD: PLIST,v 1.4 2025/04/12 11:18:40 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/jaraco/context/__init__.py
+${PYSITELIB}/jaraco/context/__init__.pyc
+${PYSITELIB}/jaraco/context/__init__.pyo
+${PYSITELIB}/jaraco/context/py.typed

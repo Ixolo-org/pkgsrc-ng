@@ -1,14 +1,15 @@
-# $NetBSD: Makefile,v 1.23 2016/06/08 19:23:59 wiz Exp $
+# $NetBSD: Makefile,v 1.35 2026/07/16 19:04:07 wiz Exp $
 
-DISTNAME=		Mail-SPF-Query-1.999
+DISTNAME=		Mail-SPF-Query-1.999.1
 PKGNAME=		p5-${DISTNAME}
-PKGREVISION=		8
+PKGREVISION=		9
 CATEGORIES=		mail perl5
 MASTER_SITES=		${MASTER_SITE_PERL_CPAN:=Mail/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.openspf.org/
+HOMEPAGE=		https://metacpan.org/pod/Mail::SPF::Query
 COMMENT=		Perl module for Sender-Policy-Framework queries
+LICENSE=		${PERL5_LICENSE}
 
 DEPENDS+=		p5-Net-DNS>=0.46:../../net/p5-Net-DNS
 DEPENDS+=		p5-Net-CIDR-Lite>=0.15:../../net/p5-Net-CIDR-Lite

@@ -1,6 +1,6 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 02:00:04 agc Exp $
+$NetBSD: distinfo,v 1.31 2024/06/30 11:26:36 adam Exp $
 
-SHA1 (openpyxl-2.1.2.tar.gz) = e2d2bdfff20a8c16ca78b193a184a380fe6012ba
-RMD160 (openpyxl-2.1.2.tar.gz) = f9a372caa535a9a75138dbcca444dbfd159f4e84
-SHA512 (openpyxl-2.1.2.tar.gz) = 9ea90c892c984d4b7d207bc123d392edc9da53da83632d8518eaa54a25ff14672a8fbaf17a8d48de1dfede6237a22708cb9da12ed7a91dbcfaea1f1f0dbd8287
-Size (openpyxl-2.1.2.tar.gz) = 150740 bytes
+BLAKE2s (openpyxl-3.1.5.tar.gz) = 9afdf4eeddebad19a7e4bb4df91f3a6d389144f0897f17c7c015bc5bcf81fd37
+SHA512 (openpyxl-3.1.5.tar.gz) = a02846ef4c233dc37b1017c171e3ae63627f724afcc5efa1cf31ca353dec99e083ad78f7dddf43edea29d68fd4625e3c23f627b5370a8c6d485f63cea6cfe4ce
+Size (openpyxl-3.1.5.tar.gz) = 186464 bytes
+SHA1 (patch-setup.py) = 9b2fd5f1e4d77060487c6c9a862be207df8de70f

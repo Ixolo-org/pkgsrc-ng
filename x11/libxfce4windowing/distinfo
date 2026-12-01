@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2026/05/25 16:19:20 gutteridge Exp $
+
+BLAKE2s (libxfce4windowing-4.20.6.tar.bz2) = 4854ffcf4d11a4c9e68c4b4a2fc286b6d7bc475e9d430d41f849afd6a3e429e2
+SHA512 (libxfce4windowing-4.20.6.tar.bz2) = 94d1c199aeac99d584453dc782c1fed39311b922ac2bbeafec4e099347f1eeaff72a853497e1e328325d73513fd0cbcc13b5533309b37e484057315343b3244a
+Size (libxfce4windowing-4.20.6.tar.bz2) = 595011 bytes

@@ -1,20 +1,21 @@
-# $NetBSD: Makefile,v 1.3 2016/07/30 23:40:47 wen Exp $
+# $NetBSD: Makefile,v 1.20 2026/07/16 19:05:18 wiz Exp $
 
-DISTNAME=	Text-Table-1.131
+DISTNAME=	Text-Table-1.135
 PKGNAME=	p5-${DISTNAME}
+PKGREVISION=	4
 CATEGORIES=	textproc perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Text/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Text-Table
+HOMEPAGE=	https://metacpan.org/release/Text-Table
 COMMENT=	Perl module to generate formatted text tables
 LICENSE=	mit
 
-BUILD_DEPENDS+= p5-Module-Build-[0-9]*:../../devel/p5-Module-Build
+TOOL_DEPENDS+=	p5-Module-Build-[0-9]*:../../devel/p5-Module-Build
 
 DEPENDS+=	p5-Text-Aligner-[0-9]*:../../textproc/p5-Text-Aligner
 
-PERL5_PACKLIST= auto/Text/Table/.packlist
+PERL5_PACKLIST=	auto/Text/Table/.packlist
 
 .include "../../lang/perl5/module.mk"
 .include "../../mk/bsd.pkg.mk"

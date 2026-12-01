@@ -1,19 +1,21 @@
-# $NetBSD: Makefile,v 1.3 2016/06/01 12:35:13 wiz Exp $
+# $NetBSD: Makefile,v 1.16 2026/08/09 14:10:18 wiz Exp $
 
-DISTNAME=	h2-2.2.3
+DISTNAME=	h2-4.4.1
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
-CATEGORIES=	www
+CATEGORIES=	www python
 MASTER_SITES=	${MASTER_SITE_PYPI:=h/h2/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://hyper.rtfd.org/
+HOMEPAGE=	https://github.com/python-hyper/h2
 COMMENT=	HTTP/2 State-Machine based protocol implementation
 LICENSE=	mit
 
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+DEPENDS+=	${PYPKGPREFIX}-hyperframe>=6.0.0:../../www/py-hyperframe
+DEPENDS+=	${PYPKGPREFIX}-hpack>=4.0:../../net/py-hpack
+TEST_DEPENDS+=	${PYPKGPREFIX}-hypothesis-[0-9]*:../../devel/py-hypothesis
+
 USE_LANGUAGES=	# none
 
-DEPENDS+=	${PYPKGPREFIX}-hyperframe>=3.1:../../www/py-hyperframe
-DEPENDS+=	${PYPKGPREFIX}-hpack>=2.0:../../net/py-hpack
-
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

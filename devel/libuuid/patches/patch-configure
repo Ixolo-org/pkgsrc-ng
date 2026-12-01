@@ -1,43 +1,51 @@
-$NetBSD: patch-configure,v 1.6 2016/08/19 15:56:48 wiz Exp $
+$NetBSD: patch-configure,v 1.9 2024/12/28 14:10:23 wiz Exp $
 
-Shell portability.
-Disable flock.
+Add option for enabling/disabling mcookie.
 
---- configure.orig	2016-08-11 09:29:39.053534157 +0000
+--- configure.orig	2024-07-04 08:01:06.791975965 +0000
 +++ configure
-@@ -21297,7 +21297,7 @@ else
- fi
+@@ -1440,6 +1440,7 @@ enable_lslogins
+ enable_wdctl
+ enable_cal
+ enable_logger
++enable_mcookie
+ enable_whereis
+ enable_pipesz
+ enable_waitpid
+@@ -2274,6 +2275,7 @@ Optional Features:
+   --disable-wdctl         do not build wdctl
+   --disable-cal           do not build cal
+   --disable-logger        do not build logger
++  --disable-mcookie       do not build mcookie
+   --disable-whereis       do not build whereis
+   --disable-pipesz        do not build pipesz
+   --disable-waitpid       do not build waitpid
+@@ -36220,17 +36222,23 @@ fi
  
  
--if test "x$enable_libmount_force_mountinfo" == xyes; then :
-+if test "x$enable_libmount_force_mountinfo" = xyes; then :
  
- 
- $as_echo "#define USE_LIBMOUNT_FORCE_MOUNTINFO 1" >>confdefs.h
-@@ -22193,7 +22193,7 @@ $as_echo "$as_me: WARNING: sys/signalfd.
-     esac
-   fi
- 
--if test "x$build_uuidd" = xyes || test "x$enable_libuuid_force_uuidd" == xyes ; then :
-+if test "x$build_uuidd" = xyes || test "x$enable_libuuid_force_uuidd" = xyes ; then :
- 
- 
- $as_echo "#define HAVE_UUIDD 1" >>confdefs.h
-@@ -25133,7 +25133,7 @@ fi
++# Check whether --enable-mcookie was given.
++if test "${enable_mcookie+set}" = set; then :
++  enableval=$enable_mcookie;
++else
  
    if test "x$ul_default_estate" != x; then
-   enable_flock=$ul_default_estate
--  build_flock=yes
-+  build_flock=no
-   if test "x$ul_default_estate" = xno; then
-     build_flock=no
+   enable_mcookie=$ul_default_estate
+-  build_mcookie=yes
+-  if test "x$ul_default_estate" = xno; then
+-    build_mcookie=no
++  else
++    enable_mcookie=check
    fi
-@@ -29181,7 +29181,7 @@ else
+-else
+ 
++fi
++
++if test "x$enable_mcookie" = xno; then
++  build_mcookie=no
++else
+   build_mcookie=yes
+-  enable_mcookie=yes
  fi
  
- 
--if test "x$enable_usrdir_path" == xyes; then :
-+if test "x$enable_usrdir_path" = xyes; then :
- 
- 
- $as_echo "#define USE_USRDIR_PATHS_ONLY 1" >>confdefs.h
+  if test "x$build_mcookie" = xyes; then

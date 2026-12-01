@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 20:44:59 agc Exp $
+$NetBSD: distinfo,v 1.6 2022/09/01 10:33:24 markd Exp $
 
-SHA1 (tex-feyn-15878/feyn.doc.tar.xz) = 1272988066f90e5b66e24b05293a048cf42a74c7
-RMD160 (tex-feyn-15878/feyn.doc.tar.xz) = 7ce517ca18f299d03c4d60d23837b8246e9d7d92
-SHA512 (tex-feyn-15878/feyn.doc.tar.xz) = bde8b0b77adfedfd481ac8d410b6167f54ab005609aae87cfad2b591b52e20acd6a7b53d5a984e32d599dc0eef9d6db88d09a02e49374fe6b6eff12e160261f6
-Size (tex-feyn-15878/feyn.doc.tar.xz) = 242544 bytes
+BLAKE2s (feyn.doc.r63945.tar.xz) = 70c32f6d03108a68f1dfdba44b260d0ffb73b4d6f1d8ab128628794545cad04b
+SHA512 (feyn.doc.r63945.tar.xz) = b420c19b69caf39cfa0e54bcfc90f291d9ddbed21d771669bf82a0fb04b4099fd494d2287144655366af7d0ea9594a74d64867a31754278ab1b97ffa507dfc5c
+Size (feyn.doc.r63945.tar.xz) = 534244 bytes

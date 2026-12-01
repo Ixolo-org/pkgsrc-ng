@@ -1,0 +1,6 @@
+$NetBSD: distinfo,v 1.11 2026/05/25 08:04:47 adam Exp $
+
+BLAKE2s (impacket-0.13.1.tar.gz) = b4a7eaa1e0cdc91868db6171f03b2f54309e2f24b21d0c22efe05c27548f87a7
+SHA512 (impacket-0.13.1.tar.gz) = 6f5e398d07b9a677c90bb420b5e3d2e7c62ab4ab42f429eb618334632919701671e17d06bf55815f3d5da90dfa3c579abe4e3946c73c6017b5e3332e3cdb8183
+Size (impacket-0.13.1.tar.gz) = 1737704 bytes
+SHA1 (patch-setup.py) = 5b7785ce39692150a0e6eb722ff4e2f710e1f9b2

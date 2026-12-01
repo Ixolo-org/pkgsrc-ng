@@ -1,0 +1,7 @@
+$NetBSD: distinfo,v 1.4 2024/01/09 15:53:59 chopps Exp $
+
+BLAKE2s (libyang/v2.1.128.tar.gz) = d23c83ad49389ec4e0a7351373dbce1f467082f3a99ad4a75af4fc3f55532001
+SHA512 (libyang/v2.1.128.tar.gz) = 506dcb58e6d8682cd1ad47252ddd98b8e093c11be8198169b754834a8e36315884672ee534b1c30abc27be1399417f4497291a2589aa35740189e60f5c9532d8
+Size (libyang/v2.1.128.tar.gz) = 1262102 bytes
+SHA1 (patch-CMakeModules_UseCompat.cmake) = 8511976a8c789e6a8476e57bb5f3ac10ae19af5b
+SHA1 (patch-compat_compat.c) = 9ba1bbbb1efc7e738fbc80e6af6b0f3d7a86e1be

@@ -1,21 +1,22 @@
-# $NetBSD: Makefile,v 1.5 2016/06/08 17:43:40 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.42 2026/06/23 13:20:34 adam Exp $
 
-DISTNAME=	prettytable-0.7.2
+DISTNAME=	prettytable-3.18.0
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
-PKGREVISION=	1
-CATEGORIES=	textproc
-MASTER_SITES=	${MASTER_SITE_PYPI:=P/PrettyTable/}
+CATEGORIES=	textproc python
+MASTER_SITES=	${MASTER_SITE_PYPI:=p/prettytable/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://code.google.com/p/prettytable/
-COMMENT=	Simple Python library for easily displaying tabular data
+HOMEPAGE=	https://github.com/prettytable/prettytable
+COMMENT=	Display tabular data in a visually appealing ASCII table format
 LICENSE=	modified-bsd
+
+TOOL_DEPENDS+=	${PYPKGPREFIX}-hatch-vcs-[0-9]*:../../devel/py-hatch-vcs
+TOOL_DEPENDS+=	${PYPKGPREFIX}-hatchling>=1.27:../../devel/py-hatchling
+DEPENDS+=	${PYPKGPREFIX}-wcwidth-[0-9]*:../../devel/py-wcwidth
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-cov-[0-9]*:../../devel/py-test
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-lazy-fixtures-[0-9]*:../../devel/py-test-lazy-fixtures
 
 USE_LANGUAGES=	# none
 
-post-extract:
-	${CHMOD} -R a+r ${WRKSRC}
-
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

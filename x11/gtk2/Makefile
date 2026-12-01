@@ -1,18 +1,16 @@
-# $NetBSD: Makefile,v 1.281 2016/09/13 13:45:52 prlw1 Exp $
+# $NetBSD: Makefile,v 1.366 2026/09/02 19:05:08 wiz Exp $
 
-DISTNAME=	gtk+-2.24.31
+DISTNAME=	gtk+-2.24.33
 PKGNAME=	${DISTNAME:S/gtk/gtk2/}
+PKGREVISION=	39
 CATEGORIES=	x11 gnome
 MASTER_SITES=	${MASTER_SITE_GNOME:=sources/gtk+/2.24/}
 EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.gtk.org/
+HOMEPAGE=	https://www.gtk.org/
 COMMENT=	GIMP Toolkit v2 - libraries for building X11 user interfaces
 LICENSE=	gnu-lgpl-v2.1
-
-# gtk-builder-convert uses minidom from xml.dom, which needs expat
-DEPENDS+=		${PYPKGPREFIX}-expat-[0-9]*:../../textproc/py-expat
 
 CONFLICTS=		gtk2-engines<2.6.0
 CONFLICTS+=		gail-[0-9]*
@@ -20,12 +18,13 @@ CONFLICTS+=		gail-[0-9]*
 SUPERSEDES=		gail-[0-9]*
 
 USE_PKGLOCALEDIR=	yes
-USE_TOOLS+=		gmake msgfmt perl pkg-config
+USE_TOOLS+=		ggrep gmake msgfmt perl pkg-config
 USE_LANGUAGES=		c c++
 USE_LIBTOOL=		yes
 PTHREAD_AUTO_VARS=	yes
 
 GNU_CONFIGURE=		yes
+GNU_CONFIGURE_ICONV=	no
 # bashism in "configure" (illegal variable substitution), patched
 #CONFIG_SHELL=		bash
 CONFIGURE_ARGS+=	--sysconfdir=${PREFIX}/libdata
@@ -35,6 +34,8 @@ CONFIGURE_ARGS+=	--disable-papi
 CONFIGURE_ENV+=		ac_cv_prog_DB2HTML=false
 MAKE_ENV+=		PKGLOCALEDIR=${PKGLOCALEDIR}
 TEST_TARGET=		check
+
+BROKEN_GETTEXT_DETECTION=	yes
 
 PKGCONFIG_OVERRIDE=	gdk-2.0-uninstalled.pc.in
 PKGCONFIG_OVERRIDE+=	gdk-2.0.pc.in
@@ -58,16 +59,25 @@ CONFIGURE_ARGS.Darwin+=	--disable-visibility
 
 .include "../../mk/bsd.prefs.mk"
 
-# gtk/Makefile.am hardcodes 'grep -o' so require GNU grep on platforms
-# which do not have it.
-.if ${OPSYS} == "SunOS"
-BUILD_DEPENDS+=		grep-[0-9]*:../../textproc/grep
-TOOLS_PATH.grep=	${PREFIX}/bin/ggrep
-.endif
-
 CPPFLAGS+=		-DPREFIX="\"${PREFIX}\""
 
-#SUBST_CLASSES+=		pthread
+.if ${USE_CROSS_COMPILE:tl} == "yes"
+TOOL_DEPENDS+=		glib2-tools>=0:../../devel/glib2-tools
+CONFIGURE_ARGS+=	GLIB_GENMARSHAL=${TOOLBASE:Q}/bin/glib-genmarshal
+CONFIGURE_ARGS+=	GLIB_MKENUMS=${TOOLBASE:Q}/bin/glib-mkenums
+
+# XXX Sure would be nice if this didn't rely on pulling in all the
+# graphics stack dependencies at build-time for this single program.
+TOOL_DEPENDS+=		${PKGNAME}:../../${PKGPATH}
+CONFIGURE_ARGS+=	GTK_UPDATE_ICON_CACHE=${TOOLBASE:Q}/bin/gtk2-update-icon-cache
+.endif
+
+# https://github.com/macports/macports-ports/pull/25847
+.if ${OPSYS} == "Darwin" && ${OPSYS_VERSION} >= 150000
+MAKE_ENV+=		MACOSX_DEPLOYMENT_TARGET=14.0
+.endif
+
+#SUBST_CLASSES+=	pthread
 #SUBST_STAGE.pthread=	pre-configure
 #SUBST_MESSAGE.pthread=	Fixing pthread flags.
 #SUBST_SED.pthread=	-e 's,__PTHREAD_FLAGS__,${BUILDLINK_LDFLAGS.pthread},g'
@@ -79,7 +89,6 @@ SUBST_MESSAGE.iconcache=	Renaming gtk-icon-cache-update.
 SUBST_SED.iconcache=		-e 's,gtk-update-icon-cache,gtk2-update-icon-cache,g'
 SUBST_FILES.iconcache=		gtk/Makefile.in
 
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # not yet ported as of 2.24.22
 REPLACE_PYTHON=	gtk/gtk-builder-convert
 
 # We remove the module databases during post-install since we create them
@@ -89,23 +98,24 @@ post-install:
 	${RM} -f ${DESTDIR}${GTK_IMMODULES_DB}
 
 FILES_SUBST+=		GTK_UPDATE_ICON_CACHE="${PREFIX}/bin/gtk2-update-icon-cache"
-FILES_SUBST+=		ICON_THEME_DIR="${LOCALBASE}/share/icons/hicolor"
+FILES_SUBST+=		ICON_THEME_DIR="${PREFIX}/share/icons"
 INSTALL_TEMPLATES+=	../../x11/gtk2/files/icon-cache.tmpl
-PRINT_PLIST_AWK+=	/^share\/icons\/hicolor\/icon-theme.cache$$/ { next; }
+
+.include "../../mk/compiler.mk"
+.if !empty(PKGSRC_COMPILER:Mgcc)
+CFLAGS+=	-Wno-error=incompatible-pointer-types
+.endif
 
 _BUILDING_GTK2=	yes
 .include "modules.mk"
 
 .include "../../databases/shared-mime-info/buildlink3.mk"
-BUILDLINK_API_DEPENDS.atk+=	atk>=1.30.0
-.include "../../devel/atk/buildlink3.mk"
+BUILDLINK_API_DEPENDS.at-spi2-core+=	at-spi2-core>=2.54
+.include "../../devel/at-spi2-core/buildlink3.mk"
 .include "../../devel/gettext-lib/buildlink3.mk"
 BUILDLINK_API_DEPENDS.glib2+=	glib2>=2.28.0
 .include "../../devel/glib2/buildlink3.mk"
 .include "../../graphics/gdk-pixbuf2/buildlink3.mk"
-BUILDLINK_DEPMETHOD.gobject-introspection:=	build
-BUILDLINK_API_DEPENDS.gobject-introspection+=	gobject-introspection>=0.9.3
-.include "../../devel/gobject-introspection/buildlink3.mk"
 
 .include "options.mk"
 
@@ -118,6 +128,7 @@ BUILDLINK_API_DEPENDS.cairo+=	cairo>=1.6.0
 #.include "../../mk/jpeg.buildlink3.mk"
 #.include "../../graphics/png/buildlink3.mk"
 #.include "../../graphics/tiff/buildlink3.mk"
+.include "../../lang/python/batteries-included.mk"
 .include "../../lang/python/application.mk"
 
 .include "../../mk/bsd.pkg.mk"

@@ -1,22 +1,22 @@
-# $NetBSD: Makefile,v 1.44 2016/07/09 06:39:07 wiz Exp $
+# $NetBSD: Makefile,v 1.55 2025/11/17 11:01:33 wiz Exp $
 #
 
 DISTNAME=	OpenSP-1.5.2
 PKGNAME=	${DISTNAME:S/OpenSP/opensp/}
-PKGREVISION=	6
+PKGREVISION=	11
 CATEGORIES=	textproc
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=openjade/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://openjade.sourceforge.net/doc/index.htm
+HOMEPAGE=	https://openjade.sourceforge.net/doc/index.htm
 COMMENT=	SGML parser, successor to "sp"
 
-BUILD_DEPENDS+=	xmlto-[0-9]*:../../textproc/xmlto
+TOOL_DEPENDS+=	xmlto-[0-9]*:../../textproc/xmlto
 
 CONFLICTS+=	sp-[0-9]*
 
 USE_TOOLS+=		gmake msgfmt perl
-USE_LANGUAGES=		c c++
+USE_LANGUAGES=		c c++03
 USE_LIBTOOL=		yes
 PTHREAD_OPTS+=		require
 USE_PKGLOCALEDIR=	yes
@@ -25,6 +25,9 @@ GNU_CONFIGURE=		yes
 CONFIGURE_ARGS+=	--enable-http \
 			--enable-default-catalog=${PREFIX}/share/sgml/catalog
 REPLACE_PERL+=		unicode/gensyntax.pl
+
+# Avoid bogus error with GCC 14 on some Linux distros.
+CFLAGS.Linux+=		-fpermissive
 
 TEST_TARGET=		check
 

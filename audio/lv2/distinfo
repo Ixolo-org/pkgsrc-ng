@@ -1,6 +1,6 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 01:12:40 agc Exp $
+$NetBSD: distinfo,v 1.10 2023/04/17 17:43:48 adam Exp $
 
-SHA1 (lv2-1.12.0.tar.bz2) = fc914f00d3230354145748a2a4e55df0a03bcbe2
-RMD160 (lv2-1.12.0.tar.bz2) = 60e8f419e3d9813e76463433355b246a15e96ff6
-SHA512 (lv2-1.12.0.tar.bz2) = acc5e05eeeb5291fe5b64e30b5c00a6ef7136922fab7846efc05ccacdeff4d7714f705e632d5b3f6a5314cb3a7b847528fd717fc9ebb5d6f39653c53ac261f85
-Size (lv2-1.12.0.tar.bz2) = 399666 bytes
+BLAKE2s (lv2-1.18.10.tar.xz) = f7ee1affae41b8448d3fea4216b491838a9d6433697d8ca773ee9af735c52d20
+SHA512 (lv2-1.18.10.tar.xz) = ab4bcf593f633b1ed16c0eb6aa4525458a00655ef9c87619bf85eaa966f8fd094a8e871b825f679e0d97923f8bbbf11841ff467022390ca2f1a5b5f66ccd5d1b
+Size (lv2-1.18.10.tar.xz) = 237380 bytes
+SHA1 (patch-meson.build) = 7e332263e885576605d9dd4d8851737b1d1972ef

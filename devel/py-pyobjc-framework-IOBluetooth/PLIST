@@ -1,0 +1,16 @@
+@comment $NetBSD: PLIST,v 1.3 2025/02/05 08:05:33 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/pyobjc-build-info.txt
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/IOBluetooth/_IOBluetooth.so
+${PYSITELIB}/IOBluetooth/__init__.py
+${PYSITELIB}/IOBluetooth/__init__.pyc
+${PYSITELIB}/IOBluetooth/__init__.pyo
+${PYSITELIB}/IOBluetooth/_funcmacros.py
+${PYSITELIB}/IOBluetooth/_funcmacros.pyc
+${PYSITELIB}/IOBluetooth/_funcmacros.pyo
+${PYSITELIB}/IOBluetooth/_metadata.py
+${PYSITELIB}/IOBluetooth/_metadata.pyc
+${PYSITELIB}/IOBluetooth/_metadata.pyo

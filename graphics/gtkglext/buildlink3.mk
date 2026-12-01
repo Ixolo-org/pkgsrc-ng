@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.40 2016/08/03 10:22:14 adam Exp $
+# $NetBSD: buildlink3.mk,v 1.67 2026/09/02 19:02:40 wiz Exp $
 
 BUILDLINK_TREE+=	gtkglext
 
@@ -6,8 +6,8 @@ BUILDLINK_TREE+=	gtkglext
 GTKGLEXT_BUILDLINK3_MK:=
 
 BUILDLINK_API_DEPENDS.gtkglext+=	gtkglext>=1.2.0
-BUILDLINK_ABI_DEPENDS.gtkglext+=	gtkglext>=1.2.0nb31
-BUILDLINK_PKGSRCDIR.gtkglext?=	../../graphics/gtkglext
+BUILDLINK_ABI_DEPENDS.gtkglext+=	gtkglext>=1.2.0nb61
+BUILDLINK_PKGSRCDIR.gtkglext?=		../../graphics/gtkglext
 
 .include "../../devel/pangox-compat/buildlink3.mk"
 .include "../../graphics/glu/buildlink3.mk"

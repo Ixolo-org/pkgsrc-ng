@@ -1,28 +1,31 @@
-# $NetBSD: Makefile,v 1.37 2016/08/03 10:22:17 adam Exp $
+# $NetBSD: Makefile,v 1.69 2026/09/02 19:03:38 wiz Exp $
 
-DISTNAME=	clutter-gst-2.0.12
-PKGREVISION=	2
+DISTNAME=	clutter-gst-3.0.26
+PKGREVISION=	23
 CATEGORIES=	multimedia gnome
-MASTER_SITES=	${MASTER_SITE_GNOME:=sources/clutter-gst/2.0/}
+MASTER_SITES=	${MASTER_SITE_GNOME:=sources/clutter-gst/3.0/}
 EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.clutter-project.org/
+HOMEPAGE=	https://wiki.gnome.org/Projects/Clutter
 COMMENT=	Clutter GStreamer integration
 LICENSE=	gnu-lgpl-v2.1
+
+TOOL_DEPENDS+=	glib2-introspection-[0-9]*:../../devel/glib2-introspection
 
 GNU_CONFIGURE=	yes
 USE_LIBTOOL=	yes
 USE_TOOLS+=	gmake pkg-config
 
+CONFIGURE_ARGS+=	--enable-introspection=yes
+
 PKGCONFIG_OVERRIDE+=	clutter-gst.pc.in
 
-.include "options.mk"
-
+BUILDLINK_DEPMETHOD.gobject-introspection+=	build
+.include "../../devel/gobject-introspection/buildlink3.mk"
 BUILDLINK_API_DEPENDS.clutter+=	clutter>=1.6.0
 .include "../../graphics/clutter/buildlink3.mk"
 .include "../../graphics/cogl/buildlink3.mk"
-BUILDLINK_API_DEPENDS.gstreamer1+=	gstreamer1>=1.2.0
 .include "../../multimedia/gstreamer1/buildlink3.mk"
 .include "../../multimedia/gst-plugins1-base/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 20:44:39 agc Exp $
+$NetBSD: distinfo,v 1.5 2021/10/26 10:27:24 nia Exp $
 
-SHA1 (symbola-ttf-7.17/Symbola.zip) = b386a78a777d7da1e305b7663556dfdf51d8b75e
-RMD160 (symbola-ttf-7.17/Symbola.zip) = 301096408de3fa9e9f710829650e6c349a826924
-SHA512 (symbola-ttf-7.17/Symbola.zip) = e871ba54d558dd9150dd8f6a82f2fe4b1497b356d56440ada323f41bc8a1a21794476a8b69cf1759f21e3c99083ae056a1dcdcce0026b1f76847f2b8a71c2e93
-Size (symbola-ttf-7.17/Symbola.zip) = 2665086 bytes
+BLAKE2s (symbola-ttf-9.17/Symbola.zip) = 4db574da775199154336c0e0dceb3e03608f1b20a757be7af973b80eb0f9a7a9
+SHA512 (symbola-ttf-9.17/Symbola.zip) = 29c2141ba7d5be96b4d2faa52e4d2efbd1ff6a8368fdeae8986a4a3de50522a813c46efd462556b5b6c10bb97777ca068564b9dcdfd7961c485ece5fda18e04c
+Size (symbola-ttf-9.17/Symbola.zip) = 4122777 bytes

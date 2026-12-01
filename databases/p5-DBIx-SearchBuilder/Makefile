@@ -1,16 +1,17 @@
-# $NetBSD: Makefile,v 1.55 2016/07/25 08:03:09 wen Exp $
+# $NetBSD: Makefile,v 1.71 2026/07/16 19:01:41 wiz Exp $
 
-DISTNAME=	DBIx-SearchBuilder-1.67
+DISTNAME=	DBIx-SearchBuilder-1.82
 PKGNAME=	p5-${DISTNAME}
+PKGREVISION=	3
 CATEGORIES=	databases perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=DBIx/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/DBIx-SearchBuilder/
+HOMEPAGE=	https://metacpan.org/release/DBIx-SearchBuilder
 COMMENT=	Extension for easy SQL SELECT Statement generation
 LICENSE=	${PERL5_LICENSE}
 
-BUILD_DEPENDS+=	p5-DBD-SQLite-[0-9]*:../../databases/p5-DBD-SQLite
+TOOL_DEPENDS+=	p5-DBD-SQLite-[0-9]*:../../databases/p5-DBD-SQLite
 
 DEPENDS+=	p5-Cache-Simple-TimedExpiry>=0.21:../../devel/p5-Cache-Simple-TimedExpiry
 DEPENDS+=	p5-Class-ReturnValue>=0.40:../../devel/p5-Class-ReturnValue

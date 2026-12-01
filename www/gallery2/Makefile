@@ -1,20 +1,19 @@
-# $NetBSD: Makefile,v 1.14 2016/09/11 17:03:28 taca Exp $
-#
+# $NetBSD: Makefile,v 1.21 2025/11/17 11:01:38 wiz Exp $
 
 DISTNAME=		gallery-2.3.2-full
 PKGNAME=		gallery-2.3.2
-PKGREVISION=		1
+PKGREVISION=		2
 CATEGORIES=		www graphics
 MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=gallery/}
 
-MAINTAINER=		pettai@NetBSD.org
-HOMEPAGE=		http://gallery.sourceforge.net/
+MAINTAINER=		pkgsrc-users@NetBSD.org
+HOMEPAGE=		https://gallery.sourceforge.net/
 COMMENT=		Web-based photo gallery written in PHP
 LICENSE=		gnu-gpl-v2
 
-DEPENDS+=		${PHP_PKG_PREFIX}-gd>=5.0.4:../../graphics/php-gd
-DEPENDS+=		${PHP_PKG_PREFIX}-gettext>=5.0.4:../../devel/php-gettext
-DEPENDS+=		${PHP_PKG_PREFIX}-{mysql,pgsql}-[0-9]*:../../databases/php-mysql
+DEPENDS+=		${PHP_PKG_PREFIX}-gd>=${PHP_BASE_VERS}:../../graphics/php-gd
+DEPENDS+=		${PHP_PKG_PREFIX}-gettext>=${PHP_BASE_VERS}:../../devel/php-gettext
+DEPENDS+=		${PHP_PKG_PREFIX}-{mysql,pgsql}>=${PHP_BASE_VERS}*:../../databases/php-mysql
 
 PHP_VERSIONS_ACCEPTED=	56
 
@@ -26,10 +25,7 @@ WRKSRC=			${WRKDIR}/gallery2
 
 REPLACE_PERL=		lib/tools/po/*.pl
 
-REPLACE_INTERPRETER+=	php
-REPLACE.php.old=	.*/bin/php
-REPLACE.php.new=	${PREFIX}/bin/php
-REPLACE_FILES.php=	lib/tools/po/extract.php
+REPLACE_PHP+=		lib/tools/po/extract.php
 
 PKG_SYSCONFSUBDIR=	gallery2
 
@@ -58,13 +54,12 @@ SUBST_CLASSES+=		paths
 SUBST_FILES.paths=	${WRKDIR}/gallery2.conf
 SUBST_FILES.paths+=	${WRKDIR}/config.php
 SUBST_VARS.paths+=	G2DIR G2DATA
-SUBST_STAGE.paths=	post-patch
+SUBST_STAGE.paths=	pre-configure
 
 OWN_DIRS_PERMS+=	${G2DATA} ${APACHE_USER} ${APACHE_GROUP} 755
 
 INSTALLATION_DIRS=	share/examples/gallery2
 INSTALLATION_DIRS+=	share/gallery2
-INSTALLATION_DIRS+=	${G2DATA}
 
 post-extract:
 	${CP} ${FILESDIR}/gallery2.conf ${WRKDIR}/

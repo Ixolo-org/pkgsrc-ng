@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 02:47:39 agc Exp $
+$NetBSD: distinfo,v 1.6 2024/06/30 22:11:37 wiz Exp $
 
-SHA1 (spawn-fcgi-1.6.3.tar.gz) = 2b97ea57d9d79745fe8d6051d830fa507b421169
-RMD160 (spawn-fcgi-1.6.3.tar.gz) = 4c09fb3d8b03e17b491c733469570d538d3ff5ce
-SHA512 (spawn-fcgi-1.6.3.tar.gz) = 4f9ad8691562e95f3df6ec5f733db7dc774b2e1c5bbacf77bbb954791dbeca506134d5794efb06b342bc149e7cff2f8173c05070ed214de3634cf1484c08f85f
-Size (spawn-fcgi-1.6.3.tar.gz) = 97921 bytes
+BLAKE2s (spawn-fcgi-1.6.5.tar.gz) = 739fc6ef697545e2701fff8f841305a52568fe058edb16d3dc1e120b2bc25f49
+SHA512 (spawn-fcgi-1.6.5.tar.gz) = 34db201c7a7ecc15fc1fc69b95a7df699d1afe0d9436e06a36f41560e20228f9ccf28c96ae1371a37133250cbe0a5558c001b2d93cd21f0eba0de185b73a9454
+Size (spawn-fcgi-1.6.5.tar.gz) = 107512 bytes

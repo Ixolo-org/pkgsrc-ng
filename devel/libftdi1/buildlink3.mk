@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.1 2013/12/03 01:40:14 mef Exp $
+# $NetBSD: buildlink3.mk,v 1.6 2024/08/17 09:18:41 wiz Exp $
 
 BUILDLINK_TREE+=	libftdi1
 
@@ -6,9 +6,10 @@ BUILDLINK_TREE+=	libftdi1
 LIBFTDI1_BUILDLINK3_MK:=
 
 BUILDLINK_API_DEPENDS.libftdi1+=	libftdi1>=1.0
-BUILDLINK_PKGSRCDIR.libftdi1?=	../../devel/libftdi1
+BUILDLINK_ABI_DEPENDS.libftdi1?=	libftdi1>=1.5nb7
+BUILDLINK_PKGSRCDIR.libftdi1?=		../../devel/libftdi1
 
-.include "../../devel/libusb/buildlink3.mk"
+.include "../../devel/libusb1/buildlink3.mk"
 .endif	# LIBFTDI1_BUILDLINK3_MK
 
 BUILDLINK_TREE+=	-libftdi1

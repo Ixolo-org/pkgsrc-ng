@@ -1,11 +1,13 @@
-# $NetBSD: Makefile,v 1.11 2016/02/08 16:26:49 wiz Exp $
+# $NetBSD: Makefile,v 1.14 2026/02/18 08:05:58 wiz Exp $
 
-DISTNAME=		xdelta3-3.0.11
+DISTNAME=		xdelta3-3.1.0
 CATEGORIES=		devel
-MASTER_SITES=		https://github.com/jmacd/xdelta-devel/releases/download/v3.0.11/
+MASTER_SITES=		${MASTER_SITE_GITHUB:=jmacd/}
+GITHUB_PROJECT=		xdelta-gpl
+GITHUB_RELEASE=		v${PKGVERSION_NOREV}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://xdelta.org/
+HOMEPAGE=		https://github.com/jmacd/xdelta
 COMMENT=		Enhanced diff that works on binary files (version 3.x)
 LICENSE=		gnu-gpl-v2
 

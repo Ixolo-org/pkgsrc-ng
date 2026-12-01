@@ -1,24 +1,19 @@
-# $NetBSD: Makefile,v 1.38 2016/07/09 06:38:19 wiz Exp $
+# $NetBSD: Makefile,v 1.62 2026/09/02 19:02:31 wiz Exp $
 
-DISTNAME=	cairomm-1.12.0
-PKGREVISION=	2
+DISTNAME=	cairomm-1.14.6
+PKGREVISION=	1
 CATEGORIES=	graphics
-MASTER_SITES=	http://cairographics.org/releases/
+MASTER_SITES=	https://cairographics.org/releases/
+EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	adam@NetBSD.org
-HOMEPAGE=	http://cairographics.org/cairomm/
-COMMENT=	C++ API for cairo
+HOMEPAGE=	https://cairographics.org/cairomm/
+COMMENT=	C++ API for cairo (1.0 API)
 LICENSE=	gnu-lgpl-v2
 
 USE_LANGUAGES=		c c++
-USE_LIBTOOL=		yes
 USE_PKGLOCALEDIR=	yes
-USE_TOOLS+=		gmake perl pkg-config
-GNU_CONFIGURE=		yes
-# long file name, does not extract correctly with NetBSD tar(1):
-# classhash__load__check__resize__trigger__size__base__inherit__graph.png
-EXTRACT_USING=		bsdtar
-
+USE_TOOLS+=		pkg-config
 PKGCONFIG_OVERRIDE+=	data/cairomm-1.0.pc.in
 PKGCONFIG_OVERRIDE+=	data/cairomm-ft-1.0.pc.in
 PKGCONFIG_OVERRIDE+=	data/cairomm-pdf-1.0.pc.in
@@ -33,20 +28,20 @@ PKGCONFIG_OVERRIDE+=	data/cairomm-win32-font-1.0.pc.in
 PKGCONFIG_OVERRIDE+=	data/cairomm-xlib-1.0.pc.in
 PKGCONFIG_OVERRIDE+=	data/cairomm-xlib-xrender-1.0.pc.in
 
-CONFIGURE_ARGS+=	--disable-docs
-
 PLIST_VARS+=	x11 quartz
 
 .include "../../mk/bsd.prefs.mk"
 
-BUILDLINK_ABI_DEPENDS.libsigcpp+=	libsigc++>=2.5.1
 .include "../../devel/libsigc++/buildlink3.mk"
-BUILDLINK_API_DEPENDS.cairo+=	cairo>=1.8
+.include "../../devel/meson/build.mk"
+BUILDLINK_API_DEPENDS.mm-common+=	mm-common>=1.0.4
+.include "../../devel/mm-common/buildlink3.mk"
+BUILDLINK_API_DEPENDS.cairo+=	cairo>=1.12
 .include "../../graphics/cairo/buildlink3.mk"
-.if !empty(PKG_BUILD_OPTIONS.cairo:Mx11)
+.if ${PKG_BUILD_OPTIONS.cairo:Mx11}
 PLIST.x11=	yes
 .endif
-.if !empty(PKG_BUILD_OPTIONS.cairo:Mquartz)
+.if ${PKG_BUILD_OPTIONS.cairo:Mquartz}
 PLIST.quartz=	yes
 .endif
 .include "../../mk/bsd.pkg.mk"

@@ -1,9 +1,9 @@
-# $NetBSD: Makefile,v 1.23 2016/08/03 10:22:28 adam Exp $
+# $NetBSD: Makefile,v 1.63 2026/09/02 19:00:48 wiz Exp $
 
 DISTNAME=	gmpc-albumview-11.8.16
-PKGREVISION=	4
+PKGREVISION=	42
 CATEGORIES=	audio
-MASTER_SITES=	http://download.sarine.nl/Programs/gmpc/11.8/
+MASTER_SITES=	https://download.sarine.nl/Programs/gmpc/11.8/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	http://gmpc.wikia.com/wiki/GMPC_PLUGIN_ALBUMVIEW
@@ -13,6 +13,9 @@ LICENSE=	gnu-gpl-v2
 GNU_CONFIGURE=	yes
 USE_LIBTOOL=	yes
 USE_TOOLS+=	intltool pkg-config msgfmt
+
+CFLAGS+=	-Wno-incompatible-pointer-types
+CFLAGS+=	-Wno-implicit-function-declaration
 
 .include "../../audio/gmpc/buildlink3.mk"
 .include "../../textproc/libxml2/buildlink3.mk"

@@ -1,24 +1,24 @@
-# $NetBSD: Makefile,v 1.3 2015/11/08 08:53:52 wiz Exp $
+# $NetBSD: Makefile,v 1.45 2026/08/11 05:45:41 adam Exp $
 
-DISTNAME=	greenlet-0.4.9
+DISTNAME=	greenlet-3.5.5
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
 CATEGORIES=	devel python
 MASTER_SITES=	${MASTER_SITE_PYPI:=g/greenlet/}
-EXTRACT_SUFX=	.zip
 
 MAINTAINER=	kamel.derouiche@gmail.com
 HOMEPAGE=	https://github.com/python-greenlet/greenlet
 COMMENT=	Lightweight in-process concurrent programming
 LICENSE=	mit
 
-USE_LANGUAGES=	c c++
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+TEST_DEPENDS+=	${PYPKGPREFIX}-objgraph-[0-9]*:../../graphics/py-objgraph
+TEST_DEPENDS+=	${PYPKGPREFIX}-psutil-[0-9]*:../../sysutils/py-psutil
 
-#BUILD_DEPENDS+=	${PYPKGPREFIX}-tox-[0-9]*:../../devel/py-tox
-#BUILD_DEPENDS+=	${PYPKGPREFIX}-docutils-[0-9]*:../../textproc/py-docutils
-#BUILD_DEPENDS+=	${PYPKGPREFIX}-sphinx-[0-9]*:../../textproc/py-sphinx
+USE_CXX_FEATURES=	c++11
+USE_LANGUAGES=		c c++
 
-#do-test:
-#	cd ${WRKSRC} && tox
+# sorry, unimplemented: non-trivial designated initializers not supported
+GCC_REQD+=		8
 
-.include "../../lang/python/distutils.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

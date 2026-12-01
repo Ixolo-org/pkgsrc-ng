@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.7 2016/03/15 14:46:51 taca Exp $
+$NetBSD: distinfo,v 1.19 2025/08/24 14:10:32 taca Exp $
 
-SHA1 (net-ldap-0.14.0.gem) = 453a90f209363ee56d86f2cfc386b1406119e920
-RMD160 (net-ldap-0.14.0.gem) = e790ad35a7a1eb86be7bd8b1ea6f262b2a54faf3
-SHA512 (net-ldap-0.14.0.gem) = 313040d6dd7d450377b246ac134416a3c21bfed95c3d900fe542d3a92fd3c2e5801d7bf2e4cfcde4ba15c3195a36168ce6b6bdc68282c19fde13dbae03c019a0
-Size (net-ldap-0.14.0.gem) = 94208 bytes
+BLAKE2s (net-ldap-0.20.0.gem) = 080bc62afbaecc1f8e846688d92aa7609c462f37572c16897604a1c320fcc2be
+SHA512 (net-ldap-0.20.0.gem) = 06ada74418df3d200d53e000a642b9ef6f52d73e5906cf4c61ba394b115da87dc8cf058d98e7ef9aa59614dd94d5a09dd2d0efdf100a6999e5915c157131d581
+Size (net-ldap-0.20.0.gem) = 68096 bytes

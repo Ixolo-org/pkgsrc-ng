@@ -1,20 +1,24 @@
-# $NetBSD: Makefile,v 1.2 2014/01/17 14:35:06 wiz Exp $
+# $NetBSD: Makefile,v 1.16 2026/04/15 08:10:07 adam Exp $
 
-VERSION=	1.0.1
-DISTNAME=	v${VERSION}
-PKGNAME=	${PYPKGPREFIX}-audioread-${VERSION}
-CATEGORIES=	audio
-MASTER_SITES=	https://github.com/sampsyo/audioread/archive/
-DIST_SUBDIR=	audioread
+DISTNAME=	audioread-3.1.0
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
+CATEGORIES=	audio python
+MASTER_SITES=	${MASTER_SITE_PYPI:=a/audioread/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	https://github.com/sampsyo/audioread
 COMMENT=	Audio file decoder
 LICENSE=	mit
 
-WRKSRC=		${WRKDIR}/audioread-${VERSION}
-USE_LANGUAGES=	# none
-EGG_NAME=	audioread-${VERSION}
+TOOL_DEPENDS+=	${PYPKGPREFIX}-poetry-core>0:../../devel/py-poetry-core
 
-.include "../../lang/python/distutils.mk"
+USE_LANGUAGES=	# none
+
+.include "../../lang/python/pyversion.mk"
+.if ${PYTHON_VERSION} >= 313
+DEPENDS+=	${PYPKGPREFIX}-standard-aifc>=3.13:../../audio/py-standard-aifc
+DEPENDS+=	${PYPKGPREFIX}-standard-sunau>=3.13:../../audio/py-standard-sunau
+.endif
+
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

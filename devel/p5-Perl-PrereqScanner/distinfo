@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/11/03 03:28:40 agc Exp $
+$NetBSD: distinfo,v 1.10 2023/04/29 22:50:42 wen Exp $
 
-SHA1 (Perl-PrereqScanner-1.023.tar.gz) = ec1286957f4c43673de022e4f91e9ccb22caa103
-RMD160 (Perl-PrereqScanner-1.023.tar.gz) = 667d84918caa52f71f015c4c714eb54105ebc4dc
-SHA512 (Perl-PrereqScanner-1.023.tar.gz) = 9f2b6f7b7f5c7a34405cde8f1a31bedc001a877e04759ecae9529821d00869d2273c35b8c855f12f54ba27cfa99fc4b4ccf464603e2ad1c087f76a9f17856b47
-Size (Perl-PrereqScanner-1.023.tar.gz) = 28136 bytes
+BLAKE2s (Perl-PrereqScanner-1.100.tar.gz) = 8187b7d76a76b44ba97e088ae6d42b546221c770a23b0c829f9413f20e5ef875
+SHA512 (Perl-PrereqScanner-1.100.tar.gz) = 425ba26c4135647821d121a7e14039c7fdbb6a18912be2c82664f972c41b7f8f6c62c93eeaa40f9340a693dba713c60b2f6abffad5542be7c2ae6072dba97200
+Size (Perl-PrereqScanner-1.100.tar.gz) = 28984 bytes

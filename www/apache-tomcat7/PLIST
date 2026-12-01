@@ -1,4 +1,4 @@
-@comment $NetBSD: PLIST,v 1.16 2016/05/01 00:41:29 ryoon Exp $
+@comment $NetBSD: PLIST,v 1.25 2024/07/18 11:55:53 ryoon Exp $
 share/doc/tomcat/LICENSE
 share/doc/tomcat/NOTICE
 share/doc/tomcat/RELEASE-NOTES
@@ -10,6 +10,9 @@ share/examples/tomcat/logging.properties
 share/examples/tomcat/server.xml
 share/examples/tomcat/tomcat-users.xml
 share/examples/tomcat/web.xml
+share/tomcat/BUILDING.txt
+share/tomcat/CONTRIBUTING.md
+share/tomcat/README.md
 share/tomcat/bin/bootstrap.jar
 share/tomcat/bin/catalina-tasks.xml
 share/tomcat/bin/catalina.sh
@@ -25,6 +28,7 @@ share/tomcat/bin/tomcat-juli.jar
 share/tomcat/bin/tomcat-native.tar.gz
 share/tomcat/bin/tool-wrapper.sh
 share/tomcat/bin/version.sh
+share/tomcat/conf/tomcat-users.xsd
 share/tomcat/lib/annotations-api.jar
 share/tomcat/lib/catalina-ant.jar
 share/tomcat/lib/catalina-ha.jar
@@ -39,23 +43,24 @@ share/tomcat/lib/servlet-api.jar
 share/tomcat/lib/tomcat-api.jar
 share/tomcat/lib/tomcat-coyote.jar
 share/tomcat/lib/tomcat-dbcp.jar
+share/tomcat/lib/tomcat-i18n-de.jar
 share/tomcat/lib/tomcat-i18n-es.jar
 share/tomcat/lib/tomcat-i18n-fr.jar
 share/tomcat/lib/tomcat-i18n-ja.jar
+share/tomcat/lib/tomcat-i18n-ko.jar
+share/tomcat/lib/tomcat-i18n-ru.jar
+share/tomcat/lib/tomcat-i18n-zh-CN.jar
 share/tomcat/lib/tomcat-jdbc.jar
 share/tomcat/lib/tomcat-util.jar
 share/tomcat/lib/tomcat7-websocket.jar
 share/tomcat/lib/websocket-api.jar
 share/tomcat/webapps/ROOT/RELEASE-NOTES.txt
 share/tomcat/webapps/ROOT/WEB-INF/web.xml
-share/tomcat/webapps/ROOT/asf-logo-wide.gif
-share/tomcat/webapps/ROOT/asf-logo.png
+share/tomcat/webapps/ROOT/asf-logo-wide.svg
 share/tomcat/webapps/ROOT/bg-button.png
 share/tomcat/webapps/ROOT/bg-middle.png
-share/tomcat/webapps/ROOT/bg-nav-item.png
 share/tomcat/webapps/ROOT/bg-nav.png
 share/tomcat/webapps/ROOT/bg-upper.png
-share/tomcat/webapps/ROOT/build.xml
 share/tomcat/webapps/ROOT/favicon.ico
 share/tomcat/webapps/ROOT/index.jsp
 share/tomcat/webapps/ROOT/tomcat-power.gif
@@ -68,6 +73,7 @@ share/tomcat/webapps/docs/RELEASE-NOTES.txt
 share/tomcat/webapps/docs/RUNNING.txt
 share/tomcat/webapps/docs/WEB-INF/web.xml
 share/tomcat/webapps/docs/aio.html
+share/tomcat/webapps/docs/annotationapi/index.html
 share/tomcat/webapps/docs/api/index.html
 share/tomcat/webapps/docs/appdev/build.xml.txt
 share/tomcat/webapps/docs/appdev/deployment.html
@@ -139,18 +145,11 @@ share/tomcat/webapps/docs/deployer-howto.html
 share/tomcat/webapps/docs/developers.html
 share/tomcat/webapps/docs/elapi/index.html
 share/tomcat/webapps/docs/extras.html
-share/tomcat/webapps/docs/funcspecs/fs-admin-apps.html
-share/tomcat/webapps/docs/funcspecs/fs-admin-objects.html
-share/tomcat/webapps/docs/funcspecs/fs-admin-opers.html
-share/tomcat/webapps/docs/funcspecs/fs-default.html
-share/tomcat/webapps/docs/funcspecs/fs-jdbc-realm.html
-share/tomcat/webapps/docs/funcspecs/fs-jndi-realm.html
-share/tomcat/webapps/docs/funcspecs/fs-memory-realm.html
-share/tomcat/webapps/docs/funcspecs/index.html
-share/tomcat/webapps/docs/funcspecs/mbean-names.html
+share/tomcat/webapps/docs/host-manager-howto.html
+share/tomcat/webapps/docs/html-host-manager-howto.html
 share/tomcat/webapps/docs/html-manager-howto.html
 share/tomcat/webapps/docs/images/add.gif
-share/tomcat/webapps/docs/images/asf-logo.gif
+share/tomcat/webapps/docs/images/asf-logo.svg
 share/tomcat/webapps/docs/images/code.gif
 share/tomcat/webapps/docs/images/cors-flowchart.png
 share/tomcat/webapps/docs/images/design.gif
@@ -158,6 +157,7 @@ share/tomcat/webapps/docs/images/docs.gif
 share/tomcat/webapps/docs/images/fix.gif
 share/tomcat/webapps/docs/images/printer.gif
 share/tomcat/webapps/docs/images/tomcat.gif
+share/tomcat/webapps/docs/images/tomcat.png
 share/tomcat/webapps/docs/images/tomcat.svg
 share/tomcat/webapps/docs/images/update.gif
 share/tomcat/webapps/docs/images/void.gif
@@ -171,7 +171,8 @@ share/tomcat/webapps/docs/jspapi/index.html
 share/tomcat/webapps/docs/logging.html
 share/tomcat/webapps/docs/manager-howto.html
 share/tomcat/webapps/docs/maven-jars.html
-share/tomcat/webapps/docs/mbeans-descriptor-howto.html
+share/tomcat/webapps/docs/mbeans-descriptors-howto.html
+share/tomcat/webapps/docs/mbeans-descriptors.dtd
 share/tomcat/webapps/docs/monitoring.html
 share/tomcat/webapps/docs/proxy-howto.html
 share/tomcat/webapps/docs/realm-howto.html
@@ -199,10 +200,14 @@ share/tomcat/webapps/examples/WEB-INF/classes/CookieExample.java
 share/tomcat/webapps/examples/WEB-INF/classes/HelloWorldExample.class
 share/tomcat/webapps/examples/WEB-INF/classes/HelloWorldExample.java
 share/tomcat/webapps/examples/WEB-INF/classes/LocalStrings.properties
-share/tomcat/webapps/examples/WEB-INF/classes/LocalStrings_en.properties
+share/tomcat/webapps/examples/WEB-INF/classes/LocalStrings_de.properties
 share/tomcat/webapps/examples/WEB-INF/classes/LocalStrings_es.properties
 share/tomcat/webapps/examples/WEB-INF/classes/LocalStrings_fr.properties
+share/tomcat/webapps/examples/WEB-INF/classes/LocalStrings_ja.properties
+share/tomcat/webapps/examples/WEB-INF/classes/LocalStrings_ko.properties
 share/tomcat/webapps/examples/WEB-INF/classes/LocalStrings_pt.properties
+share/tomcat/webapps/examples/WEB-INF/classes/LocalStrings_ru.properties
+share/tomcat/webapps/examples/WEB-INF/classes/LocalStrings_zh_CN.properties
 share/tomcat/webapps/examples/WEB-INF/classes/RequestHeaderExample.class
 share/tomcat/webapps/examples/WEB-INF/classes/RequestHeaderExample.java
 share/tomcat/webapps/examples/WEB-INF/classes/RequestInfoExample.class
@@ -224,6 +229,8 @@ share/tomcat/webapps/examples/WEB-INF/classes/async/Async2.class
 share/tomcat/webapps/examples/WEB-INF/classes/async/Async2.java
 share/tomcat/webapps/examples/WEB-INF/classes/async/Async3.class
 share/tomcat/webapps/examples/WEB-INF/classes/async/Async3.java
+share/tomcat/webapps/examples/WEB-INF/classes/async/AsyncStockContextListener.class
+share/tomcat/webapps/examples/WEB-INF/classes/async/AsyncStockContextListener.java
 share/tomcat/webapps/examples/WEB-INF/classes/async/AsyncStockServlet.class
 share/tomcat/webapps/examples/WEB-INF/classes/async/AsyncStockServlet.java
 share/tomcat/webapps/examples/WEB-INF/classes/async/Stockticker$Stock.class
@@ -265,8 +272,6 @@ share/tomcat/webapps/examples/WEB-INF/classes/examples/FooTagExtraInfo.class
 share/tomcat/webapps/examples/WEB-INF/classes/examples/FooTagExtraInfo.java
 share/tomcat/webapps/examples/WEB-INF/classes/examples/LogTag.class
 share/tomcat/webapps/examples/WEB-INF/classes/examples/LogTag.java
-share/tomcat/webapps/examples/WEB-INF/classes/examples/ShowSource.class
-share/tomcat/webapps/examples/WEB-INF/classes/examples/ShowSource.java
 share/tomcat/webapps/examples/WEB-INF/classes/examples/ValuesTag.class
 share/tomcat/webapps/examples/WEB-INF/classes/examples/ValuesTag.java
 share/tomcat/webapps/examples/WEB-INF/classes/filters/ExampleFilter.class
@@ -548,8 +553,6 @@ share/tomcat/webapps/examples/jsp/simpletag/foo.jsp.html
 share/tomcat/webapps/examples/jsp/snp/snoop.html
 share/tomcat/webapps/examples/jsp/snp/snoop.jsp
 share/tomcat/webapps/examples/jsp/snp/snoop.jsp.html
-share/tomcat/webapps/examples/jsp/source.jsp
-share/tomcat/webapps/examples/jsp/source.jsp.html
 share/tomcat/webapps/examples/jsp/tagplugin/choose.html
 share/tomcat/webapps/examples/jsp/tagplugin/choose.jsp
 share/tomcat/webapps/examples/jsp/tagplugin/choose.jsp.html
@@ -593,9 +596,10 @@ share/tomcat/webapps/host-manager/META-INF/context.xml
 share/tomcat/webapps/host-manager/WEB-INF/jsp/401.jsp
 share/tomcat/webapps/host-manager/WEB-INF/jsp/403.jsp
 share/tomcat/webapps/host-manager/WEB-INF/jsp/404.jsp
+share/tomcat/webapps/host-manager/WEB-INF/manager.xml
 share/tomcat/webapps/host-manager/WEB-INF/web.xml
 share/tomcat/webapps/host-manager/images/add.gif
-share/tomcat/webapps/host-manager/images/asf-logo.gif
+share/tomcat/webapps/host-manager/images/asf-logo.svg
 share/tomcat/webapps/host-manager/images/code.gif
 share/tomcat/webapps/host-manager/images/design.gif
 share/tomcat/webapps/host-manager/images/docs.gif
@@ -604,7 +608,6 @@ share/tomcat/webapps/host-manager/images/tomcat.gif
 share/tomcat/webapps/host-manager/images/update.gif
 share/tomcat/webapps/host-manager/images/void.gif
 share/tomcat/webapps/host-manager/index.jsp
-share/tomcat/webapps/host-manager/manager.xml
 share/tomcat/webapps/manager/META-INF/context.xml
 share/tomcat/webapps/manager/WEB-INF/jsp/401.jsp
 share/tomcat/webapps/manager/WEB-INF/jsp/403.jsp
@@ -613,7 +616,7 @@ share/tomcat/webapps/manager/WEB-INF/jsp/sessionDetail.jsp
 share/tomcat/webapps/manager/WEB-INF/jsp/sessionsList.jsp
 share/tomcat/webapps/manager/WEB-INF/web.xml
 share/tomcat/webapps/manager/images/add.gif
-share/tomcat/webapps/manager/images/asf-logo.gif
+share/tomcat/webapps/manager/images/asf-logo.svg
 share/tomcat/webapps/manager/images/code.gif
 share/tomcat/webapps/manager/images/design.gif
 share/tomcat/webapps/manager/images/docs.gif

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/11/03 23:33:35 agc Exp $
+$NetBSD: distinfo,v 1.12 2025/01/30 04:35:20 pho Exp $
 
-SHA1 (scientific-0.3.3.5.tar.gz) = 5799028096dedde65dd0ea07b5c7d8ec9d7cacb1
-RMD160 (scientific-0.3.3.5.tar.gz) = 421d75491a252573079947c3578f66b73416dc0b
-SHA512 (scientific-0.3.3.5.tar.gz) = 29a87c20b8d6fd618de7bb35eb2d0b5ee6e2c2667b8ba5574e3a3abce90a23a49a2a7b3f8883fd6def7c701c0762d83ab80bffad142a9f9be636d98d1c56d102
-Size (scientific-0.3.3.5.tar.gz) = 18196 bytes
+BLAKE2s (scientific-0.3.8.0.tar.gz) = 3355b1008759331f10d0dc4dce684ee5385290c7548bb71563f5591a7124d1fb
+SHA512 (scientific-0.3.8.0.tar.gz) = 7d56ffb6806d2fc8d771bb666dc417a0256b618e2d530f41065cdf94ae7842f4d24bc9323a5bab006dd5d50ffff5fc899b25b7361c51d62aeb73a2a0ac0195d4
+Size (scientific-0.3.8.0.tar.gz) = 24314 bytes

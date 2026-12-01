@@ -1,24 +1,23 @@
-# $NetBSD: Makefile,v 1.14 2016/06/08 19:22:27 wiz Exp $
+# $NetBSD: Makefile,v 1.29 2026/07/16 19:01:40 wiz Exp $
 #
 
-DISTNAME=	DBIx-Connector-0.56
+DISTNAME=	DBIx-Connector-0.60
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	1
+PKGREVISION=	2
 CATEGORIES=	databases perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=DBIx/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/DBIx-Connector/
+HOMEPAGE=	https://metacpan.org/release/DBIx-Connector
 COMMENT=	Fast, safe DBI connection and transaction management
 LICENSE=	${PERL5_LICENSE}
 
-BUILD_DEPENDS+=	p5-Test-MockModule>=0.05:../../devel/p5-Test-MockModule
-BUILD_DEPENDS+=	p5-Test-Pod>=1.26:../../devel/p5-Test-Pod
-BUILD_DEPENDS+=	p5-Test-Pod-Coverage>=1.08:../../devel/p5-Test-Pod-Coverage
+TOOL_DEPENDS+=	p5-Test-MockModule>=0.05:../../devel/p5-Test-MockModule
+TOOL_DEPENDS+=	p5-Test-Pod>=1.26:../../devel/p5-Test-Pod
+TOOL_DEPENDS+=	p5-Test-Pod-Coverage>=1.08:../../devel/p5-Test-Pod-Coverage
 
 USE_LANGUAGES=		# empty
 PERL5_PACKLIST=		auto/DBIx/Connector/.packlist
-PERL5_MODULE_TYPE=	Module::Build
 
 BUILDLINK_API_DEPENDS.p5-DBI+=	p5-DBI>=1.614
 .include "../../databases/p5-DBI/buildlink3.mk"

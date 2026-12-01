@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.2 2015/05/31 03:21:15 markd Exp $
+# $NetBSD: Makefile,v 1.6 2025/05/09 22:36:29 markd Exp $
 
 DISTNAME=	aramaic-serto.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-1.0
-TEXLIVE_REV=	30042
+PKGNAME=	tex-${DISTNAME:S/./-/}-1.3.2
+TEXLIVE_REV=	74548
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/aramaic-serto
+HOMEPAGE=	https://ctan.org/pkg/aramaic-serto
 COMMENT=	Documentation for tex-aramaic-serto
 LICENSE=	lppl-1.3c
 

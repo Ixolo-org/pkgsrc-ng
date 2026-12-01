@@ -1,18 +1,19 @@
-# $NetBSD: Makefile,v 1.47 2016/08/03 10:22:37 adam Exp $
+# $NetBSD: Makefile,v 1.65 2026/09/02 19:01:23 wiz Exp $
 #
 
-DISTNAME=	cvsgraph-1.6.1
-PKGREVISION=	13
+DISTNAME=	cvsgraph-1.7.2
+PKGREVISION=	10
 CATEGORIES=	devel scm
-MASTER_SITES=	http://www.akhphd.au.dk/~bertho/cvsgraph/release/
+MASTER_SITES=	https://www.vagrearg.org/cvsgraph/release/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.akhphd.au.dk/~bertho/cvsgraph/
+HOMEPAGE=	https://www.vagrearg.org/content/cvsgraph
 COMMENT=	Graphically represents CVS/RCS branches and file revisions
+LICENSE=	gnu-gpl-v2
 
 MAKE_JOBS_SAFE=	no
 
-USE_TOOLS+=		bison lex
+USE_TOOLS+=		bison lex pkg-config
 GNU_CONFIGURE=		YES
 CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR:Q}
 
@@ -23,13 +24,9 @@ PLIST_SUBST+=	PKGBASE=${PKGBASE:Q}
 
 BUILD_TARGET=	cvsgraph
 
-SUBST_CLASSES+=		man
-SUBST_STAGE.man=	pre-install
-SUBST_FILES.man=	cvsgraph.1
-SUBST_SED.man=		-e "s|/usr/local/etc|${PKG_SYSCONFDIR}|g"
-SUBST_MESSAGE.man=	Fixing man page paths.
-
 INSTALLATION_DIRS=	bin ${PKGMANDIR}/man1 ${PKGMANDIR}/man5
+
+CHECK_PORTABILITY_SKIP=	cvsgraph.conf.5.in
 
 do-install:
 	${INSTALL_PROGRAM} ${WRKSRC}/cvsgraph ${DESTDIR}${PREFIX}/bin
@@ -40,7 +37,7 @@ do-install:
 
 	${INSTALL_DATA_DIR} ${DESTDIR}${DOCDIR}
 	${INSTALL_DATA} ${WRKSRC}/README ${DESTDIR}${DOCDIR}
-	${INSTALL_DATA} ${WRKSRC}/LICENSE ${DESTDIR}${DOCDIR}
+	${INSTALL_DATA} ${WRKSRC}/COPYING ${DESTDIR}${DOCDIR}
 
 	${INSTALL_DATA_DIR} ${DESTDIR}${EGDIR}
 	${INSTALL_DATA} ${WRKSRC}/cvsgraph.conf ${DESTDIR}${EGDIR}

@@ -1,9 +1,9 @@
-# $NetBSD: Makefile,v 1.14 2015/09/07 01:02:00 dsainty Exp $
+# $NetBSD: Makefile,v 1.16 2022/03/10 15:05:05 ryoon Exp $
 
 .include "../../multimedia/mediainfo/Makefile.common"
 
 PKGNAME=		mediainfo-${MIVER}
-LICENSE=		gnu-lgpl-v3
+LICENSE=		2-clause-bsd
 
 USE_TOOLS+=		autoconf automake autoreconf gmake pkg-config
 USE_LIBTOOL=		yes

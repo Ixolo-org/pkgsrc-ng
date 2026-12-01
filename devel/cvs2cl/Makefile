@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.26 2016/07/09 06:38:06 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.32 2022/06/28 11:31:41 wiz Exp $
 
 DISTNAME=	cvs2cl-2.59
-PKGREVISION=	5
+PKGREVISION=	10
 CATEGORIES=	devel scm
 MASTER_SITES=	${MASTER_SITE_LOCAL}
 EXTRACT_SUFX=	# Nothing
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.red-bean.com/cvs2cl/
+HOMEPAGE=	https://www.red-bean.com/cvs2cl/
 COMMENT=	CVS-log-message-to-ChangeLog conversion script
 
 WRKSRC=		${WRKDIR}

@@ -1,12 +1,19 @@
-# $NetBSD: options.mk,v 1.40 2015/09/08 14:03:04 fhajny Exp $
+# $NetBSD: options.mk,v 1.45 2026/05/21 15:14:20 jakllsch Exp $
 
 # Global and legacy options
 
 PKG_OPTIONS_VAR=	PKG_OPTIONS.postfix
-PKG_SUPPORTED_OPTIONS=	sasl tls eai
-PKG_SUGGESTED_OPTIONS=	tls
+PKG_SUPPORTED_OPTIONS=	blocklist sasl tls eai
+PKG_SUGGESTED_OPTIONS=	blocklist sasl tls
 
 .include "../../mk/bsd.options.mk"
+
+###
+### blocklist support
+###
+.if !empty(PKG_OPTIONS:Mblocklist)
+CCARGS+=	-DUSE_BLOCKLIST
+.endif
 
 ###
 ### STARTTLS support
@@ -36,9 +43,6 @@ AUXLIBS+=	-L${BUILDLINK_PREFIX.cyrus-sasl}/lib			\
 		${COMPILER_RPATH_FLAG}${BUILDLINK_PREFIX.cyrus-sasl}/lib \
 		-lsasl2
 PLIST.csasl=	yes
-MESSAGE_SRC+=	${PKGDIR}/MESSAGE.sasl
-MESSAGE_SUBST+=	PKG_SYSCONFDIR=${PKG_SYSCONFDIR}
-MESSAGE_SUBST+=	SASLLIBDIR=${SASLLIBDIR}
 MAKE_DIRS+=	${SASLLIBDIR}
 CONF_FILES+=	${EXAMPLEDIR}/smtpd.conf ${SASLLIBDIR}/smtpd.conf
 .else
@@ -50,13 +54,14 @@ CCARGS+=	-DDEF_SERVER_SASL_TYPE=\"dovecot\"
 ###
 .if !empty(PKG_OPTIONS:Meai)
 .  include "../../textproc/icu/buildlink3.mk"
-CCARGS+=	-DHAS_EAI -I${BUILDLINK_PREFIX.icu}/include
+CCARGS+=	-I${BUILDLINK_PREFIX.icu}/include
 AUXLIBS+=	-L${BUILDLINK_PREFIX.icu}/lib -licuuc			\
 		${COMPILER_RPATH_FLAG}${BUILDLINK_PREFIX.icu}/lib
 .else
 CCARGS+=	-DNO_EAI
 
 post-install:
-	cd ${WRKSRC} && ${SETENV} LD_LIBRARY_PATH=${WRKSRC}/lib bin/postconf	\
+	cd ${WRKSRC} && ${SETENV} LD_LIBRARY_PATH=${WRKSRC}/lib \
+		DYLD_LIBRARY_PATH=${WRKSRC}/lib bin/postconf \
 		-c ${DESTDIR}${EXAMPLEDIR} smtputf8_enable=no
 .endif

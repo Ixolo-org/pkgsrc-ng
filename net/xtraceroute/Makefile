@@ -1,15 +1,15 @@
-# $NetBSD: Makefile,v 1.59 2015/07/04 16:18:39 joerg Exp $
+# $NetBSD: Makefile,v 1.65 2025/08/30 22:46:07 wiz Exp $
 #
 
 DISTNAME=	xtraceroute-0.8.14
-PKGREVISION=	14
+PKGREVISION=	18
 CATEGORIES=	net x11
 MASTER_SITES=	http://www.dtek.chalmers.se/~d3august/xt/dl/
 DISTFILES=	${DISTNAME}${EXTRACT_SUFX} \
 		ndg_files.tar.gz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.dtek.chalmers.se/~d3august/xt/index.html
+#HOMEPAGE=	http://www.dtek.chalmers.se/~d3august/xt/index.html
 COMMENT=	Graphical version of traceroute, which traces the route IP packets go
 
 GNU_CONFIGURE=		yes
@@ -17,9 +17,9 @@ USE_PKGLOCALEDIR=	yes
 USE_TOOLS+=		msgfmt
 USE_FEATURES=		snprintf
 
-CONFIGURE_ARGS+= --with-gtk-prefix="${BUILDLINK_PREFIX.gtk}"
-CONFIGURE_ARGS+= --with-GL-prefix=${LOCALBASE}
-CONFIGURE_ARGS+= --with-lib-MesaGL
+CONFIGURE_ARGS+=	--with-gtk-prefix="${BUILDLINK_PREFIX.gtk}"
+CONFIGURE_ARGS+=	--with-GL-prefix=${LOCALBASE}
+CONFIGURE_ARGS+=	--with-lib-MesaGL
 
 .include "../../mk/bsd.prefs.mk"
 

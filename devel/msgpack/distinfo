@@ -1,6 +1,6 @@
-$NetBSD: distinfo,v 1.6 2015/11/03 03:27:50 agc Exp $
+$NetBSD: distinfo,v 1.20 2026/08/25 09:43:55 adam Exp $
 
-SHA1 (msgpack-0.5.9.tar.gz) = 6efcd01f30b3b6a816887e3c543c8eba6dcfcb25
-RMD160 (msgpack-0.5.9.tar.gz) = 381d43a4e0babc36dd3a972b4daee4bf754373a0
-SHA512 (msgpack-0.5.9.tar.gz) = 9488bf8d4aefb44ce7554cfc1e6a5fee50b774ca173a7cb8a344f421da64d51d5c60d58fd7aaf93490a33447ad2150098c164ef6a11b6b042c3b1b4a38d06435
-Size (msgpack-0.5.9.tar.gz) = 431625 bytes
+BLAKE2s (msgpack-c-7.0.2.tar.gz) = 3c9d7bba6d4ef66ebcdf7046f7ec3f4c18f574d29e9ea565ce68cced1fbb836c
+SHA512 (msgpack-c-7.0.2.tar.gz) = ea5d7a7ead889dda84e0c4dc47cbdc2daf9104f855a5c25321bbf4c1765d7ed4e6408cf77bedc6e17eec3fab7cf27528469744fe58e96f0d37835a5453bf1bc4
+Size (msgpack-c-7.0.2.tar.gz) = 70805 bytes
+SHA1 (patch-include_msgpack_vrefbuffer.h) = 610e2230020aaf0c6fa33bd92fa9618e9534b57e

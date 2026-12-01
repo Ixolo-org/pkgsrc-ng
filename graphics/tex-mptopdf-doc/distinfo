@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2016/06/16 04:00:46 markd Exp $
+$NetBSD: distinfo,v 1.13 2026/03/27 23:55:51 markd Exp $
 
-SHA1 (tex-mptopdf-41282/mptopdf.doc.tar.xz) = 3007c075e26a21bb601923473168342c8a60f987
-RMD160 (tex-mptopdf-41282/mptopdf.doc.tar.xz) = aa1051090e0f768ffd4ad9c848b8088f55b967c0
-SHA512 (tex-mptopdf-41282/mptopdf.doc.tar.xz) = 399e46e9cfd9b9252ebeebad9b684f50d7b69b2067206677f814777323f4ce0a69ebf4c8c2322a757625db24e0946f4914f76150ea44fc604d916263f115fef7
-Size (tex-mptopdf-41282/mptopdf.doc.tar.xz) = 13564 bytes
+BLAKE2s (mptopdf.doc.r78010.tar.xz) = fcc8bc4d16304b422301df00e26b914d3683329ec66b70d1d521eb27ebcf3a3d
+SHA512 (mptopdf.doc.r78010.tar.xz) = 041270bec2870402459bed308a17eecdcae0e233bef222a707be252f0766cf36d7c2cd2835182f80599c45523215c11017637fcddfe3a44af360ebe04971fe07
+Size (mptopdf.doc.r78010.tar.xz) = 16608 bytes

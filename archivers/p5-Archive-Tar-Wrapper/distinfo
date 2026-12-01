@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/03 00:56:24 agc Exp $
+$NetBSD: distinfo,v 1.11 2024/07/29 11:35:31 wen Exp $
 
-SHA1 (Archive-Tar-Wrapper-0.23.tar.gz) = 0d3afa0315c6e5a45c1c4d907632cb18dbea2c1f
-RMD160 (Archive-Tar-Wrapper-0.23.tar.gz) = 08bb974c95182b4240ee1d2954a126cfe5a209bd
-SHA512 (Archive-Tar-Wrapper-0.23.tar.gz) = 81ebef094b3392337d09ef33c92e3059fd5c4826133f1b4d2c6fdd8c0b65a611148a3731523616f464918691d47ed5140f9e03963cfdd02216192246d95bebb9
-Size (Archive-Tar-Wrapper-0.23.tar.gz) = 16287 bytes
+BLAKE2s (Archive-Tar-Wrapper-0.41.tar.gz) = e8b807ac641c7e64b7911312e6bd7fca3bcf2927eda79a7fe00d3fa1820bbe90
+SHA512 (Archive-Tar-Wrapper-0.41.tar.gz) = a34925a5d1b176ac11f7dbee76a02afa0a438887dfde15ac60e3288767e22410dd1089b3fe61149929c4f522f15d2023a29f2e0dcbd764cb1d25f2f85ae46258
+Size (Archive-Tar-Wrapper-0.41.tar.gz) = 37960 bytes

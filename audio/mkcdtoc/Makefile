@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.10 2016/07/09 06:37:48 wiz Exp $
+# $NetBSD: Makefile,v 1.16 2022/06/28 11:30:55 wiz Exp $
 #
 
 DISTNAME=		mkcdtoc-1.0
-PKGREVISION=		5
+PKGREVISION=		10
 CATEGORIES=		audio
 MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=mkcdtoc/}
 EXTRACT_SUFX=		.tar.bz2
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://sourceforge.net/projects/mkcdtoc/
+HOMEPAGE=		https://sourceforge.net/projects/mkcdtoc/
 COMMENT=		Script to create .toc files for cdrdao
 LICENSE=		gnu-gpl-v2
 

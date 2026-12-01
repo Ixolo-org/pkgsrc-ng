@@ -1,18 +1,26 @@
-# $NetBSD: Makefile,v 1.9 2016/07/12 11:36:47 mef Exp $
+# $NetBSD: Makefile,v 1.103 2026/09/02 19:03:00 wiz Exp $
 
 PKGNAME=	gnuradio-qtgui-${VERSION}
+PKGREVISION=	14
 COMMENT=	Qt GUI module of GNU Radio
 
-.include	"../../ham/gnuradio-core/Makefile.common"
-.include	"../../ham/gnuradio-core/Nocore.mk"
+DEPENDS+=	${PYPKGPREFIX}-qt5-[0-9]*:../../x11/py-qt5
 
-#ONF_FILES+=	${EGDIR}/gr-qtgui.conf	${PKG_SYSCONFDIR}/gr-qtgui.conf
+.include "../../ham/gnuradio-core/Makefile.common"
 
-CMAKE_ARGS+=	-DENABLE_DEFAULT=OFF
-CMAKE_ARGS+=	-DENABLE_GR_QTGUI=ON
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_GR_QTGUI=ON
 
-.include	"../../x11/qt4-libs/buildlink3.mk"
-.include	"../../x11/qwt-qt4/buildlink3.mk"
-.include	"../../x11/py-qt4/buildlink3.mk"
+REPLACE_PYTHON+=	gr-qtgui/apps/*.py
+REPLACE_PYTHON+=	gr-qtgui/examples/*.py
+REPLACE_PYTHON+=	gr-qtgui/grc/qtgui_time_sink_x.block.yml.py 
+REPLACE_PYTHON+=	gr-qtgui/python/qtgui/*.py
 
-.include	"../../mk/bsd.pkg.mk"
+pre-configure: Qt5Qwt6.pc
+.PHONY: Qt5Qwt6.pc
+Qt5Qwt6.pc:
+	ln -sf ${QWT_DIR}/lib/pkgconfig/Qt5Qwt6.pc ${BUILDLINK_DIR}/lib/pkgconfig/Qt5Qwt6.pc
+
+.include "../../ham/gnuradio-core/buildlink3.mk"
+.include "../../x11/qt5-qtbase/buildlink3.mk"
+.include "../../x11/qwt6-qt5/buildlink3.mk"
+.include "../../mk/bsd.pkg.mk"

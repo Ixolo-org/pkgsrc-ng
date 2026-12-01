@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/03 20:45:23 agc Exp $
+$NetBSD: distinfo,v 1.7 2022/04/07 02:52:11 markd Exp $
 
-SHA1 (tex-zapfchan-31835/zapfchan.tar.xz) = 38cac23c08c3734cacdcb80c11a2b62386fc1a0f
-RMD160 (tex-zapfchan-31835/zapfchan.tar.xz) = 94765cbae3785df7acc4a17e356deedf4e58b316
-SHA512 (tex-zapfchan-31835/zapfchan.tar.xz) = f05763198eccdd9627babb8314e644988ba6009da3f16983845aff4dd268443031d68ba184a3865551a045fd919de89d99ef982206c31e62e979122f45155076
-Size (tex-zapfchan-31835/zapfchan.tar.xz) = 79904 bytes
+BLAKE2s (zapfchan.r61719.tar.xz) = 46ca87f4d1b8e53e625fbd281f0e8553d927e517f27d42f3c791c56248db8649
+SHA512 (zapfchan.r61719.tar.xz) = a5a8a672e1753cd39b44dfb43b9b83673f7bd20dfb4e4640630ba0908c228dd75dda7933432d6d6f7e2c4920d554aa8cd41a523ebe665832edbc4aa7b8034332
+Size (zapfchan.r61719.tar.xz) = 79904 bytes

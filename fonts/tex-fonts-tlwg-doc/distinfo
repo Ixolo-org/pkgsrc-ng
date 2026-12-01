@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2016/08/07 07:17:37 markd Exp $
+$NetBSD: distinfo,v 1.7 2022/04/09 21:04:06 markd Exp $
 
-SHA1 (tex-fonts-tlwg-41366/fonts-tlwg.doc.tar.xz) = d84873abaf29a151b5e8c50d39ff912390cfec4e
-RMD160 (tex-fonts-tlwg-41366/fonts-tlwg.doc.tar.xz) = 08383acab9a2ad3c9ff5f023f4234267382925a1
-SHA512 (tex-fonts-tlwg-41366/fonts-tlwg.doc.tar.xz) = 88d5555cf599e146f74091a171ca7a4d11b52ab12f8bb8fda7f3aa8340d1ac882c961a8501351cd97eb786f756cf5de8e8b683bbbb13b199b22df75684d5ab75
-Size (tex-fonts-tlwg-41366/fonts-tlwg.doc.tar.xz) = 4016 bytes
+BLAKE2s (fonts-tlwg.doc.r60817.tar.xz) = e891d6ce9832dfa758dc27fff76cf7d1fee56971eba25f57d3ad3af8a2385f24
+SHA512 (fonts-tlwg.doc.r60817.tar.xz) = 93de1f1c668d460644f8246ac25c47f10d99e91c878c50c3096e2df373e521e54412c239d89f5372c767cd768f7973b06f97f25705e865dd5c36cc3674496c0e
+Size (fonts-tlwg.doc.r60817.tar.xz) = 11168 bytes

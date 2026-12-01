@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.4 2016/06/08 19:22:50 wiz Exp $
+# $NetBSD: Makefile,v 1.19 2026/07/16 19:02:18 wiz Exp $
 
-DISTNAME=	Devel-Hide-0.0009
+DISTNAME=	Devel-Hide-0.0015
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	3
+PKGREVISION=	5
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Devel/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Devel-Hide/
+HOMEPAGE=	https://metacpan.org/release/Devel-Hide
 COMMENT=	Meatier versions of caller
 LICENSE=	${PERL5_LICENSE}
 

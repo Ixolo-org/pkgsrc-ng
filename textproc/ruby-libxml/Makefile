@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.23 2015/09/26 23:41:32 taca Exp $
+# $NetBSD: Makefile,v 1.54 2026/04/12 15:06:57 taca Exp $
 
-DISTNAME=	libxml-ruby-2.8.0
+DISTNAME=	libxml-ruby-6.0.0
 PKGNAME=	${RUBY_PKGPREFIX}-${DISTNAME:C/ruby-//}
 CATEGORIES=	textproc
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://xml4r.github.io/libxml-ruby/
+HOMEPAGE=	https://xml4r.github.io/libxml-ruby/
 COMMENT=	Support module for libxml2 library
 LICENSE=	mit
 

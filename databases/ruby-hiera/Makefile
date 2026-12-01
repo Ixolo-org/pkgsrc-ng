@@ -1,8 +1,7 @@
-# $NetBSD: Makefile,v 1.6 2015/03/01 13:05:50 taca Exp $
+# $NetBSD: Makefile,v 1.21 2023/02/11 13:40:42 taca Exp $
 
-DISTNAME=	hiera-1.3.4
-PKGREVISION=	1
-CATEGORIES=	time
+DISTNAME=	hiera-3.12.0
+CATEGORIES=	databases
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	https://github.com/puppetlabs/hiera/

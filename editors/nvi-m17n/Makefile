@@ -1,13 +1,14 @@
-# $NetBSD: Makefile,v 1.53 2016/07/09 06:38:15 wiz Exp $
+# $NetBSD: Makefile,v 1.64 2026/08/03 13:12:25 wiz Exp $
 
 DISTNAME=	nvi-1.79
 PKGNAME=	nvi-m17n-1.79.20040608
-PKGREVISION=	5
+PKGREVISION=	12
 CATEGORIES=	editors
 MASTER_SITES=	http://www.bostic.com/files/
 
-PATCH_SITES=	ftp://ftp.itojun.org/pub/nvi/
+#PATCH_SITES=	ftp://ftp.itojun.org/pub/nvi/
 PATCHFILES=	nvi-m17n-1.79-20040608.diff.gz
+PATCH_DIST_STRIP=	-p0
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 COMMENT=	Clone of vi/ex, with multilingual patch
@@ -20,29 +21,29 @@ GNU_CONFIGURE=	YES
 PATCH_DIST_ARGS+=	-d ${WRKSRC} --forward --quiet -E -f
 PATCH_FUZZ_FACTOR=	-F1
 
-CONFIGURE_ENV+=	OPTFLAG='-D_PATH_SYSEXRC=\"${PREFIX}/etc/vi.exrc\"'
-CONFIGURE_ARGS+=--enable-multibyte --program-prefix=n
+CONFIGURE_ENV+=		OPTFLAG='-D_PATH_SYSEXRC=\"${PREFIX}/etc/vi.exrc\"'
+CONFIGURE_ARGS+=	--enable-multibyte --program-prefix=n
 
-CONFIGURE_ENV+=	vi_cv_path_shell=${TOOLS_SH:Q}
-CONFIGURE_ENV+=	vi_cv_path_perl=${TOOLS_PATH.perl:Q}
+CONFIGURE_ENV+=	vi_cv_path_shell=${TOOLS_SH}
+CONFIGURE_ENV+=	vi_cv_path_perl=${TOOLS_PATH.perl}
 USE_TOOLS+=	sh perl:run
 
-CPPFLAGS+=	-DGTAGS
+CPPFLAGS+=		-DGTAGS
 INSTALL_MAKE_FLAGS+=	prefix=${DESTDIR}${PREFIX}
 INSTALL_MAKE_FLAGS+=	mandir=${DESTDIR}${PREFIX}/${PKGMANDIR}
 
 .include "options.mk"
 
-AUTODETECT.big5=cn
-AUTODETECT.euc-cn=cn
-AUTODETECT.euc-jp=jp
-AUTODETECT.euc-kr=kr
-AUTODETECT.euc-tw=tw
-AUTODETECT.hz=cn
-AUTODETECT.iso-2022-cn=cn
-AUTODETECT.iso-2022-jp=jp
-AUTODETECT.iso-2022-kr=kr
-AUTODETECT.sjis=jp
+AUTODETECT.big5=	cn
+AUTODETECT.euc-cn=	cn
+AUTODETECT.euc-jp=	jp
+AUTODETECT.euc-kr=	kr
+AUTODETECT.euc-tw=	tw
+AUTODETECT.hz=		cn
+AUTODETECT.iso-2022-cn=	cn
+AUTODETECT.iso-2022-jp=	jp
+AUTODETECT.iso-2022-kr=	kr
+AUTODETECT.sjis=	jp
 
 ENCODINGS+=	iso-2022-cn iso-2022-jp iso-2022-kr
 ENCODINGS+=	euc-jp euc-cn euc-kr sjis big5 euc-tw hz
@@ -55,10 +56,9 @@ CONFIGURE_ENV+=		vi_cv_sys5_pty=no
 .endif
 
 post-patch:
-# DragonFly has no CIRCLEQ_* so it wants the provided <sys/queue.h>
-.if ${OPSYS} == "NetBSD" || \
-    ${OPSYS} == "FreeBSD" || \
-    ${OPSYS} == "OpenBSD"
+# want the provided legacy CIRCLEQ code on newer NetBSD versions,
+# don't want to obscure the system header on older versions
+.if ${OPSYS} == "NetBSD" && defined(OPSYS_HAS_CIRCLEQ)
 	${RM} -f ${WRKSRC}/include/sys/queue.h
 .endif
 

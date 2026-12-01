@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 20:45:10 agc Exp $
+$NetBSD: distinfo,v 1.7 2025/05/08 10:05:28 markd Exp $
 
-SHA1 (tex-mf2pt1-33802/mf2pt1.doc.tar.xz) = 9bac2295790e08195bc4fdf8712c7e77e87282ba
-RMD160 (tex-mf2pt1-33802/mf2pt1.doc.tar.xz) = 7bc8ebb2b0ff67363aee67c128e310807dcb80b1
-SHA512 (tex-mf2pt1-33802/mf2pt1.doc.tar.xz) = 096a41008ce3dbc3000e448e5c22bb9842dcd8bd2edef4fa016ec4da370975a093f99e5b478e87ee9a19769ff628e9247fd9e61ee91317f8665a53fed529bafa
-Size (tex-mf2pt1-33802/mf2pt1.doc.tar.xz) = 213304 bytes
+BLAKE2s (mf2pt1.doc.r71883.tar.xz) = 70425071205c0cdeb5e8e9dd6bdef4367e610576045c8b498f73e6411dd262ac
+SHA512 (mf2pt1.doc.r71883.tar.xz) = 2507f1d8cee7a5660f92d5d83b6cc66ac457ec2d98e32f89b0d2946c4d96d8266784854292713ff88f1648c983e01d8f4f1b099cb24106f336e16be59f5bc1d0
+Size (mf2pt1.doc.r71883.tar.xz) = 200976 bytes

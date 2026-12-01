@@ -1,31 +1,22 @@
-# $NetBSD: Makefile,v 1.17 2016/03/05 11:28:23 jperkin Exp $
+# $NetBSD: Makefile,v 1.88 2026/09/06 11:02:45 markd Exp $
 
-DISTNAME=	lokalize-${_KDE_VERSION}
-PKGREVISION=	3
+DISTNAME=	lokalize-${KAPPSVER}
 CATEGORIES=	devel
+
+HOMEPAGE=	https://kde.org/applications/development/lokalize/
 COMMENT=	Computer-Aided Translation System
+LICENSE=	gnu-gpl-v2 AND gnu-fdl-v1.2
 
-.include "../../meta-pkgs/kde4/Makefile.kde4"
+.include "../../meta-pkgs/kde/applications.mk"
 
-REPLACE_PYTHON+= \
-	scripts/xliffmerge.py
+TOOL_DEPENDS+=	kf6-kdoctools>=6.18.0:../../devel/kf6-kdoctools
 
-#BUILDLINK_DEPMETHOD.qt4-tools=	full
-.include "../../meta-pkgs/kde4/kde4.mk"
+USE_TOOLS+=	msgmerge pkg-config
 
-#.include "../../devel/gettext-tools/buildlink3.mk"
-#.include "../../devel/libltdl/buildlink3.mk"
-#.include "../../devel/subversion-base/buildlink3.mk"
+.include "../../devel/kf6-kio/buildlink3.mk"
 .include "../../graphics/hicolor-icon-theme/buildlink3.mk"
-.include "../../lang/python/application.mk"
-#.include "../../lang/ruby/replace.mk"
-#.include "../../misc/kdepimlibs4/buildlink3.mk"
-#.include "../../security/qca2/buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
 .include "../../textproc/hunspell/buildlink3.mk"
-.include "../../x11/kdelibs4/buildlink3.mk"
-#.include "../../x11/kde-baseapps4/buildlink3.mk"
-#.include "../../x11/kde-runtime4/buildlink3.mk"
-#.include "../../x11/kde-workspace4/buildlink3.mk"
-
+.include "../../x11/kf6-kxmlgui/buildlink3.mk"
+.include "../../x11/qt6-qtbase/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

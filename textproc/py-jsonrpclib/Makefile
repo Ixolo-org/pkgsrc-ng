@@ -1,18 +1,21 @@
-# $NetBSD: Makefile,v 1.1 2016/09/02 16:26:32 wiz Exp $
+# $NetBSD: Makefile,v 1.8 2022/01/04 20:54:58 wiz Exp $
 
-DISTNAME=	jsonrpclib-0.1.7
-PKGNAME=	${PYPKGPREFIX}-jsonrpclib-0.1.7
+DISTNAME=	jsonrpclib-0.2.1
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
+PKGREVISION=	1
 CATEGORIES=	textproc net devel
 MASTER_SITES=	${MASTER_SITE_PYPI:=j/jsonrpclib/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	https://pypi.python.org/pypi/jsonrpclib
+HOMEPAGE=	https://github.com/joshmarshall/jsonrpclib
 COMMENT=	Implementation of the JSON-RPC v2.0 specification
 LICENSE=	apache-2.0
 
 USE_LANGUAGES=	# none
 
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # as of 0.1.7
+PYTHON_VERSIONS_INCOMPATIBLE=	27
 
-.include "../../lang/python/distutils.mk"
+PYSETUP=	-c 'from setuptools import setup; setup()'
+
+.include "../../lang/python/egg.mk"
 .include "../../mk/bsd.pkg.mk"

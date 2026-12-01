@@ -1,21 +1,27 @@
-# $NetBSD: Makefile,v 1.8 2016/08/29 15:44:25 darcy Exp $
+# $NetBSD: Makefile,v 1.113 2026/08/18 18:30:15 adam Exp $
 
-DISTNAME=	astroid-1.3.6
+DISTNAME=	astroid-4.3.1
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
 CATEGORIES=	devel python
 MASTER_SITES=	${MASTER_SITE_PYPI:=a/astroid/}
 
 MAINTAINER=	kamel.derouiche@gmail.com
-HOMEPAGE=	http://bitbucket.org/logilab/astroid
+HOMEPAGE=	https://github.com/pylint-dev/astroid
 COMMENT=	Rebuild a new abstract syntax tree from Python's ast
-LICENSE=	gnu-lgpl-v3
+LICENSE=	gnu-lgpl-v2.1
 
-DEPENDS+=	${PYPKGPREFIX}-logilab-common-[0-9]*:../../devel/py-logilab-common
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+TEST_DEPENDS+=	${PYPKGPREFIX}-mypy>0:../../lang/py-mypy
 
 USE_LANGUAGES=	# none
 
-do-test:
-	${RUN} cd ${WRKSRC}/astroid/tests; ${SETENV} ${TEST_ENV} ${PYTHONBIN} -m unittest discover -p "unittest*.py"
+# as of 4.3.0
+# 1 failed, 2049 passed, 88 skipped, 15 xfailed
 
-.include "../../lang/python/distutils.mk"
+.include "../../lang/python/pyversion.mk"
+.if ${PYTHON_VERSION} < 311
+DEPENDS+=	${PYPKGPREFIX}-typing-extensions>=4:../../devel/py-typing-extensions
+.endif
+
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

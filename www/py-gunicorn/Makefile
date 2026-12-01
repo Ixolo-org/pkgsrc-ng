@@ -1,31 +1,25 @@
-# $NetBSD: Makefile,v 1.7 2016/06/08 17:43:48 wiz Exp $
+# $NetBSD: Makefile,v 1.33 2026/09/02 14:40:03 adam Exp $
 
-DISTNAME=	gunicorn-19.3.0
-PKGREVISION=	1
-CATEGORIES=	www
-MASTER_SITES=	${MASTER_SITE_PYPI:=g/gunicorn/}
+DISTNAME=	gunicorn-26.2.0
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
+CATEGORIES=	www python
+MASTER_SITES=	${MASTER_SITE_PYPI:=g/gunicorn/}
 
 MAINTAINER=	gls@NetBSD.org
-HOMEPAGE=	http://gunicorn.org/
+HOMEPAGE=	https://gunicorn.org/
 COMMENT=	Python WSGI HTTP server
 LICENSE=	mit
 
-USE_TOOLS+=	pax
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+TEST_DEPENDS+=	${PYPKGPREFIX}-cryptography>=0:../../security/py-cryptography
+TEST_DEPENDS+=	${PYPKGPREFIX}-gevent>=24.10.1:../../net/py-gevent
+TEST_DEPENDS+=	${PYPKGPREFIX}-packaging>=0:../../devel/py-packaging
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-asyncio>=0:../../devel/py-test-asyncio
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-cov>=0:../../devel/py-test-cov
 
-DOCDIR=		${PREFIX}/share/doc/py-gunicorn
-EXAMPLESDIR=	${PREFIX}/share/examples/py-gunicorn
-AUTO_MKDIRS=	yes
+USE_LANGUAGES=	# none
 
-# https://github.com/benoitc/gunicorn/issues/1108
-# according to upstream it is fine that one file does not
-# compile with python-2.x because it won't be used there
+PY_RENAME_BINARIES=	gunicorn gunicornc
 
-post-install:
-	cd ${WRKSRC}/docs/source && pax -wr -pma *.rst	\
-		${DESTDIR}${DOCDIR}
-	cd ${WRKSRC}/examples && pax -wr -pma *		\
-		${DESTDIR}${EXAMPLESDIR}
-
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

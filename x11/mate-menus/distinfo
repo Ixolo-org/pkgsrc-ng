@@ -1,6 +1,6 @@
-$NetBSD: distinfo,v 1.1 2016/05/21 18:59:08 youri Exp $
+$NetBSD: distinfo,v 1.13 2023/05/08 00:42:38 gutteridge Exp $
 
-SHA1 (mate-menus-1.14.0.tar.xz) = e626d775635e39cbacc13db6235a1ab0c0288f5a
-RMD160 (mate-menus-1.14.0.tar.xz) = e80fef26bd259c8f46925bba9fc556d01e416a3a
-SHA512 (mate-menus-1.14.0.tar.xz) = 9d82737669b37e85ab76e94e84a464d7cafb837b71d6af90cf08b4286480de901e1a37d279ba7f0af25e655c3c9c67481b1394587b6aad902a284a8ac58559c6
-Size (mate-menus-1.14.0.tar.xz) = 362136 bytes
+BLAKE2s (mate-menus-1.26.1.tar.xz) = 66109a8456b6204406a6e7a27aedd4f842717b2be13349bb12acb210ff4e8b51
+SHA512 (mate-menus-1.26.1.tar.xz) = df57f653bc7a456719c24fa077b70a175d9bbaec7d55fb807e35ed66a9e0f2aaf7251bea0e7778ec98bf2b07b9f7bc25f4931a9c83ec0ae3621a1b8f257b1329
+Size (mate-menus-1.26.1.tar.xz) = 421032 bytes
+SHA1 (patch-util_test-menu-spec.c) = b0d67c8149c48cd521a1be3ce267beae3426de77

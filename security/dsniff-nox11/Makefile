@@ -1,9 +1,9 @@
-# $NetBSD: Makefile,v 1.16 2016/04/18 08:34:35 leot Exp $
+# $NetBSD: Makefile,v 1.23 2026/09/02 19:04:14 wiz Exp $
 
 .include "../../security/dsniff/Makefile.common"
 
 PKGNAME=	dsniff-nox11-${VERS}
-PKGREVISION=	9
+PKGREVISION=	16
 COMMENT=	Password sniffer
 
 CONFIGURE_ARGS+=	--without-x

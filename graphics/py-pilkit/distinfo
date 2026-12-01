@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2023/11/05 00:45:21 wiz Exp $
+
+BLAKE2s (pilkit-3.0.tar.gz) = 602bbf3b365241e5f91ed09abd51d9c9597440053f9580fff2b172b323566fe5
+SHA512 (pilkit-3.0.tar.gz) = 07f85bcd0b8f429429cbc6c9e0d302c526200f53915757b6fe1f8ef3d1653dfedf96b6af25a5ed32d7cae5b2ee62f54b9e7cdf713302b66d78fc82340cb7ea10
+Size (pilkit-3.0.tar.gz) = 402342 bytes

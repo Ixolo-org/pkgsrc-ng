@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.8 2016/06/08 19:22:19 wiz Exp $
+# $NetBSD: Makefile,v 1.20 2026/07/16 19:01:28 wiz Exp $
 #
 
 DISTNAME=	Data-AMF-0.09
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	5
+PKGREVISION=	15
 CATEGORIES=	comms
-MASTER_SITES=	http://search.cpan.org/CPAN/authors/id/T/TY/TYPESTER/
+MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/T/TY/TYPESTER/}
 
 MAINTAINER=	dsainty@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/perldoc?Data::AMF
+HOMEPAGE=	https://metacpan.org/pod/Data::AMF
 COMMENT=	Serialise/deserialise AMF Packets
 LICENSE=	${PERL5_LICENSE}
 

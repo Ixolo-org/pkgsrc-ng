@@ -1,17 +1,17 @@
-# $NetBSD: Makefile,v 1.33 2016/04/21 13:15:15 jperkin Exp $
-#
+# $NetBSD: Makefile,v 1.41 2026/02/14 08:26:31 wiz Exp $
 
 DISTNAME=	tkgate-1.8.7
+PKGREVISION=	4
 CATEGORIES=	cad
-MASTER_SITES=	http://www.tkgate.org/downloads/
+#MASTER_SITES=	https://www.tkgate.org/downloads/
 EXTRACT_SUFX=	.tgz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.tkgate.org/
+#HOMEPAGE=	https://www.tkgate.org/
 LICENSE=	gnu-gpl-v2
 COMMENT=	Tcl/Tk based digital circuit editor and simulator
 
-BUILD_DEPENDS+=		libiconv-[0-9]*:../../converters/libiconv
+TOOL_DEPENDS+=		libiconv-[0-9]*:../../converters/libiconv
 
 USE_IMAKE=		yes
 USE_TOOLS+=		gm4 bison
@@ -19,7 +19,7 @@ USE_TOOLS+=		gm4 bison
 TKGATE_SITENAME=	Earth
 
 CONFIGURE_ENV+=		BUILDLINK_LDFLAGS=${BUILDLINK_LDFLAGS:Q}
-CONFIGURE_ENV+=		LOCALBASE=${LOCALBASE}
+CONFIGURE_ENV+=		LOCALBASE=${PREFIX}
 
 SUBST_CLASSES+=		tkgate
 SUBST_MESSAGE.tkgate=	Fixing paths in configuration files.

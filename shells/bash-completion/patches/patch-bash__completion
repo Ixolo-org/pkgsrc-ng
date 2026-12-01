@@ -1,41 +1,18 @@
-$NetBSD: patch-bash__completion,v 1.1 2013/05/10 12:01:51 imil Exp $
+$NetBSD: patch-bash__completion,v 1.4 2026/01/06 20:20:55 adam Exp $
 
-Added pkgsrc and pkg_install completions
+Added pkgsrc completions
 
---- bash_completion.orig	2013-04-05 10:55:51.000000000 +0000
+--- bash_completion.orig	2025-10-31 14:03:32.000000000 +0000
 +++ bash_completion
-@@ -1365,6 +1365,34 @@ _terms()
+@@ -2611,6 +2611,11 @@ _comp_try_faketty()
      extract patch configure build install reinstall deinstall clean
      clean-depends kernel buildworld' make
  
 +# a little help for NetBSD pkgsrc users
-+[[ $OSTYPE = *netbsd* ]] && complete -W 'index search fetch fetch-list \
-+	extract patch configure build install reinstall \
-+	deinstall package clean clean-depends' make
-+
-+
-+[[ $OSTYPE = *netbsd* ]] && {
-+# NetBSD package management tool completion
-+#
-+_pkg_delete()
-+{
-+	local cur pkgdir prev
-+
-+	pkgdir=${PKG_DBDIR:-/var/db/pkg}/
-+	cur=`_get_cword`
-+	prev=${COMP_WORDS[COMP_CWORD-1]}
-+
-+	[ "$prev" = "-o" -o "$prev" = "-p" -o "$prev" = "-W" ] && return 0
-+
-+	COMPREPLY=( $( compgen -d $pkgdir$cur ) )
-+	COMPREPLY=( ${COMPREPLY[@]#$pkgdir} )
-+
-+	return 0
-+}
-+complete -F _pkg_delete $dirnames pkg_delete pkg_info
-+have pkg_deinstall && complete -F _pkg_delete $dirnames pkg_deinstall
-+}
++[[ $OSTYPE = *netbsd* ]] && complete -W 'index search fetch fetch-list
++       extract patch configure build install reinstall
++       deinstall package clean clean-depends' make
 +
  # This function provides simple user@host completion
  #
- _user_at_host()
+ # @since 2.12

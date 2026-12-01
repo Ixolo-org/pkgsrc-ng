@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.9 2015/11/04 00:35:29 agc Exp $
+$NetBSD: distinfo,v 1.28 2024/11/18 09:11:29 adam Exp $
 
-SHA1 (amqp-1.4.6.tar.gz) = 662c1e472d3c8df6edf7e7f905ab7079239b51f9
-RMD160 (amqp-1.4.6.tar.gz) = ac1d201e66ce801f37a61b09b8d51e56c70a63b7
-SHA512 (amqp-1.4.6.tar.gz) = fe5cd7cafd9d6a4b8c1ab88a2757db440cd7b415b29c608f51052662d4c7d9e3fae81895ea09ec88f74e83ae9615c5f60b5857417b5d645086f88fc93527758c
-Size (amqp-1.4.6.tar.gz) = 77902 bytes
+BLAKE2s (amqp-5.3.1.tar.gz) = d8dc872f9effcb143eeabb1a3e46ada15ce435770219089c631a308fd4935af6
+SHA512 (amqp-5.3.1.tar.gz) = 4701ee40a6a88738ab2bb199114512af85f722afb99e2ee1d18c48563ceb6f925052315c5ca289e36db5d02aa72412b798442fd6c2f623d10a0ac43af3c2eca8
+Size (amqp-5.3.1.tar.gz) = 129013 bytes

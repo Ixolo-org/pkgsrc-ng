@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.8 2015/11/04 03:29:04 agc Exp $
+$NetBSD: distinfo,v 1.13 2021/10/26 11:34:44 nia Exp $
 
-SHA1 (xf86-video-tdfx-1.4.6.tar.bz2) = a6c5abc7a957c7396b57d36a09f4f5e0143e4d15
-RMD160 (xf86-video-tdfx-1.4.6.tar.bz2) = f0c4441215f249691b04f4e4f214210d011db808
-SHA512 (xf86-video-tdfx-1.4.6.tar.bz2) = d47421000f7aaeabcd13700c39a0a869c2967e6e1d02526cc348155415ac62064f61bbc5416c75b7e44a55fa9124a9feabbe6008d43c41a2305c1a0c842f384c
-Size (xf86-video-tdfx-1.4.6.tar.bz2) = 368300 bytes
+BLAKE2s (xf86-video-tdfx-1.5.0.tar.bz2) = 345bc16ae4ae26a75fd5202d71ab045dd5d4b5be25dcfef8e4cc5779f1e4f848
+SHA512 (xf86-video-tdfx-1.5.0.tar.bz2) = eca3359c7db56183a1cfcce7295e41ccc349005ee1cbcf75209f1e4e8e04e887ba511712ef35efc11c940713c8327b0b8ab8b6c86facf02062b3e84c0b1af5ff
+Size (xf86-video-tdfx-1.5.0.tar.bz2) = 371315 bytes

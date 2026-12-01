@@ -1,23 +1,24 @@
-# $NetBSD: Makefile,v 1.8 2016/06/08 17:43:39 wiz Exp $
+# $NetBSD: Makefile,v 1.30 2025/10/09 11:45:18 wiz Exp $
 
-DISTNAME=	bcrypt-1.1.1
+DISTNAME=	bcrypt-5.0.0
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
-PKGREVISION=	1
-CATEGORIES=	python security
+CATEGORIES=	security python
 MASTER_SITES=	${MASTER_SITE_PYPI:=b/bcrypt/}
 
-MAINTAINER=	rodent@NetBSD.org
-HOMEPAGE=	https://github.com/pyca/bcrypt/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://github.com/pyca/bcrypt
 COMMENT=	Modern password hashing for your software and your servers
 LICENSE=	apache-2.0
 
-DEPENDS+=	${PYPKGPREFIX}-cffi-[0-9]*:../../devel/py-cffi
-DEPENDS+=	${PYPKGPREFIX}-cparser-[0-9]*:../../devel/py-cparser
-DEPENDS+=	${PYPKGPREFIX}-six-[0-9]*:../../lang/py-six
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools-rust>=1.7.0:../../devel/py-setuptools-rust
 
-CONFLICTS+=	${PYPKGPREFIX}-py-bcrypt-[0-9]*
+CARGO_WRKSRC=	${WRKSRC}/src/_bcrypt/
 
-.include "options.mk"
+CHECK_WRKREF_SKIP+=	lib/python*/site-packages/bcrypt/_bcrypt.so
 
-.include "../../lang/python/egg.mk"
+.include "cargo-depends.mk"
+
+.include "../../lang/python/wheel.mk"
+.include "../../lang/rust/cargo.mk"
 .include "../../mk/bsd.pkg.mk"

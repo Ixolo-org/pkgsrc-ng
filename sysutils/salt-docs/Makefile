@@ -1,41 +1,43 @@
-# $NetBSD: Makefile,v 1.10 2016/07/09 13:04:07 wiz Exp $
+# $NetBSD: Makefile,v 1.42 2026/01/06 11:18:16 wiz Exp $
 
-DISTNAME=	salt-2015.8.5
+.include "../../sysutils/salt/Makefile.common"
+
 PKGNAME=	${DISTNAME:S/-/-docs-/}
-CATEGORIES=	sysutils
-MASTER_SITES=	${MASTER_SITE_PYPI:=s/salt/}
 
-MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://saltstack.org/
 COMMENT=	Documentation for salt
-LICENSE=	apache-2.0
 
-USE_TOOLS+=	gmake
+USE_TOOLS+=	gmake pax
 
-BUILD_DEPENDS+=	gnupg-[0-9]*:../../security/gnupg
+PYTHON_VERSIONS_INCOMPATIBLE=	310 311 # py-sphinx
+
+TOOL_DEPENDS+=	salt-[0-9]*:../../sysutils/salt
+TOOL_DEPENDS+=	${PYPKGPREFIX}-linkify-it-py-[0-9]*:../../textproc/py-linkify-it-py
+TOOL_DEPENDS+=	${PYPKGPREFIX}-looseversion-[0-9]*:../../devel/py-looseversion
+TOOL_DEPENDS+=	${PYPKGPREFIX}-myst-parser-[0-9]*:../../textproc/py-myst-parser
+TOOL_DEPENDS+=	${PYPKGPREFIX}-sphinxcontrib-httpdomain-[0-9]*:../../textproc/py-sphinxcontrib-httpdomain
+TOOL_DEPENDS+=	${PYPKGPREFIX}-sphinxcontrib-spelling-[0-9]*:../../textproc/py-sphinxcontrib-spelling
 
 NO_CONFIGURE=	yes
 BUILD_DIRS=	doc
 BUILD_TARGET=	html
 
-MAKE_FLAGS+=	SPHINXBUILD=${PREFIX}/bin/sphinx-build${PYVERSSUFFIX}
+USE_LANGUAGES=	c
+
+MAKE_FLAGS+=	SPHINXBUILD=${PREFIX}/bin/sphinx-build-${PYVERSSUFFIX}
 
 HTMLDIR=	share/doc/salt
 PLIST_SRC=	${WRKDIR}/.PLIST_SRC
 
 INSTALLATION_DIRS=	${HTMLDIR}
 
+# Contains hardcoded paths that may refer to paths used during the build, for
+# example /opt/tools on SmartOS.
+CHECK_WRKREF_SKIP+=	*/*.html */*.txt
+
 do-install:
-	( cd ${WRKSRC}/doc/_build/html \
-	  && pax -rw -pe . ${DESTDIR}${PREFIX}/${HTMLDIR} )
-	( cd ${DESTDIR}${PREFIX} \
-	  && ${FIND} ${HTMLDIR} -type f -print ) >>${PLIST_SRC}
+	cd ${WRKSRC}/doc/_build/html && ${PAX} -rw -pp . ${DESTDIR}${PREFIX}/${HTMLDIR}
+	cd ${DESTDIR}${PREFIX} && ${FIND} ${HTMLDIR} -type f -print >>${PLIST_SRC}
 
-# problem in sphinx config file?
-PYTHON_VERSIONS_INCOMPATIBLE=  34 35 # not yet ported as of 0.10.5
-
-# The upstream salt project does not say what version of sphinx is required.
+.include "../../lang/python/batteries-included.mk"
 .include "../../lang/python/pyversion.mk"
-BUILD_DEPENDS+=	${PYPKGPREFIX}-sphinx>=1.2.3nb1*:../../textproc/py-sphinx
-
 .include "../../mk/bsd.pkg.mk"

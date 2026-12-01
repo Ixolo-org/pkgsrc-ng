@@ -1,11 +1,13 @@
-# $NetBSD: Makefile,v 1.2 2014/08/08 21:31:07 wiz Exp $
+# $NetBSD: Makefile,v 1.11 2026/09/02 19:00:50 wiz Exp $
 
-GST_PLUGINS1_NAME=	flac
-GST_PLUGINS1_DIRS=	ext/flac
-GST_PLUGINS1_FLAGS=	flac
+PKGNAME=	${DISTNAME:S/plugins/plugins1/:S/-good/-flac/}
+PKGREVISION=	1
+CATEGORIES=	audio gnome
+
+COMMENT=	Open source multimedia framework - FLAC plugin
+
+GST_PLUGINS+=	flac
 
 .include "../../multimedia/gst-plugins1-good/Makefile.common"
-
-BUILDLINK_API_DEPENDS.flac+=	flac>=1.1.3nb1
 .include "../../audio/flac/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

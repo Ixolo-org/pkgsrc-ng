@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.29 2015/09/08 18:53:46 joerg Exp $
+# $NetBSD: Makefile,v 1.34 2026/02/09 07:12:54 wiz Exp $
 
 DISTNAME=	js-1.8.0-rc1
 PKGNAME=	spidermonkey-1.8.0rc1
@@ -7,7 +7,7 @@ CATEGORIES=	lang
 MASTER_SITES=	${MASTER_SITE_MOZILLA_ALL:=js/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.mozilla.org/js/spidermonkey/
+HOMEPAGE=	https://spidermonkey.dev/
 COMMENT=	Standalone JavaScript implementation in C
 
 CONFLICTS=	js-[0-9]*
@@ -28,8 +28,7 @@ INSTALLATION_DIRS=	bin include lib
 .include "../../mk/bsd.prefs.mk"
 
 .if ${OPSYS} == "NetBSD" || ${OPSYS} == "FreeBSD" || \
-    ${OPSYS} == "DragonFly" || ${OPSYS} == "OpenBSD" || \
-    ${OPSYS} == "MirBSD"
+    ${OPSYS} == "DragonFly" || ${OPSYS} == "OpenBSD"
 BUILDDIRPREFIX=	pkgsrc
 .elif ${OPSYS} == "Linux"
 BUILDDIRPREFIX=	Linux_All
@@ -41,9 +40,9 @@ BUILDDIRPREFIX=	${OPSYS}
 .endif
 
 .if ${OPSYS} == "Darwin"
-SO_SUFFIX=dylib
+SO_SUFFIX=	dylib
 .else
-SO_SUFFIX=so
+SO_SUFFIX=	so
 .endif
 PLIST_SUBST+=	SO_SUFFIX=${SO_SUFFIX}
 

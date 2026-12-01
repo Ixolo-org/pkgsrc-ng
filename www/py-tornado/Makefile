@@ -1,42 +1,16 @@
-# $NetBSD: Makefile,v 1.18 2016/06/08 17:43:46 wiz Exp $
+# $NetBSD: Makefile,v 1.50 2026/08/07 08:28:01 adam Exp $
 
-DISTNAME=	tornado-4.3
+DISTNAME=	tornado-6.5.8
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
-CATEGORIES=	www
+CATEGORIES=	www python
 MASTER_SITES=	${MASTER_SITE_PYPI:=t/tornado/}
 
 MAINTAINER=	imil@NetBSD.org
-HOMEPAGE=	http://www.tornadoweb.org/
+HOMEPAGE=	https://www.tornadoweb.org/
 COMMENT=	Fast and non-blocking web framework
 LICENSE=	apache-2.0
 
-DEPENDS+=	${PYPKGPREFIX}-curl>=7.18.2:../../www/py-curl
-DEPENDS+=	${PYPKGPREFIX}-backports_abc>=0.4:../../devel/py-backports_abc
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
 
-REPLACE_PYTHON+=	setup.py
-REPLACE_PYTHON+=	tornado/*.py
-REPLACE_PYTHON+=	tornado/platform/*.py
-REPLACE_PYTHON+=	tornado/test/*.py
-
-do-test:
-	${RUN}cd ${WRKSRC}; ${PYTHONBIN} -m tornado.test.runtests
-
-.include "../../lang/python/pyversion.mk"
-
-PLIST_VARS+=	requires
-.if "${PYPKGPREFIX}" == "py27"
-DEPENDS+=	${PYPKGPREFIX}-backports.ssl_match_hostname-[0-9]*:../../security/py-backports.ssl_match_hostname
-DEPENDS+=	${PYPKGPREFIX}-certifi-[0-9]*:../../security/py-certifi
-DEPENDS+=	${PYPKGPREFIX}-singledispatch>0:../../devel/py-singledispatch
-.endif
-.if "${PYPKGPREFIX}" == "py33"
-DEPENDS+=	${PYPKGPREFIX}-certifi-[0-9]*:../../security/py-certifi
-DEPENDS+=	${PYPKGPREFIX}-singledispatch>0:../../devel/py-singledispatch
-.endif
-.if "${PYPKGPREFIX}" != "py35"
-PLIST.requires=	yes
-.endif
-
-.include "../../lang/python/egg.mk"
-.include "../../lang/python/application.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

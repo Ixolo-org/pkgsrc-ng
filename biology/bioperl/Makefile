@@ -1,18 +1,17 @@
-# $NetBSD: Makefile,v 1.32 2016/07/09 06:37:50 wiz Exp $
+# $NetBSD: Makefile,v 1.48 2026/07/16 19:01:25 wiz Exp $
 
-DISTNAME=	BioPerl-1.6.924
+DISTNAME=	BioPerl-1.7.7
 PKGNAME=	${DISTNAME:tl}
-PKGREVISION=	2
+PKGREVISION=	7
 CATEGORIES=	biology perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Bio/}
 
-MAINTAINER=	filip@joyent.com
+MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	http://www.bioperl.org/
 COMMENT=	Perl tools for computational molecular biology
 LICENSE=	${PERL5_LICENSE}
 
-#BUILD_DEPENDS+=	{perl>=5.19.6,p5-Module-Build>0.42}:../../devel/p5-Module-Build
-BUILD_DEPENDS+=	p5-Test-Most-[0-9]*:../../devel/p5-Test-Most
+TOOL_DEPENDS+=		p5-Test-Most-[0-9]*:../../devel/p5-Test-Most
 
 DEPENDS+=	p5-Algorithm-Munkres-[0-9]*:../../math/p5-Algorithm-Munkres
 DEPENDS+=	p5-Array-Compare-[0-9]*:../../devel/p5-Array-Compare
@@ -50,13 +49,16 @@ DEPENDS+=	p5-libxml-[0-9]*:../../textproc/p5-libxml
 
 # Suggested
 DEPENDS+=	p5-XML-DOM>=0:../../textproc/p5-XML-DOM
+# TEST_DEPENDS
+TOOL_DEPENDS+=	p5-Text-Diff-[0-9]*:../../textproc/p5-Text-Diff
 
 USE_TOOLS+=		pax
 
-REPLACE_PERL+=		scripts/*/*.pl Bio/LiveSeq/Chain.pm
+REPLACE_PERL+=		examples/*.pl
+REPLACE_PERL+=		examples/*/*.pl
 
-PERL5_MODULE_TYPE=	Module::Build
-PERL5_PACKLIST=		auto/Bio/.packlist
+PERL5_MODULE_TYPE=	Module::Install
+PERL5_PACKLIST=		auto/BioPerl/.packlist
 
 INSTALLATION_DIRS=	share/examples/bioperl
 

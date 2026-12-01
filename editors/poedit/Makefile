@@ -1,31 +1,39 @@
-# $NetBSD: Makefile,v 1.56 2016/08/03 10:22:42 adam Exp $
+# $NetBSD: Makefile,v 1.142 2026/09/02 19:01:50 wiz Exp $
 
-DISTNAME=	poedit-1.8.7.1
-PKGREVISION=	1
+VERSION=	2.3
+DISTNAME=	poedit-${VERSION}
+PKGREVISION=	48
 CATEGORIES=	editors
-MASTER_SITES=	https://github.com/vslavik/poedit/releases/download/v${PKGVERSION_NOREV}-oss/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=vslavik/}
+GITHUB_RELEASE=	v${VERSION}-oss
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	http://www.poedit.net/
 COMMENT=	Cross-platform gettext catalogs (.po files) editor
 LICENSE=	mit
 
-BDB_ACCEPTED=		db4 db5
+WRKSRC=			${WRKDIR}/${DISTNAME}
 USE_LANGUAGES=		c c++
+FORCE_CXX_STD=		c++17
 USE_PKGLOCALEDIR=	yes
 USE_TOOLS+=		gmake pkg-config zip:run
 GNU_CONFIGURE=		yes
-CONFIGURE_ENV+=		BDB_TYPE="${BDB_TYPE}"
-CONFIGURE_ENV+=		WX_CONFIG_NAME=${BUILDLINK_PREFIX.wxGTK28}/bin/wx-config
 
-CONFIGURE_ARGS+=	--enable-debug
+CONFIGURE_ARGS+=		--with-boost=${BUILDLINK_PREFIX.boost-libs}
+CONFIGURE_ARGS+=		ax_cv_boost_system=yes
+GNU_CONFIGURE_WX_VERSION=	no
+
+CXXFLAGS+=		-fpermissive
+BUILDLINK_TRANSFORM+=	rm:-Wall
+BUILDLINK_TRANSFORM+=	rm:-Wextra
 
 .include "../../devel/boost-libs/buildlink3.mk"
-.include "../../textproc/gtkspell/buildlink3.mk"
+.include "../../textproc/gtkspell3/buildlink3.mk"
 .include "../../textproc/icu/buildlink3.mk"
 .include "../../textproc/lucene++/buildlink3.mk"
 .include "../../x11/wxGTK30/buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
-.include "../../mk/bdb.buildlink3.mk"
+.include "../../graphics/hicolor-icon-theme/buildlink3.mk"
+.include "../../textproc/pugixml/buildlink3.mk"
 .include "../../mk/pthread.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,16 +1,23 @@
-# $NetBSD: buildlink3.mk,v 1.28 2016/03/05 11:27:50 jperkin Exp $
+# $NetBSD: buildlink3.mk,v 1.59 2026/09/02 19:03:15 wiz Exp $
 
 BUILDLINK_TREE+=	akonadi
 
 .if !defined(AKONADI_BUILDLINK3_MK)
 AKONADI_BUILDLINK3_MK:=
 
-BUILDLINK_API_DEPENDS.akonadi+=	akonadi>=0.82.0
-BUILDLINK_ABI_DEPENDS.akonadi+=	akonadi>=1.13.0nb6
+BUILDLINK_API_DEPENDS.akonadi+=	akonadi>=25.08.2
+BUILDLINK_ABI_DEPENDS.akonadi?=	akonadi>=25.08.3nb7
 BUILDLINK_PKGSRCDIR.akonadi?=	../../mail/akonadi
 
-.include "../../x11/qt4-libs/buildlink3.mk"
-.include "../../x11/qt4-qdbus/buildlink3.mk"
-.endif # AKONADI_BUILDLINK3_MK
+BUILDLINK_FILES.akonadi+=	share/dbus-1/interfaces/org.freedesktop.Akonadi.*.xml
+BUILDLINK_FILES.akonadi+=	share/kf6/akonadi/kcfg2dbus.xsl
+
+.include "../../devel/kf6-kio/buildlink3.mk"
+.include "../../devel/kf6-kitemmodels/buildlink3.mk"
+.include "../../devel/qt6-qttools/buildlink3.mk"
+.include "../../textproc/libxml2/buildlink3.mk"
+.include "../../x11/kf6-kxmlgui/buildlink3.mk"
+.include "../../x11/qt6-qtbase/buildlink3.mk"
+.endif	# AKONADI_BUILDLINK3_MK
 
 BUILDLINK_TREE+=	-akonadi

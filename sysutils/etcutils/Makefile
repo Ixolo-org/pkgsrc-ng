@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.3 2012/10/23 19:51:00 asau Exp $
-#
+# $NetBSD: Makefile,v 1.6 2025/12/10 08:10:39 wiz Exp $
 
 DISTNAME=	etcutils-0.1
 PKGREVISION=	1
 CATEGORIES=	sysutils
-MASTER_SITES=	ftp://ftp.NetBSD.org/pub/NetBSD/misc/jmmv/etcutils/0.1/
+#MASTER_SITES=	ftp://ftp.NetBSD.org/pub/NetBSD/misc/jmmv/etcutils/0.1/
 
-MAINTAINER=	jmmv@NetBSD.org
-HOMEPAGE=	http://www.NetBSD.org/~jmmv/etcutils/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+#HOMEPAGE=	https://www.NetBSD.org/~jmmv/etcutils/
 COMMENT=	Utilities to programmatically edit configuration files
 LICENSE=	2-clause-bsd
 

@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.21 2012/10/31 11:17:32 asau Exp $
+# $NetBSD: Makefile,v 1.25 2025/11/17 11:00:37 wiz Exp $
 #
 
 DISTNAME=	newfile-1.0.14
@@ -7,11 +7,9 @@ CATEGORIES=	devel
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=newfile/}
 
 MAINTAINER=	flynn@energyhq.es.eu.org
-HOMEPAGE=	http://newfile.sourceforge.net/
+HOMEPAGE=	https://newfile.sourceforge.net/
 COMMENT=	Tool for creating starter files in various languages
 LICENSE=	modified-bsd
-
-CONFLICTS+=	ruby[1-9][0-9]-newfile-* newfile-*
 
 NO_BUILD=	yes
 GNU_CONFIGURE=	yes

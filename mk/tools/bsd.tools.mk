@@ -1,4 +1,4 @@
-# $NetBSD: bsd.tools.mk,v 1.55 2015/11/25 13:05:47 jperkin Exp $
+# $NetBSD: bsd.tools.mk,v 1.65 2022/11/23 13:30:38 jperkin Exp $
 #
 # Copyright (c) 2005, 2006 The NetBSD Foundation, Inc.
 # All rights reserved.
@@ -14,13 +14,6 @@
 # 2. Redistributions in binary form must reproduce the above copyright
 #    notice, this list of conditions and the following disclaimer in the
 #    documentation and/or other materials provided with the distribution.
-# 3. All advertising materials mentioning features or use of this software
-#    must display the following acknowledgement:
-#        This product includes software developed by the NetBSD
-#        Foundation, Inc. and its contributors.
-# 4. Neither the name of The NetBSD Foundation nor the names of its
-#    contributors may be used to endorse or promote products derived
-#    from this software without specific prior written permission.
 #
 # THIS SOFTWARE IS PROVIDED BY THE NETBSD FOUNDATION, INC. AND CONTRIBUTORS
 # ``AS IS'' AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED
@@ -69,7 +62,7 @@ _TOOLS_TARGETS+=	release-tools-lock
 
 .PHONY: tools
 .if !target(tools)
-.  if exists(${_COOKIE.tools})
+.  if exists(${_COOKIE.tools}) && !${_CLEANING}
 tools:
 	@${DO_NADA}
 .  elif defined(_PKGSRC_BARRIER)
@@ -83,7 +76,7 @@ tools: barrier
 acquire-tools-lock: acquire-lock
 release-tools-lock: release-lock
 
-.if exists(${_COOKIE.tools})
+.if exists(${_COOKIE.tools}) && !${_CLEANING}
 ${_COOKIE.tools}:
 	@${DO_NADA}
 .else
@@ -118,9 +111,10 @@ tools-message:
 ###
 .PHONY: tools-cookie
 tools-cookie:
-	${RUN} ${TEST} ! -f ${_COOKIE.tools} || ${FALSE}
-	${RUN} ${MKDIR} ${_COOKIE.tools:H}
-	${RUN} ${ECHO} ${USE_TOOLS:Q} > ${_COOKIE.tools}
+	${RUN}								\
+	${TEST} ! -f ${_COOKIE.tools} || ${FALSE};			\
+	${TEST} -d ${_COOKIE.tools:H} || ${MKDIR} ${_COOKIE.tools:H};	\
+	${ECHO} ${USE_TOOLS:Q} > ${_COOKIE.tools}
 
 ######################################################################
 ### override-tools (PRIVATE)
@@ -160,6 +154,8 @@ post-tools:
 .include "strip.mk"
 .include "cmake.mk"
 .include "imake.mk"
+.include "itstool.mk"
+.include "gdbus-codegen.mk"
 .include "zip.mk"
 .include "replace.mk"
 .include "perl.mk"
@@ -172,19 +168,22 @@ _VARGROUPS+=		tools
 _USER_VARS.tools=	TOOLS_SHELL
 _PKG_VARS.tools=	USE_TOOLS TOOLS_BROKEN TOOLS_CREATE \
 	TOOLS_FAIL TOOLS_GNU_MISSING TOOLS_NOOP
-.for t in ${USE_TOOLS:C/:.*//} # XXX: There should be a variable _ALL_TOOLS
+.for t in ${USE_TOOLS:C/:.*//:O:u}
 .  for pv in \
-	TOOLS_ALIASES \
-	TOOLS_ARGS \
-	TOOLS_CMD \
-	TOOLS_DEPENDS \
-	TOOLS_IGNORE \
-	TOOLS_PATH \
 	TOOLS_PLATFORM \
+	TOOLS_PATH \
+	TOOLS_CMD \
+	TOOLS_ARGS \
 	TOOLS_SCRIPT \
 	TOOLS_SCRIPT_DFLT \
+	TOOLS_ALIASES \
+	TOOLS_DEPENDS \
+	TOOLS_IGNORE \
 	TOOLS_VALUE_GNU \
 	# nil
 _SYS_VARS.tools+=	${pv}.${t}
 .  endfor
+_DEF_VARS.tools+=	_TOOLS_VARNAME.${t} _TOOLS_VARNAME_GNU.${t}
 .endfor
+_DEF_VARS.tools+=	_USE_TOOLS
+_SORTED_VARS.tools=	USE_TOOLS TOOLS_CREATE TOOLS_GNU_MISSING _USE_TOOLS

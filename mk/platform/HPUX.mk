@@ -1,4 +1,4 @@
-# $NetBSD: HPUX.mk,v 1.26 2016/03/10 16:58:19 jperkin Exp $
+# $NetBSD: HPUX.mk,v 1.29 2025/04/12 08:41:11 nia Exp $
 #
 # Variable definitions for the HP-UX operating system.
 
@@ -42,8 +42,6 @@ _OPSYS_HAS_INET6=	no	# IPv6 is not standard
 .endif
 _OPSYS_HAS_JAVA=	yes	# Java is standard
 _OPSYS_HAS_MANZ=	yes	# MANZ controls gzipping of man pages
-_OPSYS_HAS_OSSAUDIO=	no	# libossaudio is available
-_OPSYS_PERL_REQD=		# no base version of perl required
 _OPSYS_PTHREAD_AUTO=	no	# -lpthread needed for pthreads
 _OPSYS_SHLIB_TYPE=	${OBJECT_FMT}	# type of shared lib
 _PATCH_CAN_BACKUP=	yes	# native patch(1) can make backups
@@ -60,9 +58,6 @@ _OPSYS_CAN_CHECK_SHLIBS=	no # can't use readelf in check/bsd.check-vars.mk
 
 # sysutils/fam is not usable on HP-UX.
 FAM_DEFAULT?=		gamin
-
-# mit-krb5 is builtin, and heimdal doesn't build.
-KRB5_DEFAULT?=		mit-krb5
 
 # Builtin openssl and zlib have issues. Prefer pkgsrc's until we know which
 # versions work.

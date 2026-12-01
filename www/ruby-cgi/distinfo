@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2026/07/26 14:23:43 taca Exp $
+
+BLAKE2s (cgi-0.5.2.gem) = 48a23a477a2a123b94cd3aa3c17423b8ed8d1085e4599a7c8fb6d5d5cce57dc9
+SHA512 (cgi-0.5.2.gem) = ea9deb93a464cf8b9d5a2c80a7ff67428dbb64e76a068cdfe951da478c105f6e389edcc84bfea4414ca2fb8f00a472705b576f41772f479c702befdfe2b89ce7
+Size (cgi-0.5.2.gem) = 41984 bytes

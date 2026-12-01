@@ -1,4 +1,4 @@
-# $NetBSD: replace.mk,v 1.15 2011/11/22 15:29:10 taca Exp $
+# $NetBSD: replace.mk,v 1.17 2019/11/03 19:04:06 rillig Exp $
 #
 
 .if !defined(_RUBY_REPLACE_MK)
@@ -14,12 +14,7 @@ _RUBY_REPLACE_MK=	# defined
 REPLACE_INTERPRETER+=	${RUBY_NAME}
 
 REPLACE.${RUBY_NAME}.old=	.*ruby[0-9.]*
-
-.if empty(RUBY_ENCODING_ARG)
 REPLACE.${RUBY_NAME}.new=	${RUBY}
-.else
-REPLACE.${RUBY_NAME}.new=	${RUBY} ${RUBY_ENCODING_ARG}
-.endif
 REPLACE_FILES.${RUBY_NAME}=	${REPLACE_RUBY}
 
 .endif # defined(REPLACE_RUBY)
@@ -35,10 +30,10 @@ REPLACE_RUBY_PAT?=	*.rb
 .if defined(REPLACE_RUBY_DIRS) && !empty(REPLACE_RUBY_DIRS)
 pre-configure: replace-ruby-dirs
 
-.for f in ${REPLACE_RUBY_PAT}
-_REPLACE_RUBY_PAT+= -o -name "${f}"
-.endfor
-_REPLACE_RUBY_FIND_ARGS=\( ${_REPLACE_RUBY_PAT:S/-o//1} \)
+.  for f in ${REPLACE_RUBY_PAT}
+_REPLACE_RUBY_PAT+=		-o -name "${f}"
+.  endfor
+_REPLACE_RUBY_FIND_ARGS=	\( ${_REPLACE_RUBY_PAT:S/-o//1} \)
 
 replace-ruby-dirs:
 	${RUN} cd ${WRKSRC} && \

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.11 2026/01/27 11:11:49 adam Exp $
+
+BLAKE2s (pytest_doctestplus-1.7.1.tar.gz) = bc442e6ff6e87a59c6b6afed6a44b7d6760f5dd954c69c92dee0fc7fd574a5b7
+SHA512 (pytest_doctestplus-1.7.1.tar.gz) = 81599d589d23683fee8e08af2aaf4b207eb7a69a756ec64624f9b44cc7f1027a04dcc33b00c4a848aea43ebc9c91d9830be2d93b88c8a6dd6b410a82d467f2a4
+Size (pytest_doctestplus-1.7.1.tar.gz) = 50286 bytes

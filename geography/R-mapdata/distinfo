@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2023/06/04 03:21:05 mef Exp $
+
+BLAKE2s (R/mapdata_2.3.1.tar.gz) = 11fcab8fab897494e42e3d3854c04e4808d712e32e63ca907998da96bde1c4dc
+SHA512 (R/mapdata_2.3.1.tar.gz) = f2fb048920ccb85c21dd0cb5f5b78596ac90d16d3606f6f6ea3f70730904f432fc584bd2602dcc4a18dbd150768035f6805d1ca0a0ce7e9a89562a53ef252df8
+Size (R/mapdata_2.3.1.tar.gz) = 13623702 bytes

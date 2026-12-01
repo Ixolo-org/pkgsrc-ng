@@ -1,15 +1,14 @@
-# $NetBSD: Makefile,v 1.3 2016/08/03 10:23:24 adam Exp $
-#
+# $NetBSD: Makefile,v 1.23 2026/09/02 19:04:31 wiz Exp $
 
-DISTNAME=	libfm-1.2.4
-PKGNAME=	libfm-extra-1.2.4
-PKGREVISION=	1
-CATEGORIES=	devel
+DISTNAME=	libfm-1.3.0.2
+PKGNAME=	libfm-extra-1.3.0.2
+PKGREVISION=	9
+CATEGORIES=	sysutils
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=pcmanfm/}
 EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://pcmanfm.sourceforge.net/
+HOMEPAGE=	https://sourceforge.net/projects/pcmanfm/
 COMMENT=	File management library (extra)
 LICENSE=	gnu-gpl-v2
 
@@ -24,8 +23,8 @@ INSTALLATION_DIRS=	include/libfm
 #      they try to copy $PREFIX/include/libfm to work dir and there link libfm -> libfm-1.0 is resolved
 #      in the end a consumer of libfm cannot find nonexisting include/libfm
 post-install:
-	${RUN} rm -f ${DESTDIR}${PREFIX}/include/libfm
-	${RUN} cp -r ${DESTDIR}${PREFIX}/include/libfm-1.0 ${DESTDIR}${PREFIX}/include/libfm
+	${RUN} ${RM} -f ${DESTDIR}${PREFIX}/include/libfm
+	${RUN} ${CP} -r ${DESTDIR}${PREFIX}/include/libfm-1.0 ${DESTDIR}${PREFIX}/include/libfm
 
-.include "../../x11/gtk2/buildlink3.mk"
+.include "../../devel/glib2/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

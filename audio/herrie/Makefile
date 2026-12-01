@@ -1,8 +1,8 @@
-# $NetBSD: Makefile,v 1.27 2016/07/10 09:42:07 rillig Exp $
+# $NetBSD: Makefile,v 1.71 2026/09/02 19:00:53 wiz Exp $
 #
 
 DISTNAME=	herrie-2.2
-PKGREVISION=	12
+PKGREVISION=	55
 CATEGORIES=	audio
 MASTER_SITES=	http://herrie.info/distfiles/
 EXTRACT_SUFX=	.tar.bz2
@@ -28,11 +28,16 @@ CONFIGURE_ENV+=		TRANSDIR=${PREFIX}/${PKGLOCALEDIR}/locale
 
 RESOLV_AUTO_VARS=	yes
 USE_FEATURES=		snprintf regcomp
-USE_NCURSES=		yes
 
 AUTO_MKDIRS=		yes
 
+FAKE_NCURSES=		yes
+
 .include "options.mk"
+
+.if ${CURSES_TYPE} != "ncurses"
+CONFIGURE_ARGS+=	ncurses
+.endif
 
 SUBST_CLASSES+=		conf
 SUBST_STAGE.conf=	pre-configure

@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.2 2013/04/24 11:15:45 rodent Exp $
+# $NetBSD: Makefile,v 1.4 2025/12/31 09:01:38 wiz Exp $
 
 DISTNAME=	ispell-gaeilge-2.0
 PKGNAME=	${DISTNAME:S/eilge//1}
 CATEGORIES=	textproc
-MASTER_SITES=	http://borel.slu.edu/~kps/ispell/
+MASTER_SITES=	#
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://borel.slu.edu/~kps/ispell/
+#HOMEPAGE=	http://borel.slu.edu/~kps/ispell/
 COMMENT=	Irish language support for ispell
 
 CONFLICTS+=	ispell-gaeilge-[0-9]*

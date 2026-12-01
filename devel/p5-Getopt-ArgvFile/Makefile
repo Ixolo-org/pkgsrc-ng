@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.14 2016/06/08 19:22:59 wiz Exp $
+# $NetBSD: Makefile,v 1.25 2026/07/16 19:02:32 wiz Exp $
 
 DISTNAME=	Getopt-ArgvFile-1.11
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	8
+PKGREVISION=	18
 CATEGORIES=	devel
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Getopt/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Getopt-ArgvFile/
+HOMEPAGE=	https://metacpan.org/release/Getopt-ArgvFile
 COMMENT=	Interpolates script options from files into @ARGV or another array
 LICENSE=	artistic
 

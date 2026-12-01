@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2016/04/15 11:38:07 wiz Exp $
+$NetBSD: distinfo,v 1.6 2021/10/26 10:17:02 nia Exp $
 
-SHA1 (MooX-StrictConstructor-0.008.tar.gz) = 42953287da94ff5d66a43a1178ba52c64cb09de2
-RMD160 (MooX-StrictConstructor-0.008.tar.gz) = 80d942941e1d385a1a28afd89890fc14f5ea9a27
-SHA512 (MooX-StrictConstructor-0.008.tar.gz) = e1400fee3af182d34e8f5b709b2c16f3675ff75502e4ca7841dd0b3be9c2e090a4e13f881c2f5a6b15b925264f03ee0ce2c27a25b7262b1a17485e7a33057a20
-Size (MooX-StrictConstructor-0.008.tar.gz) = 14255 bytes
+BLAKE2s (MooX-StrictConstructor-0.011.tar.gz) = c876edf04472a101bd71af9d82f1bda7a4277179e27f0d1c06599538066a3e71
+SHA512 (MooX-StrictConstructor-0.011.tar.gz) = 9f977795ae3c746b8dd65573b8cc8ea69c8fcb13a8cc6725069bcf2479b96ea2954d5531a7c92189c5523218a9e66e431f510956472248c5f0795d952ee58eb1
+Size (MooX-StrictConstructor-0.011.tar.gz) = 14954 bytes

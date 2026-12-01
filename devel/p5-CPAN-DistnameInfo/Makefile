@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.14 2016/06/08 19:22:36 wiz Exp $
+# $NetBSD: Makefile,v 1.25 2026/07/16 19:01:56 wiz Exp $
 
 DISTNAME=	CPAN-DistnameInfo-0.12
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	5
+PKGREVISION=	15
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=CPAN/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/CPAN-DistnameInfo/
+HOMEPAGE=	https://metacpan.org/release/CPAN-DistnameInfo
 COMMENT=	Perl 5 module to extract distname and version from distfile
 LICENSE=	${PERL5_LICENSE}
 

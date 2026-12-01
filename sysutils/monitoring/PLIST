@@ -1,6 +1,6 @@
-@comment $NetBSD: PLIST,v 1.1 2013/04/22 09:39:21 imil Exp $
+@comment $NetBSD: PLIST,v 1.3 2022/03/29 18:27:19 wiz Exp $
 bin/monitoring
-${PYSITELIB}/${PKGNAME}-py2.7.egg-info
+${PYSITELIB}/${PKGNAME}-py${PYVERSSUFFIX}.egg-info
 ${PYSITELIB}/monitoring.py
 ${PYSITELIB}/monitoring.pyc
 ${PYSITELIB}/monitoring.pyo

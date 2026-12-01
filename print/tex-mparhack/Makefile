@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.1 2015/05/16 10:30:17 markd Exp $
+# $NetBSD: Makefile,v 1.4 2021/06/05 04:26:34 markd Exp $
 
 DISTNAME=	mparhack
-PKGNAME=	tex-${DISTNAME}-1.4
-TEXLIVE_REV=	15878
+PKGNAME=	tex-${DISTNAME}-1.5
+TEXLIVE_REV=	59066
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/mparhack
+HOMEPAGE=	https://ctan.org/pkg/mparhack
 COMMENT=	Work around a LaTeX bug in marginpars
 LICENSE=	gnu-gpl-v2
 

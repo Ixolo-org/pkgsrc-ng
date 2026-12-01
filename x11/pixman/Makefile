@@ -1,25 +1,34 @@
-# $NetBSD: Makefile,v 1.64 2016/07/09 10:22:29 rillig Exp $
+# $NetBSD: Makefile,v 1.98 2025/07/20 21:15:03 wiz Exp $
 
-DISTNAME=	pixman-0.34.0
-PKGREVISION=	1
+DISTNAME=	pixman-0.46.4
 CATEGORIES=	x11
 MASTER_SITES=	${MASTER_SITE_XORG:=lib/}
-EXTRACT_SUFX=	.tar.bz2
+EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://xorg.freedesktop.org/
+HOMEPAGE=	https://xorg.freedesktop.org/
 COMMENT=	Library of low-level pixel manipulation routines
 LICENSE=	mit
 
-GNU_CONFIGURE=	yes
+# gcc: fatal error: cannot read spec file 'libgomp.spec': No such file or directory
+MESON_ARGS+=	-Dopenmp=disabled
+
+.include "../../mk/bsd.prefs.mk"
+
 .if ${MACHINE_ARCH} == i386
-CONFIGURE_ARGS+= --disable-sse2
+MESON_ARGS+=	-Dsse2=disabled
 .endif
 
-USE_LIBTOOL=	yes
-USE_TOOLS+=	pkg-config perl
+.if ${PKGSRC_COMPILER:Mclang} && ${MACHINE_ARCH} == "aarch64"
+# NEON macros depend on GNU as, but Xcode ships llvm-as
+MESON_ARGS+=	-Da64-neon=disabled
+.endif
 
-PKGCONFIG_OVERRIDE+=	pixman-1.pc.in
-PKGCONFIG_OVERRIDE+=	pixman-1-uninstalled.pc.in
+PKGCONFIG_OVERRIDE+=	output/meson-private/pixman-1.pc
 
+PKGCONFIG_OVERRIDE_STAGE=	post-configure
+
+X11_LIB_NAME?=		pixman
+.include "../../meta-pkgs/modular-xorg/avoid-duplicate.mk"
+.include "../../devel/meson/build.mk"
 .include "../../mk/bsd.pkg.mk"

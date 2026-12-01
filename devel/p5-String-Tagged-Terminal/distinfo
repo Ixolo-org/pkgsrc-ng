@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.3 2024/07/28 05:54:21 wiz Exp $
+
+BLAKE2s (String-Tagged-Terminal-0.08.tar.gz) = 5734f74e0424c0699a4294563610a1cca4f5647f9717c4ff70fb49353aed2f88
+SHA512 (String-Tagged-Terminal-0.08.tar.gz) = b03d48d257a969941bd310647d84a654c31d300e380dae87a8fefc447c4aed3e3c62659fc0258912ce364eecda44073a56bb410c73711ce6540dd772457668aa
+Size (String-Tagged-Terminal-0.08.tar.gz) = 21391 bytes

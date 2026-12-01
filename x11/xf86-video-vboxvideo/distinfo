@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2024/04/03 21:24:45 wiz Exp $
+
+BLAKE2s (xf86-video-vboxvideo-1.0.1.tar.xz) = 4795f39df14b77e7627caea35adc5a871345c997c933c3b1291a5503e6418776
+SHA512 (xf86-video-vboxvideo-1.0.1.tar.xz) = a0428e81e2861d59d0cc0e75fee14ba320322f057257568e10eb6347a55d85bcc1ba8973e5a2dfda7f5f24bbefefad7f7a555d4af2823a7b0ccad2c18105139c
+Size (xf86-video-vboxvideo-1.0.1.tar.xz) = 304928 bytes

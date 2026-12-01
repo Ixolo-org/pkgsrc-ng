@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.14 2016/07/09 06:39:15 wiz Exp $
+# $NetBSD: Makefile,v 1.20 2022/06/28 11:37:52 wiz Exp $
 
 DISTNAME=	whisker-2.1
-PKGREVISION=	6
+PKGREVISION=	11
 CATEGORIES=	security www
-MASTER_SITES=	http://www.wiretrip.net/rfp/bins/whisker/
+#MASTER_SITES=	http://www.wiretrip.net/rfp/bins/whisker/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.wiretrip.net/rfp/
+#HOMEPAGE=	http://www.wiretrip.net/rfp/
 COMMENT=	URL scanner used to search for known vulnerable CGIs on websites
 
 DEPENDS+=	p5-Net-SSLeay>=1.20:../../security/p5-Net-SSLeay

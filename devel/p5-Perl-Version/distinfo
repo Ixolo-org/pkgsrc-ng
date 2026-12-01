@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2015/11/03 03:28:40 agc Exp $
+$NetBSD: distinfo,v 1.9 2025/11/16 02:10:04 wen Exp $
 
-SHA1 (Perl-Version-1.013.tar.gz) = c3571b8325a0fad73136279f08cf23cb67ebda5d
-RMD160 (Perl-Version-1.013.tar.gz) = 5b5e601ed0ff5d3a1dbf1f03f2fe4973cfe5746c
-SHA512 (Perl-Version-1.013.tar.gz) = a6740b113c65c9ef4c8c2ce76ea17250ebf582a669086b3bac9df7a68af6765813f03c7e99b55c2a5f3f4c843d426ae3d22df0865d39a25faf6b87b202a3328c
-Size (Perl-Version-1.013.tar.gz) = 23012 bytes
+BLAKE2s (Perl-Version-1.018.tar.gz) = 28a8cf8046a32b573c236150ab2974572fa3db526bce46e348f257a14cd0aa92
+SHA512 (Perl-Version-1.018.tar.gz) = fb8f3cb8db5c8110ae2d68667e5491c9b63ffd24c717d9d4c4ff04a938c503a2d49abcd59fd9b21cfc157a6f5b59369248a166e5cd6e911180eef9e8f14d0527
+Size (Perl-Version-1.018.tar.gz) = 31452 bytes

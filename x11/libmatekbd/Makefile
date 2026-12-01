@@ -1,9 +1,9 @@
-# $NetBSD: Makefile,v 1.3 2016/08/03 10:22:23 adam Exp $
+# $NetBSD: Makefile,v 1.55 2026/09/02 19:05:16 wiz Exp $
 
-PKGREVISION= 1
+PKGREVISION= 21
 .include "../../meta-pkgs/mate/Makefile.common"
 
-DISTNAME=	libmatekbd-1.14.1
+DISTNAME=	libmatekbd-${VERSION:R}.1
 CATEGORIES=	x11
 
 COMMENT=	MATE keyboard configuration library
@@ -13,8 +13,6 @@ PKGCONFIG_OVERRIDE+=	libmatekbdui.pc.in
 
 .include "../../devel/glib2/schemas.mk"
 
-.include "../../devel/glib2/buildlink3.mk"
-.include "../../x11/gtk2/buildlink3.mk"
 .include "../../x11/libxklavier/buildlink3.mk"
 .include "../../x11/libX11/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

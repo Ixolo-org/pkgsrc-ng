@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.19 2016/06/08 19:23:56 wiz Exp $
+# $NetBSD: Makefile,v 1.31 2026/07/16 19:04:01 wiz Exp $
 
 DISTNAME=	Email-Date-1.104
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	4
+PKGREVISION=	14
 CATEGORIES=	mail perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Email/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://cpan.uwinnipeg.ca/dist/Email-Date
+#HOMEPAGE=	http://cpan.uwinnipeg.ca/dist/Email-Date
 COMMENT=	Find and Format Date Headers
 LICENSE=	${PERL5_LICENSE}
 
@@ -19,7 +19,7 @@ DEPENDS+=	p5-TimeDate>=2.27:../../time/p5-TimeDate
 DEPENDS+=	p5-Email-Abstract>=2.10:../../mail/p5-Email-Abstract
 DEPENDS+=	p5-Email-Date-Format>=1.000:../../mail/p5-Email-Date-Format
 # for make test
-BUILD_DEPENDS+=	p5-Capture-Tiny-[0-9]*:../../devel/p5-Capture-Tiny
+TOOL_DEPENDS+=	p5-Capture-Tiny-[0-9]*:../../devel/p5-Capture-Tiny
 
 PERL5_PACKLIST=	auto/Email/Date/.packlist
 

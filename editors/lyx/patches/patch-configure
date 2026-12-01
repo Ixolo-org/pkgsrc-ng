@@ -1,0 +1,16 @@
+$NetBSD: patch-configure,v 1.2 2026/06/13 09:51:21 markd Exp $
+
+attempt to use -lexecinfo on all BSDs, not just freebsd.
+needed for libc++ users
+
+--- configure.orig	2026-04-12 18:55:41.000000000 +0000
++++ configure
+@@ -16817,7 +16817,7 @@ fi
+ lyx_win_res=false;
+ case ${host} in
+     *mingw*|*cygwin*) lyx_win_res=true;;
+-    *freebsd*) { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for library containing backtrace_symbols" >&5
++    *bsd*) { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for library containing backtrace_symbols" >&5
+ printf %s "checking for library containing backtrace_symbols... " >&6; }
+ if test ${ac_cv_search_backtrace_symbols+y}
+ then :

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.10 2023/02/08 21:42:41 nikita Exp $
+
+BLAKE2s (guile-json-4.7.3.tar.gz) = aa8eec7bc6e880736228c9db78a8f9ac213f0f990c33e48e51c593f2dd739ff8
+SHA512 (guile-json-4.7.3.tar.gz) = d2d22cd3962e7379c2cbe0b9220ddeaa1989c22cd757577302490b269aa52e2d9e3174f1c9ed22ad68bc0c5a1bb82d2fee354b2888d84372eed613e15b9803d1
+Size (guile-json-4.7.3.tar.gz) = 164453 bytes

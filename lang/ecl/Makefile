@@ -1,8 +1,8 @@
-# $NetBSD: Makefile,v 1.22 2016/03/11 20:32:30 asau Exp $
+# $NetBSD: Makefile,v 1.33 2026/09/14 13:46:40 ktnb Exp $
 
-DISTNAME=		ecl-16.1.2
+DISTNAME=		ecl-26.5.5
 CATEGORIES=		lang
-MASTER_SITES=		https://common-lisp.net/project/ecl/files/release/$(PKGVERSION_NOREV)/
+MASTER_SITES=		https://common-lisp.net/project/ecl/static/files/release/
 EXTRACT_SUFX=		.tgz
 
 MAINTAINER=		asau@inbox.ru
@@ -10,19 +10,22 @@ HOMEPAGE=		https://common-lisp.net/project/ecl/
 COMMENT=		Embeddable Common Lisp
 LICENSE=		gnu-lgpl-v2
 
+USE_LANGUAGES=	c c++
+
 USE_PKGLOCALEDIR=	yes
 GNU_CONFIGURE=		yes
 USE_LIBTOOL=		yes
 USE_TOOLS+=		gmake makeinfo
 INFO_FILES=		yes
+TEXINFO_REQD+=		5.2
 
-CONFIGURE_ARGS+=	--enable-boehm=system --with-system-gmp
+CONFIGURE_ARGS+=	--enable-boehm=system --enable-gmp=system
 
-SUBST_CLASSES+=			fix-libffi-include
-SUBST_STAGE.fix-libdir=		post-patch
-SUBST_MESSAGE.fix-libdir=	Fixing libffi layout.
-SUBST_FILES.fix-libdir=		src/c/ffi.d
-SUBST_SED.fix-libdir=		-e '/include.*<ffi/ffi.h>/s:ffi/ffi.h:ffi.h:'
+SUBST_CLASSES+=		rpath
+SUBST_STAGE.rpath=	pre-configure
+SUBST_MESSAGE.rpath=	Fixing rpath variable for Darwin.
+SUBST_FILES.rpath=	src/configure
+SUBST_SED.rpath=	-e 's,@rpath,${PREFIX}/lib/,g'
 
 .include "options.mk"
 

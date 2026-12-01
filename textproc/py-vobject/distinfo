@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2016/08/27 15:45:19 wiz Exp $
+$NetBSD: distinfo,v 1.16 2024/12/25 22:01:28 adam Exp $
 
-SHA1 (vobject-0.9.3.tar.gz) = f0f5dbb2f2f482636e9da69f4603985082379b3b
-RMD160 (vobject-0.9.3.tar.gz) = b89df8591829e440acdd63d00a49576b803981d6
-SHA512 (vobject-0.9.3.tar.gz) = 2dda4c4f15801dd657aea716d2d1af143afa3893ca72ae86aa425fb58354ec9a937cf6ebdc311ff3edaadfc7ebd3564d4d8c3b67c46be84c153865e7707b4a92
-Size (vobject-0.9.3.tar.gz) = 51106 bytes
+BLAKE2s (vobject-0.9.9.tar.gz) = 8905f3aae509044c3f42860b4998a0b04bc4125c6af476d14d9abe10a5a52f5c
+SHA512 (vobject-0.9.9.tar.gz) = 6897211cd4b61bddfa5a9d27f24a2c3b6514d072eeae535e1409f591fa6fa83a0b9ded3240df8bf9bcabc619ef1673929ae52cfaefc9dcd8d55a70856630a97a
+Size (vobject-0.9.9.tar.gz) = 1208905 bytes

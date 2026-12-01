@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2023/10/26 06:55:35 pho Exp $
+
+BLAKE2s (MemoTrie-0.6.11.tar.gz) = 916935abacdffc1dbe89d68d3ec6de9b84fb2fd8cc4c7dc62735b164426c464e
+SHA512 (MemoTrie-0.6.11.tar.gz) = d6fb1f7e151bf86e16e8843de4db11879738dafe61116daaaa7e8ea7997a9c10850c327c510b33c0e923954de0d214a4af8f2d1e2d5d7eff99df60b3bc60e7f1
+Size (MemoTrie-0.6.11.tar.gz) = 8369 bytes

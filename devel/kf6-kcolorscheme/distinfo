@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2026/09/06 10:05:11 markd Exp $
+
+BLAKE2s (kcolorscheme-6.29.0.tar.xz) = 329095f8d83b4de106c34edb4c374dec0450341cdf69a9f6e27e09ce2e7a36f8
+SHA512 (kcolorscheme-6.29.0.tar.xz) = 5b6be11e1ba84d7268c247c49c0a2bc815b8e7ec18f29dc220eedf89905d7f6907c3ac410e8cb3fb7d2bf776fc09669a3a89873f0ebfe067e15f8fc88a593042
+Size (kcolorscheme-6.29.0.tar.xz) = 51900 bytes

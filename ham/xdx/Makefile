@@ -1,19 +1,19 @@
-# $NetBSD: Makefile,v 1.47 2016/08/03 10:22:58 adam Exp $
+# $NetBSD: Makefile,v 1.74 2026/09/02 19:03:01 wiz Exp $
 #
 
 DISTNAME=	xdx-2.5.0
-PKGREVISION=	1
+PKGREVISION=	26
 CATEGORIES=	ham
-MASTER_SITES=	http://sourceforge.net/projects/xdxclusterclient/files/latest/download
+MASTER_SITES=	https://sourceforge.net/projects/xdxclusterclient/files/latest/download
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://sourceforge.net/projects/xdxclusterclient/
+HOMEPAGE=	https://sourceforge.net/projects/xdxclusterclient/
 COMMENT=	Amateur Radio tcp/ip DX-cluster client
 LICENSE=	gnu-gpl-v2
 
-USE_TOOLS+=	gmake pkg-config
-GNU_CONFIGURE=	yes
-USE_PKGLOCALEDIR=yes
+USE_TOOLS+=		gmake pkg-config
+GNU_CONFIGURE=		yes
+USE_PKGLOCALEDIR=	yes
 
 LDFLAGS.SunOS+=	-lsocket -lnsl -lresolv
 

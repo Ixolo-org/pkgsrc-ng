@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.20 2016/09/06 19:20:31 pettai Exp $
-#
+# $NetBSD: Makefile,v 1.30 2025/03/03 20:29:29 wiz Exp $
 
-DISTNAME=		rancid-3.5.1
+DISTNAME=		rancid-3.6.2
+PKGREVISION=		5
 CATEGORIES=		net
 MASTER_SITES=		ftp://ftp.shrubbery.net/pub/rancid/
 
-MAINTAINER=		pettai@NetBSD.org
-HOMEPAGE=		http://www.shrubbery.net/rancid/
+MAINTAINER=		pkgsrc-users@NetBSD.org
+HOMEPAGE=		https://www.shrubbery.net/rancid/
 COMMENT=		Really Awesome New Cisco confIg Differ
 LICENSE=		original-bsd
 
@@ -60,7 +60,6 @@ OWN_DIRS_PERMS+=	${VARBASE}/rancid ${RC_USER} ${RC_GROUP} 0755
 
 INSTALLATION_DIRS=	share/examples/rancid
 INSTALLATION_DIRS+=	share/doc/rancid
-INSTALLATION_DIRS+=	${VARBASE}/rancid
 
 .include "../../mk/bsd.prefs.mk"
 

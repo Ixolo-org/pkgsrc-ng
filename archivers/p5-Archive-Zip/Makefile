@@ -1,18 +1,21 @@
-# $NetBSD: Makefile,v 1.56 2016/08/19 15:24:23 wiz Exp $
+# $NetBSD: Makefile,v 1.74 2026/07/16 19:01:23 wiz Exp $
 
-DISTNAME=	Archive-Zip-1.59
+DISTNAME=	Archive-Zip-1.68
 PKGNAME=	p5-${DISTNAME}
+PKGREVISION=	6
 CATEGORIES=	archivers perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Archive/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Archive-Zip/
+HOMEPAGE=	https://metacpan.org/release/Archive-Zip
 COMMENT=	Perl5 module interface to manipulate zip files
 LICENSE=	${PERL5_LICENSE}
 
-#DEPENDS+=	{perl>=5.10.1,p5-IO-Compress>=2.017}:../../devel/p5-IO-Compress	# Compress::Raw::Zlib>=2.017
-BUILD_DEPENDS+=	p5-Test-MockModule-[0-9]*:../../devel/p5-Test-MockModule
 DEPENDS+=	p5-SUPER-[0-9]*:../../devel/p5-SUPER
+TEST_DEPENDS+=	p5-Test-MockModule-[0-9]*:../../devel/p5-Test-MockModule
+
+# TEST_DEPENDS? Perhaps run dependency? NetBSD's unzip is not good enough
+TOOL_DEPENDS+=	unzip-[0-9]*:../../archivers/unzip
 
 USE_LANGUAGES=		# empty
 PERL5_PACKLIST=		auto/Archive/Zip/.packlist

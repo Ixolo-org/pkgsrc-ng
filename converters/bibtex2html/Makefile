@@ -1,23 +1,23 @@
-# $NetBSD: Makefile,v 1.43 2016/07/09 06:37:56 wiz Exp $
+# $NetBSD: Makefile,v 1.62 2026/03/01 12:38:18 gdt Exp $
 
 DISTNAME=	bibtex2html-1.98
-PKGREVISION=	5
+PKGREVISION=	20
 CATEGORIES=	converters
 MASTER_SITES=	http://www.lri.fr/~filliatr/ftp/bibtex2html/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.lri.fr/~filliatr/bibtex2html/
+HOMEPAGE=	https://github.com/backtracking/bibtex2html/
 COMMENT=	Collection of tools for translating from BibTeX to HTML
 LICENSE=	gnu-gpl-v2
 
-BUILD_DEPENDS+=	hevea-[0-9]*:../../textproc/hevea
-BUILD_DEPENDS+=	tex-cm-super-[0-9]*:../../fonts/tex-cm-super
-BUILD_DEPENDS+=	tex-ec-[0-9]*:../../fonts/tex-ec
-BUILD_DEPENDS+=	tex-hyperref-[0-9]*:../../print/tex-hyperref
-BUILD_DEPENDS+=	tex-latex-[0-9]*:../../print/tex-latex
-BUILD_DEPENDS+=	tex-latex-bin-[0-9]*:../../print/tex-latex-bin
-BUILD_DEPENDS+=	tex-preprint-[0-9]*:../../print/tex-preprint
-BUILD_DEPENDS+=	tex-url-[0-9]*:../../print/tex-url
+TOOL_DEPENDS+=	hevea-[0-9]*:../../textproc/hevea
+TOOL_DEPENDS+=	tex-cm-super-[0-9]*:../../fonts/tex-cm-super
+TOOL_DEPENDS+=	tex-ec-[0-9]*:../../fonts/tex-ec
+TOOL_DEPENDS+=	tex-hyperref-[0-9]*:../../print/tex-hyperref
+TOOL_DEPENDS+=	tex-latex-[0-9]*:../../print/tex-latex
+TOOL_DEPENDS+=	tex-latex-bin-[0-9]*:../../print/tex-latex-bin
+TOOL_DEPENDS+=	tex-preprint-[0-9]*:../../print/tex-preprint
+TOOL_DEPENDS+=	tex-url-[0-9]*:../../print/tex-url
 DEPENDS+=	tex-bibtex-[0-9]*:../../print/tex-bibtex
 DEPENDS+=	web2c-[0-9]*:../../print/web2c
 
@@ -32,6 +32,8 @@ SUBST_SED.paths=	-e 's,/usr/share,${PREFIX}/share,g'
 
 INSTALLATION_DIRS+=	bin ${PKGMANDIR}/man1
 INSTALLATION_DIRS+=	share/doc/${PKGBASE}
+
+MAKE_ENV+=	ZLIB=-unsafe-string
 
 .include "../../lang/ocaml/buildlink3.mk"
 

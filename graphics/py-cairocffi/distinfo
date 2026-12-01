@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/03 21:34:16 agc Exp $
+$NetBSD: distinfo,v 1.11 2024/06/18 17:25:44 adam Exp $
 
-SHA1 (cairocffi-0.6.tar.gz) = 5f712af80ee000ee9a01724a93b97683b33999a4
-RMD160 (cairocffi-0.6.tar.gz) = 45b796aea561edd3c198409d9583e62aa57c5099
-SHA512 (cairocffi-0.6.tar.gz) = c27b443261db4c68e73d3da55a640ac2689dcefda6aa384d7c3e23acdc705f79e07524f8df9ecbe379cfd9f8855d50ad7dfe7392ad7a36d5a63d0124e483e5ec
-Size (cairocffi-0.6.tar.gz) = 75183 bytes
+BLAKE2s (cairocffi-1.7.1.tar.gz) = a8155d3dedb13c6a2e7d6c1d9a07503c2ddf7f26582e1247ac4bb3f342462a89
+SHA512 (cairocffi-1.7.1.tar.gz) = 1d0c069c0af4ba552312e7fc003461bf321725212888938cafee168574f8927ce7d6860c016ba972343e67cb59a588fc98c198c75ce3ee3d75aa77874364e190
+Size (cairocffi-1.7.1.tar.gz) = 88096 bytes

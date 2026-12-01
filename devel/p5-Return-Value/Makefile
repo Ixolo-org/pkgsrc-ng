@@ -1,13 +1,14 @@
-# $NetBSD: Makefile,v 1.16 2016/07/27 00:04:11 wen Exp $
+# $NetBSD: Makefile,v 1.27 2026/07/16 19:03:14 wiz Exp $
 
 DISTNAME=		Return-Value-1.666005
 # put dot in the center of 6 digits      1.666005       -> 1.666.005
 PKGNAME=		p5-${DISTNAME:C/([0-9][0-9][0-9])([0-9][0-9][0-9])/\1.\2/}
+PKGREVISION=		10
 CATEGORIES=		devel perl5
 MASTER_SITES=		${MASTER_SITE_PERL_CPAN:=../by-authors/id/R/RJ/RJBS/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://search.cpan.org/dist/Return-Value/
+HOMEPAGE=		https://metacpan.org/release/Return-Value
 COMMENT=		Polymorphic Return Values
 LICENSE=		${PERL5_LICENSE}
 

@@ -1,10 +1,13 @@
-$NetBSD: distinfo,v 1.91 2016/06/09 15:26:35 fhajny Exp $
+$NetBSD: distinfo,v 1.100 2024/11/01 14:10:47 triaxx Exp $
 
-SHA1 (wine-1.6.2.tar.bz2) = 574b9ccedbf213622b7ee55f715764673fc27692
-RMD160 (wine-1.6.2.tar.bz2) = 7252851af5e9f748750685900c918e4fcb31c1f6
-SHA512 (wine-1.6.2.tar.bz2) = 81c83566dc2cab276ab7b9cfb5edc5fbca0f003dcb78044a0197c9a4d9a05a40f9045e5b4981c9219c3c39dab52fe519ef3cb338d79ee01e1fe66e3c056e8397
-Size (wine-1.6.2.tar.bz2) = 21252985 bytes
-SHA1 (patch-configure) = dae045a6c4d3e8a8424567ea058e48e6fa08ed26
-SHA1 (patch-dlls_ntdll_signal__i386.c) = 23028c77cda2611e5fe9c3f78dde55259d0bd6d6
-SHA1 (patch-dlls_wbemprox_builtin.c) = a120531c3ac1e5eddc3c82424d96c0afae69cc7a
-SHA1 (patch-dlls_wineoss.drv_mmdevdrv.c) = 9ea9ad05a32b3f684f22986b227534d87c7dafe7
+BLAKE2s (wine-9.0.tar.xz) = 50a4cd0fc55ba58dd376ea9804fd7f9001fb9047aa0384ff9d447073de1cae73
+SHA512 (wine-9.0.tar.xz) = 838daf2c4581f83f8573b988036f517d57b84894b090a2a17433255d6d044dfa880e6724cdb83082a36c333df9d2083ab68ae53927622a620edd59f33462ada4
+Size (wine-9.0.tar.xz) = 30007216 bytes
+SHA1 (patch-configure) = b8c29d671a10f1660c118ba4b08c3085e23e96df
+SHA1 (patch-dlls_nsiproxy.sys_ip.c) = 2958989e7f59bc5515e89a2a3980ad0f0b127f4a
+SHA1 (patch-dlls_nsiproxy.sys_ndis.c) = 7a8ac98892306eb6cd6d89c3ef5af48b9c2d70ea
+SHA1 (patch-dlls_ntdll_unix_file.c) = ce826279dcf5aebe74c041d647f6d0b41ddd6630
+SHA1 (patch-dlls_ntdll_unix_signal__x86__64.c) = be196f1b45c92c225f89295aa2caf7d46aea35be
+SHA1 (patch-dlls_wineoss.drv_ossmidi.c) = 066d2eed25c11052fc6c47d29e8fa2dd98f02fb1
+SHA1 (patch-include_config.h.in) = fc0c3f00adcc7f12cce11efeb9c869857c1f1907
+SHA1 (patch-tools_winegcc_winegcc.c) = db786a9f2626c640ffad3ef660f0af34e2e8eb79

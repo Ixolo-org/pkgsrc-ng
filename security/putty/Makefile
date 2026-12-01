@@ -1,31 +1,25 @@
-# $NetBSD: Makefile,v 1.44 2016/08/03 10:23:21 adam Exp $
-#
+# $NetBSD: Makefile,v 1.99 2026/09/02 19:04:20 wiz Exp $
 
-DISTNAME=	putty-0.67
-PKGREVISION=	1
+DISTNAME=	putty-0.85
+PKGREVISION=	2
 CATEGORIES=	security
 MASTER_SITES=	http://the.earth.li/~sgtatham/putty/${PKGVERSION_NOREV}/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.chiark.greenend.org.uk/~sgtatham/putty/
+HOMEPAGE=	https://www.chiark.greenend.org.uk/~sgtatham/putty/
 COMMENT=	Free implementation of Telnet and SSH for Win32 and Unix platforms
 LICENSE=	mit
 
-USE_TOOLS+=	gmake pkg-config
-BUILD_DIRS=	unix
+USE_TOOLS+=	perl pkg-config
 
-MAKE_FILE=	Makefile.gtk
-MAKE_FLAGS+=	mandir=${PREFIX}/${PKGMANDIR}
+# error: 'for' loop initial declarations are only allowed in C99 mode
+FORCE_C_STD=	gnu99
 
-INSTALLATION_DIRS=	bin ${PKGMANDIR}/man1
+#INSTALLATION_DIRS=	bin ${PKGMANDIR}/man1
 
 .include "options.mk"
 
-.if empty(OPSYS:MLinux)
-CFLAGS+=	-DHAVE_NO_SETRESUID
-.endif
-
-.if !empty(OPSYS:M*BSD) || ${OPSYS} == "DragonFly" || ${OPSYS} == "Darwin"
+.if ${OPSYS:M*BSD} || ${OPSYS} == "DragonFly" || ${OPSYS} == "Darwin"
 CFLAGS+=	-DOMIT_UTMP
 .endif
 
@@ -37,7 +31,16 @@ CFLAGS+=	-DBSD_PTYS
 
 LDFLAGS.SunOS+=	-lsocket -lnsl
 CFLAGS.SunOS+=	-DBSD_COMP
+CFLAGS.Darwin+=	-DHAVE_FUTIMES -DHAVE_NO_SETRESUID
+CFLAGS.NetBSD+=	-DHAVE_FUTIMES -DHAVE_NO_SETRESUID
+CFLAGS.Linux+=	-DHAVE_FUTIMES -DHAVE_NO_SETRESUID
+LDFLAGS.Linux+=	-ldl
 
-.include "../../x11/gtk2/buildlink3.mk"
+.include "../../devel/cmake/build.mk"
+.include "../../x11/gtk3/buildlink3.mk"
+.if ${PKG_BUILD_OPTIONS.gtk3:Mquartz}
+BUILDLINK_TRANSFORM+=	rm:-lX11 rm:-lXext
+CFLAGS+=		-DOSX_GTK
+.endif
 .include "../../mk/dlopen.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

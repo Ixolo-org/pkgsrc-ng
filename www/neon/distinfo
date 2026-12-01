@@ -1,7 +1,5 @@
-$NetBSD: distinfo,v 1.27 2015/11/04 02:46:58 agc Exp $
+$NetBSD: distinfo,v 1.39 2024/02/14 08:22:39 wiz Exp $
 
-SHA1 (neon-0.30.1.tar.gz) = efec2a6f17d9bd2323345320e3067349ddc9cf79
-RMD160 (neon-0.30.1.tar.gz) = db4645f8204870e4e11c4a3ee9c50412bbf00dae
-SHA512 (neon-0.30.1.tar.gz) = 4a9e45c886e04c5e1a1c781f7c2544b73724e09745097b1e8dc9adf9acd79af1762d668d4f18c295d7b4148d57af797834dd3c1203f2529089f7d1972ca71e63
-Size (neon-0.30.1.tar.gz) = 911414 bytes
-SHA1 (patch-ab) = da95144b8c4ebc7cdd5ae0dfdb86d457c43ec58d
+BLAKE2s (neon-0.33.0.tar.gz) = ac7570c702ff3e53a92254ca9423e030fa3e94c4932d56c00f3e70f9db516c9b
+SHA512 (neon-0.33.0.tar.gz) = b214ed34cd832dfaf3af08d4bdbe459c3e791f691548a6d44ee0cdc9811856185522bcbd6c2aca9a536fc021a2ed6329bd093cb3435cc40e3cfd9f5af8b92644
+Size (neon-0.33.0.tar.gz) = 912146 bytes

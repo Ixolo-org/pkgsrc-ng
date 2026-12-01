@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2015/11/04 02:00:02 agc Exp $
+$NetBSD: distinfo,v 1.12 2024/06/08 07:31:10 adam Exp $
 
-SHA1 (cssutils-1.0.zip) = 341e57dbb02b699745b13a9a3296634209d26169
-RMD160 (cssutils-1.0.zip) = 16efd2eca89977a98fb0edb01e17ed5233b43f2e
-SHA512 (cssutils-1.0.zip) = fac2e46edece73fac66a741c7226b7a1ed9ef58d4a621e60a5b7ecd96dc74c5121969f007bd80a6dddea06a811dbc85b3691940cefc7a5b887fc458febb974e8
-Size (cssutils-1.0.zip) = 434178 bytes
+BLAKE2s (cssutils-2.11.1.tar.gz) = b9385a2e2851034cc4ae7f55eeb5dba62990c64b3de0e26d48d6d9d400b5ef27
+SHA512 (cssutils-2.11.1.tar.gz) = 7e38f08c5ff340b82ea39bda207d099b39ce6b88c8ac0d7ac1fb29e7b4ae6d8baa341e0a9b27e6d2285e31266112ec51d1fff9ef3e5a17a4bf55546fb4927845
+Size (cssutils-2.11.1.tar.gz) = 711657 bytes

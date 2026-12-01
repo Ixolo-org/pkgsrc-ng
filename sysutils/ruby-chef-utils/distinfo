@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.18 2023/04/30 15:29:05 taca Exp $
+
+BLAKE2s (chef-utils-18.2.7.gem) = bf1801ed63e46d556dba620c80fc56396ed8e1ddf097d398a2b4e5187e619e87
+SHA512 (chef-utils-18.2.7.gem) = d042d79a7761971c4c354824c58e96de66d19392e9b4327eb03a3cfa354ca88dcc5a692959281a7d47902f77ff73edbb274fe320082b1eec77c92d42f4bfdf04
+Size (chef-utils-18.2.7.gem) = 34816 bytes

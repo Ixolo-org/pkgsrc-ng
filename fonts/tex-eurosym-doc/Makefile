@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.1.1.1 2010/09/08 18:32:06 minskim Exp $
+# $NetBSD: Makefile,v 1.3 2019/12/06 19:29:57 markd Exp $
 
 DISTNAME=	eurosym.doc
 PKGNAME=	tex-${DISTNAME:S/./-/}-1.4
@@ -8,7 +8,6 @@ TEXLIVE_REV=	17265
 MAINTAINER=	nico@orgrim.net
 COMMENT=	Documentation for tex-eurosym
 
-CONFLICTS+=	teTeX-texmf<=3.0nb27
-
+TEXLIVE_UNVERSIONED=	yes
 .include "../../print/texlive/package.mk"
 .include "../../mk/bsd.pkg.mk"

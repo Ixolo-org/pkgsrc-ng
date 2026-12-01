@@ -1,8 +1,8 @@
-# $NetBSD: Makefile,v 1.23 2016/08/03 10:23:35 adam Exp $
+# $NetBSD: Makefile,v 1.48 2026/09/02 19:05:07 wiz Exp $
 #
 
 DISTNAME=	gselt-1.2
-PKGREVISION=	21
+PKGREVISION=	46
 CATEGORIES=	x11
 MASTER_SITES=	http://offog.org/files/
 

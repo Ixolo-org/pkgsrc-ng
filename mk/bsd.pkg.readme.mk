@@ -1,4 +1,4 @@
-# $NetBSD: bsd.pkg.readme.mk,v 1.28 2014/10/09 13:50:08 wiz Exp $
+# $NetBSD: bsd.pkg.readme.mk,v 1.32 2026/04/10 08:41:35 wiz Exp $
 #
 # This Makefile fragment is included by bsd.pkg.mk and encapsulates the
 # code to produce README.html files in each package directory.
@@ -42,6 +42,8 @@ _HTML_PKGLINK=		<a href="../../${PKGPATH}/README.html">${PKGNAME}</a>
 package-name:
 .  if (${PACKAGE_NAME_TYPE} == "html")
 	@${ECHO} ${_HTML_PKGLINK:Q}
+.  elif (${PACKAGE_NAME_TYPE} == "path")
+	@${ECHO} ${PKGPATH}
 .  else
 	@${ECHO} ${PKGNAME}
 .  endif # PACKAGE_NAME_TYPE
@@ -194,7 +196,7 @@ readmes:	readme
 # This target is used to generate README.html files
 .PHONY: readme
 .if !target(readme)
-FTP_PKG_URL_HOST?=	ftp://ftp.NetBSD.org
+FTP_PKG_URL_HOST?=	http://cdn.NetBSD.org
 FTP_PKG_URL_DIR?=	/pub/pkgsrc/packages
 
 readme:
@@ -308,6 +310,7 @@ print-run-depends-list:
 print-summary-data:
 	@${ECHO} depends ${PKGPATH} ${DEPENDS:Q}
 	@${ECHO} build_depends ${PKGPATH} ${BUILD_DEPENDS:Q}
+	@${ECHO} tool_depends ${PKGPATH} ${TOOL_DEPENDS:Q}
 	@${ECHO} conflicts ${PKGPATH} ${CONFLICTS:Q}
 	@${ECHO} index ${PKGPATH} ${PKGNAME:Q}
 	@${ECHO} htmlname ${PKGPATH} ${_HTML_PKGLINK:Q}
@@ -325,11 +328,7 @@ print-summary-data:
 	else								\
 		${ECHO} "notfor ${PKGPATH} not ${NOT_FOR_PLATFORM}";	\
 	fi;
-	@if [ -n "${OWNER}" ]; then					\
-		${ECHO} "owner ${PKGPATH} ${OWNER}";			\
-	else								\
-		${ECHO} "maintainer ${PKGPATH} ${MAINTAINER}";		\
-	fi
+	@${ECHO} "maintainer ${PKGPATH} ${MAINTAINER}"
 	@${ECHO} "categories ${PKGPATH} ${CATEGORIES}"
 	@if [ -f "${DESCR_SRC}" ]; then					\
 		${ECHO}  "descr ${PKGPATH} ${DESCR_SRC:S;${PKGSRCDIR}/;;g}"; \

@@ -1,6 +1,7 @@
-# $NetBSD: Makefile,v 1.22 2016/09/18 07:15:08 dholland Exp $
+# $NetBSD: Makefile,v 1.34 2026/03/01 12:38:38 gdt Exp $
 
-DISTNAME=	hevea-2.23
+DISTNAME=	hevea-2.35
+PKGREVISION=	3
 CATEGORIES=	textproc
 MASTER_SITES=	http://hevea.inria.fr/distri/
 
@@ -11,7 +12,7 @@ LICENSE=	qpl-v1.0
 
 MAKE_ENV+=	DESTDIR=${DESTDIR}
 
-.include "../../mk/ocaml.mk"
+.include "../../lang/ocaml/ocaml.mk"
 .if !empty(OCAML_USE_OPT_COMPILER:M[Yy][Ee][Ss])
 MAKE_ENV+=	TARGET=opt
 .else

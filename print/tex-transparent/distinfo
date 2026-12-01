@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2026/03/31 19:50:09 markd Exp $
+
+BLAKE2s (transparent.r77682.tar.xz) = f5dbd9d1f4a4f7164821800bd4a67f661f1c4530744cc19d66d2e58d7b7d1cec
+SHA512 (transparent.r77682.tar.xz) = 17ce40c44984585ffaee0241ae06a43ec468e674a12777cadb2f3adb45953a5c0d42fa7b9f5f17a1bcc84fb33c2f041232a4b01cb9c7484b26e532420e1d230f
+Size (transparent.r77682.tar.xz) = 2264 bytes

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2025/07/01 05:59:27 adam Exp $
+
+BLAKE2s (jaraco_collections-5.2.1.tar.gz) = 275c6391fead057b4ff5de097674c08b14f666fe536ea3de3bf77021f22c3434
+SHA512 (jaraco_collections-5.2.1.tar.gz) = fb759a1ff684c2c1d4c23114125f9f83508f2b49701f1e7192ff0cff7db88ec933fc4d7f82bda3e311c23153056244b7d9a7b676a7e8b8831b0ee172642ff51d
+Size (jaraco_collections-5.2.1.tar.gz) = 19729 bytes

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2025/12/26 11:59:04 adam Exp $
+
+BLAKE2s (solc_select-1.2.0.tar.gz) = 28a554015e6e898869a13ab7c00b82b48d6730007d23c37c02c2e871d56d9b37
+SHA512 (solc_select-1.2.0.tar.gz) = 14092b8c63f232cb013f8ddd125587d59115f10ebc2333886e606287aa9e323200d735ecb147778c41ae51b6632d5858d7da37e94ee2faff4452c817d74154fc
+Size (solc_select-1.2.0.tar.gz) = 52211 bytes

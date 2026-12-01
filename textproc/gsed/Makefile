@@ -1,17 +1,17 @@
-# $NetBSD: Makefile,v 1.48 2014/10/09 14:07:01 wiz Exp $
+# $NetBSD: Makefile,v 1.68 2026/05/13 06:02:26 wiz Exp $
 
-DISTNAME=	sed-4.2.2
+DISTNAME=	sed-4.10
 PKGNAME=	g${DISTNAME}
-PKGREVISION=	4
 CATEGORIES=	textproc editors
 MASTER_SITES=	${MASTER_SITE_GNU:=sed/}
-EXTRACT_SUFX=	.tar.bz2
+EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.gnu.org/software/sed/sed.html
+HOMEPAGE=	https://www.gnu.org/software/sed/sed.html
 COMMENT=	GNU implementation of sed, the POSIX stream editor
 LICENSE=	gnu-gpl-v3 AND gnu-fdl-v1.3
 
+USE_GCC_RUNTIME=	yes
 USE_PKGLOCALEDIR=	YES
 GNU_CONFIGURE=		YES
 INFO_FILES=		YES
@@ -24,12 +24,11 @@ USE_TOOLS+=		grep makeinfo
 
 CONFIGURE_ARGS+=	--program-prefix=g
 
-.include "../../mk/bsd.prefs.mk"
+.include "options.mk"
 
 post-install:
 .for g n in bin/gsed ${PKGGNUDIR}bin/sed ${PKGMANDIR}/man1/gsed.1 ${PKGGNUDIR}${PKGMANDIR}/man1/sed.1
 	${LN} -sf ${PREFIX}/${g} ${DESTDIR}${PREFIX}/${n}
 .endfor
 
-.include "../../devel/gettext-lib/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

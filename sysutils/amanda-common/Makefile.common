@@ -1,4 +1,4 @@
-# $NetBSD: Makefile.common,v 1.42 2016/02/29 05:50:40 mlelstv Exp $
+# $NetBSD: Makefile.common,v 1.48 2025/11/20 13:46:58 wiz Exp $
 
 # used by sysutils/amanda-common/Makefile
 # used by sysutils/amanda-client/Makefile
@@ -13,7 +13,7 @@ CATEGORIES=		sysutils
 MASTER_SITES?=		${MASTER_SITE_SOURCEFORGE:=amanda/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.amanda.org/
+HOMEPAGE=		https://www.amanda.org/
 LICENSE=		modified-bsd AND gnu-gpl-v3
 
 DISTINFO_FILE=		${.CURDIR}/${COMMONDIR}/distinfo
@@ -48,19 +48,27 @@ USE_LIBTOOL=		yes
 USE_TOOLS+=		gzip:run gtar:run perl:run
 USE_TOOLS+=		gmake pkg-config autoconf automake
 # for autopoint
-BUILD_DEPENDS+=		gettext-tools-[0-9]*:../../devel/gettext-tools
+TOOL_DEPENDS+=		gettext-tools-[0-9]*:../../devel/gettext-tools
 PERL5_CONFIGURE=	no
 AUTO_MKDIRS=		yes
 
 SUBST_CLASSES+=		bool
 SUBST_MESSAGE.bool=	Fix SWIG messing with stdbool.h.
-SUBST_STAGE.bool=	post-patch
+SUBST_STAGE.bool=	pre-configure
 SUBST_FILES.bool=	perl/Amanda/*.c perl/Amanda/*/*.c
-SUBST_SED.bool=	-e '/undef bool/d'
+SUBST_SED.bool=		-e '/undef bool/d'
 
 GNU_CONFIGURE=		yes
 CONFIGURE_ENV+=		ac_cv_path_GZIP=${TOOLS_GZIP_CMD:Q}
 CONFIGURE_ENV+=		GNUTAR=${TOOLS_GTAR:Q}
+
+# I am not quite sure what is causing the test for -msse4.2 to fail
+# (perhaps cwrappers?). It is basically grepping the output of
+# "cc -v --help" which does in fact contain the correct value.
+.if ${MACHINE_ARCH} == "i386" || ${MACHINE_ARCH} == "x86_64"
+CONFIGURE_ENV+=		SSE42_CFLAGS=-msse4.2
+.endif
+
 CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR:Q}
 CONFIGURE_ARGS+=	--localstatedir=${AMANDA_VAR:Q}
 CONFIGURE_ARGS+=	--with-tmpdir=${AMANDA_TMP:Q}
@@ -79,6 +87,7 @@ CONFIGURE_ARGS+=	--with-bsdtcp-security
 CONFIGURE_ARGS+=	--with-bsdudp-security
 CONFIGURE_ARGS+=	--with-dump-honor-nodump
 CONFIGURE_ARGS+=	--disable-installperms
+CONFIGURE_ARGS+=	--with-security-file=${PKG_SYSCONFDIR:Q}/amanda/amanda-security.conf
 
 LDFLAGS.SunOS+=		-lsocket
 LDFLAGS.NetBSD+=	-lutil
@@ -105,10 +114,10 @@ build-perl:
 .endif
 
 .if defined(PERL5_MODS) && !empty(PERL5_MODS)
-INSTALLATION_DIRS+= ${PERL5_MODS:H:@_t_@${PERL5_SUB_INSTALLVENDORLIB}/${_t_}@}
+INSTALLATION_DIRS+=	${PERL5_MODS:H:@_t_@${PERL5_SUB_INSTALLVENDORLIB}/${_t_}@}
 .endif
 .if defined(PERL5_LIBS)  && !empty(PERL5_LIBS)
-INSTALLATION_DIRS+= ${PERL5_LIBS:@_t_@${PERL5_SUB_INSTALLVENDORLIB}/auto/Amanda/${_t_}@}
+INSTALLATION_DIRS+=	${PERL5_LIBS:@_t_@${PERL5_SUB_INSTALLVENDORLIB}/auto/Amanda/${_t_}@}
 .endif
 
 .PHONY: post-install-extra

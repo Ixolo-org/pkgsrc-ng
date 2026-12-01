@@ -1,0 +1,7 @@
+$NetBSD: distinfo,v 1.5 2026/06/08 04:24:21 adam Exp $
+
+BLAKE2s (ppsspp-1.20.4.tar.xz) = 408e9babed6874257151d79e2917ddbb2888172772fee0a214ac312761699033
+SHA512 (ppsspp-1.20.4.tar.xz) = 0bcea5c33e58b3cfa28d5cf56b1915c663a0cc74d6c0eb7f0ec03495a81720e3ebe0b7a3f45d99de3135abef1683d9adff8327e45355bf3e24b39a32834944f7
+Size (ppsspp-1.20.4.tar.xz) = 60860348 bytes
+SHA1 (patch-Common_CPUDetect.cpp) = c3a302d6c9b373eb8ad9a99f9508d86e4da2effd
+SHA1 (patch-ext_aemu__postoffice_client_sock__impl.h) = cba4052d22fdb9eca1f6411c4ee005225c7433a6

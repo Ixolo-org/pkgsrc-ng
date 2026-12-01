@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.97 2016/08/03 10:22:11 adam Exp $
+# $NetBSD: Makefile,v 1.124 2026/09/02 19:01:38 wiz Exp $
 #
 
-DISTNAME=	libwnck-2.30.6
-PKGREVISION=	19
+DISTNAME=	libwnck-2.30.7
+PKGREVISION=	16
 CATEGORIES=	devel x11 gnome
 MASTER_SITES=	${MASTER_SITE_GNOME:=sources/libwnck/2.30/}
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.gnome.org/
+HOMEPAGE=	https://www.gnome.org/
 COMMENT=	Library to write pagers and tasklists
 LICENSE=	gnu-lgpl-v2
 

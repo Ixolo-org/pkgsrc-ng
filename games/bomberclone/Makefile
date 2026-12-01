@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.35 2015/04/25 14:22:52 tnn Exp $
+# $NetBSD: Makefile,v 1.38 2025/04/24 14:13:54 wiz Exp $
 
 DISTNAME=		bomberclone-0.11.9
-PKGREVISION=		1
+PKGREVISION=		3
 CATEGORIES=		games
 MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=bomberclone/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.bomberclone.de/
+HOMEPAGE=		https://www.bomberclone.de/
 COMMENT=		Multi-player Bomberman clone
 
 LICENSE=		gnu-gpl-v2

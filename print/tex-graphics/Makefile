@@ -1,15 +1,15 @@
-# $NetBSD: Makefile,v 1.11 2016/08/07 10:32:06 markd Exp $
+# $NetBSD: Makefile,v 1.24 2026/03/29 10:45:56 markd Exp $
 
 DISTNAME=	graphics
-PKGNAME=	tex-${DISTNAME}-1.0t
-TEXLIVE_REV=	41688
+PKGNAME=	tex-${DISTNAME}-2026
+TEXLIVE_REV=	78282
 
 MAINTAINER=	minskim@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/latex-graphics
-COMMENT=	Standard LaTeX graphics
+HOMEPAGE=	https://ctan.org/pkg/latex-graphics
+COMMENT=	The LaTeX standard graphics bundle
 LICENSE=	lppl-1.3c
 
-CONFLICTS+=	teTeX-texmf<=3.0nb13
+DEPENDS+=	tex-epstopdf-pkg-[0-9]*:../../print/tex-epstopdf-pkg
 DEPENDS+=	tex-graphics-cfg-[0-9]*:../../print/tex-graphics-cfg
 DEPENDS+=	tex-graphics-def-[0-9]*:../../print/tex-graphics-def
 

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2026/03/29 10:39:04 markd Exp $
+
+BLAKE2s (gincltex.doc.r78251.tar.xz) = 82794209cc69cf83f53b42ca0756a57551fd750bb6e1c8a561dc3dd0db7c64a1
+SHA512 (gincltex.doc.r78251.tar.xz) = b105e922ede36706524d94932d2430c382ab16f7aeb37f6d36e30f66314f4f4629a4cc8761e278880248c36bf167620e922665c7b0e8cfb79de39eb04546f6b4
+Size (gincltex.doc.r78251.tar.xz) = 168440 bytes

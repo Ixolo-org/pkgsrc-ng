@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.28 2016/08/16 01:54:48 wen Exp $
+$NetBSD: distinfo,v 1.48 2026/01/31 07:51:16 wen Exp $
 
-SHA1 (WWW-Mechanize-1.78.tar.gz) = 302ea5d83538e8f0669a11596844c1451a6891a7
-RMD160 (WWW-Mechanize-1.78.tar.gz) = 2e96537eb6c757670ef21d1595baf9e3327088fa
-SHA512 (WWW-Mechanize-1.78.tar.gz) = 2afb097b01732c19fe7a7e766934f59e9cc6351ebd440c7cccecac2af2fca263e5b1f59166fafe109abc10cc72973e234a6b9e1d356865312e6575e137a5ce80
-Size (WWW-Mechanize-1.78.tar.gz) = 154927 bytes
+BLAKE2s (WWW-Mechanize-2.20.tar.gz) = 06986abb189e6ac8f683007fc457e9f9f577c8de5d3f4a30d973742bffd1cf61
+SHA512 (WWW-Mechanize-2.20.tar.gz) = 205a859e77b9a1b7c99d877e6d0292404b51dc3553303f15c5f6ba1140e67987d760638c59f38c3917d371d3c2b2d94dec724a3348c9519e96b8c6aabc091680
+Size (WWW-Mechanize-2.20.tar.gz) = 204417 bytes

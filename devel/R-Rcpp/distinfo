@@ -1,6 +1,6 @@
-$NetBSD: distinfo,v 1.6 2016/07/27 00:28:37 wen Exp $
+$NetBSD: distinfo,v 1.33 2026/09/15 09:22:51 wiz Exp $
 
-SHA1 (R/Rcpp_0.12.6.tar.gz) = e666eb3db6ad2ec6374045161388feaf1b125859
-RMD160 (R/Rcpp_0.12.6.tar.gz) = 56737f28ce849af3653d556440247186a8be5e97
-SHA512 (R/Rcpp_0.12.6.tar.gz) = a0e96a9ab32068a4d0486d579d8306282652b9fb531885e0235cf97b1814b8d32acbbf5ba593c57390bb9d0d6dea5caa9ba4e25914aa25a6532f5448dce0ef39
-Size (R/Rcpp_0.12.6.tar.gz) = 2415707 bytes
+BLAKE2s (R/Rcpp_1.1.2.tar.gz) = 51909e785fa57a22b757cd3949fe8b9d902a108844820d4caf5def0505555112
+SHA512 (R/Rcpp_1.1.2.tar.gz) = 0c56c25f832b1b13f5d2de9d55f033b6814f7a101fd8e035b48e761083dbe5573d8e9c68247a1ddd7ccbbb4a96eb4a1bb0a80d3897e97ac512658be87e6fef99
+Size (R/Rcpp_1.1.2.tar.gz) = 1892159 bytes
+SHA1 (patch-inst_include_Rcpp_utils_tinyformat.h) = 8927fe1ff226ceae6732c115c6e4c6a5cedd26ef

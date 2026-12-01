@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2025/01/04 01:15:45 mef Exp $
+
+BLAKE2s (R/microbenchmark_1.5.0.tar.gz) = ca353e867dee960d063eaaaa4502328127444b7f9d3f768d0dfaea45eab0d365
+SHA512 (R/microbenchmark_1.5.0.tar.gz) = 0c5c1438414d59b9707372a5a516edb58c65c2ac110734da965c2764d8a108c41912f3d7228db9789fc319446ddc70afb6f2de70ee2ddec23858ce2552bda0e3
+Size (R/microbenchmark_1.5.0.tar.gz) = 61673 bytes

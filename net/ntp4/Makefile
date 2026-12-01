@@ -1,11 +1,10 @@
-# $NetBSD: Makefile,v 1.96 2016/07/09 06:38:44 wiz Exp $
+# $NetBSD: Makefile,v 1.110 2025/05/17 19:20:44 zafer Exp $
 #
 
-DISTNAME=	ntp-4.2.8p8
-PKGNAME=	${DISTNAME:S/-dev-/-/}
-PKGREVISION=	1
+DISTNAME=	ntp-4.2.8p15
+PKGREVISION=	4
 CATEGORIES=	net time
-MASTER_SITES=	http://www.eecis.udel.edu/~ntp/ntp_spool/ntp4/ntp-4.2/
+MASTER_SITES=	https://www.eecis.udel.edu/~ntp/ntp_spool/ntp4/ntp-4.2/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	http://www.ntp.org/
@@ -17,9 +16,9 @@ GNU_CONFIGURE=	YES
 USE_LIBTOOL=	YES
 USE_TOOLS+=	pax perl:run
 
-CONFIGURE_ARGS+=--sysconfdir=${PKG_SYSCONFDIR}
-CONFIGURE_ARGS+=--with-locfile=loc/pkgsrc
-CONFIGURE_ENV+=	  PATH_PERL=${PERL5}
+CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR}
+CONFIGURE_ARGS+=	--with-locfile=loc/pkgsrc
+CONFIGURE_ENV+=		PATH_PERL=${PERL5}
 
 OVERRIDE_DIRDEPTH=	4
 
@@ -42,7 +41,7 @@ post-install:
 .include "../../mk/bsd.prefs.mk"
 .include "options.mk"
 
-PLIST_VARS+=	ntpsnmpd ntptime tickadj timetrim
+PLIST_VARS+=	ntptime tickadj timetrim
 
 .if ${OPSYS} == "NetBSD" || ${OPSYS} == "FreeBSD" || ${OPSYS} == "DragonFly" || ${OPSYS} == "Linux" || ${OPSYS} == "SunOS"
 PLIST.ntptime=		yes

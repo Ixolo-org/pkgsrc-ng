@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.11 2015/04/25 14:22:52 tnn Exp $
+# $NetBSD: Makefile,v 1.13 2023/08/02 19:21:52 nia Exp $
 #
 
 DISTNAME=	blokus-1.1
@@ -21,6 +21,9 @@ USE_LANGUAGES=	c c++
 # XXX: For some reason, the other libraries are hidden when this is
 # specified.
 #LIBS.SunOS+=	-lGLU
+
+# Fails with C++14 default language
+FORCE_CXX_STD=	c++03
 
 BUILDLINK_DEPMETHOD.libXt?=	build
 

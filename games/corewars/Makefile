@@ -1,23 +1,29 @@
-# $NetBSD: Makefile,v 1.22 2013/12/23 11:57:03 wiz Exp $
+# $NetBSD: Makefile,v 1.26 2026/09/02 19:02:07 wiz Exp $
 
 DISTNAME=	corewars-0.9.13
-PKGREVISION=	2
+PKGREVISION=	5
 CATEGORIES=	games
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=corewars/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://sal.math.ualberta.ca/
+HOMEPAGE=	https://sourceforge.net/projects/corewars/
+#HOMEPAGE=	http://sal.math.ualberta.ca/
 COMMENT=	Programs on a virtual machine, fighting each other
+LICENSE=	gnu-gpl-v2
 
-USE_TOOLS+=		gmake
+USE_TOOLS+=		autoconf automake autoreconf bison flex gmake pkg-config
 GNU_CONFIGURE=		yes
 
-.include "../../mk/bsd.prefs.mk"
+CFLAGS+=	-Wno-implicit-function-declaration
 
-.if ${OPSYS} != "Linux"
-MAKE_FLAGS+=	corewars_cmd_LDFLAGS=-largp
-.endif
+# random build failures with -j12
+MAKE_JOBS_SAFE=	no
 
-.include "../../devel/argp/buildlink3.mk"
-.include "../../x11/gtk/buildlink3.mk"
+# problem with 'bool'
+FORCE_C_STD=	c99
+
+pre-configure:
+	cd ${WRKSRC} && autoreconf -fiv
+
+.include "../../x11/gtk2/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

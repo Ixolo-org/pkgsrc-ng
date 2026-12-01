@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.4 2014/10/09 14:06:05 wiz Exp $
+# $NetBSD: Makefile,v 1.8 2026/08/04 20:28:48 wiz Exp $
 #
 
 DISTNAME=	datadraw3.1.1
@@ -7,7 +7,7 @@ CATEGORIES=	databases
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=datadraw/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://datadraw.sourceforge.net/
+HOMEPAGE=	https://datadraw.sourceforge.net/
 COMMENT=	Persistent database generator for high performance C applications
 
 LICENSE=	gnu-lgpl-v2
@@ -22,5 +22,11 @@ CONFIG_SHELL=		${TOOLS_PATH.bash}
 BUILD_TARGET=	datadraw
 
 INSTALL_MAKE_FLAGS+=	PREFIX=${DESTDIR}${PREFIX}
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../mk/bsd.pkg.mk"

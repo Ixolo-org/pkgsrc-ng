@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.17 2026/04/15 18:39:39 wiz Exp $
+
+BLAKE2s (puremagic-2.2.0.tar.gz) = 878e5962edbf228eb4882e65c84fd2a7f35705ebb510b8886c14facb6941ad0a
+SHA512 (puremagic-2.2.0.tar.gz) = 5836500bb90fb5addc755f17364c6494c23683c6438ca096c8c3c10020fc64ffa65a2380f68da637c3e118dd06006e1524c325256ec6108caa109c10fd381aee
+Size (puremagic-2.2.0.tar.gz) = 1189752 bytes

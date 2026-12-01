@@ -1,5 +1,4 @@
-# $NetBSD: Makefile,v 1.28 2012/10/08 12:19:27 asau Exp $
-#
+# $NetBSD: Makefile,v 1.31 2026/08/03 13:12:29 wiz Exp $
 
 DISTNAME=		qpopper${VERSION}
 PKGNAME=		poppassd-${VERSION}
@@ -8,7 +7,6 @@ MASTER_SITES=		${QPOPPER_MASTER_SITES}
 
 PATCH_SITES=		${QPOPPER_PATCHSITES}
 PATCHFILES=		${QPOPPER_PATCHFILES}
-PATCH_DIST_STRIP=	-p1
 
 MAINTAINER=		mellon@fugue.com
 HOMEPAGE=		${QPOPPER_HOMEPAGE}
@@ -17,13 +15,13 @@ COMMENT=		Qualcomm's password change server mainly for Eudora
 SUBST_CLASSES+=		prefix
 SUBST_STAGE.prefix=	pre-configure
 SUBST_FILES.prefix=	man/poppassd.8 password/poppassd.c
-SUBST_SED.prefix=	-e "s|@PREFIX@|${PREFIX}|g"
+SUBST_VARS.prefix=	PREFIX
 
 .include "../../mail/qpopper/Makefile.common"
 
 CONFIGURE_ARGS+=	--enable-poppassd --without-pam
-CONFIGURE_ENV+=	CDEFS='-DSMBPASSWD_BINARY=\"${LOCALBASE}/bin/smbpasswd\"'
-MAKE_ENV+=	ROOT_USER=${ROOT_USER:Q} ROOT_GROUP=${ROOT_GROUP:Q}
+CONFIGURE_ENV+=		CDEFS='-DSMBPASSWD_BINARY=\"${LOCALBASE}/bin/smbpasswd\"'
+MAKE_ENV+=		ROOT_USER=${ROOT_USER:Q} ROOT_GROUP=${ROOT_GROUP:Q}
 
 .include "options.mk"
 

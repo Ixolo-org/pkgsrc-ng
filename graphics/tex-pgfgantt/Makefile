@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.1 2016/04/23 22:32:02 markd Exp $
+# $NetBSD: Makefile,v 1.5 2025/05/08 09:31:42 markd Exp $
 
 DISTNAME=	pgfgantt
-PKGNAME=	tex-${DISTNAME}-4.0
-TEXLIVE_REV=	31037
+PKGNAME=	tex-${DISTNAME}-5.0a
+TEXLIVE_REV=	71565
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/pgfgantt
+HOMEPAGE=	https://ctan.org/pkg/pgfgantt
 COMMENT=	Draw Gantt charts with TikZ
 LICENSE=	lppl-1.3c
 

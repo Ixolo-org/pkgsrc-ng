@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.13 2026/07/02 07:28:01 adam Exp $
+
+BLAKE2s (aiohappyeyeballs-2.7.1.tar.gz) = 5247d3e8e5d9cff73e8ba15e69b4170a6d72c55507208c3df2e454a600d30346
+SHA512 (aiohappyeyeballs-2.7.1.tar.gz) = 72ef40a0c7f6a365f4245f7a879cffabc502b9d24739984c7f4865434621ceba6df0511ece2eb278a5c40db678bb66cd7bba3f821d7089ca12ebb9588e2c7c99
+Size (aiohappyeyeballs-2.7.1.tar.gz) = 24757 bytes

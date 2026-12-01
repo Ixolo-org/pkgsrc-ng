@@ -1,11 +1,16 @@
-# $NetBSD: Makefile,v 1.1 2014/08/18 21:18:48 szptvlfn Exp $
+# $NetBSD: Makefile,v 1.18 2025/08/13 11:07:22 pho Exp $
 
-DISTNAME=	digest-0.0.1.2
-CATEGORIES= security
+DISTNAME=	digest-0.0.2.1
+PKGREVISION=	4
+CATEGORIES=	security
 
-MAINTAINER= zecrazytux@zecrazytux.net
+MAINTAINER=	zecrazytux@zecrazytux.net
 COMMENT=	Various cryptographic hashes for bytestrings; CRC32 and Adler32
 LICENSE=	modified-bsd
 
+USE_TOOLS+=	pkg-config
+USE_LANGUAGES+=	c++
+
+.include "../../devel/zlib/buildlink3.mk"
 .include "../../mk/haskell.mk"
 .include "../../mk/bsd.pkg.mk"

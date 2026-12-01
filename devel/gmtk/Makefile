@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.31 2016/08/04 17:03:30 ryoon Exp $
-#
+# $NetBSD: Makefile,v 1.86 2026/09/02 19:01:26 wiz Exp $
 
 DISTNAME=	gmtk-1.0.9
-PKGREVISION=	4
+PKGREVISION=	59
 CATEGORIES=	devel
 MASTER_SITES=	http://gmtk.googlecode.com/svn/packages/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://code.google.com/p/gmtk/
+HOMEPAGE=	https://code.google.com/archive/p/gmtk/
 COMMENT=	Gnome-mplayer toolkit
 LICENSE=	gnu-gpl-v2
 

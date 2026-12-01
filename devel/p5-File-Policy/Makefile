@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.10 2016/06/08 19:22:57 wiz Exp $
+# $NetBSD: Makefile,v 1.21 2026/07/16 19:02:29 wiz Exp $
 
 DISTNAME=	File-Policy-1.005
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	8
+PKGREVISION=	18
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=File/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/File-Policy/
+HOMEPAGE=	https://metacpan.org/release/File-Policy
 COMMENT=	Perl 5 module to provide site policy for file I/O functions
 LICENSE=	gnu-gpl-v2
 

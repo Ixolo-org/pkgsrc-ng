@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2024/02/03 02:45:15 markd Exp $
+
+BLAKE2s (attachfile2.doc.r69505.tar.xz) = 63fe074f110f151131cbbff59fdd2883f7ffd0bb25bdd1644d570ec4e5a002d5
+SHA512 (attachfile2.doc.r69505.tar.xz) = 423718fc61b589d83da1cc0188667c8253b19d9a255f867a8c8a56e812d2fd04046aa5859657a0af88d5c377dc0b0f0fcb2ae8058e7e69ad9ef2099d0c8a7d5a
+Size (attachfile2.doc.r69505.tar.xz) = 466344 bytes

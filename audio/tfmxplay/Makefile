@@ -1,5 +1,4 @@
-# $NetBSD: Makefile,v 1.17 2016/04/20 12:10:32 nros Exp $
-#
+# $NetBSD: Makefile,v 1.19 2025/04/21 16:21:40 wiz Exp $
 
 DISTNAME=	tfmxplay-0.6
 CATEGORIES=	audio
@@ -7,11 +6,9 @@ MASTER_SITES=	# http://darkstar.tabu.uni-bonn.de/~neo/tfmx/
 EXTRACT_SUFX=	.tgz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://darkstar.tabu.uni-bonn.de/~neo/audio.html
+#HOMEPAGE=	http://darkstar.tabu.uni-bonn.de/~neo/audio.html
 COMMENT=	Console TFMX (amiga games sound file format) player
 LICENSE=	gnu-gpl-v2
-
-NOT_FOR_PLATFORM=	Interix-*-*
 
 INSTALLATION_DIRS=	bin
 

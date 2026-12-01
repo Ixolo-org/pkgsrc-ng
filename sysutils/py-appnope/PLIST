@@ -1,0 +1,14 @@
+@comment $NetBSD: PLIST,v 1.5 2026/08/21 16:59:01 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/appnope/__init__.py
+${PYSITELIB}/appnope/__init__.pyc
+${PYSITELIB}/appnope/__init__.pyo
+${PYSITELIB}/appnope/_dummy.py
+${PYSITELIB}/appnope/_dummy.pyc
+${PYSITELIB}/appnope/_dummy.pyo
+${PYSITELIB}/appnope/_nope.py
+${PYSITELIB}/appnope/_nope.pyc
+${PYSITELIB}/appnope/_nope.pyo

@@ -1,14 +1,14 @@
-# $NetBSD: database.mk,v 1.2 2015/11/25 12:49:46 jperkin Exp $
+# $NetBSD: database.mk,v 1.4 2023/01/05 23:11:00 gutteridge Exp $
 #
 # This Makefile fragment is intended to be included by packages that install
-# dconf database.  It takes care of update the corresponding databases
+# a dconf database.  It takes care of updating the corresponding databases
 # at (de)installation time.
 #
 
 .if !defined(DCONF_DATABASE_MK)
 DCONF_DATABASE_MK=	# defined
 
-DCONF=			${LOCALBASE}/bin/dconf
+DCONF=			${PREFIX}/bin/dconf
 
 FILES_SUBST+=		DCONF=${DCONF:Q}
 INSTALL_TEMPLATES+=	../../devel/dconf/files/database.tmpl

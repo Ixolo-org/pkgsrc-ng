@@ -1,6 +1,8 @@
 ===========================================================================
-$NetBSD: MESSAGE,v 1.2 2008/07/17 18:00:58 drochner Exp $
+$NetBSD: MESSAGE,v 1.4 2020/10/22 00:05:07 gutteridge Exp $
 
-A sample pam.d file for xscreensaver can be found in
-${PREFIX}/share/examples/pam-pwauth_suid
+In order to make unlocking work, you need to add an appropriate file
+to your PAM configuration directory (usually /etc/pam.d).
+A sample pam.d file for xscreensaver can be found in:
+	${PREFIX}/share/examples/pam-pwauth_suid
 ===========================================================================

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2025/05/08 10:00:23 markd Exp $
+
+BLAKE2s (mptrees.r70887.tar.xz) = 3e796825a5b204996863fe7f5012057500d0ce6c8b77f936d3d71862f92ad2b7
+SHA512 (mptrees.r70887.tar.xz) = 4677a293c69c68eff3018f963adc1cd0c4da41b072ab993dfc74fc1c0114461dc4cba26c49acc9466d5d0601fabcb4c16d8f0a4e81ce6f9484b8466901b2533d
+Size (mptrees.r70887.tar.xz) = 11920 bytes

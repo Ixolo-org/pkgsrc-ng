@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.2 2015/08/09 06:14:08 markd Exp $
+# $NetBSD: Makefile,v 1.9 2024/03/20 11:01:34 markd Exp $
 
 DISTNAME=	newtxtt
-PKGNAME=	tex-${DISTNAME}-1.052
-TEXLIVE_REV=	37761
+PKGNAME=	tex-${DISTNAME}-1.059
+TEXLIVE_REV=	70620
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/newtxtt
+HOMEPAGE=	https://ctan.org/pkg/newtxtt
 COMMENT=	Enhancement of typewriter fonts from newtx
-LICENSE=	gnu-gpl-v3
+LICENSE=	gnu-gpl-v3 AND lppl-1.3c
 
 TEX_MAP_FILES+=	newtxtt.map
 

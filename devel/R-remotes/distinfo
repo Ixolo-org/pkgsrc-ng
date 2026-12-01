@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.9 2024/10/19 22:48:32 mef Exp $
+
+BLAKE2s (R/remotes_2.5.0.tar.gz) = ff6702f1a3a408f412a7689eeddf5b3747e03f5353f4dc59f6f236b3e0288fbd
+SHA512 (R/remotes_2.5.0.tar.gz) = caf3adbea6949c52ed34e954b24635302e07312638b28d96d55236099991d9a5a6f1ce5453072efc39d8a7dd931559dbf77ef46e90f3a379125acb68313b1126
+Size (R/remotes_2.5.0.tar.gz) = 164496 bytes

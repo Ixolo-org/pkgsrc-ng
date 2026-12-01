@@ -1,7 +1,6 @@
-$NetBSD: distinfo,v 1.4 2015/12/15 10:23:03 markd Exp $
+$NetBSD: distinfo,v 1.91 2026/09/01 13:49:19 adam Exp $
 
-SHA1 (ipython-3.2.1.tar.gz) = b3556744deddf619dbb8c878ba33672133b12a6c
-RMD160 (ipython-3.2.1.tar.gz) = 5b1d991bf2095edb8fdf80e1855b625cc5a1e98a
-SHA512 (ipython-3.2.1.tar.gz) = de7723e3b859d21a58a24456c76c8d8ec98c019f290f61269f46270e7647d2b49a98671138fecd75cb6f46384fde7e09618eb5c85c175e0e442c7fae7328d8fe
-Size (ipython-3.2.1.tar.gz) = 10884249 bytes
-SHA1 (patch-setupbase.py) = 8cd647afb3f26f19f5b8d872af7835b73615b324
+BLAKE2s (ipython-9.17.1.tar.gz) = af8dc52735b857e290cd26cbc4338d742bf08c6dcb6702293828b80fd204ca35
+SHA512 (ipython-9.17.1.tar.gz) = bafbb8204920360e99dcb7a0b436b6006650ecdd15d2cf767167d05178010abcbbe3a0733705e0399cff9860aa4fa427b38a299700cd0900a8d5384a7fdcaab7
+Size (ipython-9.17.1.tar.gz) = 4539289 bytes
+SHA1 (patch-setupbase.py) = 1de0975a186c250f03c996f7974750811de9607e

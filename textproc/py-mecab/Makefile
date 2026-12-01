@@ -1,5 +1,6 @@
-# $NetBSD: Makefile,v 1.12 2016/07/09 13:04:11 wiz Exp $
+# $NetBSD: Makefile,v 1.18 2022/01/10 07:55:48 wiz Exp $
 
+PKGREVISION= 1
 .include "../../textproc/mecab/Makefile.common"
 
 DISTNAME=	mecab-python-${MECAB_VERSION}
@@ -20,8 +21,8 @@ do-test:
 
 BUILDLINK_API_DEPENDS.mecab+=	mecab>=${MECAB_VERSION}
 
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # not yet ported as of 0.996
+PYTHON_VERSIONS_ACCEPTED=	27 # not yet ported as of 0.996
 
 .include "../../textproc/mecab/buildlink3.mk"
-.include "../../lang/python/distutils.mk"
+.include "../../lang/python/egg.mk"
 .include "../../mk/bsd.pkg.mk"

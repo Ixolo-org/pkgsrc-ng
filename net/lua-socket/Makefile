@@ -1,19 +1,23 @@
-# $NetBSD: Makefile,v 1.10 2016/06/04 23:08:13 alnsn Exp $
+# $NetBSD: Makefile,v 1.16 2026/02/26 17:09:47 sborrill Exp $
 
-DISTNAME=		luasocket-3.0-rc1
-PKGNAME=		${LUA_PKGPREFIX}-${DISTNAME:S/lua//:S/-rc/rc/}
-PKGREVISION=		5
-CATEGORIES=		net
-MASTER_SITES=		-https://github.com/diegonehab/luasocket/archive/v3.0-rc1.tar.gz
+DISTNAME=		luasocket-3.1.0
+PKGREVISION=		1
+PKGNAME=		${LUA_PKGPREFIX}-${DISTNAME:S/lua//}
+CATEGORIES=		net lua
+MASTER_SITES=		-https://github.com/lunarmodules/luasocket/archive/v${PKGVERSION}.tar.gz
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://w3.impa.br/~diego/software/luasocket/
+HOMEPAGE=		https://lunarmodules.github.io/luasocket/
 COMMENT=		Network support for the Lua language
 LICENSE=		mit
 
 MAKE_FILE=		makefile
 
-LDFLAGS.SunOS=		-lrt -lresolv
+CFLAGS.Darwin=		-DUNIX_HAS_SUN_LEN
+CFLAGS.FreeBSD=		-DUNIX_HAS_SUN_LEN
+CFLAGS.NetBSD=		-DUNIX_HAS_SUN_LEN
+CFLAGS.SunOS=		-DUNIX_HAS_SUN_LEN
+LDFLAGS.SunOS=		-lrt -lresolv -lsocket -lnsl
 
 MAKE_FLAGS+=		LUAV=${_LUA_DOT_VERSION}
 MAKE_FLAGS+=		LUAINC_linux_base=${PREFIX}/include

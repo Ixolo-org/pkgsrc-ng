@@ -1,18 +1,21 @@
-# $NetBSD: Makefile,v 1.21 2016/03/20 10:04:14 pettai Exp $
+# $NetBSD: Makefile,v 1.71 2026/08/24 08:42:30 adam Exp $
 
-DISTNAME=	opensaml-2.5.5
+DISTNAME=	opensaml-3.3.1
+PKGREVISION=	8
 CATEGORIES=	security
-MASTER_SITES=	http://www.shibboleth.net/downloads/c++-opensaml/${PKGVERSION_NOREV}/
+MASTER_SITES=	http://shibboleth.net/downloads/c++-opensaml/${PKGVERSION_NOREV}/
 
-MAINTAINER=	pettai@NetBSD.org
+MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	http://www.opensaml.org/
 COMMENT=	Security Assertion Markup Language (SAML)
 LICENSE=	apache-2.0
 
-USE_LANGUAGES=		c c++
+USE_LANGUAGES=		c c++11
 USE_LIBTOOL=		yes
 GNU_CONFIGURE=		yes
 CONFIGURE_ARGS+=	--disable-doxygen-doc
+CONFIGURE_ARGS+=	--with-boost=${BUILDLINK_PREFIX.boost-libs}
+USE_TOOLS+=		pkg-config
 
 .include "../../devel/boost-libs/buildlink3.mk"
 .include "../../devel/libidn/buildlink3.mk"

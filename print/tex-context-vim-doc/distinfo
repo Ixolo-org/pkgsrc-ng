@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2016/07/17 21:59:33 wiz Exp $
+$NetBSD: distinfo,v 1.9 2022/04/09 20:50:37 markd Exp $
 
-SHA1 (tex-context-vim-37413/context-vim.doc.tar.xz) = 4a8e620cafdfa1219873731c4f755b9d7be10baf
-RMD160 (tex-context-vim-37413/context-vim.doc.tar.xz) = b604388f2f37b596b5b59906561c0a8779fbdc1d
-SHA512 (tex-context-vim-37413/context-vim.doc.tar.xz) = 75513d379c8f0ceae1d828554e4918b6f4a770a40cbed9a4d35049aaf7cade904f5acee98841909562531c5a502662091de7f333201174c02ab36cd0b467d126
-Size (tex-context-vim-37413/context-vim.doc.tar.xz) = 6676 bytes
+BLAKE2s (context-vim.doc.r62071.tar.xz) = 42dca53cf48704aad0df40074f629245eb6748b1c89ec45e7dfaef7f6aca23f9
+SHA512 (context-vim.doc.r62071.tar.xz) = 0f49e22b9e1d465f46727a9e952e095eceab55e77a2559fe497cf14690377f77ca42aa23ce7eaca659e9b0983e5a950b36733eef49b0473fd33a8f783edb43b1
+Size (context-vim.doc.r62071.tar.xz) = 10908 bytes

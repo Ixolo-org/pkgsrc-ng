@@ -1,7 +1,10 @@
-$NetBSD: distinfo,v 1.16 2015/12/05 21:28:32 adam Exp $
+$NetBSD: distinfo,v 1.54 2026/09/12 21:49:46 wiz Exp $
 
-SHA1 (gegl-0.3.4.tar.bz2) = 20528559801d5a44b821c7e71c25c592a0986b00
-RMD160 (gegl-0.3.4.tar.bz2) = 5b7f1ba5601ee8d97b795c3635a3ebcc690443c6
-SHA512 (gegl-0.3.4.tar.bz2) = 7fe14c1534d61cfc253bce54cc707f93882ad96302068fe672e6cdcb613430e835ee5d39a5398537f845a6d101eed6fd3d1ff7e4204d51bc9ab5a59c9e09d2ec
-Size (gegl-0.3.4.tar.bz2) = 5328192 bytes
-SHA1 (patch-aa) = 0f46061f7b0c213abfe422124839eec29780d039
+BLAKE2s (gegl-0.4.72.tar.xz) = 363f5bcbb201f7732f4106711c4b1e40e23636268afd2ec8068d23badc2ad0d0
+SHA512 (gegl-0.4.72.tar.xz) = 94bdc545a7647491adb6371779ce128d5d03120ae58c849bd76cd2acaab58fd00a0579ce28f0e46d4c171a1f2796ab09d4633c24bd01eabd8b959400cbe6e650
+Size (gegl-0.4.72.tar.xz) = 6278088 bytes
+SHA1 (patch-gegl_gegl-config.c) = 12eeb96d00a36d39724bbe0020c2271b7c1cc571
+SHA1 (patch-gegl_gegl-cpuaccel.c) = f32ee8dfb8b89eb0aa117ac071cd35367b7841a5
+SHA1 (patch-libs_ctx_libgegl__ctx_ctx.h) = a7c0373db80ed4b7fda6c9ffb2833ee6f7e03ce4
+SHA1 (patch-operations_external_png-load.c) = 499a6a329e894da5429036f87805bbdcc0dcb7a4
+SHA1 (patch-operations_external_tiff-load.c) = af91add5afcbd561b5e38cbaff3ba1dd03204ae5

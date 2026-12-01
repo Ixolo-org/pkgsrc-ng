@@ -1,6 +1,6 @@
-$NetBSD: distinfo,v 1.5 2016/09/12 15:40:13 wiz Exp $
+$NetBSD: distinfo,v 1.49 2026/08/21 12:29:04 wiz Exp $
 
-SHA1 (libfilezilla-0.6.1.tar.bz2) = 0ea791c80bb6ad575222a84aa019392bf7e55351
-RMD160 (libfilezilla-0.6.1.tar.bz2) = c3acac0d27fe3142d3bf0e63b51de603fdd1c950
-SHA512 (libfilezilla-0.6.1.tar.bz2) = 586fa7be30d70b8f2998f4f510367ba5ce75d0afdf22f69a06881cee22059ab5f626396079d779ad51e49bbc6c539408867f852c870045820bf1b57873a77bc5
-Size (libfilezilla-0.6.1.tar.bz2) = 379625 bytes
+BLAKE2s (libfilezilla-0.57.0.tar.xz) = 59104a147754d9a37aaa47f5c4ec270e6a6df90fe4b11a3162a9e3f4f2857687
+SHA512 (libfilezilla-0.57.0.tar.xz) = 5cc5d87fa756ae7e74bfb7667653936b5d34fa922c00b492756bf0795afd3747835c6460f804d75121cd26f8fc8965e3dcbd2fefc2a0ca9c4d9180ecd3cf5a51
+Size (libfilezilla-0.57.0.tar.xz) = 586896 bytes
+SHA1 (patch-lib_impersonation.cpp) = 9ce77bf6bd227549693c05f0cd613b566a9a9e0c

@@ -1,8 +1,7 @@
-# $NetBSD: Makefile,v 1.22 2016/03/05 11:27:48 jperkin Exp $
-
-PKGREVISION=	3
+# $NetBSD: Makefile,v 1.32 2026/01/23 01:31:50 gutteridge Exp $
 
 COMMENT=	Enlightened Canvas Library
+PKGREVISION=	5
 
 .include "Makefile.common"
 
@@ -18,12 +17,9 @@ INSTALLATION_DIRS=	lib/evas/modules/loaders lib/evas/modules/savers \
 
 PLIST_SRC+=	PLIST
 .if ${OPSYS} == "NetBSD"
-.  if exists(/var/shm)
-# /var/shm was added together with shm_open, so use this as test.
 PLIST_SRC+=	PLIST.cserve
-.  endif
-.elif ${OPSYS} == "OpenBSD" || ${OPSYS} == "MirBSD" || ${OPSYS} == "Linux"
-# No shm_open on OpenBSD/MirBSD
+.elif ${OPSYS} == "OpenBSD" || ${OPSYS} == "Linux"
+# No shm_open on OpenBSD
 .else
 # Assume shm_open exists as sane default.
 PLIST_SRC+=	PLIST.cserve

@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.2 2012/10/28 06:30:23 asau Exp $
+# $NetBSD: Makefile,v 1.6 2025/11/17 11:01:38 wiz Exp $
 #
 
 DISTNAME=	nanoblogger-extra-3.4.2
@@ -6,11 +6,11 @@ CATEGORIES=	www
 MASTER_SITES=	http://nanoblogger.sourceforge.net/downloads/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://nanoblogger.sourceforge.net/
+HOMEPAGE=	https://nanoblogger.sourceforge.net/
 COMMENT=	Collection of various contributions and add-ons for nanoblogger
 LICENSE=	gnu-gpl-v2
 
-DEPENDS+=	nanoblogger-3.4.2:../../www/nanoblogger
+DEPENDS+=	nanoblogger-3.4.2{,nb*}:../../www/nanoblogger
 
 NO_CONFIGURE=	yes
 NO_BUILD=	yes

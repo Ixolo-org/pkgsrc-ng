@@ -1,13 +1,17 @@
-@comment $NetBSD: PLIST,v 1.3 2016/08/23 14:49:23 abs Exp $
+@comment $NetBSD: PLIST,v 1.6 2023/12/31 15:27:26 abs Exp $
 bin/sqlworkbench
 share/sql-workbench/LICENSE
-share/sql-workbench/SQLWorkbench-Manual.pdf
-share/sql-workbench/SQLWorkbench.desktop
+share/sql-workbench/SQLWorkbench.cfg.sample
 share/sql-workbench/SQLWorkbench.exe
-share/sql-workbench/SQLWorkbench.vbs
 share/sql-workbench/SQLWorkbench64.exe
-share/sql-workbench/history.html
+share/sql-workbench/download_jre.cmd
+share/sql-workbench/download_jre.ps1
+share/sql-workbench/download_jre.sh
+share/sql-workbench/ext/README_EXT
+share/sql-workbench/ext/flatlaf.jar
+share/sql-workbench/ext/jsch.jar
 share/sql-workbench/log4j-sample.xml
+share/sql-workbench/manual/SQLWorkbench-Manual.pdf
 share/sql-workbench/manual/annotations.html
 share/sql-workbench/manual/command-copy.html
 share/sql-workbench/manual/command-export.html
@@ -66,9 +70,7 @@ share/sql-workbench/manual/workbench-manual-single.html
 share/sql-workbench/manual/workbench-manual.html
 share/sql-workbench/manual/workspace-usage.html
 share/sql-workbench/sqlwbconsole.cmd
-share/sql-workbench/sqlwbconsole.exe
 share/sql-workbench/sqlwbconsole.sh
-share/sql-workbench/sqlwbconsole64.exe
 share/sql-workbench/sqlworkbench.cmd
 share/sql-workbench/sqlworkbench.jar
 share/sql-workbench/sqlworkbench.sh

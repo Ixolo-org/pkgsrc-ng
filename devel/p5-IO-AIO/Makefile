@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.15 2016/06/19 12:29:07 mef Exp $
-#
+# $NetBSD: Makefile,v 1.37 2026/07/16 19:02:36 wiz Exp $
 
-DISTNAME=	IO-AIO-4.34
+DISTNAME=	IO-AIO-4.81
 PKGNAME=	p5-${DISTNAME}
+PKGREVISION=	3
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=IO/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/IO-AIO/
+HOMEPAGE=	https://metacpan.org/release/IO-AIO
 COMMENT=	Perl 5 module implementing asynchronous input/output
 LICENSE=	${PERL5_LICENSE}
 
@@ -16,13 +16,10 @@ LICENSE=	${PERL5_LICENSE}
 # with all perl configuration settings, id est
 # the Config module, set in its environment
 
-# build time requirment
-BUILD_DEPENDS+=	p5-Canary-Stability-[0-9]*:../../devel/p5-Canary-Stability
-
-USE_LANGUAGES=	c
-PERL5_PACKLIST=	auto/IO/AIO/.packlist
-
+TOOL_DEPENDS+=	p5-Canary-Stability-[0-9]*:../../devel/p5-Canary-Stability
 DEPENDS+=	p5-common-sense-[0-9]*:../../devel/p5-common-sense
+
+PERL5_PACKLIST=	auto/IO/AIO/.packlist
 
 .include "../../lang/perl5/module.mk"
 .include "../../mk/bsd.pkg.mk"

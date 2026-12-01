@@ -1,8 +1,8 @@
-@comment $NetBSD: PLIST,v 1.4 2013/07/06 10:00:45 ryoon Exp $
+@comment $NetBSD: PLIST,v 1.7 2023/03/06 12:33:03 pin Exp $
 bin/sakura
 man/man1/sakura.1
 share/applications/sakura.desktop
-share/doc/sakura/INSTALL
+share/doc/sakura/README.md
 share/locale/ca/LC_MESSAGES/sakura.mo
 share/locale/cs/LC_MESSAGES/sakura.mo
 share/locale/de/LC_MESSAGES/sakura.mo
@@ -19,6 +19,8 @@ share/locale/pl/LC_MESSAGES/sakura.mo
 share/locale/pt/LC_MESSAGES/sakura.mo
 share/locale/pt_BR/LC_MESSAGES/sakura.mo
 share/locale/ru/LC_MESSAGES/sakura.mo
+share/locale/sv/LC_MESSAGES/sakura.mo
+share/locale/tr/LC_MESSAGES/sakura.mo
 share/locale/uk/LC_MESSAGES/sakura.mo
 share/locale/zh_CN/LC_MESSAGES/sakura.mo
 share/pixmaps/terminal-tango.svg

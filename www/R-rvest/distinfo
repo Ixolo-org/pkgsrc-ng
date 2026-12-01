@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2025/01/01 11:38:16 mef Exp $
+
+BLAKE2s (R/rvest_1.0.4.tar.gz) = 706245818f3f0f1dd98bfce2a9c9738ab2445ce3820a0d7185938ab3b67cda5d
+SHA512 (R/rvest_1.0.4.tar.gz) = cad8f18c91c60847e793f865a00b4dbb19769e37016bb9cf4d8b923708ebb0a3daebb69e69066eb9c67d2a53b08da3059f928733234a036fdb0bf4dadab80b46
+Size (R/rvest_1.0.4.tar.gz) = 115876 bytes

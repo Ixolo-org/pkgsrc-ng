@@ -1,8 +1,8 @@
-$NetBSD: patch-prnt_hpijs_foomatic-rip-hplip,v 1.1 2015/06/17 10:21:02 wiz Exp $
+$NetBSD: patch-prnt_hpijs_foomatic-rip-hplip,v 1.3 2022/03/13 05:46:55 gutteridge Exp $
 
 perl-5.22 compatibility
 
---- prnt/hpijs/foomatic-rip-hplip.orig	2015-06-07 19:25:26.000000000 +0000
+--- prnt/hpijs/foomatic-rip-hplip.orig	2019-12-10 05:00:36.000000000 +0000
 +++ prnt/hpijs/foomatic-rip-hplip
 @@ -1653,7 +1653,7 @@ if ($#datablob >= 0) {
  ## if nexessary.

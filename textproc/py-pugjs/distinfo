@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2026/07/23 11:42:48 adam Exp $
+
+BLAKE2s (pypugjs-7.0.0.tar.gz) = 02561130731b29f40e1cecc5c0203604d049624f85c666ce2074fec4b6341f57
+SHA512 (pypugjs-7.0.0.tar.gz) = 179901c5a28a0bc42f9b105fc6b4490543c0ecd6a705cd4b11bf96d98b4cbc4e3c73698f1240cb038c596d026d063f5701e394e1d92b413e3aa7ddc87845fff6
+Size (pypugjs-7.0.0.tar.gz) = 35768 bytes

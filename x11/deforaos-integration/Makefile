@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.6 2016/08/04 17:03:40 ryoon Exp $
+# $NetBSD: Makefile,v 1.73 2026/09/02 19:05:04 wiz Exp $
 
-DISTNAME=	Integration-0.0.2
-PKGNAME=	deforaos-integration-0.0.2
-PKGREVISION=	3
+DISTNAME=	Integration-0.1.1
+PKGNAME=	deforaos-integration-0.1.1
+PKGREVISION=	44
 CATEGORIES=	x11
-MASTER_SITES=	http://www.defora.org/os/download/download/4425/
+MASTER_SITES=	https://ftp.defora.org/pub/DeforaOS/Apps/Desktop/src/Integration/
 
 MAINTAINER=	khorben@defora.org
-HOMEPAGE=	http://www.defora.org/
+HOMEPAGE=	https://www.defora.org/
 COMMENT=	DeforaOS desktop integration
 
 LICENSE=	gnu-gpl-v3
@@ -15,8 +15,8 @@ LICENSE=	gnu-gpl-v3
 USE_TOOLS+=	pkg-config
 USE_TOOLS+=	xgettext
 
-BUILD_DEPENDS+=	libxslt-[0-9]*:../../textproc/libxslt
-BUILD_DEPENDS+=	docbook-xsl-[0-9]*:../../textproc/docbook-xsl
+TOOL_DEPENDS+=	libxslt-[0-9]*:../../textproc/libxslt
+TOOL_DEPENDS+=	docbook-xsl-[0-9]*:../../textproc/docbook-xsl
 
 DEPENDS+=	deforaos-icon-theme>=0.1.1:../../graphics/deforaos-icon-theme
 

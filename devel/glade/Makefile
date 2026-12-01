@@ -1,30 +1,32 @@
-# $NetBSD: Makefile,v 1.85 2016/08/03 10:22:37 adam Exp $
+# $NetBSD: Makefile,v 1.139 2026/09/02 19:01:25 wiz Exp $
 
-DISTNAME=	glade-2.12.2
-PKGREVISION=	24
-CATEGORIES=	devel
-MASTER_SITES=	${MASTER_SITE_GNOME:=sources/glade/2.12/}
-EXTRACT_SUFX=	.tar.bz2
+DISTNAME=		glade-3.40.0
+PKGREVISION=		26
+CATEGORIES=		devel
+MASTER_SITES=		${MASTER_SITE_GNOME:=sources/glade/${PKGVERSION_NOREV:R}/}
+EXTRACT_SUFX=		.tar.xz
 
-MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://glade.gnome.org/
-COMMENT=	User interface builder for the GTK2+ toolkit
-LICENSE=	gnu-gpl-v2
+MAINTAINER=		pkgsrc-users@NetBSD.org
+HOMEPAGE=		https://glade.gnome.org/
+COMMENT=		User interface builder for the GTK3+ toolkit
+LICENSE=		gnu-gpl-v2
 
-CONFLICTS+=		glade2-[0-9]* glade2-gnome-[0-9]*
-CONFLICTS+=		glade-gnome-[0-9]*
+TOOL_DEPENDS+=		docbook-xsl-[0-9]*:../../textproc/docbook-xsl
+TOOL_DEPENDS+=		glib2-introspection-[0-9]*:../../devel/glib2-introspection
+TOOL_DEPENDS+=		libxslt-[0-9]*:../../textproc/libxslt
 
-GNU_CONFIGURE=		YES
-USE_TOOLS+=		gmake intltool msgfmt pkg-config
-USE_LIBTOOL=		YES
-USE_PKGLOCALEDIR=	YES
+USE_TOOLS+=		itstool msgfmt pkg-config
 
-CONFIGURE_ARGS+=	--disable-gnome
-CONFIGURE_ARGS+=	--disable-gnome-db
+# error: 'for' loop initial declarations are only allowed in C99 mode
+FORCE_C_STD=		c99
 
-.include "../../devel/gettext-lib/buildlink3.mk"
+PKGCONFIG_OVERRIDE+=	data/gladeui-2.0.pc.in
+
+.include "../../devel/meson/build.mk"
+.include "../../devel/gettext-tools/msgfmt-desktop.mk"
+.include "../../devel/gobject-introspection/buildlink3.mk"
+.include "../../x11/gtk3/buildlink3.mk"
 .include "../../textproc/libxml2/buildlink3.mk"
-.include "../../mk/omf-scrollkeeper.mk"
-.include "../../x11/gtk2/buildlink3.mk"
+.include "../../graphics/hicolor-icon-theme/buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
 .include "../../mk/bsd.pkg.mk"

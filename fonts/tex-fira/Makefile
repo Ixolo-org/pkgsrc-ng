@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.4 2016/06/16 03:57:28 markd Exp $
+# $NetBSD: Makefile,v 1.14 2022/10/12 22:26:14 markd Exp $
 
 DISTNAME=	fira
-PKGNAME=	tex-${DISTNAME}-4.1.39731
-TEXLIVE_REV=	39731
+PKGNAME=	tex-${DISTNAME}-4.3.64422
+TEXLIVE_REV=	64422
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/fira
+HOMEPAGE=	https://ctan.org/pkg/fira
 COMMENT=	Fira fonts with LaTeX support
-LICENSE=	ofl-v1.1
+LICENSE=	ofl-v1.1 AND lppl-1.3c
 
 TEX_MAP_FILES+=	fira.map
 

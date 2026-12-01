@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2016/06/16 04:06:17 markd Exp $
+$NetBSD: distinfo,v 1.6 2026/03/31 10:44:50 markd Exp $
 
-SHA1 (tex-tex-ini-files-40533/tex-ini-files.doc.tar.xz) = 801a411658b7acff8ed44d7397bb4c5acbd27c0f
-RMD160 (tex-tex-ini-files-40533/tex-ini-files.doc.tar.xz) = 699193ef15ec1afc26829054beed7039b7eb17db
-SHA512 (tex-tex-ini-files-40533/tex-ini-files.doc.tar.xz) = bc8d3d6f8ebc39c1c923c01c36186131c34670978ad3b768750b1c0b92b6d12d1065f24eb27e9585af97db6cf11081e82f22e373e911a1fe8fb37f252a446424
-Size (tex-tex-ini-files-40533/tex-ini-files.doc.tar.xz) = 1332 bytes
+BLAKE2s (tex-ini-files.doc.r78524.tar.xz) = d495bff9376c187328e82bf10beb47e8265c97bde92cab17aec392128b2b6fb0
+SHA512 (tex-ini-files.doc.r78524.tar.xz) = e82eca90c5c9ac70d928a2c67682714b9a3ede07ca0c32dae2d0f05066b287f41c18fce279a188238efaf5dd2671d0efe49a2349c060300730324807a5e3ac04
+Size (tex-ini-files.doc.r78524.tar.xz) = 1472 bytes

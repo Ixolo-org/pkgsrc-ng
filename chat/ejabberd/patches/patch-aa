@@ -1,63 +1,89 @@
-$NetBSD: patch-aa,v 1.13 2015/11/05 12:23:50 fhajny Exp $
+$NetBSD: patch-aa,v 1.21 2025/04/28 12:38:17 gdt Exp $
 
-Fix locations; don't mess with ownership.
+  - Split etcdir into where the config is installed and where it is
+    used from, to align with pkgsrc CONF_FILES.
+    \todo Consider patching installation instead of here, or at least
+    leaving ETCDIR correct.
 
---- Makefile.in.orig	2015-10-28 14:53:12.000000000 +0000
+  - Point SPOOL and LOG at pkgsrc-chosen locations.
+
+  - Don't set user/group on installed files; just because we are
+    running the daemon as ejabberd doesn't mean that the files in
+    e.g. /usr/pkg/bin should be installed as ejabberd.
+
+  - Patch own CHOWN that is redundant with install and O_USER.
+    \todo File upstream.
+
+--- Makefile.in.orig	2025-04-16 15:58:37.000000000 +0000
 +++ Makefile.in
-@@ -9,7 +9,7 @@ exec_prefix = @exec_prefix@
+@@ -25,7 +25,8 @@ exec_prefix = @exec_prefix@
  DESTDIR =
  
  # /etc/ejabberd/
--ETCDIR = $(DESTDIR)@sysconfdir@/ejabberd
-+ETCDIR = $(DESTDIR)@prefix@/share/examples/ejabberd
+-ETCDIR = @sysconfdir@/ejabberd
++ETCDIR = @prefix@/share/examples/ejabberd
++SYSCONFDIR_ETCDIR = $(DESTDIR)@sysconfdir@/ejabberd
  
  # /bin/
- BINDIR = $(DESTDIR)@bindir@
-@@ -18,10 +18,10 @@ BINDIR = $(DESTDIR)@bindir@
- SBINDIR = $(DESTDIR)@sbindir@
- 
- # /lib/
--LIBDIR =  $(DESTDIR)@libdir@
-+LIBDIR =  $(DESTDIR)@prefix@/lib/erlang/lib
- 
- # /lib/ejabberd/
--EJABBERDDIR = $(DESTDIR)@libdir@/ejabberd
-+EJABBERDDIR = $(LIBDIR)/ejabberd
- 
- # /share/doc/ejabberd
- PACKAGE_TARNAME = @PACKAGE_TARNAME@
-@@ -50,16 +50,16 @@ MSGSDIR = $(PRIVDIR)/msgs
- SQLDIR = $(PRIVDIR)/sql
+ BINDIR = @bindir@
+@@ -81,34 +82,20 @@ SQLDIR = $(PRIVDIR)/sql
+ LUADIR = $(PRIVDIR)/lua
  
  # /var/lib/ejabberd/
--SPOOLDIR = $(DESTDIR)@localstatedir@/lib/ejabberd
-+SPOOLDIR = $(DESTDIR)@EJABBERD_DB@
- 
- # /var/lock/ejabberdctl
--CTLLOCKDIR = $(DESTDIR)@localstatedir@/lock/ejabberdctl
-+CTLLOCKDIR = $(DESTDIR)@EJABBERD_PIDDIR@
- 
- # /var/lib/ejabberd/.erlang.cookie
- COOKIEFILE = $(SPOOLDIR)/.erlang.cookie
+-SPOOLDIR = @localstatedir@/lib/ejabberd
++SPOOLDIR = @EJABBERD_DB@
  
  # /var/log/ejabberd/
--LOGDIR = $(DESTDIR)@localstatedir@/log/ejabberd
-+LOGDIR = $(DESTDIR)@EJABBERD_LOGDIR@
+-LOGDIR = @localstatedir@/log/ejabberd
++LOGDIR = @EJABBERD_LOGDIR@
  
- INSTALLUSER=@INSTALLUSER@
- # if no user was enabled, don't set privileges or ownership
-@@ -70,10 +70,10 @@ ifeq ($(INSTALLUSER),)
+ #.
+ #' install user
+ #
+ 
+-# if no user was enabled, don't set privileges or ownership
+-ifeq ($(INSTALLUSER),)
+   O_USER=
+   G_USER=
+   CHOWN_COMMAND=echo
    CHOWN_OUTPUT=/dev/null
    INIT_USER=root
- else
+-else
 -  O_USER=-o $(INSTALLUSER)
 -  G_USER=-g $(INSTALLUSER)
 -  CHOWN_COMMAND=chown
 -  CHOWN_OUTPUT=&1
-+  O_USER=
-+  G_USER=
-+  CHOWN_COMMAND=echo
-+  CHOWN_OUTPUT=/dev/null
-   INIT_USER=$(INSTALLUSER)
- endif
+-  INIT_USER=$(INSTALLUSER)
+-endif
+-
+-# if no group was enabled, don't set privileges or ownership
+-ifneq ($(INSTALLGROUP),)
+-  G_USER=-g $(INSTALLGROUP)
+-endif
  
+ #.
+ #' rebar / rebar3 / mix
+@@ -429,7 +416,7 @@ ejabberd.service:
+ 
+ ejabberdctl.example: vars.config
+ 	$(SED)  -e "s*{{installuser}}*${INSTALLUSER}*g" \
+-		-e "s*{{config_dir}}*${ETCDIR}*g" \
++		-e "s*{{config_dir}}*${SYSCONFDIR_ETCDIR}*g" \
+ 		-e "s*{{logs_dir}}*${LOGDIR}*g" \
+ 		-e "s*{{spool_dir}}*${SPOOLDIR}*g" \
+ 		-e "s*{{bindir}}*${BINDIR}*g" \
+@@ -473,12 +460,12 @@ install-main:
+ 	#
+ 	# Spool directory
+ 	$(INSTALL) -d -m 750 $(O_USER) $(DESTDIR)$(SPOOLDIR)
+-	$(CHOWN_COMMAND) -R $(INSTALLUSER) $(DESTDIR)$(SPOOLDIR) >$(CHOWN_OUTPUT)
++	#$(CHOWN_COMMAND) -R $(INSTALLUSER) $(DESTDIR)$(SPOOLDIR) >$(CHOWN_OUTPUT)
+ 	chmod -R 750 $(DESTDIR)$(SPOOLDIR)
+ 	#
+ 	# Log directory
+ 	$(INSTALL) -d -m 750 $(O_USER) $(DESTDIR)$(LOGDIR)
+-	$(CHOWN_COMMAND) -R $(INSTALLUSER) $(DESTDIR)$(LOGDIR) >$(CHOWN_OUTPUT)
++	#$(CHOWN_COMMAND) -R $(INSTALLUSER) $(DESTDIR)$(LOGDIR) >$(CHOWN_OUTPUT)
+ 	chmod -R 750 $(DESTDIR)$(LOGDIR)
+ 	#
+ 	# Documentation

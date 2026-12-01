@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.1 2015/05/06 08:43:15 wiz Exp $
+# $NetBSD: Makefile,v 1.5 2025/05/09 23:13:31 markd Exp $
 
 DISTNAME=	chessboard
-PKGNAME=	tex-${DISTNAME}-1.7
-TEXLIVE_REV=	33801
+PKGNAME=	tex-${DISTNAME}-2.0
+TEXLIVE_REV=	72795
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/chessboard
+HOMEPAGE=	https://ctan.org/pkg/chessboard
 COMMENT=	Print chess boards
 LICENSE=	lppl-1.3c
 

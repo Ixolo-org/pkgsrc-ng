@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2016/08/21 21:29:45 markd Exp $
+$NetBSD: distinfo,v 1.18 2024/06/07 23:55:49 markd Exp $
 
-SHA1 (kinit-5.25.0.tar.xz) = c6fc000f192063f3f2866e8965dfb9399a39e00a
-RMD160 (kinit-5.25.0.tar.xz) = 92d4abf37934234c82223b9e51a42bba28584cce
-SHA512 (kinit-5.25.0.tar.xz) = 500e70223e2c2be3412bc3620a40afd3032b2eab8ecb1b52f600f2e00eb3939f661d81bc3e55f46290d2e6d0550928728341419fbd7d8b1da4d192eb9440825a
-Size (kinit-5.25.0.tar.xz) = 119424 bytes
+BLAKE2s (kinit-5.116.0.tar.xz) = e2e6decce4019a1edaff4d4689b8686ad00466e8f7f4368ccc418a55c37d04f9
+SHA512 (kinit-5.116.0.tar.xz) = 741bbf6cf52491f063457a4fad8de91cde1f449b498dc36b76bd86093b13e6c3bd135833bd9a1316dbeec1045ad4755adafc8d7b41533f8b6ab175525b3671e5
+Size (kinit-5.116.0.tar.xz) = 2404916 bytes

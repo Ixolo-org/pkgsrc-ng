@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.14 2025/11/03 04:59:04 taca Exp $
+
+BLAKE2s (rex-random_identifier-0.1.21.gem) = 1d75f1b24a139f49ba7dd4cdffb72ef27a9663ccf0edb6c25dac417c9308fe4b
+SHA512 (rex-random_identifier-0.1.21.gem) = b83fba0666afdd4a85de5cd9c299bf6f03bdf91b029bb5e9eb5f6d6c58b1ef1e6979479358b1c32bf6668fa64d4834ff1f414997273df0d5af56f36f06f3d917
+Size (rex-random_identifier-0.1.21.gem) = 16384 bytes

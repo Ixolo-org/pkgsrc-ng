@@ -1,7 +1,8 @@
-# $NetBSD: Makefile,v 1.2 2012/10/23 19:51:12 asau Exp $
+# $NetBSD: Makefile,v 1.5 2021/07/21 14:40:31 taca Exp $
 #
 
 DISTNAME=	mcollective-2.1.1
+PKGREVISION=	2
 CATEGORIES=	sysutils
 MASTER_SITES=	http://downloads.puppetlabs.com/mcollective/
 EXTRACT_SUFX=	.tgz
@@ -26,13 +27,15 @@ EGDIR=			${PREFIX}/share/examples/mcollective
 
 INSTALLATION_DIRS=	bin sbin share/doc/mcollective share/mcollective
 INSTALLATION_DIRS+=	${RUBY_VENDORLIB}/mcollective
-INSTALLATION_DIRS+=	${PKG_SYSCONFDIR}/mcollective
-INSTALLATION_DIRS+=	${PKG_SYSCONFDIR}/mcollective/ssl ${EGDIR}
+INSTALLATION_DIRS+=	${EGDIR}
+
+PKG_SYSCONFSUBDIR=	mcollective
+OWN_DIRS=		${PKG_SYSCONFDIR}/ssl
 
 CONF_FILES+=		${EGDIR}/server.cfg.dist		\
-			${PKG_SYSCONFDIR}/mcollective/server.cfg
+			${PKG_SYSCONFDIR}/server.cfg
 CONF_FILES+=		${EGDIR}/client.cfg.dist		\
-			${PKG_SYSCONFDIR}/mcollective/client.cfg
+			${PKG_SYSCONFDIR}/client.cfg
 
 SUBST_CLASSES+=		confpath
 SUBST_FILES.confpath=	${WRKSRC}/bin/mcollectived		\
@@ -41,14 +44,14 @@ SUBST_FILES.confpath=	${WRKSRC}/bin/mcollectived		\
 			${WRKSRC}/lib/mcollective/config.rb	\
 			${WRKSRC}/lib/mcollective/util.rb	\
 			${WRKSRC}/lib/mcollective/rpc.rb
-SUBST_SED.confpath=	-e "s,/etc/mcollective,${PKG_SYSCONFDIR}/mcollective,"
-SUBST_STAGE.confpath=	post-patch
+SUBST_SED.confpath=	-e "s,/etc/mcollective,${PKG_SYSCONFDIR},"
+SUBST_STAGE.confpath=	pre-configure
 
 SUBST_CLASSES+=		sharepath
 SUBST_FILES.sharepath=	${WRKSRC}/etc/server.cfg.dist		\
 			${WRKSRC}/etc/client.cfg.dist
 SUBST_SED.sharepath=	-e "s,/usr/libexec/mcollective,${PREFIX}/share,"
-SUBST_STAGE.sharepath=	post-patch
+SUBST_STAGE.sharepath=	pre-configure
 
 do-install:
 	${INSTALL_SCRIPT} ${WRKSRC}/bin/mcollectived ${DESTDIR}${PREFIX}/sbin

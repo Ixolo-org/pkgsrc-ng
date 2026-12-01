@@ -1,4 +1,4 @@
-@comment $NetBSD: PLIST,v 1.1 2016/05/26 08:29:05 markd Exp $
+@comment $NetBSD: PLIST,v 1.9 2024/02/06 10:46:25 markd Exp $
 bin/kpackagelauncherqml
 include/KF5/KDeclarative/CalendarEvents/CalendarEventsPlugin
 include/KF5/KDeclarative/KDeclarative/ConfigPropertyMap
@@ -7,7 +7,9 @@ include/KF5/KDeclarative/KDeclarative/QmlObject
 include/KF5/KDeclarative/KDeclarative/QmlObjectSharedEngine
 include/KF5/KDeclarative/KQuickAddons/ConfigModule
 include/KF5/KDeclarative/KQuickAddons/ImageTexturesCache
+include/KF5/KDeclarative/KQuickAddons/ManagedConfigModule
 include/KF5/KDeclarative/KQuickAddons/ManagedTextureNode
+include/KF5/KDeclarative/KQuickAddons/QtQuickSettings
 include/KF5/KDeclarative/KQuickAddons/QuickViewSharedEngine
 include/KF5/KDeclarative/QuickAddons/ImageTexturesCache
 include/KF5/KDeclarative/QuickAddons/ManagedTextureNode
@@ -18,15 +20,17 @@ include/KF5/KDeclarative/kdeclarative/kdeclarative.h
 include/KF5/KDeclarative/kdeclarative/kdeclarative_export.h
 include/KF5/KDeclarative/kdeclarative/qmlobject.h
 include/KF5/KDeclarative/kdeclarative/qmlobjectsharedengine.h
+include/KF5/KDeclarative/kdeclarative_version.h
 include/KF5/KDeclarative/kquickaddons/configmodule.h
 include/KF5/KDeclarative/kquickaddons/imagetexturescache.h
+include/KF5/KDeclarative/kquickaddons/managedconfigmodule.h
 include/KF5/KDeclarative/kquickaddons/managedtexturenode.h
+include/KF5/KDeclarative/kquickaddons/qtquicksettings.h
 include/KF5/KDeclarative/kquickaddons/quickaddons_export.h
 include/KF5/KDeclarative/kquickaddons/quickviewsharedengine.h
 include/KF5/KDeclarative/quickaddons/imagetexturescache.h
 include/KF5/KDeclarative/quickaddons/managedtexturenode.h
 include/KF5/KDeclarative/quickaddons/quickaddons_export.h
-include/KF5/kdeclarative_version.h
 lib/cmake/KF5Declarative/KF5DeclarativeConfig.cmake
 lib/cmake/KF5Declarative/KF5DeclarativeConfigVersion.cmake
 lib/cmake/KF5Declarative/KF5DeclarativeTargets-noconfig.cmake
@@ -44,6 +48,28 @@ qt5/mkspecs/modules/qt_KDeclarative.pri
 qt5/mkspecs/modules/qt_QuickAddons.pri
 qt5/qml/org/kde/draganddrop/libdraganddropplugin.so
 qt5/qml/org/kde/draganddrop/qmldir
+qt5/qml/org/kde/graphicaleffects/Lanczos.qml
+qt5/qml/org/kde/graphicaleffects/lanczos2sharp.frag
+qt5/qml/org/kde/graphicaleffects/lanczos2sharp_core.frag
+qt5/qml/org/kde/graphicaleffects/preserveaspect.vert
+qt5/qml/org/kde/graphicaleffects/preserveaspect_core.vert
+qt5/qml/org/kde/graphicaleffects/qmldir
+qt5/qml/org/kde/kcm/AbstractKCM.qml
+qt5/qml/org/kde/kcm/ContextualHelpButton.qml
+qt5/qml/org/kde/kcm/GridDelegate.qml
+qt5/qml/org/kde/kcm/GridView.qml
+qt5/qml/org/kde/kcm/GridViewKCM.qml
+qt5/qml/org/kde/kcm/ScrollView.qml
+qt5/qml/org/kde/kcm/ScrollViewKCM.qml
+qt5/qml/org/kde/kcm/SettingHighlighter.qml
+qt5/qml/org/kde/kcm/SettingStateBinding.qml
+qt5/qml/org/kde/kcm/SimpleKCM.qml
+qt5/qml/org/kde/kcm/libkcmcontrolsplugin.so
+qt5/qml/org/kde/kcm/private/GridDelegateMenu.qml
+qt5/qml/org/kde/kcm/private/GridViewInternal.qml
+qt5/qml/org/kde/kcm/qmldir
+qt5/qml/org/kde/kconfig/libkconfigplugin.so
+qt5/qml/org/kde/kconfig/qmldir
 qt5/qml/org/kde/kcoreaddons/libkcoreaddonsplugin.so
 qt5/qml/org/kde/kcoreaddons/qmldir
 qt5/qml/org/kde/kio/libkio.so
@@ -60,7 +86,7 @@ qt5/qml/org/kde/private/kquickcontrols/qmldir
 share/locale/af/LC_MESSAGES/kdeclarative5.mo
 share/locale/ar/LC_MESSAGES/kdeclarative5.mo
 share/locale/as/LC_MESSAGES/kdeclarative5.mo
-share/locale/ast/LC_MESSAGES/kdeclarative5.mo
+share/locale/az/LC_MESSAGES/kdeclarative5.mo
 share/locale/be/LC_MESSAGES/kdeclarative5.mo
 share/locale/be@latin/LC_MESSAGES/kdeclarative5.mo
 share/locale/bg/LC_MESSAGES/kdeclarative5.mo

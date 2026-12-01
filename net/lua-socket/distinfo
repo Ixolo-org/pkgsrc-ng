@@ -1,8 +1,10 @@
-$NetBSD: distinfo,v 1.5 2016/06/04 23:08:13 alnsn Exp $
+$NetBSD: distinfo,v 1.11 2026/02/26 17:09:47 sborrill Exp $
 
-SHA1 (luasocket-3.0-rc1.tar.gz) = aff9122b26c01487c06a32133df78c1506af350f
-RMD160 (luasocket-3.0-rc1.tar.gz) = 27357eee7e52f091609f45a0b0fb7e04e9ea2bd8
-SHA512 (luasocket-3.0-rc1.tar.gz) = f6efce259aaacaa11472911471f8a13b118fe009b8953a82c6aa18b9ec829cd1293180904e56935cb130d36d267e3f27c91db2d78e03f7488f3e100571ed0540
-Size (luasocket-3.0-rc1.tar.gz) = 328598 bytes
-SHA1 (patch-makefile) = 2a6380adfa8f7ef63e70e0de9ef4eb4e76eff334
-SHA1 (patch-src_makefile) = eacf2d6152c68e8954bbe45f270c9cf13e731500
+BLAKE2s (luasocket-3.1.0.tar.gz) = 59d162c2aae610535f943668b69730c6241aa687ac86bf3ee6c161bd0a2fb96a
+SHA512 (luasocket-3.1.0.tar.gz) = 1e9e98484740ec6538fe3d2b0dab74d31f052956ecf9ee3b60e229f2d0b13fcc6d4aaf74cd2a3e2ee330333dabb316fe6a43c60baaea26f0cc01069b6aa4519b
+Size (luasocket-3.1.0.tar.gz) = 336542 bytes
+SHA1 (patch-gem_myps2pdf) = e6acb0e23f932498fb5420f0fbc1c0e33978c1ca
+SHA1 (patch-makefile) = 57b7643199e37e51f96dac857cfbbf1730611d8d
+SHA1 (patch-src_makefile) = 71dcc4763731888561abc7799ba0156e563ab7ee
+SHA1 (patch-src_unixdgram.c) = dcf5d04ab86d512bb6294d965719514ce1c26fe0
+SHA1 (patch-src_unixstream.c) = deb41de189ebad1cb24fb24812cd8b89960a4aad

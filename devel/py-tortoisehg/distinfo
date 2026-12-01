@@ -1,9 +1,5 @@
-$NetBSD: distinfo,v 1.33 2016/09/18 22:15:24 wiz Exp $
+$NetBSD: distinfo,v 1.64 2026/08/17 17:19:40 rhialto Exp $
 
-SHA1 (tortoisehg-3.9.1.tar.gz) = 15ec6ae390dcc52394a0d93d872e0081c265645f
-RMD160 (tortoisehg-3.9.1.tar.gz) = 8719e0ef6522e234e2025838c485ba58c2ce5bcf
-SHA512 (tortoisehg-3.9.1.tar.gz) = 77835b0379ad03c855bcdccec7c16e56a31a506a5218f458b1b303a485d4cf9dcc52f41a3037ae27df8a7d39fd17668b0302519f0d8fc5b22c09948a7ff52469
-Size (tortoisehg-3.9.1.tar.gz) = 7831181 bytes
-SHA1 (patch-setup.py) = a28c82a1709b932f54610fa770cae3c78de3a8d5
-SHA1 (patch-tortoisehg_hgqt_qtlib.py) = 7c66aaf4472ac39f158e4c393bf03afafbd707d9
-SHA1 (patch-tortoisehg_util_paths.py) = 0fbe6b583b3d6d60f4c8d96f81d633f454230f81
+BLAKE2s (tortoisehg-7.2.2.tar.gz) = 486f1f26305703755e5710b530da58c0deb0878931d088177f2b84885a213031
+SHA512 (tortoisehg-7.2.2.tar.gz) = b0c0120a7b5cd131d7b2b377c26e02179ddcd81ff7db0a1f803294a8877f699f6dc384b6891b8ef1a57dc7f8e6bcf8dc7da698af63c00508044f2f6aed21fa84
+Size (tortoisehg-7.2.2.tar.gz) = 8935319 bytes

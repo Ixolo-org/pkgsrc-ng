@@ -1,4 +1,4 @@
-@comment $NetBSD: PLIST,v 1.8 2009/08/26 16:50:46 sno Exp $
+@comment $NetBSD: PLIST,v 1.10 2022/04/20 21:39:46 tnn Exp $
 bin/cjpeg
 bin/djpeg
 bin/exifautotran
@@ -12,11 +12,13 @@ include/jmorecfg.h
 include/jpegint.h
 include/jpeglib.h
 lib/libjpeg.la
+lib/pkgconfig/libjpeg.pc
 man/man1/cjpeg.1
 man/man1/djpeg.1
 man/man1/jpegtran.1
 man/man1/rdjpgcom.1
 man/man1/wrjpgcom.1
+share/doc/jpeg/cdaltui.txt
 share/doc/jpeg/coderules.txt
 share/doc/jpeg/filelist.txt
 share/doc/jpeg/install.txt

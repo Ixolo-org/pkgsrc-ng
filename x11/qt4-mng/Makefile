@@ -1,12 +1,14 @@
-# $NetBSD: Makefile,v 1.31 2016/03/05 11:29:48 jperkin Exp $
+# $NetBSD: Makefile,v 1.45 2026/09/02 19:05:25 wiz Exp $
 
 PKGNAME=	qt4-mng-${QTVERSION}
-PKGREVISION=	1
+PKGREVISION=	14
 COMMENT=	QT MNG image format plugin
 
 .include "../../x11/qt4-libs/Makefile.common"
 CONFIGURE_ARGS+=	-I${QTDIR}/include
 CONFIGURE_ARGS+=	-L${QTDIR}/lib
+
+TOOLS_BROKEN+=	perl
 
 BUILD_QT4=		yes
 

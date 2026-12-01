@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 01:01:36 agc Exp $
+$NetBSD: distinfo,v 1.7 2026/07/30 10:44:29 wen Exp $
 
-SHA1 (Net-CUPS-0.61.tar.gz) = 48240df335169950853ec30caa4be8733af2b48b
-RMD160 (Net-CUPS-0.61.tar.gz) = c3dcf15fefc83985e79bb47439d485a5f956f854
-SHA512 (Net-CUPS-0.61.tar.gz) = 6e906dfebd7a5970f393f8187808049004d6b89fc268bb89abb4dca43145ec97ea45dd3faa51a04de2843a2aedc8051bcb88ab688f4a9886acc188166e2c2cf7
-Size (Net-CUPS-0.61.tar.gz) = 83893 bytes
+BLAKE2s (Net-CUPS-0.65.tar.gz) = 3bc2e5f257f5b379792eb5fafc308eea9d064aa3fe9a15bbbb5c18a2a95ddf18
+SHA512 (Net-CUPS-0.65.tar.gz) = bf25452b33aecd31c14c0e78b34bdda57c54cf5a953dc3698d7d8d3ec2eac585e9a2c8a632d81fa99d5f038001221572cf1a91d36d84e2efc1af582f1d1551ad
+Size (Net-CUPS-0.65.tar.gz) = 88506 bytes

@@ -1,19 +1,18 @@
-# $NetBSD: Makefile,v 1.29 2016/04/11 19:01:54 ryoon Exp $
+# $NetBSD: Makefile,v 1.54 2026/01/07 08:47:38 wiz Exp $
 
-DISTNAME=	mono-basic-4.0.1
-PKGREVISION=	2
+DISTNAME=	mono-basic-4.7
+PKGREVISION=	12
 CATEGORIES=	lang
-MASTER_SITES=	http://download.mono-project.com/sources/mono-basic/
+MASTER_SITES=	https://download.mono-project.com/sources/mono-basic/
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	kefren@NetBSD.org
-HOMEPAGE=	http://www.mono-project.com/
+HOMEPAGE=	https://www.mono-project.com/
 COMMENT=	Visual Basic .NET support for mono
 LICENSE=	gnu-lgpl-v2 AND mit
 
 USE_TOOLS+=		gmake
 USE_LANGUAGES+=		# empty
-EXTRACT_USING=		gtar
 ALL_ENV+=		PLATFORM=
 
 GNU_CONFIGURE=		yes

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2022/09/18 12:11:28 he Exp $
+
+BLAKE2s (fstrm-0.6.1.tar.gz) = 1147d82b3f969014052d78313c20ecce31beb251884ec7515f0461a8b437c466
+SHA512 (fstrm-0.6.1.tar.gz) = 7bf2728e2d0d1fdbd4e93069ddb03a01dc56909dbac57650ed530c80f761170b257c7191a3d789d4661df1f09c15594f20ec93a4eb5e5deb7ea3a7eabe56806c
+Size (fstrm-0.6.1.tar.gz) = 135425 bytes

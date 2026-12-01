@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 01:20:23 agc Exp $
+$NetBSD: distinfo,v 1.4 2021/10/26 10:05:22 nia Exp $
 
-SHA1 (pidgin-icb-20070505.tar.gz) = ff9311d60e8693263fcdb41177adf1698d3f07da
-RMD160 (pidgin-icb-20070505.tar.gz) = 1878a2a23d27929306b382381d1ba51601586882
+BLAKE2s (pidgin-icb-20070505.tar.gz) = d57628623d18cb2e2b1a0b30bd863f62d2503304aafe2a110fb25ec19fa24f85
 SHA512 (pidgin-icb-20070505.tar.gz) = e11370d59fa337df28a77b22cffb09c5719ad8478e8767a84f8d6afa55e37d68ba08c0c5b619f6829b7302606ab21ddcaada53f88b71e02fe3ebc35730734035
 Size (pidgin-icb-20070505.tar.gz) = 17885 bytes

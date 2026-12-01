@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.9 2015/11/03 03:28:18 agc Exp $
+$NetBSD: distinfo,v 1.13 2024/10/30 08:05:30 wen Exp $
 
-SHA1 (Getopt-Euclid-0.4.5.tar.gz) = 022ea3c752e2dc1326817e48ed5cd527f29392e3
-RMD160 (Getopt-Euclid-0.4.5.tar.gz) = 679a9def06eebf5b6ff1b7b3918f5b5a13f0915d
-SHA512 (Getopt-Euclid-0.4.5.tar.gz) = 4a359aa53103c429bb1724f14961998cc879643573d955e935af9bb757fdbbe40f1276f3a15515011602e56eaf538fa7f30185e3050eb1f83948018b0806bbd4
-Size (Getopt-Euclid-0.4.5.tar.gz) = 75005 bytes
+BLAKE2s (Getopt-Euclid-0.4.8.tar.gz) = a2e47845903be7bec0be1fc61d4dbfb525cc8383ec25c29fbe7f961e7d02f38a
+SHA512 (Getopt-Euclid-0.4.8.tar.gz) = f8116b7748becdf5111d37313513991c20a5fdfbd805c7e035e6b3ffb34d4419bac8973a27cb386d427852a1c3fbe0f179da34e3e0658f92548f49c4ded4365d
+Size (Getopt-Euclid-0.4.8.tar.gz) = 65039 bytes

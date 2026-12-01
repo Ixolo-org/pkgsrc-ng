@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.8 2025/12/26 09:02:54 adam Exp $
+
+BLAKE2s (restructuredtext_lint-2.0.2.tar.gz) = b512435bf8915a861c2a2666e42d5fc0d87a63ed3db3582740cad3a8dff3619a
+SHA512 (restructuredtext_lint-2.0.2.tar.gz) = 2f5a6a3e8095daed3bbe5e9d0f89291ac539065cc838a99e50b6160d701297ca4d2db9bed5e98094b9d17baecebe126f1c5c4bab959394a4cbfe86f59c7708c1
+Size (restructuredtext_lint-2.0.2.tar.gz) = 17494 bytes

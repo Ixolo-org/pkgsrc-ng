@@ -1,9 +1,10 @@
-# $NetBSD: Makefile,v 1.6 2016/09/12 15:40:13 wiz Exp $
+# $NetBSD: Makefile,v 1.70 2026/08/21 12:29:04 wiz Exp $
 
-DISTNAME=	libfilezilla-0.6.1
-CATEGORIES=	devel
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=filezilla/}
-EXTRACT_SUFX=	.tar.bz2
+DISTNAME=	libfilezilla-0.57.0
+CATEGORIES=	net
+# some kind of direct-download disabling
+#MASTER_SITES=	https://dl3.cdn.filezilla-project.org/libfilezilla/
+EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	https://lib.filezilla-project.org/
@@ -11,12 +12,25 @@ COMMENT=	Library for building high-performing, platform-independent programs
 LICENSE=	gnu-gpl-v2
 
 GNU_CONFIGURE=	yes
-USE_TOOLS+=	pkg-config
+USE_LIBTOOL=	yes
+USE_TOOLS+=	gmake msgfmt pkg-config
 USE_LANGUAGES=	c c++
+
+USE_CXX_FEATURES=	c++17
+# NetBSD 9's gcc 7 is not good enough
+GCC_REQD+=		8
 
 PKGCONFIG_OVERRIDE+=	lib/libfilezilla.pc.in
 
-# GCC 4.9 is required to support C++14
-GCC_REQD+=	4.9
+# https://trac.filezilla-project.org/ticket/13087
+BUILDLINK_TRANSFORM+=	rm:-ldl
+DL_AUTO_VARS=		yes
 
+BUILDLINK_API_DEPENDS.nettle+=	nettle>=3.1
+.include "../../security/nettle/buildlink3.mk"
+BUILDLINK_API_DEPENDS.gnutls+=	gnutls>=3.5.7
+.include "../../security/gnutls/buildlink3.mk"
+.include "../../mk/pthread.buildlink3.mk"
+.include "../../mk/atomic64.mk"
+.include "../../mk/dlopen.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

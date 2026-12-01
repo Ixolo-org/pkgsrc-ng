@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.8 2026/08/23 08:31:45 wiz Exp $
+
+BLAKE2s (nerd-fonts/3.5.1/IBMPlexMono.tar.xz) = a05f81bc0c64c6a1f879e48b0c265c05f44bfa8f6bd3f1079127a297dbdaa106
+SHA512 (nerd-fonts/3.5.1/IBMPlexMono.tar.xz) = a4f50e571927ebdc2d0b5383cdd2e6afebd8a9731a37d3f4d67efc6c73938a567a37a3f7dd61bfa1dc11dca171a4d4ee74ad74bac291a15063173d2f8a35062c
+Size (nerd-fonts/3.5.1/IBMPlexMono.tar.xz) = 3172456 bytes

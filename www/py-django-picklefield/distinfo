@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2025/12/26 09:46:55 adam Exp $
+
+BLAKE2s (django_picklefield-3.4.0.tar.gz) = afc3d22ef63f21bda642be4e1a6adb961c6f1b77d31a14147c4a07e5e22310de
+SHA512 (django_picklefield-3.4.0.tar.gz) = fdb34414bf4494ed1f608ee912f5436dc8872d584e8206e9d06637976cf7183a38cd44a9c31576227ab2259926622e6952650822611677b83f2897380caa9b5e
+Size (django_picklefield-3.4.0.tar.gz) = 12555 bytes

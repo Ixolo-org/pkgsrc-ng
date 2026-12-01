@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2026/05/21 20:48:41 mef Exp $
+
+BLAKE2s (R/tzdb_0.5.0.tar.gz) = 4cf37a511fd0ab53a1b878f37be3a12cc78f7c579c1959f40a51a95d8bbe6c14
+SHA512 (R/tzdb_0.5.0.tar.gz) = 85e7ce3fb67c278bee50e9597c477cb483fa4456420189707b6353b8702dfe065ec131ae872e924686be0a3d24823c2a1786653bcbb372cd65dcdde71ccd0741
+Size (R/tzdb_0.5.0.tar.gz) = 600718 bytes

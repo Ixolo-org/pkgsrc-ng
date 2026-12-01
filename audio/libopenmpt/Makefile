@@ -1,23 +1,25 @@
-# $NetBSD: Makefile,v 1.16 2016/09/04 08:52:13 wiz Exp $
+# $NetBSD: Makefile,v 1.80 2026/09/02 19:00:54 wiz Exp $
 
-DISTNAME=	libopenmpt-0.2.7025-beta20.1-autotools
-PKGNAME=	${DISTNAME:C/-beta.*//}
+DISTNAME=	libopenmpt-0.7.2+release.autotools
+PKGNAME=	${DISTNAME:C/\+.*//}
+PKGREVISION=	6
 CATEGORIES=	audio
-MASTER_SITES=	http://lib.openmpt.org/files/libopenmpt/src/
+MASTER_SITES=	https://lib.openmpt.org/files/libopenmpt/src/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://lib.openmpt.org/libopenmpt/
+HOMEPAGE=	https://lib.openmpt.org/libopenmpt/
 COMMENT=	Library to decode tracked music files into a raw PCM audio stream
 LICENSE=	modified-bsd
 
-BUILD_DEPENDS+=	help2man-[0-9]*:../../converters/help2man
+TOOL_DEPENDS+=	help2man-[0-9]*:../../converters/help2man
 
-WRKSRC=		${WRKDIR}/${DISTNAME:C/-beta.*-/-/}
 USE_LANGUAGES=	c c++
 USE_TOOLS=	gmake pkg-config
 
-GNU_CONFIGURE=	yes
-USE_LIBTOOL=	yes
+USE_CXX_FEATURES+=	charconv
+
+GNU_CONFIGURE=		yes
+USE_LIBTOOL=		yes
 PKGCONFIG_OVERRIDE=	libmodplug/libmodplug.pc.in libopenmpt/libopenmpt.pc.in
 CONFIGURE_ARGS+=	--without-portaudio
 CONFIGURE_ARGS+=	--without-portaudiocpp

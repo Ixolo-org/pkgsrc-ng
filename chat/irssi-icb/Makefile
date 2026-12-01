@@ -1,44 +1,34 @@
-# $NetBSD: Makefile,v 1.39 2016/08/14 21:15:12 leot Exp $
-#
+# $NetBSD: Makefile,v 1.54 2026/09/02 19:01:07 wiz Exp $
 
-DISTNAME=	irssi-icb-0.15
-PKGREVISION=	1
+DISTNAME=	irssi-icb-0.17
+PKGREVISION=	2
 CATEGORIES=	chat
-MASTER_SITES=	https://github.com/downloads/jperkin/irssi-icb/
-DISTFILES=	${DISTNAME}.tar.gz ${IRSSI_DISTFILE}
+MASTER_SITES=	${MASTER_SITE_GITHUB:=mglocker/}
+GITHUB_TAG=	c4e2ea8939b5b75d1941ebe3335475482d218838
+DISTFILES=	${DISTNAME}-${GITHUB_TAG}.tar.gz
 
-MAINTAINER=	jperkin@joyent.com
+MAINTAINER=	pkgsrc-users@pkgsrc.org
 HOMEPAGE=	http://www.irssi.org/
 COMMENT=	Irssi plugin to access ICB networks
 LICENSE=	gnu-gpl-v2
 
-.include "../../mk/bsd.prefs.mk"
-.include "../../chat/irssi/Makefile.common"
-
-WRKSRC=		${WRKDIR}/${IRSSI_DISTNAME}/${DISTNAME}
-
-DEPENDS+=	irssi>=${IRSSI_VERSION}:../../chat/irssi
-
+USE_TOOLS+=	autoreconf autoconf automake gmake
 GNU_CONFIGURE=	yes
 
-USE_LIBTOOL=	yes
-USE_TOOLS+=	pkg-config
+USE_LIBTOOL=		yes
+USE_TOOLS+=		pkg-config
 SHLIBTOOL_OVERRIDE=	# empty
 
-CONFIGURE_ARGS+=	--with-irssi=${WRKDIR}/${IRSSI_DISTNAME}
-CONFIGURE_ARGS+=	--with-glib-prefix=${BUILDLINK_PREFIX.glib2}
-CONFIGURE_ARGS+=	--disable-glibtest
+CONFIGURE_ARGS+=	--with-irssi=${PREFIX}/include/irssi
 
 INSTALLATION_DIRS+=	share/doc/irssi
 
-post-extract:
-	cd ${WRKDIR} && ${LN} -s ${IRSSI_DISTNAME:S/a//} ${IRSSI_DISTNAME}
-	${MV} ${WRKDIR}/${DISTNAME} ${WRKDIR}/${IRSSI_DISTNAME}
-	${CP} ${IRSSI_CONFIG_H} ${WRKDIR}/${IRSSI_DISTNAME}/config.h
-	${CP} ${IRSSI_CONFIG} ${WRKDIR}/${IRSSI_DISTNAME}/irssi-config
+pre-configure:
+	${RUN} cd ${WRKSRC} && autoreconf -i
 
 post-install:
 	${INSTALL_DATA} ${WRKSRC}/README ${DESTDIR}${PREFIX}/share/doc/irssi/README.icb
 
+.include "../../chat/irssi/buildlink3.mk"
 .include "../../devel/glib2/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

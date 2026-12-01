@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.7 2016/07/09 06:38:09 wiz Exp $
+# $NetBSD: Makefile,v 1.13 2022/06/28 11:31:47 wiz Exp $
 #
 
 DISTNAME=	libpgm-5.1.118
-PKGREVISION=	5
+PKGREVISION=	10
 CATEGORIES=	devel
 MASTER_SITES=	http://openpgm.googlecode.com/files/
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	agc@NetBSD.org
-HOMEPAGE=	http://code.google.com/p/openpgm/
+HOMEPAGE=	https://code.google.com/archive/p/openpgm/
 COMMENT=	PGM reliable multicast library implementing RFC 3208
 LICENSE=	gnu-lgpl-v2
 

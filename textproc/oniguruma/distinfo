@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.3 2015/11/04 01:59:42 agc Exp $
+$NetBSD: distinfo,v 1.26 2025/01/06 07:51:02 adam Exp $
 
-SHA1 (onig-5.9.2.tar.gz) = 63d0a412b9e8578724c37ef8936704c8b985f6cb
-RMD160 (onig-5.9.2.tar.gz) = 87345a5db8d2d72522d2ba5bbda11ea20ffe80ec
-SHA512 (onig-5.9.2.tar.gz) = fedc9ed663e9970c1f44647431085093f792af1273d5fd25713545e6770652f959a78fb059e44ec348f201f40b2aaa9ef8d081721842f4fa7c486def2a73a8e7
-Size (onig-5.9.2.tar.gz) = 539739 bytes
+BLAKE2s (onig-6.9.10.tar.gz) = dd99b25b0d14e4ce7372f8a2f9ef9caf82ac5686545fe55820a3bed29d71f650
+SHA512 (onig-6.9.10.tar.gz) = f7cf33008ca0181322fb8efc8e6bb67a1f81677095a33d88134781b804e6a9fbf675f05789d762fdd3d9f0171f8dc4c2e960c2b6a09ddd03bfd35a5ab0920317
+Size (onig-6.9.10.tar.gz) = 979159 bytes

@@ -1,4 +1,4 @@
-# $NetBSD: Makefile.common,v 1.15 2016/02/26 09:41:05 jperkin Exp $
+# $NetBSD: Makefile.common,v 1.19 2024/02/12 17:24:07 hans Exp $
 #
 # used by mail/courier-mta/Makefile.common
 
@@ -16,14 +16,13 @@ PKG_GROUPS_VARS+=	COURIER_GROUP
 PKG_USERS_VARS+=	COURIER_USER
 
 GNU_CONFIGURE=		yes
-CONFIGURE_ARGS+=	--with-mailuser=${COURIER_USER}
-CONFIGURE_ARGS+=	--with-mailgroup=${COURIER_GROUP}
-
-CONFIGURE_ARGS.SunOS+=	--with-waitfunc=wait3
 
 .include "../../mk/bsd.prefs.mk"
 
-.if ${OPSYS} == "OpenBSD"
-BUILDLINK_DEPMETHOD.libiconv?=  build
-.include "../../converters/libiconv/buildlink3.mk"
+.if ${PKGPATH} != mail/courier-imap
+CONFIGURE_ARGS+=	--with-mailuser=${COURIER_USER}
+CONFIGURE_ARGS+=	--with-mailgroup=${COURIER_GROUP}
 .endif
+
+CPPFLAGS.SunOS+=	-D_POSIX_PTHREAD_SEMANTICS
+BUILDLINK_TRANSFORM.SunOS+=	rm:-Wl,--enable-new-dtags

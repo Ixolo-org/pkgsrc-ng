@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.11 2016/06/08 19:23:20 wiz Exp $
+# $NetBSD: Makefile,v 1.24 2026/07/16 19:03:02 wiz Exp $
 #
 
-DISTNAME=	Object-Declare-0.23
+DISTNAME=	Object-Declare-0.25
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	1
+PKGREVISION=	5
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Object/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Object-Declare/
+HOMEPAGE=	https://metacpan.org/release/Object-Declare
 COMMENT=	Perl 5 module providing declarative object constructor
 LICENSE=	mit
 

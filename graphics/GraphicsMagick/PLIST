@@ -1,4 +1,4 @@
-@comment $NetBSD: PLIST,v 1.24 2016/09/07 06:29:31 wiz Exp $
+@comment $NetBSD: PLIST,v 1.37 2026/06/29 12:02:13 adam Exp $
 bin/GraphicsMagick++-config
 bin/GraphicsMagick-config
 bin/GraphicsMagickWand-config
@@ -41,6 +41,7 @@ include/GraphicsMagick/magick/describe.h
 include/GraphicsMagick/magick/draw.h
 include/GraphicsMagick/magick/effect.h
 include/GraphicsMagick/magick/enhance.h
+include/GraphicsMagick/magick/enum_strings.h
 include/GraphicsMagick/magick/error.h
 include/GraphicsMagick/magick/forward.h
 include/GraphicsMagick/magick/fx.h
@@ -88,11 +89,14 @@ include/GraphicsMagick/wand/wand_symbols.h
 lib/${PKGNAME}/config/delegates.mgk
 lib/${PKGNAME}/config/type-ghostscript.mgk
 lib/${PKGNAME}/config/type-solaris.mgk
+lib/${PKGNAME}/config/type-urw-base35-otf.mgk
 lib/${PKGNAME}/config/type-windows.mgk
 lib/${PKGNAME}/config/type.mgk
+lib/${PKGNAME}/modules-Q8/coders/aai.la
 lib/${PKGNAME}/modules-Q8/coders/art.la
 lib/${PKGNAME}/modules-Q8/coders/avs.la
 lib/${PKGNAME}/modules-Q8/coders/bmp.la
+lib/${PKGNAME}/modules-Q8/coders/braille.la
 lib/${PKGNAME}/modules-Q8/coders/cals.la
 lib/${PKGNAME}/modules-Q8/coders/caption.la
 lib/${PKGNAME}/modules-Q8/coders/cineon.la
@@ -105,9 +109,11 @@ lib/${PKGNAME}/modules-Q8/coders/dpx.la
 lib/${PKGNAME}/modules-Q8/coders/ept.la
 lib/${PKGNAME}/modules-Q8/coders/fax.la
 lib/${PKGNAME}/modules-Q8/coders/fits.la
+${PLIST.fpx}lib/${PKGNAME}/modules-Q8/coders/fpx.la
 lib/${PKGNAME}/modules-Q8/coders/gif.la
 lib/${PKGNAME}/modules-Q8/coders/gradient.la
 lib/${PKGNAME}/modules-Q8/coders/gray.la
+${PLIST.heif}lib/${PKGNAME}/modules-Q8/coders/heif.la
 lib/${PKGNAME}/modules-Q8/coders/histogram.la
 lib/${PKGNAME}/modules-Q8/coders/hrz.la
 lib/${PKGNAME}/modules-Q8/coders/html.la
@@ -217,6 +223,13 @@ share/doc/GraphicsMagick/ChangeLog.2012
 share/doc/GraphicsMagick/ChangeLog.2013
 share/doc/GraphicsMagick/ChangeLog.2014
 share/doc/GraphicsMagick/ChangeLog.2015
+share/doc/GraphicsMagick/ChangeLog.2016
+share/doc/GraphicsMagick/ChangeLog.2017
+share/doc/GraphicsMagick/ChangeLog.2018
+share/doc/GraphicsMagick/ChangeLog.2019
+share/doc/GraphicsMagick/ChangeLog.2020
+share/doc/GraphicsMagick/ChangeLog.2021
+share/doc/GraphicsMagick/ChangeLog.2022
 share/doc/GraphicsMagick/Copyright.txt
 share/doc/GraphicsMagick/NEWS.txt
 share/doc/GraphicsMagick/www/ChangeLog-2001.html
@@ -234,7 +247,17 @@ share/doc/GraphicsMagick/www/ChangeLog-2012.html
 share/doc/GraphicsMagick/www/ChangeLog-2013.html
 share/doc/GraphicsMagick/www/ChangeLog-2014.html
 share/doc/GraphicsMagick/www/ChangeLog-2015.html
-share/doc/GraphicsMagick/www/Changelog.html
+share/doc/GraphicsMagick/www/ChangeLog-2016.html
+share/doc/GraphicsMagick/www/ChangeLog-2017.html
+share/doc/GraphicsMagick/www/ChangeLog-2018.html
+share/doc/GraphicsMagick/www/ChangeLog-2019.html
+share/doc/GraphicsMagick/www/ChangeLog-2020.html
+share/doc/GraphicsMagick/www/ChangeLog-2021.html
+share/doc/GraphicsMagick/www/ChangeLog-2022.html
+share/doc/GraphicsMagick/www/ChangeLog-2023.html
+share/doc/GraphicsMagick/www/ChangeLog-2024.html
+share/doc/GraphicsMagick/www/ChangeLog-2025.html
+share/doc/GraphicsMagick/www/ChangeLog.html
 share/doc/GraphicsMagick/www/Changes.html
 share/doc/GraphicsMagick/www/Copyright.html
 share/doc/GraphicsMagick/www/FAQ.html
@@ -302,6 +325,7 @@ share/doc/GraphicsMagick/www/api/hclut.html
 share/doc/GraphicsMagick/www/api/image.html
 share/doc/GraphicsMagick/www/api/import.html
 share/doc/GraphicsMagick/www/api/list.html
+share/doc/GraphicsMagick/www/api/log.html
 share/doc/GraphicsMagick/www/api/magick.html
 share/doc/GraphicsMagick/www/api/memory.html
 share/doc/GraphicsMagick/www/api/monitor.html
@@ -369,6 +393,7 @@ share/doc/GraphicsMagick/www/quantize.html
 share/doc/GraphicsMagick/www/reference.html
 share/doc/GraphicsMagick/www/security.html
 share/doc/GraphicsMagick/www/smile.c
+share/doc/GraphicsMagick/www/thanks.html
 share/doc/GraphicsMagick/www/time.html
 share/doc/GraphicsMagick/www/tools.html
 share/doc/GraphicsMagick/www/utilities.html

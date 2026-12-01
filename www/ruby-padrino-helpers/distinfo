@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.9 2016/03/15 16:41:50 taca Exp $
+$NetBSD: distinfo,v 1.23 2026/03/29 13:33:16 taca Exp $
 
-SHA1 (padrino-helpers-0.13.1.gem) = 21aa4d632d5b2ccec6e2d20f44c0c09bed92088b
-RMD160 (padrino-helpers-0.13.1.gem) = 685a6376f3aec0c296fdfbb764062ad5a2b22b40
-SHA512 (padrino-helpers-0.13.1.gem) = 1a614c81de6b6d034839d2a768359d0810028d060e8b2dfe403f569ff9dafa2e8437f573a00f62c785ea3e568610a68871b5c39090f668b8ce542ff0ef0a683b
-Size (padrino-helpers-0.13.1.gem) = 85504 bytes
+BLAKE2s (padrino-helpers-0.16.1.gem) = cb9ba29b44f4a837ab3c7417dd1db8f0f82a98dbdfb68530551ab09b31d49245
+SHA512 (padrino-helpers-0.16.1.gem) = 581113d41d55b36b12194e449fd91a69e174265ad51aeeaaee9db09eaf305e41a10d0ef899880f6e747a57a2ee06949908276bb15176433352ea0f12c95b5c1f
+Size (padrino-helpers-0.16.1.gem) = 88064 bytes

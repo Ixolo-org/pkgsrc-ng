@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.13 2016/08/03 10:23:15 adam Exp $
-#
+# $NetBSD: Makefile,v 1.47 2026/09/02 19:03:56 wiz Exp $
 
 DISTNAME=	icinga-1.9.4
 PKGNAME=	${DISTNAME:S/-/-base-/}
-PKGREVISION=	6
+PKGREVISION=	37
 CATEGORIES=	net sysutils
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=icinga/}
 
 MAINTAINER=	ryoon@NetBSD.org
-HOMEPAGE=	https://www.icinga.org/
+HOMEPAGE=	https://icinga.com/
 COMMENT=	Enterprise grade open source monitoring system
 LICENSE=	gnu-gpl-v2
 
@@ -59,24 +58,24 @@ EGFILES+=		objects/printer.cfg objects/switch.cfg
 EGFILES+=		objects/templates.cfg objects/timeperiods.cfg
 EGFILES+=		objects/windows.cfg resource.cfg
 
-INSTALLATION_DIRS+=	${PKG_SYSCONFDIR}/objects
-INSTALLATION_DIRS+=	${PKG_SYSCONFDIR}/modules
-INSTALLATION_DIRS+=	${PKG_SYSCONFDIR}/conf.d
+OWN_DIRS+=		${PKG_SYSCONFDIR}/objects
+OWN_DIRS+=		${PKG_SYSCONFDIR}/modules
+OWN_DIRS+=		${PKG_SYSCONFDIR}/conf.d
 
 .for files in ${EGFILES}
 CONF_FILES+=		${EGDIR}/${files} ${PKG_SYSCONFDIR}/${files}
 .endfor
 CONF_FILES+=		${EGDIR}/icinga.conf ${PKG_SYSCONFDIR}/icinga.conf
 
-OWN_DIRS_PERMS+=${ICINGADIR} ${ICINGA_USER} ${ICINGA_GROUP} 0775
-OWN_DIRS_PERMS+=${ICINGADIR}/archives ${ICINGA_USER} ${ICINGA_GROUP} 0775
-OWN_DIRS_PERMS+=${ICINGADIR}/rw ${ICINGA_USER} ${ICINGACMD_GROUP} 0775
-OWN_DIRS_PERMS+=${ICINGADIR}/checkresults ${ICINGA_USER} ${ICINGACMD_GROUP} 0775
+OWN_DIRS_PERMS+=	${ICINGADIR} ${ICINGA_USER} ${ICINGA_GROUP} 0775
+OWN_DIRS_PERMS+=	${ICINGADIR}/archives ${ICINGA_USER} ${ICINGA_GROUP} 0775
+OWN_DIRS_PERMS+=	${ICINGADIR}/rw ${ICINGA_USER} ${ICINGACMD_GROUP} 0775
+OWN_DIRS_PERMS+=	${ICINGADIR}/checkresults ${ICINGA_USER} ${ICINGACMD_GROUP} 0775
 
 SUBST_CLASSES+=		files
 SUBST_STAGE.files=	post-build
 SUBST_FILES.files=	icinga.conf.dist
-SUBST_SED.files=	-e "s|@PREFIX@|${PREFIX}|g"
+SUBST_VARS.files=	PREFIX
 SUBST_MESSAGE.files=	Fixing configuration files.
 
 pre-build:

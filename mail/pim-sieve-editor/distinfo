@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2026/09/06 11:02:56 markd Exp $
+
+BLAKE2s (pim-sieve-editor-26.08.0.tar.xz) = 87c07e77f8d8f6da4ad13295d32c224c8f3bb1fa389e2d2ce979264c723c9211
+SHA512 (pim-sieve-editor-26.08.0.tar.xz) = de03fe2cd0ed8e471df36f2b5e6ed5250fce33e1575fc461e012e62e65982af265ad14ccb0df52a41dba6ad0399a91df8240db178f837f04bd8435996e5e2442
+Size (pim-sieve-editor-26.08.0.tar.xz) = 490444 bytes

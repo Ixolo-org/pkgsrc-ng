@@ -1,0 +1,23 @@
+@comment $NetBSD: PLIST,v 1.7 2025/04/28 09:02:35 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/entry_points.txt
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE.txt
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/certbot_dns_rfc2136/__init__.py
+${PYSITELIB}/certbot_dns_rfc2136/__init__.pyc
+${PYSITELIB}/certbot_dns_rfc2136/__init__.pyo
+${PYSITELIB}/certbot_dns_rfc2136/_internal/__init__.py
+${PYSITELIB}/certbot_dns_rfc2136/_internal/__init__.pyc
+${PYSITELIB}/certbot_dns_rfc2136/_internal/__init__.pyo
+${PYSITELIB}/certbot_dns_rfc2136/_internal/dns_rfc2136.py
+${PYSITELIB}/certbot_dns_rfc2136/_internal/dns_rfc2136.pyc
+${PYSITELIB}/certbot_dns_rfc2136/_internal/dns_rfc2136.pyo
+${PYSITELIB}/certbot_dns_rfc2136/_internal/tests/__init__.py
+${PYSITELIB}/certbot_dns_rfc2136/_internal/tests/__init__.pyc
+${PYSITELIB}/certbot_dns_rfc2136/_internal/tests/__init__.pyo
+${PYSITELIB}/certbot_dns_rfc2136/_internal/tests/dns_rfc2136_test.py
+${PYSITELIB}/certbot_dns_rfc2136/_internal/tests/dns_rfc2136_test.pyc
+${PYSITELIB}/certbot_dns_rfc2136/_internal/tests/dns_rfc2136_test.pyo
+${PYSITELIB}/certbot_dns_rfc2136/py.typed

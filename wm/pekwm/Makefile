@@ -1,31 +1,27 @@
-# $NetBSD: Makefile,v 1.53 2015/03/15 19:51:05 tnn Exp $
+# $NetBSD: Makefile,v 1.79 2026/09/02 19:04:54 wiz Exp $
 
-DISTNAME=	pekwm-0.1.17
+DISTNAME=	pekwm-0.4.4
+PKGREVISION=	1
 CATEGORIES=	wm
-MASTER_SITES=	http://www.pekwm.org/projects/pekwm/files/
-EXTRACT_SUFX=	.tar.bz2
+MASTER_SITES=	https://www.pekwm.se/pekwm/uv/
 
 MAINTAINER=	gls@NetBSD.org
-HOMEPAGE=	http://www.pekwm.org/
-COMMENT=	Window manager based on aewm++
+HOMEPAGE=	https://www.pekwm.se/
+COMMENT=	Light, unobtrusive, and configurable window manager
 LICENSE=	gnu-gpl-v2
 
-GNU_CONFIGURE=	yes
-USE_TOOLS+=	gmake pkg-config
+# src/lib/Md5.cc:267:19: error: 'UINT32_MAX' was not declared in this scope; did you mean 'UINT_MAX'?
+CFLAGS+=	-D__STDC_LIMIT_MACROS
+USE_TOOLS+=	pkg-config
 USE_LANGUAGES=	c c++
 
-CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFBASEDIR}
-
-PKG_SYSCONFSUBDIR=	pekwm
-
-EGDIR=			${PREFIX}/share/examples/pekwm
-CONF_FILES=
-.for f in autoproperties config keys menu mouse start vars
-CONF_FILES+=		${EGDIR}/${f} ${PKG_SYSCONFDIR}/${f}
-.endfor
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_INSTALL_SYSCONFDIR=${PREFIX}/share/examples
+CMAKE_CONFIGURE_ARGS+=	-DAWK=${AWK}
+CMAKE_CONFIGURE_ARGS+=	-DSED=${SED}
+CMAKE_CONFIGURE_ARGS+=	-DSH=${SH}
+CMAKE_ARG_PATH=		${WRKSRC}
 
 .include "../../mk/jpeg.buildlink3.mk"
-.include "../../converters/libiconv/buildlink3.mk"
 .include "../../graphics/png/buildlink3.mk"
 .include "../../x11/libSM/buildlink3.mk"
 .include "../../x11/libXext/buildlink3.mk"
@@ -33,4 +29,9 @@ CONF_FILES+=		${EGDIR}/${f} ${PKG_SYSCONFDIR}/${f}
 .include "../../x11/libXft/buildlink3.mk"
 .include "../../x11/libXpm/buildlink3.mk"
 .include "../../x11/libXrandr/buildlink3.mk"
+.include "../../graphics/freetype2/buildlink3.mk"
+BUILDLINK_API_DEPENDS.cairo+=	cairo>=1.18
+.include "../../graphics/cairo/buildlink3.mk"
+.include "../../devel/pango/buildlink3.mk"
+.include "../../devel/cmake/build.mk"
 .include "../../mk/bsd.pkg.mk"

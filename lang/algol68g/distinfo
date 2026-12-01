@@ -1,6 +1,7 @@
-$NetBSD: distinfo,v 1.8 2016/09/12 16:05:17 maya Exp $
+$NetBSD: distinfo,v 1.21 2026/06/04 16:19:10 rhialto Exp $
 
-SHA1 (algol68g-2.8.3.tar.gz) = 9136fc860044b39fe0ae504564c0338bb7f31bb1
-RMD160 (algol68g-2.8.3.tar.gz) = 55c20ab06f787ebbbf400bbdb74a8e6fcd1aac4d
-SHA512 (algol68g-2.8.3.tar.gz) = bd5b1b7a06d16aa68bb64f7a114e137be0bc18c2e8005d42393e24c8401e55b0210fd8be37fb65336a2171691f20a3d9fccf249df8fc438164e22d9d7aac2943
-Size (algol68g-2.8.3.tar.gz) = 701397 bytes
+BLAKE2s (algol68g-3.12.2.tar.gz) = 52091106e433ebefb3f79d16f6feb7120d52c7bb52b1c30650a14882ef6a106c
+SHA512 (algol68g-3.12.2.tar.gz) = b43130cb8315bd6c12a7b2e91082ee297c84bd4bb52d41b4340990ce63cbb38c7395cb90d58cc2d1595c696602237fb9ec0ab8ce6cbe5097d4c17d45c45942ed
+Size (algol68g-3.12.2.tar.gz) = 681251 bytes
+SHA1 (patch-configure) = 094939dd6908ac3c5df0caf418150ccfdc7e2b33
+SHA1 (patch-src_a68g_a68g-options.c) = 99fbd8619ab7aeedb1970dd18c6b25260f1853a1

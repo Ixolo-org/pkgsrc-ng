@@ -1,0 +1,18 @@
+@comment $NetBSD: PLIST,v 1.3 2025/04/12 10:59:19 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/entry_points.txt
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE.txt
+${PYSITELIB}/${WHEEL_INFODIR}/namespace_packages.txt
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/flufl.testing-0.8-py${PYVERSSUFFIX}-nspkg.pth
+${PYSITELIB}/flufl/testing/__init__.py
+${PYSITELIB}/flufl/testing/__init__.pyc
+${PYSITELIB}/flufl/testing/__init__.pyo
+${PYSITELIB}/flufl/testing/imports.py
+${PYSITELIB}/flufl/testing/imports.pyc
+${PYSITELIB}/flufl/testing/imports.pyo
+${PYSITELIB}/flufl/testing/nose.py
+${PYSITELIB}/flufl/testing/nose.pyc
+${PYSITELIB}/flufl/testing/nose.pyo

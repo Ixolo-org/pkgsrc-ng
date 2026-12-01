@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.49 2026/07/03 22:07:19 js Exp $
+
+BLAKE2s (objfw-1.5.7.tar.gz) = 3370c1b3dbc9318866a3392aaaabbddbd123de7440a7639034628ea85bf0d1a1
+SHA512 (objfw-1.5.7.tar.gz) = b6dbcaa2f2e3e5c2a71fceb31060c2bc328c9a628ae1423d44370698f5f147ce8a0a8bdcc1cc5bfb4907eb971a3a7cfbf1ed9a2461739e1c1aca2325e1ded81e
+Size (objfw-1.5.7.tar.gz) = 1034864 bytes

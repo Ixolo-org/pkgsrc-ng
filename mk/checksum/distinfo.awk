@@ -1,6 +1,6 @@
 #!/usr/bin/awk -f
 #
-# $NetBSD: distinfo.awk,v 1.4 2007/08/16 16:29:27 jlam Exp $
+# $NetBSD: distinfo.awk,v 1.7 2026/01/11 16:12:49 wiz Exp $
 #
 # Copyright (c) 2007 The NetBSD Foundation, Inc.
 # All rights reserved.
@@ -16,13 +16,6 @@
 # 2. Redistributions in binary form must reproduce the above copyright
 #    notice, this list of conditions and the following disclaimer in the
 #    documentation and/or other materials provided with the distribution.
-# 3. All advertising materials mentioning features or use of this software
-#    must display the following acknowledgement:
-#        This product includes software developed by the NetBSD
-#        Foundation, Inc. and its contributors.
-# 4. Neither the name of The NetBSD Foundation nor the names of its
-#    contributors may be used to endorse or promote products derived
-#    from this software without specific prior written permission.
 #
 # THIS SOFTWARE IS PROVIDED BY THE NETBSD FOUNDATION, INC. AND CONTRIBUTORS
 # ``AS IS'' AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED
@@ -57,7 +50,7 @@
 #
 #	For example:
 #
-#	$NetBSD: distinfo.awk,v 1.4 2007/08/16 16:29:27 jlam Exp $
+#	$NetBSD: distinfo.awk,v 1.7 2026/01/11 16:12:49 wiz Exp $
 #
 #	SHA1 (make-3.81.tar.gz) = cd4fa5a3184176492bf0799593a8f250a728210c
 #	RMD160 (make-3.81.tar.gz) = a713a72875cb9a29568677c98022465c6f55cbbf
@@ -95,6 +88,9 @@
 #			the generated distinfo information matches the
 #			contents of the existing distinfo file, or
 #			non-zero otherwise.
+#
+#	-I input	Read the list of distfiles from 'input' instead
+#			of the command line.
 #
 #	-i ignorefile	Generate distinfo information to ignore checksum
 #			verification for ignorefile.  If this option is
@@ -225,6 +221,12 @@ function parse_options(		option) {
 		} else if (option == "-f") {
 			distinfo = ARGV[ARGSTART + 1]
 			ARGSTART += 2
+		} else if (option == "-I") {
+		    while (getline < ARGV[ARGSTART + 1]) {
+			distfiles[D++] = $0
+			cksumfiles[$0] = 1
+		    }
+		    ARGSTART += 2
 		} else if (option == "-i") {
 			distfiles[D++] = ARGV[ARGSTART + 1]
 			ignorefiles[ARGV[ARGSTART + 1]] = 1
@@ -238,7 +240,7 @@ function parse_options(		option) {
 		} else if (match(option, /^-.*/) != 0) {
 			option = substr(option, RSTART + 1, RLENGTH)
 			print self ": unknown option -- " option > "/dev/stderr"
-			print "usage: " self " -- [-a alg] [-c file] [-d distdir] [-f distinfo] [-i ignore] [-p alg] [patch ...]" > "/dev/stderr"
+			print "usage: " self " -- [-a alg] [-c file] [-d distdir] [-f distinfo] [-I inputfile] [-i ignore] [-p alg] [patch ...]" > "/dev/stderr"
 			exit 1
 		} else {
 			break
@@ -280,7 +282,7 @@ function header() {
 ###
 function is_patch(file) {
 	if (file ~ /^patch-local-|[.]orig$|[.]rej$|~$/) return 0
-	if (file ~ /^patch-|^emul-.*-patch-/) return 1
+	if (file ~ /^patch-/) return 1
 	return 0
 }
 

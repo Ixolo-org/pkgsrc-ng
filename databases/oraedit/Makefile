@@ -1,7 +1,7 @@
-# $NetBSD: Makefile,v 1.24 2014/05/17 16:10:42 wiz Exp $
+# $NetBSD: Makefile,v 1.29 2023/08/14 05:24:00 wiz Exp $
 
 DISTNAME=	oraedit-0.1.4
-PKGREVISION=	5
+PKGREVISION=	9
 CATEGORIES=	databases
 MASTER_SITES=	${MASTER_SITE_BACKUP}
 EXTRACT_SUFX=	.tar.bz2
@@ -11,7 +11,7 @@ COMMENT=	Editor of PL/SQL source stored in Oracle database
 
 NO_BUILD=	yes
 
-REPLACE_PYTHON=	oraedit
+REPLACE_PYTHON=		oraedit
 INSTALLATION_DIRS=	bin
 
 do-configure:;

@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.14 2016/06/08 19:24:15 wiz Exp $
+# $NetBSD: Makefile,v 1.25 2026/07/16 19:04:34 wiz Exp $
 #
 
 DISTNAME=	RadiusPerl-0.22
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	2
+PKGREVISION=	12
 CATEGORIES=	net
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Authen/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/RadiusPerl/
+HOMEPAGE=	https://metacpan.org/release/RadiusPerl
 COMMENT=	Provide simple Radius client facilities
 LICENSE=	artistic-2.0
 

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 01:59:49 agc Exp $
+$NetBSD: distinfo,v 1.6 2023/07/04 07:00:33 wen Exp $
 
-SHA1 (Syntax-SourceHighlight-1.1.2.tar.gz) = ae267ae577e13e6fb48f5ccfed859849f94e0f20
-RMD160 (Syntax-SourceHighlight-1.1.2.tar.gz) = 4084e2939d6f6643fb4fe5d5b0510dba3a4d8455
-SHA512 (Syntax-SourceHighlight-1.1.2.tar.gz) = f42771d789750d4ecc4269290e302d7113a6f3a0d6514bc3cc7ea9213a9008b84d09b34dea01f4efa3a85fa8b7144ac3d46540572725495a00a522bd2841a0b2
-Size (Syntax-SourceHighlight-1.1.2.tar.gz) = 31459 bytes
+BLAKE2s (Syntax-SourceHighlight-2.1.3.tar.gz) = 0299a75babeea88e0c85d14c208174a47dab5e9dd5a75c90299bdfabc474c874
+SHA512 (Syntax-SourceHighlight-2.1.3.tar.gz) = 098ab272798d51379ef2b537311dd5b069e67e3d4232c011ca35e05f6af571dd9881baf167999b06053f6c52185da7f01347d8abb6b8cbb28e58b3bb7ffb9745
+Size (Syntax-SourceHighlight-2.1.3.tar.gz) = 17840 bytes

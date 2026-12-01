@@ -1,8 +1,9 @@
-# $NetBSD: Makefile,v 1.3 2016/04/02 08:26:49 jperkin Exp $
+# $NetBSD: Makefile,v 1.9 2023/10/23 06:37:50 wiz Exp $
 
-GCLOUDVER=	96.0.0
+GCLOUDVER=	319.0.0
 DISTNAME=	google-cloud-sdk-${GCLOUDVER}-linux-x86
 PKGNAME=	${PYPKGPREFIX}-google-cloud-sdk-${GCLOUDVER}
+PKGREVISION=	2
 CATEGORIES=	net
 MASTER_SITES=	https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/
 
@@ -23,6 +24,12 @@ REPLACE_PYTHON+=	bin/bootstrapping/*
 PLIST_SUBST+=		PYPKGPREFIX=${PYPKGPREFIX}
 MESSAGE_SUBST+=		PYPKGPREFIX=${PYPKGPREFIX}
 
+SUBST_CLASSES+=		python
+SUBST_STAGE.python=	pre-configure
+SUBST_MESSAGE.python=	Replacing hard coded python executable name
+SUBST_FILES.python+=	bin/*
+SUBST_SED.python=	-e "s,CLOUDSDK_PYTHON=.*,CLOUDSDK_PYTHON=${PYTHONBIN},"
+
 INSTALLATION_DIRS=	${PKGBASE}
 
 do-install:
@@ -36,5 +43,6 @@ do-install:
 		${FIND} . -type f \! -name '*.orig' -print | \
 		pax -rw -pmp ${DESTDIR}${PREFIX}/${PKGBASE}
 
+.include "../../lang/python/batteries-included.mk"
 .include "../../lang/python/application.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,19 +1,20 @@
-# $NetBSD: Makefile,v 1.33 2015/04/14 02:23:29 mef Exp $
+# $NetBSD: Makefile,v 1.46 2026/09/12 14:31:49 wiz Exp $
 
-DISTNAME=	apel-10.8
+DISTNAME=	apel-10.8.0.20201107
 PKGNAME=	${EMACS_PKGNAME_PREFIX}${DISTNAME}
 PKGREVISION=	2
 CATEGORIES=	devel
-MASTER_SITES=	http://kanji.zinbun.kyoto-u.ac.jp/~tomo/lemi/dist/apel/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=wanderlust/}
+GITHUB_PROJECT=	apel
+GITHUB_TAG=	4e3269b6e702db2dba48cf560563ac883e81e3bf
 
 MAINTAINER=	uebayasi@NetBSD.org
 HOMEPAGE=	http://git.chise.org/elisp/apel/
 COMMENT=	Portable Emacs library
 LICENSE=	gnu-gpl-v2 OR gnu-gpl-v3
 
-INSTALLATION_DIRS+=	${DOCDIR} \
-			${EMACS_LISPPREFIX:C|^${PREFIX}/||}/apel \
-			${EMACS_LISPPREFIX:C|^${PREFIX}/||}/emu
+INSTALLATION_DIRS+=	${EMACS_LISPPREFIX:C|^${PREFIX}/||}/apel
+INSTALLATION_DIRS+=	${EMACS_LISPPREFIX:C|^${PREFIX}/||}/emu
 
 PLIST_SRC=	${PKGDIR}/PLIST.${EMACS_FLAVOR}
 BUILD_TARGET=	${BUILD_TARGET.${EMACS_FLAVOR}}
@@ -24,8 +25,10 @@ MAKE_FLAGS+=	VERSION_SPECIFIC_LISPDIR=${EMACS_LISPPREFIX:Q}
 MAKE_FLAGS+=	${MAKE_FLAGS.${EMACS_FLAVOR}}
 
 # apel is included in xemacs-packages
-EMACS_VERSIONS_ACCEPTED=emacs25 emacs24 emacs24nox emacs23 emacs23nox emacs22 emacs22nox \
-			emacs21 emacs21nox emacs20
+EMACS_VERSIONS_INCOMPATIBLE=	emacs20
+EMACS_VERSIONS_ACCEPTED+=	emacs29 emacs29nox
+EMACS_VERSIONS_ACCEPTED+=	emacs30 emacs30nox
+EMACS_VERSIONS_ACCEPTED+=	emacs31 emacs31nox
 
 BUILD_TARGET.emacs=	elc
 BUILD_TARGET.xemacs=	package
@@ -38,7 +41,7 @@ MAKE_FLAGS.xemacs=	PACKAGEDIR=${EMACS_LISPPREFIX:C|/lisp$||}
 
 PLIST_VARS+=	emacs23 emacs19
 .if empty(EMACS_TYPE:Mxemacs)
-.  if !empty(EMACS_TYPE:Memacs2[3-9]*)
+.  if !empty(EMACS_TYPE:Memacs2[3-9]*) || !empty(EMACS_TYPE:Memacs3[0-9]*)
 PLIST.emacs23=	yes
 .  else
 PLIST.emacs19=	yes

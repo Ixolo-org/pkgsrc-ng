@@ -1,14 +1,18 @@
-# $NetBSD: Makefile,v 1.12 2016/01/10 11:49:10 szptvlfn Exp $
+# $NetBSD: Makefile,v 1.31 2025/08/13 11:07:16 pho Exp $
 
-DISTNAME=	scientific-0.3.3.5
-PKGREVISION=	4
+DISTNAME=	scientific-0.3.8.0
+PKGREVISION=	3
 CATEGORIES=	math
 
 MAINTAINER=	szptvlfn@NetBSD.org
 COMMENT=	Numbers represented using scientific notation
 LICENSE=	modified-bsd
 
-.include "../../mk/haskell.mk"
+HASKELL_UNRESTRICT_DEPENDENCIES+=	\
+	hashable
+
 .include "../../devel/hs-hashable/buildlink3.mk"
-.include "../../devel/hs-text/buildlink3.mk"
+.include "../../math/hs-integer-logarithms/buildlink3.mk"
+.include "../../devel/hs-primitive/buildlink3.mk"
+.include "../../mk/haskell.mk"
 .include "../../mk/bsd.pkg.mk"

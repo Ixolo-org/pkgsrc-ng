@@ -1,18 +1,25 @@
-# $NetBSD: Makefile,v 1.2 2015/11/07 19:04:09 wiz Exp $
+# $NetBSD: Makefile,v 1.35 2026/09/13 12:56:50 wiz Exp $
 
-DISTNAME=	PyJWT-1.4.0
-PKGNAME=	${PYPKGPREFIX}-${DISTNAME:S/Py//}
+DISTNAME=	pyjwt-2.14.0
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME:S/pyjwt/JWT/}
 CATEGORIES=	textproc python
 MASTER_SITES=	${MASTER_SITE_PYPI:=P/PyJWT/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://github.com/jpadilla/pyjwt
+HOMEPAGE=	https://github.com/jpadilla/pyjwt
 COMMENT=	JSON Web Token implementation in Python
 LICENSE=	mit
 
-DEPENDS+=	${PYPKGPREFIX}-cryptography-[0-9]*:../../security/py-cryptography
-BUILD_DEPENDS+=	${PYPKGPREFIX}-test-cov-[0-9]*:../../devel/py-test-cov
-BUILD_DEPENDS+=	${PYPKGPREFIX}-test-runner-[0-9]*:../../devel/py-test-runner
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
 
-.include "../../lang/python/egg.mk"
+USE_LANGUAGES=	# none
+
+.include "../../lang/python/pyversion.mk"
+.if ${PYTHON_VERSION} < 311
+DEPENDS+=	${PYPKGPREFIX}-typing-extensions>=4.0:../../devel/py-typing-extensions
+.endif
+
+PYTHON_VERSIONED_DEPENDENCIES+=	cryptography
+.include "../../lang/python/versioned_dependencies.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

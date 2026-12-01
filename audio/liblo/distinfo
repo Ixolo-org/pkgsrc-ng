@@ -1,7 +1,6 @@
-$NetBSD: distinfo,v 1.1 2016/06/20 08:09:40 kamil Exp $
+$NetBSD: distinfo,v 1.7 2025/12/19 12:46:46 nia Exp $
 
-SHA1 (liblo-0.28.tar.gz) = 949d5f0c9919741c67602514786b9c7366fa001b
-RMD160 (liblo-0.28.tar.gz) = 473806e0ca5d383ee07d657103f43c7f90ff7b15
-SHA512 (liblo-0.28.tar.gz) = 05818218d2d6a7042714b8fa905e7242fb9707795ad53ea27b2a1af3661f0822d25585ce17d286aa269c534ef24e19e377e041bf7fe194c8e47c0046fefcb85f
-Size (liblo-0.28.tar.gz) = 591659 bytes
-SHA1 (patch-ac) = 4bcb0a73efa2739f32b7feb73a71472d4f16a51b
+BLAKE2s (liblo-0.31.tar.gz) = c314f882c6f880b174a27244d4cf79c43c0d8d1772ca85cb9238620fb1468dd7
+SHA512 (liblo-0.31.tar.gz) = 97f9561296c2e53f92db0cfee625687208b490f8bc229b6cffe88b43ca2a8da1ed3217aaa2151245ea483e54ad6c5e92b9cf10a20661766fa6d3bedb5a8cdd01
+Size (liblo-0.31.tar.gz) = 643928 bytes
+SHA1 (patch-src_server.c) = 8f96379976dd1cd85890d668cb100e8959d4902b

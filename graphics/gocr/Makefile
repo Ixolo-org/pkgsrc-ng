@@ -1,11 +1,12 @@
-# $NetBSD: Makefile,v 1.18 2016/07/24 23:59:55 mef Exp $
+# $NetBSD: Makefile,v 1.24 2025/12/24 08:15:33 wiz Exp $
 
 DISTNAME=	gocr-0.48
+PKGREVISION=	4
 CATEGORIES=	graphics
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=jocr/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://sourceforge.net/projects/jocr
+HOMEPAGE=	https://sourceforge.net/projects/jocr/
 COMMENT=	GOCR is a set of OCR tools
 LICENSE=	gnu-gpl-v1
 

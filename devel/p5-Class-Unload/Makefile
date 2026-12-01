@@ -1,17 +1,19 @@
-# $NetBSD: Makefile,v 1.12 2016/06/08 19:22:42 wiz Exp $
+# $NetBSD: Makefile,v 1.26 2026/07/16 19:02:04 wiz Exp $
 
-DISTNAME=	Class-Unload-0.09
+DISTNAME=	Class-Unload-0.12
 PKGNAME=	p5-${DISTNAME}
 PKGREVISION=	1
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Class/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Class-Unload/
+HOMEPAGE=	https://metacpan.org/release/Class-Unload
 COMMENT=	Perl 5 module to unload a class
 LICENSE=	${PERL5_LICENSE}
 
 DEPENDS+=	p5-Class-Inspector-[0-9]*:../../devel/p5-Class-Inspector
+# for make test
+TOOL_DEPENDS+=	p5-Test-Requires-[0-9]*:../../devel/p5-Test-Requires
 
 PERL5_PACKLIST=		auto/Class/Unload/.packlist
 

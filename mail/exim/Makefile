@@ -1,26 +1,38 @@
-# $NetBSD: Makefile,v 1.148 2016/07/09 06:38:29 wiz Exp $
+# $NetBSD: Makefile,v 1.223 2026/09/02 19:03:16 wiz Exp $
 
-DISTNAME=	exim-4.87
-PKGREVISION=	3
+DISTNAME=	exim-4.100
+PKGREVISION=	1
 CATEGORIES=	mail net
-MASTER_SITES=	ftp://ftp.exim.org/pub/exim/exim4/ \
-		http://dl.ambiweb.de/mirrors/ftp.exim.org/exim/exim4/
-EXTRACT_SUFX=	.tar.bz2
+MASTER_SITES=	https://ftp.exim.org/pub/exim/exim4/
+MASTER_SITES+=	https://ftp.exim.org/pub/exim/exim4/fixes/
+MASTER_SITES+=	ftp://ftp.exim.org/pub/exim/exim4/
+MASTER_SITES+=	ftp://ftp.exim.org/pub/exim/exim4/fixes/
+EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	abs@NetBSD.org
-HOMEPAGE=	http://www.exim.org/
+HOMEPAGE=	https://www.exim.org/
 COMMENT=	The Exim mail transfer agent, a replacement for sendmail
 LICENSE=	gnu-gpl-v2
 
 CONFLICTS+=	exim-exiscan-[0-9]*
 
+DEPENDS+=	p5-File-FcntlLock>=0.22:../../sysutils/p5-File-FcntlLock
+
 USE_TOOLS+=	perl:run
+FORCE_C_STD=	gnu99
+
 BUILD_DEFS+=	VARBASE
 
 MAKE_ENV+=	SSLBASE=${SSLBASE:Q}
 MAKE_ENV+=	INST_CHOWN=${CHOWN:Q}
 MAKE_FLAGS+=	FULLECHO=''
 MAKE_JOBS_SAFE=	no
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../mk/bsd.prefs.mk"
 
@@ -54,6 +66,7 @@ SPECIAL_PERMS+=		sbin/${PKGSRC_EXIM_VERSION} ${SETUID_ROOT_PERMS}
 
 # pay attention to CPPFLAGS as well
 CFLAGS+=		${CPPFLAGS}
+LDFLAGS.NetBSD+=	-lexecinfo
 
 PKGSRC_EXIM_VERSION=	${DISTNAME}-1
 SUBST_CLASSES+=		exim
@@ -63,10 +76,12 @@ SUBST_FILES.exim=	scripts/exim_install
 SUBST_VARS.exim=	PKGSRC_EXIM_VERSION
 
 SUBST_CLASSES+=		cflags
-SUBST_STAGE.cflags=	post-patch
-SUBST_MESSAGE.cflags=	Removing hard-coded CFLAGS
+SUBST_STAGE.cflags=	pre-configure
+SUBST_MESSAGE.cflags=	Fixing hard-coded CFLAGS
 SUBST_FILES.cflags=	OS/Makefile-*
-SUBST_SED.cflags=	-e 's,^CFLAGS=.*,,'
+SUBST_SED.cflags=	-e '/^CFLAGS=/d'
+SUBST_SED.cflags+=	-e 's/-D_XOPEN_SOURCE /-D_XOPEN_SOURCE=600 /'
+SUBST_SED.cflags+=	-e 's/-D_XOPEN_SOURCE_EXTENDED=1 //'
 
 INSTALL_ARG=		INSTALL_ARG=-no_chown
 INSTALL_ENV+=		${INSTALL_ARG:Q}
@@ -74,14 +89,13 @@ INSTALL_ENV+=		${INSTALL_ARG:Q}
 .include "options.mk"
 
 post-extract:
+	mv ${WRKSRC}/OS/unsupported/*-* ${WRKSRC}/OS/
 	mkdir ${WRKSRC}/Local
 	cp ${WRKSRC}/src/EDITME ${WRKSRC}/Local/Makefile.pkgsrc
 	cp ${WRKSRC}/exim_monitor/EDITME ${WRKSRC}/Local/eximon.conf.pkgsrc
-	cp ${FILESDIR}/Makefile-DragonFly ${FILESDIR}/os.h-DragonFly \
-		${WRKSRC}/OS/
 
 pre-configure:
-	sed	-e 's:@PREFIX@:${PREFIX}:' \
+	${SED}	-e 's:@PREFIX@:${PREFIX}:' \
 		-e 's:@PKG_SYSCONFDIR@:${PKG_SYSCONFDIR}:' \
 		-e 's:@EXIM_USER@:${EXIM_USER}:' \
 		-e 's:@EXIM_GROUP@:${EXIM_GROUP}:' \
@@ -105,17 +119,17 @@ pre-configure:
 .if !empty(EXIM_MAX_INCLUDE_SIZE)
 	${ECHO} MAX_INCLUDE_SIZE=${EXIM_MAX_INCLUDE_SIZE} >> ${WRKSRC}/Local/Makefile
 .endif
-	sed -e 's:@PREFIX@:${PREFIX}:' \
+	${SED}	-e 's:@PREFIX@:${PREFIX}:' \
 		-e 's:@PKG_SYSCONFDIR@:${PKG_SYSCONFDIR}:' \
 	    < ${WRKSRC}/Local/eximon.conf.pkgsrc \
 	    > ${WRKSRC}/Local/eximon.conf
 
 post-build:
-	sed -e 's:@PREFIX@:${PREFIX}:' \
+	${SED}	-e 's:@PREFIX@:${PREFIX}:' \
 	    ${FILESDIR}/mailer.conf.exim \
 	    > ${WRKDIR}/mailer.conf
 
-INSTALLATION_DIRS+= ${PKGMANDIR}/man8 sbin share/examples/exim share/doc/exim
+INSTALLATION_DIRS+=	${PKGMANDIR}/man8 sbin share/examples/exim share/doc/exim
 
 post-install:
 	${INSTALL_DATA} ${WRKDIR}/mailer.conf ${DESTDIR}${EXAMPLESDIR}
@@ -125,5 +139,5 @@ post-install:
 		${DESTDIR}${PREFIX}/share/doc/exim
 
 .include "../../converters/libiconv/buildlink3.mk"
-.include "../../devel/pcre/buildlink3.mk"
+.include "../../devel/pcre2/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

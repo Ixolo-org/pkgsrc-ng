@@ -1,25 +1,19 @@
-# $NetBSD: Makefile,v 1.9 2015/01/10 20:52:25 wiz Exp $
+# $NetBSD: Makefile,v 1.13 2020/07/02 10:26:16 nia Exp $
 
-DISTNAME=	lua-alt-getopt-0.7.0
+DISTNAME=	lua-alt-getopt-0.8.0
 PKGNAME=	${LUA_PKGPREFIX}-${DISTNAME:S/lua-//}
-PKGREVISION=	3
-CATEGORIES=	devel
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=lua-alt-getopt/} \
-		http://mova.org/~cheusov/pub/lua_alt_getopt/
+CATEGORIES=	devel lua
+MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=lua-alt-getopt/}
 
 MAINTAINER=	cheusov@NetBSD.org
 HOMEPAGE=	https://sourceforge.net/projects/lua-alt-getopt/
 COMMENT=	Lua API for getopt similar to getopt_long(3)
 LICENSE=	mit
 
-USE_BSD_MAKEFILE=	yes
+MAKE_FLAGS=	PCNAME.lua=lua-${LUA_VERSION_MAJOR}.${LUA_VERSION_MINOR}
 
-NO_BUILD=		yes
-NO_CONFIGURE=		yes
+USE_TOOLS+=	pkg-config
 
-INSTALLATION_DIRS+=	${LUA_LDIR}
-
-INSTALL_MAKE_FLAGS+=	LUAMODDIR=${PREFIX}/${LUA_LDIR}
-
+.include "../../devel/mk-configure/mk-c.mk"
 .include "../../lang/lua/module.mk"
 .include "../../mk/bsd.pkg.mk"

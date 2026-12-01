@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.11 2016/02/02 12:44:17 mef Exp $
+$NetBSD: distinfo,v 1.16 2024/08/11 02:29:06 wen Exp $
 
-SHA1 (Apache-Test-1.39.tar.gz) = 1c67ef9cf8255ad2eb97d4797e6880d45ac515d9
-RMD160 (Apache-Test-1.39.tar.gz) = 4c5a12e90748793dd210dd69a33937ce98ec88ec
-SHA512 (Apache-Test-1.39.tar.gz) = 4f10b0ed856d03aff27aa80d9788f0a2f50eac3523cc7ecf74fec2cda4c881fda2ec096ca238539eb8c4aa2caa4daaa192456f34d00ad8012276c1d87fcc3533
-Size (Apache-Test-1.39.tar.gz) = 151240 bytes
+BLAKE2s (Apache-Test-1.43.tar.gz) = 205066f498df4cc319c882bcf3fe1293480fd04078fe0c29ca8b4f546f7374d0
+SHA512 (Apache-Test-1.43.tar.gz) = 910001c1ca01536ec6f364d9fedf2a9a3a38ebbbbab4ec7d43829e1066317168727a50712c5474ae4bcbde53a1eec6f20f052d74c39a63c4f3f5b3202c48c64a
+Size (Apache-Test-1.43.tar.gz) = 153745 bytes

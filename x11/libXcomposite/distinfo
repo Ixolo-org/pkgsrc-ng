@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.8 2015/11/04 03:28:45 agc Exp $
+$NetBSD: distinfo,v 1.13 2026/01/25 23:56:29 wiz Exp $
 
-SHA1 (libXcomposite-0.4.4.tar.bz2) = 75fd0b996e56e12db1d84e9b63549c5c3f2631ca
-RMD160 (libXcomposite-0.4.4.tar.bz2) = eb648bea6e2850ced618e95f1e49bd32b139efe8
-SHA512 (libXcomposite-0.4.4.tar.bz2) = b15f8fdbe4cb7488bdad161d73ef8e59ef603c5af92d7b573110ba136d7d4ce3749aac45972bce87662b0310b67e831cffad72c45c15bfff988b5b555d4c884b
-Size (libXcomposite-0.4.4.tar.bz2) = 283746 bytes
+BLAKE2s (libXcomposite-0.4.7.tar.xz) = 197b3215dafcf8fec2b03cd6aa177f8efd4a93fff633957223fec0d21000dbf7
+SHA512 (libXcomposite-0.4.7.tar.xz) = 24a03e3242f22b113aa6a3f9341858c072730f0f0073a1a7b9d36b982cd5b77223151aad32b61d1a38bbcb9f8ffedaf67b882dcb95f197d80ece9dbc99332c36
+Size (libXcomposite-0.4.7.tar.xz) = 272620 bytes

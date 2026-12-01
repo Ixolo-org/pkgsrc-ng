@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 20:45:16 agc Exp $
+$NetBSD: distinfo,v 1.8 2022/10/12 22:50:41 markd Exp $
 
-SHA1 (tex-quattrocento-31763/quattrocento.doc.tar.xz) = a05f7a6f12e80d196929461f570c4bd23f1b3aa4
-RMD160 (tex-quattrocento-31763/quattrocento.doc.tar.xz) = 0b72f9fdc44ff70143d5cbece96344584604274c
-SHA512 (tex-quattrocento-31763/quattrocento.doc.tar.xz) = bc3598ab8b51c4a18f9a9aeea0f2acd6377a2b35fe335f5a55ef1ddcb33239e69df58673e5fe98a7f781e2b007eadd0acf48687e8bccc3370984902e12cdab20
-Size (tex-quattrocento-31763/quattrocento.doc.tar.xz) = 276832 bytes
+BLAKE2s (quattrocento.doc.r64372.tar.xz) = 1bb6022da7b3bfad3b9134f5073456f4f3590c223734ed299c4d96479d71a7e7
+SHA512 (quattrocento.doc.r64372.tar.xz) = f3881de285a603b1fb11c470f0c16698cdb4a4b165750a2bcc17fd4deaf44d5d94a7af531ddb1135d12556317731639ea779d25663a81bd25b578241ae3fab1d
+Size (quattrocento.doc.r64372.tar.xz) = 147688 bytes

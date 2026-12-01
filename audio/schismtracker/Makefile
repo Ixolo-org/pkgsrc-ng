@@ -1,26 +1,34 @@
-# $NetBSD: Makefile,v 1.1 2015/09/11 12:35:19 wiz Exp $
+# $NetBSD: Makefile,v 1.19 2026/09/02 19:00:59 wiz Exp $
 
-# The upstream distfile (http://schismtracker.org/hg/archive/default.tar.bz2)
-# is a repository snapshot and as such a moving target.
-# Thus it's repackaged (adding a timestamp) and mirrored.
-DISTNAME=	schismtracker-20150911005204
+DISTNAME=	schismtracker-20250307.source
+PKGNAME=	${DISTNAME:S/.source$//}
+PKGREVISION=	3
 CATEGORIES=	audio
-MASTER_SITES=	http://penenen.de/
-EXTRACT_SUFX=	.tgz
+MASTER_SITES=	${MASTER_SITE_GITHUB:=schismtracker/}
+GITHUB_RELEASE=	${PKGVERSION_NOREV}
 
 MAINTAINER=	fstd.lkml@gmail.com
-HOMEPAGE=	http://schismtracker.org/
+HOMEPAGE=	https://schismtracker.org/
 COMMENT=	Clone of the good old Impulse Tracker
 LICENSE=	gnu-gpl-v2
 
-USE_TOOLS+=	aclocal autoheader autoconf automake
-
 MAKE_JOBS_SAFE=	no
 GNU_CONFIGURE=	yes
+USE_TOOLS+=	perl pkg-config
 
-pre-configure:
-	set -e; cd ${WRKSRC}; \
-	aclocal; autoheader; automake -a --foreign -i; autoconf
+WRKSRC=		${WRKDIR}/${PKGNAME_NOREV}
 
-.include "../../devel/SDL/buildlink3.mk"
+# error: 'for' loop initial declarations are only allowed in C99 mode
+FORCE_C_STD=		gnu99
+
+CONFIGURE_ARGS+=	--enable-flac-linking
+CONFIGURE_ARGS+=	--enable-sdl2-linking
+
+PYTHON_FOR_BUILD_ONLY=	tool
+
+.include "options.mk"
+.include "../../audio/flac/buildlink3.mk"
+.include "../../converters/utf8proc/buildlink3.mk"
+.include "../../devel/SDL2/buildlink3.mk"
+.include "../../lang/python/pyversion.mk"
 .include "../../mk/bsd.pkg.mk"

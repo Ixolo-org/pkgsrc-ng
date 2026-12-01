@@ -1,13 +1,11 @@
-# $NetBSD: Makefile,v 1.30 2014/03/01 03:26:12 dholland Exp $
+# $NetBSD: Makefile,v 1.33 2026/02/03 09:01:00 wiz Exp $
 
-DISTNAME=	rc-1.7
-PKGREVISION=	1
+DISTNAME=	rc-1.7.4
 CATEGORIES=	shells plan9
-MASTER_SITES=	http://www-ftp.lip6.fr/pub/unix/shells/rc/
+#MASTER_SITES=	http://static.tobold.org/rc/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://tobold.org/article/rc
-#HOMEPAGE=	http://plan9.bell-labs.com/sys/doc/rc.html
+#HOMEPAGE=	http://tobold.org/article/rc
 COMMENT=	Unix incarnation of the plan9 shell
 
 GNU_CONFIGURE=		yes
@@ -22,7 +20,7 @@ PKG_SUPPORTED_OPTIONS=	readline
 
 .if !empty(PKG_OPTIONS:Mreadline)
 .include "../../devel/readline/buildlink3.mk"
-CONFIGURE_ARGS+=	--with-readline
+CONFIGURE_ARGS+=	--with-edit=readline
 .endif
 
 .include "../../mk/bsd.pkg.mk"

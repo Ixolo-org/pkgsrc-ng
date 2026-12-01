@@ -1,28 +1,24 @@
-# $NetBSD: Makefile,v 1.4 2016/08/03 10:22:59 adam Exp $
+# $NetBSD: Makefile,v 1.31 2026/09/02 19:03:06 wiz Exp $
 
-DISTNAME=	ibus-rime-1.0
-PKGREVISION=	2
+GITHUB_PROJECT=	ibus-rime
+$GITHUB_TAG=	${PKGVERSION_NOREV}
+DISTNAME=	ibus-rime-1.5.0
+PKGREVISION=	7
 CATEGORIES=	inputmethod chinese
-MASTER_SITES=	http://rimeime.googlecode.com/files/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=rime/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://code.google.com/p/rimeime/
-COMMENT=	Rime Input Method Engine for Linux/IBus
+HOMEPAGE=	https://rime.im/
+COMMENT=	Rime Input Method Engine for IBus
 LICENSE=	gnu-gpl-v3
 
-DEPENDS+=	brise>=0.30:../../inputmethod/brise
+DEPENDS+=	rime-luna-pinyin-[0-9]*:../../inputmethod/rime-luna-pinyin
 
-WRKSRC=		${WRKDIR}/ibus-rime
 USE_CMAKE=	yes
 USE_LANGUAGES=	c c++
 USE_TOOLS+=	pkg-config
 
-INSTALLATION_DIRS+=	share/ibus/component lib/ibus-rime share/ibus-rime/icons
-
-do-install:
-	${INSTALL_PROGRAM} ${WRKSRC}/ibus-engine-rime ${DESTDIR}${PREFIX}/lib/ibus-rime/
-	${INSTALL_DATA} ${WRKSRC}/rime.xml ${DESTDIR}${PREFIX}/share/ibus/component/
-	${INSTALL_DATA} ${WRKSRC}/rime.png ${DESTDIR}${PREFIX}/share/ibus-rime/icons/
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_POLICY_VERSION_MINIMUM=3.5
 
 SUBST_CLASSES+=		prefix
 SUBST_STAGE.prefix=	post-configure

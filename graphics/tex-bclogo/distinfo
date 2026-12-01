@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.3 2016/06/16 04:00:46 markd Exp $
+$NetBSD: distinfo,v 1.6 2024/02/03 02:52:23 markd Exp $
 
-SHA1 (tex-bclogo-39364/bclogo.tar.xz) = 5ce5f0c1a191c7e0e962e248be069a164725a7ea
-RMD160 (tex-bclogo-39364/bclogo.tar.xz) = fc80c01cf4ff99e8a8e6c04cdb086a389734b67c
-SHA512 (tex-bclogo-39364/bclogo.tar.xz) = 683d148a102d31f9f03f310c80a5c90636ace449a45a7adbd827a87268c6e642dfb1fb068c36c10c80a0d6d46f1fcbd7f0f7b5ae4263a2e6015221aae5579b26
-Size (tex-bclogo-39364/bclogo.tar.xz) = 239360 bytes
+BLAKE2s (bclogo.r69578.tar.xz) = f424119a15280dee6807160a3c38201552612dc293edffa2a8d74949b2fbeaab
+SHA512 (bclogo.r69578.tar.xz) = d3f060c91f1ec7f8c836e22b21dd735895055873807690c4d8fd3b90652a7f6f1648decc23f66a6d51c4970a27817642ea6e66b74b2affcf5c938c4707568018
+Size (bclogo.r69578.tar.xz) = 239432 bytes

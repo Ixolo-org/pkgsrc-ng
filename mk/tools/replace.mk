@@ -1,4 +1,4 @@
-# $NetBSD: replace.mk,v 1.278 2016/04/08 13:12:33 wiz Exp $
+# $NetBSD: replace.mk,v 1.305 2025/02/18 13:01:28 wiz Exp $
 #
 # Copyright (c) 2005 The NetBSD Foundation, Inc.
 # All rights reserved.
@@ -14,13 +14,6 @@
 # 2. Redistributions in binary form must reproduce the above copyright
 #    notice, this list of conditions and the following disclaimer in the
 #    documentation and/or other materials provided with the distribution.
-# 3. All advertising materials mentioning features or use of this software
-#    must display the following acknowledgement:
-#        This product includes software developed by the NetBSD
-#        Foundation, Inc. and its contributors.
-# 4. Neither the name of The NetBSD Foundation nor the names of its
-#    contributors may be used to endorse or promote products derived
-#    from this software without specific prior written permission.
 #
 # THIS SOFTWARE IS PROVIDED BY THE NETBSD FOUNDATION, INC. AND CONTRIBUTORS
 # ``AS IS'' AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED
@@ -78,10 +71,18 @@
 #
 #	USE_TOOLS+=	perl:run
 #
+# Keywords: USE_TOOLS tool tools
 
 # bison implies "bison-yacc"
 .if !empty(USE_TOOLS:Mbison) || !empty(USE_TOOLS:Mbison\:*)
 USE_TOOLS+=	bison-yacc
+.endif
+
+# flex needs gm4
+.if !empty(USE_TOOLS:Mflex) || !empty(USE_TOOLS:Mflex\:*)
+# flex:run is used in a few packages, none of which actually build
+# binaries that exec flex. No other flex:* modifiers are being used.
+USE_TOOLS+=	gm4
 .endif
 
 ######################################################################
@@ -130,6 +131,7 @@ PKG_FAIL_REASON+=	"\`\`bison'' and \`\`byacc'' conflict in USE_TOOLS."
 #    BOOTSTRAP_DEPENDS:	:bootstrap
 #    TOOL_DEPENDS:	:build (default), :pkgsrc
 #    DEPENDS:		:run
+#    TEST_DEPENDS:	:test
 #
 .for _t_ in ${USE_TOOLS:N*\:*} ${USE_TOOLS:M*\:bootstrap}
 _TOOLS_DEPMETHOD.${_t_:C/:.*//}=	BOOTSTRAP_DEPENDS
@@ -138,7 +140,13 @@ _TOOLS_DEPMETHOD.${_t_:C/:.*//}=	BOOTSTRAP_DEPENDS
 _TOOLS_DEPMETHOD.${_t_:C/:.*//}=	TOOL_DEPENDS
 .endfor
 .for _t_ in ${USE_TOOLS:M*\:run}
+.  if ${USE_CROSS_COMPILE:tl} == "yes" && ${OPSYS} != ${NATIVE_OPSYS}
+PKG_FAIL_REASON+=	"USE_TOOLS+=${_t_} not supported in cross-compilation"
+.  endif
 _TOOLS_DEPMETHOD.${_t_:C/:.*//}=	DEPENDS
+.endfor
+.for _t_ in ${USE_TOOLS:M*\:test}
+_TOOLS_DEPMETHOD.${_t_:C/:.*//}=	TEST_DEPENDS
 .endfor
 
 .if !empty(_USE_TOOLS:Mbison-yacc)	# bison-yacc > yacc
@@ -205,53 +213,63 @@ _TOOLS_USE_PKGSRC.${_t_}?=	yes
 # command, e.g., TOOLS_TBL, TOOLS_YACC, etc., provided that "TOOL" has
 # been associated with <tool>.
 #
+.if !defined(TOOLS_IGNORE.zstd) && !empty(_USE_TOOLS:Mzstd)
+.  if ${PKGPATH} == archivers/zstd
+MAKEFLAGS+=			TOOLS_IGNORE.zstd=
+.  elif !empty(_TOOLS_USE_PKGSRC.zstd:M[yY][eE][sS])
+TOOLS_DEPENDS.zstd?=		zstd>=1.5.0:../../archivers/zstd
+TOOLS_CREATE+=			zstd
+TOOLS_PATH.zstd=		${TOOLBASE}/bin/zstd
+.  endif
+.endif
+
 .if !defined(TOOLS_IGNORE.7za) && !empty(_USE_TOOLS:M7za)
-.  if !empty(PKGPATH:Marchivers/p7zip)
+.  if ${PKGPATH} == archivers/p7zip
 MAKEFLAGS+=			TOOLS_IGNORE.7za=
 .  elif !empty(_TOOLS_USE_PKGSRC.7za:M[yY][eE][sS])
 TOOLS_DEPENDS.7za?=		p7zip>=9.04:../../archivers/p7zip
 TOOLS_CREATE+=			7za
-TOOLS_PATH.7za=			${LOCALBASE}/bin/7za
+TOOLS_PATH.7za=			${TOOLBASE}/bin/7za
 .  endif
 .endif
 
 .if !defined(TOOLS_IGNORE.awk) && !empty(_USE_TOOLS:Mawk)
-.  if !empty(PKGPATH:Mlang/nawk)
+.  if ${PKGPATH} == lang/nawk
 MAKEFLAGS+=			TOOLS_IGNORE.awk=
 .  elif !empty(_TOOLS_USE_PKGSRC.awk:M[yY][eE][sS])
 TOOLS_DEPENDS.awk?=		nawk>=20040207:../../lang/nawk
 TOOLS_CREATE+=			awk
-TOOLS_PATH.awk=			${LOCALBASE}/bin/nawk
+TOOLS_PATH.awk=			${TOOLBASE}/bin/nawk
 .  endif
 .endif
 
 .if !defined(TOOLS_IGNORE.bash) && !empty(_USE_TOOLS:Mbash)
-.  if !empty(PKGPATH:Mshells/bash)
+.  if ${PKGPATH} == shells/bash
 MAKEFLAGS+=			TOOLS_IGNORE.bash=
 .  elif !empty(_TOOLS_USE_PKGSRC.bash:M[yY][eE][sS])
 TOOLS_DEPENDS.bash?=		bash-[0-9]*:../../shells/bash
 TOOLS_CREATE+=			bash
-TOOLS_PATH.bash=		${LOCALBASE}/bin/bash
+TOOLS_PATH.bash=		${TOOLBASE}/bin/bash
 .  endif
 .endif
 
 .if !defined(TOOLS_IGNORE.bison) && !empty(_USE_TOOLS:Mbison)
-.  if !empty(PKGPATH:Mdevel/bison)
+.  if ${PKGPATH} == devel/bison
 MAKEFLAGS+=			TOOLS_IGNORE.bison=
 .  elif !empty(_TOOLS_USE_PKGSRC.bison:M[yY][eE][sS])
 TOOLS_DEPENDS.bison?=		bison>=1.0:../../devel/bison
 TOOLS_CREATE+=			bison
-TOOLS_PATH.bison=		${LOCALBASE}/bin/bison
+TOOLS_PATH.bison=		${TOOLBASE}/bin/bison
 .  endif
 .endif
 
 .if !defined(TOOLS_IGNORE.bison-yacc) && !empty(_USE_TOOLS:Mbison-yacc)
-.  if !empty(PKGPATH:Mdevel/bison)
+.  if ${PKGPATH} == devel/bison
 MAKEFLAGS+=			TOOLS_IGNORE.bison-yacc=
 .  elif !empty(_TOOLS_USE_PKGSRC.bison-yacc:M[yY][eE][sS])
 TOOLS_DEPENDS.bison-yacc?=	bison>=1.0:../../devel/bison
 TOOLS_CREATE+=			bison-yacc
-TOOLS_PATH.bison-yacc=		${LOCALBASE}/bin/bison
+TOOLS_PATH.bison-yacc=		${TOOLBASE}/bin/bison
 TOOLS_ARGS.bison-yacc=		-y
 .  endif
 TOOLS_CMD.bison-yacc=		${TOOLS_DIR}/bin/yacc
@@ -265,22 +283,22 @@ TOOLS_VALUE_GNU.bison-yacc=	${TOOLS_CMDLINE.bison-yacc}
 .endif
 
 .if !defined(TOOLS_IGNORE.bsdtar) && !empty(_USE_TOOLS:Mbsdtar)
-.  if !empty(PKGPATH:Marchivers/bsdtar)
+.  if ${PKGPATH} == archivers/bsdtar
 MAKEFLAGS+=			TOOLS_IGNORE.bsdtar=
 .  elif !empty(_TOOLS_USE_PKGSRC.bsdtar:M[yY][eE][sS])
 TOOLS_DEPENDS.bsdtar?=		bsdtar-[0-9]*:../../archivers/bsdtar
 TOOLS_CREATE+=			bsdtar
-TOOLS_PATH.bsdtar=		${LOCALBASE}/bin/bsdtar
+TOOLS_PATH.bsdtar=		${TOOLBASE}/bin/bsdtar
 .  endif
 .endif
 
 .if !defined(TOOLS_IGNORE.byacc) && !empty(_USE_TOOLS:Mbyacc)
-.  if !empty(PKGPATH:Mdevel/byacc)
+.  if ${PKGPATH} == devel/byacc
 MAKEFLAGS+=			TOOLS_IGNORE.byacc=
 .  elif !empty(_TOOLS_USE_PKGSRC.byacc:M[yY][eE][sS])
 TOOLS_DEPENDS.byacc?=		byacc>=20040328:../../devel/byacc
 TOOLS_CREATE+=			byacc
-TOOLS_PATH.byacc=		${LOCALBASE}/bin/yacc
+TOOLS_PATH.byacc=		${TOOLBASE}/bin/yacc
 TOOLS_CMD.byacc=		${TOOLS_DIR}/bin/yacc
 .  endif
 .endif
@@ -288,228 +306,235 @@ TOOLS_CMD.byacc=		${TOOLS_DIR}/bin/yacc
 _TOOLS.bzip2=	bzip2 bzcat
 .for _t_ in ${_TOOLS.bzip2}
 .  if !defined(TOOLS_IGNORE.${_t_}) && !empty(_USE_TOOLS:M${_t_})
-.    if !empty(PKGPATH:Marchivers/bzip2)
+.    if ${PKGPATH} == archivers/bzip2
 MAKEFLAGS+=			TOOLS_IGNORE.${_t_}=
 .    elif !empty(_TOOLS_USE_PKGSRC.${_t_}:M[yY][eE][sS])
 TOOLS_DEPENDS.${_t_}?=		bzip2>=0.9.0b:../../archivers/bzip2
 TOOLS_CREATE+=			${_t_}
-TOOLS_PATH.${_t_}=		${LOCALBASE}/bin/${_t_}
+TOOLS_PATH.${_t_}=		${TOOLBASE}/bin/${_t_}
 .    endif
 .  endif
 .endfor
 
 .if !defined(TOOLS_IGNORE.chrpath) && !empty(_USE_TOOLS:Mchrpath)
-.  if !empty(PKGPATH:Mdevel/chrpath)
+.  if ${PKGPATH} == devel/chrpath
 MAKEFLAGS+=			TOOLS_IGNORE.chrpath=
 .  elif !empty(_TOOLS_USE_PKGSRC.chrpath:M[yY][eE][sS])
 TOOLS_DEPENDS.chrpath?=		chrpath>=0.13:../../devel/chrpath
 TOOLS_CREATE+=			chrpath
-TOOLS_PATH.chrpath=		${LOCALBASE}/bin/chrpath
+TOOLS_PATH.chrpath=		${TOOLBASE}/bin/chrpath
 .  endif
 .endif
 
 _TOOLS.cmake=	cmake cpack
 .for _t_ in ${_TOOLS.cmake}
 .  if !defined(TOOLS_IGNORE.${_t_}) && !empty(_USE_TOOLS:M${_t_})
-.    if !empty(PKGPATH:Mdevel/cmake)
+.    if ${PKGPATH} == devel/cmake
 MAKEFLAGS+=			TOOLS_IGNORE.${_t_}=
 .    elif !empty(_TOOLS_USE_PKGSRC.${_t_}:M[yY][eE][sS])
-TOOLS_DEPENDS.${_t_}?=		cmake>=2.8.1nb1:../../devel/cmake
+TOOLS_DEPENDS.${_t_}?=		cmake>=3.18:../../devel/cmake
 TOOLS_CREATE+=			${_t_}
-TOOLS_PATH.${_t_}=		${LOCALBASE}/bin/${_t_}
+TOOLS_PATH.${_t_}=		${TOOLBASE}/bin/${_t_}
 .    endif
 .  endif
 .endfor
 
 .if !defined(TOOLS_IGNORE.csh) && !empty(_USE_TOOLS:Mcsh)
-.  if !empty(PKGPATH:Mshells/tcsh)
+.  if ${PKGPATH} == shells/tcsh
 MAKEFLAGS+=			TOOLS_IGNORE.csh=
 .  elif !empty(_TOOLS_USE_PKGSRC.csh:M[yY][eE][sS])
 TOOLS_DEPENDS.csh?=		tcsh-[0-9]*:../../shells/tcsh
 TOOLS_CREATE+=			csh
-TOOLS_PATH.csh=			${LOCALBASE}/bin/tcsh
+TOOLS_PATH.csh=			${TOOLBASE}/bin/tcsh
 .  endif
 .endif
 
 .if !defined(TOOLS_IGNORE.curl) && !empty(_USE_TOOLS:Mcurl)
-.  if !empty(PKGPATH:Mwww/curl)
+.  if ${PKGPATH} == www/curl
 MAKEFLAGS+=			TOOLS_IGNORE.curl=
 .  elif !empty(_TOOLS_USE_PKGSRC.curl:M[yY][eE][sS])
 TOOLS_DEPENDS.curl?=		curl-[0-9]*:../../www/curl
-TOOLS_PATH.curl=		${LOCALBASE}/bin/curl
+TOOLS_PATH.curl=		${TOOLBASE}/bin/curl
 .  endif
 .endif
 
 .if !defined(TOOLS_IGNORE.fetch) && !empty(_USE_TOOLS:Mfetch)
-.  if !empty(PKGPATH:Mnet/fetch)
+.  if ${PKGPATH} == net/fetch
 MAKEFLAGS+=			TOOLS_IGNORE.fetch=
 .  elif !empty(_TOOLS_USE_PKGSRC.fetch:M[yY][eE][sS])
 TOOLS_DEPENDS.fetch?=		fetch-[0-9]*:../../net/fetch
-TOOLS_PATH.fetch=		${LOCALBASE}/bin/fetch
+TOOLS_PATH.fetch=		${TOOLBASE}/bin/fetch
 .  endif
 .endif
 
 .if !defined(TOOLS_IGNORE.file) && !empty(_USE_TOOLS:Mfile)
-.  if !empty(PKGPATH:Msysutils/file)
+.  if ${PKGPATH} == sysutils/file
 MAKEFLAGS+=			TOOLS_IGNORE.file=
 .  elif !empty(_TOOLS_USE_PKGSRC.file:M[yY][eE][sS])
 TOOLS_DEPENDS.file?=		file>=4.13:../../sysutils/file
 TOOLS_CREATE+=			file
-TOOLS_PATH.file=		${LOCALBASE}/bin/file
+TOOLS_PATH.file=		${TOOLBASE}/bin/file
 .  endif
 .endif
 
 .if !defined(TOOLS_IGNORE.find) && !empty(_USE_TOOLS:Mfind)
-.  if !empty(PKGPATH:Msysutils/findutils)
+.  if ${PKGPATH} == sysutils/findutils
 MAKEFLAGS+=			TOOLS_IGNORE.find=
 .  elif !empty(_TOOLS_USE_PKGSRC.find:M[yY][eE][sS])
 TOOLS_DEPENDS.find?=		findutils>=4.1:../../sysutils/findutils
 TOOLS_CREATE+=			find
-TOOLS_PATH.find=		${LOCALBASE}/bin/gfind
+TOOLS_PATH.find=		${TOOLBASE}/bin/gfind
 .  endif
 .endif
 
 .if !defined(TOOLS_IGNORE.flex) && !empty(_USE_TOOLS:Mflex)
-.  if !empty(PKGPATH:Mdevel/flex)
+.  if ${PKGPATH} == devel/flex
 MAKEFLAGS+=			TOOLS_IGNORE.flex=
 .  elif !empty(_TOOLS_USE_PKGSRC.flex:M[yY][eE][sS])
 .    include "../../devel/flex/buildlink3.mk"
 _TOOLS_DEPENDS.flex=		# empty
-.    for _dep_ in ${BUILDLINK_API_DEPENDS.flex}
+.    for _dep_ in ${BUILDLINK_API_DEPENDS.flex} ${FLEX_REQD:S,^,flex>=,}
 _TOOLS_DEPENDS.flex+=		${_dep_}:${BUILDLINK_PKGSRCDIR.flex}
 .    endfor
 TOOLS_DEPENDS.flex?=		${_TOOLS_DEPENDS.flex}
 TOOLS_CREATE+=			flex
-TOOLS_PATH.flex=		${LOCALBASE}/bin/flex
+TOOLS_PATH.flex=		${TOOLBASE}/bin/flex
 .  endif
 TOOLS_ALIASES.flex=		lex
 .endif
 
 .if !defined(TOOLS_IGNORE.ftp) && !empty(_USE_TOOLS:Mftp)
-.  if !empty(PKGPATH:Mnet/tnftp)
+.  if ${PKGPATH} == net/tnftp
 MAKEFLAGS+=			TOOLS_IGNORE.ftp=
 .  elif !empty(_TOOLS_USE_PKGSRC.ftp:M[yY][eE][sS])
 TOOLS_DEPENDS.ftp?=		tnftp-[0-9]*:../../net/tnftp
-TOOLS_PATH.ftp=			${LOCALBASE}/bin/ftp
+TOOLS_PATH.ftp=			${TOOLBASE}/bin/ftp
 .  endif
 .endif
 
 .if !defined(TOOLS_IGNORE.gawk) && !empty(_USE_TOOLS:Mgawk)
-.  if !empty(PKGPATH:Mlang/gawk)
+.  if ${PKGPATH} == lang/gawk
 MAKEFLAGS+=			TOOLS_IGNORE.gawk=
 .  elif !empty(_TOOLS_USE_PKGSRC.gawk:M[yY][eE][sS])
 TOOLS_DEPENDS.gawk?=		gawk>=3.1.1:../../lang/gawk
 TOOLS_CREATE+=			gawk
-TOOLS_PATH.gawk=		${LOCALBASE}/bin/gawk
+TOOLS_PATH.gawk=		${TOOLBASE}/bin/gawk
 .  endif
 TOOLS_ALIASES.gawk=		awk
 .endif
 
 .if !defined(TOOLS_IGNORE.gem) && !empty(_USE_TOOLS:Mgem)
-.  if !empty(PKGPATH:Mmisc/rubygems)
-MAKEFLAGS+=			TOOLS_IGNORE.gem=
-.  elif !empty(_TOOLS_USE_PKGSRC.gem:M[yY][eE][sS])
-.    if !defined(RUBY_VER) || !empty(RUBY_VER:M18)
-TOOLS_DEPENDS.gem?=		${RUBY_PKGPREFIX}-rubygems-[0-9]*:../../misc/rubygems
-.    else
+.  if !empty(_TOOLS_USE_PKGSRC.gem:M[yY][eE][sS])
 TOOLS_DEPENDS.gem?=		${RUBY_BASE}>=${RUBY_VERSION}:${RUBY_SRCDIR}
-.    endif
 TOOLS_CREATE+=			gem
-TOOLS_PATH.gem=			${LOCALBASE}/bin/gem${RUBY_SUFFIX}
+TOOLS_PATH.gem=			${TOOLBASE}/bin/gem${RUBY_SUFFIX}
+.  endif
+.endif
+
+.if !defined(TOOLS_IGNORE.git) && !empty(_USE_TOOLS:Mgit)
+.  if ${PKGPATH} == devel/git-base
+MAKEFLAGS+=			TOOLS_IGNORE.git=
+.  elif !empty(_TOOLS_USE_PKGSRC.git:M[yY][eE][sS])
+TOOLS_DEPENDS.git?=		git-base-[0-9]*:../../devel/git-base
+TOOLS_CREATE+=			git
+TOOLS_PATH.git=		${TOOLBASE}/bin/git
 .  endif
 .endif
 
 .if !defined(TOOLS_IGNORE.gm4) && !empty(_USE_TOOLS:Mgm4)
-.  if !empty(PKGPATH:Mdevel/m4)
+.  if ${PKGPATH} == devel/m4
 MAKEFLAGS+=			TOOLS_IGNORE.gm4=
 .  elif !empty(_TOOLS_USE_PKGSRC.gm4:M[yY][eE][sS])
 TOOLS_DEPENDS.gm4?=		m4>=1.4:../../devel/m4
 TOOLS_CREATE+=			gm4
-TOOLS_PATH.gm4=			${LOCALBASE}/bin/gm4
+TOOLS_PATH.gm4=			${TOOLBASE}/bin/gm4
 .  endif
 TOOLS_ALIASES.gm4=		m4
+.elif !empty(OSX_TOOLS_FORCE_NOOP:Mgm4)
+# After 2024Q1: switch to TOOLS_FAIL and/or generalize to all undeclared tools
+TOOLS_NOOP+=			gm4
 .endif
 
 .if !defined(TOOLS_IGNORE.gmake) && !empty(_USE_TOOLS:Mgmake)
-.  if !empty(PKGPATH:Mdevel/gmake)
+.  if ${PKGPATH} == devel/gmake
 MAKEFLAGS+=			TOOLS_IGNORE.gmake=
 .  elif !empty(_TOOLS_USE_PKGSRC.gmake:M[yY][eE][sS])
 TOOLS_DEPENDS.gmake?=		gmake>=${GMAKE_REQD}:../../devel/gmake
 TOOLS_CREATE+=			gmake
-TOOLS_PATH.gmake=		${LOCALBASE}/bin/gmake
+TOOLS_PATH.gmake=		${TOOLBASE}/bin/gmake
 .  endif
 .endif
 
 .if !defined(TOOLS_IGNORE.gsed) && !empty(_USE_TOOLS:Mgsed)
-.  if !empty(PKGPATH:Mtextproc/gsed)
+.  if ${PKGPATH} == textproc/gsed
 MAKEFLAGS+=			TOOLS_IGNORE.gsed=
 .  elif !empty(_TOOLS_USE_PKGSRC.gsed:M[yY][eE][sS])
 TOOLS_DEPENDS.gsed?=		gsed>=3.0.2:../../textproc/gsed
 TOOLS_CREATE+=			gsed
-TOOLS_PATH.gsed=		${LOCALBASE}/bin/gsed
+TOOLS_PATH.gsed=		${TOOLBASE}/bin/gsed
 .  endif
 TOOLS_ALIASES.gsed=		sed
 .endif
 
 .if !defined(TOOLS_IGNORE.gtar) && !empty(_USE_TOOLS:Mgtar)
-.  if !empty(PKGPATH:Marchivers/gtar-base)
+.  if ${PKGPATH} == archivers/gtar-base
 MAKEFLAGS+=			TOOLS_IGNORE.gtar=
 .  elif !empty(_TOOLS_USE_PKGSRC.gtar:M[yY][eE][sS])
 TOOLS_DEPENDS.gtar?=		gtar-base>=1.13.25:../../archivers/gtar-base
 TOOLS_CREATE+=			gtar
-TOOLS_PATH.gtar=		${LOCALBASE}/bin/gtar
+TOOLS_PATH.gtar=		${TOOLBASE}/bin/gtar
 .  endif
 .endif
 
 .if !defined(TOOLS_IGNORE.gunzip) && !empty(_USE_TOOLS:Mgunzip)
-.  if !empty(PKGPATH:Marchivers/gzip)
+.  if ${PKGPATH} == archivers/gzip
 MAKEFLAGS+=			TOOLS_IGNORE.gunzip=
 .  elif !empty(_TOOLS_USE_PKGSRC.gunzip:M[yY][eE][sS])
 TOOLS_DEPENDS.gunzip?=		{gzip>=1.2.4b,gzip-base>=1.2.4b}:../../archivers/gzip
 TOOLS_CREATE+=			gunzip
-TOOLS_PATH.gunzip=		${LOCALBASE}/bin/gunzip
+TOOLS_PATH.gunzip=		${TOOLBASE}/bin/gunzip
 TOOLS_ARGS.gunzip=		-f
 .  endif
 .endif
 
 .if !defined(TOOLS_IGNORE.gzcat) && !empty(_USE_TOOLS:Mgzcat)
-.  if !empty(PKGPATH:Marchivers/gzip)
+.  if ${PKGPATH} == archivers/gzip
 MAKEFLAGS+=			TOOLS_IGNORE.gzcat=
 .  elif !empty(_TOOLS_USE_PKGSRC.gzcat:M[yY][eE][sS])
 TOOLS_DEPENDS.gzcat?=		{gzip>=1.2.4b,gzip-base>=1.2.4b}:../../archivers/gzip
 TOOLS_CREATE+=			gzcat
-TOOLS_PATH.gzcat=		${LOCALBASE}/bin/zcat
+TOOLS_PATH.gzcat=		${TOOLBASE}/bin/zcat
 .  endif
 .endif
 
 .if !defined(TOOLS_IGNORE.gzip) && !empty(_USE_TOOLS:Mgzip)
-.  if !empty(PKGPATH:Marchivers/gzip)
+.  if ${PKGPATH} == archivers/gzip
 MAKEFLAGS+=			TOOLS_IGNORE.gzip=
 .  elif !empty(_TOOLS_USE_PKGSRC.gzip:M[yY][eE][sS])
 TOOLS_DEPENDS.gzip?=		{gzip>=1.2.4b,gzip-base>=1.2.4b}:../../archivers/gzip
 TOOLS_CREATE+=			gzip
-TOOLS_PATH.gzip=		${LOCALBASE}/bin/gzip
+TOOLS_PATH.gzip=		${TOOLBASE}/bin/gzip
 TOOLS_ARGS.gzip=		-nf ${GZIP}
 .  endif
 .endif
 
 .if !defined(TOOLS_IGNORE.ident) && !empty(_USE_TOOLS:Mident)
-.  if !empty(PKGPATH:Mdevel/rcs)
+.  if ${PKGPATH} == devel/rcs
 MAKEFLAGS+=			TOOLS_IGNORE.ident=
 .  elif !empty(_TOOLS_USE_PKGSRC.ident:M[yY][eE][sS])
 TOOLS_DEPENDS.ident?=		rcs-[0-9]*:../../devel/rcs
 TOOLS_CREATE+=			ident
-TOOLS_PATH.ident=		${LOCALBASE}/bin/ident
+TOOLS_PATH.ident=		${TOOLBASE}/bin/ident
 .  endif
 .endif
 
 .if !defined(TOOLS_IGNORE.install-info) && !empty(_USE_TOOLS:Minstall-info)
-.  if !empty(PKGPATH:Mpkgtools/pkg_install-info)
+.  if ${PKGPATH} == pkgtools/pkg_install-info
 MAKEFLAGS+=			TOOLS_IGNORE.install-info=
 .  elif !empty(_TOOLS_USE_PKGSRC.install-info:M[yY][eE][sS])
 TOOLS_DEPENDS.install-info?=	pkg_install-info-[0-9]*:../../pkgtools/pkg_install-info
 TOOLS_CREATE+=			install-info
-TOOLS_PATH.install-info=	${LOCALBASE}/bin/pkg_install-info
+TOOLS_PATH.install-info=	${TOOLBASE}/bin/pkg_install-info
 .  endif
 .endif
 #
@@ -519,17 +544,17 @@ TOOLS_PATH.install-info=	${LOCALBASE}/bin/pkg_install-info
 TOOLS_SCRIPT.install-info=	exit 0
 
 .if !defined(TOOLS_IGNORE.ksh) && !empty(_USE_TOOLS:Mksh)
-.  if !empty(PKGPATH:Mshells/pdksh)
+.  if ${PKGPATH} == shells/pdksh
 MAKEFLAGS+=			TOOLS_IGNORE.ksh=
 .  elif !empty(_TOOLS_USE_PKGSRC.ksh:M[yY][eE][sS])
 TOOLS_DEPENDS.ksh?=		pdksh>=5.2.14:../../shells/pdksh
 TOOLS_CREATE+=			ksh
-TOOLS_PATH.ksh=			${LOCALBASE}/bin/pdksh
+TOOLS_PATH.ksh=			${TOOLBASE}/bin/pdksh
 .  endif
 .endif
 
 .if !defined(TOOLS_IGNORE.lex) && !empty(_USE_TOOLS:Mlex)
-.  if !empty(PKGPATH:Mdevel/flex)
+.  if ${PKGPATH} == devel/flex
 MAKEFLAGS+=			TOOLS_IGNORE.lex=
 .  elif !empty(_TOOLS_USE_PKGSRC.lex:M[yY][eE][sS])
 .    include "../../devel/flex/buildlink3.mk"
@@ -539,82 +564,85 @@ _TOOLS_DEPENDS.lex+=		${_dep_}:${BUILDLINK_PKGSRCDIR.flex}
 .    endfor
 TOOLS_DEPENDS.lex?=		${_TOOLS_DEPENDS.lex}
 TOOLS_CREATE+=			lex
-TOOLS_PATH.lex=			${LOCALBASE}/bin/flex
+TOOLS_PATH.lex=			${TOOLBASE}/bin/flex
 .  endif
 .endif
 
 .if !defined(TOOLS_IGNORE.lha) && !empty(_USE_TOOLS:Mlha)
-.  if !empty(PKGPATH:Marchivers/lha)
+.  if ${PKGPATH} == archivers/lha
 MAKEFLAGS+=			TOOLS_IGNORE.lha=
 .  elif !empty(_TOOLS_USE_PKGSRC.lha:M[yY][eE][sS])
 TOOLS_DEPENDS.lha?=		lha>=114.9:../../archivers/lha
 TOOLS_CREATE+=			lha
-TOOLS_PATH.lha=			${LOCALBASE}/bin/lha
+TOOLS_PATH.lha=			${TOOLBASE}/bin/lha
 .  endif
 .endif
 
 .if !defined(TOOLS_IGNORE.lzip) && !empty(_USE_TOOLS:Mlzip)
-.  if !empty(PKGPATH:Marchivers/lzip)
+.  if ${PKGPATH} == archivers/lzip
 MAKEFLAGS+=			TOOLS_IGNORE.lzip=
 .  elif !empty(_TOOLS_USE_PKGSRC.lzip:M[yY][eE][sS])
 TOOLS_DEPENDS.lzip?=		lzip>=1.14:../../archivers/lzip
 TOOLS_CREATE+=			lzip
-TOOLS_PATH.lzip=		${LOCALBASE}/bin/lzip
+TOOLS_PATH.lzip=		${TOOLBASE}/bin/lzip
 .  endif
 .endif
 
 .if !defined(TOOLS_IGNORE.lzcat) && !empty(_USE_TOOLS:Mlzcat)
-.  if !empty(PKGPATH:Marchivers/xz)
+.  if ${PKGPATH} == archivers/xz
 MAKEFLAGS+=			TOOLS_IGNORE.lzcat=
 .  elif !empty(_TOOLS_USE_PKGSRC.lzcat:M[yY][eE][sS])
 TOOLS_DEPENDS.lzcat?=		xz>=4.999.9betanb1:../../archivers/xz
 TOOLS_CREATE+=			lzcat
-TOOLS_PATH.lzcat=		${LOCALBASE}/bin/lzcat
+TOOLS_PATH.lzcat=		${TOOLBASE}/bin/lzcat
 .  endif
 .endif
 
 .if !defined(TOOLS_IGNORE.m4) && !empty(_USE_TOOLS:Mm4)
-.  if !empty(PKGPATH:Mdevel/m4)
+.  if ${PKGPATH} == devel/m4
 MAKEFLAGS+=			TOOLS_IGNORE.m4=
 .  elif !empty(_TOOLS_USE_PKGSRC.m4:M[yY][eE][sS])
 TOOLS_DEPENDS.m4?=		m4>=1.4:../../devel/m4
 TOOLS_CREATE+=			m4
-TOOLS_PATH.m4=			${LOCALBASE}/bin/gm4
+TOOLS_PATH.m4=			${TOOLBASE}/bin/gm4
 .  endif
+.elif empty(_USE_TOOLS:Mgm4) && !empty(OSX_TOOLS_FORCE_NOOP:Mm4)
+# After 2024Q1: switch to TOOLS_FAIL and/or generalize to all undeclared tools
+TOOLS_NOOP+=			m4
 .endif
 
 .if !defined(TOOLS_IGNORE.mail) && !empty(_USE_TOOLS:Mmail)
-.  if !empty(PKGPATH:Mmail/heirloom-mailx)
+.  if ${PKGPATH} == mail/heirloom-mailx
 MAKEFLAGS+=			TOOLS_IGNORE.mail=
 .  elif !empty(_TOOLS_USE_PKGSRC.mail:M[yY][eE][sS])
 TOOLS_DEPENDS.mail?=		heirloom-mailx-[0-9]*:../../mail/heirloom-mailx
 TOOLS_CREATE+=			mail
-TOOLS_PATH.mail=		${LOCALBASE}/bin/mailx
+TOOLS_PATH.mail=		${TOOLBASE}/bin/mailx
 .  endif
 .endif
 
 .if !defined(TOOLS_IGNORE.makeinfo) && !empty(_USE_TOOLS:Mmakeinfo)
-.  if !empty(PKGPATH:Mdevel/gtexinfo)
+.  if ${PKGPATH} == devel/gtexinfo
 MAKEFLAGS+=			TOOLS_IGNORE.makeinfo=
 .  elif !empty(_TOOLS_USE_PKGSRC.makeinfo:M[yY][eE][sS])
 TOOLS_DEPENDS.makeinfo?=	gtexinfo>=${TEXINFO_REQD}:../../devel/gtexinfo
 TOOLS_CREATE+=			makeinfo
-TOOLS_PATH.makeinfo=		${LOCALBASE}/bin/makeinfo
+TOOLS_PATH.makeinfo=		${TOOLBASE}/bin/makeinfo
 .  endif
 .endif
 
 .if !defined(TOOLS_IGNORE.mktemp) && !empty(_USE_TOOLS:Mmktemp)
-.  if !empty(PKGPATH:Msysutils/mktemp)
+.  if ${PKGPATH} == sysutils/mktemp
 MAKEFLAGS+=			TOOLS_IGNORE.mktemp=
 .  elif !empty(_TOOLS_USE_PKGSRC.mktemp:M[yY][eE][sS])
 TOOLS_DEPENDS.mktemp?=		mktemp>=1.5:../../sysutils/mktemp
 TOOLS_CREATE+=			mktemp
-TOOLS_PATH.mktemp=		${LOCALBASE}/bin/mktemp
+TOOLS_PATH.mktemp=		${TOOLBASE}/bin/mktemp
 .  endif
 .endif
 
 .if !defined(TOOLS_IGNORE.mtree) && !empty(_USE_TOOLS:Mmtree)
-.  if !empty(PKGPATH:Mpkgtools/mtree)
+.  if ${PKGPATH} == pkgtools/mtree
 MAKEFLAGS+=			TOOLS_IGNORE.mtree=
 .  elif !empty(_TOOLS_USE_PKGSRC.mtree:M[yY][eE][sS])
 #
@@ -623,7 +651,7 @@ MAKEFLAGS+=			TOOLS_IGNORE.mtree=
 #
 TOOLS_DEPENDS.mtree?=		mtree>=20040722:../../pkgtools/mtree
 TOOLS_CREATE+=			mtree
-TOOLS_PATH.mtree=		${LOCALBASE}/bin/mtree
+TOOLS_PATH.mtree=		${TOOLBASE}/bin/mtree
 .  endif
 .endif
 
@@ -634,199 +662,205 @@ TOOLS_PATH.mtree=		${LOCALBASE}/bin/mtree
 CHECK_BUILTIN.openssl:=		yes
 .  include "../../security/openssl/builtin.mk"
 CHECK_BUILTIN.openssl:=		no
-.  if !empty(USE_BUILTIN.openssl:M[nN][oO])
+.  if ${USE_BUILTIN.openssl:U:tl} == no
 _TOOLS_USE_PKGSRC.openssl=	yes
 .  endif
-.  if !empty(PKGPATH:Msecurity/openssl)
+.  if ${PKGPATH} == security/openssl
 MAKEFLAGS+=			TOOLS_IGNORE.openssl=
 .  elif !empty(_TOOLS_USE_PKGSRC.openssl:M[yY][eE][sS])
 TOOLS_DEPENDS.openssl?=		openssl>=0.9.6:../../security/openssl
 TOOLS_CREATE+=			openssl
-TOOLS_PATH.openssl=		${LOCALBASE}/bin/openssl
+TOOLS_PATH.openssl=		${TOOLBASE}/bin/openssl
 .  endif
 .endif
 
 .if !defined(TOOLS_IGNORE.patch) && !empty(_USE_TOOLS:Mpatch)
-.  if !empty(PKGPATH:Mdevel/patch)
+.  if ${PKGPATH} == devel/nbpatch
 MAKEFLAGS+=			TOOLS_IGNORE.patch=
 .  elif !empty(_TOOLS_USE_PKGSRC.patch:M[yY][eE][sS])
 TOOLS_DEPENDS.patch?=		nbpatch-[0-9]*:../../devel/nbpatch
 TOOLS_CREATE+=			patch
-TOOLS_PATH.patch=		${LOCALBASE}/bin/nbpatch
+TOOLS_PATH.patch=		${TOOLBASE}/bin/nbpatch
 _PATCH_CAN_BACKUP=		yes
 _PATCH_BACKUP_ARG=		-V simple -z
 .  endif
 .endif
 
 .if !defined(TOOLS_IGNORE.pax) && !empty(_USE_TOOLS:Mpax)
-.  if !empty(PKGPATH:Marchivers/pax)
+.  if ${PKGPATH} == archivers/pax
 MAKEFLAGS+=			TOOLS_IGNORE.pax=
 .  elif !empty(_TOOLS_USE_PKGSRC.pax:M[yY][eE][sS])
 TOOLS_DEPENDS.pax?=		pax>=20040802:../../archivers/pax
 TOOLS_CREATE+=			pax
-TOOLS_PATH.pax=			${LOCALBASE}/bin/${NBPAX_PROGRAM_PREFIX}pax
+TOOLS_PATH.pax=			${TOOLBASE}/bin/${NBPAX_PROGRAM_PREFIX}pax
 .  endif
 .endif
 
 .if !defined(TOOLS_IGNORE.pkg-config) && !empty(_USE_TOOLS:Mpkg-config)
-.  if !empty(PKGPATH:Mdevel/pkg-config)
+.  if ${PKGPATH} == devel/pkg-config
 MAKEFLAGS+=			TOOLS_IGNORE.pkg-config=
 .  elif !empty(_TOOLS_USE_PKGSRC.pkg-config:M[yY][eE][sS])
 TOOLS_DEPENDS.pkg-config?=	pkgconf-[0-9]*:../../devel/pkgconf
 TOOLS_CREATE+=			pkg-config
-TOOLS_PATH.pkg-config=		${LOCALBASE}/bin/pkg-config
+TOOLS_PATH.pkg-config=		${TOOLBASE}/bin/pkg-config
 .  else
 AUTORECONF_ARGS+=		-I ${TOOLS_PLATFORM.pkg-config:S/\/bin\/pkg-config//}/share/aclocal
 .  endif
+.else
+#
+# If a package doesn't explicitly say it uses pkg-config, create a
+# "broken" pkg-config in the tools directory.
+#
+TOOLS_FAIL+=			pkg-config
 .endif
 
 .if !defined(TOOLS_IGNORE.rpm2pkg) && !empty(_USE_TOOLS:Mrpm2pkg)
-.  if !empty(PKGPATH:Mpkgtools/rpm2pkg)
+.  if ${PKGPATH} == pkgtools/rpm2pkg
 MAKEFLAGS+=			TOOLS_IGNORE.rpm2pkg=
 .  elif !empty(_TOOLS_USE_PKGSRC.rpm2pkg:M[yY][eE][sS])
 TOOLS_DEPENDS.rpm2pkg?=		rpm2pkg>=3.1.4:../../pkgtools/rpm2pkg
 TOOLS_CREATE+=			rpm2pkg
-TOOLS_PATH.rpm2pkg=		${LOCALBASE}/sbin/rpm2pkg
+TOOLS_PATH.rpm2pkg=		${TOOLBASE}/sbin/rpm2pkg
 .  endif
 .endif
 
 .if !defined(TOOLS_IGNORE.sed) && !empty(_USE_TOOLS:Msed)
-.  if !empty(PKGPATH:Mtextproc/nbsed)
+.  if ${PKGPATH} == textproc/nbsed
 MAKEFLAGS+=			TOOLS_IGNORE.sed=
 .  elif !empty(_TOOLS_USE_PKGSRC.sed:M[yY][eE][sS])
 TOOLS_DEPENDS.sed?=		nbsed>=20040821:../../textproc/nbsed
 TOOLS_CREATE+=			sed
-TOOLS_PATH.sed=			${LOCALBASE}/bin/nbsed
+TOOLS_PATH.sed=			${TOOLBASE}/bin/nbsed
 .  endif
 .endif
 
 .if !defined(TOOLS_IGNORE.sh) && !empty(_USE_TOOLS:Msh)
-.  if !empty(PKGPATH:Mshells/pdksh)
+.  if ${PKGPATH} == shells/pdksh
 MAKEFLAGS+=			TOOLS_IGNORE.sh=
 .  elif !empty(_TOOLS_USE_PKGSRC.sh:M[yY][eE][sS])
 TOOLS_DEPENDS.sh?=		pdksh>=5.2.14:../../shells/pdksh
 TOOLS_CREATE+=			sh
-TOOLS_PATH.sh=			${LOCALBASE}/bin/pdksh
+TOOLS_PATH.sh=			${TOOLBASE}/bin/pdksh
 .  endif
 TOOLS_CMD.sh=			${TOOLS_DIR}/bin/sh
 .endif
 
 .if !defined(TOOLS_IGNORE.shlock) && !empty(_USE_TOOLS:Mshlock)
-.  if !empty(PKGPATH:Mpkgtools/shlock)
+.  if ${PKGPATH} == pkgtools/shlock
 MAKEFLAGS+=			TOOLS_IGNORE.shlock=
 .  elif !empty(_TOOLS_USE_PKGSRC.shlock:M[yY][eE][sS])
 TOOLS_DEPENDS.shlock?=		shlock>=20020114:../../pkgtools/shlock
 TOOLS_CREATE+=			shlock
-TOOLS_PATH.shlock=		${LOCALBASE}/bin/shlock
+TOOLS_PATH.shlock=		${TOOLBASE}/bin/shlock
 .  endif
 .endif
 
 .if !defined(TOOLS_IGNORE.tar) && !empty(_USE_TOOLS:Mtar)
-.  if !empty(PKGPATH:Marchivers/pax)
+.  if ${PKGPATH} == archivers/pax
 MAKEFLAGS+=			TOOLS_IGNORE.tar=
 .  elif !empty(_TOOLS_USE_PKGSRC.tar:M[yY][eE][sS])
 TOOLS_DEPENDS.tar?=		pax>=20040802:../../archivers/pax
 TOOLS_CREATE+=			tar
-TOOLS_PATH.tar=			${LOCALBASE}/bin/${NBPAX_PROGRAM_PREFIX}tar
+TOOLS_PATH.tar=			${TOOLBASE}/bin/${NBPAX_PROGRAM_PREFIX}tar
 .  endif
 .endif
 
 .if !defined(TOOLS_IGNORE.tclsh) && !empty(_USE_TOOLS:Mtclsh)
-.  if !empty(PKGPATH:Mlang/tcl)
+.  if ${PKGPATH} == lang/tcl
 MAKEFLAGS+=			TOOLS_IGNORE.tclsh=
 .  elif !empty(_TOOLS_USE_PKGSRC.tclsh:M[yY][eE][sS])
 TOOLS_DEPENDS.tclsh?=		tcl>=8.4:../../lang/tcl
 TOOLS_CREATE+=			tclsh
-TOOLS_PATH.tclsh=		${LOCALBASE}/bin/tclsh
+TOOLS_PATH.tclsh=		${TOOLBASE}/bin/tclsh
 .  endif
 .endif
 
 .if !defined(TOOLS_IGNORE.texi2html) && !empty(_USE_TOOLS:Mtexi2html)
-.  if !empty(PKGPATH:Mtextproc/texi2html)
+.  if ${PKGPATH} == textproc/texi2html
 MAKEFLAGS+=			TOOLS_IGNORE.texi2html=
 .  elif !empty(_TOOLS_USE_PKGSRC.texi2html:M[yY][eE][sS])
 TOOLS_DEPENDS.texi2html?=	texi2html>=1.76:../../textproc/texi2html
 TOOLS_CREATE+=			texi2html
-TOOLS_PATH.texi2html=		${LOCALBASE}/bin/texi2html
+TOOLS_PATH.texi2html=		${TOOLBASE}/bin/texi2html
 .  endif
 .endif
 
 .if !defined(TOOLS_IGNORE.ttmkfdir) && !empty(_USE_TOOLS:Mttmkfdir)
-.  if !empty(PKGPATH:Mfonts/ttmkfdir2)
+.  if ${PKGPATH} == fonts/ttmkfdir2
 MAKEFLAGS+=			TOOLS_IGNORE.ttmkfdir=
 .  elif !empty(_TOOLS_USE_PKGSRC.ttmkfdir:M[yY][eE][sS])
 TOOLS_DEPENDS.ttmkfdir?=	ttmkfdir2>=20021109:../../fonts/ttmkfdir2
 TOOLS_CREATE+=			ttmkfdir
-TOOLS_PATH.ttmkfdir=		${LOCALBASE}/bin/ttmkfdir
+TOOLS_PATH.ttmkfdir=		${TOOLBASE}/bin/ttmkfdir
 .  endif
 .endif
 
 .if !defined(TOOLS_IGNORE.type1inst) && !empty(_USE_TOOLS:Mtype1inst)
-.  if !empty(PKGPATH:Mfonts/type1inst)
+.  if ${PKGPATH} == fonts/type1inst
 MAKEFLAGS+=			TOOLS_IGNORE.type1inst=
 .  elif !empty(_TOOLS_USE_PKGSRC.type1inst:M[yY][eE][sS])
 TOOLS_DEPENDS.type1inst?=	type1inst>=0.6.1:../../fonts/type1inst
 TOOLS_CREATE+=			type1inst
-TOOLS_PATH.type1inst=		${LOCALBASE}/bin/type1inst
+TOOLS_PATH.type1inst=		${TOOLBASE}/bin/type1inst
 .  endif
 .endif
 
 .if !defined(TOOLS_IGNORE.unrar) && !empty(_USE_TOOLS:Munrar)
-.  if !empty(PKGPATH:Marchivers/unrar)
+.  if ${PKGPATH} == archivers/unrar
 MAKEFLAGS+=			TOOLS_IGNORE.unrar=
 .  elif !empty(_TOOLS_USE_PKGSRC.unrar:M[yY][eE][sS])
 TOOLS_DEPENDS.unrar?=		unrar>=3.3.4:../../archivers/unrar
 TOOLS_CREATE+=			unrar
-TOOLS_PATH.unrar=		${LOCALBASE}/bin/unrar
+TOOLS_PATH.unrar=		${TOOLBASE}/bin/unrar
 .  endif
 .endif
 
 .if !defined(TOOLS_IGNORE.unzip) && !empty(_USE_TOOLS:Munzip)
-.  if !empty(PKGPATH:Marchivers/unzip)
+.  if ${PKGPATH} == archivers/unzip
 MAKEFLAGS+=			TOOLS_IGNORE.unzip=
 .  elif !empty(_TOOLS_USE_PKGSRC.unzip:M[yY][eE][sS])
 TOOLS_DEPENDS.unzip?=		unzip-[0-9]*:../../archivers/unzip
 TOOLS_CREATE+=			unzip
-TOOLS_PATH.unzip=		${LOCALBASE}/bin/unzip
+TOOLS_PATH.unzip=		${TOOLBASE}/bin/unzip
 .  endif
 .endif
 
 .if !defined(TOOLS_IGNORE.unzoo) && !empty(_USE_TOOLS:Munzoo)
-.  if !empty(PKGPATH:Marchivers/unzoo)
+.  if ${PKGPATH} == archivers/unzoo
 MAKEFLAGS+=			TOOLS_IGNORE.unzoo=
 .  elif !empty(_TOOLS_USE_PKGSRC.unzoo:M[yY][eE][sS])
 TOOLS_DEPENDS.unzoo?=		unzoo-[0-9]*:../../archivers/unzoo
 TOOLS_CREATE+=			unzoo
-TOOLS_PATH.unzoo=		${LOCALBASE}/bin/unzoo
+TOOLS_PATH.unzoo=		${TOOLBASE}/bin/unzoo
 .  endif
 .endif
 
 .if !defined(TOOLS_IGNORE.wget) && !empty(_USE_TOOLS:Mwget)
-.  if !empty(PKGPATH:Mnet/wget)
+.  if ${PKGPATH} == net/wget
 MAKEFLAGS+=			TOOLS_IGNORE.wget=
 .  elif !empty(_TOOLS_USE_PKGSRC.wget:M[yY][eE][sS])
 TOOLS_DEPENDS.wget?=		wget-[0-9]*:../../net/wget
-TOOLS_PATH.wget=		${LOCALBASE}/bin/wget
+TOOLS_PATH.wget=		${TOOLBASE}/bin/wget
 .  endif
 .endif
 
 .if !defined(TOOLS_IGNORE.wish) && !empty(_USE_TOOLS:Mwish)
-.  if !empty(PKGPATH:Mx11/tk)
+.  if ${PKGPATH} == x11/tk
 MAKEFLAGS+=			TOOLS_IGNORE.wish=
 .  elif !empty(_TOOLS_USE_PKGSRC.wish:M[yY][eE][sS])
 TOOLS_DEPENDS.wish?=		tk>=8.4:../../x11/tk
 TOOLS_CREATE+=			wish
-TOOLS_PATH.wish=		${LOCALBASE}/bin/wish
+TOOLS_PATH.wish=		${TOOLBASE}/bin/wish
 .  endif
 .endif
 
 .if !defined(TOOLS_IGNORE.xargs) && !empty(_USE_TOOLS:Mxargs)
-.  if !empty(PKGPATH:Msysutils/findutils)
+.  if ${PKGPATH} == sysutils/findutils
 MAKEFLAGS+=			TOOLS_IGNORE.xargs=
 .  elif !empty(_TOOLS_USE_PKGSRC.xargs:M[yY][eE][sS])
 TOOLS_DEPENDS.xargs?=		findutils>=4.1:../../sysutils/findutils
 TOOLS_CREATE+=			xargs
-TOOLS_PATH.xargs=		${LOCALBASE}/bin/gxargs
+TOOLS_PATH.xargs=		${TOOLBASE}/bin/gxargs
 TOOLS_ARGS.xargs=		-r	# don't run command if stdin is empty
 .  endif
 .endif
@@ -834,23 +868,23 @@ TOOLS_ARGS.xargs=		-r	# don't run command if stdin is empty
 _TOOLS.xz=	xz xzcat
 .for _t_ in ${_TOOLS.xz}
 .  if !defined(TOOLS_IGNORE.${_t_}) && !empty(_USE_TOOLS:M${_t_})
-.    if !empty(PKGPATH:Marchivers/xz)
+.    if ${PKGPATH} == archivers/xz
 MAKEFLAGS+=			TOOLS_IGNORE.${_t_}=
 .    elif !empty(_TOOLS_USE_PKGSRC.${_t_}:M[yY][eE][sS])
 TOOLS_DEPENDS.${_t_}?=		xz>=4.999.9betanb1:../../archivers/xz
 TOOLS_CREATE+=			${_t_}
-TOOLS_PATH.${_t_}=		${LOCALBASE}/bin/${_t_}
+TOOLS_PATH.${_t_}=		${TOOLBASE}/bin/${_t_}
 .    endif
 .  endif
 .endfor
 
 .if !defined(TOOLS_IGNORE.yacc) && !empty(_USE_TOOLS:Myacc)
-.  if !empty(PKGPATH:Mdevel/bison)
+.  if ${PKGPATH} == devel/bison
 MAKEFLAGS+=			TOOLS_IGNORE.yacc=
 .  elif !empty(_TOOLS_USE_PKGSRC.yacc:M[yY][eE][sS])
 TOOLS_DEPENDS.yacc?=		bison>=1.0:../../devel/bison
 TOOLS_CREATE+=			yacc
-TOOLS_PATH.yacc=		${LOCALBASE}/bin/bison
+TOOLS_PATH.yacc=		${TOOLBASE}/bin/bison
 TOOLS_ARGS.yacc=		-y
 #
 # bison/yacc is typically a build tool whose path is not embedded in
@@ -860,17 +894,23 @@ TOOLS_ARGS.yacc=		-y
 #
 TOOLS_VALUE_GNU.yacc=		${TOOLS_CMDLINE.yacc}
 .  endif
+.elif !empty(OSX_TOOLS_FORCE_NOOP:Myacc)
+.  if (defined(TOOLS_IGNORE.bison-yacc) || empty(_USE_TOOLS:Mbison-yacc)) \
+   && (defined(TOOLS_IGNORE.byacc) || empty(_USE_TOOLS:Mbyacc))
+# After 2024Q1: switch to TOOLS_FAIL and/or generalize to all undeclared tools
+TOOLS_NOOP+=			yacc
+.  endif
 .endif
 
 _TOOLS.zip=	zip zipcloak zipnote zipsplit
 .for _t_ in ${_TOOLS.zip}
 .  if !defined(TOOLS_IGNORE.${_t_}) && !empty(_USE_TOOLS:M${_t_})
-.    if !empty(PKGPATH:Marchivers/zip)
+.    if ${PKGPATH} == archivers/zip
 MAKEFLAGS+=			TOOLS_IGNORE.${_t_}=
 .    elif !empty(_TOOLS_USE_PKGSRC.${_t_}:M[yY][eE][sS])
 TOOLS_DEPENDS.${_t_}?=		zip-[0-9]*:../../archivers/zip
 TOOLS_CREATE+=			${_t_}
-TOOLS_PATH.${_t_}=		${LOCALBASE}/bin/${_t_}
+TOOLS_PATH.${_t_}=		${TOOLBASE}/bin/${_t_}
 .    endif
 .  endif
 .endfor
@@ -929,15 +969,15 @@ _TOOLS.perl=			perl perldoc pod2html pod2man pod2text
 
 .for _t_ in ${_TOOLS.perl}
 .  if !defined(TOOLS_IGNORE.${_t_}) && !empty(_USE_TOOLS:M${_t_})
-.    if !empty(PKGPATH:Mlang/perl5)
+.    if ${PKGPATH} == lang/perl5
 MAKEFLAGS+=			TOOLS_IGNORE.${_t_}=
 .    elif !empty(_TOOLS_USE_PKGSRC.${_t_}:M[yY][eE][sS]) || \
-     !empty(DEPENDS:Mp5-*) || !empty(PERL5_PREFIX:M${PREFIX})
+     ${DEPENDS:Mp5-*} || !empty(PERL5_PREFIX:M${PREFIX})
 .      include "../../lang/perl5/version.mk"
 _TOOLS_USE_PKGSRC.perl=		yes
 TOOLS_DEPENDS.${_t_}?=		perl>=${PERL5_REQD}:../../lang/perl5
 TOOLS_CREATE+=			${_t_}
-TOOLS_PATH.${_t_}=		${LOCALBASE}/bin/${_t_}
+TOOLS_PATH.${_t_}=		${TOOLBASE}/bin/${_t_}
 .    endif
 .  endif
 .endfor
@@ -952,12 +992,12 @@ _TOOLS.coreutils=	basename cat chgrp chmod chown cp cut date	\
 
 .for _t_ in ${_TOOLS.coreutils}
 .  if !defined(TOOLS_IGNORE.${_t_}) && !empty(_USE_TOOLS:M${_t_})
-.    if !empty(PKGPATH:Msysutils/coreutils)
+.    if ${PKGPATH} == sysutils/coreutils
 MAKEFLAGS+=		TOOLS_IGNORE.${_t_}=
 .    elif !empty(_TOOLS_USE_PKGSRC.${_t_}:M[yY][eE][sS])
 TOOLS_DEPENDS.${_t_}?=	coreutils>=5.2.1:../../sysutils/coreutils
 TOOLS_CREATE+=		${_t_}
-TOOLS_PATH.${_t_}=	${LOCALBASE}/bin/g${_t_}
+TOOLS_PATH.${_t_}=	${TOOLBASE}/bin/g${_t_}
 .    endif
 .  endif
 .endfor
@@ -966,50 +1006,68 @@ TOOLS_PATH.${_t_}=	${LOCALBASE}/bin/g${_t_}
 # by bmake.
 #
 .if !defined(TOOLS_IGNORE.[) && !empty(_USE_TOOLS:M\[)
-.  if !empty(PKGPATH:Msysutils/coreutils)
+.  if ${PKGPATH} == sysutils/coreutils
 MAKEFLAGS+=		TOOLS_IGNORE.[=
 .  elif !empty(_TOOLS_USE_PKGSRC.[:M[yY][eE][sS])
 TOOLS_DEPENDS.[?=	coreutils>=5.2.1:../../sysutils/coreutils
 TOOLS_CREATE+=		[
-TOOLS_PATH.[=		${LOCALBASE}/bin/g[
+TOOLS_PATH.[=		${TOOLBASE}/bin/g[
 .  endif
 .endif
 
 ######################################################################
 
 # These tools are all supplied by the textproc/grep package if there is
-# no native tool available.
+# no native tool available.  If explicit GNU versions are requested via
+# "ggrep" then they are preferred.
 #
 _TOOLS.grep=	egrep fgrep grep
 
-.for _t_ in ${_TOOLS.grep}
-.  if !defined(TOOLS_IGNORE.${_t_}) && !empty(_USE_TOOLS:M${_t_})
-.    if !empty(PKGPATH:Mtextproc/grep)
+.if !defined(TOOLS_IGNORE.ggrep) && !empty(_USE_TOOLS:Mggrep)
+.  if ${PKGPATH} == textproc/grep
+MAKEFLAGS+=		TOOLS_IGNORE.ggrep=
+.  elif !empty(_TOOLS_USE_PKGSRC.ggrep:M[yY][eE][sS])
+TOOLS_DEPENDS.ggrep?=	grep>=2.5.1:../../textproc/grep
+.    for _t_ in ${_TOOLS.grep}
+TOOLS_CREATE+=		g${_t_}
+TOOLS_PATH.${_t_}=	${TOOLBASE}/bin/ggrep
+TOOLS_PATH.g${_t_}=	${TOOLBASE}/bin/ggrep
+.    endfor
+TOOLS_ARGS.egrep=	-E
+TOOLS_ARGS.gegrep=	-E
+TOOLS_ARGS.fgrep=	-F
+TOOLS_ARGS.gfgrep=	-F
+.  endif
+.else
+.  for _t_ in ${_TOOLS.grep}
+.    if !defined(TOOLS_IGNORE.${_t_}) && !empty(_USE_TOOLS:M${_t_})
+.      if ${PKGPATH} == textproc/grep
 MAKEFLAGS+=		TOOLS_IGNORE.${_t_}=
-.    elif !empty(_TOOLS_USE_PKGSRC.${_t_}:M[yY][eE][sS])
+.      elif !empty(_TOOLS_USE_PKGSRC.${_t_}:M[yY][eE][sS])
 TOOLS_DEPENDS.${_t_}?=	grep>=2.5.1:../../textproc/grep
 TOOLS_CREATE+=		${_t_}
-TOOLS_PATH.${_t_}=	${LOCALBASE}/bin/g${_t_}
+TOOLS_PATH.${_t_}=	${TOOLBASE}/bin/g${_t_}
+.      endif
 .    endif
-.  endif
-.endfor
+.  endfor
+.endif
 
 ######################################################################
 
-# These tools are supplied by textproc/mdocml as replacements for their
+# These tools are supplied by textproc/mandoc as replacements for their
 # groff counterparts.  As this package has fewer dependencies it should
 # be preferred over groff wherever possible.
 #
-_TOOLS.mdocml=	nroff
+_TOOLS.mandoc=	mandoc nroff
 
-.for _t_ in ${_TOOLS.mdocml}
+.for _t_ in ${_TOOLS.mandoc}
 .  if !defined(TOOLS_IGNORE.${_t_}) && !empty(_USE_TOOLS:M${_t_})
-.    if !empty(PKGPATH:Mtextproc/mdocml)
+.    if ${PKGPATH} == textproc/mandoc
 MAKEFLAGS+=		TOOLS_IGNORE.${_t_}=
 .    elif !empty(_TOOLS_USE_PKGSRC.${_t_}:M[yY][eE][sS])
-TOOLS_DEPENDS.${_t_}?=	mdocml>=1.12.0nb3:../../textproc/mdocml
+TOOLS_DEPENDS.${_t_}?=	mandoc>=1.12.0nb3:../../textproc/mandoc
 TOOLS_CREATE+=		${_t_}
-TOOLS_PATH.${_t_}=	${LOCALBASE}/bin/mandoc
+TOOLS_PATH.${_t_}=	${TOOLBASE}/bin/mandoc
 .    endif
 .  endif
 .endfor
@@ -1023,7 +1081,7 @@ _TOOLS.groff=	groff soelim tbl
 
 .for _t_ in ${_TOOLS.groff}
 .  if !defined(TOOLS_IGNORE.${_t_}) && !empty(_USE_TOOLS:M${_t_})
-.    if !empty(PKGPATH:Mtextproc/groff)
+.    if ${PKGPATH} == textproc/groff
 MAKEFLAGS+=		TOOLS_IGNORE.${_t_}=
 .    else
 .      if defined(_TOOLS_USE_PKGSRC.groff) && \
@@ -1034,10 +1092,10 @@ _TOOLS_USE_PKGSRC.${_t_}= yes
 TOOLS_DEPENDS.${_t_}?=	groff>=1.19.2nb3:../../textproc/groff
 TOOLS_CREATE+=		${_t_}
 .        if "${_t_}" != "groff"
-TOOLS_PATH.${_t_}=	${LOCALBASE}/bin/g${_t_}
+TOOLS_PATH.${_t_}=	${TOOLBASE}/bin/g${_t_}
 TOOLS_ALIASES.${_t_}=	g${_t_}
 .        else
-TOOLS_PATH.${_t_}=	${LOCALBASE}/bin/${_t_}
+TOOLS_PATH.${_t_}=	${TOOLBASE}/bin/${_t_}
 .        endif
 .      endif
 .    endif
@@ -1047,12 +1105,12 @@ TOOLS_PATH.${_t_}=	${LOCALBASE}/bin/${_t_}
 # ``gsoelim'' is the real tool ``soelim'' above, but the
 # legacy tools names are still possible.
 .if !defined(TOOLS_IGNORE.gsoelim) && !empty(_USE_TOOLS:Mgsoelim)
-.  if !empty(PKGPATH:Mtextproc/groff)
+.  if ${PKGPATH} == textproc/groff
 MAKEFLAGS+=		TOOLS_IGNORE.gsoelim=
 .  elif !empty(_TOOLS_USE_PKGSRC.gsoelim:M[yY][eE][sS])
 TOOLS_DEPENDS.gsoelim?=	groff>=1.19nb4:../../textproc/groff
 TOOLS_CREATE+=		gsoelim
-TOOLS_PATH.gsoelim=	${LOCALBASE}/bin/gsoelim
+TOOLS_PATH.gsoelim=	${TOOLBASE}/bin/gsoelim
 .  endif
 TOOLS_ALIASES.gsoelim=	soelim
 .endif
@@ -1066,12 +1124,12 @@ _TOOLS.diffutils=	cmp diff diff3 sdiff
 
 .for _t_ in ${_TOOLS.diffutils}
 .  if !defined(TOOLS_IGNORE.${_t_}) && !empty(_USE_TOOLS:M${_t_})
-.    if !empty(PKGPATH:Mdevel/diffutils)
+.    if ${PKGPATH} == devel/diffutils
 MAKEFLAGS+=		TOOLS_IGNORE.${_t_}=
 .    elif !empty(_TOOLS_USE_PKGSRC.${_t_}:M[yY][eE][sS])
 TOOLS_DEPENDS.${_t_}?=	diffutils>=2.8.1:../../devel/diffutils
 TOOLS_CREATE+=		${_t_}
-TOOLS_PATH.${_t_}=	${LOCALBASE}/bin/g${_t_}
+TOOLS_PATH.${_t_}=	${TOOLBASE}/bin/g${_t_}
 .    endif
 .  endif
 .endfor
@@ -1099,13 +1157,12 @@ MAKEVARS+=			TOOLS_DEPENDS.ghostscript
 
 .for _t_ in ${_TOOLS.ghostscript}
 .  if !defined(TOOLS_IGNORE.${_t_}) && !empty(_USE_TOOLS:M${_t_})
-.    if !empty(PKGPATH:Mprint/ghostscript) || \
-        !empty(PKGPATH:Mprint/ghostscript-esp)
+.    if ${PKGPATH} == print/ghostscript
 MAKEFLAGS+=		TOOLS_IGNORE.${_t_}=
 .    elif !empty(_TOOLS_USE_PKGSRC.${_t_}:M[yY][eE][sS])
 TOOLS_DEPENDS.${_t_}?=	${TOOLS_DEPENDS.ghostscript}
 TOOLS_CREATE+=		${_t_}
-TOOLS_PATH.${_t_}=	${LOCALBASE}/bin/${_t_}
+TOOLS_PATH.${_t_}=	${TOOLBASE}/bin/${_t_}
 .    endif
 .  endif
 .endfor
@@ -1115,127 +1172,127 @@ TOOLS_PATH.${_t_}=	${LOCALBASE}/bin/${_t_}
 # For modular Xorg, these are individual packages.
 #
 .if !defined(TOOLS_IGNORE.iceauth) && !empty(_USE_TOOLS:Miceauth)
-.  if !empty(PKGPATH:Mx11/iceauth)
+.  if ${PKGPATH} == x11/iceauth
 MAKEFLAGS+=		TOOLS_IGNORE.iceauth=
 .  elif !empty(_TOOLS_USE_PKGSRC.iceauth:M[yY][eE][sS])
 TOOLS_CREATE+=			iceauth
-.    if !empty(X11_TYPE:Mnative)
+.    if ${X11_TYPE} == native
 TOOLS_PATH.iceauth=	${X11BASE}/bin/iceauth
 .    else
 TOOLS_DEPENDS.iceauth?=		iceauth-[0-9]*:../../x11/iceauth
-TOOLS_PATH.iceauth=		${LOCALBASE}/bin/iceauth
+TOOLS_PATH.iceauth=		${TOOLBASE}/bin/iceauth
 .    endif
 .  endif
 .endif
 
 .if !defined(TOOLS_IGNORE.mkfontdir) && !empty(_USE_TOOLS:Mmkfontdir)
-.  if !empty(PKGPATH:Mfonts/mkfontdir)
+.  if ${PKGPATH} == fonts/mkfontscale
 MAKEFLAGS+=		TOOLS_IGNORE.mkfontdir=
 .  elif !empty(_TOOLS_USE_PKGSRC.mkfontdir:M[yY][eE][sS])
 TOOLS_CREATE+=			mkfontdir
-.    if !empty(X11_TYPE:Mnative)
+.    if ${X11_TYPE} == native
 TOOLS_PATH.mkfontdir=	${X11BASE}/bin/mkfontdir
 .    else
-TOOLS_DEPENDS.mkfontdir?=	mkfontdir-[0-9]*:../../fonts/mkfontdir
-TOOLS_PATH.mkfontdir=		${LOCALBASE}/bin/mkfontdir
+TOOLS_DEPENDS.mkfontdir?=	mkfontscale>=1.2:../../fonts/mkfontscale
+TOOLS_PATH.mkfontdir=		${TOOLBASE}/bin/mkfontdir
 .    endif
 .  endif
 .endif
 
 .if !defined(TOOLS_IGNORE.mkfontscale) && !empty(_USE_TOOLS:Mmkfontscale)
-.  if !empty(PKGPATH:Mfonts/mkfontscale)
+.  if ${PKGPATH} == fonts/mkfontscale
 MAKEFLAGS+=		TOOLS_IGNORE.mkfontscale=
 .  elif !empty(_TOOLS_USE_PKGSRC.mkfontscale:M[yY][eE][sS])
 TOOLS_CREATE+=			mkfontscale
-.    if !empty(X11_TYPE:Mnative)
+.    if ${X11_TYPE} == native
 TOOLS_PATH.mkfontscale=	${X11BASE}/bin/mkfontscale
 .    else
 TOOLS_DEPENDS.mkfontscale?=	mkfontscale-[0-9]*:../../fonts/mkfontscale
-TOOLS_PATH.mkfontscale=		${LOCALBASE}/bin/mkfontscale
+TOOLS_PATH.mkfontscale=		${TOOLBASE}/bin/mkfontscale
 .    endif
 .  endif
 .endif
 
 .if !defined(TOOLS_IGNORE.bdftopcf) && !empty(_USE_TOOLS:Mbdftopcf)
-.  if !empty(PKGPATH:Mfonts/bdftopcf)
+.  if ${PKGPATH} == fonts/bdftopcf
 MAKEFLAGS+=		TOOLS_IGNORE.bdftopcf=
 .  elif !empty(_TOOLS_USE_PKGSRC.bdftopcf:M[yY][eE][sS])
 TOOLS_CREATE+=			bdftopcf
-.    if !empty(X11_TYPE:Mnative) && exists(${X11BASE}/bin/bdftopcf)
+.    if ${X11_TYPE} == native && exists(${X11BASE}/bin/bdftopcf)
 TOOLS_PATH.bdftopcf=	${X11BASE}/bin/bdftopcf
 .    else
 TOOLS_DEPENDS.bdftopcf?=	bdftopcf-[0-9]*:../../fonts/bdftopcf
-TOOLS_PATH.bdftopcf=		${LOCALBASE}/bin/bdftopcf
+TOOLS_PATH.bdftopcf=		${TOOLBASE}/bin/bdftopcf
 .    endif
 .  endif
 .endif
 
 .if !defined(TOOLS_IGNORE.ucs2any) && !empty(_USE_TOOLS:Mucs2any)
-.  if !empty(PKGPATH:Mfonts/font-util)
+.  if ${PKGPATH} == fonts/font-util
 MAKEFLAGS+=		TOOLS_IGNORE.ucs2any=
 .  elif !empty(_TOOLS_USE_PKGSRC.ucs2any:M[yY][eE][sS])
 TOOLS_CREATE+=			ucs2any
-.    if !empty(X11_TYPE:Mnative)
+.    if ${X11_TYPE} == native
 TOOLS_PATH.ucs2any=	${X11BASE}/bin/ucs2any
 .    else
 TOOLS_DEPENDS.ucs2any?=		font-util-[0-9]*:../../fonts/font-util
-TOOLS_PATH.ucs2any=		${LOCALBASE}/bin/ucs2any
+TOOLS_PATH.ucs2any=		${TOOLBASE}/bin/ucs2any
 .    endif
 .  endif
 .endif
 
 .if !defined(TOOLS_IGNORE.bdftruncate) && !empty(_USE_TOOLS:Mbdftruncate)
-.  if !empty(PKGPATH:Mfonts/font-util)
+.  if ${PKGPATH} == fonts/font-util
 MAKEFLAGS+=		TOOLS_IGNORE.bdftruncate=
 .  elif !empty(_TOOLS_USE_PKGSRC.bdftruncate:M[yY][eE][sS])
 TOOLS_CREATE+=			bdftruncate
-.    if !empty(X11_TYPE:Mnative)
+.    if ${X11_TYPE} == native
 TOOLS_PATH.bdftruncate=	${X11BASE}/bin/bdftruncate
 .    else
 TOOLS_DEPENDS.bdftruncate?=	font-util-[0-9]*:../../fonts/font-util
-TOOLS_PATH.bdftruncate=		${LOCALBASE}/bin/bdftruncate
+TOOLS_PATH.bdftruncate=		${TOOLBASE}/bin/bdftruncate
 .    endif
 .  endif
 .endif
 
 .if !defined(TOOLS_IGNORE.xauth) && !empty(_USE_TOOLS:Mxauth)
-.  if !empty(PKGPATH:Mx11/xauth)
+.  if ${PKGPATH} == x11/xauth
 MAKEFLAGS+=		TOOLS_IGNORE.xauth=
 .  elif !empty(_TOOLS_USE_PKGSRC.xauth:M[yY][eE][sS])
 TOOLS_CREATE+=			xauth
-.    if !empty(X11_TYPE:Mnative)
+.    if ${X11_TYPE} == native
 TOOLS_PATH.xauth=	${X11BASE}/bin/xauth
 .    else
 TOOLS_DEPENDS.xauth?=		xauth-[0-9]*:../../x11/xauth
-TOOLS_PATH.xauth=		${LOCALBASE}/bin/xauth
+TOOLS_PATH.xauth=		${TOOLBASE}/bin/xauth
 .    endif
 .  endif
 .endif
 
 .if !defined(TOOLS_IGNORE.xinit) && !empty(_USE_TOOLS:Mxinit)
-.  if !empty(PKGPATH:Mx11/xinit)
+.  if ${PKGPATH} == x11/xinit
 MAKEFLAGS+=		TOOLS_IGNORE.xinit=
 .  elif !empty(_TOOLS_USE_PKGSRC.xinit:M[yY][eE][sS])
 TOOLS_CREATE+=			xinit
-.    if !empty(X11_TYPE:Mnative)
+.    if ${X11_TYPE} == native
 TOOLS_PATH.xinit=	${X11BASE}/bin/xinit
 .    else
 TOOLS_DEPENDS.xinit?=		xinit-[0-9]*:../../x11/xinit
-TOOLS_PATH.xinit=		${LOCALBASE}/bin/xinit
+TOOLS_PATH.xinit=		${TOOLBASE}/bin/xinit
 .    endif
 .  endif
 .endif
 
 .if !defined(TOOLS_IGNORE.xmessage) && !empty(_USE_TOOLS:Mxmessage)
-.  if !empty(PKGPATH:Mx11/xmessage)
+.  if ${PKGPATH} == x11/xmessage
 MAKEFLAGS+=		TOOLS_IGNORE.xmessage=
 .  elif !empty(_TOOLS_USE_PKGSRC.xmessage:M[yY][eE][sS])
 TOOLS_CREATE+=			xmessage
-.    if !empty(X11_TYPE:Mnative)
+.    if ${X11_TYPE} == native
 TOOLS_PATH.xmessage=	${X11BASE}/bin/xmessage
 .    else
 TOOLS_DEPENDS.xmessage?=		xmessage-[0-9]*:../../x11/xmessage
-TOOLS_PATH.xmessage=		${LOCALBASE}/bin/xmessage
+TOOLS_PATH.xmessage=		${TOOLBASE}/bin/xmessage
 .    endif
 .  endif
 .endif
@@ -1252,17 +1309,17 @@ _TOOLS.x11-imake=	imake mkdirhier xmkmf
       !empty(_TOOLS_USE_PKGSRC.${_t_}:M[yY][eE][sS])
 TOOLS_CREATE+=		${_t_}
 TOOLS_DEPENDS.${_t_}?=	imake-[0-9]*:../../devel/imake
-TOOLS_PATH.${_t_}=	${LOCALBASE}/bin/${_t_}
+TOOLS_PATH.${_t_}=	${TOOLBASE}/bin/${_t_}
 .  endif
 .endfor
 
 .if !defined(TOOLS_IGNORE.makedepend) && !empty(_USE_TOOLS:Mmakedepend) && \
     !empty(_TOOLS_USE_PKGSRC.makedepend:M[yY][eE][sS])
 TOOLS_CREATE+=		makedepend
-.  if defined(X11_TYPE) && !empty(X11_TYPE:Mmodular)
+.  if ${X11_TYPE:U} == modular
 TOOLS_DEPENDS.makedepend?=	makedepend-[0-9]*:../../devel/makedepend
-TOOLS_PATH.makedepend=	${LOCALBASE}/bin/makedepend
-.  else # !empty(X11_TYPE:Mnative)
+TOOLS_PATH.makedepend=	${TOOLBASE}/bin/makedepend
+.  else
 TOOLS_PATH.makedepend=	${X11BASE}/bin/makedepend
 .  endif
 .endif
@@ -1270,6 +1327,16 @@ TOOLS_PATH.makedepend=	${X11BASE}/bin/makedepend
 ######################################################################
 
 .for _t_ in ${_USE_TOOLS}
+###
+### For each tool that depends on X11 for its native version, make
+### sure it is really installed (i.e. xbase has been installed).
+###
+.  if defined(TOOLS_PATH.${_t_}) && ${X11_TYPE:U} == native
+.    if !exists(${TOOLS_PATH.${_t_}}) && !empty(TOOLS_PATH.${_t_}:M${X11BASE}*)
+_tmiss_+=	${_t_}
+.    endif
+.  endif
+
 .  if !empty(_TOOLS_USE_PKGSRC.${_t_}:M[yY][eE][sS]) && \
       !defined(TOOLS_IGNORE.${_t_})
 #####
@@ -1277,7 +1344,7 @@ TOOLS_PATH.makedepend=	${X11BASE}/bin/makedepend
 #####
 .    if defined(_TOOLS_DEPMETHOD.${_t_}) && defined(TOOLS_DEPENDS.${_t_})
 .      for _dep_ in ${TOOLS_DEPENDS.${_t_}}
-_dep_test := ${_dep_:C/\:.*$//}
+_dep_test:= ${_dep_:C/\:.*$//}
 .        if empty(${_TOOLS_DEPMETHOD.${_t_}}:C/\:.*$//:M${_dep_test})
 ${_TOOLS_DEPMETHOD.${_t_}}+=	${_dep_}
 .        endif
@@ -1330,6 +1397,10 @@ ${_v_}?=	${TOOLS_CMDLINE_${_TOOLS_VARNAME.${_t_}}}
 .  endif
 .endfor
 
+.if !empty(_tmiss_)
+PKG_FAIL_REASON+=	"${X11BASE}: X11_TYPE=native but xbase set is not installed (missing: ${_tmiss_}).  Either set X11_TYPE to modular or install xbase."
+.endif
+
 ######################################################################
 
 # For each tool that pkgsrc requires, make sure that the "TOOL" name
@@ -1366,7 +1437,7 @@ ${_TOOLS_VARNAME.${_t_}}=	${TOOLS_${_TOOLS_VARNAME.${_t_}}}
 #
 .if defined(GNU_CONFIGURE)
 .  for _t_ in ${_USE_TOOLS}
-.    if defined(TOOLS_${_TOOLS_VARNAME.${_t_}})
+.    if defined(_TOOLS_VARNAME.${_t_}) && defined(TOOLS_${_TOOLS_VARNAME.${_t_}})
 TOOLS_VALUE_GNU.${_t_}?=	${TOOLS_CMDLINE.${_t_}}
 .    endif
 .    if defined(TOOLS_VALUE_GNU.${_t_})

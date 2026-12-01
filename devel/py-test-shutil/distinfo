@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.11 2024/11/30 08:58:07 adam Exp $
+
+BLAKE2s (pytest-shutil-1.8.1.tar.gz) = 5db18dbabad809687205581cc5adff330f84c6ee8345325f730080a0a8cf1d90
+SHA512 (pytest-shutil-1.8.1.tar.gz) = a946a069ece2ce3c2ae50c2fd22eb5d6b9b09db5c67db125772627e47ef8f4b45b2d4904eed767c78cf0324f18b2c2fc254dff265979d80912db4dd345642e0b
+Size (pytest-shutil-1.8.1.tar.gz) = 37554 bytes

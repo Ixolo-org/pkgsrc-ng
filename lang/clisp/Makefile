@@ -1,34 +1,35 @@
-# $NetBSD: Makefile,v 1.108 2016/09/20 14:10:25 wiz Exp $
+# $NetBSD: Makefile,v 1.123 2026/09/02 19:03:12 wiz Exp $
 
 DISTNAME=		clisp-2.49
-PKGREVISION=		22
+PKGREVISION=		30
 CATEGORIES=		lang
 MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=clisp/}
 #EXTRACT_SUFX=		.tar.bz2
 
 MAINTAINER=		asau@inbox.ru
-HOMEPAGE=		http://clisp.cons.org/
+HOMEPAGE=		https://clisp.sourceforge.io/
 COMMENT=		CLISP, a Common Lisp implementation
 LICENSE=		gnu-gpl-v2
 
 # XXX: is this still current?
 BROKEN_ON_PLATFORM+=	*-*-arm
-
-# makes the bulk build hang under MirBSD
-BROKEN_ON_PLATFORM+=	MirBSD-*-*
+BROKEN_ON_PLATFORM+=	*-*-aarch64*
 
 MAKE_JOBS_SAFE=		no
 
 # Installs a copy of its own depcomp, avoid libtool dependency here.
 OVERRIDE_DIRDEPTH.depcomp=	0
 
-GNU_CONFIGURE=		yes
+GNU_CONFIGURE=		yes	# not really, but very close
+GNU_CONFIGURE_STRICT=	no	# doesn't know --enable-option-checking
 CONFIGURE_DIRS=		.
 USE_LIBTOOL=		yes
 USE_PKGLOCALEDIR=	yes
 BUILD_DIRS=		src
 USE_TOOLS+=		groff
 UNLIMIT_RESOURCES=	datasize stacksize
+
+MKPIE_SUPPORTED=	no
 
 USE_GNU_CONFIGURE_HOST=	NO	# work around broken reasoning: "configure --host=..." => cross-building
 CONFIGURE_ARGS+=	--disable-maintainer-mode
@@ -44,11 +45,21 @@ TEST_TARGET=		check mod-check
 
 .include "../../mk/bsd.prefs.mk"
 
-.if ${MACHINE_ARCH:Malpha} || ${MACHINE_ARCH:Mamd64} || ${MACHINE_ARCH:Mx86_64} || ${OPSYS} == "DragonFly"
+.if ${MACHINE_ARCH} == alpha || ${MACHINE_ARCH} == amd64 || ${MACHINE_ARCH} == x86_64 || ${OPSYS} == DragonFly
 CONFIGURE_ARGS+=	--disable-mmap
 .endif
 
-.if $(MACHINE_ARCH:Mi386)
+# Try to make the built-in src/malloc/gmalloc.c work with modern GCC
+.if ${OPSYS} == "NetBSD"
+CFLAGS+=	-fno-builtin-calloc
+CFLAGS+=	-fno-builtin-malloc
+CFLAGS+=	-fno-builtin-memalign
+CFLAGS+=	-fno-builtin-realloc
+CFLAGS+=	-fno-builtin-valloc
+CFLAGS+=	-fno-builtin-free
+.endif
+
+.if ${MACHINE_ARCH} == i386
 CFLAGS+=		-falign-functions=4	# force the assumption
 .endif
 

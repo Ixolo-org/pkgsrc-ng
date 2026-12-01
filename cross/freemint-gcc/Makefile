@@ -1,8 +1,8 @@
-# $NetBSD: Makefile,v 1.4 2015/11/25 12:49:12 jperkin Exp $
+# $NetBSD: Makefile,v 1.9 2026/08/03 13:12:24 wiz Exp $
 
 DISTNAME=		gcc-4.6.4
 PKGNAME=		cross-freemint-${DISTNAME}
-PKGREVISION=		1
+PKGREVISION=		3
 CATEGORIES=		cross
 MASTER_SITES=		${MASTER_SITE_GNU:=gcc/gcc-4.6.4/}
 
@@ -13,6 +13,7 @@ EXTRACT_SUFX=		.tar.bz2
 
 PATCH_SITES=	http://vincent.riviere.free.fr/soft/m68k-atari-mint/archives/
 PATCHFILES=	gcc-4.6.4-mint-20130415.patch.bz2
+PATCH_DIST_STRIP=	-p0
 
 WRKSRC=		${WRKDIR}
 
@@ -38,10 +39,14 @@ CFLAGS+=		-fomit-frame-pointer
 HOSTDIR=		build-${MACHINE_ARCH}--${LOWER_OPSYS}
 
 CONFIGURE_ARGS+=	--target=m68k-atari-mint
-CONFIGURE_ARGS+=	--enable-languages=c,c++
+CONFIGURE_ARGS+=	--enable-languages=c,c++,objc,obj-c++
 CONFIGURE_ARGS+=	--disable-libstdcxx-pch
 CONFIGURE_ARGS+=	--disable-nls
 CONFIGURE_ARGS+=	--disable-multilib
+
+MKPIE_SUPPORTED=	no
+RELRO_SUPPORTED=	no
+PKGSRC_USE_STACK_CHECK=	no
 
 MAKE_ENV+=		SHELL=${TOOLS_PATH.bash}
 MAKE_ENV+=		FREEMINT_PREFIX=${FREEMINT_PREFIX}

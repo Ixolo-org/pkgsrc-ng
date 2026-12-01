@@ -1,0 +1,24 @@
+@comment $NetBSD: PLIST,v 1.3 2025/04/14 12:39:20 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/pyls_jsonrpc/__init__.py
+${PYSITELIB}/pyls_jsonrpc/__init__.pyc
+${PYSITELIB}/pyls_jsonrpc/__init__.pyo
+${PYSITELIB}/pyls_jsonrpc/_version.py
+${PYSITELIB}/pyls_jsonrpc/_version.pyc
+${PYSITELIB}/pyls_jsonrpc/_version.pyo
+${PYSITELIB}/pyls_jsonrpc/dispatchers.py
+${PYSITELIB}/pyls_jsonrpc/dispatchers.pyc
+${PYSITELIB}/pyls_jsonrpc/dispatchers.pyo
+${PYSITELIB}/pyls_jsonrpc/endpoint.py
+${PYSITELIB}/pyls_jsonrpc/endpoint.pyc
+${PYSITELIB}/pyls_jsonrpc/endpoint.pyo
+${PYSITELIB}/pyls_jsonrpc/exceptions.py
+${PYSITELIB}/pyls_jsonrpc/exceptions.pyc
+${PYSITELIB}/pyls_jsonrpc/exceptions.pyo
+${PYSITELIB}/pyls_jsonrpc/streams.py
+${PYSITELIB}/pyls_jsonrpc/streams.pyc
+${PYSITELIB}/pyls_jsonrpc/streams.pyo

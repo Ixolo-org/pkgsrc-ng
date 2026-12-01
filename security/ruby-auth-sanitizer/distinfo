@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.1.2.1 2026/11/11 13:31:54 maya Exp $
+
+BLAKE2s (auth-sanitizer-0.2.5.gem) = d5d64d3209b7f9ea613394cf668d639403523f853f8421cba5d045e8ecc8e463
+SHA512 (auth-sanitizer-0.2.5.gem) = 48a7b7985fa43afd89ab9130bd84c71bbe7c48f2444e20300665fe2d912a0a1b1c094d435dd318d7f07b9ece1fca05db0abd3ca959d3f16a1d3dba6bbc3b4e0e
+Size (auth-sanitizer-0.2.5.gem) = 33792 bytes

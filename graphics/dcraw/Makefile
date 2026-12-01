@@ -1,24 +1,29 @@
-# $NetBSD: Makefile,v 1.43 2015/07/16 16:46:47 adam Exp $
+# $NetBSD: Makefile,v 1.51 2025/12/04 13:01:50 wiz Exp $
 #
 # Changes can be found in the RCS file at
 # http://www.cybercom.net/~dcoffin/dcraw/RCS/dcraw.c,v
 
-DISTNAME=	dcraw-9.26.0
+DISTNAME=	dcraw-9.28.0
+PKGREVISION=	1
 CATEGORIES=	graphics
-MASTER_SITES=	http://www.cybercom.net/~dcoffin/dcraw/archive/
+MASTER_SITES=	https://dechifro.org/dcraw/archive/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.cybercom.net/~dcoffin/dcraw/
+HOMEPAGE=	https://dechifro.org/dcraw/
 COMMENT=	Raw digital camera decoder
+# Multiple options in the header; choose GPL2 as the only
+# straightforward method suitable for pkgsrc.
+LICENSE=	gnu-gpl-v2
 
 WRKSRC=			${WRKDIR}/${PKGBASE}
 
 USE_LANGUAGES=		c
 USE_PKGLOCALEDIR=	yes
 USE_TOOLS+=		msgfmt
+USE_FEATURES+=		strnlen
 
-LIBS+=		-lm -ljasper -ljpeg
-CFLAGS+=	-DLOCALEDIR=\"${PREFIX}/${PKGLOCALEDIR}/locale\"
+LIBS+=		-lm -ljpeg
+CPPFLAGS+=	-DLOCALEDIR=\"${PREFIX}/${PKGLOCALEDIR}/locale\"
 
 DCRAW_LOCALES=		ca cs da de eo es fr hu it ja nl pl pt ro ru sv zh_CN zh_TW
 
@@ -36,7 +41,7 @@ BROKEN_GETTEXT_DETECTION=	yes
 
 do-build:
 	set -e; cd ${WRKSRC};					\
-	${CC} ${CFLAGS} dcraw.c -o dcraw ${LDFLAGS} ${LIBS};	\
+	${CC} ${CFLAGS} ${CPPFLAGS} dcraw.c -o dcraw ${LDFLAGS} ${LIBS};	\
 	for l in ${DCRAW_LOCALES}; do				\
 		msgfmt -o dcraw_$${l}.mo dcraw_$${l}.po;	\
 	done;
@@ -54,6 +59,5 @@ do-install:
 .endfor
 
 .include "../../devel/gettext-lib/buildlink3.mk"
-.include "../../graphics/jasper/buildlink3.mk"
 .include "../../mk/jpeg.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

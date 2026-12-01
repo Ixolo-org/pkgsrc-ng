@@ -1,10 +1,9 @@
-# $NetBSD: Makefile,v 1.19 2015/04/25 14:22:53 tnn Exp $
-#
+# $NetBSD: Makefile,v 1.21 2025/01/06 21:49:10 ktnb Exp $
 
 DISTNAME=		circuslinux-1.0.3
-PKGREVISION=		13
+PKGREVISION=		14
 CATEGORIES=		games
-MASTER_SITES=		ftp://ftp.billsgames.com/unix/x/circus-linux/src/
+MASTER_SITES=		ftp://ftp.tuxpaint.org/unix/x/circus-linux/src/
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
 HOMEPAGE=		http://www.newbreedsoftware.com/circus-linux/

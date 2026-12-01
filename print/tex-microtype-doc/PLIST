@@ -1,4 +1,6 @@
-@comment $NetBSD: PLIST,v 1.2 2016/06/16 04:06:12 markd Exp $
+@comment $NetBSD: PLIST,v 1.4 2025/05/10 01:54:13 markd Exp $
+share/texmf-dist/doc/latex/microtype/DEPENDS.txt
 share/texmf-dist/doc/latex/microtype/README.md
+share/texmf-dist/doc/latex/microtype/microtype-code.pdf
 share/texmf-dist/doc/latex/microtype/microtype.pdf
 share/texmf-dist/doc/latex/microtype/test-microtype.tex

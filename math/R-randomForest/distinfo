@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2015/11/03 23:33:29 agc Exp $
+$NetBSD: distinfo,v 1.10 2024/11/16 01:42:54 mef Exp $
 
-SHA1 (R/randomForest_4.6-10.tar.gz) = 783a11470ec41e3a517e349288edef4825c56ec9
-RMD160 (R/randomForest_4.6-10.tar.gz) = bae834a90ae9d42f9a0e473c4a573413b4b06cd7
-SHA512 (R/randomForest_4.6-10.tar.gz) = 47ed09cdea58bc296f8a235d1d13457b10709f58e29a86445c98b66b9e02232cc60b19d725af7f56283366eb34ba857b0ba8d8e73adc93f0ed20eff400a9faae
-Size (R/randomForest_4.6-10.tar.gz) = 79096 bytes
+BLAKE2s (R/randomForest_4.7-1.2.tar.gz) = 094edea0bd9db44c804fe9173094dcfa01ebc798dbaeac32f26a5a1eb6815b40
+SHA512 (R/randomForest_4.7-1.2.tar.gz) = 562c8f23f6fba2f2588450b12140cc3cd18ce7efcfa8d4044c729fbb4893827a4c342425cd4cbc8f6068f2337862fcfbec26c6132bf121a9feedf2bf0ff98ff0
+Size (R/randomForest_4.7-1.2.tar.gz) = 81974 bytes

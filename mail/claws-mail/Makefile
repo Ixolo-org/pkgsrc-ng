@@ -1,19 +1,20 @@
-# $NetBSD: Makefile,v 1.78 2016/09/19 13:04:21 wiz Exp $
+# $NetBSD: Makefile,v 1.155 2026/09/02 19:03:15 wiz Exp $
 
 INSTALLATION_DIRS+=	${EGDIR}
 INSTALLATION_DIRS+=	share/claws-mail
 
-PKGREVISION= 1
+PKGREVISION= 36
 .include "Makefile.common"
 
 PKGNAME=	claws-mail-${CLAWS_VERSION}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-COMMENT=	X based e-mail and netnews client
+COMMENT=	Email client and news reader based on GTK+
 
 CONFLICTS+=	sylpheed-claws-[0-9]*
 
 USE_TOOLS+=		msgfmt
+TOOLS_BROKEN+=		perl
 PKGCONFIG_OVERRIDE+=	claws-mail.pc.in
 
 PKG_SYSCONFSUBDIR=	claws-mail
@@ -33,33 +34,6 @@ FACES_IS_INSTALLED!=	${PKG_INFO} -e faces || ${ECHO}
 EGDIR=		${PREFIX}/share/examples/claws-mail
 CONF_FILES=	${EGDIR}/mime.types ${PKG_SYSCONFDIR}/mime.types
 
-PKG_OPTIONS_VAR=	PKG_OPTIONS.claws-mail
-PKG_SUPPORTED_OPTIONS=	claws-mail-jpilot ldap inet6
-PKG_SUGGESTED_OPTIONS=	inet6
-
-.include "../../mk/bsd.options.mk"
-
-.if !empty(PKG_OPTIONS:Mclaws-mail-jpilot)
-CONFIGURE_ARGS+=	--enable-jpilot
-.  include "../../comms/pilot-link-libs/buildlink3.mk"
-.  include "../../comms/jpilot/buildlink3.mk"
-.else
-CONFIGURE_ARGS+=	--disable-jpilot
-.endif
-
-.if !empty(PKG_OPTIONS:Mldap)
-CONFIGURE_ARGS+=	--enable-ldap
-.  include "../../databases/openldap-client/buildlink3.mk"
-.else
-CONFIGURE_ARGS+=	--disable-ldap
-.endif
-
-.if !empty(PKG_OPTIONS:Minet6)
-CONFIGURE_ARGS+=	--enable-ipv6
-.else
-CONFIGURE_ARGS+=	--disable-ipv6
-.endif
-
 INSTALLATION_DIRS+=	share/applications
 
 post-install:
@@ -75,10 +49,13 @@ PLIST_SRC=	PLIST
 PLIST_SRC+=	PLIST.shred
 .endif
 
+.include "options.mk"
 .include "../../converters/libiconv/buildlink3.mk"
 .include "../../graphics/hicolor-icon-theme/buildlink3.mk"
-.include "../../x11/gtk2/buildlink3.mk"
+.include "../../x11/gtk3/buildlink3.mk"
+.if "${OPSYS}" != "Darwin"
 .include "../../x11/startup-notification/buildlink3.mk"
+.endif
 .include "../../x11/libSM/buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
 .include "../../mk/bdb.buildlink3.mk"

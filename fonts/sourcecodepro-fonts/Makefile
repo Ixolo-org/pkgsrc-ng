@@ -1,24 +1,21 @@
-# $NetBSD: Makefile,v 1.6 2016/06/11 18:55:07 wiz Exp $
+# $NetBSD: Makefile,v 1.10 2025/08/06 14:53:59 ryoon Exp $
 
-DISTNAME=	sourcecodepro-fonts-1.030
+DISTNAME=	OTF-source-code-pro-2.042R-u_1.062R-i
+PKGNAME=	${DISTNAME:S/OTF-source-code-pro-/sourcecodepro-fonts-/:C/R-u_[[:digit:]\.Ri\-]*//}
 CATEGORIES=	fonts
-MASTER_SITES=	https://github.com/adobe-fonts/source-code-pro/archive/2.010R-ro/
-DISTFILES=	1.030R-it.tar.gz
-DIST_SUBDIR=	${DISTNAME}
+MASTER_SITES=	${MASTER_SITE_GITHUB:=adobe-fonts/}
+GITHUB_PROJECT=	source-code-pro
+GITHUB_RELEASE=	2.042R-u/1.062R-i/1.026R-vf
+EXTRACT_SUFX=	.zip
 
 MAINTAINER=	ryoon@NetBSD.org
 HOMEPAGE=	https://adobe-fonts.github.io/source-code-pro/
 COMMENT=	Set of monospaced OpenType fonts designed for coding environments
 LICENSE=	ofl-v1.1
 
-WRKSRC=		${WRKDIR}/source-code-pro-2.010R-ro-1.030R-it
+WRKSRC=		${WRKDIR}/OTF
 
-USE_LANGUAGES=	# none
-NO_BUILD=	yes
-FONTS_DIR=	${PREFIX}/share/fonts/sourcecodepro
-INSTALLATION_DIRS=	share/fonts/sourcecodepro
+NO_BUILD=		yes
 
-do-install:
-	${INSTALL_DATA} ${WRKSRC}/OTF/*.otf  ${DESTDIR}${FONTS_DIR}
-
+.include "../../mk/fonts.mk"
 .include "../../mk/bsd.pkg.mk"

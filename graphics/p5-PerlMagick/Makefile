@@ -1,11 +1,12 @@
-# $NetBSD: Makefile,v 1.118 2016/06/12 09:44:29 leot Exp $
+# $NetBSD: Makefile,v 1.236 2026/09/02 19:02:49 wiz Exp $
 
+PKGREVISION= 6
 .include "../../graphics/ImageMagick/Makefile.common"
 
 PKGNAME=	p5-PerlMagick-${DISTVERSION}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.simplesystems.org/ImageMagick/www/perl-magick.html
+HOMEPAGE=	https://imagemagick.org/perl-magick/
 COMMENT=	Object-oriented Perl interface to ImageMagick
 
 DISTINFO_FILE=	${.CURDIR}/../../graphics/ImageMagick/distinfo
@@ -16,11 +17,11 @@ CONFIGURE_ARGS+=	--with-perl=${PERL5:Q}
 
 PERL5_CONFIGURE=	no
 PERL5_CONFIGURE_DIRS=	${WRKSRC}/PerlMagick
+PERL5_LDFLAGS=		-lMagickCore-7.Q16HDRI
 PERL5_PACKLIST=		auto/Image/Magick/.packlist
 BUILD_DIRS=		${PERL5_CONFIGURE_DIRS}
 
 pre-configure:
-	${RM} ${WRKSRC}/PerlMagick/Magick.pm
 	${LN} -sf ${WRKSRC}/PerlMagick/quantum/quantum.pm ${WRKSRC}/PerlMagick/quantum/Q16HDRI.pm
 	${LN} -sf ${WRKSRC}/PerlMagick/quantum/quantum.xs ${WRKSRC}/PerlMagick/quantum/Q16HDRI.xs
 

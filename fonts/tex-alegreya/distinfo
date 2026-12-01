@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.3 2016/06/16 03:57:26 markd Exp $
+$NetBSD: distinfo,v 1.11 2022/10/12 22:13:15 markd Exp $
 
-SHA1 (tex-alegreya-38689/alegreya.tar.xz) = 0b3029223c0d15cee1c800e60aee064cb4d3b023
-RMD160 (tex-alegreya-38689/alegreya.tar.xz) = ed9f9c615f6731b843543b324c6e7cc2fe3bf370
-SHA512 (tex-alegreya-38689/alegreya.tar.xz) = 08561f6283b4d2f03beb7f70da094479e5cdc6c450ae51baccf590b893441d0f0fb0b09cec22418aaa114953c83655e79e175cec5cffbd41b865ce8964e42e1b
-Size (tex-alegreya-38689/alegreya.tar.xz) = 4648596 bytes
+BLAKE2s (alegreya.r64384.tar.xz) = 2c96dbf886e282b4eb57475e4459359cda2689abef98f4d36ea4d92dc252a316
+SHA512 (alegreya.r64384.tar.xz) = 2bd5aa12890cecfa42b119f456ea63bf8b8f64edc4e2c55ed738cd24a80527245b0219330e1dc89e0a10e8ca17bb17ba928056ebf69955f2481d468a5cf97104
+Size (alegreya.r64384.tar.xz) = 23710500 bytes

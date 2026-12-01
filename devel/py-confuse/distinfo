@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2026/07/27 14:46:24 wiz Exp $
+
+BLAKE2s (confuse-2.2.1.tar.gz) = 4f4460cf29c58051c50f51effd0efdb7fc065d53cb4811f29267193c566a054d
+SHA512 (confuse-2.2.1.tar.gz) = 87de310a373c1615ded76a16a584c1967f71e430789b6cb5bf6a1b97f97eac1c1cf0b9f83a25874314866d3764e2e98c1078448f1f2d19fbdd3cfb66d140070b
+Size (confuse-2.2.1.tar.gz) = 52837 bytes

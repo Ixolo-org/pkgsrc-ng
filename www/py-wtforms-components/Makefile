@@ -1,25 +1,26 @@
-# $NetBSD: Makefile,v 1.6 2016/06/08 17:43:48 wiz Exp $
+# $NetBSD: Makefile,v 1.12 2025/04/14 20:28:04 adam Exp $
 
-DISTNAME=	WTForms-Components-0.9.7
-PKGNAME=	${PYPKGPREFIX}-${DISTNAME:tl}
-CATEGORIES=	python www
+DISTNAME=	wtforms_components-0.11.0
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME:S/_/-/}
+PKGREVISION=	2
+CATEGORIES=	www python
 MASTER_SITES=	${MASTER_SITE_PYPI:=W/WTForms-Components/}
 
-MAINTAINER=	rodent@NetBSD.org
+MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	https://github.com/kvesteri/wtforms-components
 COMMENT=	Additional fields, validators and widgets for WTForms
 LICENSE=	modified-bsd
 
-DEPENDS+=	${PYPKGPREFIX}-wtforms>=1.0.4:../../www/py-wtforms
-DEPENDS+=	${PYPKGPREFIX}-sqlalchemy>=0.8.0:../../databases/py-sqlalchemy
-DEPENDS+=	${PYPKGPREFIX}-sqlalchemy-utils>=0.23.1:../../databases/py-sqlalchemy-utils
-DEPENDS+=	${PYPKGPREFIX}-six>=1.4.1:../../lang/py-six
-DEPENDS+=	${PYPKGPREFIX}-validators>=0.5.0:../../textproc/py-validators
-DEPENDS+=	${PYPKGPREFIX}-intervals>=0.2.0:../../math/py-intervals
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+DEPENDS+=	${PYPKGPREFIX}-intervals>=0.6.0:../../math/py-intervals
+DEPENDS+=	${PYPKGPREFIX}-markupsafe>=1.0.0:../../textproc/py-markupsafe
+DEPENDS+=	${PYPKGPREFIX}-validators>=0.21:../../textproc/py-validators
+DEPENDS+=	${PYPKGPREFIX}-wtforms>=3.1.0:../../www/py-wtforms
+TEST_DEPENDS+=	${PYPKGPREFIX}-dateutil-[0-9]*:../../time/py-dateutil
+TEST_DEPENDS+=	${PYPKGPREFIX}-flexmock>=0.9.7:../../devel/py-flexmock
+TEST_DEPENDS+=	${PYPKGPREFIX}-wtforms-test>=0.1.1:../../www/py-wtforms-test
 
 USE_LANGUAGES=	# none
 
-.include "options.mk"
-
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

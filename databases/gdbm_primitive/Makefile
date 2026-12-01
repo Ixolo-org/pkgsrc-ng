@@ -1,9 +1,9 @@
-# $NetBSD: Makefile,v 1.21 2012/10/02 21:25:17 asau Exp $
+# $NetBSD: Makefile,v 1.23 2026/08/04 20:28:48 wiz Exp $
 #
 
 DISTNAME=	gdbm-prim-1.15
 PKGNAME=	${DISTNAME:S/-prim/_primitive/}
-PKGREVISION=	4
+PKGREVISION=	5
 CATEGORIES=	databases
 MASTER_SITES=	${MASTER_SITE_LOCAL}
 EXTRACT_SUFX=	.tar.gz-link.gz
@@ -16,6 +16,12 @@ EXTRACT_OPTS=		-f tar
 MAKE_ENV+=		BUILDLINK_LDFLAGS=${BUILDLINK_LDFLAGS:Q}
 MAKE_ENV+=		PKGMANDIR=${PKGMANDIR:Q}
 WRKSRC=			${WRKDIR}/${PKGNAME_NOREV}
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../databases/gdbm/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

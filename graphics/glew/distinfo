@@ -1,11 +1,10 @@
-$NetBSD: distinfo,v 1.24 2016/07/11 16:18:29 jperkin Exp $
+$NetBSD: distinfo,v 1.31 2026/01/24 08:07:03 adam Exp $
 
-SHA1 (glew-1.13.0.tgz) = d5b1c499f429aa91c466193b4e8ea94a84019e37
-RMD160 (glew-1.13.0.tgz) = 4ed99bea403cbe72d05cfca25694b31209922f9f
-SHA512 (glew-1.13.0.tgz) = 8fc8d7c0d2cd9235ea51db9972f492701827bff40642fdb3cc54c10b0737dba8e6d8d0dcd8c5aa5bfaaae39c6198ba3d4292cd1662fbe1977eb9a5d187ba635f
-Size (glew-1.13.0.tgz) = 616070 bytes
-SHA1 (patch-ac) = a5827450e1ed54fff078da5d2d333a7c14a83660
-SHA1 (patch-config_Makefile.freebsd) = c0db8a34e983db81bbb7dc044155a063022d87d0
+BLAKE2s (glew-2.3.1.tgz) = 70382b84bdbe2ebe56d814546ba84fb613af279bd55a69be03df8e6b5fee407c
+SHA512 (glew-2.3.1.tgz) = cb4caecf32ec0f180c2691dc7769ffc99571c64f259a2663a2b80e788f1c2fd5362c59e0caaeefed6fb78a4070366d244666a657358049b09071b59fae2377e0
+Size (glew-2.3.1.tgz) = 866060 bytes
+SHA1 (patch-Makefile) = 81b77e9bc8648f31512f5e80b1d39c824bb4d74b
+SHA1 (patch-config_Makefile.freebsd) = dcfdf2a6bde59529412bff2529d976df6c9bf6a4
 SHA1 (patch-config_Makefile.linux) = 49ae0366211065225c944cd0088af6e591f12aa9
-SHA1 (patch-config_Makefile.netbsd) = 2f0d014f4134f3bc1f69130f9c96e902ac788426
-SHA1 (patch-config_Makefile.openbsd) = bcedbcf96351be20be2e66f3472736a5e87c7fb1
+SHA1 (patch-config_Makefile.netbsd) = b7df2081f77ec7df0a6e7727c3ddcb68129e7e9c
+SHA1 (patch-config_Makefile.openbsd) = 838a0205c7f93eee35d2655926685d6bbc0a559e

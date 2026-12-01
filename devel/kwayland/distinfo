@@ -1,0 +1,9 @@
+$NetBSD: distinfo,v 1.12 2024/06/07 23:55:44 markd Exp $
+
+BLAKE2s (kwayland-5.116.0.tar.xz) = 7fc5024c49a14e641f9b59b07575df6494de7a16b8520a0ca55b6e1dbc10e022
+SHA512 (kwayland-5.116.0.tar.xz) = 48b24c88872a21d237274868fea601120fb9700f888ab0a7531651dc6501db8559af3a70b6131d89d31010e1f32013222d42e9d1244ae91bf9972588494957a9
+Size (kwayland-5.116.0.tar.xz) = 337540 bytes
+SHA1 (patch-autotests_client_test__fake__input.cpp) = 56064dee8ee51c3d2e679c58b39a28501d7c1c9b
+SHA1 (patch-autotests_client_test__plasma__window__model.cpp) = 39a0016d99a1f3d3bcf9cf44133b7124afd81921
+SHA1 (patch-src_client_fakeinput.cpp) = 061318f6490efb8fd60b0f61d003433d7fa6bfae
+SHA1 (patch-src_server_seat__interface.cpp) = 85a6b5231e9784b025da7ee9481e37f23ff77151

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.15 2015/11/08 13:05:12 wen Exp $
+$NetBSD: distinfo,v 1.20 2025/02/06 00:45:09 wen Exp $
 
-SHA1 (Rose-DB-Object-0.815.tar.gz) = 9b3ffc67ba80809ce29fde2abd4f8a9c10494082
-RMD160 (Rose-DB-Object-0.815.tar.gz) = 1aecce9ed4ed019a0723bd9cbf837fb176e923fe
-SHA512 (Rose-DB-Object-0.815.tar.gz) = ea6a482edf4b303a9d044d253e4072ced361a07f6b2a7cabccfd6d388344d85627b5122b5a5f9a01a34978320abbc9ae1f6a42ce0013c9711531fea806123289
-Size (Rose-DB-Object-0.815.tar.gz) = 557002 bytes
+BLAKE2s (Rose-DB-Object-0.822.tar.gz) = 865fd4f52a0b995b49cf7b3b0763d6c5a40009e32d7e828e0c90331a2c56ef3f
+SHA512 (Rose-DB-Object-0.822.tar.gz) = ec466606dacf68c3157d9e1d8f32df62acc284055de0c9ab43e6ba5b240ea8e26dec12851148847b6eeef2dc46370430263bddd86d9b99d3cc46922bdd29b753
+Size (Rose-DB-Object-0.822.tar.gz) = 571671 bytes

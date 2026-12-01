@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.1 2016/09/20 12:27:48 markd Exp $
+# $NetBSD: Makefile,v 1.4 2021/06/03 05:33:05 markd Exp $
 
 DISTNAME=	cc-pl.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-1.02.2
-TEXLIVE_REV=	15878
+PKGNAME=	tex-${DISTNAME:S/./-/}-1.02.3
+TEXLIVE_REV=	58602
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/cc-pl
+HOMEPAGE=	https://ctan.org/pkg/cc-pl
 COMMENT=	Documentation for tex-cc-pl
 LICENSE=	public-domain
 

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.3 2026/07/01 15:40:32 gdt Exp $
+
+BLAKE2s (pyqgc-1.0.0.tar.gz) = f2415d4f5da49019ea3127b939ec60b3de90737069f638257443b4bff2e21e74
+SHA512 (pyqgc-1.0.0.tar.gz) = 8e79e29cb33fa70d377e83873c8fe2cd7944465a5d01fb0ea5072e55a3d6fc5f22088bd00261f631ddbcc851950ad78fe85fdea219973428d760e737592d861e
+Size (pyqgc-1.0.0.tar.gz) = 69166 bytes

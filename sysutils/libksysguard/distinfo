@@ -1,0 +1,9 @@
+$NetBSD: distinfo,v 1.2 2024/02/06 10:49:54 markd Exp $
+
+BLAKE2s (libksysguard-5.27.10.tar.xz) = 75c691b88fa4ba2f55c7999192cd91a23a1564fe3a0d3d5bb768b2f06e865758
+SHA512 (libksysguard-5.27.10.tar.xz) = 66abbfe6850181c6412b9732f0083e92ab2bd47e5167103fb59250bd0a74461b2adbe30cf9af4cbad75a7836560beec3011fa5f7d4f715e941ba64a3145f2e30
+Size (libksysguard-5.27.10.tar.xz) = 890164 bytes
+SHA1 (patch-ksgrd_SensorManager.cpp) = 8bb7a2649728782c9a06c626295d8e11b2b89224
+SHA1 (patch-processcore_CMakeLists.txt) = ab2fe1886ac0b95ddc2d49bb9b31cae99449fc4b
+SHA1 (patch-processcore_processes.cpp) = c101e0a0c43d64cc91a998c4ff171d384eadaa32
+SHA1 (patch-processcore_processes__netbsd__p.cpp) = 6b355a592a383c62303c0bcfbcf4f3ac159ebc63

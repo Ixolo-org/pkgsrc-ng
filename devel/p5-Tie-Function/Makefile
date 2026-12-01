@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.7 2016/06/08 19:23:43 wiz Exp $
+# $NetBSD: Makefile,v 1.18 2026/07/16 19:03:41 wiz Exp $
 #
 
 DISTNAME=	Tie-Function-0.02
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	5
+PKGREVISION=	15
 CATEGORIES=	devel
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Tie/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Tie-Function/
+HOMEPAGE=	https://metacpan.org/release/Tie-Function
 COMMENT=	Wrap functions in tied hash sugar
 LICENSE=	${PERL5_LICENSE}
 

@@ -1,18 +1,18 @@
-# $NetBSD: Makefile,v 1.36 2016/08/03 10:22:53 adam Exp $
+# $NetBSD: Makefile,v 1.63 2026/09/02 19:02:40 wiz Exp $
 
 DISTNAME=	gtkimageview-1.6.4
-PKGREVISION=	22
+PKGREVISION=	47
 CATEGORIES=	graphics
-MASTER_SITES= 	http://trac.bjourne.webfactional.com/chrome/common/releases/
+#MASTER_SITES=	http://trac.bjourne.webfactional.com/chrome/common/releases/
 
 # This package has no NEWS, and it is very difficult to find the
 # summary of changes.  See
-# http://trac.bjourne.webfactional.com/ticket/28 in which the author
+## http://trac.bjourne.webfactional.com/ticket/28 in which the author
 # points to the following URL for the content that would normally be
 # in NEWS:
-# http://trac.bjourne.webfactional.com/chrome/common/gtkimageview-docs/releasehistory.html
+## http://trac.bjourne.webfactional.com/chrome/common/gtkimageview-docs/releasehistory.html
 MAINTAINER=	gdt@NetBSD.org
-HOMEPAGE=	http://trac.bjourne.webfactional.com/
+#HOMEPAGE=	http://trac.bjourne.webfactional.com/
 COMMENT=	Image viewer widget for GTK
 
 # not really HOMEPAGE, but

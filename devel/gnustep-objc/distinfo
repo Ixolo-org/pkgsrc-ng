@@ -1,7 +1,7 @@
-$NetBSD: distinfo,v 1.10 2015/11/03 03:27:29 agc Exp $
+$NetBSD: distinfo,v 1.20 2025/02/20 14:24:02 manu Exp $
 
-SHA1 (libobjc2-1.6.1.tar.bz2) = 02a6cf02f620530ecd64f32dca348def92412b2b
-RMD160 (libobjc2-1.6.1.tar.bz2) = 7babdba063d5377125ffd5b9481e074c32a8cf10
-SHA512 (libobjc2-1.6.1.tar.bz2) = e43bf867ca734e76274826a222a10e9b603e085a9dd245912ee16603bb61e276fcd9388918f61aba7d0bded0c045bc9799f7e24b309d670d144175707662f9c8
-Size (libobjc2-1.6.1.tar.bz2) = 116263 bytes
-SHA1 (patch-objc_msgSend.x86-32.S) = 381fe840c433864ea39858b0cf4af6af46790d06
+BLAKE2s (libobjc2-2.2.1.tar.gz) = 8307b74942ab670835b7f0f3ebbc4114d892a9929d4a2292dc611e813d2b0e2a
+SHA512 (libobjc2-2.2.1.tar.gz) = 294db277da1ad929813cbb6c7ae1b5b9dfd9dcb6ceec157b9ec59bca85202c6f344ad8ba8ab3731b83abc5f72c2ab1cb88a79947e56eb92e87dcf62584169af9
+Size (libobjc2-2.2.1.tar.gz) = 205087 bytes
+SHA1 (patch-objc_runtime.h) = 4f429e8e7a85e830f1262351719082f40ffcfbcf
+SHA1 (patch-objcxx_eh.h) = c90b7acccfadb4e3f920810493040a181c428938

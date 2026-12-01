@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.30 2016/08/07 15:04:55 nils Exp $
+$NetBSD: distinfo,v 1.35 2026/05/24 06:11:24 adam Exp $
 
-SHA1 (Fabric-1.12.0.tar.gz) = b1aa02d645203e5d84e899861f1a9a053b9aaacb
-RMD160 (Fabric-1.12.0.tar.gz) = 5263f60c4c91de16186d2ddd82ffa0713b81c89f
-SHA512 (Fabric-1.12.0.tar.gz) = cc07e811873c296c7e33ddadb00af3b4cbd1a87b2617b82505758e6b646e20e55edafe76cd969f3b2a7931a2deb4daefe8e44a7d6fe6ec67e5d9923d6c64e95e
-Size (Fabric-1.12.0.tar.gz) = 232840 bytes
+BLAKE2s (fabric-3.2.3.tar.gz) = 10307b0e53af556f9b0fbdd960748a49b6b4bde0baa99d92a0d922292cac67e0
+SHA512 (fabric-3.2.3.tar.gz) = 4505be72d4734cdd6ead10a403a2e726b1773c37f705cb975c78349bfcfefa775163750bd751c8f76e0d88dd499620066ffdb9c0fda4ed96020bdd0ea6ef6cf7
+Size (fabric-3.2.3.tar.gz) = 183497 bytes

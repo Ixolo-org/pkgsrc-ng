@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.41 2016/08/03 10:22:19 adam Exp $
+# $NetBSD: buildlink3.mk,v 1.86 2026/09/02 19:04:52 wiz Exp $
 
 BUILDLINK_TREE+=	compiz
 
@@ -6,7 +6,7 @@ BUILDLINK_TREE+=	compiz
 COMPIZ_BUILDLINK3_MK:=
 
 BUILDLINK_API_DEPENDS.compiz+=	compiz>=0.6.2
-BUILDLINK_ABI_DEPENDS.compiz+=	compiz>=0.8.8nb22
+BUILDLINK_ABI_DEPENDS.compiz+=	compiz>=0.8.8nb106
 BUILDLINK_PKGSRCDIR.compiz?=	../../wm/compiz
 
 pkgbase := compiz
@@ -15,16 +15,6 @@ pkgbase := compiz
 #.if !empty(PKG_BUILD_OPTIONS.compiz:Mfuse)
 #.include "../../filesystems/fuse/buildlink3.mk"
 #.endif
-
-.if !empty(PKG_BUILD_OPTIONS.compiz:Mgnome)
-.include "../../x11/gnome-desktop/buildlink3.mk"
-.include "../../x11/gnome-control-center/buildlink3.mk"
-.include "../../graphics/librsvg/buildlink3.mk"
-.endif
-
-.if !empty(PKG_BUILD_OPTIONS.compiz:Mkde3)
-.include "../../x11/kdebase3/buildlink3.mk"
-.endif
 
 # XXX NLS is supposed to be optional, but it doens't appear to be.
 #.if !empty(PKG_BUILD_OPTIONS.compiz:Mnls)

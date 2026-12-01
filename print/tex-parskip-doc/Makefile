@@ -1,10 +1,11 @@
-# $NetBSD: Makefile,v 1.2 2016/01/27 09:46:17 markd Exp $
+# $NetBSD: Makefile,v 1.8 2021/06/05 05:03:32 markd Exp $
 
 DISTNAME=	parskip.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-2.0
-TEXLIVE_REV=	19963
+PKGNAME=	tex-${DISTNAME:S/./-/}-2.0h
+TEXLIVE_REV=	58358
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://ctan.org/pkg/parskip
 COMMENT=	Documentation for tex-parskip
 LICENSE=	lppl-1.3c
 

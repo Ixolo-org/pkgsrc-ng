@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 23:49:45 agc Exp $
+$NetBSD: distinfo,v 1.9 2024/05/27 07:58:25 wen Exp $
 
-SHA1 (Business-ISMN-1.13.tar.gz) = 7bcf7eaeb41bf779b3af4868fbb1003106bec57e
-RMD160 (Business-ISMN-1.13.tar.gz) = a612ee506df9a95d37701da86b98f0b3a1ad9994
-SHA512 (Business-ISMN-1.13.tar.gz) = bad9fdfe16a6b62c823019af4162e0cb2f97dbda8cc5cad01ff3a6e80d22e5fa1d260ef410ad1393d03fc750f7976f06932ac948390cdeb995cc458e1d3cd984
-Size (Business-ISMN-1.13.tar.gz) = 9703 bytes
+BLAKE2s (Business-ISMN-1.204.tar.gz) = 63b715a2ab539769b37b0efff12b61b27ed13fcc7c024a6b71f00d1d581cbcf6
+SHA512 (Business-ISMN-1.204.tar.gz) = c5532ad2948a2806de6f8db53d9c947697e429a8a00cd288e37aeb783571f5b114d222a20f1f388cb5f9e6833762afc71a5e84fcd0b01b74a24f5c4538a6a50f
+Size (Business-ISMN-1.204.tar.gz) = 15550 bytes

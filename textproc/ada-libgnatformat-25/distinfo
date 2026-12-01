@@ -1,0 +1,6 @@
+$NetBSD: distinfo,v 1.2 2025/10/13 16:29:52 dkazankov Exp $
+
+BLAKE2s (gnatformat-25.2.tar.gz) = 3633f7335b7706a0d8b2cf584a16d3e4932f8e3ff9fdc573854364edab9e7cea
+SHA512 (gnatformat-25.2.tar.gz) = 30f01f0983d30ef05a6a207edd0ab982e39d39b39db2d696ee255536a96711b7ab272a0f2992138870b52e5227b7068efb84ee85865ca1de6cf3897de02a95a2
+Size (gnatformat-25.2.tar.gz) = 117330 bytes
+SHA1 (patch-Makefile) = d284d93d72d08abb7def9f113482871097afdd67

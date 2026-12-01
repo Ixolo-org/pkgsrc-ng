@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.8 2025/02/16 00:20:00 mef Exp $
+
+BLAKE2s (R/lintr_3.2.0.tar.gz) = 6dc54629a0b811775c12367bfe294534c1741c3a14f33d8e074999a7535014cc
+SHA512 (R/lintr_3.2.0.tar.gz) = 9452effc7cf90b1659ad270d62bd8afe161cf6ee23a9da25b79af6fc5594b7cb425e23acab49f9392967479ca55a697a38b764203b543aef3f6abd7f72dd3487
+Size (R/lintr_3.2.0.tar.gz) = 1390909 bytes

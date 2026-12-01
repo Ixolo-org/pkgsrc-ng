@@ -1,23 +1,28 @@
-# $NetBSD: Makefile,v 1.12 2016/07/09 06:38:52 wiz Exp $
+# $NetBSD: Makefile,v 1.72 2026/08/28 19:46:59 wiz Exp $
 
-DISTNAME=	qpdf-6.0.0
-PKGREVISION=	1
+DISTNAME=	qpdf-12.4.1
 CATEGORIES=	print
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=qpdf/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://qpdf.sourceforge.net/
+HOMEPAGE=	https://qpdf.sourceforge.io/
 COMMENT=	Structural, content-preserving transformations on PDF files
-LICENSE=	artistic-2.0
+LICENSE=	apache-2.0
 
-GNU_CONFIGURE=	yes
-USE_LIBTOOL=	yes
-USE_TOOLS+=	gmake perl:run pkg-config
-USE_LANGUAGES=	c c++
-
+USE_LANGUAGES=		c c++
+USE_CXX_FEATURES+=	c++20
+USE_TOOLS+=		perl:test pkg-config
 PKGCONFIG_OVERRIDE+=	libqpdf.pc.in
-REPLACE_PERL=	qpdf/fix-qdf
+TEST_TARGET=		test
 
-.include "../../devel/pcre/buildlink3.mk"
+CMAKE_CONFIGURE_ARGS+=		-DUSE_IMPLICIT_CRYPTO=OFF
+CMAKE_CONFIGURE_ARGS+=		-DREQUIRE_CRYPTO_GNUTLS=OFF
+CMAKE_CONFIGURE_ARGS+=		-DREQUIRE_CRYPTO_OPENSSL=ON
+CMAKE_CONFIGURE_ARGS+=		-DDEFAULT_CRYPTO=openssl
+
+.include "../../devel/cmake/build.mk"
+.include "../../mk/jpeg.buildlink3.mk"
 .include "../../devel/zlib/buildlink3.mk"
+.include "../../security/openssl/buildlink3.mk"
+.include "../../mk/atomic64.mk"
 .include "../../mk/bsd.pkg.mk"

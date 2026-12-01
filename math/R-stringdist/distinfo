@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2025/02/15 06:30:40 mef Exp $
+
+BLAKE2s (R/stringdist_0.9.15.tar.gz) = 257d3871fb32149b029e85023d7a15c5fde5e77a844b411799eabbca26a9559f
+SHA512 (R/stringdist_0.9.15.tar.gz) = 98311131d6fea764a3b27a5d8768e5db93c97395a929b0bad22c4a15f297decfaa737daa1179f245b1d493594c19583bd6bbdda3a80e8852f28447a35ac8ffb5
+Size (R/stringdist_0.9.15.tar.gz) = 862730 bytes

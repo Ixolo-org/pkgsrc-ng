@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.13 2015/11/03 23:33:43 agc Exp $
+$NetBSD: distinfo,v 1.18 2021/12/17 10:15:20 wiz Exp $
 
-SHA1 (rpy2-2.5.6.tar.gz) = d4a664b21b61b12608d9ff6714a087b43039e89e
-RMD160 (rpy2-2.5.6.tar.gz) = ea13cf5379c025bbd7f8654c2cad0037196cf7a1
-SHA512 (rpy2-2.5.6.tar.gz) = 27d0b10de0aafc5de166606fb205d1ec49ff573793ba4996732a408d0df33e4dec08d283abdccdfb6d41da757ef4090e10fc4a94d3b064fa9326522062466790
-Size (rpy2-2.5.6.tar.gz) = 165070 bytes
+BLAKE2s (rpy2-3.4.5.tar.gz) = 5d3e5b7df562a0ea7bbc9a771de4daaee41d4073e55355df59d2c3ccb866741d
+SHA512 (rpy2-3.4.5.tar.gz) = 296056e1c64a4555a1ccef74cfb580674034155a42b8e7c83feb8bb7d7a6d80b8e2f2966df53a6ed8612718ad169755a7994c5635dda1d1c8af1b549a5863935
+Size (rpy2-3.4.5.tar.gz) = 194433 bytes

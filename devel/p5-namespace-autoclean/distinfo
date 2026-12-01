@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.10 2015/11/26 13:06:29 mef Exp $
+$NetBSD: distinfo,v 1.14 2024/10/13 08:57:24 wiz Exp $
 
-SHA1 (namespace-autoclean-0.28.tar.gz) = e1820edfc63a086067bfe3d26dd2ca793b4da96c
-RMD160 (namespace-autoclean-0.28.tar.gz) = a31a4bb647a97eb2e1d6416d88a3dcdf0fa64c6f
-SHA512 (namespace-autoclean-0.28.tar.gz) = 2541f69862b334fcfe30059d025668175de1b182a5c8ee8f2619bf1d661c316a38fe2014f274bb23e887cd36959f98abb297154ac8ceb600e2e93cbd4a75e28d
-Size (namespace-autoclean-0.28.tar.gz) = 36130 bytes
+BLAKE2s (namespace-autoclean-0.31.tar.gz) = e2e72abeb189e6d841db5d07fa62584062b8747f036f795908e3856a592e7b5f
+SHA512 (namespace-autoclean-0.31.tar.gz) = 16f1d473ed87d196812867306996284d1f6817603399e1d67273c2e1c58ba2ba811c84c5e1762675526bfcb808aeece7e3180de189ca9ba951c6b9ff2023d802
+Size (namespace-autoclean-0.31.tar.gz) = 39548 bytes

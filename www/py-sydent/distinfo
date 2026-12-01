@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2024/11/24 09:26:23 adam Exp $
+
+BLAKE2s (matrix_sydent-2.6.1.tar.gz) = 725d6444a6c2619cc1d7b797732213a54424b7a2b19b0566e072c021d568ce08
+SHA512 (matrix_sydent-2.6.1.tar.gz) = 004fa79ee85eef76465599e694ac08cd4dfebb0339ae84e2b4426815490feaa8920d229fe0c143c3b6bf9eb83fac73f18f7f677143e70cdbdad840cb5b9b1a06
+Size (matrix_sydent-2.6.1.tar.gz) = 119685 bytes

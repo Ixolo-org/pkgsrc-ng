@@ -1,18 +1,20 @@
-# $NetBSD: Makefile,v 1.35 2016/08/13 00:50:13 wen Exp $
+# $NetBSD: Makefile,v 1.49 2026/07/16 19:03:56 wiz Exp $
 
-DISTNAME=	GraphViz-2.22
+DISTNAME=	GraphViz-2.24
 PKGNAME=	p5-${DISTNAME}
+PKGREVISION=	9
 CATEGORIES=	graphics perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/R/RS/RSAVAGE/}
 EXTRACT_SUFX=	.tgz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/GraphViz/
+HOMEPAGE=	https://metacpan.org/release/GraphViz
 COMMENT=	Perl interface to the Graphviz tools set
 LICENSE=	${PERL5_LICENSE}
 
 # This is for the 'test' target
-BUILD_DEPENDS+=	p5-Test-Pod-[0-9]*:../../devel/p5-Test-Pod
+TOOL_DEPENDS+=	p5-Test-Pod-[0-9]*:../../devel/p5-Test-Pod
+TOOL_DEPENDS+=	p5-File-Which-[0-9]*:../../devel/p5-File-Which
 
 USE_TOOLS+=	pax
 

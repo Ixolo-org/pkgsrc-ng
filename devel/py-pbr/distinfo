@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.12 2016/05/29 21:19:56 wiz Exp $
+$NetBSD: distinfo,v 1.35 2025/11/23 07:58:29 adam Exp $
 
-SHA1 (pbr-1.10.0.tar.gz) = 4e2ea44e3106965f58f9016796e094eca88bcb53
-RMD160 (pbr-1.10.0.tar.gz) = 9d738a8495caac6efd61e2c8db244628edcb151c
-SHA512 (pbr-1.10.0.tar.gz) = f7f6ce2f70324e2d287f58c3d12e0be2e33ef9ed32311ad2c56410eb67cda20732adff2058ba2fc244249a17a4c95b0d589ba913db4777e63ff1023ae888c864
-Size (pbr-1.10.0.tar.gz) = 111425 bytes
+BLAKE2s (pbr-7.0.3.tar.gz) = 246095b02f7344e2cd0900d1485207d291ba53d81b0bcbe9e09fae8a148ac060
+SHA512 (pbr-7.0.3.tar.gz) = dff6c9ae44cdb8db111d87530a1096dd3f9045df20cb3105f736b909f9dce957e2e8f54d6a8a1c09139689d39b1b3b4dbd53947414e4d467b11314b7f397fb99
+Size (pbr-7.0.3.tar.gz) = 135625 bytes

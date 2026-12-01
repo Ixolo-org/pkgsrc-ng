@@ -1,7 +1,6 @@
-$NetBSD: distinfo,v 1.4 2015/11/03 01:20:22 agc Exp $
+$NetBSD: distinfo,v 1.9 2021/10/26 10:05:20 nia Exp $
 
-SHA1 (mcabber-1.0.0.tar.bz2) = 209182eb15aa9a1780e88492781c1f0b2282044f
-RMD160 (mcabber-1.0.0.tar.bz2) = 1e723b43de5a9cea41460cb678d779374757a31c
-SHA512 (mcabber-1.0.0.tar.bz2) = bad8af15ed984ac0a568ea497464a3fa9b3ba3dea51cdd4042361be10783bba3578859ced532cd2c1cf19588fc42bdd561486b9fce6ed2da86a509e29c26c497
-Size (mcabber-1.0.0.tar.bz2) = 602173 bytes
-SHA1 (patch-aa) = 6c340bae29a7ba66a911ad94bef4aca8d8a08751
+BLAKE2s (mcabber-1.1.2.tar.bz2) = 2dd9b087e1bd9ee0b16b9cc410b40425221ded9241a443c5b144bd5e1553bfa4
+SHA512 (mcabber-1.1.2.tar.bz2) = bf53d593e84a4b4b2cf0230a4d94ea75f55008e3c2a839af5839519151209a61cce1685f9db14b65f5c4fa438bfabfeb25eb8e78e666b092c5c66af249788106
+Size (mcabber-1.1.2.tar.bz2) = 651528 bytes
+SHA1 (patch-configure) = 7c328a067243e881aeb8eea445a8400c479349a5

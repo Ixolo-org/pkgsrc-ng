@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2026/09/03 09:00:25 adam Exp $
+
+BLAKE2s (pytest_socket-0.8.1.tar.gz) = 42a8f0ac0a736329c81454aebf5dbc15272398a5e3ec96bf396552755cd0b905
+SHA512 (pytest_socket-0.8.1.tar.gz) = 417ee6d7c6dc2b8ddaccc4213aad39d0ea0fcfdcabe552602c6602410113e9f1da708997145f10ee05a7dccf787d0b93b2b867de34555a044d3daf05bc2fda95
+Size (pytest_socket-0.8.1.tar.gz) = 17313 bytes

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.8 2026/08/23 08:31:43 wiz Exp $
+
+BLAKE2s (nerd-fonts/3.5.1/Agave.tar.xz) = 0bc15ba89bb7ab05d58b8023215935c701f674acd3a52750ae393acfe308cac1
+SHA512 (nerd-fonts/3.5.1/Agave.tar.xz) = 26034f4d796cb58e20f6f6978843260457e30a0a4e9af787f65e1c6a75d44f682bb396ea0777842e45be9af27249908aae7919742dbf517e879460c93224996b
+Size (nerd-fonts/3.5.1/Agave.tar.xz) = 2429244 bytes

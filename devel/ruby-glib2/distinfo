@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.32 2026/08/11 23:14:00 tsutsui Exp $
+
+BLAKE2s (glib2-4.3.7.gem) = 94bfb10f3faa6c2dcbbf092cdfb0cdae5e35dfa1655c627729997ab1f91ab264
+SHA512 (glib2-4.3.7.gem) = 8e361af789be89ae61947fce4d44c7fd1454556320b02f1e47d5f51998b4d303bd49d1a49700bba8564bae1895ec1dd0000b689ac4c9864f236025672fd94558
+Size (glib2-4.3.7.gem) = 143360 bytes

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2026/09/06 10:05:11 markd Exp $
+
+BLAKE2s (kcmutils-6.29.0.tar.xz) = 653d0cf9da258ab9a394b6dbd49de2c69f5d48ece204af037f6331ea3bbb3a0c
+SHA512 (kcmutils-6.29.0.tar.xz) = 03b758737207957c637b46a5bdb54c6c5a883217c652c13e1acef55869cd289b8b0c956c7544e47579c749ea3f63463883e6e66bae88d88c35cec0f979fbbfb4
+Size (kcmutils-6.29.0.tar.xz) = 2403216 bytes

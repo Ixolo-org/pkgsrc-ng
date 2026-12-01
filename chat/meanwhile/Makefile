@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.11 2012/10/03 00:02:40 asau Exp $
+# $NetBSD: Makefile,v 1.19 2026/09/02 19:01:08 wiz Exp $
 #
 
 DISTNAME=	meanwhile-1.0.2
-PKGREVISION=	5
+PKGREVISION=	9
 CATEGORIES=	chat
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=meanwhile/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://meanwhile.sourceforge.net/
+HOMEPAGE=	https://meanwhile.sourceforge.net/
 COMMENT=	Lotus SameTime compatible chat protocol
 
 LICENSE=	gnu-gpl-v2
@@ -16,7 +16,7 @@ GNU_CONFIGURE=	yes
 USE_LIBTOOL=	yes
 USE_TOOLS+=	pkg-config
 
-CONFIGURE_ARGS+= --disable-doxygen
+CONFIGURE_ARGS+=	--disable-doxygen
 
 CHECK_WRKREF_SKIP+=	share/doc/meanwhile-doc-1.0.2/samples/build
 

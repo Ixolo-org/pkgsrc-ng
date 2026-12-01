@@ -1,37 +1,46 @@
-# $NetBSD: Makefile,v 1.37 2014/10/09 14:06:57 wiz Exp $
+# $NetBSD: Makefile,v 1.52 2025/05/22 04:51:30 schmonz Exp $
 
 DISTNAME=		daemontools-0.76
-PKGREVISION=		1
+PKGREVISION=		5
 CATEGORIES=		sysutils
 MASTER_SITES=		http://cr.yp.to/daemontools/ ftp://cr.yp.to/daemontools/
-DISTFILES=		${DISTNAME}${EXTRACT_SUFX} ${MANPAGES}
+MANPAGES_DIST=		${DISTNAME}-man-20020131.tar.gz
+DISTFILES=		${DISTNAME}${EXTRACT_SUFX} ${MANPAGES_DIST}
+SITES.${MANPAGES_DIST}=	http://smarden.org/pape/djb/manpages/
 
 MAINTAINER=		schmonz@NetBSD.org
-HOMEPAGE=		http://cr.yp.to/daemontools.html
+HOMEPAGE=		https://cr.yp.to/daemontools.html
 COMMENT=		Service monitoring and logging utilities by djb
 LICENSE=		public-domain
 
-MANPAGES=		${DISTNAME}-man-20020131.tar.gz
-SITES.${MANPAGES}=	http://smarden.org/pape/djb/manpages/
+CONFLICTS+=		daemontools-encore-[0-9]*
 
-DJB_RESTRICTED=		no
+FORCE_C_STD=		c89
 
-WRKSRC=			${WRKDIR}/admin/${DISTNAME}
+WRKSRC=			${WRKDIR}/admin/${PKGNAME_NOREV}
 DJB_SLASHPACKAGE=	YES
+TEST_TARGET=		rts
+TEST_DIRS=		compile
 
 CMDDIR=			${WRKSRC}/command
 
-USE_TOOLS+=		file
-
 INSTALLATION_DIRS=	bin man ${PKGMANDIR}/man8
 
-SUBST_FILES.djbware+=	src/error.h
+DJB_ERRNO_FIXUP=	src/error.h
 
-MAKE_ENV+=		PKGSRC_SHELL=${TOOLS_PLATFORM.sh}
+SUBST_CLASSES+=		paths
+SUBST_STAGE.paths=	do-configure
+SUBST_FILES.paths=	src/svscanboot.sh
+SUBST_SED.paths=	-e 's|/usr/local/sbin:/bin|/usr/local/sbin:${PREFIX}/bin:${PREFIX}/sbin:/bin|g'
+SUBST_SED.paths+=	-e 's|/command/svc |${PREFIX}/bin/svc |g'
+
+MAKE_ENV+=		PKGSRC_SHELL=${CONFIG_SHELL}
+
+.include "options.mk"
 
 do-install:
 	(while read cmd; do \
-	  if ${FILE_CMD} ${CMDDIR}/$$cmd | ${EGREP} "(executable .* script|shell script|text)" >/dev/null 2>&1; then \
+	  if [ $$cmd = svscanboot ]; then \
 	    ${INSTALL_SCRIPT} ${CMDDIR}/$$cmd ${DESTDIR}${PREFIX}/bin; \
 	  else \
 	    ${INSTALL_PROGRAM} ${CMDDIR}/$$cmd ${DESTDIR}${PREFIX}/bin; \

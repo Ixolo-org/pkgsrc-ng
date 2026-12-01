@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2016/08/26 08:02:36 wen Exp $
+$NetBSD: distinfo,v 1.8 2021/10/26 11:30:01 nia Exp $
 
-SHA1 (HTTP-Async-0.31.tar.gz) = a9722a8eb2c136536fc79178c63d8d55eb54c19a
-RMD160 (HTTP-Async-0.31.tar.gz) = 9c38057386e7e7d8d441e903c3bb216ab06c73dd
-SHA512 (HTTP-Async-0.31.tar.gz) = 3397e1d198ddf7ae9f212b6bbbc7d5a530abb4651e08b8b4b701da5dc8ccafb624e7f58abd6c9e90570fbcf4dbe1458eeb7fb5aba943e05ca7b19d296a8f1744
-Size (HTTP-Async-0.31.tar.gz) = 24515 bytes
+BLAKE2s (HTTP-Async-0.33.tar.gz) = 1d13f4c901c848f655ddca24277817b629e0b1f9287dd96a0877d7de29a491f3
+SHA512 (HTTP-Async-0.33.tar.gz) = 1e5d36c436376540d7c4c493fd09ad4f9dbfad225328fd1adb3cd136938754726ac273fd7f03aa36f1360c8ce4c161753df17920ccf73e9db1781b95c4c27002
+Size (HTTP-Async-0.33.tar.gz) = 24441 bytes

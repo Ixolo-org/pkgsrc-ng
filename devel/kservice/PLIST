@@ -1,5 +1,6 @@
-@comment $NetBSD: PLIST,v 1.2 2016/08/21 21:17:58 markd Exp $
+@comment $NetBSD: PLIST,v 1.11 2022/09/29 00:36:33 markd Exp $
 bin/kbuildsycoca5
+include/KF5/KService/KApplicationTrader
 include/KF5/KService/KAutostart
 include/KF5/KService/KDBusServiceStarter
 include/KF5/KService/KMimeTypeTrader
@@ -15,6 +16,7 @@ include/KF5/KService/KSycoca
 include/KF5/KService/KSycocaEntry
 include/KF5/KService/KSycocaType
 include/KF5/KService/KToolInvocation
+include/KF5/KService/kapplicationtrader.h
 include/KF5/KService/kautostart.h
 include/KF5/KService/kdbusservicestarter.h
 include/KF5/KService/kmimetypetrader.h
@@ -22,6 +24,7 @@ include/KF5/KService/kplugininfo.h
 include/KF5/KService/kplugintrader.h
 include/KF5/KService/kservice.h
 include/KF5/KService/kservice_export.h
+include/KF5/KService/kservice_version.h
 include/KF5/KService/kserviceaction.h
 include/KF5/KService/kservicegroup.h
 include/KF5/KService/kservicetype.h
@@ -31,7 +34,6 @@ include/KF5/KService/ksycoca.h
 include/KF5/KService/ksycocaentry.h
 include/KF5/KService/ksycocatype.h
 include/KF5/KService/ktoolinvocation.h
-include/KF5/kservice_version.h
 lib/cmake/KF5Service/KF5ServiceConfig.cmake
 lib/cmake/KF5Service/KF5ServiceConfigVersion.cmake
 lib/cmake/KF5Service/KF5ServiceMacros.cmake
@@ -42,14 +44,22 @@ lib/libKF5Service.so.5
 lib/libKF5Service.so.${PKGVERSION}
 man/ca/man8/desktoptojson.8
 man/ca/man8/kbuildsycoca5.8
+man/ca@valencia/man8/desktoptojson.8
+man/ca@valencia/man8/kbuildsycoca5.8
 man/de/man8/desktoptojson.8
 man/de/man8/kbuildsycoca5.8
+man/es/man8/desktoptojson.8
+man/es/man8/kbuildsycoca5.8
+man/fr/man8/kbuildsycoca5.8
+man/id/man8/desktoptojson.8
 man/it/man8/desktoptojson.8
 man/it/man8/kbuildsycoca5.8
 man/man8/desktoptojson.8
 man/man8/kbuildsycoca5.8
 man/nl/man8/desktoptojson.8
 man/nl/man8/kbuildsycoca5.8
+man/pt/man8/desktoptojson.8
+man/pt/man8/kbuildsycoca5.8
 man/pt_BR/man8/desktoptojson.8
 man/pt_BR/man8/kbuildsycoca5.8
 man/sv/man8/desktoptojson.8
@@ -63,7 +73,7 @@ share/kservicetypes5/kplugininfo.desktop
 share/locale/af/LC_MESSAGES/kservice5.mo
 share/locale/ar/LC_MESSAGES/kservice5.mo
 share/locale/as/LC_MESSAGES/kservice5.mo
-share/locale/ast/LC_MESSAGES/kservice5.mo
+share/locale/az/LC_MESSAGES/kservice5.mo
 share/locale/be/LC_MESSAGES/kservice5.mo
 share/locale/be@latin/LC_MESSAGES/kservice5.mo
 share/locale/bg/LC_MESSAGES/kservice5.mo
@@ -160,3 +170,5 @@ share/locale/xh/LC_MESSAGES/kservice5.mo
 share/locale/zh_CN/LC_MESSAGES/kservice5.mo
 share/locale/zh_HK/LC_MESSAGES/kservice5.mo
 share/locale/zh_TW/LC_MESSAGES/kservice5.mo
+share/qlogging-categories5/kservice.categories
+share/qlogging-categories5/kservice.renamecategories

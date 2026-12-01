@@ -1,35 +1,29 @@
-# $NetBSD: Makefile,v 1.4 2015/04/25 14:22:54 tnn Exp $
-#
+# $NetBSD: Makefile,v 1.15 2025/08/20 11:34:56 wiz Exp $
 
-DISTNAME=	v0.19
-PKGNAME=	flare-game-${DISTNAME:S/v//1}
+DISTNAME=	flare-game-1.12
 PKGREVISION=	2
 CATEGORIES=	games
-MASTER_SITES=	https://github.com/clintbellanger/flare-game/archive/
-DIST_SUBDIR=	${PKGBASE}
+MASTER_SITES=	${MASTER_SITE_GITHUB:=flareteam/}
+GITHUB_TAG=	v${PKGVERSION_NOREV}
 
-MAINTAINER=	rodent@NetBSD.org
-HOMEPAGE=	http://flarerpg.org/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://flarerpg.org/
 COMMENT=	Fantasy action RPG using the FLARE engine
 LICENSE=	gnu-gpl-v3 AND cc-by-sa-v3.0 AND ofl-v1.1 AND gnu-gpl-v2
 
-DEPENDS+=	flare-engine>=0.19:../../games/flare-engine
+DEPENDS+=	flare-engine>=1.10:../../games/flare-engine
 
 WRKSRC=		${WRKDIR}/${PKGNAME_NOREV}
 USE_LANGUAGES=	c c++
 USE_CMAKE=	yes
 
-CMAKE_ARGS+=	-DDATADIR:STRING="${PREFIX}/share/flare" -DBINDIR:STRING=bin -DMANDIR:STRING=${PKGMANDIR}
-
 REPLACE_PYTHON+=	mods/alpha_demo/languages/xgettext.py
 REPLACE_PYTHON+=	mods/default/languages/xgettext.py
 REPLACE_PYTHON+=	mods/fantasycore/languages/xgettext.py
 
-.include "../../graphics/hicolor-icon-theme/buildlink3.mk"
+CMAKE_CONFIGURE_ARGS+=	-DDATADIR:STRING="${PREFIX}/share/flare"
+CMAKE_CONFIGURE_ARGS+=  -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+
 .include "../../lang/python/application.mk"
 .include "../../mk/pthread.buildlink3.mk"
-.include "../../audio/SDL_mixer/buildlink3.mk"
-.include "../../devel/SDL_ttf/buildlink3.mk"
-.include "../../graphics/SDL_image/buildlink3.mk"
-.include "../../devel/SDL/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

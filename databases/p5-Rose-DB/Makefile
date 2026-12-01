@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.26 2016/07/16 02:36:32 wen Exp $
+# $NetBSD: Makefile,v 1.40 2026/08/04 01:12:25 wen Exp $
 
-DISTNAME=	Rose-DB-0.778
+DISTNAME=	Rose-DB-0.788
 PKGNAME=	p5-${DISTNAME}
 CATEGORIES=	databases perl5
-MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Rose/}
+MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/J/JS/JSIRACUSA/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/~jsiracusa/Rose-DB/
+HOMEPAGE=	https://metacpan.org/release/Rose-DB
 COMMENT=	DBI wrapper and abstraction layer
 LICENSE=	${PERL5_LICENSE}
 
@@ -22,7 +22,7 @@ DEPENDS+=	p5-SQL-ReservedWords-[0-9]*:../../databases/p5-SQL-ReservedWords
 DEPENDS+=	p5-Time-Clock-[0-9]*:../../time/p5-Time-Clock
 
 USE_LANGUAGES=	# empty
-PERL5_PACKLIST= auto/Rose/DB/.packlist
+PERL5_PACKLIST=	auto/Rose/DB/.packlist
 
 post-extract:
 	${FIND} ${WRKSRC} -name "*.pm" -type f -exec ${CHMOD} -x {} \;

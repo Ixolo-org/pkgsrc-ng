@@ -1,4 +1,4 @@
-$NetBSD: patch-mDNSShared_dnsextd__parser.y,v 1.1 2013/08/16 10:10:26 jperkin Exp $
+$NetBSD: patch-mDNSShared_dnsextd__parser.y,v 1.3 2024/11/25 09:25:42 hauke Exp $
 
 Support bison3 syntax.
 

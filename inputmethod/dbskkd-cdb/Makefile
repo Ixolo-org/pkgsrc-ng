@@ -1,20 +1,20 @@
-# $NetBSD: Makefile,v 1.5 2015/11/25 12:50:57 jperkin Exp $
+# $NetBSD: Makefile,v 1.8 2026/08/04 20:29:01 wiz Exp $
 #
 
-DISTNAME=	dbskkd-cdb-2.00
-PKGREVISION=	1
+DISTNAME=	dbskkd-cdb-3.00
 CATEGORIES=	inputmethod japanese
-MASTER_SITES=	http://dbskkd-cdb.googlecode.com/files/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=jj1bdx/}
+GITHUB_PROJECT=	dbskkd-cdb
+GITHUB_TAG=	${PKGVERSION_NOREV}
 
 MAINTAINER=	ryoon@NetBSD.org
-HOMEPAGE=	http://github.com/jj1bdx/dbskkd-cdb
+HOMEPAGE=	https://github.com/jj1bdx/dbskkd-cdb
 COMMENT=	SKK dictionary server based on cdb
-LICENSE=	gnu-gpl-v3
+LICENSE=	mit
 
 DOCSDIR=		${PREFIX}/share/doc/${PKGBASE}
 INSTALLATION_DIRS=	libexec \
-			${DOCSDIR} \
-			bin
+			${DOCSDIR}
 
 DEPENDS=	skk-jisyo-cdb-[0-9]*:../../inputmethod/skk-jisyo-cdb
 
@@ -30,13 +30,12 @@ CDBLIB=		${COMPILER_RPATH_FLAG}${BUILDLINK_PREFIX.tinycdb}/lib \
 MAKE_FLAGS+=		CDBLIB=${CDBLIB:Q}
 MAKE_FLAGS+=		INSTALLDIR=${DESTDIR}${PREFIX}/libexec
 
-INSTALL_DOCS=	CHANGES \
+INSTALL_DOCS=	CHANGES.md \
 		LICENSE	\
-		README \
-		READMEJP \
-		example-daemontools.txt \
-		example-inetd.txt \
-		skk-server-protocol.txt
+		README.md \
+		READMEJP.md \
+		examples.md \
+		skk-server-protocol.md
 
 INSTALL_SCRIPTS=	makeskkcdb.sh \
 			skktocdbm.sh
@@ -48,6 +47,12 @@ post-install:
 .for filename in ${INSTALL_SCRIPTS}
 	${INSTALL_SCRIPT} ${WRKSRC}/${filename} ${DESTDIR}${DOCSDIR}
 .endfor
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../databases/tinycdb/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

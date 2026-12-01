@@ -1,8 +1,5 @@
-$NetBSD: distinfo,v 1.9 2015/11/03 01:56:14 agc Exp $
+$NetBSD: distinfo,v 1.17 2024/01/04 21:35:41 prlw1 Exp $
 
-SHA1 (libpqxx-4.0.1.tar.gz) = 4748835bd1a90fb34e6e577788006a416c2acb60
-RMD160 (libpqxx-4.0.1.tar.gz) = 7fae516d6aa59dac0d2403c6a979c5c3d9fb3fce
-SHA512 (libpqxx-4.0.1.tar.gz) = 00204985097ef8bb0a3376d6ba541dbb471d7c52d7135f6244a9f4acbf6c8e5254d6f813e4411421e49bb56f4a520fc6ac67e300141d724396ce0ac11bd3a95e
-Size (libpqxx-4.0.1.tar.gz) = 1582532 bytes
-SHA1 (patch-ab) = ec82ac6e1a6cd3fbb3b9e0e4f4296b73b4efde5e
-SHA1 (patch-src_largeobject.cxx) = f34e2a7d7e20bb155f8629327243d48021757a40
+BLAKE2s (libpqxx-7.8.1.tar.gz) = 5ebee8206fda54c2d04248e5fb92b39c304621a8f5fc25871c13ba07873cbc80
+SHA512 (libpqxx-7.8.1.tar.gz) = ce37fdfce2671d97e422ae3339fb5650065111b0635a7293200c56a8755a7dc7de80806816863c606c46b6049e4cb490d24dfb97446ea0014b55907554862fed
+Size (libpqxx-7.8.1.tar.gz) = 776338 bytes

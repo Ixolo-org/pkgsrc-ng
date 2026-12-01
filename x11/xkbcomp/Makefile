@@ -1,23 +1,26 @@
-# $NetBSD: Makefile,v 1.13 2015/11/06 09:11:52 wiz Exp $
+# $NetBSD: Makefile,v 1.27 2025/12/03 07:38:29 wiz Exp $
 
-DISTNAME=		xkbcomp-1.3.1
+DISTNAME=		xkbcomp-1.5.0
 CATEGORIES=		x11
 MASTER_SITES=		${MASTER_SITE_XORG:=app/}
-EXTRACT_SUFX=		.tar.bz2
+EXTRACT_SUFX=		.tar.xz
 
-MAINTAINER=		joerg@NetBSD.org
-HOMEPAGE=		http://xorg.freedesktop.org/
+MAINTAINER=		pkgsrc-users@NetBSD.org
+HOMEPAGE=		https://xorg.freedesktop.org/
 COMMENT=		XKBD keymap compiler
 
-GNU_CONFIGURE=		yes
-USE_TOOLS+=		pkg-config
+USE_TOOLS+=		bison pkg-config
 
 PKGCONFIG_OVERRIDE=	xkbcomp.pc.in
 
-CONFIGURE_ENV+=		APP_MAN_SUFFIX=1
+# XXX: still needed?
+.include "../../mk/compiler.mk"
+.if !empty(PKGSRC_COMPILER:Mclang)
+CFLAGS+=		-Wno-error=string-compare
+.endif
 
+.include "../../devel/meson/build.mk"
 .include "../../x11/libX11/buildlink3.mk"
 .include "../../x11/libxkbfile/buildlink3.mk"
-BUILDLINK_API_DEPENDS.xproto+=	xproto>=7.0.17
-.include "../../x11/xproto/buildlink3.mk"
+.include "../../x11/xorgproto/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

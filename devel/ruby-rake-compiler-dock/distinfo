@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.3 2026/05/05 12:44:00 taca Exp $
+
+BLAKE2s (rake-compiler-dock-1.12.0.gem) = c80a12a629b3f1d5da50c715a5649bf82f30c170343bea3b5a08c96c285fba18
+SHA512 (rake-compiler-dock-1.12.0.gem) = d6720ad3333941f3dd80df8ba072ecbda03dd346b7e97c649669b118beb795f47d6b342875ffdc81e7723cec2fc19e87b977e189e71622b0b55b4c066224ef1f
+Size (rake-compiler-dock-1.12.0.gem) = 54272 bytes

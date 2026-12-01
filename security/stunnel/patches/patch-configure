@@ -1,0 +1,15 @@
+$NetBSD: patch-configure,v 1.5 2023/07/09 02:00:53 taca Exp $
+
+Leave pkgsrc to handle security features.
+
+--- configure.orig	2023-02-07 19:03:07.000000000 +0000
++++ configure
+@@ -6649,7 +6649,7 @@ fi
+ eval ac_res=\$$as_CACHEVAR
+ 	       { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: $ac_res" >&5
+ printf "%s\n" "$ac_res" >&6; }
+-if eval test \"x\$"$as_CACHEVAR"\" = x"yes"
++if eval test \"x\$"$as_CACHEVAR"\" = x"DISABLED"
+ then :
+ 
+ if test ${CFLAGS+y}

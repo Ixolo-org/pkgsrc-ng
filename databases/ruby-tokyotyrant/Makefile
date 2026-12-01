@@ -1,5 +1,4 @@
-# $NetBSD: Makefile,v 1.19 2015/03/15 20:13:24 hiramatsu Exp $
-#
+# $NetBSD: Makefile,v 1.22 2026/02/06 08:43:55 wiz Exp $
 
 DISTNAME=	tokyotyrant-ruby-1.13
 PKGNAME=	${RUBY_PKGPREFIX}-${DISTNAME:S/-ruby-/-/}
@@ -7,7 +6,7 @@ CATEGORIES=	databases ruby
 MASTER_SITES=	${HOMEPAGE:S/rubydoc/rubypkg/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://fallabs.com/tokyotyrant/rubydoc/
+#HOMEPAGE=	https://fallabs.com/tokyotyrant/rubydoc/
 COMMENT=	Pure Ruby Interface of Tokyo Tyrant
 LICENSE=	gnu-lgpl-v2.1
 
@@ -25,7 +24,7 @@ do-test:
 	${RUN} cd ${WRKSRC}; ${SETENV} ${TEST_ENV} ${RUBY} test.rb
 
 post-install:
-	${INSTALL_DATA_DIR} ${DESTDIR}/${PREFIX}/${DOCDIR}
+	${INSTALL_DATA_DIR} ${DESTDIR}${PREFIX}/${DOCDIR}
 	cd ${WRKSRC}/doc && pax -rwpp . ${DESTDIR}${PREFIX}/${DOCDIR}
 	${RUBY_GENERATE_PLIST}
 

@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.20 2014/05/17 16:10:44 wiz Exp $
+# $NetBSD: Makefile,v 1.32 2025/11/17 11:00:52 wiz Exp $
 #
 
 DISTNAME=		scid-3.6.1
-PKGREVISION=		9
+PKGREVISION=		17
 CATEGORIES=		games
 MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=scid/}
 
 MAINTAINER=		luapzz@gmail.com
-HOMEPAGE=		http://scid.sourceforge.net/
+HOMEPAGE=		https://scid.sourceforge.net/
 COMMENT=		Shane's Chess Information Database
 
 USE_PKGLOCALEDIR=	yes
@@ -33,6 +33,12 @@ SUBST_SED.paths+=	-e 's,@LIBDL@,${BUILDLINK_LDADD.dl},g'
 MAKE_ENV+=		X_LDFLAGS=${X11_LDFLAGS:Q}
 
 REPLACE_PYTHON+=	scripts/pgnfix.py
+
+# src/textbuf.h: In member function 'void TextBuffer::ClearTranslation(char)':
+# src/textbuf.h:70:57: error: array subscript has type 'char' [-Werror=char-subscripts]
+#      void     ClearTranslation (char ch) { Translation[ch] = NULL; }
+# Maybe fix this later.
+BUILDLINK_TRANSFORM+=	rm:-Werror=char-subscripts
 
 .include "../../lang/python/application.mk"
 .include "../../devel/zlib/buildlink3.mk"

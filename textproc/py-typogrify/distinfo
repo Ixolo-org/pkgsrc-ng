@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2025/01/14 11:52:48 adam Exp $
+
+BLAKE2s (typogrify-2.1.0.tar.gz) = 9c2a40954a7607ff3100515440f3dcece52efffbe42281c9e13bf317d540ecba
+SHA512 (typogrify-2.1.0.tar.gz) = 25d7e52f370928b542d5202bd64dfd461f4ba81a92c8ca74423faa8bf852ad859fc5291847a0b3c69252d671257249474aa4639f032c6a9635f42e35b82af48e
+Size (typogrify-2.1.0.tar.gz) = 28622 bytes

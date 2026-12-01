@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.9 2012/10/31 11:19:53 asau Exp $
+# $NetBSD: Makefile,v 1.11 2023/12/19 12:42:07 zafer Exp $
 
 DISTNAME=	vanessa_logger-0.0.8
 CATEGORIES=	devel
-MASTER_SITES=	http://www.vergenet.net/linux/vanessa/download/vanessa_logger/0.0.8/
+MASTER_SITES=	https://projects.horms.net/projects/vanessa/download/vanessa_logger/0.0.8/
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.vergenet.net/linux/vanessa/
+HOMEPAGE=	https://projects.horms.net/projects/vanessa/
 COMMENT=	Library that provides a generic logging layer
 
 USE_LIBTOOL=		yes
@@ -17,7 +17,7 @@ GNU_CONFIGURE=		yes
 .include "../../mk/compiler.mk"
 .if !empty(PKGSRC_COMPILER:Msunpro)
 SUBST_CLASSES+=			__function__
-SUBST_STAGE.__function__=	post-patch
+SUBST_STAGE.__function__=	pre-configure
 SUBST_FILES.__function__=	libvanessa_logger/vanessa_logger.h
 SUBST_SED.__function__=		-e "s|__FUNCTION__|__FILE__|g"
 .endif

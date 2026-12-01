@@ -1,20 +1,27 @@
-# $NetBSD: Makefile,v 1.14 2015/03/15 14:17:00 tnn Exp $
-#
+# $NetBSD: Makefile,v 1.19 2025/03/03 20:29:31 wiz Exp $
 
-DISTNAME=	ykpers-1.16.1
+GITHUB_PROJECT=	yubikey-personalization
+DISTNAME=	ykpers-1.20.0
 CATEGORIES=	security
-MASTER_SITES=	http://yubico.github.io/yubikey-personalization/releases/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=Yubico/}
+GITHUB_TAG=	v${PKGVERSION_NOREV}
 
-MAINTAINER=	pettai@NetBSD.org
-HOMEPAGE=	http://yubico.github.io/yubikey-personalization/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://developers.yubico.com/yubikey-personalization/
 COMMENT=	Yubico's YubiKey re-programming toolkit
 LICENSE=	modified-bsd
 
+TOOL_DEPENDS+=	asciidoc-[0-9]*:../../textproc/asciidoc
+
 GNU_CONFIGURE=	yes
-USE_TOOLS+=	pkg-config
+USE_TOOLS+=	gmake pkg-config autoconf automake autoreconf
 USE_LIBTOOL=	yes
+USE_FEATURES+=	strnlen
 
 PKGCONFIG_OVERRIDE+=	ykpers-1.pc.in
+
+pre-configure:
+	cd ${WRKSRC} && autoreconf -if
 
 .include "../../security/libyubikey/buildlink3.mk"
 .include "../../devel/libusb1/buildlink3.mk"

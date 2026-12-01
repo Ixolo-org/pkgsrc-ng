@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2016/06/16 04:00:47 markd Exp $
+$NetBSD: distinfo,v 1.6 2021/10/26 10:47:12 nia Exp $
 
-SHA1 (tex-pst-ovl-40873/pst-ovl.doc.tar.xz) = 7051bf07784e730dff4270ea8affc319c5e09132
-RMD160 (tex-pst-ovl-40873/pst-ovl.doc.tar.xz) = 96a06c42b30e96d63515d059fce7e9e63a798a19
-SHA512 (tex-pst-ovl-40873/pst-ovl.doc.tar.xz) = 7beee3beac2fb0cd8d23794eb0abbb2454c65e01c61db5d8c4743581789e66a478e32f551468846a7487cf41f40c6ea903d09f08da79bc6de1664e2e5df717d2
-Size (tex-pst-ovl-40873/pst-ovl.doc.tar.xz) = 36416 bytes
+BLAKE2s (pst-ovl.doc.r54963.tar.xz) = fb67939f85c1da8baa4123a647c6d4d6cfaba647688a2868d75f191dd90a3caa
+SHA512 (pst-ovl.doc.r54963.tar.xz) = 755c786cec204ad3dd41043d8dd1bebb33ebbd889580a0a85390ca8efc318076ec9300a8e38b99788bf348a49dbda8ba5f3c758ace788bd9de47c251dd4e0407
+Size (pst-ovl.doc.r54963.tar.xz) = 30000 bytes

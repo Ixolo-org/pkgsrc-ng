@@ -1,0 +1,21 @@
+@comment $NetBSD: PLIST,v 1.6 2026/02/09 13:41:01 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/parsel/__init__.py
+${PYSITELIB}/parsel/__init__.pyc
+${PYSITELIB}/parsel/__init__.pyo
+${PYSITELIB}/parsel/csstranslator.py
+${PYSITELIB}/parsel/csstranslator.pyc
+${PYSITELIB}/parsel/csstranslator.pyo
+${PYSITELIB}/parsel/py.typed
+${PYSITELIB}/parsel/selector.py
+${PYSITELIB}/parsel/selector.pyc
+${PYSITELIB}/parsel/selector.pyo
+${PYSITELIB}/parsel/utils.py
+${PYSITELIB}/parsel/utils.pyc
+${PYSITELIB}/parsel/utils.pyo
+${PYSITELIB}/parsel/xpathfuncs.py
+${PYSITELIB}/parsel/xpathfuncs.pyc
+${PYSITELIB}/parsel/xpathfuncs.pyo

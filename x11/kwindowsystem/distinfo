@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2016/08/21 21:29:46 markd Exp $
+$NetBSD: distinfo,v 1.18 2024/06/07 23:55:50 markd Exp $
 
-SHA1 (kwindowsystem-5.25.0.tar.xz) = daa07474df69fd66bff1a20805331ebf58214835
-RMD160 (kwindowsystem-5.25.0.tar.xz) = 1ad06a791ac2609c5bb3e051a678dde0ba8ebb7b
-SHA512 (kwindowsystem-5.25.0.tar.xz) = 700c9cbde6329363d39fe6583c808d438c8f559a648dca641dfc719511c407dc0b6911a37d9e81f8a81e0a39e12be4bdc373083935073751164615711878b6b0
-Size (kwindowsystem-5.25.0.tar.xz) = 166456 bytes
+BLAKE2s (kwindowsystem-5.116.0.tar.xz) = 7d1d696e73691330c9c78de34e36be097d0e688fffd0db840b00ad42ae65eab3
+SHA512 (kwindowsystem-5.116.0.tar.xz) = 1b8d45ee0a09161b45f62e6ba4f200f3c2ad937c20eedc03bf65c3a788a5311727ec2a1634db9e1b1208b8ecbe4158273d11c97924a86059a06d3a24d1201157
+Size (kwindowsystem-5.116.0.tar.xz) = 2406688 bytes

@@ -1,5 +1,6 @@
-$NetBSD: distinfo,v 1.1 2015/12/12 01:26:39 kamil Exp $
+$NetBSD: distinfo,v 1.16 2025/09/15 17:35:53 adam Exp $
 
-SHA1 (unicorn-0.9.tar.gz) = 1504c21f28f19ff1f71bcd74043c2284decb1d9f
-RMD160 (unicorn-0.9.tar.gz) = f95fe16ba7900dde5eae502ad8eb55c227436d0f
-Size (unicorn-0.9.tar.gz) = 2576109 bytes
+BLAKE2s (unicorn-2.1.4.tar.gz) = f4eb20ef94057095d508534159ab7c70192b1fef39668972f5aad400637164ba
+SHA512 (unicorn-2.1.4.tar.gz) = c9ae4230a20b77e0187cde33dbf4827b3504b6c24debd61fc79ec9c13fa2051335c834c101433cebbbc8e3baadae56212b79c5922bf37ea1f777d66d8e67b495
+Size (unicorn-2.1.4.tar.gz) = 4252854 bytes
+SHA1 (patch-bindings_python_pyproject.toml) = 74dfc5dca0d0e0b8d83f893f1d94e5417125a8d3

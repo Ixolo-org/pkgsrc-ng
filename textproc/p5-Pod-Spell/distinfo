@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.8 2016/06/05 07:37:49 wen Exp $
+$NetBSD: distinfo,v 1.12 2025/01/21 02:59:18 wen Exp $
 
-SHA1 (Pod-Spell-1.20.tar.gz) = c748953762e7e3d4e651df58172107f6751464d1
-RMD160 (Pod-Spell-1.20.tar.gz) = c65229646dc519914b7e911ad50a55afb06946fd
-SHA512 (Pod-Spell-1.20.tar.gz) = 9a676a897dae7dfe37e9bfca2e5c11bcdc3221ed532b79970e6cc4d0de8dec0eca754cb9fbc5cbbbf6533a213c284d691609dd86d246ae146187bd9cd37d292e
-Size (Pod-Spell-1.20.tar.gz) = 31220 bytes
+BLAKE2s (Pod-Spell-1.27.tar.gz) = 796e48c066e2d287d2edd4efe17336ecfcb2f5d68adfd779f0d3beab649dd5bc
+SHA512 (Pod-Spell-1.27.tar.gz) = d4737d977220205dd2f74ea0d1ff02214ae66e7f772e978a97f17c3219478be547168fd7452e447f5e6efb24006d0b8427c846b7060649d3857f57cce2d917eb
+Size (Pod-Spell-1.27.tar.gz) = 35971 bytes

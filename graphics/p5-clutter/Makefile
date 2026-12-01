@@ -1,9 +1,9 @@
-# $NetBSD: Makefile,v 1.38 2016/06/08 19:23:55 wiz Exp $
+# $NetBSD: Makefile,v 1.50 2026/07/16 19:03:58 wiz Exp $
 #
 
 DISTNAME=	Clutter-1.110
 PKGNAME=	p5-${DISTNAME:tl}
-PKGREVISION=	3
+PKGREVISION=	13
 CATEGORIES=	graphics
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Clutter/}
 
@@ -12,12 +12,12 @@ HOMEPAGE=	http://www.clutter-project.org/
 COMMENT=	Perl interface to the 1.x series of the Clutter toolkit
 LICENSE=	gnu-lgpl-v2.1
 
-#BUILD_DEPENDS+=	{perl>=5.8.8,p5-ExtUtils-MakeMaker>=6.30}:../../devel/p5-ExtUtils-MakeMaker
-DEPENDS+=	p5-glib2>=1.253:../../devel/p5-glib2
-DEPENDS+=	p5-cairo-gobject>=1.000:../../graphics/p5-cairo-gobject
-DEPENDS+=	p5-Glib-Object-Introspection>=0.002:../../devel/p5-Glib-Object-Introspection
-DEPENDS+=	p5-pango>=1.220:../../devel/p5-pango
-DEPENDS+=	clutter>=1.0:../../graphics/clutter
+#TOOL_DEPENDS+=	{perl>=5.8.8,p5-ExtUtils-MakeMaker>=6.30}:../../devel/p5-ExtUtils-MakeMaker
+DEPENDS+=		p5-glib2>=1.253:../../devel/p5-glib2
+DEPENDS+=		p5-cairo-gobject>=1.000:../../graphics/p5-cairo-gobject
+DEPENDS+=		p5-Glib-Object-Introspection>=0.002:../../devel/p5-Glib-Object-Introspection
+DEPENDS+=		p5-pango>=1.220:../../devel/p5-pango
+DEPENDS+=		clutter>=1.0:../../graphics/clutter
 
 USE_TOOLS+=	pkg-config
 USE_LANGUAGES=	# empty

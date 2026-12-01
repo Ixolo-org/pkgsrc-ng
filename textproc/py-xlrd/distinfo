@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/11/04 02:00:05 agc Exp $
+$NetBSD: distinfo,v 1.12 2025/06/30 20:13:13 adam Exp $
 
-SHA1 (xlrd-0.9.3.tar.gz) = 1970c6a0a4ff7582e8c80b5b1efdc725de215113
-RMD160 (xlrd-0.9.3.tar.gz) = 45382a5e8c98ca43f65148a1aba3b47cf7f64e93
-SHA512 (xlrd-0.9.3.tar.gz) = 8b1480b1b0eb40435c33e6494e3f1c960d97a4e5a7f5a30d1b418485a88e4c6d2721501646eb129d9fce0bcd775aee50b866807b26da77b5c2d35d977bb247d0
-Size (xlrd-0.9.3.tar.gz) = 178490 bytes
+BLAKE2s (xlrd-2.0.2.tar.gz) = 8ac0e07b0662912bf9e203030f6393f471540683464f319fe7487b198a3d9e00
+SHA512 (xlrd-2.0.2.tar.gz) = 252bc8aab4bfad5b8806c08d175eb5f2d1b43c6f3ffee4fd78a14d9fb8f56f7c31fabdd2fdcfce8aebda8fb703c0634d2ee1d7f7515790fbdb8f26886ae92fca
+Size (xlrd-2.0.2.tar.gz) = 100167 bytes

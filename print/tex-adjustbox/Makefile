@@ -1,16 +1,17 @@
-# $NetBSD: Makefile,v 1.5 2016/07/29 21:40:24 wiz Exp $
+# $NetBSD: Makefile,v 1.12 2025/05/09 22:28:19 markd Exp $
 
 DISTNAME=	adjustbox
-PKGNAME=	tex-${DISTNAME}-1.0
-PKGREVISION=	3
-TEXLIVE_REV=	26555
+PKGNAME=	tex-${DISTNAME}-1.3c
+TEXLIVE_REV=	74309
 
-HOMEPAGE=	http://www.ctan.org/pkg/adjustbox
 MAINTAINER=	pkgsrc-users@NetBSD.org
-COMMENT=	Graphics package-alike macros for general boxes
+HOMEPAGE=	https://ctan.org/pkg/adjustbox
+COMMENT=	Graphics package-alike macros for "general" boxes
 LICENSE=	lppl-1.3c
 
 DEPENDS+=	tex-collectbox-[0-9]*:../../print/tex-collectbox
+DEPENDS+=	tex-graphics-[0-9]*:../../print/tex-graphics
+DEPENDS+=	tex-xkeyval-[0-9]*:../../print/tex-xkeyval
 
 .include "../../print/texlive/package.mk"
 .include "../../mk/bsd.pkg.mk"

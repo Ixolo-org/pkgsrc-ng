@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.3 2025/03/15 19:32:03 adam Exp $
+
+BLAKE2s (lunr-0.8.0.tar.gz) = 42af7cb7c32ca514dd1cf727964a30c37efc3cafd9b93c927501ca35427f9dd1
+SHA512 (lunr-0.8.0.tar.gz) = 3294d61c42d07b0b3ee30f67a9c11db225d02f7a153ef3f7daa4e80aa200701dc27e7ff74b8f08a4944ff6d31fa66912b289e2a093d5e76b8be2db1a0d8c84e8
+Size (lunr-0.8.0.tar.gz) = 1147598 bytes

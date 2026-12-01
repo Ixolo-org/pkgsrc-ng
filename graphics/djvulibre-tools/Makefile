@@ -1,15 +1,16 @@
-# $NetBSD: Makefile,v 1.17 2015/09/24 23:05:31 ryoon Exp $
+# $NetBSD: Makefile,v 1.25 2026/07/05 10:30:42 adam Exp $
 
 .include "../../graphics/djvulibre-lib/Makefile.common"
-PKGNAME=		${DISTNAME:S/-/-tools-/}
 
-MAINTAINER=		pkgsrc-users@NetBSD.org
+PKGNAME=	${DISTNAME:S/-/-tools-/}
 
-BUILD_DIRS=		tools xmltools
-INSTALL_DIRS=		tools xmltools
+MAINTAINER=	pkgsrc-users@NetBSD.org
 
-USE_TOOLS+=		bash:run
-REPLACE_BASH+=		tools/any2djvu
+BUILD_DIRS=	tools xmltools
+INSTALL_DIRS=	tools xmltools
+
+USE_TOOLS+=	bash:run
+REPLACE_BASH+=	tools/any2djvu
 
 .include "../../graphics/djvulibre-lib/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

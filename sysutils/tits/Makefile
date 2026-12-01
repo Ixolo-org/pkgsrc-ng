@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.27 2015/04/26 14:38:10 mef Exp $
+# $NetBSD: Makefile,v 1.30 2025/05/17 19:42:28 zafer Exp $
 
 DISTNAME=	tits-1.3.0
 CATEGORIES=	sysutils
-MASTER_SITES=	http://www.mctavish.co.uk/tits/
+MASTER_SITES=	https://www.mctavish.co.uk/tits/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.mctavish.co.uk/tits/
+HOMEPAGE=	https://www.mctavish.co.uk/tits/
 COMMENT=	Server which provides telnet(1) access to one or more tty ports
 LICENSE=	original-bsd
 
@@ -17,6 +17,8 @@ INSTALLATION_DIRS=	${PKGMANDIR}/man8 ${PKGMANDIR}/cat8 sbin \
 			share/examples/rc.d
 
 INSTALL_MAKE_FLAGS+=	BINDIR=${PREFIX}/sbin
+
+BUILDLINK_TRANSFORM+=	rm:-Werror
 
 post-patch:
 	${MV} ${WRKSRC}/tits.8 ${WRKSRC}/tits.8.in

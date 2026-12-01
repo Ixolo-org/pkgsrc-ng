@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.9 2026/09/01 19:29:51 ktnb Exp $
+
+BLAKE2s (gumbo-parser/0.14.0.tar.gz) = 42659bbdc9c4a5b15ee9ba0b2f44a7ea408ed8efd7bac366a4f8a4ee5d4d01e7
+SHA512 (gumbo-parser/0.14.0.tar.gz) = 612b570bfa4029272bc4b8d4ff43f6023e03a2a2ac6ba299fa6d0818dc112df84ef98908ef9102801dbf847e93cc6e1f8c976e2f9f782199d6785cb28db8dbb5
+Size (gumbo-parser/0.14.0.tar.gz) = 2183950 bytes

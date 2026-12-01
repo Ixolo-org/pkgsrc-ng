@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 03:29:11 agc Exp $
+$NetBSD: distinfo,v 1.8 2026/08/17 18:06:38 wiz Exp $
 
-SHA1 (xpr-1.0.4.tar.bz2) = 0645404e9aa2c9f979e4d006c483633bf6cfc2d9
-RMD160 (xpr-1.0.4.tar.bz2) = 1b022d6a733aece430c27a23c1a0c480dfc408d4
-SHA512 (xpr-1.0.4.tar.bz2) = 4b88b71a6da835b8f27b185510cff6bc6b260e009b31b9118f12d77d37e660606654ff7ebd50014ff13f15ca74011cd3ffc12a417cea5e38d6d29ccc820a2957
-Size (xpr-1.0.4.tar.bz2) = 143144 bytes
+BLAKE2s (xpr-1.2.1.tar.xz) = db37e134a4d76949f8f6c16052c60503f52602fbf8d4039dde9fc24a84aa0f58
+SHA512 (xpr-1.2.1.tar.xz) = c4f9c81806c1d826d1f748f351294c7c037f173d7a53bd83e1431d8676512c1350563cd7f91f0d74fbdc1a82003394ae06b9dfd5e29fa7f9f5758dcaf0240e0e
+Size (xpr-1.2.1.tar.xz) = 149996 bytes

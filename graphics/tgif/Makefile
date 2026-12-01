@@ -1,12 +1,11 @@
-# $NetBSD: Makefile,v 1.67 2013/04/08 11:17:14 rodent Exp $
-#
+# $NetBSD: Makefile,v 1.70 2025/09/21 21:22:40 wiz Exp $
 
 DISTNAME=		tgif-4.2.5
-PKGREVISION=		1
+PKGREVISION=		2
 CATEGORIES=		graphics
-MASTER_SITES=		ftp://bourbon.usc.edu/pub/tgif/free-of-charge/
+#MASTER_SITES=		ftp://bourbon.usc.edu/pub/tgif/free-of-charge/
 
-MAINTAINER=		dmcmahill@NetBSD.org
+MAINTAINER=		pkgsrc-users@NetBSD.org
 HOMEPAGE=		http://bourbon.usc.edu/tgif/tgif.html
 COMMENT=		Fully-featured X11 drawing program
 

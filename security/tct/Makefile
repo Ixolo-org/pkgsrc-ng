@@ -1,8 +1,8 @@
-# $NetBSD: Makefile,v 1.33 2016/07/09 06:38:57 wiz Exp $
+# $NetBSD: Makefile,v 1.38 2022/06/28 11:35:51 wiz Exp $
 #
 
 DISTNAME=	tct-1.09
-PKGREVISION=	9
+PKGREVISION=	14
 CATEGORIES=	security
 MASTER_SITES=	http://www.porcupine.org/forensics/
 

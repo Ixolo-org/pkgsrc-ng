@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.10 2015/11/03 03:27:56 agc Exp $
+$NetBSD: distinfo,v 1.16 2021/10/26 10:16:03 nia Exp $
 
-SHA1 (Async-Interrupt-1.21.tar.gz) = a8c2945e78b7c223c3f87fd2268f400326f5d92d
-RMD160 (Async-Interrupt-1.21.tar.gz) = 8fa1c7780ba232295e2b00eebf0d968f1cfb3400
-SHA512 (Async-Interrupt-1.21.tar.gz) = c8376e00f234398dbbe2eb9ddeeed0a083b1218e8f142b59979647c7c91606a7e7a279301cdf0624ffbf8b81a87404f34700429c02efc5ab815c1d49cb2f1bd9
-Size (Async-Interrupt-1.21.tar.gz) = 33918 bytes
+BLAKE2s (Async-Interrupt-1.26.tar.gz) = 0ee63059d07eb68ebf3ce0bb628a2fda9d75ae41d53bb97cf6c5c8ce01594145
+SHA512 (Async-Interrupt-1.26.tar.gz) = 7fab1899e11064e1be292eb1c2e149278bfaab5087afcfa6898f9b6095278fa74ebab2114abd69ca0bfbd8028038cdd3df7953e14460c77194ccc7041b87f5c6
+Size (Async-Interrupt-1.26.tar.gz) = 32135 bytes

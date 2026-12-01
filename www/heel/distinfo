@@ -1,5 +1,5 @@
-$NetBSD: distinfo,v 1.8 2014/03/14 18:45:15 taca Exp $
+$NetBSD: distinfo,v 1.15 2024/03/04 15:23:34 taca Exp $
 
-SHA1 (heel-3.1.3.gem) = 60500c0c0545b7434e97a3dd4e81b3f68a58d363
-RMD160 (heel-3.1.3.gem) = 3fa2561a4be4fe0a1e881a73de156b6b63932825
-Size (heel-3.1.3.gem) = 52224 bytes
+BLAKE2s (heel-4.0.1.gem) = 8c7d71f3b12f6af8cae311c54c1093676d45658a20d3cead0d4121f999191efe
+SHA512 (heel-4.0.1.gem) = c6464d2ad9fdd7bda971e411dd9cfe2aceecc09595db3c248bfa9f2679ca4325e4f57cd2dfbfcd03fb01cf7e706cd4896682b5dd12bbb4a0cbcf859b6d646a5b
+Size (heel-4.0.1.gem) = 39424 bytes

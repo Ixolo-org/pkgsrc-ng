@@ -1,17 +1,24 @@
-# $NetBSD: Makefile,v 1.29 2016/03/05 11:28:52 jperkin Exp $
+# $NetBSD: Makefile,v 1.99 2026/09/06 11:02:57 markd Exp $
 
-DISTNAME=	kcalc-${_KDE_VERSION}
-PKGREVISION=	3
+DISTNAME=	kcalc-${KAPPSVER}
 CATEGORIES=	math
+
+HOMEPAGE=	https://kde.org/applications/utilities/kcalc/
 COMMENT=	KDE scientific calculator
+LICENSE=	gnu-gpl-v2 AND gnu-lgpl-v2.1
 
-.include "../../meta-pkgs/kde4/Makefile.kde4"
+.include "../../meta-pkgs/kde/applications.mk"
 
-.include "../../meta-pkgs/kde4/kde4.mk"
+TOOL_DEPENDS+=	kf6-kdoctools>=6.18.0:../../devel/kf6-kdoctools
+#DEPENDS+=	kf6-kinit>=6.18.0:../../x11/kf6-kinit
+
+USE_TOOLS+=	msgmerge
 
 .include "../../devel/gmp/buildlink3.mk"
-.include "../../math/mpfr/buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
-.include "../../x11/kdelibs4/buildlink3.mk"
-
+.include "../../devel/kf6-kio/buildlink3.mk"
+.include "../../math/mpcomplex/buildlink3.mk"
+.include "../../math/mpfr/buildlink3.mk"
+.include "../../x11/kf6-kxmlgui/buildlink3.mk"
+.include "../../x11/qt6-qtbase/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

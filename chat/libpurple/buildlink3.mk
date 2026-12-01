@@ -1,26 +1,27 @@
-# $NetBSD: buildlink3.mk,v 1.42 2016/01/17 18:48:15 wiz Exp $
+# $NetBSD: buildlink3.mk,v 1.68 2026/09/02 19:01:08 wiz Exp $
 
 BUILDLINK_TREE+=	libpurple
 
 .if !defined(LIBPURPLE_BUILDLINK3_MK)
 LIBPURPLE_BUILDLINK3_MK:=
 
-BUILDLINK_API_DEPENDS.libpurple+=	libpurple>=2.7.9
-BUILDLINK_ABI_DEPENDS.libpurple+=	libpurple>=2.10.12
-BUILDLINK_PKGSRCDIR.libpurple?=	../../chat/libpurple
+BUILDLINK_API_DEPENDS.libpurple+=	libpurple>=2.11.0
+BUILDLINK_ABI_DEPENDS.libpurple+=	libpurple>=2.14.14nb10
+BUILDLINK_PKGSRCDIR.libpurple?=		../../chat/libpurple
+
+BUILDLINK_INCDIRS.libpurple+=		include/libpurple
 
 pkgbase := libpurple
 .include "../../mk/pkg-build-options.mk"
 
-.if !empty(PKG_BUILD_OPTIONS.libpurple:Mdbus)
+.if ${PKG_BUILD_OPTIONS.libpurple:Mdbus}
 .  include "../../sysutils/dbus/buildlink3.mk"
 .  include "../../sysutils/dbus-glib/buildlink3.mk"
-.  include "../../sysutils/py-dbus/buildlink3.mk"
 .endif
-.if !empty(PKG_BUILD_OPTIONS.libpurple:Mfarstream)
+.if ${PKG_BUILD_OPTIONS.libpurple:Mfarstream}
 .  include "../../chat/farstream/buildlink3.mk"
 .endif
-.if !empty(PKG_BUILD_OPTIONS.libpurple:Mgstreamer)
+.if ${PKG_BUILD_OPTIONS.libpurple:Mgstreamer}
 .  include "../../multimedia/gstreamer1/buildlink3.mk"
 .  include "../../multimedia/gst-plugins1-base/buildlink3.mk"
 .endif

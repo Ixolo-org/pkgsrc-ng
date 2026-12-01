@@ -1,40 +1,38 @@
-# $NetBSD: Makefile,v 1.25 2014/11/23 06:13:37 mef Exp $
-#
+# $NetBSD: Makefile,v 1.36 2026/09/12 14:31:49 wiz Exp $
 
 DISTNAME=	riece-9.0.0
 PKGNAME=	${EMACS_PKGNAME_PREFIX}${DISTNAME}
-PKGREVISION=	1
+PKGREVISION=	5
 CATEGORIES=	chat japanese
 MASTER_SITES=	http://download.savannah.gnu.org/releases/riece/
 LICENSE=	gnu-gpl-v3
 
 MAINTAINER=	makoto@ki.nu
-HOMEPAGE=	http://www.nongnu.org/riece/
+HOMEPAGE=	https://www.nongnu.org/riece/
 COMMENT=	IRC client for Emacs
 
 INSTALLATION_DIRS=	${EMACS_LISPPREFIX:C|^${PREFIX}/||}/riece \
 			${EMACS_INFOPREFIX:C|^${PREFIX}/||}
 
-EMACS_VERSIONS_ACCEPTED= \
-		emacs25 emacs24 emacs23 emacs23nox emacs22 emacs22nox emacs21 emacs21nox \
-		xemacs215 xemacs215nox xemacs214 xemacs214nox
+EMACS_VERSIONS_ACCEPTED= xemacs215 xemacs215nox xemacs214 xemacs214nox
 EMACS_MODULES=	base
 
 GNU_CONFIGURE=	YES
 INFO_FILES=	yes
 
 # --with-emacs=... or --with-xemacs=...
-CONFIGURE_ARGS+=	--with-${EMACS_FLAVOR}=${EMACS_BIN:Q}
+CONFIGURE_ARGS+=	--with-${EMACS_FLAVOR}=${EMACS_BIN}
 CONFIGURE_ARGS+=	${CONFIGURE_ARGS.${EMACS_FLAVOR}}
 
 # Riece digs sub directory.
-CONFIGURE_ARGS.emacs=	--with-lispdir=${EMACS_LISPPREFIX:Q}
+CONFIGURE_ARGS.emacs=	--with-lispdir=${EMACS_LISPPREFIX}
 CONFIGURE_ARGS.xemacs=	--with-packagedir=${EMACS_LISPPREFIX:C|/lisp\$||}
 
 do-install: plist
 	${INSTALL_DATA} ${WRKSRC}/doc/*.info ${DESTDIR}${EMACS_INFOPREFIX}
 	cd ${WRKSRC}/lisp;						\
-	grep -v '^@' ${PLIST} | grep '/site-lisp/riece/' |		\
+	grep -v '^@' ${PLIST} | 					\
+		grep "${EMACS_LISPPREFIX:C|^${PREFIX}/||}/riece" |	\
 	while read file; do						\
 		file=$$( basename $$file );				\
 		${INSTALL_DATA} $$file ${DESTDIR}${EMACS_LISPPREFIX}/riece; \

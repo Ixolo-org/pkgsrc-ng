@@ -1,7 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/11/04 01:18:12 agc Exp $
+$NetBSD: distinfo,v 1.15 2025/04/21 21:10:48 perseant Exp $
 
-SHA1 (xml-security-c-1.7.2.tar.gz) = fee59d5347ff0666802c8e5aa729e0304ee492bc
-RMD160 (xml-security-c-1.7.2.tar.gz) = 305ade41811df9ea10e5f474a7172400daabc774
-SHA512 (xml-security-c-1.7.2.tar.gz) = 2348b83936ea5f19827c788739b16824a9cae25fd57fdd44484251f7294b322a07543d2f6d3ea001ebffbea64922e87f433ece135d2c113e785e7ae4f14608ce
-Size (xml-security-c-1.7.2.tar.gz) = 875465 bytes
-SHA1 (patch-xsec_Makefile.in) = f610c63b888f8f744a5de5b47975eb7dc4aee55b
+BLAKE2s (xml-security-c-3.0.0.tar.gz) = 613e42d27e4f9ed59750cfa46e59cff16653a624ca189b873780e1c2375e0365
+SHA512 (xml-security-c-3.0.0.tar.gz) = 722ccfe0cde490944ccf14778e58c1278a12f133e7297b8265234270977e9e0dd4dbef51f1294a988aeec9a8972fe10c80096d78ea5fc24ce5c2692ce83d0a79
+Size (xml-security-c-3.0.0.tar.gz) = 728784 bytes

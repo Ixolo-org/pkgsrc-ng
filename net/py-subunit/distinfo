@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.10 2026/05/11 16:09:17 adam Exp $
+
+BLAKE2s (python_subunit-1.4.6.tar.gz) = 4ce642c668e154c10923db7e514bd50b3faa5675ee4ade9dd730dc6481b46721
+SHA512 (python_subunit-1.4.6.tar.gz) = 96381dd063c5da07c31df69b306cb31d8aacaf9c35651d12ab3e86fc3816222369f0fb6e5ac5d6747f5fa3a1963f4d29eba3d70c3717d455e900b5a767c64ac8
+Size (python_subunit-1.4.6.tar.gz) = 97218 bytes

@@ -1,26 +1,27 @@
-# $NetBSD: Makefile,v 1.6 2016/08/03 10:23:20 adam Exp $
-#
+# $NetBSD: Makefile,v 1.97 2026/09/02 19:04:13 wiz Exp $
 
-DISTNAME=	zathura-pdf-mupdf-0.3.0
-PKGREVISION=	3
+DISTNAME=	zathura-pdf-mupdf-2026.02.03
+PKGREVISION=	4
 CATEGORIES=	print
-MASTER_SITES=	http://pwmt.org/projects/zathura/plugins/download/
+MASTER_SITES=	https://pwmt.org/projects/zathura-pdf-mupdf/download/
+EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	leot@NetBSD.org
-HOMEPAGE=	http://pwmt.org/projects/zathura-pdf-mupdf/
+HOMEPAGE=	https://pwmt.org/projects/zathura-pdf-mupdf/
 COMMENT=	Add PDF support to zathura using mupdf rendering engine
 LICENSE=	zlib
 
-CONFLICTS+=	zathura-pdf-poppler-[0-9]*
-
-USE_TOOLS+=	pkg-config gmake
-USE_LIBTOOL=	yes
+USE_TOOLS+=	pkg-config
 
 CPPFLAGS+=	-D_XOPEN_SOURCE=600
 
-MAKE_ENV+=	MUPDF_LIB="-lmupdf -lmupdfthird"
+USE_CC_FEATURES+=	c17
 
+PYTHON_FOR_BUILD_ONLY=	tool
+
+.include "../../devel/meson/build.mk"
 .include "../../graphics/cairo/buildlink3.mk"
+BUILDLINK_API_DEPENDS.mupdf+=	mupdf>=1.26.0
 .include "../../print/mupdf/buildlink3.mk"
 .include "../../print/zathura/buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"

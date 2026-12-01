@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2024/12/30 10:26:11 mef Exp $
+
+BLAKE2s (R/downlit_0.4.4.tar.gz) = de7ed6fea2c43aef2062ceb947091734eeccade909ecc343db0ac13190f7abff
+SHA512 (R/downlit_0.4.4.tar.gz) = 86b2511866d028cb53d82125c2de1cb2bdbb2ea56997beb10928c99fef5ffb6b50d5c4ea57fe6020aed994674948d999d707095ff1dd97effc2b3fe230d96e05
+Size (R/downlit_0.4.4.tar.gz) = 37162 bytes

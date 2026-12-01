@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2025/01/31 10:46:15 pho Exp $
+
+BLAKE2s (extensions-0.1.0.2.tar.gz) = 4ea2318588e3562e3460703ac354365f4073099d408f8735a825b2815f1dc219
+SHA512 (extensions-0.1.0.2.tar.gz) = aef7409930280eb18847d3de1e326af5b95c158e4824a12781645de7c81847465b18720aa2c59340706aeba40c25f71cdc40671ace9f3ce0b0379410fbf5c76b
+Size (extensions-0.1.0.2.tar.gz) = 26739 bytes

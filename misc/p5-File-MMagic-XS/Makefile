@@ -1,19 +1,19 @@
-# $NetBSD: Makefile,v 1.13 2016/06/08 19:24:06 wiz Exp $
+# $NetBSD: Makefile,v 1.25 2026/07/16 19:04:19 wiz Exp $
 
 DISTNAME=		File-MMagic-XS-0.09008
 PKGNAME=		p5-${DISTNAME}
-PKGREVISION=		2
+PKGREVISION=		12
 CATEGORIES=		misc perl5
 MASTER_SITES=		${MASTER_SITE_PERL_CPAN:=File/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://search.cpan.org/dist/File-MMagic-XS/
+HOMEPAGE=		https://metacpan.org/release/File-MMagic-XS
 COMMENT=		File Type With XS (a la mod_mime_magic)
 LICENSE=		${PERL5_LICENSE}
 
-BUILD_DEPENDS+=		p5-Module-Install-AuthorTests-[0-9]*:../../devel/p5-Module-Install-AuthorTests
-BUILD_DEPENDS+=		p5-Module-Install-Repository-[0-9]*:../../devel/p5-Module-Install-Repository
-BUILD_DEPENDS+=		p5-Module-Install-XSUtil-[0-9]*:../../devel/p5-Module-Install-XSUtil
+TOOL_DEPENDS+=		p5-Module-Install-AuthorTests-[0-9]*:../../devel/p5-Module-Install-AuthorTests
+TOOL_DEPENDS+=		p5-Module-Install-Repository-[0-9]*:../../devel/p5-Module-Install-Repository
+TOOL_DEPENDS+=		p5-Module-Install-XSUtil-[0-9]*:../../devel/p5-Module-Install-XSUtil
 
 MAKE_JOBS_SAFE=		no
 

@@ -1,12 +1,12 @@
-# $NetBSD: buildlink3.mk,v 1.43 2016/08/03 10:22:25 adam Exp $
+# $NetBSD: buildlink3.mk,v 1.69 2026/09/02 19:05:33 wiz Exp $
 
 BUILDLINK_TREE+=	vte
 
 .if !defined(VTE_BUILDLINK3_MK)
 VTE_BUILDLINK3_MK:=
 
-BUILDLINK_API_DEPENDS.vte+=	vte>=0.14.0
-BUILDLINK_ABI_DEPENDS.vte+=	vte>=0.28.1nb17
+BUILDLINK_API_DEPENDS.vte+=	vte>=0.14.0<0.32
+BUILDLINK_ABI_DEPENDS.vte+=	vte>=0.28.1nb43
 BUILDLINK_PKGSRCDIR.vte?=	../../x11/vte
 
 .include "../../devel/glib2/buildlink3.mk"

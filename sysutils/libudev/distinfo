@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.3 2025/05/04 07:18:03 vins Exp $
+
+BLAKE2s (libudev-3.2.14.tar.gz) = 2113807a08e330fb1289481832efcd67f4aee3cfb6e8fea8386fdb567e20cf85
+SHA512 (libudev-3.2.14.tar.gz) = b2d5e0d13e30c83cd15a12ada868242354691bb51eda365ace14b1b1a3942c2d0c9db7ba4ed89a3d4c87572f1f29d10d887fe45a8d257a88cba88270e75b3baf
+Size (libudev-3.2.14.tar.gz) = 2323748 bytes

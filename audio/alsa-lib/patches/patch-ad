@@ -1,18 +1,27 @@
-$NetBSD: patch-ad,v 1.7 2016/04/15 08:47:50 wiz Exp $
+$NetBSD: patch-ad,v 1.11 2026/01/08 09:16:32 wiz Exp $
 
---- include/global.h.orig	2015-11-09 07:39:18.000000000 +0000
+SunOS needs alloca.h.
+
+--- include/global.h.orig	2025-12-19 10:31:58.000000000 +0000
 +++ include/global.h
-@@ -30,6 +30,13 @@
+@@ -30,12 +30,19 @@
+ #warning "use #include <alsa/asoundlib.h>, <alsa/global.h> should not be used directly"
+ #include <alsa/asoundlib.h>
+ #endif
+-
+ #ifndef __ALSA_GLOBAL_H_
+ #define __ALSA_GLOBAL_H_ /**< header include loop protection */
  
- /* for timeval and timespec */
- #include <time.h>
+ #ifdef __cplusplus
+ extern "C" {
++#endif
++
 +#if defined(__FreeBSD__)
 +#include <sys/timespec.h>
 +#endif
 +
 +#ifdef __sun
 +#include <alloca.h>
-+#endif
+ #endif
  
- #ifdef __cplusplus
- extern "C" {
+ /**

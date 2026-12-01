@@ -1,7 +1,7 @@
-# $NetBSD: Makefile,v 1.11 2016/01/03 06:57:05 taca Exp $
+# $NetBSD: Makefile,v 1.14 2024/04/07 14:41:25 taca Exp $
 #
 
-DISTNAME=	ruby-ole-1.2.12
+DISTNAME=	ruby-ole-1.2.13.1
 PKGNAME=	${DISTNAME:S/ruby-/${RUBY_PKGPREFIX}-/}
 CATEGORIES=	devel
 

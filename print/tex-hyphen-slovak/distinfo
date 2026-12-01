@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2016/06/16 04:06:08 markd Exp $
+$NetBSD: distinfo,v 1.13 2026/03/26 08:07:47 markd Exp $
 
-SHA1 (tex-hyphen-slovak-40340/hyphen-slovak.tar.xz) = 20c7efecbeb620b42524d780efb890fe8b42ee38
-RMD160 (tex-hyphen-slovak-40340/hyphen-slovak.tar.xz) = 266ae9bf5123236b9ff7ebd2030b7fab025161b0
-SHA512 (tex-hyphen-slovak-40340/hyphen-slovak.tar.xz) = a844cb1041489e938b5b71ae9445a313bb9c711e2b85a50a54f62beef5194cf4563e5220255e17296ce4209b952aaea605b4e0921fca54812542dd915cebb276
-Size (tex-hyphen-slovak-40340/hyphen-slovak.tar.xz) = 11308 bytes
+BLAKE2s (hyphen-slovak.r78069.tar.xz) = e2dc935443d7b62f4be3de9577304cd606b438d1688c58d2c0f1837a8dbf1985
+SHA512 (hyphen-slovak.r78069.tar.xz) = a25bd09502b1a0b9699ea5f9a0e8b3a0d3405de49d27502a7020cd62fdd33b06ff0ba4fe50e2e56244862f07ce4b70162a5d8ee7c20f49e503590a9941721c3e
+Size (hyphen-slovak.r78069.tar.xz) = 10824 bytes

@@ -1,12 +1,13 @@
-# $NetBSD: Makefile,v 1.12 2015/03/31 15:43:34 joerg Exp $
+# $NetBSD: Makefile,v 1.17 2025/11/17 11:01:01 wiz Exp $
 #
 
 DISTNAME=		jamvm-1.5.4
+PKGREVISION=		2
 CATEGORIES=		lang
 MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=jamvm/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://jamvm.sourceforge.net/
+HOMEPAGE=		https://jamvm.sourceforge.net/
 COMMENT=		Compact Java Virtual Machine
 LICENSE=		gnu-gpl-v2
 

@@ -1,19 +1,18 @@
-# $NetBSD: Makefile,v 1.25 2016/09/11 17:03:28 taca Exp $
+# $NetBSD: Makefile,v 1.31 2025/12/28 18:34:45 gutteridge Exp $
 
 DISTNAME=	kronolith-h3-${KRONOLITHVER}
 PKGNAME=	kronolith-${KRONOLITHVER}
-PKGREVISION=	3
+PKGREVISION=	4
 CATEGORIES=	www time
-MASTER_SITES=	http://ftp.horde.org/pub/kronolith/ \
-		ftp://ftp.horde.org/pub/kronolith/
+#MASTER_SITES+=	ftp://ftp.horde.org/pub/kronolith/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.horde.org/kronolith/
+HOMEPAGE=	https://www.horde.org/kronolith/
 COMMENT=	Horde calendar application
 LICENSE=	gnu-gpl-v2
 
 DEPENDS+=	horde>=3.2:../../www/horde
-DEPENDS+=	${PHP_PKG_PREFIX}-mysql>=4.3.3:../../databases/php-mysql
+DEPENDS+=	${PHP_PKG_PREFIX}-mysql>=${PHP_BASE_VERS}:../../databases/php-mysql
 DEPENDS+=	${PHP_PKG_PREFIX}-pear-Date-[0-9]*:../../time/pear-Date
 
 PHP_VERSIONS_ACCEPTED=	56
@@ -32,7 +31,7 @@ PAXDIRS=	calendars feed js lib locale po scripts templates themes
 INSTALLATION_DIRS+=	${DOCDIR}
 INSTALLATION_DIRS+=	${EGDIR}
 INSTALLATION_DIRS+=	${KRONOLITHDIR}/config
-INSTALLATION_DIRS+=	${PAXDIRS:=${KRONOLITHDIR}/%}
+INSTALLATION_DIRS+=	${PAXDIRS:%=${KRONOLITHDIR}/%}
 
 REPLACE_INTERPRETER+=	php
 REPLACE.php.old=	.*/bin.php
@@ -50,7 +49,7 @@ USE_PKGINSTALL=		YES
 SUBST_CLASSES+=		files
 SUBST_STAGE.files=	post-build
 SUBST_FILES.files=	kronolith.conf.dist
-SUBST_SED.files=	-e "s|@KRONOLITHDIR@|${KRONOLITHDIR}|g"
+SUBST_VARS.files=	KRONOLITHDIR
 SUBST_MESSAGE.files=	Fixing configuration files.
 
 PKG_USERS_VARS+=	APACHE_USER

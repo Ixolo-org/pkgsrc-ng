@@ -1,17 +1,20 @@
-# $NetBSD: Makefile,v 1.21 2016/06/20 15:25:39 schnoebe Exp $
+# $NetBSD: Makefile,v 1.30 2025/04/19 07:57:33 wiz Exp $
 #
 
-PKGVER=		8.2.1
-PKGREVISION=	2
+PKGVER=		8.2.4
 DISTNAME=	conserver-${PKGVER}
 PKGNAME=	conserver8-${PKGVER}
+PKGREVISION=	3
 CATEGORIES=	comms
-MASTER_SITES=	http://www.conserver.com/
+GITHUB_PROJECT=	conserver
+GITHUB_TYPE=	release
+GITHUB_RELEASE=	v${PKGVER}
+MASTER_SITES=	${MASTER_SITE_GITHUB:=conserver/}
 
-MAINTAINER=	pkgsrc-users@netbsd.org
-HOMEPAGE=	http://www.conserver.com/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://www.conserver.com/
 COMMENT=	Application that allows multiple users to watch serial consoles
-#LICENSE=	# modified-bsd and more (see LICENSE file)
+LICENSE=	modified-bsd # and more (see LICENSE and LICENSES file)
 
 CONFLICTS=	conserver-[0-9]*
 
@@ -25,9 +28,10 @@ CONFIGURE_ARGS+=	--with-port=${CONSERVER_DEFAULTPORT:Q}
 CONFIGURE_ARGS+=	--with-libwrap=${BUILDLINK_PREFIX.tcp_wrappers}
 CONFIGURE_ARGS+=	--with-logfile=${VARBASE:Q}/log/conserver
 
-.include "options.mk"
-
 BUILD_DEFS+=	CONSERVER_DEFAULTPORT CONSERVER_DEFAULTHOST VARBASE
+
+.include "../../mk/bsd.prefs.mk"
+.include "options.mk"
 
 RCD_SCRIPTS=	conserver8
 
@@ -40,12 +44,12 @@ CONF_FILES+=	${EGDIR}/conserver.passwd ${PKG_SYSCONFDIR}/conserver.passwd
 OWN_DIRS=	${VARBASE}/consoles
 
 SUBST_CLASSES+=		conf
-SUBST_STAGE.conf=	post-patch
+SUBST_STAGE.conf=	pre-configure
 SUBST_FILES.conf=	conserver.cf/conserver.cf
 SUBST_SED.conf=		-e "s,/var/consoles,${VARBASE}/consoles,"
 
 post-install:
-	set -e; for File in INSTALL README PROTOCOL; do			\
+	set -e; for File in INSTALL README.md PROTOCOL; do		\
 	    ${INSTALL_DATA} ${WRKSRC}/$${File} ${DESTDIR}${DOCDIR}/$${File};\
 	done
 	set -e; for F in ${WRKSRC}/conserver.cf/samples/* ; do \

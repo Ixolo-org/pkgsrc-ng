@@ -1,8 +1,8 @@
-# $NetBSD: Makefile,v 1.7 2016/08/20 09:23:42 wiz Exp $
+# $NetBSD: Makefile,v 1.15 2026/08/04 20:28:47 wiz Exp $
 
 DISTNAME=		mingw-gcc-${DIST_VERSION}
 PKGNAME=		${DISTNAME:S/-${DIST_VERSION}/-${GCC_VERSION}/}
-PKGREVISION=		1
+PKGREVISION=		3
 CATEGORIES=		cross
 MASTER_SITES=		${MASTER_SITE_MINGW}
 DISTFILES=		gcc-core-${DIST_VERSION}-src.tar.gz \
@@ -10,10 +10,11 @@ DISTFILES=		gcc-core-${DIST_VERSION}-src.tar.gz \
 			gcc-objc-${DIST_VERSION}-src.tar.gz
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://mingw.sourceforge.net/
+HOMEPAGE=		https://mingw.sourceforge.net/
 COMMENT=		GNU C Compiler for win32 cross-development
 
 USE_TOOLS+=		gmake
+TOOLS_BROKEN+=		perl
 GNU_CONFIGURE=		yes
 GNU_CONFIGURE_PREFIX=	${PREFIX}/cross
 INFO_FILES=		yes
@@ -22,6 +23,9 @@ WRKSRC=			${WRKDIR}/gcc-${DIST_VERSION}
 
 GCC_VERSION=		3.4.5
 DIST_VERSION=		${GCC_VERSION}-20060117-2
+
+# Relocations result in a linker error.
+MKPIE_SUPPORTED=	no
 
 do-build:
 	cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} ${GMAKE} ${MAKE_FLAGS}
@@ -44,6 +48,12 @@ post-install:
 	cd ${DESTDIR}${PREFIX}/cross && ${LN} -fs bin/${MINGW_TARGET}-g++ ${MINGW_TARGET}/bin/g++
 	# Remove any potentially built C++ precompiled header files (depends on toolchain used)
 	${RM} -f ${DESTDIR}${PREFIX}/cross/include/c++/${GCC_VERSION}/${MINGW_TARGET}/bits/stdc++.h.gch/*.gch
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../cross/mingw/Makefile.common"
 .include "../../cross/mingw-binutils/buildlink3.mk"

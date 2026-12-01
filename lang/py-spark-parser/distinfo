@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2024/10/14 09:48:48 adam Exp $
+
+BLAKE2s (spark_parser-1.9.0.tar.gz) = 1cf33d4b324b805c8666e93aacd67c2c4f53b021474456bf8d41d672cba76f24
+SHA512 (spark_parser-1.9.0.tar.gz) = ee1c374dc91b2237a5dd16c682d72ec1883559aceaccbbcfce4f19aa5a5af533f7d70a0c188a300745d2ec3085a23577eaf50cab9d580e32c47af23977518dee
+Size (spark_parser-1.9.0.tar.gz) = 80108 bytes

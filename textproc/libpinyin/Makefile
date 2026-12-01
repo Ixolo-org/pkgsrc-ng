@@ -1,8 +1,11 @@
-# $NetBSD: Makefile,v 1.6 2016/02/26 12:17:18 jperkin Exp $
+# $NetBSD: Makefile,v 1.13 2026/09/02 19:04:44 wiz Exp $
 
-DISTNAME=	libpinyin-1.0.0
+DISTNAME=	libpinyin-2.8.1
+PKGREVISION=	2
 CATEGORIES=	textproc chinese
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=libpinyin/}
+MASTER_SITES=	${MASTER_SITE_GITHUB:=libpinyin/}
+GITHUB_PROJECT=	libpinyin
+GITHUB_RELEASE=	${PKGVERSION_NOREV}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	https://github.com/libpinyin/libpinyin/
@@ -14,10 +17,15 @@ USE_TOOLS+=	gmake pkg-config
 USE_LANGUAGES=	c c++
 USE_LIBTOOL=	yes
 
-PKGCONFIG_OVERRIDE+=	libpinyin.pc.in
+CONFIGURE_ARGS+=	--enable-libzhuyin
 
-BUILDLINK_TRANSFORM.Darwin+=	rm:-Wl,--version-script=./libpinyin.ver
-BUILDLINK_TRANSFORM.SunOS+=	rm:-Wl,--version-script=./libpinyin.ver
+PKGCONFIG_OVERRIDE+=	libpinyin.pc.in
+PKGCONFIG_OVERRIDE+=	libzhuyin.pc.in
+
+.for os in Darwin SunOS
+BUILDLINK_TRANSFORM.${os}+=	rm:-Wl,--version-script=./libpinyin.ver
+BUILDLINK_TRANSFORM.${os}+=	rm:-Wl,--version-script=./libzhuyin.ver
+.endfor
 
 .include "../../databases/db4/buildlink3.mk"
 BUILDLINK_TRANSFORM+=	l:db:db4

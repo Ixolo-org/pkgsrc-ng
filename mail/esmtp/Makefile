@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.15 2016/03/05 11:28:47 jperkin Exp $
+# $NetBSD: Makefile,v 1.20 2025/11/17 11:01:04 wiz Exp $
 #
 
 DISTNAME=	esmtp-1.2
-PKGREVISION=	3
+PKGREVISION=	5
 CATEGORIES=	mail
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=esmtp/}
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://esmtp.sourceforge.net/
+HOMEPAGE=	https://esmtp.sourceforge.net/
 COMMENT=	Relay-only Mail Transfer Agent with sendmail-compatible syntax
 LICENSE=	gnu-gpl-v2
 

@@ -1,4 +1,4 @@
-# $NetBSD: builtin.mk,v 1.20 2013/06/07 17:43:40 dholland Exp $
+# $NetBSD: builtin.mk,v 1.22 2024/01/13 20:07:33 riastradh Exp $
 
 BUILTIN_PKG:=	Xft2
 
@@ -18,7 +18,7 @@ IS_BUILTIN.Xft2=	yes
 IS_BUILTIN.Xft2=	no
 .  endif
 .endif
-MAKEVARS+=	IS_BUILTIN.Xft2
+MAKEVARS+=		IS_BUILTIN.Xft2
 
 ###
 ### If there is a built-in implementation, then set BUILTIN_PKG.<pkg> to
@@ -37,10 +37,10 @@ BUILTIN_VERSION.Xft2!=							\
 		/\#define[ 	]*XFT_MINOR/ { m = "."$$3 }		\
 		/\#define[ 	]*XFT_REVISION/ { r = "."$$3 }		\
 		END { printf "%s%s%s\n", M, m, r }'			\
-		${H_XFT2}
+		${_CROSS_DESTDIR:U:Q}${H_XFT2:Q}
 BUILTIN_PKG.Xft2=	Xft2-${BUILTIN_VERSION.Xft2}
 .endif
-MAKEVARS+=	BUILTIN_PKG.Xft2
+MAKEVARS+=		BUILTIN_PKG.Xft2
 
 ###
 ### Determine whether we should use the built-in implementation if it
@@ -68,7 +68,7 @@ USE_BUILTIN.Xft2!=							\
 .    endif
 .  endif  # PREFER.Xft2
 .endif
-MAKEVARS+=	USE_BUILTIN.Xft2
+MAKEVARS+=		USE_BUILTIN.Xft2
 
 ###
 ### The section below only applies if we are not including this file

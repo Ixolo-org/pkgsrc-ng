@@ -1,4 +1,4 @@
-@comment $NetBSD: PLIST,v 1.1 2016/02/20 03:14:46 khorben Exp $
+@comment $NetBSD: PLIST,v 1.7 2022/06/09 07:44:49 wiz Exp $
 bin/asm
 bin/deasm
 include/Devel/Asm.h
@@ -12,6 +12,7 @@ lib/Asm/arch/arm.so
 lib/Asm/arch/armeb.so
 lib/Asm/arch/armel.so
 lib/Asm/arch/dalvik.so
+lib/Asm/arch/eth.so
 lib/Asm/arch/i386.so
 lib/Asm/arch/i386_real.so
 lib/Asm/arch/i486.so
@@ -38,7 +39,6 @@ lib/libAsm.so.0
 lib/libAsm.so.0.0
 lib/pkgconfig/Asm.pc
 share/gtk-doc/html/Asm/Asm-arch.html
-share/gtk-doc/html/Asm/Asm-asm.html
 share/gtk-doc/html/Asm/Asm-code.html
 share/gtk-doc/html/Asm/Asm-common.html
 share/gtk-doc/html/Asm/Asm-format.html
@@ -48,7 +48,6 @@ share/gtk-doc/html/Asm/ch01.html
 share/gtk-doc/html/Asm/deprecated-api-index.html
 share/gtk-doc/html/Asm/home.png
 share/gtk-doc/html/Asm/index.html
-share/gtk-doc/html/Asm/index.sgml
 share/gtk-doc/html/Asm/left-insensitive.png
 share/gtk-doc/html/Asm/left.png
 share/gtk-doc/html/Asm/right-insensitive.png

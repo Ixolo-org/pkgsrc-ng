@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.43 2012/10/03 12:55:18 asau Exp $
+# $NetBSD: Makefile,v 1.49 2026/08/04 20:28:54 wiz Exp $
 
 DISTNAME=	spim-8.0
-PKGREVISION=	1
+PKGREVISION=	2
 CATEGORIES=	emulators
-MASTER_SITES=	http://pages.cs.wisc.edu/~larus/SPIM/
+MASTER_SITES=	https://pages.cs.wisc.edu/~larus/SPIM/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://spimsimulator.sourceforge.net/
+HOMEPAGE=	https://spimsimulator.sourceforge.net/
 COMMENT=	MIPS R2000 Simulator
 LICENSE=	modified-bsd
 
@@ -19,7 +19,7 @@ USE_TOOLS+=		gzip flex yacc
 INSTALL_TARGET=		install
 
 SUBST_CLASSES+=		cpudir
-SUBST_STAGE.cpudir=	post-patch
+SUBST_STAGE.cpudir=	pre-configure
 SUBST_MESSAGE.cpudir=	rename CPU_DIR
 SUBST_FILES.cpudir=	spim/Makefile xspim/Imakefile
 SUBST_SED.cpudir=	-e s:CPU_DIR:CPUDIR:
@@ -43,6 +43,12 @@ post-install:
 		${DESTDIR}${PREFIX}/share/doc/${PKGBASE}
 	${INSTALL_DATA} ${WRKSRC}/Documentation/TeX/cycle.ps \
 		${DESTDIR}${PREFIX}/share/doc/${PKGBASE}
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../x11/libXaw/buildlink3.mk"
 .include "../../x11/libXt/buildlink3.mk"

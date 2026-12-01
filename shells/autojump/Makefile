@@ -1,8 +1,8 @@
-# $NetBSD: Makefile,v 1.3 2015/02/10 22:47:33 wiz Exp $
+# $NetBSD: Makefile,v 1.7 2023/08/14 05:25:12 wiz Exp $
 
 VERSION=	22.2.4
 DISTNAME=	autojump-${VERSION}
-PKGREVISION=	1
+PKGREVISION=	5
 CATEGORIES=	shells
 MASTER_SITES=	-https://github.com/joelthelion/autojump/archive/release-v${VERSION}${EXTRACT_SUFX}
 

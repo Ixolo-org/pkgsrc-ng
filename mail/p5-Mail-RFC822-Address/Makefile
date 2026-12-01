@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.11 2016/06/08 19:23:59 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.23 2026/07/16 19:04:07 wiz Exp $
 
 DISTNAME=	Mail-RFC822-Address-0.3
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	8
+PKGREVISION=	18
 CATEGORIES=	mail perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Mail/}
 
-MAINTAINER=	pettai@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Mail-RFC822-Address/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://metacpan.org/release/Mail-RFC822-Address
 COMMENT=	Perl extension for validating email addresses according to RFC822
 LICENSE=	mit
 

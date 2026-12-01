@@ -1,14 +1,15 @@
-# $NetBSD: Makefile,v 1.24 2013/07/02 12:17:30 joerg Exp $
+# $NetBSD: Makefile,v 1.27 2025/11/17 11:00:41 wiz Exp $
 #
 
 DISTNAME=	biew-${BIEWVER:S/.//g}-src
 PKGNAME=	biew-${BIEWVER}
+PKGREVISION=	1
 CATEGORIES=	editors
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=beye/}
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://beye.sourceforge.net/en/beye.html
+#HOMEPAGE=	https://beye.sourceforge.net/en/beye.html
 COMMENT=	Binary viewer/editor
 LICENSE=	gnu-gpl-v2
 

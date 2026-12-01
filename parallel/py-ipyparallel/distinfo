@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.13 2026/05/20 13:18:27 adam Exp $
+
+BLAKE2s (ipyparallel-9.2.0.tar.gz) = 294fddf7a32143b8e1ada26168164bc4fe7622c12e6ba2980517a18df6f2d497
+SHA512 (ipyparallel-9.2.0.tar.gz) = 786ee9ca6fef68f1704370732e861c31a3c32f50f0d1eff7862108f4520e528049d5e5f27e52a94bf3027e9a766f7c42e7e033faeaaf7c9bdf85aa71f05454cb
+Size (ipyparallel-9.2.0.tar.gz) = 4427734 bytes

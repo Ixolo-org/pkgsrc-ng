@@ -1,12 +1,11 @@
-# $NetBSD: Makefile,v 1.19 2016/07/09 06:39:02 wiz Exp $
+# $NetBSD: Makefile,v 1.26 2025/11/30 13:18:27 wiz Exp $
 
-DISTNAME=	rsnapshot-1.3.1
-PKGREVISION=	6
-CATEGORIES=	net
-MASTER_SITES=	http://www.rsnapshot.org/downloads/
+DISTNAME=	rsnapshot-1.5.1
+CATEGORIES=	sysutils net
+MASTER_SITES=	https://rsnapshot.org/downloads/
 
-MAINTAINER=	kim@tac.nyc.ny.us
-HOMEPAGE=	http://www.rsnapshot.org/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://rsnapshot.org/
 COMMENT=	Filesystem snapshot utility
 LICENSE=	gnu-gpl-v2
 
@@ -36,7 +35,7 @@ do-install:
 	${INSTALL_SCRIPT} ${WRKSRC}/rsnapshot-diff ${DESTDIR}${PREFIX}/bin
 	${INSTALL_MAN} ${WRKSRC}/rsnapshot-diff.1 ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1
 	${INSTALL_DATA} ${WRKSRC}/rsnapshot.conf.default ${DESTDIR}${EGDIR}
-	${INSTALL_DATA} ${WRKSRC}/INSTALL ${DESTDIR}${DOCDIR}
-	${INSTALL_DATA} ${WRKSRC}/README ${DESTDIR}${DOCDIR}
+	${INSTALL_DATA} ${WRKSRC}/INSTALL.md ${DESTDIR}${DOCDIR}
+	${INSTALL_DATA} ${WRKSRC}/README.md ${DESTDIR}${DOCDIR}
 
 .include "../../mk/bsd.pkg.mk"

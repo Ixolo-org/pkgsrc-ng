@@ -1,5 +1,4 @@
-# $NetBSD: Makefile,v 1.16 2012/10/23 17:18:27 asau Exp $
-#
+# $NetBSD: Makefile,v 1.20 2025/04/21 21:03:59 wiz Exp $
 
 DISTNAME=		hf6to4-1.3
 PKGREVISION=		1
@@ -12,8 +11,6 @@ HOMEPAGE=		ftp://ftp.NetBSD.org/pub/NetBSD/packages/pkgsrc/net/hf6to4/files/hf6t
 COMMENT=		Enables 6to4 IPv6 automatic tunnels
 
 WRKSRC=			${WRKDIR}
-
-NOT_FOR_PLATFORM+=	Interix-*-* # no IPv6 support or ifconfig command
 
 # This package does not set or evaluate IPV6_READY, but it should still
 # be listed in README-IPv6.html.
@@ -29,9 +26,9 @@ INSTALLATION_DIRS=	${PKGMANDIR}/man8 sbin share/examples/hf6to4 share/doc/hf6to4
 
 SUBST_CLASSES+=		paths
 SUBST_FILES.paths=	hf6to4
-SUBST_SED.paths+=	-e 's,@PKG_SYSCONFDIR@,${PKG_SYSCONFDIR},g'
-SUBST_SED.paths+=	-e 's,@SH@,${SH},g'
-SUBST_STAGE.paths=	post-patch
+SUBST_VARS.paths=	PKG_SYSCONFDIR
+SUBST_VARS.paths+=	SH
+SUBST_STAGE.paths=	pre-install
 
 post-extract:
 	${CP} ${FILESDIR}/hf6to4 ${WRKSRC}/hf6to4

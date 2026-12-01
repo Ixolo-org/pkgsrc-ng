@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2015/11/02 23:31:39 agc Exp $
+$NetBSD: distinfo,v 1.12 2026/03/27 13:18:36 wen Exp $
 
-SHA1 (DateTime-Format-ISO8601-0.08.tar.gz) = 8ce5223900989394197b5dbae615d1545bb5a4d3
-RMD160 (DateTime-Format-ISO8601-0.08.tar.gz) = e10d8480248223e472126beab1fc956293196ca3
-SHA512 (DateTime-Format-ISO8601-0.08.tar.gz) = 88b9c538bf7566cf9857266505e47ea58b72b0cf447bde0b5ca79e9c19ea66118bdb62d4039284e1ab901a0016044613307de654a642761d91989bfb50735979
-Size (DateTime-Format-ISO8601-0.08.tar.gz) = 21119 bytes
+BLAKE2s (DateTime-Format-ISO8601-0.19.tar.gz) = 247ff40d8f6475ad213ac1bebad3e48f6cd081522255d0a1eebfc5a110c6bd81
+SHA512 (DateTime-Format-ISO8601-0.19.tar.gz) = a1cf2953f6a03f85be51a066e80adfe8dab0f1add208d2278e7def61e6fa88678e04bcfc140c4bd754954512f92f89e10583db919742f73577b5bd0004955a75
+Size (DateTime-Format-ISO8601-0.19.tar.gz) = 47142 bytes

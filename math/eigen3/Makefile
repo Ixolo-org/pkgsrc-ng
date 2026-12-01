@@ -1,26 +1,27 @@
-# $NetBSD: Makefile,v 1.8 2016/09/13 14:57:39 prlw1 Exp $
+# $NetBSD: Makefile,v 1.21 2025/08/20 11:35:05 wiz Exp $
 
-DISTNAME=	3.2.9
-PKGNAME=	eigen3-${DISTNAME}
+DISTNAME=	eigen-3.4.0
+PKGNAME=	${DISTNAME:S/eigen/eigen3/}
+PKGREVISION=	1
 CATEGORIES=	math
-MASTER_SITES=   http://bitbucket.org/eigen/eigen/get/
-DIST_SUBDIR=	eigen3
+MASTER_SITES=	${MASTER_SITE_GITLAB:=libeigen/eigen/-/archive/${PKGVERSION_NOREV}/}
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://eigen.tuxfamily.org/
+HOMEPAGE=	https://eigen.tuxfamily.org/
 COMMENT=	C++ template library for linear algebra
 LICENSE=	mpl-2.0
 
-USE_LANGUAGES+= c c++
-USE_CMAKE= yes
-CMAKE_ARG_PATH= ..
-CONFIGURE_DIRS= _build
-WRKSRC=		${WRKDIR}/eigen-eigen-dc6cfdf9bcec
+USE_LANGUAGES=	c c++
 
-PKGCONFIG_OVERRIDE+=    eigen.pc.in
+CMAKE_CONFIGURE_ARGS+=	-DCMAKEPACKAGE_INSTALL_DIR=${PREFIX}/lib/cmake/eigen3
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_EXPORT_NO_PACKAGE_REGISTRY=ON
+CMAKE_CONFIGURE_ARGS+=	-DEIGEN_BUILD_PKGCONFIG=ON
+CMAKE_CONFIGURE_ARGS+=	-DPKGCONFIG_INSTALL_DIR=${PREFIX}/lib/pkgconfig
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_POLICY_VERSION_MINIMUM=3.5
 
-pre-configure:
-	${MKDIR} ${WRKSRC}/_build
+# header-only
+# PKGCONFIG_OVERRIDE+=	eigen3.pc.in
 
+.include "../../devel/cmake/build.mk"
 .include "../../mk/bsd.pkg.mk"

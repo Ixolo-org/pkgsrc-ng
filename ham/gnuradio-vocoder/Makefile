@@ -1,14 +1,17 @@
-# $NetBSD: Makefile,v 1.3 2015/09/01 04:14:55 mef Exp $
+# $NetBSD: Makefile,v 1.89 2026/09/02 19:03:00 wiz Exp $
 
 PKGNAME=	gnuradio-vocoder-${VERSION}
+PKGREVISION=	14
 COMMENT=	All available vocoders in GNU Radio
 
-.include	"../../ham/gnuradio-core/Makefile.common"
-.include	"../../ham/gnuradio-core/Nocore.mk"
+.include "../../ham/gnuradio-core/Makefile.common"
 
-CMAKE_ARGS+=	-DENABLE_DEFAULT=False
-CMAKE_ARGS+=	-DENABLE_GR_VOCODER=True
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_GR_VOCODER=ON
 
-.include	"../../devel/libusb1/buildlink3.mk"
+REPLACE_PYTHON+=	gr-vocoder/examples/*.py
+REPLACE_PYTHON+=	gr-vocoder/python/vocoder/*.py
 
-.include	"../../mk/bsd.pkg.mk"
+.include "../../devel/libusb1/buildlink3.mk"
+.include "../../ham/codec2/buildlink3.mk"
+.include "../../ham/gnuradio-core/buildlink3.mk"
+.include "../../mk/bsd.pkg.mk"

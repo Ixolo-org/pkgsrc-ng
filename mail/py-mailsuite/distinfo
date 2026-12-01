@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.9 2026/01/21 10:10:23 adam Exp $
+
+BLAKE2s (mailsuite-1.11.2.tar.gz) = d49788cb815aa9f0243dc8c368921469f871f1f0445c5291a3787dab210bbe17
+SHA512 (mailsuite-1.11.2.tar.gz) = 6bb5b50eeaac9e681aa24a954d06e8ad3d60fd298ad3aab5b33556e5581862094fc07fc353b3607101281bce4874a2b42e478bb7faf2c00e40828e41e14f44b3
+Size (mailsuite-1.11.2.tar.gz) = 17414 bytes

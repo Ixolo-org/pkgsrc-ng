@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.13 2015/11/04 02:47:01 agc Exp $
+$NetBSD: distinfo,v 1.16 2021/10/26 11:29:45 nia Exp $
 
-SHA1 (CGI-Application-4.50.tar.gz) = 3e1fe7c6e09392e44a04082175926ee49857a9da
-RMD160 (CGI-Application-4.50.tar.gz) = 6b32e14178f777d6d4592530c3e2f9200e7cd4dc
-SHA512 (CGI-Application-4.50.tar.gz) = c23a965c195709dba720a441093afa0f94a66dfd0bc4bfda6fdce01a2839c78ac58d1046200f7c3ea4845471932c3d9170fd25dff80226a17db9eda4cc529f20
-Size (CGI-Application-4.50.tar.gz) = 76005 bytes
+BLAKE2s (CGI-Application-4.61.tar.gz) = d38d58ad301ae2fbcd1fcbf5246fdb497844f1a6f0f88e0de862d81423da0778
+SHA512 (CGI-Application-4.61.tar.gz) = 8923323d1c78997f2990303b46177b6b4b725c8b512391e81709acb06c2f8d73417443fa85f441b9d28de5aa75e52b62e6eac1f638c6e629d3661a818f229e4a
+Size (CGI-Application-4.61.tar.gz) = 77687 bytes

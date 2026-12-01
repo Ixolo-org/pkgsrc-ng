@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.46 2014/10/09 14:05:58 wiz Exp $
+# $NetBSD: Makefile,v 1.48 2025/01/27 20:21:14 rillig Exp $
 
 DISTNAME=		tracker-5.3
 PKGREVISION=		1
@@ -10,16 +10,16 @@ MAINTAINER=		pkgsrc-users@NetBSD.org
 COMMENT=		MOD player
 
 RESTRICTED=		No commercial redistribution
-NO_BIN_ON_FTP=		${RESTRICTED}
 NO_BIN_ON_CDROM=	${RESTRICTED}
+NO_BIN_ON_FTP=		${RESTRICTED}
 NO_SRC_ON_CDROM=	${RESTRICTED}
 
 MAKE_JOBS_SAFE=		no
 
 WRKSRC=			${WRKDIR}/tracker
 MAKE_FLAGS+=		MACHINE=${LOWER_OPSYS:Q} INSTALL=${INSTALL:Q} \
-		COMPRESSION_FILE=${PKG_SYSCONFDIR}/compression_methods \
-		COMPRESSION_FILE_EG=${EGDIR}/compression_methods
+			COMPRESSION_FILE=${PKG_SYSCONFDIR}/compression_methods \
+			COMPRESSION_FILE_EG=${EGDIR}/compression_methods
 
 EGDIR=		${PREFIX}/share/examples/tracker
 CONF_FILES=	${EGDIR}/compression_methods ${PKG_SYSCONFDIR}/compression_methods

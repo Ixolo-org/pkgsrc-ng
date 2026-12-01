@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.17 2026/08/19 01:09:55 wen Exp $
+
+BLAKE2s (Mail-Message-4.05.tar.gz) = ecf55340ee8a77a18db3d6988682d509b67589d452266f089131bd42cb972664
+SHA512 (Mail-Message-4.05.tar.gz) = 79b36ebc0d6772d5a79459ce10460df24ee5597de6c8d10b0a56596c1f261e7f0a565df04c39d3461c5ceaa9f91a550f72df19e38fdce183d08f444695fda366
+Size (Mail-Message-4.05.tar.gz) = 263026 bytes

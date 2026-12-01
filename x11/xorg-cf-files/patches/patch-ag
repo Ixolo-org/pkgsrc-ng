@@ -1,11 +1,14 @@
-$NetBSD: patch-ag,v 1.5 2015/12/27 11:31:54 wiz Exp $
+$NetBSD: patch-ag,v 1.9 2023/02/22 07:44:55 wiz Exp $
 
 Add __ppc64__ and __arm__
 Recognize __sun as well as sun
+Add __ia64__
+Also recognize __sparc__ apparently now needed for gcc49 on solaris sparc
+to avoid -M /usr/lib/ld/map.noexdata which in does not work on SPARC
 
---- Imake.cf.orig	2015-12-22 01:28:02.000000000 +0000
+--- Imake.cf.orig	2023-02-22 02:28:43.000000000 +0000
 +++ Imake.cf
-@@ -25,9 +25,10 @@ XCOMM $XFree86: xc/config/cf/Imake.cf,v 
+@@ -25,14 +25,19 @@ XCOMM $XFree86: xc/config/cf/Imake.cf,v 
  # define MacroIncludeFile <darwin.cf>
  # define MacroFile darwin.cf
  # define DarwinArchitecture
@@ -17,7 +20,27 @@ Recognize __sun as well as sun
  # endif
  # ifdef __i386__
  #  define i386DarwinArchitecture
-@@ -352,7 +357,7 @@ XCOMM $XFree86: xc/config/cf/Imake.cf,v 
+ #  undef __i386__
+ # endif
++# ifdef __aarch64__
++#  define aarch64DarwinArchitecture
++#  undef __aarch64__
++# endif
+ # ifdef __x86_64__
+ #  define x86_64DarwinArchitecture
+ #  undef __x86_64__
+@@ -259,6 +264,10 @@ XCOMM $XFree86: xc/config/cf/Imake.cf,v 
+ #  define AMD64Architecture
+ #  undef __x86_64__
+ # endif
++# ifdef __ia64__
++#  define ia64Architecture
++#  undef __ia64__
++# endif
+ #endif /* NetBSD */
+ 
+ /* Systems based on kernel of NetBSD */
+@@ -356,7 +365,7 @@ XCOMM $XFree86: xc/config/cf/Imake.cf,v 
  # endif
  #endif /* AMOEBA */
  
@@ -26,3 +49,14 @@ Recognize __sun as well as sun
  # define MacroIncludeFile <sun.cf>
  # define MacroFile sun.cf
  # ifdef SVR4
+@@ -367,6 +376,10 @@ XCOMM $XFree86: xc/config/cf/Imake.cf,v 
+ #  undef sparc
+ #  define SparcArchitecture
+ # endif
++# ifdef __sparc__
++#  undef __sparc__
++#  define SparcArchitecture
++# endif
+ # ifdef __sparcv9
+ #  undef __sparcv9
+ #  define Sparc64Architecture

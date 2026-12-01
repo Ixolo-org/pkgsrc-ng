@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2023/11/02 13:30:46 nros Exp $
+
+BLAKE2s (libstrophe-0.12.3.tar.gz) = a42324cadea62698314283ff33ad7fb7782ad2b1799a8b2d3372695c6fd65b1e
+SHA512 (libstrophe-0.12.3.tar.gz) = 2859e01a3d2f96613695c8e324ec04da9f4ab59b17dd5f6161f14bb1906c2e6a010d055f5d4466c354cf42df922ceeee8263e4a23f5b615e531beef13ab11060
+Size (libstrophe-0.12.3.tar.gz) = 579381 bytes

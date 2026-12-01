@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 23:54:22 agc Exp $
+$NetBSD: distinfo,v 1.8 2021/10/26 11:00:58 nia Exp $
 
-SHA1 (bitstream-1.0.tar.bz2) = efcee178cf81c51c34b57a9a37c27d641a9a375f
-RMD160 (bitstream-1.0.tar.bz2) = a8302a6fec8d3f63248ca69baafd444484c268b0
-SHA512 (bitstream-1.0.tar.bz2) = 046bce0a6e2bfcd21a180eed9c4b7b577292a0a45797408c98973e4156438b6376c09bf7a4546f8f052f0ff640ab71dfdc9a5f7da2bd4affb87b87774f038491
-Size (bitstream-1.0.tar.bz2) = 85167 bytes
+BLAKE2s (bitstream-1.5.tar.bz2) = 69431e22ad38b9b95bdc4a22be2589de178febb30d4deb7df12f8638cb3a2bb0
+SHA512 (bitstream-1.5.tar.bz2) = e182898a6fda18ea5ec2f0b2bc19a4fbbc04c3c5c60eabee3db364844f6c2cdf1fe4d95b3c8cf2b28bacc5758ac3aaaecf12a48e33a12ec886ba2fd88a8a03ca
+Size (bitstream-1.5.tar.bz2) = 120108 bytes

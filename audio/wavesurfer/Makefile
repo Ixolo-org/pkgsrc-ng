@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.19 2016/04/20 12:10:33 nros Exp $
+# $NetBSD: Makefile,v 1.21 2020/01/26 17:30:45 rillig Exp $
 
 DISTNAME=	wavesurfer-1.8.5
 CATEGORIES=	audio
 MASTER_SITES=	http://www.speech.kth.se/wavesurfer/
 
 MAINTAINER=	gson@NetBSD.org
-HOMEPAGE=	http://www.speech.kth.se/wavesurfer/
+HOMEPAGE=	https://www.speech.kth.se/wavesurfer/
 COMMENT=	Tool for sound visualization and manipulation
 LICENSE=	esdl-license
 
@@ -20,7 +20,7 @@ USE_LANGUAGES=	# empty
 
 SUBST_CLASSES+=		wish
 SUBST_MESSAGE.wish=	Fixing hardcoded command names.
-SUBST_STAGE.wish=	post-patch
+SUBST_STAGE.wish=	pre-configure
 SUBST_FILES.wish=	wavesurfer.tcl
 SUBST_SED.wish=		-e 's,wish8.4,wish,g'
 

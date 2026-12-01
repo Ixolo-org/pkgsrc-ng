@@ -1,0 +1,6 @@
+$NetBSD: distinfo,v 1.4 2022/09/27 20:32:56 fcambus Exp $
+
+BLAKE2s (trader-7.18.tar.gz) = 8100d92b39c9f16daccc9ae3ec9bf3d6ba155861bf5f1ee41245d567a1854ff5
+SHA512 (trader-7.18.tar.gz) = f70a23b3d45bb2c275266d85db4217ab6729fd1f6576aeaa7dfd3ef2f307ce164f1cd34924ae7c029123bf26c49e208c763a096fcdf2a5d41eba6afaa9687509
+Size (trader-7.18.tar.gz) = 1286469 bytes
+SHA1 (patch-src_utils.c) = 6571d3b83c025253bcb1b6f420fdae3d72f02407

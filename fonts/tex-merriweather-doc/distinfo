@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 20:45:10 agc Exp $
+$NetBSD: distinfo,v 1.8 2022/10/12 22:37:36 markd Exp $
 
-SHA1 (tex-merriweather-34315/merriweather.doc.tar.xz) = d0305fb148c5a7272765a993aab46fae9c1b23c1
-RMD160 (tex-merriweather-34315/merriweather.doc.tar.xz) = 75eaef720e430de11116d8c81b2dcd9d800ece22
-SHA512 (tex-merriweather-34315/merriweather.doc.tar.xz) = 0ab27a93918e855634c17a38213d7cbacf615aa610ab98e52ea91ff998a96c97898f0c94775f26d4d9872dfa4b414f3704b80a2debfa4ca10dc3710b9305488e
-Size (tex-merriweather-34315/merriweather.doc.tar.xz) = 112496 bytes
+BLAKE2s (merriweather.doc.r64452.tar.xz) = 5d81f3e2effe1a97625c199aa123cbae6019a5a92d4edb0e59c698804b441c60
+SHA512 (merriweather.doc.r64452.tar.xz) = 8762dfd5b3f3443177e0900c434c74d4b8ccca6c8817b1d8353c41ee8310b2299e2fa67113881bb47dd6def3295663aeeefafb15d7b808def000b6e253ac2d3f
+Size (merriweather.doc.r64452.tar.xz) = 413188 bytes

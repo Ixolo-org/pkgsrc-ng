@@ -1,0 +1,3 @@
+@comment $NetBSD: PLIST,v 1.2 2023/11/25 19:15:33 schmonz Exp $
+bin/checkpasswd-dovecot
+share/doc/qmail-dovecot-checkpassword/README.md

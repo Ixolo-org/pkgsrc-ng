@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2023/06/09 10:34:30 wiz Exp $
+
+BLAKE2s (bracket-2.18.tar.gz) = 9478a9888fb62b45d66dc7f6599b5106b39cab05de55ba302e638069a7050bfd
+SHA512 (bracket-2.18.tar.gz) = d75d9fc19a0cd9f0f66cf34875904910821c2fc286cb4b1bae1359dee92be50d259e1f56404d26b20868f6f3bacfc7360cde2822fa2c79e2611abe6d151bb647
+Size (bracket-2.18.tar.gz) = 114839 bytes

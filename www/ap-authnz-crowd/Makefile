@@ -1,19 +1,17 @@
-# $NetBSD: Makefile,v 1.4 2016/04/11 19:02:05 ryoon Exp $
-#
+# $NetBSD: Makefile,v 1.56 2026/05/14 16:42:18 ryoon Exp $
 
 DISTNAME=	mod_authnz_crowd-2.2.2
 PKGNAME=	${APACHE_PKG_PREFIX}-${DISTNAME:S/mod_//:S/_/-/}
-PKGREVISION=	3
+PKGREVISION=	52
 CATEGORIES=	www
 MASTER_SITES=	http://downloads.atlassian.com/software/crowd/downloads/cwdapache/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	https://confluence.atlassian.com/display/CROWD/Integrating+Crowd+with+Apache
+HOMEPAGE=	https://confluence.atlassian.com/crowd031/integrating-crowd-with-apache-949753124.html
 COMMENT=	Apache module for Crowd authentication
 LICENSE=	apache-2.0
 
 APACHE_MODULE=		yes
-PKG_APACHE_ACCEPTED=	apache22 apache24
 
 DEPENDS+=	${APACHE_PKG_PREFIX}-subversion>0:../../www/ap2-subversion
 
@@ -25,6 +23,8 @@ CONFIGURE_ENV+=	ac_cv_path_HTTPD=${BUILDLINK_PREFIX.apache}/sbin/httpd
 CONFIGURE_ENV+=	APXS=${APXS:Q}
 CONFIGURE_ENV+=	BUILDLINK_PREFIX_apache=${BUILDLINK_PREFIX.apache}
 CONFIGURE_ENV+=	BUILDLINK_PREFIX_subversion=${BUILDLINK_PREFIX.subversion-base}
+
+GNU_CONFIGURE_APXS2=	no
 
 BUILDLINK_TRANSFORM+=	opt:-O2:-O1
 

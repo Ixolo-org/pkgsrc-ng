@@ -1,14 +1,15 @@
-# $NetBSD: Makefile,v 1.11 2016/07/09 06:38:56 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.28 2026/02/02 20:23:09 wiz Exp $
 
-DISTNAME=		racoon2-20100526a
-PKGREVISION=		9
+DISTNAME=		racoon2
+PKGNAME=		racoon2-20180701
+PKGREVISION=		11
 CATEGORIES=		security net
-MASTER_SITES=		ftp://ftp.racoon2.wide.ad.jp/pub/racoon2/
-EXTRACT_SUFX=		.tgz
+MASTER_SITES=		${MASTER_SITE_GITHUB:=zoulasc/}
+GITHUB_PROJECT=		racoon2
+GITHUB_TAG=		b2a193fc9875d1fb89c0a51690745379bc135fcf
 
 MAINTAINER=		kamada@nanohz.org
-HOMEPAGE=		http://www.racoon2.wide.ad.jp/
+#HOMEPAGE=		http://www.racoon2.wide.ad.jp/
 COMMENT=		IPsec key management system (IKEv2, IKEv1, and KINK)
 
 GNU_CONFIGURE=		yes
@@ -16,12 +17,20 @@ INSTALL_UNSTRIPPED=	yes
 USE_TOOLS+=		grep sed flex yacc
 USE_TOOLS+=		gzip:run perl:run	# used by pskgen
 
+BUILDLINK_TRANSFORM+=	rm:-Werror
+
 # @perl_bindir@ will be /usr/pkgsrc/security/racoon2/work/.tools/bin/perl.
 # REPLACE_PERL cannot be used, since @perl_bindir@ does not match its pattern.
 REPLACE_INTERPRETER+=	perl
 REPLACE.perl.old=	@perl_bindir@
 REPLACE.perl.new=	${PERL5}
 REPLACE_FILES.perl=	pskgen/pskgen.in
+
+SUBST_CLASSES+=		destdir
+SUBST_STAGE.destdir=	pre-configure
+SUBST_MESSAGE.destdir=	Respect destdir and PKG_SYSCONFDIR
+SUBST_FILES.destdir=	pskgen/autogen.spmd.pwd.in
+SUBST_SED.destdir=	-e 's,@prefix@/etc/racoon2/,${DESTDIR}${PKG_SYSCONFDIR}/,g'
 
 SUBST_CLASSES+=		cf-path
 SUBST_STAGE.cf-path=	pre-configure
@@ -40,7 +49,7 @@ SUBST_FILES.hk-path=	samples/child-up.in samples/child-down.in \
 			samples/ph1-up.in samples/ph1-down.in
 SUBST_SED.hk-path=	-e 's,cd @prefix@/etc/racoon2/,cd ${PKG_SYSCONFDIR}/,g'
 
-PLIST_SUBST+=		PKG_SYSCONFDIR=${PKG_SYSCONFDIR:Q}
+PLIST_SUBST+=		PKG_SYSCONFDIR=${PKG_SYSCONFDIR}
 
 EGDIR=			${PREFIX}/share/examples/${PKGBASE}
 DOCDIR=			${PREFIX}/share/doc/${PKGBASE}
@@ -55,7 +64,7 @@ CONF_FILES_PERMS+=	${EGDIR}/racoon2.conf ${PKG_SYSCONFDIR}/racoon2.conf \
 				${REAL_ROOT_USER} ${REAL_ROOT_GROUP} 600
 CONF_FILES_PERMS+=	${EGDIR}/vals.conf ${PKG_SYSCONFDIR}/vals.conf \
 				${REAL_ROOT_USER} ${REAL_ROOT_GROUP} 600
-CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR}
+CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR} --enable-natt
 
 MAKE_DIRS_PERMS+=	${VARBASE}/run/racoon2 ${REAL_ROOT_USER} ${REAL_ROOT_GROUP} 0700
 
@@ -64,7 +73,6 @@ RCD_SCRIPT_SRC.iked=	${WRKSRC}/samples/rc.d-iked
 RCD_SCRIPT_SRC.kinkd=	${WRKSRC}/samples/rc.d-kinkd
 RCD_SCRIPT_SRC.spmd=	${WRKSRC}/samples/rc.d-spmd
 RCD_SCRIPT_SRC.racoon2=	${WRKSRC}/samples/rc.d-racoon2
-CONFIGURE_ARGS+=	--disable-startup-scripts
 
 SAMPLE_CONFS=		default.conf racoon2.conf vals.conf \
 			transport_ike.conf tunnel_ike.conf \

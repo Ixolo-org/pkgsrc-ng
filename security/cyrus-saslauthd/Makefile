@@ -1,7 +1,7 @@
-# $NetBSD: Makefile,v 1.49 2016/03/05 11:29:19 jperkin Exp $
+# $NetBSD: Makefile,v 1.60 2025/04/19 07:58:21 wiz Exp $
 
 PKGNAME=	${DISTNAME:S/sasl/saslauthd/}
-PKGREVISION=	4
+PKGREVISION=	3
 CONFLICTS+=	cyrus-sasl<2.1.15nb2
 
 .include "../../security/cyrus-sasl/Makefile.common"
@@ -10,7 +10,7 @@ COMMENT=		Cyrus SASL plaintext authentication daemon
 
 CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR:Q}
 
-BUILD_TARGET=		all saslcache
+BUILD_TARGET=		all
 
 SASLSOCKETDIR?=		${VARBASE}/run/saslauthd
 BUILD_DEFS+=		SASLSOCKETDIR
@@ -23,6 +23,8 @@ BUILD_DIRS=		saslauthd
 .include "options.mk"
 
 RCD_SCRIPTS=		saslauthd
+SMF_METHODS=		saslauthd
+SMF_NAME=		saslauthd
 FILES_SUBST+=		ROOT_USER=${REAL_ROOT_USER:Q}
 
 INSTALLATION_DIRS=	bin
@@ -36,10 +38,6 @@ SUBST_FILES.sysconf=	saslauthd/LDAP_SASLAUTHD saslauthd/saslauthd.mdoc
 SUBST_SED.sysconf=	-e "s,/usr/local/etc/,${PKG_SYSCONFDIR}/,g"
 
 post-install:
-	for f in saslcache ; do				\
-		${INSTALL_PROGRAM} ${WRKSRC}/saslauthd/$$f \
-			${DESTDIR}${PREFIX}/bin/$$f;	\
-	done
 .if !empty(PKG_OPTIONS:Mldap)
 	${INSTALL_DATA_DIR} ${DESTDIR}${PREFIX}/share/doc/cyrus-saslauthd
 	${INSTALL_DATA} ${WRKSRC}/saslauthd/LDAP_SASLAUTHD		\

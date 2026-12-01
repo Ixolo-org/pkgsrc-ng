@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.11 2016/06/08 19:22:28 wiz Exp $
+# $NetBSD: Makefile,v 1.22 2026/07/16 19:01:41 wiz Exp $
 
 DISTNAME=	Dancer-Plugin-DBIC-0.2104
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	1
+PKGREVISION=	11
 CATEGORIES=	databases perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Dancer/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Dancer-Plugin-DBIC/
+HOMEPAGE=	https://metacpan.org/release/Dancer-Plugin-DBIC
 COMMENT=	DBIx::Class interface for Dancer applications
 LICENSE=	${PERL5_LICENSE}
 

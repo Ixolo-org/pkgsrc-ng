@@ -1,0 +1,19 @@
+@comment $NetBSD: PLIST,v 1.4 2025/04/14 19:22:22 adam Exp $
+etc/jupyter/nbconfig/notebook.d/widgetsnbextension.json
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/widgetsnbextension/__init__.py
+${PYSITELIB}/widgetsnbextension/__init__.pyc
+${PYSITELIB}/widgetsnbextension/__init__.pyo
+${PYSITELIB}/widgetsnbextension/_version.py
+${PYSITELIB}/widgetsnbextension/_version.pyc
+${PYSITELIB}/widgetsnbextension/_version.pyo
+${PYSITELIB}/widgetsnbextension/static/extension.js
+${PYSITELIB}/widgetsnbextension/static/extension.js.LICENSE.txt
+${PYSITELIB}/widgetsnbextension/static/extension.js.map
+share/jupyter/nbextensions/jupyter-js-widgets/extension.js
+share/jupyter/nbextensions/jupyter-js-widgets/extension.js.LICENSE.txt
+share/jupyter/nbextensions/jupyter-js-widgets/extension.js.map

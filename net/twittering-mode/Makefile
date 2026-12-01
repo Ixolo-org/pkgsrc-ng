@@ -1,6 +1,7 @@
-# $NetBSD: Makefile,v 1.1 2013/06/14 13:41:46 mef Exp $
+# $NetBSD: Makefile,v 1.3 2022/05/14 22:25:40 dholland Exp $
 
 DISTNAME=	twittering-mode-3.0.0
+PKGREVISION=	1
 CATEGORIES=	net
 MASTER_SITES+=	http://sourceforge.net/projects/twmode/files/twittering-mode-3.0.0/
 
@@ -17,7 +18,7 @@ USE_LANGUAGES=	# none
 # to tell a user the version number by this command (mef@).
 SUBST_CLASSES+=		version
 SUBST_MESSAGE.version=	Replace version string 'HEAD' by ${PKGVERSION}
-SUBST_STAGE.version=	post-patch
+SUBST_STAGE.version=	pre-configure
 SUBST_FILES.version=	twittering-mode.el
 SUBST_SED.version=	-e '/defconst/s,HEAD,${PKGVERSION},'
 

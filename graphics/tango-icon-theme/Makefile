@@ -1,19 +1,19 @@
-# $NetBSD: Makefile,v 1.25 2016/03/05 11:28:41 jperkin Exp $
+# $NetBSD: Makefile,v 1.94 2026/09/02 19:02:56 wiz Exp $
 
 DISTNAME=	tango-icon-theme-0.8.90
-PKGREVISION=	22
+PKGREVISION=	88
 CATEGORIES=	graphics
 MASTER_SITES=	http://tango.freedesktop.org/releases/
 
 MAINTAINER=	dieter.NetBSD@pandora.be
-HOMEPAGE=	http://tango.freedesktop.org/Tango_Desktop_Project
+#HOMEPAGE=	https://tango.freedesktop.org/Tango_Desktop_Project
 COMMENT=	Tango desktop project icon theme
 LICENSE=	public-domain
 
 GNU_CONFIGURE=	yes
 USE_TOOLS+=	gmake intltool pkg-config msgfmt
 
-BUILDLINK_DEPMETHOD.ImageMagick=	build
+BUILDLINK_DEPMETHOD.ImageMagick=		build
 BUILDLINK_API_DEPENDS.icon-naming-utils+=	icon-naming-utils>=0.8.90
 
 

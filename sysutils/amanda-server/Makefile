@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.60 2016/02/29 05:50:40 mlelstv Exp $
+# $NetBSD: Makefile,v 1.72 2026/09/02 19:04:23 wiz Exp $
 
 PKGNAME=		amanda-server-${AMANDA_VERSION}
-PKGREVISION=		5
+PKGREVISION=		8
 
 COMMENT=		Server part of Amanda, a network backup system
 
-DEPENDS+=               mtx-[0-9]*:../../sysutils/mtx
+DEPENDS+=		mtx-[0-9]*:../../sysutils/mtx
 USE_TOOLS+=		awk:run mail:run
 
 CONFIGURE_ENV+=		MAILER=${TOOLS_PATH.mail} MTX=${PREFIX}/sbin/mtx

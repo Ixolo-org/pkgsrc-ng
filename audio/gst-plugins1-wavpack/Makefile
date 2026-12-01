@@ -1,9 +1,13 @@
-# $NetBSD: Makefile,v 1.2 2014/08/08 21:31:07 wiz Exp $
+# $NetBSD: Makefile,v 1.7 2026/09/02 19:00:53 wiz Exp $
 
-GST_PLUGINS1_NAME=	wavpack
-GST_PLUGINS1_DIRS=	ext/wavpack
+PKGNAME=	${DISTNAME:S/plugins/plugins1/:S/-good/-wavpack/}
+PKGREVISION=	1
+CATEGORIES=	audio gnome
+
+COMMENT=	Open source multimedia framework - WavPack plugin
+
+GST_PLUGINS+=	wavpack
 
 .include "../../multimedia/gst-plugins1-good/Makefile.common"
-
 .include "../../audio/wavpack/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

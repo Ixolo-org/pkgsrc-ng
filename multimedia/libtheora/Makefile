@@ -1,9 +1,9 @@
-# $NetBSD: Makefile,v 1.31 2012/10/08 09:21:07 asau Exp $
-#
+# $NetBSD: Makefile,v 1.34 2025/05/01 07:57:24 nia Exp $
+
+PKGREVISION=	1
 
 .include "Makefile.common"
 
-PKGREVISION=		2
 PKGCONFIG_OVERRIDE=	theora.pc.in theoradec.pc.in theoraenc.pc.in
 USE_LIBTOOL=		YES
 TEST_TARGET=		check
@@ -19,8 +19,9 @@ CONFIGURE_ENV+=		HAVE_PDFLATEX=no
 .include "../../mk/compiler.mk"
 
 .if !empty(PKGSRC_COMPILER:Msunpro) || \
-    !empty(MACHINE_PLATFORM:MDarwin-9.*-i386) || \
-    !empty(MACHINE_PLATFORM:MDarwin-??.*-*)
+    ${MACHINE_PLATFORM:MDarwin-9.*-i386} || \
+    !empty(MACHINE_PLATFORM:MDarwin-??.*-*) || \
+    ${MACHINE_ARCH:M*arm*}
 CONFIGURE_ARGS+=	--disable-asm
 .endif
 

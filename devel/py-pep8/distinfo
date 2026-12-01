@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2015/11/03 03:29:11 agc Exp $
+$NetBSD: distinfo,v 1.9 2021/10/26 10:18:44 nia Exp $
 
-SHA1 (pep8-1.6.2.tar.gz) = c39c0c9cdbcaded2ca05646212750d3ab755d047
-RMD160 (pep8-1.6.2.tar.gz) = 8f6d30def6a2e04386c4c8c310443966d7f63de2
-SHA512 (pep8-1.6.2.tar.gz) = f046a1e3ed68a7c409ad6c501a54ed14188de670f0e0d873d2d7960e45fec0c4e2c27067877854ecbb20f3690f9d2ca1fa4bc1cc52b22e1f71bd0aec4ddb6fc9
-Size (pep8-1.6.2.tar.gz) = 74534 bytes
+BLAKE2s (pep8-1.7.1.tar.gz) = c364a0354632a21ea9f244266b3c1231d1e083e809ce8f36fa86cd8788d96251
+SHA512 (pep8-1.7.1.tar.gz) = d20d6a6f91bc865580e3d39c50e26f9c6be81fd8e80a1b9a029d7ea9c906748e46080b841dc5507004089e5ee0d0cb3f70a74bb35131c58113ff5571153af4da
+Size (pep8-1.7.1.tar.gz) = 80334 bytes

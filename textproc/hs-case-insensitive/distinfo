@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.3 2015/11/04 01:59:31 agc Exp $
+$NetBSD: distinfo,v 1.6 2021/10/26 11:21:58 nia Exp $
 
-SHA1 (case-insensitive-1.2.0.1.tar.gz) = d41584e5786452120e58bc14a722601f8ed0ce68
-RMD160 (case-insensitive-1.2.0.1.tar.gz) = e0647ddb861c308f3d945ac934f2181d5d385b50
-SHA512 (case-insensitive-1.2.0.1.tar.gz) = d35458e475ac109d9e36bc4bee368aa0afbcca4eb0bba6e7ddb89a1341e1b24223ae6a848b6d69f14b628c0b727e28169c67905a27295b65c1d2701f4027818f
-Size (case-insensitive-1.2.0.1.tar.gz) = 5181 bytes
+BLAKE2s (case-insensitive-1.2.1.0.tar.gz) = 654d720b7482c03f9c19aed1c94c5b12534c8d78f9c19cb9d269c7bfe1f1279a
+SHA512 (case-insensitive-1.2.1.0.tar.gz) = 8e3bab4d1035d0bf96da24c7a4b79953b855c849cb0197bf65dc66b4394a92fea263fcffca4179005507a35234b7f60d873df41bc01a94fb2dfdbd91092e176b
+Size (case-insensitive-1.2.1.0.tar.gz) = 53609 bytes

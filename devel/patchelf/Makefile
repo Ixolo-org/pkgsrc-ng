@@ -1,16 +1,25 @@
-# $NetBSD: Makefile,v 1.1 2014/07/22 07:52:49 manu Exp $
+# $NetBSD: Makefile,v 1.20 2026/07/07 07:48:11 adam Exp $
 
-DISTNAME=	patchelf-0.8
+DISTNAME=	patchelf-0.19.1
 CATEGORIES=	devel
-MASTER_SITES=	http://releases.nixos.org/patchelf/patchelf-0.8/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=NixOS/}
+GITHUB_RELEASE=	${PKGVERSION_NOREV}
+EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.ohloh.net/p/patchelf
+HOMEPAGE=	https://github.com/NixOS/patchelf
 COMMENT=	Modify the dynamic linker and RPATH of ELF binaries
-LICENSE=	gnu-gpl-v2
+LICENSE=	gnu-gpl-v3
 
-GNU_CONFIGURE=	yes
-USE_LANGUAGES=	c c++
-USE_TOOLS+=	gmake
+USE_CXX_FEATURES=	c++17
+USE_LANGUAGES=		c c++
+GNU_CONFIGURE=		yes
+
+# This package use std::optional.  std::optional is part of c++17, and
+# is not split out in mk/compiler/gcc.mk.  Thus, declaring c++17
+# results in a gcc7 requirement.  Work around this mk/ bug by
+# requiring a higher version.  Choose 10 to align with the
+# limited-versions guidance.
+GCC_REQD+=	10
 
 .include "../../mk/bsd.pkg.mk"

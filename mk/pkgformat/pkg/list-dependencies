@@ -6,7 +6,7 @@
 #	list-dependencies -- build package dependencies list
 #
 # SYNOPSIS
-#	list-dependencies bootstrap build full
+#	list-dependencies bootstrap test tool build full
 #
 # DESCRIPTION
 #	For each (reduced) dependency a line of the following format is
@@ -14,7 +14,8 @@
 #
 #		<depends_type>	<pattern>	<directory>
 #
-#	Valid dependency types are "bootstrap", "build" and "full".
+#	Valid dependency types are "bootstrap", "test", "tool", "build"
+#	and "full".
 #
 # ENVIRONMENT
 #	AWK
@@ -36,9 +37,9 @@
 #
 ######################################################################
 
-: ${ECHO:=echo}
+: "${ECHO:=echo}"
 
-set -e
+set -eu
 
 trap "exit 1" USR1
 
@@ -57,12 +58,15 @@ print_entries() {
 	done
 }
 
-if [ $# != 4 ]; then
-	echo "usage: list-dependencies bootstrap_depends tool_depends build_depends depends" 1>&2
+if [ $# != 7 ]; then
+	echo "usage: list-dependencies bootstrap_depends test_depends tool_depends build_depends depends indirect_build_depends indirect_depends" 1>&2
 	exit 1
 fi
 
 print_entries bootstrap "$1"
-print_entries tool "$2"
-print_entries build "$3"
-print_entries full "$4"
+print_entries test "$2"
+print_entries tool "$3"
+print_entries build "$4"
+print_entries full "$5"
+print_entries indirect-build "$6"
+print_entries indirect-full "$7"

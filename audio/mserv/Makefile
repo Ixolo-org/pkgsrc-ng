@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.42 2016/07/09 06:37:49 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.51 2025/11/29 09:54:52 martin Exp $
 
 DISTNAME=	mserv-0.35
-PKGREVISION=	18
+PKGREVISION=	25
 CATEGORIES=	audio
-MASTER_SITES=	http://www.mserv.org/download/
+#MASTER_SITES=	http://www.mserv.org/download/
 
 MAINTAINER=	martin@NetBSD.org
-HOMEPAGE=	http://www.mserv.org/
+#HOMEPAGE=	http://www.mserv.org/
 COMMENT=	Local centralised music server environment
 LICENSE=	original-bsd
 
@@ -40,5 +39,9 @@ post-install:
 
 .include "../../audio/libvorbis/buildlink3.mk"
 .include "../../multimedia/libogg/buildlink3.mk"
+.include "../../mk/compiler.mk"
+.if !empty(CC_VERSION:Mgcc-1[45]*)
+CFLAGS+=	-Wno-error=implicit-function-declaration
+.endif
 
 .include "../../mk/bsd.pkg.mk"

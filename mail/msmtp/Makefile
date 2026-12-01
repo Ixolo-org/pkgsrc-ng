@@ -1,37 +1,39 @@
-# $NetBSD: Makefile,v 1.66 2016/09/19 13:04:24 wiz Exp $
+# $NetBSD: Makefile,v 1.109 2026/09/02 19:03:19 wiz Exp $
 
-DISTNAME=	msmtp-1.6.5
-PKGREVISION=	1
-CATEGORIES=	mail
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=msmtp/}
-EXTRACT_SUFX=	.tar.xz
+DISTNAME=		msmtp-1.8.32
+PKGREVISION=		2
+CATEGORIES=		mail
+MASTER_SITES=		${HOMEPAGE}releases/
+EXTRACT_SUFX=		.tar.xz
 
-MAINTAINER=	bcv@hub3.net
-HOMEPAGE=	http://msmtp.sourceforge.net/
-COMMENT=	SMTP plugin for MUAs
-LICENSE=	gnu-gpl-v3
+MAINTAINER=		bcv@hub3.net
+HOMEPAGE=		https://marlam.de/msmtp/
+COMMENT=		SMTP client for MUAs
+LICENSE=		gnu-gpl-v3
 
 GNU_CONFIGURE=		yes
 USE_PKGLOCALEDIR=	yes
 USE_TOOLS+=		pkg-config msgfmt xgettext
+INFO_FILES=		yes
 
 CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR}
+CONFIGURE_ARGS+=	--enable-nls
+CONFIGURE_ARGS.Darwin+=	--with-macosx-keyring
 
-EGDIR=		${PREFIX}/share/examples/msmtp
-CONF_FILES=	${EGDIR}/msmtprc-user.example \
-		${PKG_SYSCONFDIR}/msmtprc
+LDFLAGS.SunOS+=		-lsocket -lnsl
 
-INFO_FILES=	yes
-PLIST_VARS+=	scripts
+TEST_TARGET=		check
 
-CPPFLAGS.Interix+=	-D__WINSOCK
+EGDIR=			${PREFIX}/share/examples/msmtp
+INSTALLATION_DIRS+=	${EGDIR}
+CONF_FILES=		${EGDIR}/msmtprc-user.example \
+			${PKG_SYSCONFDIR}/msmtprc
 
 .include "options.mk"
 
-.PHONY: install-msmtp-scripts
 post-install: install-msmtp-scripts
-	${INSTALL_DATA_DIR} ${DESTDIR}${EGDIR}
 	${INSTALL_DATA} ${WRKSRC}/doc/msmtprc-user.example ${DESTDIR}${EGDIR}
 
 .include "../../devel/gettext-lib/buildlink3.mk"
+.include "../../devel/libgetopt/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

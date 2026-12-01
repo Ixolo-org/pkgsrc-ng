@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 03:29:03 agc Exp $
+$NetBSD: distinfo,v 1.6 2025/01/05 22:45:08 wiz Exp $
 
-SHA1 (xf86-video-suncg14-1.1.2.tar.bz2) = 8335f275f89ff0801313739f4c7f58a986198053
-RMD160 (xf86-video-suncg14-1.1.2.tar.bz2) = 661b68196e8d57bc7aa633308b84bf7a808e5f6a
-SHA512 (xf86-video-suncg14-1.1.2.tar.bz2) = 685a2675114e471ff0bc82b4ce73a18e5486f03621db148f3a7ce828e9aa62682d7b0ed608da40773e264957bb420f3d8920ab352d10fb0452540986b6b7d72f
-Size (xf86-video-suncg14-1.1.2.tar.bz2) = 281915 bytes
+BLAKE2s (xf86-video-suncg14-1.2.0.tar.xz) = 62cd10193cfebadb367fd6dcb3a5312c234adf8fc7c7b67e192c361c986b2965
+SHA512 (xf86-video-suncg14-1.2.0.tar.xz) = 7a4c945d3450200d3f0a2d3024369affecab7fe88c26b58d797f81eb31ee1a0849c4cdc11db75a0bfa0abaa3b915ef18f8588a0df0510f6dd70ac4a0684b814d
+Size (xf86-video-suncg14-1.2.0.tar.xz) = 265412 bytes

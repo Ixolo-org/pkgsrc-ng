@@ -1,7 +1,7 @@
-# $NetBSD: Makefile,v 1.10 2016/01/10 11:49:10 szptvlfn Exp $
+# $NetBSD: Makefile,v 1.25 2025/08/13 11:07:15 pho Exp $
 
-DISTNAME=	nats-0.2
-PKGREVISION=	8
+DISTNAME=	nats-1.1.2
+PKGREVISION=	11
 CATEGORIES=	math
 
 MAINTAINER=	pho@cielonegro.org

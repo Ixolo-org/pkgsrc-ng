@@ -1,0 +1,15 @@
+$NetBSD: patch-CMakeLists.txt,v 1.11 2026/08/06 13:16:19 pin Exp $
+
+Make iconv test work in NetBSD 9.
+
+--- CMakeLists.txt.orig	2026-02-19 12:32:55.682564486 +0000
++++ CMakeLists.txt
+@@ -5,7 +5,7 @@ cmake_minimum_required(VERSION 3.16)
+ cmake_minimum_required(VERSION 3.16)
+ 
+ # Configure project
+-project(focuswriter VERSION 1.9.1 LANGUAGES CXX)
++project(focuswriter VERSION 1.9.1 LANGUAGES C CXX)
+ 
+ set(project_copyright "2008-2026 Graeme Gott")
+ 

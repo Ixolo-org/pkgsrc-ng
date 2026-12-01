@@ -1,15 +1,16 @@
-# $NetBSD: Makefile,v 1.3 2016/08/21 21:17:58 markd Exp $
+# $NetBSD: Makefile,v 1.80 2026/09/02 19:01:33 wiz Exp $
 
 DISTNAME=	kpackage-${KF5VER}
+PKGREVISION=	10
 CATEGORIES=	devel
 
 HOMEPAGE=	https://community.kde.org/Frameworks
 COMMENT=	Installation and loading of additional content as packages
 LICENSE=	gnu-gpl-v2 AND gnu-lgpl-v2.1
 
-.include "../../meta-pkgs/kf5/Makefile.common"
+.include "../../meta-pkgs/kde/kf5.mk"
 
-BUILD_DEPENDS+=	kdoctools>=${KF5VER}:../../devel/kdoctools
+TOOL_DEPENDS+=	kdoctools>=${KF5VER}:../../devel/kdoctools
 
 USE_TOOLS+=	msgmerge
 

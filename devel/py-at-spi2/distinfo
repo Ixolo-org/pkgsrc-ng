@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.11 2016/06/19 15:55:00 prlw1 Exp $
+$NetBSD: distinfo,v 1.19 2021/10/26 10:18:11 nia Exp $
 
-SHA1 (pyatspi-2.20.2.tar.xz) = 71cf7a9fdea76fa4e3af023144db8858fe4844e7
-RMD160 (pyatspi-2.20.2.tar.xz) = ef2d83114a5f02c26c8af8dc79b4f2fe3df0060e
-SHA512 (pyatspi-2.20.2.tar.xz) = 5110ca81520d673b3a96ae094b5727ff62601b4ab07af8cf50cdfe4e26db3d11e9dedd69d629b5630a67b5de3be306d9c432a8a76ffbf73041303fbd751a1d0a
-Size (pyatspi-2.20.2.tar.xz) = 298724 bytes
+BLAKE2s (pyatspi-2.38.1.tar.xz) = 8323398211ea42823f90f1a54301754f8d249f2636d98cf9acde61f17b51a0f0
+SHA512 (pyatspi-2.38.1.tar.xz) = bf8f1ee9a6e00014a84e4329bb971bec8b4bc8f72c3905ca585ca20b1cf000b855965159fcc10871eb92e9808a6b41b5d793f3ab563ff0867f185279eedcd487
+Size (pyatspi-2.38.1.tar.xz) = 316724 bytes

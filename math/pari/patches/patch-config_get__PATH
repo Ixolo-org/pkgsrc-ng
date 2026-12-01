@@ -1,4 +1,6 @@
-$NetBSD: patch-config_get__PATH,v 1.1 2016/03/03 13:28:22 wiz Exp $
+$NetBSD: patch-config_get__PATH,v 1.3 2022/10/30 10:00:15 nros Exp $
+
+* only look for binaries in pkgsrc paths
 
 --- config/get_PATH.orig	2011-09-22 20:02:11.000000000 +0000
 +++ config/get_PATH
@@ -35,7 +37,7 @@ $NetBSD: patch-config_get__PATH,v 1.1 2016/03/03 13:28:22 wiz Exp $
 -  /usr/libexec\
 -  /usr/openwin/bin\
 -  /usr/local/bin\
-+  $LOCALBASE/bin\
++  $PREFIX/bin\
  "
  # /usr/openwin/bin added for xmkmf
  

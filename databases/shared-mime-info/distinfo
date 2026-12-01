@@ -1,7 +1,6 @@
-$NetBSD: distinfo,v 1.31 2016/09/12 08:09:30 wiz Exp $
+$NetBSD: distinfo,v 1.40 2023/12/05 20:15:23 markd Exp $
 
-SHA1 (shared-mime-info-1.7.tar.xz) = 022c1d3252477979cbba7dd16740cb730b8ea2b2
-RMD160 (shared-mime-info-1.7.tar.xz) = 45e289f50f3695366e29f4687f0de4d1042e7509
-SHA512 (shared-mime-info-1.7.tar.xz) = 008745fe23cf751d2fd7f701ffdaaf22eff2c2e37b77455b94c26c718839f681654577035330f740429c862b8060939f9932f313b452ac885bf811dacce3eb78
-Size (shared-mime-info-1.7.tar.xz) = 582172 bytes
-SHA1 (patch-aa) = 2e55e6051412b06b2661f88673cb14154eef2c8a
+BLAKE2s (shared-mime-info-2.4.tar.bz2) = 6032696550d949c4b7d62713c82e2d85c9b19cc1c3f8f294bc22509d655e92c0
+SHA512 (shared-mime-info-2.4.tar.bz2) = 712f414e80919bf2a0f5083ced44c54a350948a526850466a6e9f35365dcfd97fad8bcdbb29945de2715a8f9b70a108e931c8500209a4d6e3dddf97af02771cb
+Size (shared-mime-info-2.4.tar.bz2) = 7096347 bytes
+SHA1 (patch-src_update-mime-database.cpp) = 4e4c0370c78cacdd5392099bedd30b4bc8d7e8f0

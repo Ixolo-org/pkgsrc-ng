@@ -1,19 +1,19 @@
-# $NetBSD: Makefile,v 1.8 2016/06/08 19:25:03 wiz Exp $
+# $NetBSD: Makefile,v 1.21 2026/07/16 19:05:56 wiz Exp $
 #
 
 DISTNAME=	HTML-Mason-PSGIHandler-0.53
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	3
+PKGREVISION=	13
 CATEGORIES=	www
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=HTML/}
 
 MAINTAINER=	ryoon@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/HTML-Mason-PSGIHandler/
+HOMEPAGE=	https://metacpan.org/release/HTML-Mason-PSGIHandler
 COMMENT=	PSGI handler for HTML::Mason
 LICENSE=	${PERL5_LICENSE}
 
-BUILD_DEPENDS+=	p5-Plack-[0-9]*:../../www/p5-Plack
-#BUILD_DEPENDS+=	{perl>=5.6.2,p5-Test-Simple-[0-9]*}:../../devel/p5-Test-Simple
+TOOL_DEPENDS+=		p5-Plack-[0-9]*:../../www/p5-Plack
+#TOOL_DEPENDS+=	{perl>=5.6.2,p5-Test-Simple-[0-9]*}:../../devel/p5-Test-Simple
 
 DEPENDS+=	p5-CGI-PSGI-[0-9]*:../../www/p5-CGI-PSGI
 DEPENDS+=	p5-HTML-Mason-[0-9]*:../../www/p5-HTML-Mason

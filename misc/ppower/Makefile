@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.10 2012/10/08 09:57:35 asau Exp $
+# $NetBSD: Makefile,v 1.14 2025/11/17 11:01:09 wiz Exp $
 #
 
 DISTNAME=	ppower-0.1.5
@@ -7,9 +7,9 @@ CATEGORIES=	misc
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=ppower/}
 
 MAINTAINER=	dsainty@NetBSD.org
-HOMEPAGE=	http://ppower.sourceforge.net/
+HOMEPAGE=	https://ppower.sourceforge.net/
 COMMENT=	X10 controller software for the CM11A interface
-#LICENSE=       	GPL
+#LICENSE=	GPL
 
 GNU_CONFIGURE=		YES
 USE_TOOLS+=		lex

@@ -1,7 +1,8 @@
-# $NetBSD: Makefile,v 1.2 2015/11/25 12:49:12 jperkin Exp $
+# $NetBSD: Makefile,v 1.6 2026/08/03 13:12:24 wiz Exp $
 
 DISTNAME=		pml-2.03
 PKGNAME=		cross-freemint-${DISTNAME}
+PKGREVISION=		1
 CATEGORIES=		cross
 MASTER_SITES=		${MASTER_SITE_GNU:=gcc/gcc-4.6.4/}
 GCCNAME=		gcc-4.6.4
@@ -20,11 +21,16 @@ WRKSRC=		${WRKDIR}
 PATCH_SITES=	http://vincent.riviere.free.fr/soft/m68k-atari-mint/archives/
 PATCHFILES=	gcc-4.6.4-mint-20130415.patch.bz2
 PATCHFILES+=	pml-2.03-mint-20110207.patch.bz2
+PATCH_DIST_STRIP=	-p0
 
 # for http://gcc.gnu.org/bugzilla/attachment.cgi?id=15133 ,
 # use makeinfo from pkgsrc/devel/gtexinfo.
 TOOL_DEPENDS+=		gtexinfo>=5.1:../../devel/gtexinfo
 TOOLS_PLATFORM.makeinfo=
+
+MKPIE_SUPPORTED=	no
+RELRO_SUPPORTED=	no
+PKGSRC_USE_STACK_CHECK=	no
 
 DEPENDS+=	cross-freemint-binutils-[0-9]*:../../cross/freemint-binutils
 DEPENDS+=	cross-freemint-mintbin-[0-9]*:../../cross/freemint-mintbin

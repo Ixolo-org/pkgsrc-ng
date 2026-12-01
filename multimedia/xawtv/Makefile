@@ -1,7 +1,7 @@
-# $NetBSD: Makefile,v 1.46 2016/07/09 06:38:40 wiz Exp $
+# $NetBSD: Makefile,v 1.59 2025/04/24 14:15:21 wiz Exp $
 
 DISTNAME=	xawtv-3.95
-PKGREVISION=	19
+PKGREVISION=	31
 CATEGORIES=	multimedia
 MASTER_SITES=	http://dl.bytesex.org/releases/xawtv/
 
@@ -56,7 +56,7 @@ PLIST_VARS+=		bsd v4l linux
 .if ${OPSYS} == "Linux"
 PLIST.v4l=		yes
 PLIST.linux=		yes
-.elif ${OPSYS} == "NetBSD" || ${OPSYS} == "OpenBSD" || ${OPSYS} == "Bitrig" ||\
+.elif ${OPSYS} == "NetBSD" || ${OPSYS} == "OpenBSD" || \
       ${OPSYS} == "FreeBSD" || ${OPSYS} == "DragonFly"
 PLIST.bsd=		yes
 #PLIST.v4l=		yes	# XXX: should teach it to probe this
@@ -75,7 +75,7 @@ PLIST.bsd=		yes
 .include "../../x11/libXv/buildlink3.mk"
 .include "../../x11/libXxf86dga/buildlink3.mk"
 .include "../../x11/libXxf86vm/buildlink3.mk"
-.include "../../x11/xf86vidmodeproto/buildlink3.mk"
+.include "../../x11/xorgproto/buildlink3.mk"
 .include "../../mk/oss.buildlink3.mk"
 .include "../../mk/pthread.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

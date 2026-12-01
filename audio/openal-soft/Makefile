@@ -1,65 +1,62 @@
-# $NetBSD: Makefile,v 1.3 2016/07/25 15:28:27 jperkin Exp $
-#
+# $NetBSD: Makefile,v 1.56 2026/09/02 19:00:57 wiz Exp $
 
-DISTNAME=	openal-soft-1.17.2
+DISTNAME=	openal-soft-1.25.2
+PKGREVISION=	2
 CATEGORIES=	audio
-MASTER_SITES=	http://kcat.strangesoft.net/openal-releases/
+MASTER_SITES=	https://openal-soft.org/openal-releases/
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://kcat.strangesoft.net/
-COMMENT=	Alternative OpenAL implementation
+HOMEPAGE=	https://openal-soft.org/
+COMMENT=	Software implementation of the OpenAL 3D audio API
 LICENSE=	gnu-lgpl-v2
 
-USE_CMAKE=	yes
-USE_LANGUAGES=	c c++
-USE_TOOLS+=	pkg-config
+USE_CXX_FEATURES=	c++20
+USE_LANGUAGES=		c c++
+USE_TOOLS+=		gmake pkg-config
 
-PKG_SYSCONFSUBDIR=openal
+PKGCONFIG_OVERRIDE+=	openal.pc.in
+PKG_SYSCONFSUBDIR=	openal
 
-.include "../../mk/bsd.prefs.mk"
+CMAKE_CONFIGURE_ARGS+=	-DALSOFT_EXAMPLES=OFF
+CMAKE_CONFIGURE_ARGS+=	-DALSOFT_UTILS=ON
+CMAKE_CONFIGURE_ARGS+=	-DALSOFT_NO_CONFIG_UTIL=ON
+CMAKE_CONFIGURE_ARGS+=	-DALSOFT_RTKIT=OFF
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_POLICY_VERSION_MINIMUM=3.5
 
-.if ${OPSYS} != "Linux"
-CMAKE_ARGS+=	-DALSOFT_BACKEND_ALSA:BOOL=OFF
-.else
-.include "../../audio/alsa-lib/buildlink3.mk"
-.endif
-
-CMAKE_ARGS+=	-DALSOFT_REQUIRE_SOLARIS:BOOL=OFF
-CMAKE_ARGS+=	-DALSOFT_REQUIRE_SNDIO:BOOL=OFF
-CMAKE_ARGS+=	-DALSOFT_REQUIRE_QSA:BOOL=OFF
-CMAKE_ARGS+=	-DALSOFT_BACKEND_WAVE:BOOL=ON
-CMAKE_ARGS+=	-DALSOFT_UTILS:BOOL=ON
-CMAKE_ARGS+=	-DALSOFT_EXAMPLES:BOOL=OFF
-CMAKE_ARGS+=	-DALSOFT_BACKEND_JACK:BOOL=OFF
-CMAKE_ARGS+=	-DALSOFT_BACKEND_PORTAUDIO:BOOL=OFF
-CMAKE_ARGS+=	-DALSOFT_BACKEND_PULSEAUDIO:BOOL=OFF
-
-.include "../../mk/oss.buildlink3.mk"
-
-.if ${OSS_TYPE} == "none"
-CMAKE_ARGS+=	-DALSOFT_REQUIRE_OSS:BOOL=OFF
-.else
-CMAKE_ARGS+=	-DALSOFT_REQUIRE_OSS:BOOL=ON
-.endif
-
-.if !empty(BUILTIN_LIB_FOUND.ossaudio:M[Yy][Ee][Ss])
-CMAKE_ARGS+=	-DEXTRA_LIBS=${LIBOSSAUDIO:Q}
-.endif
-
-CFLAGS+= -DSYS_CONF_DIR="\"${PKG_SYSCONFDIR}\""
+CFLAGS+=	-DSYS_CONF_DIR="\"${PKG_SYSCONFDIR}\""
 CFLAGS.NetBSD+=	-D_NETBSD_SOURCE
 CFLAGS.SunOS+=	-D__EXTENSIONS__
 
-CONF_FILES+= ${PREFIX}/share/openal/alsoftrc.sample ${PKG_SYSCONFDIR}/alsoft.conf
+BUILDLINK_TRANSFORM+=		rm:-Wall
+BUILDLINK_TRANSFORM.SunOS+=	rm:-Wl,--version-script=${WRKSRC}/libopenal.version
 
-SUBST_CLASSES+=			fix-oss
-SUBST_STAGE.fix-oss=		pre-configure
-SUBST_MESSAGE.fix-oss=		Fixing default OSS device references.
-SUBST_FILES.fix-oss=		Alc/backends/oss.c
-SUBST_SED.fix-oss=		-e 's,/dev/dsp,${DEVOSSSOUND},'
+CONF_FILES+=	${PREFIX}/share/openal/alsoftrc.sample ${PKG_SYSCONFDIR}/alsoft.conf
 
+.include "../../mk/bsd.prefs.mk"
+
+.if ${OPSYS} == "SunOS" || ${OPSYS} == "NetBSD"
+CMAKE_CONFIGURE_ARGS+=	-DALSOFT_BACKEND_SOLARIS=ON
+CMAKE_CONFIGURE_ARGS+=	-DALSOFT_REQUIRE_SOLARIS=ON
+.endif
+
+.include "../../mk/oss.buildlink3.mk"
+
+.if ${OSS_TYPE} != "none"
+CMAKE_CONFIGURE_ARGS+=	-DALSOFT_BACKEND_OSS=ON
+CMAKE_CONFIGURE_ARGS+=	-DALSOFT_REQUIRE_OSS=ON
+SUBST_CLASSES+=		oss
+SUBST_STAGE.oss=	pre-configure
+SUBST_MESSAGE.oss=	Fixing default OSS device references.
+SUBST_FILES.oss=	alc/backends/oss.cpp
+SUBST_SED.oss=		-e 's,/dev/dsp,${DEVOSSAUDIO},'
+.endif
+
+.include "options.mk"
+
+.include "../../devel/cmake/build.mk"
+.include "../../audio/libmysofa/buildlink3.mk"
+.include "../../mk/atomic64.mk"
 .include "../../mk/dlopen.buildlink3.mk"
 .include "../../mk/pthread.buildlink3.mk"
-
 .include "../../mk/bsd.pkg.mk"

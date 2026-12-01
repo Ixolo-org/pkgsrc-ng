@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2026/05/10 13:10:38 wiz Exp $
+
+BLAKE2s (markdown_it_py-4.2.0.tar.gz) = 2d7f7aeb2c394bc4e084ba7a575ffd1c3d150bdfc54675e9f3031bce949f4a7f
+SHA512 (markdown_it_py-4.2.0.tar.gz) = 01df2c7058e32ea7b3edd4cf25ddccfdd840db058a50733bc4e7bce835b8ab0ccdb75648a70663c553d02147806e29c2f04379e7c8d26e9f515b21916fcaae49
+Size (markdown_it_py-4.2.0.tar.gz) = 82454 bytes

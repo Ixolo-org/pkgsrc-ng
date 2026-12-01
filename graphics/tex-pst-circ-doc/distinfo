@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/03 21:34:28 agc Exp $
+$NetBSD: distinfo,v 1.13 2025/05/08 09:22:48 markd Exp $
 
-SHA1 (tex-pst-circ-36865/pst-circ.doc.tar.xz) = 2f49817ebb1111fae9d7ab3caeea3364b8bd78be
-RMD160 (tex-pst-circ-36865/pst-circ.doc.tar.xz) = 1951ed36dbcdf83d5b51c9661e1f7127e7c3c510
-SHA512 (tex-pst-circ-36865/pst-circ.doc.tar.xz) = a2bc133757189f1ee586e900e395868df64b75d1501dcf514acb6aa2c9883e48448f6c49221c3649daba26629a30122c40a5dc821562c9e5653ea58a199d92bf
-Size (tex-pst-circ-36865/pst-circ.doc.tar.xz) = 489120 bytes
+BLAKE2s (pst-circ.doc.r72519.tar.xz) = 0cd9016076040034557e5f6d0233d37414a84524c34114693f36ee8c6ef7017b
+SHA512 (pst-circ.doc.r72519.tar.xz) = 4c60d8dbd2bc5605b8ad2ed9e6f3573c47de9882c230b174a0e3a99144e55b26cd4c6257e4afdbd085d3221ddc9e3a6abaa43331dd09ae64e4d232e8f17ccd1d
+Size (pst-circ.doc.r72519.tar.xz) = 522164 bytes

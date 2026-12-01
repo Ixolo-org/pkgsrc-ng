@@ -1,15 +1,15 @@
-# $NetBSD: Makefile,v 1.4 2015/09/01 04:14:54 mef Exp $
+# $NetBSD: Makefile,v 1.89 2026/09/02 19:02:59 wiz Exp $
 
 PKGNAME=	gnuradio-digital-${VERSION}
+PKGREVISION=	14
 COMMENT=	Digital related algorithms for GNU Radio
 
-.include	"../../ham/gnuradio-core/Makefile.common"
-.include	"../../ham/gnuradio-core/Nocore.mk"
-# link to libgnuradio-fft.so.${PKGVERSON_NOREV}
-.include       "../../ham/gnuradio-core/buildlink3.mk"
+.include "../../ham/gnuradio-core/Makefile.common"
 
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_GR_DIGITAL=ON
 
-CMAKE_ARGS+=	-DENABLE_DEFAULT=False
-CMAKE_ARGS+=	-DENABLE_GR_DIGITAL=True
+REPLACE_PYTHON+=	gr-digital/examples/narrowband/*.py
+REPLACE_PYTHON+=	gr-digital/python/digital/*.py
 
-.include	"../../mk/bsd.pkg.mk"
+.include "../../ham/gnuradio-core/buildlink3.mk"
+.include "../../mk/bsd.pkg.mk"

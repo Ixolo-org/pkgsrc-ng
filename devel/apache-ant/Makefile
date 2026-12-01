@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.40 2016/04/17 09:52:28 wiz Exp $
+# $NetBSD: Makefile,v 1.59 2026/09/12 15:28:54 wiz Exp $
 
-DISTNAME=	apache-ant-1.9.7-bin
+DISTNAME=	apache-ant-1.10.18-bin
 PKGNAME=	${DISTNAME:S/-bin//}
 CATEGORIES=	devel java
 MASTER_SITES=	${MASTER_SITE_APACHE:=ant/binaries/}
-EXTRACT_SUFX=	.tar.bz2
+EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	tonio@NetBSD.org
-HOMEPAGE=	http://ant.apache.org/
-COMMENT=	"Apache Project's Java-Based make(1) replacement"
+HOMEPAGE=	https://ant.apache.org/
+COMMENT=	Apache Project's Java-Based make(1) replacement
 LICENSE=	apache-2.0
 
 # Up to version 1.5.1 inclusive this was known as "jakarta-ant".
@@ -25,7 +25,7 @@ SUBST_CLASSES+=		ant
 SUBST_FILES.ant=	bin/ant
 SUBST_STAGE.ant=	pre-configure
 SUBST_SED.ant=		-e 's,@JAVA_HOME@,${PKG_JAVA_HOME},g'
-SUBST_SED.ant+=		-e 's,@PREFIX@,${PREFIX},g'
+SUBST_VARS.ant=		PREFIX
 
 INSTALLATION_DIRS=	bin lib/java/ant share/doc/java/ant
 

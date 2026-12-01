@@ -1,25 +1,26 @@
-# $NetBSD: Makefile,v 1.24 2016/08/17 15:39:43 jaapb Exp $
+# $NetBSD: Makefile,v 1.67 2026/03/01 12:38:19 gdt Exp $
 
-VERSION=	4.0.5
-GITHUB_PROJECT=	sqlite3-ocaml
-GITHUB_TAG=	v${VERSION}
-DISTNAME=	${GITHUB_PROJECT}-${VERSION}
-PKGNAME=	ocaml-sqlite3-${VERSION}
+DISTNAME=	sqlite3-5.1.0
+PKGNAME=	ocaml-${DISTNAME}
+PKGREVISION=	11
 CATEGORIES=	databases
 MASTER_SITES=	${MASTER_SITE_GITHUB:=mmottl/}
+GITHUB_PROJECT=	sqlite3-ocaml
+GITHUB_RELEASE=	${PKGVERSION_NOREV}
+EXTRACT_SUFX=	.tbz
 
-MAINTAINER=	jaapb@NetBSD.org
-HOMEPAGE=	http://github.com/mmottl/sqlite3-ocaml/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://github.com/mmottl/sqlite3-ocaml/
 COMMENT=	Sqlite bindings for OCaml
 LICENSE=	mit
 
-#HAS_CONFIGURE=	yes
-#CONFIGURE_ARGS+=	--destdir "${DESTDIR}" --prefix "${PREFIX}"
-WRKSRC=	${WRKDIR}/${GITHUB_PROJECT}-${VERSION}
+TOOL_DEPENDS+=	ocaml-dune-configurator-[0-9]*:../../devel/ocaml-dune-configurator
 
 USE_TOOLS+=	gmake pkg-config
-OCAML_USE_OASIS=	yes
+OCAML_USE_DUNE=	yes
 
-.include "../../mk/ocaml.mk"
+.include "../../lang/ocaml/ocaml.mk"
 .include "../../databases/sqlite3/buildlink3.mk"
+.include "../../devel/ocaml-base/buildlink3.mk"
+.include "../../devel/ocaml-stdio/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

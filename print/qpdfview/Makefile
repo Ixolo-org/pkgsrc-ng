@@ -1,10 +1,9 @@
-# $NetBSD: Makefile,v 1.36 2016/09/19 12:15:35 wiedi Exp $
+# $NetBSD: Makefile,v 1.148 2026/09/02 19:04:12 wiz Exp $
 
-VER=		0.4.16
-DISTNAME=	qpdfview-${VER}
-PKGREVISION=	5
+DISTNAME=	qpdfview-0.5
+PKGREVISION=	1
 CATEGORIES=	print
-MASTER_SITES=	https://launchpad.net/qpdfview/trunk/${VER}/+download/
+MASTER_SITES=	https://launchpad.net/qpdfview/trunk/0.5.0/+download/
 
 MAINTAINER=	ryoon@NetBSD.org
 HOMEPAGE=	https://launchpad.net/qpdfview
@@ -12,13 +11,15 @@ COMMENT=	Tabbed PDF viewer
 LICENSE=	gnu-gpl-v2
 
 DEPENDS+=	poppler-data-[0-9]*:../../print/poppler-data
-DEPENDS+=	qt4-sqlite3-[0-9]*:../../x11/qt4-sqlite3
 
-USE_LANGUAGES=	c c++
+USE_LANGUAGES=	c c++17
+GCC_REQD+=	8 # std::optional
 USE_TOOLS+=	pkg-config
 USE_LIBTOOL=	yes
 
-INSTALL_MAKE_FLAGS+=    INSTALL_ROOT=${DESTDIR}
+LDFLAGS.SunOS+=	-lsocket
+
+INSTALL_MAKE_FLAGS+=	INSTALL_ROOT=${DESTDIR}
 
 do-configure:
 	cd ${WRKSRC} && env ${CONFIGURE_ENV} PKGMANDIR=${PKGMANDIR} \
@@ -27,12 +28,11 @@ do-configure:
 .include "../../graphics/djvulibre-lib/buildlink3.mk"
 .include "../../graphics/hicolor-icon-theme/buildlink3.mk"
 .include "../../graphics/librsvg/buildlink3.mk"
-.include "../../print/cups15/buildlink3.mk"
+.include "../../graphics/qt6-qtsvg/buildlink3.mk"
+.include "../../print/libcups/buildlink3.mk"
 .include "../../print/libspectre/buildlink3.mk"
-.include "../../print/poppler-qt4/buildlink3.mk"
-.include "../../x11/qt4-libs/buildlink3.mk"
-.include "../../x11/qt4-qdbus/buildlink3.mk"
-.include "../../x11/qt4-tools/buildlink3.mk"
+.include "../../print/poppler-qt6/buildlink3.mk"
+.include "../../x11/qt6-qtbase/buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
 .include "../../sysutils/file/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

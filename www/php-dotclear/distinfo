@@ -1,0 +1,11 @@
+$NetBSD: distinfo,v 1.8 2023/03/05 19:21:23 triaxx Exp $
+
+BLAKE2s (dotclear-2.25.3.tar.gz) = 2d99b653626c129206a5a1ef034b1e387937b44a295324055363551fb9936cb5
+SHA512 (dotclear-2.25.3.tar.gz) = d84bafa3e1c5e80521872b6a0837ec876a281005b970bfa53ac8441e9eba4b3452205a3adccf248a72ebbcd88a009b92c217ae68b39299cc34a50708617e372f
+Size (dotclear-2.25.3.tar.gz) = 3027983 bytes
+SHA1 (patch-admin_install_index.php) = 038d7aed4ca4384fc6902b18a31db92fe3746be1
+SHA1 (patch-admin_install_wizard.php) = 1f946e2ada420c3d418cc291f40580e80e220c28
+SHA1 (patch-inc_config.php.in) = 14010e990adf5825b7611c1c76fa64cf233c41df
+SHA1 (patch-inc_core_class.dc.core.php) = ab8069f832b5e4de06be570fea533d62cf7d0902
+SHA1 (patch-inc_load__plugin__file.php) = 79944a8dd17bb513f6fc3e80800ad215d6ce28d1
+SHA1 (patch-inc_prepend.php) = f12223b995cb232afbd0b0a10bc5ca2ecd3587ee

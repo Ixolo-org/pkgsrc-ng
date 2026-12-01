@@ -1,0 +1,8 @@
+$NetBSD: distinfo,v 1.7 2026/09/06 15:31:25 taca Exp $
+
+BLAKE2s (ocl-icd-2.3.5.tar.gz) = 2c282fe08557f210fa62783b168968537ff397192ae4fb99d44f1d5b83725709
+SHA512 (ocl-icd-2.3.5.tar.gz) = b7964d99dec661a12bb72de4fcf7e6b2efa9732d46154b453560611e9a6cc303ce621b87c8a753c620af2e16ad3c5931748917510b60a8c2b3f55dd2a9587ff7
+Size (ocl-icd-2.3.5.tar.gz) = 117902 bytes
+SHA1 (patch-OpenCL.pc.in) = 05579dc8147032d68ad9f95f6463bca61615025c
+SHA1 (patch-configure.ac) = d9f65968ef8b527108737856a43e1965a7ea0443
+SHA1 (patch-ocl-icd.pc.in) = 1db18536653335c095f34d34794dee9f82087e22

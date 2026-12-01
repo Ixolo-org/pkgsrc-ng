@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.38 2014/10/09 14:06:45 wiz Exp $
+# $NetBSD: Makefile,v 1.41 2025/04/21 21:06:36 wiz Exp $
 
 DISTNAME=	nc110
 PKGNAME=	netcat-1.10
@@ -8,7 +8,7 @@ MASTER_SITES=	ftp://coast.cs.purdue.edu/pub/tools/unix/netutils/netcat/
 EXTRACT_SUFX=	.tgz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://nc110.sourceforge.net/
+HOMEPAGE=	https://nc110.sourceforge.io/
 COMMENT=	Read and write data across network connections
 
 WRKSRC=		${WRKDIR}
@@ -18,7 +18,6 @@ MAKE_ENV+=	DFLAGS="-DGAPING_SECURITY_HOLE -DTELNET"
 
 NC_TARGET.${OPSYS}?=	${LOWER_OPSYS}
 NC_TARGET.IRIX=		irix
-NC_TARGET.Interix=	netbsd
 NC_TARGET.OpenBSD=	netbsd
 NC_TARGET.DragonFly=	freebsd
 NC_TARGET.Darwin=	generic

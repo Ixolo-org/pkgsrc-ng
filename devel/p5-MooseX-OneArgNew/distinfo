@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/03 03:28:33 agc Exp $
+$NetBSD: distinfo,v 1.7 2023/01/13 13:53:42 wen Exp $
 
-SHA1 (MooseX-OneArgNew-0.005.tar.gz) = 9116fbee21b217ba69e8bee1e30a646a0dc2efa7
-RMD160 (MooseX-OneArgNew-0.005.tar.gz) = b95aec7e76339de27a3ae2e16a5763ec9a252354
-SHA512 (MooseX-OneArgNew-0.005.tar.gz) = 0d846346be4eb2deb8a212220991dc727a3ca1fab4109292117dadc8f64fef20ddc93877d198d56974686fbd5d3f4ebf10abd429f08c7fbf1de42975138259ba
-Size (MooseX-OneArgNew-0.005.tar.gz) = 16071 bytes
+BLAKE2s (MooseX-OneArgNew-0.007.tar.gz) = ef753044863f1d00dc365a030ea211d2fbcba38ee85d91f45c2e198621d15233
+SHA512 (MooseX-OneArgNew-0.007.tar.gz) = 4a637fe674e80527ea13b461a9a35eabbb4054bad6acbbdfe7e1cdbaeb0f861edcf0939e3971fa2d865a84ad8087f2f6795658679b547abf4669bc07fb582d91
+Size (MooseX-OneArgNew-0.007.tar.gz) = 17094 bytes

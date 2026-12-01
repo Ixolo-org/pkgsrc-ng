@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2025/01/31 15:56:11 pho Exp $
+
+BLAKE2s (atomic-write-0.2.1.0.tar.gz) = 609a3755fccf79255938f53653a26b4641d6d2ecb8e48e7748a76f98fa202648
+SHA512 (atomic-write-0.2.1.0.tar.gz) = 5ff555fd3d72de2b613ecd0445e5ec5f45c1ca722947c67709e6c622a52522d05d6b3f54d02b5f3f4babf1864aa7735a6bee7634453c71942cd76f107a8e1a89
+Size (atomic-write-0.2.1.0.tar.gz) = 7266 bytes

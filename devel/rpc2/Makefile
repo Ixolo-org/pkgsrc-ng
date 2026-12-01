@@ -1,8 +1,8 @@
-# $NetBSD: Makefile,v 1.45 2016/07/09 06:38:12 wiz Exp $
+# $NetBSD: Makefile,v 1.50 2022/06/28 11:33:42 wiz Exp $
 #
 
 DISTNAME=	rpc2-2.10
-PKGREVISION=	6
+PKGREVISION=	11
 CATEGORIES=	devel
 MASTER_SITES=	http://www.coda.cs.cmu.edu/pub/rpc2/src/
 

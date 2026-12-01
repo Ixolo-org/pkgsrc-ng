@@ -1,19 +1,18 @@
-# $NetBSD: Makefile,v 1.3 2016/07/28 04:37:27 wen Exp $
+# $NetBSD: Makefile,v 1.22 2026/07/16 19:03:20 wiz Exp $
 
-DISTNAME=	Struct-Dumb-0.09
+DISTNAME=	Struct-Dumb-0.16
 PKGNAME=	p5-${DISTNAME}
+PKGREVISION=	1
 CATEGORIES=	devel
-MASTER_SITES=	http://search.cpan.org/CPAN/authors/id/P/PE/PEVANS/
+MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/P/PE/PEVANS/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/CPAN/authors/id/P/PE/PEVANS/
+HOMEPAGE=	https://metacpan.org/pod/Struct::Dumb
 COMMENT=	Make simple lightweight record-like structures
 LICENSE=	${PERL5_LICENSE}
 
-# for make test
-BUILD_DEPENDS+=	p5-Test-Fatal-[0-9]*:../../devel/p5-Test-Fatal
-
-# TODO: Look for the dependencies in Build.PL.
+TEST_DEPENDS+=	p5-Test2-Suite-[0-9]*:../../devel/p5-Test2-Suite
+TEST_DEPENDS+=	p5-Data-Dump-[0-9]*:../../devel/p5-Data-Dump
 
 PERL5_MODULE_TYPE=	Module::Build
 PERL5_PACKLIST=		auto/Struct/Dumb/.packlist

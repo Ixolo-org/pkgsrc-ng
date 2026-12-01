@@ -1,20 +1,22 @@
-# $NetBSD: Makefile,v 1.19 2014/07/15 10:01:09 jperkin Exp $
-#
+# $NetBSD: Makefile,v 1.22 2026/01/06 08:41:20 wiz Exp $
 
 DISTNAME=		TS-1.08
 PKGNAME=		libts-1.08
+PKGREVISION=		1
 CATEGORIES=		devel
-MASTER_SITES=		http://www.snake.net/software/TS/
+MASTER_SITES=		https://www.aydogan.net/distfiles/devel/
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		${MASTER_SITES}
+#HOMEPAGE=		https://www.aydogan.net/distfiles/devel/
 COMMENT=		Library of simple token-scanning routines
 
 MAKE_JOBS_SAFE=		no
 
 WRKSRC=			${WRKDIR}/tokenscan
 INSTALLATION_DIRS=	include lib
-USE_TOOLS+=		groff
+USE_TOOLS+=		nroff
+
+INSTALLATION_DIRS=	include lib share/doc/libts
 
 post-patch:
 	${MV} ${WRKSRC}/Makefile ${WRKSRC}/Makefile.bak
@@ -24,7 +26,6 @@ post-patch:
 do-install:
 	${INSTALL_DATA} ${WRKSRC}/libtokenscan.a ${DESTDIR}${PREFIX}/lib
 	${INSTALL_DATA} ${WRKSRC}/tokenscan.h ${DESTDIR}${PREFIX}/include
-	${INSTALL_DATA_DIR} ${DESTDIR}${PREFIX}/share/doc/libts
 	nroff -ms ${WRKSRC}/tokenscan.ms \
 		>${DESTDIR}${PREFIX}/share/doc/libts/tokenscan.txt
 

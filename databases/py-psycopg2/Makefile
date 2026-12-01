@@ -1,20 +1,18 @@
-# $NetBSD: Makefile,v 1.32 2016/07/24 19:44:16 wiz Exp $
+# $NetBSD: Makefile,v 1.66 2026/09/10 11:33:35 adam Exp $
 
-DISTNAME=	psycopg2-2.6.2
+DISTNAME=	psycopg2-2.9.13
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
-PKGREVISION=	1
 CATEGORIES=	databases python
-MASTER_SITES=	http://initd.org/psycopg/tarballs/PSYCOPG-2-6/
+MASTER_SITES=	${MASTER_SITE_PYPI:=p/psycopg2/}
 
-MAINTAINER=	joerg@NetBSD.org
-HOMEPAGE=	http://initd.org/psycopg/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://www.psycopg.org/
 COMMENT=	PostgreSQL database adapter for Python
 LICENSE=	gnu-lgpl-v3
 
-REPLACE_PYTHON+=		tests/*.py
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
 
-.include "../../lang/python/application.mk"
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/pgsql.buildlink3.mk"
 .include "../../mk/pthread.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

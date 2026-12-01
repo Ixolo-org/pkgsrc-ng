@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.24 2015/11/04 00:38:40 agc Exp $
+$NetBSD: distinfo,v 1.29 2024/06/15 09:38:55 cheusov Exp $
 
-SHA1 (pkg_summary-utils-0.66.0.tar.gz) = 38a2277d19daa08604c65816afbdbc100ce04939
-RMD160 (pkg_summary-utils-0.66.0.tar.gz) = 78c62487c59bcf0948549397b5b1768e31574ead
-SHA512 (pkg_summary-utils-0.66.0.tar.gz) = 48feb9cf2ba2a5daf413692ea957fcd4793f768ab4c52b1b20ada02ddefb7c337ad28581105bbafd501931e67a568ec3fb0aff0f66808822bcb155aa631d4d02
-Size (pkg_summary-utils-0.66.0.tar.gz) = 119916 bytes
+BLAKE2s (pkg_summary-utils-0.69.0.tar.gz) = 933b7e473af0c03b7b11e238cf06d4b62fcead63058459998cd3bc853e9a5d9e
+SHA512 (pkg_summary-utils-0.69.0.tar.gz) = 7dddb7539c7201be79b716659114745d9571c5785f72d460172ef8a8cbc07f2e4da79360b5ba1de0524b4f201a8088b2c4e0dd9a4aabac194944d7c2f9f1c1fa
+Size (pkg_summary-utils-0.69.0.tar.gz) = 126229 bytes

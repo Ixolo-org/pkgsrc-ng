@@ -1,7 +1,8 @@
-# $NetBSD: Makefile,v 1.47 2016/07/09 06:37:54 wiz Exp $
+# $NetBSD: Makefile,v 1.81 2026/09/02 19:01:09 wiz Exp $
 
 PKGNAME=	pidgin-sametime-${PIDGIN_VERSION}
-PKGREVISION=	1
+PKGREVISION=	4
+#PKGREVISION=	0
 
 COMMENT=	Lotus Sametime plugin for the Pidgin instant messenger
 

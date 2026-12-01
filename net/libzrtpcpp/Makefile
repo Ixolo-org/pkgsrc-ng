@@ -1,36 +1,34 @@
-# $NetBSD: Makefile,v 1.14 2016/09/19 13:04:18 wiz Exp $
+# $NetBSD: Makefile,v 1.55 2026/05/14 16:41:47 ryoon Exp $
 
-GITHUB_TAG=	V4.4.0
-DISTNAME=	${GITHUB_TAG}
-PKGNAME=	libzrtpcpp${DISTNAME:S/V/-/1}
-PKGREVISION=	5
+DISTNAME=	libzrtpcpp-4.7.0
+PKGREVISION=	14
 CATEGORIES=	net
 MASTER_SITES=	${MASTER_SITE_GITHUB:=wernerd/}
 GITHUB_PROJECT=	ZRTPCPP
-DIST_SUBDIR=	${PKGBASE}
 
-MAINTAINER=	rodent@NetBSD.org
-HOMEPAGE=	http://www.gnutelephony.org/index.php/GNU_ZRTP
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://www.gnu.org/software/ccrtp/zrtp.html
 COMMENT=	ZRTP extension for GNU ccRTP
-LICENSE=	gnu-gpl-v3
+LICENSE=	apache-2.0
 
 WRKSRC=		${WRKDIR}/${GITHUB_PROJECT}-${PKGVERSION_NOREV}
 
-USE_PKGLOCALEDIR=	yes
-GCC_REQD+=		4.7
 USE_TOOLS+=		pkg-config
 USE_LIBTOOL=		yes
 USE_LANGUAGES+=		c c++
-USE_CMAKE=		yes
-PKG_DESTDIR_SUPPORT=	destdir
-CMAKE_ARGS+=		-DLIBDIRNAME=lib
+CMAKE_CONFIGURE_ARGS+=	-DCCRTP=ON
+CMAKE_CONFIGURE_ARGS+=	-DLIB_SUFFIX=""
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_POLICY_VERSION_MINIMUM=3.5
+
+CMAKE_USE_GNU_INSTALL_DIRS=	no
+
+PKGCONFIG_OVERRIDE=	libzrtpcpp.pc.cmake
 
 .include "options.mk"
 
-BUILDLINK_API_DEPENDS.openssl+=	openssl>=0.9.8
-#BUILDLINK_DEPMETHOD.openssl=	build
+.include "../../devel/cmake/build.mk"
 .include "../../mk/pthread.buildlink3.mk"
+.include "../../net/ccrtp/buildlink3.mk"
 .include "../../security/libgcrypt/buildlink3.mk"
 .include "../../security/openssl/buildlink3.mk"
-.include "../../net/ccrtp/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2015/11/03 23:33:27 agc Exp $
+$NetBSD: distinfo,v 1.15 2024/10/30 12:41:37 mef Exp $
 
-SHA1 (R/Rcmdr_1.8-4.tar.gz) = 2a05118e3acfe8d9ce33762f630b7a55253409ca
-RMD160 (R/Rcmdr_1.8-4.tar.gz) = 4fed94e6c871e4551ff34ec3782cf5a9148ac493
-SHA512 (R/Rcmdr_1.8-4.tar.gz) = 80c856e9db34c2a8dc13f8f9f026547ce823a42ea34b15d81b24535e80fa3aca21e73cb502f5e2042ef0036bd0c2c1385da11938bc5b4dd3ea4a4a8549ddb47c
-Size (R/Rcmdr_1.8-4.tar.gz) = 2610124 bytes
+BLAKE2s (R/Rcmdr_2.9-5.tar.gz) = 61dbeca30f293e97a83c2cff6c743ffdea94abae8cdd13f47ee69090b622bac9
+SHA512 (R/Rcmdr_2.9-5.tar.gz) = 52dc85f1b4348f3c1ec0310a1cfaef1aeec82cf23c977509df4fe632b3ed530ef64231af21e30ee3c9ee764e3d7af8dd2a36011e6a988f3b1c5c8cf918eae7dd
+Size (R/Rcmdr_2.9-5.tar.gz) = 7992226 bytes

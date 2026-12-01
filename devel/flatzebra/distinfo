@@ -1,6 +1,7 @@
-$NetBSD: distinfo,v 1.1 2016/07/28 20:26:46 kamil Exp $
+$NetBSD: distinfo,v 1.5 2026/01/05 21:32:30 ktnb Exp $
 
-SHA1 (flatzebra-0.1.6.tar.gz) = 03e42e5f80a96a27c61522ff4a86f30968d57214
-RMD160 (flatzebra-0.1.6.tar.gz) = 02c720c9f60cc157712f02f786a08c903e3c4c37
-SHA512 (flatzebra-0.1.6.tar.gz) = 500df95ee23bd2decf1e11be76725733d9219ef06a844f2de337fc11494eeea57e5ab6298cb4235c394216dd75bfb64a4e9f732362ca5ee95c43086b2ca38f75
-Size (flatzebra-0.1.6.tar.gz) = 359098 bytes
+BLAKE2s (flatzebra-0.2.0.tar.gz) = 508d0ee3a1e2ece6af486b5c0261cf89569ab43e6031d1a68c2ac4469bbebaf3
+SHA512 (flatzebra-0.2.0.tar.gz) = d75914dd5a886d0c08407beb36370421c7cf8a375ca7df3d812f8edeac571d94b8ad2fc55a6cd8abadb14c55259d1031df585a1813c5b5e3b92ba07eb013a897
+Size (flatzebra-0.2.0.tar.gz) = 654669 bytes
+SHA1 (patch-src_flatzebra_Joystick.h) = 3c7e387d867e41e36d73b6024a8f5754dda35163
+SHA1 (patch-src_flatzebra_PixmapArray.h) = 8383ebe234a871d9c7cb9fb529fdfb88f03c57ac

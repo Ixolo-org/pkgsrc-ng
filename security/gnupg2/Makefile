@@ -1,53 +1,56 @@
-# $NetBSD: Makefile,v 1.66 2016/04/13 18:01:55 wiz Exp $
+# $NetBSD: Makefile,v 1.180 2026/09/07 05:19:50 adam Exp $
 
-DISTNAME=	gnupg-2.0.30
-PKGNAME=	${DISTNAME:S/gnupg/gnupg2/}
+DISTNAME=	gnupg-2.5.22
+PKGNAME=	${DISTNAME:S/gnupg-/gnupg2-/}
 CATEGORIES=	security
-MASTER_SITES=	ftp://ftp.gnupg.org/gcrypt/gnupg/
+MASTER_SITES=	${MASTER_SITE_GNUPG:=gnupg/}
 EXTRACT_SUFX=	.tar.bz2
 
-MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.gnupg.org/
+MAINTAINER=	ada@netbsdfr.org
+HOMEPAGE=	https://www.gnupg.org/
 COMMENT=	GnuPG with OpenPGP and S/MIME capabilities
 LICENSE=	gnu-gpl-v3
 
-INFO_FILES=		yes
-USE_LIBTOOL=		yes
+DEPENDS+=	pinentry>=0:../../security/pinentry
+
+CONFLICTS+=	dirmngr-[0-9]*
+SUPERSEDES+=	dirmngr-[0-9]*
+CONFLICTS+=	gnupg<1.4.23nb28
+
+BUILD_DEFS+=		VARBASE
 USE_PKGLOCALEDIR=	yes
-USE_TOOLS+=		gmake
+USE_TOOLS+=		pkg-config makeinfo
+USE_LIBTOOL=		yes
+INFO_FILES=		yes
 GNU_CONFIGURE=		yes
-CONFIGURE_ARGS+=	--sharedstatedir=${VARBASE}
+CONFIGURE_ARGS+=	--disable-ntbtls
+CONFIGURE_ARGS+=	--disable-tpm2d
+CONFIGURE_ARGS+=	--enable-g13
 CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR}
-CONFIGURE_ARGS+=	--with-pinentry-pgm=${PREFIX}/bin/pinentry
-
-.include "../../mk/bsd.prefs.mk"
-
-# Sometimes wrong include file gets detected, e.g. for Clang
-.if defined(OSX_SDK_PATH) && exists(${OSX_SDK_PATH:Q}/usr/include/stdint.h)
-CONFIGURE_ENV+=		gl_cv_absolute_stdint_h=${OSX_SDK_PATH:Q}/usr/include/stdint.h
-.elif exists(/usr/include/stdint.h)
-CONFIGURE_ENV+=		gl_cv_absolute_stdint_h=/usr/include/stdint.h
-.endif
-
+CONFIGURE_ARGS+=	--localstatedir=${VARBASE}
+# SunOS does have getaddrinfo() and the code knows how to use it
+CONFIGURE_ARGS.SunOS+=	ac_cv_func_getaddrinfo=yes
 TEST_TARGET=		check
 
-DEPENDS+=	pinentry-[0-9]*:../../security/pinentry
+CPPFLAGS.SunOS+=	-D_XOPEN_SOURCE=600	# socklen_t
+LDFLAGS.Darwin+=	-lintl
 
 .include "options.mk"
 
-.include "../../archivers/bzip2/buildlink3.mk"
-.include "../../converters/libiconv/buildlink3.mk"
-.include "../../databases/openldap-client/buildlink3.mk"
+BUILDLINK_API_DEPENDS.sqlite3+=		sqlite3>=3.27.0
+.include "../../databases/sqlite3/buildlink3.mk"
 .include "../../devel/gettext-lib/buildlink3.mk"
-.include "../../devel/pth/buildlink3.mk"
-.include "../../mk/readline.buildlink3.mk"
-.include "../../devel/zlib/buildlink3.mk"
-.include "../../security/libassuan2/buildlink3.mk"
-BUILDLINK_API_DEPENDS.libgcrypt+=	libgcrypt>=1.5.0
+BUILDLINK_API_DEPENDS.npth+=		npth>=1.2
+.include "../../devel/npth/buildlink3.mk"
+.include "../../devel/readline/buildlink3.mk"
+BUILDLINK_API_DEPENDS.libgcrypt+=	libgcrypt>=1.11.0
 .include "../../security/libgcrypt/buildlink3.mk"
-BUILDLINK_API_DEPENDS.libgpg-error+=	libgpg-error>=1.4
+# As of 2.5.21, configure script requests libgpg-error>=1.56
+# but we need a fix for NetBSD
+BUILDLINK_API_DEPENDS.libgpg-error+=	libgpg-error>=1.58nb2
 .include "../../security/libgpg-error/buildlink3.mk"
-BUILDLINK_API_DEPENDS.libksba+=		libksba>=1.0.2
+BUILDLINK_API_DEPENDS.libassuan+=	libassuan>=3.0.0
+.include "../../security/libassuan2/buildlink3.mk"
+BUILDLINK_API_DEPENDS.libksba+=		libksba>=1.6.3
 .include "../../security/libksba/buildlink3.mk"
-.include "../../www/curl/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

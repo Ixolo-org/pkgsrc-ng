@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.12 2014/02/04 00:15:14 joerg Exp $
-#
+# $NetBSD: Makefile,v 1.18 2026/02/16 08:24:49 wiz Exp $
 
 DISTNAME=		wbd-1.0ucl4
 PKGNAME=		wbd-1.0p4
-PKGREVISION=		7
+PKGREVISION=		11
 CATEGORIES=		mbone tk
-MASTER_SITES=		http://www-mice.cs.ucl.ac.uk/multimedia/software/wbd/1.0ucl4/
+MASTER_SITES=		#
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www-mice.cs.ucl.ac.uk/multimedia/software/wbd/
+#HOMEPAGE=		http://www-mice.cs.ucl.ac.uk/multimedia/software/wbd/
 COMMENT=		Multicast WhiteBoarD
 
 MAKE_FILE=		makefile

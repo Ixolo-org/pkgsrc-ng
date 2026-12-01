@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2015/11/04 01:02:10 agc Exp $
+$NetBSD: distinfo,v 1.12 2025/05/11 03:47:50 markd Exp $
 
-SHA1 (tex-footmisc-23330/footmisc.tar.xz) = 0807b84b7bba2de012feb96105c9cb9aa9731228
-RMD160 (tex-footmisc-23330/footmisc.tar.xz) = 868d2adc4e818e3ca5057075ed2f35930faa33a2
-SHA512 (tex-footmisc-23330/footmisc.tar.xz) = b57d960989199f366b7b61ea349a008a4aff94cb86dcc1ee5bfad07756bcdb14ac93876d770d68dd7cc6d1633afe0a190caa5eceb5826675e7013893e8aef8ef
-Size (tex-footmisc-23330/footmisc.tar.xz) = 5840 bytes
+BLAKE2s (footmisc.r75164.tar.xz) = 501504117db663a981ad5838f6e34e405eda1a32beb2e27f4bad69052769ef36
+SHA512 (footmisc.r75164.tar.xz) = f242c9ad088c5fdba7692efd967ab14f4799e1d76b920cb52641461ff08e83f874bca5ddaf906840e758c5ea45b85cf67c8e8ea7167a30226ea1f94cd594fea6
+Size (footmisc.r75164.tar.xz) = 8088 bytes

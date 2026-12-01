@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.77 2016/09/19 13:04:19 wiz Exp $
+# $NetBSD: Makefile,v 1.143 2026/09/02 19:01:08 wiz Exp $
 
 PKGNAME=	libpurple-${PIDGIN_VERSION}
-PKGREVISION=	5
+PKGREVISION=	10
 
-COMMENT=	Multi-protocol Instant Messaging client backend
+COMMENT=	Plugin-based multi-protocol instant messaging library
 
 .include		"../../chat/libpurple/Makefile.common"
 
-USE_TOOLS+=		msgfmt intltool
+USE_TOOLS+=		intltool msgfmt msgmerge xgettext
 
 CPPFLAGS.SunOS+=	-D__SunOS
 

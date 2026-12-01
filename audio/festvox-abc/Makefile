@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.26 2012/09/11 23:59:33 asau Exp $
+# $NetBSD: Makefile,v 1.28 2020/12/03 13:43:12 zafer Exp $
 
 DISTNAME=	voice_abc_di-2.0
 PKGNAME=	festvox-abc-2.0
 PKGREVISION=	1
 CATEGORIES=	audio
-MASTER_SITES=	http://distfiles.aydogan.net/audio/
+MASTER_SITES=	https://www.aydogan.net/distfiles/audio/festvox-abc/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://cslu.cse.ogi.edu/tts/
+#HOMEPAGE=	http://cslu.cse.ogi.edu/tts/
 COMMENT=	Mexican Spanish male voice for the festival speech synthesis system
 LICENSE=	no-commercial-use
 

@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.13 2013/10/10 11:09:35 roy Exp $
+# $NetBSD: Makefile,v 1.17 2025/11/17 11:00:42 wiz Exp $
 #
 
 DISTNAME=	ex-040103
@@ -8,7 +8,7 @@ CATEGORIES=	editors
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=ex-vi/files/ex-vi/040103/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ex-vi.sourceforge.net/
+HOMEPAGE=	https://ex-vi.sourceforge.net/
 COMMENT=	Berkeley vi 3.7
 LICENSE=	original-bsd
 
@@ -23,4 +23,4 @@ MAKE_DIRS_PERMS+=	${VARBASE}/tmp/vi.recover ${REAL_ROOT_USER} ${REAL_ROOT_GROUP}
 .include "../../mk/termcap.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"
 
-MAKE_ENV+= TERMLIB=${BUILDLINK_LIBNAME.termcap}
+MAKE_ENV+=	TERMLIB=${BUILDLINK_LIBNAME.termcap}

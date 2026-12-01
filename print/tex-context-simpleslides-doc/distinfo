@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2016/07/17 21:59:32 wiz Exp $
+$NetBSD: distinfo,v 1.5 2023/06/17 10:08:42 markd Exp $
 
-SHA1 (tex-context-simpleslides-34438/context-simpleslides.doc.tar.xz) = 79154cae7d2d1f17fb1cc684165135fddef31fc9
-RMD160 (tex-context-simpleslides-34438/context-simpleslides.doc.tar.xz) = f75877a5d1c5fed6a543031c10998d9ab37bbc1b
-SHA512 (tex-context-simpleslides-34438/context-simpleslides.doc.tar.xz) = 10b838056e923ad83b5b0c6e8098cc7175067e29a1090b764b850ba8a645038f548ef3fd51704748ab242740d3e34cc2ac355b951e866d476bfaf6a6255e9347
-Size (tex-context-simpleslides-34438/context-simpleslides.doc.tar.xz) = 849572 bytes
+BLAKE2s (context-simpleslides.doc.r67070.tar.xz) = 82af6e66407a4c6f75fb0b3f7e2e14713cb45dfca6c6ba8139f7c98864b78f03
+SHA512 (context-simpleslides.doc.r67070.tar.xz) = e7a410ec0d99f945dae91c041b396875a6350aa06333f5a5d2d7aa4c6bb62f926ec53a27a1c95a724ce7b320ddef11d6550b0b92a34c00ac63c7c0da96a35928
+Size (context-simpleslides.doc.r67070.tar.xz) = 849560 bytes

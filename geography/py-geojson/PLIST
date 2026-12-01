@@ -1,9 +1,9 @@
-@comment $NetBSD: PLIST,v 1.4 2016/02/10 13:02:31 kleink Exp $
-${PYSITELIB}/${EGG_INFODIR}/PKG-INFO
-${PYSITELIB}/${EGG_INFODIR}/SOURCES.txt
-${PYSITELIB}/${EGG_INFODIR}/dependency_links.txt
-${PYSITELIB}/${EGG_INFODIR}/requires.txt
-${PYSITELIB}/${EGG_INFODIR}/top_level.txt
+@comment $NetBSD: PLIST,v 1.9 2025/04/16 14:38:57 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE.rst
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
 ${PYSITELIB}/geojson/__init__.py
 ${PYSITELIB}/geojson/__init__.pyc
 ${PYSITELIB}/geojson/__init__.pyo
@@ -16,9 +16,6 @@ ${PYSITELIB}/geojson/base.pyo
 ${PYSITELIB}/geojson/codec.py
 ${PYSITELIB}/geojson/codec.pyc
 ${PYSITELIB}/geojson/codec.pyo
-${PYSITELIB}/geojson/crs.py
-${PYSITELIB}/geojson/crs.pyc
-${PYSITELIB}/geojson/crs.pyo
 ${PYSITELIB}/geojson/examples.py
 ${PYSITELIB}/geojson/examples.pyc
 ${PYSITELIB}/geojson/examples.pyo
@@ -37,6 +34,3 @@ ${PYSITELIB}/geojson/mapping.pyo
 ${PYSITELIB}/geojson/utils.py
 ${PYSITELIB}/geojson/utils.pyc
 ${PYSITELIB}/geojson/utils.pyo
-${PYSITELIB}/geojson/validation.py
-${PYSITELIB}/geojson/validation.pyc
-${PYSITELIB}/geojson/validation.pyo

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2015/11/04 01:17:57 agc Exp $
+$NetBSD: distinfo,v 1.9 2024/10/20 06:26:52 wiz Exp $
 
-SHA1 (Digest-HMAC-1.03.tar.gz) = b3f931032a9a8d9ba42d1c5d4684b06e60e183c7
-RMD160 (Digest-HMAC-1.03.tar.gz) = 76f10c0a4497d1a8c0faf685ed0dd7e3f86e818a
-SHA512 (Digest-HMAC-1.03.tar.gz) = 9863547f8bccdc08e0e3d565b9f0fc3c64cbcc366d92692715a9594e3c02474f7927cb833b5aa0183e7bb757b0ad4d74ea52e481480527a5b1dbcf560b4e4b5b
-Size (Digest-HMAC-1.03.tar.gz) = 7251 bytes
+BLAKE2s (Digest-HMAC-1.05.tar.gz) = df5945dbb74b45a4a591f0b9d125f3477f46c4d2630b40a34c18eda319e20b95
+SHA512 (Digest-HMAC-1.05.tar.gz) = 1ee8b30810aa4cfefd5c7ef2049e846946ca1535683e27cbf2d344719b7d2444e88014f68adda4d19ce65af42a413461fd46a7835aefa4e09907fe345b1cd1ac
+Size (Digest-HMAC-1.05.tar.gz) = 14975 bytes

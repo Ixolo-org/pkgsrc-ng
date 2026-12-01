@@ -1,12 +1,13 @@
-# $NetBSD: Makefile,v 1.17 2016/08/16 00:46:41 wen Exp $
+# $NetBSD: Makefile,v 1.28 2026/07/16 19:06:20 wiz Exp $
 
 DISTNAME=		URI-Find-20160806
 PKGNAME=		p5-${DISTNAME}
+PKGREVISION=		10
 CATEGORIES=		www perl5
 MASTER_SITES=		${MASTER_SITE_PERL_CPAN:=URI/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://search.cpan.org/dist/URI-Find/
+HOMEPAGE=		https://metacpan.org/release/URI-Find
 COMMENT=		Perl5 module to find URIs in arbitrary text
 LICENSE=		${PERL5_LICENSE}
 

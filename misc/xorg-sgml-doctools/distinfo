@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 23:49:55 agc Exp $
+$NetBSD: distinfo,v 1.6 2024/04/07 21:33:19 wiz Exp $
 
-SHA1 (xorg-sgml-doctools-1.11.tar.bz2) = 56acde359072d7ffc6627ffde5e2c698eb415ddc
-RMD160 (xorg-sgml-doctools-1.11.tar.bz2) = badf2647ca7ce68aaf697f47af52a85cc9398d8b
-SHA512 (xorg-sgml-doctools-1.11.tar.bz2) = 64bf561bc7a6855f96d9df8b062860deb3b9967203339ae2fc02404ad29c05272f7ead3aa792b149811ecfc7af786567e0b8a66a2bf112d33ec7385dd1398e7e
-Size (xorg-sgml-doctools-1.11.tar.bz2) = 120356 bytes
+BLAKE2s (xorg-sgml-doctools-1.12.1.tar.xz) = 8f647df85e95bb0663a433e919560789193c654e486df60e1cafbd4a20c7f7aa
+SHA512 (xorg-sgml-doctools-1.12.1.tar.xz) = 82a202a97da4d705d70e3a1865c5cc47f1007d32a239513f52e6e63912ce0363fbeafabbec36ad008d3f7df15f03c27a4f004e9b1da93eed0f7e5b3f27f7c4cf
+Size (xorg-sgml-doctools-1.12.1.tar.xz) = 107832 bytes

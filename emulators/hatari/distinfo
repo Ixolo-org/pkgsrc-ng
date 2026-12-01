@@ -1,8 +1,7 @@
-$NetBSD: distinfo,v 1.21 2016/04/21 11:31:22 jperkin Exp $
+$NetBSD: distinfo,v 1.29 2026/02/23 13:23:05 adam Exp $
 
-SHA1 (hatari-1.9.0.tar.bz2) = a4d4613704573ea4c9f6efc7b10ce0304cc0d514
-RMD160 (hatari-1.9.0.tar.bz2) = 0bc9bd21a81211ebf293911d9aaa5e9cb84c0400
-SHA512 (hatari-1.9.0.tar.bz2) = 916138aecbb105729def2f4338415f248f556293e948ac91b2806f743f186d008684299f73ff49a71330ca7a170d5172b0e4c821b55d9d915054529df34d206e
-Size (hatari-1.9.0.tar.bz2) = 2379016 bytes
-SHA1 (patch-aa) = 870a2855a0fc74e22d6222c4df74fcaf21692c75
-SHA1 (patch-ab) = c030a27ce9dcf69190adec80923f23ec8d8ee874
+BLAKE2s (hatari-v2.6.1.tar.bz2) = eeedb5cba6895eabadc8aab9889a67066e2ff5136c931838fcbc201765d5c6c9
+SHA512 (hatari-v2.6.1.tar.bz2) = c025334e32b84431dff96761876f5f078a7f175e22181e9357c17bb3871aa0d7626495bb1ad4fa0c6d94d22b5d045df5fcd99d5cdb089c911ce77a4f42a6448c
+Size (hatari-v2.6.1.tar.bz2) = 2128063 bytes
+SHA1 (patch-CMakeLists.txt) = ea8add332df88cbcf830c3cb16fc3c7076527f85
+SHA1 (patch-src_cpu_fpp__native.c) = 065c67d7c018cc1d1161b0a7d131e8bf66f74d8b

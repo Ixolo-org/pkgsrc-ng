@@ -1,21 +1,21 @@
-# $NetBSD: Makefile,v 1.2 2016/06/09 06:23:39 wiz Exp $
+# $NetBSD: Makefile,v 1.7 2021/02/28 16:12:52 taca Exp $
 #
 
-GITHUB_TAG=	v0.1
 DISTNAME=	${GITHUB_TAG}
-PKGNAME=	${RUBY_PKGPREFIX}-redmine-flatly-light-theme-${DISTNAME:S/v//1}
-GITHUB_PROJECT=	flatly_light_redmine
+PKGNAME=	${RUBY_PKGPREFIX}-redmine${RM_VER}-flatly-light-theme-${DISTNAME:S/v//1}
 MASTER_SITES=	${MASTER_SITE_GITHUB:=Nitrino/}
+GITHUB_PROJECT=	flatly_light_redmine
+GITHUB_TAG=	v0.2.4
 DIST_SUBDIR=	ruby-redmine-flatly-light-theme
 
-MAINTAINER=	rodent@NetBSD.org
+MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	https://github.com/Nitrino/flatly_light_redmine
 COMMENT=	Flatly light theme for Redmine
 LICENSE=	mit
 
 .include "../../meta-pkgs/ruby-redmine-themes/Makefile.common"
 
-FLATLY_LIGHT_DIR=	${REDMINE_THEMEDIR}/flatly_light_redmine
+FLATLY_LIGHT_DIR=	${RM_THEMEDIR}/flatly_light_redmine
 
 INSTALLATION_DIRS+=	${FLATLY_LIGHT_DIR}/fonts ${FLATLY_LIGHT_DIR}/images
 INSTALLATION_DIRS+=	${FLATLY_LIGHT_DIR}/javascripts

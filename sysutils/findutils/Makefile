@@ -1,27 +1,26 @@
-# $NetBSD: Makefile,v 1.37 2016/05/02 05:18:47 richard Exp $
+# $NetBSD: Makefile,v 1.41 2022/02/17 15:42:00 wiz Exp $
 
-DISTNAME=	findutils-4.6.0
-PKGREVISION=	1
+DISTNAME=	findutils-4.9.0
 CATEGORIES=	sysutils
 MASTER_SITES=	${MASTER_SITE_GNU:=findutils/}
+EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	bouyer@NetBSD.org
-HOMEPAGE=	http://www.gnu.org/software/findutils/findutils.html
-COMMENT=	The GNU find, locate, updatedb, and xargs utilities
+HOMEPAGE=	https://www.gnu.org/software/findutils/findutils.html
+COMMENT=	find, locate, updatedb, and xargs utilities
 LICENSE=	gnu-gpl-v3 # or later
 
 GNU_CONFIGURE=		yes
 INFO_FILES=		yes
 USE_PKGLOCALEDIR=	yes
-USE_TOOLS+=		gmake bison	# we patch a .y file, so needs bison
+USE_TOOLS+=		gmake
 
 LDFLAGS.IRIX+=		-lgen
 
 CONFIGURE_ARGS+=	--program-prefix=g
+CONFIGURE_ARGS+=	--localstatedir=/var/run
 
 AUTO_MKDIRS=		yes
-
-.include "../../mk/bsd.prefs.mk"
 
 post-install:
 .for f in find locate updatedb xargs

@@ -1,16 +1,23 @@
-# $NetBSD: Makefile,v 1.8 2016/08/14 02:13:49 mef Exp $
-#
+# $NetBSD: Makefile,v 1.16 2025/11/13 01:33:54 mef Exp $
 
 DISTNAME=		sysmon-0.93
+PKGREVISION=		3
 CATEGORIES=		net
 MASTER_SITES=		ftp://puck.nether.net/pub/jared/
 
-MAINTAINER=		pettai@NetBSD.org
-HOMEPAGE=		http://www.sysmon.org/
+MAINTAINER=		pkgsrc-users@NetBSD.org
+#HOMEPAGE=		http://www.sysmon.org/
 COMMENT=		Small and fast network monitoring tool
 LICENSE=		gnu-gpl-v2
 
 GNU_CONFIGURE=		yes
+
+# loadconfig.c: In function 'loadconfig':
+# loadconfig.c:843:9: error: implicit declaration of function 'sysmon_conf_yylex' [-Wimplicit-function-declaration]
+#   843 |         sysmon_conf_yylex();
+#       |         ^~~~~~~~~~~~~~~~~
+
+CFLAGS+=		-Wno-implicit-function-declaration
 
 BUILD_DEFS+=		IPV6_READY
 
@@ -22,13 +29,13 @@ SMDOC=			${PREFIX}/share/doc/sysmon
 CONF_FILES=		${EGDIR}/sysmon.conf.dist \
 			${PKG_SYSCONFDIR}/sysmon.conf
 
-SUBST_CLASSES+=         paths
-SUBST_FILES.paths=      ${WRKSRC}/autoconf/Makefile.in
-SUBST_STAGE.paths=      post-patch
-SUBST_SED.paths=        -e 's,@destdir@,${DESTDIR},g'
+SUBST_CLASSES+=		paths
+SUBST_FILES.paths=	autoconf/Makefile.in
+SUBST_STAGE.paths=	pre-configure
+SUBST_SED.paths=	-e 's,@destdir@,${DESTDIR},g'
 
-INSTALLATION_DIRS=      share/examples/sysmon
-INSTALLATION_DIRS+=     share/doc/sysmon bin ${PKGMANDIR}/man5 ${PKGMANDIR}/man8
+INSTALLATION_DIRS=	share/examples/sysmon
+INSTALLATION_DIRS+=	share/doc/sysmon bin ${PKGMANDIR}/man5 ${PKGMANDIR}/man8
 
 post-install:
 	${INSTALL_DATA} ${WRKSRC}/examples/sysmon.conf.dist ${DESTDIR}${EGDIR}/sysmon.conf.dist

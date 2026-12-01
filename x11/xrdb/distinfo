@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.8 2015/11/04 03:29:11 agc Exp $
+$NetBSD: distinfo,v 1.15 2026/07/10 16:06:18 wiz Exp $
 
-SHA1 (xrdb-1.1.0.tar.bz2) = b95ae53b767ee7b56baa55fc78eb9c0b9e5ccd29
-RMD160 (xrdb-1.1.0.tar.bz2) = e4464ffdf7decb6f7845929b801e0b84b19ffb57
-SHA512 (xrdb-1.1.0.tar.bz2) = 8e2a177653d5aa895c71ed3640e0f1dd9fe8bf5cd6f0c6ff7e372394a2a41c3aa2286905fd9c69e3d140024d235b81a1f32b5d4012b1ac5ac1ed945599dee407
-Size (xrdb-1.1.0.tar.bz2) = 138035 bytes
+BLAKE2s (xrdb-1.2.3.tar.xz) = d23cae7a711f17cb05d80548e208d2b104e661f1dd0caad42d29b243f1f835ad
+SHA512 (xrdb-1.2.3.tar.xz) = 4dbbfd38afc9c795de3671a37e377247dc598b9c1352f6f07158fb716437f0465fb5db4eee22d74ebee93dff4a3ef1c1e4268f333cea0d8f02d1fa10104ac748
+Size (xrdb-1.2.3.tar.xz) = 144084 bytes

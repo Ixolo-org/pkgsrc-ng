@@ -1,10 +1,9 @@
-$NetBSD: distinfo,v 1.2 2015/11/07 13:30:21 adam Exp $
+$NetBSD: distinfo,v 1.12 2025/09/14 10:28:59 adam Exp $
 
-SHA1 (fs-uae-2.6.2.tar.gz) = d997924b12bd4e4b95a860da8a13bf59b806c42a
-RMD160 (fs-uae-2.6.2.tar.gz) = 4d4af938177eb589e21c99bf91de5f265959206c
-SHA512 (fs-uae-2.6.2.tar.gz) = 94ead53f0e15cf3917c3b914fa4e611d5b38e9be8d149bff442c564140ce2d3b43f0447e82bb243c9443cd52491825955b4e3decb12b61e7ca91fd426bd5290a
-Size (fs-uae-2.6.2.tar.gz) = 4573533 bytes
-SHA1 (patch-configure) = c0db0d05dae3918d624f3af86b386f63db2ff200
-SHA1 (patch-libfsemu_src_emu_audio__openal.c) = ef59599314071eb07ead34e2b78b4b66414195db
+BLAKE2s (fs-uae-3.2.35.tar.xz) = c4355f25bf8c6b6da042cc56be3122ed8ce229f988f6dbc12964f4798d2028a9
+SHA512 (fs-uae-3.2.35.tar.xz) = 719c2a528acbc4f66baaf52eda25ca6923194dbe57a5c8ab860f9eba01ab8bc7a165396ed78ff2960c3678dea2e81da2d625dd604a52be60434a250940f2c6f0
+Size (fs-uae-3.2.35.tar.xz) = 3620972 bytes
+SHA1 (patch-configure) = 9e94af2c55c68b06567bc321b185a1584a318f49
+SHA1 (patch-configure.ac) = eeb15f5e607375dc665f5d3025f69477df1618c2
 SHA1 (patch-manymouse_x11__xinput2.c) = 9b2891d1ce62affb694ac11b2386115799ed6fa9
 SHA1 (patch-src_od-fs_bsdsocket__posix.cpp) = 78ecdd2efe903fdebfb0e144a4fc775296b73048

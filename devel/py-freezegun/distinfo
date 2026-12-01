@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2016/08/02 23:13:51 wiz Exp $
+$NetBSD: distinfo,v 1.22 2025/08/10 08:14:08 adam Exp $
 
-SHA1 (freezegun-0.3.7.tar.gz) = e48810ee031f742569c131ab8372ddbd6e44ebc8
-RMD160 (freezegun-0.3.7.tar.gz) = a0d9a4b10f6948098f34c3da0dbe226f1e38ee2e
-SHA512 (freezegun-0.3.7.tar.gz) = 763054729bf44d2080b7b64dd8626370e98d1412f1477123b68a06dff12e64584d38c1d86fedc639db988d84f8f77ee2f5ab4d2f81eef8457778cdd2799648ce
-Size (freezegun-0.3.7.tar.gz) = 15771 bytes
+BLAKE2s (freezegun-1.5.5.tar.gz) = 7adba8197fdfb589089385418c9540fd7b3a7b56189b86f30d213a41c5fc7a24
+SHA512 (freezegun-1.5.5.tar.gz) = 6c36604f2b314bd004fb3d1365998ec2e9ae2703117e15fbc14639a389e4713d3082d4b30507695588579982f22c237722e16362b1cdf848c22bd8834dbbdd92
+Size (freezegun-1.5.5.tar.gz) = 35914 bytes

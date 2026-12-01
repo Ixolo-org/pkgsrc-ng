@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2015/11/04 03:28:58 agc Exp $
+$NetBSD: distinfo,v 1.9 2022/10/18 22:07:05 wiz Exp $
 
-SHA1 (xcb-util-image-0.4.0.tar.bz2) = c9c9361781911a47b28f74fc6ebe0abd1273fae4
-RMD160 (xcb-util-image-0.4.0.tar.bz2) = 7f36f7aae35194866d36b064061ed6c8abd8cf50
-SHA512 (xcb-util-image-0.4.0.tar.bz2) = 9b7202c054e1160f9ca97a86be1210d9fb47f2119f89ca85f15f20909cca884bfe0cb88e3e71c75b65e1a0a72b980066ccac810e41a91db895c74dde77440d4f
-Size (xcb-util-image-0.4.0.tar.bz2) = 327891 bytes
+BLAKE2s (xcb-util-image-0.4.1.tar.xz) = e35593ecc0094441126afdeabbdf49d6033c2a4e2512edb42b48eabfe9f8eae8
+SHA512 (xcb-util-image-0.4.1.tar.xz) = 9b47ba38b91196d76541b6ccabeaf291d3b91036f15422909cd6a79b3fd1a9786d5b1728e411bc41cfdf3d60a253485f4ef7c65ffa6ae646fa93439ec782746e
+Size (xcb-util-image-0.4.1.tar.xz) = 289016 bytes

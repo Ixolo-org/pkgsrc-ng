@@ -1,23 +1,16 @@
-# $NetBSD: Makefile,v 1.3 2016/07/09 13:03:47 wiz Exp $
+# $NetBSD: Makefile,v 1.24 2026/09/02 19:02:00 wiz Exp $
 
-DISTNAME=	unicorn-0.9
-CATEGORIES=	emulators
-MASTER_SITES=	${MASTER_SITE_GITHUB:=unicorn-engine/}
+PKGREVISION= 2
+.include "Makefile.common"
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.unicorn-engine.org/
 COMMENT=	CPU emulator engine framework based on QEMU
 LICENSE=	gnu-gpl-v2
 
-USE_TOOLS+=	gmake pkg-config
+USE_LANGUAGES=	c c++
 
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # as of 0.9
+CMAKE_CONFIGURE_ARGS.SunOS+=	-DCMAKE_AR=${PREFIX}/gnu/bin/ar
 
-.include "../../lang/python/application.mk"
-
-MAKE_ENV+=	UNICORN_QEMU_FLAGS=--python=${PYTHONBIN:Q}
-
-ALL_ENV+=	USE_GENERIC_LIBDATADIR=yes
-
+.include "../../devel/cmake/build.mk"
 .include "../../devel/glib2/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

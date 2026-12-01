@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2016/09/17 14:13:57 mef Exp $
+$NetBSD: distinfo,v 1.24 2025/08/10 07:13:14 wen Exp $
 
-SHA1 (MetaCPAN-Client-1.025000.tar.gz) = f7ba93a7daede10cecacead9577840b34365f3b2
-RMD160 (MetaCPAN-Client-1.025000.tar.gz) = 88fa18a39b1c179b45389ba988726cca165ff4e3
-SHA512 (MetaCPAN-Client-1.025000.tar.gz) = 431c80b2ff5edf4b5760d9a380f175dab899de27d62c8705c8b1945ec72deaebe7d3512461d18a193578d32b1ce189ac6f22c1972326a90f65ee2d4d221d7bf4
-Size (MetaCPAN-Client-1.025000.tar.gz) = 33079 bytes
+BLAKE2s (MetaCPAN-Client-2.033000.tar.gz) = 3c4eb8052ff10719f1f4cf2b54fbdd38a41cd091f3e29a8aa13dbedc956cd7f9
+SHA512 (MetaCPAN-Client-2.033000.tar.gz) = 5208ee50e2933cdd52b2148eb6452053b1d1086d16989d5e4e5ff4d566bf6026c6429f9cfcbf16abb1656b9c5e1550c221531b45ae817ac46279abbf937e0323
+Size (MetaCPAN-Client-2.033000.tar.gz) = 54598 bytes

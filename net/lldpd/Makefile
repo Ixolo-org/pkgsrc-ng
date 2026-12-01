@@ -1,60 +1,78 @@
-# $NetBSD: Makefile,v 1.17 2016/06/08 19:24:07 wiz Exp $
+# $NetBSD: Makefile,v 1.58 2026/07/16 19:04:21 wiz Exp $
 
-DISTNAME=		lldpd-0.7.15
-PKGREVISION=		3
+DISTNAME=		lldpd-1.0.21
+PKGREVISION=		1
 CATEGORIES=		net
-MASTER_SITES=		http://media.luffy.cx/files/lldpd/
+MASTER_SITES=		https://media.luffy.cx/files/lldpd/
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://vincentbernat.github.com/lldpd/
+HOMEPAGE=		https://lldpd.github.io/
 COMMENT=		802.1ab (LLDP) implementation
 LICENSE=		isc
-# `lldpcli` will be linked to GNU Readline (which is GPL licensed)
-# if available. To avoid this, use `--without-readline` as a configure
-# option.
 
-# interfaces-bsd.c:45:34: error: net/agr/if_agrioctl.h: No such file or directory
-NOT_FOR_PLATFORM=	NetBSD-5*-*
-USE_LIBTOOL=		yes
-USE_LANGUAGES=		c c++
 USE_TOOLS+=		pkg-config
+
 GNU_CONFIGURE=		yes
-CONFIGURE_ARGS+=	--with-privsep-chroot=${PKG_HOME._lldpd}
+USE_LIBTOOL=		yes
+USE_LANGUAGES=		c
+
+CONFIGURE_ARGS+=	--with-privsep-chroot=${LLDPD_HOME}
+# Let pkgsrc handle security features.
+CONFIGURE_ARGS+=	--disable-hardening
+CONFIGURE_ARGS+=	--with-embedded-libevent=no
+CONFIGURE_ARGS+=	--with-readline
+CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR}
 # run/lldpd.socket is created under this directory
 # (the default is ${PRERIX}/var, changed since 0.7.9)
-CONFIGURE_ARGS+=       --localstatedir=${VARBASE}
+CONFIGURE_ARGS+=	--localstatedir=${VARBASE}
+
 BUILD_DEFS+=		VARBASE
 
-CONF_FILES=		${EXAMPLE_DIR}/README.conf etc/lldpd.d/README.conf
-CONF_FILES+=		${EXAMPLE_DIR}/lldpcli.bash-completion \
-	         etc/bash_completion.d/lldpcli.bash-completion
-EXAMPLE_DIR=		${PREFIX}/share/${PKGBASE}/conf
-
-#  CCLD     lldpd
-#  ld: cannot find -lperl
-LDFLAGS+=		-L${PREFIX}/${PERL5_SUB_INSTALLARCHLIB}/CORE
+EGDIR=			share/examples/${PKGBASE}
+CONF_FILES=		${EGDIR}/lldpd.conf ${PKG_SYSCONFDIR}/lldpd.conf
 
 RCD_SCRIPTS=		lldpd
-PKG_GROUPS=		_lldpd
-PKG_USERS=		_lldpd:_lldpd
-PKG_HOME._lldpd=	${VARBASE}/chroot/lldpd
 
-OWN_DIRS=		${VARBASE}/chroot/lldpd
-AUTO_MKDIRS=		yes
+LLDPD_USER?=		_lldpd
+LLDPD_GROUP?=		_lldpd
+LLDPD_HOME=		${VARBASE}/chroot/lldpd
+
+PKG_GROUPS_VARS+=	LLDPD_GROUP
+PKG_USERS_VARS+=	LLDPD_USER
+
+PKG_GROUPS=		${LLDPD_GROUP}
+PKG_USERS=		${LLDPD_USER}:${LLDPD_GROUP}
+PKG_HOME.${LLDPD_USER}=	${LLDPD_HOME}
+
+SUBST_CLASSES+=		files
+SUBST_STAGE.files=	pre-configure
+SUBST_FILES.files=	../lldpd.conf
+SUBST_VARS.files=	PKG_SYSCONFDIR
+SUBST_MESSAGE.files=	Fixing default configuration file.
+
+INSTALLATION_DIRS+=	sbin include lib
+INSTALLATION_DIRS+=	${PKGMANDIR}/man5 ${PKGMANDIR}/man8
+INSTALLATION_DIRS+=	${EGDIR} share/doc
+INSTALLATION_DIRS+=	share/bash-completion/completions
+INSTALLATION_DIRS+=	share/zsh/site-functions
+
+# Ownership and permission conflict with useradd?
+#OWN_DIRS+=		${LLDPD_HOME}
+
 TEST_TARGET=		check
-
-INSTALLATION_DIRS+=	sbin ${PKGMANDIR}/man5 ${PKGMANDIR}/man8
-INSTALLATION_DIRS+=	share/${PKGBASE}/conf
 
 .include "options.mk"
 
+post-patch:
+	${CP} ${PKGDIR}/files/lldpd.conf ${WRKDIR}
+
 post-install:
-.for i in etc/lldpd.d/README.conf etc/bash_completion.d/lldpcli.bash-completion
-	 ${MV} ${DESTDIR}${PREFIX}/${i} ${DESTDIR}${EXAMPLE_DIR}
-.endfor
+	${RM} -r ${DESTDIR}${PKG_SYSCONFDIR}/lldpd.d
+	${INSTALL_DATA} ${WRKDIR}/lldpd.conf \
+		${DESTDIR}${PREFIX}/${EGDIR}/lldpd.conf
+
 
 BUILDLINK_API_DEPENDS.libevent+=	libevent>=2.0.5
 .include "../../devel/libevent/buildlink3.mk"
-.include "../../mk/readline.buildlink3.mk"
-
+.include "../../devel/editline/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

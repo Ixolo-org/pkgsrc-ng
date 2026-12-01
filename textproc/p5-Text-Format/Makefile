@@ -1,13 +1,14 @@
-# $NetBSD: Makefile,v 1.24 2016/09/17 11:24:12 mef Exp $
+# $NetBSD: Makefile,v 1.37 2026/07/16 19:05:15 wiz Exp $
 #
 
-DISTNAME=	Text-Format-0.60
+DISTNAME=	Text-Format-0.62
 PKGNAME=	p5-${DISTNAME}
+PKGREVISION=	6
 CATEGORIES=	textproc perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Text/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Text-Format/
+HOMEPAGE=	https://metacpan.org/release/Text-Format
 COMMENT=	Provide perl5 formatting functions on plain text
 LICENSE=	${PERL5_LICENSE}
 

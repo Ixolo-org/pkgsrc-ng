@@ -1,6 +1,6 @@
-$NetBSD: distinfo,v 1.5 2016/09/27 21:26:05 maya Exp $
+$NetBSD: distinfo,v 1.15 2025/05/13 13:17:05 schmonz Exp $
 
-SHA1 (libressl-2.3.8.tar.gz) = cc2d55b5011855db6a603a180c43eb51bb370245
-RMD160 (libressl-2.3.8.tar.gz) = f9d50018270366f3979b7f481cb166b9e65de3c6
-SHA512 (libressl-2.3.8.tar.gz) = 5cd99e740894afffa6803087dde4e4207e035bf6f440904fcd4439ca1f63f22bdfe367423b2e95264bef06d1a0f929526d90e623864d0f7e99250a4f825bf282
-Size (libressl-2.3.8.tar.gz) = 3013999 bytes
+BLAKE2s (libressl-4.1.0.tar.gz) = 1378a731a5a647ba8d6e2d33987762d1ec6cc3c548860dc1456070975ba0f34e
+SHA512 (libressl-4.1.0.tar.gz) = ee2cdcd2c0c68cf86e63d83af4d08f82433adeae3ea9d42928d564e18bd7f2d73cbe8fa925993fb532d01fb22fd82c185bf9a512fbdad629fa10b1fff79f2d99
+Size (libressl-4.1.0.tar.gz) = 9198928 bytes
+SHA1 (patch-configure) = ea5d34736afbb126254e7cbb4b44915b1484b4c9

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2015/11/04 01:02:04 agc Exp $
+$NetBSD: distinfo,v 1.11 2025/05/09 23:53:40 markd Exp $
 
-SHA1 (tex-enumitem-24146/enumitem.tar.xz) = 0d2ae8043ad3c10c9e642c8541ca68dcb282c2f5
-RMD160 (tex-enumitem-24146/enumitem.tar.xz) = 7828143926aa34332ad7c98b04c660dc216f1b1e
-SHA512 (tex-enumitem-24146/enumitem.tar.xz) = a01ece13c2a8d26a4172ced7d916bc5eea801d37385e8192f7f705d3fb6d217a04730c298e57346662d77158e0184a503785df7cca894194074baac5adf3dc7b
-Size (tex-enumitem-24146/enumitem.tar.xz) = 11348 bytes
+BLAKE2s (enumitem.r73750.tar.xz) = dfd6a8910699c925e95cc5af906bc97aaaf20f0bf52428fe701cb323be1e6661
+SHA512 (enumitem.r73750.tar.xz) = 7a6fbf4a231a9041c241ad1113e905c4aa9307e42b0bae59ef6692b6d3d6c0638cb7336c6939e66bc82e58f7f4cea9910d0d54fcef344cea62bef3661d305f72
+Size (enumitem.r73750.tar.xz) = 13800 bytes

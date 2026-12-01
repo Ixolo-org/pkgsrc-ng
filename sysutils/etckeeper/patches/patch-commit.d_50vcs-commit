@@ -1,0 +1,33 @@
+$NetBSD: patch-commit.d_50vcs-commit,v 1.5 2024/06/08 19:12:33 schmonz Exp $
+
+Test more carefully for a possibly missing binary. From Nathan Arthur in
+private mail.
+
+Test more portably (given the perl:run dependency) for tty permissions.
+
+--- commit.d/50vcs-commit.orig	2023-11-28 18:09:38.000000000 +0000
++++ commit.d/50vcs-commit
+@@ -31,9 +31,11 @@ fi
+ 
+ hostname=`hostname 2>/dev/null || cat /etc/hostname`
+ hostname="${hostname%%.*}"
+-dnsdomainname=`dnsdomainname 2>/dev/null || true`
+-if [ -n "$dnsdomainname" ]; then
+-	hostname="$hostname.$dnsdomainname"
++if command -v dnsdomainname >/dev/null; then
++	dnsdomainname=`dnsdomainname 2>/dev/null || true`
++	if [ -n "$dnsdomainname" ]; then
++		hostname="$hostname.$dnsdomainname"
++	fi
+ fi
+ 
+ ORIG_USER=$USER
+@@ -44,7 +46,7 @@ else
+ 	# try to check tty ownership, in case user su'd to root
+ 	TTY="$(tty 2>/dev/null || true)"
+ 	if [ -n "$TTY" ] && [ -c "$TTY" ]; then
+-		USER="$(find "$TTY" -printf "%u")"
++		USER="$(@PERL5@ -MFile::stat -E "my \$st = stat(qq{$TTY}); say( (getpwuid(\$st->uid))[0] )")"
+ 	fi
+ fi
+ 

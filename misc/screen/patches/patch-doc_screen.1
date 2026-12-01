@@ -1,0 +1,48 @@
+$NetBSD: patch-doc_screen.1,v 1.1 2025/01/09 20:07:03 ktnb Exp $
+
+Update the man page with pkgsrc paths
+
+--- doc/screen.1.orig	2025-01-09 02:42:26.792251218 +0000
++++ doc/screen.1
+@@ -767,7 +767,7 @@ _
+ 
+ .SH CUSTOMIZATION
+ The \*Qsocket directory\*U defaults either to $HOME/.screen or simply to
+-/tmp/screens or preferably to /usr/local/screens chosen at compile-time. If
++/tmp/screens. This is chosen at compile-time. If
+ .I screen
+ is installed setuid-root, then the administrator
+ should compile
+@@ -780,7 +780,7 @@ in the environment variable $SCREENDIR.
+ When
+ .I screen
+ is invoked, it executes initialization commands from the files
+-\*Q/usr/local/etc/screenrc\*U and
++\*Q@PKG_SYSCONFDIR@/screenrc\*U and
+ \*Q.screenrc\*U in the user's home directory. These are the \*Qprogrammer's
+ defaults\*U that can be overridden in the following ways: for the
+ global screenrc file 
+@@ -5194,12 +5194,12 @@ Examples in the 
+ .I screen
+ distribution package for private and global initialization files.
+ .IP $SYSSCREENRC
+-.IP /usr/local/etc/screenrc
++.IP @PKG_SYSCONFDIR@/screenrc
+ .I screen
+ initialization commands
+ .IP $SCREENRC
+ .IP $HOME/.screenrc
+-Read in after /usr/local/etc/screenrc
++Read in after @PKG_SYSCONFDIR@/screenrc
+ .IP $SCREENDIR/S\-<login>
+ .IP $HOME/.screen
+ Socket directories (default)
+@@ -5216,7 +5216,7 @@ or
+ Screen images created by the hardcopy function
+ .IP screenlog.[0-9]
+ Output log files created by the log function
+-.IP /usr/lib/terminfo/?/*
++.IP @PREFIX@/lib/terminfo/?/*
+ or
+ .IP /etc/termcap
+ Terminal capability databases

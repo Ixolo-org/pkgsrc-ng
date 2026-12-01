@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2026/04/03 05:52:53 markd Exp $
+
+BLAKE2s (context-legacy.r78526.tar.xz) = f9edb7e52726dda991aa38a83f2ee13681632475a1953561642819fb0c4cf6a6
+SHA512 (context-legacy.r78526.tar.xz) = 3ce4a382823c0bace7f9930a0043837f792cc1a2a4d670adb7d4ce0930a6160deb708caf59cf3b0c380cca20842fb3f029a4de95d23d7b59bac90cd39d4d52fa
+Size (context-legacy.r78526.tar.xz) = 2523516 bytes

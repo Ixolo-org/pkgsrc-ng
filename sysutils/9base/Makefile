@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.18 2013/12/10 14:11:32 jperkin Exp $
-#
+# $NetBSD: Makefile,v 1.22 2022/09/24 08:27:52 nia Exp $
 
 DISTNAME=	9base-6
-PKGREVISION=	2
 PKGNAME=	9base-20100604
+PKGREVISION=	3
 CATEGORIES=	sysutils shells
 MASTER_SITES=	http://dl.suckless.org/tools/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://tools.suckless.org/9base
+HOMEPAGE=	https://tools.suckless.org/9base
 COMMENT=	Port of various original plan9 tools
 #LICENSE=	lucent-public-v1.02 AND mit
 
@@ -18,24 +17,11 @@ CONFLICTS=		rc-[0-9]*
 
 PKG_SHELL=		bin/rc
 
-.include "../../mk/bsd.prefs.mk"
+# commits utter sins with sprintf() macros; glhf
+FORTIFY_SUPPORTED=	no
 
-# Darwin doesn't support static link.
-# See http://developer.apple.com/library/mac/#qa/qa1118/_index.html
-.if ${OPSYS} == "Darwin"
-BUILDLINK_TRANSFORM+=	rm:-static
-.elif ${OPSYS} == "SunOS"
-BUILDLINK_TRANSFORM+=	rm:-static
-CFLAGS+=	-DPLAN9PORT
-LDFLAGS+=	-lsocket -lnsl
-.else
-LDFLAGS+= -static
-.endif
-
-#XXX see http://gnats.netbsd.org/43228
-.if !empty(MACHINE_PLATFORM:MNetBSD-5.[0-8]*)
-BUILDLINK_TRANSFORM+=	rm:-static
-.endif
+CFLAGS.SunOS+=		-DPLAN9PORT
+LDFLAGS.SunOS+=		-lsocket -lnsl
 
 PREFIX9P=	${PREFIX}/9base
 

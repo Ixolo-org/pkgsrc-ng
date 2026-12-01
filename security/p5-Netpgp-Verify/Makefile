@@ -1,6 +1,7 @@
-# $NetBSD: Makefile,v 1.2 2016/09/19 18:17:57 agc Exp $
+# $NetBSD: Makefile,v 1.12 2026/07/16 19:04:50 wiz Exp $
 
 DISTNAME=	p5-Netpgp-Verify-20160814
+PKGREVISION=	10
 CATEGORIES=	security perl5
 MASTER_SITES=	https://agc.ac/src/
 

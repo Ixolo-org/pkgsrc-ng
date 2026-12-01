@@ -1,21 +1,24 @@
-# $NetBSD: Makefile,v 1.8 2016/06/08 19:22:21 wiz Exp $
+# $NetBSD: Makefile,v 1.34 2026/07/24 02:50:37 wen Exp $
 
-DISTNAME=	Sereal-Encoder-3.014
+DISTNAME=	Sereal-Encoder-5.009
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	1
-CATEGORIES=	security perl5 converters
+CATEGORIES=	converters security perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../CPAN/authors/id/Y/YV/YVES/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Sereal-Encoder/
+HOMEPAGE=	https://metacpan.org/release/Sereal-Encoder
 COMMENT=	Perl5 module for fast, compact, powerful binary serialization
 LICENSE=	${PERL5_LICENSE}
 
-BUILD_DEPENDS+=	p5-Test-LongString-[0-9]*:../../devel/p5-Test-LongString
-BUILD_DEPENDS+=	p5-Test-Warn-[0-9]*:../../devel/p5-Test-Warn
-BUILD_DEPENDS+=	p5-Sereal-Decoder>=2.03:../../converters/p5-Sereal-Decoder
+TOOL_DEPENDS+=	p5-Test-Deep-[0-9]*:../../devel/p5-Test-Deep
+TOOL_DEPENDS+=	p5-Test-LongString-[0-9]*:../../devel/p5-Test-LongString
+TOOL_DEPENDS+=	p5-Test-Warn-[0-9]*:../../devel/p5-Test-Warn
+TOOL_DEPENDS+=	p5-Sereal-Decoder>=4.002:../../converters/p5-Sereal-Decoder
 
 PERL5_PACKLIST=		auto/Sereal/Encoder/.packlist
+
+# dependency problem in 4.002 with zstd/
+MAKE_JOBS_SAFE=		no
 
 .include "../../lang/perl5/module.mk"
 .include "../../mk/bsd.pkg.mk"

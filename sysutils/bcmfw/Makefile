@@ -1,22 +1,28 @@
-# $NetBSD: Makefile,v 1.10 2016/02/17 10:58:19 plunky Exp $
+# $NetBSD: Makefile,v 1.15 2020/04/26 11:47:53 plunky Exp $
 
-DISTNAME=		bcmfw-2.0
+DISTNAME=		bcmfw-2.3
+PKGREVISION=		1
 CATEGORIES=		sysutils
-MASTER_SITES=		http://www.NetBSD.org/~plunky/
-DISTFILES=		${DISTNAME}.tar.gz		\
-			bluez-firmware-1.2.tar.gz
+MASTER_SITES=		https://github.com/plunky/bcmfw/archive/
+DIST_SUBDIR=		${PKGNAME_NOREV}
+DISTFILES=		v${PKGVERSION_NOREV}.tar.gz
+DISTFILES+=		bluez-firmware-1.2.tar.gz
 SITES.bluez-firmware-1.2.tar.gz= \
 			http://bluez.sourceforge.net/download/
 
 MAINTAINER=		plunky@NetBSD.org
+HOMEPAGE=		https://github.com/plunky/bcmfw
 COMMENT=		Broadcom Bluetooth Firmware Loader
 LICENSE=		bcmfw-license
+
+EXTRACT_USING=		bsdtar
 
 RESTRICTED=		No clear permission to redistribute firmware
 NO_BIN_ON_CDROM=	${RESTRICTED}
 NO_BIN_ON_FTP=		${RESTRICTED}
 
-ONLY_FOR_PLATFORM=	NetBSD-[4-9].*-*
+# this only works on NetBSD
+ONLY_FOR_PLATFORM=	NetBSD-*
 
 RCD_SCRIPTS+=		bcmfw
 
@@ -28,8 +34,8 @@ PLIST_SUBST+=		FIRMWARE_DIR=${FIRMWARE_DIR}
 
 SUBST_CLASSES+=		dir
 SUBST_FILES.dir=	bcmfw.8
-SUBST_SED.dir=		-e 's,/libdata/bcmfw,${PREFIX}/${FIRMWARE_DIR}&,'
-SUBST_STAGE.dir=	post-patch
+SUBST_SED.dir=		-e 's,/libdata/bcmfw,${PREFIX}/${FIRMWARE_DIR},'
+SUBST_STAGE.dir=	pre-configure
 SUBST_MESSAGE.dir=	Fixing path to firmware directory.
 
 USE_BSD_MAKEFILE=	yes

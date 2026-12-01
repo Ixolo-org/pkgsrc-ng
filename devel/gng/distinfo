@@ -1,0 +1,6 @@
+$NetBSD: distinfo,v 1.4 2024/08/19 21:46:53 schmonz Exp $
+
+BLAKE2s (gng-1.0.5.tar.gz) = b12226b7b4f407bf25955f0d20dbe473bcec951ca9b80360570f3b706630693f
+SHA512 (gng-1.0.5.tar.gz) = fe099a91c15f6a7d68e2ab2ac7814d2fa8bdc4f4416a30bff77efc176bfe27f50dbb962d181f8a537fad0d9cbe5507eb5a20246ce239ee0b94a8336e0d07fa1a
+Size (gng-1.0.5.tar.gz) = 71125 bytes
+SHA1 (patch-bin_gng) = 33c64314f495343abe838c1331abf0868a2645ee

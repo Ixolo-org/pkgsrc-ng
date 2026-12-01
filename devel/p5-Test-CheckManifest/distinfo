@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/11/03 03:28:49 agc Exp $
+$NetBSD: distinfo,v 1.13 2023/06/30 12:33:37 wen Exp $
 
-SHA1 (Test-CheckManifest-1.29.tar.gz) = d793d0eddd6ae27e510b5902f053ba2de2056f0a
-RMD160 (Test-CheckManifest-1.29.tar.gz) = cbafcab59772250b0b9e6be8cefc771f8abd19ae
-SHA512 (Test-CheckManifest-1.29.tar.gz) = 5844a950d623d3e96c75a6d5cc4dc545962b1f67348fca87251d84d1603da6b264e9c71bc272409731a645d8b04b92982b2fc7e4283e4ae6f3e560a53b6cb566
-Size (Test-CheckManifest-1.29.tar.gz) = 9832 bytes
+BLAKE2s (Test-CheckManifest-1.43.tar.gz) = 8bebb4b62f2ecf046f298a43e88c630e813dac9a6844d842a7a0c538c61a9c70
+SHA512 (Test-CheckManifest-1.43.tar.gz) = cd0a9bdc2e8cd366c4e1153ca1e50628d295e14e5d3c6e7a59fbff48c60f49b52fc0ef989b27704330385b035bc72790b76e6f1e010aeab2f411f55679fd6646
+Size (Test-CheckManifest-1.43.tar.gz) = 16581 bytes

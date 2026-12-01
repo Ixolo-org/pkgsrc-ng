@@ -1,4 +1,4 @@
-# $NetBSD: tools.Cygwin.mk,v 1.13 2015/02/16 11:01:40 jperkin Exp $
+# $NetBSD: tools.Cygwin.mk,v 1.15 2025/02/18 13:45:17 wiz Exp $
 #
 # System-supplied tools for the Cygwin operating system.
 
@@ -85,7 +85,9 @@ TOOLS_PLATFORM.m4?=		/bin/m4
 .if exists(/bin/make)
 TOOLS_PLATFORM.gmake?=		/bin/make
 .endif
+.if exists(/bin/makeinfo)
 TOOLS_PLATFORM.makeinfo?=	/bin/makeinfo
+.endif
 TOOLS_PLATFORM.mkdir?=		/bin/mkdir -p
 TOOLS_PLATFORM.mktemp?=		/bin/mktemp
 .if exists(/bin/msgconv)
@@ -123,7 +125,7 @@ TOOLS_PLATFORM.readlink?=	/bin/readlink
 TOOLS_PLATFORM.rm?=		/bin/rm
 TOOLS_PLATFORM.rmdir?=		/bin/rmdir
 TOOLS_PLATFORM.sdiff?=		/bin/sdiff
-TOOLS_PLATFORM.sed?=		/bin/sed -b
+TOOLS_PLATFORM.sed?=		/bin/sed
 TOOLS_PLATFORM.sh?=		/bin/sh
 TOOLS_PLATFORM.sleep?=		/bin/sleep
 TOOLS_PLATFORM.soelim?=		/bin/soelim

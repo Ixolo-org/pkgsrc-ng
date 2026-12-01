@@ -1,15 +1,14 @@
-# $NetBSD: Makefile,v 1.8 2015/04/25 14:20:45 tnn Exp $
-#
+# $NetBSD: Makefile,v 1.11 2025/12/28 08:22:35 wiz Exp $
 
 DISTNAME=	handy_sdl-0.5-src
 PKGNAME=	${DISTNAME:S/-src//}
-PKGREVISION=	2
+PKGREVISION=	3
 CATEGORIES=	emulators
-MASTER_SITES=	http://www.xs4all.nl/~shalafi/
+MASTER_SITES=	https://shalafi.home.xs4all.nl/
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://sdlemu.ngemu.com/handysdl.php
+#HOMEPAGE=	http://sdlemu.ngemu.com/handysdl.php
 COMMENT=	Atari Lynx emulator
 
 MAKE_JOBS_SAFE=		no

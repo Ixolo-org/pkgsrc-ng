@@ -1,28 +1,33 @@
-# $NetBSD: Makefile,v 1.15 2016/07/09 13:03:48 wiz Exp $
+# $NetBSD: Makefile,v 1.31 2025/05/17 14:28:55 wiz Exp $
 
-DISTNAME=		monsterz-0.7.1
-PKGREVISION=		4
+DISTNAME=		monsterz-0.9
 CATEGORIES=		games
-MASTER_SITES=		http://sam.zoy.org/monsterz/
+MASTER_SITES=		${MASTER_SITE_GITHUB:=0-wiz-0/}
+GITHUB_RELEASE=		v${PKGVERSION_NOREV}
 
-MAINTAINER=		wiz@NetBSD.org
-HOMEPAGE=		http://sam.zoy.org/monsterz/
+MAINTAINER=		pkgsrc-users@NetBSD.org
+HOMEPAGE=		https://github.com/0-wiz-0/monsterz
 COMMENT=		Puzzle game similar to the famous Bejeweled or Zookeeper
+LICENSE=		public-domain AND gnu-gpl-v2 AND gnu-lgpl-v2.1
 
 DEPENDS+=		${PYPKGPREFIX}-game-[0-9]*:../../devel/py-game
-DEPENDS+=		${PYPKGPREFIX}-Numeric-[0-9]*:../../math/py-Numeric
 
-REPLACE_PYTHON=	monsterz.py
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # py-Numeric
+REPLACE_PYTHON=		monsterz.py
 
-MAKE_ENV+=		GAMEOWN=${GAMEOWN:Q}
-MAKE_ENV+=		GAMEGRP=${GAMEGRP:Q}
-MAKE_ENV+=		VARBASE=${VARBASE:Q}
+MAKE_FLAGS+=		prefix=${PREFIX}
+MAKE_FLAGS+=		gamesdir=${PREFIX}/bin
+MAKE_FLAGS+=		mandir=${PREFIX}/${PKGMANDIR}
+MAKE_FLAGS+=		scoredir=${VARBASE}/games
+MAKE_ENV+=		GAMEOWN=${GAMES_USER:Q}
+MAKE_ENV+=		GAMEGRP=${GAMES_GROUP:Q}
+MAKE_ENV+=		VARBASE=${VARBASE}
 
-SETGIDGAME=		yes
+USE_GAMESGROUP=		yes
 CONF_FILES_PERMS+=	/dev/null ${VARBASE}/games/monsterz \
 			${GAMES_USER} ${GAMES_GROUP} ${GAMEDATAMODE}
 SPECIAL_PERMS=		bin/monsterz ${SETGID_GAMES_PERMS}
+
+BUILD_DEFS+=		VARBASE
 
 .include "../../lang/python/application.mk"
 .include "../../mk/bsd.pkg.mk"

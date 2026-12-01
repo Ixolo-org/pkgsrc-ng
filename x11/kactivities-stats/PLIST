@@ -1,4 +1,4 @@
-@comment $NetBSD: PLIST,v 1.1 2016/05/26 09:49:48 markd Exp $
+@comment $NetBSD: PLIST,v 1.4 2022/04/25 08:24:24 markd Exp $
 include/KF5/KActivitiesStats/KActivities/Stats/Cleaning
 include/KF5/KActivitiesStats/KActivities/Stats/Query
 include/KF5/KActivitiesStats/KActivities/Stats/ResultModel
@@ -12,7 +12,7 @@ include/KF5/KActivitiesStats/kactivitiesstats/resultmodel.h
 include/KF5/KActivitiesStats/kactivitiesstats/resultset.h
 include/KF5/KActivitiesStats/kactivitiesstats/resultwatcher.h
 include/KF5/KActivitiesStats/kactivitiesstats/terms.h
-include/KF5/kactivitiesstats_version.h
+include/KF5/KActivitiesStats/kactivitiesstats_version.h
 lib/cmake/KF5ActivitiesStats/KF5ActivitiesStatsConfig.cmake
 lib/cmake/KF5ActivitiesStats/KF5ActivitiesStatsConfigVersion.cmake
 lib/cmake/KF5ActivitiesStats/KF5ActivitiesStatsLibraryTargets-noconfig.cmake
@@ -22,3 +22,5 @@ lib/libKF5ActivitiesStats.so.1
 lib/libKF5ActivitiesStats.so.${PKGVERSION}
 lib/pkgconfig/libKActivitiesStats.pc
 qt5/mkspecs/modules/qt_KActivitiesStats.pri
+share/qlogging-categories5/kactivities-stats.categories
+share/qlogging-categories5/kactivities-stats.renamecategories

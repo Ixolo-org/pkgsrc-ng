@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.3 2026/07/19 06:53:19 wiz Exp $
+
+BLAKE2s (CPAN-Requirements-Dynamic-0.003.tar.gz) = 271d6b2adf9d2a79f911ef83d50c968423052e645478b79c653b20b10822feec
+SHA512 (CPAN-Requirements-Dynamic-0.003.tar.gz) = b0e92d2ba8bec9b280e143a7323e27e910477b5a4e003f93a55cff07aaa5feb4d4f49c9c720b1ff22fe97e594cb2c86d24d14750109977dbbc12d1672634dcfb
+Size (CPAN-Requirements-Dynamic-0.003.tar.gz) = 13094 bytes

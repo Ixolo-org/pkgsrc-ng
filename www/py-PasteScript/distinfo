@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 02:47:24 agc Exp $
+$NetBSD: distinfo,v 1.7 2025/02/07 15:22:50 adam Exp $
 
-SHA1 (PasteScript-2.0.2.tar.gz) = 884c1e94390479ed3ffed494044fdb5bbeb09938
-RMD160 (PasteScript-2.0.2.tar.gz) = 7c3a84ede5dfe782fefe01b9f30e0bdbd8420852
-SHA512 (PasteScript-2.0.2.tar.gz) = 2f093eb982972fed354219c75c2e008931cea553960cea8aaafbe57cde8556de5626e7eb9bb3b9b7328bad3b7d9899f11fc9773a65380396dae506e7531516de
-Size (PasteScript-2.0.2.tar.gz) = 117521 bytes
+BLAKE2s (pastescript-3.7.0.tar.gz) = b91fd17b9536e3577e5e69126bf7f0640ec84336a6762debb10343f698658970
+SHA512 (pastescript-3.7.0.tar.gz) = d65067ae71a0b7fbc2bfbdcffd3c56b368e979093ccbdea392a57cf495f9c1b8bc773a0ae40b116fdf1094b7fe3c550b65857dd1e01440d6d35d2ff5a87d7a53
+Size (pastescript-3.7.0.tar.gz) = 98747 bytes

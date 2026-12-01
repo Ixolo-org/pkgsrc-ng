@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.14 2026/08/03 23:46:44 wen Exp $
+
+BLAKE2s (PPIx-QuoteLike-0.024.tar.gz) = 8b4e33666be2952924c7392d8411606ea6c4dbbf7f9b46d62d4ca583c7a9fc30
+SHA512 (PPIx-QuoteLike-0.024.tar.gz) = 8d40d6a9e7c0f0cda9dd167f0648998567876aeb66aec618e2581a18a9527cbd934ed7bfac9660a0bfa302465b7a11c22bb4bc5bff58e2f06593e292d96542a5
+Size (PPIx-QuoteLike-0.024.tar.gz) = 76489 bytes

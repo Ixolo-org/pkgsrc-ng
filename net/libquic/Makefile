@@ -1,7 +1,7 @@
-# $NetBSD: Makefile,v 1.2 2016/07/09 06:38:42 wiz Exp $
+# $NetBSD: Makefile,v 1.48.2.2 2026/11/11 20:32:07 maya Exp $
 
 DISTNAME=	libquic-0.0.3
-PKGREVISION=	1
+PKGREVISION=	43
 CATEGORIES=	net
 MASTER_SITES=	${MASTER_SITE_GITHUB:=devsisters/}
 GITHUB_TAG=	v0.0.3-6e3a05d
@@ -10,11 +10,19 @@ MAINTAINER=	agc@NetBSD.org
 COMMENT=	Multiplexed stream transport over UDP
 LICENSE=	modified-bsd
 
-SUBST_CLASSES+=		path
-SUBST_STAGE.link=	post-patch
+.include "../../lang/go/version.mk"
+TOOL_DEPENDS+=		${GO_PACKAGE_DEP}
+
+SUBST_CLASSES+=		path go
+SUBST_STAGE.link=	pre-configure
 SUBST_MESSAGE.link=	Fix paths
 SUBST_FILES.link=	src/base/base_paths_posix.cc
 SUBST_SED.link=		-e 's|@PREFIX@|'${PREFIX}'|'
+SUBST_STAGE.go=		pre-configure
+SUBST_FILES.go=		boringssl/CMakeLists.txt
+SUBST_SED.go=		-e '/find_program.GO_EXECUTABLE/s,go,${GO},'
+
+BUILDLINK_TRANSFORM+=	rm:-Werror
 
 USE_LANGUAGES+=	c c++
 USE_TOOLS+=	cmake gmake perl

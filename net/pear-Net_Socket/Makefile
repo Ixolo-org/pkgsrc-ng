@@ -1,10 +1,12 @@
-# $NetBSD: Makefile,v 1.15 2014/07/23 14:06:10 adam Exp $
+# $NetBSD: Makefile,v 1.18 2025/02/08 03:49:22 taca Exp $
 
-DISTNAME=	Net_Socket-1.0.14
+DISTNAME=	Net_Socket-1.2.2
+PKGREVISION=	1
 CATEGORIES+=	net
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 COMMENT=	PHP classes to provide Network Socket Interface
+LICENSE=	2-clause-bsd
 
 CONFLICTS=	php-pear-Net_Socket-[0-9]*
 

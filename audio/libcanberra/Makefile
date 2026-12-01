@@ -1,9 +1,10 @@
-# $NetBSD: Makefile,v 1.39 2016/08/03 10:22:08 adam Exp $
+# $NetBSD: Makefile,v 1.73 2026/09/02 19:00:54 wiz Exp $
 
-DISTNAME=	libcanberra-0.27
-PKGREVISION=	6
+DISTNAME=	libcanberra-0.30
+PKGREVISION=	24
 CATEGORIES=	audio
 MASTER_SITES=	http://0pointer.de/lennart/projects/libcanberra/
+EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	http://0pointer.de/lennart/projects/libcanberra/
@@ -19,6 +20,12 @@ PKGCONFIG_OVERRIDE+=	libcanberra-gtk.pc.in
 PKGCONFIG_OVERRIDE+=	libcanberra-gtk3.pc.in
 PKGCONFIG_OVERRIDE+=	libcanberra.pc.in
 
+# configure test is broken
+BUILDLINK_TRANSFORM.Darwin+=	rm:-Wl,--as-needed
+BUILDLINK_TRANSFORM.Darwin+=	rm:-Wl,--gc-sections
+BUILDLINK_TRANSFORM.SunOS+=	rm:-Wl,--as-needed
+BUILDLINK_TRANSFORM.SunOS+=	rm:-Wl,--gc-sections
+
 REPLACE_SH=		src/libcanberra-logout-sound.sh.in
 
 PLIST_VARS+=		oss
@@ -26,8 +33,7 @@ PLIST_VARS+=		oss
 .include "options.mk"
 
 .include "../../devel/libltdl/buildlink3.mk"
-.include "../../devel/GConf/schemas.mk"
-.include "../../multimedia/gstreamer0.10/buildlink3.mk"
+.include "../../multimedia/gstreamer1/buildlink3.mk"
 .include "../../audio/libvorbis/buildlink3.mk"
 .include "../../mk/oss.buildlink3.mk"
 .if ${OSS_TYPE} != "none"

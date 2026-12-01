@@ -1,16 +1,18 @@
-# $NetBSD: Makefile,v 1.18 2016/07/09 06:38:51 wiz Exp $
+# $NetBSD: Makefile,v 1.25 2022/06/28 11:35:29 wiz Exp $
 
 DISTNAME=	a2ps.pl-1.45
 PKGNAME=	ja-a2ps-1.45
-PKGREVISION=	6
+PKGREVISION=	12
 CATEGORIES=	japanese print
 MASTER_SITES=	ftp://ftp.sra.co.jp/pub/lang/perl/sra-scripts/
 EXTRACT_SUFX=	# None
+
+MAINTAINER=	pkgsrc-users@NetBSD.org
+#HOMEPAGE=	http://www.srekcah.org/~utashiro/perl/scripts/a2ps_pl/
+COMMENT=	Text file to postscript converter (with Japanese support)
 LICENSE=	mit
 
-MAINTAINER=	tech-pkg-ja@jp.NetBSD.org
-HOMEPAGE=	http://www.srekcah.org/~utashiro/perl/scripts/a2ps_pl/
-COMMENT=	Text file to postscript converter (with Japanese support)
+DEPENDS+=	nkf-[0-9]*:../../converters/nkf
 
 WRKSRC=		${WRKDIR}
 USE_TOOLS+=	perl:run

@@ -1,0 +1,23 @@
+@comment $NetBSD: PLIST,v 1.7 2025/11/11 14:07:13 adam Exp $
+bin/ldapdomaindump-${PYVERSSUFFIX}
+bin/ldd2bloodhound-${PYVERSSUFFIX}
+bin/ldd2pretty-${PYVERSSUFFIX}
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/entry_points.txt
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/ldapdomaindump/__init__.py
+${PYSITELIB}/ldapdomaindump/__init__.pyc
+${PYSITELIB}/ldapdomaindump/__init__.pyo
+${PYSITELIB}/ldapdomaindump/__main__.py
+${PYSITELIB}/ldapdomaindump/__main__.pyc
+${PYSITELIB}/ldapdomaindump/__main__.pyo
+${PYSITELIB}/ldapdomaindump/convert.py
+${PYSITELIB}/ldapdomaindump/convert.pyc
+${PYSITELIB}/ldapdomaindump/convert.pyo
+${PYSITELIB}/ldapdomaindump/pretty.py
+${PYSITELIB}/ldapdomaindump/pretty.pyc
+${PYSITELIB}/ldapdomaindump/pretty.pyo
+${PYSITELIB}/ldapdomaindump/style.css

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.20 2016/03/09 11:32:24 wiz Exp $
+$NetBSD: distinfo,v 1.32 2025/12/14 07:08:52 wiz Exp $
 
-SHA1 (MIME-Types-2.13.tar.gz) = f05e38f18f782c0e0a02aaf3feb8188aef895013
-RMD160 (MIME-Types-2.13.tar.gz) = 44a053f0948d6cedd369e80669dba4b22c3f72ee
-SHA512 (MIME-Types-2.13.tar.gz) = 675d89faa03e78162a2441d0fd9c986a77e44dbfde1e2f20ee501de8f530deb51cc5705481b0e7450e1e1c0f7f680572be7f661456477c8a34818be89a0acc0a
-Size (MIME-Types-2.13.tar.gz) = 57032 bytes
+BLAKE2s (MIME-Types-2.30.tar.gz) = a4e38bec45f22e3af2f1edcb8e80aa6a85cf61b3d8b781e938a2be09a0cc3967
+SHA512 (MIME-Types-2.30.tar.gz) = 6715b937d72763bef16685e39dd5848cd5ce7fd2e37c05cea847d62b598cc19a2dd38168c8c2bedf2879e43c1e118f1a6744e040594719c9fcb1b43968be9bdd
+Size (MIME-Types-2.30.tar.gz) = 69101 bytes

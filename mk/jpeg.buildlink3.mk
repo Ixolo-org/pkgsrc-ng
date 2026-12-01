@@ -1,4 +1,4 @@
-# $NetBSD: jpeg.buildlink3.mk,v 1.3 2016/04/11 04:22:34 dbj Exp $
+# $NetBSD: jpeg.buildlink3.mk,v 1.12 2025/05/07 09:11:34 jperkin Exp $
 #
 # This Makefile fragment is meant to be included by packages that
 # require a libjpeg implementation.  jpeg.buildlink3.mk will:
@@ -15,6 +15,7 @@
 # JPEG_ACCEPTED is a package-settable list of libjpeg implementations
 #	that may be used by the package.
 #
+# The allowed values are: jpeg libjpeg-turbo
 
 MK_JPEG_BUILDLINK3_MK:=	${MK_JPEG_BUILDLINK3_MK}+
 
@@ -27,7 +28,6 @@ MK_JPEG_BUILDLINK3_MK:=	${MK_JPEG_BUILDLINK3_MK}+
 #
 _JPEG_PKGS?=	jpeg libjpeg-turbo
 
-JPEG_DEFAULT?=	jpeg
 JPEG_ACCEPTED?=	${_JPEG_PKGS}
 
 _JPEG_DEFAULT=	${JPEG_DEFAULT}
@@ -44,6 +44,14 @@ JPEG_TYPE=	none
 BUILD_DEFS+=		JPEG_DEFAULT
 BUILD_DEFS_EFFECTS+=	JPEGBASE JPEG_TYPE
 
+JPEGBASE=	${BUILDLINK_PREFIX.${JPEG_TYPE}}
+
+.endif	# MK_JPEG_BUILDLINK3_MK
+
+# Include the bl3 files outside the multiple-include protection.  They
+# should get into the buildlink tree each time this file is included,
+# not just the first time.
+
 .if ${JPEG_TYPE} == "none"
 PKG_FAIL_REASON+=	\
 	"${_JPEG_TYPE} is not an acceptable libjpeg type for ${PKGNAME}."
@@ -52,7 +60,3 @@ PKG_FAIL_REASON+=	\
 .elif ${JPEG_TYPE} == "libjpeg-turbo"
 .  include "../../graphics/libjpeg-turbo/buildlink3.mk"
 .endif
-
-JPEGBASE=	${BUILDLINK_PREFIX.${JPEG_TYPE}}
-
-.endif	# MK_JPEG_BUILDLINK3_MK

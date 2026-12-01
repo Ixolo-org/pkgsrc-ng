@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.1 2015/05/28 12:20:00 markd Exp $
+# $NetBSD: Makefile,v 1.5 2025/05/09 22:36:29 markd Exp $
 
 DISTNAME=	aramaic-serto
-PKGNAME=	tex-${DISTNAME}-1.0
-TEXLIVE_REV=	30042
+PKGNAME=	tex-${DISTNAME}-1.3.2
+TEXLIVE_REV=	74548
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/aramaic-serto
+HOMEPAGE=	https://ctan.org/pkg/aramaic-serto
 COMMENT=	Fonts and LaTeX for Syriac written in Serto
 LICENSE=	lppl-1.3c
 

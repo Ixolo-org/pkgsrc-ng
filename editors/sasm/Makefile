@@ -1,7 +1,8 @@
-# $NetBSD: Makefile,v 1.3 2016/08/27 14:53:03 mef Exp $
+# $NetBSD: Makefile,v 1.34 2026/09/02 19:01:50 wiz Exp $
 
-DISTNAME=	SASM-3.5.1
+DISTNAME=	SASM-3.10.1
 PKGNAME=	${DISTNAME:tl}
+PKGREVISION=	28
 CATEGORIES=	editors x11
 MASTER_SITES=	${MASTER_SITE_GITHUB:=Dman95/}
 GITHUB_PROJECT=	SASM
@@ -20,6 +21,5 @@ do-configure:
 	${RUN} cd ${WRKSRC} && ${PKGSRC_ENV} ${CONFIGURE_ENV} ${QTDIR}/bin/qmake PREFIX=${PREFIX} -o Makefile
 
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
-.include "../../x11/qt4-libs/buildlink3.mk"
-.include "../../x11/qt4-tools/buildlink3.mk"
+.include "../../x11/qt5-qtbase/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

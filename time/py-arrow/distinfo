@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/02 23:31:43 agc Exp $
+$NetBSD: distinfo,v 1.23 2025/10/20 10:22:53 adam Exp $
 
-SHA1 (arrow-0.4.2.tar.gz) = 0a032a1a093ddf88fbf46b2d98c2183f7a67b213
-RMD160 (arrow-0.4.2.tar.gz) = 21d077db1401f4d58fa0fc178436948a73d4ecd5
-SHA512 (arrow-0.4.2.tar.gz) = 79b5cb74d7f6e81ec6d3de035e21a33c5600fa5d95d99e5e09cf4c34dd33b1cd989c3e91e023d759de26f8634f8e5b9178534d8dff4e534b70620a4b494f97d7
-Size (arrow-0.4.2.tar.gz) = 19731 bytes
+BLAKE2s (arrow-1.4.0.tar.gz) = 03121ba952ff407c68a42b5f3e8d1795bdb5a1f1ca00cdb8f5c4a52a97cd25e7
+SHA512 (arrow-1.4.0.tar.gz) = 25163555797aa14eb97fc3fb9153c6a9238a9cde961c5205b8d232c2d0d24beff00cd7ab21a63b6563b6812a0649b0dcd11696e236615132c4bd7be595d82299
+Size (arrow-1.4.0.tar.gz) = 152931 bytes

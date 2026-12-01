@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 01:32:06 agc Exp $
+$NetBSD: distinfo,v 1.11 2026/09/06 11:03:06 markd Exp $
 
-SHA1 (baloo-widgets-4.14.3.tar.xz) = f710e430879cbee44bda393f0feca53ec1b4ab3a
-RMD160 (baloo-widgets-4.14.3.tar.xz) = 3fb0dbae5e44a437a3be354008ba94e43e44ae4f
-SHA512 (baloo-widgets-4.14.3.tar.xz) = 0b1f96cea0bef461323777868f3817f0d4bccf6bd0ea0b266861fa4bc4b60f33eae23743900fef8348a1e0989ce4f6bb2811d3593e66842adee299c00eeda56a
-Size (baloo-widgets-4.14.3.tar.xz) = 37212 bytes
+BLAKE2s (baloo-widgets-26.08.0.tar.xz) = eb7f0b1082668f0fa71e0d96fa2e88bd7ee040cfc72336fe7d34ed2a2eff68d3
+SHA512 (baloo-widgets-26.08.0.tar.xz) = 3fdd2e5c3966067350ecad8c1458028576b7525b5576556d73859e8fccd288d0e1aef03f84b28b5ab2f7b0188279a0cecf4a6205d2733ec5f4e6187f715c4ac2
+Size (baloo-widgets-26.08.0.tar.xz) = 277736 bytes

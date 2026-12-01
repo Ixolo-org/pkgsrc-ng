@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.13 2026/05/20 08:01:09 adam Exp $
+
+BLAKE2s (bitstring-4.4.0.tar.gz) = 49a6d91b51ae2adec66bb17428e1903e6779287dbb9ad83454976c3eca4ef882
+SHA512 (bitstring-4.4.0.tar.gz) = ee845ba43cf77f9e36fee1109b73a0f61c35a4f08fd5bcba38bc3be934b9405830f4666704d77811593302bfcdecc25403c1a455a3fdf9174b133be758a46ccc
+Size (bitstring-4.4.0.tar.gz) = 255209 bytes

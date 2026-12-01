@@ -1,7 +1,6 @@
-$NetBSD: distinfo,v 1.8 2015/11/03 03:27:51 agc Exp $
+$NetBSD: distinfo,v 1.11 2021/10/26 10:15:43 nia Exp $
 
-SHA1 (nqc-2.3.r1.tar.gz) = 40adcd87c12fc23c600899a6a704620ef2208488
-RMD160 (nqc-2.3.r1.tar.gz) = 2f7a435a99cb207814a8f357b701b1cc1fee2964
+BLAKE2s (nqc-2.3.r1.tar.gz) = b7ed5fa96c814107701c8fdf22ecf1fc4646a95749f68a41c0c7cde4c45c8501
 SHA512 (nqc-2.3.r1.tar.gz) = d0c16bf7b6b3fb373631c89ba0f5e5534ac615aba22338e2eca323e0c9bfaa99ea6b15eb0f0fd10c03af306a189775a6ee3abacc21fe94ab12e5d58986c9beba
 Size (nqc-2.3.r1.tar.gz) = 193028 bytes
 SHA1 (patch-aa) = ac916cb16c619b4ccd15fa1a1eba5c93a369abfb
@@ -21,3 +20,4 @@ SHA1 (patch-compiler_ScopeStmt.h) = 0010a6625cfc8fcf1f6bdf37743d060b021918dd
 SHA1 (patch-compiler_Stmt.h) = f011a9b77f8a5b660334746925748eddee43ea32
 SHA1 (patch-compiler_SwitchStmt.h) = 924861787d5b162aa006ab2dcc9ec2cd13079a55
 SHA1 (patch-nqc_CmdLine.h) = 608ebff1017d20e016637f2b71f51a32fe0b3c48
+SHA1 (patch-platform_PSerial__unix.cpp) = 151d1cd8e7070f3cf1d024c9c5fd89fa897c5eca

@@ -1,4 +1,4 @@
-@comment $NetBSD: PLIST,v 1.9 2014/11/13 19:19:06 markd Exp $
+@comment $NetBSD: PLIST,v 1.12 2024/03/04 22:06:32 wiz Exp $
 bin/kbanner.kss
 bin/kblob.kss
 bin/kclock.kss
@@ -10,9 +10,7 @@ bin/kgravity.kss
 bin/klines.kss
 bin/klorenz.kss
 bin/kpartsaver.kss
-bin/kpendulum.kss
 bin/kpolygon.kss
-bin/krotation.kss
 bin/kscience.kss
 bin/kslideshow.kss
 bin/ksolarwinds.kss
@@ -6579,7 +6577,6 @@ share/kde4/services/ScreenSavers/pulsar.desktop
 share/kde4/services/ScreenSavers/pyro.desktop
 share/kde4/services/ScreenSavers/qix.desktop
 share/kde4/services/ScreenSavers/queens.desktop
-share/kde4/services/ScreenSavers/rd-bomb.desktop
 share/kde4/services/ScreenSavers/ripples.desktop
 share/kde4/services/ScreenSavers/rocks.desktop
 share/kde4/services/ScreenSavers/rorschach.desktop
@@ -6607,7 +6604,6 @@ share/kde4/services/ScreenSavers/substrate.desktop
 share/kde4/services/ScreenSavers/superquadrics.desktop
 share/kde4/services/ScreenSavers/swirl.desktop
 share/kde4/services/ScreenSavers/tangram.desktop
-share/kde4/services/ScreenSavers/thornbird.desktop
 share/kde4/services/ScreenSavers/timetunnel.desktop
 share/kde4/services/ScreenSavers/topblock.desktop
 share/kde4/services/ScreenSavers/triangle.desktop
@@ -6617,6 +6613,7 @@ share/kde4/services/ScreenSavers/vermiculate.desktop
 share/kde4/services/ScreenSavers/vidwhacker.desktop
 share/kde4/services/ScreenSavers/voronoi.desktop
 share/kde4/services/ScreenSavers/wander.desktop
+share/kde4/services/ScreenSavers/webcollage.desktop
 share/kde4/services/ScreenSavers/whirlwindwarp.desktop
 share/kde4/services/ScreenSavers/wormhole.desktop
 share/kde4/services/ScreenSavers/xanalogtv.desktop

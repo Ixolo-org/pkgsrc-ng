@@ -1,14 +1,15 @@
-# $NetBSD: Makefile,v 1.10 2016/01/30 04:56:44 markd Exp $
+# $NetBSD: Makefile,v 1.14 2020/05/10 04:31:52 markd Exp $
 
 DISTNAME=	psnfss
-PKGNAME=	tex-${DISTNAME}-9.2a.33946
-TEXLIVE_REV=	33946
+PKGNAME=	tex-${DISTNAME}-9.3
+PKGREVISION=	1
+TEXLIVE_REV=	54694
 
 MAINTAINER=	minskim@NetBSD.org
+HOMEPAGE=	https://ctan.org/pkg/psnfss
 COMMENT=	Font support for common PostScript fonts
 LICENSE=	lppl-1.3c
 
-CONFLICTS+=	teTeX-texmf<=3.0nb13
 DEPENDS+=	tex-avantgar-[0-9]*:../../fonts/tex-avantgar
 DEPENDS+=	tex-bookman-[0-9]*:../../fonts/tex-bookman
 DEPENDS+=	tex-charter-[0-9]*:../../fonts/tex-charter

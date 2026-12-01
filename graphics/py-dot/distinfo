@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.3 2016/08/17 12:37:34 richard Exp $
+$NetBSD: distinfo,v 1.11 2025/02/04 12:17:08 adam Exp $
 
-SHA1 (pydot-1.2.2.tar.gz) = 1f0813b6b0a1201a2a34affb0164e699df8327c0
-RMD160 (pydot-1.2.2.tar.gz) = 2311a2894262ca20baeb4abb4077a910283cfcc3
-SHA512 (pydot-1.2.2.tar.gz) = bde62da86d3d99fa45c4266e47be1b36e3fa746556064d1e15911abad6583fcd1020c9f1b6c8e73359e0d3a336ed0f19c95fd860627d99f8d3f20b98e454407a
-Size (pydot-1.2.2.tar.gz) = 20027 bytes
+BLAKE2s (pydot-3.0.4.tar.gz) = dcaefff8504ade0afe9c06a7018c323fe54407121655c10b2cb5a21d9c80e496
+SHA512 (pydot-3.0.4.tar.gz) = b2f60930fba79aa1af06bba05bb570bb597a0547685d7aa8cf7ecef8af00ccf856a0749042791b22775f1a5ae56eb5022f6f7567b988f8dacf09a5337a090602
+Size (pydot-3.0.4.tar.gz) = 168167 bytes

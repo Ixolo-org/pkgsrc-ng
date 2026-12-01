@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.3 2026/05/22 13:32:10 mef Exp $
+
+BLAKE2s (R/timechange_0.4.0.tar.gz) = bb08eed5a7f514b0be84f3297480d20b1db618657e4a6cceb7f30e66ad0767c1
+SHA512 (R/timechange_0.4.0.tar.gz) = 05bb8e681b1902f8d84b3e4b516b3b0b2f311eeb5126f261f834ecd0dc23f74aff89bf41544262a2839c2b0dc9338c3051ab7e8d6396a470019e12e5316f5782
+Size (R/timechange_0.4.0.tar.gz) = 103966 bytes

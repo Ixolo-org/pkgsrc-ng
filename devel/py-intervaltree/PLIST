@@ -1,0 +1,17 @@
+@comment $NetBSD: PLIST,v 1.3 2025/12/26 10:17:57 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE.txt
+${PYSITELIB}/intervaltree/__init__.py
+${PYSITELIB}/intervaltree/__init__.pyc
+${PYSITELIB}/intervaltree/__init__.pyo
+${PYSITELIB}/intervaltree/interval.py
+${PYSITELIB}/intervaltree/interval.pyc
+${PYSITELIB}/intervaltree/interval.pyo
+${PYSITELIB}/intervaltree/intervaltree.py
+${PYSITELIB}/intervaltree/intervaltree.pyc
+${PYSITELIB}/intervaltree/intervaltree.pyo
+${PYSITELIB}/intervaltree/node.py
+${PYSITELIB}/intervaltree/node.pyc
+${PYSITELIB}/intervaltree/node.pyo

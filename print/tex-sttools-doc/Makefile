@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.6 2016/08/07 09:09:40 markd Exp $
+# $NetBSD: Makefile,v 1.13 2026/03/31 09:37:26 markd Exp $
 
 DISTNAME=	sttools.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-1.9
-TEXLIVE_REV=	41567
+PKGNAME=	tex-${DISTNAME:S/./-/}-3.5
+TEXLIVE_REV=	77682
 
 MAINTAINER=	minskim@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/sttools
+HOMEPAGE=	https://ctan.org/pkg/sttools
 COMMENT=	Documentation for tex-sttools
 LICENSE=	lppl-1.3c
 

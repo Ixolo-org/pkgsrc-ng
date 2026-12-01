@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2016/06/16 04:00:48 markd Exp $
+$NetBSD: distinfo,v 1.9 2022/04/14 03:31:41 markd Exp $
 
-SHA1 (tex-tikzsymbols-40236/tikzsymbols.tar.xz) = 60073e5a3de8468c6191a03b7216f597fc711e80
-RMD160 (tex-tikzsymbols-40236/tikzsymbols.tar.xz) = 9b468465932f6cf54180284cd5553b46c0c6983a
-SHA512 (tex-tikzsymbols-40236/tikzsymbols.tar.xz) = e2391f7b2855f210b429c396decad10282a99f03a4291adca82ea4517b9bba45728771d0b785b14b7259fae062667963054da0b484bf8cb660bbd76fa8017daa
-Size (tex-tikzsymbols-40236/tikzsymbols.tar.xz) = 11848 bytes
+BLAKE2s (tikzsymbols.r61300.tar.xz) = 8158d4aa411b22e51e656cf09307bc6c127230f7ea603ccadbecc8c7eb5f6dcb
+SHA512 (tikzsymbols.r61300.tar.xz) = 4e1a479e6e238026dfbdcf152d63c8b67419919f74bffe3c259828a5ab6bec62955cfe5f5a7f407646fc2e5b742fd009280ec4a57cf708317bd9dad95a35a1b2
+Size (tikzsymbols.r61300.tar.xz) = 14852 bytes

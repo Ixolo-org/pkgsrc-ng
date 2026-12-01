@@ -1,13 +1,16 @@
-# $NetBSD: Makefile,v 1.3 2016/08/21 21:26:01 markd Exp $
+# $NetBSD: Makefile,v 1.83 2026/09/02 19:04:43 wiz Exp $
 
 DISTNAME=	kcodecs-${KF5VER}
+PKGREVISION=	10
 CATEGORIES=	textproc
 
 HOMEPAGE=	https://community.kde.org/Frameworks
-COMMENT=	Provide a collection of methods to manipulate strings using various encodings
+COMMENT=	Collection of methods to manipulate strings using various encodings
 LICENSE=	gnu-gpl-v2 AND gnu-lgpl-v2.1
 
-.include "../../meta-pkgs/kf5/Makefile.common"
+.include "../../meta-pkgs/kde/kf5.mk"
+
+TOOL_DEPENDS+=	gperf-[0-9]*:../../devel/gperf
 
 .include "../../x11/qt5-qtbase/buildlink3.mk"
 BUILDLINK_DEPMETHOD.qt5-qttools= build

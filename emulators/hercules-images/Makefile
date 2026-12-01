@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.12 2012/10/03 12:55:14 asau Exp $
+# $NetBSD: Makefile,v 1.14 2025/12/28 08:27:14 wiz Exp $
 
 DISTNAME=		mftr33
 PKGNAME=		hercules-images-20010222
 CATEGORIES=		emulators
-MASTER_SITES=		http://www.conmicro.cx/hercules/
+MASTER_SITES=		#
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.conmicro.cx/hercules/
+#HOMEPAGE=		http://www.conmicro.cx/hercules/
 COMMENT=		Images to IPL the Hercules emulator
 
 WRKSRC=			${WRKDIR}

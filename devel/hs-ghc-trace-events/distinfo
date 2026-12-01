@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2025/01/31 06:44:33 pho Exp $
+
+BLAKE2s (ghc-trace-events-0.1.2.9.tar.gz) = 70f2c1b164f12a163e84b229dbcda6158f151bcc81a229ef34c95d090cc56423
+SHA512 (ghc-trace-events-0.1.2.9.tar.gz) = 6e88b5ad2886957e5e20598d3a631d1e6e9769b697e9afae38158ab3c6c4111929d11a7cc6a5e51b70caef8501503c2a02203af4188d4c08683a03541c63540c
+Size (ghc-trace-events-0.1.2.9.tar.gz) = 6113 bytes

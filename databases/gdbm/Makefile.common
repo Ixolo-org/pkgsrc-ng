@@ -1,14 +1,14 @@
-# $NetBSD: Makefile.common,v 1.4 2016/05/22 17:24:32 wiz Exp $
+# $NetBSD: Makefile.common,v 1.17 2025/12/21 07:38:39 wiz Exp $
 #
 # used by databases/gdbm/Makefile
 # used by databases/gdbm_compat/Makefile
 
-DISTNAME=	gdbm-1.12
+DISTNAME=	gdbm-1.26
 CATEGORIES=	databases
 MASTER_SITES=	${MASTER_SITE_GNU:=gdbm/}
 
 MAINTAINER?=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.gnu.org/software/gdbm/gdbm.html
+HOMEPAGE=	https://www.gnu.org.ua/software/gdbm/
 COMMENT=	The GNU database manager
 LICENSE=	gnu-gpl-v3
 
@@ -16,4 +16,10 @@ DISTINFO_FILE=	${.CURDIR}/../../databases/gdbm/distinfo
 PATCHDIR=	${.CURDIR}/../../databases/gdbm/patches
 
 USE_LIBTOOL=		yes
+USE_TOOLS+=		gmake
 GNU_CONFIGURE=		yes
+
+# error: 'bool' cannot be used here
+FORCE_C_STD=		gnu99
+
+TEST_TARGET=		check

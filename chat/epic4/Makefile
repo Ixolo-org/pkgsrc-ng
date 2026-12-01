@@ -1,15 +1,13 @@
-# $NetBSD: Makefile,v 1.43 2016/06/08 19:22:16 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.58 2026/07/16 19:01:26 wiz Exp $
 
 DISTNAME=	epic4-2.10.2
-PKGREVISION=	3
+PKGREVISION=	15
 CATEGORIES=	chat
-MASTER_SITES=	ftp://ftp.epicsol.org/pub/epic/EPIC4-PRODUCTION/ \
-		ftp://totem.fix.no/pub/mirrors/epic/EPIC4-PRODUCTION/
+MASTER_SITES=	https://ftp.epicsol.org/pub/epic/EPIC4-PRODUCTION/
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.epicsol.org/
+HOMEPAGE=	https://www.epicsol.org/
 COMMENT=	The (E)nhanced (P)rogrammable (I)RC-II (C)lient
 
 GNU_CONFIGURE=	YES

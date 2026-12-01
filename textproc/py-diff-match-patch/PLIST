@@ -1,0 +1,25 @@
+@comment $NetBSD: PLIST,v 1.4 2025/02/23 18:46:49 wiz Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/diff_match_patch/__init__.py
+${PYSITELIB}/diff_match_patch/__init__.pyc
+${PYSITELIB}/diff_match_patch/__init__.pyo
+${PYSITELIB}/diff_match_patch/__version__.py
+${PYSITELIB}/diff_match_patch/__version__.pyc
+${PYSITELIB}/diff_match_patch/__version__.pyo
+${PYSITELIB}/diff_match_patch/diff_match_patch.py
+${PYSITELIB}/diff_match_patch/diff_match_patch.pyc
+${PYSITELIB}/diff_match_patch/diff_match_patch.pyo
+${PYSITELIB}/diff_match_patch/tests/__init__.py
+${PYSITELIB}/diff_match_patch/tests/__init__.pyc
+${PYSITELIB}/diff_match_patch/tests/__init__.pyo
+${PYSITELIB}/diff_match_patch/tests/diff_match_patch_test.py
+${PYSITELIB}/diff_match_patch/tests/diff_match_patch_test.pyc
+${PYSITELIB}/diff_match_patch/tests/diff_match_patch_test.pyo
+${PYSITELIB}/diff_match_patch/tests/speedtest.py
+${PYSITELIB}/diff_match_patch/tests/speedtest.pyc
+${PYSITELIB}/diff_match_patch/tests/speedtest.pyo
+${PYSITELIB}/diff_match_patch/tests/speedtest1.txt
+${PYSITELIB}/diff_match_patch/tests/speedtest2.txt

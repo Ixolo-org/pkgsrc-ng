@@ -1,20 +1,17 @@
-# $NetBSD: Makefile.common,v 1.1 2016/05/29 21:06:46 wiz Exp $
+# $NetBSD: Makefile.common,v 1.14 2026/02/19 15:10:30 wiz Exp $
 #
 # used by textproc/libxslt/Makefile
 # used by textproc/py-libxslt/Makefile
 
-DISTNAME=	libxslt-1.1.29
+DISTNAME=	libxslt-1.1.45
 CATEGORIES=	textproc
-MASTER_SITES=	ftp://xmlsoft.org/libxslt/ \
-		http://xmlsoft.org/sources/
+MASTER_SITES=	${MASTER_SITE_GNOME:=sources/libxslt/${PKGVERSION_NOREV:R}/}
+EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://xmlsoft.org/XSLT/
-COMMENT=	XSLT parser library from the GNOME project
+HOMEPAGE=	https://gitlab.gnome.org/GNOME/libxslt
+COMMENT=	XSLT parser library
 LICENSE=	mit # with advertisement clause
 
 PATCHDIR=	${.CURDIR}/../../textproc/libxslt/patches
 DISTINFO_FILE=	${.CURDIR}/../../textproc/libxslt/distinfo
-
-post-extract:
-	cp ${WRKSRC}/libxslt/libxslt.syms ${WRKSRC}/libxslt/libxslt_solaris.syms

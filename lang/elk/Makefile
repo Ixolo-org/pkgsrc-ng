@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.45 2015/10/14 20:17:27 wiz Exp $
+# $NetBSD: Makefile,v 1.47 2025/12/08 10:01:23 wiz Exp $
 
 DISTNAME=	elk-3.99.8
-PKGREVISION=	2
+PKGREVISION=	3
 CATEGORIES=	lang
-MASTER_SITES=	http://sam.zoy.org/elk/
+MASTER_SITES=	https://sam.zoy.org/elk/
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://sam.zoy.org/elk/
+HOMEPAGE=	https://sam.zoy.org/elk/
 COMMENT=	Embeddable Scheme interpreter
 
 MAKE_JOBS_SAFE=		no

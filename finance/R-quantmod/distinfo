@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2025/01/04 22:38:15 mef Exp $
+
+BLAKE2s (R/quantmod_0.4.26.tar.gz) = 4b3e700ca22f3d5c9c0c141af84ac5db7781c8fcf5dfda5f024cebb329640b55
+SHA512 (R/quantmod_0.4.26.tar.gz) = 39521672360f366bfab038283672c0de29e64b79fa389e62d45a634358876e7a90b6fc6419c2e4835f9e7a694a065a788a528509fc25d9d51597833c10f08b61
+Size (R/quantmod_0.4.26.tar.gz) = 155454 bytes

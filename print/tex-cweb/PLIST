@@ -1,8 +1,22 @@
-@comment $NetBSD: PLIST,v 1.1.1.1 2012/03/05 16:20:18 minskim Exp $
+@comment $NetBSD: PLIST,v 1.7 2024/02/03 04:39:45 markd Exp $
+share/texmf-dist/tex/plain/cweb/ctproofmac.tex
+share/texmf-dist/tex/plain/cweb/cttwinxmac.tex
+share/texmf-dist/tex/plain/cweb/ctwimac.tex
+share/texmf-dist/tex/plain/cweb/cwebacromac.tex
+share/texmf-dist/tex/plain/cweb/cwebbin/Xcwebmac.tex
+share/texmf-dist/tex/plain/cweb/cwebbin/cweb_ecma94.sty
+share/texmf-dist/tex/plain/cweb/cwebbin/cweb_hp8.sty
+share/texmf-dist/tex/plain/cweb/cwebbin/cweb_mac8.sty
+share/texmf-dist/tex/plain/cweb/cwebbin/cweb_pc850.sty
+share/texmf-dist/tex/plain/cweb/cwebbin/dctproofmac.tex
+share/texmf-dist/tex/plain/cweb/cwebbin/dctwimac.tex
+share/texmf-dist/tex/plain/cweb/cwebbin/dcwebmac.tex
+share/texmf-dist/tex/plain/cweb/cwebbin/dcwebstrings.tex
+share/texmf-dist/tex/plain/cweb/cwebbin/fcwebmac.tex
+share/texmf-dist/tex/plain/cweb/cwebbin/icwebmac.tex
+share/texmf-dist/tex/plain/cweb/cwebbin/pdfctproofmac.tex
+share/texmf-dist/tex/plain/cweb/cwebbin/pdfctwimac.tex
+share/texmf-dist/tex/plain/cweb/cwebbin/pdfwebtocfront.tex
+share/texmf-dist/tex/plain/cweb/cwebbin/twimac-web.tex
 share/texmf-dist/tex/plain/cweb/cwebmac.tex
-share/texmf-dist/tex/plain/cweb/pdfXcwebmac.tex
-share/texmf-dist/tex/plain/cweb/pdfcwebmac.tex
-share/texmf-dist/tex/plain/cweb/pdfdcwebmac.tex
-share/texmf-dist/tex/plain/cweb/pdffcwebmac.tex
-share/texmf-dist/tex/plain/cweb/pdficwebmac.tex
-share/texmf-dist/tex/plain/cweb/pdfwebmac.tex
+share/texmf-dist/tex/plain/cweb/twinx-startup.tex

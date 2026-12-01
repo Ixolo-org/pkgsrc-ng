@@ -1,9 +1,12 @@
-$NetBSD: distinfo,v 1.2 2016/04/03 12:47:45 joerg Exp $
+$NetBSD: distinfo,v 1.13 2025/10/15 13:24:56 adam Exp $
 
-SHA1 (luminance-hdr-2.4.0.tar.bz2) = 58e711531bd20be80b4761137c9c684b4b67000f
-RMD160 (luminance-hdr-2.4.0.tar.bz2) = 41fbd29ececa8f8de89dccabd6b48a66cc870307
-SHA512 (luminance-hdr-2.4.0.tar.bz2) = aa14a13d12ba382f5f8dcb79a57aa68864678db62f036ac2d8b8959da76f20b938481932a6fff3861eb6dbc5a1d4f06bc1f3e3ca9a6ce4f7a27a9db736aa8702
-Size (luminance-hdr-2.4.0.tar.bz2) = 10507522 bytes
-SHA1 (patch-CMakeLists.txt) = 16492e3df08517fece3a03daf588a71f9296f4c3
-SHA1 (patch-src_HelpBrowser_CMakeLists.txt) = 57277fd03e6c201fb6fadc3df169276c358460fa
-SHA1 (patch-src_MainCli_commandline.cpp) = bbbe118f6712381e9324629d921d934d73e48da8
+BLAKE2s (luminance-hdr-2.6.1.1.tar.bz2) = 4ce7ce6bbc9833a8eaa336249871710d5ccbbd21e34a26a6372d0647ca9487d4
+SHA512 (luminance-hdr-2.6.1.1.tar.bz2) = 9006339037aa3a0b7332cf71e1cf143d9e700eaae1102dfb8eccea8a9d97a5bcb6331202684adf76542116927dd9a69169882518af6ebb25c85d08057fdc552e
+Size (luminance-hdr-2.6.1.1.tar.bz2) = 11569153 bytes
+SHA1 (patch-CMakeLists.txt) = db3612915d4e13c4bbfd1f1bf50fd4297846b5f7
+SHA1 (patch-build__files_Modules_CompilerSettings.cmake) = b53861203acd0804cb59560fd6ab8b8152d4fe1b
+SHA1 (patch-src_Exif_ExifOperations.cpp) = e1adceb033db85f7e59e18f42685ff9d0f5948bd
+SHA1 (patch-src_Libpfs_CMakeLists.txt) = 6cf7b440fdf22d72e2d9abbc328c715e711a15a6
+SHA1 (patch-src_Libpfs_exif_exifdata.cpp) = 07fa2f66604b760643b832eb0a5c00031e7decf9
+SHA1 (patch-src_Libpfs_manip_resize.hxx) = 9c65589fa684cd8d2d4f2482d4c94317842c55ba
+SHA1 (patch-src_TransplantExif_TransplantExifDialog.cpp) = 8bd11c7be19f699714a5a7a28ee5a415c0ac9940

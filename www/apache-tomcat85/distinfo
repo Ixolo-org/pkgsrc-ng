@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.19 2024/07/18 11:51:12 ryoon Exp $
+
+BLAKE2s (apache-tomcat-8.5.100.tar.gz) = 2aa109f10625c8b51de525bff08df2b4c7c6c614a70f502a5a3fd809ada8dcf5
+SHA512 (apache-tomcat-8.5.100.tar.gz) = 14d8dca911fe9c5b7e636e054ac2e70a532ddc358eda83ed3679e51df8baa7a397cabb8a5777b815014d46064cbc33e8d9ea75b9426dccdae54fb3913d9a54f0
+Size (apache-tomcat-8.5.100.tar.gz) = 10885192 bytes

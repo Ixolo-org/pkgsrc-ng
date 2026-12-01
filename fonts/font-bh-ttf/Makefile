@@ -1,14 +1,12 @@
-# $NetBSD: Makefile,v 1.9 2012/10/03 18:28:20 asau Exp $
-#
+# $NetBSD: Makefile,v 1.13 2023/02/28 06:59:59 wiz Exp $
 
-DISTNAME=		font-bh-ttf-1.0.3
-PKGREVISION=		1
+DISTNAME=		font-bh-ttf-1.0.4
 CATEGORIES=		fonts
 MASTER_SITES=		${MASTER_SITE_XORG:=font/}
-EXTRACT_SUFX=		.tar.bz2
+EXTRACT_SUFX=		.tar.xz
 
-MAINTAINER=		joerg@NetBSD.org
-HOMEPAGE=		http://xorg.freedesktop.org/
+MAINTAINER=		pkgsrc-users@NetBSD.org
+HOMEPAGE=		https://xorg.freedesktop.org/
 COMMENT=		Standard Bigelow & Holmes TrueType fonts
 
 GNU_CONFIGURE=		yes
@@ -19,8 +17,8 @@ FONTS_DIRS.x11=		share/fonts/X11/TTF
 INSTALLATION_DIRS=	share/doc/font-bh-ttf
 
 PKG_SYSCONFSUBDIR=	fontconfig
-CONF_FILES=	${PREFIX}/share/fontconfig/conf.avail/42-luxi-mono.conf \
-		${PKG_SYSCONFDIR}/conf.d/42-luxi-mono.conf
+CONF_FILES=		${PREFIX}/share/fontconfig/conf.avail/42-luxi-mono.conf \
+			${PKG_SYSCONFDIR}/conf.d/42-luxi-mono.conf
 
 post-install:
 	${INSTALL_DATA} ${WRKSRC}/COPYING ${DESTDIR}${PREFIX}/share/doc/font-bh-ttf

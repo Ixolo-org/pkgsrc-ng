@@ -1,35 +1,42 @@
-# $NetBSD: Makefile,v 1.8 2016/07/09 13:04:14 wiz Exp $
+# $NetBSD: Makefile,v 1.25 2026/06/28 15:41:48 wiz Exp $
 
-DISTNAME=	Mezzanine-1.2.4
-PKGNAME=	${PYPKGPREFIX}-${DISTNAME:tl}
-CATEGORIES=	www
+DISTNAME=	mezzanine-6.1.1
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
+CATEGORIES=	www python
 MASTER_SITES=	${MASTER_SITE_PYPI:=M/Mezzanine/}
 
 MAINTAINER=	ryoon@NetBSD.org
-HOMEPAGE=	http://mezzanine.jupo.org/
+HOMEPAGE=	https://github.com/stephenmcd/mezzanine
 COMMENT=	Open source content management platform on Django
 LICENSE=	2-clause-bsd
 
-DEPENDS+=	${PYPKGPREFIX}-flakes-[0-9]*:../../devel/py-flakes
-DEPENDS+=	${PYPKGPREFIX}-postgresql-[0-9]*:../../databases/py-postgresql
-DEPENDS+=	${PYPKGPREFIX}-pep8-[0-9]*:../../devel/py-pep8
-DEPENDS+=	${PYPKGPREFIX}-imaging-[0-9]*:../../graphics/py-imaging
-DEPENDS+=	${PYPKGPREFIX}-html5lib-[0-9]*:../../textproc/py-html5lib
-DEPENDS+=	${PYPKGPREFIX}-pytz-[0-9]*:../../time/py-pytz
-DEPENDS+=	${PYPKGPREFIX}-django-[0-9]*:../../www/py-django
-DEPENDS+=	${PYPKGPREFIX}-django-appconf-[0-9]*:../../www/py-django-appconf
-DEPENDS+=	${PYPKGPREFIX}-django-south-[0-9]*:../../www/py-django-south
-DEPENDS+=	${PYPKGPREFIX}-bleach-[0-9]*:../../www/py-bleach
-DEPENDS+=	${PYPKGPREFIX}-django-mezzanine-filebrowser-[0-9]*:../../www/py-django-mezzanine-filebrowser
-DEPENDS+=	${PYPKGPREFIX}-django-mezzanine-grappelli-[0-9]*:../../www/py-django-mezzanine-grappelli
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+DEPENDS+=	${PYPKGPREFIX}-Pillow>=7:../../graphics/py-Pillow
+DEPENDS+=	${PYPKGPREFIX}-beautifulsoup4>=4.5.3:../../www/py-beautifulsoup4
+DEPENDS+=	${PYPKGPREFIX}-bleach>=5:../../www/py-bleach
+DEPENDS+=	${PYPKGPREFIX}-chardet>=4:../../converters/py-chardet
+DEPENDS+=	${PYPKGPREFIX}-django>=2.2:../../www/py-django
+DEPENDS+=	${PYPKGPREFIX}-django-contrib-comments>=2.0:../../www/py-django-contrib-comments
+DEPENDS+=	${PYPKGPREFIX}-filebrowser_safe>=1.1.1:../../www/py-filebrowser_safe
+DEPENDS+=	${PYPKGPREFIX}-grappelli_safe>=1.1.1:../../www/py-grappelli_safe
+DEPENDS+=	${PYPKGPREFIX}-pytz>=2021.1:../../time/py-pytz
+DEPENDS+=	${PYPKGPREFIX}-requests>=2.1.0:../../devel/py-requests
+DEPENDS+=	${PYPKGPREFIX}-requests-oauthlib>=1.3:../../security/py-requests-oauthlib
+DEPENDS+=	${PYPKGPREFIX}-tzlocal>=2:../../time/py-tzlocal
+TEST_DEPENDS+=	${PYPKGPREFIX}-flakes>=0.6.1:../../devel/py-flakes
+TEST_DEPENDS+=	${PYPKGPREFIX}-pep8>=1.4.1:../../devel/py-pep8
 
-USE_PKGLOCALEDIR=	yes
-USE_LANGUAGES=		# none
+USE_LANGUAGES=	# none
 
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # py-django-mezzanine-filebrowser, py-django-mezzanine-grappelli, py-imaging
+PYTHON_VERSIONS_INCOMPATIBLE=	310 311
 
-MESSAGE_SUBST+=	PYTHONBIN=${PYTHONBIN}
+REPLACE_PYTHON+=	mezzanine/bin/mezzanine_project.py
+REPLACE_PYTHON+=	mezzanine/project_template/manage.py
+
+post-install:
+	cd ${DESTDIR}${PREFIX}/bin && \
+	${MV} mezzanine-project mezzanine-project-${PYVERSSUFFIX} || ${TRUE}
 
 .include "../../lang/python/application.mk"
-.include "../../lang/python/distutils.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

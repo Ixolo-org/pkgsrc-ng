@@ -1,15 +1,23 @@
-# $NetBSD: Makefile,v 1.1 2016/08/21 21:17:59 markd Exp $
+# $NetBSD: Makefile,v 1.80 2026/09/02 19:01:34 wiz Exp $
 
 DISTNAME=	krunner-${KF5VER}
+PKGREVISION=	11
 CATEGORIES=	devel
 
 HOMEPAGE=	https://community.kde.org/Frameworks
 COMMENT=	Framework for providing different actions given a string query
 LICENSE=	gnu-lgpl-v2.1
 
-.include "../../meta-pkgs/kf5/Makefile.common"
+.include "../../meta-pkgs/kde/kf5.mk"
 
-USE_TOOLS+=	msgmerge
+USE_TOOLS+=	gmake msgmerge
+
+SUBST_CLASSES+=		fix-moc
+SUBST_STAGE.fix-moc=	post-configure
+SUBST_MESSAGE.fix-moc=	Cleaning up MOC includes
+SUBST_FILES.fix-moc=	_KDE_build/autotests/CMakeFiles/*_autogen.dir/AutogenInfo.json
+SUBST_NOOP_OK.fix-moc=	yes
+SUBST_SED.fix-moc=	-e 's;"${PREFIX}/include",;;g'
 
 .include "../../x11/plasma-framework/buildlink3.mk"
 .include "../../devel/threadweaver/buildlink3.mk"

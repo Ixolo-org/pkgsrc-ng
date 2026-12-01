@@ -1,11 +1,12 @@
-# $NetBSD: Makefile,v 1.2 2016/01/30 04:05:54 markd Exp $
+# $NetBSD: Makefile,v 1.6 2022/04/10 12:25:59 markd Exp $
 
 DISTNAME=	pst-tree
-PKGNAME=	tex-${DISTNAME}-1.12
-TEXLIVE_REV=	21589
+PKGNAME=	tex-${DISTNAME}-1.14
+TEXLIVE_REV=	60421
 
 MAINTAINER=	minskim@NetBSD.org
-COMMENT=	Trees, using pstricks
+HOMEPAGE=	https://ctan.org/pkg/pst-tree
+COMMENT=	Trees, using PSTricks
 LICENSE=	lppl-1.3c
 
 DEPENDS+=	tex-pst-node-[0-9]*:../../graphics/tex-pst-node

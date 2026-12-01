@@ -1,17 +1,23 @@
-# $NetBSD: Makefile,v 1.31 2014/09/17 10:50:15 wiz Exp $
+# $NetBSD: Makefile,v 1.42 2025/06/19 00:01:04 khorben Exp $
 
-DISTNAME=	phpPgAdmin-5.1
-PKGNAME=	${DISTNAME:S/PgAdmin/pgadmin/}
-PKGREVISION=	1
+DISTNAME=	phpPgAdmin-7.14.7
+PKGNAME=	${PHP_PKG_PREFIX}-${DISTNAME:S/PgAdmin/pgadmin/}
 CATEGORIES=	databases www
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=phppgadmin/}
-EXTRACT_SUFX=	.tar.bz2
+MASTER_SITES=	${MASTER_SITE_GITHUB:=ReimuHakurei/}
+GITHUB_PROJECT=	phppgadmin
+GITHUB_TAG=	v${PKGVERSION_NOREV}-mod
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://phppgadmin.sourceforge.net/
-COMMENT=	Set of PHP-scripts to administer PostgreSQL over the WWW
+HOMEPAGE=	https://github.com/ReimuHakurei/phppgadmin
+LICENSE=	gnu-gpl-v2
+COMMENT=	Set of PHP scripts to administer PostgreSQL over the WWW
 
-DEPENDS+=	${PHP_PKG_PREFIX}-pgsql>=4.2.0:../../databases/php-pgsql
+WRKSRC=		${WRKDIR}/${DISTNAME}-mod
+
+DEPENDS+=	${PHP_PKG_PREFIX}-mbstring>=${PHP_BASE_VERS}:../../converters/php-mbstring
+DEPENDS+=	${PHP_PKG_PREFIX}-pgsql>=${PHP_BASE_VERS}:../../databases/php-pgsql
+
+PHP_VERSIONS_INCOMPATIBLE=	56
 
 MESSAGE_SUBST+=	EGDIR=${EGDIR}
 
@@ -24,11 +30,6 @@ DOCDIR=		${PREFIX}/share/doc/phppgadmin
 CONF_FILES=	${EGDIR}/config.inc.php-dist ${PHPPGBASE}/conf/config.inc.php
 DOC_FILES=	CREDITS DEVELOPERS FAQ HISTORY INSTALL LICENSE TODO \
 		TRANSLATORS
-
-REPLACE_INTERPRETER+=	pkgsrc-php
-REPLACE.pkgsrc-php.old=	.*php
-REPLACE.pkgsrc-php.new=	${PREFIX}/bin/php
-REPLACE_FILES.pkgsrc-php=	build_tests.php
 
 do-configure:
 	${SED} -e "s#/usr/bin/pg#${PREFIX}/bin/pg#" \

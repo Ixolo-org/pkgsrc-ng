@@ -1,0 +1,17 @@
+@comment $NetBSD: PLIST,v 1.3 2025/02/23 18:53:31 wiz Exp $
+bin/pep440-${PYVERSSUFFIX}
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/entry_points.txt
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/pep440/__init__.py
+${PYSITELIB}/pep440/__init__.pyc
+${PYSITELIB}/pep440/__init__.pyo
+${PYSITELIB}/pep440/__main__.py
+${PYSITELIB}/pep440/__main__.pyc
+${PYSITELIB}/pep440/__main__.pyo
+${PYSITELIB}/pep440/core.py
+${PYSITELIB}/pep440/core.pyc
+${PYSITELIB}/pep440/core.pyo
+${PYSITELIB}/pep440/py.typed

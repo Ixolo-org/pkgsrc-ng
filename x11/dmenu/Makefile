@@ -1,19 +1,17 @@
-# $NetBSD: Makefile,v 1.11 2015/11/11 16:13:12 leot Exp $
-#
+# $NetBSD: Makefile,v 1.24 2025/12/20 15:52:04 nia Exp $
 
-DISTNAME=	dmenu-4.6
+DISTNAME=	dmenu-5.4
 CATEGORIES=	x11
-MASTER_SITES=	http://dl.suckless.org/tools/
+MASTER_SITES=	https://dl.suckless.org/tools/
 
 MAINTAINER=	leot@NetBSD.org
-HOMEPAGE=	http://tools.suckless.org/dmenu
+HOMEPAGE=	https://tools.suckless.org/dmenu
 COMMENT=	Dynamic menu for X
 LICENSE=	mit
 
 MAKE_JOBS_SAFE=	no
 
 NO_CONFIGURE=	yes
-USE_LANGUAGES=	c99
 
 # Adjust config.mk
 SUBST_CLASSES+=		makefile
@@ -28,6 +26,8 @@ SUBST_SED.makefile+=	-e 's,^LDFLAGS *= ,LDFLAGS += ,'
 SUBST_SED.makefile+=	-e 's/-I$${FREETYPEINC}/$${FREETYPEINC}/'
 SUBST_SED.makefile+=	-e 's,^FREETYPEINC *=.*,FREETYPEINC != freetype-config --cflags,'
 SUBST_SED.makefile+=	-e 's/cc/${CC:Q}/'
+
+CFLAGS.SunOS+=		-D__EXTENSIONS__
 
 INSTALLATION_DIRS=	bin ${PKGMANDIR}/man1
 

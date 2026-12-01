@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/04 03:29:09 agc Exp $
+$NetBSD: distinfo,v 1.8 2024/02/09 21:03:31 wiz Exp $
 
-SHA1 (xmore-1.0.2.tar.bz2) = 7db4e5feb82d5d05038722d3af00d28e103bed18
-RMD160 (xmore-1.0.2.tar.bz2) = d92615867445f60229c991d9dc59b8a99a60815d
-SHA512 (xmore-1.0.2.tar.bz2) = 718ad254beaae57475cead3815fc7625692699c76749c64e3aeb722daf5e1cecbea9d1207e3427d6a5d0aa240a6aaf678ea1656d6731b9f47e1a8045d62c3efb
-Size (xmore-1.0.2.tar.bz2) = 107340 bytes
+BLAKE2s (xmore-1.0.4.tar.xz) = 9c3058c6ba810ac1c5cf2de2ed7bbce72b4fbcd8d67cc77c2f39099f128ec0ca
+SHA512 (xmore-1.0.4.tar.xz) = 52ac9bca78431f5f830b4607ff2cc375ab90e11380e0d4d3e591689359806cc7c7ec92c713d4d65742f40407e4f407c372759e5d03e30a30dfd866e6d5c6f6f7
+Size (xmore-1.0.4.tar.xz) = 122624 bytes

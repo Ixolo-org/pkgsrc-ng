@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.20 2016/07/09 13:03:57 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.31 2025/11/17 11:01:09 wiz Exp $
 
 DISTNAME=		routeplanner_0.11
 PKGNAME=		routeplanner-cli-0.11
-PKGREVISION=		4
+PKGREVISION=		8
 CATEGORIES=		misc
 MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=routeplanner/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://routeplanner.sourceforge.net/
+HOMEPAGE=		https://routeplanner.sourceforge.net/
 COMMENT=		Highway trip planner written in Python
 
 WRKSRC=			${WRKDIR}/routeplanner-0.11
@@ -16,9 +15,9 @@ NO_BUILD=		yes
 USE_TOOLS+=		gzip
 
 REPLACE_PYTHON=	rpcli
-RPLIBDIR=		${PREFIX}/lib/routeplanner
-RPPY= rpcli.py rpcountry.py rpdbase.py rpunits.py rpcity.py rproute.py
-RPDB= Basic-USA.rpl3 NorthAmerica.rpl3
+RPLIBDIR=	${PREFIX}/lib/routeplanner
+RPPY=		rpcli.py rpcountry.py rpdbase.py rpunits.py rpcity.py rproute.py
+RPDB=		Basic-USA.rpl3 NorthAmerica.rpl3
 
 RP_LIBDIR_SED=	"s|/usr/share/routeplanner|${RPLIBDIR}|g"
 
@@ -41,7 +40,6 @@ do-install:
 	done
 
 # optional speedup
-#PYTHON_VERSIONS_INCOMPATIBLE= 34 35 # py-kjbuckets
 #.include "../../devel/py-kjbuckets/buildlink3.mk"
 #.include "../../devel/py-pqueue/buildlink3.mk"
 

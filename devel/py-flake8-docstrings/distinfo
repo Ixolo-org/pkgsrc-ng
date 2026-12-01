@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2023/05/03 20:00:36 adam Exp $
+
+BLAKE2s (flake8_docstrings-1.7.0.tar.gz) = dc08516dc2f94c5b99d66627d9bfc6fc2f8f50ad04a2f0babe581ab5d068519d
+SHA512 (flake8_docstrings-1.7.0.tar.gz) = 43faf3b3024935cc204107e127d72fcb2e15e3d370fdd9a350533a7aab16556b5631ab15b1820a0b6263a7538c15e9937f0c89a13578787f7d0e35291de00980
+Size (flake8_docstrings-1.7.0.tar.gz) = 5995 bytes

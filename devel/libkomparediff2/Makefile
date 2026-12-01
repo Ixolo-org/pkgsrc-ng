@@ -1,14 +1,17 @@
-# $NetBSD: Makefile,v 1.5 2016/03/05 11:28:23 jperkin Exp $
+# $NetBSD: Makefile,v 1.72 2026/09/06 11:02:45 markd Exp $
 
-DISTNAME=	libkomparediff2-${_KDE_VERSION}
-PKGREVISION=	4
+DISTNAME=	libkomparediff2-${KAPPSVER}
 CATEGORIES=	devel
+
+HOMEPAGE=	https://kde.org/applications/development/kompare/
 COMMENT=	Library to compare files and strings
+LICENSE=	gnu-gpl-v2 AND gnu-fdl-v1.2
 
-.include "../../meta-pkgs/kde4/Makefile.kde4"
+.include "../../meta-pkgs/kde/applications.mk"
 
-.include "../../meta-pkgs/kde4/kde4.mk"
+USE_TOOLS+=	msgmerge
 
-.include "../../x11/kdelibs4/buildlink3.mk"
-
+.include "../../devel/kf6-kio/buildlink3.mk"
+.include "../../x11/kf6-kxmlgui/buildlink3.mk"
+.include "../../x11/qt6-qtbase/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

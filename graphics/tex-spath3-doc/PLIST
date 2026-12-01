@@ -1,0 +1,9 @@
+@comment $NetBSD: PLIST,v 1.2 2025/05/08 08:52:14 markd Exp $
+share/texmf-dist/doc/latex/spath3/README.txt
+share/texmf-dist/doc/latex/spath3/calligraphy.pdf
+share/texmf-dist/doc/latex/spath3/calligraphy.tex
+share/texmf-dist/doc/latex/spath3/knots.pdf
+share/texmf-dist/doc/latex/spath3/knots.tex
+share/texmf-dist/doc/latex/spath3/spath3.pdf
+share/texmf-dist/doc/latex/spath3/spath3.tex
+share/texmf-dist/doc/latex/spath3/spath3_code.pdf

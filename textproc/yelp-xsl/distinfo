@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.10 2016/05/07 08:43:00 prlw1 Exp $
+$NetBSD: distinfo,v 1.17 2026/08/30 14:36:56 wiz Exp $
 
-SHA1 (yelp-xsl-3.20.1.tar.xz) = d42892b05d19b909d46b2dbbe5a891a036f48fd7
-RMD160 (yelp-xsl-3.20.1.tar.xz) = 5a64b79eaf4fd8a2ba85d8ca369af2541976941a
-SHA512 (yelp-xsl-3.20.1.tar.xz) = 7ea22c3180261917d1a277a9b5023f9b2b22346bc3f55cdb1c61c4ae8f78411da93058b55f99c25c9a1bedad21ffa6c3dc460e1ee98614a84a4efa2c2449baac
-Size (yelp-xsl-3.20.1.tar.xz) = 568400 bytes
+BLAKE2s (yelp-xsl-42.4.tar.xz) = 8787c5e716f0b2255232b1fea3070abfe2f397281ede1d01172eacd6eb256de4
+SHA512 (yelp-xsl-42.4.tar.xz) = bd70ec8b04ec866bcd895be0451700fbbdc75ad8742f78a6b4bc9100a0d09cc71630c5c9e3ffe7c135a90f48511ac3c5a31a02eb295cd18836885f29ed28ffb4
+Size (yelp-xsl-42.4.tar.xz) = 394536 bytes

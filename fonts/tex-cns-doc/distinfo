@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 20:44:51 agc Exp $
+$NetBSD: distinfo,v 1.5 2021/10/26 10:27:43 nia Exp $
 
-SHA1 (tex-cns-15878/cns.doc.tar.xz) = 1712c2a1c2e542bcd6cd92a9af28bfc2fc8548b2
-RMD160 (tex-cns-15878/cns.doc.tar.xz) = bb96c1964a8aa8c8f5486bc4f23454883984daa0
-SHA512 (tex-cns-15878/cns.doc.tar.xz) = 31f5bfedeeb8cc9661522e0430425b45cb46c604dabd6b9ec5211d918789d94eb41687cacd70f7572dc8184ebd97a1b48eb27167841f4b931fdd21eeb12d853e
-Size (tex-cns-15878/cns.doc.tar.xz) = 756 bytes
+BLAKE2s (tex-cns-45677/cns.doc.tar.xz) = fc86e3cd42678c9df67f6a5e4a133b33f992cdb99c5fd713967beb3a79e3f9c9
+SHA512 (tex-cns-45677/cns.doc.tar.xz) = 9097cd54f01a31f7299c0e175c646922d533a971a3e4e448b9fc2bc0e34afc13558bf22abcad837dffd7cf5ccfefeabb164cd4f9e8824d19505a76b6d89e77c5
+Size (tex-cns-45677/cns.doc.tar.xz) = 756 bytes

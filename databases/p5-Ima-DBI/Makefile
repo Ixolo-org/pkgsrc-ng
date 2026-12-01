@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.19 2016/06/08 19:22:28 wiz Exp $
+# $NetBSD: Makefile,v 1.30 2026/07/16 19:01:41 wiz Exp $
 #
 
 DISTNAME=		Ima-DBI-0.35
 PKGNAME=		p5-${DISTNAME}
-PKGREVISION=		8
+PKGREVISION=		18
 CATEGORIES=		perl5
 MASTER_SITES=		${MASTER_SITE_PERL_CPAN:=../by-authors/id/P/PE/PERRIN/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://search.cpan.org/dist/Ima-DBI/
+HOMEPAGE=		https://metacpan.org/release/Ima-DBI
 COMMENT=		Perl5 module for DB connection caching and organization
 
 DEPENDS+=		p5-DBI>=1.20:../../databases/p5-DBI

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2016/02/20 15:03:34 khorben Exp $
+$NetBSD: distinfo,v 1.9 2022/04/15 21:16:50 khorben Exp $
 
-SHA1 (Mixer-0.2.0.tar.gz) = 2f8597cc0c12c1b0811cd5a7ae3f324607f70b57
-RMD160 (Mixer-0.2.0.tar.gz) = 7da68f784cc44fbacaa2a06f8427ab174c47a9b2
-SHA512 (Mixer-0.2.0.tar.gz) = 72f55a4b5e507c7736dfbefe7897500e97331f0565ea0ea6d62fc00c9a1b79650eb19ed75c680cf4ad2e4a768de8faa77f5ed2b9088bba405135bbacb940db7d
-Size (Mixer-0.2.0.tar.gz) = 31945 bytes
+BLAKE2s (Mixer-0.4.1.tar.gz) = 3aa83c50d999d88f48456afe882cf07d2ed93b215e882c95236821df1defb5b6
+SHA512 (Mixer-0.4.1.tar.gz) = ae30b955efc58d31a561f47787eb9d50b4ddaed74a9c07f84f11e0e7203e3b18cfa2fbd1c75b2b889428e31e063bcd9afc07d00fa33ace306c993e9c2dca06ac
+Size (Mixer-0.4.1.tar.gz) = 31489 bytes

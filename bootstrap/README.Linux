@@ -1,32 +1,76 @@
-$NetBSD: README.Linux,v 1.5 2015/02/28 18:50:46 prlw1 Exp $
+$NetBSD: README.Linux,v 1.16 2026/04/21 17:37:00 bsiegert Exp $
 
-Please read the general README file as well.
+# General
 
-==========================================================================
+Generally, bootstrapping on GNU/Linux is expected to Just Work with
+gcc.
 
-Some versions of Linux (RHEL3 Update 2 for i386 for example) have a
-/usr/lib/libacl.la libtool archive file that lists /lib/libattr.la as a
-dependency.  However, libattr.la does not exist in /lib/libattr.la.  If
-this is the case, the bootstrap will fail with
+# Compilers
 
-grep: /lib/libattr.la: No such file or directory
-/usr/pkgsrc/bootstrap/work/wrk/pkgtools/pkg_install/work/.tools/bin/sed: can't read /lib/libattr.la: No such file or directory
-libtool: link: `/lib/libattr.la' is not a valid libtool archive
+## gcc
 
-The solution is to copy /usr/lib/libattr.la to /lib/libattr.la with:
+gcc is the standard approach.
 
-cp -p /usr/lib/libattr.la /lib
+As of 2022 it has been reported that systems with gcc 4.8 (e.g. RHEL7)
+do not bootstrap, but that gcc7 (AWS-flavored RHEL7) and gcc8 (RHEL8) succeed.
 
-==========================================================================
+## clang
 
-Some versions of Linux (for example Debian GNU/Linux) need either libtermcap
-or libcurses (libncurses).  Installing the distributions libncurses-dev
-package (or equivalent) should fix the problem.
+There are no reports of success or failure with clang.
 
-==========================================================================
+## icc
 
-pkgsrc supports both gcc (GNU Compiler Collection) and icc (Intel C++
-Compiler). gcc is the default. icc 8.0 and 8.1 on i386 have been tested.
+It was reported in 2008 that icc (Intel C++ Compiler) 8.0 and 8.1
+have been tested on i386.  See the old section at the end.
+
+# Alpine and derivatives
+
+After bootstrap, if you want to be using pkgsrc build/install locking,
+install a more featureful ps(1) than BusyBox's:
+
+	apk add procps
+
+You may also find that pkgsrc needs a more featureful date(1),
+such as GNU's:
+
+	apk add coreutils
+
+# Debian and derivatives
+
+For Debian and derivatives such as Ubuntu the following packages should be
+installed prior to attempting bootstrap:
+
+apt install cvs libncurses libncurses-dev gcc g++ zlib1g-dev \
+		zlib1g libssl-dev libudev-dev gawk
+
+# Slackware
+
+On a fresh installation of Slackware, you need to install the diffutils
+package if it is not already installed.
+
+# RedHat and derivatives
+
+In 2022, pkgsrc bootstrapped ok on RHEL 8.5, and packages generally worked.
+
+# NixOS
+
+stdenv.cc should be installed prior to attempting bootstrap.
+
+Please note that if you run the Nix garbage collector and it collects
+libc, every pkgsrc binary (including binaries generated during bootstrap)
+will need to be rebuilt.
+
+# musl
+
+Linux with musl was reported to work in 2022.
+
+# Termux (Android)
+
+In 2022, unprivileged bootstrap failed.
+
+# Very old information
+
+## Details of using icc (last update 2005
 
 To bootstrap using icc, assuming the default icc installation
 directory:

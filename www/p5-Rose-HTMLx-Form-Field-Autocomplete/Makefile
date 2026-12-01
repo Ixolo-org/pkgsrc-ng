@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.10 2016/06/08 19:25:14 wiz Exp $
+# $NetBSD: Makefile,v 1.21 2026/07/16 19:06:15 wiz Exp $
 
 DISTNAME=	Rose-HTMLx-Form-Field-Autocomplete-0.02
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	8
+PKGREVISION=	18
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Rose/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/perldoc?Rose::HTMLx::Form::Field::Autocomplete
+HOMEPAGE=	https://metacpan.org/pod/Rose::HTMLx::Form::Field::Autocomplete
 COMMENT=	Ajax autocompletion for text fields
 
 DEPENDS+=	p5-Rose-HTML-Objects>=0.01:../../www/p5-Rose-HTML-Objects

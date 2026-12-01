@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.26 2013/09/10 14:41:18 joerg Exp $
+# $NetBSD: Makefile,v 1.28 2019/11/04 19:58:01 rillig Exp $
 #
 
 DISTNAME=	stylewriter
@@ -8,19 +8,19 @@ CATEGORIES=	print
 MASTER_SITES=	ftp://ftp.NetBSD.org/pub/NetBSD/packages/distfiles/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://homepage.mac.com/monroe/styl/
+#HOMEPAGE=	http://homepage.mac.com/monroe/styl/
 COMMENT=	Apple StyleWriter driver for un*x
 
 DEPENDS+=	enscript>=1.6.3nb1:../../print/enscript
 
 USE_BSD_MAKEFILE=	yes
-USE_TOOLS+=	gs:run
-NO_CONFIGURE=	yes
+USE_TOOLS+=		gs:run
+NO_CONFIGURE=		yes
 
 INSTALLATION_DIRS=	sbin
 
 CWARNFLAGS.clang=	-Wno-error=pointer-sign
-MAKE_ENV+=	CWARNFLAGS.clang=${CWARNFLAGS.clang:Q}
+MAKE_ENV+=		CWARNFLAGS.clang=${CWARNFLAGS.clang:Q}
 
 PLIST_SRC=	${WRKDIR}/PLIST
 FILTER_DIR=	libexec/stylewriter

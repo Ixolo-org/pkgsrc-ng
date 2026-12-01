@@ -1,9 +1,13 @@
-# $NetBSD: Makefile,v 1.31 2016/09/12 14:44:08 taca Exp $
-#
+# $NetBSD: Makefile,v 1.70 2026/01/07 08:46:25 wiz Exp $
 
-DISTNAME=	SOPE-2.3.14
+DISTNAME=	SOPE-2.4.3
+PKGNAME=	${DISTNAME}
+PKGREVISION=	3
 CATEGORIES=	devel
-MASTER_SITES=	http://www.sogo.nu/files/downloads/SOGo/Sources/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=Alinto/}
+GITHUB_PROJECT=	sope
+GITHUB_TAG=	refs/tags/${DISTNAME}
+DIST_SUBDIR=	${GITHUB_PROJECT}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	https://github.com/inverse-inc/sope
@@ -13,10 +17,13 @@ LICENSE=	gnu-lgpl-v2
 
 USE_TOOLS+=	gmake
 
-WRKSRC=		${WRKDIR}/SOPE
+WRKSRC=		${WRKDIR}/${GITHUB_PROJECT}-${DISTNAME}
 HAS_CONFIGURE=	yes
 
 CONFIGURE_ARGS=	--with-gnustep --enable-debug --disable-strip
+
+# ld: -r and -pie may not be used together
+MKPIE_SUPPORTED=	no
 
 pre-configure:
 	${TEST} -e ${BUILDLINK_DIR}/lib/libmysqlclient.so || \

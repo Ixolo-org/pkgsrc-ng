@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.71 2016/07/09 06:39:10 wiz Exp $
+# $NetBSD: Makefile,v 1.80 2025/11/17 11:01:37 wiz Exp $
 
 DISTNAME=	adzap-20110915
-PKGREVISION=	3
+PKGREVISION=	9
 CATEGORIES=	www perl5
 MASTER_SITES=	http://adzapper.sourceforge.net/
 
 MAINTAINER=	simonb@NetBSD.org
-HOMEPAGE=	http://adzapper.sourceforge.net/
+HOMEPAGE=	https://adzapper.sourceforge.net/
 COMMENT=	Filter out animated ad banners from web pages
 LICENSE=	2-clause-bsd
 
@@ -24,6 +24,8 @@ SUBST_MESSAGE.paths=	Fixing absolute paths.
 SUBST_FILES.paths=	scripts/squid_redirect
 SUBST_FILES.paths+=	scripts/wrapzap
 SUBST_VARS.paths=	PREFIX
+
+DEPENDS+=		p5-Perl4-CoreLibs-[0-9]*:../../devel/p5-Perl4-CoreLibs
 
 do-install:
 	${INSTALL_SCRIPT} ${WRKSRC}/scripts/squid_redirect-nodata \

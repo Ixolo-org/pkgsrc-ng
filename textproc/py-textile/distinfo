@@ -1,7 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/11/04 02:00:04 agc Exp $
+$NetBSD: distinfo,v 1.14 2026/05/11 05:41:46 adam Exp $
 
-SHA1 (textile-2.1.5.tar.gz) = 16a4930fc3ef1afa3360e63af382258cc881a341
-RMD160 (textile-2.1.5.tar.gz) = ed4163df4b7e586de23c054fc243f7631c7962c3
-SHA512 (textile-2.1.5.tar.gz) = 9a9655c5032120aac014f5a4c741d1a0cff7dbdef40389beb4856cdd188e96bb073c9ed878e90d7597d92e3b5bddb331275a96b06533d9fe7e32469c27a35962
-Size (textile-2.1.5.tar.gz) = 16541 bytes
-SHA1 (patch-textile_tests_____init____.py) = 71c27bd218a82b80b18d0198c5c1d2996c447e0a
+BLAKE2s (textile-4.0.4.tar.gz) = 61bb8bf173ad70ef873f00302a84a212627e39405eea1d328a8cb1838114bf19
+SHA512 (textile-4.0.4.tar.gz) = 7058595cc2497c7106bfd7d9e2fff638faae40656508b49c4e447db46db36077fdfbab6ebe673d8dd1c92af2b237b94c9f2038b5ca64abc3fb8dc9280b9ba39e
+Size (textile-4.0.4.tar.gz) = 57322 bytes

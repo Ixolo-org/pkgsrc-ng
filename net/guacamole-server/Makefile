@@ -1,18 +1,19 @@
-# $NetBSD: Makefile,v 1.3 2016/09/19 13:04:25 wiz Exp $
+# $NetBSD: Makefile,v 1.71 2026/09/02 19:03:55 wiz Exp $
 
-DISTNAME=	guacamole-server-0.9.9
-PKGREVISION=	2
+DISTNAME=	guacamole-server-1.0.0
+PKGREVISION=	46
 CATEGORIES=	net
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=guacamole/}
+MASTER_SITES=	${MASTER_SITE_APACHE:=guacamole/${PKGVERSION_NOREV}/source/}
 
-MAINTAINER=	jperkin@joyent.com
-HOMEPAGE=	http://guacamole.incubator.apache.org/
+MAINTAINER=	pkgsrc-users@pkgsrc.org
+HOMEPAGE=	https://guacamole.incubator.apache.org/
 COMMENT=	Clientless remote desktop gateway
-LICENSE=	mit
+LICENSE=	apache-2.0
 
 GNU_CONFIGURE=	yes
 USE_LANGUAGES=	c99
-USE_TOOLS=	pkg-config
+USE_LIBTOOL=	yes
+USE_TOOLS=	perl pkg-config
 
 EGDIR=			${PREFIX}/share/examples/guacamole
 PKG_SYSCONFSUBDIR=	guacamole
@@ -31,11 +32,18 @@ CONFIGURE_ARGS+=	--with-vorbis
 CONFIGURE_ARGS+=	--with-webp
 
 CFLAGS.SunOS+=	-D__EXTENSIONS__	# getopt()
+CFLAGS.NetBSD+=	-D_NETBSD_SOURCE	# u_char for CMSG_DATA
+
+# not portable enough for that
+BUILDLINK_TRANSFORM+=	rm:-Werror
 
 SUBST_CLASSES+=		manpath
 SUBST_STAGE.manpath=	pre-configure
 SUBST_FILES.manpath=	src/guacd/man/guacd.conf.5
 SUBST_SED.manpath=	-e 's,/etc/guacamole,${PKG_SYSCONFDIR},g'
+SUBST_NOOP_OK.manpath=	yes # PKG_SYSCONFBASE=/etc
+
+REPLACE_PERL+=		src/protocols/rdp/keymaps/generate.pl
 
 INSTALLATION_DIRS=	share/examples/guacamole
 
@@ -53,7 +61,7 @@ post-install:
 .include "../../graphics/libwebp/buildlink3.mk"
 .include "../../graphics/png/buildlink3.mk"
 .include "../../mk/jpeg.buildlink3.mk"
-.include "../../net/freerdp/buildlink3.mk"
+.include "../../net/freerdp2/buildlink3.mk"
 .include "../../net/libtelnet/buildlink3.mk"
 .include "../../net/libvncserver/buildlink3.mk"
 .include "../../security/libssh2/buildlink3.mk"

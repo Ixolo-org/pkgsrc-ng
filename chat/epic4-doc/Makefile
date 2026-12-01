@@ -1,16 +1,12 @@
-# $NetBSD: Makefile,v 1.12 2016/01/22 09:07:39 zafer Exp $
-#
+# $NetBSD: Makefile,v 1.16 2025/12/09 08:32:49 wiz Exp $
 
 DISTNAME=	epic4-help-20050315
 PKGNAME=	epic4-doc-1.0.20050315
 CATEGORIES=	chat
-MASTER_SITES=	ftp://ftp.epicsol.org/pub/epic/EPIC4-PRODUCTION/ \
-		ftp://ftp.freenet.de/pub/ftp.prbh.org/pub/epic/EPIC4-PRODUCTION/ \
-		http://ftp.freenet.de/pub/ftp.prbh.org/pub/epic/EPIC4-PRODUCTION/ \
-		ftp://totem.fix.no/pub/mirrors/epic/EPIC4-PRODUCTION/
+MASTER_SITES=	https://ftp.epicsol.org/pub/epic/EPIC4-PRODUCTION/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.epicsol.org/
+HOMEPAGE=	https://www.epicsol.org/
 COMMENT=	Additional documentation for epic4 package
 
 DEPENDS+=	epic4>=2.0:../../chat/epic4

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.18 2023/05/19 09:33:26 wiz Exp $
+
+BLAKE2s (dMagnetic_0.37.tar.bz2) = 44566ff67220c9ed2c58e7289af7ed651c8b36ada0ccc97804638bc926c6ee92
+SHA512 (dMagnetic_0.37.tar.bz2) = 44f2a7abcf0f97887f02c1567937cfcac54168effa2289766e4b2798773ad9561f634f028f36051faac229adf3cb27199a7df331fbf59e8981beb76941f29710
+Size (dMagnetic_0.37.tar.bz2) = 93405 bytes

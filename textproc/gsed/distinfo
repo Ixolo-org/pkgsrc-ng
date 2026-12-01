@@ -1,7 +1,7 @@
-$NetBSD: distinfo,v 1.21 2015/11/04 01:59:30 agc Exp $
+$NetBSD: distinfo,v 1.37 2026/05/13 06:02:26 wiz Exp $
 
-SHA1 (sed-4.2.2.tar.bz2) = f17ab6b1a7bcb2ad4ed125ef78948092d070de8f
-RMD160 (sed-4.2.2.tar.bz2) = 24797695f49c6bfd73236d1764f69fd3f9352202
-SHA512 (sed-4.2.2.tar.bz2) = dbbb0bb348fac54612d29182c09c88bda7096dea03bd94f03c580c24146e65a06db12808c6a1a9adc94548fa3843511e3e80b251cb07142110cf149eab23f573
-Size (sed-4.2.2.tar.bz2) = 1059414 bytes
-SHA1 (patch-sed_utils.c) = b84197d9286406b60a7f222d2d1a84aeb13e720a
+BLAKE2s (sed-4.10.tar.xz) = 06aed69bebe445d569305e5d6a3259f9219117d6bd3c86e95c752d25ef59d065
+SHA512 (sed-4.10.tar.xz) = 20224df834b363ca1357024234bb93df3929c252c40c7ef3d23e78fc05177c7986e3145a5049d63db746a4dc2c97befb0324a87ea081507292ff6cd5383ee9db
+Size (sed-4.10.tar.xz) = 1732800 bytes
+SHA1 (patch-Makefile.in) = 43e496f0305756eef1c821ae47f25709eb8e65e9
+SHA1 (patch-gnulib-tests_pselect.c) = d25ce77076386804a01a0085d6619c9896ecf5d3

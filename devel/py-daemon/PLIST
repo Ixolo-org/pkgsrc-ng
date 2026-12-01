@@ -1,4 +1,10 @@
-@comment $NetBSD: PLIST,v 1.2 2014/01/19 09:09:13 wiz Exp $
+@comment $NetBSD: PLIST,v 1.9 2026/01/06 18:50:50 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE.ASF-2
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE.GPL-3
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
 ${PYSITELIB}/daemon/__init__.py
 ${PYSITELIB}/daemon/__init__.pyc
 ${PYSITELIB}/daemon/__init__.pyo
@@ -8,18 +14,3 @@ ${PYSITELIB}/daemon/daemon.pyo
 ${PYSITELIB}/daemon/pidfile.py
 ${PYSITELIB}/daemon/pidfile.pyc
 ${PYSITELIB}/daemon/pidfile.pyo
-${PYSITELIB}/daemon/runner.py
-${PYSITELIB}/daemon/runner.pyc
-${PYSITELIB}/daemon/runner.pyo
-${PYSITELIB}/daemon/version/__init__.py
-${PYSITELIB}/daemon/version/__init__.pyc
-${PYSITELIB}/daemon/version/__init__.pyo
-${PYSITELIB}/daemon/version/version_info.py
-${PYSITELIB}/daemon/version/version_info.pyc
-${PYSITELIB}/daemon/version/version_info.pyo
-${PYSITELIB}/${EGG_INFODIR}/PKG-INFO
-${PYSITELIB}/${EGG_INFODIR}/SOURCES.txt
-${PYSITELIB}/${EGG_INFODIR}/dependency_links.txt
-${PYSITELIB}/${EGG_INFODIR}/not-zip-safe
-${PYSITELIB}/${EGG_INFODIR}/requires.txt
-${PYSITELIB}/${EGG_INFODIR}/top_level.txt

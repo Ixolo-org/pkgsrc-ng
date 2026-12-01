@@ -1,10 +1,11 @@
-# $NetBSD: Makefile,v 1.2 2016/01/26 11:17:39 markd Exp $
-# TeX Live Revision 15878
+# $NetBSD: Makefile,v 1.4 2022/04/14 04:38:23 markd Exp $
 
-DISTNAME=	SIstyle
+DISTNAME=	sistyle
 PKGNAME=	tex-${DISTNAME}-2.3a
+TEXLIVE_REV=	59682
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://ctan.org/pkg/sistyle
 COMMENT=	Package to typeset SI units, numbers and angles
 LICENSE=	lppl-1.3c
 

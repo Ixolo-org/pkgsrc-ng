@@ -1,3 +1,0 @@
-@comment $NetBSD: PLIST,v 1.1 2013/08/15 14:23:01 richard Exp $
-${PYSITELIB}/${EGG_FILE}
-${PYSITELIB}/cdecimal.so

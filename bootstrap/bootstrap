@@ -1,6 +1,6 @@
 #! /bin/sh
 
-# $NetBSD: bootstrap,v 1.232 2016/06/22 11:40:16 joerg Exp $
+# $NetBSD: bootstrap,v 1.335 2025/04/21 15:57:33 wiz Exp $
 #
 # Copyright (c) 2001-2011 Alistair Crooks <agc@NetBSD.org>
 # All rights reserved.
@@ -31,8 +31,11 @@
 # compiler/linker flags: CFLAGS, CPPFLAGS, LDFLAGS, LIBS
 # tools: CP, GREP, ID, MKDIR, SH, TEST, TOUCH, XARGS
 
-
-BOOTSTRAP_VERSION=20060721
+# The bootstrap program must be able to run with very limited shells.
+# It must not use any of the following features:
+#
+# * the ${var%pattern} or ${var#pattern} expansions
+# * the $(command) subshell
 
 # Don't let the bootstrap program get confused by a pre-existing mk.conf
 # file.
@@ -56,51 +59,31 @@ wrkdir="`pwd`/work"
 usage="Usage: $0 "'
     [ --abi [32|64] ]
     [ --binary-kit <tarball> ]
-    [ --binary-macpkg <pkg> ]
     [ --compiler <compiler> ]
-    [ --cwrappers ]
+    [ --cwrappers <auto|yes|no> ]
     [ --full ]
     [ --gzip-binary-kit <tarball> ]
     [ --help ]
+    [ --machine-arch <arch> ]
     [ --make-jobs <num> ]
     [ --mk-fragment <mk.conf> ]
     [ --pkgdbdir <pkgdbdir> ]
     [ --pkginfodir <pkginfodir> ]
     [ --pkgmandir <pkgmandir> ]
     [ --prefer-pkgsrc <list|yes|no> ]
+    [ --prefer-native <list|yes|no> ]
     [ --prefix <prefix> ]
     [ --preserve-path ]
     [ --quiet ]
+    [ --sysconfbase <sysconfbase> ]
     [ --sysconfdir <sysconfdir> ]
     [ --unprivileged | --ignore-user-check ]
     [ --varbase <varbase> ]
     [ --workdir <workdir> ]
 '
 
-# strip / for BSD/OS, strip - for HP-UX
+# strip / for OSF/1, strip - for HP-UX
 opsys=`uname -s | tr -d /-`
-
-mkbinarykit_macpkg()
-{
-	local macdestdir
-	macdestdir=${wrkdir}/macpkg-destdir
-	rm -rf ${macdestdir} || die "cleanup destdir"
-
-	mkdir -p ${macdestdir}${prefix} || die "mkdir destprefix"
-	rmdir ${macdestdir}${prefix} || die "rmdir destprefix"
-	cp -Rp ${prefix} ${macdestdir}${prefix} || die "copy prefix"
-
-	if [ ! -d ${macdestdir}${pkgdbdir} ]; then
-		mkdir -p ${macdestdir}${pkgdbdir} || die "mkdir destdbdir"
-		rmdir ${macdestdir}${pkgdbdir} || die "rmdir destdbdir"
-		cp -Rp ${pkgdbdir} ${macdestdir}${pkgdbdir} || die "copy dbdir"
-	fi
-
-	${sedprog} -e "s|%WRKDIR%|${wrkdir}|g" \
-		-e "s|%TARGETDIR%|${targetdir}|g" -e "s|%DATE%|${date}|g" \
-		< macpkg.pmproj.in > ${wrkdir}/macpkg.pmproj
-	${packagemaker} -build -proj ${wrkdir}/macpkg.pmproj -p "${binary_macpkg}"
-}
 
 mkbinarykit_tar()
 {
@@ -118,13 +101,13 @@ mkbinarykit_tgz()
 
 die()
 {
-	echo >&2 "$@"
+	echo >&2 "$*"
 	exit 1
 }
 
 echo_msg()
 {
-	echo "===> $@"
+	echo "===> $*"
 }
 
 # see if we're using gcc.  If so, set $compiler_is_gnu to '1'.
@@ -216,17 +199,15 @@ get_machine_arch_aix()
 get_machine_arch_darwin()
 {
 	case `uname -p` in
+	arm)
+		echo "aarch64"
+		;;
 	i386)
 		# Returns "i386" or "x86_64" depending on CPU
 		echo `uname -m`
 		;;
 	powerpc)
-		# sysctl mib exists on 64-bit hardware
-		if [ -n "`sysctl -n hw.optional.64bitops 2>/dev/null`" ]; then
-			echo "powerpc64"
-		else
-			echo "powerpc"
-		fi
+		echo "powerpc"
 		;;
 	esac
 }
@@ -293,7 +274,7 @@ is_root()
 # run a command, abort if it fails
 run_cmd()
 {
-	echo_msg "running: $@"
+	echo_msg "running: $*"
 	eval "$@"
 	ret=$?
         if [ $ret -ne 0 ]; then
@@ -306,7 +287,7 @@ run_cmd()
 # install-sh wrapper instead.
 mkdir_p()
 {
-	for dir in $@; do
+	for dir in "$@"; do
 		run_cmd "$install_sh -d -o $user -g $group $dir"
 	done
 }
@@ -344,15 +325,59 @@ get_optarg()
 	expr "x$1" : "x[^=]*=\\(.*\\)"
 }
 
-checkarg_sane_absolute_path() {
+# The --prefer-pkgsrc and --prefer native options require an argument, 
+# but our manual getopt parser is unable to detect the difference 
+# between a valid argument and the next getopt option (or no option 
+# at all if it's the last).  Ensure that the argument does not begin 
+# with "-" or is empty in case the user forgets to provide one.
+checkarg_missing()
+{
+	case $1 in
+	-*|"")
+		die "ERROR: $2 takes yes, no or a list"
+		;;
+	esac
+}
+
+checkarg_sane_absolute_path()
+{
 	case "$1" in
 	"")	;; # the default value will be used.
 	*[!-A-Za-z0-9_./]*)
 		die "ERROR: Invalid characters in path $1 (from $2)." ;;
 	*/)	die "ERROR: The argument to $2 must not end in /." ;;
-	/*)	;;
+	*//* | */. | */./* | */.. | */../*)
+		die "ERROR: The path $1 (from $2) must be canonical." ;;
+	/*)	checkarg_no_symlink_path "$1" "$2" ;;
 	*)	die "ERROR: The argument to $2 must be an absolute path." ;;
 	esac
+}
+
+checkarg_no_symlink_path()
+{
+	_dir=$1
+	while [ ! -d "$_dir" ]; do
+		_dir=`dirname "$_dir"`
+		[ "$_dir" ] || _dir="/"
+	done
+
+	_realdir=`cd "$_dir" && exec pwd`
+	[ "$_realdir" = "$_dir" ] && return
+
+	die "ERROR: The path $1 (from $2) must not contain symlinks.
+
+	Given path   : $1
+	Resolved path: $_realdir${1##${_dir}}
+
+	Several packages assume that the given path of $2 stays the same
+	when symlinks are resolved. When that assumption fails, they will:
+
+	* not find some include files or libraries during the build phase
+	  since the files from dependencies are not installed in
+	  \${WRKDIR}/.buildlink.
+
+	* install their files into the wrong path inside \${WRKDIR}/.destdir,
+	  which will fail the PLIST check during the install phase."
 }
 
 checkarg_sane_relative_path() {
@@ -365,6 +390,16 @@ checkarg_sane_relative_path() {
 	esac
 }
 
+#
+# If we determine that a native version is good enough to use then it is saved
+# and we later write the appropriate TOOLS_PLATFORM variable to mk.conf to
+# override any further processing from mk/tools.  Note that while these are
+# "bootstrap_foo" they are not used during bootstrap, but are stored in
+# TOOLS_PLATFORM.foo in the generated mk.conf.
+#
+bootstrap_awk=
+bootstrap_sed=
+
 bootstrap_sh=${SH-/bin/sh}
 bootstrap_sh_set=${SH+set}
 
@@ -372,31 +407,16 @@ case "$bootstrap_sh" in
 /*)
 	;;
 *)
-	echo "ERROR: The variable SH must contain an absolute path" 1>&2
-	exit 1
+	die "ERROR: The variable SH must contain an absolute path"
 	;;
 esac
 
-# On some newer Ubuntu installations, /bin/sh is a symlink to /bin/dash,
-# whose echo(1) is not BSD-compatible.
-# On all Debian GNU/kFreeBSD 7.0, /bin/sh is a symlink to /bin/dash, and
-# use /bin/bash. bootstrap forces /bin/bash is used.
-dash_echo_test=`$bootstrap_sh -c 'echo "\\100"'`
-if [ "$opsys" != "GNUkFreeBSD" ] && [ "$dash_echo_test" = "@" ]; then
-	{ echo "ERROR: Your shell's echo command is not BSD-compatible."
-	  echo "ERROR: Please select another shell by setting the environment"
-	  echo "ERROR: variable SH."
-	} 1>&2
-	exit 1;
-fi
-
 if [ -n "$PKG_PATH" ]; then
-	echo "ERROR: Please unset PKG_PATH before running bootstrap." 1>&2
-	exit 1;
+	die "ERROR: Please unset PKG_PATH before running bootstrap."
 fi
 
 build_start=`date`
-echo_msg "bootstrap command: $0 $@"
+echo_msg "bootstrap command: $0 $*"
 echo_msg "bootstrap started: $build_start"
 
 # ensure system locations are empty; we will set them later when we know
@@ -405,15 +425,22 @@ prefix=
 pkgdbdir=
 pkginfodir=
 pkgmandir=
+sysconfbase=
 sysconfdir=
 varbase=
 
 compiler=""
-cwrappers=no
+cwrappers=auto
 full=no
+march=
 make_jobs=1
 mk_fragment=
 quiet=no
+
+# Set these variables so that we can test whether they have been
+# correctly enabled by the user and not left empty
+prefer_native=unset
+prefer_pkgsrc=unset
 
 while [ $# -gt 0 ]; do
 	case $1 in
@@ -427,6 +454,8 @@ while [ $# -gt 0 ]; do
 	--pkginfodir)	pkginfodir="$2"; shift ;;
 	--pkgmandir=*)	pkgmandir=`get_optarg "$1"` ;;
 	--pkgmandir)	pkgmandir="$2"; shift ;;
+	--sysconfbase=*)sysconfbase=`get_optarg "$1"` ;;
+	--sysconfbase)	sysconfbase="$2"; shift ;;
 	--sysconfdir=*)	sysconfdir=`get_optarg "$1"` ;;
 	--sysconfdir)	sysconfdir="$2"; shift ;;
 	--varbase=*)	varbase=`get_optarg "$1"` ;;
@@ -435,12 +464,17 @@ while [ $# -gt 0 ]; do
 	--compiler)	compiler="$2"; shift ;;
 	--abi=*)	abi=`get_optarg "$1"` ;;
 	--abi)		abi="$2"; shift ;;
-	--cwrappers)	cwrappers=yes ;;
+	--cwrappers=*)	cwrappers=`get_optarg "$1"` ;;
+	--cwrappers)	cwrappers="$2"; shift ;;
 	--unprivileged | --ignore-user-check) unprivileged=yes ;;
 	--prefer-pkgsrc=*)
 			prefer_pkgsrc=`get_optarg "$1"` ;;
 	--prefer-pkgsrc)
 			prefer_pkgsrc="$2"; shift ;;
+	--prefer-native=*)
+			prefer_native=`get_optarg "$1"` ;;
+	--prefer-native)
+			prefer_native="$2"; shift ;;
 	--preserve-path) preserve_path=yes ;;
 	--mk-fragment=*)
 			mk_fragment=`get_optarg "$1"` ;;
@@ -454,28 +488,31 @@ while [ $# -gt 0 ]; do
 			binary_gzip_kit=`get_optarg "$1"` ;;
 	--gzip-binary-kit)
 			binary_gzip_kit="$2"; shift ;;
-	--binary-macpkg=*)
-			binary_macpkg=`get_optarg "$1"` ;;
-	--binary-macpkg)
-			binary_macpkg="$2"; shift ;;
+	--machine-arch=*)
+			march=`get_optarg "$1"` ;;
+	--machine-arch)	march="$2"; shift ;;
 	--make-jobs=*)	make_jobs=`get_optarg "$1"` ;;
 	--make-jobs)	make_jobs="$2"; shift ;;
 	--full)		full=yes ;;
 	--quiet)	quiet=yes ;;
 	--help)		echo "$usage"; exit ;;
 	-h)		echo "$usage"; exit ;;
-	--*)		echo "$usage"; exit 1 ;;
+	-*)		echo "${0##*/}: unknown option \"$1\"" 1>&2
+			echo "$usage" 1>&2; exit 1 ;;
 	esac
 	shift
 done
 
-checkarg_sane_absolute_path "$wrkdir" "--workdir"
-checkarg_sane_absolute_path "$prefix" "--prefix"
 checkarg_sane_absolute_path "$pkgdbdir" "--pkgdbdir"
+checkarg_sane_absolute_path "$sysconfbase" "--sysconfbase"
 checkarg_sane_absolute_path "$sysconfdir" "--sysconfdir"
 checkarg_sane_absolute_path "$varbase" "--varbase"
 checkarg_sane_relative_path "$pkginfodir" "--pkginfodir"
 checkarg_sane_relative_path "$pkgmandir" "--pkgmandir"
+checkarg_sane_absolute_path "$wrkdir" "--workdir"
+checkarg_missing "$prefer_pkgsrc" "--prefer-pkgsrc" 
+checkarg_missing "$prefer_native" "--prefer-native" 
+
 
 # set defaults for system locations if not already set by the user
 wrkobjdir=${wrkdir}/pkgsrc
@@ -483,18 +520,22 @@ if [ "$unprivileged" = "yes" ]; then
 	[ -z "$prefix" ] && prefix=${HOME}/pkg
 elif [ -z "$prefix" -o "$prefix" = "/usr/pkg" ]; then
 	prefix=/usr/pkg
+	[ -z "$sysconfbase" ] && sysconfbase=/etc
 	[ -z "$varbase" ] && varbase=/var
 fi
+checkarg_sane_absolute_path "$prefix" "--prefix"
 
 [ -z "$varbase" ] && varbase=${prefix}/var
-[ -z "$pkgdbdir" ] && pkgdbdir=${varbase}/db/pkg
+[ -z "$pkgdbdir" ] && pkgdbdir=${prefix}/pkgdb
 
 if [ "$prefix" = "/usr" ]; then
 	[ -z "$pkginfodir" ] && pkginfodir=share/info
 	[ -z "$pkgmandir" ] && pkgmandir=share/man
+	[ -z "$sysconfbase" ] && sysconfbase=/etc
 else
 	[ -z "$pkginfodir" ] && pkginfodir=info
 	[ -z "$pkgmandir" ] && pkgmandir=man
+	[ -z "$sysconfbase" ] && sysconfbase=${prefix}/etc
 fi
 infodir=${prefix}/${pkginfodir}
 mandir=${prefix}/${pkgmandir}
@@ -504,10 +545,23 @@ if [ "x$preserve_path" != "xyes" ]; then
 	PATH="$PATH:/sbin:/usr/sbin"
 fi
 
+if [ "$prefer_native" = "unset" ]; then
+	prefer_native=
+fi
+if [ "$prefer_pkgsrc" = "unset" ]; then
+	prefer_pkgsrc=
+fi
+
+
 overpath=""
 root_user=root
 bmakexargs=
+need_awk=no
+need_bsd_install=no
 need_extras=no
+need_sed=no
+need_xargs=no
+set_opsys=no
 use_bsdinstall=
 case "$opsys" in
 AIX)
@@ -517,17 +571,7 @@ AIX)
 	need_sed=yes
 	need_ksh=yes
 	need_fixed_strip=yes
-	set_opsys=no
 	machine_arch=`get_machine_arch_aix`
-	;;
-Bitrig)
-	root_group=wheel
-	need_bsd_install=no
-	need_awk=no
-	need_sed=no
-	set_opsys=no
-	machine_arch=`arch -s`
-	check_compiler=yes
 	;;
 CYGWIN_*)
 	is_root () {
@@ -538,87 +582,73 @@ CYGWIN_*)
 	}
 	root_user=Administrators
 	root_group=Administrators
-	need_bsd_install=no
 	opsys=`uname -o`
-	need_awk=no
-	need_sed=no
-	need_xargs=no
+	machine_arch=`uname -m`
+	need_bsd_install=yes
+	use_bsdinstall=yes
 	# only used for unprivileged builds.
 	whoamiprog='id -u'
 	groupsprog='id -g'
 	;;
-
 Darwin)
 	root_group=wheel
-	need_bsd_install=no
-	need_awk=no
-	need_sed=no
-	set_opsys=no
 	machine_arch=`get_machine_arch_darwin`
-	CC=${CC:-"cc -isystem /usr/include"}; export CC
 	check_compiler=yes
-	osrev=`uname -r`
-	macosx_version=`echo $osrev | awk -F . '{ print "10."$1-4; }'`
-	case "$macosx_version" in
-	10.[7-9])
-		packagemaker=/Applications/PackageMaker.app/Contents/MacOS/PackageMaker
-		;;
-	10.[0-4])
-		packagemaker=/Developer/Tools/packagemaker
-		;;
-	*)
-		packagemaker=/Developer/usr/bin/packagemaker
-		;;
-	esac
-	case "$macosx_version" in
-	10.[8-9]|10.1[01])
+
+	if [ -n "${MACOSX_DEPLOYMENT_TARGET}" ]; then
+		SDK_PATH=`/usr/bin/xcrun \
+			--sdk macosx${MACOSX_DEPLOYMENT_TARGET} \
+			--show-sdk-path 2>/dev/null || echo /nonexistent`
+		CFLAGS="-isysroot ${SDK_PATH} ${CFLAGS}"
+		export CFLAGS
+	fi
+
+	# Combine major.minor product version for simpler numerical tests.
+	macos_version=`sw_vers -productVersion | \
+	    awk -F. '{ printf("%02d%02d", $1, $2) }'`
+
+	# Since 10.9, native sed exits when called on files with UTF-8
+	# or other apparently-binary content.
+	if [ $macos_version -ge 1008 ]; then
 		need_awk=yes
 		need_sed=yes
-		;;
-	esac
-	unset osrev macosx_version
+	fi
+
+	# Avoid system shells on macOS versions that enable System Integrity
+	# Protection (SIP) as it affects packages that rely on variables such
+	# as LD_LIBRARY_PATH.  SIP unsets any variables that may affect
+	# security when using system binaries, i.e. /bin/*sh, but using a
+	# non-system shell is unaffected, at least for now.
+	if [ $macos_version -ge 1011 ]; then
+		need_mksh=yes
+	fi
+
+	# Old compiler versions looked in /usr/local/include where software
+	# installed from MacPorts could affect builds.  PR#26143
+	if [ $macos_version -lt 1006 ]; then
+		CC=${CC:-"cc -isystem /usr/include"}
+		export CC
+	fi
+
+	unset macos_version
 	;;
 DragonFly)
 	root_group=wheel
-	need_bsd_install=no
-	need_awk=no
-	need_sed=no
-	set_opsys=no
 	check_prog tarprog tar
 	machine_arch=`uname -p`
 	;;
 FreeBSD)
 	root_group=wheel
-	need_bsd_install=no
-	need_awk=no
-	need_sed=no
-	set_opsys=no
 	machine_arch=`uname -p`
 	check_compiler=yes
 	;;
 FreeMiNT)
 	root_group=root
-	need_bsd_install=no
-	need_awk=no
-	need_sed=no
-	set_opsys=no
 	machine_arch=m68k
-	;;
-GNUkFreeBSD)
-	root_group=root
-	need_bsd_install=no
-	need_awk=yes
-	need_sed=no
-	set_opsys=no
-	machine_arch=`uname -m`
 	;;
 Haiku)
 	root_user=`id -un`
 	root_group=root
-	need_bsd_install=no
-	need_awk=no
-	need_sed=no
-	set_opsys=no
 	case `uname -m` in
 	BeMac)
 		machine_arch=powerpc
@@ -636,44 +666,7 @@ HPUX)
 	need_bsd_install=yes
 	need_awk=yes
 	need_sed=yes
-	set_opsys=no
 	machine_arch=`uname -m | sed 's/^9000.*$/hppa/'`
-	;;
-Interix)
-	is_root () {
-		if id -G | grep -q 131616; then
-			return 0
-		fi
-		return 1
-	}
-	mkdir_p () {
-		mkdir -p "$@" # allows umask to take effect
-	}
-	default_install_mode=0775
-	root_user=`id -un`
-	root_group=+Administrators
-	case `uname -r` in
-	3.* | 5.*)
-		need_bsd_install=yes
-		need_awk=yes
-		need_sed=yes
-		set_opsys=no
-		need_xargs=yes
-		;;
-	*)
-		need_bsd_install=no
-		need_awk=no
-		need_sed=no
-		set_opsys=no
-		need_xargs=no
-		;;
-	esac
-	# only used for unprivileged builds
-	groupsprog="id -gn"
-	# for bootstrap only; pkgsrc uses CPPFLAGS
-	CC="gcc -D_ALL_SOURCE"; export CC
-	ac_cv_header_poll_h=no; export ac_cv_header_poll_h
-	ac_cv_func_poll=no; export ac_cv_func_poll
 	;;
 IRIX*)
 	if [ -d "/usr/freeware/bin" ]; then
@@ -701,102 +694,109 @@ IRIX*)
 	fi
 	;;
 Linux)
+	# XXX This was added in 2010 to handle Linux distros that use "wheel"
+	# for root's group. It's a hack, since it only supports (apparently
+	# now defunct) SSD Linux.
 	if [ -f /etc/ssdlinux_version ]; then
 		root_group=wheel
 	else
 		root_group=root
 	fi
-	need_bsd_install=no
 	# Debian/Ubuntu's awk is mawk, and mawk does not understand
-	# some regexp used in pkgsrc/mk.
+	# some regexps used in pkgsrc/mk.
 	if [ -f /etc/debian_version ]; then
 		need_awk=yes
-	else
-		need_awk=no
+	# Arch uses gawk 5 that breaks some regexps. It doesn't provide pax
+	# anymore.
+	elif [ -f /etc/arch-release ]; then
+		need_awk=yes
+		need_pax=yes
+	# ChromeOS provides a version of mawk that is permanently in restricted
+	# mode. Notably, this means it cannot run pipes, which pkgsrc requires.
+	elif grep -sq '^CHROMEOS_RELEASE_NAME' /etc/lsb-release; then
+		need_awk=yes
+		need_sed=yes
 	fi
-	need_sed=no
-	set_opsys=no
-	machine_arch=`uname -m | sed -e 's/i.86/i386/'`
+	# Some distros, eg. OpenWRT provide no groups(1), whoami(1) by default:
+	if ! groups >/dev/null 2>&1; then
+		groupsprog="id -gn"
+	fi
+	if ! whoami >/dev/null 2>&1; then
+		whoamiprog="id -un"
+	fi
+	machine_arch=`uname -m`
+	# Override machine_arch where required.
+	case "$machine_arch" in
+	i?86)		machine_arch=i386 ;;
+	ppc64le)	machine_arch=powerpc64le ;;
+	esac
+	;;
+MidnightBSD)
+	root_group=wheel
+	machine_arch=`uname -p`
+	check_compiler=yes
 	;;
 Minix)
-	root_group=operator
-	need_bsd_install=yes
-	need_awk=no
-	need_sed=no
-	set_opsys=no
-	machine_arch=`uname -p`
-	LDFLAGS="-lcompat_minix -lminlib"
-	;;	
-MirBSD)
 	root_group=wheel
-	need_pax=yes
-	need_mtree=no
-	need_bsd_install=no
-	need_awk=no
-	need_sed=no
-	set_opsys=no
-	check_prog mtreeprog mtree
-	machine_arch=`arch -s`
-	# there is no /usr/bin/cc, so use mgcc if unset
-	test -n "$CC" || { CC=mgcc; export CC; }
-	# get some variables from the native make if unset
-	for var in CFLAGS CPPFLAGS LDFLAGS; do
-		# check if variable is already set
-		eval _tmp=\"\$$var\"
-		[ "x$_tmp" != x ] && continue
-		# ask the native make (EXPERIMENTAL = don't add -Werror)
-		# the -I${.CURDIR} dance is to prevent junk in CPPFLAGS
-		_tmp=`printf '%s\nall:\n\t@%s %%s %s=${%s:M*:Q:Q}\n%s\n%s\n' \
-		    $var'+=-I${.CURDIR}' printf $var $var':S/-I${.CURDIR}//' \
-		    EXPERIMENTAL=yes '.include <bsd.prog.mk>' | \
-		    (unset MAKECONF; /usr/bin/make -f - all 2>/dev/null) | \
-		    sed 's/^x//'`
-		eval $_tmp
-		eval export $var
-	done
+	machine_arch=`uname -p`
+	check_compiler=yes
 	;;
 NetBSD)
 	root_group=wheel
-	need_bsd_install=no
-	need_awk=no
-	need_sed=no
-	set_opsys=no
 	machine_arch=`uname -p`
 	;;
 OpenBSD)
 	root_group=wheel
-	need_bsd_install=no
-	need_awk=no
-	need_sed=no
-	set_opsys=no
 	machine_arch=`arch -s`
+	CC=${CC:-cc}; export CC
+	check_compiler=yes
 	;;
 OSF1)
 	root_group=system
 	need_bsd_install=yes
 	need_awk=yes
 	need_sed=yes
-	need_ksh=yes
-	set_opsys=no
+	need_mksh=yes
+	shprog=/bin/ksh
+	machine_arch=`uname -p`
 	;;
 QNX)
 	root_group=root
 	need_bsd_install=yes
 	need_awk=yes
 	need_sed=yes
-	set_opsys=no
 	groupsprog="id -gn"
 	whoamiprog="id -un"
 	machine_arch=`uname -p | sed -e 's/x86/i386/'`
+	# libarchive checks for "rm -f" with no arguments being accepted. This
+	# does not work on QNX. Interestingly, libarchive doesn't seem to
+	# actually need it during the build.
+	export ACCEPT_INFERIOR_RM_PROGRAM=yes
 	;;
 SCO_SV)
 	root_group=root
-	need_awk=yes
 	need_bsd_install=yes
-	need_sed=yes
-	set_opsys=no
+	if [ -x "/usr/bin/bash" ]; then
+		bootstrap_sh=${SH:-/usr/bin/bash}
+		bootstrap_sh_set=set
+		shprog=$bootstrap_sh
+	else
+		need_mksh=yes
+	fi
+	if [ -e "/usr/lib/libpthread.so" ]; then
+		# Currently libarchive tries to use pthread_mutex_lock
+		# unconditionally if it finds the header.  We could also
+		# hide the header somehow.
+		LDFLAGS="${LDFLAGS} -lpthread -lsocket"
+		export LDFLAGS
+	fi
+	# For some reason, the uname command shipped with xdev has
+	# a broken -p option.
+	machine_arch=`uname -m`
 	whoamiprog='id -u'
 	groupsprog='id -g'
+	opsys=SCO_SV
+	set_opsys=yes
 	# /bin/sh under OpenServer 5.0.7/3.2 breaks bmake tests.
 	#bmakexargs="$bmakexargs --with-defshell=/bin/ksh"
 	;;
@@ -804,39 +804,55 @@ SunOS)
 	root_group=root
 	need_bsd_install=yes
 	use_bsdinstall=yes
-	if [ -x "/usr/gnu/bin/awk" ]; then
-		need_awk=no
-	else
+
+	# Use native nawk and sed if available on newer illumos.
+	/usr/bin/nawk --version 2>/dev/null | grep "awk version " >/dev/null
+	if [ $? -eq 0 ]; then
+		bootstrap_awk="/usr/bin/nawk"
+	elif [ ! -x "/usr/gnu/bin/awk" ]; then
 		need_awk=yes
 	fi
-	if [ -x "/usr/gnu/bin/sed" ]; then
-		need_sed=no
-	else
+
+	/usr/bin/sed -h 2>&1 | grep -- "-i extension" >/dev/null
+	if [ $? -eq 0 ]; then
+		bootstrap_sed="/usr/bin/sed"
+	elif [ ! -x "/usr/gnu/bin/sed" ]; then
 		need_sed=yes
+	fi
+
+	if [ -x "/usr/bin/bash" ]; then
+		bootstrap_sh=${SH:-/usr/bin/bash}
+		bootstrap_sh_set=set
+		shprog=$bootstrap_sh
+	else
+		need_mksh=yes
+	fi
+
+	idprog="/usr/xpg4/bin/id"
+	groupsprog="${idprog} -gn"
+	whoamiprog="${idprog} -un"
+	machine_arch=`isainfo -k`
+	check_compiler=yes
+	check_ssp=yes
+	;;
+UnixWare)
+	root_group=sys
+	BSTRAP_ENV="INSTALL=/usr/ucb/install $BSTRAP_ENV"
+	need_mkdir=yes
+	if [ -x "/usr/bin/nawk" ]; then
+		bootstrap_awk="/usr/bin/nawk"
+	else
+		need_awk=yes
 	fi
 	if [ -x "/usr/bin/bash" ]; then
 		bootstrap_sh=${SH:-/usr/bin/bash}
 		bootstrap_sh_set=set
+		shprog=$bootstrap_sh
 	else
-		need_ksh=yes
+		need_mksh=yes
 	fi
-	set_opsys=no
-	idprog="/usr/xpg4/bin/id"
-	groupsprog="${idprog} -gn"
-	whoamiprog="${idprog} -un"
-	machine_arch=`uname -p | sed -e 's/i86pc/i386/'`
-	check_compiler=yes
-	;;
-UnixWare)
-	root_group=sys
-	need_bsd_install=no
-	BSTRAP_ENV="INSTALL=/usr/ucb/install $BSTRAP_ENV"
-	need_mkdir=yes
-	need_awk=yes
-	need_sed=yes
 	whoamiprog=/usr/ucb/whoami
-	set_opsys=no
-	CC="gcc -DUNIXWARE"; export CC
+	machine_arch=`uname -m`
 	;;
 *)
 	echo "This platform ($opsys) is untried - good luck, and thanks for using pkgsrc"
@@ -844,11 +860,15 @@ UnixWare)
 	need_bsd_install=yes
 	need_awk=yes
 	need_sed=yes
-	set_opsys=no
 	;;
 esac
 
-# Fixup MACHINE_ARCH to use canonical pkgsrc variants, and support multiarch
+# Override if the user explicitly requests it.
+if [ -n "${march}" ]; then
+	machine_arch="${march}"
+fi
+
+# Fix up MACHINE_ARCH to use canonical pkgsrc variants, and support multiarch
 # systems via --abi, setting a default $abi based on MACHINE_ARCH if not set.
 #
 case "$machine_arch/$abi" in
@@ -868,7 +888,10 @@ powerpc/64)	abi=64	machine_arch=powerpc64	;;
 powerpc/*)	abi=32	machine_arch=powerpc	;;
 powerpc64/32)	abi=32	machine_arch=powerpc	;;
 powerpc64/*)	abi=64	machine_arch=powerpc64	;;
-# "sparc" can support 64-bit, e.g. SunOS, defaults to 32-bit.
+powerpc64le/*)	abi=64	machine_arch=powerpc64le;;
+# sparc/sparcv9 support 32-bit/64-bit, default to native.
+sparcv9/32)	abi=32	machine_arch=sparc	;;
+sparcv9/*)	abi=64	machine_arch=sparc64	;;
 sparc/64)	abi=64	machine_arch=sparc64	;;
 sparc/*)	abi=32	machine_arch=sparc	;;
 # x86_64 supports 32-bit/64-bit, defaults to 64-bit.
@@ -884,8 +907,13 @@ yes)
 	need_bsd_install=yes
 	need_awk=yes
 	need_sed=yes
-	need_ksh=yes
+	need_mksh=yes
 	;;
+esac
+
+# mksh and ksh are mutually exclusive, prefer mksh while we transition to it.
+case "$need_mksh" in
+yes)	need_ksh=no ;;
 esac
 
 case "$quiet" in
@@ -911,6 +939,8 @@ if [ "x$preserve_path" != "xyes" ]; then
 	PATH="$overpath:$PATH"
 fi
 
+# These programs are used during the bootstrapping process, as opposed
+# to $bootstrap_foo which are stored in mk.conf as TOOLS_PLATFORM.foo.
 check_prog awkprog awk
 check_prog chmodprog chmod
 if [ -n "$CP" ]; then
@@ -932,16 +962,22 @@ check_prog shprog sh
 check_prog whoamiprog whoami
 
 if [ -d "${wrkdir}" ] || [ -f "${wrkdir}" ]; then
-	echo "\"${wrkdir}\" already exists, please remove it or use --workdir.";
-	exit 1
+	die "\"${wrkdir}\" already exists, please remove it or use --workdir"
+fi
+
+if [ -f "${prefix}/share/mk/sys.mk" ]; then
+	die "\"${prefix}\" already in use, remove it or use a different --prefix"
+fi
+
+if [ -d "${pkgdbdir}/bootstrap-mk-files-"* ]; then
+	die "\"${pkgdbdir}\" already in use, remove it or use a different --pkgdbdir"
 fi
 
 mkdir_p_early ${wrkdir}
 if touch ${wrkdir}/.writeable; then
 	:
 else
-	echo "\"${wrkdir}\" is not writeable. Try $0 -h.";
-	exit 1
+	die "\"${wrkdir}\" is not writeable. Try $0 -h"
 fi
 echo "Working directory is: ${wrkdir}"
 
@@ -960,13 +996,36 @@ if [ "$compiler" = "" ] && [ x"$check_compiler" = x"yes" ]; then
 			else
 				compiler="ido"
 			fi
-			test -n "$CC" || CC=cc
 			;;
 		SunOS)	compiler="sunpro"
-			test -n "$CC" || CC=cc
 			;;
 		esac
 	fi
+fi
+
+case "$compiler" in
+clang|gcc)
+	test -n "$CC" || CC=$compiler
+	;;
+*)
+	test -n "$CC" || CC=cc
+	;;
+esac
+
+has_ssp_support() {
+	mkdir_p_early ${wrkdir}/tmp
+	echo 'int main(void){return 0;}' > ${wrkdir}/tmp/ssp.c
+	${CC:-cc} -fstack-protector-strong -o ${wrkdir}/tmp/ssp ${wrkdir}/tmp/ssp.c >/dev/null 2>&1
+
+	if [ $? -eq 0 ]; then
+		echo yes
+	else
+		echo no
+	fi
+}
+
+if [ "$has_ssp" = "" ] && [ x"$check_ssp" = x"yes" ]; then
+	has_ssp=`has_ssp_support`
 fi
 
 mkdir_p_early ${wrkdir}/bin
@@ -1003,6 +1062,9 @@ fi
 PKG_DBDIR=$pkgdbdir; export PKG_DBDIR
 LOCALBASE=$prefix; export LOCALBASE
 VARBASE=$varbase; export VARBASE
+if [ x"$has_ssp" = x"no" ] && [ x"$check_ssp" = x"yes" ]; then
+_OPSYS_SUPPORTS_SSP=no; export _OPSYS_SUPPORTS_SSP
+fi
 
 # set up an example mk.conf file
 TARGET_MKCONF=${wrkdir}/mk.conf.example
@@ -1050,6 +1112,10 @@ if [ -n "$SUNWSPROBASE" ]; then
 fi
 echo "" >> ${TARGET_MKCONF}
 
+if [ x"$has_ssp" = x"no" ] && [ x"$check_ssp" = x"yes" ]; then
+	echo "_OPSYS_SUPPORTS_SSP=	no" >> ${TARGET_MKCONF}
+fi
+
 # enable unprivileged builds if not root
 if [ "$unprivileged" = "yes" ]; then
 	echo "UNPRIVILEGED=		yes" >> ${TARGET_MKCONF}
@@ -1058,6 +1124,9 @@ fi
 # save environment in example mk.conf
 echo "PKG_DBDIR=		$pkgdbdir" >> ${TARGET_MKCONF}
 echo "LOCALBASE=		$prefix" >> ${TARGET_MKCONF}
+if [ "${sysconfbase}" != "/etc" ]; then
+echo "SYSCONFBASE=		$sysconfbase" >> ${TARGET_MKCONF}
+fi
 echo "VARBASE=		$varbase" >> ${TARGET_MKCONF}
 if [ "${sysconfdir}" != "${prefix}/etc" ]; then
 	echo "PKG_SYSCONFBASE=	$sysconfdir" >> ${TARGET_MKCONF}
@@ -1067,8 +1136,36 @@ echo "PKGINFODIR=		$pkginfodir" >> ${TARGET_MKCONF}
 echo "PKGMANDIR=		$pkgmandir" >> ${TARGET_MKCONF}
 echo "" >> ${TARGET_MKCONF}
 
+case $opsys in
+OpenBSD)
+	# Use PREFER_PKGSRC=yes to work around libressl compatibility problem
+	if [ -z "$prefer_pkgsrc" ] && [ "$prefer_native" != "yes" ]; then
+		prefer_pkgsrc="yes"
+	fi
+	;;
+Linux)
+	# Default to PREFER_PKGSRC=yes unless user specifies --prefer-native=yes
+	# Linux systems likely have software from other packages managers
+	# like yum or apt that can leak into pkgsrc and cause issues as they
+	# age, undergo ABI changes, or get added/removed behind our backs.
+	# Let pkgsrc maintain all dependencies to avoid these problems.
+	# The exception here is Elbrus 2000, for which a lot of patches have
+	# not been upstreamed, so that it is better to use native.
+	if [ -z "$prefer_pkgsrc" ] && [ "$prefer_native" != "yes" ] && \
+	    [ "$machine_arch" != "e2k" ]; then
+		prefer_pkgsrc="yes"
+	fi
+	;;
+esac
+
 if [ -n "$prefer_pkgsrc" ]; then
+	echo "# WARNING: Changing PREFER_* after bootstrap will require rebuilding all" >> ${TARGET_MKCONF}
+	echo "# packages with a dependency that switched between native/pkgsrc." >> ${TARGET_MKCONF}
 	echo "PREFER_PKGSRC=		$prefer_pkgsrc" >> ${TARGET_MKCONF}
+	echo "" >> ${TARGET_MKCONF}
+fi
+if [ -n "$prefer_native" ]; then
+	echo "PREFER_NATIVE=		$prefer_native" >> ${TARGET_MKCONF}
 	echo "" >> ${TARGET_MKCONF}
 fi
 
@@ -1076,19 +1173,12 @@ BOOTSTRAP_MKCONF=${wrkdir}/mk.conf
 cp ${TARGET_MKCONF} ${BOOTSTRAP_MKCONF}
 
 case "$cwrappers" in
-yes)
-	echo "USE_CWRAPPERS=		yes" >> ${TARGET_MKCONF}
+yes|no)
+	echo "USE_CWRAPPERS=		$cwrappers" >> ${TARGET_MKCONF}
+	echo "USE_CWRAPPERS=		$cwrappers" >> ${BOOTSTRAP_MKCONF}
 	echo "" >> ${TARGET_MKCONF}
 	;;
 esac
-
-# On all Debian GNU/kFreeBSD 7, /bin/sh is a symlink to /bin/dash, and
-# use /bin/bash.
-if [ "$opsys" = "GNUkFreeBSD" -a "$bootstrap_sh_set" != "set" ]; then
-	echo "TOOLS_PLATFORM.sh?=		/bin/bash	# instead of /bin/sh" >> ${TARGET_MKCONF}
-	echo "TOOLS_PLATFORM.sh?=		/bin/bash	# instead of /bin/sh" >> ${BOOTSTRAP_MKCONF}
-	echo $opsys
-fi
 
 # sbin is used by pkg_install, share/mk by bootstrap-mk-files
 mkdir_p $wrkdir/sbin $wrkdir/share/mk
@@ -1134,6 +1224,10 @@ run_cmd "(cd ${pkgsrcdir}/pkgtools/bootstrap-mk-files/files && env CP=${cpprog} 
 ROOT_USER=${root_user} SED=${sedprog} SYSCONFDIR=${sysconfdir} \
 $shprog ./bootstrap.sh)"
 
+if [ -n "${bootstrap_sh_set}" ]; then
+	bmakexargs="${bmakexargs} --with-defshell=${bootstrap_sh}"
+fi
+
 bootstrap_bmake() {
 	echo_msg "Bootstrapping bmake"
 	copy_src $pkgsrcdir/devel/bmake/files bmake
@@ -1150,11 +1244,24 @@ echo_msg "Building libnbcompat"
 copy_src $pkgsrcdir/pkgtools/libnbcompat/files libnbcompat
 run_cmd "(cd $wrkdir/libnbcompat; $shprog ./configure $configure_quiet_flags -C --prefix=$prefix --infodir=$infodir --mandir=$mandir --sysconfdir=$sysconfdir --enable-bsd-getopt --enable-db && $bmake $make_quiet_flags -j$make_jobs)"
 
+# bootstrap mksh if necessary
+case "$need_mksh" in
+yes)	echo_msg "Bootstrapping mksh"
+	copy_src $pkgsrcdir/shells/mksh/files mksh
+	run_cmd "(cd $wrkdir/mksh && env $BSTRAP_ENV CC=\"${CC}\" USE_PRINTF_BUILTIN=1 $shprog Build.sh -r)"
+	run_cmd "$install_sh -c -o $user -g $group -m 755 $wrkdir/mksh/mksh $wrkdir/bin/mksh"
+	echo "TOOLS_PLATFORM.sh?=		$prefix/bin/mksh" >> ${TARGET_MKCONF}
+	echo "TOOLS_PLATFORM.sh?=		$wrkdir/bin/mksh" >> ${BOOTSTRAP_MKCONF}
+	echo_msg "Rebootstrapping bmake for mksh"
+	bmakexargs="$bmakexargs --with-defshell=$wrkdir/bin/mksh"
+	bootstrap_bmake
+	;;
+esac
+
 # bootstrap ksh if necessary
 case "$need_ksh" in
 yes)	echo_msg "Bootstrapping ksh"
 	copy_src $pkgsrcdir/shells/pdksh/files ksh
-	test -n "$CC" || CC=gcc	# default to gcc if no compiler is specified
 	run_cmd "(cd $wrkdir/ksh && env $BSTRAP_ENV $shprog ./configure $configure_quiet_flags --prefix=$prefix --infodir=$infodir --mandir=$mandir --sysconfdir=$sysconfdir && $bmake $make_quiet_flags -j$make_jobs)"
 	run_cmd "$install_sh -c -o $user -g $group -m 755 $wrkdir/ksh/ksh $wrkdir/bin/pdksh"
 	echo "TOOLS_PLATFORM.sh?=		$prefix/bin/pdksh" >> ${TARGET_MKCONF}
@@ -1172,11 +1279,16 @@ esac
 case "$need_awk" in
 yes)	echo_msg "Bootstrapping awk"
 	copy_src $pkgsrcdir/lang/nawk/files awk
-	test -n "$CC" || CC=gcc	# default to gcc if no compiler is specified
 	run_cmd "(cd $wrkdir/awk && $bmake $make_quiet_flags -j$make_jobs -f Makefile CC=\"${CC}\" CFLAGS=\"${CFLAGS}\")"
 	run_cmd "$install_sh -c -o $user -g $group -m 755 $wrkdir/awk/a.out $wrkdir/bin/nawk"
 	echo "TOOLS_PLATFORM.awk?=		$prefix/bin/nawk" >> ${TARGET_MKCONF}
 	echo "TOOLS_PLATFORM.awk?=		$wrkdir/bin/nawk" >> ${BOOTSTRAP_MKCONF}
+	;;
+*)
+	if [ -n "${bootstrap_awk}" ]; then
+		echo "TOOLS_PLATFORM.awk?=		${bootstrap_awk}" >> ${TARGET_MKCONF}
+		echo "TOOLS_PLATFORM.awk?=		${bootstrap_awk}" >> ${BOOTSTRAP_MKCONF}
+	fi
 	;;
 esac
 
@@ -1189,17 +1301,28 @@ yes)	echo_msg "Bootstrapping sed"
 	echo "TOOLS_PLATFORM.sed?=		$prefix/bin/nbsed" >> ${TARGET_MKCONF}
 	echo "TOOLS_PLATFORM.sed?=		$wrkdir/bin/sed" >> ${BOOTSTRAP_MKCONF}
 	;;
+*)
+	if [ -n "${bootstrap_sed}" ]; then
+		echo "TOOLS_PLATFORM.sed?=		${bootstrap_sed}" >> ${TARGET_MKCONF}
+		echo "TOOLS_PLATFORM.sed?=		${bootstrap_sed}" >> ${BOOTSTRAP_MKCONF}
+	fi
+	;;
 esac
 
 # bootstrap pkg_install
+extra_libarchive_depends() {
+	$sedprog -n -e 's/Libs.private: //p' $wrkdir/libarchive/build/pkgconfig/libarchive.pc
+}
+
 echo_msg "Bootstrapping pkgtools"
 copy_src $pkgsrcdir/archivers/libarchive/files libarchive
-run_cmd "(cd $wrkdir/libarchive; env $BSTRAP_ENV \
+run_cmd "(cd $wrkdir/libarchive; env $BSTRAP_ENV CONFIG_SHELL=$shprog \
 $shprog ./configure $configure_quiet_flags --enable-static --disable-shared \
---disable-bsdtar --disable-bsdcpio --disable-posix-regex-lib --disable-xattr \
---disable-maintainer-mode --disable-acl --without-zlib --without-bz2lib \
---without-lzmadec --without-iconv --without-lzma --without-lzo2 \
---without-nettle --without-openssl --without-xml2 --without-expat \
+--disable-bsdcat --disable-bsdtar --disable-bsdcpio --disable-bsdunzip \
+--disable-posix-regex-lib --disable-xattr --disable-maintainer-mode \
+--disable-acl --without-zlib --without-bz2lib --without-iconv --without-lzma \
+--without-lzo2 --without-lz4 --without-nettle --without-openssl \
+--without-xml2 --without-expat --without-zstd --without-cng \
 MAKE=$bmake && $bmake $make_quiet_flags -j$make_jobs)"
 copy_src $pkgsrcdir/pkgtools/pkg_install/files pkg_install
 run_cmd "(cd $wrkdir/pkg_install; env $BSTRAP_ENV \
@@ -1210,15 +1333,16 @@ LIBS='$LIBS -lnbcompat' $shprog ./configure $configure_quiet_flags -C \
 --with-pkgdbdir=$pkgdbdir --infodir=$infodir \
 --mandir=$mandir $pkg_install_args && \
 STATIC_LIBARCHIVE=$wrkdir/libarchive/.libs/libarchive.a \
+STATIC_LIBARCHIVE_LDADD='`extra_libarchive_depends`' \
 PKGSRC_MACHINE_ARCH="$machine_arch" $bmake $make_quiet_flags -j$make_jobs)"
 run_cmd "$install_sh -c -o $user -g $group -m 755 $wrkdir/pkg_install/add/pkg_add $wrkdir/sbin/pkg_add"
 run_cmd "$install_sh -c -o $user -g $group -m 755 $wrkdir/pkg_install/admin/pkg_admin $wrkdir/sbin/pkg_admin"
 run_cmd "$install_sh -c -o $user -g $group -m 755 $wrkdir/pkg_install/create/pkg_create $wrkdir/sbin/pkg_create"
 run_cmd "$install_sh -c -o $user -g $group -m 755 $wrkdir/pkg_install/info/pkg_info $wrkdir/sbin/pkg_info"
-echo "PKG_ADD_CMD?=			$wrkdir/sbin/pkg_add" >> ${BOOTSTRAP_MKCONF}
-echo "PKG_ADMIN_CMD?=			$wrkdir/sbin/pkg_admin" >> ${BOOTSTRAP_MKCONF}
-echo "PKG_CREATE_CMD?=			$wrkdir/sbin/pkg_create" >> ${BOOTSTRAP_MKCONF}
-echo "PKG_INFO_CMD?=			$wrkdir/sbin/pkg_info" >> ${BOOTSTRAP_MKCONF}
+echo "NATIVE_PKG_ADD_CMD?=		$wrkdir/sbin/pkg_add" >> ${BOOTSTRAP_MKCONF}
+echo "NATIVE_PKG_ADMIN_CMD?=		$wrkdir/sbin/pkg_admin" >> ${BOOTSTRAP_MKCONF}
+echo "NATIVE_PKG_CREATE_CMD?=		$wrkdir/sbin/pkg_create" >> ${BOOTSTRAP_MKCONF}
+echo "NATIVE_PKG_INFO_CMD?=		$wrkdir/sbin/pkg_info" >> ${BOOTSTRAP_MKCONF}
 
 MAKECONF=$wrkdir/mk.conf
 export MAKECONF
@@ -1236,6 +1360,14 @@ fi
 if test -n "$GREP"; then
 	echo "TOOLS_PLATFORM.grep?=		$GREP" >> ${TARGET_MKCONF}
 	echo "TOOLS_PLATFORM.grep?=		$GREP" >> ${BOOTSTRAP_MKCONF}
+fi
+if test -n "$EGREP"; then
+	echo "TOOLS_PLATFORM.egrep?=		$EGREP" >> ${TARGET_MKCONF}
+	echo "TOOLS_PLATFORM.egrep?=		$EGREP" >> ${BOOTSTRAP_MKCONF}
+fi
+if test -n "$FGREP"; then
+	echo "TOOLS_PLATFORM.fgrep?=		$FGREP" >> ${TARGET_MKCONF}
+	echo "TOOLS_PLATFORM.fgrep?=		$FGREP" >> ${BOOTSTRAP_MKCONF}
 fi
 if test -n "$ID"; then
 	echo "TOOLS_PLATFORM.id?=		$ID" >> ${TARGET_MKCONF}
@@ -1271,6 +1403,10 @@ fi
 if test -n "$LIBS"; then
 	echo "LIBS+=		$LIBS" >> ${TARGET_MKCONF}
 fi
+if test -n "$MACOSX_DEPLOYMENT_TARGET"; then
+	echo "MACOSX_DEPLOYMENT_TARGET=	$MACOSX_DEPLOYMENT_TARGET" >>${TARGET_MKCONF}
+	echo "MACOSX_DEPLOYMENT_TARGET=	$MACOSX_DEPLOYMENT_TARGET" >>${BOOTSTRAP_MKCONF}
+fi
 
 # opsys specific fiddling
 opsys_finish
@@ -1287,10 +1423,36 @@ echo ".endif			# end pkgsrc settings" >> ${TARGET_MKCONF}
 echo ".endif			# end pkgsrc settings" >> ${BOOTSTRAP_MKCONF}
 
 # build and register packages
-# usage: build_package <packagedirectory> [additional arguments]
+# usage: build_package <packagedirectory>
 build_package() {
-	run_cmd "(cd $pkgsrcdir/$1 && $bmake $make_quiet_flags MAKE_JOBS=${make_jobs} PKG_COMPRESSION=none -DPKG_PRESERVE MAKECONF=${BOOTSTRAP_MKCONF} install)"
+	run_cmd "(cd $pkgsrcdir/$1 && $bmake $make_quiet_flags MAKE_JOBS=${make_jobs} PKG_COMPRESSION=none -DPKG_PRESERVE PKGSRC_KEEP_BIN_PKGS=no MAKECONF=${BOOTSTRAP_MKCONF} install)"
 }
+build_package_nopreserve() {
+	run_cmd "(cd $pkgsrcdir/$1 && $bmake $make_quiet_flags MAKE_JOBS=${make_jobs} PKG_COMPRESSION=none PKGSRC_KEEP_BIN_PKGS=no MAKECONF=${BOOTSTRAP_MKCONF} install)"
+}
+
+#
+# Build libnbcompat first, avoiding -DPKG_PRESERVE as it is only a build
+# dependency.
+#
+build_package_nopreserve "pkgtools/libnbcompat"
+
+#
+# Special packages that we don't want marked with BOOTSTRAP_PKG, but must be
+# built (if required) without -DPKG_PRESERVE set so that they can be deleted.
+#
+use_cwrappers=`(cd $pkgsrcdir/devel/bmake && $bmake show-var VARNAME=_USE_CWRAPPERS)`
+case "$use_cwrappers" in
+yes)
+	build_package_nopreserve "pkgtools/cwrappers"
+	;;
+esac
+use_mktools=`(cd $pkgsrcdir/devel/bmake && $bmake show-var VARNAME=_PKGSRC_USE_MKTOOLS)`
+case "$use_mktools" in
+yes)
+	build_package_nopreserve "pkgtools/mktools"
+	;;
+esac
 
 #
 # Please make sure that the following packages and
@@ -1307,6 +1469,9 @@ yes)
 	fi
 	;;
 esac
+case "$need_mksh" in
+yes)	build_package "shells/mksh";;
+esac
 case "$need_ksh" in
 yes)	build_package "shells/pdksh";;
 esac
@@ -1320,6 +1485,9 @@ esac
 case "$need_extras" in
 yes)	build_package "pkgtools/bootstrap-extras";;
 esac
+case "$need_pax" in
+yes)    build_package "archivers/pax"
+esac
 build_package "pkgtools/pkg_install"
 
 etc_mk_conf="$sysconfdir/mk.conf"
@@ -1331,6 +1499,9 @@ if [ ! -f "$etc_mk_conf" ]; then
 	cp "$TARGET_MKCONF" "$etc_mk_conf"
 	TARGET_MKCONF="$etc_mk_conf"
 fi
+
+[ -n "${binary_kit}" ] && mkbinarykit_tar
+[ -n "${binary_gzip_kit}" ] && mkbinarykit_tgz
 
 hline="==========================================================================="
 echo ""
@@ -1351,15 +1522,10 @@ fi
 echo "You can find extensive documentation of the NetBSD Packages Collection"
 echo "in $pkgsrcdir/doc/pkgsrc.txt."
 echo ""
-echo "Hopefully everything is now complete."
 echo "Thank you for using pkgsrc!"
 echo ""
 echo "$hline"
 echo ""
-
-[ -n "${binary_kit}" ] && mkbinarykit_tar
-[ -n "${binary_gzip_kit}" ] && mkbinarykit_tgz
-[ -n "${binary_macpkg}" ] && mkbinarykit_macpkg
 
 echo_msg "bootstrap started: $build_start"
 echo_msg "bootstrap ended:   `date`"

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.11 2026/06/10 12:24:02 mef Exp $
+
+BLAKE2s (R/cpp11_0.5.5.tar.gz) = 24e114de46a4a4dd697c97295b4192ccdf23101fa2773831a90c3f3e90b0ef1f
+SHA512 (R/cpp11_0.5.5.tar.gz) = f3f840bee2c29fbb991631a4db614a6a6292c33898f18a1a088d3d2edbff307e780d27d8113e3e158cedcae22e27f25297f51e16ba82c4766aee4064581eaa17
+Size (R/cpp11_0.5.5.tar.gz) = 304823 bytes

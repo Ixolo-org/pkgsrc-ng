@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.3 2024/03/26 20:50:45 nikita Exp $
+
+BLAKE2s (gnunet-fuse-0.21.0.tar.gz) = e2310de9f61c154be1636a1900bbde2dbdacf54a02a432b0cbd27b871ca18422
+SHA512 (gnunet-fuse-0.21.0.tar.gz) = 8c85ad98172e6fb8834368182835d32a9f1f5400bbcaa5521b3536fcc3867afca193956e50964ef965a7991a3487dba2b7e73fbb9858b3cb4e2d0560c1deb943
+Size (gnunet-fuse-0.21.0.tar.gz) = 221983 bytes

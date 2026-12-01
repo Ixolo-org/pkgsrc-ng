@@ -1,4 +1,4 @@
-.\" $NetBSD: digest.1,v 1.8 2016/03/03 22:11:07 agc Exp $
+.\" $NetBSD: digest.1,v 1.10 2021/09/28 13:05:08 nia Exp $
 .\"
 .\" Copyright (c) 2001-2016 Alistair Crooks <agc@NetBSD.org>
 .\" All rights reserved.
@@ -23,7 +23,7 @@
 .\" (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
 .\" THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 .\"
-.Dd February 16, 2016
+.Dd September 28, 2021
 .Dt DIGEST 1
 .Os
 .Sh NAME
@@ -55,6 +55,14 @@ and exits successfully.
 .Pp
 The list of possible algorithms is:
 .Bl -tag -width SHA3_512xxx
+.It blake2b
+the
+blake2b
+algorithm will be used.
+.It blake2s
+the
+blake2s
+algorithm will be used.
 .It md5
 the
 .Xr md5 3

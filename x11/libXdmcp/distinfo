@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.7 2015/11/04 03:28:45 agc Exp $
+$NetBSD: distinfo,v 1.16 2024/03/03 10:08:00 wiz Exp $
 
-SHA1 (libXdmcp-1.1.2.tar.bz2) = 3c09eabb0617c275b5ab09fae021d279a4832cac
-RMD160 (libXdmcp-1.1.2.tar.bz2) = 4b3c314683617d46e855e519e846212283c1b574
-SHA512 (libXdmcp-1.1.2.tar.bz2) = f96005934b8bc752059106f8caf7df0574f5ef3c7a83bd797497b56ca556a7ff4dc1d28195e421259e82ea027b5c738094add3ec107a22544c9070725d8d46bb
-Size (libXdmcp-1.1.2.tar.bz2) = 331518 bytes
+BLAKE2s (libXdmcp-1.1.5.tar.xz) = 6a1b4ce1639378a38773b0284286d55891cb68e305ae91ab2eaf6d2261c318c8
+SHA512 (libXdmcp-1.1.5.tar.xz) = d7a1d70a58b7d34ddd01a91d3ccbc086a36626b7081cfcbb150d24288c6adad612b042ba7ea63a218595afb2ee04384c0f8ba84ee3c6bd29913724b54e898d83
+Size (libXdmcp-1.1.5.tar.xz) = 297596 bytes

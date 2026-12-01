@@ -1,8 +1,9 @@
-# $NetBSD: Makefile,v 1.5 2015/11/06 11:01:38 wiz Exp $
+# $NetBSD: Makefile,v 1.19 2025/04/14 05:17:12 adam Exp $
 
-DISTNAME=	requests-oauthlib-0.5.0
+DISTNAME=	requests-oauthlib-2.0.0
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
-CATEGORIES=	security
+PKGREVISION=	1
+CATEGORIES=	security python
 MASTER_SITES=	${MASTER_SITE_PYPI:=r/requests-oauthlib/}
 
 MAINTAINER=	imil@NetBSD.org
@@ -10,14 +11,13 @@ HOMEPAGE=	https://github.com/requests/requests-oauthlib
 COMMENT=	OAuthlib support for Python-Requests
 LICENSE=	mit
 
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+DEPENDS+=	${PYPKGPREFIX}-oauthlib>=3.0.0:../../security/py-oauthlib
+DEPENDS+=	${PYPKGPREFIX}-requests>=2.2.0:../../devel/py-requests
+TEST_DEPENDS+=	${PYPKGPREFIX}-selenium-[0-9]*:../../www/py-selenium
+TEST_DEPENDS+=	${PYPKGPREFIX}-requests-mock-[0-9]*:../../devel/py-requests-mock
+
 USE_LANGUAGES=	# none
 
-DEPENDS+=	${PYPKGPREFIX}-requests>=2.2.0:../../devel/py-requests
-DEPENDS+=	${PYPKGPREFIX}-oauthlib>=0.6.1:../../security/py-oauthlib
-# one test failure:
-# https://github.com/requests/requests-oauthlib/issues/203
-BUILD_DEPENDS+=	${PYPKGPREFIX}-mock-[0-9]*:../../devel/py-mock
-BUILD_DEPENDS+=	${PYPKGPREFIX}-pbr>=0.11:../../devel/py-pbr
-
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

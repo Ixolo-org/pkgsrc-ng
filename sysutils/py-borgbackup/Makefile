@@ -1,8 +1,9 @@
-# $NetBSD: Makefile,v 1.8 2016/08/28 15:48:34 wiz Exp $
+# $NetBSD: Makefile,v 1.64 2026/07/21 14:10:28 he Exp $
 
-DISTNAME=	borgbackup-1.0.7
+DISTNAME=	borgbackup-1.4.4
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
-CATEGORIES=	sysutils
+PKGREVISION=	1
+CATEGORIES=	sysutils python
 MASTER_SITES=	${MASTER_SITE_PYPI:=b/borgbackup/}
 
 MAINTAINER=	bsiegert@NetBSD.org
@@ -10,19 +11,46 @@ HOMEPAGE=	https://github.com/borgbackup/borg
 COMMENT=	Deduplicating backup program with compression and encryption
 LICENSE=	modified-bsd
 
-BUILD_DEPENDS+=	${PYPKGPREFIX}-setuptools_scm-[0-9]*:../../devel/py-setuptools_scm
-DEPENDS+=	${PYPKGPREFIX}-msgpack>=0.4.6:../../devel/py-msgpack
+TOOL_DEPENDS+=	${PYPKGPREFIX}-pkgconfig-[0-9]*:../../devel/py-pkgconfig
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools_scm>=8:../../devel/py-setuptools_scm
+DEPENDS+=	${PYPKGPREFIX}-msgpack>=1.0.3:../../devel/py-msgpack
+DEPENDS+=	${PYPKGPREFIX}-packaging-[0-9]*:../../devel/py-packaging
+TEST_DEPENDS+=	${PYPKGPREFIX}-dateutil-[0-9]*:../../time/py-dateutil
 
-PYTHON_VERSIONS_INCOMPATIBLE=	27
+USE_LANGUAGES=	c c++
 
+PYTHON_SELF_CONFLICT=	yes
+
+PYTHON_VERSIONS_INCOMPATIBLE=	310 311
+
+MAKE_ENV+=	BORG_LIBB2_PREFIX=${BUILDLINK_PREFIX.libb2}
+MAKE_ENV+=	BORG_LIBLZ4_PREFIX=${BUILDLINK_PREFIX.lz4}
+MAKE_ENV+=	BORG_LIBXXHASH_PREFIX=${BUILDLINK_PREFIX.xxhash}
+MAKE_ENV+=	BORG_LIBZSTD_PREFIX=${BUILDLINK_PREFIX.zstd}
 MAKE_ENV+=	BORG_OPENSSL_PREFIX=${SSLBASE:Q}
-MAKE_ENV+=	BORG_LZ4_PREFIX=${BUILDLINK_PREFIX.lz4}
+
+.include "../../mk/bsd.fast.prefs.mk"
+.if ${OPSYS} == "Linux"
+. include "../../sysutils/acl/buildlink3.mk"
+MAKE_ENV+=	BORG_LIBACL_PREFIX={BUILDLINK_PREFIX.acl}
+.endif
+
+INSTALLATION_DIRS+=	${PKGMANDIR}/man1
 
 post-install:
-	cd ${DESTDIR}${PREFIX}/bin && mv borg borg-${PYVERSSUFFIX}
+	${INSTALL_MAN} ${WRKSRC}/docs/man/*1 ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1
+
+# TODO: as of 2.x, testing should work using this command line:
+# pytest -v -rs --benchmark-skip --pyargs borg.testsuite
+# see https://github.com/borgbackup/borg/issues/6386
+
 
 .include "../../archivers/lz4/buildlink3.mk"
-.include "../../security/openssl/buildlink3.mk"
+.include "../../archivers/zstd/buildlink3.mk"
 .include "../../devel/py-cython/buildlink3.mk"
-.include "../../lang/python/egg.mk"
+.include "../../devel/xxhash/buildlink3.mk"
+.include "../../lang/python/wheel.mk"
+.include "../../security/libb2/buildlink3.mk"
+.include "../../security/openssl/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

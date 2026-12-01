@@ -1,16 +1,17 @@
-# $NetBSD: Makefile,v 1.14 2012/10/31 11:17:07 asau Exp $
+# $NetBSD: Makefile,v 1.21 2026/02/10 20:17:59 jakllsch Exp $
 #
 
+DISTNAME=	ft${PKGNAME_NOREV}
 PKGNAME=	jam-2.5.2
-DISTNAME=	ft${PKGNAME}
+PKGREVISION=	2
 CATEGORIES=	devel
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=freetype/}
 #MASTER_SITES=	ftp://ftp.perforce.com/pub/jam/
 EXTRACT_SUFX=	.tar.bz2
 
-MAINTAINER=	schmonz@NetBSD.org
-HOMEPAGE=	http://freetype.sourceforge.net/jam/index.html
-#HOMEPAGE=	http://www.perforce.com/jam/jam.html
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://freetype.sourceforge.net/jam/index.html
+#HOMEPAGE=	https://www.perforce.com/jam/jam.html
 COMMENT=	Program construction tool, like make(1)
 
 CONFLICTS=	acunia-jam-[0-9]*
@@ -18,28 +19,13 @@ CONFLICTS=	acunia-jam-[0-9]*
 GNU_CONFIGURE=	yes
 
 USE_TOOLS+=	yacc gmake
-
-DOCDIR=		share/doc/${PKGBASE}
-HTMLDIR=	share/doc/html/${PKGBASE}
-
-INSTALLATION_DIRS=	bin ${DOCDIR} ${HTMLDIR}
+MAKEFLAGS+=	LINKFLAGS=${LDFLAGS:M*:Q}
+AUTO_MKDIRS=	yes
 
 do-install:
-	for f in jam mkjambase; do \
-		${INSTALL_PROGRAM} ${WRKSRC}/bin.*/$${f} \
-			${DESTDIR}${PREFIX}/bin; \
-	done
-
-	${INSTALL_DATA_DIR} ${DESTDIR}${PREFIX}/${DOCDIR}
-	for f in Porting README RELNOTES; do \
-		${INSTALL_DATA} ${WRKSRC}/$${f} \
-			${DESTDIR}${PREFIX}/${DOCDIR}; \
-	done
-
-	${INSTALL_DATA_DIR} ${DESTDIR}${PREFIX}/${HTMLDIR}
-	for f in *.html; do \
-		${INSTALL_DATA} ${WRKSRC}/$${f} \
-			${DESTDIR}${PREFIX}/${HTMLDIR}; \
-	done
+	cd ${WRKSRC}/bin.* \
+	&& ${INSTALL_PROGRAM} jam mkjambase ${DESTDIR}${PREFIX}/bin
+	cd ${WRKSRC} && ${INSTALL_DATA} Porting README RELNOTES *.html \
+		${DESTDIR}${PREFIX}/share/doc/${PKGBASE}
 
 .include "../../mk/bsd.pkg.mk"

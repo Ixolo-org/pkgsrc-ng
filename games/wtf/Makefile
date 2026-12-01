@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.3 2015/04/23 17:16:29 agc Exp $
+# $NetBSD: Makefile,v 1.11 2025/11/17 11:00:53 wiz Exp $
 #
 
-DISTNAME=	wtf-20150206
+DISTNAME=	wtf-20230301
 CATEGORIES=	games
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=bsdwtf/}
 
 MAINTAINER=	pho@cielonegro.org
-HOMEPAGE=	http://bsdwtf.sourceforge.net/
+HOMEPAGE=	https://bsdwtf.sourceforge.net/
 COMMENT=	Translate common Internet acronyms
 LICENSE=	public-domain
 
@@ -20,7 +20,11 @@ SUBST_STAGE.paths=	pre-configure
 
 REPLACE_SH=		wtf
 
-INSTALLATION_DIRS+= 	bin share/wtf ${PKGMANDIR}/man6
+INSTALLATION_DIRS+=	bin share/wtf ${PKGMANDIR}/man6
+
+post-extract:
+	${RM} ${WRKSRC}/acronyms-o.fake
+	${MV} ${WRKSRC}/acronyms-o.real ${WRKSRC}/acronyms-o
 
 do-install:
 	${INSTALL_SCRIPT} ${WRKSRC}/wtf ${DESTDIR}${PREFIX}/bin

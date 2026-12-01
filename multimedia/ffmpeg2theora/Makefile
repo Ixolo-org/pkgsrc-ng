@@ -1,7 +1,7 @@
-# $NetBSD: Makefile,v 1.13 2016/08/17 00:06:42 ryoon Exp $
+# $NetBSD: Makefile,v 1.33 2025/12/22 06:08:10 adam Exp $
 
 DISTNAME=	ffmpeg2theora-0.30
-PKGREVISION=	1
+PKGREVISION=	17
 CATEGORIES=	multimedia
 MASTER_SITES=	http://v2v.cc/~j/ffmpeg2theora/downloads/
 EXTRACT_SUFX=	.tar.bz2
@@ -12,30 +12,19 @@ COMMENT=	Simple converter to create Ogg Theora files
 LICENSE=	gnu-gpl-v3
 
 USE_TOOLS+=		pkg-config
-BUILD_DEPENDS+=		scons>=1.3.1:../../devel/scons
 
-INSTALLATION_DIRS+=	bin ${PKGMANDIR}/man1
+REPLACE_SH+=	version.sh
 
-# for rintf(3)
-LDFLAGS.Linux+=	-lm
-LDFLAGS.SunOS+=	-lm
+SCONS_BUILD_ARGS+=	APPEND_CCFLAGS=${CFLAGS:Q}
+SCONS_BUILD_ARGS+=	APPEND_LINKFLAGS=${LDFLAGS:Q}
+SCONS_INSTALL_ARGS+=	destdir=${DESTDIR:Q} prefix=${PREFIX:Q}
 
-SCONS=		${PREFIX}/bin/scons
-SCONS_ARGS=	-C ${WRKSRC} destdir=${DESTDIR:Q} prefix=${PREFIX:Q}
-SCONS_ARGS+=	APPEND_CCFLAGS=${CFLAGS:Q}
-SCONS_ARGS+=	APPEND_LINKFLAGS=${LDFLAGS:Q}
-
-do-build:
-	cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} ${SCONS} ${SCONS_ARGS}
-
-do-install:
-	${INSTALL_PROGRAM} ${WRKSRC}/ffmpeg2theora ${DESTDIR}${PREFIX}/bin
-	${INSTALL_MAN} ${WRKSRC}/ffmpeg2theora.1 \
-	  ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1
+PYTHON_FOR_BUILD_ONLY=		yes
 
 .include "../../audio/libvorbis/buildlink3.mk"
-.include "../../multimedia/ffmpeg2/buildlink3.mk"
+.include "../../converters/libiconv/buildlink3.mk"
+.include "../../devel/scons4/build.mk"
+.include "../../multimedia/ffmpeg4/buildlink3.mk"
 .include "../../multimedia/libogg/buildlink3.mk"
 .include "../../multimedia/libtheora/buildlink3.mk"
-
 .include "../../mk/bsd.pkg.mk"

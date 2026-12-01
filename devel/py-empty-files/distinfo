@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2023/09/07 13:42:57 schmonz Exp $
+
+BLAKE2s (empty-files-0.0.9.tar.gz) = 817bdb4df3eeda28329c1bed8c5e7b39c456491bbc6028f81ea9b60886abf36c
+SHA512 (empty-files-0.0.9.tar.gz) = c3ece8f8e9ad384ae7b079f2d8b2aa6d51eaf5b1a6f1f413c78a3e05147ecbe1c674bd4fbbc395229c0f9f238ef5e5bc5abe0322fc704201e9ad78d7ddffd112
+Size (empty-files-0.0.9.tar.gz) = 6812 bytes

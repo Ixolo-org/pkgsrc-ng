@@ -1,11 +1,14 @@
-# $NetBSD: Makefile,v 1.1 2016/05/21 18:53:55 youri Exp $
+# $NetBSD: Makefile,v 1.41 2026/09/02 19:02:47 wiz Exp $
 
 .include "../../meta-pkgs/mate/Makefile.common"
 
-DISTNAME=	mate-icon-theme-${MATE_VERSION}
+DISTNAME=	mate-icon-theme-${VERSION:R}.0
+PKGREVISION=	17
 CATEGORIES=	graphics
 
 COMMENT=	Collection of icons used as the basis for MATE themes
+
+ICON_THEMES=	yes
 
 PKGCONFIG_OVERRIDE+=	mate-icon-theme.pc.in
 

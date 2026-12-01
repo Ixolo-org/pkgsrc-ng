@@ -1,12 +1,13 @@
-# $NetBSD: Makefile,v 1.16 2015/11/25 12:50:57 jperkin Exp $
+# $NetBSD: Makefile,v 1.19 2026/07/04 08:27:42 wiz Exp $
 
 CANNA_MODULE=	dict
 
 MAKE_JOBS_SAFE=	no
 
+PKGREVISION= 1
 .include "../../inputmethod/canna/Makefile.common"
 
-BUILD_DEPENDS+=	Canna-server>=${CANNA_VERSION}:../../inputmethod/canna-server
+TOOL_DEPENDS+=	Canna-server>=${CANNA_VERSION}:../../inputmethod/canna-server
 
 .for cmd in MERGE FORCPP FORSORT SPLITWORD MERGEWORD CRXGRAM CRXDIC CRFREQ KPDIC
 CANNA_CMD_SED_SCRIPT+=	\
@@ -69,7 +70,7 @@ REQD_DIRS_PERMS+=	${CANNA_DICTDIR} ${CANNA_USER} ${CANNA_GROUP} 0775
 .for d in fuzokugo.cbd bushu.cld dics.dir iroha.cbd iroha.cld \
 	chimei.ctd hojomwd.ctd hojoswd.ctd kanasmpl.ctd katakana.ctd \
 	keishiki.ctd necgaiji.ctd number.ctd software.ctd suffix.ctd
-SPECIAL_PERMS+=	${CANNA_DICTDIR}/${d} ${CANNA_USER} ${CANNA_GROUP} 0664
+SPECIAL_PERMS+=		${CANNA_DICTDIR}/${d} ${CANNA_USER} ${CANNA_GROUP} 0664
 .endfor
 
 .include "../../inputmethod/canna-lib/buildlink3.mk"

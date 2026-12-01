@@ -1,19 +1,22 @@
-# $NetBSD: Makefile,v 1.2 2016/08/12 09:34:59 fhajny Exp $
+# $NetBSD: Makefile,v 1.23 2026/08/06 11:29:06 gdt Exp $
 
-DISTNAME=	fast_xml-1.1.15
+DISTNAME=	fast_xml-1.1.60
 CATEGORIES=	textproc
 MASTER_SITES=	${MASTER_SITE_GITHUB:=processone/}
+GITHUB_PROJECT=	fast_xml
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://github.com/processone/fast_xml/
+HOMEPAGE=	https://github.com/processone/fast_xml
 COMMENT=	Fast Expat based Erlang XML parsing library
 LICENSE=	apache-2.0
 
-GITHUB_PROJECT=	fast_xml
-
-DEPENDS+=	erlang-p1_utils>=1.0.5:../../misc/erlang-p1_utils
+DEPENDS+=	erlang-p1_utils>=1.0.29:../../misc/erlang-p1_utils
 
 GNU_CONFIGURE=	yes
+
+# Leave a non-versioned symlink in place for includes
+post-install:
+	${LN} -sf ${DISTNAME} ${DESTDIR}${PREFIX}/lib/erlang/lib/fast_xml
 
 .include "../../textproc/expat/buildlink3.mk"
 .include "../../lang/erlang/module.mk"

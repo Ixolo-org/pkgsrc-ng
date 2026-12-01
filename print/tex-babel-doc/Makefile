@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.5 2016/06/16 04:05:59 markd Exp $
+# $NetBSD: Makefile,v 1.30 2026/03/28 23:33:59 markd Exp $
 
 DISTNAME=	babel.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-3.9r
-TEXLIVE_REV=	40706
+PKGNAME=	tex-${DISTNAME:S/./-/}-26.5
+TEXLIVE_REV=	78485
 
 MAINTAINER=	minskim@NetBSD.org
+HOMEPAGE=	https://ctan.org/pkg/babel
 COMMENT=	Documentation for tex-babel
 LICENSE=	lppl-1.3c
-
-CONFLICTS+=	teTeX-texmf<=3.0nb13
 
 .include "../../print/texlive/package.mk"
 .include "../../mk/bsd.pkg.mk"

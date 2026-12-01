@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.10 2024/02/09 06:20:31 adam Exp $
+
+BLAKE2s (eth-account-0.11.0.tar.gz) = 94d006c038190e5ba8220e4b8e1cb6562ae425d4014020a190649ccf42b32eca
+SHA512 (eth-account-0.11.0.tar.gz) = ad96d7bce672e340b83497ef0be4b079786485ff7cb85a0535507e1ec886e62ea11a2eb242e25d05262ea3cf11caea32e8a805405e3a2c2f3cb099e8b8ee7945
+Size (eth-account-0.11.0.tar.gz) = 164602 bytes

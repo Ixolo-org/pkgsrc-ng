@@ -1,8 +1,8 @@
-# $NetBSD: Makefile,v 1.97 2016/07/09 06:38:22 wiz Exp $
+# $NetBSD: Makefile,v 1.113 2026/02/23 08:03:19 taca Exp $
 
 DISTNAME=		magicpoint-1.13a
-PKGREVISION=		28
-CATEGORIES=		x11 graphics
+PKGREVISION=		39
+CATEGORIES=		graphics x11
 MASTER_SITES=		ftp://sh.wide.ad.jp/WIDE/free-ware/mgp/
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
@@ -17,15 +17,20 @@ CONFLICTS=		mgp-[0-9]*
 GNU_CONFIGURE=		yes
 USE_IMAKE=		yes
 USE_LANGUAGES+=		c99
+USE_TOOLS+=		gzip:run
 USE_TOOLS+=		perl
 USE_TOOLS+=		pkg-config
+USE_TOOLS+=		bison
 
 CONFIGURE_ARGS+=	--enable-freetype-charset16
 CONFIGURE_ARGS+=	--enable-locale
 CONFIGURE_ARGS+=	--enable-gif
-CONFIGURE_ARGS+=	--with-searchpath=${BUILDLINK_DIR:Q}
-CONFIGURE_ENV+=		BUILDLINK_DIR=${BUILDLINK_DIR:Q}
-CONFIGURE_ENV+=		mgp_cv_path_perl=${TOOLS_PERL5:Q}
+CONFIGURE_ARGS+=	--with-searchpath=${BUILDLINK_DIR}
+CONFIGURE_ENV+=		BUILDLINK_DIR=${BUILDLINK_DIR}
+CONFIGURE_ENV+=		mgp_cv_path_perl=${TOOLS_PERL5}
+CONFIGURE_ENV+=		ac_cv_path_mgp_cv_path_gzip=${TOOLS_PATH.gzip}
+
+MAKE_FLAGS+=	XBINDIR=${TOOLS_DIR}/bin
 
 DOCDIR=			share/doc/mgp
 EGDIR=			share/examples/mgp
@@ -54,9 +59,9 @@ MGP_PRE_STAGE=		ctlwords.h grammar.c scanner.c tokdefs.h \
 
 SUBST_CLASSES+=		conf
 SUBST_FILES.conf+=	sample/default.mgp
-SUBST_SED.conf+=	-e 's|@MGP_TFONT@|${MGP_TFONT}|g'
-SUBST_SED.conf+=	-e 's|@MGP_VFONT@|${MGP_VFONT}|g'
-SUBST_SED.conf+=	-e 's|@MGP_XFONT@|${MGP_XFONT}|g'
+SUBST_VARS.conf=	MGP_TFONT
+SUBST_VARS.conf+=	MGP_VFONT
+SUBST_VARS.conf+=	MGP_XFONT
 SUBST_STAGE.conf=	post-configure
 
 post-configure:

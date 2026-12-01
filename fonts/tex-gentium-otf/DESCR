@@ -1,0 +1,4 @@
+This package supports the free TrueType Gentium fonts from the
+gentium-sil package and defines missing typefaces. All font
+features are available via special macros. The package works
+only for LuaLaTeX/XeLaTeX.

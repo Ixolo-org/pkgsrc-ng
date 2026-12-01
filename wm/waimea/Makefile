@@ -1,18 +1,21 @@
-# $NetBSD: Makefile,v 1.53 2016/07/09 13:10:15 rillig Exp $
+# $NetBSD: Makefile,v 1.65 2023/11/12 13:23:52 wiz Exp $
 #
 
 DISTNAME=	waimea-0.4.0
-PKGREVISION=	30
+PKGREVISION=	39
 CATEGORIES=	wm
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=waimea/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://sourceforge.net/projects/waimea/
+HOMEPAGE=	https://sourceforge.net/projects/waimea/
 COMMENT=	Fast and highly customizable virtual window manager
 
 GNU_CONFIGURE=	YES
 USE_LANGUAGES=	c c++
 USE_TOOLS+=	gmake perl:run pkg-config
+
+# Fails with C++14 default language.
+FORCE_CXX_STD=	c++03
 
 .include "../../mk/bsd.prefs.mk"
 

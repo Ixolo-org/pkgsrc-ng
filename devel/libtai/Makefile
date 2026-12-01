@@ -1,26 +1,35 @@
-# $NetBSD: Makefile,v 1.11 2012/10/31 11:17:22 asau Exp $
-#
+# $NetBSD: Makefile,v 1.25 2026/06/14 12:49:13 nia Exp $
 
 DISTNAME=		libtai-0.60
-PKGREVISION=		4
+PKGREVISION=		8
 CATEGORIES=		devel
 MASTER_SITES=		http://cr.yp.to/libtai/
 
 MAINTAINER=		schmonz@NetBSD.org
-HOMEPAGE=		http://cr.yp.to/libtai.html
+HOMEPAGE=		https://cr.yp.to/libtai.html
 COMMENT=		Library for storing and manipulating dates and times
+LICENSE=		public-domain
 
-CONFLICTS=		libowfat-[0-9]*
+FORCE_C_STD=		gnu89
 
-DJB_RESTRICTED=		NO
-
-USE_TOOLS+=		nroff
+CONFLICTS=		libowfat<0.32nb1
 
 EGDIR=			share/examples/${PKGBASE}
-CONF_FILES+=		${EGDIR}/leapsecs.dat ${PKG_SYSCONFDIR}/leapsecs.dat
+
+DJB_ERRNO_FIXUP=	leapsecs_read.c
+
+SUBST_CLASSES+=		paths
+SUBST_STAGE.paths=	do-configure
+SUBST_FILES.paths=	leapsecs.3 leapsecs_read.c
+SUBST_VARS.paths=	PKG_SYSCONFDIR
 
 INSTALLATION_DIRS=	bin include lib ${EGDIR}
 INSTALLATION_DIRS+=	${PKGMANDIR}/man3
+
+.include "options.mk"
+
+post-build:
+	cd ${WRKSRC} && ./leapsecs < leapsecs.txt > leapsecs.dat
 
 do-install:
 	set -e; cd ${WRKSRC};						\
@@ -34,7 +43,7 @@ do-install:
 		${INSTALL_DATA} "$${f}" ${DESTDIR}${PREFIX}/include;	\
 	done;								\
 	for f in libtai.a; do						\
-		${INSTALL_LIB} "$${f}" ${DESTDIR}${PREFIX}/lib;		\
+		${INSTALL_DATA} "$${f}" ${DESTDIR}${PREFIX}/lib;		\
 	done;								\
 	for f in leapsecs.dat leapsecs.txt; do				\
 		${INSTALL_DATA} "$${f}" ${DESTDIR}${PREFIX}/${EGDIR};	\

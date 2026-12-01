@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2025/01/01 22:19:36 mef Exp $
+
+BLAKE2s (R/brotli_1.3.1.tar.gz) = f75d825f0320c23de45383d3d04cd9b283d22ce07950a2fc50c3d28881fe86ba
+SHA512 (R/brotli_1.3.1.tar.gz) = c0afc66e248aa8a15df6a1d453ca12184398087ef16f8c394e0fbc418cf21853e74492348dd75f6402182d31f5020e23db9e9b6d0e63b8fe640292866095a34c
+Size (R/brotli_1.3.1.tar.gz) = 1055599 bytes

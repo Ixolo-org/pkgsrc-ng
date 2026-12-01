@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.7 2016/06/08 19:23:33 wiz Exp $
+# $NetBSD: Makefile,v 1.19 2026/07/16 19:03:23 wiz Exp $
 #
 
 DISTNAME=	Term-Animation-2.6
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	5
+PKGREVISION=	15
 CATEGORIES=	devel
-MASTER_SITES=	http://search.cpan.org/CPAN/authors/id/K/KB/KBAUCOM/
+MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/K/KB/KBAUCOM/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/~kbaucom/Term-Animation/
+HOMEPAGE=	https://metacpan.org/release/Term-Animation
 COMMENT=	ASCII sprite animation package
 LICENSE=	${PERL5_LICENSE}
 

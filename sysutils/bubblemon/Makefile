@@ -1,20 +1,26 @@
-# $NetBSD: Makefile,v 1.27 2016/08/03 10:23:22 adam Exp $
+# $NetBSD: Makefile,v 1.54 2026/09/02 19:04:24 wiz Exp $
 #
 
 DISTNAME=		bubblemon-dockapp-1.46
 PKGNAME=		${DISTNAME:S/-dockapp//}
-PKGREVISION=		24
+PKGREVISION=		49
 CATEGORIES=		sysutils
 MASTER_SITES=		http://www.ne.jp/asahi/linux/timecop/software/
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.ne.jp/asahi/linux/timecop/
+HOMEPAGE=		https://www.ne.jp/asahi/linux/timecop/
 COMMENT=		Small windowmaker dockapp with bubbles and a duck
 LICENSE=		gnu-gpl-v2
 
 USE_TOOLS+=		gmake pkg-config
 
 INSTALLATION_DIRS+=	bin
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../x11/gtk2/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

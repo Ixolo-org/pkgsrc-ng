@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.27 2016/02/25 15:26:55 jperkin Exp $
+# $NetBSD: Makefile,v 1.31 2025/07/18 16:19:44 schmonz Exp $
 
-DISTNAME=	cln-1.3.4
+DISTNAME=	cln-1.3.7
 CATEGORIES=	math
-MASTER_SITES=	http://www.ginac.de/CLN/ \
-		ftp://ftpthep.physik.uni-mainz.de/pub/gnu/
+MASTER_SITES=	${HOMEPAGE}
+MASTER_SITES+=	ftp://ftpthep.physik.uni-mainz.de/pub/gnu/
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	adam@NetBSD.org
-HOMEPAGE=	http://www.ginac.de/CLN/
-COMMENT=	CLN Class Library for Numbers
+HOMEPAGE=	https://www.ginac.de/CLN/
+COMMENT=	Class Library for Numbers
 LICENSE=	gnu-gpl-v2
 
 USE_TOOLS+=		gmake pkg-config

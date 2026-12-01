@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2015/11/03 21:34:26 agc Exp $
+$NetBSD: distinfo,v 1.9 2023/06/11 07:19:16 markd Exp $
 
-SHA1 (tex-metapost-34194/metapost.tar.xz) = de1abf7b7dcc0a113b9a984100068929242afd59
-RMD160 (tex-metapost-34194/metapost.tar.xz) = c9c288b8790120dcb7eea587db2f32a6c0c613bc
-SHA512 (tex-metapost-34194/metapost.tar.xz) = a2a3810029ab41791b7086843e6bf35c7bdfce72b40d1bddcba2ef47815f38f0b43b9a3b7fe33bab5e4a010816869efe42409e2eff2887fce56f610da0918867
-Size (tex-metapost-34194/metapost.tar.xz) = 73644 bytes
+BLAKE2s (metapost.r66815.tar.xz) = a81e6611c973688f581ddde363d3abb2ed76b6a327061edf6b7386ce270e3499
+SHA512 (metapost.r66815.tar.xz) = fb50b9d45a36cbe11d07fe2d0a1307bf257132e195825a2007894d5accb33ae1d10e0ca6d6a27405e79d3c439fca4dc1df00f21814eb530ac3707ca516bb9a0a
+Size (metapost.r66815.tar.xz) = 73764 bytes

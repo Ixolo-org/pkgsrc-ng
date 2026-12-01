@@ -1,9 +1,8 @@
-$NetBSD: distinfo,v 1.26 2015/11/03 23:49:42 agc Exp $
+$NetBSD: distinfo,v 1.38 2026/08/13 06:16:40 adam Exp $
 
-SHA1 (libcdio-0.93.tar.bz2) = ac6ef86c578a7c2a601456139b288443a4f289f5
-RMD160 (libcdio-0.93.tar.bz2) = e3acc36fd03da455d310b307cc0173536144c9bb
-SHA512 (libcdio-0.93.tar.bz2) = c28feba1d2489dd4a3e5985d3edb064e4d94ccca09c96279086b172ece0ab649cbce06304c65f37b30efbdcdf6cb5616efa48a937d8d9a371c79b1731a142b45
-Size (libcdio-0.93.tar.bz2) = 1871349 bytes
-SHA1 (patch-aa) = 8e70ee2840c19da3efc0c47dfa9f7ea400a1ec2e
-SHA1 (patch-ab) = 73bd86ecfa0c728eab231bce36317ab7f616fa4c
-SHA1 (patch-ad) = c9ab4e9be23c7ec6091b3daff33863e803445682
+BLAKE2s (libcdio-2.4.0.tar.bz2) = dd6d9a39347f886d809f1b04ba5d0fb1b3e104791d98500b52715f5439de865c
+SHA512 (libcdio-2.4.0.tar.bz2) = fd7d397298ab8a8c8e8d2aab5e63d2a7da5b6bb39ab1a6176afe994f56967a0e0bd80b1ad3c8479063a6f49fc706269a76f14cee52e42b1ae5570764b4c7a148
+Size (libcdio-2.4.0.tar.bz2) = 1721595 bytes
+SHA1 (patch-lib_driver_logging.c) = ec74ea317c82737954eb0d66e64810487ed1f222
+SHA1 (patch-src_Makefile.in) = 34a087c9919d487eeae2ffa2885cfd8119d46179
+SHA1 (patch-src_getopt.c) = 98dadf1b2cdcd7f8c1d21d6c25ed0abb67e2f7d3

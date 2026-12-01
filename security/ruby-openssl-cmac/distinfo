@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2026/01/18 05:35:38 taca Exp $
+
+BLAKE2s (openssl-cmac-2.1.0.gem) = ea8abf107b32947b535b03e5952722d82d39d23e5fb620399e8a78f36d89ae8b
+SHA512 (openssl-cmac-2.1.0.gem) = e5a7a153701d00d5c3a5b8407e09ce910bbe02de2a2572640e289f9dbd4391e795359e2ecd0e4444a6be70ef687fa1d4a631fc3dbcf5cb51d857242c5a6f8d45
+Size (openssl-cmac-2.1.0.gem) = 7680 bytes

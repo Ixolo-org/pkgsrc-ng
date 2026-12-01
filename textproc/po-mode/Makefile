@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.4 2013/02/17 19:18:09 dholland Exp $
+# $NetBSD: Makefile,v 1.6 2022/05/14 22:25:41 dholland Exp $
 
 DISTNAME=		gettext-0.18.1.1
 PKGNAME=		po-mode-2.2
-PKGREVISION=		1
+PKGREVISION=		2
 CATEGORIES=		textproc
 MASTER_SITES=		${MASTER_SITE_GNU:=gettext/}
 EXTRACT_ELEMENTS=	${DISTNAME}/gettext-tools/misc
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.gnu.org/software/gettext/gettext.html
+HOMEPAGE=		https://www.gnu.org/software/gettext/gettext.html
 COMMENT=		PO(Portable Object) file editing mode for GNU emacs
 LICENSE=		gnu-gpl-v2
 

@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.16 2016/02/26 11:27:14 jperkin Exp $
+# $NetBSD: Makefile,v 1.26 2024/08/02 07:05:56 wiz Exp $
 
-DISTNAME=		libFS-1.0.7
+DISTNAME=		libFS-1.0.10
 CATEGORIES=		x11 devel
 MASTER_SITES=		${MASTER_SITE_XORG:=lib/}
-EXTRACT_SUFX=		.tar.bz2
+EXTRACT_SUFX=		.tar.xz
 
-MAINTAINER=		joerg@NetBSD.org
-HOMEPAGE=		http://xorg.freedesktop.org/
+MAINTAINER=		pkgsrc-users@NetBSD.org
+HOMEPAGE=		https://xorg.freedesktop.org/
 COMMENT=		X Font Server Interface Library
 
 USE_LIBTOOL=		yes
@@ -17,10 +17,9 @@ PKGCONFIG_OVERRIDE+=	libfs.pc.in
 
 CONFIGURE_ARGS.NetBSD+=	--disable-malloc0returnsnull
 
+X11_LIB_NAME?=		libFS
+.include "../../meta-pkgs/modular-xorg/avoid-duplicate.mk"
 .include "../../meta-pkgs/modular-xorg/hacks.mk"
-
-.include "../../x11/fontsproto/buildlink3.mk"
-.include "../../x11/xproto/buildlink3.mk"
+.include "../../x11/xorgproto/buildlink3.mk"
 .include "../../x11/xtrans/buildlink3.mk"
-
 .include "../../mk/bsd.pkg.mk"

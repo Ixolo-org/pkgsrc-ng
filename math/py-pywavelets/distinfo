@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.10 2025/08/20 19:58:17 adam Exp $
+
+BLAKE2s (pywavelets-1.9.0.tar.gz) = 3fdde56a88e89b2b4bd3edd1d6915aa67f05748160378be236c956a8f466929b
+SHA512 (pywavelets-1.9.0.tar.gz) = 81928f8a2488047bdfeca0784efc9ec6db5312877b4c011921325d3bc5fa31478399f5868181da55fadbec80808ca01c3bcda98e805e3829ec7928a92038e957
+Size (pywavelets-1.9.0.tar.gz) = 3938340 bytes

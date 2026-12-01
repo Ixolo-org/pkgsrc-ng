@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.18 2015/10/04 15:40:20 taca Exp $
+# $NetBSD: Makefile,v 1.25 2025/08/11 16:09:42 taca Exp $
 
-DISTNAME=	thin-1.6.4
+DISTNAME=	thin-2.0.1
 CATEGORIES=	www
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://code.macournoyer.com/thin/
+HOMEPAGE=	https://github.com/macournoyer/thin
 COMMENT=	Fast and very simple Ruby web server
-LICENSE=	mit
+LICENSE=	ruby-license OR 2-clause-bsd OR gnu-gpl-v2
 
-DEPENDS+=	${RUBY_PKGPREFIX}-rack15>=1.0.0:../../www/ruby-rack15
+DEPENDS+=	${RUBY_PKGPREFIX}-rack>=1.6.0:../../www/ruby-rack
 DEPENDS+=	${RUBY_PKGPREFIX}-daemons>=1.0.9:../../misc/ruby-daemons
 DEPENDS+=	${RUBY_PKGPREFIX}-eventmachine>=1.0.4:../../devel/ruby-eventmachine
 

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.17 2015/11/03 01:56:23 agc Exp $
+$NetBSD: distinfo,v 1.28 2025/02/23 03:36:16 wen Exp $
 
-SHA1 (SQL-Translator-0.11021.tar.gz) = 7251e593a089fd74e69a4f36347f786de156de79
-RMD160 (SQL-Translator-0.11021.tar.gz) = 964c01d6e2a59262eb8ff54fcb5ec48bcbe3ec23
-SHA512 (SQL-Translator-0.11021.tar.gz) = d8bd12932d522ff6feb6821e7fbe95e804861c1d07035185b05e5a151f4fd4ddec233fb43637700ba32aa3e252df5590281db9d38b553a791e9d4bf15f68d5f7
-Size (SQL-Translator-0.11021.tar.gz) = 438222 bytes
+BLAKE2s (SQL-Translator-1.66.tar.gz) = 92f7f2425c3ebe875542a2a825b6a834fb47acd7acdb53eaf373ce428b37b0c3
+SHA512 (SQL-Translator-1.66.tar.gz) = fb5002e60b0c0e974630d9839899eee69919c076009a54c63a5585f279eace1b5e4e58bee67fe6110136e7b19b023720fa88a53e613ccdd642467ae344f346bf
+Size (SQL-Translator-1.66.tar.gz) = 405263 bytes

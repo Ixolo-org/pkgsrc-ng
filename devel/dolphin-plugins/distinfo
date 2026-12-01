@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/03 03:27:23 agc Exp $
+$NetBSD: distinfo,v 1.13 2026/09/06 11:02:43 markd Exp $
 
-SHA1 (dolphin-plugins-4.14.3.tar.xz) = 067c96204575bcfdaaafa8a7b030faf3ba10ef2c
-RMD160 (dolphin-plugins-4.14.3.tar.xz) = f9fccf666d06cd6b65781c88f77d6ff07f8d99f8
-SHA512 (dolphin-plugins-4.14.3.tar.xz) = ffa624ef70de11575e56529a635044fa7f489198b5f12654c448aa370f8369296d251043f8d68453ad85e144c786df2ffae307be8e5265b63adfb4339887da24
-Size (dolphin-plugins-4.14.3.tar.xz) = 58052 bytes
+BLAKE2s (dolphin-plugins-26.08.0.tar.xz) = c1572972712193f25eb165bd94b685262ed3371f3cda781c923b11aa172bbbf3
+SHA512 (dolphin-plugins-26.08.0.tar.xz) = b282f455872037deca6a15686c2877b1dfefd4b4a1483ee7c201302bf91e7b4f676dd75018f2fe09e82b57016bdb9258e091ec12b7f8972eafc3e62c5457eae3
+Size (dolphin-plugins-26.08.0.tar.xz) = 347020 bytes

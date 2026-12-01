@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.11 2012/10/29 05:06:56 asau Exp $
+# $NetBSD: Makefile,v 1.13 2021/04/25 06:50:24 wiz Exp $
 
 DISTNAME=		wxHTML22
 PKGNAME=		wxWindows-docs-2.2
 PKGREVISION=		1
 CATEGORIES=		x11
-MASTER_SITES=		ftp://wesley.informatik.uni-freiburg.de/pub/linux/wxxt/docs/
+#MASTER_SITES=		ftp://wesley.informatik.uni-freiburg.de/pub/linux/wxxt/docs/
 EXTRACT_SUFX=		.tgz
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.freiburg.linux.de/~wxxt/docs.html
+#HOMEPAGE=		http://www.freiburg.linux.de/~wxxt/docs.html
 COMMENT=		HTML documentation for wxWindows
 
 WRKSRC=			${WRKDIR}/wxHTML

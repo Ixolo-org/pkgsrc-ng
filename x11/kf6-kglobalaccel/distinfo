@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2026/09/06 10:05:20 markd Exp $
+
+BLAKE2s (kglobalaccel-6.29.0.tar.xz) = 9373d687d45046a654172f57500b77f17cfe3b9553e280bd5e9f0ac9a5882866
+SHA512 (kglobalaccel-6.29.0.tar.xz) = 54b9ebc1750f815096f7ae69c77a730ce6097d6347889388c9a84ea91685345182fb03785f25a5e6b944ce25a818333dae28204bfe719d172ee972cf7e80f1ff
+Size (kglobalaccel-6.29.0.tar.xz) = 2228292 bytes

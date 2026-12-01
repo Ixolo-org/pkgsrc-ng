@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/11/03 20:56:54 agc Exp $
+$NetBSD: distinfo,v 1.17 2026/09/06 11:02:47 markd Exp $
 
-SHA1 (kdiamond-4.14.3.tar.xz) = 500ea2be347f0bf36140f76d3177adc3da1d91b1
-RMD160 (kdiamond-4.14.3.tar.xz) = 3f0b2ffcb17b127a800ff040a618277c9b8040f2
-SHA512 (kdiamond-4.14.3.tar.xz) = f2aa6c45d0d20c96ab0f7b98c290dc68525ecf8296538d66cf58e31b56edec6c741d46c244d8eae9da68f3cce082140d41a09c428eb8a8ea968ba54d96c811a3
-Size (kdiamond-4.14.3.tar.xz) = 4166864 bytes
+BLAKE2s (kdiamond-26.08.0.tar.xz) = 128b43c0df13ddce830027c54a7308bca4eb0e46e9955f6025f09e79e35dd80f
+SHA512 (kdiamond-26.08.0.tar.xz) = db355cb220b0cd5e04b24ab45cf7bcd46bd22b6cbd33bb61600be259243f28005755a3ad1c997d60a7e7136db91931375cea11973213f9e1aa7a24fb4ab4795a
+Size (kdiamond-26.08.0.tar.xz) = 4676828 bytes

@@ -1,13 +1,6 @@
-$NetBSD: distinfo,v 1.110 2016/08/01 14:11:12 wiz Exp $
+$NetBSD: distinfo,v 1.183 2026/07/04 21:57:33 prlw1 Exp $
 
-SHA1 (poppler-0.46.0.tar.xz) = 210b12c2474d3d3f1bb3db5792fe057e69b945ed
-RMD160 (poppler-0.46.0.tar.xz) = 5c6cb4d4d5b7cfb5badc47243ee78a33db2a35ed
-SHA512 (poppler-0.46.0.tar.xz) = c303875ae8082e8cd0332ecff82e52678393d0015d092aee6fec3cc191218f155aca049ce43996c255122f550aae53ed019bb7855291d117d0b9e25ab83e9caf
-Size (poppler-0.46.0.tar.xz) = 1680940 bytes
-SHA1 (patch-aa) = f97ea3f4d381c189fc81552d91a50cd62bd0c1a1
-SHA1 (patch-ab) = 791c4ffd9488d5c261398cabe323d6c112b3744e
-SHA1 (patch-ag) = d4df4fdf141186e1cc653bb467b31b3335d733ff
-SHA1 (patch-aq) = da845661ef7f7aca3072dbeebde0444b4d8f01aa
-SHA1 (patch-ar) = b064ff2dc9080ff5f1a1361e7798480ace11f3a3
-SHA1 (patch-as) = 1238357e57fa310ba9c9f00768c46074b8325739
-SHA1 (patch-qt5_src_Makefile.in) = c3a47fde201d61a7b7674020f5c998173a61b216
+BLAKE2s (poppler-26.06.0.tar.xz) = a9c3f5adca30a26b72903eb8df3a3ca226fe0a1da642e621ec3fc4a48b3ca181
+SHA512 (poppler-26.06.0.tar.xz) = 65ddfed90f07740a1f6ba641db7902ac537bf9d18d7f39de834c15a932dac8f5145552fa44a938a1938cc7424566f1e4fce6371e64b9c5b554e16b55ff5b643b
+Size (poppler-26.06.0.tar.xz) = 2044116 bytes
+SHA1 (patch-glib_poppler-page.cc) = 8373e421a7887ebeb7ab44323d2020c4263bdb45

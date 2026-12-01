@@ -1,12 +1,11 @@
-# $NetBSD: Makefile,v 1.3 2014/08/26 20:55:08 joerg Exp $
-#
+# $NetBSD: Makefile,v 1.10 2025/03/03 20:29:26 wiz Exp $
 
-DISTNAME=	psyBNC-2.4BETA2
-PKGNAME=	psybnc-2.4b2
+DISTNAME=	psyBNC-2.4.3
+PKGNAME=	${DISTNAME:tl}
 CATEGORIES=	chat
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=psybnc/}
+MASTER_SITES=	http://psybnc.org/download/
 
-MAINTAINER=	pettai@NetBSD.org
+MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	http://www.psybnc.at/
 COMMENT=	Easy-to-use, multi-user, IRC-Bouncer with many features
 LICENSE=	gnu-gpl-v2
@@ -27,14 +26,8 @@ CONF_FILES=	share/examples/psybnc/psybnc.conf \
 
 SUBST_CLASSES+=		prefix
 SUBST_FILES.prefix=	tools/autoconf.c
-SUBST_SED.prefix=	-e "s|@PREFIX@|${PREFIX}|g"
-SUBST_STAGE.prefix=	post-patch
-
-SUBST_CLASSES+=         openssl
-SUBST_FILES.openssl=	makefile.out
-SUBST_SED.openssl=	-e "s|/usr/bin/openssl|openssl|g"
-SUBST_SED.openssl=	-e "s|req -new|req -new -batch|g"
-SUBST_STAGE.openssl=	post-configure
+SUBST_VARS.prefix=	PREFIX
+SUBST_STAGE.prefix=	pre-configure
 
 INSTALLATION_DIRS=	bin share/examples/psybnc
 INSTALLATION_DIRS+=	share/doc/psybnc

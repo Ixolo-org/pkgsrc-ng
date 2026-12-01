@@ -1,54 +1,69 @@
-# $NetBSD: Makefile,v 1.126 2016/07/09 13:03:38 wiz Exp $
+# $NetBSD: Makefile,v 1.209 2026/09/02 19:01:24 wiz Exp $
 
-DISTNAME=	doxygen-1.8.11.src
+DISTNAME=	doxygen-1.18.0.src
 PKGNAME=	${DISTNAME:S/.src//}
 PKGREVISION=	1
 CATEGORIES=	devel
-MASTER_SITES=	ftp://ftp.stack.nl/pub/users/dimitri/ \
-		http://ftp.stack.nl/pub/users/dimitri/
+MASTER_SITES=	https://doxygen.nl/files/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.doxygen.org/
+HOMEPAGE=	https://www.doxygen.nl/
 COMMENT=	Documentation system for C++, Java, IDL and C
 LICENSE=	gnu-gpl-v2
 
+DEPENDS+=	graphviz-[0-9]*:../../graphics/graphviz
+
+EXTRACT_USING=	gtar # Cannot restore extended attributes
+
 WRKSRC=			${WRKDIR}/${PKGNAME_NOREV}
 UNLIMIT_RESOURCES+=	datasize
-# doxygen upstream uses this version of flex
-FLEX_REQD=		2.5.35
-USE_TOOLS+=		gmake gs:run perl:run bison flex
-USE_CMAKE=		yes
+# doxygen changelog says at least this version of flex is required
+FLEX_REQD+=		2.6.4
+USE_CXX_FEATURES=	c++17
 USE_LANGUAGES=		c c++
+USE_TOOLS+=		gmake gs:run perl:run bison flex
+
 MAKE_ENV+=		PKGSRC_CFLAGS=${CFLAGS:Q}
 MAKE_FLAGS+=		MAN1DIR=${PKGMANDIR}/man1
 
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # not yet ported as of 1.8.6
+CMAKE_CONFIGURE_ARGS+=	-DDOC_INSTALL_DIR=share/doc/doxygen
+CMAKE_CONFIGURE_ARGS+=	-DGIT_EXECUTABLE=git # avoid searching for git executable
+CMAKE_CONFIGURE_ARGS+=	-Duse_sys_fmt=ON
+CMAKE_CONFIGURE_ARGS+=	-Duse_sys_spdlog=ON
+CMAKE_CONFIGURE_ARGS+=	-Duse_sys_sqlite3=ON
+TEST_TARGET=		tests
+
+PYTHON_FOR_BUILD_ONLY=	tool
+
+# GCC < 8 doesn't support -Wextra-semi.
+BUILDLINK_TRANSFORM+=	rm:-Wextra-semi
 
 # Case Insensitive or Case Sensitive File System
 PLIST_VARS+=		ci cs
 
-# pangocairo: basic ps/pdf support via PKG_BUILD_OPTIONS.graphviz
-PLIST_VARS+=		pangocairo nopangocairo
-
-SUBST_CLASSES+=		perlbin
-SUBST_STAGE.perlbin=	pre-configure
-SUBST_MESSAGE.perlbin=	Fixing hardcoded path to the Perl interpreter
-SUBST_FILES.perlbin=	examples/tag.cfg
-SUBST_SED.perlbin=	-e 's,^PERL_PATH.*,PERL_PATH = ${PERL5},'
-
 SUBST_CLASSES+=		epstopdf
 SUBST_STAGE.epstopdf=	pre-configure
 SUBST_MESSAGE.epstopdf=	Fixing path to epstopdf
-SUBST_FILES.epstopdf=	src/diagram.cpp src/docparser.cpp src/dot.cpp \
-			src/msc.cpp
+SUBST_FILES.epstopdf=	src/diagram.cpp src/docparser.cpp src/msc.cpp
 SUBST_SED.epstopdf=	-e 's,"epstopdf","${PREFIX}/bin/epstopdf",g'
+
+# Fixing $PWD / $(PWD) / $(HOME) for documentation
+# The dollar sign should be inserted literally in the documentation
+# doxygen always inserted the path => Completely remove dollar sign
+SUBST_CLASSES+=			changelog
+SUBST_STAGE.changelog=		pre-configure
+SUBST_MESSAGE.changelog=	Fixing dollar sign for documentation
+SUBST_FILES.changelog=		doc/changelog.dox
+SUBST_SED.changelog=		-e 's,$$PWD,PWD,g'
+SUBST_SED.changelog+=		-e 's,$$(PWD,(PWD,g'
+SUBST_SED.changelog+=		-e 's,$$(HOME,(HOME,g'
 
 .include "../../mk/bsd.prefs.mk"
 
 .if ${OPSYS} == "Darwin"
-PLIST.ci=		yes	# case-insensitive
+PLIST.ci=	yes	# case-insensitive
 .else
-PLIST.cs=		yes	# case-sensitive
+PLIST.cs=	yes	# case-sensitive
 .endif
 
 CONFIGURE_ARGS.DragonFly+=	-platform freebsd-g++
@@ -56,14 +71,24 @@ CONFIGURE_ARGS.DragonFly+=	-platform freebsd-g++
 LDFLAGS+=		${BUILDLINK_LDADD.iconv}
 
 .include "options.mk"
-.include "../../converters/libiconv/buildlink3.mk"
-BUILDLINK_API_DEPENDS.graphviz+=	graphviz>=2.12nb1
-.include "../../graphics/graphviz/buildlink3.mk"
 
-.if !empty(PKG_BUILD_OPTIONS.graphviz:Mpangocairo)
-PLIST.pangocairo=	yes
-.else
-PLIST.nopangocairo=	yes
+post-install:
+	${RM} -f ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1/doxyindexer.1
+	${RM} -f ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1/doxysearch.1
+.if empty(PKG_OPTIONS:Mqt)
+	${RM} -f ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1/doxywizard.1
 .endif
-.include "../../lang/python/application.mk"
+
+# wiz 20231103:
+# as of doxygen 1.9.8, the ninja generator has problems in some environments:
+# ninja: error: manifest 'build.ninja' still dirty after 100 tries, perhaps system time is not set
+CMAKE_GENERATORS_INCOMPATIBLE=	ninja
+
+.include "../../converters/libiconv/buildlink3.mk"
+.include "../../databases/sqlite3/buildlink3.mk"
+.include "../../devel/cmake/build.mk"
+.include "../../devel/spdlog/buildlink3.mk"
+.include "../../lang/python/batteries-included.mk"
+.include "../../lang/python/pyversion.mk"
+.include "../../textproc/fmtlib/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

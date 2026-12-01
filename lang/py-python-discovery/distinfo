@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.10 2026/09/02 14:14:54 adam Exp $
+
+BLAKE2s (python_discovery-1.6.0.tar.gz) = 42370d8f5a0d2c02c8645def5feecbf9671c32eb471f6d2c034867fa9f41695c
+SHA512 (python_discovery-1.6.0.tar.gz) = dbf16e32b74aa5d02c07219688d1bddab550321cd1bd6e2d424cdf4970c2a80973d0f1b3348a41974fa86dd3d283641f19fe6b8434aee1b35c2ce70102f7562d
+Size (python_discovery-1.6.0.tar.gz) = 82849 bytes

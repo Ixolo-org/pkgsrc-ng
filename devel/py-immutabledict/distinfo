@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.14 2026/02/16 09:03:13 adam Exp $
+
+BLAKE2s (immutabledict-4.3.1.tar.gz) = 5f47148b5d9349f00614d58969d882cdcd76d720590b7b7ebef5c31f9db5a8bf
+SHA512 (immutabledict-4.3.1.tar.gz) = 043d10e70dc8c6cf5e38c588195b527c087e3e7938e30b02815d230da3139e2df4fa58ff88199576584ae7f5736b351a16657d243b77977173a2e464cdd0d9b5
+Size (immutabledict-4.3.1.tar.gz) = 7806 bytes

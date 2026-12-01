@@ -1,16 +1,29 @@
-# $NetBSD: Makefile,v 1.11 2013/02/06 19:31:01 jperkin Exp $
-#
+# $NetBSD: Makefile,v 1.65.2.1 2026/11/19 19:49:32 maya Exp $
 
-DISTNAME=	tcpflow-0.21
-PKGREVISION=	2
+DISTNAME=	tcpflow-1.7.0
 CATEGORIES=	net security
-MASTER_SITES=	http://www.circlemud.org/pub/jelson/tcpflow/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=simsong/}
+GITHUB_RELEASE=	v${PKGVERSION_NOREV}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.circlemud.org/~jelson/software/tcpflow/
+HOMEPAGE=	https://github.com/simsong/tcpflow
 COMMENT=	Captures data transmitted as part of TCP connections
+LICENSE=	gnu-gpl-v3
 
-GNU_CONFIGURE=	YES
+USE_CXX_FEATURES=	c++17
+USE_LANGUAGES=		c c++
+GNU_CONFIGURE=		yes
+CONFIGURE_ARGS+=	--without-o3
+TEST_TARGET=		check
 
+CPPFLAGS.SunOS+=	-Du_int8_t=uint8_t -Du_int16_t=uint16_t -DMAP_FILE=0
+CPPFLAGS.SunOS+=	-Du_int32_t=uint32_t -Du_int64_t=uint64_t
+
+.include "options.mk"
+
+.include "../../databases/sqlite3/buildlink3.mk"
+.include "../../devel/boost-libs/buildlink3.mk"
+.include "../../devel/zlib/buildlink3.mk"
 .include "../../net/libpcap/buildlink3.mk"
+.include "../../security/openssl/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

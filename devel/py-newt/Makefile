@@ -1,25 +1,29 @@
-# $NetBSD: Makefile,v 1.12 2016/07/09 13:03:42 wiz Exp $
+# $NetBSD: Makefile,v 1.23 2026/08/04 20:28:51 wiz Exp $
 
-DISTNAME=	newt-0.52.16
+DISTNAME=	newt-0.52.25
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
-PKGREVISION=	1
 CATEGORIES=	devel
-MASTER_SITES=	https://fedorahosted.org/releases/n/e/newt/
+MASTER_SITES=	https://releases.pagure.org/newt/
 
 MAINTAINER=	ryoon@NetBSD.org
-HOMEPAGE=	https://fedorahosted.org/newt/
+HOMEPAGE=	https://pagure.io/newt
 COMMENT=	Windowing toolkit based on libslang2
 LICENSE=	gnu-lgpl-v2
 
 GNU_CONFIGURE=		yes
-USE_TOOLS+=		automake gmake pkg-config
+USE_TOOLS+=		automake aclocal autoconf \
+			gmake pkg-config
 USE_PKGLOCALEDIR=	yes
 USE_LIBTOOL=		yes
 
 PKGCONFIG_OVERRIDE+=	libnewt.pc.in
 
 PY_PATCHPLIST=		yes
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35
+
+CONFIGURE_ENV+=		ac_cv_c_tclconfig=${BUILDLINK_PREFIX.tcl}/lib
+CONFIGURE_ARGS+=	--with-python=${PYVERSSUFFIX:Q}
+
+MAKE_ENV=		PCFLAGS=${CFLAGS:Q}
 
 pre-configure:
 	cd ${WRKSRC}; \
@@ -30,7 +34,13 @@ SUBST_STAGE.inst-po=	pre-build
 SUBST_FILES.inst-po=	po/Makefile
 SUBST_VARS.inst-po=	INSTALL PKGLOCALEDIR
 
-.include "../../devel/libslang2/buildlink3.mk"
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
+
+.include "../../devel/libslang/buildlink3.mk"
 .include "../../devel/popt/buildlink3.mk"
 .include "../../lang/tcl/buildlink3.mk"
 .include "../../lang/python/extension.mk"

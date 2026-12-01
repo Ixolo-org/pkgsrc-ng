@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2016/06/16 04:06:10 markd Exp $
+$NetBSD: distinfo,v 1.15 2026/03/29 19:58:01 markd Exp $
 
-SHA1 (tex-kotex-oblivoir-38679/kotex-oblivoir.tar.xz) = ad80f4bd2612f150fd52ee704905f79ef8715130
-RMD160 (tex-kotex-oblivoir-38679/kotex-oblivoir.tar.xz) = 5dee2eedaa2fbf6ff5a6f9bd9d342a4befdb8980
-SHA512 (tex-kotex-oblivoir-38679/kotex-oblivoir.tar.xz) = 7cbfc4aa93cacfdd94c406980c3e4634148ec12068a25395685fb38252516d2d06076fec601d8c42af95a84ba588f294aa54fc7cdb2b02a324faff418a73a0a2
-Size (tex-kotex-oblivoir-38679/kotex-oblivoir.tar.xz) = 35652 bytes
+BLAKE2s (kotex-oblivoir.r78115.tar.xz) = a5386e3852202903e79390c1245e0fbaecfe454ce8ecbf20082e72f76c0349f1
+SHA512 (kotex-oblivoir.r78115.tar.xz) = 124f1313f9d9f467655b1873ec69ca4e214614e978cda6ac8b11bfa0c1db4bf171f8a64cc6843007b345b9e90194e148de89a13ea4bfdf1e626f4e99bb48eb25
+Size (kotex-oblivoir.r78115.tar.xz) = 46652 bytes

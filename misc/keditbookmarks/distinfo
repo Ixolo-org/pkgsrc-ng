@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2026/09/06 11:02:59 markd Exp $
+
+BLAKE2s (keditbookmarks-26.08.0.tar.xz) = da67a2d1e59df0a0d81ee698c77d4d454a1c95090d83951cb681580f1cd4edb4
+SHA512 (keditbookmarks-26.08.0.tar.xz) = a7ab4c8c1daa392d4845a24f55570e1580571b34218e82c25a4bb66fc75590351903f5bf205f6ccb95df4d86e88d3ba8528b830ad69c7f77d7b0892f7d85a8da
+Size (keditbookmarks-26.08.0.tar.xz) = 262428 bytes

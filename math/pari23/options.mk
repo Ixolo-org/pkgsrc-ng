@@ -1,23 +1,30 @@
-# $NetBSD: options.mk,v 1.3 2016/08/15 18:44:10 wiz Exp $
+# $NetBSD: options.mk,v 1.5 2024/07/24 09:33:29 jperkin Exp $
 
 PKG_OPTIONS_VAR=	PKG_OPTIONS.pari
 PKG_SUPPORTED_OPTIONS=	doc gmp x11
 # x11 is not suggested because it's not reasonable to include a GUI in
 # a foundation library.
-PKG_SUGGESTED_OPTIONS=	doc gmp
+PKG_SUGGESTED_OPTIONS=	gmp
+
+.include "../../mk/bsd.prefs.mk"
+
+# pdftex is highly unreliable
+.if ${OPSYS} != "SunOS"
+PKG_SUGGESTED_OPTIONS+=	doc
+.endif
 
 .include "../../mk/bsd.options.mk"
 
 PLIST_VARS+=		doc
 .if !empty(PKG_OPTIONS:Mdoc)
-BUILD_DEPENDS+=		tex-amsfonts>=3.0:../../fonts/tex-amsfonts
-BUILD_DEPENDS+=		tex-hyphen-german-[0-9]*:../../print/tex-hyphen-german
-BUILD_DEPENDS+=		tex-hyphen-russian-[0-9]*:../../print/tex-hyphen-russian
-BUILD_DEPENDS+=		tex-pdftex>=1.40.11:../../print/tex-pdftex
+TOOL_DEPENDS+=		tex-amsfonts>=3.0:../../fonts/tex-amsfonts
+TOOL_DEPENDS+=		tex-hyphen-german-[0-9]*:../../print/tex-hyphen-german
+TOOL_DEPENDS+=		tex-hyphen-russian-[0-9]*:../../print/tex-hyphen-russian
+TOOL_DEPENDS+=		tex-pdftex>=1.40.11:../../print/tex-pdftex
 PLIST.doc=		yes
 BUILD_TARGET+=		doc
 INSTALL_TARGET+=	install-doc
-MAKE_ENV+=		PDFTEX=${LOCALBASE}/bin/pdftex
+MAKE_ENV+=		PDFTEX=${PREFIX}/bin/pdftex
 .endif
 
 PLIST_VARS+=		nogmp gmp
@@ -43,5 +50,5 @@ CONFIGURE_ENV+=		Xincroot=${X11BASE}/include
 .else
 CONFIGURE_ARGS+=	--graphic=none
 # don't let the configure script find an installed fltk
-CONFIGURE_ARGS+=	--with-fltk={BUILDLINK_DIR:Q}/nonexistent
+CONFIGURE_ARGS+=	--with-fltk=${BUILDLINK_DIR:Q}/nonexistent
 .endif

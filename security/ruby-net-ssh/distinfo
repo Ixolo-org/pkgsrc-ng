@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.16 2015/12/13 15:03:15 taca Exp $
+$NetBSD: distinfo,v 1.33.2.1 2026/11/11 10:40:11 maya Exp $
 
-SHA1 (net-ssh-2.10.1.rc2.gem) = efa7f39d3d3003245508def3302d919fd4bf3363
-RMD160 (net-ssh-2.10.1.rc2.gem) = 00a4772df2e77d6f5805df2f629d2a0954657ff9
-SHA512 (net-ssh-2.10.1.rc2.gem) = e8e9176c9689f088fedb61f6698b65805f05423bbcde2f320b7049c4dccedd5203cca966c41e9e7ee8cfeef14d52458b1564c48ecce8c353f8456dc9295a9838
-Size (net-ssh-2.10.1.rc2.gem) = 180224 bytes
+BLAKE2s (net-ssh-8.1.2.gem) = ca14e146cdfb8d5f062e0ee8362c5162eb55380f68aa3ec7b44f8a32834d72c7
+SHA512 (net-ssh-8.1.2.gem) = ed8b99eb5e4441190b86e829e2a3533ed3c8448ce8f6ea0a36030a55439b42a107544427b665ddc6b9268cd7819001531768809b771de864310e9670362f3c61
+Size (net-ssh-8.1.2.gem) = 158720 bytes

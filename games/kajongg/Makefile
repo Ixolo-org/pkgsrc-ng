@@ -1,31 +1,32 @@
-# $NetBSD: Makefile,v 1.30 2016/07/09 13:03:48 wiz Exp $
+# $NetBSD: Makefile,v 1.103 2026/09/06 11:02:46 markd Exp $
 
-DISTNAME=	kajongg-${_KDE_VERSION}
-PKGREVISION=	6
+DISTNAME=	kajongg-${KAPPSVER}
 CATEGORIES=	games
+
+HOMEPAGE=	https://kde.org/applications/games/kajongg/
 COMMENT=	Maj Jong game
+LICENSE=	gnu-gpl-v2 AND gnu-fdl-v1.2
 
-.include "../../meta-pkgs/kde4/Makefile.kde4"
+.include "../../meta-pkgs/kde/applications.mk"
 
+TOOL_DEPENDS+=	kf6-kdoctools>=5.19.0:../../devel/kf6-kdoctools
 DEPENDS+=	${PYPKGPREFIX}-twisted-[0-9]*:../../net/py-twisted
+DEPENDS+=	${PYPKGPREFIX}-qt6-[0-9]*:../../x11/py-qt6
 
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # py-twisted
+USE_TOOLS+=	msgmerge
 
-REPLACE_PYTHON+=	setup.py
-REPLACE_PYTHON+=	src/deferredutil.py
+CONFIGURE_ENV+=	DESTDIR=${DESTDIR}
+
 REPLACE_PYTHON+=	src/kajongg.py
 REPLACE_PYTHON+=	src/kajonggserver.py
-REPLACE_PYTHON+=	src/scoringtest.py
-REPLACE_PYTHON+=	src/server.py
 
-.include "../../meta-pkgs/kde4/kde4.mk"
+PLIST_SUBST+=	PYPKGVER=${PYPKGPREFIX:S/py//}
 
-.include "../../databases/sqlite3/buildlink3.mk"
+.include "../../devel/kf6-ki18n/buildlink3.mk"
+.include "../../games/libkmahjongg/buildlink3.mk"
+.include "../../graphics/hicolor-icon-theme/buildlink3.mk"
 .include "../../lang/python/application.mk"
 .include "../../lang/python/tool.mk"
-.include "../../graphics/hicolor-icon-theme/buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
-.include "../../x11/kdelibs4/buildlink3.mk"
-.include "../../x11/py-kde4/buildlink3.mk"
-
+.include "../../x11/qt6-qtbase/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

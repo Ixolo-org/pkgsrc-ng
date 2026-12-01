@@ -1,5 +1,4 @@
-# $NetBSD: Makefile,v 1.6 2016/03/10 18:42:25 jperkin Exp $
-#
+# $NetBSD: Makefile,v 1.10 2026/01/08 08:00:17 wiz Exp $
 
 DISTNAME=	lzmalib-0.0.1
 PKGREVISION=	1
@@ -7,7 +6,7 @@ CATEGORIES=	archivers
 MASTER_SITES=	http://tokyocabinet.sourceforge.net/misc/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://tokyocabinet.sourceforge.net/misc/
+#HOMEPAGE=	https://tokyocabinet.sourceforge.net/misc/
 COMMENT=	Thin wrapper library of LZMA
 #LICENSE=	gnu-lgpl-?
 

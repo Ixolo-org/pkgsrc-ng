@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.57 2015/04/25 14:25:04 tnn Exp $
+# $NetBSD: Makefile,v 1.69 2026/04/25 08:33:35 vins Exp $
 
-DISTNAME=	fox-1.6.50
-PKGREVISION=	1
+DISTNAME=	fox-1.6.59
 CATEGORIES=	x11
-MASTER_SITES=	ftp://www.fox-toolkit.org/pub/
+MASTER_SITES=	http://fox-toolkit.org/ftp/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	http://www.fox-toolkit.org/
 COMMENT=	Fast and extensive C++ GUI toolkit
+LICENSE=	gnu-lgpl-v3
 
 USE_LANGUAGES=		c c++
 USE_LIBTOOL=		yes
@@ -15,7 +15,6 @@ USE_TOOLS+=		pkg-config
 GNU_CONFIGURE=		yes
 CONFIGURE_ARGS+=	--enable-release
 CONFIGURE_ARGS+=	--with-opengl
-CONFIGURE_ARGS+=	--with-shm
 CONFIGURE_ARGS+=	--with-xft
 CONFIGURE_ARGS+=	--with-x
 

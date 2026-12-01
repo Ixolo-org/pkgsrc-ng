@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.17 2026/09/08 19:21:00 adam Exp $
+
+BLAKE2s (pytest_env-1.7.1.tar.gz) = 2e2d274b9a403b7feef7d7f273f56e453523200b333fcb1e3edc2e24628ae62f
+SHA512 (pytest_env-1.7.1.tar.gz) = d51e3bbff89f27cc082a4459c64ef46e9c97f33188d048200c18d866bc282949a361de63fbf291c22b238b1eac078a8945eb1cfb65dac6ca495084e2e0df5e02
+Size (pytest_env-1.7.1.tar.gz) = 17091 bytes

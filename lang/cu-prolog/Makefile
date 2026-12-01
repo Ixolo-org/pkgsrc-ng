@@ -1,8 +1,8 @@
-# $NetBSD: Makefile,v 1.17 2012/10/02 20:11:38 asau Exp $
+# $NetBSD: Makefile,v 1.19 2021/04/24 11:41:29 wiz Exp $
 
 DISTNAME=	cu-prolog-3.94
 CATEGORIES=	lang
-MASTER_SITES=	ftp://ftp.icot.or.jp/ifs/kbms-clp/unix/cuprolog/
+#MASTER_SITES=	ftp://ftp.icot.or.jp/ifs/kbms-clp/unix/cuprolog/
 DISTFILES=	cupsrc.tar.gz cupdoc.tar.gz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
@@ -12,6 +12,9 @@ WRKSRC=		${WRKDIR}/src
 DIST_SUBDIR=	${DISTNAME}
 MAKE_FILE=	makefile
 BUILD_TARGET=	cup
+
+# harmless; the calls in print.c are all guarded
+BUILDLINK_TRANSFORM+=	rm:-Werror=char-subscripts
 
 INSTALLATION_DIRS=	bin
 

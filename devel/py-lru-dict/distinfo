@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.8 2025/11/02 20:08:42 adam Exp $
+
+BLAKE2s (lru_dict-1.4.1.tar.gz) = d0cc21cb8db3172ed0395e4a334ffec38628ca169d60e57c97d394015e3c14f4
+SHA512 (lru_dict-1.4.1.tar.gz) = fd4328c78a19c026c5b239b87561d989be1fc25e76a09158df9437dd1963148968b615bf24971c2595abab379276cc142793e0608f33500fc0ee3488226cd82b
+Size (lru_dict-1.4.1.tar.gz) = 13439 bytes

@@ -1,4 +1,4 @@
-# $NetBSD: pgsql.buildlink3.mk,v 1.41 2016/02/25 21:39:07 tnn Exp $
+# $NetBSD: pgsql.buildlink3.mk,v 1.69 2026/02/13 11:35:04 adam Exp $
 #
 # User-settable variables:
 #
@@ -13,6 +13,7 @@
 # PG_LIB_EXT
 # PGSQL_TYPE
 # PGPKGSRCDIR
+# PGSQL_VERSION
 
 .if !defined(PGVERSION_MK)
 PGVERSION_MK=	defined
@@ -24,15 +25,15 @@ _SYS_VARS.pgsql=	PG_LIB_EXT PGSQL_TYPE PGPKGSRCDIR
 
 .include "../../mk/bsd.prefs.mk"
 
-PGSQL_VERSION_DEFAULT?=		93
-PGSQL_VERSIONS_ACCEPTED?=	95 94 93 92 91
+PGSQL_VERSION_DEFAULT?=		16
+PGSQL_VERSIONS_ACCEPTED?=	18 17 16 15 14
 
 # transform the list into individual variables
 .for pv in ${PGSQL_VERSIONS_ACCEPTED}
 _PGSQL_VERSION_${pv}_OK=	yes
 .endfor
 
-.if ${_OPSYS_SHLIB_TYPE} == "dylib"
+.if ${SHLIB_TYPE} == "dylib"
 PG_LIB_EXT=dylib
 .else
 PG_LIB_EXT=so
@@ -40,48 +41,36 @@ PG_LIB_EXT=so
 
 # check what is installed
 .if ${OPSYS} == "Darwin"
-.  if exists(${LOCALBASE}/lib/libecpg.6.7.dylib)
-_PGSQL_VERSION_95_INSTALLED=	yes
+.  if exists(${_CROSS_DESTDIR:U}${LOCALBASE}/lib/libecpg.6.18.dylib)
+_PGSQL_VERSION_18_INSTALLED=	yes
 .  endif
-.  if exists(${LOCALBASE}/lib/libecpg.6.6.dylib)
-_PGSQL_VERSION_94_INSTALLED=	yes
+.  if exists(${_CROSS_DESTDIR:U}${LOCALBASE}/lib/libecpg.6.17.dylib)
+_PGSQL_VERSION_17_INSTALLED=	yes
 .  endif
-.  if exists(${LOCALBASE}/lib/libecpg.6.5.dylib)
-_PGSQL_VERSION_93_INSTALLED=	yes
+.  if exists(${_CROSS_DESTDIR:U}${LOCALBASE}/lib/libecpg.6.16.dylib)
+_PGSQL_VERSION_16_INSTALLED=	yes
 .  endif
-.  if exists(${LOCALBASE}/lib/libecpg.6.4.dylib)
-_PGSQL_VERSION_92_INSTALLED=	yes
+.  if exists(${_CROSS_DESTDIR:U}${LOCALBASE}/lib/libecpg.6.15.dylib)
+_PGSQL_VERSION_15_INSTALLED=	yes
 .  endif
-.  if exists(${LOCALBASE}/lib/libecpg.6.3.dylib)
-_PGSQL_VERSION_91_INSTALLED=	yes
-.  endif
-.  if exists(${LOCALBASE}/lib/libecpg.6.2.dylib)
-_PGSQL_VERSION_90_INSTALLED=	yes
-.  endif
-.  if exists(${LOCALBASE}/lib/libecpg.6.1.dylib)
-_PGSQL_VERSION_84_INSTALLED=	yes
+.  if exists(${_CROSS_DESTDIR:U}${LOCALBASE}/lib/libecpg.6.14.dylib)
+_PGSQL_VERSION_14_INSTALLED=	yes
 .  endif
 .else
-.  if exists(${LOCALBASE}/lib/libecpg.so.6.7)
-_PGSQL_VERSION_95_INSTALLED=	yes
+.  if exists(${_CROSS_DESTDIR:U}${LOCALBASE}/lib/libecpg.so.6.18)
+_PGSQL_VERSION_18_INSTALLED=	yes
 .  endif
-.  if exists(${LOCALBASE}/lib/libecpg.so.6.6)
-_PGSQL_VERSION_94_INSTALLED=	yes
+.  if exists(${_CROSS_DESTDIR:U}${LOCALBASE}/lib/libecpg.so.6.17)
+_PGSQL_VERSION_17_INSTALLED=	yes
 .  endif
-.  if exists(${LOCALBASE}/lib/libecpg.so.6.5)
-_PGSQL_VERSION_93_INSTALLED=	yes
+.  if exists(${_CROSS_DESTDIR:U}${LOCALBASE}/lib/libecpg.so.6.16)
+_PGSQL_VERSION_16_INSTALLED=	yes
 .  endif
-.  if exists(${LOCALBASE}/lib/libecpg.so.6.4)
-_PGSQL_VERSION_92_INSTALLED=	yes
+.  if exists(${_CROSS_DESTDIR:U}${LOCALBASE}/lib/libecpg.so.6.15)
+_PGSQL_VERSION_15_INSTALLED=	yes
 .  endif
-.  if exists(${LOCALBASE}/lib/libecpg.so.6.3)
-_PGSQL_VERSION_91_INSTALLED=	yes
-.  endif
-.  if exists(${LOCALBASE}/lib/libecpg.so.6.2)
-_PGSQL_VERSION_90_INSTALLED=	yes
-.  endif
-.  if exists(${LOCALBASE}/lib/libecpg.so.6.1)
-_PGSQL_VERSION_84_INSTALLED=	yes
+.  if exists(${_CROSS_DESTDIR:U}${LOCALBASE}/lib/libecpg.so.6.14)
+_PGSQL_VERSION_14_INSTALLED=	yes
 .  endif
 .endif
 
@@ -120,21 +109,21 @@ _PGSQL_VERSION=	${_PGSQL_VERSION_FIRSTACCEPTED}
 .endif
 
 # set variables for the version we decided to use:
-.if ${_PGSQL_VERSION} == "95"
-PGSQL_TYPE=	postgresql95-client
-PGPKGSRCDIR=	../../databases/postgresql95-client
-.elif ${_PGSQL_VERSION} == "94"
-PGSQL_TYPE=	postgresql94-client
-PGPKGSRCDIR=	../../databases/postgresql94-client
-.elif ${_PGSQL_VERSION} == "93"
-PGSQL_TYPE=	postgresql93-client
-PGPKGSRCDIR=	../../databases/postgresql93-client
-.elif ${_PGSQL_VERSION} == "92"
-PGSQL_TYPE=	postgresql92-client
-PGPKGSRCDIR=	../../databases/postgresql92-client
-.elif ${_PGSQL_VERSION} == "91"
-PGSQL_TYPE=	postgresql91-client
-PGPKGSRCDIR=	../../databases/postgresql91-client
+.if ${_PGSQL_VERSION} == "18"
+PGSQL_TYPE=	postgresql18-client
+PGPKGSRCDIR=	../../databases/postgresql18-client
+.elif ${_PGSQL_VERSION} == "17"
+PGSQL_TYPE=	postgresql17-client
+PGPKGSRCDIR=	../../databases/postgresql17-client
+.elif ${_PGSQL_VERSION} == "16"
+PGSQL_TYPE=	postgresql16-client
+PGPKGSRCDIR=	../../databases/postgresql16-client
+.elif ${_PGSQL_VERSION} == "15"
+PGSQL_TYPE=	postgresql15-client
+PGPKGSRCDIR=	../../databases/postgresql15-client
+.elif ${_PGSQL_VERSION} == "14"
+PGSQL_TYPE=	postgresql14-client
+PGPKGSRCDIR=	../../databases/postgresql14-client
 .else
 # force an error
 PGSQL_TYPE=		none

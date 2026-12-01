@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.3 2016/08/07 09:09:39 markd Exp $
+$NetBSD: distinfo,v 1.21 2026/03/30 08:15:15 markd Exp $
 
-SHA1 (tex-media9-41328/media9.doc.tar.xz) = ee02c268fcfa3bd7b43a5a0abaca342cc259b3ce
-RMD160 (tex-media9-41328/media9.doc.tar.xz) = d7479ff6114bea711e76b7f1aeaff94037dbf113
-SHA512 (tex-media9-41328/media9.doc.tar.xz) = 76d0c4e864c87531e843d9584ac5fea621b046aa9520b73065e404bacc362e2b296fdc098b1f501f454267e956dd8af08432f5390de3272cc6d13d09a167f3e5
-Size (tex-media9-41328/media9.doc.tar.xz) = 3573576 bytes
+BLAKE2s (media9.doc.r76924.tar.xz) = 3dbddd0488add6b629f7e1e80a5f88dfd1cf9282d88519665dec29566ce9bc03
+SHA512 (media9.doc.r76924.tar.xz) = 22af2fd6b33aa4b543381bfc56d2d56528f1e2ba41e23f941ea2facea5e3b7179dfe8ea297c7d1b8613c834ccd2c4dc7850b5209151d9df89081cc81786f3b43
+Size (media9.doc.r76924.tar.xz) = 3738000 bytes

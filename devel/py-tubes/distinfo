@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2022/11/28 09:53:25 adam Exp $
+
+BLAKE2s (Tubes-0.2.1.tar.gz) = 01b0c2222a50d1d1fd5e46bab2be45f959a97440996dec20e5d874b69412cac2
+SHA512 (Tubes-0.2.1.tar.gz) = 5aae3d8a01486d6406f9aef60aab74bbaf62084581e0d0788102be8e39bbbc99e7658f2f0af5e547f857749e861e699cf6b0fd8e441256632de9de068f7823ef
+Size (Tubes-0.2.1.tar.gz) = 47699 bytes

@@ -1,0 +1,7 @@
+@comment $NetBSD: PLIST,v 1.4 2026/03/03 21:37:12 yhardy Exp $
+bin/mujs
+bin/mujs-pp
+include/mujs.h
+include/mujs/regexp.h
+lib/libmujs.la
+lib/pkgconfig/mujs.pc

@@ -1,25 +1,28 @@
-# $NetBSD: Makefile,v 1.22 2016/07/09 06:39:05 wiz Exp $
+# $NetBSD: Makefile,v 1.46 2026/05/07 16:34:35 adam Exp $
 
-DISTNAME=	hunspell-1.3.3
-PKGREVISION=	4
+DISTNAME=	hunspell-1.7.3
 CATEGORIES=	textproc
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=hunspell/}
+MASTER_SITES=	${MASTER_SITE_GITHUB:=hunspell/}
+GITHUB_TAG=	v${PKGVERSION_NOREV}
 
-MAINTAINER=	ahoka@NetBSD.org
-HOMEPAGE=	http://hunspell.sourceforge.net/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://hunspell.github.io/
 COMMENT=	Improved spellchecker
 LICENSE=	mpl-1.1 OR gnu-lgpl-v2.1 OR gnu-gpl-v2
 
-WRKSRC=			${WRKDIR}/${DISTNAME:C/-[0-9]+$//}
-GNU_CONFIGURE=		yes
+USE_CXX_FEATURES=	c++11
 USE_LIBTOOL=		yes
-USE_TOOLS+=		pkg-config perl:run
+USE_TOOLS+=		pkg-config perl:run autoreconf autoconf automake autopoint
 USE_PKGLOCALEDIR=	yes
 USE_LANGUAGES=		c c++
-
+GNU_CONFIGURE=		yes
 CONFIGURE_ARGS+=	--with-ui
-
 PKGCONFIG_OVERRIDE+=	hunspell.pc.in
+
+GCC_REQD+=		7
+FAKE_NCURSES=		yes
+
+CPPFLAGS.SunOS+=	-D_XPG6
 
 SUBST_CLASSES+=		paths
 SUBST_MESSAGE.paths=	Fixing default path to dictionaries.
@@ -34,8 +37,10 @@ PLIST_SUBST+=		DISTNAME=${DISTNAME}
 
 REPLACE_PERL=	src/tools/ispellaff2myspell
 
-.include "options.mk"
+post-patch:
+	cd ${WRKSRC} && ${TOOLS_PATH.autoreconf} -v -i --force
 
 .include "../../converters/libiconv/buildlink3.mk"
 .include "../../devel/gettext-lib/buildlink3.mk"
+.include "../../mk/curses.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

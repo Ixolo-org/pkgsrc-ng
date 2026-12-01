@@ -1,27 +1,27 @@
-# $NetBSD: Makefile,v 1.18 2016/06/08 19:22:43 wiz Exp $
+# $NetBSD: Makefile,v 1.36 2026/07/16 19:02:06 wiz Exp $
 
-DISTNAME=	Config-AutoConf-0.313
+DISTNAME=	Config-AutoConf-0.320
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	1
+PKGREVISION=	5
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Config/}
-MASTER_SITES+=	${MASTER_SITE_PERL_CPAN:=../../authors/id/A/AM/AMBS/irConfig/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Config-AutoConf/
+HOMEPAGE=	https://metacpan.org/release/Config-AutoConf
 COMMENT=	Perl 5 module to implement some of AutoConf macros in pure perl
 LICENSE=	${PERL5_LICENSE}
 
-USE_LANGUAGES=		c
+USE_LANGUAGES=	c
 PERL5_PACKLIST=		auto/Config/AutoConf/.packlist
 
 DEPENDS+=	p5-Capture-Tiny-[0-9]*:../../devel/p5-Capture-Tiny
 #DEPENDS+=	{perl>=5.14.1,p5-ExtUtils-CBuilder>=0.23}:../../devel/p5-ExtUtils-CBuilder
 
-ALL_ENV+=	TMPDIR=${WRKDIR}/tmp
+# following lines do not seems to be necessary, but commentted out for the moment
+#ALL_ENV+=	TMPDIR=${WRKDIR}/tmp
 
-pre-configure:
-	${MKDIR} ${WRKDIR}/tmp
+#pre-configure:
+#	${MKDIR} ${WRKDIR}/tmp
 
 .include "../../lang/perl5/module.mk"
 .include "../../mk/bsd.pkg.mk"

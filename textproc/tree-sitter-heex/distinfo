@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2026/03/29 17:15:09 wiz Exp $
+
+BLAKE2s (tree-sitter-heex-0.9.0.tar.gz) = 59ca9cc9f5d1efa832b8d0eb288d98e84721f74213587da4241bdc103f9fe28a
+SHA512 (tree-sitter-heex-0.9.0.tar.gz) = 9d885e62f1636edd40f947d8ae2aec384b045a340597cf0844890ce38e54f0539665e658d01a33cc7ea1d7fa77020bf67f8dc1b522b15027122bfc40a69ac05e
+Size (tree-sitter-heex-0.9.0.tar.gz) = 44112 bytes

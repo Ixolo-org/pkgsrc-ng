@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.37 2016/06/08 19:24:28 wiz Exp $
+# $NetBSD: Makefile,v 1.53 2026/07/16 19:05:00 wiz Exp $
 
-DISTNAME=	Filter-1.55
+DISTNAME=	Filter-1.64
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	1
+PKGREVISION=	4
 CATEGORIES=	textproc perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Filter/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Filter/
+HOMEPAGE=	https://metacpan.org/release/Filter
 COMMENT=	Perl5 classes representing a number of source filters
 LICENSE=	${PERL5_LICENSE}
 

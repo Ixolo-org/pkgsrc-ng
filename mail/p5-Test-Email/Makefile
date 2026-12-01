@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.5 2016/06/08 19:24:00 wiz Exp $
+# $NetBSD: Makefile,v 1.17 2026/07/16 19:04:09 wiz Exp $
 #
 
 DISTNAME=	Test-Email-0.07
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	4
+PKGREVISION=	14
 CATEGORIES=	mail
-MASTER_SITES=	http://search.cpan.org/CPAN/authors/id/J/JA/JAMES/
+MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/J/JA/JAMES/}
 
 MAINTAINER=	ryoon@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Test-Email/
+HOMEPAGE=	https://metacpan.org/release/Test-Email
 COMMENT=	Test Email contents and POP3 delivery
 
 DEPENDS+=	p5-MIME-tools-[0-9]*:../../mail/p5-MIME-tools

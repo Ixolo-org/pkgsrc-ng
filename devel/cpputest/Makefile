@@ -1,30 +1,30 @@
-# $NetBSD: Makefile,v 1.3 2016/06/11 18:55:01 schmonz Exp $
+# $NetBSD: Makefile,v 1.8 2025/08/20 11:34:51 wiz Exp $
 
-DISTNAME=		cpputest-3.8
+DISTNAME=		cpputest-4.0
 CATEGORIES=		devel
 MASTER_SITES=		${MASTER_SITE_GITHUB:=cpputest/}
-GITHUB_TAG=		v${PKGVERSION_NOREV}
 GITHUB_PROJECT=		cpputest
+GITHUB_TAG=		v${PKGVERSION_NOREV}
 
 MAINTAINER=		schmonz@NetBSD.org
-HOMEPAGE=		http://cpputest.github.io/
+HOMEPAGE=		https://cpputest.github.io/
 COMMENT=		Unit testing and mocking framework for C/C++
 LICENSE=		modified-bsd
 
 PKGCONFIG_OVERRIDE+=	cpputest.pc.in
 
-#USE_CMAKE=		yes
-USE_LIBTOOL=		yes
-GNU_CONFIGURE=		yes
-CONFIGURE_SCRIPT=	../configure
-CONFIGURE_DIRS=		cpputest_build
-BUILD_DIRS=		${CONFIGURE_DIRS}
-USE_TOOLS+=		automake autoreconf pkg-config
+USE_CMAKE=		yes
+#USE_LIBTOOL=		yes
+#USE_TOOLS+=		pkg-config
 USE_LANGUAGES=		c c++
+
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_POLICY_VERSION_MINIMUM=3.5
 
 TEST_TARGET=		check tdd
 
-pre-configure:
-	cd ${WRKSRC}/${CONFIGURE_DIRS} && autoreconf .. -fiv
+INSTALLATION_DIRS=	share/CppUTest
+
+post-install:
+	${INSTALL_DATA} ${WRKSRC}/build/MakefileWorker.mk ${DESTDIR}${PREFIX}/share/CppUTest/MakefileWorker.mk
 
 .include "../../mk/bsd.pkg.mk"

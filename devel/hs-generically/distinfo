@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2023/10/27 07:17:34 pho Exp $
+
+BLAKE2s (generically-0.1.1.tar.gz) = eb42fc6ae86adc08bdf6fe817c20a6cc06ba476e91bcd09756fd2232585ac75d
+SHA512 (generically-0.1.1.tar.gz) = 029c96a5567fea56572ad5522c70d3b41a22ddac15483aee0045f4aa15bc45bf177a69bf42986391de681ab98aedf5b748a91d5bd5486427062f72e2a22a1844
+Size (generically-0.1.1.tar.gz) = 2870 bytes

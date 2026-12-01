@@ -1,24 +1,12 @@
-# $NetBSD: options.mk,v 1.6 2013/04/25 03:53:11 sbd Exp $
+# $NetBSD: options.mk,v 1.13 2024/09/07 08:53:57 prlw1 Exp $
 
 PKG_OPTIONS_VAR=	PKG_OPTIONS.GraphicsMagick
-PKG_SUPPORTED_OPTIONS=	bzip2 lzma x11 jasper ghostscript wmf
-PKG_SUGGESTED_OPTIONS=	bzip2 lzma x11 jasper
+PKG_SUPPORTED_OPTIONS=	x11 jasper ghostscript wmf fpx heif zstd
+PKG_SUGGESTED_OPTIONS=	x11
 
 .include "../../mk/bsd.options.mk"
 
-PLIST_VARS+=	jasper x11
-
-.if !empty(PKG_OPTIONS:Mbzip2)
-.include "../../archivers/bzip2/buildlink3.mk"
-.else
-CONFIGURE_ARGS+=	--without-bzlib
-.endif
-
-.if !empty(PKG_OPTIONS:Mlzma)
-.include "../../archivers/xz/buildlink3.mk"
-.else
-CONFIGURE_ARGS+=	--without-lzma
-.endif
+PLIST_VARS+=	fpx heif jasper x11
 
 .if !empty(PKG_OPTIONS:Mx11)
 .include "../../x11/libSM/buildlink3.mk"
@@ -39,10 +27,8 @@ CONFIGURE_ARGS+=	--without-jp2
 .endif
 
 .if !empty(PKG_OPTIONS:Mghostscript)
+USE_TOOLS+=		gs:run
 .include "../../print/ghostscript/buildlink3.mk"
-CONFIGURE_ARGS+=	--with-gslib
-.else
-CONFIGURE_ARGS+=	--without-gslib
 .endif
 
 .if !empty(PKG_OPTIONS:Mwmf)
@@ -50,4 +36,26 @@ CONFIGURE_ARGS+=	--without-gslib
 CONFIGURE_ARGS+=	--with-wmf
 .else
 CONFIGURE_ARGS+=	--without-wmf
+.endif
+
+.if !empty(PKG_OPTIONS:Mfpx)
+.include "../../graphics/libfpx/buildlink3.mk"
+CONFIGURE_ARGS+=	--with-fpx
+PLIST.fpx=		yes
+.else
+CONFIGURE_ARGS+=	--without-fpx
+.endif
+
+.if !empty(PKG_OPTIONS:Mheif)
+.include "../../graphics/libheif/buildlink3.mk"
+CONFIGURE_ARGS+=	--with-heic
+PLIST.heif=		yes
+.else
+CONFIGURE_ARGS+=	--without-heic
+.endif
+
+.if !empty(PKG_OPTIONS:Mzstd)
+.include "../../archivers/zstd/buildlink3.mk"
+.else
+CONFIGURE_ARGS+=	--without-zstd
 .endif

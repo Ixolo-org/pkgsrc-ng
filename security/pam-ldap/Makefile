@@ -1,18 +1,17 @@
-# $NetBSD: Makefile,v 1.45 2016/03/05 11:29:23 jperkin Exp $
+# $NetBSD: Makefile,v 1.53 2025/11/03 19:17:53 tron Exp $
 
 DISTNAME=	pam_ldap-186
 PKGNAME=	${DISTNAME:S/_/-/}
-PKGREVISION=	6
+PKGREVISION=	8
 CATEGORIES=	security
-MASTER_SITES=	ftp://ftp.padl.com/pub/ \
-		http://www.padl.com/download/
+#MASTER_SITES+=	http://www.padl.com/download/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.padl.com/pam_ldap.html
+#HOMEPAGE=	http://www.padl.com/pam_ldap.html
 COMMENT=	Pluggable authentication module for LDAP directories
 LICENSE=	gnu-lgpl-v2
 
-ONLY_FOR_PLATFORM=	NetBSD-[3-9]*-* FreeBSD-*-* SunOS-*-*
+ONLY_FOR_PLATFORM=	NetBSD-*-* FreeBSD-*-* SunOS-*-*
 
 USE_LIBTOOL=		yes
 USE_TOOLS+=		gmake
@@ -23,9 +22,9 @@ CONFIGURE_ARGS+=	--with-ldap-dir=${BUILDLINK_PREFIX.openldap-client}
 CONFIGURE_ARGS+=	--with-ldap-conf-file=${PKG_SYSCONFDIR}/ldap.conf
 CONFIGURE_ARGS+=	--with-ldap-secret-file=${PKG_SYSCONFDIR}/ldap.secret
 
-# Fix (workaround?) a bug with openpam/NetBSD
-# The bug is described in PR security/39313.
-CFLAGS.NetBSD+=		-DNO_STATIC_MODULES
+# Stop "configure" from finding the badly hidden gethostbyname_r()
+# under NetBSD which breaks the build.
+CONFIGURE_ENV.NetBSD+=	ac_cv_func_gethostbyname_r=no
 
 # shared with databases/nss_ldap
 EGDIR=			${PREFIX}/share/examples/${PKGBASE}

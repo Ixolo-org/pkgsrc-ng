@@ -1,8 +1,8 @@
-$NetBSD: distinfo,v 1.1 2016/02/24 02:29:44 khorben Exp $
+$NetBSD: distinfo,v 1.7 2021/10/26 10:05:26 nia Exp $
 
-SHA1 (telegram-purple_1.2.5.orig.tar.gz) = 02db9974e55fcb31a422f5dd04f9ae7ab4e78a89
-RMD160 (telegram-purple_1.2.5.orig.tar.gz) = d5758ff69bd9cf9f7697fca5f73963dd1864cfa1
-SHA512 (telegram-purple_1.2.5.orig.tar.gz) = ff8c57c4fdad6ada0b665c6b13daba60aeeaa01656820cd9856b4ebcd31e6db9d9b7c724fb9c6f4eb911c4d600518e83d22e22cb15105c5bcfbe3be5c19d6ae5
-Size (telegram-purple_1.2.5.orig.tar.gz) = 473838 bytes
-SHA1 (patch-configure) = cf16b7d00652ae3eaa399424ad84833cf76fa677
+BLAKE2s (telegram-purple_1.3.1.orig.tar.gz) = 3e45ee6310f511d65bf19350b5de374338be88ccab417c5fc711704d028921ef
+SHA512 (telegram-purple_1.3.1.orig.tar.gz) = 3d088ea8b77aeba1d7f26dcd3223420bcd50372d610368b8786eca0cbdb0a11bcc2d93f7948348c5e0305479703f74e5b5ad8e06e782e2df119cfd73a4e4a63e
+Size (telegram-purple_1.3.1.orig.tar.gz) = 509083 bytes
+SHA1 (patch-configure) = a517d347dcaad90e8f24ccd9f92c1216a9f05545
 SHA1 (patch-tgl_tl-parser_portable__endian.h) = b4c4179fbb29bdbcc368a837d0dc6a6b84e0e23c
+SHA1 (patch-tgl_tl-parser_tl-parser.c) = bd6af1514d724f71ffffb51b824baa18084c289d

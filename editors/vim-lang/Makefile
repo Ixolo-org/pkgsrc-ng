@@ -1,7 +1,6 @@
-# $NetBSD: Makefile,v 1.18 2013/06/13 21:41:02 joerg Exp $
+# $NetBSD: Makefile,v 1.22 2021/05/14 14:19:44 nia Exp $
 
 PKGNAME=	vim-lang-${VIM_VERSION}.${VIM_PATCHLEVEL}
-PKGREVISION=	1
 
 .include "../../editors/vim-share/Makefile.common"
 
@@ -18,4 +17,5 @@ PLIST_SUBST+=	VIM_SUBDIR=${VIM_SUBDIR}
 BUILDLINK_DEPMETHOD.gettext-lib?=	build
 
 .include "../../devel/gettext-lib/buildlink3.mk"
+.include "../../mk/termcap.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

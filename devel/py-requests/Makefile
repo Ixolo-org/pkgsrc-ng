@@ -1,24 +1,34 @@
-# $NetBSD: Makefile,v 1.22 2016/06/08 17:49:19 wiz Exp $
+# $NetBSD: Makefile,v 1.72 2026/05/17 16:03:23 wiz Exp $
 
-DISTNAME=	requests-2.10.0
+DISTNAME=	requests-2.34.2
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
-CATEGORIES=	devel www
+CATEGORIES=	devel www python
 MASTER_SITES=	${MASTER_SITE_PYPI:=r/requests/}
 
 MAINTAINER=	imil@NetBSD.org
-HOMEPAGE=	http://docs.python-requests.org/en/latest/
+HOMEPAGE=	https://requests.readthedocs.io/
 COMMENT=	HTTP library, written in Python, for human beings
 LICENSE=	apache-2.0
 
-USE_LANGUAGES=	c
-REPLACE_PYTHON=	requests/certs.py requests/packages/chardet/chardetect.py
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+DEPENDS+=	${PYPKGPREFIX}-certifi>=2023.5.7:../../security/py-certifi
+DEPENDS+=	${PYPKGPREFIX}-charset-normalizer>=2:../../converters/py-charset-normalizer
+DEPENDS+=	${PYPKGPREFIX}-idna>=2.5:../../www/py-idna
+DEPENDS+=	${PYPKGPREFIX}-urllib3>=1.26:../../www/py-urllib3
+TEST_DEPENDS+=	${PYPKGPREFIX}-Socks>=1.5.8:../../net/py-Socks
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-cov-[0-9]*:../../devel/py-test-cov
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-httpbin>=2.0.0:../../www/py-test-httpbin
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-mock-[0-9]*:../../devel/py-test-mock
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-xdist-[0-9]*:../../devel/py-test-xdist
+TEST_DEPENDS+=	${PYPKGPREFIX}-trustme-[0-9]*:../../security/py-trustme
 
-BUILD_DEPENDS+=	${PYPKGPREFIX}-test-[0-9]*:../../devel/py-test
-#BUILD_DEPENDS+=	${PYPKGPREFIX}-test-httpbin-[0-9]*:../../www/py-test-httpbin
+USE_LANGUAGES=		# none
+REPLACE_PYTHON+=	requests/certs.py
 
-do-test:
-	cd ${WRKSRC} && py.test-${PYVERSSUFFIX}
+.if make(test)
+ALLOW_NETWORK_ACCESS=	yes
+.endif
 
 .include "../../lang/python/application.mk"
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

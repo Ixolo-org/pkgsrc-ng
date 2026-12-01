@@ -1,4 +1,4 @@
-@comment $NetBSD: PLIST,v 1.10 2015/03/08 15:17:22 taca Exp $
+@comment $NetBSD: PLIST,v 1.12 2025/08/11 16:09:42 taca Exp $
 bin/thin${RUBY_SUFFIX}
 ${GEM_HOME}/cache/${GEM_NAME}.gem
 ${GEM_EXTSDIR}/gem.build_complete
@@ -29,6 +29,8 @@ ${GEM_LIBDIR}/ext/thin_parser/parser.rl
 ${GEM_LIBDIR}/ext/thin_parser/thin.c
 ${GEM_LIBDIR}/lib/rack/adapter/loader.rb
 ${GEM_LIBDIR}/lib/rack/adapter/rails.rb
+${GEM_LIBDIR}/lib/rack/handler/thin.rb
+${GEM_LIBDIR}/lib/rackup/handler/thin.rb
 ${GEM_LIBDIR}/lib/thin.rb
 ${GEM_LIBDIR}/lib/thin/backends/base.rb
 ${GEM_LIBDIR}/lib/thin/backends/swiftiply_client.rb
@@ -41,8 +43,10 @@ ${GEM_LIBDIR}/lib/thin/controllers/controller.rb
 ${GEM_LIBDIR}/lib/thin/controllers/service.rb
 ${GEM_LIBDIR}/lib/thin/controllers/service.sh.erb
 ${GEM_LIBDIR}/lib/thin/daemonizing.rb
+${GEM_LIBDIR}/lib/thin/env.rb
 ${GEM_LIBDIR}/lib/thin/headers.rb
 ${GEM_LIBDIR}/lib/thin/logging.rb
+${GEM_LIBDIR}/lib/thin/rackup/handler.rb
 ${GEM_LIBDIR}/lib/thin/request.rb
 ${GEM_LIBDIR}/lib/thin/response.rb
 ${GEM_LIBDIR}/lib/thin/runner.rb

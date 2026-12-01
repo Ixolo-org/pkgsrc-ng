@@ -1,63 +1,47 @@
-# $NetBSD: Makefile,v 1.166 2016/08/03 10:22:20 adam Exp $
+# $NetBSD: Makefile,v 1.245 2026/09/02 19:04:57 wiz Exp $
 
-DISTNAME=	epiphany-2.30.6
-PKGREVISION=	48
+DISTNAME=	epiphany-40.6
+PKGREVISION=	34
 CATEGORIES=	www gnome
-MASTER_SITES=	${MASTER_SITE_GNOME:=sources/epiphany/2.30/}
-EXTRACT_SUFX=	.tar.bz2
+MASTER_SITES=	${MASTER_SITE_GNOME:=sources/epiphany/${PKGVERSION_NOREV:R}/}
+EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.gnome.org/projects/epiphany/
-COMMENT=	The web browser for the GNOME Desktop
+HOMEPAGE=	https://wiki.gnome.org/Apps/Web
+COMMENT=	Web browser for the GNOME desktop
+LICENSE=	gnu-gpl-v2
 
-GNU_CONFIGURE=		YES
-USE_TOOLS+=		gmake intltool msgfmt pkg-config
-USE_LIBTOOL=		YES
-USE_PKGLOCALEDIR=	YES
-USE_LANGUAGES=		c c++
+BROKEN=		"Needs fixes for nettle 4.x"
 
-# see pkgsrc/security/mozilla-rootcerts
-CONFIGURE_ARGS+=	--with-ca-file=/etc/ssl/certs/ca-certificates.crt
+USE_TOOLS+=	pkg-config msgfmt xgettext itstool
+USE_TOOLS+=	gdbus-codegen
 
-.include "../../mk/bsd.prefs.mk"
+MESON_ARGS+=	-Dlibportal=disabled
+MESON_ARGS+=	-Dunit_tests=disabled
 
-# for backtrace
-.if ${OPSYS} == "NetBSD" && exists(/usr/include/execinfo.h)
-LIBS+=	-lexecinfo
-.endif
+CFLAGS+=	-Wno-int-conversion
+LDFLAGS+=	${COMPILER_RPATH_FLAG}${PREFIX}/lib/epiphany
 
-PKGCONFIG_OVERRIDE=	data/epiphany.pc.in
+PYTHON_FOR_BUILD_ONLY=	tool
 
-.include "options.mk"
-
-GCONF_SCHEMAS=		epiphany.schemas
-GCONF_SCHEMAS+=	epiphany-lockdown.schemas
-
-.include "../../audio/libcanberra/buildlink3.mk"
-.include "../../devel/GConf/schemas.mk"
-.include "../../devel/gettext-lib/buildlink3.mk"
-BUILDLINK_API_DEPENDS.glib2+=		glib2>=2.18.0
-.include "../../devel/glib2/buildlink3.mk"
-.include "../../devel/nss/buildlink3.mk"
-.include "../../www/webkit24-gtk/buildlink3.mk"
-.include "../../graphics/gnome-icon-theme/buildlink3.mk"
+.include "../../devel/meson/build.mk"
+.include "../../archivers/libarchive/buildlink3.mk"
+.include "../../devel/gettext-tools/msgfmt-desktop.mk"
+BUILDLINK_API_DEPENDS.glib2+=	glib2>=2.64.0
+.include "../../devel/glib2/schemas.mk"
+BUILDLINK_API_DEPENDS.libdazzle+=	libdazzle>=3.37.1
+.include "../../devel/libdazzle/buildlink3.mk"
+BUILDLINK_API_DEPENDS.libhandy+=	libhandy>=1.1.0
+.include "../../devel/libhandy/buildlink3.mk"
 .include "../../graphics/hicolor-icon-theme/buildlink3.mk"
-.include "../../net/ORBit2/buildlink3.mk"
-.include "../../net/libsoup/buildlink3.mk"
-.include "../../security/libgnome-keyring/buildlink3.mk"
-.include "../../sysutils/dbus/buildlink3.mk"
-.include "../../sysutils/dbus-glib/buildlink3.mk"
+.include "../../security/gcr/buildlink3.mk"
+.include "../../security/nettle/buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
-.include "../../sysutils/libnotify/buildlink3.mk"
-.include "../../textproc/gnome-doc-utils/buildlink3.mk"
+.include "../../sysutils/gsettings-desktop-schemas/buildlink3.mk"
 .include "../../textproc/iso-codes/buildlink3.mk"
-BUILDLINK_API_DEPENDS.libxml2+=		libxml2>=2.6.12
-.include "../../textproc/libxml2/buildlink3.mk"
-.include "../../textproc/libxslt/buildlink3.mk"
-.include "../../x11/gnome-desktop/buildlink3.mk"
-BUILDLINK_API_DEPENDS.gtk2+=		gtk2+>=2.14.0
-.include "../../x11/gtk2/buildlink3.mk"
-.include "../../x11/libSM/buildlink3.mk"
-.include "../../x11/startup-notification/buildlink3.mk"
-.include "../../mk/omf-scrollkeeper.mk"
+BUILDLINK_API_DEPENDS.json-glib+=	json-glib>=1.6
+.include "../../textproc/json-glib/buildlink3.mk"
+BUILDLINK_API_DEPENDS.webkit-gtk+=	webkit-gtk>=2.31.1
+.include "../../www/webkit-gtk/buildlink3.mk"
+.include "../../x11/gtk3/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

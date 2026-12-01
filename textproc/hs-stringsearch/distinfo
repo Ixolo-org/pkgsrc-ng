@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 01:59:31 agc Exp $
+$NetBSD: distinfo,v 1.7 2023/01/24 13:00:04 pho Exp $
 
-SHA1 (stringsearch-0.3.6.5.tar.gz) = fb6ff8a7ed32fd3a646181ee663b727f7c450047
-RMD160 (stringsearch-0.3.6.5.tar.gz) = 4481559b53afc0ef044b2be4211148bc7e757357
-SHA512 (stringsearch-0.3.6.5.tar.gz) = 73f41f09d589f737e79b22d62c034bb9ebb5145ba0179fd4a9885c345ff8bf296e3d2f624a888aa8cd481d3f3c90c7b8a8380e345b8e710bcc83a2c3f821cd27
-Size (stringsearch-0.3.6.5.tar.gz) = 38994 bytes
+BLAKE2s (stringsearch-0.3.6.6.tar.gz) = 7d6a5b7eb9f6ab51008e1b72e5389e5b8df5c7f5b8d8c43747cfa106aab8777c
+SHA512 (stringsearch-0.3.6.6.tar.gz) = a642934981318b399a7fcfbf0134d5d02d8d072591bcfed7abc57bf6474b86d6c7bc6cf11f44ace6db579a0297877850fd9049be69b61f4f9964cd72455b14e0
+Size (stringsearch-0.3.6.6.tar.gz) = 39679 bytes

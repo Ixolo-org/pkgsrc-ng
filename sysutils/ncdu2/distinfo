@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2026/03/31 18:01:01 wiz Exp $
+
+BLAKE2s (ncdu-2.9.2.tar.gz) = ed986f9d73b01d68ea2979799bd8c03ff9a3dd865bfa1c8d80a6ae66236311b3
+SHA512 (ncdu-2.9.2.tar.gz) = 57fc6f5d2d5d7bf18b9201c4be07c88dbf5998929678a13f276e775db44740173bf03d5ab3c062492016af741074e0304e7df8a3eb05e8d68ff17aa4ff0724a8
+Size (ncdu-2.9.2.tar.gz) = 74529 bytes

@@ -1,8 +1,6 @@
-# $NetBSD: Makefile,v 1.19 2016/03/05 11:29:08 jperkin Exp $
-#
+# $NetBSD: Makefile,v 1.26 2025/07/02 05:37:00 markd Exp $
 
 PKGNAME=	nagios-plugin-pgsql-${PLUGINSVERSION}
-PKGREVISION=	1
 CATEGORIES=	net sysutils databases
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
@@ -12,13 +10,12 @@ LICENSE=	gnu-gpl-v3
 DEPENDS+=	nagios-plugins-${PLUGINSVERSION}{,nb[0-9]*}:../../net/nagios-plugins
 
 CONFIGURE_ARGS+=	--with-pgsql=${BUILDLINK_PREFIX.pgsql-lib}
-#CPPFLAGS+=		-I${PGSQL_PREFIX}/include/pgsql
 
 .include "../../net/nagios-plugins/Makefile.common"
 
 BINARY_TARGET=	check_pgsql
 
-.include "../../net/nagios-plugins/Makefile.plugin"
+.include "../../net/nagios-plugins/plugin.mk"
 .include "../../mk/pgsql.buildlink3.mk"
 .include "../../security/openssl/buildlink3.mk"
 .include "../../devel/gettext-lib/buildlink3.mk"

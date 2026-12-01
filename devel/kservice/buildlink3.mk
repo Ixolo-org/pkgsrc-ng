@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.1 2016/05/26 08:29:06 markd Exp $
+# $NetBSD: buildlink3.mk,v 1.40 2026/09/02 19:01:34 wiz Exp $
 
 BUILDLINK_TREE+=	kservice
 
@@ -6,7 +6,8 @@ BUILDLINK_TREE+=	kservice
 KSERVICE_BUILDLINK3_MK:=
 
 BUILDLINK_API_DEPENDS.kservice+=	kservice>=5.18.0
-BUILDLINK_PKGSRCDIR.kservice?=	../../devel/kservice
+BUILDLINK_ABI_DEPENDS.kservice?=	kservice>=5.116.0nb8
+BUILDLINK_PKGSRCDIR.kservice?=		../../devel/kservice
 
 .include "../../devel/kconfig/buildlink3.mk"
 .include "../../devel/kcrash/buildlink3.mk"

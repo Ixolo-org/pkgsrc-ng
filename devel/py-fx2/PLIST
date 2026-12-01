@@ -1,0 +1,17 @@
+@comment $NetBSD: PLIST,v 1.2 2026/08/17 20:22:30 js Exp $
+bin/fx2tool
+${PYSITELIB}/fx2-${PKGVERSION}.dist-info/METADATA
+${PYSITELIB}/fx2-${PKGVERSION}.dist-info/RECORD
+${PYSITELIB}/fx2-${PKGVERSION}.dist-info/WHEEL
+${PYSITELIB}/fx2-${PKGVERSION}.dist-info/entry_points.txt
+${PYSITELIB}/fx2-${PKGVERSION}.dist-info/top_level.txt
+${PYSITELIB}/fx2/__init__.py
+${PYSITELIB}/fx2/__init__.pyc
+${PYSITELIB}/fx2/__init__.pyo
+${PYSITELIB}/fx2/boot-cypress.ihex
+${PYSITELIB}/fx2/format.py
+${PYSITELIB}/fx2/format.pyc
+${PYSITELIB}/fx2/format.pyo
+${PYSITELIB}/fx2/fx2tool.py
+${PYSITELIB}/fx2/fx2tool.pyc
+${PYSITELIB}/fx2/fx2tool.pyo

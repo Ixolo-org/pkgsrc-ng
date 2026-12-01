@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.7 2015/12/12 14:29:37 taca Exp $
+$NetBSD: distinfo,v 1.24 2026/01/25 13:58:06 taca Exp $
 
-SHA1 (mixlib-shellout-2.2.5.gem) = 2d34253b55f8a626050d69c78fd765b1359bfc22
-RMD160 (mixlib-shellout-2.2.5.gem) = b8b5a4169742ec99537269c504765cba9c3104c9
-SHA512 (mixlib-shellout-2.2.5.gem) = 7f4c2876444a63047c9bd4dbdfbecf904fe04e3cabd2f619314f3a5f8533a80fcef9b5b165432ca46a2280d76526dc39a4e12e8dd28e4d187485214774c4b374
-Size (mixlib-shellout-2.2.5.gem) = 24064 bytes
+BLAKE2s (mixlib-shellout-3.4.10.gem) = 586b1181daa8d7a98de2ab218d0007fa2ffa7483dd129eafda9eaf3a04022620
+SHA512 (mixlib-shellout-3.4.10.gem) = 8d2b1317dc0623814e70a393b2df175299cb2534b0208acd782d7d3620e2425a4604367074034c09a63f1500a93d6c5665feb14ee48d99e5b6f04f65fc0a2a48
+Size (mixlib-shellout-3.4.10.gem) = 28160 bytes

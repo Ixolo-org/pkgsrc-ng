@@ -1,4 +1,4 @@
-# $NetBSD: github.mk,v 1.9 2015/10/19 14:24:26 tnn Exp $
+# $NetBSD: github.mk,v 1.19 2024/02/13 23:29:57 wiz Exp $
 #
 # github.com master site handling
 #
@@ -15,6 +15,9 @@
 #			SHA-1 commit ids are also acceptable
 # GITHUB_RELEASE	defaults to not defined, set this to ${DISTNAME}
 #			when packaging a release not based on a git tag.
+# GITHUB_SUBMODULES	manually set submodule information:
+#			values should be:
+#			GitHub_user GitHub_project tag_or_hash submodule_path
 # GITHUB_TYPE		overrides the autodetected MASTER_SITE URL scheme:
 #
 # "tag"
@@ -42,8 +45,8 @@ PKG_FAIL_REASON+=	"MASTER_SITES must match https://github.com/account/"	\
 GITHUB_PROJECT?=	${PKGBASE}
 GITHUB_TAG?=		${PKGVERSION_NOREV}
 
-.  if !empty(GITHUB_TAG:Mmaster)
-PKG_FAIL_REASON+=	"master is not a valid tag name, use an explicit commit hash"
+.  if !empty(GITHUB_TAG:Mmaster) || !empty(GITHUB_TAG:Mmain)
+PKG_FAIL_REASON+=	"main (or master) is not a valid tag name; use an explicit commit hash or a tag, not a branch"
 .  endif
 
 .  if !defined(GITHUB_TYPE)
@@ -71,3 +74,23 @@ SITES.${_GITHUB_DEFAULT_DISTFILES}=	-${MASTER_SITES:=${GITHUB_PROJECT}/archive/$
 .  endif
 
 .endif
+
+.for user project tag place in ${GITHUB_SUBMODULES}
+.  for distfile in ${user}-${project}-${tag}${EXTRACT_SUFX}
+_GITHUB_DEFAULT_DISTFILES+=	${distfile}
+SITES.${distfile}=		-${MASTER_SITE_GITHUB:=${user}/${project}/archive/${tag}${EXTRACT_SUFX}}
+EXTRACT_DIR.${distfile}=	${WRKSRC}/${place}
+EXTRACT_OPTS_TAR.${distfile}=	--strip-components=1
+.  endfor
+.endfor
+
+_VARGROUPS+=		github
+_PKG_VARS.github=	GITHUB_PROJECT DISTNAME GITHUB_TYPE GITHUB_TAG \
+			GITHUB_RELEASE MASTER_SITES EXTRACT_SUFX \
+			GITHUB_SUBMODULES
+_DEF_VARS.github=	_USE_GITHUB _GITHUB_DEFAULT_DISTFILES
+.for f in ${_GITHUB_DEFAULT_DISTFILES}
+_DEF_VARS.github+=	SITES.${f}
+.endfor
+_USE_VARS.github=	PKGBASE PKGVERSION_NOREV
+_LISTED_VARS.github=	SITES.*

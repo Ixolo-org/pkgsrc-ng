@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.21 2026/07/23 12:30:55 adam Exp $
+
+BLAKE2s (mistune-3.3.4.tar.gz) = 8606bed5f0bc737b74ddcc42159b1b470a14d5c21e23f65d9a68966d63303fac
+SHA512 (mistune-3.3.4.tar.gz) = 45b6c7182145e3114609fefb7f00f3e006708995a4e646819dfc7ec8ac6419fa6267203bbfa71c83670bb8b16f9f64da24fa86b1bb0142ff6f5db35ddaff379e
+Size (mistune-3.3.4.tar.gz) = 121426 bytes

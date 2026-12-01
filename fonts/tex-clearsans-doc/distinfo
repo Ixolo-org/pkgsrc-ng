@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 20:44:49 agc Exp $
+$NetBSD: distinfo,v 1.7 2025/05/09 23:27:55 markd Exp $
 
-SHA1 (tex-clearsans-34405/clearsans.doc.tar.xz) = 2637c853f0399b94b2647aa8d1e17275cd1db2de
-RMD160 (tex-clearsans-34405/clearsans.doc.tar.xz) = 251fb0ffd9afab1aed88cfb96a30d8ae7f95230b
-SHA512 (tex-clearsans-34405/clearsans.doc.tar.xz) = 0b0ea08f0fd9a5abe8c5cba738f22cc1682105e1f94bb84bf539a7a420d4099b675a4eb705189d2e4dca80b8216669693d519b1f1691c45af677cca211b8417d
-Size (tex-clearsans-34405/clearsans.doc.tar.xz) = 198484 bytes
+BLAKE2s (clearsans.doc.r74767.tar.xz) = e84fa25b0c549651de5020c7a3f811add29fc81ce101225f980c6417be55d2f5
+SHA512 (clearsans.doc.r74767.tar.xz) = 6c0ae137c1e8aedf877b5d2aa792960a55806d4f44241cf94be869fdb9e0e6333f67c4a53e8a78db11875f4f1ffecbc5106d39bebd90b8e372fc1fa9bf8725bd
+Size (clearsans.doc.r74767.tar.xz) = 242936 bytes

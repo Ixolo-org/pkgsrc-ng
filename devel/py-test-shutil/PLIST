@@ -1,0 +1,22 @@
+@comment $NetBSD: PLIST,v 1.3 2025/04/12 21:10:58 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/entry_points.txt
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/pytest_shutil/__init__.py
+${PYSITELIB}/pytest_shutil/__init__.pyc
+${PYSITELIB}/pytest_shutil/__init__.pyo
+${PYSITELIB}/pytest_shutil/cmdline.py
+${PYSITELIB}/pytest_shutil/cmdline.pyc
+${PYSITELIB}/pytest_shutil/cmdline.pyo
+${PYSITELIB}/pytest_shutil/env.py
+${PYSITELIB}/pytest_shutil/env.pyc
+${PYSITELIB}/pytest_shutil/env.pyo
+${PYSITELIB}/pytest_shutil/run.py
+${PYSITELIB}/pytest_shutil/run.pyc
+${PYSITELIB}/pytest_shutil/run.pyo
+${PYSITELIB}/pytest_shutil/workspace.py
+${PYSITELIB}/pytest_shutil/workspace.pyc
+${PYSITELIB}/pytest_shutil/workspace.pyo

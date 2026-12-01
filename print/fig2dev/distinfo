@@ -1,0 +1,6 @@
+$NetBSD: distinfo,v 1.11 2026/06/09 17:51:09 wiz Exp $
+
+BLAKE2s (fig2dev-3.2.9a.tar.xz) = 43a5ec3a188697ded377b5753f9a8442f1dc80653ed1b9e8132156dbdffbb486
+SHA512 (fig2dev-3.2.9a.tar.xz) = ffc56ef0bb3313d6650819c5a5bbf3c532c01a9649a1c424ade977411765cb413ef032d162695e14207918bbb535cb0a98e69df9060dd706c0c9d19d4f9435cc
+Size (fig2dev-3.2.9a.tar.xz) = 536560 bytes
+SHA1 (patch-fig2dev_tests_atlocal.in) = a4440e467472ba02b8a67cab0287f5859a5eb631

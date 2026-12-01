@@ -1,12 +1,13 @@
-# $NetBSD: Makefile,v 1.18 2016/02/26 11:40:29 jperkin Exp $
+# $NetBSD: Makefile,v 1.20 2025/11/19 08:27:58 wiz Exp $
 
-DISTNAME=	afio-2.5.1
+DISTNAME=	afio-2.5.2
 CATEGORIES=	archivers
-MASTER_SITES=	http://members.chello.nl/~k.holtman/
-EXTRACT_SUFX=	.tgz
+MASTER_SITES=	${MASTER_SITE_GITHUB:=kholtman/}
+GITHUB_PROJECT=	afio
+GITHUB_TAG=	v${PKGVERSION_NOREV}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://members.chello.nl/~k.holtman/afio.html
+HOMEPAGE=	https://github.com/kholtman/afio
 COMMENT=	Data corruption handling cpio-format archive creator
 
 BUILD_TARGET=	afio

@@ -1,0 +1,18 @@
+@comment $NetBSD: PLIST,v 1.4 2025/09/15 12:15:29 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE.txt
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/zope/deprecation/__init__.py
+${PYSITELIB}/zope/deprecation/__init__.pyc
+${PYSITELIB}/zope/deprecation/__init__.pyo
+${PYSITELIB}/zope/deprecation/deprecation.py
+${PYSITELIB}/zope/deprecation/deprecation.pyc
+${PYSITELIB}/zope/deprecation/deprecation.pyo
+${PYSITELIB}/zope/deprecation/fixture.py
+${PYSITELIB}/zope/deprecation/fixture.pyc
+${PYSITELIB}/zope/deprecation/fixture.pyo
+${PYSITELIB}/zope/deprecation/tests.py
+${PYSITELIB}/zope/deprecation/tests.pyc
+${PYSITELIB}/zope/deprecation/tests.pyo

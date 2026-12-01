@@ -1,17 +1,15 @@
-# $NetBSD: Makefile,v 1.118 2016/09/19 13:04:25 wiz Exp $
+# $NetBSD: Makefile,v 1.157 2026/05/14 16:41:46 ryoon Exp $
 
-DISTNAME=	lftp-4.7.2
-PKGREVISION=	2
+DISTNAME=	lftp-4.9.3
+PKGREVISION=	4
 CATEGORIES=	net
-MASTER_SITES=	http://lftp.yar.ru/ftp/ \
-		ftp://ftp.tuwien.ac.at/infosys/browsers/ftp/lftp/ \
-		ftp://ftp.cs.tu-berlin.de/pub/net/ftp/lftp/ \
-		ftp://ftp.st.ryukoku.ac.jp/pub/network/ftp/lftp/ \
-		http://lftp.cybermirror.org/
+MASTER_SITES=	http://lftp.yar.ru/ftp/
+MASTER_SITES+=	ftp://ftp.st.ryukoku.ac.jp/pub/network/ftp/lftp/
+MASTER_SITES+=	http://lftp.cybermirror.org/
 EXTRACT_SUFX=	.tar.xz
 
-MAINTAINER=	pettai@NetBSD.org
-HOMEPAGE=	http://lftp.yar.ru/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://lftp.tech/
 COMMENT=	Powerful command line file transfer client
 LICENSE=	gnu-gpl-v3
 
@@ -22,6 +20,8 @@ USE_TOOLS+=		autoconf bison
 GNU_CONFIGURE=		yes
 CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR}
 CONFIGURE_ARGS+=	--with-modules
+# wcwidth from gnulib fails with duplicate symbol '_rpl_wcwidth'
+CONFIGURE_ENV+=		gl_cv_func_wcwidth_works=yes
 CONFIGURE_ENV+=		readline_prefix=${BUILDLINK_DIR}
 
 SUBST_CLASSES+=			readline
@@ -35,8 +35,6 @@ SHLIBTOOL_OVERRIDE=	# empty
 
 .include "options.mk"
 
-LDFLAGS.Darwin+=	-flat_namespace
-
 EGDIR=			${PREFIX}/share/examples/lftp
 CONF_FILES=		${EGDIR}/lftp.conf.default ${PKG_SYSCONFDIR}/lftp.conf
 
@@ -48,8 +46,10 @@ post-install: post-install-perl
 
 .include "../../converters/libiconv/buildlink3.mk"
 .include "../../devel/gettext-lib/buildlink3.mk"
+.include "../../devel/libidn2/buildlink3.mk"
 # uses _rl_mark_modified_lines and GNU history(3) functions
 .include "../../devel/readline/buildlink3.mk"
 .include "../../devel/zlib/buildlink3.mk"
+.include "../../graphics/hicolor-icon-theme/buildlink3.mk"
 .include "../../textproc/expat/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

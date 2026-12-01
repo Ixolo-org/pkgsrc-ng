@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.21 2016/07/09 06:38:46 wiz Exp $
+# $NetBSD: Makefile,v 1.27.34.1 2026/10/03 19:27:24 bsiegert Exp $
 
-VERSION=	4.0.4.28
+VERSION=	4.0.4.32
 DISTNAME=	tacacs-F${VERSION}
 PKGNAME=	tacacs-${VERSION}
-PKGREVISION=	4
 CATEGORIES=	net security
 MASTER_SITES+=	ftp://ftp.shrubbery.net/pub/tac_plus/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.shrubbery.net/tac_plus/
+HOMEPAGE=	https://www.shrubbery.net/tac_plus/
 COMMENT=	Cisco authentication, authorization, and accounting protocol daemon
 LICENSE=	cisco-license
 

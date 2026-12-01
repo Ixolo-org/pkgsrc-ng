@@ -1,0 +1,31 @@
+# $NetBSD: go-modules.mk,v 1.8 2026/09/07 05:33:57 adam Exp $
+
+GO_MODULE_FILES+=	github.com/creack/pty/@v/v1.1.24.mod
+GO_MODULE_FILES+=	github.com/creack/pty/@v/v1.1.24.zip
+GO_MODULE_FILES+=	github.com/creack/pty/@v/v1.1.9.mod
+GO_MODULE_FILES+=	github.com/go-quicktest/qt/@v/v1.102.0.mod
+GO_MODULE_FILES+=	github.com/go-quicktest/qt/@v/v1.102.0.zip
+GO_MODULE_FILES+=	github.com/google/go-cmp/@v/v0.7.0.mod
+GO_MODULE_FILES+=	github.com/google/go-cmp/@v/v0.7.0.zip
+GO_MODULE_FILES+=	github.com/google/renameio/v2/@v/v2.0.2.mod
+GO_MODULE_FILES+=	github.com/google/renameio/v2/@v/v2.0.2.zip
+GO_MODULE_FILES+=	github.com/kr/pretty/@v/v0.3.1.mod
+GO_MODULE_FILES+=	github.com/kr/pretty/@v/v0.3.1.zip
+GO_MODULE_FILES+=	github.com/kr/text/@v/v0.2.0.mod
+GO_MODULE_FILES+=	github.com/kr/text/@v/v0.2.0.zip
+GO_MODULE_FILES+=	github.com/pkg/diff/@v/v0.0.0-20210226163009-20ebb0f2a09e.mod
+GO_MODULE_FILES+=	github.com/rogpeppe/go-internal/@v/v1.15.0.mod
+GO_MODULE_FILES+=	github.com/rogpeppe/go-internal/@v/v1.15.0.zip
+GO_MODULE_FILES+=	github.com/rogpeppe/go-internal/@v/v1.9.0.mod
+GO_MODULE_FILES+=	golang.org/x/mod/@v/v0.29.0.mod
+GO_MODULE_FILES+=	golang.org/x/mod/@v/v0.29.0.zip
+GO_MODULE_FILES+=	golang.org/x/sync/@v/v0.17.0.mod
+GO_MODULE_FILES+=	golang.org/x/sync/@v/v0.17.0.zip
+GO_MODULE_FILES+=	golang.org/x/sys/@v/v0.47.0.mod
+GO_MODULE_FILES+=	golang.org/x/sys/@v/v0.47.0.zip
+GO_MODULE_FILES+=	golang.org/x/term/@v/v0.45.0.mod
+GO_MODULE_FILES+=	golang.org/x/term/@v/v0.45.0.zip
+GO_MODULE_FILES+=	golang.org/x/tools/@v/v0.38.0.mod
+GO_MODULE_FILES+=	golang.org/x/tools/@v/v0.38.0.zip
+GO_MODULE_FILES+=	mvdan.cc/editorconfig/@v/v0.3.0.mod
+GO_MODULE_FILES+=	mvdan.cc/editorconfig/@v/v0.3.0.zip

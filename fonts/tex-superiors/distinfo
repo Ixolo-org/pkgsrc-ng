@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 20:45:18 agc Exp $
+$NetBSD: distinfo,v 1.6 2024/02/17 01:18:01 markd Exp $
 
-SHA1 (tex-superiors-36422/superiors.tar.xz) = 17be6430003e033f7820c454678efb80fb3db4ae
-RMD160 (tex-superiors-36422/superiors.tar.xz) = de060acb86bac9a053e60b62da11564c681f84e6
-SHA512 (tex-superiors-36422/superiors.tar.xz) = 920a052488a14de5f46985f8bc054bddd095fcc5c3193712b69e3f4e5fcd75e49edcb9e80a397255a7d401fabe786fc5a3b6b643f2c24c0ea4adf408636e9693
-Size (tex-superiors-36422/superiors.tar.xz) = 9860 bytes
+BLAKE2s (superiors.r69387.tar.xz) = 2d8cdf1441bd99958d93490396be189a5b667acb3441d4b22af9c33b3308ffa1
+SHA512 (superiors.r69387.tar.xz) = 50c352d7ee3b267ff3c25f93d5ad9d32a80f0f09cb8e802f6426e9d415ebfd8a54d3d07425c2908c75f328309e4d21173feb768c63e931658d151274ef6f953e
+Size (superiors.r69387.tar.xz) = 2328 bytes

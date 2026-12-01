@@ -1,10 +1,10 @@
-# $NetBSD: Makefile,v 1.16 2016/06/08 19:24:48 wiz Exp $
+# $NetBSD: Makefile,v 1.27 2026/07/16 19:05:31 wiz Exp $
 #
 
 .include "../../textproc/hyperestraier/Makefile.common"
 
 PKGNAME=	p5-native-hyperestraier-1.0.0.${HYPERESTRAIER_VERSION}
-PKGREVISION=	8
+PKGREVISION=	18
 CATEGORIES=	databases perl5
 
 COMMENT=	Perl native interface of Hyper Estraier
@@ -16,12 +16,12 @@ MY_SUBDIR=	perlnative
 BUILD_DIRS=	${MY_SUBDIR}
 CONFIGURE_DIRS=	${MY_SUBDIR}
 
-GNU_CONFIGURE=	yes
-USE_TOOLS+=	perl
-PERL5_CONFIGURE=no
-TEST_TARGET=	check
+GNU_CONFIGURE=		yes
+USE_TOOLS+=		perl
+PERL5_CONFIGURE=	no
+TEST_TARGET=		check
 
-PERL5_PACKLIST= auto/Estraier/.packlist
+PERL5_PACKLIST=	auto/Estraier/.packlist
 REPLACE_PERL=	${MY_SUBDIR}/estcmd.pl
 
 .include "../../textproc/hyperestraier/buildlink3.mk"

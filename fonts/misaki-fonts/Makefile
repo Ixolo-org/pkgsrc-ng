@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.9 2015/07/04 16:18:32 joerg Exp $
+# $NetBSD: Makefile,v 1.11 2023/12/30 16:55:21 zafer Exp $
 
 DISTNAME=		misaki_bdf_2012-06-03
 PKGNAME=		${DISTNAME:S/-//g:S/misaki_bdf_/misaki-fonts-1.0./}
 PKGREVISION=		1
 CATEGORIES=		fonts x11 japanese
-MASTER_SITES=		http://www.geocities.jp/littlimi/arc/misaki/
+MASTER_SITES=		https://www.aydogan.net/distfiles/fonts/
 
 MAINTAINER=		ryoon@NetBSD.org
-HOMEPAGE=		http://www.geocities.jp/littlimi/misaki.htm
+HOMEPAGE=		https://web.archive.org/web/20121008163534/http://www.geocities.jp/littlimi/misaki.htm
 COMMENT=		8x8 dots X11 bitmap font for JIS X 0208
 LICENSE=		mplusfont
 

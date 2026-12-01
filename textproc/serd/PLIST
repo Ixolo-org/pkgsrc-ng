@@ -1,11 +1,30 @@
-@comment $NetBSD: PLIST,v 1.1 2015/04/19 23:10:52 rodent Exp $
+@comment $NetBSD: PLIST,v 1.3 2025/08/12 07:33:11 adam Exp $
 bin/serdi
 include/serd-0/serd/serd.h
 lib/libserd-0.so
-lib/libserd-0.so.0
 lib/libserd-0.so.${PKGVERSION}
+lib/libserd-0.so.0
 lib/pkgconfig/serd-0.pc
 man/man1/serdi.1
-${PLIST.doc}man/man3/serd.3
+${PLIST.doc}share/doc/serd-0/html/_static/pygments.css
+${PLIST.doc}share/doc/serd-0/html/_static/serd.svg
+${PLIST.doc}share/doc/serd-0/html/_static/sphinx_lv2_theme.css
+${PLIST.doc}share/doc/serd-0/html/api/serd.html
+${PLIST.doc}share/doc/serd-0/html/api/serd_env.html
+${PLIST.doc}share/doc/serd-0/html/api/serd_event.html
+${PLIST.doc}share/doc/serd-0/html/api/serd_node.html
+${PLIST.doc}share/doc/serd-0/html/api/serd_reader.html
+${PLIST.doc}share/doc/serd-0/html/api/serd_status.html
+${PLIST.doc}share/doc/serd-0/html/api/serd_streams.html
+${PLIST.doc}share/doc/serd-0/html/api/serd_string.html
+${PLIST.doc}share/doc/serd-0/html/api/serd_uri.html
+${PLIST.doc}share/doc/serd-0/html/api/serd_writer.html
+${PLIST.doc}share/doc/serd-0/html/genindex.html
 ${PLIST.doc}share/doc/serd-0/html/index.html
-${PLIST.doc}share/doc/serd-0/html/style.css
+${PLIST.doc}share/doc/serd-0/html/overview.html
+share/doc/serd-0/man/mandoc.css
+share/doc/serd-0/man/serdi.html
+${PLIST.doc}share/doc/serd-0/singlehtml/_static/pygments.css
+${PLIST.doc}share/doc/serd-0/singlehtml/_static/serd.svg
+${PLIST.doc}share/doc/serd-0/singlehtml/_static/sphinx_lv2_theme.css
+${PLIST.doc}share/doc/serd-0/singlehtml/index.html

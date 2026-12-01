@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 02:47:31 agc Exp $
+$NetBSD: distinfo,v 1.10 2024/06/10 20:23:24 adam Exp $
 
-SHA1 (SPARQLWrapper-1.6.4.tar.gz) = 7809b80be9c7d1ddfb418b4d87a69919d861201d
-RMD160 (SPARQLWrapper-1.6.4.tar.gz) = 2b31a6be55c7a399c5ed965ece473d683b0ac059
-SHA512 (SPARQLWrapper-1.6.4.tar.gz) = 49e4eea8cf6e0625ee3a259b4314b630eddb30475a786525f94f827353898c6d90b88e6b7b2bb65270cf8baec781b9bafa98df3cdbbb65a722d6f0af07906ce5
-Size (SPARQLWrapper-1.6.4.tar.gz) = 27467 bytes
+BLAKE2s (SPARQLWrapper-2.0.0.tar.gz) = 1bb2ff3290082e940ba54aa44b84240902da9ebedf3be5b2e8a821b11400e4f1
+SHA512 (SPARQLWrapper-2.0.0.tar.gz) = 5a3a8e521ba724f77804687660828c491c72239378cadc501eb57f8fed9013b085a155c67a0894fe1098ba6ec8b5f6612f1b538cb68483b80f125d054e078bdf
+Size (SPARQLWrapper-2.0.0.tar.gz) = 98429 bytes

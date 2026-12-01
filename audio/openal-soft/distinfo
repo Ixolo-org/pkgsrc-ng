@@ -1,8 +1,10 @@
-$NetBSD: distinfo,v 1.1 2016/02/08 01:53:48 markd Exp $
+$NetBSD: distinfo,v 1.31 2026/05/19 05:18:45 adam Exp $
 
-SHA1 (openal-soft-1.17.2.tar.bz2) = 5d6151b544caaf53a15b798a495308e421044b0d
-RMD160 (openal-soft-1.17.2.tar.bz2) = 9b384c3bff9e65ec96f4ae7af2754b52871dabfc
-SHA512 (openal-soft-1.17.2.tar.bz2) = 50c20cd3ddada55d91643a79c2894d5a14315d5fc1ed8e870e3d8d3f410e8b7d8da29b838226e7fce37fbeca719ff919b51806f72e4cd529a18fbe8bd68860e3
-Size (openal-soft-1.17.2.tar.bz2) = 486934 bytes
-SHA1 (patch-alc_alcconfig.c) = a137776f204bb75bfa199b0802d985ebe030c10e
-SHA1 (patch-common_threads.c) = 87593018c95c146bc4f51e2e8caa0cf6f769d74b
+BLAKE2s (openal-soft-1.25.2.tar.bz2) = a5a681860465577a322299e238d35237c2145fef42f6af81fb18c1b335e1a88d
+SHA512 (openal-soft-1.25.2.tar.bz2) = 2881556cd21ee9aebfcbd256e385e8dc63f8e67c916e1d583f597d24184015aa608ca6b21802a236b7fbdb10a407c2dc2320494a1d79e9920fd1ca6a966d8a2f
+Size (openal-soft-1.25.2.tar.bz2) = 1132689 bytes
+SHA1 (patch-CMakeLists.txt) = 4bfc2d498d8661982c5963798b9817bb4d975465
+SHA1 (patch-alc_alconfig.cpp) = 5fe00b60f6f31165be951324659f5c7ee1898859
+SHA1 (patch-alc_backends_alsa.cpp) = de9838202cbf1ef26f8230353a23db1b3fd2723c
+SHA1 (patch-common_althreads.h) = 316de49f7a923a1a1535e49639f5e6bccf0c08d3
+SHA1 (patch-include_AL_al.h) = e11858155db9d48ca8ae0d4e28479ec4d674411b

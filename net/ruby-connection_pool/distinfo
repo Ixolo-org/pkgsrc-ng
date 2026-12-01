@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.13 2026/01/18 04:14:05 taca Exp $
+
+BLAKE2s (connection_pool-2.5.5.gem) = 72b6912537fbd535ceb2bd83c60545247d2c737add9488c5793d5884b646d2ca
+SHA512 (connection_pool-2.5.5.gem) = 7ecca19c7777c419dbaecfd8f9a29bbd4f1b5cda8f12f5da756da398c0b0d56e9ae2d0f3add1f9d7f04e0e5faf0f53b1e737fc96a1178cdf6eb14f2cbaee88d4
+Size (connection_pool-2.5.5.gem) = 13312 bytes

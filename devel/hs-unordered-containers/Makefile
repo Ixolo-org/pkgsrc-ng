@@ -1,13 +1,17 @@
-# $NetBSD: Makefile,v 1.11 2016/01/10 11:49:10 szptvlfn Exp $
+# $NetBSD: Makefile,v 1.29 2025/08/13 11:07:05 pho Exp $
 
-DISTNAME=	unordered-containers-0.2.5.1
-PKGREVISION=	2
+DISTNAME=	unordered-containers-0.2.20
+PKGREVISION=	4
 CATEGORIES=	devel
 
 MAINTAINER=	pho@cielonegro.org
 COMMENT=	Efficient hashing-based container types
 LICENSE=	modified-bsd
 
-.include "../../mk/haskell.mk"
+HASKELL_UNRESTRICT_DEPENDENCIES+=	\
+	hashable	\
+	template-haskell
+
 .include "../../devel/hs-hashable/buildlink3.mk"
+.include "../../mk/haskell.mk"
 .include "../../mk/bsd.pkg.mk"

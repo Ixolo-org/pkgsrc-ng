@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.22 2015/11/03 01:56:23 agc Exp $
+$NetBSD: distinfo,v 1.29.40.1 2026/11/11 10:47:10 maya Exp $
 
-SHA1 (SQL-Abstract-1.81.tar.gz) = ee523af6deb2425ebccd2166c2d90dfab804abe0
-RMD160 (SQL-Abstract-1.81.tar.gz) = c51d04ba22e10f6b36dadf5cb6701c9b2be96a1c
-SHA512 (SQL-Abstract-1.81.tar.gz) = 1ca38403707117c6a7927e1d89e70d22bf75429137409aa9dee48bb75dd17ca941dd0012c5d388e8e39ea75ae800a1d62b04c0b12b700f2e3137e40f651f961c
-Size (SQL-Abstract-1.81.tar.gz) = 103010 bytes
+BLAKE2s (SQL-Abstract-2.000003.tar.gz) = 833aa63c8e8c209906f18f9f44430254cfff018152dcc74189b8781120660554
+SHA512 (SQL-Abstract-2.000003.tar.gz) = 5a90d1bd975e4b121a71bbd15b1ef6fbd8634b83fdf5f966509be001fb8a6040d567d77a179de4507710e42875ce759485a6b6e84f786f231dd67da47fb78aab
+Size (SQL-Abstract-2.000003.tar.gz) = 161523 bytes

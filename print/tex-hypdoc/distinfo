@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2024/02/04 00:15:23 markd Exp $
+
+BLAKE2s (hypdoc.r68661.tar.xz) = 9e9c6b55ca74aa63d60453fe1099ca36998fc78bdc3b3362131fa89b25731646
+SHA512 (hypdoc.r68661.tar.xz) = bdd5a75f53b714976f54f0fea68093d79dc0d781a708dabbd3cb90e49d77f282ee15cbf8c1082cd5746bbe6b701e58e71bde38141db56cab5042d7556771d286
+Size (hypdoc.r68661.tar.xz) = 3624 bytes

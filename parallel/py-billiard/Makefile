@@ -1,23 +1,18 @@
-# $NetBSD: Makefile,v 1.13 2016/06/08 17:43:38 wiz Exp $
+# $NetBSD: Makefile,v 1.29 2026/01/12 10:28:20 adam Exp $
 
-DISTNAME=	billiard-3.3.0.18
+DISTNAME=	billiard-4.2.4
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
-CATEGORIES=	parallel
+CATEGORIES=	parallel python
 MASTER_SITES=	${MASTER_SITE_PYPI:=b/billiard/}
 
-MAINTAINER=	rodent@NetBSD.org
-HOMEPAGE=	http://github.com/celery/billiard
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://github.com/celery/billiard
 COMMENT=	Python multiprocessing fork with improvements and bugfixes
 LICENSE=	modified-bsd
 
-USE_LANGUAGES+=	c
-REPLACE_PYTHON+=	funtests/setup.py funtests/tests/test_multiprocessing.py
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
 
-.include "../../lang/python/pyversion.mk"
+USE_LANGUAGES=	# none
 
-TWO_OR_THREE=	${PYPKGPREFIX:C/([0-9])[0-9]/\1/1}
-PLIST_SUBST+=	PY_VER_MAJ=${TWO_OR_THREE}
-
-.include "../../lang/python/application.mk"
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

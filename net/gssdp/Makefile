@@ -1,25 +1,42 @@
-# $NetBSD: Makefile,v 1.57 2016/05/03 11:40:06 prlw1 Exp $
+# $NetBSD: Makefile,v 1.121 2026/09/02 19:03:54 wiz Exp $
 
-DISTNAME=	gssdp-0.14.11
-PKGREVISION=	7
+DISTNAME=	gssdp-1.6.6
+PKGREVISION=	1
 CATEGORIES=	net
-MASTER_SITES=	${MASTER_SITE_GNOME:=sources/gssdp/0.14/}
+MASTER_SITES=	${MASTER_SITE_GNOME:=sources/gssdp/${PKGVERSION_NOREV:R}/}
 EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.gupnp.org/
+HOMEPAGE=	https://wiki.gnome.org/Projects/GUPnP
 COMMENT=	Simple Service Discovery Protocol library and device sniffer
 LICENSE=	gnu-lgpl-v2
 
-GNU_CONFIGURE=	yes
-CONFIGURE_ARGS+= --without-gtk
-USE_LIBTOOL=	yes
-USE_TOOLS+=	pkg-config gmake
+TOOL_DEPENDS+=	glib2-introspection-[0-9]*:../../devel/glib2-introspection
 
-PKGCONFIG_OVERRIDE+=	gssdp-1.0.pc.in
+USE_TOOLS+=	pkg-config
 
+# needs pandoc
+MESON_ARGS+=	-Dmanpages=false
+# needs GTK3+
+MESON_ARGS+=	-Dsniffer=false
+
+LDFLAGS.SunOS+=	-lsocket
+
+PYTHON_FOR_BUILD_ONLY=	tool
+
+PKGCONFIG_OVERRIDE+=		output/meson-private/gssdp-1.6.pc
+PKGCONFIG_OVERRIDE_STAGE=	pre-install
+
+TEST_ENV+=	LD_LIBRARY_PATH=${WRKSRC}/output/libgssdp
+# for Darwin
+TEST_ENV+=	DYLD_LIBRARY_PATH=${WRKSRC}/output/libgssdp
+
+BUILDLINK_API_DEPENDS.glib2+=	glib2>=2.54.0
 .include "../../devel/glib2/buildlink3.mk"
+BUILDLINK_DEPMETHOD.gobject-introspection=	build
 .include "../../devel/gobject-introspection/buildlink3.mk"
+.include "../../devel/meson/build.mk"
+.include "../../devel/py-gi-docgen/buildlink3.mk"
 .include "../../lang/vala/buildlink3.mk"
-.include "../../net/libsoup/buildlink3.mk"
+.include "../../net/libsoup3/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

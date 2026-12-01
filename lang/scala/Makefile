@@ -1,19 +1,20 @@
-# $NetBSD: Makefile,v 1.12 2016/03/13 03:16:41 ryoon Exp $
+# $NetBSD: Makefile,v 1.19 2023/04/30 15:26:36 nikita Exp $
 
-DISTNAME=	scala-2.11.8
+DISTNAME=	scala-2.13.10
 CATEGORIES=	lang
 MASTER_SITES=	http://www.scala-lang.org/files/archive/
 EXTRACT_SUFX=	.tgz
 
 MAINTAINER=	yyamano@NetBSD.org
-HOMEPAGE=	http://www.scala-lang.org/
-COMMENT=	Scala is a multi-paradigm programming language
+HOMEPAGE=	https://www.scala-lang.org/
+COMMENT=	Multi-paradigm programming language
+LICENSE=	apache-2.0
 
 USE_JAVA=	run
-USE_JAVA2=	6
+USE_JAVA2=	8
 NO_BUILD=	yes
 
-USE_TOOLS+=	bash:run
+USE_TOOLS+=	bash:run tar
 REPLACE_BASH+=	bin/fsc bin/scala bin/scalac \
 		bin/scaladoc bin/scalap
 
@@ -22,9 +23,9 @@ SCALA_HOME=	${PREFIX}/share/${DISTNAME}
 SUBST_CLASSES+=		scala
 SUBST_FILES.scala=	bin/fsc bin/scala bin/scalac bin/scaladoc bin/scalap
 SUBST_STAGE.scala=	pre-configure
-SUBST_SED.scala=	-e 's,@PREFIX@,${PREFIX},g'
+SUBST_VARS.scala=	PREFIX
 SUBST_SED.scala+=	-e 's,@JAVA_HOME@,${PKG_JAVA_HOME},g'
-SUBST_SED.scala+=	-e 's,@SCALA_HOME@,${SCALA_HOME},g'
+SUBST_VARS.scala+=	SCALA_HOME
 
 PLIST_SUBST+=	DISTNAME=${DISTNAME}
 

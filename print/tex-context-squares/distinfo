@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.3 2026/02/17 10:59:25 markd Exp $
+
+BLAKE2s (context-squares.r77884.tar.xz) = 56c2ec46dcf4b4e0e356136dad8c3098da1e8b6892db9f4468eedc28fd9042ed
+SHA512 (context-squares.r77884.tar.xz) = f6520a239e3f7b4a2f19fb5aaf11525af86ab322023b359bbfb4dbfc6522f4719962d0fdab2c9e2e00719fa00ca1968bec4c8c1e301917d3dbb0b0d38d697cd6
+Size (context-squares.r77884.tar.xz) = 4020 bytes

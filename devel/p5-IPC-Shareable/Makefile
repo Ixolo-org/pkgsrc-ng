@@ -1,24 +1,24 @@
-# $NetBSD: Makefile,v 1.25 2016/06/08 19:23:05 wiz Exp $
+# $NetBSD: Makefile,v 1.39 2026/07/16 19:02:40 wiz Exp $
 
-DISTNAME=	IPC-Shareable-0.61
+DISTNAME=	IPC-Shareable-1.13
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	2
+PKGREVISION=	3
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=IPC/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/IPC-Shareable/
+HOMEPAGE=	https://metacpan.org/release/IPC-Shareable
 COMMENT=	Tie a variable to shared memory
 LICENSE=	gnu-gpl-v2
 
-#DEPENDS+=	p5-Storable>=1.0.14:../../devel/p5-Storable
+DEPENDS+=	p5-String-CRC32>=0:../../textproc/p5-String-CRC32
 
 PERL5_PACKLIST=		auto/IPC/Shareable/.packlist
 
 .include "../../mk/bsd.prefs.mk"
 
 .if ${OPSYS} == "NetBSD"
-# The tests hang on NetBSD 3.0, both as unprivileged user and as root.
+# The tests hang on NetBSD 9.2, both as unprivileged user and as root.
 # The last words are:
 #
 # t/25ipc.......Could not create semaphore set: No space left on device

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.8 2025/01/06 08:28:47 adam Exp $
+
+BLAKE2s (gitdb-4.0.12.tar.gz) = 536ee066f62990011cd761f22b600bd692c0bef4d295f6576f0c2b42308761d1
+SHA512 (gitdb-4.0.12.tar.gz) = 10891c05dd238094b6b62ff0346529af98c1110eabc3c26992afb6cd767b938291a1e1ff6dc2c33423cbcf11c0a8daf0718232a20522c06a40fb5113a64a7b6a
+Size (gitdb-4.0.12.tar.gz) = 394684 bytes

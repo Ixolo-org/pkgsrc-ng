@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2016/06/16 03:54:43 markd Exp $
+$NetBSD: distinfo,v 1.26 2026/04/03 00:43:21 markd Exp $
 
-SHA1 (tex-l3experimental-41163/l3experimental.tar.xz) = cca262efb9bf204a121840674cd863c2c08d3447
-RMD160 (tex-l3experimental-41163/l3experimental.tar.xz) = 5dc12dbd069ca5d55fdc6e857e0e91a8f5db0086
-SHA512 (tex-l3experimental-41163/l3experimental.tar.xz) = fcfe3d49ecd00a93795d571913559cdebb06a5fc592046de7b0aac2cc85c958e2a6e12be4b10a0f03ba6ace239d22ed57abfac8e7db54375f54d5e777999ae38
-Size (tex-l3experimental-41163/l3experimental.tar.xz) = 36980 bytes
+BLAKE2s (l3experimental.r78549.tar.xz) = 63935608251e394745b7a60d1142b71b1a2957e513d3d28bb7153ff03ec9ee0c
+SHA512 (l3experimental.r78549.tar.xz) = 20816253d47d498cb99428cf6c5d9572ac24dd3ee8a34ce110ff0b3ee567e62a2daba2084fc381eb17dcf86070c4d09b90122092c7e7c7872bbc8b4776207e3c
+Size (l3experimental.r78549.tar.xz) = 10204 bytes

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.12 2015/11/03 01:20:22 agc Exp $
+$NetBSD: distinfo,v 1.16 2024/07/29 11:52:36 wen Exp $
 
-SHA1 (POE-Component-IRC-6.88.tar.gz) = fa4b8b1d4170fe14ea441c50dec1f77639e396b8
-RMD160 (POE-Component-IRC-6.88.tar.gz) = c6f936c4b0acc1ca923b7429f918c12160d22060
-SHA512 (POE-Component-IRC-6.88.tar.gz) = fbb036e494ce9ac4637746b4cddd453ee775799b7163eb1ad2f4dc4b476c8963b204266377b6603750fe64b1781d785e4ceca8ebce920e27399e8576035696d8
-Size (POE-Component-IRC-6.88.tar.gz) = 394374 bytes
+BLAKE2s (POE-Component-IRC-6.93.tar.gz) = 76729ea4cf2286e42fdc1216fb9c7ce74d99e1c8d76c2dd05ca2bc88bc2a40cd
+SHA512 (POE-Component-IRC-6.93.tar.gz) = 334535cb4f02c63fbc8b457b9e5c6d8cb96ef0ac159ac6f810d7cda337f55a729b73115a65dfca11c44ca286d355667500b021cd5408943a1afd2d325ece7be0
+Size (POE-Component-IRC-6.93.tar.gz) = 377897 bytes

@@ -1,24 +1,25 @@
-# $NetBSD: Makefile,v 1.15 2016/06/08 19:25:07 wiz Exp $
+# $NetBSD: Makefile,v 1.47 2026/07/26 17:52:28 wiz Exp $
 
-DISTNAME=	HTTP-Message-6.11
+DISTNAME=	HTTP-Message-7.04
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	1
 CATEGORIES=	www perl5
-MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=HTTP/}
+MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/O/OA/OALDERS/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/HTTP-Message/
+HOMEPAGE=	https://metacpan.org/release/HTTP-Message
 COMMENT=	Construct HTTP style messages
 LICENSE=	${PERL5_LICENSE}
 
-CONFLICTS+=	p5-libwww<6.00
-
+DEPENDS+=	p5-Clone>=0.46:../../devel/p5-Clone
 DEPENDS+=	p5-URI-[0-9]*:../../www/p5-URI
-DEPENDS+=	p5-HTML-Parser>=3.33:../../www/p5-HTML-Parser
 DEPENDS+=	p5-HTTP-Date>=6:../../www/p5-HTTP-Date
 DEPENDS+=	p5-Encode-Locale>=1.02:../../textproc/p5-Encode-Locale
 DEPENDS+=	p5-LWP-MediaTypes>=6.01:../../www/p5-LWP-MediaTypes
 DEPENDS+=	p5-IO-HTML-[0-9]*:../../devel/p5-IO-HTML
+TEST_DEPENDS+=	p5-Try-Tiny-[0-9]*:../../devel/p5-Try-Tiny
+TEST_DEPENDS+=	p5-Test-Needs-[0-9]*:../../devel/p5-Test-Needs
+
+CONFLICTS+=	p5-libwww<6.00
 
 PERL5_PACKLIST=		auto/HTTP/Message/.packlist
 

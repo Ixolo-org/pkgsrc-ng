@@ -1,4 +1,4 @@
-/* $NetBSD: pbuild.h,v 1.7 2015/11/03 19:06:47 joerg Exp $ */
+/* $NetBSD: pbuild.h,v 1.10 2023/02/12 21:17:24 joerg Exp $ */
 
 /*-
  * Copyright (c) 2007 Joerg Sonnenberger <joerg@NetBSD.org>.
@@ -96,6 +96,8 @@ struct build_job {
 
 	enum job_state state;
 	int pkg_depth;
+	long long pkg_weighted_depth;
+	long long pkg_weight;
 
 	/**
 	 * The number of direct dependencies that must be built before
@@ -106,9 +108,8 @@ struct build_job {
 	/** The packages that depend on this package. */
 	SLIST_HEAD(, dependency_list) depending_pkgs;
 
-	TAILQ_ENTRY(build_job) build_link;
+	size_t buildable_index;
 	SLIST_ENTRY(build_job) hash_link;
-	SLIST_ENTRY(build_job) depth_tree_link;
 };
 
 extern int		 verbosity;

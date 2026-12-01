@@ -1,20 +1,19 @@
-# $NetBSD: Makefile,v 1.77 2016/03/27 22:53:39 jperkin Exp $
+# $NetBSD: Makefile,v 1.91 2026/01/16 09:43:15 mrg Exp $
 
 DISTNAME=		ircii-${VERS}
 PKGNAME=		ircII-${VERS}
-PKGREVISION=		1
 CATEGORIES=		chat
 MASTER_SITES=		http://ircii.warped.com/
 EXTRACT_SUFX=		.tar.bz2
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.eterna.com.au/ircii/
+HOMEPAGE=		http://www.eterna23.net/ircii/
 COMMENT=		'Internet Relay Chat' and 'Internet Citizens Band' Client
 LICENSE=		modified-bsd
 
 CONFLICTS=		blackened-[0-9]*
 
-VERS=			20151120
+VERS=		20260115
 PLIST_SUBST+=	VERS=${VERS:Q}
 
 .include "../../mk/bsd.prefs.mk"
@@ -45,8 +44,6 @@ CONFIGURE_ENV+=		${IRCII_CONFIGURE_ENV}
 
 LDFLAGS.SunOS+=	-lsocket -lnsl
 LDFLAGS+=	${BUILDLINK_LDADD.iconv}
-
-CONFIGURE_ARGS.Interix+=	--with-non-blocking=none
 
 # Optionally install compressed help files if MANZ is defined.
 .if defined(MANZ)

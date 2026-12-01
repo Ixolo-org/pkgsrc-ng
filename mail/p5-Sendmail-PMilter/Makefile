@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.20 2016/06/08 19:24:00 wiz Exp $
+# $NetBSD: Makefile,v 1.35 2026/08/19 03:16:59 wen Exp $
 #
 
-DISTNAME=	Sendmail-PMilter-1.00
+DISTNAME=	Sendmail-PMilter-1.28
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	4
 CATEGORIES=	mail perl5
-MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/A/AV/AVAR/}
+MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/G/GW/GWHAYWOOD/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Sendmail-PMilter
+HOMEPAGE=	https://metacpan.org/release/Sendmail-PMilter
 COMMENT=	Pure-Perl Milter protocol API
 
 # Though it doesn't exist yet, just in case:

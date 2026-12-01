@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2022/11/15 10:01:56 adam Exp $
+
+BLAKE2s (pytest-trio-0.8.0.tar.gz) = 783c6bdb1fe108df2350702227d2a2c75a73828244163cff1dd003d4bdf53ad9
+SHA512 (pytest-trio-0.8.0.tar.gz) = 79141021633b7b2d8a840d7eaf6a3447bccd59d1bd4909e7feba88a9ae8244376f281b64fde4333b5a575957e3f73028e389a9abf0d19a35417f15c47eeccd05
+Size (pytest-trio-0.8.0.tar.gz) = 46525 bytes

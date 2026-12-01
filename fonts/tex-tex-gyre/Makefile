@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.3 2015/05/06 09:33:38 wiz Exp $
+# $NetBSD: Makefile,v 1.9 2023/01/12 10:50:50 markd Exp $
 
 DISTNAME=	tex-gyre
-PKGNAME=	tex-${DISTNAME}-2.004
-PKGREVISION=	1
-TEXLIVE_REV=	18651
+PKGNAME=	tex-${DISTNAME}-2.501
+PKGREVISION=	3
+TEXLIVE_REV=	48058
 
 MAINTAINER=	minskim@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/tex-gyre
+HOMEPAGE=	https://ctan.org/pkg/tex-gyre
 COMMENT=	TeX Fonts extending freely available URW fonts
 LICENSE=	gfsl
 
@@ -22,5 +22,6 @@ TEX_MAP_FILES+=	qpl.map
 TEX_MAP_FILES+=	qtm.map
 TEX_MAP_FILES+=	qzc.map
 
+TEXLIVE_UNVERSIONED=	yes
 .include "../../print/texlive/package.mk"
 .include "../../mk/bsd.pkg.mk"

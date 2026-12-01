@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.14 2016/08/06 01:40:34 mef Exp $
+$NetBSD: distinfo,v 1.21 2021/10/26 11:17:32 nia Exp $
 
-SHA1 (Net-OpenSSH-0.73.tar.gz) = 0390940557d908820d021127e119b107020a09e7
-RMD160 (Net-OpenSSH-0.73.tar.gz) = 10209200ddc7bff0f33be6e7ab4b3e6b4c600a71
-SHA512 (Net-OpenSSH-0.73.tar.gz) = 754770b04d31b7b556ea547bbf8a6b1db36c81c32d40a561767d8f1f9305d18a3779d0592bf8f53e43e70e635a45ea4c3f1f4c7c79a9b259c7b786c441f3f888
-Size (Net-OpenSSH-0.73.tar.gz) = 72948 bytes
+BLAKE2s (Net-OpenSSH-0.80.tar.gz) = 8c2ebbb25039df761b414ba0d35c95491f7a2094fc098e7d14d0bc80c56c7495
+SHA512 (Net-OpenSSH-0.80.tar.gz) = 3b68b73b0d5ee5db2096e0ac3ec3c3f12b92ee1865217a81eff0378f416ffdaac252d4ae4de601da7cd4a771bbab6a4768be4cafa0eaa2ff93b31a3cf824875d
+Size (Net-OpenSSH-0.80.tar.gz) = 76893 bytes

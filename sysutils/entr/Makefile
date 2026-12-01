@@ -1,30 +1,25 @@
-# $NetBSD: Makefile,v 1.4 2016/06/05 13:50:21 mef Exp $
-#
+# $NetBSD: Makefile,v 1.30 2026/06/09 17:55:14 wiz Exp $
 
-DISTNAME=	entr-3.5
+DISTNAME=	entr-5.8
 CATEGORIES=	sysutils
-MASTER_SITES=	http://entrproject.org/code/
+MASTER_SITES=	https://eradman.com/entrproject/code/
 
-MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://entrproject.org/
+MAINTAINER=	leot@NetBSD.org
+HOMEPAGE=	https://eradman.com/entrproject/
 COMMENT=	Run arbitrary commands when files change
 LICENSE=	isc AND 2-clause-bsd
 
-WRKSRC=		${WRKDIR}/eradman-entr-697748046070
+MAKE_ENV+=	MANPREFIX="${PREFIX}/${PKGMANDIR}"
 
 .include "../../mk/bsd.prefs.mk"
 
-# Needs kqueue(2) or inotify(7)
-.if !empty(OPSYS:M*BSD) || ${OPSYS} == "Bitrig" || ${OPSYS} == "DragonFly"
-MAKE_FILE=	Makefile.bsd
-.elif ${OPSYS} == "Darwin"
-MAKE_FILE=	Makefile.macos
-.elif ${OPSYS} == "Linux"
-MAKE_FILE=	Makefile.linux
-.else
-NOT_FOR_PLATFORM=	${MACHINE_PLATFORM}
-.endif
+HAS_CONFIGURE=	yes
 
 TEST_TARGET=	test
+USE_TOOLS+=	bash:test
+CHECK_PORTABILITY_SKIP+=	system_test.sh
+.if ${PKGSRC_RUN_TEST:tl} == yes
+REPLACE_BASH+=	system_test.sh
+.endif
 
 .include "../../mk/bsd.pkg.mk"

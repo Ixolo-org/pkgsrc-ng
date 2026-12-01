@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2023/12/29 19:38:27 wiz Exp $
+
+BLAKE2s (xarchiver-0.5.4.22.tar.gz) = 08e146bec0c0e3984e8b9e869f53ef59a6ab082a3326eb930aed256f20fafe7b
+SHA512 (xarchiver-0.5.4.22.tar.gz) = e5c773fbe3d29d998e6aa10eca6cfda5a78defe8d4759d95c894b06f00c22900c8c5cca2ab39066904d19ec1c73fd7326ac16c09ca50c4520621e326f3717887
+Size (xarchiver-0.5.4.22.tar.gz) = 1125943 bytes

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/03 20:44:31 agc Exp $
+$NetBSD: distinfo,v 1.9 2026/02/08 06:40:36 wiz Exp $
 
-SHA1 (font-alias-1.0.3.tar.bz2) = 96b0aa38f88a54ef32ab85d3eef6f29b0437f70d
-RMD160 (font-alias-1.0.3.tar.bz2) = 8fe5576ba106f912f81b77468759935cc50a0b62
-SHA512 (font-alias-1.0.3.tar.bz2) = 05abfef4615722d8cf3f21ab1118494522553a75427140d9753b3d312f404735c20766ceacc1b53f9e783ea25ec8f2f6bdb8696525a4962afe29f524ed8b6552
-Size (font-alias-1.0.3.tar.bz2) = 102537 bytes
+BLAKE2s (font-alias-1.0.6.tar.xz) = ddd93ca14b3e361f7a9a24c2184441d77ab1873c0a2a1c2f2cce725611d20399
+SHA512 (font-alias-1.0.6.tar.xz) = a6c5441a1dab197799716c5b9940871c40731c21f2dcf7557b51a6ed090332157bb6f3f733e61a9aa5709c6065c7b9e988cf486b1a68a499c73fe0c6c3dee355
+Size (font-alias-1.0.6.tar.xz) = 100892 bytes

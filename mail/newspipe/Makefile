@@ -1,32 +1,33 @@
-# $NetBSD: Makefile,v 1.13 2014/05/17 16:10:46 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.29 2025/11/17 11:01:05 wiz Exp $
 
 DISTNAME=		newspipe.1.1.9
 PKGNAME=		${DISTNAME:S/./-/}
-PKGREVISION=		7
+PKGREVISION=		13
 CATEGORIES=		mail
 MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=newspipe/}
 EXTRACT_SUFX=		.zip
 
 MAINTAINER=		schmonz@NetBSD.org
-HOMEPAGE=		http://newspipe.sourceforge.net/
+HOMEPAGE=		https://newspipe.sourceforge.net/
 COMMENT=		Read RSS/Atom feeds as email messages
 
-DEPENDS+=		${PYPKGPREFIX}-expat-[0-9]*:../../textproc/py-expat
-DEPENDS+=		${PYPKGPREFIX}-feedparser-[0-9]*:../../textproc/py-feedparser
-DEPENDS+=		${PYPKGPREFIX}-html2text-[0-9]*:../../textproc/py-html2text
+DEPENDS+=		${PYPKGPREFIX}-feedparser<6.0.0:../../textproc/py-feedparser5
+DEPENDS+=		${PYPKGPREFIX}-html2text-[0-9]*:../../textproc/py-html2text-2019.8.11
 
 WRKSRC=			${WRKDIR}
 
-NO_BUILD=		yes
+PYTHON_27_ACCEPTED=	yes
+PYTHON_VERSIONS_ACCEPTED=	312 311 310 27
+
+NO_BUILD=	yes
 REPLACE_PYTHON=	*.py
 
 SUBST_CLASSES+=		bin
 SUBST_STAGE.bin=	do-configure
 SUBST_FILES.bin=	newspipe.py newspipe
-SUBST_SED.bin=		-e 's|@LOCALBASE@|${LOCALBASE}|g'
-SUBST_SED.bin+=		-e 's|@PREFIX@|${PREFIX}|g'
-SUBST_SED.bin+=		-e 's|@PYTHONBIN@|${PYTHONBIN}|g'
+SUBST_VARS.bin=		LOCALBASE
+SUBST_VARS.bin+=	PREFIX
+SUBST_VARS.bin+=	PYTHONBIN
 
 INSTALLATION_DIRS=	bin share/newspipe share/doc/newspipe
 INSTALLATION_DIRS+=	share/examples/newspipe
@@ -44,5 +45,6 @@ do-install:
 	${INSTALL_DATA} $${f} ${DESTDIR}${PREFIX}/share/examples/newspipe; \
 	done
 
+.include "../../lang/python/batteries-included.mk"
 .include "../../lang/python/application.mk"
 .include "../../mk/bsd.pkg.mk"

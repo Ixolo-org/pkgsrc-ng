@@ -1,7 +1,7 @@
-# $NetBSD: Makefile,v 1.38 2015/06/12 10:50:00 wiz Exp $
+# $NetBSD: Makefile,v 1.44 2026/02/10 08:14:13 wiz Exp $
 
 DISTNAME=	swig-1.3.38
-PKGREVISION=	1
+PKGREVISION=	4
 CATEGORIES=	devel
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=swig/}
 
@@ -10,13 +10,14 @@ MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=swig/}
 #
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.swig.org/
+HOMEPAGE=	https://www.swig.org/
 COMMENT=	Simplified Wrapper and Interface Generator (version 1)
 LICENSE=	2-clause-bsd
 
 CONFLICTS=		swig-build-[0-9]*
 
 CONFIGURE_ARGS+=	--with-swiglibdir=${PREFIX}/share/swig/1.3
+CONFIGURE_ARGS+=	--without-perl5
 BUILD_TARGET=		swig
 
 USE_TOOLS+=		gmake pax
@@ -27,6 +28,7 @@ USE_LIBTOOL=		YES
 INSTALLATION_DIRS+=	share/doc/swig share/examples/swig
 
 CHECK_INTERPRETER_SKIP+=	share/examples/swig/*
+CHECK_WRKREF_SKIP+=		share/examples/swig/*
 
 post-install:
 	cd ${WRKSRC}/Doc/Manual && \

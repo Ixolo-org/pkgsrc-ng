@@ -1,7 +1,6 @@
-$NetBSD: distinfo,v 1.12 2016/02/03 05:07:11 mef Exp $
+$NetBSD: distinfo,v 1.17 2021/10/26 10:16:36 nia Exp $
 
-SHA1 (File-LibMagic-1.15.tar.gz) = 943b75e2c2f6a4db10db164bb33817c971b81ea0
-RMD160 (File-LibMagic-1.15.tar.gz) = 405f93b616b39ca5bb1f350761fb8d4dad174083
-SHA512 (File-LibMagic-1.15.tar.gz) = bd6e2ac57bf7a4443ceab5143b9381805941600d436fe1b04364f9ab26f60a3a9d142576619135b3e4fa7449b2aa379960dbe24dd19c5fdaa379963a13490d5e
-Size (File-LibMagic-1.15.tar.gz) = 124847 bytes
-SHA1 (patch-aa) = 00442a756d3a5759df08a7cabc784257e0b671f0
+BLAKE2s (File-LibMagic-1.23.tar.gz) = 509ab7329f1b3ef89af6d9eaf7723a65047e7dfb69a7d2a7dd091d60c9b0767e
+SHA512 (File-LibMagic-1.23.tar.gz) = 894ff64051e607f3b788f52568221cae3a99b7386b534c62c33fccc46d1242d3e851970cd9063a1c1535732f76e2bc2111568a8e83b4ed6efecfedd8facc5cbd
+Size (File-LibMagic-1.23.tar.gz) = 167761 bytes
+SHA1 (patch-aa) = b1a9e14f7584126e1caf5d69d35b2b9e02d5806b

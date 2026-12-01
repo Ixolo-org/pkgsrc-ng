@@ -1,18 +1,17 @@
-# $NetBSD: Makefile,v 1.32 2016/03/05 11:27:50 jperkin Exp $
+# $NetBSD: Makefile,v 1.95 2026/09/06 11:02:56 markd Exp $
 
-DISTNAME=	analitza-${_KDE_VERSION}
-PKGREVISION=	5
+DISTNAME=	analitza-${KAPPSVER}
 CATEGORIES=	math
+
+HOMEPAGE=	https://edu.kde.org/
 COMMENT=	KDE library for mathematical features
+LICENSE=	gnu-lgpl-v2 AND gnu-gpl-v2 AND gnu-fdl-v1.2
 
-.include "../../meta-pkgs/kde4/Makefile.kde4"
+.include "../../meta-pkgs/kde/applications.mk"
 
-BROKEN_READLINE_DETECTION=	yes
-
-.include "../../meta-pkgs/kde4/kde4.mk"
-
-.include "../../devel/readline/buildlink3.mk"
-.include "../../devel/ncurses/buildlink3.mk"
-.include "../../x11/kdelibs4/buildlink3.mk"
-
+.include "../../devel/qt6-qttools/buildlink3.mk"
+.include "../../graphics/qt6-qtsvg/buildlink3.mk"
+.include "../../lang/qt6-qtdeclarative/buildlink3.mk"
+.include "../../math/eigen3/buildlink3.mk"
+.include "../../x11/qt6-qtbase/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

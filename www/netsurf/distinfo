@@ -1,9 +1,6 @@
-$NetBSD: distinfo,v 1.6 2016/04/18 20:58:24 leot Exp $
+$NetBSD: distinfo,v 1.22 2024/04/05 00:47:46 ktnb Exp $
 
-SHA1 (netsurf-all-3.5.tar.gz) = b1fddab35d910a534dcca3c9582125ad9db03e1a
-RMD160 (netsurf-all-3.5.tar.gz) = a7808cdb3b77357220598666ae033a566be76ad8
-SHA512 (netsurf-all-3.5.tar.gz) = a39eb8c11b394e4d5c1164da46d74f283f489057f70c192277d94e511a3716c86474a07a7c80ce602a53e41959f75e82312ad9f5cb365953c24445af4456e1ce
-Size (netsurf-all-3.5.tar.gz) = 7190734 bytes
-SHA1 (patch-netsurf_gtk_Makefile.defaults) = f6fe40057e54f0cb2eb3b0dfdc8dee8b1dd5df1b
-SHA1 (patch-netsurf_utils_config.h) = de48304e3484a883509ea3ad92658788f7869041
-SHA1 (patch-nsgenbind_src_Makefile) = 1798b84c28fbb9bbdaafe3f182fbd301f5438df1
+BLAKE2s (netsurf-all-3.11.tar.gz) = 30edd63603426365a8716355dc0f2f9f15811d039b74341381f694792395d78b
+SHA512 (netsurf-all-3.11.tar.gz) = f931687e08976ca336762587cc1ac75e45518be62b19d1d31aac3063b92b9666f8a022ff3a183e80c89404ba8ff33458b26521130e96943043085a42291ee283
+Size (netsurf-all-3.11.tar.gz) = 9080781 bytes
+SHA1 (patch-nsgenbind_src_Makefile) = 9024fe193c532fefec83b86a8cf85f1bcffb614e

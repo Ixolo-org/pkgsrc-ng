@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.10 2015/11/04 01:59:59 agc Exp $
+$NetBSD: distinfo,v 1.22 2026/07/08 22:19:44 wiz Exp $
 
-SHA1 (ack-2.14.tar.gz) = 4a9dcfa32b12f68cf34988a1cca9d3d96098ae57
-RMD160 (ack-2.14.tar.gz) = b82431b84fae2dcd8af38b9657825a9d78701bcd
-SHA512 (ack-2.14.tar.gz) = 64af6490947e4dcc9e9a28c28db5750df7bec4098e3e8a9d940be5f6b99fe0169c091d390480eb95cf7704f24c745bd6c93b8cfd8de7cab75c11c313184666b4
-Size (ack-2.14.tar.gz) = 222479 bytes
+BLAKE2s (ack-v3.10.0.tar.gz) = cbb1ce4e2b99d355a063963e1a978b091d5b9b01ba3cacb4e5b34e446ae948d6
+SHA512 (ack-v3.10.0.tar.gz) = a832180e33ecc83422e76830df6c3c093d58c7475f8fc783467a76b88691968757b09b7b5c5b0ea58a18f3e905cd83aa33a92267aa2206c0ba1b235f80724e49
+Size (ack-v3.10.0.tar.gz) = 280253 bytes

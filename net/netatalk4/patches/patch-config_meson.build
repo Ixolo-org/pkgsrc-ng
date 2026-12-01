@@ -1,0 +1,71 @@
+$NetBSD: patch-config_meson.build,v 1.5 2026/09/03 15:06:07 hauke Exp $
+
+Leave installation of config files to pkgsrc framework
+
+--- config/meson.build.orig	2026-07-16 12:01:12.000000000 +0000
++++ config/meson.build
+@@ -4,12 +4,6 @@ afp_conf = configure_file(
+     configuration: cdata,
+ )
+ 
+-if (fs.exists(pkgconfdir / 'afp.conf') and not get_option('with-overwrite'))
+-    message('will not replace existing', pkgconfdir / 'afp.conf')
+-else
+-    install_data(afp_conf, install_dir: pkgconfdir, install_tag: 'config')
+-endif
+-
+ if have_spotlight and use_spotlight_localsearch
+     subdir('dconf')
+ 
+@@ -18,15 +12,6 @@ if have_spotlight and use_spotlight_loca
+         output: 'dbus-session.conf',
+         configuration: cdata,
+     )
+-
+-    if (
+-        fs.exists(pkgconfdir / 'dbus-session.conf')
+-        and not get_option('with-overwrite')
+-    )
+-        message('will not replace existing', pkgconfdir / 'dbus-session.conf')
+-    else
+-        install_data(dbus_session_conf, install_dir: pkgconfdir, install_tag: 'config')
+-    endif
+ endif
+ 
+ static_conf_files = ['extmap.conf']
+@@ -50,20 +35,9 @@ if have_appletalk and have_cups and get_
+         input: 'pap.in',
+         output: 'pap',
+         configuration: cdata,
+-        install: true,
+-        install_dir: cups_libdir / 'cups/backend',
+-        install_tag: 'runtime',
+     )
+ endif
+ 
+-foreach file : static_conf_files
+-    if (fs.exists(pkgconfdir / file) and not get_option('with-overwrite'))
+-        message('will not replace existing', pkgconfdir / file)
+-    else
+-        install_data(file, install_dir: pkgconfdir, install_tag: 'config')
+-    endif
+-endforeach
+-
+ if (fs.exists('/etc/ld.so.conf.d') and get_option('with-ldsoconf'))
+     configure_file(
+         input: 'libatalk.conf.in',
+@@ -75,14 +49,6 @@ if (fs.exists('/etc/ld.so.conf.d') and g
+     )
+ endif
+ 
+-if get_option('with-statedir-creation')
+-    install_data(
+-        'README',
+-        install_dir: localstatedir / 'netatalk/CNID',
+-        install_tag: 'doc',
+-    )
+-endif
+-
+ if have_pam
+     subdir('pam')
+ endif

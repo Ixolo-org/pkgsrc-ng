@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.1 2015/07/06 04:31:27 rodent Exp $
+# $NetBSD: Makefile,v 1.4 2024/11/29 14:51:36 taca Exp $
 #
 
 THEME_NAME=	red-andy
 DISTNAME=	${THEME_NAME}_1.00
-PKGNAME=	${RUBY_PKGPREFIX}-redmine-${DISTNAME:S/_/-theme-/1}
+PKGNAME=	${RUBY_PKGPREFIX}-redmine${RM_VER}-${DISTNAME:S/_/-theme-/1}
 MASTER_SITES=	http://projects.andriylesyuk.com/attachments/download/581/
 EXTRACT_SUFX=	.tar.bz2
 
-MAINTAINER=	rodent@NetBSD.org
-HOMEPAGE=	http://blog.andriylesyuk.com/${THEME_NAME}-1-00-the-first-responsive-theme-for-redmine/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	http://projects.andriylesyuk.com/project/redmine/themes/red-andy
 COMMENT=	First responsive theme for Redmine
 LICENSE=	gnu-gpl-v2
 
@@ -16,7 +16,7 @@ WRKSRC=		${WRKDIR}/${THEME_NAME}
 
 .include "../../meta-pkgs/ruby-redmine-themes/Makefile.common"
 
-REDANDY_DIR=		${REDMINE_THEMEDIR}/${THEME_NAME}
+REDANDY_DIR=		${RM_THEMEDIR}/${THEME_NAME}
 
 INSTALLATION_DIRS+=	${REDANDY_DIR}/images/mobile ${REDANDY_DIR}/javascripts
 INSTALLATION_DIRS+=	${REDANDY_DIR}/stylesheets

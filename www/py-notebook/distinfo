@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.33 2026/09/03 10:08:26 adam Exp $
+
+BLAKE2s (notebook-7.6.2.tar.gz) = 13e23a4da12ba4f6e2699a16fd792da1ea9608ff913c5b5b89993c89f879e88f
+SHA512 (notebook-7.6.2.tar.gz) = 3dddba68f5f46577f19320f58ebc8daa0ad19dd6456af77e06b3c5f139586537f55706a5da0849210f52fc19e21ae3b27e4b0ba594a1e5820febc9d5241a9fe2
+Size (notebook-7.6.2.tar.gz) = 5500147 bytes

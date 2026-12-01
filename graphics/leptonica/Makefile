@@ -1,29 +1,28 @@
-# $NetBSD: Makefile,v 1.6 2016/03/17 12:44:58 fhajny Exp $
+# $NetBSD: Makefile,v 1.34 2025/12/25 16:19:33 adam Exp $
 
-DISTNAME=	leptonica-1.73
+DISTNAME=	leptonica-1.87.0
 CATEGORIES=	graphics
-MASTER_SITES=	http://www.leptonica.org/source/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=danbloomberg/}
+GITHUB_RELEASE=	${PKGVERSION_NOREV}
 
 MAINTAINER=	adam@NetBSD.org
 HOMEPAGE=	http://www.leptonica.org/
 COMMENT=	Software for image processing and image analysis applications
 LICENSE=	2-clause-bsd
 
+USE_CC_FEATURES=	c11
 USE_LANGUAGES=		c c++
-USE_LIBTOOL=		yes
-GNU_CONFIGURE=		yes
+USE_TOOLS+=		pkg-config
+CMAKE_CONFIGURE_ARGS+=	-DBUILD_PROG=ON
+CMAKE_CONFIGURE_ARGS+=	-DBUILD_SHARED_LIBS=ON
 
-.include "../../mk/bsd.prefs.mk"
+# Silence console messages
+CPPFLAGS+=		-DNO_CONSOLE_IO=1
 
-# The presence of fmemopen() assumes open_memstream() is also available,
-# which is wrong on platforms other than Linux.
-.if ${OPSYS} != "Linux"
-CONFIGURE_ENV+=		ac_cv_func_fmemopen=no
-.endif
-
-# Pass a SunOS that the build relies on
 CPPFLAGS.SunOS+=	-D__SOLARIS__=1
+LDFLAGS.SunOS+=		-lm
 
+.include "../../devel/cmake/build.mk"
 .include "../../graphics/giflib/buildlink3.mk"
 .include "../../graphics/libwebp/buildlink3.mk"
 .include "../../graphics/openjpeg/buildlink3.mk"

@@ -1,10 +1,11 @@
-# $NetBSD: Makefile,v 1.2 2015/04/25 05:11:25 markd Exp $
+# $NetBSD: Makefile,v 1.6 2020/05/05 12:01:05 markd Exp $
 
 DISTNAME=	tocloft.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-2.3f
-TEXLIVE_REV=	30209
+PKGNAME=	tex-${DISTNAME:S/./-/}-2.3j
+TEXLIVE_REV=	53364
 
 MAINTAINER=	minskim@NetBSD.org
+HOMEPAGE=	https://ctan.org/pkg/tocloft
 COMMENT=	Documentation for tex-tocloft
 LICENSE=	lppl-1.3c
 

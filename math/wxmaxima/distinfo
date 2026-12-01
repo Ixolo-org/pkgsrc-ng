@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 23:33:45 agc Exp $
+$NetBSD: distinfo,v 1.6 2023/12/26 11:43:05 wiz Exp $
 
-SHA1 (wxmaxima-14.09.0.tar.gz) = b8dad346edc820b0c3744219fa55561ad084cdda
-RMD160 (wxmaxima-14.09.0.tar.gz) = 5d54f45deacb7dd9c471055d7d2c3fc66ad54f34
-SHA512 (wxmaxima-14.09.0.tar.gz) = 0543ae4e230a927fa400f0db67cc98593f48552e4ab92b8826ffcced01ab27b459da36d31e66c05fe1fbf981378a25fd99916b7bc54ea2b78af0bc94d8a153a4
-Size (wxmaxima-14.09.0.tar.gz) = 1703308 bytes
+BLAKE2s (wxmaxima-23.12.0.tar.gz) = 8dc5b1d6c6af491a730b3d492fd03447a7a7127d03ecf3ae4f58be68f7d53371
+SHA512 (wxmaxima-23.12.0.tar.gz) = f0b8f17cd9e367fbd95dd9304926742b05ab6d04da07aed54b183d5fa97a5d0054481626182874daf54011bd3f2d3f4b467b1daf600d003976483331578eed89
+Size (wxmaxima-23.12.0.tar.gz) = 16491009 bytes

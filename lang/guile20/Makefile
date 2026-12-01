@@ -1,34 +1,40 @@
-# $NetBSD: Makefile,v 1.7 2016/09/28 09:04:41 jperkin Exp $
+# $NetBSD: Makefile,v 1.21 2024/03/01 06:34:45 kim Exp $
 
-DISTNAME=	guile-2.0.12
+DISTNAME=	guile-2.0.14
 PKGNAME=	${DISTNAME:S/guile/guile20/}
-PKGREVISION=	2
+PKGREVISION=	6
 CATEGORIES=	lang
-MASTER_SITES=	ftp://ftp.gnu.org/gnu/guile/
+MASTER_SITES=	${MASTER_SITE_GNU:=guile/}
 
 MAINTAINER=	root@zta.lk
 HOMEPAGE=	https://www.gnu.org/software/guile/
-COMMENT=	Official extension language for the GNU operating system
+COMMENT=	Official extension language for the GNU operating system (2.0 branch)
 LICENSE=	gnu-lgpl-v3
 
-# Currently, 2.0 is primary.
-#GUILE_PREFIX=	${PREFIX}/guile/2.0
-GUILE_PREFIX=	${PREFIX}
+# Currently, all versions are namespaced.
+GUILE_SUBDIR=	guile/2.0
+#GUILE_SUBDIR=	# empty
 
 # guile does not like the --build and --host triplets on NetBSD
-HAS_CONFIGURE=	yes
+HAS_CONFIGURE=		yes
 CONFIGURE_ARGS+=	--disable-shared
 # not until boehm-gc is threaded
 CONFIGURE_ARGS+=	--without-threads
-CONFIGURE_ARGS+=	--prefix=${GUILE_PREFIX}
-CONFIGURE_ARGS+=	--mandir=${GUILE_PREFIX}/${PKGMANDIR}
-CONFIGURE_ARGS+=	--infodir=${GUILE_PREFIX}/${PKGINFODIR}
-
 CONFIGURE_ARGS+=	SHELL=${CONFIG_SHELL}
 
-# When GUILE_PREFIX is non-default, these must be enabled.
-#BUILDLINK_PASSTHRU_DIRS+=	${GUILE_PREFIX}
-#LDFLAGS+=			${COMPILER_RPATH_FLAG}${GUILE_PREFIX}/lib
+.if !empty(GUILE_SUBDIR)
+# Installation prefix is non-default.
+GUILE_PREFIX=			${PREFIX}/${GUILE_SUBDIR}
+CONFIGURE_ARGS+=		--prefix=${GUILE_PREFIX:Q}
+CONFIGURE_ARGS+=		--infodir=${GUILE_PREFIX:Q}/info
+CONFIGURE_ARGS+=		--mandir=${GUILE_PREFIX:Q}/man
+BUILDLINK_PASSTHRU_DIRS+=	${GUILE_PREFIX}
+LDFLAGS+=			${COMPILER_RPATH_FLAG}${GUILE_PREFIX}/lib
+.else
+CONFIGURE_ARGS+=		--prefix=${PREFIX}
+CONFIGURE_ARGS+=		--infodir=${PREFIX}/${PKGINFODIR}
+CONFIGURE_ARGS+=		--mandir=${PREFIX}/${PKGMANDIR}
+.endif
 
 INFO_FILES=	yes
 USE_LIBTOOL=	yes
@@ -50,7 +56,7 @@ SUBST_MESSAGE.tools=	Fixing path to pkg-config in installed file.
 
 OPSYSVARS+=		GUILE_LIBNAME
 GUILE_LIBNAME.Darwin=	a
-GUILE_LIBNAME.*=	so.22.8.0
+GUILE_LIBNAME.*=	so.22.8.1
 
 PLIST_SUBST+=		GUILE_LIBNAME=${GUILE_LIBNAME}
 PRINT_PLIST_AWK+=	{gsub(/${GUILE_LIBNAME}/, "$${GUILE_LIBNAME}");}

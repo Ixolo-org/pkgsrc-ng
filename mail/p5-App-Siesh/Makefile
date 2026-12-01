@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.12 2016/06/08 19:23:55 wiz Exp $
+# $NetBSD: Makefile,v 1.24 2026/07/16 19:04:00 wiz Exp $
 
 DISTNAME=	App-Siesh-0.21
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	6
+PKGREVISION=	16
 CATEGORIES=	mail perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=App/}
 #MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/M/MD/MDOM/}
 
 MAINTAINER=	dom@math.uni-bonn.de
-HOMEPAGE=	http://www.math.uni-bonn.de/people/dom/
+HOMEPAGE=	https://metacpan.org/release/MDOM/App-Siesh-0.21
 COMMENT=	Sieve Shell
 LICENSE=	${PERL5_LICENSE}
 
@@ -22,8 +22,8 @@ DEPENDS+=	p5-Term-ShellUI>=0.86:../../devel/p5-Term-ShellUI
 #DEPENDS+=	{perl>=5.10.1,p5-autodie-[0-9]*}:../../devel/p5-autodie
 #DEPENDS+=	{perl>=5.10.1,p5-parent-[0-9]*}:../../devel/p5-parent
 
-BUILD_DEPENDS+=	p5-IO-String-[0-9]*:../../devel/p5-IO-String
-BUILD_DEPENDS+=	p5-Test-Output-[0-9]*:../../devel/p5-Test-Output
+TOOL_DEPENDS+=	p5-IO-String-[0-9]*:../../devel/p5-IO-String
+TOOL_DEPENDS+=	p5-Test-Output-[0-9]*:../../devel/p5-Test-Output
 
 # recommends
 DEPENDS+=	p5-Authen-SASL-[0-9]*:../../security/p5-Authen-SASL

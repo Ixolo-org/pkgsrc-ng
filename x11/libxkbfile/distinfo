@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.7 2015/11/04 03:28:48 agc Exp $
+$NetBSD: distinfo,v 1.14 2026/01/26 00:07:49 wiz Exp $
 
-SHA1 (libxkbfile-1.0.9.tar.bz2) = d708d3415212febbc67d4d996d02d7e3218e13ad
-RMD160 (libxkbfile-1.0.9.tar.bz2) = b1fe8ac27b5d69640e0e76fa2b372b2746f2f7ed
-SHA512 (libxkbfile-1.0.9.tar.bz2) = 5fa268f10d7c4bd7b1e0c9f12adaa53d86b149f193d228fc620b3b81d360b37e4ede0192f5a0dc715bf830a57bd1388af01399fb33609413fc64623ee91cb8d1
-Size (libxkbfile-1.0.9.tar.bz2) = 348009 bytes
+BLAKE2s (libxkbfile-1.2.0.tar.xz) = 0fcc2cea571ab64301e7782e46cf98486ac9963e4b1404418b36fed47468715f
+SHA512 (libxkbfile-1.2.0.tar.xz) = 772035b6bc1d692e8141e095fc2a8cf2ba7daed1d7148def862103160e0d7706f46865367befbbe4c777e7311b224d2cd4474f399d747b122dd395deac3e7cb7
+Size (libxkbfile-1.2.0.tar.xz) = 57856 bytes

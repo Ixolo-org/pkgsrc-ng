@@ -1,8 +1,8 @@
-$NetBSD: distinfo,v 1.27 2016/09/13 10:25:22 adam Exp $
+$NetBSD: distinfo,v 1.51 2023/08/09 20:20:27 sjmulder Exp $
 
-SHA1 (help2man-1.47.4.tar.xz) = 5bc859694eb7b8f7196514bf42c449b7dd6cfc27
-RMD160 (help2man-1.47.4.tar.xz) = 9ab3e4bc03114a84458c919e1378795f3a2d0760
-SHA512 (help2man-1.47.4.tar.xz) = 3320890c4068086bff7a858653fb67ac80363f26772fb0bb702233052e2bcbe647e7b20b1a2246b1a0e026ba2aa8679e6baafe302d78c747da04e29c59b9bafd
-Size (help2man-1.47.4.tar.xz) = 189456 bytes
+BLAKE2s (help2man-1.49.3.tar.xz) = a1b13e5d9bae4ec8e13ef6d284181d3c1c6f19c76976c60b24e4bd90fbad9744
+SHA512 (help2man-1.49.3.tar.xz) = 5f19fad1e38b0572b63ed8bfd146b717fc22dff3a26641e8b5c8431df13da9574679d9a3407da62790db8a29286694ea1bfd751cba168f475302ad31cce845cf
+Size (help2man-1.49.3.tar.xz) = 228472 bytes
+SHA1 (patch-Makefile.in) = 3898cc3f3375d07bb0a3761cd41bf24134604da2
 SHA1 (patch-bindtextdomain.c) = 527f54db2b220bad60e80ed8959b9e9c20191cc7
-SHA1 (patch-help2man.PL) = 72b5a1cccbc832967a892ccf7e18d2cf44a21454
+SHA1 (patch-configure) = 88f34f1f9c82df8da0cafa14ecbea6061b100786

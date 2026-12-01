@@ -1,9 +1,8 @@
-$NetBSD: distinfo,v 1.6 2016/02/23 11:31:54 jperkin Exp $
+$NetBSD: distinfo,v 1.11 2022/10/24 14:14:14 wiz Exp $
 
-SHA1 (xdg-user-dirs-0.15.tar.gz) = 4e722682adcce33b4b9130b148bfbd9d49737814
-RMD160 (xdg-user-dirs-0.15.tar.gz) = 16a15a2283643139891570466dd3521542cbd2da
-SHA512 (xdg-user-dirs-0.15.tar.gz) = 2365003d4c116326357755dbeb462d5d7a4fd1391fe0b4ced5597db1017dff230676773aa8cd4bdd9dbb1bfb59c1c71d08ed860a047e0e9c2ab2487c814c7ca9
-Size (xdg-user-dirs-0.15.tar.gz) = 243747 bytes
-SHA1 (patch-ab) = 2a699ce58d526684c53c0e989b95de588908e324
-SHA1 (patch-ac) = 9a765ae9a9ee8065bed91f47a528a592c626daf7
+BLAKE2s (xdg-user-dirs-0.18.tar.gz) = c7d026a578ca65e35e7e156513b8fa50d09a13d3094c37d83dfdf2dbc7fdf61f
+SHA512 (xdg-user-dirs-0.18.tar.gz) = f523b2ba4f840a3c2a5730f72182fb5bb798187db769bfb7d36e9f780442813278a2c1bad656b4fb38428131241a51d07200a62b4d7b935d49a74be53f969716
+Size (xdg-user-dirs-0.18.tar.gz) = 273556 bytes
+SHA1 (patch-ab) = a68f8557afcedc2bbf947834eeef067ac78d21a7
+SHA1 (patch-ac) = 1bb7ee838a2e8c016f1b5988d51de153e61e9a04
 SHA1 (patch-xdg-user-dirs-update.c) = 303cd15575e34942ede3b5bc23cf76575e833ff9

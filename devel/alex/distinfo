@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.3 2016/09/06 14:43:14 fhajny Exp $
+$NetBSD: distinfo,v 1.15 2026/04/05 12:14:27 wiz Exp $
 
-SHA1 (alex-3.1.7.tar.gz) = c2c66eb9a4ba6c4c972b4efe0c9916cbd3eba29b
-RMD160 (alex-3.1.7.tar.gz) = f96a1970e649c5928c8e4450517fa721e8059e10
-SHA512 (alex-3.1.7.tar.gz) = 0c4e87011617d8f8ad7cdf32b91e3ecc65ad66ea378c8086de8cbeb7ae3b37df478fb834e3bc453e3448fcae9d03b19ce9844bba35ad66a3cdf6e912790fe0a1
-Size (alex-3.1.7.tar.gz) = 103624 bytes
+BLAKE2s (alex-3.5.4.2.tar.gz) = eb34185c3d5b57b1ec6b658fe07a64decec0be3f240623902a046ae6526e250b
+SHA512 (alex-3.5.4.2.tar.gz) = a70c2781b5635f32563b3fb0cdbcf18af82ee9cb091c1e2c4d931bf99285f85b0f28a16371b813bc37e566001e536ff83b90394e659bc5d67e924972d6cacf52
+Size (alex-3.5.4.2.tar.gz) = 94432 bytes

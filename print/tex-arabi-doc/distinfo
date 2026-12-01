@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/04 01:01:45 agc Exp $
+$NetBSD: distinfo,v 1.7 2021/10/26 11:12:27 nia Exp $
 
-SHA1 (tex-arabi-25095/arabi.doc.tar.xz) = f01dbf87ea2071d8869667dcc79dad1a142ecc0a
-RMD160 (tex-arabi-25095/arabi.doc.tar.xz) = 92e4a8446a068da3996527341374338cae286215
-SHA512 (tex-arabi-25095/arabi.doc.tar.xz) = 9d98cd93a6d0bf3da701ec48dc2e017abcc551bba66b5731f11c150a47510238dd0cacf4dd6207a14472e3cf41c6858d3f53a21ccb53a7123957535e80733935
-Size (tex-arabi-25095/arabi.doc.tar.xz) = 1967348 bytes
+BLAKE2s (tex-arabi-44662/arabi.doc.tar.xz) = 8cbc7234bf16fcfaeb494e5b6b3915f4d146a6ac4d34c9e73228c8f70a9386e3
+SHA512 (tex-arabi-44662/arabi.doc.tar.xz) = 64636badc1a931505f7be3834d7f6f97b315a730261b32ad5afcc112a3c52e91d9f5c281190730438457e4d1100d56b0daa087ce31e9267b249e4ebaf9318ae9
+Size (tex-arabi-44662/arabi.doc.tar.xz) = 1967376 bytes

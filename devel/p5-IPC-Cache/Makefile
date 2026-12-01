@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.5 2016/06/08 19:23:04 wiz Exp $
+# $NetBSD: Makefile,v 1.18 2026/07/16 19:02:39 wiz Exp $
 
 DISTNAME=	IPC-Cache-0.02
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	4
-CATEGORIES=	devel
+PKGREVISION=	14
+CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=IPC/}
 
-MAINTAINER=	rodent@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/~dclinton/IPC-Cache-0.02/Cache.pm
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://metacpan.org/release/IPC-Cache
 COMMENT=	Perl module that implements an object storage space
 LICENSE=	gnu-gpl-v1
 

@@ -1,0 +1,8 @@
+@comment $NetBSD: PLIST,v 1.2 2024/05/05 20:03:56 wiz Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/http_ece/__init__.py
+${PYSITELIB}/http_ece/__init__.pyc
+${PYSITELIB}/http_ece/__init__.pyo

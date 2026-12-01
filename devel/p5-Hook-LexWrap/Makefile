@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.19 2016/06/08 19:23:02 wiz Exp $
+# $NetBSD: Makefile,v 1.31 2026/07/16 19:02:36 wiz Exp $
 #
 
-DISTNAME=	Hook-LexWrap-0.25
+DISTNAME=	Hook-LexWrap-0.26
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	2
+PKGREVISION=	10
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Hook/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Hook-LexWrap/
+HOMEPAGE=	https://metacpan.org/release/Hook-LexWrap
 COMMENT=	Perl5 module providing lexically scoped subroutine wrappers
 LICENSE=	${PERL5_LICENSE}
 

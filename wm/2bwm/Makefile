@@ -1,15 +1,17 @@
-# $NetBSD: Makefile,v 1.1 2015/06/04 19:26:55 youri Exp $
+# $NetBSD: Makefile,v 1.7 2026/09/06 14:06:49 pin Exp $
 
-DISTNAME=	2bwm-20150526
+DISTNAME=	2bwm-0.4
 CATEGORIES=	wm
 MASTER_SITES=	${MASTER_SITE_GITHUB:=venam/}
-GITHUB_PROJECT=	2bwm
-GITHUB_TAG=	dfb0cd1b77ce15e52e3fb9dd4eea653b0959e799
+GITHUB_TAG=	v${PKGVERSION_NOREV}
 
 MAINTAINER=	youri@NetBSD.org
-HOMEPAGE=	http://github.com/venam/2bwm
+HOMEPAGE=	https://github.com/venam/2bwm
 COMMENT=	Fast floating WM written over the XCB library and derived from mcwm
 LICENSE=	isc
+
+# error: 'for' loop initial declarations are only allowed in C99 mode
+FORCE_C_STD=	gnu99
 
 SUBST_CLASSES+=		makefile
 SUBST_STAGE.makefile=	pre-build
@@ -22,4 +24,5 @@ SUBST_SED.makefile+=	-e 's,share/man,${PKGMANDIR},g'
 .include "../../x11/xcb-util-wm/buildlink3.mk"
 .include "../../x11/xcb-util-keysyms/buildlink3.mk"
 .include "../../x11/xcb-util/buildlink3.mk"
+.include "../../x11/xcb-util-xrm/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

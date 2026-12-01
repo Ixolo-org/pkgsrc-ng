@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2026/02/07 00:41:46 gdt Exp $
+
+BLAKE2s (mqtree-1.0.19.tar.gz) = 2bf1caeab8178ea2514da1543b0e84c138c642c243078c591ee6d31230ffb77d
+SHA512 (mqtree-1.0.19.tar.gz) = 73d013cd49fe91f4f92f47b6fc1f47700fb5cc30b1620b01f8dc231dd5249867ddeacfd2190c262c0efd3b2cd1859e9c4cb0729d850cb9f407e8a6d01ab4f9d1
+Size (mqtree-1.0.19.tar.gz) = 265562 bytes

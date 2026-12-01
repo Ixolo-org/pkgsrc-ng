@@ -1,18 +1,17 @@
-# $NetBSD: Makefile,v 1.2 2016/08/03 10:23:24 adam Exp $
+# $NetBSD: Makefile,v 1.54 2026/09/02 19:04:33 wiz Exp $
 
-PKGREVISION= 1
+PKGREVISION= 36
 .include "../../meta-pkgs/mate/Makefile.common"
 
-DISTNAME=	mate-system-monitor-${MATE_VERSION}
+DISTNAME=	mate-system-monitor-1.22.2
 CATEGORIES=	sysutils
 
 COMMENT=	MATE system monitor
 
-TOOL_DEPENDS+=	itstool-[0-9]*:../../textproc/itstool
+USE_TOOLS+=	intltool
 TOOL_DEPENDS+=	libxml2-[0-9]*:../../textproc/libxml2 # for xmllint
 
-USE_LANGUAGES=	c c++
-CXXFLAGS+=	-std=c++11
+USE_LANGUAGES=	c c++11
 
 .include "../../devel/glib2/schemas.mk"
 
@@ -24,6 +23,5 @@ CXXFLAGS+=	-std=c++11
 .include "../../sysutils/libgtop/buildlink3.mk"
 .include "../../sysutils/dbus-glib/buildlink3.mk"
 .include "../../textproc/libxml2/buildlink3.mk"
-.include "../../x11/gtk3/buildlink3.mk"
 .include "../../x11/gtkmm3/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,24 +1,26 @@
-# $NetBSD: Makefile,v 1.16 2016/07/03 10:16:36 jaapb Exp $
+# $NetBSD: Makefile,v 1.31 2026/03/01 12:38:18 gdt Exp $
 #
 
+VERSION=	1.11
+GITHUB_PROJECT=	camlzip
+GITHUB_TAG=	rel${VERSION:S/.//}
+DISTNAME=	${GITHUB_PROJECT}-${VERSION}
 PKGNAME=	ocaml-zip-${VERSION}
-DISTNAME=	camlzip-${VERSION}
-VERSION=	1.06
-PKGREVISION=	1
+PKGREVISION=	2
 CATEGORIES=	archivers
-MASTER_SITES=	http://forge.ocamlcore.org/frs/download.php/1616/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=xavierleroy/}
 LICENSE=	gnu-lgpl-v2.1
 
-MAINTAINER=	jaapb@NetBSD.org
-HOMEPAGE=	http://forge.ocamlcore.org/projects/camlzip/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://github.com/xavierleroy/camlzip
 COMMENT=	OCaml library to manipulate ZIP/GZIP/JAR archives
 
-BUILD_TARGET=	all
-INSTALL_TARGET=	install-findlib
-USE_TOOLS+=	gmake
+BUILD_TARGET=		all
+INSTALL_TARGET=		install-findlib
+USE_TOOLS+=		gmake
 OCAML_USE_FINDLIB=	yes
 
-.include "../../mk/ocaml.mk"
+.include "../../lang/ocaml/ocaml.mk"
 
 .if ${OCAML_USE_OPT_COMPILER} == "yes"
 BUILD_TARGET+=	allopt

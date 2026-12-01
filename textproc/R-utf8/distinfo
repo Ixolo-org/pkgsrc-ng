@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2025/01/04 00:47:31 mef Exp $
+
+BLAKE2s (R/utf8_1.2.4.tar.gz) = 5e61d106dfa98be1265ae283cc1bfb8851b53c5951f3a3ed8d7939d189a46b46
+SHA512 (R/utf8_1.2.4.tar.gz) = e4cde56f89dedb46a80e823d28cb01e6eb64eb1883b1f020035dd1b8091e57a7ef77709ff51ce5fd6802064e9dc4ac3d4287f52b7f6104021a875e78698f2ba9
+Size (R/utf8_1.2.4.tar.gz) = 241081 bytes

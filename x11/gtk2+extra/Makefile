@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.32 2016/08/03 10:22:21 adam Exp $
+# $NetBSD: Makefile,v 1.60 2026/09/02 19:05:08 wiz Exp $
 #
 
 DISTNAME=	gtk+extra-2.1.2
 PKGNAME=	${DISTNAME:S/gtk/gtk2/}
-PKGREVISION=	21
+PKGREVISION=	46
 CATEGORIES=	x11
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=gtkextra/}
 
 MAINTAINER=	bouyer@NetBSD.org
-HOMEPAGE=	http://gtkextra.sourceforge.net/
+HOMEPAGE=	https://gtkextra.sourceforge.net/
 COMMENT=	Useful set of GTK+ widgets for creating GUIs
 
 USE_TOOLS+=		gmake pkg-config

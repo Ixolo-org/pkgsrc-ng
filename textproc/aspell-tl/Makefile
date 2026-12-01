@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.1 2013/04/13 12:03:06 rodent Exp $
+# $NetBSD: Makefile,v 1.3 2019/07/06 19:12:48 nia Exp $
 #
 
 DISTNAME=	aspell5-tl-0.02-1
@@ -7,8 +7,8 @@ CATEGORIES=	textproc
 MASTER_SITES=	${MASTER_SITE_GNU:=aspell/dict/tl/}
 EXTRACT_SUFX=	.tar.bz2
 
-MAINTAINER=	rodent@NetBSD.org
-HOMEPAGE=	http://borel.slu.edu/crubadan/index.html
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	http://aspell.net/
 COMMENT=	Tagalog language support for aspell
 LICENSE=	gnu-gpl-v2
 

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/11/03 20:56:55 agc Exp $
+$NetBSD: distinfo,v 1.17 2026/09/06 11:02:47 markd Exp $
 
-SHA1 (kfourinline-4.14.3.tar.xz) = 70cecb2c6cd8499a8d30487434a0146585c4919c
-RMD160 (kfourinline-4.14.3.tar.xz) = 1dde1dd459a440743b8b83afe3d5aee04df3c835
-SHA512 (kfourinline-4.14.3.tar.xz) = e6b3981c5a2aaeeb9a72e3c20a76e8cfe1fe58cfda0178c3440ea319b9d83be5b47012a8245d325d4b7a4bb46d404f055325c4136c9c421db702a0509d4dcd57
-Size (kfourinline-4.14.3.tar.xz) = 282276 bytes
+BLAKE2s (kfourinline-26.08.0.tar.xz) = 762dc8358a15e5a1aadabcc63b01ce28860ef3485251b1fde213928958bc24d3
+SHA512 (kfourinline-26.08.0.tar.xz) = e0db97207c5fe479fcadc921aebcd5399c20ba4fa936dfb96dfd042b6b5eafd428cbfdc32a6e964a57c3192da64bad36fce1d8a2ceff570d8b51ed03ff0b3cbf
+Size (kfourinline-26.08.0.tar.xz) = 747332 bytes

@@ -1,6 +1,6 @@
-# $NetBSD: Makefile,v 1.8 2015/02/28 23:43:01 joerg Exp $
+# $NetBSD: Makefile,v 1.13 2025/08/11 08:51:35 wiz Exp $
 
-PKGREVISION=		1
+PKGREVISION=		2
 
 .include "Makefile.common"
 
@@ -9,13 +9,16 @@ COMMENT=		Fast Artificial Neural Network
 LICENSE=		gnu-lgpl-v2.1
 
 USE_TOOLS+=		cmake
-USE_CMAKE=		yes
 
-USE_LANGUAGES+=		c99
+USE_LANGUAGES+=	c
 # Perhaps not, but cmake complains
-USE_LANGUAGES+=		 c++
+USE_LANGUAGES+=	c++
 
-USE_TOOLS+=		pkg-config
-PKGCONFIG_OVERRIDE+=	fann.pc.in
+USE_CC_FEATURES+=	c99
 
+PKGCONFIG_OVERRIDE+=	cmake/fann.pc.cmake
+
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_POLICY_VERSION_MINIMUM=3.5
+
+.include "../../devel/cmake/build.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 03:29:14 agc Exp $
+$NetBSD: distinfo,v 1.24 2026/08/12 08:52:48 adam Exp $
 
-SHA1 (pyobjc-framework-PubSub-3.0.4.tar.gz) = 4ea9bf20b611067538ccc6832349302aaa20bcb0
-RMD160 (pyobjc-framework-PubSub-3.0.4.tar.gz) = c5521a47961f902326d90b8269b5c5b623f5469b
-SHA512 (pyobjc-framework-PubSub-3.0.4.tar.gz) = 3247b4b06261c8c2f94a017229a0f1bde677335a3711cbd8f1ca92260b8f17c020fee140bb1f446cd51997fccef918c5f76c8e117a73c14706d4cee9201c44a0
-Size (pyobjc-framework-PubSub-3.0.4.tar.gz) = 14119 bytes
+BLAKE2s (pyobjc_framework_pubsub-12.2.2.tar.gz) = 065958d74bc6560bebd676e0541c9ab278ec2926cb68af61f5ad62d09f122e2e
+SHA512 (pyobjc_framework_pubsub-12.2.2.tar.gz) = 17d6f7d7d703093cfdc89fc1c8366c4fc5511af5d73b423e02f2b4a58d4b932d950dbe8046ef8f6002ff34fb7d0b2e3221f47a383a2ba78731b453627a1d2c70
+Size (pyobjc_framework_pubsub-12.2.2.tar.gz) = 15007 bytes

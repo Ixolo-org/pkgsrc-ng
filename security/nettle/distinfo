@@ -1,11 +1,10 @@
-$NetBSD: distinfo,v 1.14 2016/02/01 13:27:36 wiz Exp $
+$NetBSD: distinfo,v 1.35 2026/09/17 18:58:20 agc Exp $
 
-SHA1 (nettle-3.2.tar.gz) = b2eb5b36e65a8d3ed60ff81ec897044dead6dae0
-RMD160 (nettle-3.2.tar.gz) = 84b1bc8c1103ef825c614bf7e95d9a8dad10490e
-SHA512 (nettle-3.2.tar.gz) = 9f2c802e8b683d1c2fd8d16ab33b2a1efda33a1bf33196be39031a2d0677f2e78d67221a718997780e157aa72973da7d9d549429e706fcfcdff97ee3bbef615a
-Size (nettle-3.2.tar.gz) = 1879604 bytes
-SHA1 (patch-Makefile.in) = 96771c1fb195603d108717970eb32767d2c26799
-SHA1 (patch-aa) = 2332668b077a6e3a1add603c87f60167755554ec
-SHA1 (patch-config.make.in) = 708fb3cac9c44825e0d231541cbecade2239c850
-SHA1 (patch-testsuite_Makefile.in) = 98db291808e0db7c7ec1e64facf56a956b226bc1
+BLAKE2s (nettle-4.0.tar.gz) = ffef23783302e27718f7d9a279f936cfa826a8d8a06bca8c16a3cd56ed2fb8e3
+SHA512 (nettle-4.0.tar.gz) = 833303d94f5a67094011ad4dd931fffdb9adf679b4df241a544a08194a66e6e449398b704ba5b29d52c1c3b5ada6f6dc18b24d1adb3382a68470a11645bf13cd
+Size (nettle-4.0.tar.gz) = 2630735 bytes
+SHA1 (patch-Makefile.in) = 2a08720aa2f4f95586b44657bffa4b839a44622e
+SHA1 (patch-config.make.in) = 6b01bcd2869efcc43cde63b6f9a3cdc56a150856
+SHA1 (patch-configure) = c05cec552acae0340fa017e433a2cc436a4e86a2
+SHA1 (patch-testsuite_Makefile.in) = 23cc958d5b4bc5c3822848ce0e4be5e7f13d2ffc
 SHA1 (patch-tools_Makefile.in) = 743d09935526cb783fe93ffc417c4153e13dcfac

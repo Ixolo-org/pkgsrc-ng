@@ -1,23 +1,28 @@
-# $NetBSD: Makefile,v 1.15 2016/02/19 20:32:04 khorben Exp $
-#
+# $NetBSD: Makefile,v 1.26 2023/06/06 12:40:36 riastradh Exp $
 
-DISTNAME=	libSystem-0.3.0
-PKGNAME=	deforaos-libsystem-0.3.0
+DISTNAME=	libSystem-0.4.3
+PKGNAME=	deforaos-libsystem-0.4.3
 CATEGORIES=	devel
-MASTER_SITES=	http://www.defora.org/os/download/download/4392/
+MASTER_SITES=	https://ftp.defora.org/pub/DeforaOS/System/src/libSystem/
 
 MAINTAINER=	khorben@defora.org
-HOMEPAGE=	http://www.defora.org/
+HOMEPAGE=	https://www.defora.org/
 COMMENT=	DeforaOS core system library
+LICENSE=	2-clause-bsd
 
-LICENSE=	gnu-lgpl-v3
+TOOL_DEPENDS+=	libxslt-[0-9]*:../../textproc/libxslt
+TOOL_DEPENDS+=	docbook-xsl-[0-9]*:../../textproc/docbook-xsl
+TOOL_DEPENDS+=	libtool-[0-9]*:../../devel/libtool
 
+LDFLAGS+=	${BUILDLINK_LDADD.dl}
 MAKE_FLAGS+=	PREFIX=${PREFIX}
 MAKE_FLAGS+=	DESTDIR=${DESTDIR}
 MAKE_FLAGS+=	CFLAGS=${CFLAGS:Q}
 MAKE_FLAGS+=	LDFLAGS=${LDFLAGS:Q}
-MAKE_FLAGS+=	INSTALL=${INSTALL}
+MAKE_FLAGS+=	INSTALL=${INSTALL:Q}
 AUTO_MKDIRS=	yes
+
+#TEST_TARGET=	tests
 
 .include "../../mk/bsd.prefs.mk"
 
@@ -32,6 +37,6 @@ post-install:
 
 REPLACE_SH=	tests/tests.sh
 
-BUILDLINK_API_DEPENDS.gtk-doc+=	gtk-doc>=1.20
-.include "../../textproc/gtk-doc/buildlink3.mk"
+DL_AUTO_VARS=	yes
+.include "../../mk/dlopen.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

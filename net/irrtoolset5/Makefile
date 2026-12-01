@@ -1,17 +1,17 @@
-# $NetBSD: Makefile,v 1.8 2013/07/15 02:02:27 ryoon Exp $
-#
+# $NetBSD: Makefile,v 1.14 2026/04/10 08:41:35 wiz Exp $
 
-VERSION=		5.0.1
+VERSION=		5.1.2
 DISTNAME=		irrtoolset-${VERSION}
 CATEGORIES=		net
-MASTER_SITES=		ftp://ftp.isc.org/isc/IRRToolSet/IRRToolSet-${VERSION}/
+MASTER_SITES=		${MASTER_SITE_GITHUB:=irrtoolset/}
 
-OWNER=			spz@NetBSD.org
-HOMEPAGE=		http://irrtoolset.isc.org/
+MAINTAINER=		spz@NetBSD.org
+HOMEPAGE=		https://github.com/irrtoolset/irrtoolset/
 COMMENT=		The Internet Routing Registry Toolset - client to IRRd
+GITHUB_TAG=		release-${VERSION}
 LICENSE=		gnu-gpl-v2 AND mit AND modified-bsd
 
-CONFLICTS=		IRRToolSet-4.*{,nb*}
+CONFLICTS=		IRRToolSet-4.*
 
 .include "../../mk/bsd.prefs.mk"
 
@@ -22,16 +22,13 @@ MAKE_JOBS_SAFE=		NO
 USE_LIBTOOL=		yes
 GNU_CONFIGURE=		yes
 USE_LANGUAGES=		c c++
-USE_TOOLS+=		bison flex
-GCC_REQD+=		3.0
+USE_TOOLS+=		automake autoconf bison flex
 
 CONFIG_GUESS_OVERRIDE=	config.guess
 CONFIG_SUB_OVERRIDE=	config.sub
 
-.if ${OPSYS} == "NetBSD"
-CONFIGURE_ENV+=		LEX="${PREFIX}/bin/flex"
-.include "../../devel/flex/buildlink3.mk"
-.endif
+pre-configure:
+	cd ${WRKSRC} && autoreconf --install
 
 .include "../../mk/readline.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

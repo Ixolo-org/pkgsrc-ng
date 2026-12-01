@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2026/03/02 12:13:33 wiz Exp $
+
+BLAKE2s (tree-sitter-markdown-0.5.3.tar.gz) = d3dfabdea9913910287cac2da07deccd978ec61a785e7eb3e579dd9fd6416db3
+SHA512 (tree-sitter-markdown-0.5.3.tar.gz) = d88fb4af8248fc2befe0bdc69d4ad8b3b4bc90e2114a7c8e597c9ccc189f02d776ad8fbf989578eb0ab73c3410dde41732bce6cff2b5614511883439cf67dda5
+Size (tree-sitter-markdown-0.5.3.tar.gz) = 422303 bytes

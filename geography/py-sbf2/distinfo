@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2026/03/09 11:55:13 gdt Exp $
+
+BLAKE2s (pysbf2-1.0.4.tar.gz) = cbad19205d8bacee45bacef5c136fc6286757b581fe38b640d5b66b6f0ffbf3c
+SHA512 (pysbf2-1.0.4.tar.gz) = 6dc7e4a69a25f1d4380f4467eb1e91c8260f400aaab87372e8e823cae9cc66ad3aa772c4eb22827136e643b6d119bb4ce0e6f8c44db66e8ec1258e544cf66ba5
+Size (pysbf2-1.0.4.tar.gz) = 121362 bytes

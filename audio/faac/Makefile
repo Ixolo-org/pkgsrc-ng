@@ -1,29 +1,19 @@
-# $NetBSD: Makefile,v 1.12 2012/09/11 23:59:31 asau Exp $
-#
+# $NetBSD: Makefile,v 1.21 2026/09/08 15:39:45 kikadf Exp $
 
-DISTNAME=	faac-1.28
+DISTNAME=	faac-1.50
+PKGREVISION=	1
 CATEGORIES=	audio
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=faac/}
+MASTER_SITES=	${MASTER_SITE_GITHUB:=knik0/}
+GITHUB_TAG=	${DISTNAME}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.audiocoding.com/
+HOMEPAGE=	https://github.com/knik0/faac
 COMMENT=	AAC audio encoder
+LICENSE=	gnu-lgpl-v2
 
-RESTRICTED=	This software may require the payment of patent royalties
-NO_BIN_ON_CDROM=	${RESTRICTED}
-NO_BIN_ON_FTP=		${RESTRICTED}
+USE_TOOLS+=	pkg-config
 
-USE_LIBTOOL=	yes
-USE_TOOLS+=	automake
-GNU_CONFIGURE=	yes
+PKGCONFIG_OVERRIDE+=	libfaac/faac.pc.in
 
-LIBTOOLIZE=	${PREFIX}/bin/libtoolize
-
-pre-configure:
-	cd ${WRKSRC};						\
-	${LIBTOOLIZE} --automake;				\
-	aclocal; autoheader; automake -a --foreign -i; autoconf
-
-.include "options.mk"
-
+.include "../../devel/meson/build.mk"
 .include "../../mk/bsd.pkg.mk"

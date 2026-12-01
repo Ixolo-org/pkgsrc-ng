@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2024/12/07 07:15:27 mef Exp $
+
+BLAKE2s (R/viridisLite_0.4.2.tar.gz) = 29c7de2b94cfcedc05fe34f027cc6fcd15fe3c1ecf8382debe540a9b6eb0f6ab
+SHA512 (R/viridisLite_0.4.2.tar.gz) = e1a3a7675da49bf1b5a13c00ee4c4f865129386f1945932fc6dd6e876fd017b8b721bd11ee33a9a683e91fef6b87f2900f2bfd9782147ae28df21cdc5ba79de9
+Size (R/viridisLite_0.4.2.tar.gz) = 1267121 bytes

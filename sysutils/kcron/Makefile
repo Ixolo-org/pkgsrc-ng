@@ -1,14 +1,22 @@
-# $NetBSD: Makefile,v 1.12 2016/03/05 11:29:30 jperkin Exp $
+# $NetBSD: Makefile,v 1.66 2026/09/06 11:03:07 markd Exp $
 
-DISTNAME=	kcron-${_KDE_VERSION}
-PKGREVISION=	3
+DISTNAME=	kcron-${KAPPSVER}
 CATEGORIES=	sysutils
+
+HOMEPAGE=	https://apps.kde.org/en-gb/kcron/
 COMMENT=	Configure and schedule tasks
+LICENSE=	cc0-1.0-universal AND gnu-gpl-v2
 
-.include "../../meta-pkgs/kde4/Makefile.kde4"
+.include "../../meta-pkgs/kde/applications.mk"
 
-.include "../../meta-pkgs/kde4/kde4.mk"
+TOOL_DEPENDS+=	kf6-kdoctools>=6.18.0:../../devel/kf6-kdoctools
 
-.include "../../x11/kdelibs4/buildlink3.mk"
+USE_TOOLS+=	msgmerge pkg-config
 
+.include "../../devel/kf6-kcmutils/buildlink3.mk"
+.include "../../devel/kf6-kcoreaddons/buildlink3.mk"
+.include "../../security/kf6-kauth/buildlink3.mk"
+.include "../../x11/kf6-kconfigwidgets/buildlink3.mk"
+.include "../../x11/kirigami-addons/buildlink3.mk"
+.include "../../x11/qt6-qtbase/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2023/12/13 11:44:26 nros Exp $
+
+BLAKE2s (GSL-4.0.0.tar.gz) = 5eac47950a289b2218032c77863b3995eba89e47df4b72b107dbe394b7383255
+SHA512 (GSL-4.0.0.tar.gz) = 7fa7446796c6bf82fb3bff09f86a69c446a27be528bef3b17c8bc5ad2f24d5cf86bdb3d3813ecb44726e8f395020180e97e41027330d1fbf545cc0f0b44aac29
+Size (GSL-4.0.0.tar.gz) = 55846 bytes

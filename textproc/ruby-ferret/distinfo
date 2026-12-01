@@ -1,6 +1,10 @@
-$NetBSD: distinfo,v 1.8 2015/11/04 02:00:08 agc Exp $
+$NetBSD: distinfo,v 1.12 2021/10/26 11:23:22 nia Exp $
 
-SHA1 (ferret-0.11.8.6.gem) = d59cc615f41ab91e04c51f2b8705437cd82715ac
-RMD160 (ferret-0.11.8.6.gem) = 7fd943b98cbf0620d7d50c63885a51223e4dba50
-SHA512 (ferret-0.11.8.6.gem) = bc545dc86abf7e818791f4f280025fd0a6ca3aad66fc4f4c6a532e995d718ee4adcdace15538cd35e068887ade059c874d8b6d72f5b02f98829d6db44b019c59
-Size (ferret-0.11.8.6.gem) = 617984 bytes
+BLAKE2s (ferret-0.11.8.7.gem) = fb4dc9309a720b7f086015c3edff8ab2407e98638932c50f13d65ae0d3ea7154
+SHA512 (ferret-0.11.8.7.gem) = ac7cafa25ade9741e0eb95d7372f6dd7ce4ea82368c69ace536b852fd5cc435d05764041ba1bddcc6098665c6e1aa7a12ac9739e45362007f726f3e7a8124df1
+Size (ferret-0.11.8.7.gem) = 608768 bytes
+SHA1 (patch-ext_config.h) = ec58ab6e60abccd10bc7d10b65b7b5c369873800
+SHA1 (patch-ext_ferret.h) = 856a11685bcf961ac43f2ff0b453c1a154e5b3f3
+SHA1 (patch-ext_index.h) = 14f8f62bb9af1c17922d4ed02922aaac8b3f94d3
+SHA1 (patch-ext_q__boolean.c) = 5d3c1fb89faf0d6e1fb4f9f2e29b785c45a3108b
+SHA1 (patch-ext_q__span.c) = 0de4b4b689267ed540c002f26bb1ae6116e54b07

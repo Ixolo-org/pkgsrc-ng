@@ -1,26 +1,23 @@
-# $NetBSD: Makefile,v 1.3 2016/08/03 10:22:14 adam Exp $
-#
+# $NetBSD: Makefile,v 1.50 2026/09/02 19:02:37 wiz Exp $
 
-DISTNAME=	girara-0.2.6
+DISTNAME=	girara-2026.02.04
 PKGREVISION=	1
-CATEGORIES=	x11
-MASTER_SITES=	http://pwmt.org/projects/girara/download/
+CATEGORIES=	graphics
+MASTER_SITES=	https://pwmt.org/projects/girara/download/
+EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	degroote@NetBSD.org
-HOMEPAGE=	http://pwmt.org/projects/girara/
+HOMEPAGE=	https://pwmt.org/projects/girara/
 COMMENT=	Library to develop simple and minimalist user interface
 LICENSE=	zlib
 
-USE_TOOLS+=	gmake msgfmt pkg-config
-USE_LIBTOOL=	yes
+USE_TOOLS+=	gettext pkg-config
 
-SUBST_CLASSES+=		makefile
-SUBST_STAGE.makefile=	pre-configure
-SUBST_MESSAGE.makefile=	Fixing install invocation
-SUBST_FILES.makefile=	Makefile
-SUBST_SED.makefile=	-e '/install.*\.so.*/ s;install -m 644;${INSTALL_LIB:Q};'
+CFLAGS.SunOS+=	-D__EXTENSIONS__
 
-MAKE_ENV+=	COLOR=0
+PYTHON_FOR_BUILD_ONLY=	tool
+USE_CC_FEATURES=	c17
 
-.include "../../x11/gtk3/buildlink3.mk"
+.include "../../devel/glib2/buildlink3.mk"
+.include "../../devel/meson/build.mk"
 .include "../../mk/bsd.pkg.mk"

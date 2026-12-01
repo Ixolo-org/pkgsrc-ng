@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2015/11/04 03:29:11 agc Exp $
+$NetBSD: distinfo,v 1.11 2026/07/10 16:07:29 wiz Exp $
 
-SHA1 (xrefresh-1.0.5.tar.bz2) = f0372afb62f75ad29343abc96dbf80be12050b72
-RMD160 (xrefresh-1.0.5.tar.bz2) = e29b2cd426805a31041029a55d1d2a3b2dbb65a1
-SHA512 (xrefresh-1.0.5.tar.bz2) = 287d167cd167aa35cfc89364bf4e74313137ce47978419446c60cb915188c34051f95d4900d0d5dcf692173f31e00e2699d70e54b79f0b21a59b4694be744014
-Size (xrefresh-1.0.5.tar.bz2) = 120757 bytes
+BLAKE2s (xrefresh-1.1.1.tar.xz) = bdcf74d1d04d6019bb637b41afc225d07020fd6f621559d91eb81ef1a83bce0c
+SHA512 (xrefresh-1.1.1.tar.xz) = 9b064bc63216a52fc768068a11d32a6327907033ae69aaf99f2944503931da2d418550c1165713a20fc3690cd034533df977ec1831e9a618e2daed2796782d35
+Size (xrefresh-1.1.1.tar.xz) = 128816 bytes

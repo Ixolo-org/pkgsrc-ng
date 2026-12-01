@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2025/05/11 00:32:26 markd Exp $
+
+BLAKE2s (mpchess.r73149.tar.xz) = 66e14a86880a51550a66e26ad63138832e9a0708b99ab350ec51ce05dbdf2f75
+SHA512 (mpchess.r73149.tar.xz) = ca2d0551f1bc1d8c8a4e6e93e699742b63e048dc92cabebe24c64efb495a2a8d2a9eed73324d92d8d2e6cc4b807ff99115bf909f4943cd3c575d3b64bc2b3356
+Size (mpchess.r73149.tar.xz) = 30520 bytes

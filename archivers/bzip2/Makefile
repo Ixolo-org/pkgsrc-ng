@@ -1,16 +1,15 @@
-# $NetBSD: Makefile,v 1.54 2014/10/09 14:05:51 wiz Exp $
+# $NetBSD: Makefile,v 1.58 2022/11/09 13:14:06 joerg Exp $
 #
 
-DISTNAME=	bzip2-1.0.6
-PKGREVISION=	1
+DISTNAME=	bzip2-1.0.8
 CATEGORIES=	archivers
-MASTER_SITES=	http://www.bzip.org/1.0.6/
-
-MAINTAINER=	joerg@NetBSD.org
-HOMEPAGE=	http://www.bzip.org/
-COMMENT=	Block-sorting file compressor
-
+MASTER_SITES=	https://sourceware.org/pub/bzip2/
 DISTFILES=	# empty
+
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://sourceware.org/bzip2/
+COMMENT=	Block-sorting file compressor
+LICENSE=	zlib # ish
 
 REPLACE_SH=	bzdiff bzgrep bzmore
 

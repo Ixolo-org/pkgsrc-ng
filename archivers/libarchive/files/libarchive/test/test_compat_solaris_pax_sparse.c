@@ -23,8 +23,6 @@
  * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 #include "test.h"
-__FBSDID("$FreeBSD$");
-
 /*
  * Verify our ability to read sample files created by Solaris pax for
  * a sparse file.
@@ -62,7 +60,7 @@ test_compat_solaris_pax_sparse_1(void)
 	assertEqualInt(0100644, archive_entry_mode(ae));
 
 	/* Verify the sparse information. */
-	failure("This sparse file should have tree data blocks");
+	failure("This sparse file should have three data blocks");
 	assertEqualInt(3, archive_entry_sparse_reset(ae));
 	assertEqualInt(ARCHIVE_OK,
 	    archive_entry_sparse_next(ae, &offset, &length));
@@ -102,7 +100,7 @@ test_compat_solaris_pax_sparse_1(void)
 	assertEqualInt(archive_filter_code(a, 0), ARCHIVE_FILTER_COMPRESS);
 	assertEqualInt(archive_format(a), ARCHIVE_FORMAT_TAR_PAX_INTERCHANGE);
 
-	assertEqualInt(ARCHIVE_OK, archive_read_close(a));
+	assertEqualIntA(a, ARCHIVE_OK, archive_read_close(a));
 	assertEqualInt(ARCHIVE_OK, archive_read_free(a));
 }
 
@@ -174,7 +172,7 @@ test_compat_solaris_pax_sparse_2(void)
 	assertEqualInt(archive_filter_code(a, 0), ARCHIVE_FILTER_COMPRESS);
 	assertEqualInt(archive_format(a), ARCHIVE_FORMAT_TAR_PAX_INTERCHANGE);
 
-	assertEqualInt(ARCHIVE_OK, archive_read_close(a));
+	assertEqualIntA(a, ARCHIVE_OK, archive_read_close(a));
 	assertEqualInt(ARCHIVE_OK, archive_read_free(a));
 }
 

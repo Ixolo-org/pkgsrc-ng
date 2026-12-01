@@ -1,7 +1,6 @@
-$NetBSD: distinfo,v 1.3 2016/04/01 12:36:41 jperkin Exp $
+$NetBSD: distinfo,v 1.10 2026/02/04 20:53:59 prlw1 Exp $
 
-SHA1 (pmw-4.28.tar.gz) = 30647997034017a679b743d2f7bf41f3f9686f64
-RMD160 (pmw-4.28.tar.gz) = e6386714aa1505a4d94ce3660baaaf0eea072f05
-SHA512 (pmw-4.28.tar.gz) = a5d598d543a0896bc1511cf31d300a3f375efe2f2cb3d3fbb32d8fd26a80938b20e883b0f47ded111e5d99ab44219f801cf44b5eb0a2187928314d17070abf2a
-Size (pmw-4.28.tar.gz) = 2081185 bytes
-SHA1 (patch-Makefile.in) = 287f7ed907797b42b65d95af7a2798970aec8698
+BLAKE2s (pmw-5.33.tar.gz) = 4217c27a8b582f705f2e1cc533e06840b1be71be3ca78cd3c010aa28accd65fe
+SHA512 (pmw-5.33.tar.gz) = 15ef00331c6a484d1ebeda8f0db437c7d5c73a02332eb928de3ad25aa3e6363d141669644b20882c1e0770eef7afb438dcc966190172d8980a94f69340e5d9f9
+Size (pmw-5.33.tar.gz) = 2258706 bytes
+SHA1 (patch-Makefile.in) = 2d263b81152bf9a0949216ab6cf85643e523f4e3

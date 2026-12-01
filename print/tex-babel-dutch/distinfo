@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 01:01:47 agc Exp $
+$NetBSD: distinfo,v 1.6 2022/04/15 00:28:07 markd Exp $
 
-SHA1 (tex-babel-dutch-30263/babel-dutch.tar.xz) = 53a984fac80d3e2e671947f891c38bb7e1cdce61
-RMD160 (tex-babel-dutch-30263/babel-dutch.tar.xz) = a93a2e48e38ec970639c6ae937b9f6d6351211db
-SHA512 (tex-babel-dutch-30263/babel-dutch.tar.xz) = db3fbdebeb83476fb836a092b2836d3c49a31bdfef9b7728eb156acee3b384371cb210225c57b86f90c348528d3e4b26578e8a9ad47d854c74ebb1ce9c50775d
-Size (tex-babel-dutch-30263/babel-dutch.tar.xz) = 2844 bytes
+BLAKE2s (babel-dutch.r60362.tar.xz) = ba2ab04496a970782b24b1c3139c70d0d2edf13ec69b5fd5f3fb044b6e15cf8d
+SHA512 (babel-dutch.r60362.tar.xz) = bef13adf26cbbd16604af041fc7af866c82e88cd9d7d05318abd10f7d6f0ae718e1186f5527b4b38f1f099ba5da3d85b5e2f6d1ac0dfe8fe64ea52fcf6f06df1
+Size (babel-dutch.r60362.tar.xz) = 2920 bytes

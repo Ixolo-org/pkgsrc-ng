@@ -1,9 +1,10 @@
-@comment $NetBSD: PLIST,v 1.17 2016/08/20 11:05:22 richard Exp $
-${PYSITELIB}/${EGG_INFODIR}/PKG-INFO
-${PYSITELIB}/${EGG_INFODIR}/SOURCES.txt
-${PYSITELIB}/${EGG_INFODIR}/dependency_links.txt
-${PYSITELIB}/${EGG_INFODIR}/top_level.txt
-${PYSITELIB}/${EGG_INFODIR}/zip-safe
+@comment $NetBSD: PLIST,v 1.32 2025/04/13 10:59:53 wiz Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE.txt
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/${WHEEL_INFODIR}/zip-safe
 ${PYSITELIB}/pytz/__init__.py
 ${PYSITELIB}/pytz/__init__.pyc
 ${PYSITELIB}/pytz/__init__.pyo
@@ -117,9 +118,11 @@ ${PYSITELIB}/pytz/zoneinfo/America/Cayenne
 ${PYSITELIB}/pytz/zoneinfo/America/Cayman
 ${PYSITELIB}/pytz/zoneinfo/America/Chicago
 ${PYSITELIB}/pytz/zoneinfo/America/Chihuahua
+${PYSITELIB}/pytz/zoneinfo/America/Ciudad_Juarez
 ${PYSITELIB}/pytz/zoneinfo/America/Coral_Harbour
 ${PYSITELIB}/pytz/zoneinfo/America/Cordoba
 ${PYSITELIB}/pytz/zoneinfo/America/Costa_Rica
+${PYSITELIB}/pytz/zoneinfo/America/Coyhaique
 ${PYSITELIB}/pytz/zoneinfo/America/Creston
 ${PYSITELIB}/pytz/zoneinfo/America/Cuiaba
 ${PYSITELIB}/pytz/zoneinfo/America/Curacao
@@ -197,6 +200,7 @@ ${PYSITELIB}/pytz/zoneinfo/America/Noronha
 ${PYSITELIB}/pytz/zoneinfo/America/North_Dakota/Beulah
 ${PYSITELIB}/pytz/zoneinfo/America/North_Dakota/Center
 ${PYSITELIB}/pytz/zoneinfo/America/North_Dakota/New_Salem
+${PYSITELIB}/pytz/zoneinfo/America/Nuuk
 ${PYSITELIB}/pytz/zoneinfo/America/Ojinaga
 ${PYSITELIB}/pytz/zoneinfo/America/Panama
 ${PYSITELIB}/pytz/zoneinfo/America/Pangnirtung
@@ -207,6 +211,7 @@ ${PYSITELIB}/pytz/zoneinfo/America/Port_of_Spain
 ${PYSITELIB}/pytz/zoneinfo/America/Porto_Acre
 ${PYSITELIB}/pytz/zoneinfo/America/Porto_Velho
 ${PYSITELIB}/pytz/zoneinfo/America/Puerto_Rico
+${PYSITELIB}/pytz/zoneinfo/America/Punta_Arenas
 ${PYSITELIB}/pytz/zoneinfo/America/Rainy_River
 ${PYSITELIB}/pytz/zoneinfo/America/Rankin_Inlet
 ${PYSITELIB}/pytz/zoneinfo/America/Recife
@@ -262,6 +267,7 @@ ${PYSITELIB}/pytz/zoneinfo/Asia/Aqtau
 ${PYSITELIB}/pytz/zoneinfo/Asia/Aqtobe
 ${PYSITELIB}/pytz/zoneinfo/Asia/Ashgabat
 ${PYSITELIB}/pytz/zoneinfo/Asia/Ashkhabad
+${PYSITELIB}/pytz/zoneinfo/Asia/Atyrau
 ${PYSITELIB}/pytz/zoneinfo/Asia/Baghdad
 ${PYSITELIB}/pytz/zoneinfo/Asia/Bahrain
 ${PYSITELIB}/pytz/zoneinfo/Asia/Baku
@@ -282,6 +288,7 @@ ${PYSITELIB}/pytz/zoneinfo/Asia/Dhaka
 ${PYSITELIB}/pytz/zoneinfo/Asia/Dili
 ${PYSITELIB}/pytz/zoneinfo/Asia/Dubai
 ${PYSITELIB}/pytz/zoneinfo/Asia/Dushanbe
+${PYSITELIB}/pytz/zoneinfo/Asia/Famagusta
 ${PYSITELIB}/pytz/zoneinfo/Asia/Gaza
 ${PYSITELIB}/pytz/zoneinfo/Asia/Harbin
 ${PYSITELIB}/pytz/zoneinfo/Asia/Hebron
@@ -320,6 +327,7 @@ ${PYSITELIB}/pytz/zoneinfo/Asia/Phnom_Penh
 ${PYSITELIB}/pytz/zoneinfo/Asia/Pontianak
 ${PYSITELIB}/pytz/zoneinfo/Asia/Pyongyang
 ${PYSITELIB}/pytz/zoneinfo/Asia/Qatar
+${PYSITELIB}/pytz/zoneinfo/Asia/Qostanay
 ${PYSITELIB}/pytz/zoneinfo/Asia/Qyzylorda
 ${PYSITELIB}/pytz/zoneinfo/Asia/Rangoon
 ${PYSITELIB}/pytz/zoneinfo/Asia/Riyadh
@@ -347,6 +355,7 @@ ${PYSITELIB}/pytz/zoneinfo/Asia/Ust-Nera
 ${PYSITELIB}/pytz/zoneinfo/Asia/Vientiane
 ${PYSITELIB}/pytz/zoneinfo/Asia/Vladivostok
 ${PYSITELIB}/pytz/zoneinfo/Asia/Yakutsk
+${PYSITELIB}/pytz/zoneinfo/Asia/Yangon
 ${PYSITELIB}/pytz/zoneinfo/Asia/Yekaterinburg
 ${PYSITELIB}/pytz/zoneinfo/Asia/Yerevan
 ${PYSITELIB}/pytz/zoneinfo/Atlantic/Azores
@@ -392,7 +401,6 @@ ${PYSITELIB}/pytz/zoneinfo/CET
 ${PYSITELIB}/pytz/zoneinfo/CST6CDT
 ${PYSITELIB}/pytz/zoneinfo/Canada/Atlantic
 ${PYSITELIB}/pytz/zoneinfo/Canada/Central
-${PYSITELIB}/pytz/zoneinfo/Canada/East-Saskatchewan
 ${PYSITELIB}/pytz/zoneinfo/Canada/Eastern
 ${PYSITELIB}/pytz/zoneinfo/Canada/Mountain
 ${PYSITELIB}/pytz/zoneinfo/Canada/Newfoundland
@@ -466,6 +474,7 @@ ${PYSITELIB}/pytz/zoneinfo/Europe/Jersey
 ${PYSITELIB}/pytz/zoneinfo/Europe/Kaliningrad
 ${PYSITELIB}/pytz/zoneinfo/Europe/Kiev
 ${PYSITELIB}/pytz/zoneinfo/Europe/Kirov
+${PYSITELIB}/pytz/zoneinfo/Europe/Kyiv
 ${PYSITELIB}/pytz/zoneinfo/Europe/Lisbon
 ${PYSITELIB}/pytz/zoneinfo/Europe/Ljubljana
 ${PYSITELIB}/pytz/zoneinfo/Europe/London
@@ -486,6 +495,7 @@ ${PYSITELIB}/pytz/zoneinfo/Europe/Rome
 ${PYSITELIB}/pytz/zoneinfo/Europe/Samara
 ${PYSITELIB}/pytz/zoneinfo/Europe/San_Marino
 ${PYSITELIB}/pytz/zoneinfo/Europe/Sarajevo
+${PYSITELIB}/pytz/zoneinfo/Europe/Saratov
 ${PYSITELIB}/pytz/zoneinfo/Europe/Simferopol
 ${PYSITELIB}/pytz/zoneinfo/Europe/Skopje
 ${PYSITELIB}/pytz/zoneinfo/Europe/Sofia
@@ -560,6 +570,7 @@ ${PYSITELIB}/pytz/zoneinfo/Pacific/Guadalcanal
 ${PYSITELIB}/pytz/zoneinfo/Pacific/Guam
 ${PYSITELIB}/pytz/zoneinfo/Pacific/Honolulu
 ${PYSITELIB}/pytz/zoneinfo/Pacific/Johnston
+${PYSITELIB}/pytz/zoneinfo/Pacific/Kanton
 ${PYSITELIB}/pytz/zoneinfo/Pacific/Kiritimati
 ${PYSITELIB}/pytz/zoneinfo/Pacific/Kosrae
 ${PYSITELIB}/pytz/zoneinfo/Pacific/Kwajalein
@@ -604,7 +615,6 @@ ${PYSITELIB}/pytz/zoneinfo/US/Indiana-Starke
 ${PYSITELIB}/pytz/zoneinfo/US/Michigan
 ${PYSITELIB}/pytz/zoneinfo/US/Mountain
 ${PYSITELIB}/pytz/zoneinfo/US/Pacific
-${PYSITELIB}/pytz/zoneinfo/US/Pacific-New
 ${PYSITELIB}/pytz/zoneinfo/US/Samoa
 ${PYSITELIB}/pytz/zoneinfo/UTC
 ${PYSITELIB}/pytz/zoneinfo/Universal
@@ -612,7 +622,8 @@ ${PYSITELIB}/pytz/zoneinfo/W-SU
 ${PYSITELIB}/pytz/zoneinfo/WET
 ${PYSITELIB}/pytz/zoneinfo/Zulu
 ${PYSITELIB}/pytz/zoneinfo/iso3166.tab
-${PYSITELIB}/pytz/zoneinfo/localtime
-${PYSITELIB}/pytz/zoneinfo/posixrules
+${PYSITELIB}/pytz/zoneinfo/leapseconds
+${PYSITELIB}/pytz/zoneinfo/tzdata.zi
 ${PYSITELIB}/pytz/zoneinfo/zone.tab
 ${PYSITELIB}/pytz/zoneinfo/zone1970.tab
+${PYSITELIB}/pytz/zoneinfo/zonenow.tab

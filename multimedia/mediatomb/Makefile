@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.48 2016/04/11 19:01:58 ryoon Exp $
+# $NetBSD: Makefile,v 1.101 2026/05/14 16:41:39 ryoon Exp $
 
 DISTNAME=	mediatomb-0.12.1
-PKGREVISION=	27
+PKGREVISION=	78
 CATEGORIES=	multimedia
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=mediatomb/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://mediatomb.cc/
+HOMEPAGE=	https://sourceforge.net/projects/mediatomb/
 COMMENT=	UPnP MediaServer with a web user interface
 LICENSE=	gnu-gpl-v2
 
@@ -39,11 +39,9 @@ MEDIATOMB_HOME=		${PKG_HOME.${MEDIATOMB_USER}}
 SUBST_CLASSES+=		config
 SUBST_FILES.config=	config.xml mediatomb.desktop
 SUBST_VARS.config=	MEDIATOMB_HOME PREFIX OPSYS
-SUBST_STAGE.config=	post-patch
+SUBST_STAGE.config=	pre-configure
 
 INSTALLATION_DIRS+=	share/applications share/examples/mediatomb
-
-LDFLAGS.SunOS+=	-liconv
 
 post-extract:
 	${CP} ${FILESDIR}/config.xml.in ${WRKSRC}/config.xml

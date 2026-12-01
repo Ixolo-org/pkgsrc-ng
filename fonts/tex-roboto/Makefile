@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.3 2016/06/16 03:57:30 markd Exp $
+# $NetBSD: Makefile,v 1.12 2022/10/12 22:52:29 markd Exp $
 
 DISTNAME=	roboto
-PKGNAME=	tex-${DISTNAME}-2016
-TEXLIVE_REV=	38386
+PKGNAME=	tex-${DISTNAME}-2022.64350
+TEXLIVE_REV=	64350
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/roboto
+HOMEPAGE=	https://ctan.org/pkg/roboto
 COMMENT=	Support for the Roboto family of fonts
-LICENSE=	apache-2.0
+LICENSE=	apache-2.0 AND ofl-v1.1 AND lppl-1.3c
 
 TEX_MAP_FILES+=	roboto.map
 

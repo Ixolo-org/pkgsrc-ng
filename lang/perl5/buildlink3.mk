@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.59 2016/06/08 17:39:30 he Exp $
+# $NetBSD: buildlink3.mk,v 1.76 2026/07/16 19:01:23 wiz Exp $
 
 BUILDLINK_TREE+=	perl
 
@@ -6,24 +6,26 @@ BUILDLINK_TREE+=	perl
 PERL_BUILDLINK3_MK:=
 
 .include "../../mk/bsd.fast.prefs.mk"
-PERL5_REQD+=			5.24.0
+PERL5_REQD+=			5.44.0
 .for _perl5_ver_ in ${PERL5_REQD}
 BUILDLINK_API_DEPENDS.perl+=	perl>=${_perl5_ver_}
 .endfor
-# Prevent p5-* etc. packages built for 5.24.0 to be used
+# Prevent p5-* etc. packages built for 5.44.0 to be used
 # with the next incompatible version of perl:
-BUILDLINK_API_DEPENDS.perl+=	perl<5.26.0
+BUILDLINK_API_DEPENDS.perl+=	perl<5.45.0
 
+BUILDLINK_ABI_DEPENDS.perl?=	perl>=5.44.0
 BUILDLINK_PKGSRCDIR.perl?=	../../lang/perl5
 
 _TOOLS_USE_PKGSRC.perl=	yes
 
+# do not change this LOCALBASE to PREFIX; that breaks the install of perl modules
 PERL5=		${LOCALBASE}/bin/perl
 
 pkgbase := perl
 .include "../../mk/pkg-build-options.mk"
 
-.if !empty(PKG_BUILD_OPTIONS.perl:Mthreads)
+.if ${PKG_BUILD_OPTIONS.perl:Mthreads}
 .  include "../../mk/pthread.buildlink3.mk"
 .endif
 

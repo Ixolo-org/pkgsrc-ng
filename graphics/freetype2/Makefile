@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.107 2016/09/12 18:06:44 wiz Exp $
+# $NetBSD: Makefile,v 1.140 2026/03/26 06:21:30 adam Exp $
 
-DISTNAME=	freetype-2.7
+DISTNAME=	freetype-2.14.3
 PKGNAME=	${DISTNAME:S/-/2-/}
 CATEGORIES=	graphics
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=freetype/} \
-		http://download.savannah.gnu.org/releases/freetype/
-EXTRACT_SUFX=	.tar.bz2
+MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=freetype/}
+MASTER_SITES+=	https://download.savannah.gnu.org/releases/freetype/
+EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.freetype.org/
+HOMEPAGE=	https://www.freetype.org/
 COMMENT=	Font rendering engine and library API
 LICENSE=	gnu-gpl-v2
 
@@ -22,11 +22,15 @@ CONFIGURE_ARGS+=	--enable-shared
 CONFIGURE_ARGS+=	--with-harfbuzz=no
 CONFIGURE_ENV+=		ac_cv_path_GREP=${GREP:Q} ac_cv_path_EGREP=${EGREP:Q}
 
+# Remove this when all dependent packages have switched to pkg-config
+CONFIGURE_ARGS+=	--enable-freetype-config
+
 .if exists(/System/Library/Frameworks/Carbon.framework)
 LDFLAGS+=	-framework Carbon
 .endif
 
-PKGCONFIG_OVERRIDE=	builds/unix/freetype2.in
+PKGCONFIG_OVERRIDE=	builds/unix/freetype2.pc
+PKGCONFIG_OVERRIDE_STAGE=	post-build
 
 .include "../../mk/bsd.prefs.mk"
 .include "../../mk/compiler.mk"
@@ -34,14 +38,14 @@ PKGCONFIG_OVERRIDE=	builds/unix/freetype2.in
 .include "options.mk"
 
 # source code breaks strict aliasing in gcc>=2.95
-.if !empty(CC_VERSION:Mgcc-[3-9]*) || !empty(CC_VERSION:Mgcc-2.95*)
+.if ${CC_VERSION:Mgcc-[3-9]*} || ${CC_VERSION:Mgcc-2.95*}
 CFLAGS+=	-fno-strict-aliasing
 .endif
 
 # tell configure not to use unix-specific version of ftsystem.c on OpenBSD
 CONFIGURE_ENV.OpenBSD+=	ac_cv_func_mmap_fixed_mapped=no
 
-.if !empty(USE_CROSS_COMPILE:M[yY][eE][sS])
+.if ${USE_CROSS_COMPILE:U:tl} == yes
 CONFIGURE_ENV+=		CC_BUILD=${NATIVE_CC:Q}
 .endif
 
@@ -52,8 +56,5 @@ post-configure:
 .endif
 
 .include "../../archivers/bzip2/buildlink3.mk"
-# Avoid creating a fake zlib.pc, because if it does
-# we will add a Requires for it to our .pc file
-CHECK_BUILTIN.zlib:=yes
 .include "../../devel/zlib/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

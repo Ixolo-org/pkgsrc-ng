@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.24 2015/12/29 04:54:35 dholland Exp $
+# $NetBSD: Makefile,v 1.28 2025/11/17 11:00:20 wiz Exp $
 #
 
-DISTNAME=		mp3splt-2.5.2
+DISTNAME=		mp3splt-2.6.2
 CATEGORIES=		audio
 MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=mp3splt/}
 
 MAINTAINER=		schmonz@NetBSD.org
-HOMEPAGE=		http://mp3splt.sourceforge.net/
+HOMEPAGE=		https://mp3splt.sourceforge.net/
 COMMENT=		Command line utility to split MP3 (VBR supported) and OGG files
 LICENSE=		gnu-gpl-v2
 

@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.4 2015/04/17 07:08:17 wiz Exp $
+# $NetBSD: Makefile,v 1.8 2025/07/28 12:12:03 wiz Exp $
 
-DISTNAME=	xgc-1.0.5
+DISTNAME=	xgc-1.0.7
 CATEGORIES=	graphics
 MASTER_SITES=	${MASTER_SITE_XORG:=app/}
-EXTRACT_SUFX=	.tar.bz2
+EXTRACT_SUFX=	.tar.xz
 
-MAINTAINER=	rodent@NetBSD.org
-HOMEPAGE=	http://xorg.freedesktop.org/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://xorg.freedesktop.org/
 COMMENT=	Graphics demo showing the X11 core protocol graphics primitives
 LICENSE=	mit
 

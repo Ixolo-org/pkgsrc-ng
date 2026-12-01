@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2025/02/08 07:45:45 mef Exp $
+
+BLAKE2s (R/sessioninfo_1.2.3.tar.gz) = f4b85c31b9aee8d75e37fa66cfd89897c4550520d54323824851ca173fcb0d72
+SHA512 (R/sessioninfo_1.2.3.tar.gz) = 6d87254a7ae0b033be178f5e41419f759031fc29f451b1727f6ed38b06a2418850b49d129f2930e980c54c7d556b00593eb01c8cd4a458c6e47ab68df6b28825
+Size (R/sessioninfo_1.2.3.tar.gz) = 175597 bytes

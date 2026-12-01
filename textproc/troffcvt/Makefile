@@ -1,10 +1,10 @@
-# $NetBSD: Makefile,v 1.23 2016/07/09 06:39:08 wiz Exp $
+# $NetBSD: Makefile,v 1.29 2023/12/22 18:16:32 zafer Exp $
 #
 
 DISTNAME=		troffcvt-1.04
-PKGREVISION=		6
+PKGREVISION=		11
 CATEGORIES=		textproc
-MASTER_SITES=		http://www.snake.net/software/troffcvt/
+MASTER_SITES=		#
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
 HOMEPAGE=		${MASTER_SITES}

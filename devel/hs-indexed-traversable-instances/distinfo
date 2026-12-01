@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2025/01/29 17:41:10 pho Exp $
+
+BLAKE2s (indexed-traversable-instances-0.1.2.tar.gz) = 035de55d47093100f9d5fda0b88234f850acf2819b7751315c8527bc7def8a8b
+SHA512 (indexed-traversable-instances-0.1.2.tar.gz) = 36b4401ced720eec393be15ad48ef59e2870f569ba59398fd7133eb594985eae9e78269552405ef138533f9a9c6d3344af6947b6266b597c1086915c61a131fa
+Size (indexed-traversable-instances-0.1.2.tar.gz) = 3673 bytes

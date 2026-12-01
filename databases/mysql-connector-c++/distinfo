@@ -1,8 +1,8 @@
-$NetBSD: distinfo,v 1.6 2016/03/08 15:40:02 wiz Exp $
+$NetBSD: distinfo,v 1.13 2025/11/10 07:36:57 jnemeth Exp $
 
-SHA1 (mysql-connector-c++-1.1.7.tar.gz) = 34dc477c79d9c4125f7ee0d3d640dc0ac7bd2da1
-RMD160 (mysql-connector-c++-1.1.7.tar.gz) = a9c4c91a036013b0d1c9d59e862beb4a5dfcd677
-SHA512 (mysql-connector-c++-1.1.7.tar.gz) = ae3a4884e6d0323e35c121a9ea649dffb352e9ec563c8828267405464e897e614bd2145340220338c4c784f9808476e91a12376d11df492680095f2dc02e19a0
-Size (mysql-connector-c++-1.1.7.tar.gz) = 518469 bytes
-SHA1 (patch-driver_mysql__resultbind.cpp) = 1fe2db8a444d9f3ed3762887af82694164ba6bd3
-SHA1 (patch-driver_mysql__util.cpp) = cc886d477fa3ebd706944d884fe59689c138ce52
+BLAKE2s (mysql-connector-c++-9.5.0-src.tar.gz) = 80bf0c7e28f55f6ec400079649aff9a974e98b219d4136878d79c68104b5e8cb
+SHA512 (mysql-connector-c++-9.5.0-src.tar.gz) = 73b6da746fadae55fae722fb2403d03d9cb049b4f3581cf20493225321357ccc057c87d6305f20e6c446ff18a966968a7f32d2afaccc6395dba3da6d7b9dcd61
+Size (mysql-connector-c++-9.5.0-src.tar.gz) = 4788458 bytes
+SHA1 (patch-cdk_extra_lz4_CMakeLists.txt) = 7b395ee311793715b41bafa9c7767f648cabf330
+SHA1 (patch-cdk_extra_protobuf_CMakeLists.txt) = e8ca8cb48de499e3c4932abf8e8d6a7966eeb423
+SHA1 (patch-cdk_extra_zstd_CMakeLists.txt) = 0a498ca681fd324235625a3c99f11d72144903f1

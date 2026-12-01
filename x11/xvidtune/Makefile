@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.7 2013/04/23 18:45:15 shattered Exp $
-#
+# $NetBSD: Makefile,v 1.9 2023/02/05 00:00:21 wiz Exp $
 
-DISTNAME=	xvidtune-1.0.3
+DISTNAME=	xvidtune-1.0.4
 CATEGORIES=	x11
 MASTER_SITES=	${MASTER_SITE_XORG:=app/}
-EXTRACT_SUFX=	.tar.bz2
+EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	${MASTER_SITE_XORG:=app/}
+#HOMEPAGE=	${MASTER_SITE_XORG:=app/}
 COMMENT=	Client interface to the X server video mode extension
 LICENSE=	mit
 

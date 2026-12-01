@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2026/06/07 02:34:48 mef Exp $
+
+BLAKE2s (R/promises_1.5.0.tar.gz) = 13a3c7e5ce7986c618bdfbc7d1ed7b235675f34a14682da055b877cb90205139
+SHA512 (R/promises_1.5.0.tar.gz) = 6b3d26d16a0e9d130a07cec406f6534d97460eabd6a2ea46ea68787e790cc46ee0544e499d86907073dca8e6de75954b04f59034b3f5aff712f3c44152d79b4f
+Size (R/promises_1.5.0.tar.gz) = 3210294 bytes

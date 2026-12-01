@@ -1,4 +1,4 @@
-# $NetBSD: options.mk,v 1.2 2005/05/31 10:01:37 dillo Exp $
+# $NetBSD: options.mk,v 1.4 2024/09/18 11:39:36 gdt Exp $
 
 PKG_OPTIONS_VAR=	PKG_OPTIONS.tiff
 PKG_SUPPORTED_OPTIONS=	lzw

@@ -1,7 +1,8 @@
-# $NetBSD: Makefile,v 1.15 2016/09/08 01:48:39 dholland Exp $
+# $NetBSD: Makefile,v 1.17 2021/12/27 04:27:10 dholland Exp $
 #
 
 DISTNAME=	intercal-0.30
+PKGREVISION=	1
 CATEGORIES=	lang
 MASTER_SITES=	http://www.catb.org/~esr/intercal/
 
@@ -11,10 +12,10 @@ COMMENT=	The ultimate language for obfuscation and job security
 LICENSE=	gnu-gpl-v2
 
 MAKE_JOBS_SAFE=		no
-USE_TOOLS+=	flex yacc
-GNU_CONFIGURE=	yes
+USE_TOOLS+=		flex yacc
+GNU_CONFIGURE=		yes
 INSTALLATION_DIRS+=	bin lib
-INFO_FILES=	yes
+INFO_FILES=		yes
 
 # 0.30 still mostly calls itself 0.29
 PLIST_SUBST+=	PLISTVERSION=0.29

@@ -1,7 +1,14 @@
-@comment $NetBSD: PLIST,v 1.1 2015/11/28 07:33:38 wen Exp $
-include/nlopt.f
+@comment $NetBSD: PLIST,v 1.6 2026/06/06 05:36:07 adam Exp $
 include/nlopt.h
 include/nlopt.hpp
-lib/libnlopt.la
+lib/cmake/nlopt/NLoptConfig.cmake
+lib/cmake/nlopt/NLoptConfigVersion.cmake
+lib/cmake/nlopt/NLoptLibraryDepends-release.cmake
+lib/cmake/nlopt/NLoptLibraryDepends.cmake
+lib/libnlopt.so
+lib/libnlopt.so.1
+lib/libnlopt.so.1.1.0
 lib/pkgconfig/nlopt.pc
 man/man3/nlopt.3
+man/man3/nlopt_minimize.3
+man/man3/nlopt_minimize_constrained.3

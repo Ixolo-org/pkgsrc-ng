@@ -1,6 +1,6 @@
-$NetBSD: patch-ai,v 1.3 2012/04/12 14:01:17 hans Exp $
+$NetBSD: patch-ai,v 1.7 2023/02/22 07:44:55 wiz Exp $
 
---- Imake.tmpl.orig	2009-10-16 21:45:42.000000000 +0000
+--- Imake.tmpl.orig	2023-02-22 02:28:43.000000000 +0000
 +++ Imake.tmpl
 @@ -898,24 +898,18 @@ TCLIBDIR = TclLibDir
  #ifndef ManPath
@@ -33,6 +33,23 @@ $NetBSD: patch-ai,v 1.3 2012/04/12 14:01:17 hans Exp $
  #ifndef AppLoadDefs
  #define AppLoadDefs -D__apploaddir__=$(XAPPLOADDIR)
  #endif
+@@ -1085,14 +1079,14 @@ TCLIBDIR = TclLibDir
+ #endif
+ #endif
+ #ifndef ArAddCmd
+-#if HasLargeTmp || SystemV4
++#if HasLargeTmp || SystemV4 || HasGnuAr
+ #define ArAddCmd ArCmdBase ru
+ #else
+ #define ArAddCmd ArCmdBase rul
+ #endif
+ #endif
+ #ifndef ArExtCmd
+-#if HasLargeTmp || SystemV4
++#if HasLargeTmp || SystemV4 || HasGnuAr
+ #define ArExtCmd ArCmdBase x
+ #else
+ #define ArExtCmd ArCmdBase xl
 @@ -1447,9 +1441,9 @@ TCLIBDIR = TclLibDir
  #ifndef DependCmd
  #if UseGccMakeDepend

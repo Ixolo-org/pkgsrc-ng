@@ -1,28 +1,29 @@
-# $NetBSD: Makefile,v 1.4 2016/07/09 06:38:23 wiz Exp $
+# $NetBSD: Makefile,v 1.12 2025/08/20 11:35:00 wiz Exp $
 
 DISTNAME=		osmo-sdr-0.1
-PKGREVISION=		2
+PKGREVISION=		7
 CATEGORIES=		ham
 MASTER_SITES+=		http://cgit.osmocom.org/osmo-sdr/snapshot/
 EXTRACT_SUFX=		.tar.bz2
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://sdr.osmocom.org/trac/
+HOMEPAGE=		https://osmocom.org/projects/sdr
 COMMENT=		Small form-factor inexpensive SDR (Software Defined Radio)
 LICENSE=		gnu-gpl-v2
 
 USE_LANGUAGES=		c c++
-USE_TOOLS=		cmake perl pkg-config tar
-USE_CMAKE=		yes
+USE_TOOLS=		perl pkg-config tar
 
-#WRKSRC=		${WRKDIR}/osmo-sdr-0.1
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_POLICY_VERSION_MINIMUM=3.5
+
+.include "../../devel/cmake/build.mk"
+CONFIGURE_DIR=		software/libosmosdr
 # Suppress warning for developer
-CMAKE_ARGS+=		-Wno-dev
+CONFIGURE_ARGS+=	-Wno-dev
 
 REPLACE_PERL+=		utils/e4000_distance.pl
 REPLACE_PERL+=		utils/e4000_pl.pl
 
-CONFIGURE_DIRS=		software/libosmosdr
 AUTO_MKDIRS=		yes
 
 post-install:

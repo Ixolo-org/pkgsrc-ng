@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.11 2026/09/08 11:14:59 adam Exp $
+
+BLAKE2s (eth_keyfile-0.10.0.tar.gz) = c1c0012cb1f5408f48b57968357746a3fd8b90e6a7e862bfdec955cb9b6db3ee
+SHA512 (eth_keyfile-0.10.0.tar.gz) = b6ca686dcf07d48ad2788dfdf2cb8a703f9f7a14fad69ea69b2042da82240ad8d76f0a71add2b85af162dd5604f61e5ff693fd361a79a0f311aa4ea8a670e7ff
+Size (eth_keyfile-0.10.0.tar.gz) = 19864 bytes

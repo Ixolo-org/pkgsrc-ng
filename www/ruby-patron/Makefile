@@ -1,10 +1,11 @@
-# $NetBSD: Makefile,v 1.22 2016/03/15 17:00:29 taca Exp $
+# $NetBSD: Makefile,v 1.63 2026/05/14 16:42:23 ryoon Exp $
 
-DISTNAME=	patron-0.5.1
+DISTNAME=	patron-0.13.4
+PKGREVISION=	6
 CATEGORIES=	www
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	https://toland.github.com/patron/
+HOMEPAGE=	https://github.com//toland/patron/
 COMMENT=	Ruby HTTP client library based on libcurl
 LICENSE=	mit
 

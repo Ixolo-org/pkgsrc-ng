@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.9 2015/10/04 12:17:04 taca Exp $
+# $NetBSD: Makefile,v 1.14 2021/06/14 15:12:03 taca Exp $
 
-DISTNAME=	kgio-2.10.0
+DISTNAME=	kgio-2.11.4
 PKGNAME=	${RUBY_PKGPREFIX}-${DISTNAME}
 CATEGORIES=	devel net
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://bogomips.org/kgio/
+HOMEPAGE=	https://yhbt.net/kgio/
 COMMENT=	Provides non-blocking I/O methods for Ruby
 LICENSE=	gnu-lgpl-v2.1
 

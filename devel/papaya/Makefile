@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.34 2016/07/09 06:38:12 wiz Exp $
+# $NetBSD: Makefile,v 1.40 2022/06/28 11:33:41 wiz Exp $
 #
 
 DISTNAME=	papaya-0.1.7
-PKGREVISION=	12
+PKGREVISION=	17
 CATEGORIES=	devel
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=papaya-utils/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://sourceforge.net/projects/papaya-utils/
+HOMEPAGE=	https://sourceforge.net/projects/papaya-utils/
 COMMENT=	Simple scripts for software development
 
 USE_LANGUAGES=	# none, not even C

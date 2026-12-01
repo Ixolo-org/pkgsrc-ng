@@ -1,16 +1,14 @@
-# $NetBSD: Makefile,v 1.39 2014/10/09 14:05:58 wiz Exp $
+# $NetBSD: Makefile,v 1.42 2025/04/21 16:22:09 wiz Exp $
 
 DISTNAME=	bonnie
 PKGNAME=	bonnie-2.06
 PKGREVISION=	3
 CATEGORIES=	benchmarks
-MASTER_SITES=	http://www.textuality.com/bonnie/
+MASTER_SITES=	https://www.textuality.com/bonnie/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.textuality.com/bonnie/index.html
+HOMEPAGE=	https://www.textuality.com/bonnie/index.html
 COMMENT=	Performance Test of Sequential Filesystem I/O and STDIO
-
-NOT_FOR_PLATFORM=	Interix-*-* # has only 32-bit off_t
 
 NO_CONFIGURE=	yes
 WRKSRC=		${WRKDIR}

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2025/05/09 14:11:45 adam Exp $
+
+BLAKE2s (pytest_examples-0.0.18.tar.gz) = 271601d3da8f7f54531ac36ec2fa420d6f19578261bed013568aa83f64958842
+SHA512 (pytest_examples-0.0.18.tar.gz) = 815669c1e76b5b6396469e36a063f5fecdf9db5f89eb49e9fbb0bd9efcdd1e4657160ed9894caba909da71bc1c59081cf1fe6df82d058f4c54d60944360f9311
+Size (pytest_examples-0.0.18.tar.gz) = 21237 bytes

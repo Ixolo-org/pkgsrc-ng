@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.21 2015/04/25 14:20:38 tnn Exp $
+# $NetBSD: buildlink3.mk,v 1.41 2026/09/02 19:01:40 wiz Exp $
 
 BUILDLINK_TREE+=	p5-pango
 
@@ -6,7 +6,7 @@ BUILDLINK_TREE+=	p5-pango
 P5_PANGO_BUILDLINK3_MK:=
 
 BUILDLINK_API_DEPENDS.p5-pango+=	p5-pango>=1.200
-BUILDLINK_ABI_DEPENDS.p5-pango+=		p5-pango>=1.226nb1
+BUILDLINK_ABI_DEPENDS.p5-pango+=	p5-pango>=1.227nb28
 BUILDLINK_PKGSRCDIR.p5-pango?=		../../devel/p5-pango
 
 .include "../../devel/pango/buildlink3.mk"

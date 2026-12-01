@@ -1,7 +1,7 @@
-$NetBSD: distinfo,v 1.4 2015/11/02 23:31:45 agc Exp $
+$NetBSD: distinfo,v 1.7 2025/12/18 13:02:18 nia Exp $
 
-SHA1 (swisswatch-0.06.tar.Z) = 19d6af2db2b628b35bc35e2ea5e57aed7a4e3443
-RMD160 (swisswatch-0.06.tar.Z) = b6e680bb6b961e5e595d1bd0ff205b49907c1129
+BLAKE2s (swisswatch-0.06.tar.Z) = 8f44024c803f5945bb55bb296a7509114122bc38c900e68ce86dfb1143ae3e44
 SHA512 (swisswatch-0.06.tar.Z) = 893a1af30779c19cb439f45d7df44211aa68fa598a5e42fc61b6fac579d4eb10615070afe37d68ddb0035c46adc9ee92eca8fde8836c648341f23396ed9fcbd1
 Size (swisswatch-0.06.tar.Z) = 32075 bytes
 SHA1 (patch-aa) = 1a3cc95170c811ccc816c4326fb4f2b1a22e4713
+SHA1 (patch-swisswatch.c) = ec5bc375db351f7ca7e1c673f819496c6673e8e2

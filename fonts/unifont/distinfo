@@ -1,7 +1,6 @@
-$NetBSD: distinfo,v 1.4 2016/08/31 09:14:49 wiz Exp $
+$NetBSD: distinfo,v 1.30 2023/05/30 08:03:07 wiz Exp $
 
-SHA1 (unifont-9.0.02.tar.gz) = eb5d7d2a96d9b6f13a5ceef1143e35c1e2d4860f
-RMD160 (unifont-9.0.02.tar.gz) = 1dd3e43f71fe5f692ff57e786bcf8df51d58b0f9
-SHA512 (unifont-9.0.02.tar.gz) = 74693fb9e7fdf6cbdb8b71cfeeb8106ea1d52b663def9c29f5b8c62660badd30d624be4b85bc9ca39c47d9d13cef19b1e40c76af361b82fbf3092895d0d48050
-Size (unifont-9.0.02.tar.gz) = 14727178 bytes
+BLAKE2s (unifont-15.0.03.tar.gz) = f3eb48b7d64280c76ec7df2681564ce75b392f777f721dbfa4718b3e52ebc5a7
+SHA512 (unifont-15.0.03.tar.gz) = 9e1c8440cf7825f22715af1fb142638475808b9a6bc17f5cf19a266182a7c3847b32084cfd909b39bcdf494fde90665f62b6a635c92ceef7b24a9e0ba302ac48
+Size (unifont-15.0.03.tar.gz) = 38853512 bytes
 SHA1 (patch-man_Makefile) = 3d4274578270fc8df1e713ffacaecabfa356383a

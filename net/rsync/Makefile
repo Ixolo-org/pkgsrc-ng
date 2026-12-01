@@ -1,24 +1,19 @@
-# $NetBSD: Makefile,v 1.103 2015/12/23 19:53:24 ryoon Exp $
+# $NetBSD: Makefile,v 1.136.2.1 2026/11/11 10:00:38 maya Exp $
 
-DISTNAME=	rsync-3.1.2
-CATEGORIES=	net
-MASTER_SITES=	http://rsync.samba.org/ftp/rsync/ \
-		http://rsync.samba.org/ftp/rsync/old-versions/  \
-		ftp://ftp.fu-berlin.de/unix/network/rsync/
+.include "Makefile.common"
 
-MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://rsync.samba.org/
+PKGREVISION=	1
+
 COMMENT=	Network file distribution/synchronisation utility
-LICENSE=	gnu-gpl-v3
 
-INSTALLATION_DIRS=	bin ${PKGMANDIR}/man1 ${PKGMANDIR}/man5 share/doc/rsync
-
+USE_TOOLS+=		bash:run
 GNU_CONFIGURE=		yes
-CONFIGURE_ARGS+=	--with-included-popt
 CONFIGURE_ARGS+=	--with-rsyncd-conf=${PKG_SYSCONFDIR}/rsyncd.conf
+CONFIGURE_ARGS+=	--with-included-zlib=no
+PKG_SYSCONFSUBDIR=	rsync
 TEST_TARGET=		test
 
-PKG_SYSCONFSUBDIR=	rsync
+REPLACE_BASH=		rsync-ssl
 
 RCD_SCRIPTS=		rsyncd
 RCD_SCRIPT_SRC.rsyncd=	files/rsyncd.sh
@@ -26,14 +21,25 @@ SMF_NAME=		rsyncd
 
 SUBST_CLASSES+=		paths
 SUBST_MESSAGE.paths=	Fixing hardcoded paths.
-SUBST_STAGE.paths=	post-patch
+SUBST_STAGE.paths=	pre-configure
 SUBST_FILES.paths=	rsync.1 rsyncd.conf.5
 SUBST_SED.paths=	-e 's|/etc/rsyncd|${PKG_SYSCONFDIR}/rsyncd|g'
 SUBST_SED.paths+=	-e 's|/usr/bin/rsync|${PREFIX}/bin/rsync|g'
 
-post-install:
-	${INSTALL_DATA} ${WRKSRC}/README ${WRKSRC}/tech_report.tex \
-		${DESTDIR}${PREFIX}/share/doc/rsync
+# test status as of 3.5.2
+# 242 passed
+# 6 failed
+# 129 skipped
 
+.include "options.mk"
+
+.include "../../archivers/lz4/buildlink3.mk"
+# needed for testing
+#.include "../../lang/python/tool.mk"
 .include "../../converters/libiconv/buildlink3.mk"
+.include "../../devel/libidn2/buildlink3.mk"
+.include "../../devel/popt/buildlink3.mk"
+.include "../../devel/xxhash/buildlink3.mk"
+.include "../../devel/zlib/buildlink3.mk"
+.include "../../security/openssl/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

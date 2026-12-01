@@ -1,43 +1,44 @@
-# $NetBSD: Makefile,v 1.26 2016/09/18 22:21:26 wiz Exp $
+# $NetBSD: Makefile,v 1.59 2026/05/20 06:32:56 adam Exp $
 
-PKGNAME=	${PYPKGPREFIX}-${DISTNAME:tl}
-COMMENT=	Framework for writing networked applications
 .include "../../net/py-twisted/Makefile.common"
 
-DEPENDS+=	${PYPKGPREFIX}-OpenSSL>=0.6:../../security/py-OpenSSL
-DEPENDS+=	${PYPKGPREFIX}-ZopeInterface>=3.0.1:../../devel/py-ZopeInterface
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
+COMMENT=	Framework for writing networked applications
 
-REPLACE_PYTHON+=	twisted/mail/test/pop3testserver.py
-REPLACE_PYTHON+=	twisted/trial/test/scripttest.py
-REPLACE_PYTHON+=	twisted/topfiles/setup.py
-REPLACE_PYTHON+=	twisted/python/test/pullpipe.py
+TOOL_DEPENDS+=	${PYPKGPREFIX}-hatchling>=1.10.0:../../devel/py-hatchling
+TOOL_DEPENDS+=	${PYPKGPREFIX}-hatch-fancy-pypi-readme>=22.5.0:../../devel/py-hatch-fancy-pypi-readme
+DEPENDS+=	${PYPKGPREFIX}-attrs>=22.2.0:../../devel/py-attrs
+DEPENDS+=	${PYPKGPREFIX}-automat>=24.8.0:../../devel/py-automat
+DEPENDS+=	${PYPKGPREFIX}-constantly>=15.1:../../devel/py-constantly
+DEPENDS+=	${PYPKGPREFIX}-hyperlink>=17.1.1:../../www/py-hyperlink
+DEPENDS+=	${PYPKGPREFIX}-incremental>=24.7.0:../../devel/py-incremental
+DEPENDS+=	${PYPKGPREFIX}-typing-extensions>=4.2.0:../../devel/py-typing-extensions
+DEPENDS+=	${PYPKGPREFIX}-zope.interface>=5:../../devel/py-zope.interface
+# tls
+DEPENDS+=	${PYPKGPREFIX}-idna>=2.4:../../www/py-idna
+DEPENDS+=	${PYPKGPREFIX}-service_identity>=18.1.0:../../security/py-service_identity
+PYTHON_VERSIONED_DEPENDENCIES+=	OpenSSL
+# conch
+PYTHON_VERSIONED_DEPENDENCIES+=	bcrypt cryptography
+DEPENDS+=	${PYPKGPREFIX}-appdirs>=1.4.0:../../devel/py-appdirs
+# serial
+DEPENDS+=	${PYPKGPREFIX}-serial>=3.0:../../comms/py-serial
+# http2
+DEPENDS+=	${PYPKGPREFIX}-h2>=3.2:../../www/py-h2
+DEPENDS+=	${PYPKGPREFIX}-priority>=1.1.0:../../www/py-priority
+TEST_DEPENDS+=	${PYPKGPREFIX}-hamcrest>=2:../../devel/py-hamcrest
+TEST_DEPENDS+=	${PYPKGPREFIX}-httpx>=0.27:../../www/py-httpx
+TEST_DEPENDS+=	${PYPKGPREFIX}-hypothesis>=6.56:../../devel/py-hypothesis
 
-CFLAGS.SunOS+=	-D_XOPEN_SOURCE=1 -D_XOPEN_SOURCE_EXTENDED=1 -Du_int=uint32_t
+REPLACE_PYTHON+=	src/twisted/mail/test/pop3testserver.py
+REPLACE_PYTHON+=	src/twisted/trial/test/scripttest.py
 
-# twisted will install files present in the source directory even
-# though they were not in the tarball.  Therefore, we must clean the
-# .orig files from patches.  This is done pre-install rather than
-# post-patch so that mkpatches(1) will still work.
-pre-install:
-	rm -f ${WRKSRC}/twisted/runner/portmap.c.orig
+USE_CC_FEATURES=	c99
+USE_LANGUAGES=		c
 
-post-install:
-	cd ${DESTDIR}${PREFIX}/bin && \
-		for i in cftp ckeygen conch mailmail pyhtmlizer tkconch trial twist twistd; \
-		do \
-			${MV} $$i $$i-${PYVERSSUFFIX}; \
-		done
+PY_RENAME_BINARIES=	cftp ckeygen conch mailmail pyhtmlizer tkconch trial twist twistd
 
-# Do not "make package" after running "make test"; this will result in files
-# being installed that should not be.
-do-test:
-	cd ${WRKSRC} && ./build/scripts-${PYVERSSUFFIX}/trial twisted
-
-# created during self test.
-CHECK_FILES_SKIP+=	${PREFIX}/${PYSITELIB}/twisted/plugins/dropin.cache
-
-# egg.mk restricts the Python version list
-.include "../../lang/python/egg.mk"
 .include "../../lang/python/application.mk"
-
+.include "../../lang/python/wheel.mk"
+.include "../../lang/python/versioned_dependencies.mk"
 .include "../../mk/bsd.pkg.mk"

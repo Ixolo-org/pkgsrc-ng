@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2024/10/18 12:04:37 mef Exp $
+
+BLAKE2s (R/cliapp_0.1.2.tar.gz) = 252a5e85462f56ef72e55df617b02f62bd24aa20184ebb30a7746cdb98db8091
+SHA512 (R/cliapp_0.1.2.tar.gz) = 3af0378d7d492224a2190958cac124ad76393aad806712b6807bdf73f4d037870ebe208bfc3e87a2f2aab527f0d8487271d15727fd5024fc26d54f2ceb087f79
+Size (R/cliapp_0.1.2.tar.gz) = 111235 bytes

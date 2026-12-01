@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.2 2016/06/16 04:06:11 markd Exp $
+# $NetBSD: Makefile,v 1.12 2026/03/30 07:41:47 markd Exp $
 
 DISTNAME=	lettrine
-PKGNAME=	tex-${DISTNAME}-1.9
-TEXLIVE_REV=	38268
+PKGNAME=	tex-${DISTNAME}-2.83
+TEXLIVE_REV=	77053
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/lettrine
+HOMEPAGE=	https://ctan.org/pkg/lettrine
 COMMENT=	Typeset dropped capitals
 LICENSE=	lppl-1.3c
 

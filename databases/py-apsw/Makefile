@@ -1,20 +1,23 @@
-# $NetBSD: Makefile,v 1.6 2016/04/11 19:01:45 ryoon Exp $
+# $NetBSD: Makefile,v 1.98 2026/08/11 05:35:18 adam Exp $
 
-DISTNAME=	apsw-3.8.4.2-r1
-PKGNAME=	${PYPKGPREFIX}-${DISTNAME:S/-r/pl/}
-PKGREVISION=	4
-CATEGORIES=	databases
-MASTER_SITES=	https://github.com/rogerbinns/apsw/releases/download/${DISTNAME:C/^[^-]*-//1}/
+DISTNAME=	apsw-3.53.4.0
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME:S/-r1//}
+CATEGORIES=	databases python
+MASTER_SITES=	${MASTER_SITE_GITHUB:=rogerbinns/}
 EXTRACT_SUFX=	.zip
+GITHUB_PROJECT=	apsw
+GITHUB_RELEASE=	${PKGVERSION_NOREV}
 
 MAINTAINER=	rhialto@falu.nl
-HOMEPAGE=	http://rogerbinns.github.io/apsw/
+HOMEPAGE=	https://github.com/rogerbinns/apsw
 COMMENT=	Python wrapper for SQLite
 LICENSE=	zlib
 
-USE_LANGUAGES=	c
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
 
-BUILDLINK_API_DEPENDS.sqlite3+= sqlite3>=3.8.3
+PY_RENAME_BINARIES=	apsw
+
+BUILDLINK_API_DEPENDS.sqlite3+= sqlite3>=${PKGVERSION_NOREV:R}
 .include "../../databases/sqlite3/buildlink3.mk"
-.include "../../lang/python/distutils.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

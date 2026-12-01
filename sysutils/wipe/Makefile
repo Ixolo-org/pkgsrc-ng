@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.9 2016/02/26 10:24:14 jperkin Exp $
+# $NetBSD: Makefile,v 1.13 2025/11/17 11:01:28 wiz Exp $
 #
 
-DISTNAME=		wipe-2.2.0
+DISTNAME=		wipe-2.3.1
 CATEGORIES=		sysutils
 MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=wipe/}
 EXTRACT_SUFX=		.tar.bz2
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://wipe.sourceforge.net/
+HOMEPAGE=		https://wipe.sourceforge.net/
 COMMENT=		Secure data destruction
 LICENSE=		gnu-gpl-v2
 

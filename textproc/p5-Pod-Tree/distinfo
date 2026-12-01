@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.8 2015/11/04 01:59:47 agc Exp $
+$NetBSD: distinfo,v 1.13 2021/10/26 11:22:34 nia Exp $
 
-SHA1 (Pod-Tree-1.25.tar.gz) = c948dc5f49163f5d913259bc54675591e2a0cf12
-RMD160 (Pod-Tree-1.25.tar.gz) = 310ad2b55dc8c386d160d417ae5657254711aaa5
-SHA512 (Pod-Tree-1.25.tar.gz) = b7c757f8e3ea2e9ead3437a129ce24e672b742b1e209b08780d1daccd393a8a6d61b827b4beb68223423984d0bef6ecf06be19c55d90f516e40e7393be48fa34
-Size (Pod-Tree-1.25.tar.gz) = 64140 bytes
+BLAKE2s (Pod-Tree-1.31.tar.gz) = 0c5ebf225ab7daaab0c1fcbc1815f8e337fc91ae9a7c32715d83463b272be792
+SHA512 (Pod-Tree-1.31.tar.gz) = ca0e78579e023c37ac62d49656b92baf503b32080bfef2ada304a42b9565dc7a1b4e0e7319285cb3a4725e112269cef0422e74e6edf2fcdae48e52ffc95b91a6
+Size (Pod-Tree-1.31.tar.gz) = 68737 bytes

@@ -1,26 +1,19 @@
-# $NetBSD: Makefile,v 1.20 2016/06/08 19:24:02 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.39 2026/07/16 19:04:13 wiz Exp $
 
-DISTNAME=		Math-GMP-2.11
-PKGNAME=		p5-${DISTNAME}
-PKGREVISION=		1
-CATEGORIES=		math perl5
-MASTER_SITES=		${MASTER_SITE_PERL_CPAN:=Math/}
+DISTNAME=	Math-GMP-2.25
+PKGNAME=	p5-${DISTNAME}
+PKGREVISION=	4
+CATEGORIES=	math perl5
+MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Math/}
 
-MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://search.cpan.org/dist/Math-GMP/
-COMMENT=		Perl 5 module for high speed arbitrary size integer math
-LICENSE=		gnu-gpl-v2
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://metacpan.org/release/Math-GMP
+COMMENT=	Perl 5 module for high speed arbitrary size integer math
+LICENSE=	gnu-gpl-v2
 
-#BUILD_DEPENDS+= p5-Module-Signature>=0.50:../../security/p5-Module-Signature
-#BUILD_DEPENDS+= p5-Text-SpellChecker>0:../../textproc/p5-Text-SpellChecker
-#BUILD_DEPENDS+= p5-Perl-Critic>0:../../devel/p5-Perl-Critic
-#BUILD_DEPENDS+= p5-Pod-Spell>0:../../textproc/p5-Pod-Spell
-#BUILD_DEPENDS+= p5-Test-Pod>=0.95:../../devel/p5-Test-Pod
-BUILD_DEPENDS+= p5-Devel-CheckLib>=0:../../devel/p5-Devel-CheckLib
-BUILD_DEPENDS+=	p5-Test-YAML-Meta>=0.03:../../devel/p5-Test-YAML-Meta
+TOOL_DEPENDS+=	p5-Alien-GMP-[0-9]*:../../math/p5-Alien-GMP
 
-PERL5_PACKLIST=		auto/Math/GMP/.packlist
+PERL5_PACKLIST=	auto/Math/GMP/.packlist
 
 .include "../../devel/gmp/buildlink3.mk"
 .include "../../lang/perl5/module.mk"

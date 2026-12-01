@@ -1,0 +1,15 @@
+$NetBSD: patch-tools_gpr-tools.gpr,v 1.2 2025/10/12 07:21:14 dkazankov Exp $
+
+Fix name prefix usage
+
+--- tools/gpr2-tools.gpr.orig	2025-04-22 16:25:55.000000000 +0300
++++ tools/gpr2-tools.gpr
+@@ -43,7 +43,7 @@
+ 
+    package Builder extends Shared.Builder is
+       for Executable ("gprbuild-main.adb")   use "gpr2build";
+-      for Executable ("gprconfig.adb")       use "gprconfig";
++      for Executable ("gprconfig.adb")       use "gpr2config";
+       for Executable ("gprclean-main.adb")   use "gpr2clean";
+       for Executable ("gprdoc-main.adb")     use "gprdoc";
+       for Executable ("gprinspect-main.adb") use "gprinspect";

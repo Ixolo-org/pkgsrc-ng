@@ -1,18 +1,30 @@
-# $NetBSD: options.mk,v 1.11 2015/09/30 08:25:37 tnn Exp $
+# $NetBSD: options.mk,v 1.15 2023/05/07 19:13:27 wiz Exp $
 
 PKG_OPTIONS_VAR=	PKG_OPTIONS.tnftp
-PKG_SUPPORTED_OPTIONS=		inet6 ssl socks
-PKG_SUGGESTED_OPTIONS=		inet6
+PKG_SUPPORTED_OPTIONS=	editline inet6 ssl socks
 
 CHECK_BUILTIN.openssl:=	yes
 .include "../../security/openssl/builtin.mk"
 CHECK_BUILTIN.openssl:=	no
 
-.if !empty(USE_BUILTIN.openssl:M[yY][eE][sS])
+.if ${USE_BUILTIN.openssl:U:tl} == yes
 PKG_SUGGESTED_OPTIONS+=	ssl
 .endif
 
+.include "../../mk/bsd.prefs.mk"
+
+.if ${IPV6_READY:tl} == "yes"
+PKG_SUGGESTED_OPTIONS+=	inet6
+.endif
+
 .include "../../mk/bsd.options.mk"
+
+.if !empty(PKG_OPTIONS:Meditline)
+CONFIGURE_ARGS+=	--enable-editcomplete
+.include "../../mk/termcap.buildlink3.mk"
+.else
+CONFIGURE_ARGS+=	--disable-editcomplete
+.endif
 
 .if !empty(PKG_OPTIONS:Msocks)
 CONFIGURE_ARGS+=	--with-socks

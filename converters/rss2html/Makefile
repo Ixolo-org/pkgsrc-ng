@@ -1,17 +1,16 @@
-# $NetBSD: Makefile,v 1.24 2016/03/05 11:28:10 jperkin Exp $
-#
+# $NetBSD: Makefile,v 1.60 2026/05/14 16:40:32 ryoon Exp $
 
 DISTNAME=		rss2html-0.8.2
-PKGREVISION=		7
+PKGREVISION=		40
 CATEGORIES=		converters
-MASTER_SITES=		ftp://ftp.nopcode.org/prj/rss2html/
+MASTER_SITES=		# ftp://ftp.nopcode.org/prj/rss2html/
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.nopcode.org/blog/rss2html.html
+#HOMEPAGE=		http://www.nopcode.org/blog/rss2html.html
 COMMENT=		RSS to HTML converter
 
 GNU_CONFIGURE=	YES
-USE_TOOLS+=		gmake
+USE_TOOLS+=	gmake
 
 INSTALLATION_DIRS+=	bin ${PKGMANDIR}/man1 share/doc/rss2html
 

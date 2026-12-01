@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.37 2016/09/15 15:38:20 gdt Exp $
+# $NetBSD: Makefile,v 1.43 2022/10/26 10:31:22 wiz Exp $
 
-DISTNAME=	guile-www-2.39
-PKGREVISION=	1
+DISTNAME=	guile-www-2.42
+PKGREVISION=	2
 CATEGORIES=	devel www
 MASTER_SITES=	http://download.savannah.nongnu.org/releases/guile-www/
-EXTRACT_SUFX=	.tar.xz
+EXTRACT_SUFX=	.tar.lz
 
 MAINTAINER=	gdt@NetBSD.org
-HOMEPAGE=	http://www.nongnu.org/guile-www/
+HOMEPAGE=	https://www.nongnu.org/guile-www/
 COMMENT=	Guile WWW module
 
 LICENSE=	gnu-gpl-v3
@@ -18,5 +18,5 @@ INFO_FILES=	YES
 
 TEST_TARGET=	check
 
-.include "../../lang/guile20/buildlink3.mk"
+.include "../../lang/guile22/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

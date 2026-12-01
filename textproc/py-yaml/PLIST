@@ -1,6 +1,12 @@
-@comment $NetBSD: PLIST,v 1.6 2012/04/08 20:21:58 wiz Exp $
-${PYSITELIB}/${EGG_FILE}
-${PYSITELIB}/_yaml.so
+@comment $NetBSD: PLIST,v 1.10 2025/04/13 11:11:15 wiz Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/_yaml/__init__.py
+${PYSITELIB}/_yaml/__init__.pyc
+${PYSITELIB}/_yaml/__init__.pyo
 ${PYSITELIB}/yaml/__init__.py
 ${PYSITELIB}/yaml/__init__.pyc
 ${PYSITELIB}/yaml/__init__.pyo

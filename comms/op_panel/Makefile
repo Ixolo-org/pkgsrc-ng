@@ -1,15 +1,17 @@
-# $NetBSD: Makefile,v 1.10 2016/07/09 06:37:55 wiz Exp $
+# $NetBSD: Makefile,v 1.20 2022/09/26 05:22:23 jnemeth Exp $
 #
 
-DISTNAME=	op_panel-0.29
-PKGREVISION=	8
+DISTNAME=	op_panel-0.30
+PKGREVISION=	5
 CATEGORIES=	comms
-MASTER_SITES=	http://www.asternic.org/files/
+# now points to somebody's personal page
+# MASTER_SITES=	http://www.asternic.org/files/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.asternic.org/
+# now points to somebody's personal page
+# HOMEPAGE=	https://www.asternic.org/
 COMMENT=	Flash Operator Panel for Asterisk
-#LICENSE=	gnu-gpl-v2
+LICENSE=	gnu-gpl-v2
 
 FOP=		op_panel
 MESSAGE_SUBST+=	FOP=${FOP}
@@ -50,11 +52,11 @@ CONF_FILES+=		${EGDIR}/op_panel.conf ${PKG_SYSCONFDIR}/op_panel.conf
 
 SUBST_CLASSES+=		paths
 SUBST_FILES.paths=	${WRKDIR}/${FOP}.conf.dist
-SUBST_SED.paths+=	-e 's,@PREFIX@,${PREFIX},g'
-SUBST_SED.paths+=	-e 's,@SMDIR@,${SMDIR},g'
-SUBST_SED.paths+=	-e 's,@PKG_SYSCONFDIR@,${PKG_SYSCONFDIR},g'
-SUBST_SED.paths+=	-e 's,@PERL5@,${PERL5},g'
-SUBST_STAGE.paths=	post-patch
+SUBST_VARS.paths=	PREFIX
+SUBST_VARS.paths+=	SMDIR
+SUBST_VARS.paths+=	PKG_SYSCONFDIR
+SUBST_VARS.paths+=	PERL5
+SUBST_STAGE.paths=	pre-configure
 
 INSTALLATION_DIRS+=	share/examples/${FOP}
 INSTALLATION_DIRS+=	share/${FOP}

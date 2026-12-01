@@ -1,35 +1,33 @@
-# $NetBSD: Makefile,v 1.69 2016/09/13 13:45:12 adam Exp $
+# $NetBSD: Makefile,v 1.100 2026/05/25 09:40:35 adam Exp $
 
-DISTNAME=	python-ldap-2.4.27
-PKGNAME=	${DISTNAME:S/python/${PYPKGPREFIX}/}
+DISTNAME=	python_ldap-3.4.7
+PKGNAME=	${DISTNAME:S/python_/${PYPKGPREFIX}-/}
 CATEGORIES=	databases python
 MASTER_SITES=	${MASTER_SITE_PYPI:=p/python-ldap/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.python-ldap.org/
+HOMEPAGE=	https://www.python-ldap.org/
 COMMENT=	LDAP client API for Python
 LICENSE=	python-software-foundation
 
-PY_LDAP_LIBRARY_DIRS=		${BUILDLINK_PREFIX.openldap-client}/lib
-PY_LDAP_INCLUDE_DIRS=		${BUILDLINK_PREFIX.openldap-client}/include
-PY_LDAP_LIBS=			ldap_r lber ssl crypto
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # not yet ported as of 2.4.13
+.include "../../mk/bsd.prefs.mk"
+.if ${OPSYS} == "NetBSD" && ${OPSYS_VERSION} < 099907
+# Needs openldap>=2.4.48 for openldap.h.
+# Unfortunately, version detection on the native version fails.
+PREFER.openldap-client=	pkgsrc
+.endif
 
-.include "options.mk"
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+DEPENDS+=	${PYPKGPREFIX}-asn1>=0.3.7:../../security/py-asn1
+DEPENDS+=	${PYPKGPREFIX}-asn1-modules>=0.1.5:../../security/py-asn1-modules
+TEST_DEPENDS+=	openldap-server-[0-9]*:../../databases/openldap-server
+TEST_ENV+=	BIN=${PREFIX}/bin
+TEST_ENV+=	SBIN=${PREFIX}/sbin
+TEST_ENV+=	SLAPD=${PREFIX}/libexec/slapd
 
-SUBST_CLASSES+=		setup
-SUBST_STAGE.setup=	pre-configure
-SUBST_FILES.setup=	setup.cfg
-SUBST_SED.setup=	-e 's|@PY_LDAP_LIBRARY_DIRS@|${PY_LDAP_LIBRARY_DIRS:Q}|'
-SUBST_SED.setup+=	-e 's|@PY_LDAP_INCLUDE_DIRS@|${PY_LDAP_INCLUDE_DIRS:Q}|'
-SUBST_SED.setup+=	-e 's|@PY_LDAP_LIBS@|${PY_LDAP_LIBS}|'
-
-USE_TOOLS+=		pax
-
-REPLACE_PYTHON=		Lib/ldap/controls/readentry.py
-
+BUILDLINK_API_DEPENDS.openldap-client+=	openldap-client>=2.4.48
 .include "../../databases/openldap-client/buildlink3.mk"
+.include "../../security/cyrus-sasl/buildlink3.mk"
 .include "../../security/openssl/buildlink3.mk"
-.include "../../lang/python/application.mk"
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

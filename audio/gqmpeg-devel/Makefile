@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.50 2016/08/03 10:22:29 adam Exp $
+# $NetBSD: Makefile,v 1.78 2026/09/02 19:00:49 wiz Exp $
 
 DISTNAME=		gqmpeg-0.91.1
-PKGREVISION=		29
+PKGREVISION=		54
 CATEGORIES=		audio
 MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=gqmpeg/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://gqmpeg.sourceforge.net/
+HOMEPAGE=		https://gqmpeg.sourceforge.net/
 COMMENT=		GTK+ front end to mpg123
 LICENSE=		gnu-gpl-v2
 

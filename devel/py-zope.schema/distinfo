@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2025/10/27 07:01:09 adam Exp $
+
+BLAKE2s (zope_schema-8.1.tar.gz) = e15c120cb7205c2fba4218e75dc5fea5e02d19d64f7a76e42cb928b4f35d0fd0
+SHA512 (zope_schema-8.1.tar.gz) = 832541957c2c4222f044ba3bdd062b5a9cd6413b132df8066507299f0674fba919469acbab6d266ae4e0cde7f6ca676553c7083ee4b1413aa4c656379af639cb
+Size (zope_schema-8.1.tar.gz) = 109902 bytes

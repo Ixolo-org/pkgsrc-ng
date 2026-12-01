@@ -1,15 +1,14 @@
-# $NetBSD: Makefile,v 1.6 2015/05/05 18:33:51 wiz Exp $
+# $NetBSD: Makefile,v 1.12 2024/03/24 10:49:09 markd Exp $
 
 DISTNAME=	mfware
-PKGNAME=	tex-${DISTNAME}-2014
-TEXLIVE_REV=	36017
+PKGNAME=	tex-${DISTNAME}-2024
+TEXLIVE_REV=	70015
 
 MAINTAINER=	minskim@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/mfware
-COMMENT=	Supporting tools for use with MetaFont
-#LICENSE=	knuth
+HOMEPAGE=	https://ctan.org/pkg/mfware
+COMMENT=	Supporting tools for use with Metafont
+LICENSE=	public-domain
 
-CONFLICTS+=	teTeX-texmf<=3.0nb22
 DEPENDS+=	web2c-[0-9]*:../../print/web2c
 
 .include "../../print/texlive/package.mk"

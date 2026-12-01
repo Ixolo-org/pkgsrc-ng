@@ -23,7 +23,6 @@
  * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 #include "test.h"
-__FBSDID("$FreeBSD: head/lib/libarchive/test/test_write_format_tar_ustar.c 201247 2009-12-30 05:59:21Z kientzle $");
 
 static int
 is_null(const char *p, size_t l)
@@ -217,7 +216,7 @@ DEFINE_TEST(test_write_format_tar_ustar)
 	myAssertEqualMem(e + 148, "010034\0 ", 8); /* checksum */
 	myAssertEqualMem(e + 156, "0", 1); /* linkflag */
 	myAssertEqualMem(e + 157, "", 1); /* linkname */
-	myAssertEqualMem(e + 257, "ustar\000000", 8); /* signature/version */
+	myAssertEqualMem(e + 257, "ustar\00000", 8); /* signature/version */
 	myAssertEqualMem(e + 265, "", 1); /* uname */
 	myAssertEqualMem(e + 297, "", 1); /* gname */
 	myAssertEqualMem(e + 329, "000000 ", 8); /* devmajor */
@@ -238,7 +237,7 @@ DEFINE_TEST(test_write_format_tar_ustar)
 	myAssertEqualMem(e + 148, "010707\0 ", 8); /* checksum */
 	myAssertEqualMem(e + 156, "0", 1); /* linkflag */
 	myAssertEqualMem(e + 157, "", 1); /* linkname */
-	myAssertEqualMem(e + 257, "ustar\000000", 8); /* signature/version */
+	myAssertEqualMem(e + 257, "ustar\00000", 8); /* signature/version */
 	myAssertEqualMem(e + 265, "", 1); /* uname */
 	myAssertEqualMem(e + 297, "", 1); /* gname */
 	myAssertEqualMem(e + 329, "000000 ", 8); /* devmajor */
@@ -257,7 +256,7 @@ DEFINE_TEST(test_write_format_tar_ustar)
 	myAssertEqualMem(e + 148, "007747\0 ", 8); /* checksum */
 	myAssertEqualMem(e + 156, "5", 1); /* typeflag */
 	myAssertEqualMem(e + 157, "", 1); /* linkname */
-	myAssertEqualMem(e + 257, "ustar\000000", 8); /* signature/version */
+	myAssertEqualMem(e + 257, "ustar\00000", 8); /* signature/version */
 	myAssertEqualMem(e + 265, "", 1); /* uname */
 	myAssertEqualMem(e + 297, "", 1); /* gname */
 	myAssertEqualMem(e + 329, "000000 ", 8); /* devmajor */
@@ -276,7 +275,7 @@ DEFINE_TEST(test_write_format_tar_ustar)
 	myAssertEqualMem(e + 148, "011446\0 ", 8); /* checksum */
 	myAssertEqualMem(e + 156, "2", 1); /* linkflag */
 	myAssertEqualMem(e + 157, "file", 5); /* linkname */
-	myAssertEqualMem(e + 257, "ustar\000000", 8); /* signature/version */
+	myAssertEqualMem(e + 257, "ustar\00000", 8); /* signature/version */
 	myAssertEqualMem(e + 265, "", 1); /* uname */
 	myAssertEqualMem(e + 297, "", 1); /* gname */
 	myAssertEqualMem(e + 329, "000000 ", 8); /* devmajor */
@@ -295,7 +294,7 @@ DEFINE_TEST(test_write_format_tar_ustar)
 	myAssertEqualMem(e + 148, "034242\0 ", 8); /* checksum */
 	myAssertEqualMem(e + 156, "0", 1); /* linkflag */
 	myAssertEqualMem(e + 157, "", 1); /* linkname */
-	myAssertEqualMem(e + 257, "ustar\000000", 8); /* signature/version */
+	myAssertEqualMem(e + 257, "ustar\00000", 8); /* signature/version */
 	myAssertEqualMem(e + 265, "", 1); /* uname */
 	myAssertEqualMem(e + 297, "", 1); /* gname */
 	myAssertEqualMem(e + 329, "000000 ", 8); /* devmajor */
@@ -314,7 +313,7 @@ DEFINE_TEST(test_write_format_tar_ustar)
 	myAssertEqualMem(e + 148, "026230\0 ", 8); /* checksum */
 	myAssertEqualMem(e + 156, "0", 1); /* linkflag */
 	myAssertEqualMem(e + 157, "", 1); /* linkname */
-	myAssertEqualMem(e + 257, "ustar\000000", 8); /* signature/version */
+	myAssertEqualMem(e + 257, "ustar\00000", 8); /* signature/version */
 	myAssertEqualMem(e + 265, "", 1); /* uname */
 	myAssertEqualMem(e + 297, "", 1); /* gname */
 	myAssertEqualMem(e + 329, "000000 ", 8); /* devmajor */
@@ -333,7 +332,7 @@ DEFINE_TEST(test_write_format_tar_ustar)
 	myAssertEqualMem(e + 148, "055570\0 ", 8); /* checksum */
 	myAssertEqualMem(e + 156, "0", 1); /* linkflag */
 	myAssertEqualMem(e + 157, "", 1); /* linkname */
-	myAssertEqualMem(e + 257, "ustar\000000", 8); /* signature/version */
+	myAssertEqualMem(e + 257, "ustar\00000", 8); /* signature/version */
 	myAssertEqualMem(e + 265, "", 1); /* uname */
 	myAssertEqualMem(e + 297, "", 1); /* gname */
 	myAssertEqualMem(e + 329, "000000 ", 8); /* devmajor */

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.8 2023/06/11 07:48:42 markd Exp $
+
+BLAKE2s (thmtools.r67018.tar.xz) = 58d2e7c2d06c63d358975cdf111f0e838e1d9310917386f7b0d727bc0d2de8ee
+SHA512 (thmtools.r67018.tar.xz) = 7d150df3f868339c6bcccb2e881105d9eba11bab8cbbbf42d5a696a7496cfbb87f0ca848e5cf7a63239e563a75515b15d4acc4a72046ca9539c4597e077333be
+Size (thmtools.r67018.tar.xz) = 13416 bytes

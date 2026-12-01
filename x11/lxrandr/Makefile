@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.3 2016/08/03 10:23:36 adam Exp $
+# $NetBSD: Makefile,v 1.31 2026/09/02 19:05:19 wiz Exp $
 
-DISTNAME=	lxrandr-0.3.1
-PKGREVISION=	1
+DISTNAME=	lxrandr-0.3.2
+PKGREVISION=	18
 CATEGORIES=	x11
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=lxde/}
 EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	youri@NetBSD.org
-HOMEPAGE=	http://lxde.org/
+HOMEPAGE=	https://github.com/lxde/lxrandr
 COMMENT=	Simple graphical front end to the xrandr extension
 LICENSE=	gnu-gpl-v2
 

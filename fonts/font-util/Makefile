@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.12 2015/03/15 20:41:17 wiz Exp $
+# $NetBSD: Makefile,v 1.19 2026/04/26 04:37:40 wiz Exp $
 
-DISTNAME=		font-util-1.3.1
+DISTNAME=		font-util-1.4.2
 CATEGORIES=		fonts
 MASTER_SITES=		${MASTER_SITE_XORG:=font/}
-EXTRACT_SUFX=		.tar.bz2
+EXTRACT_SUFX=		.tar.xz
 
-MAINTAINER=		joerg@NetBSD.org
-HOMEPAGE=		http://xorg.freedesktop.org/
+MAINTAINER=		pkgsrc-users@NetBSD.org
+HOMEPAGE=		https://xorg.freedesktop.org/
 COMMENT=		Tools for truncating and subseting of ISO10646-1 BDF fonts
 
 GNU_CONFIGURE=		yes

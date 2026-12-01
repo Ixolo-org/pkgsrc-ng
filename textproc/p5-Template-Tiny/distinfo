@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2015/11/04 01:59:49 agc Exp $
+$NetBSD: distinfo,v 1.9 2026/08/19 05:55:35 wen Exp $
 
-SHA1 (Template-Tiny-1.12.tar.gz) = 7952aa6c74c16c7b5d9b27166b06640e5e9e2073
-RMD160 (Template-Tiny-1.12.tar.gz) = 725137d0a3e800168294bd8376cf148d82b2e7c1
-SHA512 (Template-Tiny-1.12.tar.gz) = 056b3dcffea92533b0c61423edede96654a98d9a2bed13753b03e3dc2849ba2c5d41607cb604b8752909cb07771d152e3c3c90f514f7eccaebd60b34bc270da2
-Size (Template-Tiny-1.12.tar.gz) = 17559 bytes
+BLAKE2s (Template-Tiny-1.16.tar.gz) = 9df7b6c61424d8d3c20283e6bca79402beb89707e689669c014584fb5736cd69
+SHA512 (Template-Tiny-1.16.tar.gz) = 490c136eace71e8c2462500c08a69554ba77310b5106b1af954820a30acd3df2104d9630e381bb0da00bb19ec3a77064185ada44330ef308650ddeb26f1b931b
+Size (Template-Tiny-1.16.tar.gz) = 32349 bytes

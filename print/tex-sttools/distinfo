@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.7 2016/08/07 09:09:40 markd Exp $
+$NetBSD: distinfo,v 1.14 2026/03/31 09:37:26 markd Exp $
 
-SHA1 (tex-sttools-41567/sttools.tar.xz) = 14cc1437b317a5a2f42294358d4f88b9f5eb6580
-RMD160 (tex-sttools-41567/sttools.tar.xz) = 5b262654ea3411b91f75ca0cecdf0da421b2e26d
-SHA512 (tex-sttools-41567/sttools.tar.xz) = 4442d4c9a572499384d2f080a356be079734efa74b8cedf7195611351018b42d87b29af0dc82b3f36730a782eb071efedcd3a2cb0218a5a8ef36262a5cd35bb2
-Size (tex-sttools-41567/sttools.tar.xz) = 12992 bytes
+BLAKE2s (sttools.r77682.tar.xz) = dcd9d9bb33c902f6a8ced76151b002a9242631c200d0e223086d1590a59d04fd
+SHA512 (sttools.r77682.tar.xz) = 1aec9639771d08f2c6af2112ee227e9c88a93e9325535c5a41272d67fb29383cb7d22938c1b2dd7c24dd961a333374b525f8ec4cfd69eb070f9985476b64a38c
+Size (sttools.r77682.tar.xz) = 12916 bytes

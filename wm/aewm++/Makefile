@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.16 2016/07/24 20:12:34 rillig Exp $
+# $NetBSD: Makefile,v 1.20 2025/11/17 11:01:36 wiz Exp $
 #
 
 DISTNAME=	aewm++-1.0.24
@@ -8,10 +8,10 @@ MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=sapphire/}
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://sapphire.sourceforge.net/
+HOMEPAGE=	https://sapphire.sourceforge.net/
 COMMENT=	Fork of the popular minimal window manager aewm
 
-USE_LANGUAGES=	c c++
+USE_LANGUAGES=	c c++03
 
 INSTALL_MAKE_FLAGS=	PKGMANDIR=${PKGMANDIR}
 

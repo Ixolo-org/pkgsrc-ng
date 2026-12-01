@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.8 2026/08/23 08:31:44 wiz Exp $
+
+BLAKE2s (nerd-fonts/3.5.1/BitstreamVeraSansMono.tar.xz) = 3fa48d76e9796ee892c88c40a9d4935a20adb38ceebf2e21b35b6c13371fd2f7
+SHA512 (nerd-fonts/3.5.1/BitstreamVeraSansMono.tar.xz) = a94f481ebeded5333ecb6824c03257efc47bddc26d568af64e5eb6cf15cbba5a52a5b8342f091b4056cc47ffaadde81c65f92d686f729902fc162c3006400f67
+Size (nerd-fonts/3.5.1/BitstreamVeraSansMono.tar.xz) = 2498960 bytes

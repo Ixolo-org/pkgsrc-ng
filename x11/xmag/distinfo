@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.7 2015/11/04 03:29:09 agc Exp $
+$NetBSD: distinfo,v 1.11 2024/10/13 07:29:47 wiz Exp $
 
-SHA1 (xmag-1.0.6.tar.bz2) = 77c4b23765a1a30afde46a6e57afd77f20d58185
-RMD160 (xmag-1.0.6.tar.bz2) = 83f18c5edbc13efba09930acea6cc657744922c9
-SHA512 (xmag-1.0.6.tar.bz2) = 98f3c8e0c58f31cd4f1736ba9c5cd68dba3b2e2de6191988de8ae3e91b1d310803461840189ad56be45ee57c9ca05a2c63544a49b02ce6f79f2ebc14c59613de
-Size (xmag-1.0.6.tar.bz2) = 143112 bytes
+BLAKE2s (xmag-1.0.8.tar.xz) = 2f513630c871de3188b28545c307c455d52b2a361d875452cc88f32f3b4dfe5a
+SHA512 (xmag-1.0.8.tar.xz) = d4dbf6bf60a5a3ac88309cdc8f07284a20bd3b044795cd54e002ee5956fa317a09e5f21a9469a6fd9a786f109d8592d8b8e5128ac86850391a6445ccc1f7a11c
+Size (xmag-1.0.8.tar.xz) = 141688 bytes

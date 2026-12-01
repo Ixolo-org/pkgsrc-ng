@@ -1,12 +1,13 @@
-# $NetBSD: Makefile,v 1.3 2016/06/08 17:43:28 wiz Exp $
+# $NetBSD: Makefile,v 1.5 2022/01/04 20:53:01 wiz Exp $
 
 DISTNAME=	docopt-0.6.2
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
-CATEGORIES=	devel
+PKGREVISION=	1
+CATEGORIES=	devel python
 MASTER_SITES=	${MASTER_SITE_PYPI:=d/docopt/}
 
 MAINTAINER=	imil@NetBSD.org
-HOMEPAGE=	https://pypi.python.org/pypi/docopt/
+HOMEPAGE=	http://docopt.org/
 COMMENT=	Helps creating command-line interfaces
 LICENSE=	mit
 

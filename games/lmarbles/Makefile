@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.15 2015/04/25 14:23:00 tnn Exp $
+# $NetBSD: Makefile,v 1.20 2025/11/17 11:00:51 wiz Exp $
 
-DISTNAME=	lmarbles-1.0.7
-PKGREVISION=	8
+DISTNAME=	lmarbles-1.0.8
+PKGREVISION=	1
 CATEGORIES=	games
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=lgames/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://lgames.sourceforge.net/
+HOMEPAGE=	https://lgames.sourceforge.net/
 COMMENT=	Atomix-like puzzle
 
 GNU_CONFIGURE=		yes

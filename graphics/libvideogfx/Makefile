@@ -1,19 +1,22 @@
-# $NetBSD: Makefile,v 1.25 2013/02/16 11:18:12 wiz Exp $
+# $NetBSD: Makefile,v 1.30 2025/04/24 14:14:30 wiz Exp $
 #
 
 DISTNAME=	libvideogfx-1.0.3
-PKGREVISION=	9
+PKGREVISION=	11
 CATEGORIES=	graphics
 MASTER_SITES=	http://rachmaninoff.informatik.uni-mannheim.de/libvideogfx/data/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://rachmaninoff.informatik.uni-mannheim.de/libvideogfx/index.html
+#HOMEPAGE=	http://rachmaninoff.informatik.uni-mannheim.de/libvideogfx/index.html
 COMMENT=	C++ library for low-level video processing
 LICENSE=	gnu-lgpl-v2.1
 
 USE_LANGUAGES=	c c++
 USE_LIBTOOL=	YES
 GNU_CONFIGURE=	YES
+
+# Fails with C++14 default language
+FORCE_CXX_STD=	c++03
 
 BUILDLINK_DEPMETHOD.libXt?=	build
 

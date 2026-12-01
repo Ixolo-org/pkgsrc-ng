@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2016/02/16 13:43:09 leot Exp $
+$NetBSD: distinfo,v 1.10 2026/06/26 06:39:21 adam Exp $
 
-SHA1 (hpack-2.1.0.tar.gz) = 0b27281e0e135bb910653fe81b94ec0071cf9104
-RMD160 (hpack-2.1.0.tar.gz) = 01674159d5adfdd9e294c50def4e5a7803d1f404
-SHA512 (hpack-2.1.0.tar.gz) = 07196e3f1e62dd63adc5411fa0f84fe9b668df453aa38e570ee0b80eb8159f37d584dd3103a849ac9ffce1692d21c778cb896d688035ef62d9d8e7dcd8f3bef4
-Size (hpack-2.1.0.tar.gz) = 20032 bytes
+BLAKE2s (hpack-4.2.0.tar.gz) = 987517036fb32aa691e9faa4e09f79490b15b46c9809d89e470e558651b5248f
+SHA512 (hpack-4.2.0.tar.gz) = fb801284b26343e56a93c1570ff990c6f6c5cc59458b180fd62dd9ba6c0c64a4576cdfba596fa206a1e750c6bf52d397346418f5d16edd664d21d28bb08f13e2
+Size (hpack-4.2.0.tar.gz) = 51300 bytes

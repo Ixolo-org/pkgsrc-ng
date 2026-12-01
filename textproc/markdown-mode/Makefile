@@ -1,18 +1,17 @@
-# $NetBSD: Makefile,v 1.7 2013/07/30 19:15:15 wiz Exp $
+# $NetBSD: Makefile,v 1.11 2022/05/14 22:25:41 dholland Exp $
 
-DISTNAME=	markdown-mode
-PKGNAME=	${EMACS_PKGNAME_PREFIX}${DISTNAME}-2.0
+DISTNAME=	markdown-mode-2.4
+PKGNAME=	${EMACS_PKGNAME_PREFIX}${DISTNAME}
+PKGREVISION=	1
 CATEGORIES=	textproc
-MASTER_SITES=	http://jblevins.org/projects/markdown-mode/
-DIST_SUBDIR=	${DISTNAME}-2.0
-EXTRACT_SUFX=	.el
+MASTER_SITES=	${MASTER_SITE_GITHUB:=jrblevin/}
+GITHUB_TAG=	v${PKGVERSION_NOREV}
 
 MAINTAINER=	minskim@NetBSD.org
-HOMEPAGE=	http://jblevins.org/projects/markdown-mode/
+HOMEPAGE=	https://jblevins.org/projects/markdown-mode/
 COMMENT=	Emacs major mode for editing Markdown-formatted text files
 LICENSE=	gnu-gpl-v2
 
-WRKSRC=		${WRKDIR}
 USE_LANGUAGES=	# none
 NO_CONFIGURE=	yes
 

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2023/02/08 21:53:03 nikita Exp $
+
+BLAKE2s (guile-syntax-highlight-0.2.0.tar.gz) = 7acee2720dd9977bef573f156e961dafbd544f3b042f9f8ad5b1f3c1b76a2268
+SHA512 (guile-syntax-highlight-0.2.0.tar.gz) = c6410d7b45df7059e17b379860241e74ed4aaf7fbdff37cfff13219e8d51adfa31ad93ae6e9aac104f989d54ff1eeccacb7bf4007e2a3c4107e32fcd268c5dee
+Size (guile-syntax-highlight-0.2.0.tar.gz) = 81103 bytes

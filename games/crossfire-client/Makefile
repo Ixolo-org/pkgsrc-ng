@@ -1,9 +1,39 @@
-# $NetBSD: Makefile,v 1.22 2016/07/09 06:38:18 wiz Exp $
+# $NetBSD: Makefile,v 1.90 2026/09/02 19:02:08 wiz Exp $
 
-.include "../../games/crossfire-client/Makefile.common"
-PKGREVISION=	18
+DISTNAME=	crossfire-client-1.75.3
+PKGREVISION=	19
+CATEGORIES=	games
+MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=crossfire/}
 
-COMMENT=	Multi-player graphical arcade and adventure game; X11 client
+MAINTAINER=	adam@NetBSD.org
+HOMEPAGE=	https://crossfire.real-time.com/
+COMMENT=	Multi-player graphical arcade and adventure game (client)
+LICENSE=	gnu-gpl-v2
 
-.include "../../x11/libX11/buildlink3.mk"
+CONFLICTS+=	crossfire-client-gtk2-[0-9]*
+SUPERSEDES+=	crossfire-client-gtk2-[0-9]*
+SUPERSEDES+=	crossfire-client-gtk-[0-9]*
+
+USE_CC_FEATURES=	c99
+USE_LANGUAGES=		c
+USE_TOOLS+=		pkg-config perl:run
+
+REPLACE_PERL+=	common/items.pl
+
+CMAKE_CONFIGURE_ARGS+=  -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+
+# Gtk2 has to be built with X11: fatal error: 'gdk/gdkx.h' file not found.
+
+.include "../../audio/SDL2_mixer/buildlink3.mk"
+.include "../../devel/SDL2/buildlink3.mk"
+.include "../../devel/cmake/build.mk"
+.include "../../graphics/MesaLib/buildlink3.mk"
+.include "../../graphics/SDL2_image/buildlink3.mk"
+.include "../../graphics/glu/buildlink3.mk"
+.include "../../graphics/hicolor-icon-theme/buildlink3.mk"
+.include "../../graphics/png/buildlink3.mk"
+.include "../../lang/vala/buildlink3.mk"
+.include "../../sysutils/desktop-file-utils/desktopdb.mk"
+.include "../../www/curl/buildlink3.mk"
+.include "../../x11/gtk2/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

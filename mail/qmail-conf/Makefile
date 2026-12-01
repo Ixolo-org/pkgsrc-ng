@@ -1,27 +1,27 @@
-# $NetBSD: Makefile,v 1.28 2012/10/08 12:19:29 asau Exp $
-#
+# $NetBSD: Makefile,v 1.41 2025/05/22 04:51:29 schmonz Exp $
 
 DISTNAME=		qmail-conf-0.60
-PKGREVISION=		3
+PKGREVISION=		6
 CATEGORIES=		mail
-MASTER_SITES=		http://www.din.or.jp/~ushijima/qmail-conf/
+MASTER_SITES=		http://woodsheep.jp/qmail-conf/
 DISTFILES=		${DISTNAME}${EXTRACT_SUFX} djbdns-1.05${EXTRACT_SUFX}
+SITES.djbdns-1.05.tar.gz= http://cr.yp.to/djbdns/
 
 MAINTAINER=		schmonz@NetBSD.org
-HOMEPAGE=		http://www.din.or.jp/~ushijima/qmail-conf.html
+HOMEPAGE=		http://woodsheep.jp/qmail-conf.html
 COMMENT=		Collection of tools for setting up qmail services
+LICENSE=		public-domain
 
-DEPENDS+=		checkpassword-[0-9]*:../../sysutils/checkpassword
 DEPENDS+=		daemontools>=0.70:../../sysutils/daemontools
 DEPENDS+=		qmail>=1.03nb7:../../mail/qmail
-DEPENDS+=		ucspi-tcp>=0.86:../../net/ucspi-tcp
+DEPENDS+=		{ucspi-tcp6-[0-9]*,ucspi-tcp-[0-9]*}:../../net/ucspi-tcp6
 
-SITES.djbdns-1.05.tar.gz=	http://cr.yp.to/djbdns/ ftp://cr.yp.to/djbdns/
+FORCE_C_STD=		c89
 
-DJB_RESTRICTED=		NO
-DJB_CONFIG_CMDS=	${ECHO} ${LOCALBASE:Q} > ${WRKSRC}/conf-ucspi-tcp
+DJB_CONFIG_CMDS=	${ECHO} ${PREFIX:Q} > ${WRKSRC}/conf-ucspi-tcp;
+DJB_ERRNO_FIXUP=	../djbdns-1.05/error.h
 
-SUBST_FILES.djbware+=	../djbdns-1.05/error.h
+.include "options.mk"
 
 pre-build:
 	cd ${WRKSRC} && ${MAKE} -f Makefile.ini djbdns="../djbdns-1.05"

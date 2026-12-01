@@ -1,9 +1,8 @@
-$NetBSD: distinfo,v 1.49 2016/09/19 09:16:18 mef Exp $
+$NetBSD: distinfo,v 1.73 2025/04/11 07:02:38 wiz Exp $
 
-SHA1 (fldigi-3.23.14.tar.gz) = 611dabeb7f072e5a54cb833f9caaaf640ef4541f
-RMD160 (fldigi-3.23.14.tar.gz) = 396e310dccfacfae4efc69e8a3d0040ecc454f3e
-SHA512 (fldigi-3.23.14.tar.gz) = 9adfef9e5b9048bbcc43842260bdd1fde16370c0621215d416afc88c3f0c7c28f981a53859711225d0b4452a33a742e3a6add10a65b3c3dbecdba33e8ed3bea0
-Size (fldigi-3.23.14.tar.gz) = 3115714 bytes
-SHA1 (patch-src_include_qrunner.h) = c395684f676bcd06e0d0f8a95a9c22dc92667879
-SHA1 (patch-src_misc_configuration.cxx) = 4ebf0c46913f73047ad5b858f6d4ae9def82ec60
+BLAKE2s (fldigi-4.1.01.tar.gz) = 35fb81226f38aa127651f313179736444b858e2987204697173442b6c39c41ea
+SHA512 (fldigi-4.1.01.tar.gz) = f0fa33714b56d396dea59511083546765a34c645aa03875d0c6bb38af89ff79ecad6b5556895a6615d18b6340d50d94beb69e92c4a488fed346863fa1e378633
+Size (fldigi-4.1.01.tar.gz) = 3916445 bytes
+SHA1 (patch-scripts_mkappbundle.sh) = e5029f71ce2474b2781c891faffd74c572d3f3eb
+SHA1 (patch-src_misc_configuration.cxx) = 6eb188f479f2586d5aee9f919832703a9d6fa86a
 SHA1 (patch-src_misc_newinstall.cxx) = 2c215e9423d27dd4f4657221b17cf4ed3f12355c

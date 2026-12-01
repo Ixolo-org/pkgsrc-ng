@@ -1,8 +1,7 @@
-$NetBSD: distinfo,v 1.7 2016/08/24 10:01:21 wiz Exp $
+$NetBSD: distinfo,v 1.12 2021/10/26 09:59:02 nia Exp $
 
-SHA1 (id3-1.0.0.tar.xz) = 26bf0cd599f4754adb453189598df9ce68cce2ec
-RMD160 (id3-1.0.0.tar.xz) = 6616235d06c815357369cd339bb2f50579d9776e
-SHA512 (id3-1.0.0.tar.xz) = 94e88c3a47118bdd2778cc64f5ea009d1a3a872431be945f0dab2f5cbd4b5c82dc61d39049ff1f528ab0f013ccd0e938a856d33d1bda5bc96ecfb9c4284a6e55
-Size (id3-1.0.0.tar.xz) = 13596 bytes
-SHA1 (patch-aa) = 48ded9b7447c8d10f56500ef20a52c5a4a587376
+BLAKE2s (id3-1.1.2.tar.xz) = 33568e6e4a44ca677b9bcb2c28bad975a462f2ab6fe651d27461beef10cdbc06
+SHA512 (id3-1.1.2.tar.xz) = 39a96bcac200680d59d78496d0e40699f73ad890b1077d2e33732492a2b5d2a8bc3ee24eae8740c6915cd28409fa3ba8e154811e473c72b121c4e9e7a9fb27d3
+Size (id3-1.1.2.tar.xz) = 16176 bytes
+SHA1 (patch-aa) = a75251bde75266785cf6e1a2466d339d2739c60a
 SHA1 (patch-ab) = 85f3a012d044b7844adb9cfe6300a948ea30ff78

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2026/03/26 08:07:46 markd Exp $
+
+BLAKE2s (hyphen-occitan.r78069.tar.xz) = afce47acb535bc8b441fc5eca06f610cb97bb81a94587e7ce15db3defc190bd7
+SHA512 (hyphen-occitan.r78069.tar.xz) = 9080822fda2e31f8f53f65dcd269af52ded32f284492ee1e20c539c2756cac868ea07031482e8f5aa2fb4282d92e3fdc7c38d4c1b2ae19a5fc3c73298f57f798
+Size (hyphen-occitan.r78069.tar.xz) = 3304 bytes

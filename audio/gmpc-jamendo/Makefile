@@ -1,10 +1,9 @@
-# $NetBSD: Makefile,v 1.12 2016/08/03 10:22:28 adam Exp $
+# $NetBSD: Makefile,v 1.62 2026/09/02 19:00:48 wiz Exp $
 
 DISTNAME=	gmpc-jamendo-11.8.16
-PKGREVISION=	10
+PKGREVISION=	57
 CATEGORIES=	audio
-MASTER_SITES=	http://download.sarine.nl/Programs/gmpc/11.8/ \
-		${MASTER_SITE_SOURCEFORGE:=musicpd/}
+MASTER_SITES=	https://download.sarine.nl/Programs/gmpc/11.8/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	http://gmpc.wikia.com/wiki/GMPC_PLUGIN_JAMENDO
@@ -14,6 +13,9 @@ LICENSE=	gnu-gpl-v2
 GNU_CONFIGURE=	yes
 USE_LIBTOOL=	yes
 USE_TOOLS+=	intltool msgfmt pkg-config
+
+CFLAGS+=	-Wno-implicit-function-declaration
+CFLAGS+=	-Wno-incompatible-pointer-types
 
 .include "../../audio/gmpc/buildlink3.mk"
 .include "../../textproc/libxml2/buildlink3.mk"

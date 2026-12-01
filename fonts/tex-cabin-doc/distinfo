@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.3 2016/06/16 03:57:26 markd Exp $
+$NetBSD: distinfo,v 1.13 2024/02/03 03:57:09 markd Exp $
 
-SHA1 (tex-cabin-39875/cabin.doc.tar.xz) = d8e1b08f4947f3a51c7a9ca3ce0501e330edc1a8
-RMD160 (tex-cabin-39875/cabin.doc.tar.xz) = f2934622312d927b704e4ec40da334f5aa180cac
-SHA512 (tex-cabin-39875/cabin.doc.tar.xz) = cb2fc1b880d53ec2226ef62f1c5e1c2d3492a4285f77a1490da632cc594e6471cc4930e5a798af09c29dcbff8b554b249c6720caccd83b88170d841517ac8fd0
-Size (tex-cabin-39875/cabin.doc.tar.xz) = 184592 bytes
+BLAKE2s (cabin.doc.r68373.tar.xz) = 5fda905ef6469d68b4f4d1a7c34035d584a81fdec75c743d6236731710bb4a5f
+SHA512 (cabin.doc.r68373.tar.xz) = 95353266181cfda03973d68472ad564185abac4d828141e339183f69380f99151e0a3165f099235db54be8a3ee35ffe069512240633972f4b7dbf14ca1e06126
+Size (cabin.doc.r68373.tar.xz) = 229840 bytes

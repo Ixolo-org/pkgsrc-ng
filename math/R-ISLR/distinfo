@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2022/12/18 07:06:41 mef Exp $
+
+BLAKE2s (R/ISLR_1.4.tar.gz) = 4b176b0ddf9b08d5f9ae61d5ff88f03438e4cc83859a9af56d7b9843d9beb504
+SHA512 (R/ISLR_1.4.tar.gz) = 2fe504e7465ebad873d7da1abffd95a6948f3ba5a84e9558112857657d837b6cf9cbea020b31f0518ec23b8320d23f0be51f5cbdea4b40af63a9edda8163740b
+Size (R/ISLR_1.4.tar.gz) = 1756715 bytes

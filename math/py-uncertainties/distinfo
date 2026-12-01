@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.13 2026/01/11 09:02:04 adam Exp $
+
+BLAKE2s (uncertainties-3.2.4.tar.gz) = efdfc9a94cefd96b44bb3797ca32eaf63de1115f751d23920d2186cade8ed728
+SHA512 (uncertainties-3.2.4.tar.gz) = 6653b687393b0fc4b779c0dafd6d3115ee57e1f77f3a7d4351e0e790f1faf42dbf0298f72572123e624a590e75fa6c98c2a0de2d869353884273666f6ed61aa4
+Size (uncertainties-3.2.4.tar.gz) = 162075 bytes

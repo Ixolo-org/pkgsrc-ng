@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.12 2014/12/15 12:37:01 jperkin Exp $
+# $NetBSD: Makefile,v 1.15 2021/03/21 10:21:07 fcambus Exp $
 #
 
-DISTNAME=	atasm106
-PKGNAME=	atasm-1.06
+DISTNAME=	atasm109
+PKGNAME=	atasm-1.09
 CATEGORIES=	devel cross emulators
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=atasm/}
 EXTRACT_SUFX=	.zip
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://sourceforge.net/projects/atasm/
+HOMEPAGE=	https://sourceforge.net/projects/atasm/
 COMMENT=	Cross-assembler for 6502 optimized to code for Atari 8 bit computers
 LICENSE=	gnu-gpl-v2
 
@@ -23,7 +23,7 @@ EXAMPLE_DIR=	${PREFIX}/share/examples/atasm
 INSTALLATION_DIRS=	bin ${PKGMANDIR}/man1 ${DOCDIR} ${EXAMPLE_DIR}
 
 SUBST_CLASSES+=		docdir
-SUBST_FILES.docdir=	atasm.1.in
+SUBST_FILES.docdir=	src/atasm.1.in
 SUBST_STAGE.docdir=	pre-install
 SUBST_SED.docdir=	-e 's,%%DOCDIR%%,${DOCDIR},g'
 SUBST_MESSAGE.docdir=	Edit DOCDIR variable

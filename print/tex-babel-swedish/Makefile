@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.1 2015/05/04 12:44:51 markd Exp $
+# $NetBSD: Makefile,v 1.4 2021/06/03 04:26:38 markd Exp $
 
 DISTNAME=	babel-swedish
-PKGNAME=	tex-${DISTNAME}-2.3d
-TEXLIVE_REV=	30296
+PKGNAME=	tex-${DISTNAME}-2.3e
+TEXLIVE_REV=	57647
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/babel-swedish
+HOMEPAGE=	https://ctan.org/pkg/babel-swedish
 COMMENT=	Babel support for typesetting Swedish
 LICENSE=	lppl-1.3c
 

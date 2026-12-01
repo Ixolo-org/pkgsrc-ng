@@ -1,12 +1,14 @@
-# $NetBSD: Makefile,v 1.8 2012/12/17 14:38:58 taca Exp $
+# $NetBSD: Makefile,v 1.13 2023/04/30 13:46:18 taca Exp $
 
-DISTNAME=	stringex-1.5.1
+DISTNAME=	stringex-2.8.6
 CATEGORIES=	textproc
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://github.com/rsl/stringex
+HOMEPAGE=	https://github.com/rsl/stringex
 COMMENT=	Some (hopefully) useful extensions to Rubys String class
 LICENSE=	mit
+
+USE_LANGUAGES=	# none
 
 .include "../../lang/ruby/gem.mk"
 .include "../../mk/bsd.pkg.mk"

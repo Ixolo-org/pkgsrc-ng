@@ -1,16 +1,33 @@
-# $NetBSD: Makefile,v 1.5 2016/06/04 21:31:49 markd Exp $
+# $NetBSD: Makefile,v 1.55 2026/09/02 19:03:48 wiz Exp $
 
-DISTNAME=	phonon-backend-vlc-0.9.0
+DISTNAME=	phonon-backend-vlc-0.12.0
 PKGNAME=	${DISTNAME:S/-/-qt5-/}
+PKGREVISION=	2
+CATEGORIES=	multimedia
+MASTER_SITES=	${MASTER_SITE_KDE:=phonon/phonon-backend-vlc/0.12.0/}
+EXTRACT_SUFX=	.tar.xz
 
+MAINTAINER=	markd@NetBSD.org
 COMMENT=	Multimedia API for KF5 - VLC backend
+HOMEPAGE=	https://community.kde.org/Phonon
+LICENSE=	gnu-lgpl-v2.1
 
-.include "../../multimedia/phonon-backend-vlc/Makefile.common"
+USE_TOOLS+=	pkg-config
+USE_LANGUAGES=	c c++
 
-BUILD_DEPENDS+=	extra-cmake-modules>=5.19.0:../../devel/extra-cmake-modules
+CMAKE_CONFIGURE_ARGS+=	-DKDE_INSTALL_QTPLUGINDIR=${QTDIR}/plugins
+CMAKE_CONFIGURE_ARGS+=	-DPHONON_BUILD_QT6=OFF
 
-CMAKE_ARGS+=	-DPHONON_BUILD_PHONON4QT5=ON
+pre-configure:
+	${LN} -sf ${QTDIR}/bin/qmake ${BUILDLINK_DIR}/bin/
 
+# locale files conflict with qt6 version
+post-install:
+	rm -rf ${DESTDIR}${PREFIX}/share
+
+.include "../../devel/cmake/build.mk"
+
+.include "../../devel/extra-cmake-modules/buildlink3.mk"
+.include "../../multimedia/vlc/buildlink3.mk"
 .include "../../multimedia/phonon-qt5/buildlink3.mk"
-
 .include "../../mk/bsd.pkg.mk"

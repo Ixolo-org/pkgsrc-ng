@@ -1,7 +1,7 @@
-# $NetBSD: Makefile,v 1.17 2016/03/05 11:27:48 jperkin Exp $
+# $NetBSD: Makefile,v 1.25 2025/04/24 14:14:17 wiz Exp $
 
 PKGNAME=	evas-png-${EVAS_VERSION}
-PKGREVISION=	2
+PKGREVISION=	5
 COMMENT=	Evas PNG image loader
 
 EVAS_IMAGE_LOADERS=	png

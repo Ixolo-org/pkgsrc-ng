@@ -1,13 +1,18 @@
-# $NetBSD: Makefile,v 1.22 2016/08/03 10:22:44 adam Exp $
+# $NetBSD: Makefile,v 1.61 2026/09/02 19:02:01 wiz Exp $
 
 DISTNAME=		xnp2-0.86
-PKGREVISION=		1
+PKGREVISION=		36
 CATEGORIES=		emulators
-MASTER_SITES=		http://www.nonakap.org/np2/release/
+#MASTER_SITES=		https://www.nonakap.org/np2/release/
 EXTRACT_SUFX=		.tar.bz2
 
+PATCHFILES=		xnp2-r2805.patch
+PATCHFILES+=		xnp2-r2846.patch
+#PATCH_SITES=		https://www.nonakap.org/np2/
+PATCH_DIST_STRIP=	-p0
+
 MAINTAINER=		tsutsui@NetBSD.org
-HOMEPAGE=		http://www.nonakap.org/np2/
+#HOMEPAGE=		https://www.nonakap.org/np2/
 COMMENT=		Neko Project II PC-9801 emulator
 LICENSE=		modified-bsd
 
@@ -18,9 +23,10 @@ CONFIGURE_DIRS=		x11
 GNU_CONFIGURE=		yes
 
 CONFIGURE_ARGS+=	--enable-build-all
-# XXX audio/SDL2_mixer requires multimedia/smpeg2 but it conflicts with
-#     multimedia/smpeg which is required by audio/SDL_mixer
-CONFIGURE_ARGS+=	--disable-sdl2
+CONFIGURE_ARGS+=	--enable-sdl2
+
+# Workaround for glib2-2.68.0 c++ fallout.
+CXXFLAGS+=		-DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_66
 
 INSTALLATION_DIRS+=	share/doc/xnp2 ${PKGMANDIR}/ja/man1
 
@@ -34,7 +40,8 @@ post-install:
 
 BUILDLINK_API_DEPENDS.gtk2+=	gtk2+>=2.6.0
 .include "../../x11/gtk2/buildlink3.mk"
-.include "../../devel/SDL/buildlink3.mk"
-.include "../../audio/SDL_mixer/buildlink3.mk"
+BUILDLINK_API_DEPENDS.SDL2+=	SDL2>=2.0.3
+.include "../../devel/SDL2/buildlink3.mk"
+.include "../../audio/SDL2_mixer/buildlink3.mk"
 .include "../../devel/libusb1/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

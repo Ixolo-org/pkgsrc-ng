@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.3 2015/11/03 20:44:28 agc Exp $
+$NetBSD: distinfo,v 1.7 2021/11/05 20:45:06 rhialto Exp $
 
-SHA1 (font-awesome-4.4.0.zip) = e879dbe0c2230e20017d56bf0022c6bb7ecb4af8
-RMD160 (font-awesome-4.4.0.zip) = 0057e66540be44475830096604b7a5de97b0c50c
-SHA512 (font-awesome-4.4.0.zip) = df5a1766e4995e7a70d5dd45eaf240261c0f7f9575b46830bcbf05378a58bf9d6f69d0380c93342a0fd1ea98943c64505d0a3e8e1465aa030c94e13d173e5987
-Size (font-awesome-4.4.0.zip) = 534967 bytes
+BLAKE2s (fontawesome-free-5.15.0-web.zip) = 21c19dc2f42b4f4a67cdb4701b51656fe52184ba2a3f6c034d527173e4cdbbb2
+SHA512 (fontawesome-free-5.15.0-web.zip) = 8af38d011df87f083d6359275b7b9b565e9646fd8f1b65f7c218c8fca128f73d530ce9d5746cd4384f2bfa16326ba8e3353c575e0df0d2e81a9652fd2e76d245
+Size (fontawesome-free-5.15.0-web.zip) = 5465195 bytes

@@ -1,21 +1,21 @@
-# $NetBSD: Makefile,v 1.11 2016/07/09 06:38:44 wiz Exp $
+# $NetBSD: Makefile,v 1.22 2026/07/16 19:04:36 wiz Exp $
 #
 
 DISTNAME=	Perlbal-1.80
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	5
+PKGREVISION=	14
 CATEGORIES=	net
-MASTER_SITES=	http://search.cpan.org/CPAN/authors/id/D/DO/DORMANDO/
-USE_TOOLS+= perl
+MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/D/DO/DORMANDO/}
+USE_TOOLS+=	perl
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	http://danga.com/perlbal/
 COMMENT=	Very configurable load balancer in perl
 LICENSE=	${PERL5_LICENSE}
-REPLACE_PERL+= lib/Perlbal.pm
-REPLACE_PERL+= lib/Perlbal/*.pm
-REPLACE_PERL+= lib/Perlbal/Plugin/*.pm
-REPLACE_PERL+= lib/Perlbal/Test/*.pm
+REPLACE_PERL+=	lib/Perlbal.pm
+REPLACE_PERL+=	lib/Perlbal/*.pm
+REPLACE_PERL+=	lib/Perlbal/Plugin/*.pm
+REPLACE_PERL+=	lib/Perlbal/Test/*.pm
 
 DEPENDS+=	p5-IO-Socket-SSL>=0:../../security/p5-IO-Socket-SSL
 DEPENDS+=	p5-IO-AIO>=0:../../devel/p5-IO-AIO

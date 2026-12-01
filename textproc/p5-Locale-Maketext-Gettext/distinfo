@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 01:59:45 agc Exp $
+$NetBSD: distinfo,v 1.6 2022/04/02 10:42:39 wen Exp $
 
-SHA1 (Locale-Maketext-Gettext-1.28.tar.gz) = 6c89bd772685b3c0653cde9a693602fe2f25575b
-RMD160 (Locale-Maketext-Gettext-1.28.tar.gz) = 7c66c4c67b64cd38f051cfd377f594be1d7eb4ce
-SHA512 (Locale-Maketext-Gettext-1.28.tar.gz) = 16795a82f252c79e285f6d0f7e87b9903994caf43f717bb8cce5b148d3559c41e5c7bd5312081a8a5bb435600efeee46992bca6f18407c88a5b496c6e37eb27a
-Size (Locale-Maketext-Gettext-1.28.tar.gz) = 55013 bytes
+BLAKE2s (Locale-Maketext-Gettext-1.32.tar.gz) = 37f93bd8fc04742a34c1b1813ef8f0577704e2454f811efe6d29fdefa3516bbe
+SHA512 (Locale-Maketext-Gettext-1.32.tar.gz) = a366b7e11a6f5fc219f7fec66d020b1948cd318668c0be4e26fe0058fea66447bd9e8c078ba245109f7fe0fe5bfb682fcd1be979366dd6123e7216e41bb09833
+Size (Locale-Maketext-Gettext-1.32.tar.gz) = 55139 bytes

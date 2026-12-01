@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.29 2016/06/08 19:22:20 wiz Exp $
+# $NetBSD: Makefile,v 1.47.2.2 2026/11/23 15:08:22 maya Exp $
 
-DISTNAME=	JSON-XS-3.02
-PKGNAME=	p5-${DISTNAME}0
-PKGREVISION=	1
-CATEGORIES=	textproc perl5
-MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=JSON/}
+DISTNAME=	JSON-XS-4.06
+PKGNAME=	p5-${DISTNAME}
+CATEGORIES=	converters perl5
+MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/M/ML/MLEHMANN/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/JSON-XS/
+HOMEPAGE=	https://metacpan.org/release/JSON-XS
 COMMENT=	JSON serialising/deserialising, done correctly and fast
 LICENSE=	${PERL5_LICENSE}
 

@@ -1,7 +1,5 @@
-$NetBSD: distinfo,v 1.1 2015/11/27 14:03:33 adam Exp $
+$NetBSD: distinfo,v 1.6 2024/05/06 10:15:09 adam Exp $
 
-SHA1 (libspatialite-4.3.0a.tar.gz) = 56176d6722e469d6863d27a2b17b0b181c2f1f87
-RMD160 (libspatialite-4.3.0a.tar.gz) = ee8d9f3f69f1c70f041b418e0e51a05ec40a5be7
-SHA512 (libspatialite-4.3.0a.tar.gz) = adfd63e8dde0f370b07e4e7bb557647d2bfb5549205b60bdcaaca69ff81298a3d885e7c1ca515ef56dd0aca152ae940df8b5dbcb65bb61ae0a9337499895c3c0
-Size (libspatialite-4.3.0a.tar.gz) = 4440660 bytes
-SHA1 (patch-configure) = 1ee6a1551f9f059bd34bee47993acd4a019d4a82
+BLAKE2s (libspatialite-5.1.0.tar.gz) = d805344c41e30b089db576e0e57b925250b01d9fdcb10deda71eaaed990c195c
+SHA512 (libspatialite-5.1.0.tar.gz) = 2745b373e31cea58623224def6090c491b58409803bb71231450dfa2cfdf3aafc3fc6f680585d55d085008f8cf362c3062ae67ffc7d80257775a22eb81ef1e57
+Size (libspatialite-5.1.0.tar.gz) = 6517377 bytes

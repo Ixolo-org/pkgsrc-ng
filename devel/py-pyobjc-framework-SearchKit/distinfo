@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 03:29:14 agc Exp $
+$NetBSD: distinfo,v 1.27 2026/08/12 08:52:49 adam Exp $
 
-SHA1 (pyobjc-framework-SearchKit-3.0.4.tar.gz) = 35488ece9f9cb67bbef6e891b0239ed1736bf82d
-RMD160 (pyobjc-framework-SearchKit-3.0.4.tar.gz) = 0a90432df9debef372f7a4436cdaacc6905d8850
-SHA512 (pyobjc-framework-SearchKit-3.0.4.tar.gz) = 70d9617d4e90c77704d2d5c38c64ab0662b62c3ef6aa41557df96a86f64be18dab15ee8cf8e3e87e74cb26ce5dc57b141f94a01f6f2fa77d72fdc5f1968d29cd
-Size (pyobjc-framework-SearchKit-3.0.4.tar.gz) = 38259 bytes
+BLAKE2s (pyobjc_framework_searchkit-12.2.2.tar.gz) = 66a72df816b79ee6bb46fff485d7e6daff64fd7c3515e86295d742d4c94ace5d
+SHA512 (pyobjc_framework_searchkit-12.2.2.tar.gz) = 0afb47c9df8ce63f1926522639c958a4d057ea4d09b089d9d8e2676a54684803864748e039603497dacac9e2f2607183108814e2aff47f19a92df8d6b80200a1
+Size (pyobjc_framework_searchkit-12.2.2.tar.gz) = 31281 bytes

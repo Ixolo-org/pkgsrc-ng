@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.8 2026/07/07 13:10:21 adam Exp $
+
+BLAKE2s (openapi_spec_validator-0.9.0.tar.gz) = d091af3c7c45c39a2dab2ac14bf0cdf80b458f3be8e9e87ac17b53055a5f66eb
+SHA512 (openapi_spec_validator-0.9.0.tar.gz) = 3ac96550a803f9be06c817ce414e9ca5e63a4df209db1d813b2491376e4184fe76e508fee63b925e8d6973232c481ea0c0ccb1f8b9acce53d58d0175691a465a
+Size (openapi_spec_validator-0.9.0.tar.gz) = 1756839 bytes

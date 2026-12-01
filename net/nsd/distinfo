@@ -1,8 +1,6 @@
-$NetBSD: distinfo,v 1.55 2016/09/14 12:51:41 ryoon Exp $
+$NetBSD: distinfo,v 1.97.2.1 2026/11/20 13:48:06 maya Exp $
 
-SHA1 (nsd-4.1.12.tar.gz) = 5ac1d6df977371a6c661d932fb606a480e8e37ce
-RMD160 (nsd-4.1.12.tar.gz) = 089be8d2901326657e4694ffc56602ab1b7c963d
-SHA512 (nsd-4.1.12.tar.gz) = f78c0a24669ce8a0cf5640d90f5dfc8756009a840545feddd9c466a5f0b7441d470efb267f7ad38ed45321a6f8b75ad7db9b13bdaefab55b7614ebb3e9bd183b
-Size (nsd-4.1.12.tar.gz) = 1080273 bytes
-SHA1 (patch-aa) = d9a423d5faa8da9a213b21fd2712225ac9645091
-SHA1 (patch-util.c) = acaf676e675fc07ef51b4c1cc056214731bc193f
+BLAKE2s (nsd-4.15.3.tar.gz) = 7e4f600a44727b309fe237fe1c7ab7092b3b5300b03afd8fd86313f4475a66c7
+SHA512 (nsd-4.15.3.tar.gz) = 009b35390a643439a054a73a9743cb00b07632b21af9aa856d1763e268bb9a8ce8c67c94dc4b179d681a1df8bc5b26a85f324c03ee3e3a627a394d371fcaf5b9
+Size (nsd-4.15.3.tar.gz) = 1620092 bytes
+SHA1 (patch-Makefile.in) = 93f77704ee6730aef41955511807ce2f4b6cfc90

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2025/01/30 05:09:15 pho Exp $
+
+BLAKE2s (binary-orphans-1.0.5.tar.gz) = f4b86d690b127acd1ac1af34b6f587fda502ab2f0d04e2ec7a1c82de29d878d6
+SHA512 (binary-orphans-1.0.5.tar.gz) = 95917874e026de052c2129c108f872b000515a21e6a9078afd73d0784464ee862851ad7b43f16fdca2e3fcf0d7cf097a678a41f3a8f74ec745827842303e4984
+Size (binary-orphans-1.0.5.tar.gz) = 3289 bytes

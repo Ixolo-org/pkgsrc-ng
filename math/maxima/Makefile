@@ -1,24 +1,23 @@
-# $NetBSD: Makefile,v 1.47 2016/07/09 06:38:33 wiz Exp $
+# $NetBSD: Makefile,v 1.64 2025/11/17 11:01:07 wiz Exp $
 
-DISTNAME=		maxima-5.38.0
-# On updates, please make sure editors/TeXmacs knows about the new
-# version number.
-# (if needed, patch plugins/maxima/bin/{maxima_detect,tm_maxima})
-PKGREVISION=		1
+DISTNAME=		maxima-5.44.0
+PKGREVISION=		5
 CATEGORIES=		math
 MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=maxima/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://maxima.sourceforge.net/
+HOMEPAGE=		https://maxima.sourceforge.net/
 COMMENT=		Computer algebra system
 LICENSE=		gnu-gpl-v2
 
 # Note: lisp backend is depended and setup up for in options.mk
 DEPENDS+=		tk-[0-9]*:../../x11/tk
 
+CHECK_PORTABILITY_SKIP=	doc/info/fix_tab
+
 GNU_CONFIGURE=		yes
 USE_TOOLS+=		gmake makeinfo perl
-REPLACE_SH=		doc/misc/grepforvariables.sh
+TEXINFO_REQD=		5.0
 
 INFO_FILES=		yes
 TEST_TARGET=		check

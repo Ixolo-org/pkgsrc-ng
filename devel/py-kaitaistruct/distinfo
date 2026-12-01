@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2025/10/30 15:21:21 adam Exp $
+
+BLAKE2s (kaitaistruct-0.11.tar.gz) = b6452e5dcf782596efbfbfd93f1be2b6a02135add07ef0c8864077abf1ccacac
+SHA512 (kaitaistruct-0.11.tar.gz) = 4abcd0a801d134dd49f950ee0d920151c48c3b2b859f251b50d525c995e83e824ebf0fe02e7f6e576406f383921ba60d5ea764dacb6ae4162683d48c118bd090
+Size (kaitaistruct-0.11.tar.gz) = 11519 bytes

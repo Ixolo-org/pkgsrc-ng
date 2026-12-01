@@ -1,9 +1,9 @@
-# $NetBSD: Makefile,v 1.18 2016/08/17 00:06:45 ryoon Exp $
+# $NetBSD: Makefile,v 1.38 2025/12/22 06:08:15 adam Exp $
 
+PKGREVISION= 8
 .include "../../multimedia/xine-lib/Makefile.common"
 
 PKGNAME=	${XINE_PKGNAME:S/lib/v4l/}
-PKGREVISION=	4
 CATEGORIES=	multimedia
 COMMENT=	The v4l input plugin for xine-lib
 
@@ -12,7 +12,7 @@ NOT_FOR_PLATFORM=	NetBSD-*-*
 
 DEPENDS+=	xine-lib>=1rc3a:../../multimedia/xine-lib
 
-BUILD_DIRS=	src/input
+BUILD_DIRS=		src/input
 CONFIGURE_ARGS+=	--without-x --disable-xinerama
 CONFIGURE_ARGS+=	--disable-vcd
 

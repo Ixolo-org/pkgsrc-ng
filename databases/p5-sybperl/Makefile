@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.31 2016/09/19 13:04:20 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.66 2026/07/16 19:01:47 wiz Exp $
 
-DISTNAME=	sybperl-2.16
+DISTNAME=	sybperl-2.19
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	21
+PKGREVISION=	30
 CATEGORIES=	databases perl5
 MASTER_SITES=	http://www.peppler.org/downloads/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.peppler.org/freeware/sybperl.html
+HOMEPAGE=	https://github.com/mpeppler/sybperl
 COMMENT=	Perl modules for using Sybase/MS-SQL databases
 
 PERL5_PACKLIST=		auto/Sybase/.packlist
@@ -18,13 +17,13 @@ BUILD_DEFS+=		SYBASE
 
 .if defined(USE_SYBASE_OPENCLIENT) && empty(USE_SYBASE_OPENCLIENT:M[Nn][Oo])
 .  if defined(SYBASE) || exists(${SYBASE}/lib/libct.so)
-BUILDLINK_PASSTHRU_DIRS=${SYBASE}
-_SYBASE=		${SYBASE}
+BUILDLINK_PASSTHRU_DIRS=	${SYBASE}
+_SYBASE=			${SYBASE}
 .  else
-PKG_FAIL_REASON+=	"You must define SYBASE to the base directory of your Open Client."
+PKG_FAIL_REASON+=		"You must define SYBASE to the base directory of your Open Client."
 .  endif
 .else
-_SYBASE=		${BUILDLINK_PREFIX.freetds}
+_SYBASE=			${BUILDLINK_PREFIX.freetds}
 .endif
 
 PERL5_LDFLAGS+=		${COMPILER_RPATH_FLAG}${_SYBASE}/lib

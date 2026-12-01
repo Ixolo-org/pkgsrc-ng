@@ -1,36 +1,41 @@
-# $NetBSD: Makefile,v 1.14 2016/07/09 06:39:09 wiz Exp $
+# $NetBSD: Makefile,v 1.28 2025/11/17 11:01:36 wiz Exp $
 #
 
 DISTNAME=	fvwm-themes-${THEM_VER}
-PKGREVISION=	13
+PKGREVISION=	2
 CATEGORIES=	wm
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=fvwm-themes/}
 EXTRACT_SUFX=	.tar.bz2
 DISTFILES+=	${DISTNAME}${EXTRACT_SUFX}	\
 		fvwm-themes-extra-${THEM_VER}.tar.bz2
-LICENSE=	gnu-gpl-v2
 
 MAINTAINER=	gendalia@NetBSD.org
-HOMEPAGE=	http://fvwm-themes.sourceforge.net/
+HOMEPAGE=	https://fvwm-themes.sourceforge.net/
 COMMENT=	Configuration framework for fvwm2 with samples
+LICENSE=	gnu-gpl-v2
 
-DEPENDS+=	{fvwm,fvwm2}>=2.4.8:../../wm/fvwm
+DEPENDS+=	fvwm>=2.5.8:../../wm/fvwm
+DEPENDS+=	ImageMagick-[0-9]*:../../graphics/ImageMagick
 
-THEM_VER=	0.6.2
+THEM_VER=	0.7.0
 EXTRACT_ONLY=	${DISTNAME}${EXTRACT_SUFX}
 
-USE_TOOLS+=	perl:run
+USE_TOOLS+=	aclocal automake autoconf autoreconf
+USE_TOOLS+=	bsdtar bzip2 gzip lex perl:run yacc
 GNU_CONFIGURE=	YES
 
+CONFIGURE_ENV+=		PERL=${PERL5}
 CONFIGURE_ARGS+=	--with-ft-datadir=${PREFIX}/share/fvwm2
 CONFIGURE_ARGS+=	--x-includes=${X11BASE}/include --x-libraries=${X11BASE}/lib
+GNU_CONFIGURE_STRICT=	no	# autoconf 2.57 is too old
 
 REPLACE_PERL+=	themes/cde/modules/create-buttonbar-config
+REPLACE_PERL+=	themes/redmondxp/modules/FvwmThemesPanelManager
 
 #### 1 ####
 SUBST_CLASSES+=			Makefile
 SUBST_FILES.Makefile=		Makefile.am Makefile.in
-SUBST_SED.Makefile= 		-e 's|FT_DATADIR=@FT_DATADIR@|FT_DATADIR=${DESTDIR}@FT_DATADIR@|'
+SUBST_SED.Makefile=		-e 's|FT_DATADIR=@FT_DATADIR@|FT_DATADIR=${DESTDIR}@FT_DATADIR@|'
 SUBST_STAGE.Makefile=		pre-configure
 SUBST_MESSAGE.Makefile=		Modify shell script (Makefile)
 
@@ -48,8 +53,8 @@ SUBST_CLASSES+=			fvwm-menuapp
 SUBST_FILES.fvwm-menuapp=	bin/fvwm-themes-menuapp-destdir.in
 # -my $ftDir = "@FT_DATADIR@"
 # +my $ftDir = "${DESTDIR}@FT_DATADIR@"
-SUBST_SED.fvwm-menuapp= 	-e 's|$$userDir, $$ftDataDir|$$userDir, \"${DESTDIR}\".$$ftDataDir|'
-SUBST_SED.fvwm-menuapp= 	-e 's|my $$ftDir = "@FT_DATADIR@"|my $$ftDir = \"${DESTDIR}@FT_DATADIR@\"|'
+SUBST_SED.fvwm-menuapp=		-e 's|$$userDir, $$ftDataDir|$$userDir, \"${DESTDIR}\".$$ftDataDir|'
+SUBST_SED.fvwm-menuapp+=	-e 's|my $$ftDir = "@FT_DATADIR@"|my $$ftDir = \"${DESTDIR}@FT_DATADIR@\"|'
 SUBST_STAGE.fvwm-menuapp=	pre-configure
 SUBST_MESSAGE.fvwm-menuapp=	Fixing FT_DATADIR (fvwm-themes-datadir)
 
@@ -67,12 +72,10 @@ SUBST_SED.root_prefix=		-e 's|\/^$$ROOT_PREFIX\/\/|\|\^${DESTDIR}\|\||'
 SUBST_STAGE.root_prefix=	pre-configure
 SUBST_MESSAGE.root_prefix=	root_prefix tweak implementing
 
-#### 6 ####
-SUBST_CLASSES+=			theme-cfg
-SUBST_FILES.theme-cfg=		${DESTDIR}${PREFIX}/share/fvwm2/themes/current/theme.cfg
-SUBST_SED.theme-cfg=		-e 's|${WRKDR}/.destdir||'
-SUBST_STAGE.theme-cfg=		post-install
-SUBST_MESSAGE.theme-cfg=	theme-cfg tweak implementing
+SUBST_CLASSES+=			destdir
+SUBST_STAGE.destdir=		post-install
+SUBST_FILES.destdir=		${DESTDIR}${PREFIX}/share/fvwm2/themes/current/theme.cfg
+SUBST_SED.destdir=		-e 's,${DESTDIR}${PREFIX},${PREFIX},'
 
 # Copied from bin/ and add -destdir onto its name.
 # See following two targets.
@@ -98,5 +101,5 @@ post-install:
 	${FIND} ${DESTDIR}${PREFIX}/share/fvwm2/sounds -name \*au  -exec ${CHMOD} -x,g-w '{}' \;
 	${FIND} ${DESTDIR}${PREFIX}/share/fvwm2/sounds -type d     -exec ${CHMOD}    g-w '{}' \;
 
-DEPENDS+= ImageMagick-[0-9]*:../../graphics/ImageMagick
+.include "../../x11/libXpm/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

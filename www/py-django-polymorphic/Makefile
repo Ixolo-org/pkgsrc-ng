@@ -1,18 +1,20 @@
-# $NetBSD: Makefile,v 1.2 2016/06/08 17:43:49 wiz Exp $
+# $NetBSD: Makefile,v 1.20 2026/08/11 05:56:46 adam Exp $
 
-DISTNAME=	django_polymorphic-0.9.1
+DISTNAME=	django_polymorphic-4.11.7
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME:S/_/-/}
 CATEGORIES=	www python
 MASTER_SITES=	${MASTER_SITE_PYPI:=d/django_polymorphic/}
 
 MAINTAINER=	adam@NetBSD.org
-HOMEPAGE=	https://github.com/chrisglass/django_polymorphic/
+HOMEPAGE=	https://github.com/jazzband/django-polymorphic
 COMMENT=	Simplifies using inherited models in Django projects
 LICENSE=	modified-bsd
 
-DEPENDS+=	${PYPKGPREFIX}-django-[0-9]*:../../www/py-django
+TOOL_DEPENDS+=	${PYPKGPREFIX}-hatchling>0:../../devel/py-hatchling
+DEPENDS+=	${PYPKGPREFIX}-django>=4.2:../../www/py-django
+DEPENDS+=	${PYPKGPREFIX}-typing-extensions>=4.12.0:../../devel/py-typing-extensions
 
-USE_LANGUAGES=		# none
+USE_LANGUAGES=	# none
 
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

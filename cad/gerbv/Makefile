@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.63 2016/08/03 10:22:33 adam Exp $
-#
+# $NetBSD: Makefile,v 1.93 2026/09/02 19:01:04 wiz Exp $
 
-DISTNAME=	gerbv-2.5.0
-PKGREVISION=	16
+DISTNAME=	gerbv-2.6.2
+PKGREVISION=	23
 CATEGORIES=	cad
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=gerbv/}
 
-MAINTAINER=	dmcmahill@NetBSD.org
-HOMEPAGE=	http://gerbv.geda-project.org/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://gerbv.github.io/
 COMMENT=	Gerber file viewer
 LICENSE=	gnu-gpl-v2
 
@@ -15,12 +14,13 @@ GNU_CONFIGURE=	YES
 USE_LIBTOOL=	YES
 USE_TOOLS+=	gmake pkg-config
 
-PLIST_SUBST+=	PKGNAME_NOREV=${PKGNAME_NOREV:Q}
+PLIST_SUBST+=	PKGNAME_NOREV=${PKGNAME_NOREV}
 
 .include "../../devel/glib2/buildlink3.mk"
 .include "../../graphics/cairo/buildlink3.mk"
 .include "../../graphics/hicolor-icon-theme/buildlink3.mk"
 .include "../../graphics/png/buildlink3.mk"
+.include "../../sysutils/desktop-file-utils/buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
 .include "../../x11/gtk2/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

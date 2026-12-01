@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.6 2012/10/03 18:28:21 asau Exp $
-#
+# $NetBSD: Makefile,v 1.9 2023/02/28 07:09:17 wiz Exp $
 
-DISTNAME=		font-jis-misc-1.0.3
+DISTNAME=		font-jis-misc-1.0.4
 CATEGORIES=		fonts
 MASTER_SITES=		${MASTER_SITE_XORG:=font/}
-EXTRACT_SUFX=		.tar.bz2
+EXTRACT_SUFX=		.tar.xz
 
-MAINTAINER=		joerg@NetBSD.org
-HOMEPAGE=		http://xorg.freedesktop.org/
+MAINTAINER=		pkgsrc-users@NetBSD.org
+HOMEPAGE=		https://xorg.freedesktop.org/
 COMMENT=		78dpi PCF versions of the Japanese fixed fonts
 
 GNU_CONFIGURE=		yes

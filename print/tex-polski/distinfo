@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2016/09/20 13:03:11 markd Exp $
+$NetBSD: distinfo,v 1.5 2022/04/14 03:20:20 markd Exp $
 
-SHA1 (tex-polski-19881/polski.tar.xz) = 1a2b0edfa04590f935d36f1e422d564847c3c637
-RMD160 (tex-polski-19881/polski.tar.xz) = 755b9fd144c06630d51a23f67f7bcadd11e2385b
-SHA512 (tex-polski-19881/polski.tar.xz) = c7c404fe28e8d537c2f78108690a31554d37945dd3d4b1a3f6f9f19d1fdd29d47e2d908491cce27734c36d05a198002e5dd06a92634a46589526dfe81a6f0acf
-Size (tex-polski-19881/polski.tar.xz) = 8984 bytes
+BLAKE2s (polski.r60322.tar.xz) = cbfef3008952b0aa90c2790dbaa543e08cb6cad0c632aec4d023f474601aa43a
+SHA512 (polski.r60322.tar.xz) = 24bdb98990f66e89085056e6ad3e0930dd16d0f4bbd07a2c9a49931796e143505276d2025fee21b2b52d927c3b2992d31f4edae4668cdb549f6f00ef43dc1c69
+Size (polski.r60322.tar.xz) = 9296 bytes

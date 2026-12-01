@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.1 2016/07/29 11:25:18 wiz Exp $
+# $NetBSD: Makefile,v 1.5 2020/05/02 02:27:45 markd Exp $
 
 DISTNAME=	ncctools.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-3.5
-TEXLIVE_REV=	15878
+PKGNAME=	tex-${DISTNAME:S/./-/}-3.5.3
+TEXLIVE_REV=	51810
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/ncctools
+HOMEPAGE=	https://ctan.org/pkg/ncctools
 COMMENT=	Documentation for tex-ncctools
 LICENSE=	lppl-1.3c
 

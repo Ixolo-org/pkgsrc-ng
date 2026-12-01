@@ -1,4 +1,4 @@
-# $NetBSD: Makefile.common,v 1.40 2013/02/23 23:36:49 dholland Exp $
+# $NetBSD: Makefile.common,v 1.48 2026/09/12 14:31:50 wiz Exp $
 #
 # used by editors/emacs/Makefile
 # used by editors/emacs-nox11/Makefile
@@ -24,9 +24,9 @@ META_PACKAGE=	yes
 # that can be shared.
 #
 
-MY_EMACS_TYPE?=${EMACS_TYPE}
-EMACS_BASE_TYPE=${MY_EMACS_TYPE:S/nox//}
-EMACS_MAJOR=${EMACS_BASE_TYPE:S/emacs//}
+MY_EMACS_TYPE?=		${EMACS_TYPE}
+EMACS_BASE_TYPE=	${MY_EMACS_TYPE:S/nox//}
+EMACS_MAJOR=		${EMACS_BASE_TYPE:S/emacs//}
 
 # Sigh.
 .if ${MY_EMACS_TYPE} == "emacs20nox"
@@ -38,8 +38,8 @@ PKG_FAIL_REASON+=	"EMACS_TYPE is xemacs."
 # (Set these to avoid crashing out below.)
 EMACS_PKGDIR=		../../editors/xemacs
 EMACS_PACKAGE=		xemacs
-.elif ${MY_EMACS_TYPE} == "emacs25"
-EMACS_PKGDIR=		../../editors/emacs-snapshot
+.elif ${MY_EMACS_TYPE} == "emacs29"
+EMACS_PKGDIR=		../../editors/emacs29
 EMACS_PACKAGE=		${EMACS_BASE_TYPE}
 .elif !empty(MY_EMACS_TYPE:M*nox)
 EMACS_PKGDIR=		../../editors/${EMACS_BASE_TYPE}-nox11
@@ -60,14 +60,6 @@ DEPENDS+=	${EMACS_PACKAGE}>=${EMACS_MAJOR}:${EMACS_PKGDIR}
 # set MY_EMACS_VERSION accordingly. The following were the versions at
 # the time the renaming was done:
 #   emacs20		20.7nb16
-#   emacs21		21.4anb26
-#   emacs21-nox11	21.4anb13
-#   emacs22		22.3nb26
-#   emacs22-nox11	22.3nb3
-#   emacs23		23.4nb12
-#   emacs23-nox11	23.4nb1
-#   emacs24		24.2nb6
-#   emacs24-nox11	24.2
 #   emacs25+		n/a
 #
 # Set VER to the version from the above table, and REV to the
@@ -77,30 +69,6 @@ DEPENDS+=	${EMACS_PACKAGE}>=${EMACS_MAJOR}:${EMACS_PKGDIR}
 .if ${MY_EMACS_TYPE} == "emacs20"
 VER=	20.7
 REV=	16
-.elif ${MY_EMACS_TYPE} == "emacs21"
-VER=	21.4
-REV=	26
-.elif ${MY_EMACS_TYPE} == "emacs21nox"
-VER=	21.4
-REV=	13
-.elif ${MY_EMACS_TYPE} == "emacs22"
-VER=	22.3
-REV=	26
-.elif ${MY_EMACS_TYPE} == "emacs22nox"
-VER=	22.3
-REV=	3
-.elif ${MY_EMACS_TYPE} == "emacs23"
-VER=	23.4
-REV=	12
-.elif ${MY_EMACS_TYPE} == "emacs23nox"
-VER=	23.4
-REV=	1
-.elif ${MY_EMACS_TYPE} == "emacs24"
-VER=	24.2
-REV=	6
-.elif ${MY_EMACS_TYPE} == "emacs24nox"
-VER=	24.2
-REV=	0
 .else
 VER=	${_EMACS_VERSION_MAJOR}
 REV=	0
@@ -130,7 +98,7 @@ MY_EMACS_VERSION:=	${MY_EMACS_VERSION}.${_EMACS_VERSION_MICRO}
 .if ${MY_EMACS_VERSION} != ${VER}
 PKGREVISION=	${MYPKGREVISION}
 .else
-PKGREVISION!=expr 1 + ${REV} + ${MYPKGREVISION}
+PKGREVISION!=	expr 1 + ${REV} + ${MYPKGREVISION}
 .endif
 
 # This doesn't work; fortunately it appears to be unnecessary.

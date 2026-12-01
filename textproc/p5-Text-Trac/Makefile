@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.11 2016/06/08 19:24:40 wiz Exp $
+# $NetBSD: Makefile,v 1.26 2026/07/16 19:05:19 wiz Exp $
 
-DISTNAME=	Text-Trac-0.18
+DISTNAME=	Text-Trac-0.24
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	2
+PKGREVISION=	8
 CATEGORIES=	perl5 textproc
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Text/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Text-Trac/
+HOMEPAGE=	https://metacpan.org/release/Text-Trac
 COMMENT=	Perl extension for formatting text with Trac Wiki Style
 LICENSE=	${PERL5_LICENSE}
 
@@ -18,11 +18,12 @@ DEPENDS+=	p5-List-MoreUtils-[0-9]*:../../devel/p5-List-MoreUtils
 DEPENDS+=	p5-Tie-IxHash-[0-9]*:../../devel/p5-Tie-IxHash
 DEPENDS+=	p5-UNIVERSAL-require-[0-9]*:../../devel/p5-UNIVERSAL-require
 
-BUILD_DEPENDS+=	p5-Test-Base-[0-9]*:../../devel/p5-Test-Base
+TOOL_DEPENDS+=	p5-Test-Base-[0-9]*:../../devel/p5-Test-Base
 
 REPLACE_PERL=	script/trac2html
 
 USE_LANGUAGES=		# empty
+MAKE_ENV+=		PERL_USE_UNSAFE_INC=1
 PERL5_PACKLIST=		auto/Text/Trac/.packlist
 PERL5_MODULE_TYPE=	Module::Install::Bundled
 

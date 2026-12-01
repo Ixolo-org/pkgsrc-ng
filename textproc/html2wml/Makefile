@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.26 2016/07/09 06:39:05 wiz Exp $
+# $NetBSD: Makefile,v 1.32 2022/06/28 11:36:10 wiz Exp $
 
 DISTNAME=	html2wml-0.4.8r2
 PKGNAME=	html2wml-0.4.8.2
-PKGREVISION=	9
+PKGREVISION=	14
 CATEGORIES=	textproc converters
-MASTER_SITES=	http://maddingue.free.fr/softwares/download/Html2Wml/html2wml-0.4.x/	\
-		${MASTER_SITE_SOURCEFORGE:=htmlwml/}
+MASTER_SITES=	http://maddingue.free.fr/softwares/download/Html2Wml/html2wml-0.4.x/
+MASTER_SITES+=	${MASTER_SITE_SOURCEFORGE:=htmlwml/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 # HOMEPAGE=	http://maddingue.free.fr/softwares/html2wml.html

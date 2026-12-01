@@ -1,22 +1,18 @@
-# $NetBSD: Makefile,v 1.36 2016/08/28 15:48:30 wiz Exp $
+# $NetBSD: Makefile,v 1.43 2025/07/15 21:31:51 wiz Exp $
 
 PKGNAME=	${PYPKGPREFIX}-idle-${PY_DISTVERSION}
 CATEGORIES=	devel python
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.python.org/idle/
+HOMEPAGE=	https://www.python.org/idle/
 COMMENT=	IDLE - The Integrated DeveLopment Environment for Python
 
 DEPENDS+=	${PYPKGPREFIX}-Tk-[0-9]*:../../x11/py-Tk
 
 PY_PATCHPLIST=	yes
 
-# ignore errors due to missing files (EXTRACT_ELEMENTS!)
-do-patch:
-	(cd ${WRKSRC}; \
-	for f in ${PATCHDIR}/patch-*;do \
-	${PATCH} --batch <$$f || ${TRUE}; \
-	done)
+# srcdist.mk needs to be adapted for distutils removal in 3.12
+PYTHON_VERSIONS_ACCEPTED=	311 27
 
 #
 # With Python-2.3 and up, the Idle code is part of the base library.
@@ -25,15 +21,14 @@ do-patch:
 #
 .include "../../lang/python/extension.mk"
 
-.if ${_PYTHON_VERSION} >= 31
+.if ${PYTHON_VERSION} != 207
 IDLE_NAME=	idle3
 .else
 IDLE_NAME=	idle
 .endif
 
-EXTRACT_ELEMENTS=	${PYSUBDIR}/Tools/scripts/${IDLE_NAME}
-REPLACE_PYTHON= Tools/scripts/${IDLE_NAME}
-NO_BUILD=	yes
+REPLACE_PYTHON=		Tools/scripts/${IDLE_NAME}
+NO_BUILD=		yes
 INSTALLATION_DIRS=	bin
 
 do-install:

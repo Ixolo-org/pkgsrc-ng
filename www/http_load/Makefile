@@ -1,8 +1,7 @@
-# $NetBSD: Makefile,v 1.25 2016/03/05 11:29:37 jperkin Exp $
+# $NetBSD: Makefile,v 1.28 2025/04/12 07:04:18 adam Exp $
 
-DISTNAME=	http_load-12mar2006
-PKGNAME=	http_load-20060312
-PKGREVISION=	5
+DISTNAME=	http_load-09Mar2016
+PKGNAME=	http_load-20160309
 CATEGORIES=	www
 MASTER_SITES=	http://www.acme.com/software/http_load/
 

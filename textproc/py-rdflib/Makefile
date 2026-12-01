@@ -1,22 +1,28 @@
-# $NetBSD: Makefile,v 1.4 2016/08/28 15:48:35 wiz Exp $
+# $NetBSD: Makefile,v 1.22 2026/02/16 12:26:51 adam Exp $
 
-DISTNAME=	rdflib-4.2.0
+DISTNAME=	rdflib-7.6.0
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
-CATEGORIES=	python textproc
+CATEGORIES=	textproc python
 MASTER_SITES=	${MASTER_SITE_PYPI:=r/rdflib/}
 
 MAINTAINER=	kamelderouiche@yahoo.com
-HOMEPAGE=	https://github.com/RDFLib/rdflib/
+HOMEPAGE=	https://github.com/RDFLib/rdflib
 COMMENT=	Python library for working with RDF
 LICENSE=	2-clause-bsd
 
-DEPENDS+=	${PYPKGPREFIX}-isodate-[0-9]*:../../time/py-isodate
-DEPENDS+=	${PYPKGPREFIX}-pyparsing-[0-9]*:../../devel/py-pyparsing
-DEPENDS+=	${PYPKGPREFIX}-html5lib-[0-9]*:../../textproc/py-html5lib
+TOOL_DEPENDS+=	${PYPKGPREFIX}-poetry-core>=2.2.1:../../devel/py-poetry-core
+DEPENDS+=	${PYPKGPREFIX}-pyparsing>=2.1.0:../../devel/py-pyparsing
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-cov>=4.0.0:../../devel/py-test-cov
 
 USE_LANGUAGES=	# none
 
-REPLACE_PYTHON+=	rdflib/extras/describer.py rdflib/extras/infixowl.py
+.include "../../lang/python/pyversion.mk"
+.if ${PYTHON_VERSION} < 311
+DEPENDS+=	${PYPKGPREFIX}-isodate>=0.7.2:../../time/py-isodate
+.endif
+
+REPLACE_PYTHON+=	rdflib/extras/describer.py
+REPLACE_PYTHON+=	rdflib/extras/infixowl.py
 REPLACE_PYTHON+=	rdflib/plugins/parsers/notation3.py
 REPLACE_PYTHON+=	rdflib/plugins/parsers/ntriples.py
 REPLACE_PYTHON+=	rdflib/plugins/parsers/pyRdfa/extras/httpheader.py
@@ -24,17 +30,11 @@ REPLACE_PYTHON+=	rdflib/plugins/parsers/structureddata.py
 REPLACE_PYTHON+=	rdflib/tools/rdfpipe.py
 
 post-install:
-	${MV} ${DESTDIR}${PREFIX}/bin/csv2rdf \
-		${DESTDIR}${PREFIX}/bin/csv2rdf${PYVERSSUFFIX}
-	${MV} ${DESTDIR}${PREFIX}/bin/rdf2dot \
-		${DESTDIR}${PREFIX}/bin/rdf2dot${PYVERSSUFFIX}
-	${MV} ${DESTDIR}${PREFIX}/bin/rdfgraphisomorphism \
-		${DESTDIR}${PREFIX}/bin/rdfgraphisomorphism${PYVERSSUFFIX}
-	${MV} ${DESTDIR}${PREFIX}/bin/rdfpipe \
-		${DESTDIR}${PREFIX}/bin/rdfpipe${PYVERSSUFFIX}
-	${MV} ${DESTDIR}${PREFIX}/bin/rdfs2dot \
-		${DESTDIR}${PREFIX}/bin/rdfs2dot${PYVERSSUFFIX}
+.for bin in csv2rdf rdf2dot rdfgraphisomorphism rdfpipe rdfs2dot sparqlquery sq
+	cd ${DESTDIR}${PREFIX}/bin && \
+	${MV} ${bin} ${bin}-${PYVERSSUFFIX} || ${TRUE}
+.endfor
 
 .include "../../lang/python/application.mk"
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2016/05/23 14:14:17 mef Exp $
+$NetBSD: distinfo,v 1.10 2023/07/04 12:01:02 wen Exp $
 
-SHA1 (Algorithm-CheckDigits-v1.3.2.tar.gz) = ae0286ae65bf208bcaf515a4b74506dce32ecccf
-RMD160 (Algorithm-CheckDigits-v1.3.2.tar.gz) = 088a52855f9792552c2c0da44ef6f09f7f036c02
-SHA512 (Algorithm-CheckDigits-v1.3.2.tar.gz) = f55f9f8244e287d9fe8519688a543517260063655625c2de0646ae9e29663f8d08c6b2c7897b4c62f0dd132334a488b06f417b096b05db4550446f95bc73d26e
-Size (Algorithm-CheckDigits-v1.3.2.tar.gz) = 55899 bytes
+BLAKE2s (Algorithm-CheckDigits-v1.3.6.tar.gz) = 58932ed739cfe7fbe106b888ab8f010109d53cc54236651f1525ae90ba680c8a
+SHA512 (Algorithm-CheckDigits-v1.3.6.tar.gz) = cb9cd318070220f5658ee2d2539d7dc5eb8a47f47c3f2274f4e9fd87f98d4f4f14a8e5d23bfb8b589c477fb1514964b0c9f92fd8d21792ab6b36d62939ba5e70
+Size (Algorithm-CheckDigits-v1.3.6.tar.gz) = 55254 bytes

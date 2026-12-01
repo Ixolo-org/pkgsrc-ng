@@ -1,37 +1,38 @@
-# $NetBSD: Makefile,v 1.73 2016/09/22 09:07:08 maya Exp $
+# $NetBSD: Makefile,v 1.115 2026/09/02 19:01:07 wiz Exp $
 
-DISTNAME=		${IRSSI_DISTNAME}
+DISTNAME=		irssi-1.4.5
+PKGREVISION=		6
 CATEGORIES=		chat
-EXTRACT_SUFX=		${IRSSI_EXTRACT_SUFX}
-PKGREVISION=		1
+MASTER_SITES=		${MASTER_SITE_GITHUB:=irssi/}
+GITHUB_RELEASE=		${PKGVERSION_NOREV}
 
-MAINTAINER=		maya@NetBSD.org
+MAINTAINER=		pkgsrc-users@NetBSD.org
 HOMEPAGE=		http://www.irssi.org/
 COMMENT=		Secure and modular IRC client with text mode user interface
 LICENSE=		gnu-gpl-v2
 
-.include "../../mk/bsd.prefs.mk"
-.include "Makefile.common"
-
-GNU_CONFIGURE=		yes
-USE_LIBTOOL=		yes
 USE_TOOLS+=		pkg-config
+TEST_TARGET=		check
 
-CONFIGURE_ARGS+=	--with-terminfo \
-			--with-proxy \
-			--without-ncurses \
-			--sysconfdir=${PKG_SYSCONFDIR}
+MESON_ARGS+=		-Dwith-proxy=yes
 
-EGDIR=		${PREFIX}/share/examples/irssi
-CONF_FILES=	${EGDIR}/irssi.conf ${PKG_SYSCONFDIR}/irssi.conf
+EGDIR=			${PREFIX}/share/examples/irssi
+INSTALLATION_DIRS+=	${EGDIR}
+CONF_FILES=		${EGDIR}/irssi.conf ${PKG_SYSCONFDIR}/irssi.conf
 
-INSTALL_MAKE_FLAGS+=	sysconfdir=${EGDIR}
-
-.include "options.mk"
-.include "../../devel/glib2/buildlink3.mk"
+OPSYSVARS+=		MODULEEXT
+MODULEEXT.Darwin=	bundle
+MODULEEXT.*=		so
+PLIST_SUBST+=		MODULEEXT=${MODULEEXT}
 
 post-install:
-	${INSTALL_DATA} ${WRKSRC}/irssi-config ${DESTDIR}${IRSSI_CONFIG}
+	${INSTALL_DATA} ${WRKSRC}/irssi.conf ${DESTDIR}${EGDIR}
 
-.include "../../mk/termcap.buildlink3.mk"
+.include "options.mk"
+
+.include "../../devel/meson/build.mk"
+.include "../../devel/glib2/buildlink3.mk"
+.include "../../mk/curses.buildlink3.mk"
+.include "../../mk/terminfo.buildlink3.mk"
+.include "../../security/openssl/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

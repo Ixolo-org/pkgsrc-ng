@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.3 2016/06/16 03:57:30 markd Exp $
+# $NetBSD: Makefile,v 1.13 2024/02/14 19:53:45 markd Exp $
 
 DISTNAME=	newtxsf
-PKGNAME=	tex-${DISTNAME}-1.04
-TEXLIVE_REV=	39353
+PKGNAME=	tex-${DISTNAME}-1.056
+TEXLIVE_REV=	69597
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/newtxsf
+HOMEPAGE=	https://ctan.org/pkg/newtxsf
 COMMENT=	Sans-math fonts for use with newtx
-LICENSE=	ofl-v1.1
+LICENSE=	ofl-v1.1 AND lppl-1.3c
 
 TEX_MAP_FILES+=	newtxsf.map
 

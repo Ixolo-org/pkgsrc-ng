@@ -1,18 +1,18 @@
-# $NetBSD: Makefile,v 1.42 2016/08/03 10:22:34 adam Exp $
+# $NetBSD: Makefile,v 1.88 2026/09/02 19:01:09 wiz Exp $
 
-VERSION=	1.2.1
-PKGREVISION=	35
-DISTNAME=	pidgin-latex-${VERSION}
-EXTRACT_SUFX=	.tar.bz2
+DISTNAME=	pidgin-latex-1.2.1
+PKGREVISION=	78
 CATEGORIES=	chat print
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=pidgin-latex/}
+EXTRACT_SUFX=	.tar.bz2
 WRKSRC=		${WRKDIR}/pidgin-latex
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://sourceforge.net/projects/pidgin-latex/
+HOMEPAGE=	https://sourceforge.net/projects/pidgin-latex/
 COMMENT=	Plugin for pidgin to render LaTeX as images
 
 DEPENDS+=	dvipsk-[0-9]*:../../print/dvipsk
+DEPENDS+=	ImageMagick-[0-9]*:../../graphics/ImageMagick
 DEPENDS+=	tex-amsfonts-[0-9]*:../../fonts/tex-amsfonts
 DEPENDS+=	tex-amsmath-[0-9]*:../../print/tex-amsmath
 DEPENDS+=	tex-graphics-[0-9]*:../../print/tex-graphics
@@ -21,17 +21,15 @@ DEPENDS+=	tex-latex-bin-[0-9]*:../../print/tex-latex-bin
 USE_TOOLS+=	gmake
 USE_TOOLS+=	pkg-config
 
+BUILDLINK_TRANSFORM.SunOS+=	rm:-Wl,--export-dynamic
+
 INSTALLATION_DIRS=	lib/pidgin share/doc/pidgin-latex
 
 do-install:
 	${INSTALL_LIB} ${WRKSRC}/LaTeX.so ${DESTDIR}${PREFIX}/lib/pidgin/LaTeX.so
-
-	${INSTALL_DATA} ${WRKSRC}/README ${DESTDIR}${PREFIX}/share/doc/pidgin-latex/
-
-DEPENDS+= ImageMagick-[0-9]*:../../graphics/ImageMagick
+	${INSTALL_DATA} ${WRKSRC}/README ${DESTDIR}${PREFIX}/share/doc/pidgin-latex
 
 .include "../../chat/pidgin/buildlink3.mk"
 .include "../../devel/glib2/buildlink3.mk"
 .include "../../x11/gtk2/buildlink3.mk"
-
 .include "../../mk/bsd.pkg.mk"

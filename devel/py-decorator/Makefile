@@ -1,19 +1,18 @@
-# $NetBSD: Makefile,v 1.10 2016/06/13 12:05:14 wiz Exp $
+# $NetBSD: Makefile,v 1.24 2026/05/20 12:54:26 adam Exp $
 
-DISTNAME=	decorator-4.0.10
+DISTNAME=	decorator-5.3.1
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
 CATEGORIES=	devel python
 MASTER_SITES=	${MASTER_SITE_PYPI:=d/decorator/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://pypi.python.org/pypi/decorator
+HOMEPAGE=	https://github.com/micheles/decorator
 COMMENT=	Generic Python decorator utilities
 LICENSE=	2-clause-bsd
 
-# bug in 4.0.10 distfile
-# https://github.com/micheles/decorator/issues/32
-post-extract:
-	${RM} -f ${WRKSRC}/src/decorator.egg-info/SOURCES.txt~
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
 
-.include "../../lang/python/egg.mk"
+USE_LANGUAGES=	# none
+
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

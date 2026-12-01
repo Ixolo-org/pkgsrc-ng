@@ -1,18 +1,22 @@
-# $NetBSD: Makefile,v 1.6 2016/09/11 15:59:29 kamil Exp $
+# $NetBSD: Makefile,v 1.30 2025/08/20 11:35:14 wiz Exp $
 
-DISTNAME=	logswan-1.05
+DISTNAME=	logswan-2.1.14
 CATEGORIES=	www
 MASTER_SITES=	${MASTER_SITE_GITHUB:=fcambus/}
+GITHUB_RELEASE=	${PKGVERSION_NOREV}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.logswan.org/
+HOMEPAGE=	https://www.logswan.org/
 COMMENT=	Fast Web log analyzer using probabilistic data structures
-LICENSE=	modified-bsd
+LICENSE=	2-clause-bsd
 
-USE_CMAKE=	yes
+CMAKE_CONFIGURE_ARGS+=	-DGEOIP2DIR=${PREFIX}/share/dbip
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_POLICY_VERSION_MINIMUM=3.5
 
-CMAKE_ARGS+=	-DGEOIPDIR=${PREFIX}/share/GeoIP
+TEST_TARGET=	test
+
+.include "../../devel/cmake/build.mk"
 
 .include "../../textproc/jansson/buildlink3.mk"
-.include "../../net/GeoIP/buildlink3.mk"
+.include "../../geography/libmaxminddb/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

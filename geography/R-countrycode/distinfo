@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.3 2015/11/03 00:08:41 agc Exp $
+$NetBSD: distinfo,v 1.10 2024/11/26 13:02:05 mef Exp $
 
-SHA1 (R/countrycode_0.18.tar.gz) = a2a00f1dea17cf2104d1c6b49f6fa5d16e807169
-RMD160 (R/countrycode_0.18.tar.gz) = ce148a4a15fbced3710855f1b21c4a7662d1cd97
-SHA512 (R/countrycode_0.18.tar.gz) = 66c1053ec53d2e6d3ef4ace8fb64ccd33f81634e53a981ed606a0ecb7079db8ea49519c2f752048af906d174562ef7ba9ace514a86690310cce432d0aab58891
-Size (R/countrycode_0.18.tar.gz) = 17552 bytes
+BLAKE2s (R/countrycode_1.6.0.tar.gz) = 7519ba7cae698b95ea10b5f20b8d35a32a08c647b78a49de6fb1f4077f0f9b91
+SHA512 (R/countrycode_1.6.0.tar.gz) = 71f8af9e0af0ac495a62640b7a8a2a6564876f857fd962333876e2739a6e4d353677e7b35a956a3f68bc98c6d66195f47397cf151c214275b30fc86eb65388d6
+Size (R/countrycode_1.6.0.tar.gz) = 526509 bytes

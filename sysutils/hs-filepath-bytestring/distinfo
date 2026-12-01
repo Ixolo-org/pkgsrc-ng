@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2025/02/02 02:59:31 pho Exp $
+
+BLAKE2s (filepath-bytestring-1.5.2.0.2.tar.gz) = 74b9e8fb0bdd344d099f1ea20c193c465bd42c4c25950d6522799f2f17216b68
+SHA512 (filepath-bytestring-1.5.2.0.2.tar.gz) = 8151c1d3ea40ff87d52b143b58d1d6bf814a85317b7440a20720a9a1c311a3d642c736b616e44abba80f5fb81beb6b7609747dd963fb5ec5ecbb4617425805b4
+Size (filepath-bytestring-1.5.2.0.2.tar.gz) = 26473 bytes

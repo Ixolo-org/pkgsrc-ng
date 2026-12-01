@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.11 2013/08/09 09:21:24 wiz Exp $
+# $NetBSD: Makefile,v 1.19 2024/11/14 07:37:21 wiz Exp $
 
-DISTNAME=	xprop-1.2.2
+DISTNAME=	xprop-1.2.8
 CATEGORIES=	x11
 MASTER_SITES=	${MASTER_SITE_XORG:=app/}
-EXTRACT_SUFX=	.tar.bz2
+EXTRACT_SUFX=	.tar.xz
 
-MAINTAINER=	joerg@NetBSD.org
-HOMEPAGE=	http://xorg.freedesktop.org/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://xorg.freedesktop.org/
 COMMENT=	Property displayer for X
 
 GNU_CONFIGURE=	yes

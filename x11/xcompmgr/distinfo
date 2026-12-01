@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.12 2015/11/04 03:28:59 agc Exp $
+$NetBSD: distinfo,v 1.17 2024/11/13 08:08:56 wiz Exp $
 
-SHA1 (xcompmgr-1.1.7.tar.bz2) = 5590d1bdd2669f083e4c2bb25edd89cce8abbd58
-RMD160 (xcompmgr-1.1.7.tar.bz2) = 5377a287185099390b57ed698a417a91054c1192
-SHA512 (xcompmgr-1.1.7.tar.bz2) = f93a6be78169dd41ff08d71409e28746fd62902810a2f6930c0ac44f1415bc7391a8fb885b074fd40afedd7f1c1590aa7c67fc101c3b6488ddaa74495b42149c
-Size (xcompmgr-1.1.7.tar.bz2) = 136667 bytes
+BLAKE2s (xcompmgr-1.1.10.tar.xz) = cbe88229037389da58c05340b496e9a0b06935ecac2897d6b1d2e48665efc6a9
+SHA512 (xcompmgr-1.1.10.tar.xz) = 6dd5c72d6859489580dabdb96e3b572931cec7c426022213007c92df2d805a8f01a7f3dc5e8493f6e550bb809f71a50ca1630f50555d47b8d5b4b2726d7b8b12
+Size (xcompmgr-1.1.10.tar.xz) = 133224 bytes

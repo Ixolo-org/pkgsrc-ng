@@ -1,8 +1,9 @@
-# $NetBSD: Makefile,v 1.47 2016/09/19 13:04:22 wiz Exp $
+# $NetBSD: Makefile,v 1.92 2024/08/09 09:42:21 ryoon Exp $
 #
 
 PLUGIN_NAME=	pgpcore
-PKGREVISION= 1
+
+PKGREVISION= 8
 .include "../../mail/claws-mail/plugins.mk"
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
@@ -10,6 +11,7 @@ COMMENT=	Handles core PGP functions
 
 PLIST_SRC+=	PLIST
 
+TOOLS_BROKEN+=		perl
 CONFIGURE_ARGS+=	--enable-pgpcore-plugin
 CONFIGURE_ARGS+=	--enable-pgpmime-plugin
 CONFIGURE_ARGS+=	--enable-pgpinline-plugin

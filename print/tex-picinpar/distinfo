@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 01:02:36 agc Exp $
+$NetBSD: distinfo,v 1.6 2026/03/31 08:04:04 markd Exp $
 
-SHA1 (tex-picinpar-20374/picinpar.tar.xz) = b9041be73be4c1f17fa50ade32bb0ce7c31eda96
-RMD160 (tex-picinpar-20374/picinpar.tar.xz) = ffe0ea870be87443f35d8cb27863e15225aca778
-SHA512 (tex-picinpar-20374/picinpar.tar.xz) = 0a069afc39f5af0aeb1266f94db43aae4718ce5b26db021c1fe5de27ce54204350fe76dab77be5d393421a6b4d189f3205dd5870903b219b747fe374b90637e4
-Size (tex-picinpar-20374/picinpar.tar.xz) = 5200 bytes
+BLAKE2s (picinpar.r77682.tar.xz) = 7fef435efed49c047ec80fe7e8ac84bddd95dc7f7a54b6d275a99b6765569807
+SHA512 (picinpar.r77682.tar.xz) = b228642f089a5b4d72b0f40e84e4d4ddce42aabdd24c4b4e672244947dd6427e3153f165d2db41f060acde9e769bde368a6b76296b612e1362d6bd440f37c07b
+Size (picinpar.r77682.tar.xz) = 5544 bytes

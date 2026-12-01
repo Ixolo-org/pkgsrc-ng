@@ -1,22 +1,27 @@
-# $NetBSD: Makefile,v 1.1 2016/01/02 10:45:30 wiz Exp $
+# $NetBSD: Makefile,v 1.23 2026/06/28 15:41:47 wiz Exp $
 
-DISTNAME=	httpbin-0.4.0
+DISTNAME=	httpbin-0.10.4
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
-CATEGORIES=	devel
+CATEGORIES=	www python
 MASTER_SITES=	${MASTER_SITE_PYPI:=h/httpbin/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	https://pypi.python.org/pypi/httpbin
+HOMEPAGE=	https://github.com/psf/httpbin
 COMMENT=	HTTP Request and Response Service
 LICENSE=	mit
 
-DEPENDS+=	${PYPKGPREFIX}-flask-[0-9]*:../../www/py-flask
-DEPENDS+=	${PYPKGPREFIX}-markupsafe-[0-9]*:../../textproc/py-markupsafe
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+DEPENDS+=	${PYPKGPREFIX}-brotlicffi-[0-9]*:../../archivers/py-brotlicffi
 DEPENDS+=	${PYPKGPREFIX}-decorator-[0-9]*:../../devel/py-decorator
-DEPENDS+=	${PYPKGPREFIX}-itsdangerous-[0-9]*:../../security/py-itsdangerous
+DEPENDS+=	${PYPKGPREFIX}-greenlet>=3.0.0:../../devel/py-greenlet
+DEPENDS+=	${PYPKGPREFIX}-flasgger-[0-9]*:../../www/py-flasgger
+DEPENDS+=	${PYPKGPREFIX}-flask>=2.2.4:../../www/py-flask
 DEPENDS+=	${PYPKGPREFIX}-six-[0-9]*:../../lang/py-six
+DEPENDS+=	${PYPKGPREFIX}-werkzeug>=2.2.2:../../www/py-werkzeug
 
 USE_LANGUAGES=	# none
 
-.include "../../lang/python/egg.mk"
+PYTHON_VERSIONS_INCOMPATIBLE=	310 311
+
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.15 2015/11/03 03:28:58 agc Exp $
+$NetBSD: distinfo,v 1.18 2021/10/26 10:17:55 nia Exp $
 
-SHA1 (common-sense-3.74.tar.gz) = b32990086501a68bdb10bfa85160866d270aa8ae
-RMD160 (common-sense-3.74.tar.gz) = 5d5ae73689c35c08bd81f257170f13931dd7887a
-SHA512 (common-sense-3.74.tar.gz) = 658ad70a2d1bbd0b26f91c4ea5d69b4cc0b632ede9532b88282987002a5e280f0475d63ee846b7bd2d38ef82f2680e20c2093803e4b62a984750ed447f318d60
-Size (common-sense-3.74.tar.gz) = 13002 bytes
+BLAKE2s (common-sense-3.75.tar.gz) = cb149d10e272dd224da7082622e58ee85498865c53dd8e62859e808980619f29
+SHA512 (common-sense-3.75.tar.gz) = cb6034d9ff721a4122e0215db8ad5279ec4b189c3364593d427d70a1e84a1583a0e1447e276aa9a4fcaeb2f9d47a465a5bc4c0f842c803d3ddf91755311f4af4
+Size (common-sense-3.75.tar.gz) = 13516 bytes

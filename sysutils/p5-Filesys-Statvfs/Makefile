@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.10 2016/06/08 19:24:25 wiz Exp $
+# $NetBSD: Makefile,v 1.21 2026/07/16 19:04:54 wiz Exp $
 #
 
 DISTNAME=		Filesys-Statvfs-0.82
 PKGNAME=		p5-${DISTNAME}
-PKGREVISION=		7
+PKGREVISION=		17
 CATEGORIES=		sysutils devel perl5
 MASTER_SITES=		${MASTER_SITE_PERL_CPAN:=Filesys/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://search.cpan.org/dist/Filesys-Statvfs/
+HOMEPAGE=		https://metacpan.org/release/Filesys-Statvfs
 COMMENT=		Perl extension for statvfs() and fstatvfs()
 
 PERL5_MODULE_TYPE=	MakeMaker

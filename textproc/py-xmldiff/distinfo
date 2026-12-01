@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2026/09/07 08:37:15 adam Exp $
+
+BLAKE2s (xmldiff-3.0.tar.gz) = d8138f9cc974c3bca530b67474aefceb42813f2d75bbfc8bc034c3de1cd785b9
+SHA512 (xmldiff-3.0.tar.gz) = b9f0a9123bd69194fb41d04442eee003637d0351194bd83d83662fa34fe44e2ab9d197f2ae0bbb35cc496cdf7411148924c12f6444361a3a59e9217e218ae913
+Size (xmldiff-3.0.tar.gz) = 86915 bytes

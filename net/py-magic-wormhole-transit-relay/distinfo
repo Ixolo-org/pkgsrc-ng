@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2025/04/05 19:41:49 gdt Exp $
+
+BLAKE2s (magic-wormhole-transit-relay-0.4.0.tar.gz) = b9a68d6e886700561f7dc667cd9026be1530f3d06ec5c14647d2c1219f69a2cf
+SHA512 (magic-wormhole-transit-relay-0.4.0.tar.gz) = a20771772b2ffc75abd6a5ef1712460b758c71ad5a59d2acd10f78cba5a2a5796d8ca2ccf30826b3c0543c5b5dc08625b57efb133a6db7506c504b22b9fb855e
+Size (magic-wormhole-transit-relay-0.4.0.tar.gz) = 51921 bytes

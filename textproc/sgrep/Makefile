@@ -1,16 +1,15 @@
-# $NetBSD: Makefile,v 1.2 2012/10/25 06:57:00 asau Exp $
-#
+# $NetBSD: Makefile,v 1.5 2021/04/24 10:38:37 wiz Exp $
 
 DISTNAME=	sgrep-1.94a
 CATEGORIES=	textproc
-MASTER_SITES=	ftp://ftp.cs.helsinki.fi/pub/Software/Local/Sgrep/
+#MASTER_SITES=	ftp://ftp.cs.helsinki.fi/pub/Software/Local/Sgrep/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.cs.helsinki.fi/u/jjaakkol/sgrep.html
+HOMEPAGE=	https://www.cs.helsinki.fi/u/jjaakkol/sgrep.html
 COMMENT=	Tool for searching and indexing text, SGML,XML and HTML files
 LICENSE=	gnu-gpl-v2
 
-GNU_CONFIGURE=	yes
+GNU_CONFIGURE=		yes
 # only used for example files
 CONFIGURE_ARGS+=	--datadir=${PREFIX}/share/examples/sgrep
 

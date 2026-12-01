@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 02:00:01 agc Exp $
+$NetBSD: distinfo,v 1.15 2025/04/28 10:39:38 wiz Exp $
 
-SHA1 (Unidecode-0.04.9.tar.gz) = c705b71ea08978012b5800f038b1de1a3ba81426
-RMD160 (Unidecode-0.04.9.tar.gz) = 8ca1c7bb80dcb313b93d3bb6d47576c106e7a14e
-SHA512 (Unidecode-0.04.9.tar.gz) = 37b8a04d88925333a392696c9b23325b2fc7a9df2dd77320ce3bc3ae9d2592cc256e020fce79cc5b142d872140f7f28e73c179ae3d13c79239d085dacc6e7d50
-Size (Unidecode-0.04.9.tar.gz) = 196659 bytes
+BLAKE2s (Unidecode-1.4.0.tar.gz) = 7d6af60272bdbc699c94efebda21cc0b2e2d756587bda7a314b0e7f23cf47022
+SHA512 (Unidecode-1.4.0.tar.gz) = c2030855bf650a648d1707b629f29ad7b911b1143f603176b2236695fc884f1d25b7d635a92cd206e71b9b56bc9ab965952a187749b6dbf664b41a33b592db82
+Size (Unidecode-1.4.0.tar.gz) = 200149 bytes

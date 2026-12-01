@@ -1,19 +1,18 @@
-# $NetBSD: Makefile,v 1.8 2016/09/11 17:03:26 taca Exp $
+# $NetBSD: Makefile,v 1.16 2026/02/13 01:49:08 taca Exp $
 #
 
 MODNAME=		memcached
-PECL_VERSION=		2.2.0
-PKGREVISION=		1
+PECL_VERSION=		3.4.0
 CATEGORIES+=		devel
 
-MAINTAINER=		filip@joyent.com
-HOMEPAGE=		http://github.com/php-memcached-dev/php-memcached
+MAINTAINER=		pkgsrc-users@NetBSD.org
+HOMEPAGE=		https://github.com/php-memcached-dev/php-memcached
 COMMENT=		PHP extension for interfacing with memcached via libmemcached library
 LICENSE=		php
 
 CONFLICTS=		php-memcached-[0-9]*
 
-PHP_VERSIONS_ACCEPTED=	56
+PHP_VERSIONS_ACCEPTED=	74 82 83 84 85
 
 USE_TOOLS+=		pkg-config
 USE_LANGUAGES=		c c++

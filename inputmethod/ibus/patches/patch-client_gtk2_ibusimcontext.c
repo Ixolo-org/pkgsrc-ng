@@ -1,11 +1,11 @@
-$NetBSD: patch-client_gtk2_ibusimcontext.c,v 1.1 2013/11/12 02:57:43 dholland Exp $
+$NetBSD: patch-client_gtk2_ibusimcontext.c,v 1.6 2026/04/30 06:17:25 tsutsui Exp $
 
 NetBSD 6.99.25's gcc says:
    error: #pragma GCC diagnostic not allowed inside functions
 
---- client/gtk2/ibusimcontext.c~	2013-09-20 03:15:51.000000000 +0000
+--- client/gtk2/ibusimcontext.c.orig	2026-04-30 04:14:50.000000000 +0000
 +++ client/gtk2/ibusimcontext.c
-@@ -509,6 +509,9 @@ daemon_name_vanished (GDBusConnection *c
+@@ -901,6 +901,9 @@ daemon_name_vanished (GDBusConnection *c
      _daemon_is_running = FALSE;
  }
  
@@ -15,8 +15,8 @@ NetBSD 6.99.25's gcc says:
  static void
  ibus_im_context_class_init (IBusIMContextClass *class)
  {
-@@ -593,10 +596,7 @@ ibus_im_context_class_init (IBusIMContex
- 
+@@ -1069,10 +1072,7 @@ ibus_im_context_class_init (IBusIMContex
+ #if !GTK_CHECK_VERSION (3, 98, 4)
      /* always install snooper */
      if (_key_snooper_id == 0) {
 -#pragma GCC diagnostic push
@@ -24,9 +24,9 @@ NetBSD 6.99.25's gcc says:
          _key_snooper_id = gtk_key_snooper_install (_key_snooper_cb, NULL);
 -#pragma GCC diagnostic pop
      }
+ #endif
  
-     _daemon_name_watch_id = g_bus_watch_name (G_BUS_TYPE_SESSION,
-@@ -607,21 +607,22 @@ ibus_im_context_class_init (IBusIMContex
+@@ -1084,23 +1084,24 @@ ibus_im_context_class_init (IBusIMContex
                                                NULL,
                                                NULL);
  }
@@ -37,6 +37,7 @@ NetBSD 6.99.25's gcc says:
  static void
  ibus_im_context_class_fini (IBusIMContextClass *class)
  {
+ #if !GTK_CHECK_VERSION (3, 98, 4)
      if (_key_snooper_id != 0) {
          IDEBUG ("snooper is terminated.");
 -#pragma GCC diagnostic push
@@ -45,10 +46,11 @@ NetBSD 6.99.25's gcc says:
 -#pragma GCC diagnostic pop
          _key_snooper_id = 0;
      }
+ #endif
  
      g_bus_unwatch_name (_daemon_name_watch_id);
  }
 +#pragma GCC diagnostic pop
  
- /* Copied from gtk+2.0-2.20.1/modules/input/imcedilla.c to fix crosbug.com/11421.
-  * Overwrite the original Gtk+'s compose table in gtk+-2.x.y/gtk/gtkimcontextsimple.c. */
+ static void
+ ibus_im_context_init (GObject *obj)

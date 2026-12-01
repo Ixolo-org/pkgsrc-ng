@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.2 2013/04/24 11:15:45 rodent Exp $
-#
+# $NetBSD: Makefile,v 1.5 2024/07/25 05:41:53 wiz Exp $
 
 DISTNAME=	ispell-sc-ca
 PKGNAME=	${DISTNAME:S/-sc//1}-1.0
 CATEGORIES=	textproc
-MASTER_SITES=	http://www.softcatala.org/cgi-bin/gaudi/contadorb/load.cgi?/fitxers/linux/
+#MASTER_SITES=	http://www.softcatala.org/cgi-bin/gaudi/contadorb/load.cgi?/fitxers/linux/
 EXTRACT_SUFX=	.zip
 
-MAINTAINER=	jmmv@NetBSD.org
-HOMEPAGE=	http://www.softcatala.org/projectes/myspell/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+#HOMEPAGE=	https://www.softcatala.org/projectes/myspell/
 COMMENT=	Catalan dictionary for interactive spelling checker
 
 CONFLICTS+=	ispell-catalan-[0-9]*

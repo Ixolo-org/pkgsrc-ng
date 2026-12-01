@@ -1,18 +1,20 @@
-# $NetBSD: Makefile,v 1.39 2016/08/03 10:22:28 adam Exp $
+# $NetBSD: Makefile,v 1.80 2026/09/02 19:00:48 wiz Exp $
 #
 
 DISTNAME=	glurp-0.12.3
-PKGREVISION=	14
+PKGREVISION=	52
 CATEGORIES=	audio
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=glurp/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.musicpd.org/glurp.shtml
+#HOMEPAGE=	https://www.musicpd.org/glurp.shtml
 COMMENT=	Graphical GTK+2-based client for musicpd
 LICENSE=	gnu-gpl-v2
 
 GNU_CONFIGURE=	yes
 USE_TOOLS+=	intltool pkg-config
+
+BUILDLINK_TRANSFORM.SunOS+=	rm:-export-dynamic
 
 LIBS.SunOS+=	-lsocket -lnsl
 

@@ -1,6 +1,6 @@
-$NetBSD: distinfo,v 1.2 2016/06/13 23:09:49 youri Exp $
+$NetBSD: distinfo,v 1.15 2023/05/08 00:40:18 gutteridge Exp $
 
-SHA1 (eom-1.14.1.tar.xz) = df3e91693122053e97a87ca02119b2deda74e475
-RMD160 (eom-1.14.1.tar.xz) = 094647bc6fae71f8e01f0adae950db9aa33af9d3
-SHA512 (eom-1.14.1.tar.xz) = 9d7e828eb24aa849e404c058b651e3f4f5bc6688990212a7082657c6421dc3b88d1da4590a4bd12a5bb76a2f7391d8ba9af24e7684fce6cb0ccb9848dd685f53
-Size (eom-1.14.1.tar.xz) = 2232412 bytes
+BLAKE2s (eom-1.26.1.tar.xz) = 4a2f941416bae821b8625a1c9f92b1a98f0cca3e85f6b2a6242569094f6ba87f
+SHA512 (eom-1.26.1.tar.xz) = 263eb6a843577f3ba399fa27b6a9087246053dffd963090933f6bb11b762e1049fdc7b0fd52a6987f40fb57be76d68f6964413a0c12437fb00b8766dc17b7648
+Size (eom-1.26.1.tar.xz) = 2512024 bytes
+SHA1 (patch-src_eom-exif-util.c) = 13a3d69553564278e9beae5c84adcf83b7591f20

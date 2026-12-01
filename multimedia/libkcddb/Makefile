@@ -1,16 +1,20 @@
-# $NetBSD: Makefile,v 1.21 2016/03/08 11:27:11 nros Exp $
+# $NetBSD: Makefile,v 1.96 2026/09/06 11:03:04 markd Exp $
 
-DISTNAME=	libkcddb-15.12.0
-PKGREVISION=	2
+DISTNAME=	libkcddb-${KAPPSVER}
 CATEGORIES=	multimedia
+
+HOMEPAGE=	https://www.kde.org/applications/multimedia/
 COMMENT=	KDE CDDB library
-MASTER_SITES=	${MASTER_SITE_KDE:=applications/15.12.0/src/}
+LICENSE=	gnu-lgpl-v2 AND gnu-gpl-v2 AND gnu-fdl-v1.2
 
-.include "../../meta-pkgs/kde4/Makefile.kde4"
+.include "../../meta-pkgs/kde/applications.mk"
 
-.include "../../meta-pkgs/kde4/kde4.mk"
+TOOL_DEPENDS+=	kf6-kdoctools>=6.18.0:../../devel/kf6-kdoctools
+
+USE_TOOLS+=	msgmerge
 
 .include "../../audio/libmusicbrainz5/buildlink3.mk"
-.include "../../x11/kdelibs4/buildlink3.mk"
-
+.include "../../devel/kf6-kcmutils/buildlink3.mk"
+.include "../../devel/kf6-kio/buildlink3.mk"
+.include "../../x11/qt6-qtbase/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

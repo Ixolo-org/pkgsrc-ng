@@ -1,18 +1,19 @@
-# $NetBSD: Makefile,v 1.40 2016/05/07 10:08:48 joerg Exp $
+# $NetBSD: Makefile,v 1.47 2025/05/31 20:27:33 zafer Exp $
 
 DISTNAME=	LPRng-3.8.28
 PKGNAME=	LPRng-core-3.8.28
-PKGREVISION=	3
+PKGREVISION=	5
 CATEGORIES=	print
-MASTER_SITES=	ftp://ftp.lprng.com/pub/LPRng/LPRng/ \
-		http://www.lprng.com/DISTRIB/LPRng/
+MASTER_SITES+=	#http://www.lprng.com/DISTRIB/LPRng/
 EXTRACT_SUFX=	.tgz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.lprng.com/
+HOMEPAGE=	https://lprng.sourceforge.net/
 COMMENT=	Enhanced Printer Spooler
 
 MAKE_JOBS_SAFE=		no
+
+CHECK_PORTABILITY_SKIP+=	*redhat* *RedHat*
 
 CONFLICTS+=		cups-[0-9]*
 

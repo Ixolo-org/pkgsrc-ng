@@ -1,5 +1,4 @@
-# $NetBSD: Makefile,v 1.3 2016/08/28 17:59:36 marino Exp $
-#
+# $NetBSD: Makefile,v 1.16 2022/03/10 16:40:30 nia Exp $
 
 PKGNAME=	gcc5-aux-${SNAPSHOT}
 PKGREVISION=	${MAIN_PR}
@@ -8,7 +7,7 @@ CATEGORIES=	lang
 MASTER_SITES=	${MASTER_SITE_GNU:=gcc/${IDENTIFICATION}/}
 DISTFILES=	${DISTNAME}.tar.bz2
 
-MAINTAINER=	draco@marino.st
+MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	http://www.dragonlace.net/
 COMMENT=	GNAT Ada compiler based on GCC ${GCC_BRANCH}
 LICENSE=	gnu-gpl-v3 AND gnu-lgpl-v3
@@ -17,9 +16,16 @@ LANGS=		c ada c++
 USE_TOOLS+=	gmake sed:run perl makeinfo bzip2 patch pod2man tar
 APPLY_DIFFS=	core ada cxx
 
+MKPIE_SUPPORTED=	no
+RELRO_SUPPORTED=	no
+
+NOT_PAX_MPROTECT_SAFE+=	gcc5-aux/bin/gnatmake
+
 .include "Makefile.version"
 .include "../../mk/bsd.prefs.mk"
 .include "options.mk"
+
+CHECK_PORTABILITY_SKIP+=	contrib/*.sh # not used during the build
 
 # Requires bootstrap compiler, which is only available for on selected systems
 # Disable SunOS for now until multilib version can be built and tested.
@@ -27,8 +33,8 @@ APPLY_DIFFS=	core ada cxx
 ONLY_FOR_PLATFORM=	DragonFly-*-x86_64   \
 			FreeBSD-*-i386       \
 			FreeBSD-*-x86_64     \
-			NetBSD-[5-9]*-i386   \
-			NetBSD-[5-9]*-x86_64 \
+			NetBSD-*-i386   \
+			NetBSD-*-x86_64 \
 			SunOS-5.1[1-9]*-i386 \
 			SunOS-5.1[1-9]*-x86_64
 
@@ -36,7 +42,7 @@ GARCH=			${MACHINE_ARCH:S/amd64/x86_64/}
 BLD_TARGET=		${GARCH}-aux-${LOWER_OPSYS}${OS_VERSION}
 OS_LABEL4VERS=		[${OPSYS}${GARCH:M*64:S/amd_//:S/x86_//}]
 FULL_GNATGCC=		NOT SET
-FULL_PATH=		/sbin:/bin:/usr/sbin:/usr/bin:${PREFIX}/gcc-aux/bin:${PREFIX}/sbin:${PREFIX}/bin
+FULL_PATH=		/sbin:/bin:/usr/sbin:/usr/bin:${PREFIX}/gcc5-aux/bin:${PREFIX}/sbin:${PREFIX}/bin
 
 .if ${OPSYS} == DragonFly
 BOOTSTRAP_COMPILER=	ada-bootstrap.${GARCH}.dragonfly.41.tar.bz2
@@ -53,12 +59,12 @@ BOOTSTRAP_COMPILER=	ada-bootstrap.${GARCH}.freebsd.100B.tar.bz2
 
 .if ${OPSYS} == NetBSD
 .  if !empty(OS_VERSION:M7.99.*)
-NSUFF=	8.0_DEV
+NSUFF=			8.0_DEV
 .  else
-NSUFF=	${OS_VERSION}
+NSUFF=			${OS_VERSION}
 .  endif
 .  if ${GARCH} == i386
-NELF=	elf
+NELF=			elf
 .  endif
 XLDF=			-lm
 .  if ${OS_VERSION:R} < 7
@@ -109,8 +115,8 @@ MY_CONFIGURE_ENV+=	RANLIB=${PREFIX}/bin/granlib
 .  if defined(NATIVE_LINKER)
 EXTRA_CONFARGS+=	--without-gnu-ld --with-ld=${NATIVE_LINKER}
 .  else
-EXTRA_CONFARGS+=	--with-gnu-ld --with-ld=${PREFIX}/bin/gld.gold
-MY_CONFIGURE_ENV+=	LD=${PREFIX}/bin/gld.gold
+EXTRA_CONFARGS+=	--with-gnu-ld --with-ld=${PREFIX}/bin/gld.bfd
+MY_CONFIGURE_ENV+=	LD=${PREFIX}/bin/gld.bfd
 .  endif
 .else
 EXTRA_CONFARGS+=	--with-gnu-ld --with-ld=/usr/bin/ld
@@ -124,49 +130,49 @@ BUILDDIR=		${WRKDIR}/build
 NEWBSDIR=		${WRKDIR}/newbs/bootstrap
 SYSLIBDIR=		${WRKDIR}/lib
 CFG_SCRIPT=		${WRKSRC}/configure
-REVFILE= 		${WRKSRC}/gcc/REVISION
+REVFILE=		${WRKSRC}/gcc/REVISION
 PHASEFILE=		${WRKSRC}/gcc/DEV-PHASE
 BOOTSTRAP_PREFIX=	${WRKDIR}/bootstrap
 PKG_PREFIX=		${PREFIX}/gcc5-aux
 BSFILENAME=		ada-bootstrap.${GARCH}.${LOWER_OPSYS}.${OS_VERSION:C/[A-Z_.-]//g}.tar
 
 
-# testing if gcc-aux is already installed - if so, use this compiler along with
+# testing if gcc5-aux is already installed - if so, use this compiler along with
 # its gnatlink, gnatbind, and gnatmake rather than the older bootstrap versions
-.if exists(${LOCALBASE}/gcc-aux/bin/ada)
-FULL_GNATGCC=${LOCALBASE}/gcc-aux/bin/ada
-FULL_GNATGXX=${LOCALBASE}/gcc-aux/bin/g++
+.if exists(${LOCALBASE}/gcc5-aux/bin/ada)
+FULL_GNATGCC=	${LOCALBASE}/gcc5-aux/bin/ada
+FULL_GNATGXX=	${LOCALBASE}/gcc5-aux/bin/g++
 .endif
 
 
 .if ${FULL_GNATGCC} == "NOT SET"
 # here we know we need to install the bootstrap compiler
 .  if defined(BOOTSTRAP_TRIPLET)
-FULL_GNATGCC=${BOOTSTRAP_PREFIX}/bin/gnatgcc
+FULL_GNATGCC=	${BOOTSTRAP_PREFIX}/bin/gnatgcc
 .  else
-FULL_GNATGCC=${BOOTSTRAP_PREFIX}/bin/gcc ${COMPILER_ABI_SWITCH}
-FULL_GNATGXX=${BOOTSTRAP_PREFIX}/bin/g++ ${COMPILER_ABI_SWITCH}
+FULL_GNATGCC=	${BOOTSTRAP_PREFIX}/bin/gcc ${COMPILER_ABI_SWITCH}
+FULL_GNATGXX=	${BOOTSTRAP_PREFIX}/bin/g++ ${COMPILER_ABI_SWITCH}
 .  endif
-DISTFILES+= ${BOOTSTRAP_COMPILER}
+DISTFILES+=	${BOOTSTRAP_COMPILER}
 SITES.${BOOTSTRAP_COMPILER}=	http://downloads.dragonlace.net/src/
-FULL_PATH=${BOOTSTRAP_PREFIX}/bin:/sbin:/bin:/usr/sbin:/usr/bin:${PREFIX}/sbin:${PREFIX}/bin
+FULL_PATH=	${BOOTSTRAP_PREFIX}/bin:/sbin:/bin:/usr/sbin:/usr/bin:${PREFIX}/sbin:${PREFIX}/bin
 .endif
 
 
 # for port maintenance, invoke "make mdi PLUS_BOOTSTRAPS=1"
 .if defined(PLUS_BOOTSTRAPS)
-MASTER_SITES= http://downloads.dragonlace.net/src/ \
-   ${MASTER_SITE_GNU:=gcc/${IDENTIFICATION}/}
-DISTFILES= \
-   ${DISTNAME}.tar.bz2 \
-   ada-bootstrap.i386.freebsd.84.tar.bz2 \
-   ada-bootstrap.i386.freebsd.100B.tar.bz2 \
-   ada-bootstrap.i386.netbsd.614.tar.bz2 \
-   ada-bootstrap.x86_64.dragonfly.41.tar.bz2 \
-   ada-bootstrap.x86_64.freebsd.84.tar.bz2 \
-   ada-bootstrap.x86_64.freebsd.100B.tar.bz2 \
-   ada-bootstrap.x86_64.netbsd.614.tar.bz2 \
-   ada-bootstrap.x86_64.solaris.511.tar.bz2
+MASTER_SITES=	http://downloads.dragonlace.net/src/
+MASTER_SITES+=	${MASTER_SITE_GNU:=gcc/${IDENTIFICATION}/}
+DISTFILES=	\
+	${DISTNAME}.tar.bz2 \
+	ada-bootstrap.i386.freebsd.84.tar.bz2 \
+	ada-bootstrap.i386.freebsd.100B.tar.bz2 \
+	ada-bootstrap.i386.netbsd.614.tar.bz2 \
+	ada-bootstrap.x86_64.dragonfly.41.tar.bz2 \
+	ada-bootstrap.x86_64.freebsd.84.tar.bz2 \
+	ada-bootstrap.x86_64.freebsd.100B.tar.bz2 \
+	ada-bootstrap.x86_64.netbsd.614.tar.bz2 \
+	ada-bootstrap.x86_64.solaris.511.tar.bz2
 .endif
 
 # establish ada-aware compiler for use
@@ -184,7 +190,7 @@ MY_MAKE_ENV+=		lt_cv_path_SED=${TOOLS_SED}
 
 
 # The standard configuration options
-CONFIGURE_ARGS= 	--enable-languages=${LANGS:Q}
+CONFIGURE_ARGS=		--enable-languages=${LANGS:Q}
 CONFIGURE_ARGS+=	--build=${BLD_TARGET}
 CONFIGURE_ARGS+=	--prefix=${PKG_PREFIX:Q}
 CONFIGURE_ARGS+=	--enable-threads=posix
@@ -192,13 +198,14 @@ CONFIGURE_ARGS+=	--enable-checking=release
 CONFIGURE_ARGS+=	--disable-libmudflap
 CONFIGURE_ARGS+=	--disable-libgomp
 CONFIGURE_ARGS+=	--disable-libssp
+CONFIGURE_ARGS+=	--disable-libstdcxx-pch
 CONFIGURE_ARGS+=	--disable-libcilkrts
 CONFIGURE_ARGS+=	--disable-libitm
 CONFIGURE_ARGS+=	${EXTRA_CONFARGS}
 
 # Automatic package list generation
-GENERATE_PLIST=  cd ${DESTDIR}${PREFIX};
-GENERATE_PLIST+= ${FIND} * \( -type f -or -type l \) | ${SORT} -dr;
+GENERATE_PLIST=		cd ${DESTDIR}${PREFIX};
+GENERATE_PLIST+=	${FIND} * \( -type f -or -type l \) | ${SORT} -dr;
 
 
 post-extract:
@@ -223,6 +230,10 @@ post-extract:
 	${PERL5} -pi -e 's|new Long_Integer|new Integer|' \
 		${WRKSRC}/gcc/ada/s-osprim-posix.adb
 .  endif
+	# GCC < 9's fixincludes is broken for NetBSD >= 9.0 (PR pkg/54362)
+	# This affects the bootstrap GCC used, too.
+	# Fixed in https://github.com/gcc-mirror/gcc/commit/c7af124dca795b835d7fda24192b9e4849f1bb08
+	${FIND} ${WRKDIR} -name stddef.h -exec ${SED} -i -e 's|defined(_ANSI_H_)|1|' {} \;
 .endif
 .if defined(STATIC_BUILD) || !empty(PKG_OPTIONS:Mbootstrap)
 .  if ${OPSYS} != SunOS
@@ -231,7 +242,7 @@ post-extract:
 	  ${WRKSRC}/gcc/ada/gcc-interface/Makefile.in
 .  endif
 .endif
-.if !exists(${LOCALBASE}/gcc-aux/bin/ada) && ${OPSYS} == SunOS
+.if !exists(${LOCALBASE}/gcc5-aux/bin/ada) && ${OPSYS} == SunOS
 	# In case /usr/pkg/bin/gas doesn't exist, establish fallback
 	${LN} -s ${PREFIX}/bin/gas ${BOOTSTRAP_PREFIX}/bin/as
 .endif
@@ -239,12 +250,12 @@ post-extract:
 	# elfdump was present on OmniOS but not in Joyent dev area
 	${PERL5} -i -pe 's|/usr/ccs/bin|/usr/bin|g;' \
 	  -pe 's|readelf -s|greadelf -s|' ${WRKSRC}/contrib/make_sunver.pl
-	# Update LINK_SPEC to add gcc-aux lib runpath in every binary
+	# Update LINK_SPEC to add gcc5-aux lib runpath in every binary
 	@${ECHO} "Configuring LINK_SPEC runpath"
-	${PERL5} -pi -e 's;\@PREFIX\@;${PREFIX};' \
+	${PERL5} -pi -e 's;\@PREFIX\@/\@GCCAUX\@;${PREFIX}/gcc5-aux;' \
 	  ${WRKSRC}/gcc/config/dragonfly.h \
-	  ${WRKSRC}/gcc/config/i386/freebsd.h \
-	  ${WRKSRC}/gcc/config/i386/netbsd-elf.h
+	  ${WRKSRC}/gcc/config/netbsd-elf.h \
+	  ${WRKSRC}/gcc/config/i386/freebsd.h
 
 .if defined(BOOTSTRAP_TRIPLET)
 	# Bootstrap compiler has statically linked z, gmp, mpc, mpfr and iconv
@@ -276,7 +287,7 @@ do-build:
 do-test: build test-ada test-fortran test-objc test-cxx test-c
 
 test-ada:
-.if (${OPSYS} == NetBSD) && (${MACHINE_ARCH} == x86_64)
+.  if (${OPSYS} == NetBSD) && (${MACHINE_ARCH} == x86_64)
 	# NetBSD has an extremely small default stacksize of 2MB, which is
 	# insufficient for the gnat.dg testsuite.
 	# specifically: entry_queues test on AMD64
@@ -285,20 +296,20 @@ test-ada:
 	cd ${BUILDDIR} && \
 	${ULIMIT_CMD_stacksize} && \
 	${SETENV} ${MY_MAKE_ENV} ${GMAKE} -sk check-ada
-.else
+.  else
 	cd ${BUILDDIR} && ${SETENV} ${MY_MAKE_ENV} DEJAGNU_TIMEOUT=30 \
 		${GMAKE} -sk check-ada
-.endif
+.  endif
 
 test-fortran:
-.if !empty(PKG_OPTIONS:Mfortran)
+.  if !empty(PKG_OPTIONS:Mfortran)
 	cd ${BUILDDIR} && ${SETENV} ${MY_MAKE_ENV} ${GMAKE} -sk check-fortran
-.endif
+.  endif
 
 test-objc:
-.if !empty(PKG_OPTIONS:Mobjc)
+.  if !empty(PKG_OPTIONS:Mobjc)
 	cd ${BUILDDIR} && ${SETENV} ${MY_MAKE_ENV} ${GMAKE} -sk check-objc
-.endif
+.  endif
 
 test-cxx:
 	# libstdc++ always ends with error status, so ignore it

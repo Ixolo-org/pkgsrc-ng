@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2026/06/07 14:27:46 mef Exp $
+
+BLAKE2s (R/fBasics_4052.98.tar.gz) = a9c1b773cf839eb4d0bccc347f6a5eacdd9671d1666ab07eac46f7c3fee91c4a
+SHA512 (R/fBasics_4052.98.tar.gz) = 0f57296534840b3013cacc9641d9187860aa8280f0cf29c2f771c175bece3fec64a961af7386f9f798f24041909fcc89a192fee2be7691fabc3320d0881b96d6
+Size (R/fBasics_4052.98.tar.gz) = 939038 bytes

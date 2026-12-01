@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/12/10 19:10:51 spz Exp $
+$NetBSD: distinfo,v 1.10 2021/10/26 11:29:58 nia Exp $
 
-SHA1 (HTML-Scrubber-0.15.tar.gz) = d3256081b484417f627940e5fcfa827045702c85
-RMD160 (HTML-Scrubber-0.15.tar.gz) = fdea50d1a20dbf652c10bbb8e08aff584fb4b5ff
-SHA512 (HTML-Scrubber-0.15.tar.gz) = 1c8fefdc686c6ae25f0eb11b02ef21b7960f72d48dc756e57cd0ea7cf40e26573c2229d13e9b58080c28a9a8a4a4f7edb74e6b335ac843708024526a2960a88e
-Size (HTML-Scrubber-0.15.tar.gz) = 34250 bytes
+BLAKE2s (HTML-Scrubber-0.19.tar.gz) = 4f1ff33b6d3b3ebc95edff0bbb2d1257aa52c35810611816ea3ee42c4977d348
+SHA512 (HTML-Scrubber-0.19.tar.gz) = 6894c58315f38e81d645b999cca180b1e86a64e8ae913df5891a6293c9c4950d99f1d1c5a03b7d584aff381afc49c16fe2e06541203c8dea881479cc981ee262
+Size (HTML-Scrubber-0.19.tar.gz) = 36418 bytes

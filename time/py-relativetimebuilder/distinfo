@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2026/07/15 06:04:34 adam Exp $
+
+BLAKE2s (relativetimebuilder-3.0.3.tar.gz) = fdf56d5c4179c8b235d23ea044c024cfd2b2c3c92f0760284e2cf441ec26705c
+SHA512 (relativetimebuilder-3.0.3.tar.gz) = 691e47dbef38e9292354b3f06e966b74b21e66c279670bf68ac27930474e69a7adf3b9ede366da7411c8772708703f7c22a89c39aeccf31d72d96ce7c9d27d2b
+Size (relativetimebuilder-3.0.3.tar.gz) = 13591 bytes

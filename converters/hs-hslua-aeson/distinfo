@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2025/01/30 07:36:50 pho Exp $
+
+BLAKE2s (hslua-aeson-2.3.1.1.tar.gz) = c3c29e298b7da1b525ba4029a2c484a93f012c964f5efb39ae3d0cfda902f3ef
+SHA512 (hslua-aeson-2.3.1.1.tar.gz) = bcf92ec973a8f47a44dba02256c5859156f8cf67133f16bae0a732e2c3c8d97fca65709439aa3e946dab0540aad9d5154e3a3cfd0897105f07ab5808cf1e5c7d
+Size (hslua-aeson-2.3.1.1.tar.gz) = 7487 bytes

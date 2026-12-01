@@ -1,20 +1,24 @@
-# $NetBSD: Makefile,v 1.3 2015/06/07 14:05:08 wiedi Exp $
+# $NetBSD: Makefile,v 1.27 2026/04/10 12:55:13 adam Exp $
 
-DISTNAME=	iperf-3.0.11
+DISTNAME=	iperf-3.21
 PKGNAME=	${DISTNAME:S/iperf/iperf3/}
-PKGREVISION=	1
 CATEGORIES=	net benchmarks
-MASTER_SITES=	http://downloads.es.net/pub/iperf/
+MASTER_SITES=	https://downloads.es.net/pub/iperf/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://software.es.net/iperf/
+HOMEPAGE=	https://software.es.net/iperf/
 COMMENT=	TCP and UDP bandwidth performance measurement tool
 LICENSE=	modified-bsd
 
+USE_CC_FEATURES=	c99
 USE_LANGUAGES=		c
 USE_LIBTOOL=		yes
 GNU_CONFIGURE=		yes
+CONFIGURE_ARGS.NetBSD+=	--without-sctp
+TEST_TARGET=		check
 
 LDFLAGS.SunOS+=		-lsocket -lnsl
 
+.include "../../mk/atomic64.mk"
+.include "../../security/openssl/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

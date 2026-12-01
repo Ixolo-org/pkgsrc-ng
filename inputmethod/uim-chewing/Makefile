@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.8 2016/04/11 19:01:54 ryoon Exp $
+# $NetBSD: Makefile,v 1.32 2026/01/07 08:47:36 wiz Exp $
 #
 
 DISTNAME=	uim-chewing-0.1.0
-PKGREVISION=	5
+PKGREVISION=	28
 CATEGORIES=	inputmethod chinese
 MASTER_SITES=	http://uim.googlecode.com/files/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://code.google.com/p/uim/
+HOMEPAGE=	https://github.com/uim/uim
 COMMENT=	Chewing im for uim
 LICENSE=	modified-bsd
 

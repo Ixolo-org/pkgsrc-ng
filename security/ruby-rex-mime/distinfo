@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.10 2025/05/18 09:28:02 taca Exp $
+
+BLAKE2s (rex-mime-0.1.12.gem) = 3e479f6ea487d3535c03ed5a49d48eb81f7a2286da04d84d8e2706e2d7c08c0f
+SHA512 (rex-mime-0.1.12.gem) = c0320b470e036646f257eac746fb5b598dc55a099e7e1d78906a5122659db94380a3cb4544d0a9e303a30f04a00f97909e3aba84e50deb429a6179aceef5b04a
+Size (rex-mime-0.1.12.gem) = 10752 bytes

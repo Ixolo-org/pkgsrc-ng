@@ -1,10 +1,10 @@
-# $NetBSD: Makefile,v 1.56 2016/06/08 19:22:20 wiz Exp $
+# $NetBSD: Makefile,v 1.68 2026/07/16 19:01:28 wiz Exp $
 #
 
 .include "../../comms/pilot-link/Makefile.common"
 
 PKGNAME=		p5-${DISTNAME}
-PKGREVISION=		11
+PKGREVISION=		22
 
 COMMENT=		Perl bindings for pilot-link
 
@@ -40,7 +40,7 @@ BUILD_DIRS+=		src
 BUILD_DIRS+=		${INSTALL_DIRS}
 
 SUBST_CLASSES+=		progs
-SUBST_STAGE.progs=	post-patch
+SUBST_STAGE.progs=	pre-configure
 SUBST_MESSAGE.progs=	Trim programs to build
 SUBST_FILES.progs=	src/Makefile.in
 SUBST_SED.progs=	-e s:@ENABLE_CONDUITS_TRUE@bin_PROGRAMS:@ENABLE_CONDUITS_TRUE@bin_PROGRAMSX:

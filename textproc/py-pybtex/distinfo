@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.10 2026/04/16 07:27:12 adam Exp $
+
+BLAKE2s (pybtex-0.26.1.tar.gz) = 598a600ef3545bcce1dc24a6cb87ffe7ed32a1912d008bf01cc5bcd082743790
+SHA512 (pybtex-0.26.1.tar.gz) = b34b8349ff0f475612040a09669f5f515023e3bedc8ffc2022fa74dab7c5d2f7cf153fc88a673f196f0ea140a6fe1a12769f5b190dab139d3cc856569456a3a7
+Size (pybtex-0.26.1.tar.gz) = 692991 bytes

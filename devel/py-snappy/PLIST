@@ -1,0 +1,19 @@
+@comment $NetBSD: PLIST,v 1.3 2025/04/12 20:54:47 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/AUTHORS
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/snappy/__init__.py
+${PYSITELIB}/snappy/__init__.pyc
+${PYSITELIB}/snappy/__init__.pyo
+${PYSITELIB}/snappy/__main__.py
+${PYSITELIB}/snappy/__main__.pyc
+${PYSITELIB}/snappy/__main__.pyo
+${PYSITELIB}/snappy/snappy.py
+${PYSITELIB}/snappy/snappy.pyc
+${PYSITELIB}/snappy/snappy.pyo
+${PYSITELIB}/snappy/snappy_formats.py
+${PYSITELIB}/snappy/snappy_formats.pyc
+${PYSITELIB}/snappy/snappy_formats.pyo

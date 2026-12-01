@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.8 2012/10/03 18:28:20 asau Exp $
-#
+# $NetBSD: Makefile,v 1.11 2023/02/28 07:00:57 wiz Exp $
 
-DISTNAME=		font-bh-type1-1.0.3
+DISTNAME=		font-bh-type1-1.0.4
 CATEGORIES=		fonts
 MASTER_SITES=		${MASTER_SITE_XORG:=font/}
-EXTRACT_SUFX=		.tar.bz2
+EXTRACT_SUFX=		.tar.xz
 
-MAINTAINER=		joerg@NetBSD.org
-HOMEPAGE=		http://xorg.freedesktop.org/
+MAINTAINER=		pkgsrc-users@NetBSD.org
+HOMEPAGE=		https://xorg.freedesktop.org/
 COMMENT=		Standard Bigelow & Holmes TrueType fonts
 
 GNU_CONFIGURE=		yes

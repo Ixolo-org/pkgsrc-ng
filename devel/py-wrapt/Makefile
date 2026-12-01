@@ -1,14 +1,16 @@
-# $NetBSD: Makefile,v 1.1 2016/05/05 11:15:33 richard Exp $
+# $NetBSD: Makefile,v 1.36 2026/09/11 11:07:13 adam Exp $
 
-DISTNAME=	wrapt-1.10.8
+DISTNAME=	wrapt-2.4.1
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
-CATEGORIES=	devel
+CATEGORIES=	devel python
 MASTER_SITES=	${MASTER_SITE_PYPI:=w/wrapt/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://github.com/GrahamDumpleton/wrapt
+HOMEPAGE=	https://github.com/GrahamDumpleton/wrapt
 COMMENT=	Python module for decorators, wrappers and monkey patching
 LICENSE=	2-clause-bsd
 
-.include "../../lang/python/distutils.mk"
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

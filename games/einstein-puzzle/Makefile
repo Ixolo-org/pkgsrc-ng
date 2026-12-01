@@ -1,31 +1,21 @@
-# $NetBSD: Makefile,v 1.2 2016/09/29 12:09:48 joerg Exp $
+# $NetBSD: Makefile,v 1.11 2026/09/02 19:02:09 wiz Exp $
 
-DISTNAME=	einstein-puzzle-2.1.1
-PKGREVISION=	1
+DISTNAME=	einstein-puzzle-2.5
+PKGREVISION=	2
 CATEGORIES=	games
-MASTER_SITES=	${MASTER_SITE_GITHUB:=lksj/}
+MASTER_SITES=	${MASTER_SITE_GITHUB:=0-wiz-0/}
 GITHUB_TAG=	v${PKGVERSION_NOREV}
 
-MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	https://github.com/lksj/einstein-puzzle/
+MAINTAINER=	wiz@NetBSD.org
+HOMEPAGE=	https://github.com/0-wiz-0/einstein-puzzle/
 COMMENT=	Computer implementation of a puzzle invented by Albert Einstein
 LICENSE=	gnu-gpl-v2
 
-USE_LANGUAGES=	c++
+USE_LANGUAGES=		c++
+USE_CXX_FEATURES+=	c++11
 
-MAKE_FLAGS+=		PREFIX=${PREFIX}
-
-INSTALLATION_DIRS+=	libexec
-
-post-build:
-	${ECHO} '#!/bin/sh' > ${WRKDIR}/einstein.sh
-	${ECHO} "cd ${PREFIX}/share/einstein/res && ${PREFIX}/libexec/einstein" >> ${WRKDIR}/einstein.sh
-
-post-install:
-	${MV} ${DESTDIR}${PREFIX}/bin/einstein ${DESTDIR}${PREFIX}/libexec
-	${INSTALL_SCRIPT} ${WRKDIR}/einstein.sh ${DESTDIR}${PREFIX}/bin/einstein
-
-.include "../../audio/SDL_mixer/buildlink3.mk"
-.include "../../devel/SDL/buildlink3.mk"
-.include "../../devel/SDL_ttf/buildlink3.mk"
+.include "../../devel/cmake/build.mk"
+.include "../../audio/SDL2_mixer/buildlink3.mk"
+.include "../../devel/SDL2/buildlink3.mk"
+.include "../../fonts/SDL2_ttf/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

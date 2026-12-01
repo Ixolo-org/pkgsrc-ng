@@ -1,23 +1,20 @@
-# $NetBSD: Makefile,v 1.1 2016/05/16 13:52:54 nils Exp $
+# $NetBSD: Makefile,v 1.54 2026/01/04 14:45:30 adam Exp $
 
-DISTNAME=	ruamel.yaml-0.10.23
-PKGNAME=	${PYPKGPREFIX}-ruamel-yaml-0.10.23
-CATEGORIES=	devel
+DISTNAME=	ruamel_yaml-0.19.1
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME:S/_/-/1}
+CATEGORIES=	devel python
 MASTER_SITES=	${MASTER_SITE_PYPI:=r/ruamel.yaml/}
 
-MAINTAINER=	gde@llew.me
-HOMEPAGE=	https://bitbucket.org/ruamel/yaml
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://yaml.dev/doc/ruamel.yaml/
 COMMENT=	YAML parser/emitter
 LICENSE=	mit
 
-DEPENDS+=	${PYPKGPREFIX}-ruamel-base>=1.0.0:../../devel/py-ruamel-base
+WRKSRC=		${WRKDIR}/${DISTNAME:S/_/./}
 
-# for python < 3.0
-.include "../../lang/python/pyversion.mk"
-.if ${_PYTHON_VERSION} < 30
-DEPENDS+=	${PYPKGPREFIX}-ruamel-ordereddict>=0.4.9:../../devel/py-ruamel-ordereddict
-.endif
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
 
-.include "../../lang/python/application.mk"
-.include "../../lang/python/egg.mk"
+USE_LANGUAGES=	# none
+
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

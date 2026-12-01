@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.11 2016/08/03 10:23:12 adam Exp $
-#
+# $NetBSD: Makefile,v 1.29 2023/08/14 05:24:56 wiz Exp $
 
 DISTNAME=	libkate-0.4.1
-PKGREVISION=	9
+PKGREVISION=	24
 CATEGORIES=	multimedia
 MASTER_SITES=	http://libkate.googlecode.com/files/
 
-MAINTAINER=	rodent@NetBSD.org
-HOMEPAGE=	http://wiki.xiph.org/index.php/OggKate
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://wiki.xiph.org/index.php/OggKate
 COMMENT=	Overlay codec, originally designed for karaoke and text
 LICENSE=	modified-bsd
 
@@ -16,6 +15,7 @@ USE_LIBTOOL=	yes
 USE_TOOLS+=	bison flex pkg-config
 
 CONFIGURE_ENV+=		ac_cv_lib_lex="none needed"
+CONFIGURE_ENV+=		PYTHON=":"
 
 PKGCONFIG_OVERRIDE+=	misc/pkgconfig/oggkate.pc.in
 PKGCONFIG_OVERRIDE+=	misc/pkgconfig/kate.pc.in

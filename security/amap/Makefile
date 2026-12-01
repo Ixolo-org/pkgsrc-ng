@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.25 2016/03/05 11:29:18 jperkin Exp $
+# $NetBSD: Makefile,v 1.30 2026/08/04 20:29:13 wiz Exp $
 #
 
 DISTNAME=	amap-5.2
-PKGREVISION=	6
+PKGREVISION=	8
 CATEGORIES=	net security
 MASTER_SITES=	http://freeworld.thc.org/releases/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://freeworld.thc.org/thc-amap/
+#HOMEPAGE=	http://freeworld.thc.org/thc-amap/
 COMMENT=	Applications and Services scanner
 LICENSE=	amap-license
 
@@ -24,13 +24,13 @@ CONF_FILES+=	${EGDIR}/appdefs.trig ${PKG_SYSCONFDIR}/appdefs.trig
 SUBST_CLASSES+=		conf
 SUBST_FILES.conf=	configure
 SUBST_STAGE.conf=	pre-configure
-SUBST_SED.conf=		-e 's|@PREFIX@|${PREFIX}|g'
+SUBST_VARS.conf=	PREFIX
 SUBST_SED.conf+=	-e 's|@MANDIR@|${PREFIX}/man|g'
-SUBST_SED.conf+=	-e 's|@COMPILER_RPATH_FLAG@|${COMPILER_RPATH_FLAG}|g'
+SUBST_VARS.conf+=	COMPILER_RPATH_FLAG
 SUBST_SED.conf+=	-e 's|@SSLBASE@|${BUILDLINK_PREFIX.openssl}|g'
-SUBST_SED.conf+=	-e "s|@UNAME@|${UNAME}|g"
-SUBST_SED.conf+=	-e "s|@GREP@|${GREP}|g"
-SUBST_SED.conf+=	-e "s|@SED@|${SED}|g"
+SUBST_VARS.conf+=	UNAME
+SUBST_VARS.conf+=	GREP
+SUBST_VARS.conf+=	SED
 SUBST_MESSAGE.conf=	Fixing configure script.
 
 INSTALLATION_DIRS=	bin ${PKGMANDIR}/man1 ${EGDIR}
@@ -46,6 +46,12 @@ do-install:
 	${INSTALL_DATA} ${WRKSRC}/appdefs.trig ${DESTDIR}${EGDIR}
 	${INSTALL_DATA} ${WRKSRC}/appdefs.resp ${DESTDIR}${EGDIR}
 	${INSTALL_DATA} ${WRKSRC}/appdefs.rpc ${DESTDIR}${EGDIR}
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../devel/pcre/buildlink3.mk"
 .include "../../security/openssl/buildlink3.mk"

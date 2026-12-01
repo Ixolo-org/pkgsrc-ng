@@ -1,31 +1,35 @@
-# $NetBSD: Makefile,v 1.105 2016/08/26 17:14:57 joerg Exp $
+# $NetBSD: Makefile,v 1.161 2026/09/02 19:05:24 wiz Exp $
 
 DISTNAME=	pygtk-2.24.0
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME:S/pygtk/gtk2/}
-PKGREVISION=	20
+PKGREVISION=	62
 CATEGORIES=	x11 python
 MASTER_SITES=	${MASTER_SITE_GNOME:=sources/pygtk/2.24/}
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.pygtk.org/
+#HOMEPAGE=	http://www.pygtk.org/
 COMMENT=	Python bindings for GTK+2
 LICENSE=	gnu-lgpl-v2.1
 
-CONFLICTS=	${PYPKGPREFIX}-gtk<0.6.10
+CONFLICTS=	py27-gtk<0.6.10
 
 # IOError: [Errno 2] No such file or directory: 'gtk-types.defs'
 MAKE_JOBS_SAFE=	no
 
-USE_LIBTOOL=	YES
+USE_LIBTOOL=		YES
 PKGCONFIG_OVERRIDE+=	pygtk-2.0.pc.in
-GNU_CONFIGURE=	YES
-CONFIGURE_ENV+=	PYTHON=${PYTHONBIN:Q}
-USE_TOOLS+=	gmake pkg-config
+GNU_CONFIGURE=		YES
+CONFIGURE_ENV+=		PYTHON=${PYTHONBIN:Q}
+USE_TOOLS+=		gmake pkg-config
+
+# clang complains:
+# error: incompatible integer to pointer conversion passing 'unsigned long' to parameter of type 'GdkNativeWindow' (aka 'void *') [-Wint-conversion]
+# ret = gtk_plug_new_for_display(GDK_DISPLAY(display->obj), socket_id);
+CFLAGS+=	-Wno-error=int-conversion
 
 PY_PATCHPLIST=	YES
-PYTHON_VERSIONED_DEPENDENCIES=	cairo:link
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # not yet ported as of 2.24.0
+PYTHON_VERSIONS_ACCEPTED=	27 # not yet ported as of 2.24.0
 
 REPLACE_PYTHON+=	examples/atk/atk-demo.py
 REPLACE_PYTHON+=	examples/glade/autoconnect.py
@@ -74,13 +78,11 @@ REPLACE_PYTHON+=	examples/simple/tooltip.py
 REPLACE_PYTHON+=	setup.py
 REPLACE_PYTHON+=	tests/runtests.py
 
-.include "options.mk"
-
 .include "../../lang/python/application.mk"
 .include "../../lang/python/extension.mk"
-.include "../../lang/python/versioned_dependencies.mk"
 
 .include "../../devel/libglade/buildlink3.mk"
+.include "../../graphics/py-cairo118/buildlink3.mk"
 BUILDLINK_API_DEPENDS.pygobject+=	${PYPKGPREFIX}-gobject>=2.15.3
 .include "../../devel/py-gobject/buildlink3.mk"
 BUILDLINK_API_DEPENDS.gtk2+=		gtk2+>=2.16.0

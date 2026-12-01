@@ -1,4 +1,4 @@
-@comment $NetBSD: PLIST,v 1.2 2016/06/13 22:10:34 youri Exp $
+@comment $NetBSD: PLIST,v 1.5 2021/08/06 01:13:32 gutteridge Exp $
 include/libmatekbd/matekbd-desktop-config.h
 include/libmatekbd/matekbd-indicator-config.h
 include/libmatekbd/matekbd-indicator.h
@@ -11,7 +11,6 @@ lib/libmatekbdui.la
 lib/pkgconfig/libmatekbd.pc
 lib/pkgconfig/libmatekbdui.pc
 share/glib-2.0/schemas/org.mate.peripherals-keyboard-xkb.gschema.xml
-share/libmatekbd/ui/show-layout.ui
 share/locale/af/LC_MESSAGES/libmatekbd.mo
 share/locale/am/LC_MESSAGES/libmatekbd.mo
 share/locale/an/LC_MESSAGES/libmatekbd.mo
@@ -20,7 +19,6 @@ share/locale/as/LC_MESSAGES/libmatekbd.mo
 share/locale/ast/LC_MESSAGES/libmatekbd.mo
 share/locale/az/LC_MESSAGES/libmatekbd.mo
 share/locale/be/LC_MESSAGES/libmatekbd.mo
-share/locale/be@latin/LC_MESSAGES/libmatekbd.mo
 share/locale/bg/LC_MESSAGES/libmatekbd.mo
 share/locale/bn/LC_MESSAGES/libmatekbd.mo
 share/locale/bn_IN/LC_MESSAGES/libmatekbd.mo
@@ -39,11 +37,9 @@ share/locale/de/LC_MESSAGES/libmatekbd.mo
 share/locale/de_CH/LC_MESSAGES/libmatekbd.mo
 share/locale/dz/LC_MESSAGES/libmatekbd.mo
 share/locale/el/LC_MESSAGES/libmatekbd.mo
-share/locale/en@shaw/LC_MESSAGES/libmatekbd.mo
 share/locale/en_AU/LC_MESSAGES/libmatekbd.mo
 share/locale/en_CA/LC_MESSAGES/libmatekbd.mo
 share/locale/en_GB/LC_MESSAGES/libmatekbd.mo
-share/locale/en_US/LC_MESSAGES/libmatekbd.mo
 share/locale/eo/LC_MESSAGES/libmatekbd.mo
 share/locale/es/LC_MESSAGES/libmatekbd.mo
 share/locale/es_419/LC_MESSAGES/libmatekbd.mo
@@ -86,12 +82,14 @@ share/locale/hu/LC_MESSAGES/libmatekbd.mo
 share/locale/hy/LC_MESSAGES/libmatekbd.mo
 share/locale/ia/LC_MESSAGES/libmatekbd.mo
 share/locale/id/LC_MESSAGES/libmatekbd.mo
+share/locale/ie/LC_MESSAGES/libmatekbd.mo
 share/locale/ig/LC_MESSAGES/libmatekbd.mo
 share/locale/is/LC_MESSAGES/libmatekbd.mo
 share/locale/it/LC_MESSAGES/libmatekbd.mo
 share/locale/ja/LC_MESSAGES/libmatekbd.mo
 share/locale/jv/LC_MESSAGES/libmatekbd.mo
 share/locale/ka/LC_MESSAGES/libmatekbd.mo
+share/locale/kab/LC_MESSAGES/libmatekbd.mo
 share/locale/kk/LC_MESSAGES/libmatekbd.mo
 share/locale/km/LC_MESSAGES/libmatekbd.mo
 share/locale/kn/LC_MESSAGES/libmatekbd.mo
@@ -128,6 +126,7 @@ share/locale/om/LC_MESSAGES/libmatekbd.mo
 share/locale/or/LC_MESSAGES/libmatekbd.mo
 share/locale/pa/LC_MESSAGES/libmatekbd.mo
 share/locale/pl/LC_MESSAGES/libmatekbd.mo
+share/locale/pms/LC_MESSAGES/libmatekbd.mo
 share/locale/ps/LC_MESSAGES/libmatekbd.mo
 share/locale/pt/LC_MESSAGES/libmatekbd.mo
 share/locale/pt_BR/LC_MESSAGES/libmatekbd.mo

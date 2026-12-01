@@ -1,12 +1,13 @@
-# $NetBSD: Makefile,v 1.32 2012/12/27 20:19:35 ryoon Exp $
+# $NetBSD: Makefile,v 1.34 2020/01/26 17:32:26 rillig Exp $
 
 DISTNAME=	dxpc-3.9.2
+PKGREVISION=	1
 CATEGORIES=	x11
 MASTER_SITES=	http://www.vigor.nu/dxpc/
 EXTRACT_SUFX=	.tgz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.vigor.nu/dxpc/
+HOMEPAGE=	https://www.vigor.nu/dxpc/
 COMMENT=	Differential X Protocol Compressor
 LICENSE=	2-clause-bsd
 
@@ -20,5 +21,5 @@ INSTALL_MAKE_FLAGS+=	man1dir=${DESTDIR}${PREFIX}/${PKGMANDIR}/man1
 LIBS.SunOS+=		-lsocket -lnsl
 
 .include "../../archivers/lzo/buildlink3.mk"
-.include "../../x11/xproto/buildlink3.mk"
+.include "../../x11/xorgproto/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.22 2016/09/18 23:38:25 mef Exp $
+$NetBSD: distinfo,v 1.53 2026/08/30 08:26:18 wiz Exp $
 
-SHA1 (DateTime-Locale-1.07.tar.gz) = 2ca62d38d1fe2c7732ad5845abaa3d4ab69e6447
-RMD160 (DateTime-Locale-1.07.tar.gz) = 9196885ea0d7ea2484c0103761937d9419325974
-SHA512 (DateTime-Locale-1.07.tar.gz) = f4e6f04b1b993607bdd509d079de15d1ad38ecf78367fbb77f925b34904ca9dcb1cac638dd327eacbd35f58e3f55646f8900523a3623be46ec5b3c1d29fd5894
-Size (DateTime-Locale-1.07.tar.gz) = 960814 bytes
+BLAKE2s (DateTime-Locale-1.46.tar.gz) = 5d81e2d3894213811b0a87c52cbf2f7731c80f6533474b51d6d3e6e55c6fd46f
+SHA512 (DateTime-Locale-1.46.tar.gz) = cc3d8b91537e6d37b52e74423237d3630de8694f81086a84bdd0fe63d117af90753c2af3d08e48202096273a6c34d752e2a5e2f23ceca192877c0702d2205d19
+Size (DateTime-Locale-1.46.tar.gz) = 1643940 bytes

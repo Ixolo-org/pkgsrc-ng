@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 01:02:53 agc Exp $
+$NetBSD: distinfo,v 1.12 2024/02/17 01:34:33 markd Exp $
 
-SHA1 (tex-todonotes-37829/todonotes.doc.tar.xz) = 0fbaa7beff5b0a55ad1956d3bbece057aecfe682
-RMD160 (tex-todonotes-37829/todonotes.doc.tar.xz) = 9df4fe9333b0330fbb577004be405789a16030c6
-SHA512 (tex-todonotes-37829/todonotes.doc.tar.xz) = a1f863c01827b92f5f7ba87f783547e7afec5653e9f383e2a8aff624e83869a9b63ed68f4b17440e8a0e3d64db8a7301f59985e6feed7d7920efd0ac6f842687
-Size (tex-todonotes-37829/todonotes.doc.tar.xz) = 426620 bytes
+BLAKE2s (todonotes.doc.r69319.tar.xz) = f4f5c21b05cfe6edfd290a1f066c037e932f15c6f863183cd68679c764ca13a4
+SHA512 (todonotes.doc.r69319.tar.xz) = e5a8937624df00f9aa487d43a449c7ff6181219c4dca0ee559b0a10c6fcdf83eec55f9afec7d43721bde0f60c0e8e3eeba55d85627be3af5d20fb9ea45592c30
+Size (todonotes.doc.r69319.tar.xz) = 469912 bytes

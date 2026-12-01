@@ -1,12 +1,10 @@
-# $NetBSD: Makefile,v 1.14 2015/07/04 16:18:32 joerg Exp $
-#
+# $NetBSD: Makefile,v 1.17 2021/04/21 07:59:22 wiz Exp $
 
 DISTNAME=	hanyang-font-pcf
 PKGNAME=	ko-hanyang-20010718
 PKGREVISION=	2
 CATEGORIES=	fonts x11 korean
-MASTER_SITES+=	ftp://ftp.kaist.ac.kr/pub/hangul/fonts/ \
-		ftp://ftp.kreonet.re.kr/pub/hangul/cair-archive/fonts/
+MASTER_SITES+=	ftp://ftp.kaist.ac.kr/pub/hangul/fonts/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 COMMENT=	X11 fonts for KSC 5601 standard

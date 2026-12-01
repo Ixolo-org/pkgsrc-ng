@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.20 2015/11/03 21:34:13 agc Exp $
+$NetBSD: distinfo,v 1.29 2024/12/08 07:17:52 wiz Exp $
 
-SHA1 (Image-Info-1.38.tar.gz) = 702047f63d9f62112171c480e3b3e0cc42d07e71
-RMD160 (Image-Info-1.38.tar.gz) = 407a2e9f7dc425273ca82ff2f5b5531b5e4966a6
-SHA512 (Image-Info-1.38.tar.gz) = 99e8d99a12fc0761a5c425e4db585b8200520ce5c2963ba3b580a4ca35e51e5026536349f6ee55c97358bf64a4d577afbc98be1f86c3ec182d4a3123c96b42e6
-Size (Image-Info-1.38.tar.gz) = 262292 bytes
+BLAKE2s (Image-Info-1.45.tar.gz) = 575b07246a5373f56ceeca49fd098c436675f805d10d4f217d736dd6d117c9c8
+SHA512 (Image-Info-1.45.tar.gz) = 362e4b9af59506bf232813e66b49557c7b20a1b6facf3e7ba2e66bc37d0babdf4b714e099eb0bd9a828337a408a79aa3d15a310c53d848977f4c451660f191e8
+Size (Image-Info-1.45.tar.gz) = 365802 bytes

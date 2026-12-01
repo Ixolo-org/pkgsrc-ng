@@ -1,19 +1,22 @@
-# $NetBSD: Makefile,v 1.7 2016/06/08 17:43:35 wiz Exp $
+# $NetBSD: Makefile,v 1.25 2025/11/12 09:03:52 adam Exp $
 
-DISTNAME=	roman-2.0.0
+DISTNAME=	roman-5.2
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
-CATEGORIES=	math
+CATEGORIES=	math python
 MASTER_SITES=	${MASTER_SITE_PYPI:=r/roman/}
-EXTRACT_SUFX=	.zip
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://pypi.python.org/pypi/roman/
+HOMEPAGE=	https://github.com/zopefoundation/roman
 COMMENT=	Integer to Roman numerals converter for Python
-LICENSE=	python-software-foundation
+LICENSE=	zpl-2.1
 
-CONFLICTS+=	${PYPKGPREFIX}-docutils<=0.7
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>78:../../devel/py-setuptools
 
 USE_LANGUAGES=	# none
 
-.include "../../lang/python/egg.mk"
+post-install:
+	cd ${DESTDIR}${PREFIX}/bin && \
+	${MV} roman roman-${PYVERSSUFFIX} || ${TRUE}
+
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

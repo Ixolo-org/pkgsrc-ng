@@ -1,7 +1,8 @@
-$NetBSD: distinfo,v 1.39 2015/11/03 21:34:07 agc Exp $
+$NetBSD: distinfo,v 1.47 2026/02/01 08:52:26 ryoon Exp $
 
-SHA1 (libgdiplus-3.12.tar.gz) = 7f7d2b82c0d755bb854fd76d0d62120cdde35d8c
-RMD160 (libgdiplus-3.12.tar.gz) = 23837bce58c2f6082b1455edebad5b7a0c95e842
-SHA512 (libgdiplus-3.12.tar.gz) = 12c58e7ad99e5aa7caf19f64f47bddd399648292f3c2b9ade64e9051b0495bb8772af8ca9cdb6cb664d20c845d7136f028e10e659548bffd35e7604548bb8743
-Size (libgdiplus-3.12.tar.gz) = 688120 bytes
-SHA1 (patch-src_gifcodec.c) = 24e33c94595355fe5762b9488d10187541e97713
+BLAKE2s (libgdiplus-6.1.tar.gz) = 83286c2d7dd80caa242837b3707d78c156841d5a751bd582893366229265be25
+SHA512 (libgdiplus-6.1.tar.gz) = 7f176d38024d5bde4a825ad00b907006f7dd3ff174e12aba6e91df0b624431cc9b536f1bcf206998bad11f6d03e6fe5122710591f58877de0f2c08e8cb4e46cd
+Size (libgdiplus-6.1.tar.gz) = 2336123 bytes
+SHA1 (patch-external_googletest_CMakeLists.txt) = e6da6d21447cf7e361fab0ce5857a65f07503bef
+SHA1 (patch-external_googletest_googlemock_CMakeLists.txt) = 4c5f35382229aa525988e734fa7f2aadba6e9758
+SHA1 (patch-external_googletest_googletest_CMakeLists.txt) = 66991f2814ebd3fc3cd73c5ee52d714f8bd31e43

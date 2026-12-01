@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.19 2016/01/10 19:43:10 markd Exp $
+$NetBSD: distinfo,v 1.32 2026/09/06 11:02:53 markd Exp $
 
-SHA1 (libkexiv2-15.08.3.tar.xz) = 09adf7887dc644431a6930ba645162707c16bb3d
-RMD160 (libkexiv2-15.08.3.tar.xz) = 190de195363cd668336efa8a0f1995d7f658a6c0
-SHA512 (libkexiv2-15.08.3.tar.xz) = f20463dc7d54404c933fb30d55702111aaa1238a521de066c18e91d54f8fe8cb56c51ff4b76100f7508c5b42e24895b864d7ce5b2032652154844f7522c1c1ad
-Size (libkexiv2-15.08.3.tar.xz) = 137376 bytes
+BLAKE2s (libkexiv2-26.08.0.tar.xz) = afc20aca6f5ccfc9a6f42c4fde177ed5ec8980c487f1cd610bfb6b7607f09837
+SHA512 (libkexiv2-26.08.0.tar.xz) = 4834656c039f6518c9a545ac8c47186edfb427a2eb19e7b2e6f727b72f6ca9c71d5a19fa695c41a5845cb8c8bd938cc4df66d14f8ef3d8555b9190f8ee72e210
+Size (libkexiv2-26.08.0.tar.xz) = 50624 bytes

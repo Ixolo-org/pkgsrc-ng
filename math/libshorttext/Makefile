@@ -1,11 +1,12 @@
-# $NetBSD: Makefile,v 1.1.1.1 2014/10/29 17:06:40 cheusov Exp $
+# $NetBSD: Makefile,v 1.7 2023/08/14 05:24:50 wiz Exp $
 
 DISTNAME=	libshorttext-1.1
+PKGREVISION=	4
 CATEGORIES=	math textproc
-MASTER_SITES=	http://www.csie.ntu.edu.tw/~cjlin/libshorttext/
+MASTER_SITES=	https://www.csie.ntu.edu.tw/~cjlin/libshorttext/
 
 MAINTAINER=	cheusov@NetBSD.org
-HOMEPAGE=	http://www.csie.ntu.edu.tw/~cjlin/libshorttext/
+HOMEPAGE=	https://www.csie.ntu.edu.tw/~cjlin/libshorttext/
 COMMENT=	Library for short-text classification and analysis
 LICENSE=	modified-bsd
 
@@ -14,8 +15,8 @@ DEPENDS+=	liblinear-[0-9]*:../../math/liblinear \
 
 USE_LANGUAGES=	c c++
 
-REPLACE_PYTHON=	*.py demo/*.py ${PYUTILS}
-PLIST_SUBST+=	PYSITELIB=${PYSITELIB}
+REPLACE_PYTHON=		*.py demo/*.py ${PYUTILS}
+PLIST_SUBST+=		PYSITELIB=${PYSITELIB}
 INSTALLATION_DIRS=	bin share/examples/libshorttext/demo \
 	share/doc/libshorttext ${ADDITIONAL_FILES:H:S,^,${PYSITELIB}/,:O:u}
 

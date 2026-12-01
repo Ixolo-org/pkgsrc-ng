@@ -1,12 +1,13 @@
-# $NetBSD: Makefile,v 1.6 2016/06/21 14:00:25 mef Exp $
+# $NetBSD: Makefile,v 1.18 2026/07/16 19:04:41 wiz Exp $
 
 DISTNAME=	Bytes-Random-Secure-0.29
 PKGNAME=	p5-${DISTNAME}
+PKGREVISION=	11
 CATEGORIES=	security perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Bytes/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Bytes-Random-Secure/
+HOMEPAGE=	https://metacpan.org/release/Bytes-Random-Secure
 COMMENT=	Perl extension to generate cryptographically-secure random bytes
 LICENSE=	${PERL5_LICENSE}
 

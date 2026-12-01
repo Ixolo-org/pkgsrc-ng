@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.9 2016/07/01 17:55:22 jperkin Exp $
+# $NetBSD: buildlink3.mk,v 1.11 2024/01/18 18:00:11 adam Exp $
 
 BUILDLINK_TREE+=	libarchive
 
@@ -6,7 +6,7 @@ BUILDLINK_TREE+=	libarchive
 LIBARCHIVE_BUILDLINK3_MK:=
 
 BUILDLINK_API_DEPENDS.libarchive+=	libarchive>=3.1
-BUILDLINK_ABI_DEPENDS.libarchive+=	libarchive>=3.2.1nb2
+BUILDLINK_ABI_DEPENDS.libarchive+=	libarchive>=3.3.1
 BUILDLINK_PKGSRCDIR.libarchive?=	../../archivers/libarchive
 
 CHECK_BUILTIN.libarchive:=	yes
@@ -14,7 +14,7 @@ CHECK_BUILTIN.libarchive:=	yes
 CHECK_BUILTIN.libarchive:=	no
 
 # A built-in libarchive is always using built-in zlib, bzip2, and xz.
-.if empty(USE_BUILTIN.libarchive:M[yY][eE][sS])
+.if ${USE_BUILTIN.libarchive:U:tl} != yes
 .include "../../archivers/bzip2/buildlink3.mk"
 .include "../../archivers/xz/buildlink3.mk"
 .include "../../devel/zlib/buildlink3.mk"

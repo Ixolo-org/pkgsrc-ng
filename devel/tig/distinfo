@@ -1,10 +1,8 @@
-$NetBSD: distinfo,v 1.10 2015/11/03 03:29:36 agc Exp $
+$NetBSD: distinfo,v 1.22 2025/02/10 10:58:25 nonaka Exp $
 
-SHA1 (tig-1.2.1.tar.gz) = 5755bae7342debf94ef33973e0eaff6207e623dc
-RMD160 (tig-1.2.1.tar.gz) = cfb50c243d8a3aa4ec849232794144d5016d3cb5
-SHA512 (tig-1.2.1.tar.gz) = 6e58aab9970731454c264793f7c4ace1f04dc4a7bd3387e6ea23a58138ad176827050441530b45a7a9a877d89fd45b5a6a45d5bdd18605664b8bbd2876c5ab17
-Size (tig-1.2.1.tar.gz) = 160039 bytes
-SHA1 (patch-aa) = f48be2c54131a100d3be6cae3051afc0a83b5fe0
-SHA1 (patch-contrib_config.make-Darwin) = b24435aceea930ea7a5f4c371c8b90360b6d4956
-SHA1 (patch-tig_c) = 1f309ad94737f11abc7e5f37d1ede91b2a17117c
-SHA1 (patch-tig_h) = 81c4623867f80888cdb10109a3cd373937e24f43
+BLAKE2s (tig-2.5.12.tar.gz) = 86d36c33ae0d3a16fba9c04cc91fdbe91d5dd5d8c79ff1ae14976c30a2cee3d8
+SHA512 (tig-2.5.12.tar.gz) = b4960f7fcc77469e3941913f2b7cc2b8f13d96db931d73b62d7542f4eaabe792d2b43604f0b5043f910ef50063140982cc6be22b156ced184fc0f20704efd6cd
+Size (tig-2.5.12.tar.gz) = 1190652 bytes
+SHA1 (patch-Makefile) = 0a5eead12346b09daa7250eb166d4613d06bd551
+SHA1 (patch-contrib_config.make-Darwin) = b0c488bd0c532d810c06e534c22eac8614908236
+SHA1 (patch-include_tig_tig.h) = ebc0eb9587477e8b782d6916124042ff2218bf64

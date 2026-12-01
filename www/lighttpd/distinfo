@@ -1,7 +1,7 @@
-$NetBSD: distinfo,v 1.34 2016/08/01 09:25:20 wiz Exp $
+$NetBSD: distinfo,v 1.90 2026/06/15 01:28:21 schmonz Exp $
 
-SHA1 (lighttpd-1.4.41.tar.xz) = c6cec4e6421e9130b837d115d247ea1f79f6d59d
-RMD160 (lighttpd-1.4.41.tar.xz) = 2d5272eab59bc3973ef307b8ceb02f997eda31ff
-SHA512 (lighttpd-1.4.41.tar.xz) = 8ceb8da7bcd91988e285c9b62e141b93a0cf3d6a1c65c09400414ff8250571ee94b0a764145b3613cca2675ad27170c744b35e98d5e9bcd5d0ee6ac4da57c084
-Size (lighttpd-1.4.41.tar.xz) = 623480 bytes
-SHA1 (patch-doc_config_lighttpd.conf) = de14fd0aa0ed2cac5846d810b5c89af4036f1b70
+BLAKE2s (lighttpd-1.4.83.tar.xz) = 974aba0a66057f758777cccf2cfb4301654d04e10bc72e11476bbf1f5d64653d
+SHA512 (lighttpd-1.4.83.tar.xz) = 13818e0a11eaadb6e07d4de4a70f159a3333d05e31aad282a9ae97043d19ccbb969d4400dc183dfd7234982c0b9d14de3597cbf9d2df72f1fde5eb41d0f52895
+Size (lighttpd-1.4.83.tar.xz) = 894908 bytes
+SHA1 (patch-doc_config_lighttpd.annotated.conf) = f987b208cac0d24f24e8aa03c268556029d6e184
+SHA1 (patch-doc_lighttpd.8) = 217166e0f0d0e64a2161e6db4d593c386b7c386a

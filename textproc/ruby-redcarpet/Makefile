@@ -1,6 +1,6 @@
-# $NetBSD: Makefile,v 1.9 2016/03/15 15:57:59 taca Exp $
+# $NetBSD: Makefile,v 1.14 2025/03/02 14:45:34 taca Exp $
 
-DISTNAME=	redcarpet-3.3.4
+DISTNAME=	redcarpet-3.6.1
 CATEGORIES=	textproc
 
 MAINTAINER=	pkgsrc-users@NetBSD.org

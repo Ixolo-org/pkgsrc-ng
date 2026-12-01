@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 00:35:44 agc Exp $
+$NetBSD: distinfo,v 1.12 2023/05/05 13:20:56 schmonz Exp $
 
-SHA1 (vpnc-script-20140805/vpnc-script) = c4cb07222ed5b6c4a52f5c094dec9933ade87344
-RMD160 (vpnc-script-20140805/vpnc-script) = 90e01d1597592657b88d763ebf9d678b1c6feed5
-SHA512 (vpnc-script-20140805/vpnc-script) = 8695566c5485b7502431c800dc14b1aac1dbc3a75f15ab9f3756819df26bec446cf75142bce328405ca0b669ecb248c08b81af6af13989d08a178872b247d169
-Size (vpnc-script-20140805/vpnc-script) = 23761 bytes
+BLAKE2s (vpnc-script-20230103/vpnc-script) = 861aa398c32d42cb2facfd2166ac85478a113a9034a5c5965e4890109ddeb794
+SHA512 (vpnc-script-20230103/vpnc-script) = fe2a2130e7c663374611c64d4b24737c0d22c444ce533e1d0ec3410d68584c7eb06f4ea8b728ee81da83df4d2115f817b97339f9f3fce0365815a3c99aaaee1c
+Size (vpnc-script-20230103/vpnc-script) = 38538 bytes

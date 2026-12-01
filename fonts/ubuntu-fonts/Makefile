@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.4 2016/04/12 08:07:48 wiz Exp $
+# $NetBSD: Makefile,v 1.6 2020/11/06 18:04:27 maya Exp $
 
 VERSION=	0.83
 PKGNAME=	ubuntu-fonts-${VERSION}
@@ -16,24 +16,7 @@ NO_CONFIGURE=	yes
 NO_BUILD=	yes
 
 DOCDIR=		${PREFIX}/share/doc/${PKGBASE}
-FONTDIR=	${PREFIX}/share/fonts/X11/TTF
-FONTS_DIRS.ttf=	${FONTDIR}
-
-INSTALLATION_DIRS=	${DOCDIR} ${FONTDIR}
-
-INSTALL_FONTS=	Ubuntu-B.ttf			\
-		Ubuntu-BI.ttf			\
-		Ubuntu-C.ttf			\
-		Ubuntu-L.ttf			\
-		Ubuntu-LI.ttf			\
-		Ubuntu-M.ttf			\
-		Ubuntu-MI.ttf			\
-		Ubuntu-R.ttf			\
-		Ubuntu-RI.ttf			\
-		UbuntuMono-B.ttf		\
-		UbuntuMono-BI.ttf		\
-		UbuntuMono-R.ttf		\
-		UbuntuMono-RI.ttf
+INSTALLATION_DIRS+=	${DOCDIR}
 
 INSTALL_DOCS=	CONTRIBUTING.txt		\
 		FONTLOG.txt			\
@@ -44,11 +27,9 @@ INSTALL_DOCS=	CONTRIBUTING.txt		\
 		copyright.txt
 
 do-install:
-.for fontfile in ${INSTALL_FONTS}
-	${INSTALL_DATA} ${WRKSRC}/${fontfile} ${DESTDIR}${FONTDIR}
-.endfor
 .for docfile in ${INSTALL_DOCS}
 	${INSTALL_DATA} ${WRKSRC}/${docfile} ${DESTDIR}${DOCDIR}
 .endfor
 
+.include "../../mk/fonts.mk"
 .include "../../mk/bsd.pkg.mk"

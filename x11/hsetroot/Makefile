@@ -1,21 +1,22 @@
-# $NetBSD: Makefile,v 1.23 2014/08/21 09:50:44 jperkin Exp $
-#
+# $NetBSD: Makefile,v 1.35 2025/07/13 15:13:34 vins Exp $
 
-DISTNAME=	hsetroot-1.0.2
-PKGREVISION=	14
+DISTNAME=	hsetroot-1.0.5
+PKGREVISION=	3
 CATEGORIES=	x11
-MASTER_SITES=	http://thegraveyard.org/files/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=himdel/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://thegraveyard.org/hsetroot.php
+HOMEPAGE=	https://github.com/himdel/hsetroot
 COMMENT=	Allows you to compose wallpapers for X
+LICENSE=	gnu-gpl-v2
 
-MAKE_JOBS_SAFE=		no
+# error: 'for' loop initial declarations are only allowed in C99 mode
+FORCE_C_STD=	c99
 
-GNU_CONFIGURE=	yes
-
-LDFLAGS.SunOS+=	-lX11
+MAKE_FILE=	make.local
+MAKE_FLAGS+=	CC=${CC:Q} PREFIX=${PREFIX}
 
 .include "../../graphics/imlib2/buildlink3.mk"
-.include "../../x11/libXext/buildlink3.mk"
+.include "../../x11/libX11/buildlink3.mk"
+.include "../../x11/libXinerama/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

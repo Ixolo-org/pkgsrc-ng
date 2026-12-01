@@ -1,19 +1,25 @@
-# $NetBSD: Makefile,v 1.2 2015/06/06 08:57:18 pettai Exp $
+# $NetBSD: Makefile,v 1.18 2026/09/07 10:55:39 adam Exp $
 
-PKGNAME=	yara-${YAVER}
+.include "../../security/yara/Makefile.common"
+
+DISTNAME=	yara-${YARA_VERSION}
 CATEGORIES=	security
 
-COMMENT=        Pattern matching swiss knife for malware researchers
+COMMENT=	Pattern matching swiss knife for malware researchers
+LICENSE=	modified-bsd
 
-WRKSRC=		${WRKDIR}/yara-${YAVER}
-USE_TOOLS+=	pkg-config automake autoreconf
+USE_FEATURES+=	strnlen
 USE_LIBTOOL=	yes
-GNU_CONFIGURE=          yes
+USE_TOOLS+=	automake autoreconf flex pkg-config
+GNU_CONFIGURE=	yes
+TEST_TARGET=	check
+
+CFLAGS.SunOS+=	-D__EXTENSIONS__ # getline
 
 PKGCONFIG_OVERRIDE+=	libyara/yara.pc.in
 
 pre-configure:
 	cd ${WRKSRC} && autoreconf -fiv
 
-.include "../../security/yara/Makefile.common"
+.include "../../security/openssl/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

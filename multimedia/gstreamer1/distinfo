@@ -1,8 +1,6 @@
-$NetBSD: distinfo,v 1.23 2016/09/12 09:00:10 wiz Exp $
+$NetBSD: distinfo,v 1.80 2026/08/06 19:11:10 adam Exp $
 
-SHA1 (gstreamer-1.8.3.tar.xz) = c6500b6cecb323e54da0edc82588150767306001
-RMD160 (gstreamer-1.8.3.tar.xz) = 60bc944898f91014586ade2e56c109392964e586
-SHA512 (gstreamer-1.8.3.tar.xz) = a5f0c2b1d16fd03e3bd3968a8304ed1c32a5b733440cd656ab2e0caabb2f7803ae1bfe7a8e331d5ebb1e8adbe21c5c47263bc73a8480bc16cc28f995241e9f4e
-Size (gstreamer-1.8.3.tar.xz) = 3711068 bytes
-SHA1 (patch-configure) = 7e2b54ecdf06def50e4529f0126cc56605b46f87
+BLAKE2s (gstreamer-1.28.6.tar.xz) = 5dbe363ae13a98007e82bf843acf327a79a5481bc9df87c8de89255b8e60c033
+SHA512 (gstreamer-1.28.6.tar.xz) = 66ce778b7beed3d5f96d866a8866184c20380b1be4b0088fa5d5627bf9dc06a67f974ec78a6f0077333b7905be7658d00f4a716483957a90fd498e532b4846ea
+Size (gstreamer-1.28.6.tar.xz) = 1955504 bytes
 SHA1 (patch-plugins_tracers_gstrusage.c) = 36ab41bc208cd9146bed3208f56eb332f2535591

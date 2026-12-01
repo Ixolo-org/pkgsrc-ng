@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.9 2016/03/15 15:57:59 taca Exp $
+$NetBSD: distinfo,v 1.16 2025/03/02 14:45:34 taca Exp $
 
-SHA1 (redcarpet-3.3.4.gem) = 777caf4db4b331cf0bf4966f5169591cff1889e5
-RMD160 (redcarpet-3.3.4.gem) = 0b606d8192fc71406cf5ca5768277aa786400cda
-SHA512 (redcarpet-3.3.4.gem) = 8ef78c351d319b193167a5dc7b45fa39c81b02fe5c0d0102cbbeea2af85ed0b3e7a00b16a58596996739c2538ba3d95bc3e85d6614d85fb845c34891b4c407c2
-Size (redcarpet-3.3.4.gem) = 60416 bytes
+BLAKE2s (redcarpet-3.6.1.gem) = f57106178688a93e2c6a8dfcd29f99a114806d3934d47569b16e2db9c96429ab
+SHA512 (redcarpet-3.6.1.gem) = 220452e147507604394ff5f3f2747cfc17da1e467bd59a54ed47ec46d2ffdaa1f505eb2a1c62723639d20f674e5e84014d55cf1b5d55b65c7ddee2d363a03812
+Size (redcarpet-3.6.1.gem) = 55296 bytes

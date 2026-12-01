@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.25 2016/08/03 10:22:59 adam Exp $
+# $NetBSD: Makefile,v 1.51 2026/09/02 19:03:06 wiz Exp $
 #
 
 DISTNAME=	ibus-t9-2.1.0.20100601
-PKGREVISION=	23
+PKGREVISION=	48
 CATEGORIES=	inputmethod chinese
 MASTER_SITES=	http://ibus-t9.googlecode.com/files/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://code.google.com/p/ibus-t9/
+HOMEPAGE=	https://code.google.com/archive/p/ibus-t9/
 COMMENT=	IBus T9 Input Method
 LICENSE=	gnu-gpl-v3
 

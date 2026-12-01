@@ -1,8 +1,7 @@
-# $NetBSD: Makefile,v 1.26 2016/08/01 14:23:58 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.92 2026/09/02 19:04:45 wiz Exp $
 
-DISTNAME=	pdfgrep-1.4.1
-PKGREVISION=	3
+DISTNAME=	pdfgrep-2.1.2
+PKGREVISION=	46
 CATEGORIES=	textproc
 MASTER_SITES=	https://pdfgrep.org/download/
 
@@ -19,4 +18,5 @@ USE_TOOLS+=	gmake pkg-config
 .include "../../print/poppler-includes/buildlink3.mk"
 .include "../../print/poppler-cpp/buildlink3.mk"
 .include "../../print/poppler/buildlink3.mk"
+.include "../../security/libgcrypt/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,4 +1,4 @@
-@comment $NetBSD: PLIST,v 1.1 2016/08/21 22:29:49 markd Exp $
+@comment $NetBSD: PLIST,v 1.6 2023/07/29 02:36:54 markd Exp $
 bin/kjscmd5
 bin/kjsconsole
 include/KF5/KJsEmbed/KJsEmbed/KJsEmbed
@@ -17,19 +17,24 @@ lib/libKF5JsEmbed.so
 lib/libKF5JsEmbed.so.5
 lib/libKF5JsEmbed.so.${PKGVERSION}
 man/ca/man1/kjscmd5.1
+man/ca@valencia/man1/kjscmd5.1
 man/de/man1/kjscmd5.1
+man/es/man1/kjscmd5.1
+man/fr/man1/kjscmd5.1
 man/it/man1/kjscmd5.1
 man/man1/kjscmd5.1
 man/nl/man1/kjscmd5.1
+man/pt/man1/kjscmd5.1
 man/pt_BR/man1/kjscmd5.1
 man/ru/man1/kjscmd5.1
 man/sv/man1/kjscmd5.1
+man/tr/man1/kjscmd5.1
 man/uk/man1/kjscmd5.1
 qt5/mkspecs/modules/qt_KJsEmbed.pri
 share/locale/af/LC_MESSAGES/kjsembed5.mo
 share/locale/ar/LC_MESSAGES/kjsembed5.mo
 share/locale/as/LC_MESSAGES/kjsembed5.mo
-share/locale/ast/LC_MESSAGES/kjsembed5.mo
+share/locale/az/LC_MESSAGES/kjsembed5.mo
 share/locale/be/LC_MESSAGES/kjsembed5.mo
 share/locale/be@latin/LC_MESSAGES/kjsembed5.mo
 share/locale/bg/LC_MESSAGES/kjsembed5.mo

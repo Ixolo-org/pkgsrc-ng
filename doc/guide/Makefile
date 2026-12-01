@@ -1,10 +1,9 @@
-# $NetBSD: Makefile,v 1.40 2016/06/11 18:14:42 rillig Exp $
-#
+# $NetBSD: Makefile,v 1.79 2026/06/24 22:39:03 leot Exp $
 
 DISTNAME=		pkgsrc-guide-${PKGVERSION}
 CATEGORIES=		# empty
 MASTER_SITES=		${MASTER_SITE_LOCAL}
-DISTFILES=		htdocs-share-20111201.tar.gz
+DISTFILES=		htdocs-share-20260625.tar.gz
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
 HOMEPAGE=		http://www.NetBSD.org/docs/pkgsrc/
@@ -12,13 +11,14 @@ COMMENT=		The pkgsrc guide
 
 # To regenerate pkgsrc/doc/pkgsrc.{html,txt} and
 # htdocs/docs/pkgsrc, just run "make regen".
+# NOTE THAT THIS WILL COMMIT THOSE UPDATED VERSIONS!
 
 PKGVERSION!=		date '+%Y%m%d'
 DIST_SUBDIR=		${PKGBASE}
 USE_LANGUAGES=		# empty
 MAKE_ENV+=		SED=${SED:Q}
 
-PLIST_VARS=		ascii html pdf
+PLIST_VARS=		ascii html pdf epub
 
 DOCDIR=			${PREFIX}/share/doc/pkgsrc
 .if exists(/usr/cvs/htdocs)
@@ -27,7 +27,7 @@ HTDOCSDIR?=		/usr/cvs/htdocs
 HTDOCSDIR?=		${.CURDIR}/../../../htdocs
 
 BUILD_DEFS+=		OUTPUTS
-OUTPUTS?=		lint html html-split ascii pdf
+OUTPUTS?=		lint html html-split ascii ps pdf
 
 INSTALLATION_DIRS=	${DOCDIR}
 
@@ -37,24 +37,25 @@ SUBST_FILES.docbook45=	${WRKDIR}/htdocs/share/xml/*
 SUBST_SED.docbook45=	-e 's,V4\.2,V4.5,'
 SUBST_SED.docbook45+=	-e 's,/4\.2/,/4.5/,'
 
-.if defined(OUTPUTS)
-.  if !empty(OUTPUTS:Mascii)
+.if ${OUTPUTS:Mascii}
 # the html is needed to build the ascii version.
 OUTPUTS+=		html
 PLIST.ascii=		yes
-.  endif
+.endif
 
-.  if !empty(OUTPUTS:Mhtml) || !empty(OUTPUTS:Mhtml-split)
+.if ${OUTPUTS:Mhtml} || ${OUTPUTS:Mhtml-split}
 PLIST.html=		yes
 .endif
 
-.  if !empty(OUTPUTS:Mpdf)
+.if ${OUTPUTS:Mpdf}
 PLIST.pdf=		yes
 .endif
 
-# only override the Makefile.common default if it is explicitly set
-_GUIDE_OUTPUTS=		${OUTPUTS}
+.if ${OUTPUTS:Mepub}
+PLIST.epub=		yes
 .endif
+
+_GUIDE_OUTPUTS=		${OUTPUTS}
 
 .include "Makefile.common"
 
@@ -64,6 +65,11 @@ pre-extract:
 	${MKDIR} ${WRKSRC}
 	${LN} -s ${FILESDIR}/* ${WRKSRC}
 
+pre-configure: generate-help-topics
+generate-help-topics: .PHONY
+	${RUN} ${MAKE} help topic=:index > ${WRKSRC}/help-topics.data
+	${RUN} cd ${WRKSRC} && env PKGSRCDIR=${PKGSRCDIR} python fill-placeholders.py *.xml
+
 do-build:
 .for _output_ in ${OUTPUTS}
 	@${ECHO} "-----> Building ${_output_} output"
@@ -72,6 +78,11 @@ do-build:
 
 post-build:
 	@${RM} -f ${WRKSRC}/pkgsrc.tmp.html
+	${RUN} cd ${WRKSRC};						\
+	${GREP} 'idm[0-9][0-9][0-9][0-9][0-9]' ./*.html || exit 0;	\
+	${FAIL_MSG} "[post-build] HTML files contain generated IDs."
+	# These IDs generate unnecessary changes to the generated files,
+	# when they are committed to pkgsrc/doc/ and htdocs.
 
 do-install:
 .if !empty(OUTPUTS:Mhtml) || !empty(OUTPUTS:Mhtml-split)
@@ -101,15 +112,20 @@ install-htdocs: build
 	cd ${WRKSRC} && ${CP} pkgsrc.txt pkgsrc.pdf pkgsrc.ps *.html	\
 		${HTDOCSDIR}/docs/pkgsrc
 
-.PHONY: regen regen-doc regen-htdocs
-regen: regen-doc regen-htdocs
+.PHONY: regen cvs-update regen-doc regen-htdocs
+regen: cvs-update regen-doc regen-htdocs
+
+regen: cvs-update
+
+cvs-update:
+	cvs -q update -dP
 
 regen-doc: build
 	@${STEP_MSG} "Updating the files in pkgsrc/doc"
 	cd .. && cvs update pkgsrc.*
 	${MAKE} ${MAKEFLAGS} install-doc
 	@${STEP_MSG} "Committing the files in pkgsrc/doc"
-	cd .. && cvs commit -m "regen" pkgsrc.*
+	cd .. && cvs commit -m "doc/pkgsrc.*: regen" pkgsrc.*
 
 regen-htdocs: build
 	@${STEP_MSG} "Updating the files in htdocs"
@@ -139,7 +155,12 @@ detab:
 
 # Generates a new htdocs-share-*.tar.gz archive from the current
 # contents of the htdocs directory. To make it available, it should
-# be copied to ftp.NetBSD.org/pub/pkgsrc/distfiles/LOCAL_PORTS/.
+# be copied to ftp.NetBSD.org:/pub/pkgsrc/distfiles/LOCAL_PORTS/, i.e.:
+#
+# % scp htdocs-share-*.tar.gz ftp.NetBSD.org:/pub/pkgsrc/distfiles/LOCAL_PORTS/
+# [... adjust DISTFILES variable ...]
+# % make makesum
+#
 .PHONY: htdocs-share
 htdocs-share:
 	cd ${HTDOCSDIR}							\
@@ -147,4 +168,6 @@ htdocs-share:
 		-s ',^,htdocs/,'					\
 		global.css share
 
+PYTHON_FOR_BUILD_ONLY=	tool
+.include "../../lang/python/tool.mk"
 .include "../../mk/bsd.pkg.mk"

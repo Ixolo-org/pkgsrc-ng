@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2026/06/01 22:03:58 mef Exp $
+
+BLAKE2s (R/diffobj_0.3.6.tar.gz) = 50a1aac8842025dcfb72a064ff87d3d6479b2a2eecdb80b0c26b1ec2ad60402e
+SHA512 (R/diffobj_0.3.6.tar.gz) = aefeeff09d55a5f6624a8690c6cb7ea79fed9ec425b5ee3d3a230577bf86d506b793ccf86d5accdafe41dffaaf8574211ce16a1f705885f7360cb2812f1a0ba6
+Size (R/diffobj_0.3.6.tar.gz) = 472960 bytes

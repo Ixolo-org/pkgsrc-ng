@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.2 2015/08/09 06:14:09 markd Exp $
+# $NetBSD: Makefile,v 1.5 2022/04/09 08:04:27 markd Exp $
 
 DISTNAME=	rsfso.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-1.02
-TEXLIVE_REV=	37965
+PKGNAME=	tex-${DISTNAME:S/./-/}-1.03
+TEXLIVE_REV=	60849
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/rsfso
+HOMEPAGE=	https://ctan.org/pkg/rsfso
 COMMENT=	Documentation for tex-rsfso
 LICENSE=	lppl-1.3c
 

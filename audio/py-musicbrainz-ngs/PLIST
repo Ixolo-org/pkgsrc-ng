@@ -1,8 +1,15 @@
-@comment $NetBSD: PLIST,v 1.1 2013/03/14 13:42:06 wiz Exp $
-${PYSITELIB}/${EGG_FILE}
+@comment $NetBSD: PLIST,v 1.7 2025/04/14 06:04:54 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/COPYING
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
 ${PYSITELIB}/musicbrainzngs/__init__.py
 ${PYSITELIB}/musicbrainzngs/__init__.pyc
 ${PYSITELIB}/musicbrainzngs/__init__.pyo
+${PYSITELIB}/musicbrainzngs/caa.py
+${PYSITELIB}/musicbrainzngs/caa.pyc
+${PYSITELIB}/musicbrainzngs/caa.pyo
 ${PYSITELIB}/musicbrainzngs/compat.py
 ${PYSITELIB}/musicbrainzngs/compat.pyc
 ${PYSITELIB}/musicbrainzngs/compat.pyo

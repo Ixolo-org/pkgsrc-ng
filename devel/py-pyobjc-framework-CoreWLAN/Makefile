@@ -1,20 +1,13 @@
-# $NetBSD: Makefile,v 1.2 2016/06/08 17:43:30 wiz Exp $
+# $NetBSD: Makefile,v 1.9 2025/07/11 09:03:57 adam Exp $
+
+PYOBJC_FRAMEWORK=	CoreWLAN
 
 .include "../../devel/py-pyobjc/Makefile.common"
 
-DISTNAME=	pyobjc-framework-CoreWLAN-${PYOBJC_VERS}
-PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
-CATEGORIES=	devel
-MASTER_SITES=	${MASTER_SITE_PYPI:=p/pyobjc-framework-CoreWLAN/}
-
-MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	https://pythonhosted.org/pyobjc/
-COMMENT=	Bridge between Python and Objective-C (CoreWLAN framework)
-LICENSE=	mit
-
-USE_LANGUAGES=	c objc
+NOT_FOR_PLATFORM=	Darwin-[0-9].*-* # 10.6+
 
 DEPENDS+=	${PYPKGPREFIX}-pyobjc-core>=${PYOBJC_VERS}:../../devel/py-pyobjc-core
+DEPENDS+=	${PYPKGPREFIX}-pyobjc-framework-Cocoa>=${PYOBJC_VERS}:../../devel/py-pyobjc-framework-Cocoa
 
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

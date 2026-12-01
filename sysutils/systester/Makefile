@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.5 2016/03/05 11:29:32 jperkin Exp $
+# $NetBSD: Makefile,v 1.19 2026/09/02 19:04:37 wiz Exp $
 
 DISTNAME=	systester-1.5.1
-PKGREVISION=	2
+PKGREVISION=	13
 CATEGORIES=	sysutils
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=systester/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://systester.sourceforge.net/
+HOMEPAGE=	https://systester.sourceforge.net/
 COMMENT=	Test system stability and performance by calculating Pi
 LICENSE=	gnu-gpl-v2
 

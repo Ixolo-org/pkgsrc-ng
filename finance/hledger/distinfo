@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.9 2025/02/01 12:07:03 pho Exp $
+
+BLAKE2s (hledger-1.41.tar.gz) = 9bdef98d77362439a4edce3f9fb9b8dfce493ad24fbce888d7efd35ebbcad855
+SHA512 (hledger-1.41.tar.gz) = 1db52deb27d32cdf3c2ee3f04be0779c01f1a786904e6d8891c4a354db72c14a6a0270357890a4d91194f82075d4f2dcb44548452847a2475e1cb1aeaa5ebbec
+Size (hledger-1.41.tar.gz) = 842495 bytes

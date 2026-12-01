@@ -1,11 +1,9 @@
-$NetBSD: distinfo,v 1.155 2016/07/05 07:26:35 morr Exp $
+$NetBSD: distinfo,v 1.245.2.1 2026/11/11 09:15:05 maya Exp $
 
-SHA1 (vim-7.4.1987.tar.bz2) = 662102162ee6b07dd4a623f560e26737999d658a
-RMD160 (vim-7.4.1987.tar.bz2) = 66ba5a2581354d46354979607b27213a98736e6f
-SHA512 (vim-7.4.1987.tar.bz2) = 66cbf234741e980097da3f4d6754639042af1020bcca4dd8edfb91ab427498d18ef2de15a850d0c62be1d79e838e48e9822cceeb2224bd9cf4c93efac82e4cae
-Size (vim-7.4.1987.tar.bz2) = 10140434 bytes
-SHA1 (patch-Makefile) = 6373437f649d627b2bc1595bf67e821412500fb5
-SHA1 (patch-auto_configure) = 58a0d41f257d39f61d7705c65737bd9bcb3bf719
-SHA1 (patch-configure) = ae5970dec6d557d81da8a8f1da36d05ddc59ca56
-SHA1 (patch-feature.h) = 6fc4b6c07d33af4df44e12af8d1148931a848ef4
-SHA1 (patch-link.sh) = 24db881cea873330a8a3bf672f6135d0835651fd
+BLAKE2s (vim-9.2.1316.tar.gz) = 7fd4d1954340ce7c08741c9f58deae501b4d1faccb3de0f2894415e120149456
+SHA512 (vim-9.2.1316.tar.gz) = 4e8153914df3f27c566db074bc9f16e3c0270752ab34979ad16829da542b560b1b9344b2674bf00aed1aecd5daebbcffa4ea356d2e8b4170bc1fd5ea78acff15
+Size (vim-9.2.1316.tar.gz) = 20405292 bytes
+SHA1 (patch-Makefile) = ba433a222f8dc24dabb0b3fabce219acb4565358
+SHA1 (patch-feature.h) = 24b1068cf023c90d9efaad7fe4d5b653c50989d1
+SHA1 (patch-popupwin.c) = 0b82a5b9050beaec1a0b6c4f4babcc3621bd075f
+SHA1 (patch-vim.h) = d0c3395b504f852a8058209a3d847b4dbf73d447

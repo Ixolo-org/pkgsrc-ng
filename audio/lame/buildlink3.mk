@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.10 2009/03/20 19:23:54 joerg Exp $
+# $NetBSD: buildlink3.mk,v 1.15 2026/07/13 04:35:12 wiz Exp $
 
 BUILDLINK_TREE+=	lame
 
@@ -6,8 +6,25 @@ BUILDLINK_TREE+=	lame
 LAME_BUILDLINK3_MK:=
 
 BUILDLINK_API_DEPENDS.lame+=	lame>=3.93.1nb2
-BUILDLINK_ABI_DEPENDS.lame+=	lame>=3.96.1nb4
+BUILDLINK_ABI_DEPENDS.lame+=	lame>=4.0
 BUILDLINK_PKGSRCDIR.lame?=	../../audio/lame
+
+pkgbase:= lame
+.include "../../mk/pkg-build-options.mk"
+
+.if ${PKG_BUILD_OPTIONS.lame:Municode}
+.  include "../../converters/libiconv/buildlink3.mk"
+.endif
+
+.include "../../mk/bsd.fast.prefs.mk"
+.if ${MACHINE_ARCH} == "alpha"
+.  include "../../math/libffm/buildlink3.mk"
+.endif
+
+.include "../../audio/mpg123/buildlink3.mk"
+.include "../../mk/curses.buildlink3.mk"
+.include "../../mk/termcap.buildlink3.mk"
+
 .endif # LAME_BUILDLINK3_MK
 
 BUILDLINK_TREE+=	-lame

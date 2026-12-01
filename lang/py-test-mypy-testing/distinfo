@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2026/01/29 14:08:22 adam Exp $
+
+BLAKE2s (pytest_mypy_testing-0.2.0.tar.gz) = c0c1e99092069b98ab7c0186f553252961ca700c786ec6fc819d96e00676a9c5
+SHA512 (pytest_mypy_testing-0.2.0.tar.gz) = 694160263268a182dab1ea63934e9b66c93d3b47a928235e798702ca8d6bd66fb5105ff570a3f8fbf2d81ed754db6e772d174cf13e0d3736a764fe5983d66ba4
+Size (pytest_mypy_testing-0.2.0.tar.gz) = 106280 bytes

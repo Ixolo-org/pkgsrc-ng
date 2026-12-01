@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2016/02/07 22:17:18 markd Exp $
+$NetBSD: distinfo,v 1.9 2025/01/02 13:51:21 ryoon Exp $
 
-SHA1 (pavucontrol-3.0.tar.xz) = df427f09dbb14ca3200a6eb5e53f9d4138648b5b
-RMD160 (pavucontrol-3.0.tar.xz) = f292f697df05ef91b9e92b2f2b3be9ce9be89b96
-SHA512 (pavucontrol-3.0.tar.xz) = 3562fc50e5f60c6b6280c2d524e13cf44114bf481e5ec98b8714c7c2f162d0332179ebcf4c5a78d86f511de857bdc3aa7415e1548e0c10d4582b5958c4cacae9
-Size (pavucontrol-3.0.tar.xz) = 145092 bytes
+BLAKE2s (pavucontrol-6.1.tar.xz) = 417437d02dc06832d33a7e9807e9b09a2875fd710924edcbc9f38df9e5173792
+SHA512 (pavucontrol-6.1.tar.xz) = 90a0d85916010f624928f6aa68524f776b0a529d84e75287739a07db48e4084767ca0caf75503e44e04d8add84b1d668ee9ed5b822b8f8f945cd902cdf78413a
+Size (pavucontrol-6.1.tar.xz) = 169488 bytes

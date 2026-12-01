@@ -1,48 +1,43 @@
-# $NetBSD: Makefile,v 1.62 2016/02/02 07:38:29 dbj Exp $
+# $NetBSD: Makefile,v 1.82 2026/04/01 08:59:11 tnn Exp $
 
 PKGNAME=	${PYPKGPREFIX}-Tk-${PY_DISTVERSION}
-PKGREVISION=	4
+PKGREVISION=	9
 CATEGORIES=	x11 python
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://wiki.python.org/moin/TkInter
+HOMEPAGE=	https://wiki.python.org/moin/TkInter
 COMMENT=	Tkinter -- Python interface to Tcl/Tk
 LICENSE=	python-software-foundation
 
 USE_GCC_RUNTIME=	yes
 
-EXTRACT_ELEMENTS=	${PYSUBDIR}/Modules/_tkinter.c \
-			${PYSUBDIR}/Modules/tkappinit.c
+PYSETUPTOOLSVER=	${"${PYTHON_VERSION:M2*}" != "":?44:}
+
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools-[0-9]*:../../devel/py-setuptools${PYSETUPTOOLSVER}
+
 PYDISTUTILSPKG=		yes
-PY_PATCHPLIST=		yes
 PY_SETUP_SUBST+=	BLPREFIX=${LOCALBASE}
 PY_SETUP_SUBST+=	TCLRTPREFIX=${BUILDLINK_PREFIX.tcl}
 PY_SETUP_SUBST+=	TKRTPREFIX=${BUILDLINK_PREFIX.tk}
 PY_SETUP_SUBST+=	X11BASE=${X11BASE}
 PYSETUPINSTALLARGS+=	--install-lib ${PREFIX}/${PYLIB}/lib-dynload
 
+PYTHON_27_ACCEPTED=		yes
+
+CPPFLAGS+=	-I${PREFIX}/include/python${PYVERSSUFFIX}/internal
+
 .include "../../mk/bsd.prefs.mk"
 
 .if ${OPSYS} == "Darwin"
 PY_SETUP_SUBST+=	X11LIB=
 .else
+.include "../../x11/libX11/buildlink3.mk"
 PY_SETUP_SUBST+=	X11LIB=\'X11\'
 .endif
 
+.include "../../mk/atomic64.mk"
 .include "../../lang/python/extension.mk"
-
-.if ${_PYTHON_VERSION} >= 27
-EXTRACT_ELEMENTS+=	${PYSUBDIR}/Modules/tkinter.h
-.endif
-
-# ignore errors due to missing files (EXTRACT_ELEMENTS!)
-do-patch:
-	set -e; cd ${WRKSRC} && for f in ${PATCHDIR}/patch-*; do \
-	${PATCH} ${PATCHARGS} --batch <$$f || ${TRUE}; \
-	done
-
 .include "../../lang/python/srcdist.mk"
 .include "../../lang/tcl/buildlink3.mk"
 .include "../../x11/tk/buildlink3.mk"
-.include "../../x11/libX11/builtin.mk"
 .include "../../mk/bsd.pkg.mk"

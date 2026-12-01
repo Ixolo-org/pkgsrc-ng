@@ -1,27 +1,24 @@
-# $NetBSD: Makefile,v 1.11 2016/03/05 11:29:02 jperkin Exp $
+# $NetBSD: Makefile,v 1.61 2026/08/24 08:42:27 adam Exp $
 
 DISTNAME=		cclive-0.7.16
-PKGREVISION=		10
+PKGREVISION=		54
 CATEGORIES=		net multimedia www
 MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=cclive/}
 EXTRACT_SUFX=		.tar.xz
 
 MAINTAINER=		zecrazytux@zecrazytux.net
-HOMEPAGE=		http://cclive.sourceforge.net/
+HOMEPAGE=		https://cclive.sourceforge.net/
 COMMENT=		Command line video extraction tool for user-uploaded video hosts
 LICENSE=		gnu-gpl-v3
 
 DEPENDS+=		libquvi-scripts>=0.4.0:../../net/libquvi-scripts
 
-USE_LANGUAGES=		c++ c
+USE_LANGUAGES=		c c++11
 USE_TOOLS+=		pkg-config
 GNU_CONFIGURE=		yes
-
-.include "../../mk/compiler.mk"
-# GCC 4.4 and above needs this
-.if !empty(PKGSRC_COMPILER:Mgcc) && !empty(CC_VERSION:Mgcc-4.[4-9]*)
-CXXFLAGS+=		-std=c++0x
-.endif
+CONFIGURE_ARGS+=	--with-boost=${BUILDLINK_PREFIX.boost-libs}
+# system was made header-only in boost 1.89
+CONFIGURE_ARGS+=	boost_cv_lib_system=yes
 
 .include "../../net/libquvi/buildlink3.mk"
 .include "../../www/curl/buildlink3.mk"

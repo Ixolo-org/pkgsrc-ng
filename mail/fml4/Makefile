@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.16 2016/09/12 15:46:07 taca Exp $
-#
+# $NetBSD: Makefile,v 1.30 2026/07/16 19:04:00 wiz Exp $
 
 DISTNAME=	fml-4.0-stable-20040215
 PKGNAME=	fml4-4.0.3.20040215
-PKGREVISION=	11
+PKGREVISION=	22
 CATEGORIES=	mail
 MASTER_SITES=	ftp://ftp.fml.org/pub/fml/stable/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.fml.org/software/fml4/index-e.html
+HOMEPAGE=	https://www.fml.org/software/fml4/index-e.html
 COMMENT=	FML mailing list server
 LICENSE=	gnu-gpl-v2 OR artistic
 
@@ -23,11 +22,11 @@ BUILD_DEFS=	FML_DATADIR
 
 .include "../../mk/bsd.prefs.mk"
 
-FML_DATADIR?=	${VARBASE}/fml
-FML_USER?=	fml
-FML_GROUP?=	fml
-PKG_GROUPS=	${FML_GROUP}
-PKG_USERS=	${FML_USER}:${FML_GROUP}
+FML_DATADIR?=		${VARBASE}/fml
+FML_USER?=		fml
+FML_GROUP?=		fml
+PKG_GROUPS=		${FML_GROUP}
+PKG_USERS=		${FML_USER}:${FML_GROUP}
 PKG_SHELL.${FML_USER}=	/bin/csh
 
 REPLACE_PERL=	databases/examples/ldap-toymodel/dump.pl \
@@ -35,8 +34,8 @@ REPLACE_PERL=	databases/examples/ldap-toymodel/dump.pl \
 
 SUBST_CLASSES+=		paths
 SUBST_FILES.paths+=	sbin/makefml
-SUBST_SED.paths+=	-e 's,@PREFIX@,${PREFIX:Q},g'
-SUBST_SED.paths+=	-e 's,@FML_DATADIR@,${FML_DATADIR:Q},g'
+SUBST_VARS.paths=	PREFIX
+SUBST_VARS.paths+=	FML_DATADIR
 SUBST_STAGE.paths=	pre-configure
 
 MAKE_ENV+=		_PATH_PERL=${PERL5} HOSTNAME="fml.example.net"

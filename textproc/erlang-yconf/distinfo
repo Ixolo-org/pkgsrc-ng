@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.8 2026/02/07 00:54:59 gdt Exp $
+
+BLAKE2s (yconf-1.0.22.tar.gz) = 782bd497b8c8a4bcf6128d1dfc052e4b8ae920024a99ad9cbe690900e3476502
+SHA512 (yconf-1.0.22.tar.gz) = 43b8bb4a11b5fb8fa31f5c97f019cede3638edb3239ac8c5c378ca3b1560a1fa713eaed727ff21a9e17380daa20c320ed2eebb1d8f3345ee7318e53137b2d8ff
+Size (yconf-1.0.22.tar.gz) = 224525 bytes

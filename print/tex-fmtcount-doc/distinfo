@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/04 01:02:09 agc Exp $
+$NetBSD: distinfo,v 1.12 2026/03/29 03:38:20 markd Exp $
 
-SHA1 (tex-fmtcount-37298/fmtcount.doc.tar.xz) = 3e4d38f63d6b1bccae29e0efece13c9072175084
-RMD160 (tex-fmtcount-37298/fmtcount.doc.tar.xz) = a1502f3499e5e5cfb635ea3748b7a1788995207e
-SHA512 (tex-fmtcount-37298/fmtcount.doc.tar.xz) = 4ea12c0952ca36051cbb9bed512ba4157134a82304e25fa126322fc0e686a522300444da0a3856d2889d06e44825f5c4d2b0fec8e314e05a5ef2ea597190698c
-Size (tex-fmtcount-37298/fmtcount.doc.tar.xz) = 384612 bytes
+BLAKE2s (fmtcount.doc.r77682.tar.xz) = c597d7131b5cf0fad1c0d7605d54dcc975848ea31069f2d37bf00c6ff5e1d3e5
+SHA512 (fmtcount.doc.r77682.tar.xz) = 05752f37111971b768f7e967f63d01b394cf169f629b9e05e5495280ef0e25d7a435383960c7af4d94ced24f3e3f6205ca3f6a468a08c7b5f92f8bc67d7482f9
+Size (fmtcount.doc.r77682.tar.xz) = 607940 bytes

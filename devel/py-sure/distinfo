@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.8 2023/02/14 18:23:40 adam Exp $
+
+BLAKE2s (sure-2.0.1.tar.gz) = d600d4d02bdc5df2a50fe853e21021ea4eb40794270e3b34c74b5c7de2a62991
+SHA512 (sure-2.0.1.tar.gz) = f319685ebb1c00bb064bff3e86543789ec94c9a6a8192ca2e97da3513208f9cac66e9db44e945f68ab39eec696880a2c211627f9881623492946e1a14f2444f5
+Size (sure-2.0.1.tar.gz) = 48467 bytes

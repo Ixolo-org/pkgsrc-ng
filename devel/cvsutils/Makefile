@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.8 2016/07/09 06:38:06 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.15 2022/06/28 11:31:42 wiz Exp $
 
-DISTNAME=		cvsutils-0.2.5
-PKGREVISION=		5
+DISTNAME=		cvsutils-0.2.6
+PKGREVISION=		2
 CATEGORIES=		devel
-MASTER_SITES=		http://www.red-bean.com/cvsutils/releases/
+MASTER_SITES=		https://www.red-bean.com/cvsutils/releases/
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.red-bean.com/cvsutils/
+HOMEPAGE=		https://www.red-bean.com/cvsutils/
 COMMENT=		CVS utilities to facilitate working
 
 GNU_CONFIGURE=		yes

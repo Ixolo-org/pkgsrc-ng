@@ -1,0 +1,2 @@
+@comment $NetBSD: PLIST.Linux,v 1.2 2025/02/26 22:05:41 adam Exp $
+lib/uhd/utils/uhd-usrp.rules

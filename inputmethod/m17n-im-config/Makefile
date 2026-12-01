@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.33 2016/08/03 10:22:16 adam Exp $
-#
+# $NetBSD: Makefile,v 1.75 2026/09/02 19:03:07 wiz Exp $
 
 DISTNAME=	m17n-im-config-0.9.0
-PKGREVISION=	28
+PKGREVISION=	69
 CATEGORIES=	inputmethod devel
-MASTER_SITES=	http://www.m17n.org/m17n-lib-download/
+#MASTER_SITES=	http://www.m17n.org/m17n-lib-download/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.m17n.org/common/im-config/index.html
+#HOMEPAGE=	http://www.m17n.org/common/im-config/index.html
 COMMENT=	Configuration input methods of the m17n library
 LICENSE=	gnu-gpl-v2
 

@@ -1,4 +1,4 @@
-# $NetBSD: install.mk,v 1.69 2016/07/26 08:41:36 jperkin Exp $
+# $NetBSD: install.mk,v 1.87 2025/01/28 16:02:00 riastradh Exp $
 #
 # This file provides the code for the "install" phase.
 #
@@ -21,7 +21,7 @@
 #	in order to install the package.
 #
 
-# === User-settable variables ===
+# User-settable variables:
 #
 # INSTALL_UNSTRIPPED
 #	If "yes", all binaries and shared libraries are installed
@@ -34,14 +34,15 @@
 #
 # Keywords: strip unstripped
 #
-# === Package-settable variables ===
+# Package-settable variables:
 #
 # INSTALLATION_DIRS
 #	A list of directories that should be created at the very
-#	beginning of the install phase. These directories are relative
-#	to ${PREFIX}. As a convenience, a leading gnu/ is transformed
-#	to ${PKGGNUDIR} and a leading man/ is transformed to
-#	${PKGMANDIR}, to save package authors from typing too much.
+#	beginning of the install phase. These directories MUST either
+#	be paths that contain a leading {PREFIX}/ or be relative
+#	paths. As a convenience, a leading gnu/ is transformed to
+#	${PKGGNUDIR} and a leading man/ is transformed to ${PKGMANDIR},
+#	to save package authors from typing too much.
 #
 # AUTO_MKDIRS
 # INSTALLATION_DIRS_FROM_PLIST
@@ -54,6 +55,13 @@
 #	A variable name that should be set as staged installation location
 #	presented as ${DESTDIR} at install phase.
 #	"DESTDIR" is set by default.
+#
+# STRIP_DEBUG_SUPPORTED
+#	If set to anything other than "yes" (the default), stripping will
+#	be disabled for the package.
+#
+# STRIP_FILES_SKIP
+#	A list of files relative to ${PREFIX} that will not be stripped.
 
 ######################################################################
 ### install (PUBLIC)
@@ -69,7 +77,7 @@ _INSTALL_TARGETS+=	release-install-lock
 
 .PHONY: stage-install
 .if !target(stage-install)
-.  if exists(${_COOKIE.install})
+.  if exists(${_COOKIE.install}) && !${_CLEANING}
 stage-install:
 	@${DO_NADA}
 .  elif defined(_PKGSRC_BARRIER)
@@ -83,7 +91,7 @@ stage-install: barrier
 acquire-install-lock: acquire-lock
 release-install-lock: release-lock
 
-.if exists(${_COOKIE.install})
+.if exists(${_COOKIE.install}) && !${_CLEANING}
 ${_COOKIE.install}:
 	@${DO_NADA}
 .else
@@ -119,10 +127,11 @@ install-message:
 ###
 install-check-interactive: .PHONY
 .if !empty(INTERACTIVE_STAGE:Minstall) && defined(BATCH)
-	@${ERROR_MSG} "The installation stage of this package requires user interaction"
-	@${ERROR_MSG} "Please install manually with:"
-	@${ERROR_MSG} "	\"cd ${.CURDIR} && ${MAKE} install\""
-	${RUN} ${FALSE}
+	${RUN}								\
+	${ERROR_MSG} "The installation stage of this package requires user interaction"; \
+	${ERROR_MSG} "Please install manually with:";			\
+	${ERROR_MSG} "	\"cd ${.CURDIR} && ${MAKE} install\"";		\
+	${FALSE}
 .else
 	@${DO_NADA}
 .endif
@@ -175,11 +184,16 @@ _INSTALL_ALL_TARGETS+=		pre-install
 _INSTALL_ALL_TARGETS+=		do-install
 _INSTALL_ALL_TARGETS+=		post-install
 _INSTALL_ALL_TARGETS+=		plist
-.if !empty(STRIP_DEBUG:M[Yy][Ee][Ss])
+.if ${_PKGSRC_USE_CTF} == "yes"
+_INSTALL_ALL_TARGETS+=		install-ctf
+.endif
+.if ${STRIP_DEBUG:Uno:tl} == "yes" && ${STRIP_DEBUG_SUPPORTED:Uyes:tl} == "yes"
 _INSTALL_ALL_TARGETS+=		install-strip-debug
 .endif
 _INSTALL_ALL_TARGETS+=		install-doc-handling
+.if ${_USE_NEW_PKGINSTALL:Uno} == "no"
 _INSTALL_ALL_TARGETS+=		install-script-data
+.endif
 .if empty(CHECK_FILES:M[nN][oO]) && !empty(CHECK_FILES_SUPPORTED:M[Yy][Ee][Ss])
 _INSTALL_ALL_TARGETS+=		check-files-post
 .endif
@@ -188,11 +202,11 @@ _INSTALL_ALL_TARGETS+=		privileged-install-hook
 _INSTALL_ALL_TARGETS+=		error-check
 
 .PHONY: install-all su-install-all
-.  if !empty(_MAKE_INSTALL_AS_ROOT:M[Yy][Ee][Ss])
+.if !empty(_MAKE_INSTALL_AS_ROOT:M[Yy][Ee][Ss])
 install-all: su-target
-.  else
+.else
 install-all: su-install-all
-.  endif
+.endif
 su-install-all: ${_INSTALL_ALL_TARGETS}
 
 ######################################################################
@@ -205,8 +219,8 @@ su-install-all: ${_INSTALL_ALL_TARGETS}
 install-check-umask:
 	${RUN}								\
 	umask=`${SH} -c umask`;						\
-	if [ "$$umask" -ne ${DEF_UMASK} ]; then			\
-		${WARNING_MSG} "Your umask is \`\`$$umask''.";	\
+	if [ "$$umask" -ne ${DEF_UMASK} ]; then				\
+		${WARNING_MSG} "Your umask is \`\`$$umask''.";		\
 		${WARNING_MSG} "If this is not desired, set it to an appropriate value (${DEF_UMASK}) and install"; \
 		${WARNING_MSG} "this package again by \`\`${MAKE} deinstall reinstall''."; \
         fi
@@ -222,7 +236,8 @@ install-check-umask:
 # A shell command that creates the directory ${DESTDIR}${PREFIX}/$$dir
 # with appropriate permissions and ownership.
 #
-_INSTALL_ONE_DIR_CMD= { \
+_INSTALL_ONE_DIR_CMD= \
+	{								\
 	ddir="${DESTDIR}${PREFIX}/$$dir";				\
 	[ ! -f "$$ddir" ] || ${FAIL_MSG} "[install.mk] $$ddir should be a directory, but is a file."; \
 	case "$$dir" in							\
@@ -235,35 +250,47 @@ _INSTALL_ONE_DIR_CMD= { \
 	esac;								\
 	}
 
+# _INSTALLATION_DIRS
+#	Contains the items listed in ${INSTALLATION_DIRS} with the
+#	following transformations performed, in order:
+#
+#	1. Leading "${PREFIX}/" is stripped.
+#	2. Leading "gnu/" is transformed into "${PKGGNUDIR}".
+#	3. Leading "man/" is transformed into "${PKGMANDIR}/".
+#
+# Check that paths listed in ${_INSTALLATION_DIRS} are relative paths.
+# This can't be an assertion because some variables used when listing
+# directories in INSTALLATION_DIRS are not expanded until they are
+# used.
+#
+_INSTALLATION_DIRS=	${INSTALLATION_DIRS:C,^${PREFIX}/,,:C,^gnu/,${PKGGNUDIR},:C,^man/,${PKGMANDIR}/,}
+
 .PHONY: install-makedirs
 install-makedirs:
 	${RUN} ${INSTALL_DATA_DIR} ${DESTDIR}${PREFIX}
 .if defined(INSTALLATION_DIRS) && !empty(INSTALLATION_DIRS)
 	@${STEP_MSG} "Creating installation directories"
-	${RUN}								\
-	for dir in ${INSTALLATION_DIRS:C,^gnu/,${PKGGNUDIR},:C,^man/,${PKGMANDIR}/,}; do \
+	${RUN} set -- args ${_INSTALLATION_DIRS}; shift;		\
+	while ${TEST} "$$#" -gt 0; do					\
+		dir="$$1"; shift;					\
 		case "$$dir" in						\
-		${PREFIX}/*)						\
-			dir=`${ECHO} "$$dir" | ${SED} "s|^${PREFIX}/||"` ;; \
-		/*)	continue ;;					\
+		/*)	${FAIL_MSG} "INSTALLATION_DIRS: $$dir must be in "${PREFIX:Q}"." ;; \
+		*)	${_INSTALL_ONE_DIR_CMD}	;;			\
 		esac;							\
-		${_INSTALL_ONE_DIR_CMD};				\
 	done
 .endif	# INSTALLATION_DIRS
 
-# Creates the directories for all files that are mentioned in the static
-# PLIST files of the package, to make the declaration of
+# Creates the directories for all files that are listed unconditionally
+# in the static PLIST files of the package, to make the declaration of
 # INSTALLATION_DIRS redundant in some cases.
 #
-# To enable this, the variable INSTALLATION_DIRS_FROM_PLIST must be set
-# to "yes".
+# To enable this, set AUTO_MKDIRS to "yes".
 #
 .PHONY: install-dirs-from-PLIST
 install-dirs-from-PLIST:
-	@${STEP_MSG} "Creating installation directories from PLIST files"
 	${RUN}								\
-	${CAT} ${PLIST_SRC}						\
-	| sed -n							\
+	${STEP_MSG} "Creating installation directories from PLIST files"; \
+	${SED} -n							\
 		-e 's,\\,\\\\,'						\
 		-e 's,^gnu/man/,${PKGGNUDIR}${PKGMANDIR}/,'		\
 		-e 's,^gnu/,${PKGGNUDIR},'				\
@@ -271,6 +298,8 @@ install-dirs-from-PLIST:
 		-e 's,^info/,${PKGINFODIR}/,'				\
 		-e 's,^share/locale/,${PKGLOCALEDIR}/locale/,'		\
 		-e 's,^\([^$$@]*\)/[^/]*$$,\1,p'			\
+		< ${PLIST_SRC}						\
+	| ${TOOLS_PLATFORM.uniq:Uuniq}					\
 	| while read dir; do						\
 		${_INSTALL_ONE_DIR_CMD};				\
 	done
@@ -312,6 +341,68 @@ post-install:
 	@${DO_NADA}
 .endif
 
+#
+# Filename matches that will never be suitable for debug handling.  This is
+# not meant to be exhaustive, but to catch the most common directories and
+# extensions to avoid expensive checks and improve performance.
+#
+_DEBUG_SKIP_PATTERNS=	include/* info/* share/*
+_DEBUG_SKIP_PATTERNS+=	${PKGMANDIR}/* ${PKGLOCALEDIR}/locale/*
+_DEBUG_SKIP_PATTERNS+=	*.css *.html *.js *.json *.md *.rst *.txt *.xml *.yaml
+_DEBUG_SKIP_PATTERNS+=	*.php *.pl *.pm *.py *.pyc *.pyi *.pyo *.rb *.ri
+_DEBUG_SKIP_PATTERNS+=	*.gif *.gz *.mo *.png *.po *.svg
+_DEBUG_SKIP_PATTERNS+=	*.a *.c *.h *.hpp *.la *.pc *.rlib
+_DEBUG_SKIP_PATTERNS+=	*.dyn_hi *.hi *.p_hi
+
+######################################################################
+### install-ctf (PRIVATE)
+######################################################################
+### install-ctf creates CTF information from debug binaries.
+###
+.PHONY: install-ctf
+install-ctf: plist
+.if !empty(TOOLS_PLATFORM.mktool)
+	${RUN}								\
+	${STEP_MSG} "Generating CTF data";				\
+	${RM} -f ${WRKDIR}/.ctfdata ${WRKDIR}/.ctferr;			\
+	cd ${DESTDIR:Q}${PREFIX:Q};					\
+	while read f; do						\
+		case "$${f}" in						\
+		${_DEBUG_SKIP_PATTERNS:@p@${p}) continue ;;@}		\
+		${CTF_FILES_SKIP:@p@${p}) continue ;;@}			\
+		*) ;;							\
+		esac;							\
+		[ ! -h "$${f}" ] || continue;				\
+		${ECHO} "$${f}";					\
+	done < ${_PLIST_NOKEYWORDS}					\
+	    | ${TOOLS_PLATFORM.mktool} ctfconvert -I -			\
+		-c ${TOOLS_PLATFORM.ctfconvert} -s ${DESTDIR}${PREFIX}	\
+		>${WRKDIR}/.ctfdata 2>${WRKDIR}/.ctferr;		\
+	[ -s ${WRKDIR}/.ctfdata ] || ${RM} -f ${WRKDIR}/.ctfdata;	\
+	[ -s ${WRKDIR}/.ctferr ] || ${RM} -f ${WRKDIR}/.ctferr
+.else
+	${RUN}								\
+	${STEP_MSG} "Generating CTF data";				\
+	cd ${DESTDIR:Q}${PREFIX:Q};					\
+	while read f; do						\
+		case "$${f}" in						\
+		${_DEBUG_SKIP_PATTERNS:@p@${p}) continue ;;@}		\
+		${CTF_FILES_SKIP:@p@${p}) continue ;;@}			\
+		*) ;;							\
+		esac;							\
+		[ ! -h "$${f}" ] || continue;				\
+		tmp_f="$${f}.XXX";					\
+		if ${CTFCONVERT} -o "$${tmp_f}" "$${f}" 2>/dev/null; then \
+			if [ -f "$${tmp_f}" -a -f "$${f}" ]; then	\
+				${MV} "$${tmp_f}" "$${f}";		\
+			fi;						\
+		fi;							\
+		if [ -f "$${tmp_f}" ]; then				\
+			${RM} -f "$${tmp_f}";				\
+		fi;							\
+	done < ${_PLIST_NOKEYWORDS}
+.endif
+
 ######################################################################
 ### install-strip-debug (PRIVATE)
 ######################################################################
@@ -320,18 +411,26 @@ post-install:
 ###
 .PHONY: install-strip-debug
 install-strip-debug: plist
-	@${STEP_MSG} "Automatic stripping of debug information"
-	${RUN}${CAT} ${_PLIST_NOKEYWORDS} \
-	| ${SED} -e 's|^|${DESTDIR}${PREFIX}/|' \
-	| while read f; do \
-		tmp_f="$${f}.XXX"; \
-		if ${STRIP} -g -o "$${tmp_f}" "$${f}" 2> /dev/null; then \
-			[ ! -f "$${f}" ] || \
-			    ${MV} "$${tmp_f}" "$${f}"; \
-		else \
-			${RM} -f "$${tmp_f}"; \
-		fi \
-	done
+	${RUN}								\
+	${STEP_MSG} "Automatic stripping of debug information";		\
+	cd ${DESTDIR:Q}${PREFIX:Q};					\
+	while read f; do						\
+		case "$${f}" in						\
+		${_DEBUG_SKIP_PATTERNS:@p@${p}) continue ;;@}		\
+		${STRIP_FILES_SKIP:@p@${p}) continue;;@}		\
+		*) ;;							\
+		esac;							\
+		[ ! -h "$${f}" ] || continue;				\
+		tmp_f="$${f}.XXX";					\
+		if ${STRIP_DBG} -o "$${tmp_f}" "$${f}" 2>/dev/null; then \
+			if [ -f "$${tmp_f}" -a -f "$${f}" ]; then	\
+				${MV} "$${tmp_f}" "$${f}";		\
+			fi;						\
+		fi;							\
+		if [ -f "$${tmp_f}" ]; then				\
+			${RM} -f "$${tmp_f}";				\
+		fi;							\
+	done < ${_PLIST_NOKEYWORDS}
 
 ######################################################################
 ### install-doc-handling (PRIVATE)
@@ -353,10 +452,9 @@ _DOC_COMPRESS=								\
 
 .PHONY: install-doc-handling
 install-doc-handling: plist
-	@${STEP_MSG} "Automatic manual page handling"
-	${RUN} \
-	${CAT} ${_PLIST_NOKEYWORDS} \
-	| ${EGREP} ${_PLIST_REGEXP.man:Q} \
+	${RUN}								\
+	${STEP_MSG} "Automatic manual page handling";			\
+	${EGREP} ${_PLIST_REGEXP.man:Q} ${_PLIST_NOKEYWORDS}		\
 	| ${_DOC_COMPRESS}
 
 privileged-install-hook: .PHONY
@@ -370,3 +468,32 @@ privileged-install-hook: .PHONY
 ###
 install-clean: .PHONY package-eat-cookie check-clean _pkgformat-install-clean
 	${RUN} ${RM} -f ${PLIST} ${_COOKIE.install} ${_DEPENDS_PLIST}
+
+# install-env:
+#	Starts an interactive shell in WRKSRC.
+#
+#	This is only used during development and testing of a package
+#	to work in the environment (INSTALL_ENV) that is used by
+#	default for installing the packages.
+#
+# User-settable variables:
+#
+# INSTALL_ENV_SHELL
+#	The shell to start.
+#
+#	Default: ${SH}, to realistically match the install environment.
+#
+# Keywords: debug install
+
+INSTALL_ENV_SHELL?=	${SH}
+install-env: .PHONY ${_PKGSRC_BARRIER:Ubarrier:D_install-env}
+_install-env: .PHONY configure
+	@${STEP_MSG} "Entering the install environment for ${PKGNAME}"
+.if ${INSTALL_DIRS:[#]} > 1 || ${INSTALL_DIRS} != ${WRKSRC}
+	@${ECHO_MSG} "The INSTALL_DIRS are:" \
+		${INSTALL_DIRS:S,^${WRKSRC}$,.,:S,^${WRKSRC}/,,:Q}
+.endif
+	${RUN}${_ULIMIT_CMD}						\
+	cd ${WRKSRC} &&							\
+	${PKGSRC_SETENV} ${INSTALL_ENV} ${MAKE_ENV} ${INSTALL_MAKE_FLAGS} \
+		${INSTALL_ENV_SHELL}

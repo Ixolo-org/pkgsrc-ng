@@ -1,4 +1,4 @@
-@comment $NetBSD: PLIST,v 1.1 2016/06/18 08:16:27 kamil Exp $
+@comment $NetBSD: PLIST,v 1.4 2024/02/04 18:44:40 adam Exp $
 bin/nanocat
 include/nanomsg/bus.h
 include/nanomsg/inproc.h
@@ -11,7 +11,11 @@ include/nanomsg/reqrep.h
 include/nanomsg/survey.h
 include/nanomsg/tcp.h
 include/nanomsg/ws.h
+lib/cmake/nanomsg-${PKGVERSION}/nanomsg-config-version.cmake
+lib/cmake/nanomsg-${PKGVERSION}/nanomsg-config.cmake
+lib/cmake/nanomsg-${PKGVERSION}/nanomsg-target-noconfig.cmake
+lib/cmake/nanomsg-${PKGVERSION}/nanomsg-target.cmake
 lib/libnanomsg.so
-lib/libnanomsg.so.${PKGVERSION}
-lib/libnanomsg.so.5.0.0
+lib/libnanomsg.so.6
+lib/libnanomsg.so.6.0.1
 lib/pkgconfig/nanomsg.pc

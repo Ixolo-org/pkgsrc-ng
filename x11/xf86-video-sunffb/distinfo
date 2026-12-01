@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 03:29:03 agc Exp $
+$NetBSD: distinfo,v 1.5 2022/12/09 21:48:31 wiz Exp $
 
-SHA1 (xf86-video-sunffb-1.2.2.tar.bz2) = 6391d795b6bb1fa5f38c81e0a46fbc003c9a941e
-RMD160 (xf86-video-sunffb-1.2.2.tar.bz2) = 306c17040a1c095b9c5b11b26a71bcf15f8bcf2c
-SHA512 (xf86-video-sunffb-1.2.2.tar.bz2) = a812cfdb43527e97993d1ce8b62324a5ee442c0bbf695d45582f10d7d428606ac9a546c80cd401e41e2f198c94fa84762ec4e545b53b8d1cb074bfb13ab45ff0
-Size (xf86-video-sunffb-1.2.2.tar.bz2) = 334827 bytes
+BLAKE2s (xf86-video-sunffb-1.2.3.tar.xz) = 011f027a9c509a28fe498a89a8bc0112b76d7b2efa8e406a3555fdf1d0416596
+SHA512 (xf86-video-sunffb-1.2.3.tar.xz) = 114f46c284278aa4683cd057015f66634992dc9e104ccb3a0f4f070c10cb7b2e1c656657e9aebaa8dbb9ab3391b2928ec673757ecaae00be8da0a62ee4a86166
+Size (xf86-video-sunffb-1.2.3.tar.xz) = 300448 bytes

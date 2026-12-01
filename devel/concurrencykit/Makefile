@@ -1,18 +1,16 @@
-# $NetBSD: Makefile,v 1.3 2016/08/10 23:44:10 mef Exp $
+# $NetBSD: Makefile,v 1.10 2026/05/11 07:26:05 adam Exp $
 
-DISTNAME=	ck-0.5.1
+DISTNAME=	ck-0.7.2
 CATEGORIES=	devel
-MASTER_SITES=	http://concurrencykit.org/releases/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=concurrencykit/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://concurrencykit.org/
-COMMENT=	Concurrency primitives, safe memory reclamation & non-blocking data structures
+HOMEPAGE=	https://concurrencykit.org/
+COMMENT=	Concurrency primitives and building blocks for high performance apps
 LICENSE=	2-clause-bsd
 
-HAS_CONFIGURE=	yes
+HAS_CONFIGURE=		yes
 CONFIGURE_ARGS+=	--mandir=${PREFIX}/${PKGMANDIR}
-USE_TOOLS+=	pkg-config
-
 PKGCONFIG_OVERRIDE+=	build/ck.pc.in
 
 .include "../../mk/bsd.pkg.mk"

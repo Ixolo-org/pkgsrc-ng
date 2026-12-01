@@ -1,15 +1,15 @@
-# $NetBSD: Makefile,v 1.13 2016/09/17 11:10:23 mef Exp $
+# $NetBSD: Makefile,v 1.30 2025/08/20 11:35:13 wiz Exp $
 
-DISTNAME=	h2o-2.0.4
+DISTNAME=	h2o-2.2.6
+PKGREVISION=	4
 CATEGORIES=	www
 MASTER_SITES=	${MASTER_SITE_GITHUB:=h2o/}
+GITHUB_TAG=	v${PKGVERSION_NOREV}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://github.com/h2o/h2o
+HOMEPAGE=	https://github.com/h2o/h2o
 COMMENT=	Optimized HTTP server with support for HTTP/1.x and HTTP/2
 LICENSE=	mit
-
-GITHUB_TAG=	v${PKGVERSION_NOREV}
 
 USE_CMAKE=		yes
 USE_LANGUAGES=		c c++
@@ -17,9 +17,14 @@ USE_TOOLS+=		perl:run pkg-config
 PKGCONFIG_OVERRIDE+=	libh2o-evloop.pc.in
 PKGCONFIG_OVERRIDE+=	libh2o.pc.in
 
-CMAKE_ARGS+=		-DWITH_BUNDLED_SSL=off
+CMAKE_CONFIGURE_ARGS+=	-DWITH_BUNDLED_SSL=off
 # TODO: make it an option
-CMAKE_ARGS+=		-DWITH_MRUBY=off
+CMAKE_CONFIGURE_ARGS+=	-DWITH_MRUBY=off
+CMAKE_CONFIGURE_ARGS+=	-DBUILD_SHARED_LIBS=on
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_POLICY_VERSION_MINIMUM=3.5
+
+# error: 'for' loop initial declarations are only allowed in C99 mode
+FORCE_C_STD=		gnu99
 
 SUBST_CLASSES+=		interp
 SUBST_STAGE.interp=	post-extract

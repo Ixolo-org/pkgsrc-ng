@@ -1,4 +1,4 @@
-$NetBSD: patch-ac,v 1.3 2016/03/26 23:05:10 joerg Exp $
+$NetBSD: patch-ac,v 1.5 2021/04/13 10:26:57 nia Exp $
 
 * Include sys/filio.h for FIONBIO etc.
 * Drop SSLv2 support
@@ -33,13 +33,15 @@ $NetBSD: patch-ac,v 1.3 2016/03/26 23:05:10 joerg Exp $
  	if (!ctx) {
  		fprintf(stderr, "SSL_CTX_new failed.\n");
  		return 0;
-@@ -512,12 +513,12 @@ SSL *init_ssl_socket(int sock)
+@@ -511,13 +512,13 @@ SSL *init_ssl_socket(int sock)
+ 		return NULL;
  	}
  //	SSL_set_session_id_context(ssl,AppContext,sizeof(AppContext));
- 	switch(ssl->session->ssl_version) {
+-	switch(ssl->session->ssl_version) {
 -		case SSL2_VERSION:
 -			debug("ssl2\n");
 -			break;	
++	switch(SSL_SESSION_get_protocol_version(SSL_get_session(ssl))) {
  		case SSL3_VERSION:
  			debug("ssl3\n");
  			break;
@@ -49,6 +51,23 @@ $NetBSD: patch-ac,v 1.3 2016/03/26 23:05:10 joerg Exp $
  		default:
  			debug("nieznany standard szyfrowania\n");
  	}
+@@ -536,14 +537,14 @@ SSL *init_ssl_socket(int sock)
+ 	return ssl;
+ }
+ 
+-inline int my_read(int fd, char *buf, int size, void *ssl)
++int my_read(int fd, char *buf, int size, void *ssl)
+ {
+ 	return (!ssl) ?
+ 		read(fd, buf, size) :
+ 		SSL_read((SSL*) ssl, buf, size);
+ }
+ 
+-inline int my_write(int fd, char *buf, int size, void *ssl)
++int my_write(int fd, char *buf, int size, void *ssl)
+ {
+ 	int res, one;
+ 	
 @@ -592,7 +593,7 @@ void usage(char *a0)
  "  -s version   set SSL protocol version (default: SSLv2)\n"
  "  -c filename  load certificate file (default: lhs.pem)\n"

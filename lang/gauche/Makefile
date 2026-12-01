@@ -1,14 +1,15 @@
-# $NetBSD: Makefile,v 1.69 2016/01/26 14:46:46 szptvlfn Exp $
+# $NetBSD: Makefile,v 1.78 2024/12/13 15:33:22 ryoon Exp $
 #
 
-DISTNAME=	Gauche-0.9.4
-#PKGREVISION=	1
+DISTNAME=	Gauche-0.9.15
 CATEGORIES=	lang
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=gauche/}
+MASTER_SITES=	${MASTER_SITE_GITHUB:=shirok/}
+GITHUB_PROJECT=	Gauche
+GITHUB_RELEASE=	release${PKGVERSION_NOREV:S/./_/g}
 EXTRACT_SUFX=	.tgz
 
 MAINTAINER=	enami@NetBSD.org
-HOMEPAGE=	http://practical-scheme.net/gauche/
+HOMEPAGE=	https://practical-scheme.net/gauche/
 COMMENT=	R7RS Scheme implementation aimed to be a handy tool for daily works
 LICENSE=	modified-bsd # see work/${DISTNAME}/COPYING
 
@@ -18,27 +19,21 @@ DEPENDS+=		slib-[0-9]*:../../devel/slib
 
 MAKE_JOBS_SAFE=		no
 GNU_CONFIGURE=		yes
+GNU_CONFIGURE_STRICT=	no # has several configure programs
 CONFIGURE_ARGS+=	--with-slib=${LOCALBASE}/share/slib
 CONFIGURE_ARGS+=	--enable-threads=pthreads
 CONFIGURE_ARGS+=	--with-iconv=${BUILDLINK_PREFIX.iconv}
+CONFIGURE_ARGS+=	--with-zlib=${BUILDLINK_PREFIX.zlib}
 
-CHECK_BUILTIN.iconv:=	yes
-.include "../../converters/libiconv/builtin.mk"
-CHECK_BUILTIN.iconv:=	no
+MAKE_ENV+=	MBEDTLS_LDFLAGS="${COMPILER_RPATH_FLAG}${PREFIX}/lib -L${PREFIX}/lib"
 
-.if !empty(USE_BUILTIN.iconv:M[nN][oO])
-CONFIGURE_ARGS+=	--with-iconv-lib=${BUILDLINK_LIBNAME.iconv}
-ICONV_LDFLAGS=	${COMPILER_RPATH_FLAG}${BUILDLINK_PREFIX.iconv}/lib \
-		-L${BUILDLINK_PREFIX.iconv}/lib
-ALL_ENV+=		\
-	ICONV_LDFLAGS=${ICONV_LDFLAGS:Q}
-.endif
-
-USE_LANGUAGES=	c c99
+USE_LANGUAGES=	c
+USE_CC_FEATURES=	gnu11
 USE_LIBTOOL=	yes
-USE_TOOLS+=	gzip makeinfo
+USE_TOOLS+=	gmake gzip makeinfo
 TEST_TARGET=	check
 INFO_FILES=	yes
+TEXINFO_REQD=	5.0
 
 # refer %install in ${WRKSRC}/Gauche.spec
 INSTALL_TARGET=	install-pkg install-doc
@@ -54,4 +49,5 @@ post-install:
 
 .include "../../converters/libiconv/buildlink3.mk"
 .include "../../devel/zlib/buildlink3.mk"
+.include "../../security/mbedtls/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

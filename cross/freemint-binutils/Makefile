@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.3 2014/10/30 21:54:03 mef Exp $
+# $NetBSD: Makefile,v 1.7 2026/08/03 13:12:23 wiz Exp $
 
 DISTNAME=	binutils-2.24
 PKGNAME=	cross-freemint-${DISTNAME}
@@ -11,14 +11,14 @@ HOMEPAGE=	http://vincent.riviere.free.fr/soft/m68k-atari-mint/
 COMMENT=	Cross binutils for FreeMiNT
 LICENSE=	gnu-gpl-v2 AND gnu-gpl-v3 AND gnu-lgpl-v2 AND gnu-lgpl-v3
 
-PATCH_SITES=	http://vincent.riviere.free.fr/soft/m68k-atari-mint/archives/
-PATCHFILES=	binutils-2.24-mint-20131217.patch.bz2
-PATCH_DIST_STRIP=	-p1
+PATCH_SITES=		http://vincent.riviere.free.fr/soft/m68k-atari-mint/archives/
+PATCHFILES=		binutils-2.24-mint-20131217.patch.bz2
 
 FREEMINT_PREFIX=	${PREFIX}/cross-freemint
 
-USE_TOOLS+=	gmake makeinfo
-GNU_CONFIGURE=	yes
+USE_TOOLS+=		gmake makeinfo
+GNU_CONFIGURE=		yes
+GNU_CONFIGURE_STRICT=	no # several sub-configures know --enable-nls
 
 OBJDIR=			../build
 CONFIGURE_DIRS=		${OBJDIR}
@@ -27,6 +27,9 @@ GNU_CONFIGURE_PREFIX=	${FREEMINT_PREFIX}
 
 CONFIGURE_ARGS+=	--disable-werror --target=m68k-atari-mint
 INFO_FILES=		yes
+
+# Used in macro tests but never actually set anywhere
+CPPFLAGS+=	-DHAVE_STRERROR=1
 
 INSTALLATION_DIRS+=	bin ${FREEMINT_PREFIX}
 

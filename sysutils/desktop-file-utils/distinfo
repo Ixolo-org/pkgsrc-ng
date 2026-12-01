@@ -1,7 +1,6 @@
-$NetBSD: distinfo,v 1.15 2016/06/30 17:42:18 wiz Exp $
+$NetBSD: distinfo,v 1.23 2026/06/09 18:05:38 wiz Exp $
 
-SHA1 (desktop-file-utils-0.23.tar.xz) = 10e9df65fdf2b896ce4d5f16616ea0df7c01d8f8
-RMD160 (desktop-file-utils-0.23.tar.xz) = 308058ff58db3a8a4ac28bf4b0d57df2dfede7bf
-SHA512 (desktop-file-utils-0.23.tar.xz) = 66a8ddfbb2be8edc14e16427e0dafa6fb1ef7491c816f19221fb5d5782e964cdcc3ae89807339f1c565af828aa83403cc56edeb2d03b3f93e013f3c5e9e6fe6a
-Size (desktop-file-utils-0.23.tar.xz) = 132000 bytes
-SHA1 (patch-ab) = 82809458adbb142b64bfc3b5cd29ce39413d51fc
+BLAKE2s (desktop-file-utils-0.28.tar.xz) = eec27ccfe0992b5e814777bb5e88e536549954273d976c0af92e0f80b0b83e9b
+SHA512 (desktop-file-utils-0.28.tar.xz) = 1024172fcd37ace0660fd58195c0562b47f1ef8ed37f662b88048c295a388d1458d01f86799b34ec9e8b27a7ea441f98665f0d641c29cb5ecc3abd7da41230f0
+Size (desktop-file-utils-0.28.tar.xz) = 81620 bytes
+SHA1 (patch-src_update-desktop-database.c) = b721f8a732dcd5e740ff5fa11969d1a68ba374b7

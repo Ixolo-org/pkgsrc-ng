@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.52 2026/07/21 09:15:15 adam Exp $
+
+BLAKE2s (yarl-1.24.5.tar.gz) = 48aa4eb1651978349d269bc1ed71ed4f62881f4757be2655b8d8895f9e1b1b0e
+SHA512 (yarl-1.24.5.tar.gz) = 0805b94ab2d69bd906a8f4a6a65b65e0cc11e0eaec473d40e9d363664c48a25dbd5cb0a5d4ed14b5ec965c2e5a17c766788b3d08f82a836876e80e2c9a012cb3
+Size (yarl-1.24.5.tar.gz) = 228679 bytes

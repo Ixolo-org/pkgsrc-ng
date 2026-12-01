@@ -1,10 +1,11 @@
-$NetBSD: distinfo,v 1.3 2015/10/26 19:04:00 adam Exp $
+$NetBSD: distinfo,v 1.43 2026/05/25 06:18:15 adam Exp $
 
-SHA1 (qtscript-opensource-src-5.5.1.tar.xz) = e5bb071c43e9c1244d779383c9c72fe0f0564578
-RMD160 (qtscript-opensource-src-5.5.1.tar.xz) = 7d8ff8c4462b21b83212dd780030a01bd00b8ca9
-SHA512 (qtscript-opensource-src-5.5.1.tar.xz) = a520e8593100153b41b9a88ad02afa5b46b743a3662914dc84225475fad1d5189f75ecc84970e26f9291693dc7461417cd9193c9f8e22d3cc4c9e2cc1d0e2371
-Size (qtscript-opensource-src-5.5.1.tar.xz) = 2604884 bytes
+BLAKE2s (qtscript-everywhere-opensource-src-5.15.19.tar.xz) = ae12148cbd991bcad17e442e6c0a41df581199c3772f775b8962a160e5e30745
+SHA512 (qtscript-everywhere-opensource-src-5.15.19.tar.xz) = 2504b4cadabf20764d8d899988ab4875f5d36078146e97ca6436f09efa9e1428d61148c1c00bd02a12445b40bd74cc2555b932ec98fa55126c15bba79cd9fd8d
+Size (qtscript-everywhere-opensource-src-5.15.19.tar.xz) = 2643884 bytes
 SHA1 (patch-src_3rdparty_javascriptcore_JavaScriptCore_config.h) = e46033a23803b4e27dcd7f5369730e046ad5e4cb
+SHA1 (patch-src_3rdparty_javascriptcore_JavaScriptCore_jit_JITStubs.h) = 155ac7bdf0d41a6ca8a8234a99886799c7275d4f
 SHA1 (patch-src_3rdparty_javascriptcore_JavaScriptCore_runtime_JSValue.h) = 6672e941f0ecbba35b5b932ab9f7b49a269fb6e6
+SHA1 (patch-src_3rdparty_javascriptcore_JavaScriptCore_wtf_MathExtras.h) = 4ae233f82a0be97f7d81ae5b396da21e41468f0b
 SHA1 (patch-src_3rdparty_javascriptcore_JavaScriptCore_wtf_Platform.h) = 5467afc8dc5e2f93a267a6ab380bb647c501d145
 SHA1 (patch-src_3rdparty_javascriptcore_JavaScriptCore_yarr_RegexJIT.h) = bf6a3cbfcd5a237953f5fa6e213faaf5e5153aa8

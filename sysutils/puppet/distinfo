@@ -1,12 +1,10 @@
-$NetBSD: distinfo,v 1.16 2016/09/01 10:27:24 fhajny Exp $
+$NetBSD: distinfo,v 1.44 2023/04/30 15:37:57 taca Exp $
 
-SHA1 (puppet-3.8.7.gem) = 435a077a6d550855f9e0d7f6a582dab23163802e
-RMD160 (puppet-3.8.7.gem) = 623d56c4b00d10f6b6ff9e693b754090934bf871
-SHA512 (puppet-3.8.7.gem) = 573353553ed5d948d2b3dff294ba0ca536d095bc7da093ce25447eb13601d69264d37464572f04a08acaa81dbce44f5a09de06e2e9bdb489c44839220fc67906
-Size (puppet-3.8.7.gem) = 2679296 bytes
+BLAKE2s (puppet-7.24.0.gem) = f8eb1ad15e201b3b1bd773d79e3a8ecb296cf223f68361f235c452e24d60ebd3
+SHA512 (puppet-7.24.0.gem) = 9c2400cc5e98dae4c9ead78ec4ae8cb261769507c93636e205099f503b672481bd12d8b7e0de0bc9438893db08963c6aa6db43fa7f1ff94faf80c058f87a6e16
+Size (puppet-7.24.0.gem) = 2783744 bytes
 SHA1 (patch-aa) = 8b25b975647023902f5d84cc2980f777f23e789c
 SHA1 (patch-ab) = 2e80fc9ca8a9326d69c72149e6fd97738cfd2e1e
-SHA1 (patch-ac) = eda614eeee25b18ab36335fc7147fbe7ab770249
-SHA1 (patch-ad) = 412b0ccd973e38f38b574e553cab0041a025d4e6
-SHA1 (patch-ae) = 73d8cb4c58345b09771f08da8bc3b1e46563aa95
+SHA1 (patch-ac) = 38fd0797438e9d6dcbc88e99354dae4ef0b9cba0
+SHA1 (patch-ae) = fec5467d13ef6cc4d9ae366bb191bd8c9a82b489
 SHA1 (patch-lib_puppet_util_command__line.rb) = a15aa55703a6f437b2ee0f7137ee1820318f13e0

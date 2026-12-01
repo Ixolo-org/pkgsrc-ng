@@ -1,4 +1,4 @@
-# $NetBSD: gettext.mk,v 1.21 2015/11/25 13:05:47 jperkin Exp $
+# $NetBSD: gettext.mk,v 1.24 2023/06/27 10:27:21 riastradh Exp $
 #
 # Copyright (c) 2006 The NetBSD Foundation, Inc.
 # All rights reserved.
@@ -14,13 +14,6 @@
 # 2. Redistributions in binary form must reproduce the above copyright
 #    notice, this list of conditions and the following disclaimer in the
 #    documentation and/or other materials provided with the distribution.
-# 3. All advertising materials mentioning features or use of this software
-#    must display the following acknowledgement:
-#        This product includes software developed by the NetBSD
-#        Foundation, Inc. and its contributors.
-# 4. Neither the name of The NetBSD Foundation nor the names of its
-#    contributors may be used to endorse or promote products derived
-#    from this software without specific prior written permission.
 #
 # THIS SOFTWARE IS PROVIDED BY THE NETBSD FOUNDATION, INC. AND CONTRIBUTORS
 # ``AS IS'' AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED
@@ -53,7 +46,7 @@ USE_TOOLS+=	msgfmt
 ### version of msgfmt depending on availability and version.
 ###
 .if !defined(TOOLS_IGNORE.msgfmt) && !empty(USE_TOOLS:C/:.*//:Mmsgfmt)
-.  if !empty(PKGPATH:Mdevel/gettext-tools)
+.  if ${PKGPATH} == devel/gettext-tools
 MAKEFLAGS+=		TOOLS_IGNORE.msgfmt=
 .  else
 # If we're not using the builtin gettext implementation, then we should
@@ -62,7 +55,7 @@ MAKEFLAGS+=		TOOLS_IGNORE.msgfmt=
 CHECK_BUILTIN.gettext:=	yes
 .    include "../../devel/gettext-lib/builtin.mk"
 CHECK_BUILTIN.gettext:=	no
-.    if !empty(USE_BUILTIN.gettext:M[nN][oO])
+.    if ${USE_BUILTIN.gettext:U:tl} == no
 _TOOLS_USE_PKGSRC.msgfmt=	yes
 .    endif
 
@@ -116,7 +109,7 @@ MAKEVARS+=	_TOOLS_USE_MSGFMT_SH
 .    if !empty(_TOOLS_USE_PKGSRC.msgfmt:M[yY][eE][sS])
 TOOLS_CREATE+=		msgfmt
 TOOLS_DEPENDS.msgfmt?=	${_TOOLS_DEP.gettext-tools}:../../devel/gettext-tools
-TOOLS_PATH.msgfmt=	${LOCALBASE}/bin/msgfmt
+TOOLS_PATH.msgfmt=	${TOOLBASE}/bin/msgfmt
 .    endif
 
 .    if !empty(_TOOLS_USE_MSGFMT_SH:M[yY][eE][sS])
@@ -140,12 +133,12 @@ _TOOLS_USE_PKGSRC.${_t_}?=	no
 .    else
 _TOOLS_USE_PKGSRC.${_t_}?=	yes
 .    endif
-.    if !empty(PKGPATH:Mdevel/gettext-tools)
+.    if ${PKGPATH} == devel/gettext-tools
 MAKEFLAGS+=		TOOLS_IGNORE.${_t_}=
 .    elif !empty(_TOOLS_USE_PKGSRC.${_t_}:M[yY][eE][sS])
 TOOLS_DEPENDS.${_t_}?=	${_TOOLS_DEP.gettext-tools}:../../devel/gettext-tools
 TOOLS_CREATE+=		${_t_}
-TOOLS_PATH.${_t_}=	${LOCALBASE}/bin/${_t_}
+TOOLS_PATH.${_t_}=	${TOOLBASE}/bin/${_t_}
 .    endif
 .  endif
 .endfor

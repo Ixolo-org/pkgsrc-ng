@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 20:45:02 agc Exp $
+$NetBSD: distinfo,v 1.6 2024/02/03 23:59:19 markd Exp $
 
-SHA1 (tex-gfsdidot-31978/gfsdidot.doc.tar.xz) = 37fc9dd8482ba46aa715a4e54ca2a3f6c08ac21c
-RMD160 (tex-gfsdidot-31978/gfsdidot.doc.tar.xz) = dccc363df5e935c8d7aa2627c2bbc1af3862655d
-SHA512 (tex-gfsdidot-31978/gfsdidot.doc.tar.xz) = 610dfae30d6ef014a1b0e89823ef844e14c88328c36ac00b132c15476160f685025c11a18bb5f6c85cbc36edd87952df44f789197f34f346d308bca64b2eb1c4
-Size (tex-gfsdidot-31978/gfsdidot.doc.tar.xz) = 8740 bytes
+BLAKE2s (gfsdidot.doc.r69112.tar.xz) = b7b6bf633dbb79ea5efdd4bddceedfa55db735dbeaae46275fafa00301f856cb
+SHA512 (gfsdidot.doc.r69112.tar.xz) = 29b49271f62496e6537e84301b361d372b24cf208365d97f3ac1d6d5b82fae84ff82954ad45e87201eee0df9dfc58f3486049e219480d20add06e9eef934f17e
+Size (gfsdidot.doc.r69112.tar.xz) = 42712 bytes

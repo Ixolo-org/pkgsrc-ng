@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.15 2016/09/04 08:52:13 wiz Exp $
+$NetBSD: distinfo,v 1.55 2023/06/23 14:37:33 fcambus Exp $
 
-SHA1 (libopenmpt-0.2.7025-beta20.1-autotools.tar.gz) = 608bb7d85944b9bc3c822f866ff27a59cd9d2b13
-RMD160 (libopenmpt-0.2.7025-beta20.1-autotools.tar.gz) = de44a7ff584abdbd0f466d6f2daa499a45154c71
-SHA512 (libopenmpt-0.2.7025-beta20.1-autotools.tar.gz) = 7533067f11aaed8197fd340f1e02b98b7241519b5c7f20dad7b3d85533aa6b93af5dbb4a517f25afacb284915542d6a431b079af250d0d7487adc0049ee63ea6
-Size (libopenmpt-0.2.7025-beta20.1-autotools.tar.gz) = 1264520 bytes
+BLAKE2s (libopenmpt-0.7.2+release.autotools.tar.gz) = 94f7c092fbf8c0f8191bceffb2cde933b4f7baca36f3ac682f2f7f697bd0267a
+SHA512 (libopenmpt-0.7.2+release.autotools.tar.gz) = 5a92641679c72694d29b2bfe46f50ad31c964426f43213b67561f67a21c5683a13a61b0810fced3c46c071f40857a2c564a68947334792e94830cbe66dc5716d
+Size (libopenmpt-0.7.2+release.autotools.tar.gz) = 1651153 bytes

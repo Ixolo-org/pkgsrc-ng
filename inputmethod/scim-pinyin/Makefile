@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.26 2016/08/03 10:23:01 adam Exp $
+# $NetBSD: Makefile,v 1.56 2026/09/02 19:03:10 wiz Exp $
 #
 
 DISTNAME=		scim-pinyin-0.5.92
-PKGREVISION=		13
+PKGREVISION=		42
 CATEGORIES=		inputmethod
 MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=scim/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.scim-im.org/
+HOMEPAGE=		https://github.com/scim-im/scim
 COMMENT=		SCIM IMEngine module for smart pinyin
 LICENSE=		gnu-gpl-v2
 

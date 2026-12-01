@@ -1,7 +1,6 @@
-$NetBSD: distinfo,v 1.63 2016/07/21 11:51:28 wiz Exp $
+$NetBSD: distinfo,v 1.73 2024/01/21 19:55:07 wiz Exp $
 
-SHA1 (libidn-1.33.tar.gz) = 57872fdc665dcc585e16f4ac0bb35374b1103f7e
-RMD160 (libidn-1.33.tar.gz) = b6bff80e6d5b5e3ee15a52378d42c7b9074a627d
-SHA512 (libidn-1.33.tar.gz) = 38dd459eaeda0c9e3cc2d24d967113515a499747550a2a9157f32357def90d71a3a3b52398e96a44a28cd5948dc353b0473c4ff0453a69720191c4cb49cac2c6
-Size (libidn-1.33.tar.gz) = 3501056 bytes
+BLAKE2s (libidn-1.42.tar.gz) = 3ff22f3f67900e816376bd09e56dfdb9c72bc457ca021de433b7482a24c61425
+SHA512 (libidn-1.42.tar.gz) = 1a99f0c9aa12cebed2de7db603c203696544cfe093afd7b233b0955f4fbe65440bf637089a624ed74e204abe854b1d16d11b77dc1b8d56c97ba6b20715aeb0d7
+Size (libidn-1.42.tar.gz) = 2653078 bytes
 SHA1 (patch-aa) = 569ffa945fb8f1aef509db6bcadbe1e63ba5df87

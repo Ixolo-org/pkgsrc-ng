@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.34 2016/07/09 06:38:27 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.43 2025/11/20 13:58:56 wiz Exp $
 
 DISTNAME=	anomy-sanitizer-1.76
-PKGREVISION=	7
+PKGREVISION=	13
 CATEGORIES=	mail
-MASTER_SITES=	http://mailtools.anomy.net/dist/
+MASTER_SITES=	#http://mailtools.anomy.net/dist/
 
-MAINTAINER=	kim@tac.nyc.ny.us
-HOMEPAGE=	http://mailtools.anomy.net/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+#HOMEPAGE=	http://mailtools.anomy.net/
 COMMENT=	Mail message filter and sanitizer
 
 #DEPENDS+=	{perl>=5.7.3,p5-MIME-Base64-[0-9]*}:../../converters/p5-MIME-Base64

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.27 2025/10/31 08:35:03 adam Exp $
+
+BLAKE2s (django_extensions-4.1.tar.gz) = 632309bd6f839d340b2396c1fddab4cf26be90abcce86e72dca515b9d6ad2c8e
+SHA512 (django_extensions-4.1.tar.gz) = 185db26d92c1b3a5777c8baae066a060ad79bb620fbebb70e43625605a4adc0c5e6ca434a048a25d7208c3c306f94991c73aeba03925f75a7914f4472cefc7f3
+Size (django_extensions-4.1.tar.gz) = 283078 bytes

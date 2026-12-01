@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.18 2012/10/31 11:17:16 asau Exp $
+# $NetBSD: Makefile,v 1.20 2026/08/04 20:28:50 wiz Exp $
 #
 
 DISTNAME=	hfsutils-3.2.6
@@ -8,7 +8,7 @@ CATEGORIES=	devel sysutils
 MASTER_SITES=	ftp://ftp.mars.org/pub/hfs/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.mars.org/home/rob/proj/hfs/
+HOMEPAGE=	https://www.mars.org/home/rob/proj/hfs/
 COMMENT=	Library for accessing HFS (Apple Macintosh) volumes
 
 GNU_CONFIGURE=	yes
@@ -39,5 +39,11 @@ do-install:
 	${INSTALL_DATA_DIR} ${DESTDIR}${PREFIX}/share/doc/libhfs
 	cd ${WRKSRC}/doc; ${INSTALL_DATA} charset.txt libhfs.txt librsrc.txt \
 	  ${DESTDIR}${PREFIX}/share/doc/libhfs
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../mk/bsd.pkg.mk"

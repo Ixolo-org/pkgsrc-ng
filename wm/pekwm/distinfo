@@ -1,8 +1,5 @@
-$NetBSD: distinfo,v 1.18 2015/11/02 23:42:54 agc Exp $
+$NetBSD: distinfo,v 1.30 2026/04/09 18:14:23 pin Exp $
 
-SHA1 (pekwm-0.1.17.tar.bz2) = d1434a1fa44edbf98dcd690f579461ddb1a63b1f
-RMD160 (pekwm-0.1.17.tar.bz2) = 760c145ac137ae9efcdbf138589554f19dc8332c
-SHA512 (pekwm-0.1.17.tar.bz2) = fa4c95ddc7e17f737b4e90f32258a79bf2a0abe96a2ab1a4166b1aa6832ff7a978116d224c98c31a4b33444b3c59e9ecd6095ca062d8a65f0f6174803f5b0811
-Size (pekwm-0.1.17.tar.bz2) = 405742 bytes
-SHA1 (patch-aa) = 5540f05c9b753a26bad03a8a90f1a5b5946a9801
-SHA1 (patch-data_scripts_pekwm__screenshot.sh) = 454047e3ceb4ee71c92a65c57677b2a994d49b7c
+BLAKE2s (pekwm-0.4.4.tar.gz) = 579e00455d6b51674793ec3252ad286adecda2eba1f96597b5e26970423861a7
+SHA512 (pekwm-0.4.4.tar.gz) = 2130ce73ab8e7d7908bb2dde780f3d3831f2cf3751f5c467cadb8db99af569468665571770e196a0fa12d5de8c5352b7b75a4d3622dbc7bc918b5866d422418d
+Size (pekwm-0.4.4.tar.gz) = 814774 bytes

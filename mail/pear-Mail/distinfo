@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.7 2016/09/05 03:04:40 wen Exp $
+$NetBSD: distinfo,v 1.14 2024/02/28 14:45:43 taca Exp $
 
-SHA1 (pear/Mail-1.3.0.tgz) = 25f7fd124d35c666c24fd2e352071be523a41cf8
-RMD160 (pear/Mail-1.3.0.tgz) = f4173d819ffc447ece10d61d19d5d29563434c24
-SHA512 (pear/Mail-1.3.0.tgz) = 701dd663f73e71fa09bd5a1d42813170fd72b4e5d2804cbd9613476ea64c4fa70e2c99355ff39f1be0fcf6bac719ee543a90ea0160f11f9efb7e18b0584e9f94
-Size (pear/Mail-1.3.0.tgz) = 23110 bytes
+BLAKE2s (pear/Mail-2.0.0.tgz) = 47c666d2f96dc05ce12a00a950275376d3f865cbe68615f1f38afedf95f64f6d
+SHA512 (pear/Mail-2.0.0.tgz) = 3ff4d7076e16641e2c46a71481fbd1000201585ab3e082150ea00651fa61f8345190f0db49309db57c4ffbb455d5f5c24933d3ae504b9a69adf8fd9c15c6abd7
+Size (pear/Mail-2.0.0.tgz) = 23661 bytes

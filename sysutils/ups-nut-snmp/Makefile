@@ -1,6 +1,5 @@
-# $NetBSD: Makefile,v 1.5 2016/03/05 11:29:32 jperkin Exp $
+# $NetBSD: Makefile,v 1.14 2023/11/09 16:41:16 gdt Exp $
 
-PKGREVISION= 1
 .include "../../sysutils/ups-nut/Makefile.common"
 
 PKGNAME=		${DISTNAME:S/nut/ups-nut-snmp/}
@@ -13,6 +12,7 @@ BUILD_DEFS+=		NUT_STATEDIR
 INSTALLATION_DIRS+=	${PREFIX}/libexec/nut
 INSTALLATION_DIRS+=	${PREFIX}/${PKGMANDIR}/man8
 
+TOOLS_BROKEN+=		perl
 CONFIGURE_ARGS+=	--with-snmp --with-drvpath=${NUT_DRVDIR:Q}
 
 do-install:

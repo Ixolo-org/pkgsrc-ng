@@ -1,21 +1,20 @@
-# $NetBSD: Makefile,v 1.2 2016/06/08 19:24:33 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.16 2026/07/16 19:05:08 wiz Exp $
 
 DISTNAME=	Publican-v4.3.1
 PKGNAME=	p5-${DISTNAME:S/v//1}
-PKGREVISION=	1
+PKGREVISION=	12
 CATEGORIES=	textproc
-MASTER_SITES=	https://fedorahosted.org/releases/p/u/publican/
+#MASTER_SITES=	https://fedorahosted.org/releases/p/u/publican/
 
-MAINTAINER=	rodent@NetBSD.org
-HOMEPAGE=	https://fedorahosted.org/publican/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://sourceware.org/publican/en-US/index.html
 COMMENT=	Single source publishing tool based on DocBook XML
 LICENSE=	gnu-gpl-v2
 
-BUILD_DEPENDS+=	p5-Test-Pod-Coverage-[0-9]*:../../devel/p5-Test-Pod-Coverage
-BUILD_DEPENDS+=	p5-Test-Pod-[0-9]*:../../devel/p5-Test-Pod
-BUILD_DEPENDS+=	p5-File-HomeDir-[0-9]*:../../devel/p5-File-HomeDir
-BUILD_DEPENDS+=	p5-Devel-Cover-[0-9]*:../../devel/p5-Devel-Cover
+TOOL_DEPENDS+=	p5-Test-Pod-Coverage-[0-9]*:../../devel/p5-Test-Pod-Coverage
+TOOL_DEPENDS+=	p5-Test-Pod-[0-9]*:../../devel/p5-Test-Pod
+TOOL_DEPENDS+=	p5-File-HomeDir-[0-9]*:../../devel/p5-File-HomeDir
+TOOL_DEPENDS+=	p5-Devel-Cover-[0-9]*:../../devel/p5-Devel-Cover
 DEPENDS+=	p5-XML-TreeBuilder-[0-9]*:../../textproc/p5-XML-TreeBuilder
 DEPENDS+=	p5-XML-LibXSLT-[0-9]*:../../textproc/p5-XML-LibXSLT
 DEPENDS+=	p5-XML-LibXML-[0-9]*:../../textproc/p5-XML-LibXML
@@ -52,6 +51,11 @@ DEPENDS+=	p5-Locale-Maketext-Lexicon-[0-9]*:../../misc/p5-Locale-Maketext-Lexico
 
 PERL5_MODULE_TYPE=	Module::Build
 USE_LANGUAGES=		# none
+
+SUBST_CLASSES+=		destdir
+SUBST_STAGE.destdir=	post-install
+SUBST_FILES.destdir=	${DESTDIR}${PREFIX}/${PERL5_SUB_INSTALLVENDORARCH}/auto/Publican/.packlist
+SUBST_SED.destdir=	-e 's|^${DESTDIR}||'
 
 .include "../../lang/perl5/module.mk"
 .include "../../mk/bsd.pkg.mk"

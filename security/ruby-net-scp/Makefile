@@ -1,6 +1,6 @@
-# $NetBSD: Makefile,v 1.10 2015/09/26 23:37:45 taca Exp $
+# $NetBSD: Makefile,v 1.14 2025/02/09 14:56:25 taca Exp $
 
-DISTNAME=	net-scp-1.2.1
+DISTNAME=	net-scp-4.1.0
 CATEGORIES=	net security
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
@@ -9,6 +9,8 @@ COMMENT=	Secure copy for Ruby
 LICENSE=	mit
 
 DEPENDS+=	${RUBY_PKGPREFIX}-net-ssh>=2.6.5:../../security/ruby-net-ssh
+
+USE_LANGUAGES=	# defined
 
 .include "../../lang/ruby/gem.mk"
 .include "../../mk/bsd.pkg.mk"

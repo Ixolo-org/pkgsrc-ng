@@ -1,12 +1,18 @@
-@comment $NetBSD: PLIST,v 1.1 2016/02/16 13:49:56 leot Exp $
-${PYSITELIB}/${EGG_INFODIR}/PKG-INFO
-${PYSITELIB}/${EGG_INFODIR}/SOURCES.txt
-${PYSITELIB}/${EGG_INFODIR}/dependency_links.txt
-${PYSITELIB}/${EGG_INFODIR}/requires.txt
-${PYSITELIB}/${EGG_INFODIR}/top_level.txt
+@comment $NetBSD: PLIST,v 1.5 2026/07/27 15:00:12 wiz Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
 ${PYSITELIB}/h2/__init__.py
 ${PYSITELIB}/h2/__init__.pyc
 ${PYSITELIB}/h2/__init__.pyo
+${PYSITELIB}/h2/_typing.py
+${PYSITELIB}/h2/_typing.pyc
+${PYSITELIB}/h2/_typing.pyo
+${PYSITELIB}/h2/config.py
+${PYSITELIB}/h2/config.pyc
+${PYSITELIB}/h2/config.pyo
 ${PYSITELIB}/h2/connection.py
 ${PYSITELIB}/h2/connection.pyc
 ${PYSITELIB}/h2/connection.pyo
@@ -22,6 +28,7 @@ ${PYSITELIB}/h2/exceptions.pyo
 ${PYSITELIB}/h2/frame_buffer.py
 ${PYSITELIB}/h2/frame_buffer.pyc
 ${PYSITELIB}/h2/frame_buffer.pyo
+${PYSITELIB}/h2/py.typed
 ${PYSITELIB}/h2/settings.py
 ${PYSITELIB}/h2/settings.pyc
 ${PYSITELIB}/h2/settings.pyo
@@ -31,3 +38,6 @@ ${PYSITELIB}/h2/stream.pyo
 ${PYSITELIB}/h2/utilities.py
 ${PYSITELIB}/h2/utilities.pyc
 ${PYSITELIB}/h2/utilities.pyo
+${PYSITELIB}/h2/windows.py
+${PYSITELIB}/h2/windows.pyc
+${PYSITELIB}/h2/windows.pyo

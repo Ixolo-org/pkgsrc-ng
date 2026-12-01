@@ -1,7 +1,7 @@
-# $NetBSD: Makefile,v 1.15 2016/07/09 06:38:23 wiz Exp $
+# $NetBSD: Makefile,v 1.20 2022/06/28 11:34:08 wiz Exp $
 
 DISTNAME=	xplot-0.90.8
-PKGREVISION=	8
+PKGREVISION=	13
 CATEGORIES=	graphics x11
 MASTER_SITES=	http://acert.ir.bbn.com/downloads/acert-geospatial/
 HOMEPAGE=	http://www.xplot.org/

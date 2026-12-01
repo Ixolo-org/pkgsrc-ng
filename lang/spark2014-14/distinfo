@@ -1,0 +1,20 @@
+$NetBSD: distinfo,v 1.2 2025/07/29 13:14:58 dkazankov Exp $
+
+BLAKE2s (AdaCore-why3-fsf-14.tar.gz) = a51b7b1acab911664c1a15fc2378c3af42b4b5a40c2305b9eb3718b2e1f37d71
+SHA512 (AdaCore-why3-fsf-14.tar.gz) = c1e0d97c2e5704c9ba81857c1b2bf67e4254fb101a10d4046fc29c93693ee3ada09fbfe954d1417235807967abb5cdca9719f5b27fa43bea85c15fa3799dd2bb
+Size (AdaCore-why3-fsf-14.tar.gz) = 7115080 bytes
+BLAKE2s (gcc-14.2.0.tar.xz) = 4cbc121d8d3982be05e1d0621363c6ec4cd34c78007a1af0599559370a93376e
+SHA512 (gcc-14.2.0.tar.xz) = 932bdef0cda94bacedf452ab17f103c0cb511ff2cec55e9112fc0328cbf1d803b42595728ea7b200e0a057c03e85626f937012e49a7515bc5dd256b2bf4bc396
+Size (gcc-14.2.0.tar.xz) = 92306460 bytes
+BLAKE2s (spark2014-fsf-14.tar.gz) = dea834098ecb4ff6cdbff3c5617268161c0deacb3a344d6f3dac9948971f098e
+SHA512 (spark2014-fsf-14.tar.gz) = 73e4aba26f1065a56732ef7b0957dc0d77f5dd176d80f46676f1568ce2bd38d3fc5178984d6f77fe504152ce6f8c1f4496e852e14b88a3c770fe1eb558d6dbd5
+Size (spark2014-fsf-14.tar.gz) = 12097762 bytes
+SHA1 (patch-Makefile) = 3fcafecc8294ac9613e370b601ae866edd2efaea
+SHA1 (patch-Makefile.gnatprove) = 6a171f122521d476af60fa06158bbbb14d35953f
+SHA1 (patch-gnat2why_Makefile) = e36928457e9637956297f77f3886941d98ccbcc3
+SHA1 (patch-gnatprove.gpr) = 4960d85bd25956316b918c7b0d0666864fb7538c
+SHA1 (patch-src_common_platform.ads) = 720a3f7e882cfe1b97c852428d7bbd9a489833cd
+SHA1 (patch-src_common_semaphores__c.c) = 1aced175f2a6e36bcc48868de399d76e65a6079f
+SHA1 (patch-src_common_x86__64-netbsd_platform.adb) = bf08dc93c7bb2348b5251a33e111690e0c87580e
+SHA1 (patch-src_gnatprove_configuration.adb) = 336b9df5987daa688e0c694a3e0069a516d46edf
+SHA1 (patch-src_gnatprove_spark__report.adb) = 50f27b460b5ceefb97b7f78e56b3fd1c5e73f159

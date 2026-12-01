@@ -1,14 +1,16 @@
-# $NetBSD: Makefile,v 1.6 2013/07/07 16:02:42 taca Exp $
+# $NetBSD: Makefile,v 1.12 2026/05/31 05:41:55 taca Exp $
 
-DISTNAME=	stream-0.5
-PKGREVISION=	2
+DISTNAME=	stream-0.5.6
 CATEGORIES=	devel
-DIST_SUBDIR=	stream-20130704
 
 MAINTAINER=	minskim@NetBSD.org
-HOMEPAGE=	http://rgl.rubyforge.org/stream/
+HOMEPAGE=	https://github.com/monora/stream
 COMMENT=	Interface for external iterators
-LICENSE=	gnu-gpl-v2 # OR ruby-license
+LICENSE=	ruby-license
+
+DEPENDS+=	${RUBY_PKGPREFIX}-generator>=0:../../devel/ruby-generator
+
+USE_LANGUAGES=	# empty
 
 .include "../../lang/ruby/gem.mk"
 .include "../../mk/bsd.pkg.mk"

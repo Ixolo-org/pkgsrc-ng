@@ -1,22 +1,23 @@
-# $NetBSD: Makefile,v 1.50 2016/07/09 06:38:46 wiz Exp $
+# $NetBSD: Makefile,v 1.62 2025/04/24 14:15:29 wiz Exp $
 
 DISTNAME=		tightvnc-1.3.10
-PKGREVISION=		15
+PKGREVISION=		23
 CATEGORIES=		net x11
 MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=vnc-tight/}
 DISTFILES=		${DISTNAME}_unixsrc.tar.bz2
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.tightvnc.com/
+HOMEPAGE=		https://www.tightvnc.com/
 COMMENT=		Display X and Win32 desktops on remote X/Win32/Java displays
 
 CONFLICTS=		vnc-[0-9]* vncviewer-[0-9]*
 
 WRKSRC=			${WRKDIR}/vnc_unixsrc
-CRYPTO=			yes
 USE_IMAKE=		yes
 USE_TOOLS+=		perl:run
 MAKE_JOBS_SAFE=		no
+
+FORCE_C_STD=		gnu89
 
 BUILD_TARGET=		World
 
@@ -53,6 +54,11 @@ SUBST_MESSAGE.hpath=	fixing hardcoded paths
 SUBST_FILES.hpath=	vncserver tightvncserver.conf
 SUBST_SED.hpath+=	-e 's|/usr/local/vnc/classes|${PREFIX}/share/vnc/classes|g'
 SUBST_SED.hpath+=	-e 's|/etc/tightvncserver.conf|${PKG_SYSCONFDIR}/tightvncserver.conf|g'
+
+SUBST_CLASSES.SunOS+=	ccspath
+SUBST_STAGE.ccspath=	pre-configure
+SUBST_FILES.ccspath=	Xvnc/config/cf/svr4.cf
+SUBST_SED.ccspath=	-e 's,/usr/ccs/bin/make,${MAKE},g'
 
 REPLACE_PERL=		vncserver
 

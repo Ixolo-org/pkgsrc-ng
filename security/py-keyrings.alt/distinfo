@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2024/08/14 10:52:58 adam Exp $
+
+BLAKE2s (keyrings_alt-5.0.2.tar.gz) = fb6c5f0914b5a9d528706b922f98b546127a17521d8c6b101198b9539ee70972
+SHA512 (keyrings_alt-5.0.2.tar.gz) = 37d101d5315e6b592adcf72333dfc82d4b413e25a8efdec71add3a91e558aeae7af509c20861d6befc77e1989a23659d1e86923570084e738bf4870c1974cf61
+Size (keyrings_alt-5.0.2.tar.gz) = 29229 bytes

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2016/05/21 19:00:48 youri Exp $
+$NetBSD: distinfo,v 1.12 2023/05/17 03:28:12 gutteridge Exp $
 
-SHA1 (mate-notification-daemon-1.14.0.tar.xz) = a25cd040f18ae6c3ab01539a1b023350b79ed447
-RMD160 (mate-notification-daemon-1.14.0.tar.xz) = 81f668350926c5ed5dc8d2bfa59b8eaf6f03d07c
-SHA512 (mate-notification-daemon-1.14.0.tar.xz) = 6c37c84ef81960cbff0223a3daa4b613c94df50ca90e16fdec6a9df2df40e733113cfbad12ca6e9856af161d2e7e3ac97f5bfe6e35ba5685afca75ee38316311
-Size (mate-notification-daemon-1.14.0.tar.xz) = 334464 bytes
+BLAKE2s (mate-notification-daemon-1.26.1.tar.xz) = 77f58c09ca3f93dd4f8496410f7f0fc555840f710a5e5857f976e779681eaf60
+SHA512 (mate-notification-daemon-1.26.1.tar.xz) = c7aaef499acb2829f9833734a57e77a11a321369cb5134a4c49bb3c1e9899951c6c3702d3aac1dff6ce1bb8e60e41fc7ac31046e3346852d2da5d4dacf849a1e
+Size (mate-notification-daemon-1.26.1.tar.xz) = 428836 bytes

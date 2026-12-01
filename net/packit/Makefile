@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.9 2013/02/06 19:31:00 jperkin Exp $
+# $NetBSD: Makefile,v 1.13 2025/11/17 11:01:15 wiz Exp $
 
 DISTNAME=	packit-1.0
-PKGREVISION=	3
+PKGREVISION=	4
 CATEGORIES=	net
 MASTER_SITES=	http://packit.sourceforge.net/downloads/
 EXTRACT_SUFX=	.tgz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://packit.sourceforge.net/
+HOMEPAGE=	https://packit.sourceforge.net/
 COMMENT=	Network auditing tool with the ability to manipulate IP traffic
 
 GNU_CONFIGURE=		YES

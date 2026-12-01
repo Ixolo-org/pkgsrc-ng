@@ -1,0 +1,6 @@
+$NetBSD: distinfo,v 1.63 2026/08/01 17:26:11 adam Exp $
+
+BLAKE2s (glib-2.88.3.tar.xz) = 44b95662b78afc2bd2e1f839da7cc00e790495c481a13d5332fc6a35bacbd258
+SHA512 (glib-2.88.3.tar.xz) = 9e2b4985d5e4e06c6897a33cf8c100b9303528ebd72152c10e4cb734fa62fc011c84b816b20f686a3b2aac9a4a5a46f33e7517b4c4c7f3c25c75ac3ddc11f844
+Size (glib-2.88.3.tar.xz) = 5794356 bytes
+SHA1 (patch-meson.build) = 03229e9f8302c09907e7b5f6366f16505efc3ad5

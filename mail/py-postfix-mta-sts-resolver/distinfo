@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2025/11/10 08:46:16 kim Exp $
+
+BLAKE2s (postfix_mta_sts_resolver-1.5.1.tar.gz) = 176d14a7c158888107d784965d7e84aebd16ad8b5819cc01082f6d89c3f040eb
+SHA512 (postfix_mta_sts_resolver-1.5.1.tar.gz) = d673cf0db32b31da8bf536e9f70454b5ce3c5e8e40a2d073622e2dabe9251df9ce92f7fd8e63200f31fd66953cc94033e2f40fb11e184aaa60f7a0bdd144d946
+Size (postfix_mta_sts_resolver-1.5.1.tar.gz) = 39340 bytes

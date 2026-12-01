@@ -1,12 +1,12 @@
-# $NetBSD: buildlink3.mk,v 1.37 2014/01/04 11:14:37 richard Exp $
+# $NetBSD: buildlink3.mk,v 1.44 2023/07/19 03:03:15 mef Exp $
 
 BUILDLINK_TREE+=	gettext
 
 .if !defined(GETTEXT_BUILDLINK3_MK)
 GETTEXT_BUILDLINK3_MK:=
 
-BUILDLINK_API_DEPENDS.gettext+=	gettext-lib>=0.18
-BUILDLINK_ABI_DEPENDS.gettext+=	gettext-lib>=0.18
+BUILDLINK_API_DEPENDS.gettext+=	gettext-lib>=0.22
+BUILDLINK_ABI_DEPENDS.gettext+=	gettext-lib>=0.22
 BUILDLINK_PKGSRCDIR.gettext?=	../../devel/gettext-lib
 BUILDLINK_LIBNAME.gettext=	intl
 BUILDLINK_LDADD.gettext=	${BUILDLINK_LIBNAME.gettext:S/^/-l/:S/^-l$//}
@@ -22,9 +22,27 @@ BUILDLINK_LDADD.gettext+=	${BUILDLINK_LDADD.iconv}
 # to LIBS to workaround this brokenness.
 #
 BROKEN_GETTEXT_DETECTION?=	no
-.if !empty(BROKEN_GETTEXT_DETECTION:M[yY][eE][sS])
+.if ${BROKEN_GETTEXT_DETECTION:tl} == yes
 BUILDLINK_LIBS.gettext+=	${BUILDLINK_LDADD.gettext}
 CONFIGURE_ENV+=			INTLLIBS="${BUILDLINK_LDADD.gettext}"
+.endif
+
+#
+# Due to Linux shipping libintl in libc, third-party software often forgets to
+# explicitly look for and add -lintl when required.  On systems that use GNU
+# ld this isn't always an issue as it will often be pulled in via an explicit
+# library, but some systems have a stricter linker that will not pull in
+# symbols via implicit dependencies, and so we need to explicitly link here.
+#
+# Ideally this would be done via CWRAPPERS_LDADD to avoid leaking into LDFLAGS
+# but there is no concensus on that yet.
+#
+# USE_EXPLICIT_LIBDEPS is a package-settable variable for rare cases where the
+# libraries need to be pulled in but we do not want to expose them by default.
+#
+.if ${OPSYS_EXPLICIT_LIBDEPS:Uno:tl} == "yes" && ${USE_EXPLICIT_LIBDEPS:Uyes:tl} != "no"
+BUILDLINK_LDFLAGS.gettext+=	${COMPILER_RPATH_FLAG}${BUILDLINK_PREFIX.gettext}/lib
+BUILDLINK_LDFLAGS.gettext+=	${BUILDLINK_LDADD.gettext}
 .endif
 
 CHECK_BUILTIN.gettext:=	yes
@@ -32,11 +50,11 @@ CHECK_BUILTIN.gettext:=	yes
 CHECK_BUILTIN.gettext:=	no
 
 # A built-in gettext is always going to use a built-in iconv.
-.if !empty(USE_BUILTIN.gettext:M[yY][eE][sS])
-USE_BUILTIN.iconv=	yes
+.if ${USE_BUILTIN.gettext:tl} == yes
+USE_BUILTIN.iconv=			yes
 .else
-#BUILDLINK_INCDIRS.gettext+= include/gettext
-BUILDLINK_FNAME_TRANSFORM.gettext+=    -e 's|include/gettext/|include/|'
+#BUILDLINK_INCDIRS.gettext+=		include/gettext
+BUILDLINK_FNAME_TRANSFORM.gettext+=	-e 's|include/gettext/|include/|'
 .endif
 
 .include "../../converters/libiconv/buildlink3.mk"

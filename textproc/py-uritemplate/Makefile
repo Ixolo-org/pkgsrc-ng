@@ -1,18 +1,16 @@
-# $NetBSD: Makefile,v 1.3 2015/05/12 14:33:29 mef Exp $
+# $NetBSD: Makefile,v 1.9 2025/06/04 14:20:50 adam Exp $
 
-DISTNAME=	uri-template-py-0.6
-PKGNAME=	${PYPKGPREFIX}-${DISTNAME:S/-template-py/template/}
+DISTNAME=	uritemplate-4.2.0
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
 CATEGORIES=	textproc www python
-MASTER_SITES=	${MASTER_SITE_GITHUB:=uri-templates/}
-GITHUB_PROJECT=	uritemplate-py
-GITHUB_TAG=	${DISTNAME}
+MASTER_SITES=	${MASTER_SITE_PYPI:=u/uritemplate/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	https://github.com/uri-templates/uritemplate-py/
+HOMEPAGE=	https://pypi.python.org/pypi/uritemplate/
 COMMENT=	Python implementation of RFC6570, URI Template
-LICENSE=	apache-2.0
+LICENSE=	apache-2.0 OR modified-bsd
 
-EGG_NAME=	uritemplate-${PKGVERSION_NOREV}
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools-[0-9]*:../../devel/py-setuptools
 
-.include "../../lang/python/distutils.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

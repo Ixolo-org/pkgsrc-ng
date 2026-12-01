@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.12 2016/09/19 13:04:19 wiz Exp $
+# $NetBSD: buildlink3.mk,v 1.37 2026/05/14 16:42:02 ryoon Exp $
 
 BUILDLINK_TREE+=	pkcs11-helper
 
@@ -6,19 +6,22 @@ BUILDLINK_TREE+=	pkcs11-helper
 PKCS11_HELPER_BUILDLINK3_MK:=
 
 BUILDLINK_API_DEPENDS.pkcs11-helper+=	pkcs11-helper>=1.06
-BUILDLINK_ABI_DEPENDS.pkcs11-helper+=	pkcs11-helper>=1.10nb7
+BUILDLINK_ABI_DEPENDS.pkcs11-helper+=	pkcs11-helper>=1.31.0nb3
 BUILDLINK_PKGSRCDIR.pkcs11-helper?=	../../security/pkcs11-helper
 
 pkgbase := pkcs11-helper
 .include "../../mk/pkg-build-options.mk"
 
-.if !empty(PKG_BUILD_OPTIONS.pkcs11-helper:Mopenssl)
+.if ${PKG_BUILD_OPTIONS.pkcs11-helper:Mopenssl}
 .  include "../../security/openssl/buildlink3.mk"
 .endif
-.if !empty(PKG_BUILD_OPTIONS.pkcs11-helper:Mgnutls)
+.if ${PKG_BUILD_OPTIONS.pkcs11-helper:Mgnutls}
 .  include "../../security/gnutls/buildlink3.mk"
 .endif
-.if !empty(PKG_BUILD_OPTIONS.pkcs11-helper:Mnss)
+.if ${PKG_BUILD_OPTIONS.pkcs11-helper:Mmbedtls}
+.  include "../../security/mbedtls/buildlink3.mk"
+.endif
+.if ${PKG_BUILD_OPTIONS.pkcs11-helper:Mnss}
 .  include "../../devel/nss/buildlink3.mk"
 .endif
 

@@ -1,4 +1,4 @@
-/*	$NetBSD: cdefs.h,v 1.5 2015/05/19 22:01:19 joerg Exp $	*/
+/*	$NetBSD: cdefs.h,v 1.8 2024/09/17 11:52:27 jperkin Exp $	*/
 
 /*
  * Copyright (c) 1991, 1993

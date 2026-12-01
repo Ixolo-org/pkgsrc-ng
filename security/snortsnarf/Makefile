@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.24 2016/07/09 06:38:57 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.32 2026/02/09 07:03:29 wiz Exp $
 
 DISTNAME=	SnortSnarf-050314.1
 PKGNAME=	${DISTNAME:S/SnortSnarf-/snortsnarf-20/}
-PKGREVISION=	5
+PKGREVISION=	10
 CATEGORIES=	security net
-MASTER_SITES=	http://www.snort.org/dl/contrib/data_analysis/snortsnarf/
+#MASTER_SITES=	https://www.snort.org/dl/contrib/data_analysis/snortsnarf/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.silicondefense.com/software/snortsnarf/
+#HOMEPAGE=	http://www.silicondefense.com/software/snortsnarf/
 COMMENT=	Generate HTML report summaries from snort incident alerts
 
 DEPENDS+=	p5-Time-modules>=101.062101:../../time/p5-Time-modules
@@ -20,7 +19,7 @@ REPLACE_PERL=	snortsnarf.pl include/ann_xml.pl include/web_utils.pl	\
 		include/xml_help.pl
 
 SUBST_CLASSES+=		paths
-SUBST_STAGE.paths=	post-patch
+SUBST_STAGE.paths=	pre-configure
 SUBST_FILES.paths=	snortsnarf.pl
 SUBST_SED.paths=	-e "s|./include|${PREFIX}/share/snortsnarf|g"
 SUBST_MESSAGE.paths=	Fixing paths.

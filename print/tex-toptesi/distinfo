@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2016/08/07 09:09:41 markd Exp $
+$NetBSD: distinfo,v 1.13 2025/05/11 00:00:54 markd Exp $
 
-SHA1 (tex-toptesi-41656/toptesi.tar.xz) = 0798518c975771418dfaa71593a77e2ee0253656
-RMD160 (tex-toptesi-41656/toptesi.tar.xz) = 67a41e2dca89f8ac6dd852bfcbe43f9e99b56408
-SHA512 (tex-toptesi-41656/toptesi.tar.xz) = c97c1d45b1eefe6114caa317170dcc6f8a8a1ca6b15d4e5fb483aaab27f0b3725ddbb48b3f2f02b7cb9061a05548fe69cf3a943eb195f17cd18469043356ef20
-Size (tex-toptesi-41656/toptesi.tar.xz) = 11428 bytes
+BLAKE2s (toptesi.r73464.tar.xz) = 7c698f15de8c170a58168ec11b564dfe93f5e55362233b9fa1df2437fb53e370
+SHA512 (toptesi.r73464.tar.xz) = 68f194a9c3ce9fa8c21e82ffe4ce481fde9e4ae27a7e9609e9f5f2c911f4142576dfc5a6265bdd062bd3d6747e5069e4ec8affce5d6be9285c150a7854a82196
+Size (toptesi.r73464.tar.xz) = 20484 bytes

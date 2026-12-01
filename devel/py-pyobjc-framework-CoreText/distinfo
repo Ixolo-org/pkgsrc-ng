@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 03:29:13 agc Exp $
+$NetBSD: distinfo,v 1.27 2026/08/12 08:52:39 adam Exp $
 
-SHA1 (pyobjc-framework-CoreText-3.0.4.tar.gz) = a7cc3f56fa4bcf33be70676588aca01a42f253a7
-RMD160 (pyobjc-framework-CoreText-3.0.4.tar.gz) = 32d71dc15f28c2da3b3d60fb67090d67c9d263ee
-SHA512 (pyobjc-framework-CoreText-3.0.4.tar.gz) = 53c15fc57b67c016c80978c1cfbc11de280c4ba7e5a13a0c10eec095c6ec2f0c8621dd51db0d5deca3ba45e691ea777f13d80af9acec9deda3df4b9b4feaa4ad
-Size (pyobjc-framework-CoreText-3.0.4.tar.gz) = 68114 bytes
+BLAKE2s (pyobjc_framework_coretext-12.2.2.tar.gz) = dbb92dcb4748e5858ba07777344084c0188d4dbc2c8d58e4317af78a1c640b2a
+SHA512 (pyobjc_framework_coretext-12.2.2.tar.gz) = 95d9eaa3e1101dc8398669f2554cfe9652271fb036933a7bcd36159f60fe4b56e85768fab7c090821d7a217da521b10e20752fdc60bde5d80651754584bbdf50
+Size (pyobjc_framework_coretext-12.2.2.tar.gz) = 97658 bytes

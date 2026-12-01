@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2022/12/21 13:13:36 wiz Exp $
+
+BLAKE2s (jpm-1.1.0.tar.gz) = bd1393cb831e35d7fa081a3db707d6ca0b5c7184b43328ad75857a35780d937c
+SHA512 (jpm-1.1.0.tar.gz) = e5979649a088b4ea3dba88e09ad4bd951c5933fa4e9779c7338c17dee0b86e93eb082865261d4e6a1b7aa2c33c755c1b79019ae1131a47ae45b936b3fce85cc8
+Size (jpm-1.1.0.tar.gz) = 37471 bytes

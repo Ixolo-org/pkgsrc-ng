@@ -1,22 +1,22 @@
-# $NetBSD: Makefile,v 1.23 2016/09/01 16:33:43 wiz Exp $
+# $NetBSD: Makefile,v 1.41 2026/09/10 09:56:15 adam Exp $
 
-DISTNAME=	par2-0.6.14
-CATEGORIES=	misc
-MASTER_SITES=	${MASTER_SITE_GITHUB:=BlackIkeEagle/}
+DISTNAME=	par2cmdline-1.4.0
+PKGNAME=	${DISTNAME:S/cmdline//}
+CATEGORIES=	archivers misc
+MASTER_SITES=	${MASTER_SITE_GITHUB:=Parchive/}
 GITHUB_PROJECT=	par2cmdline
-GITHUB_TAG=	v${PKGVERSION_NOREV}
+GITHUB_RELEASE=	v${PKGVERSION_NOREV}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	https://github.com/BlackIkeEagle/par2cmdline
+HOMEPAGE=	https://github.com/Parchive/par2cmdline
 COMMENT=	PAR 2.0 compatible file verification and repair tool
 LICENSE=	gnu-gpl-v2
 
+# Makefile.am has hard-code --std=c++14 with no configure check.
+# Not reported upstream because nobody would use gcc < 5.
+USE_CXX_FEATURES=	c++14
 USE_LANGUAGES=		c c++
-USE_PKGLOCALEDIR=	yes
-USE_TOOLS+=		autoconf automake autoreconf
 GNU_CONFIGURE=		yes
-
-pre-configure:
-	cd ${WRKSRC} && autoreconf -fiv
+TEST_TARGET=		check
 
 .include "../../mk/bsd.pkg.mk"

@@ -1,18 +1,18 @@
-# $NetBSD: Makefile,v 1.41 2012/10/28 06:30:17 asau Exp $
+# $NetBSD: Makefile,v 1.48 2025/11/17 11:01:38 wiz Exp $
 
 DISTNAME=	htdig-3.2.0b6
 PKGREVISION=	1
 CATEGORIES=	www databases
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=htdig/} \
-		http://www.htdig.org/files/ \
-		http://www.it.htdig.org/files/
+MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=htdig/}
+#MASTER_SITES+=	http://www.htdig.org/files/
+#MASTER_SITES+=	http://www.it.htdig.org/files/
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://htdig.sourceforge.net/
+HOMEPAGE=	https://htdig.sourceforge.net/
 COMMENT=	WWW indexing and searching system
 
-USE_LANGUAGES=		c c++
+USE_LANGUAGES=		c c++03
 USE_LIBTOOL=		yes
 GNU_CONFIGURE=		yes
 CONFIGURE_ARGS+=	--with-cgi-bin-dir=${PREFIX}/libexec/cgi-bin
@@ -23,6 +23,13 @@ CONFIGURE_ARGS+=	--with-image-dir=${PREFIX}/share/examples/htdig
 CONFIGURE_ARGS+=	--with-search-dir=${PREFIX}/share/examples/htdig
 CONFIGURE_ENV+=		PDF_PARSER="${LOCALBASE}/bin/acroread"
 CXXFLAGS+=		-Wno-deprecated
+
+# StringMatch.cc: In member function 'int StringMatch::Compare(const char*, int&, int&)':
+# StringMatch.cc:314:37: error: array subscript has type 'char' [-Werror=char-subscripts]
+#   new_state = table[trans[string[pos]]][state];
+#                                      ^
+# Maybe fix this later.
+BUILDLINK_TRANSFORM+=	rm:-Werror=char-subscripts
 
 PKG_SYSCONFSUBDIR=	htdig
 INSTALLATION_DIRS+=	share/htdig/common

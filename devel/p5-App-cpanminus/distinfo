@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.37 2016/06/05 08:14:47 mef Exp $
+$NetBSD: distinfo,v 1.44 2026/07/24 13:03:30 wen Exp $
 
-SHA1 (App-cpanminus-1.7042.tar.gz) = 5966ca7cb89155899afad47b845c13801a555152
-RMD160 (App-cpanminus-1.7042.tar.gz) = c1d0283fce45a183d674284b1bfd9eb5bdd00b13
-SHA512 (App-cpanminus-1.7042.tar.gz) = 2b4662edcfe8604cfa93d73aead893e71fcd4791a07fd5542508840314a36d6ec05967d615e0a94b677ebdcb7ef4796aa4e985757343e7352bbdb8c92c99563b
-Size (App-cpanminus-1.7042.tar.gz) = 317681 bytes
+BLAKE2s (App-cpanminus-1.7049.tar.gz) = 643fcf04641da6272742d5c47dcde7ea633f8c09009462bc0d1b0f7e05cbf8ce
+SHA512 (App-cpanminus-1.7049.tar.gz) = 47037f08f6e4883f980880343357892cd23315ecad4db194fb5e925cb94b203b68c7290b67720fdc0fa6a938bb13472d1379e9dd03747f4c4be73378e2e22fe1
+Size (App-cpanminus-1.7049.tar.gz) = 317962 bytes

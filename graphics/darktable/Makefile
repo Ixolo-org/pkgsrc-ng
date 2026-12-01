@@ -1,96 +1,121 @@
-# $NetBSD: Makefile,v 1.63 2016/08/03 10:22:50 adam Exp $
+# $NetBSD: Makefile,v 1.194 2026/09/02 19:02:33 wiz Exp $
 
-DISTNAME=	darktable-1.2.3
-PKGREVISION=	16
+DISTNAME=	darktable-5.0.0
+PKGREVISION=	23
 CATEGORIES=	graphics
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=darktable/}
+MASTER_SITES=	${MASTER_SITE_GITHUB:=darktable-org/}
+GITHUB_PROJECT=	darktable
+GITHUB_RELEASE=	release-${PKGVERSION_NOREV}
 EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.darktable.org/
+HOMEPAGE=	https://www.darktable.org/
 COMMENT=	Photography workflow application
 LICENSE=	gnu-gpl-v3
 
-USE_CMAKE=		yes
+TOOL_DEPENDS+=	libxslt-[0-9]*:../../textproc/libxslt
+
 USE_LANGUAGES=		c c++
 USE_PKGLOCALEDIR=	yes
-USE_TOOLS+=		gmake msgfmt pkg-config bash
+USE_TOOLS+=		intltool msgfmt pkg-config bash:run
 
-CMAKE_ARGS+=	-DLENSFUN_INCLUDE_DIR:PATH=${BUILDLINK_PREFIX.glib2}/include/lensfun
-CMAKE_ARGS+=	-DGTHREAD_INCLUDE_DIR:PATH=${BUILDLINK_PREFIX.glib2}/include
-CMAKE_ARGS+=	-DGMODULE_INCLUDE_DIR:PATH=${BUILDLINK_PREFIX.glib2}/include
-CMAKE_ARGS+=	-DMAN_INSTALL_DIR:PATH=${PKGMANDIR}/man1
-CMAKE_ARGS+=	-DUSE_OPENCL=OFF
+# see src/is_supported_platform.h
+ONLY_FOR_PLATFORM+=	*-*-aarch64
+ONLY_FOR_PLATFORM+=	*-*-powerpc64le
+ONLY_FOR_PLATFORM+=	*-*-riscv64
+ONLY_FOR_PLATFORM+=	*-*-x86_64
 
-CMAKE_ARGS+=	-DCMAKE_BUILD_TYPE=Release
-CMAKE_ARGS+=	-DBINARY_PACKAGE_BUILD=Yes
-CMAKE_ARGS+=	-Wno-dev
+# "GNU C++ compiler version 10.4.0 is too old and is unsupported.  Version 12+
+# is required"
+GCC_REQD+=	12
 
-SUBST_CLASSES+=		gtkpath
-SUBST_FILES.gtkpath=	cmake/modules/FindGTK2.cmake
-SUBST_SED.gtkpath=	-e 's|@PREFIX@|${BUILDLINK_PREFIX.gtk2}|'
-SUBST_STAGE.gtkpath=	pre-configure
-SUBST_MESSAGE.gtkpath=	Setting path to gtk2.
+REPLACE_BASH+=	tools/common.sh
+REPLACE_BASH+=	tools/extract_wb_from_images.sh
+REPLACE_BASH+=	tools/purge_from_cache.sh
+REPLACE_BASH+=	tools/purge_non_existing_images.sh
+REPLACE_BASH+=	tools/purge_unused_tags.sh
 
-CONFIGURE_DIRS= pkgsrc_build
-CMAKE_ARG_PATH= ..
+CFLAGS+=	-Wno-reserved-id-macro
+CFLAGS.NetBSD+=	-D__MATH_C99_FEATURES
+
+CMAKE_CONFIGURE_ARGS+=	-DLENSFUN_INCLUDE_DIR:PATH=${BUILDLINK_PREFIX.glib2}/include/lensfun
+CMAKE_CONFIGURE_ARGS+=	-DGTHREAD_INCLUDE_DIR:PATH=${BUILDLINK_PREFIX.glib2}/include
+CMAKE_CONFIGURE_ARGS+=	-DGMODULE_INCLUDE_DIR:PATH=${BUILDLINK_PREFIX.glib2}/include
+# Honour system CFLAGS.
+CMAKE_CONFIGURE_ARGS+=	-DCUSTOM_CFLAGS=ON
+CMAKE_CONFIGURE_ARGS+=	-DUSE_OPENCL=OFF
+CMAKE_CONFIGURE_ARGS+=	-DUSE_OPENMP=OFF
+
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_BUILD_TYPE=Release
+CMAKE_CONFIGURE_ARGS+=	-DBINARY_PACKAGE_BUILD=Yes
+CMAKE_CONFIGURE_ARGS+=	-Wno-dev
+CMAKE_CONFIGURE_ARGS+=	-DUSE_COLORD=OFF
+CMAKE_CONFIGURE_ARGS+=	-DRAWSPEED_ENABLE_WERROR=OFF
+CMAKE_CONFIGURE_ARGS+=	-DTESTBUILD_OPENCL_PROGRAMS=OFF
+
+CONFIGURE_DIRS=	../pkgsrc_build
+CMAKE_ARG_PATH=	${WRKSRC}
 LDFLAGS+=	${COMPILER_RPATH_FLAG}${PREFIX}/lib/darktable
-
-# NetBSD 6 libm is the first with exp2f(3)
-#NOT_FOR_PLATFORM= NetBSD-4*-* NetBSD-5.[0-8]*-*
-
-# Hard-coded use of SSE2
-ONLY_FOR_PLATFORM=	*-*-i386 *-*-x86_64
+LDFLAGS+=	${BUILDLINK_LDFLAGS.libexecinfo}
+LIBS+=		${BUILDLINK_LDADD.libexecinfo}
 
 .include "../../mk/bsd.fast.prefs.mk"
 .if ${MACHINE_ARCH} == "i386"
 # SSE alignment issues
-GCC_REQD+=	4.2
 CFLAGS+=	-mstackrealign -msse2 -march=i686
+.elif ${MACHINE_ARCH} == "x86_64"
+CFLAGS+=	-msse2
+.else
+CMAKE_CONFIGURE_ARGS+=	-DBUILD_SSE2_CODEPATHS=OFF
 .endif
 
 CFLAGS.NetBSD+=	-D_NETBSD_SOURCE
+CFLAGS.SunOS+=	-D__SUNOS__=1
 
-.include "../../mk/compiler.mk"
-.if !empty(PKGSRC_COMPILER:Mgcc)
-# gdk_pixbuf_new_from_inline
-CFLAGS+=	-Wno-error=deprecated-declarations
-.endif
+BUILDLINK_TRANSFORM+=	rm:-Werror
 
-CHECK_PORTABILITY_SKIP+= packaging/macosx/start
+CHECK_PORTABILITY_SKIP+=	packaging/macosx/start
 
 pre-configure:
-	${MKDIR} ${WRKSRC}/pkgsrc_build
+	${MKDIR} ${WRKDIR}/pkgsrc_build
 
-# wants Clearlooks at runtime
-DEPENDS+=	gtk2-engines-[0-9]*:../../x11/gtk2-engines
+# exiftool presence controls whether a script is installed.  It is
+# simplest to just depend, and almost everyone who would used
+# darktable would want exiftool anyway.
+DEPENDS+=	p5-Image-ExifTool-[0-9]*:../../graphics/p5-Image-ExifTool
 
-BUILDLINK_API_DEPENDS.sqlite3+= sqlite3>=3.7.14.1nb1
-
+BUILDLINK_API_DEPENDS.sqlite3+=	sqlite3>=3.7.14.1nb1
 .include "../../databases/sqlite3/buildlink3.mk"
-.include "../../devel/GConf/buildlink3.mk"
-.include "../../devel/SDL/buildlink3.mk"
-.include "../../devel/gettext-lib/buildlink3.mk"
-.include "../../devel/glib2/buildlink3.mk"
-.include "../../devel/libinotify/buildlink3.mk"
+.include "../../devel/cmake/build.mk"
+.include "../../devel/SDL2/buildlink3.mk"
+.include "../../devel/libexecinfo/buildlink3.mk"
 .include "../../devel/libgphoto2/buildlink3.mk"
+BUILDLINK_API_DEPENDS.zlib+=	zlib>=1.2.11
 .include "../../devel/zlib/buildlink3.mk"
 .include "../../graphics/GraphicsMagick/buildlink3.mk"
 .include "../../graphics/exiv2/buildlink3.mk"
-.include "../../graphics/gegl0.2/buildlink3.mk"
+.include "../../graphics/hicolor-icon-theme/buildlink3.mk"
 .include "../../graphics/lensfun/buildlink3.mk"
 .include "../../graphics/lcms2/buildlink3.mk"
+.include "../../graphics/libavif/buildlink3.mk"
+.include "../../graphics/libheif/buildlink3.mk"
+.include "../../graphics/librsvg/buildlink3.mk"
+.include "../../graphics/libwebp/buildlink3.mk"
 .include "../../graphics/openexr/buildlink3.mk"
+.include "../../graphics/openjpeg/buildlink3.mk"
 .include "../../graphics/png/buildlink3.mk"
 .include "../../graphics/tiff/buildlink3.mk"
-.include "../../net/flickcurl/buildlink3.mk"
-.include "../../net/libsoup/buildlink3.mk"
-#.include "../../security/gnome-keyring/buildlink3.mk"
-.include "../../sysutils/desktop-file-utils/desktopdb.mk"
-.include "../../textproc/libxml2/buildlink3.mk"
-.include "../../textproc/json-glib/buildlink3.mk"
-.include "../../www/curl/buildlink3.mk"
-.include "../../x11/gtk2/buildlink3.mk"
+.include "../../lang/lua54/buildlink3.mk"
 .include "../../mk/jpeg.buildlink3.mk"
-.include "../../graphics/hicolor-icon-theme/buildlink3.mk"
+.include "../../print/libcups/buildlink3.mk"
+.include "../../security/libsecret/buildlink3.mk"
+.include "../../sysutils/desktop-file-utils/desktopdb.mk"
+.include "../../textproc/icu/buildlink3.mk"
+.include "../../textproc/iso-codes/buildlink3.mk"
+.include "../../textproc/json-glib/buildlink3.mk"
+.include "../../textproc/libxml2/buildlink3.mk"
+.include "../../textproc/pugixml/buildlink3.mk"
+.include "../../www/curl/buildlink3.mk"
+.include "../../x11/gtk3/buildlink3.mk"
+.include "../../x11/libICE/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

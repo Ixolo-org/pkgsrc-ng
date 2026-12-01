@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.7 2016/06/08 19:24:25 wiz Exp $
+# $NetBSD: Makefile,v 1.18 2026/07/16 19:04:54 wiz Exp $
 
 DISTNAME=	IO-BufferedSelect-1.0
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	5
+PKGREVISION=	15
 CATEGORIES=	sysutils perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=IO/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/IO-BufferedSelect
+HOMEPAGE=	https://metacpan.org/release/IO-BufferedSelect
 COMMENT=	Perl buffered version of select interface that operates on lines
 LICENSE=	${PERL5_LICENSE}
 

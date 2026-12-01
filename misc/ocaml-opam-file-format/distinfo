@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.8 2023/04/27 12:02:51 wiz Exp $
+
+BLAKE2s (opam-file-format-2.1.6.tar.gz) = d0e0726ff1610709f36cf3e4fcc0a5407980ec585a8abf0d0f2e0c94a415499a
+SHA512 (opam-file-format-2.1.6.tar.gz) = 89148dceacc523bcd3b65ecc60cbef2270a9618f7d97c5655060adef5c99986fa37910c9622d328a6371a0409a371158cec919f5100cf6d85110cd7cfdf2bb85
+Size (opam-file-format-2.1.6.tar.gz) = 36809 bytes

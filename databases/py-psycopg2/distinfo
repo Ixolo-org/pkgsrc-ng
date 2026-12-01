@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.23 2016/07/21 12:53:20 wiz Exp $
+$NetBSD: distinfo,v 1.52 2026/09/10 11:33:35 adam Exp $
 
-SHA1 (psycopg2-2.6.2.tar.gz) = 9964686caa8759b9eedfbc4f73e1e2665f6b6d7e
-RMD160 (psycopg2-2.6.2.tar.gz) = f9b73dd247d2caa97f08b8730798d9f6f4ae9dd1
-SHA512 (psycopg2-2.6.2.tar.gz) = 614314b5ab7ab5fa7c5e9c4f861579f90bd73521a9964dcb5a0938f77a9d6dfbea689cef35ad399cda698a45bb736c315912cb5dca85a52132f011d79f4863ac
-Size (psycopg2-2.6.2.tar.gz) = 376348 bytes
+BLAKE2s (psycopg2-2.9.13.tar.gz) = 72891633fbc32279f97161bf3706fe402986e1f454e600794076dc497eeac444
+SHA512 (psycopg2-2.9.13.tar.gz) = 7aebcf55161b1ad60af4b64fef64f676cdf68ee1597c8c1107350c367f1eafafe37b736716d191e3a3ba4d4ea6d436d22cb606f44655b4aebc8613d4314dbc15
+Size (psycopg2-2.9.13.tar.gz) = 378068 bytes

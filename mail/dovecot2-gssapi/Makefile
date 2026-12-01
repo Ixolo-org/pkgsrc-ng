@@ -1,10 +1,10 @@
-# $NetBSD: Makefile,v 1.1 2016/07/18 15:03:05 fhajny Exp $
-#
+# $NetBSD: Makefile,v 1.10 2025/04/19 07:58:01 wiz Exp $
 
-.include "../../mail/dovecot2/Makefile.plugin"
+PKGREVISION= 1
+.include "../../mail/dovecot2/Makefile.common"
 
-PKGNAME=		${DISTNAME:S/dovecot/dovecot-gssapi/}
-COMMENT+=		(GSSAPI plugin)
+PKGNAME=	${DISTNAME:S/dovecot/dovecot-gssapi/}
+COMMENT+=	(GSSAPI plugin)
 
 CONFIGURE_ARGS+=	--with-gssapi=plugin
 

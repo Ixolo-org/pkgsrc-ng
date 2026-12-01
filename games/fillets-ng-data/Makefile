@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.9 2012/10/06 11:54:37 asau Exp $
+# $NetBSD: Makefile,v 1.13 2025/11/17 11:00:48 wiz Exp $
 #
 
-DISTNAME=	fillets-ng-data-0.7.1
-PKGREVISION=	1
+DISTNAME=	fillets-ng-data-1.0.1
 CATEGORIES=	games
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=fillets/}
 
 MAINTAINER=	salo@NetBSD.org
-HOMEPAGE=	http://fillets.sourceforge.net/
+HOMEPAGE=	https://fillets.sourceforge.net/
 COMMENT=	Fish Fillets NG data files
+LICENSE=	gnu-gpl-v2
 
 NO_BUILD=	yes
 NO_CONFIGURE=	yes

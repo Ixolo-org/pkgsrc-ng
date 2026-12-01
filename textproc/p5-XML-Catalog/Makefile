@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.5 2016/06/08 19:24:42 wiz Exp $
+# $NetBSD: Makefile,v 1.16 2026/07/16 19:05:22 wiz Exp $
 
 DISTNAME=	XML-Catalog-1.03
 PKGNAME=	p5-${DISTNAME:S/03/0.3/}
-PKGREVISION=	2
+PKGREVISION=	12
 CATEGORIES=	textproc
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/J/JF/JFEARN/}
 
 MAINTAINER=	wen@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/XML-Catalog/
+HOMEPAGE=	https://metacpan.org/release/XML-Catalog
 COMMENT=	Resolve public identifiers and remap system identifiers
 LICENSE=	${PERL5_LICENSE}
 

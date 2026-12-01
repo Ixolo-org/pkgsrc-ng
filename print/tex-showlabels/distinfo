@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2016/08/07 09:09:40 markd Exp $
+$NetBSD: distinfo,v 1.9 2026/03/31 09:10:15 markd Exp $
 
-SHA1 (tex-showlabels-41322/showlabels.tar.xz) = fe95cd13b6e9e50214af0bb593b9777fd08a408e
-RMD160 (tex-showlabels-41322/showlabels.tar.xz) = 08a07084d758334b8534c9658fe5092e4a4d320c
-SHA512 (tex-showlabels-41322/showlabels.tar.xz) = b5553e162dc75199e7c4365617a6bec3bec8351d336594be6ef468f3135acf4ab47a26f446ebbe0a9bc6900b0805b9fef02b5b653591bf472523e3163107bccc
-Size (tex-showlabels-41322/showlabels.tar.xz) = 3172 bytes
+BLAKE2s (showlabels.r77682.tar.xz) = bb3000be7d4c539c95cc5309c7f737bbd934e6aff65f112adc483a424de4463d
+SHA512 (showlabels.r77682.tar.xz) = 559f1b8cb4263de07c09e41024a55608c317441d39b0d2480b5b903575b2f3efa708af80d36232aef278fec709801c9d930a1de71ee9d68c5affd0c10f6d26ac
+Size (showlabels.r77682.tar.xz) = 3228 bytes

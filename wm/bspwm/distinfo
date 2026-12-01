@@ -1,7 +1,6 @@
-$NetBSD: distinfo,v 1.3 2015/11/02 23:42:51 agc Exp $
+$NetBSD: distinfo,v 1.9 2025/10/11 13:13:50 pin Exp $
 
-SHA1 (bspwm-0.9.tar.gz) = df3c31d603c8fe19d8a3c897bd16a12cb7bcf21a
-RMD160 (bspwm-0.9.tar.gz) = 21a27e64cf576e4ab1505476609f19cc7c97e853
-SHA512 (bspwm-0.9.tar.gz) = 09c4a52dc9f2635973d3b31d507373c27e17a8fb172b2783422049cfc4fa8416bb87a29dea74c2e0e71febdfa53f86a9c09004aa7328b6a08490537329c48370
-Size (bspwm-0.9.tar.gz) = 62798 bytes
-SHA1 (patch-Makefile) = d15f3435444cec825c99582a9fabcf40a9787793
+BLAKE2s (bspwm-0.9.12.tar.gz) = 41010d8d56e9355cdbd17e29a3d2e3989d5abaf2f2e8889476a52cbf702bc887
+SHA512 (bspwm-0.9.12.tar.gz) = 2f93ecefb80a5359c2805daa74d0627db738e8367f5b355a2ab6d270904ed234fc38e84bd789f559efd446d86b48952167a377c5b5f3c8cc8448ae8ed66a0f88
+Size (bspwm-0.9.12.tar.gz) = 118563 bytes
+SHA1 (patch-Makefile) = 3880d785f02f60ba4291738070e6f9c8f7494f22

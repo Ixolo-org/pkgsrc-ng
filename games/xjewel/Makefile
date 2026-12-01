@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.14 2012/10/06 11:55:01 asau Exp $
+# $NetBSD: Makefile,v 1.16 2026/04/27 08:47:02 wiz Exp $
 
 DISTNAME=	xjewel-1.6
 PKGREVISION=	3
@@ -13,6 +13,8 @@ USE_IMAKE=	yes
 USE_TOOLS+=	gzcat bdftopcf mkfontdir
 USE_GAMESGROUP=	yes
 
+MAKE_FLAGS=	XBINDIR=${TOOLS_DIR}/bin
+
 BUILD_DEFS+=	VARBASE
 
 SPECIAL_PERMS+=		bin/xjewel ${SETGID_GAMES_PERMS}
@@ -23,6 +25,10 @@ SUBST_CLASSES+=		varbase
 SUBST_STAGE.varbase=	pre-configure
 SUBST_FILES.varbase=	Imakefile
 SUBST_VARS.varbase=	VARBASE
+
+CPPFLAGS+=	-Wno-builtin-declaration-mismatch
+CPPFLAGS+=	-Wno-implicit-function-declaration
+CPPFLAGS+=	-Wno-implicit-int
 
 .include "../../x11/libX11/buildlink3.mk"
 .include "../../x11/libXext/buildlink3.mk"

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.9 2024/05/26 15:27:54 taca Exp $
+
+BLAKE2s (simpleidn-0.2.3.gem) = 1160d3c5ed02a768496ed8ff2d89cfffa039dae7748df38bcb8284fc5a3f6be8
+SHA512 (simpleidn-0.2.3.gem) = 11f8bf47a2848169564a0d60df151a9a58e0d18c8edcf503d9af85e72410da32c903ec3e756b877865007749c6146d9e28bff5aaa8cc636867d9c13b41f503ba
+Size (simpleidn-0.2.3.gem) = 152576 bytes

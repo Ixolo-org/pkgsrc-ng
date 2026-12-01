@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.10 2025/12/11 10:06:35 adam Exp $
+
+BLAKE2s (exifread-3.5.1.tar.gz) = 565ad8e776fbefef27b9c6d3b758e28ed62f46fd70b75837a5c4e0ae015164b0
+SHA512 (exifread-3.5.1.tar.gz) = 6d5cc6aa4f5ca989ac7edcd2f6a8de3de25e62422598fef806761794a1d8cd0a09fd396d5ba22ccf72c06a89234e895be4f9ee44381e011046a0cd167ab79093
+Size (exifread-3.5.1.tar.gz) = 56552 bytes

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2016/04/25 14:30:45 fhajny Exp $
+$NetBSD: distinfo,v 1.8 2024/08/22 06:09:13 adam Exp $
 
-SHA1 (p1_oauth2-0.6.1.tar.gz) = 1878104da449f8af6212dcfb238fe8ea0de4d3f9
-RMD160 (p1_oauth2-0.6.1.tar.gz) = 7680376e6a6a6d57d0efa4472b810f29ee91ecdf
-SHA512 (p1_oauth2-0.6.1.tar.gz) = 2509d48775579a26178fb5a082e628a8487c986b1b4d4abe974b653a1e0b7605bed934d59f6d62927582bdb95a53ba454816d326d99a77c5360928c4973ade4a
-Size (p1_oauth2-0.6.1.tar.gz) = 212804 bytes
+BLAKE2s (p1_oauth2-0.6.14.tar.gz) = 76ad848231af9b20bef129c6dea922cb9f0fa506b1be3f6561d054ff5a367bb4
+SHA512 (p1_oauth2-0.6.14.tar.gz) = cda660e2401a951864d365017f508c2e317794a7aec7ee3aae96d476764252b56de516b31ca73da00c4a9ceefeefe22d673b4659e988179aeb9bb3eef0bf66ed
+Size (p1_oauth2-0.6.14.tar.gz) = 19021 bytes

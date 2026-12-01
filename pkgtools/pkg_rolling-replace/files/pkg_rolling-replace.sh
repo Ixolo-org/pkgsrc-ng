@@ -1,6 +1,6 @@
 #!/bin/sh
 
-# $NetBSD: pkg_rolling-replace.sh,v 1.35 2015/04/14 11:40:31 wiz Exp $
+# $NetBSD: pkg_rolling-replace.sh,v 1.48 2025/04/20 22:35:47 js Exp $
 #<license>
 # Copyright (c) 2006 BBN Technologies Corp.  All rights reserved.
 #
@@ -92,6 +92,7 @@ if [ -z "$PKGSRCDIR" ] ; then
 fi
 test -z "$PKGSRCDIR" && echo >&2 "Please set PKGSRCDIR" && exit 1
 test -z "$PKG_CHK" && PKG_CHK="@PKG_CHK@"
+test -z "$PKG_ADMIN" && PKG_ADMIN="@PKG_ADMIN_CMD@"
 test -z "$PKG_INFO" && PKG_INFO="@PKG_INFO_CMD@"
 
 export PKGSRCDIR
@@ -108,12 +109,12 @@ usage()
         -n         Don't actually do make replace
         -r         Just replace, don't create binary packages
         -s         Replace even if the ABIs are still compatible ("strict")
-        -u         Update outdated packages
+        -u         Update mismatched packages
         -v         Verbose
 	-D VAR=VAL Passes given variables and values to make
         -L <path>  Log to path (<path>/pkgdir/pkg)
         -X <pkg>   exclude <pkg> from being rebuilt
-        -x <pkg>   exclude <pkg> from outdated check
+        -x <pkg>   exclude <pkg> from mismatch check
 
 pkg_rolling-replace does 'make replace' on one package at a time,
 tsorting the packages being replaced according to their
@@ -126,14 +127,14 @@ pkg_rolling-replace can be used in one of two ways:
       'pkg_rolling-replace' (no arguments) to rebuild them against the
       new version.
 
-    - 'pkg_chk -u' will delete all your mismatched (outdated)
-      packages, then reinstall them one at a time, leaving you without
-      those packages in the meantime.  'pkg_rolling-replace -u' will
-      instead upgrade them in place, allowing you to keep using your
-      system in the meantime (maybe...if you're lucky...because
-      pkg_rolling-replace replaces the \"deepest\" dependency first,
-      things could still break if that happens to be a fundamental
-      library whose ABI has changed).
+    - 'pkg_chk -u' will delete all your mismatched packages (where the
+      package version does not match the pkgsrc version), then reinstall
+      them one at a time, leaving you without those packages in the
+      meantime.  'pkg_rolling-replace -u' will instead upgrade them in
+      place, allowing you to keep using your system in the meantime
+      (maybe...if you're lucky...because pkg_rolling-replace replaces
+      the \"deepest\" dependency first, things could still break if that
+      happens to be a fundamental library whose ABI has changed).
 "
     exit 1
 }
@@ -151,13 +152,24 @@ OPC='rr>' # continuation
 # supported.  Newer versions may or may not work (patches welcome).
 check_packages_mismatched()
 {
-    ${PKG_CHK} -u -q $opt_B | while read line; do
+    warned_once=""
+
+    ${PKG_CHK} -u -q $opt_B | grep -E -v missing | while read line; do
         # duplicate output of pkg_chk to stderr (bypass $(...) or `...`)
         echo "${OPC} $line" 1>&2
 	# Look for the first thing that looks like pkg-version rather
 	# than category/pkg and remove the version.
         for word in $line; do
-            if [ "$(echo $word | egrep '^[^/]+-[0-9][^-/]*$')" ]; then
+            if [ "$(echo $word | grep -E '^[^/]+-[0-9][^-/]*$')" ]; then
+		if [ -z "$opt_F" ]; then
+		    ${PKG_ADMIN} set mismatch=YES "$word" >/dev/null 2>&1 || {
+			if [ -z "$warned_once" ]; then
+			    echo 1>&2 "$OPC WARNING: mismatch variable not set due to permissions;"
+			    echo 1>&2 "$OPC          mismatch status will not persist."
+			    warned_once=1
+			fi
+		    }
+		fi
                 echo $word | sed 's/-[0-9][^-]*$//'
                 break  #done with this line
             fi
@@ -172,7 +184,7 @@ check_packages_w_flag()
     _flag=$1; shift
     for pkgver in $(${PKG_INFO} -e '*'); do
         if ${PKG_INFO} -Bq $pkgver \
-                | egrep "^$_flag=[Yy][Ee][Ss]" > /dev/null; then
+                | grep -E "^$_flag=[Yy][Ee][Ss]" > /dev/null; then
             echo $pkgver | sed 's/-[0-9][^-]*$//'
         fi
     done
@@ -333,29 +345,23 @@ EXCLUDE=
 MAKE_VAR="IN_PKG_ROLLING_REPLACE=1"
 MAKE_VAR_SEP=" "
 
-args=$(getopt BFhknursvD:x:X:L: $*)
-if [ $? -ne 0 ]; then
-    opt_h=1
-fi
-set -- $args
-while [ $# -gt 0 ]; do
-    case "$1" in
-        -B) opt_B=-B ;;
-        -F) opt_F=1 ;;
-        -h) opt_h=1 ;;
-        -k) opt_k=1 ;;
-        -n) opt_n=1 ;;
-        -r) opt_r=1 ;;
-        -s) opt_s=1 ;;
-        -u) opt_u=1 ;;
-        -v) opt_v=1 ;;
-	-D) MAKE_VAR="${MAKE_VAR}${MAKE_VAR_SEP}$2"; MAKE_VAR_SEP=" "; shift ;;
-        -x) EXCLUDE="$EXCLUDE $(echo $2 | sed 's/,/ /g')" ; shift ;;
-        -X) REALLYEXCLUDE="$REALLYEXCLUDE $(echo $2 | sed 's/,/ /g')" ; shift ;;
-        -L) LOGPATH="$2"; shift ;;
-        --) shift; break ;;
+while getopts BFhknursvD:x:X:L: opt; do
+    case "$opt" in
+        B) opt_B=-B ;;
+        F) opt_F=1 ;;
+        h) opt_h=1 ;;
+        k) opt_k=1 ;;
+        n) opt_n=1 ;;
+        r) opt_r=1 ;;
+        s) opt_s=1 ;;
+        u) opt_u=1 ;;
+        v) opt_v=1 ;;
+        D) MAKE_VAR="${MAKE_VAR}${MAKE_VAR_SEP}$OPTARG"; MAKE_VAR_SEP=" " ;;
+        x) EXCLUDE="$EXCLUDE $(echo $OPTARG | sed 's/,/ /g')" ;;
+        X) REALLYEXCLUDE="$REALLYEXCLUDE $(echo $OPTARG | sed 's/,/ /g')" ;;
+        L) LOGPATH="$OPTARG" ;;
+        ?) opt_h=1 ;;
     esac
-    shift
 done
 
 if [ -n "$opt_h" ]; then
@@ -374,13 +380,17 @@ SUCCEEDED=""
 FAILED=""
 
 MISMATCH_TODO=
-if [ -n "$opt_u" -o -n "$opt_F" ]; then
+if [ -n "$opt_u" ]; then
     echo "${OPI} Checking for mismatched installed packages using pkg_chk"
     MISMATCH_TODO=$(check_packages_mismatched)
-    echo "${OPI} Excluding the following mismatched packages:"
-    echo "${OPC} EXCLUDE=[$EXCLUDE]"
-    MISMATCH_TODO=$(exclude $EXCLUDE --from $MISMATCH_TODO)
+else
+    echo "${OPI} Checking for mismatched installed packages (mismatch=YES)"
+    MISMATCH_TODO=$(check_packages_w_flag 'mismatch')
 fi
+
+echo "${OPI} Excluding the following mismatched packages:"
+echo "${OPC} EXCLUDE=[$EXCLUDE]"
+MISMATCH_TODO=$(exclude $EXCLUDE --from $MISMATCH_TODO)
 
 if [ -z "$opt_F" ]; then
     echo "${OPI} Checking for rebuild-requested installed packages (rebuild=YES)"
@@ -419,8 +429,11 @@ while [ -n "$REPLACE_TODO" ]; do
     for pkg in $TSORTED; do
         if is_member $pkg $REPLACE_TODO; then
 	    pkgdir=$(${PKG_INFO} -Q PKGPATH $pkg)
-	    [ -n "$pkgdir" ] || abort "Couldn't extract PKGPATH from installed package $pkg"
-            break;
+	    if [ -n "$pkgdir" ]; then
+		break;
+	    else
+		error "Couldn't extract PKGPATH from installed package $pkg"
+	    fi
         fi
     done
     # loop should never exit without selecting a package
@@ -463,8 +476,9 @@ while [ -n "$REPLACE_TODO" ]; do
 	NEW_DEPENDS=
 	cd "$PKGSRCDIR/$pkgdir"
 	bdeps=$(@SETENV@ ${MAKE_SET_VARS} ${MAKE} show-depends VARNAME=BUILD_DEPENDS)
+	tdeps=$(@SETENV@ ${MAKE_SET_VARS} ${MAKE} show-depends VARNAME=TOOL_DEPENDS)
 	rdeps=$(@SETENV@ ${MAKE_SET_VARS} ${MAKE} show-depends)
-	for depver in $bdeps $rdeps; do
+	for depver in $bdeps $tdeps $rdeps; do
 	    dep=$(echo $depver | sed -e 's/[:[].*$/0/' -e 's/[<>]=/-/' \
 		-e 's/-[0-9][^-]*$//')
 	    if ! is_member $dep $OLD_DEPENDS $NEW_DEPENDS; then
@@ -496,6 +510,7 @@ while [ -n "$REPLACE_TODO" ]; do
     if [ -d "$PKGSRCDIR/$pkgdir" ]; then
 	cd "$PKGSRCDIR/$pkgdir";
     else
+	fail=1
         mark_as_failed $pkg
 	error "No package directory '$pkgdir' for $pkg."
     fi
@@ -544,6 +559,8 @@ while [ -n "$REPLACE_TODO" ]; do
 	    abort "package $pkg still has unsafe_depends."
 	[ -z "$(${PKG_INFO} -Q rebuild $pkg)" ] || \
 	    abort "package $pkg is still requested to be rebuilt."
+	[ -z "$(${PKG_INFO} -Q mismatch $pkg)" ] || \
+	    abort "package $pkg is still a mismatched version."
     fi
     # If -r not given, make a binary package.
     if [ -z "$opt_r" -a -z "$fail" -a -z "$opt_F" ]; then

@@ -1,20 +1,18 @@
-# $NetBSD: Makefile,v 1.103 2016/08/03 10:22:09 adam Exp $
-#
+# $NetBSD: Makefile,v 1.133 2026/09/02 19:01:12 wiz Exp $
 
 DISTNAME=		jpilot-1.8.2
-PKGREVISION=		2
+PKGREVISION=		30
 CATEGORIES=		comms
-MASTER_SITES=		http://www.jpilot.org/
+#MASTER_SITES=		https://www.jpilot.org/ # withdrawn in favor of github
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.jpilot.org/
+HOMEPAGE=		https://www.jpilot.org/
 COMMENT=		Desktop organizer application for the palm pilot
 
 CONFLICTS+=		jpilot-libplugin-[0-9]*
 
 USE_LIBTOOL=		YES
 USE_PKGLOCALEDIR=	YES
-USE_OLD_DES_API=	YES
 USE_TOOLS+=		gmake intltool msgfmt pkg-config
 USE_LANGUAGES+=		c
 

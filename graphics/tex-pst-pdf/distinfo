@@ -1,7 +1,6 @@
-$NetBSD: distinfo,v 1.3 2016/08/07 10:38:00 markd Exp $
+$NetBSD: distinfo,v 1.9 2021/10/26 10:47:12 nia Exp $
 
-SHA1 (tex-pst-pdf-41710/pst-pdf.tar.xz) = d3caf2ec905b1b1018e928d0efd64d6ec0626896
-RMD160 (tex-pst-pdf-41710/pst-pdf.tar.xz) = 4a6641cb27ddbafcdad1f8414c73b84cb0d4597e
-SHA512 (tex-pst-pdf-41710/pst-pdf.tar.xz) = 57a94ea0e18b02bfed98d75e031da554156cd1d6b422fba67ebac1f54c34d26c2700c8d8c6ccbc54af498285368faf0f80edb2d4942e11f768dd7b6d0e2555ff
-Size (tex-pst-pdf-41710/pst-pdf.tar.xz) = 7288 bytes
+BLAKE2s (pst-pdf.r56622.tar.xz) = b080cafddfa73362397703e3b090631cb939da09d2a3871257c807c438bbda8d
+SHA512 (pst-pdf.r56622.tar.xz) = 5f5850f0e908bf6b10977bf616aa82ce05d1f0afd4127b5db14379a510ca62614a3552cc85ec0136805fb479201c817442872f9d1074fa6cc1367f41403476e1
+Size (pst-pdf.r56622.tar.xz) = 7512 bytes
 SHA1 (patch-bin_ps4pdf) = e27eb9cce0e9fbf45f332a7ef20f1fbfbc4ac5e9

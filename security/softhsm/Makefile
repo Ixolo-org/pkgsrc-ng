@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.32 2016/06/01 13:41:14 joerg Exp $
-#
+# $NetBSD: Makefile,v 1.62 2026/02/09 07:05:26 wiz Exp $
 
 DISTNAME=	softhsm-1.3.7
-PKGREVISION=	6
+PKGREVISION=	30
 CATEGORIES=	security
-MASTER_SITES=	http://www.opendnssec.org/files/source/
+MASTER_SITES=	https://www.opendnssec.org/files/source/
 
-MAINTAINER=	pettai@NetBSD.org
-HOMEPAGE=	http://www.opendnssec.org/softhsm/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://www.opendnssec.org/en/latest/softhsm/
 COMMENT=	Cryptographic store accessible through a PKCS\#11 interface
 LICENSE=	2-clause-bsd
 
@@ -22,10 +21,10 @@ CONFIGURE_ARGS+=	--with-botan=${PREFIX}
 
 EGDIR=			${PREFIX}/share/examples/softhsm
 
-SUBST_CLASSES+=         paths
-SUBST_FILES.paths=      ${WRKSRC}/Makefile.in
-SUBST_STAGE.paths=      post-patch
-SUBST_SED.paths=        -e 's,@EGDIR@,${EGDIR},'
+SUBST_CLASSES+=		paths
+SUBST_FILES.paths=	${WRKSRC}/Makefile.in
+SUBST_STAGE.paths=	pre-configure
+SUBST_VARS.paths=	EGDIR
 
 CXXFLAGS.NetBSD+=	-D_NETBSD_SOURCE
 
@@ -38,5 +37,5 @@ pre-install:
 	${INSTALL_DATA} ${WRKSRC}/softhsm.conf ${DESTDIR}${EGDIR}
 
 .include "../../databases/sqlite3/buildlink3.mk"
-.include "../../security/botan/buildlink3.mk"
+.include "../../security/botan1/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

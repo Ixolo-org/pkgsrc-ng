@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.4 2016/01/30 04:56:43 markd Exp $
+# $NetBSD: Makefile,v 1.6 2019/12/06 19:30:13 markd Exp $
 
 DISTNAME=	marvosym.doc
 PKGNAME=	tex-${DISTNAME:S/./-/}-2.2a
@@ -8,7 +8,6 @@ MAINTAINER=	minskim@NetBSD.org
 COMMENT=	Documentation for tex-marvosym
 LICENSE=	ofl-v1.1
 
-CONFLICTS+=	teTeX-texmf<=3.0nb13
-
+TEXLIVE_UNVERSIONED=	yes
 .include "../../print/texlive/package.mk"
 .include "../../mk/bsd.pkg.mk"

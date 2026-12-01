@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.12 2026/09/06 11:02:43 markd Exp $
+
+BLAKE2s (kldap-26.08.0.tar.xz) = b4fee2c9adfeb163990441caf817515065dbd94bbfce5ff3d645e5c49fd88e65
+SHA512 (kldap-26.08.0.tar.xz) = 5393de7349415a4bf1b4236e88e40690a9b4b01848404ff47a12edee3973ddf9e9f6a34fe6fba28fc2b9ed42ab0aea4889b2a5f3d865089304396c04759b7e02
+Size (kldap-26.08.0.tar.xz) = 198260 bytes

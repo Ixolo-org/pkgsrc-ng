@@ -1,19 +1,15 @@
-# $NetBSD: Makefile,v 1.8 2016/04/21 13:58:50 jperkin Exp $
-#
+# $NetBSD: Makefile,v 1.14 2025/11/17 11:01:06 wiz Exp $
 
 DISTNAME=	sid-milter-1.0.0
-PKGREVISION=	5
+PKGREVISION=	7
 CATEGORIES=	mail
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=sid-milter/}
 
-MAINTAINER=	pettai@NetBSD.org
-HOMEPAGE=	http://sid-milter.sourceforge.net/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+#HOMEPAGE=	https://sid-milter.sourceforge.net/
 COMMENT=	Open source SPF/SenderID filter software from Sendmail, Inc
 LICENSE=	sendmail-open-source-license
 
-BUILDLINK_API_DEPENDS.libmilter+=	libmilter>=8.13.0
-
-USE_BUILTIN.libmilter=	NO
 USE_TOOLS+=		gm4
 MAKE_ENV+=		M4=${M4:Q}
 PTHREAD_OPTS+=		require

@@ -1,17 +1,17 @@
-# $NetBSD: Makefile,v 1.25 2014/09/08 21:24:45 wiz Exp $
+# $NetBSD: Makefile,v 1.32 2025/08/30 22:45:35 wiz Exp $
 
 DISTNAME=	spca5xx-20060402
 PKGNAME=	spcaview-0.6b
-PKGREVISION=	13
+PKGREVISION=	18
 CATEGORIES=	graphics x11
 MASTER_SITES=	http://mxhaard.free.fr/spca50x/Download/oldrelease/
 
-PATCH_SITES=	http://www.medias.ne.jp/~takam/bsd/
-PATCHFILES= 	spca5xx-bsd-0.6b.patch.gz
+PATCH_SITES=		http://www.medias.ne.jp/~takam/bsd/
+PATCHFILES=		spca5xx-bsd-0.6b.patch.gz
 PATCH_DIST_STRIP=	-p3
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.medias.ne.jp/~takam/bsd/NetBSD.html#spca561
+#HOMEPAGE=	http://www.medias.ne.jp/~takam/bsd/NetBSD.html#spca561
 COMMENT=	USB Cameras based SPCA5xx Utilities
 
 MAKE_JOBS_SAFE=		no

@@ -1,6 +1,6 @@
-# $NetBSD: Makefile,v 1.11 2016/06/12 14:37:37 wiz Exp $
+# $NetBSD: Makefile,v 1.24 2025/08/11 08:44:47 wiz Exp $
 
-DISTNAME=	json-c-0.12.1
+DISTNAME=	json-c-0.18
 CATEGORIES=	textproc
 MASTER_SITES=	https://s3.amazonaws.com/json-c_releases/releases/
 
@@ -9,24 +9,13 @@ HOMEPAGE=	https://github.com/json-c/json-c/wiki
 COMMENT=	JSON library in C
 LICENSE=	mit
 
-MAKE_JOBS_SAFE=	no
-
-GNU_CONFIGURE=	yes
-USE_LIBTOOL=	yes
-USE_TOOLS+=	pkg-config
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_BUILD_TYPE="Release"
+CMAKE_CONFIGURE_ARGS+=	-DDISABLE_WERROR=ON
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_POLICY_VERSION_MINIMUM=3.5
 
 PKGCONFIG_OVERRIDE+=	json-c.pc.in
 
-CONFIGURE_ARGS+=	--disable-oldname-compat
+.include "options.mk"
 
-.include "../../mk/compiler.mk"
-.if !empty(PKGSRC_COMPILER:Mclang)
-CFLAGS+=	-Wno-tautological-compare -Wno-unused-value
-.endif
-
-# gcc < 4.2 does not have -Wno-error= option.
-.if !empty(CC_VERSION:Mgcc-3*) || !empty(CC_VERSION:Mgcc-4.[01]*)
-BUILDLINK_TRANSFORM+=	rm:-Werror rm:-Wno-error=deprecated-declarations
-.endif
-
+.include "../../devel/cmake/build.mk"
 .include "../../mk/bsd.pkg.mk"

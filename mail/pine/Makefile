@@ -1,21 +1,25 @@
-# $NetBSD: Makefile,v 1.134 2016/03/05 11:28:50 jperkin Exp $
+# $NetBSD: Makefile,v 1.145 2026/02/10 02:14:16 gutteridge Exp $
 
 DISTNAME=	pine4.64
 PKGNAME=	pine-4.64
-PKGREVISION=	13
+PKGREVISION=	17
 CATEGORIES=	mail news
-MASTER_SITES=	ftp://ftp.cac.washington.edu/pine/ \
-		ftp://ftp.fu-berlin.de/unix/mail/pine/
+#MASTER_SITES=	ftp://ftp.cac.washington.edu/pine/
+MASTER_SITES+=	ftp://ftp.fu-berlin.de/unix/mail/pine/
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.washington.edu/pine/
+#HOMEPAGE=	http://www.washington.edu/pine/
 COMMENT=	Program for Internet News and E-mail
 LICENSE=	pine-license
 
-CONF_FILES=    ${PREFIX}/share/examples/pine/pine.conf ${PKG_SYSCONFDIR}/pine.conf
+CONF_FILES=	${PREFIX}/share/examples/pine/pine.conf ${PKG_SYSCONFDIR}/pine.conf
 
 .include "../../mk/compiler.mk"
+.if !empty(CC_VERSION:Mgcc-14.*) || !empty(CC_VERSION:Mgcc-15.*)
+CFLAGS+=	-Wno-error=implicit-function-declaration
+CFLAGS+=	-Wno-error=implicit-int
+.endif
 
 .if ${OPSYS} == "SunOS"
 BUILDNAME=	so5
@@ -28,7 +32,7 @@ BUILDNAME=	osx
 BUILDFILE=	osx
 LIBS+=		-lcurses
 .elif ${OPSYS} == "IRIX"
-.  if ${OS_VERSION} >= 6.5
+.  if ${OPSYS_VERSION} >= 060500
 BUILDNAME=	sg6
 .  else
 BUILDNAME=	sgi
@@ -41,12 +45,18 @@ BUILDFILE=	neb
 
 BUILDLINK_TRANSFORM.OpenBSD+=	rm:-lcrypt
 
+# filter.c: In function 'html_entity_collector':
+# filter.c:5570:5: error: array subscript has type 'char' [-Werror=char-subscripts]
+#   buf[len++] = ch;
+# Maybe fix this later.
+BUILDLINK_TRANSFORM+=	rm:-Werror=char-subscripts
+
 .if !empty(CC_VERSION:Mgcc-*)
 UNLIMIT_RESOURCES+=	datasize
 .endif
 
 PKG_OPTIONS_VAR=	PKG_OPTIONS.pine
-PKG_SUPPORTED_OPTIONS=	ldap fancythreads pinepwd
+PKG_SUPPORTED_OPTIONS=	ldap pinepwd
 PKG_SUGGESTED_OPTIONS=	pinepwd
 
 .include "../../mk/bsd.options.mk"
@@ -55,12 +65,6 @@ PKG_SUGGESTED_OPTIONS=	pinepwd
 .  include "../../databases/openldap-client/buildlink3.mk"
 PINE_LDAPCFLAGS=	LDAPCFLAGS="-DENABLE_LDAP"
 PINE_LDAPLIBS=		LDAPLIBS="-lldap -llber"
-.endif
-
-.if !empty(PKG_OPTIONS:Mfancythreads)
-PATCH_SITES+=		http://staff.washington.edu/chappa/pine/patches/pine4.64/
-PATCHFILES+=		fancy.patch.gz
-PATCH_DIST_STRIP=	-p1
 .endif
 
 .if !empty(PKG_OPTIONS:Mpinepwd)

@@ -1,8 +1,11 @@
-$NetBSD: distinfo,v 1.23 2016/04/07 20:28:19 prlw1 Exp $
+$NetBSD: distinfo,v 1.62 2026/05/18 05:51:43 wiz Exp $
 
-SHA1 (gobject-introspection-1.48.0.tar.xz) = fb8e1550116825edf5ab4c87875cb979bbedee9d
-RMD160 (gobject-introspection-1.48.0.tar.xz) = 622ac599408548aad2e850f18631cf595145051f
-SHA512 (gobject-introspection-1.48.0.tar.xz) = 62b23fd94e19fd7f1557c8bdd045b4ec19b9a39c55ec4b4a75b817fc97f936c6fdbf89fa3ad09ffa707afb542b1c644b718ccaaefe194f681ad40c08d5c53975
-Size (gobject-introspection-1.48.0.tar.xz) = 1371308 bytes
-SHA1 (patch-aa) = 562071f5524de4c50571cb0c4625dcf3c933bac5
-SHA1 (patch-ac) = 52174e01aa90a5cf75cfe2f255826c1e46f8e183
+BLAKE2s (gobject-introspection-1.86.0.tar.xz) = ce6be0ff2c9de0dcb08acb656f6d83a3c6091147f246a564b82cc49bea98774b
+SHA512 (gobject-introspection-1.86.0.tar.xz) = a9d2edbe1cea710e10ef1ea8059a45cf5689bace43b5d2a6861809e863a6de7114b4763db8df3916ad6202c9967f48f7997acd0810a86e5e88dea7e0be88b585
+Size (gobject-introspection-1.86.0.tar.xz) = 1083172 bytes
+SHA1 (patch-girepository_gitypelib.c) = b5fa0fe0fc22a5dfb2b2916dfbb87e16fc732640
+SHA1 (patch-giscanner_ast.py) = 76ac2965000833cc6b8d1f37fb997706557d8c5e
+SHA1 (patch-giscanner_ccompiler.py) = f2bf40307a9ed5847f760612f985acdb1d413472
+SHA1 (patch-tools_compiler.c) = 799d5a086338e08378b8b249e6808e8b1a8101dc
+SHA1 (patch-tools_generate.c) = 3fa74dd0e2c7658768a4278b984be38bff729d94
+SHA1 (patch-tools_meson.build) = 775fff212ccbd964352c25e1d94469ab8db318ec

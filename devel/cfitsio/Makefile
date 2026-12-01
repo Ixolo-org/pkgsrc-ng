@@ -1,43 +1,34 @@
-# $NetBSD: Makefile,v 1.31 2016/06/19 07:40:17 markd Exp $
+# $NetBSD: Makefile,v 1.62 2026/05/14 16:40:38 ryoon Exp $
 
-DISTNAME=	cfitsio3390
-PKGNAME=	${DISTNAME:S/o3/o-3./}
+DISTNAME=	cfitsio-4.6.3
 PKGREVISION=	1
 CATEGORIES=	devel
-MASTER_SITES=	http://heasarc.gsfc.nasa.gov/FTP/software/fitsio/c/
+MASTER_SITES=	https://heasarc.gsfc.nasa.gov/FTP/software/fitsio/c/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://heasarc.gsfc.nasa.gov/docs/software/fitsio/fitsio.html
+HOMEPAGE=	https://heasarc.gsfc.nasa.gov/docs/software/fitsio/fitsio.html
 COMMENT=	FITS (flexible image transport system) file input and output
 # similar; no copyright claim.
 LICENSE=	isc
 
-WRKSRC=		${WRKDIR}/${PKGNAME_NOREV:C/-.*//}
-GNU_CONFIGURE=	YES
-USE_LANGUAGES=	c # fortran
-USE_LIBTOOL=	YES
-
-MAKE_JOBS_SAFE=	NO
-
+USE_LANGUAGES=		c
+USE_LIBTOOL=		yes
+GNU_CONFIGURE=		yes
+CONFIGURE_ARGS+=	--with-bzip2
+CONFIGURE_ARGS+=	--without-fortran
+# Does not detect pkgsrc zlib correctly.
+CONFIGURE_ARGS+=	--without-zlib-check
 PKGCONFIG_OVERRIDE+=	cfitsio.pc.in
-
-BUILD_TARGET=	all testprog
 
 INSTALLATION_DIRS=	include lib lib/pkgconfig share/doc/cfitsio
 
-CFITSIO_DOCS=	cfitsio.pdf cfitsio.doc cfortran.doc fitsio.pdf fitsio.doc \
-		fpackguide.pdf quick.pdf
-
-post-build:
-	cd ${WRKSRC}; \
-	./testprog > /dev/null; \
-	${CMP} testprog.fit testprog.std
-
-pre-install:
-	rm ${WRKSRC}/testprog
+CFITSIO_DOCS=	cfitsio.pdf fitsio.pdf fpackguide.pdf quick.pdf
 
 post-install:
-	cd ${WRKSRC}/docs; \
+	cd ${WRKSRC}/docs && \
 	${INSTALL_DATA} ${CFITSIO_DOCS} ${DESTDIR}${PREFIX}/share/doc/cfitsio
 
+.include "../../archivers/bzip2/buildlink3.mk"
+.include "../../devel/zlib/buildlink3.mk"
+.include "../../www/curl/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

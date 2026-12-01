@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.3 2016/04/13 14:18:23 wen Exp $
+$NetBSD: distinfo,v 1.10 2025/01/02 21:28:05 mef Exp $
 
-SHA1 (R/markdown_0.7.7.tar.gz) = a85774ddc0871392187218871a9b591b9636b679
-RMD160 (R/markdown_0.7.7.tar.gz) = eb194e88e39d52f5aaeb75fd5c91106622192573
-SHA512 (R/markdown_0.7.7.tar.gz) = 81d6c77da02b62b1b719cd66238e368d6a0ffb0178348bbc6d0dc7bf98cdcbc34b99298d740348b78fcadff3fe7f85eb0701b7a6c574f502b5fc2ac75db6870b
-Size (R/markdown_0.7.7.tar.gz) = 79427 bytes
+BLAKE2s (R/markdown_1.13.tar.gz) = 60f4f98dd6675bbdb18018d14355b311e9ed53edb3e73ac80a5801030348202a
+SHA512 (R/markdown_1.13.tar.gz) = 157ae50b320552792d65b595da2fc61f94c6c16aefcf68c3f6da6e0b1a4470aaedc2916cbf6758144d6373e6873feb2a923b0036b9c32e9dfb8e4f9e43b3c8c6
+Size (R/markdown_1.13.tar.gz) = 39609 bytes

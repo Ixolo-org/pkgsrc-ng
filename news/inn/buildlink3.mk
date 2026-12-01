@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.6 2009/03/20 19:25:13 joerg Exp $
+# $NetBSD: buildlink3.mk,v 1.8 2023/08/14 05:25:04 wiz Exp $
 
 BUILDLINK_TREE+=	inn
 
@@ -6,6 +6,7 @@ BUILDLINK_TREE+=	inn
 INN_BUILDLINK3_MK:=
 
 BUILDLINK_API_DEPENDS.inn+=	inn>=2.3.4
+BUILDLINK_ABI_DEPENDS.inn?=	inn>=2.7.1nb2
 BUILDLINK_PKGSRCDIR.inn?=	../../news/inn
 .endif # INN_BUILDLINK3_MK
 

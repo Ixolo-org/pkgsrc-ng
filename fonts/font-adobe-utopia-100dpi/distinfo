@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2015/11/03 20:44:31 agc Exp $
+$NetBSD: distinfo,v 1.8 2023/02/28 06:50:02 wiz Exp $
 
-SHA1 (font-adobe-utopia-100dpi-1.0.4.tar.bz2) = 9e80cf5bbd5522a5cfad2a9f8f8fce86de0f0226
-RMD160 (font-adobe-utopia-100dpi-1.0.4.tar.bz2) = a8b02df07a2b080de8a2671535e3805cef8b540f
-SHA512 (font-adobe-utopia-100dpi-1.0.4.tar.bz2) = fecb9a9bde99a82787d12779ea579c8696dcce168acd74b478a879ae24d421d5978d5f69da651e8ff3b25dca355960aaa19f69f2bf61e540464887e546a7b94b
-Size (font-adobe-utopia-100dpi-1.0.4.tar.bz2) = 353852 bytes
+BLAKE2s (font-adobe-utopia-100dpi-1.0.5.tar.xz) = 91a29059607665f8e095a4821f19cb4b5e55051c5c6ef0f6e0e0c4ff01123474
+SHA512 (font-adobe-utopia-100dpi-1.0.5.tar.xz) = 9685d66de107ab3142aa9322bbded20f4f538d7bcd8c97bfb4db8eb1fc440724b0c7574ee8b4b5e96c81044c8ee4da175dd638f03dc3e1e650200fdf7b8a169b
+Size (font-adobe-utopia-100dpi-1.0.5.tar.xz) = 292184 bytes

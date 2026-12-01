@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.3 2026/04/04 23:45:27 markd Exp $
+
+BLAKE2s (pdfjam.doc.r78584.tar.xz) = 32ac9ed1552685955d3e0be5351333ba437d9bf0961d8c005a482cac45826c6d
+SHA512 (pdfjam.doc.r78584.tar.xz) = e18ba5424469757c5de8d22366cc53a29aecfb353af340bc8b69f1211239dece94a43b84a1f324bdac7212677f1ff408fe4f5eb056ddb8e162ba7b63167cc342
+Size (pdfjam.doc.r78584.tar.xz) = 239664 bytes

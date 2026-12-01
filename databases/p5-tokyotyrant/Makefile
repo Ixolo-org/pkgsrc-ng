@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.30 2016/07/10 10:12:22 rillig Exp $
-#
+# $NetBSD: Makefile,v 1.42 2026/07/16 19:01:47 wiz Exp $
 
 DISTNAME=	tokyotyrant-perl-1.16
 PKGNAME=	p5-${DISTNAME:S/-perl-/-/}
-PKGREVISION=	9
+PKGREVISION=	19
 CATEGORIES=	databases perl5
-MASTER_SITES=	${HOMEPAGE:S/perldoc/perlpkg/}
+#MASTER_SITES=	${HOMEPAGE:S/perldoc/perlpkg/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://fallabs.com/tokyotyrant/perldoc/
+HOMEPAGE=	https://dbmx.net/tokyotyrant/perldoc/
 COMMENT=	Pure Perl Interface of Tokyo Tyrant
 LICENSE=	gnu-lgpl-v2.1
 

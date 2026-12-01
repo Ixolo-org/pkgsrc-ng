@@ -1,9 +1,10 @@
-# $NetBSD: Makefile,v 1.49 2015/08/26 11:31:02 leot Exp $
+# $NetBSD: Makefile,v 1.65 2026/09/02 19:04:40 wiz Exp $
 
-DISTNAME=	xfe-1.40
-PKGREVISION=	2
+DISTNAME=	xfe-2.1.6
+PKGREVISION=	1
 CATEGORIES=	sysutils
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=xfe/}
+EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	http://roland65.free.fr/xfe/
@@ -12,21 +13,30 @@ LICENSE=	gnu-gpl-v2
 
 USE_LANGUAGES=		c c++
 USE_PKGLOCALEDIR=	yes
-USE_TOOLS+=		gmake intltool msgfmt
+USE_TOOLS+=		pkg-config gmake
+USE_TOOLS+=		intltool msgfmt msgmerge xgettext
 GNU_CONFIGURE=		yes
 
 LDFLAGS.DragonFly=	-lXft -lX11
 PTHREAD_AUTO_VARS=	yes
 
+ICON_THEMES=		yes
+
 SUBST_CLASSES+=		conf
-SUBST_STAGE.conf=	post-patch
-SUBST_FILES.conf=	src/XFileExplorer.cpp
+SUBST_STAGE.conf=	pre-configure
+SUBST_FILES.conf=	src/foxhacks.cpp src/help.h src/XFileExplorer.cpp
 SUBST_SED.conf=		-e "s|/usr/local|${PREFIX}|"
 SUBST_MESSAGE.conf=	Fixing hardcoded path.
 
-.include "../../converters/libiconv/buildlink3.mk"
-.include "../../devel/gettext-lib/buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
+.include "../../graphics/hicolor-icon-theme/buildlink3.mk"
+.include "../../converters/libiconv/buildlink3.mk"
+.include "../../devel/gettext-tools/msgfmt-desktop.mk"
+.include "../../devel/gettext-lib/buildlink3.mk"
+.include "../../graphics/freetype2/buildlink3.mk"
+.include "../../security/polkit/buildlink3.mk"
 .include "../../x11/fox/buildlink3.mk"
+.include "../../x11/libxcb/buildlink3.mk"
+.include "../../x11/xcb-util/buildlink3.mk"
 .include "../../mk/pthread.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,20 +1,22 @@
-# $NetBSD: Makefile,v 1.11 2016/05/17 13:47:17 leot Exp $
-#
+# $NetBSD: Makefile,v 1.66 2026/09/02 19:00:48 wiz Exp $
 
-DISTNAME=	glyr-1.0.9
+DISTNAME=	glyr-1.0.10
+PKGREVISION=	49
 CATEGORIES=	audio
 MASTER_SITES=	${MASTER_SITE_GITHUB:=sahib/}
 
-MAINTAINER=	rodent@NetBSD.org
+MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	https://github.com/sahib/glyr/
 COMMENT=	Music related metadata search engine with CLI and C API
-LICENSE=	gnu-gpl-v3
+LICENSE=	gnu-lgpl-v3
 
 USE_TOOLS+=	pkg-config
-USE_CMAKE=	yes
+
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_POLICY_VERSION_MINIMUM=3.5
 
 PKGCONFIG_OVERRIDE+=	libglyr.pc.in
 
+.include "../../devel/cmake/build.mk"
 .include "../../devel/libgetopt/buildlink3.mk"
 .include "../../devel/libexecinfo/buildlink3.mk"
 .include "../../databases/sqlite3/buildlink3.mk"

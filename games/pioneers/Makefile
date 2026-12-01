@@ -1,31 +1,30 @@
-# $NetBSD: Makefile,v 1.51 2016/08/03 10:22:47 adam Exp $
-#
+# $NetBSD: Makefile,v 1.101 2026/09/02 19:02:20 wiz Exp $
 
-DISTNAME=	pioneers-0.11.3
-PKGREVISION=	34
+DISTNAME=	pioneers-15.6
+PKGREVISION=	25
 CATEGORIES=	games gnome
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=pio/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://pio.sourceforge.net/
+HOMEPAGE=	https://pio.sourceforge.net/
 COMMENT=	GNOME version of the Settlers of Catan board game
+LICENSE=	gnu-gpl-v2
 
 GNU_CONFIGURE=		YES
-USE_TOOLS+=		gmake pkg-config msgfmt
+USE_TOOLS+=		gmake pkg-config msgfmt intltool
 USE_LIBTOOL=		YES
 USE_PKGLOCALEDIR=	YES
 
-BUILDLINK_DEPMETHOD.librsvg=	build	# generates icons
+BUILDLINK_TRANSFORM.SunOS+=	rm:-Wl,--as-needed
 
 SUBST_CLASSES+=		paths
-SUBST_STAGE.paths=	post-patch
+SUBST_STAGE.paths=	pre-configure
 SUBST_MESSAGE.paths=	Fixing hardcoded paths.
 SUBST_FILES.paths=	docs/*.6
 SUBST_SED.paths=	-e s,/usr/share/,${PREFIX}/share/,
 
-.include "../../devel/libgnome/buildlink3.mk"
-.include "../../graphics/librsvg/buildlink3.mk"
-.include "../../mk/omf-scrollkeeper.mk"
-.include "../../x11/gtk2/buildlink3.mk"
-.include "../../sysutils/desktop-file-utils/desktopdb.mk"
+.include "../../devel/glib2/buildlink3.mk"
+.include "../../graphics/hicolor-icon-theme/buildlink3.mk"
+.include "../../sysutils/libnotify/buildlink3.mk"
+.include "../../x11/gtk3/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

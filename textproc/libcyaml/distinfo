@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2026/09/09 04:15:11 charlotte Exp $
+
+BLAKE2s (libcyaml-1.4.2.tar.gz) = ee1450553d3a3e610cd445ac6378c864854bf6085506b24e949bc73bd6ccdeb1
+SHA512 (libcyaml-1.4.2.tar.gz) = 4b78ba28b47c811d0d15e9e23425eac417d72346359678710115a30f9e75cc6f9c98521849eadf6e6f3a96c5b8d5c1ae976be706887d2961531555e90d35e7cb
+Size (libcyaml-1.4.2.tar.gz) = 87056 bytes

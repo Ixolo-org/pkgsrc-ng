@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2023/06/21 14:18:34 schmonz Exp $
+
+BLAKE2s (cvs-for-gits-20230621.tar.gz) = 8e00085014c1f485a4e89ac5aea495fb69f5afaa766d045f8912b978079fd8e3
+SHA512 (cvs-for-gits-20230621.tar.gz) = 3703beb8d5d4062d5d8eaad90695ba72547f66e4b28e88e2cd6cece4fb9103289918e012a6fde2210900a40d6c5fe45bed1644aa323321720f263bdf37b37ea6
+Size (cvs-for-gits-20230621.tar.gz) = 2567 bytes

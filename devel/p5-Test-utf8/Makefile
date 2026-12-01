@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.3 2016/06/08 19:23:42 wiz Exp $
+# $NetBSD: Makefile,v 1.16 2026/07/16 19:03:39 wiz Exp $
 #
 
-DISTNAME=		Test-utf8-1.01
+DISTNAME=		Test-utf8-1.03
 PKGNAME=		p5-${DISTNAME}
 PKGREVISION=		2
 CATEGORIES=		devel perl5
 MASTER_SITES=		${MASTER_SITE_PERL_CPAN:=Test/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://search.cpan.org/dist/Test-utf8/
+HOMEPAGE=		https://metacpan.org/release/Test-utf8
 COMMENT=		Handy UTF-8 tests
 LICENSE=		${PERL5_LICENSE}
 

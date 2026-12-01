@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2026/08/02 20:26:26 js Exp $
+
+BLAKE2s (gemtext2html/v1.2.tar.gz) = ab593115f1375fd42be5bf41cb0d25388c60b0cfb95736cac91ac4cce3dd0db0
+SHA512 (gemtext2html/v1.2.tar.gz) = 6ddbcd8eb4414b02564d9f2a73aa7421751b0a6e779e51e483d638d0de827f73a067c04f702a29351abbdf7439b3f8fb55477661f3793e0c0856f96c9f16cb99
+Size (gemtext2html/v1.2.tar.gz) = 67455 bytes

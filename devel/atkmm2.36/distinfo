@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2026/06/23 09:59:58 wiz Exp $
+
+BLAKE2s (atkmm-2.36.4.tar.xz) = 6e300e6cfdedc5c5f40c77fe4e767e6ee1674cf517ca29cc96b8d96535048f38
+SHA512 (atkmm-2.36.4.tar.xz) = 268a16bae365427c13ae5f318c0913782ddfdd705dd577407424f2b08a2454acc9a6435c67abcd1eef3986c7ca0e23936c78179269fd844dde402c69d2c95976
+Size (atkmm-2.36.4.tar.xz) = 753684 bytes

@@ -1,4 +1,4 @@
-$NetBSD: patch-ae,v 1.9 2015/08/27 23:53:24 khorben Exp $
+$NetBSD: patch-ae,v 1.13 2026/08/27 09:39:59 wiz Exp $
 
 # Conform to autoconf's standard variable usage, making it easier
 # to install on pkgsrc platforms
@@ -8,10 +8,27 @@ $NetBSD: patch-ae,v 1.9 2015/08/27 23:53:24 khorben Exp $
 # still needs to handle the buildlink path for libusb-1.0 :(
 # schnoebe -- Fri May 24 14:55:57 CDT 2013
 
---- Makefile.am.orig	2015-06-07 19:25:33.000000000 +0000
+--- Makefile.am.orig	2019-12-10 05:00:36.000000000 +0000
 +++ Makefile.am
-@@ -105,22 +105,22 @@ libhpip_la_SOURCES = ip/xconvolve.c ip/x
+@@ -8,7 +8,7 @@ hplipdir = $(datadir)/hplip
+ CXXFLAGS+= -DCONFDIR=\"$(hplip_confdir)\"
  
+ hplipdir = $(datadir)/hplip
+-apparmordir = /etc/apparmor.d
++apparmordir = $(sysconfdir)/apparmor.d
+ docdir = $(hpdocdir)
+ htmldir = $(hphtmldir)
+ doc_DATA = COPYING copyright prnt/hpijs/README_LIBJPG
+@@ -110,6 +110,7 @@ libhpmud_la_CFLAGS  += -I/usr/include/libusb-1.0
+ else
+ libhpmud_la_SOURCES += io/hpmud/musb.c 
+ libhpmud_la_CFLAGS  += -I/usr/include/libusb-1.0
++libhpmud_la_CFLAGS  += -I$(prefix)/include/libusb-1.0
+ libhpmud_la_LDFLAGS += -lusb-1.0
+ endif
+ 
+@@ -131,12 +132,12 @@ libhpip_la_SOURCES = ip/xconvolve.c ip/xfax.c ip/xgray
+ 	ip/hpip.h ip/ipdefs.h ip/xform.h ip/xjpg_dct.h ip/xjpg_huf.h ip/xjpg_mrk.h
  
  #hpmud rules data dir
 -rulessystemdir=/usr/lib/systemd/system
@@ -19,13 +36,15 @@ $NetBSD: patch-ae,v 1.9 2015/08/27 23:53:24 khorben Exp $
  dist_rulessystem_DATA =data/rules/hplip-printer@.service
  
  # hpmud.rules
+ if !HPLIP_CLASS_DRIVER
 -rulesdir = /etc/udev/rules.d
 +rulesdir = $(sysconfdir)/udev/rules.d
  if UDEV_SYSFS_RULES
  dist_rules_DATA = data/rules/56-hpmud_sysfs.rules
  else
- dist_rules_DATA = data/rules/56-hpmud.rules
+@@ -144,11 +145,11 @@ endif #HPLIP_CLASS_DRIVER
  endif
+ endif #HPLIP_CLASS_DRIVER
  
 -halpredir = /usr/share/hal/fdi/preprobe/10osvendor
 +halpredir = $(datadir)/hal/fdi/preprobe/10osvendor
@@ -36,9 +55,9 @@ $NetBSD: patch-ae,v 1.9 2015/08/27 23:53:24 khorben Exp $
 +hplip_confdir = $(sysconfdir)/hp
  hplip_conf_DATA = hplip.conf
  
- #pstotiff filter
-@@ -128,7 +128,7 @@ pstotiffdir = $(cupsfilterdir)
- pstotiff_SCRIPTS = fax/filters/pstotiff
+ if !HPLIP_CLASS_DRIVER
+@@ -158,7 +159,7 @@ endif #HPLIP_CLASS_DRIVER
+ endif #HPLIP_CLASS_DRIVER
  
  # hplip.state
 -hplip_statedir = /var/lib/hp
@@ -46,8 +65,30 @@ $NetBSD: patch-ae,v 1.9 2015/08/27 23:53:24 khorben Exp $
  dist_hplip_state_DATA =
  
  if FULL_BUILD
-@@ -359,9 +359,9 @@ endif
+@@ -233,11 +234,11 @@ if APPARMOR_BUILD
+ if !HPLIP_CLASS_DRIVER
+ # AppArmor Changes
+ if APPARMOR_BUILD
+-apparmor_profiledir = /etc/apparmor.d
++apparmor_profiledir = $(sysconfdir)/apparmor.d
+ apparmor_profile_DATA = apparmor/usr.share.hplip
+ dist_apparmor_profile_DATA = apparmor/usr.share.hplip
  
+-apparmor_abstractiondir = /etc/apparmor.d/abstractions
++apparmor_abstractiondir = $(sysconfdir)/apparmor.d/abstractions
+ apparmor_abstraction_DATA = apparmor/abstractions/hplip
+ dist_apparmor_abstraction_DATA = apparmor/abstractions/hplip
+ 
+@@ -363,6 +364,7 @@ hpmudext_la_CFLAGS +=-I/usr/include/libusb-1.0 
+ 
+ if !LIBUSB01_BUILD
+ hpmudext_la_CFLAGS +=-I/usr/include/libusb-1.0 
++hpmudext_la_CFLAGS +=-I$(prefix)/include/libusb-1.0 
+ endif
+ endif #!HPLIP_CLASS_DRIVER
+ # ui (qt3)
+@@ -448,9 +450,9 @@ if POLICYKIT_INSTALL
+ endif #HPLIP_CLASS_DRIVER
  # PolicyKit
  if POLICYKIT_INSTALL
 -policykit_dbus_etcdir = /etc/dbus-1/system.d
@@ -58,8 +99,30 @@ $NetBSD: patch-ae,v 1.9 2015/08/27 23:53:24 khorben Exp $
  dist_policykit_dbus_share_DATA = data/policykit/com.hp.hplip.service
  policykit_policydir = $(policykit_dir)
  dist_policykit_policy_DATA = data/policykit/com.hp.hplip.policy
-@@ -541,13 +541,13 @@ install-data-hook:
+@@ -594,7 +596,7 @@ hpcups_CXXFLAGS = $(APDK_ENDIAN_FLAG) $(DBUS_CFLAGS)
+ 	prnt/hpcups/ImageProcessor.h
+ 
+ hpcups_CXXFLAGS = $(APDK_ENDIAN_FLAG) $(DBUS_CFLAGS)
+-hpcups_LDADD = -L./prnt/hpcups/ -ljpeg -ldl -lImageProcessor -lcups -lcupsimage -lz $(DBUS_LIBS)
++hpcups_LDADD = -L./prnt/hpcups/ -ljpeg -ldl -lcups -lcupsimage -lz $(DBUS_LIBS)
+ #else
+ #hpcupsdir = $(cupsfilterdir)
+ #hpcups_PROGRAMS = hpcups
+@@ -684,26 +686,16 @@ if HPLIP_BUILD
+ 
+ install-data-hook:
  if HPLIP_BUILD
+-	if [ \( "$(UNAME)" = "x86_64" -a  -d "$(libdir)/" \) ]; then \
+-		cp prnt/hpcups/libImageProcessor-x86_64.so $(libdir)/ ; \
+-		chmod 775 $(libdir)/libImageProcessor-x86_64.so ; \
+-		ln -sf $(libdir)/libImageProcessor-x86_64.so $(libdir)/libImageProcessor.so ; \
+-	fi; \
+-	if [ \( \( "$(UNAME)" = "i686" -o "$(UNAME)" = "i386" \) -a -d "$(libdir)/" \) ]; then \
+-		cp prnt/hpcups/libImageProcessor-x86_32.so $(libdir)/ ; \
+-		chmod 775 $(libdir)/libImageProcessor-x86_32.so ; \
+-		ln -sf $(libdir)/libImageProcessor-x86_32.so $(libdir)/libImageProcessor.so ; \
+-	fi
+ if !HPLIP_CLASS_DRIVER
  #	   If scanner build, add hpaio entry to sane dll.conf.
  	if [ "$(scan_build)" = "yes" ]; then \
 -	   $(mkinstalldirs) $(DESTDIR)/etc/sane.d; \
@@ -75,6 +138,6 @@ $NetBSD: patch-ae,v 1.9 2015/08/27 23:53:24 khorben Exp $
 +	   if ! grep ^hpaio $(DESTDIR)$(sysconfdir)/sane.d/dll.conf >/dev/null 2>/dev/null ; then \
 +		  echo "Adding hpaio entry to $(sysconfdir)/sane.d/dll.conf." ; \
 +		  echo hpaio >>$(DESTDIR)$(sysconfdir)/sane.d/dll.conf ; \
- 	   fi \
- 	fi
- if FULL_BUILD
+ 	   fi; \
+  	   if [ \( "$(UNAME)" = "x86_64" -a  -d "$(libdir)/x86_64-linux-gnu/sane" \) ]; then \
+ 	  	ln -sf $(libdir)/sane/libsane-hpaio.so $(libdir)/x86_64-linux-gnu/sane/ ; \

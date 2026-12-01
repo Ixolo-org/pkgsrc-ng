@@ -1,18 +1,19 @@
-# $NetBSD: Makefile,v 1.2 2016/06/01 12:30:45 wiz Exp $
+# $NetBSD: Makefile,v 1.22 2025/04/12 09:54:04 adam Exp $
 
-DISTNAME=	construct-2.5.2
+DISTNAME=	construct-2.10.70
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
+PKGREVISION=	1
 CATEGORIES=	devel python
 MASTER_SITES=	${MASTER_SITE_PYPI:=c/construct/}
 
-MAINTAINER=	eric@cirr.com
-HOMEPAGE=	http://pypi.python.org/pypi/construct
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://construct.readthedocs.io/
 COMMENT=	Powerful declarative parser for binary data
 LICENSE=	mit
 
-DEPENDS+=	${PYPKGPREFIX}-six-[0-9]*:../../lang/py-six
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
 
-USE_LANGUAGES=	c
+USE_LANGUAGES=	# none
 
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

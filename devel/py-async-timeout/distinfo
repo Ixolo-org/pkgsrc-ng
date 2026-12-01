@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.13 2024/11/25 11:32:06 adam Exp $
+
+BLAKE2s (async_timeout-5.0.1.tar.gz) = fbc459eb474bac0459e5e911552f7721fa9d8973de118ecaef2395f41bc99d88
+SHA512 (async_timeout-5.0.1.tar.gz) = cf82de33bf4e092e8b092d9fdd18260ee708383940f3bb198bbad9ee137aa7573e511aaf2bc29f6c19c341c8e66abb6b8c4d5c0c20ca2e6fa0e12b25c2aef1a8
+Size (async_timeout-5.0.1.tar.gz) = 9274 bytes

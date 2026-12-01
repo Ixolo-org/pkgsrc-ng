@@ -1,7 +1,7 @@
-$NetBSD: distinfo,v 1.7 2016/08/24 10:51:53 wiz Exp $
+$NetBSD: distinfo,v 1.18 2022/10/06 10:50:52 gdt Exp $
 
-SHA1 (lablgtk-2.18.5.tar.gz) = 8e0a64ba9c194a8affb03856a6acf6fcd06ad1e4
-RMD160 (lablgtk-2.18.5.tar.gz) = c9dcdff500a67b02b32ac8d2d965bd1bde6eaba3
-SHA512 (lablgtk-2.18.5.tar.gz) = 7b6ba1a4dfa82cc3bbc502082ff4fccc23cc06ee4f30d01a2e423f3f99e945a4befe450d230b5aa19c5b810e9f46f2838655099d49da2db7c8a2e52eac213024
-Size (lablgtk-2.18.5.tar.gz) = 808005 bytes
-SHA1 (patch-src_Makefile) = a24fafdbc273863e110d4becb79f849053ec9a9c
+BLAKE2s (lablgtk-2.18.13.tar.gz) = fafdb6059bfc8674ab6a0ce1738e195808a894aec1a8840d1ba1eac48e1bbd5a
+SHA512 (lablgtk-2.18.13.tar.gz) = 41deafbf8bbb9d15950d74a053e21c65aa0d2d4044a41d048f197e744a82ebbe159d43f67092fa19a8385bf0f7da0250ef2f0a532a0810e88f695d6f1fef4c48
+Size (lablgtk-2.18.13.tar.gz) = 1073083 bytes
+SHA1 (patch-configure) = ddf2a69ae3379ae656f905f573f748b3f6d66195
+SHA1 (patch-src_Makefile) = 43fc5f0cf747e588da8c39a0a55dfd09f710913a

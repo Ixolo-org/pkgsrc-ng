@@ -1,15 +1,20 @@
-# $NetBSD: Makefile,v 1.5 2016/04/09 08:30:36 wen Exp $
+# $NetBSD: Makefile,v 1.16 2026/09/15 10:06:25 wiz Exp $
 
-CATEGORIES=	math
-MASTER_SITES=	${MASTER_SITE_R_CRAN:=contrib/}
+R_PKGNAME=	plyr
+R_PKGVER=	1.8.9
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	${R_HOMEPAGE_BASE}/plyr/
 COMMENT=	Tools for splitting, applying and combining data
 LICENSE=	mit
 
-R_PKGNAME=	plyr
-R_PKGVER=	1.8.3
+# !pdfTeX error: pdflatex (file tctt0900): Font tctt0900 at 600 not found
+TEST_DEPENDS+=	R-abind-[0-9]*:../../math/R-abind
+TEST_DEPENDS+=	R-covr-[0-9]*:../../devel/R-covr
+TEST_DEPENDS+=	R-doParallel-[0-9]*:../../parallel/R-doParallel
+TEST_DEPENDS+=	R-foreach-[0-9]*:../../devel/R-foreach
+TEST_DEPENDS+=	R-iterators-[0-9]*:../../devel/R-iterators
+TEST_DEPENDS+=	R-itertools-[0-9]*:../../math/R-itertools
+TEST_DEPENDS+=	R-testthat-[0-9]*:../../devel/R-testthat
 
 USE_LANGUAGES+=	c c++
 

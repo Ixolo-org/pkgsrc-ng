@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2016/06/13 07:51:52 wen Exp $
+$NetBSD: distinfo,v 1.14 2025/11/11 13:36:58 taca Exp $
 
-SHA1 (pear/DB-1.9.2.tgz) = f57bd4fdacee9f273b4330864dd78dfca2c2b77c
-RMD160 (pear/DB-1.9.2.tgz) = c83114d8d0a44200ffa12c70e525f78e7da0e3b9
-SHA512 (pear/DB-1.9.2.tgz) = 126bbbb847a24c20731f1e5f4a549e9d7e0651a760f10c49cfc7550f80dd8b05f3560bc80110bcaab9e79dcbb714c6113948f14a727f7f4087a23178b3db0afa
-Size (pear/DB-1.9.2.tgz) = 133795 bytes
+BLAKE2s (pear/DB-1.12.3.tgz) = 1f1297da1daea897bf8a29c86f0b227d563678fffc0355d368edf720b5306199
+SHA512 (pear/DB-1.12.3.tgz) = 1b906512ed10648fd9bd03428162167b023bb8a80e6b869425dfccca38fa2e09b150b274bc9c70b7808c18042603789a484d0e02d997012eca710e75f33fafab
+Size (pear/DB-1.12.3.tgz) = 141013 bytes

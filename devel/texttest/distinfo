@@ -1,0 +1,6 @@
+$NetBSD: distinfo,v 1.19 2025/09/26 14:47:14 schmonz Exp $
+
+BLAKE2s (texttest-4.4.5.tar.gz) = d6a33c829a09292f0952d73d36c322bb2e86e75371f0baf0648c9111e68d9ed2
+SHA512 (texttest-4.4.5.tar.gz) = cfbc0b97b2c1cc4b24a6ae1e72e07d497888cac2400e99b592271cc1703b2b449c09b7988d93fd4583065c512db8b3cfb19e82121af43f713755c31cc5e71acb
+Size (texttest-4.4.5.tar.gz) = 1241203 bytes
+SHA1 (patch-texttestlib_default_____init____.py) = 87fae6e9c04d2340510c4286b8ae5351ebc38fd5

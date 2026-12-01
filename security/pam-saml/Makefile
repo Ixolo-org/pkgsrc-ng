@@ -1,8 +1,7 @@
-# $NetBSD: Makefile,v 1.13 2016/03/05 11:29:24 jperkin Exp $
-#
+# $NetBSD: Makefile,v 1.34 2026/09/02 19:04:18 wiz Exp $
 
 PKGNAME=	${DISTNAME:S/crudesaml-/pam-saml-/}
-PKGREVISION=	4
+PKGREVISION=	20
 COMMENT=	Crude SAML assertion validator for bridging WebSSO and PAM
 
 INSTALLATION_DIRS=	lib/security ${PKGMANDIR}/man5

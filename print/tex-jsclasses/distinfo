@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.3 2015/11/04 01:02:21 agc Exp $
+$NetBSD: distinfo,v 1.16 2026/03/29 19:52:32 markd Exp $
 
-SHA1 (tex-jsclasses-34959/jsclasses.tar.xz) = 05c104de07c7ddfb34ca30420fc2374f11734e9f
-RMD160 (tex-jsclasses-34959/jsclasses.tar.xz) = 053a767d4b122d52c40057028103d9390784ffe1
-SHA512 (tex-jsclasses-34959/jsclasses.tar.xz) = 4c1fa2a14d79af75768fb34a0625174d7776e776509409db49cfef41fc8a5350c4c9f429fe186859855fca66143888300b6298d39b74fa78e17b07a2772049ec
-Size (tex-jsclasses-34959/jsclasses.tar.xz) = 19332 bytes
+BLAKE2s (jsclasses.r77682.tar.xz) = 50511f1416f436b0ddb4b1325488b2d5f111788f065fd687aec97ad21e90d0bd
+SHA512 (jsclasses.r77682.tar.xz) = a80a73d76d8e41f617e0ef1fdb3c4f7d8563880adf1b228401d0db5d848052396bd00d4ed25e761b08e0a6c86f10c5259161204c3bddca59298c3e6009e8025a
+Size (jsclasses.r77682.tar.xz) = 21880 bytes

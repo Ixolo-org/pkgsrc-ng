@@ -1,8 +1,11 @@
-$NetBSD: distinfo,v 1.19 2016/03/15 19:49:42 asau Exp $
+$NetBSD: distinfo,v 1.34 2026/08/17 13:27:14 ktnb Exp $
 
-SHA1 (racket-6.4-src.tgz) = daa754d9880c0e089301b20945496922dd4a5847
-RMD160 (racket-6.4-src.tgz) = bec43fd94c59fae627dcf24a77cff056a9a830e2
-SHA512 (racket-6.4-src.tgz) = fed3ebe293532621e9ede160db0c5f723cdb5c6eb4b176dbafa83574b37faac68bade70df8ed248e077470ebd224a466c01541956fff9f13dc601b8e36925492
-Size (racket-6.4-src.tgz) = 20863252 bytes
-SHA1 (patch-src_configure) = d2dd93be1d5ddec7b07fee73b0da5d6ce61d69b3
-SHA1 (patch-src_racket_configure.ac) = 29e239e74a395886dc8382543ab682c6a17b5e6b
+BLAKE2s (racket-9.3-src.tgz) = fb2957c3c0e10efd7245e013e03b49e193c8928f01421a9270b7129d92fbe6ef
+SHA512 (racket-9.3-src.tgz) = 595d517af9c27687d1c74dd5a9ec18efa9669dda6fb6908d6ae925a42e4e24ecefda1b7e894b26a00a80d6ec6b4489923356e63a933f3bad6fde4396fd388701
+Size (racket-9.3-src.tgz) = 34788390 bytes
+SHA1 (patch-src_ChezScheme_c_prim5.c) = 93d016e4e7b0542e8c9ad13db04441f4484dda67
+SHA1 (patch-src_ChezScheme_c_self-exe.c) = 3625cbcf6c7df2c5ee8968db127e1461eb500407
+SHA1 (patch-src_bc_configure) = 9c9e996e24fbfe38ee98e857f72af8e7fda724f8
+SHA1 (patch-src_bc_configure.ac) = 3b8b587c1fc4991723eb09b960e9b06020ca966f
+SHA1 (patch-src_cs_c_configure) = 51becb4a63e8f37ac88fa567a73ec6045afb9fab
+SHA1 (patch-src_cs_c_configure.ac) = 3b908c3a2dc7c915548202c0b0400f40028a0e12

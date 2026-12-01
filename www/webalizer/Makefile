@@ -1,15 +1,14 @@
-# $NetBSD: Makefile,v 1.65 2016/08/03 10:23:32 adam Exp $
+# $NetBSD: Makefile,v 1.85 2026/09/02 19:05:03 wiz Exp $
 
-DISTNAME=	webalizer-2.21-02-src
-PKGNAME=	webalizer-2.21.2
-PKGREVISION=	13
+DISTNAME=	webalizer-2.23-08-src
+PKGNAME=	webalizer-2.23.8
+PKGREVISION=	12
 CATEGORIES=	www
-MASTER_SITES=	ftp://ftp.mrunix.net/pub/webalizer/ \
-		http://gd.tuwien.ac.at/infosys/logeval/webalizer/
+MASTER_SITES=	#
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.webalizer.org/
+HOMEPAGE=	https://webalizer.net/
 COMMENT=	Web server log file analysis program
 
 WRKSRC=			${WRKDIR}/${DISTNAME:S/-src//}
@@ -29,7 +28,7 @@ INSTALLATION_DIRS=	bin ${PKGMANDIR}/man1 share/examples ${DOC_SUBDIR}
 SUBST_CLASSES+=		webalizer
 SUBST_STAGE.webalizer=	post-build
 SUBST_FILES.webalizer=	sample.conf webalizer.1
-SUBST_SED.webalizer=	-e "s|@PKG_SYSCONFDIR@|${PKG_SYSCONFDIR}|g"
+SUBST_VARS.webalizer=	PKG_SYSCONFDIR
 
 PKG_OPTIONS_VAR=	PKG_OPTIONS.webalizer
 PKG_SUPPORTED_OPTIONS=	bzip2 geoip
@@ -54,5 +53,6 @@ post-install:
 BUILDLINK_TRANSFORM+=	l:db:${BDB_TYPE}
 .include "../../devel/zlib/buildlink3.mk"
 .include "../../graphics/gd/buildlink3.mk"
+.include "../../graphics/png/buildlink3.mk"
 .include "../../mk/bdb.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

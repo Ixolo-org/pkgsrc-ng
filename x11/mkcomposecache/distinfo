@@ -1,7 +1,6 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 03:28:49 agc Exp $
+$NetBSD: distinfo,v 1.6 2026/04/19 07:58:27 wiz Exp $
 
-SHA1 (mkcomposecache-1.2.1.tar.bz2) = a0daa928b449998a2374c0472fd715792075f8b3
-RMD160 (mkcomposecache-1.2.1.tar.bz2) = 4f09fbf0c4b72c267ce6242155ff3f177dd403f3
-SHA512 (mkcomposecache-1.2.1.tar.bz2) = 97ce9e5e2f2534291fc0b3a121899e2936de3e71ec6a9929cfc6e1e0f41e6d57cccd08147a2b5d3c7d70d1769f14ed6c4745c398602d5b81a2ddb8c7490fcb5b
-Size (mkcomposecache-1.2.1.tar.bz2) = 97359 bytes
+BLAKE2s (mkcomposecache-1.2.3.tar.xz) = 2d7d1c7dee83f945e69ebefacaff2b11cb454ea7e972d3d80882094cc6affc69
+SHA512 (mkcomposecache-1.2.3.tar.xz) = 286a2d5aa8075bdd78b1faf58cf035e9f1a52af1bcaf03bd5af5f2146b2054dfd1dc9a707930231d593bec5ba1ac7252954024a387dbd70ecde2c94cc934f15b
+Size (mkcomposecache-1.2.3.tar.xz) = 125152 bytes
 SHA1 (patch-mkallcomposecaches.sh) = 2382cf4abe912ff80360caa1a9e4d6f3cfe7535e

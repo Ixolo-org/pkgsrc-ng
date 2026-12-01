@@ -1,17 +1,19 @@
-# $NetBSD: Makefile,v 1.5 2016/08/07 09:09:41 markd Exp $
+# $NetBSD: Makefile,v 1.25 2026/04/03 01:37:50 markd Exp $
 
 DISTNAME=	tex4ht
-PKGNAME=	tex-${DISTNAME}-2016.41726
-TEXLIVE_REV=	41726
+PKGNAME=	tex-${DISTNAME}-2026
+TEXLIVE_REV=	78386
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/tex4ht
+HOMEPAGE=	https://ctan.org/pkg/tex4ht
 COMMENT=	Convert (La)TeX to HTML/XML
 LICENSE=	lppl-1.3c
 
 DEPENDS+=	tex4ht-[0-9]*:../../print/tex4ht
 
-TEXLIVE_IGNORE_PATTERNS=	texmf-dist/scripts
+post-patch:
+	rm ${WRKDIR}/texmf-dist/scripts/tex4ht/*.sh
+	rm ${WRKDIR}/texmf-dist/scripts/tex4ht/mk4ht.pl
 
 .include "../../print/texlive/package.mk"
 .include "../../mk/bsd.pkg.mk"

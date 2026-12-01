@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.14 2016/06/29 13:51:33 taca Exp $
+$NetBSD: distinfo,v 1.33.2.4 2026/11/20 14:02:29 maya Exp $
 
-SHA1 (wordpress-4.5.3-ja.tar.gz) = cc30a737cca2b1df1aa968d78da3c6a5fbfb0c3a
-RMD160 (wordpress-4.5.3-ja.tar.gz) = 112945c5b8f86a8726c7f7f439cb6c51bcaca15a
-SHA512 (wordpress-4.5.3-ja.tar.gz) = b3d99806efd3eba3a6ca4d767c0d07dbc9741d22b5d380a61e16fa1a1c2bc2ca5f77bb8e3cff82c939808ee41bd72522cb8d322d5530618743eea3915a0c0004
-Size (wordpress-4.5.3-ja.tar.gz) = 8253962 bytes
+BLAKE2s (wordpress-7.0.9-ja.tar.gz) = 3aa1f701eb2b09eea16eb20312faa5852c7184366668c803cd0e0816a55394ef
+SHA512 (wordpress-7.0.9-ja.tar.gz) = c17253e1a0ad6a84781939c6aa25b3ac75362e9cb1b9b06646e51da0fd25da823dd03bfb2524d151e2c6e70eb53f86713de2c307f1e4cfc023bfb917a2192d0c
+Size (wordpress-7.0.9-ja.tar.gz) = 30816329 bytes

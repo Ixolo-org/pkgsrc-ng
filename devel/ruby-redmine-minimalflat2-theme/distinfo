@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2024/12/11 14:56:47 taca Exp $
+
+BLAKE2s (minimalflat2-1.9.0.zip) = 00e50236478e02b832005af1dc57ad93bfa6931f165d5dc3d1996922d5fc96f2
+SHA512 (minimalflat2-1.9.0.zip) = e83f2be931dc505e97337f62afe8f8169885b7ef80a9b1f6e82d85a3cf7d24fafe66a86025322618bd4530b3930f056c89de7b15294af923c5669877a396dc9b
+Size (minimalflat2-1.9.0.zip) = 82531 bytes

@@ -1,15 +1,16 @@
-# $NetBSD: Makefile,v 1.1 2016/04/25 14:20:46 fhajny Exp $
+# $NetBSD: Makefile,v 1.12 2026/08/06 00:15:44 gdt Exp $
 
-DISTNAME=	ezlib-1.0.1
+DISTNAME=	ezlib-1.0.16
 CATEGORIES=	devel
 MASTER_SITES=	${MASTER_SITE_GITHUB:=processone/}
+GITHUB_PROJECT=	ezlib
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://github.com/processone/ezlib/
+HOMEPAGE=	https://github.com/processone/ezlib
 COMMENT=	Native zlib driver for Erlang / Elixir
 LICENSE=	apache-2.0
 
-GITHUB_PROJECT=	ezlib
+DEPENDS+=	erlang-p1_utils>=1.0.26:../../misc/erlang-p1_utils
 
 .include "../../devel/zlib/buildlink3.mk"
 .include "../../lang/erlang/module.mk"

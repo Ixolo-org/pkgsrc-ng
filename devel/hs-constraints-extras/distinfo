@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.3 2025/01/31 05:22:56 pho Exp $
+
+BLAKE2s (constraints-extras-0.4.0.2.tar.gz) = da19281b777faa751ab17bb337a763810a0edad41d0286ecc21f923842faf398
+SHA512 (constraints-extras-0.4.0.2.tar.gz) = 6e794827eef4b6a77231b3fec573bc42ec5b19b4dd66901a4a024d2123af8711269d26d3418d1fcaed5b497256a15d2c7a541cfd9d5769343b03d6bf8d6b660a
+Size (constraints-extras-0.4.0.2.tar.gz) = 7292 bytes

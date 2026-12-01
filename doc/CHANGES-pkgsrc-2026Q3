@@ -1,0 +1,342 @@
+$NetBSD: CHANGES-pkgsrc-2026Q3,v 1.1.2.12 2026/11/25 14:48:12 maya Exp $
+
+Changes to packages and infrastructure on the pkgsrc-2026Q3 branch:
+
+Pullup ticket #7248 - requested by bouyer
+net/nagstamon: bugfix
+
+Pullup ticket #7249 - requested by pin
+emulators/jgenesis: build fix
+
+Pullup ticket #7250 - requested by taca
+net/net-snmp: security fix
+net/py-netsnmp: security fix
+
+Pullup ticket #7251 - requested by taca
+textproc/expat: security fix
+
+Pullup ticket #7252 - requested by taca
+www/wordpress: security fix
+
+Pullup ticket #7253 - requested by taca
+www/php-ja-wordpress: security fix
+
+Pullup ticket #7255 - requested by nia
+www/palemoon: security fix
+
+Pullup ticket #7259 - requested by gutteridge
+www/firefox140: security fix
+www/firefox140-l10n: dependent update
+
+Pullup ticket #7260 - requested by gutteridge
+www/firefox153: security fix
+www/firefox153-l10n: dependent update
+
+Pullup ticket #7257 - requested by he
+net/tacacs: security fix
+
+Pullup ticket #7258 - requested by he
+security/openssh: reliability fix
+
+Pullup ticket #7261 - requested by taca
+devel/pcre2: build fix, security fix
+
+Pullup ticket #7262 - requested by taca
+graphics/png: security fix
+
+Pullup ticket #7263 - requested by taca
+security/openssl: security fix
+
+Pullup ticket #7264 - requested by taca
+www/apache24: security fix
+
+Pullup ticket #7316 - requested by nia
+www/basilisk: security fix (compromised certificates)
+
+Pullup ticket #7318 - requested by nia
+www/palemoon: security fix (compromised certificates)
+
+Pullup ticket #7322 - requested by maya
+archivers/brotli: security fix
+lang/nodejs: security fix
+lang/nodejs22: security fix
+lang/nodejs24: security fix
+
+Pullup ticket #7323 - requested by kim
+www/nginx: security fix
+
+Pullup ticket #7324 - requested by kim
+net/unbound: security fix
+
+Pullup ticket #7325 - requested by taca
+net/arpwatch: NetBSD build fix
+
+Pullup ticket #7326 - requested by gutteridge
+www/firefox153: security fix
+www/firefox153-l10n: dependent update
+
+Pullup ticket #7328 - requested by bsiegert
+graphics/lerc: Security fix
+
+Pullup ticket #7329 - requested by bouyer
+sysutils/xentools420: Security fix
+sysutils/xenkernel420: Security fix
+
+Pullup ticket #7330 - requested by bsiegert
+textproc/expat: Security fix
+
+Pullup ticket #7332 - requested by taca
+lang/php74: Security fix
+
+Pullup ticket #7333 - requested by taca
+www/p5-HTTP-Headers-ActionPack: Security fix
+
+Pullup ticket #7334 - requested by taca
+net/p5-Net: Security fix
+
+Pullup ticket #7335 - requested by taca
+converters/p5-Sereal-Decoder: Security fix
+
+Pullup ticket #7336 - requested by taca
+lang/ruby40: Security fix
+
+Pullup ticket #7337 - requested by taca
+lang/ruby34: Security fix
+
+Pullup ticket #7338 - requested by taca
+lang/ruby33: Security fix
+
+Pullup ticket #7339 - requested by taca
+graphics/GraphicsMagick: Security fix
+
+Pullup ticket #7340 - requested by taca
+devel/patch: Security fix
+
+Pullup ticket #7341 - requested by taca
+lang/php56: Security fix
+
+Pullup ticket #7342 - requested by taca
+databases/ruby-sqlite3: Security fix
+
+Pullup ticket #7343 - requested by morr
+editors/vim-share: Security fix
+
+Pullup ticket #7344 - requested by taca
+net/powerdns-recursor: Security fix
+
+Pullup ticket #7345 - requested by taca
+www/wordpress: Security fix
+
+Pullup ticket #7347 - requested by taca
+www/php-ja-wordpress: Security fix
+
+Pullup ticket #7348 - requested by taca
+www/drupal11: Security fix
+
+Pullup ticket #7349 - requested by taca
+www/php-concrete-cms: Security fix
+
+Pullup ticket #7350 - requested by taca
+www/typo3-13: Security fix
+
+Pullup ticket #7351 - requested by taca
+www/typo3-14: Security fix
+
+Pullup ticket #7352 - requested by taca
+net/rsync: Security fix
+
+Pullup ticket #7353 - requested by taca
+security/ruby-net-sftp: Security fix
+
+Pullup ticket #7354 - requested by taca
+www/p5-HTTP-Body: Security fix
+
+Pullup ticket #7355 - requested by taca
+mail/p5-MIME-tools: Security fix
+
+Pullup ticket #7356 - requested by taca
+www/p5-Starlet: Security fix
+
+Pullup ticket #7357 - requested by taca
+math/p5-Spreadsheet-XLSX
+
+Pullup ticket #7358 - requested by taca
+mail/dmarc-report-viewer
+
+Pullup ticket #7359 - requested by taca
+converters/fribidi: Security fix
+
+Pullup ticket #7360 - requested by taca
+graphics/libheif: Security fix
+
+Pullup ticket #7361 - requested by taca
+security/ruby-auth-sanitizer: Security fix
+
+Pullup ticket #7362 - requested by taca
+www/p5-Catalyst-Plugin_Authentication: Security fix
+
+Pullup ticket #7363 - requested by taca
+security/ruby-net-ssh: Security fix
+
+Pullup ticket #7364 - requested by taca
+textproc/ruby-nokogiri: Security fix
+
+Pullup ticket #7365 - requested by taca
+www/ruby-crass: Security fix
+
+Pullup ticket #7366 - requested by taca
+www/ruby-css-parser: Security fix
+
+Pullup ticket #7367 - requested by taca
+www/ruby-rack: Security fix
+
+Pullup ticket #7368 - requested by taca
+www/ruby-rack2: Security fix
+
+Pullup ticket #7369 - requested by taca
+databases/p5-SQL-Abstract: Security fix
+
+Pullup ticket #7370 - requested by taca
+www/ruby-jekyll-feed: Security fix
+
+Pullup ticket #7371 - requested by taca
+www/ruby-jekyll-seo-tag: Security fix
+
+Pullup ticket #7372 - requested by taca
+www/ruby-loofah: Security fix
+
+Pullup ticket #7373 - requested by taca
+www/ruby-mechanize: Security fix
+
+Pullup ticket #7374 - requested by taca
+mail/roundcube: Security fix
+
+Pullup ticket #7375 - requested by taca
+databases/adodb: Security fix
+
+Pullup ticket #7376 - requested by taca
+databases/php-mongodb: Security fix
+
+Pullup ticket #7377 - requested by taca
+databases/redis: Security fix
+
+Pullup ticket #7378 - requested by taca
+www/apache24: Security fix
+
+Pullup ticket #7379 - requested by bsiegert
+lang/go126: Security fix
+lang/go127: Security fix
+
+Pullup ticket #7380 - requested by gutteridge
+www/firefox153: Security fix
+www/firefox153-l10n: Security fix
+
+Pullup ticket #7381 - requested by taca
+www/p5-CGI: Security fix
+
+Pullup ticket #7382 - requested by taca
+security/ruby-oauth: Security fix
+
+Pullup ticket #7383 - requested by taca
+textproc/uriparser: Security fix
+
+Pullup ticket #7384 - requested by taca
+devel/ruby-version_gem: Updated to allow other security fixes.
+
+Pullup ticket #7385 - requested by taca
+www/apache24: Security fix
+
+Pullup ticket #7388 - requested by riastradh
+www/nginx: Security fix
+
+Pullup ticket #7389 - requested by taca
+converters/p5-JSON-XS: Security fix
+
+Pullup ticket #7390 - requested by taca
+databases/postgresql*: Security fix
+
+Pullup ticket #7391 - requested by taca
+security/clamav: Security fix
+
+Pullup ticket #7392 - requested by taca
+net/tcpflow: Security fix
+
+Pullup ticket #7393 - requested by taca
+net/rabbitmq-c: Security fix
+
+Pullup ticket #7394 - requested by taca
+fonts/fontconfig: Security fix
+
+Pullup ticket #7395 - requested by taca
+security/p5-IO-Socket-SSL: Security fix
+
+Pullup ticket #7396 - requested by taca
+net/nsd: Security fix
+
+Pullup ticket #7397 - requested by taca
+lang/php82: Security fix
+
+Pullup ticket #7398 - requested by taca
+lang/php83: Security fix
+
+Pullup ticket #7399 - requested by taca
+lang/php84: Security fix
+
+Pullup ticket #7400 - requested by taca
+lang/php85: Security fix
+
+Pullup ticket #7401 - requested by taca
+www/drupal11: Security fix
+
+Pullup ticket #7402 - requested by taca
+www/typo3-13: Security fix
+
+Pullup ticket #7404 - requested by taca
+www/typo3-14: Security fix
+
+Pullup ticket #7405 - requested by taca
+devel/libffi: Security fix
+
+Pullup ticket #7406 - requested by taca
+www/wordpress: Security fix
+
+Pullup ticket #7407 - requested by taca
+www/php-ja-wordpress: Security fix
+
+Pullup ticket #7410 - requested by taca
+lang/ruby33: Security fix
+
+Pullup ticket #7411 - requested by taca
+lang/ruby34: Security fix
+
+Pullup ticket #7412 - requested by taca
+lang/ruby40: Security fix
+
+Pullup ticket #7413 - requested by taca
+mail/libytnef: Security fix
+mail/ytnef: Security fix
+
+Pullup ticket #7414 - requested by taca
+converters/p5-Cpanel-JSON-XS: Security fix
+
+Pullup ticket #7415 - requested by taca
+converters/p5-JSON-XS: Security fix
+
+Pullup ticket #7416 - requested by taca
+net/p5-Net: Security fix
+
+Pullup ticket #7417 - requested by taca
+net/p5-Net-DNS: Security fix
+
+Pullup ticket #7418 - requested by taca
+www/ruby-rack: Security fix
+
+Pullup ticket #7419 - requested by taca
+www/ruby-rack2: Security fix
+
+Pullup ticket #7420 - requested by taca
+mail/roundcube: Security fix
+
+Pullup ticket #7423 - requested by gutteridge
+www/firefox153: Security fix
+www/firefox153-l10n: Security fix

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2025/07/19 20:48:19 wiz Exp $
+
+BLAKE2s (hs-typst/typst-0.8.0.1.tar.gz) = 090ebeb3b3a5858b5c408e7146b08cbde6e187cf6fcc3131ed8955f6318552b6
+SHA512 (hs-typst/typst-0.8.0.1.tar.gz) = 0f2ebadcec766a60e20c5030435ab621f05034fe7f76e6b6477d857b830dd8a85f846a9f368db869b62d05e0ee8e01f8cffce79526ba6c7b2f68c72875a0f000
+Size (hs-typst/typst-0.8.0.1.tar.gz) = 6430160 bytes

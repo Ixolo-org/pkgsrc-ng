@@ -1,6 +1,6 @@
-# $NetBSD: Makefile,v 1.9 2016/08/22 14:22:30 wiz Exp $
+# $NetBSD: Makefile,v 1.29 2026/08/12 08:09:42 taca Exp $
 
-DISTNAME=	baikal-0.4.6
+DISTNAME=	baikal-0.11.1
 PKGNAME=	${PHP_PKG_PREFIX}-${DISTNAME}
 CATEGORIES=	net
 MASTER_SITES=	${MASTER_SITE_GITHUB:=fruux/}
@@ -8,14 +8,19 @@ GITHUB_RELEASE=	${PKGVERSION_NOREV}
 GITHUB_PROJECT=	baikal
 EXTRACT_SUFX=	.zip
 
-MAINTAINER=	wiz@NetBSD.org
-HOMEPAGE=	http://baikal-server.com/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://sabre.io/baikal/
 COMMENT=	Lightweight CalDAV+CardDAV server
 LICENSE=	gnu-gpl-v3
 
-DEPENDS+=	${PHP_PKG_PREFIX}-pdo>=5.3.1:../../databases/php-pdo
-DEPENDS+=	${PHP_PKG_PREFIX}-pdo_sqlite>=5.3.1:../../databases/php-pdo_sqlite
-DEPENDS+=	${PHP_PKG_PREFIX}-dom>=5.3.1:../../textproc/php-dom
+DEPENDS+=	${PHP_PKG_PREFIX}-pdo>=${PHP_BASE_VERS}:../../databases/php-pdo
+DEPENDS+=	${PHP_PKG_PREFIX}-pdo_sqlite>=${PHP_BASE_VERS}:../../databases/php-pdo_sqlite
+
+REPLACE_SH+=	vendor/bin/sabredav
+
+# see require -> php line in
+# https://github.com/sabre-io/Baikal/blob/master/composer.json
+PHP_VERSIONS_INCOMPATIBLE=	56 74
 
 WRKSRC=		${WRKDIR}/baikal
 
@@ -39,12 +44,14 @@ CHECK_INTERPRETER_SKIP+=	share/baikal/vendor/bin/generate_vcards
 CHECK_INTERPRETER_SKIP+=	share/baikal/vendor/bin/naturalselection
 CHECK_INTERPRETER_SKIP+=	share/baikal/vendor/bin/vobject
 CHECK_INTERPRETER_SKIP+=	share/baikal/vendor/bin/vobjectvalidate.php
+CHECK_INTERPRETER_SKIP+=	share/baikal/vendor/bin/yaml-lint
 CHECK_INTERPRETER_SKIP+=	share/baikal/vendor/sabre/dav/bin/build.php
 CHECK_INTERPRETER_SKIP+=	share/baikal/vendor/sabre/dav/bin/googlecode_upload.py
 CHECK_INTERPRETER_SKIP+=	share/baikal/vendor/sabre/dav/bin/migrateto17.php
 CHECK_INTERPRETER_SKIP+=	share/baikal/vendor/sabre/dav/bin/migrateto20.php
 CHECK_INTERPRETER_SKIP+=	share/baikal/vendor/sabre/dav/bin/migrateto21.php
 CHECK_INTERPRETER_SKIP+=	share/baikal/vendor/sabre/dav/bin/migrateto30.php
+CHECK_INTERPRETER_SKIP+=	share/baikal/vendor/sabre/dav/bin/migrateto32.php
 CHECK_INTERPRETER_SKIP+=	share/baikal/vendor/sabre/dav/bin/naturalselection
 CHECK_INTERPRETER_SKIP+=	share/baikal/vendor/sabre/dav/bin/naturalselection.py
 CHECK_INTERPRETER_SKIP+=	share/baikal/vendor/sabre/event/examples/promise.php
@@ -56,11 +63,10 @@ CHECK_INTERPRETER_SKIP+=	share/baikal/vendor/sabre/vobject/bin/generateicalendar
 CHECK_INTERPRETER_SKIP+=	share/baikal/vendor/sabre/vobject/bin/mergeduplicates.php
 CHECK_INTERPRETER_SKIP+=	share/baikal/vendor/sabre/vobject/bin/vobject
 CHECK_INTERPRETER_SKIP+=	share/baikal/vendor/sabre/vobject/bin/vobjectvalidate.php
+CHECK_INTERPRETER_SKIP+=	share/baikal/vendor/symfony/yaml/Resources/bin/yaml-lint
 
 .include "../../mk/bsd.prefs.mk"
 
-APACHE_USER?=	www
-APACHE_GROUP?=	www
 PKG_GROUPS=	${APACHE_GROUP}
 PKG_USERS=	${APACHE_USER}:${APACHE_GROUP}
 
@@ -69,6 +75,9 @@ PKG_GROUPS_VARS=	APACHE_GROUP
 
 FILES_SUBST+=	WWWGRP=${APACHE_GROUP} WWWOWN=${APACHE_USER} \
 		BAIKALDIR=${BAIKALDIR}
+
+post-extract:
+	${CHMOD} -x ${WRKSRC}/vendor/sabre/dav/bin/sabredav.php
 
 do-install:
 	${RM} -f ${WRKSRC}/*orig

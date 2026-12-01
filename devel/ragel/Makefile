@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.8 2015/03/27 03:50:55 rodent Exp $
+# $NetBSD: Makefile,v 1.10 2020/01/26 17:31:04 rillig Exp $
 
-DISTNAME=	ragel-6.9
+DISTNAME=	ragel-6.10
 CATEGORIES=	devel
 MASTER_SITES=	http://www.colm.net/files/ragel/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.colm.net/open-source/ragel/
+HOMEPAGE=	https://www.colm.net/open-source/ragel/
 COMMENT=	State machine compiler
 LICENSE=	gnu-gpl-v2
 

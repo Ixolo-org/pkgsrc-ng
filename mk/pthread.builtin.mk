@@ -1,4 +1,4 @@
-# $NetBSD: pthread.builtin.mk,v 1.15 2013/11/23 09:10:14 obache Exp $
+# $NetBSD: pthread.builtin.mk,v 1.18 2025/03/30 15:07:06 wiz Exp $
 
 BUILTIN_PKG:=	pthread
 
@@ -6,7 +6,7 @@ BUILTIN_FIND_LIBS:=		pthread c_r rt
 BUILTIN_FIND_HEADERS_VAR=	H_PTHREAD
 BUILTIN_FIND_HEADERS.H_PTHREAD=	pthread.h
 
-.include "../../mk/buildlink3/bsd.builtin.mk"
+.include "buildlink3/bsd.builtin.mk"
 
 ###
 ### Determine if there is a built-in implementation of the package and
@@ -14,7 +14,8 @@ BUILTIN_FIND_HEADERS.H_PTHREAD=	pthread.h
 ###
 .if !defined(IS_BUILTIN.pthread)
 IS_BUILTIN.pthread=	no
-.  if empty(H_PTHREAD:M${LOCALBASE}/*) && exists(${H_PTHREAD})
+.  if empty(H_PTHREAD:M${LOCALBASE}/*) && \
+     exists(${TOOLS_CROSS_DESTDIR}${H_PTHREAD})
 IS_BUILTIN.pthread=	yes
 .  endif
 .endif
@@ -61,7 +62,7 @@ BUILDLINK_LDFLAGS.pthread=	# empty
 # XXX This should really be a check for GCC!
 # XXX
 BUILDLINK_OPSYS_SUPPORT_PTHREAD=	\
-	DragonFly FreeBSD Linux MirBSD NetBSD OpenBSD SunOS
+	DragonFly FreeBSD Linux NetBSD OpenBSD SunOS
 .    if !empty(BUILDLINK_OPSYS_SUPPORT_PTHREAD:M${OPSYS})
 BUILDLINK_CFLAGS.pthread+=	-pthread
 BUILDLINK_LDFLAGS.pthread+=	-pthread

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.10 2016/08/15 18:58:13 ryoon Exp $
+$NetBSD: distinfo,v 1.16 2022/08/24 14:02:28 ryoon Exp $
 
-SHA1 (libmwaw-0.3.7.tar.bz2) = 8b58073dff4ce59da929e25a627722d6c34f9788
-RMD160 (libmwaw-0.3.7.tar.bz2) = 8444d5d6310f45fa140356fbeb4cf963bdefa171
-SHA512 (libmwaw-0.3.7.tar.bz2) = e1c68efbb4f12bd6e8817636df3d9e3d0bbc95ace634df98e8599b4e0b70bc407eb12e979ddcd54ddd585617d379d226b3e7d807399ec89537491a8f592964b1
-Size (libmwaw-0.3.7.tar.bz2) = 1390872 bytes
+BLAKE2s (libmwaw-0.3.21.tar.xz) = d4391bf17b641b9be1018d462ebb4bcb66deeff9e7609995152848c2afe80d55
+SHA512 (libmwaw-0.3.21.tar.xz) = 1b6aab4f3e76d1d7a3c15cc175642c62f826172c9fdef558617b87a98d056a05d817caaccdc199197670f84ada448b65cce61f5254ed8e1d7634a637d3367384
+Size (libmwaw-0.3.21.tar.xz) = 1457212 bytes

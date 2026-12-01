@@ -1,38 +1,34 @@
-# $NetBSD: Makefile,v 1.2 2016/08/03 09:06:44 wiz Exp $
+# $NetBSD: Makefile,v 1.41 2026/03/25 22:56:27 wiz Exp $
 
-DISTNAME=	libunwind-3.8.1.src
-PKGNAME=	${DISTNAME:S/.src//}
+.include "../../lang/llvm/version.mk"
+
+PKGNAME=	libunwind-${LLVM_VERSION}
 CATEGORIES=	lang devel
-MASTER_SITES=	http://llvm.org/releases/${PKGVERSION_NOREV}/
-#MASTER_SITES=	http://llvm.org/pre-releases/3.8.0/rc2/
-EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://libunwind.llvm.org/
+#HOMEPAGE=	http://libunwind.llvm.org/
 COMMENT=	LLVM libunwind
-LICENSE=	modified-bsd
+LICENSE=	apache-2.0
 
-CONFIGURE_DIRS=		${WRKDIR}/build
-
-USE_TOOLS+=		pax
+USE_CXX_FEATURES=	c++17
 USE_LANGUAGES=		c c++
-USE_CMAKE=		yes
-GCC_REQD+=		4.8
+USE_TOOLS+=		pax
+SSP_SUPPORTED=		no
 
-CMAKE_ARGS+=	-DCMAKE_BUILD_TYPE=Release
-CMAKE_ARGS+=	-DCMAKE_C_COMPILER=gcc
-CMAKE_ARGS+=	-DCMAKE_CXX_COMPILER=g++
+.include "../../mk/bsd.prefs.mk"
 
-CMAKE_ARG_PATH=	${WRKSRC}
+# Configure fails on Alma8 with "/usr/bin/ld: cannot find -lgcc_s".
+# The pkg works fine with base GCC.
+# The libcxx pkg currently has GCC_REQD=12, while this one is 10.
+.if ${OPSYS} != Linux || !exists(/etc/redhat-release)
+GCC_REQD+=		10	# must be in sync with libcxx
+.endif
+
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_BUILD_TYPE=Release
 
 INSTALLATION_DIRS=	include
 
-post-extract:
-	${RUN} mkdir -p ${WRKDIR}/build
-
-post-install:
-	cd ${WRKSRC}/include && ${PAX} -rw . ${DESTDIR}${PREFIX}/include
-
+.include "../../devel/cmake/build.mk"
 BUILDLINK_DEPMETHOD.llvm=	build
 .include "../../lang/llvm/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

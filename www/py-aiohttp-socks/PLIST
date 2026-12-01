@@ -1,0 +1,22 @@
+@comment $NetBSD: PLIST,v 1.9 2025/12/09 18:01:36 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE.txt
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/aiohttp_socks/__init__.py
+${PYSITELIB}/aiohttp_socks/__init__.pyc
+${PYSITELIB}/aiohttp_socks/__init__.pyo
+${PYSITELIB}/aiohttp_socks/_deprecated.py
+${PYSITELIB}/aiohttp_socks/_deprecated.pyc
+${PYSITELIB}/aiohttp_socks/_deprecated.pyo
+${PYSITELIB}/aiohttp_socks/_errors.py
+${PYSITELIB}/aiohttp_socks/_errors.pyc
+${PYSITELIB}/aiohttp_socks/_errors.pyo
+${PYSITELIB}/aiohttp_socks/connector.py
+${PYSITELIB}/aiohttp_socks/connector.pyc
+${PYSITELIB}/aiohttp_socks/connector.pyo
+${PYSITELIB}/aiohttp_socks/py.typed
+${PYSITELIB}/aiohttp_socks/utils.py
+${PYSITELIB}/aiohttp_socks/utils.pyc
+${PYSITELIB}/aiohttp_socks/utils.pyo

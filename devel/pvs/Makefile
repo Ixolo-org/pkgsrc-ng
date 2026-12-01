@@ -1,6 +1,5 @@
-# $NetBSD: Makefile,v 1.48 2015/03/14 17:50:25 tnn Exp $
+# $NetBSD: Makefile,v 1.53 2022/05/14 22:25:34 dholland Exp $
 #
-
 # This package is very outdated and should be built from sources
 # rather than using Linux binaries.
 #
@@ -8,9 +7,8 @@
 
 DISTNAME=		pvs-${VERSION}
 PKGNAME=		${EMACS_PKGNAME_PREFIX}${DISTNAME}
-PKGREVISION=		4
+PKGREVISION=		5
 CATEGORIES=		devel lang
-MASTER_SITES=		ftp://ftp.csl.sri.com/pub/pvs/pvs${VERSION}/
 MASTER_SITES+=		http://ftp.lip6.fr/pub/pvs/pvs3.2/
 EXTRACT_SUFX=		.tgz
 DISTFILES=		${DISTNAME}-${MAINFILEEXT}${EXTRACT_SUFX} \
@@ -26,7 +24,7 @@ NO_BIN_ON_CDROM=	${RESTRICTED}
 NO_BIN_ON_FTP=		${RESTRICTED}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://pvs.csl.sri.com/
+HOMEPAGE=		https://pvs.csl.sri.com/
 COMMENT=		The PVS Specification and Verification System
 
 DEPENDS+=		tex-amsmath>=2.13nb2:../../print/tex-amsmath

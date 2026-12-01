@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.8 2025/04/14 11:48:14 adam Exp $
+
+BLAKE2s (elastic_transport-8.17.1.tar.gz) = 66706074b903bb33bb5047c88d08d5b9ac662c5bcdd34cd9a895d06c7b4d02ad
+SHA512 (elastic_transport-8.17.1.tar.gz) = 66866f4e8b7f4492f529f4fca5bc542a5ff45eb7637de79527ec003e7ca259c5cbb30778082e4c35964794a2bdfe392d0fa06c1f4583053afce852e9c38f38ae
+Size (elastic_transport-8.17.1.tar.gz) = 73425 bytes

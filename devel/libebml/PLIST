@@ -1,4 +1,4 @@
-@comment $NetBSD: PLIST,v 1.7 2015/01/04 23:22:37 wiz Exp $
+@comment $NetBSD: PLIST,v 1.10 2020/06/29 15:08:26 adam Exp $
 include/ebml/Debug.h
 include/ebml/EbmlBinary.h
 include/ebml/EbmlConfig.h
@@ -27,5 +27,12 @@ include/ebml/MemReadIOCallback.h
 include/ebml/SafeReadIOCallback.h
 include/ebml/StdIOCallback.h
 include/ebml/c/libebml_t.h
-lib/libebml.la
+include/ebml/ebml_export.h
+lib/cmake/EBML/EBMLConfig.cmake
+lib/cmake/EBML/EBMLConfigVersion.cmake
+lib/cmake/EBML/EBMLTargets-noconfig.cmake
+lib/cmake/EBML/EBMLTargets.cmake
+lib/libebml.so
+lib/libebml.so.5
+lib/libebml.so.5.0.0
 lib/pkgconfig/libebml.pc

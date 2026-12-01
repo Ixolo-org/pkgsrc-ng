@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2026/03/04 13:44:15 adam Exp $
+
+BLAKE2s (evalidate-2.1.4.tar.gz) = d08b282d55c3ae9fd0d311994b38cd6193c7665e3abee71f750ec9fad6360b68
+SHA512 (evalidate-2.1.4.tar.gz) = 6aad61282d16ad64455f50c7edf64d8533dcf6a72badc1dd04c4be98af8f336aca467baf8c3d1e5f896505c0298bb8ddacdc01653411e65849b026f09a08d4fb
+Size (evalidate-2.1.4.tar.gz) = 1190139 bytes

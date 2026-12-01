@@ -1,8 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 01:56:29 agc Exp $
+$NetBSD: distinfo,v 1.6 2022/01/27 17:46:59 nros Exp $
 
-SHA1 (qore-mysql-module-2.0.1.tar.bz2) = 4c219ce39d2fc0c025e1dc46fe7a6a8bff5f0020
-RMD160 (qore-mysql-module-2.0.1.tar.bz2) = 172c9f9ebee4b638e470e096e1537d6decff3af3
-SHA512 (qore-mysql-module-2.0.1.tar.bz2) = f72e574207c81aba3b50ef7effca82154be437e111925ce92408ad01c7385095d0a5b3ce709ed6f714d19c3cc3329f66f97fdab37bfdc8e1dc6ebd68bcfa4a0a
-Size (qore-mysql-module-2.0.1.tar.bz2) = 386434 bytes
-SHA1 (patch-configure) = 0cf87eaf70ce4dc6e70f43040054e7f3c33eafb1
-SHA1 (patch-src_Makefile.in) = 18f0d6b08e2a836eac69ada17f7919e142acaedf
+BLAKE2s (qore-mysql-module-2.1.tar.bz2) = 6b68706edfdeefd1f64779f348e25fc6ce3f518b07ab14dd73067942dd303999
+SHA512 (qore-mysql-module-2.1.tar.bz2) = 460a75bca82451f765908f2c7dcb1cda05cebb1f254de2146883d7c7d97cf00e3bb8d63ef93dd652e613c27c0e573f25faf9644bae4ea029266888c2843ce265
+Size (qore-mysql-module-2.1.tar.bz2) = 457496 bytes

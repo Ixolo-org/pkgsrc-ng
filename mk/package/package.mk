@@ -1,4 +1,4 @@
-# $NetBSD: package.mk,v 1.26 2016/07/14 14:43:55 leot Exp $
+# $NetBSD: package.mk,v 1.30 2023/08/20 18:38:37 tnn Exp $
 #
 # This file provides the code for the "package" phase.
 #
@@ -18,7 +18,7 @@ _PACKAGE_TARGETS+=	release-package-lock
 
 .PHONY: package
 .if !target(package)
-.  if exists(${_COOKIE.package})
+.  if exists(${_COOKIE.package}) && !${_CLEANING}
 package:
 	@${DO_NADA}
 .  elif defined(_PKGSRC_BARRIER)
@@ -32,7 +32,7 @@ package: barrier
 acquire-package-lock: acquire-lock
 release-package-lock: release-lock
 
-.if exists(${_COOKIE.package})
+.if exists(${_COOKIE.package}) && !${_CLEANING}
 ${_COOKIE.package}:
 	@${DO_NADA}
 .else
@@ -63,9 +63,10 @@ package-message:
 ###
 .PHONY: package-cookie
 package-cookie:
-	${RUN} ${TEST} ! -f ${_COOKIE.package} || ${FALSE}
-	${RUN} ${MKDIR} ${_COOKIE.package:H}
-	${RUN} ${ECHO} ${PKGNAME} > ${_COOKIE.package}
+	${RUN}								\
+	${TEST} ! -f ${_COOKIE.package} || ${FALSE};			\
+	${TEST} -d ${_COOKIE.package:H} || ${MKDIR} ${_COOKIE.package:H}; \
+	${ECHO} ${PKGNAME} > ${_COOKIE.package}
 
 ######################################################################
 ### The targets below are run with elevated privileges.
@@ -104,13 +105,21 @@ package-create:
 # Displays warnings about the binary package.
 #
 _package-warnings: .PHONY
-.if defined(NO_BIN_ON_CDROM)
-	@${WARNING_MSG} "${PKGNAME} may not be put on a CD-ROM:"
+.if defined(NO_BIN_ON_CDROM) && defined(NO_BIN_ON_FTP)
+	@${WARNING_MSG} "${PKGNAME} may not be distributed electronically:"
 	@${WARNING_MSG} ${NO_BIN_ON_CDROM:Q}
-.endif
-.if defined(NO_BIN_ON_FTP)
-	@${WARNING_MSG} "${PKGNAME} may not be made available through FTP:"
+.  if ${NO_BIN_ON_FTP} != ${NO_BIN_ON_CDROM}
 	@${WARNING_MSG} ${NO_BIN_ON_FTP:Q}
+.  endif
+.else
+.  if defined(NO_BIN_ON_CDROM)
+	@${WARNING_MSG} "${PKGNAME} may not be distributed on physical media:"
+	@${WARNING_MSG} ${NO_BIN_ON_CDROM:Q}
+.  endif
+.  if defined(NO_BIN_ON_FTP)
+	@${WARNING_MSG} "${PKGNAME} may not be distributed via public networks:"
+	@${WARNING_MSG} ${NO_BIN_ON_FTP:Q}
+.  endif
 .endif
 .if defined(ABI_DEPENDS) && !empty(USE_ABI_DEPENDS:M[Nn][Oo])
 	@${WARNING_MSG} "ABI dependency recommendations are being ignored!"

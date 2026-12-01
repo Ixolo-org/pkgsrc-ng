@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.17 2016/08/01 12:47:49 mef Exp $
-#
+# $NetBSD: Makefile,v 1.34 2026/07/16 19:04:27 wiz Exp $
 
-DISTNAME=		Net-FTPSSL-0.33
+DISTNAME=		Net-FTPSSL-0.42
 PKGNAME=		p5-${DISTNAME}
+PKGREVISION=		7
 CATEGORIES=		net perl5 security
 MASTER_SITES=		${MASTER_SITE_PERL_CPAN:=Net/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://developer.berlios.de/projects/net-ftpssl/
+#HOMEPAGE=		http://developer.berlios.de/projects/net-ftpssl/
 COMMENT=		Perl FTP over SSL/TLS class
 LICENSE=		${PERL5_LICENSE}
 

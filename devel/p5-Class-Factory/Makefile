@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.20 2016/06/08 19:22:40 wiz Exp $
+# $NetBSD: Makefile,v 1.31 2026/07/16 19:02:01 wiz Exp $
 
 DISTNAME=	Class-Factory-1.06
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	8
+PKGREVISION=	18
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Class/}
 
 MAINTAINER=	hiramatu@boreas.dti.ne.jp
-HOMEPAGE=	http://search.cpan.org/dist/Class-Factory/
+HOMEPAGE=	https://metacpan.org/release/Class-Factory
 COMMENT=	Base class for dynamic factory classes
 LICENSE=	${PERL5_LICENSE}
 

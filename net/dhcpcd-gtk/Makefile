@@ -1,8 +1,8 @@
-# $NetBSD: Makefile,v 1.40 2016/08/03 10:23:14 adam Exp $
+# $NetBSD: Makefile,v 1.70 2026/09/02 19:03:52 wiz Exp $
 #
 
 PKGNAME=		dhcpcd-gtk-${DHCPCD_UI_VERSION}
-PKGREVISION=		2
+PKGREVISION=		1
 CATEGORIES=		net
 
 COMMENT=		GTK+ system tray monitor for dhcpcd
@@ -14,6 +14,12 @@ DEPENDS+=	dhcpcd-icons>=${DHCPCD_UI_VERSION}:../../net/dhcpcd-icons
 
 USE_TOOLS+=		pkg-config
 CONFIGURE_ARGS+=	--with-gtk+
+EGDIR=			${PREFIX}/share/examples/${PKGBASE}
+MAKEFLAGS+=		SYSCONFDIR=${EGDIR}
+
+CONF_FILES=		${EGDIR}/xdg/autostart/${PKGBASE}.desktop \
+			${PKG_SYSCONFDIR}/xdg/autostart/${PKGBASE}.desktop
+MAKE_DIRS+=		${PKG_SYSCONFDIR}/xdg/autostart
 
 .include "../../graphics/hicolor-icon-theme/buildlink3.mk"
 .include "../../x11/gtk2/buildlink3.mk"

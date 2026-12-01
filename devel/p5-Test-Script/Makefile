@@ -1,18 +1,19 @@
-# $NetBSD: Makefile,v 1.18 2016/06/08 19:23:40 wiz Exp $
+# $NetBSD: Makefile,v 1.40 2026/07/16 19:03:36 wiz Exp $
 
-DISTNAME=	Test-Script-1.12
+DISTNAME=	Test-Script-1.31
 PKGNAME=	p5-${DISTNAME}
 PKGREVISION=	1
-CATEGORIES=	perl5 devel
+CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Test/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/CPAN/authors/id/A/AD/ADAMK/
+HOMEPAGE=	https://metacpan.org/pod/Test::Script
 COMMENT=	Test::Script - Cross-platform basic tests for scripts
 LICENSE=	${PERL5_LICENSE}
 
-DEPENDS+=	p5-IPC-Run3>=0.039:../../devel/p5-IPC-Run3
 DEPENDS+=	p5-Probe-Perl>=0.01:../../devel/p5-Probe-Perl
+DEPENDS+=	p5-Capture-Tiny-[0-9]*:../../devel/p5-Capture-Tiny
+DEPENDS+=	p5-Test2-Suite>=0.000077:../../devel/p5-Test2-Suite
 
 PERL5_PACKLIST=		auto/Test/Script/.packlist
 

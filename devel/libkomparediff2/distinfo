@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 03:27:42 agc Exp $
+$NetBSD: distinfo,v 1.13 2026/09/06 11:02:45 markd Exp $
 
-SHA1 (libkomparediff2-4.14.3.tar.xz) = eb93b455f897ab1cbec47a64931e8b1f3e83769a
-RMD160 (libkomparediff2-4.14.3.tar.xz) = d0d62bf65f4919aaa33096d0ede28b6c8f7e9dc2
-SHA512 (libkomparediff2-4.14.3.tar.xz) = 4a03fa23f233b2d39a417ab84758fc841fba939446ceab4f4d01cb898245396a738820edd6e4e09b403ef39d9288bcdbec89c46b64479211417863d1148a3d78
-Size (libkomparediff2-4.14.3.tar.xz) = 55864 bytes
+BLAKE2s (libkomparediff2-26.08.0.tar.xz) = 40887dea096155d8c38b05660e4e7bf0b79aeed1deca5ec2c30b8b0bd0d0e72f
+SHA512 (libkomparediff2-26.08.0.tar.xz) = 46b84c61d011df529ea48d38605733a0a7d9065bfe3fa1c3e84b352cfac75d0b173fdaf32bbb94c0a0a3fbaa4f87eec5443f0788b5291fc1fbc0dfd787bd8fc5
+Size (libkomparediff2-26.08.0.tar.xz) = 185592 bytes

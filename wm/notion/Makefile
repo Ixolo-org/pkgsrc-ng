@@ -1,13 +1,14 @@
-# $NetBSD: Makefile,v 1.22 2016/02/26 10:38:36 jperkin Exp $
+# $NetBSD: Makefile,v 1.31 2025/11/17 11:01:37 wiz Exp $
 
-DISTNAME=	notion-3-2015061300
+DISTNAME=	notion-3-2017050501
 PKGNAME=	${DISTNAME:S/3-/3./}
+PKGREVISION=	1
 CATEGORIES=	wm
 MASTER_SITES=	${MASTER_SITE_GITHUB:=raboof/}
 GITHUB_TAG=	${DISTNAME:S/notion-//}
 
-MAINTAINER=	wiz@NetBSD.org
-HOMEPAGE=	http://notion.sourceforge.net/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://notion.sourceforge.net/
 COMMENT=	Tiling window manager based on ion3
 LICENSE=	ion-license AND gnu-lgpl-v2.1
 
@@ -18,13 +19,13 @@ WRKSRC=		${WRKDIR}/${DISTNAME:S/-src//}
 USE_LANGUAGES=	c99
 USE_TOOLS+=	gmake msgfmt pax pkg-config
 
-LUA_VERSIONS_INCOMPATIBLE=	53
+LUA_VERSIONS_ACCEPTED=	52 51
 
 MAKE_FLAGS+=	PREFIX=${PREFIX}
 MAKE_FLAGS+=	EXAMPLEDIR=${PREFIX}/share/examples/notion
 MAKE_FLAGS+=	MANDIR=${PREFIX}/${PKGMANDIR}
 MAKE_FLAGS+=	X11_PREFIX=${BUILDLINK_PREFIX.libX11}
-MAKE_FLAGS+=	X11_LIBS="${COMPILER_RPATH_FLAG}${X11_PREFIX}/lib -L$(X11_PREFIX)/lib -lX11 -lXext"
+MAKE_FLAGS+=	X11_LIBS="${COMPILER_RPATH_FLAG}${X11_PREFIX}/lib -L${X11_PREFIX}/lib -lX11 -lXext"
 MAKE_FLAGS+=	LUA_INTERPRETER=${LUA_INTERPRETER}
 MAKE_FLAGS+=	LUA_COMPILER=${LUA_COMPILER}
 MAKE_FLAGS+=	LUA_VERSION=${_LUA_DOT_VERSION}
@@ -63,10 +64,13 @@ INSTALLATION_DIRS=	${EGDIR}
 CONF_FILES+=	${EGDIR}/${f} ${PKG_SYSCONFDIR}/${f}
 .endfor
 
+BUILDLINK_TRANSFORM.Darwin+=	rm:-Wl,--as-needed
+
 # Abuse buildlink to add required libraries.
 BUILDLINK_TRANSFORM.SunOS+=	opt:-Wl,--as-needed:-lsocket
-BUILDLINK_TRANSFORM.SunOS+=	rm:-Wl,-whole-archive
+BUILDLINK_TRANSFORM.SunOS+=	rm:-Wl,--export-dynamic
 BUILDLINK_TRANSFORM.SunOS+=	rm:-Wl,-no-whole-archive
+BUILDLINK_TRANSFORM.SunOS+=	rm:-Wl,-whole-archive
 
 post-install:
 	cd ${WRKSRC} && pax -rw contrib ${DESTDIR}${EGDIR}

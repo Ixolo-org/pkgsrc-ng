@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2023/10/30 10:27:01 pho Exp $
+
+BLAKE2s (storable-tuple-0.1.tar.gz) = 50ab795112bcdefee67e8621ef5303adc9a911dd743d06881220a16d9caa509e
+SHA512 (storable-tuple-0.1.tar.gz) = 3346447a26b805132d5eedbb0ef6d8f8422c3f81d2ba23a02443fb3519ce9fe5c3433f04def616f4748dbc3e3d6ced5a9322dcdce4365ba8eab8709f06bb1b0a
+Size (storable-tuple-0.1.tar.gz) = 2414 bytes

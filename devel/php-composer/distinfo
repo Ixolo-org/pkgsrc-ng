@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.31 2022/08/23 15:10:36 tpaul Exp $
+
+BLAKE2s (php-composer/2.2.18/composer.phar) = dbaeff3bcc073ae6a4a5799c38c2acc20d534dfae4c2924e920cba23b91ccc69
+SHA512 (php-composer/2.2.18/composer.phar) = 3353994fbe813daa716f1be9f4646dff2248e07a6d38758342befcfb29c14c5ea673e484a035a5958bfd883d6a2b1099a67743299d4fe4ba83cd68f8333ff7f8
+Size (php-composer/2.2.18/composer.phar) = 2389845 bytes

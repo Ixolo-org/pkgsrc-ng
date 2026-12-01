@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.17 2016/06/08 19:25:00 wiz Exp $
+# $NetBSD: Makefile,v 1.31 2026/07/16 19:05:51 wiz Exp $
 
 DISTNAME=	Catalyst-Plugin-Session-Store-Delegate-0.06
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	8
+PKGREVISION=	18
 CATEGORIES=	www perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Catalyst/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Catalyst-Plugin-Session-Store-Delegate/
+HOMEPAGE=	https://metacpan.org/release/Catalyst-Plugin-Session-Store-Delegate
 COMMENT=	Delegate session storage to an application model object
 LICENSE=	${PERL5_LICENSE}
 
@@ -17,11 +17,11 @@ DEPENDS+=	p5-Moose-[0-9]*:../../devel/p5-Moose
 DEPENDS+=	p5-MooseX-Emulate-Class-Accessor-Fast-[0-9]*:../../devel/p5-MooseX-Emulate-Class-Accessor-Fast
 DEPENDS+=	p5-namespace-clean-[0-9]*:../../devel/p5-namespace-clean
 
-BUILD_DEPENDS+=	p5-Test-Simple>=1.001010:../../devel/p5-Test-Simple
-
-USE_LANGUAGES=	# empty
-PERL5_PACKLIST= auto/Catalyst/Plugin/Session/Store/Delegate/.packlist
+USE_LANGUAGES=		# empty
+PERL5_PACKLIST=		auto/Catalyst/Plugin/Session/Store/Delegate/.packlist
 PERL5_MODULE_TYPE=	Module::Install::Bundled
+
+MAKE_ENV+=	PERL_USE_UNSAFE_INC=1
 
 .include "../../lang/perl5/module.mk"
 .include "../../mk/bsd.pkg.mk"

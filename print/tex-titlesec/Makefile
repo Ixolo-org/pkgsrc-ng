@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.6 2016/06/16 04:06:17 markd Exp $
+# $NetBSD: Makefile,v 1.13 2025/05/10 23:55:00 markd Exp $
 
 DISTNAME=	titlesec
-PKGNAME=	tex-${DISTNAME}-2.10.2
-TEXLIVE_REV=	40129
+PKGNAME=	tex-${DISTNAME}-2.17
+TEXLIVE_REV=	73302
 
 MAINTAINER=	minskim@NetBSD.org
+HOMEPAGE=	https://ctan.org/pkg/titlesec
 COMMENT=	Select alternative section titles
-LICENSE=	lppl-1.3c
+LICENSE=	mit
 
-CONFLICTS+=	teTeX-texmf<=3.0nb18
 DEPENDS+=	tex-graphics-[0-9]*:../../print/tex-graphics
 
 .include "../../print/texlive/package.mk"

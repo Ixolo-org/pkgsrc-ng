@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/04 02:47:16 agc Exp $
+$NetBSD: distinfo,v 1.8 2021/10/26 11:30:12 nia Exp $
 
-SHA1 (Plack-Middleware-Debug-0.16.tar.gz) = 3056e7cc07cad7a80edcc51280191eac46ad5e1d
-RMD160 (Plack-Middleware-Debug-0.16.tar.gz) = af252b4c430477ddca56f007c43d8986addee2a4
-SHA512 (Plack-Middleware-Debug-0.16.tar.gz) = dc2202fc7a3dcae4c8082cd6febe478fbe5b2a38299a6606b3cbe6cee70d8fdd8d7e8057432b6cad07f7db297502b96a9a6f026d9d7f74ba94969113d9e0b418
-Size (Plack-Middleware-Debug-0.16.tar.gz) = 54328 bytes
+BLAKE2s (Plack-Middleware-Debug-0.18.tar.gz) = d0eb9abb85283e23b392753b15d824ba6bc9f9290611a13197671985a111c2ce
+SHA512 (Plack-Middleware-Debug-0.18.tar.gz) = 802a9aafbebf7a0bcd49c82ab64f240444369128d45b52c6602ce740fe664d7eaec7d27fa17daf946182de0cc4ac73421c9f467dda897c270c5c3d933d39130a
+Size (Plack-Middleware-Debug-0.18.tar.gz) = 54336 bytes

@@ -1,6 +1,7 @@
-# $NetBSD: Makefile,v 1.1 2016/07/25 09:18:51 cheusov Exp $
+# $NetBSD: Makefile,v 1.8 2026/07/24 15:56:05 taca Exp $
 
-DISTNAME=		herisvm-0.7.0
+DISTNAME=		herisvm-0.8.0
+PKGREVISION=		6
 CATEGORIES=		math
 MASTER_SITES=		${MASTER_SITE_GITHUB:=cheusov/}
 

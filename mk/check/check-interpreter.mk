@@ -1,4 +1,4 @@
-# $NetBSD: check-interpreter.mk,v 1.31 2016/03/11 21:11:47 dholland Exp $
+# $NetBSD: check-interpreter.mk,v 1.34 2023/06/14 10:28:46 riastradh Exp $
 #
 # This file checks that after installation, all files of the package
 # that start with a "#!" line will find their interpreter. Files that
@@ -26,6 +26,8 @@
 #
 #	Example: share/package1/* share/package2/somefile
 #
+# See also:
+#	../configure/replace-interpreter.mk
 
 .if ${PKG_DEVELOPER:Uno} != "no"
 CHECK_INTERPRETER?=		yes
@@ -45,8 +47,9 @@ privileged-install-hook: _check-interpreter
 .endif
 
 _check-interpreter: error-check .PHONY
-	@${STEP_MSG} "Checking for non-existent script interpreters in ${PKGNAME}"
-	${RUN} cd ${DESTDIR}${PREFIX};					\
+	${RUN}								\
+	${STEP_MSG} "Checking for non-existent script interpreters in ${PKGNAME}"; \
+	cd ${DESTDIR}${PREFIX};						\
 	${_CHECK_INTERP_FILELIST_CMD} | ${SORT} | ${SED} 's,\\,\\\\,g' |\
 	while read file; do						\
 		case "$$file" in					\
@@ -78,7 +81,7 @@ _check-interpreter: error-check .PHONY
 			continue;;					\
 		esac;							\
 		if { [ ! -f ${DESTDIR:Q}"$$interp" ] &&			\
-		     [ ! -f "$$interp" ]; }; then			\
+		     [ ! -f ${_CROSS_DESTDIR:U:Q}"$$interp" ]; }; then	\
 			${DELAYED_ERROR_MSG} "[check-interpreter.mk] The interpreter \"$$interp\" of \"${DESTDIR}${PREFIX}/$$file\" does not exist."; \
 		fi;							\
 	done

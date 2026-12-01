@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 03:28:21 agc Exp $
+$NetBSD: distinfo,v 1.5 2021/10/26 10:16:45 nia Exp $
 
-SHA1 (IO-Handle-Util-0.01.tar.gz) = 39b1f64953157568b1638ff37e34a28ad7bedf26
-RMD160 (IO-Handle-Util-0.01.tar.gz) = bc8c1b872ca1f82a6ec80c385cc778fb9f125f39
-SHA512 (IO-Handle-Util-0.01.tar.gz) = 45e139d2d287e27bb64b262172a02d2df2f5ca159a9233a51a830a57a21f3a14b802c579aa311dbee878f19eedbeb0049c7881081349356c59e1a31fbed351a9
-Size (IO-Handle-Util-0.01.tar.gz) = 13723 bytes
+BLAKE2s (IO-Handle-Util-0.02.tar.gz) = eaf5c5849b0d4cd7d5637614eb7573737b5853b2fdef484483d542a0449ffb5f
+SHA512 (IO-Handle-Util-0.02.tar.gz) = 54b8c78f61915953ec8c484f50d0d64c965626ff45bda5ebed9f5e414a0a1011ba4d6aa2aa543991654718c06bb69860de80861dde472da295bde60ac7563b2b
+Size (IO-Handle-Util-0.02.tar.gz) = 37457 bytes

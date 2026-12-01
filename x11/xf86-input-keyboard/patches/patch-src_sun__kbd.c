@@ -1,29 +1,15 @@
-$NetBSD: patch-src_sun__kbd.c,v 1.1 2015/04/06 13:28:22 tnn Exp $
+$NetBSD: patch-src_sun__kbd.c,v 1.4 2025/04/22 15:45:04 nia Exp $
 
---- src/sun_kbd.c.orig	2013-03-27 00:56:38.000000000 +0000
+Add missing includes for NBBY, ioctl.
+
+--- src/sun_kbd.c.orig	2025-04-22 15:42:15.259362430 +0000
 +++ src/sun_kbd.c
-@@ -49,6 +49,12 @@
- #include "config.h"
- #endif
- 
-+#include <unistd.h> /* for ioctl */
-+#include <sys/stropts.h>
-+#include <sys/vuid_event.h>
-+#include <sys/kbd.h>
-+#include <sys/note.h>	/* needed before including older versions of hid.h */
-+#include <sys/usb/clients/hid/hid.h>
- #include <xorg-server.h>
- #include "xf86.h"
- #include "xf86Priv.h"
-@@ -56,11 +62,6 @@
+@@ -56,6 +56,8 @@
  #include "xf86OSKbd.h"
  #include "sun_kbd.h"
  
--#include <sys/stropts.h>
--#include <sys/vuid_event.h>
--#include <sys/kbd.h>
--#include <sys/note.h>	/* needed before including older versions of hid.h */
--#include <sys/usb/clients/hid/hid.h>
- 
- static int KbdOn(InputInfoPtr pInfo, int what);
- static Bool OpenKeyboard(InputInfoPtr pInfo);
++#include <sys/types.h>
++#include <sys/ioctl.h>
+ #include <sys/stropts.h>
+ #include <sys/vuid_event.h>
+ #include <sys/kbd.h>

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.13 2016/04/10 07:58:17 mef Exp $
+$NetBSD: distinfo,v 1.21 2025/08/10 02:05:24 wen Exp $
 
-SHA1 (Graph-0.9704.tar.gz) = 7963b2a37aaa98ee328c1ef2e0836b606a5e8da3
-RMD160 (Graph-0.9704.tar.gz) = 2046a57ad59b3f2e16ae72f729f9799f3f973e98
-SHA512 (Graph-0.9704.tar.gz) = 1eed5049577112cc2e41a83f6b3b6a22a08170597b5cb89e2eab6cc68386bfd989d3953d7ceab85bcfbd7d097a6925bd8eb43f48eed1ac07469ea4b2432149da
-Size (Graph-0.9704.tar.gz) = 146930 bytes
+BLAKE2s (Graph-0.9735.tar.gz) = 365ca3bb243b2a9f79939fdbb5f67f4921694dc2168c070152e9b01b04157e49
+SHA512 (Graph-0.9735.tar.gz) = 2cfb2d04494005f0e9ce65bf3b615ec8df3946e58307c08a210e374445f9827aade97d0166bc05ee6b72c6d311d0c7c82309e2ebcf1d9ecc2b307d5b1d89c8fe
+Size (Graph-0.9735.tar.gz) = 151875 bytes

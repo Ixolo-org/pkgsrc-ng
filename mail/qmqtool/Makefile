@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.12 2016/07/09 06:38:31 wiz Exp $
+# $NetBSD: Makefile,v 1.21 2022/06/28 11:34:33 wiz Exp $
 #
 
-DISTNAME=		qmqtool-1.14
-PKGREVISION=		2
+DISTNAME=		qmqtool-1.15
+PKGREVISION=		6
 CATEGORIES=		mail
 MASTER_SITES=		${HOMEPAGE}/files/
 EXTRACT_SUFX=		.tgz
 
 MAINTAINER=		schmonz@NetBSD.org
-HOMEPAGE=		http://jeremy.kister.net/code/qmqtool/
+HOMEPAGE=		https://jeremy.kister.net/code/qmqtool/
 COMMENT=		View and safely modify qmail queue
 LICENSE=		artistic
 
@@ -23,15 +23,21 @@ CONFIGURE_ARGS+=	--scriptdir=${PREFIX:Q}/sbin
 BUILD_TARGET=		qmqtool
 
 SUBST_CLASSES+=		paths
-SUBST_FILES.paths=	${WRKSRC}/src/qmqtool
-SUBST_SED.paths+=	-e 's,@PS@,${PS},g'
-SUBST_SED.paths+=	-e 's,@GREP@,${GREP},g'
-SUBST_SED.paths+=	-e 's,@RCD_SCRIPTS_DIR@,${RCD_SCRIPTS_DIR},g'
 SUBST_STAGE.paths=	pre-configure
+SUBST_FILES.paths=	src/qmqtool
+SUBST_VARS.paths=	PS
+SUBST_VARS.paths+=	GREP
+SUBST_VARS.paths+=	RCD_SCRIPTS_DIR
+
+SUBST_CLASSES+=		users
+SUBST_STAGE.users=	pre-configure
+SUBST_FILES.users=	src/qmqtool
+SUBST_VARS.users=	QMAIL_SEND_USER
+SUBST_VARS.users+=	QMAIL_QUEUE_USER
 
 INSTALLATION_DIRS=	${PKGMANDIR}/man8 sbin
 INSTALLATION_DIRS+=	share/doc/qmqtool share/examples/qmqtool
-BUILD_DEFS+=		QMAILDIR
+BUILD_DEFS+=		QMAILDIR QMAIL_QUEUE_USER QMAIL_SEND_USER
 
 do-install:
 	${INSTALL_SCRIPT} ${WRKSRC}/qmqtool ${DESTDIR}${PREFIX}/sbin

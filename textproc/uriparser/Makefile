@@ -1,30 +1,27 @@
-# $NetBSD: Makefile,v 1.7 2012/10/25 06:57:05 asau Exp $
-#
+# $NetBSD: Makefile,v 1.24.4.1 2026/11/11 13:21:54 maya Exp $
 
-DISTNAME=	uriparser-0.7.7
+DISTNAME=	uriparser-1.0.3
 CATEGORIES=	textproc
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=uriparser/}
-EXTRACT_SUFX=	.tar.bz2
+MASTER_SITES=	${MASTER_SITE_GITHUB:=uriparser/}
+GITHUB_RELEASE=	${DISTNAME}
+EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://uriparser.sourceforge.net/
+HOMEPAGE=	https://uriparser.github.io/
 COMMENT=	URI parsing library
 LICENSE=	modified-bsd
 
-GNU_CONFIGURE=	yes
-CONFIGURE_ARGS+= --disable-doc
-USE_LIBTOOL=	yes
-USE_FEATURES=	snprintf
-PKGCONFIG_OVERRIDE+= liburiparser.pc.in
-#TEST_TARGET=	check
+USE_FEATURES=		snprintf
+PKGCONFIG_OVERRIDE+=	liburiparser.pc.in
 
-.include "../../mk/bsd.fast.prefs.mk"
+CMAKE_CONFIGURE_ARGS+=		-DURIPARSER_BUILD_DOCS=OFF
 
-# needs "libcpptest" for test
-#.if !empty(PKGSRC_RUN_TEST:M[Yy][Ee][Ss])
-#USE_LANGUAGES=	c c++
-#.else
-CONFIGURE_ARGS+= --disable-test
-#.endif
+# reallocarray etc
+CFLAGS.NetBSD+=		-D_OPENBSD_SOURCE
+CFLAGS.SunOS+=		-D__EXTENSIONS__
 
+LDFLAGS.SunOS+=		-lsocket -lnsl
+
+.include "options.mk"
+.include "../../devel/cmake/build.mk"
 .include "../../mk/bsd.pkg.mk"

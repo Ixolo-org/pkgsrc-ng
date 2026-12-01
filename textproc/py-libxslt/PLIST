@@ -1,5 +1,10 @@
-@comment $NetBSD: PLIST,v 1.1.1.1 2004/01/04 11:48:30 recht Exp $
+@comment $NetBSD: PLIST,v 1.3 2022/10/13 11:22:25 wiz Exp $
 ${PYSITELIB}/libxslt.py
 ${PYSITELIB}/libxslt.pyc
 ${PYSITELIB}/libxslt.pyo
+${PLIST.py2x}${PYSITELIB}/${EGG_INFODIR}
+${PLIST.py3x}${PYSITELIB}/${EGG_INFODIR}/PKG-INFO
+${PLIST.py3x}${PYSITELIB}/${EGG_INFODIR}/SOURCES.txt
+${PLIST.py3x}${PYSITELIB}/${EGG_INFODIR}/dependency_links.txt
+${PLIST.py3x}${PYSITELIB}/${EGG_INFODIR}/top_level.txt
 ${PYSITELIB}/libxsltmod.so

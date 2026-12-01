@@ -1,9 +1,7 @@
-# $NetBSD: options.mk,v 1.12 2016/04/13 13:52:27 hauke Exp $
+# $NetBSD: options.mk,v 1.18 2021/10/03 17:53:11 hauke Exp $
 
 PKG_OPTIONS_VAR=		PKG_OPTIONS.xemacs
-PKG_SUPPORTED_OPTIONS=		ldap xface canna x11 debug
-
-PKG_SUGGESTED_OPTIONS=		x11
+PKG_SUPPORTED_OPTIONS+=		ldap canna debug
 
 .include "../../mk/bsd.options.mk"
 
@@ -12,12 +10,6 @@ PKG_SUGGESTED_OPTIONS=		x11
 ###
 PLIST_VARS+=		x11
 .if !empty(PKG_OPTIONS:Mx11)
-.  include "../../mk/jpeg.buildlink3.mk"
-.  include "../../graphics/png/buildlink3.mk"
-.  include "../../graphics/tiff/buildlink3.mk"
-.  include "../../x11/libXpm/buildlink3.mk"
-.  include "../../mk/xaw.buildlink3.mk"
-.  include "../../x11/xbitmaps/buildlink3.mk"
 PLIST.x11=		yes
 CONFIGURE_ARGS+=	--with-x
 CONFIGURE_ARGS+=	--with-jpeg
@@ -29,12 +21,36 @@ CONFIGURE_ARGS+=	--site-libraries=${PREFIX}/lib:${X11BASE}/lib
 CONFIGURE_ARGS+=	--site-runtime-libraries=${PREFIX}/lib:${X11BASE}/lib
 # Lucid widgets
 CONFIGURE_ARGS+=	--with-toolbars=yes
-CONFIGURE_ARGS+=	--with-menubars=yes
+CONFIGURE_ARGS+=	--with-menubars=lucid
 CONFIGURE_ARGS+=	--with-scrollbars=lucid
-CONFIGURE_ARGS+=	--with-dialogs=lucid
-CONFIGURE_ARGS+=	--with-widgets=lucid
+# Setting these to 'lucid' will sneak in Motif, so don't
+CONFIGURE_ARGS+=	--with-dialogs=athena
+CONFIGURE_ARGS+=	--with-widgets=athena
 CONFIGURE_ARGS+=	--with-athena=xaw
 CONFIGURE_ARGS+=	--with-xim=xlib
+
+SUBST_CLASSES+=			desktop-file
+SUBST_STAGE.desktop-file=	pre-configure
+SUBST_MESSAGE.desktop-file=	Fixing paths in XEmacs desktop file
+SUBST_VARS.desktop-file=	PREFIX LIBDIR
+SUBST_FILES.desktop-file=	etc/xemacs.desktop
+
+INSTALLATION_DIRS+=		share/applications
+
+post-extract-x11:
+	cp ${FILESDIR}/xemacs.desktop ${WRKSRC}/etc/
+
+post-install-x11:
+	${INSTALL_DATA} ${WRKSRC}/etc/xemacs.desktop \
+		${DESTDIR}${PREFIX}/share/applications/
+
+.  include "../../sysutils/desktop-file-utils/desktopdb.mk"
+.  include "../../mk/jpeg.buildlink3.mk"
+.  include "../../graphics/png/buildlink3.mk"
+.  include "../../graphics/tiff/buildlink3.mk"
+.  include "../../x11/libXpm/buildlink3.mk"
+.  include "../../mk/xaw.buildlink3.mk"
+.  include "../../x11/xbitmaps/buildlink3.mk"
 .else
 CONFIGURE_ARGS+=	--without-x
 CONFIGURE_ARGS+=	--without-jpeg
@@ -44,6 +60,10 @@ CONFIGURE_ARGS+=	--without-xpm
 CONFIGURE_ARGS+=	--site-includes=${PREFIX}/include
 CONFIGURE_ARGS+=	--site-libraries=${PREFIX}/lib
 CONFIGURE_ARGS+=	--site-runtime-libraries=${PREFIX}/lib
+
+# Nothing to do
+post-extract-x11:
+post-install-x11:
 .endif
 
 .if !empty(PKG_OPTIONS:Mldap)
@@ -62,15 +82,16 @@ CONFIGURE_ARGS+=	--without-xface
 
 PLIST_VARS+=		canna
 .if !empty(PKG_OPTIONS:Mcanna)
-.  include "../../inputmethod/canna-lib/buildlink3.mk"
 CONFIGURE_ARGS+=	--with-canna
+.  include "../../inputmethod/canna-lib/buildlink3.mk"
 PLIST.canna=		yes
 .else
 CONFIGURE_ARGS+=	--without-canna
 .endif
 
-PLIST_VARS+=            debug
+PLIST_VARS+=		debug
 .if !empty(PKG_OPTIONS:Mdebug)
-CFLAGS+=                -g3
-INSTALL_UNSTRIPPED=     yes
+CONFIGURE_ARGS+=	--debug
+CFLAGS+=		-g3
+INSTALL_UNSTRIPPED=	yes
 .endif

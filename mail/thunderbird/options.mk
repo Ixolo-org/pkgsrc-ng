@@ -1,15 +1,17 @@
-# $NetBSD: options.mk,v 1.18 2016/02/25 15:00:51 jperkin Exp $
+# $NetBSD: options.mk,v 1.25 2024/08/20 14:11:52 ryoon Exp $
 
 PKG_OPTIONS_VAR=	PKG_OPTIONS.thunderbird
-PKG_SUPPORTED_OPTIONS=	alsa debug mozilla-jemalloc gnome \
-			official-mozilla-branding pulseaudio \
-			mozilla-lightning
-PKG_SUGGESTED_OPTIONS=	mozilla-lightning
 
-PLIST_VARS+=		branding nobranding debug gnome jemalloc
+PKG_SUPPORTED_OPTIONS=	alsa dbus debug mozilla-jemalloc \
+			official-mozilla-branding pulseaudio
 
-PKG_SUGGESTED_OPTIONS.Linux+=	alsa mozilla-jemalloc
-PKG_SUGGESTED_OPTIONS.*+=	pulseaudio
+PLIST_VARS+=		debug jemalloc
+
+.if ${OPSYS} == "Linux"
+PKG_SUGGESTED_OPTIONS+=	alsa pulseaudio mozilla-jemalloc dbus
+.else
+PKG_SUGGESTED_OPTIONS+=	dbus
+.endif
 
 .include "../../mk/bsd.options.mk"
 
@@ -18,15 +20,6 @@ CONFIGURE_ARGS+=	--enable-alsa
 .include "../../audio/alsa-lib/buildlink3.mk"
 .else
 CONFIGURE_ARGS+=	--disable-alsa
-.endif
-
-.if !empty(PKG_OPTIONS:Mgnome)
-.include "../../devel/libgnomeui/buildlink3.mk"
-.include "../../sysutils/gnome-vfs/buildlink3.mk"
-CONFIGURE_ARGS+=	--enable-gnomevfs --enable-dbus --enable-gnomeui
-PLIST.gnome=		yes
-.else
-CONFIGURE_ARGS+=	--disable-gnomevfs --disable-dbus --disable-gnomeui
 .endif
 
 .if !empty(PKG_OPTIONS:Mmozilla-jemalloc)
@@ -54,23 +47,19 @@ CONFIGURE_ARGS+=	--enable-pulseaudio
 CONFIGURE_ARGS+=	--disable-pulseaudio
 .endif
 
-.if !empty(PKG_OPTIONS:Mmozilla-lightning)
-CONFIGURE_ARGS+=	--enable-calendar
-PLIST_SRC+=		PLIST.lightning
-XPI_FILES+=		${WRKSRC}/${OBJDIR}/dist/xpi-stage/gdata-provider.xpi
-XPI_FILES+=		${WRKSRC}/${OBJDIR}/dist/xpi-stage/lightning.xpi
+.if !empty(PKG_OPTIONS:Mdbus)
+.include "../../sysutils/dbus-glib/buildlink3.mk"
+CONFIGURE_ARGS+=	--enable-dbus
 .else
-CONFIGURE_ARGS+=	--disable-calendar
+CONFIGURE_ARGS+=	--disable-dbus
 .endif
 
 .if !empty(PKG_OPTIONS:Mofficial-mozilla-branding)
 CONFIGURE_ARGS+=	--enable-official-branding
-PLIST.branding=		yes
 LICENSE=		mozilla-trademark-license
 RESTRICTED=		Trademark holder prohibits distribution of modified versions.
 NO_BIN_ON_CDROM=	${RESTRICTED}
 NO_BIN_ON_FTP=		${RESTRICTED}
 .else
 CONFIGURE_ARGS+=	--disable-official-branding
-PLIST.nobranding=	yes
 .endif

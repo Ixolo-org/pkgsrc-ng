@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2026/04/03 05:58:08 markd Exp $
+
+BLAKE2s (hitex.r77830.tar.xz) = a9e666daffcc0ac876a4a974d17527002b2da1c3998411a4abc8073e25f5f5e3
+SHA512 (hitex.r77830.tar.xz) = 505133beebf29521c3a8339d1f65a3996c0bd60dbcd4cf7fe7ceb7aa694c8af04537db8e1b0d518fa60773abdefe0be9443f10f50f5249afbebb7398e943a1e1
+Size (hitex.r77830.tar.xz) = 5540 bytes

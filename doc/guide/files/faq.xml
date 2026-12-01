@@ -1,4 +1,4 @@
-<!-- $NetBSD: faq.xml,v 1.54 2016/07/10 07:46:29 rillig Exp $ -->
+<!-- $NetBSD: faq.xml,v 1.60 2025/01/30 20:18:09 gdt Exp $ -->
 
 <chapter id="faq"> <?dbhtml filename="faq.html"?>
 <title>Frequently Asked Questions</title>
@@ -31,14 +31,14 @@ it contains items for both pkgsrc users and developers.</para>
 
       <listitem>
 	<para><ulink
-	    url="http://www.NetBSD.org/mailinglists/index.html#pkgsrc-bulk">pkgsrc-bulk</ulink>:
+	    url="https://www.NetBSD.org/mailinglists/index.html#pkgsrc-bulk">pkgsrc-bulk</ulink>:
 	  A list where the results of pkgsrc bulk builds are sent and
 	  discussed.</para>
       </listitem>
 
       <listitem>
 	<para><ulink
-	    url="http://www.NetBSD.org/mailinglists/index.html#pkgsrc-changes">pkgsrc-changes</ulink>:
+	    url="https://www.NetBSD.org/mailinglists/index.html#pkgsrc-changes">pkgsrc-changes</ulink>:
 	  This list is for those who are interested in getting a
 	  commit message for every change committed to pkgsrc. It is
 	  also available in digest form, meaning one daily message
@@ -55,7 +55,7 @@ it contains items for both pkgsrc users and developers.</para>
 </programlisting>
 
 <para>Archives for all these mailing lists are available from
-<ulink url="http://mail-index.NetBSD.org/"/>.</para>
+<ulink url="https://mail-index.NetBSD.org/"/>.</para>
 
 </sect1>
 
@@ -66,7 +66,7 @@ it contains items for both pkgsrc users and developers.</para>
 
 <para>The directory <filename>pkgsrc/pkgtools</filename> contains
 a number of useful utilities for both users and developers of pkgsrc.  This
-section attempts only to make the reader aware of the utilities and when
+section attempts only to make the reader aware of some of the utilities and when
 they might be useful, and not to duplicate the documentation that comes
 with each package.</para>
 
@@ -87,7 +87,7 @@ with each package.</para>
 
   <listitem>
     <para><filename role="pkg">pkgtools/digest</filename>:
-      Calculates various kinds of checksums (including SHA1).</para>
+      Calculates various kinds of checksums (including SHA3).</para>
   </listitem>
 
   <listitem>
@@ -280,9 +280,6 @@ you will have to add the following line into
 X11_TYPE=modular
 </programlisting>
 
-<note><para>The DragonFly operating system defaults to using modular X.org from pkgsrc.
-</para></note>
-
 </sect1>
 
 <!-- ================================================================== -->
@@ -444,13 +441,15 @@ the one that corresponds to your release (determine via <command>uname
 <!-- ================================================================== -->
 
 <sect1 id="using-sudo-with-pkgsrc">
-<title>Using 'sudo' with pkgsrc</title>
+<title>Using 'sudo' or `priv` with pkgsrc</title>
 
 <para>When installing packages as non-root user and using the just-in-time
 &man.su.1; feature of pkgsrc, it can become annoying to type in the root
 password for each required package installed.  To avoid this, the sudo
 package can be used, which does password caching over a limited time.  To
-use it, install sudo (either as binary package or from
+use it, install <command>sudo</command> or
+<command>priv</command> (either as binary package, from
+<filename role="pkg">security/priv</filename>, or
 <filename role="pkg">security/sudo</filename>) and then put the
 following into your &mk.conf;, somewhere
 <emphasis>after</emphasis> the definition of the
@@ -458,9 +457,15 @@ following into your &mk.conf;, somewhere
 
 <programlisting>
 .if exists(${LOCALBASE}/bin/sudo)
-SU_CMD=        ${LOCALBASE}/bin/sudo /bin/sh -c
+SU_CMD=        ${LOCALBASE}/bin/sudo -E /bin/sh -c
 .endif
 </programlisting>
+
+<para>Note the <command>-E</command> flag; that tells
+<command>sudo</command> to preserve the environment.
+Without this, the bin-install target will fail when building a
+package with a non-default python version.
+</para>
 
 </sect1>
 
@@ -516,7 +521,7 @@ do this, refer to the following two tools (installed as part of the
     from the NetBSD ftp server:</para>
 
     <para><ulink
-    url="ftp://ftp.NetBSD.org/pkgsrc/distfiles/pkg-vulnerabilities"/></para>
+    url="https://ftp.NetBSD.org/pub/NetBSD/packages/vulns/pkg-vulnerabilities"/></para>
   </listitem>
 
   <listitem>
@@ -529,15 +534,12 @@ do this, refer to the following two tools (installed as part of the
 
 </orderedlist>
 
-<para>Use of these tools is strongly recommended!  After
-<quote>pkg_install</quote> is installed, please read
-the package's message, which you can get by running <userinput>pkg_info -D
-pkg_install</userinput>.</para>
+<para>Use of these tools is strongly recommended!
+See <xref linkend="vulnerabilities"/> for instructions on how to automate checking and
+reporting.</para>
 
-<para>If this package is installed, pkgsrc builds will use it to
-perform a security check before building any package.  See <xref
-linkend="variables-affecting-build"/> for ways to control this
-check.</para>
+<para>If this database is installed, pkgsrc builds will use it to
+perform a security check before building any package.</para>
 
 </sect1>
 
@@ -563,6 +565,26 @@ check.</para>
 	programmers write so bad code that it only works for the
 	specific combination of <varname>CFLAGS</varname> they have
 	chosen.</para>
+
+<para>To find out where the CFLAGS are ignored, add the following lines to &mk.conf;:</para>
+
+<programlisting>
+CPPFLAGS+=              -Dpkgsrc___CPPFLAGS
+CFLAGS+=                -Dpkgsrc___CFLAGS
+CXXFLAGS+=              -Dpkgsrc___CXXFLAGS
+</programlisting>
+
+<para>Then run <command>bmake show-all-configure show-all-build</command>
+to see whether the above flags are passed to the actual build
+commands in general.</para>
+
+<para>To find out whether the flags are passed to individual compiler
+commands, have a look at the file <filename>work/.work.log</filename>. In
+most cases, the flags from the original command lines (the lines starting
+with <literal>[*]</literal>) are passed unmodified to the actual compiler
+(the lines starting with <literal>&lt;.&gt;</literal>). If the flag is
+missing from the actual compiler command, it must have been removed by
+the <link linkend="build.wrapper">pkgsrc compiler wrappers</link>.</para>
 
 </sect1>
 

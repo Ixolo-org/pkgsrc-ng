@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.8 2026/02/15 12:43:53 adam Exp $
+
+BLAKE2s (libsoup-3.6.6.tar.xz) = 25cb4330315286c1678edf7ebe7e659141e76bea9a5156414cf5ca0dbf8ea2f5
+SHA512 (libsoup-3.6.6.tar.xz) = 4018dc6f9823fd82cde0fecbb50cd1b5dd0ff4963f92f7ea465e67faf81e71580709eec59914ddbdff317963a88e4a8024e60e44087041175bc21e04022857d2
+Size (libsoup-3.6.6.tar.xz) = 1572004 bytes

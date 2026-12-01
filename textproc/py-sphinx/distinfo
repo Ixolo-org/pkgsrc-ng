@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.18 2016/04/23 17:48:55 adam Exp $
+$NetBSD: distinfo,v 1.74 2026/01/06 11:19:39 wiz Exp $
 
-SHA1 (Sphinx-1.4.1.tar.gz) = d18b856710b22ae9740147e21754ca5b851af9b2
-RMD160 (Sphinx-1.4.1.tar.gz) = f2b76faa446be86d8e62229eff5a2ffbb6f143f2
-SHA512 (Sphinx-1.4.1.tar.gz) = 3a01b37312a1ededf4b5820f285aabc3b3cc8265de60d3a973e6db776cfeeb75b5d344eb6982bf379188a2ed3c026f6a7e255153498f0f2ce0817e7f853b81c0
-Size (Sphinx-1.4.1.tar.gz) = 4259820 bytes
+BLAKE2s (sphinx-9.1.0.tar.gz) = b5fba9642491b875833e1e8907744770cf1717acdb2ec7573698c9545a6b9963
+SHA512 (sphinx-9.1.0.tar.gz) = 2c8b16935e14a8f827110461c530275f431949159eef47380198115d8abadaafdca06680c09722c0df7fd8ed8e16dbe1e3aa62a774164b7987247f6d8f8a20d3
+Size (sphinx-9.1.0.tar.gz) = 8718324 bytes

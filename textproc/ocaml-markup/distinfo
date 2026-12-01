@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2016/06/20 11:08:31 jaapb Exp $
+$NetBSD: distinfo,v 1.9 2022/05/02 18:20:27 jaapb Exp $
 
-SHA1 (markup-0.7.2.tar.gz) = e4f7c378a4e4fd69a3b1ad947a1c7b3a81b8a605
-RMD160 (markup-0.7.2.tar.gz) = e8071516331af8b1c33ec6c0e675611b0cfb2a75
-SHA512 (markup-0.7.2.tar.gz) = 72a87f54692a0b751c23e6b52bc4ecaa68334b0c6c067793cbf5b011b7d06ce7563f9aa2daeef3553ab48bb6cb9e592587b5a4f37279eaef7b45e19e5b372f73
-Size (markup-0.7.2.tar.gz) = 275010 bytes
+BLAKE2s (markup-1.0.3.tar.gz) = 76a924296732684ba9c593a134c1620579d8bb5eb9f5dd2d3cc93bab4de62d83
+SHA512 (markup-1.0.3.tar.gz) = 1bb030fa2d79f7a7ac2d04c07c72a39e83620757b1d7d8a33eea1ec9b4c32883a67de45d1eea9bfa6533ae8076009fab9af5f180ad2be9c1fef66e3e5937048a
+Size (markup-1.0.3.tar.gz) = 281554 bytes

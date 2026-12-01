@@ -1,18 +1,15 @@
-# $NetBSD: Makefile,v 1.44 2016/07/09 06:38:56 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.54 2022/06/28 11:35:50 wiz Exp $
 
 DISTNAME=	pgp50i-unix-src
 PKGNAME=	pgp5-5.0i
-PKGREVISION=	6
+PKGREVISION=	11
 CATEGORIES=	security
-MASTER_SITES=	ftp://ftp.pgpi.com/pub/pgp/5.0/unix/ \
-		ftp://ftp.au.pgpi.com/pub/pgp/5.0/unix/
+#MASTER_SITES=	ftp://ftp.pgpi.com/pub/pgp/5.0/unix/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	http://www.pgpi.org/
 COMMENT=	Public-key encryption and digital signature utilities (v5)
-# use of IDEA as crypto function
-LICENSE=	idea-license
+LICENSE=	pgp5-license
 
 MAKE_JOBS_SAFE=		no
 
@@ -21,7 +18,6 @@ USE_TOOLS+=	perl
 CONFLICTS=	pgraf-[0-9]*  	# Both have a `pgps' executable
 
 WRKSRC=		${WRKDIR}/pgp50i/src
-CRYPTO=		YES
 GNU_CONFIGURE=	YES
 
 PGPLIB=	${PREFIX}/share/pgp5

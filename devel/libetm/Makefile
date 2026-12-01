@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.18 2014/07/14 19:20:46 jperkin Exp $
-#
+# $NetBSD: Makefile,v 1.23 2026/06/14 18:20:48 nia Exp $
 
 DISTNAME=		ETM-1.09
 PKGNAME=		libetm-1.09
+PKGREVISION=		1
 CATEGORIES=		devel
-MASTER_SITES=		http://www.snake.net/software/ETM/
+MASTER_SITES=		https://www.aydogan.net/distfiles/devel/
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		${MASTER_SITES}
+#HOMEPAGE=		${MASTER_SITES}
 COMMENT=		Exception and termination manager
 
 MAKE_JOBS_SAFE=		no
@@ -15,7 +15,10 @@ MAKE_JOBS_SAFE=		no
 WRKSRC=			${WRKDIR}/etm
 INSTALLATION_DIRS=	include lib
 
-USE_TOOLS+=		groff
+USE_TOOLS+=		nroff
+
+# Uses "old-style function definitions".
+FORCE_C_STD=		gnu89
 
 post-patch:
 	${MV} ${WRKSRC}/Makefile ${WRKSRC}/Makefile.bak

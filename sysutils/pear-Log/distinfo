@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.13 2016/07/19 15:04:48 taca Exp $
+$NetBSD: distinfo,v 1.17 2021/10/26 11:20:00 nia Exp $
 
-SHA1 (pear/Log-1.13.1.tgz) = 98672ee76a7d97ccec17d21171c9f8977b73905b
-RMD160 (pear/Log-1.13.1.tgz) = d5f29fe2c8f3161534a3a007a38a13c47ebe451e
-SHA512 (pear/Log-1.13.1.tgz) = 246510b7dbff4dc9f9cdd951d76baf2dd377e30ffde6d38cadac10091dcb92f8095406edb6d8a87ebe2330d514ce99f355f84ebfe57cd8a3f3babc316995148a
-Size (pear/Log-1.13.1.tgz) = 46764 bytes
+BLAKE2s (pear/Log-1.13.3.tgz) = 3f7c43d24e718c564207276e6e5f63ffcf5c9b237c2afa97c2dce7ab30e4e04b
+SHA512 (pear/Log-1.13.3.tgz) = 76baf5f6c800252d30403f64f3390291193c208789e1a3b88b945bf4a28defcd465fe2313ec83487f0be95ba2a99ca75d41f4bfb01f83b84b50fdcdb68e901d4
+Size (pear/Log-1.13.3.tgz) = 46815 bytes

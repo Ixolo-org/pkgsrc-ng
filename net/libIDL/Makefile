@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.61 2016/02/25 08:27:04 jperkin Exp $
+# $NetBSD: Makefile,v 1.67 2026/09/02 19:03:59 wiz Exp $
 
 DISTNAME=	libIDL-0.8.14
-PKGREVISION=	4
+PKGREVISION=	8
 CATEGORIES=	net gnome
 MASTER_SITES=	${MASTER_SITE_GNOME:=sources/libIDL/0.8/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.gnome.org/
+HOMEPAGE=	https://www.gnome.org/
 COMMENT=	CORBA Interface Definition Language parser
 LICENSE=	gnu-lgpl-v2
 
@@ -21,6 +21,14 @@ INFO_FILES=		yes
 
 .if !empty(PKGSRC_COMPILER:Msunpro)
 CONFIGURE_ENV.SunOS+=	CPP=/usr/lib/cpp
+.endif
+
+.include "../../mk/bsd.prefs.mk"
+
+.if ${USE_CROSS_COMPILE:tl} == "yes"
+# XXX Needs to be adapted on platforms where long long is not formatted
+# with ll.
+CONFIGURE_ARGS+=	libIDL_cv_long_long_format=ll
 .endif
 
 TEST_TARGET=		check

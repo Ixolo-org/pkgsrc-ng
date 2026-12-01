@@ -1,38 +1,41 @@
-# $NetBSD: Makefile,v 1.27 2016/03/05 11:28:28 jperkin Exp $
-#
+# $NetBSD: Makefile,v 1.33 2025/01/06 21:49:06 ktnb Exp $
 
-DISTNAME=	gambatte_src-0.4.1
-PKGNAME=	${DISTNAME:S/_src//}
-PKGREVISION=	22
+DISTNAME=	gambatte_src-r571
+PKGNAME=	${DISTNAME:S/_src-r/-/1}
+PKGREVISION=	1
 CATEGORIES=	emulators
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=gambatte/}
+MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=gambatte/files/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://gambatte.sourceforge.net/
-COMMENT=	Game Boy Color emulator
-
-BUILD_DEPENDS+=	scons-[0-9]*:../../devel/scons
+HOMEPAGE=	https://emulation.gametechwiki.com/index.php/Gambatte
+COMMENT=	Game Boy Color emulator with high accuracy
+LICENSE=	gnu-gpl-v2
 
 USE_LANGUAGES=	c c++
-INSTALLATION_DIRS=	bin share/doc/gambatte
 
-SUBST_CLASSES+=		sdl
-SUBST_FILES.sdl=	gambatte_sdl/SConstruct
-SUBST_MESSAGE.sdl=	Fixing path to sdl-config.
-SUBST_SED.sdl=		-e "s,sdl-config,${LOCALBASE}/bin/sdl-config,"
-SUBST_STAGE.sdl=	pre-build
+BUILD_DIRS+=	libgambatte gambatte_sdl
 
-.include "options.mk"
+MKPIE_SUPPORTED=	no
 
-do-build:
-	cd ${WRKSRC}/libgambatte && ${PKGSRC_SETENV} ${MAKE_ENV} scons
-	cd ${WRKSRC}/gambatte_sdl && ${PKGSRC_SETENV} ${MAKE_ENV} scons
+SCONS_DO_INSTALL=	no
+
+MAKE_ENV+=		LINKFLAGS=${LDFLAGS:Q}
+
+SUBST_CLASSES+=		paths
+SUBST_STAGE.paths=	pre-configure
+SUBST_FILES.paths+=	gambatte_sdl/SConstruct
+SUBST_VARS.paths+=	PREFIX
+
+INSTALLATION_DIRS+=	bin
+INSTALLATION_DIRS+=	${PKGMANDIR}/man1
 
 do-install:
 	${INSTALL_PROGRAM} ${WRKSRC}/gambatte_sdl/gambatte_sdl \
 		${DESTDIR}${PREFIX}/bin
-	${INSTALL_DATA} ${WRKSRC}/README ${DESTDIR}${PREFIX}/share/doc/gambatte
+	${INSTALL_DATA} ${FILESDIR}/gambatte_sdl.1 \
+		${DESTDIR}${PREFIX}/${PKGMANDIR}/man1
 
+.include "../../devel/scons4/build.mk"
 .include "../../devel/SDL/buildlink3.mk"
 .include "../../devel/zlib/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

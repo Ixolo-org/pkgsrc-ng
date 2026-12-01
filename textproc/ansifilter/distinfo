@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2016/03/12 11:49:19 tnn Exp $
+$NetBSD: distinfo,v 1.6 2026/06/10 15:15:52 adam Exp $
 
-SHA1 (ansifilter-1.15.tar.bz2) = af42df7b6029bd8e0c0fe056518d1e1beee7e0e1
-RMD160 (ansifilter-1.15.tar.bz2) = fe8dfbbb39f0c0949ada2c30ba8c4655ca2b5a3c
-SHA512 (ansifilter-1.15.tar.bz2) = 7b624b11579c4a88271325054a6023d139ea7ff67fc5552b8ab8387eb16ea54c40c586f242a5ab7f8dd6bf226041bc61a03b5c6acb50e8f915341bd7cd9cdff8
-Size (ansifilter-1.15.tar.bz2) = 79966 bytes
+BLAKE2s (ansifilter-2.22.tar.bz2) = 154dcbb235bc332e639b228a7f246d8fcd48b57482025ad3b4a899545e4193b4
+SHA512 (ansifilter-2.22.tar.bz2) = 6f76532cef0f4083dfbf95a9e945d490388c8308401d03b715dc67eb0d0b76c1533d7abb329b986dfac44cbdf141b9783994041d54a44c5b47f3bd34d3489c97
+Size (ansifilter-2.22.tar.bz2) = 435974 bytes

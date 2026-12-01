@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.31 2014/05/17 16:10:49 wiz Exp $
+# $NetBSD: Makefile,v 1.39 2024/11/22 07:20:50 wiz Exp $
 
 DISTNAME=	yodl-1.31.18
-PKGREVISION=	10
+PKGREVISION=	14
 CATEGORIES=	textproc
-MASTER_SITES=	ftp://ftp.lilypond.org/pub/yodl/development/
+#MASTER_SITES=	ftp://ftp.lilypond.org/pub/yodl/development/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.xs4all.nl/~jantien/yodl/
+HOMEPAGE=	https://fbb-git.gitlab.io/yodl/
 COMMENT=	High-level document preparation system
 
 GNU_CONFIGURE=	YES
@@ -22,6 +22,9 @@ SUBST_STAGE.python=	pre-configure
 INSTALL_MAKE_FLAGS+=	prefix=${DESTDIR}${PREFIX}
 INSTALL_MAKE_FLAGS+=	infodir=${DESTDIR}${PREFIX}/${PKGINFODIR}
 INSTALL_MAKE_FLAGS+=	mandir=${DESTDIR}${PREFIX}/${PKGMANDIR}
+
+# parser.tab.c:102:10: fatal error: parser.tab.h: No such file or directory
+MAKE_JOBS_SAFE=	no
 
 .include "../../lang/python/application.mk"
 .include "../../devel/gettext-lib/buildlink3.mk"

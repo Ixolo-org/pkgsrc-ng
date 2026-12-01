@@ -1,17 +1,19 @@
-# $NetBSD: Makefile,v 1.9 2016/03/05 11:28:48 jperkin Exp $
+# $NetBSD: Makefile,v 1.16 2025/11/17 11:01:04 wiz Exp $
 #
 
 DISTNAME=	heirloom-mailx_12.5.orig
 PKGNAME=	heirloom-mailx-12.5
-PKGREVISION=	1
+PKGREVISION=	3
 CATEGORIES=	mail
 MASTER_SITES=	${MASTER_SITE_DEBIAN:=pool/main/h/heirloom-mailx/}
 EXTRACT_SUFX=	.tar.gz
 
 MAINTAINER=	jgw@sdf.org
-HOMEPAGE=	http://heirloom.sourceforge.net/mailx.html
+HOMEPAGE=	https://heirloom.sourceforge.net/mailx.html
 COMMENT=	BSD mail utility with MIME extensions
-LICENSE=	 original-bsd AND osl AND mpl-1.1
+LICENSE=	original-bsd AND osl AND mpl-1.1
+
+DEPENDS+=	mime-types-[0-9]*:../../misc/mime-types
 
 WRKSRC=		${WRKDIR}/heirloom-mailx-12.5
 

@@ -1,20 +1,20 @@
-# $NetBSD: Makefile,v 1.80 2016/08/03 10:23:25 adam Exp $
+# $NetBSD: Makefile,v 1.127 2026/09/02 19:04:36 wiz Exp $
 #
 
-DISTNAME=	rox-filer-2.10
-PKGNAME=	rox-2.10
-PKGREVISION=	28
+DISTNAME=	rox-filer-2.11
+PKGNAME=	rox-2.11
+PKGREVISION=	29
 CATEGORIES=	sysutils
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=rox/}
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	rxg@NetBSD.org
-HOMEPAGE=	http://rox.sourceforge.net/
+HOMEPAGE=	https://rox.sourceforge.net/
 COMMENT=	RISC OS-like filer for X
+LICENSE=	gnu-gpl-v2
 
 CONFLICTS=	rox-base-[0-9]*
 
-WRKSRC=		${WRKDIR}/${DISTNAME}
 DIST_SUBDIR=	rox
 
 USE_TOOLS+=		pax pkg-config
@@ -26,16 +26,15 @@ INSTALLATION_DIRS=	bin libexec/rox ${PKGMANDIR}/man1 \
 
 SUBST_CLASSES+=		path
 SUBST_MESSAGE.path=	Fixing hardcoded paths.
-SUBST_STAGE.path=	post-patch
-SUBST_FILES.path=	ROX-Filer/AppRun
-SUBST_FILES.path+=	ROX-Filer/src/choices.c
+SUBST_STAGE.path=	pre-configure
+SUBST_FILES.path=	ROX-Filer/src/choices.c
 SUBST_FILES.path+=	ROX-Filer/src/type.c
 SUBST_FILES.path+=	ROX-Filer/src/xdgmime.c
 SUBST_SED.path=		-e 's,/usr/local,${PREFIX},g'
 
 SUBST_CLASSES+=		bin
 SUBST_MESSAGE.bin=	Fixing binary path.
-SUBST_STAGE.bin=	post-patch
+SUBST_STAGE.bin=	pre-configure
 SUBST_FILES.bin=	ROX-Filer/AppRun
 SUBST_SED.bin=		-e 's,BIN="$$APP_DIR,BIN="${PREFIX}/libexec/rox,g'
 
@@ -69,12 +68,11 @@ BUILDLINK_DEPMETHOD.libXt?=	build
 
 .include "../../mk/dlopen.buildlink3.mk"
 .include "../../databases/shared-mime-info/buildlink3.mk"
+.include "../../devel/gettext-lib/buildlink3.mk"
 .include "../../devel/pango/buildlink3.mk"
-.include "../../devel/libglade/buildlink3.mk"
-.include "../../sysutils/gnome-vfs/buildlink3.mk"
 .include "../../textproc/libxml2/buildlink3.mk"
 .include "../../x11/gtk2/buildlink3.mk"
-.include "../../x11/libSM/buildlink3.mk"
 .include "../../x11/libX11/buildlink3.mk"
-.include "../../x11/libXt/buildlink3.mk"
+.include "../../x11/libICE/buildlink3.mk"
+.include "../../x11/libSM/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

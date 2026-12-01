@@ -1,6 +1,6 @@
-# $NetBSD: Makefile,v 1.7 2016/04/11 19:01:53 ryoon Exp $
+# $NetBSD: Makefile,v 1.43 2026/09/02 19:03:05 wiz Exp $
 
-DISTNAME=	ibus-libpinyin-1.6.92
+DISTNAME=	ibus-libpinyin-1.15.8
 PKGREVISION=	5
 CATEGORIES=	inputmethod chinese
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=libpinyin/}
@@ -15,6 +15,8 @@ USE_TOOLS+=	gmake intltool msgfmt pkg-config
 USE_LANGUAGES=	c c++
 USE_LIBTOOL=	yes
 
+PLIST_SUBST+=	PYVERSION_DIGIT=${PYTHON_VERSION}
+
 .include "options.mk"
 
 .include "../../mk/bsd.prefs.mk"
@@ -24,7 +26,7 @@ USE_LIBTOOL=	yes
 .  include "../../devel/libuuid/buildlink3.mk"
 .endif
 
-.if (!empty(PKGSRC_COMPILER:Mgcc) && !empty(CC_VERSION:Mgcc-4.[4-9]*)) || !empty(PKGSRC_COMPILER:Mclang)
+.if (!empty(PKGSRC_COMPILER:Mgcc) && ${CC_VERSION:Mgcc-4.[4-9]*}) || !empty(PKGSRC_COMPILER:Mclang)
 CONFIGURE_ARGS+=	--disable-boost
 .else
 CONFIGURE_ARGS+=	--enable-boost
@@ -32,9 +34,12 @@ CONFIGURE_ARGS+=	--with-boost=${BUILDLINK_PREFIX.boost-headers}
 .include "../../devel/boost-headers/buildlink3.mk"
 .endif
 
+.include "../../devel/glib2/schemas.mk"
 .include "../../devel/gettext-lib/buildlink3.mk"
+.include "../../devel/gettext-tools/msgfmt-desktop.mk"
 .include "../../databases/sqlite3/buildlink3.mk"
 .include "../../inputmethod/ibus/buildlink3.mk"
+BUILDLINK_API_DEPENDS.libpinyin+=	libpinyin>=2.7.91
 .include "../../textproc/libpinyin/buildlink3.mk"
 .include "../../lang/python/application.mk"
 .include "../../mk/bsd.pkg.mk"

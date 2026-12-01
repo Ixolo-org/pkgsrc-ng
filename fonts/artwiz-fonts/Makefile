@@ -1,18 +1,16 @@
-# $NetBSD: Makefile,v 1.18 2015/07/04 16:18:30 joerg Exp $
-#
+# $NetBSD: Makefile,v 1.23 2025/11/17 11:00:46 wiz Exp $
 
-DISTNAME=	artwiz-aleczapka-1.3
-PKGNAME=	${DISTNAME:S/aleczapka/fonts/}
-PKGREVISION=	4
+DISTNAME=	artwiz-aleczapka-en-1.3
+PKGNAME=	${DISTNAME:S/aleczapka-en/fonts/}
+PKGREVISION=	5
 CATEGORIES=	fonts
-MASTER_SITES=	http://fluxbox.org/artwiz-aleczapka/
+MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=artwizaleczapka/}
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.vastwaters.com/
+HOMEPAGE=	https://artwizaleczapka.sourceforge.net/
 COMMENT=	Set of free fonts for X11 desktops
-
-WRKSRC=		${WRKDIR}/artwiz-aleczapka
+LICENSE=	gnu-gpl-v2
 
 NO_BUILD=	yes
 NO_CONFIGURE=	yes

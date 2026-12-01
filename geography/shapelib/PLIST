@@ -1,3 +1,13 @@
-@comment $NetBSD: PLIST,v 1.2 2009/06/14 17:57:16 joerg Exp $
-include/libshp/shapefil.h
+@comment $NetBSD: PLIST,v 1.4 2024/08/14 11:30:45 gdt Exp $
+bin/dbfadd
+bin/dbfcreate
+bin/dbfdump
+bin/shpadd
+bin/shpcreate
+bin/shpdump
+bin/shprewind
+bin/shptreedump
+bin/shputils
+include/shapefil.h
 lib/libshp.la
+lib/pkgconfig/shapelib.pc

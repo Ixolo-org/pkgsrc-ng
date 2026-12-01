@@ -1,11 +1,12 @@
-# $NetBSD: Makefile,v 1.2 2016/06/09 06:23:38 wiz Exp $
+# $NetBSD: Makefile,v 1.29 2026/09/02 19:01:10 wiz Exp $
 
-DISTNAME=	telegram-purple_1.2.5.orig
-PKGNAME=	telegram-purple-1.2.5
+DISTNAME=	telegram-purple_1.3.1.orig
+PKGNAME=	telegram-purple-1.3.1
+PKGREVISION=	21
 CATEGORIES=	chat
 MASTER_SITES=	${MASTER_SITE_GITHUB:=majn/}
 GITHUB_PROJECT=	telegram-purple
-GITHUB_RELEASE=	v1.2.5
+GITHUB_RELEASE=	v1.3.1
 
 MAINTAINER=	khorben@defora.org
 HOMEPAGE=	https://github.com/majn/telegram-purple/
@@ -25,10 +26,12 @@ INSTALLATION_DIRS+=	${EGDIR}
 OWN_DIRS+=		${PKG_SYSCONFDIR}/${PKGBASE}
 
 SUBST_CLASSES+=		tglpub
-SUBST_STAGE.tglpub=	post-patch
+SUBST_STAGE.tglpub=	pre-configure
 SUBST_MESSAGE.tglpub=	Adjust path to server.tglpub
 SUBST_FILES.tglpub=	telegram-purple.c
 SUBST_SED.tglpub=	-e "s|/etc/|${PKG_SYSCONFDIR}/|g"
+
+BUILDLINK_TRANSFORM+=	rm:-Werror
 
 post-install:
 	${INSTALL_DATA} ${WRKSRC}/tg-server.tglpub ${DESTDIR}${EGDIR}/server.tglpub

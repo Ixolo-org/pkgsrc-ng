@@ -1,17 +1,15 @@
-# $NetBSD: Makefile,v 1.9 2015/05/31 12:57:10 wen Exp $
-
-CATEGORIES=	math
-MASTER_SITES=	${MASTER_SITE_R_CRAN:=contrib/}
-
-MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	${R_HOMEPAGE_BASE}/mapproj/
-COMMENT=	Converts latitude/longitude into projected coordinates
-LICENSE=	lucent
+# $NetBSD: Makefile,v 1.16 2023/06/11 04:42:04 mef Exp $
 
 R_PKGNAME=	mapproj
-R_PKGVER=	1.2-2
+R_PKGVER=	1.2.11
 
-DEPENDS+=	R-maps>=2.3.0:../../math/R-maps
+MAINTAINER=	pkgsrc-users@NetBSD.org
+COMMENT=	Map projections
+LICENSE=	lucent
+
+DEPENDS+=	R-maps>=2.3.0:../../geography/R-maps
+
+USE_LANGUAGES=	c
 
 .include "../../math/R/Makefile.extension"
 .include "../../mk/bsd.pkg.mk"

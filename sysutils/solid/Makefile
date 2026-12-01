@@ -1,18 +1,21 @@
-# $NetBSD: Makefile,v 1.3 2016/08/04 17:03:38 ryoon Exp $
+# $NetBSD: Makefile,v 1.80 2026/09/02 19:04:36 wiz Exp $
 
 DISTNAME=	solid-${KF5VER}
-PKGREVISION=	1
+PKGREVISION=	10
 CATEGORIES=	sysutils
 
 HOMEPAGE=	https://community.kde.org/Frameworks
 COMMENT=	Hardware integration and detection
 LICENSE=	gnu-lgpl-v2.1
 
-.include "../../meta-pkgs/kf5/Makefile.common"
+.include "../../meta-pkgs/kde/kf5.mk"
 
 USE_TOOLS+=	flex bison
 
+.include "options.mk"
+.include "../../x11/qt5-qtbase/buildlink3.mk"
 .include "../../x11/qt5-qtdeclarative/buildlink3.mk"
 BUILDLINK_DEPMETHOD.qt5-qttools= build
 .include "../../x11/qt5-qttools/buildlink3.mk"
+.include "../../x11/qt5-qtbase/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

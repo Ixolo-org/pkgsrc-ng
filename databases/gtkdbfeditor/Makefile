@@ -1,8 +1,8 @@
-# $NetBSD: Makefile,v 1.19 2016/08/03 10:22:36 adam Exp $
+# $NetBSD: Makefile,v 1.57 2026/09/02 19:01:15 wiz Exp $
 #
 
 DISTNAME=	gtkdbfeditor-1.0.4
-PKGREVISION=	16
+PKGREVISION=	54
 CATEGORIES=	databases
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=gtkdbfeditor/}
 

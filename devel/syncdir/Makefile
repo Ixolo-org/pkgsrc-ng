@@ -1,27 +1,33 @@
-# $NetBSD: Makefile,v 1.10 2014/10/09 14:06:31 wiz Exp $
+# $NetBSD: Makefile,v 1.20 2026/08/03 13:12:24 wiz Exp $
 #
 
-DISTNAME=		syncdir-1.0
-PKGREVISION=		1
+DISTNAME=		syncdir-1.1
 CATEGORIES=		devel
 MASTER_SITES=		${HOMEPAGE}
 
 MAINTAINER=		schmonz@NetBSD.org
-HOMEPAGE=		http://untroubled.org/syncdir/
-COMMENT=		Implementation of open, link, rename, and unlink
+HOMEPAGE=		https://untroubled.org/syncdir/
+COMMENT=		Synchronous open, link, rename, and unlink
+LICENSE=		unlicense
 
 USE_LIBTOOL=		yes
 
+LIBTOOL_PATCH=		syncdir-1.0-libtoolize-20181112.patch
+PATCHFILES+=		${LIBTOOL_PATCH}
+SITES.${LIBTOOL_PATCH}=	https://schmonz.com/qmail/syncdirlibtool/
+
+DLSYM_PATCH=		syncdir-1.0-libtoolize-20181112-dlsym-20181203.1.patch
+PATCHFILES+=		${DLSYM_PATCH}
+SITES.${DLSYM_PATCH}=	https://schmonz.com/qmail/syncdirdlsym/
+
+PATCH_DIST_STRIP=	-p0
+
 INSTALLATION_DIRS=	lib
 
-do-build:
-	cd ${WRKSRC} && ${LIBTOOL} --mode=compile ${CC} ${CFLAGS} -c syncdir.c
-	cd ${WRKSRC} && ${LIBTOOL} --mode=link ${CC} ${LDFLAGS}		\
-		-o libsyncdir.la syncdir.lo				\
-		-version-info 1:0:0 -rpath ${PREFIX}/lib
-
-do-install:
-	cd ${WRKSRC} && ${LIBTOOL} --mode=install ${INSTALL_LIB}	\
-		-c libsyncdir.la ${DESTDIR}${PREFIX}/lib/libsyncdir.la
+SUBST_CLASSES+=		space
+SUBST_STAGE.space=	post-extract
+SUBST_FILES.space=	syncdir.c
+SUBST_SED.space=	-e 's|if(SYS_RENAME(oldpath|if (SYS_RENAME(oldpath|'
+SUBST_SED.space+=	-e 's|if(fdirsyncfn(newpath|if (fdirsyncfn(newpath|'
 
 .include "../../mk/bsd.pkg.mk"

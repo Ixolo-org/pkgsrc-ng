@@ -1,7 +1,7 @@
-# $NetBSD: Makefile,v 1.12 2016/08/03 10:22:36 adam Exp $
+# $NetBSD: Makefile,v 1.53 2026/09/02 19:01:21 wiz Exp $
 
 DISTNAME=	appdata_tools-0.1.7
-PKGREVISION=	7
+PKGREVISION=	45
 CATEGORIES=	devel
 MASTER_SITES=	${MASTER_SITE_GITHUB:=hughsie/}
 GITHUB_PROJECT=	appdata-tools
@@ -9,12 +9,14 @@ GITHUB_PROJECT=	appdata-tools
 GITHUB_TAG=	${DISTNAME:S/./_/g:S/-/_/g}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	https://github.com/hughsie/appdata-tools/
+#HOMEPAGE=	https://github.com/hughsie/appdata-tools/
 COMMENT=	Application data tools
 LICENSE=	gnu-gpl-v2
 
-BUILD_DEPENDS+=	gettext-m4-[0-9]*:../../devel/gettext-m4
+TOOL_DEPENDS+=	gettext-m4-[0-9]*:../../devel/gettext-m4
 DEPENDS+=	${PYPKGPREFIX}-lxml-[0-9]*:../../textproc/py-lxml
+
+PYTHON_VERSIONS_INCOMPATIBLE=	27
 
 WRKSRC=		${WRKDIR}/appdata-tools-${GITHUB_TAG}
 USE_TOOLS+=	autoconf automake autoreconf gmake intltool intltoolize

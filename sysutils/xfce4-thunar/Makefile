@@ -1,18 +1,22 @@
-# $NetBSD: Makefile,v 1.45 2016/08/03 10:22:19 adam Exp $
+# $NetBSD: Makefile,v 1.119 2026/09/02 19:04:40 wiz Exp $
 
+PKGREVISION= 1
 .include "../../meta-pkgs/xfce4/Makefile.common"
 
-VERSION=	1.6.10
-PKGREVISION=	3
-DISTNAME=	Thunar-${VERSION}
-PKGNAME=	xfce4-thunar-${VERSION}
+DISTNAME=	thunar-4.20.9
+PKGNAME=	xfce4-${DISTNAME}
 CATEGORIES=	sysutils
-MASTER_SITES=	http://archive.xfce.org/src/xfce/thunar/1.6/
+MASTER_SITES=	https://archive.xfce.org/src/xfce/thunar/${PKGVERSION_NOREV:R}/
 
-HOMEPAGE=	http://docs.xfce.org/xfce/thunar/start
+HOMEPAGE=	https://docs.xfce.org/xfce/thunar/start
 COMMENT=	Xfce file manager
 
-PKGCONFIG_OVERRIDE+=	thunarx/thunarx-2.pc.in
+TOOL_DEPENDS+=		glib2-introspection-[0-9]*:../../devel/glib2-introspection
+
+USE_LANGUAGES=		c
+USE_CC_FEATURES=	c99
+
+PKGCONFIG_OVERRIDE+=	thunarx/thunarx-3.pc.in
 
 PKG_SYSCONFSUBDIR=	xdg/Thunar
 EGDIR=			${XFCE4_EGBASE}/Thunar
@@ -22,14 +26,15 @@ CONF_FILES=	${EGDIR}/uca.xml ${PKG_SYSCONFDIR}/uca.xml
 
 .include "options.mk"
 
+.include "../../devel/gettext-tools/msgfmt-desktop.mk"
+.include "../../devel/gobject-introspection/buildlink3.mk"
+.include "../../graphics/hicolor-icon-theme/buildlink3.mk"
 .include "../../graphics/libexif/buildlink3.mk"
 .include "../../graphics/png/buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
 .include "../../sysutils/libnotify/buildlink3.mk"
-.include "../../x11/libxfce4util/buildlink3.mk"
 .include "../../x11/libxfce4ui/buildlink3.mk"
 .include "../../x11/xfce4-exo/buildlink3.mk"
 .include "../../x11/xfce4-panel/buildlink3.mk"
-.include "../../graphics/hicolor-icon-theme/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

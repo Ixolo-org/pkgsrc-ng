@@ -1,10 +1,11 @@
-# $NetBSD: Makefile,v 1.3 2016/01/30 04:05:50 markd Exp $
+# $NetBSD: Makefile,v 1.6 2023/06/11 07:29:49 markd Exp $
 
 DISTNAME=	pdfcrop.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-1.37
-TEXLIVE_REV=	29348
+PKGNAME=	tex-${DISTNAME:S/./-/}-1.42
+TEXLIVE_REV=	66862
 
 MAINTAINER=	minskim@NetBSD.org
+HOMEPAGE=	https://ctan.org/pkg/pdfcrop
 COMMENT=	Documentation for tex-pdfcrop
 LICENSE=	lppl-1.3c
 

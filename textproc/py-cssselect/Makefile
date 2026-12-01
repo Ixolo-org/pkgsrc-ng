@@ -1,8 +1,8 @@
-# $NetBSD: Makefile,v 1.4 2016/06/08 17:43:40 wiz Exp $
+# $NetBSD: Makefile,v 1.13 2026/08/11 14:45:19 adam Exp $
 
-DISTNAME=	cssselect-0.9.1
+DISTNAME=	cssselect-1.5.0
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
-CATEGORIES=	textproc
+CATEGORIES=	textproc python
 MASTER_SITES=	${MASTER_SITE_PYPI:=c/cssselect/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
@@ -10,7 +10,9 @@ HOMEPAGE=	http://packages.python.org/cssselect/
 COMMENT=	Parses CSS3 Selectors and translates them to XPath 1.0
 LICENSE=	modified-bsd
 
+TOOL_DEPENDS+=	${PYPKGPREFIX}-hatchling>=1.27.0:../../devel/py-hatchling
+
 USE_LANGUAGES=	# none
 
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

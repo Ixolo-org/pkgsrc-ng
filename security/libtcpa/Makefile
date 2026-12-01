@@ -1,20 +1,19 @@
-# $NetBSD: Makefile,v 1.16 2016/03/05 11:27:54 jperkin Exp $
+# $NetBSD: Makefile,v 1.23 2023/12/23 21:02:19 zafer Exp $
 #
 
 DISTNAME=		tpm-1.1b
 PKGNAME=		${DISTNAME:S/tpm/libtcpa/}
-PKGREVISION=		7
+PKGREVISION=		9
 CATEGORIES=		security
-MASTER_SITES=		${HOMEPAGE}
+MASTER_SITES=		#
 DISTFILES=		${DISTNAME}${EXTRACT_SUFX} tcpa_man_20031210.tgz
 
 MAINTAINER=		schmonz@NetBSD.org
-HOMEPAGE=		http://www.research.ibm.com/gsal/tcpa/
+HOMEPAGE=		https://web.archive.org/web/20090129204118/http://www.research.ibm.com/gsal/tcpa/
 COMMENT=		TCPA libraries and test programs from IBM
+LICENSE=		modified-bsd
 
 WRKSRC=			${WRKDIR}/TPM
-
-SITES.tcpa_man_20031210.tgz= http://www.citi.umich.edu/u/rwash/projects/trusted/
 
 BUILD_DIRS=		libtcpa examples
 INSTALLATION_DIRS=	bin lib ${PKGMANDIR}/man3 share/doc/${PKGBASE}

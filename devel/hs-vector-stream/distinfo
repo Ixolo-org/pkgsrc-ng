@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2024/04/28 12:21:19 pho Exp $
+
+BLAKE2s (vector-stream-0.1.0.1.tar.gz) = c3435171741d4e56310bc7bee2c1f143f66812276fdb9b7756aa3a68ea078564
+SHA512 (vector-stream-0.1.0.1.tar.gz) = 07562f6feefcff34c09b853ac0c379122edda0b8c9dc0e843e6f076a08cf61559a9acf0fea164cd211cfa27b8a0a666b87bbfd7c631437e637093387829678cc
+Size (vector-stream-0.1.0.1.tar.gz) = 12577 bytes

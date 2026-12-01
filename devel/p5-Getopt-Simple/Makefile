@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.23 2016/06/08 19:23:00 wiz Exp $
+# $NetBSD: Makefile,v 1.34 2026/07/16 19:02:33 wiz Exp $
 
 DISTNAME=	Getopt-Simple-1.52
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	6
+PKGREVISION=	16
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Getopt/}
 EXTRACT_SUFX=	.tgz
 
 MAINTAINER=	gdt@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Getopt-Simple/
+HOMEPAGE=	https://metacpan.org/release/Getopt-Simple
 COMMENT=	Simple Getopt wrapper
 LICENSE=	artistic
 

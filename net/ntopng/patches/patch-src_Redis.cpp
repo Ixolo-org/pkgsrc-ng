@@ -1,20 +1,45 @@
-$NetBSD: patch-src_Redis.cpp,v 1.1 2016/04/08 16:59:07 adam Exp $
+$NetBSD: patch-src_Redis.cpp,v 1.4 2023/11/20 17:59:35 adam Exp $
 
-Allow Redis connection through unix socket.
+Allow Redis connection through a socket.
 
---- src/Redis.cpp.orig	2016-04-06 11:41:42.000000000 +0000
+--- src/Redis.cpp.orig	2023-11-02 14:11:55.000000000 +0000
 +++ src/Redis.cpp
-@@ -75,7 +75,12 @@ void Redis::reconnectRedis() {
-     redisFree(redis);
+@@ -31,9 +31,7 @@ Redis::Redis(const char *_redis_host, co
+   redis_host = _redis_host ? strdup(_redis_host) : NULL;
+   redis_password = _redis_password ? strdup(_redis_password) : NULL;
+   redis_port = _redis_port, redis_db_id = _redis_db_id;
+-#ifdef __linux__
+   is_socket_connection = false;
+-#endif
+ 
+   memset(&stats, 0, sizeof(stats));
+ 
+@@ -83,14 +81,12 @@ void Redis::reconnectRedis(bool giveup_o
+       redisFree(redis);
+     }
+ 
+-#ifdef __linux__
+     struct stat buf;
+ 
+     if (!stat(redis_host, &buf) && S_ISSOCK(buf.st_mode))
+       redis = redisConnectUnixWithTimeout(redis_host, timeout),
+       is_socket_connection = true;
+     else
+-#endif
+       redis = redisConnectWithTimeout(redis_host, redis_port, timeout);
+ 
+     if (redis == NULL || redis->err) {
+@@ -159,13 +155,11 @@ void Redis::reconnectRedis(bool giveup_o
+     exit(1);
    }
  
--  redis = redisConnectWithTimeout(redis_host, redis_port, timeout);
-+  if (redis_host[0] == '/') {
-+    redis = redisConnectUnixWithTimeout(redis_host, timeout);
-+  }
-+  else {
-+    redis = redisConnectWithTimeout(redis_host, redis_port, timeout);
-+  }
- 
-   while(num_attemps > 0) {
-     if(redis) reply = (redisReply*)redisCommand(redis, "PING"); else reply = NULL;
+-#ifdef __linux__
+   if (!is_socket_connection)
+     ntop->getTrace()->traceEvent(TRACE_NORMAL,
+                                  "Successfully connected to redis %s:%u@%u",
+                                  redis_host, redis_port, redis_db_id);
+   else
+-#endif
+     ntop->getTrace()->traceEvent(TRACE_NORMAL,
+                                  "Successfully connected to redis %s@%u",
+                                  redis_host, redis_db_id);

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2016/08/21 21:29:45 markd Exp $
+$NetBSD: distinfo,v 1.18 2024/06/07 23:55:49 markd Exp $
 
-SHA1 (kguiaddons-5.25.0.tar.xz) = 6ec26d4da577246a416d218363460dd82c610c6f
-RMD160 (kguiaddons-5.25.0.tar.xz) = e44101eecfc13747fc9a709ca4c9695b7d4ffd66
-SHA512 (kguiaddons-5.25.0.tar.xz) = f6638fbe5667e942852cfe5055f9329770c5a564ae1994c3a55ea4168ecd44213530da5e1c500927eaa2c137a31126ccc02fc512cd5fa9547c53d1249e80e8c6
-Size (kguiaddons-5.25.0.tar.xz) = 39404 bytes
+BLAKE2s (kguiaddons-5.116.0.tar.xz) = ec47343941ee4b505e96a75796d73b2778a567a54fac829de6c22394a26bc068
+SHA512 (kguiaddons-5.116.0.tar.xz) = 6a09bd6b7a3142827e9e44b1526daf945b6b777d091e0c7926fb48604c1ca586c6acc3282b5c8cabec24fba0be3c78e32141ea3307c79d84465718222bd8af04
+Size (kguiaddons-5.116.0.tar.xz) = 78472 bytes

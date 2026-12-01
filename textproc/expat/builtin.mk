@@ -1,9 +1,9 @@
-# $NetBSD: builtin.mk,v 1.19 2015/02/04 23:44:34 tnn Exp $
+# $NetBSD: builtin.mk,v 1.28.2.1 2026/10/01 18:53:09 bsiegert Exp $
 
 BUILTIN_PKG:=	expat
 
 BUILTIN_FIND_HEADERS_VAR:=	H_EXPAT
-BUILTIN_FIND_HEADERS.H_EXPAT=	expat.h
+BUILTIN_FIND_HEADERS.H_EXPAT=	expat.h expat_config.h
 
 .include "../../mk/buildlink3/bsd.builtin.mk"
 
@@ -18,24 +18,27 @@ IS_BUILTIN.expat=	yes
 IS_BUILTIN.expat=	no
 .  endif
 .endif
-MAKEVARS+=	IS_BUILTIN.expat
+MAKEVARS+=		IS_BUILTIN.expat
 
 ###
 ### If there is a built-in implementation, then set BUILTIN_PKG.<pkg> to
 ### a package name to represent the built-in package.
 ###
 .if !defined(BUILTIN_PKG.expat) && \
-    !empty(IS_BUILTIN.expat:M[yY][eE][sS]) && \
+    ${IS_BUILTIN.expat:tl} == yes && \
     empty(H_EXPAT:M__nonexistent__)
 BUILTIN_VERSION.expat!=							\
-	${AWK} '/\#define[ 	]*XML_MAJOR_VERSION/ { M = $$3 }	\
-		/\#define[ 	]*XML_MINOR_VERSION/ { m = "."$$3 }	\
-		/\#define[ 	]*XML_MICRO_VERSION/ { u = "."$$3 }	\
+	${AWK} '/\#define[ 	]*XML_MAJOR_VERSION/ { M = $$3 } \
+		/\# [ ]*define[ 	]*XML_MAJOR_VERSION/ { M = $$4 } \
+		/\#define[ 	]*XML_MINOR_VERSION/ { m = "."$$3 } \
+		/\# [ ]*define[ 	]*XML_MINOR_VERSION/ { m = "."$$4 } \
+		/\#define[ 	]*XML_MICRO_VERSION/ { u = "."$$3 } \
+		/\# [ ]*define[ 	]*XML_MICRO_VERSION/ { u = "."$$4 } \
 		END { printf "%s%s%s\n", M, m, u }'			\
-		${H_EXPAT}
+		${_CROSS_DESTDIR:U:Q}${H_EXPAT:Q}
 BUILTIN_PKG.expat=	expat-${BUILTIN_VERSION.expat}
 .endif
-MAKEVARS+=	BUILTIN_PKG.expat
+MAKEVARS+=		BUILTIN_PKG.expat
 
 ###
 ### Determine whether we should use the built-in implementation if it
@@ -47,12 +50,12 @@ USE_BUILTIN.expat=	no
 .  else
 USE_BUILTIN.expat=	${IS_BUILTIN.expat}
 .    if defined(BUILTIN_PKG.expat) && \
-        !empty(IS_BUILTIN.expat:M[yY][eE][sS])
+        ${IS_BUILTIN.expat:tl} == yes
 USE_BUILTIN.expat=	yes
 .      for _dep_ in ${BUILDLINK_API_DEPENDS.expat}
-.        if !empty(USE_BUILTIN.expat:M[yY][eE][sS])
+.        if ${USE_BUILTIN.expat:tl} == yes
 USE_BUILTIN.expat!=							\
-	if ${PKG_ADMIN} pmatch ${_dep_:Q} ${BUILTIN_PKG.expat:Q}; then	\
+	if ${PKG_ADMIN} pmatch ${_dep_:Q} ${BUILTIN_PKG.expat}; then	\
 		${ECHO} yes;						\
 	else								\
 		${ECHO} no;						\
@@ -62,16 +65,16 @@ USE_BUILTIN.expat!=							\
 .    endif
 .  endif  # PREFER.expat
 .endif
-MAKEVARS+=	USE_BUILTIN.expat
+MAKEVARS+=		USE_BUILTIN.expat
 
 ###
 ### The section below only applies if we are not including this file
 ### solely to determine whether a built-in implementation exists.
 ###
 CHECK_BUILTIN.expat?=	no
-.if !empty(CHECK_BUILTIN.expat:M[nN][oO])
+.if ${CHECK_BUILTIN.expat:tl} == no
 
-.  if !empty(USE_BUILTIN.expat:M[nN][oO])
+.  if ${USE_BUILTIN.expat:tl} == no
 BUILDLINK_API_DEPENDS.expat+=	expat>=1.95.4
 .  else
 .    if !empty(H_EXPAT:M${X11BASE}/*)
@@ -87,13 +90,14 @@ BUILDLINK_PREFIX.expat=	/boot/common
 
 # Fake pkg-config for builtin expat on NetBSD
 
-.if !empty(USE_BUILTIN.expat:M[yY][eE][sS])
-.  if !empty(USE_TOOLS:C/:.*//:Mpkg-config)
-do-configure-pre-hook: override-expat-pkgconfig
+.if ${USE_BUILTIN.expat:tl} == yes
+.  if !empty(USE_TOOLS:C/:[A-z]*//:Mpkg-config)
+pre-configure: override-expat-pkgconfig
 
 BLKDIR_PKGCFG=	${BUILDLINK_DIR}/lib/pkgconfig
 EXPAT_PKGCFGF=	expat.pc
 
+.PHONY: override-expat-pkgconfig override-message-expat-pkgconfig override-expat-pkgconfig
 override-expat-pkgconfig: override-message-expat-pkgconfig
 override-message-expat-pkgconfig:
 	@${STEP_MSG} "Generating pkg-config file for builtin expat package."
@@ -102,7 +106,7 @@ override-expat-pkgconfig:
 	${RUN}						\
 	${MKDIR} ${BLKDIR_PKGCFG};			\
 	{						\
-	${ECHO} "prefix=${BUILDLINK_PREFIX.expat}";		\
+	${ECHO} "prefix=${BUILDLINK_PREFIX.expat}";	\
 	${ECHO} "exec_prefix=\$${prefix}";		\
 	${ECHO} "libdir=\$${exec_prefix}/lib";		\
 	${ECHO} "includedir=\$${prefix}/include";	\
@@ -112,6 +116,6 @@ override-expat-pkgconfig:
 	${ECHO} "Version: ${BUILTIN_VERSION.expat}";	\
 	${ECHO} "Libs: ${COMPILER_RPATH_FLAG}\$${libdir} -L\$${libdir} -lexpat";	\
 	${ECHO} "Cflags: -I\$${includedir}";		\
-	} >> ${BLKDIR_PKGCFG}/${EXPAT_PKGCFGF};
+	} >> ${BLKDIR_PKGCFG}/${EXPAT_PKGCFGF}
 .  endif
 .endif

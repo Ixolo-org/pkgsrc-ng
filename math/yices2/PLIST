@@ -1,0 +1,12 @@
+@comment $NetBSD: PLIST,v 1.2 2026/02/28 11:28:44 alnsn Exp $
+bin/yices
+bin/yices-sat
+bin/yices-smt
+bin/yices-smt2
+include/yices.h
+include/yices_exit_codes.h
+include/yices_limits.h
+include/yices_types.h
+lib/libyices.a
+lib/libyices.so
+lib/libyices.so.${PKGVERSION}

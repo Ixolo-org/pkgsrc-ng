@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.43 2013/07/15 02:02:23 ryoon Exp $
+# $NetBSD: Makefile,v 1.47 2025/08/17 20:07:06 pho Exp $
 
 DISTNAME=	hugs98-Sep2006
 PKGNAME=	hugs98-200609
-PKGREVISION=	1
+PKGREVISION=	2
 CATEGORIES=	lang
 MASTER_SITES=	http://cvs.haskell.org/Hugs/downloads/2006-09/
 
 MAINTAINER=	nathanw@mit.edu
-HOMEPAGE=	http://www.haskell.org/hugs/
+HOMEPAGE=	https://www.haskell.org/hugs/
 COMMENT=	Functional programming system based on Haskell 98
 LICENSE=	modified-bsd
 
@@ -26,7 +26,7 @@ PKG_SUPPORTED_OPTIONS=	readline
 .include "../../mk/compiler.mk"
 
 .if !empty(PKGSRC_COMPILER:Mclang)
-BUILD_DEPENDS+=		tradcpp-[0-9]*:../../devel/tradcpp
+TOOL_DEPENDS+=		tradcpp-[0-9]*:../../devel/tradcpp
 CONFIGURE_ARGS+=	ice_cv_traditional_cpp=${PREFIX}/bin/tradcpp
 .endif
 
@@ -41,5 +41,5 @@ CONFIGURE_ARGS+=	ac_cv_lib_readline_readline=no
 # The default -O2 breaks the interpreter producing strange internal errors
 # at run time.
 .if !empty(CC_VERSION:Mgcc-4*)
-CFLAGS+=    -O0
+CFLAGS+=	-O0
 .endif

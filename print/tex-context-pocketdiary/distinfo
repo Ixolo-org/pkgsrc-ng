@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2025/05/12 08:04:06 markd Exp $
+
+BLAKE2s (context-pocketdiary.r73164.tar.xz) = 9fc39846888f180651777845cd42fe9ff297d1065fb4131e00ec8064d8574a47
+SHA512 (context-pocketdiary.r73164.tar.xz) = eb10c183b9674f13abbf093fd9ee929ee56410ab1b64863ec6613933dc64e9a00983f860a2fc51b0124e698dcd5c67eb3721d9262130ae087d06331eb05932b1
+Size (context-pocketdiary.r73164.tar.xz) = 25408 bytes

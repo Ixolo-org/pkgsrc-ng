@@ -1,4 +1,4 @@
-# $NetBSD: builtin.mk,v 1.1 2014/02/20 10:51:28 jperkin Exp $
+# $NetBSD: builtin.mk,v 1.3 2023/04/26 16:03:30 wiz Exp $
 
 BUILTIN_PKG:=	libinotify
 
@@ -17,7 +17,7 @@ IS_BUILTIN.libinotify=	no
 IS_BUILTIN.libinotify=	yes
 .  endif
 .endif
-MAKEVARS+=	IS_BUILTIN.libinotify
+MAKEVARS+=		IS_BUILTIN.libinotify
 
 ###
 ### Determine whether we should use the built-in implementation if it
@@ -29,10 +29,10 @@ USE_BUILTIN.libinotify=	no
 .  else
 USE_BUILTIN.libinotify=	${IS_BUILTIN.libinotify}
 .    if defined(BUILTIN_PKG.libinotify) && \
-        !empty(IS_BUILTIN.libinotify:M[yY][eE][sS])
+        ${IS_BUILTIN.libinotify:tl} == yes
 USE_BUILTIN.libinotify=	yes
 .      for _dep_ in ${BUILDLINK_API_DEPENDS.libinotify}
-.        if !empty(USE_BUILTIN.libinotify:M[yY][eE][sS])
+.        if ${USE_BUILTIN.libinotify:tl} == yes
 USE_BUILTIN.libinotify!=						\
 	if ${PKG_ADMIN} pmatch ${_dep_:Q} ${BUILTIN_PKG.libinotify:Q}; then \
 		${ECHO} yes;						\
@@ -44,4 +44,4 @@ USE_BUILTIN.libinotify!=						\
 .    endif
 .  endif  # PREFER.libinotify
 .endif
-MAKEVARS+=	USE_BUILTIN.libinotify
+MAKEVARS+=		USE_BUILTIN.libinotify

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/11/03 03:28:47 agc Exp $
+$NetBSD: distinfo,v 1.12 2023/06/30 13:49:31 wen Exp $
 
-SHA1 (Term-ProgressBar-2.17.tar.gz) = b0bbf7a9690c655a4649b8c6cdc185d529057e5b
-RMD160 (Term-ProgressBar-2.17.tar.gz) = 5b352f05dae634bed2fddbb5acbfcca9f8a0fea8
-SHA512 (Term-ProgressBar-2.17.tar.gz) = 876490e3158b76aca4d118c03fc7984e1801cda620f23369083edbb4647b134b49eaca427ef790f2cf98a7786055ae777359484b102f1868a6641cc5bdb36d2c
-Size (Term-ProgressBar-2.17.tar.gz) = 18711 bytes
+BLAKE2s (Term-ProgressBar-2.23.tar.gz) = 2dbbcd0aa1b72758c408c0ec3d7086a7c24164e8fc080aa5e6422542e0cbe418
+SHA512 (Term-ProgressBar-2.23.tar.gz) = 86c25446ea909554c206f531f4768a2fc3a9374839c8c307c3485abfe6cd49438452118addf92d85f58e4bca0e22f1ff44cac87a3ad1747a87e475e5f5f6e4d9
+Size (Term-ProgressBar-2.23.tar.gz) = 19202 bytes

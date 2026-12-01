@@ -1,12 +1,13 @@
-# $NetBSD: Makefile,v 1.12 2015/04/17 06:58:55 wiz Exp $
+# $NetBSD: Makefile,v 1.21 2024/08/02 07:08:15 wiz Exp $
 
-DISTNAME=		x11perf-1.6.0
+DISTNAME=		x11perf-1.7.0
+PKGREVISION=		2
 CATEGORIES=		x11
-MASTER_SITES=		${MASTER_SITE_XORG:=app/}
-EXTRACT_SUFX=		.tar.bz2
+MASTER_SITES=		https://xorg.freedesktop.org/archive/individual/test/
+EXTRACT_SUFX=		.tar.xz
 
-MAINTAINER=		joerg@NetBSD.org
-HOMEPAGE=		http://xorg.freedesktop.org/
+MAINTAINER=		pkgsrc-users@NetBSD.org
+HOMEPAGE=		https://xorg.freedesktop.org/
 COMMENT=		X11 server benchmark suite
 
 GNU_CONFIGURE=		yes

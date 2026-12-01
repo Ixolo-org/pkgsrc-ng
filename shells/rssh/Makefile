@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.18 2016/02/26 09:43:09 jperkin Exp $
+# $NetBSD: Makefile,v 1.21 2026/02/04 10:37:22 wiz Exp $
 
 DISTNAME=	rssh-2.3.4
-PKGREVISION= 1
+PKGREVISION=	2
 CATEGORIES=	shells security
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=rssh/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.pizzashack.org/rssh/
+HOMEPAGE=	https://sourceforge.net/projects/rssh/
 COMMENT=	Restricted shell allowing only scp and/or sftp
 LICENSE=	2-clause-bsd
 

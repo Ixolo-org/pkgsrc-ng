@@ -1,0 +1,23 @@
+$NetBSD: distinfo,v 1.2 2026/01/12 19:31:19 bsiegert Exp $
+
+BLAKE2s (golang.org_x_mod_@v_v0.29.0.mod) = b866f1d7c91b7580535985efe6499aad196bfdb139a3b74bb4d3f5b60c75bc9a
+SHA512 (golang.org_x_mod_@v_v0.29.0.mod) = 18120340aa8e057be99dc4c8b825653aa6f7fb5ca23b4ac2a533ce34164c2607b0bd04da57276ff97b42e9937583903383ec7d5493cc6c03d2c6bd86b899cf27
+Size (golang.org_x_mod_@v_v0.29.0.mod) = 86 bytes
+BLAKE2s (golang.org_x_mod_@v_v0.29.0.zip) = ae6c2a2f90f3195f6304317e3a572b17bf194fb364ad88d8dabc7ef9a6a952c0
+SHA512 (golang.org_x_mod_@v_v0.29.0.zip) = 1c7b27c80c7637611e93ae655fe5d7fdcc8d5cdc7ef56b18235c41d527211a790aed6b27cd2445e2f3d3c7ad42532a80c87fd41acde2c08c9af451ae7e2a21de
+Size (golang.org_x_mod_@v_v0.29.0.zip) = 172650 bytes
+BLAKE2s (golang.org_x_sync_@v_v0.17.0.mod) = 72e908ae7dbf240ec580a350b47eca6be0f62b52ea3435c9d353e1b1dbda1ddc
+SHA512 (golang.org_x_sync_@v_v0.17.0.mod) = 9f3b089330f55983949f50c62fd345e0a4698bdfeaabb5a8c67de2ada21668b64598bccd5472ff30b85c3d0addadb406eb2f58fb2fa5bf1db7e475c40da39498
+Size (golang.org_x_sync_@v_v0.17.0.mod) = 36 bytes
+BLAKE2s (golang.org_x_sync_@v_v0.17.0.zip) = 7ca58a86deb3d7f77d54bff005acff1b5756b0fd867c3cc3407a16f3f9bd5edb
+SHA512 (golang.org_x_sync_@v_v0.17.0.zip) = 62abdf3687c885a43f777c40721690416bb2e503005599259330107f71b301070798227164342fec8e58bf6f2f9e99c9dfa09e97b1e7013111de9fcd227fcfc0
+Size (golang.org_x_sync_@v_v0.17.0.zip) = 25707 bytes
+BLAKE2s (golang.org_x_tools_@v_v0.38.0.mod) = 4b76edbd12f63bbdf71ff0ab97e9b1c46f0886e4aa158095cd4e1a2b13be9d60
+SHA512 (golang.org_x_tools_@v_v0.38.0.mod) = d0585ff18b3a18c36f256b7e14ae9c4fa73aaf2220be609adde9a9eb76f5f05b326e68530f81ca757bc131336ccf604869c5cf82a4dee2d7f87a5871ab80147d
+Size (golang.org_x_tools_@v_v0.38.0.mod) = 301 bytes
+BLAKE2s (golang.org_x_tools_@v_v0.38.0.zip) = 8ccaa2f4e39265315937670b61d8f23638f5ac1b2054697213f664594b7432ac
+SHA512 (golang.org_x_tools_@v_v0.38.0.zip) = 576a7c872e48c665448af618aff50a3395da81c9eabda9fe15d01b959b8748b3c815a661205262e0a7d26c5f61b4353567675f68e7ea487b67df66efe01a34d7
+Size (golang.org_x_tools_@v_v0.38.0.zip) = 2822153 bytes
+BLAKE2s (gotests-1.9.0.tar.gz) = 6f1e5461d87846cef24da1ee75799af845083ea3c9d1ce872f2ccefd3d7781c6
+SHA512 (gotests-1.9.0.tar.gz) = a9d3768ef0e00c1bdefa0a20857057945fd21db837c3e2f4e3292404fa0115af8fe426183be032843f5d748b01e068d94d9b0753ab614215d07d9188e7849909
+Size (gotests-1.9.0.tar.gz) = 89337 bytes

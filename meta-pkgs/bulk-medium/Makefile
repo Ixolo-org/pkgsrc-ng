@@ -1,6 +1,6 @@
-# $NetBSD: Makefile,v 1.38 2016/09/11 17:12:02 taca Exp $
+# $NetBSD: Makefile,v 1.125 2026/09/08 18:28:45 brook Exp $
 
-DISTNAME=	bulk-medium-20160911
+DISTNAME=	bulk-medium-20260413
 CATEGORIES=	meta-pkgs
 MASTER_SITES=	# empty
 DISTFILES=	# empty
@@ -9,8 +9,6 @@ MAINTAINER=	dholland@NetBSD.org
 COMMENT=	Meta-package for a standard medium-sized limited bulk build
 
 META_PACKAGE=	yes
-
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # py-matplotlib-gtk2
 
 RESTRICTED=		Just for test build purpose
 NO_BIN_ON_CDROM=	${RESTRICTED}
@@ -42,188 +40,189 @@ NO_BIN_ON_FTP=		${RESTRICTED}
 # there are.
 #
 
+.include "../../mk/bsd.prefs.mk"
+
+#
+# 0. By design bulk-medium is supposed to be a superset of bulk-small.
+# Depend on it rather than duplicating its listings.
+#
+DEPENDS+=	bulk-small-[0-9]*:../../meta-pkgs/bulk-small
+
 #
 # 1. Applications
 #
-BUILD_DEPENDS+=	cdparanoia-[0-9]*:../../audio/cdparanoia
-BUILD_DEPENDS+=	flac-[0-9]*:../../audio/flac
-BUILD_DEPENDS+=	flac123-[0-9]*:../../audio/flac123
-BUILD_DEPENDS+=	lame-[0-9]*:../../audio/lame
-BUILD_DEPENDS+=	mpg123-[0-9]*:../../audio/mpg123
-BUILD_DEPENDS+=	mpg321-[0-9]*:../../audio/mpg321
-BUILD_DEPENDS+=	sox-[0-9]*:../../audio/sox
-BUILD_DEPENDS+=	vorbis-tools-[0-9]*:../../audio/vorbis-tools
-BUILD_DEPENDS+=	jabberd>=1<2:../../chat/jabberd
-BUILD_DEPENDS+=	jabberd>=2:../../chat/jabberd2
-BUILD_DEPENDS+=	sirc-[0-9]*:../../chat/sirc
-BUILD_DEPENDS+=	xchat-[0-9]*:../../chat/xchat
-BUILD_DEPENDS+=	xchat-perl-[0-9]*:../../chat/xchat-perl
-BUILD_DEPENDS+=	xchat-python-[0-9]*:../../chat/xchat-python
-BUILD_DEPENDS+=	fribidi-[0-9]*:../../converters/fribidi
-BUILD_DEPENDS+=	mysql-client>=5.5<5.6:../../databases/mysql55-client
-BUILD_DEPENDS+=	mysql-client>=5.6:../../databases/mysql56-client
-BUILD_DEPENDS+=	openldap-client-[0-9]*:../../databases/openldap-client
-BUILD_DEPENDS+=	git-[0-9]*:../../devel/git
-BUILD_DEPENDS+=	git-base-[0-9]*:../../devel/git-base
-BUILD_DEPENDS+=	git-docs-[0-9]*:../../devel/git-docs
-BUILD_DEPENDS+=	mercurial-[0-9]*:../../devel/mercurial
-BUILD_DEPENDS+=	emacs24>=24<25:../../editors/emacs24
-BUILD_DEPENDS+=	emacs-packages-[0-9]*:../../editors/emacs-packages
-BUILD_DEPENDS+=	nvi-[0-9]*:../../editors/nvi
-BUILD_DEPENDS+=	vim-gtk2-[0-9]*:../../editors/vim-gtk2
-BUILD_DEPENDS+=	xemacs-packages-[0-9]*:../../editors/xemacs-packages
-BUILD_DEPENDS+=	qemu-[0-9]*:../../emulators/qemu
-BUILD_DEPENDS+=	simh-[0-9]*:../../emulators/simh
-BUILD_DEPENDS+=	tme-[0-9]*:../../emulators/tme
-BUILD_DEPENDS+=	wine>=1.6<1.7:../../emulators/wine
-BUILD_DEPENDS+=	ImageMagick-[0-9]*:../../graphics/ImageMagick
-BUILD_DEPENDS+=	gnuplot-[0-9]*:../../graphics/gnuplot
-BUILD_DEPENDS+=	netpbm-[0-9]*:../../graphics/netpbm
-BUILD_DEPENDS+=	${PYPKGPREFIX}-matplotlib-[0-9]*:../../graphics/py-matplotlib
-BUILD_DEPENDS+=	${PYPKGPREFIX}-matplotlib-gtk-[0-9]*:../../graphics/py-matplotlib-gtk2
-BUILD_DEPENDS+=	gawk-[0-9]*:../../lang/gawk
-BUILD_DEPENDS+=	php>=5.6<5.7:../../lang/php56
-BUILD_DEPENDS+=	ruby18-base-[0-9]*:../../lang/ruby18-base
-BUILD_DEPENDS+=	ruby21-base-[0-9]*:../../lang/ruby21-base
-BUILD_DEPENDS+=	ruby22-base-[0-9]*:../../lang/ruby22-base
-BUILD_DEPENDS+=	ruby23-base-[0-9]*:../../lang/ruby23-base
-BUILD_DEPENDS+=	sun-jdk6-[0-9]*:../../lang/sun-jdk6
-BUILD_DEPENDS+=	sun-jre6-[0-9]*:../../lang/sun-jre6
-BUILD_DEPENDS+=	openjdk7-[0-9]*:../../lang/openjdk7
-BUILD_DEPENDS+=	openjdk8-[0-9]*:../../lang/openjdk8
-BUILD_DEPENDS+=	python35-[0-9]*:../../lang/python35
-BUILD_DEPENDS+=	tcl-[0-9]*:../../lang/tcl
-BUILD_DEPENDS+=	fetchmail-[0-9]*:../../mail/fetchmail
-BUILD_DEPENDS+=	imap-uw-[0-9]*:../../mail/imap-uw
-BUILD_DEPENDS+=	mailman-[0-9]*:../../mail/mailman
-BUILD_DEPENDS+=	mhonarc-[0-9]*:../../mail/mhonarc
-BUILD_DEPENDS+=	mutt-[0-9]*:../../mail/mutt
-BUILD_DEPENDS+=	re-alpine-[0-9]*:../../mail/re-alpine
-BUILD_DEPENDS+=	spamassassin-[0-9]*:../../mail/spamassassin
-BUILD_DEPENDS+=	bind>=9.9<9.10:../../net/bind99
-BUILD_DEPENDS+=	bind>=9.10<9.11:../../net/bind910
-BUILD_DEPENDS+=	clive-[0-9]*:../../net/clive
-BUILD_DEPENDS+=	nmap-[0-9]*:../../net/nmap
-BUILD_DEPENDS+=	samba>=4.2:../../net/samba4
-BUILD_DEPENDS+=	wpa_supplicant-[0-9]*:../../net/wpa_supplicant
-BUILD_DEPENDS+=	xymon-[0-9]*:../../net/xymon
-BUILD_DEPENDS+=	xymonclient-[0-9]*:../../net/xymonclient
-BUILD_DEPENDS+=	youtube-dl-[0-9]*:../../net/youtube-dl
-BUILD_DEPENDS+=	lintpkgsrc-[0-9]*:../../pkgtools/lintpkgsrc
-BUILD_DEPENDS+=	pkglint-[0-9]*:../../pkgtools/pkglint
-BUILD_DEPENDS+=	ghostscript-agpl-[0-9]*:../../print/ghostscript-agpl
-BUILD_DEPENDS+=	poppler-utils-[0-9]*:../../print/poppler-utils
-BUILD_DEPENDS+=	xpdf-[0-9]*:../../print/xpdf
-BUILD_DEPENDS+=	gnupg-[0-9]*:../../security/gnupg
-BUILD_DEPENDS+=	gnupg2>=2.0<2.1:../../security/gnupg2
-BUILD_DEPENDS+=	desktop-file-utils-[0-9]*:../../sysutils/desktop-file-utils
-BUILD_DEPENDS+=	xe-guest-utilities-[0-9]*:../../sysutils/xe-guest-utilities
-BUILD_DEPENDS+=	xenkernel41-[0-9]*:../../sysutils/xenkernel41
-BUILD_DEPENDS+=	xentools41-[0-9]*:../../sysutils/xentools41
-BUILD_DEPENDS+=	ispell-[0-9]*:../../textproc/ispell
-BUILD_DEPENDS+=	firefox10-[0-9]*:../../www/firefox10
-BUILD_DEPENDS+=	seamonkey-[0-9]*:../../www/seamonkey
-BUILD_DEPENDS+=	xlockmore-[0-9]*:../../x11/xlockmore
+DEPENDS+=	cdparanoia-[0-9]*:../../audio/cdparanoia
+DEPENDS+=	cmus-[0-9]*:../../audio/cmus
+DEPENDS+=	flac-[0-9]*:../../audio/flac
+DEPENDS+=	flac123-[0-9]*:../../audio/flac123
+DEPENDS+=	lame-[0-9]*:../../audio/lame
+DEPENDS+=	mpg123-[0-9]*:../../audio/mpg123
+DEPENDS+=	vorbis-tools-[0-9]*:../../audio/vorbis-tools
+DEPENDS+=	jabberd>=2:../../chat/jabberd2
+DEPENDS+=	bitlbee-[0-9]*:../../chat/bitlbee
+DEPENDS+=	hexchat-[0-9]*:../../chat/hexchat
+DEPENDS+=	ircd-hybrid-[0-9]*:../../chat/ircd-hybrid
+DEPENDS+=	weechat-[0-9]*:../../chat/weechat
+DEPENDS+=	fribidi-[0-9]*:../../converters/fribidi
+DEPENDS+=	mariadb-client>=10.6<10.7:../../databases/mariadb106-client
+DEPENDS+=	mariadb-client>=10.11<10.12:../../databases/mariadb1011-client
+DEPENDS+=	openldap-client-[0-9]*:../../databases/openldap-client
+DEPENDS+=	git-[0-9]*:../../devel/git
+DEPENDS+=	git-base-[0-9]*:../../devel/git-base
+DEPENDS+=	git-docs-[0-9]*:../../devel/git-docs
+DEPENDS+=	mercurial-[0-9]*:../../devel/mercurial
+DEPENDS+=	nvi-[0-9]*:../../editors/nvi
+DEPENDS+=	vim-gtk3-[0-9]*:../../editors/vim-gtk3
+# emacs with x11 also brings in rust, which doesn't fit in this package
+DEPENDS+=	emacs-nox11-[0-9]*:../../editors/emacs-nox11
+DEPENDS+=	dosbox-[0-9]*:../../emulators/dosbox
+DEPENDS+=	simh-[0-9]*:../../emulators/simh
+DEPENDS+=	tme-[0-9]*:../../emulators/tme
+DEPENDS+=	ImageMagick-[0-9]*:../../graphics/ImageMagick
+DEPENDS+=	netpbm-[0-9]*:../../graphics/netpbm
+DEPENDS+=	gawk-[0-9]*:../../lang/gawk
+DEPENDS+=	php74>=7.4<7.5:../../lang/php74
+DEPENDS+=	php82>=8.2<8.3:../../lang/php82
+DEPENDS+=	php83>=8.3<8.4:../../lang/php83
+DEPENDS+=	php84>=8.4<8.5:../../lang/php84
+DEPENDS+=	php85>=8.5<8.6:../../lang/php85
+DEPENDS+=	ruby33-[0-9]*:../../lang/ruby33
+DEPENDS+=	ruby34-[0-9]*:../../lang/ruby34
+DEPENDS+=	ruby40-[0-9]*:../../lang/ruby40
+DEPENDS+=	openjdk8-[0-9]*:../../lang/openjdk8
+DEPENDS+=	openjdk11-[0-9]*:../../lang/openjdk11
+DEPENDS+=	fetchmail-[0-9]*:../../mail/fetchmail
+DEPENDS+=	dovecot>=2:../../mail/dovecot2
+DEPENDS+=	mailman-[0-9]*:../../mail/mailman
+DEPENDS+=	mhonarc-[0-9]*:../../mail/mhonarc
+DEPENDS+=	mutt-[0-9]*:../../mail/mutt
+DEPENDS+=	alpine-[0-9]*:../../mail/alpine
+DEPENDS+=	spamassassin-[0-9]*:../../mail/spamassassin
+.if ${OPSYS} != "NetBSD"
+DEPENDS+=	bind>=9.18<9.19:../../net/bind918
+DEPENDS+=	unbound-[0-9]*:../../net/unbound
+.endif
+DEPENDS+=	nsd-[0-9]*:../../net/nsd
+DEPENDS+=	nmap-[0-9]*:../../net/nmap
+DEPENDS+=	rtorrent-[0-9]*:../../net/rtorrent
+DEPENDS+=	samba>=4.2:../../net/samba4
+DEPENDS+=	xymon-[0-9]*:../../net/xymon
+DEPENDS+=	xymonclient-[0-9]*:../../net/xymonclient
+DEPENDS+=	yt-dlp-[0-9]*:../../net/yt-dlp
+DEPENDS+=	lintpkgsrc-[0-9]*:../../pkgtools/lintpkgsrc
+DEPENDS+=	pkglint-[0-9]*:../../pkgtools/pkglint
+DEPENDS+=	ghostscript-[0-9]*:../../print/ghostscript
+DEPENDS+=	poppler-utils-[0-9]*:../../print/poppler-utils
+DEPENDS+=	mupdf-[0-9]*:../../print/mupdf
+DEPENDS+=	gnupg-[0-9]*:../../security/gnupg
+DEPENDS+=	gnupg2-[0-9]*:../../security/gnupg2
+DEPENDS+=	xe-guest-utilities-[0-9]*:../../sysutils/xe-guest-utilities
+.if ${MACHINE_PLATFORM:MNetBSD-*-x86_64}
+DEPENDS+=	xenkernel420-[0-9]*:../../sysutils/xenkernel420
+DEPENDS+=	xentools420-[0-9]*:../../sysutils/xentools420
+.endif
+DEPENDS+=	ispell-[0-9]*:../../textproc/ispell
+DEPENDS+=	apache>=2.4:../../www/apache24
+DEPENDS+=	nginx-[0-9]*:../../www/nginx
 
 #
 # 2. Archivers and build tools
 #
-BUILD_DEPENDS+=	pigz-[0-9]*:../../archivers/pigz
-BUILD_DEPENDS+=	cmake-[0-9]*:../../devel/cmake
-BUILD_DEPENDS+=	imake-[0-9]*:../../devel/imake
-BUILD_DEPENDS+=	nasm-[0-9]*:../../devel/nasm
-BUILD_DEPENDS+=	yasm-[0-9]*:../../devel/yasm
-BUILD_DEPENDS+=	icon-naming-utils-[0-9]*:../../graphics/icon-naming-utils
+DEPENDS+=	pigz-[0-9]*:../../archivers/pigz
+DEPENDS+=	cmake-[0-9]*:../../devel/cmake
+DEPENDS+=	imake-[0-9]*:../../devel/imake
+.if ${MACHINE_ARCH} == "i386" || ${MACHINE_ARCH} == "x86_64"
+DEPENDS+=	nasm-[0-9]*:../../devel/nasm
+DEPENDS+=	yasm-[0-9]*:../../devel/yasm
+.endif
+DEPENDS+=	icon-naming-utils-[0-9]*:../../graphics/icon-naming-utils
 
 #
 # 3. Commonly used libraries
 #
-BUILD_DEPENDS+=	SDL_mixer-[0-9]*:../../audio/SDL_mixer
-BUILD_DEPENDS+=	libmad-[0-9]*:../../audio/libmad
-BUILD_DEPENDS+=	libvorbis-[0-9]*:../../audio/libvorbis
-BUILD_DEPENDS+=	gdbm-[0-9]*:../../databases/gdbm
-BUILD_DEPENDS+=	p5-BDB-[0-9]*:../../databases/p5-BDB
-BUILD_DEPENDS+=	p5-BerkeleyDB-[0-9]*:../../databases/p5-BerkeleyDB
-BUILD_DEPENDS+=	p5-DBD-mysql-[0-9]*:../../databases/p5-DBD-mysql
-BUILD_DEPENDS+=	p5-DBD-postgresql-[0-9]*:../../databases/p5-DBD-postgresql
-BUILD_DEPENDS+=	p5-DBI-[0-9]*:../../databases/p5-DBI
-BUILD_DEPENDS+=	${PYPKGPREFIX}-bsddb3-[0-9]*:../../databases/py-bsddb3
-BUILD_DEPENDS+=	${PYPKGPREFIX}-gdbm-[0-9]*:../../databases/py-gdbm
-BUILD_DEPENDS+=	${PYPKGPREFIX}-postgresql-[0-9]*:../../databases/py-postgresql
-BUILD_DEPENDS+=	${PYPKGPREFIX}-psycopg2-[0-9]*:../../databases/py-psycopg2
-BUILD_DEPENDS+=	${PYPKGPREFIX}-sqlite3-[0-9]*:../../databases/py-sqlite3
-BUILD_DEPENDS+=	SDL-[0-9]*:../../devel/SDL
-BUILD_DEPENDS+=	atk-[0-9]*:../../devel/atk
-BUILD_DEPENDS+=	boehm-gc-[0-9]*:../../devel/boehm-gc
-BUILD_DEPENDS+=	glib2-[0-9]*:../../devel/glib2
-BUILD_DEPENDS+=	libelf-[0-9]*:../../devel/libelf
-BUILD_DEPENDS+=	libf2c-[0-9]*:../../devel/libf2c
-BUILD_DEPENDS+=	libglade-[0-9]*:../../devel/libglade
-BUILD_DEPENDS+=	libidn-[0-9]*:../../devel/libidn
-BUILD_DEPENDS+=	libltdl-[0-9]*:../../devel/libltdl
-BUILD_DEPENDS+=	libusb-[0-9]*:../../devel/libusb
-BUILD_DEPENDS+=	ncurses-[0-9]*:../../devel/ncurses
-BUILD_DEPENDS+=	ncursesw-[0-9]*:../../devel/ncursesw
-BUILD_DEPENDS+=	pango-[0-9]*:../../devel/pango
-BUILD_DEPENDS+=	pangox-compat-[0-9]*:../../devel/pangox-compat
-BUILD_DEPENDS+=	pcre-[0-9]*:../../devel/pcre
-BUILD_DEPENDS+=	popt-[0-9]*:../../devel/popt
-BUILD_DEPENDS+=	fuse-[0-9]*:../../filesystems/fuse
-BUILD_DEPENDS+=	perfuse-[0-9]*:../../filesystems/perfuse
-BUILD_DEPENDS+=	SDL_image-[0-9]*:../../graphics/SDL_image
-BUILD_DEPENDS+=	cairo-[0-9]*:../../graphics/cairo
-BUILD_DEPENDS+=	gdk-pixbuf2-[0-9]*:../../graphics/gdk-pixbuf2
-BUILD_DEPENDS+=	glew-[0-9]*:../../graphics/glew
-BUILD_DEPENDS+=	jasper-[0-9]*:../../graphics/jasper
-BUILD_DEPENDS+=	lcms-[0-9]*:../../graphics/lcms
-BUILD_DEPENDS+=	lcms2-[0-9]*:../../graphics/lcms2
-BUILD_DEPENDS+=	librsvg-[0-9]*:../../graphics/librsvg
-BUILD_DEPENDS+=	blas-[0-9]*:../../math/blas
-BUILD_DEPENDS+=	lapack-[0-9]*:../../math/lapack
-BUILD_DEPENDS+=	boost-[0-9]*:../../meta-pkgs/boost
-BUILD_DEPENDS+=	ffmpeg2-[0-9]*:../../multimedia/ffmpeg2
-BUILD_DEPENDS+=	libogg-[0-9]*:../../multimedia/libogg
-BUILD_DEPENDS+=	libpcap-[0-9]*:../../net/libpcap
-BUILD_DEPENDS+=	libsoup-[0-9]*:../../net/libsoup
-BUILD_DEPENDS+=	poppler-[0-9]*:../../print/poppler
-BUILD_DEPENDS+=	poppler-includes-[0-9]*:../../print/poppler-includes
-BUILD_DEPENDS+=	cyrus-sasl-[0-9]*:../../security/cyrus-sasl
-BUILD_DEPENDS+=	openssl-[0-9]*:../../security/openssl
-BUILD_DEPENDS+=	tcp_wrappers-[0-9]*:../../security/tcp_wrappers
-BUILD_DEPENDS+=	gnome-vfs-[0-9]*:../../sysutils/gnome-vfs
-BUILD_DEPENDS+=	libnotify-[0-9]*:../../sysutils/libnotify
-BUILD_DEPENDS+=	gtk2+-[0-9]*:../../x11/gtk2
-BUILD_DEPENDS+=	motif-[0-9]*:../../x11/motif
-BUILD_DEPENDS+=	tk-[0-9]*:../../x11/tk
+DEPENDS+=	SDL2_mixer-[0-9]*:../../audio/SDL2_mixer
+DEPENDS+=	opusfile-[0-9]*:../../audio/opusfile
+DEPENDS+=	libvorbis-[0-9]*:../../audio/libvorbis
+DEPENDS+=	gdbm-[0-9]*:../../databases/gdbm
+DEPENDS+=	p5-BDB-[0-9]*:../../databases/p5-BDB
+DEPENDS+=	p5-BerkeleyDB-[0-9]*:../../databases/p5-BerkeleyDB
+DEPENDS+=	p5-DBD-mysql-[0-9]*:../../databases/p5-DBD-mysql
+DEPENDS+=	p5-DBD-postgresql-[0-9]*:../../databases/p5-DBD-postgresql
+DEPENDS+=	p5-DBI-[0-9]*:../../databases/p5-DBI
+DEPENDS+=	${PYPKGPREFIX}-bsddb3-[0-9]*:../../databases/py-bsddb3
+DEPENDS+=	${PYPKGPREFIX}-postgresql-[0-9]*:../../databases/py-postgresql
+DEPENDS+=	${PYPKGPREFIX}-psycopg2-[0-9]*:../../databases/py-psycopg2
+DEPENDS+=	SDL2-[0-9]*:../../devel/SDL2
+DEPENDS+=	at-spi2-core-[0-9]*:../../devel/at-spi2-core
+DEPENDS+=	boehm-gc-[0-9]*:../../devel/boehm-gc
+DEPENDS+=	glib2-[0-9]*:../../devel/glib2
+DEPENDS+=	libelf-[0-9]*:../../devel/libelf
+DEPENDS+=	libf2c-[0-9]*:../../devel/libf2c
+DEPENDS+=	libidn2-[0-9]*:../../devel/libidn2
+DEPENDS+=	libltdl-[0-9]*:../../devel/libltdl
+DEPENDS+=	libusb1-[0-9]*:../../devel/libusb1
+DEPENDS+=	ncurses-[0-9]*:../../devel/ncurses
+DEPENDS+=	pango-[0-9]*:../../devel/pango
+DEPENDS+=	pcre-[0-9]*:../../devel/pcre
+DEPENDS+=	popt-[0-9]*:../../devel/popt
+DEPENDS+=	fuse-[0-9]*:../../filesystems/fuse
+DEPENDS+=	SDL2_image-[0-9]*:../../graphics/SDL2_image
+DEPENDS+=	cairo-[0-9]*:../../graphics/cairo
+DEPENDS+=	gdk-pixbuf2-[0-9]*:../../graphics/gdk-pixbuf2
+DEPENDS+=	glew-[0-9]*:../../graphics/glew
+DEPENDS+=	openjpeg-[0-9]*:../../graphics/openjpeg
+DEPENDS+=	lcms2-[0-9]*:../../graphics/lcms2
+.include "../../graphics/librsvg/available.mk"
+DEPENDS+=	blas-[0-9]*:../../math/blas
+DEPENDS+=	lapack-[0-9]*:../../math/lapack
+DEPENDS+=	boost-[0-9]*:../../meta-pkgs/boost
+DEPENDS+=	ffmpeg6-[0-9]*:../../multimedia/ffmpeg6
+DEPENDS+=	ffplay6-[0-9]*:../../multimedia/ffplay6
+DEPENDS+=	libogg-[0-9]*:../../multimedia/libogg
+DEPENDS+=	libpcap-[0-9]*:../../net/libpcap
+DEPENDS+=	poppler-[0-9]*:../../print/poppler
+DEPENDS+=	poppler-includes-[0-9]*:../../print/poppler-includes
+DEPENDS+=	cyrus-sasl-[0-9]*:../../security/cyrus-sasl
+DEPENDS+=	tcp_wrappers-[0-9]*:../../security/tcp_wrappers
+DEPENDS+=	libnotify-[0-9]*:../../sysutils/libnotify
+DEPENDS+=	gtk3+-[0-9]*:../../x11/gtk3
 
 #
 # 4. Linux compat packages
 #
-BUILD_DEPENDS+=	suse>=13.1:../../meta-pkgs/suse131
+.if ${MACHINE_PLATFORM:MNetBSD-*-x86_64} || \
+    ${MACHINE_PLATFORM:MNetBSD-*-i386}
+DEPENDS+=	suse>=13.1:../../meta-pkgs/suse131
+.endif
 
 #
-# 5. Desktop infrastructure and support services
+# 5. X11 desktop infrastructure and support services
 #
-BUILD_DEPENDS+=	eawpatches-[0-9]*:../../audio/eawpatches
-BUILD_DEPENDS+=	mpg123-pulse-[0-9]*:../../audio/mpg123-pulse
-BUILD_DEPENDS+=	pulseaudio-[0-9]*:../../audio/pulseaudio
-BUILD_DEPENDS+=	shared-mime-info-[0-9]*:../../databases/shared-mime-info
-BUILD_DEPENDS+=	hicolor-icon-theme-[0-9]*:../../graphics/hicolor-icon-theme
+.if ${OPSYS} != "Darwin"
+DEPENDS+=	fuse-ntfs-3g-[0-9]*:../../filesystems/fuse-ntfs-3g
+DEPENDS+=	feh-[0-9]*:../../graphics/feh
+DEPENDS+=	shared-mime-info-[0-9]*:../../databases/shared-mime-info
+DEPENDS+=	hicolor-icon-theme-[0-9]*:../../graphics/hicolor-icon-theme
+DEPENDS+=	tightvncviewer-[0-9]*:../../net/tightvncviewer
+DEPENDS+=	desktop-file-utils-[0-9]*:../../sysutils/desktop-file-utils
+DEPENDS+=	i3-[0-9]*:../../wm/i3
+DEPENDS+=	fluxbox-[0-9]*:../../wm/fluxbox
+DEPENDS+=	slim-[0-9]*:../../x11/slim
+DEPENDS+=	x11vnc-[0-9]*:../../x11/x11vnc
+DEPENDS+=	xlockmore-[0-9]*:../../x11/xlockmore
+.endif
 
 #
 # 6. Other very small packages
 #
-BUILD_DEPENDS+=	${LUA_PKGPREFIX}-stdlib-[0-9]*:../../devel/lua-stdlib
+DEPENDS+=	${LUA_PKGPREFIX}-posix-[0-9]*:../../devel/lua-posix
 
-#
+
 # Note that (unlike in bulk-small) we make no effort to list or track
 # depends of the above. As long as the total size of this package
 # remains roughly what we want, the exact list of depends doesn't
 # matter too much.
 #
-
-# We are supposed to be a superset of bulk-small.
-BUILD_DEPENDS+=	bulk-small-[0-9]*:../../meta-pkgs/bulk-small
 
 PYTHON_FOR_BUILD_ONLY=	yes
 .include "../../lang/lua/luaversion.mk" # for LUA_PKGPREFIX

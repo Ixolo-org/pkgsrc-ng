@@ -1,8 +1,9 @@
-$NetBSD: distinfo,v 1.39 2016/07/03 22:00:16 szptvlfn Exp $
+$NetBSD: distinfo,v 1.80 2026/09/19 15:38:05 pin Exp $
 
-SHA1 (feh-2.16.1.tar.bz2) = c8a3f44b3ebd0d62e4d38238c8cc2097d818a310
-RMD160 (feh-2.16.1.tar.bz2) = 94eaa31b5a84df2416c4bb8d8af8c6fcace6089a
-SHA512 (feh-2.16.1.tar.bz2) = e3163af487d2bfb32e0faa8f6b10fc26a3590aed77014f04967cccc66d6a201dd8960b4ae7fd88aaeeda280ee7e6040be6321337fbe4f8f78119440d89d4b0fe
-Size (feh-2.16.1.tar.bz2) = 2125781 bytes
+BLAKE2s (feh-3.13.1.tar.bz2) = afca4278b80c08e12f82fc801972f3b527d3e8272ba63b05232cba78016b4388
+SHA512 (feh-3.13.1.tar.bz2) = 991e418c09ae414c5b70902b9d06b3bbd11da73c9db7c1ec31bba493f9f86f99c355c7cb201fe3cf4103221f51597813d24aa1992f8b8184479b16c372488a57
+Size (feh-3.13.1.tar.bz2) = 2429725 bytes
 SHA1 (patch-config.mk) = af7990e42c4c0a351c0d40eeb8221cd619ef72fb
-SHA1 (patch-src_imlib_c) = 925d2536b69f99acc949cb6bd67422d001335492
+SHA1 (patch-src_gib__imlib.c) = 4f231e1bd8698e0bff796fab6b553649c31e1650
+SHA1 (patch-src_imlib_c) = 2bb29e88aa670c7c3b66cfe71b32c348b9c0f32e
+SHA1 (patch-src_wallpaper.c) = 8c1fcf000ef7ac7b690b0afbd64ef612e1fa3e34

@@ -1,33 +1,43 @@
-# $NetBSD: Makefile,v 1.10 2014/10/25 19:00:14 prlw1 Exp $
-#
+# $NetBSD: Makefile,v 1.45 2026/09/02 19:01:08 wiz Exp $
 
-DISTNAME=	folks-0.4.2
+DISTNAME=	folks-0.15.5
 PKGNAME=	lib${DISTNAME}
-PKGREVISION=	5
+PKGREVISION=	18
 CATEGORIES=	chat
-MASTER_SITES=	${MASTER_SITE_GNOME:=sources/folks/0.4/}
-EXTRACT_SUFX=	.tar.bz2
+MASTER_SITES=	${MASTER_SITE_GNOME:=sources/folks/${PKGVERSION_NOREV:R}/}
+EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://telepathy.freedesktop.org/wiki/Folks
+HOMEPAGE=	https://wiki.gnome.org/Projects/Folks
 COMMENT=	Library to manage contacts
 LICENSE=	gnu-lgpl-v2
 
-GNU_CONFIGURE=	yes
-USE_LIBTOOL=	yes
-USE_TOOLS+=	pkg-config intltool gmake msgfmt
-USE_PKGLOCALEDIR= yes
+TOOL_DEPENDS+=	glib2-introspection-[0-9]*:../../devel/glib2-introspection
 
-PKGCONFIG_OVERRIDE+=	backends/telepathy/lib/folks-telepathy.pc.in
-PKGCONFIG_OVERRIDE+=	folks/folks.pc.in
+USE_TOOLS+=	pkg-config xgettext
 
-TEST_TARGET=	check
+MESON_ARGS+=	-Dbluez_backend=false
+MESON_ARGS+=	-Deds_backend=false
+MESON_ARGS+=	-Dofono_backend=false
 
-CPPFLAGS.SunOS+=	-std=c99 -D_XOPEN_SOURCE=600
+PYTHON_FOR_BUILD_ONLY=	tool
 
+PKGCONFIG_OVERRIDE_STAGE=	pre-install
+PKGCONFIG_OVERRIDE+=		output/meson-private/folks.pc
+PKGCONFIG_OVERRIDE+=		output/meson-private/folks-dummy.pc
+PKGCONFIG_OVERRIDE+=		output/meson-private/folks-telepathy.pc
+
+CFLAGS+=	-Wno-implicit-function-declaration
+
+.include "../../devel/meson/build.mk"
+.include "../../chat/telepathy-glib/buildlink3.mk"
 .include "../../devel/glib2/buildlink3.mk"
 .include "../../devel/gobject-introspection/buildlink3.mk"
+.include "../../devel/libgee/buildlink3.mk"
+# not compatible with editline
+.include "../../devel/readline/buildlink3.mk"
+.include "../../lang/python/tool.mk"
+.include "../../lang/vala/buildlink3.mk"
 .include "../../sysutils/dbus-glib/buildlink3.mk"
-.include "../../devel/libgee0.6/buildlink3.mk"
-.include "../../chat/telepathy-glib/buildlink3.mk"
+.include "../../textproc/libxml2/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

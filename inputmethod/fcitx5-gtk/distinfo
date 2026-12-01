@@ -1,0 +1,6 @@
+$NetBSD: distinfo,v 1.8 2026/05/15 16:12:04 wiz Exp $
+
+BLAKE2s (fcitx5-gtk-5.1.6.tar.gz) = 0c940a49670c589a5b4915b0fabe5b395f69b8cad7d17efcce7b30e67bca529a
+SHA512 (fcitx5-gtk-5.1.6.tar.gz) = 576a37bf430d70965c7ba48e6c4dad42a8e83819617ffd1ee21b854e3f5b770411001ca112e7c266c3ac3102ab208e2865f76cc4f6a10d7972bd4b0ab8be2142
+Size (fcitx5-gtk-5.1.6.tar.gz) = 82794 bytes
+SHA1 (patch-gtk3_utils.h) = d4de3bcb2f9d3d3351b3d84c9cb94b6ad1ebcd4d

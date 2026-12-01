@@ -1,7 +1,5 @@
-$NetBSD: distinfo,v 1.2 2016/08/12 09:34:59 fhajny Exp $
+$NetBSD: distinfo,v 1.22 2026/08/06 11:29:06 gdt Exp $
 
-SHA1 (fast_xml-1.1.15.tar.gz) = 09d3f3b84a4ee1a0ca5fb827fd043149fdef680c
-RMD160 (fast_xml-1.1.15.tar.gz) = 39793e211d091f396c7adf8a6013db14df0d4bfe
-SHA512 (fast_xml-1.1.15.tar.gz) = 3792ec8aca5ee8c40f53a356badcc9685ed071903500b0405a4d8b3620605eba1b8d1351efb5115497e022811dfca3382522318decc6207df1e4d81db3d0c94a
-Size (fast_xml-1.1.15.tar.gz) = 86948 bytes
-SHA1 (patch-rebar.config) = f8c646d8e8a5a755f401445bccac3ac3f42fc1fe
+BLAKE2s (fast_xml-1.1.60.tar.gz) = d95738767c34e8545e8e9e1f9eff6f7c915a7dbcde976f6e38fe1d7a6aa07cbe
+SHA512 (fast_xml-1.1.60.tar.gz) = c33fc804846f93726214af28ff0de3a5f3fd5708aca2e01679b0910824fee69134a6cbd294df5f314c8faf9ea00ec3b759d74571fb4ee6a88446208d67254483
+Size (fast_xml-1.1.60.tar.gz) = 107038 bytes

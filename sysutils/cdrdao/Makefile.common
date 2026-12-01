@@ -1,4 +1,4 @@
-# $NetBSD: Makefile.common,v 1.15 2016/06/16 12:58:07 wiz Exp $
+# $NetBSD: Makefile.common,v 1.20 2025/11/17 11:01:25 wiz Exp $
 #
 # used by sysutils/cdrdao/Makefile
 # used by sysutils/gcdmaster/Makefile
@@ -9,15 +9,15 @@ MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=cdrdao/}
 EXTRACT_SUFX=		.tar.bz2
 
 MAINTAINER=		david@maxwell.net
-HOMEPAGE=		http://cdrdao.sourceforge.net/
+HOMEPAGE=		https://cdrdao.sourceforge.net/
 COMMENT=		Records audio or data CD-Rs in disk-at-once (DAO) mode
 
 PATCHDIR=		${.CURDIR}/../../sysutils/cdrdao/patches
 DISTINFO_FILE=		${.CURDIR}/../../sysutils/cdrdao/distinfo
 
-CDRDAO_VER=		1.2.3
+CDRDAO_VER=		1.2.4
 GNU_CONFIGURE=		YES
-USE_TOOLS+=		gmake
+USE_TOOLS+=		gmake pkg-config
 USE_LANGUAGES=		c c++
 CONFIGURE_ARGS+=	--with-pcctsbin=${PREFIX}/bin
 CONFIGURE_ARGS+=	--with-pcctsinc=${PREFIX}/include/pccts

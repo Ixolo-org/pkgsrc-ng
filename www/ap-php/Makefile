@@ -1,31 +1,55 @@
-# $NetBSD: Makefile,v 1.36 2016/04/02 10:28:06 taca Exp $
+# $NetBSD: Makefile,v 1.64 2025/12/27 19:04:48 gutteridge Exp $
 
 PKGNAME=		${APACHE_PKG_PREFIX}-${PHP_PKG_PREFIX}-${PHP_VERSION}
-COMMENT=		Apache (${PKG_APACHE}) module for ${PKG_PHP}
+PKGREVISION=		13
+COMMENT=		Apache (${PKG_APACHE}) module for ${PHP_PKG_PREFIX}
 
 CONFLICTS=		ap-php-[0-9]*
 
-USE_TOOLS+=		lex pkg-config
+USE_TOOLS+=		lex pkg-config bison
+
+TOOL_DEPENDS+=		re2c-[0-9]*:../../devel/re2c
 
 APACHE_MODULE=		YES
 
-.include "../../lang/php/phpversion.mk"
-.include "${PHPPKGSRCDIR}/Makefile.php"
+FORTIFY_SUPPORTED=	no
+SSP_SUPPORTED=		no
 
-MESSAGE_SUBST+=		PKG_PHP_MAJOR_VERS=${PKG_PHP_MAJOR_VERS}
+.include "../../lang/php/phpversion.mk"
+
+.if ${PHP_VER} == 56
+USE_TOOLS+=		autoconf269
+.else
+USE_TOOLS+=		autoconf
+.endif
+
+.include "${PHPPKGSRCDIR}/Makefile.php"
 
 # Ensure we export symbols in the linked shared object.
 CONFIGURE_ENV+=		EXTRA_LDFLAGS=${EXPORT_SYMBOLS_LDFLAGS:M*:Q}
 
 INSTALLATION_DIRS=	lib/httpd
 
+.include "../../mk/compiler.mk"
+
+# Needed for PHP 5.6 with GCC >= 14 on NetBSD.
+.if ${PKGSRC_COMPILER:Mgcc}
+CFLAGS+=	-Wno-error=incompatible-pointer-types -Wno-error=int-conversion
+.endif
+
+pre-configure:
+	cd ${WRKSRC} && ${PKGSRC_SETENV} ${CONFIGURE_ENV} autoconf -f
+
 do-install:
-	if [ -f ${WRKSRC}/.libs/libphp${PKG_PHP_MAJOR_VERS}.so ]; then	\
-		${INSTALL_DATA} ${WRKSRC}/.libs/libphp${PKG_PHP_MAJOR_VERS}.so \
-			${DESTDIR}${PREFIX}/lib/httpd/mod_php${PKG_PHP_MAJOR_VERS}.so;   \
-	elif [ -f ${WRKSRC}/libs/libphp${PKG_PHP_MAJOR_VERS}.so ]; then	\
-		${INSTALL_DATA} ${WRKSRC}/libs/libphp${PKG_PHP_MAJOR_VERS}.so  \
-			${DESTDIR}${PREFIX}/lib/httpd/mod_php${PKG_PHP_MAJOR_VERS}.so;   \
+	if [ -f ${WRKSRC}/.libs/libphp${PHP_VER}.so ]; then \
+		${INSTALL_DATA} ${WRKSRC}/.libs/libphp${PHP_VER}.so \
+			${DESTDIR}${PREFIX}/lib/httpd/mod_php${PHP_VER}.so; \
+	elif [ -f ${WRKSRC}/libs/libphp${PHP_VER}.so ]; then \
+		${INSTALL_DATA} ${WRKSRC}/libs/libphp${PHP_VER}.so \
+			${DESTDIR}${PREFIX}/lib/httpd/mod_php${PHP_VER}.so; \
+	elif [ -f ${WRKSRC}/.libs/libphp.so ]; then \
+		${INSTALL_DATA} ${WRKSRC}/.libs/libphp.so \
+			${DESTDIR}${PREFIX}/lib/httpd/mod_php${PHP_VER}.so; \
 	fi
 
 .include "${PHPPKGSRCDIR}/buildlink3.mk"

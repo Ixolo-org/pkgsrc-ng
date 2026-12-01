@@ -1,0 +1,22 @@
+# $NetBSD: Makefile,v 1.5 2026/08/31 14:02:04 vins Exp $
+
+DISTNAME=	openrsync-0.20260730
+CATEGORIES=	net
+MASTER_SITES=	${MASTER_SITE_GITHUB:=kristapsdz/}
+GITHUB_TAG=	8235c68f11b4fad5e24849a01d04ea153c29ee28
+
+MAINTAINER=	vins@NetBSD.org
+HOMEPAGE=	https://github.com/kristapsdz/openrsync
+COMMENT=	BSD-licensed implementation of rsync
+LICENSE=	isc
+
+HAS_CONFIGURE=	yes
+
+CONFIGURE_ENV+=	CC=${CC:Q}
+CONFIGURE_ENV+=	INSTALL=${INSTALL:Q}
+
+CONFIGURE_ARGS+=	LDFLAGS=${LDFLAGS:Q}
+CONFIGURE_ARGS+=	PREFIX=${PREFIX}
+CONFIGURE_ARGS+=	MANDIR=${PREFIX}/${PKGMANDIR}
+
+.include "../../mk/bsd.pkg.mk"

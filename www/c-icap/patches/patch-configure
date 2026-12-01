@@ -1,30 +1,37 @@
-$NetBSD: patch-configure,v 1.5 2015/06/12 23:39:11 taca Exp $
+$NetBSD: patch-configure,v 1.11 2019/10/14 11:00:56 sborrill Exp $
 
-Detect Berkeley DB.
+Link against librt on NetBSD, too.
+Link-test for shm_* functions.
 
---- configure.orig	2014-10-28 10:45:44.000000000 +0000
-+++ configure
-@@ -13060,12 +13060,11 @@ rm -f core conftest.err conftest.$ac_obj
-      OLDCFLAGS=$CFLAGS
-      OLDLDFLAGS=$LDFLAGS
-      OLDLIBS=$LIBS
--     LIBS="-ldb $OLDLIBS"
--     for DBVER in 54 53 52 51 50 49 48 47 46 45 44 43 42; do
-+     for DBVER in 4 5 6; do
-         if test -d $libdbpath/include/db$DBVER; then
-            echo -n "checking for Berleley DB under $libdbpath/include/db$DBVER and $libdbpath/lib/db$DBVER... "
-            CFLAGS="-I$libdbpath/include/db$DBVER $OLDCFLAGS"
--           LDFLAGS="-L$libdbpath/lib/db$DBVER $OLDLDFLAGS"
-+           LDFLAGS="-L$libdbpath/lib -ldb$DBVER $OLDLDFLAGS"
-            cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+--- configure.orig	2018-09-19 13:43:03.000000000 +0100
++++ configure	2019-10-14 11:48:42.000000000 +0100
+@@ -16264,6 +16264,11 @@
+ 
+ { $as_echo "$as_me:${as_lineno-$LINENO}: checking if posix shared mem works" >&5
+ $as_echo_n "checking if posix shared mem works... " >&6; }
++case "$target_os" in
++linux*|netbsd*)
++	LIBS="-lrt  $LIBS"
++	;;
++esac
+ cat confdefs.h - <<_ACEOF >conftest.$ac_ext
  /* end confdefs.h.  */
  
-@@ -13079,7 +13078,7 @@ rm -f core conftest.err conftest.$ac_obj
- 
+@@ -16284,7 +16289,7 @@
+   return 0;
+ }
  _ACEOF
- if ac_fn_c_try_link "$LINENO"; then :
--  echo yes;BDB_ADD_LDADD="-L$libdbpath/lib/db$DBVER -ldb"; BDB_ADD_FLAG="-I$libdbpath/include/db$DBVER";libdb="yes";
-+  echo yes;BDB_ADD_LDADD="-L$libdbpath/lib -ldb$DBVER"; BDB_ADD_FLAG="-I$libdbpath/include/db$DBVER";libdb="yes";
- else
-   libdb="no"; echo "no";
+-if ac_fn_c_try_compile "$LINENO"; then :
++if ac_fn_c_try_link "$LINENO"; then :
  
+ $as_echo "#define HAVE_POSIX_SHARED_MEM 1" >>confdefs.h
+ 
+@@ -16303,7 +16308,7 @@
+ # Linux and solaris define the shm_open in -rt library.
+ # This library already included in LIBS for solaris
+ case "$host_os" in
+-     linux*)
++     linux*|netbsd*)
+         EXTRALIBS="$EXTRALIBS -lrt"
+      ;;
+      *)

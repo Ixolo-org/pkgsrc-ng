@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.17 2026/08/28 09:33:46 adam Exp $
+
+BLAKE2s (starlette-1.6.0.tar.gz) = 741734208ee1b7e7ac38d15f0bde1d7dfbd3a3ced5342b9c9fc99032b6f96a50
+SHA512 (starlette-1.6.0.tar.gz) = 874183a534948298c7ea891bdc6115633776958a206759d4748b11cb0f40ad2ecc79910a1874cbf39dde4305bc8578be4b2486165cf617e13c120bb26b13e087
+Size (starlette-1.6.0.tar.gz) = 2716969 bytes

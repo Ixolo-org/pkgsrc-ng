@@ -1,9 +1,8 @@
-$NetBSD: distinfo,v 1.14 2015/11/04 01:32:41 agc Exp $
+$NetBSD: distinfo,v 1.19 2026/04/25 10:00:26 vins Exp $
 
-SHA1 (xfe-1.40.tar.gz) = 95c8ee8e853136d58d126ec559828c43000c19c3
-RMD160 (xfe-1.40.tar.gz) = a2add3bdac71706da9ea791d88bc96cbcdc3afb3
-SHA512 (xfe-1.40.tar.gz) = 22cf9fd60dcd4b594d7ff39ea78d10a8c71ee2433025acf32b7e69457a5e86852b54e448ebc1e3f63f39bf720767064c74c46eaf2b999c14ae76417d33272892
-Size (xfe-1.40.tar.gz) = 2574477 bytes
-SHA1 (patch-ac) = 001140df584ef01d52e0737a57e0babbc574a0b4
-SHA1 (patch-configure) = 406757b915cbd266bc9e4dfd2402f6676c976ee6
-SHA1 (patch-src_main.cpp) = 2e875f4235b7e4c22ad5a0c236144bdd549fb8a1
+BLAKE2s (xfe-2.1.6.tar.xz) = 7bd03ac7b8aa0acaa47c55a6b91097bc81d96d6e8110760aad3f3f2983c3a557
+SHA512 (xfe-2.1.6.tar.xz) = b7df53f4968a3148aa3c6a46f6510de285d425a3e2de250f70e64d62e216b47638346e82455fb84d4a0f252c1f2d900063b51a6dd296af4bd4224b3316473639
+Size (xfe-2.1.6.tar.xz) = 3232636 bytes
+SHA1 (patch-src_SearchWindow.cpp) = c1d0d2c63ede939371854f00c89e8c0f33846121
+SHA1 (patch-src_main.cpp) = 49761f0ceb14a2885fad3b51a12294615e49ab26
+SHA1 (patch-src_xfedefs.h) = 33c208054191cadff67044b4d421efd4448b6d78

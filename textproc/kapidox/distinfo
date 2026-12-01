@@ -1,7 +1,6 @@
-$NetBSD: distinfo,v 1.2 2016/08/21 21:26:01 markd Exp $
+$NetBSD: distinfo,v 1.19 2024/06/07 23:55:47 markd Exp $
 
-SHA1 (kapidox-5.25.0.tar.xz) = e2283051e1aad43b0b2df5fe338774d592a8933e
-RMD160 (kapidox-5.25.0.tar.xz) = 06965d19ba776ed591bcd53f164224ba922641d7
-SHA512 (kapidox-5.25.0.tar.xz) = 8995091df0287198921ea7b324883951cd6b83e9c27a3273b40fe5a207b2ac0a5cb8843bd40a71de4d6e410c43cce4d8fb33e1b8e19aa397238addda0d9418d1
-Size (kapidox-5.25.0.tar.xz) = 213716 bytes
-SHA1 (patch-setup.py) = 251028c314a9e1a7a830d1183d4b6bed4558356b
+BLAKE2s (kapidox-5.116.0.tar.xz) = aba3130d6cd56e1d9d58c4dbae984bc314a267a879dcd88ff346cae8a3d5cfba
+SHA512 (kapidox-5.116.0.tar.xz) = 1c7367125f4538d599ea3779aa6e307edd02c2e55ae87e30d02ad4b4210fe3a72558d7029fdb089b11fe2ea1b418e90e50aebd05fdd647ed00d6d4fc6b1d890b
+Size (kapidox-5.116.0.tar.xz) = 198876 bytes
+SHA1 (patch-CMakeLists.txt) = 515541125a0c1f52874fc13a94e3bab8b5f2304a

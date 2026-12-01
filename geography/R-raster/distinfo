@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.8 2026/06/23 21:39:02 mef Exp $
+
+BLAKE2s (R/raster_3.6-32.tar.gz) = 93e737f3be6109da6f40ae77a7a087518388b2c1a2b8298042006b6925b2d0ff
+SHA512 (R/raster_3.6-32.tar.gz) = 3eb12572975495ad0dd5c6629e95c82c8196bf1ec9ac7b21adf4707627e27ebf0e64a7c7303ab6c2103f75a809131c00302a5448b019c8db1481bdde3f37081f
+Size (R/raster_3.6-32.tar.gz) = 575813 bytes

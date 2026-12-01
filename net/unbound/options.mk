@@ -1,15 +1,20 @@
-# $NetBSD: options.mk,v 1.1 2011/04/20 10:44:46 pettai Exp $
+# $NetBSD: options.mk,v 1.5 2021/08/27 07:55:36 adam Exp $
 
-PKG_OPTIONS_VAR=		PKG_OPTIONS.unbound
-PKG_SUPPORTED_OPTIONS=		libevent
-PKG_SUGGESTED_OPTIONS=		libevent
+PKG_OPTIONS_VAR=	PKG_OPTIONS.unbound
+PKG_SUPPORTED_OPTIONS+=	dnstap doh
+PKG_SUGGESTED_OPTIONS+=	doh
 
 .include "../../mk/bsd.options.mk"
 
-###
-### libevent
-###
-.if !empty(PKG_OPTIONS:Mlibevent)
-CONFIGURE_ARGS+=	--with-libevent=${BUILDLINK_PREFIX.libevent}
-.include "../../devel/libevent/buildlink3.mk"
+.if !empty(PKG_OPTIONS:Mdnstap)
+CONFIGURE_ARGS+=	--enable-dnstap
+.include "../../net/fstrm/buildlink3.mk"
+.include "../../devel/protobuf/buildlink3.mk"
+.include "../../devel/protobuf-c/buildlink3.mk"
+.endif
+
+# DNS-over-HTTPS
+.if !empty(PKG_OPTIONS:Mdoh)
+.include "../../www/nghttp2/buildlink3.mk"
+CONFIGURE_ARGS+=	--with-libnghttp2=${BUILDLINK_PREFIX.nghttp2}
 .endif

@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.1 2015/02/04 14:44:42 taca Exp $
+# $NetBSD: Makefile,v 1.3 2023/01/04 15:33:37 taca Exp $
 
 DISTNAME=	padrino-support-${RUBY_PADRINO_VERS}
 CATEGORIES=	www
@@ -8,9 +8,7 @@ HOMEPAGE=	${RUBY_PADRINO_SITE}
 COMMENT=	Support for padrino
 LICENSE=	mit
 
-DEPENDS+=	${RUBY_ACTIVESUPPORT_DEPENDS}
-
-RUBY_RAILS_SUPPORTED=	32
+USE_LANGUAGES=	# empty
 
 .include "../../www/ruby-padrino/Makefile.common"
 .include "../../lang/ruby/gem.mk"

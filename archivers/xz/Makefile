@@ -1,20 +1,20 @@
-# $NetBSD: Makefile,v 1.23 2016/02/25 09:28:37 jperkin Exp $
+# $NetBSD: Makefile,v 1.58 2026/09/10 07:11:01 adam Exp $
 
-DISTNAME=	xz-5.2.2
+DISTNAME=	xz-5.8.4
 CATEGORIES=	archivers
-MASTER_SITES=	http://tukaani.org/xz/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=tukaani-project/}
+GITHUB_RELEASE=	v${PKGVERSION_NOREV}
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://tukaani.org/xz/
-COMMENT=	XZ utilities
+HOMEPAGE=	https://tukaani.org/xz/
+COMMENT=	General-purpose data compression software (5.4)
 LICENSE=	public-domain AND gnu-gpl-v2
 
 USE_LIBTOOL=		yes
 GNU_CONFIGURE=		yes
 PKGCONFIG_OVERRIDE=	src/liblzma/liblzma.pc.in
-
-GCC_REQD+=		3.0
+TEST_TARGET=		check
 
 CONFLICTS=	lzma-[0-9]* lzma-utils-[0-9]* lzmalib-[0-9]*
 
@@ -26,6 +26,11 @@ CONFIGURE_ARGS+=	--disable-assembler
 
 CONFIGURE_ENV.SunOS+=	ac_cv_have_decl_optreset=no
 CONFIGURE_ENV.SunOS+=	gl_cv_cc_visibility=no
+
+PRINT_PLIST_AWK+=	/\.mo/ { $$0 = "$${PLIST.nls}" $$0 }
+.for lang in ar de fr it ko pt_BR ro sr sv uk
+PRINT_PLIST_AWK+=	/^man\/${lang}\// { $$0 = "$${PLIST.nls}" $$0 }
+.endfor
 
 .include "options.mk"
 

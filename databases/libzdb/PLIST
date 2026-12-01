@@ -1,11 +1,13 @@
-@comment $NetBSD: PLIST,v 1.1 2015/08/30 17:41:51 wiz Exp $
+@comment $NetBSD: PLIST,v 1.3 2026/01/02 17:50:47 tnn Exp $
 include/zdb/Connection.h
 include/zdb/ConnectionPool.h
 include/zdb/Exception.h
 include/zdb/PreparedStatement.h
 include/zdb/ResultSet.h
 include/zdb/SQLException.h
+include/zdb/SQLState.h
 include/zdb/URL.h
 include/zdb/zdb.h
+include/zdb/zdbpp.h
 lib/libzdb.la
 lib/pkgconfig/zdb.pc

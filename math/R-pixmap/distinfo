@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/11/03 23:33:29 agc Exp $
+$NetBSD: distinfo,v 1.10 2024/11/09 22:13:42 mef Exp $
 
-SHA1 (R/pixmap_0.4-11.tar.gz) = 5a99bae7891354ac792372fa6a27430e36e5ade2
-RMD160 (R/pixmap_0.4-11.tar.gz) = 2c165a50a62aba32c5d0be74c839e20f1717efa8
-SHA512 (R/pixmap_0.4-11.tar.gz) = 7445c582f9aec9f352717cd21de88c3da7fd768100563f9bbebe043e477676665206426651c704fce370f1b6d12177d12f715fb42f77f123e0ef15ccfe5e53f8
-Size (R/pixmap_0.4-11.tar.gz) = 34461 bytes
+BLAKE2s (R/pixmap_0.4-13.tar.gz) = bcb52bcadd3ec5f804e5a4b757564bb39c19eac97582a1191680ff7886138fc8
+SHA512 (R/pixmap_0.4-13.tar.gz) = 96cd98e4dcd12c5a283f792fd7c1e8a4ec746aabcf32228006c3d7e0c79cd0260bfaef763764170d58a7c378933c1c976b64d6787d68792a2ea4786be5c20b30
+Size (R/pixmap_0.4-13.tar.gz) = 34980 bytes

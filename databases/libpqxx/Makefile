@@ -1,24 +1,29 @@
-# $NetBSD: Makefile,v 1.31 2016/07/09 13:03:34 wiz Exp $
+# $NetBSD: Makefile,v 1.44 2026/01/05 09:19:25 wiz Exp $
 
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # not yet ported as of 4.0.1
+DISTNAME=		libpqxx-7.8.1
+CATEGORIES=		databases
+MASTER_SITES=		${MASTER_SITE_GITHUB:=jtv/}
+GITHUB_PROJECT=		libpqxx
 
-.include "../../databases/libpqxx/Makefile.common"
-
+MAINTAINER=		is@NetBSD.org
+HOMEPAGE=		https://pqxx.org/development/libpqxx/
 COMMENT=		C++ interface to postgresql-lib
-
-# Apparently (at least as of 2004) this package's shared libraries are
-# messed up on a.out platforms. But AFAIK we don't have any in pkgsrc
-# any more. Leave this here for documentation just in case.
-#   - dholland 20150101
-#NOT_FOR_PLATFORM=	${AOUTPLATFORMS}
+LICENSE=		modified-bsd
 
 USE_LANGUAGES=		c c++
 USE_LIBTOOL=		yes
 PKGCONFIG_OVERRIDE+=	libpqxx.pc.in
 GNU_CONFIGURE=		yes
+USE_TOOLS+=		gmake pkg-config
+
+USE_CXX_FEATURES+=	c++17
+FORCE_CXX_STD=		c++17
 
 PYTHON_FOR_BUILD_ONLY=	yes
+REPLACE_PYTHON+=	tools/m4esc.py
 REPLACE_PYTHON+=	tools/splitconfig
+
+.include "options.mk"
 
 .include "../../lang/python/application.mk"
 .include "../../mk/pgsql.buildlink3.mk"

@@ -1,30 +1,35 @@
-# $NetBSD: Makefile,v 1.29 2016/03/05 11:27:55 jperkin Exp $
+# $NetBSD: Makefile,v 1.47 2026/09/02 19:04:19 wiz Exp $
 
-DISTNAME=	polkit-qt-0.9.4
-PKGREVISION=	19
+DISTNAME=	polkit-qt-1-0.112.0
+PKGNAME=	${DISTNAME:S/-qt-1-/-qt-/}
+PKGREVISION=	12
 CATEGORIES=	security
 MASTER_SITES=	${MASTER_SITE_KDE:=apps/KDE4.x/admin/}
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://api.kde.org/kdesupport-api/kdesupport-apidocs/polkit-qt/html
+HOMEPAGE=	https://projects.kde.org/projects/kdesupport/polkit-qt-1
 COMMENT=	Qt Wrapper around PolicyKit
 LICENSE=	gnu-lgpl-v2.1
 
-BUILD_DEPENDS+=	automoc4>=0.9.87:../../devel/automoc4
+TOOL_DEPENDS+=	automoc4>=0.9.87:../../devel/automoc4
 
 USE_TOOLS+=	pkg-config
 USE_LANGUAGES=	c c++
-USE_CMAKE=	yes
 
-PKGCONFIG_OVERRIDE+=	polkit-qt-core.pc.cmake polkit-qt-gui.pc.cmake polkit-qt.pc.cmake
+CMAKE_CONFIGURE_ARGS+=	-DUSE_QT4=ON
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_POLICY_VERSION_MINIMUM=3.5
+
+PKGCONFIG_OVERRIDE+=	polkit-qt-1.pc.cmake polkit-qt-agent-1.pc.cmake
+PKGCONFIG_OVERRIDE+=	polkit-qt-core-1.pc.cmake polkit-qt-gui-1.pc.cmake polkit-qt-1.pc.cmake
 
 pre-configure:
 	${LN} -sf ${QTDIR}/bin/qmake ${BUILDLINK_DIR}/bin/
 
-.include "../../security/policykit/buildlink3.mk"
+.include "../../devel/cmake/build.mk"
+.include "../../devel/glib2/buildlink3.mk"
+.include "../../security/polkit/buildlink3.mk"
 .include "../../x11/qt4-libs/buildlink3.mk"
 .include "../../x11/qt4-tools/buildlink3.mk"
 .include "../../x11/qt4-qdbus/buildlink3.mk"
-
 .include "../../mk/bsd.pkg.mk"

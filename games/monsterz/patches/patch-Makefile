@@ -1,0 +1,24 @@
+$NetBSD: patch-Makefile,v 1.2 2025/05/17 14:28:55 wiz Exp $
+
+Let pkgsrc handle special permissions.
+
+--- Makefile.orig	2025-05-17 13:56:56.000000000 +0000
++++ Makefile
+@@ -53,8 +53,6 @@ install: all
+ 	$(INSTALL_DIR) $(DESTDIR)$(applicationsdir)
+ 	$(INSTALL_DIR) $(DESTDIR)$(mandir)/man6
+ 	$(INSTALL_PROGRAM) monsterz $(DESTDIR)$(gamesdir)/
+-	chown root:games $(DESTDIR)$(gamesdir)/monsterz
+-	chmod g+s $(DESTDIR)$(gamesdir)/monsterz
+ 	$(INSTALL_DIR) $(DESTDIR)$(pkgdatadir)/graphics
+ 	$(INSTALL_DIR) $(DESTDIR)$(pkgdatadir)/sound
+ 	$(INSTALL_SCRIPT) monsterz.py $(DESTDIR)$(pkgdatadir)/
+@@ -64,8 +62,6 @@ install: all
+ 	$(INSTALL_DATA) monsterz.6 $(DESTDIR)$(mandir)/man6
+ 	$(INSTALL_DIR) $(DESTDIR)$(scoredir)
+ 	test -f $(DESTDIR)$(scorefile) || echo "" > $(DESTDIR)$(scorefile)
+-	chown root:games $(DESTDIR)$(scorefile)
+-	chmod g+w $(DESTDIR)$(scorefile)
+ 
+ uninstall:
+ 	rm -f $(DESTDIR)$(gamesdir)/monsterz

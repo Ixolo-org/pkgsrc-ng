@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.10 2025/08/05 06:15:26 adam Exp $
+
+BLAKE2s (path-17.1.1.tar.gz) = d666fbdcfa791b8e43e7ade3e615b107d5e36c605a9ae44557adb1345da0681d
+SHA512 (path-17.1.1.tar.gz) = 1efc261485b45734fdcdee9126013f98c11f5ac59a1cf4f10bcd7fd9379d5008ffc4ba76c3d8c331ff4fc32148df52ad24db7c1ac27fae0b63f8e215810de495
+Size (path-17.1.1.tar.gz) = 50528 bytes

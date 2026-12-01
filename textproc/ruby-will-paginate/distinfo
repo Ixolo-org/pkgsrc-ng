@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.11 2016/03/15 16:00:58 taca Exp $
+$NetBSD: distinfo,v 1.19 2024/06/10 15:21:05 taca Exp $
 
-SHA1 (will_paginate-3.1.0.gem) = 7067f6ec6665797e5c5506f26843262b601632ba
-RMD160 (will_paginate-3.1.0.gem) = 0e8f15b12fbd481372aa5d4637c49329446a3d0c
-SHA512 (will_paginate-3.1.0.gem) = e53583eceec6381ddd4b5936a84fa84fb7d956a267aac15df5c4758b22f54d48c00d66880ad1b2b1c0c18c09a645d1b99d3cefe758f6a51fdf169ca10e875afa
-Size (will_paginate-3.1.0.gem) = 36352 bytes
+BLAKE2s (will_paginate-4.0.1.gem) = 6b93f0960111c1d6e4c0b8986e603e2d88142968a4b71b4967d953d64aea8d99
+SHA512 (will_paginate-4.0.1.gem) = 03f4b6044465e12236511e7d0be20493f3d032c294fff7e53c2c0f037edfec797aac093d9ec70c6430b7c893440048ee00d61f4d5d1c55dd147ebda7c799d65b
+Size (will_paginate-4.0.1.gem) = 18944 bytes

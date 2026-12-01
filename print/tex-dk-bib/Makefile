@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.1 2015/05/03 10:25:09 markd Exp $
+# $NetBSD: Makefile,v 1.3 2019/12/06 20:19:26 markd Exp $
 
 DISTNAME=	dk-bib
 PKGNAME=	tex-${DISTNAME}-0.6
@@ -8,7 +8,6 @@ MAINTAINER=	pkgsrc-users@NetBSD.org
 COMMENT=	Danish variants of standard BibTeX styles
 # LICENSE=	other-free
 
-CONFLICTS+=	teTeX-texmf<=3.0nb47
-
+TEXLIVE_UNVERSIONED=	yes
 .include "../../print/texlive/package.mk"
 .include "../../mk/bsd.pkg.mk"

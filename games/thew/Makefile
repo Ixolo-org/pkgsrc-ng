@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.5 2015/08/18 07:31:09 wiz Exp $
+# $NetBSD: Makefile,v 1.7 2026/02/14 08:16:16 wiz Exp $
 
 DISTNAME=		thew-1.1.1
 PKGREVISION=		3
 CATEGORIES=		games
-MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=thew/} \
-			http://dinotte.altervista.org/files/
+MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=thew/}
+MASTER_SITES+=		http://dinotte.altervista.org/files/
 EXTRACT_SUFX=		.tar.bz2
 
 MAINTAINER=		ilfoglionascosto@netcat.it
-HOMEPAGE=		http://thew.sourceforce.net/
+HOMEPAGE=		https://thew.sourceforge.net/
 COMMENT=		The hermit worm
 
 AUTO_MKDIRS=		yes

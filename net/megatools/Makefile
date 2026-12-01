@@ -1,23 +1,20 @@
-# $NetBSD: Makefile,v 1.2 2016/03/05 11:29:07 jperkin Exp $
+# $NetBSD: Makefile,v 1.45 2026/09/02 19:04:00 wiz Exp $
 
-DISTNAME=	megatools-1.9.95
-PKGREVISION=	1
-CATEGORIES=	filesystems security
-MASTER_SITES=	http://megatools.megous.com/builds/
+DISTNAME=	megatools-1.11.4.20250411
+PKGREVISION=	6
+CATEGORIES=	net
+MASTER_SITES=	https://xff.cz/megatools/builds/
 
 MAINTAINER=	root@zta.lk
-HOMEPAGE=	http://megatools.megous.com/
-COMMENT=	Command line client for Mega.co.nz
+HOMEPAGE=	https://xff.cz/megatools/
+COMMENT=	Command line client for Mega.nz
 LICENSE=	gnu-gpl-v2
 
-DEPENDS+=	glib-networking>=2.36.2:../../net/glib-networking
+USE_TOOLS+=	pkg-config
 
-GNU_CONFIGURE=	yes
-USE_LIBTOOL=	yes
-USE_TOOLS+=	pkg-config gmake
-
-PKGCONFIG_OVERRIDE+=	libmega.pc.in
+PYTHON_FOR_BUILD_ONLY=	tool
 
 .include "../../devel/glib2/buildlink3.mk"
 .include "../../www/curl/buildlink3.mk"
+.include "../../devel/meson/build.mk"
 .include "../../mk/bsd.pkg.mk"

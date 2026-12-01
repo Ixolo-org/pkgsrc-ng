@@ -1,5 +1,6 @@
-# $NetBSD: Makefile,v 1.8 2016/07/09 13:04:10 wiz Exp $
+# $NetBSD: Makefile,v 1.14 2022/01/10 08:52:16 wiz Exp $
 
+PKGREVISION= 1
 .include "../../textproc/cabocha/Makefile.common"
 
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
@@ -10,11 +11,11 @@ COMMENT=	CaboCha python module
 USE_LANGUAGES=	c c++
 
 PYSETUPSUBDIR=	python
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # not yet ported as of 0.67
+PYTHON_VERSIONS_ACCEPTED=	27 # not yet ported as of 0.67
 
 EGG_NAME=	${DISTNAME:S/-/_python-/}
 
 BUILDLINK_API_DEPENDS.cabocha+=	cabocha>=${PKGVERSION_NOREV}
 .include "../../textproc/cabocha/buildlink3.mk"
-.include "../../lang/python/distutils.mk"
+.include "../../lang/python/egg.mk"
 .include "../../mk/bsd.pkg.mk"

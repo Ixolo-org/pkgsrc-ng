@@ -1,25 +1,29 @@
-# $NetBSD: Makefile,v 1.63 2016/09/12 08:09:30 wiz Exp $
+# $NetBSD: Makefile,v 1.90 2026/09/02 19:01:19 wiz Exp $
 
-DISTNAME=	shared-mime-info-1.7
+DISTNAME=	shared-mime-info-2.4
+PKGREVISION=	8
 CATEGORIES=	databases
-MASTER_SITES=	http://people.freedesktop.org/~hadess/
-EXTRACT_SUFX=	.tar.xz
+MASTER_SITES=	https://gitlab.freedesktop.org/xdg/shared-mime-info/-/archive/${PKGVERSION_NOREV}/
+EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.freedesktop.org/wiki/Software/shared-mime-info
+HOMEPAGE=	https://www.freedesktop.org/wiki/Software/shared-mime-info
 COMMENT=	Core database of common types
 LICENSE=	gnu-gpl-v2
 
-GNU_CONFIGURE=		YES
-USE_LANGUAGES+=		c99
-USE_LIBTOOL=		YES
-USE_PKGLOCALEDIR=	YES
-USE_TOOLS+=		gmake intltool msgfmt pkg-config xgettext
-MAKE_JOBS_SAFE=		no
+TOOL_DEPENDS+=		gettext-tools>=0.19.8:../../devel/gettext-tools
+TOOL_DEPENDS+=		xmlto>=0:../../textproc/xmlto
 
-CONFIGURE_ARGS+=	--disable-update-mimedb
+USE_LANGUAGES+=		c99 c++
+USE_TOOLS+=		bash:test msgfmt pkg-config xgettext
+USE_CXX_FEATURES=	filesystem
 
 .include "../../mk/bsd.prefs.mk"
+
+# msgfmt: unknown option --xml
+.if ${OPSYS} == "NetBSD"
+TOOLS_PLATFORM.msgfmt=
+.endif
 
 CPPFLAGS+=		-DPREFIX="\"${PREFIX}\""
 
@@ -29,7 +33,10 @@ FILES_SUBST+=		UPDATE_MIMEDB="${PREFIX}/bin/update-mime-database"
 PRINT_PLIST_AWK+=	/^share\/mime\/packages/ { print; next; }
 PRINT_PLIST_AWK+=	/^share\/mime/ { next; }
 
+# for tests
+.include "../../lang/python/tool.mk"
 .include "../../devel/gettext-lib/buildlink3.mk"
 .include "../../devel/glib2/buildlink3.mk"
 .include "../../textproc/libxml2/buildlink3.mk"
+.include "../../devel/meson/build.mk"
 .include "../../mk/bsd.pkg.mk"

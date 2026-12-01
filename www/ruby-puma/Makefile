@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.13 2016/03/15 16:46:50 taca Exp $
+# $NetBSD: Makefile,v 1.48 2025/08/11 15:45:03 taca Exp $
 
-DISTNAME=	puma-2.16.0
+DISTNAME=	puma-6.6.1
 CATEGORIES=	www
 
 MAINTAINER=	taca@NetBSD.org
-HOMEPAGE=	http://puma.io/
+HOMEPAGE=	https://puma.io/
 COMMENT=	Modern concurrent web server for Ruby
 LICENSE=	mit
 
-DEPENDS+=	${RUBY_PKGPREFIX}-rack>=1.2<2:../../www/ruby-rack
+DEPENDS+=	${RUBY_PKGPREFIX}-nio4r>=2.0<3:../../net/ruby-nio4r
 
 RUBYGEM_OPTIONS+=	--format-executable
 USE_GCC_RUNTIME=	yes

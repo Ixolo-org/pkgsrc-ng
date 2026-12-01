@@ -1,22 +1,22 @@
-# $NetBSD: Makefile,v 1.12 2015/03/15 19:51:08 hiramatsu Exp $
+# $NetBSD: Makefile,v 1.32 2026/05/24 18:25:49 wiz Exp $
 
-DISTNAME=	Genshi-0.7
-PKGNAME=	${PYPKGPREFIX}-${DISTNAME:tl}
+DISTNAME=	genshi-0.7.11
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
 CATEGORIES=	www python
-MASTER_SITES=	http://ftp.edgewall.com/pub/genshi/
+MASTER_SITES=	${MASTER_SITE_PYPI:=G/Genshi/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://genshi.edgewall.org/
+HOMEPAGE=	https://genshi.edgewall.org/
 COMMENT=	Python toolkit for generation of output for the web
 LICENSE=	modified-bsd
 
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+# i18n
 DEPENDS+=	${PYPKGPREFIX}-babel>=0.8:../../devel/py-babel
-DEPENDS+=	${PYPKGPREFIX}-expat-[0-9]*:../../textproc/py-expat
 
-USE_LANGUAGES=	c
+# "error: 'for' loop initial declarations are only allowed in C99 mode"
+FORCE_C_STD=	c99
 
-do-test:
-		${RUN}cd ${WRKSRC};${PYTHONBIN} setup.py test
-
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/batteries-included.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

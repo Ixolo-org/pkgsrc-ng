@@ -1,37 +1,29 @@
-# $NetBSD: Makefile,v 1.35 2015/11/25 12:49:27 jperkin Exp $
+# $NetBSD: Makefile,v 1.45 2024/08/15 22:04:25 wiz Exp $
 
 PKGNAME=	${PYPKGPREFIX}-gdbm-${PY_DISTVERSION}
+PKGREVISION=	1
 CATEGORIES=	databases python
 
-MAINTAINER=	dolecek@ics.muni.cz
-HOMEPAGE=	http://www.python.org/doc/lib/module-gdbm.html
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://docs.python.org/3/library/dbm.html#module-dbm.gnu
 COMMENT=	Python interface to gdbm - GNU database manager
 
-USE_TOOLS+=	patch
+# srcdist.mk needs to be adapted for distutils removal in 3.12
+PYTHON_VERSIONS_ACCEPTED=	311 310 27
 
 .include "../../lang/python/pyversion.mk"
-.if !empty(PYPKGPREFIX:Mpy3?)
-GDBM_MODNAME=	_gdbm
-.else
+.if !empty(PYPKGPREFIX:Mpy2?)
 GDBM_MODNAME=	gdbm
+.else
+GDBM_MODNAME=	_gdbm
 .endif
 
-EXTRACT_ELEMENTS=	${PYSUBDIR}/Modules/${GDBM_MODNAME}module.c
-PYDISTUTILSPKG=	yes
-PY_PATCHPLIST=	yes
+PYDISTUTILSPKG=		yes
 
-PY_SETUP_SUBST+= GDBMPREFIX=${BUILDLINK_PREFIX.gdbm}
-PY_SETUP_SUBST+= GDBM_MODNAME=${GDBM_MODNAME}
-PLIST_SUBST+=	GDBM_MODNAME=${GDBM_MODNAME}
+PY_SETUP_SUBST+=	GDBMPREFIX=${BUILDLINK_PREFIX.gdbm}
+PY_SETUP_SUBST+=	GDBM_MODNAME=${GDBM_MODNAME}
+PLIST_SUBST+=		GDBM_MODNAME=${GDBM_MODNAME}
 PYSETUPINSTALLARGS+=	--install-lib ${PREFIX}/${PYLIB}/lib-dynload
-
-# ignore errors due to missing files (EXTRACT_ELEMENTS!)
-do-patch:
-	set -e;								\
-	cd ${WRKSRC};							\
-	for f in ${PATCHDIR}/patch-*; do				\
-		${PATCH} --batch < "$$f" || ${TRUE};			\
-	done
 
 .include "../../databases/gdbm/buildlink3.mk"
 .include "../../lang/python/extension.mk"

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.13 2026/03/05 09:46:59 adam Exp $
+
+BLAKE2s (tabulate-0.10.0.tar.gz) = 748e8eb0b51568ce3a83edb8c78353822d02d8dc44eda43e09ce8b34014f865f
+SHA512 (tabulate-0.10.0.tar.gz) = e101d03063366fa4ade34505d33d1c0e723fa867178a3bff23f886d8ac4f6e6534344abc0114084a6cc87ad18695f0dbfaa8d743d073f032d0bfcf5c96616f88
+Size (tabulate-0.10.0.tar.gz) = 91754 bytes

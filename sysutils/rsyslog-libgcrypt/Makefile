@@ -1,8 +1,9 @@
-# $NetBSD: Makefile,v 1.2 2015/08/27 19:07:13 joerg Exp $
+# $NetBSD: Makefile,v 1.34 2026/05/14 16:42:10 ryoon Exp $
 #
 
 RSYSLOG_MOD=	libgcrypt
 PKGNAME=	${DISTNAME:S/rsyslog/rsyslog-${RSYSLOG_MOD}/}
+PKGREVISION=	28
 
 DEPENDS+=	rsyslog>=${PKGVERSION_NOREV}:../../sysutils/rsyslog
 

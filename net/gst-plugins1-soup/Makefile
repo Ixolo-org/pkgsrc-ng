@@ -1,9 +1,13 @@
-# $NetBSD: Makefile,v 1.14 2016/06/12 15:58:24 wiz Exp $
+# $NetBSD: Makefile,v 1.61 2026/09/02 19:03:55 wiz Exp $
 
-GST_PLUGINS1_NAME=	soup
-GST_PLUGINS1_DIRS=	ext/soup
+PKGNAME=	${DISTNAME:S/plugins/plugins1/:S/-good/-soup/}
+PKGREVISION=	1
+CATEGORIES=	net gnome
+
+COMMENT=	Open source multimedia framework - HTML (soup) plugin
+
+GST_PLUGINS+=	soup
 
 .include "../../multimedia/gst-plugins1-good/Makefile.common"
-
 .include "../../net/libsoup/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

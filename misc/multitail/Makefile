@@ -1,34 +1,46 @@
-# $NetBSD: Makefile,v 1.26 2016/03/30 09:23:40 jperkin Exp $
+# $NetBSD: Makefile,v 1.34 2025/09/08 07:43:33 vins Exp $
 #
 
-DISTNAME=	multitail-4.0.6
-PKGREVISION=	3
-CATEGORIES=	misc sysutils
-MASTER_SITES=	http://www.vanheusden.com/multitail/
-EXTRACT_SUFX=	.tgz
+DISTNAME=	multitail-7.1.5
+PKGREVISION=	1
+CATEGORIES=	misc
+MASTER_SITES=	${MASTER_SITE_GITHUB:=folkertvanheusden/}
+GITHUB_TAG=	${PKGVERSION_NOREV}
 
-MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.vanheusden.com/multitail/
+MAINTAINER=	vins@NetBSD.org
+HOMEPAGE=	https://www.vanheusden.com/multitail/
 COMMENT=	View one or multiple files
+LICENSE=	mit
 
-USE_NCURSES=		yes	# Needs the <panel> library.
-INSTALLATION_DIRS=	bin ${PKGMANDIR}/man1 share/doc/multitail	\
-			share/examples/multitail
+USE_CC_FEATURES=	c99
 
-CONF_FILES=	${PREFIX:Q}/share/examples/multitail/multitail.conf	\
-		${PKG_SYSCONFDIR:Q}/multitail.conf
+USE_TOOLS+=	perl:run
+USE_CURSES=	resize_term wide
+FAKE_NCURSES=	yes
 
-BUILDLINK_TRANSFORM.SunOS+=	rm:-lutil
-LDFLAGS.SunOS+=			-lsocket -lnsl
+REPLACE_PERL+=	conversion-scripts/*.pl
 
-do-install:
-	${INSTALL_PROGRAM} ${WRKSRC:Q}/multitail ${DESTDIR}${PREFIX:Q}/bin/
-	${INSTALL_MAN} ${WRKSRC:Q}/multitail.1 \
-		${DESTDIR}${PREFIX:Q}/${PKGMANDIR}/man1/
-	${INSTALL_DATA} ${WRKSRC:Q}/multitail.conf \
-		${DESTDIR}${PREFIX:Q}/share/examples/multitail/
-	cd ${WRKSRC:Q} && ${INSTALL_DATA} *.txt manual*.html \
-		${DESTDIR}${PREFIX:Q}/share/doc/multitail/
+SUBST_CLASSES+=		prefix
+SUBST_MESSAGE.prefix=	Adjust conf file for pkgsrc PREFIX
+SUBST_FILES.prefix=	multitail.conf
+SUBST_STAGE.prefix=	pre-configure
+SUBST_VARS.prefix=	PREFIX
 
-.include "../../devel/ncurses/buildlink3.mk"
+CONF_FILES=	${PREFIX}/share/examples/multitail/multitail.conf	\
+		${PKG_SYSCONFDIR}/multitail.conf
+
+CMAKE_CONFIGURE_ARGS+=	-DCONFIG_FILE=${PKG_SYSCONFDIR}/multitail.conf \
+			-DCURSES_INCLUDE_PATH=${BUILDLINK_INCDIRS.curses:Q}
+
+.include "../../mk/bsd.prefs.mk"
+
+.if ${OPSYS} == "SunOS"
+BUILDLINK_TRANSFORM+=	rm:-lutil
+LDFLAGS+=		-lsocket -lnsl
+.elif ${OPSYS} == "Darwin" && ${OPSYS_VERSION} < 100500
+BUILDLINK_TRANSFORM+=	rm:-lutil
+.endif
+
+.include "../../devel/cmake/build.mk"
+.include "../../mk/curses.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

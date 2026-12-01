@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/04 03:28:57 agc Exp $
+$NetBSD: distinfo,v 1.9 2026/04/26 04:34:32 wiz Exp $
 
-SHA1 (xbitmaps-1.1.1.tar.bz2) = 578afff7e4912192b524c25254cf7f54c16e57d8
-RMD160 (xbitmaps-1.1.1.tar.bz2) = c1e4bca755ca22b505501506fe5f40dd9eb66a5a
-SHA512 (xbitmaps-1.1.1.tar.bz2) = 172a74014e699e5f295ae726a77f1669baf4ac00d64a138b77e5502102b2a02c10127f35ccea5b6af5479d17f60a6bb63ac0f943fd071ab8b396d43ef314ae61
-Size (xbitmaps-1.1.1.tar.bz2) = 113346 bytes
+BLAKE2s (xbitmaps-1.1.4.tar.xz) = 435b95126477f5ab41cbeb6257d7b7067c57c2d955a34ff8d6147b668e996725
+SHA512 (xbitmaps-1.1.4.tar.xz) = 7da5e506effdfcf7344fc8209f47c1ec4c2e9f639e677f8701c36e1e5728037357478af3dd030ca93f3e36a3e1eaad1bb97596aba85868f01b52b420b825a10f
+Size (xbitmaps-1.1.4.tar.xz) = 114616 bytes

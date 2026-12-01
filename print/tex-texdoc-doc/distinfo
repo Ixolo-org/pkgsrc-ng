@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/04 01:02:50 agc Exp $
+$NetBSD: distinfo,v 1.18 2025/05/10 23:42:32 markd Exp $
 
-SHA1 (tex-texdoc-34180/texdoc.doc.tar.xz) = 546cd7e55b2cb9793117d9ce896f805b49a143a1
-RMD160 (tex-texdoc-34180/texdoc.doc.tar.xz) = 6c4b7f531a382527b695a326fbf36b4fe60a5163
-SHA512 (tex-texdoc-34180/texdoc.doc.tar.xz) = ec0c1caaee1fdcd4cf0b1272fce841a15f7dab768544ec566125bc4e29ed3de1456d0985363dab96a29a8a0c946383dd456a6895a39e3465a75f39cef49193e0
-Size (tex-texdoc-34180/texdoc.doc.tar.xz) = 140556 bytes
+BLAKE2s (texdoc.doc.r73876.tar.xz) = 25a14fbfcdcecb4ca9f9b56fea43c5b4b245a269d2899a59edc8cdd8285649bd
+SHA512 (texdoc.doc.r73876.tar.xz) = 59b69d0838b3de4c33bbb0bd624cca9427b57d16d0a26eb2effb804e7aa72f29ed08af879342671fc8e2a8250e14c84107c737cf71f56028a45a9f729cfeeaa5
+Size (texdoc.doc.r73876.tar.xz) = 142460 bytes

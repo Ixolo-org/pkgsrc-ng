@@ -1,15 +1,16 @@
-# $NetBSD: Makefile,v 1.24 2013/04/06 20:27:20 rodent Exp $
-#
+# $NetBSD: Makefile,v 1.30 2026/09/12 14:31:50 wiz Exp $
 
 DISTNAME=	speedbar-0.14beta4
 PKGNAME=	${EMACS_PKGNAME_PREFIX}speedbar-0.14rc4
-PKGREVISION=	4
+PKGREVISION=	5
 CATEGORIES=	editors devel
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=cedet/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://cedet.sourceforge.net/speedbar.shtml
+HOMEPAGE=	https://cedet.sourceforge.net/speedbar.shtml
 COMMENT=	Directory and code browser for emacs
+
+EMACS_VERSIONS_ACCEPTED=	emacs20 xemacs215 xemacs215nox xemacs214 xemacs214nox
 
 .include "../../editors/emacs/modules.mk"
 

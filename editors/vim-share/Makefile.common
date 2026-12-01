@@ -1,33 +1,33 @@
-# $NetBSD: Makefile.common,v 1.153 2016/07/25 10:51:37 jperkin Exp $
-
+# $NetBSD: Makefile.common,v 1.172 2026/04/06 21:38:35 morr Exp $
 # used by editors/vim/Makefile
-# used by editors/vim-gtk/Makefile
 # used by editors/vim-gtk2/Makefile
+# used by editors/vim-gtk3/Makefile
 # used by editors/vim-lang/Makefile
 # used by editors/vim-motif/Makefile
-# used by editors/vim-xaw/Makefile
 
 .include "../../editors/vim-share/version.mk"
 
 DISTNAME=		vim-${VIM_VERSION}.${VIM_PATCHLEVEL}
 CATEGORIES=		editors
-MASTER_SITES=		${MASTER_SITE_LOCAL}
-EXTRACT_SUFX=		.tar.bz2
+GITHUB_PROJECT=		vim
+GITHUB_TAG=		v${VIM_VERSION}.${VIM_PATCHLEVEL}
+MASTER_SITES=		${MASTER_SITE_GITHUB:=vim/}
+
+# vim disables it, sometimes unsuccessfully.
+FORTIFY_SUPPORTED=	no
 
 .include "../../mk/bsd.prefs.mk"
 
 MAINTAINER=		morr@NetBSD.org
-HOMEPAGE=		http://www.vim.org/
-LICENSE=		vim-license
+HOMEPAGE=		https://www.vim.org/
+LICENSE=		vim-license OR gnu-gpl-v2
 
-CONFLICTS+=		vim-kde-[0-9]*
-
-WRKSRC=			${WRKDIR}/${VIM_SUBDIR}/src
+WRKSRC=			${WRKDIR}/${DISTNAME}/src
 GNU_CONFIGURE=		yes
-USE_LANGUAGES+=		c99
+USE_LANGUAGES+=		c
 
 # http://www.netbsd.org/cgi-bin/query-pr-single.pl?number=38710
-CHECK_INTERPRETER_SKIP=	share/vim/vim74/tools/vim132
+CHECK_INTERPRETER_SKIP=	share/vim/${VIM_SUBDIR}/tools/vim132
 
 .include "options.mk"
 
@@ -39,9 +39,9 @@ CONFIGURE_ARGS+=	${VIM_EXTRA_OPTS}
 CONFIGURE_ARGS+=	--enable-multibyte
 CONFIGURE_ARGS+=	--enable-cscope
 
-PATCH_ARGS=		-d ${WRKDIR}/${VIM_SUBDIR} --forward --quiet \
+PATCH_ARGS=		-d ${WRKDIR}/${DISTNAME} --forward --quiet \
 				-E ${PATCH_STRIP:Q}
-PATCH_DIST_ARGS=	-d ${WRKDIR}/${VIM_SUBDIR} --forward --quiet \
+PATCH_DIST_ARGS=	-d ${WRKDIR}/${DISTNAME} --forward --quiet \
 				-E ${PATCH_DIST_STRIP:Q}
 PATCHDIR=		${.CURDIR}/../../editors/vim-share/patches
 DISTINFO_FILE?=		${.CURDIR}/../../editors/vim-share/distinfo
@@ -50,11 +50,21 @@ DISTINFO_FILE?=		${.CURDIR}/../../editors/vim-share/distinfo
 BUILDLINK_PASSTHRU_DIRS+=	/Developer/Headers/FlatCarbon
 .endif
 
+# Haiku needs -lgnu for the xattr family of functions.
+# Haikuports also adds -lgnu but doesn't explain why.
+LIBS.Haiku+=		-lgnu
+LIBS.SunOS+=		-lnsl
+
 .if empty(PKGNAME:Mvim-share*)
 ALTERNATIVES_SRC=	${.CURDIR}/../../editors/vim-share/ALTERNATIVES
 .else
 ALTERNATIVES_SRC=
 .endif
+
+SUBST_CLASSES+=		sysconfdir
+SUBST_FILES.sysconfdir=	feature.h
+SUBST_STAGE.sysconfdir=	pre-configure
+SUBST_VARS.sysconfdir=	PKG_SYSCONFDIR
 
 post-patch:
 	find ${WRKDIR} -name '*.orig_dist' -exec rm -f {} \;

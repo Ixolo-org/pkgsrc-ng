@@ -1,10 +1,10 @@
-$NetBSD: distinfo,v 1.21 2016/07/01 16:02:12 fhajny Exp $
+$NetBSD: distinfo,v 1.28 2025/05/05 22:00:49 wiz Exp $
 
-SHA1 (rudiments-0.55.0.tar.gz) = 9e31ae741ad45731ecc5d772ec69d991ebd3e083
-RMD160 (rudiments-0.55.0.tar.gz) = 34729ff928be4df41907855d7937ffe5f522f3f3
-SHA512 (rudiments-0.55.0.tar.gz) = e03ac4b6fb616897989a6d31b361372bd35190d2de4838c63bb310586cb216f891c9c7630bc356f73f16fa6a9dc395f5a4a1a674f9461f6463a36ee4d127f1e0
-Size (rudiments-0.55.0.tar.gz) = 2107571 bytes
+BLAKE2s (rudiments-1.4.2.tar.gz) = 1ade98c58ac4235f7622a2c71ebe4b19ea16024593269a223c774f562e303113
+SHA512 (rudiments-1.4.2.tar.gz) = 41603c8dd8c7ccfa96b8e0f83249c989a8ce0323fd218a954617907446fddfd98828507c6c57b3fce5171c2c0c2a5ab2d1ff8b8ba44ae4762240f8a4819067f0
+Size (rudiments-1.4.2.tar.gz) = 2950740 bytes
 SHA1 (patch-configure) = ce847ba4528576f63a7c0dbfb4934c112c28895b
-SHA1 (patch-include_rudiments_private_socketclient.h) = 3789e86ee89aaeddc5a0995c2abfbb7a46dcd4b8
-SHA1 (patch-src_listener.cpp) = 474a45e2c88479c1390e002a363d2399d38fbdf0
-SHA1 (patch-src_xmldomnode.cpp) = 660ef2557f45c8fe21a4d062c1e0749dcdd06b43
+SHA1 (patch-include_rudiments_private_socketclient.h) = f1ac8fc292f092c9082b41806fc380af0e7930e9
+SHA1 (patch-src_Makefile.in) = f844ef8ad096104885849d1e8df056ab4ab9087d
+SHA1 (patch-src_listener.cpp) = ad4fb17dfdbe325a73236bc9b37c84d7bf7f90c7
+SHA1 (patch-src_semaphoreset.cpp) = a8f606dcb7151738a919d4aa78e6e9598b4298e8

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2025/10/09 13:30:53 dkazankov Exp $
+
+BLAKE2s (e3_testsuite-27.3.tar.gz) = a12fe424cdad8ff599859637a844af422d220e02f278b8dd307a73405daaea21
+SHA512 (e3_testsuite-27.3.tar.gz) = 989efd891e77bbb79e4f33a9987cb146a9e0a220bb96c44a05e2caf2675bc175d60f7086b6e0bf75f1de1d7b0a7f7e33f0ecd1824bee7b31033d727754fbc044
+Size (e3_testsuite-27.3.tar.gz) = 175923 bytes

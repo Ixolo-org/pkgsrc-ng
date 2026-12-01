@@ -1,9 +1,15 @@
-# $NetBSD: Makefile,v 1.1 2016/06/02 11:13:55 prlw1 Exp $
+# $NetBSD: Makefile,v 1.9 2026/09/02 19:00:51 wiz Exp $
 
-GST_PLUGINS1_NAME=	opus
-GST_PLUGINS1_DIRS=	ext/opus
+PKGNAME=	${DISTNAME:S/plugins/plugins1/:S/-base/-opus/}
+PKGREVISION=	1
+CATEGORIES=	audio gnome
+
+COMMENT=	Open source multimedia framework - Opus audio plugin
+
+GST_EXT_BUILD=	# defined
+GST_PLUGINS+=	opus
 
 .include "../../multimedia/gst-plugins1-base/Makefile.common"
-
+.include "../../multimedia/gst-plugins1-base/buildlink3.mk"
 .include "../../audio/libopus/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

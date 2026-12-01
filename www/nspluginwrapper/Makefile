@@ -1,15 +1,13 @@
-# $NetBSD: Makefile,v 1.50 2016/09/17 19:02:52 tsutsui Exp $
-#
+# $NetBSD: Makefile,v 1.112 2026/09/02 19:05:00 wiz Exp $
 
 DISTNAME=	nspluginwrapper-1.4.4
-PKGREVISION=	3
+PKGREVISION=	61
 CATEGORIES=	www
-MASTER_SITES=	http://nspluginwrapper.org/download/ \
-		http://teokurebsd.org/netbsd/packages/distfiles/nspluginwrapper/
+MASTER_SITES=	#
 DISTFILES=	${DISTNAME}.tar.gz ${DISTNAME}-suse121-generic.${WRAPPER_ARCH}.tar.gz
 
 MAINTAINER=	tsutsui@NetBSD.org
-HOMEPAGE=	http://nspluginwrapper.org/
+#HOMEPAGE=	http://nspluginwrapper.org/
 COMMENT=	Use Netscape compatible plugins from other platforms
 LICENSE=	gnu-gpl-v2
 
@@ -38,7 +36,7 @@ PLUGIN_SRCDIR=		${WRKDIR}/usr/${PLUGIN_SUBDIR}
 LDFLAGS.DragonFly=	-lgmodule-2.0
 
 SUBST_CLASSES+=		npw-config
-SUBST_STAGE.npw-config=	post-patch
+SUBST_STAGE.npw-config=	pre-configure
 SUBST_FILES.npw-config=	src/npw-config.c
 SUBST_SED.npw-config=	-e "s|/usr/pkg/|${PREFIX}/|g"
 

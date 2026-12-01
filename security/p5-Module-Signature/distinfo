@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.13 2016/08/06 14:45:16 mef Exp $
+$NetBSD: distinfo,v 1.25 2026/05/03 05:23:45 wiz Exp $
 
-SHA1 (Module-Signature-0.80.tar.gz) = 541cde22624d295ce4b26d593832ecaa573341f8
-RMD160 (Module-Signature-0.80.tar.gz) = 691f09701eeb64466c0c240010d01d301ffef7a6
-SHA512 (Module-Signature-0.80.tar.gz) = 1db9de96461d659539d4319ca7198c4b521f55686ddbde4cd23ee990d63b7c8b8203cf9af67963e502380df12baeaceecf8058ec6f63d8dfb4c4d9c7e487df2d
-Size (Module-Signature-0.80.tar.gz) = 93072 bytes
+BLAKE2s (Module-Signature-0.96.tar.gz) = 4ce24461c88514a2e1dadbe264367e8c2c45780637c38aeb256c97275fe1aee9
+SHA512 (Module-Signature-0.96.tar.gz) = a29e4ba4d597bf8bcaeebb164599a50282df41c2f0bd95d3997eb4b6152fd5ec0c78c5f3437a8a753aedb73e626d72ee766e9de0943689f4cd8cd7ce2bce324f
+Size (Module-Signature-0.96.tar.gz) = 88448 bytes

@@ -1,16 +1,15 @@
-# $NetBSD: Makefile,v 1.3 2016/06/16 04:06:06 markd Exp $
+# $NetBSD: Makefile,v 1.12 2026/03/26 08:07:42 markd Exp $
 
 DISTNAME=	hyphen-english
-PKGNAME=	tex-${DISTNAME}-2016
-TEXLIVE_REV=	40340
+PKGNAME=	tex-${DISTNAME}-2026
+TEXLIVE_REV=	78069
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 COMMENT=	English hyphenation patterns
 LICENSE=	lppl-1.3c
 
-CONFLICTS+=	teTeX-texmf<=3.0nb12
-DEPENDS+=	tex-hyphen-base-[0-9]*:../../print/tex-hyphen-base
 DEPENDS+=	tex-hyph-utf8-[0-9]*:../../print/tex-hyph-utf8
+DEPENDS+=	tex-hyphen-base-[0-9]*:../../print/tex-hyphen-base
 
 TEX_HYPHEN_DAT+=	usenglishmax loadhyph-en-us.tex
 TEX_HYPHEN_DAT+=	ukenglish loadhyph-en-gb.tex

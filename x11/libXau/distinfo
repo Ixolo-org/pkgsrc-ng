@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.8 2015/11/04 03:28:45 agc Exp $
+$NetBSD: distinfo,v 1.14 2024/12/14 12:41:26 wiz Exp $
 
-SHA1 (libXau-1.0.8.tar.bz2) = d9512d6869e022d4e9c9d33f6d6199eda4ad096b
-RMD160 (libXau-1.0.8.tar.bz2) = 8921c06afba3b9b14d2226a9afd573702cfdf445
-SHA512 (libXau-1.0.8.tar.bz2) = 9f933d22f8f2411ae770094589cbe170c631a1437d572664e0fa6b9608e6ec39deef752f2dd6408ab45acdf01bf1827ef3ced640a33da787d9cfb546f12397b5
-Size (libXau-1.0.8.tar.bz2) = 295297 bytes
+BLAKE2s (libXau-1.0.12.tar.xz) = 9ccfbed1d5894061d451faff458fef82cd41ccd7824529cf3fe7a01a2c67637b
+SHA512 (libXau-1.0.12.tar.xz) = 4bbe8796f4a14340499d5f75046955905531ea2948944dfc3d6069f8b86c1710042bfc7918d459320557883e6631359d48e6173c69c62ff572314e864ff97c5e
+Size (libXau-1.0.12.tar.xz) = 282624 bytes

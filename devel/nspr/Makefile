@@ -1,25 +1,16 @@
-# $NetBSD: Makefile,v 1.86 2016/07/09 06:38:11 wiz Exp $
+# $NetBSD: Makefile,v 1.129 2026/05/05 14:00:36 wiz Exp $
 
-DISTNAME=	nspr-${NSPR_RELEASE:S/.0$//}
-NSPR_RELEASE=	4.12.0
-PKGREVISION=	2
+DISTNAME=	nspr-4.39
 CATEGORIES=	devel
-MASTER_SITES=	${MASTER_SITE_MOZILLA_ALL:=nspr/releases/v${NSPR_RELEASE:S/.0$//}/src/}
+MASTER_SITES=	${MASTER_SITE_MOZILLA_ALL:=nspr/releases/v${PKGVERSION_NOREV}/src/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	https://developer.mozilla.org/en-US/docs/Mozilla/Projects/NSPR
 COMMENT=	Platform-neutral API for system level and libc like functions
 LICENSE=	mpl-2.0
 
-CHECK_PORTABILITY_SKIP+=${MOZILLA_DIR}security/nss/tests/libpkix/libpkix.sh
-CHECK_PORTABILITY_SKIP+=${MOZILLA_DIR}security/nss/tests/multinit/multinit.sh
-CHECK_PORTABILITY_SKIP+=${MOZILLA_DIR}js/src/configure
-CHECK_PORTABILITY_SKIP+=${MOZILLA_DIR}configure
-
-OVERRIDE_DIRDEPTH=	3
-
 GNU_CONFIGURE=		yes
-GNU_CONFIGURE_LIBSUBDIR=nspr
+GNU_CONFIGURE_LIBSUBDIR= nspr
 CONFIGURE_DIRS=		nspr
 
 USE_GCC_RUNTIME=	yes
@@ -28,9 +19,31 @@ REPLACE_PERL+=		nspr/pr/src/misc/compile-et.pl
 
 CONFIGURE_ARGS+=	--disable-debug
 CONFIGURE_ARGS+=	--with-pthreads
-CONFIGURE_ENV+=		LIBRUNPATH=${PREFIX:Q}/lib/nspr
+CONFIGURE_ENV+=		LIBRUNPATH=${PREFIX}/lib/nspr
 
 .include "../../mk/bsd.prefs.mk"
+
+PLIST_VARS+=		native
+
+.if ${USE_CROSS_COMPILE:U:tl} == yes
+MAKE_FLAGS+=		HOST_CC=${NATIVE_CC:Q}
+MAKE_FLAGS+=		HOST_CXX=${NATIVE_CXX:Q}
+post-install: post-install-rm-perl
+.PHONY: post-install-rm-perl
+post-install-rm-perl:
+	${RUN} rm ${DESTDIR:Q}${PREFIX:Q}/bin/compile-et.pl
+	${RUN} rm ${DESTDIR:Q}${PREFIX:Q}/bin/prerr.properties
+.else
+# XXX Not actually sure if compile-et.pl or prerr.properties are
+# supposed to be included -- they are run at build-time, and other
+# packaging systems like Debian exclude them.  But out of an abundance
+# of caution, let's avoid breaking downstream packages for now
+# (20230609) by continuing to include these in native builds.  (Cross
+# builds break because of the missing interpreter.)
+PLIST.native=		yes
+.endif
+
+BUILDLINK_TRANSFORM+=	rm:-Wall
 
 SUBST_CLASSES+=			nspr-config
 SUBST_STAGE.nspr-config=	pre-configure
@@ -43,8 +56,10 @@ SUBST_STAGE.nspr-rpath=		pre-configure
 SUBST_FILES.nspr-rpath=		nspr/lib/libc/src/Makefile.in nspr/lib/ds/Makefile.in
 SUBST_SED.nspr-rpath=		-e 's|$$$$ORIGIN|${PREFIX}/lib/nspr|g'
 
+PKGCONFIG_OVERRIDE+=	nspr/config/nspr.pc.in
+
 .if ${OPSYS} == "OpenBSD"
-CHECK_SHLIBS_SUPPORTED= no
+CHECK_SHLIBS_SUPPORTED=	no
 .endif
 
 SUBST_CLASSES.Darwin+=		exec_path
@@ -62,57 +77,25 @@ SO_SUFFIX=		so.1.0
 .endif
 PLIST_SUBST+=		SO_SUFFIX=${SO_SUFFIX:Q}
 
-PLIST_VARS+=		sun4u_32
-# see nspr/pr/src/md/unix/Makefile.in
-# for the bit about 32-bit sun4u machines installing an extra file.
-# That is why we have this specific test and modify the PLIST
-.if ${OPSYS} == "SunOS"
-.  if defined(ABI) && ${ABI} == "64"
-CONFIGURE_ARGS+=	--enable-64bit
-.  else
-HW_CLASS!=	${UNAME} -m
-.    if ${HW_CLASS} == "sun4u"
-PLIST.sun4u_32=                yes
-.    endif
-.  endif
-.endif
-
-.if ${OPSYS} == "Linux"
+.if ${OPSYS} == "SunOS" || ${OPSYS} == "Linux" || ${OPSYS} == "Darwin"
 .  if defined(ABI) && ${ABI} == "64"
 CONFIGURE_ARGS+=	--enable-64bit
 .  endif
 .endif
 
 .if ${OPSYS} == "Darwin"
-# Avoid using invalid deployment targets.
-CONFIGURE_ARGS+=	--with-macos-sdk=/nonexistent
-.  if defined(ABI) && ${ABI} == "64"
-CONFIGURE_ARGS+=	--enable-64bit
+.  if exists(/Developer/Headers/FlatCarbon)
+BUILDLINK_PASSTHRU_DIRS+=	Developer/Headers/FlatCarbon
 .  endif
 .endif
 
-.if ${OPSYS} == "Darwin" && exists(/Developer/Headers/FlatCarbon)
-BUILDLINK_PASSTHRU_DIRS+=	Developer/Headers/FlatCarbon
-.endif
+INSTALLATION_DIRS+=	lib/pkgconfig
 
 pre-configure:
 	cd ${WRKSRC}/nspr && autoconf
 
-post-build:
-	set -e; ( \
-	  ${ECHO} "Name: NSPR"; \
-	  ${ECHO} "Description: The Netscape Portable Runtime";	\
-	  ${ECHO} "Version: ${NSPR_RELEASE}";			\
-	  ${ECHO} "Cflags: -I${PREFIX}/include/nspr";		\
-	  ${ECHO} "Libs: -L${PREFIX}/lib/nspr"			\
-	    "${COMPILER_RPATH_FLAG}${PREFIX}/lib/nspr"		\
-	    "-lplds4 -lplc4 -lnspr4 "${BUILDLINK_LIBS.pthread:Q};	\
-	) > ${WRKDIR}/nspr.pc
-
-INSTALLATION_DIRS+=	lib/pkgconfig
-
 post-install:
-	${INSTALL_DATA} ${WRKDIR}/nspr.pc ${DESTDIR}${PREFIX}/lib/pkgconfig
+	${LN} -s ../nspr/pkgconfig/nspr.pc ${DESTDIR}${PREFIX}/lib/pkgconfig
 
 .include "../../mk/pthread.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

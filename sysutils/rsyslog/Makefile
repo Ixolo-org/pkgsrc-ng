@@ -1,18 +1,18 @@
-# $NetBSD: Makefile,v 1.8 2016/04/22 16:52:14 jperkin Exp $
+# $NetBSD: Makefile,v 1.48 2026/05/14 16:42:09 ryoon Exp $
 #
 
 BUILDLINK_DEPMETHOD.libestr=	full
-BUILDLINK_DEPMETHOD.liblogging=	full
 BUILDLINK_DEPMETHOD.libuuid=	full
 
+PKGREVISION= 29
 .include "../../sysutils/rsyslog/Makefile.common"
 
 COMMENT=		The enhanced syslogd for Unix
 
-CONFIGURE_ARGS+=	--disable-testbench					\
-			--enable-diagtools --enable-usertools --enable-uuid	\
-			--enable-imdiag --enable-imfile	--enable-impstats	\
-			--enable-mail --enable-mmjsonparse --enable-mmnormalize	\
+CONFIGURE_ARGS+=	--disable-testbench				\
+			--enable-diagtools --enable-usertools --enable-uuid \
+			--enable-imdiag --enable-imfile	--enable-impstats \
+			--enable-mail --enable-mmjsonparse --enable-mmnormalize \
 			--enable-omstdout
 
 PLIST_VARS+=		klog solaris
@@ -23,17 +23,13 @@ CONFIGURE_ARGS+=	--enable-imsolaris --disable-klog
 CONFIGURE_ENV+=		ac_cv_func_epoll_create=no
 CONFIGURE_ENV+=		ac_cv_func_epoll_create1=no
 CONFIGURE_ENV+=		ac_cv_func_inotify_init=no
+CONFIGURE_ENV+=		ac_cv_header_sys_inotify_h=no
 PLIST.solaris=		yes
 RSYSLOG_SYSMOD=		imsolaris
 .else
 CONFIGURE_ARGS+=	--disable-imsolaris --enable-klog
 PLIST.klog=		yes
 RSYSLOG_SYSMOD=		imklog
-.endif
-
-# needs to be able to do compare-and-swap on time_t (cmpxchg8b)
-.if ${MACHINE_ARCH} == "i386"
-CFLAGS+=		-march=i586
 .endif
 
 BUILDLINK_TRANSFORM.Darwin+=	rm:-luuid
@@ -46,10 +42,11 @@ OWN_DIRS+=		${RSYSLOG_PIDDIR} ${RSYSLOG_WRKDIR}
 SUBST_CLASSES+=		paths
 SUBST_STAGE.paths=	pre-configure
 SUBST_FILES.paths=	platform/redhat/rsyslog.conf tools/rsyslog.conf.5
-SUBST_FILES.paths+=	tools/rsyslogd.8 tools/rsyslogd.c tools/syslogd.c
+SUBST_FILES.paths+=	tools/rsyslogd.8 tools/rsyslogd.c
 SUBST_VARS.paths=	RSYSLOG_PIDDIR RSYSLOG_SYSMOD
 SUBST_SED.paths=	-e "s|/etc|${PKG_SYSCONFDIR}|g"
 SUBST_MESSAGE.paths=	Setting default paths and options.
+# FIXME: This also replaces /etc/timezone, which is probably unintended.
 
 SUBST_CLASSES.Darwin+=	ldargs
 SUBST_STAGE.ldargs=	pre-configure
@@ -58,7 +55,7 @@ SUBST_SED.ldargs=	-e '/whole-archive.*librsyslog/d'
 
 RCD_SCRIPTS=		rsyslogd
 
-CONF_FILES+=		share/examples/rsyslog/rsyslog.conf 			\
+CONF_FILES+=		share/examples/rsyslog/rsyslog.conf \
 			${PKG_SYSCONFDIR}/rsyslog.conf
 
 post-install:
@@ -66,6 +63,6 @@ post-install:
 	${INSTALL_DATA} ${WRKSRC}/platform/redhat/rsyslog.conf			\
 		${DESTDIR}${EGDIR}/rsyslog.conf
 
-BUILDLINK_API_DEPENDS.liblognorm+=	liblognorm>=1.1.2
+BUILDLINK_API_DEPENDS.liblognorm+=	liblognorm>=2.0.3
 .include "../../sysutils/liblognorm/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

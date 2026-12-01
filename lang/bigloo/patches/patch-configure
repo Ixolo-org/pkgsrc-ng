@@ -1,0 +1,119 @@
+$NetBSD: patch-configure,v 1.2 2026/09/09 19:57:49 ktnb Exp $
+
+Don't override docdir when prefix is set
+Fixed the lack of build, host, and --x-* options.
+It always failed to find patch even though it's there.
+Turn off dlopen for NetBSD which will cause the bigloo compiler to
+not work once built
+
+--- configure.orig	2026-02-19 08:14:24.000000000 +0000
++++ configure
+@@ -696,8 +696,7 @@ while : ; do
+       zipdir=$libdir/$fildir;
+       dlldir=$libdir/$fildir;
+       mandir=$prefix/man/man1;
+-      infodir=$prefix/info;
+-      docdir=$prefix/doc/bigloo-$release;;
++      infodir=$prefix/info;;
+ 
+     --bigloo=*)
+       bigloo="`echo $1 | sed 's/^[^=]*=//'`";;
+@@ -1179,6 +1178,9 @@ while : ; do
+     --enable-srfi27)
+       srfi27force="yes";;
+ 
++    --enable-option-checking=*)
++      ;;
++
+     --enable-*)
+       api="`echo $1 | sed 's/--[^-]*-//'`";
+       add=1;
+@@ -1210,6 +1212,15 @@ while : ; do
+     --hostsh=*)
+       hostsh="`echo $1 | sed 's/^[^=]*=//'`";;
+ 
++    --build=*)
++      ;;
++
++    --host=*)
++      ;;
++
++    --x-*=*)
++      ;;
++
+     -*)
+       if [ "$1" != "-h" -a "$1" != "-help" -a "$1" != "--help" ]; then
+         echo "*** ERROR: unknown option \"$1\""
+@@ -2140,18 +2151,18 @@ fi
+ fi
+ 
+ # checking patch
+-patch=$PATCH
++#patch=$PATCH
+ 
+-if [ "$patch " = " " ]; then
+-  patch=patch
+-fi
++#if [ "$patch " = " " ]; then
++#  patch=patch
++#fi
+ 
+-$patch --help 2> /dev/null > /dev/null
++#$patch --help 2> /dev/null > /dev/null
+ 
+-if [ $? != 0 ]; then
+-  $echo "*** ERROR: patch ($patch) command not found. Aborting..." >&2;
+-  exit 1;
+-fi
++#if [ $? != 0 ]; then
++#  $echo "*** ERROR: patch ($patch) command not found. Aborting..." >&2;
++#  exit 1;
++#fi
+   
+ #*---------------------------------------------------------------------*/
+ #*    Executable names                                                 */
+@@ -2270,7 +2281,7 @@ else
+   fi
+ 
+   if [ "$gcparallelmark " = "yes " ]; then
+-    gcthread="$gcthread -DPARALLEL_MARK";
++    gcthread="-DPARALLEL_MARK";
+   fi
+ 
+   # thread local storage
+@@ -2308,7 +2319,7 @@ if [ "$action" != "bigloo_config_el" ]; then
+ if [ "$action" != "bigloo_config_el" ]; then
+   if [ "$bglnantagging " != "0 " ]; then
+     if [ "$alignment" = "3" ]; then 
+-      customgc=yes;
++      customgc=no;
+       bglnantagging=64;
+       cnanflags="-DBGL_NAN_TAGGING=64";
+       cgcflags="-DPOINTER_MASK=0xffffffffffff $cgcflags";
+@@ -2320,7 +2331,7 @@ if [ "$action" != "bigloo_config_el" ]; then
+ 
+   if [ "$bgltagging " != "BGL_TAGGING_HEAP " ]; then
+     if [ "$alignment" = "3" ]; then 
+-      customgc=yes;
++      customgc=no;
+     else
+       $echo "*** ERROR: fl tagging (floating point tagging) requires 64bit platforms"
+       exit 1
+@@ -2329,7 +2340,7 @@ if [ "$action" != "bigloo_config_el" ]; then
+   
+   if [ "$bglfstagging " != "0 " ]; then
+     if [ "$alignment" = "3" ]; then 
+-      customgc=yes;
++      customgc=no;
+     else
+       $echo "*** ERROR: fl tagging (floating point tagging) requires 64bit platforms"
+       exit 1
+@@ -3509,7 +3520,7 @@ if [ $action = "all" -o $action = "bigloo_config" ]; t
+   fi
+ 
+   # Does the system have dlopen?
+-  if [ "$ldopt " != "no-share" ]; then
++  if [ "$ldopt " != "no-share" && "$hostos" != "NetBSD" ]; then
+     if [ "$hostos" = "mingw" ]; then
+       havedlopen=1
+       dlopen=""

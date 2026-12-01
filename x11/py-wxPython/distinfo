@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2026/02/09 10:48:49 adam Exp $
+
+BLAKE2s (wxpython-4.2.5.tar.gz) = c919c712fd1294a59ef125f55b4d951c4296a3457e077ecf17f88aa0ecd28acf
+SHA512 (wxpython-4.2.5.tar.gz) = a094faab4f901e46c6a771168160b0e3fec336e937507fedab97a0645df55671af046e673344a37d3d6997fadcb83c5490a673c2475c200841ef9eb12bc19763
+Size (wxpython-4.2.5.tar.gz) = 58732217 bytes

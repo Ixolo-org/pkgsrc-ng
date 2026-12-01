@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2025/07/01 21:22:58 wiz Exp $
+
+BLAKE2s (smartypants-2.0.2.tar.gz) = 27a4ea89db8e188f6284179cde3f17931fe4eb829b3581e4d99c9844ded1aaad
+SHA512 (smartypants-2.0.2.tar.gz) = aed96dd99c41c8ae13a459a1497254de391573b0459a0c40ef81af0478430836bd82b42f0145af0d0965a6d47d79c0c9c49371d347f1f5ff7fd9c3d769fd2b8c
+Size (smartypants-2.0.2.tar.gz) = 16392 bytes

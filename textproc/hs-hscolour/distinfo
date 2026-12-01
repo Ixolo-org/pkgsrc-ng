@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 01:59:31 agc Exp $
+$NetBSD: distinfo,v 1.8 2023/10/26 04:43:55 pho Exp $
 
-SHA1 (hscolour-1.20.3.tar.gz) = 5d20145aea08a372ce476718a5aae3ff8be32536
-RMD160 (hscolour-1.20.3.tar.gz) = 2d875ecdb910a5955a5ec049935a74c60edbc4cc
-SHA512 (hscolour-1.20.3.tar.gz) = 759f0a3c3c36b48db7932477468f1c5de8fddec654010dbbd0d136e0f8a8f4e3c34bc9349467766a1cb90ffb56b950ee6b7926f4f62dcb68f8e048e2c212d853
-Size (hscolour-1.20.3.tar.gz) = 25810 bytes
+BLAKE2s (hscolour-1.25.tar.gz) = 3b5c9341fe4effa9226a4092d57c0b7dee75be300012dc9f3ed9534c4604f141
+SHA512 (hscolour-1.25.tar.gz) = 00a9b679ae0fa13f3ad873991a1d1af953fb84cc2127387a014eaa8697265dc672c3c286b24a75e07c47b6c96a829aede6ef0e0d5f5939117821654319dc6c6c
+Size (hscolour-1.25.tar.gz) = 28695 bytes

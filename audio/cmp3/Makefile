@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.31 2016/04/20 12:10:25 nros Exp $
+# $NetBSD: Makefile,v 1.36 2026/08/04 20:28:43 wiz Exp $
 #
 
 DISTNAME=	cmp3-2.0pre6
 PKGNAME=	cmp3-2.0.p6
-PKGREVISION=	3
+PKGREVISION=	4
 CATEGORIES=	audio
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=cmp3/}
 
 MAINTAINER=	rxg@NetBSD.org
-HOMEPAGE=	http://cmp3.sourceforge.net/
+HOMEPAGE=	https://www.restivo.org/projects/cmp3-kr/
 COMMENT=	Curses based frontend to mpg123
 LICENSE=	gnu-gpl-v2
 
@@ -28,6 +28,12 @@ do-install:
 		${DESTDIR}${PREFIX}/share/doc/cmp3
 	${INSTALL_DATA} ${WRKSRC}/cmp3rc \
 		${DESTDIR}${PREFIX}/share/doc/cmp3/sample.cmp3rc
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../mk/curses.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

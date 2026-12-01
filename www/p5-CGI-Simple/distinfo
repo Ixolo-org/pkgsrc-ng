@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.7 2015/11/04 02:47:02 agc Exp $
+$NetBSD: distinfo,v 1.17 2025/10/04 07:43:35 wen Exp $
 
-SHA1 (CGI-Simple-1.115.tar.gz) = 9ccf8daaf8b19f174725e0c4fdd43c448c8051c6
-RMD160 (CGI-Simple-1.115.tar.gz) = 2a1ae38f0ee911cc35d2c68517fe8cb2e64a42d5
-SHA512 (CGI-Simple-1.115.tar.gz) = 1b2531fde88c4544d17717fd80599fcc4e90a618839c352d1812ba2bf4dd6c3295637d6fe5f9604cb5da943f0d361972b75083c5967b3ab818254729793751e4
-Size (CGI-Simple-1.115.tar.gz) = 85165 bytes
+BLAKE2s (CGI-Simple-1.282.tar.gz) = 9331f53747df97889f6a755a059876932e726438ce79ffb0fb3060eb51cb0fd0
+SHA512 (CGI-Simple-1.282.tar.gz) = 6759fc37beefacf7043bdc9695aa178d792536031ce26176eec3daf8ccc7fc5c18d02e2e42e2f16becaf7035f6c48fc31fdb9fceac99349ea72238adcd48cf3a
+Size (CGI-Simple-1.282.tar.gz) = 88078 bytes

@@ -1,18 +1,19 @@
-# $NetBSD: Makefile,v 1.43 2016/07/09 06:38:32 wiz Exp $
+# $NetBSD: Makefile,v 1.56 2025/02/08 03:44:48 taca Exp $
 
 DISTNAME=	turba-h3-${TURBAVER}
 PKGNAME=	turba-${TURBAVER}
-PKGREVISION=	7
+PKGREVISION=	13
 CATEGORIES=	mail www
-MASTER_SITES=	http://ftp.horde.org/pub/turba/ \
-		ftp://ftp.horde.org/pub/turba/
+#MASTER_SITES+=	ftp://ftp.horde.org/pub/turba/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.horde.org/turba/
+HOMEPAGE=	https://www.horde.org/turba/
 COMMENT=	Horde contact management application
 LICENSE=	apache-1.1
 
 DEPENDS+=	horde>=3.3.7:../../www/horde
+
+PHP_VERSIONS_ACCEPTED=	56 # due to php-mysql via horde
 
 PKG_DESTDIR_SUPPORT=	destdir
 
@@ -38,19 +39,18 @@ BUILD_DEFS=		APACHE_USER
 SUBST_CLASSES+=		files
 SUBST_STAGE.files=	post-build
 SUBST_FILES.files=	turba.conf.dist
-SUBST_SED.files=	-e "s|@TURBADIR@|${TURBADIR}|g"
+SUBST_VARS.files=	TURBADIR
 SUBST_MESSAGE.files=	Fixing configuration files.
 
 REPLACE_INTERPRETER+=	php
 REPLACE.php.old=	.*/bin/php
 REPLACE.php.new=	${PREFIX}/bin/php
-REPLACE_FILES.php=	scripts/import_vcards.php \
-			scripts/upgrades/create_default_histories.php \
-			scripts/upgrades/public_to_horde_share.php \
-			scripts/import_squirrelmail_abook.php \
+REPLACE_FILES.php=	scripts/import_squirrelmail_file_abook.php \
+			scripts/import_squirrelmail_sql_abook.php \
+			scripts/import_vcards.php \
 			scripts/upgrades/2.1_to_2.2_sql_schema.php \
-			scripts/import_squirrelmail_file_abook.php \
-			scripts/import_squirrelmail_sql_abook.php
+			scripts/upgrades/create_default_histories.php \
+			scripts/upgrades/public_to_horde_share.php
 
 CONF_FILES=		${EGDIR}/turba.conf ${PKG_SYSCONFDIR}/turba.conf
 CONF_FILES_PERMS+=	${TURBADIR}/config/sources.php.dist \
@@ -93,7 +93,7 @@ do-install:
 .	endfor
 
 .	for d in ${PAXDIRS}
-		cd ${WRKSRC}/${d:Q} && pax -rwpma . \
+		cd ${WRKSRC}/${d:Q} && ${PAX} -rwpma . \
 			${DESTDIR}${TURBADIR}/${d:Q}
 .	endfor
 

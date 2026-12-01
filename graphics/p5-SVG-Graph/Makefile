@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.4 2016/06/08 19:23:54 wiz Exp $
+# $NetBSD: Makefile,v 1.17 2026/07/16 19:03:58 wiz Exp $
 
 DISTNAME=	SVG-Graph-0.04
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	3
+PKGREVISION=	13
 CATEGORIES=	graphics
-MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=SVG/}
+MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/C/CJ/CJFIELDS/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/SVG-Graph
+HOMEPAGE=	https://metacpan.org/release/SVG-Graph
 COMMENT=	Visualize your data in Scalable Vector Graphics (SVG) format
 LICENSE=	artistic-2.0
 

@@ -1,26 +1,47 @@
-# $NetBSD: Makefile,v 1.34 2016/05/08 10:55:45 markd Exp $
+# $NetBSD: Makefile,v 1.111 2026/09/06 11:02:45 markd Exp $
 
-DISTNAME=	kate-${_KDE_VERSION}
-PKGREVISION=	5
+DISTNAME=	kate-${KAPPSVER}
 CATEGORIES=	editors
-COMMENT=	KDE advanced text editor
 
-PY_PATCHPLIST=	YES
+HOMEPAGE=	https://apps.kde.org/kate/
+COMMENT=	KDE Advanced Text Editor
+LICENSE=	gnu-gpl-v2 AND gnu-lgpl-v2 AND gnu-fdl-v1.2
 
-.include "../../meta-pkgs/kde4/Makefile.kde4"
+.include "../../meta-pkgs/kde/applications.mk"
 
-CHECK_PORTABILITY_SKIP+= examples/syntax/highlight.sh
+TOOL_DEPENDS+=	kf6-kdoctools>=6.18.0:../../devel/kf6-kdoctools
 
-.include "../../meta-pkgs/kde4/kde4.mk"
+USE_TOOLS+=	msgmerge
 
-.include "../../devel/qjson/buildlink3.mk"
-.include "../../graphics/hicolor-icon-theme/buildlink3.mk"
-.include "../../lang/python/application.mk"
-.include "../../lang/python/extension.mk"
+USE_CXX_FEATURES+=	charconv
+
+LDFLAGS.SunOS+=	-lsocket
+
+# PCH-enabled builds cause failures with RELRO enabled, e.g., on NetBSD 9.x.
+CMAKE_CONFIGURE_ARGS+=	-DBUILD_PCH=OFF
+
+# generation of kded.moc fails when ${PREFIX}/include in the moc include path
+SUBST_CLASSES+=		fix-moc
+SUBST_STAGE.fix-moc=	post-configure
+SUBST_MESSAGE.fix-moc=	Cleaning up MOC includes
+SUBST_FILES.fix-moc=	_KDE_build/addons/*/CMakeFiles/*_autogen.dir/AutogenInfo.json
+SUBST_FILES.fix-moc+=	_KDE_build/addons/*/*/CMakeFiles/*_autogen.dir/AutogenInfo.json
+SUBST_NOOP_OK.fix-moc=	yes
+SUBST_SED.fix-moc=	-e 's;"${PREFIX}/include",;;g'
+
+REPLACE_SH+=	apps/lib/exec_inspect.sh
+
+# .desktop files should not be executable.
+post-install:
+	${CHMOD} a-x ${DESTDIR}${PREFIX}/share/applications/org.kde.kate.desktop
+
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
-.include "../../x11/libkactivities4/buildlink3.mk"
-.include "../../x11/kdelibs4/buildlink3.mk"
-.include "../../x11/py-kde4/buildlink3.mk"
-.include "../../x11/py-sip/buildlink3.mk"
-
+.include "../../graphics/hicolor-icon-theme/buildlink3.mk"
+.include "../../devel/kf6-kitemmodels/buildlink3.mk"
+.include "../../devel/kf6-ktexteditor/buildlink3.mk"
+.include "../../devel/kf6-threadweaver/buildlink3.mk"
+.include "../../misc/kf6-kuserfeedback/buildlink3.mk"
+.include "../../net/kf6-knewstuff/buildlink3.mk"
+.include "../../security/qt6-qtkeychain/buildlink3.mk"
+.include "../../x11/qt6-qtbase/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

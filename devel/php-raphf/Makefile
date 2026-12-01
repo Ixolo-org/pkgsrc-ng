@@ -1,29 +1,30 @@
-# $NetBSD: Makefile,v 1.6 2016/09/11 17:03:26 taca Exp $
+# $NetBSD: Makefile,v 1.9 2025/02/08 03:41:14 taca Exp $
 
 MODNAME=	raphf
+PKGREVISION=	1
 PECL_VERSION=	1.1.2
 CATEGORIES=	devel
 
-MAINTAINER=	rodent@NetBSD.org
+MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	https://pecl.php.net/package/raphf
 COMMENT=	Resource and persistent handles factory
 LICENSE=	2-clause-bsd
 
-BUILD_DEPENDS+=	re2c>=0.13.0.4:../../devel/re2c
+TOOL_DEPENDS+=	re2c>=0.13.0.4:../../devel/re2c
 
 PHP_VERSIONS_ACCEPTED=	56
 
 USE_LANGUAGES=	c c++
 USE_LIBTOOL=	yes
 
-INSTALLATION_DIRS+=	include/php/ext/raphf
+INSTALLATION_DIRS+=	${PHP_INCDIR}/ext/raphf
 PLIST_SRC+=		PLIST
 
 post-install:
 	${INSTALL_DATA} ${WRKSRC}/php_raphf.h \
-		${DESTDIR}${PREFIX}/include/php/ext/raphf
+		${DESTDIR}${PREFIX}/${PHP_INCDIR}/ext/raphf
 	${INSTALL_DATA} ${WRKSRC}/src/php_raphf_api.h \
-		${DESTDIR}${PREFIX}/include/php/ext/raphf
+		${DESTDIR}${PREFIX}/${PHP_INCDIR}/ext/raphf
 
 .include "../../lang/php/ext.mk"
 .include "../../mk/bsd.pkg.mk"

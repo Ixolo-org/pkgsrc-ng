@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.8 2024/08/06 13:08:31 wiz Exp $
+
+BLAKE2s (sphinxcontrib_serializinghtml-2.0.0.tar.gz) = 90c1f4665559d82facd763cd90aabf0cdc3170ab4e6e3934b6afd92add86c2eb
+SHA512 (sphinxcontrib_serializinghtml-2.0.0.tar.gz) = a71f8a25f1ab4b8cec9a2bf6a1fafbf19ee7211cb428b2cfa6d5e37c89d9ba4311e809621fcdaf3b94706d03334359d675eff16d4a6c2b32b4f20430a98544db
+Size (sphinxcontrib_serializinghtml-2.0.0.tar.gz) = 16080 bytes

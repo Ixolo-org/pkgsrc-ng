@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.8 2012/09/11 20:32:14 asau Exp $
+# $NetBSD: Makefile,v 1.11 2024/08/22 17:05:59 gdt Exp $
 #
 
 DISTNAME=		stride
@@ -6,8 +6,8 @@ PKGNAME=		stride-20030804
 CATEGORIES=		biology
 MASTER_SITES=		ftp://ftp.ebi.ac.uk/pub/software/unix/stride/src/
 
-MAINTAINER=		hdp@cs.nmsu.edu
-HOMEPAGE=		http://wolf.bi.umist.ac.uk/unix/stride.html
+MAINTAINER=		pkgsrc-users@NetBSD.org
+#HOMEPAGE=		http://wolf.bi.umist.ac.uk/unix/stride.html
 COMMENT=		Protein secondary structure assignment from atomic coordinates
 
 WRKSRC=			${WRKDIR}

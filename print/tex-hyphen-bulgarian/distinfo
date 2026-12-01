@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2016/06/16 04:06:05 markd Exp $
+$NetBSD: distinfo,v 1.14 2026/03/26 08:07:41 markd Exp $
 
-SHA1 (tex-hyphen-bulgarian-41113/hyphen-bulgarian.tar.xz) = 1fbbe35104b4bb2e5c0b1c22494e92ae0ea46289
-RMD160 (tex-hyphen-bulgarian-41113/hyphen-bulgarian.tar.xz) = 06415e4bd079a73cdff39ad407a009c363b9c4d4
-SHA512 (tex-hyphen-bulgarian-41113/hyphen-bulgarian.tar.xz) = fae99ed3c12b4739396dd2088a6dec8b3fbe1853d103739dccf35cf2cf41120e56a89cd2f21aad29366a5e3bb04a44e7f9a29683c7709a0c265d4f48461757b6
-Size (tex-hyphen-bulgarian-41113/hyphen-bulgarian.tar.xz) = 4912 bytes
+BLAKE2s (hyphen-bulgarian.r78069.tar.xz) = d1767082a8284aaee5eed7c499bf32e600fa71fc4e26ac4d80464a1c32f69aae
+SHA512 (hyphen-bulgarian.r78069.tar.xz) = cd598ab39d157167cb6199aef5b5291e741e740c9b9640243b514d035407da879edd5e295182fb3355d4e74716d9784b9a87e13eb172928a2ad55cc4585c3def
+Size (hyphen-bulgarian.r78069.tar.xz) = 28228 bytes

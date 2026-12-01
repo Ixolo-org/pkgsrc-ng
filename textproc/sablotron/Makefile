@@ -1,22 +1,25 @@
-# $NetBSD: Makefile,v 1.47 2016/07/09 06:39:07 wiz Exp $
+# $NetBSD: Makefile,v 1.57 2026/02/07 08:21:09 wiz Exp $
 
 DISTNAME=		Sablot-1.0.2
 PKGNAME=		${DISTNAME:S/Sablot/sablotron/}
-PKGREVISION=		9
+PKGREVISION=		14
 CATEGORIES=		textproc
 MASTER_SITES=		http://download-1.gingerall.cz/download/sablot/
 
 MAINTAINER=		uithuis@dds.nl
-HOMEPAGE=		http://www.gingerall.com/charlie/ga/xml/p_sab.xml
+#HOMEPAGE=		http://www.gingerall.com/charlie/ga/xml/p_sab.xml
 COMMENT=		XML toolkit implementing XSLT, DOM, and XPath
 
-BUILD_DEPENDS+=		p5-XML-Parser-[0-9]*:../../textproc/p5-XML-Parser
+TOOL_DEPENDS+=		p5-XML-Parser-[0-9]*:../../textproc/p5-XML-Parser
 
-GNU_CONFIGURE=	YES
+GNU_CONFIGURE=		YES
 USE_TOOLS+=		gmake perl
 USE_LANGUAGES=		c c++
 USE_LIBTOOL=		YES
 CONFIGURE_ARGS+=	--with-html-dir=${PREFIX}/share/doc/sablotron
+
+# Fails with C++14 default language.
+FORCE_CXX_STD=		c++03
 
 # sablotron needs iconv but assumes it is in libc, so add what
 # buildlink3 finds.

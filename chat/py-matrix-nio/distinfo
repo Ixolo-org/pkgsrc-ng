@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2026/09/11 12:16:39 adam Exp $
+
+BLAKE2s (matrix_nio-0.26.0.tar.gz) = 0b502b19d32c4fa01a184033a1d5ed517fac8980c760a1b181a18d2334116d64
+SHA512 (matrix_nio-0.26.0.tar.gz) = c0c83f6429474d0544523561e3adcbeb16ff62798745d284597b794e9374d5f594b3b583e72b3fc22cd8c420aeea9806efcc960049a3bdf1cec75e7435575cd7
+Size (matrix_nio-0.26.0.tar.gz) = 157175 bytes

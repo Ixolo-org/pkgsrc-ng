@@ -1,16 +1,16 @@
-# $NetBSD: Makefile,v 1.9 2012/10/06 11:54:38 asau Exp $
+# $NetBSD: Makefile,v 1.12 2025/05/16 22:58:54 zafer Exp $
 #
 
 DISTNAME=	fortunes-calvin-0.2
 CATEGORIES=	games
-MASTER_SITES=	http://www.netmeister.org/apps/
+MASTER_SITES=	https://www.netmeister.org/apps/
 EXTRACT_SUFX=	.gz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.netmeister.org/misc.html
+HOMEPAGE=	https://www.netmeister.org/misc.html
 COMMENT=	Fortunes from the famous Calvin & Hobbes comic strips
 
-BUILD_DEPENDS+=	fortune-strfile-[0-9]*:../../games/fortune-strfile
+TOOL_DEPENDS+=	fortune-strfile-[0-9]*:../../games/fortune-strfile
 
 DIST_SUBDIR=	${PKGNAME_NOREV}nb1
 STRFILE=	${LOCALBASE}/bin/strfile

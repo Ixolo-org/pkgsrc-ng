@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.7 2015/11/03 20:44:29 agc Exp $
+$NetBSD: distinfo,v 1.12 2024/10/13 07:36:55 wiz Exp $
 
-SHA1 (bdftopcf-1.0.5.tar.bz2) = 93fca9876367b0950b57680237a7dfc1a520ffac
-RMD160 (bdftopcf-1.0.5.tar.bz2) = 996829d8eb375690a5c0f2525625ccf9e7991d47
-SHA512 (bdftopcf-1.0.5.tar.bz2) = 9c6a156c8932579ee37699efaee3b1421d04d55ca0a62ca850a69cc65c21c7d9366b5a090b6a40e927504df16fecfdb484606052adc1038ca25e797f7e8c86c3
-Size (bdftopcf-1.0.5.tar.bz2) = 123291 bytes
+BLAKE2s (bdftopcf-1.1.2.tar.xz) = a20785e72d7675e3bc67eae3f73fa91a4167a13141072122b69f05e6a2742b69
+SHA512 (bdftopcf-1.1.2.tar.xz) = b3dde8d73084b7ec23ea47491321d12fa8f4a0a9ce0f61f2f89460fdc98f05d135ba11d8588d9debb8c2639ac68a7434a0cf80d9d548cd7328cbcb2339b4c0a6
+Size (bdftopcf-1.1.2.tar.xz) = 146188 bytes

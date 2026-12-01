@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.19 2026/03/12 15:46:01 taca Exp $
+
+BLAKE2s (php-zip/zip-1.22.8.tgz) = dbb56fbf27c118c3c95c9a29793dcde419795f92cc322288c6cc2dc4aeb79950
+SHA512 (php-zip/zip-1.22.8.tgz) = c0c22c9d4bcafe2c6aeb79a6fe706e27e51baf7b7266df07f9db925861d92c4d6d3f30f2c941dea35d6dc33e743c14e557c27e58c6e848c94a4f6dbf78e2c224
+Size (php-zip/zip-1.22.8.tgz) = 400881 bytes

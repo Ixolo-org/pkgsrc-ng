@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.14 2016/06/08 19:24:33 wiz Exp $
+# $NetBSD: Makefile,v 1.25 2026/07/16 19:05:08 wiz Exp $
 #
 
 DISTNAME=		SGMLSpm-1.03ii
 PKGNAME=		p5-SGMLS-1.03.2
-PKGREVISION=		8
+PKGREVISION=		18
 CATEGORIES=		textproc
 MASTER_SITES=		${MASTER_SITE_PERL_CPAN:=SGMLS/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://search.cpan.org/dist/SGMLSpm/
+HOMEPAGE=		https://metacpan.org/release/SGMLSpm
 COMMENT=		Class for postprocessing the output from the sgmls and nsgmls parsers
 
 USE_LANGUAGES=		# empty

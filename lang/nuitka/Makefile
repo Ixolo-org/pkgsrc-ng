@@ -1,15 +1,18 @@
-# $NetBSD: Makefile,v 1.3 2014/05/17 16:10:46 wiz Exp $
+# $NetBSD: Makefile,v 1.9 2023/08/14 05:24:45 wiz Exp $
 
 DISTNAME=	Nuitka-0.5.0.1
 PKGNAME=	${DISTNAME:C/N/n/}
-PKGREVISION=	2
+PKGREVISION=	6
 CATEGORIES=	lang
 MASTER_SITES=	http://nuitka.net/releases/
 
 MAINTAINER=	agc@NetBSD.org
-HOMEPAGE=	http://www.nuitka.net/pages/overview.html
+HOMEPAGE=	https://www.nuitka.net/pages/overview.html
 COMMENT=	Python to C++ compiler
 LICENSE=	apache-2.0
+
+# included scons is not ready for python 3.x
+PYTHON_VERSIONS_ACCEPTED=	27
 
 REPLACE_PYTHON+=	misc/check-release
 REPLACE_PYTHON+=	misc/check-with-pylint
@@ -32,5 +35,5 @@ REPLACE_PYTHON+=	tests/programs/run_all.py
 REPLACE_PYTHON+=	nuitka/build/inline_copy/bin/scons.py
 
 .include "../../lang/python/application.mk"
-.include "../../lang/python/distutils.mk"
+.include "../../lang/python/egg.mk"
 .include "../../mk/bsd.pkg.mk"

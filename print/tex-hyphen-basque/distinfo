@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2016/06/16 04:06:05 markd Exp $
+$NetBSD: distinfo,v 1.13 2026/03/26 08:07:41 markd Exp $
 
-SHA1 (tex-hyphen-basque-41113/hyphen-basque.tar.xz) = 19af4b1295a5cd7c6a080b5116abe979d2fba889
-RMD160 (tex-hyphen-basque-41113/hyphen-basque.tar.xz) = 747a3e7ac037e148d6aaf46012e2f692af17fab7
-SHA512 (tex-hyphen-basque-41113/hyphen-basque.tar.xz) = 460874c4c4239ded0331c8e77448c6dc5fb0cb6120b6c0e659dffa08ee2954da5a33f5d64ff072fc7a06fbc06cd6fa0a8157a0a08e6b703e3b9f1856dd515546
-Size (tex-hyphen-basque-41113/hyphen-basque.tar.xz) = 3252 bytes
+BLAKE2s (hyphen-basque.r78069.tar.xz) = b530aa45f1a9eac20773090cc28880b4ddbbadc8f3548faa32044cbf99325007
+SHA512 (hyphen-basque.r78069.tar.xz) = 0604832d7fafec1366ce84298949db8fa929e49d1c4bf613e56234fa6d05206333ca4c49c95b9c3db3140b31671aaba36b28d3ed2184cb6123c21e00de9c2dd1
+Size (hyphen-basque.r78069.tar.xz) = 3220 bytes

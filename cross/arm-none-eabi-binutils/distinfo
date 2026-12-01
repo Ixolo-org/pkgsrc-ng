@@ -1,9 +1,6 @@
-$NetBSD: distinfo,v 1.3 2016/01/30 22:20:51 ryoon Exp $
+$NetBSD: distinfo,v 1.14 2026/02/25 08:27:41 triaxx Exp $
 
-SHA1 (binutils-2.26.tar.bz2) = a637508cffeb2323b14bc8dd65378819768ad4ff
-RMD160 (binutils-2.26.tar.bz2) = ce0400ffcc1200280854fefb29f97b63507bad14
-SHA512 (binutils-2.26.tar.bz2) = e77e1b8dbbcbaf9ac2fae95c4403615808af3be03b2e1d32448cd3a7d32c43273f8bcace3f2de84ec120a982879295673029da306e2885dbf5f990584932cfc7
-Size (binutils-2.26.tar.bz2) = 25543552 bytes
-SHA1 (patch-bfd_elf32-arm.c) = 8d90dd77cb4925db71def94d2d32cbe3e1cfb69e
-SHA1 (patch-gas_configure) = 6f92ff39e4733c06fdeb88ccc8c456781ff54570
-SHA1 (patch-ld_configure) = 2c6fdb4dc7af4ee58100910029be70fd9e5c90e0
+BLAKE2s (binutils-2.45.tar.xz) = cb7c92ac2441421d9a054d8585456dba6e714aa6cb7392cdf561d55879bf24a8
+SHA512 (binutils-2.45.tar.xz) = c7b10a7466d9fd398d7a0b3f2a43318432668d714f2ec70069a31bdc93c86d28e0fe83792195727167743707fbae45337c0873a0786416db53bbf22860c16ce7
+Size (binutils-2.45.tar.xz) = 27868232 bytes
+SHA1 (patch-zlib_zutil.h) = 7e2367c285572c59831ce7c8098f22fa9fe02f47

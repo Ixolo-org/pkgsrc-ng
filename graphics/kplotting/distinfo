@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2016/08/21 21:19:53 markd Exp $
+$NetBSD: distinfo,v 1.18 2024/06/07 23:55:45 markd Exp $
 
-SHA1 (kplotting-5.25.0.tar.xz) = 78d95a6372c825d05a78345f9c8574bd75f47f03
-RMD160 (kplotting-5.25.0.tar.xz) = 4d90cdc7946b3bd2803d62b7b00be5afceb2b1cd
-SHA512 (kplotting-5.25.0.tar.xz) = b0a6cd585cd1fed67eb8058f285c54213714dc2be4cd30bf1c03dd53b657f9c23e69fd7f89978365cf5cc1cb2ed8571ec796bbf009e0ed033592b95359da18e4
-Size (kplotting-5.25.0.tar.xz) = 29540 bytes
+BLAKE2s (kplotting-5.116.0.tar.xz) = d26b1ed50c943a5ab1788cf9af50968cf1a241afc8f8148a92c6ed87810aeb62
+SHA512 (kplotting-5.116.0.tar.xz) = 1a4d8313c57d32c6af41127ce27086d0d357ade8126ff4dc1d1c5306b198f3d1ab24d67105cef3bad318d753210553fe275350a173b18c1d3c485f213de95fe9
+Size (kplotting-5.116.0.tar.xz) = 33732 bytes

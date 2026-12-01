@@ -1,7 +1,7 @@
-# $NetBSD: Makefile,v 1.24 2016/03/05 11:29:08 jperkin Exp $
+# $NetBSD: Makefile,v 1.27 2023/10/24 22:10:25 wiz Exp $
 
 PKGNAME=		${DISTNAME:S/-/-pgsql-/}
-PKGREVISION=		16
+PKGREVISION=		19
 COMMENT=		PostgreSQL-based DNS server
 
 CONFLICTS=		mydns-mysql-[0-9]*

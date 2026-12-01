@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.23 2016/06/08 19:22:15 wiz Exp $
+# $NetBSD: Makefile,v 1.34 2026/07/16 19:01:24 wiz Exp $
 
 DISTNAME=	CDDB-1.222
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	3
+PKGREVISION=	13
 CATEGORIES=	audio perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=CDDB/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/CDDB/
+HOMEPAGE=	https://metacpan.org/release/CDDB
 COMMENT=	High-level interface to the Compact Disc Database
 LICENSE=	${PERL5_LICENSE}
 

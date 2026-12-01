@@ -1,7 +1,5 @@
-$NetBSD: distinfo,v 1.18 2015/11/04 03:29:01 agc Exp $
+$NetBSD: distinfo,v 1.27 2025/08/13 07:16:14 wiz Exp $
 
-SHA1 (xf86-input-mouse-1.9.1.tar.bz2) = edde3e0201ec18fbbbcf3c157f912dbae3b5a3cd
-RMD160 (xf86-input-mouse-1.9.1.tar.bz2) = 8d9807362b6be0b552e2fef605665dc30ce379ed
-SHA512 (xf86-input-mouse-1.9.1.tar.bz2) = 0b9647c21b949fe5b357de29028d823b5d385ebb5c59fddd53a11fceae3bf65e25bb988ac05d833abe7e071f6813d5a4dc4cdf61d240fc8a4f591866a86b5926
-Size (xf86-input-mouse-1.9.1.tar.bz2) = 348244 bytes
-SHA1 (patch-src_sun__mouse.c) = 2d8b285af1110c1dbad85ff356f916ca28ffa033
+BLAKE2s (xf86-input-mouse-2.0.0.tar.xz) = c164202ec8a610d1d603d187e0f7cb140e7f2b0b0365a69dec618d818b5fa562
+SHA512 (xf86-input-mouse-2.0.0.tar.xz) = 8579fe4d7beeb676a93c4f232283bbfccf2bea2859bfffea2af4d945ffac24e453843b002007d7d5e34375bc6f14eff896e519886e7b8886abab5f33b343e15e
+Size (xf86-input-mouse-2.0.0.tar.xz) = 334704 bytes

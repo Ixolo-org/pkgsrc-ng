@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.25 2013/09/10 14:23:05 joerg Exp $
+# $NetBSD: Makefile,v 1.27 2019/11/02 16:16:18 rillig Exp $
 
 DISTNAME=	dcdflib.c-1.1
 PKGREVISION=	1
@@ -6,14 +6,14 @@ CATEGORIES=	math
 MASTER_SITES=	# ftp://odin.mdacc.tmc.edu/pub/source/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://odin.mdacc.tmc.edu/anonftp/
+#HOMEPAGE=	http://odin.mdacc.tmc.edu/anonftp/
 COMMENT=	Library of C Routines for Cumulative Distribution Functions
 
-WRKSRC=		${WRKDIR}/dcdflib.c
-BUILD_DIRS=	src
-DIST_SUBDIR=	${PKGNAME_NOREV}
+WRKSRC=			${WRKDIR}/dcdflib.c
+BUILD_DIRS=		src
+DIST_SUBDIR=		${PKGNAME_NOREV}
 CWARNFLAGS.clang=	-Wno-error=logical-op-parentheses
-MAKE_ENV+=	LIBOWN=${LIBOWN:Q} LIBGRP=${LIBGRP:Q} \
+MAKE_ENV+=		LIBOWN=${LIBOWN:Q} LIBGRP=${LIBGRP:Q} \
 		CWARNFLAGS.clang=${CWARNFLAGS.clang:Q}
 USE_BSD_MAKEFILE=	yes
 

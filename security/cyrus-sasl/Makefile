@@ -1,11 +1,14 @@
-# $NetBSD: Makefile,v 1.71 2016/09/11 06:11:15 richard Exp $
+# $NetBSD: Makefile,v 1.83 2026/06/14 19:25:35 nia Exp $
 
-PKGREVISION=	5
 COMMENT=	Simple Authentication and Security Layer
+PKGREVISION=	2
 
 .include "Makefile.common"
 
 CPPFLAGS+=	-DPIC -fPIC
+
+# Uses "old-style function definitions".
+FORCE_C_STD=	gnu89
 
 .include "options.mk"
 
@@ -52,20 +55,20 @@ CONFIGURE_ARGS+=	--enable-sample=no
 #
 CYRUS_USER?=		cyrus
 CYRUS_GROUP?=		mail
-FILES_SUBST+=		CYRUS_USER=${CYRUS_USER:Q}
-FILES_SUBST+=		ROOT_USER=${ROOT_USER:Q}
+FILES_SUBST+=		CYRUS_USER=${CYRUS_USER}
+FILES_SUBST+=		ROOT_USER=${ROOT_USER}
 PKG_GROUPS_VARS+=	CYRUS_GROUP
 PKG_USERS_VARS+=	CYRUS_USER
 
 PKG_GROUPS=		${CYRUS_GROUP}
 PKG_USERS=		${CYRUS_USER}:${CYRUS_GROUP}
-PKG_SHELL.${CYRUS_USER}=${SH}
+PKG_SHELL.${CYRUS_USER}= ${SH}
 
 MESSAGE_SUBST+=		PLUGINDIR=${PLUGINDIR:Q}
 
 post-install:
 	${INSTALL_DATA_DIR} ${DESTDIR}${DOCDIR}
-	cd ${WRKSRC}/doc; for file in *.fig *.html *.txt; do		\
+	cd ${WRKSRC}/doc/legacy; for file in *.fig *.html *.txt; do		\
 		${INSTALL_DATA} $${file} ${DESTDIR}${DOCDIR};		\
 	done
 

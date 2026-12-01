@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2025/01/11 12:22:26 mef Exp $
+
+BLAKE2s (R/getPass_0.2-4.tar.gz) = 18b86f03acd4becee54aab7aabf980382a304fdea4a509eaefa0860931e06bf6
+SHA512 (R/getPass_0.2-4.tar.gz) = 0ce6920a9793b636db78bc6d7da193ce43901276595c2b9898a1c1d1327c0aae3702f11ad17bba9d2746dfd6999f24e1ddd4516a75d677b7cbb78c4fa21184a6
+Size (R/getPass_0.2-4.tar.gz) = 248804 bytes

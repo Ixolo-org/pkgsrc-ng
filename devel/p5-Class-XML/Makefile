@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.11 2016/06/08 19:22:42 wiz Exp $
+# $NetBSD: Makefile,v 1.22 2026/07/16 19:02:05 wiz Exp $
 
 DISTNAME=	Class-XML-0.06
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	8
+PKGREVISION=	18
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Class/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Class-XML/
+HOMEPAGE=	https://metacpan.org/release/Class-XML
 COMMENT=	Perl 5 module providing a simple XML abstraction
 LICENSE=	${PERL5_LICENSE}
 

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2016/02/07 21:53:17 markd Exp $
+$NetBSD: distinfo,v 1.5 2021/10/26 11:14:39 nia Exp $
 
-SHA1 (tex-snapshot-15878/snapshot.doc.tar.xz) = a0c3864028d578545ffdad518a470adf399b6c3e
-RMD160 (tex-snapshot-15878/snapshot.doc.tar.xz) = 0a36418949411eabab8634c798918ba8a820acf1
-SHA512 (tex-snapshot-15878/snapshot.doc.tar.xz) = c21c73438191e2aaddcdb292af08fe8aaf04eba34ac457d4d4c1509e2dcd79131f78254fc0d5d18368b067efb7f7d30958132bfb38acdff1e14b8397856752d4
-Size (tex-snapshot-15878/snapshot.doc.tar.xz) = 104232 bytes
+BLAKE2s (snapshot.doc.r56735.tar.xz) = 4cfae8000a4ba8edcaea8cd6bf74d8f3c80907798797c0aac8e3efaa90c1dabb
+SHA512 (snapshot.doc.r56735.tar.xz) = b1dda7b3fa9195e5d0e425a4b7facc75f8737446b65b29cd5f3c954dad348055c8544968b3c68f9b2256e8d827ae73b54b765d23b958abc383bef072d9eacfe7
+Size (snapshot.doc.r56735.tar.xz) = 237516 bytes

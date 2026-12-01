@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.3 2015/11/03 01:56:33 agc Exp $
+$NetBSD: distinfo,v 1.17 2023/03/15 14:15:53 taca Exp $
 
-SHA1 (moneta-0.8.0.gem) = b57de8036b81e2287e2d19e1a932486710872b58
-RMD160 (moneta-0.8.0.gem) = 697e7485251d28f32b32f4dc0af7cbacf18b8f11
-SHA512 (moneta-0.8.0.gem) = 52a93dfb169dac237745a9cddb684c82e652cd7bc577f462abf057047d255275eb5a78abf7f936b61375a6540c7cfbb67646ff5476ebeb389d96da6ba1e8fcf5
-Size (moneta-0.8.0.gem) = 167936 bytes
+BLAKE2s (moneta-1.6.0.gem) = a2a4b797b7a41d3a68675d1f12740923eefe1212abccf866216c8e3dbb739008
+SHA512 (moneta-1.6.0.gem) = f45a343f98b6d75bfbc4f3cf04fab9c797e7e472c5a103ffea667e4017f656181b803a8c17059db35605ab8d1c6cef38bc14d8624c1235590e2c52a9a248c145
+Size (moneta-1.6.0.gem) = 79360 bytes

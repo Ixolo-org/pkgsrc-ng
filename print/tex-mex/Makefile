@@ -1,21 +1,25 @@
-# $NetBSD: Makefile,v 1.1 2016/09/20 13:08:17 markd Exp $
+# $NetBSD: Makefile,v 1.6 2021/06/06 21:59:15 markd Exp $
 
 DISTNAME=	mex
-PKGNAME=	tex-${DISTNAME}-1.05
-TEXLIVE_REV=	40855
+PKGNAME=	tex-${DISTNAME}-1.05a
+TEXLIVE_REV=	58661
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/mex
+HOMEPAGE=	https://ctan.org/pkg/mex
 COMMENT=	Polish formats for TeX
 LICENSE=	public-domain
 
-DEPENDS+=	tex-pl-[0-9]*:../../fonts/tex-pl
+DEPENDS+=	tex-enctex-[0-9]*:../../print/tex-enctex
+DEPENDS+=	tex-hyph-utf8-[0-9]*:../../print/tex-hyph-utf8
+DEPENDS+=	tex-hyphen-base-[0-9]*:../../print/tex-hyphen-base
 DEPENDS+=	tex-hyphen-polish-[0-9]*:../../print/tex-hyphen-polish
+DEPENDS+=	tex-knuth-lib-[0-9]*:../../fonts/tex-knuth-lib
 DEPENDS+=	tex-pdftex-[0-9]*:../../print/tex-pdftex
+DEPENDS+=	tex-pl-[0-9]*:../../fonts/tex-pl
+DEPENDS+=	tex-plain-[0-9]*:../../print/tex-plain
 DEPENDS+=	tex-tex-[0-9]*:../../print/tex-tex
-#DEPENDS+=	tex-utf8mex-[0-9]*:../../print/tex-utf8mex
-
-CONFLICTS+=	teTeX-texmf<=3.0nb56
+DEPENDS+=	tex-tex-ini-files-[0-9]*:../../print/tex-tex-ini-files
+DEPENDS+=	tex-utf8mex-[0-9]*:../../print/tex-utf8mex
 
 INSTALLATION_DIRS+=	bin
 

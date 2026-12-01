@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.8 2016/05/05 11:45:36 jaapb Exp $
+# $NetBSD: buildlink3.mk,v 1.19 2026/03/01 12:38:38 gdt Exp $
 
 BUILDLINK_TREE+=	ocaml-cryptokit
 
@@ -6,9 +6,10 @@ BUILDLINK_TREE+=	ocaml-cryptokit
 OCAML_CRYPTOKIT_BUILDLINK3_MK:=
 
 BUILDLINK_API_DEPENDS.ocaml-cryptokit+=	ocaml-cryptokit>=1.5
-BUILDLINK_ABI_DEPENDS.ocaml-cryptokit?=	ocaml-cryptokit>=1.9nb4
+BUILDLINK_ABI_DEPENDS.ocaml-cryptokit?=	ocaml-cryptokit>=1.17nb2
 BUILDLINK_PKGSRCDIR.ocaml-cryptokit?=	../../security/ocaml-cryptokit
 
+.include "../../math/ocaml-zarith/buildlink3.mk"
 .include "../../lang/ocaml/buildlink3.mk"
 .endif # OCAML_CRYPTOKIT_BUILDLINK3_MK
 

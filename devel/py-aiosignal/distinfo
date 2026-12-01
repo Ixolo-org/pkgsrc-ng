@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2025/07/06 08:31:46 wiz Exp $
+
+BLAKE2s (aiosignal-1.4.0.tar.gz) = 6be118a26c1209c252b0f9b3cb5a40f89a87533784265f267f1b94f1aa4c365f
+SHA512 (aiosignal-1.4.0.tar.gz) = 5f0bcab2f16d4c3645c5997650990b564fb511334218e0b24b702136c52ff2bdda67cc846b2942936bbb41a9496ebeabd396c88a5c948f540d77a2c31db7029b
+Size (aiosignal-1.4.0.tar.gz) = 25007 bytes

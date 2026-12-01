@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.10 2016/01/10 19:37:10 markd Exp $
+$NetBSD: distinfo,v 1.22 2026/09/06 11:02:58 markd Exp $
 
-SHA1 (kalzium-15.12.0.tar.xz) = eb92157d5cd0605f8d2eaed3ec94b90ca2cb792e
-RMD160 (kalzium-15.12.0.tar.xz) = 5f9bce3d1af1a014bdbafb0474e6b2a8c136dfa5
-SHA512 (kalzium-15.12.0.tar.xz) = ca397bb3378d19010cf6ff8665807002545625b6374d19d73866a2b42726864782b3c0db937fdc879887aa3c2db0c1a7e97a6189dbb27eae32ba1f521891edd0
-Size (kalzium-15.12.0.tar.xz) = 3944532 bytes
+BLAKE2s (kalzium-26.08.0.tar.xz) = f1bec684d95bf4d7c35ae2696633e4b907563947ce156be8f5406fefa08a764c
+SHA512 (kalzium-26.08.0.tar.xz) = 6cad1a7da3207af0aa0676fbd3472c96181690ba76e73391afc8779c774b10f4096250cd58ea723e707bf8f3b2e70afc3590a909bab00c8654c6390ce80ec8aa
+Size (kalzium-26.08.0.tar.xz) = 22775760 bytes

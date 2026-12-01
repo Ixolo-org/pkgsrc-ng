@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.3 2014/01/01 11:52:03 wiz Exp $
+# $NetBSD: buildlink3.mk,v 1.9 2026/09/02 19:04:17 wiz Exp $
 
 BUILDLINK_TREE+=	libsecret
 
@@ -6,8 +6,8 @@ BUILDLINK_TREE+=	libsecret
 LIBSECRET_BUILDLINK3_MK:=
 
 BUILDLINK_API_DEPENDS.libsecret+=	libsecret>=0.12
-BUILDLINK_ABI_DEPENDS.libsecret?=	libsecret>=0.15nb1
-BUILDLINK_PKGSRCDIR.libsecret?=	../../security/libsecret
+BUILDLINK_ABI_DEPENDS.libsecret+=	libsecret>=0.20.5nb4
+BUILDLINK_PKGSRCDIR.libsecret?=		../../security/libsecret
 
 .include "../../devel/glib2/buildlink3.mk"
 .include "../../security/libgcrypt/buildlink3.mk"

@@ -1,19 +1,23 @@
-# $NetBSD: Makefile,v 1.11 2016/06/08 19:22:28 wiz Exp $
+# $NetBSD: Makefile,v 1.25 2026/07/16 19:01:42 wiz Exp $
 
-DISTNAME=	MARC-XML-1.0.3
+DISTNAME=	MARC-XML-1.0.4
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	3
+PKGREVISION=	9
 CATEGORIES=	converters perl5
-MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=MARC/}
+MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/G/GM/GMCHARLT/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/MARC-XML/
+HOMEPAGE=	https://metacpan.org/release/MARC-XML
 COMMENT=	Work with MARC data encoded as XML, SAX handler for parsing MARCXML
 LICENSE=	${PERL5_LICENSE}
 
+DEPENDS+=	p5-XML-LibXML-[0-9]*:../../textproc/p5-XML-LibXML
 DEPENDS+=	p5-XML-SAX>=0.12:../../textproc/p5-XML-SAX
 DEPENDS+=	p5-MARC-Record>=2.0:../../databases/p5-MARC-Record
 DEPENDS+=	p5-MARC-Charset>=0.98:../../converters/p5-MARC-Charset
+
+# TEST_DEPENDS
+TOOL_DEPENDS+=	p5-Test-Warn-[0-9]*:../../devel/p5-Test-Warn
 
 USE_LANGUAGES=	# empty
 PERL5_PACKLIST=	auto/MARC-XML/.packlist

@@ -1,9 +1,5 @@
-$NetBSD: distinfo,v 1.13 2015/11/03 23:33:34 agc Exp $
+$NetBSD: distinfo,v 1.36 2026/06/09 17:48:34 wiz Exp $
 
-SHA1 (gnumeric-1.12.23.tar.xz) = 2b8d649175967340412a5d0e2a1bc20f641dc293
-RMD160 (gnumeric-1.12.23.tar.xz) = e58b0bd7b41d187684eabc1a360ea892f18293eb
-SHA512 (gnumeric-1.12.23.tar.xz) = 58f7667196cef453a24689640d21f7de20b052502fcd8f18c9abbe3ca6210d183e0bd53080ba0d6686f145400f404e75f4ed691c90801c5e2cb9f0168420cca0
-Size (gnumeric-1.12.23.tar.xz) = 18515672 bytes
-SHA1 (patch-aa) = 87781e2955442d8edc803cd732b949017b0f4f27
-SHA1 (patch-ab) = f6fe7aed7ab857f1d8292fd99950bda7a9fb96fa
-SHA1 (patch-gnumeric.desktop.in) = 74972fd2429d7f5ed0248e29dcca361cc0d1e2a4
+BLAKE2s (gnumeric-1.12.61.tar.xz) = 0c5b03cd967286a364b6d837b40e98b127de2485e9ce8a3bd000941178088bb4
+SHA512 (gnumeric-1.12.61.tar.xz) = 67a351fa850333743606ea77a2b4439b8932c51704c2d625a333a79ed1dcf40ac027259f76538136e3167dcadde59430552f7d455d3052cc420bbbe83ad001e3
+Size (gnumeric-1.12.61.tar.xz) = 17921384 bytes

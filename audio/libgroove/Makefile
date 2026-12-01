@@ -1,32 +1,39 @@
-# $NetBSD: Makefile,v 1.14 2016/08/17 00:06:40 ryoon Exp $
+# $NetBSD: Makefile,v 1.49 2026/09/02 19:00:54 wiz Exp $
 
-DISTNAME=	3.1.1
-PKGNAME=	libgroove-${DISTNAME}
-PKGREVISION=	11
+DISTNAME=	libgroove-4.3.0
+PKGREVISION=	27
 CATEGORIES=	audio
-MASTER_SITES=	https://github.com/andrewrk/libgroove/archive/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=andrewrk/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	https://github.com/andrewrk/libgroove/
 COMMENT=	Audio dispatching library
 LICENSE=	mit
 
-WRKSRC=		${WRKDIR}/${PKGNAME_NOREV}
-
 USE_CMAKE=	yes
-USE_TOOLS+=	gmake pkg-config perl:build
+USE_TOOLS+=	pkg-config
 USE_LANGUAGES=	c c++
 
+.include "../../mk/bsd.prefs.mk"
+
+.for lib in AVCODEC AVFILTER AVFORMAT AVUTIL
+CMAKE_CONFIGURE_ARGS+=	-D${lib}_INCLUDE_DIRS=${BUILDLINK_PREFIX.ffmpeg4}/include/ffmpeg4
+CMAKE_CONFIGURE_ARGS+=	-D${lib}_LIBRARIES=${BUILDLINK_PREFIX.ffmpeg4}/lib/ffmpeg4/lib${lib:tl}.${SHLIB_EXT}
+.endfor
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_POLICY_VERSION_MINIMUM=3.5
+
 .if ${MACHINE_ARCH} == "i386" || ${MACHINE_ARCH} == "x86_64"
-BUILD_DEPENDS+=	yasm-[0-9]*:../../devel/yasm
+TOOL_DEPENDS+=	yasm-[0-9]*:../../devel/yasm
 .endif
 
-DIST_SUBDIR=	libgroove
+BUILDLINK_TRANSFORM+=	rm:-Werror
+
+CFLAGS.NetBSD+=	-D_NETBSD_SOURCE
 
 .include "../../audio/chromaprint/buildlink3.mk"
 .include "../../audio/lame/buildlink3.mk"
 .include "../../audio/libebur128/buildlink3.mk"
 .include "../../audio/speexdsp/buildlink3.mk"
 .include "../../devel/SDL2/buildlink3.mk"
-.include "../../multimedia/ffmpeg2/buildlink3.mk"
+.include "../../multimedia/ffmpeg4/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

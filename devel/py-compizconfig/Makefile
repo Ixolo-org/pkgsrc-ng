@@ -1,25 +1,25 @@
-# $NetBSD: Makefile,v 1.50 2016/08/03 10:22:39 adam Exp $
+# $NetBSD: Makefile,v 1.117 2026/09/02 19:01:42 wiz Exp $
 
 PKGVER=			0.8.4
 DISTNAME=		compizconfig-python-${PKGVER}
 PKGNAME=		${PYPKGPREFIX}-compizconfig-${PKGVER}
-PKGREVISION=		36
+PKGREVISION=		96
 CATEGORIES=		devel gnome
-MASTER_SITES=		http://releases.compiz.org/${PKGVER}/
+MASTER_SITES=		#
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://compiz.org/
+#HOMEPAGE=		http://compiz.org/
 COMMENT=		Python bindings for libcompizconfig
 LICENSE=		gnu-gpl-v2
 
-BUILD_DEPENDS+=		${PYPKGPREFIX}-pyrex>=0.9.3:../../lang/py-pyrex
+TOOL_DEPENDS+=		${PYPKGPREFIX}-pyrex>=0.9.3:../../lang/py-pyrex
 
 GNU_CONFIGURE=		yes
 USE_LIBTOOL=		yes
 USE_TOOLS+=		pkg-config gmake
 
 PY_PATCHPLIST=		yes
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # py-pyrex
+PYTHON_VERSIONS_ACCEPTED=	 27 # py-pyrex
 
 .include "../../wm/compiz/buildlink3.mk"
 .include "../../devel/libcompizconfig/buildlink3.mk"

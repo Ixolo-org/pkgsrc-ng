@@ -1,15 +1,18 @@
-# $NetBSD: Makefile,v 1.17 2016/06/08 19:22:15 wiz Exp $
+# $NetBSD: Makefile,v 1.33 2026/07/16 19:01:24 wiz Exp $
 
-DISTNAME=	Audio-Scan-0.93
+DISTNAME=	Audio-Scan-1.01
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	5
+PKGREVISION=	9
 CATEGORIES=	audio perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/A/AG/AGRUNDMA/}
 
 MAINTAINER=	wenheping@gmail.com
-HOMEPAGE=	http://search.cpan.org/dist/Audio-Scan/
+HOMEPAGE=	https://metacpan.org/release/Audio-Scan
 COMMENT=	XS parser for MP3, MP4, Ogg Vorbis, etc
 LICENSE=	gnu-gpl-v2
+
+# TEST_DEPENDS
+TOOL_DEPENDS+=	p5-Test-Warn-[0-9]*:../../devel/p5-Test-Warn
 
 PERL5_PACKLIST=		auto/Audio/Scan/.packlist
 USE_LIBTOOL=		yes

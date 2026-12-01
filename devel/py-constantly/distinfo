@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2023/11/04 16:15:59 wiz Exp $
+
+BLAKE2s (constantly-23.10.4.tar.gz) = 54508c18383f89d823bad1ef36b7cd6da17b14830ad84f0dcfaff36fdbdf6371
+SHA512 (constantly-23.10.4.tar.gz) = 14c99ec39cf5ec588d24818ca56909ed59c646093fbf1d061a8a6e6bec8e7258c64dafd346e0dbb8aeef35260fe1e03efa649150b60b1fd3e7865fa59e96ce49
+Size (constantly-23.10.4.tar.gz) = 13300 bytes

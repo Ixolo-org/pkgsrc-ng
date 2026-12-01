@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2024/12/06 22:55:26 mef Exp $
+
+BLAKE2s (R/colorspace_2.1-1.tar.gz) = 718e03f547f8b696c670267b68c6c2076aa3f5577155f28fae9abb1f3fde8808
+SHA512 (R/colorspace_2.1-1.tar.gz) = 4d85bdbffad17cd4f9cc668386cc69ee349825883648ac8748b7ee8dc6e86a67ed6d1eb5b8d2bc49d0b9fe24d5edd9c6a50f75cb599e4bef5123812a64899491
+Size (R/colorspace_2.1-1.tar.gz) = 2141289 bytes

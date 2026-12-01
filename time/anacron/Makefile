@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.15 2015/05/23 14:12:46 bsiegert Exp $
+# $NetBSD: Makefile,v 1.19 2025/11/17 11:01:35 wiz Exp $
 #
 
 DISTNAME=	anacron-2.3
@@ -7,7 +7,7 @@ CATEGORIES=	time
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=anacron/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://anacron.sourceforge.net/
+HOMEPAGE=	https://anacron.sourceforge.net/
 COMMENT=	Periodic command scheduler
 LICENSE=	gnu-gpl-v2
 
@@ -24,6 +24,7 @@ SUBST_SED.hdr=		-e 's|SENDMAIL ".*"|SENDMAIL "/usr/sbin/sendmail"|'
 .else
 SUBST_SED.hdr=		-e 's|SENDMAIL ".*"|SENDMAIL "/usr/lib/sendmail"|'
 .endif
+SUBST_NOOP_OK.hdr=	yes # may already be /usr/sbin/sendmail
 
 SUBST_CLASSES+=		man
 SUBST_MESSAGE.man=	Setting up manpages.

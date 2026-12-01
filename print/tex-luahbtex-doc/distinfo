@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2024/03/24 10:47:24 markd Exp $
+
+BLAKE2s (luahbtex.doc.r70015.tar.xz) = af35f5bd078d2251c7e000554ef7db357ac249c8c0844b5626e9aed382d39d25
+SHA512 (luahbtex.doc.r70015.tar.xz) = 026039bf8a112e331289adc92dc73cb38787d32455bcb39ac5eef040e8bebf7ac399c961db7cff13dd28f35afb0e7533700319854a840c98778c89a9887ee12b
+Size (luahbtex.doc.r70015.tar.xz) = 30236 bytes

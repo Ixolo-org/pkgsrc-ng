@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2016/06/16 04:06:05 markd Exp $
+$NetBSD: distinfo,v 1.13 2026/03/26 08:07:42 markd Exp $
 
-SHA1 (tex-hyphen-czech-40340/hyphen-czech.tar.xz) = f7b59aaab6af9d7454a5102018403f84aea2e749
-RMD160 (tex-hyphen-czech-40340/hyphen-czech.tar.xz) = fd550cb949a4752b63520c6289b46654a487ffd9
-SHA512 (tex-hyphen-czech-40340/hyphen-czech.tar.xz) = 91355f7d6c27cd1df035e7a0d0fdcac8611fb8353e72a108ca63d27f4e0db0dfffdfca411d4bdce7ca21df6154b866a9e782216728028cf39528aa4660494aa5
-Size (tex-hyphen-czech-40340/hyphen-czech.tar.xz) = 16212 bytes
+BLAKE2s (hyphen-czech.r78069.tar.xz) = 1f9626998f73374fa446a55279cc76e29e7fb0492235b6baa7abfd387dc66372
+SHA512 (hyphen-czech.r78069.tar.xz) = d6b32a80d6f70c3490d6c0dbd4f52cb9e2bb17ea9d15340e0b0f829d4eeb7317dccc22cfa79af70c4f6862b58f182cad9a136800375708774620aee4cfafbfa2
+Size (hyphen-czech.r78069.tar.xz) = 15760 bytes

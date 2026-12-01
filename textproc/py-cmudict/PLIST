@@ -1,0 +1,16 @@
+@comment $NetBSD: PLIST,v 1.6 2025/09/23 18:36:41 gutteridge Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/cmudict/__init__.py
+${PYSITELIB}/cmudict/__init__.pyc
+${PYSITELIB}/cmudict/__init__.pyo
+${PYSITELIB}/cmudict/data/LICENSE
+${PYSITELIB}/cmudict/data/README
+${PYSITELIB}/cmudict/data/README.developer
+${PYSITELIB}/cmudict/data/cmudict.dict
+${PYSITELIB}/cmudict/data/cmudict.phones
+${PYSITELIB}/cmudict/data/cmudict.symbols
+${PYSITELIB}/cmudict/data/cmudict.vp
+${PYSITELIB}/cmudict/py.typed

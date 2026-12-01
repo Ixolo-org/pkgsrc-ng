@@ -1,0 +1,8 @@
+$NetBSD: distinfo,v 1.6 2025/08/12 12:50:56 ryoon Exp $
+
+BLAKE2s (sane-airscan-0.99.36.tar.gz) = 3f58b6b3543d566fb9a5dca9889d84da1fb7783b6fc0bb3e872758c002c3bd3c
+SHA512 (sane-airscan-0.99.36.tar.gz) = a87f9ede123710b4be9d0bbf950487abf71ddc9691020d2defadf99eae12afc78b4d99df834c4f84984bc2cae4e3190fa4dac7a44518a3445f263aa4ad37ea67
+Size (sane-airscan-0.99.36.tar.gz) = 218775 bytes
+SHA1 (patch-airscan-netif.c) = 205be7f582ede767a4e0ee46b7943f666cd503cf
+SHA1 (patch-airscan-os.c) = 2ea106af5c7e9e6a7a03f8a1ea7fa85ac14aaf6a
+SHA1 (patch-meson.build) = 3348d065567db299b2cd8e2139b382ddbc3f53db

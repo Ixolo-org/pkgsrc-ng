@@ -1,6 +1,6 @@
-$NetBSD: distinfo,v 1.9 2015/11/03 03:28:04 agc Exp $
+$NetBSD: distinfo,v 1.14 2021/10/26 10:16:17 nia Exp $
 
-SHA1 (Config-GitLike-1.16.tar.gz) = 9186a61ad3e9a00b19b03300d623c5c30265f399
-RMD160 (Config-GitLike-1.16.tar.gz) = df68eb09acec4ca5a786b73820667e0645b315ce
-SHA512 (Config-GitLike-1.16.tar.gz) = ec8d9302f10c2eaab900e4a44b588644e52c28a120d7dac443e7362b6338cd7ced86998ccbf74a33060f84e419609dd2d25f32acbee0866193c73d62166ab154
-Size (Config-GitLike-1.16.tar.gz) = 49812 bytes
+BLAKE2s (Config-GitLike-1.18.tar.gz) = 12f6d1eba0f900cb71180478fdaf5b50bb374e0fb90d50d7132e06cbc2f9205d
+SHA512 (Config-GitLike-1.18.tar.gz) = 4f7e3d987bae63f5f3971135a44d393c0a6f6ccf294de1b94187b05d288533a97419fdc234b27c2bd957b10b3fd0bff2fbde4c2010c50e65e6027ee87ff9a7f8
+Size (Config-GitLike-1.18.tar.gz) = 52692 bytes
+SHA1 (patch-Makefile.PL) = 7e7c27385c81af5544f9f96da75740e83d2bf0d2

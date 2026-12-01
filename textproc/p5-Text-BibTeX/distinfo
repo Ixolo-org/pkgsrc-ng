@@ -1,7 +1,11 @@
-$NetBSD: distinfo,v 1.17 2016/07/25 23:33:03 wen Exp $
+$NetBSD: distinfo,v 1.31 2026/04/29 21:08:24 markd Exp $
 
-SHA1 (Text-BibTeX-0.76.tar.gz) = e13b6a17f5bfe3f393f158c623238504137c29d7
-RMD160 (Text-BibTeX-0.76.tar.gz) = ad9884b3e6bb2b97876633c1a5fe4a3962f8e5cb
-SHA512 (Text-BibTeX-0.76.tar.gz) = a223f7ecc6c08b17076b515c0eb47f70d78951857f6a2367568c5af5c436eba595de8e3c9acec9c0bc8ca758739ae21a11f616c0c5ebedb5d1858c2d719085e5
-Size (Text-BibTeX-0.76.tar.gz) = 295593 bytes
+BLAKE2s (Text-BibTeX-0.91.tar.gz) = a4ac900154e40a05c18e5bc4f24d7d168549b0e6fe885508550def49ba7778af
+SHA512 (Text-BibTeX-0.91.tar.gz) = 7b2f010630b3fc51e9256d52349b16e99c560154216c0f76402d382ad80317296edf74b4b3013df6f2ac941afac199f346bdd2a05236df41e440ec87cf3d07f0
+Size (Text-BibTeX-0.91.tar.gz) = 302052 bytes
+SHA1 (patch-btparse_src_lex__auxiliary.c) = 466491d86300ceee2607b5fd510b5c39fd7f3df2
+SHA1 (patch-btparse_src_names.c) = 67942f8f93fa01b0cfda1629bfe133d2cf83585a
+SHA1 (patch-btparse_src_string__util.c) = ecced2901422189da2d2208b03e010917539b43a
+SHA1 (patch-btparse_src_sym.h) = cd2053641221a5a8e7b6f3f9b0c5cf72816a133b
+SHA1 (patch-btparse_src_util.c) = 5e40e65cc33aa2bc0c17b630abcf6617268be0b1
 SHA1 (patch-inc_MyBuilder.pm) = c584445f48a0e390925cefe8e7b1222aa129b1d6

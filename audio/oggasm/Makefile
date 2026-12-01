@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.22 2016/07/09 06:37:49 wiz Exp $
+# $NetBSD: Makefile,v 1.28 2025/11/17 11:00:21 wiz Exp $
 #
 
 DISTNAME=	oggasm_1.4.0
 PKGNAME=	${DISTNAME:S/_/-/}
-PKGREVISION=	8
+PKGREVISION=	13
 CATEGORIES=	audio
 MASTER_SITES=	${MASTER_SITE_LOCAL}
 
 MAINTAINER=	rxg@NetBSD.org
-# HOMEPAGE=	http://oggasm.sourceforge.net/
+# HOMEPAGE=	https://oggasm.sourceforge.net/
 # but see http://us.geocities.com/pvachusk/programs/index.html
 COMMENT=	Perform batch conversion of mp3s into oggs
 LICENSE=	gnu-gpl-v2

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.8 2026/08/23 08:31:43 wiz Exp $
+
+BLAKE2s (nerd-fonts/3.5.1/Arimo.tar.xz) = 7c2fc3cea42b20a1ea06b3869c1bf10ac3c8c6aad2f95f615e56c142d855bd2a
+SHA512 (nerd-fonts/3.5.1/Arimo.tar.xz) = 378ae8c2796976ea5437344140520cc03b0262262c9ca58b0d0ac736220f4e9e5563e4cabef0cdeeb12bed74976c2cbe185687694cbcac6e12be5dcd832e2080
+Size (nerd-fonts/3.5.1/Arimo.tar.xz) = 2098324 bytes

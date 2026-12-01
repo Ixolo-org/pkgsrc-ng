@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.24 2016/06/08 19:23:57 wiz Exp $
+# $NetBSD: Makefile,v 1.36 2026/07/16 19:04:03 wiz Exp $
 
-DISTNAME=	Email-Send-2.201
+DISTNAME=	Email-Send-2.202
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	1
+PKGREVISION=	3
 CATEGORIES=	mail perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Email/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Email-Send/
+HOMEPAGE=	https://metacpan.org/release/Email-Send
 COMMENT=	Email::Send - Simply Sending Email
 LICENSE=	${PERL5_LICENSE}
 

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.10 2026/03/06 06:22:39 adam Exp $
+
+BLAKE2s (maxminddb-3.1.1.tar.gz) = e594b28216ad25e252ca3a4314741c3907569a8418231d15b8835e273f5dff26
+SHA512 (maxminddb-3.1.1.tar.gz) = 21a5cbe039395afbdf6a313446ad67af5fc216f32509647cf6c07b7d35f85b251ea44d43e831329730acbdda22ed0db59cefd515c24be773b6f84d6fe710ae3e
+Size (maxminddb-3.1.1.tar.gz) = 212410 bytes

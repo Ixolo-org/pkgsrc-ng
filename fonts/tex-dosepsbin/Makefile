@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.3 2016/07/09 06:38:17 wiz Exp $
+# $NetBSD: Makefile,v 1.10 2022/06/28 11:33:54 wiz Exp $
 
 DISTNAME=	dosepsbin
 PKGNAME=	tex-${DISTNAME}-1.2
-PKGREVISION=	2
+PKGREVISION=	7
 TEXLIVE_REV=	29752
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/dosepsbin
+HOMEPAGE=	https://ctan.org/pkg/dosepsbin
 COMMENT=	Deal with DOS binary EPS files
 LICENSE=	artistic
 
@@ -15,6 +15,7 @@ REPLACE_PERL=	bin/dosepsbin
 
 INSTALLATION_DIRS+=	bin
 
+TEXLIVE_UNVERSIONED=	yes
 .include "../../print/texlive/package.mk"
 
 post-extract:

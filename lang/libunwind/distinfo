@@ -1,7 +1,6 @@
-$NetBSD: distinfo,v 1.2 2016/08/03 09:06:44 wiz Exp $
+$NetBSD: distinfo,v 1.41 2026/04/16 06:33:52 wiz Exp $
 
-SHA1 (libunwind-3.8.1.src.tar.xz) = e63f72cf6646b1379ebcb07f03bf8ce6d93aeaf9
-RMD160 (libunwind-3.8.1.src.tar.xz) = 24c300852129276bddda7db5eeffd5328e77a646
-SHA512 (libunwind-3.8.1.src.tar.xz) = 2a60d7c4b0aee6c58f50089ac9fa2b756ab1d74faaee32f7436ddace4510589c7ffdd20478919966ed2fa8a23ee1b5d1b26115dbd8ee2834b00b5bcd61d00b14
-Size (libunwind-3.8.1.src.tar.xz) = 60596 bytes
-SHA1 (patch-src_AddressSpace.hpp) = 129ae52d46a2787ebc37a594040d29926a4eff03
+BLAKE2s (llvm-project-21.1.8.src.tar.xz) = e6db98fed167ddd56b49c7eb46c4de7e7e8e08158e9c99ae79806983bcb60ae9
+SHA512 (llvm-project-21.1.8.src.tar.xz) = cae4c44e7bf678071723da63ad5839491d717a7233e7f4791aa408207f3ea42f52de939ad15189b112c02a0770f1bb8d59bae6ad31ef53417a6eea7770fe52ab
+Size (llvm-project-21.1.8.src.tar.xz) = 158958576 bytes
+SHA1 (patch-src_CMakeLists.txt) = 062e5519333f750369561b200fbbb8dc968f3648

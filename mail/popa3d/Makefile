@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.54 2014/09/12 21:50:49 shattered Exp $
+# $NetBSD: Makefile,v 1.57 2024/07/07 10:06:37 nia Exp $
 #
 
 DISTNAME=	popa3d-1.0.3
 CATEGORIES=	mail
-MASTER_SITES=	http://www.openwall.com/popa3d/ \
-		ftp://ftp.openwall.com/pub/projects/popa3d/
+MASTER_SITES=	http://www.openwall.com/popa3d/
+MASTER_SITES+=	ftp://ftp.openwall.com/pub/projects/popa3d/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.openwall.com/popa3d/
+HOMEPAGE=	https://www.openwall.com/popa3d/
 COMMENT=	Secure, reliable, performant, and small pop3 server
 
 POPA3D_USER?=	popa3d
@@ -23,6 +23,10 @@ RCD_SCRIPTS=	popa3d
 
 FILES_SUBST+=	POPA3D_USER=${POPA3D_USER:Q}
 FILES_SUBST+=	POPA3D_GROUP=${POPA3D_GROUP:Q}
+
+.include "../../mk/bsd.prefs.mk"
+
+MAKE_ENV+=	OPSYS=${OPSYS:Q}
 
 SUBST_CLASSES+=		params
 SUBST_STAGE.params=	pre-configure

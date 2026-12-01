@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2016/06/16 04:06:06 markd Exp $
+$NetBSD: distinfo,v 1.14 2026/03/26 08:07:43 markd Exp $
 
-SHA1 (tex-hyphen-greek-40340/hyphen-greek.tar.xz) = c248cc7fd46d3c9994b54bb63bd7e59898124e2d
-RMD160 (tex-hyphen-greek-40340/hyphen-greek.tar.xz) = bd1d0e456d100c1a060c359871d015d308225271
-SHA512 (tex-hyphen-greek-40340/hyphen-greek.tar.xz) = ea85693eeaca1e7f66b9438a85b409bbabde6405be50f54759009ae0b88a644cdb772d95642867749638372afc1a8f6d7e003eb9679dbd3e3340f072cc94bae9
-Size (tex-hyphen-greek-40340/hyphen-greek.tar.xz) = 13696 bytes
+BLAKE2s (hyphen-greek.r78069.tar.xz) = 5b7432cc96e6701f4d3ad46c3a1fe54af62785c1d9969d024e9e8d67d4c26f31
+SHA512 (hyphen-greek.r78069.tar.xz) = 284b572141afbf06496e0ff27b2b2a25f7ad13bdf2f3d187bf4b1daa83366c52f82e44ca53460c7bf61a033fed44829c635ad42e3a48df13220ac6f198061f21
+Size (hyphen-greek.r78069.tar.xz) = 13296 bytes

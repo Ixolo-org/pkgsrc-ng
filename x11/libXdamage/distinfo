@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.8 2015/11/04 03:28:45 agc Exp $
+$NetBSD: distinfo,v 1.13 2026/01/25 23:57:46 wiz Exp $
 
-SHA1 (libXdamage-1.1.4.tar.bz2) = c3fc0f4b02dce2239bf46c82a5f06b06585720ae
-RMD160 (libXdamage-1.1.4.tar.bz2) = ab500956e64b2cba1250aac0f2ad55274399b3dd
-SHA512 (libXdamage-1.1.4.tar.bz2) = 1058cef11a8f0edfcae7265837369e492b007c34d56ae04145b558e5f02a163827aba1d0b80656f4c8e5d1e9a40f5077d93b7ff4f5e704f7409060dceba03904
-Size (libXdamage-1.1.4.tar.bz2) = 278937 bytes
+BLAKE2s (libXdamage-1.1.7.tar.xz) = 48ae6c8839b623c1b4156f722557efaa634b6c20206c1112578ff27d2753b1c1
+SHA512 (libXdamage-1.1.7.tar.xz) = 9406e39cbc426d7fa3c66bf1eec202fdb5af5db99a0ff49c2be995b1ff7326a6c1fb395c46391e1c32f5a6569a5d6e02bdd5b79fc79dd468fc3ebd698496bbc2
+Size (libXdamage-1.1.7.tar.xz) = 265336 bytes

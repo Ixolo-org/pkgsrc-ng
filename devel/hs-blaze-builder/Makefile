@@ -1,6 +1,6 @@
-# $NetBSD: Makefile,v 1.8 2016/01/10 11:49:09 szptvlfn Exp $
+# $NetBSD: Makefile,v 1.25 2025/08/13 11:06:32 pho Exp $
 
-DISTNAME=	blaze-builder-0.3.3.3
+DISTNAME=	blaze-builder-0.4.2.3
 PKGREVISION=	5
 CATEGORIES=	devel
 
@@ -9,5 +9,4 @@ COMMENT=	Efficient buffered output
 LICENSE=	modified-bsd
 
 .include "../../mk/haskell.mk"
-.include "../../devel/hs-text/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

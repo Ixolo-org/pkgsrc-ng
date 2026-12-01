@@ -1,7 +1,5 @@
-$NetBSD: distinfo,v 1.1 2016/08/17 15:55:53 jaapb Exp $
+$NetBSD: distinfo,v 1.6 2021/10/26 10:15:56 nia Exp $
 
-SHA1 (result-1.2.tar.gz) = f9c51e5f92035ddc2600aa69fa3325634086535d
-RMD160 (result-1.2.tar.gz) = 203c1cc5400f40d207a1b2aedc57d99f62a6ee09
-SHA512 (result-1.2.tar.gz) = b47fe24302182642c7dfb3329a9a475518fca01ed7080fb625379abbb7ada0bec4a27e666886c101ba4b0083eeb6312740d99ef764690d38ee6e6d8960fc9b87
-Size (result-1.2.tar.gz) = 2100 bytes
-SHA1 (patch-Makefile) = 6a950a5f1fe92bcb63ab922bdda8317fa41338c7
+BLAKE2s (result-1.5.tar.gz) = 0094bcb960c374245af93c984a48e502093eb722861f48f1ee35d19d033b4c01
+SHA512 (result-1.5.tar.gz) = 5ca3aab3b46bff7f4fa4517b5d823de196d7a97a8b94a8e416a5e237061482f4d0030c6a339291d5aa8f68020ee11aed743b730970105a2303e6a93d26ca676a
+Size (result-1.5.tar.gz) = 2291 bytes

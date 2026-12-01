@@ -1,4 +1,4 @@
-@comment $NetBSD: PLIST,v 1.18 2016/03/15 20:54:07 bsiegert Exp $
+@comment $NetBSD: PLIST,v 1.23 2025/04/20 19:15:42 wiz Exp $
 bin/scp
 bin/sftp
 bin/ssh
@@ -9,7 +9,9 @@ bin/ssh-keyscan
 libexec/sftp-server
 libexec/ssh-keysign
 libexec/ssh-pkcs11-helper
-${PLIST.prng}libexec/ssh-rand-helper
+libexec/ssh-sk-helper
+libexec/sshd-auth
+libexec/sshd-session
 man/man1/scp.1
 man/man1/sftp.1
 man/man1/ssh-add.1
@@ -23,11 +25,10 @@ man/man5/sshd_config.5
 man/man8/sftp-server.8
 man/man8/ssh-keysign.8
 man/man8/ssh-pkcs11-helper.8
+man/man8/ssh-sk-helper.8
 man/man8/sshd.8
 sbin/sshd
 share/examples/openssh/moduli
-${PLIST.darwin}share/examples/openssh/org.openssh.sshd.sb
 share/examples/openssh/ssh_config
-${PLIST.prng}share/examples/openssh/ssh_prng_cmds
 ${PLIST.pam}share/examples/openssh/sshd.pam
 share/examples/openssh/sshd_config

@@ -1,9 +1,10 @@
-# $NetBSD: Makefile,v 1.4 2015/02/23 18:28:51 joerg Exp $
+# $NetBSD: Makefile,v 1.11 2024/07/07 09:57:01 nia Exp $
 #
 
-DISTNAME=	zzuf-0.13
+DISTNAME=	zzuf-0.15
+PKGREVISION=	1
 CATEGORIES=	devel security
-MASTER_SITES=	http://caca.zoy.org/files/zzuf/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=samhocevar/zzuf/releases/download/v${DISTNAME:C:zzuf-::}/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	http://caca.zoy.org/wiki/zzuf/
@@ -12,16 +13,22 @@ COMMENT=	Transparent application input fuzzer
 GNU_CONFIGURE=	yes
 USE_LIBTOOL=	yes
 
+# for alloca
+FORCE_C_STD=	gnu99
+
+# overrides read() definition
+FORTIFY_SUPPORTED=	no
+
 BUILDLINK_TRANSFORM+=	l:gnugetopt:getopt
 SHLIBTOOL_OVERRIDE=	# empty
 CONFIG_GUESS_OVERRIDE=	.auto/config.guess
 CONFIG_SUB_OVERRIDE=	.auto/config.sub
 
-SUBST_CLASSES+=		fix-paths
-SUBST_FILES.fix-paths=	doc/libzzuf.3.in
-SUBST_MESSAGE.fix-paths=Fixing hard-coded pathnames
-SUBST_SED.fix-paths=	-e 's,/usr,${PREFIX},g'
-SUBST_STAGE.fix-paths=	post-patch
+SUBST_CLASSES+=			fix-paths
+SUBST_FILES.fix-paths=		doc/libzzuf.3.in
+SUBST_MESSAGE.fix-paths=	Fixing hard-coded pathnames
+SUBST_SED.fix-paths=		-e 's,/usr,${PREFIX},g'
+SUBST_STAGE.fix-paths=		pre-configure
 
 .include "../../mk/bsd.fast.prefs.mk"
 
@@ -38,6 +45,8 @@ NETBSDLIB.rt!=								\
 	fi || ${TRUE};							\
 	echo "$$lib"
 .endif
+
+CPPFLAGS.SunOS+=	-D_XOPEN_SOURCE=600 -D__EXTENSIONS__
 
 TEST_TARGET=	check
 

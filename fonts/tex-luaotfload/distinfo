@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2016/08/07 07:17:37 markd Exp $
+$NetBSD: distinfo,v 1.22 2025/05/12 08:11:23 markd Exp $
 
-SHA1 (tex-luaotfload-41515/luaotfload.tar.xz) = 106eacdaf297de0143ce77b37457d5929a3f7996
-RMD160 (tex-luaotfload-41515/luaotfload.tar.xz) = 751a50543c9fc1903df7e1db03867e2be249d43d
-SHA512 (tex-luaotfload-41515/luaotfload.tar.xz) = 5bdaedad3087611ed8a7f278533941a7aab443055ad3dcab2d859893e406f86521fb41deb30182ccf117abf2c7e8534f456f3ac5fae7137aa5fcb12ee0dcb95f
-Size (tex-luaotfload-41515/luaotfload.tar.xz) = 421840 bytes
+BLAKE2s (luaotfload.r74324.tar.xz) = 64c0201a6b40adaac78df18b5b982c29f9faf76e95b6ae4fd8a766af55bab115
+SHA512 (luaotfload.r74324.tar.xz) = 4300e5f4b3fe37babb12cc36cc5a130c1a0f246db6e3b8955813c62f41b698e5a08443eb7b41c8afe4fab08184e508838e1a4210206240e53a50b7b66f736bf6
+Size (luaotfload.r74324.tar.xz) = 623572 bytes

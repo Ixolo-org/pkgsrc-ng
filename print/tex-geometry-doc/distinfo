@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/04 01:02:11 agc Exp $
+$NetBSD: distinfo,v 1.10 2026/03/29 10:36:34 markd Exp $
 
-SHA1 (tex-geometry-19716/geometry.doc.tar.xz) = 890547390301564bf31efcfef21276e3950cee4c
-RMD160 (tex-geometry-19716/geometry.doc.tar.xz) = b5f12ae76428c298961eba1206aa55218c5a7b37
-SHA512 (tex-geometry-19716/geometry.doc.tar.xz) = 37a5f6200a0a9be28670457eaa4c7e915dd746a29a9b9909ec28ca5420e4c78f78bc97df27b8f37280fbad212ea38e37d41b8e2f03f0c046932331c3826b753e
-Size (tex-geometry-19716/geometry.doc.tar.xz) = 192156 bytes
+BLAKE2s (geometry.doc.r78315.tar.xz) = db3c52957f46293a3b196581bd1ea24fe0349425f55f7e91d4be0cd6ccdfa61a
+SHA512 (geometry.doc.r78315.tar.xz) = 54a32f1b7850715b56b0c8f11a8bdd094bf3013bb6b11dd8067c16aff3327de603d89eee801849b6774297dff5d7b20439a746068ec775ce0ff236907c0d6827
+Size (geometry.doc.r78315.tar.xz) = 871240 bytes

@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.36 2016/06/08 19:23:23 wiz Exp $
+# $NetBSD: Makefile,v 1.48 2026/07/16 19:03:07 wiz Exp $
 
-DISTNAME=	Parse-RecDescent-1.967013
+DISTNAME=	Parse-RecDescent-1.967015
 PKGNAME=	p5-${DISTNAME:S/9670/967./}
-PKGREVISION=	1
+PKGREVISION=	10
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Parse/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Parse-RecDescent/
+HOMEPAGE=	https://metacpan.org/release/Parse-RecDescent
 COMMENT=	Perl5 module to generate recursive-descent parsers
 LICENSE=	${PERL5_LICENSE}
 

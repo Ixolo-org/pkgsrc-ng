@@ -28,7 +28,12 @@
 
 #define LOCK_ALIGN __attribute__((aligned(128)))
 #ifndef LIBXSHM_PAGESIZE
-#error unknown machine page size
+#include <machine/vmparam.h>
+#ifdef MAX_PAGE_SIZE
+#define	LIBXSHM_PAGESIZE	MAX_PAGE_SIZE
+#else
+#define	LIBXSHM_PAGESIZE	PAGE_SIZE
+#endif
 #endif
 #define PAGE_ALIGN __attribute__((aligned(LIBXSHM_PAGESIZE)))
 
@@ -43,11 +48,12 @@ struct xshmfence {
 	int refcnt LOCK_ALIGN;
 	int triggered LOCK_ALIGN;
 	int waiting LOCK_ALIGN;
-	char lockname[16];
-	char condname[16];
+	int wakeups LOCK_ALIGN;
+	char condname_w[16];
+	char condname_t[16];
 	/* page 2*/
-	sem_t *lock PAGE_ALIGN;
-	sem_t *cond;
+	sem_t *cond_w PAGE_ALIGN;
+	sem_t *cond_t;
 };
 
 void

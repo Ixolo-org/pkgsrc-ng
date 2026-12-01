@@ -1,8 +1,7 @@
-$NetBSD: distinfo,v 1.11 2016/08/21 11:18:37 ryoon Exp $
+$NetBSD: distinfo,v 1.20 2024/11/23 04:45:23 tsutsui Exp $
 
-SHA1 (jwm-2.3.6.tar.xz) = 7a966fafa129dbb42e414b2ac2aa8267f0ff7909
-RMD160 (jwm-2.3.6.tar.xz) = 14d3b1b4adcd26305669ab3a2cd069da6cb92f57
-SHA512 (jwm-2.3.6.tar.xz) = ed3556bf2e28bfcf36b2b145e6c08e75c24e47b723b16ce072100d2773338d819c5465e7af2dc6b842e2e35f375ec3a0b85d9987e0a8acecdbe628dc09eabd11
-Size (jwm-2.3.6.tar.xz) = 343644 bytes
+BLAKE2s (jwm-2.4.6.tar.xz) = 49075df27acb12f6de02cba8a6d7e9fa7385c9634526438e252f5c0c8bd0fe1c
+SHA512 (jwm-2.4.6.tar.xz) = daf1bf033f2055534bab7ac5a12966df69039d3af2a220d1c9ce2126759019c9e6fea1a50fdf72d30be36d0cd22f243d11010d50f4b0795577b4d74209b82bd6
+Size (jwm-2.4.6.tar.xz) = 320232 bytes
 SHA1 (patch-Makefile.in) = 0ae071bfa59770c3b07f8ab6ce138e6d92318e1f
 SHA1 (patch-src_Makefile.in) = db9b310a04e0542fbbacaba7633bfd0a286d778c

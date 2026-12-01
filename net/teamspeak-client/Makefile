@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.12 2013/04/08 11:17:19 rodent Exp $
+# $NetBSD: Makefile,v 1.15 2020/01/26 17:31:56 rillig Exp $
 
 PKGNAME=		teamspeak-client-2.0.32.60
 DISTNAME=		ts2_client_rc2_2032
 CATEGORIES=		net audio
-MASTER_SITES=		ftp://ftp.freenet.de/pub/4players/teamspeak.org/releases/
+MASTER_SITES=		#
 EXTRACT_SUFX=		.tar.bz2
 
-MAINTAINER=		abs@NetBSD.org
-HOMEPAGE=		http://www.goteamspeak.com/
+MAINTAINER=		pkgsrc-users@NetBSD.org
+HOMEPAGE=		https://www.goteamspeak.com/
 COMMENT=		Teamspeak group VoIP client
 LICENSE=		teamspeak-license-200700213
 

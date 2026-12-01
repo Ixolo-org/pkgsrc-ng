@@ -1,66 +1,89 @@
-# $NetBSD: Makefile,v 1.238 2016/09/18 11:00:02 wiz Exp $
+# $NetBSD: Makefile,v 1.387 2026/09/02 19:02:02 wiz Exp $
 
-DISTNAME=		gnucash-2.6.14
+DISTNAME=		gnucash-5.16
+PKGREVISION=		3
 CATEGORIES=		finance
-MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=gnucash/}
+MASTER_SITES=		${MASTER_SITE_GITHUB:=gnucash/}
+GITHUB_RELEASE=		${PKGVERSION_NOREV}
 EXTRACT_SUFX=		.tar.bz2
 
 MAINTAINER=		wiz@NetBSD.org
-HOMEPAGE=		http://www.gnucash.org/
+HOMEPAGE=		https://www.gnucash.org/
 COMMENT=		Personal or business finance management program
 LICENSE=		gnu-gpl-v3
 
-DEPENDS+=		guile-slib>=3.2.1:../../devel/guile-slib
-DEPENDS+=		p5-Finance-Quote-[0-9]*:../../finance/p5-Finance-Quote
-DEPENDS+=		p5-Date-Manip-[0-9]*:../../devel/p5-Date-Manip
-DEPENDS+=		${PYPKGPREFIX}-gtk2-[0-9]*:../../x11/py-gtk2
-# /usr/pkg/share/gnucash/python/pycons/console.py imports readline
-DEPENDS+=		${PYPKGPREFIX}-readline-[0-9]*:../../devel/py-readline
+DEPENDS+=		guile30-slib>=3.2.1:../../devel/guile30-slib
 DEPENDS+=		dconf-[0-9]*:../../devel/dconf
 
+USE_LANGUAGES=		c c++
 USE_LIBTOOL=		yes
-USE_PKGLOCALEDIR=	yes
-USE_TOOLS+=		gmake intltool makeinfo msgfmt perl:run pkg-config
-GNU_CONFIGURE=		yes
-INFO_FILES=		YES
+INFO_FILES=		yes
+USE_TOOLS+=		bash perl:run pkg-config
+USE_TOOLS+=		gmake
 
-CONFIGURE_ARGS+=	--with-html-engine=webkit
-CONFIGURE_ARGS+=	--disable-dbi
-CONFIGURE_ARGS+=	--enable-python
-CONFIGURE_ARGS+=	--with-xdg-data-dirs=${PREFIX}/share
-#CONFIGURE_ARGS+=	GUILE=${PREFIX}/${GUILE20_SUBDIR}/bin/guile
+USE_CXX_FEATURES=	c++17
+GCC_REQD+=		8
 
-REPLACE_PERL+=		src/quotes/gnc-fq-dump
-REPLACE_PERL+=		src/backend/xml/test/grab-types.pl
-REPLACE_PERL+=		src/quotes/Quote_example.pl
-REPLACE_PERL+=		src/gnc-test-env.pl
+# build failure in test-tx_import and a couple test failures
+# https://bugzilla.gnome.org/show_bug.cgi?id=795251
+TEST_TARGET=		check
 
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # not yet ported as of 2.6.1
-REPLACE_PYTHON+=	src/python/pycons/*.py src/python/pycons/pycons
-PY_PATCHPLIST=		yes
+# too fragile
+BUILDLINK_TRANSFORM+=	rm:-Werror
+
+LDFLAGS+=		${COMPILER_RPATH_FLAG}${PREFIX}/lib/gnucash
+CXXFLAGS+=		-Wno-deprecated-declarations
+# https://bugs.gnucash.org/show_bug.cgi?id=797039
+CFLAGS+=		-Wno-char-subscripts
+
+MAKE_ENV+=		GUILE_AUTO_COMPILE=0
+CMAKE_CONFIGURE_ARGS+=	-DWITH_AQBANKING=OFF
+CMAKE_CONFIGURE_ARGS+=	-DPERL_EXECUTABLE=${PERL5:Q}
+CMAKE_CONFIGURE_ARGS+=	-DCOMPILE_GSCHEMAS=OFF
+
+# as of 5.15
+# before 'make install'
+# 43% tests passed, 75 tests failed out of 132
+# after 'make install'
+# 86% tests passed, 18 tests failed out of 132
+TEST_ENV+=		LD_LIBRARY_PATH=${WRKSRC}/lib
+REPLACE_PERL+=		common/gnc-test-env.pl
+REPLACE_PERL+=		libgnucash/backend/xml/test/grab-types.pl
+REPLACE_PERL+=		util/elegant-sort.pl
+
+PLIST_SRC=		PLIST
 
 PKG_SYSCONFSUBDIR=	gnucash
-CONF_FILES+=		${PREFIX}/share/examples/gnucash/gnucash/config ${PKG_SYSCONFDIR}/config
-CONF_FILES+=		${PREFIX}/share/examples/gnucash/gnucash/environment ${PKG_SYSCONFDIR}/environment
-INSTALL_MAKE_FLAGS+=	sysconfdir=${PREFIX}/share/examples/gnucash
+CONF_FILES+=		${PREFIX}/share/examples/gnucash/environment ${PKG_SYSCONFDIR}/environment
+INSTALLATION_DIRS=	share/examples/gnucash
+
+.include "../../mk/bsd.prefs.mk"
+
+post-install:
+	${MV} ${DESTDIR}${PREFIX}/etc/gnucash/environment ${DESTDIR}${PREFIX}/share/examples/gnucash/environment
 
 .include "options.mk"
 
-BUILDLINK_API_DEPENDS.glib2+=	glib2>=2.28.0
+.include "../../devel/cmake/build.mk"
+BUILDLINK_API_DEPENDS.glib2+=	glib2>=2.56.1
 .include "../../devel/glib2/schemas.mk"
 .include "../../devel/glib2/buildlink3.mk"
+BUILDLINK_API_DEPENDS.boost-headers+=   boost-headers>=1.67
+.include "../../devel/boost-headers/buildlink3.mk"
+.include "../../devel/boost-libs/buildlink3.mk"
+.include "../../devel/gettext-tools/msgfmt-desktop.mk"
+BUILDLINK_API_DEPENDS.googletest+=	googletest>=1.8.0
+.include "../../devel/googletest/buildlink3.mk"
+.include "../../devel/swig4/buildlink3.mk"
 .include "../../graphics/hicolor-icon-theme/buildlink3.mk"
 .include "../../graphics/gdk-pixbuf2/buildlink3.mk"
-.include "../../graphics/libgnomecanvas/buildlink3.mk"
-.include "../../lang/guile20/buildlink3.mk"
-.include "../../lang/python/application.mk"
-.include "../../lang/python/extension.mk"
-.include "../../misc/goffice0.8/buildlink3.mk"
-BUILDLINK_API_DEPENDS.gnome-keyring+=	gnome-keyring>=0.6
-.include "../../security/gnome-keyring/buildlink3.mk"
+.include "../../lang/guile30/buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
+.include "../../textproc/icu/buildlink3.mk"
+BUILDLINK_API_DEPENDS.libxml2+=	libxml2>=2.9.4
 .include "../../textproc/libxml2/buildlink3.mk"
 .include "../../textproc/libxslt/buildlink3.mk"
-.include "../../www/webkit24-gtk/buildlink3.mk"
-.include "../../x11/gtk2/buildlink3.mk"
+.include "../../www/webkit-gtk41/buildlink3.mk"
+BUILDLINK_API_DEPENDS.gtk3+=	gtk3+>=3.22.30
+.include "../../x11/gtk3/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

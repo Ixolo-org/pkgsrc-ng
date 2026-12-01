@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.9 2016/07/24 19:27:38 wiz Exp $
+$NetBSD: distinfo,v 1.16 2023/05/04 08:04:11 adam Exp $
 
-SHA1 (requests-toolbelt-0.7.0.tar.gz) = 0475e4519c4a99ec015ba14cd9b0723df82052f0
-RMD160 (requests-toolbelt-0.7.0.tar.gz) = 3579d5c730e158e0f9f4233ac48f5e8f807d84da
-SHA512 (requests-toolbelt-0.7.0.tar.gz) = 77f11d12643d7cacf0c5dab5c5490359fc6f11c038d56d6ae27939394c5788622edb230d38d2202192eec6a7b1229feeb5669cd6a33c78f6891699d017e8205e
-Size (requests-toolbelt-0.7.0.tar.gz) = 194062 bytes
+BLAKE2s (requests-toolbelt-1.0.0.tar.gz) = 14097492224f38b47744a8ccc385d17c01d843f8a1735042730f0676c5a08283
+SHA512 (requests-toolbelt-1.0.0.tar.gz) = 3ae130789bbe02c6dddec75c6e144a7b0810e5aa6b372d39c8e3430da8ae2a5d9d61fd1f9092b5a565f7806ce8f3af796fdfbc62dab3ba10e015f7185096e299
+Size (requests-toolbelt-1.0.0.tar.gz) = 206888 bytes

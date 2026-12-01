@@ -1,20 +1,23 @@
-# $NetBSD: Makefile,v 1.68 2016/03/05 11:27:46 jperkin Exp $
+# $NetBSD: Makefile,v 1.74 2024/12/22 12:57:17 nia Exp $
 
 DISTNAME=	pwlib-v1_8_3-src
 PKGNAME=	pwlib-1.8.3
-PKGREVISION=	12
+PKGREVISION=	14
 CATEGORIES=	devel
 MASTER_SITES+=	http://www.voxgratia.org/releases/
 EXTRACT_SUFX=	-tar.gz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://sourceforge.net/projects/openh323/
+HOMEPAGE=	https://sourceforge.net/projects/openh323/
 COMMENT=	Portable Windows Library
 # note: obsoleted by devel/ptlib
 
 # Very fundamentally 32-bit only; fixing it would require a complete
 # incompatible rework. That rework is (or is subsumed by) "ptlib".
 NOT_FOR_PLATFORM+=	${LP64PLATFORMS}
+
+# Depends on deprecated std::auto_ptr, etc
+FORCE_CXX_STD+=		gnu++03
 
 PKG_DESTDIR_SUPPORT=	destdir
 
@@ -32,13 +35,13 @@ MAKE_ENV+=		PWLIBDIR=${WRKSRC:Q} CC=${CC:Q} CPLUS=${CXX:Q}
 
 SUBST_CLASSES+=		paths
 SUBST_FILES.paths=	make/unix.mak make/lib.mak make/common.mak make/pwlib.mak
-SUBST_SED.paths+=	-e 's,@PREFIX@,${PREFIX},g'
-SUBST_SED.paths+=	-e 's,@LIBTOOL@,${LIBTOOL},g'
+SUBST_VARS.paths=	PREFIX
+SUBST_VARS.paths+=	LIBTOOL
 SUBST_SED.paths+=	-e 's,@BSD_INSTALL_LIB@,${INSTALL_LIB},g'
 SUBST_SED.paths+=	-e 's,@BSD_INSTALL_PROGRAM@,${INSTALL_PROGRAM},g'
 SUBST_SED.paths+=	-e 's,@PTHREAD_FLAGS@,${PTHREAD_LDFLAGS} ${PTHREAD_LIBS},g'
-SUBST_SED.paths+=	-e 's,@LIBOSSAUDIO@,${LIBOSSAUDIO},g'
-SUBST_STAGE.paths=	post-patch
+SUBST_VARS.paths+=	LIBOSSAUDIO
+SUBST_STAGE.paths=	pre-configure
 
 post-extract:
 	mkdir ${WRKSRC}/share

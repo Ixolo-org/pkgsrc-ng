@@ -1,22 +1,21 @@
-# $NetBSD: Makefile,v 1.37 2015/08/18 07:31:00 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.50 2025/06/10 11:19:44 wiz Exp $
 
-DISTNAME=		latestCDK
-PKGNAME=		cdk-4.9.9
-PKGREVISION=		5
+DISTNAME=		cdk-5.0-20250116
+PKGNAME=		${DISTNAME:S/5.0-/5.0./}
 CATEGORIES=		devel
-MASTER_SITES=		http://www.vexus.ca/release/
+MASTER_SITES=		https://invisible-island.net/archives/cdk/ \
+			https://invisible-mirror.net/archives/cdk/
 EXTRACT_SUFX=		.tgz
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.vexus.ca/products/CDK/
+HOMEPAGE=		https://invisible-island.net/cdk/
 COMMENT=		Curses Development Kit
+LICENSE=		x11
 
-WRKSRC=			${WRKDIR}/${PKGNAME_NOREV}
-USE_NCURSES=		yes # uses ncurses internals
-USE_LIBTOOL=		yes
+WRKSRC=			${WRKDIR}/${DISTNAME}
 GNU_CONFIGURE=		yes
-USE_TOOLS+=		autoconf213
+USE_LIBTOOL=		yes
+USE_TOOLS+=		pkg-config
 
 BUILD_TARGET=		default
 
@@ -24,8 +23,8 @@ INSTALL_MAKE_FLAGS+=	INSTALL_DIR=${DESTDIR}${PREFIX} \
 			MAN_DIR=${DESTDIR}${PREFIX}/${PKGMANDIR}/man3
 INSTALLATION_DIRS=	share/examples/cdk
 
-pre-configure:
-	cd ${WRKSRC}; autoconf
+# put Cdk's include-directory at the front to avoid conflict with menu.h
+CFLAGS+=		-I./include
 
 post-install:
 	for file in ${WRKSRC}/examples/*.c ${WRKSRC}/examples/Makefile; do \

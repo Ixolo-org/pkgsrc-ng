@@ -1,17 +1,11 @@
-$NetBSD: distinfo,v 1.19 2015/11/26 16:36:00 jperkin Exp $
+$NetBSD: distinfo,v 1.34 2022/03/04 08:50:46 nia Exp $
 
-SHA1 (Unreal3.2.10.5.tar.gz) = 3a8823e79c8c89ac8339e105c6c0b6a2a76f6097
-RMD160 (Unreal3.2.10.5.tar.gz) = 4acf7edbadeca5679a22a09d16e08873f1e61e8b
-SHA512 (Unreal3.2.10.5.tar.gz) = 98c71a958f3b620ff4c9d83279c508e13bdd76cc9d191ac021c4ef57eaf6a549345c0b2c1f8c550f29c2d79f8f257a176ae73e73dcbab839715462aa4b80565e
-Size (Unreal3.2.10.5.tar.gz) = 3538121 bytes
-SHA1 (patch-ab) = 3c36478f05d9acffa0c0b51ca0c4a4d313252687
-SHA1 (patch-ac) = f0d882e6caae52527f6ad9cc2bb5657d0288d852
-SHA1 (patch-ae) = 0a3a072871295f5108d439770609e8e4c4036d7b
-SHA1 (patch-af) = a00efce16f294aa1675cc8cc4fb5b5ada3c7146e
-SHA1 (patch-src_modules_m__cycle.c) = 05944483d7b7584e03f883bd3dcd30fdaec0526f
-SHA1 (patch-src_modules_m__rping.c) = 799e8d26b4916fdf7a251bae49da594fc19f8612
-SHA1 (patch-src_modules_m__svsjoin.c) = 6af54f4e141674d8a207213a0de28289cbbe8ba1
-SHA1 (patch-src_modules_m__svspart.c) = 898ef5c57238071aa796fef4226e70156b0d29ff
-SHA1 (patch-src_modules_m__svssilence.c) = 5e3bb9eae6557196069fba081828d90e107226e2
-SHA1 (patch-src_modules_m__svswatch.c) = 2be4f2218edd263ccdef4f8fd8c6f5c06d78166f
-SHA1 (patch-src_modules_m__vhost.c) = 080b1c827e575d7fbdab760b05bfdd10b9413b88
+BLAKE2s (unrealircd-5.2.4.tar.gz) = 379e3bf11e3e246dc2326dc0d14d7c1775805b0d69197ecce5ef5283fb012853
+SHA512 (unrealircd-5.2.4.tar.gz) = b6784d011bc56b0b8253d61fb1edddb2133e791e9ce4ae978f90059563d11f3f7b3ebca1cf13765b4077ebc39f0699e101bdfc71cbb0c5cf51d508c5a5fdacb3
+Size (unrealircd-5.2.4.tar.gz) = 7201203 bytes
+SHA1 (patch-include_h.h) = 3fa85b08f1d9e317a45cb8f54a61e0560617e72d
+SHA1 (patch-src_modules_Makefile.in) = e8e9f9a33f11a4f511b00dbf8bc0d31d5d3629eb
+SHA1 (patch-src_modules_chanmodes_Makefile.in) = 1e9b14a406d429c871fcd6be5c43a19c3c28b2b3
+SHA1 (patch-src_modules_extbans_Makefile.in) = 17b8213cbe5f073ee68e7b23517524eb73bffc1b
+SHA1 (patch-src_modules_snomasks_Makefile.in) = 40eafdfff7a95436a35bf161253b5c19637852d0
+SHA1 (patch-src_modules_usermodes_Makefile.in) = 4dd2b70ff20a94413fd2127f5f3b5d862fa34066

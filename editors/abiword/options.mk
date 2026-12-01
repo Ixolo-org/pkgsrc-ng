@@ -1,4 +1,4 @@
-# $NetBSD: options.mk,v 1.2 2016/02/12 23:42:15 jperkin Exp $
+# $NetBSD: options.mk,v 1.5 2025/12/07 10:44:54 wiz Exp $
 
 PKG_OPTIONS_VAR=		PKG_OPTIONS.abiword
 PKG_SUPPORTED_OPTIONS=		debug
@@ -11,7 +11,7 @@ PKG_SUPPORTED_OPTIONS=		debug
 .if !empty(PKG_OPTIONS:Mdebug)
 CC+=			-ggdb
 CXX+=			-ggdb
-CONFIGURE_ARGS+=        --enable-debug
+CONFIGURE_ARGS+=	--enable-debug
 INSTALL_UNSTRIPPED=	yes
 CFLAGS+=		-O0
 .endif

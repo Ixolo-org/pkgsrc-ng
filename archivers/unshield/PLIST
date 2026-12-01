@@ -1,6 +1,10 @@
-@comment $NetBSD: PLIST,v 1.2 2008/05/14 11:56:26 jmcneill Exp $
+@comment $NetBSD: PLIST,v 1.6 2025/04/03 16:22:13 adam Exp $
 bin/unshield
 include/libunshield.h
-lib/libunshield.la
+lib/cmake/unshield/unshieldConfig-noconfig.cmake
+lib/cmake/unshield/unshieldConfig.cmake
+lib/libunshield.so
+lib/libunshield.so.${PKGVERSION}
+lib/libunshield.so.1
 lib/pkgconfig/libunshield.pc
 man/man1/unshield.1

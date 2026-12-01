@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.9 2016/08/07 10:32:06 markd Exp $
+# $NetBSD: Makefile,v 1.21 2026/03/29 10:45:56 markd Exp $
 
 DISTNAME=	graphics.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-1.0t
-TEXLIVE_REV=	41688
+PKGNAME=	tex-${DISTNAME:S/./-/}-2026
+TEXLIVE_REV=	78282
 
 MAINTAINER=	minskim@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/latex-graphics
+HOMEPAGE=	https://ctan.org/pkg/latex-graphics
 COMMENT=	Documentation for tex-graphics
 LICENSE=	lppl-1.3c
 

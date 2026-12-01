@@ -1,16 +1,17 @@
-# $NetBSD: Makefile,v 1.18 2016/09/15 12:58:30 mef Exp $
+# $NetBSD: Makefile,v 1.31 2026/07/16 19:02:10 wiz Exp $
 
-DISTNAME=	Data-Dump-Streamer-2.40
+DISTNAME=	Data-Dump-Streamer-2.42
 PKGNAME=	p5-${DISTNAME}
+PKGREVISION=	4
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Data/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Data-Dump-Streamer/
+HOMEPAGE=	https://metacpan.org/release/Data-Dump-Streamer
 COMMENT=	Perl 5 module to serialize a data structure as Perl
 LICENSE=	${PERL5_LICENSE}
 
-BUILD_DEPENDS+=	p5-ExtUtils-Depends-[0-9]*:../../devel/p5-ExtUtils-Depends
+TOOL_DEPENDS+=	p5-ExtUtils-Depends-[0-9]*:../../devel/p5-ExtUtils-Depends
 DEPENDS+=	p5-Algorithm-Diff-[0-9]*:../../devel/p5-Algorithm-Diff
 DEPENDS+=	p5-PadWalker>=0.99:../../devel/p5-PadWalker
 DEPENDS+=	p5-B-Utils-[0-9]*:../../devel/p5-B-Utils

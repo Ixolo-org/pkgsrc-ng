@@ -1,18 +1,18 @@
-# $NetBSD: Makefile,v 1.46 2016/08/03 10:23:03 adam Exp $
+# $NetBSD: Makefile,v 1.74 2026/09/02 19:03:12 wiz Exp $
 #
 
 .include "../../lang/kaffe/Makefile.common"
 
-PKGNAME=    	${DISTNAME:S/kaffe/kaffe-x11/}
-PKGREVISION=	30
+PKGNAME=	${DISTNAME:S/kaffe/kaffe-x11/}
+PKGREVISION=	57
 
-COMMENT+=   (AWT support through X11)
+COMMENT+=	(AWT support through X11)
 
-CONFIGURE_ARGS+=  --with-kaffe-x-awt
-CONFIGURE_ARGS+=  --enable-gtk-peer
-CONFIGURE_ARGS+=  --with-x
-CONFIGURE_ARGS+=  --without-esd
-CONFIGURE_ARGS+=  --disable-esdtest
+CONFIGURE_ARGS+=	--with-kaffe-x-awt
+CONFIGURE_ARGS+=	--enable-gtk-peer
+CONFIGURE_ARGS+=	--with-x
+CONFIGURE_ARGS+=	--without-esd
+CONFIGURE_ARGS+=	--disable-esdtest
 
 USE_TOOLS+=	pkg-config
 

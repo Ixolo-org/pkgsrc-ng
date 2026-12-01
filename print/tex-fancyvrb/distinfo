@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/04 01:02:07 agc Exp $
+$NetBSD: distinfo,v 1.16 2026/03/29 03:23:07 markd Exp $
 
-SHA1 (tex-fancyvrb-18492/fancyvrb.tar.xz) = b2d4fe46894f04c9327a3ae7526f8040c2f46c01
-RMD160 (tex-fancyvrb-18492/fancyvrb.tar.xz) = 04e0080c378f957f6f4065d7c711bb57a681acdc
-SHA512 (tex-fancyvrb-18492/fancyvrb.tar.xz) = 90e52117a4fd79c9e268888dc2d237ed06679820b66f8dc29b17f6be3b13e02dd48a801325e12e04333fc3fc02a45bc3d387dacf307d788b8d1d62f6517fea36
-Size (tex-fancyvrb-18492/fancyvrb.tar.xz) = 12160 bytes
+BLAKE2s (fancyvrb.r77682.tar.xz) = 594b16053d0e01f994b21a68fee22dc21a16d0051c1bec2607b32184a9e583be
+SHA512 (fancyvrb.r77682.tar.xz) = 1617e1de0770e68045266d5dbb543daf85ae9c41e4b7196e9581d17497ea0582cfc7e0e90d4852d81322db01c5c7e5fefc900cd6291883f4f1411a9034e29b3a
+Size (fancyvrb.r77682.tar.xz) = 11908 bytes

@@ -1,7 +1,8 @@
-# $NetBSD: Makefile,v 1.3 2016/06/08 17:43:44 wiz Exp $
+# $NetBSD: Makefile,v 1.12 2025/04/14 20:28:02 adam Exp $
 
-DISTNAME=	Routes-2.2
+DISTNAME=	Routes-2.5.1
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
+PKGREVISION=	2
 CATEGORIES=	www python
 MASTER_SITES=	${MASTER_SITE_PYPI:=R/Routes/}
 
@@ -10,9 +11,18 @@ HOMEPAGE=	https://pypi.python.org/pypi/Routes
 COMMENT=	Python re-implementation of the Rails routes system for mapping URLs
 LICENSE=	mit
 
-DEPENDS+=	${PYPKGPREFIX}-repoze.lru-[0-9]*:../../devel/py-repoze.lru
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+DEPENDS+=	${PYPKGPREFIX}-repoze.lru>=0.3:../../devel/py-repoze.lru
+DEPENDS+=	${PYPKGPREFIX}-six-[0-9]*:../../lang/py-six
+# middleware
+DEPENDS+=	${PYPKGPREFIX}-WebOb-[0-9]*:../../www/py-WebOb
+TEST_DEPENDS+=	${PYPKGPREFIX}-coverage-[0-9]*:../../devel/py-coverage
+TEST_DEPENDS+=	${PYPKGPREFIX}-nose-[0-9]*:../../devel/py-nose
+TEST_DEPENDS+=	${PYPKGPREFIX}-WebTest-[0-9]*:../../www/py-WebTest
 
 USE_LANGUAGES=	# none
 
-.include "../../lang/python/egg.mk"
+WHEEL_NAME=	${DISTNAME:tl}
+
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

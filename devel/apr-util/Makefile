@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.44 2016/04/11 19:01:46 ryoon Exp $
+# $NetBSD: Makefile,v 1.79 2026/08/06 20:02:00 wiz Exp $
 
-DISTNAME=	apr-util-1.5.4
-PKGREVISION=	5
+DISTNAME=	apr-util-1.6.4
 CATEGORIES=	devel
 MASTER_SITES=	${MASTER_SITE_APACHE:=apr/}
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://apr.apache.org/
+HOMEPAGE=	https://apr.apache.org/
 COMMENT=	Apache Portable Runtime utilities
 LICENSE=	apache-2.0
 
@@ -21,13 +20,23 @@ CONFIGURE_ARGS+=	--without-odbc
 CONFIGURE_ARGS+=	--without-sqlite2
 PKGCONFIG_OVERRIDE+=	apr-util.pc.in
 
+# Too many differences between configure test and actual usage.
+CONFIGURE_ENV.SunOS+=	apu_cv_memset_s=no
+
 # just a list of exported symbols for a library that also starts with shebang
 CHECK_INTERPRETER_SKIP=	lib/aprutil.exp
 
 MAKE_ENV+=	WRAPPER_DIR=${WRAPPER_DIR}
 
+# test status as of 1.6.4:
+# Failed Tests   		Total	Fail	Failed %
+# ===================================================
+# testxlate      		    7	   1	 14.29%
+
 .include "../../mk/bsd.prefs.mk"
 .include "options.mk"
+
+TEST_TARGET=	test
 
 .include "../../converters/libiconv/buildlink3.mk"
 BUILDLINK_API_DEPENDS.apr+=	apr>=1.5.0

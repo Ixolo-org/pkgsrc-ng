@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2015/11/04 03:29:09 agc Exp $
+$NetBSD: distinfo,v 1.11 2026/07/08 07:28:01 wiz Exp $
 
-SHA1 (xlsfonts-1.0.5.tar.bz2) = 4631ad287cecd4c8c3301fc10f6001d00d2e06ef
-RMD160 (xlsfonts-1.0.5.tar.bz2) = b5bf1da219165a900d84f811112b0d12c5c88b91
-SHA512 (xlsfonts-1.0.5.tar.bz2) = e20f9efa0fa33980486671abd4ef59a82fd3df033d9c1b24db8c5b2b27ada93f03dba1e3ad586a35f3b7893bef5e8f14186f1914ab3507862cce4e104199a490
-Size (xlsfonts-1.0.5.tar.bz2) = 131072 bytes
+BLAKE2s (xlsfonts-1.0.9.tar.xz) = 8529a5b747e1044a8398a08b3fcb23624ab880df0084e73eb40abb1adac013e1
+SHA512 (xlsfonts-1.0.9.tar.xz) = c08d8ad107eabcd8ffc2653de172b2b3192c3823890e95feb226c5689335b8cb3d8d3a78168f62f07b7f84bf55b1cf8e2230df2fed1c414a56f36cfa150224b1
+Size (xlsfonts-1.0.9.tar.xz) = 136520 bytes

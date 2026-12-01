@@ -1,18 +1,18 @@
-# $NetBSD: Makefile,v 1.36 2011/04/03 13:43:18 obache Exp $
+# $NetBSD: Makefile,v 1.39 2025/01/27 18:59:09 rillig Exp $
 
 DISTNAME=	xservers-3.3.6.5
-PKGREVISION=	2
+PKGREVISION=	3
 CATEGORIES=	x11
 MASTER_SITES=	${MASTER_SITE_LOCAL}
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.xfree86.org/
+HOMEPAGE=	https://www.xfree86.org/
 COMMENT=	Old X11 servers for use under XFree86 4.x
 
-ONLY_FOR_PLATFORM=	NetBSD-*-i386
+NO_SRC_ON_FTP=		Already in MASTER_SITE_LOCAL.
 
-NO_SRC_ON_FTP=	Already in MASTER_SITE_LOCAL.
+ONLY_FOR_PLATFORM=	NetBSD-*-i386
 
 PKG_DESTDIR_SUPPORT=	destdir
 

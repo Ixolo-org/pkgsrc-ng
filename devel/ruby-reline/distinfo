@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2026/01/17 16:38:30 taca Exp $
+
+BLAKE2s (reline-0.6.3.gem) = 7a1795d9f1a8f3bcf3b21a6ddd36d1172931d8be546951e457867a295f407385
+SHA512 (reline-0.6.3.gem) = 7906c6ff282623036d1419657908e08de35d37116a3f7c81777016369289f7fd2c1c74ae105d3fce4a7aa163a8baac277422f69768dfe2991ccdbd8f5bfff22a
+Size (reline-0.6.3.gem) = 51712 bytes

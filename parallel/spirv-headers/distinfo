@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.15 2026/07/29 13:55:32 kikadf Exp $
+
+BLAKE2s (SPIRV-Headers-1.4.357.0.tar.gz) = 097ad9f5fad5a018e3dba9acfd22b683b495c1d5b9b5dfe84436e1385dfa4690
+SHA512 (SPIRV-Headers-1.4.357.0.tar.gz) = 54ef13eb8375dd3f1b4f30814c83fa5c994f4a73a446ceb6741d244fcffa1571b9d61fedc9c68974f65240adae14ec9b91a04575c78ab1c97442e28439ac71b5
+Size (SPIRV-Headers-1.4.357.0.tar.gz) = 571830 bytes

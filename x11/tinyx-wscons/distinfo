@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2025/07/28 09:36:28 nat Exp $
+
+BLAKE2s (tinyx-wscons-0.8.zip) = 947976b951f331e092ee66d7696c3c6ef523e8861bda7ba3b1f38d14cf7c588e
+SHA512 (tinyx-wscons-0.8.zip) = 7939b2c25585cddf5d74ece6822bef11123cd2829d9fbccb1dd40456c44c0fa9869d10b52948cbcdb1c7da3ebdf7a9b454e8c3b3f97f3a89e3bd15170d67bdc5
+Size (tinyx-wscons-0.8.zip) = 1093632 bytes

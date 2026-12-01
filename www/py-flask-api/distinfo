@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2024/01/20 10:14:48 adam Exp $
+
+BLAKE2s (Flask-API-3.1.tar.gz) = c25b206b7abf778000866f5715d30c3957fdf3379b8c6d6453979a53361dccf3
+SHA512 (Flask-API-3.1.tar.gz) = b949f5baeaa2ad0399becfc2015629d468fbacd4f8a594e6d99440fb35d10e8b780a3721b4644e3cc01d381403d5d3d18ab40f9d35a6f5fedfe40e8e5e9dbc69
+Size (Flask-API-3.1.tar.gz) = 127635 bytes

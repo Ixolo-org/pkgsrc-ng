@@ -1,17 +1,22 @@
-# $NetBSD: Makefile,v 1.2 2016/06/08 17:43:33 wiz Exp $
+# $NetBSD: Makefile,v 1.24 2025/08/12 11:30:21 adam Exp $
 
-DISTNAME=	pygraphviz-1.3.1
-PKGNAME=	${PYPKGPREFIX}-${DISTNAME:S/py//}
-CATEGORIES=	graphics
-MASTER_SITES=	${MASTER_SITE_PYPI:=p/pygraphviz/}
+DISTNAME=	graphviz-0.21
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
+CATEGORIES=	graphics python
+MASTER_SITES=	${MASTER_SITE_PYPI:=g/graphviz/}
 
-MAINTAINER=	helgoman@users.sourceforge.net
-HOMEPAGE=	http://networkx.lanl.gov/pygraphviz/index.html
-COMMENT=	Python interface to the Graphviz package
-LICENSE=	original-bsd
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://github.com/xflr6/graphviz
+COMMENT=	Create and render graph descriptions in DOT language
+LICENSE=	mit
 
-USE_TOOLS+=	pkg-config
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+DEPENDS+=	graphviz-[0-9]*:../../graphics/graphviz
+TEST_DEPENDS+=	${PYPKGPREFIX}-coverage-[0-9]*:../../devel/py-coverage
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-cov-[0-9]*:../../devel/py-test-cov
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-mock>=3:../../devel/py-test-mock
 
-.include "../../graphics/graphviz/buildlink3.mk"
-.include "../../lang/python/egg.mk"
+USE_LANGUAGES=	# none
+
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,40 +1,56 @@
-# $NetBSD: Makefile,v 1.3 2016/07/09 13:03:49 wiz Exp $
+# $NetBSD: Makefile,v 1.38 2026/09/02 19:02:23 wiz Exp $
 
-DISTNAME=	teeworlds-0.6.3-src
+DISTNAME=	teeworlds-0.7.5-src
 PKGNAME=	${DISTNAME:S/-src//}
+PKGREVISION=	17
 CATEGORIES=	games
-MASTER_SITES=	http://downloads.teeworlds.com/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=teeworlds/}
+GITHUB_RELEASE=	${PKGVERSION_NOREV}
 
-MAINTAINER=	fstd.lkml@gmail.com
-HOMEPAGE=	http://www.teeworlds.com/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://www.teeworlds.com/
 COMMENT=	Fast-paced retro multiplayer shooter
 LICENSE=	zlib AND 2-clause-bsd AND modified-bsd AND cc-by-sa-v3.0
 
 USE_LANGUAGES=	c c++
+USE_CMAKE=	yes
+USE_TOOLS+=	pkg-config
 
-BUILD_DEPENDS+= bam>=0.4.0:../../devel/bam
+CMAKE_CONFIGURE_ARGS+=	-Wno-dev
+CMAKE_CONFIGURE_ARGS+=  -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 
-AUTO_MKDIRS=	yes
+TOOL_DEPENDS+=	icoutils-[0-9]*:../../graphics/icoutils
 
-CPIO=	cpio
+LDFLAGS.SunOS+=	-lsocket -lnsl
 
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # hardcoded to 2.7 in a patch
+# error: 'for' loop initial declarations are only allowed in C99 mode
+FORCE_C_STD=		gnu99
 
-do-configure:
-	set -e; cd ${WRKSRC}; bam config
+# Fails with C++14 default language
+FORCE_CXX_STD=		gnu++03
 
-do-build:
-	set -e; cd ${WRKSRC}; bam server_release client_release
+INSTALLATION_DIRS+=	share/appdata
+INSTALLATION_DIRS+=	share/applications
+INSTALLATION_DIRS+=	share/pixmaps
 
-do-install:
-	${INSTALL_GAME} ${WRKSRC}/teeworlds ${DESTDIR}${PREFIX}/bin/teeworlds
-	${INSTALL_GAME} ${WRKSRC}/teeworlds_srv ${DESTDIR}${PREFIX}/bin/teeworlds_srv
-	cd ${WRKSRC} && ${FIND} data | \
-		${CPIO} -p ${DESTDIR}${PREFIX}/share/teeworlds
-	cd ${DESTDIR}${PREFIX} && \
-	${FIND} share/teeworlds -type f -print >${WRKDIR}/PLIST
+PYTHON_FOR_BUILD_ONLY=	tool
 
-.include "../../devel/SDL/buildlink3.mk"
-.include "../../lang/python/application.mk"
+post-build:
+	${PREFIX}/bin/icotool -x -i 1 ${WRKSRC}/other/icons/teeworlds.ico -o ${WRKDIR}/teeworlds.png
+
+post-install:
+	${INSTALL_DATA} ${WRKSRC}/other/teeworlds.desktop ${DESTDIR}${PREFIX}/share/applications
+	${INSTALL_DATA} ${WRKSRC}/other/teeworlds.appdata.xml ${DESTDIR}${PREFIX}/share/appdata
+	${INSTALL_DATA} ${WRKDIR}/teeworlds.png ${DESTDIR}${PREFIX}/share/pixmaps
+
+.include "../../audio/wavpack/buildlink3.mk"
+.include "../../devel/SDL2/buildlink3.mk"
+.include "../../devel/zlib/buildlink3.mk"
 .include "../../graphics/freetype2/buildlink3.mk"
+.include "../../graphics/glu/buildlink3.mk"
+.include "../../graphics/hicolor-icon-theme/buildlink3.mk"
+.include "../../lang/python/tool.mk"
+.include "../../security/openssl/buildlink3.mk"
+.include "../../sysutils/desktop-file-utils/buildlink3.mk"
+.include "../../mk/pthread.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

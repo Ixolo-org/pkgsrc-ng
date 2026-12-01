@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.35 2016/08/07 09:09:39 markd Exp $
+# $NetBSD: Makefile,v 1.51 2026/03/30 08:54:29 markd Exp $
 
 DISTNAME=	musixtex
-PKGNAME=	tex-${DISTNAME}-1.23
-TEXLIVE_REV=	41352
+PKGNAME=	tex-${DISTNAME}-1.41
+TEXLIVE_REV=	77682
 
 MAINTAINER=	dgriffi@cs.csubak.edu
-HOMEPAGE=	http://ctan.org/pkg/musixtex
+HOMEPAGE=	https://ctan.org/pkg/musixtex
 COMMENT=	TeX macros for sophisticated music typesetting
 LICENSE=	gnu-gpl-v2
 
@@ -15,13 +15,7 @@ DEPENDS+=	tex-pdftex-[0-9]*:../../print/tex-pdftex
 
 USE_TOOLS+=	gs:run
 
-SUBST_CLASSES+=		paths
-SUBST_MESSAGE.paths=	Setting paths to commands.
-SUBST_STAGE.paths=	pre-configure
-SUBST_FILES.paths=	bin/musixtex
-SUBST_SED.paths=	-e 's,@LOCALBASE@,${LOCALBASE},g'
-
-REPLACE_TEXLUA=		bin/musixflx bin/musixtex
+REPLACE_TEXLUA=	bin/musixflx bin/musixtex
 
 .include "../../print/texlive/package.mk"
 
@@ -30,6 +24,6 @@ post-extract:
 .for f in musixflx musixtex
 	${MV} ${WRKSRC}/texmf-dist/scripts/musixtex/${f}.lua ${WRKSRC}/bin/${f}
 .endfor
-	cd ${WRKSRC}/texmf-dist && ${RMDIR} -p scripts/musixtex
+	cd ${WRKSRC}/texmf-dist && ${RM} scripts/musixtex/*.bat && ${RMDIR} -p scripts/musixtex
 
 .include "../../mk/bsd.pkg.mk"

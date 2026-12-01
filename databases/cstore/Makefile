@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.13 2016/07/09 06:37:59 wiz Exp $
+# $NetBSD: Makefile,v 1.20 2022/06/28 11:31:17 wiz Exp $
 
 DISTNAME=	cstore0.2
 PKGNAME=	cstore-0.2
-PKGREVISION=	9
+PKGREVISION=	14
 CATEGORIES=	databases
-MASTER_SITES=	http://db.lcs.mit.edu/projects/cstore/ \
-		http://db.csail.mit.edu/data/
+MASTER_SITES=	http://db.lcs.mit.edu/projects/cstore/
+MASTER_SITES+=	http://db.csail.mit.edu/data/
 DISTFILES=	${DISTNAME}${EXTRACT_SUFX} data4.tar.gz D6.data.ros.gz
 
 MAINTAINER=	agc@NetBSD.org
@@ -20,7 +20,7 @@ WRKSRC=			${WRKDIR}/cstore
 REPLACE_PERL=		Build/BSsrcs
 
 SUBST_CLASSES+=		prefix
-SUBST_STAGE.prefix=	post-patch
+SUBST_STAGE.prefix=	pre-configure
 SUBST_FILES.prefix=	Build/makefile.init
 SUBST_SED.prefix=	-e 's|@PREFIX@|'${PREFIX}'|g'
 

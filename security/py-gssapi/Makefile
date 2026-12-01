@@ -1,27 +1,35 @@
-# $NetBSD: Makefile,v 1.3 2016/07/24 19:08:23 wiz Exp $
+# $NetBSD: Makefile,v 1.36 2026/08/31 12:03:25 adam Exp $
 
-DISTNAME=	gssapi-1.2.0
+DISTNAME=	gssapi-1.12.0
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
-CATEGORIES=	security
+CATEGORIES=	security python
 MASTER_SITES=	${MASTER_SITE_PYPI:=g/gssapi/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	https://pypi.python.org/pypi/gssapi
+HOMEPAGE=	https://github.com/pythongssapi/python-gssapi
 COMMENT=	Low-level and high-level wrappers around GSSAPI C libraries
 LICENSE=	modified-bsd
 
-DEPENDS+=	${PYPKGPREFIX}-decorator-[0-9]*:../../devel/py-decorator
-DEPENDS+=	${PYPKGPREFIX}-six-[0-9]*:../../lang/py-six
+TOOL_DEPENDS+=	${PYPKGPREFIX}-cython>=3.2.4:../../devel/py-cython
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+DEPENDS+=	${PYPKGPREFIX}-decorator>=0:../../devel/py-decorator
+# unpackaged: k5test
+TEST_DEPENDS+=	${PYPKGPREFIX}-parameterized>=0:../../devel/py-parameterized
 
-AUTO_MKDIRS=	yes
+PYTHON_VERSIONS_INCOMPATIBLE=	310 311
 
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # as of 1.2.0, self tests don't run
+.include "../../mk/bsd.prefs.mk"
 
-.include "../../lang/python/distutils.mk"
+PLIST_VARS+=	mitkrb posix
 
-.if ${PYVERSSUFFIX} == "2.7"
-DEPENDS+=	${PYPKGPREFIX}-enum34-[0-9]*:../../devel/py-enum34
+# On Darwin, py-gssapi uses -framework GSS
+.if ${OPSYS} != "Darwin"
+PLIST.posix=	yes
+.  include "../../mk/krb5.buildlink3.mk"
+.  if ${KRB5_TYPE} == "mit-krb5"
+PLIST.mitkrb=	yes
+.  endif
 .endif
 
-.include "../../mk/krb5.buildlink3.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

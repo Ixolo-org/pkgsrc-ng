@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2026/05/21 20:03:32 mef Exp $
+
+BLAKE2s (R/proxy_0.4-29.tar.gz) = bbe7ad6f279d07e1bf89eeec059d28c23d39b29976d150de84b654a321ba114b
+SHA512 (R/proxy_0.4-29.tar.gz) = 51496ac2b4551bbca49c0c53b8ab955ff99f8e977addbf7bacc0ec3bf01fa0d1f39053ad516c70b8de8b710f00c3f32f6d5db6546a39fef180259deb32251cbf
+Size (R/proxy_0.4-29.tar.gz) = 71437 bytes

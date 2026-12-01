@@ -1,25 +1,24 @@
-# $NetBSD: Makefile,v 1.2 2016/05/13 15:53:02 adam Exp $
+# $NetBSD: Makefile,v 1.27 2026/06/28 15:41:45 wiz Exp $
 
-DISTNAME=	django-filer-1.2.0
-PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
+DISTNAME=	django_filer-3.4.4
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME:S/_/-/}
 CATEGORIES=	www python
-MASTER_SITES=	${MASTER_SITE_GITHUB:=divio/}
+MASTER_SITES=	${MASTER_SITE_PYPI:=d/django-filer/}
 
 MAINTAINER=	adam@NetBSD.org
-HOMEPAGE=	https://github.com/divio/django-filer/
+HOMEPAGE=	https://github.com/divio/django-filer
 COMMENT=	File management application for Django
 LICENSE=	modified-bsd
 
-GITHUB_PROJECT=	django-filer
-GITHUB_TAG=	${PKGVERSION_NOREV}
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+DEPENDS+=	${PYPKGPREFIX}-django>=3.2:../../www/py-django
+DEPENDS+=	${PYPKGPREFIX}-django-polymorphic>=2.0:../../www/py-django-polymorphic
+DEPENDS+=	${PYPKGPREFIX}-easy-thumbnails>=2.0:../../www/py-easy-thumbnails
+DEPENDS+=	${PYPKGPREFIX}-svglib>=1.5.1:../../graphics/py-svglib
 
-DEPENDS+=	${PYPKGPREFIX}-Pillow-[0-9]*:../../graphics/py-Pillow
-DEPENDS+=	${PYPKGPREFIX}-django-[0-9]*:../../www/py-django
-DEPENDS+=	${PYPKGPREFIX}-django-easy-thumbnails-[0-9]*:../../www/py-django-easy-thumbnails
-DEPENDS+=	${PYPKGPREFIX}-django-mptt-[0-9]*:../../www/py-django-mptt
-DEPENDS+=	${PYPKGPREFIX}-django-polymorphic-[0-9]*:../../www/py-django-polymorphic
+USE_LANGUAGES=	# none
 
-USE_LANGUAGES=		# none
+PYTHON_VERSIONS_INCOMPATIBLE=	310 311
 
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

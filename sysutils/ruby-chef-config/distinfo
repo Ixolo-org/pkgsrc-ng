@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2015/12/13 15:16:35 taca Exp $
+$NetBSD: distinfo,v 1.23 2023/04/30 15:29:05 taca Exp $
 
-SHA1 (chef-config-12.5.1.gem) = c1836c2243a98f3aa18c247d446d5e998bd2ef62
-RMD160 (chef-config-12.5.1.gem) = 0e2c85458ab3689f600a7404552a38b1f64be428
-SHA512 (chef-config-12.5.1.gem) = 9815979e5fc5efdf273dfecb4db4da955f748b1ff44adaa36ebc4c9475e10fec33e854774dc472ae52c07d9477c0eb284c2c54d237dd3fce10a074792031937e
-Size (chef-config-12.5.1.gem) = 35840 bytes
+BLAKE2s (chef-config-18.2.7.gem) = 29ad15569d6015b52a181b40de0fd3240a981a6d3e429228705c286e9cf3538a
+SHA512 (chef-config-18.2.7.gem) = 7caf9af19f0a7fc31c74d930b3ef61fcd9b4baab8e944d8ff257059e3e39440c1cda49d113423c57c6ae4bafcf3ef6b70f765e1fd07a641a5df42462d8bb5549
+Size (chef-config-18.2.7.gem) = 52736 bytes

@@ -1,19 +1,17 @@
-# $NetBSD: Makefile,v 1.23 2014/12/16 23:37:48 dholland Exp $
-#
+# $NetBSD: Makefile,v 1.27 2023/07/03 13:11:47 wiz Exp $
 
 DISTNAME=	xpdf-chinese-simplified-2011-sep-02
 PKGNAME=	xpdf-chinese-simplified-20110902
 PKGREVISION=	1
 CATEGORIES=	print
-MASTER_SITES=	ftp://ftp.foolabs.com/pub/xpdf/ \
-		http://gd.tuwien.ac.at/publishing/xpdf/
+#MASTER_SITES=	https://dl.xpdfreader.com/xpdf-chinese-simplified.tar.gz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.foolabs.com/xpdf/
+HOMEPAGE=	https://www.xpdfreader.com/
 COMMENT=	Xpdf support files for Chinese (Simplified)
 LICENSE=	gnu-gpl-v2 OR gnu-gpl-v3
 
-DEPENDS+=	xpdf>=2.02:../../print/xpdf
+DEPENDS+=	xpdf>=2.02<4:../../print/xpdf
 
 WRKSRC=		${WRKDIR}/xpdf-chinese-simplified
 NO_CONFIGURE=	yes

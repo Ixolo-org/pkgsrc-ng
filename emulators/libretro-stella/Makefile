@@ -1,24 +1,20 @@
-# $NetBSD: Makefile,v 1.1 2015/02/05 22:38:59 jmcneill Exp $
+# $NetBSD: Makefile,v 1.9 2022/05/15 18:36:18 nia Exp $
 
-DISTNAME=	stella-libretro-20150205
-PKGNAME=	libretro-stella-20150205
-CATEGORIES=	emulators
-MASTER_SITES=	http://ftp.NetBSD.org/pub/NetBSD/misc/jmcneill/retroarch/
-EXTRACT_SUFX=	.zip
+.include "../../emulators/stella/Makefile.common"
+
+PKGNAME=	libretro-${DISTNAME:S/-src//1}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	https://github.com/libretro/stella-libretro
+HOMEPAGE=	https://docs.libretro.com/library/stella/
 COMMENT=	Libretro core based on the Stella Atari 2600 (VCS) emulator
-#LICENSE=	# TODO: (see mk/license.mk)
 
-WRKSRC=		${WRKDIR}/stella-libretro-master
-USE_LANGUAGES=	c c++
-USE_TOOLS+=	gmake
+BUILD_DIRS=	src/libretro
 
-INSTALLATION_DIRS+=	${PREFIX}/lib/libretro
+LIBRETRO_CORE=	stella
 
-do-install:
-	${INSTALL_LIB} ${WRKSRC}/stella_libretro.so \
-	    ${DESTDIR}${PREFIX}/lib/libretro/stella_libretro.so
+# Should not be combined with -fPIC
+BUILDLINK_TRANSFORM+=	rm:-static-libgcc
+BUILDLINK_TRANSFORM+=	rm:-static-libstdc++
 
+.include "../../emulators/retroarch/core.mk"
 .include "../../mk/bsd.pkg.mk"

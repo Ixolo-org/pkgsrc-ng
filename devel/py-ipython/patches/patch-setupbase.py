@@ -1,15 +1,18 @@
-$NetBSD: patch-setupbase.py,v 1.2 2014/04/20 10:06:22 imil Exp $
+$NetBSD: patch-setupbase.py,v 1.4 2024/10/29 20:11:49 adam Exp $
 
 Honor PKGMANDIR
 
---- setupbase.py.orig	2014-04-02 05:31:02.000000000 +0000
+--- setupbase.py.orig	2024-10-25 08:39:51.000000000 +0000
 +++ setupbase.py
-@@ -272,7 +272,7 @@ def find_data_files():
+@@ -93,10 +93,7 @@ def find_data_files():
      Just man pages at this point.
      """
  
--    manpagebase = pjoin('share', 'man', 'man1')
-+    manpagebase = pjoin(os.environ.get('PKGMANDIR'), 'man1')
+-    if "freebsd" in sys.platform:
+-        manpagebase = Path("man") / "man1"
+-    else:
+-        manpagebase = Path("share") / "man" / "man1"
++    manpagebase = Path(os.environ.get("PKGMANDIR")) / "man1"
  
      # Simple file lists can be made by hand
-     manpages = [f for f in glob(pjoin('docs','man','*.1.gz')) if isfile(f)]
+     manpages = [f for f in Path("docs/man").glob("*.1.gz") if f.is_file()]

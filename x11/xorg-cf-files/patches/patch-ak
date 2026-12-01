@@ -1,10 +1,10 @@
-$NetBSD: patch-ak,v 1.2 2012/03/19 12:34:24 joerg Exp $
+$NetBSD: patch-ak,v 1.4 2023/02/22 07:44:55 wiz Exp $
 
 The standard says that failing () doesn't stop the shell, even when -e
 is set, so () constructs need || exit $? on the end. (Which needs to be
 $$? when it's coming from inside make.)
 
---- Imake.rules.orig	2009-10-16 21:45:42.000000000 +0000
+--- Imake.rules.orig	2023-02-22 02:28:43.000000000 +0000
 +++ Imake.rules
 @@ -534,9 +534,9 @@ clean cleantc::								@@\
  		set +x; \						@@\

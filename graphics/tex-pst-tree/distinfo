@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 21:34:31 agc Exp $
+$NetBSD: distinfo,v 1.6 2022/04/10 12:25:59 markd Exp $
 
-SHA1 (tex-pst-tree-21589/pst-tree.tar.xz) = 353aa622f21b9d9429cf8a3a1d5ac907e3519a5d
-RMD160 (tex-pst-tree-21589/pst-tree.tar.xz) = 5f89234c7d38343075cf5a346765f2d2b258fbbe
-SHA512 (tex-pst-tree-21589/pst-tree.tar.xz) = d81140a9200dca500a08c4deb85110d27ce716c5bff56f5f9472c1cef9120cc17129e28fafb8c044528392fabd178d23da3090eef30da1e54f2580c980721cb7
-Size (tex-pst-tree-21589/pst-tree.tar.xz) = 6628 bytes
+BLAKE2s (pst-tree.r60421.tar.xz) = 8b855bca159ed7c46d92741c0b08e83505861456d2a018b99d17425ddb701009
+SHA512 (pst-tree.r60421.tar.xz) = 39d6f88d9b0dd4280cd08cad6524fa693cf727bdbacf16063d76e100e16f957602124ee71421e88f389a7ba5070a932d779a2abbb64d791bbc071398f09a8708
+Size (pst-tree.r60421.tar.xz) = 6712 bytes

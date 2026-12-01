@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.3 2024/06/28 08:04:09 adam Exp $
+
+BLAKE2s (authheaders-0.16.3.tar.gz) = d8b960296a168152dd80c05da334a85d74c1ed1f6789f9203c2d0f63141fdd62
+SHA512 (authheaders-0.16.3.tar.gz) = 94741ec6127aa20b128958ba5b386b63d00f27ae68fe6b5ede3a0308bd6a75a9b940fb40b6066b65fefb07e40e85cb412bd59fde6c76f60099d6bf6872ae9a68
+Size (authheaders-0.16.3.tar.gz) = 115428 bytes

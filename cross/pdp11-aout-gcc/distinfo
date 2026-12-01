@@ -1,0 +1,11 @@
+$NetBSD: distinfo,v 1.8 2023/03/10 22:07:24 ryoon Exp $
+
+BLAKE2s (gcc-12.2.0.tar.xz) = aca782fc46f75c32dc223ba8715cb46001658574431235822ce4e68361c58305
+SHA512 (gcc-12.2.0.tar.xz) = e9e857bd81bf7a370307d6848c81b2f5403db8c7b5207f54bce3f3faac3bde63445684092c2bc1a2427cddb6f7746496d9fbbef05fbbd77f2810b2998f1f9173
+Size (gcc-12.2.0.tar.xz) = 84645292 bytes
+SHA1 (patch-gcc_config_nvptx_gen-opt.sh) = 167c3d92259c609541fd5859ff5a23ce91ecba28
+SHA1 (patch-gcc_configure) = 62d74cf621e443fd02964d48e22ca342dd7b599f
+SHA1 (patch-gcc_system.h) = 72a75ff773b9b5f3d2f16f4ec7d29e032aba5f53
+SHA1 (patch-libcc1_configure) = 0368733ddf79b109fcc7146b0baeb37ab31e634a
+SHA1 (patch-libcc1_connection.cc) = 2acd56a6f62b29ed3f02eecb7bf103e4564a442c
+SHA1 (patch-libiberty_Makefile.in) = 7ea2578b5b77cb4adcd4afe3d63739efc68a1540

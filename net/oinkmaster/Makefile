@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.25 2016/07/09 06:38:44 wiz Exp $
+# $NetBSD: Makefile,v 1.35 2025/11/17 11:01:15 wiz Exp $
 
 DISTNAME=	oinkmaster-2.0
-PKGREVISION=	5
+PKGREVISION=	10
 CATEGORIES=	net
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=oinkmaster/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://oinkmaster.sourceforge.net/
+HOMEPAGE=	https://oinkmaster.sourceforge.net/
 COMMENT=	Manage snort rule updates
 LICENSE=	modified-bsd
 
@@ -28,7 +28,7 @@ REPLACE_PERL+=	${WRKSRC}/oinkmaster.pl
 PKG_SYSCONFSUBDIR=	snort
 
 SUBST_CLASSES+=		pub
-SUBST_STAGE.pub=	post-patch
+SUBST_STAGE.pub=	pre-configure
 SUBST_FILES.pub=	oinkmaster.pl oinkmaster.conf oinkmaster.1
 SUBST_SED.pub=		-e "s|/usr/local/etc|${PKG_SYSCONFDIR}|g"
 SUBST_SED.pub+=		-e "s|/usr/local|${PREFIX}|g"
@@ -39,9 +39,9 @@ INSTALLATION_DIRS=	bin ${PKGMANDIR}/man1 \
 			share/snort/rules
 
 do-install:
-.	for f in ${DOCS}
-		${INSTALL_DATA} ${WRKSRC}/${f} ${DESTDIR}${DOCDIR}/${f}
-.	endfor
+.for f in ${DOCS}
+	${INSTALL_DATA} ${WRKSRC}/${f} ${DESTDIR}${DOCDIR}/${f}
+.endfor
 
 	${INSTALL_DATA} ${WRKSRC}/oinkmaster.conf ${DESTDIR}${EGDIR}
 	${INSTALL_DATA} ${WRKSRC}/template-examples.conf ${DESTDIR}${EGDIR}

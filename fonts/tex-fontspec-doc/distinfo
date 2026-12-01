@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.10 2016/06/16 03:57:29 markd Exp $
+$NetBSD: distinfo,v 1.25 2026/03/26 09:09:26 markd Exp $
 
-SHA1 (tex-fontspec-41262/fontspec.doc.tar.xz) = d5ba29cac64f3d40701a3d08517b6fd93bcff196
-RMD160 (tex-fontspec-41262/fontspec.doc.tar.xz) = ec3cadfc9466cefbe0bfab7c285224f50225d772
-SHA512 (tex-fontspec-41262/fontspec.doc.tar.xz) = 68f7f0c4519f472059104d21fc7a67269f86ad8385f97882467a42ed5b525647117b13c895b8ea2b2b20b7cbbf411b0c74dde019d81224487827fefc073079fd
-Size (tex-fontspec-41262/fontspec.doc.tar.xz) = 750844 bytes
+BLAKE2s (fontspec.doc.r77682.tar.xz) = b87f466c9656a97828c68494adc5d3097517d5af123c05c0b17db108e87bedab
+SHA512 (fontspec.doc.r77682.tar.xz) = a395224f16f75e1d80929175b81162d032e18bb4332d25468d5a5c44cfba965011d84ce6a68b05891158c23dbeeb662d4654ebb10a53e4f622b228f1fdca2e07
+Size (fontspec.doc.r77682.tar.xz) = 1174192 bytes

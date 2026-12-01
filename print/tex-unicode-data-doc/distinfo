@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2016/08/07 09:09:41 markd Exp $
+$NetBSD: distinfo,v 1.14 2026/03/31 19:53:09 markd Exp $
 
-SHA1 (tex-unicode-data-41521/unicode-data.doc.tar.xz) = c30c095a93e3f5d2aebfee8805ee0f881549fcf4
-RMD160 (tex-unicode-data-41521/unicode-data.doc.tar.xz) = 1dfdf16e99f98ab3274769ae448b021238da1904
-SHA512 (tex-unicode-data-41521/unicode-data.doc.tar.xz) = 1089af8738282a82e4dc89810e7350b3c5247690dbea1e39aa6229e3fb5ced43837997a5d2a1a96007719da908b15da322db82fac446d18b0d5b0bf1f85c7456
-Size (tex-unicode-data-41521/unicode-data.doc.tar.xz) = 3484 bytes
+BLAKE2s (unicode-data.doc.r76413.tar.xz) = ba460dfb57dd2397d02bf877ec8fead92e918a8f6cb0810ac557f90dc42b3923
+SHA512 (unicode-data.doc.r76413.tar.xz) = 2558a2ebf9d894ce1e863b65324091692fd47bd19c6463d0dc44f622e9111885979a35dd4dc7613a36af6d81bde5c4d033f98c4be8d654d16a074e29a7ffc2f3
+Size (unicode-data.doc.r76413.tar.xz) = 3884 bytes

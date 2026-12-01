@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.16 2016/07/20 11:25:22 mef Exp $
+# $NetBSD: Makefile,v 1.31 2026/07/16 19:05:06 wiz Exp $
 
-DISTNAME=	Pod-Elemental-0.103004
+DISTNAME=	Pod-Elemental-0.103006
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	2
-CATEGORIES=	devel perl5
+PKGREVISION=	4
+CATEGORIES=	textproc perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Pod/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Pod-Elemental/
+HOMEPAGE=	https://metacpan.org/release/Pod-Elemental
 COMMENT=	Perl5 module to work with nestable Pod elements
 LICENSE=	${PERL5_LICENSE}
 
@@ -22,11 +22,11 @@ DEPENDS+=	p5-Sub-Exporter-[0-9]*:../../devel/p5-Sub-Exporter
 DEPENDS+=	p5-Sub-Exporter-ForMethods-[0-9]*:../../devel/p5-Sub-Exporter-ForMethods
 DEPENDS+=	p5-namespace-autoclean-[0-9]*:../../devel/p5-namespace-autoclean
 
-BUILD_DEPENDS+=	p5-Test-Deep-[0-9]*:../../devel/p5-Test-Deep
-BUILD_DEPENDS+=	p5-Test-Differences-[0-9]*:../../devel/p5-Test-Differences
-BUILD_DEPENDS+=	p5-Text-Diff-[0-9]*:../../textproc/p5-Text-Diff
+TOOL_DEPENDS+=	p5-Test-Deep-[0-9]*:../../devel/p5-Test-Deep
+TOOL_DEPENDS+=	p5-Test-Differences-[0-9]*:../../devel/p5-Test-Differences
+TOOL_DEPENDS+=	p5-Text-Diff-[0-9]*:../../textproc/p5-Text-Diff
 # for make test
-BUILD_DEPENDS+=p5-Package-DeprecationManager-[0-9]*:../../devel/p5-Package-DeprecationManager
+TOOL_DEPENDS+=	p5-Package-DeprecationManager-[0-9]*:../../devel/p5-Package-DeprecationManager
 
 PERL5_PACKLIST=		auto/Pod/Elemental/.packlist
 

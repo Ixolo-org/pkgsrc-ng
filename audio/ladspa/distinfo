@@ -1,9 +1,8 @@
-$NetBSD: distinfo,v 1.10 2015/11/03 01:12:35 agc Exp $
+$NetBSD: distinfo,v 1.21 2022/04/23 21:18:09 tnn Exp $
 
-SHA1 (ladspa_sdk_1.13.tgz) = 2b69e28afb62c0d97943124f48ed82de796f83ed
-RMD160 (ladspa_sdk_1.13.tgz) = e9eeae8edd24a6890fac3e34c4b55f844f44f8a0
-SHA512 (ladspa_sdk_1.13.tgz) = a1dab807fda58e08869d3f519be5fa91c394690eb13006fbe7f20b332548e4676b32b01273f5695bf36c8da72190c07618662a76d50f991b3f05068ac2b346ef
-Size (ladspa_sdk_1.13.tgz) = 70540 bytes
-SHA1 (patch-aa) = 7d09109572f9da19aac4104437704d731fc3ff99
-SHA1 (patch-ab) = 1ad33baf6dcc4633e1459b6585cc8ccada57831f
-SHA1 (patch-ac) = 40108e5e4fdba9b2be322d0de532a97322d22325
+BLAKE2s (ladspa_sdk_1.17/ladspa_sdk_1.17.tgz) = 39cb3072523b4e2203932529c1da737f73a391ab8937e4afcc32c47a069cdf2a
+SHA512 (ladspa_sdk_1.17/ladspa_sdk_1.17.tgz) = c096e70d245c50ffad379f2c9aab2735c205dfe7c27b5710cad6e43b39f8accc7b8bd2cd7ebbea2c399ad76018b3d4c701ed271de552d098b12ab218a58f0497
+Size (ladspa_sdk_1.17/ladspa_sdk_1.17.tgz) = 71053 bytes
+SHA1 (patch-src_Makefile) = 7ec30356b85414d90194ad90b1ac50d1840aa947
+SHA1 (patch-src_applyplugin.c) = 0a3fb3f02d46655d913249e8f6f81bad04b6e4bc
+SHA1 (patch-src_plugins_sine.cpp) = e5b266e388ff8a568d598cb3e148ecc29e4e9148

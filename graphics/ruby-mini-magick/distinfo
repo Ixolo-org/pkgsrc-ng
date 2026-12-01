@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.18 2016/02/17 15:02:44 taca Exp $
+$NetBSD: distinfo,v 1.40 2026/09/06 15:01:45 taca Exp $
 
-SHA1 (mini_magick-4.4.0.gem) = 8f5b312185461696aed86da02810d4a03ab50a4c
-RMD160 (mini_magick-4.4.0.gem) = a8f1b42dfc34885399caa736f5f83f8207368174
-SHA512 (mini_magick-4.4.0.gem) = 9538a4897199b57fee774cbcaceb86aed7113600ee4906b7a22406cca5eb1cdb6f4fc6df91f8cf36b1c97304e3323e70f2c8ee6a6fba7dede32fb079b9041683
-Size (mini_magick-4.4.0.gem) = 16384 bytes
+BLAKE2s (mini_magick-5.4.0.gem) = 210a6a1063cfe3d2bf33c76c7d221d278028ee786f4d65727583af2178fb39b3
+SHA512 (mini_magick-5.4.0.gem) = 3a8e3a2b0d3368773c766695e2fb19da4e842c8a24f40172f598dbfbd91ccad1f4aa70fec7c1f8370089345381c6c9e2645a3a5d50203546613e5a08d351867e
+Size (mini_magick-5.4.0.gem) = 22016 bytes

@@ -1,21 +1,19 @@
-# $NetBSD: Makefile,v 1.15 2016/08/03 10:22:48 adam Exp $
-#
+# $NetBSD: Makefile,v 1.46 2026/09/02 19:02:25 wiz Exp $
 
-DISTNAME=	xcowsay-1.3
-PKGREVISION=	13
-CATEGORIES=	misc
-MASTER_SITES=	http://www.nickg.me.uk/files/
+DISTNAME=	xcowsay-1.5.1
+PKGREVISION=	18
+CATEGORIES=	games
+MASTER_SITES=	https://www.nickg.me.uk/files/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.doof.me.uk/xcowsay/
+HOMEPAGE=	https://www.doof.me.uk/xcowsay/
 COMMENT=	Display a cow and message on your desktop
 LICENSE=	gnu-gpl-v3
 
 GNU_CONFIGURE=		yes
 USE_PKGLOCALEDIR=	yes
-USE_TOOLS+=			pkg-config
+USE_TOOLS+=		pkg-config
 
 .include "options.mk"
-
-.include "../../x11/gtk2/buildlink3.mk"
+.include "../../x11/gtk3/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

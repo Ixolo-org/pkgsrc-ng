@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.16 2015/12/31 12:21:02 wen Exp $
+$NetBSD: distinfo,v 1.27 2023/07/04 07:25:56 wen Exp $
 
-SHA1 (Text-Xslate-3.3.9.tar.gz) = 40e0d4fb611ab0ca06740c1d8bfb61c74776da5e
-RMD160 (Text-Xslate-3.3.9.tar.gz) = 2393d8321e4570a7e0c560f80d5469d48dc47262
-SHA512 (Text-Xslate-3.3.9.tar.gz) = 5463fd0c2e5ce00d8ebf438863a5ed8f937da6084491bfade9fd175beb9fc2f9abb0c26c889211ddc7c007b45cd50d82cd873ac1c4d6e92cc97b9f430270dd84
-Size (Text-Xslate-3.3.9.tar.gz) = 227565 bytes
+BLAKE2s (Text-Xslate-v3.5.9.tar.gz) = 15084638aac8dfee97b6ba62651afa9d7625609120fe851e2fd645c58a5f3c77
+SHA512 (Text-Xslate-v3.5.9.tar.gz) = 4c63b0abad4d58078d45ec8cdf52bf77045703365d3880a11fbdfed16f1fe3ff4bf1e53e5121bc253a051637204f99c656f266ffb3c7468c19e26e90c5e7914e
+Size (Text-Xslate-v3.5.9.tar.gz) = 216359 bytes

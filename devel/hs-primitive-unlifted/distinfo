@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.3 2025/01/31 07:53:09 pho Exp $
+
+BLAKE2s (primitive-unlifted-2.2.0.0.tar.gz) = 878251780e9903e8c22ef285166787a9e876cad49b72c490a449db6733d1d65f
+SHA512 (primitive-unlifted-2.2.0.0.tar.gz) = dcfd6d482e6898477d80e13814bb272d84053a6d40e4dd8ccc434c1e6f5fa7f2026ed96381a02d6d4bdd795a7093b228512a561378153de33d6bac42cd8d2043
+Size (primitive-unlifted-2.2.0.0.tar.gz) = 30312 bytes

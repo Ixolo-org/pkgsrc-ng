@@ -1,7 +1,7 @@
-$NetBSD: distinfo,v 1.18 2015/11/03 21:34:00 agc Exp $
+$NetBSD: distinfo,v 1.23 2023/08/24 11:35:49 wiz Exp $
 
-SHA1 (glu-9.0.0.tar.bz2) = c2814bbaf1e60e28a75ec80f4646047c0da742bd
-RMD160 (glu-9.0.0.tar.bz2) = 567991e97a0702699d9db33f45c2dc0cef1006f1
-SHA512 (glu-9.0.0.tar.bz2) = ff920e3fbca739794e1432a92fdd8517aa732110fea71ed724185425042f83ce18e9866c16f95c6e10f6993f0814a90fac9636e2b3d8ca2084d1ac0a860f61c8
-Size (glu-9.0.0.tar.bz2) = 493206 bytes
+BLAKE2s (glu-9.0.3.tar.xz) = a864f6053e957d968ab8e3b90041686eb14e1972a6f52f871a845f8a4d288084
+SHA512 (glu-9.0.3.tar.xz) = b2781059c0e176192c3fc0d7244645020937a463311171efddb9f35fb94ee43faabcf627fa7f429d48fceaf6dd9c5adb69c86c7a21ec4ea490f4ab143d52e3ba
+Size (glu-9.0.3.tar.xz) = 218968 bytes
+SHA1 (patch-meson.build) = 128ffd78e850fbf846d640e0ebcc8c46d9bc9ecd
 SHA1 (patch-src_libtess_sweep.c) = b7f9ca4e1a83e0081b3cfa418f378e33392f7f65

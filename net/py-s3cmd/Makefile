@@ -1,26 +1,24 @@
-# $NetBSD: Makefile,v 1.15 2016/07/09 13:04:01 wiz Exp $
+# $NetBSD: Makefile,v 1.28 2025/04/15 09:51:03 adam Exp $
 
-DISTNAME=	s3cmd-1.0.1
+DISTNAME=	s3cmd-2.4.0
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
 PKGREVISION=	1
-CATEGORIES=	python net
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=s3tools/}
+CATEGORIES=	net python
+MASTER_SITES=	${MASTER_SITE_PYPI:=s/s3cmd/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://s3tools.org/s3cmd
-COMMENT=	Command-line interface to Amazon's Simple Storage Service (S3)
+HOMEPAGE=	https://s3tools.org/s3cmd
+COMMENT=	Command line tool for managing Amazon S3 and CloudFront services
 LICENSE=	gnu-gpl-v2
 
-PYDISTUTILSPKG=		yes
-MAKE_ENV+=		S3CMD_INSTPATH_MAN=${PKGMANDIR}
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+DEPENDS+=	${PYPKGPREFIX}-dateutil-[0-9]*:../../time/py-dateutil
+DEPENDS+=	${PYPKGPREFIX}-magic-[0-9]*:../../sysutils/py-magic
 
-PYTHON_SELF_CONFLICT=	yes
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # not yet ported as of 1.0.1
+MAKE_ENV+=	S3CMD_INSTPATH_MAN=${PKGMANDIR}
 
-.include "../../lang/python/pyversion.mk"
+PYTHON_SELF_CONFLICT=		yes
 
-DEPENDS+=	${PYPKGPREFIX}-expat-[0-9]*:../../textproc/py-expat
-
-.include "../../lang/python/application.mk"
-.include "../../lang/python/extension.mk"
+.include "../../lang/python/batteries-included.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

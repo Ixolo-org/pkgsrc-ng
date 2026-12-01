@@ -1,55 +1,74 @@
-# $NetBSD: Makefile,v 1.60 2016/08/03 10:22:48 adam Exp $
+# $NetBSD: Makefile,v 1.151 2026/09/07 10:59:42 gdt Exp $
 
-DISTNAME=	mapserver-5.6.8
-PKGREVISION=	24
+DISTNAME=	mapserver-8.6.6
 CATEGORIES=	geography www
 MASTER_SITES=	http://download.osgeo.org/mapserver/
 
-MAINTAINER=	hdp@cs.msu.edu
-HOMEPAGE=	http://mapserver.org/
+MAINTAINER=	gdt@NetBSD.org
+HOMEPAGE=	https://mapserver.org/
 COMMENT=	Environment for building spatially enabled Internet apps
-
-MAKE_JOBS_SAFE=		no
+LICENSE=	mit
 
 USE_LANGUAGES=		c c++
+USE_CC_FEATURES=	c99
+USE_CXX_FEATURES=	c++11
 USE_TOOLS+=		pkg-config
-USE_PKGLOCALEDIR=	yes
-GNU_CONFIGURE=		yes
-CONFIGURE_ARGS+=	--with-cairo
-CONFIGURE_ARGS+=	--with-freetype
-CONFIGURE_ARGS+=	--with-gdal
-CONFIGURE_ARGS+=	--with-gd=${BUILDLINK_PREFIX.gd}
-CONFIGURE_ARGS+=	--with-geos
-CONFIGURE_ARGS+=	--with-libiconv
-CONFIGURE_ARGS+=	--with-ogr
-CONFIGURE_ARGS+=	--with-png
-CONFIGURE_ARGS+=	--with-proj
-CONFIGURE_ARGS+=	--with-wcs
-CONFIGURE_ARGS+=	--with-wfs
-CONFIGURE_ARGS+=	--with-zlib
 
-INSTALLATION_DIRS=	bin lib libexec/cgi-bin
+.include "../../devel/cmake/build.mk"
+# cmake hides what it is doing; ask it to be like traditional builds.
+MAKE_FLAGS+=		VERBOSE=1
 
-do-install:
-	${INSTALL_DATA} ${WRKSRC}/libmapserver.a ${DESTDIR}${PREFIX}/lib
-	${INSTALL_PROGRAM} ${WRKSRC}/mapserv ${DESTDIR}${PREFIX}/libexec/cgi-bin
-.for f in legend msencrypt scalebar shp2img shp2pdf \
-	shptree shptreetst shptreevis sortshp tile4ms
-	${INSTALL_PROGRAM} ${WRKSRC}/${f} ${DESTDIR}${PREFIX}/bin
-.endfor
+# To find out what can be set in the cmake build.
+# \todo Hoist to cmake/build.mk.
+cmake-options:
+	(cd ${WRKSRC}/cmake-pkgsrc-build && cmake -L ..) > OPTIONS
+
+INSTALLATION_DIRS+=	share/examples/mapserver
+post-install:
+	mv ${DESTDIR}${PREFIX}/etc/mapserver-sample.conf ${DESTDIR}${PREFIX}/share/examples/mapserver/mapserver.conf
+CONF_FILES+=		share/examples/mapserver/mapserver.conf ${PKG_SYSCONFDIR}/mapserver.conf
+
+# Upstream does not document dependencies.  Instead they say to try to
+# build and when you see an error guess, at what to add until it
+# builds.  (Really!)
 
 .include "options.mk"
 
-.include "../../converters/fribidi/buildlink3.mk"
-.include "../../converters/libiconv/buildlink3.mk"
-.include "../../mk/readline.buildlink3.mk"
-.include "../../devel/zlib/buildlink3.mk"
+# Mandatory dependencies (ordered by cmake configure status summary).
 .include "../../geography/gdal-lib/buildlink3.mk"
-.include "../../geography/geos/buildlink3.mk"
 .include "../../geography/proj/buildlink3.mk"
-.include "../../graphics/cairo/buildlink3.mk"
-.include "../../graphics/freetype2/buildlink3.mk"
-.include "../../graphics/gd/buildlink3.mk"
 .include "../../graphics/png/buildlink3.mk"
+.include "../../mk/jpeg.buildlink3.mk"
+# We might need 2.13.2, which seems to have an API break relative to
+# 2.13.0, but there's no NEWS that indicates that, so it is left to
+# anyone using old freetype to address this.
+.include "../../graphics/freetype2/buildlink3.mk"
+
+# Optional dependencies.
+# Lean to including optional features if they don't hurt much, as
+# mapserver is hardly for low-resources systems.
+.include "../../graphics/giflib/buildlink3.mk"
+# mysql: option
+.include "../../converters/fribidi/buildlink3.mk"
+.include "../../fonts/harfbuzz/buildlink3.mk"
+.include "../../graphics/cairo/buildlink3.mk"
+# svgcairo: no
+# rsvg: no
+# curl: no
+# pixman: no
 .include "../../textproc/libxml2/buildlink3.mk"
+# postgis: option
+.include "../../geography/geos/buildlink3.mk"
+# fastcgi: option
+.include "../../devel/protobuf-c/buildlink3.mk"
+# oracle spatial: not in pkgsrc
+# exempi xmp: no (?)
+
+# Dependencies cmake looks for, not listed above
+.include "../../devel/zlib/buildlink3.mk"
+
+# \todo Resolve whether iconv is needed or used.
+# It is found and "enabled" but not clearly present in built objects
+.include "../../converters/libiconv/buildlink3.mk"
+
 .include "../../mk/bsd.pkg.mk"

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2024/07/28 05:53:42 wiz Exp $
+
+BLAKE2s (String-Tagged-0.24.tar.gz) = bf5da2570f2cfa9f0abd6ec612e825b0c2aee8ec740fae66c00ff6b5dfe3d2b8
+SHA512 (String-Tagged-0.24.tar.gz) = f09688a4c580a7a76b565cd50f8de3759441598614e932110665c29c9f32390038d323eb76ed9f875cd8d1b0a01fb975b956b469fb546f43c7a0e0389dc93b76
+Size (String-Tagged-0.24.tar.gz) = 47547 bytes

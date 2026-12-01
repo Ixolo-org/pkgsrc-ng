@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2024/01/23 13:33:39 mef Exp $
+
+BLAKE2s (R/tidyverse_2.0.0.tar.gz) = 430c79b8a80aca44ea096d7bf0667d629fdaff036bcf2900b52ad2c26af746ef
+SHA512 (R/tidyverse_2.0.0.tar.gz) = 7fe4003671a1c3562ae3727340ef310c292edc9d9035d53a909b372750b1d98e89c334321e80680d4393e74189bceadaba5dbe00bc97dba4425906b301c07ca1
+Size (R/tidyverse_2.0.0.tar.gz) = 704618 bytes

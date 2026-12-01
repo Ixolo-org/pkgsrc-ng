@@ -1,7 +1,8 @@
-$NetBSD: distinfo,v 1.5 2015/11/03 01:12:35 agc Exp $
+$NetBSD: distinfo,v 1.10 2025/08/18 05:26:28 kim Exp $
 
-SHA1 (ices-0.4.tar.gz) = 427f39d3ac4a45e84222c8f8a4007767a754749c
-RMD160 (ices-0.4.tar.gz) = 2a40856c8dbcef8558c7a85bf247c2c7cdf97c22
+BLAKE2s (ices-0.4.tar.gz) = 4d107b7de5591d0e92dd48cc44f64aa7dcfff2714c8b115578ebc4f93c952d93
 SHA512 (ices-0.4.tar.gz) = a66c811c4156b92efb615c6024477ae979cdca69701b44853bbd1e6c2696d0ddc618f9ee16b0c7c83591ee50b365210c17732c170dca5266d7cebe2bcd5767d3
 Size (ices-0.4.tar.gz) = 372837 bytes
-SHA1 (patch-aa) = 4b1734579176a76dc3de27985b505d631c140ee4
+SHA1 (patch-configure.ac) = 305da92f83100f36c9f57c1741cc63a0fef10d12
+SHA1 (patch-src_in_flac.c) = 7d1ab0e978a1b9a6fb98d32ea6396dfd954351e8
+SHA1 (patch-src_in_vorbis.c) = c3c9e281e156f6b812894e32317185f8c74f069e

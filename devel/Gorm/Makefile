@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.61 2016/04/11 19:01:46 ryoon Exp $
+# $NetBSD: Makefile,v 1.87 2026/06/24 22:14:49 wiz Exp $
 
-DISTNAME=	gorm-1.2.20
-PKGNAME=	Gorm-1.2.20
-PKGREVISION=	3
+DISTNAME=	gorm-1.2.28
+PKGNAME=	${DISTNAME:S/gorm/Gorm/}
+PKGREVISION=	9
 CATEGORIES=	devel gnustep
 MASTER_SITES=	${MASTER_SITE_GNUSTEP:=dev-apps/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.gnustep.org/
+HOMEPAGE=	https://www.gnustep.org/
 COMMENT=	Graphical user interface builder for GNUstep
 LICENSE=	gnu-gpl-v3
 
@@ -16,6 +16,12 @@ USE_LANGUAGES=	objc
 NO_CONFIGURE=	yes
 MAKE_FILE=	GNUmakefile
 
+# /usr/bin/ld: ./obj/Gorm.obj/Gorm.m.o: undefined reference to symbol '_Unwind_Resume'
+# /usr/bin/ld: /usr/pkg/lib/libunwind.so.1: error adding symbols: DSO missing from command line
+LDFLAGS.NetBSD+=	-L${PREFIX}/lib -lunwind
+MAKE_ENV+=		ADDITIONAL_LDFLAGS=${LDFLAGS:Q}
+
 .include "../../x11/gnustep-back/buildlink3.mk"
+.include "../../lang/libunwind/buildlink3.mk"
 .include "../../mk/pthread.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

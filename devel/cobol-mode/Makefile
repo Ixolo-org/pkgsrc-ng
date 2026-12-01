@@ -1,13 +1,14 @@
-# $NetBSD: Makefile,v 1.1 2015/05/05 12:38:50 ryoon Exp $
+# $NetBSD: Makefile,v 1.4 2023/12/30 01:21:25 zafer Exp $
 
 DISTNAME=	cobol-mode.el
 PKGNAME=	${EMACS_PKGNAME_PREFIX}${DISTNAME}-0.0.20150505
+PKGREVISION=	1
 CATEGORIES=	devel editors
-MASTER_SITES=	http://www.emacswiki.org/emacs/download/
+MASTER_SITES=	https://www.emacswiki.org/emacs/download/
 EXTRACT_SUFX=	# empty
 
 MAINTAINER=	ryoon@NetBSD.org
-HOMEPAGE=	http://www.emacswiki.org/emacs/CobolMode
+HOMEPAGE=	https://www.emacswiki.org/emacs/CobolMode
 COMMENT=	Emacs mode for editing COBOL source code
 LICENSE=	gnu-gpl-v2
 

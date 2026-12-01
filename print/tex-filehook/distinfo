@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2023/04/01 11:01:47 markd Exp $
+
+BLAKE2s (filehook.r64822.tar.xz) = 9a987da4fc0cce06b7173e4b0fe48d67270eeda4e7e162996fe212066c3fd736
+SHA512 (filehook.r64822.tar.xz) = caa1f239fc8300f2925e94e860df3ac76637e337d57f599446c6b5f059fbba026fa9e440f4272b7e37ca9921731cddcbdd403c16e42b9c49e302452dc940fa27
+Size (filehook.r64822.tar.xz) = 4944 bytes

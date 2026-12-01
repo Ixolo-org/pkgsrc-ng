@@ -1,21 +1,28 @@
-# $NetBSD: Makefile,v 1.92 2016/07/09 06:38:55 wiz Exp $
+# $NetBSD: Makefile,v 1.124 2026/04/07 14:12:48 tnn Exp $
 
-DISTNAME=	krb5-1.14.1
+BRANCHNAME=	1.22
+DISTNAME=	krb5-${BRANCHNAME}.2
 PKGNAME=	mit-${DISTNAME}
-PKGREVISION=	3
 CATEGORIES=	security
-MASTER_SITES=	http://web.mit.edu/kerberos/dist/krb5/${PKGVERSION_NOREV:R}/
-EXTRACT_SUFX=	.tar.gz
-DISTFILES=	${DISTNAME}${EXTRACT_SUFX}
-
-#PATCH_SITES=	http://web.mit.edu/kerberos/advisories/
-#PATCHFILES=	2014-001-patch.txt
+# It is not clear how stable this URL scheme is.
+MASTER_SITES=	http://web.mit.edu/kerberos/dist/krb5/${BRANCHNAME}/
 
 MAINTAINER=	tez@NetBSD.org
-HOMEPAGE=	http://web.mit.edu/kerberos/
+HOMEPAGE=	https://web.mit.edu/kerberos/
 COMMENT=	MIT Kerberos 5 authentication system
 
-MAKE_JOBS_SAFE=		no
+# There is a file NOTICE in the sources, which is enormous.  Most
+# licenses appear to be some flavor of X11, 3-clause BSD, 4-clause
+# BSD.
+# 20201007: gdt emailed upstream asking for clarification on the AES
+# license, which is not entirely clearly Free, by the text.
+#LICENSE=
+
+# TODO: This is entirely caused by our libtool patches, which are also
+# actively harmful when trying to run the test suite.  They should really
+# be completely deleted and we instead homogenise shared objects to have
+# the same naming across all platforms.
+MAKE_JOBS_SAFE=	no
 
 WRKSRC=		${WRKDIR}/${DISTNAME}/src
 
@@ -26,10 +33,17 @@ BUILD_TARGET=	generate-files-mac all
 CONFLICTS+=	heimdal-[0-9]*
 CONFLICTS+=	kth-krb4-[0-9]*
 
-USE_LANGUAGES=		c c++
+USE_LANGUAGES=		c
+# Upstream does not document the language variant.  It appears to be
+# c99, and configure checks for that.  The code uses strdup(3):
+# https://pubs.opengroup.org/onlinepubs/9799919799/functions/strdup.html
+# and that's hidden by default on Linux, with gnu99 making it visible.
+USE_CC_FEATURES+=	c99
+FORCE_C_STD=		gnu99
+
 USE_LIBTOOL=		yes
-USE_TOOLS+=		autoconf gzip m4 perl yacc msgfmt
 GNU_CONFIGURE=		yes
+USE_TOOLS+=		autoconf bison gzip m4 msgfmt perl
 
 # The actual KDC databases are stored in ${MIT_KRB5_STATEDIR}/krb5kdc.
 MIT_KRB5_STATEDIR?=	${VARBASE}
@@ -37,24 +51,27 @@ FILES_SUBST+=		MIT_KRB5_STATEDIR=${MIT_KRB5_STATEDIR}
 
 BUILD_DEFS+=		VARBASE
 
+# This argument was added with no explanation back in 2005, and is now
+# actively harmful on at least SunOS, causing core dumps when trying to
+# use threaded clients such as pgbench.  It should probably be removed
+# entirely, or at least limited to NetBSD.
+.if ${OPSYS} != "SunOS"
+CONFIGURE_ARGS+=	--disable-thread-support
+.endif
+
 CONFIGURE_ARGS+=	--localstatedir=${MIT_KRB5_STATEDIR}
 CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR}
+CONFIGURE_ARGS+=	--disable-aesni
+CONFIGURE_ARGS+=	--disable-kdc-lookaside-cache
 CONFIGURE_ARGS+=	--enable-shared
 CONFIGURE_ARGS+=	--enable-dns-for-realm
-CONFIGURE_ARGS+=	--enable-kdc-replay-cache
-CONFIGURE_ARGS+=	--disable-thread-support
-CONFIGURE_ARGS+=	--without-tcl
 CONFIGURE_ARGS+=	--enable-pkgsrc-libtool
 CONFIGURE_ARGS+=	--without-system-verto
-CONFIGURE_ARGS+=	--disable-aesni
-CONFIGURE_ENV+=		BUILDLINK_PREFIX_OPENSSL=${BUILDLINK_PREFIX.openssl:Q}
+CONFIGURE_ENV+=		BUILDLINK_PREFIX_OPENSSL=${BUILDLINK_PREFIX.openssl}
 CONFIGURE_ENV+=		DEFKTNAME=FILE:${PKG_SYSCONFDIR}/krb5.keytab
 MAKE_ENV+=		ROOT_USER=${ROOT_USER}
+MAKE_ENV+=		YFLAGS="-Wnone"
 LIBS.SunOS=		-lrt
-
-PATCH_DIST_ARGS=	-d ${WRKSRC} -p2
-
-INFO_FILES=		YES
 
 OWN_DIRS_PERMS=		${MIT_KRB5_STATEDIR}/krb5kdc			\
 			${REAL_ROOT_USER} ${REAL_ROOT_GROUP} 0700
@@ -62,24 +79,20 @@ RCD_SCRIPTS=		kadmind kdc
 
 INSTALLATION_DIRS=	bin include/gssapi include/gssrpc ${PKGINFODIR}	\
 			${PKGMANDIR}/man1 ${PKGMANDIR}/man5		\
-			${PKGMANDIR}/man8 sbin share/examples/krb5	\
-			share/et share/examples/rc.d share/gnats	\
+			${PKGMANDIR}/man7 ${PKGMANDIR}/man8		\
+			sbin share/examples/krb5 share/et		\
+			share/examples/rc.d share/gnats			\
 			lib/krb5/plugins/kdb lib/krb5/plugins/preauth	\
 			lib/krb5/plugins/tls include/krb5 include/kadm5 \
 			lib/pkgconfig
 
+.include "../../mk/compiler.mk"
+
+.include "options.mk"
+
 pre-configure:
-	@${ECHO} "=> Generating configure";				\
-	cd ${WRKSRC}; autoconf -I ${WRKSRC} -f;
+	cd ${WRKSRC} && autoconf -I ${WRKSRC} -f
 
-post-install:
-	@${ECHO} "=> Installing info files";				\
-	cd ${WRKDIR}/${DISTNAME}/doc;					\
-	for f in *.info *.info-[0-9]*; do				\
-		${TEST} ! -f "$$f" ||					\
-		${INSTALL_MAN} "$$f" ${DESTDIR}${PREFIX}/${PKGINFODIR};	\
-	done
-
-BUILDLINK_API_DEPENDS.openssl+= openssl>=1.0.1
+.include "../../databases/lmdb/buildlink3.mk"
 .include "../../security/openssl/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

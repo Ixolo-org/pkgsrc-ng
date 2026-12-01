@@ -1,7 +1,7 @@
-$NetBSD: distinfo,v 1.3 2016/03/13 03:10:36 ryoon Exp $
+$NetBSD: distinfo,v 1.37 2026/08/06 19:14:42 adam Exp $
 
-SHA1 (p11-kit-0.22.1.tar.gz) = f92e357ab9bdb27a5a22daa99d738e278f03c947
-RMD160 (p11-kit-0.22.1.tar.gz) = 6e14580a0d81c9e41f9ff9f95a6f78c58102f8cf
-SHA512 (p11-kit-0.22.1.tar.gz) = 500b0c922e98ed2d28133f93629bf762b873c8f6c638ccb4ba2b4f2df548c519f8ce27f1efae66193f88027d1b548908dbe3f5e84106a52ab972e29771c1d37b
-Size (p11-kit-0.22.1.tar.gz) = 992099 bytes
-SHA1 (patch-Makefile.in) = 1db1ed011c07bf7ac3022249e0f3b80630a6034e
+BLAKE2s (p11-kit-0.26.5.tar.xz) = 682ded284582136fe9a66ac7df84cc5ac135b142580547a9e55a79bcace1c270
+SHA512 (p11-kit-0.26.5.tar.xz) = 180d8bfd07332aeb31b3008c6bf68492a754a81cd59c761ed76673210312b9c6ac7fbcf57df8328e897044a09f3531fd1701e462731feec4427b7430bb4c789e
+Size (p11-kit-0.26.5.tar.xz) = 1082584 bytes
+SHA1 (patch-common_message.c) = 4169ab2cb0b923d306c0b77908e1a412fec261c8
+SHA1 (patch-meson.build) = eb1c4130b097e3d57a74c9aa5482872670f3472b

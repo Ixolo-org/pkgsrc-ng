@@ -1,8 +1,8 @@
-# $NetBSD: Makefile,v 1.21 2015/04/25 14:20:44 tnn Exp $
+# $NetBSD: Makefile,v 1.23 2025/01/06 21:49:05 ktnb Exp $
 #
 
 DISTNAME=	dega-1.07
-PKGREVISION=	6
+PKGREVISION=	7
 CATEGORIES=	emulators
 MASTER_SITES=	http://www.emulinks.de/emus/
 
@@ -10,7 +10,7 @@ MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	http://www.finalburn.com/dega/
 COMMENT=	Sega Game Gear, Sega Mark III and Sega Master System emulator
 
-BUILD_DEPENDS+=	nasm>=0.98:../../devel/nasm
+TOOL_DEPENDS+=	nasm>=0.98:../../devel/nasm
 
 USE_LANGUAGES=	c c++
 USE_TOOLS+=	gmake

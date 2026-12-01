@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2024/07/16 11:41:27 adam Exp $
+
+BLAKE2s (PyAudio-0.2.14.tar.gz) = c4a120862566b4511b5713a316c24e4de2be52af715b24286f979837095b44fe
+SHA512 (PyAudio-0.2.14.tar.gz) = 2133db0968edcb0d82c6c1922f842d045a32c77998cfae8b38a041c67650cfacf9f6354c8a252db1b5148f73d229940b4c27064b400d2de7ab7e9370f73b8b95
+Size (PyAudio-0.2.14.tar.gz) = 47066 bytes

@@ -1,7 +1,7 @@
-$NetBSD: distinfo,v 1.11 2015/11/04 00:34:59 agc Exp $
+$NetBSD: distinfo,v 1.16 2021/10/26 11:05:35 nia Exp $
 
-SHA1 (etherape-0.9.12.tar.gz) = 8e9cc85e73e44eccb236f488111e02f418ab095d
-RMD160 (etherape-0.9.12.tar.gz) = 8ac83923c2dc9c9f82917bbb0a7bde9c1edd8d7a
-SHA512 (etherape-0.9.12.tar.gz) = e8a3f246a556d9c795703b455e1343e191a2cddfc95fb2db72805036716c0cf3708548f3331dc1de236f9bdf4e5d208abaf872a383d2fe0867c3d05d413e6e4b
-Size (etherape-0.9.12.tar.gz) = 1384124 bytes
-SHA1 (patch-aa) = 543227bdc60b172c1001bf7c0737f6230dc8e6d0
+BLAKE2s (etherape-0.9.20.tar.gz) = bf08b3f69d30be19d9ef644c93cbba4a736dc049df1bcbbfbf8508bd00b32e32
+SHA512 (etherape-0.9.20.tar.gz) = 1dbfbb0efff7871a4b78ca90f81ac2155b57ace217b72e443cdc8b3d3807f7ab881c876bec12d93673500026a9dbf1111417a419891df62230e664af9b54b636
+Size (etherape-0.9.20.tar.gz) = 1480790 bytes
+SHA1 (patch-Makefile.in) = 6f83887002b4c72a96104928412cf0e5ef497acf
+SHA1 (patch-src_names_eth__resolv.c) = 63cedcefe32ddd1b1d476d8e9471a86b6a46e28e

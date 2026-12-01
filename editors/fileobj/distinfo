@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.23 2025/08/10 03:39:02 tkusumi Exp $
+
+BLAKE2s (fileobj-0.8.7.tar.gz) = 1dbda99364fd6a15eff5b9f1bfcca4d42ca1dcd383fd0504415ba097191cab0d
+SHA512 (fileobj-0.8.7.tar.gz) = 1109977d303d710374b2a1f6cf12581cce8cb9dc5c2fece96873892ed39d4ac74a14cd74df7dab3957855b2ba233604d840fb9b5ea1540cc5d834054f64555f2
+Size (fileobj-0.8.7.tar.gz) = 199997 bytes

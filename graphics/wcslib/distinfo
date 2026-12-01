@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2026/02/14 18:31:50 adam Exp $
+
+BLAKE2s (wcslib-8.5.tar.bz2) = 9673f2b612ecf5116a12e963a60e61f6db114955a908111d1ca7dbf74337876a
+SHA512 (wcslib-8.5.tar.bz2) = f63fe02d89b9296f2502dfb2e3715a0c20c1393d057396af9db7e0c240a6585faacb43c12c5e9456dc5e4ccec009b9d0a2534262515f5c83f11644fabe3d5a7f
+Size (wcslib-8.5.tar.bz2) = 6094131 bytes

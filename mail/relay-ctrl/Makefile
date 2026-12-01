@@ -1,20 +1,14 @@
-# $NetBSD: Makefile,v 1.3 2016/05/17 10:32:07 fhajny Exp $
+# $NetBSD: Makefile,v 1.11 2020/11/19 09:35:42 schmonz Exp $
 #
 
-DISTNAME=	relay-ctrl-3.1.1
-PKGREVISION=	1
-CATEGORIES=	mail
-MASTER_SITES=	${HOMEPAGE}
+DISTNAME=		relay-ctrl-3.2
+CATEGORIES=		mail
+MASTER_SITES=		${HOMEPAGE}
 
-MAINTAINER=	schmonz@NetBSD.org
-HOMEPAGE=	http://untroubled.org/relay-ctrl/
-COMMENT=	Allows relaying via POP/IMAP-before-SMTP
+MAINTAINER=		schmonz@NetBSD.org
+HOMEPAGE=		https://untroubled.org/relay-ctrl/
+COMMENT=		Allows relaying via POP/IMAP-before-SMTP
 
-PKG_DESTDIR_SUPPORT=	destdir
-
-BUILD_DEPENDS+=		bglibs-[0-9]*:../../devel/bglibs
-
-DJB_RESTRICTED=		NO
 DJB_MAKE_TARGETS=	NO
 
 DOCDIR=			share/doc/${PKGBASE}
@@ -29,12 +23,15 @@ ADDON_SCRIPTS=		dovecot-settcpremoteip ifrelayclient
 
 SUBST_CLASSES+=		paths
 SUBST_FILES.paths=	${ADDON_SCRIPTS}
-SUBST_SED.paths=	-e 's,@ECHO@,${ECHO},g'
-SUBST_SED.paths+=	-e 's,@GREP@,${GREP},g'
-SUBST_SED.paths+=	-e 's,@SED@,${SED},g'
-SUBST_SED.paths+=	-e 's,@SETENV@,${SETENV},g'
-SUBST_SED.paths+=	-e 's,@SH@,${SH},g'
+SUBST_VARS.paths=	ECHO
+SUBST_VARS.paths+=	GREP
+SUBST_VARS.paths+=	SED
+SUBST_VARS.paths+=	SETENV
+SUBST_VARS.paths+=	SH
 SUBST_STAGE.paths=	do-configure
+
+CFLAGS.SunOS+=		-DSOL_TCP=SOL_SOCKET
+LDFLAGS.SunOS+=		-lsocket
 
 post-extract:
 	for f in ${ADDON_SCRIPTS}; do					\
@@ -52,5 +49,6 @@ post-install:
 			${DESTDIR}${PREFIX}/bin;			\
 	done
 
+.include "../../devel/bglibs/buildlink3.mk"
 .include "../../mk/djbware.mk"
 .include "../../mk/bsd.pkg.mk"

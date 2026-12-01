@@ -1,15 +1,15 @@
-# $NetBSD: Makefile,v 1.3 2016/05/22 22:12:40 youri Exp $
+# $NetBSD: Makefile,v 1.12 2026/09/02 19:04:33 wiz Exp $
 #
 
-DISTNAME=	menu-cache-1.0.1
+DISTNAME=	menu-cache-1.1.0
+PKGREVISION=	4
 CATEGORIES=	sysutils
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=lxde/}
 EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://lxde.sourceforge.net/
+HOMEPAGE=	https://lxde.sourceforge.net/
 COMMENT=	Cache for freedesktop.org menu spec
-
 LICENSE=	gnu-gpl-v2
 
 GNU_CONFIGURE=		yes
@@ -18,6 +18,8 @@ USE_LIBTOOL=		yes
 USE_TOOLS+=		pkg-config
 
 PKGCONFIG_OVERRIDE+=	libmenu-cache/libmenu-cache.pc.in
+
+LDFLAGS.SunOS+=	-lsocket -lnsl
 
 post-install:
 	${INSTALL_DATA} ${WRKSRC}/README \

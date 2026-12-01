@@ -1,18 +1,16 @@
-# $NetBSD: Makefile,v 1.18 2016/03/25 21:05:30 joerg Exp $
-#
+# $NetBSD: Makefile,v 1.28 2025/08/12 15:02:09 leot Exp $
 
-DISTNAME=		monit-5.8
-PKGREVISION=		1
+DISTNAME=		monit-5.35.2
 CATEGORIES=		sysutils
-MASTER_SITES=		http://mmonit.com/monit/dist/
+MASTER_SITES=		https://mmonit.com/monit/dist/
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://mmonit.com/monit/
+HOMEPAGE=		https://mmonit.com/monit/
 COMMENT=		Monitors processes, files, directories and devices
 LICENSE=		gnu-agpl-v3
 
 # no platform specific code yet
-BROKEN_ON_PLATFORM+=	BSDOS-*-* DragonFly-*-* Interix-*-* IRIX-*-* OSF1-*-*
+BROKEN_ON_PLATFORM+=	DragonFly-*-* IRIX-*-* OSF1-*-*
 
 USE_TOOLS+=		gmake gzcat flex yacc
 USE_PKGLOCALEDIR=	yes
@@ -41,13 +39,12 @@ CONF_FILES_MODE=	0600
 
 OWN_DIRS+=		${PKG_SYSCONFDIR}/monit.d
 
-DOC_SUBDIR=		share/docs/monit
+DOC_SUBDIR=		share/doc/monit
 DOCDIR=			${PREFIX}/${DOC_SUBDIR}
 EG_SUBDIR=		share/examples/monit
 EGDIR=			${PREFIX}/${EG_SUBDIR}
 
-M_DOCFILES=		CHANGES COPYING README
-M_DOCFILES+=		doc/PLATFORMS
+M_DOCFILES=		CHANGES COPYING
 
 SUBST_CLASSES+=		monit
 SUBST_STAGE.monit=	pre-configure
@@ -73,6 +70,8 @@ post-install:
 	${INSTALL_DATA_DIR} ${DESTDIR}${EGDIR}
 	${INSTALL_DATA} ${WRKSRC}/monitrc ${DESTDIR}${EGDIR}/monitrc.sample
 
+.include "../../mk/pam.buildlink3.mk"
 .include "../../mk/pthread.buildlink3.mk"
+.include "../../devel/zlib/buildlink3.mk"
 .include "../../security/openssl/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

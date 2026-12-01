@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.21 2016/02/26 11:27:20 jperkin Exp $
+# $NetBSD: Makefile,v 1.32 2024/04/03 21:23:32 wiz Exp $
 
-DISTNAME=	xf86-video-savage-2.3.8
-PKGREVISION=	1
+DISTNAME=	xf86-video-savage-2.4.1
 CATEGORIES=	x11
 MASTER_SITES=	${MASTER_SITE_XORG:=driver/}
-EXTRACT_SUFX=	.tar.bz2
+EXTRACT_SUFX=	.tar.xz
 
-MAINTAINER=	joerg@NetBSD.org
-HOMEPAGE=	http://xorg.freedesktop.org/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://xorg.freedesktop.org/
 COMMENT=	Modular Xorg S3 Savage video driver
 
 CONFIGURE_ARGS+=	--enable-dri
@@ -16,11 +15,12 @@ USE_LIBTOOL=	yes
 GNU_CONFIGURE=	yes
 USE_TOOLS+=	pkg-config
 
+RELRO_SUPPORTED=	partial
+
 CONFIGURE_ENV.SunOS+=	DRIVER_MAN_SUFFIX=4
 
+X11_DRV_NAME=	savage
+.include "../../meta-pkgs/modular-xorg/avoid-duplicate.mk"
 .include "../../x11/modular-xorg-server/buildlink3.mk"
-.include "../../x11/randrproto/buildlink3.mk"
-.include "../../x11/renderproto/buildlink3.mk"
-.include "../../x11/videoproto/buildlink3.mk"
-.include "../../x11/xextproto/buildlink3.mk"
+.include "../../x11/xorgproto/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

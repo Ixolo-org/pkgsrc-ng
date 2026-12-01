@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.14 2025/11/16 20:50:53 wiz Exp $
+
+BLAKE2s (cachecontrol-0.14.4.tar.gz) = 26503351f803175f1dd49dcb383a9cd59d829df3a4fe51e6c8441f6a99e6bca6
+SHA512 (cachecontrol-0.14.4.tar.gz) = 47123aa4985f117395777e79670d3d7c08ed4cc508a0fa0ca167d909128348c2b3711e21f8c447e4ad476e383b999932edcc0e019adfe027abf7799ddcedf645
+Size (cachecontrol-0.14.4.tar.gz) = 16150 bytes

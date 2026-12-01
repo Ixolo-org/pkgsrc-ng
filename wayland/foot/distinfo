@@ -1,0 +1,11 @@
+$NetBSD: distinfo,v 1.2 2026/07/06 18:26:41 bsiegert Exp $
+
+BLAKE2s (foot-1.27.0.tar.gz) = 0ad2b8e5b56cd4b81878097f061bf8f77c2750ac4939395835f9c4f5141478df
+SHA512 (foot-1.27.0.tar.gz) = fb8845b84bd25d65043bf3452e7eb4f17561465713251b06259dff02dec9e8ca177c3efaeaf64533b4922738da06277ae08fa1790f25e25f28f89ab8fabf7873
+Size (foot-1.27.0.tar.gz) = 1196101 bytes
+SHA1 (patch-char32.c) = 2fcbe522716f81eb68181745a490a32e493d1065
+SHA1 (patch-config.c) = f3639ee869c2a667f66bf10880b9fab2f5e35c73
+SHA1 (patch-meson.build) = ed84dfab137e9a0be7d464d5f78b8dcbe94956f8
+SHA1 (patch-server.c) = 2d27b2c391e3c624ef6573faca641050549f5966
+SHA1 (patch-slave.c) = 7ed9560294fbbecfca49f4c09e6617fa7e8f131d
+SHA1 (patch-utils_xtgettcap.c) = c19b19367a863fae012b15b447d2389671ddd90d

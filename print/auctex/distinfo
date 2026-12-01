@@ -1,6 +1,6 @@
-$NetBSD: distinfo,v 1.17 2016/08/20 12:27:32 mef Exp $
+$NetBSD: distinfo,v 1.25 2024/05/01 20:36:20 wiz Exp $
 
-SHA1 (auctex-11.89.tar.gz) = 339244eee9ac932b6a6e342313ea7ea8653d86f7
-RMD160 (auctex-11.89.tar.gz) = 8926fe01a469bd145ddc191eb76e63712302d14f
-SHA512 (auctex-11.89.tar.gz) = a78ddefb46c1eb271646f3c4e723f49a913e391eb58263df3d3de272bc1ad5b70c0a9de682f28124aa5a48b36c030b3e83425667ee1a1973a054ff03ef1d8be9
-Size (auctex-11.89.tar.gz) = 1332904 bytes
+BLAKE2s (auctex-13.3.tar.gz) = f46f4e57d5ab2e8f2352ea597605c28bb874de8092e729da17d11b892c24110b
+SHA512 (auctex-13.3.tar.gz) = 32d6f3c968a27dd5e7862993419bfa0f5e5228abca7478341a06fce153f333410cd230f8266e6b0e4fb5e4247864710e3f572b6a837c99c2879d38899590f678
+Size (auctex-13.3.tar.gz) = 1695608 bytes
+SHA1 (patch-configure) = 9638660731d838c6fb0244f694bf11a4b0f818d7

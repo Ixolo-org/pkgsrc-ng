@@ -1,20 +1,21 @@
-# $NetBSD: Makefile,v 1.10 2016/08/07 13:19:24 nils Exp $
+# $NetBSD: Makefile,v 1.22 2026/09/02 19:04:03 wiz Exp $
 
-DISTNAME=	sslh-1.18
+DISTNAME=	sslh-2.2.4
+PKGREVISION=	2
 CATEGORIES=	net
 MASTER_SITES=	${MASTER_SITE_GITHUB:=yrutschle/}
 GITHUB_TAG=	v${PKGVERSION_NOREV}
 
 MAINTAINER=	nils@NetBSD.org
-HOMEPAGE=	http://www.rutschle.net/tech/sslh.shtml
+HOMEPAGE=	https://www.rutschle.net/tech/sslh/README.html
 COMMENT=	Multiplex ssl, ssh, and other connections on the same port
 LICENSE=	gnu-gpl-v2
 
-# version.h created too late
-MAKE_JOBS_SAFE=	no
-
+GNU_CONFIGURE=	yes
 USE_TOOLS+=	gmake gzip pod2man
-USE_LANGUAGES=	c
+
+# error: 'for' loop initial declarations are only allowed in C99 mode
+FORCE_C_STD=	c99
 
 MAKE_FLAGS+=	USELIBWRAP=1
 
@@ -27,6 +28,8 @@ RCD_SCRIPTS=	sslh
 AUTO_MKDIRS=	yes
 REPLACE_SH+=	genver.sh
 
+CFLAGS.SunOS+=	-D__EXTENSIONS__ # vasprintf
+
 do-install:
 	${INSTALL_PROGRAM} ${WRKSRC}/sslh-fork ${DESTDIR}${PREFIX}/sbin/sslh
 	${INSTALL_PROGRAM} ${WRKSRC}/sslh-select ${DESTDIR}${PREFIX}/sbin
@@ -36,10 +39,11 @@ do-install:
 	${INSTALL_DATA} ${WRKSRC}/example.cfg ${DESTDIR}${EGDIR}
 	${INSTALL_DATA} ${WRKSRC}/basic.cfg ${DESTDIR}${EGDIR}
 	${INSTALL_DATA} ${WRKSRC}/README.md ${DESTDIR}${PREFIX}/${DOCDIR}
-	${INSTALL_DATA} ${WRKSRC}/README.MacOSX ${DESTDIR}${PREFIX}/${DOCDIR}
 	${INSTALL_DATA} ${WRKSRC}/ChangeLog ${DESTDIR}${PREFIX}/${DOCDIR}
 
 .include "../../devel/libconfig/buildlink3.mk"
+.include "../../devel/libev/buildlink3.mk"
 .include "../../devel/libgetopt/buildlink3.mk"
+.include "../../devel/pcre2/buildlink3.mk"
 .include "../../security/tcp_wrappers/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

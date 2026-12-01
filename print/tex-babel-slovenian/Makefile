@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.1 2015/05/04 12:42:45 markd Exp $
+# $NetBSD: Makefile,v 1.6 2026/03/28 23:53:31 markd Exp $
 
 DISTNAME=	babel-slovenian
-PKGNAME=	tex-${DISTNAME}-1.2i
-TEXLIVE_REV=	30351
+PKGNAME=	tex-${DISTNAME}-1.2p
+TEXLIVE_REV=	77682
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/babel-slovenian
+HOMEPAGE=	https://ctan.org/pkg/babel-slovenian
 COMMENT=	Babel support for typesetting Slovenian
 LICENSE=	lppl-1.3c
 

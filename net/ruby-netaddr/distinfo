@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2016/03/15 14:48:09 taca Exp $
+$NetBSD: distinfo,v 1.11 2022/08/28 04:20:25 taca Exp $
 
-SHA1 (netaddr-1.5.1.gem) = abd1b92e3f7743496633583e643ce227836d0ae0
-RMD160 (netaddr-1.5.1.gem) = 3372fa3fbcf92befc2051516192746a68e85b151
-SHA512 (netaddr-1.5.1.gem) = 2ecf712c21d1a8d42a350e4328a20736a81211bf4c068e740074fa0e06193add1d6097fa8dd4080727157af76f264a5c33eb32309f33ee086067f3c587c90ffd
-Size (netaddr-1.5.1.gem) = 41472 bytes
+BLAKE2s (netaddr-2.0.6.gem) = 77c4e816c301b4d7df0696443a97b0e16e50b3b5d4c0a072e9e0510a7c58e544
+SHA512 (netaddr-2.0.6.gem) = ba1f54b8bfc1032e24b85830b641300f3a9db3e00dbd7bd40fda695547791285d9397211bd9e3305a653a30657edd798ddd057bad0c220ccd00fce38c0adfdc5
+Size (netaddr-2.0.6.gem) = 23552 bytes

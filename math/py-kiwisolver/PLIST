@@ -1,0 +1,15 @@
+@comment $NetBSD: PLIST,v 1.6 2025/04/13 11:05:51 wiz Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/kiwisolver/__init__.py
+${PYSITELIB}/kiwisolver/__init__.pyc
+${PYSITELIB}/kiwisolver/__init__.pyo
+${PYSITELIB}/kiwisolver/_cext.pyi
+${PYSITELIB}/kiwisolver/_cext.so
+${PYSITELIB}/kiwisolver/exceptions.py
+${PYSITELIB}/kiwisolver/exceptions.pyc
+${PYSITELIB}/kiwisolver/exceptions.pyo
+${PYSITELIB}/kiwisolver/py.typed

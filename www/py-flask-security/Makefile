@@ -1,27 +1,26 @@
-# $NetBSD: Makefile,v 1.10 2016/06/08 17:43:47 wiz Exp $
+# $NetBSD: Makefile,v 1.27 2026/08/21 17:00:52 adam Exp $
 
-DISTNAME=	Flask-Security-1.7.5
-PKGNAME=	${PYPKGPREFIX}-${DISTNAME:tl}
+DISTNAME=	flask_security-5.8.2
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME:S/_/-/}
 CATEGORIES=	www python
 MASTER_SITES=	${MASTER_SITE_PYPI:=F/Flask-Security/}
 
 MAINTAINER=	kleink@NetBSD.org
-HOMEPAGE=	http://pythonhosted.org/Flask-Security/
+HOMEPAGE=	https://flask-security.readthedocs.io/
 COMMENT=	Simple security for Flask apps
 LICENSE=	mit
 
-DEPENDS+=	${PYPKGPREFIX}-flask>=0.9:../../www/py-flask
-DEPENDS+=	${PYPKGPREFIX}-flask-login>=0.2.3:../../www/py-flask-login
-DEPENDS+=	${PYPKGPREFIX}-flask-mail>=0.7.3:../../www/py-flask-mail
-DEPENDS+=	${PYPKGPREFIX}-flask-principal>=0.3.3:../../www/py-flask-principal
-DEPENDS+=	${PYPKGPREFIX}-flask-wtf>=0.8:../../www/py-flask-wtf
-DEPENDS+=	${PYPKGPREFIX}-itsdangerous>=0.17:../../security/py-itsdangerous
-DEPENDS+=	${PYPKGPREFIX}-passlib>=1.6.1:../../security/py-passlib
+TOOL_DEPENDS+=	${PYPKGPREFIX}-flit_core>=4:../../devel/py-flit_core
+DEPENDS+=	${PYPKGPREFIX}-email_validator>=2.3.0:../../mail/py-email_validator
+DEPENDS+=	${PYPKGPREFIX}-flask>=3.1.1:../../www/py-flask
+DEPENDS+=	${PYPKGPREFIX}-flask-login>=0.6.3:../../www/py-flask-login
+DEPENDS+=	${PYPKGPREFIX}-flask-principal>=0.4.0:../../www/py-flask-principal
+DEPENDS+=	${PYPKGPREFIX}-flask-wtf>=1.1.2:../../www/py-flask-wtf
+DEPENDS+=	${PYPKGPREFIX}-markupsafe>=2.1.0:../../textproc/py-markupsafe
+DEPENDS+=	${PYPKGPREFIX}-passlib>=1.9.3:../../security/py-passlib
+DEPENDS+=	${PYPKGPREFIX}-wtforms>=3.0.0:../../www/py-wtforms
 
-USE_LANGUAGES=	# empty
+USE_LANGUAGES=	# none
 
-post-extract:
-	${FIND} ${WRKSRC} -type f -name .DS_Store -exec ${RM} {} \;
-
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

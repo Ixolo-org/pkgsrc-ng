@@ -1,7 +1,8 @@
-# $NetBSD: Makefile,v 1.13 2016/08/21 19:16:58 fhajny Exp $
+# $NetBSD: Makefile,v 1.39 2026/01/07 08:46:09 wiz Exp $
 #
 
-.include "../../databases/libdbi-driver-sqlite3/Makefile_drivers"
+PKGREVISION= 23
+.include "../../databases/libdbi-driver-sqlite3/driver.mk"
 
 LICENSE=		gnu-lgpl-v2.1
 

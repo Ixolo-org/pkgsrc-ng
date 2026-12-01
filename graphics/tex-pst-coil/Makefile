@@ -1,8 +1,8 @@
-# $NetBSD: Makefile,v 1.3 2015/06/14 11:26:43 markd Exp $
+# $NetBSD: Makefile,v 1.5 2025/05/08 09:20:24 markd Exp $
 
 DISTNAME=	pst-coil
-PKGNAME=	tex-${DISTNAME}-1.07
-TEXLIVE_REV=	37377
+PKGNAME=	tex-${DISTNAME}-1.08
+TEXLIVE_REV=	72030
 
 MAINTAINER=	minskim@NetBSD.org
 COMMENT=	PSTricks package for coils, etc

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.8 2023/04/25 11:36:41 adam Exp $
+
+BLAKE2s (jupyter_console-6.6.3.tar.gz) = 0d426a704d738fbe97464d2a9cde992b90f310666bdf6a6b9671435a47919b03
+SHA512 (jupyter_console-6.6.3.tar.gz) = fc896dfc783648127690458712e90eced9578629dd55e3bfc9e15319ffa919c118c78d7872f0274455c3996fa9321bccdfa204b94b45a2de733b7703894c9034
+Size (jupyter_console-6.6.3.tar.gz) = 34363 bytes

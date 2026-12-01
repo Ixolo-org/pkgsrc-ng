@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.11 2014/12/15 11:55:04 jperkin Exp $
+# $NetBSD: Makefile,v 1.13 2023/12/17 16:06:35 zafer Exp $
 #
 
 DISTNAME=		gzrt-0.8
 PKGNAME=		gzrecover-0.8
 CATEGORIES=		archivers
-MASTER_SITES=		http://www.urbanophile.com/arenn/hacking/gzrt/
+MASTER_SITES=		https://www.urbanophile.com/arenn/hacking/gzrt/
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.urbanophile.com/arenn/hacking/gzrt/
+HOMEPAGE=		https://www.urbanophile.com/arenn/hacking/gzrt/
 COMMENT=		GZip Recovery Toolkit
 LICENSE=		gnu-gpl-v2
 

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 03:29:38 agc Exp $
+$NetBSD: distinfo,v 1.7 2021/10/26 10:20:07 nia Exp $
 
-SHA1 (uthash-1.9.9.tar.gz) = 562f583d365ab21dc5dc0963241bea415fd26012
-RMD160 (uthash-1.9.9.tar.gz) = 031d5e7655238992595d9996c6c97d8796e79283
-SHA512 (uthash-1.9.9.tar.gz) = 40b888529db6baba7bdb0a11c3f782719c40470f6b8e4d75ed480c4c465606e990abf65786156a93f4e2f9c8805cbc098550cc3c62e33b7345fa5bf6d146a8c4
-Size (uthash-1.9.9.tar.gz) = 225620 bytes
+BLAKE2s (uthash-2.3.0.tar.gz) = 869d7aa8a70c363c589e52b722e1cfad5b173a2209c787c157ad9378a174128c
+SHA512 (uthash-2.3.0.tar.gz) = 3b01f1074790fb242900411cb16eb82c1a9afcf58e3196a0f4611d9d7ef94690ad38c0a500e7783d3efa20328aa8d6ab14f246be63b3b3d385502ba2b6b2a294
+Size (uthash-2.3.0.tar.gz) = 191291 bytes

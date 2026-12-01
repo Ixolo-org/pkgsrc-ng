@@ -1,29 +1,27 @@
-# $NetBSD: Makefile,v 1.15 2016/07/09 13:03:43 wiz Exp $
+# $NetBSD: Makefile,v 1.33 2025/04/12 20:03:46 adam Exp $
 
-DISTNAME=	pyutil-2.0.0
+DISTNAME=	pyutil-3.3.6
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
-CATEGORIES=	devel
+PKGREVISION=	2
+CATEGORIES=	devel python
 MASTER_SITES=	${MASTER_SITE_PYPI:=p/pyutil/}
 
-MAINTAINER=	gdt@ir.bbn.com
-HOMEPAGE=	http://pypi.python.org/pypi/pyutil
+MAINTAINER=	gdt@NetBSD.org
+HOMEPAGE=	https://github.com/tpltnt/pyutil
 COMMENT=	Collection of mature utilities for Python programmers
 LICENSE=	gnu-gpl-v2
 
-DEPENDS+=	${PYPKGPREFIX}-setuptools_trial-[0-9]*:../../devel/py-setuptools_trial
-DEPENDS+=	${PYPKGPREFIX}-simplejson-[0-9]*:../../converters/py-simplejson
-DEPENDS+=	${PYPKGPREFIX}-zbase32-[0-9]*:../../converters/py-zbase32
+CONFLICTS+=	passphrase-[0-9]*
+
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+TOOL_DEPENDS+=	${PYPKGPREFIX}-versioneer-[0-9]*:../../devel/py-versioneer
+DEPENDS+=	${PYPKGPREFIX}-simplejson>=2.1.0:../../converters/py-simplejson
+TEST_DEPENDS+=	${PYPKGPREFIX}-mock>=1.3.0:../../devel/py-mock
+TEST_DEPENDS+=	${PYPKGPREFIX}-twisted>=0:../../net/py-twisted
 
 USE_LANGUAGES=	# none
 
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # py-twisted via py-setuptools_trial, py-zbase32
+PYTHON_SELF_CONFLICT=	yes
 
-REPLACE_PYTHON+=	pyutil/test/current/test_mathutil.py
-REPLACE_PYTHON+=	pyutil/benchmarks/bench_xor.py pyutil/lineutil.py pyutil/scripts/*.py pyutil/test/*/*.py
-
-post-extract:
-	cd ${WRKSRC}; ${RM} pyutil/*.py~
-
-.include "../../lang/python/application.mk"
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

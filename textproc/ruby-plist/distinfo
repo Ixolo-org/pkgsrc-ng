@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2016/03/15 15:55:42 taca Exp $
+$NetBSD: distinfo,v 1.13 2025/01/02 05:57:26 taca Exp $
 
-SHA1 (plist-3.2.0.gem) = af471e101f07409dcf145657bab2f3ff784acc42
-RMD160 (plist-3.2.0.gem) = f145eb550fc6b59712bdc51546ce3211379905a5
-SHA512 (plist-3.2.0.gem) = 87035859b346b2b59284c5389025570ed678a4fc584bc07e8b1e3246fafc5d0f39818505cb15eb7f45e4aaa680c67d56be9e5f73d5f99f96eded885c3f5dac32
-Size (plist-3.2.0.gem) = 38912 bytes
+BLAKE2s (plist-3.7.2.gem) = 98aed2bed434a7361db5b6d409cf6e39db61ec525c0440dd423ac2c46918305e
+SHA512 (plist-3.7.2.gem) = 4e63a2968943ec28c6a1fe8e97ffedb5cdb3ce1a7d02390257a598f7c1a73c7d5dcde32beff2556e6c2df14e10abb61e40f1e9252dc07e3f20a12b68501b81c3
+Size (plist-3.7.2.gem) = 9216 bytes

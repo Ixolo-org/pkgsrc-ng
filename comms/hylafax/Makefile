@@ -1,12 +1,23 @@
-# $NetBSD: Makefile,v 1.72 2015/12/29 00:05:54 dholland Exp $
+# $NetBSD: Makefile,v 1.86 2025/08/30 22:44:45 wiz Exp $
 
-DISTNAME=	hylafax-6.0.6
-PKGREVISION=	1
+# This package used to have a complicated upstream situation.  One
+# upstream is "hylafax.org"; the last release was 6.0.7 on 2018-09-18.
+# In 2025, that's ancient and no longer relevant.  The other upstream,
+# using the name HylaFAX+
+# is https://sourceforge.net/projects/hylafax/; the last release is
+# 7.0.10 on 2025-01-23.
+
+# \todo Switch to the sourceforge (Lee Howard <faxguy>) upstream.
+DISTNAME=	hylafax-6.0.7
+#DISTNAME=	hylafax-7.0.10
+PKGREVISION=	5
 CATEGORIES=	comms
 MASTER_SITES=	ftp://ftp.hylafax.org/source/
+#MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=hylafax/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.hylafax.org/
+HOMEPAGE=	https://www.hylafax.org/
+#HOMEPAGE=	https://sourceforge.net/projects/hylafax/
 COMMENT=	Telecommunication and fax server system
 LICENSE=	sgi-free-software-b-v2.0
 
@@ -30,6 +41,9 @@ CONFIGURE_ENV+=		OPTIMIZER=${CFLAGS:Q}
 CONFIGURE_ENV+=		VARBASE=${VARBASE}
 CHECK_PORTABILITY_SKIP=	rpm/jobcontrol.sh
 MANCOMPRESSED=		yes
+
+# Relocations result in a linker error
+MKPIE_SUPPORTED=	no
 
 FAXUSER?=	uucp
 FAXGROUP?=	dialer

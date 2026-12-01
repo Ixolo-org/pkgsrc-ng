@@ -1,4 +1,4 @@
-# $NetBSD: INSTALL,v 1.4 2014/10/28 02:08:38 cheusov Exp $
+# $NetBSD: INSTALL,v 1.7 2022/07/24 20:56:56 nia Exp $
 
 UNAME="@UNAME@"
 PKG_ADMIN="@PKG_ADMIN@"
@@ -38,6 +38,7 @@ PRE-INSTALL)
 
 	if ${TEST} "${OS_VERSION}" != "${PKG_VERSION}" ;then 
 		echo "The Operating System version (${OS_VERSION}) does not match ${PKG_VERSION}"
+		echo "To force installation of this package, add CHECK_OSABI=no to pkg_install.conf"
 		exit 1
 	fi
 	;;

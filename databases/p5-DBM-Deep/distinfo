@@ -1,7 +1,6 @@
-$NetBSD: distinfo,v 1.15 2016/01/02 12:50:12 wen Exp $
+$NetBSD: distinfo,v 1.21 2024/01/04 10:48:55 wiz Exp $
 
-SHA1 (DBM-Deep-2.0013.tar.gz) = 20a9a126992870a9b0cf5fa35d729253de36296b
-RMD160 (DBM-Deep-2.0013.tar.gz) = 5efc3a002d7a2ae0dcf826cf781b9ea9ff8c9828
-SHA512 (DBM-Deep-2.0013.tar.gz) = 67ba8ed0057004620255ffe013379b2f08c0f1878ec921b9c2d97b80b0b68e66e9b8018a3beab1875899863638a500781e6ec19c71ce6cd91583415dacb4e32c
-Size (DBM-Deep-2.0013.tar.gz) = 180399 bytes
+BLAKE2s (DBM-Deep-2.0019.tar.gz) = 980aa14ec04a3d2cca258ae04c4894cbe1ec096c7a1b0e79d2b5acc7f3167ae7
+SHA512 (DBM-Deep-2.0019.tar.gz) = c24fda1fbdca65e9697102b26f15aa4b1aacda84617b2dce25a76ea4d35ea6ebcd24b8b9ed4ffcf72e208be505d4202f8c55b7ddb50dd21ce71620293c869e7b
+Size (DBM-Deep-2.0019.tar.gz) = 181482 bytes
 SHA1 (patch-aa) = 7427e1fda0174b8c80c0cbb5fa9c84308a16a9b3

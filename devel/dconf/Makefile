@@ -1,6 +1,7 @@
-# $NetBSD: Makefile,v 1.33 2016/04/20 22:00:55 prlw1 Exp $
+# $NetBSD: Makefile,v 1.76 2026/09/02 19:01:23 wiz Exp $
 
-DISTNAME=	dconf-0.26.0
+DISTNAME=	dconf-0.40.0
+PKGREVISION=	8
 CATEGORIES=	devel gnome
 MASTER_SITES=	${MASTER_SITE_GNOME:=sources/dconf/${PKGVERSION_NOREV:R}/}
 EXTRACT_SUFX=	.tar.xz
@@ -10,39 +11,54 @@ HOMEPAGE=	https://wiki.gnome.org/Projects/dconf
 COMMENT=	Backend for gsettings
 LICENSE=	gnu-lgpl-v2.1
 
-GNU_CONFIGURE=	yes
+TOOL_DEPENDS+=	libxslt-[0-9]*:../../textproc/libxslt
+TOOL_DEPENDS+=	docbook-xsl-[0-9]*:../../textproc/docbook-xsl
+
 USE_LANGUAGES=	c99
-USE_LIBTOOL=	yes
-USE_TOOLS+=	pkg-config gmake
+USE_TOOLS+=	pkg-config gdbus-codegen
 
-SUBST_CLASSES+=		sysdir
-SUBST_MESSAGE.sysdir=	Fixes hard-coded dconf database directory name
-SUBST_STAGE.sysdir=	post-configure
-SUBST_FILES.sysdir+=	engine/dconf-engine-source-system.c
-SUBST_FILES.sysdir+=	engine/dconf-engine-profile.c
-SUBST_FILES.sysdir+=	tests/engine.c
-SUBST_FILES.sysdir+=	bin/dconf-update.c
-SUBST_FILES.sysdir+=	bin/dconf-update.vala
-SUBST_SED.sysdir=	-e s,/etc,${PKG_SYSCONFDIR},g
+PYTHON_FOR_BUILD_ONLY=	tool
+REPLACE_PYTHON+=	*.py
 
-PKGCONFIG_OVERRIDE+=	client/dconf.pc.in
+# gtk-doc wants to run dconf-scan, but that does not find its library libdconf.so.1
+# https://bugzilla.gnome.org/show_bug.cgi?id=795348
+#MESON_ARGS+=		-D enable-gtk-doc=true
+# man option does not work without gtk-doc option
+#MESON_ARGS+=		-D enable-man=true
+MESON_ARGS+=		-D bash_completion=false
+
+PKGCONFIG_OVERRIDE=		output/meson-private/dconf.pc
+PKGCONFIG_OVERRIDE_STAGE=	post-build
 
 .include "../../mk/bsd.prefs.mk"
 
-SUBST_CLASSES.Darwin+=	libname
-SUBST_STAGE.libname=	pre-configure
-SUBST_FILES.libname=	client/Makefile.in
-SUBST_FILES.libname+=	gsettings/Makefile.in
-SUBST_SED.libname=	-e "s|-Wl,-soname=|-install_name ${PREFIX}/lib/|g"
-SUBST_SED.libname+=	-e "/^libdconfsettings_so_LDFLAGS/s,$$, -install_name ${PREFIX}/lib/gio/modules/libdconfsettings.so,g"
+post-install:
+.if ${OPSYS} == "Darwin"
+	install_name_tool \
+	    -id ${PREFIX}/lib/libdconf.dylib \
+	    -change \
+	    "@rpath/libdconf.1.dylib" \
+	    "${PREFIX}/lib/libdconf.1.dylib" \
+	    ${DESTDIR}${PREFIX}/lib/libdconf.1.dylib
+	install_name_tool \
+	    -id ${PREFIX}/lib/gio/modules/libdconfsettings.dylib \
+	    -change \
+	    "@rpath/libdconfsettings.dylib" \
+	    "${PREFIX}/gio/modules/libdconfsettings.dylib" \
+	    ${DESTDIR}${PREFIX}/lib/gio/modules/libdconfsettings.dylib
+	install_name_tool \
+	    -id ${PREFIX}/lib/libdconf.dylib \
+	    -change \
+	    "@rpath/libdconf.1.dylib" \
+	    "${PREFIX}/lib/libdconf.1.dylib" \
+	    ${DESTDIR}${PREFIX}/bin/dconf
+.endif
 
-BUILD_DEPENDS+=	gdbus-codegen-[0-9]*:../../devel/gdbus-codegen
-BUILD_DEPENDS+=	libxslt-[0-9]*:../../textproc/libxslt
-BUILD_DEPENDS+=	docbook-xsl-[0-9]*:../../textproc/docbook-xsl
-
-BUILDLINK_DEPMETHOD.vala=	build
-BUILDLINK_API_DEPENDS.vala+=	vala>=0.18.0
 .include "../../lang/vala/buildlink3.mk"
 BUILDLINK_API_DEPENDS.glib2+=	glib2>=2.44.0
+#.include "../../textproc/gtk-doc/buildlink3.mk"
 .include "../../devel/glib2/modules.mk"
+.include "../../devel/meson/build.mk"
+.include "../../sysutils/dbus/buildlink3.mk"
+.include "../../lang/python/application.mk"
 .include "../../mk/bsd.pkg.mk"

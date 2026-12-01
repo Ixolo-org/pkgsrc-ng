@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.10 2014/12/30 14:47:45 plunky Exp $
+# $NetBSD: Makefile,v 1.12 2025/05/31 20:25:46 zafer Exp $
 #
 
 DISTNAME=	zyGrib-maps-2.4
 PKGREVISION=	6
 CATEGORIES=	misc
-MASTER_SITES=	http://www.zygrib.org/getfile.php?file=
+MASTER_SITES=	#http://www.zygrib.org/getfile.php?file=
 DISTFILES=	zyGrib_maps2.4.tgz
 
 MAINTAINER=	plunky@NetBSD.org
-HOMEPAGE=	http://www.zygrib.org/
+HOMEPAGE=	https://www.zygrib.org/
 COMMENT=	High resolution map files for zyGrib
 LICENSE=	gnu-gpl-v3
 

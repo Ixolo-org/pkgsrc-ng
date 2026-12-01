@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.49 2016/08/03 10:22:51 adam Exp $
+# $NetBSD: Makefile,v 1.74 2026/09/02 19:02:35 wiz Exp $
 
 DISTNAME=		g2-0.50
-PKGREVISION=		21
+PKGREVISION=		43
 CATEGORIES=		graphics
-MASTER_SITES=		http://g2.sourceforge.net/pub/
+#MASTER_SITES=		http://g2.sourceforge.net/pub/
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://g2.sourceforge.net/
+#HOMEPAGE=		https://g2.sourceforge.net/
 COMMENT=		Powerful, easy to use 2D graphics library
 
 GNU_CONFIGURE=		yes
@@ -28,6 +28,12 @@ post-install:
 		${DESTDIR}${PREFIX}/share/doc/g2
 	cd ${WRKSRC}/demo && ${INSTALL_DATA} *.c *.f *.inc  \
 		${DESTDIR}${PREFIX}/share/examples/g2
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../graphics/gd/buildlink3.mk"
 .include "../../lang/perl5/module.mk"

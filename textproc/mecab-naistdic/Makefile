@@ -1,5 +1,4 @@
-# $NetBSD: Makefile,v 1.6 2015/11/25 12:53:42 jperkin Exp $
-#
+# $NetBSD: Makefile,v 1.8 2026/01/09 07:43:24 wiz Exp $
 
 DISTNAME=	mecab-naist-jdic-0.6.3-20100801
 PKGNAME=	${DISTNAME:S/naist-jdic/naistjdic/}
@@ -8,11 +7,11 @@ CATEGORIES=	japanese textproc
 MASTER_SITES=	${MASTER_SITE_OSDN:=naist-jdic/48487/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://osdn.jp/projects/naist-jdic/wiki/FrontPage
+#HOMEPAGE=	http://osdn.jp/projects/naist-jdic/wiki/FrontPage
 COMMENT=	Japanese Morphological Dictionary for MeCab
 LICENSE=	modified-bsd
 
-BUILD_DEPENDS+=	mecab-base-[0-9]*:../../textproc/mecab-base
+TOOL_DEPENDS+=	mecab-base-[0-9]*:../../textproc/mecab-base
 
 GNU_CONFIGURE=	yes
 

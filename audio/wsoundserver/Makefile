@@ -1,20 +1,24 @@
-# $NetBSD: Makefile,v 1.58 2015/07/04 16:18:28 joerg Exp $
+# $NetBSD: Makefile,v 1.77 2026/09/02 19:01:02 wiz Exp $
 #
 
 DISTNAME=	WSoundServer-0.4.0
 PKGNAME=	wsoundserver-0.4.0
-PKGREVISION=	25
+PKGREVISION=	40
 CATEGORIES=	audio wm windowmaker
 MASTER_SITES=	# ftp://shadowmere.student.utwente.nl/pub/WindowMaker/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://shadowmere.student.utwente.nl/
+#HOMEPAGE=	http://shadowmere.student.utwente.nl/
 COMMENT=	Sound server for windowmaker
 LICENSE=	modified-bsd
 
 GNU_CONFIGURE=		YES
 USE_LIBTOOL=		YES
 USE_TOOLS+=		pkg-config
+
+.include "../../mk/oss.buildlink3.mk"
+
+LIBS+=			${LIBOSSAUDIO}
 
 CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR:Q}	# not really needed
 CONFIGURE_ENV+=		ac_cv_path_AUDIOFILE_CONFIG="pkg-config audiofile"
@@ -24,7 +28,7 @@ EGDIR=			${PREFIX}/share/examples/wsoundserver
 CONF_FILES=		${EGDIR:Q}/WMSound ${PKG_SYSCONFDIR:Q}/WMSound
 
 SUBST_CLASSES+=		1x
-SUBST_STAGE.1x=		post-patch
+SUBST_STAGE.1x=		pre-configure
 SUBST_MESSAGE.1x=	Changing the man page category from 1x to 1.
 SUBST_FILES.1x=		doc/*
 SUBST_SED.1x=		-e s,1x,1,g
@@ -44,15 +48,6 @@ post-patch:
 
 post-install:
 	${INSTALL_DATA} ${WRKSRC:Q}/WMSound ${DESTDIR}${EGDIR}
-
-.include "../../mk/bsd.prefs.mk"
-
-.if ${OPSYS} == "Interix"
-.  include "../../audio/esound/buildlink3.mk"
-CONFIGURE_ARGS+=	--enable-esound
-.else
-.  include "../../mk/oss.buildlink3.mk"
-.endif
 
 BUILDLINK_DEPMETHOD.libXt?=	build
 

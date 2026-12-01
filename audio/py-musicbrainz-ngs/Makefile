@@ -1,24 +1,19 @@
-# $NetBSD: Makefile,v 1.3 2014/01/25 10:29:57 wiz Exp $
+# $NetBSD: Makefile,v 1.8 2025/04/14 06:04:54 adam Exp $
 
-DISTNAME=	v0.4
-PKGNAME=	${PYPKGPREFIX}-musicbrainz-ngs-0.4
-CATEGORIES=	audio net
-MASTER_SITES=	https://github.com/alastair/python-musicbrainz-ngs/archive/
+DISTNAME=	musicbrainzngs-0.7.1
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME:S/ngs/-ngs/}
+PKGREVISION=	1
+CATEGORIES=	audio net python
+MASTER_SITES=	${MASTER_SITE_PYPI:=m/musicbrainzngs/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	https://github.com/alastair/python-musicbrainz-ngs
-COMMENT=	Python bindings for Musicbrainz' NGS service
+HOMEPAGE=	https://github.com/alastair/python-musicbrainzngs
+COMMENT=	Python bindings for Musicbrainz NGS service
 LICENSE=	2-clause-bsd
 
-DEPENDS+=	${PYPKGPREFIX}-expat-[0-9]*:../../textproc/py-expat
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
 
-WRKSRC=		${WRKDIR}/python-musicbrainz-ngs-0.4
-DIST_SUBDIR=	py-musicbrainz-ngs
+USE_LANGUAGES=	# none
 
-EGG_NAME=			musicbrainzngs-0.4
-
-do-test:
-	cd ${WRKSRC} && ${PYTHONBIN} setup.py test
-
-.include "../../lang/python/distutils.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

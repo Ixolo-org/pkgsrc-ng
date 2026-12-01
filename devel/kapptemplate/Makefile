@@ -1,18 +1,22 @@
-# $NetBSD: Makefile,v 1.13 2016/03/05 11:28:22 jperkin Exp $
+# $NetBSD: Makefile,v 1.81 2026/09/06 11:02:43 markd Exp $
 
-DISTNAME=	kapptemplate-${_KDE_VERSION}
-PKGREVISION=	3
+DISTNAME=	kapptemplate-${KAPPSVER}
 CATEGORIES=	devel
+
+HOMEPAGE=	https://kde.org/applications/development/kapptemplate/
 COMMENT=	KDE Template Generator
+LICENSE=	gnu-gpl-v2 AND gnu-fdl-v1.2
 
-.include "../../meta-pkgs/kde4/Makefile.kde4"
+.include "../../meta-pkgs/kde/applications.mk"
 
-USE_TOOLS+=	gmake tar
+TOOL_DEPENDS+=	kf6-kdoctools>=6.18.0:../../devel/kf6-kdoctools
 
-.include "../../meta-pkgs/kde4/kde4.mk"
+USE_TOOLS+=	gmake msgmerge
 
+.include "../../devel/kf6-kio/buildlink3.mk"
 .include "../../graphics/hicolor-icon-theme/buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
-.include "../../x11/kdelibs4/buildlink3.mk"
-
+.include "../../x11/kf6-kirigami/buildlink3.mk"
+.include "../../x11/kirigami-addons/buildlink3.mk"
+.include "../../x11/qt6-qtbase/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,21 +1,28 @@
-# $NetBSD: Makefile,v 1.86 2016/04/15 20:59:16 mrg Exp $
-#
+# $NetBSD: Makefile,v 1.104 2026/05/03 22:04:04 mrg Exp $
 
-DISTNAME=	bozohttpd-20160415
+DISTNAME=	bozohttpd-20260503
 CATEGORIES=	www
 MASTER_SITES=	${MASTER_SITE_LOCAL}
 EXTRACT_SUFX=	.tar.bz2
 
-MAINTAINER=	mrg@eterna.com.au
-HOMEPAGE=	http://www.eterna.com.au/bozohttpd/
+MAINTAINER=	mrg@eterna23.net
+HOMEPAGE=	http://www.eterna23.net/bozohttpd/
 COMMENT=	Bozotic HTTP server; small and secure
+LICENSE=	2-clause-bsd
+
+BOZO_CFLAGS+=		-DNO_BLOCKLIST_SUPPORT
+BOZO_CFLAGS+=		-D_GNU_SOURCE -D_DEFAULT_SOURCE
 
 .include "options.mk"
 
-# This package is IP family agnostic.
-BUILD_DEFS+=		IPV6_READY
-
 MAKE_FILE=		Makefile.boot
+
+# Honor pkgsrc's optimization settings, necessary when
+# combined with FORTIFY_SOURCE on e.g. Linux.
+MAKE_FLAGS+=		OPT=${CFLAGS:Q}
+
+# Apply our settings.
+MAKE_FLAGS+=		LOCAL_CFLAGS=${BOZO_CFLAGS:Q}
 
 SUBST_CLASSES+=		paths
 SUBST_MESSAGE.paths=	Fixing paths in manual page.
@@ -25,6 +32,12 @@ SUBST_SED.paths=	-e "s|/usr/pkg/|"${PREFIX:Q}"/|g"
 
 INSTALLATION_DIRS=	libexec ${PKGMANDIR}/man8
 
+# Macs lacked clock_gettime way past its implement-by date.
+.if ${OPSYS} == "Darwin" && ${OPSYS_VERSION} < 101200
+LDFLAGS+=	-lMacportsLegacySupport
+.  include "../../devel/macports-legacy-support/buildlink3.mk"
+.endif
+
 LDFLAGS.SunOS+=		-lsocket -lnsl
 
 do-install:
@@ -32,5 +45,4 @@ do-install:
 	${INSTALL_MAN} ${WRKSRC}/bozohttpd.8 \
 		${DESTDIR}${PREFIX}/${PKGMANDIR}/man8
 
-.include "../../security/openssl/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

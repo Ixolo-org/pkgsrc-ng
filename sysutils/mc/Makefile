@@ -1,13 +1,14 @@
-# $NetBSD: Makefile,v 1.104 2016/07/09 06:39:01 wiz Exp $
+# $NetBSD: Makefile,v 1.137 2026/09/02 19:04:33 wiz Exp $
 
-DISTNAME=	mc-4.8.17
+DISTNAME=	mc-4.8.33
 PKGREVISION=	1
 CATEGORIES=	sysutils
-MASTER_SITES=	http://www.midnight-commander.org/downloads/
-EXTRACT_SUFX=	.tar.bz2
+# Supports HTTPS, but cert is invalid...
+MASTER_SITES=	http://ftp.midnight-commander.org/
+EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	cheusov@NetBSD.org
-HOMEPAGE=	http://www.midnight-commander.org/
+HOMEPAGE=	https://www.midnight-commander.org/
 COMMENT=	User-friendly file manager and visual shell
 LICENSE=	gnu-gpl-v2
 
@@ -17,6 +18,7 @@ USE_PKGLOCALEDIR=	yes
 
 # don't want to pull in python
 CHECK_INTERPRETER_SKIP+=	libexec/mc/extfs.d/s3+
+CHECK_INTERPRETER_SKIP+=	libexec/mc/extfs.d/torrent
 CHECK_INTERPRETER_SKIP+=	libexec/mc/extfs.d/uc1541
 
 # save copies of the configure arguments, harmless
@@ -31,8 +33,9 @@ CHECK_WRKREF_SKIP+=	bin/mcview
 PLIST_SRC+=		${PKGDIR}/PLIST.cons.saver
 .endif
 
+CONFIGURE_ARGS.Darwin+=	ac_cv_func_utimensat=no
 # we need working e2fsprogs and gpm packages first
-CONFIGURE_ARGS+=	--without-ext2undel
+CONFIGURE_ARGS+=	--disable-vfs-undelfs
 CONFIGURE_ARGS+=	--without-gpm-mouse
 CONFIGURE_ARGS+=	UNZIP=${TOOLS_PATH.unzip} ZIP=${TOOLS_PATH.zip}
 
@@ -46,7 +49,7 @@ CONFFILES+=	edit.indent.rc
 CONFFILES+=	filehighlight.ini
 CONFFILES+=	mc.default.keymap
 CONFFILES+=	mc.emacs.keymap
-CONFFILES+=	mc.ext
+CONFFILES+=	mc.ext.ini
 CONFFILES+=	mc.keymap
 CONFFILES+=	mc.menu
 CONFFILES+=	mcedit.menu
@@ -58,7 +61,6 @@ OWN_DIRS+=	${PKG_SYSCONFDIR}/mc
 CONF_FILES+=	${EGDIR}/${i} ${PKG_SYSCONFDIR}/mc/${i}
 .endfor
 
-.include "../../devel/gettext-lib/buildlink3.mk"
-BUILDLINK_API_DEPENDS.glib2+=	glib2>=2.26.0
+BUILDLINK_API_DEPENDS.glib2+=	glib2>=2.32.0
 .include "../../devel/glib2/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

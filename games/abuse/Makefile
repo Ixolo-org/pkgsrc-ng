@@ -1,10 +1,10 @@
-# $NetBSD: Makefile,v 1.29 2015/07/04 16:18:34 joerg Exp $
+# $NetBSD: Makefile,v 1.32 2023/12/30 20:05:02 zafer Exp $
 
 DISTNAME=		abuse_pd
 PKGNAME=		abuse-2.0
 PKGREVISION=		2
 CATEGORIES=		games x11
-MASTER_SITES=		http://public.planetmirror.com/pub/abuse/
+MASTER_SITES=		#
 DISTFILES=		${DISTNAME}.tgz abuse_data.tar.gz
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
@@ -15,6 +15,9 @@ GNU_CONFIGURE=		yes
 CONFIGURE_ENV+=		LDFLAGS=${X11_LDFLAGS:Q}
 USE_TOOLS+=		gmake gtar
 USE_LANGUAGES=		c c++
+
+# Fails with C++14 default language
+FORCE_CXX_STD=		c++03
 
 BROKEN_ON_PLATFORM=	NetBSD-*-arm32
 

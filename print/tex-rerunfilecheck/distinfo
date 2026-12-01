@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2026/03/31 09:03:57 markd Exp $
+
+BLAKE2s (rerunfilecheck.r77682.tar.xz) = ddbda39515c957140f4178319ae7e49a980de7d5eaa2e8fa06848c2fda49a6e2
+SHA512 (rerunfilecheck.r77682.tar.xz) = bf0859dc5db985b29599b7093ec298c1a4c342e2f17d752692f67dc2a927b37591dbc6fef523b5b36bdc5da485004baba42b35a97f16df9f87d5d360d26344d0
+Size (rerunfilecheck.r77682.tar.xz) = 3144 bytes

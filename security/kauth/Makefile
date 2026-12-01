@@ -1,16 +1,17 @@
-# $NetBSD: Makefile,v 1.3 2016/08/21 21:23:15 markd Exp $
+# $NetBSD: Makefile,v 1.80 2026/09/02 19:04:15 wiz Exp $
 
 DISTNAME=	kauth-${KF5VER}
+PKGREVISION=	10
 CATEGORIES=	security
 
 HOMEPAGE=	https://community.kde.org/Frameworks
 COMMENT=	Abstraction to system policy and authentication features
 LICENSE=	gnu-lgpl-v2.1
 
-CONF_FILES+=	${PREFIX}/share/examples/kauth/org.kde.kf5auth.conf \
-                ${PKG_SYSCONFDIR}/dbus-1/system.d/org.kde.kf5auth.conf
+#CONF_FILES+=	${PREFIX}/share/examples/kauth/org.kde.kf5auth.conf \
+#		${PKG_SYSCONFDIR}/dbus-1/system.d/org.kde.kf5auth.conf
 
-.include "../../meta-pkgs/kf5/Makefile.common"
+.include "../../meta-pkgs/kde/kf5.mk"
 
 .include "../../devel/kcoreaddons/buildlink3.mk"
 .include "../../security/polkit-qt5/buildlink3.mk"

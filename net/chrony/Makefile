@@ -1,12 +1,11 @@
-# $NetBSD: Makefile,v 1.33 2015/10/08 09:47:33 sborrill Exp $
+# $NetBSD: Makefile,v 1.66 2026/09/10 21:25:39 gutteridge Exp $
 
-DISTNAME=	chrony-1.31.1
-PKGREVISION=	3
+DISTNAME=	chrony-4.9
 CATEGORIES=	net
-MASTER_SITES=	http://download.tuxfamily.org/chrony/
+MASTER_SITES=	https://chrony-project.org/releases/
 
 MAINTAINER=	hannken@NetBSD.org
-HOMEPAGE=	http://chrony.tuxfamily.org/
+HOMEPAGE=	https://chrony.tuxfamily.org/
 COMMENT=	Daemon for maintaining the accuracy of computer clocks
 LICENSE=	gnu-gpl-v2
 
@@ -17,26 +16,28 @@ CONFIGURE_ARGS+=	--prefix=${PREFIX}
 CONFIGURE_ARGS+=	--mandir=${PREFIX}/${PKGMANDIR}
 CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR}
 CONFIGURE_ARGS+=	--localstatedir=${VARBASE}
+CONFIGURE_ARGS+=	--with-pidfile=${VARBASE}/run/chronyd.pid
 AUTO_MKDIRS=		yes
 
 OWN_DIRS=		${VARBASE}/lib/chrony
 
 EGDIR=			${PREFIX}/share/examples/chrony
-EGFILES=		chrony.conf.example chrony.keys.example
 RCD_SCRIPTS=		chronyd
 
 SUBST_CLASSES+=		paths
-SUBST_FILES.paths=	${EGFILES:S/^/examples\//} conf.c
-SUBST_SED.paths+=	-e 's,@PKG_SYSCONFDIR@,${PKG_SYSCONFDIR},g'
-SUBST_SED.paths+=	-e 's,@VARBASE@,${VARBASE},g'
-SUBST_STAGE.paths=	post-patch
+SUBST_FILES.paths=	examples/chrony.conf.example3
+SUBST_VARS.paths=	PKG_SYSCONFDIR VARBASE
+SUBST_STAGE.paths=	pre-configure
 
 post-install:
-	set -e; for file in ${EGFILES}; do			\
-		${INSTALL_DATA} "${WRKSRC}/examples/$${file}"	\
-			"${DESTDIR}${EGDIR}/$${file}";		\
-	done
+	${INSTALL_DATA} ${WRKSRC}/examples/chrony.conf.example3 \
+	    ${DESTDIR}${EGDIR}/chrony.conf.example
+	${INSTALL_DATA} ${WRKSRC}/examples/chrony.keys.example \
+	    ${DESTDIR}${EGDIR}/chrony.keys.example
 
-.include "../../mk/readline.buildlink3.mk"
-.include "../../devel/ncurses/buildlink3.mk"
+CONF_FILES+=	${EGDIR}/chrony.conf.example \
+		${PKG_SYSCONFDIR}/chrony.conf
+
+.include "options.mk"
+.include "../../devel/editline/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

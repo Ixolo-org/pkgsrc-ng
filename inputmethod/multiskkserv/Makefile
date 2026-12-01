@@ -1,18 +1,19 @@
-# $NetBSD: Makefile,v 1.5 2015/11/25 12:50:58 jperkin Exp $
+# $NetBSD: Makefile,v 1.8 2026/01/06 17:10:34 ryoon Exp $
 #
 
-DISTNAME=	multiskkserv-20100128-ac
-PKGNAME=	${DISTNAME:S/-ac//}
+DISTNAME=	multiskkserv-20240224
 CATEGORIES=	inputmethod japanese
-MASTER_SITES=	${MASTER_SITE_LOCAL}
-EXTRACT_SUFX=	.tar.bz2
+MASTER_SITES=	${MASTER_SITE_GITHUB:=sina-ht/}
+EXTRACT_SUFX=	.tar.xz
+GITHUB_PROJECT=	${PKGBASE}
+GITHUB_RELEASE=	${PKGVERSION_NOREV}
 
 MAINTAINER=	ryoon@NetBSD.org
-HOMEPAGE=	http://github.com/sina-ht/multiskkserv/
+HOMEPAGE=	https://github.com/sina-ht/multiskkserv/
 COMMENT=	Simple skk multi-dictionary server
 LICENSE=	gnu-gpl-v2
 
-DEPENDS=	skk-jisyo-cdb-[0-9]*:../../inputmethod/skk-jisyo-cdb
+DEPENDS=	skk-jisyo-cdb>=20240117:../../inputmethod/skk-jisyo-cdb
 
 DOCSDIR=		${PREFIX}/share/doc/${PKGBASE}
 INSTALLATION_DIRS=	${DOCSDIR}

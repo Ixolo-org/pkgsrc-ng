@@ -1,5 +1,6 @@
-# $NetBSD: Makefile,v 1.21 2016/09/15 15:58:49 wiz Exp $
+# $NetBSD: Makefile,v 1.26 2022/10/26 10:32:08 wiz Exp $
 
+PKGREVISION= 3
 .include "Makefile.common"
 
 CONFIGURE_ARGS+=	--disable-tk

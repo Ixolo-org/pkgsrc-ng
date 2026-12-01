@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.11 2016/06/08 19:23:35 wiz Exp $
+# $NetBSD: Makefile,v 1.22 2026/07/16 19:03:26 wiz Exp $
 #
 
 DISTNAME=	Test-Assertions-1.054
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	8
+PKGREVISION=	18
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Test/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Test-Assertions/
+HOMEPAGE=	https://metacpan.org/release/Test-Assertions
 COMMENT=	Perl 5 module prodiving building blocks for unit and runtime testing
 LICENSE=	gnu-gpl-v2
 

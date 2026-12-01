@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.25 2015/12/27 11:31:35 wiz Exp $
+$NetBSD: distinfo,v 1.35 2026/05/18 05:57:47 wiz Exp $
 
-SHA1 (libXi-1.7.6.tar.bz2) = 0bf1c2b8279915d8c94e45cd0b9ec064f7a177a9
-RMD160 (libXi-1.7.6.tar.bz2) = 1eb67ecfd38d3faec64472c62c167a44d2ee894e
-SHA512 (libXi-1.7.6.tar.bz2) = 229e1e6e1486808ffad9610a8fd7930bd3348fa5d11709adcb6239b5c01af877ac549072e8d3aec605a3835d8278fd48146db50577fa031407d20c1e871d8f4a
-Size (libXi-1.7.6.tar.bz2) = 484485 bytes
+BLAKE2s (libXi-1.8.3.tar.xz) = 55e0f50c525e8143a72ac7b0f7724f7e0747a2dc6ff5dab89d6ff7983f9151d2
+SHA512 (libXi-1.8.3.tar.xz) = 5fb8273424467c102d3bab01cb273169038ff6fae739f6873ca357be8890c4fd30ba2952bca2759249458796df53ad130e2c9c3674b385602afd13c718faf79a
+Size (libXi-1.8.3.tar.xz) = 411684 bytes

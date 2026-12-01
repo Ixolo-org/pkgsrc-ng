@@ -1,9 +1,13 @@
-# $NetBSD: Makefile,v 1.2 2014/08/08 21:31:07 wiz Exp $
+# $NetBSD: Makefile,v 1.10 2026/09/02 19:00:51 wiz Exp $
 
-GST_PLUGINS1_NAME=	lame
-GST_PLUGINS1_DIRS=	ext/lame
+PKGNAME=	${DISTNAME:S/plugins/plugins1/:S/-good/-lame/}
+PKGREVISION=	1
+CATEGORIES=	audio gnome
 
-.include "../../multimedia/gst-plugins1-ugly/Makefile.common"
+COMMENT=	Open source multimedia framework - MP3 encoder plugin
 
+GST_PLUGINS+=	lame
+
+.include "../../multimedia/gst-plugins1-good/Makefile.common"
 .include "../../audio/lame/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

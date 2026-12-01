@@ -1,7 +1,14 @@
-$NetBSD: distinfo,v 1.16 2016/06/16 04:06:17 markd Exp $
+$NetBSD: distinfo,v 1.32 2026/04/04 05:10:10 markd Exp $
 
-SHA1 (tex-texlive-scripts-41307/texlive-scripts.tar.xz) = b6257189b89e0a026ca2cae67723ec17bdbc8a5c
-RMD160 (tex-texlive-scripts-41307/texlive-scripts.tar.xz) = c86184fb268e327518e7372b57020e2a4c9ceb80
-SHA512 (tex-texlive-scripts-41307/texlive-scripts.tar.xz) = f1d6da702274da3e1bd6f7f515fa06a30104183bd0428f4a08bc14c2192fdd28eacff73725bd44b4501c72288df1ca883884af1981c2ef21798dc4653c955fad
-Size (tex-texlive-scripts-41307/texlive-scripts.tar.xz) = 65708 bytes
-SHA1 (patch-bin_rungs) = 4ebc7760b5bfda526f137c1fbe9240d3c27799fa
+BLAKE2s (texlive-scripts.r78581.tar.xz) = e856b0d3a15ce722dc3b95b336268595629a137f7175f2b7a4784038fe10f6ad
+SHA512 (texlive-scripts.r78581.tar.xz) = 407b309727601ed3b308009d9c1ce6aa96f07707e2837b0092b617d7f72b6cd881e720d358915fa7ef242dd38030955f2749f32bab9513efe067032ec71a278f
+Size (texlive-scripts.r78581.tar.xz) = 115796 bytes
+SHA1 (patch-bin_fmtutil) = c3e11a3e0e4a4b911d30f5dddb5650666c970578
+SHA1 (patch-bin_fmtutil-sys) = 85413eb237d1fae9261dddae99e6c347c22db10c
+SHA1 (patch-bin_mktexmf) = e58b8e521c65f44c18251621866ee23052f4de1b
+SHA1 (patch-bin_mktexpk) = c7ed6f0f4e0ca081215a4db5e090f39e461d47e7
+SHA1 (patch-bin_mktextfm) = a6ca49d59a9b67a1765a14d9e3075086c2cd8912
+SHA1 (patch-bin_rungs) = 1bd96d36a4aab3e71612e8e73145c2de01273e17
+SHA1 (patch-bin_updmap) = 82fcfeb2cf0ac36e25bcbaa3752dabce7e018e08
+SHA1 (patch-bin_updmap-sys) = 7825dc2d9ffb10f62ea2e4a3609d6de98785cdbd
+SHA1 (patch-texmf-dist_web2c_updmap.cfg) = 16e5816c5888b669c001dd7e5230ad12e54633ca

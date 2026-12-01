@@ -1,20 +1,21 @@
-# $NetBSD: Makefile,v 1.15 2016/09/19 12:55:34 mef Exp $
+# $NetBSD: Makefile,v 1.29 2026/07/16 19:02:33 wiz Exp $
 
-DISTNAME=		Git-Wrapper-0.047
+DISTNAME=		Git-Wrapper-0.048
 PKGNAME=		p5-${DISTNAME}
+PKGREVISION=		9
 CATEGORIES=		devel perl5
 MASTER_SITES=		${MASTER_SITE_PERL_CPAN:=Git/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://search.cpan.org/dist/Git-Wrapper/
+HOMEPAGE=		https://metacpan.org/release/Git-Wrapper
 COMMENT=		Wrap git(7) command-line interface
 LICENSE=		${PERL5_LICENSE}
 
-BUILD_DEPENDS+=		p5-Env-Path-[0-9]*:../../devel/p5-Env-Path
-#BUILD_DEPENDS+=		{perl>=5.001,p5-File-Path-[0-9]*}:../../devel/p5-File-Path
-BUILD_DEPENDS+=		p5-Test-Deep-[0-9]*:../../devel/p5-Test-Deep
-BUILD_DEPENDS+=		p5-Test-Exception-[0-9]*:../../devel/p5-Test-Exception
-BUILD_DEPENDS+=		p5-Test-Most-[0-9]*:../../devel/p5-Test-Most
+TOOL_DEPENDS+=		p5-Env-Path-[0-9]*:../../devel/p5-Env-Path
+#TOOL_DEPENDS+=	{perl>=5.001,p5-File-Path-[0-9]*}:../../devel/p5-File-Path
+TOOL_DEPENDS+=		p5-Test-Deep-[0-9]*:../../devel/p5-Test-Deep
+TOOL_DEPENDS+=		p5-Test-Exception-[0-9]*:../../devel/p5-Test-Exception
+TOOL_DEPENDS+=		p5-Test-Most-[0-9]*:../../devel/p5-Test-Most
 
 #DEPENDS+=		{perl>=5.6.1,p5-File-Temp-[0-9]*}:../../devel/p5-File-Temp
 DEPENDS+=		p5-Devel-CheckBin-[0-9]*:../../devel/p5-Devel-CheckBin

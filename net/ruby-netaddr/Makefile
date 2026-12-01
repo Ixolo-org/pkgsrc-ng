@@ -1,12 +1,14 @@
-# $NetBSD: Makefile,v 1.4 2016/03/15 14:48:09 taca Exp $
+# $NetBSD: Makefile,v 1.10 2022/08/28 04:20:25 taca Exp $
 
-DISTNAME=	netaddr-1.5.1
+DISTNAME=	netaddr-2.0.6
 CATEGORIES=	net
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://netaddr.rubyforge.org/
+HOMEPAGE=	https://github.com/dspinhirne/netaddr-rb
 COMMENT=	Ruby package for working with network addresses
-LICENSE=	gnu-gpl-v2 OR ruby-license
+LICENSE=	apache-2.0
+
+USE_LANGUAGES=	# none
 
 .include "../../lang/ruby/gem.mk"
 .include "../../mk/bsd.pkg.mk"

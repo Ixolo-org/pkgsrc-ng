@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2024/05/03 08:48:18 pho Exp $
+
+BLAKE2s (retrie-1.2.3.tar.gz) = 6d1467118c2a7415dea713543ae85043ca51c067aacd2eb560441ea61a9e74c4
+SHA512 (retrie-1.2.3.tar.gz) = 6380a1f276ac832af0a19979f792134098ff4d93d5cf47284a37ef77b8ddee7cc46d3344c681ad5c77777e7f4263ad2c9ab8ebb812a03c28e80499690c23535b
+Size (retrie-1.2.3.tar.gz) = 92815 bytes

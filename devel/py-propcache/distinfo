@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.8 2026/05/10 13:55:19 wiz Exp $
+
+BLAKE2s (propcache-0.5.2.tar.gz) = 4b7f09ad0e4d439ba85f9b2866a1343549f86872a9bb1705e9be012ee7073afa
+SHA512 (propcache-0.5.2.tar.gz) = 7d720b55a54a3dc35a13c27c8b2821e5dc8ccabae1c004c4049df6a4d914c7f5247cac4efb8a6e0cc95cb9cf62119c27febfeaaaa900343f19ee8c8cef92e15f
+Size (propcache-0.5.2.tar.gz) = 50208 bytes

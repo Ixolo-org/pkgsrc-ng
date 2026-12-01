@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2026/05/28 11:53:37 adam Exp $
+
+BLAKE2s (sphinx_issues-6.0.0.tar.gz) = 4ffe7b466464528e8339c3b7e29b2c37074105e0b7bfdddf3fd688077c47a5b8
+SHA512 (sphinx_issues-6.0.0.tar.gz) = b7a2b573e291e491d2ce0abaa85a0d0e9d121d2ad0624d7ca046a726f44618e0ed9956dab2b5ee630de2d1a3510bec1a134c02723f0aaa2b271d1e8194051c2b
+Size (sphinx_issues-6.0.0.tar.gz) = 15230 bytes

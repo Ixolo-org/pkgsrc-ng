@@ -1,0 +1,6 @@
+$NetBSD: distinfo,v 1.14 2025/08/14 10:25:26 gdt Exp $
+
+BLAKE2s (dino-0.5.0.tar.gz) = 07a25a64a98f9298a025dd7fd53dacc4808a0c902044354359513c7be8c03566
+SHA512 (dino-0.5.0.tar.gz) = 9cb6db27e6afd42204990c836019bc84a2a61af839d59cf8378520308d3016e6ac674ea4abd3044dfdf18e21e8431ef3cc85ad70d02c89d95c4dc702b32e05d2
+Size (dino-0.5.0.tar.gz) = 1002577 bytes
+SHA1 (patch-CMakeLists.txt) = 78b6a3f18ca5386943714d30befae70469a6f2a2

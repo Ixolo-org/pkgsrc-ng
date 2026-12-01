@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.7 2013/10/08 10:45:06 wiz Exp $
+# $NetBSD: Makefile,v 1.12 2024/11/07 18:44:18 wiz Exp $
 
-DISTNAME=	xbacklight-1.2.1
+DISTNAME=	xbacklight-1.2.4
 CATEGORIES=	x11
 MASTER_SITES=	${MASTER_SITE_XORG:=app/}
-EXTRACT_SUFX=	.tar.bz2
+EXTRACT_SUFX=	.tar.xz
 
-MAINTAINER=	joerg@NetBSD.org
-HOMEPAGE=	http://xorg.freedesktop.org/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://xorg.freedesktop.org/
 COMMENT=	Adjust backlight brightness using RandR extension
 LICENSE=	x11
 

@@ -1,31 +1,37 @@
-# $NetBSD: Makefile,v 1.8 2016/07/09 06:38:25 wiz Exp $
+# $NetBSD: Makefile,v 1.32 2026/09/13 08:38:04 bsiegert Exp $
 
 .include "../../lang/go/version.mk"
 
 DISTNAME=	go${GO14_VERSION}.src
 PKGNAME=	go14-${GO14_VERSION}
-PKGREVISION=	3
+PKGREVISION=	16
 CATEGORIES=	lang
 MASTER_SITES=	https://storage.googleapis.com/golang/
 PATCH_SITES=	https://codereview.appspot.com/download/
 
 MAINTAINER=	bsiegert@NetBSD.org
-HOMEPAGE=	http://golang.org/
+HOMEPAGE=	https://golang.org/
 COMMENT=	The Go programming language
 LICENSE=	modified-bsd
 
 WRKSRC=		${WRKDIR}/go
-USE_TOOLS+=	bash:run perl:run pax
+USE_TOOLS+=	bash:run perl:run pax touch awk
+
+# Doesn't build with C23 - "bool" is a keyword.
+FORCE_C_STD=	gnu99
 
 # uses ulimit -T
-BUILD_DEPENDS+=	bash>=4.2nb3:../../shells/bash
+TOOL_DEPENDS+=	bash>=4.2nb3:../../shells/bash
 
 # cgo compiles under TMPDIR
 TMPDIR?=	/tmp
 BUILDLINK_PASSTHRU_DIRS+= ${TMPDIR}
 
-GOROOT_FINAL=	${PREFIX}/go14
-INSTALLATION_DIRS= bin go14
+GOROOT_FINAL=		${PREFIX}/go14
+INSTALLATION_DIRS=	go14
+
+MAKE_ENV+=	GOROOT_FINAL=${GOROOT_FINAL:Q}
+MAKE_ENV+=	CGO_ENABLED=0
 
 REPLACE_BASH+=	doc/articles/wiki/test.bash
 REPLACE_BASH+=	doc/codewalk/run
@@ -39,8 +45,6 @@ REPLACE_BASH+=	misc/cgo/errors/test.bash
 REPLACE_BASH+=	misc/cgo/testcdefs/test.bash
 REPLACE_BASH+=	misc/cgo/testgodefs/test.bash
 REPLACE_BASH+=	misc/cgo/testso/test.bash
-REPLACE_BASH+=	misc/makerelease/darwin/scripts/postinstall
-REPLACE_BASH+=	misc/makerelease/darwin/scripts/preinstall
 REPLACE_BASH+=	misc/nacl/go_nacl_386_exec
 REPLACE_BASH+=	misc/nacl/go_nacl_amd64p32_exec
 REPLACE_BASH+=	misc/nacl/go_nacl_arm_exec
@@ -66,6 +70,15 @@ REPLACE_PERL+=	src/regexp/syntax/make_perl_groups.pl
 REPLACE_PERL+=	src/syscall/*.pl
 REPLACE_PERL+=	test/errchk
 
+REPLACE_AWK+=	src/cmd/gc/bisonerrors
+
+NOT_FOR_PLATFORM+=	*-*-aarch64
+NOT_FOR_PLATFORM+=	*-*-aarch64eb
+
+# uses its own linker which does not support relro in 1.4.x
+CHECK_RELRO_SKIP=	go14/bin/go
+CHECK_RELRO_SKIP+=	go14/bin/gofmt
+
 # uses /bin/rc (for Plan 9)
 CHECK_INTERPRETER_SKIP+=	go14/include/plan9/mklibc.rc
 CHECK_INTERPRETER_SKIP+=	go14/src/all.rc
@@ -74,11 +87,13 @@ CHECK_INTERPRETER_SKIP+=	go14/src/make.rc
 CHECK_INTERPRETER_SKIP+=	go14/src/run.rc
 
 do-build:
-	cd ${WRKSRC}/src && env GOROOT_FINAL=${GOROOT_FINAL:Q} ${BASH} ./make.bash
+	cd ${WRKSRC}/src && ${PKGSRC_SETENV} ${MAKE_ENV}  ${GOOPT} ${BASH} ./make.bash
 
 do-install:
 	cd ${WRKSRC} && rm -rf .hgignore .hgtags pkg/obj
 	cd ${WRKDIR}/go && pax -rw * ${DESTDIR}${GOROOT_FINAL}
 	find ${DESTDIR}${GOROOT_FINAL} -name \*.orig -exec rm {} \;
+	find ${DESTDIR}${GOROOT_FINAL} -type f -exec ${TOUCH} -r ${DESTDIR}${GOROOT_FINAL} {} \;
+
 
 .include "../../mk/bsd.pkg.mk"

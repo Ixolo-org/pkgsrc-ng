@@ -1,12 +1,14 @@
-# $NetBSD: Makefile,v 1.1 2015/01/19 20:32:18 fhajny Exp $
+# $NetBSD: Makefile,v 1.4 2022/08/26 14:48:19 taca Exp $
 
-DISTNAME=	wmi-lite-1.0.0
+DISTNAME=	wmi-lite-1.0.7
 CATEGORIES=	devel
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://github.com/opscode/wmi-lite/
+HOMEPAGE=	https://github.com/opscode/wmi-lite/
 COMMENT=	Lightweight, low-dependency wrapper for basic WMI functionality
 LICENSE=	apache-2.0
+
+USE_LANGUAGES=	# empty
 
 .include "../../lang/ruby/gem.mk"
 .include "../../mk/bsd.pkg.mk"

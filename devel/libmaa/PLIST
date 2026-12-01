@@ -1,6 +1,11 @@
-@comment $NetBSD: PLIST,v 1.2 2009/06/14 17:48:54 joerg Exp $
+@comment $NetBSD: PLIST,v 1.5 2024/05/29 15:21:42 cheusov Exp $
 include/maa.h
-lib/libmaa.la
-share/doc/libmaa/COPYING.LIB
+lib/libmaa.a
+lib/libmaa.so
+lib/libmaa.so.4
+lib/libmaa.so.4.1
+share/doc/libmaa/LICENSE
+share/doc/libmaa/NEWS
 share/doc/libmaa/README
+share/doc/libmaa/TODO
 share/doc/libmaa/libmaa.600dpi.ps

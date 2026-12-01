@@ -1,19 +1,15 @@
-# $NetBSD: Makefile,v 1.28 2016/07/09 06:38:49 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.40 2022/11/12 09:10:24 nikita Exp $
 
-DISTNAME=	chktex-1.6.4
-PKGREVISION=	2
+DISTNAME=	chktex-1.7.6
+PKGREVISION=	6
 CATEGORIES=	print
-MASTER_SITES=	http://baruch.ev-en.org/proj/chktex/
+MASTER_SITES=	https://download.savannah.gnu.org/releases/chktex/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://baruch.ev-en.org/proj/chktex/
+HOMEPAGE=	https://www.nongnu.org/chktex/
 COMMENT=	LaTeX semantic checker
 LICENSE=	gnu-gpl-v2
 
-BUILD_DEPENDS+=	tex-latex-bin-[0-9]*:../../print/tex-latex-bin
-BUILD_DEPENDS+=	tex-ntgclass-[0-9]*:../../print/tex-ntgclass
-BUILD_DEPENDS+=	tex-tools-[0-9]*:../../print/tex-tools
 DEPENDS+=	lynx-[0-9]*:../../www/lynx
 
 EGDIR=		${PREFIX}/share/examples/chktex
@@ -25,6 +21,10 @@ CFLAGS+=	-D__unix__
 CONFIGURE_ENV+=	PERL5=${PERL5:Q}
 MAKE_ENV+=	INSTALL_SCRIPT=${INSTALL_SCRIPT:Q} EGDIR=${EGDIR:Q}
 
+CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR:Q}
+
 INSTALLATION_DIRS+=	${EGDIR}
 
+.include "../../devel/pcre/buildlink3.mk"
+.include "../../mk/termcap.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,18 +1,18 @@
-# $NetBSD: Makefile,v 1.20 2016/09/27 12:48:51 wiz Exp $
+# $NetBSD: Makefile,v 1.69 2026/01/07 08:48:09 wiz Exp $
 
-DISTNAME=	minidlna-1.1.5
-PKGREVISION=	2
+DISTNAME=	minidlna-1.3.0
+PKGREVISION=	20
 CATEGORIES=	multimedia
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=minidlna/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://minidlna.sourceforge.net/
+HOMEPAGE=	https://minidlna.sourceforge.net/
 COMMENT=	DLNA server
 LICENSE=	gnu-gpl-v2
 
-GNU_CONFIGURE=      yes
+GNU_CONFIGURE=	yes
 EGDIR=		${PREFIX}/share/examples/minidlna
-USE_TOOLS+=     msgfmt
+USE_TOOLS+=	msgfmt
 
 CONF_FILES=	${EGDIR}/minidlna.conf \
 		${PKG_SYSCONFDIR}/minidlna.conf
@@ -25,7 +25,9 @@ pre-install:
 	${INSTALL_DATA} ${WRKSRC}/minidlna.conf.5 ${DESTDIR}${PREFIX}/${PKGMANDIR}/man5
 	${INSTALL_DATA} ${WRKSRC}/minidlnad.8 ${DESTDIR}${PREFIX}/${PKGMANDIR}/man8
 
-.include "../../multimedia/ffmpeg3/buildlink3.mk"
+TOOL_DEPENDS+=	gettext-tools-[0-9]*:../../devel/gettext-tools
+
+.include "../../multimedia/ffmpeg6/buildlink3.mk"
 .include "../../audio/flac/buildlink3.mk"
 .include "../../audio/libvorbis/buildlink3.mk"
 .include "../../multimedia/libogg/buildlink3.mk"

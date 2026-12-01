@@ -1,20 +1,21 @@
-# $NetBSD: Makefile,v 1.6 2016/06/08 17:43:41 wiz Exp $
+# $NetBSD: Makefile,v 1.19 2026/01/30 09:15:12 wiz Exp $
 
-DISTNAME=	cloud_sptheme-${VERSION}
-PKGNAME=	${PYPKGPREFIX}-sphinx-theme-cloud-${VERSION}
-VERSION=	1.7.1
+DISTNAME=	cloud_sptheme-1.10.0
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME:S/cloud_sptheme/sphinx-theme-cloud/}
+PKGREVISION=	1
 CATEGORIES=	textproc python
 MASTER_SITES=	${MASTER_SITE_PYPI:=c/cloud_sptheme/}
 
-MAINTAINER=	darcy@NetBSD.org
-HOMEPAGE=	http://packages.python.org/cloud_sptheme/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://cloud-sptheme.readthedocs.io/en/latest/
 COMMENT=	Sphinx cloud theme
 LICENSE=	modified-bsd
 
 DEPENDS+=	${PYPKGPREFIX}-sphinx-[0-9]*:../../textproc/py-sphinx
 
-USE_LANGUAGES=	#none
+USE_LANGUAGES=	# none
 
-.include "../../lang/python/application.mk"
+PYTHON_VERSIONS_INCOMPATIBLE=	310 311 # py-sphinx
+
 .include "../../lang/python/egg.mk"
 .include "../../mk/bsd.pkg.mk"

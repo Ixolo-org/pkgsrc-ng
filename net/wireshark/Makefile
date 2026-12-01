@@ -1,69 +1,57 @@
-# $NetBSD: Makefile,v 1.156 2016/09/29 20:11:08 markd Exp $
+# $NetBSD: Makefile,v 1.354 2026/09/02 19:04:05 wiz Exp $
 
-DISTNAME=	wireshark-2.2.0
-PKGREVISION=	2
+DISTNAME=	wireshark-4.6.8
+PKGREVISION=	1
 CATEGORIES=	net
 MASTER_SITES=	https://www.wireshark.org/download/src/
-EXTRACT_SUFX=	.tar.bz2
+EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.wireshark.org/
+HOMEPAGE=	https://www.wireshark.org/
 COMMENT=	Network protocol analyzer
 LICENSE=	gnu-gpl-v2
 
-CONFLICTS+=		ethereal-[0-9]*
+CONFLICTS+=	ethereal-[0-9]*
+
+DEPENDS+=	lemon-[0-9]*:../../devel/lemon
+
+CMAKE_CONFIGURE_ARGS+=		-DCMAKE_BUILD_TYPE=Release
+CMAKE_CONFIGURE_ARGS+=		-DENABLE_APPLICATION_BUNDLE=OFF
+CMAKE_CONFIGURE_ARGS+=		-DVCSVERSION_OVERRIDE=${PKGVERSION_NOREV}
 
 USE_LANGUAGES=		c c++
-USE_TOOLS+=		gmake perl pkg-config yacc lex
+USE_TOOLS+=		gmake perl pkg-config bison lex
+PKGCONFIG_OVERRIDE+=	resources/wireshark.pc.in
 
-USE_LIBTOOL=		yes
-SHLIBTOOL_OVERRIDE=	# empty
-CHECK_PORTABILITY_SKIP+=packaging/macosx/*/*
-
-PKGCONFIG_OVERRIDE+=	wireshark.pc.in
-
-GNU_CONFIGURE=		yes
-CONFIGURE_ARGS+=	--enable-static=no
-CONFIGURE_ARGS+=	--with-ssl=${SSLBASE:Q}
-CONFIGURE_ARGS+=	--with-pcap=${BUILDLINK_PREFIX.libpcap}
-CONFIGURE_ARGS+=	--with-zlib=${BUILDLINK_PREFIX.zlib}
-CONFIGURE_ENV+=		ac_cv_path_YACCDUMMY=${TOOLS_PATH.yacc}
-CONFIGURE_ENV+=		ac_cv_path_LEXDUMMY=${TOOLS_PATH.lex}
+CHECK_PORTABILITY_SKIP+=	packaging/macosx/*/*
+CHECK_PORTABILITY_SKIP+=	packaging/macosx/osx-app.sh.in
+CHECK_PORTABILITY_SKIP+=	tools/bsd-setup.sh
 
 PTHREAD_OPTS+=		require
 
-PYTHON_FOR_BUILD_ONLY=	yes
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # not yet ported as of 1.10.5
-REPLACE_PYTHON+=	help/faq.py
+PYTHON_FOR_BUILD_ONLY=		yes
+
 REPLACE_PYTHON+=	tools/asn2deb
 REPLACE_PYTHON+=	tools/asn2wrs.py
-REPLACE_PYTHON+=	tools/dfilter-test.py
-REPLACE_PYTHON+=	tools/ftsanity.py
 REPLACE_PYTHON+=	tools/html2text.py
 REPLACE_PYTHON+=	tools/idl2deb
 REPLACE_PYTHON+=	tools/indexcap.py
-REPLACE_PYTHON+=	tools/make-dissector-reg.py
-REPLACE_PYTHON+=	tools/make-tap-reg.py
 REPLACE_PYTHON+=	tools/msnchat
 REPLACE_PYTHON+=	tools/ncp2222.py
-REPLACE_PYTHON+=	tools/netscreen2dump.py
 REPLACE_PYTHON+=	tools/pkt-from-core.py
 REPLACE_PYTHON+=	tools/rdps.py
+
+CFLAGS.SunOS+=		-D__EXTENSIONS__ # for getc_unlocked(3)
 
 .include "../../mk/bsd.prefs.mk"
 .include "options.mk"
 
-.if !empty(MACHINE_PLATFORM:MDarwin-[567].*-*)
+.if ${MACHINE_PLATFORM:MDarwin-[567].*-*}
 USE_BUILTIN.libpcap=	no
 .endif
 
-CONFIGURE_ARGS.Darwin+=	--disable-osx-deploy-target
-
 # Extra post install targets are in options.mk
 post-install: ${POST_INSTALL_TARGETS}
-
-# wireshark no longer builds with NetBSD 3.x provided zlib
-BUILDLINK_API_DEPENDS.zlib=zlib>=1.2.1
 
 # wireshark uses gdk_pixbuf_new_from_inline which is deprecated, but asks
 # to hide deprecated prototypes. This leads to pointer truncation.
@@ -72,16 +60,35 @@ BUILDLINK_API_DEPENDS.zlib=zlib>=1.2.1
 # [-Wint-conversion]
 BUILDLINK_TRANSFORM+=	rm:-DGDK_PIXBUF_DISABLE_DEPRECATED
 
-.include "../../devel/glib2/buildlink3.mk"
-.include "../../devel/pcre/buildlink3.mk"
-.include "../../devel/zlib/buildlink3.mk"
-.include "../../net/libpcap/buildlink3.mk"
-.include "../../devel/libsmi/buildlink3.mk"
-.include "../../security/libgcrypt/buildlink3.mk"
-.include "../../security/gnutls/buildlink3.mk"
-.include "../../security/openssl/buildlink3.mk"
+SUBST_CLASSES+=		lemon
+SUBST_STAGE.lemon=	pre-configure
+SUBST_MESSAGE.lemon=	Fixing hard-coded path to lemon/lempar.c.
+SUBST_FILES.lemon=	cmake/modules/UseLemon.cmake
+SUBST_SED.lemon=	-e 's,/usr/share,${PREFIX}/share,g'
 
+.include "../../archivers/brotli/buildlink3.mk"
+.include "../../archivers/lz4/buildlink3.mk"
+.include "../../archivers/minizip/buildlink3.mk"
+.include "../../archivers/zlib-ng/buildlink3.mk"
+.include "../../archivers/zstd/buildlink3.mk"
+.include "../../audio/libopus/buildlink3.mk"
+.include "../../audio/opencore-amr/buildlink3.mk"
+.include "../../audio/speexdsp/buildlink3.mk"
+.include "../../devel/cmake/build.mk"
+.include "../../devel/glib2/buildlink3.mk"
+.include "../../devel/libsmi/buildlink3.mk"
+.include "../../devel/pcre2/buildlink3.mk"
+.include "../../devel/snappy/buildlink3.mk"
+.include "../../devel/xxhash/buildlink3.mk"
+.include "../../geography/libmaxminddb/buildlink3.mk"
 .include "../../lang/python/application.mk"
+BUILDLINK_API_DEPENDS.libcares+=	libcares>=1.13.0
+.include "../../net/libcares/buildlink3.mk"
+.include "../../net/libpcap/buildlink3.mk"
+.include "../../security/gnutls/buildlink3.mk"
+.include "../../security/libgcrypt/buildlink3.mk"
+.include "../../security/libssh/buildlink3.mk"
+.include "../../textproc/libxml2/buildlink3.mk"
 .include "../../mk/krb5.buildlink3.mk"
 .include "../../mk/pthread.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

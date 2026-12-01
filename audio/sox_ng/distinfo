@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2026/07/03 09:32:19 wiz Exp $
+
+BLAKE2s (sox_ng-14.8.0.1.tar.gz) = d8a1aac43297469c912d6ad07c6531899d7c639dd6206fb6a483b7acbc954afa
+SHA512 (sox_ng-14.8.0.1.tar.gz) = 795c6cad01f1f598730107c54aa61b033a3b10bb6c683f80d19f9306dd8e93fd82167f299268910eb97127ff24d0d1ecbc0811a1c5b6376c0209d833c8a3346f
+Size (sox_ng-14.8.0.1.tar.gz) = 2506133 bytes

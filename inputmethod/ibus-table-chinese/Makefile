@@ -1,31 +1,20 @@
-# $NetBSD: Makefile,v 1.13 2015/11/25 12:50:58 jperkin Exp $
-#
+# $NetBSD: Makefile,v 1.19 2025/08/20 11:35:04 wiz Exp $
 
-DISTNAME=	ibus-table-chinese-1.8.2
+DISTNAME=	ibus-table-chinese-1.8.12
 CATEGORIES=	inputmethod chinese
-MASTER_SITES=	-https://github.com/definite/ibus-table-chinese/archive/${PKGVERSION_NOREV}.tar.gz
+MASTER_SITES=	${MASTER_SITE_GITHUB:=mike-fabian/}
+GITHUB_TAG=	${PKGVERSION_NOREV}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://code.google.com/p/ibus/
+HOMEPAGE=	https://github.com/ibus/ibus/wiki
 COMMENT=	Chinese tables for IBus-Table
 LICENSE=	gnu-gpl-v3
 
 USE_CMAKE=	yes
-USE_LANGUAGES=	c c++
+USE_LANGUAGES=	# none
 USE_TOOLS+=	pkg-config
-
-BUILD_DEPENDS+=	cmake-fedora>=2.0:../../devel/cmake-fedora
-
-# iconv: unexpected end of file; the last character is incomplete.
-MAKE_JOBS_SAFE=	noo
-
-.include "../../mk/bsd.prefs.mk"
-
-# Illegal byte sequence in array30_ExtB.txt
-.if !empty(MACHINE_PLATFORM:MNetBSD-[0-5].*-*)
-BUILD_DEPENDS+=		libiconv-[0-9]*:../../converters/libiconv
-CMAKE_ARGS+=		-DICONV_CMD:PATH=${LOCALBASE}/bin/iconv
-.endif
+CMAKE_CONFIGURE_ARGS+=	-DDATA_DIR=${PREFIX}/share
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_POLICY_VERSION_MINIMUM=3.5
 
 .include "../../inputmethod/ibus-table/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

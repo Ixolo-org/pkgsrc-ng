@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.18 2013/09/10 14:36:37 joerg Exp $
+# $NetBSD: Makefile,v 1.20 2026/06/30 19:55:52 wiz Exp $
 
 DISTNAME=	pim6dd-20031021a
 PKGREVISION=	1
@@ -11,13 +11,16 @@ COMMENT=	IPv6 PIM dense mode daemon
 USE_BSD_MAKEFILE=	yes
 USE_FEATURES+=		inet6
 
-MAKE_ENV+=	CWARNFLAGS.clang=-Wno-error=knr-promoted-parameter
+CWARNFLAGS.clang=	-Wno-error=knr-promoted-parameter
+CWARNFLAGS.clang+=	-Wno-error=address-of-packed-member
+MAKE_ENV+=		CWARNFLAGS.clang=${CWARNFLAGS.clang:Q}
+MAKE_FLAGS+=		PREFIX=${PREFIX}
 
-CONFLICTS=	mcast-tools-*
+CONFLICTS=	mcast-tools-[0-9]*
 
 WRKSRC=		${WRKDIR}/${DISTNAME}/pim6dd/
 
-INSTALLATION_DIRS=	${PKGMANDIR}/cat5 ${PKGMANDIR}/cat8 \
-			${PKGMANDIR}/man5 ${PKGMANDIR}/man8 sbin
+INSTALLATION_DIRS+=	${PKGMANDIR}/cat5 ${PKGMANDIR}/cat8
+INSTALLATION_DIRS+=	${PKGMANDIR}/man5 ${PKGMANDIR}/man8 sbin
 
 .include "../../mk/bsd.pkg.mk"

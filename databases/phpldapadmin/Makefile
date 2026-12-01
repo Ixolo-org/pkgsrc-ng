@@ -1,30 +1,30 @@
-# $NetBSD: Makefile,v 1.39 2015/11/29 11:25:53 taca Exp $
+# $NetBSD: Makefile,v 1.50 2025/11/17 11:00:31 wiz Exp $
 
 DISTNAME=	phpldapadmin-${VERSION}
+PKGNAME=	${PHP_PKG_PREFIX}-${DISTNAME}
 PKGREVISION=	1
 CATEGORIES=	databases www
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=phpldapadmin/}
-EXTRACT_SUFX=	.tgz
+MASTER_SITES=	${MASTER_SITE_GITHUB:=leenooks/}
+GITHUB_PROJECT=	phpLDAPadmin
+GITHUB_TAG=	${VERSION}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://phpldapadmin.sourceforge.net/
+HOMEPAGE=	https://phpldapadmin.sourceforge.net/
 COMMENT=	Set of PHP-scripts to administer an LDAP directory over the WWW
 LICENSE=	gnu-gpl-v2
 
 .include "../../mk/bsd.prefs.mk"
 .include "../../lang/php/phpversion.mk"
 
-REPLACE_SH=	tools/po/make*
-
-DEPENDS+=	${PHP_PKG_PREFIX}-ldap>=4.1.2:../../databases/php-ldap
-DEPENDS+=	${PHP_PKG_PREFIX}-gettext>=4.1.2:../../devel/php-gettext
+DEPENDS+=	${PHP_PKG_PREFIX}-ldap>=${PHP_BASE_VERS}:../../databases/php-ldap
+DEPENDS+=	${PHP_PKG_PREFIX}-gettext>=${PHP_BASE_VERS}:../../devel/php-gettext
 
 USE_TOOLS+=	pax
 
-VERSION=	1.2.3
+VERSION=	1.2.6.7
 NO_BUILD=	YES
 
-CONF_FILES+=  ${PREFIX}/share/examples/phpldapadmin/config.php.example \
+CONF_FILES+=	${PREFIX}/share/examples/phpldapadmin/config.php.example \
 		${PREFIX}/share/phpldapadmin/config/config.php
 CONF_FILES+=	${PREFIX}/share/examples/phpldapadmin/phpldapadmin.conf \
 		${PKG_SYSCONFDIR}/phpldapadmin.conf
@@ -53,7 +53,7 @@ do-install:
 	cd ${WRKSRC}/${i:Q} && ${FIND} . -type f \! -name '*.orig' -print | \
 		 pax -rwppm  ${DESTDIR}${PREFIX}/share/phpldapadmin/${i:Q}
 .endfor
-	${INSTALL_DATA} ${WRKSRC}/INSTALL \
+	${INSTALL_DATA} ${WRKSRC}/INSTALL.md \
 		${DESTDIR}${PREFIX}/share/doc/phpldapadmin
 	${INSTALL_DATA} ${WRKSRC}/LICENSE \
 		${DESTDIR}${PREFIX}/share/doc/phpldapadmin

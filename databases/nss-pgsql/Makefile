@@ -1,20 +1,21 @@
-# $NetBSD: Makefile,v 1.2 2013/03/24 16:12:33 dholland Exp $
+# $NetBSD: Makefile,v 1.5 2026/01/13 07:33:52 wiz Exp $
 
 DISTNAME=	libnss-pgsql-1.5.0-beta
 PKGNAME=	nss-pgsql-1.5.0b
+PKGREVISION=	1
 CATEGORIES=	databases
-MASTER_SITES=	http://pgfoundry.org/frs/download.php/1878/
+#MASTER_SITES=	http://pgfoundry.org/frs/download.php/1878/
 EXTRACT_SUFX=	.tgz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://pgfoundry.org/projects/sysauth
+#HOMEPAGE=	http://pgfoundry.org/projects/sysauth
 COMMENT=	Name Service Switch module for PostgreSQL
 LICENSE=	gnu-gpl-v2
 
 GNU_CONFIGURE=	yes
 USE_LIBTOOL=	yes
 USE_TOOLS+=	gmake
-BUILD_DEPENDS+=	xmlto-[0-9]*:../../textproc/xmlto
+TOOL_DEPENDS+=	xmlto-[0-9]*:../../textproc/xmlto
 
 CONFIGURE_ARGS+=	--with-docdir=${PREFIX}/share/doc/nss-pgsql/
 

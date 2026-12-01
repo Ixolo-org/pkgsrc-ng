@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2025/08/13 09:50:09 adam Exp $
+
+BLAKE2s (pytest_datadir-1.8.0.tar.gz) = 88807b32a8bcf7e427b0771d599df3d9bea69af5dad159de355f4e600f9bd5a9
+SHA512 (pytest_datadir-1.8.0.tar.gz) = 10be9c77f4c0baea834b7758b8a30d82c7e80a406ef59a1ee0386e78fe74b4dbb1237c743ca6be8a8f0b777a2a74b42b07e89ddd7fdf18cdc53959a676c022fe
+Size (pytest_datadir-1.8.0.tar.gz) = 11848 bytes

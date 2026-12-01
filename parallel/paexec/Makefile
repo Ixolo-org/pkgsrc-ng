@@ -1,17 +1,16 @@
-# $NetBSD: Makefile,v 1.16 2014/08/14 06:15:54 cheusov Exp $
+# $NetBSD: Makefile,v 1.29 2024/06/07 12:27:25 cheusov Exp $
 #
 
-DISTNAME=	paexec-1.0.1
+DISTNAME=	paexec-1.1.6
 CATEGORIES=	parallel sysutils
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=paexec/} \
-		http://mova.org/~cheusov/pub/paexec/
+MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=paexec/}
 
 MAINTAINER=	cheusov@NetBSD.org
-HOMEPAGE=	http://sourceforge.net/projects/paexec
+HOMEPAGE=	https://github.com/cheusov/paexec
 COMMENT=	Distributes tasks over network or CPUs
 LICENSE=	mit
 
-BUILD_DEPENDS+=		mk-configure>=0.27.0:../../devel/mk-configure
+TOOL_DEPENDS+=		mk-configure>=0.34.0:../../devel/mk-configure
 DEPENDS+=		runawk>=1.4.3:../../lang/runawk
 
 REPLACE_INTERPRETER+=	runawk
@@ -24,15 +23,15 @@ TEST_TARGET=		test
 EGDIR=			${PREFIX}/share/examples/${PKGBASE}
 
 MAKE_ENV+=		AWK=${AWK:Q}
-MAKE_ENV+=		SUBPRJ_DFLT="paexec doc examples"
 MAKE_ENV+=		EGDIR=${EGDIR}
 
-REPLACE_SH+=		examples/cc_wrapper/cc_wrapper_cmd \
-			tests/broken_echo/transport_broken_echo2
+BUILD_TARGET=		all doc examples
+INSTALL_TARGET=		install install-doc install-examples
 
 post-install:
 	set -e; cd ${WRKSRC}; \
 	${INSTALL_DATA} presentation/paexec.pdf ${DESTDIR}${PREFIX}/share/doc/paexec/
 
+.include "../../devel/libmaa/buildlink3.mk"
 .include "../../devel/mk-configure/mk-c.mk"
 .include "../../mk/bsd.pkg.mk"

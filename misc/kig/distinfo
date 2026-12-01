@@ -1,7 +1,5 @@
-$NetBSD: distinfo,v 1.9 2015/11/03 23:49:40 agc Exp $
+$NetBSD: distinfo,v 1.20 2026/09/06 11:03:00 markd Exp $
 
-SHA1 (kig-4.14.3.tar.xz) = 730a87d7a9b95199385076e7a281712bd278b88a
-RMD160 (kig-4.14.3.tar.xz) = eac3d01e3ed708f6919684e30b59aad4199e43a7
-SHA512 (kig-4.14.3.tar.xz) = 218fce708a3fa5478bb50bd5a239479655a8168f8df069b819578701165f9ad9202015600eb2c44ff9580355459ce423ef83814d771079adebb940fa137a5813
-Size (kig-4.14.3.tar.xz) = 1506492 bytes
-SHA1 (patch-CMakeLists.txt) = 3d0827de25a235368553300e37a35eb6d0eab598
+BLAKE2s (kig-26.08.0.tar.xz) = bcb1d13fdde0e1fb1a58b6b5179e8df9e84005e493cdd094343d72f1bdfe031d
+SHA512 (kig-26.08.0.tar.xz) = 2b0401df14162d1191b5ea46bef3fe0df15a283ae8ebcef93a7ae661a8ef56c738e90372feee4e80dd857394a86b8d82728750e8f453ec4fe4a5edb26aa377f7
+Size (kig-26.08.0.tar.xz) = 3269792 bytes

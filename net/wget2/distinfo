@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2026/01/07 07:56:01 wiz Exp $
+
+BLAKE2s (wget2-2.2.1.tar.lz) = 3c453f030bbef4e721a1931decec603d8a3dee4dbc2435f6ebab94b5c8d189bc
+SHA512 (wget2-2.2.1.tar.lz) = cc00931763846c6df07d97e77f899fc43e8910a15e380e1f85f23b4bfde447eaa4a9a7ec9bbefd7c89deb80ab450eb6ecc62be0e1a86f537022d3ea4abac10e2
+Size (wget2-2.2.1.tar.lz) = 2266029 bytes

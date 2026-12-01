@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.14 2026/03/13 13:23:11 adam Exp $
+
+BLAKE2s (nose2-0.16.0.tar.gz) = 42a721450c00074f83d2980543050d477d1213814ffff9f8bf4d84ffb09c4de6
+SHA512 (nose2-0.16.0.tar.gz) = 66fa8e4d59309ba18ee55a3f08765dabbacd0ec6c0a6e07ddd36bcb7c218c178a202669953a1a755d56e41aa011bea66609f7fa8d4051b9c1097132d661c2e64
+Size (nose2-0.16.0.tar.gz) = 172667 bytes

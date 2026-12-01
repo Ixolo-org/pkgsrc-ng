@@ -1,8 +1,9 @@
-# $NetBSD: Makefile,v 1.25 2012/10/03 00:20:18 asau Exp $
+# $NetBSD: Makefile,v 1.27 2021/10/08 11:55:42 abs Exp $
 
 DISTNAME=	unix2dos-1.3
+PKGREVISION=	1
 CATEGORIES=	converters
-MASTER_SITES=	ftp://ftp.guug.org/pub/
+MASTER_SITES=	# ftp://ftp.guug.org/pub/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 COMMENT=	Translate ASCII files to/from DOS (cr/lf) and UNIX (lf)

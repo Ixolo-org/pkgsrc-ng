@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.11 2024/02/03 15:30:08 taca Exp $
+
+BLAKE2s (native-package-installer-1.1.9.gem) = e906d71a7e4f12f78ac422c22005398c864a2e72922f58847009e01eb3ef065a
+SHA512 (native-package-installer-1.1.9.gem) = a5944e2fcfe34cb1e4034c7692edf3cdeb63bf599d6f0c4ce93e0a2a01565b6c3183037f1e0a3606118bc71cd3dda250db3e7658e290dda1b35973411b1f10fc
+Size (native-package-installer-1.1.9.gem) = 24064 bytes

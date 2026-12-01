@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.13 2012/10/23 19:51:27 asau Exp $
+# $NetBSD: Makefile,v 1.15 2019/05/23 19:23:17 rillig Exp $
 
 DISTNAME=	tob-0.25
 PKGREVISION=	2
 CATEGORIES=	sysutils
-MASTER_SITES=	http://tinyplanet.ca/projects/tob/
+#MASTER_SITES=	http://tinyplanet.ca/projects/tob/
 EXTRACT_SUFX=	.tgz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://tinyplanet.ca/projects/tob/
+#HOMEPAGE=	http://tinyplanet.ca/projects/tob/
 COMMENT=	General driver for making and maintaining backups
 
 EGDIR=		${PREFIX}/share/examples/tob
@@ -24,8 +24,8 @@ SUBST_CLASSES+=		confdir
 SUBST_STAGE.confdir=	do-build
 SUBST_MESSAGE.confdir=	Adjusting configuration directory
 SUBST_FILES.confdir=	tob tob.rc
-SUBST_SED.confdir=	-e 's|@PKG_SYSCONFDIR@|${PKG_SYSCONFDIR}|g'
-SUBST_SED.confdir+=	-e 's|@VARBASE@|${VARBASE}|g'
+SUBST_VARS.confdir=	PKG_SYSCONFDIR
+SUBST_VARS.confdir+=	VARBASE
 
 BUILD_DEFS+=		VARBASE
 

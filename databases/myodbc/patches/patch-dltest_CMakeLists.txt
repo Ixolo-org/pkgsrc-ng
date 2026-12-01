@@ -1,0 +1,11 @@
+$NetBSD: patch-dltest_CMakeLists.txt,v 1.2 2025/11/03 07:28:14 jnemeth Exp $
+
+Do not install test binary.
+
+--- dltest/CMakeLists.txt.orig	2025-06-17 11:58:44.000000000 +0000
++++ dltest/CMakeLists.txt
+@@ -42,4 +42,3 @@ IF(NOT WIN32)
+ 
+ ENDIF(NOT WIN32)
+ 
+-INSTALL(TARGETS dltest DESTINATION test COMPONENT tests)

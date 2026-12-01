@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2025/01/11 14:06:01 mef Exp $
+
+BLAKE2s (R/lubridate_1.9.4.tar.gz) = f0106b62e3db42b2e913d562218fd7dbce8ad6e744a56d0148672e11ca122080
+SHA512 (R/lubridate_1.9.4.tar.gz) = 3623ad391d3a2605690c9c8d9dda9a6faf50ecf6745eab53cfd9a0d70e3dff6491f7d230fd409633eec28ddc6f088600cd3492261d0c98d91e802021e4b224cc
+Size (R/lubridate_1.9.4.tar.gz) = 429341 bytes

@@ -1,6 +1,6 @@
-$NetBSD: distinfo,v 1.3 2015/11/03 21:34:34 agc Exp $
+$NetBSD: distinfo,v 1.7 2023/07/19 07:53:37 wiz Exp $
 
-SHA1 (viewnior-1.3.tar.gz) = 5cb0bca122d91b380445a9c55dfcb5609203edb3
-RMD160 (viewnior-1.3.tar.gz) = 4e84aa41ec61becc8d68bef3c93eec6405106de9
-SHA512 (viewnior-1.3.tar.gz) = 1047422f73fc9bc7b7cbef1298f52bd1e59c0430bdcfa219061ec929c9c874f7872d3d6fbfcb44681f031deffd7fa5c2ffe2e98002df47ada8f432203feefa33
-Size (viewnior-1.3.tar.gz) = 525015 bytes
+BLAKE2s (viewnior-1.7.tar.gz) = 0c04f7c700d7f6b76465a0e49322ddbfd9c5e48f46062e439a20179e8c729cd3
+SHA512 (viewnior-1.7.tar.gz) = 5ba17d7b5ceeffa65b04213f179c1439b09ac44e412e0750dde159b118a714f28d3a290509a402b234e4e7ba5b185fc73eef65d418598f344911e4e2c1373fe5
+Size (viewnior-1.7.tar.gz) = 165719 bytes
+SHA1 (patch-src_uni-exiv2.cpp) = e5a02ccce78ecc6e79fd249b0beb8d089e9f90fa

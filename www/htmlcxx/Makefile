@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.1 2014/02/16 22:58:51 wiz Exp $
+# $NetBSD: Makefile,v 1.5 2025/11/17 11:01:38 wiz Exp $
 
 DISTNAME=	htmlcxx-0.85
 CATEGORIES=	www
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=htmlcxx/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://htmlcxx.sourceforge.net/
+HOMEPAGE=	https://htmlcxx.sourceforge.net/
 COMMENT=	Simple non-validating CSS1 and HTML parser for C++
 LICENSE=	gnu-lgpl-v2 AND apache-2.0
 
@@ -16,4 +16,5 @@ USE_LANGUAGES=	c c++
 
 PKGCONFIG_OVERRIDE+=	htmlcxx.pc.in
 
+.include "../../converters/libiconv/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

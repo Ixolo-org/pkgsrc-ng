@@ -1,13 +1,14 @@
-# $NetBSD: Makefile,v 1.12 2016/08/26 23:20:44 mef Exp $
+# $NetBSD: Makefile,v 1.25 2026/07/16 19:02:54 wiz Exp $
 #
 
 DISTNAME=	Moose-Policy-0.05
 PKGNAME=	p5-${DISTNAME}
+PKGREVISION=	10
 CATEGORIES=	devel perl5
-MASTER_SITES=	http://search.cpan.org/CPAN/authors/id/D/DR/DROLSKY/
+MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/D/DR/DROLSKY/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Moose-Policy/
+HOMEPAGE=	https://metacpan.org/release/Moose-Policy
 COMMENT=	Moose-mounted police
 LICENSE=	${PERL5_LICENSE}
 
@@ -17,8 +18,8 @@ PERL5_MODULE_TYPE=	Module::Build
 
 DEPENDS+=	p5-Moose>=0.84:../../devel/p5-Moose
 # for make test
-BUILD_DEPENDS+=	p5-Test-Exception>=0.21:../../devel/p5-Test-Exception
-BUILD_DEPENDS+=	p5-Package-DeprecationManager-[0-9]*:../../devel/p5-Package-DeprecationManager
+TOOL_DEPENDS+=	p5-Test-Exception>=0.21:../../devel/p5-Test-Exception
+TOOL_DEPENDS+=	p5-Package-DeprecationManager-[0-9]*:../../devel/p5-Package-DeprecationManager
 
 .include "../../lang/perl5/module.mk"
 .include "../../mk/bsd.pkg.mk"

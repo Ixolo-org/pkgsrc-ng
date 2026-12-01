@@ -1,4 +1,4 @@
-# $NetBSD: options.mk,v 1.2 2013/09/19 05:07:11 obache Exp $
+# $NetBSD: options.mk,v 1.8 2024/08/21 11:31:04 markd Exp $
 
 PKG_OPTIONS_VAR=		PKG_OPTIONS.akonadi
 
@@ -10,44 +10,14 @@ PKG_SUGGESTED_OPTIONS=		sqlite
 .include "../../mk/bsd.options.mk"
 
 ###
-### Use mysql backend
-###
-.if !empty(PKG_OPTIONS:Mmysql)
-.	include "../../mk/mysql.buildlink3.mk"
-.include "../../mk/mysql.buildlink3.mk"
-DEPENDS+=	qt4-mysql-[0-9]*:../../x11/qt4-mysql
-CMAKE_ARGS+=	-DAKONADI_BUILD_QSQLITE=off
-.  if ${_MYSQL_VERSION} == "56"
-.    include "../../databases/mysql56-server/buildlink3.mk"
-.  elif ${_MYSQL_VERSION} == "55"
-.    include "../../databases/mysql55-server/buildlink3.mk"
-.  elif ${_MYSQL_VERSION} == "51"
-.    include "../../databases/mysql51-server/buildlink3.mk"
-.  else
-PKG_FAIL_RESASON+=	"Unknown MySQL version: ${_MYSQL_VERSION}"
-.  endif
-SUBST_CLASSES+=		mysql
-SUBST_STAGE.mysql=	post-patch
-SUBST_MESSAGE.mysql=	Fix mysqld path.
-SUBST_FILES.mysql=	server/CMakeLists.txt
-SUBST_SED.mysql=	-e "s:MYSQLD_EXECUTABLE mysqld:MYSQLD_EXECUTABLE mysqld ${PREFIX}/libexec:"
-.endif
-
-###
-### Use postgresql backend
-###
-.if !empty(PKG_OPTIONS:Mpgsql)
-.	include "../../mk/pgsql.buildlink3.mk"
-# XXX Not yet tested in pkgsrc
-.endif
-
-###
 ### Use sqlite backend
 ###
 PLIST_VARS+=	sqlite
 .if !empty(PKG_OPTIONS:Msqlite)
-.	include "../../databases/sqlite3/buildlink3.mk"
-CMAKE_ARGS+=	-DDATABASE_BACKEND=SQLITE
-CMAKE_ARGS+=	-DINSTALL_QSQLITE_IN_QT_PREFIX=true
+.  include "../../databases/sqlite3/buildlink3.mk"
+CMAKE_CONFIGURE_ARGS+=	-DAKONADI_BUILD_QSQLITE:BOOL=ON
+CMAKE_CONFIGURE_ARGS+=	-DDATABASE_BACKEND=SQLITE
+CMAKE_CONFIGURE_ARGS+=	-DSQLITE_INCLUDE_DIR=${BUILDLINK_PREFIX.sqlite3}/include
+CMAKE_CONFIGURE_ARGS+=	-DSQLITE_LIBRARIES=${BUILDLINK_PREFIX.sqlite3}/lib/libsqlite3.so
 PLIST.sqlite=	yes
 .endif

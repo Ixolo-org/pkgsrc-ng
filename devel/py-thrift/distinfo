@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2016/03/09 20:49:59 bsiegert Exp $
+$NetBSD: distinfo,v 1.11 2025/07/02 06:09:16 markd Exp $
 
-SHA1 (thrift-0.9.3.tar.gz) = d9e2d709c0da25119bac1d8aba63d3548cf151d2
-RMD160 (thrift-0.9.3.tar.gz) = f73e8e51cfdffb1ea7e3a6f95268250bbab0382a
-SHA512 (thrift-0.9.3.tar.gz) = 35d9629e4f2c09b3de6fd245c884195d9576ebedb8867fa439ae703c6a162bb8e1ab6e1846c9bc96c651839179d80b40e0215cf857f4975e4ef73359348055ca
-Size (thrift-0.9.3.tar.gz) = 38501 bytes
+BLAKE2s (thrift-0.22.0.tar.gz) = 561863f9f04596eaf9ec0c32e5cefabd748c908495a7818b1ae5f3d5d6a9d384
+SHA512 (thrift-0.22.0.tar.gz) = beb37ee2a295fae7df12cce6449c92799076771bae515fafcc790a62ac6e76ac5584f102315d466b8f5f98e236c9dc4a244695bdcd9f1392d6e9a13d365ddadc
+Size (thrift-0.22.0.tar.gz) = 4422267 bytes

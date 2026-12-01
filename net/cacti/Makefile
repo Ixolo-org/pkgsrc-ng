@@ -1,39 +1,40 @@
-# $NetBSD: Makefile,v 1.30 2016/09/11 17:03:27 taca Exp $
+# $NetBSD: Makefile,v 1.81 2026/09/02 19:03:51 wiz Exp $
 
-DISTNAME=	cacti-0.8.8h
-#PKGREVISION=	1
+DISTNAME=	cacti-1.2.11
+PKGREVISION=	31
 CATEGORIES=	net
-MASTER_SITES=	http://www.cacti.net/downloads/
+MASTER_SITES=	https://www.cacti.net/downloads/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.cacti.net/
-COMMENT=	Frontend to rrdtool for monitoring systems and services
+HOMEPAGE=	https://www.cacti.net/
+COMMENT=	Web frontend to rrdtool for monitoring systems and services
 LICENSE=	gnu-gpl-v2
 
 USE_LANGUAGES=		# none
 USE_TOOLS+=		pax
 NO_BUILD=		yes
 
-DEPENDS+=		${PHP_PKG_PREFIX}-mysql-[0-9]*:../../databases/php-mysql
-DEPENDS+=		${PHP_PKG_PREFIX}-snmp-[0-9]*:../../net/php-snmp
-DEPENDS+=		${PHP_PKG_PREFIX}-sockets-[0-9]*:../../net/php-sockets
-DEPENDS+=		${APACHE_PKG_PREFIX}-${PHP_PKG_PREFIX}-[0-9]*:../../www/ap-php
+#DEPENDS+=		${PHP_PKG_PREFIX}-gd>=${PHP_BASE_VERS}:../../graphics/php-gd
+DEPENDS+=		${PHP_PKG_PREFIX}-zlib>=${PHP_BASE_VERS}:../../archivers/php-zlib
+DEPENDS+=		${PHP_PKG_PREFIX}-mbstring>=${PHP_BASE_VERS}:../../converters/php-mbstring
+DEPENDS+=		${PHP_PKG_PREFIX}-pdo_mysql>=${PHP_BASE_VERS}:../../databases/php-pdo_mysql
+DEPENDS+=		${PHP_PKG_PREFIX}-snmp>=${PHP_BASE_VERS}:../../net/php-snmp
+DEPENDS+=		${PHP_PKG_PREFIX}-sockets>=${PHP_BASE_VERS}:../../net/php-sockets
+DEPENDS+=		${PHP_PKG_PREFIX}-gmp>=${PHP_BASE_VERS}:../../devel/php-gmp
+DEPENDS+=		${PHP_PKG_PREFIX}-posix>=${PHP_BASE_VERS}:../../devel/php-posix
+DEPENDS+=		${PHP_PKG_PREFIX}-ldap>=${PHP_BASE_VERS}:../../databases/php-ldap
+DEPENDS+=		${PHP_PKG_PREFIX}-gettext>=${PHP_BASE_VERS}:../../devel/php-gettext
+DEPENDS+=		${APACHE_PKG_PREFIX}-${PHP_PKG_PREFIX}>=${PHP_BASE_VERS}:../../www/ap-php
 
-PHP_VERSIONS_ACCEPTED=	56
-
-.include "../../mk/bsd.prefs.mk"
-.include "../../lang/php/phpversion.mk"
-.include "../../mk/apache.mk"
-
-PKG_USERS=		${CACTI_USER}:${CACTI_GROUP}
-PKG_GROUPS=		${CACTI_GROUP}
+PKG_USERS=			${CACTI_USER}:${CACTI_GROUP}
+PKG_GROUPS=			${CACTI_GROUP}
 PKG_GECOS.${CACTI_USER}=	Cacti user
-PKG_HOME.${CACTI_USER}=	${CACTIDIR}
+PKG_HOME.${CACTI_USER}=		${CACTIDIR}
 PKG_SHELL.${CACTI_USER}=	${SH}
-PKG_USERS_VARS+=	CACTI_USER
-PKG_GROUPS_VARS+=	CACTI_GROUP
+PKG_USERS_VARS+=		CACTI_USER
+PKG_GROUPS_VARS+=		CACTI_GROUP
 
-BUILD_DEFS+=		PKG_SYSCONFBASE VARBASE
+BUILD_DEFS+=		PKG_SYSCONFBASE VARBASE APACHE_GROUP
 PKG_SYSCONFSUBDIR?=	httpd
 EGDIR=			${PREFIX}/share/examples/cacti
 CONF_FILES+=		${EGDIR}/httpd-cacti.conf ${PKG_SYSCONFDIR}/httpd-cacti.conf
@@ -42,10 +43,8 @@ CACTIDIR=		${PREFIX}/share/cacti
 CACTI_LOGDIR?=		${VARBASE}/log/cacti
 CACTI_RRADIR?=		${VARBASE}/db/cacti-rra
 
-REPLACE_INTERPRETER+=	php
-REPLACE.php.old=	.*php[^ ]*
-REPLACE.php.new=	${PREFIX}/bin/php
-REPLACE_FILES.php=	cli/*.php
+REPLACE_PHP+=		include/vendor/cldr-to-gettext-plural-rules/bin/export-plural-rules
+
 
 REPLACE_PERL+=		scripts/*.pl
 
@@ -62,19 +61,31 @@ FILES_SUBST+=		CACTI_LOGDIR=${CACTI_LOGDIR}
 
 SUBST_CLASSES+=		paths
 SUBST_STAGE.paths=	pre-configure
-SUBST_FILES.paths=	${WRKDIR}/httpd-cacti.conf install/index.php
-SUBST_FILES.paths+=	include/global.php include/global_settings.php
+SUBST_FILES.paths=	${WRKDIR}/httpd-cacti.conf
 SUBST_FILES.paths+=	${WRKDIR}/cacti-poller
+SUBST_FILES.paths+=	poller_maintenance.php utilities.php
+SUBST_FILES.paths+=	cli/install_cacti.php install/functions.php
+SUBST_FILES.paths+=	include/global.php include/global_settings.php
+SUBST_FILES.paths+=	lib/clog_webapi.php lib/installer.php lib/functions.php
 SUBST_VARS.paths=	CACTIDIR PREFIX CACTI_USER CACTI_LOGDIR CACTI_RRADIR
-SUBST_VARS.paths+=	PKG_PHP_MAJOR_VERS SH
+SUBST_VARS.paths+=	SH PHP_VER
 
-SUBST_CLASSES+=		docs
-SUBST_STAGE.docs=	pre-configure
-SUBST_FILES.docs=	docs/txt/manual.txt docs/html/*.html
-SUBST_SED.docs=		-e 's,/var/www/html/cacti,${CACTIDIR},g'
+SUBST_CLASSES+=		perl-xml
+SUBST_STAGE.perl-xml=	pre-configure
+SUBST_FILES.perl-xml=	resource/script_queries/unix_disk.xml
+SUBST_SED.perl-xml=	-e 's,>perl,>${PERL5},'
 
-OWN_DIRS_PERMS+=	${CACTI_LOGDIR} ${CACTI_USER} ${CACTI_GROUP} 755
-OWN_DIRS_PERMS+=	${CACTI_RRADIR} ${CACTI_USER} ${CACTI_GROUP} 755
+OWN_DIRS_PERMS+=	${CACTI_LOGDIR} ${CACTI_USER} ${APACHE_GROUP} 775
+OWN_DIRS_PERMS+=	${CACTIDIR}/cache ${CACTI_USER} ${APACHE_GROUP} 775
+OWN_DIRS_PERMS+=	${CACTIDIR}/cache/boost ${CACTI_USER} ${APACHE_GROUP} 775
+OWN_DIRS_PERMS+=	${CACTIDIR}/cache/mibcache ${CACTI_USER} ${APACHE_GROUP} 775
+OWN_DIRS_PERMS+=	${CACTIDIR}/cache/realtime ${CACTI_USER} ${APACHE_GROUP} 775
+OWN_DIRS_PERMS+=	${CACTIDIR}/cache/spikekill ${CACTI_USER} ${APACHE_GROUP} 775
+OWN_DIRS_PERMS+=	${CACTIDIR}/resource/snmp_queries ${CACTI_USER} ${APACHE_GROUP} 775
+OWN_DIRS_PERMS+=	${CACTIDIR}/resource/script_server ${CACTI_USER} ${APACHE_GROUP} 775
+OWN_DIRS_PERMS+=	${CACTIDIR}/resource/script_queries ${CACTI_USER} ${APACHE_GROUP} 775
+OWN_DIRS_PERMS+=	${CACTIDIR}/scripts ${CACTI_USER} ${APACHE_GROUP} 775
+OWN_DIRS_PERMS+=	${CACTI_RRADIR} ${CACTI_USER} ${APACHE_GROUP} 775
 REQD_FILES_PERMS+=	${CACTIDIR}/log/.htaccess ${CACTI_LOGDIR}/.htaccess \
 			${CACTI_USER} ${CACTI_GROUP} 644
 REQD_FILES_PERMS+=	${CACTIDIR}/rra/.htaccess ${CACTI_RRADIR}/.htaccess \
@@ -84,7 +95,9 @@ INSTALLATION_DIRS=	bin
 INSTALLATION_DIRS+=	share/examples/cacti
 INSTALLATION_DIRS+=	share/cacti
 
-PLIST_VARS+=	localmemory
+.include "../../mk/bsd.prefs.mk"
+
+PLIST_VARS+=		localmemory
 .if ${OPSYS} == "FreeBSD" || ${OPSYS} == "Linux" || \
     ${OPSYS} == "NetBSD" || ${OPSYS} == "SunOS"
 PLIST.localmemory=	yes
@@ -96,6 +109,7 @@ post-extract:
 	${CP} ${FILESDIR}/freebsd_memory.pl ${WRKSRC}/scripts/
 	${CP} ${FILESDIR}/netbsd_memory.pl ${WRKSRC}/scripts/
 	${CP} ${FILESDIR}/solaris_memory.pl ${WRKSRC}/scripts/
+	${CHMOD} 644 ${WRKSRC}/rra/.htaccess
 	cd ${WRKSRC}/scripts;					\
 	if [ -f ${LOWER_OPSYS}_memory.pl ]; then		\
 	  ${LN} -fs ${LOWER_OPSYS}_memory.pl local_memory.pl;	\
@@ -111,5 +125,7 @@ do-install:
 		. ${DESTDIR}${CACTIDIR}
 	${INSTALL_SCRIPT} ${WRKDIR}/cacti-poller ${DESTDIR}${PREFIX}/bin
 
+.include "../../lang/php/json.mk"
+.include "../../mk/apache.mk"
 .include "../../databases/rrdtool/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

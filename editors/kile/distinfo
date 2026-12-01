@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.22 2015/11/03 03:32:17 agc Exp $
+$NetBSD: distinfo,v 1.28 2025/12/21 20:34:01 markd Exp $
 
-SHA1 (kile-2.1.3.tar.bz2) = 1a80748d5f01f359b5e5c28140ec90691f0166c5
-RMD160 (kile-2.1.3.tar.bz2) = 22105a1e9b48b62dca9c866918ddc6dda3c278e2
-SHA512 (kile-2.1.3.tar.bz2) = 820cb5e2579f243ce87409aa4d483a58b0a2cf1d86bff72dd12264570bfe72e7819c88aa4333080f8281e54e8315e2c11f961b41f13a6215913dfa4f7bd3feda
-Size (kile-2.1.3.tar.bz2) = 4911212 bytes
+BLAKE2s (kile-2.9.94.tar.bz2) = 6dd24cf33c8596ae0ba62ab3f09ccb16c76274619da3cb4dad5950f25a20bcd4
+SHA512 (kile-2.9.94.tar.bz2) = 4638e81374243a8b2716183bf28cec02bcb455f2b1a9295e7e04f20833b77c962bddfeb81e527606209c338862af48a38d9f6009a9f7b96aac37f874ae3f725c
+Size (kile-2.9.94.tar.bz2) = 7505095 bytes

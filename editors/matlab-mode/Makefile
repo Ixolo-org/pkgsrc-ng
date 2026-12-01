@@ -1,18 +1,17 @@
-# $NetBSD: Makefile,v 1.14 2013/02/17 19:18:02 dholland Exp $
-#
+# $NetBSD: Makefile,v 1.17 2026/01/09 07:40:41 wiz Exp $
 
 DISTNAME=		matlab.el
 # we do this because we want DIST_SUBDIR to not change based on
 # emacs vs xemacs
 BASEPKGNAME=		matlab-mode-2.3.1
 PKGNAME=		${EMACS_PKGNAME_PREFIX}${BASEPKGNAME}
-PKGREVISION=		3
+PKGREVISION=		4
 CATEGORIES=		editors math
 MASTER_SITES=		http://www.mathworks.com/matlabcentral/files/104/
 EXTRACT_SUFX=
 
-MAINTAINER=		dmcmahill@NetBSD.org
-HOMEPAGE=		http://www.mathworks.com/matlabcentral/fileexchange/loadFile.do?objectId=104&objectType=file
+MAINTAINER=		pkgsrc-users@NetBSD.org
+HOMEPAGE=		https://github.com/mathworks/Emacs-MATLAB-Mode
 COMMENT=		Matlab mode for Emacs
 
 WRKSRC=			${WRKDIR}

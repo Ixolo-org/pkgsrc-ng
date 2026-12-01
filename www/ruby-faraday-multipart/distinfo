@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2026/01/18 15:01:36 taca Exp $
+
+BLAKE2s (faraday-multipart-1.2.0.gem) = 417abee860786560a162b2ee60f6bdfde9f95b484aa0732e8f1a2317bbf9b139
+SHA512 (faraday-multipart-1.2.0.gem) = 06382c65f52f3e4728140945074f38ac7caa2784e5f9b30cd648885454a75d2f5f96d379cd7be7a4ac9fd6984dd4d9e9bec233ba1d2ff70b4d1c029faaa4c490
+Size (faraday-multipart-1.2.0.gem) = 10752 bytes

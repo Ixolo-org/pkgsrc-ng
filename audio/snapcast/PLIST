@@ -1,0 +1,13 @@
+@comment $NetBSD: PLIST,v 1.2 2025/09/30 06:49:37 adam Exp $
+bin/snapclient
+bin/snapserver
+man/man1/snapclient.1
+man/man1/snapserver.1
+share/examples/snapcast/snapserver.conf
+share/pixmaps/snapcast.svg
+share/snapserver/index.html
+share/snapserver/plug-ins/meta_go-librespot.py
+share/snapserver/plug-ins/meta_librespot-java.py
+share/snapserver/plug-ins/meta_mopidy.py
+share/snapserver/plug-ins/meta_mpd.py
+share/snapserver/snapweb/index.html

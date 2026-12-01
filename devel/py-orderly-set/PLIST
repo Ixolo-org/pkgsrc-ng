@@ -1,0 +1,13 @@
+@comment $NetBSD: PLIST,v 1.4 2026/08/12 22:02:47 wiz Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/AUTHORS.md
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/MIT-LICENSE
+${PYSITELIB}/orderly_set/__init__.py
+${PYSITELIB}/orderly_set/__init__.pyc
+${PYSITELIB}/orderly_set/__init__.pyo
+${PYSITELIB}/orderly_set/py.typed
+${PYSITELIB}/orderly_set/sets.py
+${PYSITELIB}/orderly_set/sets.pyc
+${PYSITELIB}/orderly_set/sets.pyo

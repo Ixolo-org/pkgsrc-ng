@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.10 2016/02/29 20:00:44 jperkin Exp $
+# $NetBSD: buildlink3.mk,v 1.17 2023/01/20 17:45:49 he Exp $
 
 BUILDLINK_TREE+=	R
 
@@ -6,10 +6,17 @@ BUILDLINK_TREE+=	R
 R_BUILDLINK3_MK:=
 
 BUILDLINK_API_DEPENDS.R+=	R>=1.7.0
-BUILDLINK_ABI_DEPENDS.R+=	R>=2.2.1nb2
-BUILDLINK_PKGSRCDIR.R?=	../../math/R
-.endif # R_BUILDLINK3_MK
+BUILDLINK_ABI_DEPENDS.R+=	R>=4.2.0nb1
+BUILDLINK_PKGSRCDIR.R?=		../../math/R
 
+.include "../../archivers/bzip2/buildlink3.mk"
+.include "../../archivers/xz/buildlink3.mk"
 .include "../../devel/gettext-lib/buildlink3.mk"
+.include "../../devel/zlib/buildlink3.mk"
+.if !exists(/System/Library/Frameworks/Accelerate.framework)
+.include "../../mk/blas.buildlink3.mk"
+.endif
+.include "../../mk/atomic64.mk"
+.endif # R_BUILDLINK3_MK
 
 BUILDLINK_TREE+=	-R

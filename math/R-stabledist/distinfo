@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2024/11/24 01:57:53 mef Exp $
+
+BLAKE2s (R/stabledist_0.7-2.tar.gz) = a187cf39099391865d59fdc09a80652b2c334d867ccd7b5a2e12bd18b4c4b858
+SHA512 (R/stabledist_0.7-2.tar.gz) = c9d1a2238bd33aa7d432c48a0c94a9e1ec1e170e91cbbdcbe18beb3b6ec20be0b9796707f931b978c3a95caa06975d0a422d08a93287bbde91a8a512f37aeb04
+Size (R/stabledist_0.7-2.tar.gz) = 33308 bytes

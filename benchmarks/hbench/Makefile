@@ -1,27 +1,26 @@
-# $NetBSD: Makefile,v 1.56 2016/07/09 06:37:50 wiz Exp $
+# $NetBSD: Makefile,v 1.67 2026/08/04 20:28:44 wiz Exp $
 
 DISTNAME=		hbench-OS-1.1
 PKGNAME=		hbench-1.1
-PKGREVISION=		6
+PKGREVISION=		11
 CATEGORIES=		benchmarks
-MASTER_SITES=		http://www.eecs.harvard.edu/vino/perf/hbench/
+#MASTER_SITES=		http://www.eecs.harvard.edu/vino/perf/hbench/
 
-PATCHFILES=		hbench-OS-1.1-provisional-patch1.diff
 PATCH_SITES=		http://www.eecs.harvard.edu/~dholland/netbsd/
-PATCH_DIST_STRIP=	-p1
+PATCHFILES=		hbench-OS-1.1-provisional-patch1.diff
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.eecs.harvard.edu/vino/perf/hbench/
+#HOMEPAGE=		http://www.eecs.harvard.edu/vino/perf/hbench/
 COMMENT=		Suite of portable benchmarks to measure the OS and the hardware
 
 DEPENDS+=		gnuplot>=3.7:../../graphics/gnuplot
 
-WRKSRC=			${WRKDIR}/HBenchOS
-OSVERSION_SPECIFIC=	YES
-BUILD_TARGET=		build
-USE_TOOLS+=		perl:run
+WRKSRC=				${WRKDIR}/HBenchOS
+OSVERSION_SPECIFIC=		YES
+BUILD_TARGET=			build
+USE_TOOLS+=			perl:run
 OVERRIDE_GNU_CONFIG_SCRIPTS=	yes
-MAKE_JOBS_SAFE=		no
+MAKE_JOBS_SAFE=			no
 
 GET_ARCH_CMD=		${PKGSRCDIR:Q}/mk/gnu-config/config.guess | ${SED} -e 's/-.*-.*$$//'
 GET_OS_CMD=		${PKGSRCDIR:Q}/mk/gnu-config/config.guess | ${SED} -e 's/^[^-]*-[^-]*-//;s/-.*$$//'
@@ -43,8 +42,8 @@ SUBST_MESSAGE.hb=	Replacing bin with libexec.
 SUBST_FILES.hb=		do-install
 SUBST_FILES.hb+=	scripts/*
 SUBST_FILES.hb+=	Results/Makefile
-SUBST_SED.hb=		-e 's,@PREFIX@,${PREFIX},g'
-SUBST_SED.hb+=		-e 's,/bin/hbench,/libexec/hbench,g'
+SUBST_VARS.hb=		PREFIX
+SUBST_SED.hb=		-e 's,/bin/hbench,/libexec/hbench,g'
 
 INSTALLATION_DIRS=	bin
 
@@ -71,5 +70,11 @@ results:
 	@${MKDIR} /tmp/benches/`domainname`
 	-@cd ${WRKSRC} ; \
 	tar -cf /tmp/benches/`domainname`/hbench.`uname`-`uname -m`-`uname -r`.`hostname`.tar results conf
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../mk/bsd.pkg.mk"

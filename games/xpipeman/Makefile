@@ -1,8 +1,8 @@
-# $NetBSD: Makefile,v 1.20 2012/10/06 11:55:02 asau Exp $
+# $NetBSD: Makefile,v 1.26 2025/11/16 06:34:47 mrg Exp $
 #
 
 DISTNAME=	xpipeman-1.5
-PKGREVISION=	4
+PKGREVISION=	6
 CATEGORIES=	games x11
 MASTER_SITES=	${MASTER_SITE_SUNSITE:=games/strategy/}
 
@@ -14,6 +14,13 @@ COMMENT=	Connect the pipes to contain the water flow game for X11
 WRKSRC=		${WRKDIR}/xpipeman
 USE_IMAKE=	yes
 
+CPPFLAGS.SunOS+=	-DSYSV
+
+.include "../../mk/compiler.mk"
+.if !empty(CC_VERSION:Mgcc-14.*) || !empty(CC_VERSION:Mgcc-15.*)
+CPPFLAGS+=	-std=gnu89
+.endif
+
 SETGIDGAME=		yes
 CONF_FILES_PERMS=	share/xpipeman/xpipescores /var/games/xpipescores \
 			${GAMES_USER} ${GAMES_GROUP} ${GAMEDATAMODE}
@@ -21,6 +28,8 @@ SPECIAL_PERMS=		bin/xpipeman ${SETGID_GAMES_PERMS}
 REQD_DIRS_PERMS=	share/xpipeman ${GAMES_USER} ${GAMES_GROUP} ${GAMEDIRMODE}
 
 INSTALLATION_DIRS=	bin ${PKGMANDIR}/man6 share/xpipeman
+
+NOT_PAX_MPROTECT_SAFE+=	bin/xpipeman
 
 do-install:
 	${INSTALL_PROGRAM} ${WRKSRC}/xpipeman ${DESTDIR}${PREFIX}/bin/xpipeman

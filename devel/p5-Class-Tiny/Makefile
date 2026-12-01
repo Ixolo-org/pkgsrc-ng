@@ -1,12 +1,13 @@
-# $NetBSD: Makefile,v 1.8 2016/09/15 13:06:30 mef Exp $
+# $NetBSD: Makefile,v 1.20 2026/07/16 19:02:04 wiz Exp $
 
-DISTNAME=	Class-Tiny-1.006
+DISTNAME=	Class-Tiny-1.008
 PKGNAME=	p5-${DISTNAME}
+PKGREVISION=	6
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Class/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Class-Tiny/
+HOMEPAGE=	https://metacpan.org/release/Class-Tiny
 COMMENT=	Perl extension for minimalist class construction
 LICENSE=	apache-2.0
 

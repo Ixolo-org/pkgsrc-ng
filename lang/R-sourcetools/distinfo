@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2025/02/08 10:11:39 mef Exp $
+
+BLAKE2s (R/sourcetools_0.1.7-1.tar.gz) = b0f41d879ce8c7017ca025c08e956319a51e2b9a531f2ee7ee0fb7e3294ee9da
+SHA512 (R/sourcetools_0.1.7-1.tar.gz) = 9a0f8b422be4baa30d8d9867552f3dfcdde4ccc93246be04c88be4dddd12a820dd28e77a4075bac8cb8cae283bc057ccd7b3e73eac8f7f848937e7d85b1b24e7
+Size (R/sourcetools_0.1.7-1.tar.gz) = 24095 bytes

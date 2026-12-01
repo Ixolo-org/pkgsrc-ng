@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.11 2025/11/01 02:48:34 wen Exp $
+
+BLAKE2s (Data-ObjectDriver-0.26.tar.gz) = a714d43ac645b0f73ca911aedbfd4bcea2aae0652f8e4191582ad79c2ccb5d0c
+SHA512 (Data-ObjectDriver-0.26.tar.gz) = 88c1dc224a7f7d27386a9c40de5b9ab8d19724f547db64f49baaaaf8931a80820d2a5dd00498d1e729487cb4f0b86e05a8ff42a9dbbec847dc6d6140136c6be4
+Size (Data-ObjectDriver-0.26.tar.gz) = 97635 bytes

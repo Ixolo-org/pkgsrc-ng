@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.10 2016/09/12 13:00:56 adam Exp $
+$NetBSD: distinfo,v 1.23 2024/03/03 08:13:09 adam Exp $
 
-SHA1 (djangocms-admin-style-1.2.3.tar.gz) = a1349b965170a8cbc11e1604a8bda7ff577d4e22
-RMD160 (djangocms-admin-style-1.2.3.tar.gz) = db78cd99e7ffc707268a18876303f4398e21f113
-SHA512 (djangocms-admin-style-1.2.3.tar.gz) = 1676483983310a848f9127271084badb134f1518bbd2475e783b5e947a42949cd24bf66e2d75484e831fd639b1d5c5795d7224000ba4eb1c0429fe3562b17fe9
-Size (djangocms-admin-style-1.2.3.tar.gz) = 1858310 bytes
+BLAKE2s (djangocms-admin-style-3.3.1.tar.gz) = aefbca854a7d0ee4a8b15de4d9fbcf22f2bedf4218f266954d709ff0674dbc61
+SHA512 (djangocms-admin-style-3.3.1.tar.gz) = 4ad12d3eded5144fe74979a57338291cebcaad8a09abe6e9b6e384d0bac51e80b186375a1c011289c8b658b599ace0465dd51a0bf7d217270df9562ef41c1ecb
+Size (djangocms-admin-style-3.3.1.tar.gz) = 319126 bytes

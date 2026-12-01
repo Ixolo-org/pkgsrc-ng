@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2016/05/01 05:03:23 mef Exp $
+$NetBSD: distinfo,v 1.6 2025/09/13 16:16:21 vins Exp $
 
-SHA1 (libasr-1.0.2.tar.gz) = be48f048b93c243fefadbafbf002db2e00e1e1fa
-RMD160 (libasr-1.0.2.tar.gz) = 515da534a66eab6d1bbd2629c0b0991456869492
-SHA512 (libasr-1.0.2.tar.gz) = a4825a30130f70a452044c484871ac37459e1c1e6659c4c38dead7d3abbdaecb3517b7accb46586537975fee033857566fd279ecf97ae87dc80bb6bcdd467d3e
-Size (libasr-1.0.2.tar.gz) = 406428 bytes
+BLAKE2s (libasr-20250910.tar.xz) = 2b3b0098f1d1761991e12253c4cc16c21a973270476f5989d180cb0b7d6d1863
+SHA512 (libasr-20250910.tar.xz) = 8a7b9146f3ee7f15f2a66084991dd4c7a1a8ae17d8d64103f4cab86363a3f947755121a57a124c27a2d1322afa187f760056cfdcee0eaf548363dfb7d247f650
+Size (libasr-20250910.tar.xz) = 277916 bytes

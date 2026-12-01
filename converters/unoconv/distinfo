@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2025/04/09 15:38:08 manu Exp $
+
+BLAKE2s (unoconv-0.8.2.tar.gz) = 384f9e5acf3fc76f4b78c86b58650e8f89fe815f50c31349285cd966f43220ff
+SHA512 (unoconv-0.8.2.tar.gz) = cd6a4d06559895c0aebb5fda51ca86928474dd0ca0aa908e81762643186c29cf8436c889eedbb18bc74ed6016414d1aa831cd034614244d5aae677a6b4cdd4c9
+Size (unoconv-0.8.2.tar.gz) = 104072 bytes

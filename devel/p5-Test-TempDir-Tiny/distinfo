@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.3 2016/05/18 12:22:09 mef Exp $
+$NetBSD: distinfo,v 1.7 2021/10/26 10:17:47 nia Exp $
 
-SHA1 (Test-TempDir-Tiny-0.016.tar.gz) = 89ca613a25bde4252ad1ed9e7b30a2c12faf5cab
-RMD160 (Test-TempDir-Tiny-0.016.tar.gz) = ab80eff08278caa0122e5ba4d89736e0d9e27b35
-SHA512 (Test-TempDir-Tiny-0.016.tar.gz) = 33dcdef18e2f906d7dc5981c353c2fc1d65c60ad15e800fb0726d63be6d333cd56007764c0c8876cc7fac6d3b113ea78b9e62f76801382602ac62b3d96e89827
-Size (Test-TempDir-Tiny-0.016.tar.gz) = 20431 bytes
+BLAKE2s (Test-TempDir-Tiny-0.018.tar.gz) = 210e52dccac1dc86681715e01576ac3c6bd22d68a3246ff68a1d5a39e2f0f8f3
+SHA512 (Test-TempDir-Tiny-0.018.tar.gz) = 26f091bbb3f917c2a27cf57ef14389e03b5075a8beb0a0642dd8a5ae3901f2a48856a02ee90100397c119fbf6877d236ab8660b5bb7ea7635cf21bde299de31a
+Size (Test-TempDir-Tiny-0.018.tar.gz) = 19450 bytes

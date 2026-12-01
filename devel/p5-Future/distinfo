@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/11/03 03:28:18 agc Exp $
+$NetBSD: distinfo,v 1.23 2025/07/13 21:18:19 wiz Exp $
 
-SHA1 (Future-0.33.tar.gz) = fdf9dd9864ebf90cc9f21a4173ce5c0bba3095eb
-RMD160 (Future-0.33.tar.gz) = 931df417cb6c4a1f60b566fa2936fa79f837df32
-SHA512 (Future-0.33.tar.gz) = 6f8c3747f78d7d1d49a1ca1bd2616f24bfd9215aa1f1b4a7622aaf1af0420110d66e2cfb71861e7f5f0913854d041a2fd14ab56105bb5c50e63e99555e9b194a
-Size (Future-0.33.tar.gz) = 83398 bytes
+BLAKE2s (Future-0.52.tar.gz) = 21e6d150c2645152f44aa5cde08159a220dc395e034470acbcf65e6cd3852917
+SHA512 (Future-0.52.tar.gz) = 625d7c4cf967d9975851bbb2c4293be01bf70644ea7f21e168e1cb3622d3f5549cea67dda1df820e13898683874dea60cce979d65cd5e6aca69d96f3d0d91950
+Size (Future-0.52.tar.gz) = 105923 bytes

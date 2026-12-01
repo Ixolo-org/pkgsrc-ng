@@ -1,18 +1,21 @@
-# $NetBSD: Makefile,v 1.2 2012/10/31 11:16:34 asau Exp $
-#
+# $NetBSD: Makefile,v 1.9 2025/03/26 14:17:31 wiz Exp $
 
-DISTNAME=	apache-ivy-2.2.0-bin
+DISTNAME=	apache-ivy-2.5.0-bin
+PKGREVISION=	1
 PKGNAME=	${DISTNAME:S/-bin//}
 CATEGORIES=	devel java
-MASTER_SITES=	${MASTER_SITE_APACHE:=ant/ivy/${PKGNAME:S/apache-ivy-//}/}
+MASTER_SITES=	${MASTER_SITE_APACHE:=ant/ivy/${PKGNAME_NOREV:S/apache-ivy-//}/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ant.apache.org/ivy/
-COMMENT=	"Apache Project's Java-Based agile dependency manager"
+HOMEPAGE=	https://ant.apache.org/ivy/
+COMMENT=	Apache Project's Java-Based agile dependency manager
 LICENSE=	apache-2.0
 
+.include "../../mk/java-vm.mk"
+
+DEPENDS+=	apache-ant>=1.10:../../devel/apache-ant
+
 WRKSRC=		${WRKDIR}/${PKGNAME_NOREV}
-DEPENDS+=	apache-ant>=1.6:../../devel/apache-ant
 
 USE_JAVA=	run
 USE_JAVA2=	yes
@@ -27,5 +30,4 @@ do-install:
 	cd ${WRKSRC}/doc && pax -rw -pmp * ${DESTDIR}${PREFIX}/share/doc/java/ivy
 	cd ${WRKSRC}/src/example && pax -rw -pmp * ${DESTDIR}${PREFIX}/share/examples/ivy
 
-.include "../../mk/java-vm.mk"
 .include "../../mk/bsd.pkg.mk"

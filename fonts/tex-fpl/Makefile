@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.2 2016/01/30 04:56:42 markd Exp $
+# $NetBSD: Makefile,v 1.5 2019/12/06 19:30:01 markd Exp $
 
 DISTNAME=	fpl
-PKGNAME=	tex-${DISTNAME}-1.002
-TEXLIVE_REV=	15878
+PKGNAME=	tex-${DISTNAME}-1.003
+TEXLIVE_REV=	49603
 
 MAINTAINER=	minskim@NetBSD.org
 COMMENT=	SC and OsF fonts for URW Palladio L
-LICENSE=	gnu-gpl-v2
+LICENSE=	gnu-gpl-v2 AND lppl-1.3c
 
-CONFLICTS=	teTeX-texmf<=3.0nb29
-
+TEXLIVE_UNVERSIONED=	yes
 .include "../../print/texlive/package.mk"
 .include "../../mk/bsd.pkg.mk"

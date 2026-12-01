@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.3 2016/07/20 14:54:57 nros Exp $
+$NetBSD: distinfo,v 1.8 2023/08/14 07:25:10 nros Exp $
 
-SHA1 (qore-ssh2-module-1.0.tar.bz2) = fdec8a5d0cf292eb5818813bb6d28e8994e84fa4
-RMD160 (qore-ssh2-module-1.0.tar.bz2) = 02a2b504cb838d6854b73edc93406d03d103ba63
-SHA512 (qore-ssh2-module-1.0.tar.bz2) = b9af0453f07326fdde99feddb1b2f78fa884c46838eeb3752ee28871f7edb4901b1ab278a2f49d27f467858f71c8c2d1a519fb35c4ae69637d26e8b51923152e
-Size (qore-ssh2-module-1.0.tar.bz2) = 599221 bytes
+BLAKE2s (qore-ssh2-module-1.4.2.tar.bz2) = fe3174e0bd62624a060628fba8d4dcea68eeff6555f9f8b715a2c37746cdcd73
+SHA512 (qore-ssh2-module-1.4.2.tar.bz2) = cc9cb8d87cbc45e358c5030946324b2c98f615beebc0c8a89affb6df721d59cf09a1c9acb743819538d1654b4aa208cf4075f32879671e23b13680c1d2cf363a
+Size (qore-ssh2-module-1.4.2.tar.bz2) = 192278 bytes

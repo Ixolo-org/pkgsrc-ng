@@ -1,15 +1,15 @@
-# $NetBSD: Makefile,v 1.3 2016/06/08 19:24:27 wiz Exp $
+# $NetBSD: Makefile,v 1.15 2026/07/16 19:04:57 wiz Exp $
 
 DISTNAME=	igor
 PKGNAME=	igor-0.0.20140517
-PKGREVISION=	2
+PKGREVISION=	12
 CATEGORIES=	textproc
-MASTER_SITES=	http://www.wonkity.com/~wblock/igor/
+MASTER_SITES=	#http://www.wonkity.com/~wblock/igor/
 DISTFILES=	igor igor.pdf readme.txt
 EXTRACT_SUFX=	# none
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.wonkity.com/~wblock/igor/
+#HOMEPAGE=	http://www.wonkity.com/~wblock/igor/
 COMMENT=	FreeBSD Project documentation sanity checker
 LICENSE=	2-clause-bsd
 

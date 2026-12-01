@@ -1,25 +1,34 @@
-# $NetBSD: Makefile,v 1.50 2016/08/03 10:22:47 adam Exp $
+# $NetBSD: Makefile,v 1.88 2026/09/02 19:02:21 wiz Exp $
 
-DISTNAME=	puzzles-20141021.r10286
-PKGREVISION=	2
+DISTNAME=	puzzles-20220127
+GIT_COMMIT=	c43a34fbfe430d235bafc379595761880a19ed9f
+PKGREVISION=	15
 CATEGORIES=	games
-# distfile changes daily
-MASTER_SITES=	# http://www.chiark.greenend.org.uk/~sgtatham/puzzles/
+MASTER_SITES=	-https://git.tartarus.org/?p=simon/puzzles.git;a=snapshot;h=${GIT_COMMIT};sf=tgz
 
-MAINTAINER=	wiz@NetBSD.org
-HOMEPAGE=	http://www.chiark.greenend.org.uk/~sgtatham/puzzles/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://www.chiark.greenend.org.uk/~sgtatham/puzzles/
 COMMENT=	Collection of small one-player puzzle games by Simon Tatham
 LICENSE=	mit
 
-INSTALLATION_DIRS=	bin share/doc/puzzles
+TOOL_DEPENDS+=		halibut>=1.1:../../textproc/halibut
+TOOL_DEPENDS+=		ImageMagick-[0-9]*:../../graphics/ImageMagick
 
-USE_TOOLS+=	gmake pkg-config
+WRKSRC=		${WRKDIR}/puzzles-${GIT_COMMIT:C,(.......).*,\1,}
+AUTO_MKDIRS=	yes
 
-BUILDLINK_TRANSFORM+=	rm:-Werror
-MAKE_FLAGS=	prefix=${PREFIX}
-MAKE_FLAGS=	gamesdir=${PREFIX}/bin
-MAKE_FILE=	Makefile.gtk
-CFLAGS+=	-DREVISION=${DISTNAME:S/puzzles-r//}
+USE_LANGUAGES=		c99
+USE_CMAKE=		yes
+USE_TOOLS+=		perl pkg-config
+
+SUBST_CLASSES+=		net
+SUBST_STAGE.net=	pre-configure
+SUBST_FILES.net=	CMakeLists.txt
+SUBST_SED.net=		-e 's,puzzle(net$$,&game,'
+
+pre-configure:
+	cd ${WRKSRC} && make -f Makefile.doc puzzles.txt
+	cd ${WRKSRC} && mv net.c netgame.c && mv icons/net.sav icons/netgame.sav
 
 post-install:
 	${INSTALL_DATA} ${WRKSRC}/puzzles.txt \

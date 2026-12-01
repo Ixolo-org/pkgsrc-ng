@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2023/11/05 00:43:09 wiz Exp $
+
+BLAKE2s (pyhamcrest-2.1.0.tar.gz) = a0612018330a6175982a689417d38f63cc7ccb4ba434ff96fecdc59ba64a7a64
+SHA512 (pyhamcrest-2.1.0.tar.gz) = 63f25a5d8c989a33842e54b58d72ee248bdcd63d35309a7922d66fda824a0006922ebc6b7a01ee152a0b431de021ccf096e30dc4bb9ecb48cc2a70ac6ccd25aa
+Size (pyhamcrest-2.1.0.tar.gz) = 60538 bytes

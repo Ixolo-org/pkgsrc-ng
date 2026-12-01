@@ -1,78 +1,62 @@
-$NetBSD: patch-base_system__util.cc,v 1.4 2016/05/16 11:51:49 ryoon Exp $
+$NetBSD: patch-base_system__util.cc,v 1.7 2024/02/10 01:17:27 ryoon Exp $
 
---- base/system_util.cc.orig	2016-05-15 08:11:10.000000000 +0000
+--- base/system_util.cc.orig	2023-10-26 12:00:50.000000000 +0000
 +++ base/system_util.cc
-@@ -372,11 +372,11 @@ string SystemUtil::GetServerDirectory() 
- #elif defined(OS_MACOSX)
+@@ -278,7 +278,7 @@ std::string UserProfileDirectoryImpl::Ge
+   return FileUtil::JoinPath(dir, "Mozc");
+ #endif  //  GOOGLE_JAPANESE_INPUT_BUILD
+ 
+-#elif defined(__linux__)
++#elif defined(__linux__) || defined(__NetBSD__)
+   // 1. If "$HOME/.mozc" already exists,
+   //    use "$HOME/.mozc" for backward compatibility.
+   // 2. If $XDG_CONFIG_HOME is defined
+@@ -429,9 +429,9 @@ std::string SystemUtil::GetServerDirecto
    return MacUtil::GetServerDirectory();
+ #endif  // __APPLE__
  
--#elif defined(OS_LINUX) || defined(OS_ANDROID) || defined(OS_NACL)
-+#elif defined(OS_LINUX) || defined(OS_ANDROID) || defined(OS_NACL) || defined(OS_NETBSD)
- #if defined(MOZC_SERVER_DIRECTORY)
-   return MOZC_SERVER_DIRECTORY;
- #else
--  return "/usr/lib/mozc";
-+  return "@PREFIX@/lib/mozc";
- #endif  // MOZC_SERVER_DIRECTORY
+-#if defined(__linux__) || defined(__wasm__)
++#if defined(__linux__) || defined(__wasm__) || defined(__NetBSD__)
+ #ifndef MOZC_SERVER_DIR
+-#define MOZC_SERVER_DIR "/usr/lib/mozc"
++#define MOZC_SERVER_DIR "@PREFIX@/libexec"
+ #endif  // MOZC_SERVER_DIR
+   return MOZC_SERVER_DIR;
+ #endif  // __linux__ || __wasm__
+@@ -471,7 +471,7 @@ std::string SystemUtil::GetDocumentDirec
+ #if defined(__linux__)
  
- #endif  // OS_WIN, OS_MACOSX, OS_LINUX, ...
-@@ -450,7 +450,7 @@ string SystemUtil::GetUserNameAsString()
-   return ppw->pw_name;
+ #ifndef MOZC_DOCUMENT_DIR
+-#define MOZC_DOCUMENT_DIR "/usr/lib/mozc/documents"
++#define MOZC_DOCUMENT_DIR "@PREFIX@/libexec/documents"
+ #endif  // MOZC_DOCUMENT_DIR
+   return MOZC_DOCUMENT_DIR;
  
- #else  // OS_ANDROID
--  // OS_MACOSX, OS_LINUX or OS_NACL
-+  // OS_MACOSX, OS_LINUX, OS_NACL or OS_NETBSD
-   struct passwd pw, *ppw;
-   char buf[1024];
-   CHECK_EQ(0, getpwuid_r(geteuid(), &pw, buf, sizeof(buf), &ppw));
-@@ -610,7 +610,7 @@ string GetSessionIdString() {
- #endif  // OS_WIN
+@@ -661,7 +661,7 @@ std::string GetSessionIdString() {
+ #endif  // _WIN32
  
- string SystemUtil::GetDesktopNameAsString() {
--#if defined(OS_LINUX) || defined(OS_ANDROID) || defined(OS_NACL)
-+#if defined(OS_LINUX) || defined(OS_ANDROID) || defined(OS_NACL) || defined(OS_NETBSD)
-   const char *display = getenv("DISPLAY");
-   if (display == NULL) {
+ std::string SystemUtil::GetDesktopNameAsString() {
+-#if defined(__linux__) || defined(__wasm__)
++#if defined(__linux__) || defined(__wasm__) || defined(__NetBSD__)
+   const char *display = Environ::GetEnv("DISPLAY");
+   if (display == nullptr) {
      return "";
-@@ -691,7 +691,7 @@ bool SystemUtil::IsPlatformSupported() {
- #if defined(OS_MACOSX)
-   // TODO(yukawa): support Mac.
-   return true;
--#elif defined(OS_LINUX) || defined(OS_ANDROID) || defined(OS_NACL)
-+#elif defined(OS_LINUX) || defined(OS_ANDROID) || defined(OS_NACL) || defined(OS_NETBSD)
-   // TODO(yukawa): support Linux.
-   return true;
- #elif defined(OS_WIN)
-@@ -930,10 +930,13 @@ string SystemUtil::GetOSVersionString() 
- #elif defined(OS_LINUX) || defined(OS_NACL)
-   const string ret = "Linux";
+@@ -834,6 +834,9 @@ std::string SystemUtil::GetOSVersionStri
+ #elif defined(__linux__)
+   const std::string ret = "Linux";
    return ret;
-+#elif defined(OS_NETBSD)
-+  const string ret = "NetBSD";
++#elif defined(__NetBSD__)
++  const std::string ret = "NetBSD";
 +  return ret;
- #else  // !OS_WIN && !OS_MACOSX && !OS_LINUX
-   const string ret = "Unknown";
+ #else   // !_WIN32 && !__APPLE__ && !__linux__
+   const std::string ret = "Unknown";
    return ret;
--#endif  // OS_WIN, OS_MACOSX, OS_LINUX
-+#endif  // OS_WIN, OS_MACOSX, OS_LINUX, OS_NETBSD
- }
- 
- bool SystemUtil::MacOSVersionIsGreaterOrEqual(int32 major,
-@@ -977,7 +980,7 @@ uint64 SystemUtil::GetTotalPhysicalMemor
-     return 0;
-   }
+@@ -873,7 +876,7 @@ uint64_t SystemUtil::GetTotalPhysicalMem
    return total_memory;
--#elif defined(OS_LINUX) || defined(OS_ANDROID) || defined(OS_NACL)
-+#elif defined(OS_LINUX) || defined(OS_ANDROID) || defined(OS_NACL) || defined(OS_NETBSD)
- #if defined(_SC_PAGESIZE) && defined(_SC_PHYS_PAGES)
-   const long page_size = sysconf(_SC_PAGESIZE);
-   const long number_of_phyisical_pages = sysconf(_SC_PHYS_PAGES);
-@@ -992,7 +995,7 @@ uint64 SystemUtil::GetTotalPhysicalMemor
- #endif  // defined(_SC_PAGESIZE) && defined(_SC_PHYS_PAGES)
- #else  // !(defined(OS_WIN) || defined(OS_MACOSX) || defined(OS_LINUX))
- #error "unknown platform"
--#endif  // OS_WIN, OS_MACOSX, OS_LINUX
-+#endif  // OS_WIN, OS_MACOSX, OS_LINUX, OS_NETBSD
- }
+ #endif  // __APPLE__
  
- bool SystemUtil::IsLittleEndian() {
+-#if defined(__linux__) || defined(__wasm__)
++#if defined(__linux__) || defined(__wasm__) || defined(__NetBSD__)
+ #if defined(_SC_PAGESIZE) && defined(_SC_PHYS_PAGES)
+   const int32_t page_size = sysconf(_SC_PAGESIZE);
+   const int32_t number_of_phyisical_pages = sysconf(_SC_PHYS_PAGES);

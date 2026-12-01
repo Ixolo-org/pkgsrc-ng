@@ -1,18 +1,17 @@
-# $NetBSD: Makefile,v 1.25 2014/12/16 23:51:57 dholland Exp $
+# $NetBSD: Makefile,v 1.30 2023/07/03 13:11:48 wiz Exp $
 
 DISTNAME=	xpdf-korean-2011-sep-02
 PKGNAME=	xpdf-korean-20110902
 PKGREVISION=	1
 CATEGORIES=	print
-MASTER_SITES=	ftp://ftp.foolabs.com/pub/xpdf/ \
-		http://gd.tuwien.ac.at/publishing/xpdf/
+#MASTER_SITES=	https://dl.xpdfreader.com/xpdf-korean.tar.gz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.foolabs.com/xpdf/
+HOMEPAGE=	https://www.xpdfreader.com/
 COMMENT=	Xpdf support files for Korean
 LICENSE=	gnu-gpl-v2 OR gnu-gpl-v3
 
-DEPENDS+=	xpdf>=2.02:../../print/xpdf
+DEPENDS+=	xpdf>=2.02<4:../../print/xpdf
 DEPENDS+=	baekmuk-ttf>=1.0:../../fonts/baekmuk-ttf
 
 WRKSRC=		${WRKDIR}/xpdf-korean
@@ -23,7 +22,7 @@ INSTALLATION_DIRS+=	share/xpdf/korean/CMap
 
 SUBST_CLASSES+=		xpdfrc
 SUBST_MESSAGE.xpdfrc=	Adjusting xpdfrc wedge.
-SUBST_STAGE.xpdfrc=	post-patch
+SUBST_STAGE.xpdfrc=	pre-configure
 SUBST_FILES.xpdfrc=	add-to-xpdfrc
 SUBST_SED.xpdfrc+=	-e 's,/usr/\.\.\.\.,'${PREFIX}'/share/fonts/X11/TTF,' \
 			-e 's:/usr/local:'${PREFIX}':g' \

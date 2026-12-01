@@ -1,12 +1,13 @@
-# $NetBSD: Makefile,v 1.1 2016/07/15 10:06:58 wen Exp $
+# $NetBSD: Makefile,v 1.16 2026/07/16 19:03:34 wiz Exp $
 
-DISTNAME=	Test-Needs-0.002002
+DISTNAME=	Test-Needs-0.002010
 PKGNAME=	p5-${DISTNAME}
+PKGREVISION=	4
 CATEGORIES=	devel
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Test/}
 
 MAINTAINER=	wen@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Test-Needs/
+HOMEPAGE=	https://metacpan.org/release/Test-Needs
 COMMENT=	Skip tests when modules not available
 LICENSE=	${PERL5_LICENSE}
 

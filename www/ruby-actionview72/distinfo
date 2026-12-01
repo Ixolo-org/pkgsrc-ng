@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2026/07/30 15:20:14 taca Exp $
+
+BLAKE2s (actionview-7.2.3.2.gem) = 8032a1131f3e40091e1ccb0037457d41ac2d01781e920f6c9c40438a25856ac9
+SHA512 (actionview-7.2.3.2.gem) = c35345a31731dbea4b60914f9096dbcb296f8324c31fadde8b9f143a3e01fd290a5965883e0f69d92cba992c5e54b6d0507ff8a36fc14bfb7b473f37239a4be9
+Size (actionview-7.2.3.2.gem) = 188416 bytes

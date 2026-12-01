@@ -1,30 +1,31 @@
-# $NetBSD: Makefile,v 1.5 2014/02/15 21:16:47 wiedi Exp $
-#
+# $NetBSD: Makefile,v 1.11 2025/05/22 04:51:29 schmonz Exp $
 
-DISTNAME=		leapsunpack-0.05
+DISTNAME=		leapsunpack-0.06
 CATEGORIES=		time
-MASTER_SITES=		${MASTER_SITE_BACKUP}
+MASTER_SITES=		https://su.bze.ro/software/
 
 MAINTAINER=		schmonz@NetBSD.org
-HOMEPAGE=		http://su.bze.ro/software/
+HOMEPAGE=		https://su.bze.ro/software.html
 COMMENT=		Creates libtai leapsecs.dat from compressed table
 
 DEPENDS+=		libtai-[0-9]*:../../devel/libtai
 
-DJB_RESTRICTED=		no
-
 LDFLAGS.SunOS+=		-lsocket -lnsl
+
+DJB_ERRNO_FIXUP=	error.h
 
 SUBST_CLASSES+=		files
 SUBST_STAGE.files=	do-configure
 SUBST_FILES.files=	leapsinstall.sh
-SUBST_SED.files=	-e "s|@PKG_SYSCONFDIR@|${PKG_SYSCONFDIR}|g"
+SUBST_VARS.files=	PKG_SYSCONFDIR
 SUBST_MESSAGE.files=	Fixing configuration files.
 
 INSTALLATION_DIRS=	bin share/doc/${PKGBASE}
 
 do-install:
-	${INSTALL_PROGRAM} ${WRKSRC}/leapsunpack ${DESTDIR}${PREFIX}/bin
+	for i in leaps2zic leapsunpack; do \
+	  ${INSTALL_PROGRAM} ${WRKSRC}/$${i} ${DESTDIR}${PREFIX}/bin; \
+	done
 	${INSTALL_SCRIPT} ${WRKSRC}/leapsinstall ${DESTDIR}${PREFIX}/bin
 	${INSTALL_DATA} ${WRKSRC}/INSTALL ${DESTDIR}${PREFIX}/share/doc/${PKGBASE}
 

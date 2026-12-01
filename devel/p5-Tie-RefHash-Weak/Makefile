@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.13 2016/06/08 19:23:43 wiz Exp $
+# $NetBSD: Makefile,v 1.24 2026/07/16 19:03:41 wiz Exp $
 #
 
 DISTNAME=	Tie-RefHash-Weak-0.09
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	8
+PKGREVISION=	18
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Tie/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Tie-RefHash-Weak/
+HOMEPAGE=	https://metacpan.org/release/Tie-RefHash-Weak
 COMMENT=	Perl 5 Tie::RefHash subclass with weakened references in the keys
 
 USE_LANGUAGES=	# empty

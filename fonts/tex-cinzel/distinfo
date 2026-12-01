@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 20:44:48 agc Exp $
+$NetBSD: distinfo,v 1.7 2022/10/12 22:19:36 markd Exp $
 
-SHA1 (tex-cinzel-34408/cinzel.tar.xz) = 42b908e08446017dc78453a8cf6635c24cb815cc
-RMD160 (tex-cinzel-34408/cinzel.tar.xz) = fc87b313741301fae554abc045c8839f089541fe
-SHA512 (tex-cinzel-34408/cinzel.tar.xz) = 1dbe7c50c873a74f5e1ddefb8192a2c8ea09fc41441b1121705a5c382d58deff3857bf066f73671aa2ac2ce7aca5888510055da4027101bc6e535facf1c09b2f
-Size (tex-cinzel-34408/cinzel.tar.xz) = 532864 bytes
+BLAKE2s (cinzel.r64550.tar.xz) = ca2e03aa6da53bf0de25c6af01e15afdd00cbd047fe01333a0b2473ffde2befe
+SHA512 (cinzel.r64550.tar.xz) = 5e02892250c5b787e4c6288beae9be2b9a2a2929a31a18c40ab3bb7609a23741e829747aaaa639f8579f229005a2171070853ca79e23b7185ee5edfa090bcf13
+Size (cinzel.r64550.tar.xz) = 533312 bytes

@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.62 2016/07/09 06:38:18 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.81 2026/07/16 19:03:53 wiz Exp $
 
 DISTNAME=		xracer-0.96.9
-PKGREVISION=		20
+PKGREVISION=		34
 CATEGORIES=		games x11
-MASTER_SITES=		http://www.annexia.org/_file/
+MASTER_SITES=		#
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
 #HOMEPAGE=		http://www.annexia.org/freeware/xracer
-COMMENT=		XRacer is a clone of the popular Psygnosis game Wipeout
+COMMENT=		Clone of the popular Psygnosis game Wipeout
+LICENSE=		gnu-gpl-v2
 
 USE_TOOLS+=		gmake perl:run
 PERL5_PACKLIST=		auto/XRacer/.packlist
@@ -29,12 +29,18 @@ REPLACE_PERL+=		tools/blender2track/xracer-blender2track.pl \
 			tools/mkcraft/xracer-mkcraft.pl \
 			tools/mkmeshnotex/xracer-mkmeshnotex.pl
 
+BUILDLINK_TRANSFORM.Darwin+=	rm:-Wl,-export-dynamic
+BUILDLINK_TRANSFORM.SunOS+=	rm:-Wl,-export-dynamic
+
 post-configure: do-makemaker-configure
 
 DEPENDS+=		netpbm-[0-9]*:../../graphics/netpbm
 
 .include "../../devel/gettext-lib/buildlink3.mk"
-.include "../../graphics/Mesa/buildlink3.mk"
+.include "../../graphics/MesaLib/buildlink3.mk"
+.include "../../graphics/freeglut/buildlink3.mk"
+.include "../../graphics/glu/buildlink3.mk"
 .include "../../mk/jpeg.buildlink3.mk"
 .include "../../lang/perl5/module.mk"
+.include "../../x11/libXmu/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

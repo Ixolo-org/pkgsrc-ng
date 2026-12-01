@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.13 2016/03/05 11:28:47 jperkin Exp $
+# $NetBSD: Makefile,v 1.19 2026/08/04 20:29:04 wiz Exp $
 #
 
 DISTNAME=	enma-1.2.0
-PKGREVISION=	4
+PKGREVISION=	6
 CATEGORIES=	mail
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=enma/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://enma.sourceforge.net/
+HOMEPAGE=	https://enma.sourceforge.net/
 COMMENT=	Sender authentication milter supporting SPF and Sender ID
 LICENSE=	2-clause-bsd
 
@@ -25,6 +25,12 @@ BUILD_DEFS+=	VARBASE
 
 CONF_FILES+=	share/examples/enma/enma.conf.sample ${PKG_SYSCONFDIR}/enma.conf
 RCD_SCRIPTS=	enma
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../mk/bsd.prefs.mk"
 

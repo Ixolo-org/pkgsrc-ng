@@ -1,4 +1,4 @@
-# $NetBSD: rubyversion.mk,v 1.165 2016/09/08 15:19:17 joerg Exp $
+# $NetBSD: rubyversion.mk,v 1.331.2.7 2026/11/23 15:02:25 maya Exp $
 #
 
 # This file determines which Ruby version is used as a dependency for
@@ -8,21 +8,14 @@
 # === User-settable variables ===
 #
 # RUBY_VERSION_DEFAULT
-#	The preferered Ruby version to use.
+#	The preferred Ruby version to use.
 #
-#		Possible values: 18 21 22 23
-#		Default: 22
+#		Possible values: 33 34 40
+#		Default: 34
 #
-# RUBY_BUILD_RDOC
-#	Build rdoc of this package and so that install formated
+# RUBY_BUILD_DOCUMENT
+#	Build documentation of this package so that installs formatted
 #	documentation.  It is also used in each package.
-#
-#		Possible values: Yes No
-#		Default: Yes
-#
-# RUBY_BUILD_RI
-#	Build ri format of this package so that ri command would be
-#	display class/module definitions.  It is also used in each package.
 #
 #		Possible values: Yes No
 #		Default: Yes
@@ -41,13 +34,19 @@
 # RUBY_VERSIONS_ACCEPTED
 #	The Ruby versions that are acceptable for the package.
 #
-#		Possible values: 18 21 22 23
-#		Default: 21 22 23
+#		Possible values: 33 34 40
+#		Default: 33 34 40
+#
+# RUBY_VERSIONS_INCOMPATIBLE
+#	The Ruby versions that are incompatible for the package.
+#
+#		Possible values: 33 34 40
+#		Default: empty
 #
 # RUBY_NOVERSION
-#	If "Yes", the package dosen't depend on any version of Ruby, such
-#	as editing mode for emacs.  In this case, package's name would begin
-#	with "ruby-".  Otherwise, the package's name is begin with
+#	If "Yes", the package doesn't depend on any version of Ruby, such
+#	as an editing mode for Emacs.  In this case, package's name would begin
+#	with "ruby-".  Otherwise, the package's name begins with
 #	${RUBY_PKGPREFIX}.
 #
 #		Possible values: Yes No
@@ -58,33 +57,32 @@
 #
 #	Default: (empty)
 #
-# RUBY_ENCODING_ARG
+# RUBY_ALLOW_HAS_RDOC
 #
-#	Optional encoding argument for shbang line.
-#
-#	Default: (empty)
+#	Allow RDoc's obsolete has_rdoc related methods.
+#	It is workaround for gem using those methods on Ruby 4.0 and later.
 #
 # === Defined variables ===
 #
 # RUBY_VER
 #	Really selected version of ruby.
 #
-#		Possible values: 18 21 22 23
+#		Possible values: 33 34 40
 #
 #	Use this variable in pkgsrc's Makefile
 #
 # RUBY_PKGPREFIX
-#	Prefix part for ruby based packages.  It is recommended that to
-#	use RUBY_PKGPREFIX with ruby related packages since you can supply
-#	different binary packages as each version of Ruby.
+#	Prefix part for Ruby-based packages.  It is recommended to
+#	use RUBY_PKGPREFIX with Ruby-related packages since you can supply
+#	different binary packages for each version of Ruby.
 #
-#		Example values: ruby18 ruby21 ruby22 ruby23
+#		Possible values: ruby33 ruby34 ruby40
 #
 # RUBY_ABI_VERSION
 #	Ruby's ABI version.
 #
 # RUBY_DLEXT
-#	Suffix of extention library.
+#	Suffix of extension library.
 #
 # RUBY_SLEXT
 #	Suffix of shared library.
@@ -107,19 +105,10 @@
 # RUBY_SUFFIX
 #	Extra string for each ruby commands; ruby, irb and so on.
 #
-#		Possible values: 18 21 22 23
+#		Possible values: 33 34 40
 #
 # RUBY_VERSION
-#	Version of real Ruby's version excluding patchlevel.
-#
-# RUBY_VERSION_FULL
-#	Version of Ruby including patchlevel.
-#
-# RUBY_GEMS_PKGSRC_VERS
-#	Version of rubygems provided by misc/rubygems.
-#
-# RUBY_RDOC_PKGSRC_VERS
-#	Version of rdoc provided by devel/rdoc.
+#	Version of Ruby's version.
 #
 # RUBY_BASE
 #	Name of ruby base package's name.
@@ -134,7 +123,7 @@
 #	String after libruby shared library.
 #
 # RUBY_SHLIBALIAS
-#	Symblic link with libruby shared library with major version only.
+#	Symbolic link with libruby shared library with major version only.
 #
 # RUBY_STATICLIB
 #	Name of libruby static library.
@@ -179,10 +168,10 @@
 #	version specific and machine dependent vendor local directory.
 #
 # RUBY_DOC
-#	version specific document direcotry.
+#	version specific document directory.
 #
 # RUBY_EG
-#	version specific examples direcotry.
+#	version specific examples directory.
 #
 # RUBY_GEM_BASE
 #	common GEM directory.
@@ -202,6 +191,11 @@
 # RUBY_SITERIDIR
 #	version specific site ri directory.
 #
+# === supporting scripts ===
+#
+# UPDATE_GEMSPEC
+#	a tool to modify gemspec file.
+#
 # Keywords: ruby
 #
 
@@ -211,45 +205,34 @@ _RUBYVERSION_MK=	# defined
 .include "../../mk/bsd.prefs.mk"
 
 .if defined(PKGNAME_REQD)
-. if !empty(PKGNAME_REQD:Mruby[0-9][0-9][0-9]-*) || !empty(PKGNAME_REQD:Mruby[0-9][0-9]-*)
-_RUBY_VERSION_REQD:= ${PKGNAME_REQD:C/ruby([0-9][0-9]+)-.*/\1/}
-.  if ${_RUBY_VERSION_REQD} == "18"
-RUBY_VERSION_REQD?= ${PKGNAME_REQD:C/ruby([0-9][0-9])[0-9]-.*/\1/}
-.  else
-RUBY_VERSION_REQD?= ${PKGNAME_REQD:C/ruby([0-9][0-9]+)-.*/\1/}
+.  if !empty(PKGNAME_REQD:Mruby[0-9][0-9]-*)
+_RUBY_VERSION_REQD:=	${PKGNAME_REQD:C/ruby([0-9][0-9])-.*/\1/}
+RUBY_VERSION_REQD?=	${PKGNAME_REQD:C/ruby([0-9][0-9])-.*/\1/}
 .  endif
-. endif
 .endif
 
 # current supported Ruby's version
-RUBY18_VERSION=		1.8.7
-RUBY21_VERSION=		2.1.10
-RUBY22_VERSION=		2.2.5
-RUBY23_VERSION=		2.3.1
-
-# patch level
-RUBY18_PATCHLEVEL=	pl374
-#RUBY21_PATCHLEVEL=	p492
-#RUBY22_PATCHLEVEL=	p319
-#RUBY23_PATCHLEVEL=	p112
+RUBY33_VERSION=		3.3.14
+RUBY34_VERSION=		3.4.13
+RUBY40_VERSION=		4.0.10
 
 # current API compatible version; used for version of shared library
-RUBY18_API_VERSION=	1.8.7
-RUBY21_API_VERSION=	2.1.0
-RUBY22_API_VERSION=	2.2.0
-RUBY23_API_VERSION=	2.3.0
-
-# pkgsrc's rubygems's version
-RUBY_GEMS_PKGSRC_VERS=	2.4.8
-
-# pkgsrc's rdoc's version
-RUBY_RDOC_PKGSRC_VERS=	4.2.2
+RUBY33_API_VERSION=	3.3.0
+RUBY34_API_VERSION=	3.4.0
+RUBY40_API_VERSION=	4.0.0
 
 #
-RUBY_VERSION_DEFAULT?=	22
+RUBY_VERSION_DEFAULT?=	34
 
-RUBY_VERSIONS_ACCEPTED?= 22 23 21
+# supported Ruby's version
+RUBY_VERSIONS_SUPPORTED=	33 34 40
+
+RUBY_VERSIONS_ACCEPTED?=	33 34 40
 RUBY_VERSIONS_INCOMPATIBLE?=
+
+.if empty(RUBY_VERSIONS_SUPPORTED:M${RUBY_VERSION_DEFAULT})
+.  error Unsupported RUBY_VERSION_DEFAULT: ${RUBY_VERSION_DEFAULT}
+.endif
 
 .for rv in ${RUBY_VERSIONS_ACCEPTED}
 .  if empty(RUBY_VERSIONS_INCOMPATIBLE:M${rv})
@@ -258,100 +241,327 @@ _RUBY_VERSIONS_ACCEPTED+=	${rv}
 .endfor
 
 .if defined(RUBY_VERSION_REQD)
-. for rv in ${_RUBY_VERSIONS_ACCEPTED}
-.  if "${rv}" == ${RUBY_VERSION_REQD}
+.  for rv in ${_RUBY_VERSIONS_ACCEPTED}
+.    if "${rv}" == ${RUBY_VERSION_REQD}
 RUBY_VER=	${rv}
-.  endif
-. endfor
+.    endif
+.  endfor
 .elif !defined(RUBY_VER)
-. for rv in ${_RUBY_VERSIONS_ACCEPTED}
-.  if "${rv}" == ${RUBY_VERSION_DEFAULT}
+.  for rv in ${_RUBY_VERSIONS_ACCEPTED}
+.    if "${rv}" == ${RUBY_VERSION_DEFAULT}
 RUBY_VER=	${rv}
-.  endif
-. endfor
+.    endif
+.  endfor
 .endif
 
 .if !defined(RUBY_VER)
-. for rv in ${_RUBY_VERSIONS_ACCEPTED}
-.  if !defined(RUBY_VER)
+.  for rv in ${_RUBY_VERSIONS_ACCEPTED}
+.    if !defined(RUBY_VER)
 RUBY_VER=	${rv}
-.  endif
-. endfor
+.    endif
+.  endfor
 .endif
 
 RUBY_VER:=	${RUBY_VER_MAP.${RUBY_VER}:U${RUBY_VER}}
 
 RUBY_SUFFIX?=	${_RUBY_VER_MAJOR}${_RUBY_VER_MINOR}${_RUBY_VER_TEENY}
 
-.if ${RUBY_VER} == "18"
-RUBY_VERSION=		${RUBY18_VERSION}
-RUBY_VERSION_FULL=	${RUBY_VERSION}${RUBY_PATCHLEVEL:S/pl/./}
-RUBY_ABI_VERSION=	${RUBY18_API_VERSION}
-
-RUBY_RDOC_VERSION=	1.0.1
-
-RUBY_SUFFIX=		${RUBY_VER}
-
-.elif ${RUBY_VER} == "21"
-RUBY_VERSION=		${RUBY21_VERSION}
-RUBY_VERSION_FULL=	${RUBY_VERSION}
+.if ${RUBY_VER} == 33
+RUBY_VERSION=		${RUBY33_VERSION}
 RUBY_ABI_VERSION=	${RUBY_VERSION}
+RUBY_SUFFIX=		${_RUBY_VER_MAJOR}${_RUBY_VER_MINOR}
 
-RUBY_GEMS_VERSION=	2.2.2
-RUBY_RDOC_VERSION=	4.1.0
-RUBY_RAKE_VERSION=	10.1.0
-RUBY_JSON_VERSION=	1.8.1
+# default gems
+RUBY_RUBYGEMS_VER=		3.5.22
+RUBY_ABBREV_VER=		0.1.2
+RUBY_BASE64_VER=		0.2.0
+RUBY_BENCHMARK_VER=		0.3.0
+RUBY_BIGDECIMAL_VER=		3.1.5
+RUBY_BUNDLER_VER=		2.5.22
+RUBY_CGI_VER=			0.4.2
+RUBY_CSV_VER=			3.2.8
+RUBY_DATE_VER=			3.3.4
+RUBY_DELEGATE_VER=		0.3.1
+RUBY_DID_YOU_MEAN_VER=		1.6.3
+RUBY_DIGEST_VER=		3.1.1
+RUBY_DRB_VER=			2.2.0
+RUBY_ENGLISH_VER=		0.8.0
+RUBY_ERB_VER=			4.0.3.1
+RUBY_ERROR_HIGHLIGHT_VER=	0.6.0
+RUBY_ETC_VER=			1.4.3
+RUBY_FCNTL_VER=			1.1.0
+RUBY_FIDDLE_VER=		1.1.2
+RUBY_FILEUTILS_VER=		1.7.2
+RUBY_FIND_VER=			0.2.0
+RUBY_FORWARDABLE_VER=		1.3.3
+RUBY_GETOPTLONG_VER=		0.2.1
+RUBY_IO_CONSOLE_VER=		0.7.1
+RUBY_IO_NONBLOCK_VER=		0.3.0
+RUBY_IO_WAIT_VER=		0.3.1
+RUBY_IPADDR_VER=		1.2.6
+RUBY_IRB_VER=			1.13.1
+RUBY_JSON_VER=			2.7.2
+RUBY_LOGGER_VER=		1.6.0
+RUBY_MUTEX_M_VER=		0.2.0
+RUBY_NET_HTTP_VER=		0.4.1
+RUBY_NET_PROTOCOL_VER=		0.2.2
+RUBY_NKF_VER=			0.1.3
+RUBY_OBSERVER_VER=		0.1.2
+RUBY_OPEN3_VER=			0.2.1
+RUBY_OPENSSL_VER=		3.2.4
+RUBY_OPEN_URI_VER=		0.4.1
+RUBY_OPTPARSE_VER=		0.4.0
+RUBY_OSTRUCT_VER=		0.6.0
+RUBY_PATHNAME_VER=		0.3.0
+RUBY_PP_VER=			0.5.0
+RUBY_PRETTYPRINT_VER=		0.2.0
+RUBY_PRISM_VER=			0.19.0
+RUBY_PSTORE_VER=		0.2.1
+RUBY_PSYCH_VER=			5.1.2
+RUBY_RDOC_VER=			6.6.3.1
+RUBY_READLINE_VER=		0.0.4
+RUBY_RELINE_VER=		0.5.10
+RUBY_RESOLV_REPLACE_VER=	0.1.1
+RUBY_RESOLV_VER=		0.3.2
+RUBY_RINDA_VER=			0.2.0
+RUBY_RUBY2_KEYWORDS_VER=	0.0.5
+RUBY_SECURERANDOM_VER=		0.3.1
+RUBY_SET_VER=			1.1.0
+RUBY_SHELLWORDS_VER=		0.2.0
+RUBY_SINGLETON_VER=		0.2.0
+RUBY_STRINGIO_VER=		3.1.1
+RUBY_STRSCAN_VER=		3.0.9
+RUBY_SYSLOG_VER=		0.1.2
+RUBY_SYNTAX_SUGGEST_VER=	2.0.3
+RUBY_TEMPFILE_VER=		0.2.1
+RUBY_TIME_VER=			0.3.0
+RUBY_TIMEOUT_VER=		0.4.1
+RUBY_TMPDIR_VER=		0.2.0
+RUBY_TSORT_VER=			0.2.0
+RUBY_UN_VER=			0.3.0
+RUBY_URI_VER=			0.13.3
+RUBY_WEAKREF_VER=		0.1.3
+RUBY_YAML_VER=			0.3.0
+RUBY_ZLIB_VER=			3.1.2
 
-RUBY_BIGDECIMAL_VERSION=	1.2.4
-RUBY_IO_CONSOLE_VERSION=	0.4.3
-RUBY_PSYCH_VERSION=		2.0.5
-RUBY_MINITEST_VERSION=		4.7.5
-RUBY_TEST_UNIT_VERSION=		2.1.8.0
+# bundled gems
+RUBY_DEBUG_VER=			1.9.2
+RUBY_MATRIX_VER=		0.4.2
+RUBY_MINITEST_VER=		5.20.0
+RUBY_NET_FTP_VER=		0.3.4
+RUBY_NET_IMAP_VER=		0.4.25
+RUBY_NET_POP_VER=		0.1.2
+RUBY_NET_SMTP_VER=		0.5.1
+RUBY_POWER_ASSERT_VER=		2.0.3
+RUBY_PRIME_VER=			0.1.2
+RUBY_RACC_VER=			1.7.3
+RUBY_RAKE_VER=			13.1.0
+RUBY_RBS_VER=			3.4.0
+RUBY_REXML_VER=			3.4.4
+RUBY_RSS_VER=			0.3.1
+RUBY_TEST_UNIT_VER=		3.6.1
+RUBY_TYPEPROF_VER=		0.21.9
 
-RUBY_SUFFIX=	${_RUBY_VER_MAJOR}${_RUBY_VER_MINOR}
-
-.elif ${RUBY_VER} == "22"
-RUBY_VERSION=		${RUBY22_VERSION}
-RUBY_VERSION_FULL=	${RUBY_VERSION}
+.elif ${RUBY_VER} == 34
+RUBY_VERSION=		${RUBY34_VERSION}
 RUBY_ABI_VERSION=	${RUBY_VERSION}
+RUBY_SUFFIX=		${_RUBY_VER_MAJOR}${_RUBY_VER_MINOR}
 
-RUBY_GEMS_VERSION=	2.4.5
-RUBY_RDOC_VERSION=	4.2.0
-RUBY_RAKE_VERSION=	10.4.2
-RUBY_JSON_VERSION=	1.8.1
+RUBY_RUBYGEMS_VER=		3.6.9
 
-RUBY_BIGDECIMAL_VERSION=	1.2.6
-RUBY_IO_CONSOLE_VERSION=	0.4.3
-RUBY_PSYCH_VERSION=		2.0.8
-RUBY_MINITEST_VERSION=		5.4.3
-RUBY_POWER_ASSERT_VERSION=	0.2.2
-RUBY_TEST_UNIT_VERSION=		3.0.8
+# default gems
+RUBY_BENCHMARK_VER=		0.4.0
+RUBY_BUNDLER_VER=		2.6.9
+RUBY_CGI_VER=			0.4.2
+RUBY_DELEGATE_VER=		0.4.0
+RUBY_DID_YOU_MEAN_VER=		2.0.0
+RUBY_ENGLISH_VER=		0.8.0
+RUBY_ERB_VER=			4.0.4.1
+RUBY_ERROR_HIGHLIGHT_VER=	0.7.0
+RUBY_FILEUTILS_VER=		1.7.3
+RUBY_FIND_VER=			0.2.0
+RUBY_FORWARDABLE_VER=		1.3.3
+RUBY_IPADDR_VER=		1.2.7
+RUBY_IRB_VER=			1.14.3
+RUBY_LOGGER_VER=		1.6.4
+RUBY_NET_HTTP_VER=		0.6.0
+RUBY_NET_PROTOCOL_VER=		0.2.2
+RUBY_OPEN_URI_VER=		0.5.0
+RUBY_OPEN3_VER=			0.2.1
+RUBY_OPTPARSE_VER=		0.6.0
+RUBY_OSTRUCT_VER=		0.6.1
+RUBY_PP_VER=			0.6.2
+RUBY_PRETTYPRINT_VER=		0.2.0
+RUBY_PRISM_VER=			1.5.3
+RUBY_PSTORE_VER=		0.2.1
+RUBY_RDOC_VER=			6.14.0
+RUBY_READLINE_VER=		0.0.4
+RUBY_RELINE_VER=		0.6.0
+RUBY_RESOLV_VER=		0.7.2
+RUBY_RUBY2_KEYWORDS_VER=	0.0.5
+RUBY_SECURERANDOM_VER=		0.4.1
+RUBY_SET_VER=			1.1.1
+RUBY_SHELLWORDS_VER=		0.2.2
+RUBY_SINGLETON_VER=		0.3.0
+RUBY_SYNTAX_SUGGEST_VER=	2.0.3
+RUBY_TEMPFILE_VER=		0.3.1
+RUBY_TIME_VER=			0.4.1
+RUBY_TIMEOUT_VER=		0.4.3
+RUBY_TMPDIR_VER=		0.3.1
+RUBY_TSORT_VER=			0.2.0
+RUBY_UN_VER=			0.3.0
+RUBY_URI_VER=			1.0.4
+RUBY_WEAKREF_VER=		0.1.3
+RUBY_YAML_VER=			0.4.0
 
-RUBY_SUFFIX=	${_RUBY_VER_MAJOR}${_RUBY_VER_MINOR}
+# default gems from ext
+RUBY_DATE_VER=			3.4.1
+RUBY_DIGEST_VER=		3.2.0
+RUBY_ETC_VER=			1.4.6
+RUBY_FCNTL_VER=			1.2.0
+RUBY_FIDDLE_VER=		1.1.6
+RUBY_IO_CONSOLE_VER=		0.8.1
+RUBY_IO_NONBLOCK_VER=		0.3.2
+RUBY_IO_WAIT_VER=		0.3.2
+RUBY_JSON_VER=			2.9.1
+RUBY_OPENSSL_VER=		3.3.3
+RUBY_PATHNAME_VER=		0.4.0
+RUBY_PSYCH_VER=			5.2.2
+RUBY_STRINGIO_VER=		3.1.2
+RUBY_STRSCAN_VER=		3.1.2
+RUBY_ZLIB_VER=			3.2.3
 
-.elif ${RUBY_VER} == "23"
-RUBY_VERSION=		${RUBY23_VERSION}
-RUBY_VERSION_FULL=	${RUBY_VERSION}
+# bundled gems
+RUBY_ABBREV_VER=		0.1.2
+RUBY_BASE64_VER=		0.2.0
+RUBY_BIGDECIMAL_VER=		3.1.8
+RUBY_CSV_VER=			3.3.2
+RUBY_DEBUG_VER=			1.11.0
+RUBY_DRB_VER=			2.2.1
+RUBY_GETOPTLONG_VER=		0.2.1
+RUBY_MATRIX_VER=		0.4.2
+RUBY_MINITEST_VER=		5.25.4
+RUBY_MUTEX_M_VER=		0.3.0
+RUBY_NET_FTP_VER=		0.3.8
+RUBY_NET_IMAP_VER=		0.5.15
+RUBY_NET_POP_VER=		0.1.2
+RUBY_NET_SMTP_VER=		0.5.1
+RUBY_NKF_VER=			0.2.0
+RUBY_OBSERVER_VER=		0.1.2
+RUBY_POWER_ASSERT_VER=		2.0.5
+RUBY_PRIME_VER=			0.1.3
+RUBY_RACC_VER=			1.8.1
+RUBY_RAKE_VER=			13.2.1
+RUBY_RBS_VER=			3.8.0
+RUBY_REPL_TYPE_COMPLETOR_VER=	0.1.9
+RUBY_RESOLV_REPLACE_VER=	0.1.1
+RUBY_REXML_VER=			3.4.4
+RUBY_RINDA_VER=			0.2.0
+RUBY_RSS_VER=			0.3.1
+RUBY_SYSLOG_VER=		0.2.0
+RUBY_TEST_UNIT_VER=		3.6.7
+RUBY_TYPEPROF_VER=		0.30.1
+.elif ${RUBY_VER} == 40
+RUBY_VERSION=		${RUBY40_VERSION}
 RUBY_ABI_VERSION=	${RUBY_VERSION}
+RUBY_SUFFIX=		${_RUBY_VER_MAJOR}${_RUBY_VER_MINOR}
 
-RUBY_GEMS_VERSION=	2.5.1
-RUBY_RDOC_VERSION=	4.2.1
-RUBY_RAKE_VERSION=	10.4.2
-RUBY_JSON_VERSION=	1.8.3
+RUBY_RUBYGEMS_VER=		4.0.16
 
-RUBY_BIGDECIMAL_VERSION=	1.2.8
-RUBY_IO_CONSOLE_VERSION=	0.4.5
-RUBY_PSYCH_VERSION=		2.0.17
-RUBY_DID_YOU_MEAN_VERSION=	1.0.0
-RUBY_MINITEST_VERSION=		5.8.3
-RUBY_NET_TELNET_VERSION=	0.1.1
-RUBY_POWER_ASSERT_VERSION=	0.2.6
-RUBY_TEST_UNIT_VERSION=		3.1.5
+# default gems
+RUBY_BUNDLER_VER=		4.0.20
+RUBY_CGI_VER=			0.4.2	#
+RUBY_DELEGATE_VER=		0.6.1
+RUBY_DID_YOU_MEAN_VER=		2.0.0
+RUBY_ENGLISH_VER=		0.8.1
+RUBY_ERB_VER=			6.0.7
+RUBY_ERROR_HIGHLIGHT_VER=	0.7.2
+RUBY_FILEUTILS_VER=		1.8.0
+RUBY_FIND_VER=			0.2.0
+RUBY_FORWARDABLE_VER=		1.4.0
+RUBY_IPADDR_VER=		1.2.8
+RUBY_NET_HTTP_VER=		0.9.1
+RUBY_NET_PROTOCOL_VER=		0.2.2
+RUBY_OPEN_URI_VER=		0.5.0
+RUBY_OPEN3_VER=			0.2.1
+RUBY_OPTPARSE_VER=		0.8.1
+RUBY_PP_VER=			0.6.3
+RUBY_PRETTYPRINT_VER=		0.2.0
+RUBY_PRISM_VER=			1.8.2
+RUBY_RESOLV_VER=		0.7.2
+RUBY_RUBY2_KEYWORDS_VER=	0.0.5
+RUBY_SECURERANDOM_VER=		0.4.1
+RUBY_SET_VER=			1.1.1
+RUBY_SHELLWORDS_VER=		0.2.2
+RUBY_SINGLETON_VER=		0.3.0
+RUBY_SYNTAX_SUGGEST_VER=	2.0.3
+RUBY_TEMPFILE_VER=		0.3.1
+RUBY_TIME_VER=			0.4.2
+RUBY_TIMEOUT_VER=		0.6.0
+RUBY_TMPDIR_VER=		0.3.1
+RUBY_TSORT_VER=			0.2.0
+RUBY_UN_VER=			0.3.0
+RUBY_URI_VER=			1.1.1
+RUBY_WEAKREF_VER=		0.1.4
+RUBY_YAML_VER=			0.4.0
 
-RUBY_SUFFIX=	${_RUBY_VER_MAJOR}${_RUBY_VER_MINOR}
+# default gems from ext
+RUBY_DATE_VER=			3.5.1
+RUBY_DIGEST_VER=		3.2.1
+RUBY_ETC_VER=			1.4.6
+RUBY_FCNTL_VER=			1.3.0
+RUBY_IO_CONSOLE_VER=		0.8.2
+RUBY_IO_NONBLOCK_VER=		0.3.2
+RUBY_IO_WAIT_VER=		0.4.0
+RUBY_JSON_VER=			2.18.3
+RUBY_OPENSSL_VER=		4.0.2
+RUBY_PATHNAME_VER=		0.4.0
+RUBY_PSYCH_VER=			5.3.1
+RUBY_STRINGIO_VER=		3.2.0
+RUBY_STRSCAN_VER=		3.1.6
+RUBY_ZLIB_VER=			3.2.3
 
+# bundled gems
+RUBY_ABBREV_VER=		0.1.2
+RUBY_BASE64_VER=		0.3.0
+RUBY_BENCHMARK_VER=		0.5.0
+RUBY_BIGDECIMAL_VER=		4.0.1
+RUBY_CSV_VER=			3.3.5
+RUBY_DEBUG_VER=			1.11.1
+RUBY_DRB_VER=			2.2.3
+RUBY_FIDDLE_VER=		1.1.8
+RUBY_GETOPTLONG_VER=		0.2.1
+RUBY_IRB_VER=			1.16.0
+RUBY_LOGGER_VER=		1.7.0
+RUBY_MATRIX_VER=		0.4.3
+RUBY_MINITEST_VER=		6.0.0
+RUBY_MUTEX_M_VER=		0.3.0
+RUBY_NET_FTP_VER=		0.3.9
+RUBY_NET_IMAP_VER=		0.6.4.1
+RUBY_NET_POP_VER=		0.1.2
+RUBY_NET_SMTP_VER=		0.5.1
+RUBY_NKF_VER=			0.2.0
+RUBY_OBSERVER_VER=		0.1.2
+RUBY_OSTRUCT_VER=		0.6.3
+RUBY_POWER_ASSERT_VER=		3.0.1
+RUBY_PRIME_VER=			0.1.4
+RUBY_PSTORE_VER=		0.2.1
+RUBY_RACC_VER=			1.8.1
+RUBY_RAKE_VER=			13.3.1
+RUBY_RBS_VER=			3.10.0
+RUBY_RDOC_VER=			7.0.4
+RUBY_READLINE_VER=		0.0.4
+RUBY_RELINE_VER=		0.6.3
+RUBY_REPL_TYPE_COMPLETOR_VER=	0.1.12
+RUBY_RESOLV_REPLACE_VER=	0.1.1
+RUBY_REXML_VER=			3.4.4
+RUBY_RINDA_VER=			0.2.0
+RUBY_RSS_VER=			0.3.2
+RUBY_SYSLOG_VER=		0.3.0
+RUBY_TEST_UNIT_VER=		3.7.5
+RUBY_TYPEPROF_VER=		0.31.1
 .else
-PKG_FAIL_REASON+= "Unknown Ruby version specified: ${RUBY_VER}."
+PKG_FAIL_REASON+=	"Unknown Ruby version specified: ${RUBY_VER}."
 .endif
 
 .if !empty(RUBY_VERSION)
@@ -362,105 +572,109 @@ RUBY_API_VERSION=	${RUBY${RUBY_VER}_API_VERSION}
 # Variable assignment for multi-ruby packages
 MULTI+=	RUBY_VER=${RUBY_VERS:U${RUBY_VERSION_DEFAULT}}
 
-# RUBY_NOVERSION should be set to "Yes" if the package dosen't depend on
+# RUBY_NOVERSION should be set to "Yes" if the package doesn't depend on
 #	any specific version of ruby command.  In this case, package's
 #	name begin with "ruby-".
-#	If RUBY_NOVERSION is "No" (default), the package's name is begin
-#	with ${RUBY_NAME}; "ruby18", "ruby21",  and so on.
+#	If RUBY_NOVERSION is "No" (default), the package's name begins
+#	with ${RUBY_NAME}; "ruby33", "ruby34" and so on.
 #
 #	It also affects to RUBY_DOC, RUBY_EG...
 #
 RUBY_NOVERSION?=	No
 
-# _RUBY_VER_MAJOR, _RUBY_VER_MINOR, _RUBY_VER_TEENY and _RUBY_PATCHLEVEL
+# _RUBY_VER_MAJOR, _RUBY_VER_MINOR
 # is defined from version of Ruby.  It should not be used in packages'
 # Makefile.
 #
-_RUBY_VER_MAJOR=	${RUBY_VERSION:C/([0-9]+)\.([0-9]+)\.([0-9]+)/\1/}
-_RUBY_VER_MINOR=	${RUBY_VERSION:C/([0-9]+)\.([0-9]+)\.([0-9]+)/\2/}
-_RUBY_VER_TEENY=	${RUBY_VERSION:C/([0-9]+)\.([0-9]+)\.([0-9]+)/\3/}
-
-_RUBY_API_MAJOR=	${RUBY_API_VERSION:C/([0-9]+)\.([0-9]+)\.([0-9]+)/\1\2/}
-_RUBY_API_MINOR=	${RUBY_API_VERSION:C/([0-9]+)\.([0-9]+)\.([0-9]+)/\3/}
+_RUBY_VER_MAJOR=	${RUBY_VERSION:C/([0-9]+)\.([0-9]+)\.([0-9]+).*/\1/}
+_RUBY_VER_MINOR=	${RUBY_VERSION:C/([0-9]+)\.([0-9]+)\.([0-9]+).*/\2/}
 
 RUBY_NAME=		ruby${RUBY_SUFFIX}
 RUBYGEM_NAME=		gem${RUBY_SUFFIX}
 RAKE_NAME=		rake${RUBY_SUFFIX}
 
-RUBY_ENCODING_ARG?=
+RUBY_BASE=		${RUBY_NAME}
+RUBY_SRCDIR?=		../../lang/ruby${RUBY_VER}
 
-RUBY_BASE=		${RUBY_NAME}-base
+.if ${RUBY_VER} >= 40 && defined(RUBY_ALLOW_HAS_RDOC)
+MAKE_ENV+=		RUBY_ALLOW_HAS_RDOC=1
+.endif
 
 RUBY_PKGPREFIX?=	${RUBY_NAME}
 
-.if ${RUBY_VER} == "18"
-RUBY_VER_DIR=		${_RUBY_VER_MAJOR}.${_RUBY_VER_MINOR}
-.else 
 RUBY_VER_DIR=		${RUBY_API_VERSION}
-.endif
 
 .if empty(RUBY_NOVERSION:M[nN][oO])
 RUBY_SUFFIX=
 RUBY_NAME=		ruby
 .endif
 
-RUBY_BUILD_RDOC?=	Yes
-RUBY_BUILD_RI?=		Yes
+RUBY_BUILD_DOCUMENT?=	Yes
 
 RUBY?=			${PREFIX}/bin/${RUBY_NAME}
+RAKE?=			${PREFIX}/bin/${RAKE_NAME}
 RDOC?=			${PREFIX}/bin/rdoc${RUBY_SUFFIX}
 
-RUBY_ARCH?= ${MACHINE_GNU_ARCH}-${LOWER_OPSYS}${APPEND_ELF}${LOWER_OPSYS_VERSUFFIX}${APPEND_ABI}
+# ruby31 and later helpfully changed the config triple...
+.if !empty(MACHINE_PLATFORM:MDarwin-*-aarch64)
+RUBY_ARCH?=	arm64-${LOWER_OPSYS}${APPEND_ELF}${LOWER_OPSYS_VERSUFFIX}${APPEND_ABI}
+RUBY_EXTARCH?=	arm64-${LOWER_OPSYS}${APPEND_ELF}-${LOWER_OPSYS_VERSUFFIX}
+.endif
+
+RUBY_ARCH?=	${MACHINE_GNU_ARCH}-${LOWER_OPSYS}${APPEND_ELF}${LOWER_OPSYS_VERSUFFIX}${APPEND_ABI}
+
+# NetBSD does not append an OS version, so we have to do this OPSYS-specific.
+.if ${OPSYS} == "NetBSD" || ${OPSYS} == "Linux"
+RUBY_EXTARCH?=	${MACHINE_GNU_ARCH}-${LOWER_OPSYS}${APPEND_ELF}${LOWER_OPSYS_VERSUFFIX}
+.else
+RUBY_EXTARCH?=	${MACHINE_GNU_ARCH}-${LOWER_OPSYS}${APPEND_ELF}-${LOWER_OPSYS_VERSUFFIX}${APPEND_ABI}
+.endif
 
 RUBY_MAJOR_MINOR=	${_RUBY_VER_MAJOR}.${_RUBY_VER_MINOR}
 
 #
 # Ruby shared and static library version handling.
 #
-RUBY_SHLIBVER?=		${RUBY_API_VERSION}
+RUBY_SHLIBVER?=		${RUBY_VERSION:C/-.*$//}
+
+_RUBY_SHLIB_MAJOR:=	${RUBY_SHLIBVER:C/([0-9]+)\.([0-9]+)\.([0-9]+)/\1\2/}
+_RUBY_SHLIB_MINOR:=	${RUBY_SHLIBVER:C/([0-9]+)\.([0-9]+)\.([0-9]+)/\3/}
+
 RUBY_SHLIB?=		${RUBY_SUFFIX}.${RUBY_SLEXT}.${RUBY_SHLIBVER}
 RUBY_SHLIBALIAS?=	@comment
 RUBY_STATICLIB?=	${RUBY_SUFFIX}-static.a
 
-.if ${OPSYS} == "NetBSD" || ${OPSYS} == "Interix"
-RUBY_SHLIBVER=		${_RUBY_API_MAJOR}.${_RUBY_API_MINOR}
-_RUBY_SHLIBALIAS=	${RUBY_SUFFIX}.${RUBY_SLEXT}.${_RUBY_API_MAJOR}
+.if ${OPSYS} == "NetBSD"
+RUBY_SHLIBVER=		${_RUBY_SHLIB_MAJOR}.${_RUBY_SHLIB_MINOR}
+_RUBY_SHLIBALIAS=	${RUBY_SUFFIX}.${RUBY_SLEXT}.${_RUBY_SHLIB_MAJOR}
 .elif ${OPSYS} == "FreeBSD" || ${OPSYS} == "DragonFly"
-.if ${RUBY_VER} == "18"
-RUBY_SHLIBVER=		${RUBY_SUFFIX}
-.else
-RUBY_SHLIBVER=		${_RUBY_VER_MAJOR}${_RUBY_VER_MINOR}${_RUBY_API_MINOR}
-.endif
-.elif ${OPSYS} == "OpenBSD" || ${OPSYS} == "MirBSD"
-.if ${_RUBY_VER_MINOR} == 0
-RUBY_SHLIBVER=		${_RUBY_VER_MAJOR}.${_RUBY_API_MINOR}
-.else
-RUBY_SHLIBVER=		${_RUBY_VER_MAJOR}.${_RUBY_VER_MINOR}${_RUBY_API_MINOR}
-.endif
+RUBY_SHLIBVER=		${_RUBY_SHLIB_MAJOR}${_RUBY_SHLIB_MINOR}
+.elif ${OPSYS} == "OpenBSD"
+.  if ${_RUBY_VER_MINOR} == 0
+RUBY_SHLIBVER=		${_RUBY_VER_MAJOR}.${_RUBY_SHLIB_MINOR}
+.  else
+RUBY_SHLIBVER=		${_RUBY_VER_MAJOR}.${_RUBY_VER_MINOR}${_RUBY_SHLIB_MINOR}
+.  endif
 .elif ${OPSYS} == "Darwin"
 RUBY_SHLIB=		${RUBY_SUFFIX}.${RUBY_SHLIBVER}.${RUBY_SLEXT}
-.if ${RUBY_VER} == "18"
-_RUBY_SHLIBALIAS=	${RUBY_SUFFIX}.${_RUBY_VER_MAJOR}.${_RUBY_VER_MINOR}.${RUBY_SLEXT}
-.else
 _RUBY_SHLIBALIAS=	.${_RUBY_VER_MAJOR}.${_RUBY_VER_MINOR}.${RUBY_SLEXT}
-RUBY_STATICLIB=		${RUBY_SUFFIX}.${RUBY_API_VERSION}-static.a
-.endif
+RUBY_STATICLIB=		${RUBY_SUFFIX}.${RUBY_SHLIBVER}-static.a
 .elif ${OPSYS} == "Linux"
 _RUBY_SHLIBALIAS=	${RUBY_SUFFIX}.${RUBY_SLEXT}.${_RUBY_VER_MAJOR}.${_RUBY_VER_MINOR}
 .elif ${OPSYS} == "SunOS"
 RUBY_SHLIBVER=		${_RUBY_VER_MAJOR}
-_RUBY_SHLIBALIAS=	${RUBY_SUFFIX}.${RUBY_SLEXT}.${_RUBY_VER_MAJOR}.${_RUBY_VER_MINOR}.${_RUBY_API_MINOR}
+_RUBY_SHLIBALIAS=	${RUBY_SUFFIX}.${RUBY_SLEXT}.${_RUBY_VER_MAJOR}.${_RUBY_VER_MINOR}.${_RUBY_SHLIB_MINOR}
 .elif ${OPSYS} == "Cygwin"
-RUBY_SHLIB=		${RUBY_SUFFIX}${_RUBY_API_MAJOR}${_RUBY_API_MINOR}.dll.a
-RUBY_SHLIBALIAS=	bin/cygruby${RUBY_SUFFIX}${_RUBY_API_MAJOR}${_RUBY_API_MINOR}.dll
-RUBY_STATICLIB=		${RUBY_SUFFIX}${_RUBY_API_MAJOR}${_RUBY_API_MINOR}-static.a
+RUBY_SHLIB=		${RUBY_SUFFIX}${_RUBY_SHLIB_MAJOR}${_RUBY_SHLIB_MINOR}.dll.a
+RUBY_SHLIBALIAS=	bin/cygruby${RUBY_SUFFIX}${_RUBY_SHLIB_MAJOR}${_RUBY_SHLIB_MINOR}.dll
+RUBY_STATICLIB=		${RUBY_SUFFIX}${_RUBY_SHLIB_MAJOR}${_RUBY_SHLIB_MINOR}-static.a
 .endif
 
 .if !empty(_RUBY_SHLIBALIAS)
 RUBY_SHLIBALIAS=	lib/libruby${_RUBY_SHLIBALIAS}
 .endif
 
-.if ${_OPSYS_SHLIB_TYPE} == "dylib"
+.if ${SHLIB_TYPE} == "dylib"
 RUBY_DLEXT=	bundle
 RUBY_SLEXT=	dylib
 .else
@@ -468,16 +682,7 @@ RUBY_DLEXT=	so
 RUBY_SLEXT=	so
 .endif
 
-#
-# Ruby distribution file, few package need it.
-#
-_RUBY_PATCHLEVEL=	${RUBY_PATCHLEVEL:S/pl/p/:S/pre/preview/}
-
-.if !empty(_RUBY_PATCHLEVEL)
-RUBY_DISTNAME?=		ruby-${RUBY_VERSION}-${_RUBY_PATCHLEVEL}
-.else
 RUBY_DISTNAME?=		ruby-${RUBY_VERSION}
-.endif
 
 #
 # Use pthread library with Ruby
@@ -491,8 +696,6 @@ RUBY_USE_PTHREAD?=	yes
 .endif
 
 RUBY_DYNAMIC_DIRS?=	# empty
-
-RUBY_SRCDIR?=	../../lang/ruby${RUBY_VER}-base
 
 #
 # common paths
@@ -512,10 +715,14 @@ RUBY_VENDORARCHLIB?=	${RUBY_VENDORLIB}/${RUBY_ARCH}
 RUBY_DOC?=		share/doc/${RUBY_NAME}
 RUBY_EG?=		share/examples/${RUBY_NAME}
 
-
 RUBY_GEM_BASE?=		${RUBY_LIB_BASE}/gems
 GEM_HOME?=		${RUBY_GEM_BASE}/${RUBY_VER_DIR}
+GEM_EXTSBASE=		${GEM_HOME}/extensions/${RUBY_EXTARCH}/${RUBY_VER_DIR}
+GEM_PLUGINSDIR=		${GEM_HOME}/plugins
+GEM_PATH?=		${PREFIX}/${GEM_HOME}
+RUBYGEM=		${LOCALBASE}/bin/${RUBYGEM_NAME}
 
+RUBY_GEM_ARCH=	${RUBY_ARCH}
 #
 # ri database relative path
 #
@@ -528,18 +735,30 @@ RUBY_SITERIDIR?=	${RUBY_BASERIDIR}/site
 # MAKE_ENV
 #
 MAKE_ENV+=		RUBY=${RUBY:Q} RUBY_VER=${RUBY_VER:Q} \
-			RUBY_VERSION_DEFAULT=${RUBY_VERSION_DEFAULT:Q}
+			RUBY_VERSION_DEFAULT=${RUBY_VERSION_DEFAULT:Q} \
+			RAKE=${RAKE:Q} GEM_PATH=${GEM_PATH:Q}
 
 MAKEFLAGS+=		RUBY_VER=${RUBY_VER:Q} \
 			RUBY_VERSION_DEFAULT=${RUBY_VERSION_DEFAULT:Q}
-
-#
-# PLIST_VARS for x11/ruby-tk package.
-#
-PLIST_VARS+=		ruby200
-.if ${RUBY_VER} != "18"
-PLIST.ruby200=		yes
+.if !empty(RUBY_RAILS_ACCEPTED)
+MAKEFLAGS+=		RUBY_RAILS_ACCEPTED=${RUBY_RAILS_ACCEPTED:Q}
 .endif
+
+# list of bundled modules
+RUBY_BUNDLE_MODULES= \
+	abbrev base64 benchmark bigdecimal bundler cgi cmath csv date dbm \
+	debug delegate did_you_mean digest drb e2mmap english erb \
+	error_highlight etc fcntl fiddle fileutils find forwardable \
+	getoptlong io-console io-nonblock io-wait ipaddr irb json logger \
+	matrix minitest mutex_m net-ftp net-http net-imap net-pop \
+	net-protocol net-smtp net-telnet nkf observer open-uri open3 \
+	openssl optparse ostruct pathname power_assert pp prettyprint \
+	prime prism pstore psych racc rake rbs rdoc readline reline resolv \
+	repl_type_completor resolv-replace rexml rinda rss ruby2_keywords \
+	scanf sdbm securerandom set shell shellwords singleton \
+	syntax_suggest stringio strscan sync syslog tempfile test-unit \
+	thwait time timeout tmpdir tracer tsort typeprof un uri sync \
+	weakref webrick xmlrpc yaml zlib
 
 PLIST_RUBY_DIRS=	RUBY_INC=${RUBY_INC:Q} RUBY_ARCHINC=${RUBY_ARCHINC:Q} \
 			RUBY_LIB_BASE=${RUBY_LIB_BASE:Q} \
@@ -575,19 +794,16 @@ MESSAGE_SUBST+=		RUBY="${RUBY}" RUBY_VER="${RUBY_VER}" \
 			RUBY_SUFFIX=${RUBY_SUFFIX} \
 			${PLIST_RUBY_DIRS:S,DIR="${PREFIX}/,DIR=",}
 
-PLIST_SUBST+=		RUBY=${RUBY:Q} RUBY_VER=${RUBY_VER:Q} \
-			RUBY_PKGPREFIX=${RUBY_PKGPREFIX} \
-			RUBY_SUFFIX=${RUBY_SUFFIX} \
-			RUBY_VERSION=${RUBY_VERSION:Q} \
-			RUBY_VER_DIR=${RUBY_VER_DIR:Q} \
-			RUBY_DLEXT=${RUBY_DLEXT:Q} RUBY_SLEXT=${RUBY_SLEXT:Q} \
-			RUBY_SHLIB=${RUBY_SHLIB:Q} \
-			RUBY_SHLIBALIAS=${RUBY_SHLIBALIAS:Q} \
-			RUBY_STATICLIB=${RUBY_STATICLIB:Q} \
-			RUBY_API_VERSION=${RUBY_API_VERSION:Q} \
-			RUBY_ARCH=${RUBY_ARCH:Q} \
-			${PLIST_RUBY_DIRS:S,DIR="${PREFIX}/,DIR=",} \
-			RUBY_MAJOR_MINOR=${RUBY_MAJOR_MINOR}
+PLIST_SUBST+=	\
+	RUBY=${RUBY:Q} RUBY_VER=${RUBY_VER:Q} \
+	RUBY_PKGPREFIX=${RUBY_PKGPREFIX} RUBY_SUFFIX=${RUBY_SUFFIX} \
+	RUBY_VERSION=${RUBY_VERSION:Q} 	RUBY_VER_DIR=${RUBY_VER_DIR:Q} \
+	RUBY_DLEXT=${RUBY_DLEXT} RUBY_SLEXT=${RUBY_SLEXT} \
+	RUBY_SHLIB=${RUBY_SHLIB:Q} RUBY_SHLIBALIAS=${RUBY_SHLIBALIAS:Q} \
+	RUBY_STATICLIB=${RUBY_STATICLIB:Q} RUBY_ARCH=${RUBY_ARCH:Q} \
+	GEM_EXTSBASE=${GEM_EXTSBASE} GEM_PLUGINSDIR=${GEM_PLUGINSDIR} \
+	${PLIST_RUBY_DIRS:S,DIR="${PREFIX}/,DIR=",} \
+	RUBY_MAJOR_MINOR=${RUBY_MAJOR_MINOR} RUBY_NAME=${RUBY_NAME}
 
 #
 # make dynamic PLIST
@@ -596,28 +812,28 @@ PLIST_SUBST+=		RUBY=${RUBY:Q} RUBY_VER=${RUBY_VER:Q} \
 
 RUBY_PLIST_DYNAMIC=	${WRKDIR}/PLIST.work
 
-.if !defined(PLIST_SRC)
-.  if exists(${PKGDIR}/PLIST.common)
+.  if !defined(PLIST_SRC)
+.    if exists(${PKGDIR}/PLIST.common)
 PLIST_SRC+=		${PKGDIR}/PLIST.common
-.  elif exists(${PKGDIR}/PLIST)
+.    elif exists(${PKGDIR}/PLIST)
 PLIST_SRC+=		${PKGDIR}/PLIST
-.  endif
+.    endif
 
 PLIST_SRC+=		${RUBY_PLIST_DYNAMIC}
 
-.  if exists(${PKGDIR}/PLIST.common_end)
+.    if exists(${PKGDIR}/PLIST.common_end)
 PLIST_SRC+=		${PKGDIR}/PLIST.common_end
+.    endif
+
 .  endif
 
-.endif
-
-RUBY_PLIST_COMMENT_CMD= \
+RUBY_PLIST_COMMENT_CMD=	\
 	${ECHO} "@comment The following lines are automatically generated"
-RUBY_PLIST_FILES_CMD= ( cd ${DESTDIR}${PREFIX}; \
+RUBY_PLIST_FILES_CMD=	( cd ${DESTDIR}${PREFIX}; \
 	${FIND} ${RUBY_DYNAMIC_DIRS} \( -type f -o -type l \) -print ) | \
 	${SORT} -u
 RUBY_GENERATE_PLIST=	( \
-	${RUBY_PLIST_COMMENT_CMD}; \
+			${RUBY_PLIST_COMMENT_CMD}; \
 	${RUBY_PLIST_FILES_CMD} ) > ${RUBY_PLIST_DYNAMIC}
 .endif
 
@@ -680,6 +896,9 @@ PRINT_PLIST_AWK+=	/^${RUBY_SITERIDIR:S|/|\\/|g}/ \
 PRINT_PLIST_AWK+=	/^${RUBY_SYSRIDIR:S|/|\\/|g}\// \
 			{ next; }
 
+_RUBY_PRINT_PLIST_GEM+=	/^${GEM_EXTSBASE:S|/|\\/|g}/ \
+			{ gsub(/${GEM_EXTSBASE:S|/|\\/|g}/, "$${GEM_EXTSBASE}"); }
+
 # Insert part of PRINT_PLIST_AWK from gem.mk
 PRINT_PLIST_AWK+=	${_RUBY_PRINT_PLIST_GEM}
 
@@ -687,5 +906,13 @@ PRINT_PLIST_AWK+=	/\/${RUBY_NAME}/ \
 			{ sub(/${RUBY_NAME}/, "$${RUBY_NAME}"); }
 PRINT_PLIST_AWK+=	/^${GEM_HOME:S|/|\\/|g:S|.|\\.|g}/ \
 			{ gsub(/${GEM_HOME:S|/|\\/|g}/, "$${GEM_HOME}"); }
+# handle ${RUBY_SUFFIX}
+PRINT_PLIST_AWK+=	/^bin\/.*${RUBY_SUFFIX}$$/ \
+			{ sub(/${RUBY_SUFFIX}$$/, "$${RUBY_SUFFIX}"); }
+PRINT_PLIST_AWK+=	/^man\/man[0-9]\/.*${RUBY_SUFFIX}.[0-9]$$/ \
+			{ sub(/${RUBY_SUFFIX}\./, "$${RUBY_SUFFIX}."); }
+
+# supporting scripts
+UPDATE_GEMSPEC=		../../lang/ruby/files/update-gemspec.rb
 
 .endif # _RUBY_MK

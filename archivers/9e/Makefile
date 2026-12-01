@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.11 2014/10/09 14:05:50 wiz Exp $
+# $NetBSD: Makefile,v 1.15 2022/11/23 08:56:42 nikita Exp $
 
 DISTNAME=	9e
 PKGNAME=	9e-1.0
-CATEGORIES=	plan9 archivers
-MASTER_SITES=	http://distfiles.aydogan.net/archivers/
+CATEGORIES=	archivers plan9
+MASTER_SITES=	https://www.aydogan.net/distfiles/archivers/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.eecs.harvard.edu/~wkj/Software/9e/
+HOMEPAGE=	https://web.archive.org/web/20080929004038/http://www.eecs.harvard.edu/~wkj/Software/9e/
 COMMENT=	Explode Plan9 archives
 
 NO_CONFIGURE=	yes

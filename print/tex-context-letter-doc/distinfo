@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2016/07/17 21:59:31 wiz Exp $
+$NetBSD: distinfo,v 1.8 2026/02/17 10:56:58 markd Exp $
 
-SHA1 (tex-context-letter-38202/context-letter.doc.tar.xz) = 11efe14bc1d1f8119e9cda4c00b2a479e62b73bb
-RMD160 (tex-context-letter-38202/context-letter.doc.tar.xz) = 60ae618fab322b63b531aec8c62dc0ce01bec98c
-SHA512 (tex-context-letter-38202/context-letter.doc.tar.xz) = 84232ffe9411ccaa0e9c82596113dc445fae77715ef4a65e94788c1c497e1e9e01ae6aba9ef5c06a3a5e13b6d6f265e7b6b31eee3c2b4939c26083e61c22da4b
-Size (tex-context-letter-38202/context-letter.doc.tar.xz) = 616 bytes
+BLAKE2s (context-letter.doc.r77850.tar.xz) = 4529aeafa1d8fab17db12664640bd7fccac558be44d2c7b4dbf52d385d1805c5
+SHA512 (context-letter.doc.r77850.tar.xz) = 797986683f6e263af0d04e2a3d2ae20bd584dc92849ceab581e991bf5ad9b85f97736cd381185c72b02e69100f034da35878e82a511c5d93188a140102212cc6
+Size (context-letter.doc.r77850.tar.xz) = 696 bytes

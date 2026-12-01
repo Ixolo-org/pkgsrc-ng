@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.1 2016/05/26 08:29:04 markd Exp $
+# $NetBSD: buildlink3.mk,v 1.38 2026/09/02 19:01:28 wiz Exp $
 
 BUILDLINK_TREE+=	kcrash
 
@@ -6,6 +6,7 @@ BUILDLINK_TREE+=	kcrash
 KCRASH_BUILDLINK3_MK:=
 
 BUILDLINK_API_DEPENDS.kcrash+=	kcrash>=5.18.0
+BUILDLINK_ABI_DEPENDS.kcrash?=	kcrash>=5.116.0nb8
 BUILDLINK_PKGSRCDIR.kcrash?=	../../devel/kcrash
 
 .include "../../devel/kcoreaddons/buildlink3.mk"

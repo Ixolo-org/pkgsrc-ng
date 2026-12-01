@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 03:29:12 agc Exp $
+$NetBSD: distinfo,v 1.7 2026/07/12 20:03:55 wiz Exp $
 
-SHA1 (xstdcmap-1.0.3.tar.bz2) = b7fcc50ae6100d2ba91d6847969fd9d2b6784a90
-RMD160 (xstdcmap-1.0.3.tar.bz2) = 139d801a9f90648fd1ab3b11af07925bea6dd578
-SHA512 (xstdcmap-1.0.3.tar.bz2) = 8037ddb9c6b8f3a65d35637a1fca2b1b6c7e76afce5c13b1947cf72c3ca87679aa2ed05caf308d90549432b7fe029a522a99f32701bd0087c140bf4fafdb4d49
-Size (xstdcmap-1.0.3.tar.bz2) = 117491 bytes
+BLAKE2s (xstdcmap-1.0.6.tar.xz) = 14063819597032bff251d2b103060cc44496d1f96298bb42d948bc11bb4d74c1
+SHA512 (xstdcmap-1.0.6.tar.xz) = 912247ede6531c06f57544e83540c5a7b0f0c1faefc7adc86517499acfee65ac41569b6cdb34ffcafe958b7ed8349ad5ff06e2f398ab64432910e5d319e63d87
+Size (xstdcmap-1.0.6.tar.xz) = 126652 bytes

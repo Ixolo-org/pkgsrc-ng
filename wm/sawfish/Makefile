@@ -1,17 +1,16 @@
-# $NetBSD: Makefile,v 1.83 2016/08/03 10:23:30 adam Exp $
+# $NetBSD: Makefile,v 1.120 2026/09/02 19:04:54 wiz Exp $
 
-DISTNAME=		sawfish-1.10
-PKGREVISION=		4
-CATEGORIES=		x11 wm
-MASTER_SITES=		http://download.tuxfamily.org/sawfish/
-EXTRACT_SUFX=		.tar.bz2
+DISTNAME=	sawfish_1.13.0
+PKGNAME=	${DISTNAME:S/_/-/}
+PKGREVISION=	16
+CATEGORIES=	wm x11
+MASTER_SITES=	https://www.aydogan.net/distfiles/wm/
+EXTRACT_SUFX=	.tar.xz
 
-MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://sawfish.wikia.com/
-COMMENT=		Extensible window manager that is fully configurable in Lisp
-
-CONFLICTS+=		sawfish-replibs-[0-9]*
-CONFLICTS+=		sawfish-themes-[0-9]*
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://sawfish.tuxfamily.org/
+COMMENT=	Extensible window manager that is fully configurable in Lisp
+LICENSE=	gnu-gpl-v2 AND artistic-2.0 # the latter for sound files
 
 GNU_CONFIGURE=		yes
 INFO_FILES=		YES
@@ -28,13 +27,14 @@ MAKE_ENV+=		REP_ENV_PKGSRC=${REP_ENV_PKGSRC:Q}
 
 SUBST_CLASSES+=		env
 SUBST_STAGE.env=	pre-configure
-SUBST_FILES.env=	lisp/sawfish/ui/main.jl.in po/sawfish-xgettext
+SUBST_FILES.env=	lisp/sawfish/cfg/main.jl.in
+SUBST_FILES.env+=	po/sawfish-xgettext
 SUBST_FILES.env+=	scripts/sawfish-*.jl*
 SUBST_SED.env=		-e 's,exec rep,exec env ${REP_ENV_PKGSRC} rep,g'
 
 .include "../../mk/bsd.prefs.mk"
 
-.if ${OPSYS} == "NetBSD" && empty(${OS_VERSION:M1.*})
+.if ${OPSYS} == "NetBSD"
 REP_ENV_PKGSRC=		LD_PRELOAD=/usr/lib/libpthread.so
 .else
 REP_ENV_PKGSRC=
@@ -43,11 +43,9 @@ REP_ENV_PKGSRC=
 .include "../../graphics/gdk-pixbuf2-xlib/buildlink3.mk"
 .include "../../graphics/hicolor-icon-theme/buildlink3.mk"
 .include "../../devel/pango/buildlink3.mk"
-.include "../../devel/pangox-compat/buildlink3.mk"
 .include "../../lang/librep/buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
 .include "../../x11/gtk2/buildlink3.mk"
-BUILDLINK_DEPMETHOD.libXt+=	build
 .include "../../x11/libXt/buildlink3.mk"
 .include "../../x11/libXtst/buildlink3.mk"
 .include "../../x11/rep-gtk2/buildlink3.mk"

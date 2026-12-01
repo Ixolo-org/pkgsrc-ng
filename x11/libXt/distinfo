@@ -1,6 +1,7 @@
-$NetBSD: distinfo,v 1.13 2015/11/04 03:28:46 agc Exp $
+$NetBSD: distinfo,v 1.23 2025/02/26 23:21:19 nia Exp $
 
-SHA1 (libXt-1.1.5.tar.bz2) = c79e2c4f7de5259a2ade458817a139b66a043d59
-RMD160 (libXt-1.1.5.tar.bz2) = 232d6f5396ac60a94c6cc20aa333a68469a90910
-SHA512 (libXt-1.1.5.tar.bz2) = 29828cfc021b60e0a0b5ff0321801db20f12bd635866cd000b35a23736b5477a3d1e5f936a1124ed3e3f4c0e7a27cb8744dbb5ab4fbcd45c817a13877081e05b
-Size (libXt-1.1.5.tar.bz2) = 771567 bytes
+BLAKE2s (libXt-1.3.1.tar.xz) = e8ac1599bb7b63b272dc513fb31c1043430970e1eabfe0743bb5c33a6f828605
+SHA512 (libXt-1.3.1.tar.xz) = c220292f60b0f53134cf9364831a32bbaa9fa6bbb3a7143e917920957b7a48c616e946042747089f29ea9d8a18ecd64de620bcaf56d82462e7107de906f5db38
+Size (libXt-1.3.1.tar.xz) = 691200 bytes
+SHA1 (patch-include_X11_Xtos.h) = 5da6f08b22b0175ae5c2df4a5284ea5ce06b0ecd
+SHA1 (patch-util_Makefile.in) = 3bc33e42c88e1bf45606175c4a83dc7781e1aa2b

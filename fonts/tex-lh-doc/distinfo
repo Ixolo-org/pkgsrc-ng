@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 20:45:07 agc Exp $
+$NetBSD: distinfo,v 1.5 2026/03/26 09:38:52 markd Exp $
 
-SHA1 (tex-lh-15878/lh.doc.tar.xz) = cb73c08c090e38644b674e96ddb0a37ec76db181
-RMD160 (tex-lh-15878/lh.doc.tar.xz) = 5e717e32900f7cd49c6fe5e683a317f8e5381b89
-SHA512 (tex-lh-15878/lh.doc.tar.xz) = 21506cf863212d1e8da9c6a975808981b94ff13ba102a1b32e68727af360753575871ff5270aa68394597d747d26ccda3c8b645087a50b406df76a4516ef4b88
-Size (tex-lh-15878/lh.doc.tar.xz) = 55468 bytes
+BLAKE2s (lh.doc.r77838.tar.xz) = b01491ccc4446e779a0cc74807e91f9a4699ae4c204560b76c8e7b536690db78
+SHA512 (lh.doc.r77838.tar.xz) = 42e24c7bc4974b6a143a0bc78f9c4e8b1abf9edd125485139aa64816e9fc98cc0a0159200374e7c1731961f677a941e9e107d2c0d40c048cf738aa222db79dad
+Size (lh.doc.r77838.tar.xz) = 55432 bytes

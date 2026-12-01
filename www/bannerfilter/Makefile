@@ -1,8 +1,8 @@
-# $NetBSD: Makefile,v 1.17 2016/07/09 06:39:11 wiz Exp $
+# $NetBSD: Makefile,v 1.24 2022/06/28 11:37:02 wiz Exp $
 #
 
 DISTNAME=	bannerfilter-1.31
-PKGREVISION=	5
+PKGREVISION=	10
 CATEGORIES=	www
 MASTER_SITES=	http://phroggy.com/files/unix/
 
@@ -18,9 +18,9 @@ CONF_FILES=	${SHAREDIR}/bannerfilter.conf ${PKG_SYSCONFDIR}/bannerfilter.conf
 REPLACE_PERL=	redirector.pl
 
 SUBST_CLASSES+=	bf
-SUBST_STAGE.bf=	post-patch
+SUBST_STAGE.bf=	pre-configure
 SUBST_FILES.bf=	bannerfilter.conf
-SUBST_SED.bf=	-e s,@SHAREDIR@,${SHAREDIR},g
+SUBST_VARS.bf=	SHAREDIR
 
 INSTALLATION_DIRS=	bin ${SHAREDIR}/www ${SHAREDIR}/doc ${SHAREDIR}/data
 

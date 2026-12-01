@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2015/12/01 08:43:05 fhajny Exp $
+$NetBSD: distinfo,v 1.5 2022/09/11 16:53:08 wiz Exp $
 
-SHA1 (ndg_httpsclient-0.4.0.tar.gz) = 82f6a1797b80a544cbfbc7f9f1df41da8463248d
-RMD160 (ndg_httpsclient-0.4.0.tar.gz) = e5f71f2d369ebc02f3628f88ab1bdabcac444faa
-SHA512 (ndg_httpsclient-0.4.0.tar.gz) = 3c0225a20c25cf0f12f03005bb79e738527c0488bb660c1eb3b55c505a0ef503002d37fcffb3d013e5f91101bdd03080a68d5805d6d29b682cc01bdc9f0e4a19
-Size (ndg_httpsclient-0.4.0.tar.gz) = 24038 bytes
+BLAKE2s (ndg_httpsclient-0.5.1.tar.gz) = c24eb2cc310f9644d6ce5c5e1dd7d1d29857d708b2efce27bc951955d9df4851
+SHA512 (ndg_httpsclient-0.5.1.tar.gz) = 00f83f357289ba4c958b7a2857a577e11f62783243b40ad302c321d6a8718558e092f96a57ada4d8f5d4c3f97f3d26fb2674140f78e5633ab5bad65502d1b414
+Size (ndg_httpsclient-0.5.1.tar.gz) = 24054 bytes

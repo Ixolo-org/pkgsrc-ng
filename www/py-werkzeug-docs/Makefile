@@ -1,32 +1,38 @@
-# $NetBSD: Makefile,v 1.7 2016/07/09 13:04:16 wiz Exp $
+# $NetBSD: Makefile,v 1.26 2026/01/06 11:18:47 wiz Exp $
 
 PKGNAME=	${PYPKGPREFIX}-werkzeug-docs-${DISTNAME:C/[^-]*-//}
-
 COMMENT=	Python WSGI Utility Library (HTML documentation)
 
-NO_CONFIGURE=	yes
-BUILD_TARGET=	documentation
+TOOL_DEPENDS+=	${PYPKGPREFIX}-pallets-sphinx-themes>=2:../../textproc/py-pallets-sphinx-themes
+TOOL_DEPENDS+=	${PYPKGPREFIX}-sphinx-issues-[0-9]*:../../textproc/py-sphinx-issues
+TOOL_DEPENDS+=	${PYPKGPREFIX}-sphinxcontrib-log-cabinet-[0-9]*:../../textproc/py-sphinxcontrib-log-cabinet
+TOOL_DEPENDS+=	${PYPKGPREFIX}-werkzeug-[0-9]*:../../www/py-werkzeug
 
-USE_TOOLS+=	pax
+PYTHON_VERSIONS_INCOMPATIBLE=	310 311 # py-sphinx
+
+USE_TOOLS+=	gmake pax
+NO_CONFIGURE=	yes
+BUILD_TARGET=	html
+BUILD_DIRS=	docs
 
 INSTALLATION_DIRS+=	${DOCDIR}/html
 
+DOCDIR=		share/doc/${PYPKGPREFIX}-${DISTNAME:tl:C/-[^-]*$//}
+PLIST_SUBST+=	DOCDIR=${DOCDIR}
 PLIST_SRC+=	${WRKDIR}/PLIST
 
 .include "../../www/py-werkzeug/Makefile.common"
 
 do-install:
-	cd ${WRKSRC}/docs/_build/html \
-	    && pax -rwppm . ${DESTDIR}${PREFIX}/${DOCDIR}/html
+	cd ${WRKSRC}/docs/_build/html && \
+		${PAX} -rwppm . ${DESTDIR}${PREFIX}/${DOCDIR}/html
 	${RM} -f ${DESTDIR}${PREFIX}/${DOCDIR}/html/.buildinfo
-	cd ${DESTDIR}${PREFIX} \
-	    && ${FIND} ${DOCDIR}/html -type f -print > ${WRKDIR}/PLIST
+	cd ${DESTDIR}${PREFIX} && \
+		${FIND} ${DOCDIR}/html -type f -print > ${WRKDIR}/PLIST
 
 PYTHON_FOR_BUILD_ONLY=	yes
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # sphinx detection broken as of 0.9.4
+
+MAKE_FLAGS+=	SPHINXBUILD=${PREFIX}/bin/sphinx-build-${PYVERSSUFFIX}
+
 .include "../../lang/python/pyversion.mk"
-BUILD_DEPENDS+=	${PYPKGPREFIX}-sphinx>=1.2.3nb1:../../textproc/py-sphinx
-
-MAKE_FLAGS+=	SPHINXBUILD=${PREFIX}/bin/sphinx-build${PYVERSSUFFIX}
-
 .include "../../mk/bsd.pkg.mk"

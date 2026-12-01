@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.15 2026/05/15 10:03:55 wiz Exp $
+
+BLAKE2s (R/curl_7.1.0.tar.gz) = f0394ca005fb0d94f82c9362f764109701a1b572e46a8547670c383b1b310777
+SHA512 (R/curl_7.1.0.tar.gz) = ad96a6c55b71714eb28267bd416a190ebb644675d5596ea80e267fc9319f0563ab9eac0e7946fdf8bc9001942a16a01828a716fecfa37b5932c6f61dce43cfdc
+Size (R/curl_7.1.0.tar.gz) = 717725 bytes

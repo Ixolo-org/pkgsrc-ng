@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 21:34:22 agc Exp $
+$NetBSD: distinfo,v 1.6 2021/10/26 10:46:57 nia Exp $
 
-SHA1 (tex-auto-pst-pdf-23723/auto-pst-pdf.doc.tar.xz) = 88ea6129bb05c0091d9756189507e366e1b128fe
-RMD160 (tex-auto-pst-pdf-23723/auto-pst-pdf.doc.tar.xz) = cd3c09349c737361199c85cc66233dca4d4f2bcc
-SHA512 (tex-auto-pst-pdf-23723/auto-pst-pdf.doc.tar.xz) = ec7e5dbd9c3dc2641eb0dfcff4b49157de840cb44ad8513c37a7727142d96670e14edbedde9c8f9f256c267b1a46cb165dbc60b7b85a570c79fe1894614880cf
-Size (tex-auto-pst-pdf-23723/auto-pst-pdf.doc.tar.xz) = 318756 bytes
+BLAKE2s (auto-pst-pdf.doc.r56596.tar.xz) = f3b4c5b5e6c53c0da146d332593d29f9a97fa7a65c79b2ff58fbe7f235e93ca1
+SHA512 (auto-pst-pdf.doc.r56596.tar.xz) = 73d6f4b2e298eedc537a46c1e69bce9e160eb28e6bc2f631596a4fd3aa658d8b51d6dfddb6748b7e629fe564a2ced5e55bcd766650616d936a4197e368b2fcd7
+Size (auto-pst-pdf.doc.r56596.tar.xz) = 211044 bytes

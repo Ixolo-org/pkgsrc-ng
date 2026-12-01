@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/03 03:28:22 agc Exp $
+$NetBSD: distinfo,v 1.9 2023/12/17 03:41:36 mef Exp $
 
-SHA1 (IPC-Shareable-0.61.tar.gz) = e0271069d6ad0210947c0ea488d981a30300bcf8
-RMD160 (IPC-Shareable-0.61.tar.gz) = 2b99ac4d042914013a3647441f690e2824a64f22
-SHA512 (IPC-Shareable-0.61.tar.gz) = cc55053bbdb73868bd40d4c3d83e0929107c84fe2ff07c82235e7617eb0a3c204d4569ddbd16468732cd9d3a0c4cac3672f1f1ca1178d975f4a69ed7b96b75e9
-Size (IPC-Shareable-0.61.tar.gz) = 29730 bytes
+BLAKE2s (IPC-Shareable-1.13.tar.gz) = 9b1759e1da92bc0b77970eaee45a852c7f8f493b2e2e6bc8f826cb257045351d
+SHA512 (IPC-Shareable-1.13.tar.gz) = c7559f41131b27da31bf0acba0ac0b2bb4424c516325b2e65892dff89d9b8362367e5e74edc93ac2df370a2ab74c8397e83eb73c4144ab25baf1997c4d76651b
+Size (IPC-Shareable-1.13.tar.gz) = 51682 bytes

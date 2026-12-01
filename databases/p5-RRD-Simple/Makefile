@@ -1,20 +1,20 @@
-# $NetBSD: Makefile,v 1.32 2016/06/08 19:22:29 wiz Exp $
+# $NetBSD: Makefile,v 1.76 2026/09/02 19:01:17 wiz Exp $
 
 DISTNAME=	RRD-Simple-1.44
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	27
+PKGREVISION=	68
 CATEGORIES=	perl5 databases
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=RRD/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/RRD-Simple/
+HOMEPAGE=	https://metacpan.org/release/RRD-Simple
 COMMENT=	RRD::Simple implementation for Perl
 LICENSE=	apache-2.0
 
-BUILD_DEPENDS+= p5-Test-Pod>=1.26:../../devel/p5-Test-Pod
-BUILD_DEPENDS+= p5-Pod-Coverage>=0.18:../../textproc/p5-Pod-Coverage
-BUILD_DEPENDS+= p5-Test-Pod-Coverage>=1.08:../../devel/p5-Test-Pod-Coverage
-BUILD_DEPENDS+= p5-Test-Deep>=0.096:../../devel/p5-Test-Deep
+TOOL_DEPENDS+=	p5-Test-Pod>=1.26:../../devel/p5-Test-Pod
+TOOL_DEPENDS+=	p5-Pod-Coverage>=0.18:../../textproc/p5-Pod-Coverage
+TOOL_DEPENDS+=	p5-Test-Pod-Coverage>=1.08:../../devel/p5-Test-Pod-Coverage
+TOOL_DEPENDS+=	p5-Test-Deep>=0.096:../../devel/p5-Test-Deep
 
 PERL5_MODULE_TYPE=	Module::Build
 PERL5_PACKLIST=		auto/RRD/Simple/.packlist

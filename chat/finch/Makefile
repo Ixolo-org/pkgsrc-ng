@@ -1,9 +1,10 @@
-# $NetBSD: Makefile,v 1.65 2016/07/09 06:37:52 wiz Exp $
+# $NetBSD: Makefile,v 1.105 2026/09/02 19:01:07 wiz Exp $
 
 PKGNAME=	finch-${PIDGIN_VERSION}
-PKGREVISION=	1
+PKGREVISION=	4
+#PKGREVISION=	0
 
-COMMENT=	Multi-protocol Instant Messaging client console frontend
+COMMENT=	Multi-protocol console instant messaging client
 
 .include		"../../chat/libpurple/Makefile.common"
 
@@ -22,8 +23,6 @@ CONFIGURE_ENV+=		ac_cv_path_pythonpath=
 #
 CONFIGURE_ARGS+=	--with-ncurses-headers=${BUILDLINK_DIR}/include
 
-USE_NCURSES=		yes # force ncurses, for libpanel
-
 BUILD_DIRS=		finch
 
 .include "options.mk"
@@ -37,14 +36,15 @@ pre-build:
 INSTALL_DIRS=		finch doc
 
 # this was an option, but doesn't seem to be one as of 2.10.12
-.  include "../../multimedia/gstreamer1/buildlink3.mk"
-.  include "../../multimedia/gst-plugins1-base/buildlink3.mk"
+.include "../../multimedia/gstreamer1/buildlink3.mk"
+.include "../../multimedia/gst-plugins1-base/buildlink3.mk"
 
 BUILDLINK_API_DEPENDS.libpurple+=	libpurple-${PIDGIN_VERSION}{,nb*}
 .include "../../chat/libpurple/buildlink3.mk"
 .include "../../devel/gettext-lib/buildlink3.mk"
 .include "../../devel/glib2/buildlink3.mk"
 .include "../../devel/libidn/buildlink3.mk"
-.include "../../devel/ncursesw/buildlink3.mk"
+.include "../../devel/libgnt/buildlink3.mk"
+.include "../../devel/ncurses/buildlink3.mk"
 .include "../../textproc/libxml2/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

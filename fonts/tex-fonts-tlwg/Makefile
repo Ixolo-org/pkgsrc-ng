@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.2 2016/08/07 07:17:37 markd Exp $
+# $NetBSD: Makefile,v 1.9 2022/04/09 21:04:06 markd Exp $
 
 DISTNAME=	fonts-tlwg
-PKGNAME=	tex-${DISTNAME}-0.6.3
-TEXLIVE_REV=	41366
+PKGNAME=	tex-${DISTNAME}-0.7.3
+TEXLIVE_REV=	60817
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/fonts-tlwg
+HOMEPAGE=	https://ctan.org/pkg/fonts-tlwg
 COMMENT=	Thai fonts for LaTeX from TLWG
-LICENSE=	gnu-gpl-v2
+LICENSE=	gnu-gpl-v2 AND lppl-1.3c
 
 TEX_MAP_FILES+=	nectec.map
 TEX_MAP_FILES+=	nf.map

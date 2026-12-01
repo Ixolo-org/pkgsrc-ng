@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2025/12/22 06:18:07 adam Exp $
+
+BLAKE2s (stdio_mgr-1.0.1.1.tar.gz) = 83f7155bcd536c6b4038eb5d3c9fabab3605a0fe6bb8724926126f91f6516b2b
+SHA512 (stdio_mgr-1.0.1.1.tar.gz) = bbd3501fc4871c70125d61cc66592feb06f3847a48fb6c7c8733e1344480a90126074f19784b6dd3f3a1897530b9343ed4723649a5d932fc1d8d21f143ec43ae
+Size (stdio_mgr-1.0.1.1.tar.gz) = 13263 bytes

@@ -1,13 +1,14 @@
-# $NetBSD: Makefile,v 1.65 2016/08/03 10:22:45 adam Exp $
+# $NetBSD: Makefile,v 1.111 2026/09/02 19:02:08 wiz Exp $
 
-DISTNAME=	dopewars-1.5.12
-PKGREVISION=	24
+DISTNAME=	dopewars-1.6.2
+PKGREVISION=	27
 CATEGORIES=	games
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=dopewars/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://dopewars.sourceforge.net/
+HOMEPAGE=	https://dopewars.sourceforge.io/
 COMMENT=	Make a fortune dealing drugs on the streets of New York
+LICENSE=	gnu-gpl-v2
 
 PKG_DESTDIR_SUPPORT=	destdir
 
@@ -24,4 +25,6 @@ CONFIGURE_ARGS+=	--localstatedir=${VARBASE}/games
 
 .include "../../converters/libiconv/buildlink3.mk"
 .include "../../devel/gettext-lib/buildlink3.mk"
+.include "../../sysutils/desktop-file-utils/desktopdb.mk"
+.include "../../www/curl/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

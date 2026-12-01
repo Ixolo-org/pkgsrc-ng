@@ -1,27 +1,27 @@
-# $NetBSD: Makefile,v 1.35 2016/05/03 11:40:07 prlw1 Exp $
+# $NetBSD: Makefile,v 1.70 2026/09/02 19:03:56 wiz Exp $
 
-DISTNAME=	gupnp-igd-0.2.3
-PKGREVISION=	7
+DISTNAME=	gupnp-igd-1.6.0
+PKGREVISION=	11
 CATEGORIES=	net devel
-MASTER_SITES=	${MASTER_SITE_GNOME:=sources/gupnp-igd/0.2/}
+MASTER_SITES=	${MASTER_SITE_GNOME:=sources/gupnp-igd/${PKGVERSION_NOREV:R}/}
 EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.gupnp.org/
+HOMEPAGE=	https://wiki.gnome.org/Projects/GUPnP
 COMMENT=	Library to handle UPnP IGD port mapping
 LICENSE=	gnu-lgpl-v2.1
 
-GNU_CONFIGURE=	yes
-USE_LIBTOOL=	yes
-USE_TOOLS+=	gmake pkg-config
+TOOL_DEPENDS+=	glib2-introspection-[0-9]*:../../devel/glib2-introspection
 
-PKGCONFIG_OVERRIDE+=	gupnp-igd-1.0.pc.in
+USE_TOOLS+=	pkg-config
 
-TEST_TARGET=	check
+PKGCONFIG_OVERRIDE+=		output/meson-private/gupnp-igd-1.6.pc
+PKGCONFIG_OVERRIDE_STAGE=	pre-install
 
-.include "../../net/gupnp/buildlink3.mk"
 BUILDLINK_API_DEPENDS.glib2+=	glib2>=2.14.0
 .include "../../devel/glib2/buildlink3.mk"
+BUILDLINK_DEPMETHOD.gobject-introspection=	build
 .include "../../devel/gobject-introspection/buildlink3.mk"
-.include "../../textproc/gtk-doc/buildlink3.mk"
+.include "../../devel/meson/build.mk"
+.include "../../net/gupnp/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

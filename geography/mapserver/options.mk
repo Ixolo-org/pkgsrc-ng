@@ -1,8 +1,8 @@
-# $NetBSD: options.mk,v 1.5 2016/07/07 08:57:06 wiz Exp $
+# $NetBSD: options.mk,v 1.11 2024/11/11 13:03:16 gdt Exp $
 
 PKG_OPTIONS_VAR=	PKG_OPTIONS.mapserver
-PKG_SUPPORTED_OPTIONS=	fastcgi pgsql mysql x11
-PKG_SUGGESTED_OPTIONS=	x11
+PKG_SUPPORTED_OPTIONS=	fastcgi pgsql mysql
+PKG_SUGGESTED_OPTIONS=	fastcgi pgsql
 
 .include "../../mk/bsd.options.mk"
 
@@ -11,15 +11,22 @@ PKG_SUGGESTED_OPTIONS=	x11
 #
 .if !empty(PKG_OPTIONS:Mfastcgi)
 .include "../../www/fcgi/buildlink3.mk"
-CONFIGURE_ARGS+=	--with-fastcgi
+CMAKE_CONFIGURE_ARGS+=		-DWITH_FCGI=ON
+.else
+# Remediate cmake looking out of the bl3 tree.
+CMAKE_CONFIGURE_ARGS+=		-DWITH_FCGI=OFF
 .endif
 
 #
 # PostgreSQL/PostGIS support
 #
 .if !empty(PKG_OPTIONS:Mpgsql)
-.include "../../databases/postgresql-postgis2/buildlink3.mk"
-CONFIGURE_ARGS+=	--with-postgis
+# The server needs postgis, but mapserv needs only postgresql client
+# libraries.
+.include "../../mk/pgsql.buildlink3.mk"
+CMAKE_CONFIGURE_ARGS+=		-DWITH_POSTGIS=ON
+.else
+CMAKE_CONFIGURE_ARGS+=		-DWITH_POSTGIS=OFF
 .endif
 
 #
@@ -27,14 +34,7 @@ CONFIGURE_ARGS+=	--with-postgis
 #
 .if !empty(PKG_OPTIONS:Mmysql)
 .include "../../mk/mysql.buildlink3.mk"
-CONFIGURE_ARGS+=	--with-mygis
-.endif
-
-#
-# x11 (xpm) support
-#
-.if !empty(PKG_OPTIONS:Mx11)
-.include "../../x11/libXpm/buildlink3.mk"
+CMAKE_CONFIGURE_ARGS+=		-DWITH_MYSQL=ON
 .else
-CONFIGURE_ARGS+=	--without-xpm
+CMAKE_CONFIGURE_ARGS+=		-DWITH_MYSQL=OFF
 .endif

@@ -1,26 +1,33 @@
-# $NetBSD: Makefile,v 1.10 2014/04/01 13:51:56 fhajny Exp $
-#
+# $NetBSD: Makefile,v 1.15 2026/06/23 13:53:18 gdt Exp $
 
 DISTNAME=	libmemcached-1.0.18
 CATEGORIES=	devel
 MASTER_SITES=	http://launchpad.net/libmemcached/1.0/${PKGVERSION_NOREV}/+download/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://libmemcached.org/
+HOMEPAGE=	https://libmemcached.org/
 COMMENT=	C/C++ client library and tools for the memcached server
 LICENSE=	modified-bsd
 
 GNU_CONFIGURE=	yes
 USE_TOOLS+=	pkg-config gmake
-USE_LANGUAGES=	c c++
+USE_LANGUAGES=	c gnu++11
 USE_LIBTOOL=	yes
 
 PKGCONFIG_OVERRIDE+=	support/libmemcached.pc.in
 
+# Let pkgsrc handle security options.
+CONFIGURE_ENV+=	ax_cv_check_cflags__Werror__fPIE=no
+CONFIGURE_ENV+=	ax_cv_check_cflags__Werror__pie=no
+CONFIGURE_ENV+=	ax_cv_check_cxxflags__Werror__fPIE=no
+CONFIGURE_ENV+=	ax_cv_check_cxxflags__Werror__pie=no
+
 .include "../../mk/bsd.prefs.mk"
 .include "options.mk"
 
-CONFIGURE_ARGS+=--enable-jobserver=no
+BUILDLINK_TRANSFORM+=	rm:-std=c++0x
+
+CONFIGURE_ARGS+=	--enable-jobserver=no
 
 CPPFLAGS+=	-D__STDC_FORMAT_MACROS
 

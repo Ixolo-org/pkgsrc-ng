@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2015/11/04 01:02:59 agc Exp $
+$NetBSD: distinfo,v 1.8 2021/10/26 11:15:08 nia Exp $
 
-SHA1 (tex-xdvi-33736/xdvi.tar.xz) = ec4c22f90829f8de7354e27271bf6bffc3af5389
-RMD160 (tex-xdvi-33736/xdvi.tar.xz) = c406b1d586fc51cde175d4fd5c02eeb05c9ff1de
-SHA512 (tex-xdvi-33736/xdvi.tar.xz) = b38d8f210215892f2438b3fc0081550ca2a3a56a884599ed3c6c5e57a077f385d20976a3a998863290e53d7985ddb64cf091b2e24af4b7c9ec34be3864c277e8
-Size (tex-xdvi-33736/xdvi.tar.xz) = 6832 bytes
+BLAKE2s (tex-xdvi-44166/xdvi.tar.xz) = fb0cf1c5ac7f8e351e8cec67b63000b2d8389fa383ad560fa6effc6dcb3eb612
+SHA512 (tex-xdvi-44166/xdvi.tar.xz) = 07b09c417c592f43e17c3463376009994c42b1cbf31eaff850d0b67c0bccac1447ba8c4256e3a25bc554dc69f39b6839f9345e0c3631a21c739c71b51994db99
+Size (tex-xdvi-44166/xdvi.tar.xz) = 6820 bytes

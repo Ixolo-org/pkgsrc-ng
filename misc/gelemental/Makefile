@@ -1,21 +1,20 @@
-# $NetBSD: Makefile,v 1.30 2016/08/03 10:23:08 adam Exp $
-#
+# $NetBSD: Makefile,v 1.58 2026/09/02 19:03:26 wiz Exp $
 
-DISTNAME=	gelemental-1.2.0
-PKGREVISION=	24
+DISTNAME=	gelemental-2.0.1
+PKGREVISION=	14
 CATEGORIES=	misc
-MASTER_SITES=	http://www.kdau.com/files/
-EXTRACT_SUFX=	.tar.bz2
+MASTER_SITES=	${MASTER_SITE_GITHUB:=ginggs/}
+GITHUB_TAG=	v${PKGVERSION_NOREV}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.kdau.com/projects/gelemental/
+HOMEPAGE=	https://github.com/ginggs/gelemental
 COMMENT=	Periodic table viewer
+LICENSE=	mit AND gnu-gpl-v3
 
 GNU_CONFIGURE=	yes
 USE_LIBTOOL=	yes
 USE_TOOLS+=	pkg-config intltool gmake msgfmt
-USE_LANGUAGES=	c c++
-CXXFLAGS+=	-std=c++11
+USE_LANGUAGES=	c c++11
 
 PKGCONFIG_OVERRIDE+=	data/libelemental.pc.in
 

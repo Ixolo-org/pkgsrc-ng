@@ -1,18 +1,15 @@
-# $NetBSD: Makefile,v 1.7 2016/08/30 13:57:31 he Exp $
-#
+# $NetBSD: Makefile,v 1.11 2026/08/04 20:28:51 wiz Exp $
 
 DISTNAME=	libnet-1.0.2a
 PKGNAME=	${DISTNAME:S/libnet/libnet10/}
 PKGREVISION=	3
 CATEGORIES=	devel net
-MASTER_SITES=	http://www.packetfactory.net/libnet/dist/deprecated/
+#MASTER_SITES=	http://www.packetfactory.net/libnet/dist/deprecated/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.packetfactory.net/libnet/
+#HOMEPAGE=	http://www.packetfactory.net/libnet/
 COMMENT=	C library for portable packet creation and injection
 LICENSE=	2-clause-bsd
-
-CONFLICTS=	libnet-[0-9]*
 
 WRKSRC=		${WRKDIR}/${DISTNAME:C/l/L/}
 
@@ -25,7 +22,7 @@ SUBST_CLASSES+=		vars
 SUBST_STAGE.vars=	pre-configure
 SUBST_FILES.vars=	Makefile.in libnet-config.in
 SUBST_SED.vars=		-e 's,@MAN_PREFIX@,${PREFIX}/${PKGMANDIR}/man3,g'
-SUBST_SED.vars+=	-e 's!@COMPILER_RPATH_FLAG@!${COMPILER_RPATH_FLAG}!g'
+SUBST_VARS.vars=	COMPILER_RPATH_FLAG
 
 INSTALLATION_DIRS=	bin lib share/examples ${PKGMANDIR}/man3
 
@@ -36,5 +33,11 @@ post-install:
 	${CHMOD} ${SHAREMODE} ${DESTDIR}${PREFIX}/include/libnet10/libnet.h
 	${CHMOD} ${SHAREMODE} ${DESTDIR}${PREFIX}/include/libnet10/libnet/*.h
 	${CHMOD} ${MANMODE} ${DESTDIR}${PREFIX}/${PKGMANDIR}/man3/libnet10.3
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../mk/bsd.pkg.mk"

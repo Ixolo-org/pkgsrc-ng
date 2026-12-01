@@ -1,8 +1,8 @@
-# $NetBSD: options.mk,v 1.12 2016/06/20 17:19:56 sevan Exp $
+# $NetBSD: options.mk,v 1.20 2025/07/04 08:50:02 wiz Exp $
 
 PKG_OPTIONS_VAR=		PKG_OPTIONS.perl
 PKG_OPTIONS_REQUIRED_GROUPS=	perlbits
-PKG_OPTIONS_GROUP.perlbits=	64bitauto 64bitint 64bitmore 64bitall 64bitnone
+PKG_OPTIONS_GROUP.perlbits=	perl-64bitauto perl-64bitint perl-64bitmore perl-64bitall perl-64bitnone
 PKG_SUPPORTED_OPTIONS=		debug dtrace threads mstats
 
 CHECK_BUILTIN.pthread:=	yes
@@ -10,7 +10,7 @@ CHECK_BUILTIN.pthread:=	yes
 CHECK_BUILTIN.pthread:=	no
 
 # By default, build with threads only if the threads are native.
-.if !empty(USE_BUILTIN.pthread:M[yY][eE][sS])
+.if ${USE_BUILTIN.pthread:tl} == yes
 PERL5_BUILD_THREADS_SUPPORT=	yes
 .else
 PERL5_BUILD_THREADS_SUPPORT=	${DLOPEN_REQUIRE_PTHREADS}
@@ -19,7 +19,12 @@ PERL5_BUILD_THREADS_SUPPORT=	${DLOPEN_REQUIRE_PTHREADS}
 ### from KNOWN PROBLEMS in README.haiku
 ### Perl cannot be compiled with threading support ATM.
 ###
-.if !empty(MACHINE_PLATFORM:MHaiku-*-*)
+.if ${MACHINE_PLATFORM:MHaiku-*-*}
+PERL5_BUILD_THREADS_SUPPORT=	no
+.endif
+
+# miniperl fails with locking errors during build on QNX.
+.if ${OPSYS} == "QNX"
 PERL5_BUILD_THREADS_SUPPORT=	no
 .endif
 
@@ -29,20 +34,20 @@ PKG_SUGGESTED_OPTIONS=		threads
 
 .if ${OPSYS} == "IRIX"
 .  if defined(ABI) && ${ABI} == "64"
-PKG_SUGGESTED_OPTIONS+=		64bitint
+PKG_SUGGESTED_OPTIONS+=		perl-64bitint
 .  endif
 .elif ${OPSYS} == "AIX"
 .  if defined(ABI) && ${ABI} == "64"
-PKG_SUGGESTED_OPTIONS+=		64bitall
+PKG_SUGGESTED_OPTIONS+=		perl-64bitall
 .  else
-PKG_SUGGESTED_OPTIONS+=		64bitnone
+PKG_SUGGESTED_OPTIONS+=		perl-64bitnone
 .  endif
 .else
-PKG_SUGGESTED_OPTIONS+=		64bitauto
+PKG_SUGGESTED_OPTIONS+=		perl-64bitauto
 .endif
 
-.if !empty(MACHINE_PLATFORM:MSunOS-5.1[1-9]-*) || \
-    (${OPSYS} == "Darwin" && ${OS_VERSION:R} >= 9)
+.if (${OPSYS} == "SunOS" && ${OPSYS_VERSION} >= 051100) || \
+    (${OPSYS} == "Darwin" && ${OPSYS_VERSION} >= 100500)
 PKG_SUGGESTED_OPTIONS+=		dtrace
 .endif
 
@@ -54,14 +59,8 @@ CONFIGURE_ARGS+=	-Duseithreads
 CFLAGS+=		${PTHREAD_CFLAGS}
 LDFLAGS+=		${PTHREAD_LDFLAGS}
 LIBSWANTED+=		${PTHREAD_LIBS:M-l*:S/^-l//}
-.  if ${OBJECT_FMT} == "XCOFF"
-PERL5_RPATH_THREAD=-thread
-.  endif
 .else
 CONFIGURE_ARGS+=	-Uuseithreads
-.  if ${OBJECT_FMT} == "XCOFF"
-PERL5_RPATH_THREAD=
-.  endif
 .endif
 
 .if !empty(PKG_OPTIONS:Mdebug)
@@ -79,17 +78,17 @@ CONFIGURE_ARGS+=	-Dusemymalloc
 CONFIGURE_ARGS+=	-Uusemymalloc
 .endif
 
-.if !empty(PKG_OPTIONS:M64bitint)
+.if !empty(PKG_OPTIONS:Mperl-64bitint)
 CONFIGURE_ARGS+=	-Duse64bitint
-.elif !empty(PKG_OPTIONS:M64bitmore)
+.elif !empty(PKG_OPTIONS:Mperl-64bitmore)
 CONFIGURE_ARGS+=	-Dusemorebits
-.elif !empty(PKG_OPTIONS:M64bitall)
+.elif !empty(PKG_OPTIONS:Mperl-64bitall)
 CONFIGURE_ARGS+=	-Duse64bitall
-.elif !empty(PKG_OPTIONS:M64bitnone)
+.elif !empty(PKG_OPTIONS:Mperl-64bitnone)
 CONFIGURE_ARGS+=	-Uuse64bitall -Uusemorebits -Uuse64bitint
 .else
 .  if ${OBJECT_FMT} == "XCOFF"
-BROKEN=		XCOFF targets need the path specified where libperl.a resides.\
-Please choose on of 64bitint 64bitmore 64bitall or 64bitnone to allow this.
+BROKEN=			"XCOFF targets need the path specified where libperl.a resides."
+BROKEN+=		"Please choose on of perl-64bitint perl-64bitmore perl-64bitall or perl-64bitnone to allow this."
 .  endif
 .endif

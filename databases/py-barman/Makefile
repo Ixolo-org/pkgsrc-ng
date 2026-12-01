@@ -1,23 +1,25 @@
-# $NetBSD: Makefile,v 1.8 2016/06/06 14:56:16 fhajny Exp $
+# $NetBSD: Makefile,v 1.33 2026/06/11 11:06:42 adam Exp $
 
-DISTNAME=	barman-1.6.1
+DISTNAME=	barman-3.19.1
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
 CATEGORIES=	databases python
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=pgbarman/}
+MASTER_SITES=	${MASTER_SITE_PYPI:=b/barman/}
 
-MAINTAINER=	filip@joyent.com
-HOMEPAGE=	http://www.pgbarman.org/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://pgbarman.org/
 COMMENT=	Backup and Recovery Manager for PostgreSQL
 LICENSE=	gnu-gpl-v3
 
-DEPENDS+=	${PYPKGPREFIX}-argcomplete-[0-9]*:../../devel/py-argcomplete
-DEPENDS+=	${PYPKGPREFIX}-argh>=0.21.2:../../devel/py-argh
-DEPENDS+=	${PYPKGPREFIX}-psycopg2-[0-9]*:../../databases/py-psycopg2
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+DEPENDS+=	${PYPKGPREFIX}-dateutil-[0-9]*:../../time/py-dateutil
+DEPENDS+=	${PYPKGPREFIX}-psycopg2>=2.4.2:../../databases/py-psycopg2
 DEPENDS+=	rsync-[0-9]*:../../net/rsync
-
-PYTHON_VERSIONED_DEPENDENCIES=	dateutil
+# argcomplete
+DEPENDS+=	${PYPKGPREFIX}-argcomplete-[0-9]*:../../devel/py-argcomplete
 
 USE_LANGUAGES=	# none
+
+PYTHON_SELF_CONFLICT=	yes
 
 CONF_FILES+=		share/examples/barman/barman.conf \
 			${PKG_SYSCONFDIR}/barman.conf
@@ -42,7 +44,7 @@ OWN_DIRS_PERMS+=	${BARMAN_LOG_DIR} ${BARMAN_USER} ${BARMAN_GROUP} 0755
 
 SUBST_CLASSES+=		path
 SUBST_STAGE.path=	pre-configure
-SUBST_FILES.path=	barman/config.py doc/barman.conf setup.py
+SUBST_FILES.path=	barman/config.py docs/barman.conf setup.py
 SUBST_MESSAGE.path=	Fixing paths
 SUBST_SED.path=		-e 's,/etc/,${PKG_SYSCONFDIR}/,g'
 SUBST_SED.path+=	-e 's,/var/lib/barman,${BARMAN_DIR},g'
@@ -50,9 +52,8 @@ SUBST_SED.path+=	-e 's,/var/log/barman,${BARMAN_LOG_DIR},g'
 SUBST_SED.path+=	-e 's,share/man,${PKGMANDIR},g'
 
 post-install:
-	${INSTALL_DATA} ${WRKSRC}/doc/barman.conf \
+	${INSTALL_DATA} ${WRKSRC}/docs/barman.conf \
 		${DESTDIR}${PREFIX}/share/examples/barman/barman.conf
 
-.include "../../lang/python/egg.mk"
-.include "../../lang/python/versioned_dependencies.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

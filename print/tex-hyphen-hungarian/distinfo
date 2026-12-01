@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2016/06/16 04:06:07 markd Exp $
+$NetBSD: distinfo,v 1.14 2026/03/26 08:07:44 markd Exp $
 
-SHA1 (tex-hyphen-hungarian-40340/hyphen-hungarian.tar.xz) = b58e2b20edbf96d2dc67e66e6e37596963335df4
-RMD160 (tex-hyphen-hungarian-40340/hyphen-hungarian.tar.xz) = e3436a5cb1c4e3186816ad9fe4ef949cc7cf5138
-SHA512 (tex-hyphen-hungarian-40340/hyphen-hungarian.tar.xz) = 65c78a0baa2924dbb863edd3a93a5f980969593be92872659da535c4a216eec14fbfca3e778267f03a495cc71bb13d08488431196ae76913e0b898ea4dd6c4c1
-Size (tex-hyphen-hungarian-40340/hyphen-hungarian.tar.xz) = 286104 bytes
+BLAKE2s (hyphen-hungarian.r78069.tar.xz) = 7cce6a262732ce29e161b02a482382cc0c0875c0fd256c69ac08800b56c439ee
+SHA512 (hyphen-hungarian.r78069.tar.xz) = 68578a19e863a679a45d14a43c1b65f48ec4c83cc3d13cbb3c4d92f8daafba20d853c708028abf00d5ff2ac9844345a1836c3d4b15cbbfe1ab9fe5232abea5b6
+Size (hyphen-hungarian.r78069.tar.xz) = 285360 bytes

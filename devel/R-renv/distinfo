@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.9 2025/02/16 00:32:17 mef Exp $
+
+BLAKE2s (R/renv_1.1.1.tar.gz) = 34fee5359669251b3c4445b1ce38e65a2e7e83c675392449863456d2c1d04bf6
+SHA512 (R/renv_1.1.1.tar.gz) = b749f3bb036c99ac84521c94a7971f103c78424b72b8d02825e31e5f4af6c581a18ed2bc8297d52a4cd83ba9f74df05ed8bd0115013ae411def22adb6e6a984d
+Size (R/renv_1.1.1.tar.gz) = 1230488 bytes

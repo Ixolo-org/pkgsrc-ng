@@ -1,18 +1,30 @@
-# $NetBSD: Makefile,v 1.2 2016/06/08 17:43:43 wiz Exp $
+# $NetBSD: Makefile,v 1.24 2026/08/20 10:16:52 adam Exp $
 
-DISTNAME=	WebOb-1.4
-PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
+DISTNAME=	webob-1.8.11
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME:S/webob/WebOb/}
 CATEGORIES=	www python
-MASTER_SITES=	${MASTER_SITE_PYPI:=W/WebOb/}
+MASTER_SITES=	${MASTER_SITE_PYPI:=w/webob/}
 
 MAINTAINER=	kamelderouiche@yahoo.com
-HOMEPAGE=	https://pypi.python.org/pypi/WebOb
+HOMEPAGE=	https://webob.org/
 COMMENT=	Python module providing WSGI request and response objects
 LICENSE=	mit
 
-DEPENDS+=	${PYPKGPREFIX}-simplejson>=2.0.9:../../converters/py-simplejson
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+TEST_DEPENDS+=	${PYPKGPREFIX}-coverage-[0-9]*:../../devel/py-coverage
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-cov-[0-9]*:../../devel/py-test-cov
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-xdist-[0-9]*:../../devel/py-test-xdist
 
 USE_LANGUAGES=	# none
 
-.include "../../lang/python/egg.mk"
+# as of 1.8.9
+# 1 failed, 2379 passed, 9 skipped, 1 xfailed, 34 warnings
+
+.include "../../lang/python/pyversion.mk"
+
+.if ${PYTHON_VERSION} > 312
+DEPENDS+=	${PYPKGPREFIX}-legacy-cgi>=2.6:../../www/py-legacy-cgi
+.endif
+
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2024/11/23 13:27:34 mef Exp $
+
+BLAKE2s (R/slam_0.1-55.tar.gz) = a414a5a39b881aa5479827a5b9d09d6cf30cbeef19871c109886c01c778dac98
+SHA512 (R/slam_0.1-55.tar.gz) = 315b496e6f8b994356513521eb56b59042d824e46df85ac5fa5315876d191e728b0fbf7fad230268bedfc34353940d54b2be51d5193aaeb1be0bea15ed4afab9
+Size (R/slam_0.1-55.tar.gz) = 55018 bytes

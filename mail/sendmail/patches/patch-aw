@@ -1,10 +1,10 @@
-$NetBSD: patch-aw,v 1.4 2014/12/06 23:22:20 jnemeth Exp $
+$NetBSD: patch-aw,v 1.9 2026/03/02 07:39:29 jnemeth Exp $
 
---- sendmail/readcf.c.orig	2014-10-22 16:33:53.000000000 +0000
+--- sendmail/readcf.c.orig	2025-11-26 16:02:45.000000000 +0000
 +++ sendmail/readcf.c
-@@ -20,6 +20,10 @@ SM_RCSID("@(#)$Id: readcf.c,v 8.692 2013
+@@ -26,6 +26,10 @@ SM_RCSID("@(#)$Id: readcf.c,v 8.692 2013
  # include <arpa/inet.h>
- #endif /* NETINET || NETINET6 */
+ #endif
  
 +#if NAMED_BIND
 +extern struct __res_state sm_res;
@@ -13,7 +13,17 @@ $NetBSD: patch-aw,v 1.4 2014/12/06 23:22:20 jnemeth Exp $
  
  #define SECONDS
  #define MINUTES	* 60
-@@ -2999,13 +3003,13 @@ setoption(opt, val, safe, sticky, e)
+@@ -3213,6 +3217,9 @@ static struct optioninfo
+ 	{ "SameDomainOnly",		O_SAMEDOMAINONLY,	OI_NONE	},
+ #endif
+ 
++# define O_BLOCKLIST	0xfc
++	{ "UseBlocklist",		O_BLOCKLIST,	OI_NONE },
++
+ 	{ NULL,				'\0',		OI_NONE	}
+ };
+ 
+@@ -3623,13 +3630,13 @@ setoption(opt, val, safe, sticky, e)
  			if (rfp->rf_name == NULL)
  				syserr("readcf: I option value %s unrecognized", q);
  			else if (clearmode)
@@ -24,9 +34,21 @@ $NetBSD: patch-aw,v 1.4 2014/12/06 23:22:20 jnemeth Exp $
 +				sm_res.options |= rfp->rf_bits;
  		}
  		if (tTd(8, 2))
- 			sm_dprintf("_res.options = %x, HasWildcardMX = %d\n",
+-			sm_dprintf("_res.options = %x, HasWildcardMX = %d\n",
 -				   (unsigned int) _res.options, HasWildcardMX);
++			sm_dprintf("sm_res.options = %x, HasWildcardMX = %d\n",
 +				   (unsigned int) sm_res.options, HasWildcardMX);
  #else /* NAMED_BIND */
  		usrerr("name server (I option) specified but BIND not compiled in");
  #endif /* NAMED_BIND */
+@@ -4963,6 +4970,10 @@ setoption(opt, val, safe, sticky, e)
+ 		break;
+ #endif /* _FFR_SAMEDOMAIN */
+ 
++	  case O_BLOCKLIST:
++		UseBlocklist = atobool(val);
++		break;
++
+ 	  default:
+ 		if (tTd(37, 1))
+ 		{

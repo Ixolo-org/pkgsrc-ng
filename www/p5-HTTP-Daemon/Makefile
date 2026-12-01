@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.11 2016/06/08 19:25:06 wiz Exp $
+# $NetBSD: Makefile,v 1.30 2026/07/16 19:06:01 wiz Exp $
 
-DISTNAME=	HTTP-Daemon-6.01
+DISTNAME=	HTTP-Daemon-6.17
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	5
+PKGREVISION=	1
 CATEGORIES=	www perl5
-MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=HTTP/}
+MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/O/OA/OALDERS/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/HTTP-Daemon/
+HOMEPAGE=	https://metacpan.org/release/HTTP-Daemon
 COMMENT=	Simple http server class
 LICENSE=	${PERL5_LICENSE}
 
@@ -16,7 +16,9 @@ CONFLICTS+=	p5-libwww<6.00
 DEPENDS+=	p5-HTTP-Date>=6:../../www/p5-HTTP-Date
 DEPENDS+=	p5-HTTP-Message>=6.02:../../www/p5-HTTP-Message
 DEPENDS+=	p5-LWP-MediaTypes>=6.01:../../www/p5-LWP-MediaTypes
+TEST_DEPENDS+=	p5-Test-Needs-[0-9]*:../../devel/p5-Test-Needs
 
+PERL5_MODULE_TYPE=	Module::Build::Tiny
 PERL5_PACKLIST=		auto/HTTP/Daemon/.packlist
 
 .include "../../lang/perl5/module.mk"

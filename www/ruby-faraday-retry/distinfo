@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.8 2026/01/18 15:04:26 taca Exp $
+
+BLAKE2s (faraday-retry-2.4.0.gem) = 52367e59625e2502471d03f98d4d6109dde36f65ddbe0c3c317e09f1e7845c5b
+SHA512 (faraday-retry-2.4.0.gem) = 17602a0456c86463e89a538fd150ecaed78ee449f47e6187bf5757d6bea9254e35a85611ef7ea5ea0c825faf55f3e1e92eccb1baec694c40bdf7bf9407f3f57a
+Size (faraday-retry-2.4.0.gem) = 11776 bytes

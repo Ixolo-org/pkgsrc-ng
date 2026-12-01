@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.70 2026/09/13 13:22:47 wiz Exp $
+
+BLAKE2s (pypdf-6.18.1.tar.gz) = 38c662468cd849c7dfb88211498a3d0cdb7b3e20bdd55713691fe524d6577f80
+SHA512 (pypdf-6.18.1.tar.gz) = c4a452e1c87ae0e7c915df75471de5efb747230d0ee4391d4c6b47dab771a78ae07e85e9ad35736092a8066429237747c48afa0fd90bc140b392aeea1838bcf6
+Size (pypdf-6.18.1.tar.gz) = 7027577 bytes

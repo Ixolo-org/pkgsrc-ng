@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.4 2016/08/03 10:22:13 adam Exp $
+# $NetBSD: buildlink3.mk,v 1.14 2026/09/02 19:02:33 wiz Exp $
 #
 
 BUILDLINK_TREE+=	cogl
@@ -7,7 +7,7 @@ BUILDLINK_TREE+=	cogl
 COGL_BUILDLINK3_MK:=
 
 BUILDLINK_API_DEPENDS.cogl+=	cogl>=1.14.0
-BUILDLINK_ABI_DEPENDS.cogl+=	cogl>=1.22.0nb1
+BUILDLINK_ABI_DEPENDS.cogl+=	cogl>=1.22.0nb25
 BUILDLINK_PKGSRCDIR.cogl?=	../../graphics/cogl
 
 .include "../../devel/glib2/buildlink3.mk"
@@ -17,7 +17,7 @@ BUILDLINK_PKGSRCDIR.cogl?=	../../graphics/cogl
 pkgbase := cogl
 .include "../../mk/pkg-build-options.mk"
 
-.if !empty(PKG_BUILD_OPTIONS.cogl:Mx11)
+.if ${PKG_BUILD_OPTIONS.cogl:Mx11}
 #.include "../../graphics/MesaLib/buildlink3.mk"
 .include "../../x11/libX11/buildlink3.mk"
 .include "../../x11/libXext/buildlink3.mk"

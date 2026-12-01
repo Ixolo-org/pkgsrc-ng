@@ -1,18 +1,21 @@
-# $NetBSD: Makefile,v 1.4 2016/09/07 13:45:29 adam Exp $
+# $NetBSD: Makefile,v 1.27 2026/08/20 11:03:55 adam Exp $
 
-DISTNAME=	django-treebeard-4.0.1
-PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
+DISTNAME=	django_treebeard-7.0.1
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME:S/_/-/}
 CATEGORIES=	www python
 MASTER_SITES=	${MASTER_SITE_PYPI:=d/django-treebeard/}
 
 MAINTAINER=	adam@NetBSD.org
-HOMEPAGE=	https://tabo.pe/projects/django-treebeard/
+HOMEPAGE=	https://github.com/django-treebeard/django-treebeard
 COMMENT=	Efficient tree implementations for the Django Web Framework
 LICENSE=	apache-2.0
 
-USE_LANGUAGES=		# empty
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+DEPENDS+=	${PYPKGPREFIX}-django>=5.2:../../www/py-django
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-django>=4.0:../../www/py-test-django
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-pythonpath>=0.7:../../devel/py-test-pythonpath
 
-DEPENDS+=	${PYPKGPREFIX}-django-[0-9]*:../../www/py-django
+USE_LANGUAGES=	# none
 
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

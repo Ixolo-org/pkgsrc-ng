@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2024/08/26 11:34:55 adam Exp $
+
+BLAKE2s (jaraco_stream-3.0.4.tar.gz) = 4b3eaf2a18e831509e6c150df519a0880de8e062c3d60ef91d9ff91e26f5fa57
+SHA512 (jaraco_stream-3.0.4.tar.gz) = f17647fd2dd1fcdc04d6ef62a95fe63d3f1c7e3acbc72600a414930c4b5d781b4148aff4bda94a47f6ece5c9666b976b321647e3f07c37ffb1ee2003bb075b07
+Size (jaraco_stream-3.0.4.tar.gz) = 10744 bytes

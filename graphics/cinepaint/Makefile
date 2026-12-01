@@ -1,23 +1,32 @@
-# $NetBSD: Makefile,v 1.55 2016/08/03 10:22:49 adam Exp $
+# $NetBSD: Makefile,v 1.104 2026/09/02 19:02:32 wiz Exp $
 
-DISTNAME=	cinepaint-0.22-1
-PKGNAME=	cinepaint-0.22.1
-PKGREVISION=	28
+DISTNAME=	cinepaint-1.0-4
+PKGNAME=	cinepaint-1.0.4
+PKGREVISION=	34
 CATEGORIES=	graphics
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=cinepaint/}
 
 MAINTAINER=	adam@NetBSD.org
-HOMEPAGE=	http://www.cinepaint.org/
+HOMEPAGE=	https://sourceforge.net/projects/cinepaint/
 COMMENT=	Motion picture painting and image retouching program
+LICENSE=	gnu-gpl-v2 AND gnu-lgpl-v2 AND mit AND modified-bsd
+
+# Workaround for glib2-2.68.0 c++ fallout.
+CXXFLAGS+=	-DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_66
 
 MAKE_JOBS_SAFE=		no
 
-USE_LANGUAGES=		c c++
+USE_LANGUAGES=		c c++11
 USE_LIBTOOL=		yes
-USE_TOOLS+=		pkg-config msgfmt gmake
+USE_TOOLS+=		pkg-config msgfmt gmake flex
 GNU_CONFIGURE=		yes
-CONFIGURE_ARGS+=	--enable-gtk2
 CONFIGURE_ARGS+=	--without-python
+
+CFLAGS+=		-Wno-incompatible-pointer-types
+CFLAGS+=		-Wno-implicit-function-declaration
+CFLAGS+=		-Wno-int-conversion
+
+LDFLAGS.SunOS+=		-lstdc++ -lsocket -lX11
 
 PKGCONFIG_OVERRIDE=	cinepaint-gtk.pc.in
 
@@ -32,4 +41,5 @@ BUILDLINK_API_DEPENDS.lcms+=	lcms>=1.13 # needs _cmsLCMScolorSpace
 .include "../../x11/libXmu/buildlink3.mk"
 .include "../../mk/pthread.buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
+.include "../../lang/python/tool.mk"
 .include "../../mk/bsd.pkg.mk"

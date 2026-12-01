@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.3 2016/05/29 18:49:54 wiz Exp $
+$NetBSD: distinfo,v 1.12 2025/05/23 06:42:43 adam Exp $
 
-SHA1 (libarchive-c-2.4.tar.gz) = 702412011a2ecca1b6d01922266f44617481deb1
-RMD160 (libarchive-c-2.4.tar.gz) = 1ac2f329e6118477dcaba6d9247573c513c6b214
-SHA512 (libarchive-c-2.4.tar.gz) = 7e7b1d422bb3d26c9ad5abe09b574a7a0909c29d66680b347504ed339573470cbc2f4bccbc7b77321f71cf3782b7836c80d3e2c52426e141bf5984b63ade0002
-Size (libarchive-c-2.4.tar.gz) = 41277 bytes
+BLAKE2s (libarchive_c-5.3.tar.gz) = b50a7e53fb5c5e5e228ce6a9ab8eb1d6f4006e357d443fb32f9c30373e7e7aa4
+SHA512 (libarchive_c-5.3.tar.gz) = 385708dcf78b1282bcfaa030a97ff65a4fdcd341befb539e226c6f0dfe8e0048df7abec1a91c168b92aa13ab1116357482c71cea235f7be8627b124da0788753
+Size (libarchive_c-5.3.tar.gz) = 54349 bytes

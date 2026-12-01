@@ -1,40 +1,13 @@
-$NetBSD: patch-ipc_ipc__path__manager.cc,v 1.4 2014/01/19 01:18:50 ryoon Exp $
+$NetBSD: patch-ipc_ipc__path__manager.cc,v 1.7 2024/02/10 01:17:28 ryoon Exp $
 
---- ipc/ipc_path_manager.cc.orig	2014-01-06 07:10:26.000000000 +0000
+--- ipc/ipc_path_manager.cc.orig	2023-12-13 09:35:34.871003763 +0000
 +++ ipc/ipc_path_manager.cc
-@@ -44,6 +44,11 @@
- #endif  // OS_MACOSX
- #endif  // OS_WIN
+@@ -389,7 +389,7 @@ bool IPCPathManager::IsValidServer(uint3
+   server_pid_ = pid;
+ #endif  // __APPLE__
  
-+#if defined(OS_NETBSD)
-+#include <sys/param.h>
-+#include <sys/sysctl.h>
-+#endif
-+
- #include <cstdlib>
- #include <map>
- #ifdef OS_WIN
-@@ -407,6 +412,23 @@ bool IPCPathManager::IsValidServer(uint3
-     return true;
-   }
- 
-+#if defined(OS_NETBSD)
-+  int name[] = { CTL_KERN, KERN_PROC_ARGS, static_cast<int>(pid) };
-+  size_t data_len = 0;
-+  if (sysctl(name, arraysize(name), NULL,
-+             &data_len, NULL, 0) < 0) {
-+    LOG(ERROR) << "sysctl KERN_PROC_ARGS failed";
-+    return false;
-+  }
-+
-+  server_path_.resize(data_len);
-+  if (sysctl(name, arraysize(name), &server_path_[0],
-+             &data_len, NULL, 0) < 0) {
-+    LOG(ERROR) << "sysctl KERN_PROC_ARGS failed";
-+    return false;
-+  }
-+#endif // OS_NETBSD
-+
- #ifdef OS_LINUX
-   if ((server_path + " (deleted)") == server_path_) {
-     LOG(WARNING) << server_path << " on disk is modified";
+-#ifdef __linux__
++#if defined(__linux__) || defined(__NetBSD__)
+   // load from /proc/<pid>/exe
+   std::string proc = absl::StrFormat("/proc/%u/exe", pid);
+   char filename[512];

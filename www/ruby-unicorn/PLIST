@@ -1,4 +1,4 @@
-@comment $NetBSD: PLIST,v 1.9 2015/12/13 16:16:59 taca Exp $
+@comment $NetBSD: PLIST,v 1.17 2022/12/31 16:21:52 taca Exp $
 bin/unicorn${RUBY_SUFFIX}
 bin/unicorn_rails${RUBY_SUFFIX}
 ${GEM_HOME}/cache/${GEM_NAME}.gem
@@ -16,9 +16,8 @@ ${GEM_LIBDIR}/CONTRIBUTORS
 ${GEM_LIBDIR}/COPYING
 ${GEM_LIBDIR}/DESIGN
 ${GEM_LIBDIR}/Documentation/.gitignore
-${GEM_LIBDIR}/Documentation/GNUmakefile
-${GEM_LIBDIR}/Documentation/unicorn.1.txt
-${GEM_LIBDIR}/Documentation/unicorn_rails.1.txt
+${GEM_LIBDIR}/Documentation/unicorn.1
+${GEM_LIBDIR}/Documentation/unicorn_rails.1
 ${GEM_LIBDIR}/FAQ
 ${GEM_LIBDIR}/GIT-VERSION-FILE
 ${GEM_LIBDIR}/GIT-VERSION-GEN
@@ -54,6 +53,7 @@ ${GEM_LIBDIR}/examples/unicorn@.service
 ${GEM_LIBDIR}/ext/unicorn_http/CFLAGS
 ${GEM_LIBDIR}/ext/unicorn_http/c_util.h
 ${GEM_LIBDIR}/ext/unicorn_http/common_field_optimization.h
+${GEM_LIBDIR}/ext/unicorn_http/epollexclusive.h
 ${GEM_LIBDIR}/ext/unicorn_http/ext_help.h
 ${GEM_LIBDIR}/ext/unicorn_http/extconf.rb
 ${GEM_LIBDIR}/ext/unicorn_http/global_variables.h
@@ -73,6 +73,7 @@ ${GEM_LIBDIR}/lib/unicorn/http_server.rb
 ${GEM_LIBDIR}/lib/unicorn/launcher.rb
 ${GEM_LIBDIR}/lib/unicorn/oob_gc.rb
 ${GEM_LIBDIR}/lib/unicorn/preread_input.rb
+${GEM_LIBDIR}/lib/unicorn/select_waiter.rb
 ${GEM_LIBDIR}/lib/unicorn/socket_helper.rb
 ${GEM_LIBDIR}/lib/unicorn/stream_input.rb
 ${GEM_LIBDIR}/lib/unicorn/tee_input.rb
@@ -95,7 +96,6 @@ ${GEM_LIBDIR}/t/detach.ru
 ${GEM_LIBDIR}/t/env.ru
 ${GEM_LIBDIR}/t/fails-rack-lint.ru
 ${GEM_LIBDIR}/t/heartbeat-timeout.ru
-${GEM_LIBDIR}/t/hijack.ru
 ${GEM_LIBDIR}/t/listener_names.ru
 ${GEM_LIBDIR}/t/my-tap-lib.sh
 ${GEM_LIBDIR}/t/oob_gc.ru
@@ -133,8 +133,9 @@ ${GEM_LIBDIR}/t/t0022-listener_names-preload_app.sh
 ${GEM_LIBDIR}/t/t0100-rack-input-tests.sh
 ${GEM_LIBDIR}/t/t0116-client_body_buffer_size.sh
 ${GEM_LIBDIR}/t/t0116.ru
-${GEM_LIBDIR}/t/t0200-rack-hijack.sh
 ${GEM_LIBDIR}/t/t0300-no-default-middleware.sh
+${GEM_LIBDIR}/t/t0301-no-default-middleware-ignored-in-config.sh
+${GEM_LIBDIR}/t/t0301.ru
 ${GEM_LIBDIR}/t/t9000-preread-input.sh
 ${GEM_LIBDIR}/t/t9001-oob_gc.sh
 ${GEM_LIBDIR}/t/t9002-oob_gc-path.sh
@@ -143,10 +144,14 @@ ${GEM_LIBDIR}/t/write-on-close.ru
 ${GEM_LIBDIR}/test/aggregate.rb
 ${GEM_LIBDIR}/test/benchmark/README
 ${GEM_LIBDIR}/test/benchmark/dd.ru
+${GEM_LIBDIR}/test/benchmark/ddstream.ru
+${GEM_LIBDIR}/test/benchmark/readinput.ru
 ${GEM_LIBDIR}/test/benchmark/stack.ru
+${GEM_LIBDIR}/test/benchmark/uconnect.perl
 ${GEM_LIBDIR}/test/exec/README
 ${GEM_LIBDIR}/test/exec/test_exec.rb
 ${GEM_LIBDIR}/test/test_helper.rb
+${GEM_LIBDIR}/test/unit/test_ccc.rb
 ${GEM_LIBDIR}/test/unit/test_configurator.rb
 ${GEM_LIBDIR}/test/unit/test_droplet.rb
 ${GEM_LIBDIR}/test/unit/test_http_parser.rb
@@ -160,7 +165,10 @@ ${GEM_LIBDIR}/test/unit/test_stream_input.rb
 ${GEM_LIBDIR}/test/unit/test_tee_input.rb
 ${GEM_LIBDIR}/test/unit/test_upload.rb
 ${GEM_LIBDIR}/test/unit/test_util.rb
+${GEM_LIBDIR}/test/unit/test_waiter.rb
 ${GEM_LIBDIR}/unicorn.gemspec
 ${GEM_LIBDIR}/unicorn_1
 ${GEM_LIBDIR}/unicorn_rails_1
 ${GEM_HOME}/specifications/${GEM_NAME}.gemspec
+${PLIST.rubygem_man}man/man1/unicorn${RUBY_VER}.1
+${PLIST.rubygem_man}man/man1/unicorn_rails${RUBY_VER}.1

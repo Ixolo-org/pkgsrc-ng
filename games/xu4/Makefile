@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.5 2015/04/25 14:23:05 tnn Exp $
+# $NetBSD: Makefile,v 1.23 2026/01/07 08:47:10 wiz Exp $
 #
 
 DISTNAME=	xu4-1.0beta3
-PKGREVISION=	3
+PKGREVISION=	18
 CATEGORIES=	games
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=xu4/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://xu4.sourceforge.net/
+HOMEPAGE=	https://xu4.sourceforge.net/
 COMMENT=	Remake of Ultima IV
 LICENSE=	gnu-gpl-v2
 

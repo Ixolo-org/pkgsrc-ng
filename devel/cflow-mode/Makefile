@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.8 2013/02/17 19:17:57 dholland Exp $
+# $NetBSD: Makefile,v 1.12 2025/03/02 00:24:21 mef Exp $
 
-DISTNAME=	cflow-1.1
-PKGNAME=	cflow-mode-1.1
-PKGREVISION=	2
+DISTNAME=	cflow-1.7
+PKGNAME=	cflow-mode-1.7
 CATEGORIES=	devel
 MASTER_SITES=	${MASTER_SITE_GNU:=cflow/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.gnu.org/software/cflow/
+HOMEPAGE=	https://www.gnu.org/software/cflow/
 COMMENT=	Emacs mode for GNU cflow output
+LICENSE=	gnu-gpl-v3
 
 .include "../../editors/emacs/modules.mk"
 

@@ -1,5 +1,4 @@
-# $NetBSD: Makefile,v 1.29 2012/10/29 05:06:06 asau Exp $
-#
+# $NetBSD: Makefile,v 1.35 2025/11/17 11:01:40 wiz Exp $
 
 DISTNAME=	xbae-4.51.01
 PKGNAME=	Xbae-4.51.01
@@ -7,8 +6,8 @@ PKGREVISION=	3
 CATEGORIES=	x11
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=xbae/}
 
-MAINTAINER=	drochner@NetBSD.org
-HOMEPAGE=	http://xbae.sourceforge.net/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://xbae.sourceforge.net/
 COMMENT=	Motif-compatible widgets: XbaeMatrix, XbaeCaption, XbaeInput
 
 USE_LIBTOOL=		YES
@@ -18,6 +17,15 @@ CONFIGURE_ARGS+=	--with-motif-includes=${MOTIFBASE}/include
 CONFIGURE_ARGS+=	--with-motif-libraries=${MOTIFBASE}/lib
 
 INSTALLATION_DIRS=	share/aclocal
+
+SUBST_CLASSES+=		dirs
+SUBST_STAGE.dirs=	pre-configure
+SUBST_FILES.dirs=	Makefile.in doc/Makefile.in doc/images/Makefile.in src/Makefile.in
+SUBST_SED.dirs=		-e '/^mandir =/         s,=.*,= @mandir@,'
+SUBST_SED.dirs+=	-e '/^SUBDIRS =/        s,examples,,'
+SUBST_SED.dirs+=	-e '/^docdir =/         s,=.*,= $$(datadir)/doc/Xbae,'
+SUBST_SED.dirs+=	-e '/^imagedir =/       s,=.*,= $$(datadir)/doc/Xbae/images,'
+SUBST_SED.dirs+=	-e '/^install-data-am:/ s,install-htmlDATA,,'
 
 post-install:
 	${INSTALL_DATA} ${WRKSRC}/ac_find_xbae.m4 ${DESTDIR}${PREFIX}/share/aclocal

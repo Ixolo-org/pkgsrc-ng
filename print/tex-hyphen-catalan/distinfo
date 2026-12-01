@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2016/06/16 04:06:05 markd Exp $
+$NetBSD: distinfo,v 1.13 2026/03/26 08:07:41 markd Exp $
 
-SHA1 (tex-hyphen-catalan-40340/hyphen-catalan.tar.xz) = 5c3009da7932aa7e3b60bc7edfb04c9119eba53b
-RMD160 (tex-hyphen-catalan-40340/hyphen-catalan.tar.xz) = 890384372da57afed1a4aa0eaf743009a6e7bf5d
-SHA512 (tex-hyphen-catalan-40340/hyphen-catalan.tar.xz) = 1ac81aaa2908567c76182eb65b0f9485b311f2b519bd52c0840f751f4dbc4eaa115c24741c8b8f6a64bcb3560a9d3ff527c0d93d5c4f227b16f25d68c6089338
-Size (tex-hyphen-catalan-40340/hyphen-catalan.tar.xz) = 5640 bytes
+BLAKE2s (hyphen-catalan.r78069.tar.xz) = 05907c5a9b8fd85f65ada39a7755399e2b0c165546a2b43d9d251c3f2820475d
+SHA512 (hyphen-catalan.r78069.tar.xz) = aa81a1a75029fe02ba5b5e44d9092721686626757c18793147d221e6909a298feb25568db22684dff0f012b1e9b1a13773029b7bf57f322c9f3a589f9b4429da
+Size (hyphen-catalan.r78069.tar.xz) = 5048 bytes

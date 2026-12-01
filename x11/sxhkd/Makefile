@@ -1,6 +1,6 @@
-# $NetBSD: Makefile,v 1.1 2015/06/05 22:45:07 youri Exp $
+# $NetBSD: Makefile,v 1.4 2020/12/05 14:56:33 nia Exp $
 
-DISTNAME=		sxhkd-0.5.5
+DISTNAME=		sxhkd-0.6.2
 CATEGORIES=		x11
 MASTER_SITES=		${MASTER_SITE_GITHUB:=baskerville/}
 GITHUB_TAG=		${PKGVERSION}
@@ -17,6 +17,8 @@ SUBST_STAGE.makefile=	pre-build
 SUBST_MESSAGE.makefile=	Fixing makefile
 SUBST_FILES.makefile=	Makefile
 SUBST_SED.makefile=	-e 's,share/man,${PKGMANDIR},g'
+
+USE_LANGUAGES=		c99
 
 .include "../../x11/xcb-util/buildlink3.mk"
 .include "../../x11/xcb-util-keysyms/buildlink3.mk"

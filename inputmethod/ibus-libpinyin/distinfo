@@ -1,9 +1,7 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 22:13:35 agc Exp $
+$NetBSD: distinfo,v 1.6 2025/01/30 12:25:40 wiz Exp $
 
-SHA1 (ibus-libpinyin-1.6.92.tar.gz) = 01561d48edf9f6c0bd361ffe10de81aa55190116
-RMD160 (ibus-libpinyin-1.6.92.tar.gz) = 1f384f118a202071e29e98f8a7ef12a9d4d0f200
-SHA512 (ibus-libpinyin-1.6.92.tar.gz) = 4c5a5fadb28ffd9dadf581be312e16d859165d0a78dbfca3c2515a0ccc445f89b69f6fc685b5a7d7dae18c8e3299415fba9c3739cb79ad082582623634417688
-Size (ibus-libpinyin-1.6.92.tar.gz) = 1040728 bytes
+BLAKE2s (ibus-libpinyin-1.15.8.tar.gz) = 60817efd884e7f4b0b9a671176566ede67d15fff899b0ca588f31987f3ea8c12
+SHA512 (ibus-libpinyin-1.15.8.tar.gz) = 17044077778e76cfa5f7ae6c9e2fd09d1ceece1f9713a50ea18497faa9c93f213f38eb07c6845715f9960ee9c42147d374b22002fc6a03a74949f717b2d02225
+Size (ibus-libpinyin-1.15.8.tar.gz) = 1306092 bytes
 SHA1 (patch-lua_lmyoslib.c) = d0858c884f7d018c773ccac15a3cad832ffd5a7d
 SHA1 (patch-lua_lua-plugin.h) = de317e3b4de609c3a465ee8ef7992238a55e5ff1
-SHA1 (patch-setup_ibus-setup-libpinyin.in) = 29d8ceda1be5b8ef86f0751592bcec2b019ea765

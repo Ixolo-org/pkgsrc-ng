@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2025/01/04 01:23:21 mef Exp $
+
+BLAKE2s (R/mlbench_2.1-6.tar.gz) = cdc4fd67f87bd97c44d41edf8dbd1a99d209414e349f3712114e2a8db7f0d4c0
+SHA512 (R/mlbench_2.1-6.tar.gz) = 0721a0f2b2a2e381d71430d2b9285814932f91852c63a4cbe1dafe3f781552abbfa125c1f491dfc134ba97eb037c037468bd71e663826b9d5712d3677d491850
+Size (R/mlbench_2.1-6.tar.gz) = 921024 bytes

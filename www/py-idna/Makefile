@@ -1,14 +1,21 @@
-# $NetBSD: Makefile,v 1.4 2016/06/08 17:43:43 wiz Exp $
+# $NetBSD: Makefile,v 1.30 2026/08/23 08:11:44 wiz Exp $
 
-DISTNAME=	idna-2.1
+DISTNAME=	idna-3.19
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
 CATEGORIES=	www python
 MASTER_SITES=	${MASTER_SITE_PYPI:=i/idna/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	https://pypi.python.org/pypi/idna
+HOMEPAGE=	https://github.com/kjd/idna
 COMMENT=	Python module for Internationalized Domain Names in Applications (IDNA)
-#LICENSE=	bsd, but which
+LICENSE=	modified-bsd
 
-.include "../../lang/python/egg.mk"
+TOOL_DEPENDS+=	${PYPKGPREFIX}-flit_core>=3.11:../../devel/py-flit_core
+TEST_DEPENDS+=	${PYPKGPREFIX}-hypothesis>=0:../../devel/py-hypothesis
+
+USE_LANGUAGES=	# none
+
+PY_RENAME_BINARIES=	idna
+
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,16 +1,21 @@
-# $NetBSD: Makefile,v 1.10 2016/08/21 10:53:17 wiz Exp $
+# $NetBSD: Makefile,v 1.42 2026/08/09 16:21:08 wiz Exp $
 
-DISTNAME=	Mako-1.0.4
-PKGNAME=	${PYPKGPREFIX}-${DISTNAME:tl}
+DISTNAME=	mako-1.4.1
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
 CATEGORIES=	devel python
 MASTER_SITES=	${MASTER_SITE_PYPI:=M/Mako/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.makotemplates.org/
+HOMEPAGE=	https://www.makotemplates.org/
 COMMENT=	Hyperfast and lightweight templating for the Python platform
 LICENSE=	mit
 
-USE_LANGUAGES=		# none
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+DEPENDS+=	${PYPKGPREFIX}-markupsafe>=0.9.2:../../textproc/py-markupsafe
 
-.include "../../lang/python/egg.mk"
+USE_LANGUAGES=	# none
+
+PY_RENAME_BINARIES=	mako-render
+
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

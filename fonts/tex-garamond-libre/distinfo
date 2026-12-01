@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2025/05/08 11:30:23 markd Exp $
+
+BLAKE2s (garamond-libre.r71058.tar.xz) = 6dcf30923cedd11c6f91280e000cf842009b842fe24bf5ab83456b78fb0e3818
+SHA512 (garamond-libre.r71058.tar.xz) = 53ad88338f2f1ec960d58956c165446208ffe213af3a37a15d33f6e794956fb754bc34bd2389e86552fb88351be827ffa098254231c72bdfdb3925844fe51587
+Size (garamond-libre.r71058.tar.xz) = 7141672 bytes

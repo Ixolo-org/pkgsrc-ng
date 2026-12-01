@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.10 2016/07/09 06:39:04 wiz Exp $
+# $NetBSD: Makefile,v 1.18 2023/06/06 12:42:24 riastradh Exp $
 
 DISTNAME=	Mueller7GPL
 PKGNAME=	dict-mueller7-1.2
-PKGREVISION=	5
+PKGREVISION=	10
 CATEGORIES=	textproc
-MASTER_SITES=	http://dict.osdn.org.ua/ \
-		http://mova.org/~cheusov/pub/dict-mueller/
+MASTER_SITES=	http://dict.osdn.org.ua/
+MASTER_SITES+=	http://mova.org/~cheusov/pub/dict-mueller/
 EXTRACT_SUFX=	.tgz
 
 MAINTAINER=	cheusov@NetBSD.org
@@ -15,9 +15,9 @@ LICENSE=	gnu-gpl-v2
 
 DEPENDS+=	dict-server>=1.9.14:../../textproc/dict-server
 
-BUILD_DEPENDS+=	dict-server>=1.10.2:../../textproc/dict-server
-BUILD_DEPENDS+=	p5-Unicode-Map8-[0-9]*:../../converters/p5-Unicode-Map8
-BUILD_DEPENDS+= coreutils-[0-9]*:../../sysutils/coreutils # we need GNU fmt
+TOOL_DEPENDS+=	dict-server>=1.10.2:../../textproc/dict-server
+TOOL_DEPENDS+=	p5-Unicode-Map8-[0-9]*:../../converters/p5-Unicode-Map8
+TOOL_DEPENDS+=	coreutils-[0-9]*:../../sysutils/coreutils # we need GNU fmt
 
 WRKSRC=		${WRKDIR}/usr/local/share/dict
 

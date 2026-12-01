@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 00:35:32 agc Exp $
+$NetBSD: distinfo,v 1.7 2021/10/26 11:06:45 nia Exp $
 
-SHA1 (tweepy-2.3.0.tar.gz) = 104dd4beac140296297587164eb7fc7f09db8312
-RMD160 (tweepy-2.3.0.tar.gz) = 80c734fd19768bac1ec7e8de26759ab22c21e2ba
-SHA512 (tweepy-2.3.0.tar.gz) = ed8f80cb291d65fc84dbb048e08bfe616cc4a3562efdf0fc0c0eb083478fcfa742d7b110044ec4c752a1ea9c065bec0e836590528eb2eae9656351a6e0637474
-Size (tweepy-2.3.0.tar.gz) = 25273 bytes
+BLAKE2s (tweepy-3.10.0.tar.gz) = 66c632a0e053e28909e99fc3b6d1dba89ff580816951f1e03535aaccb924d9be
+SHA512 (tweepy-3.10.0.tar.gz) = bee4e5438935b497ab7b726246865ab5c0cf86c06ea5e59b31eca71d9a01eb4465e3ca7b4e43f34218ab2bef6a4dbb1815da4f3967ed401359cdffd4e1ecfdd4
+Size (tweepy-3.10.0.tar.gz) = 27706 bytes

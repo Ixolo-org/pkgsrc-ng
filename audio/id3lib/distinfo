@@ -1,7 +1,6 @@
-$NetBSD: distinfo,v 1.21 2015/11/03 01:12:35 agc Exp $
+$NetBSD: distinfo,v 1.24 2021/10/26 09:59:02 nia Exp $
 
-SHA1 (id3lib-3.8.3.tar.gz) = c92c880da41d1ec0b242745a901702ae87970838
-RMD160 (id3lib-3.8.3.tar.gz) = bfa2499ec649ed40815ad0a370c78eb1517952c4
+BLAKE2s (id3lib-3.8.3.tar.gz) = c4fb562a31ceb9f484c6e4a3fb30beb6802ca6f27125d4cde2fe1a6ee7f70e56
 SHA512 (id3lib-3.8.3.tar.gz) = 3787e261f86933c1c2f2bff2c4b349b42f5d8636e489e4f39f9d75e6dfbdc79b87009a0f4ce4b786f2fb3dbc01ca9d56c4112095b46244f897e6c9a28573adaf
 Size (id3lib-3.8.3.tar.gz) = 950726 bytes
 SHA1 (patch-aa) = 23ccb36fc35e1f645a72b9292c1cd8eeb0379a38
@@ -17,3 +16,4 @@ SHA1 (patch-as) = 50ca42926c603361864bf2891d6b4e01e7f59ade
 SHA1 (patch-at) = f5ab25d72d3d6e47c1710bbc17dd0cd0749a0b22
 SHA1 (patch-au) = 2d96d6cadaf8b1055337da6a5f85070ea6222583
 SHA1 (patch-av) = e54c0839ecfe4e3f70758e334666717b5a3b396f
+SHA1 (patch-src__mp3_parse.cpp) = 874614302be7cdcb9b95e8b32e17b488cdf21359

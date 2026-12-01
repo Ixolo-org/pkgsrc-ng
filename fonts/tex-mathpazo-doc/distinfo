@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 20:45:09 agc Exp $
+$NetBSD: distinfo,v 1.5 2021/10/26 10:28:14 nia Exp $
 
-SHA1 (tex-mathpazo-15878/mathpazo.doc.tar.xz) = 53d047f99db48a072a5445eb5d92b9f80fca2add
-RMD160 (tex-mathpazo-15878/mathpazo.doc.tar.xz) = 3061eb606b05ce2803c0906851514e5534379b8f
-SHA512 (tex-mathpazo-15878/mathpazo.doc.tar.xz) = 4966bff51de2cf27f5faee4a6d020e17a02702ca3fe4efd425b7cfc4bf8b753e66a5f6a2df1788bba18fffbe0138d12a99a0ed877690ef9bc9a087872e1b2f6b
-Size (tex-mathpazo-15878/mathpazo.doc.tar.xz) = 373524 bytes
+BLAKE2s (mathpazo.doc.r52663.tar.xz) = 9c842abc75a6897fb7d33fa07247ba00f296927b3e392adaf8e0add4f095fda5
+SHA512 (mathpazo.doc.r52663.tar.xz) = 94e624f2cea50bf3534300d3332dd61e1bc5b4c834603356831d0f9bf4c6bdc34af5d31df002c10430d4945c2c71dbf7c156b7b05ba08c657cc2d960839c2a35
+Size (mathpazo.doc.r52663.tar.xz) = 373532 bytes

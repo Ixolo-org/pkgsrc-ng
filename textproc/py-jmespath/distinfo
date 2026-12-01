@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.8 2026/01/26 11:16:11 adam Exp $
+
+BLAKE2s (jmespath-1.1.0.tar.gz) = 676abc61b11cfe46de7b9fb299446c21648b44eb4508fc0f71072b9b49823489
+SHA512 (jmespath-1.1.0.tar.gz) = 5383cf8fb46611d7172d4eab8b8f05101ef997c361907e8709283548b66fcff6a042fd690c4c8b856cd3aa5f5fa09faa54d5413554621f32a1bb46e9e69e0884
+Size (jmespath-1.1.0.tar.gz) = 27377 bytes

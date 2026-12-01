@@ -1,22 +1,23 @@
-# $NetBSD: Makefile,v 1.15 2016/03/01 19:50:10 asau Exp $
+# $NetBSD: Makefile,v 1.29 2026/07/21 14:26:00 ryoon Exp $
 
-DISTNAME=	polyml.5.6
-PKGNAME=	polyml-5.6
+DISTNAME=	polyml-5.9.2
 CATEGORIES=	lang
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=polyml/}
+MASTER_SITES=	${MASTER_SITE_GITHUB:=polyml/}
+GITHUB_PROJECT=	polyml
+GITHUB_TAG=	v${PKGVERSION_NOREV}
 
-MAINTAINER=	asau@NetBSD.org
-HOMEPAGE=	http://polyml.org/
-COMMENT=	Poly/ML is an implementation of Standard ML
+MAINTAINER=	asau@inbox.ru
+HOMEPAGE=	https://polyml.org/
+COMMENT=	Implementation of Standard ML
 
 # ONLY_FOR_PLATFORM=	*-*-i386 *-*-x86_64 *-*-sparc *-*-powerpc
 
-WRKSRC=		$(WRKDIR)/$(PKGNAME_NOREV)
+WRKSRC=		${WRKDIR}/${PKGNAME_NOREV}
 
 GNU_CONFIGURE=	yes
 CONFIGURE_ARGS=	--with-system-libffi
 USE_LIBTOOL=	yes
-USE_LANGUAGES=	c c++
+USE_LANGUAGES=	c gnu++03
 TEST_TARGET=	tests
 
 PKGCONFIG_OVERRIDE=	libpolyml/polyml.pc.in

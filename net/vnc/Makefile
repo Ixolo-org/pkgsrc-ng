@@ -1,15 +1,15 @@
-# $NetBSD: Makefile,v 1.55 2016/07/09 06:38:46 wiz Exp $
+# $NetBSD: Makefile,v 1.66 2026/08/03 13:12:31 wiz Exp $
 
 DISTNAME=		vnc-3.3.3r2
 PKGNAME=		vnc-3.3.3.2
-PKGREVISION=		10
+PKGREVISION=		15
 CATEGORIES=		net x11
-MASTER_SITES=		ftp://ftp.uk.research.att.com/pub/vnc/dist/
+#MASTER_SITES=		ftp://ftp.uk.research.att.com/pub/vnc/dist/
 DISTFILES=		vnc-3.3.3r2_unixsrc.tgz \
 			vnc-3.3.2r2_doc.tgz
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.uk.research.att.com/vnc/
+#HOMEPAGE=		https://www.cl.cam.ac.uk/research/dtg/attarchive/vnc/
 COMMENT=		Display X and Win32 desktops on remote X/Win32/Java displays
 
 MAKE_JOBS_SAFE=		no
@@ -17,7 +17,6 @@ MAKE_JOBS_SAFE=		no
 DEPENDS+=		vncviewer-[0-9]*:../../net/vncviewer
 
 WRKSRC=			${WRKDIR}/vnc_unixsrc
-CRYPTO=			yes
 NO_INSTALL_MANPAGES=	yes
 USE_IMAKE=		yes
 USE_TOOLS+=		perl:run xauth:run
@@ -25,18 +24,17 @@ BUILD_DEFS+=		IPV6_READY
 
 BUILD_TARGET=		World
 
-MAKE_ENV+= CC=${CC:Q}	#for make imake in Xvnc/config/imake
+MAKE_ENV+=	CC=${CC:Q}	#for make imake in Xvnc/config/imake
 
-PKG_OPTIONS_VAR=        PKG_OPTIONS.vnc
-PKG_SUPPORTED_OPTIONS=  inet6
-PKG_SUGGESTED_OPTIONS=  inet6
+PKG_OPTIONS_VAR=	PKG_OPTIONS.vnc
+PKG_SUPPORTED_OPTIONS=	inet6
+PKG_SUGGESTED_OPTIONS=	inet6
 
 .include "../../mk/bsd.options.mk"
 
 .if !empty(PKG_OPTIONS:Minet6)
 PATCH_SITES=		ftp://ftp.kame.net/pub/kame/misc/
 PATCHFILES=		vnc-3.3.3r2-v6-20010421.diff.gz
-PATCH_DIST_STRIP=	-p1
 USE_TOOLS+=		patch
 post-patch: patch-sockets
 .PHONY: patch-sockets
@@ -51,7 +49,7 @@ patch-sockets:
 
 SUBST_CLASSES+=		paths
 SUBST_FILES.paths=	vncserver
-SUBST_SED.paths+=	-e 's,@X11BASE@,${X11BASE},g'
+SUBST_VARS.paths=	X11BASE
 SUBST_STAGE.paths=	pre-configure
 
 INSTALLATION_DIRS=	bin share/doc/vnc
@@ -59,7 +57,7 @@ INSTALLATION_DIRS=	bin share/doc/vnc
 .if ${OPSYS} == "SunOS"
 _WRAP_EXTRA_ARGS.CC+=	-D_POSIX_SOURCE
 CWRAPPERS_APPEND.cc+=	-D_POSIX_SOURCE
-SPECIAL_PERMS+=	bin/Xvnc ${REAL_ROOT_USER} ${REAL_ROOT_GROUP} 2555
+SPECIAL_PERMS+=		bin/Xvnc ${REAL_ROOT_USER} ${REAL_ROOT_GROUP} 2555
 .endif
 
 .if ${OS_VARIANT} == "SmartOS"

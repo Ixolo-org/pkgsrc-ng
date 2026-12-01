@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2023/07/03 10:51:40 vins Exp $
+
+BLAKE2s (libmd-1.1.0.tar.xz) = 57d74b77506f485e86b1dea1e58079080ba5e0d6985f74118eb5757661b677ba
+SHA512 (libmd-1.1.0.tar.xz) = 5d0da3337038e474fae7377bbc646d17214e72dc848a7aadc157f49333ce7b5ac1456e45d13674bd410ea08477c6115fc4282fed6c8e6a0bf63537a418c0df96
+Size (libmd-1.1.0.tar.xz) = 271228 bytes

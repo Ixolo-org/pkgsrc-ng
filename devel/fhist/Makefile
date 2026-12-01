@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.18 2012/12/30 04:26:56 dholland Exp $
+# $NetBSD: Makefile,v 1.22 2025/11/17 11:00:35 wiz Exp $
 #
 
 DISTNAME=		fhist-1.16
@@ -7,8 +7,9 @@ CATEGORIES=		devel scm
 MASTER_SITES=		http://fhist.sourceforge.net/
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://fhist.sourceforge.net/
+HOMEPAGE=		https://fhist.sourceforge.net/
 COMMENT=		File history and comparison tools
+LICENSE=		gnu-gpl-v2
 
 USE_TOOLS+=		gsoelim msgfmt yacc
 GNU_CONFIGURE=		YES

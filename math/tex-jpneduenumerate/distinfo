@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2025/05/10 00:50:39 markd Exp $
+
+BLAKE2s (jpneduenumerate.r72898.tar.xz) = 27f801ce1e980f25eb30f2543b7678caed9e509333954df0e6974acc2c98d84e
+SHA512 (jpneduenumerate.r72898.tar.xz) = 86a6d325c9bfeeccda2b0f134fd6756fc68f0d529f56dcd3f7df33d9ce02452bd71a8a55faae8644d71e8602b13f325e6a5f6670bf3e65d5f3e6ebc3ad97796d
+Size (jpneduenumerate.r72898.tar.xz) = 2768 bytes

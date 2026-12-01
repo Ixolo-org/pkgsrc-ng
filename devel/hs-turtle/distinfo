@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.3 2023/10/30 10:21:18 pho Exp $
+
+BLAKE2s (turtle-1.6.2.tar.gz) = e691ff6490a6f29354e166dc3729a1f2379ceb95e01686015c51909f9f762765
+SHA512 (turtle-1.6.2.tar.gz) = 7d83a0fdd62768ddc2d07fceed68253591d7d996cc4e7518839fe51f15b64c50f588ec8bcb174b68807b9c5f7e62aaae1fa4ea03295083c57db60f460a482be1
+Size (turtle-1.6.2.tar.gz) = 62133 bytes

@@ -1,18 +1,17 @@
-# $NetBSD: Makefile,v 1.16 2012/10/31 11:17:22 asau Exp $
+# $NetBSD: Makefile,v 1.21 2023/12/30 21:02:47 zafer Exp $
 
-DISTNAME=	libtecla-1.6.1
-PKGREVISION=	3
+DISTNAME=	libtecla-1.6.3
 CATEGORIES=	devel
-MASTER_SITES=	http://www.astro.caltech.edu/~mcs/tecla/
+MASTER_SITES=	https://sites.astro.caltech.edu/~mcs/tecla/
 
-MAINTAINER=	kristerw@NetBSD.org
+MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	http://www.astro.caltech.edu/~mcs/tecla/
 COMMENT=	Interactive command line editing facilities
+LICENSE=	x11
 
 MAKE_JOBS_SAFE=		no
 
 WRKSRC=			${WRKDIR}/${PKGBASE}
-USE_TOOLS+=		gmake
 GNU_CONFIGURE=		yes
 BUILD_TARGET=		default
 

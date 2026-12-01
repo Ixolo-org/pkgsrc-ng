@@ -1,22 +1,23 @@
-# $NetBSD: Makefile,v 1.7 2016/08/28 15:48:30 wiz Exp $
+# $NetBSD: Makefile,v 1.22 2025/12/08 12:43:45 adam Exp $
 
-DISTNAME=	modulegraph-0.12.1
+DISTNAME=	modulegraph-0.19.7
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
 CATEGORIES=	devel python
 MASTER_SITES=	${MASTER_SITE_PYPI:=m/modulegraph/}
 
-MAINTAINER=	rodent@NetBSD.org
-HOMEPAGE=	http://bitbucket.org/ronaldoussoren/modulegraph
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://github.com/ronaldoussoren/modulegraph
 COMMENT=	Python module dependency analysis tool
 LICENSE=	mit
 
-DEPENDS+=	${PYPKGPREFIX}-altgraph>=0.11:../../graphics/py-altgraph
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+DEPENDS+=	${PYPKGPREFIX}-altgraph>=0.15:../../graphics/py-altgraph
 
 USE_LANGUAGES=	# none
 
 post-install:
-	${MV} ${DESTDIR}${PREFIX}/bin/modulegraph \
-		${DESTDIR}${PREFIX}/bin/modulegraph${PYVERSSUFFIX}
+	cd ${DESTDIR}${PREFIX}/bin && \
+	${MV} modulegraph modulegraph-${PYVERSSUFFIX} || ${TRUE}
 
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,12 +1,13 @@
-# $NetBSD: Makefile,v 1.94 2016/09/18 13:59:01 ryoon Exp $
+# $NetBSD: Makefile,v 1.113 2026/09/12 14:31:51 wiz Exp $
 
-DISTNAME=	mew-6.7
+DISTNAME=	mew-6.11
 PKGNAME=	${EMACS_PKGNAME_PREFIX}${DISTNAME}
+PKGREVISION=	1
 CATEGORIES=	mail
 MASTER_SITES=	http://www.mew.org/Release/
 
 MAINTAINER=	uebayasi@NetBSD.org
-HOMEPAGE=	http://www.mew.org/
+HOMEPAGE=	https://www.mew.org/
 COMMENT=	Messaging in the Emacs World
 LICENSE=	modified-bsd
 
@@ -20,32 +21,29 @@ INFO_FILES=	yes
 
 GNU_CONFIGURE=	yes
 
-EMACS_VERSIONS_ACCEPTED=	emacs25 emacs25nox emacs24 emacs24nox
-EMACS_VERSIONS_ACCEPTED+=	emacs23 emacs23nox emacs22 emacs22nox
-EMACS_VERSIONS_ACCEPTED+=	emacs21 emacs21nox
+EMACS_VERSIONS_ACCEPTED=	emacs31 emacs31nox
+EMACS_VERSIONS_ACCEPTED+=	emacs30 emacs30nox
+EMACS_VERSIONS_ACCEPTED+=	emacs29 emacs29nox
 EMACS_MODULES+=			base
 
-MAKE_FLAGS+=	DESTDIR=${DESTDIR:Q}
-MAKE_FLAGS+=	prefix=${PREFIX:Q}
-MAKE_FLAGS+=	exec_prefix=${PREFIX:Q}
-MAKE_FLAGS+=	EMACS=${EMACS_BIN:Q}
-MAKE_FLAGS+=	elispdir=${EMACS_LISPPREFIX:Q}/mew
-MAKE_FLAGS+=	etcdir=${EMACS_ETCPREFIX:Q}/mew
-MAKE_FLAGS+=	infodir=${EMACS_INFOPREFIX:Q}
-MAKE_FLAGS+=	mandir=${PREFIX:Q}/${PKGMANDIR:Q}/man1
+MAKE_FLAGS+=		DESTDIR=${DESTDIR:Q}
+MAKE_FLAGS+=		prefix=${PREFIX:Q}
+MAKE_FLAGS+=		exec_prefix=${PREFIX:Q}
+MAKE_FLAGS+=		EMACS=${EMACS_BIN:Q}
+MAKE_FLAGS+=		elispdir=${EMACS_LISPPREFIX:Q}/mew
+MAKE_FLAGS+=		etcdir=${EMACS_ETCPREFIX:Q}/mew
+MAKE_FLAGS+=		infodir=${EMACS_INFOPREFIX:Q}
+MAKE_FLAGS+=		mandir=${PREFIX:Q}/${PKGMANDIR:Q}/man1
 CONFIGURE_ARGS+=	--with-etcdir=${EMACS_ETCPREFIX}/mew
 
-SUBST_CLASSES+=		local
-SUBST_STAGE.local=	post-configure
-SUBST_FILES.local=	Makefile bin/configure info/Makefile
-SUBST_SED.local=	-e 's|/usr/local|${PREFIX}|g'
+ICONDIR=		${EMACS_ETCPREFIX}/mew
+
+SUBST_CLASSES+=		icondir
+SUBST_STAGE.icondir=	pre-configure
+SUBST_FILES.icondir=	elisp/mew-key.el
+SUBST_VARS.icondir=	ICONDIR
 
 REPLACE_RUBY=		bin/cmew bin/smew
-
-post-configure:
-	${MV} ${WRKSRC}/mew-key.el ${WRKSRC}/mew-key.el.1
-	${SED} -e 's|@ICONDIR@|${EMACS_ETCPREFIX}/mew|g' \
-		${WRKSRC}/mew-key.el.1 > ${WRKSRC}/mew-key.el
 
 .include "../../devel/zlib/buildlink3.mk"
 .include "../../editors/emacs/modules.mk"

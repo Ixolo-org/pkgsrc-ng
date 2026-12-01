@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2026/07/22 07:02:10 adam Exp $
+
+BLAKE2s (pydemumble-0.1.3.tar.gz) = 2371a8c65c2a26fb9b2d408eeeb1406588f80e768f1e3d1a5b8165bb4c717d12
+SHA512 (pydemumble-0.1.3.tar.gz) = 773060893fb51452a7aef0e3a66c68d8e4714bb8cc16723385ef0186dc05787427deb560bb79e53e1e260e1c856de9e099521b65329d1116af75848a9969752b
+Size (pydemumble-0.1.3.tar.gz) = 1324539 bytes

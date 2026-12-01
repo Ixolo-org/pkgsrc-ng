@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2016/02/08 02:31:16 markd Exp $
+$NetBSD: distinfo,v 1.4 2025/10/04 07:57:59 wen Exp $
 
-SHA1 (CGI-Application-Plugin-Session-1.05.tar.gz) = 46607678d8c909cce0d5ab804b140caa954a7f28
-RMD160 (CGI-Application-Plugin-Session-1.05.tar.gz) = 248d0b3c2cf6a877936f2b95ddabd969bb02ed99
-SHA512 (CGI-Application-Plugin-Session-1.05.tar.gz) = d21369f3bbe89d4269da8071b37222e1881fce0a6933b7122dc1f976b8c862a794069348a413721716ff2d4b6778ff749564ea587cb02eadf969ed8cfcd07c05
-Size (CGI-Application-Plugin-Session-1.05.tar.gz) = 22671 bytes
+BLAKE2s (CGI-Application-Plugin-Session-1.06.tar.gz) = 0fbe8708ac8409625791c0de89dc7402ebf8de9e8434bfbd2fb05f07bcff8e52
+SHA512 (CGI-Application-Plugin-Session-1.06.tar.gz) = 6c9ae3bb23712f2248d94b9475afeb17ac7adbb4becd36e09ed69e49995c07deaecbbc9457714de10c451fa6f484a45965047790a70092b197547ba78e8f5104
+Size (CGI-Application-Plugin-Session-1.06.tar.gz) = 25110 bytes

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2016/06/16 04:06:07 markd Exp $
+$NetBSD: distinfo,v 1.13 2026/03/26 08:07:44 markd Exp $
 
-SHA1 (tex-hyphen-irish-41113/hyphen-irish.tar.xz) = 53b4ea5b90d2a6278fe8ab8549c24166ef435762
-RMD160 (tex-hyphen-irish-41113/hyphen-irish.tar.xz) = 6fa70bded5e726b5d74c2014aac0f9866ecf179c
-SHA512 (tex-hyphen-irish-41113/hyphen-irish.tar.xz) = b24be01b281a932f5e5c63f8c966106a81b1893246ab0f40059dbb65ff515bb74e779e7030969ae194304d1ea2e0819dad9fd37a42868fb992cab3d306e2cc04
-Size (tex-hyphen-irish-41113/hyphen-irish.tar.xz) = 30448 bytes
+BLAKE2s (hyphen-irish.r78069.tar.xz) = beb1e09d601f8387e1ba7271d062b8cf35f80deb8d5593f9b078bf085efd24ab
+SHA512 (hyphen-irish.r78069.tar.xz) = a81b22eab8aa4e8a8fe8ca3715e33d71e271440e4032abdf412ec6d4d453252c8d7601d2a49ff0c371221db355264e5f12e62ffb78423d2d7a63dc26d9ca61f9
+Size (hyphen-irish.r78069.tar.xz) = 30400 bytes

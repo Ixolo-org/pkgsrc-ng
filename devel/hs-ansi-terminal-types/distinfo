@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2024/04/28 20:37:47 pho Exp $
+
+BLAKE2s (ansi-terminal-types-1.1.tar.gz) = 30bd26f5da349f963d1791a3dd62703a39926aaea2af6fca20b2e1ab9c0c9889
+SHA512 (ansi-terminal-types-1.1.tar.gz) = 304777f97b90c6c078a1fbdfefa8109fc59ba93d79e279e3b57b18d803d2defceefa3300f4b39d73c5a2ca7ff3e3b86225885ed981672f793be74b9b4ba5ffe9
+Size (ansi-terminal-types-1.1.tar.gz) = 4746 bytes

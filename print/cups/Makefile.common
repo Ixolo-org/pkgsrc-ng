@@ -1,0 +1,12 @@
+# $NetBSD: Makefile.common,v 1.29 2026/05/03 14:29:18 wiz Exp $
+#
+# used by print/cups/Makefile
+# used by print/cups-base/Makefile
+# used by print/libcups/Makefile
+
+CUPS_VERS=	2.4.19
+DISTNAME=	cups-${CUPS_VERS}-source
+CATEGORIES=	print
+
+HOMEPAGE=	https://openprinting.github.io/projects/00-cups/
+LICENSE=	gnu-gpl-v2 AND gnu-lgpl-v2

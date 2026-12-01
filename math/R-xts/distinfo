@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/11/03 23:33:30 agc Exp $
+$NetBSD: distinfo,v 1.17 2026/09/15 09:46:34 wiz Exp $
 
-SHA1 (R/xts_0.9-7.tar.gz) = c398c823ef2e31d5342954cc654424f05c97c52a
-RMD160 (R/xts_0.9-7.tar.gz) = d720cb3045f0dd7e824b782dafbdd06fc15d78f8
-SHA512 (R/xts_0.9-7.tar.gz) = b96e70899a75ed6802f65fb3bbe4f83fe741f33046b2ac039555bc37acbcbc052eceb7a3f4e2376c5a1674202841010cf44100af79a04ce5d028df49eb35a19f
-Size (R/xts_0.9-7.tar.gz) = 470815 bytes
+BLAKE2s (R/xts_0.14.3.tar.gz) = b2ff06647caa53ec3cfc299d9eb49fc98db7d148a2de3b9102b711dacdcef29f
+SHA512 (R/xts_0.14.3.tar.gz) = 4e3d96e80f128eb9a159e6ad72cda02f87a46b796ed89551c416504343e515af7d19b4fba5003b7c540097e17b451ae47e8373fe9f2f89559f37f49cd28540ee
+Size (R/xts_0.14.3.tar.gz) = 481288 bytes

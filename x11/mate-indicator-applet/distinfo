@@ -1,6 +1,6 @@
-$NetBSD: distinfo,v 1.1 2016/05/21 18:57:23 youri Exp $
+$NetBSD: distinfo,v 1.14 2022/11/27 05:04:47 gutteridge Exp $
 
-SHA1 (mate-indicator-applet-1.14.0.tar.xz) = bbeffe27a74f11f7e7d07be6d4066bc646424772
-RMD160 (mate-indicator-applet-1.14.0.tar.xz) = 9f21d36ffa321fb294ce6adb23348efca61279f4
-SHA512 (mate-indicator-applet-1.14.0.tar.xz) = 32b38a85921e3ed2f3c3e1daec05549b5c0354a259433a213aee1f123f75da9adb7a622b645868c0c639828d2cea88d2c5b0159fdd46728dcd9992298685c461
-Size (mate-indicator-applet-1.14.0.tar.xz) = 314564 bytes
+BLAKE2s (mate-indicator-applet-1.26.0.tar.xz) = 4dd0120d8d2fe57356cca4abfac07f2e9543a412710dc8e96f85cf93c45be189
+SHA512 (mate-indicator-applet-1.26.0.tar.xz) = 677586b4090edd22871eb034b923795a01030a5270e633a11ed711171e49f487047fbf75daf1d69d491660bdf63421b900e06fd806eeef93df101058c0130c06
+Size (mate-indicator-applet-1.26.0.tar.xz) = 383936 bytes
+SHA1 (patch-configure) = 0320c192cd52900458144544145ef21149ca3d8a

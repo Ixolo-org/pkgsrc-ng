@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.20 2016/08/09 15:03:15 fhajny Exp $
+$NetBSD: distinfo,v 1.49 2026/02/17 00:11:24 gdt Exp $
 
-SHA1 (erlang/otp_doc_html_19.0.tar.gz) = 91fb9ce74c557bca920519bec70b19b3fc2c8498
-RMD160 (erlang/otp_doc_html_19.0.tar.gz) = eb2d45d1fff126e8b796cf0db1afb9b1a5708f71
-SHA512 (erlang/otp_doc_html_19.0.tar.gz) = 51d6da443d028fe533f12e2f2b8e12cb301977bc91cdf08530d1db53b707d60bf8ef8319b23d85ad1efbd5aaf08910b2f2a99e961b772a47e9647a03166f7d9f
-Size (erlang/otp_doc_html_19.0.tar.gz) = 34550919 bytes
+BLAKE2s (erlang/otp_doc_html_27.3.4.7.tar.gz) = e1d476df6ae359646117203068e3fb7d1d8aa8a28a119b35a44771486e40b110
+SHA512 (erlang/otp_doc_html_27.3.4.7.tar.gz) = 7f8bfd270b81540dae6e8676db5d4a21a31976a9dfb1ecddeff23680884163838118149e0209ed23ebff798f4cffd38c88ca07ebe18b57111aeda3d93340af89
+Size (erlang/otp_doc_html_27.3.4.7.tar.gz) = 26197067 bytes

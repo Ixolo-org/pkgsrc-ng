@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2024/04/29 04:06:39 pho Exp $
+
+BLAKE2s (cookie-0.5.0.tar.gz) = 9546afbe07f5c1e68e2b3b278cbd888efe71ea27792b0af90c7b0725e900096c
+SHA512 (cookie-0.5.0.tar.gz) = f4a320280e01cf1a881f49b5ab037e1618983ce521585fcfe3837ec3292532f804717caa51db0fb42b84e149529cb4e665879af58edd974888b6ab129886d811
+Size (cookie-0.5.0.tar.gz) = 6554 bytes

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2024/04/10 16:22:26 adam Exp $
+
+BLAKE2s (itanium_demangler-1.1.tar.gz) = 0168f512c8db00269d6984547f5a2b69323bfe96b1f472ebcd6ffac68a5ce305
+SHA512 (itanium_demangler-1.1.tar.gz) = 6b80ce845d0162d4f9b7a657aeef6a4b4d63362849e0e7795369567472432e3b0e110d9294c2a61a8f36911f3a493ead91c1a73baae676f1f4ac8a9affba6ca8
+Size (itanium_demangler-1.1.tar.gz) = 9499 bytes

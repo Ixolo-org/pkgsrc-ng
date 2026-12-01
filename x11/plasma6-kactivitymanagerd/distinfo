@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2026/09/06 10:23:31 markd Exp $
+
+BLAKE2s (kactivitymanagerd-6.7.4.tar.xz) = d5179919eb7f3d87fea0fea25e1ef6c04e710e55210cc783992fc78405ea2db6
+SHA512 (kactivitymanagerd-6.7.4.tar.xz) = 01c410049c2b0dfa83751d962390f03c7a363f1a0a60da2642214718fb87c548aab7c49c13c9e36d996a6a5326f52c6ad1719edc2a67013d0f778e262765e796
+Size (kactivitymanagerd-6.7.4.tar.xz) = 99228 bytes

@@ -1,6 +1,6 @@
-$NetBSD: distinfo,v 1.1 2016/01/24 17:08:39 leot Exp $
+$NetBSD: distinfo,v 1.10 2021/10/26 11:31:12 nia Exp $
 
-SHA1 (vimb-2.11.tar.gz) = e9e9a8d821be20256766c331c7afe7d8baea5b9d
-RMD160 (vimb-2.11.tar.gz) = d3f5d4d32790c6bb29ba58e247313e560959566f
-SHA512 (vimb-2.11.tar.gz) = f61237f6c6bce18954e8a58fe2b25e9803b80b48f1de99cad00fb7e6581240490f1a2fcfe1a34a429b521a44dc0c99d3c7420c5a47ee591000b2868354843788
-Size (vimb-2.11.tar.gz) = 130722 bytes
+BLAKE2s (vimb-3.6.0.tar.gz) = b98e7293a4ec55c8172378aab7ecf1421dedccbeab6b7a4a2a9457fb63d713de
+SHA512 (vimb-3.6.0.tar.gz) = 0c1a131641c47ec0dd7a5346d5e7260f85293ecc105e04e6265680c53bbbdc8d98acc4f4e11443efc4e4148aa0b77c496cf7e5f59d44857e6e612c3d4a643c8f
+Size (vimb-3.6.0.tar.gz) = 144750 bytes
+SHA1 (patch-config.mk) = 0520258bf7d3f7c44f4124ab4067f217860a19ca

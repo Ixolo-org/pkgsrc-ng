@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.23 2016/03/05 11:29:11 jperkin Exp $
+# $NetBSD: Makefile,v 1.60 2026/05/14 16:41:50 ryoon Exp $
 #
 
 DISTNAME=	quvi-0.4.2
-PKGREVISION=	7
+PKGREVISION=	41
 CATEGORIES=	net
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=quvi/}
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	ryoon@NetBSD.org
-HOMEPAGE=	http://quvi.sourceforge.net/
+HOMEPAGE=	https://quvi.sourceforge.net/
 COMMENT=	Command line tool for parsing video links
 LICENSE=	gnu-lgpl-v2.1
 

@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.30 2016/03/05 11:27:51 jperkin Exp $
+# $NetBSD: Makefile,v 1.45 2026/09/02 19:03:25 wiz Exp $
 
 DISTNAME=	attica-0.4.2
-PKGREVISION=	3
+PKGREVISION=	14
 CATEGORIES=	misc
 MASTER_SITES=	${MASTER_SITE_KDE:=attica/}
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	markd@NetBSD.org
-HOMEPAGE=	http://projects.kde.org/projects/kdesupport/attica
+HOMEPAGE=	https://projects.kde.org/projects/kdesupport/attica
 COMMENT=	Qt library that implements the Open Collaboration Services API
 LICENSE=	gnu-lgpl-v2.1
 
@@ -17,7 +17,10 @@ USE_TOOLS+=	pkg-config
 USE_LANGUAGES=	c c++
 USE_CMAKE=	yes
 CMAKE_ARG_PATH=	..
+CMAKE_CONFIGURE_ARGS+=	-DQT4_BUILD=YES
 CONFIGURE_DIRS=	_build
+
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_POLICY_VERSION_MINIMUM=3.5
 
 PKGCONFIG_OVERRIDE+=	lib/cmake/libattica.pc.cmake
 

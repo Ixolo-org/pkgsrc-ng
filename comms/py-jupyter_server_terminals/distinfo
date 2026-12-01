@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2026/01/14 18:55:43 adam Exp $
+
+BLAKE2s (jupyter_server_terminals-0.5.4.tar.gz) = ae61890ae58ff30a194aab60968c26a64b1bad52659b8c35d4a4e8c2e4862fd6
+SHA512 (jupyter_server_terminals-0.5.4.tar.gz) = b102f9a239f2846abaed809dac6f0266b6cd24e67eeb0f8f38a058b605db9735bb328d2b30729dd5380192db64ba46d33e0ae9157c77a3e13f0bcd909648a673
+Size (jupyter_server_terminals-0.5.4.tar.gz) = 31770 bytes

@@ -1,25 +1,27 @@
-# $NetBSD: Makefile,v 1.78 2016/07/09 06:39:18 wiz Exp $
+# $NetBSD: Makefile,v 1.114 2026/09/02 19:05:37 wiz Exp $
 
-DISTNAME=	xplanet-1.2.2
-PKGREVISION=	25
+# The 1.3.1 release is a few years old, and upstream recommends that
+# the head of svn be used.  However, we follow pkgsrc norms of
+# packaging releases, with some commits applied as patches.
+DISTNAME=	xplanet-1.3.1
+PKGREVISION=	20
 CATEGORIES=	x11
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=xplanet/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://xplanet.sourceforge.net/
+HOMEPAGE=	https://xplanet.sourceforge.net/
 COMMENT=	Rotating rendered map of the Earth in X11 root window
 LICENSE=	gnu-gpl-v2
 
-USE_LANGUAGES=		c c++
-USE_TOOLS+=		gmake pkg-config
+USE_LANGUAGES=		c c++11
 GNU_CONFIGURE=		yes
-CONFIGURE_ENV+=		PERL=${_ENV_PERL:Q}
-_ENV_PERL=		${TOOLS_SETENV} perl
+USE_TOOLS+=		perl
+MAKE_ENV+=		PERL5=${PERL5:Q}
 
-# directory creation should be fixed in the future release of xplanet
-XPLANET_DIRS=		arcs config ephemeris fonts images markers origin
-XPLANET_DIRS+=		satellites scripts spice stars
-INSTALLATION_DIRS+=	${XPLANET_DIRS:C,.*,share/xplanet/&,g}
+# \todo Fix Native PNM support
+CONFIGURE_ARGS+=	--without-pnm
+# \todo Remove when https://github.com/OpenSpace/Spice is in pkgsrc
+CONFIGURE_ARGS+=	ac_cv_lib_cspice_furnsh_c=no
 
 .include "options.mk"
 

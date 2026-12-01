@@ -1,17 +1,16 @@
-# $NetBSD: Makefile,v 1.23 2013/03/16 07:21:26 obache Exp $
-#
+# $NetBSD: Makefile,v 1.30 2026/07/24 15:48:19 taca Exp $
 
 DISTNAME=	websvn-2.2.1
-PKGREVISION=	2
+PKGREVISION=	6
 CATEGORIES=	www
-MASTER_SITES=	http://websvn.tigris.org/files/documents/1380/45918/
+MASTER_SITES=	#
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.websvn.info/
+#HOMEPAGE=	http://www.websvn.info/
 COMMENT=	Subversion repository web frontend
 
-DEPENDS+=	${PHP_PKG_PREFIX}-iconv-[0-9]*:../../converters/php-iconv
-DEPENDS+=	${PHP_PKG_PREFIX}-zlib-[0-9]*:../../archivers/php-zlib
+DEPENDS+=	${PHP_PKG_PREFIX}-iconv>=${PHP_BASE_VERS}:../../converters/php-iconv
+DEPENDS+=	${PHP_PKG_PREFIX}-zlib>=${PHP_BASE_VERS}:../../archivers/php-zlib
 
 NO_BUILD=	yes
 USE_TOOLS+=	pax
@@ -31,8 +30,8 @@ SUBST_CLASSES+=		conf
 SUBST_STAGE.conf=	do-configure
 SUBST_MESSAGE.conf=	Fixing paths to configuration files.
 SUBST_FILES.conf=	include/setup.php
-SUBST_SED.conf=		-e "s|@EGDIR@|${EGDIR}|g"
-SUBST_SED.conf+=	-e "s|@PKG_SYSCONFDIR@|${PKG_SYSCONFDIR}|g"
+SUBST_VARS.conf=	EGDIR
+SUBST_VARS.conf+=	PKG_SYSCONFDIR
 
 INSTALLATION_DIRS=	${HTTPD_ROOT}/websvn share/examples/websvn
 

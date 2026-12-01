@@ -1,19 +1,24 @@
-# $NetBSD: Makefile,v 1.30 2016/03/05 11:28:56 jperkin Exp $
+# $NetBSD: Makefile,v 1.102 2026/09/06 11:03:00 markd Exp $
 
-DISTNAME=	kig-${_KDE_VERSION}
-PKGREVISION=	3
+DISTNAME=	kig-${KAPPSVER}
 CATEGORIES=	misc
-COMMENT=	KDE interactive geometry
 
-.include "../../meta-pkgs/kde4/Makefile.kde4"
+HOMEPAGE=	https://kde.org/applications/education/kig/
+COMMENT=	KDE interactive geometry
+LICENSE=	gnu-gpl-v2 AND gnu-fdl-v1.2
+
+.include "../../meta-pkgs/kde/applications.mk"
+
+TOOL_DEPENDS+=	kf6-kdoctools>=6.18.0:../../devel/kf6-kdoctools
+
+USE_TOOLS+=	msgmerge
 
 REPLACE_PYTHON+=	pykig/pykig.py
 
-.include "../../meta-pkgs/kde4/kde4.mk"
-
+.include "../../devel/kf6-ktexteditor/buildlink3.mk"
 .include "../../graphics/hicolor-icon-theme/buildlink3.mk"
 .include "../../lang/python/application.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
-.include "../../x11/kdelibs4/buildlink3.mk"
-
+.include "../../x11/kf6-kxmlgui/buildlink3.mk"
+.include "../../x11/qt6-qtbase/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

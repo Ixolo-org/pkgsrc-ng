@@ -1,18 +1,17 @@
-# $NetBSD: Makefile,v 1.3 2016/06/18 14:45:43 kamil Exp $
+# $NetBSD: Makefile,v 1.10 2025/08/19 10:15:19 wiz Exp $
 
+PKGREVISION= 2
 .include "Makefile.common"
-
-PKGREVISION=	1
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 COMMENT=	Multi-platform and multi-arch assembler framework
 
 USE_CMAKE=	yes
-USE_LANGUAGES=	c c++
 LICENSE=	gnu-gpl-v2
 
-CMAKE_ARGS+=	-DBUILD_SHARED_LIBS=ON
-CMAKE_ARGS+=	-DLLVM_TARGETS_TO_BUILD=all
+CMAKE_CONFIGURE_ARGS+=	-DBUILD_SHARED_LIBS=ON
+CMAKE_CONFIGURE_ARGS+=	-DLLVM_TARGETS_TO_BUILD=all
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_POLICY_VERSION_MINIMUM=3.5
 
 .include "../../lang/python/pyversion.mk"
 .include "../../mk/bsd.pkg.mk"

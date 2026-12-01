@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.8 2025/02/01 10:33:13 pho Exp $
+
+BLAKE2s (shakespeare-2.1.1.tar.gz) = 4d856e037f699ecde9d0c162d1bb844365755af349617bea395ba5570f39b465
+SHA512 (shakespeare-2.1.1.tar.gz) = fd070c739166ef63c922fb798cd8314c459468ba4e4ff05f6451725fc39bce3888fc3120d9587a17c74b62922f2fbaa78980cc409a864d24bf2bfa1600dbb7b9
+Size (shakespeare-2.1.1.tar.gz) = 72182 bytes

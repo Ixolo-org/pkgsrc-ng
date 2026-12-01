@@ -1,19 +1,23 @@
-# $NetBSD: Makefile,v 1.7 2016/06/08 17:43:45 wiz Exp $
+# $NetBSD: Makefile,v 1.22 2026/06/28 15:41:46 wiz Exp $
 
-DISTNAME=	Flask-SQLAlchemy-2.1
-PKGNAME=	${PYPKGPREFIX}-${DISTNAME:tl}
+DISTNAME=	flask_sqlalchemy-3.1.1
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME:S/_/-/}
+PKGREVISION=	1
 CATEGORIES=	www python
 MASTER_SITES=	${MASTER_SITE_PYPI:=F/Flask-SQLAlchemy/}
 
 MAINTAINER=	kleink@NetBSD.org
-HOMEPAGE=	http://github.com/mitsuhiko/flask-sqlalchemy
+HOMEPAGE=	https://github.com/pallets/flask-sqlalchemy
 COMMENT=	Adds SQLAlchemy support to your Flask application
 LICENSE=	modified-bsd
 
-USE_LANGUAGES=	# empty
+TOOL_DEPENDS+=	${PYPKGPREFIX}-flit_core>=3.11:../../devel/py-flit_core
+DEPENDS+=	${PYPKGPREFIX}-flask>=1.0.4:../../www/py-flask
+DEPENDS+=	${PYPKGPREFIX}-sqlalchemy>=1.2:../../databases/py-sqlalchemy
 
-DEPENDS+=	${PYPKGPREFIX}-flask>=0.10:../../www/py-flask
-DEPENDS+=	${PYPKGPREFIX}-sqlalchemy>=0.6:../../databases/py-sqlalchemy
+USE_LANGUAGES=	# none
 
-.include "../../lang/python/egg.mk"
+PYTHON_VERSIONS_INCOMPATIBLE=	310 311
+
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

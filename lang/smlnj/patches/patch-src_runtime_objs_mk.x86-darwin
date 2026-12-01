@@ -1,15 +1,27 @@
-$NetBSD: patch-src_runtime_objs_mk.x86-darwin,v 1.1 2016/07/03 19:29:27 dholland Exp $
+$NetBSD: patch-src_runtime_objs_mk.x86-darwin,v 1.4 2026/07/21 14:03:28 ryoon Exp $
 
 Honor pkgsrc CFLAGS.
 
---- src/runtime/objs/mk.x86-darwin~	2009-09-13 17:50:53.000000000 +0000
+--- src/runtime/objs/mk.x86-darwin.orig	2026-07-21 09:51:27.690571302 +0000
 +++ src/runtime/objs/mk.x86-darwin
-@@ -13,7 +13,7 @@ SHELL =		/bin/sh
+@@ -35,10 +35,11 @@ CC =		cc -m32 -std=c99
  MAKE =		make
- AS =		/usr/bin/as -arch i386
- CC =		cc -m32 -ansi
--CFLAGS =	-g -O2 -D_DARWIN_C_SOURCE
-+CFLAGS =	@CFLAGS@ -D_DARWIN_C_SOURCE
- CPP =           cc -x assembler-with-cpp -E -P -ansi
+ AS =		/usr/bin/as -arch i386 $(AS_SDK)
+ CC =		cc -m32 -std=c99
+-CFLAGS =	-g -O2 -D_DARWIN_C_SOURCE $(SDK)
++CFLAGS =	@CFLAGS@ -D_DARWIN_C_SOURCE $(SDK)
+ CPP =		cc -x assembler-with-cpp -E -P -std=c99
  XOBJS =
- XLIBS =         ../c-libs/dl/libunix-dynload.a
+ XLIBS =		../c-libs/dl/libunix-dynload.a
++LDFLAGS =	@LDFLAGS@
+ LD_LIBS =	-ldl
+ XDEFS =
+ BASE_DEFS =
+@@ -50,5 +51,5 @@ all:
+ RUNTIMEX =	runx.x86-darwin
+ 
+ all:
+-	($(MAKE) RUNTIME="$(RUNTIME)" VERSION="$(VERSION)" CC="$(CC)" CFLAGS="$(CFLAGS)" CPP="$(CPP)" AS="$(AS)" TARGET=$(TARGET) DEFS="$(DEFS)" XOBJS="$(XOBJS)" XLIBS="$(XLIBS)" LD_LIBS="$(LD_LIBS)" $(RUNTIME))
+-	($(MAKE) RUNTIME="$(RUNTIMEX)" VERSION="$(VERSION)" CC="$(CC)" CFLAGS="$(CFLAGS)" CPP="$(CPP)" TARGET=$(TARGET) DEFS="$(DEFS)" XOBJS="$(XOBJS)" XLIBS="$(XLIBS)" LD_LIBS="$(LD_LIBS)" LDFLAGS="-Xlinker -r" $(RUNTIMEX))
++	($(MAKE) RUNTIME="$(RUNTIME)" VERSION="$(VERSION)" CC="$(CC)" CFLAGS="$(CFLAGS)" CPP="$(CPP)" AS="$(AS)" TARGET=$(TARGET) DEFS="$(DEFS)" XOBJS="$(XOBJS)" XLIBS="$(XLIBS)" LD_LIBS="$(LD_LIBS)" LDFLAGS="$(LDFLAGS)" $(RUNTIME))
++	($(MAKE) RUNTIME="$(RUNTIMEX)" VERSION="$(VERSION)" CC="$(CC)" CFLAGS="$(CFLAGS)" CPP="$(CPP)" TARGET=$(TARGET) DEFS="$(DEFS)" XOBJS="$(XOBJS)" XLIBS="$(XLIBS)" LD_LIBS="$(LD_LIBS)" LDFLAGS="-Xlinker -r $(LDFLAGS)" $(RUNTIMEX))

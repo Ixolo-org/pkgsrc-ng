@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2016/09/20 12:57:36 markd Exp $
+$NetBSD: distinfo,v 1.5 2023/04/08 10:20:08 markd Exp $
 
-SHA1 (tex-greek-inputenc-40613/greek-inputenc.tar.xz) = 887b6d8fd499019f14059caf021f1336928b9a94
-RMD160 (tex-greek-inputenc-40613/greek-inputenc.tar.xz) = 6a0493bcebb7dbc29d097f26e00678a095d02640
-SHA512 (tex-greek-inputenc-40613/greek-inputenc.tar.xz) = 6ad97bcd32290e484ad99d542eb5ae6333d426b7c2c3a41ca3846c67a4279539e44a5d9e0f72edbf2882eb6c6460cb3095061198a6ddd26fb21148bd22f7e525
-Size (tex-greek-inputenc-40613/greek-inputenc.tar.xz) = 6236 bytes
+BLAKE2s (greek-inputenc.r66634.tar.xz) = d7e8935d24713cececb8895d381bf4bb3c461aa7000c4ec908c094135ac6ba81
+SHA512 (greek-inputenc.r66634.tar.xz) = 47dbf3388943440918879234037ddb08a8ea7f2851945273af2a01b032484e849af3898860f1daced148b770c4146701a987afe3ba3b8b66dd030bce36c4006d
+Size (greek-inputenc.r66634.tar.xz) = 6864 bytes

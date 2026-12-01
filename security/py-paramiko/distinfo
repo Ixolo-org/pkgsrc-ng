@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.15 2015/11/04 01:18:05 agc Exp $
+$NetBSD: distinfo,v 1.39 2026/05/24 06:17:51 adam Exp $
 
-SHA1 (paramiko-1.15.3.tar.gz) = aba70dbc82e1c498688d99a56d2b847c0221c9f0
-RMD160 (paramiko-1.15.3.tar.gz) = 14aa2cfc5edd1e78afe6cacef080d26075dd3eb6
-SHA512 (paramiko-1.15.3.tar.gz) = 60e9b55985bf575a2a0f37c63ee183a247652b51b23573ea0ae3a8304418cdb7f91cf661a577cc04d06ea9ef644a24ea0e985a80ee6f7c137e5eee6bd172b332
-Size (paramiko-1.15.3.tar.gz) = 1212786 bytes
+BLAKE2s (paramiko-5.0.0.tar.gz) = ae1bea52c2915fb434e4d49bd94bf49f194b2cca0268ecdac92a2810966327c4
+SHA512 (paramiko-5.0.0.tar.gz) = a75f71d6ddf7631b933250f705eb1d9eeebe9007feebe2672cc36c36e50b33f641de4849657f713f7ea50d8ede2e20bcdf403f3b79b3efb8d2c8d19649b7d477
+Size (paramiko-5.0.0.tar.gz) = 1548586 bytes

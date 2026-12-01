@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2016/08/21 21:17:57 markd Exp $
+$NetBSD: distinfo,v 1.18 2024/06/07 23:55:42 markd Exp $
 
-SHA1 (kdoctools-5.25.0.tar.xz) = 189b8ecd3f9161146bc05a4b02fa14fac3ded4a8
-RMD160 (kdoctools-5.25.0.tar.xz) = 68e0a44c8de5d3a8ff0fb2d9ba6f425aba26a797
-SHA512 (kdoctools-5.25.0.tar.xz) = db5b9b9f4e85d74385597dd6549fd28a526390c78af1b0de87d23079229b23c69a6aa2a5d37e80599c4129114116946c5a90f0ac9909bb817c5713273b09542a
-Size (kdoctools-5.25.0.tar.xz) = 412760 bytes
+BLAKE2s (kdoctools-5.116.0.tar.xz) = 42fbfeba5057d47b8557d4b8930c27978b003a42e1bc1d3cc493f3613e4d4066
+SHA512 (kdoctools-5.116.0.tar.xz) = 06a9d79f5e449ae606f6c5dba20038ad60202c908bb0f7f1dbc8bb3a955db5b6b34e4caa453a7b562d744f30faa62574425d78552b497227d4b5ca8eac3adaab
+Size (kdoctools-5.116.0.tar.xz) = 465400 bytes

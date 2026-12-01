@@ -1,15 +1,18 @@
-# $NetBSD: Makefile,v 1.5 2012/04/15 15:26:35 brook Exp $
-
-CATEGORIES=	math
-MASTER_SITES=	${MASTER_SITE_R_CRAN:=contrib/}
-
-MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	${R_HOMEPAGE_BASE}/gtools/
-COMMENT=	Various R programming tools
-LICENSE=	gnu-lgpl-v2.1
+# $NetBSD: Makefile,v 1.12 2024/01/26 14:07:11 mef Exp $
 
 R_PKGNAME=	gtools
-R_PKGVER=	2.6.2
+R_PKGVER=	3.9.5
+
+MAINTAINER=	pkgsrc-users@NetBSD.org
+COMMENT=	Various R programming tools
+LICENSE=	gnu-gpl-v2
+
+
+# Packages suggested but not available: 'gplots', 'SGP', 'taxize'
+
+TEST_DEPENDS+=	R-car-[0-9]*:../../math/R-car
+TEST_DEPENDS+=	R-knitr-[0-9]*:../../print/R-knitr
+TEST_DEPENDS+=	R-rstudioapi-[0-9]*:../../math/R-rstudioapi
 
 CHECK_WRKREF_SKIP+=	lib/R/library/gtools/libs/gtools.so
 

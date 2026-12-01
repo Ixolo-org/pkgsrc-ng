@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.16 2026/06/29 11:28:41 adam Exp $
+
+BLAKE2s (wand-0.7.2.tar.gz) = 90b67789dd79222b95e3d9025bfefe1644d968008893f8545203df6049a16e0e
+SHA512 (wand-0.7.2.tar.gz) = d7d8e226eb83f8737464fd45dc5924c40a3fc9a15c0a9a3c42394cf5d8cddcea1b747ca9b226786829fb4774fc6dd4f33f0ac04d05a1109cc353c87b35d8d8a6
+Size (wand-0.7.2.tar.gz) = 11889993 bytes

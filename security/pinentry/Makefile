@@ -1,14 +1,19 @@
-# $NetBSD: Makefile,v 1.48 2015/09/30 19:56:42 wiz Exp $
+# $NetBSD: Makefile,v 1.58 2025/08/02 09:55:55 adam Exp $
 
-COMMENT=		Applications for entering PINs or Passphrases
+COMMENT=	Applications for entering PINs or Passphrases
 
+CONFIGURE_ARGS+=	--disable-pinentry-fltk
+CONFIGURE_ARGS+=	--disable-pinentry-gnome3
+CONFIGURE_ARGS+=	--disable-pinentry-gtk2
+CONFIGURE_ARGS+=	--disable-pinentry-qt
+CONFIGURE_ARGS+=	--disable-pinentry-qt5
+CONFIGURE_ARGS+=	--disable-pinentry-tqt
+CONFIGURE_ARGS+=	--enable-pinentry-emacs
 CONFIGURE_ARGS+=	--enable-pinentry-tty
-CONFIGURE_ARGS+=        --enable-pinentry-emacs
-CONFIGURE_ARGS+=        --disable-pinentry-qt4
-CONFIGURE_ARGS+=        --disable-pinentry-gnome3
-CONFIGURE_ARGS+=        --disable-pinentry-gtk2
 
-.include		"../../security/pinentry/Makefile.common"
+USE_CURSES=	wide
+
+.include "../../security/pinentry/Makefile.common"
 
 .if defined(PINENTRY_DEFAULT)
 post-install:

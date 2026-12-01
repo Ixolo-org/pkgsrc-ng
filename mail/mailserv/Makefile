@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.22 2016/07/09 06:38:30 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.29 2026/01/09 07:35:27 wiz Exp $
 
 DISTNAME=	mailserv
 PKGNAME=	${DISTNAME}-3.29
-PKGREVISION=	5
+PKGREVISION=	10
 CATEGORIES=	mail
-MASTER_SITES=	http://www.barelyfitz.com/projects/mailserv/
+#MASTER_SITES=	http://www.barelyfitz.com/projects/mailserv/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.barelyfitz.com/projects/mailserv/
+#HOMEPAGE=	http://www.barelyfitz.com/projects/mailserv/
 COMMENT=	WWW interface to several types of mailing list servers
 
 WRKSRC=		${WRKDIR}
@@ -18,11 +17,11 @@ USE_TOOLS+=	perl:run
 NO_BUILD=	YES
 
 PKG_SYSCONFSUBDIR=	mailserv
-EGDIR=		${PREFIX}/share/examples/mailserv
+EGDIR=			${PREFIX}/share/examples/mailserv
 CONF_FILES=
 .for cf in listproc listserv mail-list maiser majordomo-admin		\
 	majordomo-share majordomo mlp pmdf smartlist subscribe
-CONF_FILES+=	${EGDIR}/${cf}.cf ${PKG_SYSCONFDIR}/${cf}.cf
+CONF_FILES+=		${EGDIR}/${cf}.cf ${PKG_SYSCONFDIR}/${cf}.cf
 .endfor
 
 INSTALLATION_DIRS=	libexec/cgi-bin

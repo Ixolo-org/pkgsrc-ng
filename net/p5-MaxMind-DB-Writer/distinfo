@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2024/06/27 12:44:30 wen Exp $
+
+BLAKE2s (MaxMind-DB-Writer-0.300004.tar.gz) = 1d442194390f96a5aa8298e1e46afb932478c2ee11da011f33ff04a90ab1220b
+SHA512 (MaxMind-DB-Writer-0.300004.tar.gz) = e7d79115799ef47b365e205537094725784f84c6ff0fc05ab1e8bab9ebbf755b19a6311a1b372d833e803397dd5eb3ac3520fb92e95d91c8f4aa7869cad616a1
+Size (MaxMind-DB-Writer-0.300004.tar.gz) = 265723 bytes

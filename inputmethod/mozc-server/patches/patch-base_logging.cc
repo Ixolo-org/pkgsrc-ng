@@ -1,34 +1,17 @@
-$NetBSD: patch-base_logging.cc,v 1.4 2016/05/16 11:51:49 ryoon Exp $
+$NetBSD: patch-base_logging.cc,v 1.7 2024/02/10 01:17:27 ryoon Exp $
 
---- base/logging.cc.orig	2016-05-15 08:11:10.000000000 +0000
+--- base/logging.cc.orig	2023-10-26 12:00:50.000000000 +0000
 +++ base/logging.cc
-@@ -61,6 +61,10 @@
- #include "base/mutex.h"
- #include "base/singleton.h"
- 
-+#if defined(OS_NETBSD)
-+#include <lwp.h>
-+#endif
-+
- DEFINE_bool(colored_log, true, "Enables colored log messages on tty devices");
- DEFINE_bool(logtostderr,
-             false,
-@@ -102,7 +106,7 @@ string Logging::GetLogMessageHeader() {
-            "%4.4d-%2.2d-%2.2d %2.2d:%2.2d:%2.2d %u "
- #if defined(OS_NACL)
-            "%p",
--#elif defined(OS_LINUX)
-+#elif defined(OS_LINUX) || defined(OS_NETBSD)
-            "%lu",
- #elif defined(OS_MACOSX) && defined(__LP64__)
-            "%llu",
-@@ -129,6 +133,9 @@ string Logging::GetLogMessageHeader() {
-            ::getpid(),
-            // pthread_self() returns __nc_basic_thread_data*.
-            static_cast<void*>(pthread_self())
-+#elif defined(OS_NETBSD)
-+          ::getpid(),
-+          (unsigned long)_lwp_self()
- #else  // = OS_LINUX
-            ::getpid(),
-            // It returns unsigned long.
+@@ -114,10 +114,10 @@ std::string Logging::GetLogMessageHeader
+ #if defined(__wasm__)
+   return absl::StrCat(timestamp, ::getpid(), " ",
+                       static_cast<unsigned int>(pthread_self()));
+-#elif defined(__linux__)
++#elif defined(__linux__) || defined(__NetBSD__)
+   return absl::StrCat(timestamp, ::getpid(), " ",
+                       // It returns unsigned long.
+-                      pthread_self());
++                      (unsigned long)pthread_self());
+ #elif defined(__APPLE__)
+ #ifdef __LP64__
+   return absl::StrCat(timestamp, ::getpid(), " ",

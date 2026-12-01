@@ -1,51 +1,85 @@
-# $NetBSD: Makefile,v 1.37 2014/10/09 14:06:38 wiz Exp $
+# $NetBSD: Makefile,v 1.72 2026/01/07 08:47:45 wiz Exp $
 #
 
-.include "../../mail/ezmlm/Makefile.common"
-
 DISTNAME=		ezmlm-idx-${IDXVERSION}
-PKGREVISION=		2
-IDXVERSION=		0.444
-SITES.${DISTNAME}.tar.gz=	http://www.ezmlm.org/archive/${IDXVERSION}/
+PKGREVISION=		27
+CATEGORIES=		mail
+IDXVERSION=		7.2.2
+MASTER_SITES=		http://untroubled.org/ezmlm/archive/${IDXVERSION}/
 
 MAINTAINER=		schmonz@NetBSD.org
-HOMEPAGE=		http://www.ezmlm.org/
+HOMEPAGE=		https://untroubled.org/ezmlm/
 COMMENT=		Version of ezmlm with enhancements by third parties
 LICENSE=		gnu-gpl-v2
 
 CONFLICTS=		ezmlm-[0-9]*
 
-DISTFILES+=		${EZMLM_VERS}.tar.gz
-PLIST_SRC+=		PLIST.idx
+DEPENDS+=		qmail>=1.03:../../mail/qmail
 
-DJB_RESTRICTED=		no
-DJB_CONFIG_CMDS=	${ECHO} ${DESTDIR:Q} > conf-destdir
+PLIST_SRC=		${PKGDIR}/../../mail/ezmlm/PLIST ${PKGDIR}/PLIST
+PLIST_SRC+=		${WRKDIR}/PLIST.idxcf
+
+DJB_CONFIG_CMDS+=	${ECHO} ${DESTDIR:Q} > conf-destdir;		\
+			${ECHO} ${PREFIX:Q}/libexec/cgi-bin > conf-cgibin; \
+			${ECHO} ${EGDIR:Q} > conf-egdir;		\
+			${ECHO} ${PKG_SYSCONFDIR:Q} > conf-etc;		\
+			${ECHO} ${PREFIX:Q}/lib/ezmlm > conf-lib;
+
+LDFLAGS.Darwin+=	-Wl,-U,_FATAL -Wl,-U,_USAGE
+LDFLAGS.Linux+=		-Wl,--export-dynamic
+LDFLAGS.SunOS+=		-lsocket -lnsl
+LDFLAGS+=		${EXPORT_SYMBOLS_LDFLAGS}
+
+INSTALL_TARGET=		install
 
 PKG_SYSCONFSUBDIR=	ezmlm
-CFLAGS+=		-DPKG_SYSCONFDIR="\"${PKG_SYSCONFDIR}\""
-USE_TOOLS+=		patch
 
-EGDIR=			${PREFIX}/share/examples/ezmlm-idx
-CONF_FILES=		${EGDIR}/ezcgirc ${PKG_SYSCONFDIR}/ezcgirc
-CONF_FILES+=		${EGDIR}/ezmlmrc ${PKG_SYSCONFDIR}/ezmlmrc
+.include "cf-files.mk"
+.include "cf-dirs.mk"
 
-INSTALLATION_DIRS=	bin ${PKGMANDIR} ${PKGMANDIR}/man1 ${PKGMANDIR}/man5
-INSTALLATION_DIRS+=	share/examples/ezmlm-idx
+DOCDIR=			${PREFIX}/share/doc/${PKGBASE}
+EGDIR=			${PREFIX}/share/examples/${PKGBASE}
+.for file in ${EZMLM_CF_FILES}
+CONF_FILES+=		${EGDIR}/${file} ${PKG_SYSCONFDIR}/${file}
+.endfor
+.for dir in ${EZMLM_CF_DIRS}
+OWN_DIRS+=		${PKG_SYSCONFDIR}/${dir}
+.endfor
+
+SPECIAL_PERMS+=		${PREFIX}/libexec/cgi-bin/ezmlm-cgi ${REAL_ROOT_USER} ${REAL_ROOT_GROUP} 04755
+
+INSTALLATION_DIRS=	bin lib libexec/cgi-bin ${PKGMANDIR} ${PKGMANDIR}/man1 ${PKGMANDIR}/man5
+INSTALLATION_DIRS+=	share/doc/${PKGBASE} share/examples/${PKGBASE}
+
+.include "options.mk"
 
 post-extract:
-	${MV} ${WRKSRC}/* ${WRKDIR}/${EZMLM_VERS}
-	${RMDIR} ${WRKSRC}
-	${MV} ${WRKDIR}/${EZMLM_VERS} ${WRKSRC}
+	${GREP} -v '^#' < cf-files.mk | ${CUT} -f2 | ${SED} -e 's|^|share/examples/ezmlm-idx/|g' > ${WRKDIR}/PLIST.idxcf
 
-pre-patch:
-	cd ${WRKSRC}; ${PATCH} ${PATCH_DIST_ARGS} < idx.patch
+.include "../../mk/bsd.prefs.mk"
+
+post-build:
+.if ${OPSYS} == Darwin
+	cd ${WRKSRC} && for lib in *.so; do \
+	  install_name_tool -id ${PREFIX}/lib/ezmlm/$${lib} $${lib}; \
+	done
+.endif
+
+do-test:
+	cd ${WRKSRC} && ./ezmlm-test
+
+pre-install:
+	${INSTALL_DATA_DIR} ${DESTDIR}${PKG_SYSCONFDIR}
 
 post-install:
+	${INSTALL_DATA_DIR} ${DESTDIR}${DOCDIR}
+.for file in BLURB CHANGES FAQ INSTALL README README.mysql README.pgsql README.std THANKS TODO UPGRADE DOWNGRADE
+	${INSTALL_DATA} ${WRKSRC}/${file} ${DESTDIR}${DOCDIR}/${file}
+.endfor
 	${INSTALL_DATA_DIR} ${DESTDIR}${EGDIR}
-	${INSTALL_DATA} ${WRKSRC}/ezcgirc ${DESTDIR}${EGDIR}/ezcgirc
-	${INSTALL_DATA} ${WRKSRC}/ezmlmrc ${DESTDIR}${EGDIR}/ezmlmrc
-	${INSTALL_DATA} ${WRKSRC}/ezmlmglrc ${DESTDIR}${EGDIR}/ezmlmglrc
-	${INSTALL_DATA} ${WRKSRC}/ezmlmsubrc ${DESTDIR}${EGDIR}/ezmlmsubrc
+.for file in ezcgi.css ezcgirc ezmlmglrc ezmlmrc ezmlmsubrc
+	${INSTALL_DATA} ${WRKSRC}/${file} ${DESTDIR}${EGDIR}/${file}
+.endfor
 
 .include "../../mk/djbware.mk"
 .include "../../mk/bsd.pkg.mk"

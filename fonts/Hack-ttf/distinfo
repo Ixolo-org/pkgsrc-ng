@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2016/01/22 09:46:49 leot Exp $
+$NetBSD: distinfo,v 1.10 2021/10/26 10:27:00 nia Exp $
 
-SHA1 (Hack-v2_019-ttf.zip) = 39a6cd9e472960504d5e16a8d940a22e61ed5aae
-RMD160 (Hack-v2_019-ttf.zip) = 0aa4cdeb6ac4670265b8743a5d795926ef0b1cac
-SHA512 (Hack-v2_019-ttf.zip) = 313100eec98cdc927202ae74c3d16214e7e8c650a804a4807dfa8b285fd480b05dacb5ec743f55df8a1583068e1a4bd86d22dd968fe74ed63b4d822bc969e973
-Size (Hack-v2_019-ttf.zip) = 708399 bytes
+BLAKE2s (Hack-3.003.tar.gz) = 9473e8b5bfd1e9aebd96f851df57b1162be5f9f9da6c2b5fc427befe96d33f80
+SHA512 (Hack-3.003.tar.gz) = e3b8369efd3f0df88c5ef314009be0f08c500c2ad597587883b766ee63614b0736de403fa790faa72b20997e8bcb1650326d1cdb67e7f430d694a27aefed0165
+Size (Hack-3.003.tar.gz) = 3455727 bytes

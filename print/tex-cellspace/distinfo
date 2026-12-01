@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 01:01:55 agc Exp $
+$NetBSD: distinfo,v 1.8 2026/03/29 01:33:46 markd Exp $
 
-SHA1 (tex-cellspace-15878/cellspace.tar.xz) = b0666e59040779af42865c02385abbb94eaa6a7e
-RMD160 (tex-cellspace-15878/cellspace.tar.xz) = 9a24197e8270640fbe43da4d3828e0f03003e81a
-SHA512 (tex-cellspace-15878/cellspace.tar.xz) = 8ca530e23a6996516909d3ba25713750b97b5e102180ac014385766129f28ed44e0ae2b17e65bbb5ae7400c1920d6ad1fee82c3d11999d9c1d5b0e6d78bf7ea1
-Size (tex-cellspace-15878/cellspace.tar.xz) = 2304 bytes
+BLAKE2s (cellspace.r77682.tar.xz) = 2d5f655b436bd261d79ce8c7225313425499f09181cf44ff2141d4b096d8b1f8
+SHA512 (cellspace.r77682.tar.xz) = 6f929919e4b8bef26ef870e349e36c1f2cebff6f93a085ef2e4e4834e8fa386c78675f93b31cd529acab234c11ea60285ebeac96dd5ebea660267cc1973b4268
+Size (cellspace.r77682.tar.xz) = 2508 bytes

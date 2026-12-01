@@ -1,25 +1,24 @@
-# $NetBSD: Makefile,v 1.7 2016/08/28 15:48:37 wiz Exp $
+# $NetBSD: Makefile,v 1.17 2025/04/14 20:28:03 adam Exp $
 
-DISTNAME=	uwsgitop-0.8
+DISTNAME=	uwsgitop-0.12
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
 PKGREVISION=	1
 CATEGORIES=	python www
 MASTER_SITES=	${MASTER_SITE_PYPI:=u/uwsgitop/}
 
-MAINTAINER=	rodent@NetBSD.org
-HOMEPAGE=	http://projects.unbit.it/uwsgi/wiki/StatsServer
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://github.com/xrmx/uwsgitop
 COMMENT=	Command to interface with the uWSGI stats server
 LICENSE=	mit
 
-DEPENDS+=	${PYPKGPREFIX}-uwsgi-[0-9]*:../../www/py-uwsgi
-DEPENDS+=	${PYPKGPREFIX}-simplejson-[0-9]*:../../converters/py-simplejson
-DEPENDS+=	${PYPKGPREFIX}-curses-[0-9]*:../../devel/py-curses
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
 
 USE_LANGUAGES=	# none
 
 post-install:
-	${MV} ${DESTDIR}${PREFIX}/bin/uwsgitop \
-		${DESTDIR}${PREFIX}/bin/uwsgitop${PYVERSSUFFIX}
+	cd ${DESTDIR}${PREFIX}/bin && \
+	${MV} uwsgitop uwsgitop-${PYVERSSUFFIX} || ${TRUE}
 
-.include "../../lang/python/distutils.mk"
+.include "../../lang/python/batteries-included.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

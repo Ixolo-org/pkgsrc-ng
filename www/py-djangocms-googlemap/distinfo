@@ -1,6 +1,6 @@
-$NetBSD: distinfo,v 1.3 2016/03/06 14:31:58 adam Exp $
+$NetBSD: distinfo,v 1.10 2023/12/07 17:51:49 adam Exp $
 
-SHA1 (djangocms-googlemap-0.4.0.tar.gz) = 30be0ef5d599db8bae3e2b1d80a7a84e5452ed68
-RMD160 (djangocms-googlemap-0.4.0.tar.gz) = e51054632e26e799e97f49d32ec05a08367e5d5b
-SHA512 (djangocms-googlemap-0.4.0.tar.gz) = f1d3ce2929f221eb1b995f4265f25712c93985270f24ee0379da452b5d7b9965dde2f8858bdb2b8ac0ebb86b8ac7ef44123b3f271a4497ac686ce09e04f48a85
-Size (djangocms-googlemap-0.4.0.tar.gz) = 50222 bytes
+BLAKE2s (djangocms-googlemap-2.2.0.tar.gz) = 114ce436b44531a36aab25ba79525f7728033195c94aeae2aa3b1e6f158666e8
+SHA512 (djangocms-googlemap-2.2.0.tar.gz) = 7a78a1f1df8ecf34c670c9223828d2cdaac9e02a5c2f8863df35d78e9c6790b91c90e22173196d0aaff73dad88116add00e42e2d65bc6c9fcd1f8e550853a91b
+Size (djangocms-googlemap-2.2.0.tar.gz) = 47867 bytes
+SHA1 (patch-setup.py) = 5631118861ed2eccd89495932b45e591232a4330

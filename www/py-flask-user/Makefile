@@ -1,32 +1,31 @@
-# $NetBSD: Makefile,v 1.10 2016/06/08 17:43:47 wiz Exp $
+# $NetBSD: Makefile,v 1.31 2026/06/28 15:41:47 wiz Exp $
 
-DISTNAME=	Flask-User-0.6.1
-PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
+DISTNAME=	Flask-User-1.0.2.2
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME:tl}
 PKGREVISION=	3
-CATEGORIES=	python www
+CATEGORIES=	www python
 MASTER_SITES=	${MASTER_SITE_PYPI:=F/Flask-User/}
-DIST_SUBDIR=	${PKGBASE:tl:S/${PYPKGPREFIX}/py/1}
 
-MAINTAINER=	rodent@NetBSD.org
-HOMEPAGE=	http://github.com/lingthio/Flask-User
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://github.com/lingthio/Flask-User
 COMMENT=	Customizable user account management for Flask
 LICENSE=	2-clause-bsd
 
-DEPENDS+=	${PYPKGPREFIX}-passlib-[0-9]*:../../security/py-passlib
-DEPENDS+=	${PYPKGPREFIX}-py-bcrypt-[0-9]*:../../security/py-py-bcrypt
-DEPENDS+=	${PYPKGPREFIX}-crypto-[0-9]*:../../security/py-crypto
-DEPENDS+=	${PYPKGPREFIX}-flask-[0-9]*:../../www/py-flask
-DEPENDS+=	${PYPKGPREFIX}-flask-babel-[0-9]*:../../www/py-flask-babel
-DEPENDS+=	${PYPKGPREFIX}-flask-login-[0-9]*:../../www/py-flask-login
-DEPENDS+=	${PYPKGPREFIX}-flask-mail-[0-9]*:../../www/py-flask-mail
-DEPENDS+=	${PYPKGPREFIX}-flask-sqlalchemy-[0-9]*:../../www/py-flask-sqlalchemy
-DEPENDS+=	${PYPKGPREFIX}-flask-wtf-[0-9]*:../../www/py-flask-wtf
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+DEPENDS+=	${PYPKGPREFIX}-flask>=0.9:../../www/py-flask
+DEPENDS+=	${PYPKGPREFIX}-flask-login>=0.2:../../www/py-flask-login
+DEPENDS+=	${PYPKGPREFIX}-flask-mail>=0.9:../../www/py-flask-mail
+DEPENDS+=	${PYPKGPREFIX}-flask-sqlalchemy>=1.0:../../www/py-flask-sqlalchemy
+DEPENDS+=	${PYPKGPREFIX}-flask-wtf>=0.9:../../www/py-flask-wtf
+DEPENDS+=	${PYPKGPREFIX}-passlib>=1.7:../../security/py-passlib
 
-USE_PKGLOCALEDIR=	yes
-USE_LANGUAGES=		# none
+USE_LANGUAGES=	# none
 
-post-install:
-	${CHMOD} -x ${DESTDIR}${PREFIX}/${PYSITELIB}/flask_user/translations/zh/LC_MESSAGES/flask_user.mo
+WHEEL_NAME=	${DISTNAME:tl:S/-/_/}
 
-.include "../../lang/python/egg.mk"
+PYTHON_VERSIONS_INCOMPATIBLE=	310 311
+
+PYTHON_VERSIONED_DEPENDENCIES+=	bcrypt cryptography
+.include "../../lang/python/versioned_dependencies.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

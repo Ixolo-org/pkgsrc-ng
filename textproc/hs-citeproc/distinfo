@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.8 2025/07/19 20:46:30 wiz Exp $
+
+BLAKE2s (citeproc-0.9.0.1.tar.gz) = 1fc26a719069562d4f1280f1e1bff7204874507a6e2633b26625cc9bcc8de0b4
+SHA512 (citeproc-0.9.0.1.tar.gz) = 164522db1ff38be625b6a2eae274bfb68144e0cb218d87de28a15a7d10799380b36cdf199a1250603e0caf5559d13191a8fbeb3ee801f6bbe67f5f256e56c696
+Size (citeproc-0.9.0.1.tar.gz) = 550644 bytes

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2025/10/26 12:15:39 ryoon Exp $
+
+BLAKE2s (sentencepiece-0.2.1.tar.gz) = 631cf3f28780914a877abd233e750858d5ac5974a237c3775c88dfffafafe142
+SHA512 (sentencepiece-0.2.1.tar.gz) = 012850b63b2323e16acc5dacc0a494ad3f6375425ee86274f0946032e47c088a3b307758b99d752fcf54acf76c82d7d13d0c14bbf07aa9b612c4f1fbd30cf1cf
+Size (sentencepiece-0.2.1.tar.gz) = 13485527 bytes

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2023/10/31 03:20:47 pho Exp $
+
+BLAKE2s (vector-instances-3.4.2.tar.gz) = 31f5cb8ea7e99a452bace59e7c3fbb2b53979e3756ddb44ce7088f1a2a7043f4
+SHA512 (vector-instances-3.4.2.tar.gz) = 120351ae58dba4161160a20b04696fc72dbdfde9c114fb3e5a232795e297ed13beef0822f4d10012bfd61a3890f43cc28a6a4f60cba5bc57117e5cfc4cd301f9
+Size (vector-instances-3.4.2.tar.gz) = 4042 bytes

@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.23 2016/08/03 10:22:20 adam Exp $
-#
+# $NetBSD: Makefile,v 1.59 2026/09/02 19:05:05 wiz Exp $
 
-DISTNAME=	libDesktop-0.2.1
-PKGNAME=	deforaos-libdesktop-0.2.1
-PKGREVISION=	2
+DISTNAME=	libDesktop-0.4.1
+PKGNAME=	deforaos-libdesktop-0.4.1
+PKGREVISION=	18
 CATEGORIES=	x11
-MASTER_SITES=	http://www.defora.org/os/download/download/4394/
+MASTER_SITES=	https://ftp.defora.org/pub/DeforaOS/Apps/Desktop/src/libDesktop/
 
 MAINTAINER=	khorben@defora.org
-HOMEPAGE=	http://www.defora.org/
+HOMEPAGE=	https://www.defora.org/
 COMMENT=	DeforaOS desktop library
 
 LICENSE=	2-clause-bsd
@@ -32,8 +31,9 @@ post-install:
 	${RMDIR} ${DESTDIR}${PREFIX}/share/man
 .endif
 
+.include "../../devel/deforaos-configure/deforaos-configure.mk"
 .include "../../devel/deforaos-libsystem/buildlink3.mk"
-BUILDLINK_API_DEPENDS.gtk-doc+=	gtk-doc>=1.20
-.include "../../x11/gtk2/buildlink3.mk"
+BUILDLINK_API_DEPENDS.gtk-doc+=	gtk-doc>=1.32nb9
+.include "../../x11/gtk3/buildlink3.mk"
 .include "../../textproc/gtk-doc/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

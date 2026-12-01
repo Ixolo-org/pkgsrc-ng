@@ -1,21 +1,45 @@
-# $NetBSD: Makefile,v 1.33 2016/03/05 11:27:51 jperkin Exp $
+# $NetBSD: Makefile,v 1.130 2026/09/06 11:03:02 markd Exp $
 
-DISTNAME=	marble-${_KDE_VERSION}
-PKGREVISION=	3
+DISTNAME=	marble-${KAPPSVER}
 CATEGORIES=	misc
+
+HOMEPAGE=	https://marble.kde.org/
 COMMENT=	KDE desktop globe
+LICENSE=	gnu-lgpl-v2 AND gnu-gpl-v3 AND gnu-fdl-v1.2
 
-# .../src/apps/marble-kde/marble_part.cpp:106:10: fatal error: 'settings.h' file not found
-MAKE_JOBS_SAFE=no
+.include "../../meta-pkgs/kde/applications.mk"
 
-.include "../../meta-pkgs/kde4/Makefile.kde4"
+TOOL_DEPENDS+=	kf6-kdoctools>=5.19.0:../../devel/kf6-kdoctools
 
-CMAKE_ARGS+=	-DWITH_libgps:BOOL=OFF
+USE_TOOLS+=	msgmerge perl pkg-config
 
-.include "../../meta-pkgs/kde4/kde4.mk"
+CMAKE_CONFIGURE_ARGS+=	-DQT_PLUGINS_DIR=${QTDIR}/plugins
+CMAKE_CONFIGURE_ARGS+=	-DMARBLE_PRI_INSTALL_USE_QT_SYS_PATHS=TRUE
 
+SUBST_CLASSES+=		fix-moc
+SUBST_STAGE.fix-moc=	post-configure
+SUBST_MESSAGE.fix-moc=	Cleaning up MOC includes
+SUBST_FILES.fix-moc=	_KDE_build/src/apps/*/CMakeFiles/*_autogen.dir/AutogenInfo.json
+SUBST_NOOP_OK.fix-moc=	yes
+SUBST_SED.fix-moc=	-e 's;"${PREFIX}/include",;;g'
+
+.include "../../devel/kf6-kconfig/buildlink3.mk"
+.include "../../devel/kf6-kcoreaddons/buildlink3.mk"
+.include "../../devel/kf6-kcrash/buildlink3.mk"
+.include "../../devel/kf6-ki18n/buildlink3.mk"
+.include "../../devel/kf6-kparts/buildlink3.mk"
+.include "../../devel/kf6-krunner/buildlink3.mk"
+.include "../../devel/protobuf/buildlink3.mk"
+.include "../../devel/qt6-qt5compat/buildlink3.mk"
+.include "../../geography/gpsd/buildlink3.mk"
+.include "../../geography/qt6-qtpositioning/buildlink3.mk"
+.include "../../geography/shapelib/buildlink3.mk"
+.include "../../net/kf6-knewstuff/buildlink3.mk"
+.include "../../multimedia/phonon-qt6/buildlink3.mk"
 .include "../../graphics/hicolor-icon-theme/buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
-.include "../../x11/kdelibs4/buildlink3.mk"
-
+.include "../../www/qt6-qtwebengine/buildlink3.mk"
+.include "../../x11/plasma6-libplasma/buildlink3.mk"
+.include "../../x11/qt6-qtbase/buildlink3.mk"
+.include "../../x11/qt6-qtserialport/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

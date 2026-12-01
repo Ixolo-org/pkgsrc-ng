@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/04 01:02:31 agc Exp $
+$NetBSD: distinfo,v 1.12 2025/05/11 00:38:17 markd Exp $
 
-SHA1 (tex-multirow-17256.2010/multirow.doc.tar.xz) = ad8b54332d663d55c2f5f4d9ad0c8d33b22c570f
-RMD160 (tex-multirow-17256.2010/multirow.doc.tar.xz) = 9d362ef4404e6bde9792115a0c66b52471b5117b
-SHA512 (tex-multirow-17256.2010/multirow.doc.tar.xz) = e0ae6f4e62e21f183a1ed530a4be50c7525f7dee3d6c8d7f1c5df5601211d745e1a8dcdac2814a8c83ea0fc691fcb8e4f2b8fd77da148b5a150767d4c02daff9
-Size (tex-multirow-17256.2010/multirow.doc.tar.xz) = 284636 bytes
+BLAKE2s (multirow.doc.r72833.tar.xz) = c675e689e0e5bb1a25ccfddb34eaf8e440dda427a93dc2ef72d8ae27f2169c89
+SHA512 (multirow.doc.r72833.tar.xz) = f3435790c6eea975dd01114f66afbcbe99774ab40f5f772fdf47e5224f527ea338823f6e3ffd42d73abc01378b91e6d8e40467feb538f49f0311b7f1d307dc3c
+Size (multirow.doc.r72833.tar.xz) = 619420 bytes

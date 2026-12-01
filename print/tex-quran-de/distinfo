@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2025/05/10 23:05:00 markd Exp $
+
+BLAKE2s (quran-de.r74874.tar.xz) = 24379de5d5a762690804a2ef598ecde3f5f8213f9b9cd623016e210d05c362c9
+SHA512 (quran-de.r74874.tar.xz) = b274c5eca847691acb95556f6144b2a960343d9cd871fc44f8e89b74acb5caf9749587751de174fb47cdd7065f678387ef6c755c266eaf1fe3756765a8431853
+Size (quran-de.r74874.tar.xz) = 619316 bytes

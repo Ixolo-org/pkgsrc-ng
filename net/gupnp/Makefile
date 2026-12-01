@@ -1,32 +1,36 @@
-# $NetBSD: Makefile,v 1.46 2016/05/03 11:40:06 prlw1 Exp $
+# $NetBSD: Makefile,v 1.106 2026/09/02 19:03:56 wiz Exp $
 
-DISTNAME=	gupnp-0.20.13
-PKGREVISION=	6
+DISTNAME=	gupnp-1.6.10
+PKGREVISION=	1
 CATEGORIES=	net
-MASTER_SITES=	${MASTER_SITE_GNOME:=sources/gupnp/0.20/}
+MASTER_SITES=	${MASTER_SITE_GNOME:=sources/gupnp/${PKGVERSION_NOREV:R}/}
 EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.gupnp.org/
+HOMEPAGE=	https://wiki.gnome.org/Projects/GUPnP
 COMMENT=	Framework for UPnP devices
 LICENSE=	gnu-lgpl-v2
 
-GNU_CONFIGURE=	yes
-USE_LIBTOOL=	yes
-USE_TOOLS+=	gmake pkg-config
+TOOL_DEPENDS+=	glib2-introspection-[0-9]*:../../devel/glib2-introspection
+TOOL_DEPENDS+=	libxslt-[0-9]*:../../textproc/libxslt
+TOOL_DEPENDS+=	docbook-xsl-[0-9]*:../../textproc/docbook-xsl
 
-PKGCONFIG_OVERRIDE+=	gupnp-1.0.pc.in
+USE_TOOLS+=	pkg-config
+
+LDFLAGS.SunOS+=	-lsocket
+
 REPLACE_PYTHON=	tools/gupnp-binding-tool
 
-TEST_TARGET=	check
-#CFLAGS=-O0 -g
-#CONFIGURE_ARGS+=	CFLAGS=${CFLAGS:Q}
-#CONFIGURE_ARGS+=	--disable-shared
-#CONFIGURE_ARGS+=	--enable-static
+PKGCONFIG_OVERRIDE+=		output/meson-private/gupnp-1.6.pc
+PKGCONFIG_OVERRIDE_STAGE=	pre-install
+
+TEST_ENV+=	LD_LIBRARY_PATH=${WRKSRC}/output/libgupnp
+# for Darwin
+TEST_ENV+=	DYLD_LIBRARY_PATH=${WRKSRC}/output/libgupnp
 
 .include "../../mk/bsd.prefs.mk"
 
-.if !empty(OPSYS:M*BSD) || ${OPSYS} == "DragonFly" || ${OPSYS} == "Darwin"
+.if ${OPSYS:M*BSD} || ${OPSYS} == "DragonFly" || ${OPSYS} == "Darwin"
 pre-configure:
 	cp ${FILESDIR}/uuid.pc ${BUILDLINK_DIR}/lib/pkgconfig/
 .else
@@ -34,12 +38,15 @@ pre-configure:
 .endif
 
 .include "../../archivers/xz/buildlink3.mk"
-BUILDLINK_API_DEPENDS.glib2+=	glib2>=2.39.90
+BUILDLINK_API_DEPENDS.glib2+=	glib2>=2.58.0
 .include "../../devel/glib2/buildlink3.mk"
 .include "../../devel/gobject-introspection/buildlink3.mk"
+.include "../../devel/meson/build.mk"
+.include "../../devel/py-gi-docgen/buildlink3.mk"
 .include "../../lang/python/application.mk"
-BUILDLINK_API_DEPENDS.libsoup+=	libsoup>=2.48.0
-.include "../../net/libsoup/buildlink3.mk"
+.include "../../lang/vala/buildlink3.mk"
+.include "../../net/libsoup3/buildlink3.mk"
+BUILDLINK_API_DEPENDS.gssdp+=	gssdp>=1.6.5
 .include "../../net/gssdp/buildlink3.mk"
 .include "../../textproc/libxml2/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

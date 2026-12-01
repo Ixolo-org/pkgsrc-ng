@@ -1,10 +1,15 @@
-@comment $NetBSD: PLIST,v 1.4 2012/12/15 00:53:26 pettai Exp $
+@comment $NetBSD: PLIST,v 1.7 2026/06/03 15:49:06 adam Exp $
 bin/ATR_analysis
 bin/gscriptor
 bin/pcsc_scan
 bin/scriptor
 man/man1/ATR_analysis.1p
-man/man1/gscriptor.1p
+man/man1/gscriptor.1
 man/man1/pcsc_scan.1
-man/man1/scriptor.1p
+man/man1/scriptor.1
+share/applications/gscriptor.desktop
+share/locale/fr/LC_MESSAGES/pcsc-tools.mo
+share/locale/ka/LC_MESSAGES/pcsc-tools.mo
+share/locale/ru/LC_MESSAGES/pcsc-tools.mo
+share/pcsc/gscriptor.png
 share/pcsc/smartcard_list.txt

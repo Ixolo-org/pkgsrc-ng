@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/04 01:01:51 agc Exp $
+$NetBSD: distinfo,v 1.23 2026/03/29 00:06:56 markd Exp $
 
-SHA1 (tex-beamer-36461/beamer.tar.xz) = eab79df33273e04b9c7981bd948fdf3199a52e6b
-RMD160 (tex-beamer-36461/beamer.tar.xz) = 5a1f8408a327b58a56c9f5db897af6454bc15263
-SHA512 (tex-beamer-36461/beamer.tar.xz) = bae64e5ffcffefc43a84f975b81457005af80f804ea5130703aa578d5a16e0e2f99c328d270e88aabd62fd44f2dbab5276d8ae8eb03a923aa9f30da3019b0fde
-Size (tex-beamer-36461/beamer.tar.xz) = 187920 bytes
+BLAKE2s (beamer.r78101.tar.xz) = 36d499f5faea3fc568648537176efce4fdc2b84229dc49c60ac79921215f7c22
+SHA512 (beamer.r78101.tar.xz) = 2964428bc4cce3e2497767ee00b9d74a7bb930d09cde4324d51294a16dfa5a5dbe3633f2652ad1f96a018b72440532817b4d4278de57e69980820d436c9951f6
+Size (beamer.r78101.tar.xz) = 168520 bytes

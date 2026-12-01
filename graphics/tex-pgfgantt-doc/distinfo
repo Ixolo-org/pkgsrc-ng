@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2016/04/23 22:32:02 markd Exp $
+$NetBSD: distinfo,v 1.5 2025/05/08 09:31:42 markd Exp $
 
-SHA1 (tex-pgfgantt-31037/pgfgantt.doc.tar.xz) = 3545120372c68a17db32813bea4ee1fa0d2f40de
-RMD160 (tex-pgfgantt-31037/pgfgantt.doc.tar.xz) = 46b132c9180ac6f3ae21b2a7805ec64a752cee93
-SHA512 (tex-pgfgantt-31037/pgfgantt.doc.tar.xz) = 21c5b6306bb91f837cfd8dbdf1161ca436b57ccf415f236a1ee1aa27482600c968fe86f9bc765a35c60fadc630896432d66e5cea52bccf9bebab88f3b7c93a7b
-Size (tex-pgfgantt-31037/pgfgantt.doc.tar.xz) = 901696 bytes
+BLAKE2s (pgfgantt.doc.r71565.tar.xz) = a987932b6ec04fc016f56cd794a405ab407c046f072d4912189ab25be2e186cf
+SHA512 (pgfgantt.doc.r71565.tar.xz) = f7dd16feb454872f7ab76f036d13249f013887c4813a25d5226e6f41da0305cad28211b0f9895c4469bd5794a5d1db97275d626496f0329df3d0957bdb03014b
+Size (pgfgantt.doc.r71565.tar.xz) = 559648 bytes

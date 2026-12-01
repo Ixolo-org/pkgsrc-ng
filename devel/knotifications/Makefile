@@ -1,21 +1,25 @@
-# $NetBSD: Makefile,v 1.3 2016/08/21 21:17:58 markd Exp $
+# $NetBSD: Makefile,v 1.91 2026/09/02 19:01:33 wiz Exp $
 
 DISTNAME=	knotifications-${KF5VER}
+PKGREVISION=	16
 CATEGORIES=	devel
 
 HOMEPAGE=	https://community.kde.org/Frameworks
 COMMENT=	Abstraction for system notifications
 LICENSE=	gnu-lgpl-v2.1 AND modified-bsd
 
-.include "../../meta-pkgs/kf5/Makefile.common"
+.include "../../meta-pkgs/kde/kf5.mk"
 
+.include "../../audio/libcanberra/buildlink3.mk"
 .include "../../devel/kconfig/buildlink3.mk"
 .include "../../devel/kcoreaddons/buildlink3.mk"
 .include "../../devel/libdbusmenu-qt5/buildlink3.mk"
 .include "../../multimedia/phonon-qt5/buildlink3.mk"
 .include "../../textproc/kcodecs/buildlink3.mk"
 .include "../../x11/kwindowsystem/buildlink3.mk"
+.include "../../x11/libXtst/buildlink3.mk"
 .include "../../x11/qt5-qtbase/buildlink3.mk"
+.include "../../x11/qt5-qtspeech/buildlink3.mk"
 BUILDLINK_DEPMETHOD.qt5-qttools= build
 .include "../../x11/qt5-qttools/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

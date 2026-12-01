@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.35 2016/05/22 17:33:56 wiz Exp $
+$NetBSD: distinfo,v 1.41 2024/11/24 09:19:21 wiz Exp $
 
-SHA1 (MailTools-2.18.tar.gz) = 60eaafddc8c8a435a510e0b64451816931cba44c
-RMD160 (MailTools-2.18.tar.gz) = 20a1622f4809be13f94fb46f4751837480af2daf
-SHA512 (MailTools-2.18.tar.gz) = 2bd3f16bedf38c067f5fb7e719d0750ff96a8893e60abbc50568e0bc135a0acb4a8f6a18474e6884ab5b916d4959dbe4ba6a5b271e446bd68073b91dbc1ca7c2
-Size (MailTools-2.18.tar.gz) = 55263 bytes
+BLAKE2s (MailTools-2.22.tar.gz) = 97e7294439c74b195b07e4280b475af67528f8d7e205104a20279f746fea4e72
+SHA512 (MailTools-2.22.tar.gz) = 5bab5af263cbbf1483ebb210086d101ac1d4517dcb30aaba8124a2cc71e3667c32ca19fc2bc169cd646af1a6bb4f7afee84535d1a93668658e1d74f4dc70c3e0
+Size (MailTools-2.22.tar.gz) = 58647 bytes

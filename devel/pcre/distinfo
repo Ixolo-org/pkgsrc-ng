@@ -1,9 +1,8 @@
-$NetBSD: distinfo,v 1.61 2016/06/19 20:40:48 wiz Exp $
+$NetBSD: distinfo,v 1.71 2021/10/26 10:18:00 nia Exp $
 
-SHA1 (pcre-8.39.tar.bz2) = 5e38289fd1b4ef3e8426f31a01e34b6924d80b90
-RMD160 (pcre-8.39.tar.bz2) = bd3353494b85f184ebe3ba0de55584c3b9e74658
-SHA512 (pcre-8.39.tar.bz2) = 8b0f14ae5947c4b2d74876a795b04e532fd71c2479a64dbe0ed817e7c7894ea3cae533413de8c17322d305cb7f4e275d72b43e4e828eaca77dc4bcaf04529cf6
-Size (pcre-8.39.tar.bz2) = 1560758 bytes
+BLAKE2s (pcre-8.45.tar.bz2) = 8850c166504d53e29dc2663249379eec86add96c222274ad1e91fc395e7166dc
+SHA512 (pcre-8.45.tar.bz2) = 91bff52eed4a2dfc3f3bfdc9c672b88e7e2ffcf3c4b121540af8a4ae8c1ce05178430aa6b8000658b9bb7b4252239357250890e20ceb84b79cdfcde05154061a
+Size (pcre-8.45.tar.bz2) = 1578809 bytes
 SHA1 (patch-aa) = ed20cfb5ca7b1e620e368c8e41a7f691d6f93282
-SHA1 (patch-ab) = 0b8fbde09c27e2716e5bfa32abce8ee4a79fb7fb
+SHA1 (patch-ab) = f30278edf1a7dd108400e30086fbc91da835e213
 SHA1 (patch-doc_pcredemo.3) = 90f9b3a021f58973149d839735d40c5e2e245912

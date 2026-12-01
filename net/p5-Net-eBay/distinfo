@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/11/04 00:35:24 agc Exp $
+$NetBSD: distinfo,v 1.10 2024/07/08 14:12:27 wen Exp $
 
-SHA1 (Net-eBay-0.55.tar.gz) = 43af6a9999ff48435637d714dc5491c2a5d86c56
-RMD160 (Net-eBay-0.55.tar.gz) = 5b295c071ab42f3923857ac05e675cec502cf22e
-SHA512 (Net-eBay-0.55.tar.gz) = ebad622b517dea7d5f4ebd6c4f383e1c230af8653de3226deb4d681a384acd81c7c0d6cff6ec5b2c27521fe56b7b81ba3bb4fe804d50f63ba43d8682557ebebb
-Size (Net-eBay-0.55.tar.gz) = 22603 bytes
+BLAKE2s (Net-eBay-0.62.tar.gz) = f0aeed4117a2bf19ff338df5a584fef5ebecf0a9db8906e5222ef50713293167
+SHA512 (Net-eBay-0.62.tar.gz) = b382641be6823a95aefb0a02490fecee807fede51e93310fb105582ea35e20d5a5a16d76ceffef9687f62c29eab514d8a16d862898bf29e112eba15f4d6b5fd4
+Size (Net-eBay-0.62.tar.gz) = 26719 bytes

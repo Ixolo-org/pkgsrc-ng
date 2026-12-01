@@ -1,7 +1,9 @@
-$NetBSD: distinfo,v 1.28 2016/06/19 10:43:34 wiedi Exp $
+$NetBSD: distinfo,v 1.89 2026/08/01 22:05:31 schwarz Exp $
 
-SHA1 (nano-2.6.0.tar.gz) = 21a4658cacbf80bd04cbcb0241f426a782c0033b
-RMD160 (nano-2.6.0.tar.gz) = 4fd6a152e1e66f222b7c3434947d55b41711d64f
-SHA512 (nano-2.6.0.tar.gz) = c9bbc3c0c2020248ed1bbf62793c14abdf4786b38f22cf8f73c6b697bab9e95e293a83b27b9f52289a6b658816f442dff1504d3bdbfea094927f335037bdc384
-Size (nano-2.6.0.tar.gz) = 1960801 bytes
-SHA1 (patch-configure) = 3a63b02a39000d5a15087739648b82e999d14f56
+BLAKE2s (nano-9.2.tar.xz) = ac2b809789f8479105d7ee62e309f795a9c3a1e827d8413fbbcdeb40fa669ba2
+SHA512 (nano-9.2.tar.xz) = 944156519cf981b08df46c248c323ba41eb2063ed804d070d7ee8639cbbe6bf68c038c8f0c094ef28e3a8e569ce321f4494617066c69c7585af41617b08e6dbe
+Size (nano-9.2.tar.xz) = 1760684 bytes
+SHA1 (patch-configure) = 42a773dd8a7942a9066086aa8577bfd6f34405e4
+SHA1 (patch-doc_nano.1) = 2a59300e85b2f7a9449319e208504b1b23aa9021
+SHA1 (patch-doc_nanorc.5) = a41c55008f91b0f580d2c9c12bcb1d472cc5d023
+SHA1 (patch-src_winio.c) = 36cb04d38d32147314d971338052a1aedbfa8103

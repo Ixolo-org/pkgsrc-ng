@@ -1,10 +1,11 @@
-# $NetBSD: Makefile,v 1.2 2015/04/25 07:58:45 markd Exp $
+# $NetBSD: Makefile,v 1.5 2022/04/08 23:30:06 markd Exp $
 
 DISTNAME=	ipaex
-PKGNAME=	tex-${DISTNAME}-2014
-TEXLIVE_REV=	35583
+PKGNAME=	tex-${DISTNAME}-2021
+TEXLIVE_REV=	61719
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://ctan.org/pkg/ipaex
 COMMENT=	IPA and IPAex fonts for Kana and Kanji
 LICENSE=	ipafont
 

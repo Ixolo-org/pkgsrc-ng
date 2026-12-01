@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2016/08/31 06:11:25 wiz Exp $
+$NetBSD: distinfo,v 1.38 2026/09/07 05:15:17 adam Exp $
 
-SHA1 (pkgconf-1.0.1.tar.gz) = 784b131102b4a0a344e9532656c1f5c4789c6ea8
-RMD160 (pkgconf-1.0.1.tar.gz) = a7f0e3479a52efa111d33351347612b1ab3292d3
-SHA512 (pkgconf-1.0.1.tar.gz) = b379ed366327eb4de3a7ed732be58a3757fdcd231637f0fbc2f9b762fda08173244d05fd853d683cfa6bdad90f1d8ee663b3eae9aee024456ef46e8a021e7122
-Size (pkgconf-1.0.1.tar.gz) = 362653 bytes
+BLAKE2s (pkgconf-3.0.7.tar.gz) = 74902624ce7ee0c5f8c282c9927db56c927b6a8ca6a74eb779fbea4c0ef41ab2
+SHA512 (pkgconf-3.0.7.tar.gz) = 5e87e26530e479b48ce1557b80b132e87d527a803617ef51c7585788e58e170bfb6c86972d198f602e60614c396ef6f7aa340af43120c77a2a014b89145468cb
+Size (pkgconf-3.0.7.tar.gz) = 627077 bytes

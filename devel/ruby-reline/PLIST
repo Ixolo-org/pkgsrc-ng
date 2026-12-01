@@ -1,0 +1,27 @@
+@comment $NetBSD: PLIST,v 1.2 2024/12/09 14:09:11 taca Exp $
+${GEM_HOME}/cache/${GEM_NAME}.gem
+${GEM_LIBDIR}/BSDL
+${GEM_LIBDIR}/COPYING
+${GEM_LIBDIR}/README.md
+${GEM_LIBDIR}/lib/reline.rb
+${GEM_LIBDIR}/lib/reline/config.rb
+${GEM_LIBDIR}/lib/reline/face.rb
+${GEM_LIBDIR}/lib/reline/history.rb
+${GEM_LIBDIR}/lib/reline/io.rb
+${GEM_LIBDIR}/lib/reline/io/ansi.rb
+${GEM_LIBDIR}/lib/reline/io/dumb.rb
+${GEM_LIBDIR}/lib/reline/io/windows.rb
+${GEM_LIBDIR}/lib/reline/key_actor.rb
+${GEM_LIBDIR}/lib/reline/key_actor/base.rb
+${GEM_LIBDIR}/lib/reline/key_actor/composite.rb
+${GEM_LIBDIR}/lib/reline/key_actor/emacs.rb
+${GEM_LIBDIR}/lib/reline/key_actor/vi_command.rb
+${GEM_LIBDIR}/lib/reline/key_actor/vi_insert.rb
+${GEM_LIBDIR}/lib/reline/key_stroke.rb
+${GEM_LIBDIR}/lib/reline/kill_ring.rb
+${GEM_LIBDIR}/lib/reline/line_editor.rb
+${GEM_LIBDIR}/lib/reline/unicode.rb
+${GEM_LIBDIR}/lib/reline/unicode/east_asian_width.rb
+${GEM_LIBDIR}/lib/reline/version.rb
+${GEM_LIBDIR}/license_of_rb-readline
+${GEM_HOME}/specifications/${GEM_NAME}.gemspec

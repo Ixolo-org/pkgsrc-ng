@@ -1,19 +1,20 @@
-# $NetBSD: Makefile,v 1.31 2016/07/09 06:38:55 wiz Exp $
+# $NetBSD: Makefile,v 1.44 2026/08/17 21:11:16 tnn Exp $
 
 DISTNAME=	mhash-0.9.9
-PKGREVISION=	8
+PKGREVISION=	15
 CATEGORIES=	security devel
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=mhash/}
 EXTRACT_SUFX=	.tar.bz2
 
 PATCHFILES+=	mhash-freebsd-patches-20081108.diff.gz
 PATCH_SITES=	${MASTER_SITE_LOCAL}
+PATCH_DIST_STRIP=	-p0
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://mhash.sourceforge.net/
+HOMEPAGE=	https://mhash.sourceforge.net/
 COMMENT=	Hash algorithms library
 
-USE_TOOLS+=		gmake perl autoconf
+USE_TOOLS+=		gmake perl autoconf269
 USE_LIBTOOL=		yes
 GNU_CONFIGURE=		yes
 
@@ -25,7 +26,7 @@ POLLUTING_SYMS=		MD4Final MD4Init MD4Transform MD4Update \
 SUBST_CLASSES+=		ns
 SUBST_STAGE.ns=		pre-configure
 SUBST_MESSAGE.ns=	Prefixing symbols to avoid libc namespace pollution
-SUBST_FILES.ns=		lib/*.c lib/*.h src/*.c src/*.h
+SUBST_FILES.ns=		lib/*.c lib/*.h
 .for sym in ${POLLUTING_SYMS}
 SUBST_SED.ns+=		-e 's,\(${sym}\),mhash_\1,g'
 .endfor

@@ -1,14 +1,16 @@
-# $NetBSD: Makefile,v 1.30 2016/07/09 13:04:03 wiz Exp $
+# $NetBSD: Makefile,v 1.69 2026/09/02 19:04:16 wiz Exp $
 
+CONFIGURE_ENV+=		INKSCAPE=/bin/false
 CONFIGURE_ARGS+=	--disable-python
 CONFIGURE_ARGS+=	--disable-php5
+CONFIGURE_ARGS+=	--disable-php7
 CONFIGURE_ARGS+=	--disable-perl
-
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # not yet ported as of 2.4.1
-PYTHON_FOR_BUILD_ONLY=	yes
+CONFIGURE_ARGS+=	--enable-gtk-doc
 
 EXTRACT_USING=		bsdtar
 
-#PKGREVISION= 1
-PKGREVISION= 1
+BUILDLINK_API_DEPENDS.gtk-doc+=	gtk-doc>=1.32nb9
+PKGREVISION= 3
+.include "../../textproc/gtk-doc/buildlink3.mk"
 .include "../../security/lasso/Makefile.common"
+.include "../../mk/bsd.pkg.mk"

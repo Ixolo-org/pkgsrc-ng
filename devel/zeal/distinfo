@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2024/11/13 12:43:14 wiz Exp $
+
+BLAKE2s (zeal-0.7.2.tar.gz) = dd7ab4a895a1ecc5dd85880f4fd79a03ae65129379a85be3c318666b22501128
+SHA512 (zeal-0.7.2.tar.gz) = 46a0a15a5dd8f1ee18c6b02f2b9c6fbc7cc2f2ddc24d668932d6cbd4bab39228c1f49b58cb6838ba37e92e5fa8f8ab353f5f2ac7083007843940ad075be71919
+Size (zeal-0.7.2.tar.gz) = 1200503 bytes

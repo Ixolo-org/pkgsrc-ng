@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.10 2016/08/21 21:23:15 markd Exp $
+$NetBSD: distinfo,v 1.28 2024/06/07 23:55:46 markd Exp $
 
-SHA1 (kwallet-5.25.0.tar.xz) = a2fd539438bb815ac2908ca4ce2aebb151567ce2
-RMD160 (kwallet-5.25.0.tar.xz) = 1774a1921deab705ce58cb2775918734ef36d176
-SHA512 (kwallet-5.25.0.tar.xz) = 36b6fdcbaf60ea8d66c7556374cd606c90d6978c6ca9f061596b9de9f24999418db91e440a7e963fb246c8befd4fb2393900ad032293636334bbb2925d2ce9a9
-Size (kwallet-5.25.0.tar.xz) = 293868 bytes
+BLAKE2s (kwallet-5.116.0.tar.xz) = a5ebc53f64e7f03a1d235e341eb87377d6b50cdc82d45eb053bab9b56c621995
+SHA512 (kwallet-5.116.0.tar.xz) = fc96b2e87e565dadb960159c5412cc0862454331824510405f434dfda2146ecf4e2ca133345c0c46608143da10265f154a0225f4d8d82ae6f11a184b222d663d
+Size (kwallet-5.116.0.tar.xz) = 353948 bytes

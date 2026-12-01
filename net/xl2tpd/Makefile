@@ -1,15 +1,13 @@
-# $NetBSD: Makefile,v 1.3 2015/06/01 14:01:21 hauke Exp $
-#
+# $NetBSD: Makefile,v 1.6 2026/02/19 08:34:48 wiz Exp $
 
-DISTNAME=		xl2tpd-20140214
+DISTNAME=		xl2tpd-20171013
 CATEGORIES=		net
-PKGREVISION=		1
 MASTER_SITES=		-https://github.com/xelerance/xl2tpd/archive/master.zip
 EXTRACT_SUFX=		.zip
 WRKSRC=			${WRKDIR}/xl2tpd-master
 
 MAINTAINER=		christos@NetBSD.org
-HOMEPAGE=		http://www.xelerance.com/services/software/xl2tpd/
+HOMEPAGE=		https://github.com/xelerance/xl2tpd
 COMMENT=		Layer 2 Protocol Daemon
 
 EXDIR=			${PREFIX}/share/examples

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2024/05/12 18:41:18 wiz Exp $
+
+BLAKE2s (tree-sitter-dockerfile-0.2.0.tar.gz) = c92290c2cc047296ee211990226a97597c47ce37bfc276b6571d75c6a056ade5
+SHA512 (tree-sitter-dockerfile-0.2.0.tar.gz) = 0a41d04f865cdbae79a13a0d5789427a81a56257037bf4c69e62be5ac777445b6aad4618652d252f101c3d2c020ff5a920d850399715fc8f6e2bf5bcf9841bcc
+Size (tree-sitter-dockerfile-0.2.0.tar.gz) = 64994 bytes

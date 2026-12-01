@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.6 2016/07/09 06:39:04 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.14 2022/06/28 11:36:09 wiz Exp $
 
 DISTNAME=	crush-tools-2013-04
 PKGNAME=	${DISTNAME:C/-([0-9]+)$/.\1/}
-PKGREVISION=	4
+PKGREVISION=	9
 CATEGORIES=	textproc
 MASTER_SITES=	http://crush-tools.googlecode.com/files/
 
-MAINTAINER=	filip@joyent.com
-HOMEPAGE=	http://code.google.com/p/crush-tools/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://github.com/google/crush-tools
 COMMENT=	Collection of tools for processing delimited-text data
 LICENSE=	apache-2.0
 

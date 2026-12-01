@@ -1,19 +1,29 @@
-@comment $NetBSD: PLIST,v 1.9 2015/12/02 14:23:57 taca Exp $
+@comment $NetBSD: PLIST,v 1.13 2023/01/09 06:39:48 taca Exp $
 ${GEM_HOME}/cache/${GEM_NAME}.gem
+${GEM_LIBDIR}/.github/workflows/ruby.yml
 ${GEM_LIBDIR}/.gitignore
-${GEM_LIBDIR}/.travis.yml
+${GEM_LIBDIR}/.standard.yml
 ${GEM_LIBDIR}/.yardopts
 ${GEM_LIBDIR}/BENCHMARKING.rdoc
 ${GEM_LIBDIR}/CHANGELOG.rdoc
 ${GEM_LIBDIR}/CONTRIBUTING.rdoc
 ${GEM_LIBDIR}/Gemfile
 ${GEM_LIBDIR}/LICENSE
-${GEM_LIBDIR}/README.rdoc
+${GEM_LIBDIR}/README.md
 ${GEM_LIBDIR}/Rakefile
 ${GEM_LIBDIR}/benchmarks/decoding_benchmark.rb
 ${GEM_LIBDIR}/benchmarks/encoding_benchmark.rb
 ${GEM_LIBDIR}/benchmarks/filesize_benchmark.rb
+${GEM_LIBDIR}/bin/rake
+${GEM_LIBDIR}/bin/standardrb
 ${GEM_LIBDIR}/chunky_png.gemspec
+${GEM_LIBDIR}/docs/.gitignore
+${GEM_LIBDIR}/docs/CNAME
+${GEM_LIBDIR}/docs/_config.yml
+${GEM_LIBDIR}/docs/_posts/2010-01-14-memory-efficiency-when-using-ruby.md
+${GEM_LIBDIR}/docs/_posts/2010-01-17-ode-to-array-pack-and-string-unpack.md
+${GEM_LIBDIR}/docs/_posts/2014-11-07-the-value-of-a-pure-ruby-library.md
+${GEM_LIBDIR}/docs/index.md
 ${GEM_LIBDIR}/lib/chunky_png.rb
 ${GEM_LIBDIR}/lib/chunky_png/canvas.rb
 ${GEM_LIBDIR}/lib/chunky_png/canvas/adam7_interlacing.rb
@@ -29,7 +39,6 @@ ${GEM_LIBDIR}/lib/chunky_png/canvas/stream_exporting.rb
 ${GEM_LIBDIR}/lib/chunky_png/canvas/stream_importing.rb
 ${GEM_LIBDIR}/lib/chunky_png/chunk.rb
 ${GEM_LIBDIR}/lib/chunky_png/color.rb
-${GEM_LIBDIR}/lib/chunky_png/compatibility.rb
 ${GEM_LIBDIR}/lib/chunky_png/datastream.rb
 ${GEM_LIBDIR}/lib/chunky_png/dimension.rb
 ${GEM_LIBDIR}/lib/chunky_png/image.rb
@@ -301,6 +310,7 @@ ${GEM_LIBDIR}/spec/resources/cropped_height.png
 ${GEM_LIBDIR}/spec/resources/damaged_chunk.png
 ${GEM_LIBDIR}/spec/resources/damaged_signature.png
 ${GEM_LIBDIR}/spec/resources/empty.png
+${GEM_LIBDIR}/spec/resources/itxt_chunk.png
 ${GEM_LIBDIR}/spec/resources/lines.png
 ${GEM_LIBDIR}/spec/resources/operations.png
 ${GEM_LIBDIR}/spec/resources/operations_border.png
@@ -319,6 +329,7 @@ ${GEM_LIBDIR}/spec/resources/polygon_unfilled.png
 ${GEM_LIBDIR}/spec/resources/rect.png
 ${GEM_LIBDIR}/spec/resources/replaced.png
 ${GEM_LIBDIR}/spec/resources/text_chunk.png
+${GEM_LIBDIR}/spec/resources/trailing_bytes_after_iend_chunk.png
 ${GEM_LIBDIR}/spec/resources/ztxt_chunk.png
 ${GEM_LIBDIR}/spec/spec_helper.rb
 ${GEM_LIBDIR}/tasks/benchmarks.rake

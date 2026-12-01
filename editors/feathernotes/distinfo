@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.16 2026/01/28 09:19:48 pin Exp $
+
+BLAKE2s (FeatherNotes-V1.4.0.tar.gz) = 3097d76aaaf981a4ee10b28c950227ebc81fa8b90ec37d8d89699f3fb7c1fcf0
+SHA512 (FeatherNotes-V1.4.0.tar.gz) = 0edfa23912cf614220576200f2964ebfc6e1918f052beab1560e1d076b82d288f078468b9614ff9212af140a974d879cb0f445c48d19c8e79ee3e4593acb9066
+Size (FeatherNotes-V1.4.0.tar.gz) = 968219 bytes

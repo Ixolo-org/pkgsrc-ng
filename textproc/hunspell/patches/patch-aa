@@ -1,10 +1,10 @@
-$NetBSD: patch-aa,v 1.2 2012/02/13 14:42:59 wiz Exp $
+$NetBSD: patch-aa,v 1.4 2023/01/19 00:53:42 wiz Exp $
 
---- src/hunspell/hunzip.hxx.orig	2010-04-15 11:22:09.000000000 +0000
+--- src/hunspell/hunzip.hxx.orig	2022-12-29 20:10:49.000000000 +0000
 +++ src/hunspell/hunzip.hxx
-@@ -4,6 +4,10 @@
- #ifndef _HUNZIP_HXX_
- #define _HUNZIP_HXX_
+@@ -41,6 +41,10 @@
+ #ifndef HUNZIP_HXX_
+ #define HUNZIP_HXX_
  
 +#ifdef __SUNPRO_CC
 +#include <iostream>
@@ -12,4 +12,4 @@ $NetBSD: patch-aa,v 1.2 2012/02/13 14:42:59 wiz Exp $
 +
  #include "hunvisapi.h"
  
- #include <stdio.h>
+ #include <cstdio>

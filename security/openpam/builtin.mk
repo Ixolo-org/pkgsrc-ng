@@ -1,4 +1,4 @@
-# $NetBSD: builtin.mk,v 1.9 2013/11/23 12:10:13 obache Exp $
+# $NetBSD: builtin.mk,v 1.14 2024/01/13 20:07:34 riastradh Exp $
 
 BUILTIN_PKG:=	openpam
 
@@ -17,7 +17,7 @@ IS_BUILTIN.openpam=	no
 IS_BUILTIN.openpam=	yes
 .  endif
 .endif
-MAKEVARS+=	IS_BUILTIN.openpam
+MAKEVARS+=		IS_BUILTIN.openpam
 
 ###
 ### If there is a built-in implementation, then set BUILTIN_PKG.<pkg> to
@@ -28,10 +28,10 @@ MAKEVARS+=	IS_BUILTIN.openpam
     empty(H_OPENPAM:M__nonexistent__)
 BUILTIN_VERSION.openpam!=	\
 	${AWK} '/\#define[ 	]*_?OPENPAM_VERSION[ 	]/ {print $$3; }' \
-		${H_OPENPAM}
+		${_CROSS_DESTDIR:U:Q}${H_OPENPAM:Q}
 BUILTIN_PKG.openpam=	openpam-${BUILTIN_VERSION.openpam}
 .endif
-MAKEVARS+=	BUILTIN_PKG.openpam
+MAKEVARS+=		BUILTIN_PKG.openpam
 
 ###
 ### Determine whether we should use the built-in implementation if it
@@ -45,10 +45,10 @@ USE_BUILTIN.openpam=	${IS_BUILTIN.openpam}
 .    if defined(BUILTIN_PKG.openpam) && \
         !empty(IS_BUILTIN.openpam:M[yY][eE][sS])
 USE_BUILTIN.openpam=	yes
-.      for _dep_ in ${BUILDLINK_API_DEPENDS.openpam}
+.      for dep in ${BUILDLINK_API_DEPENDS.openpam}
 .        if !empty(USE_BUILTIN.openpam:M[yY][eE][sS])
 USE_BUILTIN.openpam!=							\
-	if ${PKG_ADMIN} pmatch ${_dep_:Q} ${BUILTIN_PKG.openpam:Q}; then \
+	if ${PKG_ADMIN} pmatch ${dep:Q} ${BUILTIN_PKG.openpam:Q}; then \
 		${ECHO} yes;						\
 	else								\
 		${ECHO} no;						\
@@ -58,4 +58,9 @@ USE_BUILTIN.openpam!=							\
 .    endif
 .  endif  # PREFER.openpam
 .endif
-MAKEVARS+=	USE_BUILTIN.openpam
+MAKEVARS+=		USE_BUILTIN.openpam
+
+.if !empty(USE_BUILTIN.openpam:M[yY][eE][sS])
+CPPFLAGS.NetBSD+=	-DNO_STATIC_MODULES
+CFLAGS.NetBSD+=		-DNO_STATIC_MODULES
+.endif

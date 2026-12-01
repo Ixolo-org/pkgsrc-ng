@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2026/05/12 05:11:30 adam Exp $
+
+BLAKE2s (matplotlib_inline-0.2.2.tar.gz) = edd87be94e6d6b624e4731638d2e07f014e5b463900da9dd06be8f56b288de01
+SHA512 (matplotlib_inline-0.2.2.tar.gz) = a0ebe28d935bde5df70baa70d105d0551c5ffb11609f43b2cd8e3583318b45e3a166b39bf7362ea66edbf1ca3c148202300be414c340a6dfeffbc196652c425d
+Size (matplotlib_inline-0.2.2.tar.gz) = 8150 bytes

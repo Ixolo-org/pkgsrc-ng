@@ -1,25 +1,25 @@
-# $NetBSD: Makefile,v 1.3 2016/06/08 19:23:52 wiz Exp $
+# $NetBSD: Makefile,v 1.17 2026/07/16 19:03:54 wiz Exp $
 #
 
-DISTNAME=	Geo-Gpx-0.26
+DISTNAME=	Geo-Gpx-1.11
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	1
-CATEGORIES=	perl5
+PKGREVISION=	3
+CATEGORIES=	geography perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Geo/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/~andya/Geo-Gpx-0.26/lib/Geo/Gpx.pm
-COMMENT=	Geo::Gpx - Create and parse GPX files.
+HOMEPAGE=	https://metacpan.org/dist/Geo-Gpx/changes
+COMMENT=	Geo::Gpx - Create and parse GPX files
 LICENSE=	${PERL5_LICENSE}
 
-PERL5_PACKLIST=	auto/Geo/Gpx/.packlist
-#PERL5_MODULE_TYPE=	Module::Install::Bundled
-MAKE_PARAMS+=	--skipdeps
+PERL5_PACKLIST=		auto/Geo/Gpx/.packlist
+
+MAKE_PARAMS+=		--skipdeps
 
 DEPENDS+=	p5-DateTime-Format-ISO8601>=0.0800:../../time/p5-DateTime-Format-ISO8601
 DEPENDS+=	p5-HTML-Parser>=3.71:../../www/p5-HTML-Parser
 DEPENDS+=	p5-XML-Descent>=1.04:../../textproc/p5-XML-Descent
-
+DEPENDS+=	p5-Geo-Coordinates-Transform>=0:../../geography/p5-Geo-Coordinates-Transform
 
 .include "../../lang/perl5/module.mk"
 .include "../../mk/bsd.pkg.mk"

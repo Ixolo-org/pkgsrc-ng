@@ -1,10 +1,15 @@
-# $NetBSD: Makefile,v 1.13 2015/11/18 12:04:16 wiz Exp $
+# $NetBSD: Makefile,v 1.43 2026/09/02 19:01:27 wiz Exp $
 
-GST_PLUGINS1_NAME=	pango
-GST_PLUGINS1_DIRS=	ext/pango
-GST_PLUGINS1_FLAGS=	pango
+PKGNAME=	${DISTNAME:S/plugins/plugins1/:S/-base/-pango/}
+PKGREVISION=	1
+CATEGORIES=	devel gnome
+
+COMMENT=	Open source multimedia framework - pango plugin
+
+GST_EXT_BUILD=	# defined
+GST_PLUGINS+=	pango
 
 .include "../../multimedia/gst-plugins1-base/Makefile.common"
-
+.include "../../multimedia/gst-plugins1-base/buildlink3.mk"
 .include "../../devel/pango/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

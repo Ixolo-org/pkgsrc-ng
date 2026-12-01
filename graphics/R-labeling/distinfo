@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2024/12/07 03:04:37 mef Exp $
+
+BLAKE2s (R/labeling_0.4.3.tar.gz) = bb240421ca3653c609694f1da1c002f8193bd84b6c0373f6714de290d53bfea6
+SHA512 (R/labeling_0.4.3.tar.gz) = b8f4fa672804b4b8faf004f324d1508989b4c4be132a12aeac53168f4cd9d213b27cd01c19f33fef86db3a7de13573bfd277466e6f90e6f60a1f86f535a252af
+Size (R/labeling_0.4.3.tar.gz) = 10167 bytes

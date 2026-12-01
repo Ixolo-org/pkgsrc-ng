@@ -1,8 +1,8 @@
-# $NetBSD: Makefile,v 1.117 2016/07/09 06:38:44 wiz Exp $
+# $NetBSD: Makefile,v 1.148.2.1 2026/10/01 18:53:04 bsiegert Exp $
 
 .include "Makefile.common"
+
 CATEGORIES=	net
-PKGREVISION=	6
 
 MAINTAINER=	adam@NetBSD.org
 COMMENT=	Extensible SNMP implementation
@@ -14,7 +14,8 @@ USE_LIBTOOL=		yes
 GNU_CONFIGURE=		yes
 
 MAKE_ENV+=	OPSYS=${OPSYS}
-MAKE_JOBS_SAFE=	no
+
+CHECK_WRKREF_SKIP+=	bin/net-snmp-config
 
 .include "../../mk/bsd.prefs.mk"
 
@@ -30,7 +31,13 @@ OSVERSION_SPECIFIC=	YES
 .  if empty(CFLAGS:U:M*-Dnetbsd1*)
 CFLAGS+=		-Dnetbsd1
 .  endif
+CFLAGS+=		-DSOL_IP=IPPROTO_IP
 .endif
+
+# https://github.com/net-snmp/net-snmp/issues/1008
+CFLAGS+=	-Wno-incompatible-pointer-types
+
+LDFLAGS.SunOS+=		-lkvm
 
 .if (${OPSYS} == "NetBSD") || !exists(/usr/bin/lpstat)
 CONFIGURE_ENV+=		ac_cv_path_LPSTAT_PATH=no
@@ -64,15 +71,17 @@ CONFIGURE_ARGS+=	--with-persistent-directory=${NET_SNMP_PERSISTENTDIR}
 .if !empty(NET_SNMP_MIBDIRS)
 CONFIGURE_ARGS+=	--with-mibdirs=${NET_SNMP_MIBDIRS:Q}
 .endif
-.if ${OPSYS} == "NetBSD" || ${OPSYS} == "SunOS"
+.if ${OPSYS} == "NetBSD"
+CONFIGURE_ARGS+=	--with-mib-modules="smux host ucd-snmp/diskio mibII/kernel_netbsd"
+.elif ${OPSYS} == "SunOS"
 CONFIGURE_ARGS+=	--with-mib-modules="smux host ucd-snmp/diskio"
 .else
 CONFIGURE_ARGS+=	--with-mib-modules="smux host"
 .endif
-.if !empty(MACHINE_PLATFORM:MDarwin-[567].*)
+.if ${MACHINE_PLATFORM:MDarwin-[567].*}
 CONFIGURE_ARGS+=	--with-out-mib-modules="ucd-snmp/diskio mibII"
 .endif
-.if !empty(MACHINE_PLATFORM:MDarwin-9.*)
+.if ${MACHINE_PLATFORM:MDarwin-9.*}
 CONFIGURE_ARGS+=	--with-mib-modules="host ucd-snmp/diskio"
 CONFIGURE_ARGS+=	--with-out-mib-modules="mibII/icmp host/hr_swrun"
 CONFIGURE_ARGS+=	--enable-as-needed
@@ -91,11 +100,7 @@ CONFIGURE_ARGS+=	--with-dummy-values
 #
 CONFIGURE_ARGS+=	--enable-ucd-snmp-compatibility
 
-CFLAGS.Darwin+=		-framework ApplicationServices
-CFLAGS.Darwin+=		-framework CoreFoundation
-CFLAGS.Darwin+=		-framework CoreServices
-CFLAGS.Darwin+=		-framework DiskArbitration
-CFLAGS.Darwin+=		-framework IOKit
+MAKE_ENV+=		NETSNMP_DONT_CHECK_VERSION=1
 
 # Handle ${PREFIX}/share/snmp in the DEINSTALL script since it may contain
 # leftover config files or pidfiles after deinstallation.
@@ -103,27 +108,17 @@ CFLAGS.Darwin+=		-framework IOKit
 REQD_DIRS=	${PREFIX}/share/snmp
 RCD_SCRIPTS=	snmpd snmptrapd
 SMF_NAME=	snmp
+SMF_INSTANCES=	default snmptrapd
 
 USE_TOOLS+=		sh:run
-REPLACE_INTERPRETER+=	bash
-REPLACE.bash.old=	/bin/bash
-REPLACE.bash.new=	${SH}
-REPLACE_FILES.bash=	local/mib2c-update
 
 INSTALLATION_DIRS+=	share/examples/net-snmp
 
+BUILD_DEFS+=	VARBASE
+
 post-extract:
 .if ${OPSYS} == "DragonFly"
-	cp ${FILESDIR}/cpu_dragonfly.c ${WRKSRC}/agent/mibgroup/hardware/cpu/cpu_nlist.c
-# XXX make it build on OS X 10.10; remove on the next update
-.elif ${OPSYS} == "Darwin"
-	ln -s ${WRKSRC}/include/net-snmp/system/darwin13.h ${WRKSRC}/include/net-snmp/system/darwin14.h
-.endif
-
-post-wrapper:
-.if !empty(MACHINE_PLATFORM:MNetBSD-1.5.[123]*-i386)
-	mkdir ${BUILDLINK_DIR}/include/sys
-	cp ${FILESDIR}/disklabel.h ${BUILDLINK_DIR}/include/sys
+	${CP} ${FILESDIR}/cpu_dragonfly.c ${WRKSRC}/agent/mibgroup/hardware/cpu/cpu_nlist.c
 .endif
 
 post-install:
@@ -132,5 +127,8 @@ post-install:
 	${INSTALL_DATA} ${WRKSRC}/agent/snmp_perl.pl \
 		${DESTDIR}${PREFIX}/share/snmp/
 
+.include "../../mk/curses.buildlink3.mk"
+.include "../../devel/pcre/buildlink3.mk"
+.include "../../net/libpcap/buildlink3.mk"
 .include "../../security/tcp_wrappers/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

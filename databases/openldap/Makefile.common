@@ -1,40 +1,29 @@
-# $NetBSD: Makefile.common,v 1.38 2016/06/17 13:56:53 jperkin Exp $
+# $NetBSD: Makefile.common,v 1.47 2026/08/14 12:14:46 adam Exp $
 #
+# used by databases/openldap-autogroup/Makefile
 # used by databases/openldap-client/Makefile
 # used by databases/openldap-cloak/Makefile
+# used by databases/openldap-memberof/Makefile
 # used by databases/openldap-nops/Makefile
 # used by databases/openldap-server/Makefile
 # used by databases/openldap-smbk5pwd/Makefile
 
 .include "../../databases/openldap/Makefile.version"
 
-DISTNAME=	openldap-${OPENLDAP_VERSION}
 CATEGORIES=	databases
-MASTER_SITES=	ftp://ftp.openldap.org/pub/OpenLDAP/openldap-release/ \
-		http://www.openldap.org/software/download/OpenLDAP/openldap-release/ \
-		ftp://gd.tuwien.ac.at/infosys/network/OpenLDAP/openldap-release/ \
-		ftp://ftp.ntua.gr/mirror/OpenLDAP/openldap-release/ \
-		ftp://ftp.dti.ad.jp/pub/net/OpenLDAP/openldap-release/ \
-		ftp://ftp.u-aizu.ac.jp/pub/net/openldap/openldap-release/ \
-		ftp://ftp.nl.uu.net/pub/unix/db/openldap/openldap-release/ \
-		ftp://ftp.linux.pt/pub/mirrors/OpenLDAP/openldap-release/ \
-		ftp://sunsite.cnlab-switch.ch/mirror/OpenLDAP/openldap-release/
-EXTRACT_SUFX=	.tgz
 
 MAINTAINER=	adam@NetBSD.org
-HOMEPAGE=	http://www.openldap.org/
-LICENSE=	modified-bsd
 
-CONFLICTS+=		ldapsdk-[0-9]*
+CONFLICTS+=	ldapsdk-[0-9]*
 
-DISTINFO_FILE=		${.CURDIR}/../../databases/openldap/distinfo
-PATCHDIR=		${.CURDIR}/../../databases/openldap/patches
+DISTINFO_FILE=	${.CURDIR}/../../databases/openldap/distinfo
+PATCHDIR=	${.CURDIR}/../../databases/openldap/patches
 
-USE_LIBTOOL=		yes
-USE_TOOLS+=		soelim
-GNU_CONFIGURE=		yes
+USE_LIBTOOL=	yes
+USE_TOOLS+=	gmake soelim
+GNU_CONFIGURE=	yes
 
-MAKE_ENV+=		LIBMODE=${LIBMODE}
+MAKE_ENV+=	LIBMODE=${LIBMODE}
 
 .include "../../mk/bsd.prefs.mk"
 
@@ -51,9 +40,8 @@ PKG_USERS_VARS+=	SLAPD_USER
 # the internal avl_* prototypes conflict with those in <sys/avl.h> which
 # is included by another system header file on Solaris, so subst them.
 SUBST_CLASSES.SunOS+=	conflict
-SUBST_STAGE.conflict=	post-patch
-SUBST_FILES.conflict=	${WRKSRC}/*/*.h
-SUBST_FILES.conflict+=	${WRKSRC}/*/*/*.c ${WRKSRC}/*/*/*/*.c
+SUBST_STAGE.conflict=	pre-configure
+SUBST_FILES.conflict=	*/*.h */*/*.c */*/*/*.c
 SUBST_SED.conflict+=	-e 's,avl_free,openldap_avl_free,g'
 SUBST_SED.conflict+=	-e 's,avl_insert,openldap_avl_insert,g'
 SUBST_SED.conflict+=	-e 's,avl_delete,openldap_avl_delete,g'
@@ -69,7 +57,7 @@ CONFIGURE_ARGS+=	--localstatedir=${OPENLDAP_VARDIR}
 CONFIGURE_ARGS+=	--enable-dynamic
 CONFIGURE_ARGS+=	--with-tls=openssl
 
-.if !empty(USE_CROSS_COMPILE:M[yY][eE][sS]) && ${OPSYS} == "NetBSD"
+.if ${USE_CROSS_COMPILE:U:tl} == yes && ${OPSYS} == "NetBSD"
 # Probably true for more than just NetBSD.
 CONFIGURE_ARGS+=	--with-yielding_select=yes
 CONFIGURE_ENV+=		ac_cv_func_memcmp_working=yes
@@ -93,7 +81,7 @@ PTHREAD_OPTS+=		require
 CONFIGURE_ARGS+=	--without-fetch
 
 .include "../../security/openssl/buildlink3.mk"
-.include "../../security/tcp_wrappers/buildlink3.mk"
+#.include "../../security/tcp_wrappers/buildlink3.mk"
 .include "../../mk/pthread.buildlink3.mk"
 
 .if ${PTHREAD_TYPE} == "native"
@@ -111,6 +99,11 @@ PTH_FDSETSIZE_cmd=							\
 		${ECHO} 0;						\
 	fi
 CPPFLAGS+=	-DOPENLDAP_FD_SETSIZE=${PTH_FDSETSIZE_cmd:sh:Q}
+.endif
+
+# OpenLDAP hardcodes this to 4096, disregarding the OS default.
+.if ${MACHINE_PLATFORM:MSunOS-*-x86_64}
+CPPFLAGS+=	-DOPENLDAP_FD_SETSIZE=65536
 .endif
 
 MAKE_FLAGS+=		moduledir=${OPENLDAP_MODULEDIR}

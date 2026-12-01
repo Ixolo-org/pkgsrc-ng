@@ -1,23 +1,25 @@
-# $NetBSD: Makefile,v 1.1 2015/07/06 04:12:49 rodent Exp $
+# $NetBSD: Makefile,v 1.8 2025/08/14 15:05:55 taca Exp $
 
-PLUGIN_NAME=	redmine_code_review
-DISTNAME=	${PLUGIN_NAME}-0.7.0
-PKGNAME=	${RUBY_PKGPREFIX}-${DISTNAME}
-MASTER_SITES=	https://bitbucket.org/haru_iida/${PLUGIN_NAME}/downloads/
-EXTRACT_SUFX=	.zip
+DISTNAME=	${GITHUB_TAG}
+PKGNAME=	${RUBY_PKGPREFIX}-${PLUGIN_NAME:S/redmine_/redmine${RM_VER}-/}-${DISTNAME}
+MASTER_SITES=	${MASTER_SITE_GITHUB:=haru/}
+GITHUB_PROJECT=	${PLUGIN_NAME}
+GITHUB_TAG=	1.2.2
+DIST_SUBDIR=	ruby-${PLUGIN_NAME}
 
-MAINTAINER=	rodent@NetBSD.org
-HOMEPAGE=	http://www.r-labs.org/projects/codereview
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://www.r-labs.org/projects/codereview
 COMMENT=	Redmine plugin to annotate source code within the repo browser
 LICENSE=	gnu-gpl-v2 AND mit
 
+PLUGIN_NAME=	redmine_code_review
+
 .include "../../meta-pkgs/ruby-redmine-plugins/Makefile.common"
 
-WRKSRC=		${WRKDIR}/${PLUGIN_NAME}
 NO_CONFIGURE=	yes
 NO_BUILD=	yes
 
-CODE_REVIEW_PLUGIN_DIR=	${REDMINE_PLUGINDIR}/${PLUGIN_NAME}
+CODE_REVIEW_PLUGIN_DIR=	${RM_PLUGINDIR}/${PLUGIN_NAME}
 
 INSTALLATION_DIRS+=	${CODE_REVIEW_PLUGIN_DIR}/app/controllers
 INSTALLATION_DIRS+=	${CODE_REVIEW_PLUGIN_DIR}/app/helpers

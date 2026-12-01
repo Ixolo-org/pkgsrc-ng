@@ -1,0 +1,6 @@
+$NetBSD: distinfo,v 1.9 2024/11/03 07:56:29 adam Exp $
+
+BLAKE2s (pytest-fixture-config-1.8.0.tar.gz) = c342bcff9ce83ba7d26fd53021131bab376ada7ffe2dd9363345c2d847f8d6ba
+SHA512 (pytest-fixture-config-1.8.0.tar.gz) = 26c1203b206898f57b0027f4afc54fd9c95fb2effe15c69cdaebd28a40f0bb3214b04393550d1c7fd9e85f7b32671e8134d32b5a20856edcce3225828b77cfff
+Size (pytest-fixture-config-1.8.0.tar.gz) = 9975 bytes
+SHA1 (patch-common_setup.py) = 32f5e35d4e7cc5dc95bb175ccbc2db6e48e9212c

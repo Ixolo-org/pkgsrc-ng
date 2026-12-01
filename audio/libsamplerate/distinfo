@@ -1,7 +1,5 @@
-$NetBSD: distinfo,v 1.10 2015/11/03 01:12:38 agc Exp $
+$NetBSD: distinfo,v 1.16 2021/10/26 09:59:09 nia Exp $
 
-SHA1 (libsamplerate-0.1.8.tar.gz) = e5fe82c4786be2fa33ca6bd4897db4868347fe70
-RMD160 (libsamplerate-0.1.8.tar.gz) = 74fe910bbc47cafad391932763afac2a29282ac5
-SHA512 (libsamplerate-0.1.8.tar.gz) = 85d93df24d9d62e7803a5d0ac5d268b2085214adcb160e32fac316b12ee8a0ce36ccfb433a3c0a08f6e3ec418a5962bdb84f8a11262286a9b347436983029a7d
-Size (libsamplerate-0.1.8.tar.gz) = 4303330 bytes
-SHA1 (patch-examples_audio_out.c) = 7b6cbcdc31e8e7da1d3453f9a59ee910296e4109
+BLAKE2s (libsamplerate-0.2.2.tar.xz) = c2587093ed5341c34ccfbdfe9897ddace3a4d697cbfdaab7c5a40c8153583487
+SHA512 (libsamplerate-0.2.2.tar.xz) = d23ae54d23209ba22baae9e5fd178dd8e0e99205dada7e7c3a7b3a3d8cf816ed427a411bfeb008427f64da7767d645edce40811f238af11c8c386f5ef25a9f0c
+Size (libsamplerate-0.2.2.tar.xz) = 3319468 bytes

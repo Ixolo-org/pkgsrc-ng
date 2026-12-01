@@ -1,66 +1,63 @@
-# $NetBSD: options.mk,v 1.6 2013/01/20 00:52:18 riastradh Exp $
+# $NetBSD: options.mk,v 1.9 2024/01/10 06:23:56 wiz Exp $
 
 PKG_OPTIONS_VAR=	PKG_OPTIONS.evince
-PKG_SUPPORTED_OPTIONS=	dbus dvi djvu gconf gdk-pixbuf gnome-keyring
-PKG_SUPPORTED_OPTIONS+=	scrollkeeper
-
-PKG_SUGGESTED_OPTIONS+=	dbus gconf gnome-keyring scrollkeeper
+PKG_SUPPORTED_OPTIONS=	dbus djvu dvi gstreamer ps tiff xps
+PKG_SUGGESTED_OPTIONS=	dbus
 
 .include "../../mk/bsd.options.mk"
 
 PLIST_VARS+=		${PKG_SUPPORTED_OPTIONS}
 
 .if !empty(PKG_OPTIONS:Mdbus)
+PLIST.dbus=	yes
+USE_TOOLS+=	gdbus-codegen
 .include "../../sysutils/dbus/buildlink3.mk"
-BUILDLINK_API_DEPENDS.dbus-glib+=	dbus-glib>=0.70
+BUILDLINK_API_DEPENDS.dbus-glib+=	dbus-glib>=0.71
 .include "../../sysutils/dbus-glib/buildlink3.mk"
-CONFIGURE_ARGS+=	--enable-dbus
-PLIST.dbus=		yes
 .else
-CONFIGURE_ARGS+=	--disable-dbus
-.endif
-
-.if !empty(PKG_OPTIONS:Mdvi)
-CONFIGURE_ARGS+=	--enable-dvi
-PLIST.dvi=		yes
-GCONF_SCHEMAS+=	evince-thumbnailer-dvi.schemas
-.include "../../print/kpathsea/buildlink3.mk"
+MESON_ARGS+=	-Ddbus=false
 .endif
 
 .if !empty(PKG_OPTIONS:Mdjvu)
-CONFIGURE_ARGS+=	--enable-djvu
-PLIST.djvu=		yes
-GCONF_SCHEMAS+=	evince-thumbnailer-djvu.schemas
+PLIST.djvu=	yes
 .include "../../graphics/djvulibre-lib/buildlink3.mk"
-.endif
-
-.if !empty(PKG_OPTIONS:Mgconf)
-.include "../../devel/GConf/schemas.mk"
-CONFIGURE_ARGS+=	--with-gconf
-GCONF_SCHEMAS+=		evince-thumbnailer.schemas
-GCONF_SCHEMAS+=		evince-thumbnailer-ps.schemas
-GCONF_SCHEMAS+=		evince-thumbnailer-comics.schemas
-PLIST.gconf=		yes
 .else
-CONFIGURE_ARGS+=	--without-gconf
-CONFIGURE_ARGS+=	--disable-schemas-install
+MESON_ARGS+=	-Ddjvu=disabled
 .endif
 
-.if !empty(PKG_OPTIONS:Mgdk-pixbuf)
-CONFIGURE_ARGS+=	--enable-pixbuf
-PLIST.gdk-pixbuf=	yes
-.endif
-
-.if !empty(PKG_OPTIONS:Mgnome-keyring)
-.include "../../security/libgnome-keyring/buildlink3.mk"
-CONFIGURE_ARGS+=	--with-keyring
+.if !empty(PKG_OPTIONS:Mdvi)
+PLIST.dvi=	yes
+.include "../../print/kpathsea/buildlink3.mk"
 .else
-CONFIGURE_ARGS+=	--without-keyring
+MESON_ARGS+=	-Ddvi=disabled
 .endif
 
-.if !empty(PKG_OPTIONS:Mscrollkeeper)
-.include "../../mk/omf-scrollkeeper.mk"
-CONFIGURE_ARGS+=	--enable-scrollkeeper
+.if !empty(PKG_OPTIONS:Mgstreamer)
+PLIST.gstreamer=	yes
+.include "../../multimedia/gst-plugins1-base/buildlink3.mk"
+.include "../../multimedia/gstreamer1/buildlink3.mk"
 .else
-CONFIGURE_ARGS+=	--disable-scrollkeeper
+MESON_ARGS+=	-Dmultimedia=disabled
+.endif
+
+.if !empty(PKG_OPTIONS:Mps)
+PLIST.ps=	yes
+.include "../../print/libspectre/buildlink3.mk"
+MESON_ARGS+=	-Dps=enabled
+.else
+MESON_ARGS+=	-Dps=disabled
+.endif
+
+.if !empty(PKG_OPTIONS:Mtiff)
+PLIST.tiff=		yes
+.include "../../graphics/tiff/buildlink3.mk"
+.else
+MESON_ARGS+=	-Dtiff=disabled
+.endif
+
+.if !empty(PKG_OPTIONS:Mxps)
+PLIST.xps=		yes
+.include "../../print/libgxps/buildlink3.mk"
+.else
+MESON_ARGS+=	-Dxps=disabled
 .endif

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2025/11/28 12:53:46 adam Exp $
+
+BLAKE2s (freecell-solver-6.16.0.tar.xz) = 251bb58e86e31715861a2108dc24952dcf67657b9989364feb7974e57e3ecff7
+SHA512 (freecell-solver-6.16.0.tar.xz) = 6c19faa9ebd1880aacaf7dcdf9d43fb5917ec601f83385ec7bd84df2f020c2ae1fe260846cc1b8e652d9efad5ef7c970be0aab24f1d6ffe53dcd0a39b7b86dcb
+Size (freecell-solver-6.16.0.tar.xz) = 443572 bytes

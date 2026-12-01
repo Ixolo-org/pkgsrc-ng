@@ -1,8 +1,8 @@
-# $NetBSD: Makefile,v 1.33 2016/07/09 06:38:57 wiz Exp $
+# $NetBSD: Makefile,v 1.39 2022/06/28 11:35:51 wiz Exp $
 #
 
 DISTNAME=		skey-1.1.5
-PKGREVISION=		9
+PKGREVISION=		14
 CATEGORIES=		security
 MASTER_SITES=		http://www.sparc.spb.su/solaris/skey/
 #MASTER_SITES=		ftp://ftp.math.ethz.ch/hg/pub/opie/
@@ -25,6 +25,7 @@ INSTALLATION_DIRS=	bin include lib ${PKGMANDIR}/man1 ${PKGMANDIR}/man8
 
 # PR#40434
 CONFIGURE_ENV.SunOS+=		ac_cv_header_md4_h=no
+CONFIGURE_ENV.SunOS+=		ac_cv_header_md5_h=no
 CONFIGURE_ENV.SunOS+=		ac_cv_header_sha1_h=no
 BUILDLINK_TRANSFORM.SunOS+=	l:crypt:md5:crypt
 

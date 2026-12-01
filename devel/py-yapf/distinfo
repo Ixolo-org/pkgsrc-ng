@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.9 2024/11/14 18:25:21 adam Exp $
+
+BLAKE2s (yapf-0.43.0.tar.gz) = b142566fb928bdbd4fc9c2c04997d938291c713a0b504f56ddd54f9074a847ac
+SHA512 (yapf-0.43.0.tar.gz) = 06f27d6c929e26f78049e157e5458ce926805bddb5dcc08d9a085a38f56781ffb0eee3882685d7ed157392789a6ea5fd531695aea3bce99c60a6bae3b8431648
+Size (yapf-0.43.0.tar.gz) = 254907 bytes

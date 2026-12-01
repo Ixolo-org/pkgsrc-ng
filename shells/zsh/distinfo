@@ -1,8 +1,9 @@
-$NetBSD: distinfo,v 1.56 2015/12/08 11:24:59 szptvlfn Exp $
+$NetBSD: distinfo,v 1.84 2026/08/16 08:40:34 wiz Exp $
 
-SHA1 (zsh-5.2.tar.xz) = a93d034fcaa470bf8557fc11a9d0e86300325936
-RMD160 (zsh-5.2.tar.xz) = 97aa895e0a1b8ba94852b57daadab261ed60c4c3
-SHA512 (zsh-5.2.tar.xz) = 9938af95e09203a0a313f441e0c23279136806f6f087475ca9a66c678c57ecffc87f73ece8133a36700af8de7cb5d1bec8559eabdec2b66102062e64026c2e72
-Size (zsh-5.2.tar.xz) = 2820108 bytes
-SHA1 (patch-aczsh.m4) = 36c270d8d7cf727f48787ef889b2bd89cbf065e2
-SHA1 (patch-configure.ac) = e34bbae6385442b51a7263b22681898203d0c013
+BLAKE2s (zsh-5.9.2.tar.xz) = ce3b5a71cf976ac548ffc69836a45ef4a3460b789a7718ef19ca83667cd363db
+SHA512 (zsh-5.9.2.tar.xz) = 40bb5eb2cf217e6bcff342fcc9314f082a5d8975abcb56897e86eba5839ddf0ec1ac3feed1e797d4c68cea22228197342916f14bb87309bbcc026a87622bc015
+Size (zsh-5.9.2.tar.xz) = 3439480 bytes
+SHA1 (patch-Completion_BSD_Command___bsd__pkg) = fe0d9cc399fe185ce71a64431e4086ed07920cb8
+SHA1 (patch-Completion_Unix_Command___gpg) = 8eba031838b1cfb0bfadf0fa539e760fd1cb539c
+SHA1 (patch-Config_installfns.sh) = ef0b250a0121c0e4925022e02553aefa23e6cc8d
+SHA1 (patch-configure.ac) = a786f2819c03ae33f8060f33f8de05dbeeac36bf

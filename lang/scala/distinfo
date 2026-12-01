@@ -1,9 +1,8 @@
-$NetBSD: distinfo,v 1.11 2016/03/13 03:16:41 ryoon Exp $
+$NetBSD: distinfo,v 1.16 2023/04/30 15:25:03 nikita Exp $
 
-SHA1 (scala-2.11.8.tgz) = 490208fdbedaa272276bf338e1cf840e1df15a14
-RMD160 (scala-2.11.8.tgz) = 252657f105e3b4bee6d59c5abccf1f7d67544deb
-SHA512 (scala-2.11.8.tgz) = c00a0eaa4317c3ffbdbbd9c817f06c5262f0549f22bd7f1886cc22643e34e8909648bbfb58f3a63c453baf045381a52128ff0b18b7a39274ef03aad7daea9fdf
-Size (scala-2.11.8.tgz) = 28678231 bytes
+BLAKE2s (scala-2.13.10.tgz) = 3df63c24a777542c769c0d7d4c1d42221e3eeab4be53e7dd4da392a8af434781
+SHA512 (scala-2.13.10.tgz) = cdb2b181b8f95c55bd5014cd65f8a899c3540b92de5428a9ce33295b6f3d6c82439c1d5ae87c95eb586e622d0ac14fa747d80f5e56ce46bd2a0eab3d7bda2f5d
+Size (scala-2.13.10.tgz) = 23669298 bytes
 SHA1 (patch-bin_fsc) = d6f35942b9db8774cf5a61bb90f25a329b1cfba9
 SHA1 (patch-bin_scala) = d17dd91f5cc3b83656f6561f93a9b860352d3c5b
 SHA1 (patch-bin_scalac) = e2df09878a3bd8e1f3c985e24c7fefa2bd710462

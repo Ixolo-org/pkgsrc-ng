@@ -1,22 +1,26 @@
-# $NetBSD: Makefile,v 1.1 2015/09/25 13:20:36 manu Exp $
+# $NetBSD: Makefile,v 1.5 2023/01/09 00:42:46 sekiya Exp $
 #
 
-PKGNAME=	nagios-plugin-gfbricks-${DISTNAME:C/.*-//}
 DISTNAME=	check_gfbricks-0.2
+PKGNAME=	nagios-plugin-gfbricks-${DISTNAME:C/.*-//}
+PKGREVISION=	1
 CATEGORIES=	net
 MASTER_SITES=	http://ftp.espci.fr/pub/nagios-local/
 EXTRACT_SUFX=	.tgz
 
 MAINTAINER=	manu@NetBSD.org
-HOMEPAGE=	http://ftp.espci.fr/pub/nagios-local/
+HOMEPAGE=	https://ftp.espci.fr/pub/nagios-local/
 COMMENT=	GlusterFS bricks monitoring plugin for Nagios
 LICENSE=	modified-bsd
 
-INSTALLATION_DIRS+= libexec/nagios
+INSTALLATION_DIRS+=	libexec/nagios
 
-SPECIAL_PERMS+= ${PREFIX}/libexec/nagios/check_gfbricks \
+BUILD_DEFS+=		NAGIOS_GROUP
+PKG_GROUPS_VARS=	NAGIOS_GROUP
+PKG_GROUPS=		${NAGIOS_GROUP}
+
+SPECIAL_PERMS+=	${PREFIX}/libexec/nagios/check_gfbricks \
 		${REAL_ROOT_USER} ${NAGIOS_GROUP} 4554
-BUILD_DEFS+=	${NAGIOS_GROUP}
 
 do-install:
 	${INSTALL_PROGRAM} ${WRKSRC}/check_gfbricks \

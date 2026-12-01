@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.14 2016/04/11 19:01:37 ryoon Exp $
+# $NetBSD: buildlink3.mk,v 1.36 2026/01/07 08:48:23 wiz Exp $
 
 BUILDLINK_TREE+=	mono-nat
 
@@ -6,8 +6,8 @@ BUILDLINK_TREE+=	mono-nat
 MONO_NAT_BUILDLINK3_MK:=
 
 BUILDLINK_API_DEPENDS.mono-nat+=	mono-nat>=1.0.2
-BUILDLINK_ABI_DEPENDS.mono-nat+=	mono-nat>=1.0.2nb14
-BUILDLINK_PKGSRCDIR.mono-nat?=	../../net/mono-nat
+BUILDLINK_ABI_DEPENDS.mono-nat+=	mono-nat>=1.0.2nb37
+BUILDLINK_PKGSRCDIR.mono-nat?=		../../net/mono-nat
 
 .include "../../lang/mono/buildlink3.mk"
 

@@ -1,0 +1,24 @@
+@comment $NetBSD: PLIST,v 1.3 2026/03/31 10:28:28 markd Exp $
+share/texmf-dist/tex/latex/tagpdf/latex-align-css.html
+share/texmf-dist/tex/latex/tagpdf/latex-list-css.html
+share/texmf-dist/tex/latex/tagpdf/tagpdf-base.sty
+share/texmf-dist/tex/latex/tagpdf/tagpdf-debug-generic.sty
+share/texmf-dist/tex/latex/tagpdf/tagpdf-debug-lua.sty
+share/texmf-dist/tex/latex/tagpdf/tagpdf-debug.sty
+share/texmf-dist/tex/latex/tagpdf/tagpdf-luatex.def
+share/texmf-dist/tex/latex/tagpdf/tagpdf-mc-code-generic.sty
+share/texmf-dist/tex/latex/tagpdf/tagpdf-mc-code-lua.sty
+share/texmf-dist/tex/latex/tagpdf/tagpdf-ns-latex-book.def
+share/texmf-dist/tex/latex/tagpdf/tagpdf-ns-latex-inline.def
+share/texmf-dist/tex/latex/tagpdf/tagpdf-ns-latex.def
+share/texmf-dist/tex/latex/tagpdf/tagpdf-ns-mathml.def
+share/texmf-dist/tex/latex/tagpdf/tagpdf-ns-pdf.def
+share/texmf-dist/tex/latex/tagpdf/tagpdf-ns-pdf2.def
+share/texmf-dist/tex/latex/tagpdf/tagpdf-parent-child-2.csv
+share/texmf-dist/tex/latex/tagpdf/tagpdf-parent-child.csv
+share/texmf-dist/tex/latex/tagpdf/tagpdf.lua
+share/texmf-dist/tex/latex/tagpdf/tagpdf.sty
+share/texmf-dist/tex/latex/tagpdf/tagpdfdocu-patches.sty
+share/texmf-dist/tex/latex/tagpdf/verbatim-af-latex-lab-testphase.ltx
+share/texmf-dist/tex/latex/tagpdf/verbatim-alt-latex-lab-testphase.ltx
+share/texmf-dist/tex/latex/tagpdf/verbatim-mo-latex-lab-testphase.ltx

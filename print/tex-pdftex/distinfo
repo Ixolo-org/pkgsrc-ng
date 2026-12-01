@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.18 2016/06/16 04:06:14 markd Exp $
+$NetBSD: distinfo,v 1.24 2026/04/03 06:08:20 markd Exp $
 
-SHA1 (tex-pdftex-41149/pdftex.tar.xz) = d37ff9d085a938bfcf534e64040015062b0eff48
-RMD160 (tex-pdftex-41149/pdftex.tar.xz) = 55f9191b69eaf0b7a426b1daa8d6236519f3a12a
-SHA512 (tex-pdftex-41149/pdftex.tar.xz) = f888993b4f6f1bc2947cf4a92de008bc4dc3c189dd00694ca78ea106e1a26fb9205f3bd605ab477b95539a81995c18511336ed69481b675406744efd85b1e508
-Size (tex-pdftex-41149/pdftex.tar.xz) = 36740 bytes
+BLAKE2s (pdftex.r78401.tar.xz) = d8f68e4f2676633d941963d997b4c0be0c93a0d7502a90de456ff4ce52e89985
+SHA512 (pdftex.r78401.tar.xz) = e0a78aedd2fc1a8fb7db89283e177bdaf5d048729f281182a643154f8fba6fe8ee6cee00920c8a6a41bf40551074e0598f5c954da8865e380c62d8f5e443ceaa
+Size (pdftex.r78401.tar.xz) = 39628 bytes

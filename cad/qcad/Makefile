@@ -1,77 +1,81 @@
-# $NetBSD: Makefile,v 1.63 2016/09/16 18:04:22 plunky Exp $
-#
+# $NetBSD: Makefile,v 1.136 2026/09/02 19:01:05 wiz Exp $
 
-DISTNAME=		qcad-3.15.5.3
+DISTNAME=		qcad-3.32.3.4
+PKGREVISION=		5
 CATEGORIES=		cad
 MASTER_SITES=		${MASTER_SITE_GITHUB:=qcad/}
-EXTRACT_SUFX=		.zip
+EXTRACT_USING=		bsdtar
+GITHUB_TAG=		v${PKGVERSION_NOREV}
+
+GITHUB_SUBMODULES=	qcad qtjsapi ${GITHUB_TAG} src/qtjsapi \
+			qcad qcadjsapi ${GITHUB_TAG} src/qcadjsapi
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.qcad.org/
+HOMEPAGE=		https://www.qcad.org/en/
 COMMENT=		2D CAD system
 LICENSE=		gnu-gpl-v3
 
-GITHUB_TAG=		v${PKGVERSION_NOREV}
-
-DEPENDS+=		bash-[0-9]*:../../shells/bash
-DEPENDS+=		qt4-tiff-[0-9]*:../../x11/qt4-tiff
-DEPENDS+=		qt4-sqlite3-[0-9]*:../../x11/qt4-sqlite3
-
-MAKE_JOBS_SAFE=		no
-
-USE_TOOLS+=		chmod find make pax
+USE_TOOLS+=		cmake find pax
 USE_LANGUAGES=		c c++
-USE_LIBTOOL=		yes
 
 SUBST_CLASSES+=		paths
-SUBST_STAGE.paths=	post-patch
+SUBST_STAGE.paths=	pre-configure
 SUBST_MESSAGE.paths=	Attending to hard-coded paths.
-SUBST_FILES.paths+=	shared.pri src/core/RS.cpp src/core/RSettings.cpp
 SUBST_FILES.paths+=	scripts/Help/ShowReadme/ShowReadme.js
-SUBST_FILES.paths+=	scripts/Widgets/LibraryBrowser/LibraryBrowser.js
-SUBST_SED.paths=	-e 's,@PREFIX@,${PREFIX},g'
+SUBST_FILES.paths+=	src/core/RS.cpp src/core/RSettings.cpp
+SUBST_VARS.paths=	PREFIX
 
-AUTO_MKDIRS=	yes
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_BUILD_TYPE="Release"
 
-#
-# Fix permissions from zip file
-#
-post-extract:
-	${FIND} ${WRKSRC} -type f -exec ${CHMOD} u=rw,go=r "{}" "+"
-
-#
-# The QCad build system normally links direct to a release dir but this
-# causes a lot of problems with libtool dependencies. We patch it so that
-# the libs are linked from the source dirs and add an install target to
-# allow pkgsrc to use DESTDIR
-#
-# The Qt script bindings are built in Qt version specific subdirectory
-# which we can't patch directly, so we create a fake qtscript.pro file
-# and use it to overwrite Makefiles. Makefile.qtscript is ignored
-#
-do-configure:
-	cd ${WRKSRC} && ${QTDIR}/bin/qmake -r -after DESTDIR=
-	cd ${WRKSRC}/src/3rdparty && ${QTDIR}/bin/qmake -r -after DESTDIR= \
-	    INSTALLS+=target target.path=${PREFIX}/lib/${PKGBASE}/plugins/script \
-	    qtscript.pro -o Makefile.qtscript
+INSTALLATION_DIRS=	bin ${PKGMANDIR}/man1 share/applications \
+			share/icons/hicolor/scalable/apps \
+			share/icons/hicolor/512x512/apps \
+			share/icons/hicolor/256x256/apps \
+			share/icons/hicolor/64x64/apps \
+			lib/qcad/plugins/
 
 do-install:
-	cd ${WRKSRC} && make INSTALL_ROOT=${DESTDIR} install
+	${INSTALL_PROGRAM} ${WRKSRC}/release/qcad \
+	    ${DESTDIR}${PREFIX}/bin
 	${INSTALL_DATA} ${WRKSRC}/qcad.desktop \
 	    ${DESTDIR}${PREFIX}/share/applications
+	${INSTALL_DATA} ${WRKSRC}/support/logo/logo_512.svg \
+	    ${DESTDIR}${PREFIX}/share/icons/hicolor/scalable/apps/qcad.svg
+	${INSTALL_DATA} ${WRKSRC}/support/logo/logo_512.svg \
+	    ${DESTDIR}${PREFIX}/share/icons/hicolor/512x512/apps/qcad.svg
+	${INSTALL_DATA} ${WRKSRC}/support/logo/logo_512.png \
+	    ${DESTDIR}${PREFIX}/share/icons/hicolor/512x512/apps/qcad.png
+	${INSTALL_DATA} ${WRKSRC}/scripts/qcad_icon.png \
+	    ${DESTDIR}${PREFIX}/share/icons/hicolor/256x256/apps/qcad.png
+	${INSTALL_DATA} ${WRKSRC}/support/doc/api/qcad_icon.png \
+	    ${DESTDIR}${PREFIX}/share/icons/hicolor/64x64/apps/qcad.png
 	${INSTALL_MAN} ${WRKSRC}/qcad.1 \
 	    ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1
-	${FIND} ${WRKSRC}/scripts -name \*.orig -delete
-	cd ${WRKSRC} && ${PAX} -rwpm fonts linetypes patterns \
-	    plugins scripts themes ts ${DESTDIR}${PREFIX}/lib/${PKGBASE}
-	cd ${WRKSRC} && ${PAX} -rwpm readme.txt examples libraries \
+	${INSTALL_LIB} ${WRKSRC}/${CMAKE_BUILD_DIR}/src/qcad/plugins/libqcadjsapi.so \
+	    ${DESTDIR}${PREFIX}/lib/${PKGBASE}/plugins
+	${INSTALL_LIB} ${WRKSRC}/${CMAKE_BUILD_DIR}/src/qtjsapi/out/libqtjsapi.so \
+	    ${DESTDIR}${PREFIX}/lib
+	cd ${WRKSRC}/${CMAKE_BUILD_DIR}/release && ${PAX} -rwpm \
+	    lib*.so ${DESTDIR}${PREFIX}/lib
+	cd ${WRKSRC}/${CMAKE_BUILD_DIR} && ${PAX} -rwpm plugins \
+	    ${DESTDIR}${PREFIX}/lib/${PKGBASE}
+	${FIND} ${WRKSRC}/scripts \( -name \*.orig -or -name .gitignore \) -delete
+	cd ${WRKSRC} && ${PAX} -rwpm \
+	    fonts linetypes patterns scripts themes ts \
+	    ${DESTDIR}${PREFIX}/lib/${PKGBASE}
+	cd ${WRKSRC} && ${PAX} -rwpm \
+	    readme.txt examples libraries \
 	    ${DESTDIR}${PREFIX}/share/${PKGBASE}
 
+.include "../../devel/cmake/build.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
+
+.include "../../graphics/hicolor-icon-theme/buildlink3.mk"
 .include "../../devel/libexecinfo/buildlink3.mk"
-.include "../../x11/qt4-libs/buildlink3.mk"
-BUILDLINK_API_DEPENDS.qt4-libs+=	qt4-libs>=4.7
-.include "../../x11/qt4-tools/buildlink3.mk"
-BUILDLINK_API_DEPENDS.qt4-tools+=	qt4-tools>=4.7
-BUILDLINK_DEPMETHOD.qt4-tools=		full
+.include "../../devel/qt6-qt5compat/buildlink3.mk"
+.include "../../devel/qt6-qttools/buildlink3.mk"
+.include "../../graphics/qt6-qtsvg/buildlink3.mk"
+.include "../../lang/qt6-qtdeclarative/buildlink3.mk"
+.include "../../textproc/libstemmer/buildlink3.mk"
+.include "../../x11/qt6-qtbase/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

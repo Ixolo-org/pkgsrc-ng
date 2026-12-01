@@ -1,23 +1,27 @@
-# $NetBSD: Makefile,v 1.14 2016/03/05 11:27:55 jperkin Exp $
+# $NetBSD: Makefile,v 1.52 2026/05/14 16:42:04 ryoon Exp $
 
-DISTNAME=	ykclient-2.13
-PKGREVISION=	1
+DISTNAME=	ykclient-2.15
+PKGREVISION=	23
 CATEGORIES=	security
-MASTER_SITES=	http://yubico.github.io/yubico-c-client/releases/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=Yubico/}
+GITHUB_PROJECT=	yubico-c-client
+GITHUB_TAG=	${DISTNAME}
 
-MAINTAINER=	pettai@NetBSD.org
-HOMEPAGE=	http://yubico.github.io/yubico-c-client/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://developers.yubico.com/yubico-c-client/
 COMMENT=	Libraries for online validation of Yubikey OTPs
-
 LICENSE=	modified-bsd
 
-BUILD_DEPENDS+=		help2man-[0-9]*:../../converters/help2man
+TOOL_DEPENDS+=		help2man-[0-9]*:../../converters/help2man
 
 MAKE_JOBS_SAFE=	no
 
 GNU_CONFIGURE=		yes
 USE_LIBTOOL=		yes
-USE_TOOLS+=		pkg-config
+USE_TOOLS+=		gmake pkg-config autoconf automake autoreconf
+
+pre-configure:
+	cd ${WRKSRC} && autoreconf -if
 
 .include "../../www/curl/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

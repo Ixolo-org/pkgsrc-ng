@@ -1,15 +1,14 @@
-# $NetBSD: Makefile,v 1.5 2015/07/04 16:18:31 joerg Exp $
-#
+# $NetBSD: Makefile,v 1.9 2025/12/14 10:19:54 leot Exp $
 
 DISTNAME=	droid-fonts-20111115
 PKGNAME=	${DISTNAME:S/fonts/ttf/}
-PKGREVISION=	1
+PKGREVISION=	2
 CATEGORIES=	fonts
 MASTER_SITES=	${MASTER_SITE_LOCAL}
 EXTRACT_SUFX=	.tar.bz2
 
-MAINTAINER=	ryoon@NetBSD.org
-HOMEPAGE=	http://android.git.kernel.org/?p=platform/frameworks/base.git;a=tree;f=data/fonts
+MAINTAINER=	leot@NetBSD.org
+#HOMEPAGE=	https://fonts.google.com/specimen/Droid+Sans
 COMMENT=	The Droid fonts family from Ascender Corporation
 LICENSE=	apache-2.0
 

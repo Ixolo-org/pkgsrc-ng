@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.9 2016/06/08 19:22:33 wiz Exp $
+# $NetBSD: Makefile,v 1.21 2026/07/16 19:01:50 wiz Exp $
 
 DISTNAME=	AnnoCPAN-Perldoc-0.10
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	7
+PKGREVISION=	17
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/I/IT/ITUB/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/AnnoCPAN-Perldoc/
+HOMEPAGE=	https://metacpan.org/release/AnnoCPAN-Perldoc
 COMMENT=	Integrate AnnoCPAN notes locally into perldoc
 LICENSE=	${PERL5_LICENSE}
 
@@ -19,7 +19,7 @@ DEPENDS+=	p5-DBI>=0:../../databases/p5-DBI
 DEPENDS+=	p5-IO-String>=0:../../devel/p5-IO-String
 
 # For test target
-BUILD_DEPENDS+=	p5-Test-Pod-[0-9]*:../../devel/p5-Test-Pod
+TOOL_DEPENDS+=	p5-Test-Pod-[0-9]*:../../devel/p5-Test-Pod
 
 .include "../../lang/perl5/module.mk"
 .include "../../mk/bsd.pkg.mk"

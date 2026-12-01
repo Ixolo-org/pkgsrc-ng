@@ -1,8 +1,8 @@
-# $NetBSD: Makefile,v 1.4 2016/07/09 06:39:03 wiz Exp $
+# $NetBSD: Makefile,v 1.10 2022/06/28 11:36:06 wiz Exp $
 #
 
 DISTNAME=	tenshi-0.15
-PKGREVISION=	3
+PKGREVISION=	8
 CATEGORIES=	sysutils
 MASTER_SITES=	http://dev.inversepath.com/download/tenshi/
 
@@ -19,7 +19,7 @@ BUILD_DEFS+=		VARBASE
 
 DEPENDS+=	p5-IO-BufferedSelect>=1.0:../../sysutils/p5-IO-BufferedSelect
 
-SUBST_CLASSES+= 	tenshi
+SUBST_CLASSES+=		tenshi
 SUBST_STAGE.tenshi=	pre-build
 SUBST_FILES.tenshi=	tenshi tenshi.conf tenshi.8
 SUBST_SED.tenshi=	-e 's,/etc/tenshi/tenshi.conf,${PKG_SYSCONFDIR}/tenshi.conf,g'

@@ -1,8 +1,7 @@
-$NetBSD: distinfo,v 1.1.1.1 2016/06/06 21:31:52 alnsn Exp $
+$NetBSD: distinfo,v 1.14 2026/01/05 22:10:35 alnsn Exp $
 
-SHA1 (luarocks-2.3.0.tar.gz) = 5f1e1658ef8c7c9710fbc751cad79eb69ae2a891
-RMD160 (luarocks-2.3.0.tar.gz) = 883671495ba6399e3ab49f5a57506ecd6717f735
-SHA512 (luarocks-2.3.0.tar.gz) = 99f99ec59f663b3db22350946eb3357928c0e462ddcc7c3e5e0923e422c7ad6acffb0d2c95d1ec53526b08c33f2ae628276138e2daa7da077fd8de4b0b18eb15
-Size (luarocks-2.3.0.tar.gz) = 123787 bytes
-SHA1 (patch-Makefile) = 98e2844ac32d138eb3de371c89679a19effa9fcf
-SHA1 (patch-Makefile.install.inc) = 8f0208358ba720e67e331fce89d846084702af22
+BLAKE2s (luarocks-3.13.0.tar.gz) = ef2940aa7ef02f117ea742fbc75950cc82905037e2f1f8555fe3602afdf5e3c5
+SHA512 (luarocks-3.13.0.tar.gz) = 44381bb7fd3d474f92b0d2d0bf492246907f88ac6d5bdbb30b889222d755681777042195cfbfa136c068e05db78896760d5aea28c2f60a46d2f30c4c28ba704b
+Size (luarocks-3.13.0.tar.gz) = 441909 bytes
+SHA1 (patch-GNUmakefile) = c4eff41351aa082e42ec0165ce3b299a48c22c14
+SHA1 (patch-src_luarocks_core_cfg.lua) = 55e853ef7e4d2dd428998316e17229de919b05b9

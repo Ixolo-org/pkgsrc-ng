@@ -1,0 +1,26 @@
+@comment $NetBSD: PLIST,v 1.5 2026/04/28 08:14:33 adam Exp $
+include/minizip-ng/mz.h
+include/minizip-ng/mz_config.h
+include/minizip-ng/mz_crypt.h
+include/minizip-ng/mz_os.h
+include/minizip-ng/mz_strm.h
+include/minizip-ng/mz_strm_buf.h
+include/minizip-ng/mz_strm_bzip.h
+${PLIST.libcomp}include/minizip-ng/mz_strm_libcomp.h
+include/minizip-ng/mz_strm_lzma.h
+include/minizip-ng/mz_strm_mem.h
+include/minizip-ng/mz_strm_os.h
+include/minizip-ng/mz_strm_pkcrypt.h
+include/minizip-ng/mz_strm_split.h
+include/minizip-ng/mz_strm_wzaes.h
+${PLIST.zlib}include/minizip-ng/mz_strm_zlib.h
+include/minizip-ng/mz_zip.h
+include/minizip-ng/mz_zip_rw.h
+lib/cmake/minizip-ng/minizip-ng-config-version.cmake
+lib/cmake/minizip-ng/minizip-ng-config.cmake
+lib/cmake/minizip-ng/minizip-ng-targets-noconfig.cmake
+lib/cmake/minizip-ng/minizip-ng-targets.cmake
+lib/libminizip-ng.so
+lib/libminizip-ng.so.${PKGVERSION}
+lib/libminizip-ng.so.4
+lib/pkgconfig/minizip-ng.pc

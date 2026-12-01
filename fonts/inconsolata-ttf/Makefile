@@ -1,34 +1,32 @@
-# $NetBSD: Makefile,v 1.11 2014/06/01 16:35:34 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.17 2025/12/13 15:14:42 wiz Exp $
 
-DISTNAME=	Inconsolata.otf
-PKGNAME=	inconsolata-ttf-20090207
-PKGREVISION=	1
+PKGNAME=	inconsolata-ttf-3.001
 CATEGORIES=	fonts
-MASTER_SITES=	http://www.levien.com/type/myfonts/
-EXTRACT_SUFX=	# empty
+MASTER_SITES=	${MASTER_SITE_GITHUB:=google/fonts/raw/${TAG}/ofl/inconsolata/}
+DIST_SUBDIR=	${PKGNAME_NOREV}
+DISTFILES+=	Inconsolata-Bold.ttf
+DISTFILES+=	Inconsolata-Regular.ttf
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.levien.com/type/myfonts/inconsolata.html
+HOMEPAGE=	https://levien.com/type/myfonts/inconsolata.html
 COMMENT=	Inconsolata TrueType font
 LICENSE=	ofl-v1.1
 
+TAG=		efcbdc5d93ada0d4f9fa83389aba7cdbc797606f
+
 CONFLICTS=	inconsolata-[0-9]*
 
-DIST_SUBDIR=	${PKGNAME_NOREV}
+EXTRACT_ONLY=	# empty
 
 WRKSRC=		${WRKDIR}
-EXTRACT_ONLY=	# empty
-NO_CONFIGURE=	YES
-NO_BUILD=	YES
-
-INSTALLATION_DIRS=	share/fonts/X11/TTF
-FONTS_DIRS.ttf=		${PREFIX}/share/fonts/X11/TTF
 
 do-extract:
-	${CP} ${_DISTDIR}/${DISTNAME} ${WRKSRC}
+.for file in ${DISTFILES}
+	${CP} ${_DISTDIR}/${file} ${WRKSRC}/${file}
+.endfor
 
-do-install:
-	${INSTALL_DATA} ${WRKSRC}/${DISTNAME} ${DESTDIR}${PREFIX}/share/fonts/X11/TTF
+NO_CONFIGURE=	yes
+NO_BUILD=	yes
 
+.include "../../mk/fonts.mk"
 .include "../../mk/bsd.pkg.mk"

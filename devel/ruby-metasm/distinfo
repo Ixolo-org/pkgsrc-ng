@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2026/06/07 03:16:36 taca Exp $
+
+BLAKE2s (metasm-1.0.6.gem) = 210df7851d39cefea15a22517751d3bc0016c571046fc4b236b83fb686d53a79
+SHA512 (metasm-1.0.6.gem) = 01ee5054aedb433ade18e7031ad555efeeeac55ca9d1b5f37c6e93698964befff2cb20abe6f05fca422cf682e997cf594faf43a600e9e04d89af288984ae3ddf
+Size (metasm-1.0.6.gem) = 808448 bytes

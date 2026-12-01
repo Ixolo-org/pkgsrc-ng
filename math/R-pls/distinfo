@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2024/11/09 22:31:33 mef Exp $
+
+BLAKE2s (R/pls_2.8-5.tar.gz) = ce218960dcd4ce2cb42b9d82be9fc99f8da8e54f73e1050c2e088e9839d8c757
+SHA512 (R/pls_2.8-5.tar.gz) = 1c0bc3c39a34871b6e27f3ba5e94d0cfc8399456c8d202f614b6ad156ffa3fa37dfa24fb305fc2be54ae16fab0c1a9fa9b225de3f0eb0ffd059710e8e7825f7a
+Size (R/pls_2.8-5.tar.gz) = 4367047 bytes

@@ -1,10 +1,6 @@
-$NetBSD: distinfo,v 1.22 2015/11/03 00:08:42 agc Exp $
+$NetBSD: distinfo,v 1.47 2026/01/15 13:42:27 gdt Exp $
 
-SHA1 (gpsd-2.96.tar.gz) = a3674940e3325ccc1dc6d2890eb18d31a978425c
-RMD160 (gpsd-2.96.tar.gz) = cb37dc7811f8e7880a091fe7bec69a38efa4fda9
-SHA512 (gpsd-2.96.tar.gz) = cc68c8606a956cfcefd820136b73d9e0786085b72ee2b0ac8465fb641cc5a252ce7a3487aa1778d996547c42d00ae1908725b4b09b732b25a7cf5f9d501659c0
-Size (gpsd-2.96.tar.gz) = 1554607 bytes
-SHA1 (patch-aa) = b77bd7491ee890fc66f807cbfe4c6d62423d67d5
-SHA1 (patch-gpsd.h-tail) = 00e60adb91758777ded2e8874e997990b7bc65a2
-SHA1 (patch-gpspipe.c) = 6ce6a212dd08abb563d5e88410dab92869e249c8
-SHA1 (patch-serial.c) = e6fb2be909efcb55fbdbbfa8a799a6dc79b6c99d
+BLAKE2s (gpsd-3.27.5.tar.gz) = 38b4f28c4fe84be236daba2d4329e36ff173dc41aa517a58269830648d245e2e
+SHA512 (gpsd-3.27.5.tar.gz) = d48767f6c580a65300e0e5e1ccc5ec580b17224486732732b1ed315563e2d7ed8000ed65d9dba0a8b2b55731c7fda25876d658b3a44db9545d4b901098cee7ac
+Size (gpsd-3.27.5.tar.gz) = 5995999 bytes
+SHA1 (patch-SConscript) = 15c1a17dcd35d654dab24b3eca931af8c876e528

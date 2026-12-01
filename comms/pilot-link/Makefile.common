@@ -1,17 +1,19 @@
-# $NetBSD: Makefile.common,v 1.14 2010/03/15 12:34:32 wiz Exp $
+# $NetBSD: Makefile.common,v 1.18 2026/08/04 12:04:27 gdt Exp $
 # used by comms/p5-pilot-link/Makefile
 # used by comms/pilot-link/Makefile
 # used by comms/pilot-link-libs/Makefile
 
+# This claims to be upstream; the old domain is gone.
+#   https://github.com/desrod/pilot-link/releases/tag/v0.15.0
 DISTNAME=		pilot-link-${PILOT_LINK_VERS}
 CATEGORIES=		comms
-MASTER_SITES=		http://downloads.pilot-link.org/
+MASTER_SITES=		#
 EXTRACT_SUFX=		.tar.bz2
 
 PILOT_LINK_VERS=	0.12.5
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE?=		http://www.pilot-link.org/
+#HOMEPAGE?=		http://www.pilot-link.org/
 LICENSE=		gnu-gpl-v2 AND gnu-lgpl-v2
 
 USE_LANGUAGES=		c
@@ -25,14 +27,11 @@ CONFIGURE_ARGS+=	--without-libiconv
 .else
 CONFIGURE_ARGS+=	--with-libiconv
 .endif
-CONFIGURE_ARGS+=	--with-cpp
 
 CONFIGURE_ARGS+=	--without-java
-CONFIGURE_ARGS+=	--without-itcl
-CONFIGURE_ARGS+=	--without-perl5
+CONFIGURE_ARGS+=	--without-perl # is overridden in p5-pilot-link
 CONFIGURE_ARGS+=	--without-python
 CONFIGURE_ARGS+=	--without-tcl
-CONFIGURE_ARGS+=	--without-tk
 
 DISTINFO_FILE=		${.CURDIR}/../../comms/pilot-link/distinfo
 PATCHDIR=		${.CURDIR}/../../comms/pilot-link/patches

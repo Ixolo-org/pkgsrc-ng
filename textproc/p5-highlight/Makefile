@@ -1,15 +1,14 @@
-# $NetBSD: Makefile,v 1.4 2016/06/08 19:24:47 wiz Exp $
+# $NetBSD: Makefile,v 1.30 2026/07/16 19:05:30 wiz Exp $
 
-PKGREVISION= 2
-.include "../../textproc/highlight/Makefile.common"
+PKGREVISION= 1
+.include "../../textproc/libhighlight/Makefile.common"
 
 PKGNAME=		p5-highlight-${VERSION}
-COMMENT+=		 (Perl bindings)
+COMMENT+=		(Perl bindings)
 
-BUILD_DEPENDS+=		swig-[0-9]*:../../devel/swig
-DEPENDS+=		highlight-[0-9]*:../../textproc/highlight
+TOOL_DEPENDS+=		swig3-[0-9]*:../../devel/swig3
 
-BUILD_DIRS=		examples/swig
+BUILD_DIRS=		extras/swig
 BUILD_TARGET=		perl
 
 USE_TOOLS+=		perl:run
@@ -17,10 +16,25 @@ CFLAGS+=		-fPIC
 
 INSTALLATION_DIRS=	${PERL5_SUB_INSTALLVENDORARCH}/auto/highlight
 
-do-install:
-	cd ${WRKSRC}/examples/swig && \
-	${INSTALL_DATA} highlight.pm ${DESTDIR}${PREFIX}/${PERL5_SUB_INSTALLVENDORARCH}/ && \
-	${INSTALL_DATA} highlight.so ${DESTDIR}${PREFIX}/${PERL5_SUB_INSTALLVENDORARCH}/auto/highlight/
+.include "../../mk/bsd.prefs.mk"
 
-.include "../../lang/perl5/buildlink3.mk"
+.if ${OPSYS} == "Darwin"
+PERL_DLEXT=		bundle
+SUBST_CLASSES+=		load
+SUBST_STAGE.load=	pre-configure
+SUBST_FILES.load=	extras/swig/makefile
+SUBST_SED.load=		-e 's|-shared -s highlight_wrap\.o|-bundle -s highlight_wrap.o|g'
+.else
+PERL_DLEXT=		so
+.endif
+PLIST_SUBST+=		PERL_DLEXT=${PERL_DLEXT}
+
+do-install:
+	cd ${WRKSRC}/extras/swig && \
+	${INSTALL_DATA} highlight.pm ${DESTDIR}${PREFIX}/${PERL5_SUB_INSTALLVENDORARCH}/ && \
+	${INSTALL_LIB} highlight.so ${DESTDIR}${PREFIX}/${PERL5_SUB_INSTALLVENDORARCH}/auto/highlight/highlight.${PERL_DLEXT}
+
+PERL5_LDFLAGS=		-L${PERL5_INSTALLARCHLIB}/CORE
+.include "../../lang/perl5/module.mk"
+.include "../../textproc/libhighlight/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

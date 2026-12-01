@@ -1,25 +1,25 @@
-# $NetBSD: Makefile,v 1.19 2016/07/09 06:39:06 wiz Exp $
+# $NetBSD: Makefile,v 1.29 2023/06/06 12:42:25 riastradh Exp $
 
-DISTNAME=	igerman98-20160407
+DISTNAME=	igerman98-20161207
 PKGNAME=	${DISTNAME:S/igerman98/hunspell-de/}
-PKGREVISION=	1
+PKGREVISION=	6
 CATEGORIES=	textproc
-MASTER_SITES=	http://www.j3e.de/ispell/igerman98/dict/
+MASTER_SITES=	https://www.j3e.de/ispell/igerman98/dict/
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.j3e.de/ispell/igerman98/
+HOMEPAGE=	https://www.j3e.de/ispell/igerman98/
 COMMENT=	German dictionaries for hunspell
 LICENSE=	gnu-gpl-v2 OR gnu-gpl-v3
 
-BUILD_DEPENDS+=	ispell>=3.1.20nb1:../../textproc/ispell
+TOOL_DEPENDS+=	ispell>=3.1.20nb1:../../textproc/ispell
 DEPENDS+=	hunspell>=1.1.5:../../textproc/hunspell
 
 USE_LANGUAGES=	# none
 
-BUILD_TARGET=   hunspell-all
-USE_TOOLS+=     gmake perl sed
-REPLACE_PERL=   bin/clear_affix.pl bin/dic2iso.pl bin/grepl bin/lcfirst.pl \
+BUILD_TARGET=	hunspell-all
+USE_TOOLS+=	gmake perl sed
+REPLACE_PERL=	bin/clear_affix.pl bin/dic2iso.pl bin/grepl bin/lcfirst.pl \
 		bin/sq.pl bin/uniqflag.pl bin/unsq.pl bin/extractlines.pl \
 		bin/hunspell-optimize-roothelper.pl bin/myspellfixprefix.pl
 

@@ -1,4 +1,4 @@
-# $NetBSD: pcc.mk,v 1.8 2015/10/09 17:27:09 he Exp $
+# $NetBSD: pcc.mk,v 1.11 2026/01/18 21:08:07 wiz Exp $
 #
 # This is the compiler definition for the PCC compiler.
 #
@@ -18,7 +18,7 @@ COMPILER_PCC_MK=	defined
 
 .include "../../mk/bsd.prefs.mk"
 
-PCCBASE?=		${LOCALBASE}
+PCCBASE?=		${TOOLBASE}
 
 # common definitions
 _COMPILER_TYPE.c=	CC
@@ -50,20 +50,17 @@ PKG_${t}:=		${PCCBASE}/bin/${n}
 .  endfor
 .endfor
 
-# Turn on C99 support if required
-#.if !empty(USE_LANGUAGES:Mc99)
-#_WRAP_EXTRA_ARGS.CC+=	-xc99
-#.endif
+# Export flags to turn on c99 mode to the generic processing code in ../compiler.mk.
+# TODO: enable and test
+# _C_STD_FLAG.c99=	-xc99
 
 _LINKER_RPATH_FLAG=	-R
 
 _COMPILER_RPATH_FLAG=	-Wl,-R
 
 .if exists(${CCPATH})
-CC_VERSION_STRING!=	${CCPATH} -v 2>&1 || ${TRUE}
 CC_VERSION!=		${CCPATH} -v 2>&1 | ${GREP} -E '^(pcc|Portable C Compiler)'
 .else
-CC_VERSION_STRING?=	${CC_VERSION}
 CC_VERSION?=		pcc
 .endif
 

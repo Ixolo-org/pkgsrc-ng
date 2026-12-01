@@ -1,18 +1,18 @@
-# $NetBSD: Makefile,v 1.22 2016/03/29 22:05:47 joerg Exp $
+# $NetBSD: Makefile,v 1.27 2025/05/16 20:15:39 zafer Exp $
 
 DISTNAME=	postal-0.70
-PKGREVISION=	4
+PKGREVISION=	6
 CATEGORIES=	benchmarks
-MASTER_SITES=	http://www.coker.com.au/postal/
+MASTER_SITES=	https://www.coker.com.au/postal/
 EXTRACT_SUFX=	.tgz
 
-MAINTAINER=	david@silicium.ath.cx
-HOMEPAGE=	http://www.coker.com.au/postal/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://www.coker.com.au/postal/
 COMMENT=	Tool for benchmarking SMTP/POP servers
 LICENSE=	gnu-gpl-v3
 
 GNU_CONFIGURE=	yes
-USE_LANGUAGES=	c c++
+USE_LANGUAGES=	c c++03
 USE_TOOLS+=	gmake
 
 .include "../../security/openssl/buildlink3.mk"

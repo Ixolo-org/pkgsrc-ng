@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2022/12/18 02:17:25 mef Exp $
+
+BLAKE2s (R/iterators_1.0.14.tar.gz) = ea47d3e9a1482e13e1199b9159d2c5d28859ff298b3897c46df0dabd39a6f403
+SHA512 (R/iterators_1.0.14.tar.gz) = b63be3c43ba57cce4d65a9c73ea26c8b8444b60a2d5a2d69408b33396fd290c305de3be69cb50e4aabed733ad7f37d4676691477afc29f1431c6909df29965d2
+Size (R/iterators_1.0.14.tar.gz) = 300266 bytes

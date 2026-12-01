@@ -1,35 +1,26 @@
-# $NetBSD: options.mk,v 1.1 2015/04/19 23:10:52 rodent Exp $
+# $NetBSD: options.mk,v 1.7 2026/01/06 11:18:46 wiz Exp $
 
 PKG_OPTIONS_VAR=	PKG_OPTIONS.serd
-PKG_SUPPORTED_OPTIONS=	debug doc tests valgrind
-PKG_SUGGESTED_OPTIONS+=	# blank
-PLIST_VARS+=		doc
+PKG_SUPPORTED_OPTIONS=	doc tests
 
 .include "../../mk/bsd.options.mk"
 
-.if !empty(PKG_OPTIONS:Mdebug)
-BUILD_DEBUG=		--debug
-.else
-BUILD_DEBUG=		# blank
-.endif
+PLIST_VARS+=	doc
 
 .if !empty(PKG_OPTIONS:Mdoc)
-BUILD_DOC=		--docs
-BUILD_DEPENDS+=		doxygen-[0-9]*:../../devel/doxygen
-PLIST.doc=		yes
+MESON_ARGS+=	-Ddocs=enabled
+TOOL_DEPENDS+=	doxygen-[0-9]*:../../devel/doxygen
+PYTHON_VERSIONS_INCOMPATIBLE=	310 311 # py-sphinx
+TOOL_DEPENDS+=	${PYPKGPREFIX}-sphinx>0:../../textproc/py-sphinx
+TOOL_DEPENDS+=	${PYPKGPREFIX}-sphinx-lv2-theme>0:../../textproc/py-sphinx-lv2-theme
+TOOL_DEPENDS+=	${PYPKGPREFIX}-sphinxygen>0:../../textproc/py-sphinxygen
+PLIST.doc=	yes
 .else
-BUILD_DOC=		# blank
+MESON_ARGS+=	-Ddocs=disabled
 .endif
 
 .if !empty(PKG_OPTIONS:Mtests)
-BUILD_TESTS=		--test
+MESON_ARGS+=	-Dtests=enabled
 .else
-BUILD_TESTS=		# blank
-.endif
-
-.if !empty(PKG_OPTIONS:Mvalgrind)
-BUILD_VALGRIND=		--grind
-BUILD_DEPENDS+=		valgrind-[0-9]*:../../devel/valgrind
-.else
-BUILD_VALGRIND=		# blank
+MESON_ARGS+=	-Dtests=disabled
 .endif

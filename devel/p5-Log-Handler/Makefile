@@ -1,13 +1,14 @@
-# $NetBSD: Makefile,v 1.13 2016/08/10 23:47:14 wen Exp $
+# $NetBSD: Makefile,v 1.25 2026/07/16 19:02:44 wiz Exp $
 #
 
-DISTNAME=	Log-Handler-0.88
+DISTNAME=	Log-Handler-0.90
 PKGNAME=	p5-${DISTNAME}
+PKGREVISION=	6
 CATEGORIES=	devel
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Log/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Log-Handler/
+HOMEPAGE=	https://metacpan.org/release/Log-Handler
 COMMENT=	Log messages to several outputs
 LICENSE=	${PERL5_LICENSE}
 

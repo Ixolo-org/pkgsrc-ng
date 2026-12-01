@@ -1,34 +1,25 @@
-# $NetBSD: Makefile,v 1.17 2015/09/09 23:40:08 gdt Exp $
+# $NetBSD: Makefile,v 1.66 2026/06/28 15:41:21 wiz Exp $
 
-VERSION=		1.9.4
-PKGNAMEBASE=		pyproj
-DISTNAME=		v${VERSION}rel
-DIST_SUBDIR=		pyproj
-EGG_NAME=		${PKGNAMEBASE}-${VERSION}
-PKGNAME=		${PYPKGPREFIX}-${PKGNAMEBASE:S/pyproj/proj/}-${VERSION}
-PKGREVISION=		1
-CATEGORIES=		geography
-MASTER_SITES=		${MASTER_SITE_GITHUB:=jswhit/pyproj/archive/}
+DISTNAME=	pyproj-3.7.1
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME:S/py//}
+PKGREVISION=	5
+CATEGORIES=	geography
+MASTER_SITES=	${MASTER_SITE_PYPI:=p/pyproj/}
 
-MAINTAINER=		gdt@NetBSD.org
-HOMEPAGE=		https://jswhit.github.io/pyproj/
-COMMENT=		Python wrapper for proj
-LICENSE=		mit
+MAINTAINER=	gdt@NetBSD.org
+HOMEPAGE=	https://github.com/pyproj4/pyproj
+COMMENT=	Python interface to PROJ.4 library
+LICENSE=	mit
 
-WRKSRC=			${WRKDIR}/${PKGNAMEBASE}-${VERSION}rel
+TOOL_DEPENDS+=	${PYPKGPREFIX}-certifi>=0:../../security/py-certifi
+TOOL_DEPENDS+=	${PYPKGPREFIX}-cython>=0:../../devel/py-cython
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
 
-INSTALLATION_DIRS=	share/doc/${PKGNAME_NOREV}
+PYTHON_VERSIONS_INCOMPATIBLE=	310 311
 
-# Horrible kludge: the package has a private copy of projects.h, which
-# proj used to not install, and the private copy has RCSID-type macros
-# which are needed.  Until this is fixed upstream, avoid the
-# proj-provided projects.h.
-pre-build:
-	rm ${WRKDIR}/.buildlink/include/projects.h
+# tests fail
+# https://github.com/pyproj4/pyproj/issues/1447
 
-post-install:
-	${INSTALL} ${WRKSRC}/README.md ${DESTDIR}${PREFIX}/share/doc/${PKGNAME_NOREV}
-
-.include "../../lang/python/distutils.mk"
 .include "../../geography/proj/buildlink3.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

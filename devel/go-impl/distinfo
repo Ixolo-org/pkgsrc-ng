@@ -1,0 +1,23 @@
+$NetBSD: distinfo,v 1.2 2025/03/09 19:54:31 bsiegert Exp $
+
+BLAKE2s (golang.org_x_mod_@v_v0.14.0.mod) = 756609d6566fdcb4fd11633882849e0163d09de134e085f0aa006dcbb10825e0
+SHA512 (golang.org_x_mod_@v_v0.14.0.mod) = d741bbf0270c5cda8ff6abb6c3aeec25f5edadae32df5f146c4c88b9c30abef2f2e9bc69f214757b4702f2df9dc08fbd2073e4fa64e683850d33a60806c8c4ba
+Size (golang.org_x_mod_@v_v0.14.0.mod) = 84 bytes
+BLAKE2s (golang.org_x_mod_@v_v0.14.0.zip) = 2bcf3d8b0da751aa74f0188bc91c7890489b8c43d6b2955774fc9971ba1f21fb
+SHA512 (golang.org_x_mod_@v_v0.14.0.zip) = db54bd61ae6f202ed46814499ec5808c83642cc66e5ac2a32880cb3a348fb4011dec6674c9886f7c5d5c99d6a7a730273ce92e6f242d072a8b069f6aa01d63b3
+Size (golang.org_x_mod_@v_v0.14.0.zip) = 165104 bytes
+BLAKE2s (golang.org_x_sys_@v_v0.16.0.mod) = 546db01fa3b030f3f3b5f8d3674bc29d1f026a60a57e474fff3e1cd44fe694a1
+SHA512 (golang.org_x_sys_@v_v0.16.0.mod) = ec229018bf6fa169913d0c66821fc296766b8a71720123e8d8cfcf5b8b8da110e338d03b8233b1224b8586ea9d9e4231b9720c1f806d4be2523413c521acf97b
+Size (golang.org_x_sys_@v_v0.16.0.mod) = 33 bytes
+BLAKE2s (golang.org_x_sys_@v_v0.16.0.zip) = f24aed4816e410667a969a9cad5e4bbc98b112ff60fe0a26326a09f6aebbe119
+SHA512 (golang.org_x_sys_@v_v0.16.0.zip) = 7ed2338bf9d919df90b3d1d67cd1d959e8741ab4d82e33ffc50b05d08ea4ae243d1cafdde2b57173f5348f5386b520edefaa5abbc484971534e9e9e02c7f0132
+Size (golang.org_x_sys_@v_v0.16.0.zip) = 1902594 bytes
+BLAKE2s (golang.org_x_tools_@v_v0.17.0.mod) = 125cb657f21418985f2fe41a96faf9f214d13a02663c754da53fd7c66f037a72
+SHA512 (golang.org_x_tools_@v_v0.17.0.mod) = 3c993a8fb020fa29eb2abe6ea6c6f14a6b5196607205203bc4c9ada0ac99e1aed290e26849fe2a7c9d09b6de37121f3483b19c14054b0b076fc690aca0d0906a
+Size (golang.org_x_tools_@v_v0.17.0.mod) = 168 bytes
+BLAKE2s (golang.org_x_tools_@v_v0.17.0.zip) = e93b2f135bc3a25c1e212956cf2938208f5508c2b04fd0f37ca6ac0407a7a2df
+SHA512 (golang.org_x_tools_@v_v0.17.0.zip) = 4e37f98c6a12df91ef29a3229e9131e305dd31bdda561b6b63c9682d18527a1cecc7c4dec27fbb3baa32d652b82cc62d7751c3c203f939d01dde9a9df7b2a079
+Size (golang.org_x_tools_@v_v0.17.0.zip) = 3148561 bytes
+BLAKE2s (impl-1.4.0.tar.gz) = edf95ff044949d3ea2def0846de5fdf456d890990f511bd7ac766650c8bce102
+SHA512 (impl-1.4.0.tar.gz) = 4ecd3cad79175341c0075acae06e8a4e203242e896c0bc3ac193c62dd371e97277794b0c0cf560671952bdf977c13cad1d2f7093b369ed16e56449757f681881
+Size (impl-1.4.0.tar.gz) = 13721 bytes

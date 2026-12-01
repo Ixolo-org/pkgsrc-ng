@@ -1,22 +1,25 @@
-# $NetBSD: Makefile,v 1.4 2013/03/10 10:40:50 hiramatsu Exp $
+# $NetBSD: Makefile,v 1.6 2026/01/08 15:54:29 ryoon Exp $
 #
 
 DISTNAME=	SKK-JISYO.L.${SKKJISYO_VERS}
 PKGNAME=	skk-jisyo-${SKKJISYO_VERS}
+PKGREVISION=	1
 CATEGORIES=	japanese inputmethod
-MASTER_SITES=	${MASTER_SITE_FREEBSD_LOCAL:=matusita/skk-jisyo/}
-EXTRACT_SUFX=	.bz2
+MASTER_SITES=	${MASTER_SITE_LOCAL}
+EXTRACT_SUFX=	.gz
 
 MAINTAINER=	ryoon@NetBSD.org
 HOMEPAGE=	http://openlab.ring.gr.jp/skk/wiki/wiki.cgi?page=SKK%BC%AD%BD%F1
 COMMENT=	Dictionary collection for SKK
 LICENSE=	gnu-gpl-v2
 
+WRKSRC=		${WRKDIR}
+
 CONFLICTS=	skkserv<3.9.4nb7
 
 NO_BUILD=	yes
 
-SKKJISYO_VERS=	201212
+SKKJISYO_VERS=	20200809
 
 INSTALLATION_DIRS+=	${PREFIX}/share/skk
 

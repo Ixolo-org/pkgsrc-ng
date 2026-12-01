@@ -1,4 +1,4 @@
-# $NetBSD: builtin.mk,v 1.16 2016/04/07 10:02:13 adam Exp $
+# $NetBSD: builtin.mk,v 1.22 2024/01/13 20:07:33 riastradh Exp $
 
 BUILTIN_PKG:=	freetype2
 
@@ -29,7 +29,7 @@ MAKEVARS+=		IS_BUILTIN.freetype2
 ### a package name to represent the built-in package.
 ###
 .if !defined(BUILTIN_PKG.freetype2) && \
-    !empty(IS_BUILTIN.freetype2:M[yY][eE][sS]) && \
+    ${IS_BUILTIN.freetype2:tl} == yes && \
     empty(H_FREETYPE2:M__nonexistent__)
 BUILTIN_VERSION.freetype2!=						\
 	${AWK} 'BEGIN { p = ".0" }					\
@@ -37,10 +37,10 @@ BUILTIN_VERSION.freetype2!=						\
 		/\#define[ 	]*FREETYPE_MINOR/ { m = "."$$3 }	\
 		/\#define[ 	]*FREETYPE_PATCH/ { p = "."$$3 }	\
 		END { printf "%s%s%s\n", M, m, p }'			\
-		${H_FREETYPE2}
+		${_CROSS_DESTDIR:U:Q}${H_FREETYPE2:Q}
 BUILTIN_PKG.freetype2=	freetype2-${BUILTIN_VERSION.freetype2}
 .endif
-MAKEVARS+=	BUILTIN_PKG.freetype2
+MAKEVARS+=		BUILTIN_PKG.freetype2
 
 ###
 ### Determine whether we should use the built-in implementation if it
@@ -52,12 +52,12 @@ USE_BUILTIN.freetype2=	no
 .  else
 USE_BUILTIN.freetype2=	${IS_BUILTIN.freetype2}
 .    if defined(BUILTIN_PKG.freetype2) && \
-        !empty(IS_BUILTIN.freetype2:M[yY][eE][sS])
+        ${IS_BUILTIN.freetype2:tl} == yes
 USE_BUILTIN.freetype2=	yes
 .      for _dep_ in ${BUILDLINK_API_DEPENDS.freetype2}
-.        if !empty(USE_BUILTIN.freetype2:M[yY][eE][sS])
+.        if ${USE_BUILTIN.freetype2:tl} == yes
 USE_BUILTIN.freetype2!=							\
-	if ${PKG_ADMIN} pmatch ${_dep_:Q} ${BUILTIN_PKG.freetype2:Q}; then \
+	if ${PKG_ADMIN} pmatch ${_dep_:Q} ${BUILTIN_PKG.freetype2}; then \
 		${ECHO} yes;						\
 	else								\
 		${ECHO} no;						\
@@ -67,7 +67,7 @@ USE_BUILTIN.freetype2!=							\
 .    endif
 .  endif  # PREFER.freetype2
 .endif
-MAKEVARS+=	USE_BUILTIN.freetype2
+MAKEVARS+=		USE_BUILTIN.freetype2
 
 ###
 ### The section below only applies if we are not including this file
@@ -77,23 +77,21 @@ MAKEVARS+=	USE_BUILTIN.freetype2
 .include "../../mk/x11.builtin.mk"
 
 CHECK_BUILTIN.freetype2?=	no
-.if !empty(CHECK_BUILTIN.freetype2:M[nN][oO])
+.if ${CHECK_BUILTIN.freetype2:tl} == no
 
-.  if !empty(USE_BUILTIN.freetype2:M[nN][oO])
+.  if ${USE_BUILTIN.freetype2:tl} == no
 BUILDLINK_API_DEPENDS.freetype2+=	freetype2>=2.1.3
 .  else
-.    if !empty(MACHINE_PLATFORM:MNetBSD-[67].*-*) && \
+.    if ${MACHINE_PLATFORM:MNetBSD-[67].*-*} && \
 	(("${BUILTIN_VERSION.freetype2}" == "2.4.5") || \
 	("${BUILTIN_VERSION.freetype2}" == "2.5.3"))
-_FT2_VER_MAP.2.5.3=17.2.11
-_FT2_VER_MAP.2.4.5=13.0.7
-SUBST_CLASSES+=		fx-ft2-pc-version
-SUBST_STAGE.fx-ft2-pc-version=	post-wrapper
-SUBST_MESSAGE.fx-ft2-pc-version=\
-       Fixes wrong module version in freetype2.pc
-SUBST_FILES.fx-ft2-pc-version=	${BUILDLINK_X11_DIR}/lib/pkgconfig/freetype2.pc
-SUBST_SED.fx-ft2-pc-version=   \
-       -e 's|^\(Version:\).*|\1 ${_FT2_VER_MAP.${BUILTIN_VERSION.freetype2}}|'
+_FT2_VER_MAP.2.5.3=			17.2.11
+_FT2_VER_MAP.2.4.5=			13.0.7
+SUBST_CLASSES+=				fx-ft2-pc-version
+SUBST_STAGE.fx-ft2-pc-version=		post-wrapper
+SUBST_MESSAGE.fx-ft2-pc-version=	Fixes wrong module version in freetype2.pc
+SUBST_FILES.fx-ft2-pc-version=		${BUILDLINK_X11_DIR}/lib/pkgconfig/freetype2.pc
+SUBST_SED.fx-ft2-pc-version=		-e 's|^\(Version:\).*|\1 ${_FT2_VER_MAP.${BUILTIN_VERSION.freetype2}}|'
 .    endif
 .  endif
 

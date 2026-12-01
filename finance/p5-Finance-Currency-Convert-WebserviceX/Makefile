@@ -1,19 +1,20 @@
-# $NetBSD: Makefile,v 1.12 2016/06/08 19:23:51 wiz Exp $
+# $NetBSD: Makefile,v 1.24 2026/07/16 19:03:52 wiz Exp $
 
 DISTNAME=	Finance-Currency-Convert-WebserviceX-0.07001
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	8
+PKGREVISION=	18
 CATEGORIES=	finance perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/C/CL/CLACO/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/perldoc?Finance::Currency::Convert::WebserviceX
+HOMEPAGE=	https://metacpan.org/pod/Finance::Currency::Convert::WebserviceX
 COMMENT=	Lightweight currency conversion using WebserviceX.NET
 LICENSE=	${PERL5_LICENSE}
 
 DEPENDS+=	p5-libwww>=0:../../www/p5-libwww
 
 USE_LANGUAGES=	# empty
+MAKE_ENV+=	PERL_USE_UNSAFE_INC=1
 PERL5_PACKLIST=	auto/Finance/Currency/Convert/WebserviceX/.packlist
 
 PERL5_MODULE_TYPE=	Module::Install::Bundled

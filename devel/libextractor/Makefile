@@ -1,39 +1,65 @@
-# $NetBSD: Makefile,v 1.65 2016/08/03 10:22:10 adam Exp $
+# $NetBSD: Makefile,v 1.148 2026/09/19 13:47:56 wiz Exp $
 
-DISTNAME=	libextractor-0.5.20c
-PKGREVISION=	25
+DISTNAME=	libextractor-1.15
+PKGREVISION=	1
 CATEGORIES=	devel
-MASTER_SITES=	http://gnunet.org/libextractor/download/
+MASTER_SITES=	${MASTER_SITE_GNU:=libextractor/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://gnunet.org/libextractor/
+HOMEPAGE=	https://www.gnu.org/software/libextractor/
 COMMENT=	Metadata extractor for various file data types
-
-MAKE_JOBS_SAFE=		no
+LICENSE=	gnu-gpl-v3
 
 USE_LIBTOOL=		yes
 USE_LANGUAGES=		c c++
+USE_CXX_FEATURES=	c++11
 USE_PKGLOCALEDIR=	yes
-USE_TOOLS+=		gmake pkg-config
+USE_TOOLS+=		gmake msgfmt msgmerge pkg-config xgettext
 GNU_CONFIGURE=		yes
 INFO_FILES=		yes
 PTHREAD_OPTS+=		require
 
-CONFLICTS=		csound-{bath,dev}-*	# bin/extract
+TEST_TARGET=		check
+
+PKGCONFIG_OVERRIDE=		libextractor.pc
+PKGCONFIG_OVERRIDE_STAGE=	post-configure
+
+CONFLICTS=		csound-{bath,dev}-[0-9]*	# bin/extract
 
 # This package requires dlopen, so save on space by skipping non-PIC libs
 SHLIBTOOL_OVERRIDE=	# empty
 
-DEPENDS+= ImageMagick-[0-9]*:../../graphics/ImageMagick
+# as of 1.15
+# TOTAL: 7
+# PASS:  3
+# SKIP:  0
+# XFAIL: 0
+# FAIL:  4
+# XPASS: 0
+# ERROR: 0
 
+.include "../../archivers/libarchive/buildlink3.mk"
+.include "../../audio/flac/buildlink3.mk"
+.include "../../audio/libsmf/buildlink3.mk"
 .include "../../audio/libvorbis/buildlink3.mk"
 .include "../../converters/libiconv/buildlink3.mk"
 .include "../../devel/gettext-lib/buildlink3.mk"
 .include "../../devel/libgsf/buildlink3.mk"
-.include "../../devel/libltdl/convenience.mk"
+.include "../../devel/libltdl/buildlink3.mk"
 .include "../../devel/zlib/buildlink3.mk"
+.include "../../graphics/ImageMagick/buildlink3.mk"
+.include "../../graphics/exiv2/buildlink3.mk"
+.include "../../graphics/giflib/buildlink3.mk"
+.include "../../graphics/tiff/buildlink3.mk"
+.include "../../multimedia/ffmpeg8/buildlink3.mk"
 .include "../../multimedia/libmpeg2/buildlink3.mk"
-.include "../../x11/gtk2/buildlink3.mk"
+.include "../../multimedia/mp4v2/buildlink3.mk"
+.include "../../print/poppler-cpp/buildlink3.mk"
+.include "../../security/openssl/buildlink3.mk"
+.include "../../sysutils/file/buildlink3.mk"
+.include "../../textproc/iso-codes/buildlink3.mk"
+.include "../../www/tidy/buildlink3.mk"
 .include "../../mk/dlopen.buildlink3.mk"
+.include "../../mk/jpeg.buildlink3.mk"
 .include "../../mk/pthread.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

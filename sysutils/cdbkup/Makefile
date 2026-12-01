@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.26 2016/07/09 06:38:58 wiz Exp $
+# $NetBSD: Makefile,v 1.33 2022/06/28 11:35:54 wiz Exp $
 
 DISTNAME=		cdbkup-1.0
-PKGREVISION=		12
+PKGREVISION=		17
 CATEGORIES=		sysutils
 MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=cdbkup/}
 
 MAINTAINER=		mishka@NetBSD.org
-HOMEPAGE=		http://sourceforge.net/projects/cdbkup/
+HOMEPAGE=		https://sourceforge.net/projects/cdbkup/
 COMMENT=		CD-R(W) backup/restore system
 
 DEPENDS+=		{cdrtools,cdrtools-ossdvd}>=1.10:../../sysutils/cdrtools
@@ -18,6 +18,9 @@ CONFIGURE_ENV+=		DATE=${TOOLS_DATE:Q}
 CONFIGURE_ENV+=		GNUTAR=${TOOLS_GTAR:Q}
 CONFIGURE_ENV+=		ac_cv_path_BZIP=${TOOLS_PATH.bzip2:Q}
 CONFIGURE_ENV+=		ac_cv_path_GZIP=${TOOLS_PATH.gzip:Q}
+
+# Actually a bash script, would need REPLACE_BASH for running
+CHECK_PORTABILITY_SKIP+=	test/test-suite.in
 
 .include "../../mk/bsd.prefs.mk"
 

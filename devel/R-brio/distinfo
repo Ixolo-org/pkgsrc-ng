@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2024/10/17 14:04:23 mef Exp $
+
+BLAKE2s (R/brio_1.1.5.tar.gz) = 2acc890c5cab7c6b00e827773cc573d8d4d0aa14e526838e52378dbc9e790a98
+SHA512 (R/brio_1.1.5.tar.gz) = caa42cf6e6531e13074f34314c1ed3f9bcf8c14213729d9f9eb167d51f517b58b83f231c30035183bed76fd4ca1d5cb12a121be8eb66c4f04192e2264822c64b
+Size (R/brio_1.1.5.tar.gz) = 13172 bytes

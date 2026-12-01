@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.26 2016/08/07 06:26:09 wen Exp $
+$NetBSD: distinfo,v 1.37 2026/06/15 06:47:40 wiz Exp $
 
-SHA1 (Config-IniFiles-2.93.tar.gz) = 2e2c52acb8bd14db35af2b11872684c2de3d9e77
-RMD160 (Config-IniFiles-2.93.tar.gz) = ee8206cf4355dfca206c9dd860bbedb88285887f
-SHA512 (Config-IniFiles-2.93.tar.gz) = eda27eeea6fd2995576ef9f6f39d041525134c8760dba687e5be4f83a7ef69db4a78b7cb3549a867e5751126ce71a77afef84912f1fdf805f4cd5d26321b26b3
-Size (Config-IniFiles-2.93.tar.gz) = 65217 bytes
+BLAKE2s (Config-IniFiles-3.001000.tar.gz) = 2fb951cadebddd4feb38f6e6d03d3d2a8cd1cd4998942da9af9a1d5692b27588
+SHA512 (Config-IniFiles-3.001000.tar.gz) = a985abdf2bb33baa6a60f7fd4c68c6ee45c9e5a3a3602dd07c9995b5c6cea6f57be0c9b9c0c781d40f65b6bb774ec5650d2158c682335dbe5648a80cd5e1eda5
+Size (Config-IniFiles-3.001000.tar.gz) = 71583 bytes

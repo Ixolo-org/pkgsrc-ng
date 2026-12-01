@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.21 2016/09/04 09:39:09 wiz Exp $
+$NetBSD: distinfo,v 1.127 2026/06/23 06:00:45 adam Exp $
 
-SHA1 (pytest-3.0.2.tar.gz) = 735f6da188deca14fff78836b6ea81b8a35a44d2
-RMD160 (pytest-3.0.2.tar.gz) = 2c24152fbffa0518fd4168e03d85f7dc51b3a4fa
-SHA512 (pytest-3.0.2.tar.gz) = 38485c73f9df3c76b7b920b6957ffe4fbfd32ca0c46b73a53375a40586a482d270bf71b4457b68d48815d50ad173824b269ece255692ae0d1b13f0b1885ce54f
-Size (pytest-3.0.2.tar.gz) = 727551 bytes
+BLAKE2s (pytest-9.1.1.tar.gz) = 6445854d6db530c18779b64fac6ac14fd7688eb5069eae9241eb5f38b75127bb
+SHA512 (pytest-9.1.1.tar.gz) = 10065997d09e8614ccf064b673e9dde8a4048eb0d701dd1e1e45b9b3751788d1060093aded2b180779852d981b3521b6d08e27fc86fb087b31933e55f57e8292
+Size (pytest-9.1.1.tar.gz) = 1636369 bytes

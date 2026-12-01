@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.1 2015/05/28 11:55:19 markd Exp $
+# $NetBSD: Makefile,v 1.8 2026/03/29 02:55:53 markd Exp $
 
 DISTNAME=	csbulletin.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-1.0
-TEXLIVE_REV=	15878
+PKGNAME=	tex-${DISTNAME:S/./-/}-2025
+TEXLIVE_REV=	77112
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/csbulletin
+HOMEPAGE=	https://ctan.org/pkg/csbulletin
 COMMENT=	Documentation for tex-csbulletin
 LICENSE=	lppl-1.3c
 

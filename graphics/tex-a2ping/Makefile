@@ -1,15 +1,14 @@
-# $NetBSD: Makefile,v 1.10 2016/07/09 06:38:22 wiz Exp $
+# $NetBSD: Makefile,v 1.20 2022/06/28 11:34:08 wiz Exp $
 
 DISTNAME=	a2ping
-PKGNAME=	tex-${DISTNAME}-2.77p
-PKGREVISION=	5
-TEXLIVE_REV=	29725
+PKGNAME=	tex-${DISTNAME}-2.84p
+PKGREVISION=	3
+TEXLIVE_REV=	52964
 
 MAINTAINER=	minskim@NetBSD.org
+HOMEPAGE=	https://ctan.org/pkg/a2ping
 COMMENT=	Advanced PS, PDF, EPS converter
 LICENSE=	gnu-gpl-v2
-
-CONFLICTS+=	teTeX-bin<=3.0nb34
 
 USE_TOOLS+=	perl:run sh:run
 

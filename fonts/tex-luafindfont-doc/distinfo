@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2026/03/26 09:45:04 markd Exp $
+
+BLAKE2s (luafindfont.doc.r75679.tar.xz) = 23e73580c93c23bcd9b75bf6dc96870ef7f49ca05c1564b0a105d27f92ac3c23
+SHA512 (luafindfont.doc.r75679.tar.xz) = 2d9adff649b051416caf7c36461b3671b37ce71de11be9a91cd06e6d3b67b108872b596c555a761b562c98685091d7e6264cb3cdb96f99edb9bb41376c65de4e
+Size (luafindfont.doc.r75679.tar.xz) = 116820 bytes

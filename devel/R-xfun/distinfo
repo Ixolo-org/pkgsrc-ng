@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.21 2026/06/07 22:07:57 mef Exp $
+
+BLAKE2s (R/xfun_0.58.tar.gz) = 2c90d9dcb71bbc0ac30b1b59ad7d2764c88c48a1d2fc8f8b7ab5c61711995d18
+SHA512 (R/xfun_0.58.tar.gz) = e781f5f4bde348bb2aa319f34919fbbede6cf435ddf0568542491b2daea194f50d1aa9a7c9fa8e6107fcecd83ed9c3cb5775fb0f23109b97879860f6a5b3ce4b
+Size (R/xfun_0.58.tar.gz) = 196402 bytes

@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.66 2015/10/11 10:56:44 tron Exp $
+# $NetBSD: Makefile,v 1.72 2026/02/16 18:26:48 tron Exp $
 
-PKGNAME=	rpm2pkg-3.2.3
+PKGNAME=	rpm2pkg-3.3.1
 CATEGORIES=	pkgtools
 NO_CHECKSUM=	yes
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.pkgsrc.org/
+HOMEPAGE=	https://www.pkgsrc.org/
 COMMENT=	Convert RPM archives to NetBSD packages
 LICENSE=	modified-bsd
 
@@ -30,7 +30,9 @@ MAKE_FLAGS+=		ACTIVE_CC=clang
 
 .include "../../mk/bsd.prefs.mk"
 
-.if defined(PKG_DEVELOPER) && ${PKG_DEVELOPER} != "no"
+# using pkgsrc gcc8 fails to build with WARNS on NetBSD with:
+# .../stdlib.h:115:1: error: ignoring attribute ‘pure’ in declaration of a built-in function ‘abs’ because it conflicts with attribute ‘const’ [-Werror=attributes]
+.if defined(PKG_DEVELOPER) && ${PKG_DEVELOPER} != "no" && empty(CC_VERSION:Mgcc-[89]*)
 MAKE_ENV+=	WARNS=4
 .else
 MAKE_ENV+=	NOGCCERROR=yes
@@ -43,5 +45,6 @@ do-install:
 
 .include "../../archivers/bzip2/buildlink3.mk"
 .include "../../archivers/xz/buildlink3.mk"
+.include "../../archivers/zstd/buildlink3.mk"
 .include "../../devel/zlib/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,0 +1,13 @@
+@comment $NetBSD: PLIST,v 1.2 2023/09/01 17:28:28 osa Exp $
+include/nxt_auto_config.h
+include/nxt_unit.h
+include/nxt_unit_field.h
+include/nxt_unit_request.h
+include/nxt_unit_response.h
+include/nxt_unit_sptr.h
+include/nxt_unit_typedefs.h
+include/nxt_unit_websocket.h
+include/nxt_version.h
+include/nxt_websocket_header.h
+lib/libunit.a
+lib/pkgconfig/unit.pc

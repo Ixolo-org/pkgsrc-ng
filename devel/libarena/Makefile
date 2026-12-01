@@ -1,5 +1,4 @@
-# $NetBSD: Makefile,v 1.4 2012/10/31 11:17:10 asau Exp $
-#
+# $NetBSD: Makefile,v 1.7 2026/08/04 20:28:50 wiz Exp $
 
 DISTNAME=	libarena-${SNAPSHOT_DATE}
 CATEGORIES=	devel
@@ -8,12 +7,13 @@ EXTRACT_SUFX=	.tgz
 SNAPSHOT_DATE=	20080221
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.25thandclement.com/~william/projects/libarena.html
+HOMEPAGE=	https://www.25thandclement.com/~william/projects/libarena.html
 COMMENT=	Memory allocator API and implementation
 
 BUILD_TARGET=	pic
 USE_FEATURES=	getenv vsnprintf # XXX strsep should be added to USE_FEATURES
 USE_LIBTOOL=	yes
+USE_TOOLS+=	gmake
 
 EGDIR=		${PREFIX}/share/examples/${PKGBASE}
 
@@ -30,5 +30,11 @@ do-install:
 	${INSTALL_DATA_DIR} ${DESTDIR}${EGDIR} && \
 	${INSTALL_DATA} ${WRKSRC}/regress/stacked.c \
 	    ${DESTDIR}${EGDIR}
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../mk/bsd.pkg.mk"

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.32 2026/08/11 23:14:01 tsutsui Exp $
+
+BLAKE2s (rsvg2-4.3.7.gem) = 558c6c9499d0b63d462ddd26fa335920a8542656a768f7ccca5a9619e2cb611a
+SHA512 (rsvg2-4.3.7.gem) = 6a545793ac8f304c8bea6edc96d00af40d3a305f086bab0f17b05ab1665e295043fae2bc638de7b7c0e3c8d9458dbb9a747d8ccdc1400b9095e9ed8ed7c0a578
+Size (rsvg2-4.3.7.gem) = 29696 bytes

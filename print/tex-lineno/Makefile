@@ -1,14 +1,16 @@
-# $NetBSD: Makefile,v 1.2 2015/04/28 20:08:35 markd Exp $
+# $NetBSD: Makefile,v 1.8 2026/03/30 07:44:20 markd Exp $
 
 DISTNAME=	lineno
-PKGNAME=	tex-${DISTNAME}-4.41
-TEXLIVE_REV=	21442
+PKGNAME=	tex-${DISTNAME}-5.9
+TEXLIVE_REV=	78315
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://ctan.org/pkg/lineno
 COMMENT=	Line numbers on paragraphs
 LICENSE=	lppl-1.3c
 
-CONFLICTS+=	teTeX-texmf<=3.0nb43
+DEPENDS+=	tex-etoolbox-[0-9]*:../../devel/tex-etoolbox
+DEPENDS+=	tex-kvoptions-[0-9]*:../../print/tex-kvoptions
 
 .include "../../print/texlive/package.mk"
 .include "../../mk/bsd.pkg.mk"

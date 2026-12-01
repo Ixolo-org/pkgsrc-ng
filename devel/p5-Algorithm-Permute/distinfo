@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 03:27:54 agc Exp $
+$NetBSD: distinfo,v 1.6 2023/07/04 12:15:59 wen Exp $
 
-SHA1 (Algorithm-Permute-0.12.tar.gz) = 0e82a8cbca7d90fc09a3c8cd8bfe1213a3e9cf1e
-RMD160 (Algorithm-Permute-0.12.tar.gz) = 06e8949a8689aaccefae92727f954c010146202c
-SHA512 (Algorithm-Permute-0.12.tar.gz) = 95d4ef417bd7f781368e15ce35480c0c626c71e48c77912116f627986328cf5b4d15ebccdaf0e4bca2917c028f758374be35fe32f8c588206144cf134d53fb00
-Size (Algorithm-Permute-0.12.tar.gz) = 13187 bytes
+BLAKE2s (Algorithm-Permute-0.17.tar.gz) = 5e6bd7a29348dfdf1d6cb2934275c4a44ac057a8e0f4e3b64d6bcb58fa785f92
+SHA512 (Algorithm-Permute-0.17.tar.gz) = eb7aa9003f12371067c398dd3ed7007615c525a936f618ae867594338d6638ed4d4875aa9b86e5fae6fa4f518d46d56f0392f6415c874b3e509e19b32de8f811
+Size (Algorithm-Permute-0.17.tar.gz) = 74165 bytes

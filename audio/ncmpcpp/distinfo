@@ -1,0 +1,6 @@
+$NetBSD: distinfo,v 1.8 2025/09/27 08:14:14 adam Exp $
+
+BLAKE2s (ncmpcpp-0.10.1.tar.gz) = e13e84b87886bd6d1bc43a70cb8b2b876e1780ec7862344b92121dbbb6d25d25
+SHA512 (ncmpcpp-0.10.1.tar.gz) = f726f46dfca7dd843144babb6efae534b95d3862bdfba522b5a2dee9eb6605eb22bb93521147d42c9df22316fb4512dd33e33831fe23b1202a302110cf27f54c
+Size (ncmpcpp-0.10.1.tar.gz) = 231032 bytes
+SHA1 (patch-src_status.cpp) = a504f4629a504256c211e24326e1b4695820fd79

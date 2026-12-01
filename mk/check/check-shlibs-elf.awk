@@ -1,4 +1,4 @@
-# $NetBSD: check-shlibs-elf.awk,v 1.13 2016/03/10 15:56:24 jperkin Exp $
+# $NetBSD: check-shlibs-elf.awk,v 1.22 2025/01/08 10:28:09 jperkin Exp $
 #
 # Copyright (c) 2007 Joerg Sonnenberger <joerg@NetBSD.org>.
 # All rights reserved.
@@ -38,11 +38,11 @@
 # Check that the resolved DSO belongs to full dependency.
 #
 
-function shquote(IN, out) {
+function shquote(IN,	out) {
 	out = IN;
 	gsub("\\\\", "\\\\", out);
-	gsub("\\\n", "\\n", out);
-	gsub("\\\t", "\\t", out);
+	gsub("\n", "\\n", out);
+	gsub("\t", "\\t", out);
 	gsub(" ", "\\ ", out);
 	gsub("'", "\\'", out);
 	gsub("`", "\\`", out);
@@ -68,36 +68,39 @@ function shquote(IN, out) {
 	return out;
 }
 
-function check_pkg(DSO, pkg, found) {
+function check_pkg(DSO, lib,	pkg, found) {
 	if (destdir == "")
 		return 0
-	if (DSO in pkgcache) {
-		pkg = pkgcache[DSO]
+	if (lib in pkgcache) {
+		pkg = pkgcache[lib]
 	} else {
-		cmd = pkg_info_cmd " -Fe " shquote(DSO) " 2> /dev/null"
+		cmd = pkg_info_cmd " -Fe " shquote(lib) " 2>/dev/null"
 		if ((cmd | getline pkg) < 0) {
 			close(cmd)
 			return 0
 		}
 		close(cmd)
-		pkgcache[DSO] = pkg
+		pkgcache[lib] = pkg
 	}
 	if (pkg == "")
 		return 0
-	found=0
+	found = 0
 	while ((getline < depends_file) > 0) {
 		if ($3 == pkg) {
-			found=1
-			if ($1 != "full")
-				continue
-			close(depends_file)
-			return 0
+			found = 1
+			if ($1 == "full" || $1 == "indirect-full") {
+				close(depends_file)
+				return 0
+			}
 		}
 	}
+	# Ideally we would error here if we found a dependency on any pkgsrc
+	# library that isn't listed in the depends file.  However this doesn't
+	# work for a variety of reasons, not least if the package itself is
+	# already installed and its pkgsrc libraries are found before the ones
+	# in DESTDIR.  A package obviously can't depend on itself...
 	if (found)
-		print DSO ": " pkg " is not a runtime dependency"
-	# Not yet:
-	# print DSO ": " pkg " is not a dependency"
+		print DSO ": " lib ": " pkg " is not a runtime dependency"
 	close(depends_file)
 }
 
@@ -121,36 +124,42 @@ function checkshlib(DSO, needed, rpath, found, dso_rpath, got_rpath, nrpath) {
 	if (!got_rpath)
 		nrpath = split(system_rpath, rpath, ":")
 	close(cmd)
-	nedirs = split(extradirs, edirs, " ")
 	for (p in rpath) {
 		if (rpath[p] == wrkdir ||
 		    substr(rpath[p], 1, length(wrkdir) + 1) == wrkdir "/") {
 			print DSO ": rpath relative to WRKDIR"
 		}
-		for (e = 1; e <= nedirs; e++) {
-			if (rpath[p] == edirs[e] ||
-			    substr(rpath[p], 1, length(edirs[e]) + 1) == edirs[e] "/") {
-				print DSO ": rpath " rpath[p] " relative to CHECK_WRKREF_EXTRA_DIRS directory " edirs[e]
-			}
-		}
 	}
+	ntpaths = split(toxic, tpaths, " ")
+	nedirs = split(extradirs, edirs, " ")
 	for (lib in needed) {
 		found = 0
 		for (p = 1; p <= nrpath; p++) {
-			libfile = cross_destdir rpath[p] "/" lib
-			if (!(libfile in libcache)) {
-				libcache[libfile] = system("test -f " shquote(libfile))
-			}
-			if (!libcache[libfile]) {
-				check_pkg(rpath[p] "/" lib)
-				found = 1
-				break
-			}
 			libfile = destdir rpath[p] "/" lib
 			if (!(libfile in libcache)) {
 				libcache[libfile] = system("test -f " shquote(libfile))
 			}
 			if (!libcache[libfile]) {
+				found = 1
+				break
+			}
+			libfile = cross_destdir rpath[p] "/" lib
+			if (!(libfile in libcache)) {
+				libcache[libfile] = system("test -f " shquote(libfile))
+			}
+			if (!libcache[libfile]) {
+				check_pkg(DSO, rpath[p] "/" lib)
+				for (t = 1; t <= ntpaths; t++) {
+					if (match(rpath[p] "/" lib, tpaths[t])) {
+						print DSO ": resolved path " rpath[p] "/" lib " matches toxic " tpaths[t]
+					}
+				}
+				for (e = 1; e <= nedirs; e++) {
+					if (rpath[p] == edirs[e] ||
+					    substr(rpath[p], 1, length(edirs[e]) + 1) == edirs[e] "/") {
+						print DSO ": rpath " rpath[p] " relative to CHECK_WRKREF_EXTRA_DIRS directory " edirs[e]
+					}
+				}
 				found = 1
 				break
 			}
@@ -169,6 +178,7 @@ BEGIN {
 	readelf = ENVIRON["READELF"]
 	wrkdir = ENVIRON["WRKDIR"]
 	extradirs = ENVIRON["CHECK_WRKREF_EXTRA_DIRS"]
+	toxic = ENVIRON["CHECK_SHLIBS_TOXIC"]
 	pkg_info_cmd = ENVIRON["PKG_INFO_CMD"]
 	depends_file = ENVIRON["DEPENDS_FILE"]
 	if (readelf == "")

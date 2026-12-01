@@ -1,48 +1,63 @@
-# $NetBSD: Makefile,v 1.22 2015/04/25 14:20:46 tnn Exp $
+# $NetBSD: Makefile,v 1.52 2026/09/02 19:01:56 wiz Exp $
 
-DISTNAME=	mednafen-0.8.D.3
-PKGNAME=	mednafen-0.8.13.3
+DISTNAME=	mednafen-1.32.1
 PKGREVISION=	4
 CATEGORIES=	emulators
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=mednafen/}
-EXTRACT_SUFX=	.tar.bz2
+MASTER_SITES=	https://mednafen.github.io/releases/files/
+EXTRACT_SUFX=	.tar.xz
 
-MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://mednafen.sourceforge.net/
+MAINTAINER=	nia@NetBSD.org
+HOMEPAGE=	https://mednafen.github.io/
 COMMENT=	Portable multi-system emulator
 LICENSE=	gnu-gpl-v2
 
+CONFIGURE_ARGS+=	--with-external-mpcdec
+CONFIGURE_ARGS+=	--with-external-tremor
+CONFIGURE_ARGS+=	--with-external-trio
+CONFIGURE_ARGS+=	--with-external-libzstd
+CONFIGURE_ARGS+=	--with-external-lzo
+CONFIGURE_ARGS+=	--disable-alsatest
+CONFIGURE_ARGS+=	--disable-sdltest
+CONFIGURE_ARGS+=	--disable-sdlframework
+
 WRKSRC=			${WRKDIR}/mednafen
 GNU_CONFIGURE=		yes
-USE_TOOLS+=		intltool pkg-config
+USE_TOOLS+=		pkg-config
+USE_TOOLS+=		msgfmt msgmerge xgettext
 USE_LANGUAGES=		c c++
 USE_LIBTOOL=		yes
 USE_PKGLOCALEDIR=	yes
 INSTALLATION_DIRS=	share/doc/mednafen
 
+USE_CXX_FEATURES+=	c++11
+
+# Complains, loudly.
+MKPIE_SUPPORTED=	no
+
+.include "../../mk/oss.buildlink3.mk"
+
+.if ${OSS_TYPE} != "none"
 SUBST_CLASSES+=		dsp
 SUBST_STAGE.dsp=	pre-configure
 SUBST_MESSAGE.dsp=	Fixing path to audio device.
 SUBST_FILES.dsp=	src/sexyal/drivers/oss.cpp src/sexyal/sexyal.cpp
 SUBST_SED.dsp=		-e s,/dev/dsp,${DEVOSSAUDIO},
 
-.include "../../mk/bsd.prefs.mk"
-
-.if ${X11_TYPE} == "modular"
-CONFIGURE_ARGS+=	--x-includes=${PREFIX:Q}/include
-CONFIGURE_ARGS+=	--x-libraries=${PREFIX:Q}/lib
+LDFLAGS+=		${LIBOSSAUDIO}
 .endif
 
 post-install:
 	${INSTALL_DATA} ${WRKSRC}/Documentation/*.html \
 		${DESTDIR}${PREFIX}/share/doc/mednafen
 
-.include "../../audio/esound/buildlink3.mk"
-.include "../../audio/libsndfile/buildlink3.mk"
-.include "../../devel/SDL/buildlink3.mk"
+.include "options.mk"
+.include "../../archivers/lzo/buildlink3.mk"
+.include "../../archivers/zstd/buildlink3.mk"
+.include "../../audio/flac/buildlink3.mk"
+.include "../../audio/musepack/buildlink3.mk"
+.include "../../audio/tremor/buildlink3.mk"
+.include "../../devel/SDL2/buildlink3.mk"
 .include "../../devel/gettext-lib/buildlink3.mk"
+.include "../../devel/trio/buildlink3.mk"
 .include "../../devel/zlib/buildlink3.mk"
-.include "../../misc/libcdio/buildlink3.mk"
-.include "../../net/SDL_net/buildlink3.mk"
-.include "../../mk/oss.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

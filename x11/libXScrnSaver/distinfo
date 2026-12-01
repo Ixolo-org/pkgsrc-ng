@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2015/11/04 03:28:45 agc Exp $
+$NetBSD: distinfo,v 1.10 2025/09/21 15:29:43 wiz Exp $
 
-SHA1 (libXScrnSaver-1.2.2.tar.bz2) = 7b8298eec371c33a71232e3653370a98f03c6c88
-RMD160 (libXScrnSaver-1.2.2.tar.bz2) = b0d007fe39d64eafa4cabb0276d49c0f04e04e89
-SHA512 (libXScrnSaver-1.2.2.tar.bz2) = 973aed3ad296c7160b66fccd4fff7375afc4332239acbe0ae1644fed9c453de69040f8174882ba264c731448edba9b499d398d013d556aea72434339399ed29f
-Size (libXScrnSaver-1.2.2.tar.bz2) = 290437 bytes
+BLAKE2s (libXScrnSaver-1.2.5.tar.xz) = 1a43aec26b24143fc6304320ae3e32ac1e47d57de996ef0dee7b8121480cf51b
+SHA512 (libXScrnSaver-1.2.5.tar.xz) = 1c0be0d15c5e7b50a3eb4a239e2c833c44b693b111c7f64c409f9abf8051356572acadebc8b295555683ff6bd4895acdbe32b15a538c971f15d8aa4e6b7fd51b
+Size (libXScrnSaver-1.2.5.tar.xz) = 271488 bytes

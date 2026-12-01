@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.33 2016/08/03 10:23:05 adam Exp $
+# $NetBSD: Makefile,v 1.62 2026/09/02 19:03:19 wiz Exp $
 #
 
 DISTNAME=		netbiff-0.9.18
-PKGREVISION=		27
+PKGREVISION=		54
 CATEGORIES=		mail
-MASTER_SITES=		http://www.cs.virginia.edu/~jrk3g/netbiff/
+#MASTER_SITES=		http://www.cs.virginia.edu/~jrk3g/netbiff/
 
 MAINTAINER=		rvalls@ac.upc.edu
-HOMEPAGE=		http://www.cs.virginia.edu/~jrk3g/netbiff/
+#HOMEPAGE=		http://www.cs.virginia.edu/~jrk3g/netbiff/
 COMMENT=		Xbiff-like mail notification, handles multiple mailboxes
 
 USE_TOOLS+=		pkg-config
@@ -24,6 +24,12 @@ DOCDIR=			${DESTDIR}${PREFIX}/share/doc/netbiff
 post-install:
 	${INSTALL_DATA_DIR} ${DOCDIR}
 	${INSTALL_DATA} ${WRKSRC}/CONFIG ${DOCDIR}
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../security/openssl/buildlink3.mk"
 .include "../../x11/gtk2/buildlink3.mk"

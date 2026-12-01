@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 20:44:55 agc Exp $
+$NetBSD: distinfo,v 1.6 2025/05/09 23:45:33 markd Exp $
 
-SHA1 (tex-ebgaramond-maths-35701/ebgaramond-maths.doc.tar.xz) = e5f86d9e290fb1d428793198a4f33fef010488d2
-RMD160 (tex-ebgaramond-maths-35701/ebgaramond-maths.doc.tar.xz) = 5de336b56af504b170dfe359da3fa51f6121de65
-SHA512 (tex-ebgaramond-maths-35701/ebgaramond-maths.doc.tar.xz) = 1760301b23fe3b9dcdb27f7343df029810cf762e4dd2e24758604344efba6cca64bb4aec774b872bbc3faa238d9ab76e68e9a35f5ffd6698227bed0243112eb1
-Size (tex-ebgaramond-maths-35701/ebgaramond-maths.doc.tar.xz) = 196368 bytes
+BLAKE2s (ebgaramond-maths.doc.r74169.tar.xz) = fb3cf0d7df081efb04992095d21c0a9213600703da372ce24a65d71ad54e9c3f
+SHA512 (ebgaramond-maths.doc.r74169.tar.xz) = 494e30a8e5e1e68c23d68198543244e119abcc1878b70a5388ac6c7db4c92ec534632bad4ed54a60ff465b90c82b1260ccaaf45c4458c70db023aa321ebadf5e
+Size (ebgaramond-maths.doc.r74169.tar.xz) = 565540 bytes

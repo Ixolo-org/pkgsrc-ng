@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.1 2015/05/08 11:27:39 wiz Exp $
+# $NetBSD: Makefile,v 1.10 2026/03/26 08:54:00 markd Exp $
 
 DISTNAME=	ebgaramond.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-0.16
-TEXLIVE_REV=	35662
+PKGNAME=	tex-${DISTNAME:S/./-/}-2025
+TEXLIVE_REV=	78251
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/ebgaramond
+HOMEPAGE=	https://ctan.org/pkg/ebgaramond
 COMMENT=	Documentation for tex-ebgaramond
-LICENSE=	ofl-v1.1
+LICENSE=	ofl-v1.1 AND lppl-1.3c
 
 .include "../../print/texlive/package.mk"
 .include "../../mk/bsd.pkg.mk"

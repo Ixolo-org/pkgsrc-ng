@@ -1,7 +1,7 @@
-# $NetBSD: Makefile,v 1.6 2014/06/01 16:35:32 wiz Exp $
+# $NetBSD: Makefile,v 1.8 2021/03/11 09:45:44 wiz Exp $
 
-CYR_RFX_ENCODING=iso8859-15
-PKGNAME=	${DISTNAME:S/9-1/9_1/}
-PKGREVISION=	4
+CYR_RFX_ENCODING=	iso8859-15
+PKGNAME=		${DISTNAME:S/9-1/9_1/}
+PKGREVISION=		5
 
 .include "../../fonts/cyr-rfx-share/Makefile.common"

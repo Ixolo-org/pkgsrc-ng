@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.53 2026/09/06 16:05:00 taca Exp $
+
+BLAKE2s (kramdown-rfc2629-1.7.43.gem) = 388153a4ee9941444d7614f385acbca0bc7344f243671921d239618626d84ea7
+SHA512 (kramdown-rfc2629-1.7.43.gem) = 9f024eb62b32843a53bae385a8bec8d06ef2eba83a75484d7bb399f2d2a7cf133009b7bd67a95ebeaeffeebdcfe8fdc1d6511e5d121c70081f26feede375ae58
+Size (kramdown-rfc2629-1.7.43.gem) = 151040 bytes

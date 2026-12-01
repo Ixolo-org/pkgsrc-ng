@@ -1,44 +1,56 @@
-# $NetBSD: Makefile,v 1.21 2016/05/27 08:01:44 prlw1 Exp $
+# $NetBSD: Makefile,v 1.72 2026/09/02 19:01:22 wiz Exp $
 
-DISTNAME=	at-spi2-core-2.20.2
+DISTNAME=	at-spi2-core-2.60.6
+PKGREVISION=	1
 CATEGORIES=	devel gnome
 MASTER_SITES=	${MASTER_SITE_GNOME:=sources/at-spi2-core/${PKGVERSION_NOREV:R}/}
 EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	prlw1@cam.ac.uk
-HOMEPAGE=	http://www.linuxfoundation.org/collaborate/workgroups/accessibility/atk/at-spi/at-spi_on_d-bus
+HOMEPAGE=	https://gitlab.gnome.org/GNOME/at-spi2-core
 COMMENT=	Assistive Technology Service Provider Interface Core
-LICENSE=	gnu-lgpl-v2
+LICENSE=	gnu-lgpl-v2.1
 
-USE_LIBTOOL=		yes
-USE_PKGLOCALEDIR=	yes
-USE_TOOLS+=		gmake intltool msgfmt pkg-config
-GNU_CONFIGURE=		yes
-CONFIGURE_ARGS+=	--localstatedir=${VARBASE}
-CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFBASE}
+USE_TOOLS+=	msgfmt pkg-config
 
-PKGCONFIG_OVERRIDE+=	atspi-2.pc.in
+SUPERSEDES+=	at-spi2-atk-[0-9]*
+SUPERSEDES+=	atk-[0-9]*
+CONFLICTS+=	at-spi2-atk-[0-9]*
+CONFLICTS+=	atk-[0-9]*
 
-BUILD_DEFS+=	VARBASE PKG_SYSCONFBASE
+CFLAGS.SunOS+=	-D__EXTENSIONS__
 
-EGDIR=			${PREFIX}/share/examples/at-spi2-core
-PKG_SYSCONFSUBDIR=	at-spi2
-busconfigdir=		${PKG_SYSCONFDIR}
-eg_busconfigdir=	${EGDIR}/at-spi2
-default_sessiondir=	${PKG_SYSCONFBASE}/xdg/autostart
-eg_default_sessiondir=	${EGDIR}/xdg/autostart
+BUILD_DEFS+=		PKG_SYSCONFDIR
 
-INSTALL_MAKE_FLAGS+=	sysconfdir=${EGDIR}
+EGDIR=			${PREFIX}/share/examples/${PKGBASE}
 
-CONF_FILES=	${eg_busconfigdir}/accessibility.conf \
-			${busconfigdir}/accessibility.conf
-CONF_FILES+=	${eg_default_sessiondir}/at-spi-dbus-bus.desktop \
-			${default_sessiondir}/at-spi-dbus-bus.desktop
-MAKE_DIRS+=	${default_sessiondir}
+SUBST_CLASSES+=		eg
+SUBST_SED.eg+=		-e 's,defaults,examples/${PKGBASE},'
+SUBST_FILES.eg+=	bus/meson.build
+SUBST_STAGE.eg=		pre-configure
+SUBST_MESSAGE.eg=	Fixing path to examples directory.
 
+MAKE_DIRS+=	${PKG_SYSCONFDIR}/xdg/autostart
+
+.include "../../mk/bsd.prefs.mk"
+
+.if ${USE_CROSS_COMPILE:tl} == "yes"
+TOOL_DEPENDS+=			glib2-tools>=0:../../devel/glib2-tools
+MESON_BINARIES+=		glib-genmarshal glib-mkenums
+MESON_BINARY.glib-genmarshal=	${TOOLBASE}/bin/glib-genmarshal
+MESON_BINARY.glib-mkenums=	${TOOLBASE}/bin/glib-mkenums
+.endif
+
+PY_PATCHPLIST=	yes
+
+PKGCONFIG_OVERRIDE+=		output/meson-private/*.pc
+PKGCONFIG_OVERRIDE_STAGE=	post-configure
+
+.include "options.mk"
+
+.include "../../devel/meson/build.mk"
 .include "../../devel/glib2/buildlink3.mk"
-.include "../../devel/gobject-introspection/buildlink3.mk"
-.include "../../sysutils/dbus/buildlink3.mk"
-.include "../../x11/libX11/buildlink3.mk"
-.include "../../x11/libXtst/buildlink3.mk"
+.include "../../textproc/libxml2/buildlink3.mk"
+.include "../../lang/python/tool.mk"
+.include "../../lang/python/extension.mk"
 .include "../../mk/bsd.pkg.mk"

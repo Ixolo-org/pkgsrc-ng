@@ -1,13 +1,15 @@
-# $NetBSD: Makefile,v 1.40 2016/02/25 12:12:47 jperkin Exp $
+# $NetBSD: Makefile,v 1.54 2026/07/13 04:35:28 wiz Exp $
 
-DISTNAME=	allegro-4.4.2
-PKGREVISION=	3
+DISTNAME=	allegro-4.4.3.1
+PKGREVISION=	9
 CATEGORIES=	devel
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=alleg/}
+MASTER_SITES=	${MASTER_SITE_GITHUB:=liballeg/}
+GITHUB_PROJECT=	allegro5
+GITHUB_RELEASE=	${PKGVERSION_NOREV}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://alleg.sourceforge.net/
-COMMENT=	Allegro game programming library
+HOMEPAGE=	https://liballeg.org/
+COMMENT=	Cross-platform library aimed at video game programming (4.x branch)
 #LICENSE=	# TODO: (see mk/license.mk)
 
 USE_CMAKE=	yes
@@ -15,11 +17,25 @@ USE_TOOLS+=	pkg-config makeinfo
 USE_LANGUAGES=	c c++
 
 INFO_FILES=	yes
-CMAKE_ARGS+=	-DINFODIR=${PKGINFODIR:Q}
+CMAKE_CONFIGURE_ARGS+=	-DINFODIR=${PKGINFODIR:Q}
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_POLICY_VERSION_MINIMUM=3.5
+
+PLIST_SUBST+=	ALLEG_VER=${PKGVERSION_NOREV:R}
+
+.include "../../mk/oss.buildlink3.mk"
+
+.if ${OSS_TYPE} != "none"
+SUBST_CLASSES+=		oss
+SUBST_STAGE.oss=	pre-configure
+SUBST_MESSAGE.oss=	Correcting the path to the OSS device.
+SUBST_FILES.oss+=	src/unix/uoss.c
+SUBST_SED.oss+=		-e "s,/dev/dsp,${DEVOSSAUDIO},g"
+.endif
 
 SUBST_CLASSES.NetBSD+=	ossmidi
+SUBST_CLASSES.SunOS+=	ossmidi
 SUBST_STAGE.ossmidi=	pre-configure
-SUBST_MESSAGE.ossmidi=	NetBSD's OSS midi emulation is non-existent.
+SUBST_MESSAGE.ossmidi=	OS does not have full OSS MIDI support.
 SUBST_FILES.ossmidi=	CMakeLists.txt
 SUBST_SED.ossmidi=	-e 's/ALLEGRO_WITH_OSSMIDI 1/ALLEGRO_WITH_OSSMIDI 0/'
 
@@ -34,11 +50,11 @@ INSTALLATION_DIRS=	share/aclocal
 post-install:
 	${INSTALL_DATA} ${WRKSRC}/misc/allegro.m4 ${DESTDIR}${PREFIX}/share/aclocal
 
+.include "options.mk"
 .include "../../audio/libvorbis/buildlink3.mk"
 .include "../../devel/zlib/buildlink3.mk"
 .include "../../graphics/glu/buildlink3.mk"
 .include "../../graphics/png/buildlink3.mk"
-.include "../../mk/oss.buildlink3.mk"
 .include "../../mk/pthread.buildlink3.mk"
 .include "../../multimedia/libogg/buildlink3.mk"
 .include "../../x11/libICE/buildlink3.mk"
@@ -49,5 +65,4 @@ post-install:
 .include "../../x11/libXpm/buildlink3.mk"
 .include "../../x11/libXxf86dga/buildlink3.mk"
 .include "../../x11/libXxf86vm/buildlink3.mk"
-
 .include "../../mk/bsd.pkg.mk"

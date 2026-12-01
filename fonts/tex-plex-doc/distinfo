@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2026/03/26 09:55:42 markd Exp $
+
+BLAKE2s (plex.doc.r77682.tar.xz) = 94abd1aa146a6cb69939a64ed89f3272a2f03cb32a08637affc24e03512493f7
+SHA512 (plex.doc.r77682.tar.xz) = a044cfcda381dbdb64acc66b36b44138866dcb0bc3b1f5ac31742c5c4bffec98fda98ca9048f22a3a016b71af6ab126211e8af8c81af391b44874177e7ef08b6
+Size (plex.doc.r77682.tar.xz) = 123520 bytes

@@ -1,13 +1,9 @@
-$NetBSD: distinfo,v 1.14 2016/08/04 13:08:25 mef Exp $
+$NetBSD: distinfo,v 1.27 2026/04/24 10:02:52 adam Exp $
 
-SHA1 (opensc-0.16.0.tar.gz) = 8a5616ac514c4fbad50b0505dc61f082de3e479c
-RMD160 (opensc-0.16.0.tar.gz) = f785df816560493baceb71e2197346c724fc0834
-SHA512 (opensc-0.16.0.tar.gz) = 15f7d62388dde6dad226acab3cd54f8e2f2f53684dc0cb976c6fc6fbdb4487be931ca69bf965ab07c51efd16be64d5411f10bacea11a07fc823c92dd7bb25139
-Size (opensc-0.16.0.tar.gz) = 1760418 bytes
-SHA1 (patch-aa) = 8344b445def1b1b63519e97fd0185c5cf4b3b636
-SHA1 (patch-ab) = c8a8a21ed7fe387aa93e6454e30d284d77ffd67c
-SHA1 (patch-configure.ac) = 9031a51162d883b3e3118820d400e07ef99dbad9
-SHA1 (patch-doc_tools_Makefile.am) = bbfb4ae09bfeef5f4d2ca36da3efda6d1a699a0d
-SHA1 (patch-src_common_compat__getopt.h) = a9c4fad2d1fd73f5b2c245a364cfd37d838f51eb
-SHA1 (patch-src_common_compat__getopt__main.c) = 96d51499ea6d48bd53a17e3849c44ae4e0c9b669
-SHA1 (patch-src_libopensc_log.c) = 1f6107d56298bf3b88d22c627dee6a9840b7309a
+BLAKE2s (opensc-0.27.1.tar.gz) = 2484da7efb46569ee3c311f861de19418e6ca17973e38bdaecab62283a910177
+SHA512 (opensc-0.27.1.tar.gz) = 1d435938d5db45ffc60e2ac2512c42bc7ee893991d213b19033a60cabca19a7ddd5bf1f71bb172dcb77220bfa87abe92564b3edc878f22a87dfd4e7bcacf662f
+Size (opensc-0.27.1.tar.gz) = 2470990 bytes
+SHA1 (patch-configure.ac) = 37fbb6eab0eb19299ce1feefd08c18a73f688150
+SHA1 (patch-doc_tools_Makefile.am) = bc70d3371cde940f2352e1d9a9e8c3c2c49658ed
+SHA1 (patch-etc_Makefile.am) = 5ca9245c763a9f8a8aa273e7e76c75168c52d0cd
+SHA1 (patch-src_libopensc_log.c) = 00acff447b1890b05cd3bea10ece8d42e7b6cf26

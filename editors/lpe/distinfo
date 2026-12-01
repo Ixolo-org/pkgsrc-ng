@@ -1,7 +1,6 @@
-$NetBSD: distinfo,v 1.5 2015/11/03 03:32:17 agc Exp $
+$NetBSD: distinfo,v 1.9 2025/01/14 19:26:51 wiz Exp $
 
-SHA1 (lpe-1.2.6.tar.gz) = b69ef7d8ff3cee5bfb0d9709ed91182afccaf587
-RMD160 (lpe-1.2.6.tar.gz) = f177f115db6303ef91778adda9dcdd005c03cf17
+BLAKE2s (lpe-1.2.6.tar.gz) = f5bd25a9781ccd7027a525978fe9cedc363495a1adc0701a949e8da81485af44
 SHA512 (lpe-1.2.6.tar.gz) = f48eb07e338c3ef7bdfabc46b69a3dd96a91fae83681b5b0b77be07958a5e8c38c1afc4f6f00bdf558dd78e8a025d4c499fd9e1b4d8757721da8659151483dad
 Size (lpe-1.2.6.tar.gz) = 285618 bytes
 SHA1 (patch-aa) = da6223e1dc828e3591cc6cd7e0d13d084fedf119
@@ -17,3 +16,5 @@ SHA1 (patch-aj) = cf72e180187e3eef42323bda6421cfe74d8cf543
 SHA1 (patch-ak) = 06db8f684a0b88e8f7daeb2293c2e20c95001c81
 SHA1 (patch-al) = 3ecafa7fd047edf3e9373c6ea27f181a826d33a4
 SHA1 (patch-am) = 9336642f8b643bb4f92c97dfaba47ed0c0586cb9
+SHA1 (patch-src_cfg.c) = ef64095bc9b7cd30f32082f68e80350dbf47995b
+SHA1 (patch-src_input.c) = c80e99488ef5a41d297b0545859938364e0c2c94

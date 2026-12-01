@@ -1,5 +1,4 @@
-# $NetBSD: Makefile,v 1.14 2012/10/25 06:55:45 asau Exp $
-#
+# $NetBSD: Makefile,v 1.17 2026/04/08 12:29:31 wiz Exp $
 
 DISTNAME=	detex-2.8
 CATEGORIES=	textproc
@@ -7,10 +6,14 @@ MASTER_SITES=	http://www.cs.purdue.edu/homes/trinkle/detex/
 EXTRACT_SUFX=	.tar
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.cs.purdue.edu/homes/trinkle/detex/
+HOMEPAGE=	https://www.cs.purdue.edu/homes/trinkle/detex/
 COMMENT=	Remove LaTeX commands
+LICENSE=	modified-bsd # nearly
 
 USE_TOOLS+=	lex
+
+CFLAGS+=	-Wno-implicit-function-declaration
+CFLAGS+=	-Wno-implicit-int
 
 INSTALLATION_DIRS=	bin ${PKGMANDIR}/man1
 

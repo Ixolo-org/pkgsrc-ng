@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2025/11/13 14:04:28 adam Exp $
+
+BLAKE2s (sphinxygen-1.0.12.tar.gz) = 3fdb8f79b16c7a112d2b78e1759e3021f880a844274a9d4c589ed514cd5df3f8
+SHA512 (sphinxygen-1.0.12.tar.gz) = e4cfb1bb270699189dd54f350dcd5b51f8c694a6c45f9ca5ebcb43ecde455c88cf6039b8eb8ce3fbd184f39ea409d06a13f9883e0eba761991ba183a91ceb226
+Size (sphinxygen-1.0.12.tar.gz) = 14596 bytes

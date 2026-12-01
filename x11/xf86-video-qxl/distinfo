@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 03:29:03 agc Exp $
+$NetBSD: distinfo,v 1.6 2023/01/24 09:25:05 wiz Exp $
 
-SHA1 (xf86-video-qxl-0.1.4.tar.bz2) = 14b8574a0066c15a627064d4986f0d82af8b993b
-RMD160 (xf86-video-qxl-0.1.4.tar.bz2) = cc0b335ae437089c2ca45a1ba0f83050b27ff46f
-SHA512 (xf86-video-qxl-0.1.4.tar.bz2) = 6ce518bb3ee9fce6066b492351c25a4a429edf7eff4ecbe9dc49fe5ee1f1d68586761624d2601f4bb6c4f4ddf7996f2fc8024707501b0de76ab6932bfe82c51d
-Size (xf86-video-qxl-0.1.4.tar.bz2) = 487656 bytes
+BLAKE2s (xf86-video-qxl-0.1.6.tar.xz) = 7c236a19c93ca01c980028ee7790cbb776bca37020e795ba646fe0e413636a11
+SHA512 (xf86-video-qxl-0.1.6.tar.xz) = f6a42355915d2e8f8a842dc24fe6d012d123aa6d23eedea1a4771fb08f88e0298d76741755b88304d76c66b3aae15f9fca74d062be395e499a82ee8f4507c7e0
+Size (xf86-video-qxl-0.1.6.tar.xz) = 438844 bytes

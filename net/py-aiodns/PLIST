@@ -1,0 +1,16 @@
+@comment $NetBSD: PLIST,v 1.4 2026/01/12 21:54:14 wiz Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/aiodns/__init__.py
+${PYSITELIB}/aiodns/__init__.pyc
+${PYSITELIB}/aiodns/__init__.pyo
+${PYSITELIB}/aiodns/compat.py
+${PYSITELIB}/aiodns/compat.pyc
+${PYSITELIB}/aiodns/compat.pyo
+${PYSITELIB}/aiodns/error.py
+${PYSITELIB}/aiodns/error.pyc
+${PYSITELIB}/aiodns/error.pyo
+${PYSITELIB}/aiodns/py.typed

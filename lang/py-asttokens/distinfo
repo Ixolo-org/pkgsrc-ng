@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.22 2026/07/15 06:06:18 adam Exp $
+
+BLAKE2s (asttokens-3.0.2.tar.gz) = eefdc7dc63bcbf3385ba5ae627d6e2b26e3c6dbb3a565de4c00693475c1a4ae0
+SHA512 (asttokens-3.0.2.tar.gz) = a1d055bf3f4f1f788b5e581585b5a2009b54b7fed5ff63ebbd49c97d8bc820f205be974668d9dcf46a2f5345fcc8714d52395c416fccbf1d14af7d157090b8e3
+Size (asttokens-3.0.2.tar.gz) = 63136 bytes

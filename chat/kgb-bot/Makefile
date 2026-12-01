@@ -1,15 +1,13 @@
-# $NetBSD: Makefile,v 1.7 2016/07/09 06:37:53 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.18 2026/07/16 19:01:26 wiz Exp $
 
 DISTNAME=	App-KGB-1.31
 PKGNAME=	${DISTNAME:S/App-KGB/kgb-bot/}
-PKGREVISION=	5
-
+PKGREVISION=	14
 CATEGORIES=	chat perl5 scm
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=App/}
 
-MAINTAINER=	tonnerre@NetBSD.org
-HOMEPAGE=	https://alioth.debian.org/projects/kgb/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+#HOMEPAGE=	https://alioth.debian.org/projects/kgb/
 COMMENT=	Notify about VCS commits on IRC
 
 USE_TOOLS+=	perl:run

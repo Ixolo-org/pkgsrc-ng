@@ -1,17 +1,24 @@
-# $NetBSD: Makefile,v 1.11 2014/09/19 19:42:13 brook Exp $
-
-CATEGORIES=	math
-MASTER_SITES=	${MASTER_SITE_R_CRAN:=contrib/}
-
-MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	${R_HOMEPAGE_BASE}/DAAG/
-COMMENT=	Data Analysis And Graphics data and functions
-LICENSE=	gnu-gpl-v3
+# $NetBSD: Makefile,v 1.19 2026/02/17 01:49:26 mef Exp $
 
 R_PKGNAME=	DAAG
-R_PKGVER=	1.20
+R_PKGVER=	1.25.7
+
+MAINTAINER=	pkgsrc-users@NetBSD.org
+COMMENT=	Data analysis and graphics data and functions
+LICENSE=	gnu-gpl-v3
 
 DEPENDS+=	R-latticeExtra>=0.6.26:../../graphics/R-latticeExtra
+DEPENDS+=	R-Rdpack-[0-9]*:../../textproc/R-Rdpack
+
+# Packages suggested but not available:
+#   'leaps', 'oz', 'bookdown', 'statmod', 'qgam'
+
+TEST_DEPENDS+=	R-knitr-[0-9]*:../../print/R-knitr
+TEST_DEPENDS+=	R-lme4-[0-9]*:../../math/R-lme4
+TEST_DEPENDS+=	R-quantreg-[0-9]*:../../math/R-quantreg
+TEST_DEPENDS+=	R-rmarkdown-[0-9]*:../../textproc/R-rmarkdown
+
+USE_LANGUAGES=	# none
 
 .include "../../math/R/Makefile.extension"
 .include "../../mk/bsd.pkg.mk"

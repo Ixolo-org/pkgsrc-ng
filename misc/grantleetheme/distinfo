@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2026/09/06 11:02:58 markd Exp $
+
+BLAKE2s (grantleetheme-26.08.0.tar.xz) = dc2f13fce3c04d09442d1ebd984c4f6f74c7533eb69d0b94863e974dde43f6a8
+SHA512 (grantleetheme-26.08.0.tar.xz) = d4839ba4d31c6184608f70d84526d114d13c7a8b6d2a3dde6eab3ba34d7b9f9dcc5692d0c51559697007070c81dcb648ea310c47a787ec8b096ae6cedcb61c68
+Size (grantleetheme-26.08.0.tar.xz) = 70080 bytes

@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.16 2012/10/28 06:31:03 asau Exp $
+# $NetBSD: Makefile,v 1.18 2019/11/04 22:10:14 rillig Exp $
 
 DISTNAME=	webunit-${VERSION}
 PKGREVISION=	3
@@ -6,12 +6,12 @@ CATEGORIES=	www textproc ruby
 MASTER_SITES=	http://www.xpenguin.biz/download/webunit/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.xpenguin.biz/download/webunit/index-en.html
+#HOMEPAGE=	http://www.xpenguin.biz/download/webunit/index-en.html
 COMMENT=	HTTP unit testing framework for Ruby
 LICENSE=	gnu-gpl-v2 OR ruby-license
 
-DEPENDS+= ${RUBY_PKGPREFIX}-html-parser>=19990912p1:../../textproc/ruby-html-parser
-DEPENDS+= ${RUBY_PKGPREFIX}-htmlsplit>=1.0.2:../../www/ruby-htmlsplit
+DEPENDS+=	${RUBY_PKGPREFIX}-html-parser>=19990912p1:../../textproc/ruby-html-parser
+DEPENDS+=	${RUBY_PKGPREFIX}-htmlsplit>=1.0.2:../../www/ruby-htmlsplit
 
 USE_TOOLS=	pax
 USE_RUBY_SETUP=	yes

@@ -1,56 +1,44 @@
-# $NetBSD: Makefile,v 1.24 2016/08/03 10:22:54 adam Exp $
+# $NetBSD: Makefile,v 1.84 2026/09/02 19:02:48 wiz Exp $
 
-DISTNAME=	mypaint-1.1.0
-PKGREVISION=	2
+DISTNAME=	mypaint-2.0.1
+PKGREVISION=	6
 CATEGORIES=	graphics
-MASTER_SITES=	http://download.gna.org/mypaint/
-EXTRACT_SUFX=	.tar.bz2
+MASTER_SITES=	${MASTER_SITE_GITHUB:=mypaint/}
+EXTRACT_SUFX=	.tar.xz
+GITHUB_PROJECT=	mypaint
+GITHUB_RELEASE=	v${PKGVERSION_NOREV}
 
 MAINTAINER=	ryoon@NetBSD.org
-HOMEPAGE=	http://mypaint.intilinux.com/
+HOMEPAGE=	http://mypaint.org/
 COMMENT=	Fast and easy open-source graphics application for digital painters
 LICENSE=	gnu-gpl-v2
 
-BUILD_DEPENDS+=	scons-[0-9]*:../../devel/scons
-DEPENDS+=	${PYPKGPREFIX}-gtk2-[0-9]*:../../x11/py-gtk2
+DEPENDS+=	${PYPKGPREFIX}-gobject3-[0-9]*:../../devel/py-gobject3
+TOOL_DEPENDS+=	swig3-[0-9]*:../../devel/swig3
+
+EGG_NAME=	MyPaint-${PKGVERSION_NOREV}a0
 
 USE_LANGUAGES=	c c++
 
 USE_TOOLS+=	bash:run msgfmt pkg-config
 
-PYTHON_VERSIONED_DEPENDENCIES=	cairo
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # py-gtk2
+PYTHON_VERSIONS_INCOMPATIBLE=	310 311
 
-USE_PKGLOCALEDIR=	yes
-
-SUBST_CLASSES+=			python
-SUBST_STAGE.python=		pre-configure
-SUBST_FILES.python=		SConscript
-SUBST_VARS.python=		PYTHONBIN
-
-LDFLAGS+=	-lintl
-
-REPLACE_BASH=			brushes/label-brush-mypaint.sh
-
-do-build:
-	cd ${WRKSRC} && cd ${BUILD_DIRS} && \
-		${SETENV} ${MAKE_ENV} \
-		${LOCALBASE}/bin/scons prefix=${DESTDIR}${PREFIX}
-
-do-install:
-	cd ${WRKSRC} && cd ${INSTALL_DIRS} && \
-		${SETENV} ${MAKE_ENV} \
-		${LOCALBASE}/bin/scons prefix=${DESTDIR}${PREFIX} install
+pre-configure:
+	${LN} -sf ${PREFIX}/bin/swig3.0 ${BUILDLINK_DIR}/bin/swig
 
 .include "../../graphics/hicolor-icon-theme/buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
 .include "../../devel/gettext-lib/buildlink3.mk"
-.include "../../devel/swig2/buildlink3.mk"
+BUILDLINK_API_DEPENDS.libmypaint+=	libmypaint>=1.6.0
+.include "../../graphics/libmypaint/buildlink3.mk"
+BUILDLINK_API_DEPENDS.mypaint-brushes+=	mypaint-brushes>=2.0
+.include "../../graphics/mypaint-brushes/buildlink3.mk"
 .include "../../textproc/json-c/buildlink3.mk"
 .include "../../graphics/lcms2/buildlink3.mk"
-.include "../../x11/gtk2/buildlink3.mk"
-.include "../../devel/py-gobject/buildlink3.mk"
+.include "../../x11/gtk3/buildlink3.mk"
+.include "../../devel/py-gobject3-common/buildlink3.mk"
 .include "../../math/py-numpy/buildlink3.mk"
-.include "../../lang/python/versioned_dependencies.mk"
 .include "../../lang/python/pyversion.mk"
+.include "../../lang/python/egg.mk"
 .include "../../mk/bsd.pkg.mk"

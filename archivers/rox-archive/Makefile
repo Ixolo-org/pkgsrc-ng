@@ -1,15 +1,15 @@
-# $NetBSD: Makefile,v 1.11 2014/05/17 16:10:41 wiz Exp $
+# $NetBSD: Makefile,v 1.20 2025/11/17 11:00:16 wiz Exp $
 #
 
 DISTNAME=	archive-2.0
 PKGNAME=	rox-${DISTNAME}
-PKGREVISION=	5
+PKGREVISION=	9
 CATEGORIES=	archivers
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=rox/}
 EXTRACT_SUFX=	.tgz
 
 MAINTAINER=	rxg@NetBSD.org
-HOMEPAGE=	http://rox.sourceforge.net/desktop/node/74
+HOMEPAGE=	https://rox.sourceforge.net/desktop/node/74
 COMMENT=	Simple archiver
 
 # no real libraries there
@@ -22,13 +22,13 @@ USE_TOOLS+=	pax
 NO_BUILD=	yes
 
 REPLACE_PYTHON=	AppRun tests/testall.py
-REPLACE_SH=		Messages/dist Messages/update-po
+REPLACE_SH=	Messages/dist Messages/update-po
 
 INSTALLATION_DIRS=	share/rox/Archive
 
 SUBST_CLASSES+=		lib
 SUBST_MESSAGE.lib=	Fixing hardcoded paths for ROX-Lib.
-SUBST_STAGE.lib=	post-patch
+SUBST_STAGE.lib=	pre-configure
 SUBST_FILES.lib=	findrox.py
 SUBST_SED.lib=		-e 's,/usr/local/lib,${PREFIX}/share/rox,g'
 

@@ -1,15 +1,10 @@
-$NetBSD: distinfo,v 1.68 2016/09/16 09:42:25 wiz Exp $
+$NetBSD: distinfo,v 1.76 2023/11/02 21:34:26 nros Exp $
 
-SHA1 (TeXmacs-1.99.5-src.tar.gz) = be6fdc39a094db6dc547490fa89a95876dbde002
-RMD160 (TeXmacs-1.99.5-src.tar.gz) = eba10c9be4549d61240290878af429d80ede933f
-SHA512 (TeXmacs-1.99.5-src.tar.gz) = a7d846fd8823e486cf724bfcbe04ae877dd64995d6131af59b49427a1178e36b52b9fcd9109783b9ae1e39c988ae9ed497b1540dce29645ebf2c4301ca7357a8
-Size (TeXmacs-1.99.5-src.tar.gz) = 25014543 bytes
-SHA1 (patch-aa) = 95b9e42fe1ff343e891fe299382c3647636eec99
-SHA1 (patch-ab) = a79814a9cdbf008ad08afa99822b707ab809599c
-SHA1 (patch-ac) = e54a636e6e8f789bbdb0fc5a252b4a43525de72d
-SHA1 (patch-ad) = 4a59f6e7b6f0225a5d74b1b500f9a6997ea78cb4
-SHA1 (patch-ae) = c313a19db160d9f1c0dc950a1eb465869cec777f
-SHA1 (patch-aj) = ed4d847ad8e7b12745b144e6790eab539cbc6bca
-SHA1 (patch-al) = f7deed3d692af322aebe1a4068dfd3bde9e87a0a
-SHA1 (patch-src_System_Link_socket__server.cpp) = dbc6b8e7012abf3f1833e44aedb7172de675b7e1
-SHA1 (patch-src_makefile.in) = 34dc509a9e2834e376a5989d8500f3e473d266f0
+BLAKE2s (TeXmacs-2.1.2-src.tar.gz) = fb763e21de91a4b84d8e70ec0c1167960392d82dfc97cd892714c9987802543f
+SHA512 (TeXmacs-2.1.2-src.tar.gz) = 8fef84acd60d53a0904fd722dc1ccc027975a769006a3433ccdc723479f22a60c0abfeba071d73f1a12c42e7a80dcf08eae3203e9df75780120d6db899ea6fa4
+Size (TeXmacs-2.1.2-src.tar.gz) = 36224939 bytes
+SHA1 (patch-CMakeLists.txt) = fee1a5c2412b78f7dae71cfee55c4095cf03bd3e
+SHA1 (patch-misc_CMakeLists.txt) = 0534c9a1c66315d3189a4d6932ce56b3d7c2978a
+SHA1 (patch-misc_tm-devel-mac_Makefile) = acddf680138bee82ff46e1e9cb4a69be81d764b7
+SHA1 (patch-plugins_CMakeLists.txt) = fa9efcdf31e44d31076f351572e4177f8f280d16
+SHA1 (patch-src_Plugins_Qt_qt__renderer.hpp) = 4462d168612938d9494d1d4b7135a5d04ff2a06e

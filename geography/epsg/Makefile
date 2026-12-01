@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.15 2014/03/12 00:14:29 gdt Exp $
+# $NetBSD: Makefile,v 1.18 2021/10/21 00:43:36 gdt Exp $
 #
 
 DISTNAME=		epsg-v${VERS}sql-PostgreSQL
@@ -8,8 +8,8 @@ VER_MINOR=		1
 VERS=			${VER_MAJOR}_${VER_MINOR}
 VERS_README=		${VER_MAJOR}.${VER_MINOR}
 CATEGORIES=		geography databases
-MASTER_SITES+=		http://www.epsg.org/databases/ \
-			http://www.epsg.org/databases/Arc/${VERS}/
+MASTER_SITES+=		http://www.epsg.org/databases/
+MASTER_SITES+=		http://www.epsg.org/databases/Arc/${VERS}/
 DISTFILES+=		epsg-v${VERS}sql-PostgreSQL.zip \
 			epsg-v${VERS}sql-mySQL.zip
 DIST_SUBDIR=		epsg-${VERS}
@@ -46,7 +46,7 @@ MESSAGE_SUBST+=		EPSGDIR=${EPSGDIR:Q}
 # 8.1:
 # Files appear in the working directory itself.
 
-DIR.doc=		
+DIR.doc=
 DIR.pgsql=		#epsg-v${VERS}sql-PostgreSQL
 DIR.mysql=		#epsg-v${VERS}sql-mySQL
 
@@ -78,9 +78,9 @@ do-install:
 	${INSTALL_SCRIPT} ${WRKSRC}/epsg-load ${DESTDIR}${BINDIR}
 	${INSTALL_DATA} ${WRKSRC}/${DIR.doc}/epsg-v${VERS_README}_readme.pdf ${DESTDIR}${DOCDIR:Q}
 .for d in pgsql mysql
-.for f in ${DATAFILES.${d}}
+.  for f in ${DATAFILES.${d}}
 	${INSTALL_DATA} ${WRKSRC}/${DIR.${d}}/${f} ${DESTDIR}${EPSGDIR:Q}/${f}
-.endfor
+.  endfor
 .endfor
 
 .include "../../mk/bsd.pkg.mk"

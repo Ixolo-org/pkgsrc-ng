@@ -1,10 +1,11 @@
-$NetBSD: patch-installer_dcheck.py,v 1.3 2015/12/07 11:02:26 adam Exp $
+$NetBSD: patch-installer_dcheck.py,v 1.5 2022/03/13 05:46:55 gutteridge Exp $
 
 Locate libraries on systems without ldconfig(8)
 
-This only looks for libraries in pkgsrc's own library folder.
+This only looks for libraries in pkgsrc's own library folder, after the
+subst framework in Makefile operates.
 
---- installer/dcheck.py.orig	2015-06-07 19:25:11.000000000 +0000
+--- installer/dcheck.py.orig	2019-12-10 05:00:31.000000000 +0000
 +++ installer/dcheck.py
 @@ -99,6 +99,8 @@ def check_lib(lib, min_ver=0):
          #    pass

@@ -1,4 +1,4 @@
-# $NetBSD: find-libs.mk,v 1.11 2013/04/28 13:39:09 obache Exp $
+# $NetBSD: find-libs.mk,v 1.13 2024/01/13 20:26:47 riastradh Exp $
 #
 # Copyright (c) 2005 The NetBSD Foundation, Inc.
 # All rights reserved.
@@ -14,13 +14,6 @@
 # 2. Redistributions in binary form must reproduce the above copyright
 #    notice, this list of conditions and the following disclaimer in the
 #    documentation and/or other materials provided with the distribution.
-# 3. All advertising materials mentioning features or use of this software
-#    must display the following acknowledgement:
-#        This product includes software developed by the NetBSD
-#        Foundation, Inc. and its contributors.
-# 4. Neither the name of The NetBSD Foundation nor the names of its
-#    contributors may be used to endorse or promote products derived
-#    from this software without specific prior written permission.
 #
 # THIS SOFTWARE IS PROVIDED BY THE NETBSD FOUNDATION, INC. AND CONTRIBUTORS
 # ``AS IS'' AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED
@@ -65,7 +58,8 @@ BUILTIN_LIB_FOUND.${_lib_}=	no
 .    for _path_ in ${COMPILER_LIB_DIRS}
 .      if ${BUILTIN_LIB_FOUND.${_lib_}} == "no"
 BUILTIN_LIB_FOUND.${_lib_}!=    \
-	if ${TEST} "`${ECHO} ${_path_}/lib${_lib_}.*`" != "${_path_}/lib${_lib_}.*"; then \
+	if ${TEST} "`${ECHO} ${TOOLS_CROSS_DESTDIR}${_path_}/lib${_lib_}.*`" \
+	    != "${TOOLS_CROSS_DESTDIR}${_path_}/lib${_lib_}.*"; then	\
 		${ECHO} yes;						\
 	else								\
 		${ECHO} no;						\

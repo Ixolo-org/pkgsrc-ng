@@ -1,7 +1,7 @@
-# $NetBSD: Makefile,v 1.27 2015/09/25 05:49:15 taca Exp $
+# $NetBSD: Makefile,v 1.30 2021/05/21 12:20:24 nia Exp $
 
 DISTNAME=	vapor-0.81
-PKGREVISION=	9
+PKGREVISION=	11
 CATEGORIES=	databases ruby
 MASTER_SITES=	# http://rubyforge.org/frs/download.php/215/
 
@@ -10,12 +10,10 @@ HOMEPAGE=	# http://vapor.rubyforge.org/
 COMMENT=	Ruby transparent persistence to postgresql
 LICENSE=	gnu-gpl-v2 OR ruby-license
 
-CONFLICTS+=	ruby[1-9][0-9]-vapor-*
-
 DEPENDS+=	${RUBY_PKGPREFIX}-dbd-pg>=0.0.20:../../databases/ruby-dbd-pg
 
 USE_TOOLS=	pax
-USE_RUBY_SETUP= yes
+USE_RUBY_SETUP=	yes
 RUBY_SETUP=	install.rb
 REPLACE_RUBY=	doc/examples/university/createperson \
 		doc/examples/university/createuni \
@@ -30,6 +28,7 @@ CONFIGURE_ARGS+=	--site-ruby-common=${PREFIX}/${RUBY_VENDORLIB_BASE} \
 INSTALLATION_DIRS=	${RUBY_DOC}/vapor ${RUBY_EG}
 
 post-install:
+	cd ${DESTDIR}${PREFIX}/bin && ${MV} vaporadmin vaporadmin${RUBY_SUFFIX}
 	cd ${WRKSRC}/doc; ${PAX} -rw . ${DESTDIR}${PREFIX}/${RUBY_DOC}/vapor
 	${LN} -s ${DESTDIR}${PREFIX}/${RUBY_DOC}/vapor ${DESTDIR}${PREFIX}/${RUBY_EG}/vapor
 

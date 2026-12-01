@@ -1,23 +1,26 @@
-# $NetBSD: Makefile,v 1.6 2015/01/01 11:27:37 dholland Exp $
+# $NetBSD: Makefile,v 1.11 2023/07/07 08:35:54 nia Exp $
 #
 
-DISTNAME=		saytime_11nov1995
-PKGNAME=		saytime-19951111
+DISTNAME=		saytime_27jan2015
+PKGNAME=		saytime-20150127
+PKGREVISION=		1
 CATEGORIES=		time audio
-MASTER_SITES=		http://www.acme.com/software/saytime/
+MASTER_SITES=		https://www.acme.com/software/saytime/
 
 MAINTAINER=		is@NetBSD.org
-HOMEPAGE=		http://www.acme.com/software/saytime/
+HOMEPAGE=		https://www.acme.com/software/saytime/
 COMMENT=		Talking clock
+LICENSE=		2-clause-bsd
 
 USE_TOOLS+=	pax
 
-# Needs /dev/audio.
-NOT_FOR_PLATFORM=	Interix-*-*
+.include "../../mk/bsd.prefs.mk"
+
+.if ${OPSYS} != "SunOS" && !exists(/usr/include/sys/audioio.h)
+PKG_SKIP_REASON+=	"Needs /dev/audio"
+.endif
 
 WRKSRC=			${WRKDIR}/saytime
-
-.include "../../mk/bsd.prefs.mk"
 
 pre-configure:
 	${MV} ${WRKSRC}/Makefile ${WRKSRC}/Makefile.template

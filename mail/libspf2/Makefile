@@ -1,19 +1,30 @@
-# $NetBSD: Makefile,v 1.13 2015/03/12 17:45:50 tnn Exp $
+# $NetBSD: Makefile,v 1.20 2026/01/05 09:22:05 wiz Exp $
 
-DISTNAME=	libspf2-1.2.10
-PKGREVISION=	1
-CATEGORIES=	mail
-MASTER_SITES=	http://www.libspf2.org/spf/
+DISTNAME=		libspf2-1.2.11
+PKGREVISION=		2
+CATEGORIES=		mail
+MASTER_SITES=		${MASTER_SITE_LOCAL}
 
-MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.libspf2.org/
-COMMENT=	Implementation of the Sender Policy Framework
-LICENSE=	modified-bsd OR gnu-lgpl-v2.1
+MAINTAINER=		pkgsrc-users@NetBSD.org
+HOMEPAGE=		https://www.libspf2.net/
+COMMENT=		Implementation of the Sender Policy Framework
+LICENSE=		modified-bsd OR gnu-lgpl-v2.1
 
-GNU_CONFIGURE=	YES
-USE_LIBTOOL=	YES
+GNU_CONFIGURE=		YES
+USE_LIBTOOL=		YES
 
-CONFLICTS+=	libspf_alt-[0-9]*
+CONFLICTS+=		libspf_alt-[0-9]*
+
+LDFLAGS.Darwin+=	-lresolv
+
+.include "../../mk/bsd.fast.prefs.mk"
+
+.if ${OPSYS} == "OpenBSD"
+SUBST_CLASSES+=		libreplace
+SUBST_STAGE.libreplace=	pre-configure
+SUBST_FILES.libreplace=	src/libspf2/Makefile.in
+SUBST_SED.libreplace=	-e 's|^\#pkgsrc\#||g'
+.endif
 
 .include "../../mk/pthread.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

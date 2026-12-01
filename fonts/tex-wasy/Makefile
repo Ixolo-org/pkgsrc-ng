@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.6 2016/01/30 04:56:45 markd Exp $
+# $NetBSD: Makefile,v 1.9 2020/04/26 12:21:21 markd Exp $
 
 DISTNAME=	wasy
-PKGNAME=	tex-${DISTNAME}-2014
-TEXLIVE_REV=	35831
+PKGNAME=	tex-${DISTNAME}-2.5
+TEXLIVE_REV=	53533
 
 MAINTAINER=	minskim@NetBSD.org
-COMMENT=	Waldi's symbol fonts
+HOMEPAGE=	https://ctan.org/pkg/wasy
+COMMENT=	The wasy fonts (Waldi symbol fonts)
 LICENSE=	public-domain
-
-CONFLICTS+=	teTeX-texmf<=3.0nb15
 
 .include "../../print/texlive/package.mk"
 .include "../../mk/bsd.pkg.mk"

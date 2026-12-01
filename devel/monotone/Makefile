@@ -1,9 +1,9 @@
-# $NetBSD: Makefile,v 1.99 2016/07/09 06:38:10 wiz Exp $
+# $NetBSD: Makefile,v 1.134 2026/01/07 08:46:42 wiz Exp $
 
 DISTNAME=	monotone-1.1
-PKGREVISION=	9
+PKGREVISION=	40
 CATEGORIES=	devel scm
-MASTER_SITES=	http://www.monotone.ca/downloads/1.1/
+MASTER_SITES=	https://www.monotone.ca/downloads/1.1/
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
@@ -11,7 +11,6 @@ HOMEPAGE=	http://monotone.ca/
 COMMENT=	Free distributed version control system
 LICENSE=	gnu-gpl-v2 OR gnu-gpl-v3 # OR newer
 
-GCC_REQD+=		3.0
 GNU_CONFIGURE=		yes
 INFO_FILES=		yes
 TEST_TARGET=		check
@@ -19,8 +18,6 @@ UNLIMIT_RESOURCES+=	datasize
 USE_TOOLS+=		gmake makeinfo pax perl:run pkg-config
 USE_LANGUAGES=		c c++
 USE_PKGLOCALEDIR=	yes
-
-CONFIGURE_ARGS+=	--with-system-pcre
 
 INSTALL_MAKE_FLAGS+=	bashcompdir=${PREFIX:Q}/share/examples/monotone
 
@@ -32,11 +29,11 @@ CHECK_INTERPRETER_SKIP+=	share/monotone/contrib/*
 CHECK_PORTABILITY_SKIP+=	debian/*
 
 REPLACE_PERL=			extra/bin/mtn-cleanup
-REPLACE_SH=			mtnopt
+REPLACE_SH=			src/util/mtnopt.in
 # The following are optional scripts for hooks.  We do not replace their
 # interpreter because we want to avoid a dependency on them.  (Ideally they
 # should be in separate packages with appropriate dependencies.)
-CHECK_INTERPRETER_SKIP=	share/monotone/scripts/monotone-ciabot.py
+CHECK_INTERPRETER_SKIP=		share/monotone/scripts/monotone-ciabot.py
 CHECK_INTERPRETER_SKIP+=	share/monotone/scripts/monotone-mail-notify
 
 .include "../../mk/bsd.options.mk"
@@ -59,7 +56,6 @@ BUILDLINK_API_DEPENDS.pcre+=	pcre>=7.6
 .include "../../devel/pcre/buildlink3.mk"
 .include "../../devel/zlib/buildlink3.mk"
 .include "../../lang/lua/buildlink3.mk"
-# botan-devel is probably also fine
-.include "../../security/botan/buildlink3.mk"
+.include "../../security/botan1/buildlink3.mk"
 .include "../../mk/pthread.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

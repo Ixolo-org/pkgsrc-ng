@@ -1,17 +1,17 @@
-# $NetBSD: Makefile,v 1.12 2016/06/08 19:25:06 wiz Exp $
+# $NetBSD: Makefile,v 1.24 2026/07/16 19:06:01 wiz Exp $
 #
 
 DISTNAME=	HTTP-GHTTP-1.07
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	8
+PKGREVISION=	18
 CATEGORIES=	www
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=HTTP/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/HTTP-GHTTP/
+HOMEPAGE=	https://metacpan.org/release/HTTP-GHTTP
 COMMENT=	Perl interface to the gnome ghttp library
 
-PERL5_PACKLIST= auto/HTTP/GHTTP/.packlist
+PERL5_PACKLIST=	auto/HTTP/GHTTP/.packlist
 
 .include "../../lang/perl5/module.mk"
 .include "../../www/libghttp/buildlink3.mk"

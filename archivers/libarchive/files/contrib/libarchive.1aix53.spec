@@ -127,8 +127,20 @@ rm -fr %buildroot
 All persons listed below can be reached at <cvs_login>@pld-linux.org
 
 $Log: libarchive.1aix53.spec,v $
-Revision 1.7  2016/06/20 17:24:56  joerg
-Update for libarchive 3.2.1.
+Revision 1.15  2025/11/20 06:08:24  adam
+libarchive: updated to 3.8.3
+
+Libarchive 3.8.3 is a bugfix and security release.
+
+Security fixes:
+
+lib: Create temporary files in the target directory
+lha: Fix for an out-of-bounds buffer overrun when using p[H_LEVEL_OFFSET]
+7-zip: Fix a buffer overrun when reading truncated 7zip headers
+
+Notable bugxies:
+
+lz4 and zstd: Support both lz4 and zstd data with leading skippable frames
 
 Release 1aix53  2006/12/12 rm1023@dcx.com
 - tweak for aix-5.3

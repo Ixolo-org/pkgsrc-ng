@@ -1,0 +1,6 @@
+$NetBSD: distinfo,v 1.2 2024/09/13 17:23:56 schmonz Exp $
+
+BLAKE2s (nq-1.0.tar.gz) = 2d922354c838c5865d60b10bf139a8ac298624d22bdf2874bb06fa825e4e93a1
+SHA512 (nq-1.0.tar.gz) = 94bb4eff7ea868b2203d2c7d40752b6050fd89465e8a86a0dd806bbf415180d856fe70c4152c00e42ee4b52c109f74847c0e52ccbf78e9cbcb6a7feaf290f932
+Size (nq-1.0.tar.gz) = 12368 bytes
+SHA1 (patch-Makefile) = dc39bfa86053dd639b37c3dcba989d1b2fced779

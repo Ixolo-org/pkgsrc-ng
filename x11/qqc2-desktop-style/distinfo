@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.16 2024/06/07 23:55:50 markd Exp $
+
+BLAKE2s (qqc2-desktop-style-5.116.1.tar.xz) = 99b12195ee6d4ff154ca10dc933654b7d12a38fa35b7c5f8d847a55d3e360f8f
+SHA512 (qqc2-desktop-style-5.116.1.tar.xz) = 80520c19717f9150b6b0e91f45e65ef967f7fbadaff5b1f6bdab526822706a361e0094ded93826ea9fb2dc3028f8cd076e03b2067dbfc1d43ff764bc5ae5facb
+Size (qqc2-desktop-style-5.116.1.tar.xz) = 73068 bytes

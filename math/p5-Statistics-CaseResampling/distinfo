@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2025/07/07 06:56:57 wiz Exp $
+
+BLAKE2s (Statistics-CaseResampling-0.16.tar.gz) = 639933d9d7fb31ace63b25b9674777e79f04a1f336544064f779c6d6e81b403f
+SHA512 (Statistics-CaseResampling-0.16.tar.gz) = 596ca07df1ac9a61b591c4e9d014bdd90aa29b277cdcf7f02948bfb177b61e9b1d31e7ce4c18a0d50e918569cd3b63ad14ff73b9635ec2f826bba73ea2697e35
+Size (Statistics-CaseResampling-0.16.tar.gz) = 58759 bytes

@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.5 2013/05/29 11:26:12 wiz Exp $
+# $NetBSD: Makefile,v 1.7 2025/01/27 20:21:14 rillig Exp $
 #
 
 DISTNAME=	pd-0.43-0.src
-PKGREVISION=	1
 PKGNAME=	${DISTNAME:S/-0.src/.0/}
+PKGREVISION=	1
 CATEGORIES=	audio
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=pure-data/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://puredata.info/
+HOMEPAGE=	https://puredata.info/
 COMMENT=	Real-time graphical programming environment for audio+video
 LICENSE=	modified-bsd
 

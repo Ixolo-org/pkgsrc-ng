@@ -1,16 +1,15 @@
-# $NetBSD: Makefile,v 1.50 2016/07/09 06:38:54 wiz Exp $
+# $NetBSD: Makefile,v 1.68 2024/02/21 03:46:06 schmonz Exp $
 
 .include "Makefile.common"
 
-DISTNAME=	courier-authlib-0.64.0
-PKGREVISION=	10
+DISTNAME=	courier-authlib-0.72.1
 CATEGORIES=	security
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=courier/}
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 COMMENT=	Courier Authentication Library
-HOMEPAGE=	http://www.courier-mta.org/authlib/
+HOMEPAGE=	https://www.courier-mta.org/authlib/
 LICENSE=	gnu-gpl-v3
 
 CONFLICTS+=	courier-auth-[0-9]*
@@ -19,19 +18,23 @@ CONFLICTS+=	courier-authmysql-[0-9]*
 CONFLICTS+=	courier-authpgsql-[0-9]*
 
 USE_LIBTOOL=		yes
-LIBTOOLIZE_PLIST=	yes
 PKG_SYSCONFSUBDIR=	authlib
 
 REPLACE_PERL=		samplepipe.pl sysconftool
 
 USE_LANGUAGES=		c c++
-USE_TOOLS+=		cat:run gmake perl:run
+USE_TOOLS+=		cat:run gmake perl:run pkg-config
 CONFIGURE_ENV+=		CAT=${TOOLS_CAT}		# makedat
 
 BUILD_DEFS+=		VARBASE
 CONFIGURE_ARGS+=	--localstatedir=${VARBASE}
 CONFIGURE_ARGS+=	--with-pkgconfdir=${PKG_SYSCONFDIR}
 CONFIGURE_ARGS+=	--without-stdheaderdir
+
+BUILDLINK_TRANSFORM.SunOS+=	rm:-Wl,--enable-new-dtags
+BUILDLINK_TRANSFORM.Darwin+=	rm:-Wl,--enable-new-dtags
+
+CPPFLAGS.SunOS+=	-D_POSIX_PTHREAD_SEMANTICS
 
 .include "../../mk/bsd.prefs.mk"
 
@@ -54,8 +57,6 @@ AUTHDOCDIR=		share/doc/courier-authlib
 FILES_SUBST+=		AUTHLIBEXECDIR=${AUTHLIBEXECDIR}
 FILES_SUBST+=		AUTHEXAMPLEDIR=${AUTHEXAMPLEDIR}
 
-PKG_SYSCONFSUBDIR?=	courier
-
 EGDIR=			${PREFIX}/${AUTHEXAMPLEDIR}
 DOCDIR=			${PREFIX}/${AUTHDOCDIR}
 RCD_SCRIPTS=		authdaemond
@@ -71,10 +72,7 @@ INSTALL_AM_MAKEFLAGS=	authdaemonrc=${EGDIR}/authdaemonrc		\
 INSTALL_MAKE_FLAGS=	${MAKE_FLAGS}					\
 			AM_MAKEFLAGS=${INSTALL_AM_MAKEFLAGS:Q}
 
-POST_INSTALL_TARGETS=	post-install-common post-install-authdaemon
-
 .include "options.mk"
-.include "../../devel/libltdl/buildlink3.mk"
 
 .for file in ${GEN_FILES}
 CONF_FILES_PERMS+=	${EGDIR}/${file}.dist ${PKG_SYSCONFDIR}/${file} \
@@ -87,21 +85,18 @@ GENERATE_PLIST+=	${TEST} -f ${DESTDIR}${PREFIX}/${file} &&	\
 .endfor
 GENERATE_PLIST+=	${TRUE};
 
-INSTALLATION_DIRS+=	bin sbin
+INSTALLATION_DIRS+=	bin sbin ${EGDIR} ${DOCDIR}
 
-post-install: ${POST_INSTALL_TARGETS}
-
-post-install-common:
-	${INSTALL_DATA_DIR} ${DESTDIR}${EGDIR}
+post-install:
 	${INSTALL_SCRIPT} ${WRKSRC}/sysconftool ${DESTDIR}${PREFIX}/sbin
-	${INSTALL_DATA_DIR} ${DESTDIR}${DOCDIR}
 	${INSTALL_DATA} ${WRKSRC}/INSTALL.html ${DESTDIR}${DOCDIR}
 	${INSTALL_DATA} ${WRKSRC}/README.authdebug.html ${DESTDIR}${DOCDIR}
 	${INSTALL_DATA} ${WRKSRC}/README.html ${DESTDIR}${DOCDIR}
 	${INSTALL_DATA} ${WRKSRC}/README_authlib.html ${DESTDIR}${DOCDIR}
+	${INSTALL_DATA} ${WRKSRC}/authdaemonrc ${DESTDIR}/${EGDIR}/authdaemonrc.dist
 
-post-install-authdaemon:
-	${CHOWN} ${SHAREOWN}:${SHAREGRP} ${DESTDIR}${EGDIR}/authdaemonrc.dist
-	${CHMOD} ${SHAREMODE} ${DESTDIR}${EGDIR}/authdaemonrc.dist
-
+.include "../../converters/libiconv/buildlink3.mk"
+.include "../../devel/libidn2/buildlink3.mk"
+.include "../../devel/libltdl/buildlink3.mk"
+.include "../../mail/courier-unicode/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

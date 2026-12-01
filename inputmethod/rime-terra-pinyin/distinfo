@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2024/02/10 09:50:37 ryoon Exp $
+
+BLAKE2s (rime-terra-pinyin-0.0.0.20230207-9427853de91d645d9aca9ceace8fe9e9d8bc5b50.tar.gz) = 2eaa20296860d84f41bb6316a1e9ce5224ed8ffa68528b68430e4ba877fefa33
+SHA512 (rime-terra-pinyin-0.0.0.20230207-9427853de91d645d9aca9ceace8fe9e9d8bc5b50.tar.gz) = 8c3a8ddc71eecc5a70bddf67f94caf0b1a3ca97ec28fa689575388ea68bedb7a8312c2f0f2bade738a13ef2f9489b8cdd6687d819d64752485109fa99ead663c
+Size (rime-terra-pinyin-0.0.0.20230207-9427853de91d645d9aca9ceace8fe9e9d8bc5b50.tar.gz) = 731124 bytes

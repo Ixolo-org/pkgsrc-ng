@@ -1,8 +1,6 @@
-$NetBSD: distinfo,v 1.4 2015/11/03 20:56:59 agc Exp $
+$NetBSD: distinfo,v 1.9 2025/05/17 14:28:55 wiz Exp $
 
-SHA1 (monsterz-0.7.1.tar.gz) = 8fb1933b7141a058e7b55f85537873e65568cb00
-RMD160 (monsterz-0.7.1.tar.gz) = 6497b3c561f4a7c31b903a380d916778e44de5b8
-SHA512 (monsterz-0.7.1.tar.gz) = 62de125251a74e7ff237c90ad88e10a4953b8841251dfec45cc6b77f416677ef6d68cf4308c3190f65896b5bb1312934abd5e438f0341f08c02884585f0e4787
-Size (monsterz-0.7.1.tar.gz) = 1879537 bytes
-SHA1 (patch-aa) = 307d5c07baf9a6f84da9c79561c8f3fece188ca0
-SHA1 (patch-ab) = e8349bb09699ed38ee578f341b1bf6794a8cc0cb
+BLAKE2s (monsterz-0.9.tar.gz) = 6e96277c6f6b021d811dc5759d98d584f682add02b0d5cac596be30735a64ddf
+SHA512 (monsterz-0.9.tar.gz) = b0193e1f3fff42804895b8bd3dbfcc10785906f88b1c92a698c8fc4efa343b9a26af49bf3987438a5de1bb264012c82d87d284b4e8b1ff30d9c758616122e9a7
+Size (monsterz-0.9.tar.gz) = 1885376 bytes
+SHA1 (patch-Makefile) = 0742058f210065a69ea4790fd38484114a6ba514

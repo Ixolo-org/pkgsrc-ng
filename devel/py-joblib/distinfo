@@ -1,0 +1,6 @@
+$NetBSD: distinfo,v 1.25 2026/09/04 05:25:36 adam Exp $
+
+BLAKE2s (joblib-1.6.0.tar.gz) = 3e94e4ea85ad3f1ba4ca5bb886f3fa4a3f8aab1d932fdb0655f92fd6b3e868eb
+SHA512 (joblib-1.6.0.tar.gz) = 9b5a92ed5403a586dea4b54d051cfd0f15af2e74acae6783301cf8c50762190b37e873b892c3514686d8f070d5b98048065f0b9ce37dcb521644915f952cee5f
+Size (joblib-1.6.0.tar.gz) = 327903 bytes
+SHA1 (patch-joblib_externals_loky_backend_context.py) = 8cf5902719942af68824885db424c45d8e14bdc3

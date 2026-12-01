@@ -1,8 +1,9 @@
-# $NetBSD: Makefile,v 1.1 2016/05/21 18:50:03 youri Exp $
+# $NetBSD: Makefile,v 1.41 2026/09/02 19:02:47 wiz Exp $
 
 .include "../../meta-pkgs/mate/Makefile.common"
 
-DISTNAME=	mate-backgrounds-${MATE_VERSION}
+DISTNAME=	mate-backgrounds-${VERSION:R}.0
+PKGREVISION=	17
 CATEGORIES=	graphics
 
 COMMENT=	Set of backgrounds packaged with the MATE desktop

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.9 2025/12/26 10:10:27 adam Exp $
+
+BLAKE2s (djangocms_attributes_field-4.1.2.tar.gz) = a3a910738f606b531bb751101f7681b6923fdfd1d34f5b4820d53154d9c8c44f
+SHA512 (djangocms_attributes_field-4.1.2.tar.gz) = 92942eb77e06b5c64bed9e42e64030671c3c9d938e52f1cd36fcb3f93f167dc03ed9bd2c0ae901ed261701622017eba9a99301033e6a41c39dff9c6b055a21b6
+Size (djangocms_attributes_field-4.1.2.tar.gz) = 18675 bytes

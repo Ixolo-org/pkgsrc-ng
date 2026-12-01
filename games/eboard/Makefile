@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.41 2016/08/03 10:22:45 adam Exp $
-#
+# $NetBSD: Makefile,v 1.77 2026/09/02 19:02:08 wiz Exp $
 
-DISTNAME=		eboard-1.0.4
-PKGREVISION=		28
+DISTNAME=		eboard-1.1.1
+PKGREVISION=		22
 CATEGORIES=		games
 MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=eboard/}
 EXTRACT_SUFX=		.tar.bz2
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.bergo.eng.br/eboard/
+HOMEPAGE=		https://sourceforge.net/projects/eboard/
 COMMENT=		Graphical user interface for playing chess
 LICENSE=		gnu-gpl-v2
 
@@ -17,7 +16,7 @@ HAS_CONFIGURE=		yes
 CONFIGURE_ENV+=		PKGMANDIR=${PKGMANDIR}
 CONFIGURE_ARGS+=	--prefix=${PREFIX}
 CONFIGURE_ARGS+=	--man-prefix=${PREFIX}/${PKGMANDIR}
-USE_LANGUAGES=		c c++
+USE_LANGUAGES=		c c++03
 USE_TOOLS+=		perl gmake pkg-config
 CONFIG_SHELL=		perl
 REPLACE_PERL+=		configure
@@ -32,6 +31,15 @@ SUBST_SED.mf=		-e 's/^CXXFLAGS.*=/CXXFLAGS += $${CPPFLAGS} /'
 SUBST_SED.mf+=		-e 's/^LDFLAGS.*=/LDFLAGS += $${CXXFLAGS}/'
 
 BUILDLINK_TRANSFORM+=	rm:-O6
+
+# Can only handle ASCII characters in several places.
+# global.cc: In member function 'void Global::readRC()':
+# global.cc:466:46: error: array subscript has type 'char' [-Werror=char-subscripts]
+#   case  4: p=t.token(sep); TabPos=rev[p->at(0)]; break;
+#                                               ^
+# Also warns a lot about -Wwrite-strings and others.
+# Let's hope that nobody uses this for exploits.
+BUILDLINK_TRANSFORM+=	rm:-Werror=char-subscripts
 
 .include "../../mk/oss.buildlink3.mk"
 .include "../../x11/gtk2/buildlink3.mk"

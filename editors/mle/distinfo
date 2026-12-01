@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2026/04/12 02:11:00 ktnb Exp $
+
+BLAKE2s (mle-1.8.1.tar.gz) = cd5670335192bce22ae84eb7fba20d86db0764159bac96994ec5911b1a0efa11
+SHA512 (mle-1.8.1.tar.gz) = 0f2aa14b1d822791f09f9fe627d8e8d867dfdd53e9a5eccb3cf9a3979b9061ea635417eca298b6f2eccde8ee8505a6279cae54dfcb2fd2376638af367dab11e5
+Size (mle-1.8.1.tar.gz) = 167886 bytes

@@ -1,11 +1,12 @@
-# $NetBSD: Makefile,v 1.1 2015/12/01 13:03:05 jaapb Exp $
+# $NetBSD: Makefile,v 1.9 2026/09/02 19:01:10 wiz Exp $
 
 DISTNAME=	telepathy-farstream-0.6.2
+PKGREVISION=	5
 CATEGORIES=	chat
-MASTER_SITES=	http://telepathy.freedesktop.org/releases/telepathy-farstream/
+MASTER_SITES=	https://telepathy.freedesktop.org/releases/telepathy-farstream/
 
-MAINTAINER=	jaapb@NetBSD.org
-HOMEPAGE=	http://telepathy.freedesktop.org/doc/telepathy-farstream/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://telepathy.freedesktop.org/doc/telepathy-farstream/
 COMMENT=	Farstream connection manager for Telepathy
 LICENSE=	gnu-lgpl-v2.1
 

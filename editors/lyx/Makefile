@@ -1,30 +1,28 @@
-# $NetBSD: Makefile,v 1.55 2016/07/09 13:03:46 wiz Exp $
+# $NetBSD: Makefile,v 1.138 2026/09/02 19:01:49 wiz Exp $
 
-DISTNAME=		lyx-2.1.2.2
-PKGREVISION=		5
+DISTNAME=		lyx-2.5.1
+PKGREVISION=		2
 CATEGORIES=		editors
-MASTER_SITES=		ftp://ftp.lyx.org/pub/lyx/stable/2.1.x/ \
-			http://gd.tuwien.ac.at/publishing/tex/lyx/stable/2.1.x/ \
-			ftp://gd.tuwien.ac.at/publishing/tex/lyx/stable/2.1.x/ \
-			ftp://ftp.sdsc.edu/pub/other/lyx/stable/2.1.x/ \
-			ftp://ftp.lip6.fr/pub/lyx/stable/2.1.x/ \
-			ftp://ftp.ntua.gr/pub/X11/LyX/stable/2.1.x/
+MASTER_SITES=		ftp://ftp.lyx.org/pub/lyx/stable/2.5.x/
+MASTER_SITES+=		ftp://ftp.sdsc.edu/pub/other/lyx/stable/2.5.x/
+MASTER_SITES+=		ftp://ftp.lip6.fr/pub/lyx/stable/2.5.x/
+MASTER_SITES+=		ftp://ftp.ntua.gr/pub/X11/LyX/stable/2.5.x/
 EXTRACT_SUFX=		.tar.xz
 
 MAINTAINER=		reed@reedmedia.net
-HOMEPAGE=		http://www.lyx.org/
+HOMEPAGE=		https://www.lyx.org/
 COMMENT=		Document processor and graphical frontend for LaTeX
 LICENSE=		gnu-gpl-v2
 
 CONFLICTS+=		lyx-xforms-[0-9]* lyx-qt-[0-9]*
 SUPERSEDES=		lyx-xforms-[0-9]* lyx-qt-[0-9]*
 DEPENDS+=		makeindexk-[0-9]*:../../textproc/makeindexk
+DEPENDS+=		tex-accents-[0-9]*:../../print/tex-accents
 DEPENDS+=		tex-ae-[0-9]*:../../fonts/tex-ae
 DEPENDS+=		tex-amsfonts-[0-9]*:../../fonts/tex-amsfonts
 DEPENDS+=		tex-amsmath-[0-9]*:../../print/tex-amsmath
 DEPENDS+=		tex-babel-[0-9]*:../../print/tex-babel
 DEPENDS+=		tex-bera-[0-9]*:../../fonts/tex-bera
-DEPENDS+=		tex-bezos-[0-9]*:../../print/tex-bezos
 DEPENDS+=		tex-bibtex-[0-9]*:../../print/tex-bibtex
 DEPENDS+=		tex-bibtopic-[0-9]*:../../print/tex-bibtopic
 DEPENDS+=		tex-eco-[0-9]*:../../fonts/tex-eco
@@ -60,25 +58,25 @@ DEPENDS+=		tex-xypic-[0-9]*:../../graphics/tex-xypic
 
 UNLIMIT_RESOURCES+=	datasize
 
-USE_LANGUAGES=		c c++
-GNU_CONFIGURE=		YES
-USE_TOOLS+=		gmake perl:run pkg-config xgettext
-USE_LIBTOOL=		YES
-USE_PKGLOCALEDIR=	YES
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # not yet ported as of 1.6.10
+USE_LANGUAGES=			c c++
+GNU_CONFIGURE=			YES
+USE_TOOLS+=			gmake perl:run pkg-config xgettext
+USE_LIBTOOL=			YES
+USE_PKGLOCALEDIR=		YES
 
 CXXFLAGS.Linux+=	-fpermissive
-LDFLAGS.SunOS+=		-liconv
 
 CONFIGURE_ARGS+=	--without-included-mythes
-CONFIGURE_ARGS+=	--without-included-boost
 
-CONFIGURE_ARGS+=	--with-extra-prefix=${BUILDLINK_PREFIX.qt4-libs} \
-			--with-qt4-dir=${QTDIR:Q} \
-			--with-qt4-includes=${BUILDLINK_PREFIX.qt4-libs}/qt4/include \
-			--with-qt4-libraries=${BUILDLINK_PREFIX.qt4-libs}/qt4/lib
+CONFIGURE_ARGS+=	--with-extra-prefix=${BUILDLINK_PREFIX.qt6-qtbase} \
+			--with-qt-dir=${QTDIR:Q} \
+			--with-qt-includes=${BUILDLINK_PREFIX.qt6-qtbase}/qt5/include \
+			--with-qt-libraries=${BUILDLINK_PREFIX.qt6-qtbase}/qt5/lib \
+			--enable-qt6
 
 .include "../../mk/bsd.prefs.mk"
+
+PLIST_VARS+=		x11
 
 .if ${OPSYS} == "Darwin"
 GNU_CONFIGURE_PREFIX=	${PREFIX}/Applications/LyX.app
@@ -91,6 +89,7 @@ PLIST_SUBST+=		BIN_DIR=bin \
 			LYX=lyx \
 			MAN_DIR="${PKGMANDIR}" \
 			SHARE_DIR=share/lyx
+PLIST.x11=		yes
 .endif
 
 PRINT_PLIST_AWK+=	{ sub(/bin\//, "$${BIN_DIR}/"); \
@@ -102,86 +101,49 @@ PRINT_PLIST_AWK+=	{ sub(/bin\//, "$${BIN_DIR}/"); \
 REPLACE_PYTHON=	development/autotests/keytest.py \
 			development/cmake/doc/ReplaceValues.py \
 			development/cmake/po/cat.py \
-			development/cmake/po/dos2unix.py \
 			development/cmake/po/unix2dos.py \
 			development/keystest/cache-bisect.py \
 			development/keystest/make_screenshot_html.py \
 			development/keystest/keytest.py \
-			development/tools/convert_kmap.py \
 			development/tools/gen_lfuns.py \
 			development/tools/generate_symbols_images.py \
 			development/tools/generate_symbols_list.py \
 			development/tools/unicodesymbols.py \
 			lib/configure.py \
-			lib/lyx2lyx/LyX.py \
-			lib/lyx2lyx/generate_encoding_info.py \
+			lib/lyx2lyx/*.py \
 			lib/lyx2lyx/lyx2lyx \
-			lib/lyx2lyx/lyx2lyx_lang.py \
-			lib/lyx2lyx/lyx2lyx_tools.py \
-			lib/lyx2lyx/lyx2lyx_version.py \
-			lib/lyx2lyx/lyx_0_06.py \
-			lib/lyx2lyx/lyx_0_08.py \
-			lib/lyx2lyx/lyx_0_10.py \
-			lib/lyx2lyx/lyx_0_12.py \
-			lib/lyx2lyx/lyx_1_0.py \
-			lib/lyx2lyx/lyx_1_1.py \
-			lib/lyx2lyx/lyx_1_1_5.py \
-			lib/lyx2lyx/lyx_1_1_6_0.py \
-			lib/lyx2lyx/lyx_1_1_6_3.py \
-			lib/lyx2lyx/lyx_1_2.py \
-			lib/lyx2lyx/lyx_1_3.py \
-			lib/lyx2lyx/lyx_1_4.py \
-			lib/lyx2lyx/lyx_1_5.py \
-			lib/lyx2lyx/lyx_1_6.py \
-			lib/lyx2lyx/lyx_2_0.py \
-			lib/lyx2lyx/lyx_2_1.py \
-			lib/lyx2lyx/parser_tools.py \
-			lib/lyx2lyx/profiling.py \
-			lib/lyx2lyx/test_parser_tools.py \
-			lib/lyx2lyx/unicode_symbols.py \
-			lib/scripts/TeXFiles.py \
-			lib/scripts/clean_dvi.py \
-			lib/scripts/convertDefault.py \
-			lib/scripts/csv2lyx.py \
-			lib/scripts/date.py \
-			lib/scripts/ext_copy.py \
-			lib/scripts/fen2ascii.py \
-			lib/scripts/fig2pdftex.py \
-			lib/scripts/fig2pstex.py \
-			lib/scripts/fig_copy.py \
-			lib/scripts/html2latexwrapper.py \
-			lib/scripts/include_bib.py \
-			lib/scripts/layout2layout.py \
-			lib/scripts/legacy_lyxpreview2ppm.py \
+			lib/scripts/*.py \
 			lib/scripts/listerrors \
-			lib/scripts/lyxpak.py \
-			lib/scripts/lyxpreview2bitmap.py \
-			lib/scripts/lyxpreview_tools.py \
-			lib/scripts/prefs2prefs.py \
-			lib/scripts/prefs2prefs_lfuns.py \
-			lib/scripts/prefs2prefs_prefs.py \
-			lib/scripts/tex_copy.py \
 			po/lyx_pot.py \
 			po/postats.py \
 			src/tex2lyx/test/runtests.py
 
+# Replacing plain "python " with PYTHONBIN replaces a few instances too
+# many, but nothing critical. Set SUBST_SHOW_DIFF=yes to see them.
 SUBST_CLASSES+=		python
 SUBST_STAGE.python=	pre-configure
 SUBST_FILES.python=	lib/configure.py
 SUBST_SED.python=	-e "s,python ,${PYTHONBIN} ,"
-SUBST_FILES.python+=	src/graphics/GraphicsConverter.cpp
 SUBST_SED.python+=	-e "s,\#!/usr/bin/env python,\#!${PYTHONBIN},"
 SUBST_FILES.python+=	lib/scripts/lyxpak.py
 SUBST_SED.python+=	-e "s, = 'python, = '${PYTHONBIN},"
 SUBST_FILES.python+=	src/support/os.cpp
 SUBST_SED.python+=	-e 's,command("python -tt,command("${PYTHONBIN} -tt,'
 
+pre-configure:
+	${LN} -sf ${QTDIR}/bin/qmake ${BUILDLINK_DIR}/bin/
+
+# pkgsrc infrastructure does not support opt-2 files
+post-install:
+	${RM} -f ${DESTDIR}${PREFIX}/share/lyx/lyx2lyx/__pycache__/*opt-2*pyc
+
 .include "../../converters/libiconv/buildlink3.mk"
 .include "../../devel/gettext-lib/buildlink3.mk"
+.include "../../graphics/qt6-qtsvg/buildlink3.mk"
 .include "../../lang/python/application.mk"
+.include "../../lang/python/extension.mk"   # for PLIST handling
 .include "../../textproc/aspell/buildlink3.mk"
-.include "../../x11/qt4-libs/buildlink3.mk"
-.include "../../x11/qt4-tools/buildlink3.mk"
+.include "../../x11/qt6-qtbase/buildlink3.mk"
 .include "../../textproc/mythes/buildlink3.mk"
 .include "../../devel/boost-libs/buildlink3.mk"
 

@@ -1,15 +1,14 @@
-# $NetBSD: Makefile,v 1.14 2013/04/24 02:20:38 rodent Exp $
-#
+# $NetBSD: Makefile,v 1.16 2025/12/31 09:00:52 wiz Exp $
 
 DISTNAME=	ispell.el
 PKGNAME=	${EMACS_PKGNAME_PREFIX}ispell-emacs-3.6
-PKGREVISION=	4
+PKGREVISION=	5
 CATEGORIES=	textproc
 MASTER_SITES=	ftp://kdstevens.com/pub/stevens/
 EXTRACT_SUFX=	.gz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.eng.utah.edu/~kstevens/ispell-page.html
+HOMEPAGE=	https://my.eng.utah.edu/~kstevens/ispell-page.html
 COMMENT=	Emacs interface for ispell spell checker
 
 INSTALLATION_DIRS=	${EMACS_LISPPREFIX:C|^${PREFIX}/||}/ispell

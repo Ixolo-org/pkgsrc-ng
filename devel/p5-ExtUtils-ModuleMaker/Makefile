@@ -1,18 +1,23 @@
-# $NetBSD: Makefile,v 1.14 2016/06/08 19:22:54 wiz Exp $
+# $NetBSD: Makefile,v 1.32 2026/07/16 19:02:24 wiz Exp $
 
-DISTNAME=	ExtUtils-ModuleMaker-0.55
+DISTNAME=	ExtUtils-ModuleMaker-0.63
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	1
+PKGREVISION=	10
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=ExtUtils/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/ExtUtils-ModuleMaker/
+HOMEPAGE=	https://metacpan.org/release/ExtUtils-ModuleMaker
 COMMENT=	Perl extension for creating modules (better than h2xs)
 LICENSE=	${PERL5_LICENSE}
 
-DEPENDS+=	p5-File-Save-Home>=0.03:../../devel/p5-File-Save-Home
-BUILD_DEPENDS+=	p5-IO-Capture-[0-9]*:../../devel/p5-IO-Capture
+DEPENDS+=	p5-File-HomeDir-[0-9]*:../../devel/p5-File-HomeDir
+DEPENDS+=	p5-File-Copy-Recursive-Reduced-[0-9]*:../../sysutils/p5-File-Copy-Recursive-Reduced
+
+# TEST_DEPENDS
+TOOL_DEPENDS+=	p5-IO-Capture-[0-9]*:../../devel/p5-IO-Capture
+TOOL_DEPENDS+=	p5-Module-Build-[0-9]*:../../devel/p5-Module-Build
+TOOL_DEPENDS+=	p5-Capture-Tiny-[0-9]*:../../devel/p5-Capture-Tiny
 
 PERL5_PACKLIST=		auto/ExtUtils/ModuleMaker/.packlist
 

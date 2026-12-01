@@ -1,8 +1,7 @@
-# $NetBSD: Makefile,v 1.55 2014/12/16 15:47:33 mef Exp $
-#
+# $NetBSD: Makefile,v 1.59 2025/05/25 06:08:30 vins Exp $
 
-DISTNAME=	# overridden
-PKGNAME=	rar-${RAR_VER}
+DISTNAME=	rarlinux${EMUL_PLATFORM:S|linux-x86_64|-x64|:S|linux-i386|-x32|}-${PKGVERSION_NOREV:S/.//}
+PKGNAME=	rar-7.11
 CATEGORIES=	archivers
 MASTER_SITES=	http://www.rarlabs.com/rar/
 
@@ -11,35 +10,32 @@ HOMEPAGE=	http://www.rarlabs.com/
 COMMENT=	RAR file archiver (binary)
 LICENSE=	rar-license
 
-RAR_VER=	4.1.1
-
 RESTRICTED=		Only unmodified original package can be distributed
 NO_BIN_ON_CDROM=	${RESTRICTED}
 NO_BIN_ON_FTP=		${RESTRICTED}
 
-EMUL_PLATFORMS=		linux-i386 linux-x86_64
+EMUL_PLATFORMS=		linux-x86_64
+EMUL_MODULES.linux=	base
+
+USE_LANGUAGES=	# none
+
+DOCDIR=		share/doc/${PKGBASE}
+EGDIR=		share/examples/${PKGBASE}
+CONF_FILES+=	${EGDIR}/rarfiles.lst ${PKG_SYSCONFDIR}/rarfiles.lst
+
+PKG_DOCS=	acknow.txt readme.txt whatsnew.txt
 
 NO_BUILD=	yes
 WRKSRC=		${WRKDIR}/rar
-USE_LANGUAGES=	# none
 
-.include "../../mk/bsd.prefs.mk"
-
-.if ${EMUL_PLATFORM} == "linux-i386"
-DISTFILES=	rarlinux-${RAR_VER}.tar.gz
-.elif ${EMUL_PLATFORM} == "linux-x86_64"
-DISTFILES=	rarlinux-x64-${RAR_VER}.tar.gz
-.endif
-
-DOCSDIR=		share/doc/rar
-
-INSTALLATION_DIRS=	bin etc lib ${DOCSDIR}
+INSTALLATION_DIRS=	bin etc lib ${DOCDIR} ${EGDIR} ${PKGMANDIR}/man1
 
 do-install:
-	${INSTALL_PROGRAM} ${WRKSRC}/rar_static ${DESTDIR}${PREFIX}/bin/rar
-
+	${INSTALL_PROGRAM} ${WRKSRC}/rar ${DESTDIR}${PREFIX}/bin/rar
 	${INSTALL_LIB} ${WRKSRC}/default.sfx ${DESTDIR}${PREFIX}/lib
-
-	${INSTALL_DATA} ${WRKSRC}/rarfiles.lst ${DESTDIR}${PREFIX}/${DOCSDIR}
-	${INSTALL_DATA} ${WRKSRC}/*txt ${DESTDIR}${PREFIX}/${DOCSDIR}
+	${INSTALL_MAN} ${WRKSRC}/rar.txt		\
+		${DESTDIR}${PREFIX}/${PKGMANDIR}/man1/rar.1
+	${INSTALL_DATA} ${PKG_DOCS:S|^|${WRKSRC}/|}	\
+		${DESTDIR}${PREFIX}/${DOCDIR}
+	${INSTALL_DATA} ${WRKSRC}/rarfiles.lst ${DESTDIR}${PREFIX}/${EGDIR}
 .include "../../mk/bsd.pkg.mk"

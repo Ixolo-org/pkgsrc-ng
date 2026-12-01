@@ -1,3 +1,5 @@
-@comment $NetBSD: PLIST,v 1.1 2016/07/26 17:29:22 kamil Exp $
+@comment $NetBSD: PLIST,v 1.4 2023/04/10 13:54:21 schmonz Exp $
 bin/jo
 man/man1/jo.1
+share/bash-completion/completions/jo
+share/zsh/site-functions/_jo

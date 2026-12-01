@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.1 2014/04/23 11:27:58 wiz Exp $
+# $NetBSD: Makefile,v 1.4 2025/11/17 11:01:21 wiz Exp $
 
 DISTNAME=	PortableSigner-Generic-2.0.38c0573
 PKGNAME=	${DISTNAME:S/-Generic//}
@@ -7,7 +7,7 @@ MASTER_SITES=	http://sourceforge.net/projects/portablesigner/files/portablesigne
 EXTRACT_SUFX=	.zip
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://portablesigner.sourceforge.net/
+HOMEPAGE=	https://portablesigner.sourceforge.net/
 COMMENT=	Tool for digital signing (with X.509 certificates) of PDF files
 LICENSE=	eupl-v1.1
 

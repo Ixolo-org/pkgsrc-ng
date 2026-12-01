@@ -1,15 +1,14 @@
-# $NetBSD: Makefile,v 1.30 2016/08/03 10:22:51 adam Exp $
-#
+# $NetBSD: Makefile,v 1.71 2026/09/02 19:02:35 wiz Exp $
 
-DISTNAME=	frameworks-0.3.7
-PKGREVISION=	24
-CATEGORIES=	graphics
-MASTER_SITES=	http://frameworks.polycrystal.org/release/
+DISTNAME=		frameworks-0.3.7
+PKGREVISION=		62
+CATEGORIES=		graphics
+MASTER_SITES=		http://frameworks.polycrystal.org/release/
 SITES.frameworks.png=	http://frameworks.polycrystal.org/images/
-DISTFILES=	${DISTNAME}${EXTRACT_SUFX} frameworks.png
+DISTFILES=		${DISTNAME}${EXTRACT_SUFX} frameworks.png
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://frameworks.polycrystal.org/release/
+HOMEPAGE=	http://frameworks.polycrystal.org/
 COMMENT=	Stop-motion animation frame capture software
 
 GNU_CONFIGURE=	yes
@@ -20,7 +19,7 @@ SUBST_CLASSES=		xdg
 SUBST_STAGE.xdg=	pre-configure
 SUBST_MESSAGE.xdg=	Fixing paths in xdg menu entries.
 SUBST_FILES.xdg=	frameworks.desktop
-SUBST_SED.xdg=		-e 's,@PREFIX@,${PREFIX},g'
+SUBST_VARS.xdg=		PREFIX
 
 INSTALLATION_DIRS=	share/applications share/icons/hicolor/48x48/apps
 

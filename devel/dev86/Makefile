@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.10 2016/05/08 16:09:38 khorben Exp $
+# $NetBSD: Makefile,v 1.12 2021/06/27 07:09:56 nia Exp $
 #
 
 VER=		0.16.21
@@ -8,8 +8,8 @@ MASTER_SITES=	${MASTER_SITE_GITHUB:=lkundrak/}
 GITHUB_TAG=	v${VER}
 
 MAINTAINER=	pierrick@bs-network.net
-HOMEPAGE=	http://www.debath.co.uk/
-COMMENT=	Linux 8086 development environment
+HOMEPAGE=	https://www.debath.co.uk/
+COMMENT=	C compiler, assembler and linker for 8086 executables
 LICENSE=	gnu-gpl-v2 AND gnu-lgpl-v2
 
 CONFLICTS=	bcc-[0-9]*

@@ -1,9 +1,9 @@
-# $NetBSD: Makefile,v 1.24 2016/08/03 10:22:29 adam Exp $
+# $NetBSD: Makefile,v 1.65 2026/09/02 19:00:49 wiz Exp $
 
 DISTNAME=	gmpc-tagedit-11.8.16
-PKGREVISION=	5
+PKGREVISION=	44
 CATEGORIES=	audio
-MASTER_SITES=	http://download.sarine.nl/Programs/gmpc/11.8/
+MASTER_SITES=	https://download.sarine.nl/Programs/gmpc/11.8/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	http://gmpc.wikia.com/wiki/GMPC_PLUGIN_TAGEDIT
@@ -13,6 +13,8 @@ LICENSE=	gnu-gpl-v2
 GNU_CONFIGURE=	yes
 USE_LIBTOOL=	yes
 USE_TOOLS=	gmake intltool pkg-config msgfmt
+
+CFLAGS+=	-Wno-incompatible-pointer-types
 
 .include "../../audio/gmpc/buildlink3.mk"
 .include "../../audio/taglib/buildlink3.mk"

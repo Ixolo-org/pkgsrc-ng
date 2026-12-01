@@ -1,4 +1,4 @@
-# $NetBSD: package.mk,v 1.15 2016/05/09 00:07:23 joerg Exp $
+# $NetBSD: package.mk,v 1.21 2025/01/08 10:21:47 jperkin Exp $
 
 .if defined(PKG_SUFX)
 WARNINGS+=		"PKG_SUFX is deprecated, please use PKG_COMPRESSION"
@@ -41,19 +41,23 @@ _PKG_ARGS_PACKAGE+=	-u ${REAL_ROOT_USER} -g ${REAL_ROOT_GROUP}
 .endif
 
 ${STAGE_PKGFILE}: ${_CONTENTS_TARGETS}
-	@${STEP_MSG} "Creating binary package ${.TARGET}"
-	${RUN} ${MKDIR} ${.TARGET:H}; ${_ULIMIT_CMD}			\
+	${RUN}								\
+	${STEP_MSG} "Creating binary package ${.TARGET}";		\
+	${TEST} -d ${.TARGET:H} || ${MKDIR} ${.TARGET:H};		\
+	${_ULIMIT_CMD}							\
 	tmpname=${.TARGET:S,${PKG_SUFX}$,.tmp${PKG_SUFX},};		\
 	if ! ${PKG_CREATE} ${_PKG_ARGS_PACKAGE} "$$tmpname"; then	\
 		exitcode=$$?; ${RM} -f "$$tmpname"; exit $$exitcode;	\
 	fi
 .if !empty(SIGN_PACKAGES:U:Mgpg)
-	@${STEP_MSG} "Signing binary package ${.TARGET} (GPG)"
-	${RUN} tmpname=${.TARGET:S,${PKG_SUFX}$,.tmp${PKG_SUFX},};	\
+	${RUN}								\
+	${STEP_MSG} "Signing binary package ${.TARGET} (GPG)";		\
+	tmpname=${.TARGET:S,${PKG_SUFX}$,.tmp${PKG_SUFX},};		\
 	${PKG_ADMIN} gpg-sign-package "$$tmpname" ${.TARGET}
 .elif !empty(SIGN_PACKAGES:U:Mx509)
-	@${STEP_MSG} "Signing binary package ${.TARGET} (X509)"
-	${RUN} tmpname=${.TARGET:S,${PKG_SUFX}$,.tmp${PKG_SUFX},};	\
+	${RUN}								\
+	${STEP_MSG} "Signing binary package ${.TARGET} (X509)";		\
+	tmpname=${.TARGET:S,${PKG_SUFX}$,.tmp${PKG_SUFX},};		\
 	${PKG_ADMIN} x509-sign-package "$$tmpname" ${.TARGET}		\
 		${X509_KEY} ${X509_CERTIFICATE}
 .else
@@ -63,10 +67,12 @@ ${STAGE_PKGFILE}: ${_CONTENTS_TARGETS}
 
 .if ${PKGFILE} != ${STAGE_PKGFILE}
 ${PKGFILE}: ${STAGE_PKGFILE}
-	@${STEP_MSG} "Creating binary package ${.TARGET}"
-	${RUN} ${MKDIR} ${.TARGET:H};					\
+	${RUN}								\
+	${STEP_MSG} "Creating binary package ${.TARGET}";		\
+	${TEST} -d ${.TARGET:H} || ${MKDIR} ${.TARGET:H};		\
 	${LN} -f ${STAGE_PKGFILE} ${PKGFILE} 2>/dev/null ||		\
-		${CP} -pf ${STAGE_PKGFILE} ${PKGFILE}
+		${CP} -pf ${STAGE_PKGFILE} ${PKGFILE} 2>/dev/null ||	\
+		${CP} -f ${STAGE_PKGFILE} ${PKGFILE}
 .endif
 
 ######################################################################
@@ -94,7 +100,7 @@ stage-package-remove:
 ### tarup is a public target to generate a binary package from an
 ### installed package instance.
 ###
-_PKG_TARUP_CMD= ${LOCALBASE}/bin/pkg_tarup
+_PKG_TARUP_CMD= ${TOOLBASE}/bin/pkg_tarup
 
 .PHONY: tarup
 tarup: package-remove tarup-pkg
@@ -119,18 +125,16 @@ tarup-pkg:
 ### Otherwise it is identical to calling package.
 ###
 
-.PHONY: package-install real-package-install su-real-package-install
+.PHONY: package-install real-package-install
+.PHONY: stage-package-install su-real-package-install
 .if defined(_PKGSRC_BARRIER)
+.  if ${_KEEP_BIN_PKGS} == "no"
+package-install: stage-package-create real-package-install
+.  else
 package-install: package real-package-install
+.  endif
 .else
 package-install: barrier
-.endif
-
-.PHONY: stage-package-install
-.if defined(_PKGSRC_BARRIER)
-stage-package-install: stage-package-create real-package-install
-.else
-stage-package-install: barrier
 .endif
 
 .if !empty(USE_CROSS_COMPILE:M[yY][eE][sS])
@@ -144,13 +148,14 @@ su-real-package-install:
 	@${PHASE_MSG} "Installing binary package of "${PKGNAME:Q}
 .if !empty(USE_CROSS_COMPILE:M[yY][eE][sS])
 	@${MKDIR} ${_CROSS_DESTDIR}${PREFIX}
-	${PKG_ADD} -m ${MACHINE_ARCH} -I -p ${_CROSS_DESTDIR}${PREFIX} ${STAGE_PKGFILE}
+	${SETENV} ${PKGTOOLS_ENV} ${PKG_ADD} -m ${OPSYS:Q}/${MACHINE_ARCH:Q}\ ${OS_VERSION:Q} -I -p ${_CROSS_DESTDIR}${PREFIX} ${STAGE_PKGFILE}
 	@${ECHO} "Fixing recorded cwd..."
 	@${SED} -e 's|@cwd ${_CROSS_DESTDIR}|@cwd |' ${_PKG_DBDIR}/${PKGNAME:Q}/+CONTENTS > ${_PKG_DBDIR}/${PKGNAME:Q}/+CONTENTS.tmp
 	@${MV} ${_PKG_DBDIR}/${PKGNAME:Q}/+CONTENTS.tmp ${_PKG_DBDIR}/${PKGNAME:Q}/+CONTENTS
 .else
 	${RUN} case ${_AUTOMATIC:Q}"" in					\
-	[yY][eE][sS])	${PKG_ADD} -A ${STAGE_PKGFILE} ;;		\
-	*)		${PKG_ADD} ${STAGE_PKGFILE} ;;			\
+	[yY][eE][sS])								\
+		${SETENV} ${PKGTOOLS_ENV} ${PKG_ADD} -A ${STAGE_PKGFILE} ;;	\
+	*)	${SETENV} ${PKGTOOLS_ENV} ${PKG_ADD} ${STAGE_PKGFILE} ;;	\
 	esac
 .endif

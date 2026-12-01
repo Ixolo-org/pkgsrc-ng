@@ -49,7 +49,7 @@ IMAKE_MISCMAN_DIR=	${IMAKE_MAN_SOURCE_PATH}7
 IMAKE_MANINSTALL?=	maninstall catinstall
 
 _OPSYS_SYSTEM_RPATH?=	/lib:/usr/lib	# STANDARD_LIBRARY_PATH
-_OPSYS_LIB_DIRS?=	/lib /usr/lib
+_OPSYS_LIB_DIRS?=	/lib /usr/lib /usr/qnx650
 _OPSYS_INCLUDE_DIRS?=	/usr/include
 
 .if exists(/usr/include/netinet6)
@@ -59,8 +59,6 @@ _OPSYS_HAS_INET6=	no	# IPv6 is not standard
 .endif
 _OPSYS_HAS_JAVA=	no	# Java is not standard
 _OPSYS_HAS_MANZ=	no	# MANZ controls gzipping of man pages
-_OPSYS_HAS_OSSAUDIO=	no	# libossaudio is not available
-_OPSYS_PERL_REQD=		# no base version of perl required
 _OPSYS_PTHREAD_AUTO=	yes	# -lpthread not needed for pthreads
 _OPSYS_SHLIB_TYPE=	ELF	# shared lib type
 _PATCH_CAN_BACKUP=	yes	# native patch(1) can make backups
@@ -96,3 +94,6 @@ _OPSYS_PREFER.zlib?=	pkgsrc
 _OPSYS_PREFER.bzip2?=	pkgsrc
 _OPSYS_PREFER.curses?=	pkgsrc
 _OPSYS_PREFER.termcap?=	pkgsrc
+
+# rm -f needs an argument on QNX.
+CONFIGURE_ENV+=		ACCEPT_INFERIOR_RM_PROGRAM=yes

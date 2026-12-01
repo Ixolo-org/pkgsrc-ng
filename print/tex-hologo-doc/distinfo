@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2026/04/03 23:33:37 markd Exp $
+
+BLAKE2s (hologo.doc.r78580.tar.xz) = 2768c98e9e48f64b3e2f858e843d680c9f6cc7d894ffe9c47c7c975e0ed0bddb
+SHA512 (hologo.doc.r78580.tar.xz) = 9c2571ed0ff7c65f03397d9db161e8f548a6fee19d0ac78ca751bc19629346e76f555506fc1c934570dbfc3f550fb54c8ef419b23327d30cb82ecfe0f7aeb2eb
+Size (hologo.doc.r78580.tar.xz) = 583800 bytes

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2026/06/07 14:43:03 mef Exp $
+
+BLAKE2s (R/isoband_0.3.0.tar.gz) = 612b1735b4c2297403f10c660f54355f70d7a8cfaed189b9b6b287a772c823bf
+SHA512 (R/isoband_0.3.0.tar.gz) = 501211b2d2da7814f1e7aa360d18475981429c631f8d2d39a6197d2009263c35519453aedc6adbe8657d312e6203ed28c67ac605ffc5dfe4009691020c93b0fe
+Size (R/isoband_0.3.0.tar.gz) = 1593511 bytes

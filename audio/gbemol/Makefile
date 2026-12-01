@@ -1,20 +1,20 @@
-# $NetBSD: Makefile,v 1.32 2016/08/03 10:22:28 adam Exp $
+# $NetBSD: Makefile,v 1.98 2026/09/02 19:00:47 wiz Exp $
 #
 
 DISTNAME=	gbemol-0.3.2
-PKGREVISION=	28
+PKGREVISION=	90
 CATEGORIES=	audio
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=gbemol/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://gbemol.sourceforge.net/
+HOMEPAGE=	https://gbemol.sourceforge.net/
 COMMENT=	Graphical frontend for the Music Player Daemon (MPD)
 LICENSE=	gnu-gpl-v2
 
-GNU_CONFIGURE=	yes
+GNU_CONFIGURE=		yes
 USE_PKGLOCALEDIR=	yes
-USE_LIBTOOL=	yes
-USE_TOOLS+=	pkg-config intltool msgfmt
+USE_LIBTOOL=		yes
+USE_TOOLS+=		pkg-config intltool msgfmt
 
 .include "../../audio/id3lib/buildlink3.mk"
 .include "../../devel/glib2/buildlink3.mk"

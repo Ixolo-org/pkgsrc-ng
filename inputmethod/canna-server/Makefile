@@ -1,10 +1,9 @@
-# $NetBSD: Makefile,v 1.24 2015/10/18 03:58:31 tsutsui Exp $
+# $NetBSD: Makefile,v 1.28 2026/07/04 08:27:42 wiz Exp $
 
 CANNA_MODULE=	server
 
+PKGREVISION= 1
 .include "../../inputmethod/canna/Makefile.common"
-
-PKG_DESTDIR_SUPPORT=	destdir
 
 INSTALL_TARGET=	instserver
 

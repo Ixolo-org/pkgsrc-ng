@@ -1,18 +1,16 @@
-# $NetBSD: Makefile,v 1.6 2013/08/30 12:56:30 joerg Exp $
-
-CATEGORIES=	math
-MASTER_SITES=	${MASTER_SITE_R_CRAN:=contrib/}
-
-MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	${R_HOMEPAGE_BASE}/combinat/
-COMMENT=	Routines for combinatorics
-LICENSE=	gnu-gpl-v2
+# $NetBSD: Makefile,v 1.10 2021/03/11 09:18:39 wiz Exp $
 
 R_PKGNAME=	combinat
 R_PKGVER=	0.0-8
+CATEGORIES=	math
 
-post-extract:
-	echo 'exportPattern("^[^\\.]")' > ${WRKSRC}/NAMESPACE
+MAINTAINER=	pkgsrc-users@NetBSD.org
+COMMENT=	Combinatorics utilities
+LICENSE=	gnu-gpl-v2
+
+USE_LANGUAGES=	# none
+# remove on next update
+DIST_SUBDIR=	R/combinat-0.0-8v2
 
 .include "../../math/R/Makefile.extension"
 .include "../../mk/bsd.pkg.mk"

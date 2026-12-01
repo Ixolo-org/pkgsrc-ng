@@ -1,16 +1,15 @@
-# $NetBSD: Makefile,v 1.19 2013/09/15 17:32:44 wiz Exp $
+# $NetBSD: Makefile,v 1.23 2022/07/25 11:12:23 wiz Exp $
 
-DISTNAME=	libntlm-1.4
-CATEGORIES=	security
+DISTNAME=	libntlm-1.6
+CATEGORIES=	devel security
 MASTER_SITES=	http://www.nongnu.org/libntlm/releases/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.nongnu.org/libntlm/
+HOMEPAGE=	https://www.nongnu.org/libntlm/
 COMMENT=	Library that implement Microsoft's NTLM authentication
 LICENSE=	gnu-lgpl-v2.1
 
 USE_LIBTOOL=		yes
-USE_TOOLS+=		pkg-config
 GNU_CONFIGURE=		yes
 TEST_TARGET=		check
 

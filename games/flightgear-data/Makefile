@@ -1,39 +1,38 @@
-# $NetBSD: Makefile,v 1.5 2015/04/21 17:02:51 joerg Exp $
+# $NetBSD: Makefile,v 1.11 2021/03/05 10:11:13 nia Exp $
 
-DISTNAME=	FlightGear-data-2.8.0
-PKGNAME=	${DISTNAME:tl}
+VERSION=	2020.3.6
+DISTNAME=	FlightGear-${VERSION}-data
+PKGNAME=	flightgear-data-${VERSION}
 CATEGORIES=	games
-MASTER_SITES=	http://mirrors.ibiblio.org/pub/mirrors/flightgear/ftp/Shared/ \
-		ftp://ftp.de.flightgear.org/pub/fgfs/Shared/ \
-		ftp://ftp.linux.kiev.ua/pub/mirrors/ftp.flightgear.org/flightgear/Shared/
+MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=flightgear/release-${PKGVERSION_NOREV:R}/}
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.flightgear.org/
+HOMEPAGE=	https://www.flightgear.org/
 COMMENT=	FlightGear Simulator data files
 LICENSE=	gnu-gpl-v2
 
 UNLIMIT_RESOURCES+=	cputime
 
-WRKSRC=			${WRKDIR}/data
+WRKSRC=			${WRKDIR}/fgdata
 NO_BUILD=		yes
 NO_CONFIGURE=		yes
 
-SHARESUBDIR=	share/FlightGear
-SHAREDIR=	${PREFIX}/${SHARESUBDIR}
 PLIST_SRC=	PLIST ${WRKDIR}/PLIST.F
 
 do-install:
-	${INSTALL_DATA_DIR} ${DESTDIR}${SHAREDIR}
+	${INSTALL_DATA_DIR} ${DESTDIR}${PREFIX}/lib/FlightGear
 	# auto-generated PLIST
 	rm -f ${WRKDIR}/PLIST.F
 	set -e;	cd ${WRKSRC} &&						\
 	find . -type d -print | while read d; do			\
-		${INSTALL_DATA_DIR} ${DESTDIR}${SHAREDIR}/"$${d}";	\
+		${INSTALL_DATA_DIR} 					\
+		    ${DESTDIR}${PREFIX}/lib/FlightGear/"$${d}";		\
 	done;								\
 	find . -type f -print | while read f; do			\
-		${INSTALL_DATA} "$${f}" ${DESTDIR}${SHAREDIR}/"$${f}";	\
-		${ECHO} ${SHARESUBDIR}/"$${f#./}" >> ${WRKDIR}/PLIST.F;	\
+		${INSTALL_DATA} "$${f}" 				\
+		    ${DESTDIR}${PREFIX}/lib/FlightGear/"$${f}";		\
+		${ECHO} lib/FlightGear/"$${f#./}" >> ${WRKDIR}/PLIST.F;	\
 	done;
 
 .include "../../mk/bsd.pkg.mk"

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2023/11/27 20:29:30 adam Exp $
+
+BLAKE2s (allpairspy-2.5.1.tar.gz) = 1a768af7f0b8e52db292714dfedd2fe765fb16dbd79ef2b89a15d019e797a23c
+SHA512 (allpairspy-2.5.1.tar.gz) = 062796329238837f2d9c9c56b3eefd8e462c4933578ef6f1f094a0e2f83bd44be6243ab202c976e0cbe13b8c0fb40d32c918a8bb6a1d29dcc0de942fc0b9339a
+Size (allpairspy-2.5.1.tar.gz) = 14281 bytes

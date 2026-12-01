@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.14 2025/12/27 21:02:04 adam Exp $
+
+BLAKE2s (webtest-3.0.7.tar.gz) = 74e89cc4464e5c335e95041e131ab3ecfaa496c5277962ea8404ecfcd3e0dd28
+SHA512 (webtest-3.0.7.tar.gz) = fe9d897964179f7921831da50dd7812785190228bbf0dfe1219169163da760b67365e7334c271f07b8a7a3792dce6c320aa8342cf48727b4c49401e6ad05212a
+Size (webtest-3.0.7.tar.gz) = 80260 bytes

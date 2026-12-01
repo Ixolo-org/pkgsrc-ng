@@ -1,8 +1,6 @@
-@comment $NetBSD: PLIST,v 1.6 2014/05/12 09:00:54 imil Exp $
+@comment $NetBSD: PLIST,v 1.9 2024/10/31 11:45:13 leot Exp $
 bin/monit
 man/man1/monit.1
-share/docs/monit/CHANGES
-share/docs/monit/COPYING
-share/docs/monit/PLATFORMS
-share/docs/monit/README
+share/doc/monit/CHANGES
+share/doc/monit/COPYING
 share/examples/monit/monitrc.sample

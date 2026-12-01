@@ -1,19 +1,19 @@
-# $NetBSD: Makefile,v 1.26 2015/08/17 17:11:23 wiz Exp $
+# $NetBSD: Makefile,v 1.30 2024/05/06 08:40:25 jperkin Exp $
 #
 
 DISTNAME=	koth-0.8.0
-PKGREVISION=	6
+PKGREVISION=	7
 CATEGORIES=	games
 MASTER_SITES=	http://www.ibiblio.org/pub/Linux/games/multiplayer/
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.nongnu.org/koth/
+HOMEPAGE=	https://www.nongnu.org/koth/
 COMMENT=	The classic "shoot the other tank" artillery game, networked
 
 PTHREAD_AUTO_VARS=	yes
-GNU_CONFIGURE=	YES
-CPPFLAGS+=	-DPKG_SYSCONFDIR="\"${PKG_SYSCONFDIR:Q}\""
+GNU_CONFIGURE=		YES
+CPPFLAGS+=		-DPKG_SYSCONFDIR="\"${PKG_SYSCONFDIR}\""
 
 EGDIR=		${PREFIX}/share/examples/koth
 CONF_FILES=	${EGDIR}/koth.cfg ${PKG_SYSCONFDIR}/koth.cfg

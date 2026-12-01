@@ -1,27 +1,29 @@
-# $NetBSD: Makefile,v 1.4 2016/09/19 13:04:28 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.32 2026/05/14 16:42:17 ryoon Exp $
 
-DISTNAME=	task-2.5.1
+DISTNAME=	task-2.6.2
 PKGNAME=	${DISTNAME:S/task/taskwarrior/}
-PKGREVISION=	1
+PKGREVISION=	12
 CATEGORIES=	time
 MASTER_SITES=	http://www.taskwarrior.org/download/
 
 MAINTAINER=	esg@sdf.lonestar.org
-HOMEPAGE=	http://taskwarrior.org/
+HOMEPAGE=	https://taskwarrior.org/
 COMMENT=	Open source, command-line, TODO list manager
 LICENSE=	mit
 
 USE_CMAKE=	yes
 USE_LANGUAGES=	c c++
 
-# C++11 required
-GCC_REQD+=	4.8
+USE_CXX_FEATURES+=	c++17
 
 INSTALLATION_DIRS+=	${PKGMANDIR}/man1 ${PKGMANDIR}/man5
 
-CMAKE_ARGS+=	-DTASK_MAN1DIR=${PREFIX}/${PKGMANDIR}/man1
-CMAKE_ARGS+=	-DTASK_MAN5DIR=${PREFIX}/${PKGMANDIR}/man5
+CMAKE_CONFIGURE_ARGS+=	-DTASK_MAN1DIR=${PREFIX}/${PKGMANDIR}/man1
+CMAKE_CONFIGURE_ARGS+=	-DTASK_MAN5DIR=${PREFIX}/${PKGMANDIR}/man5
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_BUILD_TYPE=release
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_POLICY_VERSION_MINIMUM=3.5
+
+LDFLAGS.SunOS+=	-lsocket -lnsl
 
 .include "options.mk"
 

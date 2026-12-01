@@ -1,9 +1,10 @@
-$NetBSD: distinfo,v 1.4 2015/11/26 00:27:23 wiedi Exp $
+$NetBSD: distinfo,v 1.13 2025/06/12 12:59:24 hauke Exp $
 
-SHA1 (mbuffer-20151002.tgz) = 1ea592c395ba2e83dd3747c7d6f334fadc87065c
-RMD160 (mbuffer-20151002.tgz) = a3391f15759c1743b3b9b64c3f872d614c1c0102
-SHA512 (mbuffer-20151002.tgz) = 513b3b53c135338447ab7bd4f390ebfa6c49f8e9580a48288306a8a8dc92e1442f63bb1be9774378ccf30e30c7c2b911f3a7c1838e0c5f61429da279328765bd
-Size (mbuffer-20151002.tgz) = 123022 bytes
-SHA1 (patch-Makefile.in) = 81118c470367b0136f868f8ccb0f35e3c389150c
-SHA1 (patch-configure) = e3f9fe62c308369f89511dc31f781a92fd7b4405
-SHA1 (patch-network.c) = 6d5b5a937ce71482b1b2f13cf0a3d8b2d8b45e4f
+BLAKE2s (mbuffer-20250429.tgz) = 83738390c5f7339269c631f0ae557197b145bea1e28d54666f7967743d9fd3a8
+SHA512 (mbuffer-20250429.tgz) = 9cbf233335b8f7fe4d607f93afdb1797293377f580def420a3b2285b1e777ef33fff7fd7ebbe67fd35dca48127e887de9f833c2d019075f51fcef2e479a8ff00
+Size (mbuffer-20250429.tgz) = 152402 bytes
+SHA1 (patch-Makefile.in) = 0e325a35980c4db1907a37a76dfe2505ec568a2f
+SHA1 (patch-configure) = 36aaef27ece8de430bc3fa77883bae7ea901e7c7
+SHA1 (patch-idev.c) = dbc5f3764933b42cb194d6d0c148f27682bcfba3
+SHA1 (patch-mbuffer.rc) = f6639110e0a30f62a8a61e725a5403c88703d671
+SHA1 (patch-mkversion.sh) = 9be57b7bff3cf27dc533bbf0f0b2f6beb14b2ed8

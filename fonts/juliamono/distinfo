@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2024/08/08 20:04:11 pin Exp $
+
+BLAKE2s (juliamono-0.056/JuliaMono.tar.gz) = eef6017de3ae769ec86ea24bbc2cfebd910e973db811c407881302d1141b1a67
+SHA512 (juliamono-0.056/JuliaMono.tar.gz) = a646eeab52b61e4539f9b75446a33f99d6917a8c6fdbeb70e5cb9d39e83131b201ea0c288c69f44b1e1bc39df68df73fb8691eded4473ba9e08eebd6edc1c35e
+Size (juliamono-0.056/JuliaMono.tar.gz) = 35626555 bytes

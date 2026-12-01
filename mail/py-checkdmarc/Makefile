@@ -1,0 +1,33 @@
+# $NetBSD: Makefile,v 1.36 2026/09/10 07:27:43 adam Exp $
+
+DISTNAME=	checkdmarc-6.0.1
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
+CATEGORIES=	mail python
+MASTER_SITES=	${MASTER_SITE_PYPI:=c/checkdmarc/}
+
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://github.com/domainaware/checkdmarc
+COMMENT=	Python module and command line parser for SPF and DMARC records
+LICENSE=	apache-2.0
+
+TOOL_DEPENDS+=	${PYPKGPREFIX}-hatchling>=1.27.0:../../devel/py-hatchling
+DEPENDS+=	${PYPKGPREFIX}-cryptography>=50.0.0:../../security/py-cryptography
+DEPENDS+=	${PYPKGPREFIX}-dns>=2.7.0:../../net/py-dns
+DEPENDS+=	${PYPKGPREFIX}-expiringdict>=1.1.4:../../devel/py-expiringdict
+DEPENDS+=	${PYPKGPREFIX}-httpx>=0.26.0:../../www/py-httpx
+DEPENDS+=	${PYPKGPREFIX}-importlib-resources>=6.0:../../devel/py-importlib-resources
+DEPENDS+=	${PYPKGPREFIX}-pem>=23.1.0:../../security/py-pem
+DEPENDS+=	${PYPKGPREFIX}-pyleri>=1.3.2:../../devel/py-pyleri
+DEPENDS+=	${PYPKGPREFIX}-publicsuffixlist>=0.10.0:../../www/py-publicsuffixlist
+DEPENDS+=	${PYPKGPREFIX}-requests>=2.25.0:../../devel/py-requests
+DEPENDS+=	${PYPKGPREFIX}-xmltodict>=0.14.2:../../textproc/py-xmltodict
+
+USE_LANGUAGES=	# none
+
+REPLACE_PYTHON=	checkdmarc.py
+
+PY_RENAME_BINARIES=	checkdmarc
+
+.include "../../lang/python/application.mk"
+.include "../../lang/python/wheel.mk"
+.include "../../mk/bsd.pkg.mk"

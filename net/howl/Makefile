@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.18 2012/10/23 17:18:27 asau Exp $
+# $NetBSD: Makefile,v 1.20 2023/12/28 23:21:40 zafer Exp $
 
 DISTNAME=		howl-1.0.0
 CATEGORIES=		net
-MASTER_SITES=		http://www.porchdogsoft.com/download/
+MASTER_SITES=		#
 
 MAINTAINER=		nathanw@NetBSD.org
-HOMEPAGE=		http://www.porchdogsoft.com/products/howl/
+#HOMEPAGE=		http://www.porchdogsoft.com/products/howl/
 COMMENT=		Zeroconf (Rendezvous) implementation
 
 USE_TOOLS+=		pkg-config

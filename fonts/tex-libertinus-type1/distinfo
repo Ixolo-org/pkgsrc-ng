@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2026/02/10 08:50:18 markd Exp $
+
+BLAKE2s (libertinus-type1.r76891.tar.xz) = fd250aaeb558d113b338052ee912d6a3ebffb45ba4d847aeb771d712f91d5217
+SHA512 (libertinus-type1.r76891.tar.xz) = 4e55cf0d226d81a289a72d9905f4e836abb7c7235ae4ef80349f8eff0d9833a2b49f86dd92d4fb1ae4d96106fa6f75c118a125a2d91d6f22a688e4e38d17e477
+Size (libertinus-type1.r76891.tar.xz) = 7733020 bytes

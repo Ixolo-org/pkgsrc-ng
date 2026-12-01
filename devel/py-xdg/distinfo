@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/03 03:29:17 agc Exp $
+$NetBSD: distinfo,v 1.9 2022/08/05 07:22:49 adam Exp $
 
-SHA1 (pyxdg-0.25.tar.gz) = 1272ee62b8c3909ac4844a34a95f8b1fb3398af2
-RMD160 (pyxdg-0.25.tar.gz) = 923a2ff32d729bf01e34cf518842817011f3014a
-SHA512 (pyxdg-0.25.tar.gz) = 86cbf3a54fb8e79043db60dcdbb3fb10013ae25a900fa3592edc8a24bf3f440c19bc04626c7906293c785fcb56eab9d87d209b723b5baa872376ba1eb86758b6
-Size (pyxdg-0.25.tar.gz) = 48935 bytes
+BLAKE2s (pyxdg-0.28.tar.gz) = 9d5e397e7d252b467060f65ae39e93f9446c5912258104bc4fdf9a49f3f12a7d
+SHA512 (pyxdg-0.28.tar.gz) = ac9dd56d72dab370da8615db6c73502472d122ff2acb1911870aa4b2b409f45d3c00642d13970401dd1000a05f10bcd9b9a7c39cf1f861b446bdf6e4a2f8c5bb
+Size (pyxdg-0.28.tar.gz) = 77776 bytes

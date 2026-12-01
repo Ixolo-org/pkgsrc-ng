@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2016/06/09 09:31:55 youri Exp $
+$NetBSD: distinfo,v 1.11 2025/03/09 03:11:20 gutteridge Exp $
 
-SHA1 (xfce4-eyes-plugin-4.4.99.tar.bz2) = dcbd0354b9118d2acc528e84203d3a19010fe87b
-RMD160 (xfce4-eyes-plugin-4.4.99.tar.bz2) = bb5addc61a06770ea4b7cb2238219bed9ab4c98b
-SHA512 (xfce4-eyes-plugin-4.4.99.tar.bz2) = e032cd78579aa1af550534b2f619d133d111b2b00081800bdde473cc9323a43635bcd0f2be7567159db9964e76dd1b9adcbc8d5537648ae9c0e88416a0666b7c
-Size (xfce4-eyes-plugin-4.4.99.tar.bz2) = 365268 bytes
+BLAKE2s (xfce4-eyes-plugin-4.6.2.tar.bz2) = 9a718fbbace8503acd58065f92cbc37c6e3986262b7c6ac7b04a3dfa8eec08f7
+SHA512 (xfce4-eyes-plugin-4.6.2.tar.bz2) = 38528a35573860f6340cd24b6acb183feafe6bb47c3e84fa8ad8f1a8b64c799e6a9a567b52da6c6671f218ec0bb13ee8de60525d974a6c920ba58c0783095c6e
+Size (xfce4-eyes-plugin-4.6.2.tar.bz2) = 447028 bytes

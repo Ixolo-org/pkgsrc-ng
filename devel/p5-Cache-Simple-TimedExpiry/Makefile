@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.21 2016/06/08 19:22:38 wiz Exp $
+# $NetBSD: Makefile,v 1.32 2026/07/16 19:01:58 wiz Exp $
 
 DISTNAME=	Cache-Simple-TimedExpiry-0.27
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	8
+PKGREVISION=	18
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Cache/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Cache-Simple-TimedExpiry/
+HOMEPAGE=	https://metacpan.org/release/Cache-Simple-TimedExpiry
 COMMENT=	Perl module providing a lightweight cache with timed expiration
 LICENSE=	${PERL5_LICENSE}
 

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2016/05/03 05:10:38 mef Exp $
+$NetBSD: distinfo,v 1.9 2021/10/26 10:16:55 nia Exp $
 
-SHA1 (Method-Signatures-20160315.tar.gz) = e3b0ac5417707d210267ea28535710836ebec198
-RMD160 (Method-Signatures-20160315.tar.gz) = 9cdc260cee331f47af4aa860dffe1f94de6272d9
-SHA512 (Method-Signatures-20160315.tar.gz) = 2eff9e5c644355829b57b315bba1cbfed5892fed8c5b4b3375fd69b7a1eea55ee2b7f3322770adfab245abacc50cf433997e6ece8b2ae8be6afcffc97b4316a2
-Size (Method-Signatures-20160315.tar.gz) = 79905 bytes
+BLAKE2s (Method-Signatures-20170211.tar.gz) = 8f0e3d8fde213f7720d4a92f72cff8a4090921cedc8989650cdaa5632cbb97f4
+SHA512 (Method-Signatures-20170211.tar.gz) = 868ad76bf668a2cacc3d1864ebcea024a2cd37a83f013286985996772d6ee7c40c29e972641f46c015d386c708628a0556ef6c5199bbb9307739d1d3e9abf0ef
+Size (Method-Signatures-20170211.tar.gz) = 83637 bytes

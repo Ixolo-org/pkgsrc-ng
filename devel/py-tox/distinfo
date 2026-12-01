@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2015/11/08 09:21:52 wiz Exp $
+$NetBSD: distinfo,v 1.60 2026/09/11 10:30:10 adam Exp $
 
-SHA1 (tox-2.1.1.tar.gz) = 32be3ba78431f83e3542e0a4dfbea6ad349af2db
-RMD160 (tox-2.1.1.tar.gz) = 9d526e02d4c5cfb7891112db7bb21ac06f195ed9
-SHA512 (tox-2.1.1.tar.gz) = 74c0875bbbd8e28806e71a4562fe8bccd1e501b58e870de074825dfab4d3e3026a3e0421443a35be07cd349451c476dff0e590934e2bb1a74287a25f026934cd
-Size (tox-2.1.1.tar.gz) = 102170 bytes
+BLAKE2s (tox-4.61.4.tar.gz) = fa6bc593a1ba9bf3d0e28ebd1d3aac57887d21755529b5ace9614ec953094fa4
+SHA512 (tox-4.61.4.tar.gz) = 6fbaa3f0380dc55d90d23a4dc204ef691085970902dedb99a1d9dbcd3713f784896a8cbe33fc367daeb044c367d4fc968da31829f0033e9091a2ef3c1dea5a71
+Size (tox-4.61.4.tar.gz) = 308140 bytes

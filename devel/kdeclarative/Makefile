@@ -1,6 +1,7 @@
-# $NetBSD: Makefile,v 1.4 2016/08/21 21:17:57 markd Exp $
+# $NetBSD: Makefile,v 1.81 2026/09/02 19:01:28 wiz Exp $
 
 DISTNAME=	kdeclarative-${KF5VER}
+PKGREVISION=	11
 CATEGORIES=	devel
 
 HOMEPAGE=	https://community.kde.org/Frameworks
@@ -9,7 +10,7 @@ LICENSE=	gnu-gpl-v2 AND gnu-lgpl-v2.1
 
 USE_TOOLS+=	msgfmt
 
-.include "../../meta-pkgs/kf5/Makefile.common"
+.include "../../meta-pkgs/kde/kf5.mk"
 
 .include "../../devel/kio/buildlink3.mk"
 .include "../../devel/kpackage/buildlink3.mk"

@@ -1,17 +1,17 @@
-# $NetBSD: Makefile,v 1.3 2014/06/07 06:54:41 wiz Exp $
+# $NetBSD: Makefile,v 1.9 2025/03/09 06:37:17 wiz Exp $
 
-DISTNAME=	xscope-1.4.1
+DISTNAME=	xscope-1.4.5
 CATEGORIES=	x11 devel
 MASTER_SITES=	${MASTER_SITE_XORG:=app/}
-EXTRACT_SUFX=	.tar.bz2
+EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://cgit.freedesktop.org/xorg/app/xscope/
+HOMEPAGE=	https://cgit.freedesktop.org/xorg/app/xscope/
 COMMENT=	Tool to monitor X11/Client conversations
 
 GNU_CONFIGURE=	yes
 USE_TOOLS+=	pkg-config
 
-.include "../../x11/xproto/buildlink3.mk"
+.include "../../x11/xorgproto/buildlink3.mk"
 .include "../../x11/xtrans/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

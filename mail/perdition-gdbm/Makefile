@@ -1,6 +1,6 @@
-# $NetBSD: Makefile,v 1.8 2012/10/08 12:19:26 asau Exp $
+# $NetBSD: Makefile,v 1.10 2020/12/04 04:56:01 riastradh Exp $
 
-PKGREVISION=		3
+PKGREVISION=		5
 PERDITION_COMMENT=	GDBM user database module
 PERDITION_PKGNAME=	gdbm
 BUILD_DIRS=		makegdbm perdition/db/gdbm

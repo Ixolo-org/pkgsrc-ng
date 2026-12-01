@@ -1,32 +1,37 @@
-# $NetBSD: Makefile,v 1.34 2016/09/22 02:44:26 mef Exp $
-#
+# $NetBSD: Makefile,v 1.88 2026/09/02 19:04:55 wiz Exp $
 
-DISTNAME=	mod_auth_mellon-0.12.0	
+DISTNAME=	mod_auth_mellon-0.18.1
 PKGNAME=	${APACHE_PKG_PREFIX}-${DISTNAME:S/mod_//:S/_/-/g}
-PKGREVISION=	1
+PKGREVISION=	15
+#PKGREVISION=	1
 CATEGORIES=	www security
-MASTER_SITES=	https://github.com/UNINETT/mod_auth_mellon/releases/download/v${DISTNAME:C/.*-//}/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=latchset/}
+GITHUB_PROJECT=	mod_auth_mellon
+GITHUB_TAG=	refs/tags/v${PKGVERSION_NOREV}
+WRKSRC=		${WRKDIR}/${DISTNAME}
 
 MAINTAINER=	manu@NetBSD.org
-HOMEPAGE=	https://github.com/UNINETT/mod_auth_mellon
+HOMEPAGE=	https://github.com/latchset/mod_auth_mellon
 COMMENT=	SAML 2.0 authentication for Apache
 LICENSE=	gnu-gpl-v2 # or later
 
 GNU_CONFIGURE=	YES
 USE_LIBTOOL=	YES
-USE_TOOLS+=	pkg-config
+USE_TOOLS+=	pkg-config autoconf automake
 
 APACHE_MODULE=	YES
-PKG_APACHE_ACCEPTED=	apache22 apache24
 .include "../../mk/apache.mk"
-BUILDLINK_API_DEPENDS.apache+=	apache>=2.0.47
 
 SUBST_CLASSES+=		pthflags
 SUBST_STAGE.pthflags=	post-configure
 SUBST_FILES.pthflags=	Makefile
 SUBST_SED.pthflags=	-e 's| -pthread | |g'
+SUBST_NOOP_OK.pthflags=	yes
 
 INSTALLATION_DIRS+=	lib/httpd
+
+pre-configure:
+	cd ${WRKSRC} && ./autogen.sh
 
 do-install:
 	cd ${WRKSRC} &&							\
@@ -34,10 +39,7 @@ do-install:
 	    ${APXS} -i -S LIBEXECDIR=${DESTDIR}"$${libexecdir}" 	\
 	      -n auth_mellon  mod_auth_mellon.la
 
-BUILDLINK_ABI_DEPENDS.lasso+=   lasso>=2.1.0
-
 .include "../../security/lasso/buildlink3.mk"
 .include "../../mk/pthread.buildlink3.mk"
 .include "../../www/curl/buildlink3.mk"
-
 .include "../../mk/bsd.pkg.mk"

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 03:29:12 agc Exp $
+$NetBSD: distinfo,v 1.27 2026/08/12 08:52:35 adam Exp $
 
-SHA1 (pyobjc-framework-AppleScriptKit-3.0.4.tar.gz) = 06d7c252f4582573bb13f6c10a8b444be6c0b9b2
-RMD160 (pyobjc-framework-AppleScriptKit-3.0.4.tar.gz) = d9ea284417599848ab0308d93638b894b0a29d0e
-SHA512 (pyobjc-framework-AppleScriptKit-3.0.4.tar.gz) = a31d184f48c7dc84a4525341e6d28ae35313397ddad3dd60a6589edacff7ba6bb56a4938cfac24b90a9c57b09f56d0e45d5107893e309f1d6e8f569b16a7da22
-Size (pyobjc-framework-AppleScriptKit-3.0.4.tar.gz) = 8339 bytes
+BLAKE2s (pyobjc_framework_applescriptkit-12.2.2.tar.gz) = 0e280d862c5ab11dde711f9705bdb8ccc34de88e47d785977f41f404e6c360e3
+SHA512 (pyobjc_framework_applescriptkit-12.2.2.tar.gz) = 5ed1b49a3a10aa7f0148897c0b441f22a52a89061a134f6c101fbb6c6af789b2ace097f602377384927047afa9c20b40775d4c7c6eb249e1a1ac3b6fe2932a3b
+Size (pyobjc_framework_applescriptkit-12.2.2.tar.gz) = 11781 bytes

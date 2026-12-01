@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 01:59:31 agc Exp $
+$NetBSD: distinfo,v 1.7 2022/02/11 13:12:50 pho Exp $
 
-SHA1 (regex-posix-0.95.2.tar.gz) = 280a3aec0de94f03909d67e644f67bd918dff43f
-RMD160 (regex-posix-0.95.2.tar.gz) = 7ee59eb760bb8c0c7fe17e17d90eb0623b9fd5bb
-SHA512 (regex-posix-0.95.2.tar.gz) = 2d22951f0302de144483d2c11d0711dc2cbd2fc6a0eac0126011eaa6f577837ae8c2a9516badb4beed6c18311241458dd6ad9f82a11d6f3763891880ebbc8c41
-Size (regex-posix-0.95.2.tar.gz) = 42916 bytes
+BLAKE2s (regex-posix-0.96.0.1.tar.gz) = 78790c0bad09f9ac90b1c706d4ab3c72798a28270bdd8708b8098536df45b747
+SHA512 (regex-posix-0.96.0.1.tar.gz) = 4d6383e34fd6144af3004caee70bc83c8894c8e78c147c2e829cdbd9c74af3d1807604db0927554aea20c69a8b5c1eb3dd01d3963b2e615ee39beaa48095125b
+Size (regex-posix-0.96.0.1.tar.gz) = 12853 bytes

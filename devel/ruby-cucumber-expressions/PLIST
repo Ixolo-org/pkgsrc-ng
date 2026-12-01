@@ -1,0 +1,21 @@
+@comment $NetBSD: PLIST,v 1.9 2026/02/03 14:49:00 taca Exp $
+${GEM_HOME}/cache/${GEM_NAME}.gem
+${GEM_LIBDIR}/LICENSE
+${GEM_LIBDIR}/lib/cucumber/cucumber_expressions/argument.rb
+${GEM_LIBDIR}/lib/cucumber/cucumber_expressions/ast.rb
+${GEM_LIBDIR}/lib/cucumber/cucumber_expressions/combinatorial_generated_expression_factory.rb
+${GEM_LIBDIR}/lib/cucumber/cucumber_expressions/cucumber_expression.rb
+${GEM_LIBDIR}/lib/cucumber/cucumber_expressions/cucumber_expression_generator.rb
+${GEM_LIBDIR}/lib/cucumber/cucumber_expressions/cucumber_expression_parser.rb
+${GEM_LIBDIR}/lib/cucumber/cucumber_expressions/cucumber_expression_tokenizer.rb
+${GEM_LIBDIR}/lib/cucumber/cucumber_expressions/errors.rb
+${GEM_LIBDIR}/lib/cucumber/cucumber_expressions/expression_factory.rb
+${GEM_LIBDIR}/lib/cucumber/cucumber_expressions/generated_expression.rb
+${GEM_LIBDIR}/lib/cucumber/cucumber_expressions/group.rb
+${GEM_LIBDIR}/lib/cucumber/cucumber_expressions/group_builder.rb
+${GEM_LIBDIR}/lib/cucumber/cucumber_expressions/parameter_type.rb
+${GEM_LIBDIR}/lib/cucumber/cucumber_expressions/parameter_type_matcher.rb
+${GEM_LIBDIR}/lib/cucumber/cucumber_expressions/parameter_type_registry.rb
+${GEM_LIBDIR}/lib/cucumber/cucumber_expressions/regular_expression.rb
+${GEM_LIBDIR}/lib/cucumber/cucumber_expressions/tree_regexp.rb
+${GEM_HOME}/specifications/${GEM_NAME}.gemspec

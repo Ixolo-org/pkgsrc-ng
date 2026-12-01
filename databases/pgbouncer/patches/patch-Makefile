@@ -1,15 +1,24 @@
-$NetBSD: patch-Makefile,v 1.2 2016/03/15 11:29:35 fhajny Exp $
+$NetBSD: patch-Makefile,v 1.4 2024/04/11 06:55:27 wiz Exp $
 
-Install sample config files as... config files.
+Install example files in pkgsrc default examples directory.
 
---- Makefile.orig	2016-02-26 08:56:32.000000000 +0000
-+++ Makefile
-@@ -50,6 +50,8 @@ pgbouncer_EMBED_LIBUSUAL = 1
+--- Makefile.orig	2023-05-04 07:53:35.000000000 -0400
++++ Makefile	2023-05-09 22:50:23.495150905 -0400
+@@ -67,12 +67,14 @@
  
  # docs to install as-is
- dist_doc_DATA = README.rst NEWS.rst etc/pgbouncer.ini etc/userlist.txt
-+dist_doc_DATA = README.rst NEWS.rst
-+dist_sysconf_DATA = etc/pgbouncer.ini etc/userlist.txt
+ dist_doc_DATA = README.md NEWS.md \
+-	etc/pgbouncer-minimal.ini \
+-	etc/pgbouncer.ini \
+ 	etc/pgbouncer.service \
+-	etc/pgbouncer.socket \
++	etc/pgbouncer.socket
++
++dist_sysconf_DATA = 	etc/pgbouncer-minimal.ini \
++	etc/pgbouncer.ini \
+ 	etc/userlist.txt
  
++
  DISTCLEANFILES = config.mak config.status lib/usual/config.h config.log
  
+ DIST_SUBDIRS = doc test

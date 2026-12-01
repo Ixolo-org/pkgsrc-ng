@@ -1,30 +1,31 @@
-# $NetBSD: Makefile,v 1.4 2015/04/25 14:22:54 tnn Exp $
-#
+# $NetBSD: Makefile,v 1.32 2026/09/02 19:02:10 wiz Exp $
 
-DISTNAME=	v0.19
-PKGNAME=	flare-engine-${DISTNAME:S/v//1}
-PKGREVISION=	2
+DISTNAME=	flare-engine-1.12
+PKGREVISION=	17
 CATEGORIES=	games
-MASTER_SITES=	https://github.com/clintbellanger/flare-engine/archive/
-DIST_SUBDIR=	${PKGBASE}
+MASTER_SITES=	${MASTER_SITE_GITHUB:=flareteam/}
+GITHUB_TAG=	v${PKGVERSION_NOREV}
 
-MAINTAINER=	rodent@NetBSD.org
-HOMEPAGE=	http://flarerpg.org/
-COMMENT=	Fantasy action RPG using the FLARE engine
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://flarerpg.org/
+COMMENT=	Free Libre Action Roleplaying Engine
 LICENSE=	gnu-gpl-v3 AND cc-by-sa-v3.0 AND ofl-v1.1
 
 WRKSRC=		${WRKDIR}/${PKGNAME_NOREV}
 USE_LANGUAGES=	c c++
 USE_CMAKE=	yes
 
-CMAKE_ARGS+=	-DDATADIR:STRING="${PREFIX}/share/flare" -DBINDIR:STRING=bin -DMANDIR:STRING=${PKGMANDIR}
+CMAKE_CONFIGURE_ARGS+=	-DDATADIR:STRING="${PREFIX}/share/flare" -DBINDIR:STRING=bin -DMANDIR:STRING=${PKGMANDIR}
+CMAKE_CONFIGURE_ARGS+=  -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 
 REPLACE_PYTHON+=	mods/default/languages/xgettext.py
 
+.include "../../audio/SDL2_mixer/buildlink3.mk"
+.include "../../devel/SDL2/buildlink3.mk"
+.include "../../fonts/SDL2_ttf/buildlink3.mk"
+.include "../../graphics/hicolor-icon-theme/buildlink3.mk"
+.include "../../graphics/SDL2_image/buildlink3.mk"
+.include "../../sysutils/desktop-file-utils/desktopdb.mk"
 .include "../../lang/python/application.mk"
 .include "../../mk/pthread.buildlink3.mk"
-.include "../../audio/SDL_mixer/buildlink3.mk"
-.include "../../devel/SDL_ttf/buildlink3.mk"
-.include "../../graphics/SDL_image/buildlink3.mk"
-.include "../../devel/SDL/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

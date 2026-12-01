@@ -1,0 +1,15 @@
+$NetBSD: patch-configure,v 1.5 2025/08/30 04:55:15 ryoon Exp $
+
+* Do not conflict with older mdds.
+
+--- configure.orig	2023-04-29 13:07:54.000000000 +0000
++++ configure
+@@ -845,7 +845,7 @@ localstatedir='${prefix}/var'
+ runstatedir='${localstatedir}/run'
+ includedir='${prefix}/include'
+ oldincludedir='/usr/include'
+-docdir='${datarootdir}/doc/${PACKAGE_TARNAME}'
++docdir='${datarootdir}/doc/${PACKAGE_TARNAME}-3.0'
+ infodir='${datarootdir}/info'
+ htmldir='${docdir}'
+ dvidir='${docdir}'

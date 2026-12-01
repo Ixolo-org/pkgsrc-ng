@@ -1,15 +1,15 @@
-# $NetBSD: Makefile,v 1.93 2016/07/09 13:03:54 wiz Exp $
+# $NetBSD: Makefile,v 1.127 2025/12/31 07:44:41 triaxx Exp $
 
-DISTNAME=	fetchmail-6.3.22
+DISTNAME=	fetchmail-6.6.2
 PKGNAME=	${DISTNAME:S/fetchmail/fetchmailconf/}
-PKGREVISION=	2
 CATEGORIES=	mail
-MASTER_SITES=	http://download.berlios.de/fetchmail/
-EXTRACT_SUFX=	.tar.bz2
+MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=fetchmail/}
+EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://fetchmail.berlios.de/
+HOMEPAGE=	https://www.fetchmail.info/
 COMMENT=	Configuration tool for fetchmail
+LICENSE=	gnu-gpl-v1 AND gnu-gpl-v2 AND modified-bsd AND public-domain AND gnu-lgpl-v2.1
 
 DEPENDS+=	${DISTNAME}{,nb*}:../../mail/fetchmail
 DEPENDS+=	${PYPKGPREFIX}-Tk-[0-9]*:../../x11/py-Tk
@@ -22,20 +22,22 @@ PATCHDIR=		${.CURDIR}/../../mail/fetchmail/patches
 USE_PKGLOCALEDIR=	yes
 GNU_CONFIGURE=		yes
 CONFIGURE_ARGS+=	--without-hesiod
+CONFIGURE_ARGS+=	--with-ssl=${BUILDLINK_PREFIX.openssl}
 LDFLAGS+=		${CFLAGS}
-USE_TOOLS+=		msgfmt tbl
+USE_TOOLS+=		msgfmt pkg-config tbl
 USE_LANGUAGES+=		c
 
 INSTALLATION_DIRS=	bin ${PKGMANDIR}/man1
 INSTALL_TARGET=		install-pythonPYTHON
 
-PLIST_SUBST+=		PYSITELIB=${PYSITELIB}
+PLIST_SUBST+=	PYSITELIB=${PYSITELIB}
 REPLACE_PYTHON=	fetchmailconf.py
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # not yet ported as of 6.3.22
 
 post-install:
 	${INSTALL_SCRIPT} ${WRKSRC}/fetchmailconf.py ${DESTDIR}${PREFIX}/bin/fetchmailconf
 	${LN} -s fetchmail.1 ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1/fetchmailconf.1
+	${RM} -rf ${DESTDIR}${PREFIX}/${PYSITELIB}/__pycache__/
 
 .include "../../lang/python/application.mk"
+.include "../../security/openssl/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

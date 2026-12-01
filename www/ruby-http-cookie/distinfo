@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 02:47:34 agc Exp $
+$NetBSD: distinfo,v 1.13 2026/05/05 13:46:51 taca Exp $
 
-SHA1 (http-cookie-1.0.2.gem) = 3fac9c6e96cb4c22c04bdb6e1edf0620255a6ff7
-RMD160 (http-cookie-1.0.2.gem) = 6c129c5cae8fa034dcba544432c08db6eef72d41
-SHA512 (http-cookie-1.0.2.gem) = 447b7fcfd67f64edbd8420672add7ff04f28358ecd8ef59c3bf861b48378729d02bc1e4396259104651794e011ef0de72c892f28fd658474a1fc315b9b750178
-Size (http-cookie-1.0.2.gem) = 37888 bytes
+BLAKE2s (http-cookie-1.1.6.gem) = 9e044b37b8c7e921309966c12840b4036541bf9589e90dd37f5215d04aab21e5
+SHA512 (http-cookie-1.1.6.gem) = 7d0b2d0a9b6dabc47bcb804b92e0414996bdf4d7df2695f3feca82623ee3df3f3d60bf6fc0c2e035dcea4ce36dff2332cc2103fca3ea46e58cb5fc999ca02c97
+Size (http-cookie-1.1.6.gem) = 26624 bytes

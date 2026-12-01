@@ -1,4 +1,4 @@
-# $NetBSD: Makefile.common,v 1.4 2014/01/27 18:41:12 wiz Exp $
+# $NetBSD: Makefile.common,v 1.8 2026/01/07 08:43:19 wiz Exp $
 # used by devel/lua-lrexlib-posix/Makefile
 # used by devel/lua-lrexlib-pcre/Makefile
 # used by devel/lua-lrexlib-onig/Makefile
@@ -7,11 +7,11 @@
 
 DISTNAME=	lrexlib-rel-${VERSION:S/./-/g}
 PKGNAME=	${LUA_PKGPREFIX}-lrexlib-${ENGINE}-${VERSION}
-CATEGORIES=	devel
+CATEGORIES=	devel lua
 MASTER_SITES=	-https://github.com/rrthomas/lrexlib/archive/rel-${VERSION:S/./-/g}.zip
 EXTRACT_SUFX=	.zip
 
-HOMEPAGE=	http://luaforge.net/projects/lrexlib
+HOMEPAGE=	https://github.com/rrthomas/lrexlib
 
 LICENSE=		mit
 
@@ -29,6 +29,7 @@ PATCHDIR=		${.CURDIR}/../../devel/lua-lrexlib/patches
 DISTINFO_FILE=		${.CURDIR}/../../devel/lua-lrexlib/distinfo
 DESCR_SRC=		${.CURDIR}/../../devel/lua-lrexlib/DESCR.common
 
+CFLAGS+=		-DLUA_COMPAT_APIINTCASTS
 MAKE_FLAGS+=		LIBS=${LIBS:Q}
 MAKE_FLAGS+=		LIBTOOL=${LIBTOOL:Q}
 MAKE_FLAGS+=		MODULES_DIR=${PREFIX}/${LUA_CDIR}

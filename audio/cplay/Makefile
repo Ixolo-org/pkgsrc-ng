@@ -1,18 +1,17 @@
-# $NetBSD: Makefile,v 1.19 2014/05/17 16:10:41 wiz Exp $
+# $NetBSD: Makefile,v 1.25 2023/10/23 06:37:32 wiz Exp $
 
 DISTNAME=		cplay-1.49
-PKGREVISION=		5
+PKGREVISION=		9
 CATEGORIES=		audio
 MASTER_SITES=		# ${HOMEPAGE}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://mask.tf.hut.fi/~flu/hacks/cplay/
+#HOMEPAGE=		http://mask.tf.hut.fi/~flu/hacks/cplay/
 COMMENT=		Curses front-end for various audio players
 LICENSE=		gnu-gpl-v2
 
-DEPENDS+=		${PYPKGPREFIX}-curses-[0-9]*:../../devel/py-curses
-
-REPLACE_PYTHON=	cplay
+PYTHON_VERSIONS_ACCEPTED=	27
+REPLACE_PYTHON=			cplay
 
 USE_PKGLOCALEDIR=	yes
 USE_TOOLS+=		msgfmt
@@ -48,4 +47,5 @@ do-install:
 .endfor
 
 .include "../../lang/python/application.mk"
+.include "../../lang/python/batteries-included.mk"
 .include "../../mk/bsd.pkg.mk"

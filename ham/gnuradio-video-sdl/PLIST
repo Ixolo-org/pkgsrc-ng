@@ -1,18 +1,15 @@
-@comment $NetBSD: PLIST,v 1.7 2015/09/01 04:14:55 mef Exp $
-include/gnuradio/swig/video_sdl_swig.i
-include/gnuradio/swig/video_sdl_swig_doc.i
+@comment $NetBSD: PLIST,v 1.17 2025/02/27 13:49:55 adam Exp $
 include/gnuradio/video_sdl/api.h
 include/gnuradio/video_sdl/sink_s.h
 include/gnuradio/video_sdl/sink_uc.h
+lib/cmake/gnuradio/gnuradio-video-sdlConfig.cmake
+lib/cmake/gnuradio/gnuradio-video-sdlTargets-release.cmake
+lib/cmake/gnuradio/gnuradio-video-sdlTargets.cmake
 lib/libgnuradio-video-sdl.so
 lib/libgnuradio-video-sdl.so.${PKGVERSION}
+lib/libgnuradio-video-sdl.so.${PKGVER_MICRO}
 lib/pkgconfig/gnuradio-video-sdl.pc
 ${PYSITELIB}/gnuradio/video_sdl/__init__.py
-${PYSITELIB}/gnuradio/video_sdl/__init__.pyc
-${PYSITELIB}/gnuradio/video_sdl/__init__.pyo
-${PYSITELIB}/gnuradio/video_sdl/_video_sdl_swig.so
-${PYSITELIB}/gnuradio/video_sdl/video_sdl_swig.py
-${PYSITELIB}/gnuradio/video_sdl/video_sdl_swig.pyc
-${PYSITELIB}/gnuradio/video_sdl/video_sdl_swig.pyo
-share/gnuradio/grc/blocks/video_block_tree.xml
-share/gnuradio/grc/blocks/video_sdl_sink.xml
+${PYSITELIB}/gnuradio/video_sdl/video_sdl_python.so
+share/gnuradio/grc/blocks/video.tree.yml
+share/gnuradio/grc/blocks/video_sdl_sink.block.yml

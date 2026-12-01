@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.1 2013/04/24 11:45:00 rodent Exp $
+# $NetBSD: Makefile,v 1.5 2025/11/17 11:01:31 wiz Exp $
 #
 
 DISTNAME=	ispell-gl-0.5
 CATEGORIES=	textproc
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=ispell-gl/}
 
-MAINTAINER=	rodent@NetBSD.org
-HOMEPAGE=	http://ispell-gl.sourceforge.net/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://ispell-gl.sourceforge.net/
 COMMENT=	Galician dictionary for interactive spelling checker
 LICENSE=	gnu-gpl-v2
 

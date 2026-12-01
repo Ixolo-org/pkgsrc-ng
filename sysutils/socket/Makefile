@@ -1,8 +1,8 @@
-# $NetBSD: Makefile,v 1.18 2012/10/23 19:51:24 asau Exp $
+# $NetBSD: Makefile,v 1.20 2023/12/23 09:34:10 zafer Exp $
 
 DISTNAME=	socket-1.1
 CATEGORIES=	sysutils net
-MASTER_SITES=	http://www.freebsd.org/~wosch/src/
+MASTER_SITES=	https://people.freebsd.org/~wosch/src/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 COMMENT=	Create tcp socket and connect to stdin/out

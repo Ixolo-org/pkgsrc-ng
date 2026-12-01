@@ -1,7 +1,7 @@
-$NetBSD: distinfo,v 1.19 2015/11/03 03:27:23 agc Exp $
+$NetBSD: distinfo,v 1.23 2022/03/29 18:04:44 wiz Exp $
 
-SHA1 (devhelp-2.32.0.tar.bz2) = 8a7c15a17ccfb0b39b1f1f8b57f77e544fb3b2b8
-RMD160 (devhelp-2.32.0.tar.bz2) = 934697815ec13a5629db775bb3b8585c80c8c6f0
-SHA512 (devhelp-2.32.0.tar.bz2) = 71a497c86a1cb0d89855d27260ffa7ea995cae159501c19b24e9799ad72a1d6a1400ed32dfb468b9be616bbab507e7aa6a53f2f5d236cf53aab0fd34edb2174c
-Size (devhelp-2.32.0.tar.bz2) = 503689 bytes
-SHA1 (patch-ad) = acd18af1eaf048db2bd0e3cbb432dc2674f5522c
+BLAKE2s (devhelp-3.34.0.tar.xz) = 6e20f84df0db6203d88f7a790be4f390a5af11226c2bc36306a7fc434e8a8200
+SHA512 (devhelp-3.34.0.tar.xz) = 34ed48ed323827b01f7d32e186da856c788ddfe37d6836082a81e6c8e4cd7bfc2265309cc3b298a0aea542b85e9261987d47a5a4396d865ec7e4cc13a9d05814
+Size (devhelp-3.34.0.tar.xz) = 288352 bytes
+SHA1 (patch-data_meson.build) = b53b3c7f8f6393231f913a4f32d4ee40672a84f3
+SHA1 (patch-plugins_gedit-plugin_meson.build) = a15764de80fe1bc57c0640491465df1e2893599e

@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.5 2016/06/16 04:03:14 markd Exp $
+# $NetBSD: Makefile,v 1.18 2026/04/04 05:32:46 markd Exp $
 
 DISTNAME=	collection-langcjk
-PKGNAME=	texlive-${DISTNAME}-2016
+PKGNAME=	texlive-${DISTNAME}-2026
 CATEGORIES=	meta-pkgs
 MASTER_SITES=	# empty
-TEXLIVE_REV=	37224
+TEXLIVE_REV=	65824
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.tug.org/texlive/
+HOMEPAGE=	https://www.tug.org/texlive/
 COMMENT=	Chinese/Japanese/Korean (base) TeX packages
 
 DEPENDS+=	texlive-collection-basic-[0-9]*:../../meta-pkgs/texlive-collection-basic
@@ -19,9 +19,15 @@ DEPENDS+=	tex-cjk-[0-9]*:../../print/tex-cjk
 DEPENDS+=	tex-cjkpunct-[0-9]*:../../print/tex-cjkpunct
 DEPENDS+=	tex-cjkutils-[0-9]*:../../print/tex-cjkutils
 DEPENDS+=	tex-dnp-[0-9]*:../../print/tex-dnp
+DEPENDS+=	tex-evangelion-jfm-[0-9]*:../../fonts/tex-evangelion-jfm
+DEPENDS+=	tex-fixjfm-[0-9]*:../../print/tex-fixjfm
 DEPENDS+=	tex-garuda-c90-[0-9]*:../../fonts/tex-garuda-c90
+DEPENDS+=	tex-jfmutil-[0-9]*:../../print/tex-jfmutil
 DEPENDS+=	tex-norasi-c90-[0-9]*:../../fonts/tex-norasi-c90
+DEPENDS+=	tex-pxtatescale-[0-9]*:../../print/tex-pxtatescale
 DEPENDS+=	tex-xcjk2uni-[0-9]*:../../print/tex-xcjk2uni
+DEPENDS+=	tex-xecjk-[0-9]*:../../print/tex-xecjk
+DEPENDS+=	tex-zitie-[0-9]*:../../print/tex-zitie
 DEPENDS+=	tex-zxjafont-[0-9]*:../../print/tex-zxjafont
 
 META_PACKAGE=	yes

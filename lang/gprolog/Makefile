@@ -1,9 +1,9 @@
-# $NetBSD: Makefile,v 1.19 2013/06/13 16:31:55 asau Exp $
+# $NetBSD: Makefile,v 1.23 2021/10/03 07:13:15 nia Exp $
 
-DISTNAME=		gprolog-1.4.4
+DISTNAME=		gprolog-1.4.5
 CATEGORIES=		lang
-MASTER_SITES=		${HOMEPAGE} \
-			http://gprolog.univ-paris1.fr/
+MASTER_SITES=		${HOMEPAGE}
+MASTER_SITES+=		http://gprolog.univ-paris1.fr/
 
 MAINTAINER=		brook@nmsu.edu
 HOMEPAGE=		http://www.gprolog.org/
@@ -19,7 +19,13 @@ CONFIGURE_ARGS+=	--with-install-dir=${PREFIX}/lib/${PKGNAME_NOREV} \
 			--with-c-flags=${CFLAGS:Q}
 
 # Apparently build failures hang forever if multiple MAKE_JOBS are in use.
-MAKE_JOBS_SAFE= 	no
+# MAKE_JOBS_SAFE= 	no
+# but try to remove above (mef)
+
+# On NetBSD/i386:
+# pl2wam: text relocations
+# pl2wam: Cannot write-enable text segment: Permission denied
+MKPIE_SUPPORTED=	no
 
 TEST_TARGET=	check
 

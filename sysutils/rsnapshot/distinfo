@@ -1,8 +1,5 @@
-$NetBSD: distinfo,v 1.9 2015/11/04 01:32:29 agc Exp $
+$NetBSD: distinfo,v 1.13 2025/11/30 13:18:27 wiz Exp $
 
-SHA1 (rsnapshot-1.3.1.tar.gz) = a3aa3560dc389e1b00155a5869558522c4a29e05
-RMD160 (rsnapshot-1.3.1.tar.gz) = 948ee5669c5da0728f607007da4d5fbbcfcdd8c7
-SHA512 (rsnapshot-1.3.1.tar.gz) = a74ad0a21d213dd2e05cb577a47c491af90d8994df8f5a154195515345da438ac9c0d72b563aa02314883a0b3bb86e3c23f8b530a7078c2b55a9547a2d666c10
-Size (rsnapshot-1.3.1.tar.gz) = 215806 bytes
-SHA1 (patch-aa) = 3ee93516cd2ccf3e9f608019dd405cde9d3711e2
-SHA1 (patch-rsnapshot-program.pl) = cb3a4cb745bbf1de8e9bd647e6c0b4fcebe583a4
+BLAKE2s (rsnapshot-1.5.1.tar.gz) = ebcaa63d49f9dd7d752db059415c2e85f3f1b970eb4144a9104ca0545e6d8c12
+SHA512 (rsnapshot-1.5.1.tar.gz) = 332caba5ce063ad985555624e76d58dfd15bd8384ae4212385ae36dfd3433c307e871f0a97306e1d3051612ba34e5acb2b0226d284bfd44a6808126cbd34a600
+Size (rsnapshot-1.5.1.tar.gz) = 331049 bytes

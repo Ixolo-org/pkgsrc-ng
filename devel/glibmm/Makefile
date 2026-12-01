@@ -1,39 +1,46 @@
-# $NetBSD: Makefile,v 1.69 2016/09/27 02:37:32 maya Exp $
+# $NetBSD: Makefile,v 1.102 2026/09/02 19:01:26 wiz Exp $
 
-DISTNAME=	glibmm-2.48.1
+DISTNAME=	glibmm-2.66.9
 PKGREVISION=	1
 CATEGORIES=	devel gnome
 MASTER_SITES=	${MASTER_SITE_GNOME:=sources/glibmm/${PKGVERSION_NOREV:R}/}
 EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	adam@NetBSD.org
-HOMEPAGE=	http://www.gtkmm.org/
-COMMENT=	C++ bindings for glib
+HOMEPAGE=	https://www.gtkmm.org/
+COMMENT=	C++ bindings for glib (2.4 API)
 LICENSE=	gnu-gpl-v2 AND gnu-lgpl-v2.1
 
-GCC_REQD+=		4.8
 USE_LANGUAGES=		c c++
-CXXFLAGS+=		-std=c++11
-USE_LIBTOOL=		yes
+USE_CXX_FEATURES+=	c++11 regex
 USE_PKGLOCALEDIR=	yes
-USE_TOOLS+=		gmake pkg-config perl:run
-GNU_CONFIGURE=		yes
-EXTRACT_USING=		bsdtar # added for pkg/42258
-
+USE_TOOLS+=		gm4 perl:run pkg-config
 PKGCONFIG_OVERRIDE+=	gio/giomm.pc.in
 PKGCONFIG_OVERRIDE+=	glib/glibmm.pc.in
+PYTHON_FOR_BUILD_ONLY=	tool
 
-# x11/gtkmm needs these tools
-INSTALLATION_DIRS=	share/glibmm-2.4/doctool
+REPLACE_PERL+=	tools/generate_wrap_init.pl.in
+REPLACE_PERL+=	tools/gmmproc.in
 
-post-install:
-.for tool in doc-install.pl doc-postprocess.pl
-	${INSTALL_SCRIPT} ${WRKSRC}/docs/${tool} \
-		${DESTDIR}${PREFIX}/share/glibmm-2.4/doctool/${tool}
-.endfor
+SUBST_CLASSES+=		path
+SUBST_MESSAGE.path=	Fixing paths.
+SUBST_STAGE.path=	pre-configure
+SUBST_FILES.path=	tools/generate_wrap_init.pl.in
+SUBST_FILES.path+=	tools/gmmproc.in
+SUBST_SED.path=		-e 's,@PERL@,${PERL5},'
+SUBST_VARS.path=	M4
 
-BUILDLINK_API_DEPENDS.glib2+=		glib2>=2.48.0
+.include "../../mk/bsd.prefs.mk"
+
+PLIST_VARS+=	notmac
+
+.if ${OPSYS} != "Darwin"
+PLIST.notmac=	yes
+.endif
+
+BUILDLINK_API_DEPENDS.glib2+=	glib2>=2.66.0
 .include "../../devel/glib2/buildlink3.mk"
-BUILDLINK_API_DEPENDS.libsigcpp+=	libsigc++>=2.2.10
 .include "../../devel/libsigc++/buildlink3.mk"
+.include "../../devel/meson/build.mk"
+.include "../../devel/mm-common/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

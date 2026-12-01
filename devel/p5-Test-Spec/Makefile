@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.12 2016/06/08 19:23:41 wiz Exp $
+# $NetBSD: Makefile,v 1.25 2026/07/16 19:03:36 wiz Exp $
 
-DISTNAME=		Test-Spec-0.51
+DISTNAME=		Test-Spec-0.54
 PKGNAME=		p5-${DISTNAME}
-PKGREVISION=		1
+PKGREVISION=		9
 CATEGORIES=		devel perl5
 MASTER_SITES=		${MASTER_SITE_PERL_CPAN:=Test/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://search.cpan.org/dist/Test-Spec/
+HOMEPAGE=		https://metacpan.org/release/Test-Spec
 COMMENT=		Perl5 module for writing tests in a declarative specification style
 LICENSE=		${PERL5_LICENSE}
 

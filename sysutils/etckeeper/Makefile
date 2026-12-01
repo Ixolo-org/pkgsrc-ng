@@ -1,33 +1,30 @@
-# $NetBSD: Makefile,v 1.6 2016/07/09 06:38:59 wiz Exp $
+# $NetBSD: Makefile,v 1.32 2025/08/18 02:47:16 schmonz Exp $
 #
 
-DISTNAME=	etckeeper_1.3
-PKGNAME=	${DISTNAME:S/_/-/}
-PKGREVISION=	4
-CATEGORIES=	sysutils
-MASTER_SITES=	${MASTER_SITE_DEBIAN:=pool/main/e/etckeeper/}
+DISTNAME=		etckeeper_1.18.23
+PKGNAME=		${DISTNAME:S/_/-/}
+CATEGORIES=		sysutils
+MASTER_SITES=		https://git.joeyh.name/index.cgi/etckeeper.git/snapshot/
 
-MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://joeyh.name/code/etckeeper/
-COMMENT=	Store /etc in git, mercurial, bzr or darcs
-LICENSE=	gnu-gpl-v2
+MAINTAINER=		schmonz@NetBSD.org
+HOMEPAGE=		https://etckeeper.branchable.com/
+COMMENT=		Store /etc in git, mercurial, bzr or darcs
+LICENSE=		gnu-gpl-v2
 
-WRKSRC=		${WRKDIR}/etckeeper
-USE_LANGUAGES=	# none
-USE_TOOLS+=	sed perl:run
+USE_LANGUAGES=		# none
+USE_TOOLS+=		gawk perl:run
 
-NO_CONFIGURE=	yes
-NO_BUILD=	yes
-AUTO_MKDIRS=	yes
+NO_BUILD=		yes
+AUTO_MKDIRS=		yes
 
-BUILD_DEFS+=	VARBASE
+BUILD_DEFS+=		VARBASE
 
 .include "cf-files.mk"
 
 PKG_SYSCONFSUBDIR=	etckeeper
-OWN_DIRS+=		${VARBASE}/cache/etckeeper
-OWN_DIRS+=		${PKG_SYSCONFDIR}
-OWN_DIRS+=		${CF_FILES:H:O:u:S@^@${PKG_SYSCONFDIR}/@}
+MAKE_DIRS+=		${VARBASE}/cache/etckeeper
+MAKE_DIRS+=		${PKG_SYSCONFDIR}
+MAKE_DIRS+=		${CF_FILES:H:O:u:S@^@${PKG_SYSCONFDIR}/@}
 
 EGDIR=			${PREFIX}/share/examples/etckeeper
 
@@ -41,39 +38,42 @@ CONF_FILES_PERMS+=	${EGDIR}/${file} ${PKG_SYSCONFDIR}/${file} \
 .endfor
 
 SUBST_CLASSES+=		config
-SUBST_STAGE.config=	pre-install
-SUBST_FILES.config+=	etckeeper
-SUBST_FILES.config+=	etckeeper.8
+SUBST_STAGE.config=	do-configure
+SUBST_FILES.config+=	etckeeper etckeeper.8
+SUBST_FILES.config+=	list-installed.d/50list-installed
+SUBST_FILES.config+=	pre-commit.d/20warn-problem-files
+SUBST_FILES.config+=	pre-commit.d/30store-metadata
+SUBST_FILES.config+=	commit.d/50vcs-commit
 SUBST_FILES.config+=	pre-install.d/10packagelist
 SUBST_FILES.config+=	post-install.d/50vcs-commit
-SUBST_FILES.config+=	bash_completion
-SUBST_FILES.config+=	debian/cron.daily
-SUBST_VARS.config+=	PKG_SYSCONFBASEDIR
-SUBST_VARS.config+=	PKG_SYSCONFDIR
-SUBST_VARS.config+=	VARBASE
-SUBST_VARS.config+=	PREFIX
+SUBST_FILES.config+=	bash_completion zsh_completion
+SUBST_FILES.config+=	daily
+SUBST_VARS.config+=	PREFIX VARBASE EGREP PERL5
+SUBST_VARS.config+=	PKG_SYSCONFBASEDIR PKG_SYSCONFDIR
 
 do-install:
 	${INSTALL_SCRIPT} ${WRKSRC}/etckeeper ${DESTDIR}${PREFIX}/bin
 	${INSTALL_DATA} ${WRKSRC}/etckeeper.conf ${DESTDIR}${EGDIR}
+	${INSTALL_SCRIPT} ${WRKSRC}/daily ${DESTDIR}${EGDIR}
 	for file in ${CF_FILES}; do					\
 	  ${INSTALL_DATA} ${WRKSRC}/$${file} ${DESTDIR}${EGDIR}/$${file} ;\
 	done
 	${RM} -f ${DESTDIR}${EGDIR}/*.d/*.orig
-	${INSTALL_SCRIPT} ${WRKSRC}/debian/cron.daily \
-				${DESTDIR}${PREFIX}/libexec/etckeeper.daily
 	${INSTALL_MAN} ${WRKSRC}/etckeeper.8 \
 					${DESTDIR}${PREFIX}/${PKGMANDIR}/man8
-	${INSTALL_DATA} ${WRKSRC}/README \
-			${DESTDIR}${PREFIX}/share/doc/etckeeper/README
+	${INSTALL_DATA} ${WRKSRC}/README.md \
+			${DESTDIR}${PREFIX}/share/doc/etckeeper/README.md
 	${INSTALL_DATA} ${WRKSRC}/bash_completion \
-			${DESTDIR}${PREFIX}/share/bash-completion.d/etckeeper
+			${DESTDIR}${PREFIX}/share/bash-completion/completions/etckeeper
+	${INSTALL_DATA} ${WRKSRC}/zsh_completion \
+			${DESTDIR}${PREFIX}/share/zsh/site-functions/_etckeeper
 
-.PHONY:gen-cf-files
-gen-cf-files:
-	grep '[$$]NetBSD' >cf-files.mk
-	${ECHO} '#'		>>cf-files.mk
-	${SH} -c 'cd ${WRKSRC} && ${LS} -1 *.d/*' | 			\
-	${SED} -e'/\.orig$$/d' -e's@^@CF_FILES+= @' >>cf-files.mk
+gen-cf-files: .PHONY
+	{ \
+	${ECHO} '# $$''NetBSD$$'; \
+	${ECHO} '#'; \
+	(cd ${WRKSRC} && ${LS} -1 *.d/*) \
+	| ${AWK} '!/\.orig$$/ { print "CF_FILES+=\t" $$0 }'; \
+	} >cf-files.mk
 
 .include "../../mk/bsd.pkg.mk"

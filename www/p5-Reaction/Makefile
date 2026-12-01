@@ -1,17 +1,17 @@
-# $NetBSD: Makefile,v 1.12 2016/06/08 19:25:14 wiz Exp $
+# $NetBSD: Makefile,v 1.25 2026/07/16 19:06:15 wiz Exp $
 
 DISTNAME=	Reaction-0.002005
 PKGNAME=	p5-Reaction-0.2.5
-PKGREVISION=	5
+PKGREVISION=	15
 CATEGORIES=	www perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Reaction/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Reaction/
+HOMEPAGE=	https://metacpan.org/release/Reaction
 COMMENT=	Perl 5 extended MVC framework based on Catalyst
 
 USE_LANGUAGES=	# empty
-PERL5_PACKLIST= auto/Reaction/.packlist
+PERL5_PACKLIST=	auto/Reaction/.packlist
 
 REPLACE_PERL+=	script/moose_to_rclass.pl
 REPLACE_PERL+=	script/rclass_back_to_moose.pl
@@ -55,10 +55,10 @@ DEPENDS+=	p5-MooseX-Role-Parameterized>=0.24:../../devel/p5-MooseX-Role-Paramete
 DEPENDS+=	p5-JSON-[0-9]*:../../converters/p5-JSON
 
 # For test target
-BUILD_DEPENDS+=	p5-Test-Class>=0.31:../../devel/p5-Test-Class
-BUILD_DEPENDS+=	p5-Test-WWW-Mechanize-Catalyst>=0.51:../../www/p5-Test-WWW-Mechanize-Catalyst
-BUILD_DEPENDS+=	p5-Test-Memory-Cycle>=1.04:../../devel/p5-Test-Memory-Cycle
-BUILD_DEPENDS+=	p5-SQL-Translator>=0.09004:../../databases/p5-SQL-Translator
+TOOL_DEPENDS+=	p5-Test-Class>=0.31:../../devel/p5-Test-Class
+TOOL_DEPENDS+=	p5-Test-WWW-Mechanize-Catalyst>=0.51:../../www/p5-Test-WWW-Mechanize-Catalyst
+TOOL_DEPENDS+=	p5-Test-Memory-Cycle>=1.04:../../devel/p5-Test-Memory-Cycle
+TOOL_DEPENDS+=	p5-SQL-Translator>=0.09004:../../databases/p5-SQL-Translator
 
 .include "../../lang/perl5/module.mk"
 .include "../../mk/bsd.pkg.mk"

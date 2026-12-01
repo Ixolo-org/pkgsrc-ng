@@ -1,20 +1,24 @@
-# $NetBSD: Makefile,v 1.104 2016/08/29 19:21:24 jym Exp $
+# $NetBSD: Makefile,v 1.137 2026/06/14 17:59:30 nia Exp $
 
-DISTNAME=		stunnel-5.35
+DISTNAME=		stunnel-5.78
 CATEGORIES=		security
-MASTER_SITES=		http://www.stunnel.org/downloads/
+MASTER_SITES=		https://www.stunnel.org/archive/5.x/
 
 MAINTAINER=		jym@NetBSD.org
-HOMEPAGE=		http://www.stunnel.org/
+HOMEPAGE=		https://www.stunnel.org/
 COMMENT=		Universal SSL tunnel
 LICENSE=		gnu-gpl-v2
 
-BUILD_DEFS+=		VARBASE
+BUILD_DEFS+=		VARBASE PKG_SYSCONFBASE
 USE_LIBTOOL=		yes
 GNU_CONFIGURE=		yes
 CONFIGURE_ARGS+=	--localstatedir=${VARBASE}
-CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR}
+CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFBASE}
 CONFIGURE_ARGS+=	--with-ssl=${SSLBASE:Q}
+
+# The libwrap usage conflicts with a C23 default language
+# version.
+FORCE_C_STD=		gnu99
 
 .include "../../mk/bsd.prefs.mk"
 
@@ -45,6 +49,14 @@ SUBST_MESSAGE.stunnel=	Fix user and group
 SUBST_STAGE.stunnel=	pre-configure
 SUBST_FILES.stunnel=	tools/stunnel.conf-sample.in
 SUBST_VARS.stunnel=	STUNNEL_USER STUNNEL_GROUP
+
+.include "../../mk/compiler.mk"
+
+.if ${CC_VERSION:Mgcc-*} || ${CC_VERSION:Mclang-*}
+CPPFLAGS.SunOS+=	-Dalloca=__builtin_alloca
+.endif
+
+TEST_TARGET=		check
 
 .include "options.mk"
 

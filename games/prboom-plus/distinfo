@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 20:57:01 agc Exp $
+$NetBSD: distinfo,v 1.7 2023/06/30 11:20:19 micha Exp $
 
-SHA1 (prboom-plus-2.5.1.3.tar.gz) = f7448128ac725d48325ed6bc4f613708501dc875
-RMD160 (prboom-plus-2.5.1.3.tar.gz) = 345ce730eb045f800d750fb90b2f603e9fe8e7d5
-SHA512 (prboom-plus-2.5.1.3.tar.gz) = 6cad708d334b66e07c9343ebc30451c25f7188c220e9385d61ecf0bf06e0631e69024e1327dac518db9bdc557c0d19571c06bffea1f7e318abd2c770a9ba750d
-Size (prboom-plus-2.5.1.3.tar.gz) = 1465003 bytes
+BLAKE2s (prboom-plus-2.6.66.tar.gz) = 790ad42d4e9cf272be269e6eb7ed77a2e422a08804802fa085d9b2533faba509
+SHA512 (prboom-plus-2.6.66.tar.gz) = 72c9b209584de25589af52586d62eca96a0b63b50678f89673eac9706528332317250f1c309649aa1ec66d8b24da931c6e31eca06787b8fd7cf41730161c6644
+Size (prboom-plus-2.6.66.tar.gz) = 1558712 bytes

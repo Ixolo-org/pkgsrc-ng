@@ -1,16 +1,18 @@
-# $NetBSD: Makefile,v 1.4 2016/06/01 12:36:39 wiz Exp $
+# $NetBSD: Makefile,v 1.54.2.1 2026/10/20 17:57:10 maya Exp $
 
-DISTNAME=	certifi-2015.11.20.1
+DISTNAME=	certifi-2026.10.19
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
-CATEGORIES=	security
+CATEGORIES=	security python
 MASTER_SITES=	${MASTER_SITE_PYPI:=c/certifi/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://certifi.io/
+HOMEPAGE=	https://certifi.io/
 COMMENT=	Python package for providing Mozilla's CA Bundle
-LICENSE=	isc
+LICENSE=	mpl-2.0
+
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
 
 USE_LANGUAGES=	# none
 
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

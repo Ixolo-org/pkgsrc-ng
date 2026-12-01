@@ -1,6 +1,8 @@
-$NetBSD: distinfo,v 1.9 2015/11/04 02:47:05 agc Exp $
+$NetBSD: distinfo,v 1.16 2026/08/20 21:05:39 wiz Exp $
 
-SHA1 (Catalyst-Plugin-Static-Simple-0.33.tar.gz) = 879c3b1a7a84872fb7dc595238d7f9f8182a3994
-RMD160 (Catalyst-Plugin-Static-Simple-0.33.tar.gz) = 8eee5c77b53b8b16fcd7aca9481f85f84a2737aa
-SHA512 (Catalyst-Plugin-Static-Simple-0.33.tar.gz) = 8ca7782c6fbd9ba29de8005a6c35d6bcf1f3cbaf72bd3b9caf76200e54d1c200bd41d074ce6717ae663629d6305d7e9d10c3e117b86f7656786bc771977610de
-Size (Catalyst-Plugin-Static-Simple-0.33.tar.gz) = 44753 bytes
+BLAKE2s (CVE-2026-15743-r1.patch) = 4f4ff39e5c62b13107e41371ae5132a4bde35c15e6d83e4c42919f17d1e0981e
+SHA512 (CVE-2026-15743-r1.patch) = a48de67d57025c17d780bf7a8113a62aae69960a1b9e1bb76df4a55bb4f0c23653259f532e05ed88348c19c98bdc3015588de3a10d553130db329e9ff4ab5d06
+Size (CVE-2026-15743-r1.patch) = 4181 bytes
+BLAKE2s (Catalyst-Plugin-Static-Simple-0.38.tar.gz) = 8c3d6f6aa60a3e13f6c7f03da6f5a81c686dc0965891e48191b34bf159069b55
+SHA512 (Catalyst-Plugin-Static-Simple-0.38.tar.gz) = 42f8c3c161071d4834c58c2204dcf2e9f825e4d67d7dca461ff980ba2a8a02d7bcac7e4e0c41750bd088a670aca1cbf18e471f921c5354079a032636b822f7bc
+Size (Catalyst-Plugin-Static-Simple-0.38.tar.gz) = 30251 bytes

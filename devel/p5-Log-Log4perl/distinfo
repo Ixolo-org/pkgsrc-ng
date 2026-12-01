@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.18 2016/04/29 13:39:44 mef Exp $
+$NetBSD: distinfo,v 1.28 2026/08/16 06:19:20 wiz Exp $
 
-SHA1 (Log-Log4perl-1.47.tar.gz) = 24d4087c3bfdec467ebe745a734aa7aa4dee6448
-RMD160 (Log-Log4perl-1.47.tar.gz) = 47b8fc2a62da10eec06a86cd69761bda19e74623
-SHA512 (Log-Log4perl-1.47.tar.gz) = f0630cdb22586a9ab85d9ed900a9becb74a15376155f334efdf19bd0eeba00fe76820d6cef74550263c55dc2773504ac0ac8e94b5f287da739e8fbad18a6a5a6
-Size (Log-Log4perl-1.47.tar.gz) = 278780 bytes
+BLAKE2s (Log-Log4perl-1.58.tar.gz) = 5f8ed8a0e0eca6e3d5ab688232093d4ec633b8472fe37851d4ef915a8dfbbc8e
+SHA512 (Log-Log4perl-1.58.tar.gz) = c06f19c81fcd377f35812e7ead1ff739030705eeb33357c941cb30dfb75b60716f71f82b7c0e4676df4acf47d840b3bc70ec0dedcb274b75478804d8eabdbc3b
+Size (Log-Log4perl-1.58.tar.gz) = 277159 bytes

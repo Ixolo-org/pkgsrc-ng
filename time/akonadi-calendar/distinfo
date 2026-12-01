@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2026/09/06 11:03:07 markd Exp $
+
+BLAKE2s (akonadi-calendar-26.08.0.tar.xz) = aed863ef6d3e71149b5eb0084516c7eaa0aaea4a164ab7ffb733ce181a9d5fec
+SHA512 (akonadi-calendar-26.08.0.tar.xz) = 5f4d4f68f422645bb2c9e036292a2c7bc96b676fa1930c4b4e85605faf42e80deddc03d68246cc76350bb85a6f4127d7fc7d3bea8290c0f9418f5aac023faf64
+Size (akonadi-calendar-26.08.0.tar.xz) = 554432 bytes

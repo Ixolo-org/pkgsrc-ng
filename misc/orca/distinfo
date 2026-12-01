@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.15 2015/11/03 23:49:44 agc Exp $
+$NetBSD: distinfo,v 1.19 2024/10/20 14:10:55 wiz Exp $
 
-SHA1 (orca-2.32.1.tar.bz2) = 58c5c78751a120ab63048e93eef0d7bfe26c2872
-RMD160 (orca-2.32.1.tar.bz2) = 3fdd03678acca076d0b2070f2a16017ee9a29496
-SHA512 (orca-2.32.1.tar.bz2) = d51c5ddfc979e57404b44961bd244dd639551bf9fd086326a4274a9713ec6eebe9aee6a381ee4abf47f211e034ebd2985c8a90303590094997bc10021364f796
-Size (orca-2.32.1.tar.bz2) = 2653300 bytes
+BLAKE2s (orca-46.2.tar.xz) = fa8e26904e02d7b3161f427f43934983aee94d44fa642045f652397dd31e5e1f
+SHA512 (orca-46.2.tar.xz) = e55d5dba18b70ac2b70809f9e0af82e1fad8c72d9f3a7e03c6e4c1da29e133f80b3dabf9ad007873587b4b01a4ff36947e4ea38d7afd60748f8f98219a6a24e0
+Size (orca-46.2.tar.xz) = 3431952 bytes

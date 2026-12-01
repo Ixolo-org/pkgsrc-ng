@@ -1,0 +1,11 @@
+@comment $NetBSD: PLIST,v 1.2 2025/10/12 13:18:28 dkazankov Exp $
+bin/lkt_playground${PYVERSSUFFIX}
+${PYSITELIB}/liblktlang-${PKGVERSION}.dist-info/METADATA
+${PYSITELIB}/liblktlang-${PKGVERSION}.dist-info/RECORD
+${PYSITELIB}/liblktlang-${PKGVERSION}.dist-info/WHEEL
+${PYSITELIB}/liblktlang-${PKGVERSION}.dist-info/top_level.txt
+${PYSITELIB}/liblktlang/__init__.py
+${PYSITELIB}/liblktlang/__init__.pyc
+${PYSITELIB}/liblktlang/__init__.pyo
+${PYSITELIB}/liblktlang/liblktlang.so
+${PYSITELIB}/liblktlang/py.typed

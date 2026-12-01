@@ -1,11 +1,10 @@
-# $NetBSD: Makefile,v 1.43 2016/01/04 00:12:17 taca Exp $
-#
+# $NetBSD: Makefile,v 1.61 2026/05/05 12:57:03 taca Exp $
 
-DISTNAME=	spreadsheet-1.1.1
+DISTNAME=	spreadsheet-1.3.5
 CATEGORIES=	math
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://spreadsheet.ch/
+HOMEPAGE=	https://github.com/zdavatz/spreadsheet
 COMMENT=	Ruby Spreadsheet Library to read and write Spreadsheet Documents
 LICENSE=	gnu-gpl-v3
 

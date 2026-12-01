@@ -1,9 +1,7 @@
-$NetBSD: distinfo,v 1.7 2015/11/02 23:42:50 agc Exp $
+$NetBSD: distinfo,v 1.14 2026/03/23 11:34:07 nia Exp $
 
-SHA1 (amiwm0.20pl48.tar.gz) = 6cf5f7197403a9519ea1f3b272e67a8de4fdca43
-RMD160 (amiwm0.20pl48.tar.gz) = abb5922a84501a28a73684c9e056dba6ac6969b7
-SHA512 (amiwm0.20pl48.tar.gz) = 7f05b9494bb0e4c4fe1c8e85dc4b2202c8998a34551e6405864b5bd0dfa8c83d67a8d8c06c79f09dd34013e7c1b8100b20bf1a04bd58f03131cd1345fe75e2fe
-Size (amiwm0.20pl48.tar.gz) = 141542 bytes
-SHA1 (patch-Makefile.in) = 8428fd6533ead1ebe955da4d7df6ba6673639f7d
-SHA1 (patch-aa) = 4927276af44a0c2257eb723959002eef90db6aaf
-SHA1 (patch-ab) = 047bd7f8c495a3d872c98515368f87131eea7162
+BLAKE2s (amiwm0.22pl2.tar.gz) = 3b3a2a7b846566920c1f568ac73dede24ad496e699f61271402343139975bf83
+SHA512 (amiwm0.22pl2.tar.gz) = 612715d8b736c5c2a1ae9f108056ce9062e1b1b5d717a31a48f643905bcbacbe3e7652b96828462ef8af8da2ed9ac27343243a4dec1388121b348ba8fb84f0d0
+Size (amiwm0.22pl2.tar.gz) = 193340 bytes
+SHA1 (patch-Makefile.in) = 0167bd00ca77cae4f2ad0014cdf7bfbdf83b2f84
+SHA1 (patch-launchermodule.c) = b56b5be4e4139a780855a246a62537305d3a16a9

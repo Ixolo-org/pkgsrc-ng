@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.51 2026/04/15 18:41:26 wiz Exp $
+
+BLAKE2s (rich-15.0.0.tar.gz) = 0c9381e6e2af2a6f6722045123dc81e50f1ba41d8b0d914d06499a193466073d
+SHA512 (rich-15.0.0.tar.gz) = 91226f869a23a4e1292d6070f3689cff9ab60929b2434fb15b000d09a7549a7e950bdfc0b11dde1722ddb0304c47799e93f2e4ee9a9f7fef55e5ec40f3ef148a
+Size (rich-15.0.0.tar.gz) = 230680 bytes

@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.1 2015/05/08 11:27:54 wiz Exp $
+# $NetBSD: Makefile,v 1.5 2022/04/15 04:36:23 markd Exp $
 
 DISTNAME=	pxtxalfa.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-1
-TEXLIVE_REV=	23682
+PKGNAME=	tex-${DISTNAME:S/./-/}-2
+TEXLIVE_REV=	60847
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/pxtxalfa
+HOMEPAGE=	https://ctan.org/pkg/pxtxalfa
 COMMENT=	Documentation for tex-pxtxalfa
 LICENSE=	lppl-1.3c
 

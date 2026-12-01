@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2026/07/16 11:30:39 adam Exp $
+
+BLAKE2s (jinxed-2.1.0.tar.gz) = aa820dcce4ddc4e5e36aeed1538b04dbbeb01e093917b2d1ced5e400f1908c9b
+SHA512 (jinxed-2.1.0.tar.gz) = 35475afaebdf0f850389031f143fcac70fa54ffee32955f214a6667db675fbdddf99e08b60c5b9f4530c908958b8d0310618e5006593ca70c938633551820fb8
+Size (jinxed-2.1.0.tar.gz) = 61287 bytes

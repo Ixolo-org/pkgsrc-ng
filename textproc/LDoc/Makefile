@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.2 2016/06/06 23:19:07 alnsn Exp $
+# $NetBSD: Makefile,v 1.6 2019/11/04 21:43:33 rillig Exp $
 
-DISTNAME=	LDoc-1.4.3
+DISTNAME=	LDoc-1.4.6
 PKGNAME=	${DISTNAME:S/LDoc/${LUA_PKGPREFIX}-LDoc/}
 CATEGORIES=	textproc
 MASTER_SITES=	${MASTER_SITE_GITHUB:=stevedonovan/}
 GITHUB_TAG=	${PKGVERSION}
 GITHUB_PROJECT=	${DISTNAME:S/-${PKGVERSION_NOREV}//}
 
-MAINTAINER=	alnsn@NetBSD.org
+MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	https://github.com/stevedonovan/LDoc
 COMMENT=	Lua Documentation Tool
 LICENSE=	mit
@@ -28,7 +28,7 @@ FILES_SUBST+=		LUADOTVER=${_LUA_DOT_VERSION}
 
 INSTALLATION_DIRS+=	bin ${LUA_LDIR}
 
-WRKSRC=${WRKDIR}/${DISTNAME}
+WRKSRC=	${WRKDIR}/${DISTNAME}
 
 do-install:
 	${INSTALL_SCRIPT} ${WRKSRC}/ldoc.lua \

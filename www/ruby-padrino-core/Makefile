@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.7 2015/12/13 15:52:14 taca Exp $
+# $NetBSD: Makefile,v 1.13 2026/01/18 15:24:29 taca Exp $
 
 DISTNAME=	padrino-core-${RUBY_PADRINO_VERS}
 CATEGORIES=	www
@@ -9,10 +9,11 @@ COMMENT=	Padrino framework core
 LICENSE=	mit
 
 DEPENDS+=	${RUBY_PKGPREFIX}-padrino-support>=${RUBY_PADRINO_VERS}:../../www/ruby-padrino-support
-DEPENDS+=	${RUBY_PKGPREFIX}-mustermann19>=0.4.0:../../www/ruby-mustermann19
-DEPENDS+=	${RUBY_PKGPREFIX}-rack-protection>=1.5.0:../../www/ruby-rack-protection
-DEPENDS+=	${RUBY_PKGPREFIX}-sinatra>=1.4.6<1.5:../../www/ruby-sinatra
-DEPENDS+=	${RUBY_PKGPREFIX}-thor>=0.18:../../devel/ruby-thor
+DEPENDS+=	${RUBY_PKGPREFIX}-rackup>=2.1<3:../../www/ruby-rackup
+DEPENDS+=	${RUBY_PKGPREFIX}-sinatra>=4<5:../../www/ruby-sinatra
+DEPENDS+=	${RUBY_PKGPREFIX}-thor>=1.0<2:../../devel/ruby-thor
+
+USE_LANGUAGES=	# empty
 
 RUBYGEM_OPTIONS+=	--format-executable
 

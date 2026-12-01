@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.11 2026/03/12 09:36:20 adam Exp $
+
+BLAKE2s (pook-2.1.6.tar.gz) = bdc18535e0638292ab098ed97316c60d028f652aeb44aaf0134f6d23c9749bd4
+SHA512 (pook-2.1.6.tar.gz) = d5c44b1be5c1bfcd4c0a2c1ec14180b2fd61b3e33a9f3b433edd24ccd8a2fc60c2ad01550d59ea9dab2aaf244580a746c099391a69d9471e7d73f0843e37df58
+Size (pook-2.1.6.tar.gz) = 32452 bytes

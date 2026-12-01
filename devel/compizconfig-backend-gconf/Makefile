@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.42 2016/08/03 10:22:37 adam Exp $
-#
+# $NetBSD: Makefile,v 1.104 2026/09/02 19:01:23 wiz Exp $
 
 PKGVER=		0.8.8
 DISTNAME=	compizconfig-backend-gconf-${PKGVER}
-PKGREVISION=	18
+PKGREVISION=	78
 CATEGORIES=	devel gnome
-MASTER_SITES=	http://releases.compiz.org/${PKGVER}/
+MASTER_SITES=	#
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://compiz.org/
+#HOMEPAGE=	http://compiz.org/
 COMMENT=	Plugin (gconf) for the compiz configuration backend
 LICENSE=	gnu-gpl-v2
 

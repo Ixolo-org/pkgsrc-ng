@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.10 2016/08/07 10:32:06 markd Exp $
+$NetBSD: distinfo,v 1.22 2026/03/29 10:45:56 markd Exp $
 
-SHA1 (tex-graphics-41688/graphics.doc.tar.xz) = a20bf6fd80ed5debeed300dea11e1ca1dfdf7c78
-RMD160 (tex-graphics-41688/graphics.doc.tar.xz) = 7155dd3d677e555a8e89c733f1f7f7a805c0c833
-SHA512 (tex-graphics-41688/graphics.doc.tar.xz) = cd466cbaf714842ee879172cd81c314c710edcde255baaf34b0de3014b9ea3b069f115f942a7565f8636c65a41c64beb59c67dbd7121a32423a813c73109bcc1
-Size (tex-graphics-41688/graphics.doc.tar.xz) = 1983820 bytes
+BLAKE2s (graphics.doc.r78282.tar.xz) = eba377a6366930f95edb1064fa04cf025fb62db42b51e8e1b89b2fa77564b554
+SHA512 (graphics.doc.r78282.tar.xz) = eee0743bf05e44dd29bbfdce00d84acc871e301f99399b9f07ef9f8aaeb9e72b243a412ed96cef95554185ef238e64ca984694f470624bc797bdb0b6f9c959fb
+Size (graphics.doc.r78282.tar.xz) = 2475552 bytes

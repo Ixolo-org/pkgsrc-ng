@@ -1,9 +1,9 @@
-$NetBSD: distinfo,v 1.27 2016/05/18 11:35:50 wiz Exp $
+$NetBSD: distinfo,v 1.45 2026/07/23 16:29:18 ryoon Exp $
 
-SHA1 (mc-4.8.17.tar.bz2) = 6b4f33003bcf7a5fd391835efebe847c3f426086
-RMD160 (mc-4.8.17.tar.bz2) = 1ae455d0e9f575dc17f276e5e9be0f019a8a4fe3
-SHA512 (mc-4.8.17.tar.bz2) = 148698b1455380acf011755f37d011f6c6e9888a9b7e0e9f0e9e035ad425486bf89f6a8fd13da17cd39417b4d1c8da6663555cb2de231bd1fed62b8ae25506d3
-Size (mc-4.8.17.tar.bz2) = 3316034 bytes
-SHA1 (patch-ac) = d01357b685acd8e863510248ed7519ae2821757f
-SHA1 (patch-ad) = 4484b91511cf5bac73f4ae940988d46239e2cd95
-SHA1 (patch-src_vfs_extfs_helpers_Makefile.in) = c5d4735ce9548714731fdb1227e1acac78f11332
+BLAKE2s (mc-4.8.33.tar.xz) = 3ce0156655281d55bd1928c71d391af5b0a38337e6fdda655a41a83f3513897a
+SHA512 (mc-4.8.33.tar.xz) = 3eb857af2fa689e9458aeef6d3b236fb92684e05c0e3e78e7e5a5fa5dba6431cae39bec51bc84598b0bb60579cb0a0679dcdc6e9f7d88ca85dc37ace251c8632
+Size (mc-4.8.33.tar.xz) = 2424476 bytes
+SHA1 (patch-contrib_Makefile.in) = 0b9ad555c2f702cba12b6b5e5f0ae07c16499903
+SHA1 (patch-misc_Makefile.in) = b17cdebdcd0adae91a6cff3f25939cebeb1e964f
+SHA1 (patch-src_subshell_common.c) = f38eab7cae73799509c57e2fe507d085701e541f
+SHA1 (patch-src_vfs_sfs_Makefile.in) = 90ce81b0dcf2ef2134884137d86e147219d180ed

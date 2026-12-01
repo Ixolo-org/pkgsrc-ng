@@ -1,6 +1,7 @@
-# $NetBSD: Makefile,v 1.1 2013/10/12 08:39:02 ryoon Exp $
+# $NetBSD: Makefile,v 1.3 2022/03/07 20:36:50 wiz Exp $
 
 DISTNAME=	cgen-20131001
+PKGREVISION=	1
 CATEGORIES=	devel
 MASTER_SITES=	ftp://sourceware.org/pub/cgen/snapshots/
 EXTRACT_SUFX=	.tar.bz2
@@ -10,7 +11,7 @@ HOMEPAGE=	https://sourceware.org/cgen/
 COMMENT=	CGEN, the Cpu tools GENerator
 LICENSE=	gnu-gpl-v3 # with Red Hat exception
 
-DEPENDS+=	guile-[0-9]*:../../lang/guile
+DEPENDS+=	guile18-[0-9]*:../../lang/guile18
 
 WRKSRC=		${WRKDIR}/src
 
@@ -25,7 +26,7 @@ INFO_FILES=	yes
 BUILD_TARGET=	info
 INSTALL_TARGET=	install-info
 
-CGEN_DIR=	share/cgen
+CGEN_DIR=		share/cgen
 INSTALLATION_DIRS+=	${CGEN_DIR}/cgen ${CGEN_DIR}/cpu
 
 post-install:

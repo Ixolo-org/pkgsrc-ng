@@ -1,19 +1,22 @@
-# $NetBSD: Makefile,v 1.24 2016/08/03 10:23:30 adam Exp $
+# $NetBSD: Makefile,v 1.65 2026/09/02 19:04:55 wiz Exp $
 #
 
 DISTNAME=	wbar-2.2.2
-PKGREVISION=	19
+PKGREVISION=	57
 CATEGORIES=	wm
 MASTER_SITES=	http://wbar.googlecode.com/files/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://code.google.com/p/wbar/
+HOMEPAGE=	https://github.com/rodolf0/wbar
 COMMENT=	Simple and highly customizable quick-launch tool
 LICENSE=	gnu-gpl-v3
 
 GNU_CONFIGURE=	yes
 USE_LANGUAGES=	c c++
 USE_TOOLS+=	gmake gsed:build intltool pkg-config msgfmt
+
+# Fails with C++14 default language.
+FORCE_CXX_STD=	c++03
 
 BUILDLINK_TRANSFORM+=	rm:-Werror
 PKG_SYSCONFSUBDIR=	wbar

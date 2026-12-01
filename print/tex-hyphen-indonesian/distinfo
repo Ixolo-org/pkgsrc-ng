@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2016/06/16 04:06:07 markd Exp $
+$NetBSD: distinfo,v 1.13 2026/03/26 08:07:44 markd Exp $
 
-SHA1 (tex-hyphen-indonesian-40340/hyphen-indonesian.tar.xz) = e77c8fa5060cf0d33b03b3dca1ed8fa7f001f0a1
-RMD160 (tex-hyphen-indonesian-40340/hyphen-indonesian.tar.xz) = b325dddbde1c5efb6ea38d75da3b6a3d55ad7e1f
-SHA512 (tex-hyphen-indonesian-40340/hyphen-indonesian.tar.xz) = 9941083e5921a9779e7d048225d085f8708a15e35ab4d1f27afb83ce322ad083037cc84430cec185c4cdaf33b972b7fb1c2578f0696412595c36f1aef7685960
-Size (tex-hyphen-indonesian-40340/hyphen-indonesian.tar.xz) = 2684 bytes
+BLAKE2s (hyphen-indonesian.r78069.tar.xz) = 7afe9ef62be187e181f2f58fec9aaa6cfac4588a1a7c128ad24426cc2ef6ac3a
+SHA512 (hyphen-indonesian.r78069.tar.xz) = 27b588e0de7c2653e5331cc3625f110d23204d589416ec3ef61bd6b3c3c99ee63d7db57473d81f159dcbefe47ff582737a127039651afa2d81ac1c95082447a5
+Size (hyphen-indonesian.r78069.tar.xz) = 2412 bytes

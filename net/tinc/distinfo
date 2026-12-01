@@ -1,8 +1,5 @@
-$NetBSD: distinfo,v 1.13 2015/11/04 00:35:40 agc Exp $
+$NetBSD: distinfo,v 1.17 2021/10/26 11:07:03 nia Exp $
 
-SHA1 (tinc-1.0.26.tar.gz) = 4c6c650618b2015f9b8ec5bd04c0fa38e8f215c5
-RMD160 (tinc-1.0.26.tar.gz) = 0864250102300fd592076749510097a80e667dd1
-SHA512 (tinc-1.0.26.tar.gz) = 33f0a21a6a7f5b4e3bad5e30437efe88738bab243d9ea303842c454be53de0296878da90502b577996767a07d597453054fd4cdefbd05d22b49a6fb78b2aa64c
-Size (tinc-1.0.26.tar.gz) = 473681 bytes
-SHA1 (patch-aa) = 15b56f157cc1d23865c1ef5bc9f6adc499027ca5
-SHA1 (patch-ac) = 7e2aedcbc88ca71cb46d5a0a81e654671a7219b6
+BLAKE2s (tinc-1.0.36.tar.gz) = 5a0ddcdacb8695f0c62e0ed8b0752bd53a5f6a95b0467a1519fa53dbde581fec
+SHA512 (tinc-1.0.36.tar.gz) = 23af9162f7ae700bad01e1f59f23f32d1b183b185ec35f4a69a987c52c53cfebfa9e852203b399f035988078e9131e5d59b018554a52a30044f34df6e64b5289
+Size (tinc-1.0.36.tar.gz) = 500320 bytes

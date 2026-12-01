@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2026/09/06 11:02:57 markd Exp $
+
+BLAKE2s (eventviews-26.08.0.tar.xz) = 2f1f9771ee9fa8a54f5a87226701637ae87109b567cf84747bcd57c549302be7
+SHA512 (eventviews-26.08.0.tar.xz) = fd1aeb635be2bd617a75dea517b70d8776e1eb3b01224951c3beb158b3994e91425c09b22b9c376ed004986b1a5bc379f87990234a4a5a5230a46c524eaf66bf
+Size (eventviews-26.08.0.tar.xz) = 564836 bytes

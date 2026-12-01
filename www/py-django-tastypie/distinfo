@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/04 02:47:26 agc Exp $
+$NetBSD: distinfo,v 1.17 2025/02/27 08:30:10 adam Exp $
 
-SHA1 (django-tastypie-0.12.1.tar.gz) = 10b58b575cae643b96e51ce0ba3408579c7e87bf
-RMD160 (django-tastypie-0.12.1.tar.gz) = 53c47d518f7bcee4e1a4fe5b443b6401a27e45f0
-SHA512 (django-tastypie-0.12.1.tar.gz) = f1d23e3c8f974a5438552c587727577efc7fa4dce419f6f8ce00bcf41fa73774465a66767f30bd24481e9f93a33252b4fe714a9bb8b52942d01cbce0d5137c0a
-Size (django-tastypie-0.12.1.tar.gz) = 730543 bytes
+BLAKE2s (django_tastypie-0.15.1.tar.gz) = 157a26083f2da99314aead13e0b15fa89a35a07d41389161dc328530f548e2bc
+SHA512 (django_tastypie-0.15.1.tar.gz) = 203dad73dd688f3f7e158fb3d16a565db597c124230843fc569509dbe3a42cae054119b2931b578cbd05d779934aa2dc38b3cdc9dfd36db7e780fab5ea78c5db
+Size (django_tastypie-0.15.1.tar.gz) = 156617 bytes

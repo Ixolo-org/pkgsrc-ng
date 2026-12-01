@@ -1,15 +1,14 @@
-# $NetBSD: Makefile,v 1.39 2016/07/09 06:39:13 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.59 2026/01/07 08:49:19 wiz Exp $
 
 DISTNAME=	gateway-${KANNEL_VER}
 PKGNAME=	kannel-${KANNEL_VER}
-PKGREVISION=	8
+PKGREVISION=	27
 CATEGORIES=	www net
-MASTER_SITES=	http://www.kannel.org/download/${KANNEL_VER}/
+MASTER_SITES=	https://www.kannel.org/download/${KANNEL_VER}/
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.kannel.org/
+HOMEPAGE=	https://www.kannel.org/
 COMMENT=	Open source WAP and SMS gateway
 
 KANNEL_VER=	1.4.0

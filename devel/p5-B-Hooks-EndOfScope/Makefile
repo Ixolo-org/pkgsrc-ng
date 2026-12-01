@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.21 2016/06/08 19:22:35 wiz Exp $
+# $NetBSD: Makefile,v 1.35 2026/07/16 19:01:54 wiz Exp $
 
-DISTNAME=	B-Hooks-EndOfScope-0.21
+DISTNAME=	B-Hooks-EndOfScope-0.28
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	1
+PKGREVISION=	3
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=B/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/B-Hooks-EndOfScope/
+HOMEPAGE=	https://metacpan.org/release/B-Hooks-EndOfScope
 COMMENT=	Perl 5 module to execute code after a scope finished compilation
 LICENSE=	${PERL5_LICENSE}
 

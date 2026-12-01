@@ -1,16 +1,16 @@
-# $NetBSD: Makefile,v 1.78 2015/07/04 16:18:29 joerg Exp $
+# $NetBSD: Makefile,v 1.87 2022/06/28 11:31:42 wiz Exp $
 #
 
 DISTNAME=	ddd-3.3.12
-PKGREVISION=	1
+PKGREVISION=	3
 CATEGORIES=	devel
 MASTER_SITES=	${MASTER_SITE_GNU:=ddd/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.gnu.org/software/ddd/
+HOMEPAGE=	https://www.gnu.org/software/ddd/
 COMMENT=	Data Display Debugger -- graphical front-end for GDB/DBX/XDB
 
-LICENSE=        gnu-gpl-v3
+LICENSE=	gnu-gpl-v3
 
 GNU_CONFIGURE=		YES
 INFO_FILES=		YES # PLIST
@@ -18,15 +18,16 @@ TEST_TARGET=		check
 BUILD_DEFS+=		PAPERSIZE
 USE_TOOLS+=		gmake gzip
 USE_LANGUAGES=		c c++
-
-GCC_REQD+=		3.0
+TOOLS_BROKEN+=		perl
 
 CONFIGURE_ARGS+=	--with-ncurses=no
 CONFIGURE_ENV+=		COMPFACE=${FALSE:Q}
 
 .include "../../mk/bsd.prefs.mk"
 
-INSTALLATION_DIRS+= share/doc/ddd
+CXXFLAGS.SunOS+=	-fpermissive
+
+INSTALLATION_DIRS+=	share/doc/ddd
 
 # Default paper size is A4
 .if !empty(PAPERSIZE:MLetter*)
@@ -50,5 +51,6 @@ post-install:
 
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
 .include "../../x11/libXpm/buildlink3.mk"
+.include "../../mk/termcap.buildlink3.mk"
 .include "../../mk/motif.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

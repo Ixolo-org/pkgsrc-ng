@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2026/07/30 15:23:10 taca Exp $
+
+BLAKE2s (activerecord-8.0.5.1.gem) = a51b53019e620334d889eb9e9a734c76ae3f954d3243f10892dfb74a165ff530
+SHA512 (activerecord-8.0.5.1.gem) = 33bc9179399b32f8d2e861a9d8868a87409bb40b4d0b6083708bfb2258fd8f07df2af59ac2af40933c2eed870752d4e53bb2aff71314afa4a577634a3429f913
+Size (activerecord-8.0.5.1.gem) = 549888 bytes

@@ -1,7 +1,6 @@
-$NetBSD: distinfo,v 1.4 2015/11/03 00:08:45 agc Exp $
+$NetBSD: distinfo,v 1.11 2026/03/25 23:34:15 gdt Exp $
 
-SHA1 (shapelib-1.2.10.tar.gz) = 436b09b6a90f403e4568460d67560d5730725651
-RMD160 (shapelib-1.2.10.tar.gz) = 9dcd90d5197aa7d6063a703a369a530f6aa1f1c3
-SHA512 (shapelib-1.2.10.tar.gz) = c72cb637aaa2e09037f334edb9638b7af673fa965435b8e0d9beaa3391e9db958d0b16f59d98a5d6933136562556fb8c607fb89f3dd6d3c1696774bb11554cf6
-Size (shapelib-1.2.10.tar.gz) = 167219 bytes
-SHA1 (patch-aa) = 141901a52b09443245954a62663cf25fad229831
+BLAKE2s (shapelib-1.6.3.tar.gz) = de7df03b9ab71c899244d635d780831ecbf6497ac1c710f790a68ab79a675546
+SHA512 (shapelib-1.6.3.tar.gz) = 9cb5625f6b94ca2f48c222b5adaee0d9955b70f621c51bc54a47e922e9b6ac547bc3efaf67df56ecb3829d9313d57c85afa46cf00a7e03f779c694407e371943
+Size (shapelib-1.6.3.tar.gz) = 1049719 bytes
+SHA1 (patch-Makefile.in) = 5077d62222e06184321b66e860d74a689f23b052

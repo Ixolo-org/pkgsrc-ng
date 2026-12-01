@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.13 2016/08/07 09:09:38 markd Exp $
+$NetBSD: distinfo,v 1.30 2026/03/29 19:55:55 markd Exp $
 
-SHA1 (tex-koma-script-41508/koma-script.tar.xz) = cf10c1df400ee9e0bd4cfaed34c4ffef9dd93a33
-RMD160 (tex-koma-script-41508/koma-script.tar.xz) = 5ee7be15c714fe50c2b473df28b5e2ff3fb49411
-SHA512 (tex-koma-script-41508/koma-script.tar.xz) = a2326a6b94ac123bd4c0fa9fae08b5442fc689113199f580f79451c1e3eedf8ec41005913e45cde2ef579cd28e64353d32ab645fcc6eda1bd6e96e76f1fdbda8
-Size (tex-koma-script-41508/koma-script.tar.xz) = 11993060 bytes
+BLAKE2s (koma-script.r77575.tar.xz) = 7756427347b13633bbf42cfd4f0321efe26fbaf97160bf085df0c52ff1643e78
+SHA512 (koma-script.r77575.tar.xz) = aee13d29a7d7c386f9baa5bb2d39ff9ccbde011c6a321f07de09926c88959e3f3ae28d17eae3f7d75d548e5c84771ce2aedfd680781dfc5087d5a51c89cfbdc3
+Size (koma-script.r77575.tar.xz) = 6986176 bytes

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2025/10/20 10:12:42 adam Exp $
+
+BLAKE2s (rcssmin-1.2.2.tar.gz) = 247a2359f19a8d9c4b0a32fccfb45c2d71dda54764299f788773b8f4fe117c0e
+SHA512 (rcssmin-1.2.2.tar.gz) = ccac1625955c587a88a2cc768a613b9c5266225722c225ee9523ba636b18b880fce08430f6a8d88a95223ba52ecb92dd57b1a7d0858e665a797537685f56aa08
+Size (rcssmin-1.2.2.tar.gz) = 587012 bytes

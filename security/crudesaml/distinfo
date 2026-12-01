@@ -1,7 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/11/04 01:17:42 agc Exp $
+$NetBSD: distinfo,v 1.13 2023/10/17 16:10:17 manu Exp $
 
-SHA1 (crudesaml-1.4.tar.gz) = e6da912439f22970ebd3cab781a61195099c1656
-RMD160 (crudesaml-1.4.tar.gz) = 0d9b057b01806e0fae0fb67cd5df6dde8411a0e0
-SHA512 (crudesaml-1.4.tar.gz) = da876c58e522f42c92eac59e969e41a5700a80b3e08c0d76bd8d7e8bbb943ef36ece5f7190eaa6cb58cbd351824105c39f7497b7b6b88603908dedd64ff08b26
-Size (crudesaml-1.4.tar.gz) = 293083 bytes
-SHA1 (patch-saml.c) = 48d48c06efc496458b26699a67c269119909f9a0
+BLAKE2s (crudesaml-1.11.tar.gz) = 3692e713785ddfa07857c27bedd21e0db892bf0173c62042c4871167c76ef61c
+SHA512 (crudesaml-1.11.tar.gz) = 0a87ed1fc27d65883d40fa7cfc0a0beaccc13d7b238252f9b8d985c0b50c9816018f7ac8f635d2427498d7c5d9908773acf48f05d4ee40c0d20609bd5e6ea9ce
+Size (crudesaml-1.11.tar.gz) = 349029 bytes

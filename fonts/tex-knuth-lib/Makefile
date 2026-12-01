@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.2 2015/05/05 18:12:25 wiz Exp $
+# $NetBSD: Makefile,v 1.5 2021/06/05 07:17:56 markd Exp $
 
 DISTNAME=	knuth-lib
-PKGNAME=	tex-${DISTNAME}-2014
-TEXLIVE_REV=	35820
+PKGNAME=	tex-${DISTNAME}-2021
+TEXLIVE_REV=	57963
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/knuth-lib
-COMMENT=	Small library of MetaFont sources
+HOMEPAGE=	https://ctan.org/pkg/knuth-lib
+COMMENT=	Core TeX and Metafont sources from Knuth
 #LICENSE=	knuth
 
 .include "../../print/texlive/package.mk"

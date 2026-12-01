@@ -1,6 +1,5 @@
-# $NetBSD: Makefile,v 1.84 2016/07/09 06:38:45 wiz Exp $
+# $NetBSD: Makefile,v 1.100 2023/12/23 23:30:57 nros Exp $
 
-PKGREVISION= 1
 .include "../../net/proftpd/Makefile.common"
 
 COMMENT=	Highly configurable FTP server software
@@ -40,6 +39,9 @@ MODULES+=	\
 
 CONFIGURE_ARGS+=	--with-shared=${MODULES:ts:}
 
+# needed for memset_s
+CFLAGS.SunOS+=		-D__STDC_WANT_LIB_EXT1__=1
+
 RCD_SCRIPTS=		proftpd
 REPLACE_PERL+=		contrib/ftpasswd
 REPLACE_PERL+=		contrib/ftpmail
@@ -54,12 +56,8 @@ INSTALLATION_DIRS+=	share/doc/proftpd
 INSTALLATION_DIRS+=	share/examples/proftpd
 
 post-install:
-.for i in NEWS README README.IPv6 README.LDAP README.PAM README.capabilities \
-          README.classes README.controls README.facl README.modules
+.for i in NEWS README.md README.LDAP README.modules
 	${INSTALL_DATA} ${WRKSRC}/${i} ${DESTDIR}${PREFIX}/share/doc/proftpd
-.endfor
-.for i in Configuration.html faq.html license.txt
-	${INSTALL_DATA} ${WRKSRC}/doc/${i} ${DESTDIR}${PREFIX}/share/doc/proftpd
 .endfor
 	${INSTALL_DATA} ${WRKSRC}/sample-configurations/*.conf \
 		${DESTDIR}${PREFIX}/share/examples/proftpd

@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.10 2014/05/17 16:10:46 wiz Exp $
+# $NetBSD: Makefile,v 1.15 2023/08/14 05:24:50 wiz Exp $
 
 DISTNAME=	units-2.01
-PKGREVISION=	1
+PKGREVISION=	5
 CATEGORIES=	math
 MASTER_SITES=	${MASTER_SITE_GNU:=units/}
 
 MAINTAINER=	cameron@patrick.wattle.id.au
-HOMEPAGE=	http://www.gnu.org/software/units/
+HOMEPAGE=	https://www.gnu.org/software/units/
 COMMENT=	GNU Units - a calculator capable of performing unit conversions
 LICENSE=	gnu-gpl-v3
 

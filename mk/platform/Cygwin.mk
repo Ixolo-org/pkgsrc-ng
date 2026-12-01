@@ -1,10 +1,6 @@
-# $NetBSD: Cygwin.mk,v 1.16 2016/03/10 16:58:19 jperkin Exp $
+# $NetBSD: Cygwin.mk,v 1.20 2025/04/12 08:36:35 nia Exp $
 #
 # Variable definitions for the Windows with Cygwin.
-
-###
-### Platform definitions common to pkgsrc/mk/platform/*.mk
-###
 
 CPP?=		/bin/cpp
 ECHO_N?=	${ECHO} -n
@@ -21,7 +17,7 @@ _PKG_USER_HOME?=	# empty by default
 _USER_DEPENDS=		user-cygwin>=20130712:../../sysutils/user_cygwin
 
 CPP_PRECOMP_FLAGS?=	# unset
-DEF_UMASK?=		002
+DEF_UMASK?=		0022
 EXPORT_SYMBOLS_LDFLAGS?=-Wl,-E	# add symbols to the dynamic symbol table
 
 MOTIF_TYPE_DEFAULT?=	motif	# default 2.0 compatible libs type
@@ -44,12 +40,12 @@ _OPSYS_SYSTEM_RPATH?=		# /usr/bin
 _OPSYS_LIB_DIRS?=		/lib /usr/lib
 _OPSYS_INCLUDE_DIRS?=		/usr/include
 
+_OPSYS_SUPPORTS_CWRAPPERS=	yes
+
 _OPSYS_EXE_SUFFIX=	.exe	# executables may have suffix
 _OPSYS_HAS_INET6=	yes	# IPv6 is standard
 _OPSYS_HAS_JAVA=	no	# Java is not standard
 _OPSYS_HAS_MANZ=	yes	# MANZ controls gzipping of man pages
-_OPSYS_HAS_OSSAUDIO=	no	# libossaudio is available
-_OPSYS_PERL_REQD=	5.8.3nb1 # base version of perl required
 _OPSYS_PTHREAD_AUTO=	no	# -lpthread needed for pthreads
 _OPSYS_SHLIB_TYPE=	PEwin	# shared lib type
 _PATCH_CAN_BACKUP=	yes	# native patch(1) can make backups
@@ -72,4 +68,3 @@ _OPSYS_MAX_CMDLEN_CMD=	${ECHO} 262144
 .if !empty(OS_VARIANT:MCYGWIN_NT-[6-9].*)
 _OPSYS_REQUIRE_UAC_MANIFEST=	yes
 .endif
-

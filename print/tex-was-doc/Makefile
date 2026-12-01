@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.1 2015/05/16 10:30:20 markd Exp $
+# $NetBSD: Makefile,v 1.4 2023/04/01 22:46:59 markd Exp $
 
 DISTNAME=	was.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-2014
-TEXLIVE_REV=	21439
+PKGNAME=	tex-${DISTNAME:S/./-/}-2022
+TEXLIVE_REV=	64691
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/was
+HOMEPAGE=	https://ctan.org/pkg/was
 COMMENT=	Documentation for tex-was
 
 .include "../../print/texlive/package.mk"

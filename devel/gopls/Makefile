@@ -1,0 +1,25 @@
+# $NetBSD: Makefile,v 1.125.2.2 2026/11/11 20:31:58 maya Exp $
+#
+# Release notes:
+# https://github.com/golang/tools/releases
+
+DISTNAME=	gopls-0.23.0
+PKGREVISION=	6
+CATEGORIES=	devel
+MASTER_SITES=	${MASTER_SITE_GITHUB:=golang/}
+GITHUB_PROJECT=	tools
+GITHUB_TAG=	gopls/v${PKGVERSION_NOREV}
+
+MAINTAINER=	bsiegert@NetBSD.org
+HOMEPAGE=	https://pkg.go.dev/golang.org/x/tools/gopls
+COMMENT=	LSP server for Go editor integration
+LICENSE=	modified-bsd
+
+WRKSRC=		${WRKDIR}/tools-${GITHUB_TAG:S/\//-/}/gopls
+
+GO_BUILD_PATTERN=	.
+
+.include "go-modules.mk"
+
+.include "../../lang/go/go-module.mk"
+.include "../../mk/bsd.pkg.mk"

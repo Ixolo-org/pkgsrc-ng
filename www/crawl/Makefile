@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.21 2016/03/05 11:29:36 jperkin Exp $
+# $NetBSD: Makefile,v 1.25 2023/10/24 22:11:25 wiz Exp $
 
 DISTNAME=	crawl-0.4
-PKGREVISION=	12
+PKGREVISION=	14
 CATEGORIES=	www
 MASTER_SITES=	http://monkey.org/~provos/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://monkey.org/~provos/crawl/
+HOMEPAGE=	https://monkey.org/~provos/crawl/
 COMMENT=	Small and efficient HTTP crawler
 
 GNU_CONFIGURE=	yes
@@ -25,7 +25,7 @@ post-install:
 	${INSTALL_DATA} ${WRKSRC}/crawl.conf ${DESTDIR}${PREFIX}/share/examples/crawl/crawl.conf
 
 SUBST_CLASSES+=		path
-SUBST_STAGE.path=	post-patch
+SUBST_STAGE.path=	pre-configure
 SUBST_FILES.path=	cfg.h
 SUBST_SED.path=		-e 's,crawl.conf,${PKG_SYSCONFDIR}/crawl.conf,g'
 SUBST_MESSAGE.path=	Fixing hardcoded path.

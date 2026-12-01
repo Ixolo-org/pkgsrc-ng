@@ -1,15 +1,15 @@
-# $NetBSD: Makefile,v 1.6 2016/01/10 11:49:09 szptvlfn Exp $
+# $NetBSD: Makefile,v 1.21 2025/08/13 11:06:43 pho Exp $
 
-DISTNAME=	haskell-src-exts-1.17.1
-PKGREVISION=	1
+DISTNAME=	haskell-src-exts-1.23.1
+PKGREVISION=	11
 CATEGORIES=	devel
 
 MAINTAINER=	pho@cielonegro.org
 COMMENT=	Manipulating Haskell source
 LICENSE=	modified-bsd
 
-BUILD_DEPENDS+=	happy>=1.19:../../devel/happy
+USE_TOOLS+=	happy
+HAPPY_REQD+=	1.19
 
 .include "../../mk/haskell.mk"
-.include "../../devel/hs-cpphs/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

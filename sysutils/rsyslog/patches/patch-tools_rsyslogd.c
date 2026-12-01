@@ -1,23 +1,15 @@
-$NetBSD: patch-tools_rsyslogd.c,v 1.3 2015/01/16 16:58:28 fhajny Exp $
+$NetBSD: patch-tools_rsyslogd.c,v 1.6 2018/01/15 11:01:16 fhajny Exp $
 
-Need errno.h on NetBSD. Default PID file path.
---- tools/rsyslogd.c.orig	2015-01-12 08:49:44.000000000 +0000
+Default PID file path.
+
+--- tools/rsyslogd.c.orig	2018-01-09 08:40:30.000000000 +0000
 +++ tools/rsyslogd.c
-@@ -29,7 +29,7 @@
- #ifdef HAVE_LIBLOGGING_STDLOG
- #  include <liblogging/stdlog.h>
- #endif
--#ifdef OS_SOLARIS
-+#if defined(OS_SOLARIS) || defined(OS_BSD)
- #	include <errno.h>
+@@ -148,7 +148,7 @@ void rsyslogdDoDie(int sig);
+ #if defined(_AIX)  /* AIXPORT : Add _AIX */
+ #	define PATH_PIDFILE "/etc/rsyslogd.pid"
  #else
- #	include <sys/errno.h>
-@@ -87,7 +87,7 @@ void rsyslogdDoDie(int sig);
- 
- 
- #ifndef PATH_PIDFILE
 -#	define PATH_PIDFILE "/var/run/rsyslogd.pid"
 +#	define PATH_PIDFILE "@RSYSLOG_PIDDIR@/rsyslogd.pid"
+ #endif /*_AIX*/
  #endif
  
- /* global data items */

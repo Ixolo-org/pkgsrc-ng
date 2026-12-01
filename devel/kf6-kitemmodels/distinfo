@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2026/09/06 10:05:13 markd Exp $
+
+BLAKE2s (kitemmodels-6.29.0.tar.xz) = e484e28f934dae5d417c5a9f171fda21a52b50547a16a519f5ae982593f55b11
+SHA512 (kitemmodels-6.29.0.tar.xz) = 4321606fc9de3585a4d2f50a2691c79f6b90910251abbacf697ca4092d271a8b8dcd774d446598686d1272960f49f90a7502e232079fa91fbbc12cebd5c1cf0a
+Size (kitemmodels-6.29.0.tar.xz) = 394188 bytes

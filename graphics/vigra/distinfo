@@ -1,7 +1,7 @@
-$NetBSD: distinfo,v 1.13 2016/07/21 19:24:26 adam Exp $
+$NetBSD: distinfo,v 1.22 2026/04/28 07:13:13 adam Exp $
 
-SHA1 (vigra-1.11.0-src.tar.gz) = 8fc0b40bcefa02c79ccf53c88d43143887a18eaf
-RMD160 (vigra-1.11.0-src.tar.gz) = 731bec1aef2e0d39cae987ac937d2a28d1d3063f
-SHA512 (vigra-1.11.0-src.tar.gz) = 3cd8fcfc8ba9a1209a37e49c7b5cb0080bc665987805deec0b92cabf8c571c2f09ba47e2850c12204d04b3c830322fc8e47efa19fc537cf78708c22e1d302d6a
-Size (vigra-1.11.0-src.tar.gz) = 51854568 bytes
+BLAKE2s (vigra-1.12.4-src.tar.gz) = 54978813a1a80290f4fd385a9e22c3826b1cd2cad5b75161e47922ba387c3254
+SHA512 (vigra-1.12.4-src.tar.gz) = e5eb266f8b3e0822e6b48efb67e558bf21b005f64b6496c2c69e64fac969dfdad251f61d7cc334fbadeaf8c4f8d2134ae4de87246eb6b1b740c4ad6bc7ad3945
+Size (vigra-1.12.4-src.tar.gz) = 34207556 bytes
+SHA1 (patch-config_FindOpenEXR.cmake) = 8649351dc0a3e1df4827214b53431358c1b70972
 SHA1 (patch-include-vigra-mathutil.hxx) = 45a3e37c24d28a5a5ff9f70281f93c9e0e77348d

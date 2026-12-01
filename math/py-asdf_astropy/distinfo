@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2026/02/16 09:43:06 adam Exp $
+
+BLAKE2s (asdf_astropy-0.10.0.tar.gz) = 76ff4a2090472162c79621b699f1350394793c54ffe28a0d9cf46498ac55b9be
+SHA512 (asdf_astropy-0.10.0.tar.gz) = afdd7570e04a13e593b816add8e71304c3a2f47833f185e458fe293d25f9c72edd86222280c3ba3f2557363b39e5b08ca4f4f0be5252f4d9f77f257bdfd78517
+Size (asdf_astropy-0.10.0.tar.gz) = 81633 bytes

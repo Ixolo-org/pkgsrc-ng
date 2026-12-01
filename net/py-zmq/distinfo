@@ -1,6 +1,6 @@
-$NetBSD: distinfo,v 1.9 2015/11/04 00:35:33 agc Exp $
+$NetBSD: distinfo,v 1.46 2026/08/21 12:52:21 adam Exp $
 
-SHA1 (pyzmq-14.4.1.tar.gz) = 336e252846d3c1005ac51aaf0587ec756dc7ca99
-RMD160 (pyzmq-14.4.1.tar.gz) = 51b3def9c4510c06b1d73b18b88643d113de74f3
-SHA512 (pyzmq-14.4.1.tar.gz) = 4b71677e4bfa771177a34dbff59cf6dfd54310a8996689a3d62902aaba35c7cf2ad6b7da806f9e189ad4b89fcefe9cbb3e192788eecd5d2c269e8a980b4d50fa
-Size (pyzmq-14.4.1.tar.gz) = 995366 bytes
+BLAKE2s (pyzmq-27.2.0.tar.gz) = d52a46161b454d5579e9ca6e83707978682fe9e1dcc3eb6ea47bf5869c700293
+SHA512 (pyzmq-27.2.0.tar.gz) = ce1d817b36058bb7f9cc248ac6318a3cf186aa78f915717e7d97ae59eed52dcb412d860c555fb052b4255ba037a9b16d79d428d45b85fed727691b7600ff30ee
+Size (pyzmq-27.2.0.tar.gz) = 292316 bytes
+SHA1 (patch-CMakeLists.txt) = 8bd0544577a72d14ac27c0c1efc943453a006491

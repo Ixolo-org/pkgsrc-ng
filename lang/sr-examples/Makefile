@@ -1,15 +1,14 @@
-# $NetBSD: Makefile,v 1.11 2012/10/02 20:11:54 asau Exp $
-#
+# $NetBSD: Makefile,v 1.13 2021/04/24 09:41:23 wiz Exp $
 
 DISTNAME=		vs233
 PKGNAME=		sr-examples-2.3.3
 PKGREVISION=		1
 CATEGORIES=		lang parallel
-MASTER_SITES=		ftp://ftp.cs.arizona.edu/sr/
+#MASTER_SITES=		ftp://ftp.cs.arizona.edu/sr/
 EXTRACT_SUFX=		.tar.Z
 
 MAINTAINER=		is@NetBSD.org
-HOMEPAGE=		http://www.cs.arizona.edu/sr/
+HOMEPAGE=		http://www2.cs.arizona.edu/sr/index.html
 COMMENT=		The SR language compiler and run time system
 
 USE_TOOLS+=	gzcat pax
@@ -21,7 +20,7 @@ NO_BUILD=		yes
 
 ### Use the second line below for installing if you want to make print-PLIST!
 DOMOD=
-#DOMOD=-pm
+#DOMOD=	-pm
 
 do-install:
 	${INSTALL_DATA_DIR} ${DESTDIR}${PREFIX:Q}/share/examples/sr

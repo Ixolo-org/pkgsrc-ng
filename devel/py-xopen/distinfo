@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.30 2026/09/03 08:31:11 adam Exp $
+
+BLAKE2s (xopen-2.1.0.tar.gz) = db9aa0227609ff8e290500b8c9d63d9e3616e451084bae91f448e99939ee702b
+SHA512 (xopen-2.1.0.tar.gz) = 5fcedf25437e488fe40bf3b117e54470ac50db6b903252d8aaef909b56613545049f3dab52fcaac02e5ecc1454453cec930809abe316fe565da0d3e6b1e9db24
+Size (xopen-2.1.0.tar.gz) = 32424 bytes

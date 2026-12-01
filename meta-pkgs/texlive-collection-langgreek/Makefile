@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.4 2016/09/20 13:44:20 markd Exp $
+# $NetBSD: Makefile,v 1.15 2026/04/04 05:37:52 markd Exp $
 
 DISTNAME=	collection-langgreek
-PKGNAME=	texlive-${DISTNAME}-2016pre2
+PKGNAME=	texlive-${DISTNAME}-2026pre1
 CATEGORIES=	meta-pkgs
 MASTER_SITES=	# empty
-TEXLIVE_REV=	39121
+TEXLIVE_REV=	65038
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.tug.org/texlive/
+HOMEPAGE=	https://www.tug.org/texlive/
 COMMENT=	Greek TeX packages
 
 DEPENDS+=	texlive-collection-basic-[0-9]*:../../meta-pkgs/texlive-collection-basic
@@ -15,24 +15,26 @@ DEPENDS+=	texlive-collection-basic-[0-9]*:../../meta-pkgs/texlive-collection-bas
 DEPENDS+=	tex-babel-greek-[0-9]*:../../print/tex-babel-greek
 # depend begingreek
 # depend betababel
-# depend bgreek
 DEPENDS+=	tex-cbfonts-[0-9]*:../../fonts/tex-cbfonts
 DEPENDS+=	tex-cbfonts-fd-[0-9]*:../../fonts/tex-cbfonts-fd
 # depend gfsbaskerville
 # depend gfsporson
 # depend greek-fontenc
+DEPENDS+=	tex-greek-fontenc-[0-9]*:../../fonts/tex-greek-fontenc
 DEPENDS+=	tex-greek-inputenc-[0-9]*:../../print/tex-greek-inputenc
 # depend greekdates
 # depend greektex
 # depend greektonoi
-DEPENDS+=	tex-hyphen-greek-[0-9]*:../../print/tex-hyphen-greek
 DEPENDS+=	tex-hyphen-ancientgreek-[0-9]*:../../print/tex-hyphen-ancientgreek
+DEPENDS+=	tex-hyphen-greek-[0-9]*:../../print/tex-hyphen-greek
 # depend ibycus-babel
 # depend ibygrk
 # depend kerkis
 # depend levy
 # depend lgreek
+# depend lgrmath
 # depend mkgrkindex
+# depend talos
 # depend teubner
 # depend xgreek
 # depend yannisgr

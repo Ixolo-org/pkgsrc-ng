@@ -1,13 +1,14 @@
-# $NetBSD: Makefile,v 1.3 2016/08/21 21:26:01 markd Exp $
+# $NetBSD: Makefile,v 1.75 2026/09/02 19:04:43 wiz Exp $
 
 DISTNAME=	kcompletion-${KF5VER}
+PKGREVISION=	10
 CATEGORIES=	textproc
 
 HOMEPAGE=	https://community.kde.org/Frameworks
 COMMENT=	Text completion helpers and widgets
 LICENSE=	gnu-lgpl-v2.1
 
-.include "../../meta-pkgs/kf5/Makefile.common"
+.include "../../meta-pkgs/kde/kf5.mk"
 
 .include "../../devel/kconfig/buildlink3.mk"
 .include "../../x11/kwidgetsaddons/buildlink3.mk"

@@ -1,17 +1,17 @@
-# $NetBSD: Makefile,v 1.10 2016/06/08 19:23:17 wiz Exp $
+# $NetBSD: Makefile,v 1.22 2026/07/16 19:02:57 wiz Exp $
 #
 
 DISTNAME=	MooseX-Param-0.02
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	8
+PKGREVISION=	18
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=MooseX/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/MooseX-Param/
+HOMEPAGE=	https://metacpan.org/release/MooseX-Param
 COMMENT=	Simple role to provide a standard param method
 
-BUILD_DEPENDS+=	p5-Test-Exception>=0.21:../../devel/p5-Test-Exception
+TOOL_DEPENDS+=	p5-Test-Exception>=0.21:../../devel/p5-Test-Exception
 DEPENDS+=	p5-Moose>=0.32:../../devel/p5-Moose
 
 USE_LANGUAGES=	# empty

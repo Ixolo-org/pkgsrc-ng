@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2026/06/06 06:46:19 adam Exp $
+
+BLAKE2s (bandcamp_downloader-0.0.17.tar.gz) = 9ad57f952ec680e0acf01b296442d0f425aaaeb6168ed6efec8ac96bb08165af
+SHA512 (bandcamp_downloader-0.0.17.tar.gz) = fe10ed1b33d42e023f4476c89512e3b41b82efe808e915afea62e23ce826d62059abeda7ecfbefa5542ed8fa5fb7ef0fc11cfeac34ac5bf44426db56bb833418
+Size (bandcamp_downloader-0.0.17.tar.gz) = 18247 bytes

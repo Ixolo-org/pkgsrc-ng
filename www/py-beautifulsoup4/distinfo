@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2016/08/09 14:40:53 leot Exp $
+$NetBSD: distinfo,v 1.34 2026/06/11 11:08:43 adam Exp $
 
-SHA1 (beautifulsoup4-4.5.1.tar.gz) = 60f790e04bef71ca8143126839aba55b2e00b560
-RMD160 (beautifulsoup4-4.5.1.tar.gz) = 9f7d6d5d52f07a2edc8c3bb73e106043b0e0e4b0
-SHA512 (beautifulsoup4-4.5.1.tar.gz) = d560d7f743507084ec546708d29bb3764512f5b2c380004280dde813350bf48d1697fddce3bd3f95186407bf5142941d7adc7d0de8e7962eb5ca1278dbc7e93f
-Size (beautifulsoup4-4.5.1.tar.gz) = 158039 bytes
+BLAKE2s (beautifulsoup4-4.15.0.tar.gz) = e16277db05e97acb6dbe905e763caffe5b8cc66754f367d6aae892a9e3ea784c
+SHA512 (beautifulsoup4-4.15.0.tar.gz) = ccf07cac23ca52f50802b3d6271b42c1367022e2bc409b1be2924bbbd274cebce3b5afde1c1c4f253802b7a58f907cb60a29d347ae2765c33ce85bec9dcc473c
+Size (beautifulsoup4-4.15.0.tar.gz) = 632571 bytes

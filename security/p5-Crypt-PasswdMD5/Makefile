@@ -1,15 +1,14 @@
-# $NetBSD: Makefile,v 1.13 2016/06/08 19:24:20 wiz Exp $
+# $NetBSD: Makefile,v 1.26 2026/07/30 11:03:37 wen Exp $
 #
 
-DISTNAME=	Crypt-PasswdMD5-1.40
+DISTNAME=	Crypt-PasswdMD5-1.46
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	3
 CATEGORIES=	security perl5
-MASTER_SITES=	ftp://ftp.cpan.org/pub/CPAN/modules/by-module/Crypt/
+MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/R/RS/RSAVAGE/}
 EXTRACT_SUFX=	.tgz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	ftp://ftp.cpan.org/pub/CPAN/modules/by-module/Crypt/
+HOMEPAGE=	https://metacpan.org/release/Crypt-PasswdMD5
 COMMENT=	MD5-based crypt() function
 LICENSE=	${PERL5_LICENSE}
 

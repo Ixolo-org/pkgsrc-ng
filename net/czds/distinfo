@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2023/08/28 13:51:18 fcambus Exp $
+
+BLAKE2s (czds-1.2.14.tar.gz) = 2aea403eee6b03620f65e61e7ebc10ab1b13df470b8313ac18edef37e2673554
+SHA512 (czds-1.2.14.tar.gz) = 18bf408bf23b809d24e30287de17bb58d3c47a7efa2a81d7a7c3516acc717b38df7ebdc122cff91921de6dc9262f3e06e10c89e74d7a52ee7f992455d046c55c
+Size (czds-1.2.14.tar.gz) = 35081 bytes

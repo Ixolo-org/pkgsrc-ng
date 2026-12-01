@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.9 2026/09/03 08:51:12 adam Exp $
+
+BLAKE2s (tracerite-2.6.5.tar.gz) = f48fbdd0b8931a282289cc6f5313698b3b442193a25dae2c6cd976b5abcb6e73
+SHA512 (tracerite-2.6.5.tar.gz) = c2b4ebc614dd198e97082fb189edee40000009f6f2464176973c50ef5f05f803d0ee9edbd5d5ff17fa817cff5d24f234449d9dbf5fbb2e48191c62d9dabe4a05
+Size (tracerite-2.6.5.tar.gz) = 105982 bytes

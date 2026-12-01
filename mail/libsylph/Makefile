@@ -1,8 +1,8 @@
-# $NetBSD: Makefile,v 1.16 2016/03/05 11:27:50 jperkin Exp $
+# $NetBSD: Makefile,v 1.22 2026/09/02 19:03:18 wiz Exp $
 #
 
 DISTNAME=	libsylph-1.1.0
-PKGREVISION=	4
+PKGREVISION=	10
 CATEGORIES=	mail
 MASTER_SITES=	http://sylpheed.sraoss.jp/sylpheed/libsylph/
 EXTRACT_SUFX=	.tar.bz2

@@ -1,11 +1,9 @@
-# $NetBSD: Makefile,v 1.43 2016/07/09 06:38:43 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.62 2025/07/02 05:37:00 markd Exp $
 
-PKGREVISION=	3
 CATEGORIES=	net sysutils
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://sourceforge.net/projects/nagiosplug/
+HOMEPAGE=	https://sourceforge.net/projects/nagiosplug/
 COMMENT=	Nagios plugins
 LICENSE=	gnu-gpl-v2
 
@@ -13,28 +11,29 @@ PKG_DESTDIR_SUPPORT=	user-destdir
 
 .include "../../net/nagios-plugins/Makefile.common"
 
-.include "../../mk/bsd.prefs.mk"
-
 USE_TOOLS+=	msgfmt msgmerge intltool perl:run xgettext
 
 PKG_GROUPS+=	${NAGIOS_GROUP}
-BUILD_DEFS+=	${NAGIOS_GROUP}
 
-CONFIGURE_ARGS+= --without-pgsql --without-mysql \
-		--without-smbclient-command --without-snmpget-command \
-		--without-snmpgetnext-command --without-fping-command \
-		--without-apt-get-command
+CONFIGURE_ARGS+=	--without-apt-get-command
+CONFIGURE_ARGS+=	--without-fping-command
+CONFIGURE_ARGS+=	--without-mysql
+CONFIGURE_ARGS+=	--without-pgsql
+CONFIGURE_ARGS+=	--without-smbclient-command
+CONFIGURE_ARGS+=	--without-snmpget-command
+CONFIGURE_ARGS+=	--without-snmpgetnext-command
 
 SPECIAL_PERMS+=	${PREFIX}/libexec/nagios/check_icmp ${SETUID_ROOT_PERMS}
 SPECIAL_PERMS+=	${PREFIX}/libexec/nagios/check_dhcp ${SETUID_ROOT_PERMS}
 
-PLIST_VARS+=	linux sunos NetBSD
-.if ${OPSYS} == "Linux"
-PLIST.linux=	yes
-.elif ${OPSYS} == "SunOS"
-PLIST.sunos=	yes
-.elif ${OPSYS} == "NetBSD"
-PLIST.NetBSD=	yes
+PLIST_VARS+=	ide swap
+
+.if ${OPSYS} == "Linux" || ${OPSYS} == "NetBSD"
+PLIST.ide=	yes
+.endif
+
+.if ${OPSYS} != "Darwin"
+PLIST.swap=	yes
 .endif
 
 .if ${OPSYS} == "NetBSD"
@@ -44,12 +43,11 @@ SPECIAL_PERMS+=	${PREFIX}/libexec/nagios/check_ide_smart \
 
 # required to enable large file support on Solaris
 .if ${OPSYS} == "SunOS"
-CPPFLAGS_LFS!=		getconf LFS_CFLAGS
+CPPFLAGS_LFS_CMD=	getconf LFS_CFLAGS
+CPPFLAGS_LFS=		${CPPFLAGS_LFS_CMD:sh}
 MAKE_ENV+=		CPPFLAGS_LFS=${CPPFLAGS_LFS:Q}
 .endif
-LIBS.SunOS+=	-lm
-
-#DEPENDS+=	nagios-base-*:../../net/nagios-base
+LIBS.SunOS+=		-lm
 
 .if !exists(/usr/bin/ssh)
 DEPENDS+=	{ssh{,6}-[0-9]*,openssh-[0-9]*}:../../security/openssh
@@ -57,13 +55,30 @@ DEPENDS+=	{ssh{,6}-[0-9]*,openssh-[0-9]*}:../../security/openssh
 
 .if (!exists(/usr/bin/dig) && !exists(/usr/sbin/dig)) || \
     (!exists(/usr/bin/nslookup) && !exists(/usr/sbin/nslookup))
-DEPENDS+=	bind-[0-9]*:../../net/bind910
+DEPENDS+=	bind-[0-9]*:../../net/bind918
+.endif
+
+.if ${OPSYS} == "NetBSD"
+PING_CMD=	/sbin/ping -n -w %d -c %d %s
+# The configure logic can't deal with IPv4 ping accepting a timeout (-w option) but IPv6 ping lacking it.
+# So stuff the timeout into the -p (pad) option of ping6.
+PING6_CMD=	/sbin/ping6 -n -p %d -c %d %s
+.else
+PING_CMD=	# empty
+PING6_CMD=	# empty
+.endif
+
+.if !empty(PING_CMD)
+CONFIGURE_ARGS+=	--with-ping-command="${PING_CMD}"
+.endif
+.if !empty(PING6_CMD)
+CONFIGURE_ARGS+=	--with-ping6-command="${PING6_CMD}"
 .endif
 
 post-install:
 	${CHMOD} -x ${DESTDIR}${PREFIX}/libexec/nagios/utils.pm
 
 .include "../../mk/pthread.buildlink3.mk"
-.include "../../security/openssl/buildlink3.mk"
 .include "../../devel/gettext-lib/buildlink3.mk"
+.include "../../security/openssl/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

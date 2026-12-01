@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/04 03:28:48 agc Exp $
+$NetBSD: distinfo,v 1.10 2026/04/19 07:57:37 wiz Exp $
 
-SHA1 (listres-1.0.3.tar.bz2) = ff226b0e565c337ac1ae60027487131920b8d86b
-RMD160 (listres-1.0.3.tar.bz2) = ad3f68fe4dc7291e3d293770c8ffa87f535a9718
-SHA512 (listres-1.0.3.tar.bz2) = 999156e9fcf1636fd4a398dc3940749eeab3b514141b9dc5125bbbb4c611c0fca9d4afa7e3b127bd9e7d3e3f94b942ef3be6aa79636eaf89bef75353c8203c22
-Size (listres-1.0.3.tar.bz2) = 115429 bytes
+BLAKE2s (listres-1.0.7.tar.xz) = bb209f18b7e41a6ce5965f75b58daa7ee628300792e0966dc49781aedf636243
+SHA512 (listres-1.0.7.tar.xz) = 2e3eb837eb2901134263b3341b54a525a854144c31a793bad4aefcec02db549ea9f1135c32914ed8ec0f3136be7913f9259090f5a8f55f611be3c46c3b3c580e
+Size (listres-1.0.7.tar.xz) = 126084 bytes

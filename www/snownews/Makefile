@@ -1,37 +1,37 @@
-# $NetBSD: Makefile,v 1.50 2016/07/09 06:39:14 wiz Exp $
+# $NetBSD: Makefile,v 1.86 2026/05/14 16:42:24 ryoon Exp $
 
-DISTNAME=	snownews-1.5.12
-PKGREVISION=	12
+DISTNAME=	snownews-1.9
+PKGREVISION=	18
 CATEGORIES=	www
-MASTER_SITES=	http://kiza.kcore.de/software/snownews/download/
+#MASTER_SITES=	${MASTER_SITE_GITHUB:=msharov/}
+GITHUB_TAG=	v${PKGVERSION_NOREV}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://kiza.kcore.de/software/snownews/
+HOMEPAGE=	https://sourceforge.net/projects/snownews/
 COMMENT=	Small, curses based RSS feed reader
-LICENSE=	gnu-gpl-v2
+LICENSE=	gnu-gpl-v3
 
-DEPENDS+=		p5-XML-LibXML>=1.58:../../textproc/p5-XML-LibXML
+USE_TOOLS+=	gmake msgfmt pkg-config
+HAS_CONFIGURE=	yes
+FAKE_NCURSES=	yes
+USE_CURSES=	wide
 
-HAS_CONFIGURE=		yes
+# PATH_MAX not visible with strict C11
+FORCE_C_STD=	gnu11
+
+LDFLAGS+=		${BUILDLINK_LDADD.curses}
+LDFLAGS+=		${BUILDLINK_LDADD.gettext}
+CFLAGS.SunOS+=		-D_POSIX_PTHREAD_SEMANTICS
+
 USE_PKGLOCALEDIR=	yes
-USE_TOOLS+=		msgfmt perl
 
-.include "options.mk"
-
-REPLACE_PERL+=		configure opml2snow
-
-CONFIG_SHELL=		perl
 CONFIGURE_ARGS+=	--prefix=${PREFIX}
-MAKE_ENV+=		EXTRA_CFLAGS=${CFLAGS:Q}
+CONFIGURE_ARGS+=	--mandir=${PREFIX}/${PKGMANDIR}
+CONFIGURE_ARGS+=	--localedir=${PREFIX}/${PKGLOCALEDIR}/locale
 
-INCOMPAT_CURSES=	NetBSD-[0-4].*-*	#WA_BOLD, WA_REVERSE, KEY_RESIZE
-
-post-configure:
-	${ECHO} LOCALEPATH=${PREFIX}/${PKGLOCALEDIR}/locale >> ${WRKSRC}/platform_settings
-	${ECHO} MANPATH=${PREFIX}/${PKGMANDIR} >> ${WRKSRC}/platform_settings
-
-.include "../../converters/libiconv/buildlink3.mk"
 .include "../../devel/gettext-lib/buildlink3.mk"
 .include "../../security/openssl/buildlink3.mk"
 .include "../../textproc/libxml2/buildlink3.mk"
+.include "../../www/curl/buildlink3.mk"
+.include "../../mk/curses.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

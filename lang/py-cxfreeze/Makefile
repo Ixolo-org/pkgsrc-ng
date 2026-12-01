@@ -1,21 +1,21 @@
-# $NetBSD: Makefile,v 1.7 2016/08/28 15:48:32 wiz Exp $
+# $NetBSD: Makefile,v 1.20 2026/01/25 07:34:38 wiz Exp $
 
-VERS=			4.2.3
-DISTNAME=		cx_Freeze-${VERS}
-PKGNAME=		${PYPKGPREFIX}-cxfreeze-${VERS}
-CATEGORIES=		devel
-MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=cx-freeze/}
+DISTNAME=	cx_Freeze-6.13.1
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME:S/_F/f/}
+CATEGORIES=	lang python
+MASTER_SITES=	${MASTER_SITE_PYPI:=c/cx_Freeze/}
 
-MAINTAINER=		helgoman@users.sourceforge.net
-HOMEPAGE=		http://cx-freeze.sourceforge.net/
-COMMENT=		Freezing python scripts into executables
-LICENSE=		python-software-foundation
+MAINTAINER=	helgoman@users.sourceforge.net
+HOMEPAGE=	https://marcelotduarte.github.io/cx_Freeze/
+COMMENT=	Freezing python scripts into executables
+LICENSE=	python-software-foundation
 
-USE_LANGUAGES=      	c c++
+PLIST_SUBST+=	PYVERNODOT=${PYVERSSUFFIX:S/.//g}
 
-post-extract:
-	${MV} ${WRKSRC}/cxfreeze ${WRKSRC}/cxfreeze${PYVERSSUFFIX}
+post-install:
+	cd ${DESTDIR}${PREFIX}/bin && mv cxfreeze cxfreeze-${PYVERSSUFFIX} || ${TRUE}
+	cd ${DESTDIR}${PREFIX}/bin && mv cxfreeze-quickstart cxfreeze-quickstart-${PYVERSSUFFIX} || ${TRUE}
 
 .include "../../lang/python/application.mk"
-.include "../../lang/python/distutils.mk"
+.include "../../lang/python/egg.mk"
 .include "../../mk/bsd.pkg.mk"

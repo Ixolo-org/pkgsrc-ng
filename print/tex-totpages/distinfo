@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 01:02:53 agc Exp $
+$NetBSD: distinfo,v 1.4 2021/10/26 11:14:55 nia Exp $
 
-SHA1 (tex-totpages-15878/totpages.tar.xz) = 81d72ca8d946c2b54125e3fa474c492a8a8aace0
-RMD160 (tex-totpages-15878/totpages.tar.xz) = e12fd99461b4d1db3510edb2ffca3536ef9e254d
+BLAKE2s (tex-totpages-15878/totpages.tar.xz) = 2c685bda07005103220d73132e83ca26a44b98bc82461dc7b6bfb72dc1779366
 SHA512 (tex-totpages-15878/totpages.tar.xz) = a6986a29d45a9669168e05d7b3b478e31baeb01d5368b6e07d4f346e8d2e5a8661410b03cf8c9604605892d8e870a81b94b49e9da3076592899112d12ed2e6fe
 Size (tex-totpages-15878/totpages.tar.xz) = 3004 bytes

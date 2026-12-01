@@ -1,0 +1,7 @@
+$NetBSD: distinfo,v 1.22 2026/09/06 11:21:08 markd Exp $
+
+BLAKE2s (krita-6.0.3.tar.xz) = 775b3d80d77fcd9ccb0ccc2ce7dbb4ee306bbb3e8ec226a72380b8516934af5d
+SHA512 (krita-6.0.3.tar.xz) = 6c721d03c4d681854c216176556233bb4378e20a28d7a384055a68b08231efa7a483a32823abedaafec9578d4d480ecb777943be45a1abfeb011e917e9a9eb75
+Size (krita-6.0.3.tar.xz) = 206701316 bytes
+SHA1 (patch-cmake_modules_FindLibMyPaint.cmake) = 4d2273db42e4427f1ec2f4f2e1c86d976c0e24f3
+SHA1 (patch-plugins_dockers_CMakeLists.txt) = 67623184a85eea82727e67eb076cc7b7c772d348

@@ -1,17 +1,16 @@
-# $NetBSD: Makefile,v 1.32 2013/07/12 10:45:02 jperkin Exp $
+# $NetBSD: Makefile,v 1.37 2026/08/03 13:12:31 wiz Exp $
 
-DISTNAME=	pks-0.9.4
-PKGREVISION=	5
-CATEGORIES=	security www
-MASTER_SITES+=	http://www.mit.edu/people/marc/pks/ \
-	${MASTER_SITE_SOURCEFORGE:=pks/}
-PATCH_SITES=	http://www.mit.edu/people/marc/pks/
-PATCHFILES=	pks094-patch2 \
-		pks094-patch3
-PATCH_DIST_STRIP=	-p1
+DISTNAME=		pks-0.9.4
+PKGREVISION=		5
+CATEGORIES=		security www
+#MASTER_SITES+=		http://www.mit.edu/people/marc/pks/
+MASTER_SITES+=		${MASTER_SITE_SOURCEFORGE:=pks/}
+#PATCH_SITES=		http://www.mit.edu/people/marc/pks/
+PATCHFILES=		pks094-patch2 \
+			pks094-patch3
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.mit.edu/people/marc/pks/
+#HOMEPAGE=	http://www.mit.edu/people/marc/pks/
 COMMENT=	PGP Public Key Server
 LICENSE=	original-bsd
 
@@ -57,7 +56,7 @@ CONFIGURE_ARGS+=	--sysconfdir=${EGDIR:Q}
 
 SUBST_CLASSES+=		paths
 SUBST_MESSAGE.paths=	Fixing hardcoded paths.
-SUBST_STAGE.paths=	post-patch
+SUBST_STAGE.paths=	pre-configure
 SUBST_FILES.paths=	pks-commands.html
 SUBST_SED.paths=	-e "s|localhost|${PKS_SERVER}|g"
 

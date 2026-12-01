@@ -1,0 +1,14 @@
+$NetBSD: distinfo,v 1.9 2024/02/28 11:53:31 tsutsui Exp $
+
+BLAKE2s (unicode-emoji-15.1/ReadMe.txt) = b208bcac9183e8ac426463d52014974b4641448bbe5d012309d9ecfa89e65fbb
+SHA512 (unicode-emoji-15.1/ReadMe.txt) = e2add01f310c61adff877a9e38ab75663a908b79aa43a684952ebb8aec6bb4b738e61929a21d3fbfd9d033957271cbfc94cd3e8140d12118b93c7940fbc02b13
+Size (unicode-emoji-15.1/ReadMe.txt) = 578 bytes
+BLAKE2s (unicode-emoji-15.1/emoji-sequences.txt) = 303466323417d9fb7a8ad3d0d456032262dea8ac58d1c43acb9ac34e9b54e2e0
+SHA512 (unicode-emoji-15.1/emoji-sequences.txt) = 19cf9b366a76d472d35e3e5d2adcb70e962397bce60a65e7685e9b203310dab2b63ee45fae8691c06dc6fedfac4e5c3730f9aadde119e3a7f4560c9ff325fd8a
+Size (unicode-emoji-15.1/emoji-sequences.txt) = 191562 bytes
+BLAKE2s (unicode-emoji-15.1/emoji-test.txt) = 69db874467a64ec446f74a08d574d792389f36b2732ddad59d9c8f21ea49b504
+SHA512 (unicode-emoji-15.1/emoji-test.txt) = 1e267845f2cc72aed60455a60e7cb8774433e0a1d0a9be98de6169304047184c8a7d5919117dd085dccfc4a7b507cb8938a3a6e34fd6fd9216fda27f8c126e5e
+Size (unicode-emoji-15.1/emoji-test.txt) = 639405 bytes
+BLAKE2s (unicode-emoji-15.1/emoji-zwj-sequences.txt) = dd497c734163852c3d933d741db4666f33d90fe3182ad9c94fe7099e0074ee56
+SHA512 (unicode-emoji-15.1/emoji-zwj-sequences.txt) = b9be3543cb44b8b394be12f06b9d3a27aa7da134cc5060d51681e2759c2aa0ce2604edf9f8782f8d3606e9765f2703b35807a932d36914b24261e59a07fffed1
+Size (unicode-emoji-15.1/emoji-zwj-sequences.txt) = 251595 bytes

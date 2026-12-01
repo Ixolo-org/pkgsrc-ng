@@ -1,37 +1,39 @@
-# $NetBSD: options.mk,v 1.5 2016/02/01 12:45:38 jperkin Exp $
+# $NetBSD: options.mk,v 1.11 2026/03/05 06:55:33 taca Exp $
 
 PKG_OPTIONS_VAR=	PKG_OPTIONS.clamav
-PKG_SUPPORTED_OPTIONS=	milter clamav-experimental unit-test
+PKG_SUPPORTED_OPTIONS=	clamav-milter clamav-experimental clamav-unit-test
+
+PKG_OPTIONS_LEGACY_OPTS+=	unit-test:clamav-unit-test
+PKG_OPTIONS_LEGACY_OPTS+=	milter:clamav-milter
 
 .include "../../mk/bsd.options.mk"
 
 PLIST_VARS+=	milter
 
-.if !empty(PKG_OPTIONS:Mmilter)
+.if ${PKG_OPTIONS:Mclamav-milter}
 # force use of pkgsrc version of libmilter -- clamav uses the sendmail binary
 # to check API compatibility(!), so it must build with as new a version of
 # libmilter as pkgsrc is capable of providing
 USE_BUILTIN.libmilter=	no
 .  include "../../mail/libmilter/buildlink3.mk"
-CONFIGURE_ARGS+=	--enable-milter
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_MILTER=on
 PLIST.milter=		yes
+CONF_SAMPLES+=		clamav-milter.conf
 SMF_INSTANCES+=		clamav-milter
-.else
-CONFIGURE_ARGS+=	--disable-milter
-# XXX --disable-milter doesn't work as expected, so we need this
-CONFIGURE_ENV+=		ac_cv_header_libmilter_mfapi_h=no
+RCD_SCRIPTS+=		clamav-milter
 .endif
 
-.if !empty(PKG_OPTIONS:Mclamav-experimental)
-CONFIGURE_ARGS+=	--enable-experimental
+.if ${PKG_OPTIONS:Mclamav-experimental}
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_EXPERIMENTAL=on
 .endif
 
 # Enable unit test
-.if !empty(PKG_OPTIONS:Munit-test)
-CONFIGURE_ARGS+=		--enable-check
+.if ${PKG_OPTIONS:Mclamav-unit-test}
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_TESTS=on
 TEST_TARGET=			check
-# unit test's Makefile depends on gmake.
-USE_TOOLS+=			gmake
+.  if make(test)
+ALLOW_NETWORK_ACCESS=		yes
+.  endif
 BUILDLINK_DEPMETHOD.check=	build
 .  include "../../devel/check/buildlink3.mk"
 .endif

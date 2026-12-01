@@ -1,0 +1,25 @@
+$NetBSD: patch-alire.gpr,v 1.4 2026/06/06 06:20:24 dkazankov Exp $
+
+Add NetBSD support
+
+--- alire.gpr.orig	2026-05-25 15:21:25.000000000 +0300
++++ alire.gpr
+@@ -30,6 +30,8 @@
+    Src_Dirs := ("src/alire");
+ 
+    case Alire_Common.Host_Os is
++      when "netbsd" => Src_Dirs := Src_Dirs & ("src/alire/os_netbsd",
++                                                "src/alire/os_posix");
+       when "freebsd" => Src_Dirs := Src_Dirs & ("src/alire/os_freebsd",
+                                                 "src/alire/os_posix");
+       when "openbsd" => Src_Dirs := Src_Dirs & ("src/alire/os_openbsd",
+@@ -43,6 +45,9 @@
+ 
+    package Naming is
+       case Alire_Common.Host_OS is
++         when "netbsd" =>
++            for body ("Alire.Platforms.Current") use "alire-platforms-current__netbsd.adb";
++            for body ("Alire.Platforms.Folders") use "alire-platforms-folders__netbsd.adb";
+          when "freebsd" =>
+             for body ("Alire.Platforms.Current") use "alire-platforms-current__freebsd.adb";
+             for body ("Alire.Platforms.Folders") use "alire-platforms-folders__freebsd.adb";

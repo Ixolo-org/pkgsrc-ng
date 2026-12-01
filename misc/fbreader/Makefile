@@ -1,8 +1,8 @@
-# $NetBSD: Makefile,v 1.44 2016/09/18 16:49:53 wiedi Exp $
+# $NetBSD: Makefile,v 1.119 2026/09/02 19:03:26 wiz Exp $
 
 DISTNAME=	fbreader-sources-0.99.4
 PKGNAME=	${DISTNAME:S/-sources//}
-PKGREVISION=	9
+PKGREVISION=	81
 CATEGORIES=	misc
 MASTER_SITES=	http://www.fbreader.org/files/desktop/
 EXTRACT_SUFX=	.tgz
@@ -23,7 +23,7 @@ MAKE_ENV+=	TARGET_ARCH=desktop
 
 .include "../../mk/bsd.prefs.mk"
 
-.if ${OPSYS} == "SunOS" || ${OPSYS} == "NetBSD"
+.if ${OPSYS} == "SunOS"
 CPPFLAGS+=	-DDO_ICONV_CAST
 .endif
 

@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.4 2016/07/09 06:38:24 wiz Exp $
+# $NetBSD: Makefile,v 1.10 2022/06/28 11:34:09 wiz Exp $
 #
 
 DISTNAME=		asn1c-0.9.24
-PKGREVISION=		3
+PKGREVISION=		8
 CATEGORIES=		lang
 MASTER_SITES=		http://lionet.info/soft/
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://lionet.info/asn1c/
+HOMEPAGE=		https://lionet.info/asn1c/
 COMMENT=		Free, open source compiler of ASN.1 specifications into C source code
 LICENSE=		2-clause-bsd
 

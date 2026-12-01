@@ -1,9 +1,8 @@
-# $NetBSD: Makefile,v 1.4 2011/12/02 20:47:04 marino Exp $
-#
+# $NetBSD: Makefile,v 1.6 2025/01/31 13:16:50 wiz Exp $
 
 CLISP_MODULE=	syscalls
 
-PKGNAME=	clisp-$(CLISP_MODULE)-$(CLISP_VERSION)
+PKGNAME=	clisp-${CLISP_MODULE}-${CLISP_VERSION}
 PKGREVISION=	1
 CATEGORIES=	devel
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=clisp/}
@@ -13,6 +12,8 @@ HOMEPAGE=	http://clisp.cons.org/
 COMMENT=	CLISP, a Common Lisp implementation
 
 MAKE_JOBS_SAFE=	no
+
+BROKEN_ON_PLATFORM=	NetBSD-1[0-9].*-x86_64
 
 .include "../../lang/clisp/module.mk"
 

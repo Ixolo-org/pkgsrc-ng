@@ -1,7 +1,6 @@
-$NetBSD: distinfo,v 1.7 2015/11/04 03:29:09 agc Exp $
+$NetBSD: distinfo,v 1.12 2024/03/03 23:12:22 wiz Exp $
 
-SHA1 (xmessage-1.0.4.tar.bz2) = cc04934fa71167505a027fbe202b574deeac38d7
-RMD160 (xmessage-1.0.4.tar.bz2) = 8566f836a441101c691e0fa2590ff28781acaabf
-SHA512 (xmessage-1.0.4.tar.bz2) = a087fb09595bf0b188a4525b45e9b607acd063cceae36c69c78a48674fb7eca1c82d5c2d2770c7f4425b499e4c002bfc0e377935308c218a330a2b4994b94ebd
-Size (xmessage-1.0.4.tar.bz2) = 125011 bytes
+BLAKE2s (xmessage-1.0.7.tar.xz) = 81dc56702c16e8f165b1ce448f07bd16f035d42648406d16b9538550582539d8
+SHA512 (xmessage-1.0.7.tar.xz) = 0c44f7973f7ed8d7993aaeb457a8921301cb0de905e45d92bd99d49463223b54c704a28bef376fe6038b4aec7156be873a34294741c8537bb7a5a57e1f152cce
+Size (xmessage-1.0.7.tar.xz) = 128968 bytes
 SHA1 (patch-aa) = 8c4ddffa627634ecab7e149816e643e9d233729c

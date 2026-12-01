@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.36 2014/10/09 14:06:45 wiz Exp $
+# $NetBSD: Makefile,v 1.43 2025/01/27 16:09:13 wiz Exp $
 
 DISTNAME=	nam-src-1.15
 PKGNAME=	nam-1.15
-PKGREVISION=	5
+PKGREVISION=	9
 CATEGORIES=	net
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=nsnam/}
 
 MAINTAINER=	minskim@NetBSD.org
-HOMEPAGE=	http://www.isi.edu/nsnam/nam/
+HOMEPAGE=	https://www.isi.edu/nsnam/nam/
 COMMENT=	The UCB/LBNL Network Animator
 
 WRKSRC=		${WRKDIR}/${PKGNAME_NOREV}
@@ -24,11 +24,18 @@ CONFIGURE_ARGS+=	--with-tclcl=${BUILDLINK_PREFIX.tcl-tclcl}
 
 CONFIGURE_ENV+=		V_LIBS="`${CONFIG_SHELL} -c '. ${TCLCONFIG_SH}; . ${TKCONFIG_SH}; ${ECHO} $$TK_LIBS'`"
 
-MESSAGE_SUBST+=		HOMEPAGE=${HOMEPAGE}
+MAKE_FLAGS+=		CCOPT+=${CFLAGS:Q}\ -fpermissive
+
+SUBST_CLASSES+=		char
+SUBST_STAGE.char=	pre-configure
+SUBST_MESSAGE.char=	unsigned char needed for 8bit values
+SUBST_FILES.char=	bitmap/*.xbm
+SUBST_SED.char=		-e 's,char,u_char,'
 
 INSTALLATION_DIRS=	bin ${PKGMANDIR}/man1
 
-BUILDLINK_DEPMETHOD.libXt?=	build
+post-install:
+	${INSTALL_MAN} ${WRKSRC}/nam.1 ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1
 
 .include "../../devel/gettext-lib/buildlink3.mk"
 .include "../../devel/tcl-tclcl/buildlink3.mk"
@@ -36,10 +43,7 @@ BUILDLINK_DEPMETHOD.libXt?=	build
 .include "../../lang/tcl/buildlink3.mk"
 .include "../../lang/tcl-otcl/buildlink3.mk"
 .include "../../x11/libXmu/buildlink3.mk"
+BUILDLINK_DEPMETHOD.libXt?=	build
 .include "../../x11/libXt/buildlink3.mk"
 .include "../../x11/tk/buildlink3.mk"
-
-post-install:
-	${INSTALL_MAN} ${WRKSRC}/nam.1 ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1
-
 .include "../../mk/bsd.pkg.mk"

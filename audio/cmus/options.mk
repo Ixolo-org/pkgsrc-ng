@@ -1,13 +1,19 @@
-# $NetBSD: options.mk,v 1.15 2016/08/24 09:34:32 maya Exp $
+# $NetBSD: options.mk,v 1.26 2025/12/14 12:06:40 vins Exp $
 
 PKG_OPTIONS_VAR=		PKG_OPTIONS.cmus
-PKG_SUPPORTED_OPTIONS=		flac mad vorbis arts libao musepack faad wavpack pulseaudio
-PKG_SUPPORTED_OPTIONS+=		ffmpeg opus jack
+
+PKG_SUPPORTED_OPTIONS+=		alsa flac mad vorbis libao musepack faad
+PKG_SUPPORTED_OPTIONS+=		wavpack ffmpeg opus jack pulseaudio sndio
+
 PKG_OPTIONS_OPTIONAL_GROUPS=	mod
 PKG_OPTIONS_GROUP.mod=		modplug mikmod
-PKG_SUGGESTED_OPTIONS=		flac libao mad modplug vorbis
-PKG_OPTIONS_LEGACY_OPTS=	ao:libao
-PKG_OPTIONS_LEGACY_OPTS=	mpcdec:musepack
+
+PKG_SUGGESTED_OPTIONS+=		faad flac libao mad modplug opus vorbis
+PKG_SUGGESTED_OPTIONS+=		wavpack
+PKG_SUGGESTED_OPTIONS.Linux+=	alsa
+
+PKG_OPTIONS_LEGACY_OPTS+=	ao:libao
+PKG_OPTIONS_LEGACY_OPTS+=	mpcdec:musepack
 
 .include "../../mk/bsd.options.mk"
 
@@ -27,28 +33,20 @@ PLIST.libao=		yes
 CONFIGURE_ARGS+=	CONFIG_AO=n
 .endif
 
-# ARTS support
-#
-.if !empty(PKG_OPTIONS:Marts)
-.  include "../../audio/arts/buildlink3.mk"
-CONFIGURE_ARGS+=	CONFIG_ARTS=y
-PLIST.arts=		yes
-.else
-CONFIGURE_ARGS+=	CONFIG_ARTS=n
-.endif
-
 # ALSA support
 #
-# UNTESTED
-#.if !empty(PKG_OPTIONS:Malsa)
-#ONLY_FOR_PLATFORM=  Linux-*-* # Alsa is Linux only
-#CONFIGURE_ARGS+=	CONFIG_ALSA=y
-#.endif
+.if !empty(PKG_OPTIONS:Malsa)
+.  include "../../audio/alsa-lib/buildlink3.mk"
+CONFIGURE_ARGS+=	CONFIG_ALSA=y
+PLIST.alsa=		yes
+.else
+CONFIGURE_ARGS+=	CONFIG_ALSA=n
+.endif
 
 # PULSE support
 #
 .if !empty(PKG_OPTIONS:Mpulseaudio)
-. include "../../audio/pulseaudio/buildlink3.mk"
+.  include "../../audio/pulseaudio/buildlink3.mk"
 CONFIGURE_ARGS+=	CONFIG_PULSE=y
 PLIST.pulseaudio=		yes
 .else
@@ -59,10 +57,13 @@ CONFIGURE_ARGS+=	CONFIG_PULSE=n
 #
 .if !empty(PKG_OPTIONS:Mjack)
 .include "../../audio/jack/buildlink3.mk"
+.include "../../audio/libsamplerate/buildlink3.mk"
 CONFIGURE_ARGS+=	CONFIG_JACK=y
+CONFIGURE_ARGS+=	CONFIG_SAMPLERATE=y
 PLIST.jack=		yes
 .else
 CONFIGURE_ARGS+=	CONFIG_JACK=n
+CONFIGURE_ARGS+=	CONFIG_SAMPLERATE=n
 .endif
 
 ###
@@ -122,7 +123,7 @@ CONFIGURE_ARGS+=	CONFIG_WAVPACK=n
 # FFMPEG support
 #
 .if !empty(PKG_OPTIONS:Mffmpeg)
-.include "../../multimedia/ffmpeg1/buildlink3.mk"
+.include "../../multimedia/ffmpeg5/buildlink3.mk"
 CONFIGURE_ARGS+=	CONFIG_FFMPEG=y
 PLIST.ffmpeg=		yes
 .else
@@ -149,7 +150,7 @@ PLIST.modplug=		yes
 #
 .if !empty(PKG_OPTIONS:Mfaad)
 .include "../../audio/faad2/buildlink3.mk"
-.include "../../multimedia/libmp4v2/buildlink3.mk"
+.include "../../multimedia/mp4v2/buildlink3.mk"
 CONFIGURE_ARGS+=	CONFIG_AAC=y
 CONFIGURE_ARGS+=	CONFIG_MP4=y
 PLIST.faad=		yes
@@ -166,4 +167,14 @@ CONFIGURE_ARGS+=	CONFIG_OPUS=y
 PLIST.opus=		yes
 .else
 CONFIGURE_ARGS+=	CONFIG_OPUS=n
+.endif
+
+# SNDIO support
+#
+.if !empty(PKG_OPTIONS:Msndio)
+.include "../../audio/sndio/buildlink3.mk"
+CONFIGURE_ARGS+=	CONFIG_SNDIO=y
+PLIST.sndio=		yes
+.else
+CONFIGURE_ARGS+=	CONFIG_SNDIO=n
 .endif

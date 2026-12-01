@@ -1,30 +1,35 @@
-# $NetBSD: Makefile,v 1.125 2016/07/09 06:38:32 wiz Exp $
+# $NetBSD: Makefile,v 1.157 2026/07/16 19:04:10 wiz Exp $
 
-DISTNAME=	Mail-SpamAssassin-3.4.1
-PKGNAME=	spamassassin-3.4.1
-PKGREVISION=	3
+VERSION=	4.0.2
+DISTNAME=	Mail-SpamAssassin-${VERSION}
+PKGNAME=	spamassassin-${VERSION}
+PKGREVISION=	2
 CATEGORIES=	mail perl5
 MASTER_SITES=	${MASTER_SITE_APACHE:=spamassassin/source/}
 DISTFILES=	${DISTNAME}${EXTRACT_SUFX}
 DISTFILES+=	${RULESARCHIVE}
-#DISTFILES+=	${RULESARCHIVEASC}
+DISTFILES+=	${RULESARCHIVEASC}
 #DISTFILES+=	${RULESARCHIVESHA}
 EXTRACT_ONLY=	${DISTNAME}${EXTRACT_SUFX}
 
-MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://spamassassin.apache.org/
+MAINTAINER=	gdt@NetBSD.org
+HOMEPAGE=	https://spamassassin.apache.org/
 COMMENT=	Mail filter to identify spam
 LICENSE=	apache-2.0
 
 .include "../../mk/bsd.prefs.mk"
 
-RULESARCHIVE=	Mail-SpamAssassin-rules-3.4.1.r1675274.tgz
-#RULESARCHIVEASC=${RULESARCHIVE}.asc
-#RULESARCHIVESHA=${RULESARCHIVE}.sha1
-FILES_SUBST+=	RULESARCHIVE=${RULESDIR}/${RULESARCHIVE}
-PLIST_SUBST+=   RULESARCHIVE=${RULESARCHIVE:Q}
-#PLIST_SUBST+=   RULESARCHIVEASC=${RULESARCHIVEASC:Q}
-#PLIST_SUBST+=   RULESARCHIVESHA=${RULESARCHIVESHA:Q}
+SMF_METHODS=	spamassassin
+
+# The RULESARCHIVE path is taken from the link on the Download page
+# reachable from $HOMEPAGE.
+RULESARCHIVE=		Mail-SpamAssassin-rules-4.0.0.r1905950.tgz
+RULESARCHIVEASC=	${RULESARCHIVE}.asc
+#RULESARCHIVESHA=	${RULESARCHIVE}.sha1
+FILES_SUBST+=		RULESARCHIVE=${RULESDIR}/${RULESARCHIVE}
+PLIST_SUBST+=		RULESARCHIVE=${RULESARCHIVE:Q}
+PLIST_SUBST+=		RULESARCHIVEASC=${RULESARCHIVEASC:Q}
+#PLIST_SUBST+=		RULESARCHIVESHA=${RULESARCHIVESHA:Q}
 
 #DEPENDS+=	{perl>=5.9.3,p5-Archive-Tar>=1.23}:../../archivers/p5-Archive-Tar
 #DEPENDS+=	{perl>=5,p5-DB_File-[0-9]*}:../../databases/p5-DB_File
@@ -32,10 +37,12 @@ DEPENDS+=	p5-Digest-SHA1-[0-9]*:../../security/p5-Digest-SHA1
 DEPENDS+=	p5-HTML-Parser>=3.43:../../www/p5-HTML-Parser
 #DEPENDS+=	{perl>=5.9.3,p5-IO-Compress-[0-9]*}:../../devel/p5-IO-Compress # Compress::Zlib>=0
 #DEPENDS+=	{perl>=5.9.3,p5-IO-Zlib>=1.04}:../../devel/p5-IO-Zlib
+DEPENDS+=	p5-Mail-DKIM>=0.40:../../mail/p5-Mail-DKIM
+#DEPENDS+=	p5-Mail-DMARC-PurePerl-[0-9]*:../../mail/p5-Mail-DMARC-PurePerl
 DEPENDS+=	p5-Mail-SPF-[0-9]*:../../mail/p5-Mail-SPF
 #DEPENDS+=	{p5-MIME-Base64>=2.11,perl>=5.8.0}:../../converters/p5-MIME-Base64
 DEPENDS+=	p5-NetAddr-IP>=4.007:../../net/p5-NetAddr-IP
-DEPENDS+=	p5-Net-DNS>=0.58:../../net/p5-Net-DNS
+DEPENDS+=	p5-Net-DNS>=1.01:../../net/p5-Net-DNS
 #DEPENDS+=	{perl>=5.7.3,p5-Time-HiRes-[0-9]*}:../../time/p5-Time-HiRes
 DEPENDS+=	p5-libwww-[0-9]*:../../www/p5-libwww
 DEPENDS+=	re2c>=0.13.6:../../devel/re2c
@@ -64,6 +71,10 @@ PERL5_PACKLIST=		auto/Mail/SpamAssassin/.packlist
 GNU_CONFIGURE=		YES
 CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR}
 CONFIGURE_DIRS=		spamc
+# Fix openssl detection. These methods are deprecated and removed, but
+# still the configure scripts looks for them.
+CONFIGURE_ENV+=		ac_cv_lib_ssl_SSL_CTX_free=yes
+CONFIGURE_ENV+=		ac_cv_lib_crypto_CRYPTO_lock=yes
 BUILD_DIRS=		.  # build at the top-level directory, not in "spamc"
 PERL5_CONFIGURE=	NO # we need the default "do-configure" target
 PERL5_CONFIGURE_DIRS=	${WRKSRC}
@@ -93,13 +104,13 @@ DOCDIR=			${PREFIX}/${DOC_SUBDIR}
 RULE_SUBDIR=		share/spamassassin
 RULESDIR=		${PREFIX}/${RULE_SUBDIR}
 
-PRE_FILES=		init.pre v310.pre v312.pre v320.pre v330.pre v340.pre
+PRE_FILES=		init.pre v310.pre v312.pre v320.pre v330.pre v340.pre v400.pre
 .for p in ${PRE_FILES}
 CONF_FILES+=		${EGDIR}/${p}  ${PKG_SYSCONFDIR}/${p}
 .endfor
 CONF_FILES+=		${EGDIR}/local.cf  ${PKG_SYSCONFDIR}/local.cf	\
 			${RULESDIR}/user_prefs.template			\
-		 	  ${PKG_SYSCONFDIR}/user_prefs.template
+			  ${PKG_SYSCONFDIR}/user_prefs.template
 
 SA_INSTALLDIRS=		${EG_SUBDIR} ${DOC_SUBDIR} ${DOC_SUBDIR}/ldap
 SA_INSTALLDIRS+=	${DOC_SUBDIR}/rules ${DOC_SUBDIR}/spamc
@@ -125,13 +136,13 @@ SUBST_MESSAGE.sa2=	Setting correct paths for pkgsrc (part 1)
 SUBST_STAGE.sa2=	pre-configure
 SUBST_FILES.sa2=	README spamd/spamd.raw
 SUBST_SED.sa2=		-e s!@@PREFIX@@!${PREFIX}!g
-SUBST_SED.sa2+=		-e s!@PKG_SYSCONFDIR@!${PKG_SYSCONFDIR}!g
-SUBST_SED.sa2+=		-e s!@VARBASE@!${VARBASE}!g
+SUBST_VARS.sa2=		PKG_SYSCONFDIR
+SUBST_VARS.sa2+=	VARBASE
 
 SUBST_CLASSES+=		sa3
 SUBST_MESSAGE.sa3=	Setting correct paths for pkgsrc (part 2)
 SUBST_STAGE.sa3=	pre-configure
-SUBST_FILES.sa3=	INSTALL UPGRADE USAGE ldap/README
+SUBST_FILES.sa3=	INSTALL USAGE ldap/README
 SUBST_FILES.sa3+=	spamc/README.qmail spamc/spamc.pod
 SUBST_FILES.sa3+=	lib/Mail/SpamAssassin/Conf.pm
 SUBST_FILES.sa3+=	lib/Mail/SpamAssassin/Plugin/Test.pm
@@ -144,12 +155,7 @@ SUBST_SED.sa3+=		-e s!/usr/lib!${PREFIX}/lib!g
 SUBST_SED.sa3+=		-e s!/etc/mail/spamassassin!${PKG_SYSCONFDIR}!g
 
 .if (${OPSYS} == "NetBSD") || (${OPSYS} == "DragonFly")
-#  the 'spamd' RCD_SCRIPT behaves differently if we run NetBSD 1.6 or later
-.  if (${OPSYS} == "NetBSD") && !empty(OS_VERSION:M1.[0-5]*)
-INTERPRETER_SUPPORT=	NO
-.  else
 INTERPRETER_SUPPORT=	YES
-.  endif
 .endif
 
 # These variables are substituted in netbsd-rc-script.sh.
@@ -166,7 +172,7 @@ SA_UPDATE_FETCH_CMD=	${TOOLS_PLATFORM.curl}
 SA_UPDATE_FETCH_PROG=	fetch
 SA_UPDATE_FETCH_CMD=	${TOOLS_PLATFORM.fetch}
 .else
-DEPENDS+=	wget-[0-9]*:../../net/wget
+DEPENDS+=		wget-[0-9]*:../../net/wget
 
 SA_UPDATE_FETCH_PROG=	wget
 SA_UPDATE_FETCH_CMD=	${PREFIX}/bin/wget
@@ -198,10 +204,10 @@ post-install:
 	${INSTALL_DATA} ${WRKSRC}/procmailrc.example ${DESTDIR}${EGDIR}
 	${INSTALL_DATA} ${WRKSRC}/rules/local.cf ${DESTDIR}${EGDIR}
 	${INSTALL_DATA} ${FILESDIR}/netbsd_lists.cf ${DESTDIR}${EGDIR}
-	${INSTALL_DATA} ${DISTDIR}/${DIST_SUBDIR}/${RULESARCHIVE} 	\
+	${INSTALL_DATA} ${DISTDIR}/${DIST_SUBDIR}/${RULESARCHIVE}	\
 		${DESTDIR}${RULESDIR}
-#	${INSTALL_DATA} ${DISTDIR}/${DIST_SUBDIR}/${RULESARCHIVEASC}	\
-#		${DESTDIR}${RULESDIR}
+	${INSTALL_DATA} ${DISTDIR}/${DIST_SUBDIR}/${RULESARCHIVEASC}	\
+		${DESTDIR}${RULESDIR}
 #	${INSTALL_DATA} ${DISTDIR}/${DIST_SUBDIR}/${RULESARCHIVESHA}	\
 #		${DESTDIR}${RULESDIR}
 

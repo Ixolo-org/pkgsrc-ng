@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2016/04/29 14:01:56 mef Exp $
+$NetBSD: distinfo,v 1.11 2025/09/21 02:48:06 wen Exp $
 
-SHA1 (Log-Report-Optional-1.02.tar.gz) = 9779df4992a1f941d7776bac3866847dd5bbef01
-RMD160 (Log-Report-Optional-1.02.tar.gz) = 44a727c052d56d66f802d6a8568a0fdb94b3ae5b
-SHA512 (Log-Report-Optional-1.02.tar.gz) = a548aed43658133b771573e86ced16ae37bfba89d47f8b69d2b53351ab84ed3c6c6e40bcd6c98a6258c87b9155eed00f0efd9451968837efc90646b6358f3f98
-Size (Log-Report-Optional-1.02.tar.gz) = 11126 bytes
+BLAKE2s (Log-Report-Optional-1.08.tar.gz) = d0f0eb7d3fe5655813136a716350004d04e712761f90f797f23600d8146e364b
+SHA512 (Log-Report-Optional-1.08.tar.gz) = fa27b95e9b3127cc9476d023fe4691a3e51854bae24590a02af6732c1062e9be707a051e4715d755ffa5af58b21934d4057601f38d4c9d571eed5c7804ba0ade
+Size (Log-Report-Optional-1.08.tar.gz) = 13755 bytes

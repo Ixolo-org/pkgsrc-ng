@@ -1,0 +1,12 @@
+$NetBSD: patch-doc_meson.build,v 1.4 2024/08/10 07:50:33 adam Exp $
+
+Also search for versioned sphinx-build.
+
+--- doc/meson.build.orig	2018-12-22 15:33:23.000000000 +0000
++++ doc/meson.build
+@@ -1,4 +1,4 @@
+-sphinx = find_program('sphinx-build', required: get_option('manpages'))
++sphinx = find_program('sphinx-build-@PYVERSSUFFIX@', 'sphinx-build', required: get_option('manpages'))
+ if sphinx.found()
+   custom_target('man pages',
+     command: [

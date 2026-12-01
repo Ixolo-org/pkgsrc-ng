@@ -1,22 +1,20 @@
-# $NetBSD: Makefile,v 1.10 2012/10/23 17:18:56 asau Exp $
-#
+# $NetBSD: Makefile,v 1.18 2024/08/02 11:33:19 roy Exp $
 
-DISTNAME=		parpd-1.5
+DISTNAME=		parpd-2.3.0
 CATEGORIES=		net
-MASTER_SITES=		ftp://roy.marples.name/pub/parpd/ \
-					http://roy.aydogan.net/parpd/
-EXTRACT_SUFX=		.tar.bz2
+MASTER_SITES=		${MASTER_SITE_GITHUB:=NetworkConfiguration/}
+GITHUB_PROJECT=		parpd
+GITHUB_RELEASE=		v${PKGVERSION_NOREV}
+EXTRACT_SUFX=		.tar.xz
 
 MAINTAINER=		roy@NetBSD.org
-HOMEPAGE=		http://roy.marples.name/projects/parpd/
+HOMEPAGE=		https://roy.marples.name/projects/parpd/
 COMMENT=		RFC1027 compliant Proxy ARP Daemon
 LICENSE=		modified-bsd
 
-USE_LANGUAGES=		c99
-
-EGDIR=			${PREFIX}/share/examples
-MAKE_ENV+=		MANDIR=${PREFIX}/${PKGMANDIR}/man
-INSTALL_MAKE_FLAGS+=	SYSCONFDIR=${EGDIR}
+USE_LANGUAGES=		c11
+HAS_CONFIGURE=		yes
+CONFIGURE_ARGS+=	--mandir=${PREFIX}/${PKGMANDIR}
 
 RCD_SCRIPTS+=		parpd
 

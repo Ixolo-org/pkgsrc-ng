@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.1 2015/09/25 10:01:36 wiedi Exp $
+# $NetBSD: Makefile,v 1.3 2023/07/07 11:46:49 jperkin Exp $
 
 .include "../../net/proftpd/Makefile.module"
 

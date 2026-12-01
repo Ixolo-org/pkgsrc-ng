@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2024/04/14 09:37:31 wiz Exp $
+
+BLAKE2s (riemann-c-client-2.2.0.tar.gz) = 6503b21198cf02b6c4a724169bbc47f7b25f00f6481b1f3b5a2af2b9762d4919
+SHA512 (riemann-c-client-2.2.0.tar.gz) = 2f9b68a62227a67400b0964a797d5b41e673b94e0cf2edf9825da0d2d6ecd9a14bc372520c3ba0be017d602de62f83ec0ba917865ee33056f7ab1228aa01aa24
+Size (riemann-c-client-2.2.0.tar.gz) = 68880 bytes

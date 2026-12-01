@@ -1,18 +1,30 @@
-# $NetBSD: Makefile,v 1.29 2016/03/05 11:28:52 jperkin Exp $
+# $NetBSD: Makefile,v 1.100 2026/09/06 11:02:57 markd Exp $
 
-DISTNAME=	kalgebra-${_KDE_VERSION}
-PKGREVISION=	3
+DISTNAME=	kalgebra-${KAPPSVER}
 CATEGORIES=	math
+
+HOMEPAGE=	https://kde.org/applications/education/kalgebra/
 COMMENT=	KDE graph calculator
+LICENSE=	gnu-lgpl-v2 AND gnu-gpl-v2 AND gnu-fdl-v1.2
 
-.include "../../meta-pkgs/kde4/Makefile.kde4"
+.include "../../meta-pkgs/kde/applications.mk"
 
-.include "../../meta-pkgs/kde4/kde4.mk"
+TOOL_DEPENDS+=	kf6-kdoctools>=6.18.0:../../devel/kf6-kdoctools
 
-.include "../../graphics/hicolor-icon-theme/buildlink3.mk"
+USE_TOOLS+=	msgmerge
+
+.include "../../devel/kf6-kcoreaddons/buildlink3.mk"
+.include "../../devel/kf6-ki18n/buildlink3.mk"
+.include "../../devel/kf6-kio/buildlink3.mk"
+.include "../../devel/ncurses/buildlink3.mk"
+.include "../../devel/readline/buildlink3.mk"
 .include "../../math/analitza/buildlink3.mk"
-.include "../../misc/libkdeedu/buildlink3.mk"
+.include "../../graphics/hicolor-icon-theme/buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
-.include "../../x11/kdelibs4/buildlink3.mk"
-
+.include "../../www/qt6-qtwebengine/buildlink3.mk"
+.include "../../x11/kf6-kconfigwidgets/buildlink3.mk"
+.include "../../x11/kf6-kwidgetsaddons/buildlink3.mk"
+.include "../../x11/kf6-kxmlgui/buildlink3.mk"
+.include "../../x11/plasma6-libplasma/buildlink3.mk"
+.include "../../x11/qt6-qtbase/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

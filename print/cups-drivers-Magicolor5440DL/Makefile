@@ -1,18 +1,19 @@
-# $NetBSD: Makefile,v 1.17 2016/03/05 11:29:16 jperkin Exp $
+# $NetBSD: Makefile,v 1.62 2026/09/02 19:04:07 wiz Exp $
 #
 
 DISTNAME=	5440DL_lin64bit_1_2_1
 PKGNAME=	cups-drivers-Magicolor5440DL-1.2.1
-PKGREVISION=	12
+PKGREVISION=	52
 CATEGORIES=	print
-MASTER_SITES=	http://printer.konicaminolta.net/drivers/linux/
+MASTER_SITES=	#
 EXTRACT_SUFX=	.zip
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://printer.konicaminolta.com/support/current_printers/mc5440dl_sup.htm
+#HOMEPAGE=	http://printer.konicaminolta.com/support/current_printers/mc5440dl_sup.htm
 COMMENT=	CUPS drivers for printer Konica Minolta Magicolor 5440DL
+LICENSE=	gnu-gpl-v2
 
-BUILD_DEPENDS+=	jbigkit>=1.6:../../graphics/jbigkit
+TOOL_DEPENDS+=	jbigkit>=1.6:../../graphics/jbigkit
 
 GHOSTSCRIPT_REQD=	8.0
 USE_TOOLS+=		gs:run
@@ -33,5 +34,5 @@ post-extract:
 
 .include "../../graphics/lcms/buildlink3.mk"
 .include "../../graphics/jbigkit/buildlink3.mk"
-.include "../../print/cups15/buildlink3.mk"
+.include "../../print/cups-base/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

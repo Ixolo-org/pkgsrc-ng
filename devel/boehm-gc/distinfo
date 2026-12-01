@@ -1,8 +1,5 @@
-$NetBSD: distinfo,v 1.56 2016/09/21 17:59:10 maya Exp $
+$NetBSD: distinfo,v 1.75 2026/06/09 18:10:58 wiz Exp $
 
-SHA1 (gc-7.6.0.tar.gz) = bae6b3754ff8d3845b5171346bf924e13be6c693
-RMD160 (gc-7.6.0.tar.gz) = f69b900fed7ae844d355cfccad90cd25214da98e
-SHA512 (gc-7.6.0.tar.gz) = 511e8c01287b1ee9dbec87f0573377de77038b7af053a3f33afed9b3ffa30e2402d6a9bb0ca4f4b81cd808209b47b5718d498cff3de6632a057fe03fad51fc43
-Size (gc-7.6.0.tar.gz) = 1111751 bytes
-SHA1 (patch-include_private_gc__priv.h) = d9fc570f2ef9d57afe92e63db1f9c5f48b1c0514
-SHA1 (patch-include_private_gcconfig.h) = 23621c34483899df0b3d3dd9f982a1d601c716a0
+BLAKE2s (gc-8.2.12.tar.gz) = 48b24756bff71d422d69729d6d4d8bc4c41aa4eda4dff99b2fe50b0a26d2575e
+SHA512 (gc-8.2.12.tar.gz) = af175b33f85b4ba9ea5d5fd4f62e96bfafb1582a5159b6c1798bac48893969f2988e95a05666635b6dee9761bdeedbd1d7212cad5fd272a3a07daf4ec2ea5cc4
+Size (gc-8.2.12.tar.gz) = 1231996 bytes

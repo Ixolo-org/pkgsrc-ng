@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2016/02/09 15:54:27 wiz Exp $
+$NetBSD: distinfo,v 1.12 2026/06/30 16:24:45 adam Exp $
 
-SHA1 (SDL2_mixer-2.0.1.tar.gz) = 6e75f68db5713f98be5971232e3f1fdbf0501153
-RMD160 (SDL2_mixer-2.0.1.tar.gz) = 1b7420e4320be401e5a27fad5b6dfa2c16778f03
-SHA512 (SDL2_mixer-2.0.1.tar.gz) = bdf2b4fc302f9c3b41d40bfdd5132081439e6021e915f191e478235b7b6565e7b4c43e1172d2055066ad505e2bc70876123c58f5a67218b207c829ee66a84b9d
-Size (SDL2_mixer-2.0.1.tar.gz) = 10213891 bytes
+BLAKE2s (SDL2_mixer-2.8.2.tar.gz) = b44e95b4beaa3357e7c8905095b60eeabd651d6604d171cbc943307d82ff89e0
+SHA512 (SDL2_mixer-2.8.2.tar.gz) = 9ea190a3e5a0dc3fc9c5a1d0b8aef4af7243559060c8c6d10b0da0defdafd8e78d584ad5ffc88d2e841cdf6886781f77e86b5c95abce6468ed877b372a57747b
+Size (SDL2_mixer-2.8.2.tar.gz) = 6000649 bytes

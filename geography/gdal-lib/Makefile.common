@@ -1,0 +1,29 @@
+# $NetBSD: Makefile.common,v 1.46 2026/08/18 11:37:36 gdt Exp $
+#
+# used by geography/gdal-lib/Makefile
+# used by geography/py-gdal/Makefile
+
+VERSION_BASE=	3.13.3
+#   beta1 unpacks to directory *with* beta1, and is placed in VERSION_BASE.
+PLIST_SUBST+=	VERSION_BASE=${VERSION_BASE}
+#VERSION_RC=	rc1
+#   rc1 unpacks to directory *without* rc1, and is placed in VERSION_RC.
+VERSION=	${VERSION_BASE}${VERSION_RC}
+DISTNAME=	gdal-${VERSION}
+EXTRACT_SUFX=	.tar.xz
+CATEGORIES=	geography
+MASTER_SITES=	https://download.osgeo.org/gdal/${VERSION_BASE}/
+
+MAINTAINER=	gdt@NetBSD.org
+#MAINTAINER+=	brook@nmsu.edu
+HOMEPAGE=	https://gdal.org/
+LICENSE=	mit
+
+WRKSRC=		${WRKDIR}/gdal-${VERSION_BASE}
+
+PLIST_SUBST+=	VERSION_BASE=${VERSION_BASE}
+
+PATCHDIR=	${.CURDIR}/../../geography/gdal-lib/patches
+DISTINFO_FILE=	${.CURDIR}/../../geography/gdal-lib/distinfo
+
+CHECK_PORTABILITY_SKIP+=	mkbindist.sh

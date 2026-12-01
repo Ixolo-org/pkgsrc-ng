@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.9 2016/03/15 16:54:33 taca Exp $
+$NetBSD: distinfo,v 1.16 2024/06/10 15:11:33 taca Exp $
 
-SHA1 (logging-2.1.0.gem) = 88f616d8e6df89a65bd3c17eed6cffb2f331cf18
-RMD160 (logging-2.1.0.gem) = 923a543285367bf0a662009676a7e82e58f85f6d
-SHA512 (logging-2.1.0.gem) = e8aad48ef24f8f70fad2aa4d78c25cb675b8c65ea883e14f6e2697af79111de38bced389d2f20d5699bc722274268ddac835c34f89884ea0aee86571a7ca1b55
-Size (logging-2.1.0.gem) = 83456 bytes
+BLAKE2s (logging-2.4.0.gem) = f0c115860b8ca0b6a163c3ce5de73cbc96eb8f411b6552533aa80d26ddb09aca
+SHA512 (logging-2.4.0.gem) = 96f3379a964f8610a402ad284170f9cd68652314055594203580164dcc5e5b34faccfa7e5503aeb8dfa1a7651bf6b7ae581b7d48a479f6581a22ee32e3c9336d
+Size (logging-2.4.0.gem) = 89088 bytes

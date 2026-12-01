@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 03:29:12 agc Exp $
+$NetBSD: distinfo,v 1.27 2026/08/12 08:52:36 adam Exp $
 
-SHA1 (pyobjc-framework-Automator-3.0.4.tar.gz) = 963849fd1669d475b34aa5989d505d1de6ae58bb
-RMD160 (pyobjc-framework-Automator-3.0.4.tar.gz) = dce6ae05f7ab9ec84be25aa21498c7343b4685c8
-SHA512 (pyobjc-framework-Automator-3.0.4.tar.gz) = 4e3a38f68dc812088081fbcc0dc1feba85d339e7e3b44c9f9f5b5f4276cd8d64bdf0f472bf86944497bf4dcdd1193dda663d59ba77108cf3b69e598cf5f8bfcb
-Size (pyobjc-framework-Automator-3.0.4.tar.gz) = 174160 bytes
+BLAKE2s (pyobjc_framework_automator-12.2.2.tar.gz) = 009294bf251210fc00fb122a9806c637254343b3c5f5dd644559cd67005a7e2d
+SHA512 (pyobjc_framework_automator-12.2.2.tar.gz) = afb098118a1ebb10a8868d06582642ed5f66878b490ded51dee9fefa97dc34ecc97e87774c880bf8b69ac3e7e8b407f2f7deb27c0aa566de19c4cd538cc3fe9c
+Size (pyobjc_framework_automator-12.2.2.tar.gz) = 189272 bytes

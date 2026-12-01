@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.138 2016/07/09 06:39:16 wiz Exp $
+# $NetBSD: Makefile,v 1.146 2026/01/12 19:31:21 rillig Exp $
 
 DISTNAME=		gtk+-1.2.10
-PKGREVISION=		16
+PKGREVISION=		21
 CATEGORIES=		x11
 MASTER_SITES=		${MASTER_SITE_GNOME:=sources/gtk+/1.2/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.gtk.org/
+HOMEPAGE=		https://www.gtk.org/
 COMMENT=		GIMP Toolkit v1 - libraries for building X11 user interfaces
 LICENSE=		gnu-lgpl-v2
 
@@ -21,10 +21,18 @@ PKGCONFIG_OVERRIDE+=	gtk+.pc.in
 INFO_FILES=		yes
 
 GNU_CONFIGURE=		yes
+GNU_CONFIGURE_ICONV=	no
 CONFIGURE_ARGS+=	--with-xinput=xfree \
 			--with-native-locale=yes \
 			--sysconfdir=${PREFIX}/share
 CONFIGURE_ENV+=		X_LDFLAGS=${X_LDFLAGS:Q}
+
+# Way too many hardcoded issues to patch
+.if ${PKGSRC_COMPILER:Mgcc}
+CFLAGS+=		-Wno-error=implicit-function-declaration
+CFLAGS+=		-Wno-error=implicit-int
+CFLAGS+=		-Wno-error=incompatible-pointer-types
+.endif
 
 MAKE_ENV+=		PKGLOCALEDIR=${PKGLOCALEDIR:Q}
 PLIST_SUBST+=		LOCALBASE=${LOCALBASE:Q}

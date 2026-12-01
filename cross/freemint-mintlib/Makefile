@@ -1,7 +1,8 @@
-# $NetBSD: Makefile,v 1.5 2015/11/25 12:49:12 jperkin Exp $
+# $NetBSD: Makefile,v 1.14 2026/08/03 13:12:24 wiz Exp $
 
 DISTNAME=		mintlib-CVS-20131219
 PKGNAME=		cross-freemint-${DISTNAME:S/CVS-//}
+PKGREVISION=		4
 CATEGORIES=		cross
 MASTER_SITES=		${MASTER_SITE_GNU:=gcc/gcc-4.6.4/}
 GCCNAME=		gcc-4.6.4
@@ -16,6 +17,7 @@ WRKSRC=		${WRKDIR}
 
 PATCH_SITES=	http://vincent.riviere.free.fr/soft/m68k-atari-mint/archives/
 PATCHFILES=	gcc-4.6.4-mint-20130415.patch.bz2
+PATCH_DIST_STRIP=	-p0
 
 # for http://gcc.gnu.org/bugzilla/attachment.cgi?id=15133 ,
 # use makeinfo from pkgsrc/devel/gtexinfo.
@@ -24,11 +26,15 @@ TOOLS_PLATFORM.makeinfo=
 
 TOOL_DEPENDS+=	cross-freemint-binutils-[0-9]*:../../cross/freemint-binutils
 
+CHECK_PORTABILITY_SKIP+=	gcc-*/contrib/* # not needed
+
 FREEMINT_PREFIX=	${PREFIX}/cross-freemint
 CONFIGURE_DIRS=		${GCCNAME}bin
 CONFIGURE_SCRIPT=	../${GCCNAME}/configure
 
 USE_TOOLS+=		bash:run gmake makeinfo bison flex
+USE_LANGUAGES=		c c++
+TOOLS_BROKEN+=		perl
 GNU_CONFIGURE=		yes
 
 GNU_CONFIGURE_PREFIX=	${FREEMINT_PREFIX}
@@ -48,6 +54,10 @@ MAKE_ENV+=		ARDIR=${FREEMINT_PREFIX}/bin
 MAKE_ENV+=		DESTDIR=${DESTDIR}
 MAKE_ENV+=		CONFIGURE_DIRS=${CONFIGURE_DIRS}
 INFO_FILES=		yes
+
+MKPIE_SUPPORTED=	no
+RELRO_SUPPORTED=	no
+PKGSRC_USE_STACK_CHECK=	no
 
 INSTALLATION_DIRS+=	bin
 

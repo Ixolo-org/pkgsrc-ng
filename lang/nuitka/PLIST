@@ -1,7 +1,7 @@
-@comment $NetBSD: PLIST,v 1.2 2014/01/29 07:50:28 wiz Exp $
+@comment $NetBSD: PLIST,v 1.4 2022/01/14 17:51:59 wiz Exp $
 bin/nuitka
 bin/nuitka-run
-${PYSITELIB}/${EGG_FILE}
+${PYSITELIB}/${EGG_INFODIR}
 ${PYSITELIB}/nuitka/Builtins.py
 ${PYSITELIB}/nuitka/Builtins.pyc
 ${PYSITELIB}/nuitka/Builtins.pyo

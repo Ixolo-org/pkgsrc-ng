@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2026/09/06 14:55:12 taca Exp $
+
+BLAKE2s (rb_sys-0.9.130.gem) = 746d70eca6ebdcbf3348458a1e8ca555d5af405a578f81d0afe6926084003099
+SHA512 (rb_sys-0.9.130.gem) = 32518074f1f9b6709820aa2f818ceceef9f8630d2962ec7b1e6896337ee15afd4d5713d88ba0f7d57a88a7c3fc4965b8c92cd20ab80dcdf7a910782f97a15ec1
+Size (rb_sys-0.9.130.gem) = 32768 bytes

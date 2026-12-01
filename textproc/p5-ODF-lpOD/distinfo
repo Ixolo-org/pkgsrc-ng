@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2026/02/18 07:15:26 wen Exp $
+
+BLAKE2s (ODF-lpOD-2.100.tar.gz) = 10ea950697df625eece48f513d579c04e2c6000fd5ad3e5af92042103da3a9ea
+SHA512 (ODF-lpOD-2.100.tar.gz) = 9c084e53f3a482834861ce3bf039fdcaeb3e0c784e26835e3b3e85b0f0b5acec64f3cf78367c8ff6a59564bdcdfe83c86efb2211d8740e1791cc6c34eefdc7be
+Size (ODF-lpOD-2.100.tar.gz) = 251847 bytes

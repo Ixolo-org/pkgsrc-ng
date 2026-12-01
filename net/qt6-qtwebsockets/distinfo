@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.25 2026/08/18 18:26:06 adam Exp $
+
+BLAKE2s (qtwebsockets-everywhere-src-6.11.2.tar.xz) = c9238c80c7a3c1410dcfcede2bdd441031653c6f247e533c18c1387a67cfa62a
+SHA512 (qtwebsockets-everywhere-src-6.11.2.tar.xz) = 2a65e5076759fe7cc0d9f66bc689a6644842f78388d08968f6e3890bd500c4ebead3e970c248e8d805ee6f69eae3e77fdb3386f678c509beebd784944192c31e
+Size (qtwebsockets-everywhere-src-6.11.2.tar.xz) = 452352 bytes

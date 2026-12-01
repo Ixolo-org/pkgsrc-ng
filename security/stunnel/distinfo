@@ -1,9 +1,8 @@
-$NetBSD: distinfo,v 1.51 2016/08/29 19:21:24 jym Exp $
+$NetBSD: distinfo,v 1.76 2026/04/29 13:40:47 sborrill Exp $
 
-SHA1 (stunnel-5.35.tar.gz) = 90cafc2208aa3acefb503856482e163e9af463c4
-RMD160 (stunnel-5.35.tar.gz) = 92f7c680e9de49740094a531c5b466aa5ac9d453
-SHA512 (stunnel-5.35.tar.gz) = cdec7ddafbfac4a1d420704baec72fedbd655871137ec8283c066203c0859019c6e11ce00647e5b471a019409e4eb5e9525166eddd7ddffa25055b95c0cacd9e
-Size (stunnel-5.35.tar.gz) = 645148 bytes
-SHA1 (patch-aa) = b247aca629197887fb720f7a02d9b73d60bb0d37
-SHA1 (patch-ac) = 91b09d39fb968ad76952acdff250150d3e372c36
-SHA1 (patch-stunnel.conf-sample.in) = 86d195963e5ad2db381ac89ae0fca13a7f641fa5
+BLAKE2s (stunnel-5.78.tar.gz) = e6ec03adcdbad043c7f3449a006d67674c20064b3d3e2021b590c050f0374078
+SHA512 (stunnel-5.78.tar.gz) = e88abb4a7f39a7ebc4f5d9b8979514659304dac443e192d6cf8675d87ebaa1249677505014de0c685147039437f5b556afc7aa96c70c1621bca3686107ea6b21
+Size (stunnel-5.78.tar.gz) = 929224 bytes
+SHA1 (patch-aa) = 80c2fef87fa42e46c7baa0b317e2639308f7387c
+SHA1 (patch-configure) = 92ac2abab05f7c9a3a074a10dd0d9206e7547a78
+SHA1 (patch-stunnel.conf-sample.in) = 9edaabd1bc15d3ff8524178f4a6aba4a7963b015

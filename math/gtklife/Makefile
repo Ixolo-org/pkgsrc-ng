@@ -1,19 +1,19 @@
-# $NetBSD: Makefile,v 1.35 2016/08/03 10:23:07 adam Exp $
+# $NetBSD: Makefile,v 1.62 2026/09/02 19:03:23 wiz Exp $
 
 DISTNAME=	gtklife-5.1
-PKGREVISION=	22
+PKGREVISION=	47
 CATEGORIES=	math
-MASTER_SITES=	http://ironphoenix.org/tril/gtklife/
+#MASTER_SITES=	http://ironphoenix.org/tril/gtklife/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ironphoenix.org/tril/gtklife/
+HOMEPAGE=	https://homeforaday.org/gtklife/
 COMMENT=	The game of life
 
-GNU_CONFIGURE=	yes
-CONFIGURE_ARGS+=--with-gtk2
-CONFIGURE_ARGS+=--with-docdir=${PREFIX}/share/doc/gtklife
-USE_TOOLS+=	gmake pkg-config
-LDFLAGS+=	-lX11	# direct link required by ld v2.22
+GNU_CONFIGURE=		yes
+CONFIGURE_ARGS+=	--with-gtk2
+CONFIGURE_ARGS+=	--with-docdir=${PREFIX}/share/doc/gtklife
+USE_TOOLS+=		gmake pkg-config
+LDFLAGS+=		-lX11	# direct link required by ld v2.22
 
 .include "../../x11/gtk2/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

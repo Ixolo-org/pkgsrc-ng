@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2023/10/14 16:09:33 tnn Exp $
+
+BLAKE2s (rkdeveloptool-1.32-46bb4c073624226c3f05b37b9ecc50bbcf543f5a.tar.gz) = 2e09ec70d4d39839f1857d4acb7d263a67d6fb7835dbafe22c5dc9095f666b41
+SHA512 (rkdeveloptool-1.32-46bb4c073624226c3f05b37b9ecc50bbcf543f5a.tar.gz) = dc8f141cc8aaf79f9f1b4749c73c22fdadc9881483cd243b3e5449a7b7f3eaec9b63f7684445b2aff8a5a607d77f8a76c7acd36348fce84e527a723b9b35fb45
+Size (rkdeveloptool-1.32-46bb4c073624226c3f05b37b9ecc50bbcf543f5a.tar.gz) = 58523 bytes

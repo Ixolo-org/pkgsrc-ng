@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2025/05/18 01:04:32 ryoon Exp $
+
+BLAKE2s (frozen-1.2.0.tar.gz) = 45d95a5587b2991fe469c55d160b3eb600a773c4531360c97decd8f495ba304d
+SHA512 (frozen-1.2.0.tar.gz) = 644b29f60458fc5193a3fb16a347c190f9694d1bdbc75202aafe8d43eb72ce0433bbeaeb692f8ca485000d68b451ddc0236a1880ebbd64477f73198043d046b3
+Size (frozen-1.2.0.tar.gz) = 187169 bytes

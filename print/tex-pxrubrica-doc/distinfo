@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2023/04/09 06:19:07 markd Exp $
+
+BLAKE2s (pxrubrica.doc.r66298.tar.xz) = 52a686d2b0ad70a3b01300d2238cedf96c199d04880a856f3eae286a29e2922a
+SHA512 (pxrubrica.doc.r66298.tar.xz) = e2a217a5029857d66882fb5a626e7846a2cd282b9cb2f5a65e6a61919bc7ce23a16294bfc27e9b189a8aee6bcc95cab24a94a6dca221f63d650f38c5e5fce28b
+Size (pxrubrica.doc.r66298.tar.xz) = 725496 bytes

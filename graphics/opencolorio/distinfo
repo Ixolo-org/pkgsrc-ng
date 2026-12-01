@@ -1,0 +1,10 @@
+$NetBSD: distinfo,v 1.18 2026/05/14 11:15:01 adam Exp $
+
+BLAKE2s (OpenColorIO-2.5.2.tar.gz) = 4485c3720fd068015013244a1031c4865a5843da9c235a7fcc30acec48a862e4
+SHA512 (OpenColorIO-2.5.2.tar.gz) = 99f222158a67ff8ba981f01a908915a9e08a76b1eb73c667ff38990b31dd9a4c1f5934e924daaff18eef2fc96dd10928b77be18c97489b1aff631409631122e3
+Size (OpenColorIO-2.5.2.tar.gz) = 14182890 bytes
+SHA1 (patch-share_cmake_modules_Findyaml-cpp.cmake) = 678bcf94b1443abc1fb6dda961a7def5aecfd6b9
+SHA1 (patch-share_cmake_utils_CheckSupportGL.cmake) = f259440166689f7fd8970a61456f111981083733
+SHA1 (patch-src_OpenColorIO_CMakeLists.txt) = 1d54608673f2cd04fd7382f7f513e4abb41ab65b
+SHA1 (patch-src_apputils_argparse.cpp) = 2c0948e891ad340a36f728070ac57b55691cece0
+SHA1 (patch-src_utils_NumberUtils.h) = 35cd321b9759144a16e8a376f83a119a6f7e4719

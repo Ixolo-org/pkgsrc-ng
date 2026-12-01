@@ -1,22 +1,10 @@
-$NetBSD: patch-ag,v 1.29 2016/06/19 23:05:17 joerg Exp $
+$NetBSD: patch-ag,v 1.31 2022/12/02 15:06:22 jperkin Exp $
 
-1. chunk:
-https://bugs.xine-project.org/show_bug.cgi?id=536
-3. chunk
-https://bugs.xine-project.org/show_bug.cgi?id=531
+Ensure lib contains symbols.
 
---- configure.ac.orig	2014-05-29 11:11:59.000000000 +0000
+--- configure.ac.orig	2022-03-06 16:31:23.000000000 +0000
 +++ configure.ac
-@@ -9,7 +9,7 @@ m4_esyscmd([./version.sh])
- 
- dnl Initialize autoconf, autoheader, and automake
- AC_INIT([xine-lib], XINE_VERSION_SPEC, [xine-bugs@lists.sourceforge.net])
--AM_INIT_AUTOMAKE
-+AM_INIT_AUTOMAKE([subdir-objects])
- AC_CONFIG_SRCDIR([src/xine-engine/xine.c])
- AC_CONFIG_MACRO_DIR([m4])
- AC_CONFIG_LIBOBJ_DIR([lib])
-@@ -466,7 +466,8 @@ AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[]],
+@@ -473,7 +473,8 @@ AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[]],
  CC_ATTRIBUTE_ALIGNED
  
  CC_ATTRIBUTE_VISIBILITY([protected],
@@ -26,11 +14,11 @@ https://bugs.xine-project.org/show_bug.cgi?id=531
                          [CC_ATTRIBUTE_VISIBILITY([default], [visibility_export="default"])])
  CC_ATTRIBUTE_VISIBILITY([internal])
  
-@@ -920,6 +921,7 @@ AC_CHECK_FUNCS([strncasecmp _strnicmp], 
+@@ -1187,6 +1188,7 @@ AC_CHECK_FUNCS([strncasecmp _strnicmp],
  
  AC_FUNC_FSEEKO
  
 +AC_LIBOBJ(dummy)
- AC_REPLACE_FUNCS([asprintf basename gettimeofday setenv strcasestr strndup strpbrk strsep strtok_r timegm unsetenv memmem])
+ AC_REPLACE_FUNCS([asprintf basename gettimeofday setenv strcasestr strlcat strlcpy strndup strpbrk strsep strtok_r swab timegm unsetenv memmem])
  
  AC_LIBSOURCE([hstrerror.c])

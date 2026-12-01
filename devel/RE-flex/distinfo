@@ -1,0 +1,11 @@
+$NetBSD: distinfo,v 1.9 2025/02/16 01:23:12 mef Exp $
+
+BLAKE2s (RE-flex-5.2.2.tar.gz) = f23c5b9c9c43bf0e8441c523a99e21473e9a54df80d0ad65d347e89e15a9a2dd
+SHA512 (RE-flex-5.2.2.tar.gz) = 26370777f6682776d546843a04039800d700122eb4112ba6742c416f69942d0c363e0f157fa1625b087a4c470160aad8e102a836dc8b4698ffc3ecd1b17c6bba
+Size (RE-flex-5.2.2.tar.gz) = 7296957 bytes
+SHA1 (patch-examples_Make) = 2e7a07f62cf80ef502cb76b8cdb980c7a2d0773b
+SHA1 (patch-include_reflex_convert.h) = ed9fbae2d615907a0b596ba5ee9080eb3129c9dc
+SHA1 (patch-include_reflex_pattern.h) = 3dee984028b48ecc7c34aa1e6b487bb4de89c079
+SHA1 (patch-lib_Makefile.in) = 470fe61aa837f3321e749096a00062b0a19da007
+SHA1 (patch-src_Makefile.in) = ac44cbb6e6c2913a982dfd0d2e7fb1e91f3d54f3
+SHA1 (patch-src_reflex.cpp) = 194f655b8f2fc15e8d09c66618c9981c5d70b6ce

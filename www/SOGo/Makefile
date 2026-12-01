@@ -1,21 +1,28 @@
-# $NetBSD: Makefile,v 1.30 2016/09/12 14:53:12 taca Exp $
-#
+# $NetBSD: Makefile,v 1.89 2026/05/14 16:42:18 ryoon Exp $
 
-DISTNAME=	SOGo-2.3.14
+DISTNAME=	SOGo-2.4.3
+PKGNAME=	${DISTNAME}
+PKGREVISION=	6
+#PKGREVISION=	1
 CATEGORIES=	www
-MASTER_SITES=	http://www.sogo.nu/files/downloads/SOGo/Sources/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=Alinto/}
+GITHUB_PROJECT=	sogo
+GITHUB_TAG=	refs/tags/${DISTNAME}
+DIST_SUBDIR=	${GITHUB_PROJECT}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.sogo.nu/
+HOMEPAGE=	https://www.sogo.nu/
 COMMENT=	Groupware server supporting CalDAV, CardDAV and GroupDAV
 LICENSE=	gnu-gpl-v2
 
 HAS_CONFIGURE=	yes
-USE_TOOLS+=     bash gmake zip:run
+USE_TOOLS+=	bash gmake zip:run
+
+WRKSRC=		${WRKDIR}/${GITHUB_PROJECT}-${DISTNAME}
 
 CONFIG_SHELL=	bash
-CONFIGURE_ARGS= --enable-debug --disable-strip
-MAKE_JOBS_SAFE=		no
+CONFIGURE_ARGS=	--enable-debug --disable-strip
+MAKE_JOBS_SAFE=	no
 
 SOGOUSER?=	sogo
 SOGOGROUP?=	sogo
@@ -24,18 +31,18 @@ SOGORUNDIR?=	${VARBASE}/sogo
 
 INSTALLATION_DIRS+=	share/examples/SOGo
 
-CONF_FILES+=	share/examples/SOGo/sogo-conf.sh \
-		${PKG_SYSCONFDIR}/sogo-conf.sh
-CONF_FILES+=	share/examples/SOGo/SOGo.conf \
-		${PKG_SYSCONFDIR}/SOGo.conf
-OWN_DIRS+=	${SOGOETCDIR}
-OWN_DIRS+=	${SOGORUNDIR}
+CONF_FILES+=		share/examples/SOGo/sogo-conf.sh \
+			${PKG_SYSCONFDIR}/sogo-conf.sh
+CONF_FILES+=		share/examples/SOGo/SOGo.conf \
+			${PKG_SYSCONFDIR}/SOGo.conf
+OWN_DIRS+=		${SOGOETCDIR}
+OWN_DIRS+=		${SOGORUNDIR}
 OWN_DIRS_PERMS+=	${SOGOETCDIR} ${SOGOUSER} ${SOGOGROUP} 0755
 OWN_DIRS_PERMS+=	${SOGORUNDIR} ${SOGOUSER} ${SOGOGROUP} 0755
-BUILD_DEFS+=	VARBASE
+BUILD_DEFS+=		VARBASE
 
-PKG_GROUPS+=	${SOGOGROUP}
-PKG_USERS+=	${SOGOUSER}:${SOGOGROUP}
+PKG_GROUPS+=		${SOGOGROUP}
+PKG_USERS+=		${SOGOUSER}:${SOGOGROUP}
 PKG_HOME.${SOGOUSER}=	${SOGOETCDIR}
 PKG_SHELL.${SOGOUSER}=	${SH}
 PKG_GECOS.${SOGOUSER}=	SOGo daemon user
@@ -77,7 +84,7 @@ post-install:
 
 .include "../../devel/gnustep-base/buildlink3.mk"
 .include "../../devel/gnustep-make/buildlink3.mk"
-.include "../../devel/SOPE/buildlink3.mk"
+.include "../../devel/SOPE5/buildlink3.mk"
 .include "../../devel/libmemcached/buildlink3.mk"
 .include "../../textproc/libxml2/buildlink3.mk"
 .include "../../www/curl/buildlink3.mk"

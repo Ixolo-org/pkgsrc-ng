@@ -1,6 +1,7 @@
-# $NetBSD: Makefile,v 1.3 2016/01/04 12:22:20 szptvlfn Exp $
+# $NetBSD: Makefile,v 1.15 2025/08/13 11:07:05 pho Exp $
 
-DISTNAME=	utf8-string-1.0.1.1
+DISTNAME=	utf8-string-1.0.2
+PKGREVISION=	11
 CATEGORIES=	devel
 
 MAINTAINER=	pho@cielonegro.org

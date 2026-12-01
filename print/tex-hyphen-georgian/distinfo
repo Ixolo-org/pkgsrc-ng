@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.3 2016/06/16 04:06:06 markd Exp $
+$NetBSD: distinfo,v 1.11 2026/03/26 08:07:43 markd Exp $
 
-SHA1 (tex-hyphen-georgian-40340/hyphen-georgian.tar.xz) = 9f7a24c20168e77b594dfcf4db0d813a7488c1e7
-RMD160 (tex-hyphen-georgian-40340/hyphen-georgian.tar.xz) = ff8ef284337d46a19b8329aa71bf6fa67e050f75
-SHA512 (tex-hyphen-georgian-40340/hyphen-georgian.tar.xz) = c42e89db84e96a7dc43b01555d577a6e60453be72ebe23670ff87025051a8260d87c634b5dedd87c621a5960aee1681b7d44125ff8b596b3ab8e589e26ce999e
-Size (tex-hyphen-georgian-40340/hyphen-georgian.tar.xz) = 11208 bytes
+BLAKE2s (hyphen-georgian.r78069.tar.xz) = 2445ad20e0746540f8f451d8bb8be618f07d2f33a3c360388c8eee5eb4c9913b
+SHA512 (hyphen-georgian.r78069.tar.xz) = 7b56c77c6c9c9b8d68b58622358524915f0e96e8fedcf7646fa29d64e4966c94086f2321a5f61fc062fe42fdff3a7fd6b86e868cd5ea07af049286e956ad003b
+Size (hyphen-georgian.r78069.tar.xz) = 11040 bytes

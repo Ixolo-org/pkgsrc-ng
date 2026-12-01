@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.74 2013/03/25 00:34:49 mspo Exp $
+# $NetBSD: Makefile,v 1.82 2026/06/13 15:49:54 wiz Exp $
 
 PKGNAME=		vim-${VIM_VERSION}.${VIM_PATCHLEVEL}
 
@@ -8,14 +8,17 @@ COMMENT=		Vim editor (vi clone) without GUI
 
 DEPENDS+=		vim-share-${VIM_VERSION}.${VIM_PATCHLEVEL}{,nb*}:../../editors/vim-share
 
-CONFLICTS+=		vim-gtk-[0-9]* vim-gtk2-[0-9]* vim-motif-[0-9]*
-CONFLICTS+=		vim-xaw-[0-9]* vim-kde-[0-9]*
+CONFLICTS+=		vim-gtk2-[0-9]* vim-gtk3-[0-9]* vim-gtk4-[0-9]* vim-motif-[0-9]*
 
 CONFIGURE_ARGS+=	--enable-gui=no --without-x
 CONFIGURE_ARGS+=	--with-tlib=${BUILDLINK_LIBNAME.termcap}
 
+.if ${OPSYS} == "Cygwin"
+BUILD_TARGET=		vim.exe
+.else
 BUILD_TARGET=		vim
-INSTALL_TARGET=		installvimbin
+.endif
+INSTALL_TARGET=		installvimbin installvimdiff installtutorbin
 TEST_TARGET=		check
 
 post-install:

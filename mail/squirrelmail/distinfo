@@ -1,12 +1,9 @@
-$NetBSD: distinfo,v 1.65 2016/09/27 12:11:11 manu Exp $
+$NetBSD: distinfo,v 1.79 2025/04/16 15:02:23 taca Exp $
 
-SHA1 (squirrelmail-webmail-1.4.23pre14523.tar.bz2) = bce5a25233d65cb2260770c4513f284d52084383
-RMD160 (squirrelmail-webmail-1.4.23pre14523.tar.bz2) = 774395fe79ffc49d11df01c3e0ad054803e86a2d
-SHA512 (squirrelmail-webmail-1.4.23pre14523.tar.bz2) = 481958bc5e0a2ca1a22d49515d492ea5ba6ec16c5aa2d177d279f240b4ebfd4b13db0c0038014af56f9fcec3b00eefa33c59e830c281ef76694501142d98ea61
-Size (squirrelmail-webmail-1.4.23pre14523.tar.bz2) = 553216 bytes
+BLAKE2s (squirrelmail-webmail-1.4.23pre15037.tar.xz) = f7054499b50238e24345744c832314f93ffaefcf7e3ad0df57964e3272d29b7b
+SHA512 (squirrelmail-webmail-1.4.23pre15037.tar.xz) = 8a952160933f64dd8d8311a39365b8c761953894122bd24dbc3d8301feccc35687afeb04cad9f1df6e2b38bc79bdad5cb7edc11c3d9174cc31f99805207d741b
+Size (squirrelmail-webmail-1.4.23pre15037.tar.xz) = 522684 bytes
 SHA1 (patch-aa) = 4ba7ea0a85308816b9dc77c0af3c927359ed1275
 SHA1 (patch-ab) = 30bf68c730f20e817fbe81d18bc2a95899ee3fd0
-SHA1 (patch-ai) = 1c08904ecf074ff3ba7e6042becc0f0771388b9f
+SHA1 (patch-ai) = e1a23673bf19bbbd88b00fb6bab3d6d1c8c11575
 SHA1 (patch-ca) = d2e41316b8ecd97b49842eff548219e40e9b163a
-SHA1 (patch-plugins_administrator_defines.php) = d06f6a9efb6f096b96fa088f388037a7095357f7
-SHA1 (patch-plugins_gpg_gpg_decrypt_attach.php) = e8c845809cf9bb40758981a1a23be1ee0362cb4a

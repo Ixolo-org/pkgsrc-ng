@@ -1,18 +1,19 @@
-# $NetBSD: Makefile,v 1.13 2015/05/19 21:28:27 spz Exp $
+# $NetBSD: Makefile,v 1.16 2023/06/06 12:42:38 riastradh Exp $
 #
 
 DISTNAME=	roller-release-${ROLLER_VER}-standard
 PKGNAME=	apache-roller-${ROLLER_VER}
+PKGREVISION=	1
 WRKSRC=		${WRKDIR}/${DISTNAME:S/-standard//}
 CATEGORIES=	www
 MASTER_SITES=	${MASTER_SITE_APACHE:=roller/roller-5.1/v${ROLLER_VER}/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://roller.apache.org/
+HOMEPAGE=	https://roller.apache.org/
 LICENSE=	apache-2.0
 COMMENT=	Full-featured, multi-user and group-blog server
 
-BUILD_DEPENDS+=	fastjar-[0-9]*:../../archivers/fastjar
+TOOL_DEPENDS+=	fastjar-[0-9]*:../../archivers/fastjar
 
 USE_JAVA=	run
 USE_JAVA2=	1.5

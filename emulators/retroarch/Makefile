@@ -1,63 +1,126 @@
-# $NetBSD: Makefile,v 1.6 2015/04/25 14:20:47 tnn Exp $
+# $NetBSD: Makefile,v 1.85 2026/09/02 19:01:59 wiz Exp $
 
-DISTNAME=	retroarch-20150203
-PKGNAME=	retroarch-0.0.20150203
-PKGREVISION=	1
+PKGREVISION= 38
+.include "version.mk"
+
+PKGNAME=	retroarch-${RETROARCH_VERSION}
 CATEGORIES=	emulators
-MASTER_SITES=	http://ftp.NetBSD.org/pub/NetBSD/misc/jmcneill/retroarch/
-EXTRACT_SUFX=	.zip
+
+DIST_SUBDIR=	${PKGNAME_NOREV}
+DISTFILES=	retroarch.tar.gz
+DISTFILES+=	retroarch-assets.tar.gz
+
+# They are really inconsistent with publishing .tar.xz bundles...
+
+SITES.retroarch.tar.gz= \
+	-https://github.com/libretro/RetroArch/archive/v${RETROARCH_VERSION}.tar.gz
+
+SITES.retroarch-assets.tar.gz= \
+	-https://github.com/libretro/retroarch-assets/archive/ea38cbc592233095cbe9a1357932eac1ceb2a3cc.tar.gz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.libretro.com/
+HOMEPAGE=	https://www.retroarch.com/
 COMMENT=	Official reference frontend for the libretro API
 LICENSE=	gnu-gpl-v3
 
-WRKSRC=		${WRKDIR}/RetroArch-master
-HAS_CONFIGURE=	yes
-CONFIGURE_ARGS+=--global-config-dir=${PKG_SYSCONFDIR}
-CONFIGURE_ENV+= MAN_DIR=${PREFIX}/${PKGMANDIR}/man1/
-CONFIG_SHELL=	bash
+DEPENDS+=	libretro-core-info>=${RETROARCH_VERSION}:../../emulators/libretro-core-info
+
+WRKSRC=		${WRKDIR}/RetroArch-${RETROARCH_VERSION}
+
 USE_LANGUAGES=	c c++
-USE_TOOLS+=	bash pkg-config gmake
+USE_TOOLS+=	pkg-config gmake
 
-PYTHON_VERSIONS_INCOMPATIBLE=	27
-REPLACE_PYTHON=	tools/cg2glsl.py
+HAS_CONFIGURE=	yes
 
-EGDIR=		${PREFIX}/share/examples/retroarch
-CONF_FILES+=	${EGDIR}/retroarch.cfg ${PKG_SYSCONFDIR}/retroarch.cfg
+CONFIGURE_ARGS+=	--disable-builtinmbedtls
+CONFIGURE_ARGS+=	--disable-builtinminiupnpc
+CONFIGURE_ARGS+=	--disable-builtinzlib
+CONFIGURE_ARGS+=	--disable-builtinflac
+CONFIGURE_ARGS+=	--disable-discord
+CONFIGURE_ARGS+=	--disable-glslang
+CONFIGURE_ARGS+=	--disable-kms
+CONFIGURE_ARGS+=	--disable-libusb
+CONFIGURE_ARGS+=	--disable-opengl1
+CONFIGURE_ARGS+=	--disable-plain_drm
+CONFIGURE_ARGS+=	--disable-spirv_cross
+CONFIGURE_ARGS+=	--disable-systemd
+CONFIGURE_ARGS+=	--disable-udev
+CONFIGURE_ARGS+=	--disable-update_assets
+CONFIGURE_ARGS+=	--disable-update_cores
+CONFIGURE_ARGS+=	--disable-v4l2
+CONFIGURE_ARGS+=	--disable-vulkan
+CONFIGURE_ARGS+=	--disable-wayland
+CONFIGURE_ARGS+=	--disable-x11
 
-SUBST_CLASSES+=		qb
-SUBST_STAGE.qb=		pre-configure
-SUBST_MESSAGE.qb=	Fixing path to true(1) in configure scripts.
-SUBST_FILES.qb=		qb/qb.libs.sh
-SUBST_SED.qb+=		-e 's;/bin/true;${TRUE};'
+CONFIGURE_ARGS+=	--enable-sdl2
 
-SUBST_CLASSES+=		vc
-SUBST_STAGE.vc=		pre-configure
-SUBST_MESSAGE.vc=	Fixing path to VideoCore libraries.
-SUBST_FILES.vc=		qb/config.libs.sh
-SUBST_SED.vc+=		-e 's;/opt/vc;${PREFIX};g'
+# needed for loading cores, might as well fail early without it
+CONFIGURE_ARGS+=	--enable-dylib
 
-SUBST_CLASSES+=		cfg
-SUBST_STAGE.cfg=	pre-configure
-SUBST_MESSAGE.cfg=	Setting paths in sample config.
-SUBST_FILES.cfg=	retroarch.cfg
-SUBST_SED.cfg+=		-e 's;.*libretro_directory =.*;libretro_directory = "${PREFIX}/lib/libretro";'
+.include "../../mk/bsd.prefs.mk"
+
+.if ${MACHINE_ARCH} == "earmv6hf"
+CFLAGS+=		-mfpu=vfp -march=armv6 -marm
+# workaround for netbsd-10 toolchain issues
+CFLAGS+=		-fno-use-linker-plugin
+CONFIGURE_ARGS+=	--enable-floathard
+.endif
+
+.if ${MACHINE_ARCH} == "earmv7hf"
+CFLAGS+=		-mfpu=neon -march=armv7-a -marm
+# workaround for netbsd-10 toolchain issues
+CFLAGS+=		-fno-use-linker-plugin
+CONFIGURE_ARGS+=	--enable-floathard
+.endif
+
+.if ${MACHINE_ARCH} == "x86_64"
+CONFIGURE_ARGS+=	--enable-sse
+.endif
+
+# On exit (load a game first):
+# assertion "pthread__tsd_destructors[key] != NULL" failed:
+# file "/usr/src/lib/libpthread/pthread_tsd.c", line 287, function "pthread_key_delete"
+# [1]   Abort trap (core dumped) retroarch
+CONFIGURE_ARGS.NetBSD+=	--disable-thread_storage
+
+CONFIGURE_ENV+=	BIN_DIR=${PREFIX}/bin
+CONFIGURE_ENV+=	MAN_DIR=${PREFIX}/${PKGMANDIR}
+
+MAKE_FLAGS+=	GIT_VERSION="-pkgsrc"
+
+CFLAGS.NetBSD+=	-D_POSIX_MONOTONIC_CLOCK
+
+LDFLAGS.SunOS+=	-lsocket -lnsl
+
+SUBST_CLASSES+=		prefix
+SUBST_STAGE.prefix=	pre-configure
+SUBST_MESSAGE.prefix=	Fixing absolute paths.
+SUBST_FILES.prefix=	frontend/drivers/platform_unix.c
+SUBST_SED.prefix=	-e 's,"/usr/local,"${PREFIX},g'
+SUBST_VARS.prefix+=	PREFIX
+
+# Needed for certain cores, e.g. Dolphin, Reicast.
+NOT_PAX_MPROTECT_SAFE+=	bin/retroarch
+
+# Make this less slow...
+CHECK_WRKREF_SKIP+=		share/retroarch/assets/*/*/*/*
+CHECK_INTERPRETER_SKIP+=	share/retroarch/assets/*/*/*/*
+
+pre-configure:
+	${MKDIR} ${WRKSRC}/media/assets
+	${MV} ${WRKDIR}/retroarch-assets-*/* ${WRKSRC}/media/assets
 
 post-install:
-	${INSTALL_PROGRAM} ${WRKSRC}/tools/retroarch-joyconfig \
-	    ${DESTDIR}${PREFIX}/bin/retroarch-joyconfig
+	# deprecated stuff that isn't useful for pkgsrc
+	# (we never shipped cg shaders)
+	${RM} -f ${DESTDIR}${PREFIX}/bin/retroarch-cg2glsl
+	${RM} -f ${DESTDIR}${PREFIX}/${PKGMANDIR}/man6/retroarch-cg2glsl.6
 
 .include "options.mk"
-
-.include "../../lang/python/application.mk"
+.include "../../audio/flac/buildlink3.mk"
 .include "../../devel/zlib/buildlink3.mk"
-.include "../../textproc/libxml2/buildlink3.mk"
-.include "../../graphics/freetype2/buildlink3.mk"
-.include "../../x11/libX11/buildlink3.mk"
-.include "../../x11/libXext/buildlink3.mk"
-.include "../../x11/libXinerama/buildlink3.mk"
-.include "../../x11/libXv/buildlink3.mk"
-.include "../../x11/libXxf86vm/buildlink3.mk"
-#.include "../../x11/libxkbcommon/buildlink3.mk"
+.include "../../devel/SDL2/buildlink3.mk"
+.include "../../net/miniupnpc/buildlink3.mk"
+.include "../../mk/dlopen.buildlink3.mk"
+.include "../../mk/pthread.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

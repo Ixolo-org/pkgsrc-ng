@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2026/05/31 14:07:57 taca Exp $
+
+BLAKE2s (rchardet-1.10.2.gem) = 06ece3608e2cdc6ecce0fbbe705e7202413c82a8316e6c7dcd5d86c86616b93b
+SHA512 (rchardet-1.10.2.gem) = 8747f7e6f0c221bf031576636116a38dfbd56f813082610f4fde6157193a7004e70500dc530fc7731e33963c4ba915f6fee24b4512225bd5aba618725bed75f1
+Size (rchardet-1.10.2.gem) = 164864 bytes

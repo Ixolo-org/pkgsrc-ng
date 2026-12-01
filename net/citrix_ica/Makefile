@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.46 2015/06/19 15:30:27 jperkin Exp $
+# $NetBSD: Makefile,v 1.49 2025/11/28 07:32:17 wiz Exp $
 
 DISTNAME=	citrix_ica-10.6.115659
 PKGREVISION=	2
@@ -6,7 +6,7 @@ CATEGORIES=	net
 MASTER_SITES=	# empty
 
 MAINTAINER=	sborrill@NetBSD.org
-HOMEPAGE=	http://www.citrix.com/English/ss/downloads/results.asp?productID=186&c1=sot2755
+#HOMEPAGE=	http://www.citrix.com/English/ss/downloads/results.asp?productID=186&c1=sot2755
 COMMENT=	Citrix(R) ICA client for the Citrix(R) Presentation Server(TM)
 LICENSE=	citrix_ica-license
 
@@ -33,7 +33,7 @@ PATCH_ARCH=	${MACHINE_ARCH}
 DISTNAME=	en.linuxx86
 PKGNAME=	citrix_ica-10.6.115659
 PATCH_ARCH=	i386
-MASTER_SITES=	ftp://download2.citrix.com/FILES/en/products/Linux10/
+#MASTER_SITES=	ftp://download2.citrix.com/FILES/en/products/Linux10/
 .elif ${EMUL_PLATFORM} == "solaris-sparc"
 DISTNAME=	en.solaris
 PKGNAME=	citrix_ica-8.63.165401
@@ -58,10 +58,10 @@ USE_TOOLS+=	patch
 INSTALLATION_DIRS=	bin lib
 
 .if ${MASTER_SITES} == "manual"
-FETCH_MESSAGE=  "Please fetch ${DISTFILES} manually from"
-FETCH_MESSAGE+= "${HOMEPAGE}"
-FETCH_MESSAGE+= "and put into"
-FETCH_MESSAGE+= "${DISTDIR}/${PKGNAME_NOREV}"
+FETCH_MESSAGE=	"Please fetch ${DISTFILES} manually from"
+FETCH_MESSAGE+=	"${HOMEPAGE}"
+FETCH_MESSAGE+=	"and put into"
+FETCH_MESSAGE+=	"${DISTDIR}/${PKGNAME_NOREV}"
 .endif
 
 do-patch:

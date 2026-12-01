@@ -1,6 +1,10 @@
-$NetBSD: distinfo,v 1.2 2015/10/26 19:04:00 adam Exp $
+$NetBSD: distinfo,v 1.43 2026/05/25 06:18:14 adam Exp $
 
-SHA1 (qtlocation-opensource-src-5.5.1.tar.xz) = 700bf32e15c7d808e71bca7b908b08111e81eda4
-RMD160 (qtlocation-opensource-src-5.5.1.tar.xz) = 3792eedc159db6bf15eef706ee218f3cc5759a51
-SHA512 (qtlocation-opensource-src-5.5.1.tar.xz) = d7b1563fdfdb628e78f5a1cdd7c381221888370f96446d47eedb1bc4dbbffb512bc336940f0fc6b65501c2d8ff81eff153512ff231c74e760907122683172ba2
-Size (qtlocation-opensource-src-5.5.1.tar.xz) = 3108096 bytes
+BLAKE2s (qtlocation-everywhere-opensource-src-5.15.19.tar.xz) = 3bf50b9332e65de6bb1833cd4011943cba7f9d1206a0d2159ef0bb27638e430f
+SHA512 (qtlocation-everywhere-opensource-src-5.15.19.tar.xz) = f20dd7e00fc3150ec6ec0f09a545ec579a11a18cc9b3bcec63e3e40a93bed8d3c18b4080f41b9428c1b3066e12716bc6781f6acd5acb67f5c0f1cbcf89719cef
+Size (qtlocation-everywhere-opensource-src-5.15.19.tar.xz) = 6534156 bytes
+SHA1 (patch-src_3rdparty_mapbox-gl-native_deps_rapidjson_1.1.0_include_rapidjson_document.h) = a9383d626c823a16f0ea974aaec7fdfc5e8f9e46
+SHA1 (patch-src_3rdparty_mapbox-gl-native_include_mbgl_util_geometry.hpp) = 501cb3d4cc473b505c3917d7a969f07baeb303dc
+SHA1 (patch-src_3rdparty_mapbox-gl-native_include_mbgl_util_string.hpp) = 2ce7af6f41492693ef3c0f35a89f54580973d4d2
+SHA1 (patch-src_3rdparty_mapbox-gl-native_src_mbgl_gl_stencil__mode.hpp) = 5a4e2c9be884f1dd7f7d09cd565b1bbb3ac905d4
+SHA1 (patch-src_location_configure.json) = 75d7280e8ff3cbc8b03dc776e2c4da5cdeac183e

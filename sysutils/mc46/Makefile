@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.18 2016/07/09 06:39:01 wiz Exp $
+# $NetBSD: Makefile,v 1.32 2026/09/02 19:04:33 wiz Exp $
 
 DISTNAME=	mc-4.6.1
-PKGREVISION=	20
+PKGREVISION=	31
 CATEGORIES=	sysutils
-MASTER_SITES=	http://www.ibiblio.org/pub/Linux/utils/file/managers/mc/ \
-		${MASTER_SITE_SUNSITE:=utils/file/managers/mc/}
+MASTER_SITES=	http://www.ibiblio.org/pub/Linux/utils/file/managers/mc/
+MASTER_SITES+=	${MASTER_SITE_SUNSITE:=utils/file/managers/mc/}
 
 MAINTAINER=	pavel.arnost@clnet.cz
-HOMEPAGE=	http://www.ibiblio.org/mc/
+HOMEPAGE=	https://www.ibiblio.org/mc/
 COMMENT=	User-friendly file manager and visual shell (old 4.6 branch)
 
 USE_TOOLS+=		pkg-config unzip:run zip:run gmake
@@ -30,7 +30,7 @@ PLIST_SRC+=		${PKGDIR}/PLIST
 
 PKG_SYSCONFSUBDIR=	mc
 SUBST_CLASSES+=		conf
-SUBST_STAGE.conf=	post-patch
+SUBST_STAGE.conf=	pre-configure
 SUBST_FILES.conf=	vfs/extfs.c vfs/sfs.c
 SUBST_VARS.conf=	PKG_SYSCONFDIR
 

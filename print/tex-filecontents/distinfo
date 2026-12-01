@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 01:02:08 agc Exp $
+$NetBSD: distinfo,v 1.7 2023/04/08 10:15:07 markd Exp $
 
-SHA1 (tex-filecontents-24250/filecontents.tar.xz) = d294b559fe1c53ce8df29e0d1dffd0946023c7e5
-RMD160 (tex-filecontents-24250/filecontents.tar.xz) = bd5f9272a15ee0ad0fea147b70d1362f6c217af7
-SHA512 (tex-filecontents-24250/filecontents.tar.xz) = 154387a9b5b85faced0c1ada5cd19252d532fda0e45f50acf97f28d11d310f942839d4a90ba8d656132b784be61841c66cea84c0ffa0682f3b0671e7be320f3b
-Size (tex-filecontents-24250/filecontents.tar.xz) = 1736 bytes
+BLAKE2s (filecontents.r66740.tar.xz) = cf540db4d5de9b63fb9ee7bc6109d79161c51f692185e77d5c6f33c3d44977a0
+SHA512 (filecontents.r66740.tar.xz) = bc51c03ea84130753cf4c6a6e6efe39403bc48a47b4c40f177d3ae17808c63a346a2b361ef61b0e0421094b6b64e20a972c6bcad305228ce0991818a62344296
+Size (filecontents.r66740.tar.xz) = 2108 bytes

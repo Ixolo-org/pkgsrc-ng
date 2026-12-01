@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2016/01/31 05:56:03 mef Exp $
+$NetBSD: distinfo,v 1.11 2021/10/26 11:17:33 nia Exp $
 
-SHA1 (String-Random-0.29.tar.gz) = 37fb7151994b681a2244dbb73c3c12978ce0bdce
-RMD160 (String-Random-0.29.tar.gz) = 7744f048bc292a72667055f8e352462586868dac
-SHA512 (String-Random-0.29.tar.gz) = 0a939c874962d49d167ce91fe943fdb8dc1e7d506c086750600af9d5f8c40b2e679358f73554e51673a7663dfcf5439ef101096fca8c771e3de654a91c802525
-Size (String-Random-0.29.tar.gz) = 21246 bytes
+BLAKE2s (String-Random-0.32.tar.gz) = aec71538c73c6ab334b255d58889352f706803e5430faac802f84912a79e43c9
+SHA512 (String-Random-0.32.tar.gz) = 1dd0e7e45e03e155b7a0d8394fb3a04324f4827fe9431e9697d07c3a0f3941981e0b3de1e9f843a43936e5423146a3e6d4da075da04297525093ceffc3b1e659
+Size (String-Random-0.32.tar.gz) = 24585 bytes

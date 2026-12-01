@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.59 2016/03/05 11:27:47 jperkin Exp $
+# $NetBSD: buildlink3.mk,v 1.135 2026/09/02 19:02:29 wiz Exp $
 
 BUILDLINK_TREE+=	ImageMagick
 
@@ -6,25 +6,44 @@ BUILDLINK_TREE+=	ImageMagick
 IMAGEMAGICK_BUILDLINK3_MK:=
 
 BUILDLINK_API_DEPENDS.ImageMagick+=	ImageMagick>=5.5.7.11nb1
-BUILDLINK_ABI_DEPENDS.ImageMagick+=	ImageMagick>=6.9.1.7nb2
+BUILDLINK_ABI_DEPENDS.ImageMagick+=	ImageMagick>=7.1.2.21nb5
 BUILDLINK_PKGSRCDIR.ImageMagick?=	../../graphics/ImageMagick
+BUILDLINK_INCDIRS.ImageMagick+=		include/ImageMagick-7
 
 pkgbase := ImageMagick
 .include "../../mk/pkg-build-options.mk"
 
-.if !empty(PKG_BUILD_OPTIONS.ImageMagick:Mdjvu)
+.if ${PKG_BUILD_OPTIONS.ImageMagick:Mheif}
+.include "../../graphics/libheif/buildlink3.mk"
+.endif
+.if ${PKG_BUILD_OPTIONS.ImageMagick:Mdjvu}
 .include "../../graphics/djvulibre-lib/buildlink3.mk"
 .endif
-.if !empty(PKG_BUILD_OPTIONS.ImageMagick:Mjasper)
-.include "../../graphics/jasper/buildlink3.mk"
+.if ${PKG_BUILD_OPTIONS.ImageMagick:Mfontconfig}
+.include "../../fonts/fontconfig/buildlink3.mk"
 .endif
-.if !empty(PKG_BUILD_OPTIONS.ImageMagick:Mopenexr)
+.if ${PKG_BUILD_OPTIONS.ImageMagick:Mghostscript}
+.include "../../print/ghostscript/buildlink3.mk"
+.endif
+.if ${PKG_BUILD_OPTIONS.ImageMagick:Mjp2}
+.include "../../graphics/openjpeg/buildlink3.mk"
+.endif
+.if ${PKG_BUILD_OPTIONS.ImageMagick:Mliblqr}
+.include "../../graphics/liblqr/buildlink3.mk"
+.endif
+.if ${PKG_BUILD_OPTIONS.ImageMagick:Mopenexr}
 .include "../../graphics/openexr/buildlink3.mk"
 .endif
-.if !empty(PKG_BUILD_OPTIONS.ImageMagick:Mwmf)
+.if ${PKG_BUILD_OPTIONS.ImageMagick:Mraqm}
+.include "../../graphics/raqm/buildlink3.mk"
+.endif
+.if ${PKG_BUILD_OPTIONS.ImageMagick:Mtiff}
+.include "../../graphics/tiff/buildlink3.mk"
+.endif
+.if ${PKG_BUILD_OPTIONS.ImageMagick:Mwmf}
 .include "../../graphics/libwmf/buildlink3.mk"
 .endif
-.if !empty(PKG_BUILD_OPTIONS.ImageMagick:Mx11)
+.if ${PKG_BUILD_OPTIONS.ImageMagick:Mx11}
 .include "../../x11/libX11/buildlink3.mk"
 .include "../../x11/libXext/buildlink3.mk"
 .include "../../x11/libXt/buildlink3.mk"
@@ -33,14 +52,12 @@ pkgbase := ImageMagick
 .include "../../archivers/bzip2/buildlink3.mk"
 .include "../../archivers/xz/buildlink3.mk"
 .include "../../devel/libltdl/buildlink3.mk"
-.include "../../fonts/fontconfig/buildlink3.mk"
 .include "../../graphics/freetype2/buildlink3.mk"
+.include "../../mk/jpeg.buildlink3.mk"
 .include "../../graphics/lcms2/buildlink3.mk"
 .include "../../graphics/libwebp/buildlink3.mk"
 .include "../../graphics/png/buildlink3.mk"
-.include "../../graphics/tiff/buildlink3.mk"
 .include "../../math/fftw/buildlink3.mk"
-.include "../../print/ghostscript/buildlink3.mk"
 .include "../../textproc/libxml2/buildlink3.mk"
 .endif # IMAGEMAGICK_BUILDLINK3_MK
 

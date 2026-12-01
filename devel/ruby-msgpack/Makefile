@@ -1,10 +1,10 @@
-# $NetBSD: Makefile,v 1.13 2016/08/10 20:36:12 bsiegert Exp $
+# $NetBSD: Makefile,v 1.38 2026/09/13 15:48:10 taca Exp $
 
-DISTNAME=	msgpack-1.0.0
+DISTNAME=	msgpack-1.8.5
 CATEGORIES=	devel
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://msgpack.org/
+HOMEPAGE=	https://msgpack.org/
 COMMENT=	MessagePack implementation for Ruby
 LICENSE=	apache-2.0
 

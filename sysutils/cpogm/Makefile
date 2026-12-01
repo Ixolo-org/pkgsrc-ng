@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.15 2016/07/09 06:38:59 wiz Exp $
+# $NetBSD: Makefile,v 1.22 2023/12/19 17:22:31 zafer Exp $
 #
 
 DISTNAME=		cpogm-1.0
-PKGREVISION=		5
+PKGREVISION=		10
 CATEGORIES=		sysutils
-MASTER_SITES=		http://oss.gw.com/people/kim/
+MASTER_SITES=		https://software.kimmo.suominen.com/
 
-MAINTAINER=		kim@tac.nyc.ny.us
+MAINTAINER=		pkgsrc-users@NetBSD.org
 COMMENT=		Copy owner, group and mode of a file
 
 USE_TOOLS+=		perl:run

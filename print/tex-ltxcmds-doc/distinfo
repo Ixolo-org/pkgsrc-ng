@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2024/02/04 10:11:32 markd Exp $
+
+BLAKE2s (ltxcmds.doc.r69032.tar.xz) = 8305ac00a962dca7a7b094d1717bee4569589dda0c3b4900baf0afc122cc1433
+SHA512 (ltxcmds.doc.r69032.tar.xz) = 21be07f4f98531621f90b7ed23c06fa4b39fafa12a83c45784b83b5f9728817657b5c2ac2c09e4988ce0c6df0918a7c93d29d7ab89159cca5ce5fc9e0eb017dd
+Size (ltxcmds.doc.r69032.tar.xz) = 405944 bytes

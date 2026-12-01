@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 01:59:44 agc Exp $
+$NetBSD: distinfo,v 1.8 2024/01/07 12:57:50 wen Exp $
 
-SHA1 (Lingua-EN-Fathom-1.18.tar.gz) = 48a2c8e10054f3fcb6b9f23fe195f9c2fe66fe7d
-RMD160 (Lingua-EN-Fathom-1.18.tar.gz) = ab7949aa13fc9a9cf26265b57b94bbd8597672f6
-SHA512 (Lingua-EN-Fathom-1.18.tar.gz) = c8bed7cb0989b1c86ef0ccbad3fa1d7426232579bde9ab85bc5f2220d649851763fe4ef2b8162e02019ec67ca08b6cadbd5d9890a2e6abb8f54e26f531992139
-Size (Lingua-EN-Fathom-1.18.tar.gz) = 10317 bytes
+BLAKE2s (Lingua-EN-Fathom-1.27.tar.gz) = deed8d68c57fbdf87f18f1e52de6e3c2167791826832f7f875517fd11f611871
+SHA512 (Lingua-EN-Fathom-1.27.tar.gz) = d95197f1cad4cfbe86a7ad98d77fc15d18be66139908bce23cec2050b037d5e59f867608288ce0f82eaf0382735bac8947f76e13f5a9d9d98edbd1bc7060c56c
+Size (Lingua-EN-Fathom-1.27.tar.gz) = 11155 bytes

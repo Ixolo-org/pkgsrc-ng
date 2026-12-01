@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.11 2016/01/10 19:45:46 markd Exp $
+$NetBSD: distinfo,v 1.23 2026/09/06 11:02:53 markd Exp $
 
-SHA1 (kolourpaint-15.12.0.tar.xz) = 19ebaf38e09f5b3bd4d3b906fdf24fabf3f95a46
-RMD160 (kolourpaint-15.12.0.tar.xz) = 25fe6eb9fa07f2d5d3b8b6a8e98ccb7958648447
-SHA512 (kolourpaint-15.12.0.tar.xz) = 172c0f258a5c78e194a7090e972cafcb1e727a73697a470f5acf2b25c6743f795f15df2972399a014b0e2e5ee622916892d1460f16ef03c97db0b0ae7c1a705b
-Size (kolourpaint-15.12.0.tar.xz) = 1171552 bytes
+BLAKE2s (kolourpaint-26.08.0.tar.xz) = 576228d551c1f91cdfd61207db18a80a11804005cfef7a85fbaf5d32e79f15b7
+SHA512 (kolourpaint-26.08.0.tar.xz) = f87e55067de9eb0844489a5afc57f6b697d9d3f764b28047711327ce283b8131c576d6a345118df6a96a97c0cf9dea94a4526fd782f657cd8bb6b071f3dc2b33
+Size (kolourpaint-26.08.0.tar.xz) = 5319832 bytes

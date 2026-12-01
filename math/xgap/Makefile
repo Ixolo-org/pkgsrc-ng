@@ -1,27 +1,26 @@
-# $NetBSD: Makefile,v 1.23 2014/12/25 23:28:50 mef Exp $
-#
+# $NetBSD: Makefile,v 1.27 2025/05/26 14:52:12 wiz Exp $
 
-DISTNAME=	xgap4r16
-PKGNAME=	xgap-4.16
-PKGREVISION=	3
+DISTNAME=	xgap-4.32
+PKGREVISION=	1
 CATEGORIES=	math x11
-MASTER_SITES=	ftp://ftp-gap.dcs.st-and.ac.uk/pub/gap/gap4/share/
-EXTRACT_SUFX=	.zoo
+MASTER_SITES=	${MASTER_SITE_GITHUB:=gap-packages/}
+GITHUB_RELEASE=	v${PKGVERSION_NOREV}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.gap-system.org/Packages/xgap.html
+HOMEPAGE=	https://www.gap-system.org/Packages/xgap.html
 COMMENT=	GUI for GAP
 
-WRKSRC=		${WRKDIR}/${GAP_PKG_NAME}
+#WRKSRC=	${WRKDIR}/${GAP_PKG_NAME}
 GNU_CONFIGURE=	YES
 BUILD_TARGET=	default
 
-USE_TOOLS+=	pax
+USE_TOOLS+=	pax perl:run
 
-CONFIGURE_ENV+=	GAP_DIRECTORY=${GAP_DIRECTORY:Q}
+CONFIGURE_ARGS+=	--with-gaproot=${GAP_DIRECTORY:Q}
 
 GAP_PKG_NAME=	xgap
 
+REPLACE_PERL+=		doc/buildman.pe
 INSTALLATION_DIRS=	bin
 
 pre-configure:

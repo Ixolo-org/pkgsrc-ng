@@ -1,17 +1,18 @@
-# $NetBSD: Makefile,v 1.6 2015/03/15 20:13:23 hiramatsu Exp $
+# $NetBSD: Makefile,v 1.19 2025/11/04 11:54:51 adam Exp $
 
-DISTNAME=	webcolors-1.4
+DISTNAME=	webcolors-25.10.0
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
-CATEGORIES=	www
-MASTER_SITES=	http://bitbucket.org/ubernostrum/webcolors/downloads/ \
-		http://pypi.python.org/packages/source/w/webcolors/
+CATEGORIES=	www python
+MASTER_SITES=	${MASTER_SITE_PYPI:=w/webcolors/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.bitbucket.org/ubernostrum/webcolors/overview/
+HOMEPAGE=	https://github.com/ubernostrum/webcolors
 COMMENT=	Library for working with color specifications for HTML and CSS
 LICENSE=	modified-bsd
 
+TOOL_DEPENDS+=	${PYPKGPREFIX}-pdm_backend-[0-9]*:../../devel/py-pdm_backend
+
 USE_LANGUAGES=	# none
 
-.include "../../lang/python/distutils.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

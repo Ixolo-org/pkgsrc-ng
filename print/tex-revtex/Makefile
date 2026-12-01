@@ -1,10 +1,11 @@
-# $NetBSD: Makefile,v 1.2 2016/09/21 17:11:31 prlw1 Exp $
+# $NetBSD: Makefile,v 1.7 2023/06/11 07:44:00 markd Exp $
 
 DISTNAME=	revtex
-PKGNAME=	tex-${DISTNAME}-4.1r
-TEXLIVE_REV=	19652
+PKGNAME=	tex-${DISTNAME}-4.2f
+TEXLIVE_REV=	67271
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://ctan.org/pkg/revtex
 COMMENT=	Styles for various Physics Journals
 LICENSE=	lppl-1.3c
 

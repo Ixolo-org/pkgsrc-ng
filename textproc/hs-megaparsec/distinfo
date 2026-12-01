@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.9 2025/01/31 02:24:02 pho Exp $
+
+BLAKE2s (megaparsec-9.7.0.tar.gz) = 4d61870007c9853db2025bb2b9e5534a69b0964c4f3d80694a5547639c23af7e
+SHA512 (megaparsec-9.7.0.tar.gz) = 20fd0b670c0dc4cfa249a34c63e876794dbe25e6e7b688a14a966092658d8ed716d8f2b10763c86679fbc3fbff9cd2592f16cf753bc826be043351058a781abc
+Size (megaparsec-9.7.0.tar.gz) = 67078 bytes

@@ -1,17 +1,22 @@
-@comment $NetBSD: PLIST,v 1.7 2015/01/15 20:56:03 wiz Exp $
-${PLIST.spy}bin/pcsc-spy
+@comment $NetBSD: PLIST,v 1.18 2025/10/22 06:45:13 adam Exp $
+bin/pcsc-spy
 include/PCSC/debuglog.h
 include/PCSC/ifdhandler.h
 include/PCSC/pcsclite.h
 include/PCSC/reader.h
 include/PCSC/winscard.h
 include/PCSC/wintypes.h
-lib/libpcsclite.la
-${PLIST.spy}lib/libpcscspy.la
+lib/libpcsclite.so
+lib/libpcsclite.so.1
+lib/libpcsclite_real.so
+lib/libpcsclite_real.so.1
+lib/libpcscspy.so
+lib/libpcscspy.so.0
 lib/pkgconfig/libpcsclite.pc
-${PLIST.spy}man/man1/pcsc-spy.1
+man/man1/pcsc-spy.1
 man/man5/reader.conf.5
 man/man8/pcscd.8
 sbin/pcscd
-share/doc/pcsc-lite/README.DAEMON
-share/doc/pcsc-lite/README.polkit
+share/doc/pcsc-lite/setup_spy.sh
+share/metainfo/fr.apdu.pcsclite.metainfo.xml
+${PLIST.polkit}share/polkit-1/actions/org.debian.pcsc-lite.policy

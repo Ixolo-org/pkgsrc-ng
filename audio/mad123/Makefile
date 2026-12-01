@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.42 2016/04/20 12:10:28 nros Exp $
-#
+# $NetBSD: Makefile,v 1.80 2026/05/14 16:40:25 ryoon Exp $
 
 DISTNAME=	mad123-0.8.5
-PKGREVISION=	16
+PKGREVISION=	51
 CATEGORIES=	audio
-MASTER_SITES=	http://www.mctavish.co.uk/mad123/
+MASTER_SITES=	https://www.mctavish.co.uk/mad123/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.mctavish.co.uk/mad123/
+HOMEPAGE=	https://www.mctavish.co.uk/mad123/
 COMMENT=	Command-line MPEG audio player
 LICENSE=	gnu-gpl-v2
 
@@ -16,19 +15,13 @@ USE_TOOLS+=	nroff
 .include "../../mk/bsd.prefs.mk"
 
 PKG_OPTIONS_VAR=	PKG_OPTIONS.mad123
-PKG_SUPPORTED_OPTIONS=	arts oss sun
+PKG_SUPPORTED_OPTIONS=	oss sun
 PKG_SUGGESTED_OPTIONS+=	oss
 .if ${OPSYS} != "DragonFly" && ${OPSYS} != "Linux" && ${OPSYS} != "SunOS"
 PKG_SUGGESTED_OPTIONS+=	sun
 .endif
-PKG_SUGGESTED_OPTIONS.Linux+= arts
 
 .include "../../mk/bsd.options.mk"
-
-.if !empty(PKG_OPTIONS:Marts)
-MAKE_FLAGS+=	USE_ARTS=yes
-.include "../../audio/arts/buildlink3.mk"
-.endif
 
 .if !empty(PKG_OPTIONS:Moss)
 MAKE_FLAGS+=	USE_OSS=yes

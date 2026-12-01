@@ -1,0 +1,24 @@
+$NetBSD: patch-configure,v 1.8 2023/12/29 11:30:53 adam Exp $
+
+Fix include paths for py3c.
+
+--- configure.orig	2023-12-09 13:27:10.000000000 +0000
++++ configure
+@@ -24292,7 +24292,7 @@ $as_echo "$as_me: WARNING: py3c cannot b
+       fi
+ 
+       save_cppflags="$CPPFLAGS"
+-      CPPFLAGS="$CPPFLAGS $ac_cv_python_includes -I$py3c_prefix/include"
++      CPPFLAGS="$CPPFLAGS $ac_cv_python_includes -I$py3c_prefix"
+       for ac_header in py3c.h
+ do :
+   ac_fn_c_check_header_mongrel "$LINENO" "py3c.h" "ac_cv_header_py3c_h" "$ac_includes_default"
+@@ -24302,7 +24302,7 @@ if test "x$ac_cv_header_py3c_h" = xyes;
+ _ACEOF
+ 
+           py3c_found="yes"
+-          SVN_PY3C_INCLUDES="-I$py3c_prefix/include"
++          SVN_PY3C_INCLUDES="-I$py3c_prefix"
+ 
+ fi
+ 

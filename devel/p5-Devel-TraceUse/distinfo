@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.8 2016/04/10 02:33:52 mef Exp $
+$NetBSD: distinfo,v 1.13 2023/06/27 07:15:07 wen Exp $
 
-SHA1 (Devel-TraceUse-2.094.tar.gz) = 605828331d0f441168f487e3d1b825bbeffa62a2
-RMD160 (Devel-TraceUse-2.094.tar.gz) = 9a582f203687c8cd0b2dfa672801e56009c8f9a1
-SHA512 (Devel-TraceUse-2.094.tar.gz) = f218fd376ffc3c73f4a2faab4cedd5f2d2c6c7cb02b93f626fb2a1c2d0b91a7cd972853de97be1fe7448a9c5c477b4a4e4e811e31eef0069671e2b7264e80b39
-Size (Devel-TraceUse-2.094.tar.gz) = 23762 bytes
+BLAKE2s (Devel-TraceUse-2.097.tar.gz) = 52a002ec05511d2cdd4c3d4ad07f3c060428d29c552635f512f6fa6f3f788b8d
+SHA512 (Devel-TraceUse-2.097.tar.gz) = 75111b4c6f55475c473d9abe4d7d15e3a9f5913807934a10d0f393238d8895db30113187240c179cddb0cbb19c0daffac8e3f7acb073e060dc583b795d716e9b
+Size (Devel-TraceUse-2.097.tar.gz) = 25419 bytes

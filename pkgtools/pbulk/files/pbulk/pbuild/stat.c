@@ -1,4 +1,4 @@
-/* $NetBSD: stat.c,v 1.4 2015/12/07 16:52:39 joerg Exp $ */
+/* $NetBSD: stat.c,v 1.6 2020/08/04 02:35:09 tnn Exp $ */
 
 /*-
  * Copyright (c) 2007 Joerg Sonnenberger <joerg@NetBSD.org>.
@@ -59,7 +59,7 @@ stat_mode(const char *client_port)
 	int fd;
 
 	if ((fd = connect_sockaddr(client_port)) == -1)
-		err(1, "Could not creation connection to %s", client_port);
+		err(1, "Could not create connection to %s", client_port);
 
 	sent_bytes = write(fd, "S", 1);
 	if (sent_bytes == -1)
@@ -104,7 +104,7 @@ stat_mode(const char *client_port)
 	    (unsigned long)st.failed);
 	(void)printf("  Broken due to a broken dependency: %lu\n",
 	    (unsigned long)st.indirect_failed);
-	(void)printf("  Not build as explicitly marked broken: %lu\n",
+	(void)printf("  Not built as explicitly marked broken: %lu\n",
 	    (unsigned long)st.prefailed);
 	(void)printf("  Broken due to an explicitly broken dependency: %lu\n",
 	    (unsigned long)st.indirect_prefailed);

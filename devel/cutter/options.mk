@@ -1,13 +1,11 @@
-# $NetBSD: options.mk,v 1.4 2015/06/07 14:16:01 youri Exp $
-#
+# $NetBSD: options.mk,v 1.8 2024/06/28 08:36:17 adam Exp $
 
-PKG_OPTIONS_VAR=		PKG_OPTIONS.cutter
-PKG_SUPPORTED_OPTIONS=	goffice gstreamer gtk2 libsoup pdf
-PKG_SUGGESTED_OPTIONS=	#
+PKG_OPTIONS_VAR=	PKG_OPTIONS.cutter
+PKG_SUPPORTED_OPTIONS=	libsoup pdf
 
 .include "../../mk/bsd.options.mk"
 
-PLIST_VARS+=	goffice gst gtk pdf soup
+PLIST_VARS+=	pdf soup
 
 ###
 ### PDF support
@@ -17,42 +15,6 @@ PLIST_VARS+=	goffice gst gtk pdf soup
 PLIST.pdf=		yes
 .endif
 
-###
-### goffice support
-###
-.if !empty(PKG_OPTIONS:Mgoffice)
-.include "../../misc/goffice0.8/buildlink3.mk"
-CONFIGURE_ARGS+=	--enable-goffice
-PLIST.gtk=		yes
-PLIST.pdf=		yes
-.else
-CONFIGURE_ARGS+=	--disable-goffice
-.endif
-
-###
-### gstreamer support
-###
-.if !empty(PKG_OPTIONS:Mgstreamer)
-.include "../../multimedia/gstreamer1/buildlink3.mk"
-CONFIGURE_ARGS+=	--enable-gstreamer
-PLIST.gst=		yes
-.else
-CONFIGURE_ARGS+=	--disable-gstreamer
-.endif
-
-###
-### gtk2 support
-###
-.if !empty(PKG_OPTIONS:Mgtk2)
-.include "../../x11/gtk2/buildlink3.mk"
-CONFIGURE_ARGS+=	--enable-gtktest
-PLIST.gtk=		yes
-PLIST.pdf=		yes
-.else
-CONFIGURE_ARGS+=	--disable-gtktest
-.endif
-
-###
 ###
 ### libsoup support
 ###

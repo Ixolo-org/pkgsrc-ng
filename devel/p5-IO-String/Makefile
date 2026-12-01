@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.27 2016/06/08 19:23:04 wiz Exp $
+# $NetBSD: Makefile,v 1.38 2026/07/16 19:02:38 wiz Exp $
 #
 
 DISTNAME=	IO-String-1.08
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	8
+PKGREVISION=	18
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=IO/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/IO-String/
+HOMEPAGE=	https://metacpan.org/release/IO-String
 COMMENT=	Perl module for I/O on in-core objects like strings and arrays
 LICENSE=	${PERL5_LICENSE}
 

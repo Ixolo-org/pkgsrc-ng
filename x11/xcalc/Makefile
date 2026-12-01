@@ -1,21 +1,18 @@
-# $NetBSD: Makefile,v 1.11 2015/01/20 09:23:09 wiz Exp $
+# $NetBSD: Makefile,v 1.20 2026/02/12 07:37:32 wiz Exp $
 
-DISTNAME=		xcalc-1.0.6
+DISTNAME=		xcalc-1.1.3
 CATEGORIES=		x11
 MASTER_SITES=		${MASTER_SITE_XORG:=app/}
-EXTRACT_SUFX=		.tar.bz2
+EXTRACT_SUFX=		.tar.xz
 
-MAINTAINER=		joerg@NetBSD.org
-HOMEPAGE=		http://xorg.freedesktop.org/
+MAINTAINER=		pkgsrc-users@NetBSD.org
+HOMEPAGE=		https://xorg.freedesktop.org/
 COMMENT=		Scientific calculator for X
 LICENSE=		mit
 
-GNU_CONFIGURE=		yes
 USE_TOOLS+=		pkg-config
+MESON_ARGS+=		-Dappdefaultdir=${PREFIX}/lib/X11/app-defaults
 
-CONFIGURE_ENV+=		APP_MAN_SUFFIX=1
-
-MAKE_FLAGS+=		appdefaultdir=${PREFIX}/lib/X11/app-defaults
-
+.include "../../devel/meson/build.mk"
 .include "../../x11/libXaw/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

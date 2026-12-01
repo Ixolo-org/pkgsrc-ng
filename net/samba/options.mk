@@ -1,4 +1,4 @@
-# $NetBSD: options.mk,v 1.36 2016/03/18 12:28:21 jperkin Exp $
+# $NetBSD: options.mk,v 1.41 2025/07/04 22:45:54 christos Exp $
 
 # Recommended package options for various setups:
 #
@@ -13,7 +13,7 @@ PKG_SUGGESTED_OPTIONS=	ldap pam winbind
 
 .include "../../mk/bsd.fast.prefs.mk"
 
-SAMBA_ACL_OPSYS=	AIX Darwin FreeBSD HPUX IRIX Linux OSF1 SunOS
+SAMBA_ACL_OPSYS=	AIX Darwin FreeBSD HPUX IRIX Linux NetBSD OSF1 SunOS
 .if !empty(SAMBA_ACL_OPSYS:M${OPSYS})
 PKG_SUPPORTED_OPTIONS+=	acl
 .endif
@@ -59,7 +59,7 @@ CONFIGURE_ARGS+=	--with-acl-support
 ###
 PLIST_VARS+=		cups
 .if !empty(PKG_OPTIONS:Mcups)
-.  include "../../print/cups15/buildlink3.mk"
+.  include "../../print/cups-base/buildlink3.mk"
 CONFIGURE_ARGS+=	--enable-cups
 PLIST.cups=		yes
 INSTALLATION_DIRS+=	libexec/cups/backend
@@ -117,6 +117,9 @@ samba-pam-smbpass-install:
 		${INSTALL_DATA} $${f} \
 			${DESTDIR}${PREFIX}/${EGDIR}/pam_smbpass/$${f};	\
 	done
+.else
+CONFIGURE_ARGS+=	--without-pam
+CONFIGURE_ARGS+=	--without-pam_smbpass
 .endif
 
 ###
@@ -151,10 +154,10 @@ NSS_WINBIND_cmd=	\
 # Install a /usr/lib/${NSS_WINBIND:T} -> ${PREFIX}/${NSS_WINBIND} symlink
 # Unfortunately NSS_WINDIND_cmd can not be used to determine whether the
 # (de)install templates are needed or not.
-.if ${OS_VARIANT} != "SmartOS"
+.  if ${OS_VARIANT} != "SmartOS"
 INSTALL_TEMPLATES+=	INSTALL.nss_winbind
 DEINSTALL_TEMPLATES+=	DEINSTALL.nss_winbind
-.endif
+.  endif
 
 .PHONY: samba-nss-winbind-install
 post-install: samba-nss-winbind-install

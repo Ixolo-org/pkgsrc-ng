@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2026/01/20 19:50:44 adam Exp $
+
+BLAKE2s (sarge-0.1.8.tar.gz) = 538db7cb3ec2cdb2456ea1bb600c221e524fb7510a0e60ee4a28b35104e89e27
+SHA512 (sarge-0.1.8.tar.gz) = 6486afae93a4544b2296cb0501884cf92158daa861ecacd3d74914833a5798d154a4faba4244911303c7fc243df34a1483ee917e9872d72b90c1a720b6ea2b43
+Size (sarge-0.1.8.tar.gz) = 28399 bytes

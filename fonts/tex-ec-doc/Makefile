@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.2 2011/01/11 17:00:01 minskim Exp $
+# $NetBSD: Makefile,v 1.4 2019/12/06 19:29:53 markd Exp $
 
 DISTNAME=	ec.doc
 PKGNAME=	tex-${DISTNAME:S/./-/}-1.0
@@ -8,7 +8,6 @@ DIST_SUBDIR=	tex-${DISTNAME:S/.doc//}-${TEXLIVE_REV}.2010
 MAINTAINER=	minskim@NetBSD.org
 COMMENT=	Documentation for tex-ec
 
-CONFLICTS+=	teTeX-texmf<=3.0nb24
-
+TEXLIVE_UNVERSIONED=	yes
 .include "../../print/texlive/package.mk"
 .include "../../mk/bsd.pkg.mk"

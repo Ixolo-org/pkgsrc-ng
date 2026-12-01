@@ -1,21 +1,21 @@
-# $NetBSD: Makefile,v 1.3 2016/06/08 19:22:15 wiz Exp $
+# $NetBSD: Makefile,v 1.16 2026/07/16 19:01:25 wiz Exp $
 
-DISTNAME=	MusicBrainz-DiscID-0.03
+DISTNAME=	MusicBrainz-DiscID-0.06
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	2
+PKGREVISION=	7
 CATEGORIES=	audio perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=MusicBrainz/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/~njh/MusicBrainz-DiscID/
+HOMEPAGE=	https://metacpan.org/release/MusicBrainz-DiscID
 COMMENT=	Perl interface for the MusicBrainz libdiscid library
-LICENSE=	gnu-gpl-v2 # or later
+LICENSE=	mit
 
 DEPENDS+=	p5-Test-Pod-[0-9]*:../../devel/p5-Test-Pod
 
 PERL5_PACKLIST=		auto/MusicBrainz/DiscID/.packlist
 
-PERL5_MODULE_TYPE=	Module::Build
+EXTRACT_USING=	bsdtar
 USE_TOOLS+=	pkg-config
 
 .include "../../audio/libdiscid/buildlink3.mk"

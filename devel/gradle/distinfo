@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.21 2024/10/25 14:22:42 ryoon Exp $
+
+BLAKE2s (gradle-8.10.2-bin.zip) = 46f4dc5bec5d135aca9c68cfaef9106d86b18a8916f6e821ed935285ec06c53c
+SHA512 (gradle-8.10.2-bin.zip) = c48d4b7f4a7b6aa4886848ce913b099b8b7f2494b3d0ca86a21588f6482a185265fffeb0bb6da5f52b8c5f958e589d3a8be9c7fd846790ffbe12be1ad05c9f4f
+Size (gradle-8.10.2-bin.zip) = 136715430 bytes

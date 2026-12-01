@@ -1,10 +1,10 @@
-# $NetBSD: Makefile,v 1.31 2016/06/08 19:22:22 wiz Exp $
+# $NetBSD: Makefile,v 1.43 2026/07/16 19:01:32 wiz Exp $
 #
 
+PKGREVISION= 8
 .include "../../converters/nkf/Makefile.common"
 
-PKGNAME=	p5-nkf-2.13
-PKGREVISION=	3
+PKGNAME=	p5-nkf-2.15
 CATEGORIES=	japanese converters perl5
 
 MAINTAINER=	tech-pkg-ja@jp.NetBSD.org

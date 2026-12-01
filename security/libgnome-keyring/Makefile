@@ -1,13 +1,15 @@
-# $NetBSD: Makefile,v 1.14 2015/08/28 13:24:38 wiz Exp $
+# $NetBSD: Makefile,v 1.22 2026/09/02 19:04:17 wiz Exp $
 
 DISTNAME=	libgnome-keyring-3.12.0
+PKGREVISION=	4
 CATEGORIES=	security gnome
 MASTER_SITES=	${MASTER_SITE_GNOME:=sources/libgnome-keyring/3.12/}
 EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.gnome.org/
+HOMEPAGE=	https://www.gnome.org/
 COMMENT=	GNOME password and secret manager
+LICENSE=	gnu-lgpl-v2
 
 CONFLICTS+=	gnome-keyring<2.30
 

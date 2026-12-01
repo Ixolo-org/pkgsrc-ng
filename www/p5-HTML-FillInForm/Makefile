@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.34 2016/06/08 19:25:02 wiz Exp $
+# $NetBSD: Makefile,v 1.46 2026/07/16 19:05:55 wiz Exp $
 
-DISTNAME=	HTML-FillInForm-2.21
+DISTNAME=	HTML-FillInForm-2.22
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	2
+PKGREVISION=	5
 CATEGORIES=	www perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=HTML/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/HTML-FillInForm/
+HOMEPAGE=	https://metacpan.org/release/HTML-FillInForm
 COMMENT=	Perl5 module that populates HTML Forms with CGI data
 LICENSE=	${PERL5_LICENSE}
 

@@ -1,17 +1,19 @@
-# $NetBSD: Makefile,v 1.23 2016/06/08 19:22:43 wiz Exp $
+# $NetBSD: Makefile,v 1.38 2026/07/16 19:02:06 wiz Exp $
 
-DISTNAME=	Config-Any-0.27
+DISTNAME=	Config-Any-0.33
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	1
+PKGREVISION=	3
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Config/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Config-Any/
+HOMEPAGE=	https://metacpan.org/release/Config-Any
 COMMENT=	Perl extension for handling config files
 LICENSE=	${PERL5_LICENSE}
 
 DEPENDS+=	p5-Module-Pluggable>=3.01:../../devel/p5-Module-Pluggable
+
+EXTRACT_USING=	bsdtar
 
 USE_LANGUAGES=		# empty
 PERL5_PACKLIST=		auto/Config/Any/.packlist

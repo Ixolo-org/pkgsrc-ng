@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.10 2026/03/15 09:26:56 adam Exp $
+
+BLAKE2s (pykka-4.4.2.tar.gz) = 6faa9c1947170b4e235145cf384393edce7e2674726369b51ed50f5711f7a601
+SHA512 (pykka-4.4.2.tar.gz) = daf0146ecb3de6719a61a9e4e75b79f2b7d4024b0e9e462feb774bfc1ee8258c78bb2e28190ecd65e37a28a6525dc5f5a3dcf95a5e95cb02950f8e265748dee2
+Size (pykka-4.4.2.tar.gz) = 49255 bytes

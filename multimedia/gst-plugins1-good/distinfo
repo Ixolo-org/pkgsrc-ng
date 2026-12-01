@@ -1,8 +1,6 @@
-$NetBSD: distinfo,v 1.27 2016/09/12 09:07:40 wiz Exp $
+$NetBSD: distinfo,v 1.83 2026/08/06 19:11:11 adam Exp $
 
-SHA1 (gst-plugins-good-1.8.3.tar.xz) = d174ea2c42facaaff790f6235ba735c3b4fa2810
-RMD160 (gst-plugins-good-1.8.3.tar.xz) = 59036c5c29c4140b19eaa30e16211dcdb45dda4a
-SHA512 (gst-plugins-good-1.8.3.tar.xz) = 4f35f6e20c6a3b448bbf2690b2ad36a496b8b0efadc67e0fec218ed33856588a2b937020791f7ec4ab8a406ce82c178164349e31d4fabe8c7362716b44015f4a
-Size (gst-plugins-good-1.8.3.tar.xz) = 3234712 bytes
-SHA1 (patch-configure) = 90170fd885d26c9a91f5ba0aecfc2e2cda8e158c
-SHA1 (patch-gst_udp_gstudpsrc.c) = 59440e27033e243c1e9df520e848da631c17c54b
+BLAKE2s (gst-plugins-good-1.28.6.tar.xz) = c27e2c4b6d8c775a39d6e27408368cbfce3bb42a234cc69091fe35321d49dbed
+SHA512 (gst-plugins-good-1.28.6.tar.xz) = 49a691f00f5b0c6010551b0affa272df3b74854b84d2342c9a6f874cd0032215142ca4f60ee89cb34dc54e10423ba6b6a7fd7b31eb0d48d26ece49f64b6d5494
+Size (gst-plugins-good-1.28.6.tar.xz) = 5999116 bytes
+SHA1 (patch-sys_v4l2_gstv4l2object.c) = 466b677f8f3f881a17de8106b7541eba591d3c0f

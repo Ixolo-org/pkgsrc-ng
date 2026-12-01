@@ -1,0 +1,18 @@
+@comment $NetBSD: PLIST,v 1.5 2025/04/14 08:49:20 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/relativetimebuilder/__init__.py
+${PYSITELIB}/relativetimebuilder/__init__.pyc
+${PYSITELIB}/relativetimebuilder/__init__.pyo
+${PYSITELIB}/relativetimebuilder/tests/__init__.py
+${PYSITELIB}/relativetimebuilder/tests/__init__.pyc
+${PYSITELIB}/relativetimebuilder/tests/__init__.pyo
+${PYSITELIB}/relativetimebuilder/tests/test_init.py
+${PYSITELIB}/relativetimebuilder/tests/test_init.pyc
+${PYSITELIB}/relativetimebuilder/tests/test_init.pyo
+${PYSITELIB}/relativetimebuilder/version.py
+${PYSITELIB}/relativetimebuilder/version.pyc
+${PYSITELIB}/relativetimebuilder/version.pyo

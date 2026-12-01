@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2026/09/03 11:27:25 adam Exp $
+
+BLAKE2s (crc-8.0.0.tar.gz) = a90110841eaf28d413d015861ab022f79e7a4973c041ed098b8f29780d2a23a2
+SHA512 (crc-8.0.0.tar.gz) = 715eab3c442f4bcab8cb7a937b40b9a3f2ebb788a739f7094169e2ec7f1fa92b8528b35184d9110bb597fd4bfb0adbba3dff39b7441eb52cd6fb156e1e9e177f
+Size (crc-8.0.0.tar.gz) = 7835 bytes

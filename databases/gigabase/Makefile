@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.5 2016/02/25 11:46:20 jperkin Exp $
+# $NetBSD: Makefile,v 1.7 2023/08/02 19:20:18 nia Exp $
 #
 
 DISTNAME=	gigabase-3.82
@@ -16,6 +16,9 @@ USE_LIBTOOL=		yes
 USE_LANGUAGES=		c c++
 USE_TOOLS+=		gmake
 PTHREAD_AUTO_VARS=	yes
+
+# Fails with C++14 default language
+FORCE_CXX_STD=		c++03
 
 INSTALL_MAKE_FLAGS+=	prefix=${DESTDIR}${PREFIX}
 

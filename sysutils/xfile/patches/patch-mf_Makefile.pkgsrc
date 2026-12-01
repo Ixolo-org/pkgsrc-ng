@@ -1,0 +1,36 @@
+$NetBSD: patch-mf_Makefile.pkgsrc,v 1.2 2025/05/01 07:33:20 vins Exp $
+
+Add custom Makefile for pkgsrc.
+
+--- mf/Makefile.pkgsrc.orig	2025-05-01 05:08:16.645311130 +0000
++++ mf/Makefile.pkgsrc
+@@ -0,0 +1,29 @@
++# XFile pkgsrc Makefile
++
++PREFIX = @PREFIX@
++BINDIR = @PREFIX@/bin
++MANDIR = @PREFIX@/@PKGMANDIR@
++
++SHAREDIR = @SHAREDIR@
++APPLRESDIR = @PREFIX@/lib/X11/app-defaults
++PIXMAPDIR = @PREFIX@/share/pixmaps
++DOCDIR = @PREFIX@/share/doc/@PKGBASE@
++
++.include "common.mf"
++
++# DBus support
++.if !empty(DBUS:M1)
++DBUS_INCDIRS = -I@PREFIX@/include/dbus-1.0 -I@PREFIX@/lib/dbus-1.0/include
++DBUS_LIBS = -ldbus-1
++.include "xdgsvc.mf"
++.endif
++
++# Set to APPDEFS_CORE for core fonts
++APPDEFS = $(APPDEFS_XFT)
++
++DEFINES = -DPREFIX='"$(PREFIX)"'
++
++.c.o:
++	$(CC) $(CFLAGS) $(DEFINES) -c -o $(<:.c=.o) $>
++
++install: common_install

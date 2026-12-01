@@ -1,9 +1,8 @@
-# $NetBSD: Makefile,v 1.27 2013/04/06 20:27:19 rodent Exp $
-#
+# $NetBSD: Makefile,v 1.30 2026/09/14 12:37:59 wiz Exp $
 
 DISTNAME=	pcl-cvs-2.9.9
 PKGNAME=	${EMACS_PKGNAME_PREFIX}${DISTNAME}
-PKGREVISION=	3
+PKGREVISION=	4
 CATEGORIES=	devel scm
 MASTER_SITES=	# ftp://rum.cs.yale.edu/pub/monnier/pcl-cvs/
 
@@ -14,7 +13,6 @@ COMMENT=	Front-end to CVS for emacs
 DEPENDS+=	emacs20-elib>=1.0:../../devel/emacs20-elib
 
 CONFLICTS=	emacs-21.*
-CONFLICTS+=	emacs21
 
 EMACS_VERSIONS_ACCEPTED=	emacs20
 
@@ -24,7 +22,8 @@ EMACS_VERSIONS_ACCEPTED=	emacs20
 PKG_FAIL_REASON+=	"${PKGNAME} is only for emacs20"
 .endif
 
-MAKE_ENV+=	PREFIX=${DESTDIR:Q}${PREFIX:Q}
+INSTALL_MAKE_FLAGS+=	PREFIX=${DESTDIR:Q}${PREFIX:Q}
+
 BUILD_TARGET=	default
 INFO_FILES=	yes
 MESSAGE_SUBST+=	EMACS_LISPPREFIX=${EMACS_LISPPREFIX:Q}

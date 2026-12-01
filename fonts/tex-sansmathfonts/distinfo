@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 20:45:17 agc Exp $
+$NetBSD: distinfo,v 1.12 2026/03/26 10:07:28 markd Exp $
 
-SHA1 (tex-sansmathfonts-30173/sansmathfonts.tar.xz) = d225f9ad81cea5645cab59c81edd03cbd17f6481
-RMD160 (tex-sansmathfonts-30173/sansmathfonts.tar.xz) = aaac648da1cfbc239d59fe5190dff89e78c3b260
-SHA512 (tex-sansmathfonts-30173/sansmathfonts.tar.xz) = d2bdd7180104fb51d43d254c9254ab73d39cecc028112f436516337a69b747c9a1545f4c0b5918f8be921bae7eabf7c6ac7b1aeaaccf9d73b3f9ba1969916e1f
-Size (tex-sansmathfonts-30173/sansmathfonts.tar.xz) = 4275036 bytes
+BLAKE2s (sansmathfonts.r77723.tar.xz) = 85b0dbbf498e9da71feb3ecf1218fe2c3d72daab301bbe5b27d462e34e1e3e9d
+SHA512 (sansmathfonts.r77723.tar.xz) = 69af9e4d453f09a5892ea6cc22083496afb33a8b070be16cec86662ab5d26a32b809efd0a8aebe9dce6f81d71e980d37fb8b0546a2753edd7615b01eeac46892
+Size (sansmathfonts.r77723.tar.xz) = 4278220 bytes

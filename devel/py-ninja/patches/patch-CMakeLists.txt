@@ -1,0 +1,22 @@
+$NetBSD: patch-CMakeLists.txt,v 1.5 2026/09/03 10:15:34 adam Exp $
+
+Don't build ninja binary. Just install a link to the pkgsrc copy in the package
+Makefile instead.
+
+--- CMakeLists.txt.orig	2022-11-09 12:37:21.000000000 +0000
++++ CMakeLists.txt
+@@ -26,7 +26,6 @@ message(STATUS "************************
+ set(BUILD_TESTING "${RUN_NINJA_TEST}" CACHE BOOL "Build the testing tree." FORCE)
+ set_property(CACHE BUILD_TESTING PROPERTY TYPE INTERNAL)
+ 
+-add_subdirectory(ninja-upstream)
+ 
+ if(RUN_NINJA_TEST)
+   add_custom_target(
+@@ -36,5 +35,5 @@ if(RUN_NINJA_TEST)
+   )
+ endif()
+ 
+-install(TARGETS ninja COMPONENT python DESTINATION "${SKBUILD_SCRIPTS_DIR}")
++set(ninja_SOURCE_DIR "${CMAKE_SOURCE_DIR}/ninja-upstream")
+ install(FILES "${ninja_SOURCE_DIR}/misc/ninja_syntax.py" COMPONENT python DESTINATION ninja)

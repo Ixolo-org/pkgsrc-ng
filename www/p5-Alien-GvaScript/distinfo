@@ -1,7 +1,6 @@
-$NetBSD: distinfo,v 1.7 2015/11/04 02:46:59 agc Exp $
+$NetBSD: distinfo,v 1.11 2021/10/26 11:29:42 nia Exp $
 
-SHA1 (Alien-GvaScript-1.44.tar.gz) = f79afe590f39e4eea200c4a3f4e2b977520cd6f0
-RMD160 (Alien-GvaScript-1.44.tar.gz) = 76cf034b10bd2e30e569245c0a7dd3db165d3635
-SHA512 (Alien-GvaScript-1.44.tar.gz) = 36663f1c032f40538ce9e906e867d0631b4afefd6f6925fd1d396212ef3d1bed69fe2ff888c47a333917f09ab590e1ead0a1ac7c9ec8c2c81585d62d53755de4
-Size (Alien-GvaScript-1.44.tar.gz) = 332874 bytes
+BLAKE2s (Alien-GvaScript-1.45.tar.gz) = 43947db4a5187ee0c7ef17f2f230d7a29960eac759fdc75097661f040cfd5d40
+SHA512 (Alien-GvaScript-1.45.tar.gz) = c3eb330c83056272583de848a04b417e6a503d0a2fe76e5c9bb08aa7e705ef1c5e80237f649d302b962ae9b1bc69ba7a95bc98de4df1dd662958400690dcc92a
+Size (Alien-GvaScript-1.45.tar.gz) = 332636 bytes
 SHA1 (patch-aa) = 50df9bee65c8556a9021d2eefc84edc21d87fdec

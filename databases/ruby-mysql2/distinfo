@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.11 2016/07/17 14:26:35 taca Exp $
+$NetBSD: distinfo,v 1.26 2025/09/23 03:18:12 taca Exp $
 
-SHA1 (mysql2-0.4.4.gem) = 2378bac90e62efe47449947888e3407398ae7953
-RMD160 (mysql2-0.4.4.gem) = 894552846ee4fc5024d26ca17a15075bdd70851f
-SHA512 (mysql2-0.4.4.gem) = 824f05266f65ebe5b9594a4955c439a931eab3eae2f948077e3fb53626d0402c6713a774b1939d44b8c06224c3f9f3d99299e512c734da0fdb2abe4ee654b7e4
-Size (mysql2-0.4.4.gem) = 73728 bytes
+BLAKE2s (mysql2-0.5.7.gem) = 5ba103f4e5027ac17e6f6e56ba7f55fb52c21e5ea1d2977cef3bfb25c4240de3
+SHA512 (mysql2-0.5.7.gem) = 6a2dfbb5ff11ee0f1649ab380e7ef57bd9771e5309f76616f4b6d9688ebfc1fdd60dec61a00e3847d2f7159710b78770faae795b1ed2b05eb5c8554ba3c5a6f6
+Size (mysql2-0.5.7.gem) = 90112 bytes

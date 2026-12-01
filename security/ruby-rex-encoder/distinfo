@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.8 2026/06/07 03:54:24 taca Exp $
+
+BLAKE2s (rex-encoder-0.1.10.gem) = 13d04c1d036fe75ed6365b5db91071a2e7ae9312c9e966b6ccb34d2672bf6f7a
+SHA512 (rex-encoder-0.1.10.gem) = 48ec91c5d27db2ec29c805309bbf9ce76d562965b37a0b412061f31b5fae8344082d7c79990f998043bedfb48491200946ab5264780d9900085d21ef9aeacb62
+Size (rex-encoder-0.1.10.gem) = 35328 bytes

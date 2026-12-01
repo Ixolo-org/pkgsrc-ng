@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2016/08/21 21:29:45 markd Exp $
+$NetBSD: distinfo,v 1.18 2024/06/07 23:55:48 markd Exp $
 
-SHA1 (kconfigwidgets-5.25.0.tar.xz) = b81aac19d35c63e57d9c23fa7449f4528b704c35
-RMD160 (kconfigwidgets-5.25.0.tar.xz) = 332afe61f198d8ee39470b56c284e365d729a044
-SHA512 (kconfigwidgets-5.25.0.tar.xz) = 3eff9e8666e197d14b509016200749daa64bf8ef72a9d73aa372215242df7ad05a09b87f819e152a6e7ab9e51d5b8fe3173ef3a370f0820b4b82fd220dc401dd
-Size (kconfigwidgets-5.25.0.tar.xz) = 366700 bytes
+BLAKE2s (kconfigwidgets-5.116.0.tar.xz) = 9acd7f92e36b2adc82a52f08c7fb43fa3909a11fad9e94c472cd2bc21dfa913d
+SHA512 (kconfigwidgets-5.116.0.tar.xz) = 30325d3b88539d96de97adf8d596bebc6f5f8a5ea0ccc0b272f5e5557aa4ad4dc72ece1491ab2d656efb6ba378a236448a2efb35e4d82ee3dd42f2f9d178ad0b
+Size (kconfigwidgets-5.116.0.tar.xz) = 2614488 bytes

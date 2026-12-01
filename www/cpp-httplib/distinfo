@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.10 2025/05/06 12:12:04 wiz Exp $
+
+BLAKE2s (cpp-httplib-0.20.1.tar.gz) = afb2be74703a7cbcbc422e92232dc89604cddbf567ca695f1a917ac2e9bc8ba2
+SHA512 (cpp-httplib-0.20.1.tar.gz) = 70a6d4572528272766b0d55b382bbe495107646e914193986ed7c336daae26f1c1bf6f63bbf96a278448c7c50982991a04ab7eb83e62f3b34bee560f0ef8172b
+Size (cpp-httplib-0.20.1.tar.gz) = 1408474 bytes

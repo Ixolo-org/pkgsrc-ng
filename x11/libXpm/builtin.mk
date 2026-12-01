@@ -1,9 +1,9 @@
-# $NetBSD: builtin.mk,v 1.1 2009/12/16 19:57:47 joerg Exp $
+# $NetBSD: builtin.mk,v 1.3 2022/11/19 21:34:31 wiz Exp $
 
 BUILTIN_PKG:=	libXpm
 
 BUILTIN_FIND_FILES_VAR:=	H_XPM
-BUILTIN_FIND_FILES.H_XPM= ${X11BASE}/include/X11/xpm.h
+BUILTIN_FIND_FILES.H_XPM=	${X11BASE}/include/X11/xpm.h
 
 .include "../../mk/buildlink3/bsd.builtin.mk"
 
@@ -19,7 +19,7 @@ IS_BUILTIN.libXpm=	no
 IS_BUILTIN.libXpm=	yes
 .  endif
 .endif
-MAKEVARS+=	IS_BUILTIN.libXpm
+MAKEVARS+=		IS_BUILTIN.libXpm
 
 ###
 ### Determine whether we should use the built-in implementation if it
@@ -31,11 +31,11 @@ USE_BUILTIN.libXpm=	no
 .  else
 USE_BUILTIN.libXpm=	${IS_BUILTIN.libXpm}
 .    if defined(BUILTIN_PKG.libXpm) && \
-        !empty(IS_BUILTIN.libXpm:M[yY][eE][sS])
+        ${IS_BUILTIN.libXpm:tl} == yes
 USE_BUILTIN.libX11=	yes
 .    endif
 .  endif  # PREFER.libXpm
 .endif
-MAKEVARS+=	USE_BUILTIN.libXpm
+MAKEVARS+=		USE_BUILTIN.libXpm
 
 .include "../../mk/x11.builtin.mk"

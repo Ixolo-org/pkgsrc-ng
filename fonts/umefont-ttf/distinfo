@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.54 2016/03/31 13:56:46 ryoon Exp $
+$NetBSD: distinfo,v 1.57 2021/10/26 10:28:39 nia Exp $
 
-SHA1 (umefont_610.tar.xz) = 68e56a6b9b3984599bb6a903e5f989b1c28eea81
-RMD160 (umefont_610.tar.xz) = 83574f89582b579128d4bcbbb591a55420c99227
-SHA512 (umefont_610.tar.xz) = eb57e683f53b06b942e543229685cc9d9edb8f8f4b174ecbdc9375651528ff1d2800a4cc4d016faa672c5ecd4ac53f282bcfb488aa00d82f8243091a6adb0646
-Size (umefont_610.tar.xz) = 6238992 bytes
+BLAKE2s (umefont_670.tar.xz) = d77d039b0180ddd771575c43ff314a5563cbda329c808d3e12adcd6de8de145e
+SHA512 (umefont_670.tar.xz) = c7e6fc4e588f066ec8f7a29cfc0703741813f0b51365bae01fc63c5d1ab2a1be5c2b4a68e2b84dafd0a14888084a25baf29f9a24fb25121c38bae8ade311e4db
+Size (umefont_670.tar.xz) = 6900112 bytes

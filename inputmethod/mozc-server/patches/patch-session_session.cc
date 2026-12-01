@@ -1,34 +1,22 @@
-$NetBSD: patch-session_session.cc,v 1.4 2016/05/16 11:51:49 ryoon Exp $
+$NetBSD: patch-session_session.cc,v 1.7 2024/02/10 01:17:28 ryoon Exp $
 
---- session/session.cc.orig	2016-05-15 08:11:12.000000000 +0000
+--- session/session.cc.orig	2023-12-13 09:32:05.846503615 +0000
 +++ session/session.cc
-@@ -232,9 +232,9 @@ void Session::InitContext(ImeContext *co
- 
-   context->SetConfig(&context->GetConfig());
- 
--#if defined(OS_LINUX) || defined(OS_ANDROID) || defined(OS_NACL)
-+#if defined(OS_LINUX) || defined(OS_ANDROID) || defined(OS_NACL) || defined(OS_NETBSD)
+@@ -241,7 +241,7 @@ void Session::InitContext(ImeContext *co
+   // Tests for session layer (session_handler_scenario_test, etc) can be
+   // unstable.
+ #if (defined(TARGET_OS_IPHONE) && TARGET_OS_IPHONE) || defined(__linux__) || \
+-    defined(__wasm__)
++    defined(__wasm__) || defined(__NetBSD__)
    context->mutable_converter()->set_use_cascading_window(false);
--#endif  // OS_LINUX || OS_ANDROID || OS_NACL
-+#endif  // OS_LINUX || OS_ANDROID || OS_NACL || OS_NETBSD
+ #endif  // TARGET_OS_IPHONE || __linux__ || __wasm__
  }
- 
- 
-@@ -961,14 +961,14 @@ void Session::UpdatePreferences(commands
-         config.selection_shortcut());
+@@ -973,7 +973,7 @@ void Session::UpdatePreferences(commands
    }
  
--#if defined(OS_LINUX) || defined(OS_ANDROID) || defined(OS_NACL)
-+#if defined(OS_LINUX) || defined(OS_ANDROID) || defined(OS_NACL) || defined(OS_NETBSD)
+ #if (defined(TARGET_OS_IPHONE) && TARGET_OS_IPHONE) || defined(__linux__) || \
+-    defined(__wasm__)
++    defined(__wasm__) || defined(__NetBSD__)
    context_->mutable_converter()->set_use_cascading_window(false);
--#else  // OS_LINUX || OS_ANDROID || OS_NACL
-+#else  // OS_LINUX || OS_ANDROID || OS_NACL || OS_NETBSD
+ #else   // TARGET_OS_IPHONE || __linux__ || __wasm__
    if (config.has_use_cascading_window()) {
-     context_->mutable_converter()->set_use_cascading_window(
-         config.use_cascading_window());
-   }
--#endif  // OS_LINUX || OS_ANDROID || OS_NACL
-+#endif  // OS_LINUX || OS_ANDROID || OS_NACL || OS_NETBSD
- }
- 
- bool Session::IMEOn(commands::Command *command) {

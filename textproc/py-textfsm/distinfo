@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2026/01/11 10:45:01 adam Exp $
+
+BLAKE2s (textfsm-2.1.0.tar.gz) = ccad431f918c103559b35fb5022446eb8de5a1952725524035058380e9ae6036
+SHA512 (textfsm-2.1.0.tar.gz) = 23292d91ab21ef802f794aa880dffd3fbef5bc98396f129538037a1a93931680de78685ada9665f91e519ecd3eac154f2e764f7a8861f8d6ac3d838f51b9f267
+Size (textfsm-2.1.0.tar.gz) = 52040 bytes

@@ -1,0 +1,25 @@
+@comment $NetBSD: PLIST,v 1.4 2025/04/13 12:31:36 wiz Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/readme_renderer/__init__.py
+${PYSITELIB}/readme_renderer/__init__.pyc
+${PYSITELIB}/readme_renderer/__init__.pyo
+${PYSITELIB}/readme_renderer/__main__.py
+${PYSITELIB}/readme_renderer/__main__.pyc
+${PYSITELIB}/readme_renderer/__main__.pyo
+${PYSITELIB}/readme_renderer/clean.py
+${PYSITELIB}/readme_renderer/clean.pyc
+${PYSITELIB}/readme_renderer/clean.pyo
+${PYSITELIB}/readme_renderer/markdown.py
+${PYSITELIB}/readme_renderer/markdown.pyc
+${PYSITELIB}/readme_renderer/markdown.pyo
+${PYSITELIB}/readme_renderer/py.typed
+${PYSITELIB}/readme_renderer/rst.py
+${PYSITELIB}/readme_renderer/rst.pyc
+${PYSITELIB}/readme_renderer/rst.pyo
+${PYSITELIB}/readme_renderer/txt.py
+${PYSITELIB}/readme_renderer/txt.pyc
+${PYSITELIB}/readme_renderer/txt.pyo

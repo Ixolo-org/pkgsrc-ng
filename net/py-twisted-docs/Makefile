@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.18 2016/04/13 19:45:38 wiz Exp $
+# $NetBSD: Makefile,v 1.20 2024/11/13 09:11:39 adam Exp $
 
 PKGNAME=	py-${DISTNAME:S/Twisted/twisted-docs/}
 COMMENT=	Framework for writing networked applications (documentation)
@@ -15,7 +15,7 @@ PLIST_SRC=	${WRKDIR}/.PLIST_SRC
 INSTALLATION_DIRS=	${HTMLDIR}
 
 do-install:
-	cd ${DOC_SRCDIR} && pax -rw -pp * ${DESTDIR}${PREFIX}/${HTMLDIR}
+	cd ${DOC_SRCDIR} && ${PAX} -rw -pp * ${DESTDIR}${PREFIX}/${HTMLDIR}
 	cd ${DESTDIR}${PREFIX} && ${FIND} ${HTMLDIR} -type f -print >>${PLIST_SRC}
 
 .include "../../mk/bsd.pkg.mk"

@@ -1,33 +1,30 @@
-$NetBSD: patch-libusb_Makefile.am,v 1.1 2016/04/09 08:18:58 richard Exp $
+$NetBSD: patch-libusb_Makefile.am,v 1.3 2024/02/16 08:13:13 nia Exp $
 
-prepare SunOS backend support
+illumos support; via OmniOS.
 
---- libusb/Makefile.am.orig	2015-09-05 17:20:40.000000000 +0000
+From 57b0bd0b3624eea8f7a56cb477649f2f35b0bab7 Mon Sep 17 00:00:00 2001
+From: "Joshua M. Clulow" <josh@sysmgr.org>
+Date: Mon, 27 Dec 2021 16:08:38 -0800
+Subject: [PATCH] illumos: split off from Solaris backend
+
+--- libusb/Makefile.am.orig	2024-01-19 17:03:19.000000000 +0000
 +++ libusb/Makefile.am
-@@ -9,13 +9,14 @@ LINUX_USBFS_SRC = os/linux_usbfs.c
- DARWIN_USB_SRC = os/darwin_usb.c
- OPENBSD_USB_SRC = os/openbsd_usb.c
- NETBSD_USB_SRC = os/netbsd_usb.c
-+SUNOS_USB_SRC = os/sunos_usb.c os/sunos_usb.h
- WINDOWS_USB_SRC = os/poll_windows.c os/windows_usb.c libusb-1.0.rc libusb-1.0.def
- WINCE_USB_SRC = os/wince_usb.c os/wince_usb.h
- 
- DIST_SUBDIRS = 
- 
- EXTRA_DIST = $(LINUX_USBFS_SRC) $(DARWIN_USB_SRC) $(OPENBSD_USB_SRC) \
--	$(NETBSD_USB_SRC) $(WINDOWS_USB_SRC) $(WINCE_USB_SRC) \
-+	$(NETBSD_USB_SRC) $(SUNOS_USB_SRC) $(WINDOWS_USB_SRC) $(WINCE_USB_SRC) \
- 	$(POSIX_POLL_SRC) \
- 	os/threads_posix.c os/threads_windows.c \
- 	os/linux_udev.c os/linux_netlink.c
-@@ -49,6 +50,10 @@ if OS_NETBSD
- OS_SRC = $(NETBSD_USB_SRC) $(POSIX_POLL_SRC)
+@@ -25,6 +25,7 @@ OS_NETBSD_SRC = os/netbsd_usb.c
+ OS_NULL_SRC = os/null_usb.c
+ OS_OPENBSD_SRC = os/openbsd_usb.c
+ OS_SUNOS_SRC = os/sunos_usb.h os/sunos_usb.c
++OS_ILLUMOS_SRC = os/illumos_usb.h os/illumos_usb.c
+ OS_WINDOWS_SRC = libusb-1.0.def libusb-1.0.rc \
+ 		 os/windows_common.h os/windows_common.c \
+ 		 os/windows_usbdk.h os/windows_usbdk.c \
+@@ -74,6 +75,10 @@ if OS_SUNOS
+ OS_SRC = $(OS_SUNOS_SRC)
  endif
  
-+if OS_SUNOS
-+OS_SRC = $(SUNOS_USB_SRC) $(POSIX_POLL_SRC)
++if OS_ILLUMOS
++OS_SRC = $(OS_ILLUMOS_SRC)
 +endif
 +
- if OS_HAIKU
- OS_SRC = $(POSIX_POLL_SRC)
- SUBDIRS = os/haiku
+ if OS_WINDOWS
+ OS_SRC = $(OS_WINDOWS_SRC)
+ 

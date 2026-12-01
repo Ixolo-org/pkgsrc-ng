@@ -1,15 +1,17 @@
-# $NetBSD: Makefile,v 1.6 2016/06/08 19:24:07 wiz Exp $
+# $NetBSD: Makefile,v 1.22 2026/07/16 19:04:20 wiz Exp $
 
-DISTNAME=		Mac-PropertyList-1.41
+DISTNAME=		Mac-PropertyList-1.601
 PKGNAME=		p5-${DISTNAME}
-PKGREVISION=		2
+PKGREVISION=		3
 CATEGORIES=		misc perl5
 MASTER_SITES=		${MASTER_SITE_PERL_CPAN:=Mac/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
 COMMENT=		Work with Mac plists at a low level
-HOMEPAGE=		http://search.cpan.org/~bdfoy/Mac-PropertyList/
-LICENSE=		${PERL5_LICENSE}
+HOMEPAGE=		https://metacpan.org/release/Mac-PropertyList
+LICENSE=		artistic-2.0
+
+DEPENDS+=		p5-XML-Entities-[0-9]*:../../textproc/p5-XML-Entities
 
 PERL5_PACKLIST=		auto/Mac/PropertyList/.packlist
 

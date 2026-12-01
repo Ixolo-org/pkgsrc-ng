@@ -1,9 +1,8 @@
-$NetBSD: distinfo,v 1.18 2015/11/03 01:12:52 agc Exp $
+$NetBSD: distinfo,v 1.24 2025/10/12 08:46:59 mrg Exp $
 
-SHA1 (TiMidity++-2.14.0.tar.bz2) = 3d1d18ddf3e52412985af9a49dbe7ad345b478a8
-RMD160 (TiMidity++-2.14.0.tar.bz2) = f12d56a1576931f90672304af6dcf8d653151b8a
-SHA512 (TiMidity++-2.14.0.tar.bz2) = 274b2a700cd10c7034ffae50b989419f971c79eac71c8e20649e4138f9710be0505bd99379b23e772b5af5aa86a636e4070e522f43d06007ceacc25f61261c8a
-Size (TiMidity++-2.14.0.tar.bz2) = 1611424 bytes
-SHA1 (patch-ac) = 7e7d849bba481a2374eb830da9010f633a2aed29
-SHA1 (patch-interface_server__c.c) = 5a37bcb4a6aaa93fd80ab210ba64a2a1a5d04480
-SHA1 (patch-timidity_midi_a__c.c) = 171bcd9ddd54487ce3cffa9a6966afb96c00671c
+BLAKE2s (TiMidity++-2.15.0.tar.xz) = 65ff32e8fd12ff0c768901afeb5e85476502c79759a484e32689b186e7c40186
+SHA512 (TiMidity++-2.15.0.tar.xz) = 36c3c79d941903109d5d6d529963d12e8192a857e80402ad5ab0d1e223451a7cf5dc8fdd046b22ae7da96f413d68db8587a8fce348635838eba2f30f7019192f
+Size (TiMidity++-2.15.0.tar.xz) = 1363040 bytes
+SHA1 (patch-configure) = c5d0144604563e0bd5dd2a394779b977879b46dc
+SHA1 (patch-interface_xaw_i.c) = 6903f148d42eed5466a2da7775bfa98ea8468e14
+SHA1 (patch-timidity_sun__a.c) = f9bb6c92a9eca27bdaa262395fe358efc5e9b600

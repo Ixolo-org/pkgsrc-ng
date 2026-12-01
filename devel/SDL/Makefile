@@ -1,20 +1,26 @@
-# $NetBSD: Makefile,v 1.124 2016/08/04 17:03:34 ryoon Exp $
+# $NetBSD: Makefile,v 1.159 2026/09/02 19:01:20 wiz Exp $
 
 DISTNAME=	SDL-1.2.15
-PKGREVISION=	19
+PKGREVISION=	49
 CATEGORIES=	devel games
 MASTER_SITES=	http://www.libsdl.org/release/
 
-MAINTAINER=	wiz@NetBSD.org
-HOMEPAGE=	http://www.libsdl.org/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://www.libsdl.org/
 COMMENT=	Simple DirectMedia Layer, a cross-platform multimedia library
 LICENSE=	gnu-lgpl-v2.1
 
 USE_LANGUAGES=		c c++
 USE_LIBTOOL=		yes
-USE_TOOLS+=		gmake
+USE_TOOLS+=		gmake pkg-config
 GNU_CONFIGURE=		yes
 PTHREAD_OPTS+=		require
+
+CONFLICTS+=		sdl12-compat-[0-9]*
+
+# Fixes skippy audio output in pygame. Also matches SDL2 where the
+# non-blocking audio code was removed.
+CPPFLAGS.NetBSD+=	-DUSE_BLOCKING_WRITES
 
 CPPFLAGS+=		-DPREFIX="\"${PREFIX}\""
 CPPFLAGS+=		-DX11BASE="\"${X11BASE}\""
@@ -24,12 +30,16 @@ CPPFLAGS+=		-DX11BASE="\"${X11BASE}\""
 .include "../../mk/bsd.prefs.mk"
 
 .if (${MACHINE_ARCH} == "i386" || ${MACHINE_ARCH} == "x86_64") && ${OPSYS} != "SunOS"
-BUILD_DEPENDS+=		yasm>=0.6.0:../../devel/yasm
+TOOL_DEPENDS+=		yasm>=0.6.0:../../devel/yasm
 NASMFLAGS_ELF=		-f elf
 NASMFLAGS_a.out=	-f aoutb
 .else
 CONFIGURE_ARGS+=	--disable-nasm
 .endif
+
+CONFIGURE_ARGS+=	--disable-esd
+CONFIGURE_ARGS+=	--disable-video-ps2gs
+CONFIGURE_ARGS+=	--disable-video-ps3
 
 CONFIGURE_ENV+=		NASMFLAGS="${NASMFLAGS_${OBJECT_FMT}}"
 MAKE_ENV+=		NASMFLAGS="${NASMFLAGS_${OBJECT_FMT}}"
@@ -54,7 +64,7 @@ CONFIGURE_ARGS+=	--disable-x11-shared
 .include "../../x11/libXext/buildlink3.mk"
 .include "../../x11/libXrandr/buildlink3.mk"
 .include "../../x11/libXt/buildlink3.mk"
-.include "../../x11/xproto/buildlink3.mk"
+.include "../../x11/xorgproto/buildlink3.mk"
 .else
 CONFIGURE_ARGS+=	--without-x
 .endif

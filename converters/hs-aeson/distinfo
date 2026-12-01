@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 01:43:48 agc Exp $
+$NetBSD: distinfo,v 1.12 2025/01/30 04:50:51 pho Exp $
 
-SHA1 (aeson-0.7.0.6.tar.gz) = 0c81c28e2524e2f9c67dd5f8736714a6ddd55354
-RMD160 (aeson-0.7.0.6.tar.gz) = 385100fc318f8ffd11c31814891a7caddf12f5d9
-SHA512 (aeson-0.7.0.6.tar.gz) = 68a34188e3fb3a4c99a9b2380b5b0e294c2e4a11321162cda7fc6b73c81e6706d51f77c069df4ada68e372867891fdee9ca2443993f802b06aa5137170e613ea
-Size (aeson-0.7.0.6.tar.gz) = 141565 bytes
+BLAKE2s (aeson-2.2.3.0.tar.gz) = 9a5200aa653e446a713e57a7ce57c7535e5866dc0b2d7c0a739823dae94de1c1
+SHA512 (aeson-2.2.3.0.tar.gz) = 2f8a45cecfa23799d2875982aa46de0b20a57e92c72be5ff6c3c013b37755881426124188fa28f5cf492fb4cda20a9d53954706a5af244782e35cc0b0316b724
+Size (aeson-2.2.3.0.tar.gz) = 340855 bytes

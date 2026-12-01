@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2024/05/03 18:22:48 pho Exp $
+
+BLAKE2s (cborg-json-0.2.6.0.tar.gz) = 6ee75390d4955d99bdcbf030a40559370fc38e1f5f7b3fdbd8daf16e71730f50
+SHA512 (cborg-json-0.2.6.0.tar.gz) = d8503ecd3113e33a9d4829dfe5f9c1a1ae38172bbb84e46c3b6cef020b8cc033ff45f4821f24aaf75e60e017ccc108ae32b4a488a07d40c1f571b3537b81579a
+Size (cborg-json-0.2.6.0.tar.gz) = 4817 bytes

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.12 2016/06/19 04:54:30 markd Exp $
+$NetBSD: distinfo,v 1.18 2023/06/12 12:37:24 wen Exp $
 
-SHA1 (Scope-Upper-0.29.tar.gz) = 60f9c39ee7024c63384e70c81587b3da2cad0a01
-RMD160 (Scope-Upper-0.29.tar.gz) = 08fcaf96ab83b72433aa1cb8848094f5589b48e3
-SHA512 (Scope-Upper-0.29.tar.gz) = 1950337e71b1120087d8921ed82ee92ba402f022316ffc60411d84744c5528e63b902e4bd897f82ddb853c83050dda01aa0e01825538340bd3f8b6f595364434
-Size (Scope-Upper-0.29.tar.gz) = 93763 bytes
+BLAKE2s (Scope-Upper-0.34.tar.gz) = cf7882402de86219342b323abdb324abd7fbd9eff7ef6936f0997aea49e6038b
+SHA512 (Scope-Upper-0.34.tar.gz) = f24e169c8c03e146af1a05aa967aeb8d7ffc8aa8401ea72dd89d6e16f5f49f73e62f316a9bfbbf18f40be059ecd087fd23d82606c4e9d64fa001118f2f61d31f
+Size (Scope-Upper-0.34.tar.gz) = 98128 bytes

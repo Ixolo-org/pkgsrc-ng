@@ -1,0 +1,107 @@
+# $NetBSD: Makefile.common,v 1.13 2025/01/21 11:00:15 nia Exp $
+# used by games/etlegacy/Makefile
+# used by games/etlegacy-server/Makefile
+
+ETL_VERSION=	2.83.1
+CATEGORIES=	games
+
+DIST_SUBDIR=	etlegacy-${PKGVERSION_NOREV}
+
+DISTFILES+=	etlegacy.tar.gz
+DISTFILES+=	etlegacy-libs.tar.gz
+
+LIBS_TAG=	72d4180a2e314c2dff3dfa174d21f5a30c9085b2
+
+SITES.etlegacy.tar.gz= \
+	-https://github.com/etlegacy/etlegacy/archive/v${PKGVERSION_NOREV}.tar.gz
+
+SITES.etlegacy-libs.tar.gz= \
+	-https://github.com/etlegacy/etlegacy-libs/archive/${LIBS_TAG}.tar.gz
+
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://www.etlegacy.com/
+LICENSE=	gnu-gpl-v3
+
+DISTINFO_FILE=	${.CURDIR}/../../games/etlegacy/distinfo
+PATCHDIR=	${.CURDIR}/../../games/etlegacy/patches
+MESSAGE_SRC=	${.CURDIR}/../../games/etlegacy/MESSAGE
+PLIST_SRC=	${.CURDIR}/../../games/etlegacy/PLIST
+PLIST_SRC+=	${.CURDIR}/../../games/etlegacy/PLIST.${OPSYS}
+
+WRKSRC=		${WRKDIR}/etlegacy-${ETL_VERSION}
+
+USE_LANGUAGES=	c c++
+USE_TOOLS+=	gmake # file names contain spaces
+
+.if exists(/usr/lib/libexecinfo.so)
+LDFLAGS+=	-lexecinfo
+.endif
+
+# use libraries from pkgsrc
+CMAKE_CONFIGURE_ARGS+=	-DBUNDLED_CJSON=OFF
+CMAKE_CONFIGURE_ARGS+=	-DBUNDLED_CURL=OFF
+CMAKE_CONFIGURE_ARGS+=	-DBUNDLED_FREETYPE=OFF
+CMAKE_CONFIGURE_ARGS+=	-DBUNDLED_GLEW=OFF
+CMAKE_CONFIGURE_ARGS+=	-DBUNDLED_JANSSON=OFF
+CMAKE_CONFIGURE_ARGS+=	-DBUNDLED_JPEG=OFF
+CMAKE_CONFIGURE_ARGS+=	-DBUNDLED_LUA=OFF
+CMAKE_CONFIGURE_ARGS+=	-DBUNDLED_MINIZIP=OFF
+CMAKE_CONFIGURE_ARGS+=	-DBUNDLED_OGG_VORBIS=OFF
+CMAKE_CONFIGURE_ARGS+=	-DBUNDLED_OPENAL=OFF
+CMAKE_CONFIGURE_ARGS+=	-DBUNDLED_OPENSSL=OFF
+CMAKE_CONFIGURE_ARGS+=	-DBUNDLED_PNG=OFF
+CMAKE_CONFIGURE_ARGS+=	-DBUNDLED_SDL=OFF
+CMAKE_CONFIGURE_ARGS+=	-DBUNDLED_SQLITE3=OFF
+CMAKE_CONFIGURE_ARGS+=	-DBUNDLED_THEORA=OFF
+CMAKE_CONFIGURE_ARGS+=	-DBUNDLED_WOLFSSL=OFF
+CMAKE_CONFIGURE_ARGS+=	-DBUNDLED_ZLIB=OFF
+
+# don't try to build i386 binaries on amd64
+CMAKE_CONFIGURE_ARGS+=	-DCROSS_COMPILE32=OFF
+
+# Don't download unversioned tarballs
+CMAKE_CONFIGURE_ARGS+=	-DINSTALL_EXTRA=OFF
+
+CMAKE_CONFIGURE_ARGS+=	-DFEATURE_AUTOUPDATE=OFF
+
+# tries to install binaries
+# but maybe this can be built from source separately
+CMAKE_CONFIGURE_ARGS+=	-DFEATURE_OMNIBOT=OFF
+CMAKE_CONFIGURE_ARGS+=	-DINSTALL_OMNIBOT=OFF
+
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_BUILD_TYPE="Release"
+CMAKE_CONFIGURE_ARGS+=	-DINSTALL_DEFAULT_BASEDIR="${PREFIX}/share/etlegacy"
+CMAKE_CONFIGURE_ARGS+=	-DINSTALL_DEFAULT_BINDIR="bin"
+CMAKE_CONFIGURE_ARGS+=	-DINSTALL_DEFAULT_MODDIR="share/etlegacy"
+
+# don't use fopen64 etc
+CFLAGS+=	-DIOAPI_NO_64
+
+CHECK_PORTABILITY_SKIP+=	libs/sdl2/build-scripts/*
+CHECK_PORTABILITY_SKIP+=	libs/jpegturbo/release/makemacpkg.in
+
+.include "../../mk/bsd.fast.prefs.mk"
+
+.if ${MACHINE_ARCH} == "x86_64"
+PLIST_SUBST+=	ARCH_STRING="x86_64"
+.elif ${MACHINE_ARCH} == "i386"
+PLIST_SUBST+=	ARCH_STRING="i386"
+.elif ${MACHINE_ARCH:M*arm*}
+PLIST_SUBST+=	ARCH_STRING="arm"
+.else
+# maybe architecture-neutral shared objects could be generated
+PKG_SKIP_REASON+= \
+	"unsupported MACHINE_ARCH, add it to ETLPlatform.cmake"
+.endif
+
+post-extract:
+	${MV} ${WRKDIR}/etlegacy-libs-${LIBS_TAG}/* \
+	    ${WRKDIR}/etlegacy-${PKGVERSION_NOREV}/libs
+
+.include "../../devel/cmake/build.mk"
+.include "../../archivers/minizip/buildlink3.mk"
+.include "../../devel/zlib/buildlink3.mk"
+.include "../../textproc/cJSON/buildlink3.mk"
+.include "../../mk/dlopen.buildlink3.mk"
+.include "../../mk/pthread.buildlink3.mk"
+.include "../../www/curl/buildlink3.mk"

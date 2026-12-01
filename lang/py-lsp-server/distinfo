@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.18 2026/07/28 07:24:03 wiz Exp $
+
+BLAKE2s (python_lsp_server-1.15.0.tar.gz) = 35cbe26ecb292e77f784638d72bdfdc54f8f752f58e705e4b148f1a0eb313659
+SHA512 (python_lsp_server-1.15.0.tar.gz) = f0cda59ee4628b27c59ee00727fde2623cad0debc386362321c3a4795ffc483ed622f6b85b43e624da1f4b74109fe5f65b411cddafdad2d3021f023132de88e6
+Size (python_lsp_server-1.15.0.tar.gz) = 123773 bytes

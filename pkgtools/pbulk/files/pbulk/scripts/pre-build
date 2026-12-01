@@ -1,5 +1,5 @@
 #!@SH@
-# $NetBSD: pre-build,v 1.14 2015/09/12 23:04:30 joerg Exp $
+# $NetBSD: pre-build,v 1.18 2024/07/17 14:32:53 jperkin Exp $
 #
 # Copyright (c) 2007 Joerg Sonnenberger <joerg@NetBSD.org>.
 # All rights reserved.
@@ -84,36 +84,61 @@ fi
 
 mkdir -p "${bulklog}" "${loc}"
 
-@PREFIX@/libexec/pbulk/client-clean
-
-# Log common settings...
-opsys=`cd ${pkgsrc}/pkgtools/pkg_install && ${make} show-var VARNAME=OPSYS`
-opver=`cd ${pkgsrc}/pkgtools/pkg_install && ${make} show-var VARNAME=OS_VERSION`
-# Check if it is an OS with variants where we would rather use the
-# variant name and version rather than common name and version
-case "$opsys" in
-	SunOS | Cygwin | SCO_SV)
-		opvar=`cd ${pkgsrc}/pkgtools/pkg_install && ${make} show-var VARNAME=OS_VARIANT`
-	case "$opsys" in
-		Cygwin | SCO_SV)
-			opsys=$opvar
-		;;
-		SunOS)
-			if [ -n "$opvar" ]; then
-			opsys=$opvar
-			opver=`cd ${pkgsrc}/pkgtools/pkg_install && ${make} show-var VARNAME=LOWER_VARIANT_VERSION`
-			fi
-		;;
-	esac
+case "${master_mode}" in
+[nN][oO])
+	# Make sure the prefix is clean before we scan so any
+	# preinstalled packages don't affect the scanning process.
+	@PREFIX@/libexec/pbulk/client-clean
+	;;
+[yY][eE][sS])
+	# Scanning happens in a worker so we don't need to clean the
+	# prefix here; this way you can run pbulk on a system that has
+	# packages installed without disrupting those packages.
+	;;
+*)
+	echo "master_mode must be either yes or no."
+	exit 1
 	;;
 esac
 
-platform=`cd ${pkgsrc}/pkgtools/pkg_install && ${make} show-var VARNAME=MACHINE_ARCH`
-compiler=`cd ${pkgsrc}/pkgtools/pkg_install && ${make} show-var VARNAME=PKGSRC_COMPILER`
+# Log common settings...
+opsys=`cd ${pkgsrc}/pkgtools/pkg_install && ${make} show-var VARNAME=OPSYS`
+os_version=`cd ${pkgsrc}/pkgtools/pkg_install && ${make} show-var VARNAME=OS_VERSION`
+os_variant=`cd ${pkgsrc}/pkgtools/pkg_install && ${make} show-var VARNAME=OS_VARIANT`
+lower_variant_version=`cd ${pkgsrc}/pkgtools/pkg_install && ${make} show-var VARNAME=LOWER_VARIANT_VERSION`
+machine_arch=`cd ${pkgsrc}/pkgtools/pkg_install && ${make} show-var VARNAME=MACHINE_ARCH`
+pkgsrc_compiler=`cd ${pkgsrc}/pkgtools/pkg_install && ${make} show-var VARNAME=PKGSRC_COMPILER`
 
-echo "PLATFORM=${opsys} ${opver}/${platform}" > ${loc}/status
-echo "COMPILER=${compiler}" >> ${loc}/status
+# Check if it is an OS with variants where we would rather use the
+# variant name and version rather than common name and version
+platform_opsys=${opsys}
+platform_os_version=${os_version}
+case "$opsys" in
+Cygwin | SCO_SV)
+	platform_opsys=${os_variant}
+	;;
+SunOS)
+	if [ -n "${os_variant}" ]; then
+		platform_opsys=${os_variant}
+		platform_os_version=${lower_variant_version}
+	fi
+	;;
+esac
 
-date '+%Y-%m-%d %H:%M|%Y%m%d.%H%M' | sed 's/^\(.*\)|\(.*\)$/BUILD_START_ISO=\1\
-BUILD_START_DIR=\2/' >> ${loc}/status
+
+echo "PLATFORM=${platform_opsys} ${platform_os_version}/${machine_arch}" > ${loc}/status
+echo "OPSYS=${opsys}" >> ${loc}/status
+echo "OS_VERSION=${os_version}" >> ${loc}/status
+echo "MACHINE_ARCH=${machine_arch}" >> ${loc}/status
+echo "OS_VARIANT=${os_variant}" >> ${loc}/status
+echo "LOWER_VARIANT_VERSION=${lower_variant_version}" >> ${loc}/status
+echo "COMPILER=${pkgsrc_compiler}" >> ${loc}/status
+
+if [ -f /etc/os-release ]; then
+	awk '/^PRETTY_NAME/ {gsub(/\"/, "");print;}' /etc/os-release >> ${loc}/status
+fi
+
+date '+BUILD_START_ISO=%Y-%m-%d %H:%M
+BUILD_START_DIR=%Y%m%d.%H%M
+BUILD_START_EPOCHE=%s' >> ${loc}/status
 echo "BASE_URL=${base_url}" >> ${loc}/status

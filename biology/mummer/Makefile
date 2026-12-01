@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.24 2016/07/09 06:37:51 wiz Exp $
+# $NetBSD: Makefile,v 1.35 2026/08/04 20:28:45 wiz Exp $
 #
 
 DISTNAME=		MUMmer3.20
 PKGNAME=		mummer-3.20
-PKGREVISION=		5
+PKGREVISION=		10
 CATEGORIES=		biology
 MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=mummer/}
 
-MAINTAINER=		hdp@cs.nmsu.edu
-HOMEPAGE=		http://mummer.sourceforge.net/
+MAINTAINER=		pkgsrc-users@NetBSD.org
+HOMEPAGE=		https://mummer.sourceforge.net/
 COMMENT=		System for aligning whole genome sequences
 
 WRKSRC=			${WRKDIR}/${DISTNAME}
@@ -34,5 +34,11 @@ do-install:
 .endfor
 	cd ${WRKSRC}/docs && pax -wr -s ',^Makefile$$,,' * \
 		${DESTDIR}${PREFIX}/share/doc/mummer
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../mk/bsd.pkg.mk"

@@ -1,4 +1,4 @@
-# $NetBSD: builtin.mk,v 1.7 2014/05/02 02:29:39 obache Exp $
+# $NetBSD: builtin.mk,v 1.16 2026/01/16 19:45:47 wiz Exp $
 
 BUILTIN_PKG:=	mDNSResponder
 
@@ -17,7 +17,7 @@ IS_BUILTIN.mDNSResponder=	no
 IS_BUILTIN.mDNSResponder=	yes
 .  endif
 .endif	# IS_BUILTIN.mDNSResponder
-MAKEVARS+=	IS_BUILTIN.mDNSResponder
+MAKEVARS+=			IS_BUILTIN.mDNSResponder
 
 ###
 ### If there is a built-in implementation, then set BUILTIN_PKG.<pkg> to
@@ -26,31 +26,29 @@ MAKEVARS+=	IS_BUILTIN.mDNSResponder
 .if !defined(BUILTIN_PKG.mDNSResponder) && \
     !empty(IS_BUILTIN.mDNSResponder:M[yY][eE][sS]) && \
     empty(H_DNSSD:M__nonexistent__)
-_BLTN_DNSSD_212_1!= \
-	${GREP} -c 2120100 ${H_DNSSD} || ${TRUE}
-_BLTN_DNSSD_214_3_2!= \
-	${GREP} -c 2140302 ${H_DNSSD} || ${TRUE}
-_BLTN_DNSSD_258_14!= \
-	${GREP} -c 2581400 ${H_DNSSD} || ${TRUE}
-_BLTN_DNSSD_320_5!= \
-	${GREP} -c 3200500 ${H_DNSSD} || ${TRUE}
-_BLTN_DNSSD_320_16!= \
-	${GREP} -c 3201600 ${H_DNSSD} || ${TRUE}
-.  if ${_BLTN_DNSSD_320_16} == "1"
-BUILTIN_VERSION.mDNSResponder=	320.16
-.  elif ${_BLTN_DNSSD_320_5} == "1"
-BUILTIN_VERSION.mDNSResponder=	320.5
-.  elif ${_BLTN_DNSSD_258_14} == "1"
-BUILTIN_VERSION.mDNSResponder=	258.14
-.  elif ${_BLTN_DNSSD_214_3_2} == "1"
-BUILTIN_VERSION.mDNSResponder=	214.3.2
-.  elif ${_BLTN_DNSSD_212_1} == "1"
+_DNSSD_VERSION!=${SED} -En 's,\#define[[:blank:]]+_DNS_SD_H[[:blank:]]+([0-9]+),\1,p' ${H_DNSSD}
+.  if ${_DNSSD_VERSION} == "2120100"
 BUILTIN_VERSION.mDNSResponder=	212.1
+.  elif ${_DNSSD_VERSION} == "2140302"
+BUILTIN_VERSION.mDNSResponder=	214.3.2
+.  elif ${_DNSSD_VERSION} == "2581400"
+BUILTIN_VERSION.mDNSResponder=	258.14
+.  elif ${_DNSSD_VERSION} == "3200500"
+BUILTIN_VERSION.mDNSResponder=	320.5
+.  elif ${_DNSSD_VERSION} == "3201600"
+BUILTIN_VERSION.mDNSResponder=	320.16
+.  elif ${_DNSSD_VERSION} == "8780101"
+BUILTIN_VERSION.mDNSResponder=	878.1.1
+.  elif ${_DNSSD_VERSION} == "8783004"
+BUILTIN_VERSION.mDNSResponder=	878.30.4
+.  elif ${_DNSSD_VERSION} == "16610000"
+BUILTIN_VERSION.mDNSResponder=	2559.1.1
 .  else
 BUILTIN_VERSION.mDNSResponder=	0 #unknown
 .  endif
 BUILTIN_PKG.mDNSResponder=	mDNSResponder-${BUILTIN_VERSION.mDNSResponder}
 .endif
+MAKEVARS+=			BUILTIN_PKG.mDNSResponder
 
 ###
 ### Determine whether we should use the built-in implementation if it
@@ -77,4 +75,4 @@ USE_BUILTIN.mDNSResponder!=							\
 .    endif
 .  endif  # PREFER.mDNSResponder
 .endif
-MAKEVARS+=	USE_BUILTIN.mDNSResponder
+MAKEVARS+=			USE_BUILTIN.mDNSResponder

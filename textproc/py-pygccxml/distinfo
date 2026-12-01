@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2023/07/02 12:39:23 wiz Exp $
+
+BLAKE2s (pygccxml-2.2.1.tar.gz) = 7514ead8983b8b2ab31b0b2d564d09cec6b4df2b40fcdb9986545e7f035d7bd4
+SHA512 (pygccxml-2.2.1.tar.gz) = 32013617d4d632617b616d3787631c5b09da441a87bb15b88e3b287f17b85e1388308e85dd385276966ac09114536a5863edd5fbb96539547783fd2d41c6e8ce
+Size (pygccxml-2.2.1.tar.gz) = 3170283 bytes

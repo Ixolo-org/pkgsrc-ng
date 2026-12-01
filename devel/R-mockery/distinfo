@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2024/01/21 13:47:36 mef Exp $
+
+BLAKE2s (R/mockery_0.4.4.tar.gz) = 2d4ff2066940b1836137ee44da80551ba1cac9e8ea28b5b11d8f565b1fc51124
+SHA512 (R/mockery_0.4.4.tar.gz) = 7389750d03dd98aa493f08869216d3adf5acf25dd88239f55f1975fec5211085f3ab6d3711fa6a513a3c36103ae91255316680abe909c1302690b08b4587f5b7
+Size (R/mockery_0.4.4.tar.gz) = 20754 bytes

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.30 2016/08/26 14:49:19 mef Exp $
+$NetBSD: distinfo,v 1.74 2025/05/02 01:18:41 wen Exp $
 
-SHA1 (CPAN-Perl-Releases-2.92.tar.gz) = 651276764055c6a99d07cfde41f30d8864f9a2c5
-RMD160 (CPAN-Perl-Releases-2.92.tar.gz) = 20819e3cd0a4a62ca97d25b048338703e4e92a27
-SHA512 (CPAN-Perl-Releases-2.92.tar.gz) = 2b944eb7113a5cf1134f5acc5be5e3f61363a9a3937634dc18e115c46c3c2c04d416ffd2355a9cbccc090025204314da21b352e3b9c41ae0ba92e300b1da1dfc
-Size (CPAN-Perl-Releases-2.92.tar.gz) = 24687 bytes
+BLAKE2s (CPAN-Perl-Releases-5.20250422.tar.gz) = 997f5b987a12e5595a9f3989b592efe0199b4573eace5dd313effb6aae553dd2
+SHA512 (CPAN-Perl-Releases-5.20250422.tar.gz) = e64449937f65c40607d0600ff46cabd478f31bbb530dd9fd544479586efe4ab6756d30b219f8a0d8c2b6fa96273e42d9679ea1735de84891a036fbb37ac9cdba
+Size (CPAN-Perl-Releases-5.20250422.tar.gz) = 23536 bytes

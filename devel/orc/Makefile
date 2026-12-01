@@ -1,6 +1,6 @@
-# $NetBSD: Makefile,v 1.10 2016/09/12 09:11:48 wiz Exp $
+# $NetBSD: Makefile,v 1.34 2026/09/10 12:11:01 adam Exp $
 
-DISTNAME=	orc-0.4.26
+DISTNAME=	orc-0.4.44
 CATEGORIES=	devel
 MASTER_SITES=	https://gstreamer.freedesktop.org/src/orc/
 EXTRACT_SUFX=	.tar.xz
@@ -10,12 +10,21 @@ HOMEPAGE=	https://gstreamer.freedesktop.org/modules/orc.html
 COMMENT=	Compiler for vector operations
 LICENSE=	modified-bsd
 
-GNU_CONFIGURE=	yes
-USE_LIBTOOL=	yes
-USE_TOOLS=	gmake
+USE_CC_FEATURES=	c99
+FORCE_C_STD=		gnu99
 
-PKGCONFIG_OVERRIDE+=	orc.pc.in
-TEST_TARGET=	check
+PKGCONFIG_OVERRIDE+=		output/orc-0.4.pc
+PKGCONFIG_OVERRIDE+=		output/meson-private/orc-test-0.4.pc
+PKGCONFIG_OVERRIDE_STAGE=	post-configure
 
+MAKE_ENV+=	LD_LIBRARY_PATH=${WRKSRC}/output/orc:${WRKSRC}/output/orc-test
+# For Darwin
+MAKE_ENV+=	DYLD_LIBRARY_PATH=${WRKSRC}/output/orc:${WRKSRC}/output/orc-test
+
+MESON_ARGS+=	-Dhotdoc=disabled
+
+PYTHON_FOR_BUILD_ONLY=	tool
+
+.include "../../devel/meson/build.mk"
 .include "../../mk/pthread.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

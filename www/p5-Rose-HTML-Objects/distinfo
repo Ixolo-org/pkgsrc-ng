@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.14 2016/01/31 12:50:58 mef Exp $
+$NetBSD: distinfo,v 1.18 2025/02/03 01:38:09 wen Exp $
 
-SHA1 (Rose-HTML-Objects-0.623.tar.gz) = dd2e684f712aa7b56f9a898a356249ccc5f16259
-RMD160 (Rose-HTML-Objects-0.623.tar.gz) = c468fe02a5be0fd2ba0821b3b5d106859ff2567a
-SHA512 (Rose-HTML-Objects-0.623.tar.gz) = beba02c6f6c4fb923fcf256e2cceab3ddf285cf77b00c8087ecaa4a90a645c3f9aba139df882cc4e794dff922983ecb359f7eeb2792b9930f514d1076e3ecc48
-Size (Rose-HTML-Objects-0.623.tar.gz) = 204561 bytes
+BLAKE2s (Rose-HTML-Objects-0.627.tar.gz) = 92902e184e87234dc14f2c33c196d5ed8e852233a82b7f1c57875fa3b3b21a81
+SHA512 (Rose-HTML-Objects-0.627.tar.gz) = e5f6eccfbd98f73883ffd631ecd9a0d4f1bdca6d843869edc8f6010f6af4636f300afe7a73fe4f5a72fef0c28000dfe1432762e2b9349e4b25a1b1a95dc49dbc
+Size (Rose-HTML-Objects-0.627.tar.gz) = 210656 bytes

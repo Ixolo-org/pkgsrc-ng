@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.9 2024/12/14 09:58:50 mef Exp $
+
+BLAKE2s (R/jsonlite_1.8.9.tar.gz) = 87cbfad79da78574512711f656703bd0f5691d914be46af3023e51c47f27179e
+SHA512 (R/jsonlite_1.8.9.tar.gz) = 1ad7ebb9b4405d194d6a6335d663928ef9ea485280ec9441ddd502e3588dae1c3912a0d17bcfbe2699dac7010dc82d3c34e720463bb7282b749eac549659d47b
+Size (R/jsonlite_1.8.9.tar.gz) = 1055633 bytes

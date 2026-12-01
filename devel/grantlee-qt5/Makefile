@@ -1,24 +1,24 @@
-# $NetBSD: Makefile,v 1.2 2016/08/04 17:03:31 ryoon Exp $
-#
+# $NetBSD: Makefile,v 1.68 2026/09/02 19:01:27 wiz Exp $
 
-DISTNAME=	grantlee-5.1.0
+DISTNAME=	grantlee-5.3.1
 PKGNAME=	${DISTNAME:S/-/-qt5-/}
-PKGREVISION=	1
+PKGREVISION=	16
 CATEGORIES=	devel
-MASTER_SITES=	http://downloads.grantlee.org/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=steveire/}
+GITHUB_PROJECT=	grantlee
+GITHUB_RELEASE=	v${PKGVERSION_NOREV}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.gitorious.org/grantlee/pages/Home
+HOMEPAGE=	https://github.com/steveire/grantlee
 COMMENT=	String template engine in QT5 based on Django template system
-LICENSE=	gnu-lgpl-v3
+LICENSE=	gnu-lgpl-v2.1
 
-USE_LANGUAGES=  c c++
-USE_CMAKE=      yes
+USE_LANGUAGES=	c c++
 
-# Unbreak nested templates https://github.com/steveire/grantlee/issues/27
-post-patch:
-	cd ${WRKSRC}; find . -type f -name '*.h' -exec sed -e 's|>>|> >|g' -i {} \;
+BUILDLINK_TRANSFORM+=	rm:-Wl,--fatal-warnings
 
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_POLICY_VERSION_MINIMUM=3.5
+
+.include "../../devel/cmake/build.mk"
 .include "../../x11/qt5-qtscript/buildlink3.mk"
-
 .include "../../mk/bsd.pkg.mk"

@@ -1,11 +1,11 @@
-# $NetBSD: options.mk,v 1.2 2013/10/25 06:53:33 wiz Exp $
+# $NetBSD: options.mk,v 1.5 2025/01/06 21:56:34 wiz Exp $
 #
 
-PKG_OPTIONS_VAR=	PKG_OPTIONS.mc
+PKG_OPTIONS_VAR=		PKG_OPTIONS.mc
 PKG_OPTIONS_REQUIRED_GROUPS=	screen
 PKG_OPTIONS_GROUP.screen=	ncurses slang
-PKG_SUPPORTED_OPTIONS=	glib12 mc-charset mc-edit mc-samba mc-subshell mc-vfs x11
-PKG_SUGGESTED_OPTIONS=	mc-charset mc-edit mc-subshell mc-vfs slang
+PKG_SUPPORTED_OPTIONS=		glib12 mc-charset mc-edit mc-samba mc-subshell mc-vfs x11
+PKG_SUGGESTED_OPTIONS=		mc-charset mc-edit mc-subshell mc-vfs slang
 
 .include "../../mk/bsd.options.mk"
 
@@ -76,9 +76,8 @@ CONFIGURE_ARGS+=		--without-x
 ### SLang (the default), which is distributed with the Midnight Commander.
 .if !empty(PKG_OPTIONS:Mslang)
 CONFIGURE_ARGS+=	--with-screen=slang
-.include "../../devel/libslang2/buildlink3.mk"
+.include "../../devel/libslang/buildlink3.mk"
 .elif !empty(PKG_OPTIONS:Mncurses)
-USE_NCURSES=		yes
 CONFIGURE_ARGS+=	--with-screen=ncurses
 .include "../../devel/ncurses/buildlink3.mk"
 .else

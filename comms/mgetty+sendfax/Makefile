@@ -1,8 +1,8 @@
-# $NetBSD: Makefile,v 1.95 2016/07/09 06:37:55 wiz Exp $
+# $NetBSD: Makefile,v 1.102 2026/08/04 20:28:46 wiz Exp $
 
 DISTNAME=	mgetty1.1.37-Jun05
 PKGNAME=	mgetty-1.1.37
-PKGREVISION=	16
+PKGREVISION=	21
 CATEGORIES=	comms
 MASTER_SITES=	ftp://alpha.greenie.net/pub/mgetty/source/1.1/
 
@@ -15,7 +15,7 @@ DEPENDS+=	netpbm-[0-9]*:../../graphics/netpbm
 
 MAKE_JOBS_SAFE=		no
 
-BUILD_DEPENDS+=	texi2roff-[0-9]*:../../textproc/texi2roff
+TOOL_DEPENDS+=	texi2roff-[0-9]*:../../textproc/texi2roff
 
 CONFLICTS=	hylafax-[0-9]*
 
@@ -94,5 +94,11 @@ post-extract:
 
 do-configure:
 	mv ${WRKSRC}/doc/fax.1in ${WRKSRC}/doc/sendfax.1in
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../mk/bsd.pkg.mk"

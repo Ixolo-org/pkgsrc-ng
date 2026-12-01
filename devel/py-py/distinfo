@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.9 2015/11/03 03:29:12 agc Exp $
+$NetBSD: distinfo,v 1.23 2022/02/23 11:45:52 adam Exp $
 
-SHA1 (py-1.4.30.tar.gz) = 457b6f1d2987bb36cff8ff0e6a0afb3894e4d580
-RMD160 (py-1.4.30.tar.gz) = c59248781f34f0061bd6431a3d990c86811ebb30
-SHA512 (py-1.4.30.tar.gz) = dd9d92f8eaf8e5fc61bfb7feb4b07df5ae1745ebf88bcbe9d62589caa9e1f7d8beae5b2d20b407520919e47391cd50cf2d5323556fa5bd90a37e120b1d394d7a
-Size (py-1.4.30.tar.gz) = 191796 bytes
+BLAKE2s (py-1.11.0.tar.gz) = 0e579117b182923602064e09921441c4153756ee5d016d069d9ca6c4d8289f94
+SHA512 (py-1.11.0.tar.gz) = ce8dd791f9f6dd7e60a6caad32ff5cb816389a0840436efdedf4e0d4b0bfa09f7aea9e7c31d89903c72fe6ef17170a85af480525ba92c458ed73501a0420f2c4
+Size (py-1.11.0.tar.gz) = 207796 bytes

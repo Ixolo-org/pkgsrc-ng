@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2025/07/08 10:43:10 markd Exp $
+
+BLAKE2s (pysol_cards-0.24.0.tar.gz) = 2e8f168b96096f99f71a0995478a235f85b941c594f5416fc2edbe73688c00ff
+SHA512 (pysol_cards-0.24.0.tar.gz) = a03c8ad39838f4808c1a68f869969ba54f7f09dc3166e397adb9d134e51d7e7382e3a1d8074ca480544deb8746f59e32b00b846172e35127b7c227d3ede14e01
+Size (pysol_cards-0.24.0.tar.gz) = 20541 bytes

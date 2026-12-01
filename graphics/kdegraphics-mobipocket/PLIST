@@ -1,11 +1,12 @@
-@comment $NetBSD: PLIST,v 1.2 2014/11/13 20:06:29 markd Exp $
-include/qmobipocket/mobipocket.h
-include/qmobipocket/qfilestream.h
-include/qmobipocket/qmobipocket_export.h
-lib/cmake/QMobipocket/QMobipocketConfig.cmake
-lib/kde4/mobithumbnail.so
-lib/libqmobipocket.so
-lib/libqmobipocket.so.1
-lib/libqmobipocket.so.1.0.0
-lib/strigi/strigila_mobi.so
-share/kde4/services/mobithumbnail.desktop
+@comment $NetBSD: PLIST,v 1.7 2025/12/21 12:12:12 markd Exp $
+include/QMobipocket6/qmobipocket/mobipocket.h
+include/QMobipocket6/qmobipocket/qmobipocket_export.h
+include/QMobipocket6/qmobipocket_version.h
+lib/cmake/QMobipocket6/QMobipocket6Config.cmake
+lib/cmake/QMobipocket6/QMobipocket6ConfigVersion.cmake
+lib/cmake/QMobipocket6/QMobipocket6Targets-noconfig.cmake
+lib/cmake/QMobipocket6/QMobipocket6Targets.cmake
+lib/libQMobipocket6.so
+lib/libQMobipocket6.so.3
+lib/libQMobipocket6.so.3.0.0
+share/qlogging-categories6/qmobipocket.categories

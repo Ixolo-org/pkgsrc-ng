@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2016/06/16 04:06:07 markd Exp $
+$NetBSD: distinfo,v 1.13 2026/03/26 08:07:45 markd Exp $
 
-SHA1 (tex-hyphen-lithuanian-40340/hyphen-lithuanian.tar.xz) = cc3d1aeefc2bf2abd5bd63df92201b90960796eb
-RMD160 (tex-hyphen-lithuanian-40340/hyphen-lithuanian.tar.xz) = 31a874ecef4561a7eaf334825371f7dca48968da
-SHA512 (tex-hyphen-lithuanian-40340/hyphen-lithuanian.tar.xz) = bebe5e0beea0ab88b86513b86bedc7fca22fa5f5d6c17d3550761ade9175b072e893ad8b28fb00a300eaa9a75794aa84d772c636451bc0a754e01830851f88b5
-Size (tex-hyphen-lithuanian-40340/hyphen-lithuanian.tar.xz) = 7084 bytes
+BLAKE2s (hyphen-lithuanian.r78069.tar.xz) = caab4a84e40ecaccb42be5ee4d26a59a85427be686b276bb11701dbc01c410e9
+SHA512 (hyphen-lithuanian.r78069.tar.xz) = 993d1f4346a5ba77c23b615c52f4043f8e73ba3fadffce00d9653bd3c75b1ca6d5ec6874aeb2ae8222bc5bab2010109a2b4dc0c7d874c8577a3596c936f83b15
+Size (hyphen-lithuanian.r78069.tar.xz) = 7424 bytes

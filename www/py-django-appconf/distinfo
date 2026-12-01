@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2015/11/04 02:47:24 agc Exp $
+$NetBSD: distinfo,v 1.11 2025/11/11 10:46:31 adam Exp $
 
-SHA1 (django-appconf-0.6.tar.gz) = da01cae9f0c5c82647abb33eb237e325360486b1
-RMD160 (django-appconf-0.6.tar.gz) = 50b537abd2131daa9a8d776e27c1fdc79a7c6a01
-SHA512 (django-appconf-0.6.tar.gz) = d2a4aea07eeabdc32ed85cf0625702f3e7861b82d1e47660f3761dedff42a3bd3bfcc54dc3d46072758bea1a34af160f7a908bf0925c05b7409f1224f4a7245d
-Size (django-appconf-0.6.tar.gz) = 14072 bytes
+BLAKE2s (django_appconf-1.2.0.tar.gz) = 7aff640a1caf5bac538cd77a523d76f7acc8ed4887a3bb28d178bc613b56577b
+SHA512 (django_appconf-1.2.0.tar.gz) = 47e344cac2abe321c62f93850bbd774f12689ef88975fc31a00d75251fe1daae3643c14ae1460abd9ff4c400426c99fb09122567246cdcbe645e752e8376111f
+Size (django_appconf-1.2.0.tar.gz) = 16127 bytes

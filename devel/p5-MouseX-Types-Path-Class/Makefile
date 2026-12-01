@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.5 2016/06/08 19:23:19 wiz Exp $
+# $NetBSD: Makefile,v 1.18 2026/07/16 19:03:00 wiz Exp $
 #
 
 DISTNAME=		MouseX-Types-Path-Class-0.07
 PKGNAME=		p5-${DISTNAME}
-PKGREVISION=		4
+PKGREVISION=		14
 CATEGORIES=		devel perl5
 MASTER_SITES=		${MASTER_SITE_PERL_CPAN:=MouseX/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://search.cpan.org/dist/MouseX-Types-Path-Class/
+HOMEPAGE=		https://metacpan.org/release/MouseX-Types-Path-Class
 COMMENT=		Path::Class type library for Mouse
 LICENSE=		${PERL5_LICENSE}
 
@@ -20,8 +20,9 @@ DEPENDS+=		p5-Path-Class-[0-9]*:../../devel/p5-Path-Class
 
 # XXX recommends 'MouseX::Getopt' => '0.2200';
 
-BUILD_DEPENDS+=		p5-Test-UseAllModules-[0-9]*:../../devel/p5-Test-UseAllModules
+TOOL_DEPENDS+=		p5-Test-UseAllModules-[0-9]*:../../devel/p5-Test-UseAllModules
 
+MAKE_ENV+=	PERL_USE_UNSAFE_INC=1
 
 .include "../../lang/perl5/module.mk"
 .include "../../mk/bsd.pkg.mk"

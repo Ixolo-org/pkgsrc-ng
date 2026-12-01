@@ -1,21 +1,23 @@
-# $NetBSD: Makefile,v 1.4 2016/04/15 10:23:10 wiz Exp $
+# $NetBSD: Makefile,v 1.37 2026/08/24 08:42:10 adam Exp $
 
-DISTNAME=	innoextract-1.6
+DISTNAME=	innoextract-1.9
+PKGREVISION=	15
 CATEGORIES=	archivers
-MASTER_SITES=	http://constexpr.org/innoextract/files/
+MASTER_SITES=	https://constexpr.org/innoextract/files/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://constexpr.org/innoextract/
+HOMEPAGE=	https://constexpr.org/innoextract/
 COMMENT=	Tool to unpack installers created by Inno Setup
 LICENSE=	zlib
 
-USE_CMAKE=	yes
-USE_LANGUAGES=	c c++
+USE_CXX_FEATURES=	filesystem
+USE_LANGUAGES=		c c++
 
-CMAKE_ARGS+=	-DCMAKE_INSTALL_MANDIR=${PREFIX}/${PKGMANDIR}
-CMAKE_ARGS+=	-DUSE_CXX11=OFF
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_INSTALL_MANDIR=${PREFIX}/${PKGMANDIR}
+CMAKE_CONFIGURE_ARGS+=	-DSET_OPTIMIZATION_FLAGS=OFF
 
 .include "../../archivers/xz/buildlink3.mk"
 .include "../../converters/libiconv/buildlink3.mk"
 .include "../../devel/boost-libs/buildlink3.mk"
+.include "../../devel/cmake/build.mk"
 .include "../../mk/bsd.pkg.mk"

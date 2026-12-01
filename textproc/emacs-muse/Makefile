@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.7 2013/02/17 19:18:08 dholland Exp $
-#
+# $NetBSD: Makefile,v 1.13 2023/12/30 16:40:42 zafer Exp $
 
-DISTNAME=	muse-3.11
+DISTNAME=	muse-3.20
 PKGNAME=	${EMACS_PKGNAME_PREFIX}emacs-${DISTNAME}
 PKGREVISION=	2
 CATEGORIES=	textproc editors
-MASTER_SITES=	http://download.gna.org/muse-el/
+MASTER_SITES=	#
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://mwolson.org/projects/EmacsMuse.html
+HOMEPAGE=	https://www.gnu.org/software/emacs-muse/index.html
 COMMENT=	Publishing environment for Emacs
 LICENSE=	gnu-gpl-v3
 
@@ -16,7 +15,7 @@ USE_LANGUAGES=	# none
 USE_TOOLS+=	gmake makeinfo
 INFO_FILES=	yes
 
-MAKE_FLAGS+=	-I..
+MAKE_FLAGS+=		-I..
 INSTALLATION_DIRS=	share/doc/emacs-muse share/examples/emacs-muse
 
 pre-build:

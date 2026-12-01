@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2016/08/05 15:58:32 tsutsui Exp $
+$NetBSD: distinfo,v 1.9 2021/10/26 10:19:30 nia Exp $
 
-SHA1 (delayer-deferred-1.0.4.gem) = 9df59c7e08885d1707b241248e45f1ddfc01bcf6
-RMD160 (delayer-deferred-1.0.4.gem) = e18799f5e975b65b0f5339ed54db4cdcf580ef4f
-SHA512 (delayer-deferred-1.0.4.gem) = 2e17bee9931bc1153c3d4c3f1db845c48b7ab1445c494ed1d5fb7316b8a4d8ea75962f11756550bdfb3a3f6e68928b16645de279c60900483f7de4767061b7a4
-Size (delayer-deferred-1.0.4.gem) = 11776 bytes
+BLAKE2s (delayer-deferred-2.2.0.gem) = 2f6f086b486f835d8ceef9271bae41c438f80d9542c86376083b1808823e2a41
+SHA512 (delayer-deferred-2.2.0.gem) = f285183556d8414db6467cf51a6bb123b2b5db3b517295464e8d0205f25b7bad61ee9364277916e30f0bde4453a7bf4666bd71f0a54faa4506ed8d339507418d
+Size (delayer-deferred-2.2.0.gem) = 22016 bytes

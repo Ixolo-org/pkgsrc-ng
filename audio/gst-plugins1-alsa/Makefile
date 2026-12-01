@@ -1,9 +1,15 @@
-# $NetBSD: Makefile,v 1.2 2014/08/08 21:31:06 wiz Exp $
+# $NetBSD: Makefile,v 1.8 2026/09/02 19:00:50 wiz Exp $
 
-GST_PLUGINS1_NAME=	alsa
-GST_PLUGINS1_DIRS=	ext/alsa
+PKGNAME=	${DISTNAME:S/plugins/plugins1/:S/-base/-alsa/}
+PKGREVISION=	1
+CATEGORIES=	audio gnome
+
+COMMENT=	Open source multimedia framework - ALSA (Linux audio) plugin
+
+GST_EXT_BUILD=	# defined
+GST_PLUGINS+=	alsa
 
 .include "../../multimedia/gst-plugins1-base/Makefile.common"
-
+.include "../../multimedia/gst-plugins1-base/buildlink3.mk"
 .include "../../audio/alsa-lib/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

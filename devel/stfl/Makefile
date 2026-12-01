@@ -1,7 +1,7 @@
-# $NetBSD: Makefile,v 1.3 2016/07/09 06:38:13 wiz Exp $
+# $NetBSD: Makefile,v 1.10 2023/07/09 15:16:33 nia Exp $
 
 DISTNAME=	stfl-0.24
-PKGREVISION=	2
+PKGREVISION=	8
 CATEGORIES=	devel
 MASTER_SITES=	http://www.clifford.at/stfl/
 
@@ -13,7 +13,7 @@ LICENSE=	gnu-lgpl-v3
 NO_CONFIGURE=	yes
 USE_TOOLS+=	gmake perl
 USE_LIBTOOL=	yes
-USE_CURSES=		wide
+USE_CURSES=	wide
 
 INSTALL_MAKE_FLAGS+=	prefix=${PREFIX}
 

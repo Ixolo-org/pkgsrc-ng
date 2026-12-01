@@ -1,9 +1,7 @@
-$NetBSD: distinfo,v 1.17 2016/05/19 07:09:03 wiz Exp $
+$NetBSD: distinfo,v 1.28 2025/02/21 10:22:11 nia Exp $
 
-SHA1 (libxcb-1.12.tar.bz2) = 2f03490d1c75c8a3f902f74b717af6501773926a
-RMD160 (libxcb-1.12.tar.bz2) = 6deb619ae87e84f014987c24abdc46e44b21197c
-SHA512 (libxcb-1.12.tar.bz2) = 4ce3e3f62b7e1c3a9e61c149c720ef2a4a760539ea615d7d52ae39e7f5a08456dc87d7a1ac5d85ca15dcc468a9a02d56fb8f8f6361c959af9b8780f011995896
-Size (libxcb-1.12.tar.bz2) = 613822 bytes
-SHA1 (patch-aa) = 813338a15543787f489b23274c526185008bbce3
+BLAKE2s (libxcb-1.17.0.tar.xz) = ff95a7342e3a59c8b50552e1c860e1c33eba9629483c635f796f6f3998888699
+SHA512 (libxcb-1.17.0.tar.xz) = 945b1f28e8b407a4d0ebf88c99ef3cbef763fd75e6eaa8e971946e44ce8dbe9b478c56ae85aaaadab7fdb25987e88570d9d4fb9ad2febd6d6bf21d644a0e10d0
+Size (libxcb-1.17.0.tar.xz) = 455208 bytes
 SHA1 (patch-ai) = 637affb3aa2f7d40e0aada4dadab8c695ea74b6f
-SHA1 (patch-src_c__client.py) = 68023c346ad38b85e25c53f997f2b19dec7f0967
+SHA1 (patch-configure) = 313967aa9534f4cce026a1aa6b23e1cf8601bcf7

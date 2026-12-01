@@ -1,24 +1,25 @@
-# $NetBSD: Makefile,v 1.56 2016/08/03 10:22:45 adam Exp $
+# $NetBSD: Makefile,v 1.98 2026/09/02 19:02:07 wiz Exp $
 
-DISTNAME=	ccgo-0.3.6.3
-PKGREVISION=	24
+DISTNAME=	ccgo-0.3.6.5
+PKGREVISION=	38
 CATEGORIES=	games
-MASTER_SITES=	http://ccdw.org/~cjj/prog/ccgo/src/
+MASTER_SITES=	https://ccdw.org/~cjj/prog/ccgo/src/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ccdw.org/~cjj/prog/ccgo/
+HOMEPAGE=	https://ccdw.org/~cjj/prog/ccgo/
 COMMENT=	Go board with IGS and gnugo interface
+LICENSE=	gnu-gpl-v3
 
 DEPENDS+=	gnugo>=3.4:../../games/gnugo
 
-USE_LANGUAGES=		c c++
+USE_LANGUAGES=		c c++11
 USE_TOOLS+=		msgfmt pkg-config
 USE_PKGLOCALEDIR=	yes
 GNU_CONFIGURE=		yes
 
 SUBST_CLASSES+=		ccgo
 SUBST_STAGE.ccgo=	pre-configure
-SUBST_FILES.ccgo=	game_setup.cc settings.cc
+SUBST_FILES.ccgo=	game_setup.cc
 SUBST_MESSAGE.ccgo=	Fixing paths to gnugo.
 SUBST_SED.ccgo=		-e 's|/usr/games/gnugo|${LOCALBASE}/bin/gnugo|g'
 

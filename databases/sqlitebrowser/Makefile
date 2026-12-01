@@ -1,21 +1,26 @@
-# $NetBSD: Makefile,v 1.20 2016/04/11 19:01:46 ryoon Exp $
+# $NetBSD: Makefile,v 1.81 2026/09/02 19:01:19 wiz Exp $
 
-DISTNAME=	sqlitebrowser-3.8.0
-PKGREVISION=	2
+DISTNAME=	sqlitebrowser-3.13.1
+PKGREVISION=	10
 CATEGORIES=	databases x11
 MASTER_SITES=	${MASTER_SITE_GITHUB:=sqlitebrowser/}
-GITHUB_PROJECT=	sqlitebrowser
 GITHUB_TAG=	v${PKGVERSION_NOREV}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-COMMENT=	Qt4 lightweight GUI editor/viewer for SQLite Databases
-HOMEPAGE=	http://sqlitebrowser.org/
+COMMENT=	Qt5 lightweight GUI editor/viewer for SQLite Databases
+HOMEPAGE=	https://sqlitebrowser.org/
 LICENSE=	mpl-2.0 OR gnu-gpl-v3
 
-USE_LANGUAGES=	c c++
-USE_CMAKE=	yes
+USE_CXX_FEATURES=	c++14
+USE_LANGUAGES=		c c++
+
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_POLICY_VERSION_MINIMUM=3.5
 
 .include "../../databases/sqlite3/buildlink3.mk"
-.include "../../x11/qt4-libs/buildlink3.mk"
-.include "../../x11/qt4-tools/buildlink3.mk"
+.include "../../devel/cmake/build.mk"
+.include "../../graphics/hicolor-icon-theme/buildlink3.mk"
+.include "../../sysutils/desktop-file-utils/desktopdb.mk"
+.include "../../x11/qt5-qtbase/buildlink3.mk"
+.include "../../x11/qt5-qscintilla/buildlink3.mk"
+.include "../../x11/qt5-qttools/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

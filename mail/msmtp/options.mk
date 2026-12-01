@@ -1,77 +1,58 @@
-# $NetBSD: options.mk,v 1.15 2016/06/07 07:08:30 leot Exp $
+# $NetBSD: options.mk,v 1.18 2025/02/21 17:50:05 schmonz Exp $
 
-PKG_OPTIONS_VAR=	PKG_OPTIONS.msmtp
-
+PKG_OPTIONS_VAR=		PKG_OPTIONS.msmtp
+PKG_SUPPORTED_OPTIONS=		gsasl idn scripts secret
 PKG_OPTIONS_OPTIONAL_GROUPS=	ssl
 PKG_OPTIONS_GROUP.ssl=		gnutls ssl
-
-PKG_SUPPORTED_OPTIONS=	gsasl idn inet6 scripts secret
-PKG_SUGGESTED_OPTIONS=	inet6 ssl
+PKG_SUGGESTED_OPTIONS=		ssl
 
 .include "../../mk/bsd.options.mk"
 
-###
-### SSL support
-###
-.if !empty(PKG_OPTIONS:Mssl)
-.  include "../../security/openssl/buildlink3.mk"
-CONFIGURE_ARGS+=	--with-ssl=openssl
-CONFIGURE_ARGS+=	--with-libssl-prefix=${BUILDLINK_PREFIX.openssl}
-.elif !empty(PKG_OPTIONS:Mgnutls)
+.if !empty(PKG_OPTIONS:Mgnutls)
+CONFIGURE_ARGS+=	--with-tls=gnutls
 .  include "../../security/gnutls/buildlink3.mk"
-CONFIGURE_ARGS+=	--with-ssl=gnutls
-CONFIGURE_ARGS+=	--with-libgnutls-prefix=${BUILDLINK_PREFIX.gnutls}
+.elif !empty(PKG_OPTIONS:Mssl)
+CONFIGURE_ARGS+=	--with-tls=openssl
+.  include "../../security/openssl/buildlink3.mk"
 .else
-CONFIGURE_ARGS+=	--disable-ssl
+CONFIGURE_ARGS+=	--disable-tls
 .endif
 
-###
-### GNUsasl support
-###
 .if !empty(PKG_OPTIONS:Mgsasl)
-.  include "../../security/gsasl/buildlink3.mk"
 CONFIGURE_ARGS+=	--with-libgsasl
-CONFIGURE_ARGS+=	--with-libgsasl-prefix=${BUILDLINK_PREFIX.gsasl}
+BUILDLINK_API_DEPENDS.gsasl+=	gsasl>=2.1
+.  include "../../security/gsasl/buildlink3.mk"
 .else
 CONFIGURE_ARGS+=	--without-libgsasl
 .endif
 
-###
-### Internationalized Domain Names (IDN) support
-###
 .if !empty(PKG_OPTIONS:Midn)
-.  include "../../devel/libidn/buildlink3.mk"
+.  include "../../devel/libidn2/buildlink3.mk"
 CONFIGURE_ARGS+=	--with-libidn
-CONFIGURE_ARGS+=	--with-libidn-prefix=${BUILDLINK_PREFIX.libidn}
 .else
 CONFIGURE_ARGS+=	--without-libidn
 .endif
 
-###
-### GNOME keyring support (via libsecret)
-###
 .if !empty(PKG_OPTIONS:Msecret)
 .  include "../../security/libsecret/buildlink3.mk"
 CONFIGURE_ARGS+=	--with-libsecret
-USE_TOOLS+=		pkg-config
 .else
 CONFIGURE_ARGS+=	--without-libsecret
 .endif
 
-###
-### Install additional scripts
-###
+.PHONY: install-msmtp-scripts
+PLIST_VARS+=		scripts
 .if !empty(PKG_OPTIONS:Mscripts)
-CHECK_INTERPRETER_SKIP+=	share/msmtp/find_alias/find_alias_for_msmtp.sh \
-				share/msmtp/msmtpq/msmtp-queue \
-				share/msmtp/msmtpq/msmtpq \
-				share/msmtp/msmtpqueue/msmtp-enqueue.sh \
-				share/msmtp/msmtpqueue/msmtp-listqueue.sh \
-				share/msmtp/msmtpqueue/msmtp-runqueue.sh \
-				share/msmtp/set_sendmail/set_sendmail.sh
 PLIST.scripts=		yes
-USE_TOOLS+=		pax
+USE_TOOLS+=		bash:run pax
 INSTALLATION_DIRS+=	share/msmtp
+REPLACE_BASH+=		scripts/find_alias/find_alias_for_msmtp.sh
+REPLACE_BASH+=		scripts/msmtpq/msmtp-queue
+REPLACE_SH+=		scripts/msmtpq/msmtpq
+REPLACE_SH+=		scripts/msmtpqueue/msmtp-enqueue.sh
+REPLACE_SH+=		scripts/msmtpqueue/msmtp-listqueue.sh
+REPLACE_SH+=		scripts/msmtpqueue/msmtp-runqueue.sh
+REPLACE_BASH+=		scripts/set_sendmail/set_sendmail.sh
 install-msmtp-scripts:
 	cd ${WRKSRC}/scripts && \
 		pax -rw find_alias msmtpq msmtpqueue \

@@ -1,0 +1,30 @@
+# $NetBSD: Makefile.common,v 1.11 2025/09/27 07:09:27 adam Exp $
+#
+# used by math/libixion/Makefile
+# used by math/py-libixion/Makefile
+
+DISTNAME=	libixion-0.20.0
+CATEGORIES=	math devel
+MASTER_SITES=	https://gitlab.com/api/v4/projects/ixion%2Fixion/packages/generic/source/${PKGVERSION_NOREV}/
+EXTRACT_SUFX=	.tar.xz
+
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://gitlab.com/ixion/ixion
+COMMENT=	General purpose formula parser & interpreter
+LICENSE=	mpl-2.0
+
+PATCHDIR=	${.CURDIR}/../../math/libixion/patches
+DISTINFO_FILE=	${.CURDIR}/../../math/libixion/distinfo
+
+USE_CXX_FEATURES=	c++17
+USE_LANGUAGES=		c c++
+USE_LIBTOOL=		yes
+USE_TOOLS+=		pkg-config
+GNU_CONFIGURE=		yes
+
+BUILDLINK_TRANSFORM.NetBSD+=	rm:-ldl
+BUILDLINK_TRANSFORM.SunOS+=	rm:-Wl,--no-as-needed
+
+PTHREAD_AUTO_VARS=	yes
+
+.include "../../devel/spdlog/buildlink3.mk"

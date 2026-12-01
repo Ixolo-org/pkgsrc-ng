@@ -1,10 +1,10 @@
-# $NetBSD: Makefile,v 1.25 2012/10/02 23:47:57 asau Exp $
+# $NetBSD: Makefile,v 1.28 2025/04/21 16:21:40 wiz Exp $
 
 DISTNAME=	maplay1_2
 PKGNAME=	maplay-1.2
 PKGREVISION=	1
 CATEGORIES=	audio
-MASTER_SITES=	ftp://ftp.cs.tu-berlin.de/pub/misc/maplay1.2/
+#MASTER_SITES=	ftp://ftp.cs.tu-berlin.de/pub/misc/maplay1.2/
 EXTRACT_SUFX=	.tar
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
@@ -13,8 +13,7 @@ LICENSE=	gnu-gpl-v2
 
 WRKSRC=		${WRKDIR}
 
-USE_LANGUAGES=	c++
-NOT_FOR_PLATFORM=	Interix-*-*
+USE_LANGUAGES=		c++
 
 INSTALLATION_DIRS=	bin
 

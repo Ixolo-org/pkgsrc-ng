@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.3 2015/11/04 02:47:10 agc Exp $
+$NetBSD: distinfo,v 1.13 2026/07/26 17:51:58 wiz Exp $
 
-SHA1 (HTTP-Cookies-6.01.tar.gz) = a8601a34e62666572bc8a4a98f56822b008afd17
-RMD160 (HTTP-Cookies-6.01.tar.gz) = 2c0e5956cf9afca45e182a9824702a8e4154e053
-SHA512 (HTTP-Cookies-6.01.tar.gz) = 64058cc23275c13533b1688068e7ecc6297ac696f3812c6d5c732185130d68ed6be0be6f4b604ef023a2b02bbb80a7f5bdb774335784be40261329a588cf5247
-Size (HTTP-Cookies-6.01.tar.gz) = 18751 bytes
+BLAKE2s (HTTP-Cookies-6.12.tar.gz) = 45244b7d428741a4fcd1abb283d904f02d5b54520112e7c9b1020d083e286681
+SHA512 (HTTP-Cookies-6.12.tar.gz) = 3ef2bef4bdd38a2785463ccdbec0f7c8a1fb95db286c3fd23499dfdccc572c0d396a1a6810cfb6a9f454a95d502d24d21c756653564f86c7c3aa3a2b2a5deb83
+Size (HTTP-Cookies-6.12.tar.gz) = 49359 bytes

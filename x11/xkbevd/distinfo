@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.3 2015/11/04 03:29:08 agc Exp $
+$NetBSD: distinfo,v 1.7 2024/12/05 08:01:54 wiz Exp $
 
-SHA1 (xkbevd-1.1.4.tar.bz2) = 629fea940692f9d971dfae36cd697b13337caaba
-RMD160 (xkbevd-1.1.4.tar.bz2) = 90983b91244ef1ec985702d2e113d08f4ca20083
-SHA512 (xkbevd-1.1.4.tar.bz2) = 7628eddd0e1dc0c4df8e61eb3f6a6bf0e9d92a87e96bb2f5248ba5bd3d99d868885c36860b78e8ea2eaba3bb9a420067ef95c4d58c1254fa3d12fb25dd4e60e7
-Size (xkbevd-1.1.4.tar.bz2) = 151991 bytes
+BLAKE2s (xkbevd-1.1.6.tar.xz) = c775f7884caf27cf83114f7c339597b44f0320890f07468c1e49a810f370ac92
+SHA512 (xkbevd-1.1.6.tar.xz) = 5120909376d11c1b153198ba887c1af8c0398f2a7ded8ec85402418f9837730cc4ca689773f326f4f74dc348942644ab0159bd2c973de0007d21a4f14731ac1a
+Size (xkbevd-1.1.6.tar.xz) = 150004 bytes

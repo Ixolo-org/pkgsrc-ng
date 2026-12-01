@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.9 2026/02/09 12:58:47 adam Exp $
+
+BLAKE2s (itemloaders-1.4.0.tar.gz) = 4f3c4171fb57797655ae9500187900fb97125f92ad51e0772ae53850ebb4961c
+SHA512 (itemloaders-1.4.0.tar.gz) = cb5b70584043a33b92bf54d669c9f302ea8951f014663b889e0abc2d37c6877cf464bdc32f2c4356232aa3236a84a823b5641ed4e540f4b81b4a365c5f5f36df
+Size (itemloaders-1.4.0.tar.gz) = 29740 bytes

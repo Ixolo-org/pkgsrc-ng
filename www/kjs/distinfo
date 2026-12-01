@@ -1,8 +1,7 @@
-$NetBSD: distinfo,v 1.1 2016/08/21 22:27:17 markd Exp $
+$NetBSD: distinfo,v 1.17 2024/06/07 23:55:48 markd Exp $
 
-SHA1 (kjs-5.25.0.tar.xz) = d7b4fbbd18c47d88b9c2179bcccc737cb0ce05a2
-RMD160 (kjs-5.25.0.tar.xz) = 5f13517de705c4ca99306c90f0ca73439d6743f8
-SHA512 (kjs-5.25.0.tar.xz) = bdd35152d41b9ff7bf5eff5c403ee60d04b7f0ca10270e29b9101044daa000a600354fce752509e978bc82d56f2181353d7d3064de3bebf635b3ab5a9339ae6b
-Size (kjs-5.25.0.tar.xz) = 294252 bytes
+BLAKE2s (kjs-5.116.0.tar.xz) = 90333cbd90153b186ad73182e130315fabd6eff3142330bee77a939a87fe6a6f
+SHA512 (kjs-5.116.0.tar.xz) = 418b8f89e05259b912865e1b9777ba0dc8aa10f69b0359f48ecb33495fdb3ec3906d02d825fe307c0b2ffad45e7c28458da0b0b23cf75e492e970e002b090113
+Size (kjs-5.116.0.tar.xz) = 339828 bytes
 SHA1 (patch-src_kjs_JSImmediate.h) = 1d8c55b64244cca2faf97cc4367325d69794337d
 SHA1 (patch-src_wtf_DisallowCType.h) = 7fa9115842df5339a457851090b80f072cbf4944

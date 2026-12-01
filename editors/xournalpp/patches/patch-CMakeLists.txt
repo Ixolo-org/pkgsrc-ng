@@ -1,0 +1,17 @@
+$NetBSD: patch-CMakeLists.txt,v 1.5 2026/02/09 22:55:41 yhardy Exp $
+
+Find pkgsrc lua with pkg-config.
+
+Unconditionally install desktop files and make dependencies explicit.
+
+--- CMakeLists.txt.orig	2026-02-03 08:56:24.000000000 +0000
++++ CMakeLists.txt
+@@ -34,7 +34,7 @@ set(CMAKE_PROJECT_VERSION ${PROJECT_VERS
+ set(PROJECT_CONTACT "core.xournalpp@github.com")
+ 
+ ## CMAKE_Variables
+-set(CMAKE_MODULE_PATH "${PROJECT_SOURCE_DIR}/cmake/find" "${PROJECT_SOURCE_DIR}/cmake/include")
++set(CMAKE_MODULE_PATH "${PKGSRC_CMAKE_MODS}" "${PROJECT_SOURCE_DIR}/cmake/find" "${PROJECT_SOURCE_DIR}/cmake/include")
+ set(CMAKE_CXX_STANDARD 20)
+ set(CMAKE_CXX_STANDARD_REQUIRED ON)
+ set(CMAKE_CXX_EXTENSIONS OFF)

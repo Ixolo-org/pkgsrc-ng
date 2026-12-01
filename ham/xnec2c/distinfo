@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.8 2016/07/14 11:59:06 mef Exp $
+$NetBSD: distinfo,v 1.15 2023/12/18 14:19:35 mef Exp $
 
-SHA1 (xnec2c-3.5.tar.bz2) = bbcd26f703be5d3b46292ea8f5260fc075ac758f
-RMD160 (xnec2c-3.5.tar.bz2) = f035fb505d0360a35173a7ae1ef820773031b23b
-SHA512 (xnec2c-3.5.tar.bz2) = c3225ade9b624b458db7146da0c3cac03e287a1ca2ffce6fad77edc4fe7c1446156de6ab5f2e45a33b35916c4f07468bc2bdba96d9d186accb4b373b571ef897
-Size (xnec2c-3.5.tar.bz2) = 915879 bytes
+BLAKE2s (xnec2c-4.2.3.tar.bz2) = 0cb4248bfda2d52fa9d7cae2bb0c6e7f48b7864abc516638713dbd90a405e358
+SHA512 (xnec2c-4.2.3.tar.bz2) = e5007c42d630f4894a58884ec6c1bae4594b9346f4a68ff0babee52878402ae5d400d3de4b0c822e5eed113d3e914d2a4e22d064140d7d95da883712dcd66519
+Size (xnec2c-4.2.3.tar.bz2) = 951890 bytes

@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.38 2016/08/02 08:49:46 wiz Exp $
+# $NetBSD: Makefile,v 1.76 2026/05/15 09:13:49 adam Exp $
 
 BOOST_PACKAGE=		headers
 BOOST_COMMENT=		(build-time headers)
@@ -6,19 +6,31 @@ BOOST_CONFIG=		generate
 
 .include "../../meta-pkgs/boost/Makefile.common"
 
-PKGREVISION=		1
+BJAM_ARGS+=		--with-headers
 
-BJAM_ARGS+=		--without-* # disable all libraries
+INSTALLATION_DIRS+=	include/boost lib/cmake
 
-NO_BUILD=		yes
+CONFLICTS+=	boost-libs<=1.90.0nb2
 
 .include "../../devel/boost-jam/bjam.mk"
 
-do-install: bjam-install
+do-build: bjam-build
+
+do-install: boost-install-cmake
+do-install:
+	@${STEP_MSG} Installing boost header files
+	${FIND} ${WRKSRC}/boost -type f -name '*.orig' | ${XARGS} ${RM} -f
+	cd ${WRKSRC}/boost; ${FIND} . -type f -print | \
+		pax -rw ${DESTDIR}${PREFIX}/include/boost
 	${FIND} ${DESTDIR}${PREFIX}/include/boost \
-		-type f -print | ${XARGS} ${CHOWN} ${SHAREOWN}:${SHAREGRP}
+		-type f -exec ${CHOWN} ${SHAREOWN}:${SHAREGRP} {} +
 	${FIND} ${DESTDIR}${PREFIX}/include/boost \
-		-type d -print | ${XARGS} ${CHMOD} ${PKGDIRMODE}
+		-type d -exec ${CHMOD} ${PKGDIRMODE} {} +
+
+# These are required only for boost-libs
+post-install:
+	${RM} -f ${DESTDIR}${PREFIX}/lib/cmake/Boost-*/*.cmake
+	${RM} -f ${DESTDIR}${PREFIX}/lib/cmake/BoostDetectToolset-*.cmake
 
 PTHREAD_OPTS+=		require
 .include "../../mk/pthread.buildlink3.mk"

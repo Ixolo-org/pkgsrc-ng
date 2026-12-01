@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 03:29:06 agc Exp $
+$NetBSD: distinfo,v 1.7 2024/09/22 15:42:36 wiz Exp $
 
-SHA1 (configobj-5.0.6.tar.gz) = add3ae15e3f0d2d28d37370dcad930243cb4145c
-RMD160 (configobj-5.0.6.tar.gz) = 9b7dd0b9e08477914da104585369921c549eec01
-SHA512 (configobj-5.0.6.tar.gz) = f253fdd0bc3fcd37f56c9ceb28f5c8c739b0861e099b07a3929645907c97b2261f0529850a95c1a42507846f72d88a0992fcd1e1d6fa8654dc713d120f769963
-Size (configobj-5.0.6.tar.gz) = 33248 bytes
+BLAKE2s (configobj-5.0.9.tar.gz) = 9107ac22cc254ee29d7973d2d15aad156d4cf3d4a8b866e85a069dcc0e0ddfc4
+SHA512 (configobj-5.0.9.tar.gz) = 239a7ff8986ecdbe7be5e62a8ed0c9d8840811abbaefc82e9eaa9b25d744631262f183f98247e6fd7a3c2b1d5f3b27c07926ff87dd577411a52ecc9ba3f8f2e7
+Size (configobj-5.0.9.tar.gz) = 101518 bytes

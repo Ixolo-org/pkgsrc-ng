@@ -1,16 +1,16 @@
-# $NetBSD: Makefile,v 1.1 2013/08/24 10:58:18 jaapb Exp $
+# $NetBSD: Makefile,v 1.6 2025/08/25 08:35:12 wiz Exp $
 
-DISTNAME=	ntheorem.doc
-PKGNAME=	tex-${DISTNAME}-1.31
-TEXLIVE_REV=	27609
+DISTNAME=		ntheorem.doc
+PKGNAME=		tex-${DISTNAME}-1.31
+TEXLIVE_REV=		27609
 TEXLIVE_USE_CTAN=	yes
 
-MAINTAINER=	jaapb@NetBSD.org
+MAINTAINER=	pkgsrc-users@NetBSD.org
 COMMENT=	Documentation for tex-ntheorem
-
 LICENSE=	lppl-1.3c
 
-CONFLICTS+=	teTeX-texmf<3.0nb40
+DIST_SUBDIR=	${PKGNAME_NOREV}
 
+TEXLIVE_UNVERSIONED=	yes
 .include "../../print/texlive/package.mk"
 .include "../../mk/bsd.pkg.mk"

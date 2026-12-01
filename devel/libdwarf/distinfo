@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2016/04/10 16:54:36 kamil Exp $
+$NetBSD: distinfo,v 1.6 2025/12/25 16:57:54 ryoon Exp $
 
-SHA1 (libdwarf-20160115.tar.gz) = 15a86bc3f7fed11092e9610218b3e18a694b3fb3
-RMD160 (libdwarf-20160115.tar.gz) = b086e7ae3e3945bb418732ee2529a8b77aedd9d5
-SHA512 (libdwarf-20160115.tar.gz) = 594519460d3cd3f60f7e97931ce3e3d775393e03068a2c932d72ba95d8cdb2c53b622671c5af8a798712937b62dbf9594e2da8945553a0021a275cf677f4d90a
-Size (libdwarf-20160115.tar.gz) = 1538930 bytes
+BLAKE2s (libdwarf-2.2.0.tar.xz) = d9963671ece6d5d8a960e3870dea90c52c2c75d169abefeec98f2d868d374317
+SHA512 (libdwarf-2.2.0.tar.xz) = 1a5145b3b9bebbae6e6691590521c56327adb92c0ae95f145bcba8e4402b637d1479c2c6adad069ef9e0e36b2f7c8afc2811173f39e444418e2de7f4277ec393
+Size (libdwarf-2.2.0.tar.xz) = 3027540 bytes

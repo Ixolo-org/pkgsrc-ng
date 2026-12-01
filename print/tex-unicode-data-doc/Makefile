@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.2 2016/08/07 09:09:41 markd Exp $
+# $NetBSD: Makefile,v 1.14 2026/03/31 19:53:09 markd Exp $
 
 DISTNAME=	unicode-data.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-1.5
-TEXLIVE_REV=	41521
+PKGNAME=	tex-${DISTNAME:S/./-/}-1.19
+TEXLIVE_REV=	76413
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/unicode-data
+HOMEPAGE=	https://ctan.org/pkg/unicode-data
 COMMENT=	Documentation for tex-unicode-data
 LICENSE=	lppl-1.3c
 

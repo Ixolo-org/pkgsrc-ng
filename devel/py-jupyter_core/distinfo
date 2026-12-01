@@ -1,0 +1,6 @@
+$NetBSD: distinfo,v 1.27 2025/11/03 08:36:39 adam Exp $
+
+BLAKE2s (jupyter_core-5.9.1.tar.gz) = 7b8e3e35963a20649417e23182add753ea73db7966b0e8bb98532171701e2672
+SHA512 (jupyter_core-5.9.1.tar.gz) = e248949096858df7627e98fc61c493097ef9c5730497dba0781eb4e3dea225539b7d747d80513b35262ab22111008b34a4bc73359015323fcba89c99485f31d2
+Size (jupyter_core-5.9.1.tar.gz) = 89814 bytes
+SHA1 (patch-jupyter__core_paths.py) = e067af35ee9c89c5dd2eb0a7d753e16ac5e0c2f9

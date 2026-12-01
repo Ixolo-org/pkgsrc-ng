@@ -1,6 +1,7 @@
-# $NetBSD: Makefile,v 1.13 2016/04/02 09:05:23 taca Exp $
+# $NetBSD: Makefile,v 1.16 2025/02/08 03:18:21 taca Exp $
 
 MODNAME=		snmp
+PKGREVISION=		3
 CATEGORIES+=		net
 COMMENT=		PHP extension for SNMP
 

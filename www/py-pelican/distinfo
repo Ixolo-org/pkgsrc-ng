@@ -1,6 +1,6 @@
-$NetBSD: distinfo,v 1.2 2015/11/27 22:14:57 nils Exp $
+$NetBSD: distinfo,v 1.14 2026/04/22 09:05:05 adam Exp $
 
-SHA1 (pelican-3.6.3.zip) = b68003068de4c009c3701a864bd7861a32f1b40f
-RMD160 (pelican-3.6.3.zip) = 4673682aa3ade6a0743c904ba13b9946f92ff086
-SHA512 (pelican-3.6.3.zip) = 43e7ab9363d87bac20fa2f64024de58503304f1c3330f1b0c6541131acd54f67269675e69a91168b76744f0d4e3c56832cd72ba152b7df119c209a4b78a588b6
-Size (pelican-3.6.3.zip) = 1081840 bytes
+BLAKE2s (pelican-4.12.0.tar.gz) = b82841e52caf9102ae825f68be5471467e4c3f625355a9e15749507e55bc94a0
+SHA512 (pelican-4.12.0.tar.gz) = 7bde58eb9e3549f22b17dd60490492858f1c9cd40826fd73304ffc52fd23a0e95d83302375c461c25b948b174dd3e71ab702040b2d86e4315417baba9effbf69
+Size (pelican-4.12.0.tar.gz) = 1252907 bytes
+SHA1 (patch-pyproject.toml) = 5dee8b7d239f62b89ccb8658c6336265fea046ee

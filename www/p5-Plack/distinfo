@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.31 2015/12/09 13:52:45 wen Exp $
+$NetBSD: distinfo,v 1.42 2026/08/19 04:29:17 wen Exp $
 
-SHA1 (Plack-1.0039.tar.gz) = 5f19f339e6bb5756823c67fe8932071dc78b29d7
-RMD160 (Plack-1.0039.tar.gz) = 8dd2bd6ef1b709355009cea75864b7fd42b979ed
-SHA512 (Plack-1.0039.tar.gz) = 963e30ec721a96f99ac9524b1b38861965aa84878062551ae77e62c7b2724cf00d6e7e265dde1c88f3e1aa3da7ca41bb5a392e990409380de09c1c1b769b5387
-Size (Plack-1.0039.tar.gz) = 176711 bytes
+BLAKE2s (Plack-1.0054.tar.gz) = bcfb2c4304eee7ac7bce78e7719c5ed0ea34bbc6fce129e8678ce9141dc880c8
+SHA512 (Plack-1.0054.tar.gz) = 2cc1179e79e620e6bc55d7f5e865e4ca86f39c10ea1477ce9f4918f8b4a9b5cae855b8624e2894106b10aedf83d3d6a32b5fee38faaeb17d8156d257373cbfd8
+Size (Plack-1.0054.tar.gz) = 198571 bytes

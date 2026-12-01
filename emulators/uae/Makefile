@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.74 2016/08/03 10:22:44 adam Exp $
+# $NetBSD: Makefile,v 1.101 2026/09/02 19:02:00 wiz Exp $
 
 DISTNAME=	uae-0.8.25
-PKGREVISION=	25
+PKGREVISION=	50
 CATEGORIES=	emulators
 MASTER_SITES=	http://www.freiburg.linux.de/~uae/bin/sources/develop/
 
-MAINTAINER=	kristerw@NetBSD.org
-HOMEPAGE=	http://uae.coresystems.de/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+#HOMEPAGE=	http://uae.coresystems.de/
 COMMENT=	The UAE Amiga Emulator
 
 MAKE_JOBS_SAFE=		no

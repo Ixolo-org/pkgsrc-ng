@@ -1,8 +1,9 @@
-# $NetBSD: Makefile,v 1.23 2016/08/15 19:20:25 ryoon Exp $
+# $NetBSD: Makefile,v 1.30 2026/06/28 15:41:23 wiz Exp $
 
-DISTNAME=	blockdiag-1.5.3
+DISTNAME=	blockdiag-2.0.1
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
-CATEGORIES=	graphics
+PKGREVISION=	2
+CATEGORIES=	graphics python
 MASTER_SITES=	${MASTER_SITE_PYPI:=b/blockdiag/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
@@ -10,21 +11,27 @@ HOMEPAGE=	http://blockdiag.com/
 COMMENT=	Generate block-diagram image file from spec-text file
 LICENSE=	apache-2.0
 
-DEPENDS+=	${PYPKGPREFIX}-setuptools-[0-9]*:../../devel/py-setuptools
-DEPENDS+=	${PYPKGPREFIX}-Pillow>=2.2.1:../../graphics/py-Pillow
+DEPENDS+=	${PYPKGPREFIX}-Pillow-[0-9]*:../../graphics/py-Pillow
 DEPENDS+=	${PYPKGPREFIX}-funcparserlib>=0.3.6:../../devel/py-funcparserlib
+DEPENDS+=	${PYPKGPREFIX}-reportlab-[0-9]*:../../print/py-reportlab
 DEPENDS+=	${PYPKGPREFIX}-webcolors-[0-9]*:../../www/py-webcolors
-
-PYTHON_SELF_CONFLICT=		yes
+TEST_DEPENDS+=	${PYPKGPREFIX}-docutils-[0-9]*:../../textproc/py-docutils
+TEST_DEPENDS+=	${PYPKGPREFIX}-mock-[0-9]*:../../devel/py-mock
+TEST_DEPENDS+=	${PYPKGPREFIX}-nose-[0-9]*:../../devel/py-nose
 
 USE_LANGUAGES=	# none
 
 INSTALLATION_DIRS+=	${PKGMANDIR}/man1
 
+PYTHON_VERSIONS_INCOMPATIBLE=	310 311
+
+USE_PKG_RESOURCES=	yes
+
 post-install:
+	cd ${DESTDIR}${PREFIX}/bin && \
+	${MV} blockdiag blockdiag-${PYVERSSUFFIX} || ${TRUE}
 	${INSTALL_MAN} ${WRKSRC}/blockdiag.1 \
-		${DESTDIR}${PREFIX}/${PKGMANDIR}/man1
+		${DESTDIR}${PREFIX}/${PKGMANDIR}/man1/blockdiag-${PYVERSSUFFIX}.1
 
 .include "../../lang/python/egg.mk"
-MESSAGE_SUBST+=	PYPKGPREFIX=${PYPKGPREFIX}
 .include "../../mk/bsd.pkg.mk"

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.7 2015/11/03 03:28:54 agc Exp $
+$NetBSD: distinfo,v 1.12 2022/10/01 09:10:03 wen Exp $
 
-SHA1 (Test-Trap-v0.3.2.tar.gz) = 92dfe5c1437375d17e21ac710eea26588ebc2d61
-RMD160 (Test-Trap-v0.3.2.tar.gz) = e160871f406e1cee6152c8237cb236f8b5caa3dd
-SHA512 (Test-Trap-v0.3.2.tar.gz) = 2c8985b316885975b6c07a6da03d55daea8bb212400a5db90ab7aecf1c5a79cd2682db46b39a3353e8bdd4a7e79fef86c26cec731d02561755852e48c09ad129
-Size (Test-Trap-v0.3.2.tar.gz) = 54901 bytes
+BLAKE2s (Test-Trap-v0.3.5.tar.gz) = b607076ad463c96ec8a818aae5c07fa390dd04cf575c932c22fb7ec40f7bc212
+SHA512 (Test-Trap-v0.3.5.tar.gz) = 02836ed9c91448cb5aa84246c17d72d119844e072289656529d87e944ad1c26fa7e18e7b45290cdffdabaff7abdad4547233156331194ce375da0b902811313e
+Size (Test-Trap-v0.3.5.tar.gz) = 55600 bytes

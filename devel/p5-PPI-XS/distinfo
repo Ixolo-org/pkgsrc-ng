@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/03 03:28:37 agc Exp $
+$NetBSD: distinfo,v 1.8 2021/10/26 10:17:13 nia Exp $
 
-SHA1 (PPI-XS-0.902.tar.gz) = 693366e1f64af2c419eb335c5de13743497f48fe
-RMD160 (PPI-XS-0.902.tar.gz) = 58ff1f7ccca82a9bb7fade4d41a410fb9e6b7b03
-SHA512 (PPI-XS-0.902.tar.gz) = d6a1c7d291c9bab7e942ee8561a54f26983129d0f062ae6018d5f747676ba360b6a1216b560c9b27fb6d26c4e3a39c2ec7910e7eb8c6d3bd0321740dddc4b341
-Size (PPI-XS-0.902.tar.gz) = 65485 bytes
+BLAKE2s (PPI-XS-0.910.tar.gz) = 67e70902c89a731dfe0cdf1391fcd1161883b34930cbf67bf9fc8a612ff3bd07
+SHA512 (PPI-XS-0.910.tar.gz) = e4eb631cb6272bcb42acefe70ccb7fcf2c2fb34feabf16908de135df98b870ffc4b4d21fd705b5daeee76fe076478508391ccec9db764e9360ff523cfc1a777d
+Size (PPI-XS-0.910.tar.gz) = 74145 bytes

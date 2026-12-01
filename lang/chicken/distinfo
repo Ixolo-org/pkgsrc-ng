@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.42 2016/06/08 14:44:54 asau Exp $
+$NetBSD: distinfo,v 1.45 2021/10/26 10:51:31 nia Exp $
 
-SHA1 (chicken-4.11.0.tar.gz) = b8b1e8b741a5ea5b318c449c3bf8a42f8de8ba69
-RMD160 (chicken-4.11.0.tar.gz) = 3207bdd9e5b7d8f454d7612634c1da5bb3b820c7
-SHA512 (chicken-4.11.0.tar.gz) = 130d9f35ccecda3aefe4790fcb186eef321947013b681f3f978e3b666a45102ed9bc455c9452fe8b0b81c92cd571138c38365dff5bb7382ea2046a8bf3d188ad
-Size (chicken-4.11.0.tar.gz) = 4201815 bytes
+BLAKE2s (chicken-4.13.0.tar.gz) = 575236b0fe8990b728840b7f8de137a21bc6c1b2f9dd3a2c32ed27f20c2ab1a4
+SHA512 (chicken-4.13.0.tar.gz) = 02c2035b4f81da6f4af2d246361ce8debdc9d9c663c3f43b7afb9abbf1ff591a2bb8fa144511b4d747a373dea4dcd9c10cac48466bf97032db76f3830c08709d
+Size (chicken-4.13.0.tar.gz) = 4244358 bytes

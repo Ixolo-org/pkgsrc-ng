@@ -1,8 +1,6 @@
-$NetBSD: distinfo,v 1.18 2015/12/21 06:46:04 dbj Exp $
+$NetBSD: distinfo,v 1.38 2023/01/09 18:16:33 fcambus Exp $
 
-SHA1 (stella-4.6.7-src.tar.gz) = abcd26fe1ebc8caadf4180e74d6453ff6fe688a5
-RMD160 (stella-4.6.7-src.tar.gz) = da2f24a3f594fcbea45ed9cdf57ba9ba76ff73d9
-SHA512 (stella-4.6.7-src.tar.gz) = 3c0a1f149c46073c72053fd071d449f8d4cc156edc9fb064afd99ba0b061089b5479c39f53636a0c39a83e32b25979a5abb00979a0fc6ffb6a5446cb8a03c759
-Size (stella-4.6.7-src.tar.gz) = 2293052 bytes
-SHA1 (patch-configure) = 141f240a686a85ffe7eda4a145fa681c4733dbe9
-SHA1 (patch-src_unix_FSNodePOSIX.cxx) = 8679698480dd443bbcf9d92411ad307bfbe700b3
+BLAKE2s (stella-6.7-src.tar.xz) = d06390c01c68cca9288271d193646d8a5eaa0a9e3a1238569eee521981d6066c
+SHA512 (stella-6.7-src.tar.xz) = c20a2e9d98e1330f151e5f7d0e7cf15b2279b0d5f1175269f4084bf4964337b998118800615ae62eabf9d0f8abe0bb9cd02bddd1ee827121a49131888b4946ff
+Size (stella-6.7-src.tar.xz) = 10280224 bytes
+SHA1 (patch-configure) = 7cf96666dbccb2b38dec6e80ad4887a79bf5d074

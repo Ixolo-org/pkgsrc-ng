@@ -1,7 +1,6 @@
-$NetBSD: distinfo,v 1.2 2016/06/13 23:14:30 youri Exp $
+$NetBSD: distinfo,v 1.16 2023/10/03 21:41:27 gutteridge Exp $
 
-SHA1 (mate-desktop-1.14.1.tar.xz) = 3cb4b0cffcd20528140c289c2e1d337a6b4f591c
-RMD160 (mate-desktop-1.14.1.tar.xz) = f87591f2fe5c9d0176b49c583801fb8b27e0e261
-SHA512 (mate-desktop-1.14.1.tar.xz) = b8d9688bfbea83d1264bce32be72fcb629b007e073553af24a9a79895baa29db3137cf6eed6a1bdf1a0b16ba3e02de892e85cbcfa62b84773d02fce71311496d
-Size (mate-desktop-1.14.1.tar.xz) = 829244 bytes
-SHA1 (patch-libmate-desktop_mate-desktop-thumbnail.c) = 31320a4a6db879f633f684a8e91f57c6b5f9c608
+BLAKE2s (mate-desktop-1.26.2.tar.xz) = 16cae6de35e2da482283c9174d97f44a37cc7f8182548d9e393124e237476f12
+SHA512 (mate-desktop-1.26.2.tar.xz) = 0e7d0dfdc58a5a6f1e5a8d1204a1a1d78f868eddb32cc36b54b77d7aee4f999e570dc66e0f16751e78bdb162ceb4858976fa3d7db52785cbded0b53e5cf069e3
+Size (mate-desktop-1.26.2.tar.xz) = 1203480 bytes
+SHA1 (patch-schemas_org.mate.interface.gschema.xml.in) = bd3b82a9ffa0eb5a5b464a8bbfa8e8b06eb7b847

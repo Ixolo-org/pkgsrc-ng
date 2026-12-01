@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.2 2015/11/18 09:40:45 markd Exp $
+# $NetBSD: Makefile,v 1.9 2026/03/30 08:51:22 markd Exp $
 
 DISTNAME=	moderncv.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-2.0.0
-TEXLIVE_REV=	37992
+PKGNAME=	tex-${DISTNAME:S/./-/}-2.5.1
+TEXLIVE_REV=	77552
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/moderncv
+HOMEPAGE=	https://ctan.org/pkg/moderncv
 COMMENT=	Documentation for tex-moderncv
 LICENSE=	lppl-1.3c
 

@@ -1,13 +1,9 @@
 #!@RCD_SCRIPTS_SHELL@
 #
-# $NetBSD: djbdns.sh,v 1.1 2005/04/15 05:15:55 schmonz Exp $
+# $NetBSD: djbdns.sh,v 1.4 2020/10/05 12:17:47 schmonz Exp $
 #
 # @PKGNAME@ master script for administrators to control djbdns
 # services.
-#
-# For Red Hat chkconfig
-# chkconfig: - 55 45
-# description: DJB's collection of DNS tools
 #
 
 # KEYWORD: nostart
@@ -20,34 +16,32 @@ rcd_dir=`@DIRNAME@ $0`
 
 # NOTE: run_rc_command sets $rc_arg
 #
-forward_commands()
-{
-	# Backward compat with NetBSD <1.6:
-	[ -z "$rc_arg" ] && rc_arg=$_arg
-
-	for file in $COMMAND_LIST; do
-		$rcd_dir/$file $rc_arg
-	done
+forward_commands() {
+	djbdnsrcd $COMMAND_LIST
 }
 
-reverse_commands()
-{
-	# Backward compat with NetBSD <1.6:
-	[ -z "$rc_arg" ] && rc_arg=$_arg
-
+reverse_commands() {
 	REVCOMMAND_LIST=
 	for file in $COMMAND_LIST; do
 		REVCOMMAND_LIST="$file $REVCOMMAND_LIST"
 	done
-	for file in $REVCOMMAND_LIST; do
-		$rcd_dir/$file $rc_arg
-	done
+
+	djbdnsrcd $REVCOMMAND_LIST
 }
 
-djbdnsrcd()
-{
-	for service in $@; do
-		$rcd_dir/${service} $rc_arg
+djbdnsrcd() {
+	# Backward compat with NetBSD <1.6:
+	[ -z "$rc_arg" ] && rc_arg=$_arg
+
+	for service in "$@"; do
+		if [ -f /etc/rc.subr ]; then
+			load_rc_config $service
+			if checkyesno $service; then
+				$rcd_dir/${service} $rc_arg
+			fi
+		else
+			$rcd_dir/${service} $rc_arg
+		fi
 	done
 }
 

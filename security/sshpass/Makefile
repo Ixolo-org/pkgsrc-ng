@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.1 2013/05/26 21:28:07 rodent Exp $
+# $NetBSD: Makefile,v 1.7 2026/03/02 16:13:51 ryoon Exp $
 #
 
-DISTNAME=	sshpass-1.05
+DISTNAME=	sshpass-1.10
 CATEGORIES=	security
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=sshpass/}
 
-MAINTAINER=	rodent@NetBSD.org
-HOMEPAGE=	http://sshpass.sourceforge.net/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://sshpass.sourceforge.net/
 COMMENT=	Non-interactive ssh password auth
 LICENSE=	gnu-gpl-v2
 

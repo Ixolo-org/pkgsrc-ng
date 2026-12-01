@@ -1,27 +1,25 @@
-# $NetBSD: Makefile,v 1.76 2016/08/28 15:48:36 wiz Exp $
+# $NetBSD: Makefile,v 1.159 2026/09/02 19:28:40 adam Exp $
 
-DISTNAME=	Django-1.9.9
-PKGNAME=	${PYPKGPREFIX}-${DISTNAME:tl}
+DISTNAME=	django-6.1.1
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
 CATEGORIES=	www python
-MASTER_SITES=	http://www.djangoproject.com/m/releases/${PKGVERSION_NOREV:R}/
+MASTER_SITES=	https://www.djangoproject.com/m/releases/${PKGVERSION_NOREV}/
+MASTER_SITES+=	${MASTER_SITE_PYPI:=D/Django/}
 
-MAINTAINER=	joerg@NetBSD.org
-HOMEPAGE=	http://www.djangoproject.com/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://www.djangoproject.com/
 COMMENT=	Django, a high-level Python Web framework
 LICENSE=	modified-bsd
 
-USE_LANGUAGES=		# empty
-REPLACE_PYTHON=		${WRKSRC}/django/bin/django-admin.py
-REPLACE_PYTHON+=	${WRKSRC}/django/conf/project_template/manage.py-tpl
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+DEPENDS+=	${PYPKGPREFIX}-asgiref>=3.9.1:../../www/py-asgiref
+DEPENDS+=	${PYPKGPREFIX}-sqlparse>=0.5.0:../../databases/py-sqlparse
 
-PYTHON_VERSIONED_DEPENDENCIES=	flup
+USE_LANGUAGES=	# none
 
-post-install:
-	${MV} ${DESTDIR}${PREFIX}/bin/django-admin \
-		${DESTDIR}${PREFIX}/bin/django-admin${PYVERSSUFFIX}
-	${MV} ${DESTDIR}${PREFIX}/bin/django-admin.py \
-		${DESTDIR}${PREFIX}/bin/django-admin${PYVERSSUFFIX}.py
+PY_RENAME_BINARIES=	django-admin
+REPLACE_PYTHON+=	django/conf/project_template/manage.py-tpl
 
 .include "../../lang/python/application.mk"
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

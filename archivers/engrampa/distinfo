@@ -1,7 +1,10 @@
-$NetBSD: distinfo,v 1.2 2016/06/13 22:41:16 youri Exp $
+$NetBSD: distinfo,v 1.19 2026/01/16 22:35:48 wiz Exp $
 
-SHA1 (engrampa-1.14.1.tar.xz) = 1245f5203b37b842cfaf818781b17cd22f1234b1
-RMD160 (engrampa-1.14.1.tar.xz) = a13a6e781e9601890f581c89511c187b26a49d9f
-SHA512 (engrampa-1.14.1.tar.xz) = fea510d95fe483f676f66490706aa919b6a62bc20af9e22893304235ce0a38ff006c66494d548a3207dc4cd241cb785abe77652693d1b600e4ca6c8a0a60d763
-Size (engrampa-1.14.1.tar.xz) = 1417444 bytes
-SHA1 (patch-src_fr-command-lrzip.c) = 0409d41ab993ca67c71c6896083f848919fc8be8
+BLAKE2s (engrampa-1.26.2.tar.xz) = d2f5a09cfb854abc19c5fbf27ebd3f1800a1336a30729cc85be513b74c57ec82
+SHA512 (engrampa-1.26.2.tar.xz) = 4e9a55d9bc834616d8a8f5b7b0882fd4581ad2efdade33367ede85800ebb1e70241d20c9c37fadbef468d16088419fcf85daec0718c68bdbefe2301f8b0b40a3
+Size (engrampa-1.26.2.tar.xz) = 1790984 bytes
+SHA1 (patch-src_file-utils.c) = 0037fa5c6d45404151e5fe2d03057ea4407a64a4
+SHA1 (patch-src_fr-command-ar.c) = 88fdf1f73e3e2d2dd4c0f4224cf3fe3be9fe6123
+SHA1 (patch-src_fr-command-dpkg.c) = 5f4a200f7311ac84d78a5837540f0914734b6843
+SHA1 (patch-src_fr-command-lrzip.c) = 6617c7481a798a67a71158ab74870400b3e36273
+SHA1 (patch-src_fr-command-unarchiver.c) = 12ef9b4ec8a6ee0205aff0e47cf7cdfb735fe63e

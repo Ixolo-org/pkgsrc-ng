@@ -1,17 +1,20 @@
-# $NetBSD: Makefile,v 1.58 2016/02/26 11:27:17 jperkin Exp $
+# $NetBSD: Makefile,v 1.70 2026/02/06 08:44:47 wiz Exp $
 
 DISTNAME=		rxvt-2.7.10
-PKGREVISION=		6
+PKGREVISION=		11
 CATEGORIES=		x11
-MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=rxvt/} \
-			ftp://mason.primenet.com.au/pub/rxvt/
-EXTRACT_SUFX=		.tar.bz2
+MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=rxvt/}
 
 MAINTAINER=		gcw@rxvt.org
-HOMEPAGE=		http://sourceforge.net/projects/rxvt
+HOMEPAGE=		https://sourceforge.net/projects/rxvt/
 COMMENT=		Low memory usage xterm replacement that supports color
+LICENSE=		gnu-gpl-v2
 
 GNU_CONFIGURE=		YES
+
+BUILD_DEFS+=		VARBASE
+
+USE_TOOLS+=		grep tbl
 
 CONFIGURE_ARGS+=	--enable-utmp \
 			--enable-wtmp \
@@ -38,6 +41,12 @@ CONFIGURE_ARGS+=	--enable-utmp \
 CONFIGURE_ARGS+=	--with-xpm-includes=${BUILDLINK_PREFIX.libXpm}/include/X11
 CONFIGURE_ARGS+=	--with-xpm-library=${BUILDLINK_PREFIX.libXpm}/lib
 
+SUBST_CLASSES+=		paths
+SUBST_STAGE.paths=	pre-configure
+SUBST_FILES.paths+=	src/feature.h src/logging.h src/rxvt.h
+SUBST_VARS.paths=	PREFIX VARBASE
+SUBST_MESSAGE.paths=	Replacing path placeholders.
+
 .include "../../mk/bsd.prefs.mk"
 
 .if ${OPSYS:M*BSD} || ${OPSYS} == "Darwin"
@@ -49,18 +58,21 @@ SPECIAL_PERMS=	${PREFIX}/bin/rxvt ${SETUID_ROOT_PERMS}
 
 CFLAGS.SunOS+=	-DSunOS
 
-post-patch:
-	${MV} ${WRKSRC}/src/feature.h  ${WRKSRC}/src/feature.h.orig
-	${SED} < ${WRKSRC}/src/feature.h.orig > ${WRKSRC}/src/feature.h \
-		-e "s:/usr/lib/X11/app-defaults:${PREFIX}/lib/X11/app-defaults:"
+# Make sure _NETBSD_SOURCE is defined for updlastlogx
+CFLAGS.NetBSD+=	-D_NETBSD_SOURCE
 
-INSTALLATION_DIRS=	lib/X11/app-defaults
+EGDIR=			share/examples/${PKGBASE}
+INSTALLATION_DIRS+=	${EGDIR}/app-defaults share/applications
+CONF_FILES+=		${EGDIR}/app-defaults/Rxvt	\
+			${PREFIX}/lib/X11/app-defaults/Rxvt
 
-pre-install:
-	if [ ! -f ${PREFIX}/lib/X11/app-defaults/Rxvt ]; then \
-		${INSTALL_DATA} ${FILESDIR}/Rxvt ${DESTDIR}${PREFIX}/lib/X11/app-defaults; \
-	fi
+post-install:
+	${INSTALL_DATA} ${FILESDIR}/Rxvt		\
+		${DESTDIR}${PREFIX}/${EGDIR}/app-defaults
+	${INSTALL_DATA} ${FILESDIR}/rxvt.desktop	\
+		${DESTDIR}${PREFIX}/share/applications
 
+.include "../../sysutils/desktop-file-utils/desktopdb.mk"
 .include "../../x11/libXpm/buildlink3.mk"
 .include "../../x11/libXt/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

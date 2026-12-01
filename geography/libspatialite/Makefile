@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.3 2016/04/11 19:01:35 ryoon Exp $
+# $NetBSD: Makefile,v 1.50 2026/05/14 16:41:06 ryoon Exp $
 
-DISTNAME=	libspatialite-4.3.0a
-PKGREVISION=	1
+DISTNAME=	libspatialite-5.1.0
+PKGREVISION=	16
 CATEGORIES=	geography
-MASTER_SITES=	http://www.gaia-gis.it/gaia-sins/
+MASTER_SITES=	https://www.gaia-gis.it/gaia-sins/libspatialite-sources/
 
-MAINTAINER=	pkgsrc@NetBSD.org
-HOMEPAGE=	https://www.gaia-gis.it/fossil/libspatialite/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://www.gaia-gis.it/fossil/libspatialite/index
 COMMENT=	Library intended to extend SQLite core to support Spatial SQL
-LICENSE=	gnu-gpl-v2 OR gnu-lgpl-v2.1
+LICENSE=	mpl-1.1 OR gnu-gpl-v2 OR gnu-lgpl-v2.1 # or later GPL or LGPL
 
 USE_LANGUAGES=		c
 USE_LIBTOOL=		yes
@@ -16,16 +16,16 @@ USE_TOOLS+=		pkg-config
 GNU_CONFIGURE=		yes
 CONFIGURE_ARGS+=	--disable-examples
 PKGCONFIG_OVERRIDE=	spatialite.pc.in
+TEST_TARGET=		check
 
-# src/shapefiles wants to create both a module and library
-# from the same sources. This confuses some temporary file handling
-# in libtool 2.4.2.
-MAKE_JOBS_SAFE=no
-
+.include "../../archivers/minizip/buildlink3.mk"
 .include "../../converters/libiconv/buildlink3.mk"
+BUILDLINK_API_DEPENDS.sqlite3+=	sqlite3>=3.33.0
 .include "../../databases/sqlite3/buildlink3.mk"
 .include "../../geography/geos/buildlink3.mk"
+.include "../../geography/librttopo/buildlink3.mk"
 .include "../../geography/proj/buildlink3.mk"
 .include "../../textproc/freexl/buildlink3.mk"
+BUILDLINK_ABI_DEPENDS.libxml2+=	libxml2>=2.14.2nb2
 .include "../../textproc/libxml2/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

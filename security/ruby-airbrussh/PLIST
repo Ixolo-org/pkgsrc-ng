@@ -1,0 +1,19 @@
+@comment $NetBSD: PLIST,v 1.7 2024/09/22 06:11:09 taca Exp $
+${GEM_HOME}/cache/${GEM_NAME}.gem
+${GEM_LIBDIR}/LICENSE.txt
+${GEM_LIBDIR}/README.md
+${GEM_LIBDIR}/lib/airbrussh.rb
+${GEM_LIBDIR}/lib/airbrussh/capistrano.rb
+${GEM_LIBDIR}/lib/airbrussh/capistrano/tasks.rb
+${GEM_LIBDIR}/lib/airbrussh/colors.rb
+${GEM_LIBDIR}/lib/airbrussh/command_formatter.rb
+${GEM_LIBDIR}/lib/airbrussh/configuration.rb
+${GEM_LIBDIR}/lib/airbrussh/console.rb
+${GEM_LIBDIR}/lib/airbrussh/console_formatter.rb
+${GEM_LIBDIR}/lib/airbrussh/delegating_formatter.rb
+${GEM_LIBDIR}/lib/airbrussh/formatter.rb
+${GEM_LIBDIR}/lib/airbrussh/log_file_formatter.rb
+${GEM_LIBDIR}/lib/airbrussh/rake/context.rb
+${GEM_LIBDIR}/lib/airbrussh/version.rb
+${GEM_LIBDIR}/lib/sshkit/formatter/airbrussh.rb
+${GEM_HOME}/specifications/${GEM_NAME}.gemspec

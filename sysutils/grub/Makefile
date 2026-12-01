@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.57 2015/08/18 07:31:17 wiz Exp $
+# $NetBSD: Makefile,v 1.63 2026/06/23 12:40:05 wiz Exp $
 
 DISTNAME=	grub-0.97
 PKGREVISION=	10
@@ -6,13 +6,13 @@ CATEGORIES=	sysutils
 MASTER_SITES=	ftp://alpha.gnu.org/gnu/grub/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.gnu.org/software/grub/
+HOMEPAGE=	https://www.gnu.org/software/grub/
 COMMENT=	GRand Unified Bootloader -- Boots *BSD, Linux, groks ffs, FAT, ext2
 LICENSE=	gnu-gpl-v2
 
 CONFLICTS=	grub2-[0-9]*
 
-ONLY_FOR_PLATFORM=	*-*-i386 NetBSD-[5-9].*-x86_64
+ONLY_FOR_PLATFORM=	*-*-i386 *-*-x86_64
 
 GNU_CONFIGURE=		YES
 USE_TOOLS+=		gmake
@@ -21,6 +21,11 @@ INFO_FILES=		YES
 INSTALLATION_DIRS=	share/doc/grub
 
 BUILDLINK_TRANSFORM+=	opt:-fno-builtin:-ffreestanding
+
+SSP_SUPPORTED=		no
+FORTIFY_SUPPORTED=	no
+MKPIE_SUPPORTED=	no
+RELRO_SUPPORTED=	no
 
 .include "../../mk/bsd.prefs.mk"
 
@@ -35,9 +40,9 @@ PLIST_VARS+=		netboot
 CONFIGURE_ARGS+=	--enable-diskless
 PLIST.netboot=		yes
 
-.for nic in ${GRUB_NETWORK_CARDS}
+.  for nic in ${GRUB_NETWORK_CARDS}
 CONFIGURE_ARGS+=	--enable-${nic}
-.endfor
+.  endfor
 
 post-install: grub-netboot-install
 .PHONY: grub-netboot-install
@@ -46,7 +51,7 @@ grub-netboot-install:
 		${PREFIX}/share/doc/grub
 .endif
 
-.if defined(GRUB_PRESET_COMMAND) && !empty(GRUB_PRESET_COMMAND)
+.if !empty(GRUB_PRESET_COMMAND)
 CONFIGURE_ARGS+=	--enable-preset-menu=${WRKSRC}/presetmenu
 
 post-extract: grub-presetmenu
@@ -60,7 +65,7 @@ CONFIGURE_ARGS+=	${GRUB_SCAN_ARGS}
 .endif
 
 SUBST_CLASSES+=		grubterm
-SUBST_STAGE.grubterm=	post-patch
+SUBST_STAGE.grubterm=	pre-configure
 SUBST_MESSAGE.grubterm=	Changing references to <term.h> to <grubterm.h>
 SUBST_FILES.grubterm=	grub/*.c stage2/Makefile.in stage2/*.c
 SUBST_SED.grubterm=	-e "s,<term.h>,<grubterm.h>,g"

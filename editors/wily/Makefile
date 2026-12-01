@@ -1,17 +1,16 @@
-# $NetBSD: Makefile,v 1.20 2012/10/03 11:43:47 asau Exp $
-#
+# $NetBSD: Makefile,v 1.23 2021/04/21 08:05:56 wiz Exp $
 
-DISTNAME=	wily-0.13.41
-PKGREVISION=	1
+DISTNAME=	wily-0.13.42
 CATEGORIES=	editors plan9
-MASTER_SITES=	ftp://ftp.cse.yorku.ca/pub/wily/src/old/
-EXTRACT_SUFX=	.tgz
+MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=wily/}
+EXTRACT_SUFX=	.tar.gz
 
 MAINTAINER=	agc@NetBSD.org
 HOMEPAGE=	http://www.cse.yorku.ca/~oz/wily/
 COMMENT=	Unix/X11 clone of the Plan9 acme editor/environment
+LICENSE=	artistic
 
-GNU_CONFIGURE=	yes
+GNU_CONFIGURE=		yes
 CONFIGURE_HAS_MANDIR=	no
 
 DEPENDS+=	libXgFonts>=1.0nb1:../../fonts/Xg

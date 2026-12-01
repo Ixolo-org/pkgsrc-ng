@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.21 2026/06/28 08:04:59 adam Exp $
+
+BLAKE2s (setuptools_rust-1.13.0.tar.gz) = 349bada7baae327146d5eea38a9fa813b8c50dadefca77ca06b23ccf84be93ec
+SHA512 (setuptools_rust-1.13.0.tar.gz) = 07f6112b614d0621f4a6a413e3484b3d04772d5214ff099ca33c87e2802d2ad11fa6c6d3e9540643177ba541768a1f12b6759a592b7af53eb10879d78fcb68b9
+Size (setuptools_rust-1.13.0.tar.gz) = 314100 bytes

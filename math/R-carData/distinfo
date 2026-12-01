@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2023/06/13 14:16:36 mef Exp $
+
+BLAKE2s (R/carData_3.0-5.tar.gz) = 8981a8f744393bc7fffc5664c9435aaeb5640508ac652884385e752ebb0e155c
+SHA512 (R/carData_3.0-5.tar.gz) = 3e774c9c9cc4cad46079c843498b4439002326950fc3ce7bd2c6d268b164a196365ddc9d5185b3ca8b136d90c0dbe85c5d42ce44340a0c9648374f318243fd81
+Size (R/carData_3.0-5.tar.gz) = 1004201 bytes

@@ -1,7 +1,6 @@
-$NetBSD: distinfo,v 1.48 2015/11/03 23:27:09 agc Exp $
+$NetBSD: distinfo,v 1.55 2026/05/11 09:55:58 taca Exp $
 
-SHA1 (mew-6.7.tar.gz) = 10e555228c22e5c78d23d94fa9cd77e5de562127
-RMD160 (mew-6.7.tar.gz) = 12ba6fe2242e2bb69486c7e1ec5693053955f63c
-SHA512 (mew-6.7.tar.gz) = 424b9fc39872dec282d81d4ad325ed6fb686d2f20cbc8a0da90fd9352f2663c13561058522e10c6e3604ab9ca9a39b09c198757ed2f3738b0a53ab5f15d3070b
-Size (mew-6.7.tar.gz) = 991383 bytes
-SHA1 (patch-aa) = 9f57a7fe902d1de13d92a647e7fa0f8d9e187b33
+BLAKE2s (mew-6.11.tar.gz) = bbe0cee71ff3443e9129c46f46d48db4c04b8d11c7358594ffd214c459310d50
+SHA512 (mew-6.11.tar.gz) = 0219f964fba97442c2c03f7a09cfcc7f8c59438c2873cf7a5764157c3f740c23da410a63051f64e8d53b1f7c2aaf708ca2c36c8c6553cff1339ce39092e309dd
+Size (mew-6.11.tar.gz) = 1019751 bytes
+SHA1 (patch-elisp_mew-key.el) = 3aa5736afa5e1bc64bf8bca15c4c02af186f511f

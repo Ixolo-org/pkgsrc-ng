@@ -1,19 +1,23 @@
-# $NetBSD: Makefile,v 1.8 2013/01/21 12:57:32 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.17 2026/06/10 07:28:30 markd Exp $
 
-DISTNAME=		editres-1.0.6
+DISTNAME=		editres-1.1.1
 CATEGORIES=		x11
 MASTER_SITES=		${MASTER_SITE_XORG:=app/}
-EXTRACT_SUFX=		.tar.bz2
+EXTRACT_SUFX=		.tar.xz
 
-MAINTAINER=		joerg@NetBSD.org
-HOMEPAGE=		http://xorg.freedesktop.org/
+MAINTAINER=		pkgsrc-users@NetBSD.org
+HOMEPAGE=		https://xorg.freedesktop.org/
 COMMENT=		Dynamic resource editor for libXt applications
 
-GNU_CONFIGURE=		yes
 USE_TOOLS+=		pkg-config
 
-MAKE_FLAGS+=		appdefaultdir=${PREFIX}/lib/X11/app-defaults
+MESON_NATIVE_ARGS+=	-Dappdefaultdir=${PREFIX}/lib/X11/app-defaults
 
+.include "../../devel/meson/build.mk"
 .include "../../x11/libXaw/buildlink3.mk"
+BUILDLINK_API_DEPENDS.libXmu+=	libXmu>=1.3.0
+.include "../../x11/libXmu/buildlink3.mk"
+BUILDLINK_API_DEPENDS.libXt+=	libXt>=1.0.99.1
+.include "../../x11/libXt/buildlink3.mk"
+.include "../../x11/libxkbfile/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

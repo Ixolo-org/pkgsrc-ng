@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.23 2014/12/01 12:39:17 joerg Exp $
+# $NetBSD: Makefile,v 1.27 2022/04/18 20:08:28 dholland Exp $
 
 DISTNAME=	milter-regex-1.7
 PKGREVISION=	2
 CATEGORIES=	mail
 MASTER_SITES=	http://www.benzedrine.cx/
 
-MAINTAINER=	jdarrow@NetBSD.org
-HOMEPAGE=	http://www.benzedrine.cx/milter-regex.html
+MAINTAINER=	pkgsrc-users@NetBSD.org
+#HOMEPAGE=	http://www.benzedrine.cx/milter-regex.html
 COMMENT=	Milter enabling regular expression filtering
 
 USE_TOOLS+=		nroff yacc
@@ -28,13 +28,9 @@ SUBST_STAGE.var=	do-configure
 SUBST_FILES.var=	milter-regex.8 milter-regex.c
 SUBST_SED.var=		-e 's|/var/spool|${VARBASE}|g'
 
-.include "../../mk/bsd.prefs.mk"
+LDFLAGS.SunOS+=		-lnsl -lsocket
 
-.include "../../mk/compiler.mk"
-.if !empty(PKGSRC_COMPILER:Mclang)
-_WRAP_EXTRA_ARGS.CC+=	-Wno-unused-const-variable
-CWRAPPERS_APPEND.cc+=	-Wno-unused-const-variable
-.endif
+BUILDLINK_TRANSFORM+=	rm:-Werror
 
 do-install:
 	${INSTALL_PROGRAM} ${WRKSRC}/milter-regex ${DESTDIR}${PREFIX}/sbin

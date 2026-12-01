@@ -1,10 +1,12 @@
-# $NetBSD: Makefile,v 1.39 2016/03/05 11:29:48 jperkin Exp $
+# $NetBSD: Makefile,v 1.56 2026/09/02 19:05:26 wiz Exp $
 
-PKGREVISION= 1
+PKGREVISION= 17
 .include "../../x11/qt4-libs/Makefile.common"
 
 PKGNAME=	qt4-tiff-${QTVERSION}
 COMMENT=	QT TIFF image format plugin
+
+TOOLS_BROKEN+=		perl
 
 CONFIGURE_ARGS+=	-I${QTDIR}/include
 CONFIGURE_ARGS+=	-L${QTDIR}/lib

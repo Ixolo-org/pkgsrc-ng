@@ -1,8 +1,8 @@
-# $NetBSD: Makefile,v 1.22 2015/04/25 14:23:03 tnn Exp $
+# $NetBSD: Makefile,v 1.43 2026/09/02 19:02:23 wiz Exp $
 
 DISTNAME=		singularity-0.30c-src
 PKGNAME=		${DISTNAME:S/-src//}
-PKGREVISION=		1
+PKGREVISION=		16
 CATEGORIES=		games
 MASTER_SITES=		http://endgame-singularity.googlecode.com/files/
 
@@ -20,6 +20,8 @@ INSTALLATION_DIRS+=	share/singularity/data/fonts
 INSTALLATION_DIRS+=	share/singularity/data/images
 INSTALLATION_DIRS+=	share/singularity/data/sounds
 INSTALLATION_DIRS+=	share/singularity/music
+
+PYTHON_VERSIONS_INCOMPATIBLE=	310 311
 
 do-build:
 	${ECHO} "#!/bin/sh" > ${WRKSRC}/singularity

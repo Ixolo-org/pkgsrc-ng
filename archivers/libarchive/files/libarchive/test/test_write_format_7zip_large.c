@@ -25,9 +25,8 @@
 
 
 #include "test.h"
-__FBSDID("$FreeBSD$");
 
-#define LARGE_SIZE	(16*1024*1024)
+#define LARGE_SIZE	(1*1024*1024)
 static void
 test_large(const char *compression_type)
 {
@@ -37,7 +36,6 @@ test_large(const char *compression_type)
 	size_t buffsize = LARGE_SIZE + 1024 * 256;
 	size_t datasize = LARGE_SIZE;
 	char *buff, *filedata, *filedata2;
-	unsigned i;
 
 	assert((buff = malloc(buffsize)) != NULL);
 	assert((filedata = malloc(datasize)) != NULL);
@@ -87,8 +85,7 @@ test_large(const char *compression_type)
 		/* NOTE: PPMd cannot handle random data correctly.*/
 		memset(filedata, 'a', datasize);
 	} else {
-		for (i = 0; i < datasize; i++)
-			filedata[i] = (char)rand();
+		fill_with_pseudorandom_data(filedata, datasize);
 	}
 	assertEqualInt(datasize, archive_write_data(a, filedata, datasize));
 
@@ -129,7 +126,7 @@ test_large(const char *compression_type)
 	assertEqualIntA(a, ARCHIVE_FILTER_NONE, archive_filter_code(a, 0));
 	assertEqualIntA(a, ARCHIVE_FORMAT_7ZIP, archive_format(a));
 
-	assertEqualInt(ARCHIVE_OK, archive_read_close(a));
+	assertEqualIntA(a, ARCHIVE_OK, archive_read_close(a));
 	assertEqualInt(ARCHIVE_OK, archive_read_free(a));
 
 	free(buff);
@@ -171,4 +168,10 @@ DEFINE_TEST(test_write_format_7zip_large_ppmd)
 {
 	/* Test that making a 7-Zip archive file with PPMd compression. */
 	test_large("ppmd");
+}
+
+DEFINE_TEST(test_write_format_7zip_large_zstd)
+{
+	/* Test that making a 7-Zip archive file with zstd compression. */
+	test_large("zstd");
 }

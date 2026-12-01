@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.15 2026/09/02 10:00:42 adam Exp $
+
+BLAKE2s (readme_renderer-46.0.tar.gz) = 509ccc903b65328d364196fce9eefad5220740e7a4bb8feac497a30d9454bd4b
+SHA512 (readme_renderer-46.0.tar.gz) = 737569c4625b02b248175f621008a82d3894a37a2061ef7ddea15f3b6b50ef4c4633845f6cf5400a5d4e20ca3ea5122a2b6457dbed9bed574b60162792dccb13
+Size (readme_renderer-46.0.tar.gz) = 38382 bytes

@@ -1,15 +1,16 @@
-# $NetBSD: Makefile,v 1.11 2016/07/23 23:56:48 wen Exp $
+# $NetBSD: Makefile,v 1.23 2026/07/16 19:06:12 wiz Exp $
 #
 
 DISTNAME=	ParallelUserAgent-2.62
 PKGNAME=	p5-${DISTNAME}
+PKGREVISION=	10
 CATEGORIES=	www net perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=LWP/}
-MASTER_SITES=  	${MASTER_SITE_PERL_CPAN:=../../authors/id/M/MS/MSOUTH/}
+MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/M/MS/MSOUTH/}
 EXTRACT_SUFX=	.tgz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/ParallelUserAgent/
+HOMEPAGE=	https://metacpan.org/release/ParallelUserAgent
 COMMENT=	CPAN Bundle for the LWP Parallel User Agent extension
 LICENSE=	${PERL5_LICENSE}
 

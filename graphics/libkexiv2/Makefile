@@ -1,19 +1,20 @@
-# $NetBSD: Makefile,v 1.61 2016/03/05 11:28:40 jperkin Exp $
-#
+# $NetBSD: Makefile,v 1.116 2026/09/06 11:02:53 markd Exp $
 
-DISTNAME=	libkexiv2-15.08.3
-PKGREVISION=	1
+DISTNAME=	libkexiv2-${KAPPSVER}
 CATEGORIES=	graphics
+
+HOMEPAGE=	https://kde.org/applications/graphics/
 COMMENT=	KDE wrapper around exiv2
-MASTER_SITES=	${MASTER_SITE_KDE:=applications/15.08.3/src/}
+LICENSE=	gnu-gpl-v2 AND gnu-fdl-v1.2 AND gnu-lgpl-v2
 
-.include "../../meta-pkgs/kde4/Makefile.kde4"
+USE_CXX_FEATURES+=	filesystem
 
-PKGCONFIG_OVERRIDE+=    libkexiv2.pc.cmake
+.include "../../meta-pkgs/kde/applications.mk"
 
-.include "../../meta-pkgs/kde4/kde4.mk"
+USE_TOOLS+=	pkg-config
+
+CMAKE_CONFIGURE_ARGS+=	-DQT_MAJOR_VERSION=6
 
 .include "../../graphics/exiv2/buildlink3.mk"
-.include "../../x11/kdelibs4/buildlink3.mk"
-
+.include "../../x11/qt6-qtbase/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

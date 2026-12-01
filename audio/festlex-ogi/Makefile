@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.25 2012/09/11 23:59:32 asau Exp $
+# $NetBSD: Makefile,v 1.27 2020/12/03 13:46:15 zafer Exp $
 
 DISTNAME=	OGIlexicon-2.0
 PKGNAME=	festlex-ogi-2.0
 PKGREVISION=	1
 CATEGORIES=	audio
-MASTER_SITES=	http://distfiles.aydogan.net/audio/
+MASTER_SITES=	https://www.aydogan.net/distfiles/audio/festlex-ogi/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://cslu.cse.ogi.edu/tts/
+#HOMEPAGE=	http://cslu.cse.ogi.edu/tts/
 COMMENT=	Composite pronunciation dictionary from ogi.edu for festival
 LICENSE=	no-commercial-use
 

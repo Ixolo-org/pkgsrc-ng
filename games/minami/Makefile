@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.19 2016/07/09 06:38:18 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.26 2022/06/28 11:33:56 wiz Exp $
 
 DISTNAME=	minami-1.0.2
-PKGREVISION=	6
+PKGREVISION=	11
 CATEGORIES=	games
-MASTER_SITES=	ftp://ftp.guru.gr.jp/pub/minami/
+MASTER_SITES=	http://www.guru.gr.jp/~issei/minami/
 EXTRACT_SUFX=	.tgz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.guru.gr.jp/~issei/minami/
+HOMEPAGE=	https://www.guru.gr.jp/~issei/minami/
 COMMENT=	Text adventure
 
 USE_TOOLS+=	perl:run

@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.29 2016/06/08 19:22:19 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.40 2026/07/16 19:01:28 wiz Exp $
 
 DISTNAME=	Device-SerialPort-1.04
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	8
+PKGREVISION=	18
 CATEGORIES=	comms perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Device/}
 
 MAINTAINER=	damon@brodiefamily.org
-HOMEPAGE=	http://members.aol.com/Bbirthisel/alpha.html
+HOMEPAGE=	https://metacpan.org/dist/Device-SerialPort
 COMMENT=	POSIX-based Perl module to control your serial port
 LICENSE=	${PERL5_LICENSE}
 

@@ -1,9 +1,9 @@
-<!-- $NetBSD: gnome.xml,v 1.10 2016/07/09 16:07:35 rillig Exp $ -->
+<!-- $NetBSD: gnome.xml,v 1.15 2022/05/11 22:48:43 rillig Exp $ -->
 
 <chapter id="gnome"> <?dbhtml filename="gnome.html"?>
 <title>GNOME packaging and porting</title>
 
-<para>Quoting <ulink url="http://www.gnome.org/">GNOME's web
+<para>Quoting <ulink url="https://www.gnome.org/">GNOME's web
 site</ulink>:</para>
 
 <blockquote>
@@ -23,29 +23,14 @@ achieving a completely clean deinstallation of installed software
 components.</para>
 
 <para>Given that pkgsrc is <ulink
-url="http://www.NetBSD.org/">NetBSD</ulink>'s official packaging system,
+url="https://www.NetBSD.org/">NetBSD</ulink>'s official packaging system,
 the above also means that great efforts are put into making GNOME work
-under this operating system.  Recently, <ulink
-url="http://www.dragonflybsd.org/">DragonFly BSD</ulink> also adopted
-pkgsrc as its preferred packaging system, contributing lots of
-portability fixes to make GNOME build and install under it.</para>
+under this operating system.</para>
 
 <para>This chapter is aimed at pkgsrc developers and other people
 interested in helping our GNOME porting and packaging efforts.  It
 provides instructions on how to manage the existing packages and some
 important information regarding their internals.</para>
-
-<note>
-  <title>We need your help!</title>
-
-  <para>Should you have some spare cycles to devote to NetBSD, pkgsrc
-  and GNOME and are willing to learn new exciting stuff, please jump
-  straight to the <ulink
-  url="http://www.NetBSD.org/contrib/projects.html#gnome">pending
-  work</ulink> list!  There is still a long way to go to get a
-  fully-functional GNOME desktop under NetBSD and we need your help to
-  achieve it!</para>
-</note>
 
 <sect1 id="meta-packages">
 <title>Meta packages</title>
@@ -109,9 +94,9 @@ give you a general idea on the minimum required tools:</para>
     package:</para>
 
 <programlisting>
-GNU_CONFIGURE=yes
-USE_LIBTOOL=yes
-USE_TOOLS+=gmake
+GNU_CONFIGURE=  yes
+USE_LIBTOOL=    yes
+USE_TOOLS+=     gmake
 </programlisting>
   </listitem>
 
@@ -120,7 +105,7 @@ USE_TOOLS+=gmake
     tool to the list of required utilities:</para>
 
 <programlisting>
-USE_TOOLS+=pkg-config
+USE_TOOLS+=     pkg-config
 </programlisting>
 
     <para>Also use <filename role="pkg">pkgtools/verifypc</filename> at
@@ -145,7 +130,7 @@ USE_TOOLS+=pkg-config
     the default):</para>
 
 <programlisting>
-CONFIGURE_ARGS+=--disable-gtk-doc
+CONFIGURE_ARGS+=        --disable-gtk-doc
 </programlisting>
 
     <para>The default location of installed HTML files
@@ -156,7 +141,7 @@ CONFIGURE_ARGS+=--disable-gtk-doc
     do that with an entry similar to:</para>
 
 <programlisting>
-CONFIGURE_ARGS+=--with-html-dir=${PREFIX}/share/gtk-doc/...
+CONFIGURE_ARGS+=        --with-html-dir=${PREFIX}/share/gtk-doc/...
 </programlisting>
 
   </listitem>
@@ -190,11 +175,6 @@ solution is given.  After applying the solution be sure to
     </thead>
 
     <tbody>
-      <row>
-        <entry>Installs OMF files under <filename>share/omf</filename>.</entry>
-        <entry>See <xref linkend="scrollkeeper-data-files" />.</entry>
-      </row>
-
       <row>
         <entry>Installs icons under the
         <filename>share/icons/hicolor</filename> hierarchy or updates
@@ -355,14 +335,14 @@ pkgsrc, the easier further updates are.  Those developers in charge of
 issuing major GNOME updates will be grateful if you do that.</para>
 
 <para>The most common places to report bugs are the <ulink
-url="http://bugzilla.gnome.org/">GNOME's Bugzilla</ulink> and the <ulink
-url="http://bugzilla.freedesktop.org/">freedesktop.org's
-Bugzilla</ulink>.  Not all components use these to track bugs, but most
+url="https://gitlab.gnome.org/GNOME">GNOME's GitLab</ulink> and the <ulink
+url="https://gitlab.freedesktop.org/explore/groups">freedesktop.org's
+GitLab</ulink>.  Not all components use these to track bugs, but most
 of them do.  Do not be short on your reports: always provide detailed
 explanations of the current failure, how it can be improved to achieve
-maximum portability and, if at all possible, provide a patch against CVS
-head.  The more verbose you are, the higher chances of your patch being
-accepted.</para>
+maximum portability and, if at all possible, provide a patch against the
+main Git branch.  The more verbose you are, the higher chances of your
+patch being accepted.</para>
 
 <para>Also, please avoid using preprocessor magic to fix portability
 issues.  While the FreeBSD GNOME people are doing a great job in porting

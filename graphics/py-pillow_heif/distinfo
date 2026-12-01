@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.27 2026/09/07 08:35:28 adam Exp $
+
+BLAKE2s (pillow_heif-1.7.0.tar.gz) = d18be494622bc7465678025b2c7c5d734e02ba85229ce2ba66ddf0ac0799277b
+SHA512 (pillow_heif-1.7.0.tar.gz) = f2f2bdb9bb48d9468f7204579f4accb7aa15b5645eda9b715212ab01278f519c197861ce2f26b0f35e24ee627d4a16ff92f6cd3097e81ab35c1cbc4fd65dfa7a
+Size (pillow_heif-1.7.0.tar.gz) = 17118169 bytes

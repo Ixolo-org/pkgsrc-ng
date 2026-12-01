@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2024/10/16 02:12:11 markd Exp $
+
+BLAKE2s (gns3-server-2.2.49.tar.gz) = 638b56af4bfa1fb7fe00b3659729e4fb0ee4585a47244a03600110e902773402
+SHA512 (gns3-server-2.2.49.tar.gz) = 027571f4bd2ee295a41ff527e8f1f23477a580d0dcf536d8329d3646ef2fcaaf7897569d2a6b4c62ee9dd14908ad8dd4249ea50f8c1cb66c447d489d1ca36617
+Size (gns3-server-2.2.49.tar.gz) = 10596543 bytes

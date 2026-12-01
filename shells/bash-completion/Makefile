@@ -1,29 +1,32 @@
-# $NetBSD: Makefile,v 1.8 2013/05/10 12:04:00 imil Exp $
+# $NetBSD: Makefile,v 1.17 2026/07/22 07:39:53 adam Exp $
 #
 # Note to packagers:
 # packages installing additional completion files should drop
-# them into ${DESTDIR}${PREFIX}/share/bash-completion.d
+# them into ${DESTDIR}${PREFIX}/share/bash-completion/completions
 # with the name of the package as file name.
 
-DISTNAME=	bash-completion-2.1
+DISTNAME=	bash-completion-2.18.0
 CATEGORIES=	shells
-MASTER_SITES=	http://bash-completion.alioth.debian.org/files/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=scop/}
+GITHUB_RELEASE=	${PKGVERSION_NOREV}
+EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://bash-completion.alioth.debian.org/
+HOMEPAGE=	https://github.com/scop/bash-completion
 COMMENT=	Programmable completion specifications for bash
 LICENSE=	gnu-gpl-v2
 
-USE_TOOLS+=	bash:run gmake
-
 USE_LANGUAGES=	# none
+USE_TOOLS+=	bash:run gmake
 GNU_CONFIGURE=	yes
 
-SUBST_CLASSES+=		path
-SUBST_SED.path+=	-e "s,/etc/bash_completion.d,${PREFIX}/share/bash-completion.d,g"
-SUBST_SED.path+=	-e "s,/etc/bash_completion,${PREFIX}/share/bash-completion/bash_completion,g"
-SUBST_STAGE.path=	pre-build
-SUBST_FILES.path+=	README
-SUBST_MESSAGE.path=	Fixing path to completion files.
+# Used for compatdirs, to have compat functions
+CONFIGURE_ARGS+=	--sysconfdir=${PREFIX}/share/bash-completion
+
+INSTALLATION_DIRS=	lib/pkgconfig
+
+post-install:
+	${MV} ${DESTDIR}${PREFIX}/share/pkgconfig/bash-completion.pc \
+		${DESTDIR}${PREFIX}/lib/pkgconfig/bash-completion.pc
 
 .include "../../mk/bsd.pkg.mk"

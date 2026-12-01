@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2015/11/03 03:29:39 agc Exp $
+$NetBSD: distinfo,v 1.12 2024/12/25 19:57:44 bsiegert Exp $
 
-SHA1 (xfce4-dev-tools-4.12.0.tar.bz2) = b769c9bf7982cfb0b8b8491db1dde706aec46c5a
-RMD160 (xfce4-dev-tools-4.12.0.tar.bz2) = dd1fb3b11830cad3f98d0eaf35d703528fcf95a6
-SHA512 (xfce4-dev-tools-4.12.0.tar.bz2) = 60f90daaaac3eea355779ee1bb6a0cf24fb9e0ba70971c9c26ea681755de41560cfbca59a28241c2fd818031dc46e95c550424577451ceb7a42b1de0b0ff4a31
-Size (xfce4-dev-tools-4.12.0.tar.bz2) = 309586 bytes
+BLAKE2s (xfce4-dev-tools-4.20.0.tar.bz2) = 158f264b084b6fa261f7f11b2c232ee72b0c83c1fd508f4e85836405cdb4ec94
+SHA512 (xfce4-dev-tools-4.20.0.tar.bz2) = 2ee8d0e4512c326ad404310f15081a8c6eec026634bcc2e76873cecc5b4356c3425d883c07f05e5a76a500c135d62809e6323f318ac6fc33d16023a9c5bd5441
+Size (xfce4-dev-tools-4.20.0.tar.bz2) = 380344 bytes

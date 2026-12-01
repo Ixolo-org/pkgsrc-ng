@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2026/09/06 10:05:13 markd Exp $
+
+BLAKE2s (kpackage-6.29.0.tar.xz) = f52ed65765e26167126f04be9152d28f5ad4dc0e7fe42ba26ee6b2f8ec5fe380
+SHA512 (kpackage-6.29.0.tar.xz) = ffe3edf16fdd90ac2d17bec945ccec51cce2df718e9ea56d7c1942d0fa942e62b4726d918be6b181c64cb657ac3246b2156ceaacd921ce13b4e5fe4a9cec877d
+Size (kpackage-6.29.0.tar.xz) = 183176 bytes

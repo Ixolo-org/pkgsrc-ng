@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2016/08/07 09:09:38 markd Exp $
+$NetBSD: distinfo,v 1.18 2026/03/29 10:42:16 markd Exp $
 
-SHA1 (tex-glossaries-41423/glossaries.doc.tar.xz) = ea2fca60452e3126a0eea9471f5e31e4026c1f22
-RMD160 (tex-glossaries-41423/glossaries.doc.tar.xz) = 6c9f23b2189330cfe9a50f1a998ab982eac3015d
-SHA512 (tex-glossaries-41423/glossaries.doc.tar.xz) = 92f01662a067f4459d9a585f59f2c7e144bcfe8f47ac873371c254ab3de15264d073730ad836b920df8013c93abd826c41a7f1ea08b04259b664cead72f8040e
-Size (tex-glossaries-41423/glossaries.doc.tar.xz) = 5048436 bytes
+BLAKE2s (glossaries.doc.r78288.tar.xz) = 01dafe3d1d3ddfaac54da96e44bdc6dfef19e4ca7f97d6bc8ffcf2f29f8300a6
+SHA512 (glossaries.doc.r78288.tar.xz) = 7bc402e66ff49aef5d33106ac7bb2407b920e908944b6cef4d3d1b93af5817e8dc126e2bd9377547f77e71c679201b48ea6408f6f4d40e51f5820f98af8ca7cf
+Size (glossaries.doc.r78288.tar.xz) = 13231864 bytes

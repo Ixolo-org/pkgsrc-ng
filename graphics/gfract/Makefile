@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.58 2016/08/03 10:22:51 adam Exp $
+# $NetBSD: Makefile,v 1.85 2026/09/02 19:02:37 wiz Exp $
 #
 
 DISTNAME=		gfract-0.32
-PKGREVISION=		24
+PKGREVISION=		49
 CATEGORIES=		graphics x11
 MASTER_SITES=		http://www.oskusoft.com/osku/gfract/
 DISTFILES=		${DISTNAME}${EXTRACT_SUFX} gfract-palettes-0.1.tar.gz
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.oskusoft.com/osku/gfract/index.html
+#HOMEPAGE=		http://www.oskusoft.com/osku/gfract/index.html
 COMMENT=		Gtk-based fractal program
 
 USE_LANGUAGES=		c++
@@ -22,6 +22,12 @@ SUBST_FILES.prefix=	main.cpp
 SUBST_SED.prefix=	-e "s,/usr/local,${PREFIX},g"
 
 INSTALLATION_DIRS=	bin
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../graphics/png/buildlink3.mk"
 .include "../../x11/gtk2/buildlink3.mk"

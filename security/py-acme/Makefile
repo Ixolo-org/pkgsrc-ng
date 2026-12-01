@@ -1,27 +1,19 @@
-# $NetBSD: Makefile,v 1.1 2016/05/25 18:18:16 fhajny Exp $
-
-PKGNAME=	${PYPKGPREFIX}-${DISTNAME:S/certbot/acme/}
-CATEGORIES=	security
-
-COMMENT=	ACME protocol implementation in Python
-MAINTAINER=	filip@joyent.com
-LICENSE=	apache-2.0
+# $NetBSD: Makefile,v 1.40 2026/09/02 09:13:20 adam Exp $
 
 .include "../../security/py-certbot/Makefile.common"
 
-DEPENDS+=	${PYPKGPREFIX}-asn1-[0-9]*:../../security/py-asn1
-DEPENDS+=	${PYPKGPREFIX}-cryptography>=0.8:../../security/py-cryptography
-DEPENDS+=	${PYPKGPREFIX}-ndg_httpsclient-[0-9]*:../../security/py-ndg_httpsclient
-DEPENDS+=	${PYPKGPREFIX}-OpenSSL>=0.15:../../security/py-OpenSSL
-DEPENDS+=	${PYPKGPREFIX}-pytz-[0-9]*:../../time/py-pytz
-DEPENDS+=	${PYPKGPREFIX}-requests-[0-9]*:../../devel/py-requests
-DEPENDS+=	${PYPKGPREFIX}-rfc3339-[0-9]*:../../time/py-rfc3339
-DEPENDS+=	${PYPKGPREFIX}-six-[0-9]*:../../lang/py-six
-DEPENDS+=	${PYPKGPREFIX}-werkzeug-[0-9]*:../../www/py-werkzeug
+DISTNAME=	acme-${CERTBOT_VERSION}
+MASTER_SITES=	${MASTER_SITE_PYPI:=a/acme/}
 
-EGG_NAME=	${DISTNAME:S/certbot/acme/}
+COMMENT=	ACME protocol implementation in Python
 
-PYSETUPSUBDIR=	acme
+DEPENDS+=	${PYPKGPREFIX}-OpenSSL>=25.0.0:../../security/py-OpenSSL
+DEPENDS+=	${PYPKGPREFIX}-cryptography>=47.0.0:../../security/py-cryptography
+DEPENDS+=	${PYPKGPREFIX}-josepy>=2.0.0:../../security/py-josepy
+DEPENDS+=	${PYPKGPREFIX}-requests>=2.25.1:../../devel/py-requests
+DEPENDS+=	${PYPKGPREFIX}-rfc3339>=0:../../time/py-rfc3339
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-xdist>=0:../../devel/py-test-xdist
+TEST_DEPENDS+=	${PYPKGPREFIX}-typing-extensions>=0:../../devel/py-typing-extensions
 
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

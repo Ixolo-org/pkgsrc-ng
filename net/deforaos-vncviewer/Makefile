@@ -1,17 +1,17 @@
-# $NetBSD: Makefile,v 1.4 2016/09/19 13:04:25 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.57 2026/09/02 19:03:51 wiz Exp $
 
-DISTNAME=	VNCViewer-0.0.0
-PKGNAME=	deforaos-vncviewer-0.0.0
-PKGREVISION=	3
+DISTNAME=	VNCViewer-0.1.0
+PKGNAME=	deforaos-vncviewer-0.1.0
+PKGREVISION=	40
 CATEGORIES=	net
-MASTER_SITES=	http://www.defora.org/os/download/download/4407/
+MASTER_SITES=	https://ftp.defora.org/pub/DeforaOS/Apps/Desktop/src/VNCViewer/
 
 MAINTAINER=	khorben@defora.org
-HOMEPAGE=	http://www.defora.org/
+HOMEPAGE=	https://www.defora.org/
 COMMENT=	DeforaOS desktop VNC viewer
-
 LICENSE=	gnu-gpl-v2
+
+BROKEN=		"Does not support gtk-vnc 1.3."
 
 USE_TOOLS+=	pkg-config
 
@@ -24,6 +24,6 @@ CONFLICTS=	tightvncviewer-[0-9]*
 CONFLICTS+=	vncviewer-[0-9]*
 
 .include "../../net/gtk-vnc/buildlink3.mk"
-.include "../../x11/gtk2/buildlink3.mk"
+.include "../../x11/deforaos-libdesktop/buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
 .include "../../mk/bsd.pkg.mk"

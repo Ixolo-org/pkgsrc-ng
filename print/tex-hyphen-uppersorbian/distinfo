@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2016/06/16 04:06:09 markd Exp $
+$NetBSD: distinfo,v 1.13 2026/03/26 08:07:48 markd Exp $
 
-SHA1 (tex-hyphen-uppersorbian-40340/hyphen-uppersorbian.tar.xz) = d8d31d56856df020700697fa950a0315f8225056
-RMD160 (tex-hyphen-uppersorbian-40340/hyphen-uppersorbian.tar.xz) = 990e77935e02419a64dbf0a50d7c6c4a02b1c6db
-SHA512 (tex-hyphen-uppersorbian-40340/hyphen-uppersorbian.tar.xz) = 848d3eb5de562139dc6bd10196e19cf8f9e90f31326929825eb74f6f171d6f46135803a612fd72325b5e7f0c8db31a300e74aa93dc619fabb26b2231e61e1be2
-Size (tex-hyphen-uppersorbian-40340/hyphen-uppersorbian.tar.xz) = 5640 bytes
+BLAKE2s (hyphen-uppersorbian.r78069.tar.xz) = ef2792670ae42ff9ee94673523fbb9913e7c67ea1a943911e43efb97e2c72891
+SHA512 (hyphen-uppersorbian.r78069.tar.xz) = 81c4e9c64b6b74e01e92cdde42b4a2cf52372ae9beee2d4e02875c23a58981adca758ac36a3b30d3cfbc926810da3b23c732f5e8c7783a2cf87381c5cf63cdfb
+Size (hyphen-uppersorbian.r78069.tar.xz) = 5504 bytes

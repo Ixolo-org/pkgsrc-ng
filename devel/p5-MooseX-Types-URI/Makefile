@@ -1,20 +1,19 @@
-# $NetBSD: Makefile,v 1.14 2016/06/08 19:23:18 wiz Exp $
+# $NetBSD: Makefile,v 1.26 2026/07/16 19:03:00 wiz Exp $
 #
 
-DISTNAME=	MooseX-Types-URI-0.08
+DISTNAME=	MooseX-Types-URI-0.09
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	1
+PKGREVISION=	5
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=MooseX/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/MooseX-Types-URI/
+HOMEPAGE=	https://metacpan.org/release/MooseX-Types-URI
 COMMENT=	URI related types and coercions for Moose
 LICENSE=	${PERL5_LICENSE}
 
 DEPENDS+=	p5-Moose>=0:../../devel/p5-Moose
 DEPENDS+=	p5-MooseX-Types>0.40:../../devel/p5-MooseX-Types
-DEPENDS+=	p5-MooseX-Types-Path-Class>0:../../devel/p5-MooseX-Types-Path-Class
 DEPENDS+=	p5-URI>0:../../www/p5-URI
 DEPENDS+=	p5-URI-FromHash>0:../../www/p5-URI-FromHash
 

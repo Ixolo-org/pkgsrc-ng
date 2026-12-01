@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 01:01:40 agc Exp $
+$NetBSD: distinfo,v 1.5 2022/04/14 04:38:23 markd Exp $
 
-SHA1 (tex-SIstyle-2.3a/SIstyle.tar.xz) = 541ed8a0fd497416127fe283066aa83054a4efd4
-RMD160 (tex-SIstyle-2.3a/SIstyle.tar.xz) = 6d30f3ef2c42f560e2bdb4bc1159c5c06c6b9e71
-SHA512 (tex-SIstyle-2.3a/SIstyle.tar.xz) = 0727a298e4086f865d419e1823d4f7c5db89e0824a505bc9952157510c82475320f7a9c6b178e28e746e8a7986ad263ea80f1f39ccd06deeb692227fffcbcb58
-Size (tex-SIstyle-2.3a/SIstyle.tar.xz) = 3548 bytes
+BLAKE2s (sistyle.r59682.tar.xz) = 64195c029e3d5b584dbf35b4835feb9d4515dc7ecfdda3081a80c5dc18c4327d
+SHA512 (sistyle.r59682.tar.xz) = 0423402d3fea5dbbb60abf6c763bd037982479557b84b6ff38f795168234cd3dc6eb0708fb7b5e76abb1f68560a884e7d8b4e3a256d78b23aa81dba9b6e70d4d
+Size (sistyle.r59682.tar.xz) = 3544 bytes

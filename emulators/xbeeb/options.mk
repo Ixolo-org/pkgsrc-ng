@@ -1,4 +1,4 @@
-# $NetBSD: options.mk,v 1.1 2009/02/13 13:47:18 abs Exp $
+# $NetBSD: options.mk,v 1.5 2019/11/03 19:24:34 rillig Exp $
 
 .include "../../mk/bsd.prefs.mk"
 
@@ -10,7 +10,7 @@ PKG_SUGGESTED_OPTIONS=
 # Unfortunately it doesn't support both at once.
 .if empty(PKG_OPTIONS:Mmitshm)
 SUBST_CLASSES+=		nomitshm
-SUBST_STAGE.nomitshm=	post-patch
+SUBST_STAGE.nomitshm=	pre-configure
 SUBST_MESSAGE.nomitshm=	Disabling MIT-SHM
 SUBST_FILES.nomitshm=	src/Config.h
 SUBST_SED.nomitshm=	-e "s|\#define	*MITSHM|\#undef MITSHM|"
@@ -21,14 +21,12 @@ SUBST_SED.nomitshm=	-e "s|\#define	*MITSHM|\#undef MITSHM|"
 PLIST_VARS+=		xbeeb-roms
 
 .if !empty(PKG_OPTIONS:Mmitshm)
-
-.include "../../x11/xextproto/buildlink3.mk"
-
+.include "../../x11/xorgproto/buildlink3.mk"
 .endif
 
 .if !empty(PKG_OPTIONS:Mxbeeb-roms)
 PLIST.xbeeb-roms=	yes
-LICENSE=		xbeeb-pseudolicense
+LICENSE=		generic-nonlicense
 RESTRICTED=		No redistribution allowed
 NO_BIN_ON_CDROM=	${RESTRICTED}
 NO_BIN_ON_FTP=		${RESTRICTED}
@@ -36,8 +34,8 @@ NO_SRC_ON_CDROM=	${RESTRICTED}
 NO_SRC_ON_FTP=		${RESTRICTED}
 
 DISTFILES=		${DISTNAME}${EXTRACT_SUFX} OS-1.2.rom BASIC2.rom
-SITES.BASIC2.rom= http://bbc.nvg.org/rom/Acorn/lang/
-SITES.OS-1.2.rom= http://bbc.nvg.org/rom/Acorn/os/
+SITES.BASIC2.rom=	http://bbc.nvg.org/rom/Acorn/lang/
+SITES.OS-1.2.rom=	http://bbc.nvg.org/rom/Acorn/os/
 
 ROMDIR=${PREFIX}/${XBEEBROOT}/roms
 post-install:

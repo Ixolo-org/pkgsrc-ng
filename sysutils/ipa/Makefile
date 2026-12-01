@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.16 2012/10/23 19:51:08 asau Exp $
+# $NetBSD: Makefile,v 1.20 2025/11/17 11:01:26 wiz Exp $
 #
 
 DISTNAME=	ipa-2.1.2
@@ -7,11 +7,13 @@ MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=ipa-system/}
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	simon@comsys.ntu-kpi.kiev.ua
-HOMEPAGE=	http://ipa-system.sourceforge.net/
+HOMEPAGE=	https://ipa-system.sourceforge.net/
 COMMENT=	Pluggable accounting system
 LICENSE=	2-clause-bsd
 
 GNU_CONFIGURE=	yes
+
+CFLAGS.SunOS+=	-D_POSIX_C_SOURCE=200809L -D__EXTENSIONS__
 
 .include "../../mk/bsd.prefs.mk"
 

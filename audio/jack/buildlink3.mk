@@ -1,19 +1,20 @@
-# $NetBSD: buildlink3.mk,v 1.9 2016/02/14 09:53:10 wiz Exp $
+# $NetBSD: buildlink3.mk,v 1.22 2026/07/13 04:35:17 wiz Exp $
 
 BUILDLINK_TREE+=	jack
 
 .if !defined(JACK_BUILDLINK3_MK)
 JACK_BUILDLINK3_MK:=
 
-BUILDLINK_API_DEPENDS.jack+=	jack>=0.121.3
+BUILDLINK_API_DEPENDS.jack+=	jack>=1.9.19
+BUILDLINK_ABI_DEPENDS.jack?=	jack>=1.9.22nb1
 BUILDLINK_PKGSRCDIR.jack?=	../../audio/jack
 
+.include "../../mk/bsd.fast.prefs.mk"
+.if ${OPSYS} == "Linux"
+.  include "../../audio/alsa-lib/buildlink3.mk"
+.endif
+.include "../../audio/libopus/buildlink3.mk"
 .include "../../audio/libsamplerate/buildlink3.mk"
-.include "../../devel/libuuid/buildlink3.mk"
-.include "../../databases/db4/buildlink3.mk"
-# for DLOPEN_REQUIRE_PTHREADS
-.include "../../mk/dlopen.buildlink3.mk"
-.include "../../mk/pthread.buildlink3.mk"
 .endif # JACK_BUILDLINK3_MK
 
 BUILDLINK_TREE+=	-jack

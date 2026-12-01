@@ -1,18 +1,18 @@
-# $NetBSD: Makefile,v 1.19 2016/09/08 15:19:19 joerg Exp $
+# $NetBSD: Makefile,v 1.31 2026/09/02 19:04:46 wiz Exp $
 #
 
 DISTNAME=	sary-ruby-1.2.0
 PKGNAME=	${RUBY_PKGPREFIX}-${DISTNAME:S/-ruby-/-/}
-PKGREVISION=	6
+PKGREVISION=	10
 CATEGORIES=	textproc ruby
 MASTER_SITES=	http://sary.sourceforge.net/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://sary.sourceforge.net/
+HOMEPAGE=	https://sary.sourceforge.net/
 COMMENT=	Ruby Binding of Sary
 LICENSE=	gnu-lgpl-v2.1
 
-RUBY_VERSIONS_ACCEPTED= 18 21 22 23
+RUBY_VERSIONS_ACCEPTED=	33
 
 USE_RUBY_EXTCONF=	yes
 USE_TOOLS+=		pkg-config

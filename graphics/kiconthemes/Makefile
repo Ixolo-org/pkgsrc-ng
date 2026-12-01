@@ -1,13 +1,14 @@
-# $NetBSD: Makefile,v 1.2 2016/08/21 21:19:53 markd Exp $
+# $NetBSD: Makefile,v 1.73 2026/09/02 19:02:43 wiz Exp $
 
 DISTNAME=	kiconthemes-${KF5VER}
+PKGREVISION=	10
 CATEGORIES=	graphics
 
 HOMEPAGE=	https://community.kde.org/Frameworks
 COMMENT=	Support for icon themes
 LICENSE=	gnu-lgpl-v2.1
 
-.include "../../meta-pkgs/kf5/Makefile.common"
+.include "../../meta-pkgs/kde/kf5.mk"
 
 USE_TOOLS+=	msgmerge
 
@@ -17,4 +18,5 @@ USE_TOOLS+=	msgmerge
 .include "../../x11/kitemviews/buildlink3.mk"
 .include "../../x11/qt5-qtbase/buildlink3.mk"
 .include "../../x11/qt5-qtsvg/buildlink3.mk"
+.include "../../x11/qt5-qttools/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

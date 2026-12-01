@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.8 2016/08/07 06:29:18 wen Exp $
+$NetBSD: distinfo,v 1.13 2023/12/13 13:24:11 mef Exp $
 
-SHA1 (CPAN-Meta-Check-0.013.tar.gz) = fea185397cfc7836b95b5059a3176846b2787c70
-RMD160 (CPAN-Meta-Check-0.013.tar.gz) = 0f0ae8e87a755fd40349343e5e4c3cb10bbd8fdf
-SHA512 (CPAN-Meta-Check-0.013.tar.gz) = c7bb972ce6afd21f415d0bca03f9ebefe0298e8b7db32e42f0195ae5da535da079f482c9d2bf598cb39d234b467397eb4b949b93c34c4d02b113caf76fd5a9c5
-Size (CPAN-Meta-Check-0.013.tar.gz) = 12555 bytes
+BLAKE2s (CPAN-Meta-Check-0.018.tar.gz) = 8885e2ebb2848f59e1835cf7ec51c53fb611979870eb089268b073768fa5bf97
+SHA512 (CPAN-Meta-Check-0.018.tar.gz) = ea340287e4f14a5ea00f7fe0decc424ff3ac1af9615cf41905e36be37b1b5f3401d3d44d4aef1d0f4a253f46f0170e1a1607b669ab975ba78d7c1497f0583169
+Size (CPAN-Meta-Check-0.018.tar.gz) = 14398 bytes

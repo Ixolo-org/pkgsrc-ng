@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.12 2014/12/13 14:22:05 mef Exp $
+# $NetBSD: Makefile,v 1.16 2025/11/17 11:01:18 wiz Exp $
 #
 
 DISTNAME=		whoson-2.05
@@ -6,7 +6,7 @@ CATEGORIES=		net security
 MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=whoson/}
 
 MAINTAINER=		abs@NetBSD.org
-HOMEPAGE=		http://whoson.sourceforge.net/
+HOMEPAGE=		https://whoson.sourceforge.net/
 COMMENT=		Check if (dynamic) IP address is connected
 
 MAKE_JOBS_SAFE=		no
@@ -17,8 +17,8 @@ GNU_CONFIGURE=		yes
 WHOSOND_CHROOT?=	${VARBASE}/chroot/whosond
 CONFIGURE_ARGS+=	--with-config="${PKG_SYSCONFDIR}/whoson.conf"
 
-RCD_SCRIPTS=		whosond
-OWN_DIRS+=		${WHOSOND_CHROOT}
+RCD_SCRIPTS=	whosond
+OWN_DIRS+=	${WHOSOND_CHROOT}
 EXDIR=		${PREFIX}/share/examples/whoson
 CONF_FILES=	${EXDIR}/whoson.conf ${PKG_SYSCONFDIR}/whoson.conf
 

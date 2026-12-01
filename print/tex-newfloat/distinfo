@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2024/02/14 19:51:27 markd Exp $
+
+BLAKE2s (newfloat.r68434.tar.xz) = b74e81c2ae7e1b9c522b52e3f73462994e956ebe48972928215b84fc1e5bf11d
+SHA512 (newfloat.r68434.tar.xz) = 6b7ec618044ee10c16722460fccf4e3b71092ed5fc902b0aff431c7407d50e97bc27a2e9bf4c561df50da7d605a3a1ea95c20f47727111e7077e338f0c0e483e
+Size (newfloat.r68434.tar.xz) = 6816 bytes

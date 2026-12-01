@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/04 01:02:07 agc Exp $
+$NetBSD: distinfo,v 1.15 2025/05/10 00:05:31 markd Exp $
 
-SHA1 (tex-fancyhdr-15878.2010/fancyhdr.doc.tar.xz) = 668bf720f9310d794d539321b89136aceae44053
-RMD160 (tex-fancyhdr-15878.2010/fancyhdr.doc.tar.xz) = 4c16951b7f7f9306eca6507bfb858f7603035c81
-SHA512 (tex-fancyhdr-15878.2010/fancyhdr.doc.tar.xz) = 0b67924b44dad69f417f35e6a7875579a81a04aea58b29c80fe8ee8064de40b7788eac47e716e08e31d5214cfed1c8e3b01ce2d934c510e16c6ee790fda62958
-Size (tex-fancyhdr-15878.2010/fancyhdr.doc.tar.xz) = 247060 bytes
+BLAKE2s (fancyhdr.doc.r73783.tar.xz) = bf4717dd6771a5b5ca3f87f31a7c833c7db2f29d51af1260a9164fd190b81a6a
+SHA512 (fancyhdr.doc.r73783.tar.xz) = 5a712052ba0dae89c21110d5fdb3282b6166cfc78894f758b7465e38f0470e922866b619b92d37c0806b48cd793fc75add5845475efd56f1505141842107d001
+Size (fancyhdr.doc.r73783.tar.xz) = 1298500 bytes

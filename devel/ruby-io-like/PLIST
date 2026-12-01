@@ -1,13 +1,21 @@
-@comment $NetBSD: PLIST,v 1.1.1.1 2012/03/20 07:24:21 taca Exp $
+@comment $NetBSD: PLIST,v 1.3 2025/06/08 16:41:07 taca Exp $
 ${GEM_HOME}/cache/${GEM_NAME}.gem
-${GEM_LIBDIR}/CONTRIBUTORS
-${GEM_LIBDIR}/GPL
-${GEM_LIBDIR}/HACKING
-${GEM_LIBDIR}/LEGAL
 ${GEM_LIBDIR}/LICENSE
-${GEM_LIBDIR}/LICENSE.rubyspec
-${GEM_LIBDIR}/MANIFEST
-${GEM_LIBDIR}/NEWS
-${GEM_LIBDIR}/README
+${GEM_LIBDIR}/NEWS.md
+${GEM_LIBDIR}/README.md
 ${GEM_LIBDIR}/lib/io/like.rb
+${GEM_LIBDIR}/lib/io/like_helpers.rb
+${GEM_LIBDIR}/lib/io/like_helpers/abstract_io.rb
+${GEM_LIBDIR}/lib/io/like_helpers/blocking_io.rb
+${GEM_LIBDIR}/lib/io/like_helpers/buffered_io.rb
+${GEM_LIBDIR}/lib/io/like_helpers/character_io.rb
+${GEM_LIBDIR}/lib/io/like_helpers/character_io/basic_reader.rb
+${GEM_LIBDIR}/lib/io/like_helpers/character_io/converter_reader.rb
+${GEM_LIBDIR}/lib/io/like_helpers/delegated_io.rb
+${GEM_LIBDIR}/lib/io/like_helpers/duplexed_io.rb
+${GEM_LIBDIR}/lib/io/like_helpers/io.rb
+${GEM_LIBDIR}/lib/io/like_helpers/io_wrapper.rb
+${GEM_LIBDIR}/lib/io/like_helpers/pipeline.rb
+${GEM_LIBDIR}/lib/io/like_helpers/ruby_facts.rb
+${GEM_LIBDIR}/rubyspec/LICENSE
 ${GEM_HOME}/specifications/${GEM_NAME}.gemspec

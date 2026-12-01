@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.32 2014/09/08 21:24:44 wiz Exp $
+# $NetBSD: Makefile,v 1.37 2025/11/17 11:00:54 wiz Exp $
 
 DISTNAME=	aview-1.3.0rc1
 PKGNAME=	aview-1.3.0.1
-PKGREVISION=	17
+PKGREVISION=	18
 CATEGORIES=	graphics converters
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=aa-project/}
 
 MAINTAINER=	salo@Xtrmntr.org
-HOMEPAGE=	http://aa-project.sourceforge.net/aview/
+HOMEPAGE=	https://aa-project.sourceforge.net/aview/
 COMMENT=	ASCII Art image viewer
 LICENSE=	gnu-gpl-v2
 
@@ -25,7 +25,7 @@ USE_TOOLS+=	mktemp:run
 .include "../../mk/bsd.prefs.mk"
 
 SUBST_CLASSES+=		programs
-SUBST_STAGE.programs=	post-patch
+SUBST_STAGE.programs=	pre-configure
 SUBST_MESSAGE.programs=	Filling @placeholders@.
 SUBST_FILES.programs=	Makefile.in
 .if (${MACHINE_ARCH} == "i386")

@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.14 2015/09/25 08:55:44 taca Exp $
+# $NetBSD: Makefile,v 1.19 2026/06/28 14:48:01 taca Exp $
 
-DISTNAME=	rbtree-0.4.2
+DISTNAME=	rbtree-0.4.7
 CATEGORIES=	devel
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	# http://rubyforge.org/projects/rbtree/
+HOMEPAGE=	https://github.com/mame/rbtree
 COMMENT=	Sorted associative collection using Red-Black Trees for Ruby
 LICENSE=	mit
 
-GEM_CLEANBUILD=	Makefile *.o rbtree.${RUBY_DLEXT} mkmf.log .RUBYARCHDIR.time
+GEM_CLEANBUILD=	Makefile *.o rbtree.${RUBY_DLEXT} mkmf.log .*.time
 
 USE_GCC_RUNTIME=	yes
 

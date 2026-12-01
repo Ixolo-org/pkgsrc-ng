@@ -1,18 +1,18 @@
-# $NetBSD: Makefile,v 1.4 2016/02/10 13:07:03 kleink Exp $
+# $NetBSD: Makefile,v 1.23 2026/08/14 12:18:53 adam Exp $
 
-DISTNAME=	Pyphen-0.9.4
-PKGNAME=	${PYPKGPREFIX}-${DISTNAME:tl}
+DISTNAME=	pyphen-0.18.1
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
 CATEGORIES=	textproc python
-MASTER_SITES=	${MASTER_SITE_PYPI:=P/Pyphen/}
+MASTER_SITES=	${MASTER_SITE_PYPI:=p/pyphen/}
 
 MAINTAINER=	kleink@NetBSD.org
-HOMEPAGE=	http://pyphen.org/
+HOMEPAGE=	https://pyphen.org/
 COMMENT=	Pure Python module to hyphenate text
 LICENSE=	gnu-gpl-v2 OR gnu-lgpl-v2.1 OR mpl-1.1
 
-USE_LANGUAGES=	# empty
+TOOL_DEPENDS+=	${PYPKGPREFIX}-flit_core>=3.11:../../devel/py-flit_core
 
-REPLACE_PYTHON=+setup.py
+USE_LANGUAGES=	# none
 
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

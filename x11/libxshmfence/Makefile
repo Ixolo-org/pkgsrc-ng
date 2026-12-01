@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.8 2016/08/24 07:18:54 tnn Exp $
+# $NetBSD: Makefile,v 1.22 2024/12/14 12:43:44 wiz Exp $
 
-DISTNAME=	libxshmfence-1.2
-PKGREVISION=	5
+DISTNAME=	libxshmfence-1.3.3
 CATEGORIES=	x11
-MASTER_SITES=	http://xorg.freedesktop.org/archive/individual/lib/
-EXTRACT_SUFX=	.tar.bz2
+MASTER_SITES=	${MASTER_SITE_XORG:=lib/}
+EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://xorg.freedesktop.org/
+HOMEPAGE=	https://xorg.freedesktop.org/
 COMMENT=	Shared memory 'SyncFence' synchronization primitive
 LICENSE=	mit
 
@@ -23,8 +22,6 @@ PKGCONFIG_OVERRIDE+=	xshmfence.pc.in
 .if ${OPSYS} == "NetBSD"
 CONFIGURE_ARGS+=	--disable-futex
 CONFIGURE_ARGS+=	--enable-semaphore
-LIBXSHM_PAGESIZE!=	/sbin/sysctl -n hw.pagesize
-CPPFLAGS+=		-DLIBXSHM_PAGESIZE=${LIBXSHM_PAGESIZE}
 .endif
 
 post-extract:
@@ -33,6 +30,10 @@ post-extract:
 pre-configure:
 	cd ${WRKSRC} && autoreconf -vif
 
-.include "../../devel/xorg-util-macros/buildlink3.mk"
-.include "../../x11/xproto/buildlink3.mk"
+TOOL_DEPENDS+=	xorg-util-macros>=0:../../devel/xorg-util-macros
+
+.include "../../mk/pthread.buildlink3.mk"
+X11_LIB_NAME?=		libxshmfence
+.include "../../meta-pkgs/modular-xorg/avoid-duplicate.mk"
+.include "../../x11/xorgproto/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,7 +1,8 @@
-# $NetBSD: Makefile,v 1.33 2015/03/01 13:35:36 taca Exp $
+# $NetBSD: Makefile,v 1.37 2023/08/14 05:24:07 wiz Exp $
 
 DISTNAME=	fromcvs-${VERS}
 #PKGNAME=	${RUBY_PKGPREFIX}-${DISTNAME}
+PKGREVISION=	4
 CATEGORIES=	devel scm
 MASTER_SITES=	-https://github.com/corecode/fromcvs/archive/${REVISION}.zip
 EXTRACT_SUFX=	.zip

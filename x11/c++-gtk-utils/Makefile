@@ -1,11 +1,12 @@
-# $NetBSD: Makefile,v 1.6 2016/09/18 12:43:29 ryoon Exp $
+# $NetBSD: Makefile,v 1.41 2026/09/02 19:05:04 wiz Exp $
 
-DISTNAME=	c++-gtk-utils-2.2.13
+DISTNAME=	c++-gtk-utils-2.2.19
+PKGREVISION=	19
 CATEGORIES=	x11
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=cxx-gtk-utils/}
 
 MAINTAINER=	ryoon@NetBSD.org
-HOMEPAGE=	http://cxx-gtk-utils.sourceforge.net/
+HOMEPAGE=	https://cxx-gtk-utils.sourceforge.net/
 COMMENT=	Lightweight library for programming GTK+ programs using C++
 LICENSE=	gnu-lgpl-v2.1
 

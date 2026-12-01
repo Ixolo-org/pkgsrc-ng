@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.8 2015/11/03 03:28:45 agc Exp $
+$NetBSD: distinfo,v 1.15 2026/09/12 20:46:14 wiz Exp $
 
-SHA1 (Sub-Exporter-0.987.tar.gz) = cbe2baead99a36bbd1ca1f34a3d4699fc88bade2
-RMD160 (Sub-Exporter-0.987.tar.gz) = 30a9b8f013f9cfe92feee731675a36611fbdc22d
-SHA512 (Sub-Exporter-0.987.tar.gz) = 6b682d27a0df8ce971ea48aeca5162e1c70929c51cf27119b30361477876b0b86ecb15ab13a6c3cbe5bb85be9e600589fb9e3c9c4e94bad3fc05b675d293adad
-Size (Sub-Exporter-0.987.tar.gz) = 45980 bytes
+BLAKE2s (Sub-Exporter-0.992.tar.gz) = 1257b20950132dbd2f5b5c08eb041394c09062f79a9c9e2afa4e35af272aac6a
+SHA512 (Sub-Exporter-0.992.tar.gz) = 1856b27b7190451737d9a260ba36aa3808fdc90a70e6cfa2aca42afd4b8b8a128c4ff0179e1658b16f6feaf1bbee237d7ac6161d2b20a89442c3966521670696
+Size (Sub-Exporter-0.992.tar.gz) = 58585 bytes

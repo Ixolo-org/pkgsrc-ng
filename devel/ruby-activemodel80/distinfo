@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2026/07/30 15:23:10 taca Exp $
+
+BLAKE2s (activemodel-8.0.5.1.gem) = 740ad9268f42a5fd9cc738200d63b8ee651fcdafcd1d89ec9854f413543a55a2
+SHA512 (activemodel-8.0.5.1.gem) = ae1a231e2f6d4469bc044801ad4daa2ca8ca6743f812948c743a40d1d623104d80fbd5ebd94d19bd0d336104bb529fac5eb81d95270400d33a078a473faaee87
+Size (activemodel-8.0.5.1.gem) = 69120 bytes

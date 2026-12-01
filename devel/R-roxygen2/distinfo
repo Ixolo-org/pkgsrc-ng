@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.9 2024/10/20 13:56:43 mef Exp $
+
+BLAKE2s (R/roxygen2_7.3.2.tar.gz) = 4bf6f41818f27c9bab8d3bc001ab4e454da8627178738628fee2e71d2c23b0de
+SHA512 (R/roxygen2_7.3.2.tar.gz) = db06be63072fb208ed36a8d831b7f90d73fc3ef034d5ffdd0a6d963be59d820bfcaa0c17bcb92dd307fd28824e74a424bc068fbb8d9c42554dc33f40645b6c0f
+Size (R/roxygen2_7.3.2.tar.gz) = 298741 bytes

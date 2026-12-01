@@ -1,4 +1,4 @@
-# $NetBSD: bootstrap.mk,v 1.9 2016/03/03 22:41:21 tnn Exp $
+# $NetBSD: bootstrap.mk,v 1.17 2025/05/01 10:12:43 jperkin Exp $
 #
 # This file contains a map of available binary bootstrap toolchains
 # and which kit to use for each supported platform.
@@ -23,62 +23,47 @@
 # All binary kits from now on MUST have an accompanying PGP signature from
 # the person who prepared the kit. Unsigned binaries on ftp will be purged.
 
-ONLY_FOR_PLATFORM=	NetBSD-[567].*-i386 NetBSD-[567].*-x86_64
-ONLY_FOR_PLATFORM+=	NetBSD-7.*-sparc64 NetBSD-7.*-earmv[67]hf
+ONLY_FOR_PLATFORM=	NetBSD-*-i386 NetBSD-*-x86_64
+ONLY_FOR_PLATFORM+=	NetBSD-*-sparc64 NetBSD-*-earmv[67]hf
+ONLY_FOR_PLATFORM+=	NetBSD-*-aarch64
 ONLY_FOR_PLATFORM+=	DragonFly-[34].*-* SunOS-*-* FreeBSD-10.*-x86_64
+ONLY_FOR_PLATFORM+=	Linux-*-x86_64
 
-BOOT.nb5-i386=		bootstrap-jdk-1.7.76-netbsd-5-i386-20150301.tar.xz
-BOOT.nb5-amd64=		bootstrap-jdk-1.7.76-netbsd-5-amd64-20150301.tar.xz
-BOOT.nb6-i386=		bootstrap-jdk-1.7.76-netbsd-6-i386-20150301.tar.xz
-BOOT.nb6-amd64=		bootstrap-jdk-1.7.76-netbsd-6-amd64-20150301.tar.xz
 BOOT.nb7-i386=		bootstrap-jdk-1.7.76-netbsd-7-i386-20150301.tar.xz
 BOOT.nb7-amd64=		bootstrap-jdk-1.7.76-netbsd-7-amd64-20150301.tar.xz
 BOOT.nb7-sparc64=	bootstrap-jdk-1.7.76-netbsd-7-sparc64-20150301.tar.xz
 BOOT.nb7-earmv6hf=	bootstrap-jdk-1.7.76-netbsd-7-earmv6hf-20150306.tar.xz
+BOOT.nb8-aarch64=	bootstrap-jdk-1.8.181-netbsd-8-aarch64-20180917.tar.xz
 BOOT.fbsd10-amd64=	bootstrap-jdk-1.7.76-freebsd-10-amd64-20150301.tar.xz
+BOOT.sunos-amd64=	openjdk8-1.8.432-x86_64-unknown-illumos.tar.gz
 
 #XXX should be regenerated
 BOOT.dfly3.6-amd64=	bootstrap-jdk7u60-bin-dragonfly-3.6-amd64-20140719.tar.bz2
 BOOT.dfly3.8-amd64=	bootstrap-jdk7u60-bin-dragonfly-3.8-amd64-20140719.tar.bz2
 
-.if !empty(MACHINE_PLATFORM:MNetBSD-5.[0-8]*-i386) || make(distinfo)
-DISTFILES+=		${BOOT.nb5-i386}
-EXTRACT_ONLY+=		${BOOT.nb5-i386}
-.endif
-
-.if !empty(MACHINE_PLATFORM:MNetBSD-5.[0-8]*-x86_64) || make(distinfo)
-DISTFILES+=		${BOOT.nb5-amd64}
-EXTRACT_ONLY+=		${BOOT.nb5-amd64}
-.endif
-
-.if !empty(MACHINE_PLATFORM:MNetBSD-6.[0-8]*-i386) || make(distinfo)
-DISTFILES+=		${BOOT.nb6-i386}
-EXTRACT_ONLY+=		${BOOT.nb6-i386}
-.endif
-
-.if !empty(MACHINE_PLATFORM:MNetBSD-6.[0-8]*-x86_64) || make(distinfo)
-DISTFILES+=		${BOOT.nb6-amd64}
-EXTRACT_ONLY+=		${BOOT.nb6-amd64}
-.endif
-
-.if !empty(MACHINE_PLATFORM:MNetBSD-6.99*-i386) || !empty(MACHINE_PLATFORM:MNetBSD-7.*-i386) || make(distinfo)
+.if !empty(MACHINE_PLATFORM:MNetBSD-*-i386) || make(distinfo)
 DISTFILES+=		${BOOT.nb7-i386}
 EXTRACT_ONLY+=		${BOOT.nb7-i386}
 .endif
 
-.if !empty(MACHINE_PLATFORM:MNetBSD-6.99*-x86_64) || !empty(MACHINE_PLATFORM:MNetBSD-7.*-x86_64) || make(distinfo)
+.if !empty(MACHINE_PLATFORM:MNetBSD-*-x86_64) || make(distinfo)
 DISTFILES+=		${BOOT.nb7-amd64}
 EXTRACT_ONLY+=		${BOOT.nb7-amd64}
 .endif
 
-.if !empty(MACHINE_PLATFORM:MNetBSD-7.*-sparc64) || make(distinfo)
+.if !empty(MACHINE_PLATFORM:MNetBSD-*-sparc64) || make(distinfo)
 DISTFILES+=		${BOOT.nb7-sparc64}
 EXTRACT_ONLY+=		${BOOT.nb7-sparc64}
 .endif
 
-.if !empty(MACHINE_PLATFORM:MNetBSD-7.*-earmv[67]hf) || make(distinfo)
+.if !empty(MACHINE_PLATFORM:MNetBSD-*-earmv[67]hf) || make(distinfo)
 DISTFILES+=		${BOOT.nb7-earmv6hf}
 EXTRACT_ONLY+=		${BOOT.nb7-earmv6hf}
+.endif
+
+.if !empty(MACHINE_PLATFORM:MNetBSD-*-aarch64) || make(distinfo)
+DISTFILES+=		${BOOT.nb8-aarch64}
+EXTRACT_ONLY+=		${BOOT.nb8-aarch64}
 .endif
 
 .if !empty(MACHINE_PLATFORM:MDragonFly-3.6*-x86_64) || make(distinfo)
@@ -96,15 +81,14 @@ DISTFILES+=		${BOOT.fbsd10-amd64}
 EXTRACT_ONLY+=		${BOOT.fbsd10-amd64}
 .endif
 
-.if ${OPSYS} == "SunOS"
-BUILDLINK_DEPMETHOD.sun-jdk7?=	build
-.include "../../lang/sun-jdk7/buildlink3.mk"
-#NB: sun-jdk7 includes sun-jre7/buildlink3.mk
-post-extract: copy-bootstrap-jdk
-.PHONY: copy-bootstrap-jdk
-copy-bootstrap-jdk:
-	${MKDIR} ${ALT_BOOTDIR}
-	cd ${BUILDLINK_JAVA_PREFIX.sun-jre7:tA} && pax -rw . ${ALT_BOOTDIR}
+.if !empty(MACHINE_PLATFORM:MSunOS-*-x86_64) || make(distinfo)
+DISTFILES+=			${BOOT.sunos-amd64}
+SITES.${BOOT.sunos-amd64}=	https://us-central.manta.mnx.io/pkgsrc/public/pkg-bootstraps/
+EXTRACT_ONLY+=			${BOOT.sunos-amd64}
+.endif
+
+.if ${OPSYS} == "Linux"
+# TODO adoptopenjdk?
 .endif
 
 ALT_BOOTDIR=		${WRKDIR}/bootstrap

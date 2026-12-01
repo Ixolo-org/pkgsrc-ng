@@ -1,7 +1,6 @@
-$NetBSD: distinfo,v 1.105 2016/08/23 15:53:14 taca Exp $
+$NetBSD: distinfo,v 1.118 2022/04/22 18:06:05 tm Exp $
 
-SHA1 (phpMyAdmin-4.6.4-all-languages.tar.xz) = 9ae9e5a8d917960106f8359ea555e31097e12a77
-RMD160 (phpMyAdmin-4.6.4-all-languages.tar.xz) = 445f08b898ad4255e94abfbc4035db3500114f12
-SHA512 (phpMyAdmin-4.6.4-all-languages.tar.xz) = 80ee0180c283c6ea139410289f9aa6535077f68812014dd8c7e334bdae0f49171a47b50274172a153d81e5f3145f906fdcda52751ba703fed8158482a924c6b2
-Size (phpMyAdmin-4.6.4-all-languages.tar.xz) = 6137016 bytes
-SHA1 (patch-libraries_vendor_config.php) = af587496e999bf1e92d6c5a9ab8053fe6e92a0f2
+BLAKE2s (phpMyAdmin-4.9.10-all-languages.tar.xz) = 0eb2179c30d0aa570435f65486fb07f5dc34d5b2bd3b454a31c89c12ce5b38ee
+SHA512 (phpMyAdmin-4.9.10-all-languages.tar.xz) = 9d12a4ffcfd32a6dcf8558103fea4e178f1c7daabb4b0f57a18d0e0608b6e6549eb7b8cff0337275986c41090e8b81aa2d11bd321e5a7bf52d4bf99d35deabde
+Size (phpMyAdmin-4.9.10-all-languages.tar.xz) = 6115796 bytes
+SHA1 (patch-libraries_vendor__config.php) = b758f5550dd7226d88293fa6614b2283cbd8e3ea

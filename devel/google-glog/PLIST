@@ -1,17 +1,18 @@
-@comment $NetBSD: PLIST,v 1.1.1.1 2013/02/08 22:06:37 tonnerre Exp $
+@comment $NetBSD: PLIST,v 1.4 2025/02/18 09:03:18 adam Exp $
+include/glog/export.h
+include/glog/flags.h
 include/glog/log_severity.h
 include/glog/logging.h
+include/glog/platform.h
 include/glog/raw_logging.h
 include/glog/stl_logging.h
+include/glog/types.h
 include/glog/vlog_is_on.h
-lib/libglog.la
-lib/pkgconfig/libglog.pc
-share/doc/glog-${PKGVERSION}/AUTHORS
-share/doc/glog-${PKGVERSION}/COPYING
-share/doc/glog-${PKGVERSION}/ChangeLog
-share/doc/glog-${PKGVERSION}/INSTALL
-share/doc/glog-${PKGVERSION}/NEWS
-share/doc/glog-${PKGVERSION}/README
-share/doc/glog-${PKGVERSION}/README.windows
-share/doc/glog-${PKGVERSION}/designstyle.css
-share/doc/glog-${PKGVERSION}/glog.html
+lib/cmake/glog/glog-config-version.cmake
+lib/cmake/glog/glog-config.cmake
+lib/cmake/glog/glog-modules.cmake
+lib/cmake/glog/glog-targets-noconfig.cmake
+lib/cmake/glog/glog-targets.cmake
+lib/libglog.so
+lib/libglog.so.0.7.1
+lib/libglog.so.2

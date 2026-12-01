@@ -1,18 +1,21 @@
-# $NetBSD: Makefile,v 1.3 2016/07/24 00:27:00 wen Exp $
+# $NetBSD: Makefile,v 1.21 2026/07/16 19:06:09 wiz Exp $
 
-DISTNAME=	LWP-ConsoleLogger-0.000028
+DISTNAME=	LWP-ConsoleLogger-1.000001
 PKGNAME=	p5-${DISTNAME}
+PKGREVISION=	2
 CATEGORIES=	www perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=LWP/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/LWP-ConsoleLogger/
+HOMEPAGE=	https://metacpan.org/release/LWP-ConsoleLogger
 COMMENT=	LWP tracing and debugging
 LICENSE=	artistic-2.0
 
 USE_LANGUAGES=		# empty
 PERL5_PACKLIST=		auto/LWP/ConsoleLogger/.packlist
 
+DEPENDS+=	p5-Capture-Tiny-[0-9]*:../../devel/p5-Capture-Tiny
+DEPENDS+=	p5-Clone-[0-9]*:../../devel/p5-Clone
 DEPENDS+=	p5-Data-Printer>=0.36:../../devel/p5-Data-Printer
 DEPENDS+=	p5-DateTime-[0-9]*:../../time/p5-DateTime
 DEPENDS+=	p5-HTML-Restrict-[0-9]*:../../www/p5-HTML-Restrict
@@ -30,20 +33,23 @@ DEPENDS+=	p5-Term-Size-Any-[0-9]*:../../devel/p5-Term-Size-Any
 DEPENDS+=	p5-Text-SimpleTable-AutoWidth>=0.09:../../textproc/p5-Text-SimpleTable-AutoWidth
 DEPENDS+=	p5-Try-Tiny-[0-9]*:../../devel/p5-Try-Tiny
 DEPENDS+=	p5-Type-Tiny-[0-9]*:../../devel/p5-Type-Tiny
-DEPENDS+=	p5-URI-Query-[0-9]*:../../www/p5-URI-Query
 DEPENDS+=	p5-XML-Simple-[0-9]*:../../textproc/p5-XML-Simple
 
 # not officially requested but needed by tests
-BUILD_DEPENDS+=	p5-Log-Dispatch-Array-[0-9]*:../../devel/p5-Log-Dispatch-Array
-BUILD_DEPENDS+=	p5-Path-Tiny-[0-9]*:../../filesystems/p5-Path-Tiny
-BUILD_DEPENDS+=	p5-Test-Most-[0-9]*:../../devel/p5-Test-Most
-BUILD_DEPENDS+=	p5-Text-Diff-[0-9]*:../../textproc/p5-Text-Diff
-BUILD_DEPENDS+=	p5-WWW-Mechanize-[0-9]*:../../www/p5-WWW-Mechanize
-BUILD_DEPENDS+=	p5-HTML-FormatText-WithLinks-[0-9]*:../../textproc/p5-HTML-FormatText-WithLinks
-BUILD_DEPENDS+=	p5-Plack-[0-9]*:../../www/p5-Plack
-BUILD_DEPENDS+=	p5-Plack-Test-Agent-[0-9]*:../../www/p5-Plack-Test-Agent
-BUILD_DEPENDS+=	p5-HTTP-Server-Simple-PSGI-[0-9]*:../../www/p5-HTTP-Server-Simple-PSGI
-BUILD_DEPENDS+=	p5-Test-FailWarnings-[0-9]*:../../devel/p5-Test-FailWarnings
+TEST_DEPENDS+=	p5-Log-Dispatch-Array-[0-9]*:../../devel/p5-Log-Dispatch-Array
+TEST_DEPENDS+=	p5-Path-Tiny-[0-9]*:../../filesystems/p5-Path-Tiny
+TEST_DEPENDS+=	p5-Test-LWP-UserAgent-[0-9]*:../../www/p5-Test-LWP-UserAgent
+TEST_DEPENDS+=	p5-Test-RequiresInternet-[0-9]*:../../net/p5-Test-RequiresInternet
+TEST_DEPENDS+=	p5-Test-Most-[0-9]*:../../devel/p5-Test-Most
+TEST_DEPENDS+=	p5-Test-Needs-[0-9]*:../../devel/p5-Test-Needs
+TEST_DEPENDS+=	p5-Text-Diff-[0-9]*:../../textproc/p5-Text-Diff
+TEST_DEPENDS+=	p5-WWW-Mechanize-[0-9]*:../../www/p5-WWW-Mechanize
+TEST_DEPENDS+=	p5-HTML-FormatText-WithLinks-[0-9]*:../../textproc/p5-HTML-FormatText-WithLinks
+TEST_DEPENDS+=	p5-Plack-[0-9]*:../../www/p5-Plack
+TEST_DEPENDS+=	p5-Plack-Test-Agent-[0-9]*:../../www/p5-Plack-Test-Agent
+TEST_DEPENDS+=	p5-HTTP-Server-Simple-PSGI-[0-9]*:../../www/p5-HTTP-Server-Simple-PSGI
+TEST_DEPENDS+=	p5-Test-FailWarnings-[0-9]*:../../devel/p5-Test-FailWarnings
+TEST_DEPENDS+=	p5-HTTP-CookieJar-[0-9]*:../../www/p5-HTTP-CookieJar
 
 .include "../../lang/perl5/module.mk"
 .include "../../mk/bsd.pkg.mk"

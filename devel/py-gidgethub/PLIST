@@ -1,0 +1,35 @@
+@comment $NetBSD: PLIST,v 1.4 2026/08/12 22:00:29 wiz Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/entry_points.txt
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/Third-Party Notices.md
+${PYSITELIB}/gidgethub/__init__.py
+${PYSITELIB}/gidgethub/__init__.pyc
+${PYSITELIB}/gidgethub/__init__.pyo
+${PYSITELIB}/gidgethub/abc.py
+${PYSITELIB}/gidgethub/abc.pyc
+${PYSITELIB}/gidgethub/abc.pyo
+${PYSITELIB}/gidgethub/actions.py
+${PYSITELIB}/gidgethub/actions.pyc
+${PYSITELIB}/gidgethub/actions.pyo
+${PYSITELIB}/gidgethub/aiohttp.py
+${PYSITELIB}/gidgethub/aiohttp.pyc
+${PYSITELIB}/gidgethub/aiohttp.pyo
+${PYSITELIB}/gidgethub/apps.py
+${PYSITELIB}/gidgethub/apps.pyc
+${PYSITELIB}/gidgethub/apps.pyo
+${PYSITELIB}/gidgethub/httpx.py
+${PYSITELIB}/gidgethub/httpx.pyc
+${PYSITELIB}/gidgethub/httpx.pyo
+${PYSITELIB}/gidgethub/py.typed
+${PYSITELIB}/gidgethub/routing.py
+${PYSITELIB}/gidgethub/routing.pyc
+${PYSITELIB}/gidgethub/routing.pyo
+${PYSITELIB}/gidgethub/sansio.py
+${PYSITELIB}/gidgethub/sansio.pyc
+${PYSITELIB}/gidgethub/sansio.pyo
+${PYSITELIB}/gidgethub/tornado.py
+${PYSITELIB}/gidgethub/tornado.pyc
+${PYSITELIB}/gidgethub/tornado.pyo

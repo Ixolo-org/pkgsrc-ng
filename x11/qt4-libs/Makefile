@@ -1,7 +1,7 @@
-# $NetBSD: Makefile,v 1.113 2016/08/03 10:23:37 adam Exp $
+# $NetBSD: Makefile,v 1.172 2026/09/02 19:05:25 wiz Exp $
 
 PKGNAME=	qt4-libs-${QTVERSION}
-PKGREVISION=	4
+PKGREVISION=	58
 COMMENT=	C++ X GUI toolkit
 
 .include "../../x11/qt4-libs/Makefile.common"
@@ -9,11 +9,12 @@ COMMENT=	C++ X GUI toolkit
 # XXX this is to test what really gets installed when 'do-install' is disabled
 INSTALL_DIRS+=		src
 
+TOOLS_BROKEN+=		perl
 BUILD_TARGET=		sub-src
 
-PTHREAD_OPTS+=		require
-UNLIMIT_RESOURCES=	datasize
-BUILDLINK_PASSTHRU_DIRS+=${QTPREFIX}
+PTHREAD_OPTS+=			require
+UNLIMIT_RESOURCES=		datasize
+BUILDLINK_PASSTHRU_DIRS+=	${QTPREFIX}
 
 PLIST_SRC=		${WRKDIR}/PLIST ${PKGDIR}/PLIST
 
@@ -27,14 +28,6 @@ CONFIGURE_ARGS+=	-no-sql-sqlite
 CONFIGURE_ARGS+=	-openssl-linked
 
 CONFIGURE_ARGS+=	-iconv
-
-.include "../../mk/compiler.mk"
-.if !empty(PKGSRC_COMPILER:Mclang)
-CXXFLAGS+=	-std=c++11 -Wno-c++11-narrowing
-.  if empty(MACHINE_PLATFORM:MDarwin-*-*)
-CXXFLAGS+=	-D_GLIBCXX_USE_C99_FP_MACROS_DYNAMIC=1
-.  endif
-.endif
 
 INSTALLATION_DIRS=	lib/pkgconfig
 INSTALLATION_DIRS+=	${QTPREFIX}/bin

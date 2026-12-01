@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2023/04/09 06:06:06 markd Exp $
+
+BLAKE2s (platex-tools.doc.r66185.tar.xz) = 3136f00ec43f42102f9e343be0af236e24b7ce65a320654d8651edb9dd045c8c
+SHA512 (platex-tools.doc.r66185.tar.xz) = cf04b2c5d4df6d68bfdc3b0a3a8dc0f988cb0549252b3a6ccba58df685c41a9312197a63c97c3ff63c1ec15177a43d1e8064fd449054eed3df968fe213703552
+Size (platex-tools.doc.r66185.tar.xz) = 576584 bytes

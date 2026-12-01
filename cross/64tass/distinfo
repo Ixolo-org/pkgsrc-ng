@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2025/05/10 13:45:20 rhialto Exp $
+
+BLAKE2s (64tass-1.60.3243-src.zip) = 864bd75e98a52001dd44d5ebcd3c7f17d9d9aa37626da774cd694496baf853b2
+SHA512 (64tass-1.60.3243-src.zip) = 900ad2acd54a39d337192e25c75abe23f2d88a0c4cce8e377d22d396c898d919284a8325cc9a4b7b5aeeaffc32e0efb965c15fe8c572ec0434dbc869fb47791b
+Size (64tass-1.60.3243-src.zip) = 771985 bytes

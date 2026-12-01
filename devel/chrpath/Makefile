@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.2 2012/10/31 11:16:46 asau Exp $
+# $NetBSD: Makefile,v 1.5 2023/12/23 02:10:14 zafer Exp $
 #
 
 DISTNAME=	chrpath-0.13
 CATEGORIES=	devel
-MASTER_SITES=	ftp://ftp.hungry.com/pub/hungry/chrpath/ \
-		${MASTER_SITE_GENTOO:=distfiles/}
+MASTER_SITES=	#
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://freshmeat.net/projects/chrpath/
+#HOMEPAGE=	http://freshmeat.net/projects/chrpath/
 COMMENT=	Change the dynamic library load path of compiled binaries
 
 GNU_CONFIGURE=	yes

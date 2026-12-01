@@ -1,0 +1,47 @@
+$NetBSD: patch-meson.build,v 1.7 2026/03/02 13:31:38 yhardy Exp $
+
+Link against mupdf normally, not assuming static linking.
+
+--- meson.build.orig	2026-03-02 08:55:03.310455962 +0000
++++ meson.build
+@@ -23,7 +23,7 @@ cairo = dependency('cairo')
+ girara = dependency('girara')
+ glib = dependency('glib-2.0')
+ cairo = dependency('cairo')
+-mupdf = dependency('mupdf', required: false, version: '>=@0@.@1@'.format(mupdf_required_version_major, mupdf_required_version_minor))
++mupdf = dependency('mupdf', version: '>=@0@.@1@'.format(mupdf_required_version_major, mupdf_required_version_minor))
+ 
+ build_dependencies = [
+   zathura,
+@@ -32,7 +32,7 @@ build_dependencies = [
+   cairo,
+ ]
+ 
+-if not mupdf.found()
++if mupdf.found()
+   # normal build of mupdf
+   mupdf = cc.find_library('mupdf', has_headers: ['mupdf/fitz/version.h', 'mupdf/fitz.h', 'mupdf/pdf.h'], required: true)
+   mupdfthird = cc.find_library('mupdf-third')
+@@ -48,6 +48,22 @@ if not mupdf.found()
+   endif
+ 
+   build_dependencies += [mupdf, mupdfthird]
++
++  libbrotlienc = dependency('libbrotlienc')
++  libjpeg = dependency('libjpeg')
++  libjbig2dec = cc.find_library('jbig2dec')
++  libopenjp2 = dependency('libopenjp2')
++  gumbo = dependency('gumbo')
++  mujs = dependency('mujs')
++
++  build_dependencies += [
++    libbrotlienc,
++    libjpeg,
++    libjbig2dec,
++    libopenjp2,
++    gumbo,
++    mujs
++  ]
+ else
+   # build from Debian's libmupdf-dev
+   build_dependencies += [mupdf]

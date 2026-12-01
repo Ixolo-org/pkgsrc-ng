@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.13 2026/04/03 01:34:49 markd Exp $
+
+BLAKE2s (tex4ebook.doc.r78132.tar.xz) = 13d6008578848fa6fe68d824f2dd989db01dc4d16227fe7aef3bf474b4c210f8
+SHA512 (tex4ebook.doc.r78132.tar.xz) = 4f493c4453365cf03f4ca3921bfb2ab5c5fc65c60709ce717c7056d99ded777944790cbdabea8ad654aa31306a668faff284e7c25d19a65ecd4732f8df392384
+Size (tex4ebook.doc.r78132.tar.xz) = 105268 bytes

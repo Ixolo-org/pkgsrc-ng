@@ -1,8 +1,11 @@
-$NetBSD: distinfo,v 1.16 2015/11/04 01:18:12 agc Exp $
+$NetBSD: distinfo,v 1.24 2025/04/25 07:23:35 wiz Exp $
 
-SHA1 (xmlsec1-1.2.19.tar.gz) = 9f24f84bf6f4a61fc55637f016b56c0f44c048ba
-RMD160 (xmlsec1-1.2.19.tar.gz) = 55a16d4ffec20d375cc72ed13c228fcecedd5c29
-SHA512 (xmlsec1-1.2.19.tar.gz) = 9d391658902e163261a61474fc0415ee0f25732dc4a98d2012459294674f7984212607febc10cdf5f5b6255932c4ad51a23d0a7b868990439812f5e276fd1a89
-Size (xmlsec1-1.2.19.tar.gz) = 1766298 bytes
-SHA1 (patch-ab) = 83c3d98e65e33e7b42191d30e69ab9078f36be52
-SHA1 (patch-ac) = eac6b9be709e316ea635109a0c366546a83cb1f6
+BLAKE2s (xmlsec1-1.2.41.tar.gz) = 9a70497d7b726d20f934c861aac3502738509eb6f36d46da67b3bfba5af2b7a5
+SHA512 (xmlsec1-1.2.41.tar.gz) = ee8bb7ff94a768aee349bb23571d5b1263e0747602c9fd2ba93017174fc8c863d625882114c626b9a4c15b14deef19dc4251cef834a9347571d3b0f97d8b9117
+Size (xmlsec1-1.2.41.tar.gz) = 2070905 bytes
+SHA1 (patch-ab) = bf40dafa893b5d6d73bdd2af5c8c4d1d1143e061
+SHA1 (patch-ac) = db0e4e2f38358fc2e347f0117899f127c94861a7
+SHA1 (patch-src_gcrypt_app.c) = c389f00ac01408e14e6d01f39e3b67d29f74cf5b
+SHA1 (patch-src_gcrypt_asymkeys.c) = 3c1044a262a7068d1c72333b66bf817adeb7bc50
+SHA1 (patch-src_gcrypt_signatures.c) = a0bd4f18a5d509394d0423f67eb21776a57aadf1
+SHA1 (patch-src_gcrypt_symkeys.c) = c37275b4920e202c56c165e1ad67fe5a1fb429cb

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2026/08/16 12:56:40 wiz Exp $
+
+BLAKE2s (webencodings-0.6.1.tar.gz) = 0ae6a198c9579da6a83c6fa6baee5397609f544a2a9a7ba4934adec15d292b9f
+SHA512 (webencodings-0.6.1.tar.gz) = f191c89b35bc536eb03b5579ced0d6d5e6c53a287b8acc1d6abda2d16568f790f9e472ced2121894fd08d2b29710e73e8ad14bf684c39041a3c3806ca36b3930
+Size (webencodings-0.6.1.tar.gz) = 15001 bytes

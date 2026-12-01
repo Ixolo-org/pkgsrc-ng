@@ -1,19 +1,19 @@
-# $NetBSD: Makefile,v 1.18 2012/10/29 05:07:20 asau Exp $
+# $NetBSD: Makefile,v 1.21 2023/12/23 09:39:08 zafer Exp $
 
 DISTNAME=	xscribble
 PKGNAME=	xscribble-20000616
 PKGREVISION=	3
 CATEGORIES=	x11
-MASTER_SITES=	http://www.handhelds.org/download/projects/xscribble/
+MASTER_SITES=	#
 EXTRACT_SUFX=	.tgz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.handhelds.org/projects/xscribble.html
+#HOMEPAGE=	http://www.handhelds.org/projects/xscribble.html
 COMMENT=	Handwriting recognition (like graffiti)
 
 MAKE_JOBS_SAFE=		no
 
-USE_IMAKE=	YES
+USE_IMAKE=		YES
 NO_INSTALL_MANPAGES=	YES
 
 .include "../../mk/bsd.prefs.mk"

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2025/07/06 01:13:14 schmonz Exp $
+
+BLAKE2s (Syntax-Keyword-Try-0.30.tar.gz) = 18a1d4a7b6bd871b59c9e2bd298d391457c4de30a4cc47ecbcebfafd107fadf3
+SHA512 (Syntax-Keyword-Try-0.30.tar.gz) = dbabccdcf973d4ba0bf32e0499898b16260b8b8dede2abd7bc33a4cdfdd1da0816cd5f02d55f75eae2cea2381af2fd7fbcf5758ff5cdba067fe3ba7f535c7d20
+Size (Syntax-Keyword-Try-0.30.tar.gz) = 45489 bytes

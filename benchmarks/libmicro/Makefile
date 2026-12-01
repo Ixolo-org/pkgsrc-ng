@@ -1,12 +1,11 @@
-# $NetBSD: Makefile,v 1.5 2015/11/07 20:54:17 dholland Exp $
-#
+# $NetBSD: Makefile,v 1.8 2026/08/04 20:28:45 wiz Exp $
 
 DISTNAME=	libmicro-${LIBMICRO_VERSION}
 CATEGORIES=	benchmarks
-MASTER_SITES=	http://hub.opensolaris.org/bin/download/Project+libmicro/Source+Archives/
+#MASTER_SITES=	http://hub.opensolaris.org/bin/download/Project+libmicro/Source+Archives/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://hub.opensolaris.org/bin/view/Project+libmicro/
+#HOMEPAGE=	http://hub.opensolaris.org/bin/view/Project+libmicro/
 COMMENT=	Set of utilities to benchmark productivity of system calls
 LICENSE=	cddl-1.0
 
@@ -33,7 +32,6 @@ SUBST_SED.fix-arch=	-e 's|@@MACHINE_ARCH@@|${MACHINE_ARCH}|'
 
 post-patch:
 	cd ${WRKSRC} && ${LN} -s Makefile.NetBSD Makefile.OpenBSD
-	cd ${WRKSRC} && ${LN} -s Makefile.NetBSD Makefile.Bitrig
 	cd ${WRKSRC} && ${LN} -s Makefile.DragonFly Makefile.FreeBSD
 
 post-build:
@@ -71,6 +69,12 @@ results:
 	${MKDIR} /tmp/benches/`domainname`
 	cd ${WRKSRC} && \
 	./multiview libmicro.output > /tmp/benches/`domainname`/libmicro.`uname`-`uname -m`-`uname -r`.`hostname`.html
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../mk/pthread.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

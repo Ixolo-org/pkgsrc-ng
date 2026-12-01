@@ -1,10 +1,20 @@
-@comment $NetBSD: PLIST,v 1.1 2015/05/08 11:27:47 wiz Exp $
-share/texmf-dist/doc/fonts/junicode/Junicode.pdf
-share/texmf-dist/doc/fonts/junicode/Junicode.tex
+@comment $NetBSD: PLIST,v 1.4 2025/05/08 10:46:58 markd Exp $
+share/texmf-dist/doc/fonts/junicode/About.tex
+share/texmf-dist/doc/fonts/junicode/EnlargeAxis.tex
+share/texmf-dist/doc/fonts/junicode/Feature_Reference.tex
+share/texmf-dist/doc/fonts/junicode/GettingStarted.tex
+share/texmf-dist/doc/fonts/junicode/JunicodeManual.pdf
+share/texmf-dist/doc/fonts/junicode/JunicodeManual.sty
+share/texmf-dist/doc/fonts/junicode/JunicodeManual.tex
+share/texmf-dist/doc/fonts/junicode/OFL.txt
+share/texmf-dist/doc/fonts/junicode/OnTheWeb.tex
 share/texmf-dist/doc/fonts/junicode/README
-share/texmf-dist/doc/fonts/junicode/aelfric_job.pdf
-share/texmf-dist/doc/fonts/junicode/aelfric_job.tex
-share/texmf-dist/doc/fonts/junicode/fleurons
-share/texmf-dist/doc/fonts/junicode/homer_sample.pdf
-share/texmf-dist/doc/fonts/junicode/homer_sample.tex
-share/texmf-dist/doc/fonts/junicode/replacements
+share/texmf-dist/doc/fonts/junicode/Record_Interpreter_notes.tex
+share/texmf-dist/doc/fonts/junicode/Specimens.tex
+share/texmf-dist/doc/fonts/junicode/dns.png
+share/texmf-dist/doc/fonts/junicode/encoded-glyphs.tex
+share/texmf-dist/doc/fonts/junicode/in_tex.tex
+share/texmf-dist/doc/fonts/junicode/junicode-samples.pdf
+share/texmf-dist/doc/fonts/junicode/junicode-samples.tex
+share/texmf-dist/doc/fonts/junicode/tag_key_ins.tex
+share/texmf-dist/doc/fonts/junicode/upperpua.tex

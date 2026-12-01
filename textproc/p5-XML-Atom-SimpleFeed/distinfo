@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.11 2015/11/04 01:59:54 agc Exp $
+$NetBSD: distinfo,v 1.16 2022/09/26 11:05:54 kleink Exp $
 
-SHA1 (XML-Atom-SimpleFeed-0.900.tar.gz) = 02b3dd03e2830030bbf61572d8f057cf6553df7f
-RMD160 (XML-Atom-SimpleFeed-0.900.tar.gz) = d407bf8edaa436862c28574ce05c2db237ae0e9b
-SHA512 (XML-Atom-SimpleFeed-0.900.tar.gz) = 6a0226e4f454fd41e8b522398be33412e85d260ff310173fec240e046fd419feb59db1c855916be1205ea24110d2f401237f6058758f3e165e2f69f55274837d
-Size (XML-Atom-SimpleFeed-0.900.tar.gz) = 22484 bytes
+BLAKE2s (XML-Atom-SimpleFeed-0.905.tar.gz) = 64c2969ab6ebb874bca1d4cb97fa3f60a668e4cdb0327306a5555159c7e92dea
+SHA512 (XML-Atom-SimpleFeed-0.905.tar.gz) = 91b1493c235686d001320a5eb812f9343823cd37e17fc7d0689955eea6822406c1bbefff3af7472aa9810fca13acd19f4694271b128f5bc4cea987c5c69a35d8
+Size (XML-Atom-SimpleFeed-0.905.tar.gz) = 23045 bytes

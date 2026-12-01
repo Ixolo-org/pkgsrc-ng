@@ -1,8 +1,11 @@
-$NetBSD: patch-unix_configure,v 1.10 2016/03/06 11:47:49 adam Exp $
+$NetBSD: patch-unix_configure,v 1.19 2025/03/30 21:10:48 wiz Exp $
 
---- unix/configure.orig	2016-02-29 19:13:21.000000000 +0000
+Honor LDFLAGS.
+Standardize file names.
+
+--- unix/configure.orig	2024-12-10 17:31:03.000000000 +0000
 +++ unix/configure
-@@ -4388,10 +4388,10 @@ fi
+@@ -4378,10 +4378,10 @@ fi
      # LDFLAGS_ARCH so they eventually end up in LDFLAGS even if [load]
      # is disabled by the user. [Bug 1016796]
      LDFLAGS_ARCH=""
@@ -15,52 +18,29 @@ $NetBSD: patch-unix_configure,v 1.10 2016/03/06 11:47:49 adam Exp $
      CFLAGS_DEBUG=-g
      if test "$GCC" = yes; then
  
-@@ -5352,7 +5352,7 @@ fi
- 	    CC_SEARCH_FLAGS=""
- 	    LD_SEARCH_FLAGS=""
- 	    ;;
--	OpenBSD-*)
-+	OpenBSD-*|MirBSD-*)
- 	    arch=`arch -s`
- 	    case "$arch" in
- 	    vax)
-@@ -5381,7 +5381,7 @@ fi
- fi
+@@ -5376,7 +5376,7 @@ fi
  
- 		LD_SEARCH_FLAGS=${CC_SEARCH_FLAGS}
--		SHARED_LIB_SUFFIX='${TCL_TRIM_DOTS}.so.${SHLIB_VERSION}'
-+		SHARED_LIB_SUFFIX='${TCL_TRIM_DOTS}.so'
- 		LDFLAGS="-Wl,-export-dynamic"
- 		;;
- 	    esac
-@@ -5416,7 +5416,7 @@ fi
+ 	    LD_SEARCH_FLAGS=${CC_SEARCH_FLAGS}
+ 	    SHARED_LIB_SUFFIX='${TCL_TRIM_DOTS}.so${SHLIB_VERSION}'
+-	    LDFLAGS="-Wl,-export-dynamic"
++	    LDFLAGS="-Wl,--export-dynamic"
+ 	    CFLAGS_OPTIMIZE="-O2"
+ 	    if test "${TCL_THREADS}" = "1"; then
+ 
+@@ -5394,11 +5394,10 @@ fi
+ 	NetBSD-*)
+ 	    # NetBSD has ELF and can use 'cc -shared' to build shared libs
+ 	    SHLIB_CFLAGS="-fPIC"
+-	    SHLIB_LD='${CC} ${SHLIB_CFLAGS} -shared'
++	    SHLIB_LD='${CC} ${SHLIB_CFLAGS} -shared ${LDFLAGS}'
  	    SHLIB_SUFFIX=".so"
  	    DL_OBJS="tclLoadDl.o"
  	    DL_LIBS=""
 -	    LDFLAGS="$LDFLAGS -export-dynamic"
-+	    LDFLAGS=""
  	    if test $doRpath = yes; then
  
- 		CC_SEARCH_FLAGS='-Wl,-rpath,${LIB_RUNTIME_DIR}'
-@@ -5433,7 +5433,7 @@ fi
- fi
- 
- 	    ;;
--	FreeBSD-*)
-+	FreeBSD-*|DragonFly-*)
- 	    # This configuration from FreeBSD Ports.
- 	    SHLIB_CFLAGS="-fPIC"
- 	    SHLIB_LD="${CC} -shared"
-@@ -6641,7 +6641,7 @@ fi
- 	    BSD/OS*) ;;
- 	    CYGWIN_*|MINGW32_*) ;;
- 	    IRIX*) ;;
--	    NetBSD-*|FreeBSD-*|OpenBSD-*) ;;
-+	    NetBSD-*|FreeBSD-*|OpenBSD-*|MirBSD-*) ;;
- 	    Darwin-*) ;;
- 	    SCO_SV-3.2*) ;;
- 	    *) SHLIB_CFLAGS="-fPIC" ;;
-@@ -6662,12 +6662,12 @@ fi
+ 		CC_SEARCH_FLAGS='"-Wl,-rpath,${LIB_RUNTIME_DIR}"'
+@@ -6673,12 +6672,12 @@ fi
  
      if test "$SHARED_LIB_SUFFIX" = ""; then
  
@@ -75,20 +55,20 @@ $NetBSD: patch-unix_configure,v 1.10 2016/03/06 11:47:49 adam Exp $
  fi
  
      DLL_INSTALL_DIR="\$(LIB_INSTALL_DIR)"
-@@ -6683,7 +6683,11 @@ fi
+@@ -6694,7 +6693,11 @@ fi
  
  else
  
--            INSTALL_LIB='$(INSTALL_LIBRARY) $(LIB_FILE) "$(LIB_INSTALL_DIR)/$(LIB_FILE)"'
-+       if test "${SHLIB_SUFFIX}" = ".dylib" ; then
-+            INSTALL_LIB='$(INSTALL_LIBRARY) $(LIB_FILE) "$(LIB_INSTALL_DIR)/libtk$(MAJOR_VERSION)$(MINOR_VERSION).$(SHLIB_VERSION)$(SHLIB_SUFFIX)"'
-+        else
-+            INSTALL_LIB='$(INSTALL_LIBRARY) $(LIB_FILE) "$(LIB_INSTALL_DIR)/$(LIB_FILE).$(SHLIB_VERSION)"'
-+        fi
+-	    INSTALL_LIB='$(INSTALL_LIBRARY) $(LIB_FILE) "$(LIB_INSTALL_DIR)/$(LIB_FILE)"'
++	if test "${SHLIB_SUFFIX}" = ".dylib" ; then
++	    INSTALL_LIB='$(INSTALL_LIBRARY) $(LIB_FILE) "$(LIB_INSTALL_DIR)/libtk$(MAJOR_VERSION)$(MINOR_VERSION)$(SHLIB_VERSION)$(SHLIB_SUFFIX)"'
++	else
++	    INSTALL_LIB='$(INSTALL_LIBRARY) $(LIB_FILE) "$(LIB_INSTALL_DIR)/$(LIB_FILE)$(SHLIB_VERSION)"'
++	fi
  
  fi
  
-@@ -6718,7 +6722,7 @@ else
+@@ -6729,7 +6732,7 @@ else
  
  fi
  
@@ -97,7 +77,7 @@ $NetBSD: patch-unix_configure,v 1.10 2016/03/06 11:47:49 adam Exp $
  
      # Define TCL_LIBS now that we know what DL_LIBS is.
      # The trick here is that we don't want to change the value of TCL_LIBS if
-@@ -9850,7 +9854,7 @@ echo $ECHO_N "checking for X11 libraries
+@@ -9820,7 +9823,7 @@ echo $ECHO_N "checking for X11 libraries
  	    if test -r $i/libX11.a -o -r $i/libX11.so -o -r $i/libX11.sl -o -r $i/libX11.dylib; then
  		echo "$as_me:$LINENO: result: $i" >&5
  echo "${ECHO_T}$i" >&6
@@ -106,7 +86,7 @@ $NetBSD: patch-unix_configure,v 1.10 2016/03/06 11:47:49 adam Exp $
  		x_libraries="$i"
  		break
  	    fi
-@@ -9859,7 +9863,7 @@ echo "${ECHO_T}$i" >&6
+@@ -9829,7 +9832,7 @@ echo "${ECHO_T}$i" >&6
  	if test "$x_libraries" = ""; then
  	    XLIBSW=-lX11
  	else
@@ -115,7 +95,7 @@ $NetBSD: patch-unix_configure,v 1.10 2016/03/06 11:47:49 adam Exp $
  	fi
      fi
      if test "$XLIBSW" = nope ; then
-@@ -9955,11 +9959,6 @@ fi
+@@ -9925,11 +9928,6 @@ fi
  #	   be replaced by spaces.
  #--------------------------------------------------------------------
  
@@ -127,7 +107,7 @@ $NetBSD: patch-unix_configure,v 1.10 2016/03/06 11:47:49 adam Exp $
  if test "${TCL_LD_SEARCH_FLAGS}" = '-L${LIB_RUNTIME_DIR}'; then
      LIB_RUNTIME_DIR=`echo ${LIB_RUNTIME_DIR} |sed -e 's/:/ -L/g'`
  fi
-@@ -11195,14 +11194,10 @@ else
+@@ -11171,14 +11169,10 @@ else
  	TK_LIB_FLAG="-ltk`echo ${TK_VERSION} | tr -d .`"
  	TK_BUILD_LIB_SPEC="-L\$(TOP_DIR)/win ${TK_LIB_FLAG}"
      else
@@ -143,9 +123,9 @@ $NetBSD: patch-unix_configure,v 1.10 2016/03/06 11:47:49 adam Exp $
  fi
  
  #--------------------------------------------------------------------
-@@ -11214,11 +11209,7 @@ fi
+@@ -11190,11 +11184,7 @@ fi
  eval "TK_STUB_LIB_FILE=libtkstub${TK_UNSHARED_LIB_SUFFIX}"
- eval "TK_STUB_LIB_DIR=${libdir}"
+ eval "TK_STUB_LIB_DIR=\"${libdir}\""
  
 -if test "${TCL_LIB_VERSIONS_OK}" = "ok"; then
 -    TK_STUB_LIB_FLAG="-ltkstub${TK_VERSION}"
@@ -156,7 +136,7 @@ $NetBSD: patch-unix_configure,v 1.10 2016/03/06 11:47:49 adam Exp $
  
  TK_BUILD_STUB_LIB_SPEC="-L`pwd | sed -e 's/ /\\\\ /g'` ${TK_STUB_LIB_FLAG}"
  TK_STUB_LIB_SPEC="-L${TK_STUB_LIB_DIR} ${TK_STUB_LIB_FLAG}"
-@@ -12039,6 +12030,7 @@ s,@APP_RSRC_FILE@,$APP_RSRC_FILE,;t t
+@@ -12018,6 +12008,7 @@ s,@APP_RSRC_FILE@,$APP_RSRC_FILE,;t t
  s,@REZ@,$REZ,;t t
  s,@REZ_FLAGS@,$REZ_FLAGS,;t t
  s,@LTLIBOBJS@,$LTLIBOBJS,;t t

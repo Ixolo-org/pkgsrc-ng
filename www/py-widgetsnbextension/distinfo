@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.11 2026/08/20 11:16:20 adam Exp $
+
+BLAKE2s (widgetsnbextension-4.0.16.tar.gz) = 54019bda7bcc5d5b411d18e4fab43a93ea62637034ceeaba49b0d3a371748d7c
+SHA512 (widgetsnbextension-4.0.16.tar.gz) = 2685899243368ed999df4772522829017e42300afc3da8ff618bd915170975212d562d076718b03f5e1bff09bfe03a1543e4e18e5ab689f68872049d46969fb5
+Size (widgetsnbextension-4.0.16.tar.gz) = 1111094 bytes

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2016/07/28 14:37:35 wen Exp $
+$NetBSD: distinfo,v 1.17 2026/06/08 12:16:33 mef Exp $
 
-SHA1 (R/knitr_1.13.tar.gz) = 9f3538ddad938cca370b100b90262816bd04efbd
-RMD160 (R/knitr_1.13.tar.gz) = eb61837703ec4d30c46817347e83a1fc079e2c36
-SHA512 (R/knitr_1.13.tar.gz) = dce55ccc55d0bc726bf6ffbcaeb065161de7ac78529ad7df1073a092a30a876cd4dfd1c309f8cd91c7411469945c13640f6e935cca5213ecd546d2435b46da1f
-Size (R/knitr_1.13.tar.gz) = 886610 bytes
+BLAKE2s (R/knitr_1.51.tar.gz) = 49208de5b6fc15b4a153efe780efe13345d167612b2a023f5312e45383e60392
+SHA512 (R/knitr_1.51.tar.gz) = dc58ea520398e9466152fddeb6dc657b55c0c894a99fa21bbc8bdbda6c81861870b2b8434c1b71ccc66bf92880644d0536b81ac636d725a30bd919f8b3b339ae
+Size (R/knitr_1.51.tar.gz) = 483744 bytes

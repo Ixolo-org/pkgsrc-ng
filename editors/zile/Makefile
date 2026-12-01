@@ -1,24 +1,30 @@
-# $NetBSD: Makefile,v 1.32 2015/08/18 07:31:07 wiz Exp $
+# $NetBSD: Makefile,v 1.44 2026/09/02 19:01:52 wiz Exp $
 
-DISTNAME=	zile-2.4.5
-PKGREVISION=	4
+DISTNAME=	zile-2.6.2
+PKGREVISION=	2
 CATEGORIES=	editors
-MASTER_SITES=	http://ftp.gnu.org/gnu/zile/
+MASTER_SITES=	${MASTER_SITE_GNU:=zile/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.gnu.org/software/zile/
+HOMEPAGE=	https://www.gnu.org/software/zile/
 COMMENT=	Emacs-like text editor
 LICENSE=	gnu-gpl-v3
 
-USE_TOOLS+=	makeinfo
-USE_NCURSES=	yes	# uses stdscr->_delay directly
-GNU_CONFIGURE=	yes
+TOOL_DEPENDS+=	help2man-[0-9]*:../../converters/help2man
+TOOL_DEPENDS+=	p5-Locale-Msgfmt-[0-9]*:../../devel/p5-Locale-Msgfmt
 
-INFO_FILES=	yes
+USE_TOOLS+=		pkg-config perl gmake makeinfo
 
-# we only want the charset.alias file, so no buildlinkery for libiconv
-DEPENDS+=       libiconv-[0-9]*:../../converters/libiconv
+GNU_CONFIGURE=		yes
+
+CONFIGURE_ARGS+=	--disable-silent-rules
+
+INFO_FILES=		yes
+
+.include "../../devel/glib2/buildlink3.mk"
+.include "../../devel/libgee/buildlink3.mk"
 .include "../../devel/libgetopt/buildlink3.mk"
-.include "../../devel/ncurses/buildlink3.mk"
 .include "../../devel/boehm-gc/buildlink3.mk"
+.include "../../lang/vala/buildlink3.mk"
+.include "../../mk/curses.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

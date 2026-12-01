@@ -1,16 +1,17 @@
-# $NetBSD: Makefile,v 1.39 2016/08/17 13:49:40 wen Exp $
+# $NetBSD: Makefile,v 1.55 2026/07/16 19:04:18 wiz Exp $
 
-DISTNAME=	Business-ISBN-3.002
+DISTNAME=	Business-ISBN-3.009
 PKGNAME=	p5-${DISTNAME}
+PKGREVISION=	3
 CATEGORIES=	misc perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Business/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Business-ISBN/
+HOMEPAGE=	https://metacpan.org/release/Business-ISBN
 COMMENT=	Perl5 module to work with International Standard Book Numbers (ISBNs)
-LICENSE=	${PERL5_LICENSE}
+LICENSE=	artistic-2.0
 
-DEPENDS+=	p5-Business-ISBN-Data>=20140910.002:../../misc/p5-Business-ISBN-Data
+DEPENDS+=	p5-Business-ISBN-Data>=20230322:../../misc/p5-Business-ISBN-Data
 
 PERL5_PACKLIST=		auto/Business/ISBN/.packlist
 

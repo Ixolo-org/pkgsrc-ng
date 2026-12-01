@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.9 2023/01/31 12:53:17 taca Exp $
+
+BLAKE2s (tzinfo-1.2.11.gem) = 21a6c2d39c77c2739d9fb6d7ca2f27c4f52e30668b1b2f91ee51f99e370c5ce1
+SHA512 (tzinfo-1.2.11.gem) = 21a00c464013c3122c8d647a59f7c6b6c6af6b303d3ee24226067482bcd27fd5f02a4cf51fa0b8d70d3e08831c084f54d5ffb8f6784cd1112d62dd0dff6e8aeb
+Size (tzinfo-1.2.11.gem) = 166912 bytes

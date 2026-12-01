@@ -1,19 +1,19 @@
-# $NetBSD: Makefile,v 1.13 2016/07/19 08:37:19 jperkin Exp $
+# $NetBSD: Makefile,v 1.34 2025/09/22 05:55:05 adam Exp $
 
-DISTNAME=	openjpeg-2.1.1
+DISTNAME=	openjpeg-2.5.4
 CATEGORIES=	graphics
 MASTER_SITES=	${MASTER_SITE_GITHUB:=uclouvain/}
 GITHUB_TAG=	v${PKGVERSION_NOREV}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.openjpeg.org/
+HOMEPAGE=	https://www.openjpeg.org/
 COMMENT=	JPEG 2000 library
 LICENSE=	2-clause-bsd
 
-USE_CMAKE=	yes
-USE_LANGUAGES=	c99
-CMAKE_ARGS+=	-DOPENJPEG_INSTALL_MAN_DIR=${PKGMANDIR}
+USE_CC_FEATURES=	c99
+USE_LANGUAGES=		c c++
 
+.include "../../devel/cmake/build.mk"
 .include "../../devel/zlib/buildlink3.mk"
 .include "../../graphics/lcms2/buildlink3.mk"
 .include "../../graphics/png/buildlink3.mk"

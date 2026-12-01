@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.9 2025/12/05 12:06:39 adam Exp $
+
+BLAKE2s (incremental-24.11.0.tar.gz) = 7f31fefc978e48ec37b90b3fcd715b8f6902b61e30311c49ba1c764c56bdf22e
+SHA512 (incremental-24.11.0.tar.gz) = 3e30034810d73ddd503d36bdfafcd9bb77da7cad002f0b8f2f34c4bf21207e12a71661545a6a68bd3c22fe20453eba3a8f5dcf22080e7144885a120b166c7519
+Size (incremental-24.11.0.tar.gz) = 24000 bytes

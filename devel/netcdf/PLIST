@@ -1,11 +1,32 @@
-@comment $NetBSD: PLIST,v 1.7 2013/04/09 15:57:28 adam Exp $
+@comment $NetBSD: PLIST,v 1.13 2026/03/12 06:02:45 adam Exp $
 bin/nc-config
+bin/nc4print
 bin/nccopy
 bin/ncdump
 bin/ncgen
 bin/ncgen3
+bin/ocprint
+hdf5/lib/plugin/lib__nch5bzip2.la
+hdf5/lib/plugin/lib__nch5deflate.la
+hdf5/lib/plugin/lib__nch5fletcher32.la
+hdf5/lib/plugin/lib__nch5shuffle.la
+hdf5/lib/plugin/lib__nch5szip.la
+hdf5/lib/plugin/lib__nczhdf5filters.la
+hdf5/lib/plugin/lib__nczstdfilters.la
+include/ncudfplugins.h
 include/netcdf.h
+include/netcdf_aux.h
+include/netcdf_dispatch.h
+include/netcdf_filter.h
+include/netcdf_filter_build.h
+include/netcdf_filter_hdf5_build.h
+include/netcdf_json.h
+include/netcdf_mem.h
+include/netcdf_meta.h
+include/netcdf_proplist.h
+include/netcdf_vutils.h
 lib/libnetcdf.la
+lib/libnetcdf.settings
 lib/pkgconfig/netcdf.pc
 man/man1/nccopy.1
 man/man1/ncdump.1

@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.35 2014/10/09 14:07:07 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.41 2025/11/17 11:01:35 wiz Exp $
 
 DISTNAME=	xmlcatmgr-2.2
 PKGREVISION=	1
 CATEGORIES=	textproc
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=xmlcatmgr/}
 
-MAINTAINER=	jmmv@NetBSD.org
-HOMEPAGE=	http://xmlcatmgr.sourceforge.net/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://xmlcatmgr.sourceforge.net/
 COMMENT=	XML and SGML catalog manager
 LICENSE=	modified-bsd
 
@@ -27,23 +26,23 @@ INSTALLATION_DIRS+=	share/examples/xmlcatmgr
 
 .include "../../mk/bsd.prefs.mk"
 
-.if empty(USE_CROSS_COMPILE:M[yY][eE][sS])
+.if ${USE_CROSS_COMPILE:tl} != "yes"
 XMLCATMGR=	${WRKSRC}/xmlcatmgr
 .else
-TOOL_DEPENDS+=	${PKGNAME}:../../textproc/xmlcatmgr
-XMLCATMGR=	${PREFIX}/bin/xmlcatmgr
+TOOL_DEPENDS+=	${PKGNAME}:../../${PKGPATH}
+XMLCATMGR=	${TOOLBASE}/bin/xmlcatmgr
 .endif
 
 post-build:
-	@${ECHO} "Creating SGML catalogs..."
-	@${XMLCATMGR} -sc ${WRKDIR}/catalog.etc.sgml create
-	@${XMLCATMGR} -sc ${WRKDIR}/catalog.sgml create
-	@${XMLCATMGR} -sc ${WRKDIR}/catalog.etc.sgml add \
+	@${STEP_MSG} "Creating SGML catalogs..."
+	${RUN}${XMLCATMGR} -sc ${WRKDIR}/catalog.etc.sgml create
+	${RUN}${XMLCATMGR} -sc ${WRKDIR}/catalog.sgml create
+	${RUN}${XMLCATMGR} -sc ${WRKDIR}/catalog.etc.sgml add \
 		CATALOG ${PREFIX}/share/sgml/catalog
-	@${ECHO} "Creating XML catalogs..."
-	@${XMLCATMGR} -c ${WRKDIR}/catalog.etc.xml create
-	@${XMLCATMGR} -c ${WRKDIR}/catalog.xml create
-	@${XMLCATMGR} -c ${WRKDIR}/catalog.etc.xml add \
+	@${STEP_MSG} "Creating XML catalogs..."
+	${RUN}${XMLCATMGR} -c ${WRKDIR}/catalog.etc.xml create
+	${RUN}${XMLCATMGR} -c ${WRKDIR}/catalog.xml create
+	${RUN}${XMLCATMGR} -c ${WRKDIR}/catalog.etc.xml add \
 		nextCatalog ${PREFIX}/share/xml/catalog
 
 post-install:

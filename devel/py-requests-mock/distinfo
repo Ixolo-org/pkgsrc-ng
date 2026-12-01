@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.16 2024/04/18 07:13:20 adam Exp $
+
+BLAKE2s (requests-mock-1.12.1.tar.gz) = 5140f55bc79aac2603ac7c703ea207ed4cb12877e5b293180d39285d825ea82f
+SHA512 (requests-mock-1.12.1.tar.gz) = be1f4afa800811025e3c7b14a65759851ef2d56a3e4bf155368dc6772440fe0fcc5d01f62b1b029d0cabd7a57fe35074e3ba0791240f95f43b62109a00f96120
+Size (requests-mock-1.12.1.tar.gz) = 60901 bytes

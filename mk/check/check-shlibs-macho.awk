@@ -1,4 +1,4 @@
-# $NetBSD: check-shlibs-macho.awk,v 1.3 2016/08/20 18:52:42 adam Exp $
+# $NetBSD: check-shlibs-macho.awk,v 1.13 2024/10/11 08:24:48 jperkin Exp $
 
 #
 # Read a list of potential Mach-O binaries from stdin.
@@ -37,45 +37,59 @@ function shquote(IN,	out) {
 	return out;
 }
 
-function check_pkg(DSO, 	pkg, found) {
+function check_pkg(DSO, lib,	pkg, found) {
 	if (destdir == "")
 		return 0
-	if (DSO in pkgcache) {
-		pkg = pkgcache[DSO]
+	if (lib in pkgcache) {
+		pkg = pkgcache[lib]
 	} else {
-		cmd = pkg_info_cmd " -Fe " shquote(DSO) " 2>/dev/null"
+		cmd = pkg_info_cmd " -Fe " shquote(lib) " 2>/dev/null"
 		if ((cmd | getline pkg) < 0) {
 			close(cmd)
 			return 0
 		}
 		close(cmd)
-		pkgcache[DSO] = pkg
+		pkgcache[lib] = pkg
 	}
 	if (pkg == "")
 		return 0
-	found=0
+	found = 0
 	while ((getline < depends_file) > 0) {
 		if ($3 == pkg) {
-			found=1
-			if ($1 != "full")
-				continue
-			close(depends_file)
-			return 0
+			found = 1
+			if ($1 == "full" || $1 == "indirect-full") {
+				close(depends_file)
+				return 0
+			}
 		}
 	}
+	# Ideally we would error here if we found a dependency on any pkgsrc
+	# library that isn't listed in the depends file.  However this doesn't
+	# work for a variety of reasons, not least if the package itself is
+	# already installed and its pkgsrc libraries are found before the ones
+	# in DESTDIR.  A package obviously can't depend on itself...
 	if (found)
-		print DSO ": " pkg " is not a runtime dependency"
+		print DSO ": " lib ": " pkg " is not a runtime dependency"
 	close(depends_file)
 }
 
 function checkshlib(DSO,	needed, found) {
 	cmd = "otool -XL " shquote(DSO) " 2>/dev/null"
 	while ((cmd | getline) > 0) {
+		if ($0 !~ /^\t/)
+			continue
+		if (skip_system_libs) {
+			if ($0 ~ /^\t\/System\/Library/)
+				continue
+			if ($0 ~ /^\t\/usr\/lib/)
+				continue
+		}
 		needed[$1] = ""
 	}
 	close(cmd)
 	ndirs = split(cross_destdir ":" destdir, check_dirs, ":")
 	for (lib in needed) {
+		found = 0
 		#
 		# Ensure we don't have any WRKDIR references.
 		#
@@ -101,7 +115,7 @@ function checkshlib(DSO,	needed, found) {
 				libcache[libfile] = system("test -f " \
 							   shquote(libfile))
 			if (libcache[libfile] == 0) {
-				check_pkg(lib)
+				check_pkg(DSO, lib)
 				found = 1
 				break
 			}
@@ -117,6 +131,7 @@ BEGIN {
 	wrkdir = ENVIRON["WRKDIR"]
 	pkg_info_cmd = ENVIRON["PKG_INFO_CMD"]
 	depends_file = ENVIRON["DEPENDS_FILE"]
+	skip_system_libs = ENVIRON["SKIP_SYSTEM_LIBS"]
 }
 
-/\t/ { checkshlib($0); }
+{ checkshlib($0); }

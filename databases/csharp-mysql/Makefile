@@ -1,17 +1,16 @@
-# $NetBSD: Makefile,v 1.3 2013/06/17 12:44:53 wiz Exp $
+# $NetBSD: Makefile,v 1.20 2026/01/07 08:46:08 wiz Exp $
 
-DISTNAME=	mysql-connector-net-6.3.5-noinstall
-PKGNAME=	csharp-mysql-6.3.5
+DISTNAME=	mysql-connector-net-8.0.19-noinstall
+PKGNAME=	csharp-mysql-8.0.19
+PKGREVISION=	15
 CATEGORIES=	databases devel
 MASTER_SITES=	${MASTER_SITE_MYSQL:=Connector-Net/}
 EXTRACT_SUFX=	.zip
 
 MAINTAINER=	kefren@NetBSD.org
-HOMEPAGE=	http://dev.mysql.com/downloads/connector/net/
+HOMEPAGE=	https://dev.mysql.com/downloads/connector/net/
 COMMENT=	Fully managed ADO.NET driver for MySQL
 LICENSE=	gnu-gpl-v2
-
-DEPENDS+=	mono>=2.0<3:../../lang/mono2
 
 EXTRACT_DIR=	${WRKDIR}/${PKGNAME}
 WRKSRC=		${EXTRACT_DIR}
@@ -19,8 +18,9 @@ WRKSRC=		${EXTRACT_DIR}
 do-build:
 
 do-install:
-	${MV} ${WRKSRC}/v2/mysql.data.dll ${WRKSRC}/v2/MySql.Data.dll
-	${PREFIX}/bin/gacutil -i ${WRKSRC}/v2/MySql.Data.dll \
+	${MV} ${WRKSRC}/v4.8/MySql.Data.dll ${WRKSRC}/v4.8/MySql.Data.dll
+	${PREFIX}/bin/gacutil -i ${WRKSRC}/v4.8/MySql.Data.dll \
 		-root ${DESTDIR}${PREFIX}/lib
 
+.include "../../lang/mono/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

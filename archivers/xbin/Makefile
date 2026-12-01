@@ -1,18 +1,18 @@
-# $NetBSD: Makefile,v 1.33 2014/10/09 14:05:55 wiz Exp $
+# $NetBSD: Makefile,v 1.37 2025/04/21 16:19:50 wiz Exp $
 
 DISTNAME=	${PRGNAME}unix
 PKGNAME=	${PRGNAME}-2.3
 PKGREVISION=	1
 CATEGORIES=	archivers
-MASTER_SITES=	http://sunsite.bilkent.edu.tr/pub/tex/ctan/tools/xbin/
+MASTER_SITES=	https://www.aydogan.net/distfiles/archivers/
 DISTFILES=	${DISTNAME}.c ${PRGNAME}.man
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 COMMENT=	Convert mailable BinHex format into binary
 
-RESTRICTED=	May not be sold without permission.
-NO_SRC_ON_CDROM=${RESTRICTED}
-NO_BIN_ON_CDROM=${RESTRICTED}
+RESTRICTED=		May not be sold without permission.
+NO_BIN_ON_CDROM=	${RESTRICTED}
+NO_SRC_ON_CDROM=	${RESTRICTED}
 
 WRKSRC=		${WRKDIR}
 
@@ -23,11 +23,10 @@ EXTRACT_ONLY=	# empty
 
 .if !empty(OPSYS:M*BSD) || ${OPSYS} == "DragonFly"
 CFLAGS+=		-DBSD
-.if ${OPSYS} != "OpenBSD"
+.  if ${OPSYS} != "OpenBSD"
 LDFLAGS+=		-lcompat
+.  endif
 .endif
-.endif
-CFLAGS.Interix+=	-DBSD
 CFLAGS.Darwin+=		-DBSD
 
 INSTALLATION_DIRS=	bin ${PKGMANDIR}/man1

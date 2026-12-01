@@ -1,18 +1,18 @@
-# $NetBSD: Makefile,v 1.57 2015/04/25 14:23:40 tnn Exp $
+# $NetBSD: Makefile,v 1.66 2026/07/13 04:36:22 wiz Exp $
 
-DISTNAME=	mjpegtools-2.0.0
+DISTNAME=	mjpegtools-2.1.0
 PKGREVISION=	4
 CATEGORIES=	multimedia
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=mjpeg/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://mjpeg.sourceforge.net/
+HOMEPAGE=	https://mjpeg.sourceforge.net/
 COMMENT=	Programs for compressing video streams
 LICENSE=	gnu-gpl-v2
 
 CONFLICTS+=		mplex-[0-9]*
 DEPENDS+=		toolame>=02l:../../audio/toolame
-BUILD_DEPENDS+=		nasm>=0.98:../../devel/nasm
+TOOL_DEPENDS+=		nasm>=0.98:../../devel/nasm
 
 USE_LANGUAGES=		c c++
 USE_LIBTOOL=		yes
@@ -21,10 +21,13 @@ GNU_CONFIGURE=		yes
 CONFIGURE_ARGS+=	--without-libquicktime
 CONFIGURE_ARGS+=	--enable-large-file
 CONFIGURE_ARGS+=	--with-lame-includes=${BUILDLINK_PREFIX.lame}
+CONFIGURE_ARGS+=	--with-pic
 
 SHLIBTOOL_OVERRIDE=	# empty
 PKGCONFIG_OVERRIDE=	mjpegtools.pc.in
 INFO_FILES=		yes
+REPLACE_BASH=		scripts/*.sh
+CHECK_PORTABILITY_SKIP=	scripts/lavtc.sh
 
 .include "../../mk/bsd.prefs.mk"
 
@@ -37,6 +40,7 @@ CONFIGURE_ENV+=		mjt_cv_extern___progname=no
 .endif
 
 BUILDLINK_TRANSFORM+=	rm:-laudio
+BUILDLINK_TRANSFORM+=	rm:-fno-PIC
 
 .include "options.mk"
 

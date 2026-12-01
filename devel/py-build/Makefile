@@ -1,0 +1,41 @@
+# $NetBSD: Makefile,v 1.30 2026/09/10 11:06:31 adam Exp $
+
+DISTNAME=	build-1.6.1
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
+CATEGORIES=	devel python
+MASTER_SITES=	${MASTER_SITE_PYPI:=b/build/}
+
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://github.com/pypa/build
+COMMENT=	Simple, correct PEP517 package builder
+LICENSE=	mit
+
+DEPENDS+=	${PYPKGPREFIX}-packaging>=24.0:../../devel/py-packaging
+DEPENDS+=	${PYPKGPREFIX}-pyproject_hooks>=0:../../devel/py-pyproject_hooks
+TEST_DEPENDS+=	${PYPKGPREFIX}-filelock>=3:../../devel/py-filelock
+TEST_DEPENDS+=	${PYPKGPREFIX}-wheel>=0.36.0:../../devel/py-wheel
+TEST_DEPENDS+=	${PYPKGPREFIX}-test>=6.2.4:../../devel/py-test
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-cov>=2.12:../../devel/py-test-cov
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-mock>=2:../../devel/py-test-mock
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-rerunfailures>=9.1:../../devel/py-test-rerunfailures
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-xdist>=1.34:../../devel/py-test-xdist
+
+USE_LANGUAGES=	# none
+
+.include "../../lang/python/pyversion.mk"
+.if ${PYTHON_VERSION} < 311
+DEPENDS+=	${PYPKGPREFIX}-tomli>=1.1.0:../../textproc/py-tomli
+.endif
+
+post-install:
+	cd ${DESTDIR}${PREFIX}/bin && \
+	${MV} pyproject-build pyproject-build-${PYVERSSUFFIX} || ${TRUE}
+
+# as of 1.6.0
+# 31 failed, 254 passed, 69 skipped, 1 xfailed, 1 error, 45 rerun
+
+do-test:
+	cd ${WRKSRC} && ${SETENV} ${TEST_ENV} pytest-${PYVERSSUFFIX}
+
+.include "../../lang/python/bootstrap.mk"
+.include "../../mk/bsd.pkg.mk"

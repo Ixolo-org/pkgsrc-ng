@@ -1,8 +1,8 @@
-# $NetBSD: Makefile,v 1.7 2016/06/08 19:24:27 wiz Exp $
+# $NetBSD: Makefile,v 1.20 2026/07/16 19:04:57 wiz Exp $
 
-DISTNAME=	Unix-Statgrab-0.111
+DISTNAME=	Unix-Statgrab-0.112
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	1
+PKGREVISION=	9
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/R/RE/REHSACK/}
 
@@ -11,13 +11,13 @@ HOMEPAGE=	https://metacpan.org/release/Unix-Statgrab
 COMMENT=	Perl extension for collecting information about the machine
 LICENSE=	${PERL5_LICENSE}
 
-BUILD_DEPENDS+=	p5-Config-AutoConf>=0.19:../../devel/p5-Config-AutoConf
-BUILD_DEPENDS+=	p5-Module-Build>=0.4000:../../devel/p5-Module-Build
-BUILD_DEPENDS+=	p5-Test-LeakTrace-[0-9]*:../../devel/p5-Test-LeakTrace
+TOOL_DEPENDS+=	p5-Config-AutoConf>=0.19:../../devel/p5-Config-AutoConf
+TOOL_DEPENDS+=	p5-Module-Build>=0.4000:../../devel/p5-Module-Build
+TOOL_DEPENDS+=	p5-Test-LeakTrace-[0-9]*:../../devel/p5-Test-LeakTrace
 
 USE_LANGUAGES=	c
 USE_TOOLS+=	pkg-config
-PERL5_PACKLIST=		auto/Unix/Statgrab/.packlist
+PERL5_PACKLIST=	auto/Unix/Statgrab/.packlist
 PERL5_REQD+=	5.2	# File::Copy >= 0
 PERL5_REQD+=	5.10.1	# parent >= 0
 PERL5_REQD+=	5.11.2	# ExtUtils::CBuilder >= 0.27

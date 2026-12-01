@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2026/07/22 17:23:55 ryoon Exp $
+
+BLAKE2s (LaTeXML-0.8.8.tar.gz) = bb112b3774dd3e4ff350275689e8f7ae3e79217ea6f8cdd37887b00ffcb74b9a
+SHA512 (LaTeXML-0.8.8.tar.gz) = a0b4d80229c0096bb3f792620d25b0ccec792b0199e9ff15e8616f8d6f91f9c50274aa3e8513f2a48d726e3fe78063620f91256e12ccccddeacb01951675c061
+Size (LaTeXML-0.8.8.tar.gz) = 15310900 bytes

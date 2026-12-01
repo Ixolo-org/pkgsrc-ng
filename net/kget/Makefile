@@ -1,33 +1,33 @@
-# $NetBSD: Makefile,v 1.22 2016/04/11 19:02:00 ryoon Exp $
+# $NetBSD: Makefile,v 1.97 2026/09/06 11:03:04 markd Exp $
 
-DISTNAME=	kget-15.12.0
-PKGREVISION=	2
+DISTNAME=	kget-${KAPPSVER}
 CATEGORIES=	net
-COMMENT=	download manager for KDE
-MASTER_SITES=	${MASTER_SITE_KDE:=applications/15.12.0/src/}
 
-.include "../../meta-pkgs/kde4/Makefile.kde4"
+HOMEPAGE=	https://kde.org/applications/internet/kget/
+COMMENT=	Download manager for KDE
+LICENSE=	gnu-gpl-v2 AND gnu-lgpl-v2 AND gnu-fdl-v1.2
 
-CMAKE_ARGS+=	-DWITH_NepomukCore:BOOL=OFF
-CMAKE_ARGS+=	-DWITH_NepomukWidgets:BOOL=OFF
-CMAKE_ARGS+=	-DWITH_KTorrent:BOOL=OFF
+.include "../../meta-pkgs/kde/applications.mk"
 
-REPLACE_PERL+= \
-	conf/kget_limitdownloads.pl \
-	conf/kget_sensitive.pl
+TOOL_DEPENDS+=	kf6-kdoctools>=6.18.0:../../devel/kf6-kdoctools
 
-.include "../../meta-pkgs/kde4/kde4.mk"
+USE_TOOLS+=	pkg-config msgmerge
+
+# disable until plasma-workspace is available
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_DISABLE_FIND_PACKAGE_LibKWorkspace=TRUE
+
+REPLACE_PERL+=	conf/kget_sensitive.pl conf/kget_limitdownloads.pl
 
 .include "../../databases/sqlite3/buildlink3.mk"
+.include "../../devel/kf6-kcmutils/buildlink3.mk"
+.include "../../devel/kf6-knotifyconfig/buildlink3.mk"
+.include "../../devel/kf6-kparts/buildlink3.mk"
 .include "../../graphics/hicolor-icon-theme/buildlink3.mk"
-.include "../../misc/kdepimlibs4/buildlink3.mk"
-# libmms-0.6 has a broken header file. comment out till 0.6.2 in pkgsrc
-##BUILDLINK_API_DEPENDS.libmms+=  libmms>=0.6.2
-##.include "../../net/libmms/buildlink3.mk"
-.include "../../security/qca2/buildlink3.mk"
+.include "../../misc/kf6-kstatusnotifieritem/buildlink3.mk"
+.include "../../net/libktorrent/buildlink3.mk"
+.include "../../net/libmms/buildlink3.mk"
+.include "../../security/qgpgme/buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
-.include "../../x11/kdelibs4/buildlink3.mk"
-.include "../../x11/kde-baseapps4/buildlink3.mk"
-.include "../../x11/kde-workspace4/buildlink3.mk"
-
+.include "../../x11/kf6-kxmlgui/buildlink3.mk"
+.include "../../x11/qt6-qtbase/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

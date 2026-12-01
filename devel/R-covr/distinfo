@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.10 2026/06/07 15:14:40 mef Exp $
+
+BLAKE2s (R/covr_3.6.5.tar.gz) = c74caa6d3bc1c709e0759092f5d7845c714c8c406736fd45391d28f6c5f4b750
+SHA512 (R/covr_3.6.5.tar.gz) = 53b271c67d0bd1c444c8bab89c21a779770e586f33961da7b28fa69f381b6fe08fea675fcaa44bdffa97307dea4c8974b31cac59f28a10fbc8026a708f3a9dbb
+Size (R/covr_3.6.5.tar.gz) = 173724 bytes

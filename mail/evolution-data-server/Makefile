@@ -1,85 +1,68 @@
-# $NetBSD: Makefile,v 1.160 2016/08/03 10:23:05 adam Exp $
+# $NetBSD: Makefile,v 1.250 2026/09/02 19:03:16 wiz Exp $
 
-DISTNAME=	evolution-data-server-2.32.3
-PKGREVISION=	42
-CATEGORIES=	mail gnome
-MASTER_SITES=	${MASTER_SITE_GNOME:=sources/evolution-data-server/2.32/}
-EXTRACT_SUFX=	.tar.bz2
+DISTNAME=	evolution-data-server-3.44.4
+PKGREVISION=	11
+CATEGORIES=	mail
+MASTER_SITES=	${MASTER_SITE_GNOME:=sources/evolution-data-server/${PKGVERSION_NOREV:R}/}
+EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.gnome.org/projects/evolution/
-COMMENT=	Evolution data server
-LICENSE=	gnu-lgpl-v2
+HOMEPAGE=	https://wiki.gnome.org/Apps/Evolution/
+COMMENT=	Libraries and services for storing addressbooks and calendars
+LICENSE=	gnu-gpl-v2
 
-BDB_ACCEPTED=		db4 db5
-USE_TOOLS+=		bison gmake intltool msgfmt pkg-config
-USE_LANGUAGES=		c c++
-USE_LIBTOOL=		YES
-USE_PKGLOCALEDIR=	YES
-GNU_CONFIGURE=		YES
+USE_TOOLS+=	pkg-config perl:run
+USE_TOOLS+=	intltool msgfmt msgmerge xgettext
+USE_TOOLS+=	gdbus-codegen
+USE_LANGUAGES=	c c++
 
-PYTHON_FOR_BUILD_ONLY=	YES
-REPLACE_PYTHON=	addressbook/libebook/gen-western-table.py
+FORCE_CXX_STD=	c++17
 
-.include "options.mk"
+CMAKE_CONFIGURE_ARGS+=	-DWITH_LIBDB=OFF
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_GOA=OFF
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_WEATHER=OFF
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_OAUTH2=OFF
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_POLICY_VERSION_MINIMUM=3.5
 
-.include "../../mk/bsd.prefs.mk"
+CFLAGS.NetBSD+=	-D_NETBSD_SOURCE
 
-CONFIGURE_ENV+=		PTHREAD_LIB="${PTHREAD_LDFLAGS} ${PTHREAD_LIBS}"
+# This package mixes GIConv and iconv_t.
+CFLAGS+=	-Wno-incompatible-pointer-types
 
-.if ${OPSYS} == "NetBSD" && !empty(OS_VERSION:M1.6.2)
-.include "../../devel/pthread-sem/buildlink3.mk"
-LIBS+=		-lsemaphore
-.endif
-.if (${OPSYS} == "NetBSD" && !empty(OS_VERSION:M4.*) || ${OPSYS} == "Darwin")
-BUILDLINK_TRANSFORM+=   rm:-Wl,--no-undefined
-.endif
+LDFLAGS+=	${COMPILER_RPATH_FLAG}${PREFIX}/lib/evolution-data-server
 
-CPPFLAGS.Darwin+=	-DBIND_8_COMPAT
+REPLACE_INTERPRETER+=	perl
+REPLACE.perl.old=	@PERL@ -w
+REPLACE.perl.new=	${PREFIX}/bin/perl
+REPLACE_FILES.perl=	src/tools/addressbook-export/csv2vcard.in
 
-.if !empty(PKGSRC_COMPILER:Msunpro)
-CFLAGS.SunOS+=	-D__FUNCTION__=__func__
-.endif
-
-CFLAGS.SunOS+=	-D__EXTENSIONS__
-
-CONFIGURE_ARGS+=	--with-openldap
-CONFIGURE_ARGS+=	--with-libdb=${BDBBASE}
-
-PKGCONFIG_OVERRIDE+=	addressbook/libebook/libebook.pc.in
-PKGCONFIG_OVERRIDE+=	addressbook/libedata-book/libedata-book.pc.in
-PKGCONFIG_OVERRIDE+=	calendar/libecal/libecal.pc.in
-PKGCONFIG_OVERRIDE+=	calendar/libedata-cal/libedata-cal.pc.in
-PKGCONFIG_OVERRIDE+=	camel/camel.pc.in
-PKGCONFIG_OVERRIDE+=	camel/camel-provider.pc.in
-PKGCONFIG_OVERRIDE+=	libedataserver/libedataserver.pc.in
-PKGCONFIG_OVERRIDE+=	libedataserverui/libedataserverui.pc.in
-PKGCONFIG_OVERRIDE+=	servers/groupwise/libegroupwise.pc.in
 PKGCONFIG_OVERRIDE+=	evolution-data-server.pc.in
+PKGCONFIG_OVERRIDE+=	src/addressbook/libebook-contacts/libebook-contacts.pc.in
+PKGCONFIG_OVERRIDE+=	src/addressbook/libebook/libebook.pc.in
+PKGCONFIG_OVERRIDE+=	src/addressbook/libedata-book/libedata-book.pc.in
+PKGCONFIG_OVERRIDE+=	src/calendar/libecal/libecal.pc.in
+PKGCONFIG_OVERRIDE+=	src/calendar/libedata-cal/libedata-cal.pc.in
+PKGCONFIG_OVERRIDE+=	src/camel/camel.pc.in
+PKGCONFIG_OVERRIDE+=	src/libebackend/libebackend.pc.in
+PKGCONFIG_OVERRIDE+=	src/libedataserver/libedataserver.pc.in
+PKGCONFIG_OVERRIDE+=	src/libedataserverui/libedataserverui.pc.in
 
-BUILDLINK_TRANSFORM+=	l:db:${BDB_TYPE}
-BUILDLINK_TRANSFORM+=	rm:-ldl
-
-.include "../../devel/gperf/buildlink3.mk"
-.include "../../converters/libiconv/buildlink3.mk"
+.include "../../devel/gettext-tools/msgfmt-desktop.mk"
+.include "../../devel/cmake/build.mk"
 .include "../../databases/openldap-client/buildlink3.mk"
+.include "../../audio/libcanberra/buildlink3.mk"
 .include "../../databases/sqlite3/buildlink3.mk"
-.include "../../devel/GConf/buildlink3.mk"
-.include "../../devel/gettext-lib/buildlink3.mk"
-.include "../../devel/glib2/buildlink3.mk"
-.include "../../devel/libglade/buildlink3.mk"
-.include "../../devel/libgweather/buildlink3.mk"
+.include "../../devel/nspr/buildlink3.mk"
 .include "../../devel/nss/buildlink3.mk"
-.include "../../lang/python/application.mk"
+.include "../../devel/gperf/buildlink3.mk"
+.include "../../net/libgdata/buildlink3.mk"
 .include "../../net/libsoup/buildlink3.mk"
-.include "../../net/ORBit2/buildlink3.mk"
-.include "../../net/libgdata0.6/buildlink3.mk"
-.include "../../security/libgnome-keyring/buildlink3.mk"
-.include "../../textproc/gtk-doc/buildlink3.mk"
+.include "../../security/gcr/buildlink3.mk"
+.include "../../sysutils/gsettings-desktop-schemas/buildlink3.mk"
+.include "../../textproc/icu/buildlink3.mk"
+.include "../../security/libsecret/buildlink3.mk"
 .include "../../textproc/libxml2/buildlink3.mk"
-BUILDLINK_API_DEPENDS.libical+=	libical>=0.43
 .include "../../time/libical/buildlink3.mk"
-.include "../../x11/gtk2/buildlink3.mk"
-.include "../../mk/bdb.buildlink3.mk"
-.include "../../mk/pthread.buildlink3.mk"
+.include "../../x11/gtk3/buildlink3.mk"
+.include "../../mk/krb5.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

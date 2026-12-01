@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.34 2016/06/08 19:23:57 wiz Exp $
+# $NetBSD: Makefile,v 1.45 2026/07/16 19:04:04 wiz Exp $
 #
 
 DISTNAME=	IMAP-Admin-1.6.8
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	1
+PKGREVISION=	11
 CATEGORIES=	mail perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=IMAP/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/IMAP-Admin/
+HOMEPAGE=	https://metacpan.org/release/IMAP-Admin
 COMMENT=	Perl5 module for administration of RFC-2060 IMAP servers
 LICENSE=	${PERL5_LICENSE}
 

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 00:35:13 agc Exp $
+$NetBSD: distinfo,v 1.7 2025/11/15 01:00:22 manu Exp $
 
-SHA1 (check_dnsrbl-0.2.tgz) = f11df81eb699673cfc9e46313d584d0ef14bab14
-RMD160 (check_dnsrbl-0.2.tgz) = 16c1166831d75bd90797c19a0f08a9ec1a1de7b5
-SHA512 (check_dnsrbl-0.2.tgz) = 23c011a709346dc175baab66d8044b07b9e794ce5df73aa922ca8348f703603fc185e29ce33d0356395d1cf1566b2edade543ff81f00038ddf66496fc887fece
-Size (check_dnsrbl-0.2.tgz) = 4301 bytes
+BLAKE2s (check_dnsrbl-0.6.tgz) = ccc4790252c3b41ba26d42c0b40a4cbc9c38ebfab7ea94bfe9b4b4d0be2d625f
+SHA512 (check_dnsrbl-0.6.tgz) = 22de8499e71ba93ec4973e282368d64b6309b443df6b23aadb8792e41fdb5ec79b4f09b4a03aa12e90500e58eca6bc8a602b0a0a6e6d5337d38ec70be9831185
+Size (check_dnsrbl-0.6.tgz) = 6117 bytes

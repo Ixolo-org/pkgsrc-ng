@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.16 2026/09/09 12:59:25 adam Exp $
+
+BLAKE2s (pydash-8.1.0.tar.gz) = d7738ef8d535416df4297213544e462e9a644bbf14e2eb803e0da5d5ca274c12
+SHA512 (pydash-8.1.0.tar.gz) = 9f08bc91fd6a4d69e7087f5ecb77800bff25d03417dab06f6460200f87b7560c84185bb0d72bd860ba8406eb9d96244eef96436122168ff257e52711663eedc4
+Size (pydash-8.1.0.tar.gz) = 167696 bytes

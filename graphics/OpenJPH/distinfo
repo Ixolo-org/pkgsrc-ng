@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.13 2026/08/03 18:09:31 wiz Exp $
+
+BLAKE2s (OpenJPH-0.31.0.tar.gz) = 4a65893e2a2ca04ab8a9283e0de118a964fe9aec009823409827ae9d911807e6
+SHA512 (OpenJPH-0.31.0.tar.gz) = 2dfafe3db360ac177014c4b65ea0b62ea14ccf61714d80dbaa0c01ab2dbc2153f6d26df3d7af5e6b74e298eb72670a7670fca626a37d2fe7e4c224a3256af35a
+Size (OpenJPH-0.31.0.tar.gz) = 534814 bytes

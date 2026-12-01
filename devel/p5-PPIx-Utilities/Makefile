@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.10 2016/06/08 19:23:21 wiz Exp $
+# $NetBSD: Makefile,v 1.22 2026/07/16 19:03:04 wiz Exp $
 #
 
 DISTNAME=	PPIx-Utilities-1.001000
 PKGNAME=	p5-${DISTNAME:S/001000/001.000/}
-PKGREVISION=	5
+PKGREVISION=	15
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/E/EL/ELLIOTJS/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/PPIx-Utilities/
+HOMEPAGE=	https://metacpan.org/release/PPIx-Utilities
 COMMENT=	Extensions to PPI
 LICENSE=	${PERL5_LICENSE}
 
@@ -21,7 +21,7 @@ DEPENDS+=	p5-Task-Weaken-[0-9]*:../../devel/p5-Task-Weaken
 DEPENDS+=	p5-PPI-XS-[0-9]*:../../devel/p5-PPI-XS
 DEPENDS+=	p5-Readonly-XS-[0-9]*:../../devel/p5-Readonly-XS
 
-BUILD_DEPENDS+=	p5-Test-Deep-[0-9]*:../../devel/p5-Test-Deep
+TOOL_DEPENDS+=	p5-Test-Deep-[0-9]*:../../devel/p5-Test-Deep
 
 USE_LANGUAGES=		# empty
 PERL5_PACKLIST=		auto/PPIx/Utilities/.packlist

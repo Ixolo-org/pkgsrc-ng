@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2016/06/16 04:06:15 markd Exp $
+$NetBSD: distinfo,v 1.14 2025/05/08 09:27:27 markd Exp $
 
-SHA1 (tex-preview-38865/preview.tar.xz) = b9143fc8cc61001a6eab88fcf0d0ef7f30a188ee
-RMD160 (tex-preview-38865/preview.tar.xz) = f42c255e9612710180f1344d32fc158df8f92f01
-SHA512 (tex-preview-38865/preview.tar.xz) = f5da21f0bc3e9a2091fb577b6c7bce0e5f3c566e660a1400b0233a79158cdcf67c2a0a04fb51a436966ef982de61e7028091b7f6de1a2287a8e0eba0607d7059
-Size (tex-preview-38865/preview.tar.xz) = 6684 bytes
+BLAKE2s (preview.r71662.tar.xz) = ac22c7e9fafb6e42351045f27198b39652c1c95150c09d3af7334c575375895c
+SHA512 (preview.r71662.tar.xz) = 4473785d21e7729fccc9b523b0d31572e2d437126ba585d8e74266af4a098a2b3f329331ccd188438edc573d540d31905a74fbbb723c472344e6e3e5c42ae1a9
+Size (preview.r71662.tar.xz) = 6864 bytes

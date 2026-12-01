@@ -1,17 +1,17 @@
-# $NetBSD: Makefile,v 1.12 2016/06/08 19:23:04 wiz Exp $
+# $NetBSD: Makefile,v 1.24 2026/07/16 19:02:39 wiz Exp $
 
 DISTNAME=	IPC-DirQueue-1.0
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	8
+PKGREVISION=	18
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=IPC/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/IPC-DirQueue/
+HOMEPAGE=	https://metacpan.org/release/IPC-DirQueue
 COMMENT=	Disk-based many-to-many task queue
 LICENSE=	${PERL5_LICENSE}
 
-#DEPENDS+=  {perl>=5.7.3,p5-Time-HiRes-[0-9]*}:../../time/p5-Time-HiRes
+#DEPENDS+=	{perl>=5.7.3,p5-Time-HiRes-[0-9]*}:../../time/p5-Time-HiRes
 
 USE_LANGUAGES=		# empty
 PERL5_PACKLIST=		auto/IPC/DirQueue/.packlist

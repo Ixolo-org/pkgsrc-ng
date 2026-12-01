@@ -1,4 +1,4 @@
-# $NetBSD: hacks.mk,v 1.1 2006/03/31 18:57:28 jlam Exp $
+# $NetBSD: hacks.mk,v 1.3 2024/12/27 17:21:13 adam Exp $
 
 .include "../../mk/compiler.mk"
 
@@ -6,8 +6,8 @@
 ### At least gcc-3.3.5 failed to compile gsl-1.6/statistics/lag1.c
 ### with -mcpu=v9 on a solaris/sparc system.
 ###
-.if (${OPSYS} == "SunOS") && !empty(MACHINE_ARCH:Msparc) && \
-    !empty(CC_VERSION:M*gcc*)
+.if (${OPSYS} == "SunOS") && ${MACHINE_ARCH} == sparc && \
+    ${CC_VERSION:M*gcc*}
 PKG_HACKS+=		solaris-sparc-ice
 BUILDLINK_TRANSFORM+=	rm:-mcpu=v9
 .endif

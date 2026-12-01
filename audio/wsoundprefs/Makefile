@@ -1,17 +1,18 @@
-# $NetBSD: Makefile,v 1.52 2016/04/20 12:10:33 nros Exp $
+# $NetBSD: Makefile,v 1.70 2026/09/02 19:01:02 wiz Exp $
 
 DISTNAME=	WSoundPrefs-1.1.1
 PKGNAME=	wsoundprefs-1.1.1
-PKGREVISION=	23
+PKGREVISION=	38
 CATEGORIES=	audio wm windowmaker
 MASTER_SITES=	# ftp://shadowmere.student.utwente.nl/pub/WindowMaker/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://shadowmere.student.utwente.nl/
+#HOMEPAGE=	http://shadowmere.student.utwente.nl/
 COMMENT=	WSoundServer configuration utility
 LICENSE=	modified-bsd
 
-USE_IMAKE=		yes
+USE_TOOLS+=	pkg-config
+USE_IMAKE=	yes
 BROKEN_GETTEXT_DETECTION=	yes
 
 LDFLAGS.SunOS+=	-lwraster

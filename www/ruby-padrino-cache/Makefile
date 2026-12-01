@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.5 2015/12/13 15:52:14 taca Exp $
+# $NetBSD: Makefile,v 1.11 2026/01/18 15:24:29 taca Exp $
 
 DISTNAME=	padrino-cache-${RUBY_PADRINO_VERS}
 CATEGORIES=	www
@@ -10,9 +10,9 @@ LICENSE=	mit
 
 DEPENDS+=	${RUBY_PKGPREFIX}-padrino-core>=${RUBY_PADRINO_VERS}:../../www/ruby-padrino-core
 DEPENDS+=	${RUBY_PKGPREFIX}-padrino-helpers>=${RUBY_PADRINO_VERS}:../../www/ruby-padrino-helpers
-DEPENDS+=	${RUBY_PKGPREFIX}-moneta>=0.7.0<1:../../databases/ruby-moneta
+DEPENDS+=	${RUBY_PKGPREFIX}-moneta>=1.6<2:../../databases/ruby-moneta
 
-OVERRIDE_GEMSPEC+=	moneta>=0.7.0
+USE_LANGUAGES=	# empty
 
 .include "../../www/ruby-padrino/Makefile.common"
 .include "../../lang/ruby/gem.mk"

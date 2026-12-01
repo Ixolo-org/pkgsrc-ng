@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2022/10/28 23:49:43 alnsn Exp $
+
+BLAKE2s (sollya-8.0.tar.gz) = 4e64185625bf5a1f475c7088399b417039a8643018955e5c24fa7852faf1d9a3
+SHA512 (sollya-8.0.tar.gz) = 6c80a1f6dc671bf7ef0fa9095dba235167f8ce279e67095834be1b81f459d6d21aa5f25037c706dd1b628a8f6a9b5c5cfef2dca1deff4254fb8f6005e1768a64
+Size (sollya-8.0.tar.gz) = 4425491 bytes

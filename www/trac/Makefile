@@ -1,14 +1,18 @@
-# $NetBSD: Makefile,v 1.81 2016/09/18 12:34:02 wiz Exp $
+# $NetBSD: Makefile,v 1.100 2026/02/17 15:13:30 wiz Exp $
 
-DISTNAME=	Trac-1.0.13
+DISTNAME=	Trac-1.6
 PKGNAME=	${DISTNAME:tl}
-CATEGORIES=	devel www
+#PKGREVISION=	1
+CATEGORIES=	www devel
 MASTER_SITES=	http://ftp.edgewall.org/pub/trac/
 
-MAINTAINER=	gdt@NetBSD.org
-HOMEPAGE=	http://trac.edgewall.org/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://trac.edgewall.org/
 COMMENT=	Repository browser, wiki, and issue tracking system
 LICENSE=	modified-bsd
+
+# https://trac.edgewall.org/ticket/13606
+BROKEN=		"uses removed pkg_resources API"
 
 # Updates to micro-releases along stable branches are commited without
 # testing.
@@ -18,24 +22,23 @@ LICENSE=	modified-bsd
 # not depend on svn or git to avoid installing them for trac installs
 # that use the other.
 
-DEPENDS+=	${PYPKGPREFIX}-genshi>=0.6:../../www/py-genshi
+DEPENDS+=	${PYPKGPREFIX}-jinja2>=2.11:../../textproc/py-jinja2
 
 USE_TOOLS+=	pax
 
-# The Trac 1.0 series does not support python 3.
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35
+PYTHON_VERSIONS_INCOMPATIBLE=	27
 
-REPLACE_PYTHON=	contrib/cgi-bin/trac.* contrib/*.py contrib/*-hook
+USE_PKG_RESOURCES=	yes
+
+REPLACE_PYTHON=		contrib/*.py contrib/*-hook
 REPLACE_PYTHON+=	trac/tests/functional/*.py
+
 .include "../../lang/python/application.mk"
 
 EGDIR=		${PREFIX}/share/examples/trac
-CGIBINDIR=	${PREFIX}/libexec/trac
 
 post-install:
 	${INSTALL_DATA_DIR} ${DESTDIR}${EGDIR}
-	${INSTALL_PROGRAM_DIR} ${DESTDIR}${CGIBINDIR}
-	${INSTALL_SCRIPT} ${WRKSRC}/contrib/cgi-bin/trac.* ${DESTDIR}${CGIBINDIR}
 	cd ${WRKSRC}/contrib && pax -rwppm -s ',./rpm/.*$$,,' -s ',./rpm$$,,' \
 		. ${DESTDIR}${EGDIR}
 

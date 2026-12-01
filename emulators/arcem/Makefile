@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.25 2014/11/28 11:58:50 bsiegert Exp $
+# $NetBSD: Makefile,v 1.29 2026/08/04 20:28:53 wiz Exp $
 #
 
 DISTNAME=	arcem-1.50-src
@@ -20,7 +20,7 @@ SITES.${f}+=	\
 DISTFILES=	${DISTNAME}${EXTRACT_SUFX} ${LINUX_FILES}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://arcem.sourceforge.net/
+HOMEPAGE=	https://arcem.sourceforge.net/
 COMMENT=	Dave Gilbert's Acorn Archimedes emulator
 
 WRKSRC=		${WRKDIR}/arcem-src
@@ -56,6 +56,12 @@ do-install:
 		${DESTDIR}${PREFIX}/share/arcem/scrollwheel,ffa
 	${INSTALL_DATA} ${WRKSRC}/support_modules/support/support,ffa \
 		${DESTDIR}${PREFIX}/share/arcem/support,ffa
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../x11/libXext/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

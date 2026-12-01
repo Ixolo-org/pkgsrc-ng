@@ -1,8 +1,7 @@
-$NetBSD: distinfo,v 1.8 2016/06/19 16:55:28 tsutsui Exp $
+$NetBSD: distinfo,v 1.13 2025/07/29 16:26:07 tsutsui Exp $
 
-SHA1 (bvi-1.4.0.src.tar.gz) = 7b3c0760f0779dba920e08eafcf2fe23a09d70da
-RMD160 (bvi-1.4.0.src.tar.gz) = f1b3822cbaef7dfc078629819a0eefda6e82e15f
-SHA512 (bvi-1.4.0.src.tar.gz) = 119cfc7350f81c324e77243f948cfb91cd9a3122fef307616e4756a99732f69131aed2a26ebe48048698b9c211a0214255f3e6605ad2cbf479a14a4a0f88923c
-Size (bvi-1.4.0.src.tar.gz) = 139202 bytes
+BLAKE2s (bvi-1.5.0.src.tar.gz) = 19e264a27e42c2c74a64fd16c246b286644d5ccd092c474f35b4841eebfa5ee4
+SHA512 (bvi-1.5.0.src.tar.gz) = c1b0cff014a1e683cf4c08485e8b7b1c4be3585079a904100adff40c9ecac7e7fb0394e2ee0b4e0c2fa5a56f59a9b1960887e23c72d3c7f7e4b25cd8c30b6114
+Size (bvi-1.5.0.src.tar.gz) = 151429 bytes
 SHA1 (patch-bm__unix.c) = 87720c17e7369f123c86c840f8111b7d9ba5ed73
-SHA1 (patch-comm.c) = d86849d41e2387514ea0c222b06400ed14a4ca36
+SHA1 (patch-comm.c) = c3ab9f3ef59d0ee06ad11b2ab0391b1e46f2faef

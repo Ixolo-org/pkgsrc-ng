@@ -1,0 +1,12 @@
+$NetBSD: patch-configure,v 1.6 2026/05/05 00:12:30 taca Exp $
+
+--- configure.orig	2026-04-28 18:15:03.000000000 +0000
++++ configure
+@@ -42456,7 +42456,6 @@ cat >>confdefs.h <<_ACEOF
+ _ACEOF
+ 
+ 
+-perlbin=`$ac_aux_dir/PrintPath perl`
+ if test "x$perlbin" = "x"; then
+     perlbin="/replace/with/path/to/perl/interpreter"
+ fi

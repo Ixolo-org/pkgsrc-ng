@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.24 2016/06/08 19:22:14 wiz Exp $
+# $NetBSD: Makefile,v 1.37 2026/07/16 19:01:24 wiz Exp $
 
 DISTNAME=	Audio-CD-0.05
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	11
+PKGREVISION=	21
 CATEGORIES=	audio perl5
 MASTER_SITES=	http://www.vanhemert.co.uk/files/
 
-MAINTAINER=	drochner@NetBSD.org
-HOMEPAGE=	http://www.vanhemert.co.uk/disc-cover.html
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://www.vanhemert.co.uk/disc-cover-1_5_6/
 COMMENT=	Audio-CD perl module for use with disc-cover
 LICENSE=	artistic
 

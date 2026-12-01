@@ -1,13 +1,14 @@
-# $NetBSD: Makefile,v 1.91 2016/08/03 10:23:03 adam Exp $
+# $NetBSD: Makefile,v 1.154 2026/09/02 19:03:14 wiz Exp $
 
-DISTNAME=	smalltalk-3.2.4
-PKGREVISION=	26
+DISTNAME=	smalltalk-3.2.5
+PKGREVISION=	50
 CATEGORIES=	lang
 MASTER_SITES=	${MASTER_SITE_GNU:=smalltalk/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.smalltalk.org/versions/GNUSmalltalk.html
+HOMEPAGE=	https://www.gnu.org/software/smalltalk/
 COMMENT=	GNU Smalltalk: A smalltalk-80 implementation
+LICENSE=	gnu-gpl-v2 AND gnu-lgpl-v2.1 AND gnu-fdl-v1.3
 
 ONLY_FOR_PLATFORM=	*-*-i386 *-*-x86_64 *-*-sparc *-*-powerpc
 
@@ -22,11 +23,19 @@ CONFIGURE_ARGS+=	--with-system-libffi=${BUILDLINK_PREFIX.libffi}/lib
 CONFIGURE_ARGS+=	--with-gmp=${BUILDLINK_PREFIX.gmp}/lib
 CONFIGURE_ARGS+=	--with-lispdir=${PREFIX}/share/emacs/site-lisp
 CONFIGURE_ARGS+=	--without-emacs
-#CONFIGURE_ENV+=		CFLAGS="-O2 -fsigned-char"
+#CONFIGURE_ENV+=	CFLAGS="-O2 -fsigned-char"
 
 IGNORE_LIBTOOLIZE=	lib/smalltalk/libc.la
 INFO_FILES=		YES
 TEST_TARGET=		check
+
+USE_TOOLS+=		perl:run
+
+SUBST_CLASSES+=		paxctl
+SUBST_FILES.paxctl=	Makefile.in
+SUBST_STAGE.paxctl=	pre-configure
+SUBST_MESSAGE.paxctl=	Give paxctl path to Makefile.in after patch
+SUBST_SED.paxctl=	-e 's,@PAXCTL@,${TOOLS_PLATFORM.paxctl},'
 
 REPLACE_PERL=		packages/vfs/deb packages/vfs/mailfs
 REPLACE_SED=		examples/pepe.sed examples/xml.sed
@@ -48,7 +57,7 @@ LIBS+=	-lexecinfo
 post-extract:
 	sed -e "s/long double/double/g" -e "s/1.0L/1.0/g" -e  "s/0.0L/0.0/g" \
 	-e "s/LDBL_EPSILON/DBL_EPSILON/g" -e "s/truncl/trunc/g" \
-	${WRKSRC:Q}/lib-src/truncl.c > ${WRKSRC:Q}/lib-src/trunc.c
+	${WRKSRC}/lib-src/truncl.c > ${WRKSRC}/lib-src/trunc.c
 	sed -e "s/long double/float/g" -e "s/1.0L/1.0F/g" -e  "s/0.0L/0.0F/g" \
 	-e "s/LDBL_EPSILON/FLT_EPSILON/g" -e "s/truncl/truncf/g" \
 	${WRKSRC}/lib-src/truncl.c > ${WRKSRC}/lib-src/truncf.c
@@ -62,6 +71,7 @@ post-extract:
 .include "../../devel/libffi/buildlink3.mk"
 .include "../../devel/libltdl/buildlink3.mk"
 .include "../../devel/libsigsegv/buildlink3.mk"
+.include "../../devel/pcre/buildlink3.mk"
 .include "../../devel/zlib/buildlink3.mk"
 .include "../../mk/pthread.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

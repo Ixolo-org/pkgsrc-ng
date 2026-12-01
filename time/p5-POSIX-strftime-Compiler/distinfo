@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2016/07/31 12:14:01 wen Exp $
+$NetBSD: distinfo,v 1.6 2024/08/11 02:05:09 wen Exp $
 
-SHA1 (POSIX-strftime-Compiler-0.42.tar.gz) = 4989ff50449c500a4211853b3211d1cc489ec1c6
-RMD160 (POSIX-strftime-Compiler-0.42.tar.gz) = 094789055f621778c5605417313f43ef104d0f0d
-SHA512 (POSIX-strftime-Compiler-0.42.tar.gz) = 0c07f1b8589b067533c65a023dd634a29640cb8992aae8047aa1063affe6b30b95930479829982a30a13b87bc7c9ebf82ca4837726bd29658d85d718164e3c76
-Size (POSIX-strftime-Compiler-0.42.tar.gz) = 17294 bytes
+BLAKE2s (POSIX-strftime-Compiler-0.46.tar.gz) = 84c6418feef4fc33601d633a9fa443dd8747c44c32d229c0519d8bf9c696317c
+SHA512 (POSIX-strftime-Compiler-0.46.tar.gz) = cee80a7b2f6b79dbb706898b713a4bb05bc57ecb3ef6c1644bce3682cc35d584c528aced6cd71b926e2fe549c95644ad59ecf780ba064adbb3bc9c54c8d4c459
+Size (POSIX-strftime-Compiler-0.46.tar.gz) = 17189 bytes

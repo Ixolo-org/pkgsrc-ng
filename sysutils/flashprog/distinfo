@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2025/03/10 13:47:37 jakllsch Exp $
+
+BLAKE2s (flashprog-v1.4.tar.bz2) = 36c07f1cc30df08d797ce53544cab06d4672c717146223049ab6f570f40f32b8
+SHA512 (flashprog-v1.4.tar.bz2) = fa23d37803d8d1b342b8c349e7f88f099e3f8390f1436f751709cdd3709fecddff903ae6621c633dc87fd899cdef2b5bbb57133f28b81cea2de17637530e0339
+Size (flashprog-v1.4.tar.bz2) = 433886 bytes

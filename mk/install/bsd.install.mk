@@ -1,4 +1,4 @@
-# $NetBSD: bsd.install.mk,v 1.16 2016/04/10 15:58:02 joerg Exp $
+# $NetBSD: bsd.install.mk,v 1.19 2025/01/08 10:21:47 jperkin Exp $
 #
 # This Makefile fragment is included by bsd.pkg.mk and provides all
 # variables and targets related to installing packages.
@@ -18,15 +18,10 @@ _COOKIE.install=	${WRKDIR}/.install_done
 ### install (PUBLIC)
 ######################################################################
 ### install is a public target to install the package by depending
-### on stage-package-install or package-install. The difference is
-### a package is created in the public PACKAGES directory.
+### on package-install.
 ###
 .PHONY: install
-.if ${_KEEP_BIN_PKGS} == "no"
-install: stage-package-install
-.else
 install: package-install
-.endif
 
 ######################################################################
 ### stage-install (PUBLIC)
@@ -38,7 +33,7 @@ install: package-install
 .if !defined(NO_INSTALL)
 .  include "install.mk"
 .else
-.  if exists(${_COOKIE.install})
+.  if exists(${_COOKIE.install}) && !${_CLEANING}
 stage-install:
 	@${DO_NADA}
 .  elif defined(_PKGSRC_BARRIER)
@@ -58,6 +53,7 @@ stage-install: barrier
 ###
 .PHONY: install-cookie
 install-cookie:
-	${RUN} [ ! -f ${_COOKIE.install} ]
-	${RUN} ${MKDIR} ${_COOKIE.install:H}
-	${RUN} ${ECHO} ${PKGNAME} > ${_COOKIE.install}
+	${RUN}								\
+	[ ! -f ${_COOKIE.install} ];					\
+	${TEST} -d ${_COOKIE.install:H} || ${MKDIR} ${_COOKIE.install:H}; \
+	${ECHO} ${PKGNAME} > ${_COOKIE.install}

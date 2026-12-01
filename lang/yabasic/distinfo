@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.9 2015/11/03 22:50:46 agc Exp $
+$NetBSD: distinfo,v 1.30 2023/11/06 21:55:58 fcambus Exp $
 
-SHA1 (yabasic-2.769.tar.gz) = 9736b680006724d93220846d33916cc120bc3ce9
-RMD160 (yabasic-2.769.tar.gz) = 90d3214f25db76cfc55a43128c54134a7bbbd85c
-SHA512 (yabasic-2.769.tar.gz) = 40d74b92d1749f28435a5dd873cc93f833493561449446ea5d6df6d98ebad6ab52c0bac89bf4667387511dae14fdc5107cc0559f712968f41c34121a74223b02
-Size (yabasic-2.769.tar.gz) = 573272 bytes
+BLAKE2s (yabasic-2.90.4.tar.gz) = 8285f5cd1c9a69c64a940ad1378479cb4fe6c93fe1fff64d97f7e3a251361c5d
+SHA512 (yabasic-2.90.4.tar.gz) = 48aa32f871cf02603c49e641120d4320b50af87c59c0bbc190a4b8c23db84efe01ec9c10e55d902b636ca4c0ff554a05da561cfba4e3d04e2db8087e63708fa8
+Size (yabasic-2.90.4.tar.gz) = 735383 bytes

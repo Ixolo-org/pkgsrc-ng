@@ -1,0 +1,12 @@
+$NetBSD: distinfo,v 1.5 2024/05/05 09:31:36 nia Exp $
+
+BLAKE2s (xonotic-0.8.6.zip) = ff781bce68d8fda2602e7504281fdc8d2a65f6867c0b83a909990462a0b45900
+SHA512 (xonotic-0.8.6.zip) = cb39879e96f19abb2877588c2d50c5d3e64dd68153bec3dd1bebedf4d765e506afa419c28381d7005aed664cb1a042571c132b5b319e4308cab67745d996c2a6
+Size (xonotic-0.8.6.zip) = 1238439495 bytes
+SHA1 (patch-Makefile) = 346bb4d59bceca8b458281f5b5031241d6f61638
+SHA1 (patch-source_darkplaces_hmac.c) = 58f6da84843f82fabd35e6a166e897fa1679a48a
+SHA1 (patch-source_darkplaces_hmac.h) = aa3dd533c2a6ccc0bb8836c5f6284c01db0fb0d4
+SHA1 (patch-source_darkplaces_makefile.inc) = 9234cf68cecee7524fc59f6f5d26b46fdcdd2011
+SHA1 (patch-source_darkplaces_vid__glx.c) = 35f44684e2eb7afd37727f4dc52788d71b5e6805
+SHA1 (patch-source_gmqcc_Makefile) = bdbf3646d5051b90fdd327b2d418ed5c2ec30156
+SHA1 (patch-source_gmqcc_gmqcc.h) = 8cf08c5d6b218c042b96fad904b1a35c37cb260d

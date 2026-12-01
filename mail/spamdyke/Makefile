@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.35 2016/03/05 11:28:51 jperkin Exp $
+# $NetBSD: Makefile,v 1.42 2023/10/24 22:09:50 wiz Exp $
 #
 
 DISTNAME=		spamdyke-5.0.1
-PKGREVISION=		1
+PKGREVISION=		5
 CATEGORIES=		mail
 MASTER_SITES=		${HOMEPAGE}releases/
 EXTRACT_SUFX=		.tgz
 
 MAINTAINER=		schmonz@NetBSD.org
-HOMEPAGE=		http://www.spamdyke.org/
+HOMEPAGE=		https://www.spamdyke.org/
 COMMENT=		Filters incoming SMTP connections to qmail
 LICENSE=		gnu-gpl-v2
 
@@ -16,14 +16,13 @@ WRKSRC=			${WRKDIR}/${PKGNAME_NOREV}/${PKGBASE}
 
 GNU_CONFIGURE=		yes
 BUILD_TARGET=		${PKGBASE}
-
-# anonymous inner functions
-ONLY_FOR_COMPILER=	gcc
+MAKE_FLAGS+=		CFLAGS=${CFLAGS:Q}
+MAKE_FLAGS+=		LDFLAGS=${LDFLAGS:Q}
 
 SUBST_CLASSES+=		paths
 SUBST_FILES.paths=	spamdyke.h
-SUBST_SED.paths=	-e 's,@LOCALBASE@,${LOCALBASE:Q},g'
-SUBST_SED.paths+=	-e 's,@QMAILDIR@,${QMAILDIR:Q},g'
+SUBST_VARS.paths=	PREFIX
+SUBST_VARS.paths+=	QMAILDIR
 SUBST_STAGE.paths=	do-configure
 
 BUILD_DEFS+=		QMAILDIR

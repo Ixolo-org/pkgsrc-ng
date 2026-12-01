@@ -1,8 +1,15 @@
-# $NetBSD: options.mk,v 1.2 2015/06/15 17:14:27 marino Exp $
+# $NetBSD: options.mk,v 1.9 2025/03/30 21:10:43 wiz Exp $
 
 PKG_OPTIONS_VAR=	PKG_OPTIONS.gcc5-aux
-PKG_SUPPORTED_OPTIONS=  fortran objc testsuite static bootstrap
-PKG_SUGGESTED_OPTIONS=  #fortran objc 
+PKG_SUPPORTED_OPTIONS=	fortran objc testsuite static bootstrap allstages always-libgcc
+PKG_SUGGESTED_OPTIONS=	#fortran objc 
+
+.include "../../mk/compiler.mk"
+.if empty(PKGSRC_COMPILER:Mgcc)
+PKG_SUGGESTED_OPTIONS+=		always-libgcc
+.endif
+
+PKG_SUGGESTED_OPTIONS.SunOS+=	always-libgcc
 
 # disable nls for now (build error involving iconv)
 # disable fortran, breaks during build on NetBSD 7.0-beta
@@ -19,15 +26,28 @@ PKG_SUGGESTED_OPTIONS=  #fortran objc
 #############################
 
 .if empty(PKG_OPTIONS:Mfortran) || !empty(PKG_OPTIONS:Mbootstrap)
-EXTRA_CONFARGS+= --disable-libquadmath
+EXTRA_CONFARGS+=	--disable-libquadmath
 .else
-LANGS+= fortran
-APPLY_DIFFS+= fortran
-.if ${OPSYS} == NetBSD
-EXTRA_CONFARGS+= --disable-libquadmath
-.else
-EXTRA_CONFARGS+= --enable-libquadmath
+LANGS+=			fortran
+APPLY_DIFFS+=		fortran
+.  if ${OPSYS} == NetBSD
+EXTRA_CONFARGS+=	--disable-libquadmath
+.  else
+EXTRA_CONFARGS+=	--enable-libquadmath
+.  endif
 .endif
+
+
+#############################
+##  Don't install libgcc   ##
+#############################
+
+.if empty(PKG_OPTIONS:Malways-libgcc)
+post-install:	delete-installed-libgcc
+
+delete-installed-libgcc:
+	${FIND} ${DESTDIR} -name 'libgcc_s.so*' -delete
+
 .endif
 
 
@@ -36,7 +56,7 @@ EXTRA_CONFARGS+= --enable-libquadmath
 #################################
 
 .if !empty(PKG_OPTIONS:Mobjc) && empty(PKG_OPTIONS:Mbootstrap)
-LANGS+= objc
+LANGS+=	objc
 .endif
 
 
@@ -45,10 +65,10 @@ LANGS+= objc
 #########################
 
 .if !empty(PKG_OPTIONS:Mtestsuite) && empty(PKG_OPTIONS:Mbootstrap)
-BUILD_DEPENDS+= dejagnu>=1.4:../../devel/dejagnu
-APPLY_DIFFS+= ada-testsuite
-APPLY_DIFFS+= cxx-testsuite
-APPLY_DIFFS+= gcc-testsuite
+TOOL_DEPENDS+=	dejagnu>=1.4:../../devel/dejagnu
+APPLY_DIFFS+=	ada-testsuite
+APPLY_DIFFS+=	cxx-testsuite
+APPLY_DIFFS+=	gcc-testsuite
 .endif
 
 
@@ -56,17 +76,7 @@ APPLY_DIFFS+= gcc-testsuite
 ##  NATIONAL LANGUAGE SUPPORT  ##
 #################################
 
-.if !empty(PKG_OPTIONS:Mnls) && empty(PKG_OPTIONS:Mbootstrap)
-USE_BUILTIN.iconv= no
-USE_TOOLS+= msgfmt
-EXTRA_CONFARGS+= --enable-nls
-EXTRA_CONFARGS+= --with-libiconv-prefix=${BUILDLINK_PREFIX.iconv}
-MY_MAKE_ENV+= ICONVPREFIX=${BUILDLINK_PREFIX.iconv}
-.include "../../converters/libiconv/buildlink3.mk"
-.include "../../devel/gettext-lib/buildlink3.mk"
-.else
-EXTRA_CONFARGS+= --disable-nls
-.endif
+EXTRA_CONFARGS+=	--disable-nls
 
 
 ###############################
@@ -74,14 +84,14 @@ EXTRA_CONFARGS+= --disable-nls
 ###############################
 
 .if !empty(PKG_OPTIONS:Mstatic)
-STATIC_BUILD = yes
+STATIC_BUILD =	yes
 .endif
 
 .if defined(STATIC_BUILD) && empty(PKG_OPTIONS:Mbootstrap)
 .  if ${OPSYS} == SunOS
-PKG_FAIL_REASON+= SunOS does not support static builds
+PKG_FAIL_REASON+=	SunOS does not support static builds
 .  else
-EXTRA_CONFARGS+= --with-stage1-ldflags=-static
+EXTRA_CONFARGS+=	--with-stage1-ldflags=-static
 .  endif
 .endif
 
@@ -97,7 +107,7 @@ EXTRA_CONFARGS+= --with-stage1-ldflags=-static
 # a different compiler (the base) so perhaps that's the problem.  Building
 # gmp&co in the tree allows the configure step to succeed on OpenBSD.
 
-.if ${OPSYS} == OpenBSD || ${OPSYS} == MirBSD || \
+.if ${OPSYS} == OpenBSD || \
    (${OPSYS} == SunOS && !empty(PKG_OPTIONS:Mbootstrap))
 .include "../../devel/gmp/inplace.mk"
 .include "../../math/mpcomplex/inplace.mk"
@@ -112,15 +122,16 @@ EXTRA_CONFARGS+= --with-mpc=${BUILDLINK_PREFIX.mpcomplex}
 .endif
 
 .if !empty(PKG_OPTIONS:Mbootstrap)
-EXTRA_CONFARGS+= --disable-shared --disable-lto
-EXTRA_CONFARGS+= --disable-libstdcxx-pch
+EXTRA_CONFARGS+=	--disable-shared --disable-lto
 .  if ${OPSYS} != SunOS
-EXTRA_CONFARGS+= --with-stage1-ldflags=-static
-EXTRA_CONFARGS+= --with-boot-ldflags=-static
-EXTRA_CONFARGS+= --with-system-zlib
+EXTRA_CONFARGS+=	--with-stage1-ldflags=-static
+EXTRA_CONFARGS+=	--with-boot-ldflags=-static
+EXTRA_CONFARGS+=	--with-system-zlib
 .  endif
 .else
-EXTRA_CONFARGS+= --enable-shared
-EXTRA_CONFARGS+= --disable-bootstrap
-
+.  if empty(PKG_OPTIONS:Mallstages)
+EXTRA_CONFARGS+=	--disable-bootstrap
+EXTRA_CONFARGS+=	--disable-libcc1
+.  endif
+EXTRA_CONFARGS+=	--enable-shared
 .endif

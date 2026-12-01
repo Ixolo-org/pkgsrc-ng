@@ -1,22 +1,21 @@
-# $NetBSD: Makefile,v 1.30 2016/08/03 10:23:19 adam Exp $
-#
+# $NetBSD: Makefile,v 1.111 2026/09/02 19:04:07 wiz Exp $
 
-DISTNAME=	PDFViewer-0.0.2
-PKGNAME=	deforaos-pdfviewer-0.0.2
-PKGREVISION=	4
+DISTNAME=	PDFViewer-0.1.0
+PKGNAME=	deforaos-pdfviewer-0.1.0
+PKGREVISION=	48
 CATEGORIES=	print
-MASTER_SITES=	http://www.defora.org/os/download/download/4431/
+MASTER_SITES=	https://ftp.defora.org/pub/DeforaOS/Apps/Desktop/src/PDFViewer/
 
 MAINTAINER=	khorben@defora.org
-HOMEPAGE=	http://www.defora.org/
+HOMEPAGE=	https://www.defora.org/
 COMMENT=	DeforaOS desktop PDF viewer
 
 LICENSE=	gnu-gpl-v3
 
 USE_TOOLS+=	pkg-config
 
-BUILD_DEPENDS+=	libxslt-[0-9]*:../../textproc/libxslt
-BUILD_DEPENDS+=	docbook-xsl-[0-9]*:../../textproc/docbook-xsl
+TOOL_DEPENDS+=	libxslt-[0-9]*:../../textproc/libxslt
+TOOL_DEPENDS+=	docbook-xsl-[0-9]*:../../textproc/docbook-xsl
 
 MAKE_FLAGS+=	DESTDIR=${DESTDIR}
 MAKE_FLAGS+=	PREFIX=${PREFIX}
@@ -37,7 +36,8 @@ post-install:
 
 .include "options.mk"
 
-.include "../../print/poppler-glib/buildlink3.mk"
+BUILDLINK_API_DEPENDS.poppler+=	poppler>=23.12.0
+.include "../../print/poppler/buildlink3.mk"
 .include "../../x11/deforaos-libdesktop/buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
 .include "../../mk/bsd.pkg.mk"

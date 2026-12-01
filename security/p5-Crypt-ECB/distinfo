@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.7 2016/08/31 06:05:00 wiz Exp $
+$NetBSD: distinfo,v 1.12 2024/02/28 07:40:50 wen Exp $
 
-SHA1 (Crypt-ECB-2.20.tar.gz) = 68a8a3f2fb1af6b043dad97f991a39ed97919b97
-RMD160 (Crypt-ECB-2.20.tar.gz) = b27cfa10d9cc96254755dbaee1276f4e0c94159b
-SHA512 (Crypt-ECB-2.20.tar.gz) = c24609326ddf797c90128391d42693bd6bcb9708e25f7ba124cf774daff0ac8eb8693f962c0c3e6c50cca60960c09603c6729bef1394dc8ecce54b53f94a8852
-Size (Crypt-ECB-2.20.tar.gz) = 22553 bytes
+BLAKE2s (Crypt-ECB-2.23.tar.gz) = e36894d8480c067edd832f6431c0efaf2d2f6b296b1eaede627094c0981eae6b
+SHA512 (Crypt-ECB-2.23.tar.gz) = a48277362dd30586ac4b5ba91f1e4e02990b51b49bc073bd06110baa9bd6a3aec1faac508120642f43762ee8f92aa16b46292f4e2c81704c31778dcc72edf1d8
+Size (Crypt-ECB-2.23.tar.gz) = 26072 bytes

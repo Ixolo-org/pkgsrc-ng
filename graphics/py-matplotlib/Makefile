@@ -1,59 +1,61 @@
-# $NetBSD: Makefile,v 1.45 2016/08/17 13:45:25 richard Exp $
+# $NetBSD: Makefile,v 1.118 2026/09/13 13:10:40 wiz Exp $
 
-DISTNAME=		matplotlib-1.5.2
-PKGNAME=		${PYPKGPREFIX}-${DISTNAME}
-PKGREVISION=		1
-CATEGORIES=		graphics python
-MASTER_SITES=		${MASTER_SITE_GITHUB:=matplotlib/}
-GITHUB_PROJECT=		matplotlib
-GITHUB_TAG=		v${PKGVERSION_NOREV}
+DISTNAME=	matplotlib-3.11.2
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
+CATEGORIES=	graphics python
+MASTER_SITES=	${MASTER_SITE_PYPI:=m/matplotlib/}
 
-MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://matplotlib.org/
-COMMENT=		Matlab-style plotting package for Python
-# LICENSE=		see ${WRKSRC}/LICENSE/LICENSE
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://matplotlib.org/
+COMMENT=	Matlab-style plotting package for Python
+# LICENSE=	see ${WRKSRC}/LICENSE/LICENSE
 
-DEPENDS+=		${PYPKGPREFIX}-pytz>=2008b:../../time/py-pytz
-DEPENDS+=		${PYPKGPREFIX}-pyparsing>=1.5.6:../../devel/py-pyparsing
-DEPENDS+=		${PYPKGPREFIX}-cycler-[0-9]*:../../graphics/py-cycler
+TOOL_DEPENDS+=	${PYPKGPREFIX}-certifi>=2020.06.20:../../security/py-certifi
+TOOL_DEPENDS+=	${PYPKGPREFIX}-meson_python>=0:../../devel/py-meson_python
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools_scm>=0:../../devel/py-setuptools_scm
+DEPENDS+=	${PYPKGPREFIX}-Pillow>=9:../../graphics/py-Pillow
+DEPENDS+=	${PYPKGPREFIX}-contourpy>=1.0.1:../../graphics/py-contourpy
+DEPENDS+=	${PYPKGPREFIX}-cycler>=0.10:../../graphics/py-cycler
+DEPENDS+=	${PYPKGPREFIX}-dateutil>=2.7:../../time/py-dateutil
+DEPENDS+=	${PYPKGPREFIX}-fonttools>=4.22.0:../../fonts/py-fonttools
+DEPENDS+=	${PYPKGPREFIX}-kiwisolver>=1.3.1:../../math/py-kiwisolver
+DEPENDS+=	${PYPKGPREFIX}-packaging>=20.0:../../devel/py-packaging
+DEPENDS+=	${PYPKGPREFIX}-pyparsing>=3:../../devel/py-pyparsing
+TEST_DEPENDS+=	${PYPKGPREFIX}-test>=0:../../devel/py-test
 
-PYTHON_VERSIONED_DEPENDENCIES=	dateutil
+USE_LANGUAGES=	c c++
+USE_TOOLS+=	pkg-config
 
-USE_LANGUAGES=		c c++
-USE_TOOLS+=		pkg-config
-PY_PATCHPLIST=		yes
+WHEEL_ARGS+=	-Csetup-args="-Dsystem-freetype=true"
+WHEEL_ARGS+=	-Csetup-args="-Dsystem-libraqm=true"
+WHEEL_ARGS+=	-Csetup-args="-Dsystem-qhull=true"
+WHEEL_ARGS+=	-Csetup-args="-Db_lto=false"
+# install test data, per
+# https://matplotlib.org/stable/api/prev_api_changes/api_changes_3.9.0.html#build-system-ported-to-meson
+# so that test target can work
+WHEEL_ARGS+=	-Cinstall-args="--tags=data,python-runtime,runtime,tests"
 
-REPLACE_PYTHON=		lib/matplotlib/dates.py
-REPLACE_PYTHON+=	lib/matplotlib/sankey.py
-REPLACE_PYTHON+=	lib/mpl_toolkits/mplot3d/art3d.py
-REPLACE_PYTHON+=	lib/mpl_toolkits/mplot3d/axes3d.py
-REPLACE_PYTHON+=	lib/mpl_toolkits/mplot3d/axis3d.py
-REPLACE_PYTHON+=	lib/mpl_toolkits/mplot3d/proj3d.py
+# py-pybind11's bl3 defaults to PYTHON_FOR_BUILD_ONLY?=yes as it is primarily
+# used by packages that only have a build dependency on it.  Therefore we need
+# to ensure that we set it to "no" first to get accurate dependencies.
+PYTHON_FOR_BUILD_ONLY=	no
 
-post-patch:
-	( ${ECHO} "[directories]"; \
-	${ECHO} "basedirlist=/usr"; \
-	${ECHO} "[gui_support]"; \
-	${ECHO} "gtk = False"; \
-	${ECHO} "gtkagg = False"; \
-	${ECHO} "tkagg = False"; \
-	${ECHO} "wxagg = False" ) > ${WRKSRC}/setup.cfg
+PYTHON_VERSIONS_INCOMPATIBLE=	310 311
 
-# It needs:
-# devel/py-nose
-# devel/py-mock
+# as of 3.11.2
+# 7 failed, 8453 passed, 1643 skipped, 28 xfailed
+
+# from https://github.com/matplotlib/matplotlib/issues/28260
 do-test:
-	${ECHO} "backend      : GTKAgg" > ${WRKSRC}/matplotlibrc
-	${RUN} cd ${WRKSRC} && MPLCONFIGDIR=$PWD \
-	MATPLOTLIBDATA=${WRKSRC}/lib/matplotlib/mpl-data \
-	PYTHONPATH=${DESTDIR}${PREFIX}/${PYSITELIB} \
-	${PYTHONBIN} -c "import matplotlib; matplotlib.test()"
+	cd ${WRKSRC} && pytest-${PYVERSSUFFIX} -ra -m 'not network' --pyargs matplotlib
 
-.include "../../lang/python/application.mk"
-.include "../../lang/python/egg.mk"
-.include "../../lang/python/versioned_dependencies.mk"
+.include "../../devel/py-pybind11/buildlink3.mk"
 .include "../../devel/zlib/buildlink3.mk"
 .include "../../graphics/freetype2/buildlink3.mk"
 .include "../../graphics/png/buildlink3.mk"
+.include "../../graphics/raqm/buildlink3.mk"
+.include "../../lang/python/wheel.mk"
+.include "../../lang/python/tool.mk"
 .include "../../math/py-numpy/buildlink3.mk"
+.include "../../math/qhull/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

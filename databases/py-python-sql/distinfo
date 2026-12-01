@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/11/03 01:56:28 agc Exp $
+$NetBSD: distinfo,v 1.18 2025/11/28 11:46:13 adam Exp $
 
-SHA1 (python-sql-0.7.tar.gz) = db674f55c21ecdb8afc08aec68fe9306abdeaa76
-RMD160 (python-sql-0.7.tar.gz) = 153ba48aa64efbe16d02d2a905e3c3fda012b54d
-SHA512 (python-sql-0.7.tar.gz) = 18149504af2cae99b92a98a58db19d5be0198ea174d9f196d627e07d3a267bd3416b2baff060ac5aab4f97ee785d89a26f44b76e42dc3ca2a8c2309ffc7c69aa
-Size (python-sql-0.7.tar.gz) = 27422 bytes
+BLAKE2s (python_sql-1.7.0.tar.gz) = 7075b4f71d26d088a228fcf0347858bfec997744728abcaab5e1ebb364c3c85f
+SHA512 (python_sql-1.7.0.tar.gz) = d987b3211c197e0585ee38b3468ff3a80fd0873fca9b72001b477ba98bf2824c89ee6180415e7f121282612b05cf3f18b6acea62ae598d2730349da1a318d8a8
+Size (python_sql-1.7.0.tar.gz) = 39510 bytes

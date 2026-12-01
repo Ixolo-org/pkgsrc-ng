@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2024/08/21 08:06:46 adam Exp $
+
+BLAKE2s (contextlib2-21.6.0.tar.gz) = 4822435a37e2a4c5ffe1c2f1dc4912e73f4079c38fe6046f74584d567bfe2f8a
+SHA512 (contextlib2-21.6.0.tar.gz) = a85cafaaf66c7c6a59a4e9ac757941b1a98c17e5a49e41573dc759fafbbf17928a21f582e8aaa0fdc60636413ec702e198bde19a78ac304237b6da1c3d47b730
+Size (contextlib2-21.6.0.tar.gz) = 43795 bytes

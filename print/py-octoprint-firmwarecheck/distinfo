@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2026/01/11 09:33:30 adam Exp $
+
+BLAKE2s (octoprint_firmwarecheck-2025.7.23.tar.gz) = 450c86fe593705d68a0a15bb99083418fa24abffaf18f7b1cbec79b4d99e3f3d
+SHA512 (octoprint_firmwarecheck-2025.7.23.tar.gz) = 4c702a9e890aa34fbe222253c807aa3821699a82617b284c26ffaf07aa739bcca404118d8280586dd0d97b10ca9e0ffdec7d2cd1c2cb8074415e5bb5d27dfc4d
+Size (octoprint_firmwarecheck-2025.7.23.tar.gz) = 27416 bytes

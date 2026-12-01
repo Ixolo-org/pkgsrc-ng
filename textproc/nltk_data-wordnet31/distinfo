@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2023/05/03 09:41:02 wiz Exp $
+
+BLAKE2s (nltk_data-wordnet31-20230502/wordnet31.zip) = f2cd083ebd76bac9409975a16f5df6b96cc260466f90dd3e81055330639ec0f8
+SHA512 (nltk_data-wordnet31-20230502/wordnet31.zip) = dffea47ded52a042594dced94bc877686d78e6dc9d5a9db5f2a1718190f411cc991b04028d0a4407a8354afd695258e2a5ae881d5f6d9eaf0c3d30de1a8cbf96
+Size (nltk_data-wordnet31-20230502/wordnet31.zip) = 11058667 bytes

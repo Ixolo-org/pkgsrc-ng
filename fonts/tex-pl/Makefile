@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.1 2015/05/04 12:51:25 wiz Exp $
+# $NetBSD: Makefile,v 1.5 2021/06/06 22:03:46 markd Exp $
 
 DISTNAME=	pl
-PKGNAME=	tex-${DISTNAME}-1.09
-TEXLIVE_REV=	36012
+PKGNAME=	tex-${DISTNAME}-1.09a
+TEXLIVE_REV=	58661
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.ctan.org/pkg/pl-mf
+HOMEPAGE=	https://ctan.org/pkg/pl-mf
 COMMENT=	Polish extension of Computer Modern fonts
 LICENSE=	public-domain
 

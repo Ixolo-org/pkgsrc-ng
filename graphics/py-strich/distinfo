@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.8 2026/09/04 09:43:07 adam Exp $
+
+BLAKE2s (pystrich-0.20.tar.gz) = 78059716a1e026428eb231df968a2827cd04169d7dac8f49afba61dc753875d1
+SHA512 (pystrich-0.20.tar.gz) = 25942315a264569c80b78b02c6f8857cadb4a298086bd4a933e674a36751bda78fe59fdfbdd7bc304f15bff83c0dfa2a54e87fe1348a0473fafa0b7c74926fac
+Size (pystrich-0.20.tar.gz) = 290983 bytes

@@ -1,0 +1,32 @@
+$NetBSD: patch-meson.build,v 1.3 2024/12/04 15:09:00 nia Exp $
+
+- pkgsrc does not provide a "python3" link by default, use a
+  different executable name
+- gst-transcoder-1.0 is now part of gst-plugins1-bad and was
+  renamed. Update pkg-config checks for this.
+
+--- meson.build.orig	2018-08-29 14:05:21.000000000 +0000
++++ meson.build
+@@ -1,11 +1,11 @@
+ project('pitivi', 'c', version : '0.999', meson_version : '>= 0.41.0')
+ 
+-python = find_program('python3')
++python = find_program('python@PYVERSSUFFIX@')
+ intltool_merge = find_program('intltool-merge')
+ itstool = find_program('itstool')
+ msgfmt = find_program('msgfmt')
+ 
+-python_dep = dependency('python3', version : '>= 3.3')
++python_dep = dependency('python-@PYVERSSUFFIX@-embed', version : '>= 3.3')
+ 
+ if get_option('build-gst')
+     subproject('gst-build', default_options: ['enable_python=true',
+@@ -23,7 +23,7 @@ gst_dep = dependency('gstreamer-1.0', ve
+ cairo_dep = dependency('cairo')
+ pycairo_dep = dependency('py3cairo')
+ 
+-gst_transcoder_dep = dependency('gst-transcoder-1.0', version : '>= 1.8.1',
++gst_transcoder_dep = dependency('gstreamer-transcoder-1.0', version : '>= 1.8.1',
+     fallback : ['gst-transcoder', 'gst_transcoder_dep'])
+ 
+ pkgdatadir = join_paths(get_option('datadir'), meson.project_name())

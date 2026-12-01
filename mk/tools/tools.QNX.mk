@@ -1,12 +1,10 @@
-# $NetBSD: tools.QNX.mk,v 1.1 2015/07/04 07:15:22 ryoon Exp $
+# $NetBSD: tools.QNX.mk,v 1.4 2025/10/10 20:46:36 js Exp $
 #
 # System-supplied tools for the QNX operating system.
 
 TOOLS_PLATFORM.[?=		[			# shell builtin
 TOOLS_PLATFORM.awk?=		/usr/bin/awk
 TOOLS_PLATFORM.basename?=	/usr/bin/basename
-TOOLS_PLATFORM.bison?=		${QNX_HOST}/usr/bin/bison
-TOOLS_PLATFORM.bison-yacc?=	${QNX_HOST}/usr/bin/bison -y
 TOOLS_PLATFORM.bzcat?=		/usr/bin/bzcat
 TOOLS_PLATFORM.bzip2?=		/usr/bin/bzip2
 TOOLS_PLATFORM.cat?=		/bin/cat
@@ -55,7 +53,7 @@ TOOLS_PLATFORM.patch?=		/usr/bin/patch
 TOOLS_PLATFORM.pax?=		/bin/pax
 TOOLS_PLATFORM.printf?=		/usr/bin/printf
 TOOLS_PLATFORM.pwd?=		/bin/pwd
-.if empty(USE_CROSS_COMPILE:M[yY][eE][sS])
+.if ${TOOLS_USE_CROSS_COMPILE:tl} != yes
 TOOLS_PLATFORM.readelf?=	${QNX_HOST}/usr/bin/readelf
 .endif
 TOOLS_PLATFORM.rm?=		/bin/rm
@@ -65,7 +63,7 @@ TOOLS_PLATFORM.sh?=		/bin/sh
 TOOLS_PLATFORM.sleep?=		/usr/bin/sleep
 TOOLS_PLATFORM.soelim?=		${QNX_HOST}/usr/bin/soelim
 TOOLS_PLATFORM.sort?=		/usr/bin/sort
-.if empty(USE_CROSS_COMPILE:M[yY][eE][sS])
+.if ${TOOLS_USE_CROSS_COMPILE:tl} != yes
 TOOLS_PLATFORM.strip?=		${QNX_HOST}/usr/bin/strip
 .endif
 TOOLS_PLATFORM.tail?=		/usr/bin/tail
@@ -85,7 +83,7 @@ TOOLS_PLATFORM.yacc?=		${QNX_HOST}/usr/bin/bison -y
 
 
 
-.if !empty(USE_CROSS_COMPILE:M[yY][eE][sS])
+.if ${TOOLS_USE_CROSS_COMPILE:tl} == yes
 .  for _t_ in ar as ld nm objcopy objdump ranlib readelf strip
 TOOLS_PATH.${MACHINE_GNU_PLATFORM}-${_t_}?=	\
 	${QNX_HOST}/usr/bin/nto${MACHINE_GNU_PLATFORM}-${_t_}

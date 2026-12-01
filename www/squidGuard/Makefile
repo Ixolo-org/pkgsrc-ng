@@ -1,24 +1,22 @@
-# $NetBSD: Makefile,v 1.33 2016/07/09 06:39:14 wiz Exp $
+# $NetBSD: Makefile,v 1.46 2026/08/03 13:12:33 wiz Exp $
 
-DISTNAME=	squidGuard-1.4
-PKGREVISION=	12
-CATEGORIES=	www
-MASTER_SITES=	http://www.squidguard.org/Downloads/ \
-		http://www.squidguard.org/Downloads/Patches/1.4/
-DISTFILES=	${DEFAULT_DISTFILES} \
-		squidGuard-1.4-patch-20091015.tar.gz \
-		squidGuard-1.4-patch-20091019.tar.gz
+DISTNAME=		squidGuard-1.4
+PKGREVISION=		18
+CATEGORIES=		www
+MASTER_SITES=		#
+DISTFILES=		${DEFAULT_DISTFILES} \
+			squidGuard-1.4-patch-20091015.tar.gz \
+			squidGuard-1.4-patch-20091019.tar.gz
 # http://bugs.squid-cache.org/show_bug.cgi?id=3978
-PATCH_SITES=	-http://bugs.squid-cache.org/attachment.cgi?id=2988
-PATCHFILES=	squidGuard-1.4_upgrade.patch
-PATCH_DIST_STRIP=	-p1
+PATCH_SITES=		-http://bugs.squid-cache.org/attachment.cgi?id=2988
+PATCHFILES=		squidGuard-1.4_upgrade.patch
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.squidguard.org/
+#HOMEPAGE=	http://www.squidguard.org/
 COMMENT=	Ultrafast and free filter, redirector and access controller for Squid
 LICENSE=	gnu-gpl-v2
 
-.include "../../www/squid3/Makefile.common"
+.include "../../www/squid5/Makefile.common"
 
 BDB_ACCEPTED=		db4 db5
 USE_TOOLS+=		lex yacc perl

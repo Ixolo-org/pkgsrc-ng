@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.3 2015/11/04 01:02:46 agc Exp $
+$NetBSD: distinfo,v 1.8 2025/05/10 23:25:35 markd Exp $
 
-SHA1 (tex-standalone-37875/standalone.doc.tar.xz) = 487d143b4ea24ba2cc1cf75afe770514c9625f4d
-RMD160 (tex-standalone-37875/standalone.doc.tar.xz) = 98f009ab34413dfcd3e1a7f7a4b30da81584929e
-SHA512 (tex-standalone-37875/standalone.doc.tar.xz) = 1397dd6ae243346a20e679d913d328d597688f1ad78c2de1b72df3710290eb357f7e120cdf015cb5fc13dc9a7f094c8dbe00c72d5119af0b07515fca66187eaa
-Size (tex-standalone-37875/standalone.doc.tar.xz) = 266880 bytes
+BLAKE2s (standalone.doc.r74247.tar.xz) = 635a7d4ed296d276d537fd04032d58616f66563180d15ae8c650b2fddd431474
+SHA512 (standalone.doc.r74247.tar.xz) = 46b3562069a7a934faab651dc1271240c926a85b66193935d930a78171db999424dd8cc9a87114f72f0a92deecf97230b527a3902640a5c5adf6ebaec42dd3d0
+Size (standalone.doc.r74247.tar.xz) = 282048 bytes

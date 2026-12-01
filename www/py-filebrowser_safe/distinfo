@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2024/02/21 19:31:34 adam Exp $
+
+BLAKE2s (filebrowser_safe-1.1.1.tar.gz) = 8ac1b9c82e4f23782e9ed8b64c050134d8f02a8637dc619af0f08c10e7266abc
+SHA512 (filebrowser_safe-1.1.1.tar.gz) = 258fa6848b94624027b9800f0f0f23b7761d0ae41d4eb7847de073c860b2d7207257705ab80cf423a8898dbc5de49e8fcafe2e3fc116ed73a28dcff9f98225a0
+Size (filebrowser_safe-1.1.1.tar.gz) = 79818 bytes

@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.17 2012/10/31 11:19:51 asau Exp $
+# $NetBSD: Makefile,v 1.20 2026/02/14 08:36:36 wiz Exp $
 
 DISTNAME=	tre-0.8.0
 CATEGORIES=	devel
-MASTER_SITES=	http://laurikari.net/tre/
+#MASTER_SITES=	https://laurikari.net/tre/
 
 MAINTAINER=	agc@NetBSD.org
-HOMEPAGE=	http://laurikari.net/tre/
+#HOMEPAGE=	https://laurikari.net/tre/
 COMMENT=	Lightweight and robust POSIX compliant regexp matching library
 LICENSE=	modified-bsd
 
@@ -16,6 +16,13 @@ GNU_CONFIGURE=		YES
 USE_LIBTOOL=		YES
 
 CONFIGURE_ARGS+=	--disable-system-abi
+
+# This contains some annoying legacy code that only includes <alloca.h>
+# when a non-GNU compiler is used, resulting in failures with recent gcc
+# (and probably clang too).
+#
+# Be safe, use an alloc function that returns NULL on failure.
+CONFIGURE_ARGS+=	--without-alloca
 
 INSTALLATION_DIRS+=	share/doc/tre
 

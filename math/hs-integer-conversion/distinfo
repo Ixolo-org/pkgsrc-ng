@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2025/01/30 04:32:02 pho Exp $
+
+BLAKE2s (integer-conversion-0.1.1.tar.gz) = 6bf7ad73176ab1e6414b2306888ada445a2a97c3a700908b4b8bf643a812d90c
+SHA512 (integer-conversion-0.1.1.tar.gz) = e702254eb5932900571159483d93876a8e4b372a2a9f9698d4640c35ea8354bdef9555e1b89c18689fd4c238fa6810592c7f709bfa17125e9a1b3dcfbe9ff864
+Size (integer-conversion-0.1.1.tar.gz) = 6179 bytes

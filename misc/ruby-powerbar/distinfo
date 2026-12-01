@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2024/09/15 16:46:25 taca Exp $
+
+BLAKE2s (powerbar-2.0.1.gem) = ed415bfe81bc449eb69dc6cfaada70c5288d74663526fa4b2bde2c9dbd1b0848
+SHA512 (powerbar-2.0.1.gem) = cf680c0fb4c02fd44ee96461504d18041958f06f59ec355e4ededbfc4de22f32dd0e4c194f422a83ed265fbad0f7fc33b6ad448d21b3e963253d64c5745a35be
+Size (powerbar-2.0.1.gem) = 12288 bytes

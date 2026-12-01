@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2025/11/02 20:04:12 adam Exp $
+
+BLAKE2s (robin-map-1.4.1.tar.gz) = d4dc512ee5c6d4a6cfe67a4213251b40e051e34c99a20cf432eaf126d9ea8e61
+SHA512 (robin-map-1.4.1.tar.gz) = c77dba232537e71f930a9a54f4e7575debcac10bbfa67f002a3b7262889871d146de583b774b5c8a0b5bf5a7471ee17c375bda6bb4f3f3cf52e1d33313231be2
+Size (robin-map-1.4.1.tar.gz) = 70330 bytes

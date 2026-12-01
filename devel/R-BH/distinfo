@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.10 2026/06/09 13:47:46 mef Exp $
+
+BLAKE2s (R/BH_1.90.0-1.tar.gz) = b8defc9d924cf1faee0ed4c0514182aca4d98e8273a7536a797e4f863cc01899
+SHA512 (R/BH_1.90.0-1.tar.gz) = d12cb6062553bbadd74441bb1081a0f54ace8f46d62b1949d8eb90bdf837a0ea5c7e3f7de892f678395b8af7358f22ffba14b1e5e0c91c94d454167ac50e9143
+Size (R/BH_1.90.0-1.tar.gz) = 14307014 bytes

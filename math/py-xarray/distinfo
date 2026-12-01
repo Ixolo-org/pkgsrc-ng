@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.33 2026/07/13 11:55:41 adam Exp $
+
+BLAKE2s (xarray-2026.7.0.tar.gz) = fc7794fc4f551144fd3a8566e57c1f48569aab65ab0d357b620113b229f4a3d7
+SHA512 (xarray-2026.7.0.tar.gz) = 3a4b10edc57f02ee07c4bfda494d845b42e434e8ea34a8cf835be40bda897c0337865986f6a541d64b528e8d5d898faae18ea5af28b003c4e84530f99a9cbeda
+Size (xarray-2026.7.0.tar.gz) = 3145348 bytes

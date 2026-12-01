@@ -1,24 +1,27 @@
-# $NetBSD: Makefile,v 1.3 2016/06/08 17:43:49 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.20 2026/01/26 16:30:24 adam Exp $
 
-DISTNAME=	Flask-Limiter-0.7.9
-PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
-PKGREVISION=	1
-CATEGORIES=	python www
+DISTNAME=	flask_limiter-4.1.1
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME:S/_/-/}
+CATEGORIES=	www python
 MASTER_SITES=	${MASTER_SITE_PYPI:=F/Flask-Limiter/}
 
-MAINTAINER=	rodent@NetBSD.org
+MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	https://flask-limiter.readthedocs.org/
 COMMENT=	Rate limiting for flask applications
 LICENSE=	mit
 
-DEPENDS+=	${PYPKGPREFIX}-limits-[0-9]*:../../devel/py-limits
-DEPENDS+=	${PYPKGPREFIX}-flask>=0.8:../../www/py-flask
-DEPENDS+=	${PYPKGPREFIX}-six>=1.4.1:../../lang/py-six
+TOOL_DEPENDS+=	${PYPKGPREFIX}-hatch-vcs>=0.4.0:../../devel/py-hatch-vcs
+TOOL_DEPENDS+=	${PYPKGPREFIX}-hatchling>=1.14.0:../../devel/py-hatchling
+DEPENDS+=	${PYPKGPREFIX}-flask>=2:../../www/py-flask
+DEPENDS+=	${PYPKGPREFIX}-limits>=3.13:../../devel/py-limits
+DEPENDS+=	${PYPKGPREFIX}-ordered-set>=4:../../devel/py-ordered-set
+DEPENDS+=	${PYPKGPREFIX}-typing-extensions>=4.3:../../devel/py-typing-extensions
+# cli
+DEPENDS+=	${PYPKGPREFIX}-rich>=12:../../comms/py-rich
+TEST_DEPENDS+=	${PYPKGPREFIX}-flask-restful>=0:../../www/py-flask-restful
+# also needs unpackaged 'hiro' for testing
 
 USE_LANGUAGES=	# none
 
-EGG_NAME=	${DISTNAME:S/-/_/1}
-
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

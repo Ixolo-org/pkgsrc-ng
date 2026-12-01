@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2026/09/06 11:02:55 markd Exp $
+
+BLAKE2s (libksieve-26.08.0.tar.xz) = 8b055a1e6b4b7b76cedc61b8293317db44d95f807e922c3a666df43358b2d7b5
+SHA512 (libksieve-26.08.0.tar.xz) = 86cecc7678c70f859081e8d0ca02ed4c37f7790bb9d4de4ed04eca46f99515532526049e040eb92e518e600ab0fb3451bd9fdc42200d2c737084da8878e21f1c
+Size (libksieve-26.08.0.tar.xz) = 646540 bytes

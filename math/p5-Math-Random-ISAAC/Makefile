@@ -1,20 +1,20 @@
-# $NetBSD: Makefile,v 1.4 2016/06/08 19:24:03 wiz Exp $
+# $NetBSD: Makefile,v 1.16 2026/07/16 19:04:14 wiz Exp $
 #
 
 DISTNAME=	Math-Random-ISAAC-1.004
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	3
+PKGREVISION=	13
 CATEGORIES=	math perl5 security
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Math/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Math-Random-ISAAC/
+HOMEPAGE=	https://metacpan.org/release/Math-Random-ISAAC
 COMMENT=	Perl interface to the ISAAC PRNG algorithm
 LICENSE=	cc0-1.0-universal
 
 DEPENDS+=	p5-Math-Random-ISAAC-XS-[0-9]*:../../math/p5-Math-Random-ISAAC-XS
 
-BUILD_DEPENDS+=	p5-Test-NoWarnings>=0.084:../../devel/p5-Test-NoWarnings
+TOOL_DEPENDS+=	p5-Test-NoWarnings>=0.084:../../devel/p5-Test-NoWarnings
 
 USE_LANGUAGES=	c
 PERL5_PACKLIST=	auto/Math/Random/ISAAC/.packlist

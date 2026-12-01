@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.12 2023/07/04 12:24:52 wen Exp $
+
+BLAKE2s (Alien-Base-ModuleBuild-1.17.tar.gz) = 28b0f9e5dab1461226e1fe1f3f8e9d2c178c6bc50dffbace3c57a90d3a40a495
+SHA512 (Alien-Base-ModuleBuild-1.17.tar.gz) = 06c463ca6be60505805c49c44e91afca5e4e8835667b40f7536627b443621a7f30c7f75634b1dcaeb664f7f83c672cf7e324ef0e48673adbab122f4088b7727a
+Size (Alien-Base-ModuleBuild-1.17.tar.gz) = 67422 bytes

@@ -1,18 +1,22 @@
-# $NetBSD: options.mk,v 1.14 2015/08/28 07:47:08 wiz Exp $
+# $NetBSD: options.mk,v 1.27 2026/01/04 01:03:43 rillig Exp $
 
-PKG_OPTIONS_VAR=	PKG_OPTIONS.mc
+PKG_OPTIONS_VAR=		PKG_OPTIONS.mc
 PKG_OPTIONS_REQUIRED_GROUPS=	screen
 PKG_OPTIONS_GROUP.screen=	ncurses slang
-PKG_SUPPORTED_OPTIONS=	mc-charset x11
-PKG_SUGGESTED_OPTIONS=	mc-charset slang
+PKG_SUPPORTED_OPTIONS=		mc-charset x11 libssh2 nls
+PKG_SUGGESTED_OPTIONS=		mc-charset slang nls
+
+PKG_OPTIONS_LEGACY_OPTS+=	sftp:libssh2
 
 .include "../../mk/bsd.options.mk"
 
 ### The charset option enables input/display support for various 8-bit
 ### codepages, chooseable at runtime.
+PLIST_VARS+=		mc-charset
+PRINT_PLIST_AWK+=	/mc[.]charsets$$/ { $$0 = "$${PLIST.mc-charset}" $$00}
 .if !empty(PKG_OPTIONS:Mmc-charset)
 CONFIGURE_ARGS+=	--enable-charset
-PLIST_SRC+=		${PKGDIR}/PLIST.charset
+PLIST.mc-charset=	yes
 .include "../../converters/libiconv/buildlink3.mk"
 .else
 CONFIGURE_ARGS+=	--disable-charset
@@ -32,11 +36,30 @@ CONFIGURE_ARGS+=		--without-x
 ### SLang (the default), which is distributed with the Midnight Commander.
 .if !empty(PKG_OPTIONS:Mslang)
 CONFIGURE_ARGS+=	--with-screen=slang
-.include "../../devel/libslang2/buildlink3.mk"
+.include "../../devel/libslang/buildlink3.mk"
 .elif !empty(PKG_OPTIONS:Mncurses)
-USE_NCURSES=		yes
 CONFIGURE_ARGS+=	--with-screen=ncurses
 .include "../../devel/ncurses/buildlink3.mk"
 .else
 CONFIGURE_ARGS+=	--with-screen=mcslang
+.endif
+
+.if !empty(PKG_OPTIONS:Mlibssh2)
+CONFIGURE_ARGS+=	--enable-vfs-sftp
+.include "../../security/libssh2/buildlink3.mk"
+.else
+CONFIGURE_ARGS+=	--disable-vfs-sftp
+.endif
+
+PLIST_VARS+=	nls
+PRINT_PLIST_AWK+=	/man\/..\/man1\// { $$0 = "$${PLIST.nls}" $$00}
+PRINT_PLIST_AWK+=	/mc\/help\/mc.hlp[.].*$$/ { $$0 = "$${PLIST.nls}" $$00}
+PRINT_PLIST_AWK+=	/mc\/hints\/mc.hint[.].*$$/ { $$0 = "$${PLIST.nls}" $$00}
+.if !empty(PKG_OPTIONS:Mnls)
+CONFIGURE_ARGS+= --enable-nls
+PLIST.nls=	yes
+USE_TOOLS+=	msgfmt msgmerge xgettext
+.include "../../devel/gettext-lib/buildlink3.mk"
+.else
+CONFIGURE_ARGS+= --disable-nls
 .endif

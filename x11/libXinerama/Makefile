@@ -1,28 +1,25 @@
-# $NetBSD: Makefile,v 1.14 2016/02/26 11:27:15 jperkin Exp $
+# $NetBSD: Makefile,v 1.24 2026/02/08 06:54:46 wiz Exp $
 
-DISTNAME=	libXinerama-1.1.3
+DISTNAME=	libXinerama-1.1.6
+PKGREVISION=	1
 CATEGORIES=	x11
 MASTER_SITES=	${MASTER_SITE_XORG:=lib/}
-EXTRACT_SUFX=	.tar.bz2
+EXTRACT_SUFX=	.tar.xz
 
-MAINTAINER=	joerg@NetBSD.org
-HOMEPAGE=	http://xorg.freedesktop.org/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://xorg.freedesktop.org/
 COMMENT=	X PanoramiX extension library
 
-USE_LIBTOOL=	yes
-GNU_CONFIGURE=	yes
 USE_TOOLS+=	pkg-config
 
-CONFIGURE_ENV+=		LIB_MAN_SUFFIX=3
-PKGCONFIG_OVERRIDE+=	xinerama.pc.in
+PKGCONFIG_OVERRIDE+=	output/meson-private/xinerama.pc
 
-CONFIGURE_ARGS.NetBSD+=	--disable-malloc0returnsnull
+PKGCONFIG_OVERRIDE_STAGE=	post-configure
 
-.include "../../meta-pkgs/modular-xorg/hacks.mk"
-
+X11_LIB_NAME?=		libXinerama
+.include "../../meta-pkgs/modular-xorg/avoid-duplicate.mk"
+.include "../../devel/meson/build.mk"
 .include "../../x11/libX11/buildlink3.mk"
 .include "../../x11/libXext/buildlink3.mk"
-BUILDLINK_API_DEPENDS.xineramaproto+=	xineramaproto>=1.1.99.1
-.include "../../x11/xineramaproto/buildlink3.mk"
-
+.include "../../x11/xorgproto/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

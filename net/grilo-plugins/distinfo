@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/11/04 00:35:03 agc Exp $
+$NetBSD: distinfo,v 1.11 2024/07/22 20:51:42 adam Exp $
 
-SHA1 (grilo-plugins-0.2.9.tar.xz) = 4e16f3db4273ab8029642edb83de4abb08515205
-RMD160 (grilo-plugins-0.2.9.tar.xz) = 76338353548e4bdaa0c29e5eca873f0cc49cabca
-SHA512 (grilo-plugins-0.2.9.tar.xz) = 0fa558c5650ebbe963b6553b93efd03319c21c7b4d410a5186d3f5e25cd195fd2cd531b6142272d09ad4fcf996dd070be34d06910cfeb8484b5e9d7a8157669f
-Size (grilo-plugins-0.2.9.tar.xz) = 595308 bytes
+BLAKE2s (grilo-plugins-0.3.16.tar.xz) = 55f92a1503a7c854203bf789cc4f94fc505d8116271b3e7551c1880e38d22288
+SHA512 (grilo-plugins-0.3.16.tar.xz) = ce1f2786af24ebac98a1dac455f91fa7f63eefcf9029872a8ca1d631bf4fcf76f0578e68e00da20fbfe4c0aeac285ccf9a3e1a8301ffa623a45dbb0b75cb2a32
+Size (grilo-plugins-0.3.16.tar.xz) = 1843572 bytes

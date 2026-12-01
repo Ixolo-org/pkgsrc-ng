@@ -1,25 +1,27 @@
-# $NetBSD: Makefile,v 1.11 2016/06/08 19:24:58 wiz Exp $
+# $NetBSD: Makefile,v 1.26 2026/07/16 19:05:49 wiz Exp $
 
-DISTNAME=	Catalyst-Engine-PSGI-0.13
+DISTNAME=	Catalyst-Engine-PSGI-0.14
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	5
+PKGREVISION=	9
 CATEGORIES=	www perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Catalyst/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Catalyst-Engine-PSGI/
+HOMEPAGE=	https://metacpan.org/release/Catalyst-Engine-PSGI
 COMMENT=	Perl 5 PSGI engine for Catalyst
 LICENSE=	${PERL5_LICENSE}
 
-USE_LANGUAGES=	# empty
-PERL5_PACKLIST= auto/Catalyst/Engine/PSGI/.packlist
-
-
-BUILD_DEPENDS+=	p5-Test-TCP-[0-9]*:../../net/p5-Test-TCP
-BUILD_DEPENDS+=	p5-Test-Requires-[0-9]*:../../devel/p5-Test-Requires
-BUILD_DEPENDS+=	p5-Plack-[0-9]*:../../www/p5-Plack
 DEPENDS+=	p5-Catalyst-Action-RenderView-[0-9]*:../../www/p5-Catalyst-Action-RenderView
 DEPENDS+=	p5-Catalyst-Runtime>=5.80007:../../www/p5-Catalyst-Runtime
+DEPENDS+=	p5-Package-DeprecationManager-[0-9]*:../../devel/p5-Package-DeprecationManager
+
+TOOL_DEPENDS+=	p5-Test-TCP-[0-9]*:../../net/p5-Test-TCP
+TOOL_DEPENDS+=	p5-Test-Requires-[0-9]*:../../devel/p5-Test-Requires
+TOOL_DEPENDS+=	p5-Plack-[0-9]*:../../www/p5-Plack
+
+USE_LANGUAGES=		# empty
+PERL5_PACKLIST=		auto/Catalyst/Engine/PSGI/.packlist
+PERL5_MODULE_TYPE=	Module::Build::Tiny
 
 .include "../../lang/perl5/module.mk"
 .include "../../mk/bsd.pkg.mk"

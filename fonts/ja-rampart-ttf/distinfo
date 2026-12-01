@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2024/08/16 15:24:55 ryoon Exp $
+
+BLAKE2s (ja-rampart-ttf-20210623/RampartOne-Regular.ttf) = ce1d88316309fa167d5bf4aa9c5a6159a41a88e007732567e6569e7e6b4e83d3
+SHA512 (ja-rampart-ttf-20210623/RampartOne-Regular.ttf) = 5301b7147b49d0f53185496ec30475077fc0ad6a4be31c9930cd5cc6058541ae6ba6624f66252de0da8fbd8cd33e17cd487864e1dd40e1b0d619930e482cc047
+Size (ja-rampart-ttf-20210623/RampartOne-Regular.ttf) = 3722796 bytes

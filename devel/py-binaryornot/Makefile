@@ -1,22 +1,18 @@
-# $NetBSD: Makefile,v 1.3 2016/08/28 15:48:29 wiz Exp $
+# $NetBSD: Makefile,v 1.8 2026/03/12 05:33:28 adam Exp $
 
-DISTNAME=			binaryornot-0.4.0
-GITHUB_PROJECT=			binaryornot
-PKGNAME=			${PYPKGPREFIX}-${DISTNAME}
-CATEGORIES=			devel python
-MASTER_SITES=			${MASTER_SITE_GITHUB:=audreyr/}
-EXTRACT_SUFX=			.zip
+DISTNAME=	binaryornot-0.6.0
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
+CATEGORIES=	devel python
+MASTER_SITES=	${MASTER_SITE_PYPI:=b/binaryornot/}
 
-MAINTAINER=			gde@llew.me
-HOMEPAGE=			https://github.com/audreyr/binaryornot/
-COMMENT=			Guess whether a file is binary or text
-LICENSE=			modified-bsd
+MAINTAINER=	gde@llew.me
+HOMEPAGE=	https://github.com/audreyr/binaryornot
+COMMENT=	Guess whether a file is binary or text
+LICENSE=	modified-bsd
 
-USE_LANGUAGES=			#none
+TOOL_DEPENDS+=	${PYPKGPREFIX}-hatchling-[0-9]*:../../devel/py-hatchling
 
-DEPENDS+=			${PYPKGPREFIX}-chardet>=2.0.0:../../converters/py-chardet
+USE_LANGUAGES=	# none
 
-WRKSRC= ${WRKDIR}/${DISTNAME}
-
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

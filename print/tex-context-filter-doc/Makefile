@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.2 2016/07/18 17:07:19 wiz Exp $
+# $NetBSD: Makefile,v 1.10 2022/04/09 20:37:34 markd Exp $
 
 DISTNAME=	context-filter.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-2015
-TEXLIVE_REV=	36285
+PKGNAME=	tex-${DISTNAME:S/./-/}-2021.62070
+TEXLIVE_REV=	62070
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/context-filter
+HOMEPAGE=	https://ctan.org/pkg/context-filter
 COMMENT=	Documentation for tex-context-filter
 LICENSE=	2-clause-bsd
 

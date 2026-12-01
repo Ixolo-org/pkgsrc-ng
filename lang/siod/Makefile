@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.24 2016/02/25 14:42:57 jperkin Exp $
+# $NetBSD: Makefile,v 1.26 2021/11/18 14:12:48 nia Exp $
 
 DISTNAME=		siod
 PKGNAME=		siod-3.0
@@ -8,7 +8,7 @@ MASTER_SITES=		# ftp://ftp.std.com/pub/gjc/
 EXTRACT_SUFX=		.tgz
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://people.delphi.com/gjc/siod.html
+#HOMEPAGE=		http://people.delphi.com/gjc/siod.html
 COMMENT=		Small-footprint implementation of the Scheme programming language
 
 CONFLICTS=		siag-[0-9]*
@@ -18,6 +18,10 @@ MAKE_FILE=		makefile
 MAKE_JOBS_SAFE=		no
 BUILD_TARGET=		${OPSYS:S/Linux/linux/}
 MAKE_ENV+=		CC=${CC:Q}
+
+MKPIE_SUPPORTED=	no
+RELRO_SUPPORTED=	no
+
 CPPFLAGS+=		-Dunix=1
 
 # XXX: cannot check as WRKSRC == WRKDIR so paths are stripped

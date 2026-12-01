@@ -1,4 +1,4 @@
-@comment $NetBSD: PLIST,v 1.10 2016/01/10 19:31:46 markd Exp $
+@comment $NetBSD: PLIST,v 1.13 2024/03/04 22:32:29 wiz Exp $
 bin/lancelot
 include/KDE/Lancelot/ActionListModel
 include/KDE/Lancelot/ActionListView
@@ -99,11 +99,9 @@ lib/kde4/kcm_krunner_audioplayercontrol.so
 lib/kde4/kcm_krunner_charrunner.so
 lib/kde4/kcm_krunner_dictionary.so
 lib/kde4/kcm_krunner_spellcheck.so
-lib/kde4/kcm_plasma_runner_events.so
 lib/kde4/krunner_audioplayercontrol.so
 lib/kde4/krunner_browserhistory.so
 lib/kde4/krunner_charrunner.so
-lib/kde4/krunner_contacts.so
 lib/kde4/krunner_converter.so
 lib/kde4/krunner_dictionary.so
 lib/kde4/krunner_katesessions.so
@@ -149,7 +147,6 @@ lib/kde4/plasma_applet_paste.so
 lib/kde4/plasma_applet_pastebin.so
 lib/kde4/plasma_applet_plasmaboard.so
 lib/kde4/plasma_applet_previewer.so
-lib/kde4/plasma_applet_qalculate.so
 lib/kde4/plasma_applet_rssnow.so
 lib/kde4/plasma_applet_rtm.so
 lib/kde4/plasma_applet_showdashboard.so
@@ -181,9 +178,7 @@ lib/kde4/plasma_potd_natgeoprovider.so
 lib/kde4/plasma_potd_oseiprovider.so
 lib/kde4/plasma_potd_wcpotdprovider.so
 lib/kde4/plasma_runner_datetime.so
-lib/kde4/plasma_runner_events.so
 lib/kde4/plasma_wallpaper_mandelbrot.so
-lib/kde4/plasma_wallpaper_marble.so
 lib/kde4/plasma_wallpaper_pattern.so
 lib/kde4/plasma_wallpaper_potd.so
 lib/kde4/plasma_wallpaper_qml.so
@@ -218,7 +213,6 @@ share/icons/hicolor/128x128/apps/lifegame.png
 share/icons/hicolor/128x128/apps/luna.png
 share/icons/hicolor/128x128/apps/plasmaapplet-shelf.png
 share/icons/hicolor/128x128/apps/previewer.png
-share/icons/hicolor/128x128/apps/qalculate-applet.png
 share/icons/hicolor/16x16/actions/krunner_youtube.png
 share/icons/hicolor/16x16/apps/bball.png
 share/icons/hicolor/16x16/apps/eyes.png
@@ -254,7 +248,6 @@ share/icons/hicolor/48x48/apps/lifegame.png
 share/icons/hicolor/48x48/apps/luna.png
 share/icons/hicolor/48x48/apps/plasmaapplet-shelf.png
 share/icons/hicolor/48x48/apps/previewer.png
-share/icons/hicolor/48x48/apps/qalculate-applet.png
 share/icons/hicolor/64x64/actions/krunner_youtube.png
 share/icons/hicolor/64x64/apps/bball.png
 share/icons/hicolor/64x64/apps/eyes.png
@@ -545,7 +538,6 @@ share/kde4/services/plasma-applet-opendesktop.desktop
 share/kde4/services/plasma-applet-paste.desktop
 share/kde4/services/plasma-applet-pastebin.desktop
 share/kde4/services/plasma-applet-previewer.desktop
-share/kde4/services/plasma-applet-qalculate.desktop
 share/kde4/services/plasma-applet-rememberthemilk.desktop
 share/kde4/services/plasma-applet-rssnow.desktop
 share/kde4/services/plasma-applet-showdashboard.desktop
@@ -579,13 +571,10 @@ share/kde4/services/plasma-notes-default.desktop
 share/kde4/services/plasma-packagestructure-comic.desktop
 share/kde4/services/plasma-runner-audioplayercontrol.desktop
 share/kde4/services/plasma-runner-audioplayercontrol_config.desktop
-share/kde4/services/plasma-runner-contacts.desktop
 share/kde4/services/plasma-runner-converter.desktop
 share/kde4/services/plasma-runner-datetime.desktop
 share/kde4/services/plasma-runner-dictionary.desktop
 share/kde4/services/plasma-runner-dictionary_config.desktop
-share/kde4/services/plasma-runner-events.desktop
-share/kde4/services/plasma-runner-events_config.desktop
 share/kde4/services/plasma-runner-kopete.desktop
 share/kde4/services/plasma-runner-spellchecker.desktop
 share/kde4/services/plasma-runner-spellchecker_config.desktop
@@ -595,7 +584,6 @@ share/kde4/services/plasma-runner-wikipedia.desktop
 share/kde4/services/plasma-runner-wikitravel.desktop
 share/kde4/services/plasma-runner-youtube.desktop
 share/kde4/services/plasma-wallpaper-mandelbrot.desktop
-share/kde4/services/plasma-wallpaper-marble.desktop
 share/kde4/services/plasma-wallpaper-pattern.desktop
 share/kde4/services/plasma-wallpaper-potd.desktop
 share/kde4/services/plasma-wallpaper-qml.desktop

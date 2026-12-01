@@ -1,11 +1,12 @@
-@comment $NetBSD: PLIST,v 1.1 2016/08/02 09:08:09 wiz Exp $
-${PYSITELIB}/${EGG_FILE}
+@comment $NetBSD: PLIST,v 1.8 2025/04/12 07:43:07 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE.md
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
 ${PYSITELIB}/ansi/__init__.py
 ${PYSITELIB}/ansi/__init__.pyc
 ${PYSITELIB}/ansi/__init__.pyo
-${PYSITELIB}/ansi/_compat.py
-${PYSITELIB}/ansi/_compat.pyc
-${PYSITELIB}/ansi/_compat.pyo
 ${PYSITELIB}/ansi/color.py
 ${PYSITELIB}/ansi/color.pyc
 ${PYSITELIB}/ansi/color.pyo
@@ -30,6 +31,13 @@ ${PYSITELIB}/ansi/colour/rgb.pyo
 ${PYSITELIB}/ansi/cursor.py
 ${PYSITELIB}/ansi/cursor.pyc
 ${PYSITELIB}/ansi/cursor.pyo
+${PYSITELIB}/ansi/iterm.py
+${PYSITELIB}/ansi/iterm.pyc
+${PYSITELIB}/ansi/iterm.pyo
+${PYSITELIB}/ansi/osc.py
+${PYSITELIB}/ansi/osc.pyc
+${PYSITELIB}/ansi/osc.pyo
+${PYSITELIB}/ansi/py.typed
 ${PYSITELIB}/ansi/sequence.py
 ${PYSITELIB}/ansi/sequence.pyc
 ${PYSITELIB}/ansi/sequence.pyo

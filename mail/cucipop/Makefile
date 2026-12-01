@@ -1,14 +1,12 @@
-# $NetBSD: Makefile,v 1.36 2012/10/08 12:19:07 asau Exp $
-#
+# $NetBSD: Makefile,v 1.39 2026/08/03 13:12:28 wiz Exp $
 
 DISTNAME=	cucipop-1.31
 PKGREVISION=	3
 CATEGORIES=	mail
 MASTER_SITES=	ftp://ftp.informatik.rwth-aachen.de/pub/packages/cucipop/
 
-PATCH_SITES=	ftp://ftp.kame.net/pub/kame/misc/
-PATCHFILES=	cucipop-1.31-v6-20010223.diff.gz
-PATCH_DIST_STRIP=	-p1
+PATCH_SITES=		ftp://ftp.kame.net/pub/kame/misc/
+PATCHFILES=		cucipop-1.31-v6-20010223.diff.gz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 COMMENT=	The Cubic Circle POP3 mail server
@@ -39,9 +37,7 @@ PKG_SUGGESTED_OPTIONS=	inet6
 .include "../../mk/bsd.prefs.mk"
 .include "../../mk/bsd.options.mk"
 
-.if ${OPSYS} != "MirBSD"
 LIBS+=		-lcrypt
-.endif
 
 .if !empty(PKG_OPTIONS:Mdb)
 BDB_ACCEPTED=	db2

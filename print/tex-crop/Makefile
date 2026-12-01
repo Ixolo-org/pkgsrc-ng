@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.2 2015/04/28 20:08:34 markd Exp $
+# $NetBSD: Makefile,v 1.5 2021/02/13 10:33:30 markd Exp $
 
 DISTNAME=	crop
-PKGNAME=	tex-${DISTNAME}-1.5
-TEXLIVE_REV=	15878
+PKGNAME=	tex-${DISTNAME}-1.10.2
+TEXLIVE_REV=	55424
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://ctan.org/pkg/crop
 COMMENT=	Support for cropmarks
 LICENSE=	lppl-1.3c
 
-CONFLICTS+=	teTeX-texmf<=3.0nb43
 DEPENDS+=	tex-graphics-[0-9]*:../../print/tex-graphics
 
 .include "../../print/texlive/package.mk"

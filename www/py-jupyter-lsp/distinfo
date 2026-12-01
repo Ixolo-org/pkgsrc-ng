@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.8 2026/05/05 08:25:56 adam Exp $
+
+BLAKE2s (jupyter_lsp-2.3.1.tar.gz) = 4efadbf1f07d33cd15999d59bfc1691529b708934ce76f12d3f654d820a39010
+SHA512 (jupyter_lsp-2.3.1.tar.gz) = f7d13fdf4cbcec048b2a7fbf865994af6789f406cb7d9388999f42c873c144a663626d6cfe53b3bb4138e58abef724198719f69ea92a4284b22890fad3cc13e2
+Size (jupyter_lsp-2.3.1.tar.gz) = 55677 bytes

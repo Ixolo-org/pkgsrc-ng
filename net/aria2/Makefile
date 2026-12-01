@@ -1,45 +1,42 @@
-# $NetBSD: Makefile,v 1.63 2016/09/19 13:04:24 wiz Exp $
+# $NetBSD: Makefile,v 1.108 2026/05/14 16:41:41 ryoon Exp $
 
-DISTNAME=	aria2-1.19.2
+DISTNAME=	aria2-1.37.0
 PKGREVISION=	3
 CATEGORIES=	net
-MASTER_SITES=	${MASTER_SITE_GITHUB:=tatsuhiro-t/}
+MASTER_SITES=	${MASTER_SITE_GITHUB:=aria2/}
+GITHUB_RELEASE=	release-${PKGVERSION_NOREV}
 EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://aria2.sourceforge.net/
+HOMEPAGE=	https://aria2.github.io/
 COMMENT=	Multi-threaded, multi-protocol, flexible download accelerator
 LICENSE=	gnu-gpl-v2
 
-GITHUB_RELEASE=	release-${PKGVERSION_NOREV}
-
-# Minimum requirement is 4.6.4
-GCC_REQD+=	4.6
+# Minimum requirement is 4.8.3
+GCC_REQD+=	4.8
 
 USE_LANGUAGES=		c c++
 USE_LIBTOOL=		yes
 USE_PKGLOCALEDIR=	yes
 USE_TOOLS+=		bison msgfmt msgmerge xgettext
 GNU_CONFIGURE=		yes
+GNU_CONFIGURE_STRICT=	no # has sub-configures
 CONFIGURE_ARGS+=	--enable-bittorrent
 CONFIGURE_ARGS+=	--enable-metalink
-CONFIGURE_ARGS+=	--with-included-gettext=no
 CONFIGURE_ARGS+=	--with-libexpat
 CONFIGURE_ARGS+=	--without-libxml2
 CONFIGURE_ARGS.SunOS+=	--disable-epoll
+CONFIGURE_ENV.SunOS+=	ac_cv_func_getaddrinfo=yes
 
-GCC_REQD+=		3.4
 TEST_TARGET=		check
 USE_FEATURES=		getopt_long snprintf
 
 .include "../../mk/compiler.mk"
 
-.if !empty(PKGSRC_RUN_TEST:M[Yy][Ee][Ss])
+.if ${PKGSRC_RUN_TEST:U:tl} == yes
 BUILDLINK_DEPMETHOD.cppunit=	build
 BUILDLINK_API_DEPENDS.cppunit+=	cppunit>=1.10.2
 .  include "../../devel/cppunit/buildlink3.mk"
-.else
-CONFIGURE_ARGS+=	--disable-xmltest
 .endif
 
 .include "options.mk"

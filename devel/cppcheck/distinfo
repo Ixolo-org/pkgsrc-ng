@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.13 2016/09/19 11:05:53 wiz Exp $
+$NetBSD: distinfo,v 1.20 2022/08/22 07:53:17 markd Exp $
 
-SHA1 (cppcheck-1.75.tar.bz2) = d15523edd24dbf7a26024779526ff825237552d6
-RMD160 (cppcheck-1.75.tar.bz2) = f8133b13d8c24af6137044b163db03899b3ee6ee
-SHA512 (cppcheck-1.75.tar.bz2) = 74116a7a2cd1c8c9a06c81f3f4de3de281f24ee30692729de5506dc7572ed694e55c32d1ad72196a9b95005e9f8d749bd82655323f8ff56051997c2ffc4ed57f
-Size (cppcheck-1.75.tar.bz2) = 1152511 bytes
+BLAKE2s (cppcheck-2.8.tar.bz2) = a7fa707fb8e8fe821a4ba0a7c79fe4964a9e06d57847ae4e041ea123c0eff1f3
+SHA512 (cppcheck-2.8.tar.bz2) = 19e43e31aa41a5adfcb26d3b3fc13258ea2302611bee6e955ac0838b3dbbb4e9306719c64e66139349d4d36a24b15de37387d6422b66c7f303a5c64b0a1a6d0c
+Size (cppcheck-2.8.tar.bz2) = 3179330 bytes

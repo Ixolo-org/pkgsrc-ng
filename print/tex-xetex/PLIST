@@ -1,9 +1,10 @@
-@comment $NetBSD: PLIST,v 1.2 2011/12/14 20:27:10 minskim Exp $
+@comment $NetBSD: PLIST,v 1.4 2022/04/16 00:38:00 markd Exp $
 bin/xelatex
+bin/xelatex-unsafe
+bin/xetex-unsafe
 share/texmf-dist/fonts/misc/xetex/fontmapping/base/qx-unicode.map
 share/texmf-dist/fonts/misc/xetex/fontmapping/base/qx-unicode.tec
 share/texmf-dist/fonts/misc/xetex/fontmapping/base/tex-text.map
 share/texmf-dist/fonts/misc/xetex/fontmapping/base/tex-text.tec
-share/texmf-dist/scripts/xetex/perl/lib/PDF/Reuse.pm
-share/texmf-dist/scripts/xetex/perl/lib/PDF/Reuse/Util.pm
-share/texmf-dist/scripts/xetex/perl/xdv2pdf_mergemarks
+share/texmf-dist/scripts/texlive-extra/xelatex-unsafe.sh
+share/texmf-dist/scripts/texlive-extra/xetex-unsafe.sh

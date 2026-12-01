@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.36 2015/03/15 15:08:30 tnn Exp $
-#
+# $NetBSD: Makefile,v 1.44 2025/08/30 22:44:45 wiz Exp $
 
 DISTNAME=		xisp-2.7p4
-PKGREVISION=		3
+PKGREVISION=		8
 CATEGORIES=		comms x11
-MASTER_SITES=		http://xisp.hellug.gr/release/ \
-			${MASTER_SITE_SUNSITE:=system/network/serial/}
+MASTER_SITES=		https://xisp.hellug.gr/release/
+MASTER_SITES+=		${MASTER_SITE_SUNSITE:=system/network/serial/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://xisp.hellug.gr/
+HOMEPAGE=		https://xisp.hellug.gr/
 COMMENT=		User-friendly X11 interface to pppd/chat
 
 BUILD_DEFS+=		VARBASE

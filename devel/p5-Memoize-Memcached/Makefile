@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.10 2016/06/08 19:23:09 wiz Exp $
+# $NetBSD: Makefile,v 1.21 2026/07/16 19:02:46 wiz Exp $
 
 DISTNAME=	Memoize-Memcached-0.04
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	2
+PKGREVISION=	12
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Memoize/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist//Memoize-Memcached/
+HOMEPAGE=	https://metacpan.org/release/Memoize-Memcached
 COMMENT=	Use a memcached cache to memoize functions
 LICENSE=	${PERL5_LICENSE}
 

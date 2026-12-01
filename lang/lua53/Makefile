@@ -1,15 +1,19 @@
-# $NetBSD: Makefile,v 1.2 2015/12/05 22:50:26 alnsn Exp $
+# $NetBSD: Makefile,v 1.8 2025/05/18 09:16:32 zafer Exp $
 
 DISTNAME=	lua-${LUA_VERSION}
 PKGNAME=	lua53-${LUA_VERSION}
-CATEGORIES=	lang
-MASTER_SITES=	http://www.lua.org/ftp/ \
-		http://www.tecgraf.puc-rio.br/lua/ftp/
+CATEGORIES=	lang lua
+MASTER_SITES=	https://www.lua.org/ftp/
+MASTER_SITES+=	https://www.tecgraf.puc-rio.br/lua/ftp/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.lua.org/
-COMMENT=	Powerful light-weight language for extending applications
+HOMEPAGE=	https://www.lua.org/
+COMMENT=	Lightweight, embeddable scripting language (v5.3)
 LICENSE=	mit
+
+# Note that there is no builtin.mk for lua on purpose, roughly because
+# installing extension modules from pkgsrc would not work well with
+# base system lua.
 
 .include "../../lang/lua53/version.mk"
 
@@ -20,8 +24,9 @@ CONFLICTS+=	lua-[0-9]*
 USE_LANGUAGES=	c99
 USE_LIBTOOL=	yes
 USE_TOOLS+=	gmake
-MAKE_ENV+=	DLLIB=${BUILDLINK_LDADD.dl:Q}
-MAKE_ENV+=	INSTALL_DATA=${INSTALL_DATA:Q}
+MAKE_FLAGS+=	DLLIB=${BUILDLINK_LDADD.dl:Q}
+MAKE_FLAGS+=	INSTALL_EXEC=${INSTALL_PROGRAM:Q}
+MAKE_FLAGS+=	INSTALL_DATA=${INSTALL_DATA:Q}
 CFLAGS+=	-DLUA_ROOT=\"${PREFIX}/\"
 
 # Address pkg/47587 lua not linked to pthread causes issues with modules

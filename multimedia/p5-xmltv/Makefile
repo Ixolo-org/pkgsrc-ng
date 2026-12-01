@@ -1,8 +1,8 @@
-# $NetBSD: Makefile,v 1.38 2016/06/08 19:24:07 wiz Exp $
+# $NetBSD: Makefile,v 1.51 2026/07/16 19:04:21 wiz Exp $
 
-DISTNAME=	xmltv-0.5.56
+DISTNAME=	xmltv-0.5.69
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	10
+PKGREVISION=	11
 CATEGORIES=	multimedia perl5
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=xmltv/}
 EXTRACT_SUFX=	.tar.bz2
@@ -54,6 +54,7 @@ DEPENDS+=	p5-Unicode-UTF8simple-[0-9]*:../../converters/p5-Unicode-UTF8simple
 # needed by is grabbers
 DEPENDS+=	p5-XML-LibXSLT-[0-9]*:../../textproc/p5-XML-LibXSLT
 DEPENDS+=	p5-XML-DOM-[0-9]*:../../textproc/p5-XML-DOM
+DEPENDS+=	p5-XML-TreePP-[0-9]*:../../textproc/p5-XML-TreePP
 # Tk::TableMatrix missing for tv_check (report exceptions & changes in schedule)
 
 PERL5_PACKLIST=	auto/XMLTV/.packlist

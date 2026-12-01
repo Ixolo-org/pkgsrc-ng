@@ -1,18 +1,18 @@
-# $NetBSD: Makefile,v 1.100 2016/08/03 10:22:32 adam Exp $
+# $NetBSD: Makefile,v 1.137 2026/09/02 19:01:02 wiz Exp $
 
-DISTNAME=	TiMidity++-2.14.0
+DISTNAME=	TiMidity++-2.15.0
 PKGNAME=	${DISTNAME:S/TiMidity++/timidity/}
 PKGREVISION=	17
 CATEGORIES=	audio
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=timidity/}
-EXTRACT_SUFX=	.tar.bz2
+EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://timidity.sourceforge.net/
+HOMEPAGE=	https://timidity.sourceforge.net/
 COMMENT=	MIDI to WAV renderer and player
 LICENSE=	gnu-gpl-v2
 
-CONFLICTS=		kdemultimedia-2.*{,nb*}
+CONFLICTS=		kdemultimedia-2.*
 
 GNU_CONFIGURE=		yes
 CONFIGURE_ARGS+=	--enable-vt100
@@ -25,13 +25,18 @@ CONFIGURE_ARGS+=	--with-default-path=${PKG_SYSCONFDIR}
 CONFIGURE_ARGS+=	--enable-audio=${TIMIDITY_NATIVE_AUDIO},ao,vorbis,flac,speex
 CONFIGURE_ARGS+=	--enable-network
 
+# Uses "old-style function definitions".
+FORCE_C_STD=		gnu89
+
+FAKE_NCURSES=		yes
+
 .include "../../mk/bsd.prefs.mk"
 
 CONFIGURE_ARGS.Linux+=	--enable-alsaseq
 
 SUBST_CLASSES+=		confdir
 SUBST_MESSAGE.confdir=	Configuring to use PKG_SYSCONFDIR.
-SUBST_STAGE.confdir=	post-patch
+SUBST_STAGE.confdir=	pre-configure
 SUBST_FILES.confdir=	doc/C/timidity.cfg.5 doc/ja_JP.eucJP/timidity.cfg.5
 SUBST_SED.confdir=	-e 's,/usr/local/share/timidity,${PKG_SYSCONFDIR},g'
 
@@ -47,8 +52,8 @@ TIMIDITY_NATIVE_AUDIO=	alsa,oss
 TIMIDITY_NATIVE_AUDIO=	darwin
 .endif
 
-EGDIR=${PREFIX}/share/examples/timidity
-CONF_FILES=${EGDIR}/timidity.cfg ${PKG_SYSCONFDIR}/timidity.cfg
+EGDIR=		${PREFIX}/share/examples/timidity
+CONF_FILES=	${EGDIR}/timidity.cfg ${PKG_SYSCONFDIR}/timidity.cfg
 
 pre-configure:
 	${SED} "s|@PREFIX@|${PREFIX}|" < ${FILESDIR}/timidity.cfg > \
@@ -64,9 +69,9 @@ post-install:
 .include "../../audio/libao/buildlink3.mk"
 .include "../../audio/libvorbis/buildlink3.mk"
 .include "../../audio/speex/buildlink3.mk"
-.include "../../devel/ncurses/buildlink3.mk"
 .if ${OPSYS} == "Linux"
 .  include "../../audio/alsa-lib/buildlink3.mk"
 .endif
 
+.include "../../mk/curses.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

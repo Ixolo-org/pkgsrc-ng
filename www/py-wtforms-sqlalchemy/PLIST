@@ -1,0 +1,14 @@
+@comment $NetBSD: PLIST,v 1.3 2025/02/07 09:48:20 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE.txt
+${PYSITELIB}/wtforms_sqlalchemy/__init__.py
+${PYSITELIB}/wtforms_sqlalchemy/__init__.pyc
+${PYSITELIB}/wtforms_sqlalchemy/__init__.pyo
+${PYSITELIB}/wtforms_sqlalchemy/fields.py
+${PYSITELIB}/wtforms_sqlalchemy/fields.pyc
+${PYSITELIB}/wtforms_sqlalchemy/fields.pyo
+${PYSITELIB}/wtforms_sqlalchemy/orm.py
+${PYSITELIB}/wtforms_sqlalchemy/orm.pyc
+${PYSITELIB}/wtforms_sqlalchemy/orm.pyo

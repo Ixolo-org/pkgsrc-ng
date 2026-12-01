@@ -1,8 +1,7 @@
-$NetBSD: distinfo,v 1.14 2016/06/18 09:06:11 mef Exp $
+$NetBSD: distinfo,v 1.21 2026/02/14 18:27:35 adam Exp $
 
-SHA1 (cfitsio3390.tar.gz) = 818ee00793ae27dfc75752c2415d0a7230ad5066
-RMD160 (cfitsio3390.tar.gz) = 515146dd69dfacc0a41f5d2727332c81b9fa501b
-SHA512 (cfitsio3390.tar.gz) = 9e72fe58e1b2e45dfad23c5a60f9056a4e958b3b567751c5284d5d89992f0a2721aa44ede8655f0e1595eaea9d6ba4644b001c54274764f9d05f890d471e4534
-Size (cfitsio3390.tar.gz) = 4755390 bytes
-SHA1 (patch-aa) = cacbc44cd442096d094faef79a2bb47980df8543
-SHA1 (patch-ad) = 761aedc2ae885c119ac2726ba89aaa7c193a8834
+BLAKE2s (cfitsio-4.6.3.tar.gz) = 2b046fe4912e486ec565a14987d1718f441e9b3fbed1f69c193aa12ec13f1a01
+SHA512 (cfitsio-4.6.3.tar.gz) = e6bbfa2dcb8c54a1d1eed663c6443ea9ffe6b49ae8876ce64347446cae1c64c53060d5088711feaa08d3d20bdb9861f7d85b8d899cd0b78e59037272c62a1dd9
+Size (cfitsio-4.6.3.tar.gz) = 4661924 bytes
+SHA1 (patch-Makefile.in) = eebc6d7f99a8ebecf73241318803aa9635f2c814
+SHA1 (patch-cfortran.h) = 761aedc2ae885c119ac2726ba89aaa7c193a8834

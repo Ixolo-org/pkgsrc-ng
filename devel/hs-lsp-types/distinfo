@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2025/01/31 08:43:46 pho Exp $
+
+BLAKE2s (lsp-types-2.3.0.1.tar.gz) = 9bf94bf0ebca8df4d89799983fb6502159f8f3c741aa5a583597aa5b8707609e
+SHA512 (lsp-types-2.3.0.1.tar.gz) = 2f88d6f1e8548869f6793bd9f23ca7748537046543c1bee6b74696828604b91b9c5f045a09c64e4b030100890c276cfb0289c8eda3e3e3677f0fe7b5e2284d18
+Size (lsp-types-2.3.0.1.tar.gz) = 239640 bytes

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.9 2015/11/04 17:41:19 agc Exp $
+$NetBSD: distinfo,v 1.18 2024/12/27 09:02:13 wiz Exp $
 
-SHA1 (six-1.10.0.tar.gz) = 30d480d2e352e8e4c2aae042cf1bf33368ff0920
-RMD160 (six-1.10.0.tar.gz) = 9c5e84a8d2640fc98b33f62896a4f9a3f64167ee
-SHA512 (six-1.10.0.tar.gz) = 9a53b7bc8f7e8b358c930eaecf91cc5639176a699830153f586780c3e6d637f1bd31349a69c383574f99da19cb3a36524e7733a318f3572b27aefb69c6409c2e
-Size (six-1.10.0.tar.gz) = 29630 bytes
+BLAKE2s (six-1.17.0.tar.gz) = ca531eaa7f9a741e4ca10f9282a6ed6e4aeba7119c15821b5e85513f92f6c74c
+SHA512 (six-1.17.0.tar.gz) = fcfa58b03877ac3ac00a4f85b5fea4fecb2a010244451aa95013637a0aa21529f3dcfe25c0a07c72da46da1fa12bc0c16b6c641c40c6ab2133e5b5cbb5a71e4b
+Size (six-1.17.0.tar.gz) = 34031 bytes

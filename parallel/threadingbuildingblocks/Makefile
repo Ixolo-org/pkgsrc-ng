@@ -1,37 +1,40 @@
-# $NetBSD: Makefile,v 1.4 2013/10/20 17:58:05 joerg Exp $
+# $NetBSD: Makefile,v 1.22 2026/07/23 12:28:40 prlw1 Exp $
 
-DISTNAME=	tbb30_20110325oss_src
-PKGNAME=	threadingbuildingblocks-3.0.6 # for "3.0 update 6"
+DISTNAME=	oneTBB-2023.1.0
+PKGNAME=	${DISTNAME:S/oneTBB-/threadingbuildingblocks-/}
 CATEGORIES=	parallel
-MASTER_SITES=	http://threadingbuildingblocks.org/uploads/76/168/3.0%20update%206/
-EXTRACT_SUFX=	.tgz
+MASTER_SITES=	${MASTER_SITE_GITHUB:=uxlfoundation/}
+GITHUB_PROJECT=	oneTBB
+GITHUB_TAG=	v${PKGVERSION_NOREV}
 
 MAINTAINER=	asau@inbox.ru
-HOMEPAGE=	http://www.threadingbuildingblocks.org/
+HOMEPAGE=	https://uxlfoundation.github.io/oneTBB/
 COMMENT=	Threading Buildling Blocks
+LICENSE=	apache-2.0
 
-WRKSRC=		$(WRKDIR)/$(DISTNAME:_src=) #tbb30_20101215oss
+USE_LANGUAGES=		c c++
+USE_CXX_FEATURES=	c++11
 
-USE_LANGUAGES=	c c++
-USE_TOOLS=	gmake pax
-MAKE_FLAGS=	tbb_build_prefix=build # use fixed path
-BUILD_TARGET=	default
-TEST_TARGET=	test
+# Use one build directory across platforms.
+CMAKE_CONFIGURE_ARGS+=	-DTBB_OUTPUT_DIR_BASE=pkgsrc
+CMAKE_CONFIGURE_ARGS+=	-DTBB_STRICT=OFF
 
-pre-configure:
-	cd $(WRKSRC)/build/ && cp FreeBSD.gcc.inc NetBSD.gcc.inc && cp FreeBSD.inc NetBSD.inc
+BUILDLINK_TRANSFORM.SunOS+=	rm:-Wl,--version-script=${WRKSRC}/src/tbb/def/lin64-tbb.def
+BUILDLINK_TRANSFORM.SunOS+=	rm:-Wl,--version-script=${WRKSRC}/src/tbbmalloc/def/lin64-tbbmalloc.def
+BUILDLINK_TRANSFORM.SunOS+=	rm:-Wl,--version-script=${WRKSRC}/src/tbbmalloc_proxy/def/lin64-proxy.def
 
-INSTALLATION_DIRS=	include lib share/doc/$(PKGBASE)
+.include "../../mk/bsd.prefs.mk"
 
-do-install:
-	$(INSTALL_LIB) $(WRKSRC)/build/build_release/libtbb.so $(DESTDIR)$(PREFIX)/lib/
-	$(INSTALL_LIB) $(WRKSRC)/build/build_release/libtbbmalloc.so $(DESTDIR)$(PREFIX)/lib/
-	$(INSTALL_LIB) $(WRKSRC)/build/build_debug/libtbb_debug.so $(DESTDIR)$(PREFIX)/lib/
-	$(INSTALL_LIB) $(WRKSRC)/build/build_debug/libtbbmalloc_debug.so $(DESTDIR)$(PREFIX)/lib/
-	(cd $(WRKSRC)/include && pax -rw tbb $(DESTDIR)$(PREFIX)/include/)
-# documentation:
-#	(cd $(WRKSRC)/doc/html && pax -rw . $(DESTDIR)$(PREFIX)/share/doc/html/$(PKGBASE)/)
-#	$(INSTALL_DATA) $(WRKSRC)/doc/Release_Notes.txt $(DESTDIR)$(PREFIX)/share/doc/$(PKGBASE)/
+PLIST_VARS+=	lp32 lp64
+.if !empty(LP32PLATFORMS:@.PLAT.@${MACHINE_PLATFORM:M${.PLAT.}}@)
+PLIST.lp32=	yes
+.else
+PLIST.lp64=	yes
+.endif
 
+.include "options.mk"
+.include "../../devel/cmake/build.mk"
+.include "../../parallel/hwloc/buildlink3.mk"
+.include "../../mk/atomic64.mk"
 .include "../../mk/pthread.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

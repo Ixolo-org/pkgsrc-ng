@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.10 2026/02/16 18:14:40 adam Exp $
+
+BLAKE2s (zope_deferredimport-6.1.1.tar.gz) = a66e9ab8cb60d3ce3ab5a036eeb8045705314fe6571339ae46b859551081bb01
+SHA512 (zope_deferredimport-6.1.1.tar.gz) = a9b8d27d12e588e469653cf24977b34d044ca0edbab47648489be63b07cbb5c81ab985a801b46e105a98de44c1a6479e95f1edd8e6de9725484e03f34391175b
+Size (zope_deferredimport-6.1.1.tar.gz) = 20833 bytes

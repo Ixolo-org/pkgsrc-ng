@@ -1,6 +1,6 @@
-$NetBSD: distinfo,v 1.4 2015/11/04 01:32:26 agc Exp $
+$NetBSD: distinfo,v 1.9 2021/10/26 11:20:00 nia Exp $
 
-SHA1 (pflogsumm-1.1.0.tar.gz) = 8e4efaf192573bb14b64ffdc34b3548020a4a218
-RMD160 (pflogsumm-1.1.0.tar.gz) = ab4af22a3bb993ca3b8e3d1b58052f4e69ae890c
-SHA512 (pflogsumm-1.1.0.tar.gz) = 323cfce1195bc7a2410c3a846deaf1ba38d09acec72a9f6d333a6cb65c3b787c706c044fc4cfbc35150e071485483aac159719fdb4b536b186e2bf646c09f1ef
-Size (pflogsumm-1.1.0.tar.gz) = 43588 bytes
+BLAKE2s (pflogsumm-1.1.5.tar.gz) = e9e065e48989e4e742aaf110b4c04b83a2c7703d1c9f93d1cdd1fa18381321d8
+SHA512 (pflogsumm-1.1.5.tar.gz) = 994d660692dfea38a1dd9866d15f15035657e85131c1f5a2cd82baa5bd4ad987a00939cb5233f316d2090014c52ae68ef20db0c893f8634969484e0e74678f4d
+Size (pflogsumm-1.1.5.tar.gz) = 47130 bytes
+SHA1 (patch-pflogsumm.pl) = 7ba5a9d347d5b6ed0579c0226d6241d905b928a1

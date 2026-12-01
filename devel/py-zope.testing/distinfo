@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.11 2026/07/03 12:08:37 adam Exp $
+
+BLAKE2s (zope_testing-6.2.tar.gz) = c44d782bc48f5d86f58a554fa0dcd257a5075f234874cf80a0413ab392bb0a7a
+SHA512 (zope_testing-6.2.tar.gz) = a42beacb21452d04a9aed5f368341272fb759302e871dc0c117d1051429cf3e7c0a38dfbc0249fdd10b3840fd7dca1c70d76efbf34d4969126f21cc33fa13fa0
+Size (zope_testing-6.2.tar.gz) = 48303 bytes

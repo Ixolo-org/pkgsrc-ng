@@ -1,12 +1,11 @@
-# $NetBSD: Makefile,v 1.12 2012/10/08 12:19:14 asau Exp $
-#
+# $NetBSD: Makefile,v 1.14 2021/04/24 20:05:21 wiz Exp $
 
 DISTNAME=	incm-0.5
 CATEGORIES=	mail
-MASTER_SITES=	ftp://ftp.mew.org/pub/Mew/release/
+#MASTER_SITES=	ftp://ftp.mew.org/pub/Mew/release/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.mew.org/
+HOMEPAGE=	https://www.mew.org/
 COMMENT=	Tool to get mail from mbox file or maildir
 
 CONFLICTS=	mew-[0-9]*

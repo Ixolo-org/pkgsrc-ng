@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 23:49:55 agc Exp $
+$NetBSD: distinfo,v 1.10 2025/02/19 01:44:38 gutteridge Exp $
 
-SHA1 (xfce4-time-out-plugin-1.0.2.tar.bz2) = c311374d47792feba5682d329aeae82c7cccc993
-RMD160 (xfce4-time-out-plugin-1.0.2.tar.bz2) = 3511d02baacd84ffd994477e06332bab2d627fdf
-SHA512 (xfce4-time-out-plugin-1.0.2.tar.bz2) = 3f49664fc8fd947627e40de0338e3a115806045c97fa08fd678fdbb831947bcfe14c02e9961d671ce7546d4913fd9319322476df590a70458bdf86fa3bd43464
-Size (xfce4-time-out-plugin-1.0.2.tar.bz2) = 337382 bytes
+BLAKE2s (xfce4-time-out-plugin-1.1.4.tar.bz2) = 2dfe56444b8ce16f0ff7f10908d1b92ba13e4333391a2bf71ed36907da1f2e41
+SHA512 (xfce4-time-out-plugin-1.1.4.tar.bz2) = c856caeff98170cb6461ead744377b13306dd5af60c8840679931ecba02861eaa929b63cc47bcc04ac115f7d88f711c9593dbbf60ceb6738b78f34c629ae06f0
+Size (xfce4-time-out-plugin-1.1.4.tar.bz2) = 474667 bytes

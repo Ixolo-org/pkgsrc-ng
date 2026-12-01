@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2016/05/26 06:39:12 markd Exp $
+$NetBSD: distinfo,v 1.7 2026/06/09 17:18:30 wiz Exp $
 
-SHA1 (gpgmepp-15.12.2.tar.xz) = 448a00eb0b6c9cd9621ed9bcc0eeefd1400af476
-RMD160 (gpgmepp-15.12.2.tar.xz) = 1e57610e56e5a7d65de1114f8f55443f5ff23762
-SHA512 (gpgmepp-15.12.2.tar.xz) = af86e8c732bd8efe5fe4e89b39d9b2fc1975cce9ab66cd6a4de68097bf8acbf51e86a63dbcef5dffd5f981c0641ed1b3b68c1ca9dcc70323ced88c4c02706958
-Size (gpgmepp-15.12.2.tar.xz) = 67724 bytes
+BLAKE2s (gpgmepp-2.1.0.tar.xz) = 9054de53ed141a1806a9fde70c41b0a20ffd67c03b4a8f49fc3b238d569c05e8
+SHA512 (gpgmepp-2.1.0.tar.xz) = fc1192ea5e7817cd717294c729f624800333b69c6474801ad2e55f3d7d20dfb6c39c3a991fc2ae94b7eaa217cd4243a1e49461d5d0203cd17b9b620e4a1914c0
+Size (gpgmepp-2.1.0.tar.xz) = 123124 bytes

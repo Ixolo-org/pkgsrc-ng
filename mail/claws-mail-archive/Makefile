@@ -1,16 +1,16 @@
-# $NetBSD: Makefile,v 1.41 2016/09/19 13:04:22 wiz Exp $
+# $NetBSD: Makefile,v 1.86 2023/04/19 08:10:37 adam Exp $
 #
 
 PLUGIN_NAME=    archive
-PKGREVISION= 1
+
+PKGREVISION= 7
 .include "../../mail/claws-mail/plugins.mk"
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 COMMENT=	Adds archiving to Claws-Mail
 
-CONFIGURE_ARGS+= --enable-${PLUGIN_NAME}-plugin
-
-PLIST_SRC+=	PLIST
+TOOLS_BROKEN+=		perl
+CONFIGURE_ARGS+=	--enable-${PLUGIN_NAME}-plugin
 
 DEPENDS+=	claws-mail-${CLAWS_VERSION}{,nb[0-9]*}:../../mail/claws-mail
 

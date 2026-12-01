@@ -1,4 +1,4 @@
-# $NetBSD: check-perms.mk,v 1.19 2015/02/16 10:42:00 jperkin Exp $
+# $NetBSD: check-perms.mk,v 1.25 2025/04/21 15:57:33 wiz Exp $
 #
 # This file checks that after installation of a package, all files and
 # directories of that package have sensible permissions set.
@@ -29,7 +29,10 @@
 
 _VARGROUPS+=		check-perms
 _USER_VARS.check-perms=	CHECK_PERMS
-_PKG_VARS.check-perms=	CHECK_PERMS_SKIP CHECK_PERMS_AUTOSKIP
+_PKG_VARS.check-perms=	CHECK_PERMS_SKIP CHECK_PERMS_AUTOFIX
+_DEF_VARS.check-perms=	TOOL_DEPENDS
+_USE_VARS.check-perms=	PKG_DEVELOPER MACHINE_PLATFORM DESTDIR PREFIX
+_IGN_VARS.check-perms=	_* TOOLBASE PKGNAME HOST_PKG_INFO
 
 .if ${PKG_DEVELOPER:Uno} != "no"
 CHECK_PERMS?=		yes
@@ -40,23 +43,19 @@ CHECK_PERMS?=		no
 CHECK_PERMS_SKIP?=	# none
 CHECK_PERMS_AUTOFIX?=	no
 
-# The checkperms command does not yet support Interix with the -c flag.
-# See PR 34968.
-.if !empty(MACHINE_PLATFORM:MInterix-*-*)
-_CHECK_PERMS_FLAGS=
-.elif !empty(CHECK_PERMS_AUTOFIX:M[Yy][Ee][Ss])
+.if !empty(CHECK_PERMS_AUTOFIX:M[Yy][Ee][Ss])
 _CHECK_PERMS_FLAGS=	-cff
 .else
 _CHECK_PERMS_FLAGS=	-c
 .endif
 
-.if !empty(CHECK_PERMS:M[Yy][Ee][Ss])
+.if ${CHECK_PERMS:tl} == yes && ${CHECK_PERMS_SKIP} != "*"
 TOOL_DEPENDS+=	checkperms>=1.1:../../sysutils/checkperms
 
 privileged-install-hook: _check-perms
 .endif
 
-_CHECK_PERMS_CMD=	${LOCALBASE}/bin/checkperms
+_CHECK_PERMS_CMD=	${TOOLBASE}/bin/checkperms
 _CHECK_PERMS_GETDIRS_AWK=						\
 	/.*/ {								\
 		print $$0;						\
@@ -70,8 +69,9 @@ _CHECK_PERMS_GETDIRS_AWK=						\
 	}
 
 _check-perms: .PHONY
-	@${STEP_MSG} "Checking file permissions in ${PKGNAME}"
-	${RUN} ${HOST_PKG_INFO} -qe "checkperms>=1.1"			\
+	${RUN}								\
+	${STEP_MSG} "Checking file permissions in ${PKGNAME}";		\
+	${HOST_PKG_INFO} -qe "checkperms>=1.1"				\
 	|| {								\
 		${WARNING_MSG} "[check-perms.mk] Skipping file permissions check."; \
 		${WARNING_MSG} "[check-perms.mk] Install sysutils/checkperms to enable this check."; \

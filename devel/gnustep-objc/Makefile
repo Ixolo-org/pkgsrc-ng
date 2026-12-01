@@ -1,24 +1,48 @@
-# $NetBSD: Makefile,v 1.27 2015/04/18 07:23:18 manu Exp $
+# $NetBSD: Makefile,v 1.42 2025/02/20 14:34:01 wiz Exp $
 
-DISTNAME=	libobjc2-1.6.1
+DISTNAME=	libobjc2-2.2.1
 PKGNAME=	${DISTNAME:S/libobjc2/gnustep-objc/}
-PKGREVISION=	1
 CATEGORIES=	devel gnustep
-MASTER_SITES=	http://download.gna.org/gnustep/
-EXTRACT_SUFX=	.tar.bz2
+MASTER_SITES=	${MASTER_SITE_GITHUB:=gnustep/}
+GITHUB_PROJECT=	libobjc2
+GITHUB_TAG=	v2.2.1
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	https://github.com/gnustep/gnustep-libobjc2
+HOMEPAGE=	https://github.com/gnustep/libobjc2
 COMMENT=	Objective-C runtime
-LICENSE=	gnu-gpl-v3
+LICENSE=	mit
 
-USE_LANGUAGES=			objc
-USE_TOOLS+=			gmake
-MAKE_FILE=			GNUmakefile
-MAKE_ENV+=			ADDITIONAL_LDFLAGS=-lpthread
-GNUSTEP_OVERRIDE_INSTALL=	YES
-NO_CONFIGURE=			YES
+TOOL_DEPENDS+=	clang-[0-9]*:../../lang/clang
 
-.include "../../devel/gnustep-make/buildlink3.mk"
+USE_LANGUAGES=			objc c++
+USE_TOOLS+=			pax
+USE_CXX_FEATURES+=		c++11
+
+CMAKE_CONFIGURE_ARGS+=		-Wno-dev
+
+INSTALLATION_DIRS=		lib include/objc
+
+post-extract:
+	cd ${BUILDLINK_PREFIX.robin-map} && \
+ 	    pax -rwpam include/tsl ${WRKSRC}/third_party/robin-map/
+
+.include "../../mk/compiler.mk"
+
+.include "../../mk/bsd.prefs.mk"
+
+# Building tests with GCC is not supported.
+.if !${CC_VERSION:Mclang-*}
+CMAKE_CONFIGURE_ARGS+=	-DTESTS:BOOL=FALSE
+.endif
+
+PLIST_VARS+=	objcxx
+.if ${OPSYS} != "FreeBSD" && ${OPSYS} != "NetBSD"
+PLIST.objcxx=	yes
+.endif
+
+.include "../../devel/cmake/build.mk"
 .include "../../mk/pthread.buildlink3.mk"
+.include "../../devel/robin-map/buildlink3.mk"
+.include "../../lang/libunwind/buildlink3.mk"
+.include "../../mk/compiler/clang.mk"
 .include "../../mk/bsd.pkg.mk"

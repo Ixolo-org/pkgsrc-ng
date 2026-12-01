@@ -1,4 +1,4 @@
-# $NetBSD: modules.mk,v 1.20 2016/09/18 13:48:34 ryoon Exp $
+# $NetBSD: modules.mk,v 1.42 2026/09/14 12:45:44 wiz Exp $
 #
 # This Makefile fragment handles Emacs Lisp Packages (== ELPs).
 #
@@ -12,19 +12,20 @@
 #		XEmacs
 #			->${PREFIX}/lib/xemacs/site-packages/lisp/foo/...
 #
-#	* You can't install an ELP for both Emacs and XEmacs
-#	  simultaneously.
+#	* You can't necessarily install an ELP for both Emacs and XEmacs
+#	  simultaneously, though because of the above path difference many
+#	  do not conflict with one another.
 #
-#	* XEmacs package's names are prefix'ed by "xemacs-".
+#	* XEmacs packages' names are prefixed by "xemacs-".
 #
 # Note to package developers:
 #
-#	* XEmacs package's names are prefix'ed by "xemacs-".
+#	* XEmacs packages' names are prefixed by "xemacs-".
 #
 #	  This is to make sure ELPs for XEmacs keep their own dependency
-#	  tree (for example, if an ELP "bar" depends on another ELP "foo",
+#	  tree. For example, if an ELP "bar" depends on another ELP "foo",
 #	  "xemacs-bar" depends on "xemacs-foo".  "foo" (installed for GNU
-#	  Emacs) is useless for "xemacs-bar" in this case.).
+#	  Emacs) is useless for "xemacs-bar" in this case.
 #
 #	  Make sure too that "foo" and "xemacs-foo" conflict each other,
 #	  since they can share some files.  (Making all ELPs separately
@@ -32,7 +33,7 @@
 #
 #	* Assume each ELP supports all Emacs versions by default.  If the
 #	  ELP supports only certain Emacs versions, define EMACS_VERSIONS
-#	  _ACCEPTED explicitly before including mk/emacs.mk.
+#	  _ACCEPTED explicitly before including emacs/modules.mk.
 #
 # Variables for users:
 #
@@ -41,12 +42,13 @@
 #			The user's favourite Emacs version.  The default
 #			value is set in mk/defaults/mk.conf.
 #		Possible values:
-#			emacs25, emacs24, emacs24nox,
-#			emacs23, emacs23nox, emacs22, emacs22nox,
-#			emacs21, emacs21nox, emacs20,
-#			xemacs215, xemacs215nox, xemacs214, xemacs214nox
+#			emacs31 emacs31nox
+#			emacs30 emacs30nox
+#			emacs29 emacs29nox
+#			emacs20 xemacs215 xemacs215nox
+#			xemacs214 xemacs214nox
 #		Default value:
-#			emacs24
+#			emacs29
 #
 # Variables ELPs can provide:
 #
@@ -55,7 +57,7 @@
 #			List of Emacs LISP modules that the current ELP
 #			needs at run-time.
 #		Possible values:
-#			base, leim
+#			base leim
 #		Default value:
 #			<undefined>
 #
@@ -63,15 +65,17 @@
 #		Description:
 #			Versions the ELP accepts (supports).
 #		Possible values:
-#			emacs25, emacs24, emacs24nox,
-#			emacs23, emacs23nox, emacs22, emacs22nox,
-#			emacs21, emacs21nox, emacs20,
-#			xemacs215, xemacs215nox, xemacs214, xemacs214nox
+#			emacs31 emacs31nox
+#			emacs30 emacs30nox
+#			emacs29 emacs29nox
+#			emacs20 xemacs215 xemacs215nox
+#			xemacs214 xemacs214nox
 #		Default value:
-#			emacs25, emacs24, emacs24nox,
-#			emacs23, emacs23nox, emacs22, emacs22nox,
-#			emacs21, emacs21nox, emacs20,
-#			xemacs215, xemacs215nox, xemacs214, xemacs214nox
+#			emacs31 emacs31nox
+#			emacs30 emacs30nox
+#			emacs29 emacs29nox
+#			emacs20 xemacs215 xemacs215nox
+#			xemacs214 xemacs214nox
 #
 #	EMACS_BUILDLINK
 #		Description:
@@ -110,7 +114,7 @@
 #		Description:
 #			Path to the directory Info files should be
 #			installed into.  Unlike EMACS_ETCPREFIX or
-#			EMACS_LISPPREFIX, subdirectory is not needed.
+#			EMACS_LISPPREFIX, a subdirectory is not needed.
 #		Possible values:
 #			${PREFIX}/${PKGINFODIR}
 #			${PREFIX}/lib/xemacs/site-packages/info
@@ -134,7 +138,7 @@
 #		Description:
 #			Emacs major version.
 #		Possible values:
-#			20, 21, 22, 23, 24, 25, <integers more than that in the future>
+#			20, 29, 30, 31, <integers more than that in the future>
 #
 #	EMACS_VERSION_MINOR
 #		Description:
@@ -180,19 +184,19 @@
 #		Possible values:
 #			XXX
 #
-#	FOR_{emacs25,emacs24,emacs24nox,emacs23,emacs23nox,emacs22,emacs22nox,emacs21,emacs21nox,emacs20,xemacs215,xemacs215nox,xemacs214,xemacs214nox}
+#	FOR_{emacs31,emacs31nox,emacs30,emacs30nox,emacs29,emacs29nox,emacs20,xemacs215,xemacs215nox,xemacs214,xemacs214nox}
 #	FOR_{emacs,xemacs}
 #	FOR_{emacs_x,emacs_nox}
-#	NOTFOR_{emacs25,emacs24,emacs24nox,emacs23,emacs23nox,emacs22,emacs22nox,emacs21,emacs21nox,emacs20,xemacs215,xemacs215nox,xemacs214,xemacs214nox}
+#	NOTFOR_{emacs31,emacs31nox,emacs30, emacs30nox,emacs29,emacs29nox,emacs20,xemacs215,xemacs215nox,xemacs214,xemacs214nox}
 #	NOTFOR_{emacs,xemacs}
 #	NOTFOR_{emacs_x,emacs_nox}
 #		Description:
 #			These macros will become either an empty string or
 #			"@comment" depending on the Emacs version; when
-#			"emacs21" is used, ${FOR_emacs} and ${FOR_emacs21}
+#			"emacs20" is used, ${FOR_emacs} and ${FOR_emacs20}
 #			become "" (empty), and other macros become
 #			"@comment"; this means that only the PLIST lines
-#			prefixed by ${FOR_emacs} and ${FOR_emacs21} are
+#			prefixed by ${FOR_emacs} and ${FOR_emacs20} are
 #			valid.
 #
 #			NOTFOR_* is the opposite of FOR_*.
@@ -217,6 +221,9 @@ _SYS_VARS.emacs=	EMACS_BIN EMACS_ETCPREFIX EMACS_FLAVOR \
 			EMACS_VERSION_MAJOR EMACS_VERSION_MINOR \
 			EMACS_VERSION_MICRO
 _DEF_VARS.emacs=	_EMACS_TYPE _EMACS_PKGBASE
+_SORTED_VARS.emacs=	*_MODULES
+_LISTED_VARS.emacs=	*VERSIONS*
+
 BUILD_DEFS+=		${_USER_VARS.emacs}
 BUILD_DEFS_EFFECTS+=	${_SYS_VARS.emacs}
 
@@ -227,22 +234,18 @@ BUILD_DEFS_EFFECTS+=	${_SYS_VARS.emacs}
 #
 
 _EMACS_VERSIONS_ALL= \
-	emacs20 emacs21 emacs21nox emacs22 emacs22nox emacs23 emacs23nox \
-	emacs24 emacs24nox emacs25 emacs25nox \
+	emacs20 emacs29 emacs29nox  \
+	emacs30 emacs30nox emacs31 emacs31nox \
 	xemacs214 xemacs214nox xemacs215 xemacs215nox
 
 _EMACS_PKGDIR_MAP= \
 	emacs20@../../editors/emacs20 \
-	emacs21@../../editors/emacs21 \
-	emacs21nox@../../editors/emacs21-nox11 \
-	emacs22@../../editors/emacs22 \
-	emacs22nox@../../editors/emacs22-nox11 \
-	emacs23@../../editors/emacs23 \
-	emacs23nox@../../editors/emacs23-nox11 \
-	emacs24@../../editors/emacs24 \
-	emacs24nox@../../editors/emacs24-nox11 \
-	emacs25@../../editors/emacs25 \
-	emacs25nox@../../editors/emacs25-nox11 \
+	emacs29@../../editors/emacs29 \
+	emacs29nox@../../editors/emacs29-nox11 \
+	emacs30@../../editors/emacs30 \
+	emacs30nox@../../editors/emacs30-nox11 \
+	emacs31@../../editors/emacs31 \
+	emacs31nox@../../editors/emacs31-nox11 \
 	xemacs214@../../editors/xemacs \
 	xemacs214nox@../../editors/xemacs-nox11 \
 	xemacs215@../../editors/xemacs-current \
@@ -252,24 +255,22 @@ _EMACS_ETCDIR.emacs=		share
 _EMACS_INFODIR.emacs=		${PKGINFODIR}
 _EMACS_LISPDIR.emacs=		share/emacs/site-lisp
 _EMACS_PKGNAME_PREFIX.emacs=
-_EMACS_CONFLICTS.emacs=		xemacs-${PKGBASE}-[0-9]*
 
 _EMACS_ETCDIR.xemacs=		lib/xemacs/site-packages/etc
 _EMACS_INFODIR.xemacs=		lib/xemacs/site-packages/info
 _EMACS_LISPDIR.xemacs=		lib/xemacs/site-packages/lisp
 _EMACS_PKGNAME_PREFIX.xemacs=	xemacs-
-_EMACS_CONFLICTS.xemacs=	${PKGBASE:C|^xemacs-||}-[0-9]*
 
 #
 # Version decision
 #
-# 1. Pick up an emacs version.
+# 1. Pick up an Emacs version.
 #
 #	add a dependency to the version;
 #
-# 2. Check if a given package can be used for the emacs version.
+# 2. Check if a given package can be used for the Emacs version.
 #
-# 	if (package accepts the emacs version)
+# 	if (package accepts the Emacs version)
 #		nothing to do;
 #	else
 #		abort;
@@ -279,8 +280,8 @@ _EMACS_TYPE=	${EMACS_TYPE}
 
 EMACS_VERSIONS_ACCEPTED?=	${_EMACS_VERSIONS_ALL}
 .if empty(EMACS_VERSIONS_ACCEPTED:M${_EMACS_TYPE})
-PKG_FAIL_REASON+=	"Accepted versions are: ${EMACS_VERSIONS_ACCEPTED}"
-PKG_FAIL_REASON+=	"No valid Emacs version installed found"
+PKG_FAIL_REASON+=		"Accepted versions are: ${EMACS_VERSIONS_ACCEPTED}"
+PKG_FAIL_REASON+=		"No valid Emacs version installed found"
 .endif
 
 _EMACS_PKGDIR=	${_EMACS_PKGDIR_MAP:M${_EMACS_TYPE}@*:C|${_EMACS_TYPE}@||}
@@ -292,13 +293,12 @@ _EMACS_PKGDIR=	${_EMACS_PKGDIR_MAP:M${_EMACS_TYPE}@*:C|${_EMACS_TYPE}@||}
 #
 
 DEPENDS+=	${_EMACS_REQD}:${_EMACS_PKGDIR}
-CONFLICTS+=	${_EMACS_CONFLICTS.${_EMACS_FLAVOR}}
 
 EMACS_MODULES?=
 .for _mod_ in ${EMACS_MODULES}
-.if !empty(_EMACS_PKGDEP.${_mod_})
+.  if !empty(_EMACS_PKGDEP.${_mod_})
 DEPENDS+=	${_EMACS_PKGDEP.${_mod_}}
-.endif
+.  endif
 .endfor
 
 #
@@ -353,11 +353,8 @@ PRINT_PLIST_AWK+=	{ gsub(/${EMACS_LISPPREFIX:S|${PREFIX}/||:S|/|\\/|g}/, \
 
 .if defined(EMACS_BUILDLINK)
 _EMACS_DIR=	${BUILDLINK_DIR}/share/emacs
-.  if empty(EMACS_TYPE:Memacs26)
+# A development version usually claims three digits, say, 27.0.50 etc.
 ALL_ENV+=	EMACSLOADPATH=${_EMACS_DIR}/${_EMACS_VERSION_MAJOR}.${_EMACS_VERSION_MINOR}/lisp:${_EMACS_DIR}/site-lisp
-.  else
-ALL_ENV+=	EMACSLOADPATH=${_EMACS_DIR}/${_EMACS_VERSION_MAJOR}.${_EMACS_VERSION_MINOR}.${_EMACS_VERSION_MICRO}/lisp:${_EMACS_DIR}/site-lisp
-.  endif
 .include	"${_EMACS_PKGDIR}/buildlink3.mk"
 .endif
 

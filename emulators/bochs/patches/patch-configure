@@ -1,0 +1,15 @@
+$NetBSD: patch-configure,v 1.9 2025/02/20 22:42:14 nia Exp $
+
+NetBSD curses cannot be found with pkg-config.
+
+--- configure.orig	2024-01-30 08:02:56.289870360 +0000
++++ configure
+@@ -25354,7 +25354,7 @@ fi
+ { $as_echo "$as_me:${as_lineno-$LINENO}: result: $ac_cv_lib_curses_mvaddch" >&5
+ $as_echo "$ac_cv_lib_curses_mvaddch" >&6; }
+ if test "x$ac_cv_lib_curses_mvaddch" = xyes; then :
+-  GUI_LINK_OPTS_TERM="`pkg-config --libs curses`"
++  GUI_LINK_OPTS_TERM="-lcurses"
+ fi
+ 
+     { $as_echo "$as_me:${as_lineno-$LINENO}: checking for mvaddch in -lncurses" >&5

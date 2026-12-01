@@ -1,8 +1,8 @@
-# $NetBSD: Makefile,v 1.9 2012/10/06 14:25:19 asau Exp $
+# $NetBSD: Makefile,v 1.15 2026/09/02 19:03:10 wiz Exp $
 #
 
 DISTNAME=	skktools-1.3.1
-PKGREVISION=	6
+PKGREVISION=	11
 CATEGORIES=	japanese inputmethod
 MASTER_SITES=	http://openlab.ring.gr.jp/skk/tools/
 
@@ -12,8 +12,8 @@ COMMENT=	SKK dictionary manipulation tools
 
 CONFLICTS=	skkserv<3.9.4nb7
 
-GNU_CONFIGURE=	yes
-CONFIGURE_ARGS+=--without-gdbm
+GNU_CONFIGURE=		yes
+CONFIGURE_ARGS+=	--without-gdbm
 
 .include "options.mk"
 

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.3 2023/01/15 10:12:55 kim Exp $
+
+BLAKE2s (colorless-109.tar.gz) = 198561fc7b31447c7ecb88b233394757fa6112ae670a87049f183efab6d20b16
+SHA512 (colorless-109.tar.gz) = f72d938c0fe7ee9d6748e285e13cf9414ae7ddaaf19c5dafb8f291b342397b6b263a7cb32420e3b28bc8f875291464598810b086712801615270dd9dde24302e
+Size (colorless-109.tar.gz) = 4575 bytes

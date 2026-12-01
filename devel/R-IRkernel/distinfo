@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2023/06/18 14:39:31 mef Exp $
+
+BLAKE2s (R/IRkernel_1.3.2.tar.gz) = 763b787b77c8bc1228dc3752b9623b9c5d68a2d2ae3e3db23fe27a5a7a5a025a
+SHA512 (R/IRkernel_1.3.2.tar.gz) = 1e4ddeb777defe0e6f71136a5b86cbcca9fe95f63653ac6fc36eef7f409494e3d1d226187446da4b3f68105b4b565a8d65488425075bce415751acece2fb1dc9
+Size (R/IRkernel_1.3.2.tar.gz) = 45172 bytes

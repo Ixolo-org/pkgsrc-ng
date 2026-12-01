@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.110 2016/07/09 06:37:53 wiz Exp $
+# $NetBSD: Makefile,v 1.153 2026/01/07 08:45:59 wiz Exp $
 
-DISTNAME=	jabberd-2.4.0
-PKGREVISION=	2
+DISTNAME=	jabberd-2.7.0
+PKGREVISION=	26
 CATEGORIES=	chat
 MASTER_SITES=	${MASTER_SITE_GITHUB:=jabberd2/jabberd2/releases/download/${DISTNAME}/}
 EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	adam@NetBSD.org
-HOMEPAGE=	http://jabberd2.org/
+HOMEPAGE=	https://jabberd2.org/
 COMMENT=	XMPP (Jabber) instant messaging server
 LICENSE=	gnu-gpl-v2
 
@@ -30,7 +30,7 @@ LIBS+=		${PTHREAD_LIBS}
 CFLAGS.SunOS+=		-D__EXTENSIONS__	# sockaddr_storage
 
 SUBST_CLASSES+=		path
-SUBST_STAGE.path=	post-patch
+SUBST_STAGE.path=	pre-configure
 SUBST_FILES.path=	configure
 SUBST_MESSAGE.path=	Fixing configure script.
 SUBST_SED.path=		-e "s,/usr/local,${PREFIX},g"
@@ -47,8 +47,6 @@ BUILD_DEFS+=		JABBERD_LOGDIR JABBERD_PIDDIR JABBERD_DBDIR
 
 PKG_SYSCONFSUBDIR=	jabberd
 RCD_SCRIPTS=		jabberd c2s sm router s2s
-JABBERD_USER?=		jabberd
-JABBERD_GROUP?=		jabberd
 FILES_SUBST+=		JABBERD_USER=${JABBERD_USER}
 FILES_SUBST+=		JABBERD_GROUP=${JABBERD_GROUP}
 FILES_SUBST+=		JABBERD_PIDDIR=${JABBERD_PIDDIR}

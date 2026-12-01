@@ -1,60 +1,47 @@
-# $NetBSD: options.mk,v 1.17 2011/12/25 21:16:46 schmonz Exp $
+# $NetBSD: options.mk,v 1.28 2025/05/22 03:42:34 schmonz Exp $
 
 PKG_OPTIONS_VAR=		PKG_OPTIONS.djbdns
-PKG_SUPPORTED_OPTIONS+=		# inet6
-PKG_SUPPORTED_OPTIONS+=		djbdns-cachestats djbdns-ignoreip2
-PKG_SUPPORTED_OPTIONS+=		djbdns-tinydns64
-PKG_OPTIONS_OPTIONAL_GROUPS=	qmerge
-PKG_OPTIONS_GROUP.qmerge=	djbdns-qmerge1 djbdns-qmerge2
-PKG_SUGGESTED_OPTIONS+=		djbdns-qmerge2
-
-
-.if ${MACHINE_ARCH} == "sparc64" || \
-	${MACHINE_ARCH} == "alpha" || \
-	${MACHINE_ARCH} == "x86_64"
-PKG_SUGGESTED_OPTIONS+=   djbdns-tinydns64
-.endif
+PKG_SUPPORTED_OPTIONS+=		djbdns-cachestats djbdns-ignoreip2 djbdns-listenmultiple
+PKG_SUPPORTED_OPTIONS+=		djbdns-mergequeries djbdns-tinydns64
+PKG_SUGGESTED_OPTIONS+=		djbdns-mergequeries djbdns-tinydns64
 
 .include "../../mk/bsd.options.mk"
 
-PLIST_VARS+=			inet6
-#.if !empty(PKG_OPTIONS:Minet6)
-#IPV6_PATCH=			djbdns-1.05-test25.diff.bz2
-#PATCHFILES+=			${IPV6_PATCH}
-#SITES.${IPV6_PATCH}=		http://www.fefe.de/dns/
-#PATCH_DIST_STRIP.${IPV6_PATCH}=	-p1
-#PLIST.inet6=			yes
-#.endif
-
 .if !empty(PKG_OPTIONS:Mdjbdns-cachestats)
-CACHESTATS_PATCH=		djbdns-cachestats.patch
-PATCHFILES+=			${CACHESTATS_PATCH}
-SITES.${CACHESTATS_PATCH}=	http://romana.now.ie/software/
-PATCH_DIST_STRIP.${CACHESTATS_PATCH}= -p1
+CACHESTATS_PATCH=			djbdns-cachestats.patch
+PATCHFILES+=				${CACHESTATS_PATCH}
+SITES.${CACHESTATS_PATCH}=		https://lecter.redbrick.dcu.ie/software/
+PATCH_DIST_STRIP.${CACHESTATS_PATCH}=	-p1
 .endif
 
 .if !empty(PKG_OPTIONS:Mdjbdns-ignoreip2)
 IGNOREIP2_PATCH=		djbdns-1.05-ignoreip2.patch
 PATCHFILES+=			${IGNOREIP2_PATCH}
-SITES.${IGNOREIP2_PATCH}=	http://www.tinydns.org/
+SITES.${IGNOREIP2_PATCH}=	${MASTER_SITE_LOCAL}
 .endif
 
-.if !empty(PKG_OPTIONS:Mdjbdns-qmerge1)
-DNSCACHE_MERGE_PATCH=	0001-dnscache-merge-similar-outgoing-queries.patch
-DNSCACHE_SOA_PATCH=	0002-dnscache-cache-soa-records.patch
-PATCHFILES+=		${DNSCACHE_MERGE_PATCH} ${DNSCACHE_SOA_PATCH}
-PATCH_DIST_STRIP.${DNSCACHE_MERGE_PATCH}=	-p1
-PATCH_DIST_STRIP.${DNSCACHE_SOA_PATCH}=		-p1
-SITES.${DNSCACHE_MERGE_PATCH}=	http://www.your.org/dnscache/
-SITES.${DNSCACHE_SOA_PATCH}=	http://www.your.org/dnscache/
-.endif
-
-.if !empty(PKG_OPTIONS:Mdjbdns-qmerge2)
+.if !empty(PKG_OPTIONS:Mdjbdns-mergequeries)
 USE_TOOLS+=			patch
-post-patch: patch-qmerge2
-.PHONY: patch-qmerge2
-patch-qmerge2:
-	cd ${WRKSRC} && ${PATCH} ${PATCH_ARGS} < ${FILESDIR}/patch-qmerge2
+post-patch: patch-mergequeries
+.PHONY: patch-mergequeries
+patch-mergequeries:
+	cd ${WRKSRC} && ${PATCH} ${PATCH_ARGS} < ${FILESDIR}/patch-mergequeries
+	cd ${WRKSRC} && ${PATCH} ${PATCH_ARGS} < ${FILESDIR}/patch-mergequeries-boundscheck
+.endif
+
+.if !empty(PKG_OPTIONS:Mdjbdns-listenmultiple)
+TINYMULTI_PATCH=			djbdns-1.05-multiip.diff
+CACHEMULTI_PATCH=			dnscache-1.05-multiple-ip.patch
+PATCHFILES+=				${TINYMULTI_PATCH} ${CACHEMULTI_PATCH}
+SITES.${TINYMULTI_PATCH}=		https://ohse.de/uwe/patches/
+SITES.${CACHEMULTI_PATCH}=		${MASTER_SITE_LOCAL}
+PATCH_DIST_STRIP.${TINYMULTI_PATCH}=	-p1
+PATCH_DIST_STRIP.${CACHEMULTI_PATCH}=	-p1
+BUILD_DEFS+=				DJBDNS_IP_SEPARATOR
+PATCH_DIST_CAT.${TINYMULTI_PATCH}=	${SED} -e "s|','|'${DJBDNS_IP_SEPARATOR}'|g" \
+					< ${TINYMULTI_PATCH}
+PATCH_DIST_CAT.${CACHEMULTI_PATCH}=	${SED} -e "s|'/'|'${DJBDNS_IP_SEPARATOR}'|g" \
+					< ${CACHEMULTI_PATCH}
 .endif
 
 .if !empty(PKG_OPTIONS:Mdjbdns-tinydns64)

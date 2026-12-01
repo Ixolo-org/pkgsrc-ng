@@ -1,15 +1,18 @@
-# $NetBSD: Makefile,v 1.12 2016/03/05 11:28:25 jperkin Exp $
+# $NetBSD: Makefile,v 1.63 2026/09/06 11:02:45 markd Exp $
 
-DISTNAME=	poxml-${_KDE_VERSION}
-PKGREVISION=	3
+DISTNAME=	poxml-${KAPPSVER}
 CATEGORIES=	devel
+
+HOMEPAGE=	https://kde.org/applications/development/
 COMMENT=	Translates DocBook XML files using gettext po files
+LICENSE=	gnu-gpl-v2 AND gnu-fdl-v1.2
 
-.include "../../meta-pkgs/kde4/Makefile.kde4"
+.include "../../meta-pkgs/kde/applications.mk"
 
-.include "../../meta-pkgs/kde4/kde4.mk"
+TOOL_DEPENDS+=	kf6-kdoctools>=6.18.0:../../devel/kf6-kdoctools
+
+USE_TOOLS+=	msgmerge
 
 .include "../../devel/gettext-tools/buildlink3.mk"
-.include "../../x11/kdelibs4/buildlink3.mk"
-
+.include "../../x11/qt6-qtbase/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

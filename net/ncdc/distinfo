@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.11 2026/08/10 08:54:44 adam Exp $
+
+BLAKE2s (ncdc-1.25.tar.gz) = 0c5b88725f9ef73c05c8ba48caa0e94bc4b08eaa12c2e13aed25b3dc833951e2
+SHA512 (ncdc-1.25.tar.gz) = 5acd7c4e790dc4cac49183f680d1c86bb86c93e97e87d1a798c91153bb9f3921c33929951f9766ff6feeea69086d29f5cdad32dc4174c05f2bd8657a2e8e391d
+Size (ncdc-1.25.tar.gz) = 378397 bytes

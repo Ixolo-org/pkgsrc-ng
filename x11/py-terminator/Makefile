@@ -1,21 +1,28 @@
-# $NetBSD: Makefile,v 1.8 2016/08/03 10:23:37 adam Exp $
+# $NetBSD: Makefile,v 1.36 2025/04/13 08:33:26 adam Exp $
 
-DISTNAME=	terminator-0.98
+DISTNAME=	terminator-2.1.4
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
 PKGREVISION=	1
 CATEGORIES=	x11
-MASTER_SITES=	https://launchpad.net/terminator/trunk/${PKGVERSION_NOREV}/+download/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=gnome-terminator/}
+GITHUB_PROJECT=	terminator
+GITHUB_TAG=	v${PKGVERSION_NOREV}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	https://launchpad.net/terminator
+HOMEPAGE=	https://github.com/gnome-terminator/terminator
 COMMENT=	Terminator, multiple terminals in one window
 LICENSE=	gnu-gpl-v2
 
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # not yet ported as of 0.98
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+DEPENDS+=	${PYPKGPREFIX}-cairo-[0-9]*:../../graphics/py-cairo
+DEPENDS+=	${PYPKGPREFIX}-configobj-[0-9]*:../../devel/py-configobj
+DEPENDS+=	${PYPKGPREFIX}-dbus-[0-9]*:../../sysutils/py-dbus
+DEPENDS+=	${PYPKGPREFIX}-gobject3-[0-9]*:../../devel/py-gobject3
+DEPENDS+=	${PYPKGPREFIX}-psutil>=5.6.3:../../sysutils/py-psutil
 
-REPLACE_PYTHON+= *.py
-REPLACE_PYTHON+= terminatorlib/*.py
-REPLACE_PYTHON+= terminatorlib/plugins/*.py
+REPLACE_PYTHON+=	*.py
+REPLACE_PYTHON+=	terminatorlib/*.py
+REPLACE_PYTHON+=	terminatorlib/plugins/*.py
 
 USE_TOOLS+=	intltool bash
 
@@ -28,14 +35,11 @@ SUBST_STAGE.manpath=	pre-configure
 SUBST_FILES.manpath=	setup.py
 SUBST_VARS.manpath=	PKGMANDIR
 
-.include "../../devel/glib2/buildlink3.mk"
-.include "../../devel/pango/buildlink3.mk"
+# as of 2.1.4
+# 6 warnings, 46 errors
+
 .include "../../graphics/hicolor-icon-theme/buildlink3.mk"
 .include "../../lang/python/application.mk"
-.include "../../lang/python/distutils.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
-.include "../../sysutils/py-notify-python/buildlink3.mk"
-.include "../../x11/py-keybinder/buildlink3.mk"
-.include "../../x11/gtk2/buildlink3.mk"
-.include "../../x11/py-vte/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

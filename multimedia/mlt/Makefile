@@ -1,34 +1,56 @@
-# $NetBSD: Makefile,v 1.63 2016/08/17 00:06:44 ryoon Exp $
+# $NetBSD: Makefile,v 1.163 2026/09/08 21:16:33 markd Exp $
 
-DISTNAME=	mlt-0.9.0
-PKGREVISION=	27
+DISTNAME=	mlt-7.40.0
 CATEGORIES=	multimedia
-MASTER_SITES=	http://downloads.sourceforge.net/project/mlt/mlt/
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=mlt/}
+MASTER_SITES=	${MASTER_SITE_GITHUB:=mltframework/}
+GITHUB_PROJECT=	mlt
+GITHUB_TAG=	v${PKGVERSION_NOREV}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.mltframework.org/twiki/bin/view/MLT/
+HOMEPAGE=	https://www.mltframework.org/
 COMMENT=	Open source multimedia framework
-LICENSE=	gnu-gpl-v2
+LICENSE=	gnu-lgpl-v2.1
 
 USE_TOOLS+=	pkg-config gmake
 USE_LANGUAGES=	c c++
-GNU_CONFIGURE=	YES
-CONFIGURE_ARGS+=	--enable-gpl
 
-PKGCONFIG_OVERRIDE+=	mlt-0.8.6/mlt++.pc.in
-PKGCONFIG_OVERRIDE+=	mlt-0.8.6/mlt-framework.pc.in
+CFLAGS.NetBSD+=		-DHAVE_LOCALE_H -DHAVE_STRTOD_L -D__SETLOCALE_SOURCE__
 
+CMAKE_CONFIGURE_ARGS+=	-DMOD_VIDSTAB=OFF
+CMAKE_CONFIGURE_ARGS+=	-DMOD_RNNOISE=OFF
+
+SUBST_CLASSES+=		frei0r
+SUBST_STAGE.frei0r=	pre-configure
+SUBST_FILES.frei0r=	src/modules/frei0r/factory.c
+SUBST_SED.frei0r=	-e 's^/usr/lib/frei0r-1.*:^${BUILDLINK_PREFIX.frei0r}/lib/frei0r-1:^'
+
+PKGCONFIG_OVERRIDE+=	src/framework/mlt-framework.pc.in
+PKGCONFIG_OVERRIDE+=	src/mlt++/mlt++.pc.in
+
+.include "../../devel/cmake/build.mk"
+
+.include "../../audio/alsa-lib/buildlink3.mk"
+.include "../../audio/jack/buildlink3.mk"
+.include "../../audio/ladspa/buildlink3.mk"
+.include "../../audio/libebur128/buildlink3.mk"
 .include "../../audio/libsamplerate/buildlink3.mk"
-.include "../../audio/libvorbis/buildlink3.mk"
-.include "../../audio/sox/buildlink3.mk"
-.include "../../devel/SDL/buildlink3.mk"
-.include "../../multimedia/ffmpeg1/buildlink3.mk"
+.include "../../audio/rubberband/buildlink3.mk"
+.include "../../audio/sox_ng/buildlink3.mk"
+.include "../../mk/bsd.prefs.mk"
+.if !empty(PKGSRC_COMPILER:M*gcc*)
+.  include "../../devel/libatomic/buildlink3.mk"
+.endif
+.include "../../devel/SDL2/buildlink3.mk"
+.include "../../devel/pango/buildlink3.mk"
+.include "../../devel/qt6-qt5compat/buildlink3.mk"
+.include "../../graphics/gdk-pixbuf2/buildlink3.mk"
+.include "../../graphics/libexif/buildlink3.mk"
+.include "../../graphics/qt6-qtsvg/buildlink3.mk"
+.include "../../multimedia/ffmpeg8/buildlink3.mk"
+.include "../../multimedia/frei0r/buildlink3.mk"
 .include "../../multimedia/libdv/buildlink3.mk"
-.include "../../multimedia/swfdec/buildlink3.mk"
-.include "../../multimedia/xine-lib/buildlink3.mk"
+.include "../../multimedia/movit/buildlink3.mk"
+.include "../../textproc/libxml2/buildlink3.mk"
 .include "../../x11/gtk2/buildlink3.mk"
-.include "../../x11/kdelibs4/buildlink3.mk"
-.include "../../x11/qt4-libs/buildlink3.mk"
-
+.include "../../x11/qt6-qtbase/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.20 2016/07/09 06:38:37 wiz Exp $
+# $NetBSD: Makefile,v 1.26 2022/06/28 11:34:52 wiz Exp $
 #
 
 DISTNAME=	tds-1.4.2
-PKGREVISION=	7
+PKGREVISION=	12
 CATEGORIES=	misc www japanese
-MASTER_SITES=	http://tds.dive-in.to/dist/stable/
+#MASTER_SITES=	http://tds.dive-in.to/dist/stable/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://tds.dive-in.to/
+#HOMEPAGE=	http://tds.dive-in.to/
 COMMENT=	Web diary system
 
 USE_TOOLS+=	perl:run

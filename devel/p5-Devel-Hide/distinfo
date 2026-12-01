@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 03:28:10 agc Exp $
+$NetBSD: distinfo,v 1.8 2021/11/30 00:25:50 wen Exp $
 
-SHA1 (Devel-Hide-0.0009.tar.gz) = 8e3daa41ebd2a8b8d912048513127b3b967e6e7f
-RMD160 (Devel-Hide-0.0009.tar.gz) = d4f246164e3aacfb052484191d69cf3e8938859f
-SHA512 (Devel-Hide-0.0009.tar.gz) = c1cceb186de73f22132b2b9a16f75389b33b675aaa50c5095615f6f7c22fd0bad9edaf1d66d1cfbec6d536c93583b17a512bcae73310ac6a854e0c98c2ff6a9c
-Size (Devel-Hide-0.0009.tar.gz) = 6972 bytes
+BLAKE2s (Devel-Hide-0.0015.tar.gz) = 900063219e3b6bc48114a87c205eb9234245e86308aed77cc13a5a077584d47f
+SHA512 (Devel-Hide-0.0015.tar.gz) = 6fbd73e21630596c2c398ba2490be4f17b95de5c25af547f3a824cebb87ed57d99cba418ba6caefbb8494f3341c571da5debae13add6b698c9e6ba4e001f60d7
+Size (Devel-Hide-0.0015.tar.gz) = 9962 bytes

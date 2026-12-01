@@ -1,25 +1,37 @@
-# $NetBSD: Makefile,v 1.4 2016/08/18 15:31:46 jaapb Exp $
+# $NetBSD: Makefile,v 1.24 2026/03/01 12:38:19 gdt Exp $
 
-DISTNAME=	pgocaml-2.3
+DISTNAME=	${GITHUB_PROJECT}-4.3.0
+PKGREVISION=	3
 CATEGORIES=	databases
-MASTER_SITES=	http://forge.ocamlcore.org/frs/download.php/1597/
-EXTRACT_SUFX=	.tgz
+MASTER_SITES=	${MASTER_SITE_GITHUB:=darioteixeira/}
+GITHUB_PROJECT=	pgocaml
 
-MAINTAINER=	jaapb@NetBSD.org
+MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	http://pgocaml.forge.ocamlcore.org/
 COMMENT=	Native PostgreSQL binding for OCaml
 LICENSE=	gnu-lgpl-v2
 
-HAS_CONFIGURE=	yes
 USE_LANGUAGES=	c
+USE_TOOLS+=	bash
+REPLACE_BASH=	src/genconfig.sh
 
-OCAML_USE_OASIS= yes
+OCAML_USE_DUNE=		yes
+DUNE_BUILD_PACKAGES=	pgocaml pgocaml_ppx
+OPAM_INSTALL_FILES=	${DUNE_BUILD_PACKAGES}
 
-.include "../../mk/ocaml.mk"
-
-.include "../../devel/ocaml-batteries/buildlink3.mk"
+.include "../../lang/ocaml/ocaml.mk"
+.include "../../devel/ocamlbuild/buildlink3.mk"
+.include "../../devel/ocaml-hex/buildlink3.mk"
+.include "../../devel/ocaml-migrate-parsetree/buildlink3.mk"
+.include "../../devel/ocaml-ppx_deriving/buildlink3.mk"
+.include "../../devel/ocaml-ppx_optcomp/buildlink3.mk"
+.include "../../devel/ocaml-ppx_sexp_conv/buildlink3.mk"
+BUILDLINK_DEPMETHOD.ocaml-ppx_tools=	build
+.include "../../devel/ocaml-ppx_tools/buildlink3.mk"
+.include "../../devel/ocaml-ppxlib/buildlink3.mk"
 .include "../../devel/ocaml-re/buildlink3.mk"
-.include "../../lang/camlp4/buildlink3.mk"
+.include "../../devel/ocaml-rresult/buildlink3.mk"
+.include "../../devel/ocaml-sexplib/buildlink3.mk"
 .include "../../textproc/ocaml-csv/buildlink3.mk"
 .include "../../time/ocaml-calendar/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

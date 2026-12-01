@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 03:29:20 agc Exp $
+$NetBSD: distinfo,v 1.7 2025/08/24 13:53:21 taca Exp $
 
-SHA1 (algorithms-0.6.1.gem) = f2f3d8e5416cb9800ccc9eeb470aac81f44e6894
-RMD160 (algorithms-0.6.1.gem) = adbf59fa46bfef346e17bde220ae0981e0431be8
-SHA512 (algorithms-0.6.1.gem) = d963fdbef11d76a07831307b3d8da1ac3c339c7e68a178dfaf1ac37e57163ccfd9f82840ca213bd4ff5350c83f2296491dff61d75939a3811a6b1365b09416f3
-Size (algorithms-0.6.1.gem) = 322560 bytes
+BLAKE2s (algorithms-1.1.0.gem) = 1da504afc19975d98e4c074abb376c6ca334ef1514bb76d35e9fd3ce446dde86
+SHA512 (algorithms-1.1.0.gem) = 29d0a239e5e5c5dde58c4608a15316d2bd054ff63f2def92b5092c32a8fb23c39156c537c5282e2fd507fbeb060216a702e59d7484829f679460d7ce3a14144d
+Size (algorithms-1.1.0.gem) = 326144 bytes

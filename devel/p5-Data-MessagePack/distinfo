@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2016/08/26 14:43:21 mef Exp $
+$NetBSD: distinfo,v 1.10 2023/01/08 10:03:41 wen Exp $
 
-SHA1 (Data-MessagePack-1.00.tar.gz) = 0a3cfe57954f4e0efcdb5e15f97ecf1d6d6ac930
-RMD160 (Data-MessagePack-1.00.tar.gz) = 5e8aa65e2ff3b663a7ce4cb48080973f75aa1521
-SHA512 (Data-MessagePack-1.00.tar.gz) = 4dbf9c8eb65b1f8c4f48ac97ffc39f6984c79eaf474445f052e8def5273b117ca2f43ccbf9792559691b3a4e4c3fb190a7c5b173ca9f3db390d4d3cc213324b1
-Size (Data-MessagePack-1.00.tar.gz) = 95172 bytes
+BLAKE2s (Data-MessagePack-1.02.tar.gz) = 008e04ee0d7ff4e6a4ec599f3ffc8f289c735253c79f5eb07bda3cae52f26fd2
+SHA512 (Data-MessagePack-1.02.tar.gz) = a78a035091f42c888cb3d7b952d89588ba52988a6807e4c6dc347b12a751830b1b1d36ea93b8852339e1601dad197d42c762061b95ca2d8fdb4a6c29f6fda900
+Size (Data-MessagePack-1.02.tar.gz) = 76396 bytes

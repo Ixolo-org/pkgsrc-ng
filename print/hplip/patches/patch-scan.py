@@ -1,10 +1,10 @@
-$NetBSD: patch-scan.py,v 1.3 2015/06/14 21:50:53 schnoebe Exp $
+$NetBSD: patch-scan.py,v 1.5 2022/03/13 05:46:55 gutteridge Exp $
 
 Try to work better with multiple versions of Python
 
---- scan.py.orig	2013-03-08 07:15:32.000000000 +0000
+--- scan.py.orig	2019-12-10 05:00:36.000000000 +0000
 +++ scan.py
-@@ -688,7 +688,7 @@ try:
+@@ -1028,7 +1028,7 @@ try:
          scan_area = (brx - tlx) * (bry - tly) # mm^2
  
          valid_res = device.getOptionObj('resolution').constraint

@@ -1,0 +1,6 @@
+An emacs library for handling Thai Unicode UTF-8 words.  It can split,
+unsplit, spellcheck, download and play audio for Thai text, practice
+vocabulary, and more.
+
+Also included is a merged dictionary file of Thai words gathered from
+the libreoffice, icu, and swath websites.

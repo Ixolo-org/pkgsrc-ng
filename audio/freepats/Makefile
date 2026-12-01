@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.10 2016/04/20 12:10:25 nros Exp $
+# $NetBSD: Makefile,v 1.12 2023/12/16 11:34:44 zafer Exp $
 #
 
 DISTNAME=	freepats-20060219
 CATEGORIES=	audio
-MASTER_SITES=	http://freepats.zenvoid.org/
+MASTER_SITES=	https://freepats.zenvoid.org/
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://freepats.zenvoid.org/
+HOMEPAGE=	https://freepats.zenvoid.org/
 COMMENT=	Free patches (audio samples) for TiMidity
 LICENSE=	gnu-gpl-v2
 

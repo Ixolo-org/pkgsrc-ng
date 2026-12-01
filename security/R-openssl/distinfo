@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.10 2025/02/15 07:39:41 mef Exp $
+
+BLAKE2s (R/openssl_2.3.2.tar.gz) = c093b313bd1e7ab20ec294274b5f144052e46f4979055d404a6ec817c4ab3dea
+SHA512 (R/openssl_2.3.2.tar.gz) = f5d5bfaf5d9c0928d9b2c7b969de8722af8031c6eb10bc7193891d6ce682dad3d758193bc622c93fb4cc91f8eec7e1a7fa6b30cdc40328b88dff9b866d049757
+Size (R/openssl_2.3.2.tar.gz) = 1204775 bytes

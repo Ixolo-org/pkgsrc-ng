@@ -1,18 +1,21 @@
-# $NetBSD: Makefile,v 1.22 2016/03/20 09:57:12 pettai Exp $
+# $NetBSD: Makefile,v 1.73 2026/08/24 08:42:31 adam Exp $
 
-DISTNAME=	xmltooling-1.5.6
+DISTNAME=	xmltooling-3.3.0
+PKGREVISION=	7
 CATEGORIES=	textproc
-MASTER_SITES=	http://www.shibboleth.net/downloads/c++-opensaml/2.5.5/
+MASTER_SITES=	http://shibboleth.net/downloads/c++-opensaml/${PKGVERSION_NOREV}/
 
-MAINTAINER=	pettai@NetBSD.org
+MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	http://shibboleth.net/
 COMMENT=	High level interface for XML processing library
 LICENSE=	apache-2.0
 
-USE_LANGUAGES=		c c++
+USE_LANGUAGES=		c c++11
 USE_LIBTOOL=		yes
 GNU_CONFIGURE=		yes
 CONFIGURE_ARGS+=	--disable-doxygen-doc
+CONFIGURE_ARGS+=	--with-boost=${BUILDLINK_PREFIX.boost-libs}
+USE_TOOLS+=		pkg-config
 
 .include "../../devel/boost-libs/buildlink3.mk"
 .include "../../devel/log4shib/buildlink3.mk"
@@ -20,3 +23,4 @@ CONFIGURE_ARGS+=	--disable-doxygen-doc
 .include "../../textproc/xerces-c/buildlink3.mk"
 .include "../../www/curl/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"
+.include "../../mk/tools/replace.mk"

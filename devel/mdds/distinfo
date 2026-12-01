@@ -1,6 +1,6 @@
-$NetBSD: distinfo,v 1.17 2016/03/08 18:50:21 ryoon Exp $
+$NetBSD: distinfo,v 1.25 2025/08/30 04:55:15 ryoon Exp $
 
-SHA1 (mdds-1.1.0.tar.bz2) = 4570846f61b8f37ca5a435aa43899b96e9eaf2ae
-RMD160 (mdds-1.1.0.tar.bz2) = ffc7ae1bbfdc7b0a4731070ad6aa9b5a0228bff4
-SHA512 (mdds-1.1.0.tar.bz2) = 928cb6dffacdb2fe9e67dde094bbd8191137cb58402172d0fc99ed8c7aa6069668c6b1f06e515366a0843325ea051e8e0650aa2142cbc94b107a748a399d7a47
-Size (mdds-1.1.0.tar.bz2) = 258691 bytes
+BLAKE2s (mdds-3.1.0.tar.xz) = a9d2b0ad190c8a8ce891bf709820e75e7d9fe1b76ed505f7d0c50f4512a3ed63
+SHA512 (mdds-3.1.0.tar.xz) = 54620178c44f3bd10515c5f8ff765b252b04890682110a12098b4eb661a80a857d8c71ac2b2641866c4654efbf682578ab9262cc44f19c389c7332d176c6123b
+Size (mdds-3.1.0.tar.xz) = 638576 bytes
+SHA1 (patch-configure) = bfb7ed4b83292475972c09f660f5a4f28b043437

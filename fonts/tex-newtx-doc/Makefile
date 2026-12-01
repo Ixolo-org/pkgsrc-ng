@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.4 2016/06/16 03:57:30 markd Exp $
+# $NetBSD: Makefile,v 1.18 2025/05/10 22:38:02 markd Exp $
 
 DISTNAME=	newtx.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-1.466
-TEXLIVE_REV=	40165
+PKGNAME=	tex-${DISTNAME:S/./-/}-1.756
+TEXLIVE_REV=	73393
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/newtx
+HOMEPAGE=	https://ctan.org/pkg/newtx
 COMMENT=	Documentation for tex-newtx
 LICENSE=	lppl-1.3c
 

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.13 2026/01/11 10:35:08 adam Exp $
+
+BLAKE2s (scikit_image-0.26.0.tar.gz) = 0a582c1d0c8c4f7fe6b721c4d7196450b073dee98c92cf91ca2bea8b6e5eb7a6
+SHA512 (scikit_image-0.26.0.tar.gz) = 30df4fa366d6f9b936f62247734ea26992e6d9af60390cf4bb9d87665dcfb395d27b67a52bf1a89d01ed4fa8dd56357a199201feacd5181c7e7f363a2c898cc5
+Size (scikit_image-0.26.0.tar.gz) = 22729739 bytes

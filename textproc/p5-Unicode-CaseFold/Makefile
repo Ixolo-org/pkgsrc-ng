@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.3 2016/06/08 19:24:41 wiz Exp $
+# $NetBSD: Makefile,v 1.15 2026/07/16 19:05:21 wiz Exp $
 
-DISTNAME=	Unicode-CaseFold-1.00
+DISTNAME=	Unicode-CaseFold-1.01
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	2
+PKGREVISION=	9
 CATEGORIES=	textproc
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Unicode/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/~arodland/Unicode-CaseFold/
+HOMEPAGE=	https://metacpan.org/release/Unicode-CaseFold
 COMMENT=	Unicode case-folding for case-insensitive lookups
 LICENSE=	${PERL5_LICENSE}
 

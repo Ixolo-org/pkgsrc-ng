@@ -1,0 +1,4 @@
+@comment $NetBSD: PLIST,v 1.2 2023/04/09 05:34:11 markd Exp $
+bin/hyperxmp-add-bytecount
+share/texmf-dist/scripts/hyperxmp/hyperxmp-add-bytecount.pl
+share/texmf-dist/tex/latex/hyperxmp/hyperxmp.sty

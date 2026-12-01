@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.13 2015/11/04 02:47:04 agc Exp $
+$NetBSD: distinfo,v 1.17.2.1 2026/11/11 10:54:12 maya Exp $
 
-SHA1 (Catalyst-Plugin-Authentication-0.10023.tar.gz) = bf4344439828aff668278f9ec863ef2df9554c11
-RMD160 (Catalyst-Plugin-Authentication-0.10023.tar.gz) = cd6ee2378e435dd43fd3367f33f8a1fbc7668cbf
-SHA512 (Catalyst-Plugin-Authentication-0.10023.tar.gz) = b0882ea35409226e1592b5f5473bdf8fdf44a1ee228837d1eaba082a94f129315533271c9077f8895af19a695c279e3f5aa649c6100b2fa17a0a0b04884c279f
-Size (Catalyst-Plugin-Authentication-0.10023.tar.gz) = 80041 bytes
+BLAKE2s (Catalyst-Plugin-Authentication-0.10029.tar.gz) = 0558b0cb4d4b870dbdd02642589f564c5f03f9f91e0bfc5e1e880176ca797659
+SHA512 (Catalyst-Plugin-Authentication-0.10029.tar.gz) = 37e59cda3d5d49c3c46314263a890b529cecd432960bc66425c2eb3aa8c66e4df1aa5f06faf544dde59ef00af9787c626212bc19d065c6549bb603b69bc6427e
+Size (Catalyst-Plugin-Authentication-0.10029.tar.gz) = 63636 bytes

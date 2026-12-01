@@ -1,7 +1,6 @@
-$NetBSD: distinfo,v 1.9 2015/11/03 01:43:47 agc Exp $
+$NetBSD: distinfo,v 1.16 2026/06/09 07:03:08 wiz Exp $
 
-SHA1 (convmv-2.0.tar.gz) = 311825c7e42b95b38c2a76b1febd5b97d2b14dca
-RMD160 (convmv-2.0.tar.gz) = 912f2d1630670f4d823b2d58df73a4f667838785
-SHA512 (convmv-2.0.tar.gz) = 9f452551ab4ea7a45ec4e5d4e4d3c4fdb60cae49f048953d16df9ecd9ee3271c2d6748704f010af6ef312d7ce2079ae9c502e04d936419e29257f68596fc4f58
-Size (convmv-2.0.tar.gz) = 29534 bytes
+BLAKE2s (convmv-2.06.tar.gz) = 799c6d3079d5171c27f66b295249d628a6103ded9ddf1d1129e08d21b6821ecb
+SHA512 (convmv-2.06.tar.gz) = a93acb0aa019ec468ec263947c3e0158c51b1b24885e77f62861555c8e80aaa6867eb42045040d09c83488460db0d2edea7327a5354afded2ab02caf7f54204d
+Size (convmv-2.06.tar.gz) = 30897 bytes
 SHA1 (patch-aa) = 294c1713940926745dda0c15e66c585dbb8fe47e

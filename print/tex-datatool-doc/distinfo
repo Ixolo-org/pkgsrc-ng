@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2016/08/07 09:09:38 markd Exp $
+$NetBSD: distinfo,v 1.13 2026/03/29 03:05:04 markd Exp $
 
-SHA1 (tex-datatool-41772/datatool.doc.tar.xz) = a63c34deafcbb11cf4570b3c52f239317db51ff7
-RMD160 (tex-datatool-41772/datatool.doc.tar.xz) = 09f4a11c76e63b1e696c649b32ceb387cca9ef3c
-SHA512 (tex-datatool-41772/datatool.doc.tar.xz) = 1b8f27a6ec55ec811ef20f25fd500cb76c9067561b6d8be5093da51cf4c5664a395ace07b97c59e9507f7bb089dee5ea725076ce042e1d78f7085852f6c94fea
-Size (tex-datatool-41772/datatool.doc.tar.xz) = 2655728 bytes
+BLAKE2s (datatool.doc.r77021.tar.xz) = d74709def7b3b1453ae2b5526fb57c2d73457b3bc04e5ed531db93b56ea4fd29
+SHA512 (datatool.doc.r77021.tar.xz) = b0cc089409f4da6d3d5bbe78ea8461d6c76bda03b44916cab05027b4156912fa9b228b478d97ca53a18fada3c3fb1ab6ac60c0da681f950fb830ea7958ff65bb
+Size (datatool.doc.r77021.tar.xz) = 15856236 bytes

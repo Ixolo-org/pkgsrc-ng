@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.3 2015/12/13 16:55:48 taca Exp $
+$NetBSD: distinfo,v 1.8 2022/09/01 14:46:27 taca Exp $
 
-SHA1 (classifier-reborn-2.0.4.gem) = cf9ccc89cb546ec55c5ad64350b1179717a17488
-RMD160 (classifier-reborn-2.0.4.gem) = d620d916e658c85819cc450346d661c2f96ff9a0
-SHA512 (classifier-reborn-2.0.4.gem) = e6e792646f709b7e0711809a6a358ec61a31cad2b20f70a863396abffd3d5c25e20a7e1568cf49fb22d18eff9f6ad0c79aebb0249923d419b04a70d27761c8b0
-Size (classifier-reborn-2.0.4.gem) = 38400 bytes
+BLAKE2s (classifier-reborn-2.3.0.gem) = d5edb742abef0a694e869bcd290f94fc277732cbaa25d0f5c28132a6c834b6f8
+SHA512 (classifier-reborn-2.3.0.gem) = 992ed73a0b0c571ac6944ad3c76b9e74a43b1696416b78eddcb78bc35ce1168d99e56e7008e7eed2de058f2958f604b3631fe1f2649a676728fe3d116bf0b296
+Size (classifier-reborn-2.3.0.gem) = 51200 bytes

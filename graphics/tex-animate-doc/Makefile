@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.4 2016/08/07 09:01:08 markd Exp $
+# $NetBSD: Makefile,v 1.21 2025/05/09 22:33:26 markd Exp $
 
 DISTNAME=	animate.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-20160727
-TEXLIVE_REV=	41770
+PKGNAME=	tex-${DISTNAME:S/./-/}-20241014
+TEXLIVE_REV=	72548
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/animate
+HOMEPAGE=	https://ctan.org/pkg/animate
 COMMENT=	Documentation for tex-animate
 LICENSE=	lppl-1.3c
 

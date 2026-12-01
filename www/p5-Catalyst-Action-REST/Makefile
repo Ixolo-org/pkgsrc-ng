@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.22 2016/06/08 19:24:57 wiz Exp $
+# $NetBSD: Makefile,v 1.36 2026/07/24 02:07:36 wen Exp $
 
-DISTNAME=	Catalyst-Action-REST-1.20
+DISTNAME=	Catalyst-Action-REST-1.22
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	1
 CATEGORIES=	www perl5
-MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Catalyst/}
+MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/E/ET/ETHER/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Catalyst-Action-REST/
+HOMEPAGE=	https://metacpan.org/release/Catalyst-Action-REST
 COMMENT=	Automated REST Method Dispatching
 LICENSE=	${PERL5_LICENSE}
 
@@ -29,7 +28,7 @@ DEPENDS+=	p5-libwww>=5.831:../../www/p5-libwww
 DEPENDS+=	p5-namespace-autoclean-[0-9]*:../../devel/p5-namespace-autoclean
 
 USE_LANGUAGES=		# empty
-PERL5_PACKLIST= 	auto/Catalyst/Action/REST/.packlist
+PERL5_PACKLIST=		auto/Catalyst/Action/REST/.packlist
 PERL5_MODULE_TYPE=	Module::Install::Bundled
 
 .include "../../lang/perl5/module.mk"

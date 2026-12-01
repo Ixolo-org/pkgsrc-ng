@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2016/02/20 01:50:05 khorben Exp $
+$NetBSD: distinfo,v 1.10 2022/04/12 22:28:04 khorben Exp $
 
-SHA1 (configure-0.2.3.tar.gz) = c05a132db4b4d13d61eb84568c570b72e9e396ae
-RMD160 (configure-0.2.3.tar.gz) = a1f8aaf002f99a6490f241d9fdab18de6a923b8e
-SHA512 (configure-0.2.3.tar.gz) = 323a96687ff577410eeb6b668d6ae6bd6b256d7b72f18b44b2fc55a6891c34de169ce71e03b4209ac20fe378329f192441a73965b950af86ed25a7250c0ac260
-Size (configure-0.2.3.tar.gz) = 43671 bytes
+BLAKE2s (configure-0.4.3.tar.gz) = df5878826e5ae8fc095fbd0f11cae68f1b5cb211e1ed743716c6f390f0d65d1a
+SHA512 (configure-0.4.3.tar.gz) = 1fcd923866b09d7e31787446d359614fe98da66ab2b1eb7f7e48244efe15d6b9f33dea8cbe4b85c0ef81dab46c3d97570d5e23c70a40753f09ef2f7c59f4d971
+Size (configure-0.4.3.tar.gz) = 64866 bytes

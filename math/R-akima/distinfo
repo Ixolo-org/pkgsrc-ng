@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/03 23:33:27 agc Exp $
+$NetBSD: distinfo,v 1.10 2022/12/18 09:36:19 mef Exp $
 
-SHA1 (R/akima_0.5-7.tar.gz) = 7ba0f9510b49f6fcd617e891aa129ee29935a4ab
-RMD160 (R/akima_0.5-7.tar.gz) = e45b7312483873cba622d561460a986b0a60c7eb
-SHA512 (R/akima_0.5-7.tar.gz) = a2faccb5fd1d6c0cff77404e7eac6f22af60b8db19c15f19176343357ff1cc5fb1028f8e447b7058564769c698cc7538ffbcff101d6c1fd2fd57e3517c6dc091
-Size (R/akima_0.5-7.tar.gz) = 185681 bytes
+BLAKE2s (R/akima_0.6-3.4.tar.gz) = 590d2d7ceb4b6044322fbf7ba6958d9584e9cc9307269873860faa5c1f6d25d4
+SHA512 (R/akima_0.6-3.4.tar.gz) = 51e098f47b93a35cfae55c9f570f0520c4230e9401467e4c26d7071c6332dba8ba65edf30e7613984933f86886dc445a4191fb67a5934f6c0926a7aaf4490aa2
+Size (R/akima_0.6-3.4.tar.gz) = 136929 bytes

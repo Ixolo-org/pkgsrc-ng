@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.7 2013/06/04 22:16:27 tron Exp $
+# $NetBSD: Makefile,v 1.12 2025/11/17 11:00:59 wiz Exp $
 
 DISTNAME=	silgraphite-2.3.1
 PKGNAME=	${DISTNAME:S/silgraphite/silgraphite-ft/}
-PKGREVISION=	3
+PKGREVISION=	5
 CATEGORIES=	graphics
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=silgraphite/}
 
 MAINTAINER=	minskim@NetBSD.org
-HOMEPAGE=	http://silgraphite.sourceforge.net/
+HOMEPAGE=	https://silgraphite.sourceforge.net/
 COMMENT=	FreeType wrapper for SIL Graphite
 
 GNU_CONFIGURE=	yes

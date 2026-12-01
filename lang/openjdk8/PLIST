@@ -1,4 +1,4 @@
-@comment $NetBSD: PLIST,v 1.6 2016/08/11 15:34:29 abs Exp $
+@comment $NetBSD: PLIST,v 1.14 2021/06/28 15:59:49 tnn Exp $
 bin/openjdk8-jar
 bin/openjdk8-java
 bin/openjdk8-javac
@@ -6,7 +6,10 @@ bin/openjdk8-javadoc
 bin/openjdk8-javah
 bin/openjdk8-javap
 bin/openjdk8-jcmd
+bin/openjdk8-jhat
+bin/openjdk8-jmap
 bin/openjdk8-jps
+bin/openjdk8-jstack
 bin/openjdk8-keytool
 bin/openjdk8-orbd
 bin/openjdk8-policytool
@@ -18,7 +21,9 @@ java/openjdk8/ASSEMBLY_EXCEPTION
 java/openjdk8/LICENSE
 java/openjdk8/THIRD_PARTY_README
 ${PLIST.x11}java/openjdk8/bin/appletviewer
+java/openjdk8/bin/clhsdb
 java/openjdk8/bin/extcheck
+java/openjdk8/bin/hsdb
 java/openjdk8/bin/idlj
 java/openjdk8/bin/jar
 java/openjdk8/bin/jarsigner
@@ -32,6 +37,7 @@ java/openjdk8/bin/jcmd
 java/openjdk8/bin/jconsole
 java/openjdk8/bin/jdb
 java/openjdk8/bin/jdeps
+${PLIST.native}java/openjdk8/bin/jfr
 java/openjdk8/bin/jhat
 java/openjdk8/bin/jinfo
 java/openjdk8/bin/jjs
@@ -397,8 +403,8 @@ java/openjdk8/jre/lib/content-types.properties
 java/openjdk8/jre/lib/currency.data
 java/openjdk8/jre/lib/ext/cldrdata.jar
 java/openjdk8/jre/lib/ext/dnsns.jar
-java/openjdk8/jre/lib/ext/localedata.jar
 java/openjdk8/jre/lib/ext/jaccess.jar
+java/openjdk8/jre/lib/ext/localedata.jar
 java/openjdk8/jre/lib/ext/meta-index
 java/openjdk8/jre/lib/ext/nashorn.jar
 java/openjdk8/jre/lib/ext/sunec.jar
@@ -418,6 +424,9 @@ java/openjdk8/jre/lib/images/cursors/motif_LinkNoDrop32x32.gif
 java/openjdk8/jre/lib/images/cursors/motif_MoveDrop32x32.gif
 java/openjdk8/jre/lib/images/cursors/motif_MoveNoDrop32x32.gif
 java/openjdk8/jre/lib/jce.jar
+${PLIST.native}java/openjdk8/jre/lib/jfr.jar
+${PLIST.native}java/openjdk8/jre/lib/jfr/default.jfc
+${PLIST.native}java/openjdk8/jre/lib/jfr/profile.jfc
 java/openjdk8/jre/lib/jsse.jar
 java/openjdk8/jre/lib/jvm.hprof.txt
 java/openjdk8/jre/lib/logging.properties
@@ -432,12 +441,14 @@ java/openjdk8/jre/lib/psfont.properties.ja
 java/openjdk8/jre/lib/psfontj2d.properties
 java/openjdk8/jre/lib/resources.jar
 java/openjdk8/jre/lib/rt.jar
-java/openjdk8/jre/lib/security/US_export_policy.jar
 java/openjdk8/jre/lib/security/blacklisted.certs
 java/openjdk8/jre/lib/security/cacerts
 java/openjdk8/jre/lib/security/java.policy
 java/openjdk8/jre/lib/security/java.security
-java/openjdk8/jre/lib/security/local_policy.jar
+java/openjdk8/jre/lib/security/policy/limited/US_export_policy.jar
+java/openjdk8/jre/lib/security/policy/limited/local_policy.jar
+java/openjdk8/jre/lib/security/policy/unlimited/US_export_policy.jar
+java/openjdk8/jre/lib/security/policy/unlimited/local_policy.jar
 java/openjdk8/jre/lib/sound.properties
 java/openjdk8/jre/lib/tzdb.dat
 java/openjdk8/lib/${ARCH}/jexec

@@ -1,7 +1,7 @@
-/* $NetBSD: common.h,v 1.4 2015/04/19 13:30:35 tnn Exp $ */
+/* $NetBSD: common.h,v 1.10 2022/04/04 11:22:51 riastradh Exp $ */
 
 /*-
- * Copyright (c) 2009 Joerg Sonnenberger <joerg@NetBSD.org>.
+ * Copyright (c) 2009, 2017 Joerg Sonnenberger <joerg@NetBSD.org>.
  * All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without
@@ -42,7 +42,20 @@ extern const char library_name_chars[];
 extern char *exec_path;
 extern char *exec_name;
 extern char *wrksrc;
+extern char *sysroot;
 extern int debug;
+
+enum operation_mode {
+	mode_unknown,
+	mode_preprocess,
+	mode_assemble,
+	mode_compile,
+	mode_link_executable,
+	mode_link_omagic,
+	mode_link_relocatable,
+	mode_link_shared
+};
+extern enum operation_mode current_operation_mode;
 
 TAILQ_HEAD(arglist, argument);
 
@@ -58,7 +71,7 @@ char	*concat(const char *, const char *);
 char	*concat2(const char *, const char *, size_t);
 void	arglist_from_argc(struct arglist *, int, char **);
 void	arglist_apply_config(struct arglist *);
-int	command_exec(struct arglist *, int);
+int	command_exec(struct arglist *, int, char **);
 size_t	wrapper_hash(const char *);
 size_t	wrapper_hash2(const char *, size_t);
 
@@ -84,6 +97,9 @@ void	*xrealloc(void *, size_t);
 char	*xstrdup(const char *);
 char	*xstrndup(const char *, size_t);
 
+void	operation_mode_as(void);
+
+void	operation_mode_cc(struct arglist *);
 void	normalise_cc(struct arglist *);
 void	cleanup_cc(struct arglist *args);
 void	transform_cc(struct arglist *args);
@@ -95,6 +111,7 @@ void	init_generic_transform(void);
 void	register_generic_transform(const char *);
 void	generic_transform_cc(struct arglist *);
 
+void	operation_mode_ld(struct arglist *);
 void	normalise_ld(struct arglist *);
 void	generic_transform_ld(struct arglist *);
 
@@ -104,5 +121,7 @@ void	fixup_libtool(struct arglist *);
 #ifdef NEED_MI_VECTOR_HASH
 void	mi_vector_hash(const void *, size_t, uint32_t, uint32_t[3]);
 #endif
+
+#define isabs(a) ((a) == '/')
 
 #endif

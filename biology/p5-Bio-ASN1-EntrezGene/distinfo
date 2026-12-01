@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/02 18:42:22 agc Exp $
+$NetBSD: distinfo,v 1.6 2021/10/26 10:03:42 nia Exp $
 
-SHA1 (Bio-ASN1-EntrezGene-1.70.tar.gz) = 124773ee99463aa10d63da5454e8ed1e1dd3f762
-RMD160 (Bio-ASN1-EntrezGene-1.70.tar.gz) = 5924d9a3f2634a2331da96ecaaf943760d4ea47f
-SHA512 (Bio-ASN1-EntrezGene-1.70.tar.gz) = 72ab5d1741bfd699bb38496590d267fc29f1d75e462ee9586a3ee01b0a0741bd1de5ad41d8e47a7afce993caa2bbea2ae2e8b7c716f727c1d65a66a860a3f8cf
-Size (Bio-ASN1-EntrezGene-1.70.tar.gz) = 46969 bytes
+BLAKE2s (Bio-ASN1-EntrezGene-1.73.tar.gz) = 1705d771f0491073d17f193a0b659b712fdc4d9974bd49cff3077812f11b3c33
+SHA512 (Bio-ASN1-EntrezGene-1.73.tar.gz) = b94f3b4f394861178a405f82a8d929c9be2f8f23b911f5737ab80da0dc30a6cf5fb3166a783b5e172de4ba99094a02ffc03dc456e55f46079042ab7ec03b53dc
+Size (Bio-ASN1-EntrezGene-1.73.tar.gz) = 157307 bytes

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.8 2016/06/16 04:06:02 markd Exp $
+$NetBSD: distinfo,v 1.24 2026/04/03 05:50:40 markd Exp $
 
-SHA1 (tex-context-41282/context.doc.tar.xz) = 05828bd012397bd4a33b8a36739f7bbcfb378f0e
-RMD160 (tex-context-41282/context.doc.tar.xz) = b0a96e08936247bb2d45fb846e6b8d5dcd519cd8
-SHA512 (tex-context-41282/context.doc.tar.xz) = f9c77b26ac7ea5eef26f959e7b1ddb21fca1e87cde1de63015035c4b7adfa7500ada39df64fa9479aa0b54abc7931217d01cd211ba79cd9c02c18593f03437b6
-Size (tex-context-41282/context.doc.tar.xz) = 15000612 bytes
+BLAKE2s (context.doc.r78526.tar.xz) = ed0272e34bfe4c945e2910b4fcc0d99d7d8f2943f81ea61e5e4b766db1ba8b58
+SHA512 (context.doc.r78526.tar.xz) = da03d578fa3b0dcecb602619d7510845a7fa06d54409d6444d489d26ff1feeb7f59b87c41d28b2db6b9b5028cf0527eccadbbed397ba076fed35d26e4f1544af
+Size (context.doc.r78526.tar.xz) = 120110364 bytes

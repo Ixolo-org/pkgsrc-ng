@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2025/12/26 10:17:57 adam Exp $
+
+BLAKE2s (intervaltree-3.2.1.tar.gz) = 9d78731e3f227e63366c0669c71e789bafc95bc7106160c96af17e895603bc15
+SHA512 (intervaltree-3.2.1.tar.gz) = c38a4943fb70d39559e159a397eef686ce8df80fed2293cf32bcbfac5cb53a0893e4f93351bd49f80c61cd1b91c9f6c8dfd0ee56e74b4bbe66aa82eeca28316c
+Size (intervaltree-3.2.1.tar.gz) = 1231531 bytes

@@ -1,15 +1,16 @@
-# $NetBSD: Makefile,v 1.8 2016/01/10 11:49:10 szptvlfn Exp $
+# $NetBSD: Makefile,v 1.26 2025/08/13 11:07:28 pho Exp $
 
-DISTNAME=	blaze-markup-0.6.1.1
-PKGREVISION=	5
+DISTNAME=	blaze-markup-0.8.3.0
+PKGREVISION=	4
 CATEGORIES=	textproc
 
 MAINTAINER=	szptvlfn@NetBSD.org
 COMMENT=	Blazingly fast markup combinator library for Haskell
 LICENSE=	modified-bsd
 
+HASKELL_UNRESTRICT_DEPENDENCIES+=	\
+	text
 
-.include "../../mk/haskell.mk"
 .include "../../devel/hs-blaze-builder/buildlink3.mk"
-.include "../../devel/hs-text/buildlink3.mk"
+.include "../../mk/haskell.mk"
 .include "../../mk/bsd.pkg.mk"

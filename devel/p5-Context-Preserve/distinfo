@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 03:28:05 agc Exp $
+$NetBSD: distinfo,v 1.7 2021/10/26 10:16:18 nia Exp $
 
-SHA1 (Context-Preserve-0.01.tar.gz) = 0cf4e0bfd6ef3967b6671ff1ed93d51536d53806
-RMD160 (Context-Preserve-0.01.tar.gz) = 7823a552765028d885c1ab00473965d81de6b6ef
-SHA512 (Context-Preserve-0.01.tar.gz) = f579fdb935fb3d73375d1420db4f2357fae8a9feb350f5967f17dfe67074c02a5567180151fff6387324d995782a720e704cb0f5f5332623e88730117c3fe160
-Size (Context-Preserve-0.01.tar.gz) = 13158 bytes
+BLAKE2s (Context-Preserve-0.03.tar.gz) = 4c1516f4c774adcdafd15bb7fec39e5352d66e7bdd21229cb55a089dc6f7384f
+SHA512 (Context-Preserve-0.03.tar.gz) = a5f412d553ba2ded7302f594b920bd9c04021c5ec60e94939da097a0fa2de61a0b49dd864e3212eb9b3a7d5236295e1923452e81d56789ae6852c73ec3086cea
+Size (Context-Preserve-0.03.tar.gz) = 25915 bytes

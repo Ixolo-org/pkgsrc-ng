@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.7 2016/04/29 13:23:06 mef Exp $
+$NetBSD: distinfo,v 1.11 2023/12/17 05:43:44 mef Exp $
 
-SHA1 (Lexical-SealRequireHints-0.010.tar.gz) = afb6a3df0149dbf434426c261fcc5a415c7a3d7d
-RMD160 (Lexical-SealRequireHints-0.010.tar.gz) = 107ee569b01f57b06d97962a531b48db074effdb
-SHA512 (Lexical-SealRequireHints-0.010.tar.gz) = 4c71a22397ae689349bf45c1b2177108008158052b341f9d9b09e5d97c55cd538bb427c041389c4edf8584be292bf4b1f42abdff573510a0a64fb69e5166aecd
-Size (Lexical-SealRequireHints-0.010.tar.gz) = 20903 bytes
+BLAKE2s (Lexical-SealRequireHints-0.012.tar.gz) = 5a8a830f265848b64657e286be208df52e489ca573b51d4ddffd7d1ced240091
+SHA512 (Lexical-SealRequireHints-0.012.tar.gz) = 14326aeb9ee6ff0bf60d155709758f24cb8626b7848273ebbc4a58ee587091e9ad302b2f380dff90e5a9bf8801d6823f7f93be1761909ed8778fd2871311e728
+Size (Lexical-SealRequireHints-0.012.tar.gz) = 28463 bytes

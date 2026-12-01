@@ -1,30 +1,34 @@
-# $NetBSD: Makefile,v 1.16 2016/07/09 13:03:34 wiz Exp $
+# $NetBSD: Makefile,v 1.37 2026/01/20 08:22:09 wiz Exp $
 
-DISTNAME=	zfec-1.4.24
+DISTNAME=	zfec-1.5.7.4
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
 PKGREVISION=	1
-CATEGORIES=	converters
+CATEGORIES=	converters python
 MASTER_SITES=	${MASTER_SITE_PYPI:=z/zfec/}
 
-MAINTAINER=	gdt@ir.bbn.com
-HOMEPAGE=	http://pypi.python.org/pypi/zfec/
-COMMENT=	Fast erasure codec
+MAINTAINER=	gdt@NetBSD.org
+HOMEPAGE=	https://github.com/tahoe-lafs/zfec
+COMMENT=	Efficient, portable erasure coding tool
 LICENSE=	gnu-gpl-v2
 
-BUILD_DEPENDS+=	${PYPKGPREFIX}-darcsver-[0-9]*:../../devel/py-darcsver
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools-[0-9]*:../../devel/py-setuptools
+DEPENDS+=	${PYPKGPREFIX}-pyutil>=3.0.0:../../devel/py-pyutil
+TEST_DEPENDS+=	${PYPKGPREFIX}-setuptools_trial-[0-9]*:../../devel/py-setuptools_trial
+TEST_DEPENDS+=	${PYPKGPREFIX}-twisted-[0-9]*:../../net/py-twisted
 
-DEPENDS+=	${PYPKGPREFIX}-argparse-[0-9]*:../../devel/py-argparse
-DEPENDS+=	${PYPKGPREFIX}-setuptools_trial-[0-9]*:../../devel/py-setuptools_trial
-DEPENDS+=	${PYPKGPREFIX}-expat-[0-9]*:../../textproc/py-expat
+REPLACE_PYTHON+=	zfec/cmdline_zfec.py
+REPLACE_PYTHON+=	zfec/cmdline_zunfec.py
+REPLACE_PYTHON+=	zfec/test/test_zfec.py
 
-CFLAGS.SunOS+=	-std=c99 -D_XOPEN_SOURCE=600
+CFLAGS+=	-Wno-implicit-function-declaration
 
-REPLACE_INTERPRETER+=  python
-REPLACE.python.old=    /usr/bin/env python
-REPLACE.python.new=    ${PYTHONBIN}
-REPLACE_FILES.python=  zfec/cmdline_zfec.py zfec/cmdline_zunfec.py zfec/test/test_zfec.py
+post-install:
+.for bin in zfec zunfec
+	cd ${DESTDIR}${PREFIX}/bin && \
+	${MV} ${bin} ${bin}-${PYVERSSUFFIX} || ${TRUE}
+.endfor
 
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # py-twisted via py-setuptools_trial
-
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/batteries-included.mk"
+.include "../../lang/python/application.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2026/06/13 00:06:49 mef Exp $
+
+BLAKE2s (R/Deriv_4.2.0.tar.gz) = fd05b10c369714c1db864b24762199a8e4a06c82a4408eb0a0449fb2249bba7e
+SHA512 (R/Deriv_4.2.0.tar.gz) = e4873693d65b30143de7b7ebbab023567481626fafba9a664f0477057fdb7baeda4fe9107c87f1c9efdde6593fe36f1f1a68058beb3d965d5592f469965e7323
+Size (R/Deriv_4.2.0.tar.gz) = 38752 bytes

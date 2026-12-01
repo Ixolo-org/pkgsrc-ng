@@ -1,15 +1,15 @@
-# $NetBSD: Makefile,v 1.5 2015/06/14 12:50:02 markd Exp $
+# $NetBSD: Makefile,v 1.11 2024/11/13 01:33:19 markd Exp $
 
 DISTNAME=	cyrillic
-PKGNAME=	tex-${DISTNAME}-2015
-TEXLIVE_REV=	36834
+PKGNAME=	tex-${DISTNAME}-20240603
+TEXLIVE_REV=	71408
 
 MAINTAINER=	minskim@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/cyrillic
+HOMEPAGE=	https://ctan.org/pkg/latex-cyrillic
 COMMENT=	Support for Cyrillic fonts in LaTeX
 LICENSE=	lppl-1.3c
 
-CONFLICTS+=	teTeX-texmf<=3.0nb24
+DEPENDS+=	tex-cyrillic-bin-[0-9]*:../../print/tex-cyrillic-bin
 
 .include "../../print/texlive/package.mk"
 .include "../../mk/bsd.pkg.mk"

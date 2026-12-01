@@ -1,6 +1,7 @@
-# $NetBSD: Makefile,v 1.67 2016/02/25 15:49:44 jperkin Exp $
+# $NetBSD: Makefile,v 1.86 2026/09/02 19:03:46 wiz Exp $
 
 PKGNAME=	mencoder-${MPLAYER_VERSION}
+PKGREVISION=	2
 
 COMMENT=	Simple movie encoder for MPlayer-playable movies
 
@@ -29,8 +30,6 @@ do-install:
 			${DESTDIR}${PREFIX}/${PKGMANDIR}/man1/mencoder.1.gz; \
 	fi
 
-.include "../../multimedia/mplayer-share/Makefile.depends"
-
+.include "../../multimedia/mplayer-share/depends.mk"
 .include "../../mk/termcap.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"
-.include "../../multimedia/mplayer-share/Makefile.cflags"

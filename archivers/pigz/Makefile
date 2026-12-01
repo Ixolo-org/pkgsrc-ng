@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.8 2015/02/08 16:04:28 fhajny Exp $
+# $NetBSD: Makefile,v 1.13 2024/09/19 09:23:34 nia Exp $
 
-DISTNAME=	pigz-2.3.3
+DISTNAME=	pigz-2.8
 CATEGORIES=	archivers
-MASTER_SITES=	http://zlib.net/pigz/
+MASTER_SITES=	https://zlib.net/pigz/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://zlib.net/pigz/
+HOMEPAGE=	https://zlib.net/pigz/
 COMMENT=	Parallel implementation of gzip
 LICENSE=	modified-bsd
 

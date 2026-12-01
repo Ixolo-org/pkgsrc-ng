@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2026/08/20 05:24:04 adam Exp $
+
+BLAKE2s (zipstream_ng-1.9.3.tar.gz) = f7077b15b22058034577caa1e3adf6c0142e031dd0df2484d56d8d9572b394bd
+SHA512 (zipstream_ng-1.9.3.tar.gz) = 1a2ede2811f0d57aeb833a4e053ed77f8c7fc7c2148d3deafade8e0f651cba43a4eeefc4385839354031665fe9b700785eb1c84563c2ae185e20bfe1426adb01
+Size (zipstream_ng-1.9.3.tar.gz) = 32729 bytes

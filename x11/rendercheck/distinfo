@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/04 03:28:53 agc Exp $
+$NetBSD: distinfo,v 1.7 2024/04/23 21:25:58 wiz Exp $
 
-SHA1 (rendercheck-1.5.tar.bz2) = dac876f347ee97c09b050c83de3a7b67546c8fe0
-RMD160 (rendercheck-1.5.tar.bz2) = e3cf47928162d4616e47bb44893c79b450311fc6
-SHA512 (rendercheck-1.5.tar.bz2) = ffa1abf317f85a8bcef3544e3f810b34567553524ac0a784d2a67470e0811854d7983af8600a04aadecf42871ccb83ad5c0e9e25179142fda2a8f5853a07f616
-Size (rendercheck-1.5.tar.bz2) = 143656 bytes
+BLAKE2s (rendercheck-1.6.tar.xz) = 42b5b4e26d64f56b8d9806d759599342e837033b3e569227e38123a99cf1d6c5
+SHA512 (rendercheck-1.6.tar.xz) = 0cc5372a318d4a28d63d82a2efc42f15b810186ce91b226bc5b962520637b628b1ae991a9e7745f8239c4fd100bf8f8eab79bc3803a01cad6827022af49be1a3
+Size (rendercheck-1.6.tar.xz) = 23996 bytes

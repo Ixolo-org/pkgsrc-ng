@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.3 2026/08/20 10:42:42 adam Exp $
+
+BLAKE2s (uv_dynamic_versioning-0.14.1.tar.gz) = a05b14d7ccc194b4f6f1979b6abff0ce3d8db421e6a0fbea245fec0348a9d4cd
+SHA512 (uv_dynamic_versioning-0.14.1.tar.gz) = ceb909615dedeff25a7702c83661cb68f79b95c56703658f1193df4bf23874d71eed9fb850cc5793348a83bf7d74f6b034d669aae75380d79445e3dffcc9553f
+Size (uv_dynamic_versioning-0.14.1.tar.gz) = 42153 bytes

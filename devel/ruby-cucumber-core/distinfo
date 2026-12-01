@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.19 2026/02/03 15:03:34 taca Exp $
+
+BLAKE2s (cucumber-core-15.4.0.gem) = 1ec81edfe7f6413785ad6f393548c90df47ce7903ee5c8dc6dbc63f586c7c6fa
+SHA512 (cucumber-core-15.4.0.gem) = 5ddc1cdd1debde840de292860c2f786c732947a38fd86e1be01442b345bf1e8caf82779a9025c8aa563153f8d83ef161b6fa939c611b248f272ad4122cc09a27
+Size (cucumber-core-15.4.0.gem) = 23040 bytes

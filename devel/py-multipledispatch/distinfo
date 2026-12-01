@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2023/07/21 07:56:10 adam Exp $
+
+BLAKE2s (multipledispatch-1.0.0.tar.gz) = 8da02e9763f505af94c21a4bb47f408a6c2f059093f89be359bd688f20becec8
+SHA512 (multipledispatch-1.0.0.tar.gz) = 26e0cc1ee36ee85186249941580abdd892e5753dc6cf269bc4a8336f84b38faca3f28fd3af07688bf8bf0d5838218c1180c874a398d9496bd210654510878914
+Size (multipledispatch-1.0.0.tar.gz) = 12385 bytes

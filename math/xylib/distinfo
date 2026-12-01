@@ -1,7 +1,6 @@
-$NetBSD: distinfo,v 1.6 2015/11/03 23:33:46 agc Exp $
+$NetBSD: distinfo,v 1.13 2023/06/07 06:58:46 wiz Exp $
 
-SHA1 (xylib-1.0.tar.bz2) = 3664b6753e11673e637ced473ce00d24ff0ce338
-RMD160 (xylib-1.0.tar.bz2) = 3a125a7d08a60fa65e22a0b09122069a160ebfac
-SHA512 (xylib-1.0.tar.bz2) = 765f111729b2e4b42a3f127e2279fdb50da52a20ada9fff2baba55b27ba30406b0edf4c0b58287eacbf4ec20818641201b7b78324b8752c9094568179924fe31
-Size (xylib-1.0.tar.bz2) = 287286 bytes
-SHA1 (patch-xylib_cache.h) = a34d702b8b5a4525255717f0971e1fa1f651cfee
+BLAKE2s (xylib-1.6.tar.bz2) = 1458401311e31b230bd95cfbaeb8c9026049d32b2e2647a8e1ea87a9fe8113f8
+SHA512 (xylib-1.6.tar.bz2) = 9861cbf03f8b921a93a2d32a529ff94d77723e2510cd61096b4b85f91af4be6330ed82e8da94bc45dbca7f9814077360d1dae204315b28c2b6d85e3d2c7f6696
+Size (xylib-1.6.tar.bz2) = 370765 bytes
+SHA1 (patch-Makefile.in) = a2baddfb61b80b5a6d781755e97fcac5b2851cf9

@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.35 2016/08/03 10:22:59 adam Exp $
+# $NetBSD: Makefile,v 1.65 2026/09/02 19:03:04 wiz Exp $
 #
 
 DISTNAME=	ibus-handwrite-3.0.0
-PKGREVISION=	2
+PKGREVISION=	31
 CATEGORIES=	inputmethod
 MASTER_SITES=	https://github.com/microcai/ibus-handwrite/releases/download/${PKGVERSION_NOREV:R}/
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://code.google.com/p/ibus-handwrite/
+HOMEPAGE=	https://code.google.com/archive/p/ibus-handwrite/
 COMMENT=	Handwrite recognizer for ibus
 LICENSE=	gnu-gpl-v3
 

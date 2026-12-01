@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/03 03:29:12 agc Exp $
+$NetBSD: distinfo,v 1.13 2026/02/17 14:08:35 adam Exp $
 
-SHA1 (py2app-0.9.tar.gz) = 7a3e436b5c8f8da00d12e7b76b2f7ba282066902
-RMD160 (py2app-0.9.tar.gz) = 75f645d0605cf883dae7e05f6b597348e4ba6d63
-SHA512 (py2app-0.9.tar.gz) = 83af2c8a89ad2740bc35567abbe1726654b149c0ad73b0673d873ffc20b9af90d33be23dc174f6be6fa5efdd383f2972e2b28ea217508cca06c2d0de8cba2e1d
-Size (py2app-0.9.tar.gz) = 1665337 bytes
+BLAKE2s (py2app-0.28.10.tar.gz) = ddfc3d6678cf8118100c2b57192c77ad10d1a4301fb0d5f36d2b5e9e7fbc843f
+SHA512 (py2app-0.28.10.tar.gz) = d2f9f2fadcf9b94cd37b09cc1e473cf8d8fffb174dbea195823d43551a7fdcb79c294df9bab6beb567063c94ff2f34ea066b83325d108428b52aa65c4ba6ec34
+Size (py2app-0.28.10.tar.gz) = 1143601 bytes

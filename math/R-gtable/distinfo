@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2024/11/03 06:33:55 mef Exp $
+
+BLAKE2s (R/gtable_0.3.6.tar.gz) = e981aa1d8a59a0d7b8178ce11019116903bb4f8af9f2ad63b5bf22969f6d85e4
+SHA512 (R/gtable_0.3.6.tar.gz) = 6a95e7879edad1a1c41f0a97ad9a0ba671ab11f1c52f20ccede815b75104634f952c1ee6ce6b45d63122ef29e0a2900762658f1617250607b279f9444472e17b
+Size (R/gtable_0.3.6.tar.gz) = 148148 bytes

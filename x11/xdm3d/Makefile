@@ -1,16 +1,15 @@
-# $NetBSD: Makefile,v 1.29 2015/10/14 20:17:28 wiz Exp $
+# $NetBSD: Makefile,v 1.33 2026/08/03 13:12:33 wiz Exp $
 
 DISTNAME=		xdm3d-1.0
 PKGREVISION=		7
 CATEGORIES=		x11
 MASTER_SITES=		${MASTER_SITE_LOCAL}
 
-PATCHFILES=		xdm3d-jumbo-patch-20130616.gz
 PATCH_SITES=		http://www.NetBSD.org/~dholland/patchkits/xdm3d/
-PATCH_DIST_STRIP= -p1
+PATCHFILES=		xdm3d-jumbo-patch-20130616.gz
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.hijinks.com/~spade/linux/XBanner/
+#HOMEPAGE=		http://www.hijinks.com/~spade/linux/XBanner/
 COMMENT=		Replacement for xdm with 3D effects
 
 WRKSRC=			${WRKDIR}/xdm
@@ -23,9 +22,9 @@ INSTALLATION_DIRS=	bin
 .include "../../mk/bsd.prefs.mk"
 
 .if exists(${X11BASE}/lib/X11/xdm)
-XDMDIR=${X11BASE}/lib/X11/xdm
+XDMDIR=	${X11BASE}/lib/X11/xdm
 .elif exists(/etc/X11/xdm)
-XDMDIR=/etc/X11/xdm
+XDMDIR=	/etc/X11/xdm
 .else
 PKG_FAIL_REASON+=	"Cannot find xdm directory."
 .endif
@@ -34,10 +33,10 @@ PKG_FAIL_REASON+=	"Cannot find xdm directory."
 .if ${OPSYS} == "NetBSD"
 .  if ${X11_TYPE} == "native"
 # wrong in 5.x's native X
-IMAKEOPTS+=-DHasSecureRPC=NO
+IMAKEOPTS+=		-DHasSecureRPC=NO
 BUILDLINK_TRANSFORM+=	rm:-DSECURE_RPC
 .  endif
-IMAKEOPTS+=-DHasSetUserContext=YES
+IMAKEOPTS+=		-DHasSetUserContext=YES
 .endif
 
 do-install:

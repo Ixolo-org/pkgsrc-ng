@@ -1,11 +1,11 @@
-$NetBSD: patch-libgammu_phone_at_at-sms.c,v 1.3 2015/08/17 16:42:53 leot Exp $
+$NetBSD: patch-libgammu_phone_at_at-sms.c,v 1.5 2026/08/21 11:52:39 adam Exp $
 
-Don't use strcharnul from the helper library, it doesn't end up as PIC
-when compiled with Clang.
+Don't use strcharnul from the helper library, it doesn't end 
+up as PIC when compiled with Clang.
 
---- libgammu/phone/at/at-sms.c.orig	2015-08-14 12:32:29.000000000 +0000
+--- libgammu/phone/at/at-sms.c.orig	2026-08-19 10:48:50.000000000 +0000
 +++ libgammu/phone/at/at-sms.c
-@@ -112,6 +112,9 @@ GSM_Error ATGEN_ReplyGetSMSMemories(GSM_
+@@ -118,6 +118,9 @@ GSM_Error ATGEN_ReplyGetSMSMemories(GSM_
  		if (pos_start != NULL) {
  			/* Detect which memories we can use for saving */
  			pos_end = strchrnul(pos_start + 1, ')');

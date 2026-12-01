@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.32 2026/05/05 13:58:28 taca Exp $
+
+BLAKE2s (tk-0.6.0.gem) = 71670844cc60e3f66d8a673b3856e9de274fb0f9c7956f3782885c1759d6a2a2
+SHA512 (tk-0.6.0.gem) = abf40bb5a9b5e76499d59b731bf8b70d6dd631cc26ee49a4c57e6e6b70837da411a9daa7cc5c08ec180bf851412bc1c9f804eb42ad52ba16c06941beeae2c07f
+Size (tk-0.6.0.gem) = 1721344 bytes

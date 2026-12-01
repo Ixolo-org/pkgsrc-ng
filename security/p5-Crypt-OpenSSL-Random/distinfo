@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2016/02/10 04:25:56 wen Exp $
+$NetBSD: distinfo,v 1.11 2024/07/08 14:30:22 wen Exp $
 
-SHA1 (Crypt-OpenSSL-Random-0.11.tar.gz) = 4606656444ac4aeff50274cd85737ac169a5f904
-RMD160 (Crypt-OpenSSL-Random-0.11.tar.gz) = 64d68cd1db9659e6f10783ee6d1d06d7b8632abb
-SHA512 (Crypt-OpenSSL-Random-0.11.tar.gz) = c579cb2b586dbabd697a9c7c989a360ed4bd8e9b28d7c93ad99a86bd9bd680a89c3fa77f6315a1105fd41bfdfa18087ca4cd51fb320faad7a6be9b90e3e69b95
-Size (Crypt-OpenSSL-Random-0.11.tar.gz) = 15161 bytes
+BLAKE2s (Crypt-OpenSSL-Random-0.17.tar.gz) = 599ca7d15025e5621afe25ce8633578f908fcd6bc9518fb558860ee9515abe83
+SHA512 (Crypt-OpenSSL-Random-0.17.tar.gz) = a73a9c5c7d361467dace1ea34169e211ba7a11e29c84e9a87568a3cccf28c4cf317c39ee9c4b697e06dac408bb4c2446dd948289da9a77daf8283f27abdc2887
+Size (Crypt-OpenSSL-Random-0.17.tar.gz) = 19234 bytes

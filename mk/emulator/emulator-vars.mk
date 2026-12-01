@@ -1,4 +1,4 @@
-# $NetBSD: emulator-vars.mk,v 1.9 2015/09/08 11:36:34 jperkin Exp $
+# $NetBSD: emulator-vars.mk,v 1.11 2021/05/11 14:56:47 hauke Exp $
 #
 # This file is included by bsd.prefs.mk only if EMUL_PLATFORMS is defined
 # and non-empty.
@@ -89,13 +89,14 @@ _EMUL_PREFER.netbsd-sparc64=	netbsd-sparc solaris-sparc64 solaris-sparc sunos-sp
 _EMUL_PREFER.netbsd-sparc=	solaris-sparc sunos-sparc
 _EMUL_PREFER.netbsd-x86_64=	netbsd-i386 linux-x86_64 linux-i386
 
-_EMUL_PREFER.dragonfly-i386=	linux-i386
-
 _EMUL_PREFER.solaris-sparc64=	solaris-sparc
 _EMUL_PREFER.solaris-x86_64=	solaris-i386
 
 _EMUL_PREFER.linux-sparc64=	linux-sparc
 _EMUL_PREFER.linux-x86_64=	linux-i386
+
+_EMUL_PREFER.freebsd-i386=	linux-i386
+_EMUL_PREFER.freebsd-x86_64=	linux-x86_64 linux-i386
 
 # Prefer "emulating" the native operating system, then fall back to
 # the other preferences listed above.

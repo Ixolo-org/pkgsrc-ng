@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2015/12/27 15:43:59 wiz Exp $
+$NetBSD: distinfo,v 1.22 2025/04/14 07:57:34 adam Exp $
 
-SHA1 (diffoscope-44.tar.gz) = a8e991292fe101caab0350ffa43f3341f513b9f3
-RMD160 (diffoscope-44.tar.gz) = 3b49f689fde98434c193acba588555af9669ea22
-SHA512 (diffoscope-44.tar.gz) = 0f344c6b5781d312b0dda9711cde5117983d358c629f6137aa745d367ed4cc5c3d46c8d62704a4f8f1df60034c24117c04a44ec09221fb481f0431df13bd2c8e
-Size (diffoscope-44.tar.gz) = 334834 bytes
+BLAKE2s (diffoscope-294.tar.gz) = a610cd0e4709360371cb98010452b682a06b629a36e5558bbe46067cbbb005cc
+SHA512 (diffoscope-294.tar.gz) = 28574bcb5bada16b30d11f58b7da99e1001a025748777a348a1f615bf7e4c2038090eac680395bb94048c33dfa89230f5fddf797b0672582f90bbf95c8fa4cfe
+Size (diffoscope-294.tar.gz) = 3180863 bytes

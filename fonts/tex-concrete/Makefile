@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.1 2015/05/05 14:51:53 wiz Exp $
+# $NetBSD: Makefile,v 1.4 2021/06/03 06:26:18 markd Exp $
 
 DISTNAME=	concrete
-PKGNAME=	tex-${DISTNAME}-2014
-TEXLIVE_REV=	15878
+PKGNAME=	tex-${DISTNAME}-2021
+TEXLIVE_REV=	57963
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/concrete
+HOMEPAGE=	https://ctan.org/pkg/concrete
 COMMENT=	Concrete Roman fonts
-# LICENSE=	knuth
+LICENSE=	public-domain
 
 .include "../../print/texlive/package.mk"
 .include "../../mk/bsd.pkg.mk"

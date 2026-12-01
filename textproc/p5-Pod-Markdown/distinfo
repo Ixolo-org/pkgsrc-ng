@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2016/06/05 07:29:14 wen Exp $
+$NetBSD: distinfo,v 1.11 2024/01/07 13:07:51 wen Exp $
 
-SHA1 (Pod-Markdown-3.005.tar.gz) = cba928c9150051327a88cfc3faab1735cafb3c6d
-RMD160 (Pod-Markdown-3.005.tar.gz) = 9202971eed87ca2ad9225e5493278c1f2d667142
-SHA512 (Pod-Markdown-3.005.tar.gz) = 1fb9879913a5f9229267c84bbe97aee624330f3079827f18aa7db31de0b70e0ef0df55ea2ea01655f4b335c7b2338bdc1e5156f49088d6ce048bfa38713ee2c8
-Size (Pod-Markdown-3.005.tar.gz) = 57716 bytes
+BLAKE2s (Pod-Markdown-3.400.tar.gz) = 7804873d390174a6a6cf8bbc8819a53ee76277c22b799999688cba9ee13a2abb
+SHA512 (Pod-Markdown-3.400.tar.gz) = b246a071adc5a9c9f720c081313871cb01e254276935a81e5579189fd151f7d7a931575b9d32af325363860c07a3b883fdbc453cb5cc1bc74cca1dd8a7732d2d
+Size (Pod-Markdown-3.400.tar.gz) = 60240 bytes

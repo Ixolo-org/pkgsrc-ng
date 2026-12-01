@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.8 2026/07/09 04:30:59 adam Exp $
+
+BLAKE2s (testfixtures-12.3.0.tar.gz) = 4b34489ca7163343ff55222cf836658b8ea4867886dc3af33d00ffd87ea35acb
+SHA512 (testfixtures-12.3.0.tar.gz) = a774513a178bb54ec091d0290ddcd5ba4af61ee3f8a47c52298907e0fafa6e1c9a64404e3d0c1d3ac119117c59cd43e87bd76a116ba1bb378fd304d0e2c444f0
+Size (testfixtures-12.3.0.tar.gz) = 201458 bytes

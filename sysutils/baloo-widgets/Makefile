@@ -1,23 +1,18 @@
-# $NetBSD: Makefile,v 1.7 2016/04/28 07:08:13 markd Exp $
+# $NetBSD: Makefile,v 1.71 2026/09/06 11:03:06 markd Exp $
 
-DISTNAME=	baloo-widgets-${_KDE_VERSION}
-PKGREVISION=	5
+DISTNAME=	baloo-widgets-${KAPPSVER}
 CATEGORIES=	sysutils
-COMMENT=	The BalooWidgets library
-LICENSE=	gnu-gpl-v3
 
-.include "../../meta-pkgs/kde4/Makefile.kde4"
+HOMEPAGE=	https://community.kde.org/Baloo
+COMMENT=	Widgets for Baloo
+LICENSE=	gnu-gpl-v2 AND gnu-lgpl-v2.1
 
-#USE_TOOLS+=	gmake
+.include "../../meta-pkgs/kde/applications.mk"
 
-.include "../../meta-pkgs/kde4/kde4.mk"
+TOOL_DEPENDS+=	kf6-kdoctools>=5.19.0:../../devel/kf6-kdoctools
 
-#.include "../../devel/qjson/buildlink3.mk"
-#.include "../../mail/akonadi/buildlink3.mk"
-#.include "../../misc/kdepimlibs4/buildlink3.mk"
-.include "../../sysutils/libbaloo4/buildlink3.mk"
-.include "../../sysutils/kfilemetadata/buildlink3.mk"
-.include "../../textproc/xapian/buildlink3.mk"
-.include "../../x11/kdelibs4/buildlink3.mk"
+USE_TOOLS+=	msgmerge
 
+.include "../../sysutils/kf6-baloo/buildlink3.mk"
+.include "../../x11/qt6-qtbase/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

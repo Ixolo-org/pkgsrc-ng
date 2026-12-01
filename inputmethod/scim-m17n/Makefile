@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.31 2016/08/03 10:23:01 adam Exp $
+# $NetBSD: Makefile,v 1.77 2026/09/02 19:03:09 wiz Exp $
 #
 
 DISTNAME=		scim-m17n-0.2.3
-PKGREVISION=		28
+PKGREVISION=		73
 CATEGORIES=		inputmethod
 MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=scim/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.scim-im.org/
+HOMEPAGE=		https://github.com/scim-im/scim
 COMMENT=		SCIM IMEngine module for m17n-lib
 LICENSE=		gnu-gpl-v2
 

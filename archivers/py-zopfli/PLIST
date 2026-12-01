@@ -1,0 +1,23 @@
+@comment $NetBSD: PLIST,v 1.4 2025/11/10 09:54:12 wiz Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/COPYING
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/${WHEEL_INFODIR}/zip-safe
+${PYSITELIB}/zopfli/__init__.py
+${PYSITELIB}/zopfli/__init__.pyc
+${PYSITELIB}/zopfli/__init__.pyo
+${PYSITELIB}/zopfli/_version.py
+${PYSITELIB}/zopfli/_version.pyc
+${PYSITELIB}/zopfli/_version.pyo
+${PYSITELIB}/zopfli/gzip.py
+${PYSITELIB}/zopfli/gzip.pyc
+${PYSITELIB}/zopfli/gzip.pyo
+${PYSITELIB}/zopfli/png.py
+${PYSITELIB}/zopfli/png.pyc
+${PYSITELIB}/zopfli/png.pyo
+${PYSITELIB}/zopfli/zlib.py
+${PYSITELIB}/zopfli/zlib.pyc
+${PYSITELIB}/zopfli/zlib.pyo
+${PYSITELIB}/zopfli/zopfli.abi3.so

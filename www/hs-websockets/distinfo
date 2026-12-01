@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2024/05/01 14:26:59 pho Exp $
+
+BLAKE2s (websockets-0.13.0.0.tar.gz) = 4f6398c071d84fc6458f9a5da91caf2b81144b74631d74c720bd01e15481709a
+SHA512 (websockets-0.13.0.0.tar.gz) = 18642d932496fddd51ba047a6dfa187fb606a0d44e33daf51a2f905d79faa37bc089e807e266d5a665e2726c1ecea2d638e8ef380312aeca61f0beac594cc6ff
+Size (websockets-0.13.0.0.tar.gz) = 41195 bytes

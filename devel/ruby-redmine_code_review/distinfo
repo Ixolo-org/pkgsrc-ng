@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 03:29:28 agc Exp $
+$NetBSD: distinfo,v 1.8 2025/08/14 15:05:55 taca Exp $
 
-SHA1 (redmine_code_review-0.7.0.zip) = c7d97daa07d57c5e43e356f17047103caff3f37e
-RMD160 (redmine_code_review-0.7.0.zip) = 5cccb42784ac866143130cb4674791b84a53a448
-SHA512 (redmine_code_review-0.7.0.zip) = a289027fa62ca86bc3425ba4e56fcea5bf4cb363ebdb60d88212efdb59dedf76f19679f9577f448f585b0da6cddc98415f6889882324378087fcdc7899c57bee
-Size (redmine_code_review-0.7.0.zip) = 324438 bytes
+BLAKE2s (ruby-redmine_code_review/1.2.2.tar.gz) = a2a198ef5015af9c1f768dbeb1b27906a519281f20300f0a403b430918784ada
+SHA512 (ruby-redmine_code_review/1.2.2.tar.gz) = cbb5e10f6b8752244b0de33b1c1bf17e2637579ca8d8c7aae149e68b6d9d5a98cdc80196a679723b5a5726ab260c3824449a70aa06fb7d15ebe1a66e861e9666
+Size (ruby-redmine_code_review/1.2.2.tar.gz) = 187258 bytes

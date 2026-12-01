@@ -1,8 +1,7 @@
-$NetBSD: distinfo,v 1.15 2016/09/17 17:49:36 richard Exp $
+$NetBSD: distinfo,v 1.21 2025/12/30 22:45:25 wiz Exp $
 
-SHA1 (imake-1.0.7.tar.bz2) = 52e236776133f217d438622034b8603d201a6ec5
-RMD160 (imake-1.0.7.tar.bz2) = 7a8d7b830463c1c429a8ad8349324e607ea255fb
-SHA512 (imake-1.0.7.tar.bz2) = b3527c8fead25c6e093e1fe4a39e60ff210212dcd323e206505b9e872a3f36d9db85f85cab5a6f0fa914fa5c558ef54b499b2b13ccd66739223e4e72ef805d08
-Size (imake-1.0.7.tar.bz2) = 156543 bytes
-SHA1 (patch-imake.c) = b5a2b60288de82aab7db0ef6ab218c42490bc10f
-SHA1 (patch-imakemdep.h) = c41c80360c5ea91a19d1b5e6c32dfebd5ec66ff6
+BLAKE2s (imake-1.0.11.tar.xz) = 66d7e529c3a6beb16cf00cd890675bd8b111b88f58154f85f93ec4ff764996a4
+SHA512 (imake-1.0.11.tar.xz) = fc432aeec91ec6f8bf5fedfb794da500f312fbf377226d93c9e0dfac4e339feab9c538b2a97d8c973ce38ef392865e5f56aed695d2746bb706a302470b1af451
+Size (imake-1.0.11.tar.xz) = 157524 bytes
+SHA1 (patch-imake.c) = d184f054ef71e37135e5dfdd990332ce996bcd0a
+SHA1 (patch-imakemdep.h) = 12b05670954812197d18008c0209112e77d79826

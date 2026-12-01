@@ -1,15 +1,15 @@
-# $NetBSD: Makefile,v 1.14 2016/07/09 06:38:44 wiz Exp $
+# $NetBSD: Makefile,v 1.29 2026/07/16 19:04:22 wiz Exp $
 #
 VERS=			1.1.2.1
-PKGREVISION=		9
+PKGREVISION=		18
 DISTNAME=		Ocsinventory-Agent-${VERS}
 PKGNAME=		ocsinventory-agent-${VERS}
 CATEGORIES=		net
-MASTER_SITES=		http://launchpad.net/ocsinventory-unix-agent/stable-1.1.2/ocsinventory-unix-agent-1.1.2.1/+download/ \
-			http://launchpadlibrarian.net/57513674/
+MASTER_SITES=		http://launchpad.net/ocsinventory-unix-agent/stable-1.1.2/ocsinventory-unix-agent-1.1.2.1/+download/
+MASTER_SITES+=		http://launchpadlibrarian.net/57513674/
 
 MAINTAINER=		bouyer@NetBSD.org
-HOMEPAGE=		http://www.ocsinventory-ng.org/
+HOMEPAGE=		https://ocsinventory-ng.org/?lang=en
 COMMENT=		Keep track of the computers configuration and software
 
 PKG_SYSCONFSUBDIR=	ocsinventory
@@ -24,8 +24,8 @@ DEPENDS+=		dmidecode-[0-9]*:../../sysutils/dmidecode
 
 WRKSRC=			${WRKDIR}/Ocsinventory-Agent-${VERS}
 
-BUILD_DEFS+=		VARBASE
-AUTO_MKDIRS=yes
+BUILD_DEFS+=	VARBASE
+AUTO_MKDIRS=	yes
 
 .include "../../mk/bsd.prefs.mk"
 
@@ -41,19 +41,21 @@ REPLACE_PERL+=	ocsinventory-agent
 REPLACE_PERL+=	postinst.pl
 
 SUBST_CLASSES+=			sysconfdir path varbase apachevers
-SUBST_STAGE.sysconfdir=		post-patch
+SUBST_STAGE.sysconfdir=		pre-configure
 SUBST_FILES.sysconfdir=		lib/Ocsinventory/Agent/Config.pm
 SUBST_FILES.sysconfdir+=	postinst.pl
-SUBST_SED.sysconfdir=		-e 's,@PKG_SYSCONFDIR@,${PKG_SYSCONFDIR},g'
+SUBST_VARS.sysconfdir=		PKG_SYSCONFDIR
 SUBST_MESSAGE.sysconfdir=	Fixing hardcoded install directory path.
 
-SUBST_STAGE.path=	post-patch
+SUBST_STAGE.path=	pre-configure
 SUBST_FILES.path=	lib/Ocsinventory/Agent/Common.pm
 SUBST_SED.path=		-e "s|/usr/local/bin|${PREFIX}/bin|g"
 SUBST_SED.path+=	-e "s|/usr/local/sbin|${PREFIX}/sbin|g"
 SUBST_MESSAGE.path=	Fixing hardcoded path.
 
 PERL5_PACKLIST=		auto/Ocsinventory/Agent/.packlist
+
+MAKE_ENV+=	PERL_USE_UNSAFE_INC=1
 
 pre-patch:
 	${MKDIR} ${WRKSRC}/lib/Ocsinventory/Agent/Backend/OS/BSD/Pcictl

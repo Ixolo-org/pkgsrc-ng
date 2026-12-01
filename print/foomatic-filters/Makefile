@@ -1,9 +1,9 @@
-# $NetBSD: Makefile,v 1.32 2016/09/03 14:21:25 mef Exp $
+# $NetBSD: Makefile,v 1.44 2024/04/09 20:18:42 rillig Exp $
 
 .include "Makefile.common"
 
 DISTNAME=	foomatic-filters-${FOOMATIC_FILTERS_VERSION}
-PKGREVISION=	13
+PKGREVISION=	20
 MASTER_SITES=	http://www.openprinting.org/download/foomatic/oldstuff/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
@@ -33,7 +33,7 @@ BUILD_DEFS+=	MANINSTALL
 
 .if ${OPSYS} == "SunOS"
 # SunOS nroff has problems with foomatic-rip.1
-MANINSTALL=	none
+MANINSTALL=	# none
 INSTALL_TARGET=	install-bin
 .else
 INSTALL_TARGET=	install-bin install-man
@@ -42,7 +42,7 @@ INSTALL_TARGET=	install-bin install-man
 .include "../../mk/bsd.options.mk"
 
 .if !empty(PKG_OPTIONS:Mcups)
-DEPENDS+=	{cups>=1.0,${TEXTTOPS_DEPENDS}}:../../print/cups15
+DEPENDS+=	{cups-base>=1.0,${TEXTTOPS_DEPENDS}}:../../print/cups-base
 .else
 DEPENDS+=	${TEXTTOPS_DEPENDS}:../../print/mpage
 .endif

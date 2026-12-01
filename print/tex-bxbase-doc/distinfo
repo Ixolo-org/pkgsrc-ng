@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2023/04/08 06:21:18 markd Exp $
+
+BLAKE2s (bxbase.doc.r66115.tar.xz) = f70b1f668a34540f3ce015e04c20ffab84e1a61c6efca6fc58c6ff38dd93e55d
+SHA512 (bxbase.doc.r66115.tar.xz) = 162a33a07b6149997b9cf0ed5b1baf55f80f2142c106e07188b27c02f4fad891d95d6366581d958bb730106f5d3777e59a1ba55176a7e7594cdadc77e85d7365
+Size (bxbase.doc.r66115.tar.xz) = 76368 bytes

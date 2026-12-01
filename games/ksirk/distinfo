@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/11/03 20:56:56 agc Exp $
+$NetBSD: distinfo,v 1.17 2026/09/06 11:02:50 markd Exp $
 
-SHA1 (ksirk-4.14.3.tar.xz) = 8a6d06a8ccf2b18016613c4ff76b419651f2de61
-RMD160 (ksirk-4.14.3.tar.xz) = 13d33b067d692e8311ff7b1ec10457889c4d751b
-SHA512 (ksirk-4.14.3.tar.xz) = 0be56dd6933d521a2d47f91af9e380738d08afdf0a24620378162bd8b24995ff34cb0e73e0fcfb41c73676d36bbbdd547ad7146d40401f551beb762ddd3b3fef
-Size (ksirk-4.14.3.tar.xz) = 5000076 bytes
+BLAKE2s (ksirk-26.08.0.tar.xz) = 4434013e928812981e2e3719ee785f72d89248757ca9f2b8ded900ffa8e3a4ea
+SHA512 (ksirk-26.08.0.tar.xz) = 59245e372ee9336589e2bbff424c4456f8ecf2a1fae3f44ccd93033cf9c67e68ee4a4eb55272143058ccb0830591f5e9d08a88a74a29006e3ba567b8c4818b77
+Size (ksirk-26.08.0.tar.xz) = 6730932 bytes

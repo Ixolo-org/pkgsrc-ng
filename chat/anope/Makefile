@@ -1,88 +1,112 @@
-# $NetBSD: Makefile,v 1.18 2016/07/09 06:37:52 wiz Exp $
+# $NetBSD: Makefile,v 1.59 2026/05/14 16:40:29 ryoon Exp $
 
-DISTNAME=	anope-1.7.21
-PKGREVISION=	8
+DISTNAME=	anope-2.0.18
+PKGREVISION=	3
 CATEGORIES=	chat
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=anope/}
+MASTER_SITES=	${MASTER_SITE_GITHUB:=anope/}
+GITHUB_PROJECT=	anope
+GITHUB_TAG=	${PKGVERSION_NOREV}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.anope.org/
-COMMENT=	Set of Services for IRC networks
+HOMEPAGE=	https://www.anope.org/
+COMMENT=	Modular set of IRC services
+LICENSE=	gnu-gpl-v2
 
-PKG_DESTDIR_SUPPORT=	destdir
+USE_LANGUAGES=	c c++
+USE_TOOLS+=	msgfmt
 
-GNU_CONFIGURE=	YES
-PTHREAD_OPTS+=	require
-USE_TOOLS+=	gmake perl:run
-ANOPE_USER=	anope
-ANOPE_GROUP=	anope
-RCD_SCRIPTS=	anope
-FILES_SUBST+=	ANOPE_USER=${ANOPE_USER:Q}
-FILES_SUBST+=	ANOPE_GROUP=${ANOPE_GROUP:Q}
+CMAKE_CONFIGURE_ARGS+=	-DPROGRAM_NAME=anope
 
-USERGROUP_PHASE=	pre-install
-PKG_USERS_VARS+=	ANOPE_USER
-PKG_GROUPS_VARS+=	ANOPE_GROUP
+CMAKE_CONFIGURE_ARGS+=	-DDISABLE_TOOLS=ON
+
+CMAKE_CONFIGURE_ARGS+=	-DDB_DIR=anope/data
+CMAKE_CONFIGURE_ARGS+=	-DCONF_DIR=${PKG_SYSCONFDIR}
+CMAKE_CONFIGURE_ARGS+=	-DLIB_DIR=lib/anope
+CMAKE_CONFIGURE_ARGS+=	-DLOCALE_DIR=${PKGLOCALEDIR}/locale
+CMAKE_CONFIGURE_ARGS+=	-DLOGS_DIR=anope/logs
 
 .include "../../mk/bsd.prefs.mk"
 
-PKG_USERS=	${ANOPE_USER}:${ANOPE_GROUP}
-PKG_HOME.${ANOPE_USER}=		${PREFIX}/lib/anope
-PKG_GROUPS=	${ANOPE_GROUP}
-MAKE_ENV+=	RUNGROUP=${ANOPE_GROUP:Q}
-OWN_DIRS_PERMS+=	${PREFIX}/lib/anope/logs \
-			${ANOPE_USER:Q} ${ANOPE_GROUP:Q} 2755
-OWN_DIRS_PERMS+=	${PREFIX}/lib/anope/modules/runtime \
-			${ANOPE_USER:Q} ${ANOPE_GROUP:Q} 2755
+PKG_SYSCONFSUBDIR=	anope
 
-CONF_FILES_PERMS+=	${PREFIX}/share/examples/anope/example.conf \
-			${PREFIX}/lib/anope/services.conf \
-			${ANOPE_USER} ${ANOPE_GROUP} 0640
+ANOPE_USER?=		anope
+ANOPE_GROUP?=		anope
+PKG_GROUPS=		${ANOPE_GROUP}
+PKG_USERS=		${ANOPE_USER}:${ANOPE_GROUP}
+PKG_GROUPS_VARS=	ANOPE_USER
+PKG_USERS_VARS=		ANOPE_GROUP
 
-CONFIGURE_ARGS+=	--with-permissions=077
-CONFIGURE_ARGS+=	--with-bindir=${PREFIX}/lib/anope
-CONFIGURE_ARGS+=	--with-datadir=${PREFIX}/lib/anope
-CONFIGURE_ARGS+=	--with-rungroup=${ANOPE_GROUP:Q}
+OWN_DIRS_PERMS+=	${PREFIX}/anope ${ANOPE_USER} ${ANOPE_GROUP} 0755
+OWN_DIRS_PERMS+=	${PREFIX}/anope/data ${ANOPE_USER} ${ANOPE_GROUP} 0755
+OWN_DIRS_PERMS+=	${PREFIX}/anope/logs ${ANOPE_USER} ${ANOPE_GROUP} 0755
+
+FILES_SUBST+=		ANOPE_GROUP=${ANOPE_GROUP:Q}
+FILES_SUBST+=		ANOPE_USER=${ANOPE_USER:Q}
+FILES_SUBST+=		PKGLOCALEDIR=${PKGLOCALEDIR}
+
+SUBST_CLASSES+=		conf
+SUBST_STAGE.conf=	pre-configure
+SUBST_MESSAGE.conf=	Set variables in configuration file.
+SUBST_FILES.conf+=	data/example.conf
+SUBST_VARS.conf=	PREFIX PKG_SYSCONFDIR
+
+RCD_SCRIPTS=	anope
+
+EGDIR=		${PREFIX}/share/examples/anope
+DOCDIR=		${PREFIX}/share/doc/anope
+
+USE_PKGLOCALEDIR=	yes
+
+INSTALLATION_DIRS+=	${EGDIR}
+INSTALLATION_DIRS+=	${DOCDIR}
+
+CONF_FILES+=	${EGDIR}/botserv.conf ${PKG_SYSCONFDIR}/botserv.conf
+CONF_FILES+=	${EGDIR}/chanserv.conf ${PKG_SYSCONFDIR}/chanserv.conf
+CONF_FILES+=	${EGDIR}/chanstats.conf ${PKG_SYSCONFDIR}/chanstats.conf
+CONF_FILES+=	${EGDIR}/services.conf ${PKG_SYSCONFDIR}/services.conf
+CONF_FILES+=	${EGDIR}/global.conf ${PKG_SYSCONFDIR}/global.conf
+CONF_FILES+=	${EGDIR}/hostserv.conf ${PKG_SYSCONFDIR}/hostserv.conf
+CONF_FILES+=	${EGDIR}/irc2sql.conf ${PKG_SYSCONFDIR}/irc2sql.conf
+CONF_FILES+=	${EGDIR}/memoserv.conf ${PKG_SYSCONFDIR}/memoserv.conf
+CONF_FILES+=	${EGDIR}/modules.conf ${PKG_SYSCONFDIR}/modules.conf
+CONF_FILES+=	${EGDIR}/nickserv.conf ${PKG_SYSCONFDIR}/nickserv.conf
+CONF_FILES+=	${EGDIR}/operserv.conf ${PKG_SYSCONFDIR}/operserv.conf
 
 .include "options.mk"
 
-SUBST_CLASSES+=		paths
-SUBST_STAGE.paths=	post-patch
-SUBST_FILES.paths=	data/example.chk data/example.conf
-SUBST_SED.paths=	-e "s|/home/ircd/services|${PREFIX}/lib/anope|g"
-SUBST_SED.paths+=	-e "s|/usr/local/lib/services|${PREFIX}/lib/anope|g"
-SUBST_SED.paths+=	-e "s|/home/username/services|${PREFIX}/lib/anope|g"
-SUBST_MESSAGE.paths=	Fixing hardcoded paths.
-
-SUBST_CLASSES+=		utils
-SUBST_STAGE.utils=	post-patch
-SUBST_FILES.utils=	src/Makefile
-SUBST_SED.utils=	-e "s|find|${FIND}|g"
-SUBST_SED.utils+=	-e "s|chgrp|${CHGRP}|g"
-SUBST_SED.utils+=	-e "s|chmod|${CHMOD}|g"
-SUBST_SED.utils+=	-e "s|ln|${LN}|g"
-SUBST_MESSAGE.utils=	Fixing hardcoded utilities.
-
-.include "../../mk/pthread.buildlink3.mk"
-
-# for backtrace
-.if ${OPSYS} == "NetBSD" && exists(/usr/include/execinfo.h)
-LDFLAGS+=  -lexecinfo
-.endif
-
-INSTALLATION_DIRS+=	share/doc/anope share/examples/anope lib/anope/modules
+pre-configure:
+.for srcfile in ${ANOPE_EXTRAS}
+	${LN} -sf ${WRKSRC}/modules/extra/${srcfile} ${WRKSRC}/modules/${srcfile}
+.endfor
 
 post-install:
-	${INSTALL_DATA} ${WRKSRC}/docs/* ${DESTDIR}${PREFIX}/share/doc/anope
-	${CHMOD} ${BINMODE} ${DESTDIR}${PREFIX}/lib/anope/anoperc
-	${CHMOD} ${BINMODE} ${DESTDIR}${PREFIX}/lib/anope/listchans
-	${CHMOD} ${BINMODE} ${DESTDIR}${PREFIX}/lib/anope/listnicks
-	${CHMOD} ${BINMODE} ${DESTDIR}${PREFIX}/lib/anope/services
-	${CHMOD} ${BINMODE} ${DESTDIR}${PREFIX}/lib/anope/modules/*.so
-	${CHMOD} ${SHAREMODE} ${DESTDIR}${PREFIX}/lib/anope/languages/*
-	${CHOWN} ${ANOPE_USER} ${DESTDIR}${PREFIX}/lib/anope
-	${CHOWN} ${ANOPE_USER} ${DESTDIR}${PREFIX}/lib/anope/backups
-	${CHOWN} ${ANOPE_USER} ${DESTDIR}${PREFIX}/lib/anope/logs
-	${INSTALL_DATA} ${WRKSRC}/data/* ${DESTDIR}${PREFIX}/share/examples/anope
+	${MV} ${DESTDIR}${EGDIR}/botserv.example.conf \
+		${DESTDIR}${EGDIR}/botserv.conf
+	${MV} ${DESTDIR}${EGDIR}/chanserv.example.conf \
+		${DESTDIR}${EGDIR}/chanserv.conf
+	${MV} ${DESTDIR}${EGDIR}/chanstats.example.conf \
+		${DESTDIR}${EGDIR}/chanstats.conf
+	${MV} ${DESTDIR}${EGDIR}/example.conf \
+		${DESTDIR}${EGDIR}/services.conf
+	${MV} ${DESTDIR}${EGDIR}/global.example.conf \
+		${DESTDIR}${EGDIR}/global.conf
+	${MV} ${DESTDIR}${EGDIR}/hostserv.example.conf \
+		${DESTDIR}${EGDIR}/hostserv.conf
+	${MV} ${DESTDIR}${EGDIR}/irc2sql.example.conf \
+		${DESTDIR}${EGDIR}/irc2sql.conf
+	${MV} ${DESTDIR}${EGDIR}/memoserv.example.conf \
+		${DESTDIR}${EGDIR}/memoserv.conf
+	${MV} ${DESTDIR}${EGDIR}/modules.example.conf \
+		${DESTDIR}${EGDIR}/modules.conf
+	${MV} ${DESTDIR}${EGDIR}/nickserv.example.conf \
+		${DESTDIR}${EGDIR}/nickserv.conf
+	${MV} ${DESTDIR}${EGDIR}/operserv.example.conf \
+		${DESTDIR}${EGDIR}/operserv.conf
+	${MV} ${DESTDIR}${EGDIR}/example.chk \
+		${DESTDIR}${DOCDIR}/example.chk
+	${MV} ${DESTDIR}${EGDIR}/stats.standalone.example.conf \
+		${DESTDIR}${DOCDIR}/stats.standalone.example.conf
 
+.include "../../devel/cmake/build.mk"
+.include "../../devel/gettext-lib/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

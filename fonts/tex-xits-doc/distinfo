@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 20:45:23 agc Exp $
+$NetBSD: distinfo,v 1.7 2021/10/26 10:28:37 nia Exp $
 
-SHA1 (tex-xits-32763/xits.doc.tar.xz) = 56a6d139678aecb4691b1769ea6b08d23a772d68
-RMD160 (tex-xits-32763/xits.doc.tar.xz) = c3f0c81339184ba165046c22149b90b05932fd89
-SHA512 (tex-xits-32763/xits.doc.tar.xz) = 4aa3e3399507268af8195d8e0ae9f57a3f4f5fc1b5f1eb7ea76871626e1db9813170a3606bda29f2114cfd5ac6a54892131f484cb0bc0244d1707a0dc5aa009a
-Size (tex-xits-32763/xits.doc.tar.xz) = 87328 bytes
+BLAKE2s (xits.doc.r55730.tar.xz) = 1035211a809d210c1eb5f6efc1a16785752eb05b705aa6af97fa90adf0fe53d7
+SHA512 (xits.doc.r55730.tar.xz) = 3c4594f4023f6ae4dd6ac57841720a47f00ae65fcd6930d4e8ec94281a71bf97e7acea26c60d6866304b5018e866ae87554cc470e671d47ede6572da1ac2970d
+Size (xits.doc.r55730.tar.xz) = 6060 bytes

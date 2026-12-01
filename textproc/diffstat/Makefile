@@ -1,13 +1,14 @@
-# $NetBSD: Makefile,v 1.24 2016/03/05 10:58:32 bsiegert Exp $
+# $NetBSD: Makefile,v 1.29 2023/10/26 16:25:56 snj Exp $
 
-DISTNAME=	diffstat-1.61
+DISTNAME=	diffstat-1.65
 CATEGORIES=	textproc
-MASTER_SITES=	ftp://invisible-island.net/diffstat/
+MASTER_SITES=	https://invisible-mirror.net/archives/diffstat/
 EXTRACT_SUFX=	.tgz
 
 MAINTAINER=	snj@NetBSD.org
-HOMEPAGE=	http://invisible-island.net/diffstat/diffstat.html
+HOMEPAGE=	https://invisible-island.net/diffstat/diffstat.html
 COMMENT=	Display a histogram of diff changes
+LICENSE=	modified-bsd # close enough
 
 GNU_CONFIGURE=	YES
 

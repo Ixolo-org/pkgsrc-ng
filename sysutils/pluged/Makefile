@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.4 2014/09/29 08:29:46 jperkin Exp $
+# $NetBSD: Makefile,v 1.6 2025/09/30 16:07:40 wiz Exp $
 #
 
 PKGNAME=	pluged-0.1
 DISTNAME=	pluged
 CATEGORIES=	sysutils
-MASTER_SITES=	http://plug.gnux.info/
+MASTER_SITES=	https://www.aydogan.net/distfiles/sysutils/
 EXTRACT_SUFX=	.tbz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://plug.gnux.info/
+HOMEPAGE=	https://gnux.info/
 COMMENT=	USB plug/unplug monitoring daemon
 #LICENSE=	# TODO: (see mk/license.mk)
 
@@ -29,9 +29,9 @@ PLIST.rcd=	yes
 .endif
 
 do-install:
-	${INSTALL_PROGRAM_DIR} ${DESTDIR}/${PREFIX}/sbin
+	${INSTALL_PROGRAM_DIR} ${DESTDIR}${PREFIX}/sbin
 	${INSTALL_DATA_DIR} ${DESTDIR}/${EGDIR}
-	${INSTALL_PROGRAM} ${WRKSRC}/pluged ${DESTDIR}/${PREFIX}/sbin/pluged
+	${INSTALL_PROGRAM} ${WRKSRC}/pluged ${DESTDIR}${PREFIX}/sbin/pluged
 	${INSTALL_DATA} ${WRKSRC}/pluged.conf ${DESTDIR}/${EGDIR}/pluged.conf
 .if ${INIT_SYSTEM} == "rc.d"
 	${INSTALL_DATA_DIR} ${DESTDIR}/${RCDDIR}

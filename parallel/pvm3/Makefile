@@ -1,15 +1,18 @@
-# $NetBSD: Makefile,v 1.63 2012/09/11 20:36:18 asau Exp $
+# $NetBSD: Makefile,v 1.67 2026/01/20 09:59:09 wiz Exp $
 
 DISTNAME=	pvm3.4.6
 PKGNAME=	pvm-3.4.6
-PKGREVISION=	1
+PKGREVISION=	2
 CATEGORIES=	parallel
 MASTER_SITES=	${MASTER_SITE_NETLIB:=pvm3/}
 EXTRACT_SUFX=	.tgz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.csm.ornl.gov/pvm/pvm_home.html
+HOMEPAGE=	https://www.csm.ornl.gov/pvm/pvm_home.html
 COMMENT=	Parallel Virtual Machine libraries and environment
+
+CFLAGS+=	-Wno-implicit-function-declaration
+CFLAGS+=	-Wno-implicit-int
 
 .include "../../mk/bsd.prefs.mk"
 BUILD_DEFS+=		PVM_SSH
@@ -36,6 +39,8 @@ MAKE_ENV+=		MKDIR=${MKDIR:Q}
 MAKE_ENV+=		PVMLIB_VER=3:4
 MAKE_ENV+=		PVM_DIR=${PVM_DIR:Q}
 BUILD_TARGET=		all install
+
+FFLAGS+=		-fallow-argument-mismatch
 
 REPLACE_CSH=		${WRKSRC}/lib/debugger ${WRKSRC}/lib/debugger2
 
@@ -109,5 +114,4 @@ do-install:
 	${LN} -s ${PREFIX}/${PKGMANDIR}/man1/pvm_intro.1 ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1/PVM.1
 
 .include "../../x11/libXaw/buildlink3.mk"
-.include "../../x11/libXp/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

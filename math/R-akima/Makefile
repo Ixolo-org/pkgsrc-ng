@@ -1,15 +1,13 @@
-# $NetBSD: Makefile,v 1.11 2012/04/15 21:58:24 brook Exp $
-
-CATEGORIES=	math
-MASTER_SITES=	${MASTER_SITE_R_CRAN:=contrib/}
-
-MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	${R_HOMEPAGE_BASE}/akima/
-COMMENT=	Linear or cubic spline interpolation for irregular gridded data
-LICENSE=	acm-license
+# $NetBSD: Makefile,v 1.18 2022/12/18 09:36:19 mef Exp $
 
 R_PKGNAME=	akima
-R_PKGVER=	0.5-7
+R_PKGVER=	0.6-3.4
+
+MAINTAINER=	pkgsrc-users@NetBSD.org
+COMMENT=	Interpolation of irregularly and regularly spaced data
+LICENSE=	acm-license
+
+DEPENDS+=	R-sp>=1.3.1:../../math/R-sp
 
 # Note: the ACM license requires notification prior to distribution of
 # modified versions of this package.  If patches are required, then to
@@ -17,8 +15,9 @@ R_PKGVER=	0.5-7
 
 # Note: the ACM license requires prior arrangements to distribute the
 # software as part of a commercial product.
-NO_BIN_ON_CDROM=	# defined
-NO_SRC_ON_CDROM=	# defined
+RESTRICTED=		Prior arrangements required to distribute commercially
+NO_BIN_ON_CDROM=	${RESTRICTED}
+NO_SRC_ON_CDROM=	${RESTRICTED}
 
 USE_LANGUAGES=	fortran c
 

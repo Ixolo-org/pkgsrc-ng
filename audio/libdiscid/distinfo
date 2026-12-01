@@ -1,5 +1,5 @@
-$NetBSD: distinfo,v 1.5 2014/11/21 22:59:47 mef Exp $
+$NetBSD: distinfo,v 1.11 2026/07/08 10:10:21 adam Exp $
 
-SHA1 (libdiscid-0.6.1.tar.gz) = 4e682d24bceeb35c19800f9141348d77eae133f2
-RMD160 (libdiscid-0.6.1.tar.gz) = f5e73d00adccab87037786b9c22dff98f9cb6705
-Size (libdiscid-0.6.1.tar.gz) = 366393 bytes
+BLAKE2s (libdiscid-0.7.0.tar.gz) = 2c7703925da6237571f874e83cb1cba2c9e8d5febc663eed23929a9e274d84e4
+SHA512 (libdiscid-0.7.0.tar.gz) = b90a1d22402a644478ee4abaae7d4012033069516e49c50ba966aa58d89094004a7d39e4b85e99b53716068c90c4b92635176ac94f4770a5ba34608d665e9a76
+Size (libdiscid-0.7.0.tar.gz) = 396943 bytes

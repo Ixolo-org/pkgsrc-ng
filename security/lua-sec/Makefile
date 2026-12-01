@@ -1,10 +1,11 @@
-# $NetBSD: Makefile,v 1.15 2016/06/04 21:48:11 alnsn Exp $
+# $NetBSD: Makefile,v 1.24 2023/10/24 22:10:52 wiz Exp $
 
-DISTNAME=		luasec-0.6
-PKGNAME=		${DISTNAME:S/luasec/${LUA_PKGPREFIX}-sec/}
+DISTNAME=		luasec-1.3.1
+PKGNAME=		${LUA_PKGPREFIX}-${DISTNAME:S/^luasec-/sec-/}
+PKGREVISION=		1
 CATEGORIES=		security
 MASTER_SITES=		${MASTER_SITE_GITHUB:=brunoos/}
-GITHUB_TAG=		${DISTNAME}
+GITHUB_TAG=		v${PKGVERSION_NOREV}
 GITHUB_PROJECT=		${DISTNAME:S/-${PKGVERSION_NOREV}//}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
@@ -16,7 +17,6 @@ DEPENDS+=		${LUA_PKGPREFIX}-socket>=2.0:../../net/lua-socket
 
 USE_TOOLS+=		gmake
 
-WRKSRC=			${WRKDIR}/luasec-${DISTNAME}
 INSTALLATION_DIRS+=	${LUA_CDIR} ${LUA_LDIR}
 
 BUILD_TARGET.SunOS=	solaris

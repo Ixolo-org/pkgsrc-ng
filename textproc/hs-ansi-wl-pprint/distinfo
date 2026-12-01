@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2023/10/27 13:20:48 pho Exp $
+
+BLAKE2s (ansi-wl-pprint-1.0.2.tar.gz) = 44cfd8ac45b0dfba8b8e082822312989719b82234f578d11876c3d27b32bbaa4
+SHA512 (ansi-wl-pprint-1.0.2.tar.gz) = 2b6db1f25b180f53f2a81d2658d36f91d7b112aa242709e0693712ea6974cb0790ea56789678e714cd572ea226f2803484af572ae6fc7c4dc84536020701e3ac
+Size (ansi-wl-pprint-1.0.2.tar.gz) = 5699 bytes

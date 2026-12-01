@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2026/09/06 11:03:08 markd Exp $
+
+BLAKE2s (akregator-26.08.0.tar.xz) = 4cf6994bcc923fa395414ddca367eed2feac43c06203a0a1a857007f5325133d
+SHA512 (akregator-26.08.0.tar.xz) = 05c101d33b447e9d9e56a3f0fd3ab2967c4897d85180565bc0271dd1fe0b5e3e2ed74bd1ed7a65ae840b515101be512b2fa19157dd8f6a17d299a1db571758ad
+Size (akregator-26.08.0.tar.xz) = 2151204 bytes

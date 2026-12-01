@@ -1,24 +1,27 @@
-# $NetBSD: Makefile,v 1.54 2016/07/05 16:56:57 maya Exp $
+# $NetBSD: Makefile,v 1.78 2026/04/19 22:48:14 mrg Exp $
 
-DISTNAME=	gxemul-0.6.0.1
-PKGREVISION=	1
+DISTNAME=	gxemul-0.7.0
+PKGREVISION=	3
 CATEGORIES=	emulators
-MASTER_SITES=	http://gxemul.sourceforge.net/src/
+MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=gxemul/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://gxemul.sourceforge.net/
+HOMEPAGE=	https://gavare.se/gxemul/
 COMMENT=	Framework for full-system computer architecture emulation
 LICENSE=	modified-bsd
 
 USE_TOOLS+=	pax
 
-USE_LANGUAGES=	c c++
+USE_LANGUAGES=	c
 HAS_CONFIGURE=	yes
 BUILD_TARGET=	build
 
 LDFLAGS.SunOS+=	-lsocket -lnsl
 
 INSTALLATION_DIRS=	bin ${PKGMANDIR}/man1 share/doc/${PKGBASE}
+
+post-patch:
+	${RM} -f ${WRKSRC}/doc/machine_cats.html.orig
 
 do-install:
 	${INSTALL_PROGRAM} ${WRKSRC}/gxemul ${DESTDIR}${PREFIX}/bin
@@ -37,7 +40,7 @@ PKG_SUGGESTED_OPTIONS=	x11
 .if !empty(PKG_OPTIONS:Mx11)
 GLOBAL_LDFLAGS=		-L${X11BASE}/lib ${COMPILER_RPATH_FLAG}${X11BASE}/lib
 SUBST_CLASSES+=		x11
-SUBST_STAGE.x11=	post-patch
+SUBST_STAGE.x11=	pre-configure
 SUBST_FILES.x11=	configure
 SUBST_SED.x11=		-e 's|-L/usr/X11R6/lib|${GLOBAL_LDFLAGS:Q}|g'
 SUBST_SED.x11+=		-e 's|/usr/X11R6|${X11BASE}|g'

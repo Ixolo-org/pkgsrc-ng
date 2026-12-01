@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2024/05/11 19:03:14 adam Exp $
+
+BLAKE2s (djangocms_column-2.1.0.tar.gz) = 34a89a862be91aa735673f71fc0ed6b0e2ae71b35aaf0bdcea52b7aed1f5c1ae
+SHA512 (djangocms_column-2.1.0.tar.gz) = 407cf25a539ae688001c9093791f3730306a2671d321475c7f3c996d82c2d0b3d71f84ae2e3e6cbe2e2f013e09955ce0e7f6584c7f7dbdba4ad7398cfdd22542
+Size (djangocms_column-2.1.0.tar.gz) = 30403 bytes

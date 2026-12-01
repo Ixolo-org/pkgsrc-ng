@@ -1,20 +1,20 @@
-# $NetBSD: Makefile,v 1.19 2016/06/08 19:23:36 wiz Exp $
+# $NetBSD: Makefile,v 1.38 2026/07/16 19:03:28 wiz Exp $
 
-DISTNAME=	Test-Differences-0.64
+DISTNAME=	Test-Differences-0.72
 PKGNAME=	p5-${DISTNAME}00
 PKGREVISION=	1
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Test/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/perldoc?Test::Differences
+HOMEPAGE=	https://metacpan.org/pod/Test::Differences
 COMMENT=	Test strings and data structures and show differences if not ok
 LICENSE=	${PERL5_LICENSE}
 
-BUILD_DEPENDS+=	p5-Text-Diff>=0.35:../../textproc/p5-Text-Diff
-BUILD_DEPENDS+=	p5-Capture-Tiny-[0-9]*:../../devel/p5-Capture-Tiny
-BUILD_DEPENDS+=	p5-Test-Pod-Coverage>=1.08:../../devel/p5-Test-Pod-Coverage
-BUILD_DEPENDS+=	p5-Test-Pod>=1.22:../../devel/p5-Test-Pod
+DEPENDS+=	p5-Text-Diff>=0.35:../../textproc/p5-Text-Diff
+TOOL_DEPENDS+=	p5-Capture-Tiny-[0-9]*:../../devel/p5-Capture-Tiny
+TOOL_DEPENDS+=	p5-Test-Pod-Coverage>=1.08:../../devel/p5-Test-Pod-Coverage
+TOOL_DEPENDS+=	p5-Test-Pod>=1.22:../../devel/p5-Test-Pod
 
 USE_LANGUAGES=	# empty
 PERL5_PACKLIST=	auto/Test/Differences/.packlist

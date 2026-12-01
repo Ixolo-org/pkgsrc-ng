@@ -1,0 +1,24 @@
+@comment $NetBSD: PLIST,v 1.5 2025/10/31 11:48:44 adam Exp $
+bin/patiencediff-${PYVERSSUFFIX}
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/entry_points.txt
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/AUTHORS
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/COPYING
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/patiencediff/__init__.py
+${PYSITELIB}/patiencediff/__init__.pyc
+${PYSITELIB}/patiencediff/__init__.pyo
+${PYSITELIB}/patiencediff/__main__.py
+${PYSITELIB}/patiencediff/__main__.pyc
+${PYSITELIB}/patiencediff/__main__.pyo
+${PYSITELIB}/patiencediff/_patiencediff_py.py
+${PYSITELIB}/patiencediff/_patiencediff_py.pyc
+${PYSITELIB}/patiencediff/_patiencediff_py.pyo
+${PYSITELIB}/patiencediff/_patiencediff_rs.pyi
+${PYSITELIB}/patiencediff/_patiencediff_rs.so
+${PYSITELIB}/patiencediff/py.typed
+${PYSITELIB}/patiencediff/test_patiencediff.py
+${PYSITELIB}/patiencediff/test_patiencediff.pyc
+${PYSITELIB}/patiencediff/test_patiencediff.pyo

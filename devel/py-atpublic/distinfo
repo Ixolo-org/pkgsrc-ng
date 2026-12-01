@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.15 2025/11/29 17:48:41 adam Exp $
+
+BLAKE2s (atpublic-7.0.0.tar.gz) = 8fa62128e75430242e4a38f77e93ee32a0b7dfca170a7df11aaf39fc8d2df744
+SHA512 (atpublic-7.0.0.tar.gz) = cb1bc639e49edfb3a34e075faa28a68d8e8528e26d1600f55e5dbff67f9b12da13c82d30fd4413a7c09bc4816eb1f72517ef42aea00c2ebe0d790daa5b7f7df0
+Size (atpublic-7.0.0.tar.gz) = 17801 bytes

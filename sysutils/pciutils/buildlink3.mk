@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.8 2009/03/20 19:25:26 joerg Exp $
+# $NetBSD: buildlink3.mk,v 1.10 2021/12/19 09:47:59 maya Exp $
 
 BUILDLINK_TREE+=	pciutils
 
@@ -6,8 +6,7 @@ BUILDLINK_TREE+=	pciutils
 PCIUTILS_BUILDLINK3_MK:=
 
 BUILDLINK_API_DEPENDS.pciutils+=	pciutils>=3.0.2
-BUILDLINK_PKGSRCDIR.pciutils?=	../../sysutils/pciutils
-BUILDLINK_DEPMETHOD.pciutils?=	build
+BUILDLINK_PKGSRCDIR.pciutils?=		../../sysutils/pciutils
 .endif # PCIUTILS_BUILDLINK3_MK
 
 BUILDLINK_TREE+=	-pciutils

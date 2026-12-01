@@ -1,5 +1,6 @@
-# $NetBSD: Makefile,v 1.12 2016/07/26 13:38:02 mef Exp $
+# $NetBSD: Makefile,v 1.22 2026/07/16 19:05:30 wiz Exp $
 
+PKGREVISION= 10
 .include "../../textproc/cabocha/Makefile.common"
 
 PKGNAME=	p5-${DISTNAME}

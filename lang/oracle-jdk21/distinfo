@@ -1,0 +1,14 @@
+$NetBSD: distinfo,v 1.7 2026/08/12 10:15:46 adam Exp $
+
+BLAKE2s (jdk-21.0.12_linux-aarch64_bin.tar.gz) = ce69f2a4f132ea7f9423df9c76ec54705cae6206de41df618463c4e738befb19
+SHA512 (jdk-21.0.12_linux-aarch64_bin.tar.gz) = 4ceb64134f4279595c90d6179d5d777eb399f177400b748452a11c8c2ab5265bc98f7160dedd8299ce0f4c616654c18649ac47f62deae2a5c922d23bb37d7173
+Size (jdk-21.0.12_linux-aarch64_bin.tar.gz) = 197075585 bytes
+BLAKE2s (jdk-21.0.12_linux-x64_bin.tar.gz) = 70073c268bfb599fdc404a2f3cb1942355c52b44c5cf750ef3ddbef25b6698dd
+SHA512 (jdk-21.0.12_linux-x64_bin.tar.gz) = 30d5ca323b391fc327898177b4a8cff39dd8f602f82f0aee075ef1c69babd564575e0e110f563e74345a808070aa4c002f66211b0872cfa192cafffb031831bd
+Size (jdk-21.0.12_linux-x64_bin.tar.gz) = 198946420 bytes
+BLAKE2s (jdk-21.0.12_macos-aarch64_bin.tar.gz) = f34396287438c1b44e111fc9ad6a305451f62e778909ad854177cef7242d6b23
+SHA512 (jdk-21.0.12_macos-aarch64_bin.tar.gz) = dda9054ad40ca957520a8c0b1b1a042d16c08a6327d40e89fe0acec23c4871b0ee1d22ffcbc673035d60736ca38ca1930a897973257fd3e0f15d93a4d0e315a9
+Size (jdk-21.0.12_macos-aarch64_bin.tar.gz) = 191716493 bytes
+BLAKE2s (jdk-21.0.12_macos-x64_bin.tar.gz) = 37f0ecfb9f9c8358e7e616480f5c732cf4561f789718ff520b4bfad5d9c7c6bd
+SHA512 (jdk-21.0.12_macos-x64_bin.tar.gz) = 92478521e07c7ed933ccb51808280b550a58e9fec598fe2d8fb63bac2ed08a1213d3af20228c7a1e7999bc08347a74bdde17de5df736682dffe566f5cde91dee
+Size (jdk-21.0.12_macos-x64_bin.tar.gz) = 194032563 bytes

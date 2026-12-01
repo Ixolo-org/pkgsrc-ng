@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.9 2016/03/15 16:50:07 taca Exp $
+$NetBSD: distinfo,v 1.18 2023/03/19 13:35:33 taca Exp $
 
-SHA1 (raindrops-0.16.0.gem) = a932ee5a97bd740cf2b01cac014277067a08f39a
-RMD160 (raindrops-0.16.0.gem) = 6edb5e40b032f8fe6a64bf694ae33f413ba7d69e
-SHA512 (raindrops-0.16.0.gem) = 121b1dab065ae4fa12c9a7591e7bbee1c416f54ba717868dfdd56c23549f155c71c64631be17c3f4a8b2676f0b1b209adcbcf73c51afa66cc2ac22d353c723d2
-Size (raindrops-0.16.0.gem) = 58368 bytes
+BLAKE2s (raindrops-0.20.1.gem) = 2484f8d0473f5f58bf06a544b8f9e18c64ab5e61d97e209ec9e607ab63c78ffc
+SHA512 (raindrops-0.20.1.gem) = 967ea89547846ac753d96812c11591bc6d52f780e3bd37eb9fc28c895304422d1c8969ab95c9c2cd11e153802608824f63e39e2cf800261322808a7e15332aac
+Size (raindrops-0.20.1.gem) = 63488 bytes

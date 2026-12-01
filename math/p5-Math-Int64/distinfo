@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2024/01/28 11:52:22 wiz Exp $
+
+BLAKE2s (Math-Int64-0.57.tar.gz) = b31451fcace1242163b98d0b724ab0f2e78d3798ab9c8740ad0cf3ee8c7c244e
+SHA512 (Math-Int64-0.57.tar.gz) = 2039822523dd7b960b0015e68b9caa1e3061a7434c2931f0cc49c503ee8dd17178cef5cebf69a6907af82564bc1f09946e9817fc4c4b19757b91fe2ef5423b9e
+Size (Math-Int64-0.57.tar.gz) = 107927 bytes

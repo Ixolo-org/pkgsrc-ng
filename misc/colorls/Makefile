@@ -1,13 +1,14 @@
-# $NetBSD: Makefile,v 1.31 2016/09/08 14:41:36 jperkin Exp $
+# $NetBSD: Makefile,v 1.33 2023/09/14 00:48:31 charlotte Exp $
 
 DISTNAME=	ls
 PKGNAME=	colorls-2.2
-PKGREVISION=	1
+PKGREVISION=	2
 CATEGORIES=	misc
 MASTER_SITES=	${MASTER_SITE_LOCAL}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 COMMENT=	Uses color with ls(1) to display file attributes
+LICENSE=	original-bsd
 
 USE_FEATURES+=		fts_open
 USE_TOOLS=		nroff

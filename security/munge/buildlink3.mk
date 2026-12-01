@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.1.1.1 2012/02/19 03:51:17 asau Exp $
+# $NetBSD: buildlink3.mk,v 1.4 2024/05/18 22:31:05 bacon Exp $
 
 BUILDLINK_TREE+=	munge
 

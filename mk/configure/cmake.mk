@@ -1,9 +1,14 @@
-# $NetBSD: cmake.mk,v 1.13 2016/02/24 15:24:56 jperkin Exp $
-#
+# $NetBSD: cmake.mk,v 1.28 2024/08/25 06:19:03 wiz Exp $
+
+# WARNING: This file is part of "USE_CMAKE", which is deprecated and
+# should not be used.  However, it has not yet been deleted because
+# many packages have not yet migrated.  See the guide, and instead use
+# "../../devel/cmake/build.mk".
+
 # This file handles packages that use CMake as their primary build
 # system. For more information about CMake, see http://www.cmake.org/.
 #
-# === Package-settable variables ===
+# Package-settable variables:
 #
 # CMAKE_DEPENDENCIES_REWRITE
 #	A list of files (XXX: variable name) relative to WRKSRC in
@@ -15,44 +20,79 @@
 #	variable is adjusted to include the path from the pkgsrc wrappers.
 #	The file ${WRKSRC}/CMakeLists.txt is always appended to this list.
 #
+# CMAKE_PKGSRC_BUILD_FLAGS
+#	If set to yes, disable compiler optimization flags associated
+#	with the CMAKE_BUILD_TYPE setting (for pkgsrc these come in from
+#	the user via variables like CFLAGS).  The default is yes, but you can
+#	set it to no for pkgsrc packages that do not use a compiler to avoid
+#	cmake "Manually-specified variables were not used by the project"
+#	warnings associated with this variable.
+#
 # CMAKE_PREFIX_PATH
 #	A list of directories to add the CMAKE_PREFIX_PATH cmake variable.
-#	If a package installs it's contents in ${PREFIX}/package instead of
+#	If a package installs its contents in ${PREFIX}/package instead of
 #	${PREFIX} and it installs cmake modules there 
-#	"CMAKE_PREFIX_PATH += ${PREFIX}/package" should be in it's 
-#	buildlink3.mk so that packages that depend on it can find it's 
+#	"CMAKE_PREFIX_PATH += ${PREFIX}/package" should be in its 
+#	buildlink3.mk so that packages that depend on it can find its 
 #	cmake modules if they use cmake to build.
 #
 # CMAKE_USE_GNU_INSTALL_DIRS
 #	If set to yes, set GNU standard installation directories with pkgsrc
 #	configured settings.  The default is yes.
 #
+# CMAKE_INSTALL_PREFIX
+#	Destination directory to install software. The default is ${PREFIX}.
+#
+# CMAKE_INSTALL_NAME_DIR
+#       Destination directory to install shlibs, used by
+#       install_name_tool(1) on macOS. The default is ${PREFIX}/lib.
+#
 
 _CMAKE_DIR=	${BUILDLINK_DIR}/cmake-Modules
 
+.if !empty(USE_LANGUAGES) && ${INSTALL_UNSTRIPPED:Uno:tl} != yes
+INSTALL_TARGET?=	install/strip
+.endif
+
 CMAKE_USE_GNU_INSTALL_DIRS?=	yes
 
-CMAKE_ARGS+=	-DCMAKE_INSTALL_PREFIX:PATH=${PREFIX}
-CMAKE_ARGS+=	-DCMAKE_MODULE_PATH:PATH=${_CMAKE_DIR}
-.if ${OPSYS} != "Darwin"
-CMAKE_ARGS+=	-DCMAKE_SKIP_RPATH:BOOL=TRUE
-.else
-CMAKE_ARGS+=	-DCMAKE_SKIP_RPATH:BOOL=FALSE
-CMAKE_ARGS+=	-DCMAKE_INSTALL_NAME_DIR:PATH=${PREFIX}/lib
+CMAKE_INSTALL_PREFIX?=	${PREFIX}
+CMAKE_INSTALL_NAME_DIR?=${PREFIX}/lib
+
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_INSTALL_PREFIX:PATH=${CMAKE_INSTALL_PREFIX}
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_MODULE_PATH:PATH=${_CMAKE_DIR}
+.if empty(CMAKE_PKGSRC_BUILD_FLAGS:M[nN][oO])
+CMAKE_CONFIGURE_ARGS+=    -DCMAKE_PKGSRC_BUILD_FLAGS:BOOL=TRUE
 .endif
+
+.if ${OPSYS} != "Darwin"
+# Arguably, we should pass CMAKE_BUILD_RPATH and CMAKE_INSTALL_RPATH
+# both equal to ${PREFIX}/lib, and omit -Wl,-R from LDFLAGS, to align
+# with how cmake thinks RPATH should be handled, but that is a
+# somewhat risky change.
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_SKIP_RPATH:BOOL=TRUE
+.else
+# TODO: Explain this better.
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_SKIP_RPATH:BOOL=FALSE
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_INSTALL_NAME_DIR:PATH=${CMAKE_INSTALL_NAME_DIR}
+.endif
+
 .if defined(CMAKE_USE_GNU_INSTALL_DIRS) && empty(CMAKE_USE_GNU_INSTALL_DIRS:M[nN][oO])
-CMAKE_ARGS+=	-DCMAKE_INSTALL_LIBDIR:PATH=lib
-CMAKE_ARGS+=	-DCMAKE_INSTALL_MANDIR:PATH=${PKGMANDIR}
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_INSTALL_LIBDIR:PATH=lib
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_INSTALL_MANDIR:PATH=${PKGMANDIR}
 .  if defined(INFO_FILES)
-CMAKE_ARGS+=	-DCMAKE_INSTALL_INFODIR:PATH=${PKGINFODIR}
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_INSTALL_INFODIR:PATH=${PKGINFODIR}
 .  endif
 .  if defined(USE_PKGLOCALEDIR) && empty(USE_PKGLOCALEDIR:M[nN][oO])
-CMAKE_ARGS+=	-DCMAKE_INSTALL_LOCALEDIR:PATH=${PKGLOCALEDIR}/locale
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_INSTALL_LOCALEDIR:PATH=${PKGLOCALEDIR}/locale
 .  endif
+.endif
+.if !empty(MACHINE_PLATFORM:MDarwin-*-aarch64)
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_APPLE_SILICON_PROCESSOR=arm64
 .endif
 
 .if defined(CMAKE_PREFIX_PATH)
-CMAKE_ARGS+=-DCMAKE_PREFIX_PATH:PATH=${CMAKE_PREFIX_PATH:ts;:Q}
+CMAKE_CONFIGURE_ARGS+=-DCMAKE_PREFIX_PATH:PATH=${CMAKE_PREFIX_PATH:ts;:Q}
 .endif
 
 CMAKE_MODULE_PATH_OVERRIDE+=	CMakeLists.txt
@@ -67,7 +107,10 @@ SUBST_STAGE.cmake=	do-configure-pre-hook
 SUBST_MESSAGE.cmake=	Fixing CMAKE_MODULE_PATH in CMakeLists.txt
 SUBST_FILES.cmake=	${CMAKE_MODULE_PATH_OVERRIDE}
 SUBST_SED.cmake=	\
-	's|set *( *CMAKE_MODULE_PATH |set (CMAKE_MODULE_PATH "${_CMAKE_DIR}" |'
+	-e 's|set *( *CMAKE_MODULE_PATH |set (CMAKE_MODULE_PATH "${_CMAKE_DIR}" |'
+SUBST_SED.cmake+=	\
+	-e 's|SET *( *CMAKE_MODULE_PATH |SET (CMAKE_MODULE_PATH "${_CMAKE_DIR}" |'
+SUBST_NOOP_OK.cmake=	yes # not all packages need this
 
 do-configure-pre-hook: __cmake-copy-module-tree
 __cmake-copy-module-tree: .PHONY

@@ -1,25 +1,23 @@
-# $NetBSD: Makefile,v 1.35 2016/02/25 09:28:36 jperkin Exp $
+# $NetBSD: Makefile,v 1.41 2026/08/24 18:35:28 drixter Exp $
 
-DISTNAME=	gzip-1.6
+DISTNAME=	gzip-1.14
+PKGREVISION=	1
 CATEGORIES=	archivers
+# does not provide uncompressed tarball, needed due to bootstrapping
 #MASTER_SITES=	${MASTER_SITE_GNU:=gzip/}
-#EXTRACT_SUFX=	.tar.xz
 MASTER_SITES=	${MASTER_SITE_LOCAL}
 EXTRACT_SUFX=	.tar
 
-MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.gnu.org/software/gzip/gzip.html
+MAINTAINER=	drixter@e-utp.net
+HOMEPAGE=	https://www.gnu.org/software/gzip/gzip.html
 COMMENT=	Compress or expand files
-LICENSE=	gnu-gpl-v2
+LICENSE=	gnu-gpl-v3
 
-CONFLICTS+=		gzip-base-[0-9]* gzip-info-[0-9]*
+CONFLICTS+=		gzip-base-[0-9]* gzip-info-[0-9]* zutils-[0-9]*
 
 GNU_CONFIGURE=	yes
 MAKE_FLAGS+=	manlinks=so
 INFO_FILES=	yes
-CHECK_PERMS=	no	# can't depend on checkperms; it's distfile is gzipped
-
-#bug 20453 in bug-gzip list, passed onto gnulib
-CONFIGURE_ENV.AIX+=	ac_cv_header_wctype_h=no
+CHECK_PERMS=	no	# can't depend on checkperms; its distfile is gzipped
 
 .include "../../mk/bsd.pkg.mk"

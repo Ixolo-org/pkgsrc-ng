@@ -1,53 +1,66 @@
-# $NetBSD: Makefile,v 1.97 2016/04/07 10:09:02 adam Exp $
+# $NetBSD: Makefile,v 1.165 2026/09/02 19:02:03 wiz Exp $
 
-DISTNAME=	fontforge-dist-20160404
-PKGNAME=	${DISTNAME:S/-dist-/-/}
+DISTNAME=	fontforge-20251009
+PKGREVISION=	5
 CATEGORIES=	fonts editors
 MASTER_SITES=	${MASTER_SITE_GITHUB:=fontforge/}
 GITHUB_PROJECT=	fontforge
 GITHUB_RELEASE=	${PKGVERSION_NOREV}
+EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	adam@NetBSD.org
-HOMEPAGE=	http://fontforge.github.io/
+HOMEPAGE=	https://fontforge.github.io/
 COMMENT=	Postscript font editor
 LICENSE=	modified-bsd
 
-EXTRACT_USING=	bsdtar
-WRKSRC=		${WRKDIR}/fontforge-2.0.20140101
+USE_CXX_FEATURES=	c++11
 
-USE_LANGUAGES=		c
-USE_LIBTOOL=		yes
-USE_PKGLOCALEDIR=	yes
-USE_TOOLS+=		gmake msgfmt pkg-config
-GNU_CONFIGURE=		yes
-
-PKGCONFIG_OVERRIDE_STAGE=	post-configure
-PKGCONFIG_OVERRIDE+=		libfontforge.pc
-PKGCONFIG_OVERRIDE+=		libfontforgeexe.pc
-
-CHECK_PORTABILITY_SKIP+=osx/FontForge.app/Contents/MacOS/*
-CHECK_INTERPRETER_SKIP+=share/fontforge/python/collab/*
-CHECK_INTERPRETER_SKIP+=share/fontforge/python/gdraw/*
-CHECK_INTERPRETER_SKIP+=share/fontforge/python/simple/*
+# -- Configuring done (15.4s)
+# CMake Error in Unicode/CMakeLists.txt:
+#   Target "gunicode" requires the language dialect "C17" (with compiler
+#   extensions).  But the current compiler "GNU" does not support this, or
+#   CMake does not know the flags to enable it.
+USE_CC_FEATURES=	c17
+USE_LANGUAGES=		c c++
+USE_TOOLS+=		gmake msgfmt pkg-config xgettext
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_DOCS=NO
+TEST_ENV+=		LD_LIBRARY_PATH=${WRKSRC}/${CMAKE_BUILD_DIR}/lib
+# For Darwin
+TEST_ENV+=		DYLD_LIBRARY_PATH=${WRKSRC}/${CMAKE_BUILD_DIR}/lib
+TEST_TARGET=		test
 
 PY_PATCHPLIST=		yes
 
-.include "options.mk"
+CHECK_PORTABILITY_SKIP+=	osx/FontForge.app/Contents/MacOS/*
+
+.include "../../mk/bsd.prefs.mk"
+.if ${OPSYS} == "Darwin"
+CMAKE_CONFIGURE_ARGS+=	-DIntl_INCLUDE_DIR=${BUILDLINK_PREFIX.gettext}/include
+.endif
 
 .include "../../converters/libiconv/buildlink3.mk"
 .include "../../databases/shared-mime-info/mimedb.mk"
+.include "../../devel/cmake/build.mk"
 .include "../../devel/gettext-lib/buildlink3.mk"
+.include "../../devel/gettext-tools/msgfmt-desktop.mk"
+.include "../../devel/glib2/buildlink3.mk"
 .include "../../devel/libltdl/buildlink3.mk"
 .include "../../devel/pango/buildlink3.mk"
+.include "../../devel/readline/buildlink3.mk"
+.include "../../devel/zlib/buildlink3.mk"
+.include "../../fonts/woff2/buildlink3.mk"
 .include "../../graphics/cairo/buildlink3.mk"
 .include "../../graphics/giflib/buildlink3.mk"
 .include "../../graphics/hicolor-icon-theme/buildlink3.mk"
 .include "../../graphics/freetype2/buildlink3.mk"
+.include "../../graphics/libspiro/buildlink3.mk"
 .include "../../graphics/png/buildlink3.mk"
+.include "../../graphics/potrace/buildlink3.mk"
 .include "../../graphics/tiff/buildlink3.mk"
-.include "../../lang/python/application.mk"
 .include "../../lang/python/extension.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
+.include "../../textproc/libuninameslist/buildlink3.mk"
 .include "../../textproc/libxml2/buildlink3.mk"
+.include "../../x11/gtkmm3/buildlink3.mk"
 .include "../../mk/jpeg.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/11/04 02:47:28 agc Exp $
+$NetBSD: distinfo,v 1.16 2026/01/11 10:09:23 adam Exp $
 
-SHA1 (Flask-FlatPages-0.6.tar.gz) = 68e6d00d094a4009804d43c77b16cd2546d9018e
-RMD160 (Flask-FlatPages-0.6.tar.gz) = 73c9d210d72f8542c236f937ef63587321965521
-SHA512 (Flask-FlatPages-0.6.tar.gz) = b44adde386e32e59f3b77724c3751d525ddfbd96057518bb3c8c17bb7ba9c9a567add5dcfa636da61b3fe56b3732ad710fc78e8f0664108f3c42cfa6be27def4
-Size (Flask-FlatPages-0.6.tar.gz) = 22536 bytes
+BLAKE2s (flask_flatpages-0.9.0.tar.gz) = 14a32f9a81b55e737067903488f840b4a251891a71ebe2a8f9e61279a385a0a4
+SHA512 (flask_flatpages-0.9.0.tar.gz) = 058566c0aafbd0621835225f40d8ae02a3fba72485cd3706aac9ee2e3eb10186e9f595d28eca47dacc18014c528f103950cec1c220497d9bdaa887d0210f8f01
+Size (flask_flatpages-0.9.0.tar.gz) = 25183 bytes

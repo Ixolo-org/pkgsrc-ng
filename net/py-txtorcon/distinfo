@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.10 2026/06/01 07:53:26 adam Exp $
+
+BLAKE2s (txtorcon-26.6.0.tar.gz) = d83bf72b3b97f0d98cb990dbf1731efd3aee8a4c156619813a5c823041a526b2
+SHA512 (txtorcon-26.6.0.tar.gz) = 2784fd6c5be68dba3e64acdd453aee1f980720b9e8ead72399c313ff226ab5f6199ca1ee81e9392bdd0929fc4b7c730613afdaddbc6391ebf89516dd21abc3a8
+Size (txtorcon-26.6.0.tar.gz) = 312699 bytes

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.8 2026/07/23 23:17:50 wen Exp $
+
+BLAKE2s (HTTP-Tinyish-0.20.tar.gz) = 76e21fe2e2d66e63c5b259d494e54014ccbe82dfc56e131c082956434d1d4bea
+SHA512 (HTTP-Tinyish-0.20.tar.gz) = 92e437ff6fc255c8ae21127ae250dca6acb103419bfedd2b8f2e0fe1b1c9a0a01cec8a7e23d328a5c387085dfe8975cf63a829b3e5042bf2831ec3b41ea0a38e
+Size (HTTP-Tinyish-0.20.tar.gz) = 18018 bytes

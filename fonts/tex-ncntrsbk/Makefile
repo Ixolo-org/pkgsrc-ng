@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.5 2016/01/30 04:56:43 markd Exp $
+# $NetBSD: Makefile,v 1.9 2022/04/07 02:49:36 markd Exp $
 
 DISTNAME=	ncntrsbk
-PKGNAME=	tex-${DISTNAME}-2014
-TEXLIVE_REV=	31835
+PKGNAME=	tex-${DISTNAME}-2021
+TEXLIVE_REV=	61719
 
 MAINTAINER=	minskim@NetBSD.org
-COMMENT=	New Century Schoolbook fonts
+HOMEPAGE=	https://ctan.org/pkg/urw-base35
+COMMENT=	New Century Schoolbook fonts from URW 'Base 35' font pack for LaTeX
 LICENSE=	gnu-gpl-v2
-
-CONFLICTS=	teTeX-texmf<=3.0nb29
 
 TEX_MAP_FILES+=	unc.map
 

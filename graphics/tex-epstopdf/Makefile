@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.11 2016/08/07 09:01:08 markd Exp $
+# $NetBSD: Makefile,v 1.25 2025/05/08 11:57:09 markd Exp $
 
 DISTNAME=	epstopdf
-PKGNAME=	tex-${DISTNAME}-2.25
-TEXLIVE_REV=	41607
+PKGNAME=	tex-${DISTNAME}-2.36
+TEXLIVE_REV=	71782
 
 MAINTAINER=	minskim@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/epstopdf
+HOMEPAGE=	https://ctan.org/pkg/epstopdf
 COMMENT=	Convert EPS to 'encapsulated' PDF using Ghostscript
 LICENSE=	modified-bsd
 

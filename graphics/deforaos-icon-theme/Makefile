@@ -1,20 +1,25 @@
-# $NetBSD: Makefile,v 1.5 2016/09/14 00:44:35 khorben Exp $
-#
+# $NetBSD: Makefile,v 1.11 2026/04/27 12:50:41 wiz Exp $
 
-DISTNAME=	DeforaOS-Artwork-0.1.3
-PKGNAME=	deforaos-icon-theme-0.1.3
+DISTNAME=	DeforaOS-Artwork-0.1.4
+PKGNAME=	deforaos-icon-theme-0.1.4
+PKGREVISION=	1
 CATEGORIES=	graphics
-MASTER_SITES=	http://www.defora.org/os/download/download/4451/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=DeforaOS/}DeforaOS-Artwork/releases/download/DeforaOS-Artwork_0-1-4/
 
 MAINTAINER=	khorben@defora.org
-HOMEPAGE=	http://www.defora.org/os/project/4342/DeforaOS%20Artwork
+HOMEPAGE=	https://www.defora.org/
 COMMENT=	Artwork for the DeforaOS desktop
 LICENSE=	cc-by-sa-v3.0
 
-BUILD_DEPENDS+=	awesome-ttf-[0-9]*:../../fonts/awesome-ttf
-BUILD_DEPENDS+=	ImageMagick-[0-9]*:../../graphics/ImageMagick
+TOOL_DEPENDS+=	awesome-ttf-[0-9]*:../../fonts/awesome-ttf
+TOOL_DEPENDS+=	GraphicsMagick-[0-9]*:../../graphics/GraphicsMagick
 
 MAKE_FLAGS+=	DESTDIR=${DESTDIR}
 MAKE_FLAGS+=	PREFIX=${PREFIX}
 
+ICON_THEMES=	yes
+
+TEST_TARGET=	tests
+
+.include "../../devel/deforaos-configure/deforaos-configure.mk"
 .include "../../mk/bsd.pkg.mk"

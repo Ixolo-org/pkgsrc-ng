@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2024/12/14 00:43:57 mef Exp $
+
+BLAKE2s (R/pbdZMQ_0.3-13.tar.gz) = dcce2d32a5607ea093480c23e83e8e4f41fe477c51a8fb35d8b59f233b93a4d7
+SHA512 (R/pbdZMQ_0.3-13.tar.gz) = 4f8e23499d86b4ccf724d2a15da613871d5ef9dbf7ff332bf500daf6c254abeca1b4fbee221c71218e840c1d1d23154bfee2ab846f8d30e0989177e6ff89d76b
+Size (R/pbdZMQ_0.3-13.tar.gz) = 1213812 bytes

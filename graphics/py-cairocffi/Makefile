@@ -1,24 +1,27 @@
-# $NetBSD: Makefile,v 1.6 2016/08/03 10:22:55 adam Exp $
+# $NetBSD: Makefile,v 1.39 2026/09/02 19:02:52 wiz Exp $
 
-DISTNAME=	cairocffi-0.6
+DISTNAME=	cairocffi-1.7.1
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
-PKGREVISION=	2
+PKGREVISION=	6
 CATEGORIES=	graphics python
 MASTER_SITES=	${MASTER_SITE_PYPI:=c/cairocffi/}
 
-MAINTAINER=	rodent@NetBSD.org
+MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	https://github.com/SimonSapin/cairocffi
 COMMENT=	CFFI-based Cairo bindings for Python
 LICENSE=	modified-bsd
 
-DEPENDS+=	${PYPKGPREFIX}-cffi>=0.6:../../devel/py-cffi
-DEPENDS+=	${PYPKGPREFIX}-cparser-[0-9]*:../../devel/py-cparser
+TOOL_DEPENDS+=	${PYPKGPREFIX}-flit_core>=3.11:../../devel/py-flit_core
+DEPENDS+=	${PYPKGPREFIX}-cffi-[0-9]*:../../devel/py-cffi
+TEST_DEPENDS+=	${PYPKGPREFIX}-numpy-[0-9]*:../../math/py-numpy
+TEST_DEPENDS+=	${PYPKGPREFIX}-pikepdf-[0-9]*:../../print/py-pikepdf
 
 USE_LANGUAGES=	# none
 
-.include "../../x11/gtk2/buildlink3.mk"
+PYTHON_VERSIONS_INCOMPATIBLE=	310 311
+
 .include "../../devel/glib2/buildlink3.mk"
-.include "../../graphics/gdk-pixbuf2/buildlink3.mk"
 .include "../../graphics/cairo/buildlink3.mk"
-.include "../../lang/python/egg.mk"
+.include "../../graphics/gdk-pixbuf2/buildlink3.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

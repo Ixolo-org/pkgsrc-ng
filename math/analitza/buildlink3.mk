@@ -1,15 +1,17 @@
-# $NetBSD: buildlink3.mk,v 1.23 2016/03/05 11:27:50 jperkin Exp $
+# $NetBSD: buildlink3.mk,v 1.65 2026/09/02 19:03:22 wiz Exp $
 
 BUILDLINK_TREE+=	analitza
 
 .if !defined(ANALITZA_BUILDLINK3_MK)
 ANALITZA_BUILDLINK3_MK:=
 
-BUILDLINK_API_DEPENDS.analitza+=	analitza>=4.8.0
-BUILDLINK_ABI_DEPENDS.analitza?=	analitza>=4.14.3nb5
-BUILDLINK_PKGSRCDIR.analitza?=	../../math/analitza
+BUILDLINK_API_DEPENDS.analitza+=	analitza>=25.08.2
+BUILDLINK_ABI_DEPENDS.analitza?=	analitza>=25.08.3nb4
+BUILDLINK_PKGSRCDIR.analitza?=		../../math/analitza
 
-.include "../../x11/kdelibs4/buildlink3.mk"
+.include "../../graphics/qt6-qtsvg/buildlink3.mk"
+.include "../../lang/qt6-qtdeclarative/buildlink3.mk"
+.include "../../x11/qt6-qtbase/buildlink3.mk"
 .endif	# ANALITZA_BUILDLINK3_MK
 
 BUILDLINK_TREE+=	-analitza

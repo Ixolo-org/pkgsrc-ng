@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.9 2016/03/15 16:41:50 taca Exp $
+$NetBSD: distinfo,v 1.23 2026/03/29 13:33:16 taca Exp $
 
-SHA1 (padrino-mailer-0.13.1.gem) = 6310e269bace7a069617dd4983591761f6717f02
-RMD160 (padrino-mailer-0.13.1.gem) = 42a66926e7476742ad95972a5b351348905fff8c
-SHA512 (padrino-mailer-0.13.1.gem) = 9456a1d286ec166a707862f9bad767e1b20d5c5c51af9dd3c73128d5ca9ff1bd73cdccd4dc714d4f81b9032a17604a2e491462cbcf48687ce6e7502942c3938b
-Size (padrino-mailer-0.13.1.gem) = 17408 bytes
+BLAKE2s (padrino-mailer-0.16.1.gem) = 728027c382471a5942e1825298999f0e7e7d75d1771792d57eee9603930c0f1d
+SHA512 (padrino-mailer-0.16.1.gem) = 28cd87e3437056c98134f5a2b00c355a0309b2d57a118eda766d8be52cafe0fde4cbc8898f4c35750a7e94a59eeb17287e64487d9d6aa0c3270dd7a0d498eb65
+Size (padrino-mailer-0.16.1.gem) = 17408 bytes

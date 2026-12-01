@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.22 2016/09/19 13:04:20 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.48 2026/05/14 16:40:30 ryoon Exp $
 
 DISTNAME=	ScrollZ-2.2.3
 PKGNAME=	${DISTNAME:tl}
-PKGREVISION=	3
+PKGREVISION=	25
 CATEGORIES=	chat
-MASTER_SITES=	http://www.scrollz.info/download/
+MASTER_SITES=	https://www.scrollz.info/download/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.scrollz.info/
+HOMEPAGE=	https://www.scrollz.info/
 COMMENT=	Advanced IRC client based on ircII client
 LICENSE=	modified-bsd # XXX ?
 
@@ -25,6 +24,7 @@ SUBST_STAGE.mandir=	pre-configure
 .include "options.mk"
 
 post-install:
-		${CHMOD} -x ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1/scrollz.1
+	${CHMOD} -x ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1/scrollz.1
 
+.include "../../mk/termcap.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

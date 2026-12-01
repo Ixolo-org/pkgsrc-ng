@@ -1,0 +1,31 @@
+# $NetBSD: Makefile,v 1.10 2025/03/06 01:19:05 bacon Exp $
+#
+
+DISTNAME=	rna-seq-1.3.0
+CATEGORIES=	biology meta-pkgs
+MASTER_SITES=	# empty
+
+MAINTAINER=	bacon@NetBSD.org
+COMMENT=	Core tools needed for RNA-Seq analysis
+
+DEPENDS+=	sra-tools>0:../../biology/sra-tools
+DEPENDS+=	fastq-trim>0:../../biology/fastq-trim
+DEPENDS+=	fastqc>0:../../biology/fastqc
+DEPENDS+=	biolibc-tools>0:../../biology/biolibc-tools
+DEPENDS+=	gffread>0:../../biology/gffread
+DEPENDS+=	kallisto>0:../../biology/kallisto
+DEPENDS+=	hisat2>0:../../biology/hisat2
+DEPENDS+=	rna-star>0:../../biology/rna-star
+DEPENDS+=	samtools>0:../../biology/samtools
+DEPENDS+=	igv>0:../../biology/igv
+DEPENDS+=	fasda>0:../../biology/fasda
+DEPENDS+=	webbrowser>0:../../www/webbrowser
+DEPENDS+=	curl>0:../../www/curl
+DEPENDS+=	lz4>0:../../archivers/lz4
+DEPENDS+=	xz>0:../../archivers/xz
+DEPENDS+=	zstd>0:../../archivers/zstd
+
+META_PACKAGE=	yes
+
+.include "../../lang/python/application.mk"
+.include "../../mk/bsd.pkg.mk"

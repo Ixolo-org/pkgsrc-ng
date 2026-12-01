@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2026/05/08 16:59:01 wiz Exp $
+
+BLAKE2s (biopython-1.87.tar.gz) = c8d64729cb08ad578750f1c3abacd639f77c646b1acea47c7e3ca5fdfcbbce07
+SHA512 (biopython-1.87.tar.gz) = aed9131f85b28d1b6fb7b1878d6afe2b701eddae092514ec43c69b623c871e16dbf5aaed464709423031169c0c13709bfbc0055e4cdc89c766e4445b959ba7a5
+Size (biopython-1.87.tar.gz) = 19855264 bytes

@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.24 2016/06/08 19:23:59 wiz Exp $
+# $NetBSD: Makefile,v 1.38 2026/07/16 19:04:06 wiz Exp $
 
-DISTNAME=	Mail-Mbox-MessageParser-1.5105
+DISTNAME=	Mail-Mbox-MessageParser-1.5111
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	1
+PKGREVISION=	9
 CATEGORIES=	mail perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Mail/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Mail-Mbox-MessageParser/
+HOMEPAGE=	https://metacpan.org/release/Mail-Mbox-MessageParser
 COMMENT=	Perl5 module for parsing mail messages
 LICENSE=	gnu-gpl-v2
 
@@ -16,7 +16,9 @@ DEPENDS+=	lzip>=0:../../archivers/lzip
 
 #DEPENDS+=	{perl>=5.10,p5-Storable-[0-9]*}:../../devel/p5-Storable
 
-BUILD_DEPENDS+=	p5-Text-Diff-[0-9]*:../../textproc/p5-Text-Diff
+TOOL_DEPENDS+=	p5-Text-Diff-[0-9]*:../../textproc/p5-Text-Diff
+TOOL_DEPENDS+=	p5-Test-Compile>=0:../../devel/p5-Test-Compile
+TOOL_DEPENDS+=	p5-File-Slurper>=0:../../devel/p5-File-Slurper
 
 PERL5_PACKLIST=		auto/Mail/Mbox/MessageParser/.packlist
 
@@ -34,6 +36,8 @@ SETTINGS+=	GZIP=${GZIP_CMD}
 
 MAKE_PARAMS+=	--skipdeps ${SETTINGS}
 MAKE_PARAMS+=	</dev/null
+
+MAKE_ENV+=	PERL_USE_UNSAFE_INC=1
 
 .include "../../lang/perl5/module.mk"
 .include "../../mk/bsd.pkg.mk"

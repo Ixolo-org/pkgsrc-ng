@@ -1,16 +1,18 @@
-# $NetBSD: Makefile,v 1.32 2016/02/26 09:41:05 jperkin Exp $
+# $NetBSD: Makefile,v 1.35 2026/06/14 15:28:46 nia Exp $
 
 DISTNAME=	crack5.0
 PKGNAME=	crack-5.0
-PKGREVISION=	2
+PKGREVISION=	3
 CATEGORIES=	security
 MASTER_SITES=	http://dl.packetstormsecurity.net/Crackers/crack/
 
 MAINTAINER=	bouyer@NetBSD.org
-HOMEPAGE=	http://www.crypticide.com/dropsafe/info/home.html
+#HOMEPAGE=	http://www.crypticide.com/dropsafe/info/home.html
 COMMENT=	The "Sensible" Unix Password Cracker
 
 WRKSRC=		${WRKDIR}/c50a
+
+FORCE_C_STD=	gnu89 # Uses "old-style function definitions"
 
 INSTALLATION_DIRS=	sbin
 

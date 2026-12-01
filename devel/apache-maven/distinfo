@@ -1,8 +1,7 @@
-$NetBSD: distinfo,v 1.11 2015/11/03 03:27:14 agc Exp $
+$NetBSD: distinfo,v 1.24 2025/08/12 01:28:38 ktnb Exp $
 
-SHA1 (apache-maven-3.2.3-bin.tar.gz) = 1ce6641f7dcb4fd5785bedcdca2979da83f6d23f
-RMD160 (apache-maven-3.2.3-bin.tar.gz) = 45d5e349f232ba6ec32239bda107e59d31a1a231
-SHA512 (apache-maven-3.2.3-bin.tar.gz) = 9c211b17a8109939a776a4ad0e833ce9b301941eb0cfd4e8978634589ea48227cb979b5819c4b151184cff46bb44139c09477e904daa00ac769b0c756859f6f0
-Size (apache-maven-3.2.3-bin.tar.gz) = 6956162 bytes
-SHA1 (patch-bin_m2.conf) = e267855998ee06efa649aee9e30a28833b7223cb
-SHA1 (patch-bin_mvn) = 3c70f0f6b50df1e001945155e08b9d8b90319955
+BLAKE2s (apache-maven-3.9.10-bin.tar.gz) = 3f22534dea29ce40296e616ffcbbce4ed8fb38d3736d5327b031c7017e4d132f
+SHA512 (apache-maven-3.9.10-bin.tar.gz) = 4ef617e421695192a3e9a53b3530d803baf31f4269b26f9ab6863452d833da5530a4d04ed08c36490ad0f141b55304bceed58dbf44821153d94ae9abf34d0e1b
+Size (apache-maven-3.9.10-bin.tar.gz) = 8885210 bytes
+SHA1 (patch-bin_m2.conf) = 88bbedef1d6eb8b9404d669f5774142c766c440a
+SHA1 (patch-bin_mvn) = 9aa27abc262cd4788c140ff9d5564e87d64b6c7a

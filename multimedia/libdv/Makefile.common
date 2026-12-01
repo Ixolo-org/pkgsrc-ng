@@ -1,4 +1,4 @@
-# $NetBSD: Makefile.common,v 1.15 2013/12/03 21:46:46 bsiegert Exp $
+# $NetBSD: Makefile.common,v 1.22 2025/11/17 11:01:10 wiz Exp $
 #
 # used by multimedia/libdv-tools/Makefile
 
@@ -7,7 +7,7 @@ CATEGORIES=	multimedia
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=libdv/}
 
 MAINTAINER=	tech-pkg-ja@jp.NetBSD.org
-HOMEPAGE=	http://libdv.sourceforge.net/
+HOMEPAGE=	https://libdv.sourceforge.net/
 COMMENT=	DV video codec library
 LICENSE=	gnu-lgpl-v2.1
 
@@ -18,13 +18,15 @@ USE_TOOLS+=		pkg-config
 GNU_CONFIGURE=		yes
 USE_LANGUAGES=		c c++
 USE_LIBTOOL=		yes
-PKGCONFIG_OVERRIDE=	${WRKSRC}/libdv.pc.in
+PKGCONFIG_OVERRIDE=	libdv.pc.in
 PTHREAD_AUTO_VARS=	yes
 
 .include "../../mk/bsd.prefs.mk"
 
-.if (${OPSYS} == "Darwin") || empty(MACHINE_PLATFORM:M*-*-i386) || \
-    (${OPSYS} == "Interix") || (${OPSYS} == "SunOS") || (${OPSYS} == "MirBSD")
+# Avoid text relocations.
+.if (${OPSYS} == "Darwin") || !${MACHINE_PLATFORM:M*-*-i386} || \
+    (${OPSYS} == "SunOS") || \
+    ${MACHINE_PLATFORM:MNetBSD-*-i386}
 CONFIGURE_ARGS+=	--disable-asm
 .endif
 

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2026/06/12 12:48:40 mef Exp $
+
+BLAKE2s (R/backports_1.5.1.tar.gz) = d8d16e4a638d23e3688b7b18b3c541b4f0229ce73cec9f318f203053f83c3ff4
+SHA512 (R/backports_1.5.1.tar.gz) = 48bdfd56133499dd20f200bc60baefef9836231b948163c4f5ff213e054c133d315944f1bb79b7c816ef95ad4df142b083013b9d363a9f5cd057363a9219ee05
+Size (R/backports_1.5.1.tar.gz) = 30108 bytes

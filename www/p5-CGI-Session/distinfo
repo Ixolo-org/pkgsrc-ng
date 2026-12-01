@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.11 2015/11/04 02:47:02 agc Exp $
+$NetBSD: distinfo,v 1.14 2026/07/02 08:59:08 wiz Exp $
 
-SHA1 (CGI-Session-4.48.tar.gz) = 82dd630a11f2a0b01ea710c33225858718d99187
-RMD160 (CGI-Session-4.48.tar.gz) = 1937f19e8d247369826254da3e69459a0fda5efd
-SHA512 (CGI-Session-4.48.tar.gz) = 82d6a498035b91474df712fdae2c9ce7290157ddec36095757f16b5cbce593d3b5115077c722350d1c890c299230f7489a41328ed64b85a0f4c3cfff8aceef54
-Size (CGI-Session-4.48.tar.gz) = 95291 bytes
+BLAKE2s (CGI-Session-4.49.tar.gz) = 10a0036eeeae0caa363e556cb8dabd22cca93f58b9eb069dc56630b0c04d3773
+SHA512 (CGI-Session-4.49.tar.gz) = 4efc06b0f97d6a1a9afa553847092aaf5ffd5f104af72d72bc4f115b90082ec285718c2562f10dbc4ed80dc209b089394a84ea0bb5dd1d2e2c2f048317bcd8ac
+Size (CGI-Session-4.49.tar.gz) = 92674 bytes

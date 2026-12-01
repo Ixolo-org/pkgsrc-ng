@@ -1,6 +1,6 @@
-# $NetBSD: Makefile,v 1.10 2016/01/10 11:49:10 szptvlfn Exp $
+# $NetBSD: Makefile,v 1.28 2025/08/13 11:07:27 pho Exp $
 
-DISTNAME=	attoparsec-0.12.1.2
+DISTNAME=	attoparsec-0.14.4
 PKGREVISION=	9
 CATEGORIES=	textproc
 
@@ -8,7 +8,10 @@ MAINTAINER=	pho@cielonegro.org
 COMMENT=	Fast combinator parsing for bytestrings and text
 LICENSE=	modified-bsd
 
-.include "../../mk/haskell.mk"
+HASKELL_UNRESTRICT_DEPENDENCIES+=	\
+	bytestring	\
+	ghc-prim
+
 .include "../../math/hs-scientific/buildlink3.mk"
-.include "../../devel/hs-text/buildlink3.mk"
+.include "../../mk/haskell.mk"
 .include "../../mk/bsd.pkg.mk"

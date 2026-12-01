@@ -1,6 +1,7 @@
-$NetBSD: distinfo,v 1.10 2016/08/16 03:22:12 maya Exp $
+$NetBSD: distinfo,v 1.50 2026/08/03 09:57:15 adam Exp $
 
-SHA1 (pandas-0.18.1.tar.gz) = c723655d87c34058200b15db65db9c08ec08367c
-RMD160 (pandas-0.18.1.tar.gz) = 0ec98ad31ded0398c503e7e4ddfa2d4f4fcaa124
-SHA512 (pandas-0.18.1.tar.gz) = 73efeb5da475959f1cd36d97986ad7dc0f3ec762943ba3c41e7f634822aa4693ab0e0a264b8c1d4d701d4747c7f367c213ef7fe362b16a1f0d62292ee518ceb3
-Size (pandas-0.18.1.tar.gz) = 7283184 bytes
+BLAKE2s (pandas-3.0.5.tar.gz) = 4049b2f047fa942d49241c6a464cf0670bf328c33067aa7ff2b7d51864751c8a
+SHA512 (pandas-3.0.5.tar.gz) = d082483edff92dbe61143681d270cc2ae7031ed59f8851e90e69a0139f988d57dfe0ae5b32ca829cb5912fd202db7c8a3dfe59b986068a983779184b454bc5ce
+Size (pandas-3.0.5.tar.gz) = 4658219 bytes
+SHA1 (patch-pandas___libs_src_parser_tokenizer.c) = 3f74c1ca3c54d72cd976e9915339e20b356ad77b
+SHA1 (patch-pandas___libs_window_aggregations.pyx) = c38a287038a13af52164d44301a31a4a810b3860

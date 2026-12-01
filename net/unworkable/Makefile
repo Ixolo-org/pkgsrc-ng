@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.15 2016/09/18 23:50:23 wiedi Exp $
+# $NetBSD: Makefile,v 1.18 2023/10/24 22:10:36 wiz Exp $
 
 DISTNAME=	unworkable-0.53
-PKGREVISION=	2
+PKGREVISION=	4
 CATEGORIES=	net
 MASTER_SITES=	http://unworkable.googlecode.com/files/
 
 MAINTAINER=	agc@NetBSD.org
-HOMEPAGE=	http://code.google.com/p/unworkable/
+HOMEPAGE=	https://github.com/niallo/Unworkable
 COMMENT=	BSD-licensed command-line torrent client
 LICENSE=	isc
 

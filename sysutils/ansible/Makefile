@@ -1,86 +1,95 @@
-# $NetBSD: Makefile,v 1.19 2016/07/09 13:04:05 wiz Exp $
+# $NetBSD: Makefile,v 1.115 2026/09/09 08:05:23 adam Exp $
 
-DISTNAME=	ansible-1.9.4
-PKGREVISION=	2
-#PKGNAME=   ${PYPKGPREFIX}-${DISTNAME} # XXX: for when package is py3x-ready
-CATEGORIES=	python sysutils
-MASTER_SITES=	http://releases.ansible.com/ansible/
+DISTNAME=	ansible-14.4.0
+CATEGORIES=	sysutils python
+MASTER_SITES=	${MASTER_SITE_PYPI:=a/ansible/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ansible.com/
+HOMEPAGE=	https://www.ansible.com/
 COMMENT=	SSH-based configuration management, deployment, and task execution
 LICENSE=	gnu-gpl-v3
 
-DEPENDS+=	${PYPKGPREFIX}-yaml-[0-9]*:../../textproc/py-yaml
-DEPENDS+=	${PYPKGPREFIX}-paramiko-[0-9]*:../../security/py-paramiko
-DEPENDS+=	${PYPKGPREFIX}-jinja2-[0-9]*:../../textproc/py-jinja2
-DEPENDS+=	${PYPKGPREFIX}-crypto>=2.6:../../security/py-crypto
+PREV_PKGPATH=	sysutils/ansible2
 
-USE_TOOLS+=	gmake
-EGDIR=		${PREFIX}/share/examples/ansible
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
 
-SUBST_CLASSES+=         prefix
-SUBST_STAGE.prefix=     pre-configure
-SUBST_FILES.prefix+=    docs/man/man1/ansible.1
-SUBST_FILES.prefix+=    docs/man/man1/ansible.1.asciidoc.in
-SUBST_FILES.prefix+=    docs/man/man1/ansible-galaxy.1
-SUBST_FILES.prefix+=    docs/man/man1/ansible-galaxy.1.asciidoc.in
-SUBST_FILES.prefix+=    docs/man/man1/ansible-playbook.1
-SUBST_FILES.prefix+=    docs/man/man1/ansible-playbook.1.asciidoc.in
-SUBST_FILES.prefix+=    examples/ansible.cfg examples/hosts
-SUBST_FILES.prefix+=    lib/ansible/constants.py lib/ansible/callbacks.py
-SUBST_FILES.prefix+=    lib/ansible/modules/core/system/ping.py
-SUBST_FILES.prefix+=    lib/ansible/modules/core/system/setup.py
-SUBST_FILES.prefix+=    lib/ansible/modules/extras/database/misc/riak.py
-SUBST_FILES.prefix+=    lib/ansible/modules/extras/monitoring/nagios.py
-SUBST_FILES.prefix+=    lib/ansible/modules/extras/packaging/os/pkgin.py
-SUBST_FILES.prefix+=    plugins/README.md plugins/inventory/cobbler.py
-SUBST_FILES.prefix+=    plugins/inventory/collins.py
-SUBST_MESSAGE.prefix=   Fixing PREFIX path.
-SUBST_SED.prefix=       -e "s,@PREFIX@,${PREFIX},"
-SUBST_SED.prefix+=      -e "s,@PKG_SYSCONFDIR@,${PKG_SYSCONFDIR},"
+# Each ansible release tracks a specific release branch of ansible-core.
+# Enforce this by using an upper limit for the dependency version.
+# PLEASE KEEP THE UPPER LIMIT WHEN UPGRADING THIS PACKAGE.
+DEPENDS+=	ansible-core>=2.21.4<2.22:../../sysutils/ansible-core
 
-SUBST_CLASSES+=         pythonbin
-SUBST_STAGE.pythonbin=  pre-configure
-SUBST_FILES.pythonbin=  Makefile
-SUBST_MESSAGE.pythonbin=        Fixing path to PYTHONBIN.
-SUBST_SED.pythonbin=    -e "s,PYTHON=python,PYTHON=${PYTHONBIN},"
+USE_LANGUAGES=	# none
 
-PYTHON_VERSIONS_INCOMPATIBLE=   34 35 # py-paramiko
+PYTHON_VERSIONS_INCOMPATIBLE=	310 311
 
-REPLACE_PYTHON=         lib/ansible/runner/action_plugins/synchronize.py
-REPLACE_PYTHON+=        lib/ansible/utils/module_docs.py
+CHECK_SHLIBS_SUPPORTED=	no
+CHECK_WRKREF_SKIP=	*
+CTF_SUPPORTED=		no
+IGNORE_INFO_DIRS=	${PYSITELIB}/ansible_collections/dellemc/openmanage/plugins/module_utils/idrac_utils/info
+STRIP_DEBUG_SUPPORTED=	no
 
-MANPAGES=       ansible-doc.1 ansible-pull.1 ansible-galaxy.1 ansible-vault.1
-MANPAGES+=      ansible-playbook.1 ansible.1
+REPLACE_PYTHON+=	ansible_collections/*/*/.azure-pipelines/scripts/*.py
+REPLACE_PYTHON+=	ansible_collections/*/*/tests/*/*.py
+REPLACE_PYTHON+=	ansible_collections/*/*/tests/*/*/*.py
+REPLACE_PYTHON+=	ansible_collections/*/*/tests/*/*/*/*.py
+REPLACE_PYTHON+=	ansible_collections/cisco/meraki/run_all_playbooks.py
+REPLACE_PYTHON+=	ansible_collections/cisco/meraki/scripts/sublime-build/build.py.generic
+REPLACE_PYTHON+=	ansible_collections/community/digitalocean/scripts/inventory/*.py
+REPLACE_PYTHON+=	ansible_collections/community/dns/update-docs-fragments.py
+REPLACE_PYTHON+=	ansible_collections/community/general/scripts/inventory/*.py
+REPLACE_PYTHON+=	ansible_collections/community/general/scripts/vault/*.py
+REPLACE_PYTHON+=	ansible_collections/community/general/tests/integration/targets/django_manage/files/base_test/*/*/*.py
+REPLACE_PYTHON+=	ansible_collections/community/hashi_vault/.github/actions/ansible-codecov/process.py
+REPLACE_PYTHON+=	ansible_collections/community/hashi_vault/.github/actions/docker-image-versions/versions.py
+REPLACE_PYTHON+=	ansible_collections/community/mysql/run_all_tests.py
+REPLACE_PYTHON+=	ansible_collections/community/okd/ci/doc_fragment_modules.py
+REPLACE_PYTHON+=	ansible_collections/community/okd/ci/downstream_fragments.py
+REPLACE_PYTHON+=	ansible_collections/community/routeros/update-docs.py
+REPLACE_PYTHON+=	ansible_collections/community/sap_libs/plugins/module_utils/swpm2_parameters_inifile_generate.py
+REPLACE_PYTHON+=	ansible_collections/hetzner/hcloud/scripts/vendor.py
+REPLACE_PYTHON+=	ansible_collections/lowlydba/sqlserver/plugins/modules/*.py
+REPLACE_PYTHON+=	ansible_collections/ngine_io/cloudstack/scripts/inventory/cloudstack.py
+REPLACE_PYTHON+=	ansible_collections/ovirt/ovirt/roles/disaster_recovery/files/*.py
+REPLACE_PYTHON+=	ansible_collections/ovirt/ovirt/roles/disaster_recovery/files/ovirt-dr
+REPLACE_PYTHON+=	ansible_collections/sensu/sensu_go/fix-pytest-ini.py
+REPLACE_PYTHON+=	ansible_collections/sensu/sensu_go/tools/windows-versions.py
 
-INSTALLATION_DIRS=      bin ${PKGMANDIR}/man1 ${PKG_SYSCONFDIR}/ansible
-INSTALLATION_DIRS+=     ${EGDIR}/playbooks
-INSTALLATION_DIRS+=     share/ansible/roles
+CHECK_INTERPRETER_SKIP+=	${PYSITELIB}/ansible_collections/*/*/.azure-pipelines/scripts/*.sh
+CHECK_INTERPRETER_SKIP+=	${PYSITELIB}/ansible_collections/*/*/tests/*/*.sh
+CHECK_INTERPRETER_SKIP+=	${PYSITELIB}/ansible_collections/*/*/tests/*/*/*.sh
+CHECK_INTERPRETER_SKIP+=	${PYSITELIB}/ansible_collections/*/*/tests/*/*/*/*.sh
+CHECK_INTERPRETER_SKIP+=	${PYSITELIB}/ansible_collections/amazon/aws/check_mypy.sh
+CHECK_INTERPRETER_SKIP+=	${PYSITELIB}/ansible_collections/cisco/dnac/*.sh
+CHECK_INTERPRETER_SKIP+=	${PYSITELIB}/ansible_collections/cisco/meraki/*.sh
+CHECK_INTERPRETER_SKIP+=	${PYSITELIB}/ansible_collections/community/grafana/hacking/*.sh
+CHECK_INTERPRETER_SKIP+=	${PYSITELIB}/ansible_collections/community/hashi_vault/docs/preview/build.sh
+CHECK_INTERPRETER_SKIP+=	${PYSITELIB}/ansible_collections/community/kubernetes/utils/*.sh
+CHECK_INTERPRETER_SKIP+=	${PYSITELIB}/ansible_collections/community/okd/ci/*.sh
+CHECK_INTERPRETER_SKIP+=	${PYSITELIB}/ansible_collections/community/vmware/tools/antsibull-docs-wrapper.sh
+CHECK_INTERPRETER_SKIP+=	${PYSITELIB}/ansible_collections/community/vmware/tools/check-ignores-order
+CHECK_INTERPRETER_SKIP+=	${PYSITELIB}/ansible_collections/community/zabbix/roles/zabbix_proxy/files/*.bsx
+CHECK_INTERPRETER_SKIP+=	${PYSITELIB}/ansible_collections/community/zabbix/roles/zabbix_server/files/*.bsx
+CHECK_INTERPRETER_SKIP+=	${PYSITELIB}/ansible_collections/cyberark/conjur/ci/*
+CHECK_INTERPRETER_SKIP+=	${PYSITELIB}/ansible_collections/cyberark/conjur/conjur-cloud-tools/conjurCloudTenant/*/*.sh
+CHECK_INTERPRETER_SKIP+=	${PYSITELIB}/ansible_collections/cyberark/conjur/conjur-cloud-tools/conjurCloudTenant/*/*/*.sh
+CHECK_INTERPRETER_SKIP+=	${PYSITELIB}/ansible_collections/cyberark/conjur/dev/*
+CHECK_INTERPRETER_SKIP+=	${PYSITELIB}/ansible_collections/cyberark/conjur/roles/conjur_host_identity/tests/test.sh*
+CHECK_INTERPRETER_SKIP+=	${PYSITELIB}/ansible_collections/google/cloud/scripts/*.sh
+CHECK_INTERPRETER_SKIP+=	${PYSITELIB}/ansible_collections/google/cloud/test-fixtures/cloud-function-source/*.sh
+CHECK_INTERPRETER_SKIP+=	${PYSITELIB}/ansible_collections/graphiant/naas/configs/*.sh
+CHECK_INTERPRETER_SKIP+=	${PYSITELIB}/ansible_collections/hetzner/hcloud/scripts/*.sh
+CHECK_INTERPRETER_SKIP+=	${PYSITELIB}/ansible_collections/grafana/grafana/tools/*.sh
+CHECK_INTERPRETER_SKIP+=	${PYSITELIB}/ansible_collections/infinidat/infinibox/bin/*.sh
+CHECK_INTERPRETER_SKIP+=	${PYSITELIB}/ansible_collections/lowlydba/sqlserver/plugins/modules/*.ps1
+CHECK_INTERPRETER_SKIP+=	${PYSITELIB}/ansible_collections/netbox/netbox/hacking/*.sh
+CHECK_INTERPRETER_SKIP+=	${PYSITELIB}/ansible_collections/ovirt/ovirt/automation/*.sh
+CHECK_INTERPRETER_SKIP+=	${PYSITELIB}/ansible_collections/ovirt/ovirt/build.sh
+CHECK_INTERPRETER_SKIP+=	${PYSITELIB}/ansible_collections/sensu/sensu_go/docker/*.sh
+CHECK_INTERPRETER_SKIP+=	${PYSITELIB}/ansible_collections/vmware/vmware_rest/manual/source/export_to_ansible_ansible.sh
 
-CHECK_INTERPRETER_SKIP= share/ansible/*
-
-MAKE_DIRS=		${PKG_SYSCONFDIR}/ansible ${PREFIX}/share/ansible
-MAKE_DIRS+=		${PREFIX}/share/ansible/ansible_plugins
-MAKE_DIRS+=		${PREFIX}/share/ansible/ansible_plugins/action_plugins
-MAKE_DIRS+=		${PREFIX}/share/ansible/ansible_plugins/callback_plugins
-MAKE_DIRS+=		${PREFIX}/share/ansible/ansible_plugins/connection_plugins
-MAKE_DIRS+=		${PREFIX}/share/ansible/ansible_plugins/lookup_plugins
-MAKE_DIRS+=		${PREFIX}/share/ansible/ansible_plugins/vars_plugins
-MAKE_DIRS+=		${PREFIX}/share/ansible/ansible_plugins/filter_plugins
-
-pre-install:
-	find ${WRKSRC} -name \*.orig -exec rm {} \;
-
-post-install:
-.for f in ${MANPAGES}
-	${INSTALL_MAN} ${WRKSRC}/docs/man/man1/${f} \
-		${DESTDIR}${PREFIX}/${PKGMANDIR}/man1/
-.endfor
-.for f in ansible.cfg hosts
-	${INSTALL_DATA} ${WRKSRC}/examples/${f} ${DESTDIR}/${EGDIR}
-.endfor
+post-extract:
+	${FIND} ${WRKSRC}/ansible_collections -name .DS_Store -delete
 
 .include "../../lang/python/application.mk"
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,6 +1,6 @@
-# $NetBSD: Makefile,v 1.19 2016/02/17 15:02:44 taca Exp $
+# $NetBSD: Makefile,v 1.39 2026/09/06 15:01:45 taca Exp $
 
-DISTNAME=	mini_magick-4.4.0
+DISTNAME=	mini_magick-5.4.0
 PKGNAME=	${RUBY_PKGPREFIX}-${DISTNAME:S/_/-/}
 CATEGORIES=	graphics
 
@@ -12,8 +12,7 @@ LICENSE=	mit
 # MiniMagick uses mogrify(1) or gm(1) from ImageMagick.
 DEPENDS+=	ImageMagick-[0-9]*:../../graphics/ImageMagick
 
-pre-configure:
-	${FIND} ${WRKSRC} -type f -exec ${CHMOD} -x {} \;
+USE_LANGUAGES=	# none
 
 .include "../../lang/ruby/gem.mk"
 .include "../../mk/bsd.pkg.mk"

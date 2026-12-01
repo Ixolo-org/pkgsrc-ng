@@ -1,6 +1,7 @@
-# $NetBSD: Makefile,v 1.104 2016/05/01 00:48:32 ryoon Exp $
+# $NetBSD: Makefile,v 1.148 2026/01/07 08:46:46 wiz Exp $
 
 PKGNAME=	subversion-base-${SVNVER}
+PKGREVISION=	2
 COMMENT=	Version control system, base programs and libraries
 
 # on at least solaris, configure fails to figure out
@@ -9,9 +10,11 @@ BROKEN_GETTEXT_DETECTION=	yes
 
 .include "../../devel/subversion/Makefile.common"
 
-USE_TOOLS+=		msgfmt
+USE_TOOLS+=		msgfmt msgmerge xgettext pkg-config
+TOOLS_BROKEN+=		perl
 
 CONFIGURE_ARGS+=	--without-apxs
+TEST_TARGET=		check
 
 APU_OPTIONS=		PKG_BUILD_OPTIONS.apr-util
 BUILD_DEFS+=		${APU_OPTIONS}
@@ -20,7 +23,6 @@ CFLAGS.SunOS+=		-D__EXTENSIONS__
 
 BUILDLINK_API_DEPENDS.sqlite3+=	sqlite3>=3.7.15.1
 .include "../../databases/sqlite3/buildlink3.mk"
-.include "../../devel/zlib/buildlink3.mk"
 
 PLIST_VARS+=		db4
 .include "../../devel/apr-util/buildlink3.mk"
@@ -74,10 +76,9 @@ post-install:
 #   commit the update to ../subversion/files/build-outputs.mk along with the version change
 #
 svn-build-outputs-hack:
-	cd ${WRKSRC} && ./gen-make.py --release --installed-libs libsvn_client,libsvn_delta,libsvn_diff,libsvn_fs,libsvn_ra,libsvn_repos,libsvn_subr,libsvn_wc
+	cd ${WRKSRC} && ${PYTHONBIN} ./gen-make.py --release --installed-libs libsvn_client,libsvn_delta,libsvn_diff,libsvn_fs,libsvn_ra,libsvn_repos,libsvn_subr,libsvn_wc
 	${MV} -f ${WRKSRC}/build-outputs.mk ${FILESDIR}/build-outputs.mk
 
 .include "../../devel/apr/buildlink3.mk"
-.include "../../devel/gettext-lib/buildlink3.mk"
-.include "../../mk/curses.buildlink3.mk"
+.include "../../lang/python/tool.mk"
 .include "../../mk/bsd.pkg.mk"

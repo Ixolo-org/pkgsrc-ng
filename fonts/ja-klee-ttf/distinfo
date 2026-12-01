@@ -1,0 +1,8 @@
+$NetBSD: distinfo,v 1.4 2024/08/16 15:24:00 ryoon Exp $
+
+BLAKE2s (ja-klee-ttf-20210623/KleeOne-Regular.ttf) = 6dc2d4bdd704b905152f2d8058ed16ec8231525973b04b858ae0e3001d52566f
+SHA512 (ja-klee-ttf-20210623/KleeOne-Regular.ttf) = 812cb7ca0dfc2e7524620b41e69d8f0d955fe97a6d77ca134d5b089b33c5c77650c3ea3d52d31075769da0a998ed45a04d890689961e67b37691e064a812fb91
+Size (ja-klee-ttf-20210623/KleeOne-Regular.ttf) = 8724704 bytes
+BLAKE2s (ja-klee-ttf-20210623/KleeOne-SemiBold.ttf) = c546b93048ed6e55194215208feb0139a8dbae43258ef4c2be06991b4ad0de02
+SHA512 (ja-klee-ttf-20210623/KleeOne-SemiBold.ttf) = 2545b2ae67932d13844c52c200d8115c1a3c5222d40859c91d78da71668d03b8c2d38225c74e82ff550145342646cbc765e0d338d3d92d85d462cbd0f59ed823
+Size (ja-klee-ttf-20210623/KleeOne-SemiBold.ttf) = 8905628 bytes

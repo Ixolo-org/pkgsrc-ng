@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.14 2016/06/08 19:23:48 wiz Exp $
+# $NetBSD: Makefile,v 1.28 2026/07/16 19:03:48 wiz Exp $
 
 DISTNAME=	pip-1.19
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	5
+PKGREVISION=	15
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/A/AD/ADAMK/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/pip/
+HOMEPAGE=	https://metacpan.org/release/pip
 COMMENT=	Perl Installation Program
 LICENSE=	${PERL5_LICENSE}
 
@@ -21,12 +21,14 @@ DEPENDS+=	p5-Params-Util>=1.00:../../devel/p5-Params-Util
 DEPENDS+=	p5-URI-[0-9]*:../../www/p5-URI
 DEPENDS+=	p5-libwww-[0-9]*:../../www/p5-libwww
 
-BUILD_DEPENDS+=	p5-LWP-Online>=1.06:../../www/p5-LWP-Online
-BUILD_DEPENDS+=	p5-Test-Script>=1.02:../../devel/p5-Test-Script
+TOOL_DEPENDS+=	p5-LWP-Online>=1.06:../../www/p5-LWP-Online
+TOOL_DEPENDS+=	p5-Test-Script>=1.02:../../devel/p5-Test-Script
 
 PERL5_PACKLIST=		auto/pip/.packlist
 #PERL5_MODULE_TYPE=	Module::Install::Bundled
-MAKE_PARAMS+=	--skipdeps
+MAKE_PARAMS+=		--skipdeps
+
+MAKE_ENV+=	PERL_USE_UNSAFE_INC=1
 
 .include "../../lang/perl5/module.mk"
 .include "../../mk/bsd.pkg.mk"

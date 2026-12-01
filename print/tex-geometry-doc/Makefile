@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.4 2016/01/27 10:32:34 markd Exp $
+# $NetBSD: Makefile,v 1.11 2026/03/29 10:36:34 markd Exp $
 
 DISTNAME=	geometry.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-5.6
-TEXLIVE_REV=	19716
+PKGNAME=	tex-${DISTNAME:S/./-/}-6.0
+TEXLIVE_REV=	78315
 
 MAINTAINER=	minskim@NetBSD.org
+HOMEPAGE=	https://ctan.org/pkg/geometry
 COMMENT=	Documentation for tex-geometry
 LICENSE=	lppl-1.3c
-
-CONFLICTS+=	teTeX-texmf<=3.0nb18
 
 .include "../../print/texlive/package.mk"
 .include "../../mk/bsd.pkg.mk"

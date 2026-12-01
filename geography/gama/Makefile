@@ -1,24 +1,36 @@
-# $NetBSD: Makefile,v 1.17 2016/08/18 15:57:41 gdt Exp $
+# $NetBSD: Makefile,v 1.79 2026/01/07 08:47:11 wiz Exp $
 #
 
-DISTNAME=	gama-1.18
+DISTNAME=	gama-2.33
+PKGREVISION=	2
 CATEGORIES=	geography
 MASTER_SITES=	${MASTER_SITE_GNU:=gama/}
 
 MAINTAINER=	gdt@NetBSD.org
-HOMEPAGE=	http://www.gnu.org/s/gama/
+HOMEPAGE=	https://www.gnu.org/s/gama/
 COMMENT=	Geodetic network adjustment (surveying)
 LICENSE=	gnu-gpl-v2 # or later
 
-USE_LANGUAGES=	c c++
+USE_LANGUAGES+=		c c++
+USE_CXX_FEATURES+=	c++14
 
-GNU_CONFIGURE=	yes
-CONFIGURE_ARGS+=	--infodir=${PREFIX}/info
+USE_TOOLS+=		gmake
 
-INFO_FILES=	yes
+# Upstream vendors an ancient copy of expat with many security issues.
+# Remove it to ensure that it cannot be used.
+post-extract:
+	cd ${WRKSRC} && rm -rf lib/expat
 
-TEST_TARGET=	check
+GNU_CONFIGURE=		yes
+# Remediate upstream default vendoring.
+CONFIGURE_ARGS+=	--disable-expat_1_1
+
+INFO_FILES=		yes
+
+TEST_TARGET=		check
+# \todo Some tests use xmllint.
 
 .include "../../databases/sqlite3/buildlink3.mk"
 .include "../../textproc/expat/buildlink3.mk"
+.include "../../textproc/yaml-cpp/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

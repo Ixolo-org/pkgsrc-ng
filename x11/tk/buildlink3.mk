@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.35 2015/11/25 12:54:23 jperkin Exp $
+# $NetBSD: buildlink3.mk,v 1.43 2023/11/12 13:24:31 wiz Exp $
 
 BUILDLINK_TREE+=	tk
 
@@ -6,7 +6,7 @@ BUILDLINK_TREE+=	tk
 TK_BUILDLINK3_MK:=
 
 BUILDLINK_API_DEPENDS.tk+=	tk>=8.5.7
-BUILDLINK_ABI_DEPENDS.tk+=	tk>=8.6.1
+BUILDLINK_ABI_DEPENDS.tk+=	tk>=8.6.13nb1
 BUILDLINK_PKGSRCDIR.tk?=	../../x11/tk
 
 BUILDLINK_FILES.tk+=	bin/wish*
@@ -21,18 +21,18 @@ TKCONFIG_SH?=	${BUILDLINK_PREFIX.tk}/lib/tkConfig.sh
 
 _TOOLS_USE_PKGSRC.wish=	yes
 
-WISH=			${LOCALBASE}/bin/wish
+WISH=	${PREFIX}/bin/wish
 
 pkgbase := tk
 .include "../../mk/pkg-build-options.mk"
 
-.if !empty(PKG_BUILD_OPTIONS.tk:Mxft2)
-. include "../../x11/libXft/buildlink3.mk"
+.if ${PKG_BUILD_OPTIONS.tk:Mxft2}
+.  include "../../x11/libXft/buildlink3.mk"
 .endif
-
-.include "../../mk/bsd.fast.prefs.mk"
-.if ${OPSYS} != "Darwin"
+.if empty(PKG_BUILD_OPTIONS.tk:Maqua)
 .  include "../../x11/libX11/buildlink3.mk"
+.  include "../../x11/libXext/buildlink3.mk"
+.  include "../../x11/libXScrnSaver/buildlink3.mk"
 .endif
 .include "../../lang/tcl/buildlink3.mk"
 .include "../../mk/pthread.buildlink3.mk"

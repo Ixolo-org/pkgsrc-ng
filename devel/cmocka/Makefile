@@ -1,21 +1,14 @@
-# $NetBSD: Makefile,v 1.4 2016/08/06 15:03:30 mef Exp $
+# $NetBSD: Makefile,v 1.15 2026/06/11 07:20:58 wiz Exp $
 
-DISTNAME=	cmocka-1.0.1
+DISTNAME=	cmocka-2.0.2
 CATEGORIES=	devel
-MASTER_SITES=	https://cmocka.org/files/1.0/
+MASTER_SITES=	https://cmocka.org/files/${PKGVERSION_NOREV:R}/
 EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	https://cmocka.org/files/1.0/
-COMMENT=	Unit testing framework for C supporing mock objects
+HOMEPAGE=	https://cmocka.org/
+COMMENT=	Unit testing framework for C supporting mock objects
 LICENSE=	apache-2.0
 
-USE_CMAKE=	yes
-WRKSRC=		${WRKDIR}/${DISTNAME}/build
-CMAKE_ARG_PATH=	${WRKDIR}/${DISTNAME}
-
-post-extract:
-		mkdir -p ${WRKSRC}
-		rm -f ${WRKDIR}/${DISTNAME}/CMakeCache.txt
-
+.include "../../devel/cmake/build.mk"
 .include "../../mk/bsd.pkg.mk"

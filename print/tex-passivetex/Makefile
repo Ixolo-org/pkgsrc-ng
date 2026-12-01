@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.8 2011/03/17 18:06:49 minskim Exp $
+# $NetBSD: Makefile,v 1.10 2019/12/06 20:23:00 markd Exp $
 
 DISTNAME=	passivetex
 PKGNAME=	tex-${DISTNAME}-1.25
@@ -6,7 +6,7 @@ PKGREVISION=	2
 TEXLIVE_REV=	15878
 
 MAINTAINER=	minskim@NetBSD.org
-HOMEPAGE=	http://www.tei-c.org.uk/Software/passivetex/
+#HOMEPAGE=	http://www.tei-c.org.uk/Software/passivetex/
 COMMENT=	Support package for XML/SGML typesetting
 
 DEPENDS+=	tex-amsfonts-[0-9]*:../../fonts/tex-amsfonts
@@ -23,5 +23,6 @@ DEPENDS+=	tex-tools-[0-9]*:../../print/tex-tools
 DEPENDS+=	tex-url>=3.2:../../print/tex-url
 DEPENDS+=	tex-xmltex-[0-9]*:../../textproc/tex-xmltex
 
+TEXLIVE_UNVERSIONED=	yes
 .include "../../print/texlive/package.mk"
 .include "../../mk/bsd.pkg.mk"

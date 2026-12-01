@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.23 2012/10/31 11:17:19 asau Exp $
+# $NetBSD: Makefile,v 1.25 2023/12/30 20:58:29 zafer Exp $
 #
 
 DISTNAME=	liboil-0.3.17
 CATEGORIES=	devel
-MASTER_SITES=	http://liboil.freedesktop.org/download/
+MASTER_SITES=	https://liboil.freedesktop.org/download/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://liboil.freedesktop.org/wiki/
+HOMEPAGE=	https://liboil.freedesktop.org/wiki/
 COMMENT=	Library of simple, CPU-optimized functions
 
 GNU_CONFIGURE=		yes

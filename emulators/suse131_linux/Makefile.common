@@ -1,8 +1,9 @@
-# $NetBSD: Makefile.common,v 1.15 2016/04/11 04:22:34 dbj Exp $
+# $NetBSD: Makefile.common,v 1.27 2022/12/19 18:14:57 tron Exp $
 #
 # used by emulators/suse131_alsa/Makefile
 # used by emulators/suse131_aspell/Makefile
 # used by emulators/suse131_base/Makefile
+# used by emulators/suse131_binutils/Makefile
 # used by emulators/suse131_compat/Makefile
 # used by emulators/suse131_cyrus-sasl/Makefile
 # used by emulators/suse131_dbus-glib/Makefile
@@ -12,6 +13,7 @@
 # used by emulators/suse131_glib2/Makefile
 # used by emulators/suse131_glx/Makefile
 # used by emulators/suse131_gtk2/Makefile
+# used by emulators/suse131_gtk3/Makefile
 # used by emulators/suse131_krb5/Makefile
 # used by emulators/suse131_libSDL/Makefile
 # used by emulators/suse131_libaudiofile/Makefile
@@ -39,6 +41,7 @@
 # used by emulators/suse131_motif/Makefile
 # used by emulators/suse131_mozilla-nspr/Makefile
 # used by emulators/suse131_mozilla-nss/Makefile
+# used by emulators/suse131_openal/Makefile
 # used by emulators/suse131_openldap/Makefile
 # used by emulators/suse131_openssl/Makefile
 # used by emulators/suse131_pulseaudio/Makefile
@@ -59,10 +62,17 @@ EMUL_REQD=		suse>=${SUSE_VERSION}
 EMUL_PLATFORMS+=	linux-x86_64
 ONLY_FOR_PLATFORM+=	NetBSD-5.99*-i386
 ONLY_FOR_PLATFORM+=	NetBSD-[6-9]*-i386
+ONLY_FOR_PLATFORM+=	NetBSD-[1-9][0-9].*-i386
+ONLY_FOR_PLATFORM+=	FreeBSD-*-i386
 .endif
 EMUL_PLATFORMS+=	linux-i386
 ONLY_FOR_PLATFORM+=	NetBSD-6.99*-x86_64
 ONLY_FOR_PLATFORM+=	NetBSD-[7-9]*-x86_64
+ONLY_FOR_PLATFORM+=	NetBSD-[1-9][0-9].*-x86_64
+ONLY_FOR_PLATFORM+=	FreeBSD-1[0-9]*-x86_64
+
+CHECK_PIE_SUPPORTED=	no
+CHECK_RELRO_SUPPORTED=	no
 
 .include "../../mk/bsd.prefs.mk"
 
@@ -76,15 +86,15 @@ _SUSE_FTP_SUBDIR=	distribution/${SUSE_VERSION}/repo/oss/suse/
 _SUSE_FTP_SUBDIR_UPD=	update/${SUSE_VERSION}/
 
 MASTER_SITE_SUSE_${SUSE_VERSION}= \
-	http://download.opensuse.org/${_SUSE_FTP_SUBDIR}
+	http://ftp5.gwdg.de/pub/opensuse/discontinued/${_SUSE_FTP_SUBDIR}
 
 MASTER_SITE_SUSE_${SUSE_VERSION}_UPD= \
-	http://download.opensuse.org/${_SUSE_FTP_SUBDIR_UPD}
+	http://ftp5.gwdg.de/pub/opensuse/discontinued/${_SUSE_FTP_SUBDIR_UPD}
 
 MASTER_SITES?=		${MASTER_SITE_SUSE_${SUSE_VERSION}}/${SUSE_ARCH}/
 DIST_SUBDIR?=		suse${SUSE_VERSION:S/.//}
 
-HOMEPAGE?=		http://www.opensuse.org/
+HOMEPAGE?=		https://www.opensuse.org/
 
 WRKSRC?=		${WRKDIR}
 BUILD_DIRS?=		# empty
@@ -121,6 +131,9 @@ FILES_SUBST+=		LINUX_LIBSUBDIR=${LINUX_LIBSUBDIR:Q}
 # Makefile fragment if it exists.
 #
 .sinclude "${SUSE_PKGSRCDIR}/suse.${EMUL_ARCH}.mk"
+
+# By default, run ldconfig(8) after installing a SuSE package.
+RUN_LDCONFIG?=		yes
 
 .if make(distinfo) || make(makedistinfo) || make(mdi) || make(makesum)
 PKG_FAIL_REASON+=	"please use make emul-fetch or make emul-distinfo"

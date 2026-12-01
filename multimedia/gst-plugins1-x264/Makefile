@@ -1,11 +1,14 @@
-# $NetBSD: Makefile,v 1.3 2014/08/08 21:31:08 wiz Exp $
+# $NetBSD: Makefile,v 1.16 2026/09/02 19:03:43 wiz Exp $
 
-GST_PLUGINS1_NAME=	x264
-GST_PLUGINS1_DIRS=	ext/x264
+PKGNAME=	${DISTNAME:S/plugins/plugins1/:S/-ugly/-x264/}
+PKGREVISION=	1
+CATEGORIES=	multimedia gnome
+
+COMMENT=	Open source multimedia framework - H.264/MPEG-4 encoder plugin
+
+GST_PLUGINS+=	gpl
+GST_PLUGINS+=	x264
 
 .include "../../multimedia/gst-plugins1-ugly/Makefile.common"
-
-# need shared lib
-BUILDLINK_API_DEPENDS.x264-devel+= x264-devel>=20071218nb1
-.include "../../multimedia/x264-devel/buildlink3.mk"
+.include "../../multimedia/x264/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

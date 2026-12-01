@@ -1,10 +1,8 @@
-# $NetBSD: Makefile,v 1.49 2016/07/09 06:38:09 wiz Exp $
+# $NetBSD: Makefile,v 1.53 2022/07/26 16:15:26 wiz Exp $
 
-META_PACKAGE=	# empty
+META_PACKAGE=	yes
 
 .include "Makefile.common"
-PKGREVISION=	3
-
 
 DEPENDS+=	${DISTNAME:S/-/-base-/}{,nb[0-9]*}:../../devel/libtool-base
 DEPENDS+=	${DISTNAME:S/-/-fortran-/}{,nb[0-9]*}:../../devel/libtool-fortran

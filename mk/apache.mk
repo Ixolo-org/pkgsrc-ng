@@ -1,4 +1,4 @@
-# $NetBSD: apache.mk,v 1.29 2014/07/04 21:20:52 dholland Exp $
+# $NetBSD: apache.mk,v 1.32 2019/12/28 11:43:58 wiz Exp $
 #
 # This file is meant to be included by packages that require an apache
 # web server.
@@ -9,7 +9,7 @@
 #	The default apache server to use and install. If there already
 #	is an apache installed, this will have no effect.
 #
-#	Possible values: apache22 apache24
+#	Possible values: apache24
 #
 # Package-settable variables:
 #
@@ -33,7 +33,7 @@
 # APACHE_PKG_PREFIX
 #	The package name prefix for apache modules.
 #
-#	Possible values: ap22 ap24
+#	Possible values: ap24
 #
 
 .if !defined(APACHE_MK)
@@ -46,7 +46,7 @@ _SYS_VARS.apache=	PKG_APACHE APACHE_PKG_PREFIX
 
 .include "bsd.fast.prefs.mk"
 
-PKG_APACHE_DEFAULT?=		apache22
+PKG_APACHE_DEFAULT?=		apache24
 BUILD_DEFS+=			PKG_APACHE_DEFAULT
 BUILD_DEFS_EFFECTS+=		PKG_APACHE APACHE_PKG_PREFIX
 
@@ -55,11 +55,7 @@ PKG_APACHE_ACCEPTED?=		${_PKG_APACHES}
 USE_APR?=			no
 
 # The available apache packages:
-_PKG_APACHES=			apache22 apache24
-
-_APACHE_PKGBASE.apache22=	apache-2.[23]*
-_APACHE_PKG_PREFIX.apache22=	ap22
-_APACHE_PKGSRCDIR.apache22=	../../www/apache22
+_PKG_APACHES=			apache24
 
 _APACHE_PKGBASE.apache24=	apache-2.[456789]*
 _APACHE_PKG_PREFIX.apache24=	ap24
@@ -72,7 +68,7 @@ _APACHE_PKGSRCDIR.apache24=	../../www/apache24
 .if empty(_PKG_APACHES:M${PKG_APACHE_DEFAULT})
 _PKG_APACHE_MESSAGE:=		"[apache.mk] Invalid apache package \""${PKG_APACHE_DEFAULT:Q}"\" in PKG_APACHE_DEFAULT."
 PKG_FAIL_REASON+=		${_PKG_APACHE_MESSAGE}
-PKG_APACHE_DEFAULT=		apache22
+PKG_APACHE_DEFAULT=		apache24
 .endif
 
 .for _ap_ in ${PKG_APACHE_ACCEPTED}

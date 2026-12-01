@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2026/09/06 10:05:14 markd Exp $
+
+BLAKE2s (kpeople-6.29.0.tar.xz) = 97b563b0870a7467db64e0cd668674c2b745d6b76ce5593aefd2ef9d122903ba
+SHA512 (kpeople-6.29.0.tar.xz) = 4a23e0a94098ab2f6c55ca686af034075c6821514f8f8fc5888c6416c8577149cdf4aa9fcca4fe8a90027b2e4eeb273f4ab45f36b02b06b607f6805f42caeb61
+Size (kpeople-6.29.0.tar.xz) = 68012 bytes

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2016/01/15 15:03:04 mef Exp $
+$NetBSD: distinfo,v 1.12 2024/11/24 00:44:04 wen Exp $
 
-SHA1 (Apache-AuthCookie-3.24.tar.gz) = 81988a4966291eaa0bb667b5d201c8ce04f766ae
-RMD160 (Apache-AuthCookie-3.24.tar.gz) = f948270879d84b43d0ae10bb1be5c725ce02c861
-SHA512 (Apache-AuthCookie-3.24.tar.gz) = 023cc9c695d5b43a92a46b80a2c8ce556d89f0f3ed83d05cb068db5b50d96e1a0e4cd52491d2eb5f0e680e073bc16b36c214b2527a5c5d31eee1a37ed6cd2f60
-Size (Apache-AuthCookie-3.24.tar.gz) = 48349 bytes
+BLAKE2s (Apache-AuthCookie-3.32.tar.gz) = a8b03be5abfafc3622bd17282d452512a6b6c017206628822c4738e930324cae
+SHA512 (Apache-AuthCookie-3.32.tar.gz) = 79bddf7c2c0608865205fd6bd6458d9745d8544e063e4291897b697cb6bad0c404729ac0ffc5e10dc7ee99eb8dfd2c212c9d02ea88bdf34bab4b0b51fcb557bc
+Size (Apache-AuthCookie-3.32.tar.gz) = 64200 bytes

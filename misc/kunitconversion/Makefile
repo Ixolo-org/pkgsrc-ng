@@ -1,13 +1,14 @@
-# $NetBSD: Makefile,v 1.1 2016/05/26 08:51:13 markd Exp $
+# $NetBSD: Makefile,v 1.55 2026/09/02 19:03:33 wiz Exp $
 
 DISTNAME=	kunitconversion-${KF5VER}
+PKGREVISION=	8
 CATEGORIES=	misc
 
 HOMEPAGE=	https://community.kde.org/Frameworks
 COMMENT=	Support for unit conversion
 LICENSE=	gnu-lgpl-v2.1
 
-.include "../../meta-pkgs/kf5/Makefile.common"
+.include "../../meta-pkgs/kde/kf5.mk"
 
 USE_TOOLS+=	msgmerge
 

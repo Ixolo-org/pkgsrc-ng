@@ -1,13 +1,14 @@
-# $NetBSD: Makefile,v 1.13 2016/08/21 21:22:06 markd Exp $
+# $NetBSD: Makefile,v 1.91 2026/09/02 19:03:57 wiz Exp $
 
 DISTNAME=	kdnssd-${KF5VER}
+PKGREVISION=	10
 CATEGORIES=	net
 
 HOMEPAGE=	https://community.kde.org/Frameworks
 COMMENT=	Abstraction to system DNSSD features
 LICENSE=	gnu-lgpl-v2.1 AND modified-bsd
 
-.include "../../meta-pkgs/kf5/Makefile.common"
+.include "../../meta-pkgs/kde/kf5.mk"
 
 .include "../../net/avahi/buildlink3.mk"
 .include "../../x11/qt5-qtbase/buildlink3.mk"

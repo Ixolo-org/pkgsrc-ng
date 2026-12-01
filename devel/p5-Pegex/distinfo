@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2016/06/19 16:13:33 schmonz Exp $
+$NetBSD: distinfo,v 1.16 2021/10/26 10:17:18 nia Exp $
 
-SHA1 (Pegex-0.61.tar.gz) = 6e72bb34be91d56edee94ae4cb9ac8ceb7b9065d
-RMD160 (Pegex-0.61.tar.gz) = f41b5f990498b6e19e9c7c929aaf5d27479e1d9d
-SHA512 (Pegex-0.61.tar.gz) = 0c7fc26865d42178d85621fabc454846812a204489658553d8546dd0afd5cdfec4032cb97de3ed4393d9fd050756b51ca7986a78b9e949436bcb5bf7d94c386a
-Size (Pegex-0.61.tar.gz) = 150430 bytes
+BLAKE2s (Pegex-0.75.tar.gz) = 8b9c5687770f20bb214850d3736e6c21c6c2a6ac7ff6913164b73bcc41e76443
+SHA512 (Pegex-0.75.tar.gz) = ff204b21085bc3ce5cf6dac70636443f206272ae9741055e8972eadb720d52a46e542dee5b6559cc308d9fb597d545bb4d148b02499e2f75fa08a6dc689dc30d
+Size (Pegex-0.75.tar.gz) = 148676 bytes

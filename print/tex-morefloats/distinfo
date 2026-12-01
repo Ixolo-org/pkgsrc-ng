@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2025/05/11 00:27:04 markd Exp $
+
+BLAKE2s (morefloats.r73637.tar.xz) = 3afe54ca22699806b43c21f398e3d3a91207d3ba82c7db9e8eaf5b1514482d22
+SHA512 (morefloats.r73637.tar.xz) = 9ea43da0116605b850c57da9758c1b664c65e9e0a101d4e5265596677f857181759b355aa1fdbd326a1ab7fa9ff3644e4c90811872268f3d7ed9765d59bdf85e
+Size (morefloats.r73637.tar.xz) = 4264 bytes

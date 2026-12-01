@@ -1,0 +1,6 @@
+$NetBSD: distinfo,v 1.5 2023/07/02 18:53:41 vins Exp $
+
+BLAKE2s (bsdfetch-1.1.2-e0b77bfb2ea7adad197eb392c8a64536bd9315e4.tar.gz) = e14e8b406ef47edbffd91ed7167f668ee7867c44f62c546bd4af0ef278859a9b
+SHA512 (bsdfetch-1.1.2-e0b77bfb2ea7adad197eb392c8a64536bd9315e4.tar.gz) = f73b43101afe2921017567db475f894b71b45463e41d5dbbdeb69cdc526562855439e63681f2f79ec213bb0f0a6a4ce9ba514dba2a5ba4687aacc7a9e5414a95
+Size (bsdfetch-1.1.2-e0b77bfb2ea7adad197eb392c8a64536bd9315e4.tar.gz) = 5301 bytes
+SHA1 (patch-Makefile) = a174feb69e2b26e3d131228cb3e9b2371668808d

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2016/08/07 09:09:41 markd Exp $
+$NetBSD: distinfo,v 1.24 2026/04/03 01:39:28 markd Exp $
 
-SHA1 (tex-texinfo-41792/texinfo.tar.xz) = 88ee29b44ba6b9b111abf116a70ce2d81f53fa59
-RMD160 (tex-texinfo-41792/texinfo.tar.xz) = adbec28bb71fe043841123af8d17d6edb84f3f03
-SHA512 (tex-texinfo-41792/texinfo.tar.xz) = db8a592a8f3375ae524be90625909a5b1cf279d8cf960c180ea020516baa4dbf81e8af49814557b3c711856a8a1854bbbd391dc51a48286fddf908346804d1d2
-Size (tex-texinfo-41792/texinfo.tar.xz) = 99724 bytes
+BLAKE2s (texinfo.r78334.tar.xz) = 18856a6a18d0ca45d98a2b48d7674bfc0b3822b1226f714fabd6414aa154b9b8
+SHA512 (texinfo.r78334.tar.xz) = 749c5c1acdb53c5b77de39bc72eb9d65f2953757b18f6e18121a0cef41dc9470398bf2699513d1024ca30b739daab9def9e8a383d973d6380ad4ea2745f85452
+Size (texinfo.r78334.tar.xz) = 105952 bytes

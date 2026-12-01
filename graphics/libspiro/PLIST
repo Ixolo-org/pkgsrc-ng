@@ -1,0 +1,7 @@
+@comment $NetBSD: PLIST,v 1.3 2023/04/27 12:29:50 wiz Exp $
+include/bezctx.h
+include/spiro.h
+include/spiroentrypoints.h
+lib/libspiro.la
+lib/pkgconfig/libspiro.pc
+man/man3/libspiro.3

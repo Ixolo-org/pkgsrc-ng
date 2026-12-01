@@ -1,15 +1,31 @@
-$NetBSD: patch-toolkit_moz.configure,v 1.1 2016/09/20 20:01:41 ryoon Exp $
+$NetBSD: patch-toolkit_moz.configure,v 1.17 2023/08/22 13:48:17 tnn Exp $
 
-* Enable widevide CDM for NetBSD
+* Enable ALSA for NetBSD too.
+* Support --enable-forkserver on NetBSD.
 
---- toolkit/moz.configure.orig	2016-08-29 20:32:20.000000000 +0000
+--- toolkit/moz.configure.orig	2023-08-15 21:10:03.000000000 +0000
 +++ toolkit/moz.configure
-@@ -348,7 +348,7 @@ option('--enable-eme',
- def enable_eme(value, target):
-     # Widevine EME by default enabled on desktop Windows, MacOS and Linux,
-     # x86 and x64 builds.
--    if (target.kernel in ('Darwin', 'WINNT', 'Linux') and
-+    if (target.kernel in ('Darwin', 'WINNT', 'Linux', 'NetBSD') and
-         target.os not in ('Android', 'iOS') and
-         target.cpu in ('x86', 'x86_64')):
-         return value
+@@ -242,6 +242,7 @@ def imply_alsa(values, target):
+         any("alsa" in value for value in values)
+         and target.kernel != "Linux"
+         and target.os != "FreeBSD"
++        and target.os != "NetBSD"
+     ):
+         die("Cannot enable ALSA on %s", target.os)
+     return any("alsa" in value for value in values) or None
+@@ -2816,6 +2817,7 @@ def forkserver_default(target, build_pro
+         (target.os == "GNU" and target.kernel == "Linux")
+         or target.os == "FreeBSD"
+         or target.os == "OpenBSD"
++        or target.os == "NetBSD"
+     )
+ 
+ 
+@@ -2834,6 +2836,7 @@ def forkserver_flag(value, target):
+         or (target.os == "GNU" and target.kernel == "Linux")
+         or target.os == "FreeBSD"
+         or target.os == "OpenBSD"
++        or target.os == "NetBSD"
+     ):
+         return bool(value)
+     pass

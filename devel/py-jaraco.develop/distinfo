@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.8 2024/08/03 08:13:27 adam Exp $
+
+BLAKE2s (jaraco_develop-8.15.1.tar.gz) = 2b11f816a1992ac221ab3526b49b2c158f6fc7320eab9185554cba5c21c65ca0
+SHA512 (jaraco_develop-8.15.1.tar.gz) = 3c715a5762108013d1a2911003134b04099ce216bb16142a62fd923db9f9d315d2965aa7af9917350b05b251e8ec121c9379a8d958c0855b4e75884bdbd294fa
+Size (jaraco_develop-8.15.1.tar.gz) = 25618 bytes

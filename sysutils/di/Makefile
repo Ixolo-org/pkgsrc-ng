@@ -1,24 +1,20 @@
-# $NetBSD: Makefile,v 1.2 2016/01/24 11:07:49 leot Exp $
-#
+# $NetBSD: Makefile,v 1.13 2026/06/24 06:27:17 drixter Exp $
 
-DISTNAME=	di-4.40
+DISTNAME=	di-6.2.2.2
 CATEGORIES=	sysutils
-MASTER_SITES=	http://gentoo.com/di/
+MASTER_SITES=	https://sourceforge.net/projects/diskinfo-di/files/
 
 MAINTAINER=	brad.lanam.di@gmail.com
-HOMEPAGE=	http://gentoo.com/di/
+HOMEPAGE=	https://diskinfo-di.sourceforge.io/
 COMMENT=	Alternative df command
 LICENSE=	zlib
 
-USE_LANGUAGES=	c
-USE_TOOLS+=	msgfmt
+USE_LANGUAGES=		c
+USE_TOOLS+=		msgfmt pkg-config sed tr grep sh
 USE_PKGLOCALEDIR=	yes
 
-MAKE_ENV+=	prefix=${PREFIX} \
-		LOCALEDIR=${PREFIX}/${PKGLOCALEDIR}/locale \
-		INSTALL_DIR=${DESTDIR}${PREFIX} \
-		INST_LOCALEDIR=${DESTDIR}${PREFIX}/${PKGLOCALEDIR}/locale \
-		DI_MANINSTDIR=${DESTDIR}${PREFIX}/${PKGMANDIR}
+PKGCONFIG_OVERRIDE=	di.pc.in
 
+.include "../../devel/cmake/build.mk"
 .include "../../devel/gettext-lib/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

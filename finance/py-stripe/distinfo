@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.10 2015/11/03 00:12:13 agc Exp $
+$NetBSD: distinfo,v 1.78 2026/08/20 09:19:19 adam Exp $
 
-SHA1 (stripe-1.22.1.tar.gz) = c65a3153c57a2d943a1e9f92822420916b00fc56
-RMD160 (stripe-1.22.1.tar.gz) = 703d177e45a0787f1c2e7ec07f16e60772812884
-SHA512 (stripe-1.22.1.tar.gz) = 8802c73649d5225644c32bf4b6ab2b978346402d87b806bbf65a9f1a2f39c6c557522ae4d98ec55c14c1b328c1d8d7a39561b621598af0404ec94bddcacef6e7
-Size (stripe-1.22.1.tar.gz) = 173725 bytes
+BLAKE2s (stripe-15.5.1.tar.gz) = ac93f6cb40a1abf422d5a78c812347cdb5b4918c975cba0c303aa73782b06d5e
+SHA512 (stripe-15.5.1.tar.gz) = 3c31ff744972622323faa84598b75718bcda8a5dac4e2e510ff1c5265af2306f2ef7fbd005aa6ad48659102c5b60d8c84dd4666ba1631096260b7f68c291a63c
+Size (stripe-15.5.1.tar.gz) = 1544797 bytes

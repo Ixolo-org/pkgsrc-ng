@@ -1,42 +1,37 @@
-# $NetBSD: Makefile,v 1.5 2016/08/03 10:23:17 adam Exp $
+# $NetBSD: Makefile,v 1.62 2026/09/19 06:43:38 tsutsui Exp $
 
-DISTNAME=	sayaka-3.2.0
-PKGREVISION=	2
+DISTNAME=	sayaka-3.8.8
 CATEGORIES=	net
 MASTER_SITES=	${MASTER_SITE_GITHUB:=isaki68k/}
-GITHUB_PROJECT=	${DISTNAME:S/-${PKGVERSION_NOREV}//}
+GITHUB_PROJECT=	${PKGBASE}
 GITHUB_TAG=	${PKGVERSION_NOREV}
 
 MAINTAINER=	tsutsui@NetBSD.org
 HOMEPAGE=	https://github.com/isaki68k/sayaka
-COMMENT=	Terminal specific Twitter client
-LICENSE=	modified-bsd
+COMMENT=	Terminal specific Misskey client
+LICENSE=	modified-bsd AND mit
 
-DEPENDS+=	glib-networking-[0-9]*:../../net/glib-networking
+GNU_CONFIGURE=		yes
+USE_LANGUAGES+=		c
+USE_TOOLS+=		pkg-config
+BUILD_TARGET=		sayaka
+MAKE_FLAGS+=		-DRELEASE
 
-USE_TOOLS+=	pax pkg-config
-
-INSTALLATION_DIRS+=	bin share/sayaka
+INSTALLATION_DIRS+=	bin
 
 .include "../../mk/bsd.prefs.mk"
-
-SUBST_CLASSES+=		prefix
-SUBST_MESSAGE.prefix=	Fixing ${PREFIX}
-SUBST_STAGE.prefix=	pre-configure
-SUBST_FILES.prefix=	vala/sayaka.vala
-SUBST_SED.prefix=	-e 's,@PREFIX@,${PREFIX},g'
-
-do-build:
-	cd ${WRKSRC}/vala && ${MAKE} vala-make2 && ${MAKE} sayaka
+.include "options.mk"
 
 do-install:
-	${INSTALL_PROGRAM} ${WRKSRC}/vala/sayaka ${DESTDIR}${PREFIX}/bin
-	cd ${WRKSRC} && pax -rwpp -s '/.*\.orig//' \
-		*.png ${DESTDIR}${PREFIX}/share/sayaka
+	${INSTALL_PROGRAM} ${WRKSRC}/src/sayaka ${DESTDIR}${PREFIX}/bin
 
-BUILDLINK_DEPMETHOD.vala= build
-BUILDLINK_API_DEPENDS.vala+=    vala>=0.28.0
-.include "../../lang/vala/buildlink3.mk"
-.include "../../devel/glib2/buildlink3.mk"
-.include "../../graphics/gdk-pixbuf2/buildlink3.mk"
+.include "../../mk/bsd.prefs.mk"
+.if ${OPSYS} == "Linux"
+.  include "../../devel/libbsd/buildlink3.mk"
+.endif
+.include "../../graphics/giflib/buildlink3.mk"
+.include "../../graphics/libwebp/buildlink3.mk"
+.include "../../graphics/png/buildlink3.mk"
+.include "../../security/openssl/buildlink3.mk"
+.include "../../mk/jpeg.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

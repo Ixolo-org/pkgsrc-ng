@@ -1,15 +1,16 @@
-# $NetBSD: Makefile,v 1.4 2016/08/21 21:29:45 markd Exp $
+# $NetBSD: Makefile,v 1.83 2026/09/02 19:05:11 wiz Exp $
 
 DISTNAME=	kconfigwidgets-${KF5VER}
+PKGREVISION=	10
 CATEGORIES=	x11
 
 HOMEPAGE=	https://community.kde.org/Frameworks
 COMMENT=	Widgets for KConfig
 LICENSE=	gnu-gpl-v2 AND gnu-lgpl-v2.1
 
-.include "../../meta-pkgs/kf5/Makefile.common"
+.include "../../meta-pkgs/kde/kf5.mk"
 
-BUILD_DEPENDS+= kdoctools>=${KF5VER}:../../devel/kdoctools
+TOOL_DEPENDS+=	kdoctools>=${KF5VER}:../../devel/kdoctools
 
 USE_TOOLS+=	perl:run msgmerge
 
@@ -23,4 +24,5 @@ REPLACE_PERL+=	src/preparetips5
 .include "../../x11/kguiaddons/buildlink3.mk"
 .include "../../x11/kwidgetsaddons/buildlink3.mk"
 .include "../../x11/qt5-qtbase/buildlink3.mk"
+.include "../../x11/qt5-qttools/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

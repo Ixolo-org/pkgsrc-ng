@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2016/06/16 04:06:08 markd Exp $
+$NetBSD: distinfo,v 1.13 2026/03/26 08:07:46 markd Exp $
 
-SHA1 (tex-hyphen-norwegian-40340/hyphen-norwegian.tar.xz) = de8b890eae1b2db697fd564fae1df491bb5c17c7
-RMD160 (tex-hyphen-norwegian-40340/hyphen-norwegian.tar.xz) = 0284eb88e87378e9ea283863488d2ffcca712933
-SHA512 (tex-hyphen-norwegian-40340/hyphen-norwegian.tar.xz) = ed6bb8c7a94645ceb956a4b0c0db1ddafde0db96e16e46b68f859a9abf16878e164885f8b7c5ea3d6d8b122997ca5e317fc266f1ea4ef60fa3de1609221d2018
-Size (tex-hyphen-norwegian-40340/hyphen-norwegian.tar.xz) = 96140 bytes
+BLAKE2s (hyphen-norwegian.r78069.tar.xz) = 4b5cdd48fdea5c4a6fc3acc2d41c1db01067c62a30e9aeea6824dac897eae954
+SHA512 (hyphen-norwegian.r78069.tar.xz) = ce4ae8c8912de4b80f71f22097d806ce26a8779ef87a6887e84a1c1b838800e3885049c70bcf1e01088c3765131c30a5e66493c1d352ced169c8c1b175644a1b
+Size (hyphen-norwegian.r78069.tar.xz) = 96224 bytes

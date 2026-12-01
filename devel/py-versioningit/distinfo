@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2025/07/01 08:07:21 adam Exp $
+
+BLAKE2s (versioningit-3.3.0.tar.gz) = 1ac3042d97fcf402bd0b604c6d3983092d69fc21d894b9ee299b40ee4302cb0b
+SHA512 (versioningit-3.3.0.tar.gz) = dee8884d2be9730f7e4ed8f6e38966b1786ffa82ad62fb8d5527db4552a756d4cf9145ea2ef7c02ea1f48115f4deee0578629ea75c4a46517ee5aa159e2b73d7
+Size (versioningit-3.3.0.tar.gz) = 220280 bytes

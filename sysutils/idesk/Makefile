@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.39 2013/07/05 13:29:42 ryoon Exp $
+# $NetBSD: Makefile,v 1.47 2025/11/17 11:01:25 wiz Exp $
 #
 
 DISTNAME=	idesk-0.7.5
-PKGREVISION=	14
+PKGREVISION=	19
 CATEGORIES=	sysutils x11
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=idesk/}
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://idesk.sourceforge.net/
+HOMEPAGE=	https://idesk.sourceforge.net/
 COMMENT=	Lightweight desktop icons handler
 LICENSE=	modified-bsd
 

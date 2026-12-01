@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.8 2015/11/03 03:28:35 agc Exp $
+$NetBSD: distinfo,v 1.13 2025/11/23 07:10:07 wiz Exp $
 
-SHA1 (OLE-Storage_Lite-0.19.tar.gz) = 2206af4474b11efb4400b02e6714e64cfcb14d66
-RMD160 (OLE-Storage_Lite-0.19.tar.gz) = 4a4d463847ae1ffaedd0927950ee3880721eae2c
-SHA512 (OLE-Storage_Lite-0.19.tar.gz) = d59030ccdd519e14d0e84dacdce7a627d71d53c755c8aedbf903a3b78ba769d0b98fe6e813eeb8e6c35e45d5a1c19d519fa5792b183b8b2ec1de8fddccaa534c
-Size (OLE-Storage_Lite-0.19.tar.gz) = 21952 bytes
+BLAKE2s (OLE-Storage_Lite-0.24.tar.gz) = 7633606b2041337563155e84817b9c71c662846356d31bc62b875d9780744aa0
+SHA512 (OLE-Storage_Lite-0.24.tar.gz) = 5c2fef782b406effae2d8cd1f20cfdded947c9f70e6803f3749eed48a5db57f19cfa956c2e67708437262fcc14c5b72cfbe7cccd12ff30a2ed9885bb6130f4d7
+Size (OLE-Storage_Lite-0.24.tar.gz) = 23809 bytes

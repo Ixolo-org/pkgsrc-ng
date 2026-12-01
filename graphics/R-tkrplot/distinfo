@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2026/06/12 23:31:44 mef Exp $
+
+BLAKE2s (R/tkrplot_0.0-32.tar.gz) = d0aded78462b543a79616a4dd590c8008dbe2d3a8f621dc18da05862e7dc2196
+SHA512 (R/tkrplot_0.0-32.tar.gz) = bdc3297828870af0db4fa911b313d0e3800063fd58b4ab3fb384d946ee55f1ad46edc1d9eb75b9ce15925a349125e1ee40a592ee2238d0fd14d55be5c6b8ac3f
+Size (R/tkrplot_0.0-32.tar.gz) = 33575 bytes

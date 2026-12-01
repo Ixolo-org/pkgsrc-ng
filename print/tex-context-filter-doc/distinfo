@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2016/07/17 21:59:30 wiz Exp $
+$NetBSD: distinfo,v 1.9 2022/04/09 20:37:34 markd Exp $
 
-SHA1 (tex-context-filter-36285/context-filter.doc.tar.xz) = b7c70f4697900543d1b745366b6366045e875a80
-RMD160 (tex-context-filter-36285/context-filter.doc.tar.xz) = 7b3e992cec0295f9e540971a5efe260cd30d66e3
-SHA512 (tex-context-filter-36285/context-filter.doc.tar.xz) = b8aa9919d8b26ea06be028082cd97a576f04cbe24e395b25e9e2eeef6f64c6521c3b8cf84f0edeaee1c78f755a40a7fb0c9e9cc307b1c491b072ac724323ee39
-Size (tex-context-filter-36285/context-filter.doc.tar.xz) = 10020 bytes
+BLAKE2s (context-filter.doc.r62070.tar.xz) = 35d1deec011bf8dadf5d5ed4e56e16e426167ba8324cf12235ae5d18a3096d2c
+SHA512 (context-filter.doc.r62070.tar.xz) = a9c2ea88b0e2514840c368ea7686894dda4b86c93ec8f34989238ffdf5704f1c1898d0ee5e0724035314d2d37803f1a1afdd445dd802a94f5ff4223148f81767
+Size (context-filter.doc.r62070.tar.xz) = 11080 bytes

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2026/09/06 10:23:31 markd Exp $
+
+BLAKE2s (knighttime-6.7.4.tar.xz) = 58cd3a01aef914c6e0fd0365d1487c802fda102195ad9288020099c206a66e3f
+SHA512 (knighttime-6.7.4.tar.xz) = bdd1e0fb4fac01cc4210a6f3d47f58d28b559310af2f954367bc9e562e52112d2364a500d1ea4d0de1927507c94f9d0ee6f2e552636ed23e9e87b1338aebcfae
+Size (knighttime-6.7.4.tar.xz) = 40316 bytes

@@ -1,10 +1,10 @@
-# $NetBSD: unprivileged.mk,v 1.22 2012/04/21 19:29:47 cheusov Exp $
+# $NetBSD: unprivileged.mk,v 1.24 2022/11/23 11:59:38 jperkin Exp $
 #
 # This file collects definitions that are useful when using pkgsrc as an
 # unprivileged (non-root) user. It is included automatically by the
 # pkgsrc infrastructure.
 #
-# === User-settable variables ===
+# User-settable variables:
 #
 # UNPRIVILEGED
 #	Whether to build packages as unprivileged user.
@@ -34,7 +34,7 @@
 #       Default: The complete group membership of the user building
 #       the package
 #
-# === Package-settable variables ===
+# Package-settable variables:
 #
 # PKG_USERS_VARS
 #	A list of variables that hold bare user names, e.g APACHE_USER, etc.
@@ -127,12 +127,15 @@ _UNPRIVILEGED+=		user-destdir
 # Guess which user/group has to be used.
 .  if !defined(UNPRIVILEGED_USER) || empty(UNPRIVILEGED_USER)
 UNPRIVILEGED_USER!=	${ID} -n -u
+MAKEFLAGS+=		UNPRIVILEGED_USER=${UNPRIVILEGED_USER:Q}
 .  endif
 .  if !defined(UNPRIVILEGED_GROUP) || empty(UNPRIVILEGED_GROUP)
 UNPRIVILEGED_GROUP!=	${ID} -n -g
+MAKEFLAGS+=		UNPRIVILEGED_GROUP=${UNPRIVILEGED_GROUP:Q}
 .  endif
 .  if !defined(UNPRIVILEGED_GROUPS) || empty(UNPRIVILEGED_GROUPS)
 UNPRIVILEGED_GROUPS!=	${ID} -n -G
+MAKEFLAGS+=		UNPRIVILEGED_GROUPS=${UNPRIVILEGED_GROUPS:Q}
 .  endif
 
 .  if empty(_UNPRIVILEGED:Munprivileged) && !empty(_UNPRIVILEGED:Muser-destdir)

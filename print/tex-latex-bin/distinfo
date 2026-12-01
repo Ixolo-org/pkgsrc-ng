@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.7 2016/06/16 04:06:11 markd Exp $
+$NetBSD: distinfo,v 1.13 2026/04/03 06:03:44 markd Exp $
 
-SHA1 (tex-latex-bin-40963/latex-bin.tar.xz) = a100bb28746c9ba5309074e862762ae173ecf1bc
-RMD160 (tex-latex-bin-40963/latex-bin.tar.xz) = f763993a606537a28f3b2e74da1177bef34fe204
-SHA512 (tex-latex-bin-40963/latex-bin.tar.xz) = 8cb9729163381f24bafe09a43365e3ccec2996899525687eed0d36a01a5d31c1d6727109f71426ad55a47d8c20114179a1eda7ecf2ebb552b83954f3f8384cf5
-Size (tex-latex-bin-40963/latex-bin.tar.xz) = 488 bytes
+BLAKE2s (latex-bin.r78282.tar.xz) = 22c47685f713aac5c7f8457562f5bef47d99bbedd249f3ce87ed6accc90cc966
+SHA512 (latex-bin.r78282.tar.xz) = ed4ce34055a5c568413d6dd80b1b7434ebe7e54ff8718ad118fdb8adfb34064e7a15de47726f53a846e1f6f61ddefa3d0b8712597e32cebabe7467f477227f18
+Size (latex-bin.r78282.tar.xz) = 612 bytes

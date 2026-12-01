@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2026/08/19 02:24:02 wen Exp $
+
+BLAKE2s (Mail-DMARC-2.20260724.tar.gz) = d1dd76a54b44055a154da9b4ff2b54c91b4faaaccbb14cfce22abda9ab65da69
+SHA512 (Mail-DMARC-2.20260724.tar.gz) = 212c43be4ebfeed4e0839dfe6f4cd14d5a08140d420e80095c0e196a5f99a560d5e0557dd7ce646347a091ff79389e912380a0c8ac3dfd7bd462d7edcafd66b0
+Size (Mail-DMARC-2.20260724.tar.gz) = 587105 bytes

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 20:45:15 agc Exp $
+$NetBSD: distinfo,v 1.7 2023/04/01 22:04:25 markd Exp $
 
-SHA1 (tex-playfair-34236/playfair.doc.tar.xz) = 4269a0606994abbfdf1f316c6ee1bcc48cd696a7
-RMD160 (tex-playfair-34236/playfair.doc.tar.xz) = 3fc80dd6707bfaa1ea8aeb22304e37d556437caa
-SHA512 (tex-playfair-34236/playfair.doc.tar.xz) = 010c52f0ae1352ffd2614bd17fd7a55896d46e6d07b5556ffe0e9e65b62e60420d701b0e180b97a06ad83f068ae8d5fc6625a99b9e6c62c5cd34c241e6b99523
-Size (tex-playfair-34236/playfair.doc.tar.xz) = 97628 bytes
+BLAKE2s (playfair.doc.r64857.tar.xz) = befab1595ad1b1f0032fad9dfda695ea69c351c873e69b05fd5c8dd84e2bd546
+SHA512 (playfair.doc.r64857.tar.xz) = 006319162a3a7035955064d7ab99e704bf828cc7441a9c930cfccf4cb7e70ac52ff672de3ce8b415fbfb20f29a0b4c09703fe0e3715d15e38c1293973bd3a86a
+Size (playfair.doc.r64857.tar.xz) = 251116 bytes

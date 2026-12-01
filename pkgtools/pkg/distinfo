@@ -1,7 +1,11 @@
-$NetBSD: distinfo,v 1.5 2016/08/27 21:57:05 khorben Exp $
+$NetBSD: distinfo,v 1.20 2025/02/15 15:49:45 wiz Exp $
 
-SHA1 (1.8.7.tar.gz) = 93ce7126a7e036bb21153bfabc923cd74b701a6b
-RMD160 (1.8.7.tar.gz) = 80d421c73a1406ac64c62a0b460928ec9ad75ce5
-SHA512 (1.8.7.tar.gz) = 462775ea9cef6f5741c895d2d4b872abbe269bbaab78d4d601a1b77655d267bb339f1ef69595a9f9342cedf773462177755550b024df4e0ef57c427e229487b1
-Size (1.8.7.tar.gz) = 2972264 bytes
-SHA1 (patch-docs_Makefile.am) = aa6d5c9310c644d13d55c3176cd186c37cccc7c2
+BLAKE2s (pkg-1.10.99.7.tar.xz) = 61884e04f4a8283925b53d388d19e3e56a0744459230f8d2c66ccd31e1b78ffb
+SHA512 (pkg-1.10.99.7.tar.xz) = 32bfb919da140bb7b75427ea6351aee3a4a297a0e13b5c722bdd5a0b8f488085883df36929fb97ff6fd944b901fa0fc95174b1474a9a4422047ffc626869e43b
+Size (pkg-1.10.99.7.tar.xz) = 2217824 bytes
+SHA1 (patch-configure) = b9897af770d89b07652d5a2fbc7116b758b5e80c
+SHA1 (patch-libpkg_pkg__elf.c) = 4cff6afe164502f49abb11a7a2a1936331eeaf7c
+SHA1 (patch-scripts_periodic_411.pkg-backup) = cba8a752c07616e7efa2b775363f91446b570ff3
+SHA1 (patch-scripts_periodic_411.pkg-backup.in) = 4dbeee9b07d7a7795a02219f4d2f12a039c58aaa
+SHA1 (patch-src_main.c) = c161270714a62110f9a42585ff960a2c5f5b4157
+SHA1 (patch-src_pkgcli.h) = 5df652de38bab147bc7f245db340dd5811f81d23

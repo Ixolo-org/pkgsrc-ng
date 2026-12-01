@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.10 2025/04/28 19:36:22 adam Exp $
+
+BLAKE2s (rpyc-6.0.2.tar.gz) = 7aedd12ded9984e3f0b043b0eeb67af0abe0504a7f0affe3545386efd33850fb
+SHA512 (rpyc-6.0.2.tar.gz) = cf23df739c83b1603bae7e734c0f53feba8556d8aa464ad6621375ae845246e859065b0c597f285bb06104e381028807e3bdf75d607c28a61b28cee7697bf500
+Size (rpyc-6.0.2.tar.gz) = 62321 bytes

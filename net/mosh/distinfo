@@ -1,7 +1,5 @@
-$NetBSD: distinfo,v 1.6 2016/08/24 10:34:10 wiz Exp $
+$NetBSD: distinfo,v 1.13 2023/11/02 14:43:05 wiz Exp $
 
-SHA1 (mosh-1.2.6.tar.gz) = 421c28210b9e8834c91589421a1a686575258afa
-RMD160 (mosh-1.2.6.tar.gz) = 4e06957083f9fcdd4c85b8f3b3b3407f734eed0d
-SHA512 (mosh-1.2.6.tar.gz) = fe53ba3ba79fb393f9fd5d3c48b2864838a1b51a8e08f0160bcfb98fc8c2363d2bb77456e1bc79b765d6489a2af54237c5423ebb88a13196a82420be0cbc7403
-Size (mosh-1.2.6.tar.gz) = 347185 bytes
-SHA1 (patch-aa) = 3ff5f586641dede161ba91018cfbae6f2413b78c
+BLAKE2s (mosh-1.4.0.tar.gz) = 2500ffd34e8a1c2d29f52726de9adfbbe9547e858ae269fd9a35ca521ea6c96c
+SHA512 (mosh-1.4.0.tar.gz) = 38c11f52ff1e42965b50a22bf6de80b0fa8ebbff841d825e760abf69c788a2bf5f34e6f7fc047574d595118334eef9edf8da5520b52cdde3ac1a79d7ad70312e
+Size (mosh-1.4.0.tar.gz) = 393465 bytes

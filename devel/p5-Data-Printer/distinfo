@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2016/01/31 08:08:19 wiz Exp $
+$NetBSD: distinfo,v 1.12 2024/04/30 01:00:15 wen Exp $
 
-SHA1 (Data-Printer-0.38.tar.gz) = 78af66c104c8d279e4f008497f2afb7af23a34b9
-RMD160 (Data-Printer-0.38.tar.gz) = 5c45806c36819ee0080d996f23d9f7010b5477db
-SHA512 (Data-Printer-0.38.tar.gz) = 79c9b867c518c73b3f8ff350e7652a66f0de2ade58d7e857023cc20b25dcdbebc9121d51ae355167f11a334c863d3b1ebce39c00a133929053492fcf185c953e
-Size (Data-Printer-0.38.tar.gz) = 58371 bytes
+BLAKE2s (Data-Printer-1.002001.tar.gz) = 50c3d47d1ff75d76159bf556939df6de9e96f56d33cbd42765201c789aea9e2d
+SHA512 (Data-Printer-1.002001.tar.gz) = 17d6f96d85d01ab5d3969fc7219301eccf5757b009d5941d8aea9a9731e55bf2ed04ccd81df06dd92b9eae3b56c909233095c0dac89cd1e9815e73749169f614
+Size (Data-Printer-1.002001.tar.gz) = 119574 bytes

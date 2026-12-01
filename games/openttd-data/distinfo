@@ -1,14 +1,11 @@
-$NetBSD: distinfo,v 1.6 2015/11/03 20:57:00 agc Exp $
+$NetBSD: distinfo,v 1.12 2026/01/28 07:53:39 triaxx Exp $
 
-SHA1 (opengfx-0.5.2-all.zip) = 1c25d2d4d906924725146e214910f14036820eb2
-RMD160 (opengfx-0.5.2-all.zip) = 4e6628c873fa2ca555cb473e445584be303d9d43
-SHA512 (opengfx-0.5.2-all.zip) = 2e2d940e42d859bd23211f2606d78db50695e394c2e106b6337811721e900d073f947d9bed8b2521bf98512583653a6e9db5da6b1fa2aa47fdb2626f15c618b5
-Size (opengfx-0.5.2-all.zip) = 3547661 bytes
-SHA1 (openmsx-0.3.1-all.zip) = e9c4203923bb9c974ac67886bd00b7090658b961
-RMD160 (openmsx-0.3.1-all.zip) = 8eff246e89e44f63ca480e9acef94a1da5fa81d2
-SHA512 (openmsx-0.3.1-all.zip) = d17856fc70796eadb798b133af8a987ff9887c7f0d736e48bd27e9451eb122935271779b65e098e061c1316def455f56da6caa1d448e2bf111ecf8c189d3fbc8
-Size (openmsx-0.3.1-all.zip) = 136981 bytes
-SHA1 (opensfx-0.2.3-all.zip) = 368480f627b0563af80ca724695875a4aa898db3
-RMD160 (opensfx-0.2.3-all.zip) = 426b641b5a29556598d8a3033b4c4dc5b98630ce
-SHA512 (opensfx-0.2.3-all.zip) = ee4f4659201f1b6829fcea3c66416573d11e50988ef33452c2e9867bee8e68ddbf978ca805802b2b4188c624e814816300e69c8b78bb80c9604841be706c96cc
-Size (opensfx-0.2.3-all.zip) = 11359588 bytes
+BLAKE2s (opengfx-8.0-all.zip) = ec6092cb5bfbf1f053f1298f78bc0b6b87b8f9ee88c1b168b4e37a9d4fa89400
+SHA512 (opengfx-8.0-all.zip) = 93808f243ec527aebaf37df4cfb286879a981cc07e54d2b9790f2e9c4162a961a5a0cc2802af8deb0cbf3aab2713608ab93dae23f407e05cd2df9f3509a88253
+Size (opengfx-8.0-all.zip) = 3583152 bytes
+BLAKE2s (openmsx-0.4.2-all.zip) = c6f1a41ec81a6b7cd013fb9a212ac40f4f47b0287a951118e30863eebbc8d3e1
+SHA512 (openmsx-0.4.2-all.zip) = 6fdcec91ffcfa68ef367ff1733011a472caeb53f26fe07623ac510db80890789475919192317e6d5cddd6f3acea5bd58d8b174c23d506efcbd868392e418ed2f
+Size (openmsx-0.4.2-all.zip) = 140204 bytes
+BLAKE2s (opensfx-1.0.3-all.zip) = a12b7ad2d9e51ce77e51f8aa425cd7c0393c47918df424071879295d5e0dfa8b
+SHA512 (opensfx-1.0.3-all.zip) = 4a3f0d19efe97729a1918101b8cb59a01a84aae43e432d697c9ca9af38296e1de0665b705dba0b3a29b8b04df6629c98eb8690534c7e70566f573ce72cab30b0
+Size (opensfx-1.0.3-all.zip) = 11566000 bytes

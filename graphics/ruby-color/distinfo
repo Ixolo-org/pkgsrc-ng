@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.7 2015/12/02 14:28:40 taca Exp $
+$NetBSD: distinfo,v 1.13 2026/01/25 13:52:33 taca Exp $
 
-SHA1 (color-1.8.gem) = 39e1f5b10f1356e7c22e9faffed5e19fe5ec5293
-RMD160 (color-1.8.gem) = 2d633a79405ca88a1bc60c7e25580095f85a64c1
-SHA512 (color-1.8.gem) = 4b051c50c4a9d2d2bb8a8f0db5c5f32e833e47405d3dffefaf6b6a10f75af8c8ef523e66847312336b0e1dfa0eb264325b018bf285466d61da513f8b32122f77
-Size (color-1.8.gem) = 46080 bytes
+BLAKE2s (color-2.2.0.gem) = cda91d748fbd521626cdd2eabec74d882b810c2d5f9b47589b3d4b5e266047d4
+SHA512 (color-2.2.0.gem) = c03c1f7c68a76daf0454c11363e951f584ace3a0a713382c2b588b0d85c89f0b5cfb56c374181b6a4c9e2f8477ece113b576b8939ca79cbe487549d33d5a5f97
+Size (color-2.2.0.gem) = 51712 bytes

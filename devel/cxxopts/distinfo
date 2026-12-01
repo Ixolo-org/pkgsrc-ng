@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2023/09/06 17:57:00 bsiegert Exp $
+
+BLAKE2s (cxxopts-3.1.1.tar.gz) = 0af8fde528ab248db1dd07935067705b4f5f43d2dada72ce504510904ebcc9b9
+SHA512 (cxxopts-3.1.1.tar.gz) = 248e54e23564660467c7ecf50676b86d3cd10ade89e0ac1d23deb71334cb89cc5eb50f624b385d5119a43ca68ff8b1c74af82dc699b5ccfae54d6dcad4fd9447
+Size (cxxopts-3.1.1.tar.gz) = 101548 bytes

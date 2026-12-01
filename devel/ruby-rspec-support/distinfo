@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/11/29 14:48:51 taca Exp $
+$NetBSD: distinfo,v 1.30 2026/02/02 15:24:52 taca Exp $
 
-SHA1 (rspec-support-3.4.1.gem) = c60d74963f881a32e457af2c53c42f1831ab0937
-RMD160 (rspec-support-3.4.1.gem) = 07e1b4795a9ea015a8e4891e8df84c7d9e41c713
-SHA512 (rspec-support-3.4.1.gem) = 2252a8b51f742e1a8b6dacdc9a053c1e033bd9425b65520384b205314db6ffad567ac317ff4ccd64f1d518c73c9137e38a1bbd160724dd77841dfd7064e7380c
-Size (rspec-support-3.4.1.gem) = 31744 bytes
+BLAKE2s (rspec-support-3.13.7.gem) = d41a6667b4b51313cdd0c61b7443cfe2195c2a0b88f6b9fcaf37c67c6b6c5f2f
+SHA512 (rspec-support-3.13.7.gem) = 70b8e900267285b37ee4082f2bca599cc93d614b79f0e0654f565ca9b13ad52b048adbec6cbc66979096f09f473a6eb64b71f5584d5a96710b1d082ee6f6caeb
+Size (rspec-support-3.13.7.gem) = 40960 bytes

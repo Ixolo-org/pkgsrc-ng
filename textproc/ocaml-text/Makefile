@@ -1,19 +1,19 @@
-# $NetBSD: Makefile,v 1.15 2016/06/20 10:29:29 jaapb Exp $
+# $NetBSD: Makefile,v 1.29 2026/03/01 12:38:39 gdt Exp $
 #
 
 DISTNAME=	ocaml-text-0.8
-PKGREVISION=	2
+PKGREVISION=	13
 CATEGORIES=	textproc
 MASTER_SITES=	${MASTER_SITE_GITHUB:=vbmithr/}
 
-MAINTAINER=	jaapb@NetBSD.org
-HOMEPAGE=	http://github.com/vbmithr/ocaml-text
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://github.com/vbmithr/ocaml-text
 COMMENT=	OCaml Unicode library
 LICENSE=	modified-bsd
 
 HAS_CONFIGURE=		yes
 
-#SUBST_CLASSES+=		destdir
+#SUBST_CLASSES+=	destdir
 #SUBST_STAGE.destdir=	post-configure
 #SUBST_MESSAGE.destdir=	Changing install location to DESTDIR
 #SUBST_FILES.destdir=	setup.ml
@@ -21,6 +21,6 @@ HAS_CONFIGURE=		yes
 
 OCAML_USE_OASIS=	yes
 
-.include "../../mk/ocaml.mk"
+.include "../../lang/ocaml/ocaml.mk"
 .include "../../devel/ocamlbuild/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

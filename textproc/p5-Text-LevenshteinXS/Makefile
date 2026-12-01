@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.14 2016/06/08 19:24:38 wiz Exp $
+# $NetBSD: Makefile,v 1.25 2026/07/16 19:05:16 wiz Exp $
 #
 
 DISTNAME=	Text-LevenshteinXS-0.03
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	8
+PKGREVISION=	18
 CATEGORIES=	textproc perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Text/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Text-LevenshteinXS
+HOMEPAGE=	https://metacpan.org/release/Text-LevenshteinXS
 COMMENT=	XS implementation of the Levenshtein edit distance
 
 USE_LANGUAGES=	c

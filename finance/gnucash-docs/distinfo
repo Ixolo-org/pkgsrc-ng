@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.17 2016/09/18 10:53:21 wiz Exp $
+$NetBSD: distinfo,v 1.55 2026/06/28 20:15:37 wiz Exp $
 
-SHA1 (gnucash-docs-2.6.14.tar.gz) = 0da281bf6307a39b7089dc4e20c9bb828744b590
-RMD160 (gnucash-docs-2.6.14.tar.gz) = f2db8998b017b895b82b7b2b3c69ab14a4a68960
-SHA512 (gnucash-docs-2.6.14.tar.gz) = 9c52c97c888ae45c6b8e4c2dc9ff68834e11c6e18c1cb0ac416986e4494bcf9f46eda35398e45761b7198a604027a15661128cd794449d97b7064464ecf38ec8
-Size (gnucash-docs-2.6.14.tar.gz) = 80104270 bytes
+BLAKE2s (gnucash-docs-5.16.tar.gz) = b82bbd329b339a3bb19825d0a3f0fa29891108b112ed8eed932f91686be25c58
+SHA512 (gnucash-docs-5.16.tar.gz) = 839319d7b1738d6fb6697498bca703a2fdf139a5ed1669d5047acd12b7cb99b80c1ba5cc5d1b2da7be425aea8a299375f80cd0bd51157a40ad7f3d6755716bcd
+Size (gnucash-docs-5.16.tar.gz) = 117808189 bytes

@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.11 2015/08/17 17:11:24 wiz Exp $
+# $NetBSD: Makefile,v 1.13 2024/05/06 08:40:27 jperkin Exp $
 
 DISTNAME=		libggimisc-2.2.2.src
 PKGNAME=		${DISTNAME:S/.src//}
-PKGREVISION=		1
+PKGREVISION=		2
 CATEGORIES=		graphics devel
-MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=ggi/} \
-			http://www.ggi-project.org/ftp/ggi/v2.2/
+MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=ggi/}
+MASTER_SITES+=		http://www.ggi-project.org/ftp/ggi/v2.2/
 EXTRACT_SUFX=		.tar.bz2
 
 MAINTAINER=		pkgsrc-users@NetBSD.org

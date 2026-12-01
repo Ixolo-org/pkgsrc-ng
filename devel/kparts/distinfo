@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2016/08/21 21:17:58 markd Exp $
+$NetBSD: distinfo,v 1.18 2024/06/07 23:55:43 markd Exp $
 
-SHA1 (kparts-5.25.0.tar.xz) = 7ee38005fb4945e3b11f443a9babff7649416382
-RMD160 (kparts-5.25.0.tar.xz) = a9dc6016b1809400b7806f5b0e6633ad4ff0df63
-SHA512 (kparts-5.25.0.tar.xz) = 44584c38ac45baa083360955c21fa9023a218509b7f865da016a8bb0a487eff6e481e381d68f03e8a196c803e8a9d6d5c0e9ffe6effcbc713d30296c3a89739b
-Size (kparts-5.25.0.tar.xz) = 154396 bytes
+BLAKE2s (kparts-5.116.0.tar.xz) = 4b7af31a7f711d95574dcfc141e14f5335254534de25c0bfaf148c9646d7425e
+SHA512 (kparts-5.116.0.tar.xz) = a619168f6e2622c64e4304641da47f91deef49843dfec72a08aa775e24b9319f7b550bc423f6b2516ef0a38bb2c39234d1325f25c62b57c8c6daa5fb7580813e
+Size (kparts-5.116.0.tar.xz) = 2473828 bytes

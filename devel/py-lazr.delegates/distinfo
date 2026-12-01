@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2026/09/11 08:36:24 adam Exp $
+
+BLAKE2s (lazr_delegates-4.0.0.tar.gz) = 98ec18827a85b99ed694a259071ebc1887c7bc40f36a43f357461b7e3cb7a0f9
+SHA512 (lazr_delegates-4.0.0.tar.gz) = 7336b1132089316bf27e700908fa0ed62b9bad504e479da366fc50295df8fa8ef96c0dbb46a4d2512818e6329adc063bf48a1e1a5c8b0988649d1a8179e3269b
+Size (lazr_delegates-4.0.0.tar.gz) = 13661 bytes

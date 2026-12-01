@@ -1,9 +1,11 @@
-# $NetBSD: Makefile,v 1.1 2016/05/21 18:55:31 youri Exp $
+# $NetBSD: Makefile,v 1.35 2026/09/02 19:02:47 wiz Exp $
 
 .include "../../meta-pkgs/mate/Makefile.common"
 
-DISTNAME=	mate-icon-theme-faenza-${MATE_VERSION}
+PKGREVISION=	27
+DISTNAME=	mate-icon-theme-faenza-1.20.0
 CATEGORIES=	graphics
+MASTER_SITES+=	http://pub.mate-desktop.org/releases/1.20/
 
 COMMENT=	Faenza and Faience icon themes for MATE desktop
 
@@ -16,6 +18,7 @@ INSTALLATION_DIRS+=	share/icons
 
 EXTRACT_USING=	gtar
 
+ICON_THEMES=	yes
 ICON_FILES=	matefaenza matefaenzadark matefaenzagray
 
 post-extract:

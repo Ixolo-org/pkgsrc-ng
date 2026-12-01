@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.31 2016/04/24 06:52:44 prlw1 Exp $
+$NetBSD: distinfo,v 1.37 2021/10/26 10:43:59 nia Exp $
 
-SHA1 (freeciv-2.5.3.tar.bz2) = 070900a13c5861a9ce23e7dad03552277e3b9395
-RMD160 (freeciv-2.5.3.tar.bz2) = c20bc780f744e1ff79656c86b3776c97b66faee5
-SHA512 (freeciv-2.5.3.tar.bz2) = a3e1ee5f585be062ec5fc7783dfe24f4cd313bea016af47b868e01561fc3958a86ed310edd41130fc5ede6ca2547ca38198c8dbb18974db7d14defd103277b4b
-Size (freeciv-2.5.3.tar.bz2) = 41010519 bytes
+BLAKE2s (freeciv-2.6.5.tar.bz2) = 54187f23631b0af94dfe81bd23847c0f45d0e79f1b06c809f548f7a25a7415d3
+SHA512 (freeciv-2.6.5.tar.bz2) = a80d319d62395a65f089ba4e9f60af29e94209c06ab6e7dd0fb30009857e59f3b54f89f4aa0bd7671ca14bc4d17d468fc37f21bf447840292ab3cacb976ae17b
+Size (freeciv-2.6.5.tar.bz2) = 52139611 bytes

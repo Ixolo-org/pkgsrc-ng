@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.1 2016/05/26 08:29:05 markd Exp $
+# $NetBSD: buildlink3.mk,v 1.42 2026/09/02 19:01:29 wiz Exp $
 
 BUILDLINK_TREE+=	kdoctools
 
@@ -6,7 +6,10 @@ BUILDLINK_TREE+=	kdoctools
 KDOCTOOLS_BUILDLINK3_MK:=
 
 BUILDLINK_API_DEPENDS.kdoctools+=	kdoctools>=5.21.0
-BUILDLINK_PKGSRCDIR.kdoctools?=	../../devel/kdoctools
+BUILDLINK_ABI_DEPENDS.kdoctools?=	kdoctools>=5.116.0nb8
+BUILDLINK_PKGSRCDIR.kdoctools?=		../../devel/kdoctools
+
+BUILDLINK_FILES.kdoctools+=		share/kf5/kdoctools/customization/*.xsl
 
 .include "../../textproc/libxslt/buildlink3.mk"
 .include "../../textproc/libxml2/buildlink3.mk"

@@ -1,23 +1,22 @@
-# $NetBSD: Makefile,v 1.15 2016/08/04 17:03:39 ryoon Exp $
+# $NetBSD: Makefile,v 1.78 2026/09/02 19:04:47 wiz Exp $
 
 DISTNAME=	fet-5.25.0
-PKGREVISION=	9
+PKGREVISION=	69
 CATEGORIES=	time
-MASTER_SITES=	http://lalescu.ro/liviu/fet/download/
+MASTER_SITES=	https://lalescu.ro/liviu/fet/download/
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://lalescu.ro/liviu/fet/
+HOMEPAGE=	https://lalescu.ro/liviu/fet/
 COMMENT=	Automatically schedule timetables
 LICENSE=	gnu-gpl-v2
 
 .include "../../mk/bsd.prefs.mk"
-CFLAGS+=	${CLANG_NO_VALUE_PROPAGATION_PASS}
 
-USE_LANGUAGES=	c c++
-USE_LIBTOOL=	yes
-USE_TOOLS+=	bsdtar
-EXTRACT_USING=	bsdtar
+USE_LANGUAGES=		c c++
+USE_LIBTOOL=		yes
+USE_TOOLS+=		bsdtar
+EXTRACT_USING=		bsdtar
 INSTALLATION_DIRS=	bin ${PKGMANDIR}/man1 share/doc/fet
 
 # conflicts with import.h in package itself

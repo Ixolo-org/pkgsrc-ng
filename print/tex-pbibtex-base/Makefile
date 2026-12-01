@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.1 2016/06/16 04:06:13 markd Exp $
+# $NetBSD: Makefile,v 1.4 2023/04/09 05:55:33 markd Exp $
 
 DISTNAME=	pbibtex-base
-PKGNAME=	tex-${DISTNAME}-0.0.2016
-TEXLIVE_REV=	40986
+PKGNAME=	tex-${DISTNAME}-2022
+TEXLIVE_REV=	66085
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/pbibtex-base
+HOMEPAGE=	https://ctan.org/pkg/pbibtex-base
 COMMENT=	Bibliography styles and miscellaneous files for pBibTeX
 LICENSE=	modified-bsd
 

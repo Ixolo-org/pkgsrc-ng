@@ -1,0 +1,7 @@
+@comment $NetBSD: PLIST,v 1.3 2025/08/11 12:19:44 wiz Exp $
+include/gme/gme.h
+lib/libgme.a
+lib/libgme.so
+lib/libgme.so.0
+lib/libgme.so.${PKGVERSION}
+lib/pkgconfig/libgme.pc

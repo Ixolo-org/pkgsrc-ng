@@ -1,8 +1,6 @@
-# $NetBSD: Makefile,v 1.26 2015/01/01 08:29:07 dholland Exp $
+# $NetBSD: Makefile,v 1.29 2021/04/17 09:20:47 nia Exp $
 
 MPG123_MODULE=	nas
-
-#NOT_FOR_COMPILER=	sunpro
 
 .include "../../audio/mpg123/Makefile.common"
 

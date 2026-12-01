@@ -1,17 +1,23 @@
-# $NetBSD: Makefile,v 1.4 2016/07/09 13:03:49 wiz Exp $
+# $NetBSD: Makefile,v 1.14 2026/06/28 15:41:20 wiz Exp $
 
-DISTNAME=	easyAI-0.0.0.4
+DISTNAME=	easyAI-2.0.12
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
-CATEGORIES=	games
+CATEGORIES=	games python
 MASTER_SITES=	${MASTER_SITE_PYPI:=e/easyAI/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	https://pypi.python.org/pypi/easyAI
+HOMEPAGE=	https://zulko.github.io/easyAI/
 COMMENT=	Easy-to-use game AI algorithms
 LICENSE=	mit
 
-USE_LANGUAGES=	# none
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # not yet ported as of 0.0.0.4
+WHEEL_NAME=	${DISTNAME:tl}
 
-.include "../../lang/python/egg.mk"
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+DEPENDS+=	${PYPKGPREFIX}-numpy>0:../../math/py-numpy
+
+USE_LANGUAGES=	# none
+
+PYTHON_VERSIONS_INCOMPATIBLE=	310 311
+
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

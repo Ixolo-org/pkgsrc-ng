@@ -1,23 +1,32 @@
-# $NetBSD: Makefile,v 1.4 2016/09/16 11:01:21 richard Exp $
+# $NetBSD: Makefile,v 1.48 2026/09/02 19:04:40 wiz Exp $
 
-PKGREVISION= 2
+PKGREVISION= 6
 .include "../../meta-pkgs/xfce4/Makefile.common"
 
-DISTNAME=	xfce4-taskmanager-1.1.0
+VERSION=	1.5.8
+DISTNAME=	xfce4-taskmanager-${VERSION}
 CATEGORIES=	sysutils
-MASTER_SITES=	http://archive.xfce.org/src/apps/xfce4-taskmanager/1.1/
+MASTER_SITES=	https://archive.xfce.org/src/apps/xfce4-taskmanager/${VERSION:R}/
 
-HOMEPAGE=	http://goodies.xfce.org/projects/applications/xfce4-taskmanager
+HOMEPAGE=	https://goodies.xfce.org/projects/applications/xfce4-taskmanager
 COMMENT=	Xfce task manager
 
-MASTER_SITES=	http://archive.xfce.org/src/apps/xfce4-taskmanager/1.1/
-
-# patch needs libkvm.
+# NetBSD support file needs libkvm.
 .include "../../mk/bsd.prefs.mk"
-.if ${OPSYS} != "Linux"
+.if ${OPSYS} == "NetBSD"
 LDFLAGS+=	-lkvm
 .endif
 
+.if ${OPSYS} == "NetBSD"
+pre-configure:
+	${CP} ${FILESDIR}/task-manager-netbsd.c ${WRKSRC}/src/task-manager-bsd.c
+.endif
+
+.include "../../devel/gettext-tools/msgfmt-desktop.mk"
+.include "../../devel/libwnck3/buildlink3.mk"
+.include "../../graphics/adwaita-icon-theme/buildlink3.mk"
+.include "../../graphics/hicolor-icon-theme/buildlink3.mk"
+.include "../../x11/libXmu/buildlink3.mk"
 .include "../../x11/libxfce4ui/buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
 .include "../../mk/bsd.pkg.mk"

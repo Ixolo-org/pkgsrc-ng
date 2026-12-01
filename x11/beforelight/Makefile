@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.9 2013/01/21 13:28:13 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.12 2023/01/28 22:16:26 wiz Exp $
 
-DISTNAME=		beforelight-1.0.5
+DISTNAME=		beforelight-1.0.6
 CATEGORIES=		x11
 MASTER_SITES=		${MASTER_SITE_XORG:=app/}
-EXTRACT_SUFX=		.tar.bz2
+EXTRACT_SUFX=		.tar.xz
 
-MAINTAINER=		joerg@NetBSD.org
-HOMEPAGE=		http://xorg.freedesktop.org/
+MAINTAINER=		pkgsrc-users@NetBSD.org
+HOMEPAGE=		https://xorg.freedesktop.org/
 COMMENT=		Simple screen saver
 
 GNU_CONFIGURE=		yes

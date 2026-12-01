@@ -1,5 +1,4 @@
-# $NetBSD: Makefile,v 1.27 2015/07/04 16:18:30 joerg Exp $
-#
+# $NetBSD: Makefile,v 1.29 2026/02/21 05:31:47 wiz Exp $
 
 DISTNAME=	xtrs-4.9d
 PKGREVISION=	3
@@ -7,7 +6,7 @@ CATEGORIES=	emulators
 MASTER_SITES=	http://www.tim-mann.org/trs80/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	${MASTER_SITES}
+HOMEPAGE=	https://www.tim-mann.org/xtrs.html
 COMMENT=	TRS-80 Model I/III/4 Emulator for Unix
 
 BUILD_TARGET=	default
@@ -23,10 +22,10 @@ SUBST_SED.mf+=		-e 's|/usr/X11/|${X11BASE}/|g'
 SUBST_SED.mf+=		-e 's|/usr/include/X11|${X11BASE}/include|g'
 SUBST_SED.mf+=		-e 's|/share/man|/${PKGMANDIR}|g'
 
+.if ${OSS_TYPE} != none
 SUBST_CLASSES+=		oss
 SUBST_STAGE.oss=	post-configure
 SUBST_FILES.oss=	trs_cassette.c cassette
-.if ${OSS_TYPE} != none
 SUBST_SED.oss=		-e 's|/dev/dsp|${DEVOSSSOUND}|g'
 SUBST_SED.oss+=		-e 's|if __linux|if 1|'
 .endif

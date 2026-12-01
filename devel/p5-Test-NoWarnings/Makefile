@@ -1,17 +1,15 @@
-# $NetBSD: Makefile,v 1.18 2016/06/08 19:23:39 wiz Exp $
+# $NetBSD: Makefile,v 1.31 2026/07/16 19:03:34 wiz Exp $
 
-DISTNAME=	Test-NoWarnings-1.04
+DISTNAME=	Test-NoWarnings-1.06
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	6
+PKGREVISION=	5
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Test/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Test-NoWarnings/
+HOMEPAGE=	https://metacpan.org/release/Test-NoWarnings
 COMMENT=	Make sure tests of Perl5 modules did not emit any warnings
 LICENSE=	gnu-lgpl-v2.1
-
-DEPENDS+=	p5-Test-Simple>=1.001010:../../devel/p5-Test-Simple
 
 PERL5_PACKLIST=		auto/Test/NoWarnings/.packlist
 

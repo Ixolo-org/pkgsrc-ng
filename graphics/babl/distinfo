@@ -1,6 +1,7 @@
-$NetBSD: distinfo,v 1.14 2015/12/05 21:27:38 adam Exp $
+$NetBSD: distinfo,v 1.50 2026/09/12 21:20:56 wiz Exp $
 
-SHA1 (babl-0.1.14.tar.bz2) = 1e1e27a9a07da95e905d07816701b2efaf5611af
-RMD160 (babl-0.1.14.tar.bz2) = df886c51b01b7b8ee52bbdd9b0cdf0a20e65f728
-SHA512 (babl-0.1.14.tar.bz2) = fb7c48738b968c2cf01aab20b50c7768501b73c8c34957ef500cf7a77bb2dce519ede34463a8a100037533d5f3566e1cd23d898c41eb29fc01620a0dde131398
-Size (babl-0.1.14.tar.bz2) = 718238 bytes
+BLAKE2s (babl-0.1.128.tar.xz) = c061ad70a732620954085cbeaa92900b06d0aa61b399df39dd0c1328f95f1944
+SHA512 (babl-0.1.128.tar.xz) = ce295226f9a0c98c22e1564306741e0588235dd3f420899978469949b3ddfd107c3c009e85279aed82055ece1689de7ded0a0f04974de89cff0ed585007b6290
+Size (babl-0.1.128.tar.xz) = 332976 bytes
+SHA1 (patch-babl_babl-cpuaccel.c) = e06c723627b5449e2311b6d1a8a68def9ddf7033
+SHA1 (patch-babl_meson.build) = 5e60d9b8a79d54e868e8a74675b7d53be81becaa

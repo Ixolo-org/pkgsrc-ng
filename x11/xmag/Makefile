@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.11 2015/04/17 07:13:37 wiz Exp $
+# $NetBSD: Makefile,v 1.15 2024/10/13 07:29:47 wiz Exp $
 
-DISTNAME=		xmag-1.0.6
+DISTNAME=		xmag-1.0.8
 CATEGORIES=		x11
 MASTER_SITES=		${MASTER_SITE_XORG:=app/}
-EXTRACT_SUFX=		.tar.bz2
+EXTRACT_SUFX=		.tar.xz
 
-MAINTAINER=		joerg@NetBSD.org
-HOMEPAGE=		http://xorg.freedesktop.org/
+MAINTAINER=		pkgsrc-users@NetBSD.org
+HOMEPAGE=		https://xorg.freedesktop.org/
 COMMENT=		Magnify parts of the screen
 
 CONFIGURE_ENV+=		APP_MAN_SUFFIX=1

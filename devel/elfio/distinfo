@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2023/03/02 22:04:45 fcambus Exp $
+
+BLAKE2s (elfio-3.11.tar.gz) = 5773984cae79f91a4f8c54e02783e6c49443fd0a46b79284a0e37c749d7e664f
+SHA512 (elfio-3.11.tar.gz) = aa6b7b0a08a93a4e6b08cdf7d43f3cedecf9b00706072b8ad93874e84e0841b5c3fd926c0d09ebb2502eec2d2adc1a403d8629ebadcfa19918d75b1cd3bddb32
+Size (elfio-3.11.tar.gz) = 429788 bytes

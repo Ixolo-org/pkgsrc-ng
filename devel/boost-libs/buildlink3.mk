@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.40 2016/05/13 20:47:32 adam Exp $
+# $NetBSD: buildlink3.mk,v 1.72 2026/08/24 07:41:49 adam Exp $
 
 BUILDLINK_TREE+=	boost-libs
 
@@ -6,19 +6,16 @@ BUILDLINK_TREE+=	boost-libs
 BOOST_LIBS_BUILDLINK3_MK:=
 
 # Use a dependency pattern that guarantees the proper ABI.
-BUILDLINK_API_DEPENDS.boost-libs+=	boost-libs-1.61.*
-BUILDLINK_ABI_DEPENDS.boost-libs?=	boost-libs>=1.61.0
+BUILDLINK_API_DEPENDS.boost-libs+=	boost-libs-1.92.*
+BUILDLINK_ABI_DEPENDS.boost-libs+=	boost-libs>=1.92.0
 BUILDLINK_PKGSRCDIR.boost-libs?=	../../devel/boost-libs
 
 .include "../../mk/bsd.fast.prefs.mk"
 # Sync with meta-pkgs/boost/Makefile.common
-.if ${OPSYS} == "OpenBSD"
-GCC_REQD+=		4.6
-.elif ${LOWER_VENDOR} == "redhat"
-GCC_REQD+=		4.4
-.else
-GCC_REQD+=		4.5
-.endif
+# libstdc++5 is required to build "math" and "nowide".
+GCC_REQD+=	6
+
+USE_CXX_FEATURES+=	c++14
 
 .include "../../devel/boost-headers/buildlink3.mk"
 .endif # BOOST_LIBS_BUILDLINK3_MK

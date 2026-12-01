@@ -1,0 +1,1 @@
+bin/recog_match @PREFIX@/bin/recog_match@RUBY_SUFFIX@

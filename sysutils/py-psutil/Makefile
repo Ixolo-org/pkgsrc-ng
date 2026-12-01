@@ -1,31 +1,28 @@
-# $NetBSD: Makefile,v 1.18 2016/04/29 15:33:57 prlw1 Exp $
+# $NetBSD: Makefile,v 1.70 2026/04/18 10:25:07 fox Exp $
 
-DISTNAME=	psutil-release-4.1.0
-PKGNAME=	${PYPKGPREFIX}-${DISTNAME:S/-release//}
-CATEGORIES=	sysutils
-MASTER_SITES=	${MASTER_SITE_GITHUB:=giampaolo/}
-GITHUB_PROJECT=	psutil
-GITHUB_TAG=	release-${PKGVERSION_NOREV}
+DISTNAME=	psutil-7.2.2
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
+PKGREVISION=    3
+CATEGORIES=	sysutils python
+MASTER_SITES=	${MASTER_SITE_PYPI:=p/psutil/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	https://github.com/giampaolo/psutil
 COMMENT=	Cross-platform process and system utilities module for Python
 LICENSE=	modified-bsd
 
-REPLACE_PYTHON=	psutil/*py
-EGG_NAME=	psutil-${PKGVERSION_NOREV}
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+TEST_DEPENDS+=	${PYPKGPREFIX}-psleak>0:../../sysutils/py-psleak
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-instafail>0:../../devel/py-test-instafail
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-xdist>0:../../devel/py-test-xdist
 
-.include "../../mk/bsd.prefs.mk"
+USE_TOOLS+=	gmake
 
-# facilitate PLIST processing
-.if ${OPSYS} == "Darwin"
-PLIST_SUBST+=	SYSTEM=osx
-.elif !empty(OPSYS:M*BSD)
-PLIST_SUBST+=	SYSTEM=bsd
-.else
-PLIST_SUBST+=	SYSTEM=${OPSYS:tl}
-.endif
+# as of 7.2.1
+# 3 failed, 303 passed, 285 skipped
+do-test:
+	cd ${WRKSRC} && ${SETENV} ${TEST_ENV} ${GMAKE} build test
 
-.include "../../lang/python/application.mk"
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
+.include "../../lang/python/tool.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2026/01/03 11:57:44 wiz Exp $
+
+BLAKE2s (QuantLib-1.40.tar.gz) = cf6869aa549015ed379f3bb8e2c0f09183b40543ed8788e32a7e65c24ac4c7b0
+SHA512 (QuantLib-1.40.tar.gz) = 6cc9102069644a8d333fed962a02e4fed1771a0b5c110fa7fcf538ce51a109b3ed2c2ace24fb20b67d13aa1feb2e9290a3e0549e8c67e7806a9fbd886c85f357
+Size (QuantLib-1.40.tar.gz) = 8273290 bytes

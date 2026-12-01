@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/11/04 03:29:07 agc Exp $
+$NetBSD: distinfo,v 1.10 2025/07/28 12:10:23 wiz Exp $
 
-SHA1 (xgamma-1.0.6.tar.bz2) = af1484d0d70bc71dc9d3b7b95645881b7165c41b
-RMD160 (xgamma-1.0.6.tar.bz2) = 2223d444aff6faa15c94b44d0e5bbadd1f7aed15
-SHA512 (xgamma-1.0.6.tar.bz2) = 2d41798e15ac8c6f6731a2da29589207d936eaee1223ce6f3ca948e67d63c5c8b955d11c7db092dcd8c66a6209bd15c1de3dc1446dad4b4277134f010c6fc47a
-Size (xgamma-1.0.6.tar.bz2) = 123105 bytes
+BLAKE2s (xgamma-1.0.8.tar.xz) = 3d8b516d7898c45d8a664cced17fc4718931af56cf303a02a2e7f9a0a5a616c8
+SHA512 (xgamma-1.0.8.tar.xz) = edaa33fc18a9eb9e3bf5395ca0f6196778d0f8d8007e94ed53fc26de236bda51ee06a3eb8d0543a9e4367d3a350e7571664032e963001b7b6d525c27a3b3e8b6
+Size (xgamma-1.0.8.tar.xz) = 125040 bytes

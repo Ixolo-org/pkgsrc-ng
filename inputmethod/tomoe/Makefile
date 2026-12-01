@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.10 2015/06/29 11:06:48 ryoon Exp $
-#
+# $NetBSD: Makefile,v 1.18 2026/09/02 19:03:11 wiz Exp $
 
 DISTNAME=	tomoe-0.6.0
-PKGREVISION=	5
+PKGREVISION=	10
 CATEGORIES=	inputmethod
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=tomoe/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://tomoe.osdn.jp/
+HOMEPAGE=	https://sourceforge.net/projects/tomoe/
 COMMENT=	Handwriting recognition engine
 #LICENSE=	gnu-lgpl-v2.1 # AND Creative Commons Attribution-ShareAlike Licence
 
@@ -29,6 +28,12 @@ CONFIGURE_ENV+=		ac_cv_path_MYSQL_CONFIG=mysql_config-not-found
 INSTALL_MAKE_FLAGS+=	sysconfdir=${PREFIX}/share/examples
 
 CONF_FILES+=	${PREFIX}/share/examples/tomoe/config ${PKG_SYSCONFDIR}/config
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../devel/glib2/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

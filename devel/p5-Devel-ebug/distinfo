@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2016/08/19 13:18:59 mef Exp $
+$NetBSD: distinfo,v 1.10 2021/10/26 10:16:29 nia Exp $
 
-SHA1 (Devel-ebug-0.57.tar.gz) = 585a536137eec39324ee573888c1ae47498f8379
-RMD160 (Devel-ebug-0.57.tar.gz) = e775f9305f1248b01d81e5ac7f18795cd0f7855d
-SHA512 (Devel-ebug-0.57.tar.gz) = 2ced971413d7521739f5a8ec269702499d6cccc33f67e011b46d9cd9a76aa37e36ee5b53da4970b9ff819711be4ed77ba290a53d65c843daf36088418925bed3
-Size (Devel-ebug-0.57.tar.gz) = 33517 bytes
+BLAKE2s (Devel-ebug-0.64.tar.gz) = d8a96e2806f240fac1958f28e24f0f71b2bceea2f7b704f0bcb54c47646dfb0c
+SHA512 (Devel-ebug-0.64.tar.gz) = e81d6abcf6d3dac3b44a58d9b69399ee36a0e7c646ca8c9a2cdfaae29757ab93471bd80afe2567a82d953c51445ff7c5cffe45b4273a8ca0fe83a98657331101
+Size (Devel-ebug-0.64.tar.gz) = 43110 bytes

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2024/03/20 10:45:05 markd Exp $
+
+BLAKE2s (lua-ul.doc.r70203.tar.xz) = 33e47988bfb6569ba0934d800173a6c019cbdb446b47baf88825d558504c7cf6
+SHA512 (lua-ul.doc.r70203.tar.xz) = a9a1f28fdc93c53da5f5fccef52cf6a77d60bba97dba6917450859c60f87f68e901049ffae37f427429ecc1ca56cd2ec6ec7bdc09a7a063122631a015738f40b
+Size (lua-ul.doc.r70203.tar.xz) = 107676 bytes

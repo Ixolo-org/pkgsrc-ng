@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2026/08/23 08:16:00 wiz Exp $
+
+BLAKE2s (sphinx_argparse-0.6.1.tar.gz) = d1d4700b3fcf693f68ab4c25492fd84422e53ad068661e9d5d97ddee087ba646
+SHA512 (sphinx_argparse-0.6.1.tar.gz) = 46576e055bc2057dfd6718560a79483ac7c269175724f10db02dc63596f892ece7b5ad83c5207448932a2614cea0d651f0781f9e5721a245d993049c264b56aa
+Size (sphinx_argparse-0.6.1.tar.gz) = 38591 bytes

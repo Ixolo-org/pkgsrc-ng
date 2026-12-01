@@ -1,25 +1,34 @@
-# $NetBSD: Makefile,v 1.84 2016/05/08 10:54:39 markd Exp $
+# $NetBSD: Makefile,v 1.162 2026/09/06 11:02:52 markd Exp $
 
-DISTNAME=	gwenview-${_KDE_VERSION}
-PKGREVISION=	5
+DISTNAME=	gwenview-${KAPPSVER}
 CATEGORIES=	graphics
+
+HOMEPAGE=	https://kde.org/applications/graphics/org.kde.gwenview/
 COMMENT=	KDE image viewer
+LICENSE=	gnu-gpl-v2 AND gnu-fdl-v1.2
 
-.include "../../meta-pkgs/kde4/Makefile.kde4"
+.include "../../meta-pkgs/kde/applications.mk"
 
-.include "../../meta-pkgs/kde4/kde4.mk"
+TOOL_DEPENDS+=	kf6-kdoctools>=6.18.0:../../devel/kf6-kdoctools
+DEPENDS+=	kf6-kimageformats>=6.18.0:../../graphics/kf6-kimageformats
 
+USE_TOOLS+=	msgmerge pkg-config
+
+#REPLACE_PERL=	kconf_update/gwenview-imageview-alphabackgroundmode-update.pl
+
+.include "../../devel/cfitsio/buildlink3.mk"
+.include "../../devel/kf6-kitemmodels/buildlink3.mk"
+.include "../../devel/kf6-kparts/buildlink3.mk"
+.include "../../devel/kf6-purpose/buildlink3.mk"
+.include "../../devel/wayland-protocols/buildlink3.mk"
 .include "../../graphics/exiv2/buildlink3.mk"
+.include "../../graphics/kimageannotator/buildlink3.mk"
 .include "../../graphics/lcms2/buildlink3.mk"
 .include "../../graphics/libkdcraw/buildlink3.mk"
-.include "../../graphics/libkipi/buildlink3.mk"
 .include "../../graphics/hicolor-icon-theme/buildlink3.mk"
-#.include "../../misc/nepomuk-core/buildlink3.mk"
+.include "../../graphics/qt6-qtimageformats/buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
-.include "../../sysutils/libbaloo4/buildlink3.mk"
-.include "../../sysutils/kfilemetadata/buildlink3.mk"
-.include "../../x11/libkactivities4/buildlink3.mk"
-.include "../../x11/kdelibs4/buildlink3.mk"
-.include "../../x11/kde-baseapps4/buildlink3.mk"
-
+.include "../../sysutils/kf6-baloo/buildlink3.mk"
+.include "../../x11/plasma6-plasma-activities/buildlink3.mk"
+.include "../../x11/qt6-qtbase/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

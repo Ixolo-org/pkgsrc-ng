@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.1 2016/07/17 21:59:33 wiz Exp $
+# $NetBSD: Makefile,v 1.4 2022/04/09 20:44:14 markd Exp $
 
 DISTNAME=	context-transliterator.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-2015
-TEXLIVE_REV=	29801
+PKGNAME=	tex-${DISTNAME:S/./-/}-2021
+TEXLIVE_REV=	61127
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/context-transliterator
+HOMEPAGE=	https://ctan.org/pkg/context-transliterator
 COMMENT=	Documentation for tex-context-transliterator
 LICENSE=	modified-bsd
 

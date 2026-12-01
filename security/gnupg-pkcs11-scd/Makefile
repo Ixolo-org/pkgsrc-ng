@@ -1,19 +1,21 @@
-# $NetBSD: Makefile,v 1.12 2016/09/20 12:59:25 wiz Exp $
+# $NetBSD: Makefile,v 1.44 2026/05/14 16:41:59 ryoon Exp $
 
-VERSION=	0.7.0
+VERSION=	0.9.2
 DISTNAME=	gnupg-pkcs11-scd-${VERSION}
-PKGREVISION=	9
+PKGREVISION=	24
 CATEGORIES=	security
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=gnupg-pkcs11/gnupg-pkcs11-scd/${VERSION}/}
+GITHUB_PROJECT=	gnupg-pkcs11-scd
+GITHUB_RELEASE=	${DISTNAME}
+MASTER_SITES=	${MASTER_SITE_GITHUB:=alonbl/}
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://gnupg-pkcs11.sourceforge.net/
+HOMEPAGE=	https://gnupg-pkcs11.sourceforge.net/
 COMMENT=	OpenSC smart card support for GnuPG
 LICENSE=	modified-bsd
 
-GNU_CONFIGURE=	yes
-USE_TOOLS+=     pkg-config
+GNU_CONFIGURE=		yes
+USE_TOOLS+=		pkg-config
 LIBS.OperatingSystem+=	-ldl
 CONFIGURE_ARGS+=	--with-libgpg-error-prefix=${PREFIX}
 CONFIGURE_ARGS+=	--with-libassuan-prefix=${PREFIX}

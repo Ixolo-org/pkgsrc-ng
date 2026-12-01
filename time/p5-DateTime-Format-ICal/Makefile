@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.13 2016/06/08 19:24:49 wiz Exp $
+# $NetBSD: Makefile,v 1.24 2026/07/16 19:05:34 wiz Exp $
 
 DISTNAME=		DateTime-Format-ICal-0.09
 PKGNAME=		p5-${DISTNAME}
-PKGREVISION=		8
+PKGREVISION=		18
 CATEGORIES=		time perl5
 MASTER_SITES=		${MASTER_SITE_PERL_CPAN:=DateTime/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://search.cpan.org/dist/DateTime-Format-ICal/
+HOMEPAGE=		https://metacpan.org/release/DateTime-Format-ICal
 COMMENT=		Parse and format iCal datetime and duration strings
 
 DEPENDS+=		p5-DateTime>=0.17:../../time/p5-DateTime

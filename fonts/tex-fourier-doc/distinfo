@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 20:45:01 agc Exp $
+$NetBSD: distinfo,v 1.7 2025/05/08 11:36:04 markd Exp $
 
-SHA1 (tex-fourier-15878/fourier.doc.tar.xz) = acaf2bf8c1a2f4ae485535a6e09855b4e025698c
-RMD160 (tex-fourier-15878/fourier.doc.tar.xz) = fe6aab913e9946feb16d82a69f484b62aaaef68c
-SHA512 (tex-fourier-15878/fourier.doc.tar.xz) = aa5f76dc027e6f4c13110a6fe771c041d8c1c6cedd1d35b0c1811b21baec0487155c11695ec6837cea7359a36d706a009dfba15ad26c727169250c50257619fa
-Size (tex-fourier-15878/fourier.doc.tar.xz) = 138472 bytes
+BLAKE2s (fourier.doc.r72243.tar.xz) = 722abbd0fea5a85ce31b5993d06ca901bc658909daf4050173f289c180f04b55
+SHA512 (fourier.doc.r72243.tar.xz) = 2c1ccc9bcbb92287aa431aa803e3fa91bf9838bc82692bc264bc71669f7fa948662c020c03f8b9f31496263df293cd0953d1a0be05cf44d24f7c6185b5372f54
+Size (fourier.doc.r72243.tar.xz) = 302112 bytes

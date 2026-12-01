@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.21 2016/01/10 19:43:46 markd Exp $
+$NetBSD: distinfo,v 1.34 2026/09/06 11:02:53 markd Exp $
 
-SHA1 (libkdcraw-15.08.3.tar.xz) = faf93404a36162a381abcafd289e3de811774a25
-RMD160 (libkdcraw-15.08.3.tar.xz) = a70f999dc10b4ed473ecec8ea0548a1f5c969e29
-SHA512 (libkdcraw-15.08.3.tar.xz) = f77902a768df26368a67f680cb1e5c54eec5f44b5598ff9966c30abdfd977ea683a738cf01749557f144d58a85121afea61a8e5f7ec80d1c2d55a3bdf9549c39
-Size (libkdcraw-15.08.3.tar.xz) = 102308 bytes
+BLAKE2s (libkdcraw-26.08.0.tar.xz) = 8b9c3a9e94eb3b7a2ce99b97111ec8b71952d9d2e072a1ae4da59a770a634b01
+SHA512 (libkdcraw-26.08.0.tar.xz) = ffb2378fd69cb0a5d9ebae4a34f45eca4acdad04eb7e9b102fd18b0ebb7da679b980566e0a079e5ee7db0d446e1ff7488f99e556381d531b744a2bbd2ed39aab
+Size (libkdcraw-26.08.0.tar.xz) = 37212 bytes

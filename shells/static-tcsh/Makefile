@@ -1,19 +1,16 @@
-# $NetBSD: Makefile,v 1.8 2012/07/21 15:56:42 dholland Exp $
+# $NetBSD: Makefile,v 1.18 2026/09/01 08:58:02 jperkin Exp $
 #
-
-MAINTAINER=		agc@NetBSD.org
-
-DISTINFO_FILE=		${.CURDIR}/../../shells/tcsh/distinfo
-PATCHDIR=		${.CURDIR}/../../shells/tcsh/patches
-PKGDIR=			${.CURDIR}/../../shells/tcsh
-DESCR_SRC=		${.CURDIR}/../../shells/tcsh/DESCR ${.CURDIR}/DESCR
-
-CONFLICTS=		tcsh-[0-9]*
 
 PKGNAME=		static-${DISTNAME}
 
-.include "../../shells/tcsh/Makefile"
+.include "../../shells/tcsh/Makefile.common"
 
-COMMENT:=		Statically-linked version of the ${COMMENT}
+MAINTAINER=		agc@NetBSD.org
 
-LDFLAGS+=		-static
+DESCR_SRC=		${.CURDIR}/../../shells/tcsh/DESCR DESCR
+
+CONFLICTS=		tcsh-[0-9]*
+
+COMMENT=		Statically-linked version of the Extended C-shell
+
+.include "../../mk/bsd.pkg.mk"

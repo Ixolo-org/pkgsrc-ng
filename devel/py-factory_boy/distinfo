@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.9 2025/02/03 17:00:35 adam Exp $
+
+BLAKE2s (factory_boy-3.3.3.tar.gz) = 7bcd5baf2d1ab747c3feb08c1b757a1cbc68dd6a879dc3e69bc71c63f661ee9a
+SHA512 (factory_boy-3.3.3.tar.gz) = a7e463e50b5284c4a16a272806f23ab3d46eabf8f315ea2db385fea9ab1168f46b2844300cf6047b3b6d07bfcf0ebb1fdd49d4918c2095f006d004c983b4bb31
+Size (factory_boy-3.3.3.tar.gz) = 164146 bytes

@@ -1,0 +1,13 @@
+$NetBSD: distinfo,v 1.7 2025/11/30 12:54:00 vins Exp $
+
+BLAKE2s (plan9port-20251109-f39a2407b6e6ace6af68e466bfa2f362b9a9dd36.tar.gz) = c763eccfa4432cda16edcfbaadc2c919d10606775e7bc92e0847a8d6ed7f9ccb
+SHA512 (plan9port-20251109-f39a2407b6e6ace6af68e466bfa2f362b9a9dd36.tar.gz) = 3a0cc931de1faf4de0222bd5987f22d06f165219fbfab90de0c1ac4200113f1a3dcdfe774a64d1a8d7ba113483643bb55043f0ef9a444fd01d30a6342ecac10d
+Size (plan9port-20251109-f39a2407b6e6ace6af68e466bfa2f362b9a9dd36.tar.gz) = 23408163 bytes
+SHA1 (patch-INSTALL) = a20664c816a3c242bb6ca3484bccb84350843122
+SHA1 (patch-bin_9c) = 65184d75f4ff87718093f9e85e43adf8018ea366
+SHA1 (patch-bin_9l) = e6daeac87657ed3e25e0f0db403d973f60d544d2
+SHA1 (patch-src_cmd_compress_mkfile) = 9aaffb579741554555f606977c9f0e717a4c5309
+SHA1 (patch-src_cmd_devdraw_mkwsysrules.sh) = b81252ff054868622e07e743e436ddaad540b9e0
+SHA1 (patch-src_cmd_fossil_mkfile) = ff13ed2961d8e4eae7f3abf0457fd01e16385c0b
+SHA1 (patch-src_cmd_rio_mkfile) = 504067dbade77eac548ae2706c6e159fb3b91832
+SHA1 (patch-src_cmd_venti_srv_mkfile) = 0e49822506d6496294669e26283c518078aef8d9

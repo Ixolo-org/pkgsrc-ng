@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 00:35:14 agc Exp $
+$NetBSD: distinfo,v 1.8 2025/12/11 00:58:04 manu Exp $
 
-SHA1 (check_mysql_slave-0.1.tgz) = c119faf749949ce2dec3c978944023070f1b4c1c
-RMD160 (check_mysql_slave-0.1.tgz) = 13b287b6074c8fd6d6419051cfd818da00f1911c
-SHA512 (check_mysql_slave-0.1.tgz) = 6669993a4ba8892f7fd874fd2e5105cef1530d2807766a5c1c82cefedf66f5edd7d69012a8c981900dfdb0c4b7fede0aba844e998dbf686bbeec1bf4177ce8ad
-Size (check_mysql_slave-0.1.tgz) = 2532 bytes
+BLAKE2s (check_mysql_slave-0.6.tgz) = 06a381757c94699474b3e6b42395fce344abf20260a9a556d0e1b251ea0a317a
+SHA512 (check_mysql_slave-0.6.tgz) = bae1974e8c09d16072ea44a11ea49629b311d523a158a2676fcb4b78e83bd7cc47ed861ffd3787709e636651e40e55a374a57fb32ae0d6c7c7953402a9edcfd5
+Size (check_mysql_slave-0.6.tgz) = 2828 bytes

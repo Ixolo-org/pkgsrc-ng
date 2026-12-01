@@ -1,30 +1,36 @@
-# $NetBSD: Makefile,v 1.43 2016/05/16 14:03:40 he Exp $
+# $NetBSD: Makefile,v 1.89 2026/03/09 16:37:33 wiz Exp $
 
-DISTNAME=	jasper-1.900.1
-PKGREVISION=	12
+DISTNAME=	jasper-4.2.9
 CATEGORIES=	graphics
-MASTER_SITES=	http://www.ece.uvic.ca/~mdadams/jasper/software/
-EXTRACT_SUFX=	.zip
+MASTER_SITES=	${MASTER_SITE_GITHUB:=jasper-software/}
+GITHUB_RELEASE=	version-${PKGVERSION_NOREV}
 
 MAINTAINER=	adam@NetBSD.org
-HOMEPAGE=	http://www.ece.uvic.ca/~mdadams/jasper/
+HOMEPAGE=	https://jasper-software.github.io/jasper/
 COMMENT=	Software-based reference implementation of the JPEG-2000 codec
 LICENSE=	modified-bsd
 
-USE_LANGUAGES=		c99
-USE_LIBTOOL=		yes
-GNU_CONFIGURE=		yes
-CONFIGURE_ARGS+=	--enable-shared --without-x --disable-opengl
+USE_LANGUAGES=		c c++
+USE_TOOLS+=		bash:test
+CMAKE_CONFIGURE_ARGS+=	-DALLOW_IN_SOURCE_BUILD=ON
+CMAKE_CONFIGURE_ARGS+=	-DJAS_ENABLE_DOC=OFF
 
-# The solaris stdbool.h requires c99 which is fine for jasper, but
-# not so good for things that depend upon jasper.  See PR#43901
-CONFIGURE_ENV.SunOS+=	ac_cv_header_stdbool_h=no
+PKGCONFIG_OVERRIDE=	build/pkgconfig/jasper.pc.in
+REPLACE_BASH=		test/bin/*
+TEST_ENV+=		DYLD_LIBRARY_PATH=${WRKSRC}/${CMAKE_BUILD_DIR}/src/libjasper
+TEST_ENV+=		LD_LIBRARY_PATH=${WRKSRC}/${CMAKE_BUILD_DIR}/src/libjasper
+TEST_TARGET=		test
 
-INSTALLATION_DIRS+=	share/doc/jasper
+CFLAGS.Darwin+=	-D_DARWIN_C_SOURCE=1
 
-post-install:
-	${INSTALL_DATA} ${WRKSRC}/doc/jasper.pdf ${DESTDIR}${PREFIX}/share/doc/jasper
-	${INSTALL_DATA} ${WRKSRC}/doc/jpeg2000.pdf ${DESTDIR}${PREFIX}/share/doc/jasper
+.include "../../mk/bsd.prefs.mk"
 
+.if ${USE_CROSS_COMPILE:tl} == "yes"
+CMAKE_CONFIGURE_ARGS+=	-DJAS_CROSSCOMPILING:BOOL=YES
+CMAKE_CONFIGURE_ARGS+=	-DJAS_STDC_VERSION:STRING=199901L	# C99
+.endif
+
+.include "options.mk"
+.include "../../devel/cmake/build.mk"
 .include "../../mk/jpeg.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

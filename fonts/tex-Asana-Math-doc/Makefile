@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.2 2015/08/09 06:14:07 markd Exp $
+# $NetBSD: Makefile,v 1.6 2022/04/14 04:36:03 markd Exp $
 
-DISTNAME=	Asana-Math.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-000.955
-TEXLIVE_REV=	37556
+DISTNAME=	asana-math.doc
+PKGNAME=	tex-${DISTNAME:S/./-/}-000.958
+TEXLIVE_REV=	59629
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/Asana-Math
-COMMENT=	Documentation for tex-Asana-Math
+HOMEPAGE=	https://ctan.org/pkg/asana-math
+COMMENT=	Documentation for tex-asana-math
 LICENSE=	ofl-v1.1
 
 .include "../../print/texlive/package.mk"

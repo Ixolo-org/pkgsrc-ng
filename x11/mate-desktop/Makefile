@@ -1,29 +1,30 @@
-# $NetBSD: Makefile,v 1.3 2016/08/03 10:22:23 adam Exp $
+# $NetBSD: Makefile,v 1.53 2026/09/02 19:05:20 wiz Exp $
 
-PKGREVISION= 1
+PKGREVISION= 14
 .include "../../meta-pkgs/mate/Makefile.common"
 
-DISTNAME=	mate-desktop-1.14.1
+DISTNAME=	mate-desktop-${VERSION:R}.2
 CATEGORIES=	x11
 
 COMMENT=	MATE desktop library
 
-TOOL_DEPENDS+=		itstool-[0-9]*:../../textproc/itstool
 TOOL_DEPENDS+=		libxml2-[0-9]*:../../textproc/libxml2 # for xmllint
 
 PKGCONFIG_OVERRIDE+=	libmate-desktop/mate-desktop-2.0.pc.in
 
 REPLACE_SH+=	tools/mate-gsettings-toggle
 
+SUBST_CLASSES=		prefix
+SUBST_FILES.prefix=	schemas/org.mate.background.gschema.xml
+SUBST_MESSAGE.prefix=	Fixing prefix
+SUBST_STAGE.prefix=	pre-install
+SUBST_SED.prefix=	-e 's,$${prefix},${PREFIX},'
+
+CFLAGS+=	-Wno-incompatible-pointer-types
+
 .include "../../graphics/hicolor-icon-theme/buildlink3.mk"
-.include "../../devel/glib2/schemas.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
+.include "../../textproc/iso-codes/buildlink3.mk"
 .include "../../devel/dconf/buildlink3.mk"
-.include "../../devel/glib2/buildlink3.mk"
-.include "../../graphics/gdk-pixbuf2/buildlink3.mk"
-.include "../../x11/gtk2/buildlink3.mk"
-.include "../../x11/libX11/buildlink3.mk"
-.include "../../x11/libXrandr/buildlink3.mk"
-.include "../../x11/libunique/buildlink3.mk"
 .include "../../x11/startup-notification/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

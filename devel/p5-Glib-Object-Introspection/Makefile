@@ -1,29 +1,29 @@
-# $NetBSD: Makefile,v 1.10 2016/06/08 19:23:00 wiz Exp $
+# $NetBSD: Makefile,v 1.47 2026/09/02 19:01:40 wiz Exp $
 
-DISTNAME=	Glib-Object-Introspection-0.040
+DISTNAME=	Glib-Object-Introspection-0.051
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	1
+PKGREVISION=	8
 CATEGORIES=	devel perl5
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=gtk2-perl/} \
-		${MASTER_SITE_PERL_CPAN:=Glib/}
+MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=gtk2-perl/}
+MASTER_SITES+=	${MASTER_SITE_PERL_CPAN:=Glib/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://gtk2-perl.sourceforge.net/
+HOMEPAGE=	https://gtk2-perl.sourceforge.net/
 COMMENT=	Dynamically create Perl language bindings
 LICENSE=	gnu-lgpl-v2.1
 
 DEPENDS+=	p5-ExtUtils-Depends>=0.300:../../devel/p5-ExtUtils-Depends
 DEPENDS+=	p5-ExtUtils-PkgConfig>=1.000:../../devel/p5-ExtUtils-PkgConfig
 
-USE_LANGUAGES=		c
 USE_TOOLS+=		pkg-config
 
 PERL5_PACKLIST=		auto/Glib/Object/Introspection/.packlist
 
 .include "../../mk/bsd.prefs.mk"
 .if !empty(PKGSRC_RUN_TEST:M[Yy][Ee][Ss])
-BUILDLINK_DEPMETHOD.cairo-gobject=	build
-.include "../../graphics/cairo-gobject/buildlink3.mk"
+BUILDLINK_DEPMETHOD.cairo=	build
+BUILDLINK_ABI_DEPENDS.cairo+=	cairo>=1.18
+.include "../../graphics/cairo/buildlink3.mk"
 .endif
 
 

@@ -1,32 +1,15 @@
---- src/log.c.orig	2016-03-06 15:17:18.000000000 +0000
-+++ src/log.c	2016-05-01 10:51:32.392955298 +0000
-@@ -116,6 +116,7 @@
-  *
-  */
- void open_logbuffer(void) {
-+#if !defined(__NetBSD__) 
-     /* Reserve 1% of the RAM for the logfile, but at max 25 MiB.
-          * For 512 MiB of RAM this will lead to a 5 MiB log buffer.
-          * At the moment (2011-12-10), no testcase leads to an i3 log
-@@ -166,6 +167,7 @@
-     logwalk = logbuffer + sizeof(i3_shmlog_header);
-     loglastwrap = logbuffer + logbuffer_size;
-     store_log_markers();
-+#endif /* !defined(__NetBSD__) */
- }
+$NetBSD: patch-src_log.c,v 1.10 2021/11/01 20:42:58 wiz Exp $
+
+- ftruncate() is unimplemented in NetBSD FFS.
+
+--- src/log.c.orig	2021-02-27 09:37:58.756645200 +0000
++++ src/log.c
+@@ -136,7 +136,7 @@ void open_logbuffer(void) {
+         return;
+     }
  
- /*
-@@ -173,11 +175,13 @@
-  *
-  */
- void close_logbuffer(void) {
-+#if !defined(__NetBSD__)
-     close(logbuffer_shm);
-     shm_unlink(shmlogname);
-     free(shmlogname);
-     logbuffer = NULL;
-     shmlogname = "";
-+#endif /* !defined(__NetBSD__) */
- }
- 
- /*
+-#if defined(__OpenBSD__) || defined(__APPLE__)
++#if defined(__NetBSD__) || defined(__OpenBSD__) || defined(__APPLE__)
+     if (ftruncate(logbuffer_shm, logbuffer_size) == -1) {
+         fprintf(stderr, "Could not ftruncate SHM segment for the i3 log: %s\n", strerror(errno));
+ #else

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2023/04/01 11:09:27 markd Exp $
+
+BLAKE2s (gentombow.doc.r64333.tar.xz) = cc0607ddb66ff52fb54eb3fc994a381678f1da2a98c01fcf670760b2b9a319b4
+SHA512 (gentombow.doc.r64333.tar.xz) = af1d418f108bb050d8380223548d7fd77681e942a1a48aff8b7fb2c7e7a4d79b288e47099382e6ab9218bca78dc5406a57a42de00c2029f080285d6f11183a5c
+Size (gentombow.doc.r64333.tar.xz) = 518772 bytes

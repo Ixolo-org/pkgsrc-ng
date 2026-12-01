@@ -1,21 +1,17 @@
-# $NetBSD: Makefile,v 1.143 2016/09/14 18:04:09 schmonz Exp $
-#
+# $NetBSD: Makefile,v 1.188 2026/07/16 19:05:40 wiz Exp $
 
-DISTNAME=		ikiwiki_3.20160905
-PKGNAME=		${DISTNAME:S/_/-/}
+DISTNAME=		ikiwiki_3.20250501.orig
+PKGNAME=		${DISTNAME:S/_/-/:S/.orig//}
+PKGREVISION=		2
 CATEGORIES=		www textproc
 MASTER_SITES=		${MASTER_SITE_DEBIAN:=pool/main/i/ikiwiki/}
+EXTRACT_SUFX=		.tar.xz
 
 MAINTAINER=		schmonz@NetBSD.org
-HOMEPAGE=		http://ikiwiki.info/
+HOMEPAGE=		https://ikiwiki.info/
 COMMENT=		Flexible static site generator with dynamic features
 LICENSE=		gnu-gpl-v2
 
-# ./pm_filter /usr/pkg 3.20141016 /usr/pkg/lib/perl5/vendor_perl/5.20.0 < ikiwiki.in > ikiwiki.out
-# sh: ./pm_filter: not found
-MAKE_JOBS_SAFE=		no
-
-DEPENDS+=		p5-Text-Markdown-Discount-[0-9]*:../../textproc/p5-Text-Markdown-Discount
 DEPENDS+=		p5-URI>=1.36:../../www/p5-URI
 DEPENDS+=		p5-HTML-Parser-[0-9]*:../../www/p5-HTML-Parser
 DEPENDS+=		p5-HTML-Template-[0-9]*:../../www/p5-HTML-Template
@@ -33,21 +29,33 @@ DEPENDS+=		p5-XML-RSS-[0-9]*:../../textproc/p5-XML-RSS
 DEPENDS+=		p5-File-MimeInfo-[0-9]*:../../devel/p5-File-MimeInfo
 DEPENDS+=		p5-gettext-[0-9]*:../../devel/p5-gettext
 DEPENDS+=		p5-YAML-LibYAML-[0-9]*:../../textproc/p5-YAML-LibYAML
+DEPENDS+=		p5-LWPx-ParanoidAgent-[0-9]*:../../www/p5-LWPx-ParanoidAgent
+DEPENDS+=		p5-LWP-Protocol-https-[0-9]*:../../www/p5-LWP-Protocol-https
 
 WRKSRC=			${WRKDIR}/${PKGNAME_NOREV}
 PERL5_PACKLIST=		auto/IkiWiki/.packlist
-USE_LANGUAGES=		c
 USE_TOOLS+=		gmake msgfmt perl:run xgettext
 
-REPLACE_PYTHON+=	plugins/proxy.py plugins/pythondemo plugins/rst
+PYTHON_VERSIONS_INCOMPATIBLE=	27
 
-BUILD_TARGET=		extra_build all
+REPLACE_PYTHON+=	plugins/proxy.py plugins/pythondemo plugins/rst
+REPLACE_PERL+=		pm_filter ikiwiki.in ikiwiki-comment.in
+REPLACE_PERL+=		ikiwiki-transition.in ikiwiki-calendar.in
 
 MAKE_FLAGS+=		W3M_CGI_BIN=${PREFIX:Q}/libexec/w3m/cgi-bin
 MAKE_FLAGS+=		SYSCONFDIR=${PKG_SYSCONFDIR:Q}
+MAKE_FLAGS+=		SYSCONFDIR_EXAMPLES=${EGDIR:Q}
 MAKE_FLAGS+=		MANDIR=${PREFIX:Q}/${PKGMANDIR:Q}
 
-INSTALL_MAKE_FLAGS+=	SYSCONFDIR=${EGDIR:Q}
+SUBST_CLASSES+=		buildonce
+SUBST_STAGE.buildonce=	post-configure
+SUBST_FILES.buildonce=	Makefile
+SUBST_SED.buildonce=	-e 's|_vendor_install :: all|_vendor_install ::|'
+
+SUBST_CLASSES+=		paths
+SUBST_STAGE.paths=	post-configure
+SUBST_FILES.paths=	IkiWiki/Plugin/highlight.pm IkiWiki/Plugin/polygen.pm
+SUBST_VARS.paths=	PREFIX PKG_SYSCONFBASEDIR
 
 PKG_SYSCONFSUBDIR=	${PKGBASE}
 EGDIR=			${PREFIX}/share/examples/${PKGBASE}
@@ -55,14 +63,8 @@ EGDIR=			${PREFIX}/share/examples/${PKGBASE}
 CONF_FILES+=		${EGDIR}/${f} ${PKG_SYSCONFDIR}/${f}
 .endfor
 
-#SPECIAL_PERMS+=		${PREFIX}/bin/ikiwiki-update-wikilist ...
-
-TEST_TARGET=		test
-
-maintainer-find-default-perl-shebangs-not-substed:
-	cd ${WRKSRC} && \
-	find . -type f -print | \
-	perl -ne 'open(F, "<$$_"); $$l=<F>; print if $$l =~ m|^#!/usr/bin/perl|'
+#maintainer-find-default-perl-shebangs-not-substed:
+#	cd ${WRKSRC} && find . -type f -print | perl -ne 'open(F, "<$$_"); $$l=<F>; print if $$l =~ m|^#!/usr/bin/perl|'
 
 .include "options.mk"
 

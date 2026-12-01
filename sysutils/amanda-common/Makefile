@@ -1,7 +1,7 @@
-# $NetBSD: Makefile,v 1.74 2016/07/09 06:38:58 wiz Exp $
+# $NetBSD: Makefile,v 1.93 2026/09/02 19:04:22 wiz Exp $
 
 PKGNAME=		amanda-common-${AMANDA_VERSION}
-PKGREVISION=		11
+PKGREVISION=		16
 
 COMMENT=		Common libraries and binaries for Amanda
 
@@ -30,6 +30,9 @@ OWN_DIRS_PERMS+=	${VARBASE}/log/amanda ${AMANDA_USER} ${AMANDA_GROUP} 0750
 CONF_FILES_PERMS=	${PREFIX}/share/doc/amanda/example/amanda-client.conf \
 			${PKG_SYSCONFDIR}/amanda/amanda-client.conf     \
 			${AMANDA_USER} ${AMANDA_GROUP} 0600
+CONF_FILES_PERMS=	${PREFIX}/share/doc/amanda/example/amanda-security.conf \
+			${PKG_SYSCONFDIR}/amanda/amanda-security.conf     \
+			root ${AMANDA_GROUP} 0640
 
 REQD_FILES_PERMS+=	/dev/null ${AMANDA_VAR}/amandates ${AMANDA_USER} ${AMANDA_GROUP} 0640
 

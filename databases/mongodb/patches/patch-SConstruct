@@ -1,103 +1,127 @@
-$NetBSD: patch-SConstruct,v 1.4 2016/06/17 11:51:08 fhajny Exp $
+$NetBSD: patch-SConstruct,v 1.13 2026/02/19 08:08:51 wiz Exp $
 
-Add support for NetBSD/Dragonfly, fix locations.
---- SConstruct.orig	2016-06-02 14:46:27.000000000 +0000
+Add support for NetBSD and Dragonfly.
+Avoid -fatal-warnings: ld might complain about conflicting versions.
+Fix locations.
+Don't compile with debug info.
+Don't mess with the linker.
+Respect LDFLAGS and CXXFLAGS.
+Fix bogus check for mongoc-1.0 library - we need call=somefunction();
+  otherwise it's part of the command line arguments to the compiler
+Fix build with setuptools 82 (pkg_resources removal).
+
+--- SConstruct.orig	2024-01-04 00:34:55.000000000 +0000
 +++ SConstruct
-@@ -40,8 +40,12 @@ def get_running_os_name():
-     running_os = os.sys.platform
-     if running_os.startswith('linux'):
-         running_os = 'linux'
-+    elif running_os.startswith('dragonfly'):
-+        running_os = 'dragonfly'
-     elif running_os.startswith('freebsd'):
-         running_os = 'freebsd'
-+    elif running_os.startswith('netbsd'):
-+        running_os = 'netbsd'
-     elif running_os.startswith('openbsd'):
-         running_os = 'openbsd'
-     elif running_os == 'sunos5':
-@@ -59,7 +63,7 @@ def env_get_os_name_wrapper(self):
+@@ -16,7 +16,6 @@ from glob import glob
+ import uuid
+ from glob import glob
  
- def is_os_raw(target_os, os_list_to_check):
-     okay = False
--    posix_os_list = [ 'linux', 'openbsd', 'freebsd', 'osx', 'solaris' ]
-+    posix_os_list = [ 'linux', 'openbsd', 'freebsd', 'osx', 'solaris', 'dragonfly', 'netbsd' ]
+-from pkg_resources import parse_version
  
-     for p in os_list_to_check:
-         if p == 'posix' and target_os in posix_os_list:
-@@ -831,6 +835,7 @@ envDict = dict(BUILD_ROOT=buildDir,
-                INSTALL_DIR=installDir,
+ import SCons
+ 
+@@ -1259,6 +1258,7 @@ envDict = dict(BUILD_ROOT=buildDir,
+                CONFIGURELOG='$BUILD_ROOT/scons/config.log',
                 CONFIG_HEADER_DEFINES={},
                 LIBDEPS_TAG_EXPANSIONS=[],
-+               ENV = os.environ,
++               ENV=os.environ,
                 )
  
- env = Environment(variables=env_vars, **envDict)
-@@ -968,7 +973,9 @@ def CheckForProcessor(context, which_arc
+ # By default, we will get the normal SCons tool search. But if the
+@@ -1448,7 +1448,9 @@ os_macros = {
  os_macros = {
-     "windows": "_WIN32",
-     "solaris": "__sun",
-+    "dragonfly": "__DragonFly__",
-     "freebsd": "__FreeBSD__",
-+    "netbsd": "__NetBSD__",
-     "openbsd": "__OpenBSD__",
-     "osx": "__APPLE__",
-     "linux": "__linux__",
-@@ -1233,7 +1240,7 @@ if env['_LIBDEPS'] == '$_LIBDEPS_OBJS':
- 
- libdeps.setup_environment(env, emitting_shared=(link_model.startswith("dynamic")))
+     "windows": "defined(_WIN32)",
+     "solaris": "defined(__sun)",
++    "dragonfly": "defined(__DragonFly__)",
+     "freebsd": "defined(__FreeBSD__)",
++    "netbsd": "defined(__NetBSD__)",
+     "openbsd": "defined(__OpenBSD__)",
+     "iOS": "defined(__APPLE__) && TARGET_OS_IOS && !TARGET_OS_SIMULATOR",
+     "iOS-sim": "defined(__APPLE__) && TARGET_OS_IOS && TARGET_OS_SIMULATOR",
+@@ -1584,7 +1586,7 @@ if env.TargetOSIs('posix'):
+         env.Append(
+             CCFLAGS_WERROR=["-Werror"],
+             CXXFLAGS_WERROR=['-Werror=unused-result'] if env.ToolchainIs('clang') else [],
+-            LINKFLAGS_WERROR=['-Wl,-fatal_warnings' if env.TargetOSIs('darwin') else "-Wl,--fatal-warnings"],
++            LINKFLAGS_WERROR=[''],
+         )
+ elif env.TargetOSIs('windows'):
+         env.Append(
+@@ -1999,7 +2001,7 @@ if env['_LIBDEPS'] == '$_LIBDEPS_LIBS':
+     if not env.TargetOSIs('solaris', 'darwin', 'windows', 'openbsd'):
+         env.Tool('thin_archive')
  
 -if env.TargetOSIs('linux', 'freebsd', 'openbsd'):
-+if env.TargetOSIs('linux', 'dragonfly', 'freebsd', 'netbsd', 'openbsd'):
-     env['LINK_LIBGROUP_START'] = '-Wl,--start-group'
-     env['LINK_LIBGROUP_END'] = '-Wl,--end-group'
-     env['LINK_WHOLE_ARCHIVE_START'] = '-Wl,--whole-archive'
-@@ -1261,10 +1268,24 @@ if env.TargetOSIs('linux'):
++if env.TargetOSIs('linux', 'freebsd', 'openbsd', 'netbsd', 'dragonfly'):
+     env['LINK_WHOLE_ARCHIVE_LIB_START'] = '-Wl,--whole-archive'
+     env['LINK_WHOLE_ARCHIVE_LIB_END'] = '-Wl,--no-whole-archive'
+     env['LINK_AS_NEEDED_LIB_START'] = '-Wl,--as-needed'
+@@ -2176,14 +2178,14 @@ elif env.TargetOSIs('solaris'):
  elif env.TargetOSIs('solaris'):
       env.Append( LIBS=["socket","resolv","lgrp"] )
  
-+elif os.sys.platform.startswith( "dragonfly" ):
-+    env.Append( CPPPATH=[ "/usr/pkg/include" ] )
-+    env.Append( LIBPATH=[ "/usr/pkg/lib" ] )
-+    env.Append( LIBS=[ "m" ] )
-+    env.Append( LIBS=[ "kvm" ] )
-+    env.Append( CPPDEFINES=[ "__dragonfly__" ] )
-+
- elif env.TargetOSIs('freebsd'):
+-elif env.TargetOSIs('freebsd'):
++elif env.TargetOSIs('freebsd', 'dragonfly'):
      env.Append( LIBS=[ "kvm" ] )
      env.Append( CCFLAGS=[ "-fno-omit-frame-pointer" ] )
  
-+elif os.sys.platform.startswith( "netbsd" ):
-+    env.Append( CPPPATH=[ "/usr/pkg/include" ] )
-+    env.Append( LIBPATH=[ "/usr/pkg/lib" ] )
-+    env.Append( LIBS=[ "m" ] )
-+    env.Append( LIBS=[ "kvm" ] )
-+    env.Append( CPPDEFINES=[ "__netbsd__" ] )
-+
- elif env.TargetOSIs('openbsd'):
+ elif env.TargetOSIs('darwin'):
+     env.Append( LIBS=["resolv"] )
+ 
+-elif env.TargetOSIs('openbsd'):
++elif env.TargetOSIs('netbsd', 'openbsd'):
      env.Append( LIBS=[ "kvm" ] )
  
-@@ -1432,8 +1453,11 @@ if env.TargetOSIs('posix'):
-         if not has_option("disable-warnings-as-errors"):
-             env.Append( CCFLAGS=["-Werror"] )
+ elif env.TargetOSIs('windows'):
+@@ -2485,7 +2487,6 @@ if env.TargetOSIs('posix'):
  
-+    env.Append( CPPDEFINES=["XP_UNIX=1"] )
-     env.Append( CXXFLAGS=["-Wnon-virtual-dtor", "-Woverloaded-virtual"] )
-+    env.Append( CXXFLAGS=os.environ['CXXFLAGS'] )
-     env.Append( LINKFLAGS=["-fPIC", "-pthread"] )
-+    env.Append( LINKFLAGS=os.environ['LDFLAGS'] )
+     # -Winvalid-pch Warn if a precompiled header (see Precompiled Headers) is found in the search path but can't be used.
+     env.Append( CCFLAGS=["-fasynchronous-unwind-tables",
+-                         "-ggdb" if not env.TargetOSIs('emscripten') else "-g",
+                          "-Wall",
+                          "-Wsign-compare",
+                          "-Wno-unknown-pragmas",
+@@ -3010,7 +3011,7 @@ def doConfigure(myenv):
+         myenv.AddMethod(
+             functools.partial(var_func, var=var, func=CheckFlag), f"Check{var}Supported")
  
-     # SERVER-9761: Ensure early detection of missing symbols in dependent libraries at program
-     # startup.
-@@ -2406,6 +2430,7 @@ def doConfigure(myenv):
-             # permit more than four parameters.
-             "BOOST_THREAD_DONT_PROVIDE_VARIADIC_THREAD",
-             "BOOST_SYSTEM_NO_DEPRECATED",
-+            "BOOST_OPTIONAL_USE_SINGLETON_DEFINITION_OF_NONE",
-         ]
-     )
+-    if myenv.ToolchainIs('gcc', 'clang'):
++    if myenv.ToolchainIs('gcc', 'clang') and get_option('runtime-hardening') == "on":
+         # This tells clang/gcc to use the gold linker if it is available - we prefer the gold linker
+         # because it is much faster. Don't use it if the user has already configured another linker
+         # selection manually.
+@@ -3406,9 +3407,6 @@ def doConfigure(myenv):
+     if usingLibStdCxx:
+         def CheckModernLibStdCxx(context):
+             test_body = """
+-            #if !__has_include(<experimental/filesystem>)
+-            #error "libstdc++ from GCC 5.3.0 or newer is required"
+-            #endif
+             """
  
-@@ -2472,7 +2497,7 @@ def doConfigure(myenv):
+             context.Message('Checking for libstdc++ 5.3.0 or better... ')
+@@ -3819,7 +3817,7 @@ def doConfigure(myenv):
+         # Explicitly use the new gnu hash section if the linker offers
+         # it, except on android since older runtimes seem to not
+         # support it. For that platform, use 'both'.
+-        if env.TargetOSIs('android'):
++        if env.TargetOSIs('android') or env.TargetOSIs('netbsd'):
+             myenv.AddToLINKFLAGSIfSupported('-Wl,--hash-style=both')
+         else:
+             myenv.AddToLINKFLAGSIfSupported('-Wl,--hash-style=gnu')
+@@ -4110,8 +4108,9 @@ def doConfigure(myenv):
+     def checkOpenSSL(conf):
+         sslLibName = "ssl"
+         cryptoLibName = "crypto"
+-        sslLinkDependencies = ["crypto", "dl"]
+-        if conf.env.TargetOSIs('freebsd'):
++        if conf.env.TargetOSIs('linux', 'solaris'):
++            sslLinkDependencies = ["crypto", "dl"]
++        else:
+             sslLinkDependencies = ["crypto"]
+ 
+         if conf.env.TargetOSIs('windows'):
+@@ -4448,7 +4447,7 @@ def doConfigure(myenv):
          myenv.ConfError("Couldn't find SASL header/libraries")
  
      # requires ports devel/libexecinfo to be installed
@@ -106,3 +130,23 @@ Add support for NetBSD/Dragonfly, fix locations.
          if not conf.CheckLib("execinfo"):
              myenv.ConfError("Cannot find libexecinfo, please install devel/libexecinfo.")
  
+@@ -4586,7 +4585,7 @@ def doConfigure(myenv):
+                 ["mongoc-1.0"],
+                 ["mongoc/mongoc.h"],
+                 "C",
+-                "mongoc_get_major_version();",
++                call="mongoc_get_major_version();",
+                 autoadd=False ):
+             conf.env['MONGO_HAVE_LIBMONGOC'] = True
+         if not conf.env['MONGO_HAVE_LIBMONGOC'] and mongoc_mode == 'on':
+@@ -4786,10 +4785,6 @@ if get_option('ninja') != 'disabled':
+     env['NINJA_MAX_JOBS'] = cpu_count
+ 
+ if get_option('ninja') != 'disabled':
+-
+-    if 'ICECREAM_VERSION' in env and not env.get('CCACHE', None):
+-        if env['ICECREAM_VERSION'] < parse_version("1.2"):
+-            env.FatalError("Use of ccache is mandatory with --ninja and icecream older than 1.2. You are running {}.".format(env['ICECREAM_VERSION']))
+ 
+     ninja_builder = Tool("ninja")
+     env["NINJA_BUILDDIR"] = env.Dir("$NINJA_BUILDDIR")

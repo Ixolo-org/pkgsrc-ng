@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.1 2015/05/16 10:30:19 markd Exp $
+# $NetBSD: Makefile,v 1.4 2023/04/02 11:34:42 markd Exp $
 
 DISTNAME=	sidecap
-PKGNAME=	tex-${DISTNAME}-1.6f
-TEXLIVE_REV=	15878
+PKGNAME=	tex-${DISTNAME}-1.7a
+TEXLIVE_REV=	65618
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/sidecap
+HOMEPAGE=	https://ctan.org/pkg/sidecap
 COMMENT=	Typeset captions sideways
 LICENSE=	lppl-1.3c
 

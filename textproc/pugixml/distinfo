@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2016/04/29 11:54:54 wiz Exp $
+$NetBSD: distinfo,v 1.15 2026/06/22 10:01:32 adam Exp $
 
-SHA1 (pugixml-1.7.tar.gz) = 9c5de9759c5ca61bdc6575ac30fa5a2cbce0b63d
-RMD160 (pugixml-1.7.tar.gz) = 27186cb9656a2051eab9181893bd9de4c35455cb
-SHA512 (pugixml-1.7.tar.gz) = 27c06a32c336d81c1d8568d209314ba8876ce8e7a18cdaf18dc666e25eb35aa7b58b0c812862245c21e8a60c7dba671dbc4c60c79f8dfb65f9714ecc7b3e1ca1
-Size (pugixml-1.7.tar.gz) = 522704 bytes
+BLAKE2s (pugixml-1.16.tar.gz) = 45d1696b6c346932c4ac42f6e70c766d61d9e6372eee09968ad1aeb71f40a5a0
+SHA512 (pugixml-1.16.tar.gz) = a550e18c998d4eb7eaadcfe4db7e5616b95e04315fb571563625be1882a54a8e9ac710de79d9451f9dddea8600c898487f2d067d0916dd7abc6e3e29a1624e0b
+Size (pugixml-1.16.tar.gz) = 588574 bytes

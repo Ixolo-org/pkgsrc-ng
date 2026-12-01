@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.12 2016/06/08 19:24:20 wiz Exp $
+# $NetBSD: Makefile,v 1.23 2026/07/16 19:04:45 wiz Exp $
 #
 
 DISTNAME=	Crypt-RC4-2.02
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	8
+PKGREVISION=	18
 CATEGORIES=	security perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Crypt/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Crypt-RC4/
+HOMEPAGE=	https://metacpan.org/release/Crypt-RC4
 COMMENT=	Perl5 module for the "alleged" RC4 encryption algorithm
 
 USE_LANGUAGES=	# empty

@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.3 2016/08/07 07:17:36 markd Exp $
+# $NetBSD: Makefile,v 1.16 2026/03/26 08:59:00 markd Exp $
 
 DISTNAME=	erewhon
-PKGNAME=	tex-${DISTNAME}-1.06
-TEXLIVE_REV=	41392
+PKGNAME=	tex-${DISTNAME}-1.123
+TEXLIVE_REV=	77682
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/erewhon
+HOMEPAGE=	https://ctan.org/pkg/erewhon
 COMMENT=	Font package derived from Heuristica and Utopia
-LICENSE=	ofl-v1.1
+LICENSE=	ofl-v1.1 AND lppl-1.3c
 
 TEX_MAP_FILES+=	erewhon.map
 

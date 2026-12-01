@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2026/01/18 15:33:54 taca Exp $
+
+BLAKE2s (rackup-2.3.1.gem) = d0d7df8048a90e264a5ef0572a23e3e201f39494ac948a3db4e68e802ac6afad
+SHA512 (rackup-2.3.1.gem) = 23e4ff3a3134d61b4a737f8d3f7d3868265a4ebdfb75dd4644a7bf411e6e1ee7475352ccd3fb3f58ab3dccc9f5e3e13d92c487fa6974a9a4df8802818c7368e7
+Size (rackup-2.3.1.gem) = 17920 bytes

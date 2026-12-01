@@ -1,0 +1,16 @@
+@comment $NetBSD: PLIST,v 1.4 2025/04/14 05:17:11 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/AUTHORS
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/requests_kerberos/__init__.py
+${PYSITELIB}/requests_kerberos/__init__.pyc
+${PYSITELIB}/requests_kerberos/__init__.pyo
+${PYSITELIB}/requests_kerberos/exceptions.py
+${PYSITELIB}/requests_kerberos/exceptions.pyc
+${PYSITELIB}/requests_kerberos/exceptions.pyo
+${PYSITELIB}/requests_kerberos/kerberos_.py
+${PYSITELIB}/requests_kerberos/kerberos_.pyc
+${PYSITELIB}/requests_kerberos/kerberos_.pyo

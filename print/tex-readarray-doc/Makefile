@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.2 2016/08/07 09:09:40 markd Exp $
+# $NetBSD: Makefile,v 1.6 2022/04/09 07:51:45 markd Exp $
 
 DISTNAME=	readarray.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-1.3
-TEXLIVE_REV=	41652
+PKGNAME=	tex-${DISTNAME:S/./-/}-3.1
+TEXLIVE_REV=	60540
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/readarray
+HOMEPAGE=	https://ctan.org/pkg/readarray
 COMMENT=	Documentation for tex-readarray
 LICENSE=	lppl-1.3c
 

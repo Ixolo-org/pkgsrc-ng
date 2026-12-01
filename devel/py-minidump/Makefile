@@ -1,0 +1,23 @@
+# $NetBSD: Makefile,v 1.11 2025/04/12 12:08:13 adam Exp $
+
+DISTNAME=	minidump-0.0.24
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
+PKGREVISION=	1
+CATEGORIES=	devel python
+MASTER_SITES=	${MASTER_SITE_PYPI:=m/minidump/}
+
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://github.com/skelsec/minidump
+COMMENT=	Python library to parse and read Microsoft minidump file format
+LICENSE=	mit
+
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+
+USE_LANGUAGES=	# none
+
+post-install:
+	cd ${DESTDIR}${PREFIX}/bin && \
+	${MV} minidump minidump-${PYVERSSUFFIX} || ${TRUE}
+
+.include "../../lang/python/wheel.mk"
+.include "../../mk/bsd.pkg.mk"

@@ -1,20 +1,21 @@
-# $NetBSD: Makefile,v 1.1 2015/11/28 07:33:38 wen Exp $
+# $NetBSD: Makefile,v 1.10 2026/06/06 05:36:07 adam Exp $
 
-DISTNAME=		nlopt-2.4.2
-CATEGORIES=		math
-MASTER_SITES=		http://ab-initio.mit.edu/nlopt/
+DISTNAME=	nlopt-2.11.0
+CATEGORIES=	math
+MASTER_SITES=	${MASTER_SITE_GITHUB:=stevengj/}
+GITHUB_TAG=	v${PKGVERSION_NOREV}
 
-MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://ab-initio.mit.edu/nlopt/
-COMMENT=		Nonlinear optimization library
-LICENSE=		gnu-lgpl-v2.1 OR mit
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://nlopt.readthedocs.io/en/latest/
+COMMENT=	Nonlinear optimization library
+LICENSE=	gnu-lgpl-v2.1 OR mit
 
-GNU_CONFIGURE=		yes
-USE_LIBTOOL=		yes
-USE_TOOLS+=		pkg-config
+USE_CXX_FEATURES=	c++11
 USE_LANGUAGES=		c c++
+USE_TOOLS+=		pkg-config
 
-PKGCONFIG_OVERRIDE=	lib/pkgconfig/nlopt.pc
+CMAKE_CONFIGURE_ARGS+=	-DNLOPT_PYTHON=OFF
 
+.include "../../devel/cmake/build.mk"
 .include "../../devel/gmp/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,7 +1,7 @@
-# $NetBSD: Makefile,v 1.66 2016/08/03 10:23:07 adam Exp $
+# $NetBSD: Makefile,v 1.108 2026/09/02 19:03:26 wiz Exp $
 
 DISTNAME=	celestia-1.6.1
-PKGREVISION=	10
+PKGREVISION=	50
 CATEGORIES=	misc x11
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=celestia/}
 
@@ -19,7 +19,6 @@ USE_PKGLOCALEDIR=	yes
 USE_TOOLS+=		gmake pkg-config
 GNU_CONFIGURE=		yes
 
-GCC_REQD+=		3.0
 CXXFLAGS+=	-DPKG_SYSCONFDIR="\"${PKG_SYSCONFDIR}\""
 
 EGDIR=		${PREFIX}/share/examples/celestia
@@ -29,7 +28,6 @@ CONF_FILES=	${EGDIR}/celestia.cfg.default ${PKG_SYSCONFDIR}/celestia.cfg
 
 .if exists(${X11BASE}/include/X11/extensions/Xinerama.h) || ${X11_TYPE} != "native"
 .include "../../x11/libXinerama/buildlink3.mk"
-CONFIGURE_ARGS+=	--with-xinerama
 .endif
 
 .include "../../mk/pthread.buildlink3.mk"

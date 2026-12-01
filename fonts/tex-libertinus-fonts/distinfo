@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2024/10/22 22:55:33 markd Exp $
+
+BLAKE2s (libertinus-fonts.r72484.tar.xz) = 67490ac9fe04223f0770b3d274e8e552a5fbe7fd989923beb5b0224842b8a798
+SHA512 (libertinus-fonts.r72484.tar.xz) = 234dc32fa5b1f1c7a974444b264a1c258b7a12e1658f45146135d3f75ea8e94b4860282da79b5cdeb587c65f12d7476006d8546505c2842c306be72f51ee21df
+Size (libertinus-fonts.r72484.tar.xz) = 1795384 bytes

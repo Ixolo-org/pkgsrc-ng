@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.8 2016/04/13 18:28:10 wiz Exp $
+$NetBSD: distinfo,v 1.12 2021/10/26 10:17:14 nia Exp $
 
-SHA1 (PadWalker-2.2.tar.gz) = 57fd4b5cc1253430d6df36315832515577f229dc
-RMD160 (PadWalker-2.2.tar.gz) = 4e13d97084b1573d1e240c9ad72fce4305723050
-SHA512 (PadWalker-2.2.tar.gz) = b0bdfd4f1ebf63e71618dda0db6249fc6b4a0165cc829a9a90e68353f31b61ec6c5873b598b67b085f0a7fb8be40fd1f890e57de85dfdd1bee5543146cc1a3f3
-Size (PadWalker-2.2.tar.gz) = 16158 bytes
+BLAKE2s (PadWalker-2.5.tar.gz) = 72894f7869c4dbc45297b35871a0fe348b016a5d37082fa254e1107e7f50c758
+SHA512 (PadWalker-2.5.tar.gz) = b0ed680be4a06e5f621b09e57fa02a6516ceca89dca6922bd134f0433f699584a535c0b1155ee54c1a8d857fb989a944dec5013ccb84c41447cac47e12593b90
+Size (PadWalker-2.5.tar.gz) = 16342 bytes

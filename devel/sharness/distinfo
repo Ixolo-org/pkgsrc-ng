@@ -1,0 +1,6 @@
+$NetBSD: distinfo,v 1.2 2024/04/30 16:21:29 schmonz Exp $
+
+BLAKE2s (sharness-v1.2.1.tar.gz) = b9417d5bff2e83f4aefb80c7a3f7010209abaef83b32e29de80048424b2ae663
+SHA512 (sharness-v1.2.1.tar.gz) = 78bfb74b119e7c39f6ab959c4ee0c8fb0aae8a956723ab5880a355a0c1ece10a442541c96ee1e103c3541b39fcd17b71786a96bbffa1af2339083e1586bfa8a8
+Size (sharness-v1.2.1.tar.gz) = 42909 bytes
+SHA1 (patch-Makefile) = a17c1e8d71f5c8084a7cd62e4a352360c4848a55

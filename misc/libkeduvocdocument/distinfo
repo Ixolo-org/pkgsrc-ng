@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.11 2026/09/06 11:03:02 markd Exp $
+
+BLAKE2s (libkeduvocdocument-26.08.0.tar.xz) = 4a9276c0bafe632ecbaa0fb633f8bbab6d5c23b59ce2625102b71a6f70420519
+SHA512 (libkeduvocdocument-26.08.0.tar.xz) = b430fcff5f536cc68c0b20f5df5b9cb64053113b5cd0dfd485694489c68e18a84ab67f1b6aa0e45c4a0819db771fd89d2538fc201cbad1b6ae4f836bbceb9960
+Size (libkeduvocdocument-26.08.0.tar.xz) = 222456 bytes

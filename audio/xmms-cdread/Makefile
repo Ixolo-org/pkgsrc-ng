@@ -1,18 +1,14 @@
-# $NetBSD: Makefile,v 1.10 2016/04/20 12:10:34 nros Exp $
-#
+# $NetBSD: Makefile,v 1.13 2025/04/21 16:21:41 wiz Exp $
 
 DISTNAME=		xmms-cdread-0.14a
 PKGREVISION=		4
 CATEGORIES=		audio
-MASTER_SITES=		ftp://mud.stack.nl/pub/OuterSpace/willem/
+#MASTER_SITES=		ftp://mud.stack.nl/pub/OuterSpace/willem/
 
 MAINTAINER=		cheusov@NetBSD.org
-HOMEPAGE=		ftp://mud.stack.nl/pub/OuterSpace/willem/
+#HOMEPAGE=		ftp://mud.stack.nl/pub/OuterSpace/willem/
 COMMENT=		XMMS input plugin that reads audio data from CDs
 LICENSE=		gnu-gpl-v2
-
-# no cdrom access code
-NOT_FOR_PLATFORM=	Interix-*-*
 
 # The BSD cdrom access code ostensibly for FreeBSD requires:
 #   - CDIOREADTOCENTRY ioctl, which NetBSD and OpenBSD don't have

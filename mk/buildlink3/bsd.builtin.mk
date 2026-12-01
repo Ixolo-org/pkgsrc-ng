@@ -1,4 +1,4 @@
-# $NetBSD: bsd.builtin.mk,v 1.13 2013/11/23 09:06:09 obache Exp $
+# $NetBSD: bsd.builtin.mk,v 1.16 2023/05/20 16:15:42 rillig Exp $
 #
 # Copyright (c) 2004-2005 The NetBSD Foundation, Inc.
 # All rights reserved.
@@ -14,13 +14,6 @@
 # 2. Redistributions in binary form must reproduce the above copyright
 #    notice, this list of conditions and the following disclaimer in the
 #    documentation and/or other materials provided with the distribution.
-# 3. All advertising materials mentioning features or use of this software
-#    must display the following acknowledgement:
-#        This product includes software developed by the NetBSD
-#        Foundation, Inc. and its contributors.
-# 4. Neither the name of The NetBSD Foundation nor the names of its
-#    contributors may be used to endorse or promote products derived
-#    from this software without specific prior written permission.
 #
 # THIS SOFTWARE IS PROVIDED BY THE NETBSD FOUNDATION, INC. AND CONTRIBUTORS
 # ``AS IS'' AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED
@@ -123,7 +116,7 @@
 .include "../../mk/bsd.fast.prefs.mk"
 
 .for _pkg_ in ${BUILTIN_PKG}
-#
+
 # Define PREFER.<pkg> to be either "pkgsrc" or "native" depending on whether
 # to prefer the pkgsrc or native version of a particular package.  Its value
 # is determined by a number of variables described below.
@@ -148,6 +141,8 @@
 #	per-platform default that takes precedence over "yes" in PREFER_* but is
 #	overridden by a more specific package name match.
 #
+# Keywords: native pkgsrc built-in builtin in-tree
+
 _BLTN_PREFER.${_pkg_}=	pkgsrc
 .  if !empty(PREFER_NATIVE:M[yY][eE][sS])
 _BLTN_PREFER.${_pkg_}=	native
@@ -173,3 +168,4 @@ _BUILTIN_PKGS+=	${_pkg_}
 .include "../../mk/buildlink3/find-libs.mk"
 .include "../../mk/buildlink3/find-headers.mk"
 .include "../../mk/buildlink3/find-files.mk"
+.include "../../mk/buildlink3/find-pkgconfig-files.mk"

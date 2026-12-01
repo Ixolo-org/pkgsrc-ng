@@ -1,22 +1,32 @@
-# $NetBSD: Makefile,v 1.3 2016/06/08 17:43:39 wiz Exp $
+# $NetBSD: Makefile,v 1.21 2026/01/06 11:18:17 wiz Exp $
 
-DISTNAME=	numpydoc-0.5
+DISTNAME=	numpydoc-1.10.0
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
-PKGREVISION=	1
-CATEGORIES=	math python
+CATEGORIES=	textproc python
 MASTER_SITES=	${MASTER_SITE_PYPI:=n/numpydoc/}
 
 MAINTAINER=	jihbed.research@gmail.com
-HOMEPAGE=	https://pypi.python.org/pypi/numpydoc
+HOMEPAGE=	https://github.com/numpy/numpydoc
 COMMENT=	Sphinx extension to support docstrings in Numpy format
 LICENSE=	modified-bsd
 
-DEPENDS+=	${PYPKGPREFIX}-sphinx>=1.0.8:../../textproc/py-sphinx
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+DEPENDS+=	${PYPKGPREFIX}-sphinx>=6:../../textproc/py-sphinx
+TEST_DEPENDS+=	${PYPKGPREFIX}-matplotlib-[0-9]*:../../graphics/py-matplotlib
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-cov-[0-9]*:../../devel/py-test-cov
 
 USE_LANGUAGES=	# none
 
-post-extract:
-	chmod -R a+rX ${WRKSRC}
+PYTHON_VERSIONS_INCOMPATIBLE=	310 311 # py-sphinx
 
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/pyversion.mk"
+.if ${PYTHON_VERSION} < 311
+DEPENDS+=	${PYPKGPREFIX}-tomli>=1.1.0:../../textproc/py-tomli
+.endif
+
+post-install:
+	cd ${DESTDIR}${PREFIX}/bin && \
+	${MV} numpydoc numpydoc-${PYVERSSUFFIX} || ${TRUE}
+
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

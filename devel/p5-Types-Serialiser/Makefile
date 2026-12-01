@@ -1,16 +1,16 @@
-# $NetBSD: Makefile,v 1.6 2016/06/08 19:23:44 wiz Exp $
+# $NetBSD: Makefile,v 1.19 2026/07/16 19:03:42 wiz Exp $
 
-DISTNAME=	Types-Serialiser-1.0
+DISTNAME=	Types-Serialiser-1.01
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	3
+PKGREVISION=	6
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/M/ML/MLEHMANN/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Types-Serialiser/
+HOMEPAGE=	https://metacpan.org/release/Types-Serialiser
 COMMENT=	Simple data types for common serialisation formats
 
-BUILD_DEPENDS+=	p5-common-sense-[0-9]*:../../devel/p5-common-sense
+DEPENDS+=	p5-common-sense-[0-9]*:../../devel/p5-common-sense
 
 LICENSE=		${PERL5_LICENSE}
 USE_LANGUAGES=		# empty

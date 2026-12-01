@@ -1,15 +1,12 @@
-# $NetBSD: Makefile,v 1.22 2016/09/15 14:19:08 gdt Exp $
-#
+# $NetBSD: Makefile,v 1.38 2026/09/02 19:02:41 wiz Exp $
 
-DISTNAME=	guile-cairo-1.4.1
-PKGREVISION=	1
+DISTNAME=	guile-cairo-1.11.2
+PKGREVISION=	3
 CATEGORIES=	graphics
-MASTER_SITES=	http://download.gna.org/guile-cairo/
-# guile-cario has moved to savannah and is at 1.9.1, but that is
-# a prerlease and hence not packaged.
+MASTER_SITES=	https://download.savannah.gnu.org/releases/guile-cairo/
 
 MAINTAINER=	gdt@NetBSD.org
-HOMEPAGE=	http://www.nongnu.org/guile-cairo/
+HOMEPAGE=	https://www.nongnu.org/guile-cairo/
 COMMENT=	Guile wrapper for cairo
 
 LICENSE=	gnu-lgpl-v3

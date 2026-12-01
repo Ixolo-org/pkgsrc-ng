@@ -1,7 +1,6 @@
-$NetBSD: distinfo,v 1.1 2016/05/21 19:21:10 youri Exp $
+$NetBSD: distinfo,v 1.17 2023/05/10 23:05:16 gutteridge Exp $
 
-SHA1 (pluma-1.14.0.tar.xz) = e521a50260b46af94adf43078dc430c0f590a24a
-RMD160 (pluma-1.14.0.tar.xz) = f80ccf67c6b090b2a74b40786aa0d3ae13ad1a3d
-SHA512 (pluma-1.14.0.tar.xz) = b18d1209db0b244bd875a402a5331882f55614270cd88c49d217179a4a1b0bf72cbf09b0d46eecf7b4ab6fb18a016bb3cffbc1c7874e16df6518bb97066ab8fb
-Size (pluma-1.14.0.tar.xz) = 3457640 bytes
-SHA1 (patch-tests_document-saver.c) = b83527c83e0bdd91d81e8df780c3d8e13b19b9e5
+BLAKE2s (pluma-1.26.1.tar.xz) = 566ee5040b054cf6abc45bd4385c6b464f8dae8fb72903529a8bbb59812a7624
+SHA512 (pluma-1.26.1.tar.xz) = bc4f621736d93df07fc2dc434a25c5a5acaf0d2c958eac43bd0061d4b664cae9b9eac1fffc47afa1509fd64b3c93a77ca62737428b034ca25997ebee432d5eb3
+Size (pluma-1.26.1.tar.xz) = 3824664 bytes
+SHA1 (patch-configure) = c2f4aef21c7b23bafeb0c6d3f751e7d21e0a618e

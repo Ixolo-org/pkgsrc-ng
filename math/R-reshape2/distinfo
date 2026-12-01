@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2026/06/09 23:13:07 mef Exp $
+
+BLAKE2s (R/reshape2_1.4.5.tar.gz) = c61cbf9a5d2e8cf33745147e3a2eabec2fcc714efb27b5cb55cd94604051e91f
+SHA512 (R/reshape2_1.4.5.tar.gz) = 85cb69aabfa71d264eae0f40b52c18f3d5cbe171a2314dbcfac8824aa91c6295f80af5ae3449ce974b31258fb89be60629624f42e35b883f7ce4c3ebbffdc7fc
+Size (R/reshape2_1.4.5.tar.gz) = 38080 bytes

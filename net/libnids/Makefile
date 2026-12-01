@@ -1,12 +1,13 @@
-# $NetBSD: Makefile,v 1.34 2013/10/06 08:25:37 obache Exp $
+# $NetBSD: Makefile,v 1.41 2026/09/02 19:03:59 wiz Exp $
 #
 
 DISTNAME=	libnids-1.24
+PKGREVISION=	4
 CATEGORIES=	net security
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=libnids/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://libnids.sourceforge.net/
+HOMEPAGE=	https://libnids.sourceforge.net/
 COMMENT=	Network monitoring library with TCP/IP reassembly
 LICENSE=	gnu-gpl-v2
 

@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.38 2016/08/03 10:23:19 adam Exp $
+# $NetBSD: Makefile,v 1.93 2026/09/02 19:04:09 wiz Exp $
 #
 
-DISTNAME=	gtklp-1.2.7
-PKGREVISION=	29
+DISTNAME=	gtklp-1.3.3
+PKGREVISION=	40
 CATEGORIES=	print
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=gtklp/}
 EXTRACT_SUFX=	.src.tar.gz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://gtklp.sourceforge.net/
+HOMEPAGE=	https://gtklp.sourceforge.net/
 COMMENT=	CUPS frontend using GTK
 
 GNU_CONFIGURE=		yes
@@ -19,5 +19,5 @@ MAKE_FLAGS+=		install_sh=${WRKSRC}/install-sh
 
 .include "../../devel/glib2/buildlink3.mk"
 .include "../../x11/gtk2/buildlink3.mk"
-.include "../../print/cups15/buildlink3.mk"
+.include "../../print/cups-base/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,16 +1,16 @@
-# $NetBSD: Makefile,v 1.65 2016/08/03 10:22:36 adam Exp $
+# $NetBSD: Makefile,v 1.106 2026/09/02 19:01:23 wiz Exp $
 #
 
 DISTNAME=	coconut-0.3.0
-PKGREVISION=	42
+PKGREVISION=	80
 CATEGORIES=	devel
 MASTER_SITES=	# ${MASTER_SITE_SOURCEFORGE:=coconut-lib/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://sourceforge.net/projects/coconut-lib/
+HOMEPAGE=	https://sourceforge.net/projects/coconut-lib/
 COMMENT=	Objective-C library for Unix-like systems
 
-BUILD_DEPENDS+=	papaya>=0.1.7:../../devel/papaya
+TOOL_DEPENDS+=	papaya>=0.1.7:../../devel/papaya
 
 USE_TOOLS+=	pkg-config
 USE_LIBTOOL=	YES
@@ -18,7 +18,7 @@ GNU_CONFIGURE=	YES
 CPPFLAGS+=	-I${PREFIX}/include/libxml2/libxml -DGL_GLEXT_LEGACY
 MAKE_ENV+=	AM_MAKEFLAGS="am__depfiles_maybe="
 
-SUBST_CLASSES+=	g_memmove
+SUBST_CLASSES+=			g_memmove
 SUBST_MESSAGE.g_memmove=	Eliminating g_memmove.
 SUBST_STAGE.g_memmove=		pre-configure
 SUBST_FILES.g_memmove=		coconut/cmemalloc.m coconut/cstack.m \

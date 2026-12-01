@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2025/02/09 14:11:51 taca Exp $
+
+BLAKE2s (semantic_puppet-1.1.1.gem) = 975a55b73de117585a53fc07a58b59bfeca5ecb8fa768dcd197eba35de416c94
+SHA512 (semantic_puppet-1.1.1.gem) = a33614de1a1e1834fcfa2bd020fe9b73044c0df4bc95ee6fc9a3217a1a60133437e62776542dc702fb540432ac295f1dd3c029333a49b794d24d4207bded1d65
+Size (semantic_puppet-1.1.1.gem) = 32768 bytes

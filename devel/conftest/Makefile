@@ -1,0 +1,21 @@
+# $NetBSD: Makefile,v 1.85.2.2 2026/11/11 20:31:55 maya Exp $
+
+DISTNAME=	conftest-0.70.1
+PKGREVISION=	2
+CATEGORIES=	devel
+MASTER_SITES=	${MASTER_SITE_GITHUB:=open-policy-agent/}
+GITHUB_TAG=	v${PKGVERSION_NOREV}
+
+MAINTAINER=	leot@NetBSD.org
+HOMEPAGE=	https://www.conftest.dev/
+COMMENT=	Tests structured configuration data via OPA Rego query language
+LICENSE=	apache-2.0
+
+GOFLAGS+=		-ldflags ' \
+			-X github.com/open-policy-agent/conftest/internal/commands.version=${GITHUB_TAG}'
+GO_BUILD_PATTERN+=	.
+
+.include "go-modules.mk"
+
+.include "../../lang/go/go-module.mk"
+.include "../../mk/bsd.pkg.mk"

@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.57 2016/07/09 11:48:12 rillig Exp $
+# $NetBSD: Makefile,v 1.66 2026/08/04 20:28:45 wiz Exp $
 
-DISTNAME=	iozone3_430
+DISTNAME=	iozone3_493
 PKGNAME=	${DISTNAME:S/3_/-3./}
 PKGREVISION=	1
 CATEGORIES=	benchmarks
 MASTER_SITES=	http://www.iozone.org/src/current/
-EXTRACT_SUFX=	.tar
+EXTRACT_SUFX=	.tgz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	http://www.iozone.org/
@@ -13,11 +13,10 @@ COMMENT=	Benchmark for file read and write speed
 # No derivative works
 LICENSE=	iozone-license
 
-NOT_FOR_PLATFORM=	Interix-*-* # has only 32-bit off_t
-
 WRKSRC=			${WRKDIR}/${DISTNAME}/src/current
 MAKE_FILE=		makefile
-USE_TOOLS+=		tee perl
+USE_TOOLS+=		gmake perl tee
+MAKE_JOBS_SAFE=		no
 
 CPPFLAGS.SunOS+=	-Dsolaris
 
@@ -35,8 +34,6 @@ BUILD_TARGET=		Solaris
 BUILD_TARGET=		macosx
 .elif (${OPSYS} == "IRIX")
 BUILD_TARGET=		${OPSYS}${ABI:M64}
-.elif (${OPSYS} == "BSDOS")
-BUILD_TARGET=		bsdi
 .elif (${OPSYS} == "AIX")
 BUILD_TARGET=		${OPSYS}
 .else
@@ -45,17 +42,12 @@ BUILD_TARGET=		generic
 .endif
 
 REPLACE_PERL=		iozone_visualizer.pl report.pl
-SUBST_CLASSES+=		crlf
-SUBST_MESSAGE.crlf=	Stripping EOL CR in ${REPLACE_PERL}
-SUBST_STAGE.crlf=	post-extract
-SUBST_FILES.crlf=	${REPLACE_PERL}
-SUBST_FILTER_CMD.crlf=	${TR} -d '\r'
 
 EGDIR=			share/examples/IOzone
 DOCDIR=			share/doc/IOzone
 INSTALLATION_DIRS=	bin ${PKGMANDIR}/man1 ${EGDIR} ${DOCDIR}
 
-.include "options.mk"
+#.include "options.mk"
 
 IOZONE_TEST_ARGS=		-Ea
 .if !empty(PKG_OPTIONS:Mthreads)
@@ -83,11 +75,17 @@ do-install:
 .endfor
 
 benchmark:
-	cd ${WRKSRC}; ./iozone ${IOZONE_TEST_ARGS} | ${TEE} iozone.out
+	cd ${WRKSRC} && ./iozone ${IOZONE_TEST_ARGS} | ${TEE} iozone.out
 
 results:
 	${MKDIR} /tmp/benches/`domainname`
 	${CP} ${WRKSRC}/iozone.out /tmp/benches/`domainname`/iozone.`uname`-`uname -m`-`uname -r`.`hostname`
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../mk/pthread.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

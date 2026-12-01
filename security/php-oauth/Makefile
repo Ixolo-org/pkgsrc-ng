@@ -1,14 +1,15 @@
-# $NetBSD: Makefile,v 1.7 2016/05/07 10:09:07 joerg Exp $
+# $NetBSD: Makefile,v 1.49 2026/05/14 16:42:02 ryoon Exp $
 
 MODNAME=		oauth
-PECL_VERSION=		2.0.1
+PECL_VERSION=		2.0.10
 CATEGORIES+=		security
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
 COMMENT=		PHP oauth consumer extension
+PKGREVISION=		3
 LICENSE=		modified-bsd
 
-PHP_VERSIONS_ACCEPTED=	70
+PHP_VERSIONS_INCOMPATIBLE=	56
 
 USE_LANGUAGES=		c c++
 

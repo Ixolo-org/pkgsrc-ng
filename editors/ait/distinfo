@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2026/05/08 14:45:39 ktnb Exp $
+
+BLAKE2s (ait-1.15.tar.gz) = 6f91ec9d306df2b4711be669fb16b268a8b4f2e1ea6f761871bba9f0a03821a5
+SHA512 (ait-1.15.tar.gz) = 223884ff51ed77144aba33ae79c09890c9250077a704ec81046d5ed6f59a3e1e12603fae45796753b78587dafb2c99a8ebfcadf2efaf0a2dae85a83abbb15532
+Size (ait-1.15.tar.gz) = 156695 bytes

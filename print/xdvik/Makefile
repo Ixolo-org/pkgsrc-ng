@@ -1,44 +1,35 @@
-# $NetBSD: Makefile,v 1.21 2016/06/16 04:06:20 markd Exp $
+# $NetBSD: Makefile,v 1.41 2026/04/03 03:43:54 markd Exp $
 
-DISTNAME=	texlive-20160523-source
-PKGNAME=	xdvik-22.87.03
+.include "../../print/texlive/Makefile.common"
+
+PKGNAME=	xdvik-22.87.06
+PKGREVISION=	6
 CATEGORIES=	print
-MASTER_SITES=	ftp://tug.org/historic/systems/texlive/2016/
-EXTRACT_SUFX=	.tar.xz
 
-MAINTAINER=	minskim@NetBSD.org
-HOMEPAGE=	http://xdvi.sourceforge.net/
+HOMEPAGE=	https://xdvi.sourceforge.net/
 COMMENT=	Previewer for DVI files
+LICENSE=	x11
 
-CONFLICTS+=	teTeX-bin<3.0nb25
-BUILD_DEPENDS+=	tex-texconfig-[0-9]*:../../print/tex-texconfig
-BUILD_DEPENDS+=	tex-xdvi-[0-9]*:../../print/tex-xdvi
+TOOL_DEPENDS+=	tex-texlive-scripts-[0-9]*:../../print/tex-texlive-scripts
+TOOL_DEPENDS+=	tex-xdvi-[0-9]*:../../print/tex-xdvi
 DEPENDS+=	dvipsk-[0-9]*:../../print/dvipsk
 DEPENDS+=	kpathsea>=6.2.1:../../print/kpathsea
 
-EXTRACT_ELEMENTS=	${DISTNAME}/build-aux \
-			${DISTNAME}/texk/xdvik
+EXTRACT_ELEMENTS+=	${DISTNAME}/texk/xdvik
 
 USE_TOOLS+=	gs:run
 
-MAKE_JOBS_SAFE=	no
-
-GNU_CONFIGURE=	yes
-USE_LIBTOOL=	yes
-USE_TOOLS+=	pkg-config
 WRKSRC=		${WRKDIR}/${DISTNAME}/texk/xdvik
 
-CONFIG_GUESS_OVERRIDE+=	${WRKDIR}/${DISTNAME}/build-aux/config.guess
-CONFIG_SUB_OVERRIDE+=	${WRKDIR}/${DISTNAME}/build-aux/config.sub
-
+GNU_CONFIGURE_STRICT=	no # texk/xdvik/squeeze/configure
 CONFIGURE_ARGS+=	--with-system-freetype2
 CONFIGURE_ARGS+=	--with-system-kpathsea
-CONFIGURE_ARGS+=	--with-system-zlib \
-		--with-zlib-includes=${BUILDLINK_PREFIX.zlib}/include \
-		--with-zlib-libdir=${BUILDLINK_PREFIX.zlib}/lib
+CONFIGURE_ARGS+=	--with-system-zlib
+CONFIGURE_ARGS+=	--with-zlib-includes=${BUILDLINK_PREFIX.zlib}/include
+CONFIGURE_ARGS+=	--with-zlib-libdir=${BUILDLINK_PREFIX.zlib}/lib
 CONFIGURE_ARGS+=	--with-xdvi-x-toolkit=xaw
-CONFIGURE_ARGS+=	--with-default-dvips-path=${LOCALBASE}/bin/dvips
-CONFIGURE_ARGS+=	--with-default-ps2pdf-path=${LOCALBASE}/bin/ps2pdf
+CONFIGURE_ARGS+=	--with-default-dvips-path=${PREFIX}/bin/dvips
+CONFIGURE_ARGS+=	--with-default-ps2pdf-path=${PREFIX}/bin/ps2pdf
 
 PKG_SYSCONFSUBDIR=	texmf
 
@@ -61,25 +52,28 @@ XDVI_PAPERSIZE=	us
 XDVI_PAPERSIZE=	a4
 .endif
 
-.include "../../converters/libiconv/buildlink3.mk"
-.include "../../devel/zlib/buildlink3.mk"
-.include "../../graphics/freetype2/buildlink3.mk"
-.include "../../print/kpathsea/buildlink3.mk"
-.include "../../print/kpathsea/texmf.mk"
-.include "../../x11/libXi/buildlink3.mk"
-.include "../../x11/libXpm/buildlink3.mk"
-.include "../../mk/xaw.buildlink3.mk"
-
 post-build:
+	# delete local XDvi
 	${RM} ${WRKSRC}/texmf/XDvi
-	${MKDIR} -p ${WRKSRC}/texmf/xdvi
-	${CP} ${LOCALBASE}/share/texmf-dist/xdvi/XDvi ${WRKSRC}/texmf/xdvi
-	env TEXMFCONFIG=${LOCALBASE}/share/texmf \
-		TFC_TEXMFCONFIG=${WRKSRC}/texmf \
-		${LOCALBASE}/bin/texconfig xdvi paper ${XDVI_PAPERSIZE}
+	${MKDIR} ${WRKSRC}/texmf/xdvi
+	# cp XDvi from tex-xdvi
+	${CP} ${PREFIX}/share/texmf-dist/xdvi/XDvi ${WRKSRC}/texmf/xdvi
+	# set the pagesize
+#	${SETENV} TEXMFCONFIG=${PREFIX}/share/texmf \
+#		TFC_TEXMFCONFIG=${WRKSRC}/texmf \
+#		${PREFIX}/bin/texconfig xdvi paper ${XDVI_PAPERSIZE}
 
 post-install:
 	${INSTALL_DATA} ${WRKSRC}/texmf/xdvi/XDvi \
 		${DESTDIR}${PREFIX}/share/examples/xdvik
 
+.include "../../converters/libiconv/buildlink3.mk"
+.include "../../devel/zlib/buildlink3.mk"
+.include "../../graphics/freetype2/buildlink3.mk"
+.include "../../print/kpathsea/buildlink3.mk"
+.include "../../print/kpathsea/texmf.mk"
+.include "../../sysutils/desktop-file-utils/desktopdb.mk"
+.include "../../x11/libXi/buildlink3.mk"
+.include "../../x11/libXpm/buildlink3.mk"
+.include "../../mk/xaw.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

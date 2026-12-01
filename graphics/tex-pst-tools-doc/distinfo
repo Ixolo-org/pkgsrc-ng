@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2016/04/23 22:32:02 markd Exp $
+$NetBSD: distinfo,v 1.8 2022/04/10 06:30:44 markd Exp $
 
-SHA1 (tex-pst-tools-34067/pst-tools.doc.tar.xz) = 248f3b262d3884150cbd7bad6ce26a2930c73626
-RMD160 (tex-pst-tools-34067/pst-tools.doc.tar.xz) = 2c672e4b38fec4bd031ef06127ae5e656160e2d6
-SHA512 (tex-pst-tools-34067/pst-tools.doc.tar.xz) = 18945877b898ce9a4b6a6a158aa0c1bb526719e033bb627cf28bcfea62f6bc06a7c737a0150563af37e9a31eb2e3b9fbf4fd6dceab31edf9a2a69ff64ae44bed
-Size (tex-pst-tools-34067/pst-tools.doc.tar.xz) = 51516 bytes
+BLAKE2s (pst-tools.doc.r60621.tar.xz) = dab00c8f22bd11f969a48f5b2bcb688c6f615ce81fbf543c4a65b4a07e20939d
+SHA512 (pst-tools.doc.r60621.tar.xz) = f61816b6be166d85ae238cf5651e2e1960a5303b3bd3c643e4fdbcc779b5e59f49ffbe53bd6e2830b2bc28289baad3b089eb01ccbd7bee4eb9805728cda4309c
+Size (pst-tools.doc.r60621.tar.xz) = 106384 bytes

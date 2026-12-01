@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 01:56:10 agc Exp $
+$NetBSD: distinfo,v 1.5 2021/10/26 10:09:15 nia Exp $
 
-SHA1 (mysql-connector-net-6.3.5-noinstall.zip) = 1ea85a2664d99e679fe2985705ae07d5ae6a94a1
-RMD160 (mysql-connector-net-6.3.5-noinstall.zip) = 93930e42425dab050c078dc7523d54bfb2bdc4ee
-SHA512 (mysql-connector-net-6.3.5-noinstall.zip) = 4787698c4edece1315dca7314472867e9c74aebb07e099d98e076f3084004b1356e201d78ba68d4400a369b94b989d33b0327be7ca2b25e9be7912d16df3b9cd
-Size (mysql-connector-net-6.3.5-noinstall.zip) = 3348636 bytes
+BLAKE2s (mysql-connector-net-8.0.19-noinstall.zip) = e1815e2bd762810d576231cad1278c125d9d3185ba0d5457846ee9989ea4dcee
+SHA512 (mysql-connector-net-8.0.19-noinstall.zip) = 300a39340bdac691ded29488f240365ce235a7e130c81a5e4088910e93e7285a9941ad764ab84c8469fff8a792724760280479a093af1a772dc0c8bd08a72cd2
+Size (mysql-connector-net-8.0.19-noinstall.zip) = 3546205 bytes

@@ -1,22 +1,24 @@
-# $NetBSD: Makefile,v 1.4 2015/09/14 13:46:25 manu Exp $
-#
+# $NetBSD: Makefile,v 1.11 2022/02/03 08:03:58 wiz Exp $
 
+DISTNAME=	check_dotpid-0.7
 PKGNAME=	nagios-plugin-dotpid-${DISTNAME:C/.*-//}
-DISTNAME=	check_dotpid-0.4
 CATEGORIES=	net
 MASTER_SITES=	http://ftp.espci.fr/pub/nagios-local/
 EXTRACT_SUFX=	.tgz
 
 MAINTAINER=	manu@NetBSD.org
-HOMEPAGE=	http://ftp.espci.fr/pub/nagios-local/
+HOMEPAGE=	https://ftp.espci.fr/pub/nagios-local/
 COMMENT=	/var/run/*.pid monitoring plugin for Nagios
 LICENSE=	modified-bsd
 
-INSTALLATION_DIRS+= libexec/nagios
+INSTALLATION_DIRS+=	libexec/nagios
 
-SPECIAL_PERMS+= ${PREFIX}/libexec/nagios/check_dotpid \
+BUILD_DEFS+=		NAGIOS_GROUP
+PKG_GROUPS_VARS=	NAGIOS_GROUP
+PKG_GROUPS=		${NAGIOS_GROUP}
+
+SPECIAL_PERMS+=	${PREFIX}/libexec/nagios/check_dotpid \
 		${REAL_ROOT_USER} ${NAGIOS_GROUP} 4551
-BUILD_DEFS+=	${NAGIOS_GROUP}
 
 do-install:
 	${INSTALL_PROGRAM} ${WRKSRC}/check_dotpid \

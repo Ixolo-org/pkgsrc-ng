@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.25 2016/06/08 19:23:51 wiz Exp $
+# $NetBSD: Makefile,v 1.36 2026/07/16 19:03:52 wiz Exp $
 
 DISTNAME=		Font-AFM-1.20
 PKGNAME=		p5-${DISTNAME}
-PKGREVISION=		8
+PKGREVISION=		18
 CATEGORIES=		fonts perl5
 MASTER_SITES=		${MASTER_SITE_PERL_CPAN:=Font/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://search.cpan.org/dist/Font-AFM/
+HOMEPAGE=		https://metacpan.org/release/Font-AFM
 COMMENT=		Perl5 modules for parsing PostScript font metrics files
 
 USE_LANGUAGES=		# empty

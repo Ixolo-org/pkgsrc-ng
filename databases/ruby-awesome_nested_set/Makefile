@@ -1,17 +1,17 @@
-# $NetBSD: Makefile,v 1.3 2014/07/16 08:37:20 rodent Exp $
+# $NetBSD: Makefile,v 1.23 2026/01/13 14:50:59 taca Exp $
 
-DISTNAME=	awesome_nested_set-2.1.6
-PKGNAME=	${RUBY_PKGPREFIX}-${DISTNAME}
-CATEGORIES=	databases ruby
+DISTNAME=	awesome_nested_set-3.9.0
+CATEGORIES=	databases
 
-MAINTAINER=	rodent@NetBSD.org
-HOMEPAGE=	http://github.com/collectiveidea/awesome_nested_set
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://github.com/collectiveidea/awesome_nested_set
 COMMENT=	Awesome nested set implementation for Active Record
 LICENSE=	mit
 
-DEPENDS+=	${RUBY_PKGPREFIX}-activerecord>=3.0.0:../../databases/ruby-activerecord32
+DEPENDS+=	${RUBY_ACTIVERECORD_DEPENDS}
 
-USE_LANGUAGES=	# none
+USE_LANGUAGES=		# none
+RUBY_RAILS_ACCEPTED=	# empty
 
 .include "../../lang/ruby/gem.mk"
 .include "../../mk/bsd.pkg.mk"

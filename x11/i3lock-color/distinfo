@@ -1,0 +1,6 @@
+$NetBSD: distinfo,v 1.2 2024/03/19 19:42:53 nikita Exp $
+
+BLAKE2s (i3lock-color-2.13.c.5.tar.gz) = 6c636e172ab026f5a3ce0594c23ba001897ae18908d6d401a3d73e66f91cad9a
+SHA512 (i3lock-color-2.13.c.5.tar.gz) = db52b8800a63a9fc85ffb644b140488588427d717b075a3f0d318486cb0177858ed7a2f148bb904e56539bbf679b0fd40eaf0df895b1f578498dfb70219eb9b8
+Size (i3lock-color-2.13.c.5.tar.gz) = 485084 bytes
+SHA1 (patch-jpg.c) = 2da0ba7d6ac2080991a47dad91e9813133f76a8f

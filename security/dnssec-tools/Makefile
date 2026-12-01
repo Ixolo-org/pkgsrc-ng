@@ -1,17 +1,22 @@
-# $NetBSD: Makefile,v 1.27 2016/07/09 06:38:54 wiz Exp $
+# $NetBSD: Makefile,v 1.44 2026/08/04 20:29:14 wiz Exp $
 
-DISTNAME=	dnssec-tools-2.1
-PKGREVISION=	3
+DISTNAME=	dnssec-tools-2.2.3
+PKGREVISION=	7
 CATEGORIES=	security
-MASTER_SITES=	http://www.dnssec-tools.org/download/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=DNSSEC-Tools/}
+GITHUB_PROJECT=	DNSSEC-Tools
+GITHUB_TAG=	${DISTNAME}
 
-MAINTAINER=	pettai@NetBSD.org
-HOMEPAGE=	http://www.dnssec-tools.org/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://www.dnssec-tools.org/
 COMMENT=	Toolkit to ease the deployment of DNSSEC related technologies
 LICENSE=	modified-bsd
 
+WRKSRC=		${WRKDIR}/${GITHUB_PROJECT}-${DISTNAME}/dnssec-tools
+
 DEPENDS+=	p5-Net-DNS-SEC-[0-9]*:../../security/p5-Net-DNS-SEC
 DEPENDS+=	p5-Text-Diff-[0-9]*:../../textproc/p5-Text-Diff
+DEPENDS+=	p5-XML-Simple-[0-9]*:../../textproc/p5-XML-Simple
 
 CONFLICTS=	gethost-[0-9]*
 
@@ -34,7 +39,7 @@ PERL5_PACKLIST+=	auto/Net/DNS/SEC/Tools/conf/.packlist
 PERL5_PACKLIST+=	auto/convertar/.packlist
 PERL5_PACKLIST+=	auto/dnssec-tools/.packlist
 
-GNU_CONFIGURE=	yes
+GNU_CONFIGURE=		yes
 CONFIGURE_ARGS+=	--with-nsec3
 CONFIGURE_ARGS+=	--with-resolv-conf=${PKG_SYSCONFDIR}/dnssec-tools/resolv.conf
 CONFIGURE_ARGS+=	--with-root-hints=${PKG_SYSCONFDIR}/dnssec-tools/root.hints
@@ -51,6 +56,12 @@ CONF_FILES+=	${EGDIR}/resolv.conf ${PKG_SYSCONFDIR}/resolv.conf
 CONF_FILES+=	${EGDIR}/root.hints ${PKG_SYSCONFDIR}/root.hints
 
 INSTALLATION_DIRS=	${EGDIR}
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "options.mk"
 

@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.10 2015/04/25 14:20:38 tnn Exp $
+# $NetBSD: Makefile,v 1.31 2026/09/02 19:01:41 wiz Exp $
 
 DISTNAME=	pangox-compat-0.0.2
-PKGREVISION=	1
+PKGREVISION=	20
 CATEGORIES=	devel fonts
 MASTER_SITES=	${MASTER_SITE_GNOME:=sources/pangox-compat/${PKGVERSION_NOREV:R}/}
 EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.pango.org/
+HOMEPAGE=	https://www.pango.org/
 COMMENT=	Backwards compatibility library for pango X support
 LICENSE=	gnu-lgpl-v2
 
@@ -15,6 +15,16 @@ USE_LIBTOOL=		yes
 USE_LANGUAGES=		c c++
 USE_TOOLS+=		gmake pkg-config
 GNU_CONFIGURE=		yes
+
+.include "../../mk/compiler.mk"
+
+# workaround for older-style programming (GCC >= 14)
+.if ${PKGSRC_COMPILER:Mgcc}
+CFLAGS+=	-Wno-error=deprecated-declarations
+CFLAGS+=	-Wno-error=implicit-function-declaration
+CFLAGS+=	-Wno-error=int-conversion
+CFLAGS+=	-Wno-error=incompatible-pointer-types
+.endif
 
 PKGCONFIG_OVERRIDE=	pangox.pc.in
 

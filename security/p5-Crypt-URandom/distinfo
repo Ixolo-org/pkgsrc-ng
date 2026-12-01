@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.3 2015/11/04 01:17:56 agc Exp $
+$NetBSD: distinfo,v 1.14 2026/02/22 07:30:20 wiz Exp $
 
-SHA1 (Crypt-URandom-0.36.tar.gz) = 35bdb66de66f83d71a8497d6190c64550e6ec025
-RMD160 (Crypt-URandom-0.36.tar.gz) = 8f0eb1384361013f4998e605a3a1907544c67794
-SHA512 (Crypt-URandom-0.36.tar.gz) = 59e6773d808f34f242f2520ed236faeed804d623fbcf4f1b8e7b39ed215ff1cde9f76ce4a9f5f260dfac42b036229a56cdb49a7f6856d5e943ed4d50e3392adc
-Size (Crypt-URandom-0.36.tar.gz) = 6099 bytes
+BLAKE2s (Crypt-URandom-0.55.tar.gz) = d5216618c510c4b24fa26f6feee533077a59b1a717faf6407028b126ccb056f0
+SHA512 (Crypt-URandom-0.55.tar.gz) = 84c050078668842eeb377181fdfa3c0170919e2c39b18c4d02bbd4ac638f3ff35f98981afe13d0b2a3cf6f844934a030b1da1121272bc8c15f9db8bd2450bdb7
+Size (Crypt-URandom-0.55.tar.gz) = 24023 bytes

@@ -1,14 +1,15 @@
-#	$NetBSD: bsd.pkg.use.mk,v 1.62 2016/06/19 20:03:09 wiz Exp $
+#	$NetBSD: bsd.pkg.use.mk,v 1.76 2024/10/11 12:18:07 jperkin Exp $
 #
 # Turn USE_* macros into proper depedency logic.  Included near the top of
 # bsd.pkg.mk, after bsd.prefs.mk.
-#
+
 # Package-settable variables:
 #
 # USE_BSD_MAKEFILE
 #	Should be set to "yes" whenever a package uses a BSD-style
 #	Makefile. These Makefiles typically end with a line including
 #	<bsd.prog.mk>.
+# Keywords: bsd make bsd.prog.mk
 
 # USE_IMAKE
 #	When set to "yes", means that the package uses imake as the
@@ -21,11 +22,16 @@
 
 .if defined(USE_BSD_MAKEFILE)
 MAKE_ENV+=		${BSD_MAKE_ENV} INSTALL=${TOOLS_INSTALL:Q}
+.  if !defined(TOOLS_PLATFORM.ctfconvert) && !defined(TOOLS_PLATFORM.ctfmerge)
+MAKE_ENV+=		NOCTF=yes
+.  endif
 .  if defined(HAVE_LLVM)
 MAKE_ENV+=		HAVE_LLVM=${HAVE_LLVM:Q}
+MAKE_ENV+=		NOCLANGERROR=1
 .  endif
 .  if defined(HAVE_GCC)
 MAKE_ENV+=		HAVE_GCC=${HAVE_GCC:Q}
+MAKE_ENV+=		NOGCCERROR=1
 .  endif
 .endif
 
@@ -48,6 +54,7 @@ PLIST_SUBST+=		IMAKE_MANNEWSUFFIX=${IMAKE_MANNEWSUFFIX:Q}
 
 .if defined(USE_IMAKE)
 MAKE_FLAGS+=		CC=${CC:Q} CXX=${CXX:Q}
+MAKE_FLAGS+=		LOCAL_LDFLAGS=${LDFLAGS:Q}
 .endif
 
 PREFIX=			${LOCALBASE}
@@ -59,7 +66,6 @@ PREFIX=			${LOCALBASE}
 ### PKG_USE_KERBEROS
 
 .if defined(PKG_USE_KERBEROS)
-CRYPTO?=		uses Kerberos encryption code
 BUILD_DEFS+=		KERBEROS
 .endif
 
@@ -76,30 +82,40 @@ BUILD_DEFS+=		KERBEROS
 PKG_FAIL_REASON+=	"Cross-compiling Fortran with libtool NYI."
 .  endif
 
-PKG_LIBTOOL?=		${LOCALBASE}/bin/libtool-fortran
-PKG_SHLIBTOOL?=		${LOCALBASE}/bin/shlibtool-fortran
+PKG_LIBTOOL?=		${TOOLBASE}/bin/libtool-fortran
+PKG_SHLIBTOOL?=		${TOOLBASE}/bin/shlibtool-fortran
 
 .  if defined(USE_LIBTOOL)
-BUILD_DEPENDS+=		libtool-fortran>=${_OPSYS_LIBTOOL_REQD:U${LIBTOOL_REQD}}:../../devel/libtool-fortran
+# XXX This really needs cross-libtool-fortran like cross-libtool-base.
+TOOL_DEPENDS+=		libtool-fortran>=${_OPSYS_LIBTOOL_REQD:U${LIBTOOL_REQD}}:../../devel/libtool-fortran
 .  endif
 .else
 .  if !empty(USE_CROSS_COMPILE:M[yY][eE][sS])
-PKG_LIBTOOL?=		${CROSSBASE}/bin/libtool
-PKG_SHLIBTOOL?=		${CROSSBASE}/bin/shlibtool
+PKG_LIBTOOL?=		${TOOLBASE}/cross-${TARGET_MACHINE_PLATFORM:U${MACHINE_PLATFORM}}/bin/libtool
+PKG_SHLIBTOOL?=		${TOOLBASE}/cross-${TARGET_MACHINE_PLATFORM:U${MACHINE_PLATFORM}}/bin/shlibtool
 .  else
-PKG_LIBTOOL?=		${LOCALBASE}/bin/libtool
-PKG_SHLIBTOOL?=		${LOCALBASE}/bin/shlibtool
+PKG_LIBTOOL?=		${TOOLBASE}/bin/libtool
+PKG_SHLIBTOOL?=		${TOOLBASE}/bin/shlibtool
 .  endif
 .endif
 LIBTOOL?=		${WRAPPER_BINDIR}/libtool
 SHLIBTOOL?=		${WRAPPER_BINDIR}/shlibtool
 .if defined(USE_LIBTOOL)
-LIBTOOL_REQD?=		2.2.6bnb3
+LIBTOOL_REQD?=		2.4.2nb9
 .if !empty(USE_CROSS_COMPILE:M[yY][eE][sS])
-TOOL_DEPENDS+=		cross-libtool-base-${MACHINE_ARCH}>=${_OPSYS_LIBTOOL_REQD:U${LIBTOOL_REQD}}:../../cross/libtool-base
+TOOL_DEPENDS+=		cross-libtool-base-${MACHINE_PLATFORM}>=${_OPSYS_LIBTOOL_REQD:U${LIBTOOL_REQD}}:../../cross/cross-libtool-base
 .else
 TOOL_DEPENDS+=		libtool-base>=${_OPSYS_LIBTOOL_REQD:U${LIBTOOL_REQD}}:../../devel/libtool-base
 .endif
 CONFIGURE_ENV+=		LIBTOOL="${LIBTOOL} ${LIBTOOL_FLAGS}"
 MAKE_ENV+=		LIBTOOL="${LIBTOOL} ${LIBTOOL_FLAGS}"
+.endif
+
+# PKGSRC_USE_MKTOOLS.  Cyclic dependencies prevent us from using mktools
+# when building cwrappers, so use the shell tools in that instance.
+.if !empty(TOOLS_PLATFORM.mktool)
+PKG_MKSYMLINKS?=	${TOOLS_PLATFORM.mktool} symlinks
+.elif ${_PKGSRC_USE_MKTOOLS} == "yes" && empty(PKGPATH:Mpkgtools/cwrappers)
+TOOL_DEPENDS+=		mktools-[0-9]*:../../pkgtools/mktools
+PKG_MKSYMLINKS?=	${TOOLBASE}/libexec/mktools/mk-buildlink-symlinks
 .endif

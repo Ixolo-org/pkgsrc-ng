@@ -1,34 +1,29 @@
-# $NetBSD: Makefile,v 1.30 2016/06/06 11:34:46 wiz Exp $
+# $NetBSD: Makefile,v 1.62 2026/06/22 19:27:18 wiz Exp $
 
-DISTNAME=		xkeyboard-config-2.18
+DISTNAME=		xkeyboard-config-2.48
 CATEGORIES=		x11
 MASTER_SITES=		${MASTER_SITE_XORG:=data/${PKGBASE}/}
-EXTRACT_SUFX=		.tar.bz2
+EXTRACT_SUFX=		.tar.xz
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.freedesktop.org/wiki/Software/XKeyboardConfig
+HOMEPAGE=		https://www.freedesktop.org/wiki/Software/XKeyboardConfig
 COMMENT=		X Keyboard Configuration Database
 
-BUILD_DEPENDS+=		xkbcomp-[0-9]*:../../x11/xkbcomp
+TOOL_DEPENDS+=		xkbcomp-[0-9]*:../../x11/xkbcomp
+# generated man page is rather useless
+#TOOL_DEPENDS+=		libxslt-[0-9]*:../../textproc/libxslt
 
 CONFLICTS+=		xkbdata-[0-9]*
 
-MAKE_JOBS_SAFE=		no
-
-GNU_CONFIGURE=		yes
-USE_LIBTOOL=		yes
-USE_TOOLS+=		gmake intltool msgfmt pkg-config
+USE_TOOLS+=		msgfmt perl pkg-config
 PKGCONFIG_OVERRIDE+=	xkeyboard-config.pc.in
+PYTHON_FOR_BUILD_ONLY=	tool
 
 BUILD_DEFS+=		VARBASE
 BUILD_DEFS+=		XKBCOMPDIR
 
-CONFIGURE_ARGS+=	--with-xkb-rules-symlink=xfree86,xorg
-CONFIGURE_ARGS+=	--with-xkb-base=${XKBBASE:Q}
-CONFIGURE_ARGS+=	--datadir=${PREFIX}/share
-CONFIGURE_ARGS+=	--without-xsltproc
-###
-REPLACE_SH=		rules/merge.sh
+MESON_ARGS+=		-Dxorg-rules-symlinks=true
+
 ###
 ### Keymaps, rules, etc. are installed here.
 ###
@@ -54,9 +49,9 @@ OWN_DIRS+=		${XKBCOMPDIR}
 
 BUILDLINK_DEPMETHOD.gettext=	build	# for the configure only
 .include "../../devel/gettext-lib/buildlink3.mk"
-
 BUILDLINK_API_DEPENDS.libX11+=	libX11>=1.4.3
 .include "../../x11/libX11/buildlink3.mk"
-BUILDLINK_API_DEPENDS.xproto+=	xproto>=7.0.20
-.include "../../x11/xproto/buildlink3.mk"
+.include "../../x11/xorgproto/buildlink3.mk"
+.include "../../lang/python/tool.mk"
+.include "../../devel/meson/build.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2016/07/15 07:33:54 wiz Exp $
+$NetBSD: distinfo,v 1.12 2026/09/02 10:27:19 adam Exp $
 
-SHA1 (patsy-0.4.1.zip) = f0beea2ecec0d68fccd25e6512ba4359764302b3
-RMD160 (patsy-0.4.1.zip) = 07edb13617442aca434b414a3cf1ed0af2bc1bb9
-SHA512 (patsy-0.4.1.zip) = 24cf2e6f9a33e6dd795a839eb2b2ac9e0d45cd9c3d5250de17722914ac29436d0518388d0696b75d73236eda3c7819dc4fa24d6d9bc37d5ae035dde2af4510c3
-Size (patsy-0.4.1.zip) = 425390 bytes
+BLAKE2s (patsy-1.0.3.tar.gz) = e6bf4f023636c49a8aa313dd025c2c4d67486831e8900584e2cd20468ab2ff64
+SHA512 (patsy-1.0.3.tar.gz) = e07e4aa27a6e78a2a0248e7d7834fd400fbea459ffe48120e639ccf0b924fd36daba349b914539ffba10de800ae3489408e104b002d229d2e3634fb0bd906ca9
+Size (patsy-1.0.3.tar.gz) = 399992 bytes

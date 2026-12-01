@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.3 2026/02/17 10:51:52 markd Exp $
+
+BLAKE2s (context-handlecsv.r76721.tar.xz) = c4ab229b12814216395f596b7564698911b1059ccb8210e6be4c3ba42d76b4e8
+SHA512 (context-handlecsv.r76721.tar.xz) = cb761c8c0b2201be37c4612483047732a249ead5f3c86720ec88a696e48f42e1b003ca3490275f26df6b2f4d08d2a3dab17b818f0c5a98945b06a3ed70b18c9f
+Size (context-handlecsv.r76721.tar.xz) = 13564 bytes

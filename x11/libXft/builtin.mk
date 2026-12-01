@@ -1,4 +1,4 @@
-# $NetBSD: builtin.mk,v 1.2 2013/06/07 17:43:40 dholland Exp $
+# $NetBSD: builtin.mk,v 1.7 2024/01/13 20:07:34 riastradh Exp $
 
 BUILTIN_PKG:=	libXft
 
@@ -18,29 +18,29 @@ IS_BUILTIN.libXft=	yes
 IS_BUILTIN.libXft=	no
 .  endif
 .endif
-MAKEVARS+=	IS_BUILTIN.libXft
+MAKEVARS+=		IS_BUILTIN.libXft
 
 ###
 ### If there is a built-in implementation, then set BUILTIN_PKG.<pkg> to
 ### a package name to represent the built-in package.
 ###
 .if !defined(BUILTIN_PKG.libXft) && \
-    !empty(IS_BUILTIN.libXft:M[yY][eE][sS]) && \
+    ${IS_BUILTIN.libXft:tl} == yes && \
     empty(H_XFT2:M__nonexistent__)
 #
 # Extract the version number from the header file, but if it's not
 # there, then pretend it's from version 2.0.
 #
-BUILTIN_VERSION.libXft!=							\
+BUILTIN_VERSION.libXft!=						\
 	${AWK} 'BEGIN { M = 2; m = ".0"; r = "" }			\
 		/\#define[ 	]*XFT_MAJOR/ { M = $$3 }		\
 		/\#define[ 	]*XFT_MINOR/ { m = "."$$3 }		\
 		/\#define[ 	]*XFT_REVISION/ { r = "."$$3 }		\
 		END { printf "%s%s%s\n", M, m, r }'			\
-		${H_XFT2}
+		${_CROSS_DESTDIR:U:Q}${H_XFT2:Q}
 BUILTIN_PKG.libXft=	libXft-${BUILTIN_VERSION.libXft}
 .endif
-MAKEVARS+=	BUILTIN_PKG.libXft
+MAKEVARS+=		BUILTIN_PKG.libXft
 
 ###
 ### Determine whether we should use the built-in implementation if it
@@ -53,10 +53,10 @@ USE_BUILTIN.libXft=	no
 .  else
 USE_BUILTIN.libXft=	${IS_BUILTIN.libXft}
 .    if defined(BUILTIN_PKG.libXft) && \
-        !empty(IS_BUILTIN.libXft:M[yY][eE][sS])
+        ${IS_BUILTIN.libXft:tl} == yes
 USE_BUILTIN.libXft=	yes
 .      for _dep_ in ${BUILDLINK_API_DEPENDS.libXft}
-.        if !empty(USE_BUILTIN.libXft:M[yY][eE][sS])
+.        if ${USE_BUILTIN.libXft:tl} == yes
 USE_BUILTIN.libXft!=							\
 	if ${PKG_ADMIN} pmatch ${_dep_:Q} ${BUILTIN_PKG.libXft:Q}; then	\
 		${ECHO} yes;						\
@@ -68,7 +68,7 @@ USE_BUILTIN.libXft!=							\
 .    endif
 .  endif  # PREFER.libXft
 .endif
-MAKEVARS+=	USE_BUILTIN.libXft
+MAKEVARS+=		USE_BUILTIN.libXft
 
 ###
 ### The section below only applies if we are not including this file
@@ -78,9 +78,9 @@ MAKEVARS+=	USE_BUILTIN.libXft
 .include "../../mk/x11.builtin.mk"
 
 CHECK_BUILTIN.libXft?=	no
-.if !empty(CHECK_BUILTIN.libXft:M[nN][oO])
+.if ${CHECK_BUILTIN.libXft:tl} == no
 
-.  if !empty(USE_BUILTIN.libXft:M[nN][oO])
+.  if ${USE_BUILTIN.libXft:tl} == no
 BUILDLINK_API_DEPENDS.libXft+=	libXft>=2.1.10
 .  endif
 

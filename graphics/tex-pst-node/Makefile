@@ -1,11 +1,12 @@
-# $NetBSD: Makefile,v 1.4 2016/06/16 04:00:46 markd Exp $
+# $NetBSD: Makefile,v 1.12 2025/05/08 09:18:23 markd Exp $
 
 DISTNAME=	pst-node
-PKGNAME=	tex-${DISTNAME}-1.36
-TEXLIVE_REV=	40743
+PKGNAME=	tex-${DISTNAME}-1.45
+TEXLIVE_REV=	71773
 
 MAINTAINER=	minskim@NetBSD.org
-COMMENT=	Nodes and node connections in pstricks
+HOMEPAGE=	https://ctan.org/pkg/pst-node
+COMMENT=	Nodes and node connections in PSTricks
 LICENSE=	lppl-1.3c
 
 DEPENDS+=	tex-pstricks-[0-9]*:../../graphics/tex-pstricks

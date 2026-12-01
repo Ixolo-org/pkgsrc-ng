@@ -1,7 +1,7 @@
-# $NetBSD: Makefile,v 1.39 2015/07/04 16:18:37 joerg Exp $
+# $NetBSD: Makefile,v 1.45 2026/08/04 20:29:08 wiz Exp $
 
 DISTNAME=		xldlas-0.85
-PKGREVISION=		9
+PKGREVISION=		14
 CATEGORIES=		math
 MASTER_SITES=		${MASTER_SITE_SUNSITE:=science/visualization/}
 EXTRACT_SUFX=		-source.tgz
@@ -18,6 +18,12 @@ do-install:
 	${INSTALL_MAN} ${WRKSRC}/xldlas.1 ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1
 	${INSTALL_DATA_DIR} ${DESTDIR}${PREFIX}/share/xldlas
 	${CP} -R ${WRKSRC}/help ${DESTDIR}${PREFIX}/share/xldlas
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../mk/jpeg.buildlink3.mk"
 .include "../../x11/libXpm/buildlink3.mk"

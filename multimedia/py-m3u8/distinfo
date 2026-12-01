@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2016/09/15 14:26:12 joerg Exp $
+$NetBSD: distinfo,v 1.38 2024/08/08 05:20:32 adam Exp $
 
-SHA1 (m3u8-0.2.10.tar.gz) = bd59bcf3584ae1157d05f9acaa16b84c68604f66
-RMD160 (m3u8-0.2.10.tar.gz) = ff79c6201f5a435f10ea9c088ed044edd3048a48
-SHA512 (m3u8-0.2.10.tar.gz) = e5ed4026c62e4a992df6a0e36c2e625a323b92af35cabd8e711b5dca6d2053d14be8ddea3e0b91a1a6fe70841736bd5b77358c0269347e5d1e3778c476107f7d
-Size (m3u8-0.2.10.tar.gz) = 11910 bytes
+BLAKE2s (m3u8-6.0.0.tar.gz) = 8480c65cf0346947d2d13e8feb81f9a624eb3fd691aa83dce9684ca3f9bf483f
+SHA512 (m3u8-6.0.0.tar.gz) = a27cadfe357f2eff4b35e74237731964122acbfd87e55d2bb81805e6905839bd7a9219b0a8c1eeaf05dd9ecffee8eb70fb96a7af5b7872aa7327ad1e54d0e35c
+Size (m3u8-6.0.0.tar.gz) = 42720 bytes

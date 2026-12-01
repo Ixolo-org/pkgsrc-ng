@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2024/09/10 20:02:28 schmonz Exp $
+
+BLAKE2s (bincimap-2.0.16.tgz) = 653a262ed193c31f0a135e9013694b27312fdce61f7bfb01ecdeef7026655f95
+SHA512 (bincimap-2.0.16.tgz) = 061b6dcd074490ca2bcb5a0fe2ca0b1a55e2794701e02f68f2b001a576e10077554fd9cf499440f30681f98ec5d4a1b869d099a974f4515f157512464e1ef5b3
+Size (bincimap-2.0.16.tgz) = 148286 bytes

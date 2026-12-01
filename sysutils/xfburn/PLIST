@@ -1,4 +1,4 @@
-@comment $NetBSD: PLIST,v 1.1 2016/03/04 11:11:39 youri Exp $
+@comment $NetBSD: PLIST,v 1.4 2023/03/05 01:49:58 gutteridge Exp $
 bin/xfburn
 man/man1/xfburn.1
 share/Thunar/sendto/thunar-sendto-xfburn.desktop
@@ -49,13 +49,13 @@ share/icons/hicolor/scalable/stock/media/stock_xfburn-new-data-composition.svg
 share/icons/hicolor/scalable/stock/media/stock_xfburn.svg
 share/locale/ar/LC_MESSAGES/xfburn.mo
 share/locale/ast/LC_MESSAGES/xfburn.mo
+share/locale/be/LC_MESSAGES/xfburn.mo
 share/locale/bg/LC_MESSAGES/xfburn.mo
 share/locale/ca/LC_MESSAGES/xfburn.mo
 share/locale/cs/LC_MESSAGES/xfburn.mo
 share/locale/da/LC_MESSAGES/xfburn.mo
 share/locale/de/LC_MESSAGES/xfburn.mo
 share/locale/el/LC_MESSAGES/xfburn.mo
-share/locale/en/LC_MESSAGES/xfburn.mo
 share/locale/en_AU/LC_MESSAGES/xfburn.mo
 share/locale/en_GB/LC_MESSAGES/xfburn.mo
 share/locale/es/LC_MESSAGES/xfburn.mo
@@ -67,7 +67,10 @@ share/locale/gl/LC_MESSAGES/xfburn.mo
 share/locale/he/LC_MESSAGES/xfburn.mo
 share/locale/hr/LC_MESSAGES/xfburn.mo
 share/locale/hu/LC_MESSAGES/xfburn.mo
+share/locale/hy_AM/LC_MESSAGES/xfburn.mo
+share/locale/hye/LC_MESSAGES/xfburn.mo
 share/locale/id/LC_MESSAGES/xfburn.mo
+share/locale/ie/LC_MESSAGES/xfburn.mo
 share/locale/is/LC_MESSAGES/xfburn.mo
 share/locale/it/LC_MESSAGES/xfburn.mo
 share/locale/ja/LC_MESSAGES/xfburn.mo
@@ -87,6 +90,7 @@ share/locale/pt_BR/LC_MESSAGES/xfburn.mo
 share/locale/ru/LC_MESSAGES/xfburn.mo
 share/locale/si/LC_MESSAGES/xfburn.mo
 share/locale/sk/LC_MESSAGES/xfburn.mo
+share/locale/sl/LC_MESSAGES/xfburn.mo
 share/locale/sq/LC_MESSAGES/xfburn.mo
 share/locale/sr/LC_MESSAGES/xfburn.mo
 share/locale/sv/LC_MESSAGES/xfburn.mo
@@ -100,5 +104,7 @@ share/locale/ur_PK/LC_MESSAGES/xfburn.mo
 share/locale/vi/LC_MESSAGES/xfburn.mo
 share/locale/zh_CN/LC_MESSAGES/xfburn.mo
 share/locale/zh_TW/LC_MESSAGES/xfburn.mo
+share/metainfo/org.xfce.xfburn.appdata.xml
+share/xfburn/xfburn-popup-menus.ui
 share/xfburn/xfburn-toolbars.ui
 share/xfburn/xfburn.ui

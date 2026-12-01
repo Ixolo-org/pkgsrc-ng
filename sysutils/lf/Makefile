@@ -1,19 +1,30 @@
-# $NetBSD: Makefile,v 1.3 2016/09/10 19:47:21 bsiegert Exp $
-#
+# $NetBSD: Makefile,v 1.100.2.2 2026/11/11 20:32:18 maya Exp $
 
-DISTNAME=		lf-20160819
-PKGREVISION=		1
+DISTNAME=		lf-34
+PKGREVISION=		22
 CATEGORIES=		sysutils
 MASTER_SITES=		${MASTER_SITE_GITHUB:=gokcehan/}
-GITHUB_TAG=		a6d92f4
+GITHUB_TAG=		r${PKGVERSION_NOREV}
 
-HOMEPAGE=		https://${GO_SRCPATH}
+MAINTAINER=		pkgsrc-users@NetBSD.org
+HOMEPAGE=		https://github.com/gokcehan/lf
 COMMENT=		Terminal file manager
 LICENSE=		2-clause-bsd
 
-GO_SRCPATH=		github.com/gokcehan/lf
-GO_DIST_BASE=		${GITHUB_PROJECT}-${GITHUB_TAG}*
+INSTALLATION_DIRS+=	${PKGMANDIR}/man1 share/applications share/examples/lf
+INSTALLATION_DIRS+=	share/bash-completion/completions
+INSTALLATION_DIRS+=	share/fish/vendor_completions.d
+INSTALLATION_DIRS+=	share/zsh/site-functions
 
-.include "../../devel/go-termbox/buildlink3.mk"
-.include "../../lang/go/go-package.mk"
+post-install:
+	${INSTALL_DATA} ${WRKSRC}/lf.1 ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1
+	${INSTALL_DATA} ${WRKSRC}/lf.desktop ${DESTDIR}${PREFIX}/share/applications
+	${INSTALL_DATA} ${WRKSRC}/etc/* ${DESTDIR}${PREFIX}/share/examples/lf
+	${MV} ${DESTDIR}${PREFIX}/share/examples/lf/lf.bash ${DESTDIR}${PREFIX}/share/bash-completion/completions/lf
+	${MV} ${DESTDIR}${PREFIX}/share/examples/lf/lf.fish ${DESTDIR}${PREFIX}/share/fish/vendor_completions.d/lf.fish
+	${MV} ${DESTDIR}${PREFIX}/share/examples/lf/lf.zsh ${DESTDIR}${PREFIX}/share/zsh/site-functions/_lf
+
+.include "go-modules.mk"
+
+.include "../../lang/go/go-module.mk"
 .include "../../mk/bsd.pkg.mk"

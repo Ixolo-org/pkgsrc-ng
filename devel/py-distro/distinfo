@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.8 2023/12/31 21:22:57 wiz Exp $
+
+BLAKE2s (distro-1.9.0.tar.gz) = 44b1a60e2c3b7ae5c160f0a69b51f4438c09d1c69e3d9e9cea0d357e67b4eee5
+SHA512 (distro-1.9.0.tar.gz) = dc66cb7e968e7a651c7a84681e2a0539d196073f71cf0ae1e49c5a6cd6deec345523259a8810ffdc7b6e9763a536eb388a2886ba2bbd1cb62165b57fbefb82ae
+Size (distro-1.9.0.tar.gz) = 60722 bytes

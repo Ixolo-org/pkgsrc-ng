@@ -1,31 +1,52 @@
-# $NetBSD: Makefile,v 1.36 2015/04/25 14:20:43 tnn Exp $
+# $NetBSD: Makefile,v 1.66 2026/09/02 19:01:52 wiz Exp $
 
-DISTNAME=	BasiliskII_src_01052006
-PKGNAME=	BasiliskII-1.0.20060501
-PKGREVISION=	4
+DISTNAME=	BasiliskII-20190405
+PKGREVISION=	20
 CATEGORIES=	emulators
-MASTER_SITES=	http://gwenole.beauchesne.info/projects/basilisk2/files/
-EXTRACT_SUFX=	.tar.bz2
+MASTER_SITES=	${MASTER_SITE_GITHUB:=cebix/}
+GITHUB_PROJECT=	macemu
+GITHUB_TAG=	01052ca89d22882c870b84c5498cd0ee9a843b6b
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://gwenole.beauchesne.info/projects/basilisk2/
+HOMEPAGE=	https://basilisk.cebix.net/
 COMMENT=	Open Source 68k Macintosh emulator
+LICENSE=	gnu-gpl-v2
 
-WRKSRC=			${WRKDIR}/BasiliskII-1.0
-USE_LANGUAGES=		c c++
-USE_TOOLS+=		gmake
+WRKSRC=		${WRKDIR}/${GITHUB_PROJECT}-${GITHUB_TAG}/BasiliskII
+CONFIGURE_DIRS=	src/Unix
+BUILD_DIRS=	src/Unix
+
+USE_LANGUAGES=	c c++
+USE_TOOLS+=	aclocal autoheader autoconf automake autoreconf
+USE_TOOLS+=	msgfmt msgmerge xgettext
+USE_TOOLS+=	pkg-config gmake
+
+# Reported upstream in https://github.com/cebix/macemu/pull/198
+CHECK_PORTABILITY_SKIP+=	src/Unix/Darwin/testlmem.sh
+
 GNU_CONFIGURE=		yes
-CONFIGURE_DIRS=		src/Unix
 CONFIGURE_ARGS+=	--disable-fbdev-dga
+CONFIGURE_ARGS+=	--disable-xf86-dga
+CONFIGURE_ARGS+=	--disable-xf86-vidmode
+
 CONFIGURE_ARGS+=	--enable-addressing=banks
 CONFIGURE_ARGS+=	--without-mon
-BUILD_DIRS=		${CONFIGURE_DIRS}
+CONFIGURE_ARGS+=	--without-esd
+
+.include "../../mk/bsd.prefs.mk"
+
+.if ${OPSYS} != "Darwin"
+post-extract:
+	${RM} ${WRKSRC}/src/Unix/semaphore.h
+.endif
 
 .include "options.mk"
 
-CXXFLAGS+=-g -O0
-
 INSTALLATION_DIRS=	share/doc/BasiliskII
+
+pre-configure:
+	cd ${WRKSRC}/src/Unix && autoreconf -I m4
+	${MKDIR} ${WRKSRC}/src/Unix/obj
 
 post-install:
 	${INSTALL_DATA} ${WRKSRC}/README ${DESTDIR}${PREFIX}/share/doc/BasiliskII/

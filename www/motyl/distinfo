@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2022/07/28 22:16:16 fcambus Exp $
+
+BLAKE2s (motyl-1.0.3.tar.gz) = 443a6f825551a1b13df845c7149d6b0eca609ac7c30cf90c685795ec017b8870
+SHA512 (motyl-1.0.3.tar.gz) = b388f468cbcbd02a89ff2582daf0099ee5fcd7c70c6d067a3bdb8e6914549e62c97754b309e22a9900aefc5d1f1b39fe5dc7c602ac7edb073804fb18f0e1251c
+Size (motyl-1.0.3.tar.gz) = 4626 bytes

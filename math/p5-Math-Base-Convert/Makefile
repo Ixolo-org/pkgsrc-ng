@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.3 2016/06/08 19:24:01 wiz Exp $
+# $NetBSD: Makefile,v 1.15 2026/07/16 19:04:11 wiz Exp $
 
-DISTNAME=	Math-Base-Convert-0.11
+DISTNAME=	Math-Base-Convert-0.13
 PKGNAME=	p5-${DISTNAME}
 PKGREVISION=	1
 CATEGORIES=	math perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Math/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Math-Base-Convert/
+HOMEPAGE=	https://metacpan.org/release/Math-Base-Convert
 COMMENT=	Very fast base to base conversion
 LICENSE=	${PERL5_LICENSE}
 

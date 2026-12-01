@@ -1,9 +1,17 @@
-@comment $NetBSD: PLIST,v 1.2 2009/06/14 18:06:15 joerg Exp $
+@comment $NetBSD: PLIST,v 1.4 2022/04/24 12:02:13 tnn Exp $
+bin/multidump
+bin/multiplay
 bin/rtpdump
 bin/rtpplay
 bin/rtpsend
 bin/rtptrans
-share/doc/html/rtptools/ChangeLog.html
-share/doc/html/rtptools/rtptools.html
+man/man1/multidump.1
+man/man1/multiplay.1
+man/man1/rtpdump.1
+man/man1/rtpplay.1
+man/man1/rtpsend.1
+man/man1/rtptrans.1
+share/doc/rtptools/ChangeLog.html
+share/doc/rtptools/rtptools.html
 share/examples/rtptools/multidump
 share/examples/rtptools/multiplay

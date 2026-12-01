@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2025/02/02 03:29:51 pho Exp $
+
+BLAKE2s (yesod-form-1.7.9.tar.gz) = 89b734660fd713a6fa67e89ec2365a37b2e78daffae61e594a23507e164ba6b8
+SHA512 (yesod-form-1.7.9.tar.gz) = 7aecd4d38b3f3297c6c0c9390b99e50e2bf6838b90e51be81e4e041c9a3aac1794cfd62065b9ced2e58e1e3e57435b22bebc88d64d144356069e2cab7eb24ea7
+Size (yesod-form-1.7.9.tar.gz) = 37803 bytes

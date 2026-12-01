@@ -1,13 +1,14 @@
-# $NetBSD: Makefile,v 1.38 2016/04/11 19:01:52 ryoon Exp $
+# $NetBSD: Makefile,v 1.65 2026/06/24 22:14:49 wiz Exp $
 
 DISTNAME=	ImageViewer-0.6.3
-PKGREVISION=	16
+PKGREVISION=	40
 CATEGORIES=	graphics gnustep
-MASTER_SITES=	http://www.nice.ch/~phip/
+#MASTER_SITES=	https://nice.ch/~phip/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.nice.ch/~phip/softcorner.html
+#HOMEPAGE=	https://nice.ch/~phip/softcorner.html
 COMMENT=	GNUstep image display application
+LICENSE=	gnu-gpl-v2
 
 USE_LANGUAGES=	objc
 

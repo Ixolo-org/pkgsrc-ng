@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2023/04/02 11:19:29 markd Exp $
+
+BLAKE2s (jieeetran.r65642.tar.xz) = 2c24b432ba3e214ce520dbe5a33c0c444299875f4e0f05a275bce2be510c9c76
+SHA512 (jieeetran.r65642.tar.xz) = 79433835a06c0fe268d90ad11bfe6a9956e49284cb2ea2255c4577883f2087c0c6b823121a563cb76f666ce74265a056f0e0b470dd2542a104894adb0242d083
+Size (jieeetran.r65642.tar.xz) = 17708 bytes

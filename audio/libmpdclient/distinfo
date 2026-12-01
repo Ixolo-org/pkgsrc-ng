@@ -1,7 +1,5 @@
-$NetBSD: distinfo,v 1.8 2015/11/03 01:12:37 agc Exp $
+$NetBSD: distinfo,v 1.18 2022/04/24 13:49:07 nia Exp $
 
-SHA1 (libmpdclient-2.10.tar.xz) = 32e090b70fa91978734830c67527e8e2fca70225
-RMD160 (libmpdclient-2.10.tar.xz) = 2b84c606fe5fc7faaf3fd62cb53eca7245663723
-SHA512 (libmpdclient-2.10.tar.xz) = f54fc3501643ece4eee2f63ddbf5f3d676f3843be0859f482d70cc142b6d9dfbdebd511ccc52a9c058a644e3b80c93a680e1de19f6f3ebfc46cb197f0ddddb5b
-Size (libmpdclient-2.10.tar.xz) = 261792 bytes
-SHA1 (patch-src_resolver.c) = 6540fc5ff1c3efb39bd58154ed45033574d21a6a
+BLAKE2s (libmpdclient-2.20.tar.xz) = 459f89e26a507aa81ee739aa6a688218e8be1177e7752af8e4d5ca793d9c49c4
+SHA512 (libmpdclient-2.20.tar.xz) = 3271c8eae017402976dbfabc51c7cb8d39912c8a3fd6cd075adc978d490f2eb850d86ccec9f7bccbda48c9d6ca1cda89918ac7c76b21f7f63ca1a276b67e94b6
+Size (libmpdclient-2.20.tar.xz) = 71552 bytes

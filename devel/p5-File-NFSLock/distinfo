@@ -1,6 +1,6 @@
-$NetBSD: distinfo,v 1.4 2015/11/03 03:28:16 agc Exp $
+$NetBSD: distinfo,v 1.8 2021/10/26 10:16:36 nia Exp $
 
-SHA1 (File-NFSLock-1.27.tar.gz) = 8a91392ce493dbe348f1acaae2ae87e9878fc14d
-RMD160 (File-NFSLock-1.27.tar.gz) = 8492cb314ccb893463906637118ac275163dd8c2
-SHA512 (File-NFSLock-1.27.tar.gz) = 06e6fe786691e3d07ed13761e4272906e2a170bfdcee15b185a6cd4cf78dfb1e40ad12c0a9733d7b071348c815e862f49865fe47bcf03ac8b8bda4a7316e5b0c
-Size (File-NFSLock-1.27.tar.gz) = 21518 bytes
+BLAKE2s (File-NFSLock-1.29.tar.gz) = a51ad8e03933d29db0e0289f04188bb9e7736b84c1a6cd565ae97371be84d4dd
+SHA512 (File-NFSLock-1.29.tar.gz) = 23ca8d6bff0b988eb7369a89c0ac2eb9fca4cc8472b996a93cd71241e76017c5a9db34e648038ec223cf0a3c843af26fc92740890e69e4db371c747c90835cc2
+Size (File-NFSLock-1.29.tar.gz) = 21743 bytes
+SHA1 (patch-File-NFSLock.spec.PL) = 11e9e2b8222442d5c8d5dd1efd195a288c7664fd

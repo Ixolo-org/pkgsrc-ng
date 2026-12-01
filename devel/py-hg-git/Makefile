@@ -1,25 +1,23 @@
-# $NetBSD: Makefile,v 1.6 2016/09/09 06:24:19 wiz Exp $
+# $NetBSD: Makefile,v 1.27 2025/04/12 11:18:38 adam Exp $
 
-DISTNAME=	0.8.5
-PKGNAME=	${PYPKGPREFIX}-hg-git-${DISTNAME}
+DISTNAME=	hg-git-1.1.4
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
+PKGREVISION=	1
 CATEGORIES=	devel scm
-MASTER_SITES=	https://bitbucket.org/durin42/hg-git/get/
+MASTER_SITES=	https://foss.heptapod.net/mercurial/hg-git/-/archive/${PKGVERSION_NOREV}/
 EXTRACT_SUFX=	.tar.bz2
 
-MAINTAINER=	joerg@NetBSD.org
-HOMEPAGE=	http://hg-git.github.io/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://hg-git.github.io/
 COMMENT=	Push to and pull from a Git server repository using Mercurial
 LICENSE=	gnu-gpl-v2
 
-DEPENDS+=	${PYPKGPREFIX}-dulwich>=0.9.7:../../devel/py-dulwich
-
-DIST_SUBDIR=	hg-git
-WRKSRC=		${WRKDIR}/durin42-hg-git-53d514c9c7e6
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools_scm-[0-9]*:../../devel/py-setuptools_scm
+DEPENDS+=	${PYPKGPREFIX}-dulwich>=0.20.11:../../devel/py-dulwich
+DEPENDS+=	${PYPKGPREFIX}-mercurial>=6.1:../../devel/py-mercurial
 
 USE_LANGUAGES=	# none
 
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # as of 0.8.3
-EGG_NAME=	hg_git-${DISTNAME}
-
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

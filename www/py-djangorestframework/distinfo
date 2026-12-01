@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 02:47:27 agc Exp $
+$NetBSD: distinfo,v 1.35 2026/09/08 05:10:06 adam Exp $
 
-SHA1 (djangorestframework-0.2.3.tar.gz) = 8e17862423ac1a0051bb3aa16fe556af593bfdd4
-RMD160 (djangorestframework-0.2.3.tar.gz) = 2cfb1de51759a8318cf425d9ef3c02f6f4bf9866
-SHA512 (djangorestframework-0.2.3.tar.gz) = 01475e9b00908e407a4186bfb10dbf5660d44eb743ca79e90bc8c922425f2d0b4cb0dd19fef29b4e4caac35d1660d0d4931724d2936cd7e7e6190f0309ac3efb
-Size (djangorestframework-0.2.3.tar.gz) = 75301 bytes
+BLAKE2s (djangorestframework-3.18.1.tar.gz) = 45979157676c9efceb3a798d539b6fbae6513dde0b150c1f9433f47cdfcb5b8f
+SHA512 (djangorestframework-3.18.1.tar.gz) = 06e3da47172428babc214b80f9dc2a66c660f820c82aebaea4a026cad6e475f44de58e8b8dff4d258f31c34f180bb6e99e88df34b77924fc17dd6c2e838b0e0c
+Size (djangorestframework-3.18.1.tar.gz) = 915653 bytes

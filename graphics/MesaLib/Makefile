@@ -1,107 +1,207 @@
-# $NetBSD: Makefile,v 1.128 2016/07/09 13:03:49 wiz Exp $
+# $NetBSD: Makefile,v 1.220 2026/04/06 10:47:10 wiz Exp $
 
-DISTNAME=	mesa-11.2.2
+DISTNAME=	mesa-21.3.9
 PKGNAME=	${DISTNAME:S/mesa/MesaLib/}
-CATEGORIES=	graphics x11
-MASTER_SITES=	ftp://ftp.freedesktop.org/pub/mesa/${PKGVERSION_NOREV}/
+PKGREVISION=	5
+CATEGORIES=	graphics
+MASTER_SITES=	https://mesa.freedesktop.org/archive/
 EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.mesa3d.org/
-COMMENT=	The Mesa 3D Graphics Library
+HOMEPAGE=	https://www.mesa3d.org/
+COMMENT=	Open source OpenGL implementation (amber branch)
 LICENSE=	mit
 
-GNU_CONFIGURE=	yes
-USE_TOOLS+=	bison pkg-config gmake flex
-USE_LANGUAGES=	c99 c++
-USE_LIBTOOL=	yes
+USE_TOOLS+=	bison flex pkg-config xgettext
+USE_LANGUAGES=	c c++03
 
-GCC_REQD+=	4.2
+USE_CXX_FEATURES+=	c++14
 
-PKGCONFIG_OVERRIDE+=	src/egl/main/egl.pc.in
-PKGCONFIG_OVERRIDE+=	src/egl/wayland/wayland-egl/wayland-egl.pc.in
-PKGCONFIG_OVERRIDE+=	src/gallium/targets/d3dadapter9/d3d.pc.in
-PKGCONFIG_OVERRIDE+=	src/gallium/targets/osmesa/osmesa.pc.in
-PKGCONFIG_OVERRIDE+=	src/gallium/targets/xa/xatracker.pc.in
-PKGCONFIG_OVERRIDE+=	src/gbm/main/gbm.pc.in
-PKGCONFIG_OVERRIDE+=	src/mapi/es1api/glesv1_cm.pc.in
-PKGCONFIG_OVERRIDE+=	src/mapi/es2api/glesv2.pc.in
-PKGCONFIG_OVERRIDE+=	src/mesa/drivers/dri/dri.pc.in
-PKGCONFIG_OVERRIDE+=	src/mesa/drivers/osmesa/osmesa.pc.in
-PKGCONFIG_OVERRIDE+=	src/mesa/gl.pc.in
+USE_FEATURES+=	strnlen
 
-CONFIGURE_ARGS+=		--enable-shared-glapi
+CFLAGS.SunOS+=		-D_POSIX_PTHREAD_SEMANTICS
+CXXFLAGS.SunOS+=	-Drestrict=__restrict__
+LDFLAGS.SunOS+=		-lsocket -lnsl
 
-# Work around a buildlink and/or libtool bug:
-# In the libtool install/relink stage, if we want to link with two static
-# archives named libglapi.la but in different directories, bad things happen.
-SUBST_CLASSES+=			wrapper-bug
-SUBST_STAGE.wrapper-bug=	pre-configure
-SUBST_MESSAGE.wrapper-bug=	Renaming glapi-shared/libglapi in Makefiles
-SUBST_FILES.wrapper-bug=	src/gbm/Makefile.in
-SUBST_FILES.wrapper-bug+=	src/glx/Makefile.in
-SUBST_FILES.wrapper-bug+=	src/mapi/Makefile.in
-SUBST_FILES.wrapper-bug+=	src/mesa/drivers/x11/Makefile.in
-SUBST_SED.wrapper-bug=		-e 's,shared-glapi/libglapi.la,shared-glapi/libglapi_tmp_rename.la,g'
-SUBST_SED.wrapper-bug+=		-e 's,libglapi.la,libglapi_impl.la,g'
-SUBST_SED.wrapper-bug+=		-e 's,libglapi_tmp_rename.la,libglapi.la,g'
+# Some of these get appended in options.mk.
+DRI_DRIVERS=		#
+GALLIUM_DRIVERS=	swrast
+VULKAN_DRIVERS=		#
+MESA_PLATFORMS=		#
 
-# Replace /etc/drirc with ${PREFIX}/etc/drirc
-SUBST_CLASSES+=			drirc
-SUBST_STAGE.drirc=		pre-configure
-SUBST_MESSAGE.drirc=		Fixing hardcoded /etc/drirc references
-SUBST_FILES.drirc+=		src/mesa/drivers/dri/common/xmlconfig.c
-SUBST_SED.drirc+=		 -e 's|/etc/|${PREFIX}/etc/|g'
-
-.include "../../mk/bsd.prefs.mk"
 .include "../../mk/compiler.mk"
+.include "features.mk"
 .include "options.mk"
 
-.if !empty(PKGSRC_COMPILER:Mclang)
-SUBST_CLASSES+=		tr1
-SUBST_STAGE.tr1=	pre-configure
-SUBST_MESSAGE.tr1=	Fixing TR1 C++ namespace
-SUBST_FILES.tr1=	src/gallium/drivers/nouveau/codegen/*.h
-SUBST_FILES.tr1+=	src/gallium/drivers/nouveau/codegen/*.cpp
-SUBST_SED.tr1=		-e 's,std::tr1::,std::,g'
-SUBST_SED.tr1+=		-e 's,include <tr1/,include <,g'
+# This is actually a workaround for lld, but
+# we currently lack a way to test linker version.
+# Fixed upstream after 23.3.
+# See https://bugs.gentoo.org/914905
+.if ${OPSYS} != "SunOS" && ${OPSYS} != "Darwin" && ${PKGSRC_COMPILER:M*clang*}
+LDFLAGS+=	-Wl,--undefined-version
 .endif
 
-PYTHON_FOR_BUILD_ONLY=	yes
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # as of 10.6.7
-BUILD_DEPENDS+=		${PYPKGPREFIX}-mako-[0-9]*:../../devel/py-mako
-CONFIGURE_ENV+=		ac_cv_prog_PYTHON2=${PYTHONBIN}
-.include "../../lang/python/tool.mk"
+PLIST_SUBST+=	GLVER="1.2.0"
+PLIST_SUBST+=	MACHINE_ARCH=${MACHINE_ARCH}
 
-# On NetBSD < 6 we need to compile with GCC from pkgsrc.
-# But GCC from pkgsrc does not add implicit -lc like base GCC does,
-# which breaks the build with -Wl,--no-undefined.
-# So we piggy back on -lpthread and inject -lc after it.
-.if !empty(MACHINE_PLATFORM:MNetBSD-[1-5].*-*)
-BUILDLINK_TRANSFORM+=   l:pthread:pthread:c l:m:m:c
+# classic DRI drivers
+PLIST_VARS+=		i830 i915 i965 r100 r200 nouveau_dri
+
+# Gallium drivers
+PLIST_VARS+=		r300 svga nouveau iris
+
+# other features
+PLIST_VARS+=		arm kms vaapi xa
+
+.if ${MESALIB_SUPPORTS_DRI} == "yes"
+BUILDLINK_API_DEPENDS.libdrm+=	libdrm>=2.4.100
+.include "../../x11/libdrm/buildlink3.mk"
+.  if ${MACHINE_ARCH} == "i386" || ${MACHINE_ARCH} == "x86_64"
+.    include "../../sysutils/libpciaccess/buildlink3.mk"
+.  endif
+MESON_ARGS+=		-Degl=true
+MESON_ARGS+=		-Dgbm=true
+.  if ${_MESALIB_ARCH_SUPPORTS_XA} == "yes"
+# XA state tracker requires at least one of the following gallium drivers:
+# nouveau, freedreno, i915, svga
+MESON_ARGS+=		-Dgallium-xa=enabled
+PLIST.xa=		yes
+.  else
+MESON_ARGS+=		-Dgallium-xa=disabled
+.  endif
+.  if ${X11_TYPE} == "native" && !exists(${X11BASE}/include/xcb/dri3.h)
+MESON_ARGS+=		-Ddri3=false
+.  endif
+PLIST.kms=		yes
+.  if ${MACHINE_ARCH:M*arm*} || \
+      ${MACHINE_CPU} == "aarch64"
+GALLIUM_DRIVERS+=	freedreno vc4 etnaviv tegra panfrost lima
+PLIST.arm=		yes
+.  endif
+.  if ${MACHINE_ARCH} == "i386" || ${MACHINE_ARCH} == "x86_64"
+GALLIUM_DRIVERS+=	svga iris
+DRI_DRIVERS+=		i915 i965
+PLIST.svga=		yes
+PLIST.i830=		yes
+PLIST.i915=		yes
+PLIST.i965=		yes
+PLIST.iris=		yes
+.  endif
+# FreeBSD lacks nouveau support (there are official binaries from Nvidia)
+.  if ${OPSYS} != "FreeBSD"
+.    if !${MACHINE_PLATFORM:MNetBSD-*-powerpc}
+# nouveau not available on this platform
+PLIST.nouveau=		yes
+PLIST.nouveau_dri=	yes
+GALLIUM_DRIVERS+=	nouveau
+DRI_DRIVERS+=		nouveau
+.    endif
+.  endif
+.  if ${MACHINE_PLATFORM:MLinux-*-x86_64}
+# qemu Linux guest driver
+# XXX test this
+#GALLIUM_DRIVERS+=	virgl
+#PLIST.virgl=		yes
+.  endif
+# theoretically cross platform PCI drivers
+.  if !${MACHINE_PLATFORM:MNetBSD-*-*arm*} && \
+      !${MACHINE_PLATFORM:MNetBSD-*-mipsel}
+DRI_DRIVERS+=		r100 r200
+GALLIUM_DRIVERS+=	r300
+PLIST.r100=		yes
+PLIST.r200=		yes
+PLIST.r300=		yes
+.  endif
+.  include "../../multimedia/libva/available.mk"
+.  if ${VAAPI_AVAILABLE} == "yes" && \
+      !(empty(GALLIUM_DRIVERS:Mr600) && empty(GALLIUM_DRIVERS:Mradeonsi) && \
+        empty(GALLIUM_DRIVERS:Mnouveau))
+MESON_ARGS+=		-Dgallium-va=enabled
+PLIST.vaapi=		yes
+BUILDLINK_API_DEPENDS.libva+=	libva>=2.13.0
+.    include "../../multimedia/libva/buildlink3.mk"
+.  else
+MESON_ARGS+=		-Dgallium-va=disabled
+.  endif
+.else
+MESON_ARGS+=		-Degl=false
+MESON_ARGS+=		-Dgbm=false
+.endif # ${MESALIB_SUPPORTS_DRI} == "yes"
+
+MESON_ARGS+=	-Dgallium-drivers=${GALLIUM_DRIVERS:ts,}
+MESON_ARGS+=	-Ddri-drivers=${DRI_DRIVERS:ts,}
+MESON_ARGS+=	-Dvulkan-drivers=${VULKAN_DRIVERS:ts,}
+MESON_ARGS+=	-Dplatforms=${MESA_PLATFORMS:ts,}
+
+.if ${MACHINE_ARCH} == "i386"
+MESON_ARGS+=	-Dglx-read-only-text=true
+CXXFLAGS+=	-march=i586
 .endif
 
-# Handle platforms without exp2
-.if !empty(MACHINE_PLATFORM:MNetBSD-[1-5].*-*)
-CPPFLAGS+=	-Dexp2\(x\)=exp\(\(x\)\*M_LN2\)
-CPPFLAGS+=	-Dexp2f\(x\)=expf\(\(x\)\*M_LN2\)
+MESON_ARGS+=	-Dgles1=true
+MESON_ARGS+=	-Dgles2=true
+MESON_ARGS+=	-Dosmesa=true
+MESON_ARGS+=	-Dshared-glapi=true
+MESON_ARGS+=	-Dgallium-xvmc=false
+
+CPPFLAGS+=	-DHAVE_NOATEXIT
+CPPFLAGS+=	-DSYSCONFDIR=${PKG_SYSCONFDIR}
+
+TOOL_DEPENDS+=	${PYPKGPREFIX}-mako-[0-9]*:../../devel/py-mako
+
+.include "../../lang/python/pyversion.mk"
+
+.if ${PYTHON_VERSION} > 311
+# mako check in meson uses distutils
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools-[0-9]*:../../devel/py-setuptools
 .endif
 
-# Manual patch for FDO bug 90311. Don't apply if not on Darwin as there could
-# be side effects.
-.if ${OPSYS} == "Darwin"
-pre-configure: ${WRKDIR}/.manual_patch_done
-${WRKDIR}/.manual_patch_done:
-	cd ${WRKSRC} && ${TOOLS_PATCH} -z .manual -p0 < ${FILESDIR}/patch-manual_fdo90311
-	touch ${.TARGET}
-.endif
+BUILDLINK_TRANSFORM+=		rm:-Werror=incompatible-pointer-types
 
-INSTALLATION_DIRS+=	share/examples/MesaLib
+# https://gitlab.freedesktop.org/mesa/mesa/merge_requests/1854
+BUILDLINK_TRANSFORM+=		rm:-Werror=return-type
+
+# ../src/intel/perf/gen_perf.c:426:7: error: %m is only allowed in syslog(3) like functions
+BUILDLINK_TRANSFORM+=		rm:-Werror=format
+BUILDLINK_TRANSFORM+=		rm:-Wformat-security
+
+# https://gitlab.freedesktop.org/mesa/mesa/merge_requests/1853
+BUILDLINK_TRANSFORM.SunOS+=	rm:-Wl,--build-id=sha1
+
+# Work around Xorg segfaulting in radeon driver due to wrong alloca being used
+CFLAGS.NetBSD+=		-Dalloca=__builtin_alloca
+CXXFLAGS.NetBSD+=	-Dalloca=__builtin_alloca
+
+EGDIR=		${PREFIX}/share/examples/mesa
+
+CONF_FILES+=	${EGDIR}/00-mesa-defaults.conf ${PKG_SYSCONFDIR}/drirc
+
+INSTALLATION_DIRS+=	${EGDIR}
+
+PYTHON_FOR_BUILD_ONLY=		tool
+PYTHON_VERSIONS_INCOMPATIBLE=	27
+
+PKGCONFIG_OVERRIDE_STAGE=	pre-install
+PKGCONFIG_OVERRIDE+=		output/meson-private/glesv1_cm.pc
+PKGCONFIG_OVERRIDE+=		output/meson-private/glesv2.pc
+PKGCONFIG_OVERRIDE+=		output/meson-private/dri.pc
+PKGCONFIG_OVERRIDE+=		output/meson-private/gbm.pc
+PKGCONFIG_OVERRIDE+=		output/meson-private/egl.pc
+PKGCONFIG_OVERRIDE+=		output/meson-private/osmesa.pc
+PKGCONFIG_OVERRIDE+=		output/meson-private/xatracker.pc
+PKGCONFIG_OVERRIDE+=		output/meson-private/gl.pc
 
 post-install:
-	${INSTALL_DATA} ${WRKSRC}/src/mesa/drivers/dri/common/drirc ${DESTDIR}${PREFIX}/share/examples/MesaLib
+	${MV} ${DESTDIR}${PREFIX}/share/drirc.d/00-mesa-defaults.conf ${DESTDIR}${EGDIR}
+.if ${OPSYS} == "Darwin" && !empty(PKG_OPTIONS:Mx11)
+	install_name_tool -id ${PREFIX}/lib/dri/swrast_dri.so \
+	    ${DESTDIR}${PREFIX}/lib/dri/swrast_dri.so
+.endif
 
-.include "../../x11/libX11/buildlink3.mk"
-.include "../../x11/libXext/buildlink3.mk"
-.include "../../x11/libxcb/buildlink3.mk"
+.include "../../devel/meson/build.mk"
+.include "../../devel/zlib/buildlink3.mk"
+.include "../../lang/python/batteries-included.mk"
+.include "../../lang/python/tool.mk"
+.include "../../textproc/expat/buildlink3.mk"
+.include "../../mk/atomic64.mk"
 .include "../../mk/bsd.pkg.mk"

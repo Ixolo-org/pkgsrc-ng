@@ -1,21 +1,19 @@
-# $NetBSD: Makefile,v 1.9 2016/08/19 10:13:41 fhajny Exp $
+# $NetBSD: Makefile,v 1.25 2025/02/20 12:38:32 adam Exp $
 
-DISTNAME=	elasticsearch-py-2.4.0
-PKGNAME=	${PYPKGPREFIX}-${EGG_NAME}
-CATEGORIES=	databases
-MASTER_SITES=	${MASTER_SITE_GITHUB:=elastic/}
+DISTNAME=	elasticsearch-8.17.1
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
+CATEGORIES=	databases python
+MASTER_SITES=	${MASTER_SITE_PYPI:=e/elasticsearch/}
 
 MAINTAINER=	imil@NetBSD.org
-HOMEPAGE=	http://github.com/elastic/elasticsearch-py/
-COMMENT=	Official low-level python client for Elasticsearch
+HOMEPAGE=	https://github.com/elastic/elasticsearch-py
+COMMENT=	Python client for Elasticsearch
 LICENSE=	apache-2.0
 
-EGG_NAME=	${DISTNAME:S/-py//}
-GITHUB_PROJECT=	elasticsearch-py
+TOOL_DEPENDS+=	${PYPKGPREFIX}-hatchling-[0-9]*:../../devel/py-hatchling
+DEPENDS+=	${PYPKGPREFIX}-elastic-transport>=8.15.1:../../databases/py-elastic-transport
 
 USE_LANGUAGES=	# none
 
-DEPENDS+=	${PYPKGPREFIX}-urllib3>=1.8.2:../../www/py-urllib3
-
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

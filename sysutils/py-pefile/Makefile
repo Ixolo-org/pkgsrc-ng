@@ -1,19 +1,19 @@
-# $NetBSD: Makefile,v 1.5 2016/07/09 13:04:07 wiz Exp $
+# $NetBSD: Makefile,v 1.19 2025/04/14 08:31:30 adam Exp $
 
-PEFILE_VERSION=	1.2.10-139
-DISTNAME=	pefile-${PEFILE_VERSION}
-PKGNAME=	${PYPKGPREFIX}-pefile-${PEFILE_VERSION:S/-/./}
-CATEGORIES=	sysutils
-MASTER_SITES=	https://pefile.googlecode.com/files/
+DISTNAME=	pefile-2024.8.26
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
+PKGREVISION=	1
+CATEGORIES=	sysutils python
+MASTER_SITES=	${MASTER_SITE_PYPI:=p/pefile/}
 
 MAINTAINER=	khorben@defora.org
-HOMEPAGE=	https://code.google.com/p/pefile/
+HOMEPAGE=	https://github.com/erocarrera/pefile
 COMMENT=	Python module to read and work with PE files
 LICENSE=	modified-bsd
 
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
 
-EGG_NAME=	pefile-${PEFILE_VERSION:S/-/.post/}
+USE_LANGUAGES=	# none
 
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

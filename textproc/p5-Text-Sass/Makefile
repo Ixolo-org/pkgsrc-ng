@@ -1,12 +1,13 @@
-# $NetBSD: Makefile,v 1.13 2016/08/12 11:57:55 wen Exp $
+# $NetBSD: Makefile,v 1.25 2026/07/16 19:05:18 wiz Exp $
 
 DISTNAME=	Text-Sass-v1.0.4
 PKGNAME=	p5-${DISTNAME:S/v//}
+PKGREVISION=	10
 CATEGORIES=	textproc perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Text/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Text-Sass/
+HOMEPAGE=	https://metacpan.org/release/Text-Sass
 COMMENT=	Perl 5 module implementing Sass
 LICENSE=	${PERL5_LICENSE}
 
@@ -16,7 +17,7 @@ PERL5_MODULE_TYPE=	Module::Build
 
 REPLACE_PERL+=	bin/sass2css.pl
 
-BUILD_DEPENDS+=	p5-Try-Tiny>=0.06:../../devel/p5-Try-Tiny
+TOOL_DEPENDS+=	p5-Try-Tiny>=0.06:../../devel/p5-Try-Tiny
 
 DEPENDS+=	p5-Readonly>=1.03:../../devel/p5-Readonly
 DEPENDS+=	p5-Convert-Color>=0.05:../../converters/p5-Convert-Color

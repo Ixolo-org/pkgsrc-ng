@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2024/02/15 19:45:04 markd Exp $
+
+BLAKE2s (pxufont.r67573.tar.xz) = 8fccddd5b8ee58da2a2f223f9adcdf604f1cca0f3e0750707745327133bda5a7
+SHA512 (pxufont.r67573.tar.xz) = 370d82da425014bc4464415b4f0fe6fa1cb3375979734731ea829942ead4289e1ac6fc47c1b5c42185c97b9013da2e779c90c10454ea2e4b6e5d65540ce4179a
+Size (pxufont.r67573.tar.xz) = 148984 bytes

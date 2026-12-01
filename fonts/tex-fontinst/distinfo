@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 20:45:00 agc Exp $
+$NetBSD: distinfo,v 1.6 2022/04/09 20:57:20 markd Exp $
 
-SHA1 (tex-fontinst-29764/fontinst.tar.xz) = fb6e50d394c25113d7fc3f9e0bb4a9765a9fb1ed
-RMD160 (tex-fontinst-29764/fontinst.tar.xz) = 044534a5ed17240b8fb870e338693136746cd10c
-SHA512 (tex-fontinst-29764/fontinst.tar.xz) = fbda3d16311a15ebb28869700a5d979cdd4d2cfe99fd33191273496dbd56b1ad15f52bdfd082f06d0baa6cc16e736d4f4e5a7b4564f777d11d11e5522c73d30b
-Size (tex-fontinst-29764/fontinst.tar.xz) = 85792 bytes
+BLAKE2s (fontinst.r62517.tar.xz) = d84820cb2172ed937636e533505ff9fc1e97a260721c54756a1c45d471f3e9b4
+SHA512 (fontinst.r62517.tar.xz) = c3668f79f4b926090188386044fd68b0f13913168cdcb2aa23ccfd3aead488dec03e79133669bac3d2b719fdd2d5ef735fd46cbb27fd26fe560368f9e0cda05d
+Size (fontinst.r62517.tar.xz) = 85740 bytes

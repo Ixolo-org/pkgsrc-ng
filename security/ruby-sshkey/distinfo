@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2023/08/27 15:12:33 taca Exp $
+
+BLAKE2s (sshkey-3.0.0.gem) = e1ecdb16f586d0d842a2773c14e5acab9934f978a4dc54691354ae3d7f3ef148
+SHA512 (sshkey-3.0.0.gem) = 5d72a6e6e30de68ecd81176d4d50e74d34c89f63efeb6df374ac5226f19c47254158a7d9f909661839b3a0188d88fe4521bfdaca8b20ee3aa4db72996b7519ec
+Size (sshkey-3.0.0.gem) = 31232 bytes

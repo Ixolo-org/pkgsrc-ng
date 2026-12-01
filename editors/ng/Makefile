@@ -1,11 +1,13 @@
-# $NetBSD: Makefile,v 1.27 2013/10/24 09:32:08 jperkin Exp $
+# $NetBSD: Makefile,v 1.29 2026/08/03 13:12:25 wiz Exp $
 
 DISTNAME=	ng-1.4.4
+PKGREVISION=	1
 CATEGORIES=	editors japanese
 MASTER_SITES=	http://tt.sakura.ne.jp/~amura/archives/ng/
 
 PATCH_SITES=	${MASTER_SITES}
 PATCHFILES=	ng-1.4.4-replace_bug.patch
+PATCH_DIST_STRIP=       -p0
 
 MAINTAINER=	fk200329@fsinet.or.jp
 HOMEPAGE=	http://tt.sakura.ne.jp/~amura/ng/

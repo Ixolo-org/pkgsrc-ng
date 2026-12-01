@@ -1,18 +1,19 @@
-# $NetBSD: Makefile,v 1.36 2015/03/05 22:47:55 tnn Exp $
-#
+# $NetBSD: Makefile,v 1.42 2025/11/17 11:01:21 wiz Exp $
 
 DISTNAME=	aide-0.15.1
-PKGREVISION=	1
+PKGREVISION=	2
 CATEGORIES=	security
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=aide/}
 
-MAINTAINER=	pettai@NetBSD.org
-HOMEPAGE=	http://aide.sourceforge.net/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://aide.sourceforge.net/
 COMMENT=	Free intrusion detection system for checking file integrity
 LICENSE=	artistic
 
 GNU_CONFIGURE=	yes
 USE_TOOLS+=	bison flex gmake
+
+CHECK_PORTABILITY_SKIP=	contrib/gpg2_update.sh # not needed
 
 .include "../../mk/bsd.prefs.mk"
 

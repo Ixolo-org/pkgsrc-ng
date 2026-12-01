@@ -1,13 +1,15 @@
-$NetBSD: patch-feature.h,v 1.2 2016/07/03 13:20:59 morr Exp $
+$NetBSD: patch-feature.h,v 1.9 2026/05/06 20:26:50 morr Exp $
 
---- src/feature.h.orig	2012-05-25 09:26:32.000000000 +0000
+Use pkgsrc configuration directory.
+
+--- src/feature.h.orig	2026-05-06 18:17:00.000000000 +0000
 +++ src/feature.h
-@@ -548,7 +548,7 @@
-  *			(used only with NO_BUILTIN_TCAPS not defined).
+@@ -700,7 +700,7 @@
+ /*
+  * SYS_VIMRC_FILE	Name of the system-wide .vimrc file.
   */
- #ifdef HAVE_TGETENT
--/* #define NO_BUILTIN_TCAPS */
-+#define NO_BUILTIN_TCAPS
- #endif
+-// #define SYS_VIMRC_FILE	"/etc/vimrc"
++#define SYS_VIMRC_FILE "@PKG_SYSCONFDIR@/vimrc"
  
- #if !defined(NO_BUILTIN_TCAPS)
+ /*
+  * SYS_GVIMRC_FILE	Name of the system-wide .gvimrc file.

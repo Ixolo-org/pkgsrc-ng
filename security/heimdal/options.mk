@@ -1,8 +1,8 @@
-# $NetBSD: options.mk,v 1.3 2011/07/08 09:49:21 adam Exp $
+# $NetBSD: options.mk,v 1.7 2025/03/09 14:04:48 jakllsch Exp $
 
 PKG_OPTIONS_VAR=	PKG_OPTIONS.heimdal
 PKG_SUPPORTED_OPTIONS=	inet6 kerberos-prefix-cmds ldap
-PKG_SUGGESTED_OPTIONS=	inet6
+PKG_SUGGESTED_OPTIONS=	inet6 kerberos-prefix-cmds
 
 .include "../../mk/bsd.options.mk"
 
@@ -25,6 +25,7 @@ CONFIGURE_ARGS+=	--with-openldap=${BUILDLINK_PREFIX.openldap-client}
 PLIST.ldap=		yes
 INSTALLATION_DIRS+=	share/examples/heimdal
 
+.PHONY: heimdal-ldap-schema
 post-install: heimdal-ldap-schema
 heimdal-ldap-schema:
 	${INSTALL_DATA} ${WRKSRC}/lib/hdb/hdb.schema			\
@@ -37,30 +38,11 @@ heimdal-ldap-schema:
 ###
 .if !empty(PKG_OPTIONS:Mkerberos-prefix-cmds)
 KRB5_PREFIX=		k
-HEIMDAL_TRANSFORM=	s/^ftp/${KRB5_PREFIX}&/;			\
-			s/^login/${KRB5_PREFIX}&/;			\
-			s/^${KRB5_PREFIX}login.access/login.access/;	\
-			s/^rcp/${KRB5_PREFIX}&/;			\
-			s/^rsh/${KRB5_PREFIX}&/;			\
-			s/^su/${KRB5_PREFIX}&/;				\
-			s/^telnet/${KRB5_PREFIX}&/
+HEIMDAL_TRANSFORM=	s/^su/${KRB5_PREFIX}&/;s/^pagsh/${KRB5_PREFIX}&/;
+CONFIGURE_ARGS+=	--program-transform-name=${HEIMDAL_TRANSFORM:Q}
 .else
 KRB5_PREFIX=		# empty
-HEIMDAL_TRANSFORM=	s/^ftp/k&/
+CONFLICTS+=		openafs-[0-9]*
 .endif
 
 PLIST_SUBST+=		KRB5_PREFIX=${KRB5_PREFIX:Q}
-CONFIGURE_ARGS+=	--program-transform-name=${HEIMDAL_TRANSFORM:Q}
-#
-# Fix some places in the Heimdal sources that don't point to the correct
-# Kerberized binaries when exec'ing programs.
-#
-SUBST_CLASSES+=		heimdal
-SUBST_STAGE.heimdal=	pre-configure
-SUBST_FILES.heimdal=	appl/rcp/rcp.c appl/rcp/rcp_locl.h
-SUBST_FILES.heimdal+=	appl/rsh/rsh_locl.h
-SUBST_FILES.heimdal+=	appl/telnet/telnetd/telnetd.h
-SUBST_SED.heimdal=	-e "/RSH_PROGRAM/s,rsh,${KRB5_PREFIX}rsh,g"
-SUBST_SED.heimdal+=	-e "/PATH_RSH/s,\"/usr/bin/rsh\",BINDIR \"${KRB5_PREFIX}rsh\",g"
-SUBST_SED.heimdal+=	-e "/PATH_RSH/s,/rsh,/${KRB5_PREFIX}rsh,g"
-SUBST_SED.heimdal+=	-e "/PATH_LOGIN/s,/login,/${KRB5_PREFIX}login,g"

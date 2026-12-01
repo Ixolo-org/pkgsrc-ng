@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.32 2014/10/09 14:06:41 wiz Exp $
+# $NetBSD: Makefile,v 1.37 2025/11/17 11:01:06 wiz Exp $
 
 DISTNAME=	spamprobe-1.4d
-PKGREVISION=	9
+PKGREVISION=	11
 CATEGORIES=	mail
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=spamprobe/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://spamprobe.sourceforge.net/
+HOMEPAGE=	https://spamprobe.sourceforge.net/
 COMMENT=	Spam detector using Bayesian analysis of word counts
 LICENSE=	qpl-v1.0
 

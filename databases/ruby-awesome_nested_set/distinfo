@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 01:56:30 agc Exp $
+$NetBSD: distinfo,v 1.14 2026/01/13 14:50:59 taca Exp $
 
-SHA1 (awesome_nested_set-2.1.6.gem) = e3a95e1e5a89a7f8f1ebc18cdc9ee3717bcf9022
-RMD160 (awesome_nested_set-2.1.6.gem) = 5bafa07a121dbb56c01134525ac93a96b8e154cc
-SHA512 (awesome_nested_set-2.1.6.gem) = 68044aebf7b93fc160218379dbac1bce0c30b1fc81eaecc5c1bf35fe71b0ccf090e6c582c9dc61c55ee68d064530ce6543c91d6feb95562a11b817b8df291634
-Size (awesome_nested_set-2.1.6.gem) = 15360 bytes
+BLAKE2s (awesome_nested_set-3.9.0.gem) = 78e246b832d2ab56c63d0ac88d439385dc9dd5c36653bd9bbd12634293e636ad
+SHA512 (awesome_nested_set-3.9.0.gem) = a24ce9cd9cdf7ad931b915d504e38d7a724bde995f31a7444c8afa0113c509959c88f63141295647bab9ac73d5ac2577f6f6a60114e8fd113b10b7f67659ff79
+Size (awesome_nested_set-3.9.0.gem) = 21504 bytes

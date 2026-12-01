@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.14 2016/03/08 13:50:17 taca Exp $
+$NetBSD: distinfo,v 1.28 2026/09/02 15:01:13 taca Exp $
 
-SHA1 (rubyzip-1.2.0.gem) = e58af9324fb24725ff6305913d478422265f6e0d
-RMD160 (rubyzip-1.2.0.gem) = a6329043a920a3a0481aa9e47965ac1644b810ec
-SHA512 (rubyzip-1.2.0.gem) = fbb2ec7a8eaa5cb5de44559ae38b15507fd51d6cd5430ffc903b7ee55c0a0f425f9160861424a09f8f1276ceefd8db3315515623ad2b22fe7eb91335172b638f
-Size (rubyzip-1.2.0.gem) = 149504 bytes
+BLAKE2s (rubyzip-3.6.0.gem) = 089c249df27d3a9df51b4ce9785645bf926ace55ac978b1444eab64130921c1e
+SHA512 (rubyzip-3.6.0.gem) = f8fea4456f53368f6150a6e87e54d54e0590c324172892d669bd7214a9f14d058507e8ba6f38df9dfb822a2778dfd4cd526e21f2ad5c75f61fa6ae02d7f5c6e2
+Size (rubyzip-3.6.0.gem) = 59904 bytes

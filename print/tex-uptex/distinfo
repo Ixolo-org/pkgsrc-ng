@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2023/04/09 06:35:41 markd Exp $
+
+BLAKE2s (uptex.r66381.tar.xz) = 99cf1e2351c09327d7396eee00a62daeb91dba76646c845e4937c9cf9afb4005
+SHA512 (uptex.r66381.tar.xz) = fea7d0156a1f8b8a66fc061d454c1318fe98e6c1a3c618fd9e31fda4246c7a55684df6e01b986d0c296a7a9458c3489af0e4bb2142341a95e5279da97668b4a1
+Size (uptex.r66381.tar.xz) = 912 bytes

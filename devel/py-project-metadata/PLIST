@@ -1,0 +1,24 @@
+@comment $NetBSD: PLIST,v 1.6 2026/02/16 11:45:34 wiz Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/pyproject_metadata/__init__.py
+${PYSITELIB}/pyproject_metadata/__init__.pyc
+${PYSITELIB}/pyproject_metadata/__init__.pyo
+${PYSITELIB}/pyproject_metadata/_dispatch.py
+${PYSITELIB}/pyproject_metadata/_dispatch.pyc
+${PYSITELIB}/pyproject_metadata/_dispatch.pyo
+${PYSITELIB}/pyproject_metadata/constants.py
+${PYSITELIB}/pyproject_metadata/constants.pyc
+${PYSITELIB}/pyproject_metadata/constants.pyo
+${PYSITELIB}/pyproject_metadata/errors.py
+${PYSITELIB}/pyproject_metadata/errors.pyc
+${PYSITELIB}/pyproject_metadata/errors.pyo
+${PYSITELIB}/pyproject_metadata/project_table.py
+${PYSITELIB}/pyproject_metadata/project_table.pyc
+${PYSITELIB}/pyproject_metadata/project_table.pyo
+${PYSITELIB}/pyproject_metadata/py.typed
+${PYSITELIB}/pyproject_metadata/pyproject.py
+${PYSITELIB}/pyproject_metadata/pyproject.pyc
+${PYSITELIB}/pyproject_metadata/pyproject.pyo

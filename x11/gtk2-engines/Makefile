@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.88 2016/08/03 10:22:22 adam Exp $
+# $NetBSD: Makefile,v 1.114 2026/09/02 19:05:08 wiz Exp $
 
 DISTNAME=		gtk-engines-2.20.2
 PKGNAME=		${DISTNAME:S/gtk/gtk2/}
-PKGREVISION=		19
+PKGREVISION=		44
 CATEGORIES=		x11
 MASTER_SITES=		${MASTER_SITE_GNOME:=sources/gtk-engines/2.20/}
 EXTRACT_SUFX=		.tar.bz2
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.gnome.org/
+HOMEPAGE=		https://www.gnome.org/
 COMMENT=		Theme engines for GTK+ version 2
 LICENSE=		gnu-lgpl-v2.1
 

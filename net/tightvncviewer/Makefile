@@ -1,20 +1,20 @@
-# $NetBSD: Makefile,v 1.34 2016/03/16 17:21:45 khorben Exp $
+# $NetBSD: Makefile,v 1.38 2025/04/24 14:15:29 wiz Exp $
 
 DISTNAME=		tightvnc-1.3.10
 PKGNAME=		${DISTNAME:S/tightvnc/tightvncviewer/}
-PKGREVISION=		2
+PKGREVISION=		3
 CATEGORIES=		net x11
 MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=vnc-tight/}
 DISTFILES=		${DISTNAME}_unixsrc.tar.bz2
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.tightvnc.com/
+HOMEPAGE=		https://www.tightvnc.com/
 COMMENT=		Viewer for remote X and Win32 VNC servers
+LICENSE=		gnu-gpl-v2
 
 CONFLICTS=		vncviewer-[0-9]*
 
 WRKSRC=			${WRKDIR}/vnc_unixsrc
-CRYPTO=			yes
 USE_IMAKE=		yes
 
 MAKE_FLAGS+=		CCOPTIONS=${CFLAGS:Q}

@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.25 2016/06/08 19:22:26 wiz Exp $
+# $NetBSD: Makefile,v 1.39 2026/07/16 19:01:38 wiz Exp $
 
-DISTNAME=	DBIx-Class-Fixtures-1.001036
+DISTNAME=	DBIx-Class-Fixtures-1.001039
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	1
+PKGREVISION=	9
 CATEGORIES=	databases perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=DBIx/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/DBIx-Class-Fixtures/
+HOMEPAGE=	https://metacpan.org/release/DBIx-Class-Fixtures
 COMMENT=	Perl 5 module to handle databases fixtures using DBIx::Class schema
 LICENSE=	${PERL5_LICENSE}
 
@@ -25,15 +25,17 @@ DEPENDS+=	p5-DateTime-Format-Pg-[0-9]*:../../time/p5-DateTime-Format-Pg
 DEPENDS+=	p5-DateTime-Format-SQLite>=0.10:../../time/p5-DateTime-Format-SQLite
 DEPENDS+=	p5-Devel-Confess>=0:../../devel/p5-Devel-Confess
 DEPENDS+=	p5-File-Copy-Recursive>=0.35:../../sysutils/p5-File-Copy-Recursive
+DEPENDS+=	p5-IO-All-[0-9]*:../../devel/p5-IO-All
 DEPENDS+=	p5-Hash-Merge>=0.10:../../devel/p5-Hash-Merge
 # YAML::Syck provides JSON::Syck
 DEPENDS+=	p5-YAML-Syck>=1.27:../../textproc/p5-YAML-Syck
 DEPENDS+=	p5-Test-Compile>=0:../../devel/p5-Test-Compile
 
-BUILD_DEPENDS+=	p5-Test-TempDir-Tiny>=0:../../devel/p5-Test-TempDir-Tiny
+TOOL_DEPENDS+=	p5-Test-TempDir-Tiny>=0:../../devel/p5-Test-TempDir-Tiny
+TOOL_DEPENDS+=	p5-DBD-SQLite-[0-9]*:../../databases/p5-DBD-SQLite
 
-USE_LANGUAGES=	# empty
-PERL5_PACKLIST=	auto/DBIx/Class/Fixtures/.packlist
+USE_LANGUAGES=		# empty
+PERL5_PACKLIST=		auto/DBIx/Class/Fixtures/.packlist
 PERL5_MODULE_TYPE=	Module::Install::Bundled
 
 .include "../../lang/perl5/module.mk"

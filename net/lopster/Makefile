@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.25 2012/10/23 17:18:36 asau Exp $
+# $NetBSD: Makefile,v 1.28 2025/11/17 11:01:14 wiz Exp $
 #
 
 DISTNAME=	lopster-1.2.2
@@ -7,7 +7,7 @@ CATEGORIES=	net
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=lopster/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://lopster.sourceforge.net/
+HOMEPAGE=	https://lopster.sourceforge.net/
 COMMENT=	Yet another Gtk+ Napster clone
 
 USE_TOOLS+=	gmake

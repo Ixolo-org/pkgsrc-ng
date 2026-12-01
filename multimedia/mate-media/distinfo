@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2016/05/21 18:58:16 youri Exp $
+$NetBSD: distinfo,v 1.15 2024/01/01 02:17:15 gutteridge Exp $
 
-SHA1 (mate-media-1.14.0.tar.xz) = c9937f35fa3eb4209e2493f5d9838f5a5fb69886
-RMD160 (mate-media-1.14.0.tar.xz) = 903319ac0006ccd14bb24c21eab1eea71a6f30bb
-SHA512 (mate-media-1.14.0.tar.xz) = 353a2b04535f1bcff104a8e259df4e495375efb17bcd17a6fd7a6c201e5b81012002d3804d51fc733aba68f4425033c877e966c3d6f239402d6072906fe6b985
-Size (mate-media-1.14.0.tar.xz) = 508404 bytes
+BLAKE2s (mate-media-1.26.2.tar.xz) = 8e75829ccca21939210167f5030793c1329466b52fc80d42531b4788eab01267
+SHA512 (mate-media-1.26.2.tar.xz) = 2dc5885889b3f97056ce402cac4eb30d19d71ebee4feca4a47d35992e3ef0385289508af5188c8e51c96a31ef2a4b8a240a2a9b66b9ccd86d4c2e7643855cdb5
+Size (mate-media-1.26.2.tar.xz) = 579440 bytes

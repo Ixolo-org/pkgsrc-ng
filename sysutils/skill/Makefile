@@ -1,16 +1,14 @@
-# $NetBSD: Makefile,v 1.28 2016/02/26 10:24:13 jperkin Exp $
-#
+# $NetBSD: Makefile,v 1.33 2025/04/21 21:23:07 wiz Exp $
 
 DISTNAME=	skill-4.1.4
 CATEGORIES=	sysutils
-MASTER_SITES=	ftp://ftp.flux.utah.edu/pub/skill/
+MASTER_SITES=	http://www.marjum.com/jeffware/skill/
 EXTRACT_SUFX=	.tgz
 
-MAINTAINER=	kim@tac.nyc.ny.us
-HOMEPAGE=	http://mysite.verizon.net/jforys/jeffware.html
+MAINTAINER=	pkgsrc-users@NetBSD.org
 COMMENT=	Signal processes given user names, ttys, commands, or pids
-
-BROKEN_ON_PLATFORM+= Interix-*-* # currently no machdep support
+HOMEPAGE=	http://www.marjum.com/jeffware.html
+LICENSE=	original-bsd
 
 MAKE_ENV.AIX+=		OSTYPE=aix-3
 MAKE_ENV.Darwin+=	OSTYPE=nbsd-44

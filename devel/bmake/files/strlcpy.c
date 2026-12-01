@@ -1,4 +1,4 @@
-/*	$NetBSD: strlcpy.c,v 1.2 2015/05/19 22:01:19 joerg Exp $	*/
+/*	$NetBSD: strlcpy.c,v 1.6 2024/09/17 11:52:27 jperkin Exp $	*/
 /*	$OpenBSD: strlcpy.c,v 1.7 2003/04/12 21:56:39 millert Exp $	*/
 
 /*
@@ -17,9 +17,8 @@
  * CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-#ifdef HAVE_CONFIG_H
-# include <config.h>
-#endif
+#include "make.h"
+
 #ifndef HAVE_STRLCPY
 
 #include <sys/cdefs.h>

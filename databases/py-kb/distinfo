@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2022/09/28 18:58:01 leot Exp $
+
+BLAKE2s (kb-manager-0.1.7.tar.gz) = 38d51d6dcc0abfe81994025b6f67e9be7d9059dc31a86da714ee43cadf63d83a
+SHA512 (kb-manager-0.1.7.tar.gz) = f0dff69a5e95339ea22d0a9d1260473f7b0b6ace184936896e164172aecb77672e9e0a228159abc95e50f30de2ec9ca5185ffbd825dce87edfec267bc56c75dc
+Size (kb-manager-0.1.7.tar.gz) = 14498580 bytes

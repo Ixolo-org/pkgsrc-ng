@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.2 2016/01/27 10:42:25 markd Exp $
+# $NetBSD: Makefile,v 1.4 2019/12/06 20:21:21 markd Exp $
 
 DISTNAME=	fancybox.doc
 PKGNAME=	tex-${DISTNAME:S/./-/}-1.4
@@ -8,7 +8,6 @@ MAINTAINER=	nico@orgrim.net
 COMMENT=	Documentation for tex-fancybox
 LICENSE=	lppl-1.2
 
-CONFLICTS+=	teTeX-texmf<=3.0nb27
-
+TEXLIVE_UNVERSIONED=	yes
 .include "../../print/texlive/package.mk"
 .include "../../mk/bsd.pkg.mk"

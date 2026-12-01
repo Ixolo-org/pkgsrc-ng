@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2016/06/05 08:02:41 wen Exp $
+$NetBSD: distinfo,v 1.12 2024/05/27 07:38:08 wen Exp $
 
-SHA1 (Pod-Weaver-4.013.tar.gz) = 3c87b449ceff395028cd3723579d36a39901ffaa
-RMD160 (Pod-Weaver-4.013.tar.gz) = b0b0c18a03b43c0eebae1e18163c155011b05615
-SHA512 (Pod-Weaver-4.013.tar.gz) = 0023e2fc601b4cf4c422605abd8b0857904db58a4ef31a0e3946f106bb4872b968828622bd00956521dd0a65cdd3bbe07ecee94b415a5b6addc36b2b20d1694b
-Size (Pod-Weaver-4.013.tar.gz) = 39576 bytes
+BLAKE2s (Pod-Weaver-4.020.tar.gz) = c6575c33f5dc1cf8b6c1e1f69a8651df7c737a68d0de8cdeb7aeae57468372c4
+SHA512 (Pod-Weaver-4.020.tar.gz) = fdea6528e67e15eddccd53e35e3e440dc54c1006dcd4408e273fcd828a4ff84dd8f8add0bd14bde798c9faf36f30bb7b2ca628e331c4f38921b3239cd61462f3
+Size (Pod-Weaver-4.020.tar.gz) = 44548 bytes

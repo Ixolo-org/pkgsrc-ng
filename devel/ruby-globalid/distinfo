@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.13 2026/06/28 14:36:34 taca Exp $
+
+BLAKE2s (globalid-1.4.0.gem) = cfdf98f4049a169837c345e472e2d04aa495edea5922474fdaa8025663febff9
+SHA512 (globalid-1.4.0.gem) = 47892405c866c9b38b491c8f8dadf4f3a645d288f94420fcd550c74957076ed36152023c6fa9ff2949fd500a0119753c69dda52d6b045f05e2b211b91549d6c2
+Size (globalid-1.4.0.gem) = 16896 bytes

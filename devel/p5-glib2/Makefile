@@ -1,13 +1,14 @@
-# $NetBSD: Makefile,v 1.55 2016/09/19 11:38:05 mef Exp $
+# $NetBSD: Makefile,v 1.79 2026/09/02 19:01:40 wiz Exp $
 
-DISTNAME=	Glib-1.322
+DISTNAME=	Glib-1.3293
 PKGNAME=	p5-${DISTNAME:S/Glib/glib2/}
+PKGREVISION=	9
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=gtk2-perl/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://gtk2-perl.sourceforge.net/
-#HOMEPAGE=	http://search.cpan.org/dist/Glib/
+HOMEPAGE=	https://gtk2-perl.sourceforge.net/
+#HOMEPAGE=	https://search.cpan.org/dist/Glib/
 COMMENT=	Perl bindings for Glib 2
 LICENSE=	gnu-lgpl-v2.1
 

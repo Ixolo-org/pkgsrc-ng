@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.14 2016/01/30 13:46:10 mef Exp $
+$NetBSD: distinfo,v 1.23 2024/05/05 07:08:44 wiz Exp $
 
-SHA1 (Email-MIME-1.937.tar.gz) = 367f3f5fe1e73449ce9e3f98d849a07fab5e5892
-RMD160 (Email-MIME-1.937.tar.gz) = 0bed84fc7e1e23a149082ccaa8f66e11d027c107
-SHA512 (Email-MIME-1.937.tar.gz) = 61f8e262070edcad90e8852f1c2b3439d732273e64590c0013a506fb4330bc4d8dbb8430dca2b6a4498864e436e4286728209c01cfe8f11cd5afabc57461cbcf
-Size (Email-MIME-1.937.tar.gz) = 117556 bytes
+BLAKE2s (Email-MIME-1.954.tar.gz) = df32e1c9ac703c85c957a7e6ed8fc14f28b9e2c49485a2ed1280eabe65dc40dc
+SHA512 (Email-MIME-1.954.tar.gz) = 2f144796ba716cec199e17b19f1d93ec9571f922c7d3b9c6939b81e0e91e315de8558d2a28c9a879b41ee9cd959452cfec74b1d7843110a5f23bc27cba482f22
+Size (Email-MIME-1.954.tar.gz) = 125093 bytes

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 01:59:44 agc Exp $
+$NetBSD: distinfo,v 1.6 2023/07/04 01:50:22 wen Exp $
 
-SHA1 (Lingua-EN-Syllable-0.251.tar.gz) = 9d47a20e9e389e89b555ce1ea3d03ae07eceeb0c
-RMD160 (Lingua-EN-Syllable-0.251.tar.gz) = cb3e62c5ca38416b6ade52e8d6a6076849520006
-SHA512 (Lingua-EN-Syllable-0.251.tar.gz) = f95aa74e01276257813ec9f31e7b09d0f10e61e1cefffb9f769791eecac50802af6ee4026b0538495c784eed57dbd2189f0d42fc4e81a793820cb737d64dc70b
-Size (Lingua-EN-Syllable-0.251.tar.gz) = 3293 bytes
+BLAKE2s (Lingua-EN-Syllable-0.31.tar.gz) = d79e132425d3eac174e6b0480bdfa3e7ed1a8d2318840ea3b89e704e962a3cae
+SHA512 (Lingua-EN-Syllable-0.31.tar.gz) = f1185da6afdf965efb0eb3348c843a572f6e02bbf6f4259c78c70ce742af2acc65df6fa8d9165b3c9cab35bcf8c139a3247634deee7b0469fd13d7a20a9b2e03
+Size (Lingua-EN-Syllable-0.31.tar.gz) = 11599 bytes

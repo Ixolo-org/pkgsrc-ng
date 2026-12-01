@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2015/11/04 01:59:42 agc Exp $
+$NetBSD: distinfo,v 1.11 2024/12/08 07:11:24 wiz Exp $
 
-SHA1 (Convert-PEM-0.08.tar.gz) = eaee6c317cb8d4002604dacea45ea0d3349398f5
-RMD160 (Convert-PEM-0.08.tar.gz) = 9bb9713bc5dde93422ff05089d849dc51ad7191b
-SHA512 (Convert-PEM-0.08.tar.gz) = d5e4342b40d01d534ec5f81ab009af185f795267c1bce792d26739ab07078a618093c720230ac2b6cf10c4b5ae1c282c94afa5b9db2eef6fd66e684d2080c273
-Size (Convert-PEM-0.08.tar.gz) = 54089 bytes
+BLAKE2s (Convert-PEM-0.13.tar.gz) = f7c3f0005cecd336573695a8eb01159a4cfc882fe2198c1adaacd1733da42429
+SHA512 (Convert-PEM-0.13.tar.gz) = 09d5b7e58e5497a92d60b3919c480ded300de77e87a06dd2a764d3716b9da066c51cec917c4c20f5a551e5cc9047cd4b0e9e8408974b01d127f83ccfc5acf970
+Size (Convert-PEM-0.13.tar.gz) = 47570 bytes

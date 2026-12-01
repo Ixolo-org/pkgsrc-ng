@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/03 03:29:30 agc Exp $
+$NetBSD: distinfo,v 1.14 2025/09/15 15:26:51 taca Exp $
 
-SHA1 (term-ansicolor-1.3.2.gem) = ec38059421ed85b4a23e7075e70513b364324c57
-RMD160 (term-ansicolor-1.3.2.gem) = 30e765edd14c37ac79d936d308fc85e6a5023bec
-SHA512 (term-ansicolor-1.3.2.gem) = 97617f3477f08e5ebbe70b5e8531031346d3639343c6a73fd802eb45777fbbba22649980f8968e2bba0394e470d5bb03bcd5b9374c36200c29a256016ed4cd29
-Size (term-ansicolor-1.3.2.gem) = 890368 bytes
+BLAKE2s (term-ansicolor-1.11.3.gem) = e0bef7b7f3577b6a8cba0688514827c0b37b6d3105df6f2c15c5d2b55598d22e
+SHA512 (term-ansicolor-1.11.3.gem) = 610c7f3afd278e5c75903a5c71710b41ab02fa586911e3c8a06e22194c0dc1e0edf6b0fe26839bce562ccece1a260dc413f564db9867df9e8f3882f254a4f5c7
+Size (term-ansicolor-1.11.3.gem) = 49152 bytes

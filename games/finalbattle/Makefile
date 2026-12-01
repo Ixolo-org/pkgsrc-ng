@@ -1,15 +1,17 @@
-# $NetBSD: Makefile,v 1.16 2015/07/04 16:18:34 joerg Exp $
-#
+# $NetBSD: Makefile,v 1.23 2026/08/03 13:12:25 wiz Exp $
 
 DISTNAME=	finalbattle.0.0
 PKGNAME=	finalbattle-0.0
-PKGREVISION=	1
+PKGREVISION=	2
 CATEGORIES=	games x11
-MASTER_SITES=	${MASTER_SITE_XCONTRIB:=games/} \
-		ftp://ftp.billsgames.com/unix/x/finalbattle/
+MASTER_SITES=	${MASTER_SITE_XCONTRIB:=games/}
+
+PATCH_SITES=		http://www.NetBSD.org/~dholland/patchkits/finalbattle/
+PATCHFILES=		finalbattle-jumbo-patch-20161210.gz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://web.archive.org/web/2/http://www.newbreedsoftware.com/finalbattle/
+#HOMEPAGE=	http://web.archive.org/web/2/http://www.newbreedsoftware.com/finalbattle/
+HOMEPAGE=	http://web.archive.org/web/19980219201525/http://zippy.sonoma.edu/kendrick/nbs/unix/x/finalbattle/
 COMMENT=	Multiplayer space battle simulation for X
 
 WRKSRC=		${WRKDIR}/final

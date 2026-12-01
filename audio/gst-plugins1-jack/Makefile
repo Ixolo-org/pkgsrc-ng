@@ -1,9 +1,13 @@
-# $NetBSD: Makefile,v 1.4 2014/08/08 21:31:07 wiz Exp $
+# $NetBSD: Makefile,v 1.21 2026/09/02 19:00:51 wiz Exp $
 
-GST_PLUGINS1_NAME=	jack
-GST_PLUGINS1_DIRS=	ext/jack
+PKGNAME=	${DISTNAME:S/plugins/plugins1/:S/-good/-jack/}
+PKGREVISION=	1
+CATEGORIES=	audio gnome
+
+COMMENT=	Open source multimedia framework - JACK plugin
+
+GST_PLUGINS+=	jack
 
 .include "../../multimedia/gst-plugins1-good/Makefile.common"
-
 .include "../../audio/jack/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

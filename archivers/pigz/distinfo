@@ -1,7 +1,6 @@
-$NetBSD: distinfo,v 1.9 2016/09/19 09:17:57 fhajny Exp $
+$NetBSD: distinfo,v 1.15 2024/09/19 09:23:34 nia Exp $
 
-SHA1 (pigz-2.3.3.tar.gz) = 11252d38fe2a7b8d7a712dff22bbb7630287d00b
-RMD160 (pigz-2.3.3.tar.gz) = 053a9f2309982ba21a7041288ace4408ffbcbe5e
-SHA512 (pigz-2.3.3.tar.gz) = 6fa5ee1c03b4a8dc4b191acaa337b6f30132503ff413300214e1e6b27dd70590b53334be3fa880916f6ea4498beb8cf7c411a5954fdf188475882c44618c663c
-Size (pigz-2.3.3.tar.gz) = 92787 bytes
-SHA1 (patch-Makefile) = bb2a30acfa656852cd36361a0ac80a3322c920c0
+BLAKE2s (pigz-2.8.tar.gz) = 2829946447a5779c09b0a0b3cbea6ace01f15b5d687d21f080f5ffac760216fe
+SHA512 (pigz-2.8.tar.gz) = ae3d9d593e1645d65f9ab77aa828600c9af4bb30d0a073da7ae3dd805e65b87efaf6a0efb980f2d0168e475ae506eba194547d6479956dabb9d88293a9078a7f
+Size (pigz-2.8.tar.gz) = 121304 bytes
+SHA1 (patch-Makefile) = 28aef5d0cfa2a82ce93d65307b180e55ddb3a7f8

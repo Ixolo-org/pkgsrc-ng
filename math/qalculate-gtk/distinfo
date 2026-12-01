@@ -1,9 +1,5 @@
-$NetBSD: distinfo,v 1.13 2015/11/03 23:33:43 agc Exp $
+$NetBSD: distinfo,v 1.17 2024/04/18 07:58:20 wiz Exp $
 
-SHA1 (qalculate-gtk-0.9.7.tar.gz) = c714c91224045fa49f261686e985df0aefa1d678
-RMD160 (qalculate-gtk-0.9.7.tar.gz) = bbb89fbfc6199dcf87666596ee0d7df3019635af
-SHA512 (qalculate-gtk-0.9.7.tar.gz) = d9dca6298caba85ac763a734c06b29d8786edd6769b81ddeef70d81e6d3cda529a92e2489a1b450de3b42edbd076a30f616b894e10100469e42edcc0a47016af
-Size (qalculate-gtk-0.9.7.tar.gz) = 1511036 bytes
-SHA1 (patch-aa) = bccd5b7385652eaa1d7a85eb5396934c14c73b8a
-SHA1 (patch-ac) = 85a5929715916d5fe3c2c213b71e1bf90639c7d4
-SHA1 (patch-src_callbacks.cc) = ff1e0fdd8a9aa2dbbae635f64914afa20ad0007d
+BLAKE2s (qalculate-gtk-5.0.0.tar.gz) = 129a4a960c347ee83426724bb5e40e4ae1d78c4f53646957aa39503a7d701340
+SHA512 (qalculate-gtk-5.0.0.tar.gz) = 69fb158c50c3bdfe7e72f9c4ee6412575ccde43a64a3a1f4760d9c12337d0f8f54cb91636dc95e94133178f0b10efd7a065bf683797e22b683a78a3c40c78c59
+Size (qalculate-gtk-5.0.0.tar.gz) = 2855414 bytes

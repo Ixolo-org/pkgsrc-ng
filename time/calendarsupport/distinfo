@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2026/09/06 11:03:08 markd Exp $
+
+BLAKE2s (calendarsupport-26.08.0.tar.xz) = 882bdfc480bf6ae46131c345736df90f6da299fe9064e613806e82af4b4746e8
+SHA512 (calendarsupport-26.08.0.tar.xz) = 8e1ff48ac22ef65053a40d45e166c26d452dc6fafd5d5b17d666a9da37b52058c2615eba8ed7e5947b451060aa6ae51d45907a88986df38a39af717879430ba6
+Size (calendarsupport-26.08.0.tar.xz) = 1008212 bytes

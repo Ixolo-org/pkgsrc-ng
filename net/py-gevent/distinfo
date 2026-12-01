@@ -1,7 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/08 09:20:06 wiz Exp $
+$NetBSD: distinfo,v 1.23 2026/07/02 07:53:38 adam Exp $
 
-SHA1 (gevent-1.0.2.tar.gz) = fbe647a565fa88a78f7d382005b527037bb990ea
-RMD160 (gevent-1.0.2.tar.gz) = 23b65838002182a435cfa68e63efc36883d185a7
-SHA512 (gevent-1.0.2.tar.gz) = 95b8a24e53ad1ac135e63cb13942c5af6f7efb0fdb4fc2737759d07b09c2408b0d569dd30f63b45a342f81501211e98b5b6116ba9574c8a7801b9c551c14bd53
-Size (gevent-1.0.2.tar.gz) = 1735721 bytes
-SHA1 (patch-libev_ev.c) = c62c0babc31c89ec8e2fd945ec0042e65c8e016e
+BLAKE2s (gevent-26.5.0.tar.gz) = 1d25eb120ced0593370946fafdc215084d61dda73c4300fe1409b1e482d2f515
+SHA512 (gevent-26.5.0.tar.gz) = d7a48f4d774de77da00ba1b84264546d8dec89abd1ce19fd6a06cf062fd7cf605111a39b4643e07725a42edcb16b73852e6688d4f6afa9abec8ecb72007e2eb1
+Size (gevent-26.5.0.tar.gz) = 6712354 bytes

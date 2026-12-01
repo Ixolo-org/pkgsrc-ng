@@ -1,9 +1,6 @@
-# $NetBSD: Makefile,v 1.71 2016/07/09 06:38:59 wiz Exp $
+# $NetBSD: Makefile,v 1.93 2026/04/26 06:47:55 wiz Exp $
 
-PKGREVISION= 1
 .include "../../sysutils/coreutils/Makefile.common"
-
-CONFIGURE_ARGS+=	--without-gmp
 
 CONFLICTS=	fileutils-[0-9]* gnuls-[0-9]* linuxls-[0-9]* sh-utils-[0-9]* textutils-[0-9]*
 
@@ -13,14 +10,24 @@ CONFLICTS=	fileutils-[0-9]* gnuls-[0-9]* linuxls-[0-9]* sh-utils-[0-9]* textutil
 CONFLICTS+=		id-utils-[0-9]* gnome-utils<1.4.1.2nb2
 CONFLICTS+=		geneweb-[0-9]*
 CONFLICTS+=		graphviz<1.12
-
+# parallel/ganglia-monitor-core also installs a 'gstat' program
+CONFLICTS+=		ganglia-monitor-core-[0-9]*
 INFO_FILES=		yes
+
+TEST_DEPENDS+=		p5-Expect>=1.11:../../devel/p5-Expect
+
+# as of 9.11
+# TOTAL: 733
+# PASS:  512
+# SKIP:  219
+# XFAIL: 0
+# FAIL:  2
+# XPASS: 0
+# ERROR: 0
 
 # Exclude programs from PLIST which aren't built on a platform.
 PLIST_VARS+=		hostid stdbuf
-.if ${OPSYS} != "Interix"
 PLIST.hostid=		yes
-.endif
 
 # This should really only be defined if building stdbuf, however we cannot
 # set this variable after including compiler.mk, so we take the hit of
@@ -41,7 +48,7 @@ SUBST_STAGE.libname=	pre-configure
 SUBST_FILES.libname=	Makefile.in
 SUBST_SED.libname=	-e '/^src_libstdbuf_so_LDFLAGS/s,$$, -install_name ${PREFIX}/libexec/coreutils/glibstdbuf.so,'
 
-PROGS=	[ base64 basename cat chcon chgrp chmod chown chroot cksum comm \
+PROGS=	[ b2sum base32 base64 basename cat chcon chgrp chmod chown chroot cksum comm \
 	cp csplit cut date dd df dir dircolors dirname du hostid echo env \
 	expand expr factor false fmt fold groups head id install join kill \
 	link ln logname ls md5sum mkdir mkfifo mknod mktemp mv nice nl \
@@ -63,6 +70,11 @@ post-install:
 	  ${LN} -sf ${PREFIX}/${PKGMANDIR}/man1/g${f:Q}.1 ${DESTDIR}${PREFIX}/${PKGGNUDIR}${PKGMANDIR}/man1/${f:Q}.1; \
 	fi
 .endfor
+.if ${OPSYS} == "Darwin"
+	install_name_tool -id ${PREFIX}/libexec/coreutils/libstdbuf.so \
+	${DESTDIR}${PREFIX}/libexec/coreutils/libstdbuf.so
+.endif
+
 
 #CONFIGURE_ARGS+=	--enable-install-program=su
 #.if ${OPSYS} == "NetBSD" ||  ${OPSYS} == "FreeBSD" || \

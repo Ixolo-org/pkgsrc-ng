@@ -1,20 +1,20 @@
-# $NetBSD: Makefile,v 1.76 2016/04/10 16:39:28 joerg Exp $
-#
+# $NetBSD: Makefile,v 1.131 2026/08/03 13:12:29 wiz Exp $
 
-DISTNAME=		${PKGNAME_NOREV}
+DISTNAME=		notqmail-1.08
 PKGNAME=		qmail-1.03
-PKGREVISION=		20
+PKGREVISION=		54
 CATEGORIES=		mail
-MASTER_SITES=		http://qmail.org/
+MASTER_SITES=		${MASTER_SITE_GITHUB:=notqmail/}
+GITHUB_PROJECT=		notqmail
+GITHUB_RELEASE=		${DISTNAME}
 
 MAINTAINER=		schmonz@NetBSD.org
-HOMEPAGE=		http://cr.yp.to/qmail.html
-COMMENT=		Secure, reliable, efficient, simple, and fast MTA
+HOMEPAGE=		https://notqmail.org/
+COMMENT=		Community-driven open-source successor to qmail
 LICENSE=		public-domain
 
-DEPENDS+=		checkpassword-[0-9]*:../../sysutils/checkpassword
 DEPENDS+=		daemontools-[0-9]*:../../sysutils/daemontools
-DEPENDS+=		ucspi-tcp-[0-9]*:../../net/ucspi-tcp
+DEPENDS+=		{ucspi-tcp6>=1.10.7nb1,ucspi-tcp-[0-9]*}:../../net/ucspi-tcp6
 
 CONFLICTS+=		courier-maildirmake-[0-9]*
 CONFLICTS+=		courier-mta-[0-9]*
@@ -22,38 +22,45 @@ CONFLICTS+=		mirrordir-[0-9]*
 CONFLICTS+=		mutt<=1.4.2.1nb1
 CONFLICTS+=		netqmail-[0-9]*
 CONFLICTS+=		pulsar<=0.1.1
+CONFLICTS+=		qmail-run<=20170706
 
-NOT_FOR_UNPRIVILEGED=	yes
-
-WRKSRC=			${WRKDIR}/${DISTNAME}
-
-PKG_DESTDIR_SUPPORT=	destdir
-USE_TOOLS+=		nroff
-
-DJB_CONFIG_CMDS=	${ECHO} ${DESTDIR:Q}${QMAILDIR:Q} > conf-destdir
+DJB_CONFIG_CMDS+=	${ECHO} ${QMAIL_ALIAS_USER:Q}     > conf-users;
+DJB_CONFIG_CMDS+=	${ECHO} ${QMAIL_DAEMON_USER:Q}   >> conf-users;
+DJB_CONFIG_CMDS+=	${ECHO} ${QMAIL_LOG_USER:Q}      >> conf-users;
+DJB_CONFIG_CMDS+=	${ECHO} ${QMAIL_ROOT_USER:Q}     >> conf-users;
+DJB_CONFIG_CMDS+=	${ECHO} ${QMAIL_PASSWD_USER:Q}   >> conf-users;
+DJB_CONFIG_CMDS+=	${ECHO} ${QMAIL_QUEUE_USER:Q}    >> conf-users;
+DJB_CONFIG_CMDS+=	${ECHO} ${QMAIL_REMOTE_USER:Q}   >> conf-users;
+DJB_CONFIG_CMDS+=	${ECHO} ${QMAIL_SEND_USER:Q}     >> conf-users;
+DJB_CONFIG_CMDS+=	${ECHO} ${QMAIL_QMAIL_GROUP:Q}    > conf-groups;
+DJB_CONFIG_CMDS+=	${ECHO} ${QMAIL_NOFILES_GROUP:Q} >> conf-groups;
 DJB_BUILD_TARGETS=	man
-DJB_RESTRICTED=		no
+
+TEST_TARGET=		test
+#.include "../../devel/check/buildlink3.mk"
 
 PKG_SYSCONFSUBDIR=	qmail
 OWN_DIRS+=		${PKG_SYSCONFDIR} ${PKG_SYSCONFDIR}/alias
 OWN_DIRS+=		${PKG_SYSCONFDIR}/control ${PKG_SYSCONFDIR}/users
+OWN_DIRS+=		${PKG_SYSCONFDIR}/.pkgsrc-defaults-do-not-edit
 OWN_DIRS+=		${QMAILDIR} ${QMAIL_QUEUE_DIR}
 
 DOCDIR=			${PREFIX}/share/doc/qmail
 EGDIR=			${PREFIX}/share/examples/qmail
 SHAREDIR=		${PREFIX}/share/qmail
-PLIST_SUBST+=		DARWINSUFX=${DARWINSUFX:Q}
-MESSAGE_SUBST+=		DOCDIR=${DOCDIR:Q} EGDIR=${EGDIR:Q}
 FILES_SUBST+=		DOCDIR=${DOCDIR:Q} EGDIR=${EGDIR:Q}
-FILES_SUBST+=		OPENSSL=${OPENSSL:Q}
 FILES_SUBST+=		PKGMANDIR=${PKGMANDIR:Q} SHAREDIR=${SHAREDIR:Q}
 FILES_SUBST+=		QMAILDIR=${QMAILDIR:Q}
+FILES_SUBST+=		QMAIL_DAEMON_USER=${QMAIL_DAEMON_USER:Q}
+FILES_SUBST+=		QMAIL_QMAIL_GROUP=${QMAIL_QMAIL_GROUP:Q}
 FILES_SUBST+=		QMAIL_QUEUE_DIR=${QMAIL_QUEUE_DIR:Q}
 FILES_SUBST+=		QMAIL_QUEUE_EXTRA=${QMAIL_QUEUE_EXTRA:Q}
 FILES_SUBST+=		PKGNAME=${PKGNAME:Q}
+FILES_SUBST+=		WC=${WC:Q}
 
-SETUP_PROGRAMS=		dnsfq dnsip dnsptr hostname install ipmeprint
-SETUP_SCRIPTS=		config config-fast
+SETUP_PROGRAMS=		dnsfq dnsip dnsptr hostname ipmeprint
+SETUP_PROGRAMS+=	instpackage instchown instcheck
+SETUP_SCRIPTS=		config config-fast config-fast-pkgsrc
 
 MANDIRS=		man
 .for j in 1 5 7 8
@@ -65,11 +72,18 @@ INSTALLATION_DIRS+=	${EGDIR}/users
 
 .include "../../mk/bsd.prefs.mk"
 
-BUILD_DEFS+=		QMAILDIR QMAIL_QUEUE_DIR QMAIL_QUEUE_EXTRA
+BUILD_DEFS+=		QMAILDIR QMAILPATCHES QMAIL_QUEUE_DIR QMAIL_QUEUE_EXTRA
+BUILD_DEFS+=		QMAIL_ALIAS_USER QMAIL_DAEMON_USER QMAIL_LOG_USER
+BUILD_DEFS+=		QMAIL_ROOT_USER QMAIL_PASSWD_USER QMAIL_QUEUE_USER
+BUILD_DEFS+=		QMAIL_REMOTE_USER QMAIL_SEND_USER
+BUILD_DEFS+=		QMAIL_QMAIL_GROUP QMAIL_NOFILES_GROUP
 
 .if !empty(QMAIL_QUEUE_DIR:M${QMAILDIR}/*)
 PKG_FAIL_REASON+=	"QMAIL_QUEUE_DIR must not be under ${QMAILDIR}"
 .endif
+
+USE_TOOLS+=		tar
+MAKE_ENV+=		NROFF=${TRUE:Q}
 
 .if !empty(QMAIL_QUEUE_EXTRA)
 USE_TOOLS+=		expr
@@ -83,71 +97,119 @@ SUBST_SED.logging+=	-e 's|""|${QUEUE_EXTRA}|g'
 SUBST_MESSAGE.logging=	Setting QUEUE_EXTRA.
 .endif
 
-SUBST_CLASSES+=		caseclash
-SUBST_STAGE.caseclash=	do-configure
-SUBST_FILES.caseclash=	hier.c
-SUBST_SED.caseclash=	-e 's|"INSTALL"|"INSTALL${DARWINSUFX}"|g'
-SUBST_SED.caseclash+=	-e 's|"SENDMAIL"|"SENDMAIL${DARWINSUFX}"|g'
-
-SUBST_CLASSES+=		catpages
-SUBST_STAGE.catpages=	do-configure
-SUBST_FILES.catpages=	hier.c
-SUBST_SED.catpages=	-e 's|.*"man/cat[0-9]".*||g'
-SUBST_SED.catpages+=	-e 's|.*"tcp-environ\.5".*||g'	# also in ucspi-tcp
-
-SUBST_CLASSES+=		destdir
-SUBST_STAGE.destdir=	do-configure
-SUBST_FILES.destdir=	Makefile
-SUBST_SED.destdir=	-e 's|\(^load inst.*\.o\) auto_qmail\.o\(.*\)|\1 auto_destdir.o\2|g'
-SUBST_SED.destdir+=	-e 's|\(^	\./load inst.*\) auto_qmail\.o\(.*\)|\1 auto_destdir.o\2|g'
+SUBST_CLASSES+=		manpages
+SUBST_STAGE.manpages=	do-configure
+SUBST_FILES.manpages=	hier.c
+SUBST_SED.manpages+=	-e 's|.*"tcp-environ\.5".*||g'	# also in ucspi-tcp
 
 SUBST_CLASSES+=		paths
 SUBST_STAGE.paths=	do-configure
-SUBST_FILES.paths=	README.pkgsrc
-SUBST_SED.paths=	-e 's,@PKGNAME@,${PKGNAME:Q},g'
-SUBST_SED.paths+=	-e 's,@PKG_INFO@,${PKG_INFO:Q},g'
-SUBST_SED.paths+=	-e 's,@GREP@,${GREP:Q},g'
+SUBST_FILES.paths=	README.*
+SUBST_VARS.paths=	PKGNAME PKG_INFO PREFIX GREP
 
-SUBST_FILES.djbware+=	cdb_seek.c dns.c
+SUBST_CLASSES+=		config
+SUBST_STAGE.config=	do-configure
+SUBST_FILES.config=	config-fast-pkgsrc-defaults.sh
+SUBST_VARS.config=	SORT MV CP PKG_SYSCONFDIR QMAIL_QUEUE_EXTRA
 
-USERGROUP_PHASE=	configure
-PKG_GROUPS=		qmail nofiles
-PKG_USERS+=		alias:nofiles
-PKG_USERS+=		qmaill:nofiles qmaild:nofiles qmailp:nofiles
-PKG_USERS+=		qmailq:qmail qmailr:qmail qmails:qmail
+NOT_FOR_UNPRIVILEGED=		yes
+PKG_USERS_VARS+=		QMAIL_ALIAS_USER QMAIL_DAEMON_USER QMAIL_LOG_USER
+PKG_USERS_VARS+=		QMAIL_ROOT_USER QMAIL_PASSWD_USER QMAIL_QUEUE_USER
+PKG_USERS_VARS+=		QMAIL_REMOTE_USER QMAIL_SEND_USER
+PKG_GROUPS_VARS+=		QMAIL_QMAIL_GROUP QMAIL_NOFILES_GROUP
+PKG_GROUPS=			${QMAIL_QMAIL_GROUP} ${QMAIL_NOFILES_GROUP}
+PKG_USERS+=			${QMAIL_ALIAS_USER}:${QMAIL_NOFILES_GROUP}
+PKG_USERS+=			${QMAIL_DAEMON_USER}:${QMAIL_NOFILES_GROUP}
+PKG_USERS+=			${QMAIL_LOG_USER}:${QMAIL_NOFILES_GROUP}
+PKG_USERS+=			${QMAIL_PASSWD_USER}:${QMAIL_NOFILES_GROUP}
+PKG_USERS+=			${QMAIL_QUEUE_USER}:${QMAIL_QMAIL_GROUP}
+PKG_USERS+=			${QMAIL_REMOTE_USER}:${QMAIL_QMAIL_GROUP}
+PKG_USERS+=			${QMAIL_SEND_USER}:${QMAIL_QMAIL_GROUP}
 .for user in ${PKG_USERS:C/\:.*//}
-PKG_HOME.${user}=	${QMAILDIR}
+PKG_HOME.${user}=		${QMAILDIR}
 .endfor
-PKG_HOME.alias=		${QMAILDIR}/alias
+PKG_HOME.${QMAIL_ALIAS_USER}=	${QMAILDIR}/alias
 
-QMAIL_ROOT_ONLY_READABLES=	qmail-clean qmail-getpw qmail-local qmail-popup
-QMAIL_ROOT_ONLY_READABLES+=	qmail-pw2u qmail-remote qmail-rspawn qmail-send
-QMAIL_ROOT_ONLY_READABLES+=	splogger
-QMAIL_ROOT_ONLY_EVERYTHINGS=	qmail-lspawn qmail-newmrh qmail-newu qmail-start
+READMES=		README.pkgsrc
 
-SPECIAL_PERMS+=		${PREFIX}/bin/qmail-queue qmailq qmail 4555
-.for f in ${QMAIL_ROOT_ONLY_READABLES}
-SPECIAL_PERMS+=		${PREFIX}/bin/${f} root qmail 0711
-.endfor
-.for f in ${QMAIL_ROOT_ONLY_EVERYTHINGS}
-SPECIAL_PERMS+=		${PREFIX}/bin/${f} root qmail 0700
-.endfor
+PATCH_DIST_STRIP=		-p0
 
-OPSYSVARS+=		DARWINSUFX
-DARWINSUFX.Darwin=	.doc
-DARWINSUFX.*=		# empty
+# Record all patches applied, starting with the non-optional ones:
+QMAILPATCHES=			notqmail:${DEFAULT_DISTFILES}
 
-post-extract: post-extract-viruscan
-	${CP} ${FILESDIR}/README.pkgsrc ${WRKSRC}
-.if ${OPSYS} == "Darwin"
-.	for i in INSTALL SENDMAIL
-	  mv ${WRKSRC}/${i} ${WRKSRC}/${i}${DARWINSUFX}
-.	endfor
+QMAILPATCHES+=			tls:${TLSREMOTE_PATCH}
+TLSREMOTE_PATCH=		notqmail-1.07-tls-20200107-onlyremote-20230511.patch
+PATCHFILES+=			${TLSREMOTE_PATCH}
+SITES.${TLSREMOTE_PATCH}=	https://schmonz.com/software/tlsonlyremote/
+
+QMAILPATCHES+=			bigdns:${BIGDNS_PATCH}
+BIGDNS_PATCH=			qmail-103.patch
+PATCHFILES+=			${BIGDNS_PATCH}
+SITES.${BIGDNS_PATCH}=		https://www.ckdhr.com/ckd/
+PATCH_DIST_STRIP.${BIGDNS_PATCH}= -p1
+
+QMAILPATCHES+=				maildiruniq:${MAILDIRUNIQ_PATCH}
+MAILDIRUNIQ_PATCH=			qmail-1.03-maildir-uniq.patch
+PATCHFILES+=				${MAILDIRUNIQ_PATCH}
+SITES.${MAILDIRUNIQ_PATCH}=		http://www.memoryhole.net/qmail/
+PATCH_DIST_STRIP.${MAILDIRUNIQ_PATCH}=	-p1
+PATCH_DIST_CAT.${MAILDIRUNIQ_PATCH}=	\
+				${SED} -e 's|"057"|"\\\\057"|' \
+				-e 's|"072"|"\\\\072"|' \
+				-e 's|hostname|temporaryothername|g' \
+				-e 's|host|myhost|g' \
+				-e 's|temporaryothername|hostname|g' \
+				-e 's|"readwrite\.h"|<stdlib.h>|' \
+				-e 's|"sig\.h"|"readwrite.h"|' \
+				< ${MAILDIRUNIQ_PATCH}
+
+QMAILPATCHES+=			outgoingip:${OUTGOINGIP_PATCH}
+OUTGOINGIP_PATCH=		outgoingip.patch
+PATCHFILES+=			${OUTGOINGIP_PATCH}
+SITES.${OUTGOINGIP_PATCH}=	https://qmail.notqmail.org/
+
+QMAILPATCHES+=			spp:${SPP_PATCH}:${SPP_PATCHFILE_cmd:sh}
+SPP_PATCH=			qmail-spp-0.42.tar.gz
+PATCHFILES+=			${SPP_PATCH}
+SITES.${SPP_PATCH}=		${MASTER_SITE_SOURCEFORGE:=qmail-spp/}
+SPP_PATCHFILE=			./qmail-spp-0.42/netqmail-spp.diff
+SPP_PATCHFILE_cmd=		${BASENAME} ${SPP_PATCHFILE}
+PATCH_DIST_CAT.${SPP_PATCH}=	${TAR} -C ${WRKDIR} -zxf ${SPP_PATCH} ${SPP_PATCHFILE} \
+				&& ${CAT} ${WRKDIR}/${SPP_PATCHFILE} \
+				| ${SED} -e 's|sppfok \!= 1|sppfok == -1|'
+PATCH_DIST_STRIP.${SPP_PATCH}=	-p1
+LICENSE+=			AND gnu-gpl-v2
+
+.include "options.mk"
+
+post-extract:
+	for i in ${READMES}; do						\
+		${CP} ${FILESDIR}/$$i ${WRKSRC} || ${TRUE};		\
+	done
+	${CP} ${FILESDIR}/config-fast-pkgsrc-defaults.sh ${WRKSRC}
+	for i in FILES; do						\
+		${TOUCH} ${WRKSRC}/$$i;					\
+	done
+
+USE_TOOLS+=			sleep
+post-build:
+.if defined(MANZ)
+	cd ${WRKSRC} && \
+	${SLEEP} 2 && \
+	${SED} -e 's|\(.*"man/man[0-9]",".*\.[0-9]\)|\1.gz|g' \
+		< hier.c > hier.c.tmp && \
+		${MV} hier.c.tmp hier.c && \
+	${MAKE} instchown instcheck
 .endif
+	cd ${WRKSRC} && \
+	${SED} -e 's|${QMAILDIR}/control/|${PKG_SYSCONFDIR}/.pkgsrc-defaults-do-not-edit/|' \
+		< config-fast > config-fast-pkgsrc && \
+	${CAT} ${WRKSRC}/config-fast-pkgsrc-defaults.sh \
+		>> config-fast-pkgsrc
 
 pre-install:
 	${MKDIR} ${DESTDIR}${QMAILDIR}
-	${MKDIR} ${DESTDIR}${QMAIL_QUEUE_DIR}
+	${MKDIR} ${DESTDIR}/tmp${QMAIL_QUEUE_DIR}
 	# keep in sync with INSTALL:PRE-INSTALL
 	${LN} -s ${DESTDIR}${EGDIR}/alias	${DESTDIR}${QMAILDIR}/alias
 	${LN} -s ${DESTDIR}${PREFIX}/bin	${DESTDIR}${QMAILDIR}/bin
@@ -155,27 +217,17 @@ pre-install:
 	${LN} -s ${DESTDIR}${EGDIR}/control	${DESTDIR}${QMAILDIR}/control
 	${LN} -s ${DESTDIR}${DOCDIR}		${DESTDIR}${QMAILDIR}/doc
 	${LN} -s ${DESTDIR}${PREFIX}/${PKGMANDIR} ${DESTDIR}${QMAILDIR}/man
-	${LN} -s ${DESTDIR}${QMAIL_QUEUE_DIR}	${DESTDIR}${QMAILDIR}/queue
+	${LN} -s ${DESTDIR}/tmp${QMAIL_QUEUE_DIR} ${DESTDIR}${QMAILDIR}/queue
 	${LN} -s ${DESTDIR}${EGDIR}/users	${DESTDIR}${QMAILDIR}/users
 
-post-install: post-install-viruscan
-	# allow packaging as non-root, fix at install time with SPECIAL_PERMS
-	${CHMOD} 0755 ${DESTDIR}${PREFIX}/bin/qmail-queue
-.	for f in ${QMAIL_ROOT_ONLY_READABLES} ${QMAIL_ROOT_ONLY_EVERYTHINGS}
-	  ${CHMOD} 0755 ${DESTDIR}${PREFIX}/bin/${f}
-.	endfor
-	# qmail's installer sets strange permissions, set them back
-.	for i in bin boot
-	  ${CHGRP} ${BINGRP} ${DESTDIR}${QMAILDIR}/${i}
-.	endfor
-.	for i in doc
-	  ${CHGRP} ${SHAREGRP} ${DESTDIR}${QMAILDIR}/${i}
-.	endfor
-.	for i in ${MANDIRS}
-	  ${CHGRP} ${MANGRP} ${DESTDIR}${QMAILDIR}/${i}
-.	endfor
+do-install:
+	cd ${WRKSRC}; \
+	DESTDIR=${DESTDIR:Q} ./instpackage
 
-	${INSTALL_DATA} ${WRKSRC}/README.pkgsrc ${DESTDIR}${DOCDIR}
+post-install:
+	for i in ${READMES}; do						\
+		${INSTALL_DATA} ${WRKSRC}/$$i ${DESTDIR}${DOCDIR};	\
+	done
 
 	${INSTALL_PROGRAM_DIR} ${DESTDIR}${SHAREDIR}/setup
 	for i in ${SETUP_PROGRAMS}; do					\

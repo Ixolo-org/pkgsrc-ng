@@ -1,11 +1,18 @@
-@comment $NetBSD: PLIST,v 1.1 2015/02/04 10:08:34 wiz Exp $
-${PYSITELIB}/${EGG_FILE}
-${PYSITELIB}/_version.py
-${PYSITELIB}/_version.pyc
-${PYSITELIB}/_version.pyo
-${PYSITELIB}/configobj.py
-${PYSITELIB}/configobj.pyc
-${PYSITELIB}/configobj.pyo
-${PYSITELIB}/validate.py
-${PYSITELIB}/validate.pyc
-${PYSITELIB}/validate.pyo
+@comment $NetBSD: PLIST,v 1.12 2025/04/12 09:50:46 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/configobj/__init__.py
+${PYSITELIB}/configobj/__init__.pyc
+${PYSITELIB}/configobj/__init__.pyo
+${PYSITELIB}/configobj/_version.py
+${PYSITELIB}/configobj/_version.pyc
+${PYSITELIB}/configobj/_version.pyo
+${PYSITELIB}/configobj/validate.py
+${PYSITELIB}/configobj/validate.pyc
+${PYSITELIB}/configobj/validate.pyo
+${PYSITELIB}/validate/__init__.py
+${PYSITELIB}/validate/__init__.pyc
+${PYSITELIB}/validate/__init__.pyo

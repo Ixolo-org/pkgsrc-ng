@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2016/06/16 04:06:06 markd Exp $
+$NetBSD: distinfo,v 1.13 2026/03/26 08:07:42 markd Exp $
 
-SHA1 (tex-hyphen-esperanto-40340/hyphen-esperanto.tar.xz) = 225bc500e83c54ce9c7b2dd1dcd62b971b950d80
-RMD160 (tex-hyphen-esperanto-40340/hyphen-esperanto.tar.xz) = b694a175960bf9ee8f6cd6ecf16a1fa3fec92100
-SHA512 (tex-hyphen-esperanto-40340/hyphen-esperanto.tar.xz) = 15835f85b534c4f3078a090e4a6b8167b0ee4be42416614c1e4d696197ab721c303222c6610a5fd77c0d9065f61cbb6dfa5193cfd4d8de4eb31fb574191e5b0f
-Size (tex-hyphen-esperanto-40340/hyphen-esperanto.tar.xz) = 11216 bytes
+BLAKE2s (hyphen-esperanto.r78069.tar.xz) = ba33868c5f0ecf487980a0fe3554d6447ea239a40808f5b9ce18718f8d884b50
+SHA512 (hyphen-esperanto.r78069.tar.xz) = d43949e34e612601dd0c1a173426de32011cee025fe27b0d48b3359f2088787254b8989ddbdc94bc64038facbe0386a2da512edd0f854ee02b62ffc06a6a2d1c
+Size (hyphen-esperanto.r78069.tar.xz) = 10668 bytes

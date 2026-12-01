@@ -1,8 +1,9 @@
-# $NetBSD: Makefile,v 1.5 2016/07/09 13:04:06 wiz Exp $
+# $NetBSD: Makefile,v 1.16 2023/08/14 05:25:17 wiz Exp $
 
 VERSION=		e518a90eade4ca538468b6640dccb651e6034b9e
 DISTNAME=		${VERSION}
 PKGNAME=		monitoring-0.9.5
+PKGREVISION=		5
 CATEGORIES=		sysutils
 MASTER_SITES=		https://github.com/sebastien/monitoring/archive/
 
@@ -13,8 +14,8 @@ LICENSE=		modified-bsd
 
 WRKSRC=			${WRKDIR}/monitoring-${VERSION}
 
-REPLACE_PYTHON+=	Sources/monitoring.py Scripts/monitoring
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # not yet ported as of 0.9.5
+REPLACE_PYTHON+=		Sources/monitoring.py Scripts/monitoring
+PYTHON_VERSIONS_ACCEPTED=	27 # not yet ported as of 0.9.5
 
 DOCDIR=			${PREFIX}/share/doc/monitoring
 EXPDIR=			${PREFIX}/share/examples/monitoring
@@ -27,5 +28,5 @@ post-install:
 	${INSTALL_DATA} ${WRKSRC}/README.rst ${DESTDIR}${DOCDIR}
 
 .include "../../lang/python/application.mk"
-.include "../../lang/python/distutils.mk"
+.include "../../lang/python/egg.mk"
 .include "../../mk/bsd.pkg.mk"

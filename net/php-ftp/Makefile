@@ -1,6 +1,7 @@
-# $NetBSD: Makefile,v 1.19 2016/04/02 09:05:23 taca Exp $
+# $NetBSD: Makefile,v 1.23 2025/02/08 03:18:21 taca Exp $
 
 MODNAME=		ftp
+PKGREVISION=		4
 CATEGORIES+=		net
 COMMENT=		PHP extension for FTP access
 
@@ -10,7 +11,7 @@ CONFIGURE_ARGS+=	--enable-${MODNAME}
 
 # adjust so that the pkg gets built with SSL support
 LIBS+=			-lssl -lcrypto
-CFLAGS+=		-DHAVE_OPENSSL_EXT
+CFLAGS+=		-DHAVE_OPENSSL_EXT -DHAVE_FTP_SSL
 
 .include "../../lang/php/ext.mk"
 .include "../../security/openssl/buildlink3.mk"

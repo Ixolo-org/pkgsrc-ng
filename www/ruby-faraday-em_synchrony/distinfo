@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2025/08/02 05:58:39 taca Exp $
+
+BLAKE2s (faraday-em_synchrony-1.0.1.gem) = 2a3649fdf7569acde8991b982ee91c32d92fb55e1aaebb182eba8f41c7d35d27
+SHA512 (faraday-em_synchrony-1.0.1.gem) = 0720a90df385edbb5a7db586dcdc79f3f71c4e5db29567b33eb5339ba3bfafe93e3fd1f1d54014b513926d477e32fdef66b5514bfa3a4810bf37bcc5f589700f
+Size (faraday-em_synchrony-1.0.1.gem) = 8704 bytes

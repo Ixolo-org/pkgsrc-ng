@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.29 2016/08/03 10:23:28 adam Exp $
+# $NetBSD: Makefile,v 1.70 2026/09/02 19:04:47 wiz Exp $
 #
 
 DISTNAME=	gchore-1.0
-PKGREVISION=	26
+PKGREVISION=	64
 CATEGORIES=	x11 time
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=gchore/}
 
 MAINTAINER=	root@garbled.net
-HOMEPAGE=	http://gchore.sourceforge.net/
+HOMEPAGE=	https://gchore.sourceforge.net/
 COMMENT=	Chore reminder tool with gtk UI
 
 USE_TOOLS+=		pkg-config

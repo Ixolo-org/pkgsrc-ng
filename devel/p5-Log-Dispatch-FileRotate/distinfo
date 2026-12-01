@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2015/11/03 03:28:25 agc Exp $
+$NetBSD: distinfo,v 1.16 2021/10/26 10:16:52 nia Exp $
 
-SHA1 (Log-Dispatch-FileRotate-1.19.tar.gz) = 2365be58057044938a782a219edd037724de77ce
-RMD160 (Log-Dispatch-FileRotate-1.19.tar.gz) = 3f17d3f24eca2ad76cb3264cfd9a28e253d4b647
-SHA512 (Log-Dispatch-FileRotate-1.19.tar.gz) = 3c981e4703ca8f6f38581ba9ed6a2810b33058a67867791f055df49dd6abba0e4ebd5c29bd4f0c392e4ecc8f17d36ac92754b6966a9d2258c3fa2e6b916e6f49
-Size (Log-Dispatch-FileRotate-1.19.tar.gz) = 15012 bytes
+BLAKE2s (Log-Dispatch-FileRotate-1.38.tar.gz) = c72d5e48ccd269b9b1357373fdd1b4ec5eba9e382ce60f66abfa43c836ff416c
+SHA512 (Log-Dispatch-FileRotate-1.38.tar.gz) = 0e4b292811b4dbff7230ccbef32c830190689fb2347e92c70e8b3b44ac9219da78cbd69c77faf4c9ac7421b2266eaa1323b34bc815ef32a9a8e809c8afb8bec2
+Size (Log-Dispatch-FileRotate-1.38.tar.gz) = 30103 bytes

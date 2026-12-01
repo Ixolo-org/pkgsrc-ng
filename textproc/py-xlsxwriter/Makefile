@@ -1,19 +1,18 @@
-# $NetBSD: Makefile,v 1.8 2016/08/09 09:13:54 fhajny Exp $
+# $NetBSD: Makefile,v 1.80 2025/09/22 09:23:08 adam Exp $
 
-DISTNAME=	XlsxWriter-0.9.3
+DISTNAME=	xlsxwriter-3.2.9
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME:tl}
-CATEGORIES=	misc
-MASTER_SITES=	${MASTER_SITE_GITHUB:=jmcnamara/}
+CATEGORIES=	textproc python
+MASTER_SITES=	${MASTER_SITE_PYPI:=X/XlsxWriter/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://github.com/jmcnamara/XlsxWriter/
+HOMEPAGE=	https://github.com/jmcnamara/XlsxWriter
 COMMENT=	Python module for creating Excel XLSX files
 LICENSE=	2-clause-bsd
 
-GITHUB_PROJECT=	XlsxWriter
-GITHUB_TAG=	RELEASE_${PKGVERSION_NOREV}
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
 
 USE_LANGUAGES=	# none
 
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

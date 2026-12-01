@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2025/01/01 14:28:57 mef Exp $
+
+BLAKE2s (R/webshot_0.5.5.tar.gz) = 871f79e6cbb7752513965e6b52cb9c657ccf0ab2109c1b98de9008267a7f072d
+SHA512 (R/webshot_0.5.5.tar.gz) = 7cfde3a9e1e62b8081ca486921d707e7f6d74acf60bae53db4fa332dce7c36e876130040587bf4d81634cbde27824bd3bca74c949a58f1c2f038188ed7841173
+Size (R/webshot_0.5.5.tar.gz) = 160015 bytes

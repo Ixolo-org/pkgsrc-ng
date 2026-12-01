@@ -1,23 +1,21 @@
-# $NetBSD: Makefile,v 1.5 2016/07/09 13:03:30 wiz Exp $
+# $NetBSD: Makefile,v 1.16 2026/04/15 08:12:44 adam Exp $
 
-DISTNAME=	v1.0.0
-PKGNAME=	${PYPKGPREFIX}-acoustid-1.0.0
-CATEGORIES=	audio
-MASTER_SITES=	https://github.com/sampsyo/pyacoustid/archive/
-DIST_SUBDIR=	pyacoustid
+DISTNAME=	pyacoustid-1.3.1
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME:S/^py//}
+CATEGORIES=	audio python
+MASTER_SITES=	${MASTER_SITE_PYPI:=p/pyacoustid/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	https://github.com/sampsyo/pyacoustid
 COMMENT=	Audio fingerprinting
 LICENSE=	mit
 
+TOOL_DEPENDS+=	${PYPKGPREFIX}-poetry-core>=1.0.0:../../devel/py-poetry-core
 DEPENDS+=	${PYPKGPREFIX}-audioread-[0-9]*:../../audio/py-audioread
+DEPENDS+=	${PYPKGPREFIX}-requests-[0-9]*:../../devel/py-requests
 DEPENDS+=	chromaprint-[0-9]*:../../audio/chromaprint
 
-WRKSRC=		${WRKDIR}/pyacoustid-1.0.0
 USE_LANGUAGES=	# none
-EGG_NAME=	pyacoustid-1.0.0
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # not yet ported as of 1.0.0
 
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

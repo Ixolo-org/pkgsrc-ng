@@ -1,4 +1,4 @@
-# $NetBSD: Makefile.common,v 1.31 2016/03/30 15:55:44 taca Exp $
+# $NetBSD: Makefile.common,v 1.45 2022/10/05 16:16:54 taca Exp $
 #
 # used by net/isc-dhcp4/Makefile
 # used by net/isc-dhcpd4/Makefile
@@ -8,29 +8,30 @@
 DISTNAME=		dhcp-${VERSION}
 DHVER=			${DISTNAME:S/dhcp-//:S/-P/p/}
 CATEGORIES=		net
-MASTER_SITES=		ftp://ftp.isc.org/isc/dhcp/${VERSION}/ \
-			http://ftp.isc.org/isc/dhcp/${VERSION}/
+MASTER_SITES=		ftp://ftp.isc.org/isc/dhcp/${VERSION}/
+MASTER_SITES+=		http://ftp.isc.org/isc/dhcp/${VERSION}/
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		https://www.isc.org/sw/dhcp
-LICENSE=		isc
+HOMEPAGE=		https://www.isc.org/dhcp/
+LICENSE=		mpl-2.0
 
-CONFLICTS+=		isc-dhcp-base-3.*{,nb*}
+CONFLICTS+=		isc-dhcp-base-3.*
 
-VERSION=		4.3.4
+VERSION=		4.4.3-P1
 
 .include "../../mk/bsd.prefs.mk"
 
 GNU_CONFIGURE=		yes
+GNU_CONFIGURE_STRICT=	no # has several configure programs
 DHCP_HOME?=		${VARBASE}/db/isc-dhcp
 DHCP_PID?=		${VARBASE}/run/isc-dhcp
 PKG_SYSCONFSUBDIR=	dhcp
 
 USE_TOOLS+=		gmake gunzip gzip tar
-USE_LANGUAGES+=		c c++
+USE_LANGUAGES+=		c99 c++
 
-PATCHDIR=		${.CURDIR}/../isc-dhcp4/patches
-DISTINFO_FILE= 		${.CURDIR}/../isc-dhcp4/distinfo
+PATCHDIR=		${.CURDIR}/../../net/isc-dhcp4/patches
+DISTINFO_FILE=		${.CURDIR}/../../net/isc-dhcp4/distinfo
 EGDIR=			${PREFIX}/share/examples/${PKGBASE}
 BUILD_DEFS+=		VARBASE DHCP_HOME DHCP_PID
 
@@ -57,11 +58,14 @@ CONFIGURE_ENV.NetBSD+=	ac_cv_file__dev_random=yes
 CONFIGURE_ARGS.NetBSD+=	--with-randomdev=/dev/random
 .endif
 
+CPPFLAGS.SunOS+=	-D_XOPEN_SOURCE=600 -D__EXTENSIONS__
+LDFLAGS.SunOS+=		-lnsl
+
 SUBST_CLASSES+=		config
 SUBST_STAGE.config=	pre-configure
 SUBST_FILES.config=	includes/dhcpd.h
 SUBST_VARS.config=	PREFIX PKG_SYSCONFDIR
-SUBST_MESSAGE.config=   Fixing configuration files.
+SUBST_MESSAGE.config=	Fixing configuration files.
 
 BUILD_DIRS=	${BUILD_SUBDIR}
 INSTALL_DIRS=	${SUBDIR}
@@ -69,7 +73,7 @@ INSTALL_DIRS=	${SUBDIR}
 # XXX This crap should replaced by a dependency on net/libbind, but
 # that seems to be a different version of libbind.
 post-extract:
-	(cd ${WRKSRC}/bind && gunzip -c bind.tar.gz | tar xf -)
+	cd ${WRKSRC}/bind && ${TAR} -zxf bind.tar.gz
 
 BIND_CONFIGURE_ARGS+=	--disable-kqueue
 BIND_CONFIGURE_ARGS+=	--disable-epoll
@@ -81,8 +85,9 @@ BIND_CONFIGURE_ARGS+=	--enable-threads=no
 BIND_CONFIGURE_ARGS+=	--with-export-includedir=${WRKSRC}/bind/include
 BIND_CONFIGURE_ARGS+=	--with-export-libdir=${WRKSRC}/bind/lib
 BIND_CONFIGURE_ARGS+=	--with-gssapi=no
+BIND_CONFIGURE_ARGS+=	--with-python=no
 
-BIND_WRKSRC=		${WRKSRC}/bind/bind-9.9.8-P4
+BIND_WRKSRC=		${WRKSRC}/bind/bind-9.11.36
 
 post-configure:
 	${RUN}${_ULIMIT_CMD}					\
@@ -93,4 +98,5 @@ post-configure:
 				${CONFIGURE_ARGS}		\
 				${BIND_CONFIGURE_ARGS}
 
+.include "../../devel/zlib/buildlink3.mk"
 .include "../../security/openssl/buildlink3.mk"

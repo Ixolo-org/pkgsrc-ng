@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.1 2016/09/13 16:00:15 taca Exp $
+# $NetBSD: Makefile,v 1.29 2026/08/11 15:21:52 taca Exp $
 
 PLUGIN=		password
 
@@ -6,12 +6,14 @@ MAINTAINER=	taca@NetBSD.org
 COMMENT=	Password change plugin for roundcube
 LICENSE=	gnu-gpl-v3
 
-PLUGIN=		password
+DEPENDS+=	tcl-expect>=5.32.1:../../lang/tcl-expect
 
-REPLACE_PYTHON=	plugins/password/helpers/chpass-wrapper.py
+REPLACE_PERL+=		plugins/password/helpers/change_ldap_pass.pl
+REPLACE_PYTHON+=	plugins/password/helpers/chpass-wrapper.py
 
-do-install: plugin-install
+DISTINFO_FILE=	${PKGDIR}/distinfo
 
 .include "../../mail/roundcube/plugins.mk"
+.include "../../lang/perl5/module.mk"
 .include "../../lang/python/application.mk"
 .include "../../mk/bsd.pkg.mk"

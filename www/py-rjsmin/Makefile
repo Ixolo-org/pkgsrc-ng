@@ -1,0 +1,16 @@
+# $NetBSD: Makefile,v 1.7 2025/10/20 12:28:19 adam Exp $
+
+DISTNAME=	rjsmin-1.2.5
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
+CATEGORIES=	www python
+MASTER_SITES=	${MASTER_SITE_PYPI:=r/rjsmin/}
+
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://github.com/ndparker/rjsmin
+COMMENT=	Fast Javascript minifier for Python
+LICENSE=	apache-2.0
+
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+
+.include "../../lang/python/wheel.mk"
+.include "../../mk/bsd.pkg.mk"

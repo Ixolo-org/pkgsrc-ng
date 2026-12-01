@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/04 01:32:18 agc Exp $
+$NetBSD: distinfo,v 1.9 2026/09/06 11:03:07 markd Exp $
 
-SHA1 (kcron-4.14.3.tar.xz) = b39ad9bb9528a04cead1fff522f70c1d770fb9eb
-RMD160 (kcron-4.14.3.tar.xz) = 531caf8687803dd806dea4aed7e44683f3515a42
-SHA512 (kcron-4.14.3.tar.xz) = 4e44c826380c3d31933cc4fe97739c2a5d3c6d4c75df12c0d0b7a3e7adb246135be3b5c0e57dfd44580aee24dfb5490363fda8a263dde9af6cb7d489caf9373b
-Size (kcron-4.14.3.tar.xz) = 174656 bytes
+BLAKE2s (kcron-26.08.0.tar.xz) = bcd3a2418bc9b4a106713de210cde057ada8d681edb615f04eeea38ff2498211
+SHA512 (kcron-26.08.0.tar.xz) = 99eb4a8522a39443797493fc234b998683538096af84e091f00885d584061dd96ba7211b12cad07fd7b4d1e65acc2fc8086ef2110a6bd9336c8630cf4d24fe54
+Size (kcron-26.08.0.tar.xz) = 904696 bytes

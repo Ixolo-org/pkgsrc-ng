@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.19 2015/11/03 01:43:51 agc Exp $
+$NetBSD: distinfo,v 1.33 2026/03/29 09:16:04 wiz Exp $
 
-SHA1 (JSON-2.90.tar.gz) = 8f0ffe72cbe9e6287d7ecafcf19b31cc297364c2
-RMD160 (JSON-2.90.tar.gz) = 629becc378221dadbd01162c26dabec2ea7550cc
-SHA512 (JSON-2.90.tar.gz) = 72462a468aa37da73d164c91b5123c237c268f87215019fae49b7f212b0a25e0b48cd57b3cf0bd93c9fff6afc553b2417faafc0c319e62cb0cf4b1cf432698e7
-Size (JSON-2.90.tar.gz) = 85333 bytes
+BLAKE2s (JSON-4.11.tar.gz) = e37790572f053fceace5163fa0cae0add72384aa380f8e6af4fa37f9cbbe6ed9
+SHA512 (JSON-4.11.tar.gz) = 45ff2c020074e9279f6f98da819af4079ce2dec07c4e908ccd9af9f66b38e451dfa3edec30ef00d43c00b926e304380e602979acf8becb73ac3f7e9497276558
+Size (JSON-4.11.tar.gz) = 92419 bytes

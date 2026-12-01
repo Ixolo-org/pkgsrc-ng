@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2023/06/11 08:59:04 mef Exp $
+
+BLAKE2s (R/dichromat_2.0-0.1.tar.gz) = 28df2e1f1aeb895d53fe350aaea4dfd0c9fece29e30c3ca835043c1ce68db4f0
+SHA512 (R/dichromat_2.0-0.1.tar.gz) = a3038117d91613874608396b49c78f7a4bbbb41799af48dfa5af9efdeda65d2b2f6b4babaebd397e5317cd806b33f442ef96a9399cef7227fe86b24bd45df12f
+Size (R/dichromat_2.0-0.1.tar.gz) = 84897 bytes

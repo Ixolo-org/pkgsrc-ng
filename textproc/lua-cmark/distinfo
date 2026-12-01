@@ -1,0 +1,6 @@
+$NetBSD: distinfo,v 1.4 2024/08/10 12:43:27 nia Exp $
+
+BLAKE2s (lua-cmark-0.31.1.tar.gz) = 72d7f13917253a25a3280b0358d01e6e3f86a5fccf3a9cf7242365f535056d12
+SHA512 (lua-cmark-0.31.1.tar.gz) = 3bf101c10e6e726d224f1f84502f909209679a894becde61e0b920d9d54caee185f3cd13610a5427e750e5327c8bf7e7a9367cec929a9e05209120cc26aabead
+Size (lua-cmark-0.31.1.tar.gz) = 235523 bytes
+SHA1 (patch-Makefile) = 90ecd6f58a5c01cccc4dc8dba53086683c7b2e8e

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2024/11/12 22:29:55 markd Exp $
+
+BLAKE2s (atveryend.r72507.tar.xz) = 257594d7aecf4a5232d404e603773d76b20b3602ea751a51bd13908a0a06fad2
+SHA512 (atveryend.r72507.tar.xz) = 7ed1e0c2480b592b4b8350274b57bc2b5549f2e971f9d3e33fb2352c5ca7f0461a6fd74facd67b1e48cb4a5fcba5e6e41fe02595b057dc4d1ca76be50554e16e
+Size (atveryend.r72507.tar.xz) = 1160 bytes

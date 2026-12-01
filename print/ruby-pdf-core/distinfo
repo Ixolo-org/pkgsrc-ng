@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2016/03/15 14:59:59 taca Exp $
+$NetBSD: distinfo,v 1.12 2024/03/05 13:28:43 taca Exp $
 
-SHA1 (pdf-core-0.6.1.gem) = 1e2868d0969f308e5d0c02c6320f68e8ebe53baa
-RMD160 (pdf-core-0.6.1.gem) = d51cda1bfaff6c452971a4489ac802f7382291a4
-SHA512 (pdf-core-0.6.1.gem) = dc9074658cb4037fc1ab4f51a19bd67396c31ef18ac5c89e94563711eced8a7a6ec642e907564c92453cac08cd7a09f6da6f6da87536475cce8238cef087467a
-Size (pdf-core-0.6.1.gem) = 43008 bytes
+BLAKE2s (pdf-core-0.10.0.gem) = 803b77a2da3b7e51411ca933084d316ea078a0bd5f62e07d7d7b112d027e715c
+SHA512 (pdf-core-0.10.0.gem) = bf81860525d97118406e9296b28d5d6fad11b3213c2475a7bc509067d5e5cb776934a5b4172432f0d05b3358d4cb9e5da6e01b3410b9bcd8e85b9be7ce852bda
+Size (pdf-core-0.10.0.gem) = 48640 bytes

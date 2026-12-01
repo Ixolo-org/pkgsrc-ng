@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2026/03/12 15:56:25 taca Exp $
+
+BLAKE2s (typhoeus-1.6.0.gem) = ec41a3fec6f37bfbd9e48a6411eb470ea69e7e28c444ad5221abeeefa5bd6bef
+SHA512 (typhoeus-1.6.0.gem) = bcb0497236db06012716fb0d576f90c187f85f911bfb9f19da1c9ae199b2167678b365477256e6bdf08a2bcc0de73b562b58cd613f14cabeb8cde9a841f2c239
+Size (typhoeus-1.6.0.gem) = 39424 bytes

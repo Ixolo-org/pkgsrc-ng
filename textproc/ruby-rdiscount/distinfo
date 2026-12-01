@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.9 2026/05/31 14:10:10 taca Exp $
+
+BLAKE2s (rdiscount-2.2.7.5.gem) = 5182379029893f7932590e83827daf5f57915de4eded97f3aaa1209ecc984163
+SHA512 (rdiscount-2.2.7.5.gem) = fe02aa62cc5624959a8e8b86484ab7a531b25cb98cc7451c6292d51985602d619966277dcabb7cced1f19f24778b44f3fb075830e08883f3db98b3a9f0dabcd6
+Size (rdiscount-2.2.7.5.gem) = 76288 bytes

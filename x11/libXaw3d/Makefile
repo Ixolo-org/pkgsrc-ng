@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.3 2016/01/06 21:42:27 leot Exp $
-#
+# $NetBSD: Makefile,v 1.9 2024/03/03 10:04:01 wiz Exp $
 
-DISTNAME=	libXaw3d-1.6.2
+DISTNAME=	libXaw3d-1.6.6
 CATEGORIES=	x11
 MASTER_SITES=	${MASTER_SITE_XORG:=lib/}
-EXTRACT_SUFX=	.tar.bz2
+EXTRACT_SUFX=	.tar.xz
 
-MAINTAINER=	rodent@NetBSD.org
-HOMEPAGE=	http://xorg.freedesktop.org/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://xorg.freedesktop.org/
 COMMENT=	X 3D Athena Widget Set
 #LICENSE=	x11 # AND others
 

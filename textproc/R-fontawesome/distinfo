@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2025/01/02 11:38:59 mef Exp $
+
+BLAKE2s (R/fontawesome_0.5.3.tar.gz) = c82c033fca0e7b5949624e5f84a4344c614b23291bf006539854a70104a2f958
+SHA512 (R/fontawesome_0.5.3.tar.gz) = 4880a1771c394e57215bcc8707ff40204e3113f21b769e69749eba941cb85c0d78199795a1609abfd38cc7044eb20665888a16f185342f5d081afcae0481c4d5
+Size (R/fontawesome_0.5.3.tar.gz) = 1320479 bytes

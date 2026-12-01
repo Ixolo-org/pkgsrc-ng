@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.7 2015/11/04 02:47:35 agc Exp $
+$NetBSD: distinfo,v 1.17 2025/11/03 06:07:23 taca Exp $
 
-SHA1 (jquery-rails-3.1.2.gem) = fb3dbc7f60f23b9a96f00080772e6239cdbec37a
-RMD160 (jquery-rails-3.1.2.gem) = c8167eddef0060605522a768df9f3743ff34519b
-SHA512 (jquery-rails-3.1.2.gem) = b6beb89fff8fdcb29d8a26da1ce0e82073f18a9643886e9367e7021a65ae8d80080a969b6146d4dea8ebd0a7b6af94fadda56c5a2fc52cd68cfbc2cb0edc1335
-Size (jquery-rails-3.1.2.gem) = 190464 bytes
+BLAKE2s (jquery-rails-4.6.1.gem) = 6362281dbe364c30af8907e9140d8dd8da92172d0d78fcf9198af779ec9222ee
+SHA512 (jquery-rails-4.6.1.gem) = d15401b1cbc6189dc21e5856cc2846ecd138ef62fa5f6c2e44c24624f9a6ed23fef4e4e44d16917caeada975ef126e09612e68620906ff803d9246bec9ae771a
+Size (jquery-rails-4.6.1.gem) = 523776 bytes

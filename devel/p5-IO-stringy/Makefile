@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.37 2016/06/08 19:23:04 wiz Exp $
+# $NetBSD: Makefile,v 1.48 2026/07/16 19:02:39 wiz Exp $
 #
 
 DISTNAME=	IO-stringy-2.111
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	2
+PKGREVISION=	12
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=IO/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/IO-stringy/
+HOMEPAGE=	https://metacpan.org/release/IO-stringy
 COMMENT=	Perl class for I/O on in-core objects like strings and arrays
 LICENSE=	${PERL5_LICENSE}
 

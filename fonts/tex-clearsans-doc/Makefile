@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.1 2015/05/08 11:27:35 wiz Exp $
+# $NetBSD: Makefile,v 1.6 2025/05/09 23:27:55 markd Exp $
 
 DISTNAME=	clearsans.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-2014
-TEXLIVE_REV=	34405
+PKGNAME=	tex-${DISTNAME:S/./-/}-2025
+TEXLIVE_REV=	74767
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/clearsans
+HOMEPAGE=	https://ctan.org/pkg/clearsans
 COMMENT=	Documentation for tex-clearsans
-LICENSE=	apache-2.0
+LICENSE=	apache-2.0 AND lppl-1.3c
 
 .include "../../print/texlive/package.mk"
 .include "../../mk/bsd.pkg.mk"

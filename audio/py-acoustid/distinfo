@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 01:12:46 agc Exp $
+$NetBSD: distinfo,v 1.8 2026/04/15 08:12:44 adam Exp $
 
-SHA1 (pyacoustid/v1.0.0.tar.gz) = c5fee198dd91e9aa3f5f26d1884e1127a0038e6a
-RMD160 (pyacoustid/v1.0.0.tar.gz) = 188a08842bcdba9220726327f3a5475cbe4dcf86
-SHA512 (pyacoustid/v1.0.0.tar.gz) = b61266a045c76788122e8758fc3ff5e90e322df5030f45338a1463464251bbb63bda05f12f6c475432bbfe368858f905b10ab7f543690b89ce7127ecb11b2577
-Size (pyacoustid/v1.0.0.tar.gz) = 9816 bytes
+BLAKE2s (pyacoustid-1.3.1.tar.gz) = ac400b8d2f7963ed3ac9ea7e4a1cf629c3edd743d05adb64a79e9aa81f755a4f
+SHA512 (pyacoustid-1.3.1.tar.gz) = a924c431e5a03be091573ebc5c189be3b4e69cc7a6009e247b7750289be2304206aead779e383faab3a12e4ce71405a2436304e0151434def0a78f66f2ac2eaa
+Size (pyacoustid-1.3.1.tar.gz) = 16424 bytes

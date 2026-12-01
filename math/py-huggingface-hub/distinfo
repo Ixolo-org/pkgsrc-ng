@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2025/04/16 11:25:09 adam Exp $
+
+BLAKE2s (huggingface_hub-0.30.2.tar.gz) = 6cb857dbc679381535b87972dad42ec5ae4addf54538a727ca9601e027334d50
+SHA512 (huggingface_hub-0.30.2.tar.gz) = c71eacffa2943f47d8fb3ac0017962146fe61408d062c101108d7b7a8705914ad397ec831b01c2fcefa50ef990a4e3b7fc5a8a750f424a56fa1710dfd44f3871
+Size (huggingface_hub-0.30.2.tar.gz) = 400868 bytes

@@ -1,0 +1,15 @@
+$NetBSD: patch-src_CMakeLists.txt,v 1.7 2026/08/24 08:02:43 adam Exp $
+
+On macOS, do not build SDLMain.mm; only needed for app bundle.
+
+--- src/CMakeLists.txt.orig	2026-08-19 20:54:40.183234234 +0000
++++ src/CMakeLists.txt
+@@ -231,8 +231,6 @@ if(ENABLE_GAME)
+ 		if(MSVC)
+ 			target_link_options(wesnoth PRIVATE /WX /WHOLEARCHIVE:wesnoth-widgets)
+ 		endif()
+-	elseif(APPLE)
+-		add_executable(wesnoth wesnoth.cpp macosx/SDLMain.mm)
+ 	else()
+ 		add_executable(wesnoth wesnoth.cpp)
+ 	endif()

@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.48 2016/07/09 06:38:29 wiz Exp $
+# $NetBSD: Makefile,v 1.62 2023/12/13 14:18:56 zafer Exp $
 
 DISTNAME=	exim-3.36
-PKGREVISION=	16
+PKGREVISION=	24
 CATEGORIES=	mail net
-MASTER_SITES=	ftp://ftp.csx.cam.ac.uk/pub/software/email/exim/exim3/ \
-		http://public.planetmirror.com.au/pub/exim/exim3/
+MASTER_SITES+=	https://ftp.exim.org/pub/exim/exim3/
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.exim.org/
+HOMEPAGE=	https://www.exim.org/
 COMMENT=	The Exim mail transfer agent, a replacement for sendmail
 
 MAKE_JOBS_SAFE=		no
@@ -73,19 +72,19 @@ MAKE_ENV+=		LOOKUP_LIBS=${LOOKUP_LIBS:Q}
 SUBST_CLASSES+=		paths
 SUBST_FILES.paths=	Local/Makefile.pkgsrc ${WRKDIR}/mailer.conf
 SUBST_FILES.paths+=	${WRKDIR}/exim_newaliases
-SUBST_SED.paths+=	-e 's,@PREFIX@,${PREFIX},g'
-SUBST_SED.paths+=	-e 's,@PKG_SYSCONFDIR@,${PKG_SYSCONFDIR},g'
-SUBST_SED.paths+=	-e 's,@GZIP_CMD@,${GZIP_CMD},g'
-SUBST_SED.paths+=	-e 's,@GZCAT@,${GZCAT},g'
-SUBST_SED.paths+=	-e 's,@PERL5@,${PERL5},g'
-SUBST_SED.paths+=	-e 's,@SH@,${SH},g'
-SUBST_STAGE.paths=	post-patch
+SUBST_VARS.paths=	PREFIX
+SUBST_VARS.paths+=	PKG_SYSCONFDIR
+SUBST_VARS.paths+=	GZIP_CMD
+SUBST_VARS.paths+=	GZCAT
+SUBST_VARS.paths+=	PERL5
+SUBST_VARS.paths+=	SH
+SUBST_STAGE.paths=	pre-configure
 
 INSTALLATION_DIRS=	${PKGMANDIR}/man8 sbin share/examples/exim
 
 INSTALL_ENV+=	INST_BIN_DIRECTORY=${DESTDIR}${PREFIX}/sbin \
-	INST_CONFIGURE_FILE=${DESTDIR}${EGDIR}/configure \
-	INST_UID=${ROOT_USER}
+		INST_CONFIGURE_FILE=${DESTDIR}${EGDIR}/configure \
+		INST_UID=${ROOT_USER}
 
 post-extract:
 	${CP} ${FILESDIR}/Makefile-DragonFly ${FILESDIR}/os.h-DragonFly \

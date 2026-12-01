@@ -1,0 +1,6 @@
+$NetBSD: distinfo,v 1.35 2026/03/05 07:23:35 adam Exp $
+
+BLAKE2s (blosc2-2.23.1.tar.gz) = 65aceb158f899aef73748ab698d8d76c54cfefabbd36f931a741d5cad91f0255
+SHA512 (blosc2-2.23.1.tar.gz) = c6dd74c6f31649d361395b4817a2ca2e0da5353c5cd3ef7ce5f3969251b3393aaf3c2941cc77dd41a9672efb8acc7f68a9e5e8acf86b978123eed13a1225f827
+Size (blosc2-2.23.1.tar.gz) = 3338640 bytes
+SHA1 (patch-tests_test__common.h) = 380e3a7421d93adbd7d01241053c0b86c2d75e8d

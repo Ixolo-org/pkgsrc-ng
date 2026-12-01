@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.3 2016/06/08 19:24:08 wiz Exp $
+# $NetBSD: Makefile,v 1.15 2026/07/16 19:04:23 wiz Exp $
 
-DISTNAME=	File-RsyncP-0.74
+DISTNAME=	File-RsyncP-0.76
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	2
+PKGREVISION=	5
 CATEGORIES=	net
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/C/CB/CBARRATT/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/File-RsyncP/
+HOMEPAGE=	https://metacpan.org/release/File-RsyncP
 COMMENT=	Perl Rsync client
 LICENSE=	gnu-gpl-v3
 

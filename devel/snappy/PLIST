@@ -1,13 +1,12 @@
-@comment $NetBSD: PLIST,v 1.2 2012/03/14 18:15:27 abs Exp $
+@comment $NetBSD: PLIST,v 1.8 2024/05/22 07:00:36 adam Exp $
 include/snappy-c.h
 include/snappy-sinksource.h
 include/snappy-stubs-public.h
 include/snappy.h
-lib/libsnappy.la
-share/doc/snappy/COPYING
-share/doc/snappy/ChangeLog
-share/doc/snappy/INSTALL
-share/doc/snappy/NEWS
-share/doc/snappy/README
-share/doc/snappy/format_description.txt
-share/doc/snappy/framing_format.txt
+lib/cmake/Snappy/SnappyConfig.cmake
+lib/cmake/Snappy/SnappyConfigVersion.cmake
+lib/cmake/Snappy/SnappyTargets-noconfig.cmake
+lib/cmake/Snappy/SnappyTargets.cmake
+lib/libsnappy.so
+lib/libsnappy.so.${PKGVERSION}
+lib/libsnappy.so.1

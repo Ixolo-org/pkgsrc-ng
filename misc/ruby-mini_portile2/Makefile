@@ -1,6 +1,6 @@
-# $NetBSD: Makefile,v 1.1 2016/01/10 11:51:36 tsutsui Exp $
+# $NetBSD: Makefile,v 1.14 2025/05/24 18:09:45 tsutsui Exp $
 
-DISTNAME=	mini_portile2-2.1.0
+DISTNAME=	mini_portile2-2.8.9
 CATEGORIES=	misc
 
 MAINTAINER=	tsutsui@NetBSD.org

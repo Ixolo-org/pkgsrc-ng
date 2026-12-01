@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.16 2016/07/28 13:58:45 wiz Exp $
+$NetBSD: distinfo,v 1.56 2026/08/19 16:53:26 wiz Exp $
 
-SHA1 (icalendar-3.10.tar.gz) = a03dbe2fb1707a5c9246f611e24241f586ef2b7e
-RMD160 (icalendar-3.10.tar.gz) = e00282bda7fa3f899b858cee910462d58b2daab8
-SHA512 (icalendar-3.10.tar.gz) = 363441cde889f5f768e28e0cdf9340d0e1fe16e52a421c4643b8e880cb477b418c12a14853f27605a1cd621ae127e01c5d33795d91bb98b0e8cd4e84c7de9540
-Size (icalendar-3.10.tar.gz) = 67615 bytes
+BLAKE2s (icalendar-7.3.0.tar.gz) = 9d9a2258063642120fb5075a43da2e34b61877703677c98ad5dc71bb0e97b827
+SHA512 (icalendar-7.3.0.tar.gz) = 8680e4b4bdf568e2d3a976ff6cd61558c4ad968cef64bb1d2716e4ccb3a989fb01a730ab73c12b8081ef3078e4e4b304bf6f5835600aa86ffe3fb435d07f4467
+Size (icalendar-7.3.0.tar.gz) = 525811 bytes

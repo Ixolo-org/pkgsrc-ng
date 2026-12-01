@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2026/02/18 08:46:07 wiz Exp $
+
+BLAKE2s (dna_features_viewer-3.1.5.tar.gz) = 8d8528467583ee470f0da664954bb6fb4f7442c55b748e8e3311a236cae85ffd
+SHA512 (dna_features_viewer-3.1.5.tar.gz) = 9789b2e6b97e6120d7a59389cc98b1b11e5b5668113fcbdd63cf0205b7ad6898eb544d34a7f712cbaf3bb04a732cef45672a0ee034e932c8508efca2626f156e
+Size (dna_features_viewer-3.1.5.tar.gz) = 30600 bytes

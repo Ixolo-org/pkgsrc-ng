@@ -1,15 +1,14 @@
-# $NetBSD: Makefile,v 1.2 2016/08/03 10:23:16 adam Exp $
+# $NetBSD: Makefile,v 1.43 2026/09/02 19:04:00 wiz Exp $
 
-PKGREVISION= 1
+PKGREVISION= 16
 .include "../../meta-pkgs/mate/Makefile.common"
 
-DISTNAME=	mate-user-share-${MATE_VERSION}
+DISTNAME=	mate-user-share-${VERSION:R}.0
 CATEGORIES=	net
 
-COMMENT=	MATE user-leve file shareing
+COMMENT=	MATE user-level file sharing
 
 DEPENDS+=	${APACHE_PKG_PREFIX}-dnssd>=0.6:../../www/ap22-dnssd
-TOOL_DEPENDS+=	itstool-[0-9]*:../../textproc/itstool
 TOOL_DEPENDS+=	libxml2-[0-9]*:../../textproc/libxml2 # for xmllint
 
 CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFBASEDIR}
@@ -31,12 +30,10 @@ CONF_FILES+=	${PREFIX}/share/examples/${PKGBASE}/xdg/autostart/mate-user-share-w
 
 .include "../../sysutils/caja/buildlink3.mk"
 .include "../../audio/libcanberra/buildlink3.mk"
-.include "../../devel/glib2/buildlink3.mk"
 .include "../../graphics/hicolor-icon-theme/buildlink3.mk"
 .include "../../sysutils/libnotify/buildlink3.mk"
 .include "../../sysutils/dbus/buildlink3.mk"
 .include "../../sysutils/dbus-glib/buildlink3.mk"
-.include "../../x11/gtk2/buildlink3.mk"
 .include "../../x11/libunique/buildlink3.mk"
 .include "../../mk/apache.mk"
 .include "../../mk/bsd.pkg.mk"

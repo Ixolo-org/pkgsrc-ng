@@ -1,6 +1,6 @@
-$NetBSD: distinfo,v 1.2 2015/10/26 19:04:01 adam Exp $
+$NetBSD: distinfo,v 1.41 2026/05/25 06:18:17 adam Exp $
 
-SHA1 (qtxmlpatterns-opensource-src-5.5.1.tar.xz) = 15d2aeaaee4840aa3b015dfc7502982a0e5685f5
-RMD160 (qtxmlpatterns-opensource-src-5.5.1.tar.xz) = 403a3b2377728629b6a3f1073b24af3f3360adf7
-SHA512 (qtxmlpatterns-opensource-src-5.5.1.tar.xz) = 2d225f686e0f081f7833b3a79ca8cff85d02e49f57be59ba9daff028965d9fc8e2b0389778d7415578b540f056c86e5b9127c7f93c6af1d1828a4fe73d9bfa10
-Size (qtxmlpatterns-opensource-src-5.5.1.tar.xz) = 1323560 bytes
+BLAKE2s (qtxmlpatterns-everywhere-opensource-src-5.15.19.tar.xz) = e17a4a7d00ff7dcacdd3a8ea69c547149bc4115c7bb2e4eedcefa9e80415a4e0
+SHA512 (qtxmlpatterns-everywhere-opensource-src-5.15.19.tar.xz) = 1350b90af1a0a37f0b524f84aeb4bc0a45dfd7a5c01249d5dff6bf8e47f9555e807abe0334c2ebf2d595909eab9d19a746d77c3178dd0fad3e109cef17b1408e
+Size (qtxmlpatterns-everywhere-opensource-src-5.15.19.tar.xz) = 5166544 bytes
+SHA1 (patch-src_imports_imports.pro) = 6bcac62bbfe46fc3e245b2cda5b9bbd172eac6cd

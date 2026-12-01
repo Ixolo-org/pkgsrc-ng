@@ -1,14 +1,16 @@
-# $NetBSD: Makefile,v 1.6 2016/09/11 17:03:29 taca Exp $
+# $NetBSD: Makefile,v 1.9 2025/02/08 04:07:19 taca Exp $
 #
 
-MODNAME=		uploadprogress
-PECL_VERSION=		1.0.3.1
-CATEGORIES=		www
+MODNAME=	uploadprogress
+PECL_VERSION=	2.0.2
+PKGREVISION=	1
+CATEGORIES=	www
 
-MAINTAINER=		mbowie@buzmo.com
-COMMENT=		PHP extension to track progress of a file upload
+MAINTAINER=	pkgsrc-users@NetBSD.org
+COMMENT=	PHP extension to track progress of a file upload
+LICENSE=	php
 
-PHP_VERSIONS_ACCEPTED=	56
+PHP_VERSIONS_INCOMPATIBLE=	56
 
 CONFIGURE_ARGS+=	--enable-${MODNAME}
 

@@ -1,71 +1,56 @@
-# $NetBSD: Makefile,v 1.101 2016/08/22 13:35:36 wiz Exp $
+# $NetBSD: Makefile,v 1.146 2026/09/02 19:04:25 wiz Exp $
 
-DISTNAME=	dbus-1.10.10
+DISTNAME=	dbus-1.16.2
+PKGREVISION=	3
 CATEGORIES=	sysutils
-MASTER_SITES=	http://dbus.freedesktop.org/releases/dbus/
+MASTER_SITES=	https://dbus.freedesktop.org/releases/dbus/
+EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.freedesktop.org/Software/dbus
+HOMEPAGE=	https://www.freedesktop.org/Software/dbus
 COMMENT=	Message bus system
 LICENSE=	gnu-gpl-v2
+
+TOOL_DEPENDS+=	xmlto-[0-9]*:../../textproc/xmlto
 
 CONFLICTS+=	dbus-glib<0.71
 CONFLICTS+=	py27-dbus<0.71
 
-BUILD_DEPENDS+=	xmlto-[0-9]*:../../textproc/xmlto
+USE_TOOLS+=		msgfmt pkg-config
+USE_CC_FEATURES=	c99
 
-GNU_CONFIGURE=		YES
-USE_TOOLS+=		gmake msgfmt pkg-config
-USE_LIBTOOL=		YES
-
-PKGCONFIG_OVERRIDE=	dbus-1.pc.in
+PKGCONFIG_OVERRIDE+=		output/meson-private/dbus-1.pc
+PKGCONFIG_OVERRIDE_STAGE=	post-configure
 
 BUILD_DEFS+=		VARBASE PKG_SYSCONFBASE
 
-OWN_DIRS_PERMS+=	${VARBASE}/db/dbus ${DBUS_USER} ${DBUS_GROUP} 0755
+OWN_DIRS_PERMS+=	${VARBASE}/lib/dbus ${DBUS_USER} ${DBUS_GROUP} 0755
 SPECIAL_PERMS+=		libexec/dbus-daemon-launch-helper ${REAL_ROOT_USER} ${DBUS_GROUP} 4511
 
 SMF_METHODS=	dbus
 SMF_NAME=	dbus
 
-MESSAGE_SRC+=	MESSAGE
+CHECK_PORTABILITY_SKIP+=	tools/cmake-format
 
 .include "../../mk/bsd.prefs.mk"
 
-CONFIGURE_ARGS+=	--localstatedir=${VARBASE:Q}
+MESON_ARGS+=		-Ddbus_user=${DBUS_USER}
+MESON_ARGS+=		-Dlocalstatedir=${VARBASE}
+MESON_ARGS+=		-Dsystem_socket=${VARBASE}/run/dbus/system_bus_socket
+MESON_ARGS+=		-Dsystem_pid_file=${VARBASE}/run/dbus/pid
+MESON_ARGS+=		-Ddoxygen_docs=disabled
 
-# Prevent the configure script from picking up a per-user tmp
-# directory. See the commit message on revision 1.35
-CONFIGURE_ARGS+=	--with-session-socket-dir=/tmp
+LDFLAGS.SunOS+=		-lsocket -lnsl
 
-CONFIGURE_ARGS+=	--without-init-scripts
-CONFIGURE_ARGS+=	--disable-ansi
-CONFIGURE_ARGS+=	--disable-console-owner-file
-CONFIGURE_ARGS+=	--disable-doxygen-docs
-CONFIGURE_ARGS+=	--enable-checks
-CONFIGURE_ARGS+=	--enable-static
+SUBST_CLASSES+=		docbook
+SUBST_STAGE.docbook=	pre-configure
+SUBST_FILES.docbook=	doc/*.xml*
+SUBST_SED.docbook=	-e 's,http://www.oasis-open.org/docbook/xml,${PREFIX}/share/xml/docbook,g'
 
-###
-### XXX the spawn test hangs, and some of these tests may be bogus
-###
-#.if !empty(PKGSRC_RUN_TEST:M[Yy][Ee][Ss])
-#PKG_OPTIONS.dbus+=		debug
-#TEST_TARGET=			check
-#.endif
-
-CONFIGURE_ARGS+=	--with-dbus-user=${DBUS_USER}
-CONFIGURE_ARGS+=	--with-test-socket-dir=${WRKDIR:Q}
-
-PTHREAD_AUTO_VARS=	yes
-
-.if ${OPSYS} == "Linux"
-PLIST.linux=		yes
-.else
-CONFIGURE_ARGS+=	--disable-abstract-sockets
-CONFIGURE_ARGS+=	--disable-selinux
+.if ${OPSYS} == "SunOS"
+MESON_ARGS+=		-Dinotify=disabled
+MESON_ARGS+=		-Dsolaris_console_owner_file="/dev/vt/console_user"
 .endif
-
-PLIST_VARS+=    	linux launchd
 
 DBUS_CONF_DIR=		${PKG_SYSCONFBASE}/dbus-1
 OWN_DIRS+=		${DBUS_CONF_DIR}/services
@@ -86,13 +71,14 @@ PKG_HOME.${DBUS_USER}=	${VARBASE}/run/dbus
 FILES_SUBST+=		DBUS_USER=${DBUS_USER}
 FILES_SUBST+=		DBUS_GROUP=${DBUS_GROUP}
 
-BUILDLINK_TRANSFORM+=	rm:-Wl,--gc-sections
+BUILDLINK_TRANSFORM.FreeBSD+=	rm:-Wl,--no-undefined
+BUILDLINK_TRANSFORM+=		rm:-Wl,--gc-sections
+.if !empty(_PKGSRC_MKPIE:M[Nn][Oo])
 # Package tries to use these if gcc accepts them, but that doesn't
 # mean that we universally can *run* the executables
-BUILDLINK_TRANSFORM+=	rm:-fPIE
-BUILDLINK_TRANSFORM+=	rm:-pie
-
-BUILDLINK_TRANSFORM.OpenBSD+=	rm:-lrt
+BUILDLINK_TRANSFORM+=		rm:-fPIE
+BUILDLINK_TRANSFORM+=		rm:-pie
+.endif
 
 .include "options.mk"
 
@@ -102,7 +88,11 @@ post-install:
 	${RM} -f ${DESTDIR}${PREFIX}/etc/dbus-1/s*.conf
 	${RMDIR} ${DESTDIR}${PREFIX}/etc/dbus-1 || ${TRUE}
 
+.include "../../devel/meson/build.mk"
+.include "../../lang/python/tool.mk"
 .include "../../mk/pthread.buildlink3.mk"
 .include "../../devel/gettext-lib/buildlink3.mk"
+BUILDLINK_API_DEPENDS.expat+=	expat>=2.1.0
 .include "../../textproc/expat/buildlink3.mk"
+.include "../../devel/glib2/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

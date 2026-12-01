@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2024/11/12 22:42:00 markd Exp $
+
+BLAKE2s (bxjatoucs.r71870.tar.xz) = d2ca7be5f1c1b871b9ade8504f85a6ef8bf21768fbdd7e5ea91079f2dc263a49
+SHA512 (bxjatoucs.r71870.tar.xz) = d31cd50019061aa932d8d53d27be1fc6652d2a8d57f2a9b0428e9d2479a3ca61ded2d276ce888ffeb1ab7cc32e58b2be3c067f0db1a9c31965af502d83eac9ba
+Size (bxjatoucs.r71870.tar.xz) = 41344 bytes

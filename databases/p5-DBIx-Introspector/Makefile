@@ -1,22 +1,22 @@
-# $NetBSD: Makefile,v 1.5 2016/06/08 19:22:27 wiz Exp $
+# $NetBSD: Makefile,v 1.17 2026/07/16 19:01:40 wiz Exp $
 #
 
 DISTNAME=	DBIx-Introspector-0.001005
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	1
+PKGREVISION=	11
 CATEGORIES=	databases perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=DBIx/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/DBIx-Introspector/
+HOMEPAGE=	https://metacpan.org/release/DBIx-Introspector
 COMMENT=	Detect what database you are connected to
 LICENSE=	${PERL5_LICENSE}
 
 DEPENDS+=	p5-DBI>=1.628:../../databases/p5-DBI
 DEPENDS+=	p5-Moo>=1.003001:../../devel/p5-Moo
 
-BUILD_DEPENDS+=	p5-DBD-SQLite>=1.4:../../databases/p5-DBD-SQLite
-BUILD_DEPENDS+=	p5-Test-Roo>=1.002:../../devel/p5-Test-Roo
+TOOL_DEPENDS+=	p5-DBD-SQLite>=1.4:../../databases/p5-DBD-SQLite
+TOOL_DEPENDS+=	p5-Test-Roo>=1.002:../../devel/p5-Test-Roo
 
 PERL5_PACKLIST=		auto/DBIx/Introspector/.packlist
 

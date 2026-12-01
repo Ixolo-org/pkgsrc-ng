@@ -1,8 +1,5 @@
-$NetBSD: distinfo,v 1.3 2015/11/03 23:33:27 agc Exp $
+$NetBSD: distinfo,v 1.13 2026/06/13 01:02:40 mef Exp $
 
-SHA1 (R/RPostgreSQL_0.3-2.tar.gz) = cffa6237894727008d7079e24ab3a561ae139816
-RMD160 (R/RPostgreSQL_0.3-2.tar.gz) = 4c53b8183716455100883545465d3437e2ef17f9
-SHA512 (R/RPostgreSQL_0.3-2.tar.gz) = ace2a34c564527f0fe7322f2208cc6f1dd70d3d9f1899fb7df425e7608f3aa6ea8fb2f12ea978cc3ba24880e7ca198946f34ffbfec6e6f48a8de17d8cd6956a7
-Size (R/RPostgreSQL_0.3-2.tar.gz) = 470695 bytes
-SHA1 (patch-configure) = 6c73a381bc4ebf96466645902395b552e6abc21d
-SHA1 (patch-configure.in) = b9d242940d8ed1f24ec0456dc0f346c3fce2f33c
+BLAKE2s (R/RPostgreSQL_0.7-8.tar.gz) = 1ed89bff64bccc9d10d67ca509c683b42be350bb2d53927cc96f66875969444d
+SHA512 (R/RPostgreSQL_0.7-8.tar.gz) = 845fffb3e706c0d6addc0e4f58e35aa8faaad86af8879d0c4c3132fbf9baa3f563e5050c9d53b732aa699aff93c8ed67d82dd04a7b7d6d4fc372d98192368cbc
+Size (R/RPostgreSQL_0.7-8.tar.gz) = 565218 bytes

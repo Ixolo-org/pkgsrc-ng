@@ -1,16 +1,15 @@
-# $NetBSD: Makefile,v 1.6 2016/06/16 04:06:06 markd Exp $
+# $NetBSD: Makefile,v 1.15 2026/03/26 08:07:43 markd Exp $
 
 DISTNAME=	hyphen-finnish
-PKGNAME=	tex-${DISTNAME}-2016
-TEXLIVE_REV=	40340
+PKGNAME=	tex-${DISTNAME}-2026
+TEXLIVE_REV=	78069
 
 MAINTAINER=	minskim@NetBSD.org
 COMMENT=	Hyphenation patterns for Finnish language
 LICENSE=	lppl-1.3c
 
-CONFLICTS+=	teTeX-texmf<=3.0nb12
-DEPENDS+=	tex-hyphen-base-[0-9]*:../../print/tex-hyphen-base
 DEPENDS+=	tex-hyph-utf8-[0-9]*:../../print/tex-hyph-utf8
+DEPENDS+=	tex-hyphen-base-[0-9]*:../../print/tex-hyphen-base
 
 TEX_HYPHEN_DAT+=	finnish loadhyph-fi.tex
 TEX_HYPHEN_DEF+=	\\addlanguage{finnish}{loadhyph-fi.tex}{}{2}{2}
@@ -20,6 +19,17 @@ TEX_HYPHEN_LUA+=	['finnish']={ \
 			  righthyphenmin=2, \
 			  synonyms={}, \
 			  patterns='hyph-fi.pat.txt', \
+			  hyphenation='', \
+			},
+
+TEX_HYPHEN_DAT+=	schoolfinnish loadhyph-fi-x-school.tex
+TEX_HYPHEN_DEF+=	\\addlanguage{schoolfinnish}{loadhyph-fi-x-school.tex}{}{1}{1}
+TEX_HYPHEN_LUA+=	['schoolfinnish']={ \
+			  loader='loadhyph-fi-x-school.tex', \
+			  lefthyphenmin=1, \
+			  righthyphenmin=1, \
+			  synonyms={}, \
+			  patterns='hyph-fi-x-school.pat.txt', \
 			  hyphenation='', \
 			},
 

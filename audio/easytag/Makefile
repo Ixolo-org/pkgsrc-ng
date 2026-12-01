@@ -1,22 +1,21 @@
-# $NetBSD: Makefile,v 1.101 2016/08/03 10:22:28 adam Exp $
+# $NetBSD: Makefile,v 1.141 2026/09/02 19:00:46 wiz Exp $
 
-DISTNAME=	easytag-2.4.2
-PKGREVISION=	1
+DISTNAME=	easytag-2.4.3
+PKGREVISION=	29
 CATEGORIES=	audio
 MASTER_SITES=	${MASTER_SITE_GNOME:=sources/easytag/2.4/}
 EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://projects.gnome.org/easytag/
+HOMEPAGE=	https://projects.gnome.org/easytag/
 COMMENT=	GTK+ tag editor for MP3, Ogg Vorbis files, and others
 LICENSE=	gnu-gpl-v2
-
-BUILD_DEPENDS+=	itstool-[0-9]*:../../textproc/itstool
 
 GNU_CONFIGURE=		yes
 USE_LANGUAGES=		c c++
 USE_PKGLOCALEDIR=	yes
 USE_TOOLS+=		gmake intltool pkg-config xgettext
+USE_TOOLS+=		itstool
 
 .include "options.mk"
 

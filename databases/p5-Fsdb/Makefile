@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.10 2016/06/08 19:22:28 wiz Exp $
+# $NetBSD: Makefile,v 1.27 2026/07/16 19:01:41 wiz Exp $
 
-DISTNAME=	Fsdb-2.58
+DISTNAME=	Fsdb-2.69
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	1
+PKGREVISION=	6
 CATEGORIES=	databases
-MASTER_SITES=	http://www.isi.edu/~johnh/SOFTWARE/FSDB/
+MASTER_SITES=	https://ant.isi.edu/~johnh/SOFTWARE/FSDB/
 
 MAINTAINER=	bad@NetBSD.org
-HOMEPAGE=	http://www.isi.edu/~johnh/SOFTWARE/FSDB/index.html
+HOMEPAGE=	https://www.isi.edu/~johnh/SOFTWARE/FSDB/index.html
 COMMENT=	Commands for manipulating flat-ASCII databases
 LICENSE=	gnu-gpl-v2
 

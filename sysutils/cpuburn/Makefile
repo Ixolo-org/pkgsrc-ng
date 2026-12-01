@@ -1,18 +1,18 @@
-# $NetBSD: Makefile,v 1.18 2012/10/23 19:50:56 asau Exp $
+# $NetBSD: Makefile,v 1.20 2019/11/04 21:28:43 rillig Exp $
 #
 
 DISTNAME=	cpuburn_1_4
 PKGNAME=	cpuburn-1.4
 PKGREVISION=	4
 CATEGORIES=	sysutils
-MASTER_SITES=	http://pages.sbcglobal.net/redelm/
+#MASTER_SITES=	http://pages.sbcglobal.net/redelm/
 EXTRACT_SUFX=	_tar.gz
 
 MAINTAINER=	abs@NetBSD.org
-HOMEPAGE=	http://pages.sbcglobal.net/redelm/
+#HOMEPAGE=	http://pages.sbcglobal.net/redelm/
 COMMENT=	CPU load testing utilities for Pentium pro and later
 
-ONLY_FOR_PLATFORM= *-*-i[3456]86
+ONLY_FOR_PLATFORM=	*-*-i[3456]86
 
 WRKSRC=		${WRKDIR}/${PKGNAME_NOREV}
 

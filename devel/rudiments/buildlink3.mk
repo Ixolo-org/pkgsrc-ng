@@ -1,17 +1,12 @@
-# $NetBSD: buildlink3.mk,v 1.17 2016/07/01 17:00:15 fhajny Exp $
-#
-# This Makefile fragment is included by packages that use rudiments.
-#
-# This file was created automatically using createbuildlink-3.1.
-#
+# $NetBSD: buildlink3.mk,v 1.53 2026/05/14 16:40:48 ryoon Exp $
 
 BUILDLINK_TREE+=	rudiments
 
 .if !defined(RUDIMENTS_BUILDLINK3_MK)
 RUDIMENTS_BUILDLINK3_MK:=
 
-BUILDLINK_API_DEPENDS.rudiments+=	rudiments>=0.55
-BUILDLINK_ABI_DEPENDS.rudiments+=	rudiments>=0.55
+BUILDLINK_API_DEPENDS.rudiments+=	rudiments>=1.1.0
+BUILDLINK_ABI_DEPENDS.rudiments+=	rudiments>=1.4.2nb14
 BUILDLINK_PKGSRCDIR.rudiments?=		../../devel/rudiments
 
 .include "../../devel/pcre/buildlink3.mk"

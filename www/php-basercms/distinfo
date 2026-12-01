@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2015/12/13 18:23:52 bsiegert Exp $
+$NetBSD: distinfo,v 1.9 2021/10/26 11:30:23 nia Exp $
 
-SHA1 (basercms-3.0.8.zip) = 5c7d200318c7bcd151e7e7b82c19e31956e5bff7
-RMD160 (basercms-3.0.8.zip) = ecadc38368122b8b0d830843d4f53109ad2a6e28
-SHA512 (basercms-3.0.8.zip) = a345f5838b08d2e94b6fbc2d76edcfd167767345e9d2952c4e7a4509271b0573a7b80f3112f4d4335cff8ac3259391cf12d694b84514c72817410d29c382c20b
-Size (basercms-3.0.8.zip) = 12858870 bytes
+BLAKE2s (basercms-3.0.16.zip) = 4d0c53f476847b25ee17d84b135b3bc8eb74828d72cf8a1a9dda872bc56eda45
+SHA512 (basercms-3.0.16.zip) = 1913ba05a34ea10741575d95ac2d456c1b82720d5f2585965a3f77bbf25fe16b61228ad18dcfb2aaaa0e5d6253960d66a8ae43255912739439d6bbe2439e243a
+Size (basercms-3.0.16.zip) = 15979182 bytes

@@ -1,42 +1,53 @@
-# $NetBSD: Makefile,v 1.56 2016/08/03 10:22:31 adam Exp $
+# $NetBSD: Makefile,v 1.108 2026/09/02 19:01:00 wiz Exp $
 
-DISTNAME=		solfege-3.14.1
-PKGREVISION=		25
+DISTNAME=		solfege-3.23.4
+PKGREVISION=		18
 CATEGORIES=		audio
 MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=solfege/}
 
 MAINTAINER=		schmonz@NetBSD.org
-HOMEPAGE=		http://www.solfege.org/
+HOMEPAGE=		https://www.gnu.org/software/solfege/
 COMMENT=		Practice several musical ear training exercises
 LICENSE=		gnu-gpl-v3
 
-BUILD_DEPENDS+=		docbook-xsl-[0-9]*:../../textproc/docbook-xsl
-BUILD_DEPENDS+=		txt2man-[0-9]*:../../converters/txt2man
+TOOL_DEPENDS+=		docbook-xsl-[0-9]*:../../textproc/docbook-xsl
+#TOOL_DEPENDS+=		lilypond-[0-9]*:../../print/lilypond
+TOOL_DEPENDS+=		txt2man-[0-9]*:../../converters/txt2man
+DEPENDS+=		${PYPKGPREFIX}-gobject3-[0-9]*:../../devel/py-gobject3
 
 USE_PKGLOCALEDIR=	yes
 GNU_CONFIGURE=		yes
 CONFIGURE_ENV+=		PYTHON=${PYTHONBIN:Q} ac_cv_path_MSGGREP=true
 CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR:Q}
 CONFIGURE_ARGS+=	--disable-oss-sound
-CONFIGURE_ARGS+=	--disable-pygtk-test
-CONFIGURE_ARGS+=	--enable-docbook-stylesheet=${LOCALBASE}/share/xsl/docbook/html/chunk.xsl
-CONFIGURE_ARGS+=	--localedir=${LOCALBASE}/${PKGLOCALEDIR}/locale
+CONFIGURE_ARGS+=	--enable-docbook-stylesheet=${PREFIX}/share/xsl/docbook/html/chunk.xsl
+CONFIGURE_ARGS+=	--localedir=${PREFIX}/${PKGLOCALEDIR}/locale
+# lilypond dumps core and causes 100%-CPU-using-processes
+CONFIGURE_ARGS+=	ac_cv_path_LILYPOND=""
 
 USE_TOOLS+=		gmake gm4 makeinfo pkg-config msgfmt bash:run
 
-REPLACE_BASH=		lesson-files/bin/csound-play-harmonic-interval.sh
+REPLACE_BASH=		exercises/standard/lesson-files/bin/csound-play-harmonic-interval.sh
 
-REPLACE_PYTHON=	*.py *.py.in */*.py */*.py.in
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # py-gtk2
+REPLACE_PYTHON=	*.py */*.py */*/*.py *.py.in */*.py.in */*/*.py.in
 
 SUBST_CLASSES+=		sound
 SUBST_STAGE.sound=	do-configure
 SUBST_FILES.sound=	default.config
-SUBST_SED.sound=	-e 's|@WAVPLAYER@|${WAVPLAYER}|g'
-SUBST_SED.sound+=	-e 's|@MIDIPLAYER@|${MIDIPLAYER}|g'
-SUBST_SED.sound+=	-e 's|@MP3PLAYER@|${MP3PLAYER}|g'
-SUBST_SED.sound+=	-e 's|@OGGPLAYER@|${OGGPLAYER}|g'
-SUBST_MESSAGE.sound=	Setting default audio player.
+SUBST_VARS.sound=	WAVPLAYER
+SUBST_VARS.sound+=	MIDIPLAYER
+SUBST_VARS.sound+=	MP3PLAYER
+SUBST_VARS.sound+=	OGGPLAYER
+SUBST_MESSAGE.sound=	Setting default audio players.
+
+SUBST_CLASSES+=		sysconfdir
+SUBST_STAGE.sysconfdir=	do-configure
+SUBST_FILES.sysconfdir=	run-solfege.py
+SUBST_VARS.sysconfdir=	PKG_SYSCONFDIR
+
+PKG_SYSCONFSUBDIR=	solfege
+
+BUILD_TARGET=		genfiles
 
 EGDIR=			${PREFIX}/share/examples/solfege
 CONF_FILES+=		${EGDIR}/solfege ${PKG_SYSCONFDIR}/solfege
@@ -49,24 +60,21 @@ INSTALLATION_DIRS=	bin ${PKGMANDIR}/man1 ${EGDIR}
 .if ${OPSYS} == "NetBSD"
 WAVPLAYER=	/usr/bin/audioplay
 MIDIPLAYER=	/usr/bin/midiplay
-MP3PLAYER=	${LOCALBASE}/bin/mpg123
-OGGPLAYER=	${LOCALBASE}/bin/ogg123
+MP3PLAYER=	${PREFIX}/bin/mpg123
+OGGPLAYER=	${PREFIX}/bin/ogg123
 .elif ${OPSYS} == "Darwin"
-WAVPLAYER=	${LOCALBASE}/bin/qtplay
-MIDIPLAYER=	${LOCALBASE}/bin/qtplay
-MP3PLAYER=	${LOCALBASE}/bin/qtplay
-OGGPLAYER=	${LOCALBASE}/bin/qtplay
-DEPENDS+=	qtplay-[0-9]*:../../audio/qtplay
+WAVPLAYER=	/usr/bin/afplay
+DEPENDS+=	timidity-[0-9]*:../../audio/timidity
+MIDIPLAYER=	${PREFIX}/bin/timidity
+MP3PLAYER=	/usr/bin/afplay
+OGGPLAYER=	${PREFIX}/bin/ogg123
 .endif
 
 post-install:
-	${PY_COMPILE_ALL} ${DESTDIR}${PREFIX}/share/solfege/mpd \
-		${DESTDIR}${PREFIX}/share/solfege/soundcard \
-		${DESTDIR}${PREFIX}/share/solfege/src
+	find ${DESTDIR}${PREFIX} -type d -name __pycache__ | xargs rm -rf
 
+.include "../../lang/python/batteries-included.mk"
 .include "../../lang/python/application.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
-.include "../../textproc/gnome-doc-utils/buildlink3.mk"
-BUILDLINK_API_DEPENDS.pygtk2+=	${PYPKGPREFIX}-gtk2>=2.14
-.include "../../x11/py-gtk2/buildlink3.mk"
+.include "../../x11/gtk3/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2016/07/17 21:59:29 wiz Exp $
+$NetBSD: distinfo,v 1.5 2026/02/17 11:07:58 markd Exp $
 
-SHA1 (tex-context-animation-36188/context-animation.doc.tar.xz) = a2aa1e78ea14a8a526280bbcf4894fef2cd15a3b
-RMD160 (tex-context-animation-36188/context-animation.doc.tar.xz) = cf6c13eb32c9ca1c4b9ab9e2734f58be4680c6f7
-SHA512 (tex-context-animation-36188/context-animation.doc.tar.xz) = 7da9d388a8a0c0d7c5b1f12e3cf6dc6f77317c11591ee466eb735730cce6ec134b8e854921e4753f89c8dcca96a160bf290d725e99c8f1986c746802017570c3
-Size (tex-context-animation-36188/context-animation.doc.tar.xz) = 592 bytes
+BLAKE2s (context-animation.doc.r75386.tar.xz) = b6a7531250046530527de4fd0abbbe09b7919560b97048d95ba42c72bf658d3a
+SHA512 (context-animation.doc.r75386.tar.xz) = 8a0b6caddc510841d10e72dbe3ee76dae69606e5b88155ea85ec66b60edd581f0621c087bb857fb94eb9ee8a16690939e83dcb422d45dab397aaf92439e4549d
+Size (context-animation.doc.r75386.tar.xz) = 620 bytes

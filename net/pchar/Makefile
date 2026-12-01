@@ -1,7 +1,7 @@
-# $NetBSD: Makefile,v 1.42 2016/03/05 11:29:10 jperkin Exp $
+# $NetBSD: Makefile,v 1.44 2023/10/24 22:10:29 wiz Exp $
 
 DISTNAME=		pchar-1.5
-PKGREVISION=		5
+PKGREVISION=		7
 CATEGORIES=		net
 MASTER_SITES=		http://www.kitchenlab.org/www/bmah/Software/pchar/
 

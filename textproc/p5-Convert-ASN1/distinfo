@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.12 2015/11/04 01:59:42 agc Exp $
+$NetBSD: distinfo,v 1.16 2024/01/04 10:45:41 wiz Exp $
 
-SHA1 (Convert-ASN1-0.27.tar.gz) = ec10266c0737a2ba9fa42196ab9c13e28ae11bb4
-RMD160 (Convert-ASN1-0.27.tar.gz) = 21c8f53ada19fc1370804d9f4f126bce422c63e4
-SHA512 (Convert-ASN1-0.27.tar.gz) = 253bc0c1b2919841497a95bcbd05825217a3013c7f789fd9f3d389808fb015daca91f5c149797574bf32d38e94efb7f1d8df62e9e4c13928ec3b978cc9fd6fe8
-Size (Convert-ASN1-0.27.tar.gz) = 74081 bytes
+BLAKE2s (Convert-ASN1-0.34.tar.gz) = 47ff9d0c8096a061230830f816e98da4207b19f69b79428cbb76aa94e873bc70
+SHA512 (Convert-ASN1-0.34.tar.gz) = f19734b5c267705467b59ddb4c4c7e0e23916da2aac2ac59629fef1c06e033d032fd27c68533beb3f928c02d8780e52ada2092630c72ef3da4561eadafd7936a
+Size (Convert-ASN1-0.34.tar.gz) = 79762 bytes

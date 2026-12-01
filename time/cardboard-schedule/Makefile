@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.30 2015/07/04 16:18:40 joerg Exp $
+# $NetBSD: Makefile,v 1.34 2023/06/06 12:42:35 riastradh Exp $
 #
 
 DISTNAME=	cs113ins
@@ -9,11 +9,11 @@ MASTER_SITES=	http://cardboard.nu/downloads/
 EXTRACT_SUFX=	.exe
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://cardboard.nu/docs/software.html
+#HOMEPAGE=	http://cardboard.nu/docs/software.html
 COMMENT=	Project and resource management software implemented in Java/Swing
 LICENSE=	cardboard-schedule-license
 
-RESTRICTED=	Distribution permitted only of unmodified distfile at no charge.
+RESTRICTED=		Distribution permitted only of unmodified distfile at no charge.
 NO_BIN_ON_FTP=		${RESTRICTED}
 NO_SRC_ON_CDROM=	${RESTRICTED}
 NO_BIN_ON_CDROM=	${RESTRICTED}
@@ -23,7 +23,7 @@ USE_TOOLS+=	pax gtar
 .include "../../mk/bsd.prefs.mk"
 
 .if ${OPSYS} == "NetBSD"
-BUILD_DEPENDS+=	unzip-[0-9]*:../../archivers/unzip
+TOOL_DEPENDS+=	unzip-[0-9]*:../../archivers/unzip
 UNZIP_CMD?=	unzip
 .else
 USE_TOOLS+=	unzip
@@ -49,8 +49,8 @@ INSTALLATION_DIRS=	bin lib/cardboard-schedule
 SUBST_CLASSES+=		cs
 SUBST_STAGE.cs=		do-configure
 SUBST_FILES.cs=		csched.sh
-SUBST_SED.cs+=		-e 's,@PREFIX@,${PREFIX},g'
-SUBST_SED.cs+=		-e 's,@LOCALBASE@,${LOCALBASE},g'
+SUBST_VARS.cs=		PREFIX
+SUBST_VARS.cs+=		LOCALBASE
 SUBST_SED.cs+=		-e 's,@JAVA_HOME@,${PKG_JAVA_HOME},g'
 
 post-extract:

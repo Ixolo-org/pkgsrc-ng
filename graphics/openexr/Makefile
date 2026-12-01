@@ -1,32 +1,35 @@
-# $NetBSD: Makefile,v 1.35 2014/08/22 11:24:26 wiz Exp $
+# $NetBSD: Makefile,v 1.89 2026/08/23 07:48:26 wiz Exp $
 
-DISTNAME=	openexr-2.2.0
-PKGREVISION=	3
+DISTNAME=	openexr-3.4.15
 CATEGORIES=	graphics
-MASTER_SITES=	http://download.savannah.nongnu.org/releases/openexr/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=openexr/}
+GITHUB_PROJECT=	openexr
+GITHUB_TAG=	v${PKGVERSION_NOREV}
 
 MAINTAINER=	adam@NetBSD.org
-HOMEPAGE=	http://www.openexr.com/
+HOMEPAGE=	https://www.openexr.com/
 COMMENT=	High dynamic-range (HDR) image file format library and tools
 LICENSE=	modified-bsd
 
-USE_LANGUAGES=		c c++
-USE_LIBTOOL=		yes
-USE_TOOLS+=		gmake pkg-config
-GNU_CONFIGURE=		yes
-PKGCONFIG_OVERRIDE=	OpenEXR.pc.in
-TEST_TARGET=		check
+USE_LANGUAGES=	c c++
 
-GCC_REQD+=	4.3
+USE_CXX_FEATURES+=	c++17 filesystem
 
-PTHREAD_OPTS+=		require
-LIBS.IRIX+=		-lmx
-LIBS.SunOS+=		-lm
+USE_TOOLS+=	pkg-config
 
-BUILDLINK_TRANSFORM+=	rm:-Wno-long-double
+PKGCONFIG_OVERRIDE=	cmake/OpenEXR.pc.in
 
-.include "../../devel/zlib/buildlink3.mk"
-BUILDLINK_API_DEPENDS.ilmbase+=	ilmbase>=1.0.2nb1
-.include "../../graphics/ilmbase/buildlink3.mk"
+PTHREAD_OPTS=	require
+
+# https://github.com/AcademySoftwareFoundation/openexr/issues/1594
+CMAKE_CONFIGURE_ARGS+=	-DBUILD_TESTING=OFF
+
+CHECK_PORTABILITY_SKIP+=	Contrib/DtexToExr/bootstrap
+CHECK_PORTABILITY_SKIP+=	share/util/reformat.sh
+
+.include "../../devel/cmake/build.mk"
 .include "../../mk/pthread.buildlink3.mk"
+.include "../../devel/libdeflate/buildlink3.mk"
+.include "../../graphics/OpenJPH/buildlink3.mk"
+.include "../../math/imath/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

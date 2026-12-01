@@ -1,22 +1,24 @@
-# $NetBSD: Makefile,v 1.11 2016/08/03 10:22:54 adam Exp $
-#
+# $NetBSD: Makefile,v 1.39 2026/09/02 19:02:47 wiz Exp $
 
 DISTNAME=	mandelbulber1.13-1
 PKGNAME=	${DISTNAME:S/-/./:S/mandelbulber/mandelbulber-/}
-PKGREVISION=	9
+PKGREVISION=	34
 CATEGORIES=	graphics
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=mandelbulber/}
 
 MAINTAINER=	ryoon@NetBSD.org
-HOMEPAGE=	http://www.mandelbulber.com/
+HOMEPAGE=	https://www.mandelbulber.com/
 COMMENT=	3D fractal explorer
 LICENSE=	gnu-gpl-v3
 
 USE_TOOLS+=	gmake pax pkg-config
-USE_LANGUAGES=	c++
+USE_LANGUAGES=	c c++
 
 BUILD_DIRS=	makefiles
 MAKE_FILE=	makefile
+
+# Fails with C++14 default language.
+FORCE_CXX_STD=	c++03
 
 SUBST_CLASSES+=		lib
 SUBST_STAGE.lib=	pre-configure

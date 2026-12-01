@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2022/12/31 10:37:42 mef Exp $
+
+BLAKE2s (R/gitcreds_0.1.2.tar.gz) = bdc8848c33d020583e5f18f2069aa026a436fcd9123ca4f6dd1e16c7afa13e92
+SHA512 (R/gitcreds_0.1.2.tar.gz) = 59c04cf4bab8f70f8652c567ed7f2a5d00a137abdc67510c079ff0f73322126b90c8d2f82e08479d1370fa9d8534da8c344f154e88e998e3a1aea96e2609720a
+Size (R/gitcreds_0.1.2.tar.gz) = 62569 bytes

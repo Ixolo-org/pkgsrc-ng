@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.11 2016/06/16 04:06:12 markd Exp $
+$NetBSD: distinfo,v 1.24 2026/03/30 08:28:04 markd Exp $
 
-SHA1 (tex-memoir-41203/memoir.tar.xz) = 3b5f2950f942a8351464f07a4cffaf15ea96e1fb
-RMD160 (tex-memoir-41203/memoir.tar.xz) = c92d89a0cf2fe7d246ce15bff1bc4977f49ce5cb
-SHA512 (tex-memoir-41203/memoir.tar.xz) = d24ee2d3c46ee1b827b07674ad97c2588133c25035fe4e1e769f253ba3174d8be89239c2ebe9fa4e57182e39498bdb2bcf806979bd819a50b46dec4a2f23ebff
-Size (tex-memoir-41203/memoir.tar.xz) = 73976 bytes
+BLAKE2s (memoir.r77682.tar.xz) = a98597169a19693a5e593d1ef98795bb5371eac8f76258b81a91cbc027b4b150
+SHA512 (memoir.r77682.tar.xz) = 1ec05145469a1ca8a6114bfe7b685cda6c9483efd4e76ed416cb52a0c32834fc18d0aa2d0173628293e6bc2120f5a6166254dcb17c0d192d6eb308bea15d3577
+Size (memoir.r77682.tar.xz) = 69404 bytes

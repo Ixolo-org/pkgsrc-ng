@@ -1,7 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/11/03 23:54:26 agc Exp $
+$NetBSD: distinfo,v 1.18 2026/09/06 11:03:03 markd Exp $
 
-SHA1 (juk-4.14.3.tar.xz) = d434e6dd6c801e99d5b0888cae72b0a646028f35
-RMD160 (juk-4.14.3.tar.xz) = 7988b5884b7e98f1c1ab1aeabd734d0d0b6a1559
-SHA512 (juk-4.14.3.tar.xz) = bcc4f2e3ecb049d79389a7c0f1255b6039bac149037175ca811eca827a34e96ad8c18b54928c10e76a534b6d1ad799fc4ef1d6bd01ce9ba4f260fba9e70848a5
-Size (juk-4.14.3.tar.xz) = 439436 bytes
-SHA1 (patch-mpris2_mediaplayer2player.cpp) = 714049e818091cab6b22ee4671774a862f568175
+BLAKE2s (juk-26.08.0.tar.xz) = a4116dc113df0f876e71186888e9d31b14b329892336b024a39964a093f691fa
+SHA512 (juk-26.08.0.tar.xz) = bcd2f04c4bb933a8b5ff682342e42b1260a1445bec5ae0d92fa0fdf9313c4e1eb392a9fd7f986d2b63895b04f297c5f86c0da9a50b0af172ee8047096d6bf249
+Size (juk-26.08.0.tar.xz) = 1942080 bytes

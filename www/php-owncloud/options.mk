@@ -1,4 +1,4 @@
-# $NetBSD: options.mk,v 1.7 2015/12/25 23:06:41 ryoon Exp $
+# $NetBSD: options.mk,v 1.9 2021/03/04 16:42:44 ryoon Exp $
 
 PKG_OPTIONS_VAR=	PKG_OPTIONS.php-owncloud
 
@@ -15,12 +15,12 @@ PKG_SUGGESTED_OPTIONS=	sqlite3
 .if !empty(PKG_OPTIONS:Mmysql)
 DEPENDS+=	${PHP_PKG_PREFIX}-pdo_mysql>=5.2.0:../../databases/php-pdo_mysql
 .elif !empty(PKG_OPTIONS:Msqlite3)
-
+DEPENDS+=	${PHP_PKG_PREFIX}-sqlite3>=5.4.0:../../databases/php-sqlite3
 # php-pdo_sqlite provides sqlite3.  An owncloud instance that was
 # installed as version 2 and upgraded to 3 and then 4
 # complained/failed that PDO was not present.
-DEPENDS+=	${PHP_PKG_PREFIX}-pdo_sqlite>=5.2.0:../../databases/php-pdo_sqlite
+DEPENDS+=	${PHP_PKG_PREFIX}-pdo_sqlite>=5.4.0:../../databases/php-pdo_sqlite
 .elif !empty(PKG_OPTIONS:Mpgsql)
-DEPENDS+=	${PHP_PKG_PREFIX}-pdo_pgsql>=5.2.0:../../databases/php-pdo_pgsql
-DEPENDS+=	${PHP_PKG_PREFIX}-pgsql>=5.2.0:../../databases/php-pgsql
+DEPENDS+=	${PHP_PKG_PREFIX}-pdo_pgsql>=5.4.0:../../databases/php-pdo_pgsql
+DEPENDS+=	${PHP_PKG_PREFIX}-pgsql>=5.4.0:../../databases/php-pgsql
 .endif

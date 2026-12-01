@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.23 2015/11/25 12:50:14 jperkin Exp $
+# $NetBSD: Makefile,v 1.29 2025/11/17 11:00:47 wiz Exp $
 
 DISTNAME=	# empty
 PKGNAME=	ms-ttf-20020306
@@ -10,28 +10,26 @@ DISTFILES=	andale32.exe webdin32.exe trebuc32.exe georgi32.exe \
 		arial32.exe times32.exe courie32.exe
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://corefonts.sourceforge.net/
+HOMEPAGE=	https://corefonts.sourceforge.net/
 COMMENT=	TrueType fonts from Microsoft
 LICENSE=	ms-ttf-license
 
 RESTRICTED=	No redistribution in altered form
 
-BUILD_DEPENDS+=	cabextract-[0-9]*:../../archivers/cabextract
+TOOL_DEPENDS+=	cabextract-[0-9]*:../../archivers/cabextract
 
 NO_BIN_ON_CDROM=	${RESTRICTED}
 NO_BIN_ON_FTP=		${RESTRICTED}
 NO_SRC_ON_CDROM=	${RESTRICTED}
 
+DIST_SUBDIR=	ms-ttf
+EXTRACT_CMD=	${LOCALBASE}/bin/cabextract -q $${extract_file}
+DOCDIR=		${PREFIX}/share/doc/ms-ttf
+
 NO_CONFIGURE=	yes
 NO_BUILD=	yes
 
-DIST_SUBDIR=	ms-ttf
-EXTRACT_CMD=	${LOCALBASE}/bin/cabextract -q $${extract_file}
-FONTDIR=	${PREFIX}/share/fonts/X11/TTF
-DOCDIR=		${PREFIX}/share/doc/ms-ttf
-FONTS_DIRS.ttf=	${FONTDIR}
-
-INSTALLATION_DIRS=	${FONTDIR} ${DOCDIR}
+INSTALLATION_DIRS+=	${DOCDIR}
 
 post-extract:
 	${RUN}								\
@@ -40,9 +38,7 @@ post-extract:
 	done
 
 do-install:
-	cd ${WRKSRC} && for f in *.ttf ; do \
-		${INSTALL_DATA} $$f ${DESTDIR}${FONTDIR}/$$f; \
-	done
 	${INSTALL_DATA} ${.CURDIR}/../../licenses/${LICENSE} ${DESTDIR}${DOCDIR}
 
+.include "../../mk/fonts.mk"
 .include "../../mk/bsd.pkg.mk"

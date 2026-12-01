@@ -1,8 +1,8 @@
-# $NetBSD: Makefile,v 1.3 2016/08/03 10:22:49 adam Exp $
+# $NetBSD: Makefile,v 1.35 2026/09/02 19:02:30 wiz Exp $
 
 DISTNAME=	arc-theme
-PKGNAME=	arc-theme-20160605
-PKGREVISION=	1
+PKGNAME=	arc-theme-20170302
+PKGREVISION=	25
 CATEGORIES=	graphics
 MASTER_SITES=	${MASTER_SITE_GITHUB:=horst3180/}
 
@@ -12,16 +12,20 @@ COMMENT=	Arch theme for GTK2, GTK3 and desktops
 LICENSE=	gnu-gpl-v3
 
 GITHUB_PROJECT=	arc-theme
-GITHUB_TAG=	20160605
+GITHUB_TAG=	20170302
 
 GNU_CONFIGURE=	yes
 USE_LIBTOOL=	yes
-USE_TOOLS+=	automake pkg-config intltool
+USE_TOOLS+=	automake pkg-config intltool autoreconf
 DEPENDS+=	gtk2-engines-murrine-[0-9]*:../../x11/gtk2-engines-murrine
 DEPENDS+=	gnome-themes-standard-[0-9]*:../../graphics/gnome-themes-standard
 
 pre-configure:
-		cd ${WRKSRC} && ./autogen.sh
+	${LN} -s 3.20 ${WRKSRC}/common/gtk-3.0/3.22
+	${LN} -s 3.20 ${WRKSRC}/common/gnome-shell/3.22
+	${LN} -s 3.20 ${WRKSRC}/common/gtk-3.0/3.24
+	${LN} -s 3.20 ${WRKSRC}/common/gnome-shell/3.24
+	cd ${WRKSRC} && autoreconf --verbose --force --install
 
 .include "../../x11/gtk2/buildlink3.mk"
 .include "../../x11/gtk3/buildlink3.mk"

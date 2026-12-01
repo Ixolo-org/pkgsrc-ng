@@ -1,0 +1,15 @@
+$NetBSD: patch-client_CMakeLists.txt,v 1.3 2026/06/09 16:28:09 nia Exp $
+
+Allow building a server-only configuration.
+
+--- client/CMakeLists.txt.orig	2026-05-24 09:58:30.000000000 +0000
++++ client/CMakeLists.txt
+@@ -67,7 +67,7 @@ TARGET_LINK_LIBRARIES(mariadb-import PRIVATE tpool_min
+ TARGET_LINK_LIBRARIES(mariadb-import PRIVATE tpool_min ${CLIENT_LIB} import_util)
+ 
+ 
+-MYSQL_ADD_EXECUTABLE(mariadb-upgrade mysql_upgrade.c COMPONENT Server)
++MYSQL_ADD_EXECUTABLE(mariadb-upgrade mysql_upgrade.c)
+ TARGET_LINK_LIBRARIES(mariadb-upgrade ${CLIENT_LIB})
+ ADD_DEPENDENCIES(mariadb-upgrade GenFixPrivs)
+ 

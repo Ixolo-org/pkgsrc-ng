@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2016/08/21 21:17:58 markd Exp $
+$NetBSD: distinfo,v 1.18 2024/06/07 23:55:43 markd Exp $
 
-SHA1 (kpackage-5.25.0.tar.xz) = c4091b2a6b2d90aea1489a509d7677dd62c52f75
-RMD160 (kpackage-5.25.0.tar.xz) = 1b0aa7014c2f59b68bdfc49abc51e5ebcff2e423
-SHA512 (kpackage-5.25.0.tar.xz) = d5b338f32adc7884d22e7c5eeb242435dddf1247d3f524d5a552a5202ee22eb463b5a0022dd99d8e0d39d7748c377d92c5cb7c8037f2d9e530ea31bb6dc80ad1
-Size (kpackage-5.25.0.tar.xz) = 112268 bytes
+BLAKE2s (kpackage-5.116.0.tar.xz) = 8327ccfb0ce96e4380048e302af51abc9c39fdb63c6e62f170a15cffe811eb20
+SHA512 (kpackage-5.116.0.tar.xz) = 15129fecdf53db1a0fa32fb4ebfc82f7b3d7edd9591032267d80b61458e652813f3d18f406a473ca75c202fb7e401815ee290c3c30d3c54920562bdf00a53632
+Size (kpackage-5.116.0.tar.xz) = 188864 bytes

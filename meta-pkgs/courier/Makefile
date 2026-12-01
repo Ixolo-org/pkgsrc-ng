@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.16 2010/06/15 23:01:23 pettai Exp $
+# $NetBSD: Makefile,v 1.20 2024/02/12 21:53:00 hans Exp $
 
 DISTNAME=	courier-${COURIER_VERSION}
 CATEGORIES=	meta-pkgs mail
@@ -6,7 +6,7 @@ MASTER_SITES=	# empty
 DISTFILES=	# empty
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.courier-mta.org/
+HOMEPAGE=	https://www.courier-mta.org/
 COMMENT=	Meta-package for the Courier mail server suite
 
 META_PACKAGE=	yes
@@ -14,7 +14,7 @@ META_PACKAGE=	yes
 # COURIER_VERSION should match the variable of the same name found in
 # pkgsrc/mail/courier-mta/Makefile.common.
 #
-COURIER_VERSION=	0.65.0
+COURIER_VERSION=	1.3.5
 
 # The following packages are built from the same Courier sources and
 # should match in version number:
@@ -30,13 +30,14 @@ DEPENDS+=	courier-mta>=${COURIER_VERSION}:../../mail/courier-mta
 #
 #	mail/maildrop, mail/courier-imap, mail/sqwebmail
 #
-DEPENDS+=	maildrop>=2.5.0:../../mail/maildrop
-DEPENDS+=	courier-imap>=4.8.0:../../mail/courier-imap
-DEPENDS+=	sqwebmail>=5.4.1:../../mail/sqwebmail
+# maildrop is presently a hard dependency of courier-mta.
+#DEPENDS+=	maildrop>=2.5.0:../../mail/maildrop
+DEPENDS+=	courier-imap>=5.2.6:../../mail/courier-imap
+DEPENDS+=	sqwebmail>=6.2.5:../../mail/sqwebmail
 
 # We tack on courier-analog because its version is somewhat tied to the
 # log format of the current Courier release.
 #
-DEPENDS+=	courier-analog>=0.16:../../mail/courier-analog
+DEPENDS+=	courier-analog>=0.22:../../mail/courier-analog
 
 .include "../../mk/bsd.pkg.mk"

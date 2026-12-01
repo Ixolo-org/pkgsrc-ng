@@ -1,7 +1,5 @@
-$NetBSD: distinfo,v 1.2 2016/06/12 19:48:02 kamil Exp $
+$NetBSD: distinfo,v 1.7 2026/02/19 10:20:50 wiz Exp $
 
-SHA1 (i3lock-2.8.tar.bz2) = bbddb87894db5607da37ff2295c3cad45fe90cec
-RMD160 (i3lock-2.8.tar.bz2) = 8b3f9ec6f0e11cfeb375219bc61a82e00568d1d2
-SHA512 (i3lock-2.8.tar.bz2) = b0f2f2837e275ffb2874aec75cd5d7c69864f8861de5e3e6090a2bf9254a14f8bc141256b0faac3e30111f9612e97cc087efde0da939854fac975a87deb06e3f
-Size (i3lock-2.8.tar.bz2) = 19884 bytes
-SHA1 (patch-Makefile) = 20653b964ce099c0b9daba433a07d2b5b0f1bac3
+BLAKE2s (i3lock-2.16.tar.xz) = f0b8677d02814d62fef1501e38ec6fda0c0a328537522c78217a65ecb2b16082
+SHA512 (i3lock-2.16.tar.xz) = f5d4db5f1cb23fa2599701c625da3ecd7cceb521e28f4d8401b3c35e05adb5dca3e8061e82a68cd33170d1cc8585acf19c5409e5bf8b7fa207e108d97ed68138
+Size (i3lock-2.16.tar.xz) = 29932 bytes

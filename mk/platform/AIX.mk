@@ -1,4 +1,4 @@
-# $NetBSD: AIX.mk,v 1.42 2016/03/10 16:58:19 jperkin Exp $
+# $NetBSD: AIX.mk,v 1.45 2025/04/12 08:36:35 nia Exp $
 #
 # Variable definitions for the AIX operating system.
 
@@ -40,8 +40,6 @@ _OPSYS_HAS_INET6=	no	# IPv6 is not standard
 .endif
 _OPSYS_HAS_JAVA=	no	# Java is not standard
 _OPSYS_HAS_MANZ=	yes	# MANZ controls gzipping of man pages
-_OPSYS_HAS_OSSAUDIO=	no	# libossaudio is available
-_OPSYS_PERL_REQD=		# no base version of perl required
 _OPSYS_PTHREAD_AUTO=	no	# -lpthread needed for pthreads
 _OPSYS_SHLIB_TYPE=	aixlib	# type of shared lib
 _PATCH_CAN_BACKUP=	yes	# native patch(1) can make backups
@@ -62,8 +60,8 @@ _OPSYS_CAN_CHECK_SHLIBS=	no # can't use readelf in check/bsd.check-vars.mk
 # FIXME: Adjust to work on this system and enable the lines below.
 #_OPSYS_MAX_CMDLEN_CMD=	/sbin/sysctl -n kern.argmax
 
-# On AIX, there are a handful of utilies (i.e., ar(1), ld(1), strip(1), etc)
-# that care about the type of object files they should examine via the various'
+# On AIX, there are a handful of utilities (i.e., ar(1), ld(1), strip(1), etc)
+# that care about the type of object files they should examine via the various
 # flags.  Alternatively, it is easier to export OBJECT_MODE with the
 # appropriate $ABI versus piping through flags for all related utilities.
 .if defined(ABI)

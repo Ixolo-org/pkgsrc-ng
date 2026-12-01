@@ -1,12 +1,13 @@
-# $NetBSD: Makefile,v 1.3 2012/10/28 06:30:23 asau Exp $
+# $NetBSD: Makefile,v 1.8 2025/11/17 11:01:39 wiz Exp $
 #
 
 DISTNAME=	nanoblogger-3.4.2
+PKGREVISION=	1
 CATEGORIES=	www
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=nanoblogger/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://nanoblogger.sourceforge.net/
+HOMEPAGE=	https://nanoblogger.sourceforge.net/
 COMMENT=	Small weblog engine for the UNIX command line
 LICENSE=	gnu-gpl-v2
 
@@ -29,7 +30,7 @@ INSTALLATION_DIRS=	bin share/nanoblogger
 
 do-install:
 	${INSTALL_SCRIPT} ${WRKSRC}/nb ${DESTDIR}${PREFIX}/bin
-	cd ${WRKSRC}/ && pax -rw -pp [a-z]* \
+	cd ${WRKSRC}/ && ${PAX} -rw -pp [A-Za-z]* \
 		${DESTDIR}${PREFIX}/share/nanoblogger
 
 .include "../../mk/bsd.pkg.mk"

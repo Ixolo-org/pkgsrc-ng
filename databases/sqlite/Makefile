@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.45 2013/07/15 02:02:20 ryoon Exp $
+# $NetBSD: Makefile,v 1.50 2023/12/30 21:16:28 zafer Exp $
 
 DISTNAME=		sqlite-2.8.17
-PKGREVISION=		1
+PKGREVISION=		3
 CATEGORIES=		databases
-MASTER_SITES=		http://www.hwaci.com/sw/sqlite/ \
-			http://www.sqlite.org/
+MASTER_SITES=		https://www.sqlite.org/
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.hwaci.com/sw/sqlite/
+HOMEPAGE=		https://www.hwaci.com/sw/sqlite/
 COMMENT=		SQL Database Engine in a C Library
 
 USE_TOOLS+=		gmake

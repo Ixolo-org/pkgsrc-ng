@@ -1,22 +1,17 @@
-# $NetBSD: Makefile,v 1.6 2016/09/11 17:03:27 taca Exp $
-#
+# $NetBSD: Makefile,v 1.21 2025/02/23 09:28:47 taca Exp $
 
 MODNAME=		ssh2
-PECL_VERSION=		0.12
-PKGREVISION=		3
+PECL_VERSION=		1.4.1
 CATEGORIES+=		security
 
-MAINTAINER=		filip@joyent.com
-HOMEPAGE=		http://www.libssh2.org/
+MAINTAINER=		pkgsrc-users@NetBSD.org
+HOMEPAGE=		https://www.libssh2.org/
 COMMENT=		PHP bindings to the functions of libssh2
 LICENSE=		php
 
-CONFLICTS=		php-ssh2-[0-9]*
-
-PHP_VERSIONS_ACCEPTED=	56
-
 CONFIGURE_ARGS+=	--with-ssh2=${PREFIX}
-#WRKSRC=			${WRKDIR}/${MODNAME}-${PECL_VERSION}
+
+PHP_VERSIONS_INCOMPATIBLE=	56
 
 .include "../../security/libssh2/buildlink3.mk"
 .include "../../lang/php/ext.mk"

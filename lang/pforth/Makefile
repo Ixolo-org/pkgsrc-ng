@@ -1,20 +1,20 @@
-# $NetBSD: Makefile,v 1.25 2012/10/02 20:11:48 asau Exp $
+# $NetBSD: Makefile,v 1.28 2026/01/20 07:25:06 wiz Exp $
 
 DISTNAME=		pforth_v27_20101121
 PKGNAME=		pforth-27
 CATEGORIES=		lang
-MASTER_SITES=		http://pforth.googlecode.com/files/
+MASTER_SITES=		https://pforth.googlecode.com/files/
 EXTRACT_SUFX=		.zip
 
-MAINTAINER=		asau@NetBSD.org
-HOMEPAGE=		http://www.softsynth.com/pforth/
+MAINTAINER=		asau@inbox.ru
+HOMEPAGE=		https://www.softsynth.com/pforth/
 COMMENT=		Portable ANS-like Forth
 LICENSE=		mit
 
-WRKSRC=			$(WRKDIR)/pforth_v27
+WRKSRC=			${WRKDIR}/pforth_v27
 MAKE_FILE=		build/unix/Makefile
 MAKE_FLAGS=		SRCDIR=.
-CPPFLAGS=		-DPF_DEFAULT_DICTIONARY='"$(PREFIX)/lib/pforth/pforth.dic"'
+CPPFLAGS=		-DPF_DEFAULT_DICTIONARY='"${PREFIX}/lib/pforth/pforth.dic"'
 
 INSTALLATION_DIRS=	bin lib/pforth share/doc/pforth share/pforth share/pforth/utils
 

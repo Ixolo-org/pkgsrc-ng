@@ -1,42 +1,36 @@
-# $NetBSD: options.mk,v 1.6 2014/07/22 18:18:43 gson Exp $
+# $NetBSD: options.mk,v 1.16 2025/11/22 13:02:31 gson Exp $
 
-PKG_OPTIONS_VAR=	PKG_OPTIONS.py-anita
-PKG_SUPPORTED_OPTIONS=		xen
-# In the future, qemu0 and qemu might install with different names,
-# allowing anita to choose them dynamically.  For now, they conflict,
-# so don't permit both.
-PKG_OPTIONS_OPTIONAL_GROUPS=	qemu
-PKG_OPTIONS_GROUP.qemu=		qemu-0 qemu 
+PKG_OPTIONS_VAR=		PKG_OPTIONS.py-anita
+PKG_SUPPORTED_OPTIONS=		gxemul qemu simh xen
 PKG_SUGGESTED_OPTIONS=
 
 # To run (but not to build), anita needs some way to run a virtual
-# machine.  The standard approach is qemu-0, because it is known to
-# work.  Newer qemu is problematic.  xen also works, but is less well
-# tested.  See anita(1) for details of the above.
+# machine.  The standard approach is qemu.  An alternate approach for
+# x86 is xen (when running anita on a dom0).  Additional approaches
+# are gxemul and simh.
 
 # By default, py-anita does not depend on any of these, because a
-# hypervisor one doesn't want to use is a large burden (qemu in
-# particular is very large).  While these options can be enabled, they
+# hypervisor one doesn't want to use is a large burden.  While these
+# options can be enabled to cause anita to depend on qemu or xen, they
 # also serve to document ways to fulfill the hypervisor requirement.
 
 .include "../../mk/bsd.options.mk"
 
-.if !empty(PKG_OPTIONS:Mqemu-0)
-DEPENDS+=	qemu>=0.12.3nb2:../../emulators/qemu0
+.if !empty(PKG_OPTIONS:Mgxemul)
+DEPENDS+=	gxemul>=0:../../emulators/gxemul
 .endif
 
 .if !empty(PKG_OPTIONS:Mqemu)
-# Some versions of qemu1/2 do not work reliably, see the anita(1)
-# man page.  Version 2.0.0nb4 or newer should work.
-DEPENDS+=	qemu>=1.0:../../emulators/qemu
+DEPENDS+=	qemu>=3:../../emulators/qemu
+.endif
+
+# Pick open-simh as the mainstream approach, but anita does not have a
+# particular requirement.
+.if !empty(PKG_OPTIONS:Msimh)
+DEPENDS+=	open-simh>=3:../../emulators/open-simh
 .endif
 
 .if !empty(PKG_OPTIONS:Mxen)
-# Choose 4.1 because that has been tested (with --vmm xm) and is
-# arguably a reasonable version to recommend to people wanting to
-# install xen to run anita.  (A good case can be made for 4.2, and
-# anyone who has tested it with anita is welcome to change this to
-# 4.2.)
-DEPENDS+=	xenkernel41>=4.1:../../sysutils/xenkernel41
-DEPENDS+=	xentools41>=4.1:../../sysutils/xentools41
+DEPENDS+=	xenkernel418-[0-9]*:../../sysutils/xenkernel418
+DEPENDS+=	xentools418-[0-9]*:../../sysutils/xentools418
 .endif

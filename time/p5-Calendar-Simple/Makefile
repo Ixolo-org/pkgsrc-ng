@@ -1,20 +1,22 @@
-# $NetBSD: Makefile,v 1.14 2016/06/08 19:24:48 wiz Exp $
+# $NetBSD: Makefile,v 1.31 2026/07/16 19:05:31 wiz Exp $
 
-DISTNAME=	Calendar-Simple-1.21
-PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	7
+DISTNAME=	Calendar-Simple-v2.1.0
+PKGNAME=	p5-${DISTNAME:S/-v/-/}
+PKGREVISION=	3
 CATEGORIES=	time perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Calendar/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Calendar-Simple/
+HOMEPAGE=	https://metacpan.org/release/Calendar-Simple
 COMMENT=	Perl extension to create simple calendars
 LICENSE=	${PERL5_LICENSE}
 
-USE_LANGUAGES=	#empty
-PERL5_PACKLIST= auto/Calendar/Simple/.packlist
+DEPENDS+=	p5-DateTime-[0-9]*:../../time/p5-DateTime
 
-PERL5_MODULE_TYPE= Module::Build
+USE_LANGUAGES=	# empty
+PERL5_PACKLIST=	auto/Calendar/Simple/.packlist
+
+PERL5_MODULE_TYPE=	Module::Build
 
 post-extract:
 	${FIND} ${WRKSRC} -name "*.pm" -type f -exec ${CHMOD} -x {} \;

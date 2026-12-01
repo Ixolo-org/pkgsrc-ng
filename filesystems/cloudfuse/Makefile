@@ -1,30 +1,25 @@
-# $NetBSD: Makefile,v 1.9 2016/03/05 11:28:29 jperkin Exp $
+# $NetBSD: Makefile,v 1.52 2026/05/14 16:40:53 ryoon Exp $
 
-DISTNAME=	1003a82
-PKGNAME=	cloudfuse-20120124
-PKGREVISION=	5
+DISTNAME=	${PKGNAME_NOREV}
+PKGNAME=	cloudfuse-1.0
+PKGREVISION=	16
 CATEGORIES=	filesystems
-MASTER_SITES=	https://github.com/redbo/cloudfuse/tarball/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=redbo/}
 DIST_SUBDIR=	cloudfuse
 
-MAINTAINER=	abs@absd.org
-HOMEPAGE=	https://redbo.github.com/cloudfuse/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://github.com/redbo/cloudfuse
 COMMENT=	Filesystem (fuse) implemented on Mosso's Cloud Files
-EXTRACT_SUFX=
-EXTRACT_CMD=	${TAR} -xzf ${DISTDIR}/${DIST_SUBDIR}/${DISTNAME}${EXTRACT_SUFX}
 LICENSE=	mit
 
-GNU_CONFIGURE=	yes
-USE_TOOLS+=	pkg-config tar
-INSTALLATION_DIRS= share/doc
-
-WRKSRC=		${WRKDIR}/redbo-cloudfuse-${DISTNAME}
+GNU_CONFIGURE=		yes
+USE_TOOLS+=		pkg-config tar
+INSTALLATION_DIRS=	share/doc
 
 post-install:
 	${INSTALL_DATA} ${WRKSRC}/README ${DESTDIR}${PREFIX}/share/doc/cloudfuse.README
 
 .include "../../textproc/libxml2/buildlink3.mk"
 .include "../../www/curl/buildlink3.mk"
-.include "../../filesystems/fuse/buildlink3.mk"
-
+.include "../../mk/fuse.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

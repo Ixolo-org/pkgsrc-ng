@@ -1,6 +1,8 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 03:27:51 agc Exp $
+$NetBSD: distinfo,v 1.6 2023/10/06 13:40:47 adam Exp $
 
-SHA1 (netcdf-cxx-4.2.tar.gz) = bab9b2d873acdddbdbf07ab35481cd0267a3363b
-RMD160 (netcdf-cxx-4.2.tar.gz) = 69e9348ced7da8b6ddf08dad4c3a92c4f18d0648
-SHA512 (netcdf-cxx-4.2.tar.gz) = 347ddbc518ac2186868d69417342e5146e285fc3a88f7c55edc33063f5c9a6647af7e512a03b9b6a8f67a448b85a1edcdde5df707b893f6a1527821cfd78e643
-Size (netcdf-cxx-4.2.tar.gz) = 703482 bytes
+BLAKE2s (netcdf-cxx4-4.3.1.tar.gz) = 4558e0ef38dfe6a4ac399c445e2ede0fcafcded616419dcf8090a524ded89959
+SHA512 (netcdf-cxx4-4.3.1.tar.gz) = f5d9d26fb9f57430d0d681a9c7396bb0f03ed6446ac6fed51058dcc43690c02565da3f729f98b268b0bd923ca8b5b3cfa8340aca6a4f18f512c0c320ea20703f
+Size (netcdf-cxx4-4.3.1.tar.gz) = 598335 bytes
+SHA1 (patch-Makefile.in) = 13b4abce5248fbdeb60a50f12ddb7eedab258df3
+SHA1 (patch-plugins_H5Zbzip2.c) = 053b15728755c107b775d1c49319fac23fe83444
+SHA1 (patch-plugins_H5Ztemplate.c) = 9b2a3e0e59a77c05836c23b180d3aeedb896ef5e

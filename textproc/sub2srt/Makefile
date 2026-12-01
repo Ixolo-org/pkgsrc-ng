@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.8 2016/07/09 06:39:08 wiz Exp $
+# $NetBSD: Makefile,v 1.14 2022/06/28 11:36:49 wiz Exp $
 
-DISTNAME=	sub2srt-0.5.3
-PKGREVISION=	5
+DISTNAME=	sub2srt-0.5.5
+PKGREVISION=	2
 CATEGORIES=	textproc
-MASTER_SITES=	http://www.robelix.com/sub2srt/download/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=robelix/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.robelix.com/sub2srt/
+HOMEPAGE=	https://github.com/robelix/sub2srt
 COMMENT=	Simple tool to convert 2 common subtitle formats to subviewer format
 
 USE_TOOLS+=		perl:run

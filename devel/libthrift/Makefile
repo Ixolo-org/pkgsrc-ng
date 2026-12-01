@@ -1,45 +1,29 @@
-# $NetBSD: Makefile,v 1.51 2016/07/09 06:38:09 wiz Exp $
+# $NetBSD: Makefile,v 1.105 2026/08/24 08:42:15 adam Exp $
 
-DISTNAME=	thrift-${THRIFT_VERSION}
-PKGNAME=	libthrift-${THRIFT_VERSION}
-PKGREVISION=	33
-CATEGORIES=	devel
-MASTER_SITES=	${MASTER_SITE_APACHE:=thrift/${THRIFT_VERSION}/}
-EXTRACT_SUFX=	.tar.gz
+PKGREVISION= 3
+.include "../../devel/thrift/Makefile.common"
 
-MAINTAINER=	tonnerre@NetBSD.org
-HOMEPAGE=	http://incubator.apache.org/thrift/
-COMMENT=	Cross-language data serialization library
-LICENSE=	apache-2.0
+PKGNAME=	lib${DISTNAME}
+COMMENT=	C++ bindings for the Apache Thrift RPC system
 
-# No rule to make target 'gen-cpp/Service.cpp', needed by 'Service.lo'.  Stop.
-MAKE_JOBS_SAFE=		no
+DEPENDS+=	thrift-[0-9]*:../../devel/thrift
+BUILD_DIRS=	lib/cpp
 
-USE_LANGUAGES=		c c++
-USE_LIBTOOL=		yes
-USE_PKGLOCALEDIR=	yes
-USE_TOOLS+=		gmake pkg-config yacc
-GNU_CONFIGURE=		yes
-CONFIGURE_ENV+=		LEXLIB=""
+TOOLS_BROKEN+=	perl
 
-WRKSRC=		${WRKDIR}/thrift-${THRIFT_VERSION}
-THRIFT_VERSION=	0.7.0
-TEST_TARGET=	check
+CONFIGURE_ARGS+=	--without-go # puts garbage into Makefile
+CONFIGURE_ARGS+=	--without-rs # puts garbage into Makefile
+CONFIGURE_ARGS+=	--enable-tests=no
+CONFIGURE_ENV+=		THRIFT=${PREFIX}/bin/thrift
+CONFIGURE_ENV+=		ac_cv_prog_PERL= # none, not needed
+PKGCONFIG_OVERRIDE=	lib/cpp/thrift-nb.pc.in
+PKGCONFIG_OVERRIDE+=	lib/cpp/thrift-z.pc.in
+PKGCONFIG_OVERRIDE+=	lib/cpp/thrift.pc.in
 
-pre-build:
-	${CHMOD} 0755 ${WRKSRC}/lib/erl/rebar
-
-.include "../../mk/compiler.mk"
-
-.if !empty(PKGSRC_COMPILER:Mclang)
-CXXFLAGS+=	-std=c++11 -Wno-error=c++11-narrowing
-.endif
-
-.include "options.mk"
-
-.include "../../security/openssl/buildlink3.mk"
-.include "../../devel/zlib/buildlink3.mk"
-.include "../../devel/libevent/buildlink3.mk"
+.include "../../mk/atomic64.mk"
+.include "../../devel/boost-headers/buildlink3.mk"
 .include "../../devel/boost-libs/buildlink3.mk"
-
+.include "../../devel/libevent/buildlink3.mk"
+.include "../../devel/zlib/buildlink3.mk"
+.include "../../security/openssl/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

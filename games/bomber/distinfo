@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/11/03 20:56:44 agc Exp $
+$NetBSD: distinfo,v 1.17 2026/09/06 11:02:46 markd Exp $
 
-SHA1 (bomber-4.14.3.tar.xz) = 916bcf27847d771bb55108d695688686a66d4993
-RMD160 (bomber-4.14.3.tar.xz) = 8ca6987731603c880bdac37ea113359ae4ac60c2
-SHA512 (bomber-4.14.3.tar.xz) = caedce10aa30a545b227c2786b9c534579bbfe93d47b2990db7822baa66e53bd91bb9d32f6f0aa26be66e16220887afbd842dd93016d2802b12e7ab6ded4361f
-Size (bomber-4.14.3.tar.xz) = 385916 bytes
+BLAKE2s (bomber-26.08.0.tar.xz) = 3525ab334d6a31534afc730974d1422b54e367ee0d2cb3cc6fa0c830cf122c8c
+SHA512 (bomber-26.08.0.tar.xz) = a3d8a8f50d56d4423f18de2cd94d3a5e182cdd24e35e3f28d503e17786ae2b5fbb9de301ac4ed41317379330f9f37b101efc202f3962e5d1b9236757fe8095d2
+Size (bomber-26.08.0.tar.xz) = 840844 bytes

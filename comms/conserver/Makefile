@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.27 2014/10/09 14:06:03 wiz Exp $
+# $NetBSD: Makefile,v 1.37 2023/12/29 01:02:35 zafer Exp $
 #
 
 DISTNAME=	conserver-7.2.7
-PKGREVISION=	3
+PKGREVISION=	6
 CATEGORIES=	comms
-MASTER_SITES=	http://www.conserver.com/
+MASTER_SITES=	https://www.conserver.com/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.conserver.com/
+HOMEPAGE=	https://www.conserver.com/
 COMMENT=	Application that allows multiple users to watch serial consoles
 
 GNU_CONFIGURE=	YES
@@ -22,12 +22,17 @@ CONFIGURE_ARGS+=	--with-logfile=${VARBASE}/log/conserver
 
 .include "../../mk/bsd.prefs.mk"
 
-.if ${MACHINE_ARCH} == alpha || ${MACHINE_ARCH} == sparc64 || \
-	${MACHINE_ARCH} == x86_64
-CONFIGURE_ARGS+=	--with-64bit
+.if ${USE_CROSS_COMPILE:U:tl} == "yes"
+CONFIGURE_ENV.NetBSD+=	ac_cv_func_setpgrp_void=no
 .endif
 
-BUILD_DEFS+=	CONSERVER_DEFAULTPORT CONSERVER_DEFAULTHOST
+.for arch in ${LP64PLATFORMS}
+.  if !empty(MACHINE_PLATFORM:M${arch})
+CONFIGURE_ARGS+=	--with-64bit
+.  endif
+.endfor
+
+BUILD_DEFS+=	VARBASE CONSERVER_DEFAULTPORT CONSERVER_DEFAULTHOST
 
 RCD_SCRIPTS=	conserver
 
@@ -39,7 +44,7 @@ CONF_FILES+=	${EGDIR}/conserver.passwd.example ${PKG_SYSCONFDIR}/conserver.passw
 OWN_DIRS=	${VARBASE}/consoles
 
 SUBST_CLASSES+=		conf
-SUBST_STAGE.conf=	post-patch
+SUBST_STAGE.conf=	pre-configure
 SUBST_FILES.conf=	conserver.cf/conserver.cf
 SUBST_SED.conf=		-e s,/var/consoles,${VARBASE}/consoles,
 

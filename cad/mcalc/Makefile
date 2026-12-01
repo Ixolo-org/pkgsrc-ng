@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.10 2014/10/09 14:06:01 wiz Exp $
+# $NetBSD: Makefile,v 1.14 2025/11/17 11:00:26 wiz Exp $
 #
 
 DISTNAME=	mcalc-1.6
 CATEGORIES=	cad
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=mcalc/}
 
-MAINTAINER=	dmcmahill@NetBSD.org
-HOMEPAGE=	http://mcalc.sourceforge.net/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://mcalc.sourceforge.net/
 COMMENT=	JavaScript based microstrip analysis/synthesis calculator
 
 NO_BUILD=	yes

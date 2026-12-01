@@ -1,0 +1,6 @@
+$NetBSD: distinfo,v 1.7 2026/05/24 05:51:19 adam Exp $
+
+BLAKE2s (bumpver-2026.1132.tar.gz) = f999b279771cfc9e6492e6f1eec541a0a3f82f87353baed9ed67bd7589439ab1
+SHA512 (bumpver-2026.1132.tar.gz) = 0044c3b7f83b645a4ebdbe590939aa194af0db9577413fa03be13b0d5b7ba0daf9418ca50885e26bd58241f117ea6eb2efe05b954450d24bccaee32d4583ca68
+Size (bumpver-2026.1132.tar.gz) = 116784 bytes
+SHA1 (patch-setup.py) = 48d60dcc9655077363efa0b6eec1bee9a6a1a519

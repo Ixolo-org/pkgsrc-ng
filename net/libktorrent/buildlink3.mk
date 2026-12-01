@@ -1,19 +1,18 @@
-# $NetBSD: buildlink3.mk,v 1.25 2016/03/05 11:27:52 jperkin Exp $
+# $NetBSD: buildlink3.mk,v 1.80 2026/09/02 19:03:59 wiz Exp $
 
 BUILDLINK_TREE+=	libktorrent
 
 .if !defined(LIBKTORRENT_BUILDLINK3_MK)
 LIBKTORRENT_BUILDLINK3_MK:=
 
-BUILDLINK_API_DEPENDS.libktorrent+=	libktorrent>=1.2.1.2
-BUILDLINK_ABI_DEPENDS.libktorrent+=	libktorrent>=1.3.1nb4
+BUILDLINK_API_DEPENDS.libktorrent+=	libktorrent>=25.08.2
+BUILDLINK_ABI_DEPENDS.libktorrent?=	libktorrent>=25.08.3nb8
 BUILDLINK_PKGSRCDIR.libktorrent?=	../../net/libktorrent
 
-.include "../../devel/boost-libs/buildlink3.mk"
-.include "../../devel/gettext-lib/buildlink3.mk"
+.include "../../devel/boost-headers/buildlink3.mk"
 .include "../../devel/gmp/buildlink3.mk"
-.include "../../security/qca2/buildlink3.mk"
-.include "../../x11/kdelibs4/buildlink3.mk"
-.endif # LIBTORRENT_BUILDLINK3_MK
+.include "../../devel/kf6-kio/buildlink3.mk"
+.include "../../x11/qt6-qtbase/buildlink3.mk"
+.endif	# LIBKTORRENT_BUILDLINK3_MK
 
 BUILDLINK_TREE+=	-libktorrent

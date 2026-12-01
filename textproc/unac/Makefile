@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.2 2012/10/25 06:57:04 asau Exp $
+# $NetBSD: Makefile,v 1.5 2022/08/09 12:08:34 jperkin Exp $
 #
 
 DISTNAME=	unac-1.7.0
 CATEGORIES=	textproc
-MASTER_SITES=	http://www.senga.org/download/unac/
+#MASTER_SITES=	http://www.senga.org/download/unac/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.senga.org/download/unac/
+#HOMEPAGE=	http://www.senga.org/download/unac/
 COMMENT=	C library that removes accents from characters
 LICENSE=	gnu-gpl-v2
 
@@ -15,4 +15,5 @@ USE_LIBTOOL=	yes
 
 PKGCONFIG_OVERRIDE+=	unac.pc.in
 
+.include "../../converters/libiconv/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

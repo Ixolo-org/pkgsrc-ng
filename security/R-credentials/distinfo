@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2025/01/11 11:47:54 mef Exp $
+
+BLAKE2s (R/credentials_2.0.2.tar.gz) = 70428288ec7c91a2e4718665f1bfd20d6f6386c0722dd3a7348416bf5aea17b6
+SHA512 (R/credentials_2.0.2.tar.gz) = acd2508b38a8b4ec765eb623606a4fd5112bf1c605b795d68b2885b4aad3d0a428966c4e70a20c7b203be1073a2cf57ceff46829f2908831261adeff50622232
+Size (R/credentials_2.0.2.tar.gz) = 283111 bytes

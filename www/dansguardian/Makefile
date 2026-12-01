@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.26 2016/09/19 13:20:43 sborrill Exp $
+# $NetBSD: Makefile,v 1.33 2025/12/17 23:19:38 nia Exp $
 
 DISTNAME=	dansguardian-2.12.0.3
-PKGREVISION=	7
+PKGREVISION=	12
 CATEGORIES=	www
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=dansguardian/}
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	sborrill@NetBSD.org
-HOMEPAGE=	http://dansguardian.org/
+#HOMEPAGE=	http://dansguardian.org/
 COMMENT=	Fast, featureful web content filter for Squid proxy servers
 LICENSE=	gnu-gpl-v2
 
@@ -15,6 +15,8 @@ GNU_CONFIGURE=	yes
 USE_LANGUAGES=	c c++
 USE_TOOLS+=	perl pkg-config
 RCD_SCRIPTS+=	dansguardian
+
+FORCE_CXX_STD=	gnu++98
 
 # Fix bug in configure.ac: the paths are expanded too soon
 SUBST_CLASSES+=		pathfix

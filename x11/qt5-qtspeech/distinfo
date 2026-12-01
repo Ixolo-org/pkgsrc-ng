@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.29 2026/05/25 06:18:15 adam Exp $
+
+BLAKE2s (qtspeech-everywhere-opensource-src-5.15.19.tar.xz) = 2d63e7f585288769e4f68adf746b6b61580fb6ed4df4367e033f7709c25998b3
+SHA512 (qtspeech-everywhere-opensource-src-5.15.19.tar.xz) = 64203deba0a7ca9c461af27a82388d6822a714158718c506aec6f8db8a78175bc04607e2a16e1aaf22fe33c8f93f165f571bd5cddbd106906e68142bb4320f90
+Size (qtspeech-everywhere-opensource-src-5.15.19.tar.xz) = 81432 bytes

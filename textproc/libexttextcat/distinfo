@@ -1,7 +1,8 @@
-$NetBSD: distinfo,v 1.8 2015/11/04 01:59:38 agc Exp $
+$NetBSD: distinfo,v 1.13 2021/11/16 14:30:51 wiz Exp $
 
-SHA1 (libexttextcat-3.4.4.tar.xz) = 445c4f0c2bd69850fbc79b540816e71062147180
-RMD160 (libexttextcat-3.4.4.tar.xz) = 6b438e1061a21ce1430a2204a911d84d0161b1c0
-SHA512 (libexttextcat-3.4.4.tar.xz) = f1f7a4292199cb6102cc56a5338b19049664ea664adc96a67a71205fe33d6a40f68b8695825fe253427575347ab6230dce5e0b703635534f32a0f70ff001eeed
-Size (libexttextcat-3.4.4.tar.xz) = 1025376 bytes
-SHA1 (patch-src_Makefile.in) = a023cb31a7140e59b49cf022a4a47b59b6cb96b8
+BLAKE2s (libexttextcat-3.4.6.tar.xz) = 86b699fc7dd1123ca6e4d0ba803c4c39c43005bfb3ae0b8367f617d26a13e24f
+SHA512 (libexttextcat-3.4.6.tar.xz) = 5fe7b9b78d2d81b26ba07ce16c6dae490369a0a8b11561cc1260d893c86ef54cf76982751927eed71ac792cdbb47bac0f7acc71939a38c93310ee2bda174448b
+Size (libexttextcat-3.4.6.tar.xz) = 1111320 bytes
+SHA1 (patch-src_Makefile.in) = 8843606bd5a41ee534355cdced8dae692e6cbd6e
+SHA1 (patch-src_test-primary.sh.in) = b8e8016e6c718f43cbad29d6b277b9c5223f180e
+SHA1 (patch-src_test-secondary.sh.in) = d74977c99a6bc9ec06973ff83badcda7a5bc3bd3

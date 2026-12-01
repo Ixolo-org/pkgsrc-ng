@@ -1,46 +1,44 @@
-# $NetBSD: Makefile,v 1.21 2016/07/09 13:04:02 wiz Exp $
+# $NetBSD: Makefile,v 1.57.6.1 2026/10/11 02:45:15 maya Exp $
 
-DISTNAME=	scapy-2.3.2
+DISTNAME=	scapy-2.7.0
+PKGREVISION=	1
 CATEGORIES=	net
 MASTER_SITES=	${MASTER_SITE_GITHUB:=secdev/}
 GITHUB_TAG=	v${PKGVERSION_NOREV}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.secdev.org/projects/scapy/
+HOMEPAGE=	https://scapy.net/
 COMMENT=	Interactive packet manipulation program
 LICENSE=	gnu-gpl-v2
 
-DEPENDS+=	${PYPKGPREFIX}-libpcap-[0-9]*:../../net/py-libpcap
-DEPENDS+=	${PYPKGPREFIX}-libdnet-[0-9]*:../../net/py-libdnet
-DEPENDS+=	${PYPKGPREFIX}-readline-[0-9]*:../../devel/py-readline
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+DEPENDS+=	${PYPKGPREFIX}-ipython-[0-9]*:../../devel/py-ipython
+TEST_DEPENDS+=	tcpreplay-[0-9]*:../../net/tcpreplay
 
-NO_BUILD=	yes
-
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # py-libpcap, py-libdnet
-
-INSTALLATION_DIRS+=	share/examples/scapy
+PYTHON_VERSIONS_INCOMPATIBLE=	310 # py-ipython
 
 .include "options.mk"
 
-CONF_FILES=	${PREFIX}/share/examples/scapy/ethertypes \
-		${PKG_SYSCONFDIR}/ethertypes
+INSTALLATION_DIRS+=	${PKGMANDIR}/man1
 
 SUBST_CLASSES+=		config
-SUBST_STAGE.config=	post-patch
-SUBST_FILES.config=	scapy/data.py setup.py
-SUBST_SED.config=	-e "s|@PKG_SYSCONFDIR@|${PKG_SYSCONFDIR}|g"
+SUBST_STAGE.config=	pre-configure
+SUBST_FILES.config=	setup.py
 SUBST_SED.config+=	-e "s|share/man|${PKGMANDIR}|g"
-SUBST_MESSAGE.config=	Fixing paths.
+SUBST_MESSAGE.config=	Fixing man page paths.
 
-post-extract:
-	${CP} ${FILESDIR}/ethertypes ${WRKSRC}
+DATE_VAL=	${DATE} "+%Y%m%d-%H%M%S"
 
-post-install:
-	${INSTALL_DATA} ${WRKSRC}/ethertypes ${DESTDIR}${PREFIX}/share/examples/scapy/
-
+# XXX this needs to be reworked to use scapy's run_tests with py-tox, which is
+# the normal test suite mechanism now. Test coverage below isn't complete; it
+# could also be tweaked with multiple -t plus -T to exclude irrelevant test
+# components, like the one for Windows, but py-tox would probably be the
+# simpler route.
 do-test:
-	cd ${WRKSRC}/test && ${SETENV} PYTHON=${PYTHONBIN} ./run_tests
+	cd ${WRKSRC}/test && ${SETENV} PYTHON=${PYTHONBIN} ./run_tests \
+		-t regression.uts -f html -K ipv6 -l \
+		-o /tmp/scapy_regression_test_${DATE_VAL:sh}.html
 
 .include "../../lang/python/application.mk"
-.include "../../lang/python/distutils.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

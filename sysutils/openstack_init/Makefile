@@ -1,9 +1,8 @@
-# $NetBSD: Makefile,v 1.2 2014/05/17 16:10:49 wiz Exp $
+# $NetBSD: Makefile,v 1.8 2023/08/14 05:25:18 wiz Exp $
 #
 
 DISTNAME=	openstack_init-1.0
-#PKGREVISION=	1
-PKGREVISION=	1
+PKGREVISION=	5
 CATEGORIES=	sysutils
 MASTER_SITES=	# none
 DISTFILES=	# none
@@ -15,6 +14,7 @@ LICENSE=	original-bsd
 WRKSRC=		${WRKDIR}
 NO_BUILD=	yes
 USE_LANGUAGES=	# none
+REPLACE_PYTHON=	openstack_init.py xen_network.py
 
 do-extract:
 	cd ${FILESDIR} && cp *.py *.sh ${WRKSRC}/

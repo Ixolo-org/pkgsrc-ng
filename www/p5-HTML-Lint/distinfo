@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/11/04 02:47:08 agc Exp $
+$NetBSD: distinfo,v 1.12 2021/10/26 11:29:57 nia Exp $
 
-SHA1 (HTML-Lint-2.22.tar.gz) = 03564d0c4dd8a1236ffafd9b7ca8385c37145515
-RMD160 (HTML-Lint-2.22.tar.gz) = ced5aecdb64efbede0f9dc9d2752afe41d5209d8
-SHA512 (HTML-Lint-2.22.tar.gz) = 9bd4ed5df27ba232e886f4017d54637020fcf22ed31794e5b3121fdd147215af95e29c10330bc892dea84bf4f90b467523fd8c31792461873cbea5eacd058bf4
-Size (HTML-Lint-2.22.tar.gz) = 26468 bytes
+BLAKE2s (HTML-Lint-2.32.tar.gz) = ffc6797fe37b6971dc3c0011ab2c2649ed6e9e013de14ccd60d23e45b5223bd5
+SHA512 (HTML-Lint-2.32.tar.gz) = b943b1734b5fd9eeb6ad82ef0f7e17ad6721f5e4dae23ed3fb077a3cdeacd019aa6efe7659396cd199bd803d8b1729d75766fa81095969b2219d87cd554d7cef
+Size (HTML-Lint-2.32.tar.gz) = 30735 bytes

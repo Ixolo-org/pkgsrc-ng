@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2026/06/13 00:16:00 mef Exp $
+
+BLAKE2s (R/LearnBayes_2.15.2.tar.gz) = ccd5e184567011b3f962b6186cc62f86683cd0426a808f9b5ee8341540927575
+SHA512 (R/LearnBayes_2.15.2.tar.gz) = 5d6bfd2774dd7d51fe925b2f17ba757436ab5cfa9ffb8b29bb1c544c99b3976ce0704d1f0f361e0a80c2bba1ff96842d5dcef92073feab0621e1556b1d6da5e1
+Size (R/LearnBayes_2.15.2.tar.gz) = 89218 bytes

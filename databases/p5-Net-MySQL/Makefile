@@ -1,17 +1,16 @@
-# $NetBSD: Makefile,v 1.12 2016/06/08 19:22:29 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.26 2026/07/16 19:01:43 wiz Exp $
 
 DISTNAME=	Net-MySQL-0.11
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	5
+PKGREVISION=	15
 CATEGORIES=	databases
-MASTER_SITES=	http://search.cpan.org/CPAN/authors/id/T/TS/TSUCCHI/
+MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/T/TS/TSUCCHI/}
 
 MAINTAINER=	ficovh@yahoo.com
-HOMEPAGE=	http://search.cpan.org/CPAN/authors/id/O/OY/OYAMA/
+HOMEPAGE=	https://metacpan.org/pod/Net::MySQL
 COMMENT=	Net::MySQL - Pure Perl MySQL network protocol interface
 
-DEPENDS+=       p5-Digest-SHA1-[0-9]*:../../security/p5-Digest-SHA1
+DEPENDS+=	p5-Digest-SHA1-[0-9]*:../../security/p5-Digest-SHA1
 
 PERL5_PACKLIST=	auto/Net/MySQL/.packlist
 USE_LANGUAGES=	# none

@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.39 2016/03/05 11:27:58 jperkin Exp $
-#
+# $NetBSD: Makefile,v 1.84 2026/05/14 16:42:25 ryoon Exp $
 
-DISTNAME=	enlightenment-0.17.3
-PKGREVISION=	7
+DISTNAME=	enlightenment-0.17.6
+PKGREVISION=	24
 CATEGORIES=	x11
-MASTER_SITES=	http://download.enlightenment.org/releases/
+MASTER_SITES=	https://download.enlightenment.org/att/releases/
 EXTRACT_SUFX=	.tar.bz2
 
-MAINTAINER=	joerg@NetBSD.org
-HOMEPAGE=	http://enlightenment.org/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://enlightenment.org/
 COMMENT=	Enlightenment Window Manager, Development Release
 LICENSE=	2-clause-bsd
 
@@ -31,6 +30,8 @@ CONFIGURE_ARGS+=	--disable-mount-hal --disable-mount-udisks \
 			--disable-mount-eeze
 CONFIGURE_ENV+=		MODULE_ARCH="${LOWER_OPSYS}-${MACHINE_ARCH}"
 
+BUILDLINK_TRANSFORM.SunOS+=	rm:-pie
+
 BUILD_DEFS+=		PKG_SYSCONFBASE
 
 INSTALLATION_DIRS=	${EGDIR}
@@ -52,9 +53,9 @@ pre-install:
 
 PKGCONFIG_OVERRIDE=	enlightenment.pc.in
 
-MODULE_ARCH=	${LOWER_OPSYS}-${MACHINE_ARCH}-${PKGVERSION_NOREV}
-PLIST_SUBST=	MODULE_ARCH=${MODULE_ARCH}
-PRINT_PLIST_AWK+=	 { gsub(/${MODULE_ARCH}/, "$${MODULE_ARCH}") }
+MODULE_ARCH=		${LOWER_OPSYS}-${MACHINE_ARCH}-${PKGVERSION_NOREV}
+PLIST_SUBST=		MODULE_ARCH=${MODULE_ARCH}
+PRINT_PLIST_AWK+=	{ gsub(/${MODULE_ARCH}/, "$${MODULE_ARCH}") }
 
 .include "../../devel/ecore/buildlink3.mk"
 .include "../../devel/eet/buildlink3.mk"

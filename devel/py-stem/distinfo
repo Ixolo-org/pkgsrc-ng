@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2023/06/14 15:35:31 adam Exp $
+
+BLAKE2s (stem-1.8.2.tar.gz) = 5040090b0ce9d76644bdd539b710453e79d9e6fdae1e8bb41e51d646da7f07ed
+SHA512 (stem-1.8.2.tar.gz) = f054bbc9a61e04fb7e3b7d1534803b938b855c29795471953661f8fd9c0a5196fe1f9ccfd01e5b3256ea42893a7d57fda34fa54932012e345f74bb3303ff98c5
+Size (stem-1.8.2.tar.gz) = 2859640 bytes

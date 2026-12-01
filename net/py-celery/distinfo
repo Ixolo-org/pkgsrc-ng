@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/04 00:35:30 agc Exp $
+$NetBSD: distinfo,v 1.20 2025/04/28 20:44:05 adam Exp $
 
-SHA1 (celery-3.1.16.tar.gz) = 166ab2114aa4bb1a7c6db503b119037662e19d6c
-RMD160 (celery-3.1.16.tar.gz) = 7519a1f9e8e34154fe249fa580725faa43f3b0d5
-SHA512 (celery-3.1.16.tar.gz) = 935beec3e0c987746640e38120a8c9dff00c332b46914c0569cf306e3d971873708bfcab1eb76ced4be8d780c387ceec0cf2cee4f3be68b80295b240ae822371
-Size (celery-3.1.16.tar.gz) = 1296002 bytes
+BLAKE2s (celery-5.5.2.tar.gz) = 586f9c805221f4998c4ee3d380d5700664601e14cbd44e613773a2d13a8c8c6e
+SHA512 (celery-5.5.2.tar.gz) = 8630f4a935e3811550d79444a80997d4acd811a8c440c9a463520b9466031e2970c68a929dd05408545fc91cda1877928a0c6ec007e30baa87640545d095dafb
+Size (celery-5.5.2.tar.gz) = 1666892 bytes

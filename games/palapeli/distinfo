@@ -1,7 +1,6 @@
-$NetBSD: distinfo,v 1.7 2015/11/03 20:57:01 agc Exp $
+$NetBSD: distinfo,v 1.19 2026/09/06 11:02:52 markd Exp $
 
-SHA1 (palapeli-4.14.3.tar.xz) = 1f1419c96804fc95dcf2518cf7656f63c2b66ca7
-RMD160 (palapeli-4.14.3.tar.xz) = be0b51037a44bee1331b3b45d61487f1d2a93c4f
-SHA512 (palapeli-4.14.3.tar.xz) = 1e7737754441195f43e9a73fa312da43335ea7738384571d5bce18e01777584ebd962aa30c92f0e1809033ff9978e1ab32a37e2f924444a92868ef70440338b0
-Size (palapeli-4.14.3.tar.xz) = 1747840 bytes
-SHA1 (patch-src_engine_puzzlepreview.cpp) = 5a9139be67209840989c26f1faffff08a1c2c9b4
+BLAKE2s (palapeli-26.08.0.tar.xz) = 31e7855ae78fde7edd6175e232ee6b623068f5181f065ca8b03fdd4e37c09ffc
+SHA512 (palapeli-26.08.0.tar.xz) = eeb8984dd885ff113c3346d40dab444ff968ff7e4fa80001192cb904b0bcedf418ba185c6d0f525a3939919f286647f8a1b8bbf7cdd71996c1f7bc68f81857a1
+Size (palapeli-26.08.0.tar.xz) = 2136496 bytes
+SHA1 (patch-src_engine_puzzlepreview.cpp) = a7296ad8004d7490ee4520abd1a40af3f2884ec4

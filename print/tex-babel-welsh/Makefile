@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.2 2016/06/16 04:06:00 markd Exp $
+# $NetBSD: Makefile,v 1.5 2025/05/07 12:37:06 markd Exp $
 
 DISTNAME=	babel-welsh
-PKGNAME=	tex-${DISTNAME}-1.1a
-TEXLIVE_REV=	38372
+PKGNAME=	tex-${DISTNAME}-1.1c
+TEXLIVE_REV=	73855
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/babel-welsh
+HOMEPAGE=	https://ctan.org/pkg/babel-welsh
 COMMENT=	Babel support for Welsh
 LICENSE=	lppl-1.3c
 

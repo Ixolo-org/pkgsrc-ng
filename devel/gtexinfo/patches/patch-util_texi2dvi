@@ -1,12 +1,12 @@
-$NetBSD: patch-util_texi2dvi,v 1.5 2015/06/30 11:00:33 ryoon Exp $
+$NetBSD: patch-util_texi2dvi,v 1.7 2019/10/08 14:30:09 ryoon Exp $
 
 As indicated in pkg/48075, pdksh doesn't support double-parens
 if not containing an arithmetic expression of a particular form.
 Older bash and ast-ksh apparently also had problems with this.
 
---- util/texi2dvi.orig	2015-06-26 12:49:37.000000000 +0000
+--- util/texi2dvi.orig	2019-09-23 18:28:10.000000000 +0000
 +++ util/texi2dvi
-@@ -25,10 +25,10 @@
+@@ -22,10 +22,10 @@
  # If possible, please send a copy of the output of the script called with
  # the `--debug' option when making a bug report.
  

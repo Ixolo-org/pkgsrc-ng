@@ -1,6 +1,6 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 03:27:31 agc Exp $
+$NetBSD: distinfo,v 1.16 2026/01/19 11:56:45 wiz Exp $
 
-SHA1 (happy-1.19.5.tar.gz) = 60323f24b6c0863393fb02ec0347dfe6f9fb0779
-RMD160 (happy-1.19.5.tar.gz) = 31895a6e6bcf1eeae2e5949cc5ca49d84094ae89
-SHA512 (happy-1.19.5.tar.gz) = 7b43ef5236bdfba82bbddedb7edc7a8094990a389c0d3f5f848cb6208c3577e7b394cb290e51a2b2eebca25c97978a85ee932e74bbf6a792e261e5b5bff25a2b
-Size (happy-1.19.5.tar.gz) = 159280 bytes
+BLAKE2s (happy-2.2.tar.gz) = 28c2ce66ead9b551b0ec3ef9d58369f77fa8f216692ad42508aa3fd91eeae938
+SHA512 (happy-2.2.tar.gz) = 735ab6afee77f040f6c38ca42792185d89c75a2fa9266635b3b9d8bb67e1123c371ac876b8ed309268243ae9372b671e9e7332747534e068264c2f54b6716d0e
+Size (happy-2.2.tar.gz) = 62273 bytes
+SHA1 (patch-app_Main.lhs) = f7fbffb1bc67311707c0d3196dd616ea3d434195

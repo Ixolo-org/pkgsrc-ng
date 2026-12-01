@@ -1,27 +1,23 @@
-# $NetBSD: Makefile,v 1.66 2016/06/22 10:36:00 wiz Exp $
+# $NetBSD: Makefile,v 1.85 2026/01/08 16:56:46 wiz Exp $
 
-DISTNAME=	libtasn1-4.8
+DISTNAME=	libtasn1-4.21.0
 CATEGORIES=	security devel
 MASTER_SITES=	${MASTER_SITE_GNU:=libtasn1/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.gnu.org/software/libtasn1/
+HOMEPAGE=	https://www.gnu.org/software/libtasn1/
 COMMENT=	ASN.1 structure parser library
 LICENSE=	gnu-fdl-v1.3 AND gnu-lgpl-v2.1 AND gnu-gpl-v3
 
-USE_TOOLS+=		makeinfo
 USE_LIBTOOL=		yes
+USE_TOOLS+=		bison makeinfo
+USE_LANGUAGES=		c
+USE_CC_FEATURES+=	c99
 GNU_CONFIGURE=		yes
+
 TEST_TARGET=		check
 INFO_FILES=		yes
 
-CONFIGURE_ARGS+=	--with-packager="pkgsrc"
-CONFIGURE_ARGS+=	--with-packager-version="${PKGVERSION}"
-CONFIGURE_ARGS+=	--with-packager-bug-reports="http://gnats.NetBSD.org/"
-
-# Mac OS X has no prototype for getopt_long and no declaration for
-# struct option, so ignore getopt_long() even though the test succeeds.
-CONFIGURE_ENV.Darwin+=	ac_cv_func_getopt_long=no
-CFLAGS.Darwin+=		-fno-common
+BUILDLINK_TRANSFORM+=	rm:-Werror
 
 .include "../../mk/bsd.pkg.mk"

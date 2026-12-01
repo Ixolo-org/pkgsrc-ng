@@ -1,16 +1,14 @@
-# $NetBSD: Makefile,v 1.31 2016/09/20 16:37:24 jperkin Exp $
+# $NetBSD: Makefile,v 1.44 2025/09/21 15:33:50 wiz Exp $
 
-DISTNAME=		xorg-cf-files-1.0.6
-PKGREVISION=		1
+DISTNAME=		xorg-cf-files-1.0.9
 CATEGORIES=		x11 devel
 MASTER_SITES=		${MASTER_SITE_XORG:=util/}
-EXTRACT_SUFX=		.tar.bz2
+EXTRACT_SUFX=		.tar.xz
 
-MAINTAINER=		joerg@NetBSD.org
-HOMEPAGE=		http://xorg.freedesktop.org/
+MAINTAINER=		pkgsrc-users@NetBSD.org
+HOMEPAGE=		https://xorg.freedesktop.org/
 COMMENT=		Xorg imake rules
 
-GNU_CONFIGURE=		yes
 USE_TOOLS+=		pkg-config
 
 .include "../../mk/bsd.prefs.mk"
@@ -22,7 +20,7 @@ DARWIN_USE_QUARTZ?=	1
 DEPENDS+=		byacc-[0-9]*:../../devel/byacc
 DEPENDS+=		flex-[0-9]*:../../devel/flex
 SUBST_CLASSES+=		fixpaths
-SUBST_STAGE.fixpaths=	post-patch
+SUBST_STAGE.fixpaths=	pre-configure
 SUBST_MESSAGE.fixpaths=	Fixing compiler tool paths
 SUBST_FILES.fixpaths=	svr4.cf
 SUBST_SED.fixpaths+=	-e 's,/usr/ccs/bin/ar,/usr/bin/ar,g'
@@ -30,6 +28,8 @@ SUBST_SED.fixpaths+=	-e 's,/usr/ccs/bin/ld,/usr/bin/ld,g'
 SUBST_SED.fixpaths+=	-e 's,/usr/ccs/bin/lex,${PREFIX}/bin/flex,g'
 SUBST_SED.fixpaths+=	-e 's,/usr/ccs/bin/yacc,${PREFIX}/bin/yacc,g'
 .endif
+
+.include "../../mk/bsd.prefs.mk"
 
 post-extract:
 	${CP} ${FILESDIR}/host.def ${WRKSRC}
@@ -46,6 +46,7 @@ pre-configure:
 		-e "s|@@INSTALL@@|${INSTALL}|g"	\
 		${WRKSRC}/${sys}.cf.before > ${WRKSRC}/${sys}.cf
 .endfor
+.if ${USE_CROSS_COMPILE:tl} != "yes" # MAKE_PROGRAM is wrong; empty host.def is fine
 	${SED} -e "s|@PREFIX@|${PREFIX}|g"		\
 		-e "s|@PKGMANDIR@|${PKGMANDIR}|"	\
 		-e "s|@MAKE@|${MAKE_PROGRAM}|"	${FILESDIR}/host.def > \
@@ -53,7 +54,8 @@ pre-configure:
 	if [ ${X11BASE} != ${PREFIX} ]; then \
 		${ECHO} '#define RealProjectRoot ${X11BASE}' >> ${WRKSRC}/host.def; \
 	fi
+.endif
 
-.include "../../x11/xproto/buildlink3.mk"
-
+.include "../../devel/meson/build.mk"
+.include "../../x11/xorgproto/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

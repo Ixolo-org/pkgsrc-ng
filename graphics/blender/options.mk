@@ -1,37 +1,22 @@
-# $NetBSD: options.mk,v 1.5 2016/08/15 19:26:18 ryoon Exp $
+# $NetBSD: options.mk,v 1.10 2024/08/25 06:18:49 wiz Exp $
 
-PKG_OPTIONS_VAR=	PKG_OPTIONS.blender
-PKG_SUPPORTED_OPTIONS=
-# disabled these options; they ought to be re-instantiated one day
-.if 0
-PKG_SUPPORTED_OPTIONS+=	blender-exppython ogg openal vorbis
-.endif
+PKG_OPTIONS_VAR=		PKG_OPTIONS.blender
+PKG_SUPPORTED_OPTIONS=		jack pulseaudio
 
 .include "../../mk/bsd.options.mk"
 
-.if !empty(PKG_OPTIONS:Mexppython)
-CONFIGURE_ARGS+=	--enable-exppython
+.if !empty(PKG_OPTIONS:Mjack)
+CMAKE_CONFIGURE_ARGS+=	-DWITH_JACK=ON
+CMAKE_CONFIGURE_ARGS+=	-DWITH_JACK_DYNLOAD=OFF
+.include "../../audio/jack/buildlink3.mk"
 .else
-CONFIGURE_ARGS+=	--disable-exppython
+CMAKE_CONFIGURE_ARGS+=	-DWITH_JACK=OFF
 .endif
 
-.if !empty(PKG_OPTIONS:Mogg)
-CONFIGURE_ARGS+=	--with-ogg=${PREFIX:Q}
-.include "../../multimedia/libogg/buildlink3.mk"
+.if !empty(PKG_OPTIONS:Mpulseaudio)
+CMAKE_CONFIGURE_ARGS+=	-DWITH_PULSEAUDIO=ON
+CMAKE_CONFIGURE_ARGS+=	-DWITH_PULSEAUDIO_DYNLOAD=OFF
+.include "../../audio/pulseaudio/buildlink3.mk"
 .else
-CONFIGURE_ARGS+=	--without-ogg --disable-oggtest
-.endif
-
-.if !empty(PKG_OPTIONS:Mopenal)
-CONFIGURE_ARGS+=	--enable-openal
-.include "../../audio/openal/buildlink3.mk"
-.else
-CMAKE_OPTS+=	-DWITH_OPENAL:BOOL=OFF
-.endif
-
-.if !empty(PKG_OPTIONS:Mvorbis)
-CONFIGURE_ARGS+=	--with-vorbis=${PREFIX:Q}
-.include "../../audio/libvorbis/buildlink3.mk"
-.else
-CONFIGURE_ARGS+=	--without-vorbis --disable-vorbistest
+CMAKE_CONFIGURE_ARGS+=	-DWITH_PULSEAUDIO=OFF
 .endif

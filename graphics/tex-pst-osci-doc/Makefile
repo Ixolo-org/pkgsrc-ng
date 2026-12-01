@@ -1,10 +1,11 @@
-# $NetBSD: Makefile,v 1.2 2016/01/30 04:05:52 markd Exp $
+# $NetBSD: Makefile,v 1.4 2024/02/15 19:40:37 markd Exp $
 
 DISTNAME=	pst-osci.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-2.82
-TEXLIVE_REV=	15878
+PKGNAME=	tex-${DISTNAME:S/./-/}-2.82b
+TEXLIVE_REV=	68781
 
 MAINTAINER=	minskim@NetBSD.org
+HOMEPAGE=	https://ctan.org/pkg/pst-osci
 COMMENT=	Documentation for tex-pst-osci
 LICENSE=	lppl-1.3c
 

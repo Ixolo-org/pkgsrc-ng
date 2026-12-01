@@ -1,20 +1,26 @@
-# $NetBSD: Makefile,v 1.31 2014/10/09 14:06:03 wiz Exp $
+# $NetBSD: Makefile,v 1.38 2026/04/08 11:44:57 tnn Exp $
 
 DISTNAME=	lrzsz-0.12.20
 PKGREVISION=	1
 CATEGORIES=	comms
-MASTER_SITES=	http://www.ohse.de/uwe/releases/
+MASTER_SITES=	https://www.ohse.de/uwe/releases/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.ohse.de/uwe/software/lrzsz.html
+HOMEPAGE=	https://www.ohse.de/uwe/software/lrzsz.html
 COMMENT=	Receive/Send files via X/Y/ZMODEM protocol.  (unrestrictive)
+LICENSE=	gnu-gpl-v2
 
 USE_PKGLOCALEDIR=	yes
 GNU_CONFIGURE=		yes
 
 .include "../../mk/bsd.prefs.mk"
 
-.if (${OPSYS} == "SunOS" || ${OPSYS} == "Darwin" || ${OPSYS} == "Interix" \
+CFLAGS+=	-Wno-error=implicit-int
+CFLAGS+=	-Wno-error=implicit-function-declaration
+CFLAGS+=	-Wno-error=incompatible-pointer-types
+CPPFLAGS.Linux+=-DSTRICT_PROTOTYPES=1	# XXX glibc 2.43
+
+.if (${OPSYS} == "SunOS" || ${OPSYS} == "Darwin" \
 	|| ${OPSYS} == "Linux" || ${OPSYS} == "Haiku")
 BROKEN_GETTEXT_DETECTION=yes
 .  include "../../devel/gettext-lib/buildlink3.mk"

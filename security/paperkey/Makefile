@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.1 2013/06/01 14:29:23 shattered Exp $
+# $NetBSD: Makefile,v 1.4 2023/03/04 20:18:04 fcambus Exp $
 
-DISTNAME=	paperkey-1.3
+DISTNAME=	paperkey-1.6
 CATEGORIES=	security
-MASTER_SITES=	http://www.jabberwocky.com/software/paperkey/
+MASTER_SITES=	https://www.jabberwocky.com/software/paperkey/
 
-MAINTAINER=	shattered@NetBSD.org
-HOMEPAGE=	http://www.jabberwocky.com/software/paperkey/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://www.jabberwocky.com/software/paperkey/
 COMMENT=	Extract essence of OpenPGP secret key for printing
 LICENSE=	gnu-gpl-v2
 

@@ -1,7 +1,7 @@
-# $NetBSD: Makefile,v 1.14 2016/03/05 11:27:48 jperkin Exp $
+# $NetBSD: Makefile,v 1.22 2025/04/24 14:14:17 wiz Exp $
 
 PKGNAME=	evas-xpm-${EVAS_VERSION}
-PKGREVISION=	2
+PKGREVISION=	5
 COMMENT=	Evas XPM image loader
 
 EVAS_IMAGE_LOADERS=	xpm

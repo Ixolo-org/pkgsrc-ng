@@ -1,0 +1,6 @@
+$NetBSD: distinfo,v 1.3 2026/08/23 08:56:16 wiz Exp $
+
+BLAKE2s (libical-4.0.5.tar.gz) = 9e3319ffb4bcfce6150cbf93c37bb2bf805c2f31238a5b666acd115640715e58
+SHA512 (libical-4.0.5.tar.gz) = 8d5282f78c3185f1439d8b5d713ba015c358da0cec5e2b3564dbb96643d083376234aff8740563de11bad8029464f24c05c3d52434770ddaa2bc0b5a7946ef1e
+Size (libical-4.0.5.tar.gz) = 1890218 bytes
+SHA1 (patch-src_libical_CMakeLists.txt) = ea7c07a4dca826a7c7e13a252811723ea1f45825

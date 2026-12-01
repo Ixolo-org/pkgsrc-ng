@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.17.2.1 2026/11/11 09:50:44 maya Exp $
+
+BLAKE2s (concrete-cms-9.5.7.zip) = ecab75e76e2d98a6a010bebf4c12b28401f835b22e122a3de9a16e6c637440d9
+SHA512 (concrete-cms-9.5.7.zip) = 641c4f74881dae447717b3eee333569661b7e747077a639f97dc5919e2c3e9246624ff2b9a6901aeeea5ac19e0ae1875e1f36f14c35c83bb592df3e2e04d814e
+Size (concrete-cms-9.5.7.zip) = 77042071 bytes

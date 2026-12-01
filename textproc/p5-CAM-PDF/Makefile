@@ -1,17 +1,18 @@
-# $NetBSD: Makefile,v 1.22 2016/06/08 19:24:27 wiz Exp $
+# $NetBSD: Makefile,v 1.34 2026/07/16 19:04:58 wiz Exp $
 
 DISTNAME=	CAM-PDF-1.60
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	4
+PKGREVISION=	14
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/C/CD/CDOLAN/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/CAM-PDF/
+HOMEPAGE=	https://metacpan.org/release/CAM-PDF
 COMMENT=	Perl 5 PDF manipulation library
 LICENSE=	${PERL5_LICENSE}
 
-USE_TOOLS+=	csh:run
+# Workaround for WRKREF error
+#USE_TOOLS+=	csh:run
 
 REPLACE_CSH=	bin/asciify
 

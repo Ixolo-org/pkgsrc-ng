@@ -1,4 +1,7 @@
-@comment $NetBSD: PLIST,v 1.4 2012/06/16 03:15:31 dholland Exp $
+@comment $NetBSD: PLIST,v 1.6 2025/10/20 18:32:10 vins Exp $
 bin/rxvt
-lib/X11/app-defaults/Rxvt
 man/man1/rxvt.1
+share/applications/rxvt.desktop
+share/examples/rxvt/app-defaults/Rxvt
+@pkgdir lib
+@pkgdir include

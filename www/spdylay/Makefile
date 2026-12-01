@@ -1,7 +1,7 @@
-# $NetBSD: Makefile,v 1.4 2016/03/05 11:27:58 jperkin Exp $
+# $NetBSD: Makefile,v 1.24 2026/01/07 08:49:26 wiz Exp $
 
-DISTNAME=	spdylay-1.3.2
-PKGREVISION=	1
+DISTNAME=	spdylay-1.4.0
+PKGREVISION=	16
 CATEGORIES=	www
 MASTER_SITES=	${MASTER_SITE_GITHUB:=tatsuhiro-t/}
 EXTRACT_SUFX=	.tar.xz
@@ -27,16 +27,17 @@ PKGCONFIG_OVERRIDE+=	lib/libspdylay.pc.in
 
 .include "../../mk/bsd.prefs.mk"
 
+CPPFLAGS+=		-D__STDC_LIMIT_MACROS
+
 LIBS.SunOS+=	-lsocket
 
 # bin/spdyd requires epoll or kqueue
 PLIST_VARS+=	spdyd
-.if ${OPSYS} != "SunOS"
+.if ${OPSYS} != "SunOS" || exists(/usr/include/sys/epoll.h)
 PLIST.spdyd=	yes
 .endif
 
 BUILDLINK_API_DEPENDS.libevent+=	libevent>=2.0.8
-BUILDLINK_API_DEPENDS.openssl+=		openssl>=1.0.1
 
 .include "../../devel/libevent/buildlink3.mk"
 .include "../../devel/zlib/buildlink3.mk"

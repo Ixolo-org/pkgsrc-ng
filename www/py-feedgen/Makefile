@@ -1,20 +1,22 @@
-# $NetBSD: Makefile,v 1.2 2016/08/28 15:48:36 wiz Exp $
+# $NetBSD: Makefile,v 1.10 2026/06/28 15:41:46 wiz Exp $
 
-DISTNAME=	v0.3.2
-PKGNAME=	${PYPKGPREFIX}-${GITHUB_PROJECT:S/python-//}-${DISTNAME:S/v//}
-CATEGORIES=	www
-MASTER_SITES=	${MASTER_SITE_GITHUB:=lkiesow/}
-GITHUB_PROJECT=	python-feedgen
-GITHUB_TAG=	${DISTNAME}
-DIST_SUBDIR=	${GITHUB_PROJECT}
+DISTNAME=	feedgen-1.0.0
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
+CATEGORIES=	www python
+MASTER_SITES=	${MASTER_SITE_PYPI:=f/feedgen/}
 
 MAINTAINER=	minskim@NetBSD.org
-HOMEPAGE=	${MASTER_SITE_GITHUB:=lkiesow/python-feedgen/}
-COMMENT=	Python module to generate ATOM feeds, RSS feeds, and Podcasts
+HOMEPAGE=	https://feedgen.kiesow.be/
+COMMENT=	Feed Generator (ATOM, RSS, Podcasts)
 LICENSE=	2-clause-bsd
 
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools-[0-9]*:../../devel/py-setuptools
 DEPENDS+=	${PYPKGPREFIX}-dateutil-[0-9]*:../../time/py-dateutil
 DEPENDS+=	${PYPKGPREFIX}-lxml-[0-9]*:../../textproc/py-lxml
 
-.include "../../lang/python/distutils.mk"
+USE_LANGUAGES=	# none
+
+PYTHON_VERSIONS_INCOMPATIBLE=	310 311
+
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

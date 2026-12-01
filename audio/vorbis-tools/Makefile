@@ -1,16 +1,14 @@
-# $NetBSD: Makefile,v 1.64 2016/04/20 12:10:33 nros Exp $
+# $NetBSD: Makefile,v 1.106 2026/06/14 17:56:00 nia Exp $
 
-DISTNAME=	vorbis-tools-1.4.0
-PKGREVISION=	7
+DISTNAME=	vorbis-tools-1.4.3
+PKGREVISION=    1
 CATEGORIES=	audio
-MASTER_SITES=	http://downloads.xiph.org/releases/vorbis/
+MASTER_SITES=	https://ftp.osuosl.org/pub/xiph/releases/vorbis/
 
-MAINTAINER=	pkgsrc-users@NetBSD.org
+MAINTAINER=	drixter@e-utp.net
 HOMEPAGE=	http://www.vorbis.com/
 COMMENT=	Ogg Vorbis encoder and player
 LICENSE=	gnu-gpl-v2
-
-BUILD_DEFS+=	IPV6_READY
 
 CONFLICTS=	vorbis-[0-9]*
 
@@ -18,8 +16,9 @@ USE_TOOLS+=		pkg-config
 USE_LIBTOOL=		yes
 USE_PKGLOCALEDIR=	yes
 GNU_CONFIGURE=		yes
-CONFIGURE_ARGS+=	--with-ogg-prefix=${BUILDLINK_PREFIX.libogg}
-CONFIGURE_ARGS+=	--with-vorbis-prefix=${BUILDLINK_PREFIX.libvorbis}
+
+# Uses "old-style function definitions" in getopt support files.
+FORCE_C_STD=		gnu99
 
 PLIST_SUBST+=	DISTNAME=${DISTNAME}
 
@@ -32,6 +31,5 @@ PTHREAD_OPTS+=	require
 .include "../../converters/libiconv/buildlink3.mk"
 .include "../../multimedia/libogg/buildlink3.mk"
 .include "../../www/curl/buildlink3.mk"
-
 .include "../../mk/pthread.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

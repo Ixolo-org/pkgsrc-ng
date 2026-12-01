@@ -1,7 +1,8 @@
-# $NetBSD: Makefile,v 1.10 2014/09/14 13:24:52 shattered Exp $
+# $NetBSD: Makefile,v 1.14 2023/11/12 13:23:47 wiz Exp $
 #
 
 DISTNAME=	echinus-0.4.9
+PKGREVISION=	4
 CATEGORIES=	wm
 MASTER_SITES=	http://plhk.ru/static/echinus/
 

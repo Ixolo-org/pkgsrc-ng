@@ -1,13 +1,6 @@
-$NetBSD: distinfo,v 1.7 2015/11/03 20:57:05 agc Exp $
+$NetBSD: distinfo,v 1.14 2025/08/20 07:40:13 wiz Exp $
 
-SHA1 (supertuxkart-0.8.1-src.tar.bz2) = ceb414a0ac3dabd524770cd9068e364a90cbee66
-RMD160 (supertuxkart-0.8.1-src.tar.bz2) = caf076bedcc162fef67f8154c6217a1846076860
-SHA512 (supertuxkart-0.8.1-src.tar.bz2) = 1d72230a2cfa6196c6ea6c5464f01d1a0064994c9dafbf5d47c04b5db87e82590fde57a88d5316f2cf6094dcebae5e115b81e5ecc964a29bd669bc83d527d13a
-Size (supertuxkart-0.8.1-src.tar.bz2) = 229944480 bytes
-SHA1 (patch-CMakeLists.txt) = 7c175b5b43db50c8cb350a2eee49b9d478b40da6
-SHA1 (patch-lib_irrlicht_source_Irrlicht_COSOperator.cpp) = 4cd76ed94444e677e770b30ad6a5287b9dbc3b01
-SHA1 (patch-lib_irrlicht_source_Irrlicht_COpenGLExtensionHandler.h) = 0c8477e066f035381bff634d32b8e9b96526659c
-SHA1 (patch-lib_irrlicht_source_Irrlicht_Makefile) = 8e69ff0f94fa6438414a449b09b731caf5d65794
-SHA1 (patch-lib_irrlicht_source_Irrlicht_os.cpp) = ed0767f73b8f74a8c21ec83c41fd09c70de9872e
-SHA1 (patch-src_utils_log.hpp) = 3a3ff1f331da387dcfa0bc621b765904c4afc1d3
-SHA1 (patch-src_utils_random__generator.hpp) = 77e2d737808bf3830b1ce19e37ecf1c436981dca
+BLAKE2s (SuperTuxKart-1.4-src.tar.xz) = 860086124a9b4bcbabae25f6fac2b5fd4c98d87c532b376dc89686e49ec8b10c
+SHA512 (SuperTuxKart-1.4-src.tar.xz) = e88f3fb5ccdb38d0ef75e92d73b43c5cc7a1f6c76ac9502033df099a00d6dc3e86b2c5442b806237d2420c44ada7dd23a2c90ecf94785a44d2348c933770a5ab
+Size (SuperTuxKart-1.4-src.tar.xz) = 650010456 bytes
+SHA1 (patch-CMakeLists.txt) = 88ac83e43e2f09f240f5cdba3f5d3da3c741b652

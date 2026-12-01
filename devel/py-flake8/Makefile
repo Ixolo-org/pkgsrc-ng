@@ -1,22 +1,25 @@
-# $NetBSD: Makefile,v 1.3 2016/08/28 15:48:29 wiz Exp $
+# $NetBSD: Makefile,v 1.54 2025/07/01 19:35:22 wiz Exp $
 
-DISTNAME=	flake8-2.2.5
+DISTNAME=	flake8-7.3.0
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
 CATEGORIES=	devel python
 MASTER_SITES=	${MASTER_SITE_PYPI:=f/flake8/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	https://pypi.python.org/pypi/flake8/
+HOMEPAGE=	https://github.com/pycqa/flake8
 COMMENT=	Modular source code checker for Python programs
 LICENSE=	mit
 
-DEPENDS+=	${PYPKGPREFIX}-flakes>=0.8.1:../../devel/py-flakes
-DEPENDS+=	${PYPKGPREFIX}-mccabe-[0-9]*:../../devel/py-mccabe
-DEPENDS+=	${PYPKGPREFIX}-nose-[0-9]*:../../devel/py-nose
-DEPENDS+=	${PYPKGPREFIX}-pep8-[0-9]*:../../devel/py-pep8
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+DEPENDS+=	${PYPKGPREFIX}-codestyle>=2.13.0:../../devel/py-codestyle
+DEPENDS+=	${PYPKGPREFIX}-flakes>=3.3.0:../../devel/py-flakes
+DEPENDS+=	${PYPKGPREFIX}-mccabe>=0.7.0:../../devel/py-mccabe
+
+USE_LANGUAGES=	# none
 
 post-install:
-	${MV} ${DESTDIR}${PREFIX}/bin/flake8 ${DESTDIR}${PREFIX}/bin/flake8-${PYVERSSUFFIX}
+	cd ${DESTDIR}${PREFIX}/bin && \
+	${MV} flake8 flake8-${PYVERSSUFFIX} || ${TRUE}
 
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

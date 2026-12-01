@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.33 2016/04/11 19:01:53 ryoon Exp $
+# $NetBSD: Makefile,v 1.65 2026/09/02 19:03:05 wiz Exp $
 #
 
 DISTNAME=	ibus-pinyin-1.5.0
-PKGREVISION=	8
+PKGREVISION=	39
 CATEGORIES=	inputmethod chinese
 MASTER_SITES=	http://ibus.googlecode.com/files/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://code.google.com/p/ibus/
+HOMEPAGE=	https://github.com/ibus/ibus/wiki
 COMMENT=	Chinese Pinyin and Bopomofo engines for IBus input platform
 LICENSE=	gnu-gpl-v2
 

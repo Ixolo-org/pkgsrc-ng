@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2016/03/15 16:02:46 taca Exp $
+$NetBSD: distinfo,v 1.30 2024/02/04 06:43:57 taca Exp $
 
-SHA1 (capybara-2.6.2.gem) = 9544b4fefaff42cfd3bb0b7cc614e53ad6411fd1
-RMD160 (capybara-2.6.2.gem) = 0f1a3620f516ae96900946e5f36049e29a6e5df8
-SHA512 (capybara-2.6.2.gem) = a50de9bf3e09270a8ad4739326ecb938901e098caa7610cb5daa3df7d79753dcbe77beca60237d3a0536e0e6518af517dc6d96e9fea37d19ceb89a6f6905969d
-Size (capybara-2.6.2.gem) = 220160 bytes
+BLAKE2s (capybara-3.40.0.gem) = 9bd13daec4e47c3da60e6dd61ad31f7c8b5983f2e8740d17ebb520b33dbc6d51
+SHA512 (capybara-3.40.0.gem) = 91c3fd98bb32359a2e168c3a69efe56f4f4952be36b26961922fe6414888191ec0f79da4cfe2adb05f74a57be03254d14fa9296aa537f419c7081f58af67e0bd
+Size (capybara-3.40.0.gem) = 384000 bytes

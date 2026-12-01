@@ -1,26 +1,38 @@
-# $NetBSD: Makefile,v 1.1 2016/01/21 20:32:26 jperkin Exp $
+# $NetBSD: Makefile,v 1.18 2026/06/28 15:41:40 wiz Exp $
 
-DISTNAME=	mkdocs-0.15.0
-PKGNAME=	${PYPKGPREFIX}-${DISTNAME:tl:S/py//}
-CATEGORIES=	textproc
-MASTER_SITES=	${MASTER_SITE_GITHUB:=mkdocs/}
+DISTNAME=	mkdocs-1.6.1
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
+CATEGORIES=	textproc python
+MASTER_SITES=	${MASTER_SITE_PYPI:=m/mkdocs/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://github.com/mkdocs/mkdocs/
+HOMEPAGE=	https://github.com/mkdocs/mkdocs
 COMMENT=	Fast and simple static site generator for documentation
 LICENSE=	2-clause-bsd
 
-GITHUB_PROJECT=	mkdocs
-GITHUB_TAG=	${PKGVERSION_NOREV}
+TOOL_DEPENDS+=	${PYPKGPREFIX}-babel-[0-9]*:../../devel/py-babel
+TOOL_DEPENDS+=	${PYPKGPREFIX}-hatchling-[0-9]*:../../devel/py-hatchling
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools-[0-9]*:../../devel/py-setuptools
+DEPENDS+=	${PYPKGPREFIX}-click>=7.0:../../devel/py-click
+DEPENDS+=	${PYPKGPREFIX}-ghp-import>=1.0:../../misc/py-ghp-import
+DEPENDS+=	${PYPKGPREFIX}-jinja2>=2.11.1:../../textproc/py-jinja2
+DEPENDS+=	${PYPKGPREFIX}-mkdocs-get-deps>=0.2.0:../../textproc/py-mkdocs-get-deps
+DEPENDS+=	${PYPKGPREFIX}-markdown>=3.3.6:../../textproc/py-markdown
+DEPENDS+=	${PYPKGPREFIX}-markupsafe>=2.0.1:../../textproc/py-markupsafe
+DEPENDS+=	${PYPKGPREFIX}-mergedeep>=1.3.4:../../devel/py-mergedeep
+DEPENDS+=	${PYPKGPREFIX}-packaging>=20.5:../../devel/py-packaging
+DEPENDS+=	${PYPKGPREFIX}-pathspec>=0.11.1:../../devel/py-pathspec
+DEPENDS+=	${PYPKGPREFIX}-watchdog>=2.0:../../sysutils/py-watchdog
+DEPENDS+=	${PYPKGPREFIX}-pyyaml_env_tag>=0.1:../../textproc/py-pyyaml_env_tag
+DEPENDS+=	${PYPKGPREFIX}-yaml>=5.1:../../textproc/py-yaml
 
-DEPENDS+=	${PYPKGPREFIX}-click-[0-9]*:../../devel/py-click
-DEPENDS+=	${PYPKGPREFIX}-six-[0-9]*:../../lang/py-six
-DEPENDS+=	${PYPKGPREFIX}-jinja2-[0-9]*:../../textproc/py-jinja2
-DEPENDS+=	${PYPKGPREFIX}-markdown-[0-9]*:../../textproc/py-markdown
-DEPENDS+=	${PYPKGPREFIX}-mkdocs-bootswatch-[0-9]*:../../textproc/py-mkdocs-bootswatch
-DEPENDS+=	${PYPKGPREFIX}-yaml-[0-9]*:../../textproc/py-yaml
-DEPENDS+=	${PYPKGPREFIX}-livereload-[0-9]*:../../www/py-livereload
-DEPENDS+=	${PYPKGPREFIX}-tornado-[0-9]*:../../www/py-tornado
+USE_LANGUAGES=	# none
 
-.include "../../lang/python/egg.mk"
+PYTHON_VERSIONS_INCOMPATIBLE=	310 311
+
+post-install:
+	cd ${DESTDIR}${PREFIX}/bin && \
+	${MV} mkdocs mkdocs-${PYVERSSUFFIX} || ${TRUE}
+
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

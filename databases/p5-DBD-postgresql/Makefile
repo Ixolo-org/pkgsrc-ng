@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.80 2016/06/08 19:22:25 wiz Exp $
+# $NetBSD: Makefile,v 1.98 2026/07/16 19:01:37 wiz Exp $
 
-DISTNAME=	DBD-Pg-3.5.3
+DISTNAME=	DBD-Pg-3.14.2
 PKGNAME=	p5-${DISTNAME:C/-Pg-/-postgresql-/}
-PKGREVISION=	1
+PKGREVISION=	6
 CATEGORIES=	databases perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=DBD/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/DBD-Pg/
+HOMEPAGE=	https://metacpan.org/release/DBD-Pg
 COMMENT=	Perl DBI/DBD driver for PostgreSQL databases
 LICENSE=	${PERL5_LICENSE}
 

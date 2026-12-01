@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2025/05/11 00:11:30 markd Exp $
+
+BLAKE2s (uptex-fonts.r74119.tar.xz) = bd9160f0c3d57b397eeded254008974686b12212946b5d29280779af3abb5d63
+SHA512 (uptex-fonts.r74119.tar.xz) = 358149c060042968eb11748e778499c419eb68419a86842a4228c18b95cc1c474095d9ce75885bcf1493242fa11849bd209a7e0c21f4cfdfa09ebc3ebeaf0021
+Size (uptex-fonts.r74119.tar.xz) = 168104 bytes

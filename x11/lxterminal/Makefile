@@ -1,12 +1,13 @@
-# $NetBSD: Makefile,v 1.6 2016/08/03 10:23:36 adam Exp $
+# $NetBSD: Makefile,v 1.40 2026/09/02 19:05:19 wiz Exp $
 
-DISTNAME=	lxterminal-0.2.0
-PKGREVISION=	1
+DISTNAME=	lxterminal-0.4.0
+PKGREVISION=	18
 CATEGORIES=	x11
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=lxde/}
+EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	youri@NetBSD.org
-HOMEPAGE=	http://www.lxde.org/
+HOMEPAGE=	https://github.com/lxde/lxterminal
 COMMENT=	Desktop-independent VTE-based terminal emulator with tabs
 LICENSE=	gnu-gpl-v2
 
@@ -15,8 +16,8 @@ USE_TOOLS+=	gmake intltool pkg-config msgfmt
 
 LDFLAGS.SunOS+=	-lsocket
 
+.include "options.mk"
+
 .include "../../graphics/hicolor-icon-theme/buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
-.include "../../x11/gtk2/buildlink3.mk"
-.include "../../x11/vte/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2015/11/03 03:28:30 agc Exp $
+$NetBSD: distinfo,v 1.14 2022/08/25 10:28:43 abs Exp $
 
-SHA1 (0.17.tar.gz) = 8658ef30184f9922f9423d3281675a317b118eef
-RMD160 (0.17.tar.gz) = b249b8e7112b90b752f9b364ea04e1622fc0c9b0
-SHA512 (0.17.tar.gz) = f89b8e9edee2678324f1e47917f2b56d7e804d5356cb0c8ecb73ac3a528ad6c32b2d849335b2cfd6d5e2fbf1f8aea588bd03baa382a7802f171e6c320523c97d
-Size (0.17.tar.gz) = 10122 bytes
+BLAKE2s (Mojo-IOLoop-ForkCall-0.21.tar.gz) = 4251a982cc0010ec5cffbbe7dfb9a9f7b502dc3db5937f853379d1f48391e626
+SHA512 (Mojo-IOLoop-ForkCall-0.21.tar.gz) = d5d5b9be92e8e41cb6dee58af2c8313d79ecb28987dfc6b0b99ce6946ec525bd1d5ef5ee1e931f7406f09da118795ca640bc6b741dc6fb55de55eff5b6e0c65a
+Size (Mojo-IOLoop-ForkCall-0.21.tar.gz) = 10679 bytes

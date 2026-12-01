@@ -1,12 +1,13 @@
-# $NetBSD: Makefile,v 1.11 2016/09/19 14:53:27 wiedi Exp $
+# $NetBSD: Makefile,v 1.44 2026/08/24 08:42:31 adam Exp $
 
-DISTNAME=	libodfgen-0.1.6
+DISTNAME=	libodfgen-0.1.7
+PKGREVISION=	13
 CATEGORIES=	textproc
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=libwpd/libodfgen/libodfgen-${PKGVERSION_NOREV}/}
 EXTRACT_SUFX=	.tar.xz
 
-MAINTAINER=	jaapb@NetBSD.org
-HOMEPAGE=	http://libwpd.sourceforge.net/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://libwpd.sourceforge.net/
 COMMENT=	Library to generate ODF documents through libwpd and libwps
 LICENSE=	mpl-2.0 OR gnu-lgpl-v2
 
@@ -15,16 +16,12 @@ USE_LIBTOOL=	yes
 USE_TOOLS+=	pkg-config
 USE_LANGUAGES=	c c++
 
+USE_CXX_FEATURES+=	c++11
+
+CONFIGURE_ARGS+=	--disable-werror
 CONFIGURE_ARGS+=	--without-docs
 
 PKGCONFIG_OVERRIDE+=	libodfgen.pc.in
-
-.include "../../mk/compiler.mk"
-.if !empty(PKGSRC_COMPILER:Mclang)
-CONFIGURE_ARGS+=	--with-sharedptr=c++11
-.else
-CONFIGURE_ARGS+=	--with-sharedptr=tr1
-.endif
 
 .include "../../converters/libetonyek/buildlink3.mk"
 .include "../../converters/librevenge/buildlink3.mk"

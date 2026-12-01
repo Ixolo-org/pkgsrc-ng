@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2015/11/03 03:29:06 agc Exp $
+$NetBSD: distinfo,v 1.17 2026/01/25 23:11:06 wiz Exp $
 
-SHA1 (pycparser-2.14.tar.gz) = 922162bad4aa8503988035506c1c65bbf8690ba4
-RMD160 (pycparser-2.14.tar.gz) = 48d2731e16e3df6ffeca36d480f487fad6e5b83e
-SHA512 (pycparser-2.14.tar.gz) = d5b9ab434a8944898ac23a4f51189db77b02b993bf3e3ca018852b117fc0eb43e460b156beaa5c1d631ad71c81e1649113e9fff7e33506b1e7d4de24d8b464c6
-Size (pycparser-2.14.tar.gz) = 223295 bytes
+BLAKE2s (pycparser-3.0.tar.gz) = 7b142cb450143761b50f644840d70ce77868a691d8a6524ee4cd2e2382a7b6b9
+SHA512 (pycparser-3.0.tar.gz) = 333504ef076e369661823abcd1d1f0d4e01ebadd43b7039e403d80fc2418500c2ed2c42e7b997c6eaf9c56b16085dfccacc6d0be2d45f0033a90eac1a7ed49d0
+Size (pycparser-3.0.tar.gz) = 103492 bytes

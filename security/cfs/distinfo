@@ -1,16 +1,11 @@
-$NetBSD: distinfo,v 1.14 2015/11/04 01:17:42 agc Exp $
+$NetBSD: distinfo,v 1.19 2025/05/13 13:47:41 gdt Exp $
 
-SHA1 (cfs-1.4.1.tar.gz) = be3f73b233149477b739456498c71b120d5f2fb5
-RMD160 (cfs-1.4.1.tar.gz) = 0ced92fe9773c6ce6b6706e26de9e17e710e7e46
-SHA512 (cfs-1.4.1.tar.gz) = d2bd3bd7add01eccbdb6e459847185ae9ee067b266ec908dfb5fb6a713875f655e2208ad0790020647c4952044ba252e09f4e503292b0a0f11bc1117a64e02ff
-Size (cfs-1.4.1.tar.gz) = 98943 bytes
-SHA1 (patch-aa) = 7df79a1e84c0866edc11496a4b2cd438ed725936
-SHA1 (patch-ab) = 1ff2d2e32b87332ec66cc8f01299fa4b1ddac81a
-SHA1 (patch-ac) = 354290ff606fab97b73980e6e512f10ef1397f01
-SHA1 (patch-ad) = 2ed5967d59d8f91948b2dd9ed4b18c5073d63615
-SHA1 (patch-ae) = 57fd63e8def95b809ed1ac6ba98567fc1def4150
-SHA1 (patch-af) = 9cc2e69c45c1653843b116207e598d821ec7d8e9
-SHA1 (patch-ag) = 3c0236d65fbf01d68c590fcecc264ac269e66a7a
-SHA1 (patch-ah) = 5a57ca471dae4e05895cf6995d7d2c2617fd44ab
-SHA1 (patch-cfs.c) = 5cb7cda91f2838668e4e8e0fe40d835bc3ec9982
-SHA1 (patch-cfs__cipher.c) = cdf80e8657dc346e04968ce2731491e2a9f84785
+BLAKE2s (cfs-1.5.0.tar.gz) = 4ac7764984e910ad73adc16498d127c9a2cd1cede52252ddc425f26e10b260d5
+SHA512 (cfs-1.5.0.tar.gz) = ff776ce9a4837076651758dcaa67e2489cc75d8181d73b2aa7d5b41b66f2ff6c3b451703e8834ae64f52d7289f5dd927d8a514a45cc92f5c58d31a768d3cb539
+Size (cfs-1.5.0.tar.gz) = 110065 bytes
+SHA1 (patch-aa) = f160b243b6722d14d451eaf725a6ca707e4e95ba
+SHA1 (patch-ab) = dac917a40e5db080cb526b9d0ffe2dd63857c313
+SHA1 (patch-af) = 16dce5ba66737f2222526b3cd689e1381d75c663
+SHA1 (patch-cfs__attach.c) = 6a7908a2051304daaac1d90c115dd06246ab3fc0
+SHA1 (patch-cfs__fh.c) = 36ff93e28fdfbe30b79d80c32fd866494b01d285
+SHA1 (patch-getpass.h) = dbc8174b4ec173ad9c5734a1f22488e7608960fc

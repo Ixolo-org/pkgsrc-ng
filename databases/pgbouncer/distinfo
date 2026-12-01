@@ -1,7 +1,6 @@
-$NetBSD: distinfo,v 1.7 2016/03/15 11:29:35 fhajny Exp $
+$NetBSD: distinfo,v 1.13 2024/04/11 06:55:27 wiz Exp $
 
-SHA1 (pgbouncer-1.7.2.tar.gz) = d9bb29da15d90713e2399af3ebf5019da5cbe2d6
-RMD160 (pgbouncer-1.7.2.tar.gz) = 1bed03336e62f64b1afc652e4b2ddc6478de51ab
-SHA512 (pgbouncer-1.7.2.tar.gz) = 11c89606599f424b34f39a4b072ec6293fea0b14ee52ae4fbc44775e6d83771a22d194f4e8eabe410e0d6a70657508cf1a3b1012543d91873c36f644afb5675d
-Size (pgbouncer-1.7.2.tar.gz) = 462374 bytes
-SHA1 (patch-Makefile) = 1c76e84975111d9ce077e73fe888dfe466874e33
+BLAKE2s (pgbouncer-1.22.1.tar.gz) = b88eb7d1499ee266a2e29c03968fd9824028524f1e5e7f6aa18d785420a24f3a
+SHA512 (pgbouncer-1.22.1.tar.gz) = ac63fe877f68745f1faab096ee9d9e185de9cab97d4fef121c2c551fa0e69ea22342dc8b5ce75cadff755314e5493a5440f0748b5ee9f524f71d871ec1861530
+Size (pgbouncer-1.22.1.tar.gz) = 677351 bytes
+SHA1 (patch-Makefile) = 810c25a5ea7d03f60b909d2659ff9f89bf7a772f

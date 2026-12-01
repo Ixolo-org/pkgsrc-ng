@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.40 2016/06/08 19:22:51 wiz Exp $
+# $NetBSD: Makefile,v 1.55 2026/07/16 19:02:20 wiz Exp $
 
-DISTNAME=	Devel-StackTrace-2.01
+DISTNAME=	Devel-StackTrace-2.05
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	1
+PKGREVISION=	3
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Devel/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Devel-StackTrace/
+HOMEPAGE=	https://metacpan.org/release/Devel-StackTrace
 COMMENT=	Perl5 module for stack trace and stack trace frame objects
 LICENSE=	artistic-2.0
 

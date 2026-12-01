@@ -1,17 +1,20 @@
-# $NetBSD: Makefile,v 1.28 2016/07/09 06:39:11 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.54 2026/07/08 12:43:27 hauke Exp $
+
+DAVICAL_VERSION=	1.1.13
 
 DISTNAME=	davical-${DAVICAL_VERSION}
-DAVICAL_VERSION=1.1.3.1
-PKGREVISION=	3
+PKGNAME=	${PHP_PKG_PREFIX}-davical-${DAVICAL_VERSION}
 CATEGORIES=	www
-MASTER_SITES=	-https://gitlab.com/davical-project/davical/repository/archive.tar.gz?ref=r${DAVICAL_VERSION}
+MASTER_SITES=	${MASTER_SITE_GITLAB:=davical-project/}
+GITLAB_PROJECT=	davical
+GITLAB_TAG=	r${DAVICAL_VERSION}
 
 MAINTAINER=	jym@NetBSD.org
-HOMEPAGE=	http://www.davical.org/
+HOMEPAGE=	https://www.davical.org/
 COMMENT=	Simple CalDAV server using a PostgreSQL backend
-
 LICENSE=	gnu-gpl-v2 AND gnu-gpl-v3
+
+WRKSRC=		${WRKDIR}/davical-${GITLAB_TAG}
 
 DAVICALDIR=	${PREFIX}/share/davical
 EGDIR=		${PREFIX}/share/examples/davical
@@ -23,20 +26,17 @@ BUILD_DEFS=	APACHE_USER APACHE_GROUP PGUSER PGGROUP
 DAVICAL_USER?=	${PGUSER}
 DAVICAL_GROUP?=	${PGGROUP}
 
-USE_TOOLS=	gmake pax msgfmt perl:build
+USE_TOOLS=	gmake pax msgfmt perl
 
 PAXDIRS=	htdocs inc dba po scripts
 
 INSTALLATION_DIRS=	${DOCDIR} ${EGDIR}/config
 
-.include "../../lang/php/phpversion.mk"
-
-DEPENDS+=	${APACHE_PKG_PREFIX}-${PHP_PKG_PREFIX}>=5.2:../../www/ap-php
-DEPENDS+=	${PHP_PKG_PREFIX}-pgsql>=4.3.1:../../databases/php-pgsql
+DEPENDS+=	${PHP_PKG_PREFIX}-pgsql>=${PHP_BASE_VERS}:../../databases/php-pgsql
 DEPENDS+=	${PHP_PKG_PREFIX}-pdo_pgsql>=${PHP_BASE_VERS}:../../databases/php-pdo_pgsql
 DEPENDS+=	${PHP_PKG_PREFIX}-libawl>=0.56:../../devel/php-libawl
-DEPENDS+=	${PHP_PKG_PREFIX}-calendar>=5.3.18:../../time/php-calendar
-DEPENDS+=	${PHP_PKG_PREFIX}-curl>=5.3.18:../../www/php-curl
+DEPENDS+=	${PHP_PKG_PREFIX}-calendar>=${PHP_BASE_VERS}:../../time/php-calendar
+DEPENDS+=	${PHP_PKG_PREFIX}-curl>=${PHP_BASE_VERS}:../../www/php-curl
 DEPENDS+=	p5-DBI>=1.631:../../databases/p5-DBI
 DEPENDS+=	p5-DBD-postgresql>=3.5:../../databases/p5-DBD-postgresql
 DEPENDS+=	p5-YAML>=0.71:../../textproc/p5-YAML
@@ -60,50 +60,48 @@ CONF_FILES_PERMS+=	${EGDIR}/config/example-config.php	\
 			${PKG_SYSCONFDIR}/config.php		\
 			${APACHE_USER} ${APACHE_GROUP} 0640
 
-REPLACE_PERL=		dba/update-davical-database
+PRINT_PLIST_AWK+=	{ gsub(/^share\/doc\/davical\/api\/.+$$/, "$${PLIST.doxygen}&"); }
 
-REPLACE_INTERPRETER+=	php
-REPLACE.php.old=	.*php
-REPLACE.php.new=	${PREFIX}/bin/php
-REPLACE_FILES.php=	scripts/archive-old-events.php
-REPLACE_FILES.php+=	scripts/cron-sync-ldap.php
-REPLACE_FILES.php+=	scripts/export_calendar.php
-REPLACE_FILES.php+=	scripts/load_calendar.php
-REPLACE_FILES.php+=	scripts/refresh-alarms.php
-REPLACE_FILES.php+=	scripts/sync-remote-caldav.php
-REPLACE_FILES.php+=	scripts/tz-update.php
+REPLACE_PERL=		dba/update-davical-database scripts/davical-cli
 
-SUBST_CLASSES+=		conf-path
-SUBST_STAGE.conf-path=	pre-configure
-SUBST_FILES.conf-path=	inc/always.php.in dba/update-davical-database
-SUBST_FILES.conf-path+=	inc/davical_configuration_missing.php
-SUBST_SED.conf-path+=	-e "s|@PKG_SYSCONFDIR@|${PKG_SYSCONFDIR}|g"
-SUBST_MESSAGE.conf-path=Fixing configuration path.
+REPLACE_PHP+=	scripts/archive-old-events.php
+REPLACE_PHP+=	scripts/cron-sync-ldap.php
+REPLACE_PHP+=	scripts/export_calendar.php
+REPLACE_PHP+=	scripts/load_calendar.php
+REPLACE_PHP+=	scripts/refresh-alarms.php
+REPLACE_PHP+=	scripts/sync-remote-caldav.php
+REPLACE_PHP+=	scripts/tz-update.php
+
+SUBST_CLASSES+=			conf-path
+SUBST_STAGE.conf-path=		pre-configure
+SUBST_VARS.conf-path+=		PKG_SYSCONFDIR
+SUBST_FILES.conf-path=		inc/always.php.in dba/update-davical-database
+SUBST_FILES.conf-path+=		inc/davical_configuration_missing.php
+SUBST_MESSAGE.conf-path=	Fixing configuration path.
 
 # See ../../devel/php-libawl/Makefile.common for the LIBAWLDIR value
 SUBST_CLASSES+=		inc-path
 SUBST_STAGE.inc-path=	pre-configure
+SUBST_VARS.inc-path+=	PKG_SYSCONFDIR
 SUBST_FILES.inc-path=	davical.conf inc/always.php.in
 SUBST_FILES.inc-path+=	scripts/po/rebuild-translations.sh
 SUBST_FILES.inc-path+=	dba/create-database.sh
 SUBST_SED.inc-path+=	-e "s|@LIBAWLPATH@|${PREFIX}/${LIBAWLDIR}|g"
 SUBST_MESSAGE.inc-path=	Fixing AWL include path.
 
-SUBST_CLASSES+=		examples
-SUBST_STAGE.examples=	pre-configure
-SUBST_FILES.examples=	dba/create-database.sh
-SUBST_SED.examples+=	-e "s|@EGDIRCONFIG@|${EGDIR}/config|g"
-SUBST_MESSAGE.examples=	Fixing config examples path.
-
 SUBST_CLASSES+=		files
 SUBST_STAGE.files=	pre-configure
+SUBST_VARS.files+=	DAVICALDIR
 SUBST_FILES.files=	davical.conf
-SUBST_SED.files+=	-e "s|@DAVICALDIR@|${DAVICALDIR}|g"
 SUBST_MESSAGE.files=	Fixing DAViCal configuration file for Apache.
 
-post-extract:
-	${MV} ${WRKDIR}/davical-r${DAVICAL_VERSION}-* \
-		${WRKDIR}/davical-${DAVICAL_VERSION}
+SUBST_CLASSES+=		postgres
+SUBST_STAGE.postgres=	pre-configure
+SUBST_VARS.postgres=	PGUSER
+SUBST_FILES.postgres=	dba/create-database.sh
+SUBST_MESSAGE.postgres=	Fixing PostgreSQL variables.
+
+pre-patch:
 	${CP} ${FILESDIR}/davical.conf ${WRKSRC}/davical.conf
 
 pre-install:
@@ -117,21 +115,22 @@ do-install:
 
 	cd ${WRKSRC}/docs && pax -rwpam . ${DESTDIR}${DOCDIR}
 
-.	for f in COPYING CREDITS ChangeLog INSTALL README TODO VERSION
-		cd ${WRKSRC} && \
-		${INSTALL_DATA} ${WRKSRC}/${f} ${DESTDIR}${DOCDIR}
-.	endfor
+.for f in COPYING CREDITS ChangeLog INSTALL README TODO VERSION
+	cd ${WRKSRC} && \
+	${INSTALL_DATA} ${WRKSRC}/${f} ${DESTDIR}${DOCDIR}
+.endfor
 
-.	for d in ${PAXDIRS}
-		${INSTALL_DATA_DIR} ${DESTDIR}${DAVICALDIR}/${d}
-		cd ${WRKSRC}/${d} && pax -rwpam . ${DESTDIR}${DAVICALDIR}/${d}
-.	endfor
+.for d in ${PAXDIRS}
+	${INSTALL_DATA_DIR} ${DESTDIR}${DAVICALDIR}/${d}
+	cd ${WRKSRC}/${d} && pax -rwpam . ${DESTDIR}${DAVICALDIR}/${d}
+.endfor
 
 	cd ${WRKSRC}/config && for f in *; do				\
 		${INSTALL_DATA} $$f ${DESTDIR}${EGDIR}/config/$$f;	\
 	done
 
+.include "options.mk"
+.include "../../lang/php/phpversion.mk"
 .include "../../mk/pgsql.buildlink3.mk"
 .include "../../devel/php-libawl/Makefile.common"
-.include "../../mk/apache.mk"
 .include "../../mk/bsd.pkg.mk"

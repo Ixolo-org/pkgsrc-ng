@@ -1,0 +1,20 @@
+@comment $NetBSD: PLIST,v 1.2 2023/11/27 20:21:00 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/html_sanitizer/__init__.py
+${PYSITELIB}/html_sanitizer/__init__.pyc
+${PYSITELIB}/html_sanitizer/__init__.pyo
+${PYSITELIB}/html_sanitizer/__main__.py
+${PYSITELIB}/html_sanitizer/__main__.pyc
+${PYSITELIB}/html_sanitizer/__main__.pyo
+${PYSITELIB}/html_sanitizer/django.py
+${PYSITELIB}/html_sanitizer/django.pyc
+${PYSITELIB}/html_sanitizer/django.pyo
+${PYSITELIB}/html_sanitizer/sanitizer.py
+${PYSITELIB}/html_sanitizer/sanitizer.pyc
+${PYSITELIB}/html_sanitizer/sanitizer.pyo
+${PYSITELIB}/html_sanitizer/tests.py
+${PYSITELIB}/html_sanitizer/tests.pyc
+${PYSITELIB}/html_sanitizer/tests.pyo

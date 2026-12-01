@@ -1,0 +1,19 @@
+@comment $NetBSD: PLIST,v 1.4 2024/04/29 02:53:43 pho Exp $
+lib/SHA-${PKGVERSION}/${HS_VERSION}/package-description
+lib/SHA-${PKGVERSION}/${HS_VERSION}/package-id
+${PLIST.shlibs}lib/${HS_PLATFORM}/${HS_PKGID}/Data/Digest/Pure/SHA.dyn_hi
+lib/${HS_PLATFORM}/${HS_PKGID}/Data/Digest/Pure/SHA.hi
+${PLIST.prof}lib/${HS_PLATFORM}/${HS_PKGID}/Data/Digest/Pure/SHA.p_hi
+lib/${HS_PLATFORM}/${HS_PKGID}/libHS${HS_PKGID}.a
+${PLIST.prof}lib/${HS_PLATFORM}/${HS_PKGID}/libHS${HS_PKGID}_p.a
+${PLIST.shlibs}lib/${HS_PLATFORM}/libHS${HS_PKGID}-${HS_VER}.so
+share/doc/${HS_PLATFORM}/SHA-${PKGVERSION}/LICENSE
+${PLIST.doc}share/doc/${HS_PLATFORM}/SHA-${PKGVERSION}/html/Data-Digest-Pure-SHA.html
+${PLIST.doc}share/doc/${HS_PLATFORM}/SHA-${PKGVERSION}/html/SHA.haddock
+${PLIST.doc}share/doc/${HS_PLATFORM}/SHA-${PKGVERSION}/html/doc-index.html
+${PLIST.doc}share/doc/${HS_PLATFORM}/SHA-${PKGVERSION}/html/haddock-bundle.min.js
+${PLIST.doc}share/doc/${HS_PLATFORM}/SHA-${PKGVERSION}/html/index.html
+${PLIST.doc}share/doc/${HS_PLATFORM}/SHA-${PKGVERSION}/html/linuwial.css
+${PLIST.doc}share/doc/${HS_PLATFORM}/SHA-${PKGVERSION}/html/meta.json
+${PLIST.doc}share/doc/${HS_PLATFORM}/SHA-${PKGVERSION}/html/quick-jump.css
+${PLIST.doc}share/doc/${HS_PLATFORM}/SHA-${PKGVERSION}/html/synopsis.png

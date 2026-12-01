@@ -1,15 +1,16 @@
-# $NetBSD: Makefile,v 1.2 2016/08/11 22:54:16 jdolecek Exp $
+# $NetBSD: Makefile,v 1.11 2025/02/08 04:04:40 taca Exp $
 
 MODNAME=	apcu_bc
-PKGMODNAME= apc
-PECL_VERSION=	1.0.3
+PKGMODNAME=	apc
+PECL_VERSION=	1.0.5
+PKGREVISION=	1
 CATEGORIES+=	sysutils
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 COMMENT=	APCu  Backwards Compatibility Module
 LICENSE=	php
 
-PHP_VERSIONS_ACCEPTED=	70 71
+PHP_VERSIONS_ACCEPTED=	74
 
 CONFIGURE_ARGS+=	--enable-${MODNAME}
 

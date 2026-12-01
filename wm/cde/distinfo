@@ -1,0 +1,14 @@
+$NetBSD: distinfo,v 1.4 2025/11/27 20:31:27 vins Exp $
+
+BLAKE2s (cde-2.5.3.tar.gz) = fab95efe5df7eaae5b065e4d08a457cc123f10f0aefbc2ec5dd0e8bd664f800f
+SHA512 (cde-2.5.3.tar.gz) = a01b413bbdb38829958a2b4494d4d47152443366e713cb6dd9803374c62da0c18864e8e21e7ab7cb9912ff2834e439fe4fadd2b73c2821cb70666589626c5ecc
+Size (cde-2.5.3.tar.gz) = 57506322 bytes
+SHA1 (patch-configure.ac) = 7730332dd970729872687757701454dd285a8100
+SHA1 (patch-doc_Makefile.am) = e034bf61b9ce714a5eb5f2ccee229f252b6806db
+SHA1 (patch-lib_tt_ttinstall.sh) = 28fa72978fd31af3bb6ec95c7bebc28534a66fec
+SHA1 (patch-programs_dtcm_libDtCmP_util.h) = 15f6d2595d30bbb1b432f4e557182e90dcd9803d
+SHA1 (patch-programs_dtlogin_Makefile.am) = 56d8fd7d8c5f4a7778bd40c68d13a65d53e9352b
+SHA1 (patch-programs_dtsearchpath_dtappg_Makefile.am) = b0a13e4b1b935c055736daa48302dafc1f9333c4
+SHA1 (patch-programs_dtsession_Makefile.am) = d946fb0335c1a7def4064e2c91cbf768b6ae599b
+SHA1 (patch-programs_dtterm_Makefile.am) = fb54156e1dd1c27a979c6aeb26e1679e1eb07ab6
+SHA1 (patch-programs_fontaliases_Makefile.am) = 97fe75753d788e9a9fa5c22191745f8714fd52ad

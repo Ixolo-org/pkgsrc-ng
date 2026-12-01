@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.15 2014/10/09 14:05:52 wiz Exp $
+# $NetBSD: Makefile,v 1.17 2023/12/12 11:35:46 zafer Exp $
 
 DISTNAME=	lbrate-1.1
 PKGREVISION=	1
 CATEGORIES=	archivers
-MASTER_SITES=	ftp://ftp.ibiblio.org/pub/Linux/utils/compress/
+MASTER_SITES=	https://ibiblio.org/pub/linux/utils/compress/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://rus.members.beeb.net/lbrate.html
+#HOMEPAGE=	http://rus.members.beeb.net/lbrate.html
 COMMENT=	Extract/decompress CP/M LBR archives
 
 MAKE_FLAGS+=	PREFIX=${PREFIX:Q}

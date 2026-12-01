@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.33 2014/05/31 15:56:28 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.39 2025/08/30 22:46:10 wiz Exp $
 
 DISTNAME=	img2eps-0.2
-PKGREVISION=	14
+PKGREVISION=	19
 CATEGORIES=	print graphics
-MASTER_SITES=	http://www.nih.at/img2eps/
+MASTER_SITES=	https://www.nih.at/img2eps/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.nih.at/img2eps/
+HOMEPAGE=	https://www.nih.at/img2eps/
 COMMENT=	Convert raster images to EPS files
 LICENSE=	modified-bsd AND original-bsd
 

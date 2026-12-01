@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.101 2016/05/05 11:45:40 jaapb Exp $
+# $NetBSD: Makefile,v 1.117 2026/03/01 12:38:36 gdt Exp $
 #
 
 DISTNAME=	${SCIBASE}-src
-PKGREVISION=	18
+PKGREVISION=	31
 PKGNAME=	${SCIBASE}
 CATEGORIES=	math
 MASTER_SITES=	http://www.scilab.org/download/4.1/
 
-MAINTAINER=	dmcmahill@NetBSD.org
-HOMEPAGE=	http://www.scilab.org/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://www.scilab.org/
 COMMENT=	High-level scientific math programming environment with graphics
 
 MAKE_JOBS_SAFE=	no
@@ -48,7 +48,7 @@ CONFIGURE_ENV+=		LOCALBASE=${LOCALBASE:Q}
 #   scilab-4.1/routines/os_specific/getarg.c
 #
 .include "../../mk/compiler.mk"
-.  if !empty(FC:Mgfortran) || (defined(PKGSRC_FORTRAN) && !empty(PKGSRC_FORTRAN:Mg95))
+.if !empty(FC:Mgfortran) || (defined(PKGSRC_FORTRAN) && !empty(PKGSRC_FORTRAN:Mg95))
 CFLAGS+=		-DG95_FORTRAN=1
 .endif
 
@@ -121,10 +121,6 @@ post-install:
 .for __tmp__ in scilab.g scilab.g.in scilab-gtk.g scilab-gtk.g.in
 	${RM} -f ${DESTDIR}${PREFIX}/lib/${SCIBASE}/scripts/${__tmp__}
 .endfor
-
-.if ${MACHINE_ARCH} == "arm" || ${MACHINE_ARCH} == "arm32"
-GCC_REQD+=		2.95.3
-.endif
 
 # the "SCI=0 && unset SCI" is done because some of the tests really will
 # fail if SCI is set to anything.

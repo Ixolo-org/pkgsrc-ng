@@ -1,37 +1,36 @@
-# $NetBSD: Makefile,v 1.41 2015/04/13 23:12:42 rodent Exp $
+# $NetBSD: Makefile,v 1.62 2025/09/28 15:15:01 schmonz Exp $
 
-DISTNAME=		v3.9
-PKGNAME=		rss2email-3.9
-CATEGORIES=		mail
-MASTER_SITES=		${HOMEPAGE}archive/
-DIST_SUBDIR=		rss2email
+DISTNAME=		${GITHUB_PROJECT}-3.14
+PKGREVISION=		4
+CATEGORIES=		mail python
+MASTER_SITES=		${MASTER_SITE_GITHUB:=rss2email/}
+GITHUB_PROJECT=		rss2email
+GITHUB_TAG=		v${PKGVERSION_NOREV}
 
 MAINTAINER=		schmonz@NetBSD.org
-HOMEPAGE=		https://github.com/wking/rss2email/
+HOMEPAGE=		https://github.com/rss2email/rss2email/
 COMMENT=		Get RSS feeds emailed to you
 LICENSE=		gnu-gpl-v2
 
-DEPENDS+=		${PYPKGPREFIX}-expat-[0-9]*:../../textproc/py-expat
-DEPENDS+=		${PYPKGPREFIX}-feedparser>=5.0.1:../../textproc/py-feedparser
-DEPENDS+=		${PYPKGPREFIX}-html2text>=2014.4.5:../../textproc/py-html2text
+TOOL_DEPENDS+=		${PYPKGPREFIX}-poetry-core>=2.2.1:../../devel/py-poetry-core
 
-WRKSRC=			${WRKDIR}/${PKGNAME_NOREV}
+DEPENDS+=		${PYPKGPREFIX}-feedparser>=6.0.11:../../textproc/py-feedparser
+DEPENDS+=		${PYPKGPREFIX}-html2text>=2014.4.5:../../textproc/py-html2text
 
 PYTHON_VERSIONS_INCOMPATIBLE=	27
 
-PYDISTUTILSPKG=		yes
-PY_PATCHPLIST=		yes
 REPLACE_PYTHON=		test/test.py
 
 INSTALLATION_DIRS=	${PKGMANDIR}/man1
 
 do-test:
-	cd ${WRKSRC} && env PYTHONPATH=.:${LOCALBASE}/share/html2text ./test/test.py
+	cd ${WRKSRC} && env PYTHONPATH=.:${PREFIX}/share/html2text ./test/test.py
 
 post-install:
 	set -e; cd ${WRKSRC};						\
 	${INSTALL_MAN} r2e.1 ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1
 
+.include "../../lang/python/batteries-included.mk"
 .include "../../lang/python/application.mk"
-.include "../../lang/python/extension.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

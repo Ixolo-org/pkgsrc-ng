@@ -1,22 +1,26 @@
-# $NetBSD: Makefile,v 1.87 2016/08/03 10:22:11 adam Exp $
+# $NetBSD: Makefile,v 1.129 2026/09/02 19:01:37 wiz Exp $
 
-DISTNAME=	libgsf-1.14.34
+DISTNAME=	libgsf-1.14.58
 PKGREVISION=	1
 CATEGORIES=	devel gnome
 MASTER_SITES=	${MASTER_SITE_GNOME:=sources/libgsf/${PKGVERSION_NOREV:R}/}
 EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.gnome.org/
-COMMENT=	GNOME2 structured file library
+HOMEPAGE=	https://www.gnome.org/
+COMMENT=	GNOME structured file library
 LICENSE=	gnu-gpl-v2 AND gnu-lgpl-v2.1
 
-USE_TOOLS+=		gmake intltool msgfmt pkg-config
-GNU_CONFIGURE=		YES
-USE_LIBTOOL=		YES
-USE_PKGLOCALEDIR=	yes
+TEST_DEPENDS+=	p5-XML-Parser>=0:../../textproc/p5-XML-Parser
 
+USE_LIBTOOL=		yes
+USE_PKGLOCALEDIR=	yes
+USE_TOOLS+=		gmake msgfmt perl:test pkg-config
+GNU_CONFIGURE=		yes
+TEST_TARGET=		check
 PKGCONFIG_OVERRIDE=	libgsf-1.pc.in
+
+REPLACE_PERL=	tests/*.pl
 
 .include "../../archivers/bzip2/buildlink3.mk"
 .include "../../devel/glib2/buildlink3.mk"

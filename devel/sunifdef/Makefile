@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.8 2016/07/09 06:38:13 wiz Exp $
+# $NetBSD: Makefile,v 1.14 2022/06/28 11:33:44 wiz Exp $
 #
 
 DISTNAME=	sunifdef-3.1.3
-PKGREVISION=	5
+PKGREVISION=	10
 CATEGORIES=	devel
-MASTER_SITES=	http://www.strudl.org/public_ftp/sunifdef/nix/stable/
+#MASTER_SITES=	http://www.strudl.org/public_ftp/sunifdef/nix/stable/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.strudl.org/public_ftp/sunifdef/nix/stable/
+#HOMEPAGE=	http://www.strudl.org/public_ftp/sunifdef/nix/stable/
 COMMENT=	Tool for eliminating superfluous C preprocessor conditionals
 
 GNU_CONFIGURE=	yes

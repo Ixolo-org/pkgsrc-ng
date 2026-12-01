@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.3 2026/03/31 09:22:46 markd Exp $
+
+BLAKE2s (sjtutex.doc.r78164.tar.xz) = 618c72dbc8efdc57945bf0d22b42460cc80d2f469bfb9e72109ba1a5e06f1703
+SHA512 (sjtutex.doc.r78164.tar.xz) = 1a1eb5e17d8220caf577e29a4963e455e03711046cd54281f486a931de42bcf564fb7adf27db6d3453d3e3c7bbac1a450462c2494b9eab31b233472d00f477b5
+Size (sjtutex.doc.r78164.tar.xz) = 733660 bytes

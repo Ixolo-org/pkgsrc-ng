@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/04 02:47:38 agc Exp $
+$NetBSD: distinfo,v 1.13 2024/07/13 16:03:18 taca Exp $
 
-SHA1 (websocket-1.2.2.gem) = f01e732d59eea76ff7e52e624aaf471689c23b90
-RMD160 (websocket-1.2.2.gem) = c1219539e0db58fd62e43cd60b3c722b978bd6e7
-SHA512 (websocket-1.2.2.gem) = a79e87a317a60c021f988edcf51a1fe2e0eaba44a152db1d74d81ac0208ffaa9483959bb162d56cd5c7b916da224bae9598b42510fa24fdcc64ad34e46c406c8
-Size (websocket-1.2.2.gem) = 26112 bytes
+BLAKE2s (websocket-1.2.11.gem) = 0e0c8d2401822dd4152d99e2d3527753d946af5d83f740959cbcac6ac9f45864
+SHA512 (websocket-1.2.11.gem) = 164e9707d7cb490502c82eb58ae5f2c70d16e04dbc5ce4467411d6ff76f2a2e158680ee013609289b48706baab8e1c72fb22dad6acd67fc09302e78832cb488c
+Size (websocket-1.2.11.gem) = 28672 bytes

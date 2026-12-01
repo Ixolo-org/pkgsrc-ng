@@ -1,17 +1,18 @@
-# $NetBSD: Makefile,v 1.4 2016/01/04 12:23:05 szptvlfn Exp $
+# $NetBSD: Makefile,v 1.23 2025/08/13 11:06:44 pho Exp $
 
-DISTNAME=	hint-0.4.2.3
+DISTNAME=	hint-0.9.0.8
+PKGREVISION=	5
 CATEGORIES=	devel
 
 MAINTAINER=	pho@cielonegro.org
 COMMENT=	Runtime Haskell interpreter (GHC API wrapper)
 LICENSE=	modified-bsd
 
-.include "../../mk/haskell.mk"
-.include "../../devel/hs-exceptions/buildlink3.mk"
-.include "../../devel/hs-extensible-exceptions/buildlink3.mk"
-.include "../../devel/hs-ghc-mtl/buildlink3.mk"
+HASKELL_UNRESTRICT_DEPENDENCIES+=	\
+	ghc
+
 .include "../../devel/hs-ghc-paths/buildlink3.mk"
-.include "../../devel/hs-mtl/buildlink3.mk"
 .include "../../devel/hs-random/buildlink3.mk"
+.include "../../sysutils/hs-temporary/buildlink3.mk"
+.include "../../mk/haskell.mk"
 .include "../../mk/bsd.pkg.mk"

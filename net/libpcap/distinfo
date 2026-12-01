@@ -1,9 +1,8 @@
-$NetBSD: distinfo,v 1.32 2016/02/11 05:55:19 jklos Exp $
+$NetBSD: distinfo,v 1.44 2026/09/07 05:16:32 adam Exp $
 
-SHA1 (libpcap-1.7.4.tar.gz) = 3f31a7706c1487fca36b8379e511965a8d7cbd70
-RMD160 (libpcap-1.7.4.tar.gz) = aae0e8fd1aa3273bda2212b6df8f50d3f7161ffc
-SHA512 (libpcap-1.7.4.tar.gz) = 83c55aa4173a90e8080a63dc6f0faeb4339d5def998abb9a578f08210c1784a1787ac6975f8bd27b02f8854dd18f03a23c1cd5fa611f46247090b2cc13943cf9
-Size (libpcap-1.7.4.tar.gz) = 663021 bytes
-SHA1 (patch-ac) = a096a4d6c59e855b88dc421b85445aee389a93d9
-SHA1 (patch-ad) = ea818a5fb146488f909483d96d943941ea1873e4
-SHA1 (patch-configure) = 36557d7db9f09467fc9699b96d96c4c49173246b
+BLAKE2s (libpcap-1.10.7.tar.gz) = 47c053aedb993eb89d2db0071b093a1dd606262dd22c46d1419df906dd53858b
+SHA512 (libpcap-1.10.7.tar.gz) = 905ad8bacb4aa820f55bc88017130f7bf2dc15ff4917f20fe603fc6e4f637f21d56909fe921065ccc615448af0537726a4df6d7fade82083603c94239ea947bc
+Size (libpcap-1.10.7.tar.gz) = 994575 bytes
+SHA1 (patch-Makefile.in) = f7604ba12b15452aadfa21b5b8ed50f24c497567
+SHA1 (patch-configure) = 04e2918dda48d0c37df08a12ca25dcf9dc5302ee
+SHA1 (patch-fad-getad.c) = 5f2f137f4249d2d4be36efabc5e9456f943f86e2

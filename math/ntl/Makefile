@@ -1,23 +1,22 @@
-# $NetBSD: Makefile,v 1.32 2016/07/09 06:38:33 wiz Exp $
+# $NetBSD: Makefile,v 1.40 2022/06/28 11:34:37 wiz Exp $
 
-DISTNAME=		ntl-6.0.0
-PKGREVISION=		4
+DISTNAME=		ntl-11.5.1
+PKGREVISION=		1
 CATEGORIES=		math devel
-MASTER_SITES=		http://www.shoup.net/ntl/
+MASTER_SITES=		https://www.shoup.net/ntl/
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.shoup.net/ntl/
+HOMEPAGE=		https://www.shoup.net/ntl/
 COMMENT=		C++ library for doing number theory
-
-MAKE_JOBS_SAFE=		no
+LICENSE=		gnu-lgpl-v2.1
 
 WRKSRC=			${WRKDIR}/${DISTNAME}/src
-NO_CONFIGURE=		yes
+HAS_CONFIGURE=		yes
+CONFIGURE_ARGS+=	DEF_PREFIX=${PREFIX}
 USE_LANGUAGES=		c c++
 USE_TOOLS+=		perl
-USE_LIBTOOL=		yes
 MAKE_FILE=		makefile
-INSTALLATION_DIRS=	lib
+TEST_TARGET=		check
 
 .include "../../devel/gmp/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

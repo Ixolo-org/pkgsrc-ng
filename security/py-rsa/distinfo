@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2016/04/13 17:54:10 wiz Exp $
+$NetBSD: distinfo,v 1.18 2025/04/16 14:31:31 adam Exp $
 
-SHA1 (rsa-3.4.1.tar.gz) = 599df059e23067985cb3d4d5466508ffd8e0379e
-RMD160 (rsa-3.4.1.tar.gz) = a5f1cb15f859544444f3e980a4cd48b4f085effa
-SHA512 (rsa-3.4.1.tar.gz) = 769d6f4ef944d0b499cd1adfde4806310daca472201f56aa68d47256d8522d863b6f73d6dc3edc8edb4ed2a47dd5a353b5ee74861db9eb4557f16f4b5420df79
-Size (rsa-3.4.1.tar.gz) = 40938 bytes
+BLAKE2s (rsa-4.9.1.tar.gz) = 2e9065c35acdd2320490fe7a32df362a40636f9d188e483c44b72cc6c03713c2
+SHA512 (rsa-4.9.1.tar.gz) = b4ec4aaf24b3bdfa2d51480200ac4c2dff4714308e44dc15d7914981eaefbaca7d499eaa6703965828f6692fe33edea1e76a1ab689d733d2f681a6f4f44cdd6e
+Size (rsa-4.9.1.tar.gz) = 29034 bytes

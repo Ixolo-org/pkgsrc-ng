@@ -1,7 +1,7 @@
-# $NetBSD: Makefile,v 1.14 2016/03/05 11:28:37 jperkin Exp $
+# $NetBSD: Makefile,v 1.22 2025/04/24 14:14:16 wiz Exp $
 
 PKGNAME=	evas-buffer-${EVAS_VERSION}
-PKGREVISION=	2
+PKGREVISION=	5
 COMMENT=	Evas buffer engine
 
 EVAS_ENGINES=	buffer

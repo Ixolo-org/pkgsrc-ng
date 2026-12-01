@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.10 2015/11/04 01:17:57 agc Exp $
+$NetBSD: distinfo,v 1.15 2022/08/07 11:47:27 ast Exp $
 
-SHA1 (Digest-CRC-0.21.tar.gz) = 7e0855823e8008f1700ebe68952a211e43ca9505
-RMD160 (Digest-CRC-0.21.tar.gz) = 2511336af2af37c2f397217c007901599bb83604
-SHA512 (Digest-CRC-0.21.tar.gz) = 65f81c6903a6bc41d0a2aaad000ba4827e919c5b3312e4bbf8de21f77ba79955f6fa5ff3827c1d9bd74b2a931d224795a443303248bb5e5d67b6e71b79da8d03
-Size (Digest-CRC-0.21.tar.gz) = 7924 bytes
+BLAKE2s (Digest-CRC-0.24.tar.gz) = 83271463569ad8eef36eec41f515d364f86bb4976d723362734fe855d39a0b33
+SHA512 (Digest-CRC-0.24.tar.gz) = c536cbcc5c4d336b8ec0e9f7737b5d06fbde8cfacd9b0247320b903ce868fefdf583c2bf4cedb306dc5885b7761bbcc58d385e17e939f6300206907d860110dd
+Size (Digest-CRC-0.24.tar.gz) = 8297 bytes

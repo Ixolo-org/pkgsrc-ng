@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.16 2026/07/18 15:03:52 taca Exp $
+
+BLAKE2s (bindata-3.0.0.gem) = 55fd9241a34437abaad03416f1d8b8f8219ba55a2130c08f04e2f992dcc082b8
+SHA512 (bindata-3.0.0.gem) = 3cbbc2e287ec07adb89730f09d039d1d81b0e70843b67def6bc672a71b4c495a1ebeae9ef2235c18b5367f1944e81683788416ac86f5976aaa92f2901c386580
+Size (bindata-3.0.0.gem) = 85504 bytes

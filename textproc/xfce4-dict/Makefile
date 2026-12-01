@@ -1,15 +1,24 @@
-# $NetBSD: Makefile,v 1.2 2016/08/03 10:23:27 adam Exp $
+# $NetBSD: Makefile,v 1.45 2026/09/02 19:04:47 wiz Exp $
 
-PKGREVISION= 1
+PKGREVISION= 5
 .include "../../meta-pkgs/xfce4/Makefile.common"
 
-DISTNAME=	xfce4-dict-0.7.1
+DISTNAME=	xfce4-dict-0.8.9
 CATEGORIES=	textproc
-MASTER_SITES=	http://archive.xfce.org/src/apps/xfce4-dict/0.7/
+MASTER_SITES=	https://archive.xfce.org/src/apps/xfce4-dict/0.8/
+EXTRACT_SUFX=	.tar.xz
 
-HOMEPAGE=	http://goodies.xfce.org/projects/applications/xfce4-dict
+HOMEPAGE=	https://goodies.xfce.org/projects/applications/xfce4-dict
 COMMENT=	Xfce dictionary application
 
+USE_TOOLS+=	autoconf automake autoreconf gdbus-codegen
+
+TOOL_DEPENDS+=	xfce4-dev-tools>=4.20.0:../../devel/xfce4-dev-tools
+
+pre-configure:
+	cd ${WRKSRC} && autoreconf -fiv
+
+.include "../../devel/gettext-tools/msgfmt-desktop.mk"
 .include "../../x11/xfce4-panel/buildlink3.mk"
 .include "../../graphics/hicolor-icon-theme/buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"

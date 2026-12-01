@@ -1,36 +1,33 @@
-# $NetBSD: Makefile,v 1.9 2016/08/28 15:48:32 wiz Exp $
+# $NetBSD: Makefile,v 1.25 2026/06/28 15:41:24 wiz Exp $
 
-DISTNAME=	qrcode-5.3
+DISTNAME=	qrcode-8.2
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
-CATEGORIES=	graphics
+PKGREVISION=	1
+CATEGORIES=	graphics python
 MASTER_SITES=	${MASTER_SITE_PYPI:=q/qrcode/}
 
-MAINTAINER=	rodent@NetBSD.org
-HOMEPAGE=	https://pypi.python.org/pypi/qrcode
-COMMENT=	Python QR Code image generator
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://github.com/lincolnloop/python-qrcode
+COMMENT=	QR Code image generator
 LICENSE=	modified-bsd
 
-DEPENDS+=	${PYPKGPREFIX}-lxml-[0-9]*:../../textproc/py-lxml
-DEPENDS+=	${PYPKGPREFIX}-Pillow-[0-9]*:../../graphics/py-Pillow
-DEPENDS+=	${PYPKGPREFIX}-six-[0-9]*:../../lang/py-six
+TOOL_DEPENDS+=	${PYPKGPREFIX}-poetry-core>=2.2.1:../../devel/py-poetry-core
+# pil
+DEPENDS+=	${PYPKGPREFIX}-Pillow>=9.1.0:../../graphics/py-Pillow
+# png
+DEPENDS+=	${PYPKGPREFIX}-pypng-[0-9]*:../../graphics/py-pypng
+TEST_DEPENDS+=	${PYPKGPREFIX}-coverage-[0-9]*:../../devel/py-coverage
 
 USE_LANGUAGES=	# none
 
-PY_PATCHPLIST=	yes
+PYTHON_VERSIONS_INCOMPATIBLE=	310 311
 
-REPLACE_PYTHON+=		qrcode/console_scripts.py
-SUBST_CLASSES+=			pkgmandir
-SUBST_FILES.pkgmandir=		setup.py
-SUBST_MESSAGE.pkgmandir=	Fixing PKGMANDIR path.
-SUBST_SED.pkgmandir=		-e "s|share/man|${PKGMANDIR}|1"
-SUBST_STAGE.pkgmandir=		post-patch
+REPLACE_PYTHON+=	qrcode/console_scripts.py
 
 post-install:
-	${MV} ${DESTDIR}${PREFIX}/bin/qr \
-		${DESTDIR}${PREFIX}/bin/qr${PYVERSSUFFIX}
-	${MV} ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1/qr.1 \
-		${DESTDIR}${PREFIX}/${PKGMANDIR}/man1/qr${PYVERSSUFFIX}.1
+	cd ${DESTDIR}${PREFIX}/bin && \
+	${MV} qr qr-${PYVERSSUFFIX} || ${TRUE}
 
 .include "../../lang/python/application.mk"
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

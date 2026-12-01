@@ -16,7 +16,7 @@
 #
 # $ pkg_notify category/package
 #
-# $Id: pkg_notify,v 1.4 2016/08/31 21:15:36 wiz Exp $
+# $Id: pkg_notify,v 1.8 2025/05/05 14:59:24 schmonz Exp $
 
 use Net::FTP;
 use LWP::UserAgent;
@@ -124,9 +124,9 @@ sub find_version {
 	my $line = $_;
 	my $wasbad = 0;
 
-	if ($line =~ /([^0-9a-z]$dist|^$dist)([^\/\"<>\@]+)$extract_sufx/) {
-
+	if ($line =~ /([^0-9a-z]$dist|^$dist)([^\/\"<>\@]+)$extract_sufx/ && $line !~ /\.debian$extract_sufx/) {
 	    $realdist = $dist.$2.$extract_sufx;
+
 	    my $lsvers = $2;
 
 	    # replace alpha|beta|... with .0[num]0.
@@ -163,9 +163,13 @@ sub find_version {
 	    $lsvers =~ s/[\-\_]/./g;
 	    $version =~ s/[\-\_]/./g;
 
+	    # if file extension is .c, strip it
+	    $lsvers =~ s/\.c//g;
+
 	    # replace remaining chars
 	    # ex: 3.14a -> 3.14.1, i -> 9
 	    $lsvers = lc $lsvers;
+
 	    $lsvers =~ s/([a-z])/.$alnum{$1}/g;
 	    # numberify official version
 	    $version = lc $version;
@@ -494,6 +498,33 @@ sub sort_master_sites {
 # used to record last connection
 my $last_master_host = "";
 
+sub compute_dist_and_version {
+    my ($major, $minor, $distname) = @_;
+
+    my $nostrip = 0;
+    # nice archive, has a comprehensive versioning
+    if (defined($minor) && ($distname =~ /(.+?)($major[\._]?$minor.*$)/)) {
+	$dist = $1;
+	$version = $2;
+	$nicearc = 1;
+	# archive appears to only have a major
+    } elsif (defined($major) && ($distname =~ /(.+)($major.*)/)) {
+	$dist = $1;
+	$version = $2;
+	# ok, archive versioning is a pure mess
+	# assume version is everything not being PKGNAME
+    } else {
+	$dist = $pkgname;
+	$version = $distname;
+	$version =~ s/$pkgname//;
+
+	# don't strip extensions
+	$nostrip = 1;
+    }
+
+    return $nostrip;
+}
+    
 foreach (@packages) {
     chomp;
 
@@ -522,26 +553,7 @@ foreach (@packages) {
     # will we strip version numbers from extensions ?
     my $nostrip = 0;
 
-    $nicearc = 0;
-    # nice archive, has a comprehensive versioning
-    if (defined($minor) && ($distname =~ /(.+?)($major[\._]?$minor.*$)/)) {
-	$dist = $1;
-	$version = $2;
-	$nicearc = 1;
-	# archive appears to only have a major
-    } elsif (defined($major) && ($distname =~ /(.+)($major.*)/)) {
-	$dist = $1;
-	$version = $2;
-	# ok, archive versioning is a pure mess
-	# assume version is everything not being PKGNAME
-    } else {
-	$dist = $pkgname;
-	$version = $distname;
-	$version =~ s/$pkgname//;
-
-	# don't strip extensions
-	$nostrip = 1;
-    }
+    $nostrip = compute_dist_and_version($major, $minor, $distname);
 
     # MASTER_SITES is MASTER_SITE_LOCAL, skip
     if (file_rx_check("$pkgpath/Makefile",
@@ -576,14 +588,33 @@ foreach (@packages) {
 	$master_site = $master_site."/".$hash."/$sfpkgdir";
     }
 
-    # github - look at releases page
-    if ($master_site =~ /github.com/) {
+    # github
+    if ($master_site =~ /github.com/ || $homepage =~ /github.com/) {
 	my $project = `cd $pkgpath && $make show-var VARNAME=GITHUB_PROJECT`;
 	chomp($project);
-	$master_site =~ s/(.*github.com\/[^\/]+)\/?/$1\/$project\/releases\//;
-	$distname = "v$version";
-	$dist = "v";
+	if ($master_site =~ /github.com/) {
+	    # look at releases page
+	    $master_site =~ s/(.*github.com\/[^\/]+)\/?/$1\/$project\/releases\//;
+	} else {
+	    # homepage only - look at releases page
+	    $master_site = $homepage . "/releases/";
+	}
+	my $olddistname = $distname;
+	# override distname, which is usually a nicer package name version
+	$distname = `cd $pkgpath && $make show-var VARNAME=GITHUB_RELEASE`;
+	chomp($distname);
+	if ($distname eq "") {
+	    $distname = `cd $pkgpath && $make show-var VARNAME=GITHUB_TAG`;
+	    chomp($distname);
+	}
+	if ($distname eq "") {
+	    # revert to previous value
+	    $distname = $olddistname;
+	}
+	# update
+	$nostrip = compute_dist_and_version($major, $minor, $distname);
     }
+
 
     if (($distname eq "") || ($master_site eq "")) {
 	print "missing DISTNAME or MASTER_SITES for package $pkgname\n";

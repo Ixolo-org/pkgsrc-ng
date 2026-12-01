@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/10/26 19:04:01 adam Exp $
+$NetBSD: distinfo,v 1.40 2026/05/25 06:18:16 adam Exp $
 
-SHA1 (qtwebchannel-opensource-src-5.5.1.tar.xz) = 37f2cdf7d289b2d48d3f35d4181908acd8f353eb
-RMD160 (qtwebchannel-opensource-src-5.5.1.tar.xz) = fca861f785f9d718aa17853bf7a3c072efcd53b7
-SHA512 (qtwebchannel-opensource-src-5.5.1.tar.xz) = 018b36b150adb18ac681e76cf52c120e1873c10ac937a311397025e556b74800db3b7d472d2373ddeaa2f9527beeac5c1ca6f57a808aa3f5c19a558cdb2ac699
-Size (qtwebchannel-opensource-src-5.5.1.tar.xz) = 96684 bytes
+BLAKE2s (qtwebchannel-everywhere-opensource-src-5.15.19.tar.xz) = 2d01a4997558fba45b57a771b22c80502cb1f2263d30880d6e341486ead0b45f
+SHA512 (qtwebchannel-everywhere-opensource-src-5.15.19.tar.xz) = 9933337d16d572d0306fbd65ba838b28cdd228914fd54d819d61c4524cda036d7455a4cc7002b51e667c02c132adc8197586bdd79af6c51cb0f59915d2b61130
+Size (qtwebchannel-everywhere-opensource-src-5.15.19.tar.xz) = 189176 bytes

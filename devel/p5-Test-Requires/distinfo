@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.7 2015/11/03 03:28:53 agc Exp $
+$NetBSD: distinfo,v 1.10 2021/10/26 10:17:45 nia Exp $
 
-SHA1 (Test-Requires-0.10.tar.gz) = 899b2f4ce45ee8a400e2f1eefeab96eddf2b5862
-RMD160 (Test-Requires-0.10.tar.gz) = 90af1042e41da20b8416595d46d573083cdde6e0
-SHA512 (Test-Requires-0.10.tar.gz) = 5bc6bf52ae5ab3c56f49b7b17faedf7d6afef2cadfca8aab4770f2c2f91cd4fcb98921e1af159d1dc42684b80f50d4b7fc12bd05ef9dccdcbeeeb6100a9e5ae6
-Size (Test-Requires-0.10.tar.gz) = 10788 bytes
+BLAKE2s (Test-Requires-0.11.tar.gz) = f3084afdbf1574c8cd8e7c7aa3d5937a9ad57a4e14a34a6d37437592649c48b1
+SHA512 (Test-Requires-0.11.tar.gz) = 770ea2469e386296fe1ded3630fa9b7f30ee22acd3522fb83ad95171ccb96812ef2fc5fa30d658a405dc1c435d35b6d476cc054021d74e04b419b517f6f898fa
+Size (Test-Requires-0.11.tar.gz) = 10902 bytes

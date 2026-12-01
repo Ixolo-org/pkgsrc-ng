@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2023/08/30 14:56:54 adam Exp $
+
+BLAKE2s (openapi3-1.8.2.tar.gz) = 5bcf13b6bc2fab9b48c41a1693a27b0fa18a91ecf931f45df31b49e56d8b8776
+SHA512 (openapi3-1.8.2.tar.gz) = d69d527a57c5d0192c646fa4d9ff4cca887af7a35b247e2d7d5d8a2ac74931285160591ecee1989917345247b57396595186fe81987b5bdefa9aa4fc88ef8725
+Size (openapi3-1.8.2.tar.gz) = 23237 bytes

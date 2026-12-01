@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2026/06/12 13:30:14 mef Exp $
+
+BLAKE2s (R/spatstat.sparse_3.2-0.tar.gz) = a0530d37c3e488c610f5073c03b9695a63b4dad80f2cbfaad5aeea5e724214c0
+SHA512 (R/spatstat.sparse_3.2-0.tar.gz) = 3a11c35438c04fd65d8d24b7f6d0c53dd38725fdf52d77d02f48171c8ec80ed27677a84d87e7839c4fa7a237de3abdf3e75980fc319de83dbdbc3fa00d6359d5
+Size (R/spatstat.sparse_3.2-0.tar.gz) = 49987 bytes

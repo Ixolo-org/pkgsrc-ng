@@ -1,0 +1,27 @@
+$NetBSD: patch-configure,v 1.3 2026/05/24 20:55:28 wiz Exp $
+
+Fixes:
+    
+conftest.c:124:33: error: implicitly declaring library function 'exit'
+with type 'void (int) __attribute__((noreturn))'
+
+From fedora.
+
+--- configure.orig	2026-05-19 19:34:43.000000000 +0000
++++ configure
+@@ -20897,6 +20897,7 @@ cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+ printf %s "checking if ctime_r need special care to act posixly correct... " >&6; }
+ cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+ /* end confdefs.h.  */
++#include <stdlib.h>
+ #include <time.h>
+ int
+ main (void)
+@@ -20911,6 +20912,7 @@ then :
+    CPPFLAGS="$CPPFLAGS -D_POSIX_PTHREAD_SEMANTICS"
+       cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+ /* end confdefs.h.  */
++#include <stdlib.h>
+ #include <time.h>
+ int
+ main (void)

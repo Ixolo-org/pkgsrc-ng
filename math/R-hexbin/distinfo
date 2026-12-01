@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2024/11/24 08:17:23 mef Exp $
+
+BLAKE2s (R/hexbin_1.28.5.tar.gz) = 7fd3e6b1f0576654d309d53b0e0c2be7c02fea00a893e60051d8b8ff75aae602
+SHA512 (R/hexbin_1.28.5.tar.gz) = dc191ce0ec3511612121d0f2db620887fad01cdd15a13f5e03550047c3523f4f608e6ba3b9a57199fbf88dda10b5188174e04729ec4629374652ce77ee3fb944
+Size (R/hexbin_1.28.5.tar.gz) = 1195234 bytes

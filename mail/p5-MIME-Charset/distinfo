@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/11/03 23:27:13 agc Exp $
+$NetBSD: distinfo,v 1.10 2022/12/03 00:43:41 wen Exp $
 
-SHA1 (MIME-Charset-1.012.tar.gz) = e89670b443fa60c309e4d55e493c90a38b3a5940
-RMD160 (MIME-Charset-1.012.tar.gz) = a20419228ddca1480dfaf0b52ba00990ae593401
-SHA512 (MIME-Charset-1.012.tar.gz) = f116deb04912bdccfd98484ef82d643d23b4cb90bfdf88ddc60d0a3f857ac3f084a60681a6fae4f9a2d982d6f470c79f171688e44a4034e9533bb518a914e2fe
-Size (MIME-Charset-1.012.tar.gz) = 55201 bytes
+BLAKE2s (MIME-Charset-1.013.1.tar.gz) = ff43129fc0f39792b2b5bfb8ab5bf818fb1e5544561af963bc71922908282874
+SHA512 (MIME-Charset-1.013.1.tar.gz) = 10d6b57cc1b08d126a1d7dea2c5d48be0cd3a6457b75de6a91f47dcaa3cd9314b0d7b147ae14053952571b3d50882ec71af7a9808870a08c97aacd43b13e764c
+Size (MIME-Charset-1.013.1.tar.gz) = 55939 bytes

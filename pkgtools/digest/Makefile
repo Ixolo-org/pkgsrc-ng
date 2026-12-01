@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.61 2014/10/09 14:06:49 wiz Exp $
+# $NetBSD: Makefile,v 1.63 2020/01/18 23:33:25 rillig Exp $
 #
 # When adding new digest algorithms, please use rmd160 as the template,
 # and bump the VERSION definition.
@@ -7,7 +7,7 @@ PKGNAME?=	digest-${VERSION}
 CATEGORIES=	pkgtools
 
 MAINTAINER?=	agc@NetBSD.org
-HOMEPAGE?=	http://www.NetBSD.org/docs/software/packages.html
+HOMEPAGE?=	https://www.NetBSD.org/docs/software/packages.html
 COMMENT?=	Message digest wrapper utility
 LICENSE=	original-bsd
 
@@ -22,9 +22,6 @@ VERSION!=	${AWK} -F "'" '/^PACKAGE_VERSION=/ {print $$2}' \
 
 do-extract:
 	@${CP} -R ${FILESDIR} ${WRKSRC}
-
-pre-install:
-	-@${MKDIR} ${DESTDIR}${PKG_DBDIR}
 
 do-test:
 	@${ECHO} "No news is good news"

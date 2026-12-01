@@ -1,0 +1,14 @@
+$NetBSD: distinfo,v 1.7 2026/06/07 03:54:41 dkazankov Exp $
+
+BLAKE2s (AdaCore-gprconfig_kb-v26.0.0.tar.gz) = 931a36353310fb1d5feced18cf2bcb3787c80e8b689e7be38bb4a35a7ab91bc6
+SHA512 (AdaCore-gprconfig_kb-v26.0.0.tar.gz) = 8125c05da4374b14aee34d429715dac4a08e21cf9c9a2b06931d619ccbf315e3b2e64f06d1b6f3ef6b7403b8d08c53210bf3dd79f5762fa1b1a62a0ea725c814
+Size (AdaCore-gprconfig_kb-v26.0.0.tar.gz) = 49684 bytes
+BLAKE2s (gprbuild-26.0.0.tar.gz) = 8645f2ff70d3d8d491cd5058a23a35b18b2aa1d63c67fd89e95274ca06d69905
+SHA512 (gprbuild-26.0.0.tar.gz) = e5a5dcaf0162154793b23655a9804453498b230a377ae45eabe67f51e15ff69194d98a6b6839fd2ebb0d136e3128e47d296da10ea7be67bec8dbed1d016a1777
+Size (gprbuild-26.0.0.tar.gz) = 922278 bytes
+SHA1 (patch-Makefile) = a55fcb80a8f06ca4c91aacc8d3e3af87642164c6
+SHA1 (patch-bootstrap.sh) = 49a80b50cb32245527e09c6859ad829cd2266445
+SHA1 (patch-deps_gprconfig__kb_db_linker.xml) = 6e61f3ea5e704ee91ae4355af94906264b39bc64
+SHA1 (patch-gpr_gpr.gpr) = b18713da0795ebefd241414e5e9171ecfa9b79db
+SHA1 (patch-gpr_src_gpr_imports.c) = 1b72dd42355c7f7189d4a4a8a7bcf7153f206731
+SHA1 (patch-gprbuild.gpr) = 91d5e19973e7a423c0482bd86ebf24cdf12e8c18

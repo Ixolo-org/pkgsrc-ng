@@ -1,26 +1,39 @@
-# $NetBSD: Makefile,v 1.33 2012/10/08 12:42:18 asau Exp $
-#
+# $NetBSD: Makefile,v 1.44 2023/11/12 13:23:46 wiz Exp $
 
-DISTNAME=	blackbox-0.65.0
-PKGREVISION=	7
+DISTNAME=	blackbox-0.77
+PKGREVISION=	4
 CATEGORIES=	wm x11
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=blackboxwm/}
+MASTER_SITES=	${MASTER_SITE_GITHUB:=bbidulock/}
+GITHUB_PROJECT=	blackboxwm
+GITHUB_RELEASE=	${PKGVERSION_NOREV}
+EXTRACT_SUFX=	.tar.lz
 
-MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://blackboxwm.sourceforge.net/
-COMMENT=	Small and fast X11R6 window manager
+MAINTAINER=	gutteridge@NetBSD.org
+HOMEPAGE=	https://github.com/bbidulock/blackboxwm
+COMMENT=	Small and fast X11 window manager
+LICENSE=	mit
 
-DEPENDS+=	bsetroot>=0.1nb1:../../wm/bsetroot
-
-CONFLICTS+=	blackbox70>=0.70.1
+CONFLICTS=	bsetroot-[0-9]*
+CONFLICTS+=	blackbox70-[0-9]*
+SUPERSEDES+=	blackbox70-[0-9]*
+PREV_PKGPATH=	wm/blackbox70
 
 USE_LANGUAGES=	c c++
+USE_LIBTOOL=	yes
+USE_TOOLS+=	pkg-config
 GNU_CONFIGURE=	YES
+
+FORCE_CXX_STD=	c++03
+
+REPLACE_SH=	util/bsetbg
+
+CXXFLAGS.Linux+=	-fpermissive
+CXXFLAGS.SunOS+=	-fpermissive
 
 BUILDLINK_DEPMETHOD.libXt?=	build
 
-.include "../../devel/gettext-lib/buildlink3.mk"
-.include "../../x11/libSM/buildlink3.mk"
+.include "options.mk"
+
 .include "../../x11/libX11/buildlink3.mk"
 .include "../../x11/libXt/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

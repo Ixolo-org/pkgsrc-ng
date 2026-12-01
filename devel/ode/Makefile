@@ -1,12 +1,11 @@
-# $NetBSD: Makefile,v 1.17 2016/07/24 01:28:37 kamil Exp $
+# $NetBSD: Makefile,v 1.19 2025/03/11 07:52:38 wiz Exp $
 
-DISTNAME=	ode-0.13
+DISTNAME=	ode-0.16.5
 CATEGORIES=	devel
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=opende/}
-EXTRACT_SUFX=	.tar.bz2
+MASTER_SITES=	https://bitbucket.org/odedevs/ode/downloads/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.ode.org/
+HOMEPAGE=	https://www.ode.org/
 COMMENT=	Library for the simulation of Rigid Body Dynamics
 LICENSE=	gnu-lgpl-v2.1
 

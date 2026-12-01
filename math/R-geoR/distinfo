@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.7 2016/02/24 06:41:46 wen Exp $
+$NetBSD: distinfo,v 1.14 2024/11/03 01:43:03 mef Exp $
 
-SHA1 (R/geoR_1.7-5.1.tar.gz) = 0f6c795a67a9155a158b1f8ccb122277fb38b72f
-RMD160 (R/geoR_1.7-5.1.tar.gz) = 5afa74049928448cbfe2581f60fd16a293f44d76
-SHA512 (R/geoR_1.7-5.1.tar.gz) = 69f20e829f68c1521d49b572b74de3ec9cadd83f73d9428a3f37ccc9a4bd4c1bb8f25f30fc77a270c1dcde853986f1a6a19fb0b3014e709fd92d52278ba5fade
-Size (R/geoR_1.7-5.1.tar.gz) = 421558 bytes
+BLAKE2s (R/geoR_1.9-4.tar.gz) = 790150339fd3b5f967a0587ebc8de84ab162d1873e63603fc6f65b1243625e35
+SHA512 (R/geoR_1.9-4.tar.gz) = 24c446ae12f3d78b2db59f80cee6f2661ebe0539191ed3da5a3481b2ab88c7586da5486ff44539a51c6df64864708fa3d1609fa63c09dccdd1c2340277fb5043
+Size (R/geoR_1.9-4.tar.gz) = 417548 bytes

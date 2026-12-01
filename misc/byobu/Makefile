@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.12 2016/08/17 18:58:05 maya Exp $
+# $NetBSD: Makefile,v 1.29 2025/11/26 08:35:26 wiz Exp $
 
-BYOBUVER=	5.111
+BYOBUVER=	5.133
 DISTNAME=	byobu_${BYOBUVER}.orig
 PKGNAME=	${DISTNAME:S/_/-/:S/.orig//}
 CATEGORIES=	misc
 MASTER_SITES=	https://launchpad.net/byobu/trunk/${BYOBUVER}/+download/
 
 MAINTAINER=	ryoon@NetBSD.org
-HOMEPAGE=	http://byobu.co/
+HOMEPAGE=	https://www.byobu.org/
 COMMENT=	Open source text-based window manager and terminal multiplexer
 LICENSE=	gnu-gpl-v3
 
@@ -21,9 +21,8 @@ REPLACE_BASH+=	usr/lib/byobu/*
 REPLACE_BASH+=	usr/lib/byobu/include/*
 REPLACE_BASH+=	usr/share/byobu/tests/*
 
-REPLACE_PERL+=	usr/lib/byobu/include/*
-REPLACE_PYTHON+=	usr/lib/byobu/include/*
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # py-newt
+REPLACE_PERL+=			usr/lib/byobu/include/*
+REPLACE_PYTHON+=		usr/lib/byobu/include/*
 
 EGDIR=			share/examples/byobu
 CONFIGURE_ARGS+=	--sysconfdir=${PREFIX}/${EGDIR}

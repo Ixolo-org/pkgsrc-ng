@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.23 2016/06/08 19:23:54 wiz Exp $
+# $NetBSD: Makefile,v 1.34 2026/07/16 19:03:58 wiz Exp $
 #
 
 DISTNAME=	SWF-File-0.42
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	10
+PKGREVISION=	20
 CATEGORIES=	graphics www perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/Y/YS/YSAS/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/SWF-File/
+HOMEPAGE=	https://metacpan.org/release/SWF-File
 COMMENT=	Manipulating Flash movie (SWF) files
 
 DEPENDS+=	p5-Data-TemporaryBag-[0-9]*:../../devel/p5-Data-TemporaryBag

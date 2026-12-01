@@ -1,13 +1,15 @@
-$NetBSD: patch-ag,v 1.4 2012/11/02 19:02:51 shattered Exp $
+$NetBSD: patch-ag,v 1.6 2020/04/27 15:16:45 mef Exp $
 
---- proc/module.info.orig	2012-01-22 00:47:19.000000000 +0000
-+++ proc/module.info
-@@ -12,7 +12,7 @@ desc_ko_KR.UTF-8=鞁ろ枆欷戩澑 頂勲靹胳
+Add dragonfly
+
+--- proc/module.info.orig	2020-01-15 09:06:33.000000000 +0900
++++ proc/module.info	2020-04-26 23:25:26.929124925 +0900
+@@ -2,7 +2,7 @@ version=1.941
+ cpan=1
+ longdesc=List, kill and renice running processes on your system.
  name=Process Manager
- desc_tr=莂lan S黵e鏻er
- desc_de=Laufende Prozesse
 -os_support=solaris *-linux hpux freebsd osf1 irix unixware openserver macos aix netbsd openbsd windows
 +os_support=solaris *-linux hpux freebsd osf1 irix unixware openserver macos aix netbsd openbsd windows dragonfly
- desc_zh_CN=进程管理器
- risk=medium high
- desc_pl.UTF-8=Dzia艂aj膮ce procesy
+ readonly=1
+ desc=Running Processes
+ syslog=1

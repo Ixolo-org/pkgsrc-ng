@@ -1,19 +1,17 @@
-# $NetBSD: Makefile,v 1.66 2016/07/09 06:38:36 wiz Exp $
+# $NetBSD: Makefile,v 1.77 2023/11/12 13:22:51 wiz Exp $
 
 DISTNAME=	nxtvepg-2.7.6
-PKGREVISION=	11
+PKGREVISION=	20
 CATEGORIES=	misc
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=nxtvepg/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://sourceforge.net/projects/nxtvepg/
+HOMEPAGE=	https://sourceforge.net/projects/nxtvepg/
 COMMENT=	NextView EPG decoder
 
 MAKE_JOBS_SAFE=	no
 
-ONLY_FOR_PLATFORM=	NetBSD-1.4[Y-Z]-* NetBSD-1.4Z[A-Z]-* \
-			NetBSD-1.5_ALPHA-* NetBSD-1.[5-9]*-* \
-			NetBSD-[2-9]*-*
+ONLY_FOR_PLATFORM=	NetBSD-*-*
 
 USE_TOOLS+=	gmake perl:run
 DEPENDS+=	p5-Perl4-CoreLibs-[0-9]*:../../devel/p5-Perl4-CoreLibs

@@ -1,0 +1,33 @@
+# $NetBSD: Makefile,v 1.8 2025/08/16 06:45:46 adam Exp $
+
+DISTNAME=	argparse_manpage-4.7
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME:S/_/-/}
+CATEGORIES=	devel python
+MASTER_SITES=	${MASTER_SITE_PYPI:=a/argparse-manpage/}
+
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://github.com/praiskup/argparse-manpage
+COMMENT=	Build manual page from python's ArgumentParser object
+LICENSE=	apache-2.0
+
+TOOL_DEPENDS+=	${PYPKGPREFIX}-packaging-[0-9]*:../../devel/py-packaging
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+TEST_DEPENDS+=	${PYPKGPREFIX}-pip-[0-9]*:../../devel/py-pip
+
+USE_LANGUAGES=	# none
+
+.include "../../lang/python/pyversion.mk"
+.if ${PYTHON_VERSION} < 311
+DEPENDS+=	${PYPKGPREFIX}-tomli-[0-9]*:../../textproc/py-tomli
+.endif
+
+INSTALLATION_DIRS=	${PKGMANDIR}/man1
+
+post-install:
+	cd ${DESTDIR}${PREFIX}/bin && \
+	${MV} argparse-manpage argparse-manpage-${PYVERSSUFFIX} || ${TRUE}
+	cd ${DESTDIR}${PREFIX} && \
+	${MV} share/man/man1/argparse-manpage.1 ${PKGMANDIR}/man1/argparse-manpage-${PYVERSSUFFIX}.1 || ${TRUE}
+
+.include "../../lang/python/wheel.mk"
+.include "../../mk/bsd.pkg.mk"

@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.9 2016/06/08 19:23:52 wiz Exp $
+# $NetBSD: Makefile,v 1.20 2026/07/16 19:03:54 wiz Exp $
 #
 
 DISTNAME=		Geo-Weather-1.41
 PKGNAME=		p5-${DISTNAME}
-PKGREVISION=		8
+PKGREVISION=		18
 CATEGORIES=		geography perl5
 MASTER_SITES=		${MASTER_SITE_PERL_CPAN:=Geo/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://search.cpan.org/dist/Geo-Weather/
+HOMEPAGE=		https://metacpan.org/release/Geo-Weather
 COMMENT=		Perl5 weather retrieval module
 
 DEPENDS+=		p5-libwww>=5.803nb1:../../www/p5-libwww

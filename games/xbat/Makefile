@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.16 2015/09/20 19:18:15 tnn Exp $
+# $NetBSD: Makefile,v 1.19 2019/11/04 17:47:30 rillig Exp $
 
 DISTNAME=	xev111
 PKGNAME=	xbat-1.11
@@ -8,10 +8,10 @@ MASTER_SITES=	http://www.nemoto.ecei.tohoku.ac.jp/~wai/Xbat/
 MASTER_SITES+=	${MASTER_SITE_FREEBSD}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.nemoto.ecei.tohoku.ac.jp/~wai/index_e.html
+#HOMEPAGE=	http://www.nemoto.ecei.tohoku.ac.jp/~wai/index_e.html
 COMMENT=	XEVIOUS like shooting game
 
-RESTRICTED=	Possible copyright infringement
+RESTRICTED=		Possible copyright infringement
 NO_SRC_ON_CDROM=	${RESTRICTED}
 NO_BIN_ON_CDROM=	${RESTRICTED}
 NO_SRC_ON_FTP=		${RESTRICTED}
@@ -47,7 +47,7 @@ MAKE_FLAGS+=	UNION=0
 .elif ${MACHINE_ENDIAN} == "little"
 MAKE_FLAGS+=	UNION=1
 .else
-BROKEN=	Unknown endianness
+BROKEN=		"Unknown endianness"
 .endif
 
 post-install:

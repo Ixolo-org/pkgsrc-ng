@@ -1,7 +1,6 @@
-$NetBSD: distinfo,v 1.25 2016/04/01 16:22:35 jperkin Exp $
+$NetBSD: distinfo,v 1.31 2026/09/01 19:52:28 maya Exp $
 
-SHA1 (imapfilter-2.6.2.tar.gz) = f46d6bee8fc9fbb6a7c2faaf19acb8eef61e2046
-RMD160 (imapfilter-2.6.2.tar.gz) = 7f651665497eec1fbd9d8460230fd961b2845a59
-SHA512 (imapfilter-2.6.2.tar.gz) = 180611fc1f5c1d463e359de875f8a3be8bc148daa14a388c0bea380e96cb57051ba50e2debbd7010217ad56806f0064c7190874e8abb60f7a3f52020762b3fc2
-Size (imapfilter-2.6.2.tar.gz) = 55465 bytes
-SHA1 (patch-aa) = 1488f7c42b1db56264f4d84dc07517de2bf13eea
+BLAKE2s (imapfilter-2.8.5.tar.gz) = 075848f269e4c8ae0184f94b9f6069cce0ed55c32a0d5ab0f99c0f63d9c050b8
+SHA512 (imapfilter-2.8.5.tar.gz) = 683de17c3f795c11c7a02fcf899523352aae062c8e55376a2a53aa0f0e6e330a4b199e433005e58eaf1778abfa23bdfc9ba15c0e055540e9524c568b6f8b4347
+Size (imapfilter-2.8.5.tar.gz) = 59433 bytes
+SHA1 (patch-src_Makefile) = be705d5c9a52152ee41657321535dd60e19622ab

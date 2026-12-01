@@ -1,16 +1,16 @@
-# $NetBSD: Makefile,v 1.4 2015/04/25 14:23:04 tnn Exp $
+# $NetBSD: Makefile,v 1.8 2025/11/17 11:00:53 wiz Exp $
 #
 
 DISTNAME=	uqm-0.7.0-source
 PKGNAME=	${DISTNAME:S/-source//}
-PKGREVISION=	2
+PKGREVISION=	3
 CATEGORIES=	games
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=sc2/}
 EXTRACT_SUFX=	.tgz
 DISTFILES=	${DEFAULT_DISTFILES} uqm-0.7.0-content.uqm
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://sc2.sourceforge.net/
+HOMEPAGE=	https://sc2.sourceforge.net/
 COMMENT=	Ur-Quan Masters
 # GPL and Creative Commons Attribution-NonCommercial-ShareAlike 2.5
 # At the moment cc-by-nc-sa-2.5v-license is not present in pkgsrc/licenses/,

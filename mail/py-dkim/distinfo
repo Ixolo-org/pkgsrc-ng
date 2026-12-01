@@ -1,0 +1,6 @@
+$NetBSD: distinfo,v 1.5 2025/04/14 09:32:31 adam Exp $
+
+BLAKE2s (dkimpy-1.1.8.tar.gz) = ad6420bf9025dc2b1210d69ede99bf3536c8b067b180b7a5334496d0b032621b
+SHA512 (dkimpy-1.1.8.tar.gz) = c8a53c01ab329e40ac66c1c77e40f104871fb9f52058a530d08b26599c20cd960f0f4b6a1e4be8e173332634ed0b10e0bf0711285a8eefa40ec5cfdbed74e12e
+Size (dkimpy-1.1.8.tar.gz) = 66979 bytes
+SHA1 (patch-setup.py) = 9515270a101c71e9adce4ced196b32f3cf8a23dc

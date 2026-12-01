@@ -1,6 +1,6 @@
-$NetBSD: distinfo,v 1.8 2016/08/13 17:31:09 taca Exp $
+$NetBSD: distinfo,v 1.51 2026/06/09 13:28:00 taca Exp $
 
-SHA1 (php-xdebug/xdebug-2.4.1.tgz) = 52b5cede5dcb815de469d671bfdc626aec8adee3
-RMD160 (php-xdebug/xdebug-2.4.1.tgz) = 01ce20a7b785b5eb04fd90f5be516b89e6898f80
-SHA512 (php-xdebug/xdebug-2.4.1.tgz) = 64b345b4809fb0f020eb8fe7a0826056a64728ec9565bbb2d0e717ac7b3ca8aa0856b91c2ba47a7435b7500c5efa643682f245d6cd9d0a537f8bb9ab0d5cea3a
-Size (php-xdebug/xdebug-2.4.1.tgz) = 265542 bytes
+BLAKE2s (php-xdebug/xdebug-3.5.3.tgz) = da364f725c6f1105e8ca6bed06171b11729c3ab4abad0e8b455690aff4bc82cc
+SHA512 (php-xdebug/xdebug-3.5.3.tgz) = a3022d67e762b8e74e54da5aae3d8e2ce2b18e98fdc3f9fe7f85d32365f901a64dc585c1263390f7e4b5688ef8fca8d267b8d2a19e15887889089d1246fb5642
+Size (php-xdebug/xdebug-3.5.3.tgz) = 283968 bytes
+SHA1 (patch-src_debugger_com.c) = 51c3ea372dca99ab06490d2dc0611277ea0ba8f0

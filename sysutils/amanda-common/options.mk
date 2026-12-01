@@ -1,12 +1,24 @@
-# $NetBSD: options.mk,v 1.12 2015/11/25 12:53:29 jperkin Exp $
+# $NetBSD: options.mk,v 1.17 2020/06/01 11:45:38 bouyer Exp $
 
 PKG_OPTIONS_VAR=	PKG_OPTIONS.amanda
 # Common options.
-PKG_SUPPORTED_OPTIONS+=	inet6 amanda-fqdn amanda-ssh kerberos ndmp
+PKG_SUPPORTED_OPTIONS+=	inet6 amanda-bsdtar amanda-fqdn amanda-ssh kerberos ndmp
 PKG_SUGGESTED_OPTIONS+=	inet6 amanda-fqdn amanda-ssh
 # Client options.
 PKG_SUPPORTED_OPTIONS+=	amanda-smb amanda-dump-snap
+
+# don't enable on NetBSD - FFS snapshots are instable.
+# PR kern/55279, and I've also seen deadlocks on 9.0_STABLE
+.if ${OPSYS} != "NetBSD" 
 PKG_SUGGESTED_OPTIONS+=	amanda-dump-snap
+.endif
+
+.if (${OPSYS} == "NetBSD" || \
+     ${OPSYS} == "FreeBSD" || \
+     ${OPSYS} == "DragonFly" || \
+     ${OPSYS} == "OpenBSD")
+PKG_SUGGESTED_OPTIONS+=	amanda-bsdtar
+.endif
 
 PKG_OPTIONS_LEGACY_VARS+=	AMANDA_FQDN:amanda-fqdn
 PKG_OPTIONS_LEGACY_VARS+=	AMANDA_SSH:amanda-ssh
@@ -21,12 +33,18 @@ CONFIGURE_ARGS+=	--with-ipv6
 CONFIGURE_ARGS+=	--without-ipv6
 .endif
 
+.if !empty(PKG_OPTIONS:Mamanda-bsdtar)
+CONFIGURE_ARGS+=	--with-bsdtar=/usr/bin/tar
+.else
+CONFIGURE_ARGS+=	--without-bsdtar
+.endif
+
 .if !empty(PKG_OPTIONS:Mamanda-fqdn)
-CONFIGURE_ARGS+=        --with-fqdn
+CONFIGURE_ARGS+=	--with-fqdn
 .endif
 
 .if !empty(PKG_OPTIONS:Mamanda-ssh)
-CONFIGURE_ARGS+=        --with-ssh-security
+CONFIGURE_ARGS+=	--with-ssh-security
 
 .  if !exists(/usr/bin/ssh)
 DEPENDS+=		openssh-[0-9]*:../../security/openssh

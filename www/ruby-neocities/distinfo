@@ -1,0 +1,6 @@
+$NetBSD: distinfo,v 1.2 2026/07/23 15:15:18 ryoon Exp $
+
+BLAKE2s (neocities-0.2.1.gem) = 37f135ca8083940e5b8c46957779d61d47d4a28cffd603ffdc1ee7fedaa14d52
+SHA512 (neocities-0.2.1.gem) = c4d2fc6352c3c0c3fc0afc802148acda9400d50d49f900207802c6b7a9f1d0742929a07cbdfd21a03379f0e04ae30039d7f63f3f55148ed13f517980ecd3856f
+Size (neocities-0.2.1.gem) = 15872 bytes
+SHA1 (patch-lib_neocities_client.rb) = 8472e83777703cb66067a54e631039ac0e34864a

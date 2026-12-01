@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2025/10/20 12:28:19 adam Exp $
+
+BLAKE2s (rjsmin-1.2.5.tar.gz) = 6888c096d27982a429df2e28782d5a984ebf318e66698a065d9b00b2bbc1ba6a
+SHA512 (rjsmin-1.2.5.tar.gz) = cea2ae824d97275a7d5640595eed286c5dc9dc66fa4776ceb7a492c422134fccac294faf01f07ae4268153f82d2a098b9b9d70807620237506e90826991a018f
+Size (rjsmin-1.2.5.tar.gz) = 427399 bytes

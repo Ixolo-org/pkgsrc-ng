@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2025/12/21 12:17:43 markd Exp $
+
+BLAKE2s (kdiagram-3.0.1.tar.xz) = 1f24f89964d253bb333c0a8e185fbe6d80bb85d0f4f85859db4c653492c8c322
+SHA512 (kdiagram-3.0.1.tar.xz) = 767c5ba0a4dfcc8b5a5bbf1c65b30bb391537024618b29ea5d5d09da04f85e2665cad60a7477e1cebeed0606e17c992cba0af7a89c76699063bb47e741ea8e20
+Size (kdiagram-3.0.1.tar.xz) = 693440 bytes

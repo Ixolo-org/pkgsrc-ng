@@ -1,4 +1,4 @@
-@comment $NetBSD: PLIST,v 1.1 2016/05/26 09:17:14 markd Exp $
+@comment $NetBSD: PLIST,v 1.10 2023/07/29 02:27:39 markd Exp $
 bin/solid-hardware5
 include/KF5/Solid/Solid/Battery
 include/KF5/Solid/Solid/Block
@@ -35,7 +35,7 @@ include/KF5/Solid/solid/solidnamespace.h
 include/KF5/Solid/solid/storageaccess.h
 include/KF5/Solid/solid/storagedrive.h
 include/KF5/Solid/solid/storagevolume.h
-include/KF5/solid_version.h
+include/KF5/Solid/solid_version.h
 lib/cmake/KF5Solid/KF5SolidConfig.cmake
 lib/cmake/KF5Solid/KF5SolidConfigVersion.cmake
 lib/cmake/KF5Solid/KF5SolidTargets-noconfig.cmake
@@ -47,7 +47,7 @@ qt5/mkspecs/modules/qt_Solid.pri
 qt5/qml/org/kde/solid/libsolidextensionplugin.so
 qt5/qml/org/kde/solid/qmldir
 share/locale/ar/LC_MESSAGES/solid5_qt.qm
-share/locale/ast/LC_MESSAGES/solid5_qt.qm
+share/locale/az/LC_MESSAGES/solid5_qt.qm
 share/locale/bg/LC_MESSAGES/solid5_qt.qm
 share/locale/bs/LC_MESSAGES/solid5_qt.qm
 share/locale/ca/LC_MESSAGES/solid5_qt.qm
@@ -70,9 +70,11 @@ share/locale/he/LC_MESSAGES/solid5_qt.qm
 share/locale/hr/LC_MESSAGES/solid5_qt.qm
 share/locale/hu/LC_MESSAGES/solid5_qt.qm
 share/locale/ia/LC_MESSAGES/solid5_qt.qm
+share/locale/id/LC_MESSAGES/solid5_qt.qm
 share/locale/is/LC_MESSAGES/solid5_qt.qm
 share/locale/it/LC_MESSAGES/solid5_qt.qm
 share/locale/ja/LC_MESSAGES/solid5_qt.qm
+share/locale/ka/LC_MESSAGES/solid5_qt.qm
 share/locale/kk/LC_MESSAGES/solid5_qt.qm
 share/locale/km/LC_MESSAGES/solid5_qt.qm
 share/locale/ko/LC_MESSAGES/solid5_qt.qm
@@ -100,9 +102,12 @@ share/locale/sr@ijekavianlatin/LC_MESSAGES/solid5_qt.qm
 share/locale/sr@latin/LC_MESSAGES/solid5_qt.qm
 share/locale/sv/LC_MESSAGES/solid5_qt.qm
 share/locale/ta/LC_MESSAGES/solid5_qt.qm
+share/locale/tg/LC_MESSAGES/solid5_qt.qm
 share/locale/th/LC_MESSAGES/solid5_qt.qm
 share/locale/tr/LC_MESSAGES/solid5_qt.qm
 share/locale/ug/LC_MESSAGES/solid5_qt.qm
 share/locale/uk/LC_MESSAGES/solid5_qt.qm
 share/locale/zh_CN/LC_MESSAGES/solid5_qt.qm
 share/locale/zh_TW/LC_MESSAGES/solid5_qt.qm
+share/qlogging-categories5/solid.categories
+share/qlogging-categories5/solid.renamecategories

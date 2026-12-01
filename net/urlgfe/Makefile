@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.34 2016/08/03 10:23:18 adam Exp $
+# $NetBSD: Makefile,v 1.94 2026/09/02 19:04:04 wiz Exp $
 #
 
 DISTNAME=		urlgfe-1.0.1
-PKGREVISION=		29
+PKGREVISION=		86
 CATEGORIES=		net
 MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=urlget/}
 
 MAINTAINER=		ccatrian@eml.cc
-HOMEPAGE=		http://urlget.sourceforge.net/
+HOMEPAGE=		https://urlget.sourceforge.net/
 COMMENT=		Download manager for X
 
 USE_PKGLOCALEDIR=	yes

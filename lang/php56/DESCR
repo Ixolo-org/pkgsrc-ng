@@ -5,3 +5,7 @@ thrown in.  The language is designed to allow web developers to
 write dynamically generated pages quickly.
 
 This package provides PHP version 5.6.x.
+
+NOTE: This version reached End of Life on December 31 2018. Updating to
+a more recent version is strongly recommended. Please see
+https://www.php.net/supported-versions.php for additional details.

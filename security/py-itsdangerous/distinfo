@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2015/11/04 01:18:04 agc Exp $
+$NetBSD: distinfo,v 1.10 2024/04/19 04:40:49 adam Exp $
 
-SHA1 (itsdangerous-0.24.tar.gz) = 0a6ae9c20cd72e89d75314ebc7b0f390f93e6a0d
-RMD160 (itsdangerous-0.24.tar.gz) = 870c1cef9d39c74f2d376be07b50d0e11f343018
-SHA512 (itsdangerous-0.24.tar.gz) = 2863b6e5fda178db59bd214c6d24d04422c1021bb41bf11598aba1cbc43053aff3bb1e0539940b5769de04b68c03e8bd01d728dcbfc4bd0ba05867688574a297
-Size (itsdangerous-0.24.tar.gz) = 46541 bytes
+BLAKE2s (itsdangerous-2.2.0.tar.gz) = 531c46782681460518376d154bab1dccb4c55b18b1043616e6f43f5938cba05e
+SHA512 (itsdangerous-2.2.0.tar.gz) = ed046cc371ea9aa1f7cd3bd201f1b68910a2b008bd8434c425332cecec6539cf031df6e2223a1fdccd68c12ccf5486e80f178d5906911b19417f0ea244e367f8
+Size (itsdangerous-2.2.0.tar.gz) = 54410 bytes

@@ -1,14 +1,17 @@
-# $NetBSD: Makefile,v 1.9 2015/10/14 20:17:24 wiz Exp $
+# $NetBSD: Makefile,v 1.14 2020/01/26 05:26:24 rillig Exp $
 
-DISTNAME=	PDCurses-3.3
+DISTNAME=	PDCurses-3.4
 PKGNAME=	${DISTNAME:tl}
-PKGREVISION=	3
+PKGREVISION=	1
 CATEGORIES=	devel x11
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=pdcurses/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://pdcurses.sourceforge.net/
+HOMEPAGE=	https://pdcurses.sourceforge.io/
 COMMENT=	Public domain implementation of the X/Open curses standard
+#LICENSE=	See README, Legal Stuff part, starting with:
+#  The core package is in the public domain, but small portions of PDCurses
+#  are subject to copyright under various licenses
 
 GNU_CONFIGURE=		yes
 USE_LIBTOOL=		yes
@@ -31,9 +34,9 @@ CONFIGURE_ENV+=		PDCURSES_XAW=${PDCURSES_XAW:Q}
 
 REPLACE_SH=		x11/xcurses-config.in
 DOCDIR=			${PREFIX}/share/doc/${PKGBASE}
+INSTALLATION_DIRS+=	${DOCDIR}
 
 post-install:
-	${INSTALL_DATA_DIR} ${DESTDIR}${DOCDIR}
 	${INSTALL_DATA} ${WRKSRC}/doc/PDCurses.txt ${DESTDIR}${DOCDIR}
 
 .include "../../mk/xaw.buildlink3.mk"
@@ -44,7 +47,6 @@ post-install:
 .include "../../x11/libXext/buildlink3.mk"
 .include "../../x11/libXmu/buildlink3.mk"
 .include "../../x11/libXpm/buildlink3.mk"
-.include "../../x11/libXp/buildlink3.mk"
 .include "../../x11/libXt/buildlink3.mk"
 
 .include "../../mk/bsd.pkg.mk"

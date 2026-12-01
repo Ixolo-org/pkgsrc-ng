@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.12 2026/03/26 19:27:34 markd Exp $
+
+BLAKE2s (unicode-math.r78251.tar.xz) = b3f31f1060f34f35a52c9cad3a92e94b898b3cbced52b66a4ace2969a6920577
+SHA512 (unicode-math.r78251.tar.xz) = 93fe2940832b0b06aa193b1d1986a3cfa5b24f1d9cb8de6609b4e11236b95858c0dce05ef50021c94764e26fc9b4d02c032461fce45f070bcb5b3ce99f8f43b5
+Size (unicode-math.r78251.tar.xz) = 42260 bytes

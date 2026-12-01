@@ -1,12 +1,11 @@
-# $NetBSD: Makefile,v 1.23 2016/07/09 06:37:56 wiz Exp $
+# $NetBSD: Makefile,v 1.34 2026/06/09 07:03:08 wiz Exp $
 
-DISTNAME=		convmv-2.0
-PKGREVISION=		2
+DISTNAME=		convmv-2.06
 CATEGORIES=		converters
-MASTER_SITES=		http://www.j3e.de/linux/convmv/
+MASTER_SITES=		https://www.j3e.de/linux/convmv/
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://j3e.de/linux/convmv/
+HOMEPAGE=		https://j3e.de/linux/convmv/
 COMMENT=		Converts filenames from one encoding to another
 LICENSE=		gnu-gpl-v2
 
@@ -22,9 +21,8 @@ MAKE_FLAGS+=		INSTALL_SCRIPT_DIR=${INSTALL_SCRIPT_DIR:Q}
 MAKE_FLAGS+=		INSTALL_MAN=${INSTALL_MAN:Q}
 MAKE_FLAGS+=		INSTALL_SCRIPT=${INSTALL_SCRIPT:Q}
 
-REPLACE_PERL+=		${WRKSRC}/convmv
+REPLACE_PERL+=		convmv
 REPLACE_PERL+=		suite/parsable_tester.pl
-REPLACE_SH+=		suite/dotests.sh
 
 CHECK_PORTABILITY_SKIP=	suite/test-nfd/*
 
@@ -32,7 +30,7 @@ TEST_TARGET=		test
 
 .include "../../mk/bsd.prefs.mk"
 
-.if empty(OPSYS:MDarwin)
+.if ${OPSYS} != Darwin
 post-extract:
 	# use option p to get the right permissions for symlinks
 	cd ${WRKSRC} && pax -p p -rf testsuite.tar

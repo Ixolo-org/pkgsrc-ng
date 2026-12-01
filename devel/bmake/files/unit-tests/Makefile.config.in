@@ -1,0 +1,7 @@
+# $Id: Makefile.config.in,v 1.4 2024/09/17 11:52:29 jperkin Exp $
+
+srcdir= @srcdir@
+EGREP= @egrep@
+TOOL_DIFF?= @diff@
+DIFF_FLAGS?= @diff_u@
+UTC_1= @UTC_1@

@@ -1,19 +1,21 @@
-# $NetBSD: Makefile,v 1.2 2016/08/03 10:23:09 adam Exp $
+# $NetBSD: Makefile,v 1.48 2026/09/02 19:03:34 wiz Exp $
 
-PKGREVISION= 1
+PKGREVISION= 14
 .include "../../meta-pkgs/mate/Makefile.common"
 
-DISTNAME=	mate-utils-${MATE_VERSION}
+DISTNAME=	mate-utils-${VERSION:R}.1
 CATEGORIES=	misc
 
-COMMENT=	Utiltiles for MATE Desktop
+COMMENT=	Utilities for MATE Desktop
 
-TOOL_DEPENDS+=	itstool-[0-9]*:../../textproc/itstool
+USE_LANGUAGES=	c c++
+
 TOOL_DEPENDS+=	libxml2-[0-9]*:../../textproc/libxml2 # for xmllint
 
 PKGCONFIG_OVERRIDE+=	mate-dictionary/libgdict/mate-dict.pc.in
 
 CONFIGURE_ARGS+=	--with-grep=${GREP:Q}
+CONFIGURE_ARGS+=	--disable-disk-image-mounter
 
 .include "options.mk"
 
@@ -26,8 +28,5 @@ CONFIGURE_ARGS+=	--with-grep=${GREP:Q}
 .include "../../devel/zlib/buildlink3.mk"
 .include "../../graphics/hicolor-icon-theme/buildlink3.mk"
 .include "../../sysutils/libgtop/buildlink3.mk"
-.include "../../x11/gtk2/buildlink3.mk"
-.include "../../x11/libX11/buildlink3.mk"
-.include "../../x11/libXext/buildlink3.mk"
 .include "../../x11/libSM/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

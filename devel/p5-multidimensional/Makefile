@@ -1,23 +1,22 @@
-# $NetBSD: Makefile,v 1.5 2016/07/15 07:51:30 wen Exp $
+# $NetBSD: Makefile,v 1.19 2026/07/16 19:03:47 wiz Exp $
 
-DISTNAME=	multidimensional-0.012
+DISTNAME=	multidimensional-0.014
 PKGNAME=	p5-${DISTNAME}
+PKGREVISION=	9
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/I/IL/ILMARI/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/multidimensional/
+HOMEPAGE=	https://metacpan.org/release/multidimensional
 COMMENT=	Perl 5 module to disable multidmensional array emulation
 LICENSE=	${PERL5_LICENSE}
 
-BUILDLINK_API_DEPENDS.p5-B-Hooks-OP-Check+=     p5-B-Hooks-OP-Check>=0.19
-DEPENDS+=	p5-ExtUtils-Depends-[0-9]*:../../devel/p5-ExtUtils-Depends
-DEPENDS+=	p5-Lexical-SealRequireHints>=0.005:../../devel/p5-Lexical-SealRequireHints
-# CPAN::Meta 2.112580 is in core since 5.15.1 - so current lang/perl5 satisfies
+TOOL_DEPENDS+=	p5-ExtUtils-Depends-[0-9]*:../../devel/p5-ExtUtils-Depends
 
 USE_LANGUAGES=		c
 PERL5_PACKLIST=		auto/multidimensional/.packlist
 
+BUILDLINK_API_DEPENDS.p5-B-Hooks-OP-Check+=     p5-B-Hooks-OP-Check>=0.22
 .include "../../devel/p5-B-Hooks-OP-Check/buildlink3.mk"
 .include "../../lang/perl5/module.mk"
 .include "../../mk/bsd.pkg.mk"

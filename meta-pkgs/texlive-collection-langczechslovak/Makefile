@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.8 2016/06/16 04:03:14 markd Exp $
+# $NetBSD: Makefile,v 1.18 2026/04/04 05:34:18 markd Exp $
 
 DISTNAME=	collection-langczechslovak
-PKGNAME=	texlive-${DISTNAME}-2016
+PKGNAME=	texlive-${DISTNAME}-2026
 CATEGORIES=	meta-pkgs
 MASTER_SITES=	# empty
-TEXLIVE_REV=	32550
+TEXLIVE_REV=	54074
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.tug.org/texlive/
+HOMEPAGE=	https://www.tug.org/texlive/
 COMMENT=	Czech/Slovak TeX packages
 
 DEPENDS+=	texlive-collection-basic-[0-9]*:../../meta-pkgs/texlive-collection-basic

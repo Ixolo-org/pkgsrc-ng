@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.1 2016/08/21 22:29:49 markd Exp $
+# $NetBSD: buildlink3.mk,v 1.56 2026/09/02 19:04:59 wiz Exp $
 
 BUILDLINK_TREE+=	kjsembed
 
@@ -6,7 +6,8 @@ BUILDLINK_TREE+=	kjsembed
 KJSEMBED_BUILDLINK3_MK:=
 
 BUILDLINK_API_DEPENDS.kjsembed+=	kjsembed>=5.21.0
-BUILDLINK_PKGSRCDIR.kjsembed?=	../../www/kjsembed
+BUILDLINK_ABI_DEPENDS.kjsembed?=	kjsembed>=5.116.0nb10
+BUILDLINK_PKGSRCDIR.kjsembed?=		../../www/kjsembed
 
 .include "../../devel/ki18n/buildlink3.mk"
 .include "../../www/kjs/buildlink3.mk"

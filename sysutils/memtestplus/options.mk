@@ -1,4 +1,4 @@
-# $NetBSD: options.mk,v 1.6 2014/06/04 16:07:34 gdt Exp $
+# $NetBSD: options.mk,v 1.9 2023/06/06 12:42:21 riastradh Exp $
 
 PKG_OPTIONS_VAR=	PKG_OPTIONS.memtestplus
 PKG_SUPPORTED_OPTIONS=	iso serialconsole
@@ -9,14 +9,14 @@ PKG_SUGGESTED_OPTIONS=	iso
 PLIST_VARS+=		iso
 .if !empty(PKG_OPTIONS:Miso)
 BUILD_TARGET=		iso
-BUILD_DEPENDS+=		{cdrtools,cdrtools-ossdvd}>=2.01:../../sysutils/cdrtools
+TOOL_DEPENDS+=		{cdrtools,cdrtools-ossdvd}>=2.01:../../sysutils/cdrtools
 PLIST.iso=		yes
 .endif
 
 .if !empty(PKG_OPTIONS:Mserialconsole)
-SUBST_CLASSES+=		serialopt
-SUBST_STAGE.serialopt=	post-patch
+SUBST_CLASSES+=			serialopt
+SUBST_STAGE.serialopt=		pre-configure
 SUBST_MESSAGE.serialopt=	Setting serial console option
-SUBST_FILES.serialopt=	config.h
-SUBST_SED.serialopt=	-e '/define.*SERIAL_CONSOLE_DEFAULT/s/0/1/'
+SUBST_FILES.serialopt=		config.h
+SUBST_SED.serialopt=		-e '/define.*SERIAL_CONSOLE_DEFAULT/s/0/1/'
 .endif

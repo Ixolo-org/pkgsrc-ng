@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2025/01/02 12:55:27 mef Exp $
+
+BLAKE2s (R/htmlTable_2.4.3.tar.gz) = 9b95d6bfda3ba40731c900cb9f744e330a6f86bc01ea351aaf7de2c3c2cb94f2
+SHA512 (R/htmlTable_2.4.3.tar.gz) = 3174b14db267b0f3a1f17cd2de4139a2250c1d862b83ed522b8c1838bdb20c399194f6f2c52bec70ff230ca865fde0c23453f7d3a4a884903c116a27ddbf5a5b
+Size (R/htmlTable_2.4.3.tar.gz) = 432827 bytes

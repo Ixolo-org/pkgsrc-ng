@@ -1,29 +1,23 @@
-# $NetBSD: Makefile,v 1.44 2016/08/03 10:22:25 adam Exp $
+# $NetBSD: Makefile,v 1.95 2026/09/02 19:05:35 wiz Exp $
 
-PKGREVISION= 2
+PKGREVISION= 7
 .include "../../meta-pkgs/xfce4/Makefile.common"
 
-VERSION=	0.10.7
-DISTNAME=	exo-${VERSION}
-PKGNAME=	xfce4-exo-${VERSION}
+VERSION=	4.20.0
+DISTNAME=	exo-4.20.0
+PKGNAME=	xfce4-${DISTNAME}
 CATEGORIES=	x11
-MASTER_SITES=	http://archive.xfce.org/src/xfce/exo/0.10/
+MASTER_SITES=	https://archive.xfce.org/src/xfce/exo/${PKGVERSION_NOREV:R}/
 
-HOMEPAGE=	http://docs.xfce.org/xfce/exo/start
+HOMEPAGE=	https://docs.xfce.org/xfce/exo/start
 COMMENT=	Xfce extension library
 
-USE_TOOLS+=		perl:run
-REPLACE_PERL=		exo-helper/helpers/exo-compose-mail-1
+USE_TOOLS+=	perl:run
+REPLACE_PERL=	exo-helper/helpers/exo-compose-mail
 
 DEPENDS+=	p5-URI>=0:../../www/p5-URI
 
 PKGCONFIG_OVERRIDE+=	exo/exo-1.pc.in
-
-PKG_SYSCONFSUBDIR=	xdg/xfce4
-EGDIR=			${XFCE4_EGBASE}
-
-CONF_FILES=		${EGDIR}/helpers.rc ${PKG_SYSCONFDIR}/helpers.rc
-OWN_DIRS+=		${EGDIR}
 
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
 .include "../../x11/libxfce4ui/buildlink3.mk"

@@ -1,0 +1,25 @@
+@comment $NetBSD: PLIST,v 1.9 2025/04/12 11:59:00 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/lz4/__init__.py
+${PYSITELIB}/lz4/__init__.pyc
+${PYSITELIB}/lz4/__init__.pyo
+${PYSITELIB}/lz4/_version.so
+${PYSITELIB}/lz4/block/__init__.py
+${PYSITELIB}/lz4/block/__init__.pyc
+${PYSITELIB}/lz4/block/__init__.pyo
+${PYSITELIB}/lz4/block/_block.so
+${PYSITELIB}/lz4/frame/__init__.py
+${PYSITELIB}/lz4/frame/__init__.pyc
+${PYSITELIB}/lz4/frame/__init__.pyo
+${PYSITELIB}/lz4/frame/_frame.so
+${PYSITELIB}/lz4/stream/__init__.py
+${PYSITELIB}/lz4/stream/__init__.pyc
+${PYSITELIB}/lz4/stream/__init__.pyo
+${PYSITELIB}/lz4/stream/_stream.so
+${PYSITELIB}/lz4/version.py
+${PYSITELIB}/lz4/version.pyc
+${PYSITELIB}/lz4/version.pyo

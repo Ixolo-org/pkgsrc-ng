@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2024/02/17 00:50:43 markd Exp $
+
+BLAKE2s (ragged2e.r67441.tar.xz) = dd2e587a535d956443337ff7a9ed5263e99b78f81732011ba33bddcbfa102ec4
+SHA512 (ragged2e.r67441.tar.xz) = 363d952daecbd0c4d57e7d2aa5bd28e32bd04efd1b26f5ab65c4874fc65948fb4258eb430560bb8d294406cf314778047b0027a45c21cf99f77119519878e368
+Size (ragged2e.r67441.tar.xz) = 3048 bytes

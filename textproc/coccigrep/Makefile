@@ -1,25 +1,27 @@
-# $NetBSD: Makefile,v 1.12 2016/07/09 13:04:09 wiz Exp $
+# $NetBSD: Makefile,v 1.23 2025/04/25 10:58:24 wiz Exp $
 
-DISTNAME=	coccigrep-1.13
+DISTNAME=	coccigrep-1.20
+PKGREVISION=	2
 CATEGORIES=	textproc
-MASTER_SITES=	http://home.regit.org/wp-content/uploads/2011/08/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=regit/}
+GITHUB_TAG=	v${PKGVERSION_NOREV}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://home.regit.org/software/coccigrep/
+HOMEPAGE=	https://home.regit.org/software/coccigrep/
 COMMENT=	Semantic grep for the C language
 LICENSE=	gnu-gpl-v3
 
-DEPENDS=	coccinelle-[0-9]*:../../devel/coccinelle
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+DEPENDS+=	${PYPKGPREFIX}-pygments-[0-9]*:../../textproc/py-pygments
+DEPENDS+=	coccinelle-[0-9]*:../../devel/coccinelle
 
 USE_LANGUAGES=	# none
 
 INSTALLATION_DIRS=	${PKGMANDIR}/man1
 
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # not yet ported as of 1.12
-
 post-install:
 	${INSTALL_DATA} ${WRKSRC}/coccigrep.1 \
 		${DESTDIR}${PREFIX}/${PKGMANDIR}/man1
 
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

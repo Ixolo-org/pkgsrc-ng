@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.38 2016/07/09 06:38:20 wiz Exp $
+# $NetBSD: Makefile,v 1.96 2026/08/24 08:42:20 adam Exp $
 
 DISTNAME=	enblend-enfuse-4.2
-PKGREVISION=	1
+PKGREVISION=	54
 CATEGORIES=	graphics
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=enblend/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://enblend.sourceforge.net/
+HOMEPAGE=	https://enblend.sourceforge.net/
 COMMENT=	Combines overlapping images without seams, with good exposure
 LICENSE=	gnu-gpl-v2
 
@@ -15,14 +15,14 @@ USE_LIBTOOL=		yes
 USE_TOOLS+=		gmake perl:build pkg-config
 GNU_CONFIGURE=		yes
 CONFIGURE_ENV+=		GNUPLOT=false
+CFLAGS+=		-DCMS_NO_REGISTER_KEYWORD
 
-BUILD_DEPENDS+=		help2man-[0-9]*:../../converters/help2man
+TOOL_DEPENDS+=		help2man-[0-9]*:../../converters/help2man
 
 .include "../../mk/bsd.prefs.mk"
 
 .if ${OPSYS} != "Darwin"
-CONFIGURE_ARGS+=	--with-x
-.include "../../graphics/glut/buildlink3.mk"
+.include "../../graphics/freeglut/buildlink3.mk"
 .endif
 
 .include "../../devel/boost-headers/buildlink3.mk"

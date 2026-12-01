@@ -1,0 +1,7 @@
+$NetBSD: distinfo,v 1.7 2024/03/26 20:45:56 nikita Exp $
+
+BLAKE2s (gnunet-0.21.1.tar.gz) = 123559ae8bc5f141b6316d244240821622128100a9c574d66b4a4dd4436edb0d
+SHA512 (gnunet-0.21.1.tar.gz) = 20e9dc7e0c37e83628142e5b45c9452604f60a7dddf0964822cee9a6acd0acf24be99649fdf5b866fd0ec76b8be0e04dfa11e6ac5140cc23353cc084358d6dff
+Size (gnunet-0.21.1.tar.gz) = 8225355 bytes
+SHA1 (patch-src_include_gnunet_common.h) = 44a0f31cd3d7fa4df5491cf9cf2efa31e695cdb9
+SHA1 (patch-src_setu_gnunet-service-setu.c) = daadb11c5b91bd6be13861aae0ab26e7f1fb879b

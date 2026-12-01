@@ -1,22 +1,29 @@
-# $NetBSD: Makefile,v 1.32 2016/07/09 06:37:50 wiz Exp $
+# $NetBSD: Makefile,v 1.45 2025/05/16 20:14:36 zafer Exp $
 #
 
-DISTNAME=	bonnie++-1.03e
-PKGREVISION=	6
+DISTNAME=	bonnie++-1.98
+PKGREVISION=	2
 CATEGORIES=	benchmarks
-MASTER_SITES=	http://www.coker.com.au/bonnie++/
+MASTER_SITES=	https://www.coker.com.au/bonnie++/
 EXTRACT_SUFX=	.tgz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.coker.com.au/bonnie++/
+HOMEPAGE=	https://www.coker.com.au/bonnie++/
 COMMENT=	Enhanced performance Test of Filesystem I/O
 
 USE_LANGUAGES=		c c++
 GNU_CONFIGURE=		YES
 USE_TOOLS+=		gmake perl:run tee
-REPLACE_PERL+=		bon_csv2txt.in bon_csv2html.in
+REPLACE_PERL+=		bon_csv2txt.in
 
 INSTALLATION_DIRS=	bin share/doc/bonnie++ ${PKGMANDIR}/man1 ${PKGMANDIR}/man8
+
+CFLAGS.NetBSD+=		-D_LARGEFILE64_SOURCE=1
+
+SUBST_CLASSES+=		paths
+SUBST_STAGE.paths=	pre-configure
+SUBST_FILES.paths=	bonnie++.8
+SUBST_SED.paths=	-e 's,/usr/share/doc/,${PREFIX}/share/doc/,'
 
 # todo: patch bonnie++.8 to point to correct path to readme.html
 post-install:

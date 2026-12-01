@@ -1,22 +1,25 @@
-# $NetBSD: Makefile,v 1.38 2016/08/03 10:23:40 adam Exp $
+# $NetBSD: Makefile,v 1.97 2026/09/02 19:05:36 wiz Exp $
 
 PKGREVISION= 2
 .include "../../meta-pkgs/xfce4/Makefile.common"
 
-DISTNAME=	xfce4-terminal-0.6.3
+DISTNAME=	xfce4-terminal-1.2.0
 CATEGORIES=	x11
-MASTER_SITES=	http://archive.xfce.org/src/apps/xfce4-terminal/0.6/
+MASTER_SITES=	https://archive.xfce.org/src/apps/xfce4-terminal/1.2/
+EXTRACT_SUFX=	.tar.xz
 
-HOMEPAGE=	http://docs.xfce.org/apps/terminal/start
+HOMEPAGE=	https://docs.xfce.org/apps/terminal/start
 COMMENT=	Xfce terminal emulator
 
-MAKE_JOBS_SAFE=	no
-
+.include "../../devel/gettext-tools/msgfmt-desktop.mk"
+.include "../../devel/meson/build.mk"
+.include "../../devel/pcre2/buildlink3.mk"
+.include "../../graphics/hicolor-icon-theme/buildlink3.mk"
 .include "../../sysutils/dbus-glib/buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
+.include "../../textproc/gtk-doc/buildlink3.mk"
 .include "../../x11/startup-notification/buildlink3.mk"
-.include "../../x11/vte/buildlink3.mk"
+.include "../../x11/vte3/buildlink3.mk"
 .include "../../x11/libxfce4ui/buildlink3.mk"
-.include "../../x11/xfce4-exo/buildlink3.mk"
 .include "../../mk/pthread.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2016/08/21 21:17:57 markd Exp $
+$NetBSD: distinfo,v 1.18 2024/06/07 23:55:43 markd Exp $
 
-SHA1 (kidletime-5.25.0.tar.xz) = a72ea0d7e138c6f5aef93dc571a6d562917d44b0
-RMD160 (kidletime-5.25.0.tar.xz) = 714c5903f2bc444be62ed813d03e61c143cc1829
-SHA512 (kidletime-5.25.0.tar.xz) = a8cc51e4ff09deaea357f285bf2b2f9260ff2f259b0a1ad3e75e8ee6b823953ebc4dacb3e57988f17025df3a5b4921282cd31ebd0c258509addaf222c63096c7
-Size (kidletime-5.25.0.tar.xz) = 26384 bytes
+BLAKE2s (kidletime-5.116.0.tar.xz) = 38bbb038537810d2788e66d2a7b72e27059eb2344dc5cc05f7265d16e3e5e1b5
+SHA512 (kidletime-5.116.0.tar.xz) = a8172a069266e523cc07f37ce1f4c5f65a421c99eb314e26f68cc32630b8f0da783beee9d2ffe2740113d60ae9b4c280ca9de8bb89bd5db8e56c9b31172ec408
+Size (kidletime-5.116.0.tar.xz) = 30928 bytes

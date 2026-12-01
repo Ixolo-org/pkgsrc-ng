@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.9 2016/09/01 16:22:02 wiz Exp $
+$NetBSD: distinfo,v 1.17 2021/10/26 11:22:18 nia Exp $
 
-SHA1 (yaml-0.1.7.tar.gz) = 3590cbf092ef4c71bc0a9b404c00a626b1e04dee
-RMD160 (yaml-0.1.7.tar.gz) = e41df050417f2640f7ba0ee905c0b4cc3eb603f3
-SHA512 (yaml-0.1.7.tar.gz) = 1ee5007dd10db137b5ee80f8117f07390ec04af98d087a5f5475dd2b38d87c699b79ab1676e6c7bfa263323fcdf8edd69fada2b0b7f9c57bef4e46cd65f1e975
-Size (yaml-0.1.7.tar.gz) = 527518 bytes
+BLAKE2s (yaml-0.2.5.tar.gz) = ee6ad2ac2b9cd95657844f7131e6cf9b35031e29715c8cb2ddcd326f607cca3d
+SHA512 (yaml-0.2.5.tar.gz) = dadd7d8e0d88b5ebab005e5d521d56d541580198aa497370966b98c904586e642a1cd4f3881094eb57624f218d50db77417bbfd0ffdce50340f011e35e8c4c02
+Size (yaml-0.2.5.tar.gz) = 609454 bytes

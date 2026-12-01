@@ -1,25 +1,29 @@
-# $NetBSD: Makefile,v 1.163 2016/09/07 21:13:44 szptvlfn Exp $
+# $NetBSD: Makefile,v 1.200 2026/09/02 19:03:20 wiz Exp $
 
-DISTNAME=	sylpheed-3.5.1
+DISTNAME=	sylpheed-3.7.0
+PKGREVISION=	25
 CATEGORIES=	mail news x11
-MASTER_SITES=	http://sylpheed.sraoss.jp/sylpheed/v3.5/
+MASTER_SITES=	http://sylpheed.sraoss.jp/sylpheed/v3.7/
 EXTRACT_SUFX=	.tar.bz2
 
-MAINTAINER=	ahoka@NetBSD.org
-HOMEPAGE=	http://sylpheed.sraoss.jp/en/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://sylpheed.sraoss.jp/en/
 COMMENT=	Gtk based e-mail and netnews client
 LICENSE=	gnu-gpl-v2 AND gnu-lgpl-v2.1
 
 CONFLICTS=		sylpheed-claws-[0-9]*
+CHECK_PORTABILITY_SKIP+=sylpheed.spec.in
 
 USE_PKGLOCALEDIR=	yes
 USE_LIBTOOL=		yes
 USE_TOOLS+=		gmake msgfmt pkg-config
 
 GNU_CONFIGURE=		yes
-CONFIGURE_ARGS+=	--enable-nls
 CONFIGURE_ARGS+=	--enable-ssl
 CONFIGURE_ARGS+=	--enable-compface
+
+# For GCC>=15 (mainwindow.c GtkItemFactoryEntry callbacks)
+CFLAGS+=		-Wno-error=incompatible-pointer-types
 
 PKG_SYSCONFSUBDIR=	sylpheed
 CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR:Q}

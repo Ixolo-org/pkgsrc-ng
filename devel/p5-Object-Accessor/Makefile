@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.3 2016/06/08 19:23:20 wiz Exp $
+# $NetBSD: Makefile,v 1.14 2026/07/16 19:03:02 wiz Exp $
 #
 
 DISTNAME=	Object-Accessor-0.48
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	2
+PKGREVISION=	12
 CATEGORIES=	devel
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Object/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/~bingos/Object-Accessor/
+HOMEPAGE=	https://metacpan.org/release/Object-Accessor
 COMMENT=	Module that allows per Object accessors (as opposed to per Class ..)
 LICENSE=	${PERL5_LICENSE}
 

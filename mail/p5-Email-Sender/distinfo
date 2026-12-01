@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.15 2016/05/15 11:53:20 wen Exp $
+$NetBSD: distinfo,v 1.23.22.1 2026/10/20 23:39:40 maya Exp $
 
-SHA1 (Email-Sender-1.300028.tar.gz) = 1f89788c9148e8d28d578dcc319c2594a66ff85e
-RMD160 (Email-Sender-1.300028.tar.gz) = 31d11afce61df9ae8ecbc0dc5cccfa280b6ea8a7
-SHA512 (Email-Sender-1.300028.tar.gz) = 358b36540736ed163bdc0b806cd124c1bf0bac56ad06f88b8701f0d4e7957f53b2e0b6567faa4e55af2c1f52ffe4dac48b24bbf3e2d77e92fcbfcd92da1cfad5
-Size (Email-Sender-1.300028.tar.gz) = 50900 bytes
+BLAKE2s (Email-Sender-2.603.tar.gz) = e24bdb24b4efce417ec838e0e95c5ae1eaf75df814cfb90647790253739a8d0d
+SHA512 (Email-Sender-2.603.tar.gz) = 0bcf93126dea4d43dac9ec43421d55fb9f01405321327f819421f4976d638a2c94c73c40690d580a87cd931cb9aaaaceb3023ed09f6b961d1d3127703c942664
+Size (Email-Sender-2.603.tar.gz) = 56937 bytes

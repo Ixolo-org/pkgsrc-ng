@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.2 2013/06/09 22:59:13 rodent Exp $
+# $NetBSD: Makefile,v 1.6 2025/11/17 11:01:31 wiz Exp $
 #
 
 DISTNAME=	ispell-ku-0.20
 CATEGORIES=	textproc
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=myspellkurdish/}
 
-MAINTAINER=	rodent@NetBSD.org
-HOMEPAGE=	http://myspellkurdish.sourceforge.net/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://myspellkurdish.sourceforge.net/
 COMMENT=	Kurdish dictionary for interactive spelling checker
 LICENSE=	gnu-gpl-v2
 

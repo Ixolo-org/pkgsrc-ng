@@ -1,15 +1,16 @@
-# $NetBSD: Makefile,v 1.12 2015/12/13 16:42:30 taca Exp $
+# $NetBSD: Makefile,v 1.19 2024/11/06 16:14:53 taca Exp $
 
-DISTNAME=	mail-2.6.3
-PKGREVISION=	1
+DISTNAME=	mail-2.8.1
 CATEGORIES=	mail
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://github.com/mikel/mail
+HOMEPAGE=	https://github.com/mikel/mail
 COMMENT=	Mail provides a nice Ruby DSL for making, sending and reading emails
 LICENSE=	mit
 
-DEPENDS+=	${RUBY_PKGPREFIX}-mime-types2>=1.16<3:../../mail/ruby-mime-types2
+DEPENDS+=	${RUBY_PKGPREFIX}-mini_mime>=0.1.1:../../mail/ruby-mini_mime
+
+USE_LANGUAGES=	# none
 
 .include "../../lang/ruby/gem.mk"
 .include "../../mk/bsd.pkg.mk"

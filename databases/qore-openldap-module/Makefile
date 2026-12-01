@@ -1,9 +1,10 @@
-# $NetBSD: Makefile,v 1.4 2016/08/07 11:44:42 nros Exp $
+# $NetBSD: Makefile,v 1.19 2025/08/20 11:34:49 wiz Exp $
 
-DISTNAME=	qore-openldap-module-1.1
+DISTNAME=	qore-openldap-module-1.2.3
+PKGREVISION=	6
 CATEGORIES=	databases
-MASTER_SITES=   ${MASTER_SITE_GITHUB:=qorelanguage/}
-EXTRACT_SUFX=   .tar.bz2
+MASTER_SITES=	${MASTER_SITE_GITHUB:=qorelanguage/}
+EXTRACT_SUFX=	.tar.bz2
 GITHUB_PROJECT=	module-openldap
 GITHUB_RELEASE=	v${PKGVERSION_NOREV}
 
@@ -12,25 +13,16 @@ COMMENT=	Openldap module for Qore
 HOMEPAGE=	http://www.qore.org/
 LICENSE=	gnu-lgpl-v2.1
 
-GNU_CONFIGURE=	yes
-USE_LIBTOOL=	yes
-USE_LANGUAGES=	c c++
+USE_LANGUAGES=	c c++11
 USE_TOOLS+=	gmake pax
 PTHREAD_OPTS+=	native
 
-CONFIGURE_ARGS+=--with-libsuffix=""
+CMAKE_USE_GNU_INSTALL_DIRS=	no
 
-#install docs
-INSTALLATION_DIRS+=share/doc/${PKGBASE}
-post-install:
-	cd ${WRKSRC}/docs/openldap && ${PAX} -wr * \
-		${DESTDIR}${PREFIX}/share/doc/${PKGBASE}
-	${CHOWN} -R ${SHAREOWN}:${SHAREGRP} \
-		${DESTDIR}${PREFIX}/share/doc/${PKGBASE}
-
-.include "options.mk"
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_POLICY_VERSION_MINIMUM=3.5
 
 .include "../../databases/openldap-client/buildlink3.mk"
+.include "../../devel/cmake/build.mk"
 .include "../../mk/pthread.buildlink3.mk"
 .include "../../lang/qore/buildlink3.mk"
 .include "../../lang/qore/module.mk"

@@ -1,7 +1,6 @@
-$NetBSD: distinfo,v 1.3 2016/06/12 18:47:37 youri Exp $
+$NetBSD: distinfo,v 1.9 2022/09/28 22:03:08 gutteridge Exp $
 
-SHA1 (xfdashboard-0.6.0.tar.bz2) = 5c233a2057bb736c7e720b98f4bc3ffc80cfd07a
-RMD160 (xfdashboard-0.6.0.tar.bz2) = 99c1b5c9f06bb05d8904ce2fc4eb408baf2fbb0a
-SHA512 (xfdashboard-0.6.0.tar.bz2) = 6529d403d2170b9afb6debe0d1cdabfa1c40c547100b522f89e1103591691cd1199eb5248e84cfab5b5f75e9167b409bc000f156d93157366aa4b747d2ed8243
-Size (xfdashboard-0.6.0.tar.bz2) = 2401630 bytes
-SHA1 (patch-data_Makefile.in) = 61e75edc6286d4bfb978e8ecbacd28ce07dbb7fb
+BLAKE2s (xfdashboard-1.0.0.tar.bz2) = 47e0f2026d28ae50d1c052a227cc4b3864e160c40160bc6df76f09f1e84642b2
+SHA512 (xfdashboard-1.0.0.tar.bz2) = 7c7da3d544de4eabe9f31c2744d7b862ed71a7e7bcadd40b61d64ce7d480e627c86992979718110d65d1534f50fd87d8241f509b26e0603b93443b4cca873d1c
+Size (xfdashboard-1.0.0.tar.bz2) = 3423708 bytes
+SHA1 (patch-data_Makefile.in) = db8dc62953c4587a0515cd107d73ad0ddda9d8e4

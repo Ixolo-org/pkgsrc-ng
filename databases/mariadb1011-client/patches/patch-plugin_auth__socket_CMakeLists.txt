@@ -1,0 +1,37 @@
+$NetBSD: patch-plugin_auth__socket_CMakeLists.txt,v 1.2 2026/06/10 10:59:01 nia Exp $
+
+Add SO_PEERCRED definitions for NetBSD.
+https://github.com/MariaDB/server/pull/1884
+
+--- plugin/auth_socket/CMakeLists.txt.orig	2026-05-23 15:01:05.000000000 +0000
++++ plugin/auth_socket/CMakeLists.txt
+@@ -78,6 +78,21 @@ ELSE()
+   SET(ok 1)
+ ELSE()
+ 
++# NetBSD, is that you?
++CHECK_CXX_SOURCE_COMPILES(
++"#include <sys/un.h>
++#include <sys/socket.h>
++int main() {
++  struct unpcbid unp;
++  socklen_t unpl = sizeof(unp);
++  getsockopt(0, 0, LOCAL_PEEREID, &unp, &unpl);
++  }" HAVE_UNPCBID)
++
++IF (HAVE_UNPCBID)
++  ADD_DEFINITIONS(-DHAVE_UNPCBID)
++  SET(ok 1)
++ELSE()
++
+ # illumos, is that you?
+ CHECK_CXX_SOURCE_COMPILES(
+ "#include <ucred.h>
+@@ -120,6 +135,7 @@ ELSE()
+ # Who else? Anyone?
+ # C'mon, show your creativity, be different! ifdef's are fun, aren't they?
+ 
++ENDIF()
+ ENDIF()
+ ENDIF()
+ ENDIF()

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 03:29:15 agc Exp $
+$NetBSD: distinfo,v 1.6 2026/05/27 08:10:11 adam Exp $
 
-SHA1 (repoze.lru-0.6.tar.gz) = e7cfb2ca9e9dcbf237844f9e6233903a38ce6d09
-RMD160 (repoze.lru-0.6.tar.gz) = 9f226eb552395543a53d25afc6ec9e42682c9d90
-SHA512 (repoze.lru-0.6.tar.gz) = 32732286f41ac6ad55e65fa15907e44558e7fbf089d1565c9c413be7c4af158b7a8ef9fc6be68998f8a9b4cd836028b8e706ba508a328a7fa338e95364e968db
-Size (repoze.lru-0.6.tar.gz) = 19814 bytes
+BLAKE2s (repoze_lru-0.8.tar.gz) = e757095eb6f334e372e33fc3d8dc65f572611a6d9f8275064ebcf9e00741ca88
+SHA512 (repoze_lru-0.8.tar.gz) = 6c958af8dc885971d8a6f13cccf13d0f0fa5e2d0dd9eda82bb89c736d3ea47676bb29d4d9aa44e489bee622f56780b0fdffb24f26afe862c5d98442643d4b46c
+Size (repoze_lru-0.8.tar.gz) = 22169 bytes

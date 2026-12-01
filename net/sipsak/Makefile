@@ -1,29 +1,18 @@
-# $NetBSD: Makefile,v 1.13 2016/03/05 11:29:12 jperkin Exp $
+# $NetBSD: Makefile,v 1.20 2023/10/24 22:10:33 wiz Exp $
 
-DISTNAME=	sipsak-0.9.6-1
-PKGNAME=	${DISTNAME:S/-1//}
-PKGREVISION=	7
+DISTNAME=	sipsak-0.9.8.1
+MASTER_SITES=	https://github.com/nils-ohlmeier/sipsak/releases/download/${PKGVERSION_NOREV}/
+
+PKGREVISION=	1
 CATEGORIES=	net comms
-MASTER_SITES=	http://download.berlios.de/sipsak/
 
 MAINTAINER=	schwarz@NetBSD.org
-HOMEPAGE=	http://sipsak.org/
+HOMEPAGE=	https://sourceforge.net/projects/sipsak.berlios/
 COMMENT=	Sipsak is a command-line SIP testing utility
 LICENSE=	gnu-gpl-v2
 
-WRKSRC=		${WRKDIR}/${DISTNAME:S/-1//}
-
 GNU_CONFIGURE=	YES
 USE_TOOLS+=	gmake
-
-.include "../../mk/bsd.prefs.mk"
-
-.if ${PKGSRC_COMPILER} == "sunpro"
-SUBST_CLASSES+=	inline
-SUBST_STAGE.inline=	post-patch
-SUBST_FILES.inline=	header_f.h
-SUBST_SED.inline=	-e 's/inline //g'
-.endif
 
 INSTALLATION_DIRS=	bin ${PKGMANDIR}/man1
 

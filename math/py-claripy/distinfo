@@ -1,0 +1,6 @@
+$NetBSD: distinfo,v 1.14 2025/04/17 16:06:23 adam Exp $
+
+BLAKE2s (claripy-9.2.150.tar.gz) = 12add816ffad23738ca57924cb31e3394cb05de0f7b2fbd9dfc8cb41c095cc52
+SHA512 (claripy-9.2.150.tar.gz) = 9e9312df8f7e5ac27b76b6ac3c5eca5238a44e518e2f95c22081a3d667df7c25b08d9173f1039ca5ce6038f1948834b43a20c452e9cf6968673d867f49a3433d
+Size (claripy-9.2.150.tar.gz) = 147012 bytes
+SHA1 (patch-pyproject.toml) = 6e9b24130904bc94d656c3f40b130e1488ed360f

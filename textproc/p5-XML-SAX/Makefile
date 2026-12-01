@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.41 2016/06/08 19:24:45 wiz Exp $
+# $NetBSD: Makefile,v 1.54 2026/07/16 19:05:26 wiz Exp $
 
-DISTNAME=	XML-SAX-0.99
+DISTNAME=	XML-SAX-1.02
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	5
+PKGREVISION=	6
 CATEGORIES=	textproc perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=XML/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/XML-SAX/
+HOMEPAGE=	https://metacpan.org/release/XML-SAX
 COMMENT=	Perl interface to the SAX2 XML Parser
 LICENSE=	${PERL5_LICENSE}
 

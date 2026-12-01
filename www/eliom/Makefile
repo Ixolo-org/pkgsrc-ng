@@ -1,47 +1,49 @@
-# $NetBSD: Makefile,v 1.14 2016/09/18 07:16:19 dholland Exp $
-#
+# $NetBSD: Makefile,v 1.41 2026/03/01 12:38:41 gdt Exp $
 
-GITHUB_PROJECT=	eliom
-DISTNAME=	${GITHUB_PROJECT}-5.0.0
-PKGREVISION=	2
+DISTNAME=	${GITHUB_PROJECT}-10.0.0
+PKGREVISION=	3
 CATEGORIES=	www
 MASTER_SITES=	${MASTER_SITE_GITHUB:=ocsigen/}
+GITHUB_PROJECT=	eliom
 
-MAINTAINER=	jaapb@NetBSD.org
-HOMEPAGE=	http://ocsigen.org/download/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	http://ocsigen.org/eliom/
 COMMENT=	Dynamic webpage generation library
 LICENSE=	gnu-lgpl-v2.1
 
-USE_TOOLS+=	gmake
-USE_LANGUAGES=	c
+TOOL_DEPENDS+=	ocaml-opaline>=0:../../misc/ocaml-opaline
+DEPENDS+=	ocsigen>=5.0.0:../../www/ocsigen
+DEPENDS+=	ocsipersist>=1.0:../../databases/ocsipersist
 
-DEPENDS+=	ocaml-findlib-[0-9]*:../../devel/ocaml-findlib
-DEPENDS+=	js_of_ocaml>=2.2:../../devel/js_of_ocaml # with ocaml-tyxml option
-DEPENDS+=	ocsigen>=2.4:../../www/ocsigen
-DEPENDS+=	ocaml-tyxml>=3:../../textproc/ocaml-tyxml
-DEPENDS+=	ocaml-react>=0.9.3:../../devel/ocaml-react
-DEPENDS+=	ocaml-calendar>=2.03.1:../../time/ocaml-calendar
-DEPENDS+=	ocaml-deriving-ocsigen>=0.6:../../devel/ocaml-deriving-ocsigen
+USE_TOOLS+=		gmake
+USE_LANGUAGES=		c
+OCAML_USE_FINDLIB=	yes
+UNLIMIT_RESOURCES+=	stacksize
 
-.include "../../mk/ocaml.mk"
+.include "../../lang/ocaml/ocaml.mk"
 
 .if ${OCAML_USE_OPT_COMPILER} == "yes"
-BUILD_TARGET=	all
+BUILD_TARGET=	native
 .else
 BUILD_TARGET=	byte
 .endif
 
 do-install:
-	cd ${WRKSRC} && opam-installer --install --prefix ${DESTDIR}${PREFIX} --libdir ${DESTDIR}${PREFIX}/${OCAML_SITELIBDIR} --docdir ${DESTDIR}${PREFIX}/share/doc eliom.install
+	cd ${WRKSRC} && opaline -install-cmd "${INSTALL_DATA}" \
+	-destdir ${DESTDIR} \
+	-prefix ${PREFIX} \
+	-libdir ${PREFIX}/${OCAML_SITELIBDIR} \
+	-docdir ${PREFIX}/share/doc \
+        eliom.install
 
-.include "../../devel/ocamlbuild/buildlink3.mk"
+.include "../../devel/js_of_ocaml-ocamlbuild/buildlink3.mk"
+.include "../../devel/js_of_ocaml/buildlink3.mk"
+.include "../../devel/ocaml-lwt_log/buildlink3.mk"
+.include "../../devel/ocaml-lwt_ppx/buildlink3.mk"
+.include "../../devel/ocaml-ppx_deriving/buildlink3.mk"
+.include "../../devel/ocaml-ppxlib/buildlink3.mk"
 .include "../../devel/ocaml-reactiveData/buildlink3.mk"
-BUILDLINK_API_DEPENDS.ocaml-reactiveData+=   ocaml-reactiveData>=0.2
-.include "../../devel/ocaml-optcomp/buildlink3.mk"
-.include "../../devel/ocaml-ppx_tools/buildlink3.mk"
-.include "../../misc/ocaml-opam/buildlink3.mk"
-BUILDLINK_DEPMETHOD.ocaml-opam?=    build
+.include "../../devel/ocaml-reactiveData/buildlink3.mk"
 .include "../../net/ocaml-ipaddr/buildlink3.mk"
-.include "../../net/ocamlnet/buildlink3.mk"
-.include "../../security/ocaml-ssl/buildlink3.mk"
+.include "../../textproc/ocaml-tyxml/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,33 +1,37 @@
-# $NetBSD: Makefile,v 1.14 2016/04/12 08:06:24 wiz Exp $
+# $NetBSD: Makefile,v 1.21 2023/08/14 05:24:24 wiz Exp $
 
-DISTNAME=	liberation-fonts-ttf-2.00.1
+DISTNAME=	liberation-fonts-ttf-2.1.5
 PKGNAME=	${DISTNAME:S/-fonts//}
 PKGREVISION=	1
 CATEGORIES=	fonts
-MASTER_SITES=	https://fedorahosted.org/releases/l/i/liberation-fonts/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=liberationfonts/}
+GITHUB_PROJECT=	liberation-fonts
 
 MAINTAINER=	bartosz.kuzma@gmail.com
 HOMEPAGE=	http://www.redhat.com/promo/fonts/
 COMMENT=	TrueType fonts from RedHat
 LICENSE=	ofl-v1.1
 
-NO_BUILD=	yes
+USE_TOOLS+=	gmake
+
 NO_CONFIGURE=	yes
+WRKSRC=		${WRKDIR}/${DISTNAME:S/-ttf//}
 
-DOCDIR=		${PREFIX}/share/doc/${PKGBASE}
-FONTDIR=	${PREFIX}/share/fonts/X11/TTF
-FONTS_DIRS.ttf=	${FONTDIR}
+DOCSDIR=	${PREFIX}/share/doc/${PKGBASE}
 
-INSTALLATION_DIRS=	${DOCDIR} ${FONTDIR}
+INSTALLATION_DIRS+=	${DOCSDIR}
+
+TOOL_DEPENDS+=	${PYPKGPREFIX}-fonttools-[0-9]*:../../fonts/py-fonttools
+TOOL_DEPENDS+=	fontforge-[0-9]*:../../fonts/fontforge
+
+PYTHON_FOR_BUILD_ONLY=	tool
+REPLACE_PYTHON+=	scripts/setisFixedPitch-fonttools.py
 
 do-install:
-	set -e; \
-	cd ${WRKSRC} && for f in *.ttf ; do \
-		${INSTALL_DATA} $$f ${DESTDIR}${FONTDIR}/$$f ; \
-	done
+.for docfile in AUTHORS LICENSE README.md TODO ChangeLog
+	${INSTALL_DATA} ${WRKSRC}/${docfile} ${DESTDIR}${DOCSDIR}
+.endfor
 
-	${INSTALL_DATA} ${WRKSRC}/AUTHORS ${WRKSRC}/ChangeLog \
-		${WRKSRC}/LICENSE ${WRKSRC}/README ${WRKSRC}/TODO \
-		${DESTDIR}${DOCDIR}
-
+.include "../../mk/fonts.mk"
+.include "../../lang/python/pyversion.mk"
 .include "../../mk/bsd.pkg.mk"

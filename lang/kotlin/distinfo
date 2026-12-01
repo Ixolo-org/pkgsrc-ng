@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.3 2025/07/23 16:41:56 schmonz Exp $
+
+BLAKE2s (kotlin-compiler-2.2.0.zip) = 30748b04d8aec86664770d97a6b20acec3d3045864cecafba03e97fccc45b7c4
+SHA512 (kotlin-compiler-2.2.0.zip) = 3d5c25cc34e1b916646a1fc5ad8428df52136034fe03e95dcb2b0682eaecb8eeeaf3720422a415872514326e26bb84bb9f6ea46ac5926a77109f56c8421db3e7
+Size (kotlin-compiler-2.2.0.zip) = 78044187 bytes

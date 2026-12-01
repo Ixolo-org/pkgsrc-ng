@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.10 2026/08/24 12:35:21 adam Exp $
+
+BLAKE2s (queuelib-1.10.0.tar.gz) = 9a9cb4fcd7379c216515704ac12e3a8352691d1c986c0c7fd051f10cb9d8b889
+SHA512 (queuelib-1.10.0.tar.gz) = ee439ac3af03611dd04db103950c1267586130255afb02f57754adb11a8bc605e3b4dace97c0edfeef9f5bc0f72bbb196809be8d21f14105ea09115fadab90e5
+Size (queuelib-1.10.0.tar.gz) = 14291 bytes

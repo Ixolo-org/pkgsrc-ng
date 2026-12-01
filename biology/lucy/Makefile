@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.9 2014/10/09 14:06:01 wiz Exp $
+# $NetBSD: Makefile,v 1.13 2025/11/17 11:00:25 wiz Exp $
 #
 
 DISTNAME=		${PKGNAME:S/-//}
@@ -7,7 +7,7 @@ CATEGORIES=		biology
 MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=lucy/}
 
 MAINTAINER=		dprice@cs.nmsu.edu
-HOMEPAGE=		http://lucy.sourceforge.net/
+HOMEPAGE=		https://lucy.sourceforge.net/
 COMMENT=		Sequence Cleanup Program
 #LICENSE=		LICENSE file say "artistic", but bit differ.
 
@@ -15,6 +15,13 @@ WRKSRC=			${WRKDIR}/${PKGNAME_NOREV}p
 
 AUTO_MKDIRS=		yes
 PTHREAD_AUTO_VARS=	yes
+
+# abi.c: In function 'abi_align':
+# abi.c:195:16: error: array subscript has type 'char' [-Werror=char-subscripts]
+#      if (badness[a[i]][b[j]]) {
+#                 ^
+# Maybe fix this later.
+BUILDLINK_TRANSFORM+=	rm:-Werror=char-subscripts
 
 do-install:
 	${INSTALL_PROGRAM} ${WRKSRC}/lucy ${DESTDIR}${PREFIX}/bin

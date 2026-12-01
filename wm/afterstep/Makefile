@@ -1,8 +1,8 @@
-# $NetBSD: Makefile,v 1.83 2016/08/03 10:22:19 adam Exp $
+# $NetBSD: Makefile,v 1.119 2026/09/02 19:04:52 wiz Exp $
 
-DISTNAME=	AfterStep-2.2.11
+DISTNAME=	AfterStep-2.2.12
 PKGNAME=	${DISTNAME:S/AfterStep/afterstep/}
-PKGREVISION=	15
+PKGREVISION=	20
 CATEGORIES=	wm
 MASTER_SITES=	ftp://ftp.afterstep.org/stable/
 EXTRACT_SUFX=	.tar.bz2
@@ -13,6 +13,8 @@ COMMENT=	Window manager based on the look and feel of the NeXTStep interface
 LICENSE=	mit
 
 MAKE_JOBS_SAFE=	no
+
+WRKSRC=		${WRKDIR}/afterstep-devel-${PKGVERSION_NOREV}
 
 USE_TOOLS+=		bash:run gmake perl:run pkg-config
 GNU_CONFIGURE=		yes
@@ -35,6 +37,7 @@ MAKE_ENV+=	EXTRA_LIBRARIES=-lexecinfo
 .include "../../graphics/giflib/buildlink3.mk"
 .include "../../graphics/png/buildlink3.mk"
 .include "../../graphics/tiff/buildlink3.mk"
+.include "../../sysutils/dbus/buildlink3.mk"
 .include "../../x11/gtk2/buildlink3.mk"
 .include "../../x11/libSM/buildlink3.mk"
 .include "../../x11/libX11/buildlink3.mk"

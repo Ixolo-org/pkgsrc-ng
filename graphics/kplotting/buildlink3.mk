@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.1 2016/05/26 08:43:53 markd Exp $
+# $NetBSD: buildlink3.mk,v 1.40 2026/09/02 19:02:44 wiz Exp $
 
 BUILDLINK_TREE+=	kplotting
 
@@ -6,7 +6,8 @@ BUILDLINK_TREE+=	kplotting
 KPLOTTING_BUILDLINK3_MK:=
 
 BUILDLINK_API_DEPENDS.kplotting+=	kplotting>=5.21.0
-BUILDLINK_PKGSRCDIR.kplotting?=	../../graphics/kplotting
+BUILDLINK_ABI_DEPENDS.kplotting?=	kplotting>=5.116.0nb10
+BUILDLINK_PKGSRCDIR.kplotting?=		../../graphics/kplotting
 
 .include "../../x11/qt5-qtbase/buildlink3.mk"
 .endif	# KPLOTTING_BUILDLINK3_MK

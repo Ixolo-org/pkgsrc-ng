@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2015/12/13 17:18:07 taca Exp $
+$NetBSD: distinfo,v 1.31 2026/07/26 14:17:40 taca Exp $
 
-SHA1 (sshkit-1.8.1.gem) = 7df8c9f0340257beb2b24ba04a8dbb5f281dae42
-RMD160 (sshkit-1.8.1.gem) = b7fc4cebb4370d36d7b6c233db1dcd68bf72c12a
-SHA512 (sshkit-1.8.1.gem) = 59fcc3f24d6ca6c7acf8f753959aee993dbbcd452477f3124d5444f7e19a9885efde9d5ea5803ffc366b9f6638a4d93472cc51b343a6d7a39a708528def6e9e9
-Size (sshkit-1.8.1.gem) = 139264 bytes
+BLAKE2s (sshkit-1.25.1.gem) = 24e4f740b9bde939c1259f0138109065adb1bb84f52160f456f9bbc0da2b07d8
+SHA512 (sshkit-1.25.1.gem) = 603de414bb2d67f0a3163bd58686eb1bee901376a031346afe980900e3c9db5f06bde20d48ed777475e9d19f37df19d1056d1be01acbc331cb920e7307d6c6ca
+Size (sshkit-1.25.1.gem) = 146944 bytes

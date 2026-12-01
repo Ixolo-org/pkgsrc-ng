@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.19 2016/02/25 16:20:53 jperkin Exp $
+# $NetBSD: Makefile,v 1.22 2023/08/02 19:21:57 nia Exp $
 #
 
 DISTNAME=	waste-source
@@ -10,7 +10,7 @@ CATEGORIES=	net
 MASTER_SITES=	http://slackerbitch.free.fr/waste/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://waste.2mbit.com/index2.html
+#HOMEPAGE=	http://waste.2mbit.com/index2.html
 COMMENT=	Secure file sharing network
 
 WRKSRC=		${WRKDIR}/waste
@@ -25,6 +25,9 @@ NO_SRC_ON_CDROM=	${RESTRICTED}
 NO_BIN_ON_CDROM=	${RESTRICTED}
 
 USE_LANGUAGES=	c c++
+
+# Fails with C++14 default language.
+FORCE_CXX_STD=	c++03
 
 LDFLAGS.DragonFly+=	-lmd
 

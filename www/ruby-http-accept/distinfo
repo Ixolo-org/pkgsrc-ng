@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2026/09/06 16:14:49 taca Exp $
+
+BLAKE2s (http-accept-2.2.2.gem) = c648677236714a6d800670e18c49b34383aa36d7fe248b7cb5c1f9492a53f1f3
+SHA512 (http-accept-2.2.2.gem) = d9a0e78e20a99ac77fd1d98af5678f125f860d60033f3d578cc90c6055ec0887eecd0d0c5798f1a25d736cea6db5895cd8ef1fb2827c0b79503ee6e334cb7a83
+Size (http-accept-2.2.2.gem) = 15360 bytes

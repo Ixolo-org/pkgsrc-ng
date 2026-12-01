@@ -1,16 +1,15 @@
-# $NetBSD: Makefile,v 1.31 2016/08/17 00:06:41 ryoon Exp $
-#
+# $NetBSD: Makefile,v 1.71 2026/09/02 19:01:02 wiz Exp $
 
+PKGREVISION= 21
 .include "../../multimedia/xine-lib/Makefile.common"
 
 PKGNAME=	${XINE_PKGNAME:S/lib/pulse/}
-PKGREVISION=	8
 CATEGORIES=	audio
 COMMENT=	The PulseAudio output plugin for xine-lib
 
 DEPENDS+=	xine-lib>=1rc3a:../../multimedia/xine-lib
 
-BUILD_DIRS=	src/audio_out
+BUILD_DIRS=		src/audio_out
 CONFIGURE_ARGS+=	--without-x --disable-xinerama
 CONFIGURE_ARGS+=	--disable-vcd
 CONFIGURE_ARGS+=	--with-pulseaudio

@@ -1,14 +1,15 @@
-# $NetBSD: Makefile,v 1.40 2016/08/05 22:55:47 mef Exp $
+# $NetBSD: Makefile,v 1.55 2026/07/16 19:02:07 wiz Exp $
 
-DISTNAME=	Config-General-2.63
+DISTNAME=	Config-General-2.67
 PKGNAME=	p5-${DISTNAME}
+PKGREVISION=	2
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Config/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.daemon.de/ConfigGeneral
+HOMEPAGE=	https://codeberg.org/scip/Config-General/
 COMMENT=	Perl Generic Config module
-LICENSE=	${PERL5_LICENSE}
+LICENSE=	artistic-2.0
 
 PERL5_PACKLIST=		auto/Config/General/.packlist
 

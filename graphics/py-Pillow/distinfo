@@ -1,7 +1,6 @@
-$NetBSD: distinfo,v 1.20 2016/08/13 08:07:22 wen Exp $
+$NetBSD: distinfo,v 1.74 2026/07/01 12:58:28 adam Exp $
 
-SHA1 (Pillow-3.3.0.tar.gz) = b115d02fde8e3df7feb2e17c98b5689cade49a89
-RMD160 (Pillow-3.3.0.tar.gz) = 260f57f65e0607f5df6845799556d855b8851bab
-SHA512 (Pillow-3.3.0.tar.gz) = fc8b899f6663099b2cf365dcb28cc06f05b0fc074eb8c32c8d2a63ab796af3416331965feb5ca63d447f2b596bed2f61ddc66b846b40ebc140a637e75e304bf6
-Size (Pillow-3.3.0.tar.gz) = 10578950 bytes
-SHA1 (patch-setup.py) = a7f7d3a1087230fe0d5d0a581b2baf0f3a28dce3
+BLAKE2s (pillow-12.3.0.tar.gz) = 6ff262807ef43f7b54d7b963e7c18d653e29919c74f149b6cdda797669c0292a
+SHA512 (pillow-12.3.0.tar.gz) = b47a3e44932fe64a345b8a829140e155f22cad5a04e488fd2ba04dca0329b563ab7f07dc6ee34fbea3575aae82d6e071338bdfb64ae15ea340b9eea1063b28b3
+Size (pillow-12.3.0.tar.gz) = 47025035 bytes
+SHA1 (patch-setup.py) = 5f28aca4aa1d458c2e359814573ff17dae20c36b

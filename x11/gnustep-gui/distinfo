@@ -1,9 +1,6 @@
-$NetBSD: distinfo,v 1.28 2015/11/04 03:28:31 agc Exp $
+$NetBSD: distinfo,v 1.36 2025/03/03 01:26:21 manu Exp $
 
-SHA1 (gnustep-gui-0.22.0.tar.gz) = dc9654ea3437810a9b4bfd3d2193a25628a88b41
-RMD160 (gnustep-gui-0.22.0.tar.gz) = 20153480d712a148e9e504f09273f70e1ba2f6d2
-SHA512 (gnustep-gui-0.22.0.tar.gz) = b9704ac2147f9154acf4077fa8fe691180966535789d2495409d8688738597af1e025eebb5397180a680d3aeb285233608de05b5ec89cb2f7ef2b152865a7afb
-Size (gnustep-gui-0.22.0.tar.gz) = 2734733 bytes
-SHA1 (patch-Headers_AppKit_NSNibDeclarations.h) = 6195f4771b515b20a7bdf998c2f2eec37b5fb856
-SHA1 (patch-Source_NSBitmapImageRep+GIF.m) = 6615553063802931102f160571ed13ffd5c86968
-SHA1 (patch-Source_NSBitmapImageRep+PNG.m) = 089f3bbb54f1fb3449cf34d69e09a82fb4dffc59
+BLAKE2s (gnustep-gui/gnustep-gui-0.32.0.tar.gz) = 9d826a18ee4ad418f0ace371be47c564b44f1943700772d3225f3f5d846dd098
+SHA512 (gnustep-gui/gnustep-gui-0.32.0.tar.gz) = 43010bb2bdf714ee63ce6c91c4d951f1c259a66420e9a7b514de8f377d33f48c2960cbfa81c011af589e6ad9a99e8dee1fad6cd54ac4b447952122f3a1b2e13b
+Size (gnustep-gui/gnustep-gui-0.32.0.tar.gz) = 3121878 bytes
+SHA1 (patch-Source_GSCharacterPanel.m) = 5dec6f44dfbbda36d47ed5907d9279f7e185413e

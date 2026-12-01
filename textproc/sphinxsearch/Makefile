@@ -1,12 +1,13 @@
-# $NetBSD: Makefile,v 1.10 2016/08/09 09:40:40 fhajny Exp $
+# $NetBSD: Makefile,v 1.19 2023/08/02 19:21:57 nia Exp $
 #
 
 DISTNAME=	sphinx-2.2.11-release
 PKGNAME=	${DISTNAME:S/-/search-/:S/-release//}
+PKGREVISION=	2
 CATEGORIES=	textproc
 MASTER_SITES=	http://sphinxsearch.com/files/
 
-MAINTAINER=	filip@joyent.com
+MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	http://www.sphinxsearch.com/
 COMMENT=	Sphinx Full-Text Search Engine
 LICENSE=	gnu-gpl-v2
@@ -16,6 +17,9 @@ USE_LANGUAGES=	c c++
 USE_LIBTOOL=	yes
 
 BUILD_DEFS+=	VARBASE
+
+# Fails with C++14 default language.
+FORCE_CXX_STD=	c++03
 
 .include "../../mk/bsd.prefs.mk"
 
@@ -50,7 +54,7 @@ SUBST_SED.paths+=	-e 's,@CONFDIR@/log/searchd.log,${SPHINX_LOG}/searchd.log,g'
 SUBST_SED.paths+=	-e 's,@CONFDIR@,${SPHINX_DIR},g'
 SUBST_SED.paths+=	-e 's,@localstatedir@,${SPHINX_DIR},g'
 SUBST_SED.paths+=	-e 's,@egdir@,${EGDIR},g'
-SUBST_SED.paths+=	-e 's,@PKG_SYSCONFDIR@,${PKG_SYSCONFDIR},g'
+SUBST_VARS.paths=	PKG_SYSCONFDIR
 
 MAKE_JOBS_SAFE=		no
 
@@ -58,11 +62,11 @@ CONFIGURE_DIRS=		.
 CONFIGURE_DIRS+=	api/libsphinxclient
 
 CONFIGURE_ARGS+=	--with-libexpat
-CONFIGURE_ARGS+=        --with-iconv
+CONFIGURE_ARGS+=	--with-iconv
 
 INSTALL_MAKE_FLAGS+=	sysconfdir=${EGDIR}
 
-LIBS.SunOS+=		-liconv -lsocket -lnsl
+LIBS.SunOS+=		-lsocket -lnsl
 
 post-install:
 	${MV} ${DESTDIR}${EGDIR}/sphinx.conf.dist ${DESTDIR}${EGDIR}/sphinx-full.conf

@@ -1,22 +1,29 @@
-# $NetBSD: Makefile,v 1.9 2015/03/24 13:35:49 fhajny Exp $
+# $NetBSD: Makefile,v 1.21 2026/01/05 00:25:59 alnsn Exp $
 #
 
-DISTNAME=		luafilesystem-1.6.3
+DISTNAME=		luafilesystem-1.9.0
 PKGNAME=		${DISTNAME:S/lua/${LUA_PKGPREFIX}-/}
-CATEGORIES=		devel
-MASTER_SITES=		-http://github.com/keplerproject/luafilesystem/archive/v_1_6_3.tar.gz
+CATEGORIES=		devel lua
+MASTER_SITES=		${MASTER_SITE_GITHUB:=lunarmodules/}
+GITHUB_PROJECT=		luafilesystem
+GITHUB_TAG=		v${PKGVERSION_NOREV:S/./_/g}
 
-MAINTAINER=		filip@joyent.com
-HOMEPAGE=		http://keplerproject.github.com/luafilesystem/
+MAINTAINER=		pkgsrc-users@NetBSD.org
+HOMEPAGE=		https://github.com/lunarmodules/luafilesystem/
 COMMENT=		File system related library for Lua
 LICENSE=		mit
 
-WRKSRC=			${WRKDIR}/luafilesystem-v_${PKGVERSION_NOREV:S/./_/g}
+WRKSRC=			${WRKDIR}/luafilesystem-${PKGVERSION_NOREV:S/./_/g}
 
-USE_TOOLS+=		gmake
+USE_TOOLS+=		gmake pkg-config
 BUILD_TARGET=		lib
 
-MAKE_ENV+=		LUA_CDIR=${LUA_CDIR}
+TEST_TARGET=		test
+
+MAKE_FLAGS+=		PREFIX=${PREFIX}
+MAKE_FLAGS+=		CC=${CC}
+MAKE_FLAGS+=		CFLAGS="${CFLAGS} -fPIC"
+MAKE_FLAGS+=		LUA_VERSION=${LUA_VERSION_MAJOR}.${LUA_VERSION_MINOR}
 
 .include "../../lang/lua/module.mk"
 .include "../../mk/bsd.pkg.mk"

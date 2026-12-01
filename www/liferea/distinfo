@@ -1,6 +1,6 @@
-$NetBSD: distinfo,v 1.66 2016/04/12 16:33:04 leot Exp $
+$NetBSD: distinfo,v 1.72 2024/02/01 09:20:02 wiz Exp $
 
-SHA1 (liferea-1.10.19.tar.bz2) = 5afed65c2a91464ade8007d14e0c9d2fe54c90f6
-RMD160 (liferea-1.10.19.tar.bz2) = 75fb3ef42b174d13977c8212e53e8aaece7b1b08
-SHA512 (liferea-1.10.19.tar.bz2) = f09b547cf7a2163782b5b4f547b21cfdb87ec972a51e4b1bd2f308f328f65d2475931a1b1bac45b68ffb6e040b46e13003f4cebfd01a2cdddb6abab30cf127c9
-Size (liferea-1.10.19.tar.bz2) = 1453859 bytes
+BLAKE2s (liferea-1.12.8.tar.bz2) = bd4ec9fca2cb2020c3e43b064d3e8e009c87568ee6f52f9a0f52c38e16f9b7da
+SHA512 (liferea-1.12.8.tar.bz2) = 46f70bed9b9ae1a6d578dbda3d3e7751b839bee91443c245cc83a17d89f3a1c59fe6346f0ee4e72103511404620fcd65733121527cb841ba0c2be2f4d182b51b
+Size (liferea-1.12.8.tar.bz2) = 1496590 bytes
+SHA1 (patch-src_node__type.h) = 4c382b627beb3613feac4cdbf06e317e6feabf09

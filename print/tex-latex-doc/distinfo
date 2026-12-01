@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.11 2016/08/07 09:09:38 markd Exp $
+$NetBSD: distinfo,v 1.26 2026/03/28 00:18:11 markd Exp $
 
-SHA1 (tex-latex-41765/latex.doc.tar.xz) = 6353e437865af86d4268885271d91f9ec7ab191f
-RMD160 (tex-latex-41765/latex.doc.tar.xz) = ab91dcb9d8387c842ab251cc62193900f9ffcd1b
-SHA512 (tex-latex-41765/latex.doc.tar.xz) = c60d1b6be7232faddfa7985153123def4e4b4de71b5cb02f929a32fa676bcbd79b4802b66b4e48351d238abd29ba7203aa7c6d5565ca3e9d328275f26f4097be
-Size (tex-latex-41765/latex.doc.tar.xz) = 12445772 bytes
+BLAKE2s (latex.doc.r76924.tar.xz) = 4d61ae1afc2577f1e38672d34d639376cbf4ce5bf8965f88c33b47980fa1c151
+SHA512 (latex.doc.r76924.tar.xz) = 56f5fe566bfd6668bf3f641e827c93d32f26829fc8cf77901279429b0fba6d40136706f37eb9a81acd64d14654fd47751629f85d1a3e8f1f2edc8b152b6aa58e
+Size (latex.doc.r76924.tar.xz) = 38185220 bytes

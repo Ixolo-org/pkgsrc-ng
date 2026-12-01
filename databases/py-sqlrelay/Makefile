@@ -1,19 +1,22 @@
-# $NetBSD: Makefile,v 1.6 2016/07/09 13:03:36 wiz Exp $
+# $NetBSD: Makefile,v 1.50 2026/05/14 16:40:36 ryoon Exp $
 
-PKGNAME=		${PYPKGPREFIX}-${DISTNAME}
-COMMENT=		Python extension for SQL Relay
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
+PKGREVISION=	14
+COMMENT=	Python extension for SQL Relay
 
 .include "../../databases/sqlrelay/Makefile.common"
 
-LICENSE=		modified-bsd
+LICENSE=	modified-bsd
 
+CONFIGURE_ARGS+=	--disable-perl
 CONFIGURE_ARGS+=	--with-python-prefix=${PREFIX}
+CONFIGURE_ENV+=		PYVERSSUFFIX=${PYVERSSUFFIX}
 
 BUILD_DIRS=		src/api/python
 
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # not yet ported as of 0.55
-
 PY_PATCHPLIST=		yes
+
+PYTHON_VERSIONS_INCOMPATIBLE=	27
 
 .include "../../databases/sqlrelay/buildlink3.mk"
 .include "../../lang/python/extension.mk"

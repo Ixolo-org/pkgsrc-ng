@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2015/11/04 01:02:03 agc Exp $
+$NetBSD: distinfo,v 1.10 2024/03/20 10:01:36 markd Exp $
 
-SHA1 (tex-draftwatermark-37498/draftwatermark.tar.xz) = b44e8787e68b63617b742a485946f6142e911b3e
-RMD160 (tex-draftwatermark-37498/draftwatermark.tar.xz) = a235cfdff10a4f3785b74f9b1b08a5816478dd88
-SHA512 (tex-draftwatermark-37498/draftwatermark.tar.xz) = c86da5c5221cd8ba66f46b69e2b28323bd6a6d8a6185d14e5abad96eb7ce97fdcd53d6a0feec2a0c126bdfade584cd899df405350a949871cd164fc33910e9f4
-Size (tex-draftwatermark-37498/draftwatermark.tar.xz) = 1736 bytes
+BLAKE2s (draftwatermark.r70393.tar.xz) = 18294cdd15eecec3db6c923655a3919f77a4ba66e063825a89b392523d4e8f11
+SHA512 (draftwatermark.r70393.tar.xz) = b71db5f292b57de2d6149a5ce7ddbdf281b3d7304e2eb59575a3be6ac302f79aef4430c39df89115c0b72d66cb4de6c68a4253acb1b474c75a4d78586fdb358b
+Size (draftwatermark.r70393.tar.xz) = 2848 bytes

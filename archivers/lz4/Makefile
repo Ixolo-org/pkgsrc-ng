@@ -1,23 +1,26 @@
-# $NetBSD: Makefile,v 1.7 2015/11/26 10:40:48 wiz Exp $
+# $NetBSD: Makefile,v 1.29 2024/07/23 06:22:37 adam Exp $
 
-DISTNAME=	lz4-r131
-PKGNAME=	${DISTNAME:S/-r/-/}
-PKGREVISION=	1
+DISTNAME=	lz4-1.10.0
 CATEGORIES=	archivers
-MASTER_SITES=	${MASTER_SITE_GITHUB:=Cyan4973/}
+MASTER_SITES=	${MASTER_SITE_GITHUB:=lz4/}
+GITHUB_RELEASE=	v${PKGVERSION_NOREV}
 
-MAINTAINER=	filip@joyent.com
-HOMEPAGE=	http://github.com/Cyan4973/lz4/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://lz4.github.io/lz4/
 COMMENT=	Extremely Fast Compression algorithm
 LICENSE=	2-clause-bsd
 
-GITHUB_TAG=	r${PKGVERSION_NOREV}
-
-USE_LANGUAGES=	c c99
-USE_TOOLS+=	gmake pkg-config
-
-CPPFLAGS.SunOS+=	-D_XOPEN_SOURCE=600
-
+USE_CC_FEATURES=	c99
+USE_LANGUAGES=		c c++
+USE_TOOLS+=		gmake
+USE_LIBTOOL=		yes
 PKGCONFIG_OVERRIDE+=	lib/liblz4.pc.in
+BUILD_TARGET=		# empty
+TEST_TARGET=		test
+
+MAKE_FLAGS+=		PKGCONFIGDIR=${PREFIX}/lib/pkgconfig
+
+# Needed for nanosleep() on Solaris 10, PR pkg/56226
+LDFLAGS.SunOS+=		-lrt
 
 .include "../../mk/bsd.pkg.mk"

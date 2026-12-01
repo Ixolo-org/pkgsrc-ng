@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.38 2015/10/17 09:14:43 adam Exp $
+$NetBSD: distinfo,v 1.46 2025/09/15 12:22:07 wiz Exp $
 
-SHA1 (aria2-1.19.2.tar.xz) = 08595f0a43ebb67aa5114878649d09a9c34a437c
-RMD160 (aria2-1.19.2.tar.xz) = 5010c98926a705c94132fd62b66a472bf422f6b2
-SHA512 (aria2-1.19.2.tar.xz) = ae3fb231fa9f989a8c4f8015d7e64db2b62b922548839a884454ef1fc6dc024363b482268200efa234ac71a1dba969aaefbeb81c811223e2e117f3adae9a8468
-Size (aria2-1.19.2.tar.xz) = 1377356 bytes
+BLAKE2s (aria2-1.37.0.tar.xz) = 32fbcdb6ab4065cf7728b11875fe0bd26dd914a4b70cd7ec0e9f563d3c69b37e
+SHA512 (aria2-1.37.0.tar.xz) = df3b8b4de8fa8d78f203ea00c059e43585e18a229009f202e42e6a9e59db67d09df0dbba8a016e99ed73c82f59e4f8b26f86c2288afdbb96a6807cbe2c56e6b3
+Size (aria2-1.37.0.tar.xz) = 1705256 bytes

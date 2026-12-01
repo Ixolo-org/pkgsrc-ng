@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.14 2012/10/08 12:42:25 asau Exp $
+# $NetBSD: Makefile,v 1.18 2023/11/12 13:23:53 wiz Exp $
 
 PKGNAME=	wmx-${WMX_VERS}
 PKGREVISION=	3

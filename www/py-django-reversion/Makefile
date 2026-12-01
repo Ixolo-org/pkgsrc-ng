@@ -1,18 +1,22 @@
-# $NetBSD: Makefile,v 1.16 2016/06/08 17:43:45 wiz Exp $
+# $NetBSD: Makefile,v 1.41 2026/08/18 07:27:22 wiz Exp $
 
-DISTNAME=	django-reversion-1.10.2
-PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
+DISTNAME=	django_reversion-6.3.0
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME:S/_/-/}
 CATEGORIES=	www python
 MASTER_SITES=	${MASTER_SITE_PYPI:=d/django-reversion/}
 
 MAINTAINER=	adam@NetBSD.org
-HOMEPAGE=	https://github.com/etianen/django-reversion/
+HOMEPAGE=	https://github.com/etianen/django-reversion
 COMMENT=	Version control facilities for Django
 LICENSE=	modified-bsd
 
-USE_LANGUAGES=		# empty
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+DEPENDS+=	${PYPKGPREFIX}-django>=4.2:../../www/py-django
 
-DEPENDS+=	${PYPKGPREFIX}-django-[0-9]*:../../www/py-django
+USE_LANGUAGES=	# none
 
-.include "../../lang/python/egg.mk"
+# https://github.com/etianen/django-reversion/issues/1001
+PYTHON_VERSIONS_INCOMPATIBLE=	310 311
+
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

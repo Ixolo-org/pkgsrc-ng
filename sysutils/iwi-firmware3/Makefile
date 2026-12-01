@@ -1,15 +1,14 @@
-# $NetBSD: Makefile,v 1.5 2015/03/06 21:54:56 tnn Exp $
-#
+# $NetBSD: Makefile,v 1.8 2025/12/31 09:03:29 wiz Exp $
 
 DISTNAME=		ipw2200-fw-3.0
 PKGNAME=		iwi-firmware3-3.0
 CATEGORIES=		sysutils
-MASTER_SITES=		http://damien.bergamini.free.fr/iwifw/ \
-			http://firmware.openbsd.org/firmware-dist/
+#MASTER_SITES=		http://damien.bergamini.free.fr/iwifw/
+MASTER_SITES+=		http://firmware.openbsd.org/firmware-dist/
 EXTRACT_SUFX=		.tgz
 
 MAINTAINER=		Damien.Bergamini@Free.FR
-HOMEPAGE=		http://damien.bergamini.free.fr/ipw/
+#HOMEPAGE=		http://damien.bergamini.free.fr/ipw/
 COMMENT=		Firmware binary images for iwi(4) driver
 LICENSE=		intel-ipw-license
 
@@ -30,10 +29,10 @@ NO_BUILD=		yes
 INSTALLATION_DIRS+=	libdata/if_iwi
 
 do-install:
-	${INSTALL_DATA_DIR} ${DESTDIR}/${PREFIX}/libdata/if_iwi
-	${INSTALL_DATA} ${WRKSRC}/LICENSE.ipw2200-fw ${DESTDIR}/${PREFIX}/libdata/if_iwi/LICENSE
-	${INSTALL_DATA} ${WRKSRC}/ipw2200-bss.fw ${DESTDIR}/${PREFIX}/libdata/if_iwi/iwi-bss.fw
-	${INSTALL_DATA} ${WRKSRC}/ipw2200-ibss.fw ${DESTDIR}/${PREFIX}/libdata/if_iwi/iwi-ibss.fw
-	${INSTALL_DATA} ${WRKSRC}/ipw2200-sniffer.fw ${DESTDIR}/${PREFIX}/libdata/if_iwi/iwi-sniffer.fw
+	${INSTALL_DATA_DIR} ${DESTDIR}${PREFIX}/libdata/if_iwi
+	${INSTALL_DATA} ${WRKSRC}/LICENSE.ipw2200-fw ${DESTDIR}${PREFIX}/libdata/if_iwi/LICENSE
+	${INSTALL_DATA} ${WRKSRC}/ipw2200-bss.fw ${DESTDIR}${PREFIX}/libdata/if_iwi/iwi-bss.fw
+	${INSTALL_DATA} ${WRKSRC}/ipw2200-ibss.fw ${DESTDIR}${PREFIX}/libdata/if_iwi/iwi-ibss.fw
+	${INSTALL_DATA} ${WRKSRC}/ipw2200-sniffer.fw ${DESTDIR}${PREFIX}/libdata/if_iwi/iwi-sniffer.fw
 
 .include "../../mk/bsd.pkg.mk"

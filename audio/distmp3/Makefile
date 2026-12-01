@@ -1,10 +1,10 @@
-# $NetBSD: Makefile,v 1.20 2016/07/09 06:37:47 wiz Exp $
+# $NetBSD: Makefile,v 1.26 2022/06/28 11:30:54 wiz Exp $
 #
 
 DISTNAME=		distmp3-0.1.9
-PKGREVISION=		5
+PKGREVISION=		10
 CATEGORIES=		audio
-MASTER_SITES=		http://distfiles.aydogan.net/audio/
+MASTER_SITES=		https://www.aydogan.net/distfiles/audio/
 EXTRACT_SUFX=		.tar.bz2
 
 MAINTAINER=		pkgsrc-users@NetBSD.org

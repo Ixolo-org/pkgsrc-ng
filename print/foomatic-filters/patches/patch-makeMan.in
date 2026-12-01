@@ -1,4 +1,4 @@
-$NetBSD: patch-makeMan.in,v 1.1 2012/03/23 11:26:18 obache Exp $
+$NetBSD: patch-makeMan.in,v 1.3 2023/07/24 19:25:36 bsiegert Exp $
 
 * some platfoms does not have `file' utilty, others does not recognize such
   files as `roff'.

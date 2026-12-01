@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2016/07/26 09:32:33 jdolecek Exp $
+$NetBSD: distinfo,v 1.5 2021/10/26 11:30:23 nia Exp $
 
-SHA1 (php-apcu_bc/apcu_bc-1.0.3.tgz) = 531cde11877a39f804fac2d290a44c7f615b72a8
-RMD160 (php-apcu_bc/apcu_bc-1.0.3.tgz) = b2634b225fdc5c50901f991f21b6e7eb4a73c3b7
-SHA512 (php-apcu_bc/apcu_bc-1.0.3.tgz) = b1faf811316bbba25354b9b28d5c13c69ae93913b90eb36d1904ef4d9ca35000e1d83f8204ab4500813cb8858feccebb262523f42b3116b85c59c6a796affe67
-Size (php-apcu_bc/apcu_bc-1.0.3.tgz) = 7245 bytes
+BLAKE2s (php-apcu_bc/apcu_bc-1.0.5.tgz) = 559ce827cb1629cb0eaab84093657eaf180c67140b2cfa196196dcea52ff3d88
+SHA512 (php-apcu_bc/apcu_bc-1.0.5.tgz) = 60ee1540c31873d7963fd8efa6293006eae19cb6c7815cea1f3b50b197a982840472a1e632cc7af5666f6af5522008bec30e48cd764920240a6c5a0d0eb0e6e0
+Size (php-apcu_bc/apcu_bc-1.0.5.tgz) = 7415 bytes

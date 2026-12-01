@@ -1,21 +1,22 @@
-# $NetBSD: Makefile,v 1.21 2016/07/09 13:04:04 wiz Exp $
+# $NetBSD: Makefile,v 1.45 2026/01/29 10:03:12 wiz Exp $
 
-DISTNAME=	GnuPGInterface-0.3.2
-PKGNAME=	${PYPKGPREFIX}-gnupg-0.3.2
-PKGREVISION=	2
+DISTNAME=	python_gnupg-0.5.6
+PKGREVISION=	1
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME:S/^python_//}
 CATEGORIES=	security python
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=py-gnupg/}
+MASTER_SITES=	${MASTER_SITE_PYPI:=p/python-gnupg/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://py-gnupg.sourceforge.net/
-COMMENT=	Python module for GnuPG interface
-LICENSE=	gnu-lgpl-v2.1
+HOMEPAGE=	https://docs.red-dove.com/python-gnupg/
+COMMENT=	Wrapper for the Gnu Privacy Guard
+LICENSE=	modified-bsd
 
-DEPENDS+=	gnupg>=1.0.0:../../security/gnupg
+WRKSRC=		${WRKDIR}/${DISTNAME:S/_/-/}
+
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+DEPENDS+=	gnupg2>=2.4.9nb2:../../security/gnupg2
 
 USE_LANGUAGES=	# none
 
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35
-
-.include "../../lang/python/distutils.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,22 +1,28 @@
-# $NetBSD: Makefile,v 1.24 2016/09/20 11:49:29 mef Exp $
-#
+# $NetBSD: Makefile,v 1.54 2026/09/02 19:02:03 wiz Exp $
 
-DISTNAME=	fntsample-4.1
+DISTNAME=	fntsample-5.4
+PKGREVISION=	10
 CATEGORIES=	fonts
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=fntsample/}
+MASTER_SITES=	${MASTER_SITE_GITHUB:=eugmes/}
+GITHUB_TAG=	release/${PKGVERSION_NOREV}
 
-DISTFILES=	${DEFAULT_DISTFILES} Blocks.txt
-SITES.Blocks.txt=	http://unicode.org/Public/UNIDATA/
+BLOCKS_TXT=		Blocks-20220122.txt
+DISTFILES=		${DEFAULT_DISTFILES} ${BLOCKS_TXT}
+SITES.${BLOCKS_TXT}=	-http://unicode.org/Public/UNIDATA/Blocks.txt
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://fntsample.sourceforge.net/
+HOMEPAGE=	https://github.com/eugmes/fntsample/
 COMMENT=	Make font samples, similar to Unicode charts, showing Unicode coverage
 LICENSE=	gnu-gpl-v3
 
 USE_TOOLS+=	pkg-config gmake perl:run msgfmt
-REPLACE_PERL=	pdfoutline.pl
-GNU_CONFIGURE=	yes
-CONFIGURE_ARGS+=	--with-unicode-blocks=${WRKDIR}/Blocks.txt
+USE_CMAKE=	yes
+
+WRKSRC=		${WRKDIR}/${DISTNAME:S/-/-release-/}
+
+REPLACE_PERL=	scripts/pdfoutline.pl scripts/pdf-extract-outline.pl
+
+CMAKE_CONFIGURE_ARGS+=	-DUNICODE_BLOCKS=${WRKDIR}/${BLOCKS_TXT}
 
 .include "../../devel/pango/buildlink3.mk"
 .include "../../fonts/fontconfig/buildlink3.mk"

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.17 2026/08/31 09:31:18 adam Exp $
+
+BLAKE2s (python_utils-4.0.1.tar.gz) = cabf0b3f8064ca522905460730d43e4314aa9a1b6267abab19453362e94d79b7
+SHA512 (python_utils-4.0.1.tar.gz) = b5cd2c023ec4e7173fe275d1d3e5efb9fbb20beef013271ebe2005ae1660b04bd661bba15d6defffd55e99d91f48988d49b77aa5122174efd755dbb493dc16f9
+Size (python_utils-4.0.1.tar.gz) = 43765 bytes

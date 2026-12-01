@@ -1,7 +1,8 @@
-# $NetBSD: Makefile,v 1.1 2016/05/08 10:44:02 markd Exp $
+# $NetBSD: Makefile,v 1.56 2026/09/02 19:05:16 wiz Exp $
 
 DISTNAME=	kactivities-4.13.3
 PKGNAME=	libkactivities4-4.13.3
+PKGREVISION=	51
 CATEGORIES=	x11
 COMMENT=	KDE Activity Manager
 MASTER_SITES=	${MASTER_SITE_KDE:=4.13.3/src/}
@@ -10,17 +11,16 @@ MASTER_SITES=	${MASTER_SITE_KDE:=4.13.3/src/}
 
 CONFLICTS+=	kactivities<4.13.3nb4
 
-# Needs C++11 features for kactivitymanager
-GCC_REQD+=	4.5
+USE_CXX_FEATURES+=	c++11
 
-CMAKE_ARGS+=	-DWITH_NepomukCore:BOOL=OFF
+CMAKE_CONFIGURE_ARGS+=	-DWITH_NepomukCore:BOOL=OFF
 
 # The default MACOSX_DEPLOYMENT_TARGET is incompatible with the C++11 tests.
-CMAKE_ARGS.Darwin+=	-DCMAKE_OSX_DEPLOYMENT_TARGET:STRING=${OSX_VERSION}
+CMAKE_CONFIGURE_ARGS.Darwin+=	-DCMAKE_OSX_DEPLOYMENT_TARGET:STRING=${OSX_VERSION}
 
 PKGCONFIG_OVERRIDE+=	lib/libkactivities.pc.cmake
 
-INSTALLATION_DIRS= share/kde/config
+INSTALLATION_DIRS=	share/kde/config
 
 post-install:
 	${INSTALL_DATA} ${FILESDIR}/activitymanagerrc ${DESTDIR}${PREFIX}/share/kde/config

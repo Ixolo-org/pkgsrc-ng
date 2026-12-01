@@ -1,65 +1,45 @@
-# $NetBSD: Makefile,v 1.32 2016/07/09 13:03:45 wiz Exp $
+# $NetBSD: Makefile,v 1.52 2024/07/14 06:24:52 wiz Exp $
 
-DISTNAME=	stgit-0.17.1
-PKGREVISION=	11
+DISTNAME=	stgit-2.4.7
 CATEGORIES=	devel
-MASTER_SITES=	http://download.gna.org/stgit/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=stacked-git/}
+GITHUB_RELEASE=	v${PKGVERSION_NOREV}
 
 MAINTAINER=	terin@terinstock.com
-HOMEPAGE=	http://www.procode.org/stgit/
+HOMEPAGE=	https://stacked-git.github.io/
 COMMENT=	Stacked GIT
 LICENSE=	gnu-gpl-v2
 
-BUILD_DEPENDS+=	asciidoc-[0-9]*:../../textproc/asciidoc
-BUILD_DEPENDS+= xmlto-[0-9]*:../../textproc/xmlto
+TOOL_DEPENDS+=	asciidoc>=8:../../textproc/asciidoc
+TOOL_DEPENDS+=	xmlto-[0-9]*:../../textproc/xmlto
 DEPENDS+=	git-base>=1.5.2:../../devel/git-base
 
-AUTO_MKDIRS=	yes
-USE_TOOLS+=	bash:run perl gmake
-USE_LANGUAGES=	#none
+USE_TOOLS+=	gmake perl pkg-config
 
-REPLACE_PERL=	Documentation/build-docdep.perl
-REPLACE_BASH=	contrib/stg-*
+REPLACE_PERL+=	Documentation/build-docdep.perl
+REPLACE_PERL+=	Documentation/cat-texi.perl
+REPLACE_PERL+=	Documentation/fix-texi.perl
+MAKE_ENV+=	PERL_PATH=${PERL5}
 
-REPLACE_PYTHON=	*.py stgit/*.py stg
-PYSETUPINSTALLARGS=	--prefix=${PREFIX}
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # not yet ported as of 0.14.3
+INSTALLATION_DIRS=	bin man share
 
-MAKE_ENV+=	ASCIIDOC=${PREFIX}/bin/asciidoc
-MAKE_ENV+=	ASCIIDOC_EXTRA=${ASCIIDOC_EXTRA:M*:Q}
+INSTALL_MAKE_FLAGS+=	STG_PROFILE=release
+INSTALL_MAKE_FLAGS+=	prefix=${PREFIX}
+INSTALL_MAKE_FLAGS+=	mandir=${PREFIX}/${PKGMANDIR}
+INSTALL_MAKE_FLAGS+=	${DESTDIR:DDESTDIR=}${DESTDIR}
 
-.include "../../mk/bsd.prefs.mk"
+INSTALL_TARGET=		install
+INSTALL_TARGET+=	install-man
+INSTALL_TARGET+=	install-html
+INSTALL_TARGET+=	install-completion
 
-.for d in asciidoc docbook-xsl
-GITDOCDEP.${d}=	${${${PKG_INFO} -E ${d} || echo:L:sh}:L:C/[^[0-9]]*/ /g:[1..3]:ts.}
-.endfor
+do-install:
+	${RUN} ${_ULIMIT_CMD}						\
+	cd ${WRKSRC} && ${PKGSRC_SETENV} ${INSTALL_ENV} ${MAKE_ENV} 	\
+		${MAKE_PROGRAM} ${MAKE_FLAGS} ${INSTALL_MAKE_FLAGS}	\
+			-f ${MAKE_FILE} ${INSTALL_TARGET}
 
-ASCIIDOC_EXTRA=	# empty
-
-.if !empty(GITDOCDEP.asciidoc:M[8]*)
-ASCIIDOC_EXTRA+= -a ascidoc7compatible
-.endif
-
-.if !empty(GITDOCDEP.docbook-xsl:M1.7[2-9]*)
-ASCIIDOC_EXTRA+= -a docbook-xsl-172
-.endif
-
-.include "../../lang/python/application.mk"
-.include "../../lang/python/distutils.mk"
-
-pre-build:
-	cd ${WRKSRC}/Documentation && \
-	${SETENV} ${MAKE_ENV} ${GMAKE} all
-
-pre-install:
-	${CHMOD} a-x ${WRKSRC}/contrib/stgbashprompt.sh
-
-post-install:
-	cd ${WRKSRC}/contrib && \
-	${RM} -f *.orig && \
-	${INSTALL_SCRIPT} stg-* ${DESTDIR}${PREFIX}/bin
-	cd ${WRKSRC}/Documentation && \
-	${INSTALL_MAN} *.1 ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1 && \
-	${INSTALL_DATA} *.html ${DESTDIR}/${PREFIX}/share/doc/${PKGBASE}/html
-
+.include "cargo-depends.mk"
+.include "../../lang/rust/cargo.mk"
+.include "../../security/openssl/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.39 2016/07/09 06:38:44 wiz Exp $
+# $NetBSD: Makefile,v 1.52 2022/08/26 10:27:14 wiz Exp $
 
-DISTNAME=		netdisco-${PKGVERSION}_with_mibs
-PKGNAME=		netdisco-${PKGVERSION}
-PKGVERSION=		1.3.3
-PKGREVISION=		1
+DISTNAME=		netdisco-1.3.3_with_mibs
+PKGNAME=		${DISTNAME:S/_with_mibs//}
+PKGREVISION=		9
 CATEGORIES=		net
 MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=netdisco/}
-SITES.oui.txt=		http://standards.ieee.org/regauth/oui/
-DISTFILES=		${DEFAULT_DISTFILES} oui.txt
+OUI_TXT=		oui-20220822.txt
+#SITES.${OUI_TXT}=	-https://standards-oui.ieee.org/oui/oui.txt
+DISTFILES=		${DEFAULT_DISTFILES} ${OUI_TXT}
 
 MAINTAINER=		bouyer@NetBSD.org
 HOMEPAGE=		http://www.netdisco.org/
@@ -26,7 +26,7 @@ DEPENDS+=		p5-Graph-[0-9]*:../../devel/p5-Graph
 DEPENDS+=		p5-GraphViz-[0-9]*:../../graphics/p5-GraphViz
 #DEPENDS+=		{perl>=5.9.3,p5-IO-Compress-[0-9]*}:../../devel/p5-IO-Compress	# Compress::Zlib
 DEPENDS+=		p5-Net-NBName-[0-9]*:../../net/p5-Net-NBName
-DEPENDS+=		p5-libapreq2-[0-9]*:../../www/p5-libapreq2
+DEPENDS+=		p5-${APACHE_PKG_PREFIX}-libapreq2-[0-9]*:../../www/p5-libapreq2
 DEPENDS+=		p5-Parallel-ForkManager-[0-9]*:../../devel/p5-Parallel-ForkManager
 
 WRKSRC=			${WRKDIR}/${PKGNAME_NOREV}
@@ -71,7 +71,6 @@ SUBST_FILES.installdir+=	doc/README.pod
 SUBST_FILES.installdir+=	doc/UPGRADE.pod
 SUBST_FILES.installdir+=	INSTALL README UPGRADE
 SUBST_FILES.installdir+=	html/admin_reconfig.html
-SUBST_FILES.installdir+=	netdisco.crontab
 SUBST_FILES.installdir+=	mibs/snmp.conf
 SUBST_SED.installdir=		-e "s|/usr/local/netdisco|${PREFIX}/netdisco|g"
 SUBST_MESSAGE.installdir=	Fixing hardcoded install directory path.
@@ -87,7 +86,7 @@ SUBST_MESSAGE.path=		Fixing hardcoded path.
 
 SUBST_STAGE.varbase=		pre-configure
 SUBST_FILES.varbase=		netdisco.conf
-SUBST_SED.varbase=		-e "s|@VARBASE@|${VARBASE}|g"
+SUBST_VARS.varbase=		VARBASE
 SUBST_MESSAGE.varbase=		Fixing data directory.
 
 NETDISCOUSER?=			netdisco
@@ -122,14 +121,12 @@ RCD_SCRIPT_SRC.netdisco=	${WRKSRC:Q}/bin/netdisco_daemon
 
 .include "../../mk/apache.mk"
 
-.if ${PKG_APACHE} != "apache22"
 SUBST_STAGE.apachevers=		pre-configure
 SUBST_FILES.apachevers=		html/admin_user.html html/change_pw.html html/login.html
 SUBST_FILES.apachevers+=	html/logout.html html/portcontrol.html
 SUBST_FILES.apachevers+=	html/public_debugging.html
 SUBST_SED.apachevers=		-e "s|connection->remote_ip|connection->client_ip|g"
-SUBST_MESSAGE.apachevers= 	Fixing perl files for apache > 2.2.
-.endif
+SUBST_MESSAGE.apachevers=	Fixing perl files for apache > 2.2.
 
 do-build:
 	${RM} -f ${WRKSRC:Q}/html/doc/ChangeLog.txt
@@ -143,15 +140,15 @@ do-build:
 	done
 	cd ${WRKSRC:Q} && \
 	${FIND} . \( -name '*.orig' -o -name '*.bak' \) -print | ${XARGS} ${RM} -f
-	${CP} ${DISTDIR}/oui.txt ${WRKSRC:Q}
+	${CP} ${DISTDIR}/${OUI_TXT} ${WRKSRC:Q}
 
 do-install:
-	${RM} -f ${WRKSRC:Q}/bin/netdisco_daemon
 	cd ${WRKSRC:Q} && pax -rw -pp . ${DESTDIR}${PREFIX:Q}/netdisco
 	set -e; \
 	for i in netdisco.conf netdisco-topology.txt netdisco.crontab \
 	    netdisco_apache.conf netdisco_apache_dir.conf; do \
 		${MV} ${DESTDIR}${PREFIX:Q}/netdisco/"$$i" ${DESTDIR}${EGDIR:Q}/ ;\
 	done
+	${RM} -f ${DESTDIR}${PREFIX:Q}/netdisco/bin/netdisco_daemon
 
 .include "../../mk/bsd.pkg.mk"

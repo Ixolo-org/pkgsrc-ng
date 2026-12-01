@@ -1,6 +1,11 @@
-$NetBSD: distinfo,v 1.6 2015/11/04 02:00:03 agc Exp $
+$NetBSD: distinfo,v 1.15 2026/02/16 19:01:02 wiz Exp $
 
-SHA1 (py-html5lib/0.999.tar.gz) = 2f1c63ab3b032f76cc8bb737eb4be134cc62ea61
-RMD160 (py-html5lib/0.999.tar.gz) = d20fde598f8ab0e09cd71e78abc670e5c16e4f6e
-SHA512 (py-html5lib/0.999.tar.gz) = 1e9b359c70012af80f20bf82ac87966fbc6cb6f4417f5fa217964b67e54ec9877851249acd0551c28dce4198a244cf9a16def3dde2167061ca08f5f4be5f4168
-Size (py-html5lib/0.999.tar.gz) = 122652 bytes
+BLAKE2s (html5lib-1.1.tar.gz) = de98dc78f784829b373e37ad38851c062983d16b91322a32a2a77113e34b3240
+SHA512 (html5lib-1.1.tar.gz) = af7c29591007fded99be6c38e3d0ae5a4ac32d71d26046a615918ae732cb1c1ecbf754f47ceca1a53726c3843f3ecea7af87a7362281b45ff3af495815818626
+Size (html5lib-1.1.tar.gz) = 272215 bytes
+SHA1 (patch-html5lib_tests_conftest.py) = 06e0f98f0ed4520e93366e4eba3d954daaa044d9
+SHA1 (patch-html5lib_tests_sanitizer.py) = 7ef8278779354a83b59001b1c4eb726e668b58ef
+SHA1 (patch-html5lib_tests_tokenizer.py) = 069535e27579ab9e297986da60ea5072ea15c4f8
+SHA1 (patch-html5lib_tests_tree__construction.py) = 471730a2408cb7c46e1d76448101f6a708b298f4
+SHA1 (patch-requirements-test.txt) = e9c89a4bbd6fac87f5143bc4b1f0016993c14450
+SHA1 (patch-setup.py) = a2f6c4d074f33342b3f34295d4db80ad62649282

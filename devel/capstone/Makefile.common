@@ -1,12 +1,12 @@
-# $NetBSD: Makefile.common,v 1.1 2016/06/13 01:51:04 kamil Exp $
+# $NetBSD: Makefile.common,v 1.10 2026/06/11 07:23:26 wiz Exp $
 #
 # used by devel/py-capstone/Makefile
 
-DISTNAME=	capstone-3.0.4
+DISTNAME=	capstone-5.0.9
 CATEGORIES=	devel
-MASTER_SITES=	${MASTER_SITE_GITHUB:=aquynh/}
+MASTER_SITES=	${MASTER_SITE_GITHUB:=capstone-engine/}
 
-HOMEPAGE=	http://www.capstone-engine.org/
+HOMEPAGE=	https://www.capstone-engine.org/
 
 DISTINFO_FILE=	${.CURDIR}/../../devel/capstone/distinfo
 PATCHDIR=	${.CURDIR}/../../devel/capstone/patches

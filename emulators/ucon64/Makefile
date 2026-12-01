@@ -1,31 +1,36 @@
-# $NetBSD: Makefile,v 1.10 2012/10/03 12:55:20 asau Exp $
-#
+# $NetBSD: Makefile,v 1.21 2021/11/24 12:05:18 wiz Exp $
 
-DISTNAME=		ucon64-2.0.0-src
+DISTNAME=		ucon64-2.2.2-src
 PKGNAME=		${DISTNAME:S/-src//}
-PKGREVISION=		2
 CATEGORIES=		emulators
 MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=ucon64/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://ucon64.sourceforge.net/
+HOMEPAGE=		https://ucon64.sourceforge.io/
 COMMENT=		Emulator ROM and disk image converter and inspector
+LICENSE=		gnu-gpl-v2
 
 WRKSRC=			${WRKDIR}/${DISTNAME}/src
 
-CONFIGURE_ARGS+=	--disable-discmage # requires some work
-CONFIGURE_ARGS+=	--disable-dload
-CPPFLAGS+=		-D__unix__
-GNU_CONFIGURE=		yes
-USE_TOOLS+=		gmake
-CHECK_PORTABILITY_SKIP+=install_beos.sh
+.include "../../mk/bsd.prefs.mk"
 
-INSTALLATION_DIRS=	bin share/examples/ucon64 share/doc/ucon64/images
+# parallel port I/O works on i386 and x86_64, but cannot work on macOS, even on Intel
+.if (${MACHINE_ARCH} == "i386" || ${MACHINE_ARCH} == "x86_64") && ${OPSYS} != "Darwin"
+# --enable-parallel is default
+CONFIGURE_ARGS+=	--with-libcd64
+.else
+# --without-libcd64 is default
+CONFIGURE_ARGS+=	--disable-parallel
+.endif
+
+GNU_CONFIGURE=			yes
+USE_TOOLS+=			gmake
+CHECK_PORTABILITY_SKIP+=	install_beos.sh
+
+INSTALLATION_DIRS=	bin share/doc/ucon64/images
 
 do-install:
 	${INSTALL_PROGRAM} ${WRKSRC}/ucon64 ${DESTDIR}${PREFIX}/bin
-	${INSTALL_DATA} ${WRKSRC}/[a-z]*.txt \
-		${DESTDIR}${PREFIX}/share/examples/ucon64
 	${INSTALL_DATA} ${WRKDIR}/${DISTNAME}/*.html \
 		${DESTDIR}${PREFIX}/share/doc/ucon64
 	${INSTALL_DATA} ${WRKDIR}/${DISTNAME}/images/* \

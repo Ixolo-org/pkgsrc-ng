@@ -1,8 +1,8 @@
-# $NetBSD: Makefile,v 1.2 2013/11/17 17:07:05 minskim Exp $
+# $NetBSD: Makefile,v 1.4 2024/03/24 10:59:42 markd Exp $
 
 DISTNAME=	ttfutils
-PKGNAME=	tex-${DISTNAME}-2013
-TEXLIVE_REV=	31355
+PKGNAME=	tex-${DISTNAME}-2024
+TEXLIVE_REV=	70015
 
 MAINTAINER=	minskim@NetBSD.org
 COMMENT=	Data files for TeX Live TTF utilities

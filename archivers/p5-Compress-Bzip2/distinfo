@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.12 2016/04/17 13:59:18 wen Exp $
+$NetBSD: distinfo,v 1.17 2021/10/26 09:57:12 nia Exp $
 
-SHA1 (Compress-Bzip2-2.24.tar.gz) = 6dcc77c7cc6caab6ea3c69a05c3b4dd2bfcc9e2e
-RMD160 (Compress-Bzip2-2.24.tar.gz) = d1309d6adc5781086d860e02bd8f2afb4a92c743
-SHA512 (Compress-Bzip2-2.24.tar.gz) = a451ea967911077dbb40a104ac527fe5ec7c626ec8d412526323463145fa119351b80f1393e5403add1ac2f01e3c44fb45623fdb13a15068fa4967f33833ee93
-Size (Compress-Bzip2-2.24.tar.gz) = 886898 bytes
+BLAKE2s (Compress-Bzip2-2.28.tar.gz) = 12d6640d5c28aa15a0076d307576bb25a407e850e49a419580fc9bb9c5595d1d
+SHA512 (Compress-Bzip2-2.28.tar.gz) = 3b00eab4cec4ec62c2b590dc63e92b4f167407edcee3bdb6581d570bc82c47b6152eb0f21a8b748ac49e87c89a1b99358785609e8f832da16107b6cdc4d9e852
+Size (Compress-Bzip2-2.28.tar.gz) = 895637 bytes

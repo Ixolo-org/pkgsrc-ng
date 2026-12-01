@@ -1,15 +1,13 @@
-# $NetBSD: Makefile,v 1.82 2015/03/07 15:30:58 mef Exp $
+# $NetBSD: Makefile,v 1.92 2023/11/12 13:23:22 wiz Exp $
 
 DISTNAME=	xpdf-3.04
 CATEGORIES=	print
-MASTER_SITES=	ftp://ftp.foolabs.com/pub/xpdf/ \
-		${MASTER_SITE_SUNSITE:=apps/graphics/viewers/X/xpdf/} \
-		http://gd.tuwien.ac.at/publishing/xpdf/
-PKGREVISION=	1
+MASTER_SITES=	https://dl.xpdfreader.com/old/
+PKGREVISION=	3
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.foolabs.com/xpdf/
-COMMENT=	Display tool for PDF files
+HOMEPAGE=	https://www.xpdfreader.com/
+COMMENT=	Display tool for PDF files (Motif version)
 LICENSE=	gnu-gpl-v2
 
 MAKE_JOBS_SAFE=	no
@@ -39,9 +37,9 @@ SUBST_CLASSES+=		paths
 #SUBST_FILES.paths=	doc/pdffonts.1 doc/pdfimages.1 doc/pdfinfo.1
 #SUBST_FILES.paths+=	doc/pdftoppm.1 doc/pdftops.1 doc/pdftotext.1
 SUBST_FILES.paths+=	doc/sample-xpdfrc doc/xpdf.1 doc/xpdfrc.5
-SUBST_SED.paths+=	-e 's,@PREFIX@,${PREFIX},g'
-SUBST_SED.paths+=	-e 's,@PKG_SYSCONFDIR@,${PKG_SYSCONFDIR},g'
-SUBST_STAGE.paths=	post-patch
+SUBST_VARS.paths=	PREFIX
+SUBST_VARS.paths+=	PKG_SYSCONFDIR
+SUBST_STAGE.paths=	pre-configure
 
 OWN_DIRS=		share/xpdf
 

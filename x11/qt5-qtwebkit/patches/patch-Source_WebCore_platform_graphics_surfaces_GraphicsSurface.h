@@ -1,4 +1,4 @@
-$NetBSD: patch-Source_WebCore_platform_graphics_surfaces_GraphicsSurface.h,v 1.1 2014/12/30 17:23:48 adam Exp $
+$NetBSD: patch-Source_WebCore_platform_graphics_surfaces_GraphicsSurface.h,v 1.3 2025/01/24 11:54:37 wiz Exp $
 
 * Treat *BSD like Linux
 

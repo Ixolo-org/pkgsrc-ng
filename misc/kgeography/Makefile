@@ -1,16 +1,21 @@
-# $NetBSD: Makefile,v 1.32 2016/03/05 11:28:56 jperkin Exp $
+# $NetBSD: Makefile,v 1.97 2026/09/06 11:02:59 markd Exp $
 
-DISTNAME=	kgeography-${_KDE_VERSION}
-PKGREVISION=	3
+DISTNAME=	kgeography-${KAPPSVER}
 CATEGORIES=	misc
+
+HOMEPAGE=	https://kde.org/applications/education/kgeography/
 COMMENT=	KDE geography trainer
+LICENSE=	gnu-gpl-v2 AND gnu-fdl-v1.2
 
-.include "../../meta-pkgs/kde4/Makefile.kde4"
+.include "../../meta-pkgs/kde/applications.mk"
 
-.include "../../meta-pkgs/kde4/kde4.mk"
+TOOL_DEPENDS+=	kf6-kdoctools>=6.18.0:../../devel/kf6-kdoctools
 
+USE_TOOLS+=	msgmerge
+
+.include "../../devel/kf6-kcrash/buildlink3.mk"
 .include "../../graphics/hicolor-icon-theme/buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
-.include "../../x11/kdelibs4/buildlink3.mk"
-
+.include "../../x11/kf6-kxmlgui/buildlink3.mk"
+.include "../../x11/qt6-qtbase/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

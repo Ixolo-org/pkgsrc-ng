@@ -1,15 +1,15 @@
-# $NetBSD: Makefile,v 1.3 2016/08/03 10:23:13 adam Exp $
+# $NetBSD: Makefile,v 1.40 2026/09/02 19:03:50 wiz Exp $
 
-PKGREVISION= 2
+PKGREVISION= 29
 .include "../../meta-pkgs/xfce4/Makefile.common"
 
-DISTNAME=	thunar-media-tags-plugin-0.2.1
+DISTNAME=	thunar-media-tags-plugin-0.3.0
 PKGNAME=	xfce4-${DISTNAME}
 CATEGORIES=	multimedia
-MASTER_SITES=	http://archive.xfce.org/src/thunar-plugins/thunar-media-tags-plugin/0.2/
+MASTER_SITES=	http://archive.xfce.org/src/thunar-plugins/thunar-media-tags-plugin/0.3/
 
-MAINTAINER=	gls@NetBSD.org
-HOMEPAGE=	http://goodies.xfce.org/projects/thunar-plugins/thunar-media-tags-plugin
+MAINTAINER=	youri@NetBSD.org
+HOMEPAGE=	https://goodies.xfce.org/projects/thunar-plugins/thunar-media-tags-plugin
 COMMENT=	Thunar media tags plugin
 
 .include "../../audio/taglib/buildlink3.mk"

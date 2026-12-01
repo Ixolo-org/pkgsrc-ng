@@ -1,44 +1,40 @@
-# $NetBSD: Makefile,v 1.51 2014/10/09 14:06:39 wiz Exp $
+# $NetBSD: Makefile,v 1.56 2025/10/12 00:57:38 mrg Exp $
 
 DISTNAME=	mm2.7
 PKGNAME=	metamail-2.7
-PKGREVISION=	11
+PKGREVISION=	12
 CATEGORIES=	mail
-MASTER_SITES=	http://ftp.funet.fi/pub/unix/mail/metamail/	\
-		ftp://ftp.research.telcordia.com/pub/nsb/
+MASTER_SITES=	http://ftp.funet.fi/pub/unix/mail/metamail/
 EXTRACT_SUFX=	.tar.Z
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 COMMENT=	Implementation of MIME, the Multipurpose Internet Mail Extensions
 
-CONFLICTS+=	mm-2.7
+CONFLICTS+=	mm-2.7{,nb*}
 
-WRKSRC=			${WRKDIR}/${DISTNAME}/src
+WRKSRC=		${WRKDIR}/${DISTNAME}/src
 
 CFLAGS.Linux+=	-DLINUX
 CFLAGS.SunOS+=	-DSYSV
+#CFLAGS.NetBSD+=	-Wno-implicit-int -Wno-implicit-function-declaration -Wno-builtin-declaration-mismatch -Wno-incompatible-pointer-types
 MAKE_ENV+=	PKG_SYSCONFDIR=${PKG_SYSCONFDIR} CHMOD=${CHMOD:Q} SED=${SED:Q}
 
 EGDIR=		${PREFIX}/share/examples/metamail
 CONF_FILES=	${EGDIR}/mailcap ${PKG_SYSCONFDIR}/mailcap
 USE_TOOLS+=	bdftopcf csh:run
 
-REPLACE_CSH=	bin/audiocompose bin/audiosend bin/extcompose
-REPLACE_CSH+=	bin/getfilename bin/mailserver bin/mailto-hebrew
-REPLACE_CSH+=	bin/metasend bin/patch-metamail bin/showaudio
-REPLACE_CSH+=	bin/showexternal bin/shownonascii bin/showpartial
-REPLACE_CSH+=	bin/showpicture bin/sun-audio-file bin/sun-message.csh
-REPLACE_CSH+=	bin/sun-to-mime
-REPLACE_CSH+=	fonts/Xmailto-hebrew fonts/Xshownonascii
+REPLACE_CSH=	bin/* fonts/*
 
 INSTALLATION_DIRS=	bin ${PKGMANDIR}/man1 ${PKGMANDIR}/man4 ${EGDIR}
 
-SUBST_CLASSES+=		awk sys
-SUBST_STAGE.awk=	post-patch
+SUBST_CLASSES+=		awk
+SUBST_STAGE.awk=	pre-configure
 SUBST_MESSAGE.awk=	Adjusting the path to awk
 SUBST_FILES.awk=	bin/sun2mime
 SUBST_SED.awk=		-e "s|/bin/nawk|${AWK}|"
-SUBST_STAGE.sys=	post-patch
+
+SUBST_CLASSES+=		sys
+SUBST_STAGE.sys=	pre-configure
 SUBST_MESSAGE.sys=	Adjusting the path for PKG_SYSCONFDIR.
 SUBST_FILES.sys=	config.h
 SUBST_SED.sys=		-e "s|PKG_SYSCONFDIR|\"${PKG_SYSCONFDIR}\"|g"

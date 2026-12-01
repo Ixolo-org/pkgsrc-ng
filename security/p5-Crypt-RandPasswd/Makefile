@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.19 2016/06/08 19:24:21 wiz Exp $
+# $NetBSD: Makefile,v 1.31 2026/07/16 19:04:45 wiz Exp $
 #
 
-DISTNAME=		Crypt-RandPasswd-0.06
+DISTNAME=		Crypt-RandPasswd-0.07
 PKGNAME=		p5-${DISTNAME}
-PKGREVISION=		1
+PKGREVISION=		5
 CATEGORIES=		security perl5
 MASTER_SITES=		${MASTER_SITE_PERL_CPAN:=Crypt/}
 
 MAINTAINER=		he@NetBSD.org
-HOMEPAGE=		http://search.cpan.org/dist/Crypt-RandPasswd/
+HOMEPAGE=		https://metacpan.org/release/Crypt-RandPasswd
 COMMENT=		Random password generator based on FIPS-181
 LICENSE=		${PERL5_LICENSE}
 

@@ -1,45 +1,62 @@
-# $NetBSD: Makefile,v 1.47 2016/08/17 00:06:43 ryoon Exp $
+# $NetBSD: Makefile,v 1.116 2026/09/02 19:03:41 wiz Exp $
 
-DISTNAME=	gpac-0.5.2
-PKGREVISION=	4
+DISTNAME=	gpac-2.4.0
+PKGREVISION=	3
 CATEGORIES=	multimedia
 MASTER_SITES=	${MASTER_SITE_GITHUB:=gpac/}
 GITHUB_TAG=	v${PKGVERSION_NOREV}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://gpac.wp.mines-telecom.fr/
+HOMEPAGE=	https://gpac.io/
 COMMENT=	Open source multimedia framework
 LICENSE=	gnu-lgpl-v2.1
 
-USE_TOOLS+=	gmake grep gsed pkg-config
-USE_LANGUAGES=	c c++
+USE_LANGUAGES=		c c++
+USE_TOOLS+=		gmake grep gsed pkg-config
 # not really GNU configure, but close enough
-GNU_CONFIGURE=	yes
-
-.include "../../mk/bsd.prefs.mk"
-
+GNU_CONFIGURE=		yes
+CONFIGURE_ARGS+=	--disable-opt
 CONFIGURE_ARGS+=	--disable-wx
-CONFIGURE_ARGS+=	--X11-path=${X11BASE}
 CONFIGURE_ARGS+=	--enable-pic
 CONFIGURE_ARGS+=	--extra-cflags="${CFLAGS}"
 CONFIGURE_ARGS+=	--extra-ldflags="${LDFLAGS}"
 CFLAGS+=		-I${BUILDLINK_PREFIX.faad2}/${BUILDLINK_INCDIRS.faad2}
 
+# malloc_usable_size()
+LDFLAGS.NetBSD+=	-ljemalloc
+
+# Pre-generate header and avoid git dependency.
+pre-build:
+	${ECHO} "#define GPAC_GIT_REVISION \"release\"" > ${WRKSRC}/include/gpac/revision.h
+
+.include "../../mk/bsd.prefs.mk"
+
+.if ${SHLIB_TYPE} == "dylib"
+PLIST_SUBST+=	LIBEXT=dylib
+post-install:
+	cd ${DESTDIR}${PREFIX} && find lib/gpac -name "*.dylib" | while read lib; do \
+		install_name_tool -id ${PREFIX}/$${lib} $${lib}; \
+	done
+.else
+PLIST_SUBST+=		LIBEXT=so
+.endif
+
+.include "options.mk"
+
 .include "../../audio/faad2/buildlink3.mk"
 .include "../../audio/liba52/buildlink3.mk"
 .include "../../audio/libmad/buildlink3.mk"
-.include "../../audio/pulseaudio/buildlink3.mk"
+.include "../../audio/libvorbis/buildlink3.mk"
 .include "../../devel/zlib/buildlink3.mk"
 .include "../../graphics/freetype2/buildlink3.mk"
-.include "../../mk/jpeg.buildlink3.mk"
+.include "../../graphics/hicolor-icon-theme/buildlink3.mk"
+.include "../../graphics/openjpeg/buildlink3.mk"
 .include "../../graphics/png/buildlink3.mk"
-# doesn't work yet
-#.include "../../lang/spidermonkey/buildlink3.mk"
-.include "../../multimedia/ffmpeg2/buildlink3.mk"
+.include "../../multimedia/ffmpeg7/buildlink3.mk"
 .include "../../multimedia/libogg/buildlink3.mk"
+.include "../../multimedia/libtheora/buildlink3.mk"
 .include "../../multimedia/xvidcore/buildlink3.mk"
 .include "../../security/openssl/buildlink3.mk"
-.include "../../x11/libX11/buildlink3.mk"
-.include "../../x11/libXv/buildlink3.mk"
-.include "../../mk/oss.buildlink3.mk"
+.include "../../mk/atomic64.mk"
+.include "../../mk/jpeg.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

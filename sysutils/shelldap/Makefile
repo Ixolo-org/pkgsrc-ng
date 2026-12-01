@@ -1,24 +1,23 @@
-# $NetBSD: Makefile,v 1.15 2016/07/09 06:39:02 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.24 2026/02/08 10:52:11 wiz Exp $
 
-PKGNAME=	shelldap-1.3.0
-PKGREVISION=	2
-DISTNAME=	ceb8bd75e05b
+PKGNAME=	shelldap-1.5.1
+PKGREVISION=	4
+DISTNAME=	c06315e
 CATEGORIES=	sysutils
-MASTER_SITES=	http://code.martini.nu/shelldap/archive/
+MASTER_SITES=	http://code.martini.nu/mahlon/shelldap/archive/
 EXTRACT_SUFX=	.zip
 
 MAINTAINER=	imil@NetBSD.org
-HOMEPAGE=	http://projects.martini.nu/shelldap
+HOMEPAGE=	http://code.martini.nu/mahlon/shelldap
 COMMENT=	Shell-like interface for browsing LDAP servers
 LICENSE=	modified-bsd
 
 DEPENDS+=	p5-YAML-Syck>=1.15:../../textproc/p5-YAML-Syck
 DEPENDS+=	p5-Term-Shell>=0.02:../../devel/p5-Term-Shell
 #DEPENDS+=	{perl>=5.13.6,p5-Digest-MD5>=2.51}:../../security/p5-Digest-MD5
-DEPENDS+=	p5-Algorithm-Diff>=1.1902:../../devel/p5-Algorithm-Diff
+DEPENDS+=	p5-Algorithm-Diff>=0:../../devel/p5-Algorithm-Diff
 DEPENDS+=	p5-perl-ldap>=0.40.01:../../databases/p5-perl-ldap
-DEPENDS+=	p5-Term-ReadLine>=1.20:../../devel/p5-Term-ReadLine
+DEPENDS+= 	p5-Tie-IxHash>=1.23:../../devel/p5-Tie-IxHash
 
 WRKSRC=		${WRKDIR}/shelldap-${DISTNAME}
 USE_LANGUAGES=	# none

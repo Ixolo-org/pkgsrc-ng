@@ -1,56 +1,60 @@
-# $NetBSD: Makefile,v 1.102 2016/08/03 10:23:17 adam Exp $
+# $NetBSD: Makefile,v 1.181 2026/09/02 19:04:04 wiz Exp $
 
-DISTNAME=	unison-2.48.4
-PKGREVISION=	1
+DISTNAME=	unison-2.54.0
+#PKGREVISION=	0
+PKGREVISION=	2
 CATEGORIES=	net
-MASTER_SITES=	http://www.seas.upenn.edu/~bcpierce/unison/download/releases/stable/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=bcpierce00/}
+GITHUB_TAG=	v${PKGVERSION_NOREV}
 
-MAINTAINER=	tonio@NetBSD.org
-HOMEPAGE=	http://www.cis.upenn.edu/~bcpierce/unison/
+MAINTAINER=	gdt@NetBSD.org
+HOMEPAGE=	https://github.com/bcpierce00/unison
+#HOMEPAGE+=	https://www.cis.upenn.edu/~bcpierce/unison/
 COMMENT=	File-synchronization tool
 LICENSE=	gnu-gpl-v3
 
-.if (${MACHINE_ARCH} == "arm")
-BUILDLINK_ABI_DEPENDS.ocaml+=	ocaml>=3.12.0nb2
-.else
-BUILDLINK_ABI_DEPENDS.ocaml+=	ocaml>=3.11.2
-.endif
-BUILDLINK_API_DEPENDS.ocaml-lablgtk+= ocaml-lablgtk>=2.16.0
-
-# docs: unison-manual.pdf/html/ps/dvi
-WRKSRC=		${WRKDIR}/src
-USE_TOOLS+=	gmake
+USE_TOOLS+=	bash pkg-config
+# \todo Explain
 MAKE_FLAGS+=	CFLAGS=""
+ALL_ENV+=	PREFIX=${PREFIX}
+ALL_ENV+=	MANDIR=${PREFIX}/${PKGMANDIR}
 MAKE_ENV+=	HOME=${WRKDIR:Q}
 
-.include "options.mk"
-.include "../../mk/bsd.prefs.mk"
+.include "../../lang/ocaml/ocaml.mk"
 
-.if (${MACHINE_ARCH} == "i386") || (${MACHINE_ARCH} == "powerpc") || (${MACHINE_ARCH} == "sparc") || (${MACHINE_ARCH}=="arm") || (${MACHINE_ARCH} == "x86_64")
+# Unison will use ocamlopt if possible, and otherwise ocamlc, but
+# passing NATIVE lets pkgsrc build byte code on a native platform,
+# should that be desired.
+.if ${OCAML_USE_OPT_COMPILER} == "yes"
 MAKE_FLAGS+=	NATIVE=true
 .else
 MAKE_FLAGS+=	NATIVE=false
 .endif
 
-.include "../../mk/pthread.buildlink3.mk"
+# Avoid unison's build system auto-detecting lablgtk and trying to use
+# it, if not bl3ed.
+BUILD_TARGET=	tui manpage
 
-.if defined(PTHREAD_TYPE) && (${PTHREAD_TYPE} != "none")
-MAKE_FLAGS+=	THREADS=true
-.endif
+# bsd.prefs.mk, included also by options, must be after ocaml to get
+# _PKGSRC_MKPIE set correctly.
+.include "options.mk"
+.include "../../mk/bsd.prefs.mk"
 
-BUILD_TARGET=	buildexecutable
-
-INSTALLATION_DIRS=	bin
+# Unison does not install non-man docs
 INSTALLATION_DIRS+=	share/doc/unison
 
 post-install:
-	${INSTALL_MAN} ${WRKSRC}/BUGS.txt ${DESTDIR}${PREFIX}/share/doc/unison
-	${INSTALL_MAN} ${WRKSRC}/CONTRIB ${DESTDIR}${PREFIX}/share/doc/unison
-	${INSTALL_MAN} ${WRKSRC}/COPYING ${DESTDIR}${PREFIX}/share/doc/unison
-	${INSTALL_MAN} ${WRKSRC}/NEWS ${DESTDIR}${PREFIX}/share/doc/unison
-	${INSTALL_MAN} ${WRKSRC}/README ${DESTDIR}${PREFIX}/share/doc/unison
-	${INSTALL_MAN} ${WRKSRC}/ROADMAP.txt ${DESTDIR}${PREFIX}/share/doc/unison
-	${INSTALL_MAN} ${WRKSRC}/TODO.txt ${DESTDIR}${PREFIX}/share/doc/unison
+	${INSTALL_MAN} ${WRKSRC}/src/COPYING ${DESTDIR}${PREFIX}/share/doc/unison
+	${INSTALL_MAN} ${WRKSRC}/CONTRIBUTING.md ${DESTDIR}${PREFIX}/share/doc/unison
+	${INSTALL_MAN} ${WRKSRC}/INSTALL.md ${DESTDIR}${PREFIX}/share/doc/unison
+	${INSTALL_MAN} ${WRKSRC}/NEWS.md ${DESTDIR}${PREFIX}/share/doc/unison
+
+TEST_TARGET=		test
+
+.include "../../mk/pthread.buildlink3.mk"
+.if defined(PTHREAD_TYPE) && (${PTHREAD_TYPE} != "none")
+MAKE_FLAGS+=	THREADS=true
+.endif
 
 .include "../../lang/ocaml/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

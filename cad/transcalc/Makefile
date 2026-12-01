@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.44 2016/08/03 10:22:33 adam Exp $
+# $NetBSD: Makefile,v 1.73 2026/09/02 19:01:05 wiz Exp $
 #
 
 DISTNAME=	transcalc-0.14
-PKGREVISION=	26
+PKGREVISION=	51
 CATEGORIES=	cad
-MASTER_SITES=	http://transcalc.sourceforge.net/
+MASTER_SITES=	https://transcalc.sourceforge.net/
 #MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=transcalc/}
 
-MAINTAINER=	dmcmahill@NetBSD.org
-HOMEPAGE=	http://transcalc.sourceforge.net/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://transcalc.sourceforge.net/
 COMMENT=	Transmission line analysis/synthesis
 
 GNU_CONFIGURE=	YES

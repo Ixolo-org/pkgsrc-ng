@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2016/06/16 04:05:59 markd Exp $
+$NetBSD: distinfo,v 1.30 2026/03/28 23:33:59 markd Exp $
 
-SHA1 (tex-babel-40706/babel.doc.tar.xz) = 8fdcece13fa683a05dd2dde466e64f00e4babca5
-RMD160 (tex-babel-40706/babel.doc.tar.xz) = 14d25cff1f92c42970748b5dbccf1aa4fc09eb95
-SHA512 (tex-babel-40706/babel.doc.tar.xz) = fae6f59695f00fd5afdbd9e5fdcadf69c793a9e0928f02bc975288480d20f7a318a2f223b2b4940aff9bf199717e6f54f12c143b5c85c1e6fdce90c5dad78da1
-Size (tex-babel-40706/babel.doc.tar.xz) = 397176 bytes
+BLAKE2s (babel.doc.r78485.tar.xz) = b004e81cff524b4aa74a8c6ce15eea54da9fdb3cc64f555f648b68fea36323fa
+SHA512 (babel.doc.r78485.tar.xz) = dd263a6bfc9433eb87b2db0399f0d4e1bdca18b9e32322aec1a14aa9373926ce519cccd9cd390f214cafb333cea10b3168e8be5ee1bbb8a5e2600712016e1cfa
+Size (babel.doc.r78485.tar.xz) = 1170084 bytes

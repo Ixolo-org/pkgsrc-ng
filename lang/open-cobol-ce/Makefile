@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.2 2015/08/18 07:31:10 wiz Exp $
+# $NetBSD: Makefile,v 1.5 2022/12/13 13:23:21 jperkin Exp $
 
 DISTNAME=	open-cobol-ce-1.1.r59
 PKGNAME=	${DISTNAME:S/.r/./}
@@ -7,7 +7,7 @@ CATEGORIES=	lang
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=open-cobol/}
 
 MAINTAINER=	ryoon@NetBSD.org
-HOMEPAGE=	http://sourceforge.net/projects/open-cobol/
+HOMEPAGE=	https://sourceforge.net/projects/open-cobol/
 COMMENT=	OpenCOBOL CE compiler
 LICENSE=	gnu-gpl-v2
 
@@ -18,7 +18,8 @@ BDB_ACCEPTED=		db4
 WRKSRC=			${WRKDIR}/open-cobol-ce-1.1
 GNU_CONFIGURE=		yes
 USE_LIBTOOL=		yes
-USE_PKGLOCALEDIR=	yes
+
+CONFIGURE_ARGS+=	--disable-nls
 
 #BUILDLINK_TRANSFORM+=	l:db:db4
 
@@ -28,7 +29,7 @@ SUBST_MESSAGE.bdb=	Fixing runrime error.
 SUBST_STAGE.bdb=	pre-configure
 SUBST_FILES.bdb=	configure
 SUBST_SED.bdb=		-e 's,db-4.4,db4,g'
-#SUBST_SED.bdb+=		-e 's,ncurses,curses,g'
+#SUBST_SED.bdb+=	-e 's,ncurses,curses,g'
 
 TEST_TARGET=		check
 

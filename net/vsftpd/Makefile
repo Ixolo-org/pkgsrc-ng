@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.43 2016/04/12 08:07:50 wiz Exp $
+# $NetBSD: Makefile,v 1.53 2023/10/24 22:10:37 wiz Exp $
 
-DISTNAME=	vsftpd-2.3.4
-PKGREVISION=	5
+DISTNAME=	vsftpd-3.0.5
+PKGREVISION=	1
 CATEGORIES=	net
-MASTER_SITES=	http://security.appspot.com/downloads/
+MASTER_SITES=	https://security.appspot.com/downloads/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://vsftpd.beasts.org/
+HOMEPAGE=	https://security.appspot.com/vsftpd.html
 COMMENT=	FTP server that aims to be very secure
 LICENSE=	gnu-gpl-v2
 
@@ -31,18 +31,25 @@ INSTALLATION_DIRS=	libexec ${PKGMANDIR}/man5 ${PKGMANDIR}/man8 \
 
 SUBST_CLASSES+=		paths
 SUBST_FILES.paths=	vsftpd.8 vsftpd.conf.5 vsftpd.conf
-SUBST_SED.paths+=	-e 's,@PKG_SYSCONFDIR@,${PKG_SYSCONFDIR},g'
-SUBST_STAGE.paths=	post-patch
+SUBST_VARS.paths+=	PKG_SYSCONFDIR VARBASE
+SUBST_STAGE.paths=	pre-configure
 
 MAKE_ENV+=		LIBS=${LIBS:Q}
 
 .include "../../mk/bsd.prefs.mk"
 
 .if ${OPSYS} == "SunOS" && ${OS_VERSION} == "5.11"
-SUBST_CLASSES+=		dirfd
-SUBST_STAGE.dirfd=	pre-build
-SUBST_FILES.dirfd=	port/solaris_bogons.h
-SUBST_SED.dirfd=	-e '/dirfd_extras/d'
+SUBST_CLASSES+=			dirfd
+SUBST_STAGE.dirfd=		pre-build
+SUBST_FILES.dirfd=		port/solaris_bogons.h
+SUBST_SED.dirfd=		-e '/dirfd_extras/d'
+.endif
+.if !empty(PKGSRC_COMPILER:Mclang)
+SUBST_CLASSES+=			idirafter
+SUBST_MESSAGE.idirafter=	Fix buggy -idirafter for clang
+SUBST_STAGE.idirafter=		pre-build
+SUBST_FILES.idirafter=		Makefile
+SUBST_SED.idirafter=		-e 's,-idirafter ,-I,'
 .endif
 
 VSFTPD_USER?=	vsftpd
@@ -53,7 +60,7 @@ PKG_USERS=	${VSFTPD_USER}:${VSFTPD_GROUP}
 PKG_GROUPS_VARS+=	VSFTPD_GROUP
 PKG_USERS_VARS+=	VSFTPD_USER
 
-CFLAGS+=	-DPKG_SYSCONFDIR="\"${PKG_SYSCONFDIR}\""
+CFLAGS+=	-DPKG_SYSCONFDIR="\"${PKG_SYSCONFDIR}\"" -DVARBASE="\"${VARBASE}\""
 LIBS.SunOS=	-lsocket -lnsl -lrt -lsendfile -lresolv
 
 .include "options.mk"

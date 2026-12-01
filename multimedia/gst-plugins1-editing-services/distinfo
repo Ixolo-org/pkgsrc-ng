@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.43 2026/08/06 19:11:10 adam Exp $
+
+BLAKE2s (gst-editing-services-1.28.6.tar.xz) = 659637e22846ce5840d103943e11bb01667411b14bacfecb01c2a39864120ea7
+SHA512 (gst-editing-services-1.28.6.tar.xz) = 08d15f8714506ac31a3d9612bc95f5e1be4708a34b9a2b835f4fe92cfaefb46c20a0d8cc5bdcf8bcff74c2a97d75b1e5b2b286c30188d4c22b37f2f814609042
+Size (gst-editing-services-1.28.6.tar.xz) = 869532 bytes

@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.26 2015/11/07 20:18:41 wiz Exp $
+# $NetBSD: Makefile,v 1.37 2026/07/23 15:03:18 ryoon Exp $
 
-DISTNAME=	less-481
+DISTNAME=	less-704
 CATEGORIES=	misc
 MASTER_SITES=	http://www.greenwoodsoftware.com/less/
 
-MAINTAINER=	bouyer@NetBSD.org
+MAINTAINER=	leot@NetBSD.org
 HOMEPAGE=	http://www.greenwoodsoftware.com/less/
 COMMENT=	Pager similar to more and pg
-LICENSE=	modified-bsd OR gnu-gpl-v2
+LICENSE=	2-clause-bsd OR gnu-gpl-v3
 
 GNU_CONFIGURE=	yes
 

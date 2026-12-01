@@ -1,8 +1,8 @@
-# $NetBSD: Makefile,v 1.21 2016/03/05 11:28:35 jperkin Exp $
+# $NetBSD: Makefile,v 1.65 2026/05/14 16:41:04 ryoon Exp $
 
 DISTNAME=		ufoai-2.2.1
 MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=ufoai/}
-PKGREVISION=		15
+PKGREVISION=		54
 CATEGORIES=		games
 
 DISTFILES=	${DISTNAME}-source.tar.bz2
@@ -13,7 +13,7 @@ WRKSRC=		${WRKDIR}/${DISTNAME}-source
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 COMMENT=	UFO Alien Invasion
-HOMEPAGE=	http://ufoai.sourceforge.net/
+HOMEPAGE=	https://ufoai.sourceforge.net/
 
 GNU_CONFIGURE=	yes
 USE_TOOLS+=	tar gmake bzip2 msgfmt
@@ -23,6 +23,12 @@ INSTALLATION_DIRS=	share/ufoai
 INSTALL_MAKE_FLAGS+=	prefix=${DESTDIR}${PREFIX}
 
 CHECK_INTERPRETER_SKIP+=	share/ufoai/base/maps/*
+
+SUBST_CLASSES+=			rm-destdir
+SUBST_STAGE.rm-destdir=		post-install
+SUBST_FILES.rm-destdir=		${DESTDIR}${PREFIX}/bin/ufo
+SUBST_FILES.rm-destdir+=	${DESTDIR}${PREFIX}/bin/ufoded
+SUBST_SED.rm-destdir=		-e 's,cd ${DESTDIR}/,cd /,'
 
 do-extract:
 	cd ${WRKDIR} && ${BZIP2} -d -c ${DISTDIR}/${DISTNAME}-source.tar.bz2 | ${TAR} -xf -

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.17 2016/07/25 08:20:57 wen Exp $
+$NetBSD: distinfo,v 1.28 2025/01/21 01:58:35 wen Exp $
 
-SHA1 (Getopt-Long-Descriptive-0.100.tar.gz) = dcfe60a2785e5d18c9dbfe17daebd6f17b917161
-RMD160 (Getopt-Long-Descriptive-0.100.tar.gz) = ff320a180b6b7e2d55bba545cc1de80622d420d3
-SHA512 (Getopt-Long-Descriptive-0.100.tar.gz) = 0efd6f707487b9b44d5c3b5c9e46c3718546e44bf1b66c198be6ebfc922e7bdb23a9c57c5a9c0985dc3769617141696750e1bd982457247b679e3bdb5f9f16c7
-Size (Getopt-Long-Descriptive-0.100.tar.gz) = 31366 bytes
+BLAKE2s (Getopt-Long-Descriptive-0.116.tar.gz) = ba63dfffe755ca41e122f613a6f8503dc1ee754be2e9ecc2edb7fe909bb10e28
+SHA512 (Getopt-Long-Descriptive-0.116.tar.gz) = 6c31592b98d8f594fd0d3bcc750120479fa3bd663211ef28ea6607a555c51717cda32679b463e404543392c68fcf289c2a6e51cf93200ec9ea5a43535e5ec438
+Size (Getopt-Long-Descriptive-0.116.tar.gz) = 35928 bytes

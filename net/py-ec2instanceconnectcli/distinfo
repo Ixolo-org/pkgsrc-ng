@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2025/02/13 09:20:07 adam Exp $
+
+BLAKE2s (ec2instanceconnectcli-1.0.3.tar.gz) = c16ea838947f8581aeb14a6889cec2f1789db3d7d0989b63aaeea92c5d6975a0
+SHA512 (ec2instanceconnectcli-1.0.3.tar.gz) = fb09e33450482c753ece0336ae2eab2e74ef82bb2d06ecbec62d912e6e49e2205089659bcf9df4f853d0677cf03633297bc5106c665e2bf46139ba556301b3af
+Size (ec2instanceconnectcli-1.0.3.tar.gz) = 21970 bytes

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.9 2026/09/02 11:48:03 adam Exp $
+
+BLAKE2s (requests_futures-1.1.0.tar.gz) = faa90ef996f314a14715637a99f4ec522274aea73e71fad1d980dcc5f411a3ff
+SHA512 (requests_futures-1.1.0.tar.gz) = 9668d0399f358f84270172cb4258c30fd8a7983ee01e94c6b5266c3683df5886306f62fd304a56369390aaaa57445e12fe8d3f557724bd06488b6e9bb4196d74
+Size (requests_futures-1.1.0.tar.gz) = 17945 bytes

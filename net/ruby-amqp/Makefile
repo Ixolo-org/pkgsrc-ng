@@ -1,15 +1,15 @@
-# $NetBSD: Makefile,v 1.20 2015/12/30 04:22:59 taca Exp $
+# $NetBSD: Makefile,v 1.24 2018/03/14 15:10:47 taca Exp $
 
-DISTNAME=	amqp-1.5.1
+DISTNAME=	amqp-1.8.0
 CATEGORIES=	net
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://github.com/ruby-amqp/amqp
+HOMEPAGE=	https://github.com/ruby-amqp/amqp
 COMMENT=	AMQP client implementation in Ruby/EventMachine
 LICENSE=	ruby-license
 
 DEPENDS+=	${RUBY_PKGPREFIX}-eventmachine>=0:../../devel/ruby-eventmachine
-DEPENDS+=	${RUBY_PKGPREFIX}-amq-protocol>=1.9.2:../../net/ruby-amq-protocol
+DEPENDS+=	${RUBY_PKGPREFIX}-amq-protocol>=2.0.1:../../net/ruby-amq-protocol
 
 .include "../../lang/ruby/gem.mk"
 .include "../../mk/bsd.pkg.mk"

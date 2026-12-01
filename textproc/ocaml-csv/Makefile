@@ -1,34 +1,25 @@
-# $NetBSD: Makefile,v 1.10 2016/07/02 10:11:09 jaapb Exp $
+# $NetBSD: Makefile,v 1.30 2026/03/01 12:38:39 gdt Exp $
 
-VERSION=	1.5
+VERSION=	2.4
+PKGREVISION=	3
 GITHUB_PROJECT=	ocaml-csv
 DISTNAME=	${GITHUB_PROJECT}-${VERSION}
 CATEGORIES=	textproc
 MASTER_SITES=	${MASTER_SITE_GITHUB:=Chris00/}
 
-MAINTAINER=	jaapb@NetBSD.org
-HOMEPAGE=	http://csv.forge.ocamlcore.org/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://github.com/Chris00/ocaml-csv/
 COMMENT=	CSV library for OCaml
 LICENSE=	gnu-lgpl-v2.1
 
-HAS_CONFIGURE=	yes
+#HAS_CONFIGURE=	yes
 USE_LANGUAGES=	c
 
-CONFIGURE_ARGS+=	--destdir "${DESTDIR}" --prefix "${PREFIX}"
+OCAML_USE_DUNE=		yes
+DUNE_BUILD_PACKAGES=	csv
+OPAM_INSTALL_FILES=	${DUNE_BUILD_PACKAGES}
+OCAML_FINDLIB_DIRS=	${DUNE_BUILD_PACKAGES}
 
-OCAML_USE_OASIS=	yes
-
-#SUBST_CLASSES+=	destdir
-#SUBST_STAGE.destdir=    post-configure
-#SUBST_MESSAGE.destdir=  Changing install location to DESTDIR
-#SUBST_FILES.destdir=    setup.ml
-#SUBST_SED.destdir=      -e 's,"install" :: findlib_name,"install" :: "-destdir ${DESTDIR}${PREFIX}/lib/ocaml/site-lib" :: "-ldconf /dev/null" :: findlib_name,'
-
-pre-configure:
-	cd ${WRKSRC} && ${MAKE} setup.ml
-
-.include "../../mk/bsd.prefs.mk"
-
-.include "../../mk/ocaml.mk"
-.include "../../devel/ocaml-oasis/buildlink3.mk"
+.include "options.mk"
+.include "../../lang/ocaml/ocaml.mk"
 .include "../../mk/bsd.pkg.mk"

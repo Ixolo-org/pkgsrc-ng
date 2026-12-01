@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.12 2026/09/07 16:45:59 adam Exp $
+
+BLAKE2s (falcon-4.3.1.tar.gz) = 87ce8e9ab7e6d8a8f7cca786a39af10dedee8698837dd2189efbbbc59f2ecb41
+SHA512 (falcon-4.3.1.tar.gz) = 055ddd6071ebc2922c7d2825ae2180456f75e363d85c5a5df0471da9d1c6af77793ebc362ad1d2b159c1e76070028ec8714d5de0d0673a31b8396328105ecd40
+Size (falcon-4.3.1.tar.gz) = 687415 bytes

@@ -1,8 +1,5 @@
-$NetBSD: distinfo,v 1.23 2015/11/04 00:35:03 agc Exp $
+$NetBSD: distinfo,v 1.35 2026/05/26 12:23:02 adam Exp $
 
-SHA1 (gupnp-0.20.13.tar.xz) = eaec209a94e40dc98ba3af96277d79eeba59ddad
-RMD160 (gupnp-0.20.13.tar.xz) = bb1c41f910de4b14e7babda0fef0420415400a4b
-SHA512 (gupnp-0.20.13.tar.xz) = dfc73a50f93dba84042652556a3fad870137fda3659fac4fe735c3d2cecf94d6908382d88cf85122840dd61017b9348f97edb6ded6d876d5e35058d70f9b8dc1
-Size (gupnp-0.20.13.tar.xz) = 395356 bytes
-SHA1 (patch-ab) = ca3f0a39fa6df960f24b7660f2340ca63a34999a
-SHA1 (patch-ad) = b07b54ba59b0018df9f8d950e3a12ceb5ee174e8
+BLAKE2s (gupnp-1.6.10.tar.xz) = c6ac331e07af4924c0c41069ba0679b993ce2450091c153abb27faf9292b14e4
+SHA512 (gupnp-1.6.10.tar.xz) = c9a91cdef4da79565291f1ade0c683b3015bc89e3849794461bd6d47eccc45cda8fba120ec3422aa77bf6d352d45f82f434e7db5dcb9545fe612d2f34d1c9116
+Size (gupnp-1.6.10.tar.xz) = 1289564 bytes

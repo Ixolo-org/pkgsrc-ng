@@ -1,16 +1,15 @@
-# $NetBSD: Makefile,v 1.8 2016/06/16 04:06:04 markd Exp $
+# $NetBSD: Makefile,v 1.18 2026/03/26 08:07:40 markd Exp $
 
 DISTNAME=	hyphen-ancientgreek
-PKGNAME=	tex-${DISTNAME}-2016
-TEXLIVE_REV=	41189
+PKGNAME=	tex-${DISTNAME}-2026
+TEXLIVE_REV=	78069
 
 MAINTAINER=	minskim@NetBSD.org
 COMMENT=	Hyphenation patterns for ancient Greek
 LICENSE=	lppl-1.3c
 
-CONFLICTS+=	teTeX-texmf<=3.0nb12
-DEPENDS+=	tex-hyphen-base-[0-9]*:../../print/tex-hyphen-base
 DEPENDS+=	tex-hyph-utf8-[0-9]*:../../print/tex-hyph-utf8
+DEPENDS+=	tex-hyphen-base-[0-9]*:../../print/tex-hyphen-base
 
 TEX_HYPHEN_DAT+=	ancientgreek loadhyph-grc.tex
 TEX_HYPHEN_DAT+=	ibycus ibyhyph.tex

@@ -1,8 +1,6 @@
-# $NetBSD: Makefile,v 1.23 2016/07/09 06:38:43 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.34 2025/07/02 05:37:00 markd Exp $
 
 PKGNAME=	nagios-plugin-snmp-${PLUGINSVERSION}
-PKGREVISION=	3
 CATEGORIES=	net sysutils
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
@@ -20,7 +18,7 @@ BINARY_TARGET=	check_snmp check_hpjd
 SCRIPT_TARGET=	check_ifoperstatus check_ifstatus
 SCRIPT_TARGET+=	check_breeze check_wave
 
-.include "../../net/nagios-plugins/Makefile.plugin"
+.include "../../net/nagios-plugins/plugin.mk"
 .include "../../net/net-snmp/buildlink3.mk"
 .include "../../security/openssl/buildlink3.mk"
 .include "../../devel/gettext-lib/buildlink3.mk"

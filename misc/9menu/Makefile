@@ -1,18 +1,18 @@
-# $NetBSD: Makefile,v 1.23 2012/10/08 09:57:15 asau Exp $
+# $NetBSD: Makefile,v 1.25 2020/12/08 11:15:57 nia Exp $
 
-DISTNAME=		9menu-1.8
-PKGREVISION=		1
+DISTNAME=		9menu-1.10
 CATEGORIES=		misc plan9
-MASTER_SITES=		ftp://ftp.freefriends.org/arnold/Source/
-EXTRACT_SUFX=		.shar.gz
+MASTER_SITES=		${MASTER_SITE_GITHUB:=arnoldrobbins/}
+GITHUB_TAG=		${PKGBASE}-release-${PKGVERSION_NOREV}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-COMMENT=		Simple menu patterned after the plan9 user interface
+HOMEPAGE=		https://github.com/arnoldrobbins/9menu
+COMMENT=		Simple menu patterned after the Plan9 user interface
+LICENSE=		9menu-license
 
 MAKE_FILE=		Makefile.noimake
 BUILD_TARGET=		9menu
 
-WRKSRC=			${WRKDIR}
 INSTALLATION_DIRS=	bin ${PKGMANDIR}/man1
 
 do-install:

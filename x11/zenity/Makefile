@@ -1,29 +1,33 @@
-# $NetBSD: Makefile,v 1.84 2016/08/03 10:23:40 adam Exp $
-#
+# $NetBSD: Makefile,v 1.135 2026/09/02 19:05:38 wiz Exp $
 
-DISTNAME=	zenity-2.32.1
-PKGREVISION=	20
+DISTNAME=	zenity-4.0.1
+PKGREVISION=	16
 CATEGORIES=	x11 gnome
-MASTER_SITES=	${MASTER_SITE_GNOME:=sources/zenity/2.32/}
-EXTRACT_SUFX=	.tar.bz2
+MASTER_SITES=	${MASTER_SITE_GNOME:=sources/zenity/${PKGVERSION_NOREV:R}/}
+EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.gnome.org/
+HOMEPAGE=	https://www.gnome.org/
 COMMENT=	Display GNOME dialogs from the command line
+LICENSE=	gnu-lgpl-v2.1 # or later
 
-USE_PKGLOCALEDIR=	yes
-GNU_CONFIGURE=		yes
-USE_TOOLS+=		gmake intltool msgfmt pkg-config
+CONFLICTS=	zenity3-[0-9]*
 
-BUILDLINK_API_DEPENDS.glib2+=	glib2>=2.8.0
+TOOL_DEPENDS+=		help2man-[0-9]*:../../converters/help2man
 
-.include "../../sysutils/libnotify/buildlink3.mk"
-.include "../../devel/gettext-lib/buildlink3.mk"
+USE_TOOLS+=		itstool msgfmt pkg-config
+
+# "error: 'for' loop initial declarations are only allowed in C99 mode"
+FORCE_C_STD=		c99
+
+CPPFLAGS.SunOS+=	-D__EXTENSIONS__
+
+.include "../../devel/meson/build.mk"
+
+.include "../../x11/gtk4/buildlink3.mk"
+.include "../../devel/gettext-tools/msgfmt-desktop.mk"
 .include "../../devel/glib2/buildlink3.mk"
-#.include "../../devel/libglade/buildlink3.mk"
-.include "../../devel/pango/buildlink3.mk"
-#.include "../../graphics/libgnomecanvas/buildlink3.mk"
-.include "../../textproc/gnome-doc-utils/buildlink3.mk"
-.include "../../mk/omf-scrollkeeper.mk"
-.include "../../x11/gtk2/buildlink3.mk"
+BUILDLINK_API_DEPENDS.libadwaita+=	libadwaita>=1.2
+.include "../../devel/libadwaita/buildlink3.mk"
+.include "../../graphics/hicolor-icon-theme/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

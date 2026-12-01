@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2016/08/21 21:29:45 markd Exp $
+$NetBSD: distinfo,v 1.18 2024/06/07 23:55:50 markd Exp $
 
-SHA1 (ktextwidgets-5.25.0.tar.xz) = cb52e8bf2f95702331cc32d0c665686717b79965
-RMD160 (ktextwidgets-5.25.0.tar.xz) = 7337fbe6559406d799448d2e93e3b87406ea7062
-SHA512 (ktextwidgets-5.25.0.tar.xz) = 7bf353f49d6db5ff4fb9beebaa7b2ca375d62c15fca23a759a70929767100e9655e9e35ff0f5f335bcf1169681807d68b6ed793bed9c4381a59f598d1077a08e
-Size (ktextwidgets-5.25.0.tar.xz) = 306616 bytes
+BLAKE2s (ktextwidgets-5.116.0.tar.xz) = 779225b647d3e4afe438aafff759799b13c9643cc2a63a0533c41c4a3d126303
+SHA512 (ktextwidgets-5.116.0.tar.xz) = 0534a06529e681da51aac627869de8587e3002a5ad3b460725924454ef66a69cb4b72a8b455aa4bf06b50cf0623f54ba6ba267485e2317659dc5ada295092b4c
+Size (ktextwidgets-5.116.0.tar.xz) = 2552684 bytes

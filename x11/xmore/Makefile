@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.9 2012/10/29 05:07:16 asau Exp $
-#
+# $NetBSD: Makefile,v 1.13 2024/02/09 21:03:31 wiz Exp $
 
-DISTNAME=		xmore-1.0.2
+DISTNAME=		xmore-1.0.4
 CATEGORIES=		x11
 MASTER_SITES=		${MASTER_SITE_XORG:=app/}
-EXTRACT_SUFX=		.tar.bz2
+EXTRACT_SUFX=		.tar.xz
 
-MAINTAINER=		joerg@NetBSD.org
-HOMEPAGE=		http://xorg.freedesktop.org/
-COMMENT=		Plain text browser
+MAINTAINER=		pkgsrc-users@NetBSD.org
+HOMEPAGE=		https://xorg.freedesktop.org/
+COMMENT=		Plain text display program for X
 
 GNU_CONFIGURE=		yes
 USE_TOOLS+=		pkg-config

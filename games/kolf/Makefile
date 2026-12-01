@@ -1,17 +1,23 @@
-# $NetBSD: Makefile,v 1.20 2016/03/05 11:28:33 jperkin Exp $
+# $NetBSD: Makefile,v 1.88 2026/09/06 11:02:49 markd Exp $
 
-DISTNAME=	kolf-${_KDE_VERSION}
-PKGREVISION=	4
+DISTNAME=	kolf-${KAPPSVER}
 CATEGORIES=	games
-COMMENT=	a miniature golf game for KDE
 
-.include "../../meta-pkgs/kde4/Makefile.kde4"
+HOMEPAGE=	https://kde.org/applications/games/kolf/
+COMMENT=	Miniature golf game for KDE
+LICENSE=	gnu-gpl-v2 AND gnu-fdl-v1.2
 
-.include "../../meta-pkgs/kde4/kde4.mk"
+.include "../../meta-pkgs/kde/applications.mk"
 
+TOOL_DEPENDS+=	kf6-kdoctools>=6.18.0:../../devel/kf6-kdoctools
+
+USE_TOOLS+=	msgmerge
+
+.include "../../devel/kf6-kcrash/buildlink3.mk"
+.include "../../devel/kf6-kio/buildlink3.mk"
 .include "../../games/libkdegames/buildlink3.mk"
 .include "../../graphics/hicolor-icon-theme/buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
-.include "../../x11/kdelibs4/buildlink3.mk"
-
+.include "../../sysutils/kf6-kdbusaddons/buildlink3.mk"
+.include "../../x11/qt6-qtbase/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

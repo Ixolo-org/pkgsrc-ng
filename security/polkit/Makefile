@@ -1,30 +1,37 @@
-# $NetBSD: Makefile,v 1.6 2016/07/09 06:38:56 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.62 2026/09/02 19:04:19 wiz Exp $
 
-DISTNAME=	polkit-0.113
-PKGREVISION=	3
+DISTNAME=	polkit-127
+PKGREVISION=	2
 CATEGORIES=	security
-MASTER_SITES=	http://www.freedesktop.org/software/polkit/releases/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=polkit-org/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.freedesktop.org/wiki/Software/polkit
+HOMEPAGE=	https://github.com/polkit-org/polkit
 COMMENT=	Authorization Manager
 LICENSE=	gnu-lgpl-v2
 
-BUILD_DEPENDS+=		libxslt-[0-9]*:../../textproc/libxslt
-BUILD_DEPENDS+=		docbook-xsl-[0-9]*:../../textproc/docbook-xsl
+TOOL_DEPENDS+=	docbook-xsl-[0-9]*:../../textproc/docbook-xsl
+TOOL_DEPENDS+=	gettext-m4-[0-9]*:../../devel/gettext-m4
+TOOL_DEPENDS+=	gettext-tools-[0-9]*:../../devel/gettext-tools
+TOOL_DEPENDS+=	glib2-introspection-[0-9]*:../../devel/glib2-introspection
+TOOL_DEPENDS+=	libxslt-[0-9]*:../../textproc/libxslt
 
-GNU_CONFIGURE=		yes
-USE_LIBTOOL=		yes
-USE_PKGLOCALEDIR=	yes
-USE_TOOLS+=		pkg-config intltool gmake msgfmt perl
+NOT_PAX_MPROTECT_SAFE=	lib/polkit-1/polkitd
+
+USE_CXX_FEATURES=	c++17
+USE_LANGUAGES=		c c++
+USE_TOOLS+=		msgfmt msgmerge pkg-config perl xgettext
+
+MESON_ARGS+=	-Dman=true
+MESON_ARGS+=	-Dpam_prefix=${PKG_SYSCONFDIR}/pam.d
+MESON_ARGS+=	-Dsession_tracking=ConsoleKit
 
 PKGCONFIG_OVERRIDE+=	data/polkit-gobject-1.pc.in
 PKGCONFIG_OVERRIDE+=	data/polkit-agent-1.pc.in
 
-CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR}
-CONFIGURE_ARGS+=	--with-polkitd-user=${POLKITD_USER}
-CONFIGURE_ARGS+=	--disable-libsystemd-login
+BUILDLINK_TRANSFORM.SunOS+=	rm:-Wl,--as-needed
+CPPFLAGS.SunOS+=		-D_POSIX_PTHREAD_SEMANTICS -D__EXTENSIONS__
+LDFLAGS.SunOS+=			-lsocket
 
 .include "../../mk/bsd.prefs.mk"
 
@@ -37,22 +44,22 @@ PKG_HOME.${POLKITD_USER}=	${VARBASE}
 PKG_GROUPS_VARS+=		POLKITD_GROUP
 PKG_USERS_VARS+=		POLKITD_USER
 
+BUILD_DEFS+=		VARBASE
+
 REPLACE_PERL+=		src/polkitbackend/toarray.pl
 
-INSTALL_MAKE_FLAGS+=	sysconfdir=${PREFIX}/share/examples/polkit
-INSTALL_MAKE_FLAGS+=	pamdir=${PREFIX}/share/examples/pam.d
+INSTALLATION_DIRS+=	share/examples/polkit/polkit-1/rules.d
 
 OWN_DIRS_PERMS+=	${PKG_SYSCONFDIR}/polkit-1/rules.d \
 			${POLKITD_USER} ${POLKITD_GROUP} 700
 OWN_DIRS_PERMS+=	${PREFIX}/share/polkit-1/rules.d \
 			${POLKITD_USER} ${POLKITD_GROUP} 700
+MAKE_DIRS+=		${PKG_SYSCONFDIR}/dbus-1/system.d
 SPECIAL_PERMS+=		lib/polkit-1/polkit-agent-helper-1 ${SETUID_ROOT_PERMS}
 SPECIAL_PERMS+=		bin/pkexec ${SETUID_ROOT_PERMS}
 
-CONF_FILES+=	${PREFIX}/share/examples/polkit/dbus-1/system.d/org.freedesktop.PolicyKit1.conf	\
-		${PKG_SYSCONFDIR}/dbus-1/system.d/org.freedesktop.PolicyKit1.conf
-CONF_FILES+=	${PREFIX}/share/examples/polkit/polkit-1/rules.d/50-default.rules \
-		${PKG_SYSCONFDIR}/polkit-1/rules.d/50-default.rules
+#CONF_FILES+=	${PREFIX}/share/examples/polkit/polkit-1/rules.d/50-default.rules \
+#		${PKG_SYSCONFDIR}/polkit-1/rules.d/50-default.rules
 
 .include "options.mk"
 
@@ -62,8 +69,17 @@ SUBST_FILES.paths+=	docs/man/pkexec.xml
 SUBST_FILES.paths+=	src/examples/org.freedesktop.policykit.examples.pkexec.policy.in
 SUBST_SED.paths+=	-e 's,/usr/bin/,${PREFIX}/bin/,g'
 
-.include "../../lang/spidermonkey17/buildlink3.mk"
+#post-install:
+#	${MV} ${DESTDIR}${PKG_SYSCONFDIR}/polkit-1/rules.d/50-default.rules \
+#		${DESTDIR}${PREFIX}/share/examples/polkit/polkit-1/rules.d/50-default.rules
+
+.include "../../devel/meson/build.mk"
+.include "../../lang/libduktape/buildlink3.mk"
 .include "../../devel/gettext-lib/buildlink3.mk"
+.include "../../devel/gettext-tools/msgfmt-desktop.mk"
+BUILDLINK_API_DEPENDS.glib2+=	glib2>=2.32
 .include "../../devel/glib2/buildlink3.mk"
+BUILDLINK_DEPMETHOD.gobject-introspection+=	build
+.include "../../devel/gobject-introspection/buildlink3.mk"
 .include "../../textproc/expat/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

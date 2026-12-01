@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.3 2015/11/04 01:01:50 agc Exp $
+$NetBSD: distinfo,v 1.7 2021/10/26 11:12:35 nia Exp $
 
-SHA1 (tex-babelbib-25245/babelbib.doc.tar.xz) = a90d4a75a5e3a0d306c632a13e02c92564641c08
-RMD160 (tex-babelbib-25245/babelbib.doc.tar.xz) = f8fe6cd2950148be60102ac1c0c89d1fbdf35782
-SHA512 (tex-babelbib-25245/babelbib.doc.tar.xz) = 4b67dabe6f40fb5a327c3596b708a6781f4fd80183554f6be512da8da4c1698a90f4597580e8fdcbf159457df34deb4b7c2b4c285a201f35fc1a3115421b46d9
-Size (tex-babelbib-25245/babelbib.doc.tar.xz) = 1242048 bytes
+BLAKE2s (babelbib.doc.r57349.tar.xz) = 5dba90552634416b32f58f8f7edb20227e49be4b67cbd6ad1d4ac48c909769b8
+SHA512 (babelbib.doc.r57349.tar.xz) = cd5785a17242a523f23093f8389f1d4c5e3d49c0656ac3f168a8627fb153b217b5a14e5c990c7afd1c5ea7324b5aad2e3dd40e8c2ca0f9ba9064f91f7214bf90
+Size (babelbib.doc.r57349.tar.xz) = 1253016 bytes

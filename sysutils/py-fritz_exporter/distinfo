@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.3 2023/12/16 08:53:58 wiz Exp $
+
+BLAKE2s (fritz_exporter-2.3.1.tar.gz) = 2f951f3c930cc13db311085a9d781cc2b71867c5bb67630a9d2b7ee91a0eede7
+SHA512 (fritz_exporter-2.3.1.tar.gz) = a95fd9b66f2ecb91eb013b6aff07ad9ef8dc93ae6c5c73b2c58c332955a7b41d1898dc984a1137e41aac225d2fbc1f1f5cf3521f86021695ad8af79a8bc955a7
+Size (fritz_exporter-2.3.1.tar.gz) = 842962 bytes

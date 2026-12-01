@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 03:28:52 agc Exp $
+$NetBSD: distinfo,v 1.6 2021/10/26 10:17:43 nia Exp $
 
-SHA1 (Test-NoTabs-1.4.tar.gz) = 1fbee16d3b25b687ee9de280e24af65be8e2e819
-RMD160 (Test-NoTabs-1.4.tar.gz) = 244857d74ea8199978d1733f077af3ba31903266
-SHA512 (Test-NoTabs-1.4.tar.gz) = 96363bb3de1211819e0cd8ce50c8e03c8b9d05f7a2b7cdd6c41ddc8a267ffa1245b319ecb2f752a351b0c6ea9dcdea9a0044b24fe6d0406c54e7d8e6b2b2a423
-Size (Test-NoTabs-1.4.tar.gz) = 32904 bytes
+BLAKE2s (Test-NoTabs-2.02.tar.gz) = 2ce7fea0603214c599c87175d7cf3e450538426c372e78f75942efeea503edf6
+SHA512 (Test-NoTabs-2.02.tar.gz) = e7bd189fde1b35f67569ea702735ead8595684807491cf1635cb6a7d9360adca23d411ec1a165796afc45d55d1a724e07cecf8ddbd06206d4fe38f553954af3a
+Size (Test-NoTabs-2.02.tar.gz) = 29626 bytes

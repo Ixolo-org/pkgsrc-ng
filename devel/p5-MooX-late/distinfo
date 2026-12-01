@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 03:28:31 agc Exp $
+$NetBSD: distinfo,v 1.6 2021/10/26 10:17:02 nia Exp $
 
-SHA1 (MooX-late-0.015.tar.gz) = adfceb3ad19ae8e7a995bc33421778b753ffc0f9
-RMD160 (MooX-late-0.015.tar.gz) = b88e7059de1246ee997a071f23acb38ec9187705
-SHA512 (MooX-late-0.015.tar.gz) = 4d685f4e68abe10487a98def8f0e7b0bafbd9928af27e61a5ac410bcafa9833a4aebdc8cd5bdbebd1a6ee53b4b0d5ae9bfa3864cae428b21c926730365fefb6d
-Size (MooX-late-0.015.tar.gz) = 23339 bytes
+BLAKE2s (MooX-late-0.100.tar.gz) = 3e9e18d320c7625653815c36096e5ebee44f25d5c8d9e2b0cfbb9456e9ad7a03
+SHA512 (MooX-late-0.100.tar.gz) = 69450edbe7b2192094608a3ec543348d87223c9a124b86dc04a1cdf74b697adb331e5e1498533a557e5d4eded374770086d6696bdda597afe924520cad0c229c
+Size (MooX-late-0.100.tar.gz) = 22113 bytes

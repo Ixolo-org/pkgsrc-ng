@@ -1,18 +1,31 @@
-# $NetBSD: options.mk,v 1.2 2015/09/12 12:54:10 gdt Exp $
+# $NetBSD: options.mk,v 1.14 2026/08/09 18:00:15 wiz Exp $
 
-PKG_OPTIONS_VAR=	PKG_OPTIONS.geeqie
-PKG_SUPPORTED_OPTIONS=	libchamplain
-# The libchamplain option doesn't actually work, so leave it off
-# to avoid the pain of dependencies with no benefit, until debugged.
-PKG_SUGGESTED_OPTIONS=
+PKG_OPTIONS_VAR=		PKG_OPTIONS.geeqie
+PKG_SUPPORTED_OPTIONS=		libarchive libraw libshumate libspelling libwebp pdf
+PKG_SUGGESTED_OPTIONS=		# none
 
 .include "../../mk/bsd.options.mk"
 
-.if !empty(PKG_OPTIONS:Mlibchamplain)
-CONFIGURE_ARGS+=	--enable-gps
-CONFIGURE_ARGS+=	--enable-clutter
-.include "../../geography/libchamplain04/buildlink3.mk"
-.include "../../graphics/clutter/buildlink3.mk"
-.else
-CONFIGURE_ARGS+=	--disable-gps
+.if !empty(PKG_OPTIONS:Mlibarchive)
+.include "../../archivers/libarchive/buildlink3.mk"
+.endif
+
+.if !empty(PKG_OPTIONS:Mlibraw)
+.include "../../graphics/libraw/buildlink3.mk"
+.endif
+
+.if !empty(PKG_OPTIONS:Mlibshumate)
+.include "../../geography/libshumate/buildlink3.mk"
+.endif
+
+.if !empty(PKG_OPTIONS:Mlibspelling)
+.include "../../textproc/libspelling/buildlink3.mk"
+.endif
+
+.if !empty(PKG_OPTIONS:Mlibwebp)
+.include "../../graphics/libwebp/buildlink3.mk"
+.endif
+
+.if !empty(PKG_OPTIONS:Mpdf)
+.include "../../print/poppler/buildlink3.mk"
 .endif

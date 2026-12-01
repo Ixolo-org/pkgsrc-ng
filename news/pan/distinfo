@@ -1,9 +1,7 @@
-$NetBSD: distinfo,v 1.30 2015/11/02 23:49:47 agc Exp $
+$NetBSD: distinfo,v 1.54 2026/04/24 18:16:14 rhialto Exp $
 
-SHA1 (pan-0.139.tar.bz2) = 01ea0361a6d81489888e6abb075fd552999c3c60
-RMD160 (pan-0.139.tar.bz2) = e0e2963b2d11b362201639ca755ad9ae43581c2f
-SHA512 (pan-0.139.tar.bz2) = 7c6c5f3f54de475e0b5778cc33b6c46f18cb1100d89eab6ea2a6279492cb95a85226ccd6dba1abb43092b78f7cb100cea3215edb21c7813d624e84104b119a81
-Size (pan-0.139.tar.bz2) = 1523907 bytes
-SHA1 (patch-pan_general_text-match.cc) = eaf15f3323f693d094892d3283437ad5ac3c9682
-SHA1 (patch-pan_general_text-match.h) = 6ac5a68a8b1cb472df517a8df53eee5a79e4c73c
-SHA1 (patch-pan_usenet-utils_mime-utils.cc) = 3c397b896d93c64e2d0a09ab26663c9fbd106ed8
+BLAKE2s (pan-v0.165.tar.bz2) = 86a8b6695db8bb8c95fbb294a8259ca3002f8b85988589de61657cc9bd4ccab1
+SHA512 (pan-v0.165.tar.bz2) = 2c831cf9dda19e3d3ccab05975f40f5b8fc229ee9e39b5cd3417b0a8cb07c84eb1f838924593bb569379d1cb092587e9b02881f8d09c8a61bf20ba95c809891e
+Size (pan-v0.165.tar.bz2) = 2051902 bytes
+SHA1 (patch-pan_general_text-match.cc) = d719a6d5a59714f228cfd208627d2d6a70da07ff
+SHA1 (patch-pan_general_text-match.h) = 77dae6ba00c3b58b4353f60d90756a409b5699e2

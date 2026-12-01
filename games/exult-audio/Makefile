@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.1 2015/04/19 19:35:53 wiz Exp $
+# $NetBSD: Makefile,v 1.6 2025/11/17 11:00:48 wiz Exp $
 
 DISTNAME=	exult_audio
 PKGNAME=	exultaudio-1.0
@@ -7,11 +7,11 @@ MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=exult/exult-data/}
 EXTRACT_SUFX=	.zip
 
 MAINTAINER=	nikkohigashi@gmail.com
-HOMEPAGE=	http://exult.sourceforge.net/
+HOMEPAGE=	https://exult.sourceforge.net/
 COMMENT=	Digital music and digital wave sound effects data for Exult
 LICENSE=	gnu-gpl-v2
 
-DEPENDS+=       exult>=1.4.9rc1:../../games/exult
+DEPENDS+=	exult>=1.4.9rc1:../../games/exult
 
 DIST_SUBDIR=	${PKGNAME_NOREV}
 
@@ -19,7 +19,7 @@ NO_CONFIGURE=	yes
 NO_BUILD=	yes
 
 EXTRACT_DIR=		${WRKDIR}/exult-data
-EXULTDIR=		${DESTDIR}/${PREFIX}/share/exult
+EXULTDIR=		${DESTDIR}${PREFIX}/share/exult
 INSTALLATION_DIRS+=	share/exult/music
 
 do-install:

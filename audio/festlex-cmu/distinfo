@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/03 01:12:29 agc Exp $
+$NetBSD: distinfo,v 1.7 2021/10/26 09:58:54 nia Exp $
 
-SHA1 (festlex_CMU.tar.gz) = 968f0007c4cd7d92ce0a786840b6dc64628776b7
-RMD160 (festlex_CMU.tar.gz) = 852a007b5d50ff32d098a4dbd303a4d9c63a1802
-SHA512 (festlex_CMU.tar.gz) = f8fa7eb2dc50df1949f5c941fe9537907fdc19d2ce94824de31f6e75044eadeb91e7511f0d56ba0cd0a32860c33eb27c59f873a6d9e0ce45da2c4d453dd991c0
-Size (festlex_CMU.tar.gz) = 1697709 bytes
+BLAKE2s (festlex-cmu-2.5/festlex_CMU.tar.gz) = bef0c1e23054307c19a5fb2f965ac37dd231096716975bda93f2fde8d44f2b00
+SHA512 (festlex-cmu-2.5/festlex_CMU.tar.gz) = c293344020fd3337193303cd5dfb7e2b0a1012770a484d8bccaae921b0c61b75699204bec45fee0db754506d6f1558fd616866cc94e76afcbb85a4dcbcf9542b
+Size (festlex-cmu-2.5/festlex_CMU.tar.gz) = 1925748 bytes

@@ -1,11 +1,12 @@
-# $NetBSD: Makefile,v 1.10 2012/10/06 14:11:01 asau Exp $
+# $NetBSD: Makefile,v 1.16 2025/04/24 14:14:25 wiz Exp $
 
-DISTNAME=	jpeginfo-1.6.1
+DISTNAME=	jpeginfo-1.7.0
+PKGREVISION=	1
 CATEGORIES=	graphics
 MASTER_SITES=	http://www.kokkonen.net/tjko/src/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.kokkonen.net/tjko/projects.html
+HOMEPAGE=	https://www.kokkonen.net/tjko/projects.html
 COMMENT=	Generates informative listings from JPEG files
 LICENSE=	gnu-gpl-v2
 

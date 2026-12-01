@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2016/06/16 04:06:07 markd Exp $
+$NetBSD: distinfo,v 1.16 2026/03/26 08:07:45 markd Exp $
 
-SHA1 (tex-hyphen-latin-41189/hyphen-latin.tar.xz) = 5dc1a4654e19d54daf353e5bb758e67c1996727c
-RMD160 (tex-hyphen-latin-41189/hyphen-latin.tar.xz) = f3e7f297c2ee9b5370ef8759dfb46bff95dc96aa
-SHA512 (tex-hyphen-latin-41189/hyphen-latin.tar.xz) = 246acfa2f90367c8b5da9b460d4c9b4caccab86a44e73df49ba01c4bd0cd0a481e04305b9e96aa5ad967a6a3778ec6c0707aac64dd195dde7d7c8d68e83fadcc
-Size (tex-hyphen-latin-41189/hyphen-latin.tar.xz) = 14412 bytes
+BLAKE2s (hyphen-latin.r78069.tar.xz) = 1decf843da2060a59ceb2e0f7d66e15d1eabdf42a42eb70534ab8ea217e90085
+SHA512 (hyphen-latin.r78069.tar.xz) = 8d669ff046137b75f41b97a70d2e1fda66cc5b37e61693b4cbcf9a0b54cb884b6f89f044f1b669fbe863d1b47097e7952ae5328addbf729b10244be516f29fe8
+Size (hyphen-latin.r78069.tar.xz) = 102024 bytes

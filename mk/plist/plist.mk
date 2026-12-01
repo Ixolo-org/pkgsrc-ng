@@ -1,4 +1,4 @@
-# $NetBSD: plist.mk,v 1.49 2015/07/04 16:18:38 joerg Exp $
+# $NetBSD: plist.mk,v 1.62 2025/05/02 11:13:28 jperkin Exp $
 #
 # This Makefile fragment handles the creation of PLISTs for use by
 # pkg_create(8).
@@ -28,14 +28,14 @@
 #
 #	PLIST.common
 #	PLIST.${OPSYS}			(e.g., PLIST.NetBSD)
-#	PLIST.${MACHINE_ARCH}		(e.g,, PLIST.macppc)
-#	PLIST.${OPSYS}-${MACHINE_ARCH}	(e.g., PLIST.NetBSD-macppc)
+#	PLIST.${MACHINE_ARCH}		(e.g., PLIST.powerpc)
+#	PLIST.${OPSYS}-${MACHINE_ARCH}	(e.g., PLIST.NetBSD-powerpc)
 #	PLIST
 #	PLIST.common_end
 #
-#    GENERATE_PLIST is a sequence of commands, terminating in a semicolon,
-#	that outputs contents for a PLIST to stdout and is appended to
-#	the contents of ${PLIST_SRC}.
+#    GENERATE_PLIST is a sequence of commands, each terminated with a
+#	semicolon. These commands output contents for a PLIST to stdout,
+#	which is appended to the contents of ${PLIST_SRC}.
 #
 #    IGNORE_INFO_DIRS is a list of ${PREFIX}-relative paths that do
 #	*not* contain info files.
@@ -45,6 +45,8 @@ _VARGROUPS+=		plist
 _USER_VARS.plist=	# none
 _PKG_VARS.plist=	PLIST_SUBST PLIST_VARS PLIST_SRC GENERATE_PLIST
 _SYS_VARS.plist=	PLIST_TYPE PLIST
+_SORTED_VARS.plist=	*_SUBST *_VARS
+_LISTED_VARS.plist=	*_SRC GENERATE_PLIST
 
 PLIST_VARS?=		# empty
 PLIST_AWK?=		# empty
@@ -54,38 +56,32 @@ PLIST_TYPE?=	static
 
 ######################################################################
 
-.if exists(${PKGDIR}/PLIST.common)
-PLIST_SRC_DFLT+=	${PKGDIR}/PLIST.common
-.endif
-.if exists(${PKGDIR}/PLIST.${OPSYS})
-PLIST_SRC_DFLT+=	${PKGDIR}/PLIST.${OPSYS}
-.endif
-.if exists(${PKGDIR}/PLIST.${MACHINE_ARCH:C/i[3-6]86/i386/g})
-PLIST_SRC_DFLT+=	${PKGDIR}/PLIST.${MACHINE_ARCH:C/i[3-6]86/i386/g}
-.endif
-.if exists(${PKGDIR}/PLIST.${OPSYS}-${MACHINE_ARCH:C/i[3-6]86/i386/g})
-PLIST_SRC_DFLT+=	${PKGDIR}/PLIST.${OPSYS}-${MACHINE_ARCH:C/i[3-6]86/i386/g}
-.endif
-.if defined(EMUL_PLATFORM) && exists(${PKGDIR}/PLIST.${EMUL_PLATFORM})
-PLIST_SRC_DFLT+=	${PKGDIR}/PLIST.${EMUL_PLATFORM}
-.endif
-.if exists(${PKGDIR}/PLIST)
-PLIST_SRC_DFLT+=	${PKGDIR}/PLIST
-.endif
-.if exists(${PKGDIR}/PLIST.common_end)
-PLIST_SRC_DFLT+=	${PKGDIR}/PLIST.common_end
-.endif
+.for f in \
+	PLIST.common \
+	PLIST.${OPSYS} \
+	PLIST.${MACHINE_ARCH:C/i[3-6]86/i386/g} \
+	PLIST.${OPSYS}-${MACHINE_ARCH:C/i[3-6]86/i386/g} \
+	${defined(EMUL_PLATFORM):?PLIST.${EMUL_PLATFORM}:} \
+	PLIST \
+	PLIST.common_end
+.  if exists(${PKGDIR}/${f})
+PLIST_SRC_DFLT+=	${PKGDIR}/${f}
+.  endif
+.endfor
 
 #
 # If the following 3 conditions hold, then fail the package build:
 #
-#    (1) The package doesn't set PLIST_SRC.
-#    (2) The package doesn't set GENERATE_PLIST.
-#    (3) There are no PLIST files.
+#    (1) The package doesn't set PLIST_TYPE to dynamic.
+#    (2) The package doesn't set PLIST_SRC.
+#    (3) The package doesn't set GENERATE_PLIST.
+#    (4) There are no PLIST files.
 #
-.if !defined(PLIST_SRC) && !defined(GENERATE_PLIST)
-.  if !defined(PLIST_SRC_DFLT) || empty(PLIST_SRC_DFLT)
+.if ${PLIST_TYPE} == "static"
+.  if !defined(PLIST_SRC) && !defined(GENERATE_PLIST)
+.    if !defined(PLIST_SRC_DFLT) || empty(PLIST_SRC_DFLT)
 PKG_FAIL_REASON+=      "Missing PLIST file or PLIST/GENERATE_PLIST definition."
+.    endif
 .  endif
 .endif
 
@@ -93,7 +89,9 @@ PLIST_SRC?=		${PLIST_SRC_DFLT}
 
 # This is the path to the generated PLIST file.
 PLIST=		${WRKDIR}/.PLIST
-_PLIST_NOKEYWORDS=${PLIST}_nokeywords
+
+# The nokeywords PLIST file strips out any pkg_create(1) "@" commands.
+_PLIST_NOKEYWORDS=	${PLIST}_nokeywords
 
 ######################################################################
 
@@ -143,8 +141,20 @@ _PLIST_AWK_ENV+=	PREFIX=${DESTDIR:Q}${PREFIX:Q}
 _PLIST_AWK_ENV+=	TEST=${TOOLS_TEST:Q}
 _PLIST_AWK_ENV+=	${PLIST_AWK_ENV}
 
-# PLIST_SUBST contains package-settable "${variable}" to "value"
-# substitutions for PLISTs
+# PLIST_SUBST contains package-settable VAR=value substitutions that are
+# used when generating the actual file list for the package from the
+# package's PLIST files, as listed in PLIST_SRC. These files may contain
+# placeholders of the form ${VAR}, which are then substituted by their
+# corresponding value from PLIST_SUBST.
+#
+# Example: PLIST_SUBST+= PKGNAME=${PKGNAME_NOREV} means that the package's
+# PLIST file may contain the placeholder ${PKGNAME}, which will be replaced
+# with the package version excluding the "nb13" extension.
+#
+# The other direction of generating the package's PLIST file from the list
+# of actually installed files is covered by EARLY_PRINT_PLIST_AWK and
+# PRINT_PLIST_AWK. This is only needed when developing the package itself,
+# for example after an update.
 #
 PLIST_SUBST+=	OPSYS=${OPSYS:Q}					\
 		OS_VERSION=${OS_VERSION:Q}				\
@@ -154,13 +164,13 @@ PLIST_SUBST+=	OPSYS=${OPSYS:Q}					\
 		LN=${LN:Q}						\
 		LOWER_VENDOR=${LOWER_VENDOR:Q}				\
 		LOWER_OPSYS=${LOWER_OPSYS:Q}				\
-		LOWER_OS_VERSION=${LOWER_OS_VERSION:Q}			\
 		PKGBASE=${PKGBASE:Q}					\
 		PKGNAME=${PKGNAME_NOREV:Q}				\
 		PKGLOCALEDIR=${PKGLOCALEDIR:Q}				\
 		PKGVERSION=${PKGVERSION:C/nb[0-9]*$//:Q}		\
 		LOCALBASE=${LOCALBASE:Q}				\
 		VIEWBASE=${VIEWBASE:Q}					\
+		SHLIB_EXT=${SHLIB_EXT:Q}				\
 		X11BASE=${X11BASE:Q}					\
 		CHGRP=${CHGRP:Q}					\
 		CHMOD=${CHMOD:Q}					\
@@ -223,28 +233,10 @@ GENERATE_PLIST?=	${ECHO} "@comment "${PKGNAME:Q}" has no files.";
 GENERATE_PLIST?=	${TRUE};
 .endif
 
-_BUILD_DEFS+=		_PLIST_IGNORE_FILES
-
 .if ${PLIST_TYPE} == "dynamic"
-_PLIST_IGNORE_CMD=							\
-	( while read i; do						\
-		ignore=no;						\
-		for p in ${_PLIST_IGNORE_FILES}; do			\
-	  		case "$$i" in					\
-			$$p)	ignore=yes; break ;;			\
-			esac;						\
-		done;							\
-		[ "$$ignore" = "yes" ] || ${ECHO} "$$i";		\
-	  done )
 _GENERATE_PLIST=							\
 	${FIND} ${DESTDIR}${PREFIX} \! -type d -print | ${SORT} |	\
-		${SED} -e "s|^${DESTDIR}${PREFIX}/||" | 		\
-		${_PLIST_IGNORE_CMD};					\
-	${FIND} ${DESTDIR}${PREFIX} -type d -print | ${SORT} -r |	\
-		${GREP} -v "^${PREFIX}$$" |				\
-		${_PLIST_IGNORE_CMD} |					\
-		${SED} -e "s|^${DESTDIR}${PREFIX}/|@unexec ${RMDIR} -p %D/|"	\
-		       -e "s,$$, 2>/dev/null || ${TRUE},";
+		${SED} -e "s|^${DESTDIR}${PREFIX}/||";
 .else
 _GENERATE_PLIST=	${CAT} /dev/null ${PLIST_SRC}; ${GENERATE_PLIST}
 .endif
@@ -256,32 +248,32 @@ plist: ${PLIST} ${_PLIST_NOKEYWORDS}
 ${PLIST}: ${PLIST_SRC}
 .endif
 ${PLIST}:
-	${RUN} ${MKDIR} ${.TARGET:H}
-	${RUN} { ${_GENERATE_PLIST} } > ${.TARGET}-1src
-	${RUN} ${PKGSRC_SETENV} ${_PLIST_AWK_ENV} ${AWK} ${_PLIST_1_AWK} < ${.TARGET}-1src > ${.TARGET}-2mac
-	${RUN} ${PKGSRC_SETENV} ${_PLIST_AWK_ENV} ${AWK} ${_PLIST_AWK} < ${.TARGET}-2mac > ${.TARGET}-3mag
-	${RUN} ${PKGSRC_SETENV} ${_PLIST_AWK_ENV} ${AWK} ${_PLIST_SHLIB_AWK} < ${.TARGET}-3mag > ${.TARGET}
+	${RUN}								\
+	${TEST} -d ${.TARGET:H} || ${MKDIR} ${.TARGET:H};		\
+	{ ${_GENERATE_PLIST} } > ${.TARGET}-1src;			\
+	${PKGSRC_SETENV} ${_PLIST_AWK_ENV} ${AWK}			\
+		${_PLIST_1_AWK} < ${.TARGET}-1src > ${.TARGET}-2mac;	\
+	${PKGSRC_SETENV} ${_PLIST_AWK_ENV} ${AWK}			\
+		${_PLIST_AWK} < ${.TARGET}-2mac > ${.TARGET}-3mag;	\
+	${PKGSRC_SETENV} ${_PLIST_AWK_ENV} ${AWK}			\
+		${_PLIST_SHLIB_AWK} < ${.TARGET}-3mag > ${.TARGET}
 
-# for list of keywords see pkg_create(1)
 ${_PLIST_NOKEYWORDS}: ${PLIST}
-	${RUN} ${AWK} < ${PLIST} > ${.TARGET} '	\
-		BEGIN {							\
-			FILTER="@(";					\
-			FILTER=FILTER"cd|cwd|src|exec|unexec|mode|option";\
-			FILTER=FILTER"|owner|group|comment|ignore";	\
-			FILTER=FILTER"|ignore_inst|name|dirrm|mtree";	\
-			FILTER=FILTER"|display|pkgdep|blddep|pkgcfl";	\
-			FILTER=FILTER")[[:space:]]";			\
-		};							\
-		$$0 ~ FILTER { next };					\
+	${RUN} ${AWK} < ${PLIST} > ${.TARGET} '				\
+		$$0 ~ /^@/ { next };					\
 		{ print }'
 
 .if defined(INFO_FILES)
 INFO_FILES_cmd=								\
-	${CAT} ${PLIST} |						\
-	${PKGSRC_SETENV} ${_PLIST_AWK_ENV} ${AWK} ${_PLIST_INFO_AWK} |	\
-	${AWK} '($$0 !~ "-[0-9]*(\\.gz)?$$") { print }'
+	${PKGSRC_SETENV} ${_PLIST_AWK_ENV} ${AWK}			\
+		${_PLIST_INFO_AWK} ${PLIST} |				\
+		${AWK} '($$0 !~ "-[0-9]*(\\.gz)?$$") { print }'
 .endif
+
+ICON_THEMES_cmd=							\
+	${PKGSRC_SETENV} ${_PLIST_AWK_ENV} ${AWK} -F /			\
+		'$$0 ~ "^share/icons/[^/]+/.*$$" { print $$3 }'		\
+		${PLIST} | ${SORT} -u
 
 ######################################################################
 ### plist-clean (PRIVATE)

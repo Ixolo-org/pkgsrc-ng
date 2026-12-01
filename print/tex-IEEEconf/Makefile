@@ -1,10 +1,11 @@
-# $NetBSD: Makefile,v 1.1 2013/11/18 19:09:54 minskim Exp $
+# $NetBSD: Makefile,v 1.3 2022/04/14 04:36:46 markd Exp $
 
-DISTNAME=	IEEEconf
+DISTNAME=	ieeeconf
 PKGNAME=	tex-${DISTNAME}-1.4
-TEXLIVE_REV=	15878
+TEXLIVE_REV=	59665
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://ctan.org/pkg/ieeeconf
 COMMENT=	Macros for IEEE conference proceedings
 LICENSE=	lppl-1.3c
 

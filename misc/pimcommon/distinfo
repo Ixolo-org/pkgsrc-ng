@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2026/09/06 11:03:02 markd Exp $
+
+BLAKE2s (pimcommon-26.08.0.tar.xz) = 38e47bf0e3187254fda64db182b9c82232a6adbc42a7d61fbad3b43a525b7c2a
+SHA512 (pimcommon-26.08.0.tar.xz) = 4fcc3e88bcad3b613e33813e2fdbd02bac752049ec0182444aed6dadd8bce1016062214515684391a0f7514614cbc5ea43693709941decea6072f75866da148e
+Size (pimcommon-26.08.0.tar.xz) = 380736 bytes

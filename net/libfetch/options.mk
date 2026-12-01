@@ -1,15 +1,20 @@
-# $NetBSD: options.mk,v 1.4 2014/06/09 23:42:57 obache Exp $
+# $NetBSD: options.mk,v 1.8 2026/04/16 08:32:59 wiz Exp $
 
 PKG_OPTIONS_VAR=	PKG_OPTIONS.libfetch
 PKG_SUPPORTED_OPTIONS=	inet6 openssl
-PKG_SUGGESTED_OPTIONS=	inet6
 
 CHECK_BUILTIN.openssl:=	yes
 .include "../../security/openssl/builtin.mk"
 CHECK_BUILTIN.openssl:=	no
 
-.if !empty(USE_BUILTIN.openssl:M[yY][eE][sS])
+.if ${USE_BUILTIN.openssl:U:tl} == "yes"
 PKG_SUGGESTED_OPTIONS+=	openssl
+.endif
+
+.include "../../mk/bsd.prefs.mk"
+
+.if ${IPV6_READY:tl} == "yes"
+PKG_SUGGESTED_OPTIONS+=	inet6
 .endif
 
 .include "../../mk/bsd.options.mk"

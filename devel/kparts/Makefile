@@ -1,15 +1,16 @@
-# $NetBSD: Makefile,v 1.3 2016/08/21 21:17:58 markd Exp $
+# $NetBSD: Makefile,v 1.80 2026/09/02 19:01:33 wiz Exp $
 
 DISTNAME=	kparts-${KF5VER}
+PKGREVISION=	11
 CATEGORIES=	devel
 
 HOMEPAGE=	https://community.kde.org/Frameworks
 COMMENT=	Document centric plugin system
 LICENSE=	gnu-lgpl-v2.1
 
-.include "../../meta-pkgs/kf5/Makefile.common"
+.include "../../meta-pkgs/kde/kf5.mk"
 
-USE_TOOLS+=	msgmerge
+USE_TOOLS+=	gmake msgmerge
 
 .include "../../devel/kio/buildlink3.mk"
 .include "../../x11/qt5-qtbase/buildlink3.mk"

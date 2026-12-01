@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2025/05/04 14:56:47 wiz Exp $
+
+BLAKE2s (docstring_to_markdown-0.17.tar.gz) = 8a5d7b6eee93d1d3b7e958ba698d047dac4c49600b0d6e695755e24322e2b3f6
+SHA512 (docstring_to_markdown-0.17.tar.gz) = bf9c31f6123cda704cf8767393384b934548e7c34563b1d5d40170b713a1226efdec666cb08188e6b02eed2806a282657155245d171659813c74270da0ca0ae9
+Size (docstring_to_markdown-0.17.tar.gz) = 32260 bytes

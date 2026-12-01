@@ -1,7 +1,6 @@
-$NetBSD: distinfo,v 1.37 2016/04/12 21:40:47 adam Exp $
+$NetBSD: distinfo,v 1.43 2021/11/28 20:08:24 adam Exp $
 
-SHA1 (glpk-4.60.tar.gz) = 4e55a3d2aa38b19c5bdd8a195738dbaf44e91e90
-RMD160 (glpk-4.60.tar.gz) = a1fb4b2730c5f2faad47b9014e2e70c384f63db9
-SHA512 (glpk-4.60.tar.gz) = 521bc48c588318fe6075eb66b1c43465200039f64b105b4a24f9f6eb9bb4742c7ebc96750ce999f64c60d6531486476386467dd41e949f1a00cba0cf00fbe20a
-Size (glpk-4.60.tar.gz) = 4160915 bytes
-SHA1 (patch-src_Makefile.in) = 8acd8cdf567d4e391a4c775b8d9a6ca3f2dba13b
+BLAKE2s (glpk-5.0.tar.gz) = d090b119a54420b9ab28ac998484c678a631d8a4c59ef53dfd15e0fb0965597f
+SHA512 (glpk-5.0.tar.gz) = 4e92195fa058c707146f2690f3a38b46c33add948c852f67659ca005a6aa980bbf97be96528b0f8391690facb880ac2126cd60198c6c175e7f3f06cca7e29f9d
+Size (glpk-5.0.tar.gz) = 4132649 bytes
+SHA1 (patch-src_Makefile.in) = 7af10aca835da7a25da977ae784dfa6037050bb8

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.13 2023/10/26 08:03:40 adam Exp $
+
+BLAKE2s (pyrsistent-0.20.0.tar.gz) = ec87f92050a61e84508b0c51e4589c730e89b990c831fe0e340b7ef28a5c3227
+SHA512 (pyrsistent-0.20.0.tar.gz) = ac78c55e8687f12ae8729f2262a76a9257a6d6f4bbb5a01cb45ffb170d5c2044b1f26b3ed1359b2d722201507c32781f024b49b20d45faedf288823a98255a6f
+Size (pyrsistent-0.20.0.tar.gz) = 103642 bytes

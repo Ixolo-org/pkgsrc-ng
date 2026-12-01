@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.10 2016/06/08 19:24:50 wiz Exp $
+# $NetBSD: Makefile,v 1.21 2026/07/16 19:05:36 wiz Exp $
 
 DISTNAME=	DateTime-Precise-1.05
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	8
+PKGREVISION=	18
 CATEGORIES=	time perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=DateTime/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/DateTime-Precise/
+HOMEPAGE=	https://metacpan.org/release/DateTime-Precise
 COMMENT=	Perl module for common time and date operations with GPS ops
 
 PERL5_PACKLIST=	auto/DateTime/Precise/.packlist

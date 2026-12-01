@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2024/02/24 12:25:15 rhialto Exp $
+
+BLAKE2s (breezy-qbrz-0.5.0.0.1667.tar.gz) = 3898b9f45867f2689364b9b5fb6251a22571eaa2f7cbf5b7f11cd28f784fc28a
+SHA512 (breezy-qbrz-0.5.0.0.1667.tar.gz) = 19598d5a96e37fd680e0ba0e6be7120775d1d2b80623169ff622bace645d9b2cf26467e72c3925fa1eedd7d53a2a9e7ac9bdf574ead78de21e0f5cc9583189df
+Size (breezy-qbrz-0.5.0.0.1667.tar.gz) = 973974 bytes

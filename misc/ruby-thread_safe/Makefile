@@ -1,15 +1,14 @@
-# $NetBSD: Makefile,v 1.2 2015/03/13 14:41:31 taca Exp $
+# $NetBSD: Makefile,v 1.5 2023/08/05 19:45:04 tsutsui Exp $
 #
 
-DISTNAME=	thread_safe-0.3.5
+DISTNAME=	thread_safe-0.3.6
+PKGREVISION=	1
 CATEGORIES=	misc
 
-MAINTAINER=	tsutsui@NetBSD.org
-HOMEPAGE=	https://github.com/headius/thread_safe
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://github.com/ruby-concurrency/thread_safe
 COMMENT=	Thread-safe collections and utilities for Ruby
 LICENSE=	apache-2.0
-
-DEPENDS+=	${RUBY_PKGPREFIX}-atomic>=0:../../devel/ruby-atomic
 
 USE_LANGUAGES=	# none
 

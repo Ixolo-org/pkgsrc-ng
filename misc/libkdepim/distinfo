@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2026/09/06 11:03:02 markd Exp $
+
+BLAKE2s (libkdepim-26.08.0.tar.xz) = 4c059cc972e7da8da3f8f2a36c4151332d26a8e6c72e0b2a06b3a018e89be64e
+SHA512 (libkdepim-26.08.0.tar.xz) = b8e27049c418d365a3aac9d39d51c55f8849d5f0de2a2ab00b56b65927ab04b29af2e51d07e2741519c6b566d44e292d7fabac020b5c8128088523d9473c92ee
+Size (libkdepim-26.08.0.tar.xz) = 289288 bytes

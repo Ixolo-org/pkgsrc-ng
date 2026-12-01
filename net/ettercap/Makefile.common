@@ -1,0 +1,44 @@
+# $NetBSD: Makefile.common,v 1.6 2026/04/10 08:38:57 adam Exp $
+# used by net/ettercap/Makefile
+# used by net/ettercap-gtk/Makefile
+
+DISTNAME=	ettercap-0.8.4.1
+CATEGORIES=	net security
+MASTER_SITES=	${MASTER_SITE_GITHUB:=Ettercap/}
+GITHUB_PROJECT=	ettercap  # explicit for WRKSRC in net/ettercap-gtk
+GITHUB_TAG=	v${PKGVERSION_NOREV}
+
+HOMEPAGE=	https://www.ettercap-project.org/
+LICENSE=	gnu-gpl-v2
+
+CONFLICTS+=	ettercap-NG-[0-9]*
+
+USE_TOOLS+=	bison flex pkg-config
+TEST_TARGET=	test
+
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_IPV6=ON
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_TESTS=ON
+CMAKE_CONFIGURE_ARGS+=	-DINSTALL_SYSCONFDIR=${PREFIX}/share/examples
+
+DISTINFO_FILE=	${.CURDIR}/../../net/ettercap/distinfo
+PATCHDIR=	${.CURDIR}/../../net/ettercap/patches
+
+PKG_SYSCONFSUBDIR=	ettercap
+
+EGDIR=		${PREFIX}/share/examples/ettercap
+CONF_FILES=	${EGDIR}/etter.conf ${PKG_SYSCONFDIR}/etter.conf
+CONF_FILES+=	${EGDIR}/etter.dns ${PKG_SYSCONFDIR}/etter.dns
+CONF_FILES+=	${EGDIR}/etter.mdns ${PKG_SYSCONFDIR}/etter.mdns
+CONF_FILES+=	${EGDIR}/etter.nbns ${PKG_SYSCONFDIR}/etter.nbns
+
+.include "../../devel/check/buildlink3.mk"
+.include "../../devel/cmake/build.mk"
+BUILDLINK_DEPMETHOD.check?=	build # tests only
+.include "../../devel/libnet/buildlink3.mk"
+# It uses set_menu_spacing from libmenu which NetBSD curses doesn't have.
+.include "../../devel/ncurses/buildlink3.mk"
+.include "../../devel/pcre2/buildlink3.mk"
+.include "../../devel/zlib/buildlink3.mk"
+.include "../../geography/libmaxminddb/buildlink3.mk"
+.include "../../security/openssl/buildlink3.mk"
+.include "../../www/curl/buildlink3.mk"

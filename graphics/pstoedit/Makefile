@@ -1,8 +1,8 @@
-# $NetBSD: Makefile,v 1.86 2016/09/16 14:52:53 jperkin Exp $
+# $NetBSD: Makefile,v 1.157 2026/09/02 19:02:51 wiz Exp $
 
-DISTNAME=	pstoedit-3.70
-PKGREVISION=	2
-CATEGORIES=	converters graphics print
+DISTNAME=	pstoedit-3.78
+PKGREVISION=	43
+CATEGORIES=	graphics converters print
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=pstoedit/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
@@ -24,12 +24,19 @@ CONFIGURE_ARGS+=	--without-emf
 CONFIGURE_ENV+=		CXXFLAGS="${CFLAGS} -Dunix"
 CONFIGURE_ENV+=		ac_cv_path_GS=${TOOLS_PATH.gs}
 
-GNU_CONFIGURE_LIBSUBDIR=pstoedit	# plugin dir -- unused for now
+GNU_CONFIGURE_LIBSUBDIR=	pstoedit	# plugin dir -- unused for now
 #BUILD_TARGET=
+
+PKGCONFIG_OVERRIDE+=	config/pstoedit.pc.in
 
 LIBS.SunOS+=	-ldl
 
 DOCDIR=		${PREFIX}/share/doc/${PKGBASE}
+
+SUBST_CLASSES+=		magick
+SUBST_STAGE.magick=	pre-configure
+SUBST_FILES.magick=	configure
+SUBST_SED.magick+=	-e 's|ImageMagick|Magick|g'
 
 INSTALLATION_DIRS=	${DOCDIR}
 
@@ -42,9 +49,7 @@ post-install:
 .include "../../archivers/libzip/buildlink3.mk"
 .include "../../converters/libiconv/buildlink3.mk"
 .include "../../graphics/gd/buildlink3.mk"
-.include "../../graphics/GraphicsMagick/buildlink3.mk"
-# ImageMagick's v7 API is incompatible
-#.include "../../graphics/ImageMagick/buildlink3.mk"
+.include "../../graphics/ImageMagick/buildlink3.mk"
 .include "../../graphics/plotutils/buildlink3.mk"
 .include "../../graphics/png/buildlink3.mk"
 .include "../../multimedia/ming/buildlink3.mk"

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.10 2015/11/04 01:01:37 agc Exp $
+$NetBSD: distinfo,v 1.17 2023/02/14 16:11:37 wiz Exp $
 
-SHA1 (poppler-data-0.4.7.tar.gz) = 556a5bebd0eb743e0d91819ba11fd79947d8c674
-RMD160 (poppler-data-0.4.7.tar.gz) = b73ded5bf1e4e24520a724d3e0c93bad75e88de8
-SHA512 (poppler-data-0.4.7.tar.gz) = 9a865f077f8760a106c6b28302357253c6d63a8f4f10a9506724d1f0ba42e3481bd790ca07e7ee245c63de3650a33c12e80e20e94415a0e37b05225cfe0efce2
-Size (poppler-data-0.4.7.tar.gz) = 4182339 bytes
+BLAKE2s (poppler-data-0.4.12.tar.gz) = 7a4546de21bc549294df2fbca0b6e56975f42c3e409582c704d1eea20c8ab113
+SHA512 (poppler-data-0.4.12.tar.gz) = 75f201e4c586ba47eb9a48a33ef6663fe353d0694b602feb7db282d73da7f0daffb0ff7e18e4a6cb40324305efa2413df562666939f4214e2dfd7ff00288f3de
+Size (poppler-data-0.4.12.tar.gz) = 4504754 bytes

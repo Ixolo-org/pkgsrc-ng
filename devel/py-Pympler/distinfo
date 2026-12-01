@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2024/12/26 21:43:01 adam Exp $
+
+BLAKE2s (pympler-1.1.tar.gz) = 7431ca141fae0ac7cd106dd00a773e56a10df00ee1028d4424922ebab2573655
+SHA512 (pympler-1.1.tar.gz) = b29477f63a88904e0edeadb1d3c6754e2da2d3f52ee4b964dd207dc0b31301a7d4a714548cfd384d9ee352b908f3d26dbbb265f5729cf9d12b81dde3b826ece2
+Size (pympler-1.1.tar.gz) = 179954 bytes

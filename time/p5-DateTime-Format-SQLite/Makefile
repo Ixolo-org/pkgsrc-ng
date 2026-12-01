@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.10 2016/06/08 19:24:50 wiz Exp $
+# $NetBSD: Makefile,v 1.21 2026/07/16 19:05:35 wiz Exp $
 
 DISTNAME=	DateTime-Format-SQLite-0.11
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	7
+PKGREVISION=	17
 CATEGORIES=	time perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=DateTime/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/DateTime-Format-SQLite/
+HOMEPAGE=	https://metacpan.org/release/DateTime-Format-SQLite
 COMMENT=	Parse and format SQLite dates and times
 LICENSE=	${PERL5_LICENSE}
 

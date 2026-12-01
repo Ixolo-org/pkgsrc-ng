@@ -1,12 +1,11 @@
-# $NetBSD: Makefile,v 1.22 2015/03/15 18:46:55 hiramatsu Exp $
-#
+# $NetBSD: Makefile,v 1.25 2022/11/12 09:10:23 nikita Exp $
 
-DISTNAME=	m17n-db-1.7.0
+DISTNAME=	m17n-db-1.8.0
 CATEGORIES=	misc
-MASTER_SITES=	http://download.savannah.gnu.org/releases/m17n/
+MASTER_SITES=	https://download.savannah.gnu.org/releases/m17n/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.nongnu.org/m17n/
+HOMEPAGE=	https://www.nongnu.org/m17n/
 COMMENT=	The m17n database used by the m17n library
 LICENSE=	gnu-lgpl-v2.1
 

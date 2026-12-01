@@ -1,8 +1,8 @@
-# $NetBSD: Makefile,v 1.40 2016/08/03 10:22:14 adam Exp $
+# $NetBSD: Makefile,v 1.55 2026/09/02 19:02:35 wiz Exp $
 
 DISTNAME=	gdchart0.11.5dev
 PKGNAME=	gdchart-0.11.5
-PKGREVISION=	17
+PKGREVISION=	30
 CATEGORIES=	graphics
 MASTER_SITES=	http://www.fred.net/brv/chart/
 
@@ -12,6 +12,8 @@ COMMENT=	Easy to use, fast C API for creating charts and graphs
 
 USE_LIBTOOL=		yes
 INSTALLATION_DIRS=	include lib
+
+FORCE_C_STD=	gnu89
 
 #TEST_TARGET=	gdc_samp1 gdc_samp2 gdc_pie_samp ft_samp
 
@@ -39,6 +41,12 @@ do-install:
 		${DESTDIR}${PREFIX}/share/examples/gdchart
 	${INSTALL_DATA} ${WRKSRC}/gdc_pie_samp.c \
 		${DESTDIR}${PREFIX}/share/examples/gdchart
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../converters/libiconv/buildlink3.mk"
 .include "../../graphics/gd/buildlink3.mk"

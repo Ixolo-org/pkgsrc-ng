@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.11 2026/09/13 13:03:04 wiz Exp $
+
+BLAKE2s (contourpy-1.4.0.tar.gz) = 5144aa1ea86612fe6837f453a8459eac95bd4efac52e3e9ee24c253980f710d9
+SHA512 (contourpy-1.4.0.tar.gz) = 3664481b9a78d5d97c69c3ab6cb106798766af1eca9763310f9fa144d6e9574f98d0786158b2963c8490402c4ec3acb284371acbe84d9e33185157ea1260f675
+Size (contourpy-1.4.0.tar.gz) = 13323726 bytes

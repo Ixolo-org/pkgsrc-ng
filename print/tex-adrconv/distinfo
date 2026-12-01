@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 01:01:42 agc Exp $
+$NetBSD: distinfo,v 1.5 2021/10/26 11:12:22 nia Exp $
 
-SHA1 (tex-adrconv-17683/adrconv.tar.xz) = bd38784edcb9ccefaa3ab7e683a2b08db5a28a85
-RMD160 (tex-adrconv-17683/adrconv.tar.xz) = 92723e43d7aecae25f50041342c4bdeef60f298d
-SHA512 (tex-adrconv-17683/adrconv.tar.xz) = 90a925baaf7c014acd06c4ed28ce57f482e43458dbf26ad67094fdf04a41a86a519f4203a2c2b0b513a76dee424cc2f27c3882cda1851377939b303feb68a9b3
-Size (tex-adrconv-17683/adrconv.tar.xz) = 2796 bytes
+BLAKE2s (tex-adrconv-46817/adrconv.tar.xz) = 109e9114f532742c7d371521f60b1be9ce07e31d09d88e363608dcdd375d92ef
+SHA512 (tex-adrconv-46817/adrconv.tar.xz) = 623d8782ef34f12ed89e8e621c52e07e246352f6e6a397eb587379ebc1d7dd44a44384a0ce03bf0fae36bb1c885f6b132cf775c6f65ae921df908ff8253e4bbc
+Size (tex-adrconv-46817/adrconv.tar.xz) = 2808 bytes

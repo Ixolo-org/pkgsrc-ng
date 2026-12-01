@@ -1,31 +1,32 @@
-# $NetBSD: Makefile,v 1.15 2016/08/28 15:48:30 wiz Exp $
+# $NetBSD: Makefile,v 1.29 2025/10/10 11:25:16 wiz Exp $
 
 DISTNAME=	nose-1.3.7
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
+PKGREVISION=	5
 CATEGORIES=	devel python
 MASTER_SITES=	${MASTER_SITE_PYPI:=n/nose/}
-EXTRACT_USING=	bsdtar
 
 MAINTAINER=	kamel.derouiche@gmail.com
 HOMEPAGE=	https://nose.readthedocs.io/
 COMMENT=	Unittest-based testing framework for python
 LICENSE=	gnu-lgpl-v2.1
 
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
 # only needed for a plugin
-#DEPENDS+=	${PYPKGPREFIX}-coverage>=3.0:../../devel/py-coverage
+TEST_DEPENDS+=	${PYPKGPREFIX}-coverage-[0-9]*:../../devel/py-coverage
 
 USE_LANGUAGES=	# none
 
-SUBST_CLASSES+=		manpath
-SUBST_STAGE.manpath=	pre-build
-SUBST_FILES.manpath=	setup.py
-SUBST_VARS.manpath=	PKGMANDIR
+PYTHON_VERSIONS_ACCEPTED=	312 311
 
-post-extract:
-	${MV} ${WRKSRC}/nosetests.1 ${WRKSRC}/nosetests${PYVERSSUFFIX}.1
+INSTALLATION_DIRS+=	${PKGMANDIR}/man1
 
-do-test:
-	${RUN} cd ${WRKSRC}; ${SETENV} ${TEST_ENV} ${PYTHONBIN} selftest.py
+post-install:
+	${MV} ${DESTDIR}${PREFIX}/bin/nosetests ${DESTDIR}${PREFIX}/bin/nosetests-${PYVERSSUFFIX} || ${TRUE}
+	${MV} ${DESTDIR}${PREFIX}/man/man1/nosetests.1 ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1/nosetests${PYVERSSUFFIX}.1
 
-.include "../../lang/python/egg.mk"
+pre-build:
+	cd ${WRKSRC} && 2to3-${PYVERSSUFFIX} -w --no-diffs nose
+
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

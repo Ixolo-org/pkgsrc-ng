@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.45 2023/11/06 21:44:01 fcambus Exp $
+
+BLAKE2s (dbip-city-lite-2023-11.mmdb.gz) = 0490e74d176b70070ad56538292c33e110173b528462f6cf9fa4e915377439a8
+SHA512 (dbip-city-lite-2023-11.mmdb.gz) = cb04bc53de660a51889494a1c9ba238cb6357a73f879a16bc74ae88aba127c24097a346cde64c4e3b098edba0888ccef6fc261225d93f585c625c13f5eea5468
+Size (dbip-city-lite-2023-11.mmdb.gz) = 44403621 bytes

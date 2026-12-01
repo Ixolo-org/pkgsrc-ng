@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.16 2016/01/08 14:18:32 wen Exp $
+$NetBSD: distinfo,v 1.22 2024/12/24 10:59:49 wiz Exp $
 
-SHA1 (YAML-Tiny-1.69.tar.gz) = 36c0e030a610ff81164a39c1ef089fe7d448bdaa
-RMD160 (YAML-Tiny-1.69.tar.gz) = 02a158ef5719e5eaeefec7d35cfee80b0d64c6de
-SHA512 (YAML-Tiny-1.69.tar.gz) = 64c3428691f78d94bedf7f3b3276f7868d7280ca6d3c9a7a2e8137568d0da2fc94c766f9873f2796898386d6e7d3d1010c790fcc119f3d4d743becfa39d56a2c
-Size (YAML-Tiny-1.69.tar.gz) = 71513 bytes
+BLAKE2s (YAML-Tiny-1.76.tar.gz) = b46106f5c3e471e21c3bd50ef7d502d08721829f7578b67a8030a83ed6eca3de
+SHA512 (YAML-Tiny-1.76.tar.gz) = dff7f494bd2640b1577f793e4d8a11de381e7b928db1f62a60ce2e19636b4355df7fffb5613a496dda7e98dc404d7106d1538a0610dec210a8e922d5ec5c06a1
+Size (YAML-Tiny-1.76.tar.gz) = 75559 bytes

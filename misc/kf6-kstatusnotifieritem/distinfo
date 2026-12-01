@@ -1,0 +1,7 @@
+$NetBSD: distinfo,v 1.4 2026/09/06 10:05:16 markd Exp $
+
+BLAKE2s (kstatusnotifieritem-6.29.0.tar.xz) = f799e281598b10e26d3cd0f9177ce07a489892bd965f15bd063aae2a43925376
+SHA512 (kstatusnotifieritem-6.29.0.tar.xz) = 1010e30246172d8d24c000501219fee828b5c340c3cb58c213dea10d33d8bb5ebe0251a5a1542cabfeeba1b230532b7042818d1f9cf0d9c1bb0f16bafc174405
+Size (kstatusnotifieritem-6.29.0.tar.xz) = 50872 bytes
+SHA1 (patch-src_libdbusmenu-qt_dbusmenushortcut__p.cpp) = 2237a32acb9eb0c70e8a8df8814f86e3f21cea3f
+SHA1 (patch-src_libdbusmenu-qt_dbusmenushortcut__p.h) = 3095b6db9519f34f9d56cda530a113918087cf9c

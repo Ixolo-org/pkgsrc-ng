@@ -1,30 +1,27 @@
-# $NetBSD: Makefile,v 1.103 2016/07/09 06:38:05 wiz Exp $
+# $NetBSD: Makefile,v 1.122 2026/06/22 19:09:42 wiz Exp $
 #
 # for major version updates, don't forget adding new links in
 # mk/tools/automake.mk
 
-DISTNAME=	automake-1.15
-PKGREVISION=	4
+DISTNAME=	automake-1.18.1
 CATEGORIES=	devel
-MASTER_SITES=	${MASTER_SITE_GNU:=automake/} \
-		ftp://sources.redhat.com/pub/automake/
+MASTER_SITES=	${MASTER_SITE_GNU:=automake/}
+MASTER_SITES+=	ftp://sources.redhat.com/pub/automake/
 EXTRACT_SUFX=	.tar.xz
 
-MAINTAINER=	wiz@NetBSD.org
-HOMEPAGE=	http://www.gnu.org/software/automake/automake.html
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://www.gnu.org/software/automake/automake.html
 COMMENT=	GNU Standards-compliant Makefile generator
 LICENSE=	gnu-gpl-v2
 
-DEPENDS+=	autoconf>=2.62:../../devel/autoconf
+AUTOCONF_REQD+=	2.62
+USE_TOOLS+=	autoconf gm4:run perl:run
 
-USE_TOOLS+=	gm4:run perl:run
+PLIST_SUBST+=		PKG_DIR_VERSION=1.18
+GNU_CONFIGURE=		yes
+INFO_FILES=		yes
 
-PLIST_SUBST+=		PKG_DIR_VERSION=1.15
-GNU_CONFIGURE=		YES
-_STRIPFLAG_INSTALL=	# none
-INFO_FILES=		YES
-
-# doesn't work because buildlink3 hides scripts
+# doesn't work because pkgsrc hides scripts
 # from autoconf too well
 #TEST_TARGET=		check
 

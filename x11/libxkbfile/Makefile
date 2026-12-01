@@ -1,22 +1,22 @@
-# $NetBSD: Makefile,v 1.8 2015/05/01 08:41:32 wiz Exp $
+# $NetBSD: Makefile,v 1.19 2026/02/08 07:46:27 wiz Exp $
 
-DISTNAME=		libxkbfile-1.0.9
+DISTNAME=		libxkbfile-1.2.0
 CATEGORIES=		x11
 MASTER_SITES=		${MASTER_SITE_XORG:=lib/}
-EXTRACT_SUFX=		.tar.bz2
+EXTRACT_SUFX=		.tar.xz
 
-MAINTAINER=		joerg@NetBSD.org
-HOMEPAGE=		http://xorg.freedesktop.org/
+MAINTAINER=		pkgsrc-users@NetBSD.org
+HOMEPAGE=		https://xorg.freedesktop.org/
 COMMENT=		The xkbfile Library from modular X.org
 
-USE_LIBTOOL=		yes
-PKGCONFIG_OVERRIDE+=	xkbfile.pc.in
-GNU_CONFIGURE=		yes
 USE_TOOLS+=		pkg-config
 
-.include "../../meta-pkgs/modular-xorg/hacks.mk"
+FORCE_C_STD=		gnu99
 
-.include "../../x11/kbproto/buildlink3.mk"
+PKGCONFIG_OVERRIDE+=		output/xkbfile.pc
+PKGCONFIG_OVERRIDE_STAGE=	post-configure
+
+.include "../../devel/meson/build.mk"
+.include "../../x11/xorgproto/buildlink3.mk"
 .include "../../x11/libX11/buildlink3.mk"
-
 .include "../../mk/bsd.pkg.mk"

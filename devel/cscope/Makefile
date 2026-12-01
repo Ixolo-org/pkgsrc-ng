@@ -1,26 +1,24 @@
-# $NetBSD: Makefile,v 1.57 2015/08/18 07:31:04 wiz Exp $
+# $NetBSD: Makefile,v 1.63 2025/11/17 11:00:34 wiz Exp $
 
-DISTNAME=	cscope-15.8a
-PKGREVISION=	2
+DISTNAME=	cscope-15.9
 CATEGORIES=	devel
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=cscope/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://cscope.sourceforge.net/
+HOMEPAGE=	https://cscope.sourceforge.net/
 COMMENT=	Interactive C program browser
 LICENSE=	original-bsd
 
 GNU_CONFIGURE=		YES
 USE_TOOLS+=		byacc lex:run
 
-CONFIGURE_ARGS+=	--with-flex --with-yacc
 INSTALLATION_DIRS+=	share/emacs/site-lisp
 
 SUBST_CLASSES+=		path
 SUBST_SED.path=		-e "s,PATH=\"\\(.*\\),PATH=\"${PREFIX}/bin:\\1,"
 SUBST_FILES.path=	contrib/xcscope/cscope-indexer
 SUBST_MESSAGE.path=	Fixing path in cscope-indexer.
-SUBST_STAGE.path=	post-patch
+SUBST_STAGE.path=	pre-configure
 
 post-install:
 	${INSTALL_SCRIPT} ${WRKSRC}/contrib/xcscope/cscope-indexer \

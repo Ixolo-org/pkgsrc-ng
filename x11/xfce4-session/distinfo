@@ -1,13 +1,13 @@
-$NetBSD: distinfo,v 1.19 2015/11/04 03:29:06 agc Exp $
+$NetBSD: distinfo,v 1.44 2026/06/16 21:02:23 gutteridge Exp $
 
-SHA1 (xfce4-session-4.12.1.tar.bz2) = ccdeac8bb6b4bb2382a963efdf2e05c09c61fee4
-RMD160 (xfce4-session-4.12.1.tar.bz2) = 14db09177003f4139345b4d670015d90ebf28ef6
-SHA512 (xfce4-session-4.12.1.tar.bz2) = d7f37dbff59acb316965ab2224674ac3b5b7cfd7262acd4426b582001cee313945acb8883be21553dd6d7a046934bbbe116f451e6d5fd35b6fa5444da94605df
-Size (xfce4-session-4.12.1.tar.bz2) = 1289284 bytes
-SHA1 (patch-ac) = 14398273b8169d26f89262310c1ca4d8546a2c0c
-SHA1 (patch-config.h.in) = 88c67de7708c958674de7f222937739dd9f7fc00
-SHA1 (patch-configure) = 10b5a5dd2047685012c1a898204cc695c9a70d35
-SHA1 (patch-scripts_Makefile.in) = 1d1f2230fc861f222f44b9541d52c157a23c16dc
-SHA1 (patch-settings_xfce4-session.xml) = 6607e682df06674c4e6a3219b911f58f756cfab7
-SHA1 (patch-xfce4-session_xfsm-global.h) = 3729e4bf756eb16d03a5e99feddcf7c6f1307c82
-SHA1 (patch-xfsm-shutdown-helper_main.c) = 6f885efe31597360bb9534007daffa46df41c831
+BLAKE2s (xfce4-session-4.20.4.tar.bz2) = 6135728cea61f504c95dd77f25f298df873af511aebc1daceb31f7dde9a005a7
+SHA512 (xfce4-session-4.20.4.tar.bz2) = 35d5081b6bf36b00a4fa8dcf50417430193c6424034fa21b1bc14003ad925bcc94e2e683c9aa61193a36bc6e50d5fa52b5c4d33abb41bcd259695478509d86d9
+Size (xfce4-session-4.20.4.tar.bz2) = 1233844 bytes
+SHA1 (patch-ac) = a4f8365d0aa036054565f7ff39c025e1240a1583
+SHA1 (patch-config.h.in) = d88c22147d46387494d5be929dce810a6c6d8778
+SHA1 (patch-configure) = 94ec4aa0e528ec835929def8d9d401b123982efa
+SHA1 (patch-libxfsm_xfsm-shutdown-common.h) = 965398a21b5b37a064fb00abf7c4dcb3a4208708
+SHA1 (patch-scripts_Makefile.in) = 61f25da44554e085eddc15efee659045e47c3c54
+SHA1 (patch-settings_xfce4-session.xml) = 7e990e73d8dab022f3ebd2d4daa24ebc8dcf95a1
+SHA1 (patch-xfce4-session_xfsm-shutdown-fallback.c) = 69649cb99423961f2b02f608c8c7253c4caae226
+SHA1 (patch-xfsm-shutdown-helper_main.c) = b5b4bd71d6998a677031b43243005845e7b52f67

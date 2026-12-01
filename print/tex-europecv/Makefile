@@ -1,10 +1,11 @@
-# $NetBSD: Makefile,v 1.1 2015/05/26 10:52:25 jaapb Exp $
+# $NetBSD: Makefile,v 1.14 2026/03/29 03:18:34 markd Exp $
 
-DISTNAME= europecv
-PKGNAME=	tex-${DISTNAME}-2014
-TEXLIVE_REV=	34454
+DISTNAME=	europecv
+PKGNAME=	tex-${DISTNAME}-2025
+TEXLIVE_REV=	75227
 
-MAINTAINER=	jaapb@kerguelen.org
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://ctan.org/pkg/europecv
 COMMENT=	Unofficial class for European curricula vitae
 LICENSE=	lppl-1.3c
 

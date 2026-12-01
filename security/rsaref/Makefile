@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.43 2014/10/09 14:06:56 wiz Exp $
+# $NetBSD: Makefile,v 1.45 2026/08/04 20:29:14 wiz Exp $
 #
 
 DISTNAME=		rsaref
@@ -17,7 +17,6 @@ NO_SRC_ON_CDROM=	${RESTRICTED}
 NO_BIN_ON_CDROM=	${RESTRICTED}
 
 WRKSRC=			${WRKDIR}/install
-CRYPTO=			yes
 
 USE_FEATURES+=		cdefs
 USE_LIBTOOL=		yes
@@ -39,5 +38,11 @@ do-install:
 .endfor
 	cd ${WRKDIR}/doc && ${INSTALL_DATA} info.txt rsaref.txt \
 	    ${DESTDIR}${PREFIX}/share/doc/rsaref/
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../mk/bsd.pkg.mk"

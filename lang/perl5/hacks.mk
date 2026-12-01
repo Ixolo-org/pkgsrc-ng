@@ -1,41 +1,9 @@
-# $NetBSD: hacks.mk,v 1.18 2015/10/15 00:15:52 mrg Exp $
+# $NetBSD: hacks.mk,v 1.32 2024/11/19 21:02:20 wiz Exp $
 
 .if !defined(PERL5_HACKS_MK)
 PERL5_HACKS_MK=	defined
 
 .include "../../mk/compiler.mk"
-
-### [Thu Jun 7 04:25:34 UTC 2001 : jlam]
-### Fix brokenness when using an older toolchain (gcc<3.3) on
-### NetBSD/sparc64.  Pass -g and -DDEBUGGING to the compiler to
-### circumvent some code-generation bugs.
-###
-.if !empty(MACHINE_PLATFORM:MNetBSD-*-sparc64)
-.  if !empty(CC_VERSION:Mgcc*)
-.    if !defined(_GCC_IS_TOO_OLD)
-_GCC_IS_TOO_OLD!=	\
-	if ${PKG_ADMIN} pmatch 'gcc<3.3' ${CC_VERSION}; then		\
-		${ECHO} "yes";						\
-	else								\
-		${ECHO} "no";						\
-	fi
-MAKEFLAGS+=	_GCC_IS_TOO_OLD=${_GCC_IS_TOO_OLD:Q}
-.    endif
-.    if !empty(_GCC_IS_TOO_OLD:M[yY][eE][sS])
-PKG_HACKS+=	sparc64-codegen
-CFLAGS+=	-DDEBUGGING -g -msoft-quad-float -O2
-.    endif
-.  endif
-.endif
-
-### [Mon May 9 15:35:44 UTC 2005 : jlam]
-### On NetBSD/arm, skipping one part of the optimization pass empirically
-### "fixes" the build of perl using gcc-3.x.
-###
-.if !empty(CC_VERSION:Mgcc-3.*) && !empty(MACHINE_ARCH:Marm*)
-PKG_HACKS+=	arm-codegen
-CFLAGS+=	-fno-cse-skip-blocks
-.endif
 
 ### [ Fri Oct 11 10:00:00 UTC 2011 : hauke ]
 ###
@@ -55,20 +23,21 @@ BUILDLINK_TRANSFORM+=	opt:-O[0-9]*:-Os
 .endif
 
 ### [Fri Jan 31 11:09:04 CST 2014 : schnoebe]
-### gcc-4.*.* in NetBSD/alpha causes  unaligned access exception in perl.
+### [Fri Oct 28 11:53:57 EDT 2016 : dholland - extended to gcc5]
+### gcc-[45].*.* in NetBSD/alpha causes unaligned access exception in perl.
 ### -O works around, and there is a report that -O2 -fno-tree-ter is enough.
-.if (!empty(MACHINE_PLATFORM:MNetBSD-*-alpha) || !empty(MACHINE_PLATFORM:MOpenBSD-*-alpha)) \
-	&& !empty(CC_VERSION:Mgcc-4.*.*)
+.if (${MACHINE_PLATFORM:MNetBSD-*-alpha} || ${MACHINE_PLATFORM:MOpenBSD-*-alpha}) \
+	&& ${CC_VERSION:Mgcc-[45].*.*}
 # XXX: is there any good way to replace the default -O2 with multiple args?
 PKG_HACKS+=		alpha-optimisation
-#BUILDLINK_TRANSFORM+=  opt:-O[2-9]*:-O2 -fno-tree-ter
-CFLAGS+=-fno-tree-ter
+#BUILDLINK_TRANSFORM+=	opt:-O[2-9]*:-O2 -fno-tree-ter
+CFLAGS+=		-fno-tree-ter
 .endif
 
 ### [Thu May 14 23:17:20 JST 2015 : ryoon]
 ### Force to use /usr/sfw/lib/amd64/libgcc_s.co.1 instead.
-.if !empty(MACHINE_PLATFORM:MSunOS-5.10-x86_64)
-.  if !empty(CC_VERSION:Mgcc-3.4.3)
+.if ${MACHINE_PLATFORM} == SunOS-5.10-x86_64
+.  if ${CC_VERSION} == gcc-3.4.3
 BUILDLINK_PASSTHRU_RPATHDIRS+=	/usr/sfw/lib/amd64
 LDFLAGS+=	${COMPILER_RPATH_FLAG}/usr/sfw/lib/amd64
 .  endif
@@ -78,11 +47,11 @@ LDFLAGS+=	${COMPILER_RPATH_FLAG}/usr/sfw/lib/amd64
 ### On NetBSD/{mips,vax,sparc64}, the -freorder-blocks option in -O2
 ### causes opmini.c to be miscompiled, and perl build fails.
 ###
-.if !empty(CC_VERSION:Mgcc-4.5.*) && ${OPSYS} == "NetBSD"
-.  if (${MACHINE_ARCH} == "vax" ||	\
-       ${MACHINE_CPU} == "mips" ||	\
-       ${MACHINE_ARCH} == "sparc" ||	\
-       ${MACHINE_ARCH} == "sparc64")
+.if ${CC_VERSION:Mgcc-4.5.*} && ${OPSYS} == "NetBSD"
+.  if ${MACHINE_ARCH} == "vax" ||	\
+      ${MACHINE_CPU} == "mips" ||	\
+      ${MACHINE_ARCH} == "sparc" ||	\
+      ${MACHINE_ARCH} == "sparc64"
 PKG_HACKS+=	gcc-4.5-codegen
 CFLAGS+=	-fno-reorder-blocks
 .  endif

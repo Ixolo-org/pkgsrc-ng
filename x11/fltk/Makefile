@@ -1,46 +1,49 @@
-# $NetBSD: Makefile,v 1.83 2015/04/25 14:25:03 tnn Exp $
+# $NetBSD: Makefile,v 1.100 2026/09/02 19:05:06 wiz Exp $
 
-DISTNAME=	fltk-1.1.10-source
+DISTNAME=	fltk-1.4.5-source
 PKGNAME=	${DISTNAME:S/-source//}
-VERS=		${DISTNAME:S/fltk-//:S/-source//}
-PKGREVISION=	7
+PKGREVISION=	1
 CATEGORIES=	x11
-MASTER_SITES=	http://ftp.easysw.com/pub/fltk/${VERS}/ \
-		ftp://ftp.funet.fi/pub/mirrors/ftp.easysw.com/pub/fltk/${VERS}/ \
-		ftp://ftp.rz.tu-bs.de/pub/mirror/ftp.easysw.com/ftp/pub/fltk/${VERS}/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=fltk/}
+GITHUB_PROJECT=	fltk
+GITHUB_RELEASE=	release-${PKGVERSION_NOREV}
 EXTRACT_SUFX=	.tar.bz2
 
-MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.fltk.org/
+MAINTAINER=	micha@NetBSD.org
+HOMEPAGE=	https://www.fltk.org/
 COMMENT=	Fast Light Tool Kit for graphical user interfaces
+LICENSE=	gnu-lgpl-v2
 
-WRKSRC=			${WRKDIR}/${DISTNAME:S/-source//}
+CONFLICTS+=	fltk13-[0-9]*
+
 USE_LANGUAGES=		c c++
+USE_CC_FEATURES+=	c99
+
+USE_TOOLS+=		autoconf gmake nroff pkg-config
 USE_LIBTOOL=		yes
-USE_TOOLS+=		gmake
-TEST_TARGET=		test
 
 PTHREAD_OPTS+=		require
 GNU_CONFIGURE=		yes
+GNU_CONFIGURE_STRICT=	no	# --enable-libtool is not officially known
 CONFIGURE_ARGS+=	--enable-libtool=${LIBTOOL:Q}
+CONFIGURE_ARGS+=	--enable-print
+CONFIGURE_ARGS+=	--enable-svg
 CONFIGURE_ARGS+=	--enable-threads
-CONFIGURE_ARGS+=	ac_cv_have_overlay=yes
+# Use pkgsrc versions of libraries, not package's bundled versions
+CONFIGURE_ARGS+=	--disable-localjpeg
+CONFIGURE_ARGS+=	--disable-localpng
+CONFIGURE_ARGS+=	--disable-localzlib
+# Disable build of test programs
+CONFIGURE_ARGS+=	--disable-test
 
-.include "../../mk/bsd.prefs.mk"
+WRKSRC=			${WRKDIR}/${DISTNAME:S/-source//}
 
-PLIST_VARS+=		cs	# case-sensitive
-.if !exists(./descr) && ${OPSYS} != "Darwin"
-CONFIGURE_ARGS+=	--with-links
-PLIST.cs=		yes
-.endif
+.include "options.mk"
 
-BUILDLINK_DEPMETHOD.libXt?=	build
-
-.include "../../graphics/MesaLib/buildlink3.mk"
-.include "../../graphics/glu/buildlink3.mk"
-.include "../../mk/jpeg.buildlink3.mk"
+BUILDLINK_API_DEPENDS.zlib+=	zlib>=1.2.3
+.include "../../devel/zlib/buildlink3.mk"
 .include "../../graphics/png/buildlink3.mk"
-.include "../../x11/libXext/buildlink3.mk"
-.include "../../x11/libXt/buildlink3.mk"
+.include "../../mk/jpeg.buildlink3.mk"
 .include "../../mk/pthread.buildlink3.mk"
+
 .include "../../mk/bsd.pkg.mk"

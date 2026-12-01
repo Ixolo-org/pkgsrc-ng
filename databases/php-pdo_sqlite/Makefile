@@ -1,12 +1,11 @@
-# $NetBSD: Makefile,v 1.22 2016/05/02 13:11:27 taca Exp $
+# $NetBSD: Makefile,v 1.51 2026/01/07 08:46:13 wiz Exp $
 
 MODNAME=		pdo_sqlite
 CATEGORIES+=		databases
 COMMENT=		PHP extension for PHP Data Objects (SQLite v3)
+PKGREVISION=		18
 
 USE_PHP_EXT_PATCHES=	yes
-
-.include "../../mk/bsd.prefs.mk"
 
 .include "../../lang/php/ext.mk"
 

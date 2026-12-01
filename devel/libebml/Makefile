@@ -1,21 +1,20 @@
-# $NetBSD: Makefile,v 1.40 2016/07/03 11:05:43 wiz Exp $
+# $NetBSD: Makefile,v 1.61 2026/08/27 06:36:13 adam Exp $
 
-DISTNAME=	libebml-1.3.4
+DISTNAME=	libebml-1.4.7
 CATEGORIES=	devel
-MASTER_SITES=	http://dl.matroska.org/downloads/libebml/
-EXTRACT_SUFX=	.tar.bz2
+MASTER_SITES=	https://dl.matroska.org/downloads/libebml/
+EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	salo@NetBSD.org
-HOMEPAGE=	http://sourceforge.net/projects/ebml/
+HOMEPAGE=	https://matroska-org.github.io/libebml/
 COMMENT=	Extensible Binary Meta Language support library
 LICENSE=	gnu-lgpl-v2.1
 
+USE_CXX_FEATURES=	c++14
 USE_LANGUAGES=		c c++
-USE_LIBTOOL=		yes
-USE_TOOLS+=		gmake
-
+CMAKE_CONFIGURE_ARGS+=	-DBUILD_SHARED_LIBS=YES
 PKGCONFIG_OVERRIDE=	libebml.pc.in
 
-GNU_CONFIGURE=		yes
-
+.include "../../devel/cmake/build.mk"
+.include "../../textproc/utf8-cpp/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

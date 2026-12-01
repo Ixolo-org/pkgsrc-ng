@@ -15,7 +15,8 @@
 \fB\%archive_write_add_filter_none\fP,
 \fB\%archive_write_add_filter_program\fP,
 \fB\%archive_write_add_filter_uuencode\fP,
-\fB\%archive_write_add_filter_xz\fP
+\fB\%archive_write_add_filter_xz\fP,
+\fB\%archive_write_add_filter_zstd\fP
 \- functions enabling output filters
 .SH LIBRARY
 .ad l
@@ -27,6 +28,10 @@ Streaming Archive Library (libarchive, -larchive)
 \fIint\fP
 .br
 \fB\%archive_write_add_filter_b64encode\fP(\fI\%struct\ archive\ *\fP);
+.br
+\fIint\fP
+.br
+\fB\%archive_write_add_filter_by_name\fP(\fI\%struct\ archive\ *\fP, \fI\%const\ char\ *name\fP);
 .br
 \fIint\fP
 .br
@@ -79,6 +84,10 @@ Streaming Archive Library (libarchive, -larchive)
 \fIint\fP
 .br
 \fB\%archive_write_add_filter_xz\fP(\fI\%struct\ archive\ *\fP);
+.br
+\fIint\fP
+.br
+\fB\%archive_write_add_filter_zstd\fP(\fI\%struct\ archive\ *\fP);
 .SH DESCRIPTION
 .ad l
 .RS 5
@@ -93,6 +102,7 @@ Streaming Archive Library (libarchive, -larchive)
 \fB\%archive_write_add_filter_lzma\fP(),
 \fB\%archive_write_add_filter_lzop\fP(),
 \fB\%archive_write_add_filter_xz\fP(),
+\fB\%archive_write_add_filter_zstd\fP(),
 The resulting archive will be compressed as specified.
 Note that the compressed output is always properly blocked.
 .TP
@@ -100,6 +110,9 @@ Note that the compressed output is always properly blocked.
 \fB\%archive_write_add_filter_uuencode\fP(),
 The output will be encoded as specified.
 The encoded output is always properly blocked.
+.TP
+\fB\%archive_write_add_filter_by_name\fP()
+Sets the corresponding filter based on the common name.
 .TP
 \fB\%archive_write_add_filter_none\fP()
 This is never necessary.
@@ -114,6 +127,10 @@ write callbacks.
 .ad l
 These functions return
 \fBARCHIVE_OK\fP
+Po or
+\fBARCHIVE_WARN\fP
+if an external program had to be executed to handle the filter
+Pc
 on success, or
 \fBARCHIVE_FATAL\fP.
 .SH ERRORS
@@ -126,10 +143,10 @@ functions.
 .SH SEE ALSO
 .ad l
 \fBtar\fP(1),
-\fBlibarchive\fP(3),
 \fBarchive_write\fP(3),
 \fBarchive_write_format\fP(3),
 \fBarchive_write_set_options\fP(3),
+\fBlibarchive\fP(3),
 \fBcpio\fP(5),
 \fBmtree\fP(5),
 \fBtar\fP(5)

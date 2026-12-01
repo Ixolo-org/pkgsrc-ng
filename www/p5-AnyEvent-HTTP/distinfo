@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.8 2016/09/19 00:56:35 mef Exp $
+$NetBSD: distinfo,v 1.12 2021/10/26 11:29:43 nia Exp $
 
-SHA1 (AnyEvent-HTTP-2.23.tar.gz) = 707575fca8e163ed0eacc34d7af7e9b09e141edb
-RMD160 (AnyEvent-HTTP-2.23.tar.gz) = 4e0225a2da7da25eee5ed62e4b604f1ecb4a94b2
-SHA512 (AnyEvent-HTTP-2.23.tar.gz) = ba28bb01c042c6fbf51c7055ddf38dbea1b6a7e84a8a8c8ec845bf63f16f9919a388e092c59f07a9588972da45b87de3627dc66dd2b2b958b731c6b699197d90
-Size (AnyEvent-HTTP-2.23.tar.gz) = 27351 bytes
+BLAKE2s (AnyEvent-HTTP-2.25.tar.gz) = 96fc1fdd80f031ee1b0233c900042b7095ef21dcae81d83284a33f9522429279
+SHA512 (AnyEvent-HTTP-2.25.tar.gz) = bc189a6a37cb3c3b6f1c36bd965911e110019fec5b8f82bea60dab2e3cf0dda0117a83a5f0608f7865f457b016f94f1ccc78939e22849bceb82a096edc24de9c
+Size (AnyEvent-HTTP-2.25.tar.gz) = 28514 bytes

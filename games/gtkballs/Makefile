@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.60 2016/08/03 10:22:46 adam Exp $
+# $NetBSD: Makefile,v 1.86 2026/09/02 19:02:11 wiz Exp $
 
 DISTNAME=	gtkballs-3.1.5
-PKGREVISION=	30
+PKGREVISION=	55
 CATEGORIES=	games
 MASTER_SITES=	http://gtkballs.antex.ru/dist/
 
-MAINTAINER=	shattered@NetBSD.org
+MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	http://gtkballs.antex.ru/
 COMMENT=	GTK+ clone of "Color Lines"
 LICENSE=	gnu-gpl-v2

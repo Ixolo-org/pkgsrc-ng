@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.8 2026/06/08 13:24:56 mef Exp $
+
+BLAKE2s (R/bslib_0.11.0.tar.gz) = 317f0f41d892376f6318f63370c0325033a3b483a2529922d8e209d8cfc1937b
+SHA512 (R/bslib_0.11.0.tar.gz) = b5e82bbf830bb63a2329099e3c23522b851a6e67c7e7422a8d9930543c94dc5ffc3cfb0919ea9a2a352c52f0defce2b83634547982fcb8fa2abd2e7f7076befe
+Size (R/bslib_0.11.0.tar.gz) = 5829248 bytes

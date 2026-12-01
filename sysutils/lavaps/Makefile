@@ -1,25 +1,25 @@
-# $NetBSD: Makefile,v 1.46 2016/07/09 06:39:01 wiz Exp $
+# $NetBSD: Makefile,v 1.58 2023/11/12 13:23:34 wiz Exp $
 #
 
 DISTNAME=	lavaps-2.7
-PKGREVISION=	11
+PKGREVISION=	20
 CATEGORIES=	sysutils x11
 MASTER_SITES=	http://www.isi.edu/~johnh/SOFTWARE/LAVAPS/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.isi.edu/~johnh/SOFTWARE/LAVAPS/
+HOMEPAGE=	https://www.isi.edu/~johnh/SOFTWARE/LAVAPS/
 COMMENT=	Lava lamp of currently running processes
 
 MAKE_JOBS_SAFE=		no
 
 USE_LANGUAGES=	c c++
-USE_TOOLS+=	perl pod2man pod2html
+USE_TOOLS+=	perl pod2man pod2html gmake
 
-GNU_CONFIGURE=	YES
-CONFIGURE_ARGS+=--with-tcltk \
-		--with-tcl-ver=8.6.1 \
-		--with-tk-ver=8.6.1 \
-		--with-tcltk-lib-suffix-type=nodot
+GNU_CONFIGURE=		YES
+CONFIGURE_ARGS+=	--with-tcltk \
+			--with-tcl-ver=8.6.1 \
+			--with-tk-ver=8.6.1 \
+			--with-tcltk-lib-suffix-type=nodot
 
 # prevents the GConf schema from going into / when building the tcl/tk version
 MAKE_ENV+=	PKGSRC_INSTALL_SCHEMAS=no

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2026/09/06 16:13:17 taca Exp $
+
+BLAKE2s (bullet-8.2.0.gem) = 9211090ab1ee00ad21d30c34067685bd0b2fe0cf88130d4dec3b19bfc116ccb7
+SHA512 (bullet-8.2.0.gem) = 42d0bc3ce4c74170f16f683eb9ab81e3072e7c0bfa01780f26fe5253efae0a4513b455fc8b05e4d9811adabfb21a051376574cb256d9cdcd5ebebd9618153cca
+Size (bullet-8.2.0.gem) = 29184 bytes

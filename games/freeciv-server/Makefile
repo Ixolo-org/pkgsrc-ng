@@ -1,14 +1,10 @@
-# $NetBSD: Makefile,v 1.45 2016/04/24 06:52:44 prlw1 Exp $
+# $NetBSD: Makefile,v 1.83 2026/05/14 16:40:57 ryoon Exp $
 
 PKGNAME=	${DISTNAME:S/-/-server-/}
+PKGREVISION=	17
 COMMENT=	Freeciv game server
 
 DEPENDS+=	freeciv-share>=${FC_VERS}:../../games/freeciv-share
-
-USE_TOOLS+=	automake autoconf
-
-pre-configure:
-	cd ${WRKSRC} && autoreconf -i
 
 CONFIGURE_ARGS+=	--disable-client
 CONFIGURE_ARGS+=	--disable-fcmp
@@ -19,9 +15,7 @@ CONFIGURE_ARGS+=	--with-readline
 BUILDLINK_API_DEPENDS.readline+=	readline>=4.2
 
 .include "../../games/freeciv-share/suppress_installation.mk"
-
 .include "../../games/freeciv-share/Makefile.common"
-
 .include "../../archivers/bzip2/buildlink3.mk"
 .include "../../devel/readline/buildlink3.mk"
 .include "../../devel/zlib/buildlink3.mk"

@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.11 2012/10/31 11:19:22 asau Exp $
+# $NetBSD: Makefile,v 1.14 2025/11/17 11:00:38 wiz Exp $
 #
 
 DISTNAME=	pardiff-0.9.4
@@ -6,7 +6,7 @@ CATEGORIES=	devel
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=pardiff/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://pardiff.sourceforge.net/
+HOMEPAGE=	https://pardiff.sourceforge.net/
 COMMENT=	Converts diff output to paralleled (side-by-side) format
 
 GNU_CONFIGURE=	yes

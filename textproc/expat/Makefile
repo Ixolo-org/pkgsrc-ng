@@ -1,26 +1,34 @@
-# $NetBSD: Makefile,v 1.33 2016/06/22 15:39:09 drochner Exp $
-#
+# $NetBSD: Makefile,v 1.68.2.3 2026/11/07 17:11:38 maya Exp $
 
-DISTNAME=	expat-2.2.0
+DISTNAME=	expat-2.10.0
 CATEGORIES=	textproc
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=expat/}
-EXTRACT_SUFX=	.tar.bz2
+MASTER_SITES=	${MASTER_SITE_GITHUB:=libexpat/}
+GITHUB_PROJECT=	libexpat
+GITHUB_RELEASE=	R_${PKGVERSION_NOREV:S/./_/g}
 
-MAINTAINER=	drochner@NetBSD.org
-HOMEPAGE=	http://expat.sourceforge.net/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://libexpat.github.io/
 COMMENT=	XML parser library written in C
 LICENSE=	mit
 
-GNU_CONFIGURE=		YES
-USE_LIBTOOL=		YES
+USE_LANGUAGES=		c c++
+USE_LIBTOOL=		yes
+USE_TOOLS+=		bash:test
+GNU_CONFIGURE=		yes
+CONFIGURE_ARGS+=	--without-docbook
+CONFIGURE_ARGS+=	--without-examples
+CONFIGURE_ARGS+=	--without-tests
+# workaround suggested by upstream; xmlwf.1 is in tarball, so docbook not needed
+CONFIGURE_ENV+=		DOCBOOK_TO_MAN=false
 
-# C++ is needed for tests only
-#USE_LANGUAGES=		c c++
-#TEST_TARGET=		check
+TEST_TARGET=	check
+REPLACE_BASH=	test-driver-wrapper.sh
+# we can't use cmake due to a cyclic dependency
+#USE_CMAKE=	yes
 
 PKGCONFIG_OVERRIDE+=	expat.pc.in
 
-DOCDIR=	${PREFIX}/share/doc/html/expat
+DOCDIR=	${PREFIX}/share/doc/expat
 
 post-install:
 	${INSTALL_DATA_DIR} ${DESTDIR}${DOCDIR}

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.11 2024/12/15 02:10:20 mef Exp $
+
+BLAKE2s (R/waldo_0.6.1.tar.gz) = cd482686a0f6b5a0818b37c02598b85a0d5356551185983346ec0aa8307a2b36
+SHA512 (R/waldo_0.6.1.tar.gz) = e2584dac6d58bdf222e9a6838513ce99993680471a7a7d6cd62d39dcf06aa727f51361a02804cbb3b071229fe69845c9b53b4bab3bbdea8383dfb72f5e71f2dc
+Size (R/waldo_0.6.1.tar.gz) = 45201 bytes

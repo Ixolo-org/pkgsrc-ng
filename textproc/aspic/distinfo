@@ -1,0 +1,6 @@
+$NetBSD: distinfo,v 1.4 2025/07/23 17:03:29 prlw1 Exp $
+
+BLAKE2s (aspic-2.00.tar.gz) = c1df4a36d113e055d3557992a4f71a3b26b199a8ac0160d5d025acd7f9bd5fce
+SHA512 (aspic-2.00.tar.gz) = 5c58ee675d21a1336308ae4c6ff9976eb64c53f431ec9681cfaac14478ca715ae6248f5bb4edecf1ee35ecd0efe8915cfc34bce867c9ac7db9c0231a85cacb19
+Size (aspic-2.00.tar.gz) = 299443 bytes
+SHA1 (patch-Makefile.in) = 8e02d077ca8f169d825ef1f1e77d000efac2024c

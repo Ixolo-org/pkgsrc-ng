@@ -1,6 +1,6 @@
-# $NetBSD: Makefile,v 1.2 2016/08/03 10:22:23 adam Exp $
+# $NetBSD: Makefile,v 1.30 2026/09/02 19:05:12 wiz Exp $
 
-PKGREVISION= 1
+PKGREVISION= 28
 .include "Makefile.common"
 
 CATEGORIES=	x11
@@ -8,6 +8,8 @@ CATEGORIES=	x11
 MAINTAINER=	pkgsrc-users@NetBSD.org
 COMMENT=	Library for registering keyboard shortcuts
 LICENSE=	gnu-gpl-v2
+
+TOOL_DEPENDS+=		glib2-introspection-[0-9]*:../../devel/glib2-introspection
 
 CONFIGURE_ARGS+=	--disable-lua
 CONFIGURE_ARGS+=	--disable-python

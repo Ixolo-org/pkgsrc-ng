@@ -1,15 +1,9 @@
-$NetBSD: distinfo,v 1.8 2012/12/20 21:57:52 joerg Exp $
+$NetBSD: distinfo,v 1.13 2021/10/26 10:23:49 nia Exp $
 
-SHA1 (fMSX351.zip) = d28d2bf3bc2a1ae273899c80bbbe9bdf4dd98767
-RMD160 (fMSX351.zip) = be16d466f5ff29265d0faebd186a701a96ba81f6
-Size (fMSX351.zip) = 515112 bytes
-SHA1 (patch-EMULIB_FDIDisk.c) = d74b7d5d1217297cfa54a1085f85ae4a3db9b635
-SHA1 (patch-EMULIB_Floppy.c) = 4b8874cac9c58839bbb107bf8cb8c59915873cac
-SHA1 (patch-EMULib_LibUnix.c) = b598795252f20992499ed72986e124592ef9470f
-SHA1 (patch-aa) = 80191e7d1ff6b36cc1cf97174162e179d743b149
-SHA1 (patch-ab) = 7bff0051685efd22e678c66ffa4075830143e6d6
-SHA1 (patch-ae) = 7168f963dac8686200119b297af3bcf8f8203c4c
-SHA1 (patch-af) = df2dd22ae51558497e1691a13cfaf4556562f483
-SHA1 (patch-ag) = 2a1f29485ffe0d51eeaf093de434e9a49a4b8f48
-SHA1 (patch-ah) = eb44189e26a485b9bc50462127b7b74b8d161734
-SHA1 (patch-fMSX_MSX.c) = ac35bfcad37954234d60a61c28208d5c9b77089b
+BLAKE2s (fMSX54.zip) = cfdfddc5411be48054e7c9c057d00402e7ad842eac4ffed950ec16507f56c435
+SHA512 (fMSX54.zip) = 8bc84c36e65d312357ce0ea750f1989be46ace3db51b0387167f2ed021a4a986eb7d97e8a866a9b73ba62ff4096116bfa1af01bccdfa8b120a31b6b156e9efec
+Size (fMSX54.zip) = 262278 bytes
+SHA1 (patch-aa) = 10ab1e2fee67260f0989f37b183ca8fa87bc8eab
+SHA1 (patch-ab) = 6a5a0b8854747c085cd48ef54d92e7934ecdfa33
+SHA1 (patch-af) = ef4579c245fcf515c7f38bc8174634cc5e02c283
+SHA1 (patch-ag) = 8775adce25593f11941a4c43584b384f43d47150

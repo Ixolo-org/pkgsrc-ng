@@ -1,24 +1,30 @@
-# $NetBSD: Makefile,v 1.18 2016/05/03 11:40:06 prlw1 Exp $
-#
+# $NetBSD: Makefile,v 1.67 2026/09/02 19:03:54 wiz Exp $
 
-DISTNAME=	grilo-plugins-0.2.9
-PKGREVISION=	6
-CATEGORIES=	net
-MASTER_SITES=	ftp://ftp.gnome.org/pub/gnome/sources/grilo-plugins/0.2/
+DISTNAME=	grilo-plugins-0.3.16
+PKGREVISION=	9
+CATEGORIES=	net gnome
+MASTER_SITES=	${MASTER_SITE_GNOME:=sources/${PKGBASE}/${PKGVERSION_NOREV:R}/}
 EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.gnome.org/
+HOMEPAGE=	https://wiki.gnome.org/Projects/Grilo
 COMMENT=	Plugins for grilo media browser
 LICENSE=	gnu-lgpl-v2
 
-GNU_CONFIGURE=	yes
-USE_LIBTOOL=	yes
-USE_TOOLS+=	pkg-config intltool xgettext
+USE_TOOLS+=	gdbus-codegen pkg-config xgettext itstool
 
-.include "../../devel/glib2/buildlink3.mk"
+LDFLAGS.SunOS+=	-lsocket
+
+PYTHON_FOR_BUILD_ONLY=	tool
+
+PKGCONFIG_OVERRIDE+=	grilo-plugins-0.3.pc.in
+
+.include "../../devel/gperf/buildlink3.mk"
+.include "../../devel/meson/build.mk"
+.include "../../databases/sqlite3/buildlink3.mk"
+.include "../../lang/lua53/buildlink3.mk"
+.include "../../multimedia/gstreamer1/buildlink3.mk"
 .include "../../net/grilo/buildlink3.mk"
-.include "../../net/gupnp/buildlink3.mk"
-.include "../../net/gupnp-av/buildlink3.mk"
-.include "../../multimedia/totem-pl-parser/buildlink3.mk"
+.include "../../net/libgdata/buildlink3.mk"
+.include "../../textproc/json-glib/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

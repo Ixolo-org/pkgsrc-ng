@@ -1,14 +1,22 @@
-# $NetBSD: Makefile,v 1.7 2016/06/08 17:43:44 wiz Exp $
+# $NetBSD: Makefile,v 1.16 2025/03/05 10:37:22 wiz Exp $
 
-DISTNAME=	PasteDeploy-1.5.2
+DISTNAME=	PasteDeploy-3.1.0
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
-CATEGORIES=	www
+PKGREVISION=	1
+CATEGORIES=	www python
 MASTER_SITES=	${MASTER_SITE_PYPI:=P/PasteDeploy/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://pythonpaste.org/
+HOMEPAGE=	https://github.com/Pylons/pastedeploy/
 COMMENT=	Load, configure, and compose WSGI applications and servers
 LICENSE=	mit
 
-.include "../../lang/python/egg.mk"
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=75.8.2:../../devel/py-setuptools
+TOOL_DEPENDS+=	${PYPKGPREFIX}-test-cov-[0-9]*:../../devel/py-test-cov
+
+USE_LANGUAGES=	# none
+
+WHEEL_NAME=	${DISTNAME:tl}
+
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.28 2016/04/11 19:01:55 ryoon Exp $
+# $NetBSD: Makefile,v 1.54 2026/01/07 08:47:42 wiz Exp $
 #
 
 DISTNAME=	spl-1.0pre3
-PKGREVISION=	14
+PKGREVISION=	38
 CATEGORIES=	lang
-MASTER_SITES=	http://www.clifford.at/spl/releases/ \
-		http://www.clifford.at/spl/releases/OLD/
+MASTER_SITES=	http://www.clifford.at/spl/releases/
+MASTER_SITES+=	http://www.clifford.at/spl/releases/OLD/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	http://www.clifford.at/spl/
@@ -23,7 +23,7 @@ SUBST_SED.prefix+=	-e 's,^ENABLE_OPENGL_SUPPORT.*,ENABLE_OPENGL_SUPPORT=0,g'
 SUBST_SED.prefix+=	-e 's,^  cgibin_libdir.*,  cgibin_libdir = ${PREFIX}/libexec/cgi-bin,g'
 
 #subst.mk does not correctly detect GNUmakefile as text file
-_SUBST_IS_TEXT_FILE=true
+_SUBST_IS_TEXT_FILE=	true
 
 MAKE_ENV+=	ENABLE_OPENGL_SUPPORT=0
 MAKE_FILE=	GNUmakefile

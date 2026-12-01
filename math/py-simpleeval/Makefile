@@ -1,18 +1,18 @@
-# $NetBSD: Makefile,v 1.4 2016/07/09 13:03:55 wiz Exp $
+# $NetBSD: Makefile,v 1.19 2026/03/27 13:35:56 adam Exp $
 
-DISTNAME=	simpleeval-0.8.2
+DISTNAME=	simpleeval-1.0.7
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
-CATEGORIES=	math
+CATEGORIES=	math python
 MASTER_SITES=	${MASTER_SITE_PYPI:=s/simpleeval/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://github.com/danthedeckie/simpleeval
+HOMEPAGE=	https://github.com/danthedeckie/simpleeval
 COMMENT=	Simple, safe single expression evaluator library
 LICENSE=	mit
 
+TOOL_DEPENDS+=	${PYPKGPREFIX}-hatchling-[0-9]*:../../devel/py-hatchling
+
 USE_LANGUAGES=	# none
 
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35
-
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

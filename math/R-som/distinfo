@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2024/11/23 22:40:04 mef Exp $
+
+BLAKE2s (R/som_0.3-5.2.tar.gz) = aef1c52b460d971c80d5368660fc8fbfbb701b5f953c09f1df9452b9b72bb6b4
+SHA512 (R/som_0.3-5.2.tar.gz) = bca5470a50a78851ebdea0e32d8f2d6ef74c7773848cf542630c036cf53de59926796d47b564b81bc5895bd6edd878a3e6ad6d282cc26f2c88abe387da2b7f12
+Size (R/som_0.3-5.2.tar.gz) = 207642 bytes

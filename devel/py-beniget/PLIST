@@ -1,0 +1,21 @@
+@comment $NetBSD: PLIST,v 1.3 2025/04/12 09:39:48 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/beniget/__init__.py
+${PYSITELIB}/beniget/__init__.pyc
+${PYSITELIB}/beniget/__init__.pyo
+${PYSITELIB}/beniget/__main__.py
+${PYSITELIB}/beniget/__main__.pyc
+${PYSITELIB}/beniget/__main__.pyo
+${PYSITELIB}/beniget/beniget.py
+${PYSITELIB}/beniget/beniget.pyc
+${PYSITELIB}/beniget/beniget.pyo
+${PYSITELIB}/beniget/ordered_set.py
+${PYSITELIB}/beniget/ordered_set.pyc
+${PYSITELIB}/beniget/ordered_set.pyo
+${PYSITELIB}/beniget/version.py
+${PYSITELIB}/beniget/version.pyc
+${PYSITELIB}/beniget/version.pyo

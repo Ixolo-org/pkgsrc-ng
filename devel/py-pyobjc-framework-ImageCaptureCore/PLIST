@@ -1,0 +1,14 @@
+@comment $NetBSD: PLIST,v 1.5 2025/04/23 12:45:16 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE.txt
+${PYSITELIB}/${WHEEL_INFODIR}/pyobjc-build-info.txt
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/ImageCaptureCore/_ImageCaptureCore.so
+${PYSITELIB}/ImageCaptureCore/__init__.py
+${PYSITELIB}/ImageCaptureCore/__init__.pyc
+${PYSITELIB}/ImageCaptureCore/__init__.pyo
+${PYSITELIB}/ImageCaptureCore/_metadata.py
+${PYSITELIB}/ImageCaptureCore/_metadata.pyc
+${PYSITELIB}/ImageCaptureCore/_metadata.pyo

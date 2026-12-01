@@ -1,21 +1,20 @@
-# $NetBSD: Makefile,v 1.7 2016/02/20 01:50:05 khorben Exp $
-#
+# $NetBSD: Makefile,v 1.14 2023/06/06 12:40:36 riastradh Exp $
 
-DISTNAME=	configure-0.2.3
-PKGNAME=	deforaos-configure-0.2.3
+DISTNAME=	configure-0.4.3
+PKGNAME=	deforaos-configure-0.4.3
 CATEGORIES=	devel
-MASTER_SITES=	http://www.defora.org/os/download/download/4395/
+MASTER_SITES=	https://ftp.defora.org/pub/DeforaOS/Apps/Devel/src/configure/
 
 MAINTAINER=	khorben@defora.org
-HOMEPAGE=	http://www.defora.org/
+HOMEPAGE=	https://www.defora.org/
 COMMENT=	DeforaOS automated Makefile generation tool
 
 LICENSE=	2-clause-bsd
 
 USE_TOOLS+=	pkg-config
 
-BUILD_DEPENDS+=	libxslt-[0-9]*:../../textproc/libxslt
-BUILD_DEPENDS+=	docbook-xsl-[0-9]*:../../textproc/docbook-xsl
+TOOL_DEPENDS+=	libxslt-[0-9]*:../../textproc/libxslt
+TOOL_DEPENDS+=	docbook-xsl-[0-9]*:../../textproc/docbook-xsl
 
 MAKE_FLAGS+=	PREFIX=${PREFIX}
 MAKE_FLAGS+=	DESTDIR=${DESTDIR}
@@ -23,7 +22,13 @@ MAKE_FLAGS+=	CFLAGS=${CFLAGS:Q}
 MAKE_FLAGS+=	LDFLAGS=${LDFLAGS:Q}
 AUTO_MKDIRS=	yes
 
+#TEST_TARGET=	tests
+
 .include "../../mk/bsd.prefs.mk"
+
+.if ${OPSYS} == "Darwin"
+LDFLAGS+=	-lm
+.endif
 
 .if ${PKGMANDIR} != "share/man"
 post-install:

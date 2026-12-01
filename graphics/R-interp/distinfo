@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2024/12/06 23:57:34 mef Exp $
+
+BLAKE2s (R/interp_1.1-6.tar.gz) = c4ad490af848bb8b1638342b716c1fdc29ec780c64b6ce289ddc9bfd632517ac
+SHA512 (R/interp_1.1-6.tar.gz) = 2c272a70690a350ded584bb7141d627c7250cef4875746b884237217370f509695b772cfac7daf1b8200c179d13a0a3ff5f87586f73ff7454d5596b424c99fe0
+Size (R/interp_1.1-6.tar.gz) = 1112116 bytes

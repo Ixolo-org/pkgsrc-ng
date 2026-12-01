@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2016/01/09 04:06:02 wen Exp $
+$NetBSD: distinfo,v 1.8 2021/10/26 11:29:55 nia Exp $
 
-SHA1 (Dancer-Session-Cookie-0.27.tar.gz) = 58dedfa99903f0099ca1e1508e6d02d583595ae7
-RMD160 (Dancer-Session-Cookie-0.27.tar.gz) = c7ce52faee583989f30bb94a1a8d1642ad2b0973
-SHA512 (Dancer-Session-Cookie-0.27.tar.gz) = 397256cd3c649d2b2bbaa89b482d65fe4ad0aca84a0b4d765274976f12eb7a7367b839d5fa1800b7d12ccc6945e08e9236b386650a4b6257eaed02d6d6216309
-Size (Dancer-Session-Cookie-0.27.tar.gz) = 23845 bytes
+BLAKE2s (Dancer-Session-Cookie-0.30.tar.gz) = dd30d8d8c4977dd5fc8024d0de0dc22946858c751fec3c2ffaf8a9412fd3cc5a
+SHA512 (Dancer-Session-Cookie-0.30.tar.gz) = 2b00c901111c5ecca0f0ed47af952be1867b9af0eff45e577eefef2c7c15995a85f6ba1b214801b66c0d62401ca5a8a4ce730af262e2e80840acc7e801b1f3b7
+Size (Dancer-Session-Cookie-0.30.tar.gz) = 27033 bytes

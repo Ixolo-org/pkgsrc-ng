@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 01:02:06 agc Exp $
+$NetBSD: distinfo,v 1.14 2026/03/29 03:18:34 markd Exp $
 
-SHA1 (tex-europecv-34454/europecv.tar.xz) = b84596a284670d681b6b231f5cf1075246bfe5d1
-RMD160 (tex-europecv-34454/europecv.tar.xz) = 78ee5f2c7973f0a61bad38adf47a17c7490882dc
-SHA512 (tex-europecv-34454/europecv.tar.xz) = 3dba7718456887ac342b9280470fba48ce4ad0e8ea2dfd20b0149ffacbd9373f3a9635dd7038bb7bea9b20e1061144d1dbb7cdb1890f3a1b01a3df336b39f57d
-Size (tex-europecv-34454/europecv.tar.xz) = 36796 bytes
+BLAKE2s (europecv.r75227.tar.xz) = 73c1915811c7d3f950f6073ca48d342f7f692319802dbfa0fbdcea913634a5d2
+SHA512 (europecv.r75227.tar.xz) = 657f3b082416281d13a74abe0ac631b3d5c76ba218f35e41bae567c48e19114f37ee368e93604fd177bd85208b2871cd42f9edc2e69663e0d50f40b315acb999
+Size (europecv.r75227.tar.xz) = 58616 bytes

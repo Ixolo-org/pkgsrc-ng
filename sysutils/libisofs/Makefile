@@ -1,6 +1,6 @@
-# $NetBSD: Makefile,v 1.3 2015/03/12 18:40:37 tnn Exp $
+# $NetBSD: Makefile,v 1.5 2020/04/05 12:35:35 nia Exp $
 
-DISTNAME=	libisofs-1.3.8
+DISTNAME=	libisofs-1.5.2
 CATEGORIES=	sysutils
 MASTER_SITES=	http://files.libburnia-project.org/releases/
 

@@ -1,24 +1,11 @@
-# $NetBSD: options.mk,v 1.7 2009/05/26 11:32:22 obache Exp $
+# $NetBSD: options.mk,v 1.12 2026/02/10 02:14:16 gutteridge Exp $
 
 .include "../../mk/bsd.prefs.mk"
 
 PKG_OPTIONS_VAR=	PKG_OPTIONS.imap-uw
 PKG_SUPPORTED_OPTIONS+=	imapuw-cleartextpwd imapuw-whoson inet6 ssl
 PKG_SUGGESTED_OPTIONS+=	imapuw-cleartextpwd inet6 ssl
-
-# On NetBSD 1.x, using the native Kerberos 5 implementation causes
-# interoperability problems with OpenSSL 0.9.7 and above.
-#
-.if !empty(MACHINE_PLATFORM:MNetBSD-1.*)
-CHECK_BUILTIN.heimdal:=	yes
-.  include "../../security/heimdal/builtin.mk"
-CHECK_BUILTIN.heimdal:=	no
-.  if !empty(USE_BUILTIN.heimdal:M[nN][oO])
 PKG_SUPPORTED_OPTIONS+=	kerberos
-.  endif
-.else
-PKG_SUPPORTED_OPTIONS+=	kerberos
-.endif
 
 .include "../../mk/bsd.options.mk"
 
@@ -36,11 +23,11 @@ MAKE_FLAGS+=	IP=4
 ###
 .if !empty(PKG_OPTIONS:Mkerberos)
 .  include "../../mk/krb5.buildlink3.mk"
-MAKE_ENV+=	KRB5_TYPE=${KRB5_TYPE}
-MAKE_FLAGS+=	EXTRAAUTHENTICATORS=gss
-EXTRASPECIALS+=	GSSDIR=${KRB5BASE}
-CFLAGS.heimdal=	-DHEIMDAL_KRB5
-CFLAGS+=	${CFLAGS.${KRB5_TYPE}}
+MAKE_ENV+=		KRB5_TYPE=${KRB5_TYPE}
+MAKE_ENV+=		EXTRAAUTHENTICATORS=gss
+EXTRASPECIALS+=		GSSDIR=${KRB5BASE}
+CFLAGS.heimdal+=	-DHEIMDAL_KRB5
+CFLAGS+=		${CFLAGS.${KRB5_TYPE}}
 .endif
 
 ###
@@ -56,6 +43,7 @@ CFLAGS+=	-DUSE_WHOSON
 ### Support SSL/TLS connections.
 ###
 .if !empty(PKG_OPTIONS:Mssl)
+BUILDLINK_API_DEPENDS.openssl+=        openssl>=3.0
 .  include "../../security/openssl/buildlink3.mk"
 .  if !empty(PKG_OPTIONS:Mimapuw-cleartextpwd)
 MAKE_FLAGS+=	SSLTYPE=unix	# plaintext auth

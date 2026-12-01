@@ -1,8 +1,7 @@
-#	$NetBSD: HPUX.sys.mk,v 1.4 2008/01/14 05:55:30 tnn Exp $
+#	$NetBSD: HPUX.sys.mk,v 1.6 2024/04/22 07:33:05 jperkin Exp $
 #	@(#)sys.mk	8.2 (Berkeley) 3/21/94
 
 unix?=		We run Unix
-OS?=		HPUX
 
 .SUFFIXES: .out .a .ln .o .s .S .c .cc .cpp .cxx .C .F .f .r .y .l .cl .p .h
 .SUFFIXES: .sh .m4
@@ -21,7 +20,6 @@ COMPILE.S?=	${CC} ${AFLAGS} ${CPPFLAGS} -c -traditional-cpp
 LINK.S?=	${CC} ${AFLAGS} ${CPPFLAGS} ${LDFLAGS}
 
 CC?=		cc
-NOGCCERROR?=	# defined
 DBG?=		-O2
 CFLAGS?=	${DBG}
 COMPILE.c?=	${CC} ${CFLAGS} ${CPPFLAGS} -c

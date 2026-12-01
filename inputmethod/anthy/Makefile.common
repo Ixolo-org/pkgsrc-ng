@@ -1,4 +1,4 @@
-# $NetBSD: Makefile.common,v 1.9 2015/06/29 11:06:47 ryoon Exp $
+# $NetBSD: Makefile.common,v 1.13 2025/12/19 11:32:50 nia Exp $
 # used by inputmethod/anthy/Makefile
 # used by inputmethod/anthy-elisp/Makefile
 
@@ -11,4 +11,7 @@ DISTFILES=	${DISTNAME}.tar.gz
 DISTINFO_FILE=	${.CURDIR}/../../inputmethod/anthy/distinfo
 PATCHDIR=	${.CURDIR}/../../inputmethod/anthy/patches
 
-HOMEPAGE=	http://anthy.osdn.jp/
+#HOMEPAGE=	https://anthy.osdn.jp/
+LICENSE=	gnu-gpl-v2
+
+CFLAGS.SunOS+=	-Dalloca=__builtin_alloca

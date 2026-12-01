@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.9 2024/03/04 18:20:11 bsiegert Exp $
+
+BLAKE2s (hfstospell-0.5.4.tar.gz) = a217f48c8b6f9ff2142dada67ac47eb66476a3ad42d7e01aa285100c9ed34f44
+SHA512 (hfstospell-0.5.4.tar.gz) = 989d218718010a3f1ad7c3284287f62cb5aeef9d0dcd14f5898d919d088b212977a3e98fc7faf4040a65c3a7791b6fd4a54e10c6ca4e9a68595dfbd0227555a3
+Size (hfstospell-0.5.4.tar.gz) = 158435 bytes

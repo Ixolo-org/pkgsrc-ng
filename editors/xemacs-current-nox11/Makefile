@@ -1,13 +1,9 @@
-# $NetBSD: Makefile,v 1.3 2012/10/03 11:43:47 asau Exp $
+# $NetBSD: Makefile,v 1.25 2026/07/04 08:27:42 wiz Exp $
 
 PKGNAME=	${DISTNAME:S/-/-nox11-/}
+PKGREVISION=	1
+COMMENT=	*BETA* XEmacs text editor version 21.5 (no X11 support)
 
-FILESDIR=	${.CURDIR}/../../editors/xemacs-current/files
-PATCHDIR=	${.CURDIR}/../../editors/xemacs-current/patches
-PKGDIR=		${.CURDIR}/../../editors/xemacs-current
-
-.include "../../mk/bsd.prefs.mk"
-
-PKG_OPTIONS.xemacs+=	-x11 -xft -gtk -lucid -motif
-
-.include "../../editors/xemacs-current/Makefile"
+.include "../../editors/xemacs-current/Makefile.common"
+.include "../../editors/xemacs-current/options.mk"
+.include "../../mk/bsd.pkg.mk"

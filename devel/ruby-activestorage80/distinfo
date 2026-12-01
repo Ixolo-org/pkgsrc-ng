@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2026/07/30 15:23:11 taca Exp $
+
+BLAKE2s (activestorage-8.0.5.1.gem) = f7a423e5d1a1445d53f9e599c5910c74331589d097a45c21a917e4b62dd2f9fe
+SHA512 (activestorage-8.0.5.1.gem) = 5d29e27b2b42cbbe4c00ec6d36187a20fd8a04bb5ddc5d509e5fcce9d30b11318175b2f2e94c6ff7a4ea53dee6e705cfc65abb65a2b76568cda1069e24185a29
+Size (activestorage-8.0.5.1.gem) = 70144 bytes

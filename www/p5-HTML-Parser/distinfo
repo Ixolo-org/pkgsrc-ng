@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.31 2016/01/20 06:58:20 wiz Exp $
+$NetBSD: distinfo,v 1.41 2026/05/24 17:48:53 wiz Exp $
 
-SHA1 (HTML-Parser-3.72.tar.gz) = 0d8491510f4e56588678ef0fd2b6ddee5d134137
-RMD160 (HTML-Parser-3.72.tar.gz) = d08c4dadf3a43ac263b4378f37ff8ca298554ecb
-SHA512 (HTML-Parser-3.72.tar.gz) = 9fded69219791af085018ffbe6737e74e370c543af52aa221aec174daf52d1b8d3cdd07f025176c0212ae572a924555262f2eefc73781f82cdb7d9cff58ae716
-Size (HTML-Parser-3.72.tar.gz) = 90680 bytes
+BLAKE2s (HTML-Parser-3.85.tar.gz) = e340ad8e42cd17f230af0f94875b6863d1c3ab31685e67a8c1536857a665d16b
+SHA512 (HTML-Parser-3.85.tar.gz) = 01d852fbdbafa5ac83e3d1f025ec807ca5e7dd792d7466259afc9cdfbbb73591402df903d383181e84f1b8361171d6e167ffa9d52deff5bfa00fc4c3e54e5e92
+Size (HTML-Parser-3.85.tar.gz) = 151577 bytes

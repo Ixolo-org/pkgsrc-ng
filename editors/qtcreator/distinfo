@@ -1,0 +1,14 @@
+$NetBSD: distinfo,v 1.18 2026/08/21 10:29:52 adam Exp $
+
+BLAKE2s (qt-creator-opensource-src-20.0.1.tar.xz) = 8106e56a2ef8f61f0df0e559a36a6a78c944583d66141e9479b32a04980d312b
+SHA512 (qt-creator-opensource-src-20.0.1.tar.xz) = 199d7473d9ee3f729a05a79bf499c14e53aeb252ff8aba5fe4e59085a793f8c29000a090c58967ff7021470f7af81ac6004d8c3e71bdb8e8037a5566f3803618
+Size (qt-creator-opensource-src-20.0.1.tar.xz) = 40201704 bytes
+SHA1 (patch-bin_CMakeLists.txt) = 19a9b500ca079cb12ca30af0df93c335a36ea547
+SHA1 (patch-cmake_QtCreatorAPI.cmake) = ea21f5bacce9834510f04de3797b3d1f034dfcaf
+SHA1 (patch-cmake_QtCreatorAPIInternal.cmake) = 07379adf7ad463b686e0c908d33a6bcdc9731372
+SHA1 (patch-src_app_CMakeLists.txt) = fe28198b8cc0b5586d49f7bbea421faae61e9716
+SHA1 (patch-src_libs_3rdparty_sqlite_sqlite3.c) = 2fb983074297c0a1494483bb51583dc28bc62128
+SHA1 (patch-src_libs_CMakeLists.txt) = 0689c0369f599260e640abf0ff45c848abeb6bf8
+SHA1 (patch-src_libs_sqlite_CMakeLists.txt) = 6d89eccef4d6f5626a9e7325abacf660515a8428
+SHA1 (patch-src_plugins_qmldesigner_CMakeLists.txt) = 4cd81867741f09d1a6b432ecfc9c1397e08c694c
+SHA1 (patch-src_shared_CMakeLists.txt) = 9f4eaf9c00fbae4fbadd1cb41c451f42e1cfda71

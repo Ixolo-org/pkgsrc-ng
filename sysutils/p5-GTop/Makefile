@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.20 2016/06/08 19:24:25 wiz Exp $
+# $NetBSD: Makefile,v 1.35 2026/09/02 19:04:34 wiz Exp $
 
 DISTNAME=		GTop-0.18
 PKGNAME=		p5-${DISTNAME}
-PKGREVISION=		1
+PKGREVISION=		15
 CATEGORIES=		sysutils perl5
 MASTER_SITES=		${MASTER_SITE_PERL_CPAN:=GTop/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://search.cpan.org/dist/GTop/
+HOMEPAGE=		https://metacpan.org/release/GTop
 COMMENT=		Perl interface to libgtop
 
 LICENSE=		${PERL5_LICENSE}

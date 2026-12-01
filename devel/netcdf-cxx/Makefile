@@ -1,18 +1,21 @@
-# $NetBSD: Makefile,v 1.2 2016/03/05 11:27:45 jperkin Exp $
+# $NetBSD: Makefile,v 1.40 2026/05/14 16:40:46 ryoon Exp $
 
-DISTNAME=	netcdf-cxx-4.2
-PKGREVISION=	1
+DISTNAME=	netcdf-cxx4-4.3.1
+PKGNAME=	${DISTNAME:S/cxx4/cxx/}
+PKGREVISION=	13
 CATEGORIES=	devel
-MASTER_SITES=	http://www.unidata.ucar.edu/downloads/netcdf/ftp/
+MASTER_SITES=	https://downloads.unidata.ucar.edu/netcdf-cxx/${PKGVERSION_NOREV}/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.unidata.ucar.edu/software/netcdf/index.html
-COMMENT=	C++ support for NetCDF.
+HOMEPAGE=	https://www.unidata.ucar.edu/software/netcdf
+COMMENT=	C++ support for NetCDF
+#LICENSE=	NetCDF copyright, See COPYRIGHT file
 
 USE_LANGUAGES=		c c++
 USE_LIBTOOL=		yes
 GNU_CONFIGURE=		yes
 INFO_FILES=		yes
+TEST_TARGET=		check
 
 .include "../../devel/netcdf/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

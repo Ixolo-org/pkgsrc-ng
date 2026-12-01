@@ -1,19 +1,25 @@
-# $NetBSD: Makefile,v 1.10 2014/12/10 05:28:27 mef Exp $
+# $NetBSD: Makefile,v 1.14 2022/04/24 12:02:13 tnn Exp $
 #
 
-DISTNAME=		rtptools-1.20
+DISTNAME=		rtptools-1.22
 CATEGORIES=		mbone
-MASTER_SITES=		http://www.cs.columbia.edu/IRT/software/rtptools/download/
+MASTER_SITES=		${MASTER_SITE_GITHUB:=irtlab/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.cs.columbia.edu/IRT/software/rtptools/
+HOMEPAGE=		https://github.com/irtlab/rtptools
 COMMENT=		Tools for processing RTP data
+LICENSE=		modified-bsd
 
 GNU_CONFIGURE=		yes
+USE_TOOLS+=		autoconf automake mandoc
 CPPFLAGS+=		-Dunix
+BUILD_TARGET=		all html
 
-HTMLDIR=	${PREFIX}/share/doc/html/rtptools
+HTMLDIR=	${PREFIX}/share/doc/rtptools
 EGDIR=		${PREFIX}/share/examples/rtptools
+
+pre-configure:
+	cd ${WRKSRC} && autoreconf -i
 
 post-install:
 	${INSTALL_DATA_DIR} ${DESTDIR}${HTMLDIR}

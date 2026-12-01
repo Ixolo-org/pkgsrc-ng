@@ -1,0 +1,16 @@
+@comment $NetBSD: PLIST,v 1.4 2023/09/25 12:52:52 schmonz Exp $
+bin/Qremote
+bin/Qsmtpd
+bin/Qsurvey
+bin/addipbl
+bin/clearpass
+bin/dumpipbl
+bin/qpencode
+bin/sendremote
+man/man5/filterconf.5
+man/man8/Qremote.8
+man/man8/Qsmtpd.8
+share/doc/Qsmtp/CREDITS
+share/doc/Qsmtp/INSTALL
+share/doc/Qsmtp/THOUGHTS
+share/doc/Qsmtp/faq.html

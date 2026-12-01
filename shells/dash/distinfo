@@ -1,7 +1,7 @@
-$NetBSD: distinfo,v 1.6 2015/11/02 23:00:34 agc Exp $
+$NetBSD: distinfo,v 1.20 2026/07/22 07:32:51 adam Exp $
 
-SHA1 (dash-0.5.8.tar.gz) = cd058935bba545427caa375337afe8a6309477d2
-RMD160 (dash-0.5.8.tar.gz) = 2e8aabcbbb2802061a4a53fdfa63c414ce8c963f
-SHA512 (dash-0.5.8.tar.gz) = 3dc42d3503b33c50b62c0f9104c0e41c4e8fa7490ba72bc09213fcc894d6fd92b9688c58389acf8b538b08f8e9cc179f0bf5572e22175d1960f04554594237b8
-Size (dash-0.5.8.tar.gz) = 223028 bytes
-SHA1 (patch-src_mkbuiltins) = 54f46f67653472d7bd5c8064929ef08da49a2b92
+BLAKE2s (dash-0.5.13.5.tar.gz) = 0acef945f8d6aad8cacfb53c946cd984de83718cf9af316eb5ef3d7eb55aa93c
+SHA512 (dash-0.5.13.5.tar.gz) = ae326c110713a9da6b7afb977ca6fd931793b03011f0a7aa2c42e873f116ed09448deea9ef5ca4515fe3afe24e210e0aaa580f7de89934edda9cf31ee44c94dd
+Size (dash-0.5.13.5.tar.gz) = 261540 bytes
+SHA1 (patch-configure.ac) = 24f94810bfc466f85a87c56f84a17724f6f7bcd1
+SHA1 (patch-src_histedit.c) = a5d187bcbf3cd90f77e70b4505c939b69aa24cac

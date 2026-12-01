@@ -1,48 +1,31 @@
-$NetBSD: patch-gui_config__dialog_config__dialog.cc,v 1.5 2016/05/16 11:51:49 ryoon Exp $
+$NetBSD: patch-gui_config__dialog_config__dialog.cc,v 1.8 2024/02/10 01:17:27 ryoon Exp $
 
---- gui/config_dialog/config_dialog.cc.orig	2016-05-15 08:11:11.000000000 +0000
+--- gui/config_dialog/config_dialog.cc.orig	2023-12-13 09:33:40.403986822 +0000
 +++ gui/config_dialog/config_dialog.cc
-@@ -100,21 +100,21 @@ ConfigDialog::ConfigDialog()
-   setWindowTitle(tr("Mozc Preferences"));
- #endif  // OS_MACOSX
+@@ -105,7 +105,7 @@ ConfigDialog::ConfigDialog()
+   setWindowTitle(tr("%1 Preferences").arg(GuiUtil::ProductName()));
+ #endif  // __APPLE__
  
--#if defined(OS_LINUX)
-+#if defined(OS_LINUX) || defined(OS_NETBSD)
+-#if defined(__linux__)
++#if defined(__linux__) || defined(__NetBSD__)
    miscDefaultIMEWidget->setVisible(false);
    miscAdministrationWidget->setVisible(false);
    miscStartupWidget->setVisible(false);
--#endif  // OS_LINUX
-+#endif  // OS_LINUX || OS_NETBSD
- 
- #ifdef NO_LOGGING
+@@ -115,7 +115,7 @@ ConfigDialog::ConfigDialog()
    // disable logging options
    miscLoggingWidget->setVisible(false);
  
--#if defined(OS_LINUX)
-+#if defined(OS_LINUX) || defined(OS_NETBSD)
+-#if defined(__linux__)
++#if defined(__linux__) || defined(__NetBSD__)
    // The last "misc" tab has no valid configs on Linux
-   const int kMiscTabIndex = 6;
+   constexpr int kMiscTabIndex = 6;
    configDialogTabWidget->removeTab(kMiscTabIndex);
--#endif  // OS_LINUX
-+#endif  // OS_LINUX || OS_NETBSD
- #endif  // NO_LOGGING
- 
- #ifndef ENABLE_CLOUD_HANDWRITING
-@@ -324,7 +324,7 @@ ConfigDialog::ConfigDialog()
+@@ -281,7 +281,7 @@ ConfigDialog::ConfigDialog()
    dictionaryPreloadingAndUACLabel->setVisible(false);
- #endif  // OS_WIN
+ #endif  // _WIN32
  
--#ifdef OS_LINUX
-+#if defined(OS_LINUX) || defined(OS_NETBSD)
+-#ifdef __linux__
++#if defined(__linux__) || defined(__NetBSD__)
    // On Linux, disable all fields for UsageStats
    usageStatsLabel->setEnabled(false);
    usageStatsLabel->setVisible(false);
-@@ -334,7 +334,7 @@ ConfigDialog::ConfigDialog()
-   usageStatsMessage->setVisible(false);
-   usageStatsCheckBox->setEnabled(false);
-   usageStatsCheckBox->setVisible(false);
--#endif  // OS_LINUX
-+#endif  // OS_LINUX || OS_NETBSD
- 
-   Reload();
- 

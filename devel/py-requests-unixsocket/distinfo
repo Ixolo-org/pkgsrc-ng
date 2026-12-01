@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2025/03/15 20:37:11 adam Exp $
+
+BLAKE2s (requests_unixsocket-0.4.1.tar.gz) = 39b93bfd05783960871cb7fc56d96a4064bb29ef82c2363af631b4e4f40f8c7a
+SHA512 (requests_unixsocket-0.4.1.tar.gz) = 633dbe9217e3e521271012643afd874c602c2ec204da8b4fdabd1bd5e0ccdf69c86060edc11d5a2037d8acb57a84cbbac447949cc92438bd6c5302275442287e
+Size (requests_unixsocket-0.4.1.tar.gz) = 23476 bytes

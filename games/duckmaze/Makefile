@@ -1,23 +1,25 @@
-# $NetBSD: Makefile,v 1.19 2015/04/25 14:22:54 tnn Exp $
-#
+# $NetBSD: Makefile,v 1.31 2025/11/17 11:00:48 wiz Exp $
 
 DISTNAME=	duckmaze-pc-0.2
 PKGNAME=	duckmaze-0.2
-PKGREVISION=	16
+PKGREVISION=	23
 CATEGORIES=	games
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=duckmaze/}
 EXTRACT_SUFX=	.zip
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://duckmaze.sourceforge.net/
+HOMEPAGE=	https://duckmaze.sourceforge.net/
 COMMENT=	Puzzle game
 
 USE_LANGUAGES=	# none
 USE_TOOLS+=	pax
 
-DM= ${WRKDIR}/duckmaze
+# from 2007, before Python 3
+PYTHON_VERSIONS_ACCEPTED=	27
 
-REPLACE_PYTHON=level.py level_editor.py mopelib/mopelib.py duckmaze.py
+DM=	${WRKDIR}/duckmaze
+
+REPLACE_PYTHON=	level.py level_editor.py mopelib/mopelib.py duckmaze.py
 
 do-build:
 	${ECHO} "#!/bin/sh" >${DM}
@@ -32,5 +34,5 @@ do-install:
 	${INSTALL_SCRIPT} ${DM} ${DESTDIR}${PREFIX}/bin
 
 .include "../../lang/python/application.mk"
-.include "../../devel/py-game/buildlink3.mk"
+.include "../../devel/py27-game/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

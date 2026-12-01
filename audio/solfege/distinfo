@@ -1,9 +1,13 @@
-$NetBSD: distinfo,v 1.9 2015/11/03 01:12:50 agc Exp $
+$NetBSD: distinfo,v 1.15 2023/01/16 19:45:27 schmonz Exp $
 
-SHA1 (solfege-3.14.1.tar.gz) = 8fee7962afd72b3f371fc1973a1d5ff29632bf96
-RMD160 (solfege-3.14.1.tar.gz) = a77210a960b6245d6551f43cc39a33695975a2ec
-SHA512 (solfege-3.14.1.tar.gz) = 0294681900d4e15cd9fd85a07b4ce22016a210d280b673bd7620eceff3973a21025ffa4e41ba2549deebd88c5f01eb6afa61a6db39fca743be7f66dea76fb552
-Size (solfege-3.14.1.tar.gz) = 3868466 bytes
-SHA1 (patch-aa) = a4b2ea96e69c7c1b547425be50261c06ad938e6d
-SHA1 (patch-ab) = c95e664e3b392efaa6049393f9f9284b5886f72b
-SHA1 (patch-ac) = a441b2c6ec9199046a00156d789f79220ed1b520
+BLAKE2s (solfege-3.23.4.tar.gz) = 68cbbccfa9d01c1fd848ade293be5e4c9ff2aab3fb32f6d68a44370c6d5825eb
+SHA512 (solfege-3.23.4.tar.gz) = e489dec514b4f387ebac7627d83d1a7766718d10a26c3ec6257d3f4b27a082501df16a27c8a16023b34a06cd4832fabaa1c73bcded52c502fc68ab57b303eeea
+Size (solfege-3.23.4.tar.gz) = 5148412 bytes
+SHA1 (patch-Makefile.in) = 24cf0755877f53bef9687019e6b493d115709347
+SHA1 (patch-default.config) = b8cb381b348b4e2c2201e7ab9666006b40cbd4ce
+SHA1 (patch-po_Makefile) = c7e405b9a694eee4030a0433eb29589be56d9310
+SHA1 (patch-run-solfege.py.in) = c1481f2db335a8d0207ee8fd3db0e50dae5021c4
+SHA1 (patch-solfege_mainwin.py) = 7badf51679af92e75e7ef2613fed4839f8f9387a
+SHA1 (patch-solfege_mpd_lexer.py) = 18f3bf1295a03ff37b7ec27cf39fa4d830f47542
+SHA1 (patch-topdocs_AUTHORS.texi) = f4c29b218a60c5dbf3d90c4bf01f7f547b6c97eb
+SHA1 (patch-topdocs_README.texi) = f2048b20e00bc47e4401d5bdb68a46f340788193

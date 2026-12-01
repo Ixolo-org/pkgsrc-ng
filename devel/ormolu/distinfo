@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2025/01/31 10:34:51 pho Exp $
+
+BLAKE2s (ormolu-0.7.7.0.tar.gz) = 97b983bfa452c24ee628b060e9f8beb72a73f17b7caa2ae86e58de0b848df67e
+SHA512 (ormolu-0.7.7.0.tar.gz) = b0f2e889dbffb06b753f80409cc6792dc0c2d9e26c8e6a38f6b673d55be7395586b8497347f00652608ba16d482464906373791f6424bc4d4ddb8ed607a0b824
+Size (ormolu-0.7.7.0.tar.gz) = 361568 bytes

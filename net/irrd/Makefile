@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.52 2016/07/09 06:38:42 wiz Exp $
+# $NetBSD: Makefile,v 1.59 2022/06/28 11:35:00 wiz Exp $
 
 DISTNAME=		irrd2.3.9
 PKGNAME=		irrd-2.3.9
-PKGREVISION=		6
+PKGREVISION=		11
 CATEGORIES=		net
 MASTER_SITES=		http://www.irrd.net/
 EXTRACT_SUFX=		.tgz
 
-MAINTAINER=		kim@tac.nyc.ny.us
+MAINTAINER=		pkgsrc-users@NetBSD.org
 HOMEPAGE=		http://www.irrd.net/
 COMMENT=		Internet Routing Registry Daemon
 LICENSE=		original-bsd
@@ -65,7 +65,7 @@ SUBST_CLASSES+=		confpaths
 SUBST_FILES.confpaths=	../samples/irrd.conf.sample
 SUBST_SED.confpaths=	-e 's,/var/spool/irr_database,'${VARBASE}'/irrd/db,'
 SUBST_SED.confpaths+=	-e 's,/var/log/irrd,'${VARBASE}'/irrd/log/irrd.log,'
-SUBST_STAGE.confpaths=	post-patch
+SUBST_STAGE.confpaths=	pre-configure
 
 post-install:
 	${INSTALL_DATA} ${WRKSRC}/../samples/irrd.conf.sample ${DESTDIR}${EGDIR}/irrd.conf

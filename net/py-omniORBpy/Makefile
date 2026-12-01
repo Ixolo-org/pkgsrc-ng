@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.11 2016/07/09 13:04:01 wiz Exp $
+# $NetBSD: Makefile,v 1.20 2025/11/17 11:01:16 wiz Exp $
 
 DISTNAME=	omniORBpy-3.5
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
@@ -7,8 +7,8 @@ CATEGORIES=	devel python
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=omniorb/}
 EXTRACT_SUFX=	.tar.bz2
 
-MAINTAINER=	tonnerre@NetBSD.org
-HOMEPAGE=	http://omniorb.sourceforge.net/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://omniorb.sourceforge.net/
 COMMENT=	Python interface to omniORB
 
 PLIST_SUBST+=	PYINC=${PYINC} PYSITELIB=${PYSITELIB}
@@ -17,8 +17,8 @@ USE_TOOLS+=	gmake
 USE_LANGUAGES+=	c c++
 MAKE_FILE=	GNUmakefile
 
-PYTHON_SELF_CONFLICT=	yes
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # omniORB
+PYTHON_SELF_CONFLICT=		yes
+PYTHON_VERSIONS_ACCEPTED=	27 # omniORB
 
 .include "../../lang/python/application.mk"
 .include "../../net/omniORB/buildlink3.mk"

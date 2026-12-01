@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.20 2025/08/16 02:47:56 taca Exp $
+
+BLAKE2s (excon-1.2.9.gem) = 5dd1d17de488262f64a3ecbe3f7ce09202ee5a806683eddf050a18c9f6a3cdb2
+SHA512 (excon-1.2.9.gem) = bac37d3923875d28f673d8bee01576ea1178e647bdebdc12b32e63ff406b66ff5f5df7f13445eaaab046e3a7c8eaaf9cd1a8be2ad7546066babc77e4bcd7c0ce
+Size (excon-1.2.9.gem) = 174080 bytes

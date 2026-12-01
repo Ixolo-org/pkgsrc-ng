@@ -1,9 +1,9 @@
-# $NetBSD: Makefile,v 1.3 2016/08/04 17:03:40 ryoon Exp $
+# $NetBSD: Makefile,v 1.83 2026/09/02 19:05:20 wiz Exp $
 
-PKGREVISION= 2
+PKGREVISION= 24
 .include "../../meta-pkgs/mate/Makefile.common"
 
-DISTNAME=	mate-settings-daemon-${MATE_VERSION}
+DISTNAME=	mate-settings-daemon-${VERSION:R}.1
 CATEGORIES=	x11
 
 COMMENT=	MATE settings daemon
@@ -11,6 +11,16 @@ COMMENT=	MATE settings daemon
 PKGCONFIG_OVERRIDE+=	data/mate-settings-daemon.pc.in
 
 CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR}
+
+PLIST_VARS+=		rfkill
+
+CFLAGS+=	-Wno-incompatible-pointer-types
+
+.if ${OPSYS} != "Linux"
+CONFIGURE_ARGS+=	--disable-rfkill
+.else
+PLIST.rfkill=		yes
+.endif
 
 .include "options.mk"
 
@@ -27,16 +37,12 @@ CONF_FILES+=	${PREFIX}/share/examples/mate-settings-daemon/xdg/autostart/mate-se
 .include "../../x11/libmatekbd/buildlink3.mk"
 .include "../../x11/mate-desktop/buildlink3.mk"
 .include "../../audio/libcanberra/buildlink3.mk"
+.include "../../audio/libmatemixer/buildlink3.mk"
 .include "../../devel/glib2/buildlink3.mk"
 .include "../../devel/dconf/buildlink3.mk"
 .include "../../fonts/fontconfig/buildlink3.mk"
 .include "../../sysutils/dbus-glib/buildlink3.mk"
 .include "../../sysutils/libnotify/buildlink3.mk"
-.include "../../x11/gtk2/buildlink3.mk"
-.include "../../x11/libX11/buildlink3.mk"
-.include "../../x11/libXext/buildlink3.mk"
-.include "../../x11/libXi/buildlink3.mk"
-.include "../../x11/libXxf86misc/buildlink3.mk"
-.include "../../x11/kbproto/buildlink3.mk"
+.include "../../x11/xorgproto/buildlink3.mk"
 .include "../../x11/libxklavier/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

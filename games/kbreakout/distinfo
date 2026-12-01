@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/11/03 20:56:54 agc Exp $
+$NetBSD: distinfo,v 1.17 2026/09/06 11:02:47 markd Exp $
 
-SHA1 (kbreakout-4.14.3.tar.xz) = 883e1dce8102fec4f8ac778cc7a17629a7e4259f
-RMD160 (kbreakout-4.14.3.tar.xz) = 5a5041ee75660355fcf7907d39d71b2b9d93aa6e
-SHA512 (kbreakout-4.14.3.tar.xz) = 4a224549af44ebb8ee8a436d3b9c6c4118dac3c5f90557d8995c14afa27c4577bc3a7f30e8eed0252f02ef07dc37d936794754fa2cb088adc12e44eeaba312a5
-Size (kbreakout-4.14.3.tar.xz) = 1391000 bytes
+BLAKE2s (kbreakout-26.08.0.tar.xz) = 67d056d5a8e306b2962e43f4e86c26e53e3849da8dcc1442af32691ec5109f07
+SHA512 (kbreakout-26.08.0.tar.xz) = a8ea8c1bf02b502919336de0dc23664b6658bd49099d310e332646c38c716766f2f3effc31f7ecf3c0cb401025d041f0f3bc17f18d96d820fd2a8e5618dc3285
+Size (kbreakout-26.08.0.tar.xz) = 2558500 bytes

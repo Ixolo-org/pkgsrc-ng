@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.7 2016/05/03 05:05:59 mef Exp $
+$NetBSD: distinfo,v 1.20 2026/01/25 07:14:31 wiz Exp $
 
-SHA1 (IO-Async-0.70.tar.gz) = ccf6d8664f4c25b3a28f717d35b158aa120cd207
-RMD160 (IO-Async-0.70.tar.gz) = 091c61bda41bd0aa0b9c1d4925eb26c4aa9a30e8
-SHA512 (IO-Async-0.70.tar.gz) = 1546b32dfb63a978c5b944d1b92dcb3efcf1ba8a92ff1b47b71b7d2a6c8bacca3d10a91407bc26dca81ccd062082407794409809f92d95e76d28185341448dec
-Size (IO-Async-0.70.tar.gz) = 239783 bytes
+BLAKE2s (IO-Async-0.805.tar.gz) = 868f8be41e7b21cee1821b465c9186783b996fc2df8ca5453da44cb1f8a2ea14
+SHA512 (IO-Async-0.805.tar.gz) = 497de3601bc58b98f3015cdf0bbbcc3e90b5d267e6b1ed59fb46f7024abdaa5f4966925ba61c4782bcd569a75c621937596f831e7a24de5b385c1bb5278735ce
+Size (IO-Async-0.805.tar.gz) = 257584 bytes

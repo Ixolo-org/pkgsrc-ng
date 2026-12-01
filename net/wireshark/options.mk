@@ -1,101 +1,116 @@
-# $NetBSD: options.mk,v 1.12 2016/03/03 13:33:14 wiz Exp $
+# $NetBSD: options.mk,v 1.40 2026/04/02 20:32:44 gutteridge Exp $
 
-PKG_OPTIONS_VAR=	PKG_OPTIONS.wireshark
-PKG_SUPPORTED_OPTIONS=	gtk3 lua qt5
-PKG_SUGGESTED_OPTIONS=	gtk3 lua
+PKG_OPTIONS_VAR=		PKG_OPTIONS.wireshark
+PKG_SUPPORTED_OPTIONS=		doc http2 http3 ilbc lua spandsp
+PKG_OPTIONS_OPTIONAL_GROUPS=	gui
+PKG_OPTIONS_GROUP.gui=		qt5 qt6
+PKG_SUGGESTED_OPTIONS=		http2 http3 lua qt6
+
 .include "../../mk/bsd.options.mk"
 
-PLIST_VARS+=		gtk3 icons lua mans qt5
+PLIST_VARS+=	doc icons ilbc qt spandsp
 
-.if empty(PKG_OPTIONS:Mqt5)
-CONFIGURE_ARGS+=	--without-qt
+.if !empty(PKG_OPTIONS:Mdoc)
+.  include "../../lang/ruby/rubyversion.mk"
+# XXX: Undo inopportune RUBY_DLEXT PLIST var replacement
+PRINT_PLIST_AWK+=	/\$${RUBY_DLEXT}$$/ { gsub(/\$${RUBY_DLEXT}$$/, "${RUBY_DLEXT}") }
+PLIST.doc=		yes
+PRINT_PLIST_AWK+=	/^man\// { $$0 = "$${PLIST.doc}" $$0 }
+PRINT_PLIST_AWK+=	/^share\/doc\/.*\.html$$/ { $$0 = "$${PLIST.doc}" $$0 }
+TOOL_DEPENDS+=		libxslt-[0-9]*:../../textproc/libxslt
+TOOL_DEPENDS+=		${RUBY_PKGPREFIX}-asciidoctor>=1.5:../../textproc/ruby-asciidoctor
+CMAKE_CONFIGURE_ARGS+=	-DASCIIDOCTOR_EXECUTABLE=${PREFIX}/bin/asciidoctor${RUBY_SUFFIX}
 .else
-CONFIGURE_ARGS+=	--with-qt=5
-CONFIGURE_ENV+=		MOC=${QTDIR}/bin/moc
-CONFIGURE_ENV+=		RCC=${QTDIR}/bin/rcc
-CONFIGURE_ENV+=		UIC=${QTDIR}/bin/uic
-# RCC is not configured, so fix it here; see patch-ui_qt_Makefile.in
-SUBST_CLASSES+=		fix-rcc
-SUBST_MESSAGE.fix-rcc=	Fixing rcc path.
-SUBST_STAGE.fix-rcc=	pre-configure
-SUBST_FILES.fix-rcc=	ui/qt/Makefile.in
-SUBST_SED.fix-rcc=	-e 's,@RCC@,${QTDIR}/bin/rcc,'
-PLIST.qt5=		yes
-.include "../../x11/qt5-qtbase/buildlink3.mk"
-.  if ${OPSYS} == "Darwin"
-.include "../../x11/qt5-qtmacextras/buildlink3.mk"
-.  else
-.include "../../x11/qt5-qtx11extras/buildlink3.mk"
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_DISABLE_FIND_PACKAGE_Asciidoctor=TRUE
+.endif
+
+.if !empty(PKG_OPTIONS:Mhttp2)
+.  include "../../www/nghttp2/buildlink3.mk"
+.else
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_NGHTTP2=OFF
+.endif
+
+.if !empty(PKG_OPTIONS:Mhttp3)
+.  include "../../www/nghttp3/buildlink3.mk"
+.else
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_NGHTTP3=OFF
+.endif
+
+.if !empty(PKG_OPTIONS:Milbc)
+.  include "../../audio/libilbc/buildlink3.mk"
+PLIST.ilbc=		yes
+PRINT_PLIST_AWK+=	/codecs\/ilbc/ { $$0 = "$${PLIST.ilbc}" $$0 }
+.else
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_ILBC=OFF
+.endif
+
+.if !empty(PKG_OPTIONS:Mlua)
+LUA_VERSIONS_ACCEPTED=	54 53
+.  include "../../lang/lua/buildlink3.mk"
+.else
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_LUA=OFF
+.endif
+
+.if !empty(PKG_OPTIONS:Mqt5) || !empty(PKG_OPTIONS:Mqt6)
+.  if !empty(PKG_OPTIONS:Mqt5)
+CMAKE_CONFIGURE_ARGS+=	-DUSE_qt6=OFF
+.    include "../../x11/qt5-qtsvg/buildlink3.mk"
+.    include "../../x11/qt5-qttools/buildlink3.mk"
+.    if ${OPSYS} == "Darwin"
+.      include "../../x11/qt5-qtmacextras/buildlink3.mk"
+.    else
+.      include "../../x11/qt5-qtx11extras/buildlink3.mk"
+.    endif
+.  elif !empty(PKG_OPTIONS:Mqt6)
+CMAKE_CONFIGURE_ARGS+=	-DUSE_qt6=ON
+.    include "../../graphics/qt6-qtsvg/buildlink3.mk"
+.    include "../../multimedia/qt6-qtmultimedia/buildlink3.mk"
+.    include "../../devel/qt6-qttools/buildlink3.mk"
+.    include "../../devel/qt6-qt5compat/buildlink3.mk"
 .  endif
-.endif
-
-.if empty(PKG_OPTIONS:Mgtk3)
-CONFIGURE_ARGS+=	--without-gtk3
-.else
-CONFIGURE_ARGS+=	--with-gtk3
-PLIST.gtk3=		yes
-POST_INSTALL_TARGETS+=	install-gtk-desktop
-.include "../../x11/gtk3/buildlink3.mk"
-
-.PHONY: install-gtk-desktop
-install-gtk-desktop:
-	${INSTALL_DATA} ${WRKSRC}/wireshark.desktop \
-		${DESTDIR}${PREFIX}/share/applications/
-
-.endif
-
-# We might install the qt front end one day as well,
-# so have a generic icon target
-.if !empty(PKG_OPTIONS:Mgtk3) || !empty(PKG_OPTIONS:Mqt5)
-CONFIGURE_ARGS+=	--enable-wireshark
-PLIST.mans=		yes
-INSTALLATION_DIRS+=	share/applications
+PLIST.qt=		yes
+PRINT_PLIST_AWK+=	/^bin\/wireshark/ { $$0 = "$${PLIST.qt}" $$0 }
 .  if ${OPSYS} != "Darwin"
 PLIST.icons=		yes
+PRINT_PLIST_AWK+=	/^share\/applications\// { $$0 = "$${PLIST.icons}" $$0 }
+PRINT_PLIST_AWK+=	/^share\/icons\// { $$0 = "$${PLIST.icons}" $$0 }
+PRINT_PLIST_AWK+=	/^share\/metainfo\// { $$0 = "$${PLIST.icons}" $$0 }
+PRINT_PLIST_AWK+=	/^share\/mime\// { $$0 = "$${PLIST.icons}" $$0 }
 POST_INSTALL_TARGETS+=	install-icons
+INSTALLATION_DIRS+=	share/applications
 INSTALLATION_DIRS+=	share/icons/hicolor/scalable/apps
-ICON_COLORS=		hi lo
 ICON_SIZES=		16 32 48
 MIMEICON_SIZES=		16 24 32 48 64 128 256
 
-.    for c in ${ICON_COLORS}
-.      for d in ${ICON_SIZES}
-INSTALLATION_DIRS+=	share/icons/${c}color/${d}x${d}/apps
-.      endfor
+.    for d in ${ICON_SIZES}
+INSTALLATION_DIRS+=	share/icons/hicolor/${d}x${d}/apps
 .    endfor
 
 .    for d in ${MIMEICON_SIZES}
 INSTALLATION_DIRS+=	share/icons/hicolor/${d}x${d}/mimetypes
 .    endfor
 
-.include "../../sysutils/desktop-file-utils/desktopdb.mk"
-.include "../../graphics/hicolor-icon-theme/buildlink3.mk"
+.    include "../../sysutils/desktop-file-utils/desktopdb.mk"
+.    include "../../graphics/hicolor-icon-theme/buildlink3.mk"
 
 .PHONY: install-icons
 install-icons:
-	${INSTALL_DATA} ${WRKSRC}/image/wsicon.svg \
+	${INSTALL_DATA} ${WRKSRC}/resources/historic/wsicon.svg \
 		${DESTDIR}${PREFIX}/share/icons/hicolor/scalable/apps/wireshark.svg
-.    for c in ${ICON_COLORS}
-.      for d in ${ICON_SIZES}
-	${INSTALL_DATA} ${WRKSRC}/image/${c}${d}-app-wireshark.png \
-		${DESTDIR}${PREFIX}/share/icons/${c}color/${d}x${d}/apps/wireshark.png
-.      endfor
-.    endfor
-
 .    for d in ${MIMEICON_SIZES}
-	${INSTALL_DATA} ${WRKSRC}/image/WiresharkDoc-${d}.png \
+	${INSTALL_DATA} ${WRKSRC}/resources/icons/WiresharkDoc-${d}.png \
 		${DESTDIR}${PREFIX}/share/icons/hicolor/${d}x${d}/mimetypes/application-vnd.tcpdump.pcap.png
 .    endfor
 .  endif
 .else
-CONFIGURE_ARGS+=	--disable-wireshark
+CMAKE_CONFIGURE_ARGS+=	-DBUILD_wireshark=OFF
 .endif
 
-.if empty(PKG_OPTIONS:Mlua)
-CONFIGURE_ARGS+=	--with-lua=no
+.if !empty(PKG_OPTIONS:Mspandsp)
+.include "../../comms/spandsp/buildlink3.mk"
+PLIST.spandsp=		yes
+PRINT_PLIST_AWK+=	/codecs\/g72/ { $$0 = "$${PLIST.spandsp}" $$0 }
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_SPANDSP=ON
 .else
-.include "../../lang/lua/buildlink3.mk"
-
-CONFIGURE_ARGS+=	--with-lua=yes
-PLIST.lua=		yes
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_SPANDSP=OFF
 .endif

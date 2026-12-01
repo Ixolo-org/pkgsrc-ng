@@ -1,7 +1,5 @@
-$NetBSD: distinfo,v 1.12 2016/02/09 12:23:37 mef Exp $
+$NetBSD: distinfo,v 1.17 2025/07/22 22:43:32 abs Exp $
 
-SHA1 (ddclient-3.8.3.tar.bz2) = 8668d8828a74ef4e7bca90890d7bbe414c37c3ff
-RMD160 (ddclient-3.8.3.tar.bz2) = 95eee96ed043748fc8be0602996d462d8a50fa7f
-SHA512 (ddclient-3.8.3.tar.bz2) = 5f2546687faf82a44c1addf058ef23bd29efba163c7fc1e9660f236aa092e9e51d301320cfdb72b78f2e65860386c30d85773d791f7c298d4ce42ba7dcdb4d2d
-Size (ddclient-3.8.3.tar.bz2) = 49026 bytes
-SHA1 (patch-aa) = de1ae69e4b89cc4d1a4146ef3856283c21aa6d76
+BLAKE2s (ddclient-4.0.0.tar.gz) = c8b77b6d25ec37a9d1219b73ed9cc976cd1708165e8ad068405a10702a21ad72
+SHA512 (ddclient-4.0.0.tar.gz) = 095723aa43c4f08d7e3aa46c0bc47e753fdcbcb2cd0ac5f77cd687f98694985ad70e2f6509c05aaa232d0412fcb0aef8bb07a6d9e4302130ab1db047c14e1e86
+Size (ddclient-4.0.0.tar.gz) = 301499 bytes

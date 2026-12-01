@@ -1,11 +1,9 @@
-$NetBSD: distinfo,v 1.6 2015/11/04 01:59:37 agc Exp $
+$NetBSD: distinfo,v 1.10 2026/03/22 10:34:03 nia Exp $
 
-SHA1 (groff-1.10.tar.gz) = 032eeb221aff1a621019374646819e8741c11d39
-RMD160 (groff-1.10.tar.gz) = 3dafd992282ef8bf1b71d908acc45ede575b177f
+BLAKE2s (groff-1.10.tar.gz) = 94757cf8ebc7bbe21042401b7393243730224583e31513f3a5619b3b29ac4b5e
 SHA512 (groff-1.10.tar.gz) = 262ca0d4e98f0f02a59ddda7f8684b1744433fb43f32327156983f963d2d3c625847b381b1b352d0fcac0581cced9342d550b65913363e3d5d29528e12b91c09
 Size (groff-1.10.tar.gz) = 986431 bytes
-SHA1 (jgroff-0.99.diff.gz) = e030248125b7adc8806077bd2027386978631f48
-RMD160 (jgroff-0.99.diff.gz) = 0ea794d7a85e031027e27bdc823628d978af8593
+BLAKE2s (jgroff-0.99.diff.gz) = a76ce1d49d0ec5caa02578ba5e6eb695e259ef44e0c2226521108a679b1a351f
 SHA512 (jgroff-0.99.diff.gz) = 8628a0493a6f00387e3e4bfa8fb69aa048c54b74d2487426603ebdbed618e813b74d61313e7b259700b262e94291d9fdfb54328eb8e0584d6be163b8037705e7
 Size (jgroff-0.99.diff.gz) = 84778 bytes
 SHA1 (patch-aa) = 221047d658720f939c99509defea8cd8d628c489
@@ -22,10 +20,14 @@ SHA1 (patch-ak) = 2cd8539d364edee3f305bb49c5b2518735e76666
 SHA1 (patch-al) = 63c383ec386657aff1d84e01dee1843d7f94109b
 SHA1 (patch-am) = 4d0a6a4e76691d2baa17e7a0784659668977a9a6
 SHA1 (patch-an) = 3af3af89d799d968d64cfa8ba89f6b549db17bdb
-SHA1 (patch-ao) = 0e209fb57d849ac670ad2a635b7b78114203e705
+SHA1 (patch-ao) = c4a097f9e3d8af3ac9cbd18438c54674a0ed3564
 SHA1 (patch-ap) = 54949929ca91fcfb090c2d570d754d347a1923fd
 SHA1 (patch-aq) = 6ba046f7ce8d7c9de57420558801b32768dd9792
 SHA1 (patch-ar) = cddbf3b845ae009e0786d23b777724b8e1ff9a87
 SHA1 (patch-as) = a55fbc854e23782211cd0924cffadb570c57652b
 SHA1 (patch-at) = b13bd824610c39e5e02df364933c334ed07af484
 SHA1 (patch-au) = 77146f54b7523d7f34fea6dd3a0d63b8012a0a90
+SHA1 (patch-devnippon_createM.c) = 937a0e4047f51497e41faca8723a9650edd76cc4
+SHA1 (patch-libbib_map.c) = 40149f8dea8583e786b6c43aab6d3aa3dcf1d64a
+SHA1 (patch-pfbtops_pfbtops.c) = 03ab6889fcb0a2c38eb432f6fe1a819fc280a943
+SHA1 (patch-psbb_psbb.c) = 5e79e129367c5653148a19892a3376dc0be7a76b

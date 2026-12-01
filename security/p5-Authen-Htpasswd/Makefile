@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.10 2016/06/08 19:24:18 wiz Exp $
+# $NetBSD: Makefile,v 1.21 2026/07/16 19:04:40 wiz Exp $
 #
 
 DISTNAME=	Authen-Htpasswd-0.171
 PKGNAME=	p5-${DISTNAME:S/161/16.1/}
-PKGREVISION=	5
+PKGREVISION=	15
 CATEGORIES=	security perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Authen/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Authen-Htpasswd/
+HOMEPAGE=	https://metacpan.org/release/Authen-Htpasswd
 COMMENT=	Interface to read and modify Apache .htpasswd files
 LICENSE=	${PERL5_LICENSE}
 

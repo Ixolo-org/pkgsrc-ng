@@ -1,23 +1,20 @@
-# $NetBSD: Makefile,v 1.59 2016/07/09 06:38:26 wiz Exp $
+# $NetBSD: Makefile,v 1.72 2026/08/04 20:29:02 wiz Exp $
 
 DISTNAME=		mercury-srcdist-14.01.1
 PKGNAME=		mercury-14.01.1
-PKGREVISION=		7
+PKGREVISION=		14
 CATEGORIES=		lang
-MASTER_SITES=		http://dl.mercurylang.org/release/ \
-			ftp://ftp.mercury.cs.mu.oz.au/pub/mercury/ \
-			http://www.mercury.cs.mu.oz.au/download/files/ \
-			${MASTER_SITE_SUNSITE:=devel/lang/mercury/}
+MASTER_SITES=		https://dl.mercurylang.org/release/
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.mercurylang.org/
+HOMEPAGE=		https://www.mercurylang.org/
 COMMENT=		Modern logic/functional programming language
 
-BUILD_DEPENDS+=		dvipsk>=0:../../print/dvipsk # dvips
-BUILD_DEPENDS+=		web2c>=0:../../print/web2c # pdftex
-BUILD_DEPENDS+=		gtexinfo>=0:../../devel/gtexinfo # texi2dvi
-BUILD_DEPENDS+=		tex-texinfo>=0:../../print/tex-texinfo # texinfo.tex
-BUILD_DEPENDS+=		tex-latex-fonts>=0:../../fonts/tex-latex-fonts
+TOOL_DEPENDS+=		dvipsk>=0:../../print/dvipsk # dvips
+TOOL_DEPENDS+=		web2c>=0:../../print/web2c # pdftex
+TOOL_DEPENDS+=		gtexinfo>=0:../../devel/gtexinfo # texi2dvi
+TOOL_DEPENDS+=		tex-texinfo>=0:../../print/tex-texinfo # texinfo.tex
+TOOL_DEPENDS+=		tex-latex-fonts>=0:../../fonts/tex-latex-fonts
 
 GNU_CONFIGURE=		yes
 USE_TOOLS+=		gmake pax bison flex makeinfo
@@ -39,7 +36,7 @@ BUILD_MAKE_FLAGS+=	INSTALL_PREFIX=${INSTALL_PREFIX:Q}
 BUILD_MAKE_FLAGS+=	INSTALL_INFO_DIR=${INSTALL_PREFIX:Q}/${PKGINFODIR:Q}
 BUILD_MAKE_FLAGS+=	INSTALL_MAN_DIR=${INSTALL_PREFIX:Q}/${PKGMANDIR:Q}
 BUILD_MAKE_FLAGS+=	MERCURY_COMPILER=${INSTALL_PREFIX:Q}/bin/mercury_compile
-BUILD_MAKE_FLAGS+=	PARALLEL=$(MAKE_JOBS:D-j$(MAKE_JOBS))
+BUILD_MAKE_FLAGS+=	PARALLEL=${MAKE_JOBS:D-j${MAKE_JOBS}}
 
 CHECK_PORTABILITY_SKIP+=	boehm_gc/configure
 CHECK_INTERPRETER_SKIP+=	lib/mercury/reconf/scripts/mtags.in
@@ -62,6 +59,12 @@ do-install:
 	${FIND} ${WRKSRC} -type f -name ".cvsignore" -print | ${XARGS} ${RM} -f
 	cd ${WRKSRC}/samples && \
 	pax -rw . ${DESTDIR}${PREFIX}/share/examples/mercury
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 # rl_prep_term_function
 .include "../../devel/readline/buildlink3.mk"

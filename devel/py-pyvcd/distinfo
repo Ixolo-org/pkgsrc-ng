@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2026/09/02 15:37:24 adam Exp $
+
+BLAKE2s (pyvcd-0.5.0.tar.gz) = f5d34e1f0e36d6bbc64fcf53f181a3757974f1ba3f22e74cc27965506dfd9beb
+SHA512 (pyvcd-0.5.0.tar.gz) = 8ee32fb40d3e6a642752a036abedb0f5607bf3da1c3e55591e113fc409e8489e1381bd873fded193792ada7cbc8f196c0453cab38e41f5671f03604894889b8a
+Size (pyvcd-0.5.0.tar.gz) = 42872 bytes

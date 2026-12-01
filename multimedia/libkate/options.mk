@@ -1,9 +1,9 @@
-# $NetBSD: options.mk,v 1.6 2016/07/09 13:03:57 wiz Exp $
+# $NetBSD: options.mk,v 1.14 2025/06/21 15:08:19 wiz Exp $
 
 PKG_OPTIONS_VAR=	PKG_OPTIONS.libkate
-PKG_SUPPORTED_OPTIONS=	debug doc oggz python valgrind vorbis
+PKG_SUPPORTED_OPTIONS=	debug doc oggz valgrind vorbis
 PKG_SUGGESTED_OPTIONS+=	oggz vorbis
-PLIST_VARS+=		doc python
+PLIST_VARS+=		doc
 
 .include "../../mk/bsd.options.mk"
 
@@ -13,6 +13,7 @@ CONFIGURE_ARGS+=	--enable-debug
 
 .if !empty(PKG_OPTIONS:Mdoc)
 PLIST.doc=		yes
+TOOL_DEPENDS+=		doxygen>=1.14:../../devel/doxygen
 .else
 CONFIGURE_ARGS+=	--disable-doc
 .endif
@@ -21,22 +22,12 @@ CONFIGURE_ARGS+=	--disable-doc
 .include "../../multimedia/liboggz/buildlink3.mk"
 .endif
 
-.if !empty(PKG_OPTIONS:Mpython)
-REPLACE_PYTHON=		tools/KateDJ/KateDJ
-PY_PATCHPLIST=		yes
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # py-wxWidgets
-.include "../../x11/py-wxWidgets/buildlink3.mk"
-.include "../../lang/python/application.mk"
-.include "../../lang/python/extension.mk"
-PLIST.python=		yes
-.else
 CONFIGURE_ENV+=		PYTHON=":"
-.endif
 
 .if !empty(PKG_OPTIONS:Mvalgrind)
-BUILD_DEPENDS+=	valgrind-[0-9]*:../../devel/valgrind
+TOOL_DEPENDS+=	valgrind-[0-9]*:../../devel/valgrind
 .endif
 
 .if !empty(PKG_OPTIONS:Mvorbis)
-BUILD_DEPENDS+=	vorbis-tools-[0-9]*:../../audio/vorbis-tools
+TOOL_DEPENDS+=	vorbis-tools-[0-9]*:../../audio/vorbis-tools
 .endif

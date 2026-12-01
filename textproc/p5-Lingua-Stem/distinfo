@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 01:59:45 agc Exp $
+$NetBSD: distinfo,v 1.6 2023/07/04 01:56:32 wen Exp $
 
-SHA1 (Lingua-Stem-0.84.tar.gz) = 8afe1be37e601e73a91ef1b8b8abad12ecbe9b4d
-RMD160 (Lingua-Stem-0.84.tar.gz) = 685c7ed43ce70e053a30ee18f6a7410289fd1818
-SHA512 (Lingua-Stem-0.84.tar.gz) = 9806ef6bf9df8f71fa2c7500f5575560f7be733c8e859a34cfedf8eadb7333d549d76989313dc14b6760f79c0ca0e0f61fe69819ee04cedc5d3b58414ce06388
-Size (Lingua-Stem-0.84.tar.gz) = 1358061 bytes
+BLAKE2s (Lingua-Stem-2.31.tar.gz) = 4e120b9badcea477f8d6088c7c6d8bfa278dae74285c3c749ed6e2f74b9da3f1
+SHA512 (Lingua-Stem-2.31.tar.gz) = 34edbe25e1d48019114b91e2a7f723d73d08431fa0f2f3de51e11d17cfd57bb1da2e557188fd2ef8c88eb27334f2896036d67506848938e49bf6165d33fadbe5
+Size (Lingua-Stem-2.31.tar.gz) = 1354267 bytes

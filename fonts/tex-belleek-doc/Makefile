@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.1 2015/05/08 11:27:32 wiz Exp $
+# $NetBSD: Makefile,v 1.4 2023/04/08 06:08:16 markd Exp $
 
 DISTNAME=	belleek.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-2014
-TEXLIVE_REV=	18651
+PKGNAME=	tex-${DISTNAME:S/./-/}-2022
+TEXLIVE_REV=	66115
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/belleek
+HOMEPAGE=	https://ctan.org/pkg/belleek
 COMMENT=	Documentation for tex-belleek
 LICENSE=	public-domain
 

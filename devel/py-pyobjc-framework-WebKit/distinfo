@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 03:29:15 agc Exp $
+$NetBSD: distinfo,v 1.27 2026/08/12 08:52:52 adam Exp $
 
-SHA1 (pyobjc-framework-WebKit-3.0.4.tar.gz) = 26e210a2a55e643407915857d20dbf8ba40e0abc
-RMD160 (pyobjc-framework-WebKit-3.0.4.tar.gz) = 0dc99762695025cabc9353dc291a866fe11e9b61
-SHA512 (pyobjc-framework-WebKit-3.0.4.tar.gz) = 541aabed07bdbb0a69b299cf14c3eef870c74ea4d5c5391657185b172cd61af38b2b7a1292117df30ce5bb9a6ffced540ca749e3119b1aab1bd26f194d3d9a25
-Size (pyobjc-framework-WebKit-3.0.4.tar.gz) = 266575 bytes
+BLAKE2s (pyobjc_framework_webkit-12.2.2.tar.gz) = 227d4054667fc3679fc555956c48b68696f082898a975e1a521a6df8c77d2d69
+SHA512 (pyobjc_framework_webkit-12.2.2.tar.gz) = 83fdad8c28c2924c68b3569a9b19414c021cc8c924ee45e6e48b4607ad7f0f6d1243eaf1f309d7eaf17c5aee9d8e56dc70fcde71b141d8f684b21719fc68db7e
+Size (pyobjc_framework_webkit-12.2.2.tar.gz) = 333834 bytes

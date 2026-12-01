@@ -1,4 +1,4 @@
-@comment $NetBSD: PLIST,v 1.1 2015/05/08 11:27:47 wiz Exp $
+@comment $NetBSD: PLIST,v 1.3 2023/04/02 11:22:58 markd Exp $
 share/texmf-dist/fonts/afm/public/kpfonts/jkpbit8a.afm
 share/texmf-dist/fonts/afm/public/kpfonts/jkpbitc.afm
 share/texmf-dist/fonts/afm/public/kpfonts/jkpbite.afm
@@ -57,12 +57,7 @@ share/texmf-dist/fonts/enc/dvips/kpfonts/kpfonts-expert-sc.enc
 share/texmf-dist/fonts/enc/dvips/kpfonts/kpfonts-expert-tt.enc
 share/texmf-dist/fonts/enc/dvips/kpfonts/kpfonts-expert.enc
 share/texmf-dist/fonts/enc/dvips/kpfonts/kpfonts-large-sc.enc
-share/texmf-dist/fonts/enc/pdftex/kpfonts/kpfonts-expert-sc.enc
-share/texmf-dist/fonts/enc/pdftex/kpfonts/kpfonts-expert-tt.enc
-share/texmf-dist/fonts/enc/pdftex/kpfonts/kpfonts-expert.enc
-share/texmf-dist/fonts/enc/pdftex/kpfonts/kpfonts-large-sc.enc
 share/texmf-dist/fonts/map/dvips/kpfonts/kpfonts.map
-share/texmf-dist/fonts/source/public/kpfonts/kpfonts-fontinst.zip
 share/texmf-dist/fonts/tfm/public/kpfonts/jkpbex.tfm
 share/texmf-dist/fonts/tfm/public/kpfonts/jkpbexa.tfm
 share/texmf-dist/fonts/tfm/public/kpfonts/jkpbit7c.tfm

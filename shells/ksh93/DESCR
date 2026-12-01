@@ -1,0 +1,4 @@
+The ksh 93u+m reboot incorporates many of the bugfixes found in the last
+unstable AST beta version (93v-), backported to the most recent official
+release (93u+), plus patches from OpenSUSE, Red Hat, and Solaris, as
+well as many new fixes from the community.

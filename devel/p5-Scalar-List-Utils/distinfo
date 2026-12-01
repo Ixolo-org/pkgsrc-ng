@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.20 2016/04/08 15:12:10 wiz Exp $
+$NetBSD: distinfo,v 1.41 2025/08/03 07:34:49 wiz Exp $
 
-SHA1 (Scalar-List-Utils-1.45.tar.gz) = 3eb86229acd75e4b50d1f99e839a136df42ec74b
-RMD160 (Scalar-List-Utils-1.45.tar.gz) = ebf3372d6612e07e9f6a22b6b9bd9a37428015da
-SHA512 (Scalar-List-Utils-1.45.tar.gz) = 879df4137205dc4c41d996fb33a0afe656499f3a6666617723fcf4c5fd74d08d150562d54da248285757990c23c1fcf7c63c20cf270e62f86f3c0a8b97535ad5
-Size (Scalar-List-Utils-1.45.tar.gz) = 86481 bytes
+BLAKE2s (Scalar-List-Utils-1.70.tar.gz) = cfeadd4b07dd8a4f5eeeab39504e992dc375733489de6f9e78df936b051eb440
+SHA512 (Scalar-List-Utils-1.70.tar.gz) = 1b339fe9cf43c104b9118509c64e32bc74bdf9c8075b119bfb8200ae1100ee84dc03b67b2d34e5690a85eb6f9bf46be798116db176e588f0daa27cb531891a01
+Size (Scalar-List-Utils-1.70.tar.gz) = 181542 bytes

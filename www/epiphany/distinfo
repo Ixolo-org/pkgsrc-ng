@@ -1,8 +1,8 @@
-$NetBSD: distinfo,v 1.55 2015/11/04 02:46:53 agc Exp $
+$NetBSD: distinfo,v 1.61 2022/03/10 21:28:03 prlw1 Exp $
 
-SHA1 (epiphany-2.30.6.tar.bz2) = a4bde975f9b2b97d6aad14b4b8a715b40d19a155
-RMD160 (epiphany-2.30.6.tar.bz2) = 60f2c7d699dd8728dc79cce012475972943c4007
-SHA512 (epiphany-2.30.6.tar.bz2) = 0057ad94bfba73c3957da185ce087fdcfc621df7e7818fbf46aea63a288de8df7c63b41eafb412a5d8ba3cfafbd3159f0dcda26b66a16c0dca3e0fe54dc84525
-Size (epiphany-2.30.6.tar.bz2) = 5927938 bytes
-SHA1 (patch-aa) = 408c45c8fa725e01608c766cd3a093c4f940244c
-SHA1 (patch-embed_downloader-view.c) = 534840af5820d2570844de5d08c6e992ed263215
+BLAKE2s (epiphany-40.6.tar.xz) = fb20f18680c7a0d5d810da83798fea382a6ba676ef8ed4f3897c1675d3ea4ca4
+SHA512 (epiphany-40.6.tar.xz) = 92805afe14323547c816beb43da104c05b62c59b64d7e3dc194f8e89be3abf309261310da11ff5c5ba99809794b796de9911316d77663a7c51b3a79b63fe4e1f
+Size (epiphany-40.6.tar.xz) = 5380620 bytes
+SHA1 (patch-data_meson.build) = ec0a6b2a5e85ca15c2497f32807f96de736cd003
+SHA1 (patch-lib_contrib_gnome-languages.c) = b28bae5aa9951f4e016cd8a8cab188136a2fe583
+SHA1 (patch-lib_ephy-sync-utils.c) = 15b7f2aa909190225b987c036497941ac1c82505

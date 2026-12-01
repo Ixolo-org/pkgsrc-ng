@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.16 2016/06/08 19:24:55 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.29 2026/07/16 19:05:43 wiz Exp $
 
-DISTNAME=	Apache2-AuthCookieDBI-2.17
-PKGREVISION=	3
+DISTNAME=	Apache2-AuthCookieDBI-2.19
 PKGNAME=	p5-${DISTNAME}
+PKGREVISION=	6
 CATEGORIES=	www perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Apache2/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Apache2-AuthCookieDBI
+HOMEPAGE=	https://metacpan.org/release/Apache2-AuthCookieDBI
 COMMENT=	Perl5 module AuthCookie backed by a DBI database
 LICENSE=	gnu-lgpl-v2.1
 

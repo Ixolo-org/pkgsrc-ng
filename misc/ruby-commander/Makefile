@@ -1,14 +1,16 @@
-# $NetBSD: Makefile,v 1.14 2016/03/15 14:26:24 taca Exp $
+# $NetBSD: Makefile,v 1.25 2026/08/12 04:45:39 taca Exp $
 
-DISTNAME=	commander-4.4.0
+DISTNAME=	commander-6.0.0
 CATEGORIES=	misc
 
-MAINTAINER=	tonnerre@NetBSD.org
-HOMEPAGE=	http://ramaze.net/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://github.com/commander-rb/commander
 COMMENT=	The complete solution for Ruby command-line executables
 LICENSE=	ruby-license
 
-DEPENDS+=	${RUBY_PKGPREFIX}-highline>=1.7.2<1.8:../../devel/ruby-highline
+DEPENDS+=	${RUBY_PKGPREFIX}-highline>=3.1.0:../../devel/ruby-highline
+
+USE_LANGUAGES=	# none
 
 RUBYGEM_OPTIONS+=	--format-executable
 

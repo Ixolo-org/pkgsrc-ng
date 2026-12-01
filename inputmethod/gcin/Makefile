@@ -1,15 +1,15 @@
-# $NetBSD: Makefile,v 1.31 2016/08/03 10:22:58 adam Exp $
+# $NetBSD: Makefile,v 1.58 2026/09/02 19:03:03 wiz Exp $
 #
 
 DISTNAME=		gcin-1.1.7
-PKGREVISION=		19
+PKGREVISION=		44
 CATEGORIES=		inputmethod
 #MASTER_SITES=		http://www.csie.nctu.edu.tw/~cp76/gcin/download/
 MASTER_SITES=		http://cle.linux.org.tw/gcin/download/gcin-old/gcin-1.1.x/
 EXTRACT_SUFX=		.tar.bz2
 
 MAINTAINER=		rxg@NetBSD.org
-HOMEPAGE=		http://www.csie.nctu.edu.tw/~cp76/gcin/
+#HOMEPAGE=		http://www.csie.nctu.edu.tw/~cp76/gcin/
 COMMENT=		Gtk Chinese INput application in X
 
 MAKE_JOBS_SAFE=		no
@@ -31,6 +31,12 @@ REPLACE_FILES.sh=	configure
 REPLACE_FILES.sh+=	scripts/gcin-user-setup
 REPLACE_FILES.sh+=	scripts/modify-XIM
 REPLACE_FILES.sh+=	scripts/utf8-edit
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../x11/gtk2/buildlink3.mk"
 .include "../../x11/libXtst/buildlink3.mk"

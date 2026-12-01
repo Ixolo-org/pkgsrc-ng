@@ -1,27 +1,36 @@
-# $NetBSD: Makefile,v 1.42 2016/09/14 20:21:16 gson Exp $
+# $NetBSD: Makefile,v 1.82 2026/04/25 08:07:43 gson Exp $
 
-DISTNAME=	anita-1.40
+DISTNAME=	anita-2.18
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
 CATEGORIES=	misc
 MASTER_SITES=	http://www.gson.org/netbsd/anita/download/
 
 MAINTAINER=	gson@NetBSD.org
-HOMEPAGE=	http://www.gson.org/netbsd/anita/
+HOMEPAGE=	https://www.gson.org/netbsd/anita/
 COMMENT=	Automated NetBSD Installation and Test Application
 LICENSE=	isc
 
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
 DEPENDS+=	cdrtools>=2.00.00.00:../../sysutils/cdrtools
 DEPENDS+=	${PYPKGPREFIX}-pexpect>=2.1:../../devel/py-pexpect
 
 USE_LANGUAGES=	#none
 
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # not yet ported as of 1.34
+REPLACE_PYTHON+=	anita
 
+.include "../../mk/bsd.prefs.mk"
+
+.if ${PKGMANDIR} != man
 SUBST_CLASSES+=		manpath
 SUBST_STAGE.manpath=	pre-configure
 SUBST_FILES.manpath=	setup.py
 SUBST_SED.manpath=	-e 's,man/,${PKGMANDIR}/,g'
+.endif
+
+do-test:
+	${TRUE}		# Tests not integrated into pkgsrc
 
 .include "options.mk"
-.include "../../lang/python/distutils.mk"
+.include "../../lang/python/application.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

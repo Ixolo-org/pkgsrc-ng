@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2015/11/04 01:18:12 agc Exp $
+$NetBSD: distinfo,v 1.9 2023/03/03 09:24:20 fcambus Exp $
 
-SHA1 (zkt-1.1.2.tar.gz) = f954f0a918b71692ca3d7d53a71dce65d211c79e
-RMD160 (zkt-1.1.2.tar.gz) = 59d0139d7dc7eee137ddb9f3c4b0869296c5ef2a
-SHA512 (zkt-1.1.2.tar.gz) = 19271bf7e2d1877c81a42792266286b679532caa653437c25052770375634ac4f916c1ce9c08eb5f62a723746607f7f35d947de4f52df91d00609d476fbce4de
-Size (zkt-1.1.2.tar.gz) = 343388 bytes
+BLAKE2s (zkt-1.1.6.tar.gz) = a05b2801d500a8c802cd40487cf547982b84aa9a4a46d1632c44bf443bd5e513
+SHA512 (zkt-1.1.6.tar.gz) = e9acd651bc80d808b7fb9258cb14a0952adc736a2e7e7a72f4fc1d8f45006988c43157b3c26d725f98732be01f6dd7691b3931ebe12f9fda87c8bf5e9c51db6b
+Size (zkt-1.1.6.tar.gz) = 408892 bytes

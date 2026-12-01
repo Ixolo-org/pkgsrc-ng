@@ -1,14 +1,13 @@
-@comment $NetBSD: PLIST,v 1.2 2012/02/12 19:55:09 gls Exp $
-bin/zfec
-bin/zunfec
-${PYSITELIB}/${EGG_INFODIR}/PKG-INFO
-${PYSITELIB}/${EGG_INFODIR}/SOURCES.txt
-${PYSITELIB}/${EGG_INFODIR}/dependency_links.txt
-${PYSITELIB}/${EGG_INFODIR}/entry_points.txt
-${PYSITELIB}/${EGG_INFODIR}/not-zip-safe
-${PYSITELIB}/${EGG_INFODIR}/requires.txt
-${PYSITELIB}/${EGG_INFODIR}/stdeb.cfg
-${PYSITELIB}/${EGG_INFODIR}/top_level.txt
+@comment $NetBSD: PLIST,v 1.4 2026/01/20 08:22:09 wiz Exp $
+bin/zfec-${PYVERSSUFFIX}
+bin/zunfec-${PYVERSSUFFIX}
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/entry_points.txt
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/COPYING.GPL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/COPYING.TGPPL.rst
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
 ${PYSITELIB}/zfec/__init__.py
 ${PYSITELIB}/zfec/__init__.pyc
 ${PYSITELIB}/zfec/__init__.pyo
@@ -37,8 +36,3 @@ ${PYSITELIB}/zfec/test/__init__.pyo
 ${PYSITELIB}/zfec/test/test_zfec.py
 ${PYSITELIB}/zfec/test/test_zfec.pyc
 ${PYSITELIB}/zfec/test/test_zfec.pyo
-share/doc/zfec/COPYING.GPL
-share/doc/zfec/COPYING.TGPPL.html
-share/doc/zfec/README.rst
-share/doc/zfec/TODO
-share/doc/zfec/changelog

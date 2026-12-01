@@ -1,4 +1,4 @@
-$NetBSD: CHANGES-2015,v 1.5231 2016/06/12 08:50:15 wiz Exp $
+$NetBSD: CHANGES-2015,v 1.5233 2021/04/26 15:44:59 wiz Exp $
 
 Changes to the packages collection and infrastructure in 2015:
 
@@ -84,7 +84,7 @@ Changes to the packages collection and infrastructure in 2015:
 	Removed lang/twelf [dholland 2015-01-04]
 	Updated archivers/arc to 5.21p [wiz 2015-01-04]
 	Updated archivers/lziprecover to 1.16 [wiz 2015-01-04]
-	Added audio/eyed3 version 0.7.5 [wiz 2015-01-04]
+	Added audio/eyeD3 version 0.7.5 [wiz 2015-01-04]
 	Removed chat/zephyr-mode [joerg 2015-01-04]
 	Added audio/p5-MusicBrainz-DiscID version 0.03 [wiz 2015-01-04]
 	Removed chat/tzc [joerg 2015-01-04]
@@ -7992,6 +7992,7 @@ Changes to the packages collection and infrastructure in 2015:
 	Added www/py-pelican version 3.6.3 [nils 2015-11-27]
 	Updated x11/qt4-qscintilla to 2.9.1 [adam 2015-11-27]
 	Updated x11/py-qt4-qscintilla to 2.9.1 [adam 2015-11-27]
+	Added geography/libspatialite version 4.3.0a [adam 2015-11-27]
 	Added geography/spatialindex version 1.8.5 [adam 2015-11-27]
 	Updated math/glpk to 4.57 [adam 2015-11-27]
 	Added www/p5-Plack-Middleware-MethodOverride version 0.15 [mef 2015-11-27]

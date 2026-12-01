@@ -1,18 +1,15 @@
-# $NetBSD: Makefile,v 1.12 2014/01/20 19:20:08 joerg Exp $
-#
+# $NetBSD: Makefile,v 1.20 2026/08/03 13:12:32 wiz Exp $
 
 DISTNAME=		WordNet-3.0
-PKGREVISION=		7
+PKGREVISION=		11
 CATEGORIES=		textproc
-MASTER_SITES=		http://wordnet.princeton.edu/3.0/ \
-			ftp://ftp.cogsci.princeton.edu/pub/wordnet/3.0/
+MASTER_SITES=		https://wordnetcode.princeton.edu/3.0/
 
 PATCHFILES=		wordnet.patch.2
 PATCH_SITES=		http://www.ocert.org/analysis/2008-014/
-PATCH_DIST_STRIP=	-p1
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://wordnet.princeton.edu/
+HOMEPAGE=		https://wordnet.princeton.edu/
 COMMENT=		Lexical reference system
 
 USE_PKGLOCALEDIR=	yes

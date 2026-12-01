@@ -1,20 +1,33 @@
-# $NetBSD: Makefile,v 1.53 2016/08/03 10:22:56 adam Exp $
+# $NetBSD: Makefile,v 1.85 2026/09/02 19:02:52 wiz Exp $
 
-DISTNAME=	qiv-2.3.1
+DISTNAME=	qiv-3.0.1
 PKGREVISION=	2
 CATEGORIES=	graphics x11
-MASTER_SITES=	http://spiegl.de/qiv/download/
+MASTER_SITES=	https://spiegl.de/qiv/download/
 EXTRACT_SUFX=	.tgz
 
 MAINTAINER=	snj@NetBSD.org
-HOMEPAGE=	http://spiegl.de/qiv/
+HOMEPAGE=	https://spiegl.de/qiv/
 COMMENT=	Quick Image Viewer
 LICENSE=	gnu-gpl-v2
 
+NOT_FOR_PLATFORM=	Darwin-*-*
+
 USE_TOOLS+=	gmake pkg-config
+
+MAKE_FLAGS+=	PREFIX=${PREFIX}
+MAKE_FLAGS+=	CFLAGS=${CFLAGS:Q}
 
 INSTALLATION_DIRS=	bin ${PKGMANDIR}/man1 share/examples/qiv share/pixmaps
 INSTALLATION_DIRS+=	share/applications
+
+do-install:
+	${INSTALL_PROGRAM} ${WRKSRC}/qiv ${DESTDIR}${PREFIX}/bin
+	${INSTALL_DATA} ${WRKSRC}/qiv.1 ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1
+	${INSTALL_DATA} ${WRKSRC}/qiv.png ${DESTDIR}${PREFIX}/share/pixmaps
+	${INSTALL_DATA} ${WRKSRC}/qiv.desktop ${DESTDIR}${PREFIX}/share/applications
+	${INSTALL_SCRIPT} ${WRKSRC}/contrib/qiv-command.example \
+		${DESTDIR}${PREFIX}/share/examples/qiv
 
 .include "../../devel/libgetopt/buildlink3.mk"
 .include "../../graphics/imlib2/buildlink3.mk"
@@ -23,7 +36,7 @@ INSTALLATION_DIRS+=	share/applications
 .include "../../graphics/tiff/buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
 .include "../../sysutils/file/buildlink3.mk"
-.include "../../x11/gtk2/buildlink3.mk"
+.include "../../x11/gtk3/buildlink3.mk"
 .include "../../x11/libXext/buildlink3.mk"
 .include "../../mk/jpeg.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

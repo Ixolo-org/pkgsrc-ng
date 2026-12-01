@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.17 2016/04/11 19:01:34 ryoon Exp $
+# $NetBSD: buildlink3.mk,v 1.40 2026/01/07 08:46:23 wiz Exp $
 
 BUILDLINK_TREE+=	sqlite3
 
@@ -6,13 +6,13 @@ BUILDLINK_TREE+=	sqlite3
 SQLITE3_BUILDLINK3_MK:=
 
 BUILDLINK_API_DEPENDS.sqlite3+=	sqlite3>=3.0.8
-BUILDLINK_ABI_DEPENDS.sqlite3+=	sqlite3>=3.12.1nb1
+BUILDLINK_ABI_DEPENDS.sqlite3+=	sqlite3>=3.51.1nb1
 BUILDLINK_PKGSRCDIR.sqlite3?=	../../databases/sqlite3
 
 pkgbase:= sqlite3
 .include "../../mk/pkg-build-options.mk"
 
-.if !empty(PKG_BUILD_OPTIONS.sqlite3:Micu)
+.if ${PKG_BUILD_OPTIONS.sqlite3:Micu}
 .include "../../textproc/icu/buildlink3.mk"
 .endif
 

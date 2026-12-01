@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2015/11/03 23:33:38 agc Exp $
+$NetBSD: distinfo,v 1.9 2021/10/26 10:55:53 nia Exp $
 
-SHA1 (Math-FFT-1.32.tar.gz) = d4c6b10f450ca4384e3161dc25d31c94385942b3
-RMD160 (Math-FFT-1.32.tar.gz) = a0868e0c55ee445fea33151006b45d1da9e8614c
-SHA512 (Math-FFT-1.32.tar.gz) = f961ebd9ec3e011131df17cd311cf2658a12786e74ac6031d8e59d89c63aa7d8b8930867b8c807ba94e19f9f1656ae2036bbc422bc23bb3385b0e30fef7e00bd
-Size (Math-FFT-1.32.tar.gz) = 48468 bytes
+BLAKE2s (Math-FFT-1.36.tar.gz) = 6d80dd0de68ea8b7b1c97706bd30e7732f1cebd786c5a05cb1c174721342314f
+SHA512 (Math-FFT-1.36.tar.gz) = 04d9aac4eb7f1c3b974ca18f150d513ebad0e34d5ac4cbc0b7aeedad19e642f155acda5d507b35be8afebe1481f8de93762136dda8978c58a8d29fb85cb90d43
+Size (Math-FFT-1.36.tar.gz) = 44954 bytes

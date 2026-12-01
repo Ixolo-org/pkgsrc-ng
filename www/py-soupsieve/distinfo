@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.25 2026/08/07 08:29:03 adam Exp $
+
+BLAKE2s (soupsieve-2.9.2.tar.gz) = 276cb250145b32d0f13d8333efe0a3d08e13088830e5410ae96acc6981a5ebf1
+SHA512 (soupsieve-2.9.2.tar.gz) = 83364f26c90a819be3b4f901c9764c894eced72a010682d63b3c7166dd5e9145900fc01fa5afb2ea566ab645940d79b0fdad80108afdefc8ed37805f5a4d4080
+Size (soupsieve-2.9.2.tar.gz) = 122445 bytes

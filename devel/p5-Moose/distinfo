@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.80 2016/08/26 22:37:29 mef Exp $
+$NetBSD: distinfo,v 1.101 2025/07/06 05:33:43 wiz Exp $
 
-SHA1 (Moose-2.1805.tar.gz) = c62355723bd2ab6b4a63c70c840f2dfe86b501ed
-RMD160 (Moose-2.1805.tar.gz) = a7d6a29c95c8bdc3fa492eaa1e7269a1c7ceabe4
-SHA512 (Moose-2.1805.tar.gz) = f899de61dbad86fe78be03fbe3e68706799ef3e18dcf4044de525225af438c903d653bcbde4f59afe6c1d73d9f920aaa62c931784340e4526f8260985c560165
-Size (Moose-2.1805.tar.gz) = 806916 bytes
+BLAKE2s (Moose-2.4000.tar.gz) = ffe6e1a5f25989f27e2e00392e92f5c2e4f7c91977280b9faf35c79d2fbf2f2c
+SHA512 (Moose-2.4000.tar.gz) = facae305a538ce55cad1aa1b420a5a2ba7a6f2de502257fe84094ce1d2f91c8f297318e404c1bc236ce6ef2800bac9bb782191061925505c970fb6e38ff1ab87
+Size (Moose-2.4000.tar.gz) = 906275 bytes

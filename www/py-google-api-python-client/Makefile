@@ -1,27 +1,29 @@
-# $NetBSD: Makefile,v 1.10 2016/09/01 16:56:36 wiz Exp $
+# $NetBSD: Makefile,v 1.135 2026/09/02 07:49:46 adam Exp $
 
-DISTNAME=	google-api-python-client-1.5.3
-PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
-CATEGORIES=	net python
-MASTER_SITES=	${MASTER_SITE_GITHUB:=google/}
-GITHUB_TAG=	v${PKGVERSION_NOREV}
-GITHUB_PROJECT=	${PKGBASE:C/^${PYPKGPREFIX}-//}
+DISTNAME=	google_api_python_client-2.200.0
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME:S/_/-/g}
+CATEGORIES=	www python
+MASTER_SITES=	${MASTER_SITE_PYPI:=g/google_api_python_client/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	https://github.com/google/google-api-python-client
+HOMEPAGE=	https://github.com/googleapis/google-api-python-client
 COMMENT=	Python client library for Google's discovery based APIs
 LICENSE=	apache-2.0
 
-DEPENDS+=	${PYPKGPREFIX}-httplib2-[0-9]*:../../www/py-httplib2
-DEPENDS+=	${PYPKGPREFIX}-oauth2client>=1.4.6:../../security/py-oauth2client
-DEPENDS+=	${PYPKGPREFIX}-uritemplate-[0-9]*:../../textproc/py-uritemplate
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+DEPENDS+=	${PYPKGPREFIX}-google-api-core>=2.3.1:../../devel/py-google-api-core
+DEPENDS+=	${PYPKGPREFIX}-google-auth>=1.32.0:../../security/py-google-auth
+DEPENDS+=	${PYPKGPREFIX}-google-auth-httplib2>=0.2.0:../../security/py-google-auth-httplib2
+DEPENDS+=	${PYPKGPREFIX}-httplib2>=0.19.0:../../www/py-httplib2
+DEPENDS+=	${PYPKGPREFIX}-uritemplate>=3.0.1:../../textproc/py-uritemplate
+TEST_DEPENDS+=	${PYPKGPREFIX}-mock>=0:../../devel/py-mock
+TEST_DEPENDS+=	${PYPKGPREFIX}-parameterized>=0:../../devel/py-parameterized
 
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # as of 1.3.1
+USE_LANGUAGES=	# none
 
-# doesn't work, but doesn't matter
-# see also https://github.com/google/google-api-python-client/issues/40
-REPLACE_PYTHON+=	googleapiclient/errors.py
-REPLACE_PYTHON+=	googleapiclient/model.py
+# as of 2.199.0
+# 'missing credentials'
+# 2 failed, 322 passed, 9 skipped, 3 warnings
 
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,4 +1,4 @@
-# $NetBSD: depends.mk,v 1.5 2016/07/18 09:57:10 leot Exp $
+# $NetBSD: depends.mk,v 1.24 2024/10/11 08:24:48 jperkin Exp $
 
 # This command prints out the dependency patterns for all full (run-time)
 # dependencies of the package.
@@ -11,7 +11,8 @@
 #
 #	<depends_type>	<pattern>	<directory>
 #
-# Valid dependency types are "bootstrap", "build" and "full".
+# Valid dependency types are "bootstrap", "tool", "build", "full",
+# "indirect-build", "indirect-full", and "test".
 #
 # ${_RDEPENDS_FILE} contains the resolved dependency information
 # for the package.  For each line in ${_DEPENDS_FILE}
@@ -52,6 +53,7 @@ _REDUCE_RESOLVED_DEPENDS_CMD=${PKGSRC_SETENV} CAT=${CAT:Q}		\
 _pkgformat-show-depends: .PHONY
 	@case ${VARNAME:Q}"" in						\
 	BUILD_DEPENDS)	${_REDUCE_DEPENDS_CMD} ${BUILD_DEPENDS:Q} ;;	\
+	TEST_DEPENDS)	${_HOST_REDUCE_DEPENDS_CMD} ${TEST_DEPENDS:Q} ;;\
 	TOOL_DEPENDS)	${_HOST_REDUCE_DEPENDS_CMD} ${TOOL_DEPENDS:Q} ;;\
 	DEPENDS|*)	${_REDUCE_DEPENDS_CMD} ${DEPENDS:Q} ;;		\
 	esac
@@ -61,25 +63,32 @@ _LIST_DEPENDS_CMD=	\
 		PKGSRCDIR=${PKGSRCDIR:Q} PWD_CMD=${PWD_CMD:Q} SED=${SED:Q} \
 		${SH} ${PKGSRCDIR}/mk/pkgformat/pkg/list-dependencies \
 			" "${BOOTSTRAP_DEPENDS:Q} \
+			" " \
 			" "${TOOL_DEPENDS:Q} \
 			" "${BUILD_DEPENDS:Q} \
-			" "${DEPENDS:Q}
+			" "${DEPENDS:Q} \
+			" "${INDIRECT_BUILD_DEPENDS:Q} \
+			" "${INDIRECT_DEPENDS:Q}
 
 _LIST_DEPENDS_CMD.bootstrap=	\
 	${PKGSRC_SETENV} AWK=${AWK:Q} PKG_ADMIN=${PKG_ADMIN:Q} \
 		PKGSRCDIR=${PKGSRCDIR:Q} PWD_CMD=${PWD_CMD:Q} SED=${SED:Q} \
 		${SH} ${PKGSRCDIR}/mk/pkgformat/pkg/list-dependencies \
-			" "${BOOTSTRAP_DEPENDS:Q} " " " " " "
+			" "${BOOTSTRAP_DEPENDS:Q} " " " " " " " " " " " "
+
+_LIST_DEPENDS_CMD.test=	\
+	${PKGSRC_SETENV} AWK=${AWK:Q} PKG_ADMIN=${PKG_ADMIN:Q} \
+		PKGSRCDIR=${PKGSRCDIR:Q} PWD_CMD=${PWD_CMD:Q} SED=${SED:Q} \
+		${SH} ${PKGSRCDIR}/mk/pkgformat/pkg/list-dependencies \
+			" " " "${TEST_DEPENDS:Q} " " " " " " " " " "
 
 _RESOLVE_DEPENDS_CMD=	\
 	${PKGSRC_SETENV} _PKG_DBDIR=${_PKG_DBDIR:Q} PKG_INFO=${PKG_INFO:Q} \
 		HOST_PKG_INFO=${HOST_PKG_INFO:Q} \
 		_DEPENDS_FILE=${_DEPENDS_FILE:Q} \
-		${SH} ${PKGSRCDIR}/mk/pkgformat/pkg/resolve-dependencies \
-			" "${BOOTSTRAP_DEPENDS:Q} \
-			" "${TOOL_DEPENDS:Q} \
-			" "${BUILD_DEPENDS:Q} \
-			" "${DEPENDS:Q}
+		${SH} ${PKGSRCDIR}/mk/pkgformat/pkg/resolve-dependencies
+
+CROSSTARGETSETTINGS=	${CROSSVARS:@_v_@TARGET_${_v_}=${${_v_}}@}
 
 # _DEPENDS_INSTALL_CMD checks whether the package $pattern is installed,
 #	and installs it if necessary.
@@ -88,25 +97,33 @@ _RESOLVE_DEPENDS_CMD=	\
 #	@param $dir The pkgsrc directory from which the package can be
 #		built.
 #	@param $type The dependency type. Can be one of bootstrap, tool,
-#		build, full.
+#		build, full, indirect-build, indirect-full, and test.
 #
 _DEPENDS_INSTALL_CMD=							\
-	case $$type in bootstrap) Type=Bootstrap;; tool) Type=Tool;; build) Type=Build;; full) Type=Full;; esac; \
+	case $$type in							\
+	bootstrap)		Type=Bootstrap;;			\
+	tool)			Type=Tool;;				\
+	build|indirect-build)	Type=Build;;				\
+	test)			Type=Test;;				\
+	full|indirect-full)	Type=Full;;				\
+	esac;								\
 	case $$type in							\
 	bootstrap|tool)							\
-		if expr "${USE_CROSS_COMPILE:Uno}" : '[yY][eE][sS]' >/dev/null; then \
-			extradep="";					\
-		else							\
-			extradep=" ${PKGNAME}";				\
-		fi;							\
+		case "${USE_CROSS_COMPILE:Uno:tl}" in			\
+		yes)	extradep="";					\
+			crosstargetsettings=${CROSSTARGETSETTINGS:Q};	\
+			;;						\
+		*)	extradep=" ${PKGNAME}";				\
+			crosstargetsettings=;				\
+			;;						\
+		esac;							\
 		cross=no;						\
-		archopt=TARGET_ARCH=${MACHINE_ARCH};			\
 		pkg=`${_HOST_PKG_BEST_EXISTS} "$$pattern" || ${TRUE}`;	\
 		;;							\
-	build|full)							\
+	build|full|indirect-build|indirect-full|test)			\
 		extradep=" ${PKGNAME}";					\
+		crosstargetsettings=;					\
 		cross=${USE_CROSS_COMPILE:Uno};				\
-		archopt=;						\
 		pkg=`${_PKG_BEST_EXISTS} "$$pattern" || ${TRUE}`;	\
 		;;							\
 	esac;								\
@@ -117,16 +134,19 @@ _DEPENDS_INSTALL_CMD=							\
 		${STEP_MSG} "Verifying $$target for $$dir";		\
 		[ -d "$$dir" ] || ${FAIL_MSG} "[depends.mk] The directory \`\`$$dir'' does not exist."; \
 		cd $$dir;						\
-		${PKGSRC_SETENV} ${PKGSRC_MAKE_ENV}			\
+		unset _PKGSRC_BARRIER || true;				\
+		unset MAKEFLAGS || true;				\
+		unset ${CROSSVARS:@_v_@TARGET_${_v_}@} || true;		\
+		${PKGSRC_SETENV} ${PKGSRC_MAKE_ENV} PATH=${_PATH_ORIG:Q}\
 			_PKGSRC_DEPS="$$extradep${_PKGSRC_DEPS}"	\
 			PKGNAME_REQD="$$pattern"			\
 			USE_CROSS_COMPILE=$$cross			\
-			$$archopt					\
+			$$crosstargetsettings				\
 		    ${MAKE} ${MAKEFLAGS} _AUTOMATIC=yes $$target;	\
 		case $$type in						\
 		bootstrap|tool)						\
 			pkg=`${_HOST_PKG_BEST_EXISTS} "$$pattern" || ${TRUE}`;; \
-		build|full)						\
+		build|full|indirect-build|indirect-full|test)		\
 			pkg=`${_PKG_BEST_EXISTS} "$$pattern" || ${TRUE}`;; \
 		esac;							\
 		case "$$pkg" in						\
@@ -140,16 +160,18 @@ _DEPENDS_INSTALL_CMD=							\
 	*)								\
 		case $$type in						\
 		bootstrap|tool)						\
-			objfmt=`${HOST_PKG_INFO} -Q OBJECT_FMT "$$pkg"`;; \
-		build|full)						\
-			objfmt=`${PKG_INFO} -Q OBJECT_FMT "$$pkg"`;;	\
+			objfmt=`${HOST_PKG_INFO} -Q OBJECT_FMT "$$pkg"`; \
+			needobjfmt=${NATIVE_OBJECT_FMT:Q};;		\
+		build|full|indirect-build|indirect-full|test)		\
+			objfmt=`${PKG_INFO} -Q OBJECT_FMT "$$pkg"`;	\
+			needobjfmt=${OBJECT_FMT:Q};;			\
 		esac;							\
 		case "$$objfmt" in					\
 		"")	${WARNING_MSG} "[depends.mk] Unknown object format for installed package $$pkg" ;; \
-		${OBJECT_FMT})	;;					\
+		$$needobjfmt)	;;					\
 		*)	${ERROR_MSG} "[depends.mk] Installed package $$pkg has an"; \
-			${ERROR_MSG} "    object format \`\`$$objfmt'' which differs from \`\`${OBJECT_FMT}''.  Please"; \
-			${ERROR_MSG} "    update the $$pkg package to ${OBJECT_FMT}."; \
+			${ERROR_MSG} "    object format \`\`$$objfmt'' which differs from \`\`$$needobjfmt''.  Please"; \
+			${ERROR_MSG} "    update the $$pkg package to $$needobjfmt."; \
 			exit 1;						\
 			;;						\
 		esac;							\
@@ -161,8 +183,9 @@ _DEPENDS_INSTALL_CMD=							\
 	esac
 
 ${_DEPENDS_FILE}:
-	${RUN} ${MKDIR} ${.TARGET:H}
-	${RUN} ${_LIST_DEPENDS_CMD} > ${.TARGET} || (${RM} -f ${.TARGET} && ${FALSE})
+	${RUN}								\
+	${TEST} -d ${.TARGET:H} || ${MKDIR} ${.TARGET:H};		\
+	${_LIST_DEPENDS_CMD} > ${.TARGET} || (${RM} -f ${.TARGET} && ${FALSE})
 
 ${_RDEPENDS_FILE}: ${_DEPENDS_FILE}
 	${RUN} ${_RESOLVE_DEPENDS_CMD} > ${.TARGET} || (${RM} -f ${.TARGET} && ${FALSE})
@@ -173,14 +196,17 @@ ${_RRDEPENDS_FILE}: ${_RDEPENDS_FILE}
 # _pkgformat-install-dependencies:
 #	Installs any missing dependencies.
 #
+# The ${TEST} at the beginning is for the default change for the
+# database directory from /var/db/pkg to ${PREFIX}/pkgdb in December 2020.
+#
 _pkgformat-install-dependencies: .PHONY ${_DEPENDS_FILE}
 	${RUN}								\
+	${TEST} -n "${PKG_DBDIR_ERROR}" && ${ERROR_MSG} ${PKG_DBDIR_ERROR:Q} && exit 1; \
 	exec 3<&0;							\
-	${CAT} ${_DEPENDS_FILE} | 					\
 	while read type pattern dir; do					\
 		${TEST} "$$type" != "bootstrap" || continue;		\
 		${_DEPENDS_INSTALL_CMD} 0<&3;				\
-	done
+	done < ${_DEPENDS_FILE}
 
 # _pkgformat-post-install-dependencies:
 #	Targets after installing all dependencies.
@@ -197,11 +223,22 @@ _pkgformat-post-install-dependencies: .PHONY ${_RDEPENDS_FILE} ${_RRDEPENDS_FILE
 pkg_install-depends:
 	${RUN}if [ `${PKG_INFO_CMD} -V 2>/dev/null || echo 20010302` -lt ${PKGTOOLS_REQD} ]; then \
 	${PHASE_MSG} "Trying to handle out-dated pkg_install..."; \
-	cd ../../pkgtools/pkg_install && ${PKGSRC_SETENV} ${PKGSRC_MAKE_ENV} \
-	    _PKGSRC_DEPS=" ${PKGNAME}${_PKGSRC_DEPS}" \
+	case "${USE_CROSS_COMPILE:Unu:tl}" in \
+	yes)	extradep="";; \
+	*)	extradep=" ${PKGNAME}";; \
+	esac; \
+	unset _PKGSRC_BARRIER || true; \
+	unset MAKEFLAGS || true; \
+	unset ${CROSSVARS:@_v_@TARGET_${_v_}@} || true; \
+	cd ../../pkgtools/pkg_install && \
+	${PKGSRC_SETENV} ${PKGSRC_MAKE_ENV} PATH=${_PATH_ORIG:Q} \
+	    _PKGSRC_DEPS="$$extradep${_PKGSRC_DEPS}" \
+	    USE_CROSS_COMPILE=no \
 	    ${MAKE} ${MAKEFLAGS} _AUTOMATIC=yes clean && \
-	cd ../../pkgtools/pkg_install && ${PKGSRC_SETENV} ${PKGSRC_MAKE_ENV} \
-	    _PKGSRC_DEPS=" ${PKGNAME}${_PKGSRC_DEPS}" \
+	cd ../../pkgtools/pkg_install && \
+	${PKGSRC_SETENV} ${PKGSRC_MAKE_ENV} PATH=${_PATH_ORIG:Q} \
+	    _PKGSRC_DEPS="$$extradep${_PKGSRC_DEPS}" \
+	    USE_CROSS_COMPILE=no \
 	    ${MAKE} ${MAKEFLAGS} _AUTOMATIC=yes ${DEPENDS_TARGET:Q}; \
 	fi
 
@@ -222,10 +259,11 @@ bootstrap-depends: ${_BOOTSTRAP_DEPENDS_TARGETS}
 .PHONY: _pkgformat-bootstrap-depends
 .if empty(PKG_FAIL_REASON)
 _pkgformat-bootstrap-depends:
-	${RUN}${_LIST_DEPENDS_CMD.bootstrap} | 				\
+	${RUN}exec 3<&0;						\
+	${_LIST_DEPENDS_CMD.bootstrap} | 				\
 	while read type pattern dir; do					\
 		${TEST} "$$type" = "bootstrap" || continue;		\
-		${_DEPENDS_INSTALL_CMD};				\
+		${_DEPENDS_INSTALL_CMD} 0<&3;				\
 	done
 .else
 _pkgformat-bootstrap-depends:
@@ -235,3 +273,34 @@ _pkgformat-bootstrap-depends:
 .PHONY:
 acquire-bootstrap-depends-lock: acquire-lock
 release-bootstrap-depends-lock: release-lock
+
+######################################################################
+### test-depends (PUBLIC, pkgsrc/mk/depends/depends.mk)
+######################################################################
+### test-depends is a public target to install any missing
+### dependencies needed for the "test" stage.
+### These dependencies are listed in TEST_DEPENDS.
+###
+.PHONY: test-depends
+_TEST_DEPENDS_TARGETS+=	acquire-test-depends-lock
+_TEST_DEPENDS_TARGETS+=	_pkgformat-test-depends
+_TEST_DEPENDS_TARGETS+=	release-test-depends-lock
+
+test-depends: ${_TEST_DEPENDS_TARGETS}
+
+_pkgformat-test-depends:
+	${RUN}exec 3<&0;						\
+	${_LIST_DEPENDS_CMD.test} | 					\
+	while read type pattern dir; do					\
+		${TEST} "$$type" = "test" || continue;			\
+		${_DEPENDS_INSTALL_CMD} 0<&3;				\
+	done
+
+.PHONY:
+acquire-test-depends-lock: acquire-lock
+release-test-depends-lock: release-lock
+
+_VARGROUPS+=		depends
+_PKG_VARS.depends=	TOOL_DEPENDS BUILD_DEPENDS TEST_DEPENDS DEPENDS
+_SORTED_VARS.depends=	TOOL_DEPENDS BUILD_DEPENDS TEST_DEPENDS DEPENDS
+_DEF_VARS.depends=	_DEPENDS_FILE _RDEPENDS_FILE

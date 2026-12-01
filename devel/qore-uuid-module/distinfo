@@ -1,7 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 03:29:18 agc Exp $
+$NetBSD: distinfo,v 1.6 2023/04/20 12:56:47 nros Exp $
 
-SHA1 (qore-uuid-module-1.3.tar.bz2) = c3f984c4b98da266ffd5a50de91b1e71439d0a0b
-RMD160 (qore-uuid-module-1.3.tar.bz2) = 0cbb84f0d07495ac5638c4814e3a034e2538bccb
-SHA512 (qore-uuid-module-1.3.tar.bz2) = 0b82ea1b6ff43f6cc33d3b65bd43426318a36922313a7aeee990398d2995ce4587bd9f22ead91107fbaa823004e874ac3ac25ab4f538a1cc3ae9f6c72af1ae4d
-Size (qore-uuid-module-1.3.tar.bz2) = 370032 bytes
-SHA1 (patch-configure) = 647cd590ed61e758456ea557572d2d462aa5902e
+BLAKE2s (qore-uuid-module-1.4.1.tar.bz2) = 3a029f8cae5d847b7c21c699e67eef14fd0802286ce367bc33aa8541957e37cb
+SHA512 (qore-uuid-module-1.4.1.tar.bz2) = c2f0baf28b0b98ac74757da2348e8507e8b45cf3197add6154db68826fb394a8eca18501439d66d6ead045f3c0ee645426249e7207ff6a33b6f43f962f1fe39f
+Size (qore-uuid-module-1.4.1.tar.bz2) = 65508 bytes

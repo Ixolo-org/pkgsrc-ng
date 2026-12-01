@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/11/03 03:27:37 agc Exp $
+$NetBSD: distinfo,v 1.34 2026/07/27 14:40:59 wiz Exp $
 
-SHA1 (kdiff3-0.9.98.tar.gz) = 1390b4ca9c58316de49cb0aabb433f14ebf2dc3f
-RMD160 (kdiff3-0.9.98.tar.gz) = 17fc05df3fd8f052e2010834ba8efe2481e4f434
-SHA512 (kdiff3-0.9.98.tar.gz) = 867f0b1d5beb421f1bf84e6044d8d9279d434900faa1962fd5417653ef6b1cc71a8f5dd6c29cd4826a1c70a6075786faeaee780548521ce2ce221d83229b52e6
-Size (kdiff3-0.9.98.tar.gz) = 1762715 bytes
+BLAKE2s (kdiff3-1.12.6.tar.xz) = d94d89c22dba2e770d7712c37780867fcd1f8d7cb92a12b6b38f07aba96fda99
+SHA512 (kdiff3-1.12.6.tar.xz) = 67e079e0ec0670489374d65b9714fe3b1ac526bbb39deca9bf9b8a83cc81cc1aa50cf04b10cf37aaa84d972acad64ceb9f4ecf4f7a8a5d988fb65dc848e10f41
+Size (kdiff3-1.12.6.tar.xz) = 1225308 bytes

@@ -1,5 +1,6 @@
-@comment $NetBSD: PLIST,v 1.1 2016/05/26 09:49:49 markd Exp $
+@comment $NetBSD: PLIST,v 1.9 2023/07/29 02:50:19 markd Exp $
 include/KF5/KXmlGui/KAboutApplicationDialog
+include/KF5/KXmlGui/KAboutPluginDialog
 include/KF5/KXmlGui/KActionCategory
 include/KF5/KXmlGui/KActionCollection
 include/KF5/KXmlGui/KBugReport
@@ -12,18 +13,18 @@ include/KF5/KXmlGui/KShortcutsDialog
 include/KF5/KXmlGui/KShortcutsEditor
 include/KF5/KXmlGui/KToggleToolBarAction
 include/KF5/KXmlGui/KToolBar
+include/KF5/KXmlGui/KToolTipHelper
 include/KF5/KXmlGui/KUndoActions
 include/KF5/KXmlGui/KXMLGUIBuilder
 include/KF5/KXmlGui/KXMLGUIClient
 include/KF5/KXmlGui/KXMLGUIFactory
 include/KF5/KXmlGui/KXmlGuiWindow
 include/KF5/KXmlGui/kaboutapplicationdialog.h
+include/KF5/KXmlGui/kaboutplugindialog.h
 include/KF5/KXmlGui/kactioncategory.h
 include/KF5/KXmlGui/kactioncollection.h
 include/KF5/KXmlGui/kbugreport.h
 include/KF5/KXmlGui/kedittoolbar.h
-include/KF5/KXmlGui/kgesture_p.h
-include/KF5/KXmlGui/kgesturemap_p.h
 include/KF5/KXmlGui/khelpmenu.h
 include/KF5/KXmlGui/kkeysequencewidget.h
 include/KF5/KXmlGui/kmainwindow.h
@@ -32,13 +33,14 @@ include/KF5/KXmlGui/kshortcutseditor.h
 include/KF5/KXmlGui/kshortcutwidget.h
 include/KF5/KXmlGui/ktoggletoolbaraction.h
 include/KF5/KXmlGui/ktoolbar.h
+include/KF5/KXmlGui/ktooltiphelper.h
 include/KF5/KXmlGui/kundoactions.h
 include/KF5/KXmlGui/kxmlgui_export.h
+include/KF5/KXmlGui/kxmlgui_version.h
 include/KF5/KXmlGui/kxmlguibuilder.h
 include/KF5/KXmlGui/kxmlguiclient.h
 include/KF5/KXmlGui/kxmlguifactory.h
 include/KF5/KXmlGui/kxmlguiwindow.h
-include/KF5/kxmlgui_version.h
 lib/cmake/KF5XmlGui/KF5XmlGuiConfig.cmake
 lib/cmake/KF5XmlGui/KF5XmlGuiConfigVersion.cmake
 lib/cmake/KF5XmlGui/KF5XmlGuiTargets-noconfig.cmake
@@ -48,11 +50,13 @@ lib/libKF5XmlGui.so.5
 lib/libKF5XmlGui.so.${PKGVERSION}
 libexec/kf5/ksendbugmail
 qt5/mkspecs/modules/qt_KXmlGui.pri
+qt5/plugins/designer/kxmlgui5widgets.so
 share/examples/kxmlgui/ui_standards.rc
 share/locale/af/LC_MESSAGES/kxmlgui5.mo
 share/locale/ar/LC_MESSAGES/kxmlgui5.mo
 share/locale/as/LC_MESSAGES/kxmlgui5.mo
 share/locale/ast/LC_MESSAGES/kxmlgui5.mo
+share/locale/az/LC_MESSAGES/kxmlgui5.mo
 share/locale/be/LC_MESSAGES/kxmlgui5.mo
 share/locale/be@latin/LC_MESSAGES/kxmlgui5.mo
 share/locale/bg/LC_MESSAGES/kxmlgui5.mo
@@ -92,6 +96,7 @@ share/locale/hu/LC_MESSAGES/kxmlgui5.mo
 share/locale/hy/LC_MESSAGES/kxmlgui5.mo
 share/locale/ia/LC_MESSAGES/kxmlgui5.mo
 share/locale/id/LC_MESSAGES/kxmlgui5.mo
+share/locale/ie/LC_MESSAGES/kxmlgui5.mo
 share/locale/is/LC_MESSAGES/kxmlgui5.mo
 share/locale/it/LC_MESSAGES/kxmlgui5.mo
 share/locale/ja/LC_MESSAGES/kxmlgui5.mo
@@ -109,6 +114,7 @@ share/locale/mk/LC_MESSAGES/kxmlgui5.mo
 share/locale/ml/LC_MESSAGES/kxmlgui5.mo
 share/locale/mr/LC_MESSAGES/kxmlgui5.mo
 share/locale/ms/LC_MESSAGES/kxmlgui5.mo
+share/locale/my/LC_MESSAGES/kxmlgui5.mo
 share/locale/nb/LC_MESSAGES/kxmlgui5.mo
 share/locale/nds/LC_MESSAGES/kxmlgui5.mo
 share/locale/ne/LC_MESSAGES/kxmlgui5.mo
@@ -137,6 +143,7 @@ share/locale/ta/LC_MESSAGES/kxmlgui5.mo
 share/locale/te/LC_MESSAGES/kxmlgui5.mo
 share/locale/tg/LC_MESSAGES/kxmlgui5.mo
 share/locale/th/LC_MESSAGES/kxmlgui5.mo
+share/locale/tok/LC_MESSAGES/kxmlgui5.mo
 share/locale/tr/LC_MESSAGES/kxmlgui5.mo
 share/locale/tt/LC_MESSAGES/kxmlgui5.mo
 share/locale/ug/LC_MESSAGES/kxmlgui5.mo
@@ -149,3 +156,5 @@ share/locale/xh/LC_MESSAGES/kxmlgui5.mo
 share/locale/zh_CN/LC_MESSAGES/kxmlgui5.mo
 share/locale/zh_HK/LC_MESSAGES/kxmlgui5.mo
 share/locale/zh_TW/LC_MESSAGES/kxmlgui5.mo
+share/qlogging-categories5/kxmlgui.categories
+share/qlogging-categories5/kxmlgui.renamecategories

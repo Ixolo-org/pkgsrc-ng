@@ -1,11 +1,15 @@
-@comment $NetBSD: PLIST,v 1.8 2015/11/10 17:45:22 adam Exp $
+@comment $NetBSD: PLIST,v 1.10 2023/09/08 10:23:07 vins Exp $
 bin/ntfscat
 bin/ntfscluster
 bin/ntfscmp
 bin/ntfsfix
 bin/ntfsinfo
 bin/ntfsls
-man/man8/mkfs.ntfs.8
+bin/ntfsrecover
+bin/ntfssecaudit
+bin/ntfstruncate
+bin/ntfsusermap
+bin/ntfswipe
 man/man8/mkntfs.8
 man/man8/ntfscat.8
 man/man8/ntfsclone.8
@@ -19,9 +23,12 @@ man/man8/ntfsinfo.8
 man/man8/ntfslabel.8
 man/man8/ntfsls.8
 man/man8/ntfsprogs.8
+man/man8/ntfsrecover.8
 man/man8/ntfsresize.8
+man/man8/ntfssecaudit.8
 man/man8/ntfstruncate.8
 man/man8/ntfsundelete.8
+man/man8/ntfsusermap.8
 man/man8/ntfswipe.8
 sbin/mkntfs
 sbin/ntfsclone

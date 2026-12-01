@@ -1,9 +1,9 @@
-# $NetBSD: Makefile,v 1.24 2016/07/09 06:37:57 wiz Exp $
+# $NetBSD: Makefile,v 1.31 2022/06/28 11:31:09 wiz Exp $
 
+PKGREVISION= 4
 .include "${.CURDIR}/Makefile.common"
 
-PKGNAME=	nkf-2.13
-PKGREVISION=	3
+PKGNAME=	nkf-2.15
 CATEGORIES=	japanese converters
 
 MAINTAINER=	pkgsrc-users@NetBSD.org

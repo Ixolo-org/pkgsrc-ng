@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2023/12/16 09:13:49 mef Exp $
+
+BLAKE2s (Cache-Memcached-Fast-0.28.tar.gz) = ac358ed4c81fcf9be6ef03a637dc502552ed949accb3f6e59fb20a3e2f91f016
+SHA512 (Cache-Memcached-Fast-0.28.tar.gz) = 2b7cfd8cb4d97325a116158685b15db55029f157803f91b51d6c2e6fafd153ed8a754605cdcb1c736f95cc83091387433df7464d9a337035d890bc8cc48150f7
+Size (Cache-Memcached-Fast-0.28.tar.gz) = 96175 bytes

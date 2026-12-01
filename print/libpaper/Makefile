@@ -1,34 +1,36 @@
-# $NetBSD: Makefile,v 1.9 2012/10/08 13:45:41 asau Exp $
-#
+# $NetBSD: Makefile,v 1.25 2026/05/17 14:15:52 wiz Exp $
 
-DISTNAME=	libpaper_1.1.24
-PKGNAME=	${DISTNAME:S/_/-/}
+DISTNAME=	libpaper-2.2.8
 CATEGORIES=	print
-MASTER_SITES=	${MASTER_SITE_DEBIAN:=pool/main/libp/libpaper/}
+MASTER_SITES=	${MASTER_SITE_GITHUB:=rrthomas/}
+GITHUB_RELEASE=	v${PKGVERSION_NOREV}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://packages.debian.org/unstable/libs/libpaper1
+HOMEPAGE=	https://github.com/rrthomas/libpaper
 COMMENT=	Paper size handling library
+# or MIT in some cases
+LICENSE=	gnu-gpl-v3 AND gnu-lgpl-v2.1
 
-WRKSRC=			${WRKDIR}/${PKGNAME_NOREV}
 GNU_CONFIGURE=		yes
 CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR}
 USE_LIBTOOL=		yes
 USE_TOOLS+=		gmake
+USE_FEATURES+=		getline strndup strnlen
+
+TEST_TARGET=		check
 
 EGDIR=			${PREFIX}/share/examples/libpaper
-CONF_FILES=		${EGDIR}/papersize ${PKG_SYSCONFDIR}/papersize
+CONF_FILES+=		${EGDIR}/papersize ${PKG_SYSCONFDIR}/papersize
+CONF_FILES+=		${EGDIR}/paperspecs ${PKG_SYSCONFDIR}/paperspecs
+INSTALLATION_DIRS=	${EGDIR}
 
 BUILD_DEFS=		PAPERSIZE
 
-.include "../../devel/libgetopt/buildlink3.mk"
-
 post-build:
-	PAPERCONF=${WRKDIR}/papersize PATH=${WRKSRC}/src:$${PATH} ${SH} \
-	    ${WRKSRC}/src/paperconfig -p ${PAPERSIZE}
+	${ECHO} ${PAPERSIZE} > ${WRKDIR}/papersize
 
 post-install:
-	${INSTALL_DATA_DIR} ${DESTDIR}${EGDIR}
+	${MV} ${DESTDIR}${PKG_SYSCONFDIR}/paperspecs ${DESTDIR}${EGDIR}
 	${INSTALL_DATA} ${WRKDIR}/papersize ${DESTDIR}${EGDIR}/papersize
 
 .include "../../mk/bsd.pkg.mk"

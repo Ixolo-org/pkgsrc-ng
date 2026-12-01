@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.2 2016/06/08 19:23:35 wiz Exp $
+# $NetBSD: Makefile,v 1.16 2026/07/16 19:03:26 wiz Exp $
 
-DISTNAME=		Test-API-0.005
-PKGNAME=		p5-${DISTNAME}
-PKGREVISION=		1
-CATEGORIES=		devel perl5
+DISTNAME=	Test-API-0.010
+PKGNAME=	p5-${DISTNAME}
+PKGREVISION=	9
+CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Test/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://search.cpan.org/dist/Test-API/
+HOMEPAGE=		https://metacpan.org/release/Test-API
 COMMENT=		Test a list of subroutines provided by a module
 LICENSE=		apache-2.0
 

@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.1 2015/05/08 11:27:44 wiz Exp $
+# $NetBSD: Makefile,v 1.5 2023/04/01 11:11:57 markd Exp $
 
 DISTNAME=	gillius
-PKGNAME=	tex-${DISTNAME}-2014
-TEXLIVE_REV=	32068
+PKGNAME=	tex-${DISTNAME}-2022
+TEXLIVE_REV=	64865
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/gillius
+HOMEPAGE=	https://ctan.org/pkg/gillius
 COMMENT=	Gillius fonts with LaTeX support
-LICENSE=	gnu-gpl-v2
+LICENSE=	gnu-gpl-v2 AND lppl-1.3c
 
 TEX_MAP_FILES+=	gillius.map
 

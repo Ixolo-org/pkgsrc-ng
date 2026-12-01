@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.19 2026/09/06 16:38:40 taca Exp $
+
+BLAKE2s (rex-powershell-0.1.105.gem) = b64971b27492a8e8b6c3d3eafaf2d791f5c19fa91f8d8525d89f27363cdd133d
+SHA512 (rex-powershell-0.1.105.gem) = 97ff763b6625474ed01226e1ce42ce0c028d7439bf68f0ab3f645cf335ba3cae6232493e3806f9b86604c82bc6503e095829358b43465a6a98745fb99e368341
+Size (rex-powershell-0.1.105.gem) = 26624 bytes

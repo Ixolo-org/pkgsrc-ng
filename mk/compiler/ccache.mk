@@ -1,4 +1,4 @@
-# $NetBSD: ccache.mk,v 1.35 2015/03/20 17:53:14 tnn Exp $
+# $NetBSD: ccache.mk,v 1.45 2026/01/18 21:08:07 wiz Exp $
 #
 # Copyright (c) 2004 The NetBSD Foundation, Inc.
 # All rights reserved.
@@ -14,13 +14,6 @@
 # 2. Redistributions in binary form must reproduce the above copyright
 #    notice, this list of conditions and the following disclaimer in the
 #    documentation and/or other materials provided with the distribution.
-# 3. All advertising materials mentioning features or use of this software
-#    must display the following acknowledgement:
-#        This product includes software developed by the NetBSD
-#        Foundation, Inc. and its contributors.
-# 4. Neither the name of The NetBSD Foundation nor the names of its
-#    contributors may be used to endorse or promote products derived
-#    from this software without specific prior written permission.
 #
 # THIS SOFTWARE IS PROVIDED BY THE NETBSD FOUNDATION, INC. AND CONTRIBUTORS
 # ``AS IS'' AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED
@@ -35,20 +28,33 @@
 # POSSIBILITY OF SUCH DAMAGE.
 #
 
-# === User-settable variables ===
+# User-settable variables:
 #
 # CCACHE_BASE
 #	The directory where ccache is installed. The build dependency on
-#	devel/ccache is only added when this is ${LOCALBASE}.
+#	devel/ccache is only added when this is ${TOOLBASE}.
 #
-#	Default: ${LOCALBASE}
+#	Default: ${TOOLBASE}
 #
 # CCACHE_DIR
 #	The directory where the cached compiler results are stored. By
 #	default, they are stored inside WRKDIR, so they are lost after
 #	a "make clean".
 #
-# === Package-settable variables ===
+# CCACHE_LOGFILE
+#       If set to a file path, ccache will write information on what it is
+#       doing to the specified file. This is useful for tracking down
+#       problems.
+#
+#
+# CCACHE_RECACHE
+#
+#       If set, instruct ccache to not use cached values, but to store
+#       the results.  This can be used temporarily to recover from
+#       cache corruption, or to verify that removing cache corruption
+#       as a possibility does not change the problem one is chasing.
+#
+# Package-settable variables:
 #
 # IGNORE_CCACHE
 #	Can be set to "yes" for packages that have problems with ccache.
@@ -56,16 +62,26 @@
 # Keywords: ccache
 #
 
+# We have two versions of ccache, a simpler version with fairly light
+# dependencies and a more featureful version with heavier dependencies
+# (C++17, cmake, ruby).  Some people will prefer one and some the
+# other.  We resolve this by using whichever one is installed, and
+# depending on ccache3 if neither is present, using ccache3's
+# dependencies for circular depenency logic.  Those who prefer
+# devel/ccache can simply install it.  (This approach has worked
+# without complaint since 2022Q4, so it's now the plan of record,
+# rather than an interim step.)
+
 .if !defined(COMPILER_CCACHE_MK)
 COMPILER_CCACHE_MK=	defined
 
 _VARGROUPS+=		ccache
-_USER_VARS.ccache=	CCACHE_BASE CCACHE_DIR
+_USER_VARS.ccache=	CCACHE_BASE CCACHE_DIR CCACHE_LOGFILE CCACHE_RECACHE
 _PKG_VARS.ccache=	IGNORE_CCACHE
 
 .include "../bsd.fast.prefs.mk"
 
-CCACHE_BASE?=	${LOCALBASE}
+CCACHE_BASE?=	${TOOLBASE}
 CCACHE_DIR?=	${WRKDIR}/.ccache-cache
 
 _USE_CCACHE=	yes
@@ -74,6 +90,7 @@ _USE_CCACHE=	yes
 # and thus cannot inversely depend on ccache.
 _CCACHE_CIRCULAR_DEPENDENCY_PACKAGES=	\
 	archivers/gzip			\
+	devel/ccache3			\
 	devel/ccache			\
 	devel/distcc			\
 	devel/libtool-base		\
@@ -86,7 +103,7 @@ _CCACHE_CIRCULAR_DEPENDENCY_PACKAGES=	\
 	sysutils/checkperms
 
 # break circular dependencies
-.if ${CCACHE_BASE} == ${LOCALBASE} &&	\
+.if ${CCACHE_BASE} == ${TOOLBASE} &&	\
 	!empty(_CCACHE_CIRCULAR_DEPENDENCY_PACKAGES:M${PKGPATH})
 _USE_CCACHE=	no
 MAKEFLAGS+=	_USE_CCACHE=${_USE_CCACHE}
@@ -131,15 +148,22 @@ PKG_CXX:=	${_CCACHE_CXX}
 PREPEND_PATH+=	${_CCACHE_DIR}/bin
 
 # Add the dependency on ccache.
-.  if ${CCACHE_BASE} == ${LOCALBASE}
-TOOL_DEPENDS+=	ccache-[0-9]*:../../devel/ccache
+.  if ${CCACHE_BASE} == ${TOOLBASE}
+TOOL_DEPENDS+=	ccache-[0-9]*:../../devel/ccache3
 .  endif
 
 # Override the compiler-specific hash with the version string for the
 # compiler.
 #
-PKGSRC_MAKE_ENV+=	CCACHE_COMPILERCHECK=echo\ ${CC_VERSION_STRING:Q}
+PKGSRC_MAKE_ENV+=	CCACHE_COMPILERCHECK=echo\ ${CC_VERSION:Q}
 PKGSRC_MAKE_ENV+=	CCACHE_DIR=${CCACHE_DIR:Q}
+PKGSRC_MAKE_ENV+=	CCACHE_PATH=${CCPATH:H}:${CXXPATH:H}:${CPPPATH:H}
+.ifdef CCACHE_LOGFILE
+PKGSRC_MAKE_ENV+=	CCACHE_LOGFILE=${CCACHE_LOGFILE:Q}
+.endif
+.ifdef CCACHE_RECACHE
+PKGSRC_MAKE_ENV+=	CCACHE_RECACHE=true
+.endif
 
 # Create symlinks for the compiler into ${WRKDIR}.
 .  for _var_ in ${_CCACHE_VARS}

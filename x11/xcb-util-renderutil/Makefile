@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.4 2014/06/13 07:41:15 wiz Exp $
+# $NetBSD: Makefile,v 1.6 2022/10/19 08:32:36 wiz Exp $
 
-DISTNAME=	xcb-util-renderutil-0.3.9
+DISTNAME=	xcb-util-renderutil-0.3.10
 CATEGORIES=	x11
-MASTER_SITES=	http://xcb.freedesktop.org/dist/
-EXTRACT_SUFX=	.tar.bz2
+MASTER_SITES=	https://xcb.freedesktop.org/dist/
+EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://xcb.freedesktop.org/
+HOMEPAGE=	https://xcb.freedesktop.org/
 COMMENT=	Convenience functions for the Render extension
 LICENSE=	mit
 

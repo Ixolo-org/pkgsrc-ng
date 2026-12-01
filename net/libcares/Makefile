@@ -1,22 +1,21 @@
-# $NetBSD: Makefile,v 1.19 2016/09/30 09:00:10 wiz Exp $
+# $NetBSD: Makefile,v 1.57 2026/07/09 12:46:45 adam Exp $
 
-DISTNAME=	c-ares-1.12.0
+DISTNAME=	c-ares-1.34.8
 PKGNAME=	${DISTNAME:S/c-/libc/1}
 CATEGORIES=	net
-MASTER_SITES=	http://c-ares.haxx.se/download/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=c-ares/}
+GITHUB_PROJECT=	c-ares
+GITHUB_RELEASE=	v${PKGVERSION_NOREV}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://c-ares.haxx.se/
+HOMEPAGE=	https://c-ares.org/
 COMMENT=	Asynchronous resolver library, c-ares
 LICENSE=	mit
 
-GNU_CONFIGURE=	yes
-USE_LIBTOOL=	yes
-USE_TOOLS+=	automake
+CMAKE_CONFIGURE_ARGS+=	-DCARES_STATIC=ON
 
+PKGCONFIG_OVERRIDE+=	libcares.pc.cmake
 PKGCONFIG_OVERRIDE+=	libcares.pc.in
 
-pre-configure:
-	cd ${WRKSRC} && automake
-
+.include "../../devel/cmake/build.mk"
 .include "../../mk/bsd.pkg.mk"

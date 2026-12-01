@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.2 2015/01/18 21:20:46 wiedi Exp $
+# $NetBSD: Makefile,v 1.4 2022/11/12 09:10:24 nikita Exp $
 
 DISTNAME=	flvstreamer-2.1c1
 WRKSRC=		${WRKDIR}/flvstreamer
 CATEGORIES=	multimedia
-MASTER_SITES=	http://download.savannah.gnu.org/releases/flvstreamer/source/
+MASTER_SITES=	https://download.savannah.gnu.org/releases/flvstreamer/source/
 
 MAINTAINER=	khorben@defora.org
-HOMEPAGE=	http://savannah.nongnu.org/projects/flvstreamer
+HOMEPAGE=	https://savannah.nongnu.org/projects/flvstreamer
 COMMENT=	Open source command-line RTMP client
 
 LICENSE=	gnu-gpl-v2

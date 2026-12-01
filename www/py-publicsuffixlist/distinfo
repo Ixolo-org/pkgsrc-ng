@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.29 2026/09/10 11:35:15 adam Exp $
+
+BLAKE2s (publicsuffixlist-1.0.2.20260910.tar.gz) = 1857d12d3dc84beb87ba20d574ef9986316191a2e96ab2becccdfca814f13bba
+SHA512 (publicsuffixlist-1.0.2.20260910.tar.gz) = aa5fa321ef570644a042785f219aa00094a3b2d60fe8de6f0b8ac5f09cba99eefac7108084a768cf4dc5b3583939ead38a1d73233f04dbcaae8560403929066c
+Size (publicsuffixlist-1.0.2.20260910.tar.gz) = 109110 bytes

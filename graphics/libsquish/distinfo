@@ -1,0 +1,9 @@
+$NetBSD: distinfo,v 1.2 2026/05/11 13:11:43 adam Exp $
+
+BLAKE2s (libsquish-1.15.1.4.tar.gz) = 926ac9e7ca1e2ff96e83e5ec8fd36c4aa155d7a07628fcfd0e0ecacc9acc98fb
+SHA512 (libsquish-1.15.1.4.tar.gz) = 670a0587d0d1bfd0343739e0d1f9cc0e58b2ed647ea41385687adc7bad3aa694542088cd88deed9b90976af7ae38250b26f562415cfe7c27898ee4f935ded9d1
+Size (libsquish-1.15.1.4.tar.gz) = 51346 bytes
+BLAKE2s (oblivioncth-OBCMake-v0.3.12.tar.gz) = 99ece931f883aafd9628161191d4545c85dbb93304e0a691ff651973da6a5bf6
+SHA512 (oblivioncth-OBCMake-v0.3.12.tar.gz) = c1a1804090174acbeaf7a0907653f4a5071edbb8b79055e5d586b1fa8108628c065f471f30ac60fe4df230d5340505164b376583f416f7ba9be6ce1bdfcb1b3e
+Size (oblivioncth-OBCMake-v0.3.12.tar.gz) = 57593 bytes
+SHA1 (patch-lib_CMakeLists.txt) = 04f981c405283608671c5e00cf3e45e54dc50d5c

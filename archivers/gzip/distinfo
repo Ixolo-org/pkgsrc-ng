@@ -1,10 +1,7 @@
-$NetBSD: distinfo,v 1.9 2015/11/03 00:56:21 agc Exp $
+$NetBSD: distinfo,v 1.14 2026/08/23 18:46:55 wiz Exp $
 
-SHA1 (gzip-1.6.tar) = 7d546c77fd49f1dc093c0fb23512bf926ce94a40
-RMD160 (gzip-1.6.tar) = 62a506b3305c0d112410574fbe8ace537b32ae10
-SHA512 (gzip-1.6.tar) = f1a076fae64213a71faf85ec3e26135a5742777a32e613e2df9efedd46033b95dc98fb5622cff242a9e79daaf175ec6bb084ef1e169c113c0210ad9a7bde1f59
-Size (gzip-1.6.tar) = 5048320 bytes
-SHA1 (patch-aa) = a08b277aa95df808d055f4daf95fd1462c300290
-SHA1 (patch-ab) = 738d6e5f9300c2718694cc4134b36637b323ea8a
-SHA1 (patch-lib_fflush.c) = 0cefe0da43d9d06afea104a42119c60b572def31
-SHA1 (patch-lib_fseeko.c) = b4b3bd14e237103e1e5b6f6268797e0705462474
+BLAKE2s (gzip-1.14.tar) = 85d37d51b9935221ed7121beec44ea6be4ec6b658e11e714c60fe634969514b5
+SHA512 (gzip-1.14.tar) = a2a18dd06695bfcdfc8a2c229f6a4880a1f1287f98bc381aefd07951f9e8d15ce7608b0e4acaa9748431e1fb12710f4ba8bb719c83fcd8d6e449607bb3c04d6d
+Size (gzip-1.14.tar) = 6594560 bytes
+SHA1 (patch-lib_utimens.h) = fba5ec8e9fcb87642247a68ee6a4568a00d4f413
+SHA1 (patch-unlzh.c) = f9c44260e71e60e439045219500c499cbfbc43b5

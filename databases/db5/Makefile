@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.17 2016/08/25 06:18:57 richard Exp $
+# $NetBSD: Makefile,v 1.23 2025/03/30 21:10:39 wiz Exp $
 #
 # NOTE:
 # When updating this package, a change in the minor (5.n -> 5.(n+1))
@@ -8,13 +8,12 @@
 
 DISTNAME=	db-5.3.28
 PKGNAME=	${DISTNAME:S/db/db5/}
-PKGREVISION=	1
+PKGREVISION=	2
 CATEGORIES=	databases
-MASTER_SITES=	http://download.oracle.com/berkeley-db/ \
-		http://download-uk.oracle.com/berkeley-db/
+MASTER_SITES=	https://download.oracle.com/berkeley-db/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.oracle.com/database/berkeley-db/db/index.html
+#HOMEPAGE=	https://www.oracle.com/database/berkeley-db/db/index.html
 COMMENT=	Berkeley DB version 5 from Oracle
 # NOTE: it is NOT a modified BSD in a common sense:
 LICENSE=	sleepycat-public
@@ -42,14 +41,6 @@ CHECK_PORTABILITY_SKIP=	test/xa/*/*.sh
 # threads.
 PTHREAD_OPTS+=		native
 .include "../../mk/pthread.buildlink3.mk"
-
-.include "../../mk/bsd.prefs.mk"
-
-PLIST_VARS+=	shlib
-
-.if ${OPSYS} != "MirBSD"
-PLIST.shlib=		yes
-.endif
 
 INSTALLATION_DIRS=	include/db5 lib share/doc/db5
 

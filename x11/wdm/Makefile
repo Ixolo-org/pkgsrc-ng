@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.63 2016/07/09 10:39:37 rillig Exp $
+# $NetBSD: Makefile,v 1.81 2026/09/02 19:05:33 wiz Exp $
 
 DISTNAME=		wdm-1.28
-PKGREVISION=		19
+PKGREVISION=		34
 CATEGORIES=		x11 windowmaker
-MASTER_SITES=		http://voins.program.ru/wdm/
+#MASTER_SITES=		http://voins.program.ru/wdm/
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://voins.program.ru/wdm/
+#HOMEPAGE=		http://voins.program.ru/wdm/
 COMMENT=		WINGs display manager
 LICENSE=		gnu-gpl-v2
 
@@ -14,8 +14,9 @@ USE_TOOLS+=		msgfmt pkg-config
 USE_PKGLOCALEDIR=	YES
 GNU_CONFIGURE=		YES
 
-LDFLAGS.DragonFly=	-lintl -lfontconfig
-LDFLAGS.SunOS+=		-lintl -lresolv
+LDFLAGS+=		-lintl
+LDFLAGS.DragonFly=	-lfontconfig
+LDFLAGS.SunOS+=		-lresolv
 
 CONFIGURE_ARGS+=	--with-wdmdir=${PKG_SYSCONFDIR}
 CONFIGURE_ARGS+=	--with-nlsdir=${PREFIX}/${PKGLOCALEDIR}/locale
@@ -60,6 +61,7 @@ INSTALLATION_DIRS+=	share/pixmaps/wdm share/examples/wdm
 
 .include "../../mk/jpeg.buildlink3.mk"
 .include "../../graphics/giflib/buildlink3.mk"
+.include "../../devel/gettext-lib/buildlink3.mk"
 .include "../../graphics/png/buildlink3.mk"
 .include "../../graphics/tiff/buildlink3.mk"
 .include "../../wm/windowmaker/buildlink3.mk"

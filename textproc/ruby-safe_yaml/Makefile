@@ -1,14 +1,16 @@
-# $NetBSD: Makefile,v 1.3 2015/03/13 16:19:35 taca Exp $
+# $NetBSD: Makefile,v 1.7 2026/02/06 08:42:52 wiz Exp $
 
-DISTNAME=	safe_yaml-1.0.4
+DISTNAME=	safe_yaml-1.0.5
 CATEGORIES=	textproc
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://dtao.github.com/safe_yaml/
+HOMEPAGE=	https://github.com/dtao/safe_yaml/
 COMMENT=	Parse YAML safely
 LICENSE=	mit
 
-CONFLICTS+=	ruby-[1-9][0-9]-safe_yaml-* ruby-[1-9][0-9][0-9]-safe_yaml-*
+RUBYGEM_OPTIONS+=	--format-executable
+
+USE_LANGUAGES=	# none
 
 .include "../../lang/ruby/gem.mk"
 .include "../../mk/bsd.pkg.mk"

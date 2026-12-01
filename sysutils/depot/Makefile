@@ -1,9 +1,8 @@
-# $NetBSD: Makefile,v 1.23 2012/10/23 19:50:58 asau Exp $
-#
+# $NetBSD: Makefile,v 1.25 2021/04/21 08:53:30 wiz Exp $
 
 DISTNAME=	depot-5.14
 CATEGORIES=	sysutils
-MASTER_SITES=	ftp://ftp.andrew.cmu.edu/pub/depot/alpha/
+MASTER_SITES=	# ftp://ftp.andrew.cmu.edu/pub/depot/alpha/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 # "Most of the content here is being removed and archived."
@@ -20,7 +19,7 @@ MAKE_ENV+=	CC=${CC:Q}
 
 INSTALLATION_DIRS=	bin ${PKGMANDIR}/man1 ${PKGMANDIR}/man5
 
-INSTALL_DIRS=	src/cmd man/man1 man/man5
+INSTALL_DIRS=		src/cmd man/man1 man/man5
 INSTALL_MAKE_FLAGS+=	BINDIR=${DESTDIR}${PREFIX}/bin
 INSTALL_MAKE_FLAGS+=	MANDIR=${DESTDIR}${PREFIX}/${PKGMANDIR}
 

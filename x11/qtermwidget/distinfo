@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.17 2026/04/28 08:04:06 pin Exp $
+
+BLAKE2s (qtermwidget-2.4.0.tar.xz) = efe2b4b078ce655f520654ab78f78fa3bdfed7cf6acb5990c0f427467aa72c0f
+SHA512 (qtermwidget-2.4.0.tar.xz) = bfb4a4b670e9b6ec70656f5ff860bae99dc1e02014a179518b044df32fc6e9d7fbba524d18e257a1bc37531533a34edc457e1f38a116cce7ba385178a5b38c2a
+Size (qtermwidget-2.4.0.tar.xz) = 202592 bytes

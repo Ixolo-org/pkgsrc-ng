@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.10 2026/06/26 13:43:59 adam Exp $
+
+BLAKE2s (aioresponses-0.7.9.tar.gz) = 3dd706e01bdb6c87fb0a5675ef37a65cb0b8683ef90d6ba764c00ea506c1b3d9
+SHA512 (aioresponses-0.7.9.tar.gz) = c4413b858d942bc2cfe68d1097caf4a84d419a5ed9be0b9fbe4f93cac636447ebfc9588c3ee7c5683d87b092a632d132df82939c9bb724ccfeb7e9f65e4b44fa
+Size (aioresponses-0.7.9.tar.gz) = 34072 bytes

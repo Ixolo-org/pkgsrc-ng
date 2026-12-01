@@ -1,38 +1,52 @@
-# $NetBSD: Makefile,v 1.19 2016/09/05 08:43:10 fhajny Exp $
+# $NetBSD: Makefile,v 1.72 2026/01/07 08:46:12 wiz Exp $
 
-DISTNAME=	mongo-c-driver-1.4.0
-PKGREVISION=	1
+DISTNAME=	mongo-c-driver-1.26.0
+PKGREVISION=	6
 CATEGORIES=	databases
 MASTER_SITES=	${MASTER_SITE_GITHUB:=mongodb/}
+GITHUB_TAG=	${PKGVERSION_NOREV}
 
-MAINTAINER=	filip@joyent.com
-HOMEPAGE=	http://github.com/mongodb/mongo-c-driver/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://github.com/mongodb/mongo-c-driver
 COMMENT=	MongoDB client library written in C
 LICENSE=	apache-2.0
-
-GITHUB_RELEASE=	${PKGVERSION_NOREV}
 
 # Requires shm_open()
 NOT_FOR_PLATFORM+=	OpenBSD-*-*
 
-.include "options.mk"
+USE_LANGUAGES=	c c++
+USE_TOOLS+=	pkg-config
+TEST_TARGET=	check
 
-GNU_CONFIGURE=	yes
-USE_LIBTOOL=	yes
-USE_TOOLS+=	gmake pkg-config
+# u_int for sys/sysctl.h
+CFLAGS.NetBSD+=	-D_NETBSD_SOURCE
 
-CHECK_PORTABILITY_SKIP+=	src/libbson/configure
-CONFIGURE_ARGS+=		--with-libbson=system
+# Set version here, so Python and Git are not needed.
+CMAKE_CONFIGURE_ARGS+=	-DBUILD_VERSION=${PKGVERSION_NOREV}
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_ICU=ON
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_SNAPPY=ON
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_UNINSTALL=OFF
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_ZLIB=SYSTEM
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_ZSTD=ON
+CMAKE_CONFIGURE_ARGS+=	-DENABLE_SHM_COUNTERS=OFF # ON is only supported on Linux or ARM Darwin
+CMAKE_CONFIGURE_ARGS+=	-DMONGO_USE_CCACHE=OFF
 
-PKGCONFIG_OVERRIDE+=	src/libmongoc-1.0.pc.in
-PKGCONFIG_OVERRIDE+=	src/libmongoc-ssl-1.0.pc.in
+PKGCONFIG_OVERRIDE+=	src/libbson/src/libbson-1.0.pc.in
+PKGCONFIG_OVERRIDE+=	src/libbson/src/libbson-static-1.0.pc.in
+PKGCONFIG_OVERRIDE+=	src/libmongoc/src/libmongoc-1.0.pc.in
+PKGCONFIG_OVERRIDE+=	src/libmongoc/src/libmongoc-ssl-1.0.pc.in
+PKGCONFIG_OVERRIDE+=	src/libmongoc/src/libmongoc-static-1.0.pc.in
 
 INSTALLATION_DIRS+=	${PKGMANDIR}/man3
 
-post-install:
-	${INSTALL_MAN} ${WRKSRC}/doc/man/mongoc*.3 \
-		${DESTDIR}${PREFIX}/${PKGMANDIR}/man3
+LDFLAGS.SunOS+=			-lsocket
+BUILDLINK_TRANSFORM.SunOS+=	rm:-Wl,--version-script=${WRKSRC}/src/libmongoc/../../build/cmake/libmongoc-hidden-symbols.map
 
-BUILDLINK_API_DEPENDS.libbson+=	libbson>=1.4.0
-.include "../../devel/libbson/buildlink3.mk"
+.include "options.mk"
+
+.include "../../archivers/zstd/buildlink3.mk"
+.include "../../devel/cmake/build.mk"
+.include "../../devel/snappy/buildlink3.mk"
+.include "../../devel/zlib/buildlink3.mk"
+.include "../../textproc/icu/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

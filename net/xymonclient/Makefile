@@ -1,15 +1,14 @@
-# $NetBSD: Makefile,v 1.19 2016/02/16 05:58:57 spz Exp $
-#
+# $NetBSD: Makefile,v 1.30 2026/07/28 21:23:16 wiz Exp $
 
-DISTNAME=		xymon-4.3.25
-PKGNAME=		xymonclient-4.3.25
+DISTNAME=		xymon-4.3.30
+PKGNAME=		${DISTNAME:S/xymon/xymonclient/}
+PKGREVISION=		2
 CATEGORIES=		net
 MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=xymon/}
 
 MAINTAINER=		spz@NetBSD.org
-HOMEPAGE=		http://xymon.sourceforge.net/
+HOMEPAGE=		https://xymon.sourceforge.io/
 COMMENT=		Network services monitor a la Big Brother
-
 LICENSE=		gnu-gpl-v2
 
 MAKE_JOBS_SAFE=		NO
@@ -39,6 +38,7 @@ PKG_USERS_VARS+=	XYMONUSER
 # startup and config
 
 RCD_SCRIPTS+=		xymonclient
+SMF_INSTANCES+=		xymonclient
 PKG_SYSCONFDIR.xymon=	${PREFIX}/etc/xymon
 EXAMPLEDIR=		${PREFIX}/share/examples/xymon
 
@@ -123,6 +123,9 @@ MAKE_ENV+=		INSTALLROOT=${DESTDIR}
 MAKE_ENV+=		PKGBUILD=y
 MAKE_ENV+=		${TOOLS_ENV}
 
+#MAKE_FLAGS+=		CFLAGS=${CFLAGS:Q}
+#MAKE_FLAGS+=		LDFLAGS=${LDFLAGS:Q}
+
 PLIST_VARS+=		meminfo
 .if ${OPSYS} == "NetBSD" || ${OPSYS} == "OpenBSD" || ${OPSYS} == "FreeBSD"
 PLIST.meminfo=		yes
@@ -136,4 +139,7 @@ post-patch:
 	      ${WRKSRC}/client/xymonclient-freebsd.sh > \
 	      ${WRKSRC}/client/xymonclient-dragonfly.sh
 
+.if ${OPSYS} == "Linux"
+.include "../../devel/libtirpc/buildlink3.mk"
+.endif
 .include "../../mk/bsd.pkg.mk"

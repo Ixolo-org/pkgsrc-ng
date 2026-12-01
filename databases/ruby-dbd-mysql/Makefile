@@ -1,6 +1,7 @@
-# $NetBSD: Makefile,v 1.5 2015/09/25 05:47:35 taca Exp $
+# $NetBSD: Makefile,v 1.7 2024/02/27 14:38:03 taca Exp $
 
 DISTNAME=	dbd-mysql-0.4.4
+PKGREVISION=	2
 CATEGORIES=	databases ruby
 
 MAINTAINER=	taca@NetBSD.org

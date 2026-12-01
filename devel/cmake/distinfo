@@ -1,17 +1,25 @@
-$NetBSD: distinfo,v 1.91 2016/09/12 17:22:45 adam Exp $
+$NetBSD: distinfo,v 1.270 2026/08/26 06:12:05 adam Exp $
 
-SHA1 (cmake-3.6.2.tar.gz) = 22c4c222d98146bec986ba4406c0c3e2d764fa37
-RMD160 (cmake-3.6.2.tar.gz) = 2b9a04eec4964302ddb0e3b48060407cbdab8455
-SHA512 (cmake-3.6.2.tar.gz) = 50b217d3205cc65c2b55ece4ba050b1aa80dfa8a7e22ee0ec16c741cd99a639847d197a2e8448d7710c2a6ea7ba7bbcd6e3f12810f65dcc74bd27bcdb02f844a
-Size (cmake-3.6.2.tar.gz) = 6920069 bytes
-SHA1 (patch-CMakeLists.txt) = a0b03f2fad5ea174095c4fe52cea67d94cf46e2d
+BLAKE2s (cmake-4.4.3.tar.gz) = f45c44d5b73cefeb0bb367ddd24e6c6de47eff492f07b81cf961beedb55bad56
+SHA512 (cmake-4.4.3.tar.gz) = fd7ef7ca33f539ed896a783c14f7698df6acedbd43398bdb6ddb05f0777605b32965515aa935784a63688be4ede72acb3be8d4cdc12e360f9d68c25a902f2d48
+Size (cmake-4.4.3.tar.gz) = 13288228 bytes
+SHA1 (patch-Auxiliary_CMakeLists.txt) = 98a11bd91a09b344ccef2a7c6e883731ab345778
+SHA1 (patch-Modules_Compiler_GNU.cmake) = 745b3a5cd44b4a6eb2dc9452f78f9de3976f37b1
+SHA1 (patch-Modules_FindCurses.cmake) = 98cac805a6abafcfb8b61e441b50a1d6aec27ad0
+SHA1 (patch-Modules_FindGTK2.cmake) = 51b7520d35fdec2a7bfcf494fe35ce0e3863e4ee
+SHA1 (patch-Modules_FindPythonInterp.cmake) = d1b39bdcd654f2a4fc63463cd20de656cce3cf8f
+SHA1 (patch-Modules_FindPythonLibs.cmake) = b5cedc6a2354beaf08e06d416c150154a7dc1f05
+SHA1 (patch-Modules_FindPython_Support.cmake) = ba030d0ae88448b3ca024e5ea7ae24f6aebab683
 SHA1 (patch-Modules_FindX11.cmake) = 124a2d51155cb4455e8b829dc74598cbd50a4e1c
-SHA1 (patch-Modules_Platform_SCO__SV.cmake) = 3ed230b3a06ea693812db8f57bc73aebec12b99f
-SHA1 (patch-Source_CursesDialog_ccmake.cxx) = e1b6feca837013c715b4268f2ccb134f956f3193
-SHA1 (patch-Source_cmELF.cxx) = f75ddc1b1b3e83169d9a99094bcb6042fabb4da3
-SHA1 (patch-Source_kwsys_SystemInformation.cxx) = 90d171db18f6d0a8aa6c4c57e0f7d3ba02675e29
-SHA1 (patch-Source_kwsys_SystemTools.cxx) = 634348b9bc8ccf8c72f23837baa6ba0bcacf5961
+SHA1 (patch-Modules_FortranCInterface_CMakeLists.txt) = f5477f5c94ebab82caea6db702b449032ba3dc75
+SHA1 (patch-Modules_Platform_Darwin.cmake) = 7629f034111ff64b144ff41316299d5edcfe081a
+SHA1 (patch-Modules_Platform_UnixPaths.cmake) = ca65ab3824718709c2f69a2de42b6edbb24d7828
+SHA1 (patch-Source_CMakeInstallDestinations.cmake) = 04578ff9845d1b6f2284b4371ec4cf88f8dd2460
+SHA1 (patch-Source_Checks_Curses_CMakeLists.txt) = 414a83100624c46974b29e3cb1ece27efc9e71c4
+SHA1 (patch-Source_Checks_Curses_CheckCurses.c) = 530ee1300595e64c97630d27792cc2dca3b9049a
+SHA1 (patch-Source_Checks_cm__cxx17__check.cpp) = d5e2708df6fcda078b1b5ea59264c663d2633ced
+SHA1 (patch-Source_Modules_CMakeBuildUtilities.cmake) = e4f2ad39f0899074c2b66d97ef12d03c48e82950
+SHA1 (patch-Source_QtDialog_CMakeLists.txt) = 9c70da287a97cf291bce52ff632256ae6221804f
+SHA1 (patch-Tests_CMakeLists.txt) = 555e0be38ef92530c7315a87db65dd3004d7744c
 SHA1 (patch-Utilities_KWIML_CMakeLists.txt) = e4bdf9fc58757e87bf7e3e3e195839eededbc796
-SHA1 (patch-aa) = bab24334e025b7c1bf7caa2e69d6a439cc421ea9
-SHA1 (patch-ab) = d1b39bdcd654f2a4fc63463cd20de656cce3cf8f
-SHA1 (patch-ac) = b5cedc6a2354beaf08e06d416c150154a7dc1f05
+SHA1 (patch-bootstrap) = 2cc542006955aea5573942c9f443b044281fb514

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.12 2025/08/14 10:14:27 wiz Exp $
+
+BLAKE2s (Net-Curl-0.58.tar.gz) = f3ec1a72ede6b84849596e5ec0d6e509995d2428b4570bef42d5ccfb90645ba4
+SHA512 (Net-Curl-0.58.tar.gz) = e9ffcc46fdcc221865dc28f10dd9e7a4b9df2f5bfa5c08327d44cb6979b2f90790301319bc2f67f30750e55de06432a70362daabea707c0c865c7787c86c8f6c
+Size (Net-Curl-0.58.tar.gz) = 110108 bytes

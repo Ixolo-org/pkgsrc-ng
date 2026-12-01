@@ -1,13 +1,15 @@
-# $NetBSD: Makefile,v 1.16 2016/09/15 17:08:14 joerg Exp $
+# $NetBSD: Makefile,v 1.29 2026/01/22 15:28:28 jperkin Exp $
 
-PKGNAME=		cwrappers-20160908
+PKGNAME=		cwrappers-20220403
 CATEGORIES=		pkgtools sysutils
 
-MAINTAINER=		joerg@NetBSD.org
-HOMEPAGE=		http://www.NetBSD.org/
+MAINTAINER=		pkgsrc-users@NetBSD.org
+HOMEPAGE=		https://www.NetBSD.org/
 COMMENT=		pkgsrc compiler wrappers
 LICENSE=		modified-bsd
 
+BOOTSTRAP_PKG=		yes
+GNU_CONFIGURE=		yes
 USE_BSD_MAKEFILE=	yes
 USE_FEATURES=		nbcompat
 
@@ -15,7 +17,9 @@ INSTALLATION_DIRS=	libexec/cwrappers
 
 .include "../../mk/bsd.prefs.mk"
 
-CHECK_PERMS=		no
+CHECK_PERMS_SKIP=	*	# avoid dependency cycles with sysutils/checkperms
+CHECK_PORTABILITY_SKIP=	*	# avoid dependency cycles with pkgtools/check-portability
+PKGSRC_LOCKTYPE=	none	# avoid dependency cycles with pkgtool/shlock
 
 .if ${OPSYS} != "NetBSD" || !empty(MACHINE_PLATFORM:MNetBSD-[0-5].*)
 MAKE_ENV+=	NEED_MI_VECTOR_HASH=1

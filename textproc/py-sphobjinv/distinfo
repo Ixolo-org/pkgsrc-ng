@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.8 2026/04/01 12:39:35 adam Exp $
+
+BLAKE2s (sphobjinv-2.4.tar.gz) = f91f6a413dd3febcf513bd82ed8eca5de4adc3fe37eef8c67475d1921bc55ca0
+SHA512 (sphobjinv-2.4.tar.gz) = bf08001a61bb9924d4dd9803cbc56d6d6d122f4d4598b808fc51befd1ad2ea7bf85b24aef9464b8828be420e10c87fdd96da58c2d1f5f280cc9e4f8e65416d0a
+Size (sphobjinv-2.4.tar.gz) = 249997 bytes

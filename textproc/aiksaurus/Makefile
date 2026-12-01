@@ -1,19 +1,24 @@
-# $NetBSD: Makefile,v 1.19 2016/08/03 10:23:27 adam Exp $
-#
+# $NetBSD: Makefile,v 1.52 2026/09/02 19:04:41 wiz Exp $
 
 DISTNAME=	aiksaurus-1.2.1
-PKGREVISION=	2
+PKGREVISION=	27
 CATEGORIES=	textproc
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=aiksaurus/}
 
-MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://aiksaurus.sourceforge.net/
+MAINTAINER=	gutteridge@NetBSD.org
+HOMEPAGE=	https://aiksaurus.sourceforge.net/
 COMMENT=	English-language thesaurus
+LICENSE=	gnu-gpl-v2
 
-USE_LIBTOOL=	YES
-USE_LANGUAGES=	c c++
-GNU_CONFIGURE=	YES
+USE_LIBTOOL=		YES
+USE_TOOLS+=		pkg-config
+USE_LANGUAGES=		c c++
+GNU_CONFIGURE=		YES
 PKGCONFIG_OVERRIDE=	base/aiksaurus-1.0.pc.in
+
+# Fails with C++17 default in GCC 13.
+# "error: ISO C++17 does not allow dynamic exception specifications"
+FORCE_CXX_STD=	c++03
 
 .include "options.mk"
 

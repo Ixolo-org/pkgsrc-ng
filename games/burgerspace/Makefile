@@ -1,11 +1,12 @@
-# $NetBSD: Makefile,v 1.2 2016/07/28 23:42:53 kamil Exp $
+# $NetBSD: Makefile,v 1.13 2026/09/02 19:02:06 wiz Exp $
 
-DISTNAME=	burgerspace-1.9.2
+DISTNAME=	burgerspace-1.10.0
+PKGREVISION=	2
 CATEGORIES=	games
-MASTER_SITES=	http://perso.b2b2c.ca/~sarrazip/dev/
+MASTER_SITES=	http://gvlsywt.cluster051.hosting.ovh.net/dev/
 
-MAINTAINER=	pkgsrc-users@NetBSD.rog
-HOMEPAGE=	http://perso.b2b2c.ca/~sarrazip/dev/burgerspace.html
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	http://gvlsywt.cluster051.hosting.ovh.net/dev/burgerspace.html
 COMMENT=	Hamburger-smashing video game
 LICENSE=	gnu-gpl-v2
 
@@ -15,4 +16,5 @@ USE_LANGUAGES=	c c++
 USE_TOOLS+=	pkg-config
 
 .include "../../devel/flatzebra/buildlink3.mk"
+.include "../../sysutils/desktop-file-utils/desktopdb.mk"
 .include "../../mk/bsd.pkg.mk"

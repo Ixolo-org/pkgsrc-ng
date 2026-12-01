@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.1 2016/07/17 21:59:29 wiz Exp $
+# $NetBSD: Makefile,v 1.5 2026/02/17 11:07:58 markd Exp $
 
 DISTNAME=	context-animation
-PKGNAME=	tex-${DISTNAME}-2015
-TEXLIVE_REV=	36188
+PKGNAME=	tex-${DISTNAME}-2025
+TEXLIVE_REV=	75386
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/context-animation
+HOMEPAGE=	https://ctan.org/pkg/context-animation
 COMMENT=	Generate fieldstack based animation with ConTeXt
 LICENSE=	gnu-gpl-v3
 

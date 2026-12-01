@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.14 2016/07/24 06:17:08 wen Exp $
+$NetBSD: distinfo,v 1.19 2024/08/11 06:17:34 wiz Exp $
 
-SHA1 (Regexp-Common-2016060801.tar.gz) = e326a5a3ee2069b04837ba6928a9d7ebe2052346
-RMD160 (Regexp-Common-2016060801.tar.gz) = 06bf4b8126db69b25be9b2ef1a3be88bb6211b4c
-SHA512 (Regexp-Common-2016060801.tar.gz) = 2c1ab9c6efd412d9b071ef80ccfb11fb5de5e4d9d8973efd5f34ad50bf046766ec9fa2851c151a05a3418d07e3ae35e80bb023e41346cb7362c9aee462eb047a
-Size (Regexp-Common-2016060801.tar.gz) = 237712 bytes
+BLAKE2s (Regexp-Common-2024080801.tar.gz) = aed1ffc3ccb448a0119adb443a8e1c43efdbd9f754f928b7a44ce5005310155c
+SHA512 (Regexp-Common-2024080801.tar.gz) = dc1b9cc23e5e1ea8fc26e892098a3fe8fe9d25736cce5728364192eb26c8aba2a445c563037e037315d638b48e272e909654b9e27196a0d880e4ce6573937a56
+Size (Regexp-Common-2024080801.tar.gz) = 238498 bytes

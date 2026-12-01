@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.9 2025/04/12 19:47:14 adam Exp $
+
+BLAKE2s (pystache-0.6.8.tar.gz) = 190cafcdc432d152adf8dbe7e3f592130d34c2aef93720b0d8f0abea121f08ae
+SHA512 (pystache-0.6.8.tar.gz) = ca8bbd389724243f81b19b4cf0fc654f292a9d0cba00d7b3cc5d1266f29d93a94db4063dbe87088a34e933ec272bdabfe477596fdae408570d65beda4c4fe3ae
+Size (pystache-0.6.8.tar.gz) = 101892 bytes

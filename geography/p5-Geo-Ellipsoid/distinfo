@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.3 2016/09/08 01:11:28 wen Exp $
+$NetBSD: distinfo,v 1.7 2021/10/26 10:45:13 nia Exp $
 
-SHA1 (Geo-Ellipsoid-1.13.tar.gz) = f2c9c3f1964ca300951ae04cb8b1eaaad97fcb3c
-RMD160 (Geo-Ellipsoid-1.13.tar.gz) = a2c0b7b1550235280d0e2cd714697926eb3e2867
-SHA512 (Geo-Ellipsoid-1.13.tar.gz) = cd9e673cb8d18859cddf33ef15da1010d702b1a160b061e3487827b0aaa6bdfb60ca3385cb21755f71d247e34b382386152f10a52b191cd469cf83ad92ddefa4
-Size (Geo-Ellipsoid-1.13.tar.gz) = 80040 bytes
+BLAKE2s (Geo-Ellipsoid-1.15.tar.gz) = afd54d859f5e119325b0bfff14030b09d81a895b9b35b25543fa5982257411bf
+SHA512 (Geo-Ellipsoid-1.15.tar.gz) = cfc8939e8c61025292c137dc5d6caa7177a3ee4a73ccd758bac2f4ae6e5cd56318e7e00522514255371371cf2bfdea17706d158c236f87af98eb2d086fca6720
+Size (Geo-Ellipsoid-1.15.tar.gz) = 104015 bytes

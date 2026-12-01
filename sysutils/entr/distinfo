@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2016/06/05 13:50:21 mef Exp $
+$NetBSD: distinfo,v 1.28 2026/06/09 17:55:14 wiz Exp $
 
-SHA1 (entr-3.5.tar.gz) = 090bdba2fb28e43ee6d675227f472850d2cf4b32
-RMD160 (entr-3.5.tar.gz) = 8a77db01bca0a586f580d73e58825158f58013ed
-SHA512 (entr-3.5.tar.gz) = dea5a201dd945fb25daf80030f8fae424dce2f51e6ce294bd1e609ff152547ea4bf4a555ad1b15f3b4fbca2e17ff34b2276b226790834f14a6f567bfb0cb4508
-Size (entr-3.5.tar.gz) = 22222 bytes
+BLAKE2s (entr-5.8.tar.gz) = 363ee6e9551406f81ae7d535754939bc033b8a31f519cf1d9e0453c95e609fc4
+SHA512 (entr-5.8.tar.gz) = ceae34406930cffc931d139857cde17757fe1fc5727d9b0d278d9615f93cb007c238378ed4f852db40a62e1031e5c8f7f6569de75a50f11b518c1eefdccafbe8
+Size (entr-5.8.tar.gz) = 24859 bytes

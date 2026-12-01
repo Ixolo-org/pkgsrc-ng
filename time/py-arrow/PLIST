@@ -1,19 +1,23 @@
-@comment $NetBSD: PLIST,v 1.1 2014/06/14 14:12:57 rodent Exp $
-${PYSITELIB}/${EGG_INFODIR}/PKG-INFO
-${PYSITELIB}/${EGG_INFODIR}/SOURCES.txt
-${PYSITELIB}/${EGG_INFODIR}/dependency_links.txt
-${PYSITELIB}/${EGG_INFODIR}/not-zip-safe
-${PYSITELIB}/${EGG_INFODIR}/requires.txt
-${PYSITELIB}/${EGG_INFODIR}/top_level.txt
+@comment $NetBSD: PLIST,v 1.7 2025/02/23 20:16:03 wiz Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
 ${PYSITELIB}/arrow/__init__.py
 ${PYSITELIB}/arrow/__init__.pyc
 ${PYSITELIB}/arrow/__init__.pyo
+${PYSITELIB}/arrow/_version.py
+${PYSITELIB}/arrow/_version.pyc
+${PYSITELIB}/arrow/_version.pyo
 ${PYSITELIB}/arrow/api.py
 ${PYSITELIB}/arrow/api.pyc
 ${PYSITELIB}/arrow/api.pyo
 ${PYSITELIB}/arrow/arrow.py
 ${PYSITELIB}/arrow/arrow.pyc
 ${PYSITELIB}/arrow/arrow.pyo
+${PYSITELIB}/arrow/constants.py
+${PYSITELIB}/arrow/constants.pyc
+${PYSITELIB}/arrow/constants.pyo
 ${PYSITELIB}/arrow/factory.py
 ${PYSITELIB}/arrow/factory.pyc
 ${PYSITELIB}/arrow/factory.pyo
@@ -26,6 +30,7 @@ ${PYSITELIB}/arrow/locales.pyo
 ${PYSITELIB}/arrow/parser.py
 ${PYSITELIB}/arrow/parser.pyc
 ${PYSITELIB}/arrow/parser.pyo
+${PYSITELIB}/arrow/py.typed
 ${PYSITELIB}/arrow/util.py
 ${PYSITELIB}/arrow/util.pyc
 ${PYSITELIB}/arrow/util.pyo

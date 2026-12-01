@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2016/08/21 21:17:57 markd Exp $
+$NetBSD: distinfo,v 1.18 2024/06/07 23:55:42 markd Exp $
 
-SHA1 (kdeclarative-5.25.0.tar.xz) = 7b38c8583a7cea78bb126dd90fca102d6b0645c2
-RMD160 (kdeclarative-5.25.0.tar.xz) = 69ec2d113b8fe1dee208dc01222f5f32ebcb1457
-SHA512 (kdeclarative-5.25.0.tar.xz) = f3cf3c17a144496cddf63840a39cd0f6f40e8e6a11c5b817e1806a7f6c5225897cd2ef75b2078f0e3d38a19e0965b567f3b72d0381b7eaddab886c325d6648ad
-Size (kdeclarative-5.25.0.tar.xz) = 167732 bytes
+BLAKE2s (kdeclarative-5.116.0.tar.xz) = eaf50aadeb81f34ff9ba7a25df23ae454f3c5f6e07195fbd1b02402e01436811
+SHA512 (kdeclarative-5.116.0.tar.xz) = 6118cfc64c5a600cead31deaab79e7e60fef9c24ce5d4b163b581e1bae617979069e1a00cfc610a1e4b3fb80c9ff77fa5b34dace836d1d5326dfc31a2482d4bc
+Size (kdeclarative-5.116.0.tar.xz) = 2492824 bytes

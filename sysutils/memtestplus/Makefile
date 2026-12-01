@@ -1,29 +1,27 @@
-# $NetBSD: Makefile,v 1.20 2015/03/21 02:18:39 tnn Exp $
+# $NetBSD: Makefile,v 1.30 2020/01/26 17:32:10 rillig Exp $
 #
 
 # Note -- version number also in the do-install rule
-MAJVER=5
-MINVER=01
+MAJVER=	5
+MINVER=	01
 
 DISTNAME=		memtest86+-${MAJVER}.${MINVER}
 PKGNAME=		memtestplus-${MAJVER}.${MINVER}
-PKGREVISION=		1
+PKGREVISION=		6
 CATEGORIES=		sysutils
 MASTER_SITES=		http://www.memtest.org/download/${MAJVER}.${MINVER}/
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.memtest.org/
+HOMEPAGE=		https://www.memtest.org/
 COMMENT=		Thorough, stand alone memory test for x86 arch
 LICENSE=		gnu-gpl-v2
 
 ONLY_FOR_PLATFORM=	NetBSD-*-i386 Linux-*-i386 NetBSD-*-x86_64 Linux-*-x86_64
 
+FORTIFY_SUPPORTED=	no
+SSP_SUPPORTED=		no
+
 .include "../../mk/bsd.prefs.mk"
-.if !empty(MACHINE_PLATFORM:MNetBSD-5.*)
-GCC_REQD+=		4.6
-.else
-GCC_REQD+=		4.5
-.endif
 
 USE_TOOLS+=		gmake
 SUBST_CLASSES+=		delcr
@@ -36,13 +34,12 @@ SUBST_SED.delcr=	-e 's/.$$//g'
 
 .include "../../mk/compiler.mk"
 
-.if !empty(CC_VERSION:Mgcc-3.*)
-BUILDLINK_TRANSFORM+=	rm:-fno-stack-protector
+.if !empty(PKGSRC_COMPILER:Mclang)
+BROKEN+=	"Does not produce a working binary with clang."
 .endif
 
-.if !empty(PKGSRC_COMPILER:Mclang)
-BROKEN+=	${PKGNAME} does not produce a working binary with clang
-.endif
+pre-configure:
+	${CP} ${FILESDIR}/io.h ${WRKSRC}
 
 do-install:
 	${INSTALL_DATA_DIR} ${DESTDIR}${PREFIX}/mdec

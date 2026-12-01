@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.8 2016/06/08 19:25:08 wiz Exp $
+# $NetBSD: Makefile,v 1.19 2026/07/16 19:06:06 wiz Exp $
 #
 
 DISTNAME=	JavaScript-Value-Escape-0.07
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	1
+PKGREVISION=	11
 CATEGORIES=	textproc perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=JavaScript/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/JavaScript-Value-Escape/
+HOMEPAGE=	https://metacpan.org/release/JavaScript-Value-Escape
 COMMENT=	Avoid XSS with JavaScript value interpolation
 LICENSE=	${PERL5_LICENSE}
 

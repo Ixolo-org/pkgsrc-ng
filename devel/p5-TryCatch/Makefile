@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.18 2016/06/08 19:23:44 wiz Exp $
+# $NetBSD: Makefile,v 1.32 2026/07/16 19:03:42 wiz Exp $
 
 DISTNAME=	TryCatch-1.003002
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	3
+PKGREVISION=	13
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/A/AS/ASH/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/TryCatch/
+HOMEPAGE=	https://metacpan.org/release/TryCatch
 COMMENT=	First class try catch semantics for Perl, without source filters
 LICENSE=	${PERL5_LICENSE}
 
@@ -22,11 +22,13 @@ DEPENDS+=	p5-Scope-Upper>=0.06:../../devel/p5-Scope-Upper
 DEPENDS+=	p5-Sub-Exporter>=0.979:../../devel/p5-Sub-Exporter
 DEPENDS+=	p5-Variable-Magic>=0.28:../../devel/p5-Variable-Magic
 
-BUILD_DEPENDS+=	p5-ExtUtils-Depends>=0.302:../../devel/p5-ExtUtils-Depends
-#BUILD_DEPENDS+=	{perl>=5.10.1,p5-Test-Simple>=0.88}:../../devel/p5-Test-Simple
+TOOL_DEPENDS+=		p5-ExtUtils-Depends>=0.302:../../devel/p5-ExtUtils-Depends
+#TOOL_DEPENDS+=	{perl>=5.10.1,p5-Test-Simple>=0.88}:../../devel/p5-Test-Simple
 
 PERL5_PACKLIST=		auto/TryCatch/.packlist
 PERL5_MODULE_TYPE=	Module::Install::Bundled
+
+MAKE_ENV+=	PERL_USE_UNSAFE_INC=1
 
 .include "../../devel/p5-B-Hooks-OP-Check/buildlink3.mk"
 .include "../../devel/p5-B-Hooks-OP-PPAddr/buildlink3.mk"

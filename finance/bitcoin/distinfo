@@ -1,0 +1,6 @@
+$NetBSD: distinfo,v 1.28 2026/07/22 08:02:03 adam Exp $
+
+BLAKE2s (bitcoin-31.1.tar.gz) = b7c21a86dd221420c285eca3b44cc703b9135509dad573727980fdd232dc4b70
+SHA512 (bitcoin-31.1.tar.gz) = df6c197f7290ba12be78f062e0a9f8750936b5ebe0078b93f18d7cf1e9f511f67e437b8cf12d2f57d26bc4ae71d112a071040a09344092bf587d973e76a0460f
+Size (bitcoin-31.1.tar.gz) = 14639153 bytes
+SHA1 (patch-src_netbase.cpp) = d160078c9a7aedc5b569a89ebf9afa98b0d2022b

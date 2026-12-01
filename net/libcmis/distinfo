@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2016/08/15 18:45:51 ryoon Exp $
+$NetBSD: distinfo,v 1.10 2026/06/07 19:04:36 wiz Exp $
 
-SHA1 (libcmis-0.5.1.tar.gz) = 94c00715ae8a31bc8e5a6a699e36c22d0020649e
-RMD160 (libcmis-0.5.1.tar.gz) = 62a26c5885a5cfb478b919f2515975506bdc1d9f
-SHA512 (libcmis-0.5.1.tar.gz) = da1e66a7604f90644ad6ee691a5c06df36debec20db361e166ee64c9f8ce85be48623e38367ea2799107c10041ed5f8c3a8011a80d6eaca800c29084fb4fe0f6
-Size (libcmis-0.5.1.tar.gz) = 767701 bytes
+BLAKE2s (libcmis-0.6.3.tar.gz) = 38601237a09c702c9aad523c1a9aba50b4d11aeae5ec8e77748bf9ad573cf14b
+SHA512 (libcmis-0.6.3.tar.gz) = 60622697e96c618e0f2790d75bbb1b66d21a3e09de00611afbea6a6aad6fe3e10e44df2f903d4c4ee3f41cc08cb6a10aaa65a3a1f7faf74840763fdc9324e69a
+Size (libcmis-0.6.3.tar.gz) = 818626 bytes

@@ -1,8 +1,7 @@
-$NetBSD: distinfo,v 1.9 2015/11/03 01:12:41 agc Exp $
+$NetBSD: distinfo,v 1.16 2025/08/19 07:28:18 wiz Exp $
 
-SHA1 (milkytracker-0.90.86.tar.bz2) = 620bc1f81894f526d9e806189c5f7f17c3b57b97
-RMD160 (milkytracker-0.90.86.tar.bz2) = 09a4913d737362c42d16a4bcfc1de69e1d1bdbd4
-SHA512 (milkytracker-0.90.86.tar.bz2) = 8142f0b438e478571db25960d1b31f1d8c7e68feea96bdd238d1b1c1744105d929f18c990a301af6bebfc2d517bad687232410477ced6d8c4bfec8053cfcad8e
-Size (milkytracker-0.90.86.tar.bz2) = 2202256 bytes
-SHA1 (patch-src_compression_zziplib_generic_fseeko.cpp) = 002754ec91a5d3b986fabe9266cc8999ac148c82
-SHA1 (patch-src_tracker_TrackerStartup.cpp) = 389ef435b0cd7c67bec81c5e2e450590d7224dca
+BLAKE2s (milkytracker-1.04.00.tar.gz) = eed572213484e863645a8714aacb58cd75d90b3e1cbb4db329f1edb496c81cd8
+SHA512 (milkytracker-1.04.00.tar.gz) = 5a41fa07d51880e220f15ff3f50e73b999931c875d31e627233669f5a07dfd38621478b8ec27b2242aa4ae6143a0d2ad51627a366fd366256331b71c47ad25da
+Size (milkytracker-1.04.00.tar.gz) = 3756275 bytes
+SHA1 (patch-CMakeLists.txt) = 1acd34919e4be76dfade12f47493dee5dd60c031
+SHA1 (patch-docs_CMakeLists.txt) = 096dc06a4f898665a00d409cfb124925df9f93f6

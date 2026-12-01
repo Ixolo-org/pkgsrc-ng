@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.9 2015/12/13 17:12:25 taca Exp $
+$NetBSD: distinfo,v 1.15 2024/09/22 16:03:51 taca Exp $
 
-SHA1 (liquid-3.0.6.gem) = b7f2541c02fb0b067f52d2f3a67f3c1cbd4f7225
-RMD160 (liquid-3.0.6.gem) = 74a7270381eab8c6610feeb199d973278f88f3d0
-SHA512 (liquid-3.0.6.gem) = 8ec5baa4b4fd5a49fce968fad4b42b9841c690463be944dc5ba52b016cb70dca90fadd42398a0555b376a665fc79359613055755b5bbb6bb77014d61a2074383
-Size (liquid-3.0.6.gem) = 65024 bytes
+BLAKE2s (liquid-4.0.4.gem) = de7e4077259c367f73334b59d1ef11f0720e75abf93ea0f8afab983b9c3587ab
+SHA512 (liquid-4.0.4.gem) = f0183eef97444f47609ebb085b33f953dfe2ddef714a0e5888714b05f1bd93b80dbf7f7122f904ae7d5c626b73046b119cf1dc4ef9faef399240c158818fece1
+Size (liquid-4.0.4.gem) = 75776 bytes

@@ -1,0 +1,10 @@
+@comment $NetBSD: PLIST,v 1.5 2026/08/12 05:22:49 taca Exp $
+${GEM_HOME}/cache/${GEM_NAME}.gem
+${GEM_LIBDIR}/CHANGELOG.md
+${GEM_LIBDIR}/MIT-LICENSE
+${GEM_LIBDIR}/README.md
+${GEM_LIBDIR}/lib/rails-html-sanitizer.rb
+${GEM_LIBDIR}/lib/rails/html/sanitizer.rb
+${GEM_LIBDIR}/lib/rails/html/sanitizer/version.rb
+${GEM_LIBDIR}/lib/rails/html/scrubbers.rb
+${GEM_HOME}/specifications/${GEM_NAME}.gemspec

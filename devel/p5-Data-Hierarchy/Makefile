@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.19 2016/06/08 19:22:46 wiz Exp $
+# $NetBSD: Makefile,v 1.30 2026/07/16 19:02:11 wiz Exp $
 
 DISTNAME=	Data-Hierarchy-0.34
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	8
+PKGREVISION=	18
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Data/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Data-Hierarchy/
+HOMEPAGE=	https://metacpan.org/release/Data-Hierarchy
 COMMENT=	Perl module for handling data in a hierarchical structure
 LICENSE=	${PERL5_LICENSE}
 

@@ -1,21 +1,29 @@
-# $NetBSD: Makefile,v 1.7 2016/08/03 10:23:39 adam Exp $
+# $NetBSD: Makefile,v 1.82 2026/09/02 19:05:36 wiz Exp $
 
-PKGREVISION= 5
+PKGREVISION= 2
 .include "../../meta-pkgs/xfce4/Makefile.common"
 
-DISTNAME=	xfce4-screenshooter-1.8.2
-CATEGORIES=	misc
-MASTER_SITES=	http://archive.xfce.org/src/apps/xfce4-screenshooter/1.8/
+VERSION=	1.11.3
+DISTNAME=	xfce4-screenshooter-${VERSION}
+CATEGORIES=	x11
+MASTER_SITES=	https://archive.xfce.org/src/apps/xfce4-screenshooter/${VERSION:R}/
+EXTRACT_SUFX=	.tar.xz
 
-HOMEPAGE=	http://archive.xfce.org/src/apps/xfce4-screenshooter/1.8/
-COMMENT=	Xfce screenshoot application
+HOMEPAGE=	https://archive.xfce.org/src/apps/xfce4-screenshooter/${VERSION:R}/
+COMMENT=	Xfce screenshot application
 
-GNU_CONFIGURE=	yes
-USE_LIBTOOL=	yes
+DEPENDS+=	zenity3-[0-9]*:../../x11/zenity3
+TOOL_DEPENDS+=	help2man-[0-9]*:../../converters/help2man
 
+.include "../../devel/gettext-tools/msgfmt-desktop.mk"
+.include "../../devel/meson/build.mk"
+.include "../../devel/xfce4-conf/buildlink3.mk"
+BUILDLINK_API_DEPENDS.libXi+=	libXi>=1.7.8
+.include "../../x11/libXi/buildlink3.mk"
 .include "../../x11/xfce4-panel/buildlink3.mk"
+.include "../../x11/libxfce4ui/buildlink3.mk"
+.include "../../x11/libxfce4util/buildlink3.mk"
 .include "../../x11/xfce4-exo/buildlink3.mk"
-.include "../../net/libsoup/buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
 .include "../../graphics/hicolor-icon-theme/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

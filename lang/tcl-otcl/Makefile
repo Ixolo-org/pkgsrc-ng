@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.30 2014/10/09 14:06:38 wiz Exp $
+# $NetBSD: Makefile,v 1.38 2026/08/04 20:29:03 wiz Exp $
 
 DISTNAME=	otcl-src-1.14
 PKGNAME=	tcl-${DISTNAME:S/-src//}
-PKGREVISION=	4
+PKGREVISION=	8
 CATEGORIES=	lang
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=otcl-tclcl/}
 
 MAINTAINER=	minskim@NetBSD.org
-HOMEPAGE=	http://otcl-tclcl.sourceforge.net/otcl/
+HOMEPAGE=	https://otcl-tclcl.sourceforge.net/otcl/
 COMMENT=	MIT Object Tcl
 
 GNU_CONFIGURE=	yes
@@ -43,5 +43,11 @@ post-install:
 .for _file_ in ${DOCS}
 	${INSTALL_DATA} ${WRKSRC}/doc/${_file_} ${DESTDIR}${DOCDIR}
 .endfor
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../mk/bsd.pkg.mk"

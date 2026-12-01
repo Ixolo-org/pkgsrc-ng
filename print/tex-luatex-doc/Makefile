@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.12 2016/01/27 10:21:54 markd Exp $
+# $NetBSD: Makefile,v 1.25 2026/04/03 06:05:48 markd Exp $
 
 DISTNAME=	luatex.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-0.70.1pl37242
-TEXLIVE_REV=	37242
+PKGNAME=	tex-${DISTNAME:S/./-/}-1.24.0
+TEXLIVE_REV=	78218
 
 MAINTAINER=	minskim@NetBSD.org
-HOMEPAGE=	http://www.luatex.org/
+HOMEPAGE=	https://ctan.org/pkg/luatex
 COMMENT=	Documentation for tex-luatex
 LICENSE=	gnu-gpl-v2
 

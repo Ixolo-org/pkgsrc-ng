@@ -1,24 +1,21 @@
-# $NetBSD: Makefile,v 1.1 2016/05/05 03:59:48 agc Exp $
+# $NetBSD: Makefile,v 1.7 2022/02/25 20:51:27 fcambus Exp $
 
-DISTNAME=	duktape-1.5.0
+DISTNAME=	duktape-2.7.0
 CATEGORIES=	devel
-MASTER_SITES=	http://duktape.org/
+MASTER_SITES=	https://duktape.org/
 EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://duktape.org/
+HOMEPAGE=	https://duktape.org/
 COMMENT=	Embeddable Javascript engine
 LICENSE=	mit
 
-do-build:
-	(cd ${WRKSRC} && \
-		${CC} ${CFLAGS} examples/cmdline/duk_cmdline.c \
-		-Wl,-R${PREFIX}/lib -L${PREFIX}/lib -lduktape -lm -o duk)
+MAKE_FILE=	Makefile.cmdline
+BUILD_TARGET=	duk
 
 do-install:
 	mkdir -p ${DESTDIR}${PREFIX}/bin
 	${INSTALL_PROGRAM} ${WRKSRC}/duk ${DESTDIR}${PREFIX}/bin
 
 .include "../../lang/libduktape/buildlink3.mk"
-
 .include "../../mk/bsd.pkg.mk"

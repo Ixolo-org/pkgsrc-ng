@@ -1,7 +1,6 @@
-$NetBSD: distinfo,v 1.10 2016/06/09 09:30:47 youri Exp $
+$NetBSD: distinfo,v 1.18 2025/03/09 03:17:19 gutteridge Exp $
 
-SHA1 (xfce4-fsguard-plugin-1.0.99.tar.bz2) = 5c0ee58afa90d2cb489f1b0189f6990ee359235e
-RMD160 (xfce4-fsguard-plugin-1.0.99.tar.bz2) = 2db3ceed2f4be2648b421026bf067239e4b00b24
-SHA512 (xfce4-fsguard-plugin-1.0.99.tar.bz2) = a4a5b05bf246576a55eb2ab0eac1addb3ec31e4e5539ef4d22101d68701f6ba937f330350205bd8aba9339e8bcc5012c3c3b032941bd4e79d982654bd6f761ec
-Size (xfce4-fsguard-plugin-1.0.99.tar.bz2) = 365903 bytes
-SHA1 (patch-panel-plugin_fsguard.c) = 9ecbaec359192a2b5ad36bfae6830f5ba2a513a3
+BLAKE2s (xfce4-fsguard-plugin-1.1.4.tar.bz2) = 8021e9d2f91fd8cf819079d1f52130abce160bbdb3de8b248a62acda48db9b8f
+SHA512 (xfce4-fsguard-plugin-1.1.4.tar.bz2) = 844708aebbf7e0561ad1895f6c901a734bcfedfa217c4ab1c78e904069f639c3266a69dccee8a69529bd94c925de874ab2ff1746f8927d4445908d1bd4dff78c
+Size (xfce4-fsguard-plugin-1.1.4.tar.bz2) = 468762 bytes
+SHA1 (patch-panel-plugin_fsguard.c) = 813ab6c5f61591039c4b8d8a817183dbe1c9505e

@@ -1,10 +1,9 @@
-# $NetBSD: Makefile,v 1.15 2015/10/14 20:17:26 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.22 2023/11/12 13:22:07 wiz Exp $
 
-DISTNAME=	libotf-0.9.13
-PKGREVISION=	3
+DISTNAME=	libotf-0.9.16
+PKGREVISION=	4
 CATEGORIES=	graphics
-MASTER_SITES=	http://download.savannah.gnu.org/releases/m17n/
+MASTER_SITES=	https://download.savannah.gnu.org/releases/m17n/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	https://savannah.nongnu.org/projects/m17n
@@ -16,6 +15,7 @@ USE_LIBTOOL=	yes
 USE_TOOLS+=	pkg-config
 
 PKGCONFIG_OVERRIDE+=	libotf.pc.in
+CONFIGURE_ENV+=		HAVE_FREETYPE_CONFIG=yes # actually uses pkg-config now
 
 .include "options.mk"
 

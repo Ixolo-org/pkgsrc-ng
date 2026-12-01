@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2025/05/10 01:51:40 markd Exp $
+
+BLAKE2s (mfirstuc.doc.r74838.tar.xz) = 256617e879e0275540aab3f94c6461bcdbe3bbe35775099081a9b17d18f5531e
+SHA512 (mfirstuc.doc.r74838.tar.xz) = b0c2b40d466bc04e3e79446bb4df90f15b7ca4385f54b10909d14bc1feeb5de6a4ef32d91820ece375671d4829ff113deeba385a51e5c468a74eb1f252f49e6e
+Size (mfirstuc.doc.r74838.tar.xz) = 813244 bytes

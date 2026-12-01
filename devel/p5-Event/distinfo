@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.14 2016/06/18 20:20:16 mef Exp $
+$NetBSD: distinfo,v 1.18 2021/11/30 00:35:14 wen Exp $
 
-SHA1 (Event-1.26.tar.gz) = a3025fd6f733c6306f03a2918c3936ee2cbe7e4a
-RMD160 (Event-1.26.tar.gz) = 3ffeb130301c903126605686211b2577a85e761b
-SHA512 (Event-1.26.tar.gz) = 0ef22cbbecf01d98d7bddb46bcca48d888a0ed8a41d68165edfca54273e295b8ab53196f4a35fa45b440754f4e75024dbeb08be4daed16c2681506ce8cbdd474
-Size (Event-1.26.tar.gz) = 254787 bytes
+BLAKE2s (Event-1.28.tar.gz) = 0d668932312fafc87b9939e4a0c0736376d0d80ad2d9d7613942b1a119c75fc2
+SHA512 (Event-1.28.tar.gz) = 8c7e676c3f659f85ae53ff3b60142943c72881f101f2c66dfd1a7e47babfade0171b78a2062476b6e061f12370b279b73abbe3ab01b07d7088145fa9508e7d0c
+Size (Event-1.28.tar.gz) = 256630 bytes

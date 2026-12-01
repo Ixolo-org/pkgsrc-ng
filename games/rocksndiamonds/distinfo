@@ -1,11 +1,10 @@
-$NetBSD: distinfo,v 1.27 2015/11/03 20:57:03 agc Exp $
+$NetBSD: distinfo,v 1.50 2026/09/03 08:55:34 adam Exp $
 
-SHA1 (rocksndiamonds-3.3.1.2.tar.gz) = 14afa84205f4fbba6e774a232d39961160030744
-RMD160 (rocksndiamonds-3.3.1.2.tar.gz) = e901cf7ba00a4f8de7b747b1ffbbd54eb4a56617
-SHA512 (rocksndiamonds-3.3.1.2.tar.gz) = b627e4a8e2f03dc380b5a111cc42f296b283e63b20e019f522a8a1431fe9c138eb0dc7aa0fa03dd843c3a93bcd0a90704e651f5a590cb7d4c3e3b46976125755
-Size (rocksndiamonds-3.3.1.2.tar.gz) = 2614904 bytes
-SHA1 (patch-ab) = 0b364394ae03f31c9ed966039f2f2cd2e054bca1
-SHA1 (patch-ac) = 9cbf5ff897cae129455081c941d7ae355b525d1b
-SHA1 (patch-ag) = c9c500490948a03b6f5e2fa409f52112edbf7e92
-SHA1 (patch-ah) = 584b406eef29b2849f7fc42181a7b9f29e6c9c69
-SHA1 (patch-ak) = ec80d7e32285a827afacfda4f17e686f2876fd14
+BLAKE2s (rocksndiamonds-4.4.2.4-linux.tar.gz) = 5f36b8eb5ecd169ee7cda8d2e2158e566b5aedca29ed4be69b4c1d585678387a
+SHA512 (rocksndiamonds-4.4.2.4-linux.tar.gz) = e44d15815a57c490a252f2f2861e06f70ea90034ccab4062658a663d14ca6b15d0698dbd9cbc72d81913043a8478384d9711e3445038b658bb70f05234a3aa3e
+Size (rocksndiamonds-4.4.2.4-linux.tar.gz) = 5917978 bytes
+SHA1 (patch-src_Makefile) = d7f78c0f5a24d53661f678da76233b55d039f6d3
+SHA1 (patch-src_libgame_joystick.c) = 000805d76fee695cbedc42f1aa25423f04c08dbb
+SHA1 (patch-src_libgame_joystick.h) = a6bae0443a6285b9e4179119f1101ba7bf8d6727
+SHA1 (patch-src_libgame_system.c) = a43d320a760c59dbc57f77c1d3726c5c4b138a95
+SHA1 (patch-src_libgame_zip_ioapi.c) = 96438fa3d41bcf419bbb18a0fd3d4111fc08e963

@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.22 2016/06/08 19:23:19 wiz Exp $
+# $NetBSD: Makefile,v 1.36 2026/07/16 19:03:01 wiz Exp $
 #
 
-DISTNAME=	Net-CIDR-0.18
+DISTNAME=	Net-CIDR-0.21
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	2
+PKGREVISION=	5
 CATEGORIES=	devel net perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Net/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Net-CIDR/
+HOMEPAGE=	https://metacpan.org/release/Net-CIDR
 COMMENT=	Perl5 module to manipulate IPv4/IPv6 netblocks in CIDR notation
 LICENSE=	${PERL5_LICENSE}
 

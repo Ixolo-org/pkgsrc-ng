@@ -1,24 +1,25 @@
-# $NetBSD: Makefile,v 1.5 2015/10/19 08:32:39 wiz Exp $
+# $NetBSD: Makefile,v 1.11 2025/11/17 11:00:34 wiz Exp $
 
-DISTNAME=		CUnit-2.1-0-src
-PKGNAME=		CUnit-2.1
-PKGREVISION=		1
-CATEGORIES=		devel
-MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=cunit/}
+DISTNAME=	CUnit-2.1-3
+PKGNAME=	CUnit-2.1.3
+PKGREVISION=	1
+CATEGORIES=	devel
+MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=cunit/}
+EXTRACT_SUFX=	.tar.bz2
 
-MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://cunit.sourceforge.net/
-COMMENT=		C Unit checking test software
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://cunit.sourceforge.net/
+COMMENT=	C Unit checking test software
+LICENSE=	gnu-gpl-v2
 
 USE_LIBTOOL=		yes
+USE_TOOLS+=		autoconf automake autoreconf
 GNU_CONFIGURE=		yes
-DEPENDS+=		autoconf-[0-9]*:../../devel/autoconf
-
-WRKSRC=			${WRKDIR}/CUnit-2.1-0
-
-INSTALLATION_DIRS+=	include/CUnit share/doc/CUnit
-INSTALLATION_DIRS+=	share/CUnit share/doc/CUnit/headers
+PKGCONFIG_OVERRIDE=	cunit.pc.in
 
 .include "options.mk"
+
+pre-configure:
+	cd ${WRKSRC} && autoreconf -fiv
 
 .include "../../mk/bsd.pkg.mk"

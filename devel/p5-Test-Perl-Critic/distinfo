@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2015/11/03 03:28:53 agc Exp $
+$NetBSD: distinfo,v 1.7 2021/10/26 10:17:44 nia Exp $
 
-SHA1 (Test-Perl-Critic-1.03.tar.gz) = 55694406c0dbb95d468e18a2652b056b204025ce
-RMD160 (Test-Perl-Critic-1.03.tar.gz) = d91dd9e5c5b212280166880613ea0aa0cf4aeddf
-SHA512 (Test-Perl-Critic-1.03.tar.gz) = 2b6b9e7a73d00c99584853fdc5aef74dea5a581bb4bbe103eb65b086de659cb3328b0e58ec6e64413b76fa37a834083ff0c87cdc02413576f910904e0efd7b30
-Size (Test-Perl-Critic-1.03.tar.gz) = 21467 bytes
+BLAKE2s (Test-Perl-Critic-1.04.tar.gz) = 002be7699c47ee19cd80c113d9bb8cf795c975ed1d48c304b08e9eef215be277
+SHA512 (Test-Perl-Critic-1.04.tar.gz) = bb4d0c671c927e849b24d97feb4c95bb612f5975af165650065d5fdbe2584a48cd8fc39dd14f8ab1a0e75e7ab067a86504f1b3729cdc43dc87bfb146fe526fbb
+Size (Test-Perl-Critic-1.04.tar.gz) = 22140 bytes

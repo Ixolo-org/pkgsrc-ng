@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.1 2015/05/08 11:27:34 wiz Exp $
+# $NetBSD: Makefile,v 1.4 2023/04/01 10:30:27 markd Exp $
 
 DISTNAME=	carlito.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-2014
-TEXLIVE_REV=	35002
+PKGNAME=	tex-${DISTNAME:S/./-/}-2022
+TEXLIVE_REV=	64624
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/carlito
+HOMEPAGE=	https://ctan.org/pkg/carlito
 COMMENT=	Documentation for tex-carlito
 LICENSE=	ofl-v1.1
 

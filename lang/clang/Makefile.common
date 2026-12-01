@@ -1,32 +1,37 @@
-# $NetBSD: Makefile.common,v 1.14 2016/07/26 12:43:51 wiz Exp $
+# $NetBSD: Makefile.common,v 1.66 2026/03/25 22:56:25 wiz Exp $
 # used by lang/clang/Makefile
-# used by lang/clang-static-analyzer/Makefile
+# used by lang/clang-tools-extra/Makefile
 
-DISTNAME=	cfe-3.8.1.src
+.include "../../lang/llvm/version.mk"
+
 CATEGORIES=	lang devel
-MASTER_SITES=	http://llvm.org/releases/${PKGVERSION_NOREV}/
-EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://clang.llvm.org/
-COMMENT=	C language family frontend for LLVM
-LICENSE=	modified-bsd
+HOMEPAGE=	https://clang.llvm.org/
+LICENSE=	apache-2.0
 
-DISTINFO_FILE=		${.CURDIR}/../../lang/clang/distinfo
-PATCHDIR=		${.CURDIR}/../../lang/clang/patches
-CONFIGURE_DIRS=		${WRKDIR}/build
-CMAKE_ARG_PATH=		${WRKSRC}
-
+USE_CXX_FEATURES=	c++17
 USE_LANGUAGES=		c c++
-USE_CMAKE=		yes
-GCC_REQD+=		4.8
+GCC_REQD+=		7
 
-CMAKE_ARGS+=	-DLLVM_CONFIG=${LLVM_CONFIG_PATH}
-CMAKE_ARGS+=	-DCMAKE_BUILD_TYPE=Release
-CMAKE_ARGS+=	-DCMAKE_C_COMPILER=gcc
-CMAKE_ARGS+=	-DCMAKE_CXX_COMPILER=g++
-# XXX can't disable static-analyzer without also disabling ARCMT
-CMAKE_ARGS+=	-DCLANG_ENABLE_ARCMT=OFF
+CMAKE_CONFIGURE_ARGS+=	-DLLVM_CONFIG=${LLVM_CONFIG_PATH:Q}
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_BUILD_TYPE=Release
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_C_COMPILER=${CC:Q}
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_CXX_COMPILER=${CXX:Q}
+
+.include "../../mk/compiler.mk"
+
+CMAKE_CONFIGURE_ARGS.Darwin+=	-DCMAKE_LIBTOOL=/usr/bin/libtool
+.if defined(OSX_SDK_PATH)
+CMAKE_CONFIGURE_ARGS.Darwin+=	-DDEFAULT_SYSROOT=${OSX_SDK_PATH:Q}
+.endif
+
+# NetBSD < 10 did not provide ENOTRECOVERABLE
+# https://bugs.llvm.org/show_bug.cgi?id=52587
+.if ${OPSYS} == "NetBSD" && ${OPSYS_VERSION} < 099949
+CXXFLAGS+=	-D_GLIBCXX_HAVE_ENOTRECOVERABLE=1
+CXXFLAGS+=	-DENOTRECOVERABLE=98
+.endif
 
 REPLACE_PERL+=		test/make_test_dirs.pl
 REPLACE_PERL+=		tools/scan-build/bin/scan-build
@@ -41,10 +46,24 @@ REPLACE_PYTHON+=	bindings/python/examples/cindex/cindex-dump.py
 REPLACE_PYTHON+=	bindings/python/examples/cindex/cindex-includes.py
 REPLACE_PYTHON+=	docs/tools/dump_ast_matchers.py
 REPLACE_PYTHON+=	docs/tools/dump_format_style.py
+REPLACE_PYTHON+=	docs/tools/generate_formatted_state.py
+REPLACE_PYTHON+=	lib/Tooling/DumpTool/generate_cxx_src_locs.py
+REPLACE_PYTHON+=	test/AST/gen_ast_dump_json_test.py
+REPLACE_PYTHON+=	test/Analysis/check-analyzer-fixit.py
+REPLACE_PYTHON+=	test/Driver/check-time-trace-sections.py
 REPLACE_PYTHON+=	tools/clang-format/clang-format-diff.py
 REPLACE_PYTHON+=	tools/clang-format/git-clang-format
+REPLACE_PYTHON+=	tools/scan-build-py/bin/analyze-build
+REPLACE_PYTHON+=	tools/scan-build-py/bin/intercept-build
+REPLACE_PYTHON+=	tools/scan-build-py/bin/scan-build
+REPLACE_PYTHON+=	tools/scan-build-py/libexec/analyze-c++
+REPLACE_PYTHON+=	tools/scan-build-py/libexec/analyze-cc
+REPLACE_PYTHON+=	tools/scan-build-py/libexec/intercept-c++
+REPLACE_PYTHON+=	tools/scan-build-py/libexec/intercept-cc
 REPLACE_PYTHON+=	tools/scan-build/bin/set-xcode-analyzer
 REPLACE_PYTHON+=	tools/scan-view/bin/scan-view
+REPLACE_PYTHON+=	tools/scan-view/share/Reporter.py
+REPLACE_PYTHON+=	tools/scan-view/share/startfile.py
 REPLACE_PYTHON+=	utils/ABITest/ABITestGen.py
 REPLACE_PYTHON+=	utils/CIndex/completion_logger_server.py
 REPLACE_PYTHON+=	utils/CaptureCmd
@@ -53,72 +72,92 @@ REPLACE_PYTHON+=	utils/FindSpecRefs
 REPLACE_PYTHON+=	utils/FuzzTest
 REPLACE_PYTHON+=	utils/TestUtils/deep-stack.py
 REPLACE_PYTHON+=	utils/analyzer/CmpRuns.py
+REPLACE_PYTHON+=	utils/analyzer/SATest.py
 REPLACE_PYTHON+=	utils/analyzer/SATestAdd.py
 REPLACE_PYTHON+=	utils/analyzer/SATestBuild.py
+REPLACE_PYTHON+=	utils/analyzer/SATestUpdateDiffs.py
 REPLACE_PYTHON+=	utils/analyzer/SumTimerInfo.py
-REPLACE_PYTHON+=	utils/analyzer/ubiviz
+REPLACE_PYTHON+=	utils/analyzer/exploded-graph-rewriter.py
 REPLACE_PYTHON+=	utils/check_cfc/check_cfc.py
 REPLACE_PYTHON+=	utils/check_cfc/obj_diff.py
 REPLACE_PYTHON+=	utils/check_cfc/test_check_cfc.py
+REPLACE_PYTHON+=	utils/clangdiag.py
+REPLACE_PYTHON+=	utils/convert_arm_neon.py
+REPLACE_PYTHON+=	utils/creduce-clang-crash.py
+REPLACE_PYTHON+=	utils/hmaptool/hmaptool
+REPLACE_PYTHON+=	utils/modfuzz.py
+REPLACE_PYTHON+=	utils/module-deps-to-rsp.py
 REPLACE_PYTHON+=	utils/token-delta.py
 REPLACE_PYTHON+=	www/builtins.py
+REPLACE_PYTHON+=	www/make_cxx_dr_status
 
-.include "../../mk/compiler.mk"
-
-.if ${OPSYS} == "NetBSD" && !empty(PKGSRC_COMPILER:Mclang)
+.if ${OPSYS} == "NetBSD" && ${PKGSRC_COMPILER:Mclang}
 # command to check if clang is using libc++ or libstdc++
-LIBCPP_CHECK_SH=	printf "\#include <ciso646>\n\#ifdef _LIBCPP_VERSION\nYES\n\#endif" | ${CLANGBASE}/bin/clang++ -x c++ -E - 2>&1 | grep YES || true
+LIBCPP_CHECK!=	\
+	printf '%s\n' \
+		'\#include <ciso646>' \
+		'\#ifdef _LIBCPP_VERSION' \
+		'YES' \
+		'\#endif' \
+	| ${CLANGBASE}/bin/clang++ -x c++ -E - 2>&1 \
+	| grep YES || true
 .else
-LIBCPP_CHECK_SH=	echo NO
+LIBCPP_CHECK=	NO
 .endif
 
-# patch NetBSD::GetCXXStdlibType
-.if ${OPSYS} == "NetBSD" && empty(LIBCPP_CHECK_SH:sh:MYES)
-SUBST_CLASSES+=			libcxx
-SUBST_STAGE.libcxx=		pre-configure
-SUBST_MESSAGE.libcxx=		Patching toolchain to use libstdc++ (matching the host compiler)
-SUBST_FILES.libcxx=		lib/Driver/ToolChains.cpp
-SUBST_FILES.libcxx+=		lib/Driver/Tools.cpp
-SUBST_SED.libcxx=		-e 's,(Major >= 7 || (Major == 6 && Minor == 99 && Micro >= 49) || Major == 0),(false),'
-
-CMAKE_ARGS+=			-DCLANG_DEFAULT_CXX_STDLIB:STRING="libstdc++"
+.if ${OPSYS} == "NetBSD" && ${LIBCPP_CHECK} != YES
+CMAKE_CONFIGURE_ARGS+=			-DCLANG_DEFAULT_CXX_STDLIB:STRING="libstdc++"
 .endif
 
-# 3.8.0 -> 3.8
-LLVM_MAJOR=	${PKGVERSION_NOREV:C/^([0-9]+\.[0-9]+)\..*$/\1/}
-PLIST_SUBST+=	LLVM_MAJOR=${LLVM_MAJOR}
+# On SunOS use the libraries from the GCC used to build clang rather than
+# aimlessly searching the file system for ones that might be incompatible.
+#
+SUBST_CLASSES.SunOS+=	sunos-gcc
+SUBST_STAGE.sunos-gcc=	pre-configure
+SUBST_FILES.sunos-gcc=	lib/Driver/ToolChains/Gnu.cpp
+SUBST_SED.sunos-gcc=	-e 's,@GCCBASEDIR@,${CCPATH:H:H},'
+
+# Not perfect, but should catch most common cases.  We can't simply use
+# gcc-libs as that doesn't ship the headers.
+#
+.if ${OPSYS} == "SunOS" && ${PKGSRC_COMPILER:Mgcc}
+BUILDLINK_DEPMETHOD.${_GCC_PKGBASE}=	full
+.endif
 
 PLIST_VARS+=	notdylib
-.if ${_OPSYS_SHLIB_TYPE} == "dylib"
-SOEXT=		dylib
-.else
-SOEXT=		so
+.if ${SHLIB_TYPE} != "dylib"
 PLIST.notdylib=	yes
 .endif
-PLIST_SUBST+=	SOEXT=${SOEXT}
 
 PKG_OPTIONS_VAR=	PKG_OPTIONS.clang
-PKG_SUPPORTED_OPTIONS=	tests
+PKG_SUPPORTED_OPTIONS=	tests z3
 
 .include "../../mk/bsd.options.mk"
 
 .if !empty(PKG_OPTIONS:Mtests)
-CMAKE_ARGS+=		-DLLVM_INCLUDE_TESTS=ON
-CMAKE_ARGS+=		-DCLANG_INCLUDE_TESTS=ON
+CMAKE_CONFIGURE_ARGS+=		-DLLVM_INCLUDE_TESTS=ON
+CMAKE_CONFIGURE_ARGS+=		-DCLANG_INCLUDE_TESTS=ON
 TEST_TARGET=		clang-test
 TEST_ENV+=		LD_LIBRARY_PATH=${WRKDIR}/build/lib
-.include "../../devel/googletest/buildlink3.mk"
+.  include "../../devel/googletest/buildlink3.mk"
 .else
-CMAKE_ARGS+=		-DLLVM_INCLUDE_TESTS=OFF
-CMAKE_ARGS+=		-DCLANG_INCLUDE_TESTS=OFF
+CMAKE_CONFIGURE_ARGS+=		-DLLVM_INCLUDE_TESTS=OFF
+CMAKE_CONFIGURE_ARGS+=		-DCLANG_INCLUDE_TESTS=OFF
 .endif
 
-post-extract:
-	${RUN} mkdir -p ${WRKDIR}/build
+.include "../../lang/llvm/buildlink3.mk"
 
-.include "../../textproc/libxml2/buildlink3.mk"
+.if !empty(PKG_OPTIONS:Mz3)
+.  if empty(PKG_BUILD_OPTIONS.llvm:Mz3)
+PKG_FAIL_REASON+=	"z3 PKG_OPTION must be enabled in lang/llvm"
+.  endif
+.  include "../../math/z3/buildlink3.mk"
+CMAKE_CONFIGURE_ARGS+=		-DLLVM_ENABLE_Z3_SOLVER=ON
+.endif
+
+.include "../../devel/cmake/build.mk"
 .include "../../devel/zlib/buildlink3.mk"
+.include "../../lang/python/application.mk"
 .include "../../lang/python/tool.mk"
 DEPENDS+=	llvm-${PKGVERSION_NOREV}{,nb*}:../../lang/llvm
-.include "../../lang/llvm/buildlink3.mk"
-.include "../../mk/bsd.pkg.mk"
+.include "../../textproc/libxml2/buildlink3.mk"

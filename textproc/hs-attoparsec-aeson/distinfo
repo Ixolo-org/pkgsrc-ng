@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2025/01/30 07:09:52 pho Exp $
+
+BLAKE2s (attoparsec-aeson-2.2.2.0.tar.gz) = 48b036d28a3e31dfa00790ff7cbe35b309ded1172d6b1120e4b7dd8261215bf5
+SHA512 (attoparsec-aeson-2.2.2.0.tar.gz) = 1a49dce69b4da850619e290084ef65945337c5ba2206bee42daa1a00bac8b65c83338a515be19856cf53c0bf357afb17c3763fed6fb0270d006ba9e0ef7b91da
+Size (attoparsec-aeson-2.2.2.0.tar.gz) = 8081 bytes

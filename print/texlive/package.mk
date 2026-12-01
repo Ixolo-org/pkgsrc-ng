@@ -1,4 +1,4 @@
-# $NetBSD: package.mk,v 1.24 2016/02/01 18:47:23 leot Exp $
+# $NetBSD: package.mk,v 1.28 2025/12/04 11:40:48 jperkin Exp $
 #
 # This Makefile fragment is intended to be included by packages that build
 # TeX Live packages.
@@ -23,7 +23,12 @@
 #	packages do not have a revision number in the DISTNAME).
 #	To obtain information to be used as TEXLIVE_REV you should use the
 #	value of "revision" line usually available in
-#	${WRKSRC}/tlpkg/tlpobj/${DISTNAME}.tlpobj
+#	${WRKSRC}/tlpkg/tlpobj/${DISTNAME}.tlpobj, or
+#	https://mirrors.ctan.org/systems/texlive/tlnet/tlpkg/texlive.tlpdb
+#
+# TEXLIVE_UNVERSIONED
+#	The distfile is an oldstyle unversioned one, normally
+#	retrieved from NetBSD repositories.
 #
 # TEX_FORMATS
 #	See ../../print/tex-tetex/format.mk.
@@ -41,6 +46,10 @@
 #
 
 CATEGORIES?=	print
+.if empty(TEXLIVE_UNVERSIONED)
+DISTFILES?=	${DISTNAME}.r${TEXLIVE_REV}${EXTRACT_SUFX}
+MASTER_SITES?=	${MASTER_SITE_TEX_CTAN:=systems/texlive/tlnet/archive/}
+.else
 .if empty(TEXLIVE_USE_CTAN)
 MASTER_SITES?=	${MASTER_SITE_BACKUP}
 .else
@@ -51,9 +60,10 @@ DIST_SUBDIR?=	${PKGNAME_NOREV}
 .else
 DIST_SUBDIR?=	${PKGBASE:S/-doc$//}-${TEXLIVE_REV}
 .endif
+.endif
 EXTRACT_SUFX?=	.tar.xz
 
-HOMEPAGE?=	http://www.tug.org/texlive/
+HOMEPAGE?=	https://www.tug.org/texlive/
 
 USE_TOOLS+=	pax
 

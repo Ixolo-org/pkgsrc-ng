@@ -1,18 +1,17 @@
-# $NetBSD: Makefile,v 1.45 2016/07/09 06:38:28 wiz Exp $
+# $NetBSD: Makefile,v 1.93 2026/07/16 19:03:59 wiz Exp $
 
-DISTNAME=	cyrus-imapd-2.4.17
-PKGREVISION=	16
+DISTNAME=	cyrus-imapd-2.4.20
+PKGREVISION=	36
 CATEGORIES=	mail
-MASTER_SITES=	http://cyrusimap.org/releases/ \
-		ftp://ftp.cyrusimap.org/cyrus-imapd/ \
-		ftp://ftp.cyrusimap.org/cyrus-imapd/OLD-VERSIONS/
+MASTER_SITES=	http://cyrusimap.org/releases/
+MASTER_SITES+=	https://www.cyrusimap.org/releases/old/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.cyrusimap.org/
+HOMEPAGE=	https://www.cyrusimap.org/
 COMMENT=	Cyrus IMAP server
 #LICENSE=	original-bsd # like license
 
-MAKE_JOBS_SAFE=no
+MAKE_JOBS_SAFE=	no
 
 USE_TOOLS+=		perl:run makedepend
 USE_PKGLOCALEDIR=	yes

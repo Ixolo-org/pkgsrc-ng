@@ -1,19 +1,17 @@
-# $NetBSD: Makefile,v 1.28 2012/10/06 11:54:37 asau Exp $
-#
+# $NetBSD: Makefile,v 1.31 2026/08/03 13:12:26 wiz Exp $
 
 DISTNAME=		fkiss-0.33
 PKGNAME=		fkiss-0.33a
 PKGREVISION=		1
 CATEGORIES=		games
-MASTER_SITES=		http://www.oersted.co.jp/~yav/soft/fkiss/
+MASTER_SITES=		https://www2s.biglobe.ne.jp/~yav/soft/fkiss/
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.oersted.co.jp/~yav/soft/indexe.html#fkiss
+HOMEPAGE=		https://www2s.biglobe.ne.jp/~yav/soft/indexe.html#fkiss
 COMMENT=		Kisekae viewer
 
 PATCH_SITES=		${MASTER_SITES}
 PATCHFILES=		fkiss-0.33a.diff
-PATCH_DIST_STRIP=	-p1
 
 DEPENDS+=		lha-[0-9]*:../../archivers/lha
 

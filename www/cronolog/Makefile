@@ -1,19 +1,19 @@
-# $NetBSD: Makefile,v 1.24 2016/07/09 06:39:11 wiz Exp $
+# $NetBSD: Makefile,v 1.31 2023/12/23 20:48:18 zafer Exp $
 #
 
 DISTNAME=	cronolog-1.6.2
-PKGREVISION=	6
+PKGREVISION=	11
 CATEGORIES=	www
-MASTER_SITES=	http://cronolog.org/download/
+MASTER_SITES=	#
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	https://github.com/fordmason/cronolog/
 COMMENT=	Web log rotation utility that provides datestamp filenames
 LICENSE=	gnu-gpl-v2
 
-GNU_CONFIGURE=	YES
-INFO_FILES=	yes
-USE_TOOLS+=	perl:run
+GNU_CONFIGURE=		YES
+INFO_FILES=		yes
+USE_TOOLS+=		perl:run
 INSTALLATION_DIRS=	${PKGMANDIR}/man1 ${PKGMANDIR}/man8
 
 SUBST_CLASSES+=	cl

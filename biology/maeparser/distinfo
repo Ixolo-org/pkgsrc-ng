@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2025/05/27 20:38:38 bsiegert Exp $
+
+BLAKE2s (maeparser-1.3.2.tar.gz) = 359f4aaefa775e2fed3e42036f6cb116230ab2bdb17fb40d46d2aa55261b6044
+SHA512 (maeparser-1.3.2.tar.gz) = 25d01c827c6eb890fb16c4e8595bedac4a1fe37b21ed308daa498f65fe5fced17d1c27f82c685a1ea53e4446f0948e32b26ebbf333f22a62af6af8345497c85e
+Size (maeparser-1.3.2.tar.gz) = 39847 bytes

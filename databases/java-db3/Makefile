@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.32 2012/10/02 21:25:19 asau Exp $
+# $NetBSD: Makefile,v 1.35 2026/08/03 13:12:24 wiz Exp $
 
 DISTNAME=	db-3.3.11
 PKGNAME=	java-db3-3.11.2
@@ -7,15 +7,20 @@ CATEGORIES=	databases java
 MASTER_SITES=	http://www.sleepycat.com/update/3.3.11/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.oracle.com/database/berkeley-db.html
+HOMEPAGE=	https://www.oracle.com/database/berkeley-db.html
 COMMENT=	Java interface to Sleepycat Software's Berkeley DB version 3
 
 PATCH_SITES=		${MASTER_SITES}
 PATCHFILES=		patch.3.3.11.1 patch.3.3.11.2
 PATCH_DIST_ARGS=	-d ${WRKSRC}/.. --forward --quiet
+PATCH_DIST_STRIP=	-p0
 
 DISTINFO_FILE?=		${.CURDIR}/../db3/distinfo
 PATCHDIR?=		${.CURDIR}/../db3/patches
+
+PKG_JVMS_ACCEPTED=	openjdk8
+
+.include "../../mk/java-vm.mk"
 
 JAVAC=			${PKG_JAVA_HOME}/bin/javac
 JAR=			${PKG_JAVA_HOME}/bin/jar
@@ -50,5 +55,4 @@ USE_JAVA2=		yes
 .endif
 
 .include "../../databases/db3/buildlink3.mk"
-.include "../../mk/java-vm.mk"
 .include "../../mk/bsd.pkg.mk"

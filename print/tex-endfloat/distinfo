@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.3 2015/11/04 01:02:04 agc Exp $
+$NetBSD: distinfo,v 1.7 2021/10/26 11:13:11 nia Exp $
 
-SHA1 (tex-endfloat-24962/endfloat.tar.xz) = d7c3e11c8aa88f5a5606810391a331643a4f1e1a
-RMD160 (tex-endfloat-24962/endfloat.tar.xz) = 0934aedf050a3745ba6275b9c0e132980483cd2d
-SHA512 (tex-endfloat-24962/endfloat.tar.xz) = 64113c124133d4437275c6cd40be59153686c9913e798003c611b04f1e93c8a8c0c2697ee271691b8803454b933f9b9e8c61d1bd7ecbb5178fb93982b172de9a
-Size (tex-endfloat-24962/endfloat.tar.xz) = 4748 bytes
+BLAKE2s (tex-endfloat-51003/endfloat.tar.xz) = 920864c09ba23cbbd53c1c2a22d074432e6c4812e3684d8e842dca3651565656
+SHA512 (tex-endfloat-51003/endfloat.tar.xz) = 2bc564cb0ad7b9bd53af9304f378b6d0cdd9aa32564f2bbb39abcf0d942c4e18015b7181d4be5e873bcdf4e8f971d65678fdbcfb544c005ad012b378eb6e1351
+Size (tex-endfloat-51003/endfloat.tar.xz) = 5148 bytes

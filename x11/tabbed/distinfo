@@ -1,5 +1,6 @@
-$NetBSD: distinfo,v 1.1 2016/02/01 15:05:56 leot Exp $
+$NetBSD: distinfo,v 1.6 2025/08/09 15:56:02 leot Exp $
 
-SHA1 (tabbed-0.6.tar.gz) = 3c64d79817337f86f0cdd60b5b79af7e77d4a5f9
-RMD160 (tabbed-0.6.tar.gz) = 8d92c6b315bbdcdb2c7635d411c1f674e90d04f4
-Size (tabbed-0.6.tar.gz) = 12926 bytes
+BLAKE2s (tabbed-0.9.tar.gz) = d523386a534ebb0a1e86c03cb55f95db170bc2f256cdb3d581105d8833e97789
+SHA512 (tabbed-0.9.tar.gz) = 08435b3b7837f2efd4c6a3f8ccea54f89d08c19601d84792f783d0c0f8b8e00721d35f5679b4d71526ef43121f3f8eee160e777d071e17fbe04b610696a684f6
+Size (tabbed-0.9.tar.gz) = 14484 bytes
+SHA1 (patch-Makefile) = 78179634bfffb82a2e26addbe0760f18f7463129

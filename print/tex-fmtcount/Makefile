@@ -1,10 +1,11 @@
-# $NetBSD: Makefile,v 1.3 2015/06/14 12:50:02 markd Exp $
+# $NetBSD: Makefile,v 1.11 2026/03/29 03:38:20 markd Exp $
 
 DISTNAME=	fmtcount
-PKGNAME=	tex-${DISTNAME}-3.01
-TEXLIVE_REV=	37298
+PKGNAME=	tex-${DISTNAME}-3.12
+TEXLIVE_REV=	77682
 
 MAINTAINER=	minskim@NetBSD.org
+HOMEPAGE=	https://ctan.org/pkg/fmtcount
 COMMENT=	Display the value of a LaTeX counter in a variety of formats
 LICENSE=	lppl-1.3c
 

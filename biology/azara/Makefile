@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.14 2015/04/25 14:20:26 tnn Exp $
+# $NetBSD: Makefile,v 1.20 2026/08/04 20:28:45 wiz Exp $
 #
 
 DISTNAME=		azara-2.7-src
 PKGNAME=		azara-2.7
-PKGREVISION=		6
+PKGREVISION=		10
 CATEGORIES=		biology
 MASTER_SITES=		http://www.ccpn.ac.uk/download/azara/
 
 MAINTAINER=		mchittur@cs.nmsu.edu
-HOMEPAGE=		http://www.ccpn.ac.uk/azara/
+#HOMEPAGE=		http://www.ccpn.ac.uk/azara/
 COMMENT=		Programs to process and view NMR data
 
 CONFLICTS=		connect-[0-9]*
@@ -29,8 +29,14 @@ do-install:
 	set -e; cd ${WRKSRC}/bin; \
 	${INSTALL_PROGRAM} ${PROGFILES} ${DESTDIR}${PREFIX}/bin
 
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
+
 .include "../../graphics/glu/buildlink3.mk"
-.include "../../graphics/glut/buildlink3.mk"
+.include "../../graphics/freeglut/buildlink3.mk"
 .include "../../x11/libX11/buildlink3.mk"
 .include "../../x11/libXpm/buildlink3.mk"
 .include "../../mk/motif.buildlink3.mk"

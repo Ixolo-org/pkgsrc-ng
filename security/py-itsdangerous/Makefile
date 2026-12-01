@@ -1,16 +1,20 @@
-# $NetBSD: Makefile,v 1.7 2016/06/08 17:43:38 wiz Exp $
+# $NetBSD: Makefile,v 1.13 2025/02/23 18:35:35 wiz Exp $
 
-DISTNAME=	itsdangerous-0.24
+DISTNAME=	itsdangerous-2.2.0
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
+PKGREVISION=	1
 CATEGORIES=	security python
 MASTER_SITES=	${MASTER_SITE_PYPI:=i/itsdangerous/}
 
 MAINTAINER=	kleink@NetBSD.org
-HOMEPAGE=	http://pythonhosted.org/itsdangerous/
+HOMEPAGE=	https://pythonhosted.org/itsdangerous/
 COMMENT=	Helpers to pass trusted data to untrusted environments and back
 LICENSE=	modified-bsd
 
-USE_LANGUAGES=	# empty
+TOOL_DEPENDS+=	${PYPKGPREFIX}-flit_core>=3.11:../../devel/py-flit_core
+TEST_DEPENDS+=	${PYPKGPREFIX}-freezegun-[0-9]*:../../devel/py-freezegun
 
-.include "../../lang/python/egg.mk"
+USE_LANGUAGES=	# none
+
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

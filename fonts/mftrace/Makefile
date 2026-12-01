@@ -1,6 +1,6 @@
-# $NetBSD: Makefile,v 1.29 2016/07/09 13:03:48 wiz Exp $
+# $NetBSD: Makefile,v 1.39 2023/08/14 05:24:24 wiz Exp $
 
-DISTNAME=	mftrace-1.2.15
+DISTNAME=	mftrace-1.2.19
 PKGREVISION=	3
 CATEGORIES=	fonts
 MASTER_SITES=	http://lilypond.org/download/sources/mftrace/
@@ -22,7 +22,7 @@ CONFIGURE_ENV+=		PYTHON=${PYTHONBIN:Q}
 MAKE_FILE=		GNUmakefile
 
 PLIST_SUBST+=		PYSITELIB=${PYSITELIB:Q}
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # not yet ported as of 1.2.15
+PYTHON_VERSIONS_ACCEPTED=	27 # not yet ported as of 1.2.19
 
 INSTALLATION_DIRS=	bin ${PKGMANDIR}/man1 ${PYSITELIB}
 

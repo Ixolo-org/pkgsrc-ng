@@ -1,21 +1,22 @@
-# $NetBSD: Makefile,v 1.11 2016/06/08 17:43:47 wiz Exp $
+# $NetBSD: Makefile,v 1.26 2025/04/14 19:12:54 adam Exp $
 
-DISTNAME=	furl-0.4.5
+DISTNAME=	furl-2.1.4
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
-CATEGORIES=	python www
+PKGREVISION=	1
+CATEGORIES=	www python
 MASTER_SITES=	${MASTER_SITE_PYPI:=f/furl/}
 
-MAINTAINER=	rodent@NetBSD.org
+MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	https://github.com/gruns/furl
 COMMENT=	URL manipulation made simple
 LICENSE=	unlicense
 
-DEPENDS+=	${PYPKGPREFIX}-orderedmultidict>=0.7.1:../../databases/py-orderedmultidict
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+DEPENDS+=	${PYPKGPREFIX}-orderedmultidict>=1.0.1:../../databases/py-orderedmultidict
+DEPENDS+=	${PYPKGPREFIX}-six>=1.8.0:../../lang/py-six
+TEST_DEPENDS+=	${PYPKGPREFIX}-flake8-[0-9]*:../../devel/py-flake8
 
 USE_LANGUAGES=	# none
 
-post-install:
-	chmod a-x ${DESTDIR}${PREFIX}/${PYSITELIB}/${EGG_INFODIR}/*
-
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

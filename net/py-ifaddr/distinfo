@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2022/08/10 09:12:00 adam Exp $
+
+BLAKE2s (ifaddr-0.2.0.tar.gz) = d8ea89d809aba622d50d341d4ea7e67426135a75868e7462703ee8b65a91f1ea
+SHA512 (ifaddr-0.2.0.tar.gz) = 02597c0fda81addebbc52893d2f1f5a5f1e99820360202652c433b4869f751901c0931a9fcf8cf0b1b4f1a95c438f238e5b1cfc84511785e7a2a42d5f81bb0d6
+Size (ifaddr-0.2.0.tar.gz) = 10485 bytes

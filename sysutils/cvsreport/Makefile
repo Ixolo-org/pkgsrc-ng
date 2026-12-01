@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.12 2016/07/09 06:38:59 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.20 2022/06/28 11:35:55 wiz Exp $
 
 DISTNAME=		cvsreport-0.3.5
-PKGREVISION=		5
+PKGREVISION=		11
 CATEGORIES=		sysutils
-MASTER_SITES=		http://download.gna.org/cvsreport/cvsreport.pkg/0.3.5/
+#MASTER_SITES=		http://download.gna.org/cvsreport/cvsreport.pkg/0.3.5/
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://home.gna.org/cvsreport/
+HOMEPAGE=		https://savannah.nongnu.org/projects/cvsreport
 COMMENT=		Message reports from CVS activity
 LICENSE=		gnu-gpl-v2
 

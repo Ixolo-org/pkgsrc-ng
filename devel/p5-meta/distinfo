@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2025/04/27 05:19:47 wiz Exp $
+
+BLAKE2s (meta-0.013.tar.gz) = 95bc24b059c342a5b4ea98ecf97ea95bbc46fdb5f009272e018d0b8aed4d34ff
+SHA512 (meta-0.013.tar.gz) = 633e97f3fe7dde99a415641bd107a64197a1d5f3f1723d9b0393fd1026c1f71580cb4212b56d8535e4d7943c0f596da479106722624e994147aff5bbae05f692
+Size (meta-0.013.tar.gz) = 35284 bytes

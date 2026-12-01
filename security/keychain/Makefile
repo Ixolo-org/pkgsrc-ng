@@ -1,28 +1,50 @@
-# $NetBSD: Makefile,v 1.35 2016/09/20 12:36:09 mef Exp $
+# $NetBSD: Makefile,v 1.49 2025/11/08 19:13:40 vins Exp $
 
-DISTNAME=	keychain-2.8.3
+DISTNAME=	keychain-2.9.8
+PKGREVISION=	3
 CATEGORIES=	security
-MASTER_SITES=	http://www.funtoo.org/archive/keychain/
-EXTRACT_SUFX=	.tar.bz2
+MASTER_SITES=	${MASTER_SITE_GITHUB:=funtoo/}
 
-MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.funtoo.org/Keychain
+MAINTAINER=	vins@NetBSD.org
+HOMEPAGE=	https://www.funtoo.org/Keychain
 COMMENT=	Nice ssh-agent front-end
 LICENSE=	gnu-gpl-v2
 
-.if !exists(/usr/bin/ssh-agent)
+USE_TOOLS+=	groff perl:build pod2man
+
+.include "../../mk/bsd.prefs.mk"
+
+.if !exists(/usr/bin/ssh)
 DEPENDS+=	openssh-[0-9]*:../../security/openssh
 .endif
 
-NO_BUILD=		yes
+.if exists(${X11BASE}/bin/ssh-askpass)
+ASKPASS_PROGRAM=	${X11BASE}/bin/ssh-askpass
+.elif exists(/usr/libexec/ssh-askpass)
+ASKPASS_PROGRAM=	/usr/libexec/ssh-askpass
+.else
+DEPENDS+=		ssh-askpass-[0-9]*:../../security/ssh-askpass
+ASKPASS_PROGRAM=	${PREFIX}/bin/ssh-askpass
+.endif
 
-INSTALLATION_DIRS=	bin ${PKGMANDIR}/man1 share/doc/${PKGBASE}
+MAKE_ENV+=	ASKPASS=${ASKPASS_PROGRAM:Q}
+
+INSTALLATION_DIRS=	bin ${PKGMANDIR}/man1 share/doc/${PKGBASE} \
+			share/bash-completion/completions
 
 do-install:
 	${INSTALL_SCRIPT} ${WRKSRC}/keychain ${DESTDIR}${PREFIX}/bin
-	${INSTALL_MAN} ${WRKSRC}/keychain.1 \
+	${INSTALL_MAN} ${WRKSRC}/keychain.1	\
 		${DESTDIR}${PREFIX}/${PKGMANDIR}/man1
-	${INSTALL_DATA} ${WRKSRC}/README.md \
+	${INSTALL_DATA} ${WRKSRC}/README.md	\
 		${DESTDIR}${PREFIX}/share/doc/${PKGBASE}
+
+post-install:
+	${INSTALL_DATA} ${WRKSRC}/completions/keychain.bash	\
+		${DESTDIR}${PREFIX}/share/bash-completion/completions
+	${INSTALL_SCRIPT} ${FILESDIR}/startkeychain.sh		\
+		${DESTDIR}${PREFIX}/bin/startkeychain
+	${INSTALL_MAN} ${FILESDIR}/startkeychain.1		\
+		${DESTDIR}${PREFIX}/${PKGMANDIR}/man1
 
 .include "../../mk/bsd.pkg.mk"

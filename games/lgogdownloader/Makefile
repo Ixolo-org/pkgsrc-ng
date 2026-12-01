@@ -1,32 +1,29 @@
-# $NetBSD: Makefile,v 1.22 2016/05/08 09:13:13 wiz Exp $
+# $NetBSD: Makefile,v 1.96 2026/08/24 08:42:18 adam Exp $
 
-DISTNAME=	lgogdownloader-2.28
+DISTNAME=	lgogdownloader-3.18
+PKGREVISION=	5
 CATEGORIES=	games
-MASTER_SITES=	http://sites.google.com/site/gogdownloader/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=Sude-/}
+GITHUB_TAG=	v${PKGVERSION_NOREV}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	https://github.com/Sude-/lgogdownloader
 COMMENT=	Download games from GOG
-#LICENSE=	dwtfywtpl
+LICENSE=	public-domain # actually, dwtfywtpl
 
-BUILD_DEPENDS+=	help2man-[0-9]*:../../converters/help2man
+USE_LANGUAGES=		c c++
+USE_CXX_FEATURES=	c++17
+FORCE_CXX_STD=		c++17
+USE_TOOLS+=		pkg-config
 
-USE_LANGUAGES=	c++
-USE_CMAKE=	yes
-USE_TOOLS+=	pkg-config
-CMAKE_ARGS+=	-DPC_JSONCPP_FOUND:BOOL=1
-CMAKE_ARGS+=	-DPC_JSONCPP_INCLUDEDIRS:PATH=${BUILDLINK_PREFIX.jsoncpp}/include/json
-CMAKE_ARGS+=	-DPC_JSONCPP_LIBRARY_DIRS:PATH=${BUILDLINK_PREFIX.jsoncpp}/lib
-CMAKE_ARGS+=	-DPC_TINYXML_FOUND:BOOL=1
-CMAKE_ARGS+=	-DPC_TINYXML_LIBRARY_DIRS:PATH=${BUILDLINK_PREFIX.tinyxml}/lib
-# for man page
-CMAKE_ARGS+=	-DINSTALL_SHARE_DIR:PATH=${PREFIX}
+CMAKE_CONFIGURE_ARGS+=	-DJSONCPP_INCLUDE_DIR=${BUILDLINK_DIR}/include/json
 
+.include "../../devel/cmake/build.mk"
 .include "../../devel/boost-libs/buildlink3.mk"
-.include "../../security/liboauth/buildlink3.mk"
-.include "../../textproc/tinyxml/buildlink3.mk"
-.include "../../www/htmlcxx/buildlink3.mk"
+.include "../../textproc/tinyxml2/buildlink3.mk"
 .include "../../www/curl/buildlink3.mk"
 .include "../../misc/rhash/buildlink3.mk"
 .include "../../textproc/jsoncpp/buildlink3.mk"
+.include "../../www/tidy/buildlink3.mk"
+.include "../../mk/atomic64.mk"
 .include "../../mk/bsd.pkg.mk"

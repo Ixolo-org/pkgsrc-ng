@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2016/08/27 01:01:41 markd Exp $
+$NetBSD: distinfo,v 1.17 2024/06/07 23:55:44 markd Exp $
 
-SHA1 (krunner-5.25.0.tar.xz) = 5a4c9615196d70250b2644bb49573c0749ab41ea
-RMD160 (krunner-5.25.0.tar.xz) = fa13910d6f27ceac3e5d9f09c4c9574170881fc8
-SHA512 (krunner-5.25.0.tar.xz) = 32333c372c724f7ef6c9170ae6ec28ebbd0f972939de85baf159ca012b9fc013bb83d89e40e257155ef85ae5709e1c54eab5bf5ec51d571c4a96d1507df7fc2a
-Size (krunner-5.25.0.tar.xz) = 67096 bytes
+BLAKE2s (krunner-5.116.0.tar.xz) = 4deafaf7927f83c7cac024f6715e17e61d4b5135a6f172164d5674851c0dad20
+SHA512 (krunner-5.116.0.tar.xz) = 53fdc8e841219578a75b7d6ca67aaebd44e2208adfc99a4937c8377369f66a0f907390f49eca6d98385e3fdddc27ec1844620d7390900999d5eb966a565666c9
+Size (krunner-5.116.0.tar.xz) = 89076 bytes

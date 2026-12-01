@@ -1,33 +1,26 @@
-# $NetBSD: Makefile,v 1.130 2016/08/03 10:23:17 adam Exp $
+# $NetBSD: Makefile,v 1.154 2026/09/02 19:04:01 wiz Exp $
 
-DISTNAME=	nmap-7.12
-PKGREVISION=	1
-CATEGORIES=	net security
-MASTER_SITES=	http://nmap.org/dist/
-EXTRACT_SUFX=	.tar.bz2
+PKGREVISION= 1
+.include "Makefile.common"
 
-MAINTAINER=	pettai@NetBSD.org
-HOMEPAGE=	http://insecure.org/nmap/
 COMMENT=	Network/port scanner with OS detection
-LICENSE=	gnu-gpl-v2
-
-BUILDLINK_API_DEPENDS.libpcap+=	libpcap>=1.0.0
-BUILDLINK_API_DEPENDS.libpcre+=	libpcre>=7.6
-BUILDLINK_API_DEPENDS.openssl+=	openssl>=0.9.8
 
 USE_LANGUAGES=		c c++
 USE_LIBTOOL=		yes
 USE_TOOLS+=		gmake
 GNU_CONFIGURE=		yes
-CONFIGURE_ARGS+=	--with-liblinear=${BUILDLINK_PREFIX.liblinear}
 CONFIGURE_ARGS+=	--with-libpcap=${BUILDLINK_PREFIX.libpcap}
-CONFIGURE_ARGS+=	--with-libpcre=${BUILDLINK_PREFIX.pcre}
+CONFIGURE_ARGS+=	--with-libpcre=${BUILDLINK_PREFIX.pcre2}
+CONFIGURE_ARGS+=	--with-libssh2=${BUILDLINK_PREFIX.libssh2}
 CONFIGURE_ARGS+=	--with-openssl=${BUILDLINK_PREFIX.openssl}
+CONFIGURE_ARGS+=	--without-ndiff # provided by net/ndiff
 CONFIGURE_ARGS+=	--without-subversion
+CONFIGURE_ARGS+=	--without-zenmap # provided by net/zenmap
+CONFIGURE_ARGS+=	--without-libnl
 
 BUILD_DEFS+=		IPV6_READY
 
-TEST_TARGET+=		check
+TEST_TARGET=		check
 
 .include "options.mk"
 
@@ -67,9 +60,9 @@ pre-build:
 post-install:
 	${RM} -f ${DESTDIR}${PREFIX}/bin/uninstall_*
 
-.include "../../devel/pcre/buildlink3.mk"
-.include "../../math/liblinear/buildlink3.mk"
+.include "../../devel/pcre2/buildlink3.mk"
+BUILDLINK_API_DEPENDS.libpcap+=	libpcap>=1.1.0
 .include "../../net/libpcap/buildlink3.mk"
 .include "../../security/openssl/buildlink3.mk"
-#.include "../../devel/subversion-base/buildlink3.mk"
+.include "../../security/libssh2/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

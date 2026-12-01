@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.9 2015/11/03 03:28:07 agc Exp $
+$NetBSD: distinfo,v 1.13 2023/06/27 02:36:25 wen Exp $
 
-SHA1 (Data-Section-0.200006.tar.gz) = b0ceb283a8ddc6ee9f99b654eafd89cb389a0865
-RMD160 (Data-Section-0.200006.tar.gz) = 397c7e168d3684a724710789b1293a4689c89f5e
-SHA512 (Data-Section-0.200006.tar.gz) = 8e5cc644bbee6bccde66fbd2e622fb33cb45e0950cc48abd052d0698965f6903b01a3deac251c27106165903219531e33083305233f21651f49541feefdec1b2
-Size (Data-Section-0.200006.tar.gz) = 19396 bytes
+BLAKE2s (Data-Section-0.200008.tar.gz) = f8d0647106fea1291220b99d8f2354b0a29b41cd9c8c0fec761440198adacad9
+SHA512 (Data-Section-0.200008.tar.gz) = 5fc8b25b1af8cdae5dca407bc039578e92bfc0b3bcfa2c01cdddf36ea30840f7eeeb336859a2e50719713c2675f2c1eb74c8832724d99ba4db92c47c65a860e3
+Size (Data-Section-0.200008.tar.gz) = 22583 bytes

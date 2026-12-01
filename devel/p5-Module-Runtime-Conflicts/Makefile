@@ -1,12 +1,13 @@
-# $NetBSD: Makefile,v 1.5 2016/07/15 11:56:04 wen Exp $
+# $NetBSD: Makefile,v 1.16 2026/07/16 19:02:51 wiz Exp $
 
 DISTNAME=		Module-Runtime-Conflicts-0.003
 PKGNAME=		p5-${DISTNAME}
+PKGREVISION=		10
 CATEGORIES=		devel perl5
 MASTER_SITES=		${MASTER_SITE_PERL_CPAN:=Module/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://search.cpan.org/dist/Module-Runtime-Conflicts/
+HOMEPAGE=		https://metacpan.org/release/Module-Runtime-Conflicts
 COMMENT=		Provide information on conflicts for Module::Runtime
 LICENSE=		${PERL5_LICENSE}
 

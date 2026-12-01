@@ -1,14 +1,15 @@
-# $NetBSD: Makefile,v 1.30 2012/10/02 20:11:52 asau Exp $
+# $NetBSD: Makefile,v 1.33 2021/12/08 16:05:23 adam Exp $
 #
 
 DISTNAME=	sablevm-1.13
-PKGREVISION=	5
+PKGREVISION=	7
 CATEGORIES=	lang
 MASTER_SITES=	http://sablevm.org/download/release/1.13/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	http://sablevm.org/
 COMMENT=	SableVM free Java virtual machine
+LICENSE=	gnu-lgpl-v2.1
 
 DEPENDS+=	sablevm-classpath-1.13nb1:../../lang/sablevm-classpath
 

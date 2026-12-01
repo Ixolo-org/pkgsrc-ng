@@ -1,15 +1,15 @@
-# $NetBSD: Makefile,v 1.14 2016/07/09 06:37:49 wiz Exp $
+# $NetBSD: Makefile,v 1.21 2025/01/27 20:21:14 rillig Exp $
 
 DISTNAME=	nas-1.9.1.src
 PKGNAME=	nas-auscope-1.9.1
-PKGREVISION=	5
+PKGREVISION=	10
 CATEGORIES=	audio
 MASTER_SITES=	http://nas.codebrilliance.com/nas/
-LICENSE=	frink-license
 
 MAINTAINER=	markd@NetBSD.org
-HOMEPAGE=	http://radscan.com/nas.html
+HOMEPAGE=	https://radscan.com/nas.html
 COMMENT=	Network Audio System Protocol Filter
+LICENSE=	frink-license
 
 DEPENDS+=	p5-perl-headers-${OS_VERSION}{,nb*}:../../devel/p5-perl-headers
 

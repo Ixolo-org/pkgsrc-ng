@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.11 2015/11/04 02:47:09 agc Exp $
+$NetBSD: distinfo,v 1.14 2021/10/26 11:29:59 nia Exp $
 
-SHA1 (HTML-Template-2.95.tar.gz) = 8182e47778ee498214fdfdb035310c627aa939fb
-RMD160 (HTML-Template-2.95.tar.gz) = 0f793b13716af729366df089970b3f15e3aa34d4
-SHA512 (HTML-Template-2.95.tar.gz) = 4b52856c7ac97a6c7985c73492aa5074f90b6b7f89dfb2434487a2cfeb9d521e55afe4e77c33285042e3d391fe6e9fc86a3f58bb6850d94f1331bb7be9809be7
-Size (HTML-Template-2.95.tar.gz) = 91083 bytes
+BLAKE2s (HTML-Template-2.97.tar.gz) = d48c39f56d7d2a4650917071af33fbfba4e1286c79c7edd9bdd56079617981f0
+SHA512 (HTML-Template-2.97.tar.gz) = e1cb68db24db1692c0fb3838739798e5716340e3e78260ee95614af5bf29ee100cc86bbd15a2dda3bb98c7f2ecdf0e3ff8ca7775171a44d9ed347d7f9c850783
+Size (HTML-Template-2.97.tar.gz) = 88236 bytes

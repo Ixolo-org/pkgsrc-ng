@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.8 2022/09/11 19:18:46 rhialto Exp $
+
+BLAKE2s (ArrowType-Recursive-1.085.zip) = 1325f719586168e5707a594d8f9b1ae9903f0368b97551e1f5136b9bab8c2aa6
+SHA512 (ArrowType-Recursive-1.085.zip) = b161242ad6b77fdbe2a9b4452cb1bc5828c35a26c4ade550c279d1dbb174606049219b60de3723c7f42a01055c2bd897aa4cd1fac5eca9504ed2773d968fce60
+Size (ArrowType-Recursive-1.085.zip) = 50440082 bytes

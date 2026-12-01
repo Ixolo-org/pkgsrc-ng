@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.12 2025/12/27 21:00:00 adam Exp $
+
+BLAKE2s (willow-1.12.0.tar.gz) = cc2b1f90923547af0c60394ce68ca211ed77b688580f65fd642a42e0494b7f3a
+SHA512 (willow-1.12.0.tar.gz) = 13c735ea4fd2ffbe940ab85773d4fed769fda4b466213e9a31a03beda773903394a1d7e153aa36a5ee743b0bb98d8fd1fb09040d8367c3ef41e9dca7848239df
+Size (willow-1.12.0.tar.gz) = 113747 bytes

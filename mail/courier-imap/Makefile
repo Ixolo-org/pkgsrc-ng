@@ -1,21 +1,22 @@
-# $NetBSD: Makefile,v 1.82 2016/07/09 06:38:28 wiz Exp $
+# $NetBSD: Makefile,v 1.96 2026/09/02 19:03:15 wiz Exp $
 
-DISTNAME=	courier-imap-4.10.0
-PKGREVISION=	6
+DISTNAME=	courier-imap-5.2.6
+PKGREVISION=	
+PKGREVISION=	2
 CATEGORIES=	mail
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=courier/}
-EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 COMMENT=	IMAP server for access to maildir-style mailboxes
-HOMEPAGE=	http://www.courier-mta.org/imap/
+HOMEPAGE=	https://www.courier-mta.org/imap/
 
-DEPENDS+=	courier-maildir>=0.65.0:../../mail/courier-maildir
-DEPENDS+=	couriertcpd>=0.65.0:../../net/couriertcpd
+DEPENDS+=	courier-maildir>=1.3.5:../../mail/courier-maildir
+DEPENDS+=	couriertcpd>=1.3.5:../../net/couriertcpd
 
-USE_TOOLS+=		env gmake perl
+USE_TOOLS+=		env gmake perl realpath
 USE_LANGUAGES=		c c++
 USE_LIBTOOL=		yes
+
+LIBS.SunOS+=		-lnsl
 
 .include "options.mk"
 
@@ -55,14 +56,16 @@ RCD_SCRIPTS=		courierimap courierimaps courierpop courierpops
 SMF_METHODS=		courier-imap
 
 SUBST_CLASSES+=		courier
-SUBST_FILES.courier=	imap/imapd-ssl.dist.in imap/imapd.8.in		\
-			imap/imapd.cnf.openssl.in imap/imapd.dist.in	\
-			imap/mkimapdcert.8.in imap/mkimapdcert.html.in	\
-			imap/mkimapdcert.in imapd-ssl.rc.in imapd.rc.in
-SUBST_FILES.courier+=	imap/courierpop3d.8.in imap/mkpop3dcert.8.in	\
-			imap/mkpop3dcert.html.in imap/mkpop3dcert.in	\
-			imap/pop3d-ssl.dist.in imap/pop3d.cnf.openssl.in \
-			imap/pop3d.dist.in pop3d-ssl.rc.in pop3d.rc.in
+SUBST_FILES.courier=	libs/imap/imapd-ssl.dist.in
+SUBST_FILES.courier+=	libs/imap/imapd.8.in
+SUBST_FILES.courier+=	libs/imap/imapd.dist.in
+SUBST_FILES.courier+=	libs/imap/mkpop3dcert.html.in
+SUBST_FILES.courier+=	libs/imap/pop3d-ssl.dist.in
+SUBST_FILES.courier+=	libs/imap/pop3d.dist.in
+SUBST_FILES.courier+=	imapd-ssl.rc.in
+SUBST_FILES.courier+=	imapd.rc.in
+SUBST_FILES.courier+=	pop3d-ssl.rc.in
+SUBST_FILES.courier+=	pop3d.rc.in
 SUBST_SED.courier=	-e "s|^IMAPDSTART=.*|IMAPDSTART=YES|g"
 SUBST_SED.courier+=	-e "s|^IMAPDSSLSTART=.*|IMAPDSSLSTART=YES|g"
 SUBST_SED.courier+=	-e "s|^POP3DSTART=.*|POP3DSTART=YES|g"
@@ -78,19 +81,23 @@ SUBST_SED.courier+=	-e "s|@sbindir@/pop3login|@libexecdir@/courierpop3login|g"
 SUBST_SED.courier+=	-e "s|@bindir@/pop3d|@libexecdir@/courierpop3d|g"
 SUBST_STAGE.courier=	pre-configure
 
+# configure: Cannot obtain information for user courier: Undefined error: 0
+NOT_FOR_UNPRIVILEGED=	yes
+
 .include "../../security/courier-authlib/buildlink3.mk"
 
 post-install:
 	${INSTALL_DATA_DIR} ${DESTDIR}${EGDIR}
 	${INSTALL_DATA_DIR} ${DESTDIR}${DOCDIR}/imap
-	${INSTALL_DATA} ${WRKSRC}/imap/BUGS.html ${DESTDIR}${DOCDIR}/imap
-	${INSTALL_DATA} ${WRKSRC}/imap/README.html ${DESTDIR}${DOCDIR}/imap
-	${INSTALL_DATA} ${WRKSRC}/imap/README.proxy.html ${DESTDIR}${DOCDIR}/imap
-	${INSTALL_DATA} ${WRKSRC}/imap/courierpop3d.html ${DESTDIR}${DOCDIR}
-	${INSTALL_DATA} ${WRKSRC}/imap/imapd.html ${DESTDIR}${DOCDIR}
-	${INSTALL_DATA} ${WRKSRC}/imap/mkimapdcert.html ${DESTDIR}${DOCDIR}
-	${INSTALL_DATA} ${WRKSRC}/imap/mkpop3dcert.html ${DESTDIR}${DOCDIR}
-	${INSTALL_DATA} ${WRKSRC}/imap/imapd.pam ${DESTDIR}${EGDIR}/imap.authpam
-	${INSTALL_DATA} ${WRKSRC}/imap/pop3d.pam ${DESTDIR}${EGDIR}/pop3.authpam
+	${INSTALL_DATA} ${WRKSRC}/libs/imap/BUGS.html ${DESTDIR}${DOCDIR}/imap
+	${INSTALL_DATA} ${WRKSRC}/libs/imap/README.proxy.html ${DESTDIR}${DOCDIR}/imap
+	${INSTALL_DATA} ${WRKSRC}/libs/imap/courierpop3d.html ${DESTDIR}${DOCDIR}
+	${INSTALL_DATA} ${WRKSRC}/libs/imap/imapd.html ${DESTDIR}${DOCDIR}
+	${INSTALL_DATA} ${WRKSRC}/libs/imap/makeimapaccess.html ${DESTDIR}${DOCDIR}
+	${INSTALL_DATA} ${WRKSRC}/libs/imap/mkdhparams.html ${DESTDIR}${DOCDIR}
+	${INSTALL_DATA} ${WRKSRC}/libs/imap/mkimapdcert.html ${DESTDIR}${DOCDIR}
+	${INSTALL_DATA} ${WRKSRC}/libs/imap/mkpop3dcert.html ${DESTDIR}${DOCDIR}
+	${INSTALL_DATA} ${WRKSRC}/libs/imap/imapd.pam ${DESTDIR}${EGDIR}/imap.authpam
+	${INSTALL_DATA} ${WRKSRC}/libs/imap/pop3d.pam ${DESTDIR}${EGDIR}/pop3.authpam
 
 .include "../../mk/bsd.pkg.mk"

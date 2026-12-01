@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.14 2016/06/08 19:22:38 wiz Exp $
+# $NetBSD: Makefile,v 1.26 2026/07/16 19:01:59 wiz Exp $
 
 DISTNAME=	Carp-REPL-0.18
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	1
+PKGREVISION=	11
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Carp/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Carp-REPL/
+HOMEPAGE=	https://metacpan.org/release/Carp-REPL
 COMMENT=	Perl 5 read-eval-print-loop on die and/or warn
 LICENSE=	${PERL5_LICENSE}
 
@@ -23,7 +23,7 @@ DEPENDS+=	p5-Lexical-Persistence-[0-9]*:../../devel/p5-Lexical-Persistence
 DEPENDS+=	p5-namespace-clean-[0-9]*:../../devel/p5-namespace-clean
 
 # For test target
-BUILD_DEPENDS+=	p5-Test-Expect-[0-9]*:../../devel/p5-Test-Expect
+TOOL_DEPENDS+=	p5-Test-Expect-[0-9]*:../../devel/p5-Test-Expect
 
 .include "../../lang/perl5/module.mk"
 .include "../../mk/bsd.pkg.mk"

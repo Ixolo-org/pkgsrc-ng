@@ -1,18 +1,26 @@
-$NetBSD: patch-panel-plugin_cmdspawn.c,v 1.1 2015/04/21 08:56:40 jperkin Exp $
+$NetBSD: patch-panel-plugin_cmdspawn.c,v 1.5 2023/04/19 23:53:15 gutteridge Exp $
 
 Fix SunOS build.
---- panel-plugin/cmdspawn.c.orig	2012-05-10 02:09:21.000000000 +0000
+
+--- panel-plugin/cmdspawn.c.orig	2023-04-16 22:44:15.000000000 +0000
 +++ panel-plugin/cmdspawn.c
-@@ -12,7 +12,7 @@
-  *  version 2.1 of the License, or (at your option) any later version.
+@@ -24,6 +24,7 @@
+ /* Posix-compliance to make sure that only the calling thread is
+    duplicated, not the whole process (e.g Solaris) */
  
-  *  This library is distributed in the hope that it will be useful,
-- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  but WITHGENMON_OUT ANY WARRANTY; without even the implied warranty of
-  *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
-  *  Lesser General Public License for more details.
++#if !defined(__sun) || (!defined(_XOPEN_SOURCE) && (__STDC_VERSION__-0 < 199901L))
+ #ifndef _POSIX_C_SOURCE
+ #define _POSIX_C_SOURCE 199506L
+ #endif
+@@ -31,6 +32,7 @@
+ #ifndef _XOPEN_SOURCE
+ #define _XOPEN_SOURCE 500
+ #endif
++#endif
  
-@@ -59,12 +59,12 @@ char *genmon_Spawn (char **argv, int wai
+ #ifdef HAVE_CONFIG_H
+ #include <config.h>
+@@ -58,12 +60,12 @@ char *genmon_Spawn (char **argv, int wai
   /* Spawn a command and capture its output from stdout or stderr */
   /* Return allocated string on success, otherwise NULL */
  {
@@ -28,14 +36,16 @@ Fix SunOS build.
      int             status;
      int             i, j, k;
      char           *str = NULL;
-@@ -73,19 +73,19 @@ char *genmon_Spawn (char **argv, int wai
+@@ -73,20 +75,20 @@ char *genmon_Spawn (char **argv, int wai
          fprintf (stderr, "Spawn() error: No parameters passed!\n");
          return (NULL);
      }
 -    for (i = 0; i < OUT_ERR; i++)
 +    for (i = 0; i < GENMON_OUT_ERR; i++)
          pipe (aaiPipe[i]);
-     switch (pid = fork ()) {
+ 
+     switch (pid = fork ()) 
+     {
          case -1:
              perror ("fork()");
 -            for (i = 0; i < OUT_ERR; i++)
@@ -44,14 +54,13 @@ Fix SunOS build.
                      close (aaiPipe[i][j]);
              return (NULL);
          case 0:
-             close(0); /* stdin is not used in child */
              /* Redirect stdout/stderr to associated pipe's write-ends */
--            for (i = 0; i < OUT_ERR; i++) {
-+            for (i = 0; i < GENMON_OUT_ERR; i++) {
+-            for (i = 0; i < OUT_ERR; i++) 
++            for (i = 0; i < GENMON_OUT_ERR; i++) 
+             {
                  j = i + 1; // stdout/stderr file descriptor
-                 close (j);
                  k = dup2 (aaiPipe[i][WR], j);
-@@ -100,7 +100,7 @@ char *genmon_Spawn (char **argv, int wai
+@@ -102,7 +104,7 @@ char *genmon_Spawn (char **argv, int wai
          exit (-1);
      }
  
@@ -60,12 +69,13 @@ Fix SunOS build.
          close (aaiPipe[i][WR]); /* close write end of pipes in parent */
  
      /* Wait for child completion */
-@@ -113,16 +113,16 @@ char *genmon_Spawn (char **argv, int wai
+@@ -116,17 +118,17 @@ char *genmon_Spawn (char **argv, int wai
          }
  
          /* Read stdout/stderr pipes' read-ends */
--        for (i = 0; i < OUT_ERR; i++) {
-+        for (i = 0; i < GENMON_OUT_ERR; i++) {
+-        for (i = 0; i < OUT_ERR; i++) 
++        for (i = 0; i < GENMON_OUT_ERR; i++) 
+         {
              aoPoll[i].fd = aaiPipe[i][RD];
              aoPoll[i].events = POLLIN;
              aoPoll[i].revents = 0;
@@ -81,7 +91,7 @@ Fix SunOS build.
              goto End;
  
          j = 0;
-@@ -143,7 +143,7 @@ char *genmon_Spawn (char **argv, int wai
+@@ -148,7 +150,7 @@ char *genmon_Spawn (char **argv, int wai
  
      End:
      /* Close read end of pipes */

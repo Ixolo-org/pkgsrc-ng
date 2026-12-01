@@ -1,28 +1,32 @@
-# $NetBSD: Makefile,v 1.7 2015/11/25 12:50:58 jperkin Exp $
+# $NetBSD: Makefile,v 1.11 2026/01/08 15:55:23 ryoon Exp $
 #
 
-DISTNAME=	SKK-JISYO.L.${SKKJISYO_VERS}
-PKGNAME=	skk-jisyo-cdb-${SKKJISYO_VERS}
+DISTNAME=	skk-jisyo
+PKGNAME=	skk-jisyo-cdb-${SKKJISYO_DATE}
+PKGREVISION=	1
 CATEGORIES=	japanese inputmethod
-MASTER_SITES=	${MASTER_SITE_FREEBSD_LOCAL:=matusita/skk-jisyo/}
-EXTRACT_SUFX=	.bz2
+MASTER_SITES=	${MASTER_SITE_GITHUB:=skk-dev/}
+GITHUB_PROJECT=	dict
+GITHUB_TAG=	00896147273037623f6416684ef586ab17297be2
+EXTRACT_SUFX=	.tar.gz
 
 MAINTAINER=	ryoon@NetBSD.org
-HOMEPAGE=	http://openlab.ring.gr.jp/skk/wiki/wiki.cgi?page=SKK%BC%AD%BD%F1
+HOMEPAGE=	https://github.com/skk-dev/dict
 COMMENT=	Dictionary collection for SKK
 LICENSE=	gnu-gpl-v2
 
-WRKSRC=	${WRKDIR}
-
-BUILD_DEPENDS+=	tinycdb-[0-9]*:../../databases/tinycdb
+TOOL_DEPENDS+=	tinycdb-[0-9]*:../../databases/tinycdb
 
 USE_LANGUAGES=	# empty
 
-SKKJISYO_VERS=	201212
+SKKJISYO_DATE=	20240117
 
 INSTALLATION_DIRS+=	${PREFIX}/share/skk
 
+SKK_DICTS=		SKK-JISYO.L SKK-JISYO.JIS3_4
+
 do-build:
+.for dict in ${SKK_DICTS}
 	LC_ALL=C ${AWK} '/^[^;]/ { \
 			s = substr($$0, index($$0, " ") + 1); \
 			print "+" length($$1) "," length(s) ":" $$1 "->" s; \
@@ -30,13 +34,15 @@ do-build:
 		END { \
 			print ""; \
 		}' \
-		< ${WRKDIR}/SKK-JISYO.L.${SKKJISYO_VERS} | \
+		< ${WRKSRC}/${dict} | \
 	${LOCALBASE}/bin/cdb -c -t - \
-		${WRKDIR}/SKK-JISYO.L.${SKKJISYO_VERS}.cdb
-
+		${WRKSRC}/${dict}.cdb
+.endfor
 
 do-install:
-	${INSTALL_DATA} ${WRKDIR}/SKK-JISYO.L.${SKKJISYO_VERS}.cdb \
-		${DESTDIR}${PREFIX}/share/skk/SKK-JISYO.L.cdb
+.for dict in ${SKK_DICTS}
+	${INSTALL_DATA} ${WRKSRC}/${dict}.cdb \
+		${DESTDIR}${PREFIX}/share/skk
+.endfor
 
 .include "../../mk/bsd.pkg.mk"

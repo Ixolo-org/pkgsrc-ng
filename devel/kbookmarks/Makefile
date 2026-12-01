@@ -1,13 +1,14 @@
-# $NetBSD: Makefile,v 1.3 2016/08/21 21:17:57 markd Exp $
+# $NetBSD: Makefile,v 1.80 2026/09/02 19:01:27 wiz Exp $
 
 DISTNAME=	kbookmarks-${KF5VER}
+PKGREVISION=	10
 CATEGORIES=	devel
 
 HOMEPAGE=	https://community.kde.org/Frameworks
 COMMENT=	Support for bookmarks and the XBEL format
 LICENSE=	gnu-lgpl-v2.1
 
-.include "../../meta-pkgs/kf5/Makefile.common"
+.include "../../meta-pkgs/kde/kf5.mk"
 
 .include "../../x11/kxmlgui/buildlink3.mk"
 .include "../../x11/qt5-qtbase/buildlink3.mk"

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2024/02/10 12:03:20 ryoon Exp $
+
+BLAKE2s (fcitx5-hangul-5.1.1.tar.xz) = 9911a79dc4ce21a8416cca003cb5a13c55de40b07a846577b64087d43637d48c
+SHA512 (fcitx5-hangul-5.1.1.tar.xz) = 7b16a81cee1448de2428a96f89ce0a4e41f51e8c3f9beb930b068147ef7d93e227081f65ede0d799d1e15692e4742da3ab864fb652fa1812bd5de24da7e3a2f7
+Size (fcitx5-hangul-5.1.1.tar.xz) = 39296 bytes

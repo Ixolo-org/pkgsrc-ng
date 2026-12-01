@@ -1,16 +1,16 @@
-# $NetBSD: Makefile,v 1.26 2015/04/25 14:20:31 tnn Exp $
-#
+# $NetBSD: Makefile,v 1.49 2026/09/02 19:01:21 wiz Exp $
 
 DISTNAME=	SDL_Pango-0.1.2
-PKGREVISION=	20
+PKGREVISION=	39
 CATEGORIES=	devel
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=sdlpango/}
 
 PATCHFILES+=	SDL_Pango-0.1.2-API-adds.patch
 PATCH_SITES+=	http://zarb.org/~gc/t/
+PATCH_DIST_STRIP=       -p0
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://sdlpango.sourceforge.net/
+HOMEPAGE=	https://sdlpango.sourceforge.net/
 COMMENT=	Connects the text rendering engine of GNOME 2.x. with SDL
 LICENSE=	gnu-lgpl-v2.1
 

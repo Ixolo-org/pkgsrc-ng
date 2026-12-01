@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.15 2016/08/04 17:03:33 ryoon Exp $
+# $NetBSD: Makefile,v 1.50 2026/09/02 19:00:56 wiz Exp $
 
 MPG123_MODULE=	pulse
 

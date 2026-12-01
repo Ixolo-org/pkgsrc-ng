@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.34 2016/08/03 10:22:13 adam Exp $
+# $NetBSD: buildlink3.mk,v 1.63 2026/09/02 19:02:32 wiz Exp $
 #
 
 BUILDLINK_TREE+=	clutter
@@ -7,13 +7,13 @@ BUILDLINK_TREE+=	clutter
 CLUTTER_BUILDLINK3_MK:=
 
 BUILDLINK_API_DEPENDS.clutter+=	clutter>=1.0.0
-BUILDLINK_ABI_DEPENDS.clutter+=	clutter>=1.22.2nb1
+BUILDLINK_ABI_DEPENDS.clutter+=	clutter>=1.26.2nb24
 BUILDLINK_PKGSRCDIR.clutter?=	../../graphics/clutter
 
 pkgbase := clutter
 .include "../../mk/pkg-build-options.mk"
 
-.if !empty(PKG_BUILD_OPTIONS.clutter:Mx11)
+.if ${PKG_BUILD_OPTIONS.clutter:Mx11}
 BUILDLINK_API_DEPENDS.MesaLib+=	MesaLib>=7.0
 .include "../../graphics/MesaLib/buildlink3.mk"
 .include "../../x11/libX11/buildlink3.mk"
@@ -21,10 +21,10 @@ BUILDLINK_API_DEPENDS.MesaLib+=	MesaLib>=7.0
 .include "../../x11/libXcomposite/buildlink3.mk"
 .include "../../x11/libXi/buildlink3.mk"
 .include "../../graphics/gdk-pixbuf2/buildlink3.mk"
-.include "../../graphics/cairo-gobject/buildlink3.mk"
+.include "../../graphics/cairo/buildlink3.mk"
 .endif
 
-.include "../../devel/atk/buildlink3.mk"
+.include "../../devel/at-spi2-core/buildlink3.mk"
 .include "../../devel/glib2/buildlink3.mk"
 .include "../../devel/pango/buildlink3.mk"
 .include "../../graphics/cogl/buildlink3.mk"

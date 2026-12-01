@@ -1,4 +1,4 @@
-@comment $NetBSD: PLIST,v 1.7 2016/02/07 15:29:34 leot Exp $
+@comment $NetBSD: PLIST,v 1.14 2026/08/21 11:52:39 adam Exp $
 bin/gammu
 bin/gammu-config
 bin/gammu-smsd
@@ -34,11 +34,11 @@ include/gammu/gammu-unicode.h
 include/gammu/gammu-wap.h
 include/gammu/gammu.h
 lib/libGammu.so
-lib/libGammu.so.7
-lib/libGammu.so.7.${PKGVERSION}
+lib/libGammu.so.8
+lib/libGammu.so.8.${PKGVERSION}
 lib/libgsmsd.so
-lib/libgsmsd.so.7
-lib/libgsmsd.so.7.${PKGVERSION}
+lib/libgsmsd.so.8
+lib/libgsmsd.so.8.${PKGVERSION}
 lib/pkgconfig/gammu-smsd.pc
 lib/pkgconfig/gammu.pc
 man/man1/gammu-config.1
@@ -89,7 +89,10 @@ share/doc/gammu/examples/php/smsd-mysql-list/sms.php
 share/doc/gammu/examples/sms-read.c
 share/doc/gammu/examples/sms-send.c
 share/doc/gammu/examples/smsd.c
+share/doc/gammu/examples/sql/mssql.sql
+share/doc/gammu/examples/sql/mysql-legacy.sql
 share/doc/gammu/examples/sql/mysql.sql
+share/doc/gammu/examples/sql/oracle.sql
 share/doc/gammu/examples/sql/pgsql.sql
 share/doc/gammu/examples/sql/sqlite.sql
 share/doc/gammu/manual/c/api.rst
@@ -151,6 +154,7 @@ share/doc/gammu/manual/project/index.rst
 share/doc/gammu/manual/project/install.rst
 share/doc/gammu/manual/project/localization.rst
 share/doc/gammu/manual/project/motivation.rst
+share/doc/gammu/manual/project/releasing.rst
 share/doc/gammu/manual/project/roadmap.rst
 share/doc/gammu/manual/project/testing.rst
 share/doc/gammu/manual/project/versioning.rst
@@ -171,7 +175,6 @@ share/doc/gammu/manual/protocol/samsung.rst
 share/doc/gammu/manual/protocol/sonim.rst
 share/doc/gammu/manual/protocol/tdma_5120.rst
 share/doc/gammu/manual/python/data.rst
-share/doc/gammu/manual/python/examples.rst
 share/doc/gammu/manual/python/exceptions.rst
 share/doc/gammu/manual/python/gammu.rst
 share/doc/gammu/manual/python/index.rst
@@ -248,6 +251,8 @@ share/locale/it/LC_MESSAGES/gammu.mo
 share/locale/it/LC_MESSAGES/libgammu.mo
 share/locale/ko/LC_MESSAGES/gammu.mo
 share/locale/ko/LC_MESSAGES/libgammu.mo
+share/locale/nb_NO/LC_MESSAGES/gammu.mo
+share/locale/nb_NO/LC_MESSAGES/libgammu.mo
 share/locale/nl/LC_MESSAGES/gammu.mo
 share/locale/nl/LC_MESSAGES/libgammu.mo
 share/locale/pl/LC_MESSAGES/gammu.mo

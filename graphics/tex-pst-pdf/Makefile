@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.6 2016/08/07 10:38:00 markd Exp $
+# $NetBSD: Makefile,v 1.12 2021/02/15 11:03:11 markd Exp $
 
 DISTNAME=	pst-pdf
-PKGNAME=	tex-${DISTNAME}-1.2a
-TEXLIVE_REV=	41710
+PKGNAME=	tex-${DISTNAME}-1.2f
+TEXLIVE_REV=	56622
 
 MAINTAINER=	minskim@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/pst-pdf
+HOMEPAGE=	https://ctan.org/pkg/pst-pdf
 COMMENT=	Make PDF versions of graphics by processing between runs
-LICENSE=	lppl-1.3c
+LICENSE=	lppl-1.2
 
 CONFLICTS=	texlive-pdftools<2011
 DEPENDS+=	dvipsk-[0-9]*:../../print/dvipsk

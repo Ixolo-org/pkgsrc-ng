@@ -1,6 +1,6 @@
-# $NetBSD: Makefile,v 1.3 2016/07/19 14:55:07 taca Exp $
+# $NetBSD: Makefile,v 1.6 2025/05/19 15:36:00 taca Exp $
 
-DISTNAME=	Net_URL2-2.2.1
+DISTNAME=	Net_URL2-2.2.3
 CATEGORIES=	net
 
 MAINTAINER=	pkgsrc-users@NetBSD.org

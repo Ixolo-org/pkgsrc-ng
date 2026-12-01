@@ -1,18 +1,21 @@
-# $NetBSD: Makefile,v 1.1 2015/10/14 21:35:28 wiz Exp $
+# $NetBSD: Makefile,v 1.5 2022/12/22 06:26:20 vins Exp $
 
 DISTNAME=	glw-8.0.0
+PKGREVISION=	2
 CATEGORIES=	graphics
-MASTER_SITES=	ftp://ftp.freedesktop.org/pub/mesa/glw/
+MASTER_SITES=	https://mesa.freedesktop.org/archive/glw/
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://cgit.freedesktop.org/mesa/glw/
+HOMEPAGE=	https://cgit.freedesktop.org/mesa/glw/
 COMMENT=	GL widget for Athena and Motif
-#LICENSE=	http://cgit.freedesktop.org/mesa/glw/tree/README
+LICENSE=	sgi-free-software-b-v2.0
 
 GNU_CONFIGURE=	yes
 USE_LIBTOOL=	yes
 USE_TOOLS+=	pkg-config
+
+.include "options.mk"
 
 PKGCONFIG_OVERRIDE+=	glw.pc.in
 

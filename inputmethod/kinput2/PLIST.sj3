@@ -1,0 +1,6 @@
+@comment $NetBSD: PLIST.sj3,v 1.1 2026/07/25 12:57:02 wiz Exp $
+lib/X11/sj3def/sjhk
+lib/X11/sj3def/sjrc
+lib/X11/sj3def/sjrk
+lib/X11/sj3def/sjsb
+lib/X11/sj3def/sjzh

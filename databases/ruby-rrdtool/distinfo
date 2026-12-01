@@ -1,7 +1,5 @@
-$NetBSD: distinfo,v 1.6 2016/04/23 06:23:49 adam Exp $
+$NetBSD: distinfo,v 1.16 2026/08/09 17:10:25 wiz Exp $
 
-SHA1 (rrdtool-1.6.0.tar.gz) = 9866b41bda9416188f236d61d24f185b173fd571
-RMD160 (rrdtool-1.6.0.tar.gz) = 90bb6dc4a19c296fb67bb83094f6308396e591c0
-SHA512 (rrdtool-1.6.0.tar.gz) = 45a8f16a2bda9d497c5f39de80236adb7a5bd054a14755c4d130f21cd6430bd0a76caef9632994be56fd1ea2364eb218687ea8ebf945a71ca411221c248f3ebd
-Size (rrdtool-1.6.0.tar.gz) = 2186538 bytes
-SHA1 (patch-extconf.rb) = 18cce3cb95afd81ea30c03bad4e2a1717c7ab982
+BLAKE2s (rrdtool-1.11.0.tar.gz) = 25d15949016f89e327b2ec38f68fb97f4847fe1a971ded91af0f56f4f71986af
+SHA512 (rrdtool-1.11.0.tar.gz) = 3b84bb3370ef7a6e8eb98aa17074bdc6a507b14dc13e3982226bd08d3aadb88a4c92e75247fb920aecd1c48f7ad44e2ec3d9559fdafcc7a112150ec4df47e7a1
+Size (rrdtool-1.11.0.tar.gz) = 2994499 bytes

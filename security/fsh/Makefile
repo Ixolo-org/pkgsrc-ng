@@ -1,18 +1,18 @@
-# $NetBSD: Makefile,v 1.25 2014/05/17 16:10:48 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.32 2023/12/25 16:53:27 wiz Exp $
 
 DISTNAME=	fsh-1.2
-PKGREVISION=	6
+PKGREVISION=	10
 CATEGORIES=	security net
-MASTER_SITES=	ftp://ftp.lysator.liu.se/pub/unix/fsh/ \
-		http://www.lysator.liu.se/fsh/
+MASTER_SITES=	ftp://ftp.lysator.liu.se/pub/unix/fsh/
+MASTER_SITES+=	http://www.lysator.liu.se/fsh/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.lysator.liu.se/fsh/
+HOMEPAGE=	https://www.lysator.liu.se/fsh/
 COMMENT=	Fast remote command execution
 
 GNU_CONFIGURE=	YES
 INFO_FILES=	yes
+USE_TOOLS+=	gsed
 
 CONFIGURE_ENV+=	PYTHON=${PYTHONBIN:Q}
 

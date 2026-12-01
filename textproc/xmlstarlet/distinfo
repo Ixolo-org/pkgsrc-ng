@@ -1,6 +1,9 @@
-$NetBSD: distinfo,v 1.10 2015/11/04 02:00:16 agc Exp $
+$NetBSD: distinfo,v 1.17 2025/05/01 15:16:21 tnn Exp $
 
-SHA1 (xmlstarlet-1.3.1.tar.gz) = e78fe51bd2a420cd5ddcecf989d369745a8473d8
-RMD160 (xmlstarlet-1.3.1.tar.gz) = 6fc83601a28a1cfe78048b42edb79aeb222e030b
-SHA512 (xmlstarlet-1.3.1.tar.gz) = 617ab0f295e5414520d90dc6cbfe40c2ad084d0450fd1922a2b9467ed3be849e2f83c52a998a247eab78ddb2206b4ce35c7c0b1c40ce67c197e7a5dc23b34090
-Size (xmlstarlet-1.3.1.tar.gz) = 385752 bytes
+BLAKE2s (xmlstarlet-1.6.1.tar.gz) = 41340c6d1baa11adc281a749ee952d61cbcf41e270d15b089f0cfaf20dca7f44
+SHA512 (xmlstarlet-1.6.1.tar.gz) = 4228df812caec7059d7a76986c4d9a4262bd861cc53dca05f341ae6c062be05f1c39fc637918ab00f60f40587c6c556e3c9bfaf8a18b149e3c321a92214dbe8b
+Size (xmlstarlet-1.6.1.tar.gz) = 420923 bytes
+SHA1 (patch-src_xml.c) = e86b6955e22999083a2ffdfcc58878cba24b19e3
+SHA1 (patch-src_xml__elem.c) = 0e16bc4fa317d8840bb26551d97f00dfd0bbc051
+SHA1 (patch-src_xml__pyx.c) = 943ddae807b13529da6b09e4d88a81d41df6d1ff
+SHA1 (patch-src_xmlstar.h) = 3a6393184146462a935eac4a8de61a76fe4a5e55

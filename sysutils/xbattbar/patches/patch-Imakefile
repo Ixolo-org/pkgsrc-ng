@@ -1,0 +1,17 @@
+$NetBSD: patch-Imakefile,v 1.1 2025/08/30 02:49:33 tsutsui Exp $
+
+- use ${PREFIX} and proper man page path
+
+--- Imakefile.orig	2001-02-02 05:25:28.000000000 +0000
++++ Imakefile
+@@ -17,8 +17,8 @@ XCOMM License along with this program; i
+ XCOMM Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ XCOMM 
+ 
+-BINDIR = /usr/local/bin
+-MANDIR = /usr/local/man/cat1
++BINDIR = ${PREFIX}/bin
++MANDIR = ${PREFIX}/man/man1
+ 
+ LOCAL_LIBRARIES = $(XLIB)
+ 

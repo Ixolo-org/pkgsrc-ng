@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.3 2015/11/04 03:28:55 agc Exp $
+$NetBSD: distinfo,v 1.8 2024/12/05 08:01:07 wiz Exp $
 
-SHA1 (transset-1.0.1.tar.gz) = 3cb57c299c26ee5bd3249ce54d11a1cbb9c9219e
-RMD160 (transset-1.0.1.tar.gz) = d0d226ddc8491020b7a664b719645d80ac460499
-SHA512 (transset-1.0.1.tar.gz) = 4781b95e71ca4e96c3d009081878bed1dd431030e076f14860f00b6f199b8c4ccabb66b1c2f3b8915af7f3c7bd110c93742b4871342efcafec7609c5932f1be6
-Size (transset-1.0.1.tar.gz) = 151377 bytes
+BLAKE2s (transset-1.0.4.tar.xz) = c8a98393e753842fe18a4419f4adee635cde3519a87642ca4f361dce2a07ac22
+SHA512 (transset-1.0.4.tar.xz) = d077753ea3458bf553f2e1ec2c3cd5f75d5c70dfd2969456382ded03a937abde39286f3b647c4f098f883825b5d3b917d835dda9b4d3a4e998db53cbb73458ed
+Size (transset-1.0.4.tar.xz) = 127492 bytes

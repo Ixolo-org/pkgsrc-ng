@@ -1,47 +1,85 @@
-# $NetBSD: Makefile,v 1.3 2016/06/16 04:03:15 markd Exp $
+# $NetBSD: Makefile,v 1.27 2026/04/04 05:39:28 markd Exp $
 
 DISTNAME=	collection-langjapanese
-PKGNAME=	texlive-${DISTNAME}-2016pre1
+PKGNAME=	texlive-${DISTNAME}-2026pre1
 CATEGORIES=	meta-pkgs
 MASTER_SITES=	# empty
-TEXLIVE_REV=	41002
+TEXLIVE_REV=	76651
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.tug.org/texlive/
+HOMEPAGE=	https://www.tug.org/texlive/
 COMMENT=	Japanese TeX packages
 
 DEPENDS+=	texlive-collection-langcjk-[0-9]*:../../meta-pkgs/texlive-collection-langcjk
 
-# depend bxbase
-# depend bxcjkjatype
-# depend bxjscls
-# depend convbkmk
+DEPENDS+=	tex-ascmac-[0-9]*:../../fonts/tex-ascmac
+DEPENDS+=	tex-asternote-[0-9]*:../../print/tex-asternote
+DEPENDS+=	tex-babel-japanese-[0-9]*:../../print/tex-babel-japanese
+DEPENDS+=	tex-bxbase-[0-9]*:../../print/tex-bxbase
+DEPENDS+=	tex-bxcjkjatype-[0-9]*:../../print/tex-bxcjkjatype
+# depend bxcoloremoji
+DEPENDS+=	tex-bxghost-[0-9]*:../../print/tex-bxghost
+DEPENDS+=	tex-bxjaholiday-[0-9]*:../../time/tex-bxjaholiday
+DEPENDS+=	tex-bxjalipsum-[0-9]*:../../print/tex-bxjalipsum
+DEPENDS+=	tex-bxjaprnind-[0-9]*:../../print/tex-bxjaprnind
+DEPENDS+=	tex-bxjatoucs-[0-9]*:../../fonts/tex-bxjatoucs
+DEPENDS+=	tex-bxjscls-[0-9]*:../../print/tex-bxjscls
+DEPENDS+=	tex-bxorigcapt-[0-9]*:../../print/tex-bxorigcapt
+DEPENDS+=	tex-bxwareki-[0-9]*:../../time/tex-bxwareki
+# depend chuushaku
+DEPENDS+=	tex-convbkmk-[0-9]*:../../print/tex-convbkmk
+# depend convert-jpfonts
+DEPENDS+=	tex-endnotesj-[0-9]*:../../print/tex-endnotesj
+DEPENDS+=	tex-gckanbun-[0-9]*:../../print/tex-gckanbun
+DEPENDS+=	tex-gentombow-[0-9]*:../../print/tex-gentombow
+DEPENDS+=	tex-haranoaji-[0-9]*:../../fonts/tex-haranoaji
+DEPENDS+=	tex-haranoaji-extra-[0-9]*:../../fonts/tex-haranoaji-extra
+DEPENDS+=	tex-ieejtran-[0-9]*:../../print/tex-ieejtran
+DEPENDS+=	tex-ifptex-[0-9]*:../../print/tex-ifptex
+DEPENDS+=	tex-ifxptex-[0-9]*:../../print/tex-ifxptex
 DEPENDS+=	tex-ipaex-[0-9]*:../../fonts/tex-ipaex
-DEPENDS+=	tex-japanese-[0-9]*:../../print/tex-japanese
+DEPENDS+=	tex-japanese-mathformulas-[0-9]*:../../math/tex-japanese-mathformulas
 DEPENDS+=	tex-japanese-otf-[0-9]*:../../fonts/tex-japanese-otf
-# depend japanese-otf-uptex
-# depend jfontmaps
+DEPENDS+=	tex-jieeetran-[0-9]*:../../print/tex-jieeetran
+DEPENDS+=	tex-jlreq-[0-9]*:../../print/tex-jlreq
+DEPENDS+=	tex-jlreq-deluxe-[0-9]*:../../fonts/tex-jlreq-deluxe
+DEPENDS+=	tex-jpneduenumerate-[0-9]*:../../math/tex-jpneduenumerate
+DEPENDS+=	tex-jpnedumathsymbols-[0-9]*:../../math/tex-jpnedumathsymbols
 DEPENDS+=	tex-jsclasses-[0-9]*:../../print/tex-jsclasses
+DEPENDS+=	tex-kanbun-[0-9]*:../../print/tex-kanbun
 # lshort-japanese is documentation only
-# depend luatexja
+DEPENDS+=	tex-luatexja-[0-9]*:../../print/tex-luatexja
+# depend luwa-ul
+# mendex-doc is documentation only
+DEPENDS+=	tex-morisawa-[0-9]*:../../fonts/tex-morisawa
+# depend outoruby
 DEPENDS+=	tex-pbibtex-base-[0-9]*:../../print/tex-pbibtex-base
-# depend platex
+# pbibtex-manual is documentation only
+DEPENDS+=	tex-platex-[0-9]*:../../print/tex-platex
+DEPENDS+=	tex-platex-tools-[0-9]*:../../print/tex-platex-tools
+# platexcheat is documentation only
+DEPENDS+=	tex-plautopatch-[0-9]*:../../print/tex-plautopatch
 DEPENDS+=	tex-ptex-[0-9]*:../../print/tex-ptex
 DEPENDS+=	tex-ptex-base-[0-9]*:../../print/tex-ptex-base
+DEPENDS+=	tex-ptex-fontmaps-[0-9]*:../../fonts/tex-ptex-fontmaps
 DEPENDS+=	tex-ptex-fonts-[0-9]*:../../fonts/tex-ptex-fonts
-# depend ptex2pdf
-# depend pxbase
-# depend pxchfon
-# depend pxcjkcat
-# depend pxjahyper
-# depend pxrubrica
-# depend uplatex
-# depend uptex
-# depend uptex-base
-# depend uptex-fonts
+# ptex-manual is documentation only
+DEPENDS+=	tex-ptex2pdf-[0-9]*:../../print/tex-ptex2pdf
+DEPENDS+=	tex-pxbase-[0-9]*:../../print/tex-pxbase
+DEPENDS+=	tex-pxchfon-[0-9]*:../../fonts/tex-pxchfon
+DEPENDS+=	tex-pxcjkcat-[0-9]*:../../print/tex-pxcjkcat
+DEPENDS+=	tex-pxjahyper-[0-9]*:../../print/tex-pxjahyper
+DEPENDS+=	tex-pxjodel-[0-9]*:../../fonts/tex-pxjodel
+DEPENDS+=	tex-pxrubrica-[0-9]*:../../print/tex-pxrubrica
+DEPENDS+=	tex-pxufont-[0-9]*:../../fonts/tex-pxufont
+# texlive-ja is documentation only
+DEPENDS+=	tex-uplatex-[0-9]*:../../print/tex-uplatex
+DEPENDS+=	tex-uptex-[0-9]*:../../print/tex-uptex
+DEPENDS+=	tex-uptex-base-[0-9]*:../../print/tex-uptex-base
+DEPENDS+=	tex-uptex-fonts-[0-9]*:../../fonts/tex-uptex-fonts
 DEPENDS+=	tex-wadalab-[0-9]*:../../fonts/tex-wadalab
-# depend zxjafbfont
-# depend zxjatype
+DEPENDS+=	tex-zxjafbfont-[0-9]*:../../print/tex-zxjafbfont
+DEPENDS+=	tex-zxjatype-[0-9]*:../../print/tex-zxjatype
 
 META_PACKAGE=	yes
 

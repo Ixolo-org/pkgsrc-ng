@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.18 2016/03/05 10:58:32 bsiegert Exp $
+$NetBSD: distinfo,v 1.24 2023/10/26 16:25:56 snj Exp $
 
-SHA1 (diffstat-1.61.tgz) = b13d191c046aa8a67a397596a8473a345a25237e
-RMD160 (diffstat-1.61.tgz) = 5b82895b521aa9b0ebbcac0b786df7cf1e7039de
-SHA512 (diffstat-1.61.tgz) = 48166e1241904b955c0f5543b1f11724a1a91516fcba5ad0603441d985728de3e0fca5f5212704dd0fc9a9e5062788b1b34062869137fd851932233d4abad114
-Size (diffstat-1.61.tgz) = 257242 bytes
+BLAKE2s (diffstat-1.65.tgz) = 12b01959602e7358d44511559a4eecd55b1b1a2c882c2c8824cfca36b640baf3
+SHA512 (diffstat-1.65.tgz) = 8b516201d3070ccc37522f3e57aa8b1abf4ddb52956e5a7c7a7027ac0ada1630bb54c95c57e6acdbe6e110867073d1cec2b1726edb2d60d326caded1501b1e89
+Size (diffstat-1.65.tgz) = 295596 bytes

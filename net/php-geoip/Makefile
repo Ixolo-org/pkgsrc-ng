@@ -1,16 +1,16 @@
-# $NetBSD: Makefile,v 1.5 2016/09/11 17:03:27 taca Exp $
-#
+# $NetBSD: Makefile,v 1.9 2026/01/23 05:41:22 wiz Exp $
 
 MODNAME=		geoip
+PKGREVISION=		1
 PECL_VERSION=		1.1.1
 CATEGORIES=		net geography
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://pecl.php.net/package/geoip/
+HOMEPAGE=		https://pecl.php.net/package/geoip
 COMMENT=		PHP module to map IP address to geographic places
 LICENSE=		php
 
-PHP_VERSIONS_ACCEPTED=	56 70
+PHP_VERSIONS_ACCEPTED=	56 74
 
 USE_LANGUAGES=		c c++
 

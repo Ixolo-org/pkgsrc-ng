@@ -1,4 +1,7 @@
-@comment $NetBSD: PLIST,v 1.3 2014/06/01 16:35:37 wiz Exp $
+@comment $NetBSD: PLIST,v 1.5 2020/11/25 15:38:50 ryoon Exp $
+share/doc/umefont-ttf/license.html
+share/fonts/X11/TTF/ume-hgo4.ttf
+share/fonts/X11/TTF/ume-hgo5.ttf
 share/fonts/X11/TTF/ume-pgc4.ttf
 share/fonts/X11/TTF/ume-pgc5.ttf
 share/fonts/X11/TTF/ume-pgo4.ttf
@@ -17,4 +20,3 @@ share/fonts/X11/TTF/ume-tmo3.ttf
 share/fonts/X11/TTF/ume-tms3.ttf
 share/fonts/X11/TTF/ume-ugo4.ttf
 share/fonts/X11/TTF/ume-ugo5.ttf
-share/doc/umefont-ttf/license.html

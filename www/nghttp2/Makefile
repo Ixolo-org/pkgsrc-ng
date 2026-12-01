@@ -1,30 +1,21 @@
-# $NetBSD: Makefile,v 1.11 2016/09/12 17:22:15 adam Exp $
+# $NetBSD: Makefile,v 1.98 2026/03/21 12:06:21 wiz Exp $
 
-DISTNAME=	nghttp2-1.14.1
-CATEGORIES=	www
-MASTER_SITES=	${MASTER_SITE_GITHUB:=tatsuhiro-t/}
-EXTRACT_SUFX=	.tar.xz
+.include "Makefile.common"
 
-MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	https://nghttp2.org/
 COMMENT=	Implementation of HTTP/2 in C
-LICENSE=	mit
 
-GITHUB_RELEASE=	v${PKGVERSION_NOREV}
-
-USE_LANGUAGES=		c c++
+# Upstream documents that this is a C library -- and it is.
+# There is also an example program, in C++ (requiring C++14), but this
+# package does not build that library.
+USE_LANGUAGES=		c
 USE_LIBTOOL=		yes
 USE_TOOLS+=		gmake pkg-config
 GNU_CONFIGURE=		yes
-CONFIGURE_ARGS+=	--disable-examples
-CONFIGURE_ARGS+=	--disable-python-bindings
+GNU_CONFIGURE_ICONV=	no
+CONFIGURE_ARGS+=	--enable-lib-only
 PKGCONFIG_OVERRIDE+=	lib/libnghttp2.pc.in
 PKGCONFIG_OVERRIDE+=	src/libnghttp2_asio.pc.in
+TEST_TARGET=		check
 
-REPLACE_PYTHON+=	script/fetch-ocsp-response
-
-.include "options.mk"
-
-.include "../../lang/python/application.mk"
 .include "../../textproc/libxml2/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

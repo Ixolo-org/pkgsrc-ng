@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2025/01/31 13:34:08 pho Exp $
+
+BLAKE2s (commutative-semigroups-0.2.0.1.tar.gz) = 8078aa05994b9870023578933118195a9ef60d95196c9b1c1f502164ba07595b
+SHA512 (commutative-semigroups-0.2.0.1.tar.gz) = c7ecaff780c60cd32d2835c2b70745b0960698fe280b5ac6861662102afa72335a95179ae360bc93decc3d03959a83a95005e6fef8a997df1cb489a79c00285e
+Size (commutative-semigroups-0.2.0.1.tar.gz) = 4144 bytes

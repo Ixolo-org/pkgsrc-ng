@@ -1,17 +1,23 @@
-# $NetBSD: Makefile,v 1.18 2014/10/09 14:06:52 wiz Exp $
+# $NetBSD: Makefile,v 1.24 2026/06/18 14:27:56 nia Exp $
 #
 
 DISTNAME=	cracklib,2.7
 PKGNAME=	libcrack-2.7
-PKGREVISION=	1
+PKGREVISION=	2
 CATEGORIES=	security
-MASTER_SITES=	http://www.crypticide.com/alecm/security/cracklib/
+MASTER_SITES=	-https://alecmuffett.com/alecm/software/cracklib/cracklib%2C2.7.tar.gz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE= http://www.crypticide.com/alecm/security/cracklib/cracklib,2.7.txt
+HOMEPAGE=	https://alecmuffett.com/alecm/software/cracklib/cracklib%2C2.7.txt
 COMMENT=	Password checking library
 
 USE_LIBTOOL=	YES
+
+# This uses K&R style function definitions and is unlikely to
+# be happy with an evolving C standard. gnu99 is chosen for
+# being the minimum bootstrap requirement and safety against
+# APIs being hidden in strict standards mode.
+FORCE_C_STD=	gnu99
 
 INSTALLATION_DIRS=	bin include/cracklib lib libdata
 

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.13 2025/10/19 19:01:38 wiz Exp $
+
+BLAKE2s (referencing-0.37.0.tar.gz) = 65572a19cf669f171831a70a11105cff70b6cc260d02fa7e2cef688454b7820e
+SHA512 (referencing-0.37.0.tar.gz) = 8882ac50849e66da6829772bb6140fbd4c853c7fd7410bedd61b29afe071d3c631382f624f203b446887a86cb0885fbdb946092c2d2ecc1907433fd2ef7cb426
+Size (referencing-0.37.0.tar.gz) = 78036 bytes

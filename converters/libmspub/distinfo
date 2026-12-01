@@ -1,8 +1,7 @@
-$NetBSD: distinfo,v 1.5 2015/11/03 01:43:50 agc Exp $
+$NetBSD: distinfo,v 1.11 2025/04/24 14:17:23 tnn Exp $
 
-SHA1 (libmspub-0.1.2.tar.xz) = e1bab3a4be9215b69700dcdb81cf27e194097776
-RMD160 (libmspub-0.1.2.tar.xz) = d7b57b74503fab484d694042af109febaec57bb4
-SHA512 (libmspub-0.1.2.tar.xz) = c19025a2b887c33f5966b0972204ab2a8ae841b82df38eaf53c0cdc8f99d93cccab5e1c78143a79d5aef9c7a7387bd6f2cf34833a00861058e0e4687f48be714
-Size (libmspub-0.1.2.tar.xz) = 345556 bytes
-SHA1 (patch-configure) = 6e06700444a6dbde7a34de9df96b37291a9a6830
-SHA1 (patch-src_lib_MSPUBMetaData.cpp) = bdc6f44f44a2cc059b6918d742d8d184c707571f
+BLAKE2s (libmspub-0.1.4.tar.xz) = 5e5547ab8127175257475335fa2e4ecee8898abac05ce25e51781dd9e0bcf7b8
+SHA512 (libmspub-0.1.4.tar.xz) = 7275f890645961b3fd56df4584788962e8c064fe3f99f5834c6ba6177ce76d00d544fbe9a25b7ab2f4180d2f3a90c609fe0bb68d61ea24e95b086190390fff31
+Size (libmspub-0.1.4.tar.xz) = 377472 bytes
+SHA1 (patch-src_lib_Coordinate.h) = 3039fa45936654e24a8e6505e022c9e272426c7c
+SHA1 (patch-src_lib_MSPUBMetaData.h) = 45c0f4973efe10406a791de90d171d4385f836bd

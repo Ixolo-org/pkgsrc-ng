@@ -1,7 +1,7 @@
-# $NetBSD: Makefile,v 1.53 2016/08/03 10:22:13 adam Exp $
+# $NetBSD: Makefile,v 1.86 2026/09/02 19:02:32 wiz Exp $
 
-DISTNAME=	clutter-1.22.2
-PKGREVISION=	1
+DISTNAME=	clutter-1.26.2
+PKGREVISION=	24
 CATEGORIES=	graphics gnome
 MASTER_SITES=	${MASTER_SITE_GNOME:=sources/clutter/${PKGVERSION_NOREV:R}/}
 EXTRACT_SUFX=	.tar.xz
@@ -11,6 +11,8 @@ HOMEPAGE=	https://wiki.gnome.org/Projects/Clutter
 COMMENT=	Open GL based interactive canvas library
 LICENSE=	gnu-lgpl-v2.1
 
+TOOL_DEPENDS+=	glib2-introspection-[0-9]*:../../devel/glib2-introspection
+
 GNU_CONFIGURE=		yes
 USE_LIBTOOL=		yes
 USE_TOOLS+=		gmake pkg-config
@@ -18,6 +20,13 @@ USE_PKGLOCALEDIR=	yes
 
 PKGCONFIG_OVERRIDE+=	clutter/cally/cally.pc.in
 PKGCONFIG_OVERRIDE+=	clutter/clutter.pc.in
+
+# This requires cogl be built with EGL support, but EGL support is currently
+# optional in MesaLib and not enabled in cogl, so just explicitly disable
+# until this can be detected properly via various PKG_OPTIONS.
+CONFIGURE_ARGS+=	--disable-egl-backend
+
+CONFIGURE_ARGS+=	--enable-introspection=yes
 
 .include "options.mk"
 
@@ -31,14 +40,17 @@ post-install:
 .endif
 
 .include "../../devel/gettext-lib/buildlink3.mk"
-BUILDLINK_API_DEPENDS.atk+=	atk>=2.5.3
-.include "../../devel/atk/buildlink3.mk"
+BUILDLINK_API_DEPENDS.at-spi2-core+=	at-spi2-core>=2.54
+.include "../../devel/at-spi2-core/buildlink3.mk"
 BUILDLINK_API_DEPENDS.glib2+=	glib2>=2.39.0
 .include "../../devel/glib2/buildlink3.mk"
+BUILDLINK_API_DEPENDS.gobject-introspection+=	gobject-introspection>=0.9.5
+BUILDLINK_DEPMETHOD.gobject-introspection+=	build
+.include "../../devel/gobject-introspection/buildlink3.mk"
 BUILDLINK_API_DEPENDS.pango+=	pango>=1.30.0
 .include "../../devel/pango/buildlink3.mk"
-BUILDLINK_API_DEPENDS.cairo-gobject+=	cairo-gobject>=1.14.0
-.include "../../graphics/cairo-gobject/buildlink3.mk"
+BUILDLINK_API_DEPENDS.cairo+=	cairo>=1.18
+.include "../../graphics/cairo/buildlink3.mk"
 BUILDLINK_API_DEPENDS.cogl+=	cogl>=1.20.0
 .include "../../graphics/cogl/buildlink3.mk"
 BUILDLINK_API_DEPENDS.json-glib+=	json-glib>=0.12.0

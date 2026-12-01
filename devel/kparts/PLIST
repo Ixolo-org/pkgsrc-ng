@@ -1,4 +1,4 @@
-@comment $NetBSD: PLIST,v 1.1 2016/05/26 08:29:05 markd Exp $
+@comment $NetBSD: PLIST,v 1.6 2022/04/25 04:51:53 markd Exp $
 include/KF5/KParts/KParts/BrowserArguments
 include/KF5/KParts/KParts/BrowserExtension
 include/KF5/KParts/KParts/BrowserHostExtension
@@ -20,6 +20,7 @@ include/KF5/KParts/KParts/OpenUrlEvent
 include/KF5/KParts/KParts/Part
 include/KF5/KParts/KParts/PartActivateEvent
 include/KF5/KParts/KParts/PartBase
+include/KF5/KParts/KParts/PartLoader
 include/KF5/KParts/KParts/PartManager
 include/KF5/KParts/KParts/PartSelectEvent
 include/KF5/KParts/KParts/Plugin
@@ -53,6 +54,7 @@ include/KF5/KParts/kparts/openurlevent.h
 include/KF5/KParts/kparts/part.h
 include/KF5/KParts/kparts/partactivateevent.h
 include/KF5/KParts/kparts/partbase.h
+include/KF5/KParts/kparts/partloader.h
 include/KF5/KParts/kparts/partmanager.h
 include/KF5/KParts/kparts/partselectevent.h
 include/KF5/KParts/kparts/plugin.h
@@ -63,7 +65,7 @@ include/KF5/KParts/kparts/selectorinterface.h
 include/KF5/KParts/kparts/statusbarextension.h
 include/KF5/KParts/kparts/textextension.h
 include/KF5/KParts/kparts/windowargs.h
-include/KF5/kparts_version.h
+include/KF5/KParts/kparts_version.h
 lib/cmake/KF5Parts/KF5PartsConfig.cmake
 lib/cmake/KF5Parts/KF5PartsConfigVersion.cmake
 lib/cmake/KF5Parts/KF5PartsTargets-noconfig.cmake
@@ -72,16 +74,16 @@ lib/libKF5Parts.so
 lib/libKF5Parts.so.5
 lib/libKF5Parts.so.${PKGVERSION}
 qt5/mkspecs/modules/qt_KParts.pri
-qt5/plugins/notepadpart.so
 qt5/plugins/spellcheckplugin.so
+share/kdevappwizard/templates/kpartsapp.tar.bz2
 share/kservicetypes5/browserview.desktop
 share/kservicetypes5/kpart.desktop
-share/kservicetypes5/krop.desktop
-share/kservicetypes5/krwp.desktop
+share/kservicetypes5/kparts-readonlypart.desktop
+share/kservicetypes5/kparts-readwritepart.desktop
 share/locale/af/LC_MESSAGES/kparts5.mo
 share/locale/ar/LC_MESSAGES/kparts5.mo
 share/locale/as/LC_MESSAGES/kparts5.mo
-share/locale/ast/LC_MESSAGES/kparts5.mo
+share/locale/az/LC_MESSAGES/kparts5.mo
 share/locale/be/LC_MESSAGES/kparts5.mo
 share/locale/be@latin/LC_MESSAGES/kparts5.mo
 share/locale/bg/LC_MESSAGES/kparts5.mo
@@ -138,6 +140,7 @@ share/locale/mk/LC_MESSAGES/kparts5.mo
 share/locale/ml/LC_MESSAGES/kparts5.mo
 share/locale/mr/LC_MESSAGES/kparts5.mo
 share/locale/ms/LC_MESSAGES/kparts5.mo
+share/locale/my/LC_MESSAGES/kparts5.mo
 share/locale/nb/LC_MESSAGES/kparts5.mo
 share/locale/nds/LC_MESSAGES/kparts5.mo
 share/locale/ne/LC_MESSAGES/kparts5.mo
@@ -178,3 +181,4 @@ share/locale/xh/LC_MESSAGES/kparts5.mo
 share/locale/zh_CN/LC_MESSAGES/kparts5.mo
 share/locale/zh_HK/LC_MESSAGES/kparts5.mo
 share/locale/zh_TW/LC_MESSAGES/kparts5.mo
+share/qlogging-categories5/kparts.categories

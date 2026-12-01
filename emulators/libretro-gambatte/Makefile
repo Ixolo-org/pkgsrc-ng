@@ -1,25 +1,24 @@
-# $NetBSD: Makefile,v 1.1 2015/02/05 01:40:45 jmcneill Exp $
+# $NetBSD: Makefile,v 1.9 2020/05/30 14:33:33 nia Exp $
 
-DISTNAME=	gambatte-libretro-20150204
-PKGNAME=	libretro-gambatte-20150204
+DISTNAME=	libretro-gambatte-20200207
 CATEGORIES=	emulators
-MASTER_SITES=	http://ftp.NetBSD.org/pub/NetBSD/misc/jmcneill/retroarch/
-EXTRACT_SUFX=	.zip
+GITHUB_PROJECT=	gambatte-libretro
+GITHUB_TAG=	132f36e990dfc6effdafa6cf261373432464f9bf
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	https://github.com/libretro/gambatte-libretro
+HOMEPAGE=	https://docs.libretro.com/library/gambatte/
 COMMENT=	Libretro core based on the Gambatte Game Boy Color emulator
 LICENSE=	gnu-gpl-v2
 
-WRKSRC=		${WRKDIR}/gambatte-libretro-master/libgambatte
-USE_LANGUAGES=	c c++
 MAKE_FILE=	Makefile.libretro
-USE_TOOLS+=	gmake
+USE_LANGUAGES=	c c++
 
-INSTALLATION_DIRS+=	${PREFIX}/lib/libretro
+LIBRETRO_CORE=	gambatte
 
-do-install:
-	${INSTALL_LIB} ${WRKSRC}/gambatte_libretro.so \
-	    ${DESTDIR}${PREFIX}/lib/libretro/gambatte_libretro.so
+.include "../../emulators/retroarch/core.mk"
+
+CFLAGS.SunOS+=	-DBSD_COMP
+
+BUILDLINK_TRANSFORM.SunOS+=	rm:-Wl,-version-script=libgambatte/libretro/link.T
 
 .include "../../mk/bsd.pkg.mk"

@@ -1,0 +1,1 @@
+bin/ronn @PREFIX@/bin/ronn@RUBY_SUFFIX@

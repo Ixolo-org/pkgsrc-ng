@@ -1,0 +1,7 @@
+@comment $NetBSD: PLIST,v 1.11 2025/01/29 21:45:47 pin Exp $
+bin/featherpad
+bin/fpad
+share/applications/featherpad.desktop
+share/featherpad/help
+share/icons/hicolor/scalable/apps/featherpad.svg
+share/metainfo/featherpad.metainfo.xml

@@ -1,4 +1,4 @@
-# $NetBSD: builtin.mk,v 1.1 2011/02/25 20:17:41 markd Exp $
+# $NetBSD: builtin.mk,v 1.3 2023/11/23 16:20:03 wiz Exp $
 
 BUILTIN_PKG:=	alsa-lib
 
@@ -12,12 +12,12 @@ PKGCONFIG_BASE.alsa-lib=	/usr
 ### solely to determine whether a built-in implementation exists.
 ###
 
-CHECK_BUILTIN.alsa-lib?=      no
-.if !empty(CHECK_BUILTIN.alsa-lib:M[nN][oO])
+CHECK_BUILTIN.alsa-lib?=	no
+.if ${CHECK_BUILTIN.alsa-lib:tl} == no
 
-.  if !empty(USE_BUILTIN.alsa-lib:M[yY][eE][sS])
-BUILDLINK_PREFIX.alsa-lib=    /usr
-BUILDLINK_FILES.alsa-lib+=    lib/pkgconfig/alsa.pc
+.  if ${USE_BUILTIN.alsa-lib:tl} == yes
+BUILDLINK_PREFIX.alsa-lib=	/usr
+BUILDLINK_FILES.alsa-lib+=	lib/pkgconfig/alsa.pc
 .  endif
 
 .endif  # CHECK_BUILTIN.alsa-lib

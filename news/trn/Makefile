@@ -1,17 +1,20 @@
-# $NetBSD: Makefile,v 1.43 2016/09/08 14:53:18 jperkin Exp $
+# $NetBSD: Makefile,v 1.56 2026/04/14 14:26:36 christos Exp $
 
 DISTNAME=		trn-4.0-test77
 PKGNAME=		trn-4.77
-PKGREVISION=		1
+PKGREVISION=		8
 CATEGORIES=		news
 MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=trn/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://trn.sourceforge.net/
+HOMEPAGE=		https://trn.sourceforge.net/
 COMMENT=		Threaded version of rn, the classic news reader
 LICENSE=		trn-license
 
 PKG_SYSCONFSUBDIR=	nntp
+
+# Runs an interactive program to determine where libc is.
+NOT_FOR_BULK_PLATFORM+=	Darwin-*-*
 
 .include "options.mk"
 
@@ -49,6 +52,7 @@ CONFIGURE_ARGS+=	-d -e -D bin=${PREFIX:Q}/bin \
 			-D installbin=${DESTDIR:Q}${PREFIX:Q}'/bin' \
 			-D installmansrc=${DESTDIR:Q}${PREFIX:Q}/${PKGMANDIR:Q}/man1 \
 			-D installprivlib=${DESTDIR:Q}${PREFIX:Q}'/share/trn' \
+			-D ldflags=${LDFLAGS:Q} \
 			-D libpth=${PREFIX:Q}'/lib /usr/lib' \
 			-D mansrc=${PREFIX:Q}/${PKGMANDIR:Q}'/man1' \
 			-D mansrcexp=${PREFIX:Q}/${PKGMANDIR:Q}'/man1' \
@@ -63,6 +67,7 @@ CONFIGURE_ARGS+=	-d -e -D bin=${PREFIX:Q}/bin \
 			-D servername=${PKG_SYSCONFDIR}'/server' \
 			-D d_nntp \
 			-U d_local \
+			-U d_uwait \
 			-D libs=' ' \
 			-D usevfork=false \
 			-D inews=${PREFIX:Q}'/bin/inews' \
@@ -78,6 +83,7 @@ SUBST_CLASSES+=		pipe2
 SUBST_STAGE.pipe2=	pre-configure
 SUBST_FILES.pipe2=	filter.c
 SUBST_SED.pipe2+=	-e 's|pipe2|trn_pipe2|g'
+CPPFLAGS+= -Wno-implicit-function-declaration
 
 INSTALLATION_DIRS+=	share/trn
 

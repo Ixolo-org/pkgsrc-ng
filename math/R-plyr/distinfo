@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2016/04/09 08:30:36 wen Exp $
+$NetBSD: distinfo,v 1.15 2026/09/15 10:06:25 wiz Exp $
 
-SHA1 (R/plyr_1.8.3.tar.gz) = 61e21401e64ba17407b548d9301d66522e18f713
-RMD160 (R/plyr_1.8.3.tar.gz) = 9ee392e6bea7d195ded525214fc98d931fb1e43d
-SHA512 (R/plyr_1.8.3.tar.gz) = 2dd8a2629ea94b1345d77ae8298e7616e2e3d151a7206145903c2454dd6630a957f7351a2fa4b4002a7a15253e980637a6b0686136bd8a19b70744a72fe2851d
-Size (R/plyr_1.8.3.tar.gz) = 392337 bytes
+BLAKE2s (R/plyr_1.8.9.tar.gz) = ea5238e97aa35d54c1608ea7230f7da1cef4bc7326de9a82d735ade5c87969e0
+SHA512 (R/plyr_1.8.9.tar.gz) = ebd4e817df16a5847ddd8239ef99cf54b46dcb19cb51ade53e58c0d66a6d5ffd241daa258c167468fe5284f0168c13e1760abada60f7e7b22b7e0a32150ec596
+Size (R/plyr_1.8.9.tar.gz) = 401488 bytes

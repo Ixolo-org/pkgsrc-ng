@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.8 2015/11/04 02:47:28 agc Exp $
+$NetBSD: distinfo,v 1.15 2024/01/28 20:34:42 adam Exp $
 
-SHA1 (py-flask-user/Flask-User-0.6.1.tar.gz) = f013b8994e7ce14d3549c1c4bda7a1d21ebe7ad2
-RMD160 (py-flask-user/Flask-User-0.6.1.tar.gz) = bbe8ba83b6be6261c383a033157712ad5e725e62
-SHA512 (py-flask-user/Flask-User-0.6.1.tar.gz) = eb1807f7e59241517811f6df86dba5fe1941c3653d1bcb38cb96e584a45ca0ca3351447002887a3c0bc28b3e4d3e4afc54bf4f854d6181a5059c7ede3d852449
-Size (py-flask-user/Flask-User-0.6.1.tar.gz) = 42275 bytes
+BLAKE2s (Flask-User-1.0.2.2.tar.gz) = dc510298f20775cd5596ed12e4036840f1059c804079e08df6f11775144c69d9
+SHA512 (Flask-User-1.0.2.2.tar.gz) = db033b08b6d1a1272069e297b3291291940fe4a552422ce3b516864d745482cd4f0e16d89313863cdf51c6c55d7ff72b35a59a9a43386cf7c3d1d6d099d883fd
+Size (Flask-User-1.0.2.2.tar.gz) = 74854 bytes

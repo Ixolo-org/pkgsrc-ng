@@ -1,10 +1,5 @@
-$NetBSD: distinfo,v 1.11 2013/12/16 19:35:16 asau Exp $
+$NetBSD: distinfo,v 1.16 2023/03/13 10:18:47 wiz Exp $
 
-SHA1 (catdoc_0.94.4.orig.tar.gz) = 26c9addb221543288c013ecadf4f6fb0c9eca13e
-RMD160 (catdoc_0.94.4.orig.tar.gz) = 719c1030fa9506c2402a6e2dcd1335ae7594e1a9
-Size (catdoc_0.94.4.orig.tar.gz) = 679156 bytes
-SHA1 (patch-Makefile.in) = 68860b5f8f48471bfddc66803ac027d56d8ae78a
-SHA1 (patch-ac) = 054c786d0b047302b89f5f8e2847481a115a40f8
-SHA1 (patch-desktop_Makefile.in) = da1d4903d0b236af684f97f72b8d6f16b7c925a3
-SHA1 (patch-doc_Makefile.in) = dfe11be92aa209e2d282719678eeb63928088747
-SHA1 (patch-src_xlsparse.c) = 34a735b6d5db833d06c4d6a994d7ea9d1c18ef70
+BLAKE2s (catdoc-0.95.tar.gz) = 9cd7de410d2e9efa70208a086d678e9a7bcad4dcec835409b8ea48d1925d3fa8
+SHA512 (catdoc-0.95.tar.gz) = dd6bded4b6b70749c007256b182b063ff266f86d53024d8582001678821e8096c5b980bc8f43015d9c82bbe022d71d4ba5fe68aff31b2ff6db3688595e651b2c
+Size (catdoc-0.95.tar.gz) = 217779 bytes

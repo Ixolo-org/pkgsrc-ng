@@ -1,21 +1,18 @@
-# $NetBSD: Makefile,v 1.10 2016/04/13 17:58:32 wiz Exp $
+# $NetBSD: Makefile,v 1.42 2026/08/27 04:50:20 adam Exp $
 
-DISTNAME=	click-6.6
+DISTNAME=	click-8.5.0
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
-CATEGORIES=	devel
+CATEGORIES=	devel python
 MASTER_SITES=	${MASTER_SITE_PYPI:=c/click/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	https://pypi.python.org/pypi/click
+HOMEPAGE=	https://palletsprojects.com/p/click/
 COMMENT=	Simple wrapper around optparse for powerful command line utilities
 LICENSE=	modified-bsd
 
-BUILD_DEPENDS+=	${PYPKGPREFIX}-test-[0-9]*:../../devel/py-test
+TOOL_DEPENDS+=	${PYPKGPREFIX}-flit_core>=3.11:../../devel/py-flit_core
 
 USE_LANGUAGES=	# none
 
-do-test:
-	cd ${WRKSRC}/tests && PYTHONPATH=.. py.test-${PYVERSSUFFIX} --tb=short
-
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

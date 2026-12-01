@@ -1,19 +1,19 @@
-# $NetBSD: Makefile,v 1.9 2016/07/09 13:04:14 wiz Exp $
+# $NetBSD: Makefile,v 1.48 2026/09/08 05:10:06 adam Exp $
 
-DISTNAME=	djangorestframework-0.2.3
+DISTNAME=	djangorestframework-3.18.1
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
 CATEGORIES=	www python
 MASTER_SITES=	${MASTER_SITE_PYPI:=d/djangorestframework/}
 
 MAINTAINER=	adam@NetBSD.org
-HOMEPAGE=	http://django-rest-framework.org/
+HOMEPAGE=	https://www.django-rest-framework.org/
 COMMENT=	Lightweight REST framework for Django
 LICENSE=	modified-bsd
 
-DEPENDS+=	${PYPKGPREFIX}-django-[0-9]*:../../www/py-django
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+DEPENDS+=	${PYPKGPREFIX}-django>=5.2:../../www/py-django
 
-USE_LANGUAGES=		# empty
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # not yet ported as of 0.2.3
+USE_LANGUAGES=	# none
 
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

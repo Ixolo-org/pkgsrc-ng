@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.3 2016/01/28 11:34:48 jperkin Exp $
+# $NetBSD: Makefile,v 1.12 2025/12/30 10:53:46 adam Exp $
 
-DISTNAME=	liblinear-2.1
-PKGREVISION=	1
+DISTNAME=	liblinear-2.50
 CATEGORIES=	math
-MASTER_SITES=	http://www.csie.ntu.edu.tw/~cjlin/liblinear/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=cjlin1/}
+GITHUB_TAG=	v${PKGVERSION_NOREV:S/.//}
 
 MAINTAINER=	cheusov@NetBSD.org
-HOMEPAGE=	http://www.csie.ntu.edu.tw/~cjlin/liblinear/
+HOMEPAGE=	https://www.csie.ntu.edu.tw/~cjlin/liblinear/
 COMMENT=	Library for large linear classification
 LICENSE=	modified-bsd
 
@@ -14,7 +14,11 @@ USE_LANGUAGES=	c c++
 USE_LIBTOOL=	yes
 
 BUILD_TARGET=	all lib
-AUTO_MKDIRS=	yes
+
+MAKE_FLAGS+=	CFLAGS=${CFLAGS:Q}
+MAKE_FLAGS+=	LDFLAGS=${LDFLAGS:Q}
+
+INSTALLATION_DIRS+=	bin include lib share/doc/${PKGBASE} share/examples/${PKGBASE}
 
 do-install:
 	${INSTALL_PROGRAM} ${WRKSRC}/predict ${DESTDIR}${PREFIX}/bin/liblinear-predict
@@ -26,4 +30,5 @@ do-install:
 	${INSTALL_DATA} ${WRKSRC}/heart_scale \
 		${DESTDIR}${PREFIX}/share/examples/${PKGBASE}
 
+.include "../../math/blas/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

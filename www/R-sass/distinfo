@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2024/12/15 08:49:16 mef Exp $
+
+BLAKE2s (R/sass_0.4.9.tar.gz) = c38daa405ae85ef6de14b92b413c9c7743c991fec1a25e87ef322072ecf9d529
+SHA512 (R/sass_0.4.9.tar.gz) = d35d8ab33a657dd871c6405a157fbec82b038ba82c7278acb86af55ae9de38708b2e94c4608109ca734300e1584157238c99493860f4cccc78063943d807c349
+Size (R/sass_0.4.9.tar.gz) = 3025086 bytes

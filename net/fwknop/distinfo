@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2024/06/25 07:08:23 adam Exp $
+
+BLAKE2s (fwknop-2.6.11.tar.gz) = fcbb47906fa8539ad9df099d7baa288e42bbc29f699ebf3262e65bf44d2d67e4
+SHA512 (fwknop-2.6.11.tar.gz) = 3f8f1d70ae929ab92608e97adb91bc4e14d7b7eb1946b5158f834679e36d6a8a032744a70c42d734239c724329efbabe16ba74ffbabbc2150d5f9fc6840bfc6f
+Size (fwknop-2.6.11.tar.gz) = 3039069 bytes

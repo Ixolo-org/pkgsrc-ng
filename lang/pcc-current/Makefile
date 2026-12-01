@@ -1,17 +1,17 @@
-# $NetBSD: Makefile,v 1.16 2015/10/04 09:08:40 he Exp $
+# $NetBSD: Makefile,v 1.18 2026/01/16 06:49:35 wiz Exp $
 
 DISTNAME=	pcc-${DATE_STR}
 PKGNAME=	pcc-current-${DATE_STR}
 CATEGORIES=	lang
-MASTER_SITES=	ftp://pcc.ludd.ltu.se/pub/pcc/
+#MASTER_SITES=	ftp://pcc.ludd.ltu.se/pub/pcc/
 EXTRACT_SUFX=	.tgz
 
 MAINTAINER=	he@NetBSD.org
-HOMEPAGE=	http://pcc.ludd.ltu.se/
+#HOMEPAGE=	http://pcc.ludd.ltu.se/
 COMMENT=	Portable C compiler
 LICENSE=	pcc-license
 
-DATE_STR=	20151003
+DATE_STR=	20230506
 
 CONFLICTS=	pcc-[0-9]*
 

@@ -1,15 +1,14 @@
-# $NetBSD: Makefile,v 1.2 2016/04/16 14:52:15 wen Exp $
-
-CATEGORIES=	textproc
-MASTER_SITES=	${MASTER_SITE_R_CRAN:=contrib/}
-
-MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	${R_HOMEPAGE_BASE}/formatR/
-COMMENT=	Format R code automatically
-# TODO: LICENSE=	GPL
+# $NetBSD: Makefile,v 1.8 2023/06/03 13:51:56 mef Exp $
 
 R_PKGNAME=	formatR
-R_PKGVER=	1.3
+R_PKGVER=	1.14
+CATEGORIES=	textproc
+
+MAINTAINER=	pkgsrc-users@NetBSD.org
+COMMENT=	Format R code automatically
+LICENSE=	gnu-gpl-v1 OR gnu-gpl-v2 OR gnu-gpl-v3
+
+USE_LANGUAGES=	# none
 
 .include "../../math/R/Makefile.extension"
 .include "../../mk/bsd.pkg.mk"

@@ -1,0 +1,6 @@
+$NetBSD: distinfo,v 1.4 2025/10/09 13:38:19 dkazankov Exp $
+
+BLAKE2s (AdaSAT-25.2.tar.gz) = c359da984cf353b57768d6627085e8842eb24faa3b7657b2ef0de3b002f4d727
+SHA512 (AdaSAT-25.2.tar.gz) = a046c74a5f84673969220daee37ec8b2f41726b8e77f44e5dadb6319b9b8e655515f8530dbf5e641b6e36039668284cd44b911337e1f33b0e7166010f32cf3eb
+Size (AdaSAT-25.2.tar.gz) = 30699 bytes
+SHA1 (patch-Makefile) = 64294cb29d45efc4441c8b4dd67a1f822aaeb18e

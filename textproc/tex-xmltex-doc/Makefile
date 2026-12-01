@@ -1,9 +1,8 @@
-# $NetBSD: Makefile,v 1.5 2015/05/04 09:58:26 markd Exp $
+# $NetBSD: Makefile,v 1.7 2025/05/11 04:05:36 markd Exp $
 
 DISTNAME=	xmltex.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-0.8
-PKGREVISION=	3
-TEXLIVE_REV=	35755
+PKGNAME=	tex-${DISTNAME:S/./-/}-1.9.71362
+TEXLIVE_REV=	71362
 
 MAINTAINER=	minskim@NetBSD.org
 COMMENT=	Documentation for tex-xmltex

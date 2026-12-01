@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2016/06/16 03:54:43 markd Exp $
+$NetBSD: distinfo,v 1.30 2026/04/03 00:38:44 markd Exp $
 
-SHA1 (tex-l3kernel-41246/l3kernel.tar.xz) = 88e8800dc427ec78204b5bba11c1b35f3fee9c9a
-RMD160 (tex-l3kernel-41246/l3kernel.tar.xz) = 829ed527ac4bf03e3ab0219eeafcbe5182917588
-SHA512 (tex-l3kernel-41246/l3kernel.tar.xz) = 681eaa232b84e8406afe9957a6357bed75a250a736c5c05ae11e40e2e6b8b3766df61168ea921ee65fe97a5cd46ab4fdb55f83cf52e44b7ca7601543d8159064
-Size (tex-l3kernel-41246/l3kernel.tar.xz) = 98028 bytes
+BLAKE2s (l3kernel.r78545.tar.xz) = f023c3f40481cee1268c6ea354a2615bcf2b0676c4d32c96a91ef8d7e094bafe
+SHA512 (l3kernel.r78545.tar.xz) = 2777568e7c81e96315801f62ab363286895401569fb25f84530c823008808b3f04165d6e49a20c56343dc928be4dd3b8491abec4d125321b6624d8fc0d9195b0
+Size (l3kernel.r78545.tar.xz) = 190748 bytes

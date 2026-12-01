@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2025/01/23 00:50:46 nat Exp $
+
+BLAKE2s (ansi2text-1.3.zip) = 9b34b3c8817c42be477ac8da2b671d3451c06a6177efcae66d6312d4df391614
+SHA512 (ansi2text-1.3.zip) = 47280673e02c7a9e3818ea55e55b04dd1e4ede0d86c937c8fe47503a3a0f4247fabb996c3bf7802231b5bb8fa5d26ebebe48faa2f57ad3ac9b5f9e76f4aecaa6
+Size (ansi2text-1.3.zip) = 5852 bytes

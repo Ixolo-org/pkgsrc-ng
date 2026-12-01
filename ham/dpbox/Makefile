@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.18 2012/10/03 13:01:43 asau Exp $
+# $NetBSD: Makefile,v 1.21 2026/08/04 20:29:01 wiz Exp $
 #
 
 DISTNAME=	dpbox-60000
@@ -10,23 +10,24 @@ MASTER_SITES=	http://home.snafu.de/wahlm/dl8hbs/
 MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	http://home.snafu.de/wahlm/dl8hbs/dpbox.html
 COMMENT=	Multi-Protocol Amateur Packet Radio BBS
+LICENSE=	gnu-gpl-v2
 
 WRKSRC=		${WRKDIR}/dpbox-6.00.00/source
 USE_TOOLS+=	gmake
 MAKE_FILE=	Makefile.netbsd
 
-MAKE_ENV+=	prefix=${PREFIX:Q}
+MAKE_ENV+=		prefix=${PREFIX:Q}
 INSTALL_MAKE_FLAGS+=	prefix=${DESTDIR}${PREFIX}
 
 .include "../../mk/bsd.prefs.mk"
 
-PKG_SYSCONFDIR.dpbox=${PREFIX}/share/dpbox/conf
+PKG_SYSCONFDIR.dpbox=	${PREFIX}/share/dpbox/conf
 
-DPBOX_CONF_DIR=	${PKG_SYSCONFDIR}
-DPBOX_SPOOL_DIR=/var/spool/dpbox
-FILES_SUBST+=	DPBOX_CONF_DIR=${DPBOX_CONF_DIR:Q} \
-		DPBOX_SPOOL_DIR=${DPBOX_SPOOL_DIR:Q}
-EGDIR=		${PREFIX}/share/examples/${PKGBASE}/conf
+DPBOX_CONF_DIR=		${PKG_SYSCONFDIR}
+DPBOX_SPOOL_DIR=	/var/spool/dpbox
+FILES_SUBST+=		DPBOX_CONF_DIR=${DPBOX_CONF_DIR:Q} \
+			DPBOX_SPOOL_DIR=${DPBOX_SPOOL_DIR:Q}
+EGDIR=			${PREFIX}/share/examples/${PKGBASE}/conf
 
 REQD_DIRS=	${PKG_SYSCONFDIR} \
 		${PKG_SYSCONFDIR}/sf \
@@ -73,5 +74,11 @@ CONF_FILES=	${EGDIR}/dpbox.ini ${PKG_SYSCONFDIR}/dpbox.ini \
 post-build:
 	${SED} -e 's#@prefix@#${PREFIX}#g' \
 		< ${FILESDIR}/dpbox.ini > ${WRKDIR}/dpbox-6.00.00/dpbox.ini
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../mk/bsd.pkg.mk"

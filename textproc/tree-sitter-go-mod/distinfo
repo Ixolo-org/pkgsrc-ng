@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2024/09/15 10:26:01 wiz Exp $
+
+BLAKE2s (tree-sitter-go-mod-1.1.0.tar.gz) = 1e0c5a2198fcf00db84916f5b026345dad38a61c3c99219ad6046b6a46c1f379
+SHA512 (tree-sitter-go-mod-1.1.0.tar.gz) = 09c48f41b0471721e4646053f5f8ab0d6643e4857a0cd8109ef889408b426012cd1fddee3156fea93005cb1943ecbf01e73047ada7c782c858ffc354a166cfac
+Size (tree-sitter-go-mod-1.1.0.tar.gz) = 27295 bytes

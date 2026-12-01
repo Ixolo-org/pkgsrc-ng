@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.8 2016/06/08 19:23:06 wiz Exp $
+# $NetBSD: Makefile,v 1.20 2026/07/16 19:02:41 wiz Exp $
 #
 
-DISTNAME=	LEOCHARRE-Dir-1.08
+DISTNAME=	LEOCHARRE-Dir-1.09
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	6
+PKGREVISION=	5
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../by-authors/id/L/LE/LEOCHARRE/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/LEOCHARRE-Dir/
+HOMEPAGE=	https://metacpan.org/release/LEOCHARRE-Dir
 COMMENT=	Subs for general directory needs
 LICENSE=	${PERL5_LICENSE}
 

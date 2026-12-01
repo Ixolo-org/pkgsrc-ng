@@ -1,30 +1,17 @@
-# $NetBSD: Makefile,v 1.2 2016/09/08 09:32:28 bouyer Exp $
-#
+# $NetBSD: Makefile,v 1.19 2024/11/23 09:42:38 mef Exp $
 
-V=		4.0.4
-DISTNAME=	kicad-footprints-${V}
+DISTNAME=	kicad-footprints-8.0.6
 CATEGORIES=	cad
-MASTER_SITES=	http://downloads.kicad-pcb.org/libraries/
+MASTER_SITES=	${MASTER_SITE_GITLAB:=kicad/libraries/}
+GITLAB_RELEASE=	${PKGVERSION_NOREV}
+EXTRACT_SUFX=	.tar.bz2
 
-MAINTAINER=	bouyer@NetBSD.org
-HOMEPAGE=	http://kicad-pcb.org/
-COMMENT=	components footprints for the PCB CAD software
-LICENSE=	gnu-gpl-v2
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://www.kicad.org/
+COMMENT=	Component footprints for the PCB CAD software
+LICENSE=	cc-by-sa-v4.0
 
-MODDIR=		${DESTDIR}${PREFIX}/share/kicad/modules
+USE_LANGUAGES=	# none
 
-do-build:
-do-install:
-	${INSTALL_DATA_DIR} ${MODDIR}
-	cd ${WRKSRC}; \
-	find . -name PaxHeader -print | xargs rm -rf; \
-	for d in *; do \
-		${INSTALL_DATA_DIR} ${MODDIR}/$$d; \
-	done;
-	cd ${WRKSRC}; \
-	for f in */*; do \
-		${INSTALL_DATA} $$f ${MODDIR}/$$f; \
-	done;
-
-.include "../../mk/bsd.prefs.mk"
+.include "../../devel/cmake/build.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,0 +1,24 @@
+@comment $NetBSD: PLIST,v 1.5 2025/04/12 20:54:47 adam Exp $
+bin/slugify-${PYVERSSUFFIX}
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/entry_points.txt
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/slugify/__init__.py
+${PYSITELIB}/slugify/__init__.pyc
+${PYSITELIB}/slugify/__init__.pyo
+${PYSITELIB}/slugify/__main__.py
+${PYSITELIB}/slugify/__main__.pyc
+${PYSITELIB}/slugify/__main__.pyo
+${PYSITELIB}/slugify/__version__.py
+${PYSITELIB}/slugify/__version__.pyc
+${PYSITELIB}/slugify/__version__.pyo
+${PYSITELIB}/slugify/py.typed
+${PYSITELIB}/slugify/slugify.py
+${PYSITELIB}/slugify/slugify.pyc
+${PYSITELIB}/slugify/slugify.pyo
+${PYSITELIB}/slugify/special.py
+${PYSITELIB}/slugify/special.pyc
+${PYSITELIB}/slugify/special.pyo

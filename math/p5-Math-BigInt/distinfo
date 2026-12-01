@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2016/08/08 23:51:38 wen Exp $
+$NetBSD: distinfo,v 1.19 2026/06/28 06:24:20 wiz Exp $
 
-SHA1 (Math-BigInt-1.999726.tar.gz) = 4d494cd463b4a7f3a157bdb9eefcc1f301f0565f
-RMD160 (Math-BigInt-1.999726.tar.gz) = 6c331be2c236fce95a8338ba7fc68809492575be
-SHA512 (Math-BigInt-1.999726.tar.gz) = 5f77be6514c7bf63b7abfcfab038fa68d7b12a469b99de7661771541e1a775ea66ea9067f370439a9df7ca771655aa197f26ac8e436bf7d5aed1cd71850dc858
-Size (Math-BigInt-1.999726.tar.gz) = 1755079 bytes
+BLAKE2s (Math-BigInt-2.005003.tar.gz) = e7597f88ce9a700648e62e94c69891018000a4d7c4a63c7304e7e4398827e8fe
+SHA512 (Math-BigInt-2.005003.tar.gz) = 0af2d089fe152a734dc62e83b772c6801ec5c8b68a5ad795ea12bbde2211d39b487d31cf6adea6ce1dacf28e1889ad51d4e17314283737c24c90e4b7f912c0e7
+Size (Math-BigInt-2.005003.tar.gz) = 3108623 bytes

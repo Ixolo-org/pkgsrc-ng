@@ -1,18 +1,14 @@
-# $NetBSD: Makefile,v 1.24 2014/10/09 14:06:58 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.34 2024/12/18 04:02:14 schmonz Exp $
 
-DISTNAME=		memtester-4.3.0
+DISTNAME=		memtester-4.7.1
 CATEGORIES=		sysutils
 MASTER_SITES=		${HOMEPAGE}old-versions/
 
 MAINTAINER=		schmonz@NetBSD.org
-HOMEPAGE=		http://pyropus.ca/software/memtester/
+HOMEPAGE=		https://pyropus.ca./software/memtester/
 COMMENT=		Utility for testing the memory subsystem for faults
 LICENSE=		gnu-gpl-v2
 
-NOT_FOR_PLATFORM=	Interix-*-* # no m[un]lock(2), so not useful anyway
-
-DJB_RESTRICTED=		NO
 DJB_MAKE_TARGETS=	NO
 
 INSTALLATION_DIRS=	bin ${PKGMANDIR}/man8 share/doc/memtester

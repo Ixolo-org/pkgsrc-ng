@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.4 2015/04/22 22:31:29 markd Exp $
+# $NetBSD: Makefile,v 1.11 2025/05/11 03:47:51 markd Exp $
 
 DISTNAME=	footmisc.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-5.5b
-TEXLIVE_REV=	23330
+PKGNAME=	tex-${DISTNAME:S/./-/}-7.0b
+TEXLIVE_REV=	75164
 
 MAINTAINER=	minskim@NetBSD.org
+HOMEPAGE=	https://ctan.org/pkg/footmisc
 COMMENT=	Documentation for tex-footmisc
 LICENSE=	lppl-1.3c
-
-CONFLICTS+=	teTeX-texmf<=3.0nb17
 
 .include "../../print/texlive/package.mk"
 .include "../../mk/bsd.pkg.mk"

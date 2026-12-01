@@ -1,21 +1,30 @@
-# $NetBSD: Makefile,v 1.7 2015/08/18 07:31:08 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.12 2026/05/22 11:17:09 wiz Exp $
 
-DISTNAME=		greed-3.4
-PKGREVISION=		3
-CATEGORIES=		games
-MASTER_SITES=		http://www.catb.org/~esr/greed/
+DISTNAME=	greed-5.2
+CATEGORIES=	games
+MASTER_SITES=	http://www.catb.org/~esr/greed/
 
-MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.catb.org/~esr/greed/
-COMMENT=		Strategy game: eat as much as possible
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	http://www.catb.org/~esr/greed/
+COMMENT=	Strategy game: eat as much as possible
+LICENSE=	2-clause-bsd
 
-BUILD_TARGET=		greed
-INSTALLATION_DIRS=	bin ${PKGMANDIR}/man6
+TOOL_DEPENDS+=		${RUBY_PKGPREFIX}-asciidoctor-[0-9]*:../../textproc/ruby-asciidoctor
 
-TERMLIB=		${BUILDLINK_LDADD.termcap} ${BUILDLINK_LDADD.curses}
-MAKE_ENV+=		TERMLIB=${TERMLIB:Q}
+USE_TOOLS+=		gmake
 
-.include "../../mk/curses.buildlink3.mk"
-.include "../../mk/termcap.buildlink3.mk"
+INSTALLATION_DIRS=	${PKGMANDIR}/man6
+
+pre-configure:
+	${LN} -s ${PREFIX}/bin/asciidoctor${RUBY_SUFFIX} ${TOOLS_DIR}/bin/asciidoctor
+
+post-build:
+	cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} make greed.6
+
+post-install:
+	${INSTALL_DATA} ${WRKSRC}/greed.6 ${DESTDIR}${PREFIX}/${PKGMANDIR}/man6
+
+.include "cargo-depends.mk"
+.include "../../lang/ruby/rubyversion.mk"
+.include "../../lang/rust/cargo.mk"
 .include "../../mk/bsd.pkg.mk"

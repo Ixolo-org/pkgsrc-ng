@@ -1,21 +1,20 @@
-# $NetBSD: Makefile,v 1.19 2016/02/25 12:12:48 jperkin Exp $
-#
+# $NetBSD: Makefile,v 1.22 2026/01/04 15:40:49 wiz Exp $
 
 DISTNAME=	libjit-0.1.2
 PKGREVISION=	1
 CATEGORIES=	devel
-MASTER_SITES=	http://download.savannah.gnu.org/releases/dotgnu-pnet/libjit-releases/
+MASTER_SITES=	https://download.savannah.gnu.org/releases/dotgnu-pnet/libjit-releases/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.southern-storm.com.au/libjit.html
+HOMEPAGE=	https://www.gnu.org/software/libjit/
 COMMENT=	Just-In-Time compilation functionality
 
 LICENSE=	gnu-lgpl-v2.1
 
-USE_LANGUAGES=		c c++
-USE_LIBTOOL=		yes
-USE_TOOLS+=		gmake lex yacc makeinfo
-GNU_CONFIGURE=		yes
+USE_LANGUAGES=	c c++
+USE_LIBTOOL=	yes
+USE_TOOLS+=	gmake lex yacc makeinfo
+GNU_CONFIGURE=	yes
 INFO_FILES=	yes
 
 CONFIGURE_ARGS.NetBSD+=	ac_cv_header_tgmath_h=no

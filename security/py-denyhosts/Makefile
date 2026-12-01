@@ -1,42 +1,45 @@
-# $NetBSD: Makefile,v 1.15 2016/07/09 13:04:04 wiz Exp $
+# $NetBSD: Makefile,v 1.28 2025/11/17 11:01:24 wiz Exp $
 
-VER=		2.6
-DISTNAME=	DenyHosts-${VER}
-PKGNAME=	${PYPKGPREFIX}-denyhosts-${VER}
-PKGREVISION=	5
-CATEGORIES=	sysutils
+DISTNAME=	denyhosts-3.0
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
+PKGREVISION=	3
+CATEGORIES=	security
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=denyhosts/}
 LICENSE=	gnu-gpl-v2
 
-MAINTAINER=	he@NetBSD.org
-HOMEPAGE=	http://denyhosts.sourceforge.net/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://denyhosts.sourceforge.net/
 COMMENT=	Watch auth log for invalid ssh login attempts and block hosts
 
-PYDISTUTILSPKG= yes
+EGDIR=		share/examples/denyhosts
+INSTALLATION_DIRS+=	${EGDIR}
 
-CONF_FILES+=	${PREFIX}/share/denyhosts/denyhosts.cfg-dist \
-		${PREFIX}/etc/denyhosts.conf
+CONF_FILES+=	${PREFIX}/${EGDIR}/denyhosts.conf \
+		${PKG_SYSCONFDIR}/denyhosts.conf
 
 FILES_SUBST+=	PYTHONBIN=${PYTHONBIN:Q}
 
 SUBST_CLASSES+=	cf
-SUBST_STAGE.cf= post-configure
-SUBST_VARS.cf=	VARBASE PREFIX VARBASE PKG_SYSCONFDIR PYTHONBIN
-SUBST_FILES.cf=	setup.py denyhosts.cfg-dist daemon-control-dist
+SUBST_STAGE.cf=	post-configure
+SUBST_VARS.cf=	VARBASE PREFIX VARBASE PKG_SYSCONFDIR PYTHONBIN PKGMANDIR
+SUBST_FILES.cf=	setup.py denyhosts.conf daemon-control-dist
 
-REPLACE_PYTHON=	daemon-control-dist plugins/test_deny.py setup.py
-REPLACE_PYTHON+= scripts/restricted_from_invalid.py
-REPLACE_PYTHON+= scripts/restricted_from_passwd.py
+REPLACE_PYTHON=		daemon-control-dist plugins/test_deny.py setup.py
+REPLACE_PYTHON+=	scripts/restricted_from_invalid.py
+REPLACE_PYTHON+=	scripts/restricted_from_passwd.py
 
-PYTHON_SELF_CONFLICT=	yes
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35
+PYTHON_SELF_CONFLICT=		yes
 
 RCD_SCRIPTS+=	denyhosts
 SMF_NAME=	denyhost
 
-post-configure:
-	${RM} ${WRKDIR}/${DISTNAME}/scripts/*.orig
+post-install:
+	mv ${DESTDIR}${PKG_SYSCONFDIR}/denyhosts.conf \
+		${DESTDIR}${PREFIX}/${EGDIR}/denyhosts.conf
 
-.include "../../lang/python/extension.mk"
+EGG_NAME=	DenyHosts-${PKGVERSION_NOREV}
+
+.include "../../lang/python/batteries-included.mk"
+.include "../../lang/python/egg.mk"
 .include "../../lang/python/application.mk"
 .include "../../mk/bsd.pkg.mk"

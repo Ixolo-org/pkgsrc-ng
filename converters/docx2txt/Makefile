@@ -1,20 +1,20 @@
-# $NetBSD: Makefile,v 1.5 2016/07/09 06:37:56 wiz Exp $
+# $NetBSD: Makefile,v 1.15 2025/11/17 11:00:28 wiz Exp $
 #
 
 DISTNAME=	docx2txt-1.2
-PKGREVISION=	5
+PKGREVISION=	10
 CATEGORIES=	converters
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=docx2txt/}
 EXTRACT_SUFX=	.tgz
 
 MAINTAINER=	is@NetBSD.org
-HOMEPAGE=	http://docx2txt.sourceforge.net/
+HOMEPAGE=	https://docx2txt.sourceforge.net/
 COMMENT=	Convert Microsoft .docx documents to simple text files
 LICENSE=	gnu-gpl-v3
 
 USE_LANGUAGES=	# none
-USE_TOOLS+=     perl:run unzip:run
-REPLACE_PERL=   docx2txt.pl
+USE_TOOLS+=	perl:run unzip:run
+REPLACE_PERL=	docx2txt.pl
 
 BINDIR=		${PREFIX}/bin
 EGDIR=		${PREFIX}/share/doc/docx2txt
@@ -27,11 +27,12 @@ SUBST_FILES.fix-etc=	*.pl README
 SUBST_SED.fix-etc=	-e 's,"/etc,"${PKG_SYSCONFDIR},g'
 SUBST_SED.fix-etc+=	-e 's, /etc , ${PKG_SYSCONFDIR} ,g'
 
-SUBST_CLASSES+=         unzip
-SUBST_STAGE.unzip=      pre-configure
-SUBST_MESSAGE.unzip=    Hardcoding unzip path
-SUBST_FILES.unzip=      *.pl *.config
-SUBST_SED.unzip=        -e 's,/usr/bin/unzip,${TOOLS_PATH.unzip},'
+SUBST_CLASSES+=		unzip
+SUBST_STAGE.unzip=	pre-configure
+SUBST_MESSAGE.unzip=	Hardcoding unzip path
+SUBST_FILES.unzip=	*.pl *.config
+SUBST_SED.unzip=	-e 's,/usr/bin/unzip,${TOOLS_PATH.unzip},'
+SUBST_NOOP_OK.unzip=	yes # TOOLS_PATH.unzip may actually be /usr/bin/unzip
 
 SUBST_CLASSES+=		suffix
 SUBST_STAGE.suffix=	pre-configure

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2026/05/22 13:00:50 mef Exp $
+
+BLAKE2s (R/data.table_1.18.4.tar.gz) = 0d98086d3110738a02b05bb76a42a5c4c7bf5161672f4507737459119e4777a2
+SHA512 (R/data.table_1.18.4.tar.gz) = aece8dc03239f10c2ceb328500946f4c28e861ab3062516b8372cbd20caafae4b36f57c922503ef2efb2ef9db89c1b442ad7df72937243e2ff7be920264139be
+Size (R/data.table_1.18.4.tar.gz) = 6022884 bytes

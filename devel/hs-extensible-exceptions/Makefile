@@ -1,6 +1,7 @@
-# $NetBSD: Makefile,v 1.1 2014/05/20 21:17:34 szptvlfn Exp $
+# $NetBSD: Makefile,v 1.12 2025/08/13 11:06:38 pho Exp $
 
 DISTNAME=	extensible-exceptions-0.1.1.4
+PKGREVISION=	11
 CATEGORIES=	devel
 
 MAINTAINER=	pho@cielonegro.org

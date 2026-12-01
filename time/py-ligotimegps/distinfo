@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2025/12/26 11:55:20 adam Exp $
+
+BLAKE2s (ligotimegps-2.1.0.tar.gz) = ccfdad39330289a02e0d8b53d17f9765c45cfa3fa254c7306b384f5465eea0cc
+SHA512 (ligotimegps-2.1.0.tar.gz) = f0984bd8b7eeed6171ac54641bb2e9be33988843a0ce8b1570ccf00d559ab0ea5983045cb50ae6aec0482bf7ccadcf2601e9f5826d842ef63aada03c9da1c31e
+Size (ligotimegps-2.1.0.tar.gz) = 28069 bytes

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.3 2026/04/20 13:51:11 adam Exp $
+
+BLAKE2s (editables-0.6.tar.gz) = 7dcb5acd60a71d905759f4c627147c1327f935d8cb90acd5e078be18995ec1e7
+SHA512 (editables-0.6.tar.gz) = 9852fa7ab154b8f24572814b79ad2425edca2c5a54307e446674c33366f405c588af5a7c87344513912e7c707c5ecafc415f3b70c3b61eca39ba8fa53524d742
+Size (editables-0.6.tar.gz) = 16763 bytes

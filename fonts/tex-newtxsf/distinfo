@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2016/06/16 03:57:30 markd Exp $
+$NetBSD: distinfo,v 1.13 2024/02/14 19:53:45 markd Exp $
 
-SHA1 (tex-newtxsf-39353/newtxsf.tar.xz) = e9ebd8c2ea29b31c7599d47e90d72ec6a994bfd0
-RMD160 (tex-newtxsf-39353/newtxsf.tar.xz) = 37f62a8b3e1017af6ffc6b8366b80a4a00f4e0cc
-SHA512 (tex-newtxsf-39353/newtxsf.tar.xz) = daaeb5b0c36cf500296f3e03e48b3b80a1ca22503beb209782674f3ccf32fc7da1cfcadb8f4a921c2ea06e45d3d0b1167e51b331518c125e5a500238ad4ea262
-Size (tex-newtxsf-39353/newtxsf.tar.xz) = 104024 bytes
+BLAKE2s (newtxsf.r69597.tar.xz) = a7eebaa73b02fe6b3b0e99d203d641ae0c9a944aec55925de46cc97dd3ce63be
+SHA512 (newtxsf.r69597.tar.xz) = 4d44962a7bc466faa60d39791f18be3b5d3bc5a1eb2b22e233c80a81ad3280b0a89c03717881ee858e327b67040f5859fcde7d465420e43df547ee56f00f5b93
+Size (newtxsf.r69597.tar.xz) = 106028 bytes

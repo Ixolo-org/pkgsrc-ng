@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 01:02:20 agc Exp $
+$NetBSD: distinfo,v 1.5 2021/10/26 11:13:44 nia Exp $
 
-SHA1 (tex-import-17361/import.doc.tar.xz) = 32e6832c57b6e10a922ba54e33888aca0511eb3a
-RMD160 (tex-import-17361/import.doc.tar.xz) = 5ecb0fc160af5fd639ff2157de0aea6e8f01a0dc
-SHA512 (tex-import-17361/import.doc.tar.xz) = b0838c58077cd5017d73598a6a994b48d3a370d30de502e0539b214e10d5fbc4b89d5dc04ce008da1f97b0efd326597fdc67a2969b8cf2979d8d150cdff6935e
-Size (tex-import-17361/import.doc.tar.xz) = 245180 bytes
+BLAKE2s (import.doc.r54683.tar.xz) = f1968d570f6361f02787f55bf97a91535af123f3f78c56ef24319c4ffe2713ef
+SHA512 (import.doc.r54683.tar.xz) = 967d456dd18c8838db7d2ed64016fa0f77f2ed475e5cbe36389414849786d7e7850ea43e8bb00d8aa06e3ba06f62970a6525ee1b5a5109f8cbc77a0baf894b50
+Size (import.doc.r54683.tar.xz) = 246512 bytes

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.3 2016/07/02 10:11:09 jaapb Exp $
+$NetBSD: distinfo,v 1.9 2022/05/05 12:00:47 jaapb Exp $
 
-SHA1 (ocaml-csv-1.5.tar.gz) = 9488efb5a35ca88d79376bfbd9edf5fe7d3c203c
-RMD160 (ocaml-csv-1.5.tar.gz) = bdbd4800948f459d485c16acafe10203e09f30fc
-SHA512 (ocaml-csv-1.5.tar.gz) = c11af5aec1a77465f5f9583a3c7dde3628d881db948ae4f02bdf6ae7ffb0e8ce1bb8fa4bf73ab7c12e916d3bead3664bf99ff348fb1bcb9f336e315f2f001f5c
-Size (ocaml-csv-1.5.tar.gz) = 41183 bytes
+BLAKE2s (ocaml-csv-2.4.tar.gz) = cdb2baf04a549690ee4fd753cf262813424809d21e8905809dab2e2dfb19fbc2
+SHA512 (ocaml-csv-2.4.tar.gz) = 618c900d8fc3c9d09e45178e2794e1d5907c6a2d8344a3af066496cbc344e6203e5c1de4119ebef8fd58ff1537f8b832882294bdbffb220dcb5b78efb8d526b3
+Size (ocaml-csv-2.4.tar.gz) = 45975 bytes

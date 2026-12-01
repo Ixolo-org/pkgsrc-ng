@@ -1,9 +1,9 @@
-$NetBSD: distinfo,v 1.105 2016/05/01 00:48:32 ryoon Exp $
+$NetBSD: distinfo,v 1.122 2024/12/31 17:33:16 adam Exp $
 
-SHA1 (subversion-1.9.4.tar.bz2) = bc7d51fdda43bea01e1272dfe9d23d0a9d6cd11c
-RMD160 (subversion-1.9.4.tar.bz2) = 9ea97e177a673f7b64f6f4ea8848b8640918387f
-SHA512 (subversion-1.9.4.tar.bz2) = fa512d8315dd6a435dcc5a3c2ca3cd7cf932364dd3a82063be868aa3ebcc04caf87cd3ff732d3e3d8aec86f3f58848e2b55987451d4697479bb151d1269db07f
-Size (subversion-1.9.4.tar.bz2) = 7911473 bytes
-SHA1 (patch-ad) = 2c158d03d6636309f97fb785bb244b150c4ec8c3
-SHA1 (patch-ae) = a9cd7d26fb5f9da8ff81413ef32948ccd6c4290e
+BLAKE2s (subversion-1.14.5.tar.bz2) = b2c5601cb85ca6b11fe08d0f4cf5d49e9ee425a4406a7fbfef821f9420a8b7bb
+SHA512 (subversion-1.14.5.tar.bz2) = e4800564d0cc68be98f19aa58d89181de83f237f0ccff10824d9237f8c65eb0071f7176ac54e9e8f8ecbf685849bd3e94be48f678f4c23ed6a5fd7fb6edd0321
+Size (subversion-1.14.5.tar.bz2) = 8675355 bytes
+SHA1 (patch-Makefile.in) = 378336a0908c28bf70b33833d23955ce0d562b12
+SHA1 (patch-configure) = c1c73ace0b28acb921189bd97b74459823a2b104
+SHA1 (patch-subversion_bindings_swig_perl_native_Makefile.PL.in) = 3fadde312693f2a304cd7e348c66cbd373c57854
 SHA1 (patch-tools_dev_benchmarks_large__dirs_create__bigdir.sh) = ff19087ff4d348fdcf904eb52406f6b717fe444a

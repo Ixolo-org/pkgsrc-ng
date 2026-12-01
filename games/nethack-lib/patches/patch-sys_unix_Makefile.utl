@@ -1,21 +1,15 @@
-$NetBSD: patch-sys_unix_Makefile.utl,v 1.1 2011/06/01 11:20:29 wiz Exp $
+$NetBSD: patch-sys_unix_Makefile.utl,v 1.5 2023/09/02 13:45:14 rhialto Exp $
 
-Make configurable.
+Make included UI types configurable.
 
---- sys/unix/Makefile.utl.orig	2011-05-27 15:13:59.000000000 +0000
+--- sys/unix/Makefile.utl.orig	2023-02-15 21:52:57.000000000 +0000
 +++ sys/unix/Makefile.utl
-@@ -94,6 +94,14 @@ LFLAGS =
+@@ -94,7 +94,7 @@ NHSROOT=..
+ # flags for debugging:
+ # CFLAGS = -g -I../include
  
- LIBS =
-  
-+.if "${GTYPE}" == "-tty"
-+CFLAGS += -DGTYPE_TTY
-+.elif "${GTYPE}" == "-x11"
-+CFLAGS += -DGTYPE_X11
-+.elif "${GTYPE}" == "-qt"
-+CFLAGS += -DGTYPE_QT
-+.endif
-+
- # If you are cross-compiling, you must use this:
- #OBJDIR = .
- # otherwise, you can save a little bit of disk space with this:
+-#CFLAGS = -O -I../include
++CFLAGS += -I../include
+ #LFLAGS =
+ 
+ # we specify C preprocessor flags via CFLAGS; files built with default rules

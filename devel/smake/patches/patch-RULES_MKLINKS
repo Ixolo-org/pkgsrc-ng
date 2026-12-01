@@ -1,0 +1,29 @@
+$NetBSD: patch-RULES_MKLINKS,v 1.5 2026/02/26 23:58:27 mrg Exp $
+
+Add support for NetBSD on sparc64, evbppc, and ofppc.
+
+--- RULES/MKLINKS.orig	2024-03-21 13:19:57.000000000 +0000
++++ RULES/MKLINKS	2026-02-26 19:50:10.072921541 +0000
+@@ -268,12 +268,22 @@ $symlink	i386-netbsd-gcc.rul	sparc-netbsd-gcc64.rul
+ $symlink	i386-netbsd-gcc.rul	sparc-netbsd-gcc.rul
+ $symlink	i386-netbsd-gcc.rul	sparc-netbsd-gcc32.rul
+ $symlink	i386-netbsd-gcc.rul	sparc-netbsd-gcc64.rul
++$symlink	i386-netbsd-cc.rul	sparc64-netbsd-cc.rul
++$symlink	i386-netbsd-cc.rul	sparc64-netbsd-cc32.rul
++$symlink	i386-netbsd-cc.rul	sparc64-netbsd-cc64.rul
++$symlink	i386-netbsd-gcc.rul	sparc64-netbsd-gcc.rul
++$symlink	i386-netbsd-gcc.rul	sparc64-netbsd-gcc32.rul
++$symlink	i386-netbsd-gcc.rul	sparc64-netbsd-gcc64.rul
+ $symlink	i386-netbsd-cc.rul	mac68k-netbsd-cc.rul
+ $symlink	i386-netbsd-gcc.rul	mac68k-netbsd-gcc.rul
+ $symlink	i386-netbsd-cc.rul	amiga-netbsd-cc.rul
+ $symlink	i386-netbsd-gcc.rul	amiga-netbsd-gcc.rul
++$symlink	i386-netbsd-cc.rul	evbppc-netbsd-cc.rul
++$symlink	i386-netbsd-gcc.rul	evbppc-netbsd-gcc.rul
+ $symlink	i386-netbsd-cc.rul	macppc-netbsd-cc.rul
+ $symlink	i386-netbsd-gcc.rul	macppc-netbsd-gcc.rul
++$symlink	i386-netbsd-cc.rul	ofppc-netbsd-cc.rul
++$symlink	i386-netbsd-gcc.rul	ofppc-netbsd-gcc.rul
+ $symlink	i386-netbsd-clang.rul	amd64-netbsd-clang.rul
+ $symlink	i386-netbsd-clang.rul	amd64-netbsd-clang32.rul
+ $symlink	i386-netbsd-clang.rul	amd64-netbsd-clang64.rul

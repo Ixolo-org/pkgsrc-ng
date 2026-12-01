@@ -1,17 +1,24 @@
-# $NetBSD: Makefile,v 1.107 2016/09/19 00:46:39 mef Exp $
+# $NetBSD: Makefile,v 1.161 2026/07/16 19:06:11 wiz Exp $
+#
+# When updating this package, please upload the distfile
+# since they disappear immediately when new releases happen,
+# which is quite often.
 
-DISTNAME=	Mojolicious-7.06
+DISTNAME=	Mojolicious-9.48
 PKGNAME=	p5-${DISTNAME}
+PKGREVISION=	1
 CATEGORIES=	www perl5
-MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Mojolicious/}
+MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/S/SR/SRI/}
 
-MAINTAINER=	pkgsrc-users@NetBSD.org
+MAINTAINER=	rares.aioanei@gmail.com
 HOMEPAGE=	http://mojolicio.us/
 COMMENT=	Perl web framework: The Web In A Box!
 LICENSE=	artistic-2.0
 
+EXTRACT_USING=	gtar	# avoid extended attributes in distfile
+
 USE_LANGUAGES=	# empty
-PERL5_PACKLIST= auto/Mojolicious/.packlist
+PERL5_PACKLIST=	auto/Mojolicious/.packlist
 
 REPLACE_PERL+=	script/*
 

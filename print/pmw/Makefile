@@ -1,27 +1,35 @@
-# $NetBSD: Makefile,v 1.2 2016/06/19 15:46:47 prlw1 Exp $
+# $NetBSD: Makefile,v 1.8 2026/08/04 20:29:13 wiz Exp $
 
-DISTNAME=	pmw-4.28
+DISTNAME=	pmw-5.33
 CATEGORIES=	print
-MASTER_SITES=	http://people.ds.cam.ac.uk/ph10/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=PhilipHazel/}
+GITHUB_RELEASE=	${DISTNAME}
 
 MAINTAINER=	prlw1@cam.ac.uk
-HOMEPAGE=	http://people.ds.cam.ac.uk/ph10/pmw.html
+HOMEPAGE=	https://philiphazel.github.io/pmw/
 COMMENT=	High quality music typesetting program
 LICENSE=	gnu-gpl-v2
 
 GNU_CONFIGURE=	yes
+USE_TOOLS+=	autoconf gmake
 
 BUILD_TARGET=	build
 
-SPECPDF=	${PREFIX}/share/doc/pmw/spec.pdf
-MESSAGE_SUBST+=	SPECPDF=${SPECPDF}
-MESSAGE_SUBST+=	GS=${PREFIX}/bin/gs
-MESSAGE_SUBST+=	BINDIR=${PREFIX}/bin
-MESSAGE_SUBST+=	DATADIR=${PREFIX}/share/pmw
-MESSAGE_SUBST+=	MANDIR=${PREFIX}/${PKGMANDIR}
+INSTALLATION_DIRS+=	share/doc/${PKGBASE}
+
+CONFIGURE_ARGS+=	--enable-musicxml
+CONFIGURE_ARGS+=	--enable-pdf-default
+
+pre-configure:
+	cd ${WRKSRC} && autoconf
 
 post-install:
-	${INSTALL_DATA_DIR} ${DESTDIR}${PREFIX}/share/doc/${PKGBASE}
-	${INSTALL_DATA} ${WRKSRC}/doc/spec.pdf ${DESTDIR}${SPECPDF}
+	${INSTALL_DATA} ${WRKSRC}/doc/spec.pdf ${DESTDIR}${PREFIX}/share/doc/pmw/spec.pdf
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../mk/bsd.pkg.mk"

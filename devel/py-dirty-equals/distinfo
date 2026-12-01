@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2025/11/17 17:48:57 adam Exp $
+
+BLAKE2s (dirty_equals-0.11.tar.gz) = fc60fbb2c9a032812da1eefb82ca25c8ae65d5f87bba08956f15a51587064b8d
+SHA512 (dirty_equals-0.11.tar.gz) = 4643f894088cc8e321630b7fb1e3ad7d6193e1256eb8e61ab56c4b4b91a80ed427b6337c8883ee1625ccf63d43014fd587399fbba977c398a5a062826de619d3
+Size (dirty_equals-0.11.tar.gz) = 128067 bytes

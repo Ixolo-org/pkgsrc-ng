@@ -1,12 +1,14 @@
-# $NetBSD: Makefile,v 1.11 2016/07/28 17:52:08 prlw1 Exp $
+# $NetBSD: Makefile,v 1.13 2020/07/31 09:21:23 wiz Exp $
 
 DISTNAME=	cmake-fedora-2.6.0-modules-only
 PKGNAME=	${DISTNAME:S/-modules-only//}
+PKGREVISION=	1
 CATEGORIES=	devel
-MASTER_SITES=	https://fedorahosted.org/releases/c/m/cmake-fedora/
+# Doesn't host our old version, fedorahosted retired.
+#MASTER_SITES=	https://releases.pagure.org/cmake-fedora/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	https://fedorahosted.org/cmake-fedora/
+HOMEPAGE=	https://pagure.io/cmake-fedora
 COMMENT=	Set of cmake modules for fedora developers
 LICENSE=	modified-bsd
 
@@ -18,7 +20,8 @@ NO_BUILD=	yes
 
 WRKSRC=		${WRKDIR}
 
-.include "../../devel/cmake/Makefile.version"
+.include "../../devel/cmake/version.mk"
+
 PLIST_SUBST+=	CMAKE_API=${CMAKE_API}
 
 INSTALLATION_DIRS+=	share/cmake-${CMAKE_API}/Modules

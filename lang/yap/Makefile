@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.23 2016/07/01 17:55:23 jperkin Exp $
+# $NetBSD: Makefile,v 1.29 2026/08/04 20:29:04 wiz Exp $
 
 DISTNAME=		yap-6.3.3
-PKGREVISION=		4
+PKGREVISION=		5
 CATEGORIES=		lang
 # MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=yap/}
-MASTER_SITES=		http://www.dcc.fc.up.pt/~vsc/Yap/ \
-			http://www.dcc.fc.up.pt/~vsc/Yap/current/
+#MASTER_SITES=		http://www.dcc.fc.up.pt/~vsc/Yap/
+#MASTER_SITES+=		http://www.dcc.fc.up.pt/~vsc/Yap/current/
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.ncc.up.pt/~vsc/Yap/
+#HOMEPAGE=		http://www.dcc.fc.up.pt/~vsc/Yap/
 COMMENT=		ISO-compliant Prolog
 
 USE_LANGUAGES=		c c++
@@ -34,9 +34,15 @@ PLIST_VARS+=		horus
 PLIST.horus=		yes
 .endif
 
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
+
 .include "../../archivers/libarchive/buildlink3.mk"
-.include "../../devel/ncurses/buildlink3.mk"
 .include "../../devel/readline/buildlink3.mk"
 .include "../../devel/gmp/buildlink3.mk"
+.include "../../mk/curses.buildlink3.mk"
 .include "../../mk/pthread.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

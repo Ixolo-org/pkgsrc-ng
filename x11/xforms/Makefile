@@ -1,25 +1,28 @@
-# $NetBSD: Makefile,v 1.70 2013/01/26 21:37:00 adam Exp $
+# $NetBSD: Makefile,v 1.76 2025/08/30 22:46:49 wiz Exp $
 #
 
-DISTNAME=	xforms-1.0
-PKGREVISION=	9
+DISTNAME=	xforms-2c1a9f151baf50887a517280645ec23379fb96f8
+PKGNAME=	xforms-1.2.5pre2
+PKGREVISION=	3
 CATEGORIES=	x11
-MASTER_SITES=	http://download.savannah.nongnu.org/releases/xforms/
+MASTER_SITES=	https://git.savannah.nongnu.org/cgit/xforms.git/snapshot/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://savannah.nongnu.org/projects/xforms
+HOMEPAGE=	https://savannah.nongnu.org/projects/xforms
 COMMENT=	Graphical user interface toolkit for X Window System
+LICENSE=	gnu-lgpl-v2
 
-USE_IMAKE=	YES
+GNU_CONFIGURE=	yes
+USE_LIBTOOL=	yes
+USE_TOOLS+=	aclocal autoconf autoreconf automake
 
-MAKE_JOBS_SAFE=	no
-MAKE_ENV+=	DEPEND_DEFINES=${CPPFLAGS:M*:Q}
-MAKE_FLAGS+=	MANPATH=${PREFIX}/${PKGMANDIR}
-SCRIPTS_ENV+=	DEPEND_DEFINES=${CPPFLAGS:Q}
+pre-configure:
+	set -e; cd ${WRKSRC} && autoreconf -fiv
 
-.include "../../mk/jpeg.buildlink3.mk"
+.include "../../graphics/MesaLib/buildlink3.mk"
 .include "../../graphics/tiff/buildlink3.mk"
 .include "../../x11/libXext/buildlink3.mk"
 .include "../../x11/libXpm/buildlink3.mk"
-
+.include "../../x11/libSM/buildlink3.mk"
+.include "../../mk/jpeg.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

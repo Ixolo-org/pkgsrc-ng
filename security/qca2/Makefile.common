@@ -1,0 +1,29 @@
+# $NetBSD: Makefile.common,v 1.6 2025/01/22 22:29:01 wiz Exp $
+# used by security/qca2-gnupg/Makefile
+# used by security/qca2-ossl/Makefile
+
+DISTNAME=	qca-2.2.1
+CATEGORIES=	security
+MASTER_SITES=	${MASTER_SITE_KDE:=qca/2.2.1/}
+EXTRACT_SUFX=	.tar.xz
+
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://userbase.kde.org/QCA
+LICENSE=	gnu-lgpl-v2.1
+
+PATCHDIR=	${.CURDIR}/../../security/qca2/patches
+DISTINFO_FILE=	${.CURDIR}/../../security/qca2/distinfo
+
+USE_TOOLS+=	gmake
+USE_CMAKE=	yes
+USE_LANGUAGES=	c c++
+
+# install under qt4 prefix to not clash with qca 1.x
+CMAKE_CONFIGURE_ARGS+=	-DQCA_INSTALL_IN_QT_PREFIX=ON
+CMAKE_CONFIGURE_ARGS+=	-DOSX_FRAMEWORK=OFF
+CMAKE_CONFIGURE_ARGS+=	-DBUILD_TESTS=OFF
+
+SUBST_CLASSES+=		certs
+SUBST_STAGE.certs=	pre-configure
+SUBST_FILES.certs=	CMakeLists.txt
+SUBST_VARS.certs=	PREFIX

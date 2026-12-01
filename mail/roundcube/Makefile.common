@@ -1,19 +1,25 @@
-# $NetBSD: Makefile.common,v 1.1 2016/09/13 15:56:01 taca Exp $
+# $NetBSD: Makefile.common,v 1.47.2.3 2026/11/23 15:21:07 maya Exp $
 #
 # used by mail/roundcube/Makefile
 # used by mail/roundcube/plugins.mk
 
-DISTNAME=	roundcubemail-${RC_VERS}
+DISTNAME=	roundcubemail-${RC_VERS}-complete
 CATEGORIES=	mail
 MASTER_SITES=	${MASTER_SITE_GITHUB:=roundcube/}
 GITHUB_PROJECT=	roundcubemail
-HOMEPAGE=	http://roundcube.net/
+GITHUB_RELEASE=	${RC_VERS}
+HOMEPAGE=	https://roundcube.net/
 
-RC_VERS=	1.2.1
+RC_VERS=	1.6.22
 
 USE_LANGUAGES=		# none
 USE_TOOLS+=		pax
+EXTRACT_USING=		bsdtar
 NO_BUILD=		yes
+WRKNAME=		${DISTNAME:S/-complete//}
+WRKSRC=			${WRKDIR}/${WRKNAME}
+
+DISTINFO_FILE?=		${PKGDIR}/../../mail/roundcube/distinfo
 
 PKG_SYSCONFSUBDIR?=	roundcube
 

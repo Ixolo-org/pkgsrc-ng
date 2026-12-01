@@ -1,20 +1,20 @@
-# $NetBSD: Makefile,v 1.21 2015/08/17 17:11:23 wiz Exp $
+# $NetBSD: Makefile,v 1.24 2024/05/06 08:40:26 jperkin Exp $
 #
 
 DISTNAME=	urban-1.5.3
-PKGREVISION=	4
+PKGREVISION=	5
 CATEGORIES=	games
 MASTER_SITES=	http://urban.bengburken.net/files/linux/
 DISTFILES=	urban-1.5.3${EXTRACT_SUFX} sound${EXTRACT_SUFX}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://urban.bengburken.net/eng/
+#HOMEPAGE=	http://urban.bengburken.net/eng/
 COMMENT=	U.R.B.A.N The Cyborg Project
 
 PTHREAD_AUTO_VARS=	yes
 GNU_CONFIGURE=		yes
 USE_LANGUAGES=		c c++
-USE_TOOLS+=	pax
+USE_TOOLS+=		pax
 WRKSRC=			${WRKDIR}/${PKGNAME_NOREV}
 
 INSTALLATION_DIRS=	share/urban

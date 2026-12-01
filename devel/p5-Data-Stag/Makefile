@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.4 2016/06/08 19:22:47 wiz Exp $
+# $NetBSD: Makefile,v 1.15 2026/07/16 19:02:13 wiz Exp $
 
 DISTNAME=	Data-Stag-0.14
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	3
+PKGREVISION=	13
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Data/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Data-Stag
+HOMEPAGE=	https://metacpan.org/release/Data-Stag
 COMMENT=	Structured Tags datastructures
 LICENSE=	${PERL5_LICENSE}
 

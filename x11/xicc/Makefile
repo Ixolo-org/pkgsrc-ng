@@ -1,18 +1,18 @@
-# $NetBSD: Makefile,v 1.6 2012/10/29 05:07:12 asau Exp $
+# $NetBSD: Makefile,v 1.14 2026/09/02 19:05:37 wiz Exp $
 #
 
 DISTNAME=	xicc-0.1
-PKGREVISION=	4
+PKGREVISION=	8
 CATEGORIES=	x11
-MASTER_SITES=	http://www.burtonini.com/computing/
+MASTER_SITES=	https://www.burtonini.com/computing/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.burtonini.com/computing/xicc
+#HOMEPAGE=	http://www.burtonini.com/computing/xicc
 COMMENT=	Load ICC profile into X server
 LICENSE=	generic-nonlicense
 
-USE_TOOLS+=	pkg-config
-USE_LIBTOOL=	yes
+USE_TOOLS+=		pkg-config
+USE_LIBTOOL=		yes
 INSTALLATION_DIRS=	bin
 
 do-build:
@@ -23,6 +23,12 @@ do-build:
 
 do-install:
 	${LIBTOOL} --tag=CC --mode=install ${INSTALL_PROGRAM} ${WRKSRC}/xicc ${DESTDIR}${PREFIX}/bin/
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../devel/glib2/buildlink3.mk"
 .include "../../x11/libX11/buildlink3.mk"

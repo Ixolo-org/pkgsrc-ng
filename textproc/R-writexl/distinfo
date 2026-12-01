@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2025/01/04 00:59:53 mef Exp $
+
+BLAKE2s (R/writexl_1.5.1.tar.gz) = e55ffe473eb27a0bad6e6c1afc2e3b806eaddedd15370e39952a3869db40a583
+SHA512 (R/writexl_1.5.1.tar.gz) = e814563bee4bcdda5b1505320365dc19c6bc3f0f875503cc5f22cd5416f34028c26a212ac7b37f3bc0685fc3b291cf0a6c42649d37d56bc1cc44893e2efbda6e
+Size (R/writexl_1.5.1.tar.gz) = 277997 bytes

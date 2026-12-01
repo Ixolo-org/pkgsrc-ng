@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 03:29:02 agc Exp $
+$NetBSD: distinfo,v 1.6 2023/05/07 20:33:28 wiz Exp $
 
-SHA1 (xf86-video-dummy-0.3.7.tar.bz2) = b4a189b12406c6cbd5a68628a740ca59acef790a
-RMD160 (xf86-video-dummy-0.3.7.tar.bz2) = 10bc89bdebf1b4f192930dba1bde7d37b3faa97e
-SHA512 (xf86-video-dummy-0.3.7.tar.bz2) = 2893964f19901af0b18417a271a3418c5adfaa311cd1688c159b86a7bdf68517d53d98a9b2c1a9942c7d2cde8ccb742832fd78c2ab0aa29844d261b9334548ec
-Size (xf86-video-dummy-0.3.7.tar.bz2) = 279806 bytes
+BLAKE2s (xf86-video-dummy-0.4.1.tar.xz) = 248030f2313a2cdfebb78341d6e10069f32ffcf110e3b936d602434cd4bf27e6
+SHA512 (xf86-video-dummy-0.4.1.tar.xz) = ff7fd8b668e5e9f40a5d27f82599b7a455a8162fc1a247195335c17980f00ce10ae6b2c062239cbaa67d8684c86174f85b398dd7f7065d36f69294bd6f2469de
+Size (xf86-video-dummy-0.4.1.tar.xz) = 262496 bytes

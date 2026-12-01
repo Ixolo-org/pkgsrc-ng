@@ -1,9 +1,9 @@
-# $NetBSD: Makefile,v 1.7 2016/03/05 11:29:03 jperkin Exp $
+# $NetBSD: Makefile,v 1.10 2025/08/06 14:01:53 wiz Exp $
 #
 
 DISTNAME=	ctorrent-dnh3.3.2
 PKGNAME=	dtorrent-3.3.2
-PKGREVISION=	3
+PKGREVISION=	5
 CATEGORIES=	net
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=dtorrent/}
 
@@ -19,6 +19,12 @@ USE_LANGUAGES=		c c++
 GNU_CONFIGURE=		yes
 
 CONFIGURE_ARGS+=	--with-ssl=${SSLBASE}
+
+.include "../../mk/bsd.prefs.mk"
+
+.if ${OPSYS} == "Darwin" && ${OS_VERSION:R} > 15
+CFLAGS+=		-DHAVE_CLOCKID_T
+.endif
 
 DOCDIR=			share/doc/ctorrent
 

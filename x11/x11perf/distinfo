@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2015/11/04 03:28:56 agc Exp $
+$NetBSD: distinfo,v 1.10 2024/08/02 07:08:15 wiz Exp $
 
-SHA1 (x11perf-1.6.0.tar.bz2) = de4960357e077fddd3d3a33f72f579981efc7fa4
-RMD160 (x11perf-1.6.0.tar.bz2) = 6a3a6dfd64f4fe75be0d61d4cf423ca9f78a4144
-SHA512 (x11perf-1.6.0.tar.bz2) = a9508c9dd6db2663b5bd30f5e1f5f80b1d22ce5221ae3dc292e746f8e554fda2d3130f7311f2545e20244dceb51e867fe80fec82c9ac5911dcdc90a73b231623
-Size (x11perf-1.6.0.tar.bz2) = 191086 bytes
+BLAKE2s (x11perf-1.7.0.tar.xz) = 81df40e290174004cfe55bfa8314db02ce6469504a03cc3073307dd8568e517a
+SHA512 (x11perf-1.7.0.tar.xz) = de8185bfbac15fb5eb15c18ba8450d8e383e1356675e0368c9a443d4c2d14245fab87ac0aa4ddcc5ebf731af0ad1173f53c6937104c1be824bfda5b58112fd5e
+Size (x11perf-1.7.0.tar.xz) = 181396 bytes

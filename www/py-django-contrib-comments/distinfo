@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.9 2023/08/30 13:47:41 adam Exp $
+
+BLAKE2s (django-contrib-comments-2.2.0.tar.gz) = 76395a54e5db0d295bff3c289b73a55ae5de2f2a7568338d32291472aed33573
+SHA512 (django-contrib-comments-2.2.0.tar.gz) = 02d12e045325d79677d6e6f51e7d392bf354cfa13748469e735cee999687f016932b24917d95f738f7e656b690a8991a7dee3878f97cf87e976fceb116a7f3cd
+Size (django-contrib-comments-2.2.0.tar.gz) = 870169 bytes

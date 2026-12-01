@@ -1,24 +1,23 @@
-# $NetBSD: Makefile,v 1.46 2016/04/14 12:15:55 jperkin Exp $
+# $NetBSD: Makefile,v 1.67 2026/09/02 19:04:27 wiz Exp $
 
 DISTNAME=	FSViewer.app-0.2.5
 PKGNAME=	FSViewer-0.2.5
-PKGREVISION=	18
+PKGREVISION=	33
 CATEGORIES=	sysutils x11 windowmaker
-MASTER_SITES=	http://www.bayernline.de/~gscholz/linux/fsviewer/
+#MASTER_SITES=	#http://www.bayernline.de/~gscholz/linux/fsviewer/
 
-PATCH_SITES=	http://www.bayernline.de/~gscholz/linux/fsviewer/
-PATCHFILES=	FSViewer.app-0.2.5-WM-0.81.0.patch.gz
-PATCH_DIST_STRIP=	-p1
+#PATCH_SITES=		#http://www.bayernline.de/~gscholz/linux/fsviewer/
+PATCHFILES=		FSViewer.app-0.2.5-WM-0.81.0.patch.gz
 
 MAINTAINER=	johnam@mail.kemper.org
-HOMEPAGE=	http://www.bayernline.de/~gscholz/linux/fsviewer/
+#HOMEPAGE=	http://www.bayernline.de/~gscholz/linux/fsviewer/
 COMMENT=	NextStep-like Filemanager for WindowMaker
 
-USE_TOOLS+=		gmake
+USE_TOOLS+=		gmake pkg-config
 USE_PKGLOCALEDIR=	yes
 GNU_CONFIGURE=		yes
 
-LDFLAGS.SunOS+=		-lWUtil -lX11 -lXpm -lintl -lm -lwraster
+LDFLAGS.SunOS+=		-lWUtil -lX11 -lXpm -lm -lwraster
 LDFLAGS.DragonFly=	-lintl -lfontconfig
 
 .include "../../mk/bsd.prefs.mk"

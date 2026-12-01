@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.5 2016/04/18 15:13:30 jperkin Exp $
-#
+# $NetBSD: Makefile,v 1.49 2026/05/14 16:40:39 ryoon Exp $
 
-DISTNAME=	eio-1.7.7
-PKGREVISION=	2
+DISTNAME=	eio-1.7.10
+PKGREVISION=	24
 CATEGORIES=	devel
-MASTER_SITES=	http://download.enlightenment.org/releases/
+MASTER_SITES=	https://download.enlightenment.org/att/releases/
 EXTRACT_SUFX=	.tar.bz2
 
-MAINTAINER=	joerg@NetBSD.org
-HOMEPAGE=	http://enlightenment.org/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://enlightenment.org/
 COMMENT=	Enlightenned Asynchronous Input Output library
 LICENSE=	gnu-lgpl-v2.1
 
@@ -43,7 +42,6 @@ post-install:
 .include "../../x11/libXcursor/buildlink3.mk"
 .include "../../x11/libXdamage/buildlink3.mk"
 .include "../../x11/libXinerama/buildlink3.mk"
-.include "../../x11/libXp/buildlink3.mk"
 .include "../../x11/libXrandr/buildlink3.mk"
 .include "../../x11/libXrender/buildlink3.mk"
 .include "../../x11/libXtst/buildlink3.mk"

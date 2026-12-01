@@ -1,23 +1,29 @@
-# $NetBSD: Makefile.common,v 1.13 2015/12/26 02:13:46 mef Exp $
+# $NetBSD: Makefile.common,v 1.21 2025/11/23 13:10:16 ryoon Exp $
 #
 # used by inputmethod/uim/Makefile
 # used by inputmethod/uim-elisp/Makefile
 
-UIM_VERSION=		1.8.6
-DISTNAME=		uim-${UIM_VERSION}
-CATEGORIES=		inputmethod
-MASTER_SITES=		${MASTER_SITE_GITHUB:=uim/}
-GITHUB_RELEASE=		${DISTNAME}
-EXTRACT_SUFX=		.tar.bz2
+DISTNAME=	uim-1.9.7pre20251027
+CATEGORIES=	inputmethod
+MASTER_SITES=	${MASTER_SITE_GITHUB:=uim/}
+GITHUB_PROJECT=	uim
+GITHUB_TAG=	0dd88f748b7b11e81768ab13b424f995331a5bd6
 
-MAINTAINER=		VEG03617@nifty.com
-HOMEPAGE=		https://github.com/uim/uim/wiki
+MAINTAINER=	VEG03617@nifty.com
+HOMEPAGE=	https://github.com/uim/uim/wiki
 
-DISTINFO_FILE=		${.CURDIR}/../../inputmethod/uim/distinfo
-PATCHDIR=		${.CURDIR}/../../inputmethod/uim/patches
+GITHUB_SUBMODULES+=	uim sigscheme 5a05b7b3242bcc4e16b966acf4200985cd67ba88 sigscheme
+GITHUB_SUBMODULES+=	uim libgcroots d362356cc4c5f591695d2fbda7746918250c9e99 sigscheme/libgcroots
+EXTRACT_USING=		bsdtar
 
-USE_TOOLS+=		automake
+DISTINFO_FILE=	${.CURDIR}/../../inputmethod/uim/distinfo
+PATCHDIR=	${.CURDIR}/../../inputmethod/uim/patches
+
+# configure script for sigscheme requires AX_CHECK_COMPILE_FLAG.
+TOOL_DEPENDS+=	autoconf-archive-[0-9]*:../../devel/autoconf-archive
+
+USE_TOOLS+=	autoreconf autoconf automake
 
 pre-configure:
-	set -e; cd ${WRKSRC}; \
-	aclocal -I m4; autoheader; automake -a --foreign -i; autoconf
+	echo CFLAGS=${CFLAGS}
+	cd ${WRKSRC} && ${SH} autogen.sh

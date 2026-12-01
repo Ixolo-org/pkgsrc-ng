@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2015/11/04 01:17:56 agc Exp $
+$NetBSD: distinfo,v 1.11 2025/02/23 11:10:02 wiz Exp $
 
-SHA1 (Crypt-Random-1.25.tar.gz) = f9c766997133ff36476a3b7af580de0107756107
-RMD160 (Crypt-Random-1.25.tar.gz) = 9a756b8b7f333b85b33765abedb8c230a7c9a983
-SHA512 (Crypt-Random-1.25.tar.gz) = 6c62e64a46d31aa7ef9caecb4e4535bfded9c62fc5156bc9c6390a019ea5d29772bcb1029889b111af6727d756d00ce0cc9407fc50ba7a31941d921c43df5fb7
-Size (Crypt-Random-1.25.tar.gz) = 8770 bytes
+BLAKE2s (Crypt-Random-1.57.tar.gz) = 3f8ab7a7641963b115f845a2ed747bb7b19d4ab9f5fd5c28e19da7eecfb15d28
+SHA512 (Crypt-Random-1.57.tar.gz) = 479c7349a20b88f97fbdd32094a7a6c1fc25db59b071aec0d1b20de9ca8150a8f2fd37a10cf6e6bd1314b7fd3560b490526c4fe8cfe6298603b88c15794b250c
+Size (Crypt-Random-1.57.tar.gz) = 26255 bytes

@@ -1,7 +1,7 @@
-$NetBSD: distinfo,v 1.23 2016/08/18 11:29:06 mef Exp $
+$NetBSD: distinfo,v 1.41 2026/01/02 15:09:54 triaxx Exp $
 
-SHA1 (duplicity-0.7.09.tar.gz) = f2422b195b6d58b9a136d5745f81c3a54a77298e
-RMD160 (duplicity-0.7.09.tar.gz) = 043d6fc4c7964676ca1a88e4f240523d1f48bea5
-SHA512 (duplicity-0.7.09.tar.gz) = da53b95d5a24b8c696c22dcf7e8a8e576bb8b00b62e56ee7f1e39bf4ca2be301ed87414f196f195f32bce0d15a6d289137b493a2c305ce969cf22e9205634e51
-Size (duplicity-0.7.09.tar.gz) = 1542198 bytes
-SHA1 (patch-aa) = f1210f703dccf759f234846a3139ce98063011cb
+BLAKE2s (duplicity-3.0.7.tar.gz) = 116e57e5897dc3601bd6586ca45b15188974882b731c3ff58c8b0e8b51333660
+SHA512 (duplicity-3.0.7.tar.gz) = 5f3d9301c325851087eb56639ded59ed92f569939b168adb3fedfe9569fa0d9e2cd09bbeb919713b1773023699c10cad6f3b69f5e71dec3e4de98c5dbd8fa9fe
+Size (duplicity-3.0.7.tar.gz) = 931719 bytes
+SHA1 (patch-duplicity_backends_lftpbackend.py) = 04150986a0246a7cadf347cb94e5349061a442cc
+SHA1 (patch-duplicity_gpginterface.py) = bc15642fe7f6f5b9b28eefa2d953f83260fef40a

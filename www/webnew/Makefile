@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.19 2016/07/09 06:39:15 wiz Exp $
+# $NetBSD: Makefile,v 1.28 2023/12/21 02:55:37 zafer Exp $
 
 DISTNAME=		webnew-1.3
-PKGREVISION=		6
+PKGREVISION=		11
 CATEGORIES=		www
-MASTER_SITES=		http://oss.gw.com/people/kim/
+MASTER_SITES=		https://software.kimmo.suominen.com/
 
-MAINTAINER=		kim@tac.nyc.ny.us
-HOMEPAGE=		http://kimmo.suominen.com/sw/webnew/
+MAINTAINER=		pkgsrc-users@NetBSD.org
+HOMEPAGE=		https://kimmo.suominen.com/sw/webnew/
 COMMENT=		Retrieve modification times of web documents
 
 USE_TOOLS+=		perl:run

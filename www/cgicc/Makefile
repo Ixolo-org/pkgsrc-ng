@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.23 2015/02/15 14:21:39 ryoon Exp $
+# $NetBSD: Makefile,v 1.26 2025/02/21 23:38:34 mef Exp $
 
-DISTNAME=	cgicc-3.2.16
+DISTNAME=	cgicc-3.2.20
 CATEGORIES=	www
 MASTER_SITES=	${MASTER_SITE_GNU:=cgicc/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.gnu.org/software/cgicc/cgicc.html
+HOMEPAGE=	https://www.gnu.org/software/cgicc/cgicc.html
 COMMENT=	C++ compliant CGI applications libraries
 LICENSE=	gnu-lgpl-v3
 

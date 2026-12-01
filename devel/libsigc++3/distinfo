@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.8 2024/04/15 09:25:06 adam Exp $
+
+BLAKE2s (libsigc++-3.6.0.tar.xz) = 10aec9a819ebebc3e90aa659f55ded39765c4f5aa48b8c2ae297dd64daf201c0
+SHA512 (libsigc++-3.6.0.tar.xz) = fa79067b4fecf68501288b93eed3d3e7017899cb8a02d3106a41f6dd1818f7b8c724a5b38d4b9ac89699fd8084976f9ad8eca8e832a45a5b6dc7cae5db99cb56
+Size (libsigc++-3.6.0.tar.xz) = 991392 bytes

@@ -1,6 +1,6 @@
-$NetBSD: distinfo,v 1.10 2016/06/09 08:18:30 youri Exp $
+$NetBSD: distinfo,v 1.24 2024/12/05 01:34:02 gutteridge Exp $
 
-SHA1 (xfce4-weather-plugin-0.8.7.tar.bz2) = 550e58df28382fcef6be170b7a30358708c4f49a
-RMD160 (xfce4-weather-plugin-0.8.7.tar.bz2) = 4605bccb1c8f6198cf1b937360ef4e8ca08590d2
-SHA512 (xfce4-weather-plugin-0.8.7.tar.bz2) = 681b500cbeead09e61b2d30960853503e90ece6a73871b0a603d32026d7781096e5dac8fc456fb80a9a3a69c65f2ff1e297ffab520e7a7b27a31d5b7627710c8
-Size (xfce4-weather-plugin-0.8.7.tar.bz2) = 2976092 bytes
+BLAKE2s (xfce4-weather-plugin-0.11.3.tar.bz2) = 3d72749cb26d74d5cabdc5fc625f60c08b0286a94092d74247ba15dcd6e017ca
+SHA512 (xfce4-weather-plugin-0.11.3.tar.bz2) = 48d0fc1d96848f21196e86678e4aa78360a76ad79d0046b68713a79c9d8746ccffc02d1f6828ff9b14a39ec8b3251db179b02f9e4e77874d4ac8238cbc2353e3
+Size (xfce4-weather-plugin-0.11.3.tar.bz2) = 3619984 bytes
+SHA1 (patch-panel-plugin_weather-parsers.c) = c07ebf8f35aaf04ce28a5fc6ca507b3b95c07ca1

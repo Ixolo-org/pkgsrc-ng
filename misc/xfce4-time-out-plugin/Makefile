@@ -1,15 +1,17 @@
-# $NetBSD: Makefile,v 1.3 2016/08/03 10:23:10 adam Exp $
+# $NetBSD: Makefile,v 1.43 2026/09/02 19:03:37 wiz Exp $
 
-PKGREVISION= 2
+PKGREVISION= 6
 .include "../../meta-pkgs/xfce4/Makefile.common"
 
-DISTNAME=	xfce4-time-out-plugin-1.0.2
+VERSION=	1.1.4
+DISTNAME=	xfce4-time-out-plugin-${VERSION}
 CATEGORIES=	misc
-MASTER_SITES=	http://archive.xfce.org/src/panel-plugins/xfce4-time-out-plugin/1.0/
+MASTER_SITES=	https://archive.xfce.org/src/panel-plugins/xfce4-time-out-plugin/${VERSION:R}/
 
-HOMEPAGE=	http://goodies.xfce.org/projects/panel-plugins/xfce4-time-out-plugin
+HOMEPAGE=	https://goodies.xfce.org/projects/panel-plugins/xfce4-time-out-plugin
 COMMENT=	Xfce periodical breaks plugin
 
-.include "../../x11/xfce4-panel/buildlink3.mk"
+.include "../../devel/gettext-tools/msgfmt-desktop.mk"
 .include "../../graphics/hicolor-icon-theme/buildlink3.mk"
+.include "../../x11/xfce4-panel/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

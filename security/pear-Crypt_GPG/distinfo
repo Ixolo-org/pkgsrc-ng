@@ -1,7 +1,6 @@
-$NetBSD: distinfo,v 1.1 2016/08/21 08:26:39 taca Exp $
+$NetBSD: distinfo,v 1.16 2025/05/26 15:25:25 taca Exp $
 
-SHA1 (pear/Crypt_GPG-1.4.2.tgz) = 85e829d5e2fb5c1614182ffafaee95407df17584
-RMD160 (pear/Crypt_GPG-1.4.2.tgz) = cc9378127a4162298e67fce5ee4eb4bf3eec9fdb
-SHA512 (pear/Crypt_GPG-1.4.2.tgz) = c0384f0b4a35f8e7d7189b0b08c277c2629e7fa84e13f2c8c92aaafbeace7a60b6e18f2347571e7bcdf4bc504fd9463f080d9c2938063fdfcabc8f44dd7f4950
-Size (pear/Crypt_GPG-1.4.2.tgz) = 345962 bytes
-SHA1 (patch-.._package.xml) = edb34e042e3271f3d8a3b9be9723097dae03eef5
+BLAKE2s (pear/Crypt_GPG-1.6.11.tgz) = bd34ef6f5ce24a6fe4ff591c2c589d8582407f19d6b89797ba30d8e41f3e8673
+SHA512 (pear/Crypt_GPG-1.6.11.tgz) = 4b2ee457f55cc7422260bd91df5e9603e220c32a31af8b7a8a1e921b7aad34f3a68a48e6150045cc2c9dedb95ca2b2d340bb3266ddc4948eac00e3083198fb1e
+Size (pear/Crypt_GPG-1.6.11.tgz) = 348288 bytes
+SHA1 (patch-.._package.xml) = 388b4fdbe88890b7b538dfc6c6a8e0785ff25eb7

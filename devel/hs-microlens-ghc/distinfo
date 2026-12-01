@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2024/04/29 05:02:47 pho Exp $
+
+BLAKE2s (microlens-ghc-0.4.14.3.tar.gz) = 5a45b4a076a1131c9615fbbba676f14c1a7d2250b3cc12ca6c79054f54f76e9e
+SHA512 (microlens-ghc-0.4.14.3.tar.gz) = ce5a650977c573b489c651fd288a9e7c7183ca3e1c8246de87c2a12da66748c5177a9ed0d13431d4d42489481bf16747e42f1891c31daa668e98851b20287ff3
+Size (microlens-ghc-0.4.14.3.tar.gz) = 6777 bytes

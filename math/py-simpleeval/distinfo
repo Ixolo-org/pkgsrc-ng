@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 23:33:43 agc Exp $
+$NetBSD: distinfo,v 1.16 2026/03/27 13:35:56 adam Exp $
 
-SHA1 (simpleeval-0.8.2.tar.gz) = ee345de583c739aa77b71bb3be23e6a14c6e6e0c
-RMD160 (simpleeval-0.8.2.tar.gz) = dfb2a6aefcd75b3812d52d548ab8d0949deb48ba
-SHA512 (simpleeval-0.8.2.tar.gz) = 288d597c646ee0c70e3a6e04fd8db112b7b7a00ad53101114cc1724110c2f71d7b5f382f9052ebdb8dbc6b48c1391c870966b72df368701548d513d3053c1759
-Size (simpleeval-0.8.2.tar.gz) = 8282 bytes
+BLAKE2s (simpleeval-1.0.7.tar.gz) = 848e858ea0a5d836db7bf3d952ba54b4a5bed9adcc5b404a7f7fe1767ec3e480
+SHA512 (simpleeval-1.0.7.tar.gz) = 467cc5ce98708a23a92ac30e0fc4b4c32f84c9ac0eafd1d6c9049bc9c27986594416609c86a415c0ba9bf52380507c79bf161595dde267952cb76de83ee18a73
+Size (simpleeval-1.0.7.tar.gz) = 30250 bytes

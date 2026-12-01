@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.94 2016/09/13 14:49:16 jperkin Exp $
+# $NetBSD: Makefile,v 1.103 2025/12/25 15:41:28 tsutsui Exp $
 
 DISTNAME=	unzip60
 PKGNAME=	unzip-6.0
-PKGREVISION=	7
+PKGREVISION=	11
 CATEGORIES=	archivers
 MASTER_SITES=	ftp://ftp.info-zip.org/pub/infozip/src/
 EXTRACT_SUFX=	.tgz
 
-MAINTAINER=	wiz@NetBSD.org
-HOMEPAGE=	http://www.info-zip.org/UnZip.html
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://infozip.sourceforge.net/UnZip.html
 COMMENT=	List, test and extract compressed files in a ZIP archive
 LICENSE=	info-zip
 
@@ -31,14 +31,14 @@ CPPFLAGS+=	-DBSD
      ${OPSYS} == "AIX"  || \
      ${OPSYS} == "OpenBSD"  || \
      ${OPSYS} == "Cygwin"  || \
+     ${OPSYS} == "UnixWare"  || \
     (${OPSYS} == "Darwin" && !empty(OS_VERSION:M[01234678].*))) || \
      ${OS_VARIANT} == "SCOOSR5" || \
-     ${OPSYS} == "Linux"  || \
-     ${OPSYS} == "Bitrig"
+     ${OPSYS} == "Linux"
 CPPFLAGS+=	-DNO_LCHMOD
 .endif
 CPPFLAGS+=	-DUNIX -Dunix -DUSE_UNSHRINK -I.
-.if empty(MACHINE_PLATFORM:MSunOS-*-sparc)
+.if !${MACHINE_PLATFORM:MSunOS-*-sparc}
 CPPFLAGS+=	-DLARGE_FILE_SUPPORT
 .endif
 

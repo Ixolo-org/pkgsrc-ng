@@ -1,18 +1,17 @@
-# $NetBSD: Makefile,v 1.6 2016/06/08 19:23:27 wiz Exp $
+# $NetBSD: Makefile,v 1.21 2026/07/16 19:03:14 wiz Exp $
 
-DISTNAME=		Return-MultiLevel-0.04
+DISTNAME=		Return-MultiLevel-0.08
 PKGNAME=		p5-${DISTNAME}
-PKGREVISION=		2
+PKGREVISION=		5
 CATEGORIES=		devel perl5
-MASTER_SITES=		${MASTER_SITE_PERL_CPAN:=../by-authors/id/M/MA/MAUKE/}
+MASTER_SITES=		${MASTER_SITE_PERL_CPAN:=../by-authors/id/P/PL/PLICEASE/}
 
 MAINTAINER=		wen@NetBSD.org
-HOMEPAGE=		http://search.cpan.org/dist/Return-MulitiLevel/
+HOMEPAGE=		https://metacpan.org/release/Return-MulitiLevel
 COMMENT=		Perl module to enable returning from a nested call stack
 LICENSE=		${PERL5_LICENSE}
 
-DEPENDS=		p5-Data-Munge>=0.07:../../devel/p5-Data-Munge
-BUILD_DEPENDS+=		p5-Test-Fatal-[0-9]*:../../devel/p5-Test-Fatal
+TOOL_DEPENDS+=		p5-Test-Fatal-[0-9]*:../../devel/p5-Test-Fatal
 
 USE_LANGUAGES=		# empty
 PERL5_PACKLIST=		auto/Return/MultiLevel/.packlist

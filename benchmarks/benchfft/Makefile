@@ -1,10 +1,10 @@
-# $NetBSD: Makefile,v 1.39 2016/09/25 23:14:52 kamil Exp $
+# $NetBSD: Makefile,v 1.43 2026/08/04 20:28:44 wiz Exp $
 
 DISTNAME=		benchfft-2.0
 PKGREVISION=		5
 CATEGORIES=		benchmarks math
-MASTER_SITES=		ftp://ftp.fftw.org/pub/fftw/ \
-			ftp://ftp.fftw.org/pub/fftw/old/benchfft/
+MASTER_SITES=		ftp://ftp.fftw.org/pub/fftw/
+MASTER_SITES+=		ftp://ftp.fftw.org/pub/fftw/old/benchfft/
 DISTFILES=		${DISTNAME}${EXTRACT_SUFX} fftw-2.0.1${EXTRACT_SUFX}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
@@ -15,7 +15,6 @@ GNU_CONFIGURE=		yes
 USE_TOOLS+=		gmake csh:run
 USE_LANGUAGES=		c fortran77
 USE_LIBTOOL=		yes
-PKGSRC_FORTRAN=		gfortran
 
 LIBTOOL_OVERRIDE=	libtool ../fftw-*/libtool
 CONFIG_GUESS_OVERRIDE=	config.guess ../fftw-*/config.guess
@@ -28,13 +27,21 @@ INSTALLATION_DIRS=	bin
 
 CONFIGURE_DIRS=		${WRKDIR}/fftw-2.0.1 ${WRKSRC}
 
+MAKE_FLAGS+=		FFLAGS="-O3 -std=legacy"
+
 do-install:
 	${INSTALL_PROGRAM} ${WRKSRC}/bench \
 		${DESTDIR}${PREFIX}/bin/bench-fft
 	${INSTALL_SCRIPT} ${WRKSRC}/submit-script \
 		${DESTDIR}${PREFIX}/bin/run-fftbench
 
-.include "../../mk/bsd.prefs.mk"
+.include "../../mk/compiler.mk"
+
+.if defined(PKGSRC_FORTRAN) && !empty(PKGSRC_FORTRAN:Mg95)
+MAKE_ENV+=	G95_NO_OPT=-O0
+.else
+MAKE_ENV+=	G95_NO_OPT=
+.endif
 
 benchmark:
 .if defined(BATCH)
@@ -54,5 +61,11 @@ benchmark:
 results:
 	@${MKDIR} /tmp/benches/`domainname`
 	-@${CP} ${WRKSRC}/submit.txt /tmp/benches/`domainname`/fft.`uname`-`uname -m`-`uname -r`.`hostname`
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../mk/bsd.pkg.mk"

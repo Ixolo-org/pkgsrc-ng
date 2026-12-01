@@ -1,0 +1,6 @@
+$NetBSD: distinfo,v 1.12 2025/11/17 05:25:52 adam Exp $
+
+BLAKE2s (ruamel_yaml_clib-0.2.15.tar.gz) = 5956f9c8ef17cd6a2384e2b4d8c21905471aaced8c1001be0a80a31660d353f5
+SHA512 (ruamel_yaml_clib-0.2.15.tar.gz) = 255fd73b5a50e4131803db7c344b49555f509f06f29d152cc17169d79522771265613153de4a8649eb298a1b9504a8e89e1e6d04e137daa63b7762ccc7865a2c
+Size (ruamel_yaml_clib-0.2.15.tar.gz) = 225794 bytes
+SHA1 (patch-setup.py) = 4f92d4cd4704707ff07cb44ed64fceb5cf90ab84

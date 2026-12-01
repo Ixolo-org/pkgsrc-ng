@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.15 2016/02/26 11:27:15 jperkin Exp $
+# $NetBSD: Makefile,v 1.24 2024/12/14 12:42:14 wiz Exp $
 
-DISTNAME=		libXv-1.0.10
+DISTNAME=		libXv-1.0.13
 CATEGORIES=		x11
 MASTER_SITES=		${MASTER_SITE_XORG:=lib/}
-EXTRACT_SUFX=		.tar.bz2
+EXTRACT_SUFX=		.tar.xz
 
-MAINTAINER=		joerg@NetBSD.org
-HOMEPAGE=		http://xorg.freedesktop.org/
+MAINTAINER=		pkgsrc-users@NetBSD.org
+HOMEPAGE=		https://xorg.freedesktop.org/
 COMMENT=		Xv Extension library
 
 USE_LIBTOOL=		yes
@@ -16,12 +16,11 @@ USE_TOOLS+=		pkg-config
 
 CONFIGURE_ARGS.NetBSD+=	--disable-malloc0returnsnull
 
+X11_LIB_NAME?=		libXv
+.include "../../meta-pkgs/modular-xorg/avoid-duplicate.mk"
 .include "../../meta-pkgs/modular-xorg/hacks.mk"
-
 BUILDLINK_API_DEPENDS.libX11+=	libX11>=1.6
 .include "../../x11/libX11/buildlink3.mk"
 .include "../../x11/libXext/buildlink3.mk"
-.include "../../x11/videoproto/buildlink3.mk"
-.include "../../x11/xproto/buildlink3.mk"
-
+.include "../../x11/xorgproto/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

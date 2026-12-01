@@ -1,22 +1,14 @@
-$NetBSD: distinfo,v 1.7 2015/11/03 20:56:47 agc Exp $
+$NetBSD: distinfo,v 1.12 2024/08/21 19:51:26 wiz Exp $
 
-SHA1 (crossfire-1.11.0.arch.tar.gz) = 29a3ea7cfd5df4dc5a375f5b4302aebb4d609964
-RMD160 (crossfire-1.11.0.arch.tar.gz) = 8fa48ef33a83f1ed158a957db664a9deed96e1fc
-SHA512 (crossfire-1.11.0.arch.tar.gz) = a5605e9ff2ee08537c11b5f93964d50a1cd14ffc3e37b4be333c874ef822d64c46ba217871ccc31c2ca94f21af842dc64fb5a4fbf7beb44b3e86d3fd970adf02
-Size (crossfire-1.11.0.arch.tar.gz) = 3306459 bytes
-SHA1 (crossfire-1.11.0.maps.tar.bz2) = 21c376d4d570b341f4554b35ea0904157aca8c30
-RMD160 (crossfire-1.11.0.maps.tar.bz2) = fc582ccca34f2d0b5ee868b145ae59694ddf2847
-SHA512 (crossfire-1.11.0.maps.tar.bz2) = 26f26df7229a22bf8e88f7821193a85cc9a26ae49719586adc41c2252172dcdf045979874f1bc67cdecc6478a54365b08f44255e16d86ff88fae6432bfc9f493
-Size (crossfire-1.11.0.maps.tar.bz2) = 16707137 bytes
-SHA1 (crossfire-1.11.0.tar.gz) = 5ba3f6e8ac39f7d02cf2d133ed6069c789502c25
-RMD160 (crossfire-1.11.0.tar.gz) = c71c429896ccfecc98b5f52559377bb01b33c1c0
-SHA512 (crossfire-1.11.0.tar.gz) = cdf866b273fb06863ed6976ca1ed524e51a8de79590a47dd4f7d8fdf021fc473ad5e3a2c9d0f06917a3dcb8d984f08b74060eff1a42ee2c9d5dbe7d8ea773a08
-Size (crossfire-1.11.0.tar.gz) = 6302656 bytes
-SHA1 (patch-aa) = b4a855a8aee117b42d6edbb7c6fd2819b6b33180
-SHA1 (patch-ab) = 2cf11e9901f72cf018f162e4bf4d2980257a0bbf
-SHA1 (patch-ae) = 1c9d973c932d5c6ee6ee642611d64850e05e3985
-SHA1 (patch-crossedit_png.c) = 4802c077285b47c7afc5acc7128020d6f54087ab
-SHA1 (patch-server-c_misc.c) = 203ef2baf2ef37406b6f88093646a8f69212892b
-SHA1 (patch-server-c_wiz.c) = 1f44d16218c842cc3f51213841e9276ca0b76715
-SHA1 (patch-server-plugins.c) = 4225fa60b44dff86e993315e85385c6c9102e81c
-SHA1 (patch-socket-metaserver.c) = f08f319322455d5f1309eb4e87741fa99bda5acb
+BLAKE2s (crossfire-1.71.0.arch.tar.bz2) = f67ebbb3b384cc618c2d0eb9650c8f73cf2f3a8a71484746caa5847514ba2153
+SHA512 (crossfire-1.71.0.arch.tar.bz2) = f9707dc5dab24d0ba74654c6433e016a58ab4e99da5dade6614491eca00736965bb7fd9a24db4188c3409a0479a88bb0ea55282e519ffcbabf23d82e6a5b975e
+Size (crossfire-1.71.0.arch.tar.bz2) = 3462161 bytes
+BLAKE2s (crossfire-1.75.0.tar.gz) = 176c7599622685e2a35eec96aed5084a389bc0569202c280933fd7320799bd3d
+SHA512 (crossfire-1.75.0.tar.gz) = 1e730fcccf302ab72850928a4f16a4b779558db57713fc9d8678f41df6c48139a87e8fda621a931a2a5530da924ab7c5e8a31cfe830b825cf369e743051036f4
+Size (crossfire-1.75.0.tar.gz) = 7199792 bytes
+BLAKE2s (crossfire-maps-1.75.0.tar.gz) = 05b554b0bb927553e9aa1f4f2864cd1ce87f8b94b27789a4505ac7ae380b2278
+SHA512 (crossfire-maps-1.75.0.tar.gz) = 00b7ac1957d85d5f4ea847eaa59a80dda31b0518ecdfd31984349e5d7ca5ac5d526bbb1c7f64a0e5e0d60ec727bfe8f849bad6ad6d36fe570250c7f20c2b1220
+Size (crossfire-maps-1.75.0.tar.gz) = 33892228 bytes
+SHA1 (patch-configure) = 90af323e0626ebe88d7f93b975f8f1ae98186d62
+SHA1 (patch-include_newserver.h) = 7c6a9ecb3d1fe4e51c22ea3215daec85a837c8e6
+SHA1 (patch-lib_Makefile.in) = c9f9f365906f110589390613ee162f1964d72964

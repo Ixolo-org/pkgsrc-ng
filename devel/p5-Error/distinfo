@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.17 2015/11/03 03:28:12 agc Exp $
+$NetBSD: distinfo,v 1.25 2025/02/23 11:16:12 wiz Exp $
 
-SHA1 (Error-0.17024.tar.gz) = 21376fdb5a352eea3e92cd4027df163dc4075561
-RMD160 (Error-0.17024.tar.gz) = 55deff0f0ab5853ade702b8e3ecbb3e9b07e337d
-SHA512 (Error-0.17024.tar.gz) = 886ad8d527936ddca564c466bb753e29bcb203ebc32bee7c8af8db05f70fcae17d3536f1f0163d17e3d1a0669da0c559ea0e5d14a1e83c4c7e329d4368ba3e77
-Size (Error-0.17024.tar.gz) = 31269 bytes
+BLAKE2s (Error-0.17030.tar.gz) = df76108fc34d3f20fb9cd43f9812679162fff8ecbda546010a4a76438d58e8c6
+SHA512 (Error-0.17030.tar.gz) = 842e33fbc2f2bd6eaf03459263070311fde9ae06105438baf8920826ca26d3f46c18d0d49bfe85a3eb25dfe94e671db0e7d1f30a143b8d82bea47410bfbf7f01
+Size (Error-0.17030.tar.gz) = 33488 bytes

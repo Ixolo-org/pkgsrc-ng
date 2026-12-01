@@ -1,0 +1,15 @@
+@comment $NetBSD: PLIST,v 1.4 2025/04/22 20:12:58 wiz Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/semantic_version/__init__.py
+${PYSITELIB}/semantic_version/__init__.pyc
+${PYSITELIB}/semantic_version/__init__.pyo
+${PYSITELIB}/semantic_version/base.py
+${PYSITELIB}/semantic_version/base.pyc
+${PYSITELIB}/semantic_version/base.pyo
+${PYSITELIB}/semantic_version/django_fields.py
+${PYSITELIB}/semantic_version/django_fields.pyc
+${PYSITELIB}/semantic_version/django_fields.pyo

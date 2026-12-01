@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.5 2012/10/25 06:55:55 asau Exp $
+# $NetBSD: Makefile,v 1.9 2025/11/17 11:01:30 wiz Exp $
 
 VERSION=		1.6.1
 DICTNAME=		hu_HU
@@ -7,8 +7,8 @@ DISTNAME=		${DICTNAME}-${VERSION}
 CATEGORIES=		textproc
 MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=magyarispell/}
 
-MAINTAINER=		ahoka@NetBSD.org
-HOMEPAGE=		http://magyarispell.sourceforge.net/
+MAINTAINER=		pkgsrc-users@NetBSD.org
+HOMEPAGE=		https://magyarispell.sourceforge.net/
 COMMENT=		Hungarian dictionary for hunspell
 
 USE_LANGUAGES=		# none

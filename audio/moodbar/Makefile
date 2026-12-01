@@ -1,20 +1,26 @@
-# $NetBSD: Makefile,v 1.7 2012/10/02 23:47:58 asau Exp $
-#
+# $NetBSD: Makefile,v 1.18 2026/09/02 19:00:56 wiz Exp $
 
-DISTNAME=	moodbar-0.1.2
-PKGREVISION=	5
+DISTNAME=	moodbar-1.2
+PKGREVISION=	6
 CATEGORIES=	audio
-MASTER_SITES=	http://pwsp.net/~qbob/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=exaile/}
+GITHUB_RELEASE=	v${PKGVERSION_NOREV}
+EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://amarok.kde.org/wiki/Moodbar
-COMMENT=	Tool to show the "mood" of a track
-LICENSE=	gnu-gpl-v2
+HOMEPAGE=	https://github.com/exaile/moodbar
+COMMENT=	Audio timeline visualization
+LICENSE=	gnu-gpl-v3
 
-GNU_CONFIGURE=	yes
-USE_LIBTOOL=	yes
 USE_TOOLS+=	pkg-config
+USE_LANGUAGES=	c c++
 
-.include "../../math/fftwf/buildlink3.mk"
-.include "../../multimedia/gstreamer0.10/buildlink3.mk"
+USE_CXX_FEATURES+=	c++14
+
+PYTHON_FOR_BUILD_ONLY=	tool
+
+.include "../../devel/meson/build.mk"
+.include "../../math/fftw/buildlink3.mk"
+.include "../../multimedia/gstreamer1/buildlink3.mk"
+.include "../../multimedia/gst-plugins1-base/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

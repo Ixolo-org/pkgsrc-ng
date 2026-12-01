@@ -1,33 +1,27 @@
-$NetBSD: patch-Makefile.in,v 1.2 2015/04/03 17:06:08 rodent Exp $
+$NetBSD: patch-Makefile.in,v 1.4 2023/01/08 23:33:59 sekiya Exp $
 
 Adjustments to build procedure.
 
---- Makefile.in.orig	2014-08-12 15:00:01.000000000 +0000
-+++ Makefile.in
-@@ -25,9 +25,9 @@ prefix=@prefix@
+--- Makefile.in.orig	2022-11-17 05:52:51.000000000 +0900
++++ Makefile.in	2023-01-09 07:31:28.044621790 +0900
+@@ -25,7 +25,7 @@
  exec_prefix=@exec_prefix@
  LOGDIR=@localstatedir@
  CHECKRESULTDIR=@CHECKRESULTDIR@
 -CFGDIR=@sysconfdir@
 +SAMPDIR=@prefix@/share/examples/nagios
  BINDIR=@bindir@
--CGIDIR=@sbindir@
-+CGIDIR=@libexecdir@
+ CGIDIR=@cgibindir@
  LIBEXECDIR=@libexecdir@
- LIBDIR=@libdir@
- INCLUDEDIR=@includedir@/nagios
-@@ -36,9 +36,8 @@ datarootdir=@datarootdir@
+@@ -37,7 +37,6 @@
  INSTALL=@INSTALL@
  INSTALL_OPTS=@INSTALL_OPTS@
  COMMAND_OPTS=@COMMAND_OPTS@
 -HTTPD_CONF=@HTTPD_CONF@
- INIT_DIR=@init_dir@
--INIT_OPTS=-o root -g root
-+INIT_OPTS=-o root -g wheel
- CGICFGDIR=$(CGIDIR)
- 
- USE_EVENTBROKER=@USE_EVENTBROKER@
-@@ -71,75 +70,6 @@ all:
+ LN_HTTPD_SITES_ENABLED=@LN_HTTPD_SITES_ENABLED@
+ INIT_DIR=@initdir@
+ INIT_OPTS=@INIT_OPTS@
+@@ -88,85 +87,6 @@
  	cd $(SRC_BASE) && $(MAKE)
  	cd $(SRC_CGI) && $(MAKE)
  	cd $(SRC_HTM) && $(MAKE)
@@ -40,14 +34,24 @@ Adjustments to build procedure.
 -	@echo "*** Compile finished ***"
 -	@echo ""
 -	@echo "If the main program and CGIs compiled without any errors, you"
--	@echo "can continue with installing Nagios as follows (type 'make'"
--	@echo "without any arguments for a list of all possible options):"
+-	@echo "can continue with testing or installing Nagios as follows (type"
+-	@echo "'make' without any arguments for a list of all possible options):"
+-	@echo ""
+-	@echo "  make test"
+-	@echo "     - This runs the test suite"
 -	@echo ""
 -	@echo "  make install"
 -	@echo "     - This installs the main program, CGIs, and HTML files"
 -	@echo ""
 -	@echo "  make install-init"
 -	@echo "     - This installs the init script in $(DESTDIR)$(INIT_DIR)"
+-	@echo ""
+-	@echo "  make install-daemoninit"
+-	@echo "     - This will initialize the init script"
+-	@echo "       in $(DESTDIR)$(INIT_DIR)"
+-	@echo ""
+-	@echo "  make install-groups-users"
+-	@echo "     - This adds the users and groups if they do not exist"
 -	@echo ""
 -	@echo "  make install-commandmode"
 -	@echo "     - This installs and configures permissions on the"
@@ -81,7 +85,7 @@ Adjustments to build procedure.
 -	@echo ""
 -	@echo "     - Look at the sample config files"
 -	@echo "     - Read the documentation on the Nagios Library at:"
--	@echo "           http://library.nagios.com"
+-	@echo "           https://library.nagios.com"
 -	@echo ""
 -	@echo "before you post a question to one of the mailing lists."
 -	@echo "Also make sure to include pertinent information that could"
@@ -94,7 +98,7 @@ Adjustments to build procedure.
 -	@echo ""
 -	@echo "For more information on obtaining support for Nagios, visit:"
 -	@echo ""
--	@echo "       http://support.nagios.com"
+-	@echo "       https://support.nagios.com"
 -	@echo ""
 -	@echo "*************************************************************"
 -	@echo ""
@@ -103,7 +107,7 @@ Adjustments to build procedure.
  
  $(SRC_LIB)/libnagios.a:
  	cd $(SRC_LIB) && $(MAKE)
-@@ -245,11 +175,6 @@ install-unstripped:
+@@ -287,11 +207,6 @@
  	$(MAKE) install-basic
  
  install-basic:
@@ -115,8 +119,8 @@ Adjustments to build procedure.
  
  	@echo ""
  	@echo "*** Main program, CGIs and HTML files installed ***"
-@@ -270,20 +195,20 @@ install-basic:
- 
+@@ -311,19 +226,19 @@
+ 	@echo ""
  
  install-config:
 -	$(INSTALL) -m 775 $(INSTALL_OPTS) -d $(DESTDIR)$(CFGDIR)
@@ -132,7 +136,6 @@ Adjustments to build procedure.
 -	$(INSTALL) -b -m 664 $(INSTALL_OPTS) sample-config/template-object/windows.cfg $(DESTDIR)$(CFGDIR)/objects/windows.cfg
 -	$(INSTALL) -b -m 664 $(INSTALL_OPTS) sample-config/template-object/printer.cfg $(DESTDIR)$(CFGDIR)/objects/printer.cfg
 -	$(INSTALL) -b -m 664 $(INSTALL_OPTS) sample-config/template-object/switch.cfg $(DESTDIR)$(CFGDIR)/objects/switch.cfg
--
 +	[ -d $(DESTDIR)$(SAMPDIR) ] || ${BSD_INSTALL_DATA_DIR} $(DESTDIR)$(SAMPDIR)
 +	[ -d $(DESTDIR)$(SAMPDIR)/objects ] || ${BSD_INSTALL_DATA_DIR} $(DESTDIR)$(SAMPDIR)/objects
 +	${BSD_INSTALL_DATA} -m 644 sample-config/nagios.cfg $(DESTDIR)$(SAMPDIR)/nagios.cfg-sample
@@ -146,29 +149,28 @@ Adjustments to build procedure.
 +	${BSD_INSTALL_DATA} -m 644 sample-config/template-object/windows.cfg $(DESTDIR)$(SAMPDIR)/objects/windows.cfg-sample
 +	${BSD_INSTALL_DATA} -m 644 sample-config/template-object/printer.cfg $(DESTDIR)$(SAMPDIR)/objects/printer.cfg-sample
 +	${BSD_INSTALL_DATA} -m 644 sample-config/template-object/switch.cfg $(DESTDIR)$(SAMPDIR)/objects/switch.cfg-sample
-+	
- 	@echo ""
- 	@echo "*** Config files installed ***"
- 	@echo ""
-@@ -300,8 +225,15 @@ install-webconf:
- 	@echo ""
- 	
- install-exfoliation:
--	cp -rf contrib/exfoliation/stylesheets/* $(DESTDIR)$(HTMLDIR)/stylesheets
--	cp -rf contrib/exfoliation/images/* $(DESTDIR)$(HTMLDIR)/images
-+	${BSD_INSTALL_DATA_DIR} $(DESTDIR)$(HTMLDIR)/stylesheets
-+	${BSD_INSTALL_DATA_DIR} $(DESTDIR)$(HTMLDIR)/images
-+	${BSD_INSTALL_DATA_DIR} $(DESTDIR)$(HTMLDIR)/images/logos
-+	for file in contrib/exfoliation/stylesheets/* ; \
-+	do ${BSD_INSTALL_DATA} $$file $(DESTDIR)$(HTMLDIR)/stylesheets; done
-+	for file in contrib/exfoliation/images/*.* ; \
-+	do ${BSD_INSTALL_DATA} $$file $(DESTDIR)$(HTMLDIR)/images; done
-+	for file in contrib/exfoliation/images/logos/* ; \
-+	do ${BSD_INSTALL_DATA} $$file $(DESTDIR)$(HTMLDIR)/images/logos; done
  
  	@echo ""
- 	@echo "*** Exfoliation theme installed ***"
-@@ -329,7 +261,10 @@ install-daemoninit:
+ 	@echo "*** Config files installed ***"
+@@ -348,13 +263,13 @@
+ 
+ install-exfoliation:
+ 	@cd contrib/exfoliation; \
+-	$(INSTALL) $(INSTALL_OPTS) -d $(DESTDIR)$(HTMLDIR)/stylesheets; \
++	$(BSD_INSTALL_DATA_DIR) -d $(DESTDIR)$(HTMLDIR)/stylesheets; \
+ 	for file in $$(find ./stylesheets/ -type f); do \
+-		$(INSTALL) -m 644 $(INSTALL_OPTS) $${file} $(DESTDIR)$(HTMLDIR)/$${file}; \
++		$(BSD_INSTALL_DATA) $${file} $(DESTDIR)$(HTMLDIR)/$${file}; \
+ 	done; \
+-	$(INSTALL) $(INSTALL_OPTS) -d $(DESTDIR)$(HTMLDIR)/images; \
++	$(BSD_INSTALL_DATA_DIR) $(DESTDIR)$(HTMLDIR)/images; \
+ 	for file in $$(find ./images -type f); do \
+-		$(INSTALL) -m 644 $(INSTALL_OPTS) $${file} $(DESTDIR)$(HTMLDIR)/$${file}; \
++		$(BSD_INSTALL_DATA) $${file} $(DESTDIR)$(HTMLDIR)/$${file}; \
+ 	done; \
+ 	cd ../..
+ 
+@@ -413,7 +328,10 @@
  
  
  install-commandmode:

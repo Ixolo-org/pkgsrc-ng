@@ -1,6 +1,6 @@
-$NetBSD: distinfo,v 1.4 2016/09/19 09:27:57 mef Exp $
+$NetBSD: distinfo,v 1.8 2025/02/27 13:43:34 adam Exp $
 
-SHA1 (codec2-0.5.1.tar.xz) = dcac0544048787a07a891e71c77fbf9ae3d78aca
-RMD160 (codec2-0.5.1.tar.xz) = ed6c2474231e64c905d320751d5b4432cd6bf0a4
-SHA512 (codec2-0.5.1.tar.xz) = 2ddfe2ef3dc89bd440a9861ed0d7b43a0be126712b18c29e40a6044da1b6a2cec508e0f40cb1d90fb8d4710646fa13606820f016a040cd147c84c44600b22cd9
-Size (codec2-0.5.1.tar.xz) = 7862968 bytes
+BLAKE2s (codec2-1.2.0.tar.gz) = 5191a79a978152e87fb5079baff6c5a716b7810cc8dce388c0003f68b3f269d4
+SHA512 (codec2-1.2.0.tar.gz) = a44e6eb3ec60b81e4dfefaa733c4f8a40c5e2e90454e964b14fbce896edd0877e32d917ce878a619d7e7e544c670231d7d0c9cd35659be6989fd18d474443489
+Size (codec2-1.2.0.tar.gz) = 7688549 bytes
+SHA1 (patch-src_CMakeLists.txt) = 704e96d6ca806e0e4d4532f74a78030ca90c3d70

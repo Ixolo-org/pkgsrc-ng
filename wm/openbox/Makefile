@@ -1,7 +1,7 @@
-# $NetBSD: Makefile,v 1.94 2016/08/03 10:22:20 adam Exp $
+# $NetBSD: Makefile,v 1.136 2026/09/02 19:04:54 wiz Exp $
 
 DISTNAME=	openbox-3.6.1
-PKGREVISION=	1
+PKGREVISION=	43
 CATEGORIES=	wm x11
 MASTER_SITES=	http://openbox.org/dist/openbox/
 
@@ -10,6 +10,7 @@ HOMEPAGE=	http://openbox.org/
 COMMENT=	Standards compliant, light-weight, and extensible window manager
 LICENSE=	gnu-gpl-v2
 
+DEPENDS+=		${PYPKGPREFIX}-xdg-[0-9]*:../../devel/py-xdg
 DEPENDS+=		vera-ttf>=1.10:../../fonts/vera-ttf
 
 GNU_CONFIGURE=		YES

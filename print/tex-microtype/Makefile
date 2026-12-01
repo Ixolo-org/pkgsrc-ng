@@ -1,14 +1,15 @@
-# $NetBSD: Makefile,v 1.5 2016/06/16 04:06:12 markd Exp $
+# $NetBSD: Makefile,v 1.20 2026/03/30 08:37:57 markd Exp $
 
 DISTNAME=	microtype
-PKGNAME=	tex-${DISTNAME}-2.6a
-TEXLIVE_REV=	41127
+PKGNAME=	tex-${DISTNAME}-3.2d
+TEXLIVE_REV=	78228
 
 MAINTAINER=	minskim@NetBSD.org
-COMMENT=	Interface to the micro-typographic features of pdfTeX
+HOMEPAGE=	https://ctan.org/pkg/microtype
+COMMENT=	Subliminal refinements towards typographical perfection
 LICENSE=	lppl-1.3c
 
-CONFLICTS+=	teTeX-texmf<=3.0nb17
+DEPENDS+=	tex-etoolbox-[0-9]*:../../devel/tex-etoolbox
 DEPENDS+=	tex-graphics-[0-9]*:../../print/tex-graphics
 DEPENDS+=	tex-pdftex>=1.30:../../print/tex-pdftex
 

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.10 2016/08/19 03:08:28 wen Exp $
+$NetBSD: distinfo,v 1.16 2024/12/24 10:59:25 wiz Exp $
 
-SHA1 (Sub-Name-0.19.tar.gz) = 1eacf4548e786579923ac3244bf7ea5ea91b7aed
-RMD160 (Sub-Name-0.19.tar.gz) = c6fc55f7008396b165ab18eaeb95f44108e9f3cc
-SHA512 (Sub-Name-0.19.tar.gz) = 81199321e085dac7efc5a3e97b2792f8fcf734a7c33af97a77185711da6eb4831d2ef4d86583b0d6e6b49afd6e33a35488220bacd7166cd9c7ba25ddeb39921f
-Size (Sub-Name-0.19.tar.gz) = 80950 bytes
+BLAKE2s (Sub-Name-0.28.tar.gz) = fd614e0499c8f4962dfbe8aacea9998c7fb9de670f3a5374b723f6ea8f889e7e
+SHA512 (Sub-Name-0.28.tar.gz) = 5e56f5e5a896ade40dc49a19dcd1ae273d00a952818c6102f160757814b40989f54788148c779c1478a9ee1c9b87fffa937e2f77fb8ea597efe13954cec9a805
+Size (Sub-Name-0.28.tar.gz) = 158803 bytes

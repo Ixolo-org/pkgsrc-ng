@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2016/09/15 13:03:11 mef Exp $
+$NetBSD: distinfo,v 1.14 2023/12/13 13:20:42 mef Exp $
 
-SHA1 (CPAN-FindDependencies-2.45.tar.gz) = 874fa71e5e810e27880cf6b464429a33888d2aee
-RMD160 (CPAN-FindDependencies-2.45.tar.gz) = 1a332e9a51229031dcbd1fa910f8b8ce171ed514
-SHA512 (CPAN-FindDependencies-2.45.tar.gz) = 47d72a748eedf23dd5a17b80e70208bd42d19e304c3bf3bfdc4eb06fdb38e2c6e11a7eea132ebeda04177a84f21530e336301ed1c787f8352c18e5ea54ffd3a8
-Size (CPAN-FindDependencies-2.45.tar.gz) = 28244 bytes
+BLAKE2s (CPAN-FindDependencies-3.13.tar.gz) = 053de5de2e5fc5bc249f96470feeb09254d1ae50f4a1a14de398ba52d5ce40dd
+SHA512 (CPAN-FindDependencies-3.13.tar.gz) = 2834fd8fe657405094b7dd56cbfde6fb8a0241eb8ce2e19b095a9bdd6aeab14b9b704131a9358271b4378dad6f1857baa714494fef06e99a0af46ad7885af53b
+Size (CPAN-FindDependencies-3.13.tar.gz) = 50833 bytes

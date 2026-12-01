@@ -1,66 +1,70 @@
-# $NetBSD: Makefile,v 1.63 2016/07/09 06:39:18 wiz Exp $
+# $NetBSD: Makefile,v 1.86 2026/06/28 00:57:20 gdt Exp $
 
-DISTNAME=	xephem-3.7.7
-PKGREVISION=	1
+VERSION=	4.2.0
+PKGREVISION=	2
+DISTNAME=	XEphem-${VERSION}
+PKGNAME=	xephem-${VERSION}
 CATEGORIES=	x11
-MASTER_SITES=	http://97.74.56.125/free/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=XEphem/}
+GITHUB_TAG=	${PKGVERSION_NOREV}
 
 MAINTAINER=	gdt@NetBSD.org
-HOMEPAGE=	http://www.clearskyinstitute.com/xephem/
+HOMEPAGE=	https://github.com/XEphem/XEphem
 COMMENT=	Interactive astronomical ephemeris program
-LICENSE=	xephem-license
+LICENSE=	mit
 
-# Pending adjustment of license wording to clarify the copyright
-# holder's intent, permission has been granted to distribute the
-# distfile and binary packages without functional changes.
-#
-# From: "Elwood C. Downey" <ecdowney@clearskyinstitute.com>
-# Subject: Re: license terms, tarball mirroring, binary packages
-# To: "Greg Troxel" <gdt@ir.bbn.com>
-# Date: Wed, 10 May 2006 18:41:01 -0600 (MDT)
-# [rest omitted]
-# In the mean time, please consider this email to grant permissions for
-# the NetBSD distros to make available both through online download and
-# physical media both the original XEphem tarball and a binary built
-# from the original tarball (including possible changes for porting but
-# not changes in functionality).
+# There are still ctype(3) problems.
+# \todo Redo patch from https://github.com/XEphem/XEphem/pull/126
 
-# uses built libpng without synchronization
-MAKE_JOBS_SAFE=	no
+# old-school makefile with no synchronization
+# (not reported upstream because a bug report today would be disrespectful)
+MAKE_JOBS_SAFE=		no
 
-WRKSRC=		${WRKDIR}/${DISTNAME}/GUI/xephem
-USE_TOOLS+=	gmake perl:run
-REPLACE_PERL+=	auxil/*.pl
+WRKSRC=			${WRKDIR}/${DISTNAME}
+BUILD_DIRS=		GUI/xephem
 
-LIBS.SunOS+=		-lnsl -lsocket
+USE_TOOLS+=		gmake pax perl:run
+
 X11_LDFLAGS+=		${LIBS}
 MAKE_ENV+=		X11_LDFLAGS=${X11_LDFLAGS:Q}
 
-REPLACE_INTERPRETER+=	perl
-REPLACE.perl.old=	.*/bin/perl
-REPLACE.perl.new=	${PREFIX}/bin/perl
-REPLACE_FILES.perl=	auxil/astorb2edb.pl auxil/mpcorb2edb.pl
+LDFLAGS.SunOS+=		-lnsl -lsocket
 
-.if ${MACHINE_ARCH} == "arm" || ${MACHINE_ARCH} == "arm32"
-GCC_REQD+=	2.95.3
-.endif
+REPLACE_PERL+=		${BUILD_DIRS}/auxil/*.pl
 
 INSTALLATION_DIRS=	bin lib/X11/app-defaults share/xephem/tools \
-	${PKGMANDIR}/man1
+			${PKGMANDIR}/man1
+
+# xephem looks for app-defaults in hardcoded/wrong places
+SUBST_CLASSES+=		ad
+SUBST_VARS.ad=		PREFIX
+SUBST_FILES.ad=		${BUILD_DIRS}/tools/xedb/xedb.c
+SUBST_STAGE.ad=		post-configure
+SUBST_MESSAGE.ad=	Fixing path to x11 app-defaults in xedb.c.
+
+# \todo Make this respect user ShareDir config also.
+SUBST_CLASSES+=		homeio
+SUBST_SED.homeio=	-e "s,@SHAREDIR@,${PREFIX}/share/xephem,"
+SUBST_FILES.homeio=	${BUILD_DIRS}/homeio.c
+SUBST_STAGE.homeio=	post-configure
+SUBST_MESSAGE.homeio=	Fixing path to x11 app-defaults in homeio.c.
+
+post-extract:
+	${SED} s,@PREFIX@,${PREFIX}, ${FILESDIR}/XEphem.ad > ${WRKDIR}/XEphem
 
 do-install:
-	${INSTALL_PROGRAM} ${WRKSRC}/xephem ${DESTDIR}${PREFIX}/bin
-	${INSTALL_MAN} ${WRKSRC}/xephem.man ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1/xephem.1
-	${SED} s,@PREFIX@,${PREFIX}, ${FILESDIR}/XEphem.ad > ${WRKDIR}/XEphem
+	${INSTALL_PROGRAM} ${WRKSRC}/${BUILD_DIRS}/xephem ${DESTDIR}${PREFIX}/bin
+	${INSTALL_MAN} ${WRKSRC}/${BUILD_DIRS}/xephem.man ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1/xephem.1
 	${INSTALL_DATA} ${WRKDIR}/XEphem ${DESTDIR}${PREFIX}/lib/X11/app-defaults
-	cd ${WRKSRC}; ${CP} -R auxil catalogs fifos fits gallery help lo \
+	cd ${WRKSRC}/${BUILD_DIRS}; pax -rw auxil catalogs fifos fits gallery help lo \
 		${DESTDIR}${PREFIX}/share/xephem
-	rm ${DESTDIR}${PREFIX}/share/xephem/*/._*
+	${RM} -f ${DESTDIR}${PREFIX}/share/xephem/*/._*
 	${CHOWN} -R ${SHAREOWN} ${DESTDIR}${PREFIX}/share/xephem
 
 .include "../../x11/libX11/buildlink3.mk"
 .include "../../x11/libXext/buildlink3.mk"
 .include "../../x11/libXmu/buildlink3.mk"
 .include "../../x11/libXt/buildlink3.mk"
+.include "../../security/openssl/buildlink3.mk"
 .include "../../mk/motif.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

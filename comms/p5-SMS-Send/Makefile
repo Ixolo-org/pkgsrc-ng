@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.12 2016/06/08 19:22:20 wiz Exp $
+# $NetBSD: Makefile,v 1.23 2026/07/16 19:01:28 wiz Exp $
 
 DISTNAME=	SMS-Send-1.06
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	7
+PKGREVISION=	17
 CATEGORIES=	comms perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=SMS/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/SMS-Send/
+HOMEPAGE=	https://metacpan.org/release/SMS-Send
 COMMENT=	Driver-based API for sending SMS messages
 LICENSE=	${PERL5_LICENSE}
 

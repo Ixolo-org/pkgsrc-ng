@@ -1,8 +1,8 @@
-# $NetBSD: Makefile,v 1.23 2016/07/09 06:38:54 wiz Exp $
+# $NetBSD: Makefile,v 1.32 2026/07/16 19:04:39 wiz Exp $
 #
 
 DISTNAME=	egd-0.8
-PKGREVISION=	8
+PKGREVISION=	17
 CATEGORIES=	security
 MASTER_SITES=	http://www.lothar.com/pub/
 

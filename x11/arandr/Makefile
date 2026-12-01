@@ -1,34 +1,34 @@
-# $NetBSD: Makefile,v 1.7 2016/08/27 01:00:49 maya Exp $
+# $NetBSD: Makefile,v 1.29 2026/09/02 19:05:04 wiz Exp $
 
-DISTNAME=	arandr-0.1.9
+DISTNAME=	arandr-0.1.11
+PKGREVISION=	4
 CATEGORIES=	x11
 MASTER_SITES=	http://christian.amsuess.com/tools/arandr/files/
 
 MAINTAINER=	rga@sdf.lonestar.org
-HOMEPAGE=	http://christian.amsuess.com/tools/arandr/
+HOMEPAGE=	https://christian.amsuess.com/tools/arandr/
 COMMENT=	Designed to provide a simple visual front end for XRandR
 LICENSE=	gnu-gpl-v3
 
-DEPENDS+=	${PYPKGPREFIX}-docutils>=0.6:../../textproc/py-docutils
+TOOL_DEPENDS+=	${PYPKGPREFIX}-docutils>=0.6:../../textproc/py-docutils
+DEPENDS+=	${PYPKGPREFIX}-gobject3-[0-9]*:../../devel/py-gobject3
 
 .include "../../mk/bsd.prefs.mk"
 
 .if ${X11_TYPE} != "native"
 DEPENDS+=	xrandr>=1.2:../../x11/xrandr
 .endif
+.include "../../x11/gtk3/buildlink3.mk"
 
-PY_PATCHPLIST=			YES
-PYSETUP=			setup.py
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # py-gtk2, py-docutils
+PYTHON_VERSIONS_INCOMPATIBLE=	27
 
 # Adjust setup.py
 SUBST_CLASSES+=		setup
-SUBST_STAGE.setup=	pre-configure
-SUBST_MESSAGE.setup=	Fixing ${PYSETUP}
-SUBST_FILES.setup=	${PYSETUP}
+SUBST_STAGE.setup=	pre-build
+SUBST_MESSAGE.setup=	Fixing setup.py
+SUBST_FILES.setup=	setup.py
 SUBST_SED.setup+=	-e 's,share/man/,${PKGMANDIR}/,g'
 
-.include "../../x11/py-gtk2/buildlink3.mk"
-.include "../../lang/python/distutils.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
 .include "../../mk/bsd.pkg.mk"

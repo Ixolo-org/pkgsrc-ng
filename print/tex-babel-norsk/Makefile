@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.1 2015/05/04 12:36:37 markd Exp $
+# $NetBSD: Makefile,v 1.5 2024/03/25 10:41:48 markd Exp $
 
 DISTNAME=	babel-norsk
-PKGNAME=	tex-${DISTNAME}-2.0i
-TEXLIVE_REV=	30281
+PKGNAME=	tex-${DISTNAME}-2.0k
+TEXLIVE_REV=	70691
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/babel-norsk
+HOMEPAGE=	https://ctan.org/pkg/babel-norsk
 COMMENT=	Babel support for Norwegian
 LICENSE=	lppl-1.3c
 

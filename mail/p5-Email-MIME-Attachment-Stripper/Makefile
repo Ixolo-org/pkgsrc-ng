@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.16 2016/06/08 19:23:56 wiz Exp $
+# $NetBSD: Makefile,v 1.27 2026/07/16 19:04:02 wiz Exp $
 #
 
 DISTNAME=	Email-MIME-Attachment-Stripper-1.317
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	3
+PKGREVISION=	13
 CATEGORIES=	mail
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Email/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Email-MIME-Attachment-Stripper/
+HOMEPAGE=	https://metacpan.org/release/Email-MIME-Attachment-Stripper
 COMMENT=	Strip the attachments from a mail
 LICENSE=	${PERL5_LICENSE}
 

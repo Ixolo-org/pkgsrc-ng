@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.29 2016/02/20 16:58:56 dholland Exp $
+# $NetBSD: Makefile,v 1.32 2026/08/04 20:28:58 wiz Exp $
 
 DISTNAME=	xpat2-1.07
 PKGREVISION=	4
@@ -13,15 +13,20 @@ MAKE_JOBS_SAFE=		no
 
 USE_TOOLS+=	imake pax
 
-MAKE_ENV+=	XPMDIR=${BUILDLINK_PREFIX.libXpm:Q} XMKMF=${XMKMF_CMD:Q}
+MAKE_ENV+=	XPMDIR=${BUILDLINK_PREFIX.libXpm} XMKMF=${XMKMF_CMD:Q}
 
 USE_GAMESGROUP=		yes
 SPECIAL_PERMS+=		bin/xpat2 ${SETGID_GAMES_PERMS}
 REQD_FILES_PERMS+=	/dev/null ${VARBASE}/games/xpat.log ${GAMEDATA_PERMS}
 MAKE_DIRS=		/var/games
 
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
+
 .include "../../x11/libXaw/buildlink3.mk"
 .include "../../x11/libXpm/buildlink3.mk"
-#.include "../../x11/libXp/buildlink3.mk"
 .include "../../x11/libXt/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

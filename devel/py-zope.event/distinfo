@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2026/04/30 10:18:17 adam Exp $
+
+BLAKE2s (zope_event-6.2.tar.gz) = 8b883eeeaa46866abf34aca9c43ecf89b2ae167fd33a1f93bea734bcc6d35ed6
+SHA512 (zope_event-6.2.tar.gz) = 67d0c0d96301dc716ad0cc01b676db81ddf1249ac5c77d42c360c4d6783eaa516beb4b5c6f872ada040b1c975e7e4948c48ba96df4cd2690ab81ea4f716e3585
+Size (zope_event-6.2.tar.gz) = 18958 bytes

@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.3 2016/07/09 06:37:50 wiz Exp $
+# $NetBSD: Makefile,v 1.20 2026/07/13 04:35:24 wiz Exp $
 
 DISTNAME=	sphinxbase-0.8
-PKGREVISION=	2
+PKGREVISION=	14
 CATEGORIES=	audio
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=cmusphinx/}
 
-MAINTAINER=	filip@joyent.com
-HOMEPAGE=	http://cmusphinx.sourceforge.net/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://cmusphinx.sourceforge.net/
 COMMENT=	CMUSphinx speech recognition support library
 LICENSE=	2-clause-bsd
 

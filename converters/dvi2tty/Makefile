@@ -1,26 +1,18 @@
-# $NetBSD: Makefile,v 1.17 2016/09/23 11:35:18 markd Exp $
-#
+# $NetBSD: Makefile,v 1.27 2026/04/03 03:19:37 markd Exp $
 
-DISTNAME=	texlive-20160523-source
-PKGNAME=	dvi2tty-6.0.0
+.include "../../print/texlive/Makefile.common"
+
+PKGNAME=	dvi2tty-6.0.2
+PKGREVISION=	3
 CATEGORIES=	converters
-MASTER_SITES=	ftp://tug.org/historic/systems/texlive/2016/
-EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 COMMENT=	Program for previewing DVI files
 LICENSE=	gnu-gpl-v2
 
-EXTRACT_ELEMENTS=	${DISTNAME}/build-aux \
-			${DISTNAME}/texk/dvi2tty
+EXTRACT_ELEMENTS+=	${DISTNAME}/texk/dvi2tty
 
-GNU_CONFIGURE=	yes
-USE_LIBTOOL=	yes
-USE_TOOLS+=	pkg-config
 WRKSRC=		${WRKDIR}/${DISTNAME}/texk/dvi2tty
-
-CONFIG_GUESS_OVERRIDE+=	${WRKDIR}/${DISTNAME}/build-aux/config.guess
-CONFIG_SUB_OVERRIDE+=	${WRKDIR}/${DISTNAME}/build-aux/config.sub
 
 CONFIGURE_ARGS+=	--with-system-kpathsea
 CONFIGURE_ARGS+=	--with-system-ptexenc

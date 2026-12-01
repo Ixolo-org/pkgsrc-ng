@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2023/10/28 20:14:59 pho Exp $
+
+BLAKE2s (http-media-0.8.1.1.tar.gz) = b5c2f7f99d5e8bb4742aef8f422fc47c940a1c6899adfe9149bdcd4381e71ad8
+SHA512 (http-media-0.8.1.1.tar.gz) = d6f9822c8159b699ed15d2fdd2fca0f8b83169d59e3b7e28963881226d0858445431c2725a86ff52f8f8c4d0e60a0af4468f5da80878fa10f69b4c566354341d
+Size (http-media-0.8.1.1.tar.gz) = 18395 bytes

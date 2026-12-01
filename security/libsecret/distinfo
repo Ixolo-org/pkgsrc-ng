@@ -1,7 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/11/04 01:17:49 agc Exp $
+$NetBSD: distinfo,v 1.20 2024/07/06 06:51:30 adam Exp $
 
-SHA1 (libsecret-0.18.tar.xz) = af62de3958bbe0ccf59a02101a6704e036378a6f
-RMD160 (libsecret-0.18.tar.xz) = 51e70600d4c3293c5a08b51263fa3390b73fbaf6
-SHA512 (libsecret-0.18.tar.xz) = 5b3b460fe45b780fd4018dbb3b5fcc2c2e775725a8c74f4cfa86c00c643ccc1b29961b7e464c7b01846c5cc16a4bb9819c74016dd6758301ae2f67ab947c35bd
-Size (libsecret-0.18.tar.xz) = 480520 bytes
-SHA1 (patch-Makefile.in) = 64f2c83676a28fe9b963dd00a99bd1a89fb6af3d
+BLAKE2s (libsecret-0.20.5.tar.xz) = c1744de6f6203c5de8f4b57aaa2f404c6004f527591477984dd0fb87d3beff7b
+SHA512 (libsecret-0.20.5.tar.xz) = 61ca248aafd265e1f31d56c9084c68d880ebf03660ace3d4a6c6622ab306b56e921ac24647b6a60633bfa99c8a0407d4ae1aa6148511f289bf5ce2025b72692a
+Size (libsecret-0.20.5.tar.xz) = 187340 bytes

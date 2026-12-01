@@ -1,7 +1,7 @@
-$NetBSD: distinfo,v 1.26 2015/12/31 18:48:55 leot Exp $
+$NetBSD: distinfo,v 1.51 2026/02/19 07:41:01 triaxx Exp $
 
-SHA1 (openttd-1.5.3-source.tar.xz) = 729cf9c952d6e47a9e59b221b7c9e646d295fad6
-RMD160 (openttd-1.5.3-source.tar.xz) = 2933fe33e554a2987e14697d4955c24b26030053
-SHA512 (openttd-1.5.3-source.tar.xz) = a4c30c4ba6382cc58687ccb4ee303bf41ce2310ecb7f403947a309dcb2d82b6f210b5f6f5758830c4f6c354ef1984c82e5971d4d23c35a31ff0f626ac8502ae7
-Size (openttd-1.5.3-source.tar.xz) = 6568140 bytes
-SHA1 (patch-aa) = f9c9291ec5414e239d53e110e54aac83b926af8a
+BLAKE2s (openttd-15.2-source.tar.xz) = d367e73847b84097bc0191b33d76a3a47820779a4b0aab4f270db7dc4a85861c
+SHA512 (openttd-15.2-source.tar.xz) = 30bc2f91791a7ed7b3cb83b3677b3b66a35507524638834f33c5d46d8a2a662bdc1d498c7300ee2a72e52a3d3318965d6ec858f3c90070ee8983fac46cd2eddb
+Size (openttd-15.2-source.tar.xz) = 8514360 bytes
+SHA1 (patch-cmake_InstallAndPackage.cmake) = 2e6e98209438f891b82cef23104fb3a0c70ef699
+SHA1 (patch-cmake_PackageBundle.cmake) = ed7ad767b347cc6f6d43dfc0fea0cbf47db7d99f

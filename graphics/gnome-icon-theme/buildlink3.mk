@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.20 2015/11/25 12:50:43 jperkin Exp $
+# $NetBSD: buildlink3.mk,v 1.26 2022/06/28 11:34:01 wiz Exp $
 
 BUILDLINK_TREE+=	gnome-icon-theme
 
@@ -6,8 +6,8 @@ BUILDLINK_TREE+=	gnome-icon-theme
 GNOME_ICON_THEME_BUILDLINK3_MK:=
 
 BUILDLINK_API_DEPENDS.gnome-icon-theme+=	gnome-icon-theme>=2.8.0
-BUILDLINK_ABI_DEPENDS.gnome-icon-theme+=	gnome-icon-theme>=2.12.1nb2
-BUILDLINK_PKGSRCDIR.gnome-icon-theme?=	../../graphics/gnome-icon-theme
+BUILDLINK_ABI_DEPENDS.gnome-icon-theme+=	gnome-icon-theme>=3.12.0nb8
+BUILDLINK_PKGSRCDIR.gnome-icon-theme?=		../../graphics/gnome-icon-theme
 
 # intltool-{extract,merge,update} are Perl scripts included in the sources
 # of packages that use gnome-icon-theme and are executed during build.
@@ -17,18 +17,12 @@ USE_TOOLS+=	perl
 .include "../../mk/bsd.fast.prefs.mk"
 
 .if !defined(GNOME_ICON_THEME_DEPEND_ONLY)
-FILES_SUBST+=		GTK_UPDATE_ICON_CACHE="${LOCALBASE}/bin/gtk-update-icon-cache"
-FILES_SUBST+=		ICON_THEME_DIR="${BUILDLINK_PREFIX.gnome-icon-theme}/share/icons/gnome"
-INSTALL_TEMPLATES+=	../../graphics/gnome-icon-theme/files/icon-cache.tmpl
-DEINSTALL_TEMPLATES+=	../../graphics/gnome-icon-theme/files/icon-cache.tmpl
+ICON_THEMES=	yes
 
-PRINT_PLIST_AWK+=	/^share\/icons\/gnome\/icon-theme.cache$$/ { next; }
-CHECK_FILES_SKIP+=	${PREFIX}/share/icons/gnome/icon-theme.cache
-
-.if !defined(NOOP_GTK_UPDATE_ICON_CACHE)
+.  if !defined(NOOP_GTK_UPDATE_ICON_CACHE)
 NOOP_GTK_UPDATE_ICON_CACHE=
-TOOLS_NOOP+=		gtk-update-icon-cache
-.endif
+TOOLS_NOOP+=			gtk-update-icon-cache
+.  endif
 
 .endif  # GNOME_ICON_THEME_DEPEND_ONLY
 .endif # GNOME_ICON_THEME_BUILDLINK3_MK

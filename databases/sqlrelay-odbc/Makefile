@@ -1,21 +1,23 @@
-# $NetBSD: Makefile,v 1.7 2016/07/01 17:02:39 fhajny Exp $
+# $NetBSD: Makefile,v 1.50 2026/05/14 16:40:37 ryoon Exp $
 
-PKGNAME=		${DISTNAME:S/sqlrelay/sqlrelay-odbc/}
-COMMENT=		ODBC support for SQL Relay
+PKGNAME=	${DISTNAME:S/sqlrelay/sqlrelay-odbc/}
+PKGREVISION=	14
+COMMENT=	ODBC support for SQL Relay
 
 .include "../../databases/sqlrelay/Makefile.common"
 
-LICENSE=		gnu-lgpl-v2
+LICENSE=	gnu-lgpl-v2
 
+CONFIGURE_ARGS+=	--disable-freetds
+CONFIGURE_ARGS+=	--disable-mysql
+CONFIGURE_ARGS+=	--disable-perl
+CONFIGURE_ARGS+=	--disable-postgresql
+CONFIGURE_ARGS+=	--disable-sqlite
 CONFIGURE_ARGS+=	--with-odbc-prefix=${BUILDLINK_PREFIX.unixodbc}
-CONFIGURE_ARGS+=        --disable-postgresql
-CONFIGURE_ARGS+=        --disable-sqlite
-CONFIGURE_ARGS+=        --disable-freetds
-CONFIGURE_ARGS+=        --disable-mysql
 
-BUILD_DIRS=             src/connections
+BUILD_DIRS=		src/connections
 
-INSTALLATION_DIRS+=     libexec/sqlrelay
+INSTALLATION_DIRS+=	libexec/sqlrelay
 
 do-install:
 	${LIBTOOL} --mode=install ${INSTALL_LIB} \

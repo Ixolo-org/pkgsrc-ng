@@ -1,16 +1,16 @@
-# $NetBSD: Makefile,v 1.12 2013/02/17 19:17:55 dholland Exp $
+# $NetBSD: Makefile,v 1.15 2025/09/21 21:22:39 wiz Exp $
 #
 
 DISTNAME=		verilog-mode-3.60
 PKGNAME=		${EMACS_PKGNAME_PREFIX}${DISTNAME}
-PKGREVISION=		3
+PKGREVISION=		4
 CATEGORIES=		cad editors
 MASTER_SITES=		${MASTER_SITE_LOCAL}
 # The latest can be fetched interactively from
 # MASTER_SITES=		http://www.verilog.com/register.html
 
-MAINTAINER=		dmcmahill@NetBSD.org
-HOMEPAGE=		http://www.verilog.com/verilog-mode.html
+MAINTAINER=		pkgsrc-users@NetBSD.org
+HOMEPAGE=		https://www.verilog.com/verilog-mode.html
 COMMENT=		Verilog mode for Emacs
 
 WRKSRC=			${WRKDIR}

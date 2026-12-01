@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.65 2014/01/11 14:42:04 adam Exp $
+# $NetBSD: Makefile,v 1.72 2023/11/12 13:22:41 wiz Exp $
 #
 
 DISTNAME=		vatsrc-4.0b2
 PKGNAME=		${DISTNAME:S/src//}
-PKGREVISION=		8
+PKGREVISION=		12
 CATEGORIES=		mbone
 MASTER_SITES=		ftp://ftp.ee.lbl.gov/conferencing/vat/alpha-test/
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://ee.lbl.gov/vat/
+HOMEPAGE=		https://ee.lbl.gov/vat/
 COMMENT=		The Visual Audio Tool - multicast audioconferencing
 
 MAKE_JOBS_SAFE=		no
@@ -24,6 +24,9 @@ CPPFLAGS+=		-I${LOCALBASE}/include -I${LOCALBASE}/include/gsm
 INSTALL_TARGET=		install install-man
 
 INSTALLATION_DIRS=	bin ${PKGMANDIR}/man1
+
+# Fails with C++14 default language
+FORCE_CXX_STD=		c++03
 
 BUILDLINK_DEPMETHOD.libXt?=	build
 

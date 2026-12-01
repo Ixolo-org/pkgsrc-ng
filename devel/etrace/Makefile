@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.12 2016/07/09 06:38:06 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.23 2025/12/09 08:36:36 wiz Exp $
 
 DISTNAME=	etrace-2.1
-PKGREVISION=	8
+PKGREVISION=	17
 CATEGORIES=	devel
-MASTER_SITES=	http://ndevilla.free.fr/etrace/
+#MASTER_SITES=	http://ndevilla.free.fr/etrace/
 
-MAINTAINER=	gdt@NetBSD.org
-HOMEPAGE=	http://ndevilla.free.fr/etrace/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+#HOMEPAGE=	http://ndevilla.free.fr/etrace/
 COMMENT=	Function call tracing
 
 USE_TOOLS+=	perl:run

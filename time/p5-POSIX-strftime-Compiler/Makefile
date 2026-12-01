@@ -1,16 +1,17 @@
-# $NetBSD: Makefile,v 1.3 2016/07/31 12:14:01 wen Exp $
+# $NetBSD: Makefile,v 1.16 2026/07/16 19:05:37 wiz Exp $
 
-DISTNAME=	POSIX-strftime-Compiler-0.42
+DISTNAME=	POSIX-strftime-Compiler-0.46
 PKGNAME=	p5-${DISTNAME}
+PKGREVISION=	3
 CATEGORIES=	time perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=POSIX/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/POSIX-strftime-Compiler/
+HOMEPAGE=	https://metacpan.org/release/POSIX-strftime-Compiler
 COMMENT=	Perl extension for glibc compatible strftime for loggers/servers
 LICENSE=	${PERL5_LICENSE}
 
-PERL5_MODULE_TYPE=	Module::Build
+PERL5_MODULE_TYPE=	Module::Build::Tiny
 
 PERL5_PACKLIST=	auto/POSIX/strftime/Compiler/.packlist
 

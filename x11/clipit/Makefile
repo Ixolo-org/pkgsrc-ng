@@ -1,23 +1,29 @@
-# $NetBSD: Makefile,v 1.13 2016/08/03 10:23:33 adam Exp $
-#
+# $NetBSD: Makefile,v 1.46 2026/09/02 19:05:04 wiz Exp $
 
-DISTNAME=	clipit-1.4.2
-PKGREVISION=	10
+DISTNAME=	clipit-1.4.5
+PKGREVISION=	18
 CATEGORIES=	x11
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=gtkclipit/}
+MASTER_SITES=	${MASTER_SITE_GITHUB:=CristianHenzel/}
+GITHUB_PROJECT=	ClipIt
+GITHUB_TAG=	v${PKGVERSION_NOREV}
 
 MAINTAINER=	khorben@NetBSD.org
-HOMEPAGE=	http://clipit.rspwn.com/
+HOMEPAGE=	https://github.com/CristianHenzel/ClipIt
 COMMENT=	Lightweight, fully featured GTK+ clipboard manager
-
 LICENSE=	gnu-gpl-v3
 
-GNU_CONFIGURE=	yes
-CONFIGURE_ARGS+= --sysconfdir=${PKG_SYSCONFDIR}
+GNU_CONFIGURE=		yes
 
 USE_TOOLS+=	gmake
-USE_TOOLS+=	intltool msgfmt
+USE_TOOLS+=	intltool msgfmt msgmerge xgettext
+USE_TOOLS+=	aclocal autoconf autoreconf automake autopoint intltoolize
 USE_TOOLS+=	pkg-config
+
+CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR}
+CONFIGURE_ARGS+=	--disable-glibtest
+CONFIGURE_ARGS+=	--with-gtk3
+
+BUILDLINK_TRANSFORM.SunOS+=	rm:-Wl,--as-needed
 
 BUILD_DEFS+=	PKG_SYSCONFBASE
 
@@ -28,7 +34,10 @@ MAKE_DIRS=	${PKG_SYSCONFBASE}/xdg/autostart
 
 INSTALL_MAKE_FLAGS=	${MAKE_FLAGS} sysconfdir=${EGDIR}
 
+pre-configure:
+	cd ${WRKSRC} && ${SH} autogen.sh
 
-.include "../../x11/gtk2/buildlink3.mk"
+.include "../../graphics/hicolor-icon-theme/buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
+.include "../../x11/gtk3/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

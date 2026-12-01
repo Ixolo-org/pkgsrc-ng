@@ -1,7 +1,5 @@
-$NetBSD: distinfo,v 1.11 2016/02/03 13:02:50 jaapb Exp $
+$NetBSD: distinfo,v 1.19 2022/05/03 09:21:36 jaapb Exp $
 
-SHA1 (pcre-ocaml-7.1.6.tar.gz) = 19d779efc52f690ba2eb1ab0a78983a013bb1921
-RMD160 (pcre-ocaml-7.1.6.tar.gz) = ed620b34d69c7dbe8a5bc7604baf68b0a6348f05
-SHA512 (pcre-ocaml-7.1.6.tar.gz) = 604bf27324eab3548c8320bee91cd8c8d0c6459aa7c02b576149b6a2beb43ddd9733e7e344c20c100241cabc84be61ef8c4a5515cdd994a7c3105dd3da74782d
-Size (pcre-ocaml-7.1.6.tar.gz) = 88104 bytes
-SHA1 (patch-myocamlbuild.ml) = ede5646b1a69ad0a60c706dee82d8aa52923cb57
+BLAKE2s (pcre-7.5.0.tar.gz) = 3891a808afc5661f29bd0fd02d7a76f8bb8a0e96abdcb2315c2dc33ce5a30613
+SHA512 (pcre-7.5.0.tar.gz) = f8b18c411c2dbc8eed56bba04064dba7025fef33a98fef85027c83ece58a750ec7487f4e53be2c3e2342a6440c9ea2daccf2546fbcaf4cd221ccdbdd7b0f5ade
+Size (pcre-7.5.0.tar.gz) = 47652 bytes

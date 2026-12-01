@@ -1,23 +1,21 @@
-# $NetBSD: Makefile,v 1.54 2016/09/01 16:06:44 wiz Exp $
+# $NetBSD: Makefile,v 1.68 2024/02/23 13:31:47 nros Exp $
 
-DISTNAME=	iso-codes-3.70
+DISTNAME=	iso-codes-v4.16.0
+PKGNAME=	${DISTNAME:S/v//}
 CATEGORIES=	textproc
-MASTER_SITES=	https://pkg-isocodes.alioth.debian.org/downloads/
-EXTRACT_SUFX=	.tar.xz
+MASTER_SITES=	https://salsa.debian.org/iso-codes-team/iso-codes/-/archive/v${PKGVERSION_NOREV}/
+EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://pkg-isocodes.alioth.debian.org/
+HOMEPAGE=	https://salsa.debian.org/iso-codes-team/iso-codes
 COMMENT=	List of country, language and currency names
 LICENSE=	gnu-lgpl-v2.1
-
-BUILD_DEPENDS+=	${PYPKGPREFIX}-expat>=0:../../textproc/py-expat
 
 USE_LANGUAGES=		# empty
 USE_PKGLOCALEDIR=	yes
 USE_TOOLS+=		gmake msgfmt
 GNU_CONFIGURE=		yes
 PKGCONFIG_OVERRIDE=	iso-codes.pc.in
-WRKSRC=			${WRKDIR}/${PKGNAME_NOREV}
 
 REPLACE_PYTHON+=	bin/check_valid_utf8.py
 REPLACE_PYTHON+=	bin/pot_from_json.py
@@ -40,5 +38,6 @@ SUBST_MESSAGE.python3=	Fixing path to python binary.
 
 PYTHON_FOR_BUILD_ONLY=		yes
 
+.include "../../lang/python/batteries-included.mk"
 .include "../../lang/python/application.mk"
 .include "../../mk/bsd.pkg.mk"

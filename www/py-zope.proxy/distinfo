@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.16 2026/08/21 09:45:11 adam Exp $
+
+BLAKE2s (zope_proxy-7.3.tar.gz) = aa587da2a19a1d6bd79453115dd1a48b1bf00f0f5b400d0ed375a287c6e34fa0
+SHA512 (zope_proxy-7.3.tar.gz) = 051046227400ba2e3603780aac4b068ba0b2d80831eda8adbd0e3255374a5dac744e44819aaaed9e04d57f26afb4e286858615f8df306113c084a984b245de82
+Size (zope_proxy-7.3.tar.gz) = 40966 bytes

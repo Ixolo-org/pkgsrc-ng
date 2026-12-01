@@ -1,12 +1,13 @@
-# $NetBSD: Makefile,v 1.10 2016/07/09 06:38:05 wiz Exp $
+# $NetBSD: Makefile,v 1.23 2026/03/15 18:19:48 wiz Exp $
 
-DISTNAME=	colordiff-1.0.16
-PKGREVISION=	1
+DISTNAME=	colordiff-1.0.22
 CATEGORIES=	devel
-MASTER_SITES=	http://www.colordiff.org/
+MASTER_SITES=	https://www.colordiff.org/
+# PR 60080, remove on next update
+DIST_SUBDIR=	colordiff-1.0.22-repack
 
-MAINTAINER=	rhansen@bbn.com
-HOMEPAGE=	http://www.colordiff.org/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://www.colordiff.org/
 COMMENT=	Colour-highlighted 'diff' output
 LICENSE=	gnu-gpl-v2 OR gnu-gpl-v3
 
@@ -18,9 +19,9 @@ CONF_FILES=	${EGDIR}/colordiffrc ${PKG_SYSCONFDIR}/colordiffrc
 EGDIR=		${PREFIX}/share/examples/${PKGBASE}
 
 do-build:
-	sed -e 's%/etc%${PKG_SYSCONFDIR}%g' '${WRKSRC}/colordiff.pl' \
+	${SED} -e 's%/etc%${PKG_SYSCONFDIR}%g' '${WRKSRC}/colordiff.pl' \
 		> '${WRKSRC}/colordiff.tmp'
-	mv '${WRKSRC}/colordiff.tmp' '${WRKSRC}/colordiff'
+	${MV} '${WRKSRC}/colordiff.tmp' '${WRKSRC}/colordiff'
 
 do-install:
 	${INSTALL_SCRIPT_DIR} '${DESTDIR}${PREFIX}/bin'

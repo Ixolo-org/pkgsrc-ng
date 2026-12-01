@@ -1,38 +1,18 @@
-# $NetBSD: Makefile,v 1.49 2016/07/09 13:03:50 wiz Exp $
+# $NetBSD: Makefile,v 1.94 2026/09/02 19:02:51 wiz Exp $
 
-DISTNAME=		py2cairo-1.10.0
-PKGNAME=		${PYPKGPREFIX}-${DISTNAME:S/py2//}
-PKGREVISION=		4
-CATEGORIES=		graphics
-MASTER_SITES=		http://cairographics.org/releases/
-EXTRACT_SUFX=		.tar.bz2
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME:S/py//}
+PKGREVISION=	1
 
-MAINTAINER=		leuzi@trash.net
-HOMEPAGE=		http://cairographics.org/pycairo/
-COMMENT=		Python bindings for cairo (python-2.x version)
-LICENSE=		gnu-lgpl-v2.1 OR mpl-1.1
+COMMENT=	Python bindings for cairo
 
-USE_PKGLOCALEDIR=	yes
-USE_LIBTOOL=		yes
-USE_TOOLS+=		aclocal automake pkg-config
-GNU_CONFIGURE=		yes
-CONFIGURE_ENV+=		PYTHON=${PYTHONBIN:Q}
+.include "Makefile.common"
 
-PKGCONFIG_OVERRIDE+=	pycairo.pc.in
-PY_PATCHPLIST=		yes
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35
+TOOL_DEPENDS+=	${PYPKGPREFIX}-meson_python-[0-9]*:../../devel/py-meson_python
 
-post-extract:
-	cd ${WRKSRC} && touch ChangeLog && aclocal && automake -a
+USE_TOOLS+=	pkg-config
 
-.include "../../mk/compiler.mk"
-
-.if !empty(CC_VERSION:Mgcc-2*) || \
-    ${OPSYS} == "SunOS"
-BUILDLINK_TRANSFORM+=	rm:-std=c99
-.endif
-
-.include "../../lang/python/extension.mk"
-BUILDLINK_API_DEPENDS.cairo+=	cairo>=1.10
+BUILDLINK_API_DEPENDS.cairo+=	cairo>=1.13.1
 .include "../../graphics/cairo/buildlink3.mk"
+.include "../../graphics/py-cairo-shared/buildlink3.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

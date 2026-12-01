@@ -1,0 +1,6 @@
+$NetBSD: distinfo,v 1.11 2026/08/09 13:55:26 wiz Exp $
+
+BLAKE2s (flit-4.0.2.tar.gz) = 25c6e7c4f51dc9c31cc979907260a2603aefa5289c1b66792409cc54f084c633
+SHA512 (flit-4.0.2.tar.gz) = aa26f1b817e23222cfb775a46e4d8fd64e9d3e0bc623ce0f1762ce30604df9d5c1b076fa6d806f13b058f11bcdb68b39d9d8717f2cbc7d0ffe33b7cc669abd4c
+Size (flit-4.0.2.tar.gz) = 154725 bytes
+SHA1 (patch-tests_test__find__python__executable.py) = 2b7c61dca228c54db79ce9a78608c4b5c03800bb

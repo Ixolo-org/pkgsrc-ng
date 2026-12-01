@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.3 2016/06/16 04:06:04 markd Exp $
+$NetBSD: distinfo,v 1.11 2026/03/26 08:07:40 markd Exp $
 
-SHA1 (tex-hyphen-afrikaans-40340/hyphen-afrikaans.tar.xz) = 010d8a258e1228669df2721363eef6cb1ef1a83e
-RMD160 (tex-hyphen-afrikaans-40340/hyphen-afrikaans.tar.xz) = bdd4fb8ccfd0329bb61dcd952a482c3cf57099f4
-SHA512 (tex-hyphen-afrikaans-40340/hyphen-afrikaans.tar.xz) = bee396f1f373d0297eb7b2941db4d544eb20b95ffa079f76c72dc1f592a28bcbb383c34054b49cb08f9b2d39519b4e0213792403a16b41054a184e1c5204d5a7
-Size (tex-hyphen-afrikaans-40340/hyphen-afrikaans.tar.xz) = 36556 bytes
+BLAKE2s (hyphen-afrikaans.r78069.tar.xz) = 25c69782e4839405a1e6f7b3a6d132a732aaceb5cae5ac914c8932997e75d1c7
+SHA512 (hyphen-afrikaans.r78069.tar.xz) = 2c00d0723c06809728695deeb8d78e4f4aecf951aaf46ccf00aede446fadbe92b37445eebd7dd94ded423a1c18dabc4f68921cd2a65a73e35a3961f58c033175
+Size (hyphen-afrikaans.r78069.tar.xz) = 37008 bytes

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.57 2026/01/13 16:51:52 schmonz Exp $
+
+BLAKE2s (mob-5.4.1.tar.gz) = 366fd8ffdf41edc976cf63d3427f2d8484034a501e813614fd06bba00b7d292a
+SHA512 (mob-5.4.1.tar.gz) = 24f24225e3ba40f1ff25f41833c6be178874a9ca721b781d83a3a10c58c2f5a3d9898bdabf359d3a9c09e1306522a7dbe76f4284fdd3c1851008cd86a1664eaa
+Size (mob-5.4.1.tar.gz) = 522955 bytes

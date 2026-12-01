@@ -1,26 +1,22 @@
-# $NetBSD: Makefile,v 1.4 2016/03/05 11:28:23 jperkin Exp $
+# $NetBSD: Makefile,v 1.67 2026/09/06 11:02:44 markd Exp $
 
-DISTNAME=	libkgapi-2.2.0
-PKGREVISION=	3
+DISTNAME=	libkgapi-${KAPPSVER}
 CATEGORIES=	devel
-MASTER_SITES=	${MASTER_SITE_KDE:=libkgapi/2.2.0/src/}
-EXTRACT_SUFX=	.tar.bz2
 
-MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.kde.org/
-COMMENT=	KDE-based library for accessing various Google services
-LICENSE=	gnu-gpl-v2
+HOMEPAGE=	https://www.kde.org/
+COMMENT=	KDE-based library to access various Google services
+LICENSE=	gnu-lgpl-v2 AND gnu-gpl-v2
 
-BUILD_DEPENDS+=	automoc4>=0.9.83:../../devel/automoc4
+.include "../../meta-pkgs/kde/applications.mk"
 
-USE_CMAKE=	yes
-USE_LANGUAGES=	c c++
+CFLAGS.NetBSD+=	-D_NETBSD_SOURCE
 
+USE_TOOLS+=	msgmerge
 
-.include "../../meta-pkgs/kde4/kde4.mk"
-
-.include "../../devel/qjson/buildlink3.mk"
-.include "../../misc/kdepimlibs4/buildlink3.mk"
-.include "../../x11/kdelibs4/buildlink3.mk"
-
+.include "../../devel/kf6-kio/buildlink3.mk"
+.include "../../devel/qt6-qttools/buildlink3.mk"
+.include "../../misc/kf6-kcontacts/buildlink3.mk"
+.include "../../security/cyrus-sasl/buildlink3.mk"
+.include "../../time/kf6-kcalendarcore/buildlink3.mk"
+.include "../../x11/qt6-qtbase/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

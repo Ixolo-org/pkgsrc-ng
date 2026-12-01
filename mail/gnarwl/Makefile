@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.5 2016/03/05 11:28:48 jperkin Exp $
+# $NetBSD: Makefile,v 1.12 2023/10/24 22:09:43 wiz Exp $
 
 DISTNAME=	gnarwl-3.6
-PKGREVISION=	2
+PKGREVISION=	5
 CATEGORIES=	mail
-MASTER_SITES=	http://www.onyxbits.de/sites/default/files/upload_cck/node/526/
+#MASTER_SITES=	http://www.onyxbits.de/sites/default/files/upload_cck/node/526/
 EXTRACT_SUFX=	.tgz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.onyxbits.de/sites/default/files/upload_cck/node/526/
+#HOMEPAGE=	http://www.onyxbits.de/sites/default/files/upload_cck/node/526/
 COMMENT=	LDAP based mail autoresponder
 LICENSE=	gnu-gpl-v2
 
@@ -19,22 +19,20 @@ MAKE_JOBS_SAFE=	no
 GNU_CONFIGURE=	yes
 USE_TOOLS+=	gmake groff
 
-GNARWL_LIBS=	-L${BUILDLINK_PREFIX.openldap}/lib	\
+GNARWL_LIBS=		-L${BUILDLINK_PREFIX.openldap}/lib	\
 		-W,-lR${BUILDLINK_PREFIX.openldap}/lib	\
 		-L${BUILDLINK_PREFIX.gdbm}/lib 		\
 		-W,-lR${BUILDLINK_PREFIX.gdbm}/lib
-CONFIGURE_ENV+=	LDFLAGS=${GNARWL_LIBS:Q}
-CONFIGURE_ARGS+=--with-homedir=${GNARWL_HOME}
+CONFIGURE_ENV+=		LDFLAGS=${GNARWL_LIBS:Q}
+CONFIGURE_ARGS+=	--with-homedir=${GNARWL_HOME}
 
-LDFLAGS.SunOS+=	-liconv
-
-GNARWL_USER?=	gnarwl
-GNARWL_GROUP?=	gnarwl
-GNARWL_HOME?=	${VARBASE}/gnarwl
-BUILD_DEFS+=	GNARWL_USER GNARWL_GROUP 
-PKG_GROUPS+=	${GNARWL_GROUP}
-PKG_USERS+=	${GNARWL_USER}:${GNARWL_GROUP}
-PKG_HOME.gnarwl=${GNARWL_HOME}
+GNARWL_USER?=		gnarwl
+GNARWL_GROUP?=		gnarwl
+GNARWL_HOME?=		${VARBASE}/gnarwl
+BUILD_DEFS+=		GNARWL_USER GNARWL_GROUP
+PKG_GROUPS+=		${GNARWL_GROUP}
+PKG_USERS+=		${GNARWL_USER}:${GNARWL_GROUP}
+PKG_HOME.gnarwl=	${GNARWL_HOME}
 
 GNARWL_MANDIR=		${DESTDIR}${PREFIX}/${PKGMANDIR}
 
@@ -54,14 +52,14 @@ do-install:
 	${INSTALL_MAN} ${WRKSRC}/doc/gnarwl.man ${GNARWL_MANDIR}/man8/gnarwl.8
 
 EGDIR=		${PREFIX}/share/examples/gnarwl
-EGFILES=	badheaders.txt blacklist.txt footer.txt header.txt gnarwl.cfg	
+EGFILES=	badheaders.txt blacklist.txt footer.txt header.txt gnarwl.cfg
 
 .for files in ${EGFILES}
-CONF_FILES+=            ${EGDIR}/${files} ${PKG_SYSCONFDIR}/${files}
+CONF_FILES+=		${EGDIR}/${files} ${PKG_SYSCONFDIR}/${files}
 .endfor
 
-MAKE_DIRS_PERMS+=${GNARWL_HOME} ${GNARWL_USER} ${GNARWL_GROUP} 0750
-SPECIAL_PERMS+=${PREFIX}/bin/gnarwl ${GNARWL_USER} ${GNARWL_GROUP} 04555
+MAKE_DIRS_PERMS+=	${GNARWL_HOME} ${GNARWL_USER} ${GNARWL_GROUP} 0750
+SPECIAL_PERMS+=		${PREFIX}/bin/gnarwl ${GNARWL_USER} ${GNARWL_GROUP} 04555
 
 .include "../../mk/dlopen.builtin.mk"
 .include "../../databases/openldap-client/buildlink3.mk"

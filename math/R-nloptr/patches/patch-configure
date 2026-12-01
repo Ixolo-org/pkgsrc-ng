@@ -1,15 +1,15 @@
-$NetBSD: patch-configure,v 1.1 2016/04/17 04:09:44 wen Exp $
-Fix usage of conditionals in configure
---- configure.orig	2015-11-28 07:01:04.000000000 +0000
-+++ configure
-@@ -2953,8 +2953,8 @@ fi
+$NetBSD: patch-configure,v 1.4 2023/08/11 08:41:09 mef Exp $
+
+ERROR: [check-portability.awk] => Found test ... == ...:
+
+--- configure.orig	2022-05-26 23:40:24.000000000 +0900
++++ configure	2023-08-11 16:48:17.053659088 +0900
+@@ -3320,7 +3320,7 @@ printf "%s\n" "no" >&6; }
+ fi
  
- ## also use pkg-config to check for NLopt
- ##
--if test x"${nlopt_libs}" == x""; then
--    if test x"${PKGCONFIG}" == x"yes"; then
-+if test x"${nlopt_libs}" = x""; then
-+    if test x"${PKGCONFIG}" = x"yes"; then
-         ## check via pkg-config for hiredis
-         if pkg-config --exists nlopt; then
-             ## obtain cflags and obtain libs
+ 
+-    if test x"${have_cmake}" == x"no"; then
++    if test x"${have_cmake}" = x"no"; then
+        . src/scripts/cmake_config.sh
+        if test -z "${CMAKE_BIN}"; then
+           ## also error to end configure here

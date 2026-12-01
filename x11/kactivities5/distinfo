@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2016/08/21 21:29:45 markd Exp $
+$NetBSD: distinfo,v 1.18 2024/06/07 23:55:48 markd Exp $
 
-SHA1 (kactivities-5.25.0.tar.xz) = 44e1bb7bae881c87da294e287b648e2f0de64606
-RMD160 (kactivities-5.25.0.tar.xz) = 117483fc9072fb7d23694bac5956c5fb2e804bac
-SHA512 (kactivities-5.25.0.tar.xz) = 5ef71c77a66a3f4b561b58b12a927226b0e92af8d660f70b50a1702e2779ccc41809257b452a69445bbda642cb6d1d5b94c0a05c2234018e3a45c7225228d9b4
-Size (kactivities-5.25.0.tar.xz) = 60844 bytes
+BLAKE2s (kactivities-5.116.0.tar.xz) = 949e85e059a60d086d4b38fad1e37b870c900f4ce9d27fbd93e7ae59f439673a
+SHA512 (kactivities-5.116.0.tar.xz) = d36755cbf3e28262086da2d737c99eb6829c75c374972b97f8dfa7ba0f5d2c02c4d00e833702d23c04d02a6883d14735950cbdc0d92bb6dfa3fe615a488d5adf
+Size (kactivities-5.116.0.tar.xz) = 73556 bytes

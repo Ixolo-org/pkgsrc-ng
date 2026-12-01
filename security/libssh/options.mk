@@ -1,29 +1,34 @@
-# $NetBSD: options.mk,v 1.2 2015/11/18 21:00:51 christos Exp $
+# $NetBSD: options.mk,v 1.9 2026/08/06 16:04:27 wiz Exp $
 
-PKG_OPTIONS_VAR=		PKG_OPTIONS.${PKGNAME}
+PKG_OPTIONS_VAR=		PKG_OPTIONS.libssh
+PKG_SUPPORTED_OPTIONS=		gssapi tests
 PKG_OPTIONS_REQUIRED_GROUPS=	crypto
 PKG_OPTIONS_GROUP.crypto=	openssl libgcrypt
-#PKG_SUPPORTED_OPTIONS=		compression
-PKG_SUGGESTED_OPTIONS=		openssl # XXX zlib
+PKG_SUGGESTED_OPTIONS=		gssapi openssl
 
 .include "../../mk/bsd.options.mk"
 
-.if !empty(PKG_OPTIONS:Mzlib)
-BUILDLINK_API_DEPENDS.zlib+=	zlib>=1.2
-CONFIGURE_ARGS+=		--with-libz=${BUILDLINK_PREFIX.zlib:Q}
-.include "../../devel/zlib/buildlink3.mk"
+.if !empty(PKG_OPTIONS:Mgssapi)
+CMAKE_CONFIGURE_ARGS+=		-DWITH_GSSAPI:BOOL=ON
+.include "../../mk/krb5.buildlink3.mk"
+.else
+CMAKE_CONFIGURE_ARGS+=		-DWITH_GSSAPI:BOOL=OFF
 .endif
 
 .if !empty(PKG_OPTIONS:Mopenssl)
-BUILDLINK_API_DEPENDS.openssl+=	openssl>=0.9.8
-CONFIGURE_ARGS+=		--with-libgcrypt=no
-CONFIGURE_ARGS+=		--with-openssl=${SSLBASE:Q}
+CMAKE_CONFIGURE_ARGS+=		-DWITH_GCRYPT:BOOL=OFF
+BUILDLINK_API_DEPENDS.openssl+=	openssl>=3.5.0
 .include "../../security/openssl/buildlink3.mk"
 .endif
 
 .if !empty(PKG_OPTIONS:Mlibgcrypt)
 BUILDLINK_API_DEPENDS.libgcrypt+=	libgcrypt>=1.4
-CONFIGURE_ARGS+=		--with-libgcrypt=${BUILDLINK_PREFIX.libgcrypt:Q}
-CONFIGURE_ARGS+=		--with-openssl=no
+CMAKE_CONFIGURE_ARGS+=		-DWITH_GCRYPT:BOOL=ON
 .include "../../security/libgcrypt/buildlink3.mk"
+.endif
+
+.if !empty(PKG_OPTIONS:Mtests)
+CMAKE_CONFIGURE_ARGS+=		-DUNIT_TESTING=ON
+.else
+CMAKE_CONFIGURE_ARGS+=		-DUNIT_TESTING=OFF
 .endif

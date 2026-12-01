@@ -1,10 +1,11 @@
-@comment $NetBSD: PLIST,v 1.2 2016/08/07 09:09:41 markd Exp $
+@comment $NetBSD: PLIST,v 1.5 2022/09/01 05:27:20 markd Exp $
 share/texmf-dist/doc/latex/textpos/LICENCE
 share/texmf-dist/doc/latex/textpos/README
-share/texmf-dist/doc/latex/textpos/VERSION-1.8
+share/texmf-dist/doc/latex/textpos/VERSION-
 share/texmf-dist/doc/latex/textpos/examples/README.examples
 share/texmf-dist/doc/latex/textpos/examples/t1.tex
 share/texmf-dist/doc/latex/textpos/examples/t10.tex
+share/texmf-dist/doc/latex/textpos/examples/t11.tex
 share/texmf-dist/doc/latex/textpos/examples/t2.tex
 share/texmf-dist/doc/latex/textpos/examples/t3.tex
 share/texmf-dist/doc/latex/textpos/examples/t4.tex

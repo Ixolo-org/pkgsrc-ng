@@ -1,8 +1,9 @@
-# $NetBSD: Makefile,v 1.27 2016/04/02 09:05:22 taca Exp $
+# $NetBSD: Makefile,v 1.32 2025/02/08 03:10:21 taca Exp $
 
 MODNAME=		ldap
 CATEGORIES+=		databases
 COMMENT=		PHP extension for LDAP database access
+PKGREVISION=		3
 
 CONFLICTS=	php-ldap-[0-9]*
 

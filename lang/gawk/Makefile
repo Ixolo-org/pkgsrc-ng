@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.63 2015/05/28 06:35:25 wiz Exp $
+# $NetBSD: Makefile,v 1.83 2026/02/23 13:30:37 wiz Exp $
 
-DISTNAME=	gawk-4.1.3
+DISTNAME=	gawk-5.4.0
 CATEGORIES=	lang
 MASTER_SITES=	${MASTER_SITE_GNU:=gawk/}
 EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	bouyer@NetBSD.org
-HOMEPAGE=	http://www.gnu.org/software/gawk/gawk.html
+HOMEPAGE=	https://www.gnu.org/software/gawk/gawk.html
 COMMENT=	GNU awk
 LICENSE=	gnu-gpl-v3
 
@@ -24,17 +24,15 @@ MAKE_ENV+=		PKGLOCALEDIR=${PKGLOCALEDIR}
 LDFLAGS.IRIX+=		-lgen
 CPPFLAGS.OSF1+=		-D_OSF_SOURCE
 
+CHECK_PORTABILITY_SKIP+=	doc/gawktexi.in
+CHECK_PORTABILITY_SKIP+=	doc/it/gawktexi.in
+
 .include "../../mk/bsd.prefs.mk"
 
 .include "options.mk"
 
-.if !empty(MACHINE_PLATFORM:MDarwin-*-x86_64)
+.if ${MACHINE_PLATFORM:MDarwin-*-x86_64}
 CFLAGS+=	-Dvm_region=vm_region_64
-.endif
-
-PLIST_VARS+=		extension
-.if "${OPSYS}" != "MirBSD"
-PLIST.extension=	yes
 .endif
 
 INSTALLATION_DIRS+=	${PKGGNUDIR}bin ${PKGGNUDIR}${PKGMANDIR}/man1
@@ -43,9 +41,6 @@ post-install:
 	${LN} -fs ${PREFIX}/bin/gawk ${DESTDIR}${PREFIX}/${PKGGNUDIR}bin/awk
 	${LN} -fs ${PREFIX}/${PKGMANDIR}/man1/gawk.1 ${DESTDIR}${PREFIX}/${PKGGNUDIR}${PKGMANDIR}/man1/awk.1
 
-BUILDLINK_API_DEPENDS.gettext+=	gettext-lib>=0.10.36
-
-.include "../../devel/gettext-lib/buildlink3.mk"
 .include "../../devel/gmp/buildlink3.mk"
 .include "../../math/mpfr/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,0 +1,9 @@
+@comment $NetBSD: PLIST,v 1.3 2025/03/03 01:31:02 scole Exp $
+include/sha256c/sha256.h
+include/sha256c/sha256c.decls
+include/sha256c/sha256cDecls.h
+include/sha256c/sha256cStubLib.h
+lib/${PVNR}/critcl-rt.tcl
+lib/${PVNR}/license.terms
+lib/${PVNR}/pkgIndex.tcl
+lib/${PVNR}/teapot.txt

@@ -1,10 +1,7 @@
-$NetBSD: distinfo,v 1.8 2016/09/19 05:33:15 mef Exp $
+$NetBSD: distinfo,v 1.16 2024/01/25 16:09:32 adam Exp $
 
-SHA1 (dateutils-0.4.0.tar.xz) = 7f3ec03b68464f37ea2eb661b569b3352ed66740
-RMD160 (dateutils-0.4.0.tar.xz) = b1efb3742d47ae4d3f2cddb0df88480a40e0d82b
-SHA512 (dateutils-0.4.0.tar.xz) = 06aeed8cc2e8bd22584d74fccd6a9739fbed191a01d5dfb5bab48d5b059dce01d48f8b5f4b6e927e26c1ac2143d7aeed1f20f0415d1275d172f2584ef9d776a9
-Size (dateutils-0.4.0.tar.xz) = 608364 bytes
-SHA1 (patch-Makefile.am) = 936ad7f986ff5cb8bec5f85c96a17657fca2774f
-SHA1 (patch-Makefile.in) = ff5aaffb2046f17189b9074090c68295df5fb57a
-SHA1 (patch-configure) = abb72e6c1ff9e9aca1bd20ee57b779667c8ecc29
-SHA1 (patch-m4_sxe-compiler.m4) = 8df17f891ba18ff54555e302388f0fe184fa33bc
+BLAKE2s (dateutils-0.4.11.tar.xz) = 5915b877424ae5aa402a3ae924bdc143a52bc9a50fc327664f5f81a58533dc39
+SHA512 (dateutils-0.4.11.tar.xz) = 601fa8197acdb68fe0688aed3fa2ba2fcf66b9a8ad23a0c7cb816a2cba9c645854ec8715a2127e02294cc068f63b09d0596eee60e151a8ad0edff22f54ec9d7a
+Size (dateutils-0.4.11.tar.xz) = 670468 bytes
+SHA1 (patch-lib_ltrcc.c) = 1ad1ce98cb02ac90a62013e96f9e9a16e232a07b
+SHA1 (patch-m4_sxe-compiler.m4) = 43900ecee585b60b5283c82da89ad141f6f3cd91

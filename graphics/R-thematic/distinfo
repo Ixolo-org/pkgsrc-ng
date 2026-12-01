@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2024/12/07 06:16:52 mef Exp $
+
+BLAKE2s (R/thematic_0.1.6.tar.gz) = 5bbcb6c0edaa6a26e955c548f0e9d2208f537f850dcc4da52d5d7325abaa3cae
+SHA512 (R/thematic_0.1.6.tar.gz) = 56a6192dbc0004b50c48fdc28500d5fdb0ba559cf7dca053c2770322a0b1c4337f52db79f4212077008942c1b2fc6f7b9939603fb8659aebca76055bf71629f1
+Size (R/thematic_0.1.6.tar.gz) = 2746840 bytes

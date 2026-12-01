@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2025/01/30 07:16:19 pho Exp $
+
+BLAKE2s (half-0.3.2.tar.gz) = affab318153d5c65abaf53c89d1259b1df06f724ba78b777ed7bca2da4dfccba
+SHA512 (half-0.3.2.tar.gz) = 610cfea17155a6b876a1da786ec0868f62e2ef13a23767e2cb7b174fc04baa0be5c1951097ccd7920fea0fbeaa2249f15a73d0ee7ff2cdcd810d951d0ed4ddc5
+Size (half-0.3.2.tar.gz) = 8319 bytes

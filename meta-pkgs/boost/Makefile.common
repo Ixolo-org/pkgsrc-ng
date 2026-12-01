@@ -1,15 +1,17 @@
-# $NetBSD: Makefile.common,v 1.58 2016/05/13 20:47:32 adam Exp $
+# $NetBSD: Makefile.common,v 1.116 2026/08/24 07:41:50 adam Exp $
 #
 # used by devel/boost-build/Makefile
 # used by devel/boost-docs/Makefile
 # used by devel/boost-jam/Makefile
 # used by devel/boost-headers/Makefile
 # used by devel/boost-libs/Makefile
+# used by devel/boost-mpi/Makefile
 # used by devel/py-boost/Makefile
+# used by devel/py-boost-cmake/Makefile
 
 BOOST_PACKAGE?=		undefined
 BOOST_COMMENT?=		undefined
-BOOST_VERSION=		1.61.0
+BOOST_VERSION=		1.92.0
 BOOST_SHORT_VERSION=	${BOOST_VERSION:S/./_/:C/\..*$//}
 
 DISTNAME=		boost_${BOOST_VERSION:S/./_/g}
@@ -20,56 +22,42 @@ PKGNAME=	boost-${BOOST_VERSION}
 .else # ${BOOST_PACKAGE} != "meta-pkg"
 PKGNAME=	boost-${BOOST_PACKAGE}-${BOOST_VERSION}
 
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=boost/}
+MASTER_SITES=	https://archives.boost.io/release/${BOOST_VERSION}/source/
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.boost.org/
+HOMEPAGE=	https://www.boost.org/
 COMMENT=	Free, peer-reviewed portable C++ source libraries ${BOOST_COMMENT}
 LICENSE=	boost-license
+
+POLICY_UPDATE_LIMITED=	abi
 
 CONFLICTS+=		boost<1.36.0
 
 DISTINFO_FILE=		${.CURDIR}/../../meta-pkgs/boost/distinfo
 PATCHDIR=		${.CURDIR}/../../meta-pkgs/boost/patches
 
-.include "../../mk/bsd.prefs.mk"
-
 USE_TOOLS+=		pax
 USE_LANGUAGES=		c c++
-# GCC 4.5 or later is required to build, and GCC 4.5 is not provided for OpenBSD
-.  if ${OPSYS} == "OpenBSD"
-.    if ${MACHINE_ARCH} != "sparc64"
-GCC_REQD+=		4.6
-.    endif
-.  elif ${LOWER_VENDOR} == "redhat"
-GCC_REQD+=		4.4
-.  else
-GCC_REQD+=		4.5
-.  endif
+USE_CXX_FEATURES=	c++14
+
+.include "../../mk/bsd.prefs.mk"
+
+# IMPORTANT: sync this with devel/boost-libs/buildlink3.mk
+# libstdc++5 is required to build "math" and "nowide".
+GCC_REQD+=		6
 
 PLIST_SUBST+=		BOOST_VERSION="${BOOST_VERSION}"
-
-SUBST_CLASSES+=		prefix
-SUBST_STAGE.prefix=	pre-configure
-SUBST_MESSAGE.prefix=	Fixing prefix.
-SUBST_FILES.prefix=	boostcpp.jam
-SUBST_VARS.prefix=	PREFIX
 
 SUBST_CLASSES+=		darwin
 SUBST_STAGE.darwin=	pre-configure
 SUBST_MESSAGE.darwin=	Fixing install_name for Darwin.
-SUBST_FILES.darwin=	tools/build/src/tools/*darwin.jam
-SUBST_SED.darwin=	-e 's,-install_name "@rpath,-install_name "${PREFIX}/lib,g'
-SUBST_SED.darwin+=	-e 's,-install_name "\$$,-install_name "${PREFIX}/lib/\$$,g'
+SUBST_FILES.darwin=	tools/build/src/tools/gcc.jam
+SUBST_SED.darwin=	-e 's,darwin : @rpath/,darwin : ${PREFIX}/lib/,'
 
-# On SunOS, extract using pkgsrc nbtar to avoid warnings from native gtar.
+# On SunOS, extract using pkgsrc nbtar to avoid warnings from native gtar
 .  if ${OPSYS} == "SunOS"
-TOOLS_PLATFORM.tar=	#empty
-.    include "../../mk/compiler.mk"
-.    if !empty(CC_VERSION:Mgcc-4.[6-9]*)
-BUILDLINK_TRANSFORM+=	opt:-D_XOPEN_SOURCE=500:-D_XOPEN_SOURCE=600
-.    endif
+TOOLS_PLATFORM.tar=	# empty
 .  endif
 
 .  if ${OPSYS} == "Darwin"
@@ -87,25 +75,35 @@ post-wrapper:
 # We can't do this at post-extract because the extract cookie will get a future
 # timestamp than the sources.  If this happens, print-PLIST does not work.
 pre-configure:
-	cd ${WRKSRC} && ${FIND} . -type f -print | ${XARGS} ${TOUCH}
+	${FIND} ${WRKSRC} -type f -exec ${TOUCH} {} +
 
-# Generate a new user.hpp or use the installed one, depending on the package
-# we are building.
-.  if ${BOOST_CONFIG} == "installed"
-.    include "../../devel/boost-headers/buildlink3.mk"
-do-configure:
-	${CP} -f \
-	    ${BUILDLINK_PREFIX.boost-headers}/include/boost/config/user.hpp \
-	    ${WRKSRC}/boost/config/user.hpp
-.  elif ${BOOST_CONFIG} == "generate"
-do-configure:
-	cd ${WRKSRC}/libs/config && \
-	    ${SETENV} ${CONFIGURE_ENV} ${SH} ./configure
-	${CP} -f ${WRKSRC}/libs/config/user.hpp ${WRKSRC}/boost/config/user.hpp
-.  endif
+# According to https://github.com/boostorg/config/issues/240
+# the user.hpp generation is intended only for porting to new platforms
+# and we should use the provided one.
+## Generate a new user.hpp or use the installed one, depending on the package
+## we are building.
+#.  if ${BOOST_CONFIG} == "installed"
+#.    include "../../devel/boost-headers/buildlink3.mk"
+#do-configure:
+#	${CP} -f \
+#	    ${BUILDLINK_PREFIX.boost-headers}/include/boost/config/user.hpp \
+#	    ${WRKSRC}/boost/config/user.hpp
+#.  elif ${BOOST_CONFIG} == "generate"
+#do-configure:
+#	cd ${WRKSRC}/libs/config && \
+#	    ${SETENV} ${CONFIGURE_ENV} ${SH} ./configure
+#	${CP} -f ${WRKSRC}/libs/config/user.hpp ${WRKSRC}/boost/config/user.hpp
+#.  endif
 
 boost-install-libs:
-	${INSTALL_LIB_DIR} ${DESTDIR}${PREFIX}/lib
-	cd ${WRKSRC}/stage/lib && pax -rw -p p libboost* ${DESTDIR}${PREFIX}/lib
+	@${STEP_MSG} Installing boost libraries
+	${RUN}cd ${WRKSRC}/stage/lib && \
+	${PAX} -rw -p p libboost* ${DESTDIR}${PREFIX}/lib
+
+boost-install-cmake:
+	@${STEP_MSG} Installing boost cmake files
+	${RUN}cd ${WRKSRC}/stage/lib && \
+	${FIND} cmake -type f -name '*.cmake' \
+	| ${PAX} -rw -p p ${DESTDIR}${PREFIX}/lib
 
 .endif # ${BOOST_PACKAGE} == "meta-pkg"

@@ -1,12 +1,14 @@
-# $NetBSD: Makefile,v 1.16 2016/07/09 13:04:09 wiz Exp $
+# $NetBSD: Makefile,v 1.47 2026/01/07 08:49:05 wiz Exp $
 
-DISTNAME=	libplist-1.12
+DISTNAME=	libplist-2.7.0
+PKGREVISION=	1
 CATEGORIES=	textproc
-MASTER_SITES=	http://www.libimobiledevice.org/downloads/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=libimobiledevice/}
+GITHUB_RELEASE=	${PKGVERSION_NOREV}
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.libimobiledevice.org/
+HOMEPAGE=	https://www.libimobiledevice.org/
 COMMENT=	Handle Apple Binary and XML Property Lists
 LICENSE=	gnu-gpl-v2 AND gnu-lgpl-v2.1
 
@@ -16,10 +18,15 @@ USE_TOOLS+=	bash gmake pkg-config
 USE_LIBTOOL=	yes
 USE_LANGUAGES=	c c++
 
-PKGCONFIG_OVERRIDE+=	libplist++.pc.in
-PKGCONFIG_OVERRIDE+=	libplist.pc.in
-PY_PATCHPLIST=		yes
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # not yet ported as of 1.8
+PKGCONFIG_OVERRIDE+=		src/libplist++-2.0.pc.in
+PKGCONFIG_OVERRIDE+=		src/libplist-2.0.pc.in
+PY_PATCHPLIST=			yes
+
+.include "../../lang/python/pyversion.mk"
+
+.if ${PYTHON_VERSION} > 311
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools-[0-9]*:../../devel/py-setuptools
+.endif
 
 .include "../../devel/py-cython/buildlink3.mk"
 .include "../../devel/py-cython/tool.mk"

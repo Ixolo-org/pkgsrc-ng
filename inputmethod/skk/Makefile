@@ -1,11 +1,12 @@
-# $NetBSD: Makefile,v 1.31 2016/09/18 13:59:24 ryoon Exp $
-#
+# $NetBSD: Makefile,v 1.46 2026/08/26 14:37:05 wiz Exp $
 
-DISTNAME=	ddskk-15.2
-PKGNAME=	${EMACS_PKGNAME_PREFIX}${DISTNAME:S/^ddskk/skk/}
+DISTNAME=	ddskk-ddskk-17.1_Neppu
+PKGNAME=	${EMACS_PKGNAME_PREFIX}skk-17.1
+PKGREVISION=	2
 CATEGORIES=	japanese inputmethod
-MASTER_SITES=	http://openlab.ring.gr.jp/skk/maintrunk/ \
-		http://openlab.ring.gr.jp/skk/maintrunk/old-releases/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=skk-dev/}
+GITHUB_PROJECT=	ddskk
+GITHUB_TAG=	ddskk-17.1_Neppu
 
 MAINTAINER=	uebayasi@NetBSD.org
 HOMEPAGE=	http://openlab.ring.gr.jp/skk/index.html
@@ -14,11 +15,12 @@ LICENSE=	gnu-gpl-v2
 
 CONFLICTS=	ddskk-[0-9]*
 
-EMACS_MODULES+=	base leim
-EMACS_BUILDLINK=YES
+EMACS_MODULES+=		base leim
+EMACS_BUILDLINK=	YES
 
-EMACS_VERSIONS_ACCEPTED=	emacs25 emacs25nox emacs24 emacs24nox
-EMACS_VERSIONS_ACCEPTED+=	emacs23 emacs23nox emacs22 emacs22nox
+EMACS_VERSIONS_ACCEPTED+=	emacs31 emacs31nox
+EMACS_VERSIONS_ACCEPTED+=	emacs30 emacs30nox
+EMACS_VERSIONS_ACCEPTED+=	emacs29 emacs29nox
 
 MAKE_FLAGS+=	EMACS=${EMACS_BIN:Q}
 MAKE_ENV=	prefix=${DESTDIR:Q}${PREFIX:Q} \
@@ -46,7 +48,7 @@ post-extract:
 
 PLIST_VARS+=	jisx0213
 
-.if ${EMACS_VERSION_MAJOR} >= 23 || ${EMACS_VERSION_MAJOR} == 21
+.if ${EMACS_VERSION_MAJOR} >= 21
 PLIST.jisx0213=	yes
 .endif
 

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2025/12/22 13:53:53 adam Exp $
+
+BLAKE2s (swig-4.4.1.tar.gz) = 202ac99e6accf64286b3b8a76bc2c52a591df779c1b3c94263a23ddeac52bafc
+SHA512 (swig-4.4.1.tar.gz) = 103ddb4a5914f28e6739a006d35042c701e55ba05066acff3f3609befb5f43f253ea717fc41d06c93d8fb187ded4399c12c94665b93dc06d0fb835069391c7c7
+Size (swig-4.4.1.tar.gz) = 8658358 bytes

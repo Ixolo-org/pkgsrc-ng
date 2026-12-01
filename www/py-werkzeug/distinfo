@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.14 2016/06/01 20:54:23 kleink Exp $
+$NetBSD: distinfo,v 1.49 2026/04/05 12:04:51 wiz Exp $
 
-SHA1 (Werkzeug-0.11.10.tar.gz) = 3b74c588f55c727a7bd91d805837dd3866c75339
-RMD160 (Werkzeug-0.11.10.tar.gz) = f7c8ee8273d7ae3bd3ddf81198d622fcd0b1d405
-SHA512 (Werkzeug-0.11.10.tar.gz) = e54a33418d742203894fb11ccdd03b5b495b3dd190c46dff34dc4c18b16749d891224b03b51e25ca7dafc554b81915224ed6b9cc724286900e91b4629abf2600
-Size (Werkzeug-0.11.10.tar.gz) = 1170919 bytes
+BLAKE2s (werkzeug-3.1.8.tar.gz) = af521f37da8f5388ce73e832bf44028c55e707156b26fb6213838008602155c9
+SHA512 (werkzeug-3.1.8.tar.gz) = 78c1a4fe38b5e071defe7003af58bf50c38a5cc8132641c69e9ecaaa6ddba00856919082c239a1f1c8eeb2fe44e2a5d20a769baffc8ce3c110450461517eda87
+Size (werkzeug-3.1.8.tar.gz) = 875852 bytes

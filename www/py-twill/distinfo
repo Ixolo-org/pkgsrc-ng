@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 02:47:31 agc Exp $
+$NetBSD: distinfo,v 1.12 2025/09/08 15:05:11 adam Exp $
 
-SHA1 (twill-1.8.0.tar.gz) = 6fa06f4f309c8b7191492a46993addd503fb5511
-RMD160 (twill-1.8.0.tar.gz) = 2583f3108111a7f26868ed6f84e6f3dad1f7d577
-SHA512 (twill-1.8.0.tar.gz) = c0b2a46f827d478939aa964712dcce4ab1a2f41a5ad21ecd6f122d219a2cb91315d04fb1b6e7b033d70f875824698a07e5a896431173057a6cd212b9a8c688cb
-Size (twill-1.8.0.tar.gz) = 176989 bytes
+BLAKE2s (twill-3.3.1.tar.gz) = 396dbd8f82984569d631b53410903d819370498bd308f7aab0e3a983f586a8ee
+SHA512 (twill-3.3.1.tar.gz) = 377924fd30fd52003939b95ef76b1f4c7c6004fb767c2938ac8d8c8048001243f42926968455764c0f660aee25ecc94cc70856cc96f3756b46c6daf90dfeac5d
+Size (twill-3.3.1.tar.gz) = 90230 bytes

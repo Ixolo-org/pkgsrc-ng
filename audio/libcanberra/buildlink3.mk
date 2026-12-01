@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.27 2016/08/03 10:22:08 adam Exp $
+# $NetBSD: buildlink3.mk,v 1.58 2026/09/02 19:00:54 wiz Exp $
 
 BUILDLINK_TREE+=	libcanberra
 
@@ -6,16 +6,16 @@ BUILDLINK_TREE+=	libcanberra
 LIBCANBERRA_BUILDLINK3_MK:=
 
 BUILDLINK_API_DEPENDS.libcanberra+=	libcanberra>=0.10
-BUILDLINK_ABI_DEPENDS.libcanberra+=	libcanberra>=0.27nb6
+BUILDLINK_ABI_DEPENDS.libcanberra+=	libcanberra>=0.30nb24
 BUILDLINK_PKGSRCDIR.libcanberra?=	../../audio/libcanberra
 
 pkgbase := libcanberra
 .include "../../mk/pkg-build-options.mk"
 
-.if !empty(PKG_BUILD_OPTIONS.libcanberra:Mgtk)
+.if ${PKG_BUILD_OPTIONS.libcanberra:Mgtk}
 .include "../../x11/gtk2/buildlink3.mk"
 .endif
-.if !empty(PKG_BUILD_OPTIONS.libcanberra:Mgtk3)
+.if ${PKG_BUILD_OPTIONS.libcanberra:Mgtk3}
 .include "../../x11/gtk3/buildlink3.mk"
 .endif
 .include "../../audio/libvorbis/buildlink3.mk"

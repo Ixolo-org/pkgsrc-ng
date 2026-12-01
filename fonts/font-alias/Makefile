@@ -1,15 +1,13 @@
-# $NetBSD: Makefile,v 1.5 2012/10/03 18:28:19 asau Exp $
-#
+# $NetBSD: Makefile,v 1.10 2026/02/08 06:40:36 wiz Exp $
 
-DISTNAME=		font-alias-1.0.3
+DISTNAME=		font-alias-1.0.6
 CATEGORIES=		fonts x11
 MASTER_SITES=		${MASTER_SITE_XORG:=font/}
-EXTRACT_SUFX=		.tar.bz2
+EXTRACT_SUFX=		.tar.xz
 
-MAINTAINER=		joerg@NetBSD.org
-HOMEPAGE=		http://xorg.freedesktop.org/
+MAINTAINER=		pkgsrc-users@NetBSD.org
+HOMEPAGE=		https://xorg.freedesktop.org/
 COMMENT=		Standard aliases for X11 PCF fonts
 
-GNU_CONFIGURE=		yes
-
+.include "../../devel/meson/build.mk"
 .include "../../mk/bsd.pkg.mk"

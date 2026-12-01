@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.67 2016/05/17 10:32:06 fhajny Exp $
+# $NetBSD: Makefile,v 1.73 2026/02/08 10:54:47 wiz Exp $
 
 DISTNAME=	silc-server-1.1.18
 PKGREVISION=	2
 CATEGORIES=	chat security
-MASTER_SITES=	http://www.silcnet.org/download/server/sources/ \
-		ftp://ftp.silcnet.org/silc/server/sources/
+MASTER_SITES=	http://www.silcnet.org/download/server/sources/
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	salo@NetBSD.org
-HOMEPAGE=	http://www.silcnet.org/
+#HOMEPAGE=	http://www.silcnet.org/
 COMMENT=	Server for the Secure Internet Live Conferencing (SILC) protocol
 
 USE_LIBTOOL=		yes
@@ -64,9 +63,9 @@ OWN_DIRS_PERMS+=	${VARBASE}/log/silcd ${SILCD_USER} ${SILCD_GROUP} 0700
 .include "options.mk"
 
 SUBST_CLASSES+=		paths
-SUBST_STAGE.paths=	post-patch
+SUBST_STAGE.paths=	pre-configure
 SUBST_FILES.paths=	motd.txt
-SUBST_SED.paths=	-e 's,@PREFIX@,${PREFIX},'
+SUBST_VARS.paths=	PREFIX
 
 post-extract:
 	${CP} ${FILESDIR}/motd.txt ${WRKSRC}
@@ -77,4 +76,6 @@ post-install:
 	${INSTALL_DATA} ${WRKSRC}/motd.txt ${DESTDIR}${EGDIR}/motd.txt.default
 
 .include "../../devel/silc-toolkit/buildlink3.mk"
+.include "../../mk/dlopen.buildlink3.mk"
+BUILDLINK_TRANSFORM+=	opt:-ldl:${BUILDLINK_LDADD.dl:Q}
 .include "../../mk/bsd.pkg.mk"

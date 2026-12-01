@@ -1,8 +1,7 @@
-$NetBSD: distinfo,v 1.4 2015/11/02 23:00:34 agc Exp $
+$NetBSD: distinfo,v 1.12 2026/07/22 07:39:53 adam Exp $
 
-SHA1 (bash-completion-2.1.tar.gz) = fad16b1cdae2b40d6814f786990e0e50ab2d537a
-RMD160 (bash-completion-2.1.tar.gz) = a2d42658f2f6a77563614a4a733c95c57bb42cfc
-SHA512 (bash-completion-2.1.tar.gz) = f123b76dd14ca41d8f7f9ca50c11a4cffb5dc82908533820a023d4f76106f3aa879f293786a0d99c0ac0b31cf53e776341c16dbabdb2bb53c1c032b014ad5abf
-Size (bash-completion-2.1.tar.gz) = 341139 bytes
-SHA1 (patch-bash__completion) = 6edb8da01fe6252cc2fabb397736e32c00e5a1a6
-SHA1 (patch-completions_man) = 336d45f3567c6e69736e5cd41230874cdcb0ca56
+BLAKE2s (bash-completion-2.18.0.tar.xz) = b9c66adaf84cb30b39b523943ff4ee9ca40d653f3993a89a4437eb6b0c3c60c6
+SHA512 (bash-completion-2.18.0.tar.xz) = 82060ef5664d99ee0c35de132a2a75df31e253276f0fc7040b2c2293f9942873afaeede9428b1990007e4a6fa6452c7942d34f3884e7cedebfa9b0d24e719ebe
+Size (bash-completion-2.18.0.tar.xz) = 492024 bytes
+SHA1 (patch-Makefile.in) = c512ccba0fea8e4979bb3499a75ae976f7cc93ac
+SHA1 (patch-bash__completion) = 218e09660696a93c499e023b024c0042c021a9df

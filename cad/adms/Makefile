@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.9 2014/10/09 14:06:01 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.17 2026/09/02 19:01:03 wiz Exp $
 
 DISTNAME=	adms-2.2.5
-PKGREVISION=	4
+PKGREVISION=	8
 CATEGORIES=	cad
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=mot-adms/}
 
-MAINTAINER=	dmcmahill@NetBSD.org
-HOMEPAGE=	http://mot-adms.sourceforge.net/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://mot-adms.sourceforge.net/
 COMMENT=	Compact device model code generator for SPICE
 
 AUTOMAKE_OVERRIDE=	NO

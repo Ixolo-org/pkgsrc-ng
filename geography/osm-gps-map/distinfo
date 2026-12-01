@@ -1,7 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 00:08:43 agc Exp $
+$NetBSD: distinfo,v 1.6 2021/10/26 10:45:12 nia Exp $
 
-SHA1 (osm-gps-map-1.0.2.tar.gz) = 3b37f20490cbcdd87d9574b74912ebb3db4a7d70
-RMD160 (osm-gps-map-1.0.2.tar.gz) = a5ea3d5aea36ae808b5566f662b00d4ed795e639
-SHA512 (osm-gps-map-1.0.2.tar.gz) = afcbc968e48adb08fb3c38b7c6f2c27fc5e8d3b4253ca60f35d4bd3f673369f60f5e5701196bb4c522959eb2ea09ec97e8b76356c8ca833d0dd3584ecc8fdea1
-Size (osm-gps-map-1.0.2.tar.gz) = 431981 bytes
-SHA1 (patch-Makefile.in) = 2d016a65cc295d198265b6b3b5c06dbf0d200202
+BLAKE2s (osm-gps-map-1.2.0.tar.gz) = 94ed955086879f3e8258a6a338143e590b94221cce7fbc6782f51ffe50a59260
+SHA512 (osm-gps-map-1.2.0.tar.gz) = 7d19a3f2afcaab6dd5d2fcf62a552f4f4481d494a8ce6a88f3db94d0037ade0679d1618107859c63cdc0cf72eb8c9380b435a4c3d9af68cd3f2595cc66bba747
+Size (osm-gps-map-1.2.0.tar.gz) = 466817 bytes

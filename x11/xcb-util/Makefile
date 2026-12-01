@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.11 2014/10/20 11:10:31 wiz Exp $
+# $NetBSD: Makefile,v 1.16 2022/12/26 22:10:43 wiz Exp $
 
-DISTNAME=	xcb-util-0.4.0
+DISTNAME=	xcb-util-0.4.1
 CATEGORIES=	x11
-MASTER_SITES=	http://xcb.freedesktop.org/dist/
-EXTRACT_SUFX=	.tar.bz2
+MASTER_SITES=	https://xcb.freedesktop.org/dist/
+EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://xcb.freedesktop.org/
+HOMEPAGE=	https://xcb.freedesktop.org/
 COMMENT=	XCB Utilities
 
 GNU_CONFIGURE=	yes

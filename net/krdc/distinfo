@@ -1,6 +1,6 @@
-$NetBSD: distinfo,v 1.5 2016/01/10 19:18:48 markd Exp $
+$NetBSD: distinfo,v 1.16 2026/09/06 11:03:04 markd Exp $
 
-SHA1 (krdc-15.12.0.tar.xz) = dd12210a06d73019a4ce8a9a049923e5fbf31221
-RMD160 (krdc-15.12.0.tar.xz) = 67112b67babb953f72ae082020cbd1fcf3477d6a
-SHA512 (krdc-15.12.0.tar.xz) = 40bd3e9605f7989e15f637d52c870ba37f908860b12c3858f61019c6b89d8133d1f0cf5214587654eceb4aff09df2b73a0224b8fcdcd42f7f77577e0e297865a
-Size (krdc-15.12.0.tar.xz) = 399116 bytes
+BLAKE2s (krdc-26.08.0.tar.xz) = 2198443efcb8cc30cd765dabace2c292d3b4ef00f97f32480399f282e08e885f
+SHA512 (krdc-26.08.0.tar.xz) = d65a818dcb5abb85ca9a96d929a99d37ba7c9810dd41a9faa978f469856070734ecbcc0b055f9febf10420d4eae14eb53add85537a09eb8dd41d76a971bae5ca
+Size (krdc-26.08.0.tar.xz) = 1603388 bytes
+SHA1 (patch-cmake_modules_Findxfreerdp.cmake) = 251ed54bf7b6fac98a290df5d451a08356509006

@@ -1,19 +1,19 @@
-# $NetBSD: Makefile,v 1.11 2016/07/09 06:38:35 wiz Exp $
+# $NetBSD: Makefile,v 1.19 2024/05/06 08:40:29 jperkin Exp $
 #
 
 DISTNAME=	ipbt-r8765
 PKGNAME=	ipbt-8765
-PKGREVISION=	6
+PKGREVISION=	12
 CATEGORIES=	misc
 # The upstream distfile is apparently rebuilt every night with
 # newly regenerated docs that have different timestamps. Use the
 # copy cached on ftp.NetBSD.org so the checksum works.
 MASTER_SITES=	${MASTER_SITE_LOCAL}
 DIST_SUBDIR=	ipbt-20100101
-#MASTER_SITES=	http://www.chiark.greenend.org.uk/~sgtatham/ipbt/
+#MASTER_SITES=	https://www.chiark.greenend.org.uk/~sgtatham/ipbt/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.chiark.greenend.org.uk/~sgtatham/ipbt/
+HOMEPAGE=	https://www.chiark.greenend.org.uk/~sgtatham/ipbt/
 COMMENT=	High-tech ttyrec player
 
 USE_TOOLS+=		perl
@@ -22,13 +22,6 @@ INSTALLATION_DIRS=	bin ${PKGMANDIR}/man1
 
 BUILD_TARGET=		ipbt
 
-.include "../../mk/bsd.prefs.mk"
-
-.if ${OPSYS} == "NetBSD"
-# NetBSD's curses do not work
-USE_BUILTIN.ncursesw=	no
-.endif
-
 do-install:
 	${INSTALL_PROGRAM} ${WRKSRC}/ipbt ${DESTDIR}${PREFIX}/bin/ipbt
 	${INSTALL_MAN} ${WRKSRC}/ipbt.1 \
@@ -36,5 +29,5 @@ do-install:
 	${INSTALL_SCRIPT} ${WRKSRC}/ttydump ${DESTDIR}${PREFIX}/bin/ttydump
 	${INSTALL_SCRIPT} ${WRKSRC}/ttygrep ${DESTDIR}${PREFIX}/bin/ttygrep
 
-.include "../../devel/ncursesw/buildlink3.mk"
+.include "../../devel/ncurses/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

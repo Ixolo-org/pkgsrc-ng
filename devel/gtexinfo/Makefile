@@ -1,41 +1,53 @@
-# $NetBSD: Makefile,v 1.94 2016/06/08 19:22:32 wiz Exp $
+# $NetBSD: Makefile,v 1.131 2026/07/16 19:01:48 wiz Exp $
 
-DISTNAME=		texinfo-6.1
-PKGNAME=		g${DISTNAME}
-PKGREVISION=		3
-CATEGORIES=		devel sysutils
-MASTER_SITES=		${MASTER_SITE_GNU:=texinfo/}
+DISTNAME=	texinfo-7.2
+PKGNAME=	g${DISTNAME}
+PKGREVISION=	2
+CATEGORIES=	devel sysutils
+MASTER_SITES=	${MASTER_SITE_GNU:=texinfo/}
+EXTRACT_SUFX=	.tar.xz
 
-MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.gnu.org/software/texinfo/texinfo.html
-COMMENT=		GNU info documentation utilities
-LICENSE=		gnu-gpl-v3
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://www.gnu.org/software/texinfo/texinfo.html
+COMMENT=	GNU info documentation utilities
+LICENSE=	gnu-gpl-v3
 
-BUILD_DEPENDS+=		help2man-[0-9]*:../../converters/help2man
+TOOL_DEPENDS+=	help2man-[0-9]*:../../converters/help2man
 # otherwise, package installs copies of them itself
-DEPENDS+=		p5-Locale-libintl-[0-9]*:../../misc/p5-Locale-libintl
-DEPENDS+=		p5-Text-Unidecode-[0-9]*:../../textproc/p5-Text-Unidecode
-DEPENDS+=		p5-Unicode-EastAsianWidth-[0-9]*:../../converters/p5-Unicode-EastAsianWidth
+DEPENDS+=	p5-Locale-libintl-[0-9]*:../../misc/p5-Locale-libintl
+DEPENDS+=	p5-Text-Unidecode-[0-9]*:../../textproc/p5-Text-Unidecode
+DEPENDS+=	p5-Unicode-EastAsianWidth-[0-9]*:../../converters/p5-Unicode-EastAsianWidth
 
+USE_LIBTOOL=		yes
+USE_TOOLS+=		gmake perl:run
 GNU_CONFIGURE=		yes
+GNU_CONFIGURE_STRICT=	no # otherwise MiscXS.pm won't be installed
 CONFIGURE_ARGS+=	--with-external-libintl-perl
 CONFIGURE_ARGS+=	--with-external-Text-Unidecode
 CONFIGURE_ARGS+=	--with-external-Unicode-EastAsianWidth
-USE_LIBTOOL=		yes
+CONFIGURE_ARGS+=	--enable-perl-xs
+CONFIGURE_ARGS+=	PERL_EXT_CFLAGS=${CFLAGS:Q}
+CONFIGURE_ARGS+=	PERL_EXT_LDFLAGS=${LDFLAGS:Q}
+# embedded into texindex
+CONFIGURE_ARGS+=	ac_cv_path_TI_AWK=${AWK:Q}
 
 INFO_FILES=		yes
 TEST_TARGET=		check
 PLIST_SRC=		${PKGDIR}/PLIST
-USE_TOOLS+=		perl:run
 
-PKGSRC_INFOPATH=	${PREFIX}/${PKGINFODIR}:${X11BASE}/${PKGINFODIR}:${LOCALBASE}/${PKGINFODIR}
+# Replace deeply nested config.sub files (in vendored perl libraries)
+OVERRIDE_DIRDEPTH=	4
+
+PKGSRC_INFOPATH=	${PREFIX}/${PKGINFODIR}:${X11BASE}/${PKGINFODIR}:${PREFIX}/${PKGINFODIR}
 MAKE_ENV+=		PKGSRC_INFOPATH=${PKGSRC_INFOPATH:Q}
+CPPFLAGS+=		-DPKGSRC_INFOPATH=\"${PKGSRC_INFOPATH}\"
 
 REPLACE_SH+=		util/texi2dvi
 
 .include "../../mk/bsd.prefs.mk"
 .include "options.mk"
 
+.include "../../converters/libiconv/buildlink3.mk"
 .include "../../lang/perl5/buildlink3.mk"	 # for EXTERN.h in XSParagraph
 .include "../../mk/termcap.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

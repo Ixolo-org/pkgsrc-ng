@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.10 2025/02/26 08:03:31 adam Exp $
+
+BLAKE2s (matplotlib-venn-1.1.2.tar.gz) = cfd16f57d89242678f618d42f9f18869f9a3eb7293cebb8f6750b95bcf0455ed
+SHA512 (matplotlib-venn-1.1.2.tar.gz) = 5cb4b5bf9d462de2a051513cce16aa3cd9c538abf7cd8b6ea1b94a95e05c9393778fd4a8a253da7fbab059aa6a2d4379f0de94ec0f6b905afc501ca500e800b6
+Size (matplotlib-venn-1.1.2.tar.gz) = 40821 bytes

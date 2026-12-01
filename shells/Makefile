@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.55 2016/08/21 11:35:33 kamil Exp $
+# $NetBSD: Makefile,v 1.82 2026/08/12 09:05:56 wiz Exp $
 #
 
 COMMENT=	Shells
@@ -7,32 +7,56 @@ SUBDIR+=	ast-ksh
 SUBDIR+=	autojump
 SUBDIR+=	bash
 SUBDIR+=	bash-completion
+SUBDIR+=	bash-preexec
 SUBDIR+=	bash2
 SUBDIR+=	bash2-doc
+SUBDIR+=	bosh
+SUBDIR+=	brush-shell
 SUBDIR+=	dash
 SUBDIR+=	eltclsh
+SUBDIR+=	elvish
 SUBDIR+=	es
+SUBDIR+=	es-shell
 SUBDIR+=	esh
+SUBDIR+=	etsh
+SUBDIR+=	execshell
 SUBDIR+=	fish
+SUBDIR+=	fish3
 SUBDIR+=	git-sh
+SUBDIR+=	guile-gash
 SUBDIR+=	heirloom-sh
+SUBDIR+=	ksh93
 SUBDIR+=	lshell
 SUBDIR+=	mksh
 SUBDIR+=	nologinmsg
-SUBDIR+=	osh
+SUBDIR+=	nushell
+SUBDIR+=	oh-my-posh
+SUBDIR+=	oksh
+SUBDIR+=	pbosh
 SUBDIR+=	pdksh
 SUBDIR+=	perlsh
 SUBDIR+=	posh
+SUBDIR+=	py-bashlex
 SUBDIR+=	rc
 SUBDIR+=	rssh
 SUBDIR+=	scponly
 SUBDIR+=	scsh
+SUBDIR+=	sheldon
+SUBDIR+=	shellcheck
+SUBDIR+=	shuck
 SUBDIR+=	standalone-tcsh
+SUBDIR+=	starship
 SUBDIR+=	static-ast-ksh
 SUBDIR+=	static-tcsh
 SUBDIR+=	tcsh
 SUBDIR+=	xonsh
 SUBDIR+=	xsh
+SUBDIR+=	yash
 SUBDIR+=	zsh
+SUBDIR+=	zsh-autosuggestions
+SUBDIR+=	zsh-completions
+SUBDIR+=	zsh-history-substring-search
+SUBDIR+=	zsh-pure
+SUBDIR+=	zsh-syntax-highlighting
 
 .include "../mk/misc/category.mk"

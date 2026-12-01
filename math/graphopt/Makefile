@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.24 2012/09/11 23:04:22 asau Exp $
+# $NetBSD: Makefile,v 1.27 2023/08/02 19:21:55 nia Exp $
 #
 
 DISTNAME=	graphopt-0.4.1
@@ -8,11 +8,14 @@ MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=graphopt/}
 EXTRACT_SUFX=	.tgz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://sourceforge.net/projects/graphopt/
+HOMEPAGE=	https://sourceforge.net/projects/graphopt/
 COMMENT=	Optimize graph layouts
 
 USE_LANGUAGES=	c c++
 GNU_CONFIGURE=	YES
+
+# Fails with C++14 default language.
+FORCE_CXX_STD=	c++03
 
 post-install:
 	${INSTALL_DATA_DIR} ${DESTDIR}${PREFIX}/share/doc/graphopt

@@ -1,12 +1,12 @@
-# $NetBSD: buildlink3.mk,v 1.3 2016/03/05 11:27:58 jperkin Exp $
+# $NetBSD: buildlink3.mk,v 1.41 2026/05/14 16:42:25 ryoon Exp $
 
 BUILDLINK_TREE+=	elementary
 
 .if !defined(ELEMENTARY_BUILDLINK3_MK)
 ELEMENTARY_BUILDLINK3_MK:=
 
-BUILDLINK_API_DEPENDS.elementary+=	elementary>=1.7.7
-BUILDLINK_ABI_DEPENDS.elementary?=	elementary>=1.7.7nb5
+BUILDLINK_API_DEPENDS.elementary+=	elementary>=1.7.10
+BUILDLINK_ABI_DEPENDS.elementary?=	elementary>=1.7.10nb24
 BUILDLINK_PKGSRCDIR.elementary?=	../../x11/elementary
 
 .include "../../devel/ecore/buildlink3.mk"

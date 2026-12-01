@@ -1,4 +1,4 @@
-# $NetBSD: digest.mk,v 1.2 2015/11/25 13:05:47 jperkin Exp $
+# $NetBSD: digest.mk,v 1.7 2024/10/11 12:53:14 jperkin Exp $
 #
 # Copyright (c) 2006 The NetBSD Foundation, Inc.
 # All rights reserved.
@@ -14,13 +14,6 @@
 # 2. Redistributions in binary form must reproduce the above copyright
 #    notice, this list of conditions and the following disclaimer in the
 #    documentation and/or other materials provided with the distribution.
-# 3. All advertising materials mentioning features or use of this software
-#    must display the following acknowledgement:
-#        This product includes software developed by the NetBSD
-#        Foundation, Inc. and its contributors.
-# 4. Neither the name of The NetBSD Foundation nor the names of its
-#    contributors may be used to endorse or promote products derived
-#    from this software without specific prior written permission.
 #
 # THIS SOFTWARE IS PROVIDED BY THE NETBSD FOUNDATION, INC. AND CONTRIBUTORS
 # ``AS IS'' AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED
@@ -47,10 +40,12 @@
 # replace.mk magic to set the TOOLS_DIGEST and DIGEST variables.
 #
 
-DIGEST_REQD?=		20010302
+DIGEST_REQD?=		20211023
 
 .if !defined(TOOLS_IGNORE.digest) && !empty(USE_TOOLS:C/:.*//:Mdigest)
-.  if !empty(PKGPATH:Mpkgtools/digest)
+.  if !empty(TOOLS_PLATFORM.mktool)
+DIGEST?=		${TOOLS_PLATFORM.mktool} digest
+.  elif ${PKGPATH} == pkgtools/digest
 MAKEFLAGS+=		TOOLS_IGNORE.digest=
 .  else
 .    if defined(TOOLS_PLATFORM.digest) && !empty(TOOLS_PLATFORM.digest)
@@ -73,7 +68,7 @@ _TOOLS_USE_PKGSRC.digest=	yes
 .    if !empty(_TOOLS_USE_PKGSRC.digest:M[yY][eE][sS])
 TOOLS_DEPENDS.digest?=	digest>=${DIGEST_REQD}:../../pkgtools/digest
 TOOLS_CREATE+=		digest
-TOOLS_PATH.digest=	${LOCALBASE}/bin/digest
+TOOLS_PATH.digest=	${TOOLBASE}/bin/digest
 .    endif
 .  endif
 .endif

@@ -1,11 +1,11 @@
-# $NetBSD: hacks.mk,v 1.1 2013/05/22 13:07:47 obache Exp $
+# $NetBSD: hacks.mk,v 1.3 2022/05/24 09:53:02 nia Exp $
 
 .if !defined(CRFPP_HACKS_MK)
 CRFPP_HACKS_MK=	# defined
 
 # No TLS support on NetBSD<6
-.if !empty(MACHINE_PLATFORM:MNetBSD-[0-5].*-*)
-PKG_HACKS+=	netbsd5-disable_tls
+.if ${OPSYS} == "NetBSD" && ${OPSYS_VERSION} < 060000
+PKG_HACKS+=			netbsd5-disable_tls
 SUBST_CLASSES+=			disable_tls
 SUBST_STAGE.disable_tls=	pre-configure
 SUBST_FILES.disable_tls=	configure

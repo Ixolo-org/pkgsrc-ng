@@ -1,9 +1,8 @@
-$NetBSD: distinfo,v 1.11 2015/11/03 01:12:29 agc Exp $
+$NetBSD: distinfo,v 1.19.24.1 2026/11/15 14:44:37 bsiegert Exp $
 
-SHA1 (exaile_0.2.14.tar.gz) = 3442867ae6f5116f87eb2488da73cf6d23442f52
-RMD160 (exaile_0.2.14.tar.gz) = 04919b4109a50e3e93d14492f3810694e6a07c4d
-SHA512 (exaile_0.2.14.tar.gz) = 479e5d8ad5d276a38f5059050465a33c1f093edfdb554e58c0850c28cf708b8e042cac6d77026c3cf4f9196518a6e7906d2211936830e24a94992c593e137e8c
-Size (exaile_0.2.14.tar.gz) = 1527168 bytes
-SHA1 (patch-aa) = 168a55605cbd98baf8294d2e9661f4d24be31349
-SHA1 (patch-ab) = 46d55fb1e5175aafc9d414bf17b045f1eaf3b3bb
-SHA1 (patch-ac) = e771f8617eef89300594bce09826de27393dbb46
+BLAKE2s (exaile-4.1.3.tar.gz) = e8e61f030f1c5fdf66fc84313ebd8eff5d078f4843a8e26de903ecb4efcf5a34
+SHA512 (exaile-4.1.3.tar.gz) = f01dba6e66cfa71ba79746af9dea9294c85994ff38f4be56a9d074f62f1a656d71aebc344a4a00ecb926c94ca0aeabdde44a142a210842b86dd15f7f0d3ca823
+Size (exaile-4.1.3.tar.gz) = 3919798 bytes
+SHA1 (patch-exaile) = 738848e3f57ff4cf202478be6d1fe30bc3a93533
+SHA1 (patch-xl_main.py) = 545761868c65b42209051ef4e886da3b93102939
+SHA1 (patch-xl_plugins.py) = a80d4803206951ec5a12e7aed29cc29e040927f3

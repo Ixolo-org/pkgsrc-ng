@@ -1,0 +1,21 @@
+@comment $NetBSD: PLIST,v 1.4 2025/07/08 21:17:45 schmonz Exp $
+bin/shibari-server-tcp
+bin/shibari-server-udp
+include/shibari/common.h
+include/shibari/config.h
+include/shibari/constants.h
+include/shibari/dcache.h
+include/shibari/log.h
+include/shibari/packet.h
+include/shibari/server.h
+include/shibari/shibari.h
+include/shibari/tdb.h
+include/shibari/util.h
+lib/libdcache.la
+lib/libshibari-common.la
+lib/libshibari-server.la
+lib/pkgconfig/libdcache.pc
+lib/pkgconfig/libshibari-common.pc
+lib/pkgconfig/libshibari-server.pc
+man/man8/shibari-server-tcp.8
+man/man8/shibari-server-udp.8

@@ -1,16 +1,23 @@
-# $NetBSD: Makefile,v 1.28 2016/06/30 17:45:04 wiz Exp $
+# $NetBSD: Makefile,v 1.45 2025/09/21 15:45:29 wiz Exp $
 
-DISTNAME=	dnspython-1.14.0
+DISTNAME=	dnspython-2.8.0
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME:S/python-/-/}
 CATEGORIES=	net python
-MASTER_SITES=	http://www.dnspython.org/kits/${PKGVERSION}/
+MASTER_SITES=	${MASTER_SITE_PYPI:=d/dnspython/}
 
 MAINTAINER=	gson@NetBSD.org
-HOMEPAGE=	http://www.dnspython.org/
+HOMEPAGE=	https://www.dnspython.org/
 COMMENT=	Python DNS toolkit
-LICENSE=	modified-bsd
+LICENSE=	isc
 
-USE_LANGUAGES=		# none
+TOOL_DEPENDS+=	${PYPKGPREFIX}-hatchling>=1.21.0:../../devel/py-hatchling
+DEPENDS+=	${PYPKGPREFIX}-idna>=2.1:../../www/py-idna
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-cov>=4.0.0:../../devel/py-test-cov
 
-.include "../../lang/python/egg.mk"
+USE_LANGUAGES=	# none
+
+# as of 2.8.0
+# 15 failed, 1249 passed, 118 skipped
+
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

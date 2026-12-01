@@ -1,20 +1,20 @@
-# $NetBSD: Makefile,v 1.38 2012/11/18 01:51:04 joerg Exp $
+# $NetBSD: Makefile,v 1.42 2025/01/27 18:59:09 rillig Exp $
 
 DISTNAME=		xview3.2p1-X11R6
 PKGNAME=		xview-clients-3.2.1
-PKGREVISION=		4
+PKGREVISION=		5
 CATEGORIES=		x11
 MASTER_SITES=		${MASTER_SITE_LOCAL}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
 COMMENT=		OpenLook applications and man pages
+LICENSE=		sun-openlook-license
 
 MAKE_JOBS_SAFE=		no
 
-NOT_FOR_PLATFORM=	*-*-alpha	# it builds but everything segfaults...
-
-LICENSE=		sun-openlook-license
 NO_SRC_ON_FTP=		Already in MASTER_SITE_LOCAL
+
+BROKEN_ON_PLATFORM=	${LP64PLATFORMS}  # It builds but everything segfaults.
 
 EXTRACT_ELEMENTS=	${DISTNAME}/clients ${DISTNAME}/images
 
@@ -25,8 +25,8 @@ SUBST_CLASSES+=		xvc
 SUBST_STAGE.xvc=	pre-configure
 SUBST_MESSAGE.xvc=	Fixing hard-coded paths.
 SUBST_FILES.xvc=	olwm/openwin-menu-programs
-SUBST_SED.xvc=		-e "s,@PREFIX@,${PREFIX},g"
-SUBST_SED.xvc+=		-e "s,@X11BASE@,${X11BASE},g"
+SUBST_VARS.xvc=		PREFIX
+SUBST_VARS.xvc+=	X11BASE
 
 .include "../../mk/compiler.mk"
 .if !empty(PKGSRC_COMPILER:Mclang)

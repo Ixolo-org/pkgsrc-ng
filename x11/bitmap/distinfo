@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/11/04 03:28:26 agc Exp $
+$NetBSD: distinfo,v 1.12 2026/01/25 07:44:33 wiz Exp $
 
-SHA1 (bitmap-1.0.8.tar.bz2) = 84fc49daa5411677d05a134ee2f7e76301fa89d8
-RMD160 (bitmap-1.0.8.tar.bz2) = 09323d68cca6899c59a75d5003abf4ccac5fa23c
-SHA512 (bitmap-1.0.8.tar.bz2) = caa9f112254d59b3d0ad2d455dd8a896923250984f82135b8b7bf79a8645aff2e1a1c4cae6c8b1ba0cb2fcd89c4a6724091cb8c50b22d6524a53cca64585e303
-Size (bitmap-1.0.8.tar.bz2) = 177558 bytes
+BLAKE2s (bitmap-1.1.2.tar.xz) = 76b29055dc57610b926287cb16a5ede823397d25e54f42c2a73e87862c00fbac
+SHA512 (bitmap-1.1.2.tar.xz) = 571e2143f7bcc373f570bc1fad2b172de1792c301457ad3ca803d8a71df4163467579331ec1052be58e150dc45780ac7fe54611817b163ce4b3667ff2e2a281b
+Size (bitmap-1.1.2.tar.xz) = 176040 bytes

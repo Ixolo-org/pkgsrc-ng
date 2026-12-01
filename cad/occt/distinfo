@@ -1,0 +1,20 @@
+$NetBSD: distinfo,v 1.7 2025/08/15 10:25:07 gdt Exp $
+
+BLAKE2s (opencascade-7.8.0.tgz) = 4ce03bb4bdb8781c85ea17e727f83b323eaf4bb33f9a646bdacb337d034dfbd9
+SHA512 (opencascade-7.8.0.tgz) = bf119c2963a69dfad58ddef064e3f2df15f6e8fa660db56b4c94a7d69f83eb238ed3ff06b9431b1e758829cd0e3ae6d4757fb68368b8531099499f6dd6c0cb17
+Size (opencascade-7.8.0.tgz) = 48431454 bytes
+SHA1 (patch-CMakeLists.txt) = 50942ab046a3aca71cb2cc2ac8a35db20eed08f6
+SHA1 (patch-adm_cmake_occt__macros.cmake) = 9f17527238443cc770d2def9ad8211f410fae7f4
+SHA1 (patch-adm_cmake_occt_csf.cmake) = df33048718a1ff1f490d1a566dc99573713d3677
+SHA1 (patch-src_MeshVS_MeshVS__MeshPrsBuilder.cxx) = ba177be057941b7077a4525348d0563cb1378213
+SHA1 (patch-src_OSD_OSD__MemInfo.cxx) = 6cd4e1095abcadeb3c2df27b2669853764aa5a32
+SHA1 (patch-src_OSD_OSD__Path.cxx) = 14763ec177b7f571350be6ef7bc36e301d57cd1e
+SHA1 (patch-src_OSD_OSD__signal.cxx) = 5a6a6d914340368d089a7bcaadf1aacfeef9bed8
+SHA1 (patch-src_OpenGl_OpenGl__ShaderObject.cxx) = 804cbd76d7377ca003442374b5fcfad951984f37
+SHA1 (patch-src_OpenGl_OpenGl__ShaderProgram.cxx) = a6b7d8e8f15f2c72134fd99f7015e7458d6086d8
+SHA1 (patch-src_Standard_Standard__CString.cxx) = d6140961892983cd2df14b881260dc0591c55b9d
+SHA1 (patch-src_Standard_Standard__Failure.cxx) = a10c3dcb43837fbb82f16fce8232ebdf5ba9d8f1
+SHA1 (patch-src_Standard_Standard__PrimitiveTypes.hxx) = 868c062a76fd1f77b272ac734f3b0c06eea0be51
+SHA1 (patch-src_Standard_Standard__StackTrace.cxx) = 166ab4d7b79a4fc7361c01196e6aca702f6e15f2
+SHA1 (patch-src_StdPrs_StdPrs__BRepFont.cxx) = 500ce77e5bc9a8577358a17ab14f37c2b8c445db
+SHA1 (patch-src_ViewerTest_ViewerTest__CmdParser.cxx) = d92c768377484a64731940cee387d9054114adab

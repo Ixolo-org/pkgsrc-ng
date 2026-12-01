@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.11 2016/06/08 19:25:19 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.24 2026/07/16 19:06:23 wiz Exp $
 
-DISTNAME=		WordPress-XMLRPC-1.23
+DISTNAME=		WordPress-XMLRPC-2.13
 PKGNAME=		p5-${DISTNAME}
-PKGREVISION=		6
+PKGREVISION=		3
 CATEGORIES=		www net
 MASTER_SITES=		${MASTER_SITE_PERL_CPAN:=WordPress/}
 
 MAINTAINER=		imil@gcu.info
-HOMEPAGE=		http://search.cpan.org/dist/WordPress-XMLRPC/
+HOMEPAGE=		https://metacpan.org/release/WordPress-XMLRPC
 COMMENT=		Perl 5 API to WordPress XML-RPC services
 LICENSE=		${PERL5_LICENSE}
 

@@ -1,17 +1,16 @@
-# $NetBSD: Makefile,v 1.1 2016/02/25 01:09:37 wen Exp $
-
-CATEGORIES=	math
-MASTER_SITES=	${MASTER_SITE_R_CRAN:=contrib/}
-
-MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	${R_HOMEPAGE_BASE}/FNN/
-COMMENT=	Fast Nearest Neighbor Search Algorithms and Applications
-LICENSE=	gnu-gpl-v2
+# $NetBSD: Makefile,v 1.9 2024/10/26 06:23:38 mef Exp $
 
 R_PKGNAME=	FNN
-R_PKGVER=	1.1
+R_PKGVER=	1.1.4.1
 
-USE_LANGUAGES+=	c++
+MAINTAINER=	pkgsrc-users@NetBSD.org
+COMMENT=	Fast nearest neighbor search algorithms and applications
+LICENSE=	gnu-gpl-v2 OR gnu-gpl-v3
+
+# Packages suggested but not available: 'chemometrics'
+TEST_DEPENDS+=	R-mvtnorm-[0-9]*:../../math/R-mvtnorm
+
+USE_LANGUAGES+=	c c++
 
 .include "../../math/R/Makefile.extension"
 .include "../../mk/bsd.pkg.mk"

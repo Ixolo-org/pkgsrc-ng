@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2026/01/25 16:05:43 vins Exp $
+
+BLAKE2s (libgrapheme-3.0.0.tar.gz) = b82130e7d4195e0c27e2c2cb7b5ae02a75c0d9dcfa16c546327d7948226e2ba9
+SHA512 (libgrapheme-3.0.0.tar.gz) = 92cb1ad5f86392bd7af24bcc75b7e8fec2a4ab1726879b6c4209b49703cd7c7fb64cfab78cb304a9ddf3538e5e03a7718060de457fecfa6236feebfaff5b73d6
+Size (libgrapheme-3.0.0.tar.gz) = 2815602 bytes

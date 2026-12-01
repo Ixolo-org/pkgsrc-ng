@@ -1,34 +1,26 @@
-# $NetBSD: Makefile,v 1.18 2016/08/07 09:09:40 markd Exp $
+# $NetBSD: Makefile,v 1.36 2026/03/30 10:45:36 markd Exp $
 
 DISTNAME=	oberdiek
-PKGNAME=	tex-${DISTNAME}-2016.41346
-TEXLIVE_REV=	41346
+PKGNAME=	tex-${DISTNAME}-2025
+TEXLIVE_REV=	78315
 
 MAINTAINER=	minskim@NetBSD.org
+HOMEPAGE=	https://ctan.org/pkg/oberdiek
 COMMENT=	Bundle of packages submitted by Heiko Oberdiek
 LICENSE=	lppl-1.3c
 
-CONFLICTS+=	teTeX-texmf<=3.0nb13
-CONFLICTS+=	texlive-pdftools<2011
 DEPENDS+=	tex-amsmath-[0-9]*:../../print/tex-amsmath
-DEPENDS+=	tex-latex-bin-[0-9]*:../../print/tex-latex-bin
+DEPENDS+=	tex-auxhook-[0-9]*:../../print/tex-auxhook
 DEPENDS+=	tex-etex-pkg-[0-9]*:../../print/tex-etex-pkg
 DEPENDS+=	tex-graphics-[0-9]*:../../print/tex-graphics
-DEPENDS+=	tex-ifluatex-[0-9]*:../../print/tex-ifluatex
-DEPENDS+=	tex-ifxetex-[0-9]*:../../print/tex-ifxetex
+DEPENDS+=	tex-grfext-[0-9]*:../../print/tex-grfext
+DEPENDS+=	tex-grffile-[0-9]*:../../print/tex-grffile
+DEPENDS+=	tex-iftex-[0-9]*:../../print/tex-iftex
+DEPENDS+=	tex-infwarerr-[0-9]*:../../print/tex-infwarerr
+DEPENDS+=	tex-kvoptions-[0-9]*:../../print/tex-kvoptions
 DEPENDS+=	tex-latex-[0-9]*:../../print/tex-latex
+DEPENDS+=	tex-pdftexcmds-[0-9]*:../../print/tex-pdftexcmds
 DEPENDS+=	tex-tools-[0-9]*:../../print/tex-tools
 
-USE_TOOLS+=	perl:run
-
-REPLACE_PERL=	bin/pdfatfi
-
-INSTALLATION_DIRS+=	bin
-
 .include "../../print/texlive/package.mk"
-
-post-extract:
-	${MKDIR} ${WRKSRC}/bin
-	${MV} ${WRKSRC}/scripts/oberdiek/pdfatfi.pl ${WRKSRC}/bin/pdfatfi
-
 .include "../../mk/bsd.pkg.mk"

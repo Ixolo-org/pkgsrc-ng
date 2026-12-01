@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.23 2016/07/09 06:39:02 wiz Exp $
+# $NetBSD: Makefile,v 1.32 2025/11/17 11:01:27 wiz Exp $
 
 DISTNAME=	sarah-0.9.1b
-PKGREVISION=	5
+PKGREVISION=	10
 CATEGORIES=	sysutils
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=sarah/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://sarah.sourceforge.net/
+HOMEPAGE=	https://sarah.sourceforge.net/
 COMMENT=	Syslog automated Rotation and Archive Handler
 
 USE_TOOLS+=	perl:run
@@ -15,7 +15,7 @@ NO_BUILD=	YES
 
 INSTALLATION_DIRS=	bin ${PKGMANDIR}/man1 share/doc/sarah \
 			share/examples/sarah
-CONF_FILES+=	${PREFIX}/share/examples/sarah/sarah.conf.sample \
+CONF_FILES+=		${PREFIX}/share/examples/sarah/sarah.conf.sample \
 			${PKG_SYSCONFDIR}/sarah.conf
 
 post-patch:

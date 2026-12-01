@@ -1,12 +1,14 @@
-# $NetBSD: Makefile,v 1.1 2016/08/01 16:45:13 minskim Exp $
+# $NetBSD: Makefile,v 1.10 2026/01/17 15:50:53 taca Exp $
 
-DISTNAME=	contracts-0.14.0
+DISTNAME=	contracts-0.17.3
 CATEGORIES=	devel
 
 MAINTAINER=	minskim@NetBSD.org
-HOMEPAGE=	http://github.com/egonSchiele/contracts.ruby
+HOMEPAGE=	https://github.com/egonSchiele/contracts.ruby
 COMMENT=	Contracts for Ruby
 LICENSE=	2-clause-bsd
+
+USE_LANGUAGES=	# none
 
 .include "../../lang/ruby/gem.mk"
 .include "../../mk/bsd.pkg.mk"

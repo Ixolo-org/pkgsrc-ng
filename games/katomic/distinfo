@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/11/03 20:56:54 agc Exp $
+$NetBSD: distinfo,v 1.18 2026/09/06 11:02:46 markd Exp $
 
-SHA1 (katomic-4.14.3.tar.xz) = 4d0d67ddc428ad391d94f497c1325fc8edc23a3e
-RMD160 (katomic-4.14.3.tar.xz) = 8812eab625a1124b3d0fbae12df000ae3bb5a13d
-SHA512 (katomic-4.14.3.tar.xz) = aa94f3fbacd046fab4f7ae33a569ef1a24378125d911688d409934ec544a7afdec52cbacd6045847bb200677d9804ff60b63e100b6e5fb5872c54f20ee6b652c
-Size (katomic-4.14.3.tar.xz) = 658260 bytes
+BLAKE2s (katomic-26.08.0.tar.xz) = db084982968e86e7f3b42605d808c04572abd4702f567207577b3f70f11a1b0c
+SHA512 (katomic-26.08.0.tar.xz) = 1031ef5cbb2d8077c62798fb4230c7d29cc8c8ff580159e9cb7d6c187e99391584cf6c895648722f2f5d069674b8ea3cd3556018a8e1df50937c9fc3d34b2a08
+Size (katomic-26.08.0.tar.xz) = 1450484 bytes

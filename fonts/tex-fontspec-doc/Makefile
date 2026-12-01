@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.9 2016/06/16 03:57:29 markd Exp $
+# $NetBSD: Makefile,v 1.24 2026/03/26 09:09:26 markd Exp $
 
 DISTNAME=	fontspec.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-2.5a
-TEXLIVE_REV=	41262
+PKGNAME=	tex-${DISTNAME:S/./-/}-2.9g
+TEXLIVE_REV=	77682
 
 MAINTAINER=	minskim@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/fontspec
+HOMEPAGE=	https://ctan.org/pkg/fontspec
 COMMENT=	Documentation for tex-fontspec
 LICENSE=	lppl-1.3c
 

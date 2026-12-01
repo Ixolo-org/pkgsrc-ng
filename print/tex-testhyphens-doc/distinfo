@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2025/05/10 23:40:30 markd Exp $
+
+BLAKE2s (testhyphens.doc.r73486.tar.xz) = 0296aee52b529df69a1cbcac6ad69e65517c2544aa6798b6ec2e087f9275176a
+SHA512 (testhyphens.doc.r73486.tar.xz) = 64c335ed88b0a781e52f2a4dff2389ae802e12f08680d7402d57a8c8b3afafba0532d6a26aaa108ec4cb1fa751670434505f277ed13dae46fe1a48e204c469ed
+Size (testhyphens.doc.r73486.tar.xz) = 76476 bytes

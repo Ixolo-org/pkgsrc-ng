@@ -1,0 +1,7 @@
+@comment $NetBSD: PLIST,v 1.4 2024/04/03 03:29:53 schmonz Exp $
+bin/mise
+lib/mise/.disable-self-update
+man/man1/mise.1
+share/bash-completion/completions/mise
+share/fish/vendor_completions.d/mise.fish
+share/zsh/site-functions/_mise

@@ -1,19 +1,17 @@
-# $NetBSD: Makefile,v 1.24 2016/03/05 11:28:10 jperkin Exp $
+# $NetBSD: Makefile,v 1.30 2024/03/17 17:51:22 nia Exp $
 #
 
-DISTNAME=	xaric-0.13.6
-PKGREVISION=	2
+DISTNAME=	xaric-0.13.9
 CATEGORIES=	chat
-MASTER_SITES=	http://xaric.org/software/xaric/releases/
+MASTER_SITES=	https://xaric.org/software/xaric/releases/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://xaric.org/
+HOMEPAGE=	https://xaric.org/
 COMMENT=	IRC client similar to BitchX and ircII
+LICENSE=	gnu-gpl-v2
 
 GNU_CONFIGURE=	yes
-USE_TOOLS+=	gmake
-
-CONFIGURE_ARGS+=	--enable-optimize
+USE_TOOLS+=	pkg-config
 
 .include "../../security/openssl/buildlink3.mk"
 .include "../../mk/pthread.buildlink3.mk"

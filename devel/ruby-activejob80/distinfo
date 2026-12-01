@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2026/07/30 15:23:10 taca Exp $
+
+BLAKE2s (activejob-8.0.5.1.gem) = b0a3d32bc7ca92036d53b5a0f74fadcbffa16865ce6f6a8bf3f61a7a849deba9
+SHA512 (activejob-8.0.5.1.gem) = 3ff01cc5289e2d2f5528de9b420d012b236d8827af5af1b98938ce60af7cb5d51d79cf56ddfc9a260df5a8056af0c6d86c0a1a543746b0ca948f98f4229f1571
+Size (activejob-8.0.5.1.gem) = 35840 bytes

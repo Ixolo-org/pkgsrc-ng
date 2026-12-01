@@ -1,0 +1,7 @@
+@comment $NetBSD: PLIST,v 1.2 2024/09/13 17:23:56 schmonz Exp $
+bin/nq
+bin/nqtail
+bin/nqterm
+man/man1/nq.1
+man/man1/nqtail.1
+man/man1/nqterm.1

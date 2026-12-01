@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2023/01/26 17:21:05 pho Exp $
+
+BLAKE2s (mutable-containers-0.3.4.1.tar.gz) = c6cabd1c77dfe36de25559c8cb5e95a11d842c7ed1db076aba3500f813fa00e6
+SHA512 (mutable-containers-0.3.4.1.tar.gz) = 24c4dfbb95bfbe6c1c0972f092a0402d21725b88dd5d0136e3397d801d18f753449757649f008e3befd509faba58b5bb5c703337adbde7a83431386f9b291255
+Size (mutable-containers-0.3.4.1.tar.gz) = 12227 bytes

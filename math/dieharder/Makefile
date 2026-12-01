@@ -1,7 +1,7 @@
-# $NetBSD: Makefile,v 1.5 2015/10/26 05:52:06 agc Exp $
-#
+# $NetBSD: Makefile,v 1.7 2021/06/01 09:12:26 wiz Exp $
 
 DISTNAME=	dieharder-3.31.1
+PKGREVISION=	1
 CATEGORIES=	math
 MASTER_SITES=	http://www.phy.duke.edu/~rgb/General/dieharder/
 EXTRACT_SUFX=	.tgz
@@ -14,6 +14,7 @@ LICENSE=	gnu-gpl-v2
 MAKE_JOBS_SAFE=		no
 
 AUTOMAKE_REQD=	1.9.6
+USE_LANGUAGES=	c99
 USE_TOOLS+=	automake gmake
 USE_LIBTOOL=	yes
 GNU_CONFIGURE=	yes

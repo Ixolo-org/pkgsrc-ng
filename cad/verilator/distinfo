@@ -1,0 +1,8 @@
+$NetBSD: distinfo,v 1.8 2025/12/24 16:52:27 ryoon Exp $
+
+BLAKE2s (verilator-5.042.tar.gz) = 3fd37e15a5fb9cf143fca6884532e0a9f78801fbd1e7125846f77bfb171dd876
+SHA512 (verilator-5.042.tar.gz) = c9de0166211a6a4952d1dd9dbf3e32678e7ac7fd7373722edf106074e587873faacab4ecbaff56a72c38efb30388d723183f30ed4b586ab678b30d585f8736ae
+Size (verilator-5.042.tar.gz) = 4670033 bytes
+SHA1 (patch-Makefile.in) = 98a0a2324c720ecc00d0819420168a7836e838f3
+SHA1 (patch-configure.ac) = 4b7985a82439b627d7ae6db1e3d649d5e13a5dfe
+SHA1 (patch-src_V3Options.cpp) = 0612caf67e588000eeaa9ed84ebbfbb3cc052145

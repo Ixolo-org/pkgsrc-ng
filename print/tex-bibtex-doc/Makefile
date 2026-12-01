@@ -1,16 +1,13 @@
-# $NetBSD: Makefile,v 1.8 2015/05/05 16:41:25 wiz Exp $
+# $NetBSD: Makefile,v 1.12 2026/04/03 05:43:13 markd Exp $
 
 DISTNAME=	bibtex.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-0.99d
-PKGREVISION=	1
-TEXLIVE_REV=	33736
+PKGNAME=	tex-${DISTNAME:S/./-/}-0.99e
+TEXLIVE_REV=	77830
 
 MAINTAINER=	minskim@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/bibtex
+HOMEPAGE=	https://ctan.org/pkg/bibtex
 COMMENT=	Documentation for tex-bibtex
 #LICENSE=	knuth
-
-CONFLICTS+=	teTeX-texmf<=3.0nb15
 
 TEXLIVE_IGNORE_PATTERNS=	texmf-dist/doc/man
 

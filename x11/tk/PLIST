@@ -1,11 +1,16 @@
-@comment $NetBSD: PLIST,v 1.16 2016/09/03 11:58:02 adam Exp $
+@comment $NetBSD: PLIST,v 1.21 2025/01/25 21:32:11 adam Exp $
 bin/wish
 bin/wish${BASEVER}
+${PLIST.aqua}include/X11/DECkeysym.h
+${PLIST.aqua}include/X11/HPkeysym.h
+${PLIST.aqua}include/X11/Sunkeysym.h
 ${PLIST.aqua}include/X11/X.h
+${PLIST.aqua}include/X11/XF86keysym.h
 ${PLIST.aqua}include/X11/Xatom.h
 ${PLIST.aqua}include/X11/Xfuncproto.h
 ${PLIST.aqua}include/X11/Xlib.h
 ${PLIST.aqua}include/X11/Xutil.h
+${PLIST.aqua}include/X11/ap_keysym.h
 ${PLIST.aqua}include/X11/cursorfont.h
 ${PLIST.aqua}include/X11/keysym.h
 ${PLIST.aqua}include/X11/keysymdef.h
@@ -15,10 +20,12 @@ include/tk/generic/default.h
 include/tk/generic/ks_names.h
 include/tk/generic/tk.h
 include/tk/generic/tk3d.h
+include/tk/generic/tkArray.h
 include/tk/generic/tkBusy.h
 include/tk/generic/tkButton.h
 include/tk/generic/tkCanvas.h
 include/tk/generic/tkColor.h
+include/tk/generic/tkDList.h
 include/tk/generic/tkDecls.h
 include/tk/generic/tkEntry.h
 include/tk/generic/tkFileFilter.h
@@ -40,6 +47,7 @@ include/tk/generic/tkUndo.h
 include/tk/unix/tkUnixDefault.h
 include/tk/unix/tkUnixInt.h
 include/tk/unix/tkUnixPort.h
+include/tk/unix/tkUuid.h
 include/tkDecls.h
 include/tkInt.h
 include/tkIntDecls.h
@@ -90,6 +98,7 @@ lib/tk${BASEVER}/demos/icon.tcl
 lib/tk${BASEVER}/demos/image1.tcl
 lib/tk${BASEVER}/demos/image2.tcl
 lib/tk${BASEVER}/demos/images/earth.gif
+lib/tk${BASEVER}/demos/images/earthmenu.png
 lib/tk${BASEVER}/demos/images/earthris.gif
 lib/tk${BASEVER}/demos/images/flagdown.xbm
 lib/tk${BASEVER}/demos/images/flagup.xbm
@@ -138,6 +147,7 @@ lib/tk${BASEVER}/demos/ttknote.tcl
 lib/tk${BASEVER}/demos/ttkpane.tcl
 lib/tk${BASEVER}/demos/ttkprogress.tcl
 lib/tk${BASEVER}/demos/ttkscale.tcl
+lib/tk${BASEVER}/demos/ttkspin.tcl
 lib/tk${BASEVER}/demos/twind.tcl
 lib/tk${BASEVER}/demos/unicodeout.tcl
 lib/tk${BASEVER}/demos/vscale.tcl
@@ -174,6 +184,7 @@ lib/tk${BASEVER}/msgs/en.msg
 lib/tk${BASEVER}/msgs/en_gb.msg
 lib/tk${BASEVER}/msgs/eo.msg
 lib/tk${BASEVER}/msgs/es.msg
+lib/tk${BASEVER}/msgs/fi.msg
 lib/tk${BASEVER}/msgs/fr.msg
 lib/tk${BASEVER}/msgs/hu.msg
 lib/tk${BASEVER}/msgs/it.msg
@@ -182,6 +193,7 @@ lib/tk${BASEVER}/msgs/pl.msg
 lib/tk${BASEVER}/msgs/pt.msg
 lib/tk${BASEVER}/msgs/ru.msg
 lib/tk${BASEVER}/msgs/sv.msg
+lib/tk${BASEVER}/msgs/zh_cn.msg
 lib/tk${BASEVER}/obsolete.tcl
 lib/tk${BASEVER}/optMenu.tcl
 lib/tk${BASEVER}/palette.tcl
@@ -225,6 +237,9 @@ lib/tk${BASEVER}/unsupported.tcl
 lib/tk${BASEVER}/xmfbox.tcl
 lib/tkConfig.sh
 man/man1/wish.1
+man/man3/FindPhoto.3
+man/man3/FontId.3
+man/man3/MeasureChar.3
 man/man3/Tk_3DBorderColor.3
 man/man3/Tk_3DBorderGC.3
 man/man3/Tk_3DHorizontalBevel.3
@@ -352,6 +367,7 @@ man/man3/Tk_GetHINSTANCE.3
 man/man3/Tk_GetHWND.3
 man/man3/Tk_GetImage.3
 man/man3/Tk_GetImageMasterData.3
+man/man3/Tk_GetImageModelData.3
 man/man3/Tk_GetItemTypes.3
 man/man3/Tk_GetJoinStyle.3
 man/man3/Tk_GetJustify.3

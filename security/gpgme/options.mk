@@ -1,24 +1,19 @@
-# $NetBSD: options.mk,v 1.4 2015/11/25 12:58:02 jperkin Exp $
+# $NetBSD: options.mk,v 1.14 2026/01/29 10:03:12 wiz Exp $
 
 PKG_OPTIONS_VAR=		PKG_OPTIONS.gpgme
 PKG_OPTIONS_REQUIRED_GROUPS=	gnupg
-PKG_OPTIONS_GROUP.gnupg=	gnupg1 gnupg2 gnupg21
+PKG_OPTIONS_GROUP.gnupg=	gnupg1 gnupg2
 PKG_SUGGESTED_OPTIONS=		gnupg2
 
 .include "../../mk/bsd.options.mk"
 
-.if !empty(PKG_OPTIONS:Mgnupg21)
-DEPENDS+=		gnupg21>=2.1:../../security/gnupg21
-CONFIGURE_ARGS+=	--with-gpgsm=${LOCALBASE}/bin/gpgsm
-CONFIGURE_ARGS+=	--with-gpg=${LOCALBASE}/bin/gpg2
+.if !empty(PKG_OPTIONS:Mgnupg2)
+DEPENDS+=		gnupg2>=2.4.9nb2:../../security/gnupg2
 REPLACE_SH+=		tests/gpg/pinentry
-.elif !empty(PKG_OPTIONS:Mgnupg2)
-DEPENDS+=		gnupg2>=2.0<2.1:../../security/gnupg2
-CONFIGURE_ARGS+=	--with-gpgsm=${LOCALBASE}/bin/gpgsm
-CONFIGURE_ARGS+=	--with-gpg=${LOCALBASE}/bin/gpg2
-REPLACE_SH+=		tests/gpg/pinentry
+GPG_DEFAULT=		${PREFIX}/bin/gpg
+MAKE_FLAGS+=		GPG=${GPG_DEFAULT}
 .else
-DEPENDS+=		gnupg>=1.4.2:../../security/gnupg
-CONFIGURE_ARGS+=	--without-gpgconf
-CONFIGURE_ARGS+=	--without-gpgsm
+DEPENDS+=		gnupg>=1.4.23nb28:../../security/gnupg
+GPG_DEFAULT=		${PREFIX}/bin/gpg1
+CONFIGURE_ARGS+=	--disable-gpgsm-test	# XXX: needs gpgsm
 .endif

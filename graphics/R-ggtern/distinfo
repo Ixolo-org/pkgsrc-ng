@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2024/06/08 20:15:29 mef Exp $
+
+BLAKE2s (R/ggtern_3.5.0.tar.gz) = 022013d85604978066fc78bb4100e0b51304d6ca2f379902f8e49fc86fffd488
+SHA512 (R/ggtern_3.5.0.tar.gz) = 8b57146efa134ba4288905ebe1dc2415843eeecc5d55422d5bce347e6c9d8455ca930710561f41eb5df84f1a28ddc0000626d549353c276bd71d4c3fa68c2ddf
+Size (R/ggtern_3.5.0.tar.gz) = 566774 bytes

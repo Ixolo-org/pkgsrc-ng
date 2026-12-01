@@ -1,16 +1,19 @@
-# $NetBSD: Makefile,v 1.9 2014/01/01 11:52:15 wiz Exp $
+# $NetBSD: Makefile,v 1.15 2026/09/02 19:02:01 wiz Exp $
 #
 
 DISTNAME=	cryptofs-0.6.0
 PKGNAME=	fuse-${DISTNAME}
-PKGREVISION=	5
+PKGREVISION=	9
 CATEGORIES=	filesystems
-MASTER_SITES=	http://reboot.animeirc.de/cryptofs/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=reboot/}
+GITHUB_PROJECT=	cryptofs
+GITHUB_RELEASE=	v${PKGVERSION_NOREV}
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://reboot.animeirc.de/cryptofs/
+HOMEPAGE=	https://reboot.github.io/cryptofs/
 COMMENT=	FUSE encrypted filesystem
+LICENSE=	gnu-gpl-v2
 
 GNU_CONFIGURE=	yes
 USE_TOOLS+=	gmake pkg-config

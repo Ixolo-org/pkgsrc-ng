@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.31 2015/04/25 14:23:46 tnn Exp $
+# $NetBSD: Makefile,v 1.65 2026/09/02 19:04:01 wiz Exp $
 #
 
 DISTNAME=	nfdump-1.6.12
-PKGREVISION=	1
+PKGREVISION=	32
 CATEGORIES=	net
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=nfdump/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://nfdump.sourceforge.net/
+HOMEPAGE=	https://nfdump.sourceforge.net/
 COMMENT=	Tools to collect and process netflow data
 LICENSE=	modified-bsd
 

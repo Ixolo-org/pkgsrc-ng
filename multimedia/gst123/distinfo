@@ -1,6 +1,6 @@
-$NetBSD: distinfo,v 1.8 2015/11/03 23:54:26 agc Exp $
+$NetBSD: distinfo,v 1.13 2026/01/06 21:42:55 wiz Exp $
 
-SHA1 (gst123-0.3.3.tar.bz2) = a5e3804e51a6930bab1e7b5aa85f7340920c7441
-RMD160 (gst123-0.3.3.tar.bz2) = 941bef7f52ca7ef534b9716df258e1005a135f9f
-SHA512 (gst123-0.3.3.tar.bz2) = 8c6b23ee66ef983874268a41c00aa431df5daeb9daf995663c9b9ab72b7df16a0e55c949b5602b50de324b58cd75b7bb734cdbeae0ad56d2059d9d1100630c47
-Size (gst123-0.3.3.tar.bz2) = 113344 bytes
+BLAKE2s (gst123-0.3.5.tar.bz2) = 2986db2cef672dbc0aebd2cd990ed78464828f3d4b15a3ed50bea9576afafd93
+SHA512 (gst123-0.3.5.tar.bz2) = a967e4ba00b9ef744aa7a80e24fb7aa452c29b0b024a3bb446570ae9254ea295563deae1a000e9d363f57ce7aa11e537b124ccc672a98bf3230d371dcfb7e4ee
+Size (gst123-0.3.5.tar.bz2) = 125468 bytes
+SHA1 (patch-src_terminal.h) = 1352da2cc6ae84ae8bc38fb394a14e8115161e2c

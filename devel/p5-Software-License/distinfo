@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.11 2016/08/10 23:58:43 wen Exp $
+$NetBSD: distinfo,v 1.19 2025/12/31 23:14:08 wen Exp $
 
-SHA1 (Software-License-0.103012.tar.gz) = 902b776a2f06bc7036b4c9b64cf6abc85cf2ae01
-RMD160 (Software-License-0.103012.tar.gz) = 56940e0f5b106786226cc2e256d5b397902d2fea
-SHA512 (Software-License-0.103012.tar.gz) = 419e9f2617cdfd1586fbfb8d900805dfa3941fdd0a5584ff3489f28511731f8c4a248ab212fd85aa4eab3db55e8f60a6ea589917d404a96b5c1b5a506fbdb4e8
-Size (Software-License-0.103012.tar.gz) = 112554 bytes
+BLAKE2s (Software-License-0.104007.tar.gz) = 59509a1604dcff296d9c2076359f5c9af790f5af8f124e5783faeae4238c5329
+SHA512 (Software-License-0.104007.tar.gz) = 12d75e9583b3013d9b4a282467f1ac80ab6b7f3251926d66591d01404489b528f22adc396dfd4528a0f0ca650f0eed6d9c959e69eace2169c6ed1cfffe5277e4
+Size (Software-License-0.104007.tar.gz) = 127297 bytes

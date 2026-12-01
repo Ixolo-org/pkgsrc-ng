@@ -1,3 +1,2 @@
-@comment $NetBSD: PLIST,v 1.1 2015/04/10 03:16:18 snj Exp $
-lib/libretro/nestopia_libretro.so
-share/libretro-nestopia/NstDatabase.xml
+@comment $NetBSD: PLIST,v 1.4 2025/05/06 12:07:29 wiz Exp $
+lib/libretro/nestopia_libretro.${SHLIB_EXT}

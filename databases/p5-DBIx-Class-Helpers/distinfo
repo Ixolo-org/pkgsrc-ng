@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.16 2016/08/24 03:09:28 wen Exp $
+$NetBSD: distinfo,v 1.24 2025/02/05 22:53:59 wen Exp $
 
-SHA1 (DBIx-Class-Helpers-2.033001.tar.gz) = 6ee56a1d1f5e2f4d06a6ddad42eea7b7e8343592
-RMD160 (DBIx-Class-Helpers-2.033001.tar.gz) = f74fbbbb614bcea4c15f3eb2b779d250e36c64ab
-SHA512 (DBIx-Class-Helpers-2.033001.tar.gz) = 8f979005e66ce86e4b6f6d0e49d5e8148db16849672ee86b37ec3d06f6e0c00e985b88ac63476cee16d99753823aed53ffc87349c7616612d992508aaf5faf64
-Size (DBIx-Class-Helpers-2.033001.tar.gz) = 81426 bytes
+BLAKE2s (DBIx-Class-Helpers-2.037000.tar.gz) = 1e0c3c427a07b8800a7121921a7938d3de0819fd0b07cb4f90d992b91ea9fa37
+SHA512 (DBIx-Class-Helpers-2.037000.tar.gz) = 6c1832ecd9b814837209ecb21c3f25814d3c598e20c6e71bf4185e450c1b5f571aa36aa9297fa70535efe135599133d75ffd9a432f99fd1eda4fb9341c5ea6d9
+Size (DBIx-Class-Helpers-2.037000.tar.gz) = 90707 bytes

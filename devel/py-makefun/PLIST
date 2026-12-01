@@ -1,0 +1,25 @@
+@comment $NetBSD: PLIST,v 1.4 2025/04/12 11:55:01 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/makefun/__init__.py
+${PYSITELIB}/makefun/__init__.pyc
+${PYSITELIB}/makefun/__init__.pyo
+${PYSITELIB}/makefun/_main_legacy_py.py
+${PYSITELIB}/makefun/_main_legacy_py.pyc
+${PYSITELIB}/makefun/_main_legacy_py.pyo
+${PYSITELIB}/makefun/_main_py35_and_higher.py
+${PYSITELIB}/makefun/_main_py35_and_higher.pyc
+${PYSITELIB}/makefun/_main_py35_and_higher.pyo
+${PYSITELIB}/makefun/_main_py36_and_higher.py
+${PYSITELIB}/makefun/_main_py36_and_higher.pyc
+${PYSITELIB}/makefun/_main_py36_and_higher.pyo
+${PYSITELIB}/makefun/_version.py
+${PYSITELIB}/makefun/_version.pyc
+${PYSITELIB}/makefun/_version.pyo
+${PYSITELIB}/makefun/main.py
+${PYSITELIB}/makefun/main.pyc
+${PYSITELIB}/makefun/main.pyo
+${PYSITELIB}/makefun/py.typed

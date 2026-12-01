@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.3 2016/06/08 19:24:08 wiz Exp $
+# $NetBSD: Makefile,v 1.14 2026/07/16 19:04:23 wiz Exp $
 
 DISTNAME=		IO-SessionData-1.03
 PKGNAME=		p5-${DISTNAME}
-PKGREVISION=		2
+PKGREVISION=		12
 CATEGORIES=		net perl5
 MASTER_SITES=		${MASTER_SITE_PERL_CPAN:=IO/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://search.cpan.org/dist/IO-SessionData/
+HOMEPAGE=		https://metacpan.org/release/IO-SessionData
 COMMENT=		Supporting module for SOAP::Lite
 LICENSE=		${PERL5_LICENSE}
 

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.23 2026/08/14 12:20:54 adam Exp $
+
+BLAKE2s (httpx_socks-0.13.1.tar.gz) = 82ae32eab656d6c876d1e3bf7194479a5122717ec0ae33db36ec982114c80c61
+SHA512 (httpx_socks-0.13.1.tar.gz) = 4737507d839ba5687e1375bdf67348a1e0eee705e43634cd5b89a73f9883b377c223596af7d529031174fc3ea6746c02e8ae25d1fe41182b0e5e45019efd9708
+Size (httpx_socks-0.13.1.tar.gz) = 120913 bytes

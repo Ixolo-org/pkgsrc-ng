@@ -1,16 +1,16 @@
-# $NetBSD: Makefile,v 1.6 2016/06/16 04:06:07 markd Exp $
+# $NetBSD: Makefile,v 1.19 2026/03/26 08:07:45 markd Exp $
 
 DISTNAME=	hyphen-latin
-PKGNAME=	tex-${DISTNAME}-3.1.2016
-TEXLIVE_REV=	41189
+PKGNAME=	tex-${DISTNAME}-3.1.2026
+TEXLIVE_REV=	78069
 
 MAINTAINER=	minskim@NetBSD.org
-COMMENT=	Hyphenation patterns for the Latin language
+HOMEPAGE=	https://ctan.org/pkg/lahyph
+COMMENT=	Liturgical Latin hyphenation patterns
 LICENSE=	lppl-1.3c
 
-CONFLICTS+=	teTeX-texmf<=3.0nb12
-DEPENDS+=	tex-hyphen-base-[0-9]*:../../print/tex-hyphen-base
 DEPENDS+=	tex-hyph-utf8-[0-9]*:../../print/tex-hyph-utf8
+DEPENDS+=	tex-hyphen-base-[0-9]*:../../print/tex-hyphen-base
 
 TEX_HYPHEN_DAT+=	latin loadhyph-la.tex
 TEX_HYPHEN_DAT+=	classiclatin loadhyph-la-x-classic.tex

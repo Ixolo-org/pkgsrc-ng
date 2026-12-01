@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.3 2025/12/15 10:04:41 adam Exp $
+
+BLAKE2s (cmarkgfm-2025.10.22.tar.gz) = 9e3a85e3a8b9df9978bdd68363c76edee24765a4d08c1f12597a40e74057d41c
+SHA512 (cmarkgfm-2025.10.22.tar.gz) = 87e97656861e63f5cc5e5b74b487cbf0daa7e4b3da00e260acdac21a70df6bf18227311b2bd99519003c6868e93bd4078ecfb18c10a5f6ba80f2a1fc72605473
+Size (cmarkgfm-2025.10.22.tar.gz) = 146727 bytes

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.12 2026/02/11 13:32:21 adam Exp $
+
+BLAKE2s (arviz-0.23.4.tar.gz) = 23a4a7fe5009ddcbfdff035705ad6e8a2299222884b16540b349de64a67a90de
+SHA512 (arviz-0.23.4.tar.gz) = 998a3d414f9d91674b41ec3c25ee1fb10bb493961365abec9ba387e56542f5cdc4c37868c77d713963fa2aaeea7aa53909bf1a87e5d6964a7227e5c16266fa82
+Size (arviz-0.23.4.tar.gz) = 1592968 bytes

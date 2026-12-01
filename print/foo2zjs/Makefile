@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.4 2015/07/28 16:42:03 rumko Exp $
-#
+# $NetBSD: Makefile,v 1.7 2026/08/04 20:29:13 wiz Exp $
 
 DISTNAME=	foo2zjs
 PKGNAME=	${DISTNAME}-20120516
 PKGREVISION=	1
 CATEGORIES=	print
-MASTER_SITES=	http://foo2zjs.rkkda.com/
+#MASTER_SITES=	http://foo2zjs.rkkda.com/
 
 MAINTAINER=	imil@NetBSD.org
-HOMEPAGE=	http://foo2zjs.rkkda.com/
+#HOMEPAGE=	http://foo2zjs.rkkda.com/
 COMMENT=	Printer driver for Zenographics ZjStream wire protocol
 LICENSE=	gnu-gpl-v2
 
@@ -25,7 +24,7 @@ SUBST_FILES.paths=	Makefile icc2ps/Makefile
 SUBST_SED.paths=	-e "s,@PREFIX@,${DESTDIR}${PREFIX},"
 SUBST_SED.paths+=	-e "s,@PKGMANDIR@,${DESTDIR}${PREFIX}/${PKGMANDIR},"
 SUBST_SED.paths+=	-e "s,@RUNPREFIX@,${PREFIX},"
-SUBST_STAGE.paths=	post-patch
+SUBST_STAGE.paths=	pre-configure
 
 do-build:
 	cd ${WRKSRC} && ${GMAKE} ${PROGS}
@@ -35,5 +34,11 @@ do-install:
 	# cheaper than upstream's "portable" Makefile
 	${INSTALL_DATA} ${WRKSRC}/PPD/*.ppd	\
 		${DESTDIR}${PREFIX}/share/foomatic/ppd/foo2zjs
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../mk/bsd.pkg.mk"

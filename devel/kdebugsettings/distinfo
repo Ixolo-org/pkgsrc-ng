@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2026/09/06 11:02:44 markd Exp $
+
+BLAKE2s (kdebugsettings-26.08.0.tar.xz) = c1e8730ebac31679debb709be56ed704f924a34da966912ce385e4bba36e971b
+SHA512 (kdebugsettings-26.08.0.tar.xz) = 5f69f68a74b8f0f7bfcce4e04e1d45eb0d27935118fea02e2a5ab2333e367c92d83afb0ff8be2e355848f01f43af289732e50a828fb86ad5683c19b356b4cd02
+Size (kdebugsettings-26.08.0.tar.xz) = 126528 bytes

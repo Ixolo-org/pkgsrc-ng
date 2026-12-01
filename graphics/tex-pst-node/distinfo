@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2016/06/16 04:00:46 markd Exp $
+$NetBSD: distinfo,v 1.12 2025/05/08 09:18:23 markd Exp $
 
-SHA1 (tex-pst-node-40743/pst-node.tar.xz) = a9c0274627449930e8d83ec88dd79a92f31a36ba
-RMD160 (tex-pst-node-40743/pst-node.tar.xz) = 78863c26847a636c47cc5c432ca60dc91185f3e7
-SHA512 (tex-pst-node-40743/pst-node.tar.xz) = d1b71a04d7919d23f27ecf7f04e1999cbc27cdd2456bedf58a1f00371195c1e760be4a9d926cdd211bdd6b20225fed17661902a0acd281ddd2db8897cb259c46
-Size (tex-pst-node-40743/pst-node.tar.xz) = 25188 bytes
+BLAKE2s (pst-node.r71773.tar.xz) = 05227fddf55c74e1b053fd4aa1ef7ecf5b48a5f816e8ebf68e982125c4361cd4
+SHA512 (pst-node.r71773.tar.xz) = a994b81b4b863bcd60df2c0a061e31a060530f55650421904406cd3717ac15d195e0003486a9d087d333c5467793b6a25dc2e23e41cd46be37cab6e79ef5a66d
+Size (pst-node.r71773.tar.xz) = 25348 bytes

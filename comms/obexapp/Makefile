@@ -1,17 +1,17 @@
-# $NetBSD: Makefile,v 1.33 2014/12/30 08:11:14 plunky Exp $
+# $NetBSD: Makefile,v 1.37 2022/12/31 21:49:33 plunky Exp $
 #
 
 DISTNAME=	obexapp-1.4.15
 PKGREVISION=	2
 CATEGORIES=	comms
-MASTER_SITES=	http://people.freebsd.org/~emax/obexapp/
+MASTER_SITES=	https://people.freebsd.org/~emax/obexapp/
 
 MAINTAINER=	plunky@NetBSD.org
-HOMEPAGE=	http://people.freebsd.org/~emax/obexapp/
+HOMEPAGE=	https://people.freebsd.org/~emax/obexapp/
 COMMENT=	Obex application to transfer objects to mobile equipment
 LICENSE=	modified-bsd
 
-ONLY_FOR_PLATFORM=	FreeBSD-*-* NetBSD-[4-9].*-*
+ONLY_FOR_PLATFORM=	FreeBSD-*-* NetBSD-[4-9].*-* NetBSD-[1-9][0-9].*-*
 
 BUILD_DEFS+=		VARBASE
 
@@ -23,7 +23,7 @@ OWN_DIRS+=		${VARBASE}/spool/obex
 RCD_SCRIPTS+=		obexapp
 
 SUBST_CLASSES+=		paths
-SUBST_FILES.paths=	Makefile obexapp.1 obexapp.h
+SUBST_FILES.paths=	Makefile
 SUBST_STAGE.paths=	post-configure
 SUBST_SED.paths+=	-e "s|/usr/local/man|${PREFIX}|"
 SUBST_SED.paths+=	-e "s|/usr/local|${PREFIX}|"
@@ -34,8 +34,7 @@ USE_BSD_MAKEFILE=	yes
 .include "../../mk/bsd.prefs.mk"
 
 # This uses the older ServiceDiscovery API
-.if (${OPSYS} == "NetBSD" && \
-    (!empty(OS_VERSION:M5.99.*) || !empty(OS_VERSION:M[6-9].*)))
+.if ${OPSYS} == "NetBSD" && ${OPSYS_VERSION} >= 059900
 MAKE_ENV+=	HAVE_LIBSDP=no
 RCD_SDPD=	bluetooth
 .endif

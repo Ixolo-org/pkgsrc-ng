@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.41 2016/02/26 11:27:14 jperkin Exp $
+# $NetBSD: Makefile,v 1.81 2026/02/07 22:43:51 wiz Exp $
 
-DISTNAME=		libX11-1.6.3
+DISTNAME=		libX11-1.8.13
 CATEGORIES=		x11 devel
 MASTER_SITES=		${MASTER_SITE_XORG:=lib/}
-EXTRACT_SUFX=		.tar.bz2
+EXTRACT_SUFX=		.tar.xz
 
-MAINTAINER=		joerg@NetBSD.org
-HOMEPAGE=		http://xorg.freedesktop.org/
+MAINTAINER=		pkgsrc-users@NetBSD.org
+HOMEPAGE=		https://xorg.freedesktop.org/
 COMMENT=		Base X libraries from modular Xorg X11
 LICENSE=		mit
 
@@ -14,47 +14,41 @@ USE_LIBTOOL=		yes
 GNU_CONFIGURE=		yes
 USE_TOOLS+=		gmake pkg-config
 
-CONFIGURE_ARGS+=	--enable-man-pages=3
-CONFIGURE_ARGS+=	--with-xcb
 CONFIGURE_ARGS+=	--disable-specs
 PKGCONFIG_OVERRIDE+=	x11.pc.in
 
 CONFIGURE_ENV+=		FILE_MAN_SUFFIX=5
 
-CONFIGURE_ARGS.NetBSD+=	--disable-malloc0returnsnull
+# reallocarray() on NetBSD 9
+CPPFLAGS.NetBSD+=	-D_OPENBSD_SOURCE
 
 .include "../../mk/pthread.buildlink3.mk"
 CPPFLAGS.OSF1+=		${PTHREAD_CFLAGS} # Required by compiler if including pthread.h
-CPPFLAGS.MirBSD+=	${PTHREAD_CFLAGS}
-LDFLAGS.MirBSD+=	${PTHREAD_LDFLAGS}
 LDFLAGS.OpenBSD+=	${PTHREAD_LDFLAGS}
 
-BUILDLINK_API_DEPENDS.libxcb+=libxcb>=1.8.1
-BUILDLINK_API_DEPENDS.xproto+=xproto>=7.0.17
+BUILDLINK_API_DEPENDS.libxcb+=	libxcb>=1.11.1
 
 TOOL_DEPENDS+=		tradcpp-[0-9]*:../../devel/tradcpp
-CONFIGURE_ENV+=		ac_cv_path_RAWCPP="${PREFIX}/bin/tradcpp -Uunix"
+CONFIGURE_ENV+=		ac_cv_path_RAWCPP="${TOOLBASE}/bin/tradcpp -Uunix"
 
 .include "../../mk/bsd.prefs.mk"
 
-.if !empty(USE_CROSS_COMPILE:M[yY][eE][sS])
+.if ${USE_CROSS_COMPILE:U:tl} == yes
 CONFIGURE_ENV+=		CC_FOR_BUILD=${NATIVE_CC:Q}
+CONFIGURE_ARGS.NetBSD+=	--disable-malloc0returnsnull
+CONFIGURE_ARGS+=	\
+	--with-keysymdefdir=${_CROSS_DESTDIR}${BUILDLINK_PREFIX.xorgproto}/include/X11
 
 # XXX This needs to match the version of xcb-proto we get for the
 # target by buildlink3.
-TOOL_DEPENDS+=		xproto-[0-9]*:../../x11/xproto
+TOOL_DEPENDS+=		xorgproto-[0-9]*:../../x11/xorgproto
 .endif
 
-.include "../../x11/bigreqsproto/buildlink3.mk"
-.include "../../x11/inputproto/buildlink3.mk"
-.include "../../x11/kbproto/buildlink3.mk"
+X11_LIB_NAME?=		libX11
+.include "../../meta-pkgs/modular-xorg/avoid-duplicate.mk"
+.include "../../x11/xorgproto/buildlink3.mk"
 .include "../../x11/libXau/buildlink3.mk"
 .include "../../x11/libXdmcp/buildlink3.mk"
 .include "../../x11/libxcb/buildlink3.mk"
-.include "../../x11/xcmiscproto/buildlink3.mk"
-.include "../../x11/xextproto/buildlink3.mk"
-.include "../../x11/xf86bigfontproto/buildlink3.mk"
-.include "../../x11/xproto/buildlink3.mk"
 .include "../../x11/xtrans/buildlink3.mk"
-
 .include "../../mk/bsd.pkg.mk"

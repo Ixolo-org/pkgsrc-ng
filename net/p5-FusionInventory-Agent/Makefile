@@ -1,20 +1,22 @@
-# $NetBSD: Makefile,v 1.8 2016/06/08 19:24:08 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.28 2026/07/16 19:04:23 wiz Exp $
 
-DISTNAME=	FusionInventory-Agent-2.2.7
+DISTNAME=	FusionInventory-Agent-2.6
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	4
+PKGREVISION=	8
 CATEGORIES=	net perl5
-MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/F/FU/FUSINV/}
+MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/G/GB/GBOUGARD/}
 
 MAINTAINER=	bouyer@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/~fusinv/
+HOMEPAGE=	https://metacpan.org/release/FusionInventory-Agent
 COMMENT=	Fusion Inventory agent
 LICENSE=	gnu-gpl-v2
 
 PKG_SYSCONFSUBDIR?=	fusioninventory
-EGDIR=		${PREFIX}/share/examples/fusioninventory
-CONF_FILES+=	${EGDIR}/agent.cfg ${PKG_SYSCONFDIR}/agent.cfg
+EGDIR=			${PREFIX}/share/examples/fusioninventory
+CONF_FILES+=		${EGDIR}/agent.cfg ${PKG_SYSCONFDIR}/agent.cfg
+CONF_FILES+=		${EGDIR}/inventory-server-plugin.cfg ${PKG_SYSCONFDIR}/inventory-server-plugin.cfg
+CONF_FILES+=		${EGDIR}/server-test-plugin.cfg ${PKG_SYSCONFDIR}/server-test-plugin.cfg
+CONF_FILES+=		${EGDIR}/ssl-server-plugin.cfg ${PKG_SYSCONFDIR}/ssl-server-plugin.cfg
 
 BUILD_DEFS+=	VARBASE
 
@@ -30,18 +32,26 @@ DEPENDS+=	p5-HTTP-Proxy-[0-9]*:../../www/p5-HTTP-Proxy
 DEPENDS+=	p5-HTTP-Server-Simple-[0-9]*:../../www/p5-HTTP-Server-Simple
 DEPENDS+=	p5-IO-Capture-[0-9]*:../../devel/p5-IO-Capture
 DEPENDS+=	p5-IPC-Run-[0-9]*:../../devel/p5-IPC-Run
-DEPENDS+=	p5-Test-Exception-[0-9]*:../../devel/p5-Test-Exception
-DEPENDS+=	p5-Test-MockModule-[0-9]*:../../devel/p5-Test-MockModule
 DEPENDS+=	p5-YAML-[0-9]*:../../textproc/p5-YAML
+DEPENDS+=	p5-YAML-Tiny-[0-9]*:../../textproc/p5-YAML-Tiny
+DEPENDS+=	p5-SUPER-[0-9]*:../../devel/p5-SUPER
+DEPENDS+=	p5-Net-SNMP-[0-9]*:../../net/p5-Net-SNMP
+DEPENDS+=	p5-File-Copy-Recursive-[0-9]*:../../sysutils/p5-File-Copy-Recursive
+# TEST_DEPENDS
+TOOL_DEPENDS+=	p5-Test-Deep-[0-9]*:../../devel/p5-Test-Deep
+TOOL_DEPENDS+=	p5-Test-Exception-[0-9]*:../../devel/p5-Test-Exception
+TOOL_DEPENDS+=	p5-Test-MockModule-[0-9]*:../../devel/p5-Test-MockModule
+TOOL_DEPENDS+=	p5-Test-MockObject-[0-9]*:../../devel/p5-Test-MockObject
+TOOL_DEPENDS+=	p5-Test-NoWarnings-[0-9]*:../../devel/p5-Test-NoWarnings
 
-PERL5_PACKLIST= auto/FusionInventory/Agent/.packlist
+PERL5_PACKLIST=	auto/FusionInventory/Agent/.packlist
 
 PERL5_MODULE_TYPE=	Module::Install::Bundled
 
 MAKE_PARAMS+=	PREFIX=${PREFIX} LOCALSTATEDIR=${VARBASE}/fusioninventory
 MAKE_PARAMS+=	SYSCONFDIR=${PKG_SYSCONFDIR} PKGMANDIR=${PKGMANDIR}
 
-REPLACE_PERL+=	memconf
+USE_TOOLS+=	perl
 
 .include "../../lang/perl5/module.mk"
 .include "../../mk/bsd.pkg.mk"

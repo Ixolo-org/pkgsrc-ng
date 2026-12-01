@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2024/12/06 22:05:31 wiz Exp $
+
+BLAKE2s (textual_dev-1.7.0.tar.gz) = 80fc83a240a9b55f08be00f7d96f873b324c87f4c2fb7d45b3a2ee0bddeb817b
+SHA512 (textual_dev-1.7.0.tar.gz) = ad6dfac41f27d9c9b8a02fb5d98794f2fd5a66327d3b2dd1076dfa8891011caef4c777675835b447a59f445979e481bb2bf69fb7114a8d82703d19f5f24ab1c4
+Size (textual_dev-1.7.0.tar.gz) = 25935 bytes

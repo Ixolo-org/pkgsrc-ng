@@ -1,15 +1,15 @@
-# $NetBSD: Makefile,v 1.16 2016/08/17 00:06:41 ryoon Exp $
+# $NetBSD: Makefile,v 1.36 2025/12/22 06:08:05 adam Exp $
 
+PKGREVISION= 8
 .include "../../multimedia/xine-lib/Makefile.common"
 
 PKGNAME=	${XINE_PKGNAME:S/lib/alsa/}
-PKGREVISION=	4
 CATEGORIES=	audio
 COMMENT=	The ALSA output plugin for xine-lib
 
 DEPENDS+=	xine-lib>=1rc3a:../../multimedia/xine-lib
 
-BUILD_DIRS=	src/audio_out
+BUILD_DIRS=		src/audio_out
 CONFIGURE_ARGS+=	--without-x --disable-xinerama
 CONFIGURE_ARGS+=	--disable-vcd
 CONFIGURE_ARGS+=	--with-alsa

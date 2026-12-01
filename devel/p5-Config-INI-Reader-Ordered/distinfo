@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2023/01/08 04:11:06 wen Exp $
+
+BLAKE2s (Config-INI-Reader-Ordered-0.022.tar.gz) = 10f8d5363757a7d43af33930208d707d336ca11986f183801b51f869e739dc48
+SHA512 (Config-INI-Reader-Ordered-0.022.tar.gz) = 027e66e76ab4b7857b8aa85de740f614a56a958262de664c2dd8d58890f839799d5433c6699eeb38eb4f72d0111d0df55df05201e3a360a4775ddd0bf4d3a1d7
+Size (Config-INI-Reader-Ordered-0.022.tar.gz) = 15953 bytes

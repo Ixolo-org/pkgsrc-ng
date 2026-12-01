@@ -1,0 +1,6 @@
+@comment $NetBSD: PLIST,v 1.3 2026/02/17 10:59:25 markd Exp $
+share/texmf-dist/tex/context/third/squares/meta-imp-latinsquare.lmt
+share/texmf-dist/tex/context/third/squares/meta-imp-latinsquare.mkxl
+share/texmf-dist/tex/context/third/squares/meta-imp-magicsquare.lmt
+share/texmf-dist/tex/context/third/squares/meta-imp-magicsquare.mkxl
+share/texmf-dist/tex/context/third/squares/t-squares.mklx

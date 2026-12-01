@@ -1,10 +1,10 @@
-# $NetBSD: Makefile,v 1.39 2016/06/01 13:31:49 joerg Exp $
+# $NetBSD: Makefile,v 1.45 2025/08/30 22:45:33 wiz Exp $
 
 DISTNAME=	rayshade.4.0.6
 PKGNAME=	rayshade-4.0.6
-PKGREVISION=	5
+PKGREVISION=	9
 CATEGORIES=	graphics
-MASTER_SITES=	ftp://graphics.stanford.edu/pub/rayshade/
+#MASTER_SITES=	ftp://graphics.stanford.edu/pub/rayshade/
 EXTRACT_SUFX=	.tar.Z
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
@@ -18,7 +18,7 @@ CONFIGURE_SCRIPT=	./Configure
 USE_TOOLS+=		lex yacc
 BUILD_TARGET=
 INSTALLATION_DIRS=	bin lib share/doc/rayshade share/examples/rayshade
-WRKSRC=		${WRKDIR}/rayshade.4.0
+WRKSRC=			${WRKDIR}/rayshade.4.0
 
 do-install:
 	${INSTALL_PROGRAM} ${WRKSRC}/rayshade/rayshade ${DESTDIR}${PREFIX}/bin

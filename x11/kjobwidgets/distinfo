@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2016/08/21 21:29:45 markd Exp $
+$NetBSD: distinfo,v 1.18 2024/06/07 23:55:50 markd Exp $
 
-SHA1 (kjobwidgets-5.25.0.tar.xz) = d70c54d494372def96d8b6845d15d3c519ea163b
-RMD160 (kjobwidgets-5.25.0.tar.xz) = 1c370d510287f4f994335edfa08d50972d4c642e
-SHA512 (kjobwidgets-5.25.0.tar.xz) = 23adb1daa0a57756d7ad446498b7e677c5dd485e44017bc26dbc8ce98591483a57286357e619798989e2c2dc697644010d0d850168a22c1ff6fdf0453674ef18
-Size (kjobwidgets-5.25.0.tar.xz) = 89036 bytes
+BLAKE2s (kjobwidgets-5.116.0.tar.xz) = 516cda0cc41da4e71094cce70641a3096587385388ac8da457a39c06f4ca8cdd
+SHA512 (kjobwidgets-5.116.0.tar.xz) = 1a138fb048f9cf91aba5b512d0be43ed4add3ac7b31a36ad21a447b3dabcaf65ecfedd92660e634b8f4cd7526eb9ba44c806477d153394262437f3d858af8e2d
+Size (kjobwidgets-5.116.0.tar.xz) = 2268368 bytes

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.14 2016/06/05 11:25:00 mef Exp $
+$NetBSD: distinfo,v 1.22 2025/11/01 03:26:22 wen Exp $
 
-SHA1 (Data-Peek-0.46.tgz) = c2b6cffa241da16dac5925f1208328bd587d08e8
-RMD160 (Data-Peek-0.46.tgz) = 49a418d6d6d270edb9c6771b6a1b6cdc3e92ea6b
-SHA512 (Data-Peek-0.46.tgz) = 1778015024838dc0a8ecef72589487718ff097fe9b7ef04ddbf2a2beb8e1ac65d212a78d0bc38663f1aa7a796ba5f5e9c6a6d76eb760b2048b98130fb6a0c68d
-Size (Data-Peek-0.46.tgz) = 60796 bytes
+BLAKE2s (Data-Peek-0.53.tgz) = 46dbae0ac5316f127a8c9a79b0da3d88d906c748818ed8da72c634fbbef37b86
+SHA512 (Data-Peek-0.53.tgz) = 7b9bc05c706c365b330206f1d863a508885e39d4c3d31b33886ffcf0d4cb5ba092ac69c65481deb5d111fe254cde6944c1b6ea259dc45797410a4bfb499bbf8d
+Size (Data-Peek-0.53.tgz) = 142899 bytes

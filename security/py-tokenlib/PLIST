@@ -1,0 +1,23 @@
+@comment $NetBSD: PLIST,v 1.2 2024/06/15 16:22:23 wiz Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/tokenlib/__init__.py
+${PYSITELIB}/tokenlib/__init__.pyc
+${PYSITELIB}/tokenlib/__init__.pyo
+${PYSITELIB}/tokenlib/errors.py
+${PYSITELIB}/tokenlib/errors.pyc
+${PYSITELIB}/tokenlib/errors.pyo
+${PYSITELIB}/tokenlib/tests/__init__.py
+${PYSITELIB}/tokenlib/tests/__init__.pyc
+${PYSITELIB}/tokenlib/tests/__init__.pyo
+${PYSITELIB}/tokenlib/tests/test_tokens.py
+${PYSITELIB}/tokenlib/tests/test_tokens.pyc
+${PYSITELIB}/tokenlib/tests/test_tokens.pyo
+${PYSITELIB}/tokenlib/tests/test_utils.py
+${PYSITELIB}/tokenlib/tests/test_utils.pyc
+${PYSITELIB}/tokenlib/tests/test_utils.pyo
+${PYSITELIB}/tokenlib/utils.py
+${PYSITELIB}/tokenlib/utils.pyc
+${PYSITELIB}/tokenlib/utils.pyo

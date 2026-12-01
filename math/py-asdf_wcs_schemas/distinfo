@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2025/06/30 18:53:28 adam Exp $
+
+BLAKE2s (asdf_wcs_schemas-0.5.0.tar.gz) = 6c7842aefa16ed85301825a7f596fe632d3b6482831a103f3970b081bb17ae65
+SHA512 (asdf_wcs_schemas-0.5.0.tar.gz) = 745f77ae6efb868af70458edd7fd9a26d01222c7ecac6dc0672c312da424fbdbb37e3acf1172fcdbf9bfc872f476337386f9e2b5b59fc3588e0f082b4b21fca5
+Size (asdf_wcs_schemas-0.5.0.tar.gz) = 164223 bytes

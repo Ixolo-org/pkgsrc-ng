@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2024/08/16 15:27:16 ryoon Exp $
+
+BLAKE2s (ja-stick-ttf-20210622/Stick-Regular.ttf) = 1aa5b79dcfa184b3b1cd44ce73f1d75bc47f22ec168802293c1da049739c8008
+SHA512 (ja-stick-ttf-20210622/Stick-Regular.ttf) = 4cc4f33d180f13a846b2830b24ebea4d94537c9e53472402b4a246c9d8e87c230d772fd574b071ccba4a9e54b20f910396f2971541cf01e2f6575ff345df62cd
+Size (ja-stick-ttf-20210622/Stick-Regular.ttf) = 2215036 bytes

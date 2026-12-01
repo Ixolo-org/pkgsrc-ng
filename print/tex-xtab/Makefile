@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.1 2012/07/11 12:57:27 minskim Exp $
+# $NetBSD: Makefile,v 1.3 2019/12/06 20:23:46 markd Exp $
 
 DISTNAME=	xtab
 PKGNAME=	tex-${DISTNAME}-2.3f
@@ -8,7 +8,6 @@ MAINTAINER=	pkgsrc-users@NetBSD.org
 COMMENT=	Break tables across pages
 LICENSE=	lppl-1.3c
 
-CONFLICTS=	teTeX-texmf<=3.0nb36
-
+TEXLIVE_UNVERSIONED=	yes
 .include "../../print/texlive/package.mk"
 .include "../../mk/bsd.pkg.mk"

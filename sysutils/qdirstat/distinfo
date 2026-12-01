@@ -1,0 +1,6 @@
+$NetBSD: distinfo,v 1.9 2024/01/15 15:12:46 wiz Exp $
+
+BLAKE2s (qdirstat-1.9.tar.gz) = 4be8205c231f153351587332dfcf108372c205a53fe4db9ca40cc12a2655f599
+SHA512 (qdirstat-1.9.tar.gz) = f70c5ed86daca8f2f081afec213908f51b621f043173f7906903bcf9e955d67c5906a2588622f7c57d753e6f839ed061420c0cdb76168c7b9d70ddf64f0f23ff
+Size (qdirstat-1.9.tar.gz) = 9529866 bytes
+SHA1 (patch-src_DirReadJob.cpp) = 7ef2bf6a4a311b65c3b8b576caeb78b5e95e3dfd

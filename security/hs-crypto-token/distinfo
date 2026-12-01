@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2025/02/01 14:29:40 pho Exp $
+
+BLAKE2s (crypto-token-0.1.2.tar.gz) = 91228cee262a2fb2113449892f0b6b87a75dc8642ce1adbc8236a0fed179fdee
+SHA512 (crypto-token-0.1.2.tar.gz) = 976318de5a219b42cb19d14a0826449a41be28d10a7ca0f00801c6fbd97a56c7aa03ee78de0c5005701238267e714665fcd8dc4d05a1db733a99082a61ad9c31
+Size (crypto-token-0.1.2.tar.gz) = 4284 bytes

@@ -1,44 +1,35 @@
-# $NetBSD: Makefile,v 1.81 2016/07/09 06:37:53 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.152 2026/09/06 11:02:43 markd Exp $
 
-DISTNAME=	konversation-1.5.1
-PKGREVISION=	5
-CATEGORIES=	chat kde
-MASTER_SITES=	${MASTER_SITE_KDE:=konversation/1.5.1/src/}
-EXTRACT_SUFX=	.tar.xz
+DISTNAME=	konversation-${KAPPSVER}
+CATEGORIES=	chat
 
-MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://konversation.kde.org/
+HOMEPAGE=	https://konversation.kde.org/
 COMMENT=	KDE IRC Client
 LICENSE=	gnu-gpl-v2
 
-BUILD_DEPENDS+= automoc4>=0.9.87:../../devel/automoc4
+.include "../../meta-pkgs/kde/applications.mk"
 
-USE_TOOLS+=	perl msgfmt
-USE_LANGUAGES=	c c++
+TOOL_DEPENDS+=	kf6-kdoctools>=6.18.0:../../devel/kf6-kdoctools
+
+USE_TOOLS+=	msgmerge perl pkg-config
 
 REPLACE_BASH+=		data/scripts/*
-REPLACE_PERL+=		data/updaters/konversation-*.pl
 REPLACE_PERL+=		data/scripts/*
 REPLACE_PYTHON+=	data/scripts/*
 REPLACE_PYTHON+=	data/scripting_support/python/konversation/dbus.py
 
 USE_TOOLS+=		bash:run
 
-.include "../../mk/bsd.prefs.mk"
-
-.if ${OPSYS} != "Linux"
-DEPENDS+=		psmisc>=20.1:../../sysutils/psmisc
-.endif
-
-LDFLAGS.SunOS+=	-lsocket -lnsl
-
-.include "../../meta-pkgs/kde4/kde4.mk"
-.include "../../graphics/hicolor-icon-theme/buildlink3.mk"
 .include "../../lang/python/application.mk"
-.include "../../misc/kdepimlibs4/buildlink3.mk"
-.include "../../security/qca2/buildlink3.mk"
-.include "../../x11/kdelibs4/buildlink3.mk"
-.include "../../x11/libXScrnSaver/buildlink3.mk"
+.include "../../devel/kf6-kidletime/buildlink3.mk"
+.include "../../devel/kf6-knotifyconfig/buildlink3.mk"
+.include "../../devel/kf6-kparts/buildlink3.mk"
+.include "../../devel/qt6-qt5compat/buildlink3.mk"
+.include "../../devel/qt6-qttools/buildlink3.mk"
+.include "../../graphics/hicolor-icon-theme/buildlink3.mk"
+.include "../../misc/kf6-kstatusnotifieritem/buildlink3.mk"
+.include "../../net/kf6-knewstuff/buildlink3.mk"
+.include "../../security/qca2-qt6/buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
+.include "../../x11/qt6-qtbase/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

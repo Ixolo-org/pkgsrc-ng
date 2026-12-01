@@ -1,4 +1,4 @@
-# $NetBSD: Makefile.in,v 1.33 2015/12/27 12:36:42 joerg Exp $
+# $NetBSD: Makefile.in,v 1.35 2024/01/26 03:24:49 riastradh Exp $
 
 srcdir=		@srcdir@
 
@@ -29,7 +29,7 @@ CPPFLAGS+=	-DHAVE_SSL
 .endif
 LIBS+=		@LIBS@
 .else
-LIBS=		-linstall ${STATIC_LIBARCHIVE} @LIBS@
+LIBS=		-linstall ${STATIC_LIBARCHIVE} ${STATIC_LIBARCHIVE_LDADD} @LIBS@
 CPPFLAGS+=	-DBOOTSTRAP
 .endif
 
@@ -37,7 +37,7 @@ INSTALL=	@INSTALL@
 
 PROG=		pkg_add
 
-OBJS=	main.o perform.o
+OBJS=	main.o parse_cross.o perform.o
 
 all: $(PROG)
 

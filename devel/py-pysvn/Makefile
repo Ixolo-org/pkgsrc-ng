@@ -1,30 +1,67 @@
-# $NetBSD: Makefile,v 1.32 2016/04/11 19:01:49 ryoon Exp $
-#
+# $NetBSD: Makefile,v 1.72 2026/05/14 16:40:47 ryoon Exp $
 
-VERS=			1.7.6
-DISTNAME=		pysvn-${VERS}
-PKGNAME=		${PYPKGPREFIX}-pysvn-${VERS}
-PKGREVISION=		12
-CATEGORIES=		devel
-MASTER_SITES=	http://pysvn.barrys-emacs.org/source_kits/
+VERS=		1.9.22
+DISTNAME=	pysvn-${VERS}
+PKGNAME=	${PYPKGPREFIX}-pysvn-${VERS}
+PKGREVISION=	9
+CATEGORIES=	devel
+MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=pysvn/}
 
-MAINTAINER=		helgoman@users.sourceforge.net
-HOMEPAGE=		http://pysvn.tigris.org/
-COMMENT=		Python interface to Subversion
-LICENSE=		apache-1.1
+MAINTAINER=	helgoman@users.sourceforge.net
+HOMEPAGE=	https://pysvn.sourceforge.io/
+COMMENT=	Python interface to Subversion
+LICENSE=	apache-1.1
 
-DEPENDS+=		${PYPKGPREFIX}-expat-[0-9]*:../../textproc/py-expat
+USE_LANGUAGES=	c c++
 
-USE_LANGUAGES=		c
+WRKSRC=		${WRKDIR}/${DISTNAME}/Source
 
 BUILDLINK_TRANSFORM.DragonFly+=	rm:-lresolv
 
-SUBST_CLASSES+=		rpath-flg
-SUBST_STAGE.rpath-flg=	pre-configure
-SUBST_FILES.rpath-flg=	Source/setup_configure.py
-SUBST_SED.rpath-flg=	-e 's|-Wl,--rpath|${COMPILER_RPATH_FLAG}|g'
+SUBST_CLASSES+=		path
+SUBST_STAGE.path=	pre-configure
+SUBST_FILES.path=	setup_configure.py
+SUBST_VARS.path+=	PREFIX
 
+PYSETUPCONFIGARGS=	--verbose --pycxx-dir="../Import/pycxx-7.1.9"
+PYSETUPCONFIGARGS+=	--apr-inc-dir=${BUILDLINK_DIR}/include/apr-1
+PYSETUPCONFIGARGS+=	--apr-lib-dir=${BUILDLINK_DIR}/lib
+PYSETUPCONFIGARGS+=	--apu-inc-dir=${BUILDLINK_DIR}/include/apr-1
+PYSETUPCONFIGARGS+=	--svn-inc-dir=${BUILDLINK_DIR}/include/subversion-1
+PYSETUPCONFIGARGS+=	--svn-lib-dir=${BUILDLINK_DIR}/lib
+PYLIBVER=		${PYVERSSUFFIX:S/./_/g}
+
+# Hack to convince pysvn build that we have an svnadmin executable,
+# which it proceeds to not use for anything.
+PYSETUPCONFIGARGS+=	--svn-bin-dir=${TOOLS_CMD.svnadmin:H}
+TOOLS_CREATE+=		svnadmin
+TOOLS_SCRIPT.svnadmin=	false
+
+INSTALLATION_DIRS+=	${PYSITELIB}/pysvn
+
+PRINT_PLIST_AWK+=	{ gsub(/${PYLIBVER}\.so/, "$${PYLIBVER}.so"); }
+
+PLIST_SUBST+=	PYSITELIB=${PYSITELIB:Q}
+PLIST_SUBST+=	PYLIBVER=${PYLIBVER:Q}
+
+do-configure:
+	${RUN} \
+	cd ${WRKSRC} && \
+	${SETENV} ${MAKE_ENV} \
+	${PYTHONBIN} setup.py configure ${PYSETUPCONFIGARGS}
+
+do-install:
+	${INSTALL_DATA} ${WRKSRC}/pysvn/__init__.py \
+		${DESTDIR}${PREFIX}/${PYSITELIB}/pysvn/__init__.py
+	${INSTALL_LIB} ${WRKSRC}/pysvn/_pysvn_${PYLIBVER}.so \
+		${DESTDIR}${PREFIX}/${PYSITELIB}/pysvn/_pysvn_${PYLIBVER}.so
+
+.include "../../devel/apr/buildlink3.mk"
+.include "../../devel/apr-util/buildlink3.mk"
 .include "../../devel/subversion-base/buildlink3.mk"
-.include "../../lang/python/egg.mk"
+.include "../../www/neon/buildlink3.mk"
+.include "../../textproc/expat/buildlink3.mk"
+.include "../../lang/python/batteries-included.mk"
+.include "../../lang/python/extension.mk"
 .include "../../mk/krb5.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

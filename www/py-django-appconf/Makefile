@@ -1,18 +1,19 @@
-# $NetBSD: Makefile,v 1.6 2014/12/31 13:57:30 wiz Exp $
+# $NetBSD: Makefile,v 1.14 2025/11/11 10:46:31 adam Exp $
 
-DISTNAME=	django-appconf-0.6
-PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
-CATEGORIES=	www
-MASTER_SITES=	-http://nodeload.github.com/jezdez/django-appconf/tar.gz/v0.6
+DISTNAME=	django_appconf-1.2.0
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME:S/_/-/}
+CATEGORIES=	www python
+MASTER_SITES=	${MASTER_SITE_PYPI:=d/django-appconf/}
 
 MAINTAINER=	ryoon@NetBSD.org
-HOMEPAGE=	https://github.com/jezdez/django-appconf/
+HOMEPAGE=	https://github.com/django-compressor/django-appconf
 COMMENT=	Helper class for handling configuration defaults of Django
 LICENSE=	modified-bsd
 
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+DEPENDS+=	${PYPKGPREFIX}-django>=4:../../www/py-django
+
 USE_LANGUAGES=	# none
 
-DEPENDS+=	${PYPKGPREFIX}-django-[0-9]*:../../www/py-django
-
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

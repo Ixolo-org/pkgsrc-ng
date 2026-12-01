@@ -1,20 +1,26 @@
-# $NetBSD: Makefile,v 1.5 2016/08/03 10:22:12 adam Exp $
+# $NetBSD: Makefile,v 1.57 2026/09/02 19:01:46 wiz Exp $
 
-PKGREVISION= 4
+PKGREVISION= 7
 .include "../../meta-pkgs/xfce4/Makefile.common"
 
-DISTNAME=	xfconf-${XFCE4_VERSION}
-PKGNAME=	xfce4-conf-${XFCE4_VERSION}
+VERSION=	4.20.0
+DISTNAME=	xfconf-${VERSION}
+PKGNAME=	xfce4-conf-${VERSION}
 CATEGORIES=	devel
+MASTER_SITES=	https://archive.xfce.org/src/xfce/xfconf/${VERSION:R}/
 
-HOMEPAGE=	http://docs.xfce.org/xfce/xfconf/start
+HOMEPAGE=	https://docs.xfce.org/xfce/xfconf/start
 COMMENT=	Xfce client-server configuration storage and query system
+
+USE_TOOLS+=	gdbus-codegen
 
 PKGCONFIG_OVERRIDE=	xfconf/libxfconf-0.pc.in
 
 CONFIGURE_ARGS+=	--disable-perl-bindings
 
 MAKE_DIRS+=	${PREFIX}/include/xfce4
+
+CHECK_PORTABILITY_SKIP=	test-driver
 
 BUILDLINK_API_DEPENDS.dbus+=		dbus>=1.0.0
 BUILDLINK_API_DEPENDS.dbus-glib+=	dbus-glib>=0.72

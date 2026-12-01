@@ -1,62 +1,51 @@
-# $NetBSD: Makefile,v 1.27 2016/09/17 15:23:42 richard Exp $
+# $NetBSD: Makefile,v 1.88 2026/09/02 19:03:59 wiz Exp $
 
-DISTNAME=	libsoup-2.54.1
+DISTNAME=	libsoup-2.74.3
+PKGREVISION=	14
 CATEGORIES=	net gnome
 MASTER_SITES=	${MASTER_SITE_GNOME:=sources/libsoup/${PKGVERSION_NOREV:R}/}
 EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://wiki.gnome.org/Projects/libsoup
-COMMENT=	HTTP library implementation in C
+HOMEPAGE=	https://wiki.gnome.org/Projects/libsoup
+COMMENT=	HTTP library implementation in C (major version 2)
 LICENSE=	gnu-lgpl-v2
 
-USE_TOOLS+=		pkg-config gmake intltool msgfmt
-USE_LIBTOOL=		yes
-GNU_CONFIGURE=		yes
-
-# XXX work around botched gettext check (ignores libintl)
-CONFIGURE_ENV+=		DATADIRNAME=share
-
-# XXX: disable Vala bindings otherwise the configure phase fails because is not
-# XXX: able to find vapigen.
-CONFIGURE_ARGS+=	--enable-vala=no
-
+TOOL_DEPENDS+=	glib2-introspection-[0-9]*:../../devel/glib2-introspection
 DEPENDS+=	glib-networking-[0-9]*:../../net/glib-networking
 
-PKGCONFIG_OVERRIDE+=	libsoup-2.4.pc.in
-PKGCONFIG_OVERRIDE+=	libsoup-gnome-2.4.pc.in
+USE_LANGUAGES=	c99
+USE_TOOLS+=	pkg-config msgfmt
 
-TEST_TARGET=	check
+PKGCONFIG_OVERRIDE+=		output/meson-private/libsoup-2.4.pc
+PKGCONFIG_OVERRIDE+=		output/meson-private/libsoup-gnome-2.4.pc
+PKGCONFIG_OVERRIDE_STAGE=	pre-install
+MAKE_ENV+=			LD_LIBRARY_PATH=${WRKSRC}/output/${PKGBASE}
 
-# gcc>=4.2 specific -Werror=XXX flags will be added unconditionally.
+# disable vala detection
+MESON_ARGS+=		-Dvapi=disabled
+# disable sysprof, broken on at least macOS
+MESON_ARGS+=		-Dsysprof=disabled
+
 .include "../../mk/compiler.mk"
-.if !empty(CC_VERSION:Mgcc-4.[01].*) || !empty(CC_VERSION:Mgcc-[1-3].*)
-CONFIGURE_ARGS+=	--disable-more-warnings
-.endif
-
 .if !empty(PKGSRC_COMPILER:Mclang)
+
 _WRAP_EXTRA_ARGS.CC+=	-Wno-error=format-nonliteral
 CWRAPPERS_APPEND.cc+=	-Wno-error=format-nonliteral
 .endif
 
+PYTHON_FOR_BUILD_ONLY=	tool
+
 .include "options.mk"
 
-REPLACE_PYTHON= libsoup/tld-parser.py
-PYTHON_FOR_BUILD_ONLY= yes
-.include "../../lang/python/application.mk"
-
-# The following is to avoid -Werror=missing-include-dirs when there
-# is no native ncurses installed...  g-ir-scanner sees that py_curses.h
-# seems to need ncurses, as pyconfig.h says we should have it
-BUILDLINK_DEPMETHOD.ncurses?=	build
-.include "../../devel/ncurses/buildlink3.mk"
-
+.include "../../archivers/brotli/buildlink3.mk"
 .include "../../databases/sqlite3/buildlink3.mk"
-BUILDLINK_API_DEPENDS.glib2+=	glib2>=2.38.0
+BUILDLINK_API_DEPENDS.glib2+=	glib2>=2.58.0
 .include "../../devel/glib2/buildlink3.mk"
 BUILDLINK_API_DEPENDS.gobject-introspection+=	gobject-introspection>=0.9.5
-BUILDLINK_DEPMETHOD.gobject-introspection+=	build
+BUILDLINK_DEPMETHOD.gobject-introspection=	build
 .include "../../devel/gobject-introspection/buildlink3.mk"
-CONFIGURE_ARGS+=	--enable-introspection
 .include "../../textproc/libxml2/buildlink3.mk"
+.include "../../www/libpsl/buildlink3.mk"
+.include "../../devel/meson/build.mk"
 .include "../../mk/bsd.pkg.mk"

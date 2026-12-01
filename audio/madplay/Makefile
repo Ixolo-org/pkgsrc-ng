@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.38 2016/04/20 12:10:28 nros Exp $
+# $NetBSD: Makefile,v 1.40 2020/01/20 21:29:07 nia Exp $
 #
 
 DISTNAME=	madplay-0.15.2b
-PKGREVISION=	5
+PKGREVISION=	6
 CATEGORIES=	audio
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=mad/}
 
 MAINTAINER=	simonb@NetBSD.org
-HOMEPAGE=	http://sourceforge.net/projects/mad/
+HOMEPAGE=	https://sourceforge.net/projects/mad/
 COMMENT=	High-quality MPEG audio decoder
 LICENSE=	gnu-gpl-v2
 

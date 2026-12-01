@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.20 2015/11/29 14:50:42 taca Exp $
+$NetBSD: distinfo,v 1.42 2025/05/29 14:49:19 taca Exp $
 
-SHA1 (rspec-expectations-3.4.0.gem) = 610947a532efb5e4c5b8732168f70c043edb19b1
-RMD160 (rspec-expectations-3.4.0.gem) = 0717028dbbc4688276b13117485c085e310fe21c
-SHA512 (rspec-expectations-3.4.0.gem) = d6f6a3dafd6a101a0618e7358c1957327fab99ac1b42aaf7be68d2f5855b96abff03f13cbe23d83f792b361943fcafd13c230b9bae0503f9bb2461a09211fd47
-Size (rspec-expectations-3.4.0.gem) = 75264 bytes
+BLAKE2s (rspec-expectations-3.13.5.gem) = 7386b676a817747c7108ebb1437cba0896e2737a23a63598fbe73a425db7e249
+SHA512 (rspec-expectations-3.13.5.gem) = 4fde5ddae1c723bb3f25c65db61ec959146b1b92a08ddf09d4caf1164d25fd67e4d6d7a73b576fdb48477a3ee54763a8a2d3b93ea573ba6962d65ae80379cd03
+Size (rspec-expectations-3.13.5.gem) = 89600 bytes

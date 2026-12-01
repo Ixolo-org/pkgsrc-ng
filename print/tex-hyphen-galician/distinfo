@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2016/06/16 04:06:06 markd Exp $
+$NetBSD: distinfo,v 1.12 2026/03/26 08:07:43 markd Exp $
 
-SHA1 (tex-hyphen-galician-40340/hyphen-galician.tar.xz) = 3ebe3a343d62fcde184229636b383a57fed31555
-RMD160 (tex-hyphen-galician-40340/hyphen-galician.tar.xz) = ca09fe7e0aab28050be56ab089f108162c3e3426
-SHA512 (tex-hyphen-galician-40340/hyphen-galician.tar.xz) = 6596b349efee66da9def989a5751d995c987c89c18b85a246ecf74a71bd8ad65d35d6783879007774d9c3f860c4483bb2db88ad050b307d8e0dff9b98ca4903d
-Size (tex-hyphen-galician-40340/hyphen-galician.tar.xz) = 10444 bytes
+BLAKE2s (hyphen-galician.r78069.tar.xz) = 9ddf075318f9f0b6eb420bf41b11544ebfff104f1b97882b5f2a8d1b7eec0b2c
+SHA512 (hyphen-galician.r78069.tar.xz) = 57489ea5726a482cadd57ee3d77bc758b976acb0ceb28bf959921d1d64ef1ebd44ef9ef5db175be41e7bfaf755aa83f0c48aa501d7d0bd7e126e68f884347218
+Size (hyphen-galician.r78069.tar.xz) = 10372 bytes

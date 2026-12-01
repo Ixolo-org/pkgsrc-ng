@@ -1,8 +1,6 @@
-$NetBSD: distinfo,v 1.11 2015/11/03 03:27:22 agc Exp $
+$NetBSD: distinfo,v 1.19 2025/01/31 01:03:47 pho Exp $
 
-SHA1 (darcs-2.0.2.tar.gz) = 75a186b906ac8bbc1144c5124c215e4c57c06222
-RMD160 (darcs-2.0.2.tar.gz) = e401bd2ab64e2df4c654bdc03355ce215a053195
-SHA512 (darcs-2.0.2.tar.gz) = 878cbb331120d2822c3daba9c189411c46d50d5b0b418615a3495c3e822521d2f77f38970535914811f52bacd17679c59dd139d51b7a878ddefd7dffff87bccb
-Size (darcs-2.0.2.tar.gz) = 1800653 bytes
-SHA1 (patch-aa) = 387f237bfbe1f3d909081c20c5e2ec739d6d6e3c
-SHA1 (patch-ab) = bb6eeaee47de233aa8403772e7d165b3447a0e6f
+BLAKE2s (darcs-2.18.5.tar.gz) = 79da025786f0fff0ebac534ce50ceab4766283941795986d32fc18d18d09ca4d
+SHA512 (darcs-2.18.5.tar.gz) = 858d134e0ad4af1b4adeb4dd8250a34b12358de5993c34ee33c9ebbbe85f5b7bf49e219da7f0cdd254601095c4c70f41430871c2dd7508d5f02f1b141ff1ad4d
+Size (darcs-2.18.5.tar.gz) = 1294531 bytes
+SHA1 (patch-Setup.hs) = 683c11ffc65351e0934edbc288fc14c23cbf1e04

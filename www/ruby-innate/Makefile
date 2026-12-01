@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.11 2015/12/13 15:39:37 taca Exp $
+# $NetBSD: Makefile,v 1.15 2023/01/07 05:13:06 taca Exp $
 
-DISTNAME=	innate-2015.10.28
-CATEGORIES=	devel
+DISTNAME=	innate-2023.01.06
+CATEGORIES=	www
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://github.com/manveru/innate
+HOMEPAGE=	https://github.com/Ramaze/innate
 COMMENT=	Powerful web-framework wrapper for Rack
 LICENSE=	mit
 
-DEPENDS+=	${RUBY_PKGPREFIX}-rack>=1.6.4<1.7:../../www/ruby-rack
+DEPENDS+=	${RUBY_PKGPREFIX}-rack>=3.0<4:../../www/ruby-rack
 
 .include "../../lang/ruby/gem.mk"
 .include "../../mk/bsd.pkg.mk"

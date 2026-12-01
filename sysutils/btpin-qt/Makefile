@@ -1,7 +1,7 @@
-# $NetBSD: Makefile,v 1.31 2016/03/05 11:29:28 jperkin Exp $
+# $NetBSD: Makefile,v 1.42 2026/09/02 19:04:24 wiz Exp $
 
 DISTNAME=		btpin-qt-1.5
-PKGREVISION=		14
+PKGREVISION=		25
 CATEGORIES=		sysutils
 MASTER_SITES=		http://www.NetBSD.org/~plunky/
 

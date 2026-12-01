@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2026/05/31 13:55:18 mef Exp $
+
+BLAKE2s (R/rprojroot_2.1.1.tar.gz) = a9fd452b0f2daaefa0339a0e67a40c05b607a8d455e1255c7567e39d51ab926c
+SHA512 (R/rprojroot_2.1.1.tar.gz) = 3299919ba3631f2209b71848425a54bec91dbee8b43e70734efc037777d884db27abc4cb184eac98da1ba04d7c99f412ad910f394a35e627ab8aad4622c9eb85
+Size (R/rprojroot_2.1.1.tar.gz) = 59899 bytes

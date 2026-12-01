@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 02:47:30 agc Exp $
+$NetBSD: distinfo,v 1.9 2025/06/05 18:08:14 adam Exp $
 
-SHA1 (Mezzanine-1.2.4.tar.gz) = 170caf095ba956bb5b2cd7f629cf67c2b7713f1f
-RMD160 (Mezzanine-1.2.4.tar.gz) = be85f1dacc0a48bb8dadcaa8e32e51b6b11dd732
-SHA512 (Mezzanine-1.2.4.tar.gz) = a62102ce928c17528865d852d67d668d10d9ddf71928b37994dfe8c81b8b741e2401fb92e8a1190a0fb35b82ca0c94b5c38f919da4582ee716c556bc549f6755
-Size (Mezzanine-1.2.4.tar.gz) = 4696330 bytes
+BLAKE2s (mezzanine-6.1.1.tar.gz) = d72aa42a78ae625a0e204a1f038ba6f6cf084850d0c16902b2d5625eb4ecd155
+SHA512 (mezzanine-6.1.1.tar.gz) = e44a89a76f900889cd6767ea69742debbc306fa8cb6e7cb0073a5cf37238a3cbc5225e5638447c14c0c7a9b82bdd473b15a23011f52814176824a1113005b5cf
+Size (mezzanine-6.1.1.tar.gz) = 6264061 bytes

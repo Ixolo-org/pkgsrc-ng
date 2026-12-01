@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.3 2015/11/03 23:33:39 agc Exp $
+$NetBSD: distinfo,v 1.6 2021/10/26 10:55:54 nia Exp $
 
-SHA1 (Math-Random-MT-Auto-6.22.tar.gz) = 38c6184e753b35a8ab913770eff4f7ec1f2462de
-RMD160 (Math-Random-MT-Auto-6.22.tar.gz) = 918dcfcd84b1ad3aedaef6a2b234169ab2c1c798
-SHA512 (Math-Random-MT-Auto-6.22.tar.gz) = 9f15623c5a5ce7b7fde77d3189bce605145460b87b946a9c64928f7a5e506cfedd062539c0d2f9728f270825d4ead51d7b60cd76fb0aece2a2036eea576e87e5
-Size (Math-Random-MT-Auto-6.22.tar.gz) = 134881 bytes
+BLAKE2s (Math-Random-MT-Auto-6.23.tar.gz) = 1cbea0aa1cadf38941f33c039611cb1fe858a945c51aceee42458e416b10169d
+SHA512 (Math-Random-MT-Auto-6.23.tar.gz) = 3cdb0a1fee776f6aa91bb7a623bd5b0f2fafa6505fc83352c4b76bdb637b7eb94675fa87b32a0213a1e3baa90e60ddd6330c990f6581abb4dc3cdc7d6e7f8b80
+Size (Math-Random-MT-Auto-6.23.tar.gz) = 134273 bytes

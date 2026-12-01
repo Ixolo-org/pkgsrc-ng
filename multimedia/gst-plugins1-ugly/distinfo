@@ -1,7 +1,5 @@
-$NetBSD: distinfo,v 1.20 2016/09/12 09:00:10 wiz Exp $
+$NetBSD: distinfo,v 1.78 2026/08/06 19:11:11 adam Exp $
 
-SHA1 (gst-plugins-ugly-1.8.3.tar.xz) = 489f0849a0048ee11a29f17af819c6459b6effac
-RMD160 (gst-plugins-ugly-1.8.3.tar.xz) = 54c6e5e93ac6a388e2d199acb5582b512be1239a
-SHA512 (gst-plugins-ugly-1.8.3.tar.xz) = b4297cbcb553997fbad47a39ad75f655e725629468c71b5af4b30d40309aa0924bd2bf790686db766f6eaacaf69850d1cebf88106dd2b3c24b65a511e54eb484
-Size (gst-plugins-ugly-1.8.3.tar.xz) = 883200 bytes
-SHA1 (patch-configure) = dcc05134842334699ea46fb373fb562f5e63fd44
+BLAKE2s (gst-plugins-ugly-1.28.6.tar.xz) = aeeabce6702cf2d120b7e923e2593561872dd29660decff0fa0a3086cb26f5fb
+SHA512 (gst-plugins-ugly-1.28.6.tar.xz) = 6356a7281366c278b21f1ad775fb82dbafebc9b52c64173f53bb037cc7dd5d989ec1f9d031fddbd4e1170915046907a3e2747becc3087a5c2d31a9c38bbb5a25
+Size (gst-plugins-ugly-1.28.6.tar.xz) = 243628 bytes

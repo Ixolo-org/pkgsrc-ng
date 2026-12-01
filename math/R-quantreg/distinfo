@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2016/04/09 11:08:45 wen Exp $
+$NetBSD: distinfo,v 1.11 2025/02/15 06:10:54 mef Exp $
 
-SHA1 (R/quantreg_5.21.tar.gz) = de78fc22b52b5672047e2f331ba97d5363795928
-RMD160 (R/quantreg_5.21.tar.gz) = 591e5d640e5fad8631f2ba9ebe5038360785500e
-SHA512 (R/quantreg_5.21.tar.gz) = 96d2323eb55f0402e0f339f5084ccee69f74091ad4851e3a15a3bc58d14ddcc77fc43bb049b5fa47dea16b9527b9672d0c50d2bff6db752731ab9e5fe270fd8e
-Size (R/quantreg_5.21.tar.gz) = 1718934 bytes
+BLAKE2s (R/quantreg_6.00.tar.gz) = 3c439f78095f78cf94bb5d00bcb7d92d55cc75ef69ec46bb5765fa79d936f994
+SHA512 (R/quantreg_6.00.tar.gz) = b2c248533d292408fa172209c7ced499ebe50478e087a105e4f116ae47eda85711ebcb29d6e9af05c51d0b5cb0a6b3bcf9b059ee61bc5ddad11b77c712b576e7
+Size (R/quantreg_6.00.tar.gz) = 925016 bytes

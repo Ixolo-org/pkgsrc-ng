@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2025/01/03 12:00:45 adam Exp $
+
+BLAKE2s (modbus_cli-0.1.10.tar.gz) = aeb3104ad16486675986a95e7a84aacbd1e8700614d5ddb023529086b17b88c7
+SHA512 (modbus_cli-0.1.10.tar.gz) = 5aa672a9eb373f481e076dec825bc53ff77f95982b4adece65056c297b87837653eed916abd693ea2b51b92c26773fb6774e6d26a473a653d0eccca2d2d20429
+Size (modbus_cli-0.1.10.tar.gz) = 21311 bytes

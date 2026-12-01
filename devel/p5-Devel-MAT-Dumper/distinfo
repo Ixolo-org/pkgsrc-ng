@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2024/10/27 09:34:36 wiz Exp $
+
+BLAKE2s (Devel-MAT-Dumper-0.50.tar.gz) = f6242a10f0cbe5066b02689b9b3727b5d305b5d5fc9beb269574664f9d9f7909
+SHA512 (Devel-MAT-Dumper-0.50.tar.gz) = 20392bb7dce830439f6a9983f5ae83d15b1426e1f61fa5e5f6b3d6dbc6c003b9d8050a8cf342c64ba4d50f8f0ccca6604be2abd4574bd7820119b3cc21fbfc96
+Size (Devel-MAT-Dumper-0.50.tar.gz) = 39386 bytes

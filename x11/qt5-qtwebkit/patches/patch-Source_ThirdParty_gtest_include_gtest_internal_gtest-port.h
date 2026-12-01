@@ -1,4 +1,4 @@
-$NetBSD: patch-Source_ThirdParty_gtest_include_gtest_internal_gtest-port.h,v 1.1 2014/12/30 17:23:47 adam Exp $
+$NetBSD: patch-Source_ThirdParty_gtest_include_gtest_internal_gtest-port.h,v 1.3 2025/01/24 11:54:37 wiz Exp $
 
 --- Source/ThirdParty/gtest/include/gtest/internal/gtest-port.h.orig	2013-11-27 01:01:50.000000000 +0000
 +++ Source/ThirdParty/gtest/include/gtest/internal/gtest-port.h

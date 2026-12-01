@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.1 2016/05/30 22:58:05 khorben Exp $
+# $NetBSD: Makefile,v 1.3 2025/02/28 14:08:39 pin Exp $
 
-DISTNAME=	xtermcontrol-3.3
+DISTNAME=	xtermcontrol-3.10
 CATEGORIES=	x11
-MASTER_SITES=	http://thrysoee.dk/xtermcontrol/
+MASTER_SITES=	https://thrysoee.dk/xtermcontrol/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://thrysoee.dk/xtermcontrol/
+HOMEPAGE=	https://thrysoee.dk/xtermcontrol/
 COMMENT=	Dynamic control of xterm properties
 LICENSE=	gnu-gpl-v2
 

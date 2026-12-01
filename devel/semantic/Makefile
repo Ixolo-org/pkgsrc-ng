@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.30 2013/02/17 19:18:01 dholland Exp $
-#
+# $NetBSD: Makefile,v 1.39 2026/09/12 14:31:49 wiz Exp $
 
 DISTNAME=	semantic-1.4.4
 PKGNAME=	${EMACS_PKGNAME_PREFIX}${DISTNAME}
-PKGREVISION=	2
+PKGREVISION=	3
 CATEGORIES=	devel
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=cedet/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://cedet.sourceforge.net/semantic.shtml
+HOMEPAGE=	https://cedet.sourceforge.net/semantic.shtml
 COMMENT=	Lexer, parser-generator, and parser written for Emacs
 
 PKGSRC_MAKE_ENV+=	EMACS=${EMACS_FLAVOR}
@@ -18,6 +17,9 @@ USE_TOOLS+=	gmake
 INFO_FILES=	yes
 
 MAKE_FLAGS+=	EMACS=${EMACS_BIN}
+
+# speedbar
+EMACS_VERSIONS_ACCEPTED=        emacs20 xemacs215 xemacs215nox xemacs214 xemacs214nox
 
 # XXX cd ${WRKSRC}; ${MAKE} -V semantic_LISP
 SRCS=	semantic.el semantic-util.el semantic-bnf.el semantic-ctxt.el
@@ -38,7 +40,7 @@ AUXFILES+=	c.bnf make.bnf java.bnf scheme.bnf
 
 INSTALLATION_DIRS=	${EMACS_INFOPREFIX}
 
-EMACS_BUILDLINK=# defined
+EMACS_BUILDLINK=	# defined
 
 do-install:
 	${INSTALL_DATA_DIR} ${DESTDIR}${EMACS_LISPPREFIX}/semantic

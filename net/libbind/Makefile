@@ -1,5 +1,4 @@
-# $NetBSD: Makefile,v 1.7 2014/10/03 11:51:54 obache Exp $
-#
+# $NetBSD: Makefile,v 1.9 2026/01/03 07:39:06 wiz Exp $
 
 DISTNAME=	libbind-6.0
 PKGREVISION=	1
@@ -7,11 +6,13 @@ CATEGORIES=	net
 MASTER_SITES=	ftp://ftp.isc.org/isc/libbind/6.0/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	https://www.isc.org/software/libbind
+#HOMEPAGE=	https://www.isc.org/software/libbind
 COMMENT=	ISC Standard Resolver Library
 LICENSE=	isc
 
 CONFLICTS=		man-pages-[0-9]*
+
+NOT_FOR_PLATFORM=	NetBSD-*-*
 
 GNU_CONFIGURE=	yes
 USE_LIBTOOL=	yes

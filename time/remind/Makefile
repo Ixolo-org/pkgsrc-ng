@@ -1,16 +1,17 @@
-# $NetBSD: Makefile,v 1.25 2016/07/09 06:39:09 wiz Exp $
+# $NetBSD: Makefile,v 1.32 2022/06/28 11:36:59 wiz Exp $
 
-DISTNAME=	remind-03.01.15
+DISTNAME=	remind-03.02.00
 PKGNAME=	${DISTNAME:C/0([0-9])/\1/g}
-PKGREVISION=	1
+PKGREVISION=	3
 CATEGORIES=	time
-MASTER_SITES=	http://www.roaringpenguin.com/files/download/
+MASTER_SITES=	https://dianne.skoll.ca/projects/remind/download/
 
-MAINTAINER=	kim@tac.nyc.ny.us
-HOMEPAGE=	http://www.roaringpenguin.com/products/remind
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://dianne.skoll.ca/projects/remind/
 COMMENT=	Calendar/alarm program with interpreted input language
 LICENSE=	gnu-gpl-v2
 
+EXTRACT_USING=	bsdtar
 GNU_CONFIGURE=	yes
 USE_TOOLS+=	perl:run
 USE_FEATURES=	glob

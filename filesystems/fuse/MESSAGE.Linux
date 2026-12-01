@@ -1,5 +1,5 @@
 ===========================================================================
-$NetBSD: MESSAGE.Linux,v 1.1 2010/08/25 08:02:21 manu Exp $
+$NetBSD: MESSAGE.Linux,v 1.4 2026/05/09 19:21:36 vins Exp $
 
 Linux users must create the device by typing:
   $ mknod /dev/fuse -m 0666 c 10 229

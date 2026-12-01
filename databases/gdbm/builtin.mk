@@ -1,4 +1,4 @@
-# $NetBSD: builtin.mk,v 1.2 2013/11/23 11:29:35 obache Exp $
+# $NetBSD: builtin.mk,v 1.4 2019/11/02 15:38:00 rillig Exp $
 
 BUILTIN_PKG:=			gdbm
 BUILTIN_FIND_HEADERS_VAR=	GDBM_H
@@ -16,7 +16,7 @@ IS_BUILTIN.gdbm=	no
 IS_BUILTIN.gdbm=	yes
 .  endif
 .endif
-MAKEVARS+=	IS_BUILTIN.gdbm
+MAKEVARS+=		IS_BUILTIN.gdbm
 
 ###
 ### If there is a built-in implementation, then set BUILTIN_PKG.<pkg> to
@@ -56,7 +56,7 @@ USE_BUILTIN.gdbm=	yes
 .      for _dep_ in ${BUILDLINK_API_DEPENDS.gdbm}
 .        if !empty(USE_BUILTIN.gdbm:M[yY][eE][sS])
 USE_BUILTIN.gdbm!=							\
-	if ${PKG_ADMIN} pmatch ${_dep_:Q} ${BUILTIN_PKG.gdbm:Q}; then	\
+	if ${PKG_ADMIN} pmatch ${_dep_:Q} ${BUILTIN_PKG.gdbm}; then	\
 		${ECHO} "yes";						\
 	else								\
 		${ECHO} "no";						\
@@ -66,4 +66,4 @@ USE_BUILTIN.gdbm!=							\
 .    endif
 .  endif
 .endif
-MAKEVARS+=	USE_BUILTIN.gdbm
+MAKEVARS+=		USE_BUILTIN.gdbm

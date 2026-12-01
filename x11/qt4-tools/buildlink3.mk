@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.35 2016/03/05 11:28:00 jperkin Exp $
+# $NetBSD: buildlink3.mk,v 1.49 2026/09/02 19:05:26 wiz Exp $
 
 BUILDLINK_TREE+=	qt4-tools
 
@@ -6,9 +6,9 @@ BUILDLINK_TREE+=	qt4-tools
 QT4_TOOLS_BUILDLINK3_MK:=
 
 BUILDLINK_API_DEPENDS.qt4-tools+=	qt4-tools>=4.1.0
-BUILDLINK_ABI_DEPENDS.qt4-tools+=	qt4-tools>=4.8.7nb1
-BUILDLINK_PKGSRCDIR.qt4-tools?=	../../x11/qt4-tools
-BUILDLINK_DEPMETHOD.qt4-tools?=	build
+BUILDLINK_ABI_DEPENDS.qt4-tools+=	qt4-tools>=4.8.7nb16
+BUILDLINK_PKGSRCDIR.qt4-tools?=		../../x11/qt4-tools
+BUILDLINK_DEPMETHOD.qt4-tools?=		build
 
 .include "../../x11/qt4-libs/buildlink3.mk"
 
@@ -16,8 +16,8 @@ CONFIGURE_ENV+=		UIC="${QTDIR}/bin/uic"
 MAKE_ENV+=		UIC="${QTDIR}/bin/uic"
 CONFIGURE_ENV+=		QMAKE="${QTDIR}/bin/qmake"
 MAKE_ENV+=		QMAKE="${QTDIR}/bin/qmake"
-CMAKE_ARGS+=		-DQT_UIC_EXECUTABLE=${QTDIR}/bin/uic
-CMAKE_ARGS+=		-DQT_QMAKE_EXECUTABLE=${QTDIR}/bin/qmake
+CMAKE_CONFIGURE_ARGS+=		-DQT_UIC_EXECUTABLE=${QTDIR}/bin/uic
+CMAKE_CONFIGURE_ARGS+=		-DQT_QMAKE_EXECUTABLE=${QTDIR}/bin/qmake
 
 # the way the spec files are currently instealled via pkgsrc, they
 # are all identical anyway, so just pick one and point to it.

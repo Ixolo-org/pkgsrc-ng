@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2026/01/11 09:34:02 adam Exp $
+
+BLAKE2s (octoprint_pisupport-2025.7.23.tar.gz) = 2e620461898c8d50d59c14ead0f28b2b74f1b005cc7d3b474f056536bcab452d
+SHA512 (octoprint_pisupport-2025.7.23.tar.gz) = 582f37be67962af9ef8c94039dfc2fdfab48628ea007f2b1cbb79d7c4134847df5273cb6e698f14c680a7fc48aad55250e633c9bcc2e351c6726dd7d161f40b2
+Size (octoprint_pisupport-2025.7.23.tar.gz) = 31818 bytes

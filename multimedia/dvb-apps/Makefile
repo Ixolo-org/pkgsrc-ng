@@ -1,15 +1,15 @@
-# $NetBSD: Makefile,v 1.10 2016/07/09 06:38:38 wiz Exp $
+# $NetBSD: Makefile,v 1.17 2026/08/04 20:29:10 wiz Exp $
 #
 
 PKGNAME=	dvb-apps-20110713
-PKGREVISION=	6
+PKGREVISION=	11
 DISTNAME=	148ede2a6809
 DIST_SUBDIR=	dvb-apps
 CATEGORIES=	multimedia
-MASTER_SITES=	http://linuxtv.org/hg/dvb-apps/archive/
+MASTER_SITES=	https://linuxtv.org/hg/dvb-apps/archive/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://linuxtv.org/
+HOMEPAGE=	https://linuxtv.org/
 COMMENT=	Digital Video Broadcasting (DVB) applications
 
 # netbsd-5 does not have dev/dtv/dtvio.h or its associated functionality.
@@ -41,6 +41,12 @@ do-install:
 		gmake DESTDIR=${DESTDIR} prefix=${PREFIX} install
 	cd ${WRKSRC}/util/szap && \
 		gmake DESTDIR=${DESTDIR} prefix=${PREFIX} install
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../converters/libiconv/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

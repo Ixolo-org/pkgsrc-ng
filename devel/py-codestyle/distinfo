@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.16 2025/07/01 19:31:43 wiz Exp $
+
+BLAKE2s (pycodestyle-2.14.0.tar.gz) = 58c7e5b3e3fc9ffc1a213a47ef8ce71fede598284fe4f946c622f0b9e42236a7
+SHA512 (pycodestyle-2.14.0.tar.gz) = 0ab7547d0c950b3bdad4dfa85ed3ac3710dc6086fa79e8b965bccb980d63e44bf4fc2d06e62e11698db95300c3bb9b9e501e34f5991364bcd7f8e388aa8ec154
+Size (pycodestyle-2.14.0.tar.gz) = 39472 bytes

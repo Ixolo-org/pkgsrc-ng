@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 01:02:30 agc Exp $
+$NetBSD: distinfo,v 1.5 2021/10/26 11:14:07 nia Exp $
 
-SHA1 (tex-mparhack-15878/mparhack.tar.xz) = b068486f06a0f5859ffdcb46aa013133925a2be3
-RMD160 (tex-mparhack-15878/mparhack.tar.xz) = d52037672595f1227e4b4a2734bc95b89c0f38fa
-SHA512 (tex-mparhack-15878/mparhack.tar.xz) = ec36af650752b6b5628bccac436891a5564597f358c31a9b6b7e238be2c628936c6c4f02c7dbd96f17d4b9e5134f38e860cb521f3d31fa04a939cf797be0e396
-Size (tex-mparhack-15878/mparhack.tar.xz) = 2772 bytes
+BLAKE2s (mparhack.r59066.tar.xz) = 38654e0efd3f513b17763d3b202cd491768a99340edf8c69f02081827c012c7b
+SHA512 (mparhack.r59066.tar.xz) = 9a4e5a08320095095538eea8c5c5db5dc6d6c99ca3e3a3f5568228b8b52a4b1de98c1118b09626b58ef897f6810d2b43d2b5b416b3687e1bfd3a01506460bce5
+Size (mparhack.r59066.tar.xz) = 2804 bytes

@@ -1,10 +1,10 @@
-# $NetBSD: Makefile,v 1.56 2016/06/08 19:25:20 wiz Exp $
+# $NetBSD: Makefile,v 1.73 2026/07/16 19:06:25 wiz Exp $
 
-DISTNAME=	rxvt-unicode-9.22
-PKGREVISION=	1
+DISTNAME=	rxvt-unicode-9.26
+PKGREVISION=	7
 CATEGORIES=	x11
-MASTER_SITES=	http://dist.schmorp.de/rxvt-unicode/ \
-		http://dist.schmorp.de/rxvt-unicode/Attic/
+MASTER_SITES=	http://dist.schmorp.de/rxvt-unicode/
+MASTER_SITES+=	http://dist.schmorp.de/rxvt-unicode/Attic/
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
@@ -36,5 +36,6 @@ post-install:
 .include "options.mk"
 
 .include "../../x11/libXpm/buildlink3.mk"
+.include "../../x11/libXt/buildlink3.mk"
 .include "../../x11/libX11/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

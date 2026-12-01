@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.7 2016/06/16 04:06:14 markd Exp $
+# $NetBSD: Makefile,v 1.13 2026/03/31 08:01:43 markd Exp $
 
 DISTNAME=	pgfplots.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-1.13
-TEXLIVE_REV=	40966
+PKGNAME=	tex-${DISTNAME:S/./-/}-1.18.2
+TEXLIVE_REV=	77682
 
 MAINTAINER=	minskim@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/pgfplots
+HOMEPAGE=	https://ctan.org/pkg/pgfplots
 COMMENT=	Documentation for tex-pgfplots
 LICENSE=	gnu-gpl-v3
 

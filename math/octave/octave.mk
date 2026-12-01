@@ -1,4 +1,4 @@
-# $NetBSD: octave.mk,v 1.8 2009/04/12 20:46:20 adam Exp $
+# $NetBSD: octave.mk,v 1.10 2023/07/22 09:59:51 adam Exp $
 
 .include "../../mk/bsd.prefs.mk"
 

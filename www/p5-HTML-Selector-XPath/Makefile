@@ -1,19 +1,20 @@
-# $NetBSD: Makefile,v 1.15 2016/07/15 02:50:08 wen Exp $
+# $NetBSD: Makefile,v 1.32 2026/07/16 19:05:58 wiz Exp $
 
-DISTNAME=	HTML-Selector-XPath-0.20
+DISTNAME=	HTML-Selector-XPath-0.28
 PKGNAME=	p5-${DISTNAME}
+PKGREVISION=	3
 CATEGORIES=	www perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=HTML/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/HTML-Selector-XPath/
+HOMEPAGE=	https://metacpan.org/release/HTML-Selector-XPath
 COMMENT=	Perl 5 CSS Selector to XPath compiler
 LICENSE=	${PERL5_LICENSE}
 
-BUILD_DEPENDS+= p5-Test-Base-[0-9]*:../../devel/p5-Test-Base
+TOOL_DEPENDS+=	p5-Test-Base-[0-9]*:../../devel/p5-Test-Base
 
 USE_LANGUAGES=	# empty
-PERL5_PACKLIST= auto/HTML/Selector/XPath/.packlist
+PERL5_PACKLIST=	auto/HTML/Selector/XPath/.packlist
 
 .include "../../lang/perl5/module.mk"
 .include "../../mk/bsd.pkg.mk"

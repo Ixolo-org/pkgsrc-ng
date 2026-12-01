@@ -1,6 +1,6 @@
-$NetBSD: distinfo,v 1.6 2015/11/03 03:27:47 agc Exp $
+$NetBSD: distinfo,v 1.13 2025/01/22 18:16:58 adam Exp $
 
-SHA1 (lpeg-1.0.0.tar.gz) = 64a0920c9243b624a277c987d2219b6c50c43971
-RMD160 (lpeg-1.0.0.tar.gz) = 952b65755901fe02804b72ce6ab1ab8e12aaef60
-SHA512 (lpeg-1.0.0.tar.gz) = a245d2e0b8604121d8b4466052ab5da4f2b1f81c1c4b2579d8d5498920fc351d46fe4159a0b5948d1b377ef9bda410c4bf40ffd228b9f26bf346dfba2a7b9fb7
-Size (lpeg-1.0.0.tar.gz) = 70267 bytes
+BLAKE2s (lpeg-1.1.0.tar.gz) = d3681bbc523cb81bc921bb22ce5a4ccaae8ce593916ba17b573b788b05651e75
+SHA512 (lpeg-1.1.0.tar.gz) = 01b2a4ceb2d110e143603bc63c84a59736ea735dd0ed9866286ba115d41be48d09c9ff21c8e2327974d2296944f6508d50a5c3a18f26ac1d81b8b2fc41f61222
+Size (lpeg-1.1.0.tar.gz) = 78042 bytes
+SHA1 (patch-makefile) = fc723ba72934aa34e1a0febb2dc21cd7b77eb731

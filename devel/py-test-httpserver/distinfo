@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.13 2026/02/15 13:23:58 adam Exp $
+
+BLAKE2s (pytest_httpserver-1.1.5.tar.gz) = 8abdbe36f4f1a09846827d9b60acf584effcae86cc296a42f26f2919a71d7f03
+SHA512 (pytest_httpserver-1.1.5.tar.gz) = 1a5ee0b65922db6623b0f93f7b0f2d4d223ab6f21705bf94f62135695c5e85ce2528fc6cfe7f833fd1170aad092ce924e060c4a47666cadec3fbbdd5a3f67daa
+Size (pytest_httpserver-1.1.5.tar.gz) = 70974 bytes

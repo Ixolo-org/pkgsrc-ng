@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.26 2016/06/08 19:24:02 wiz Exp $
+# $NetBSD: Makefile,v 1.38 2026/07/16 19:04:13 wiz Exp $
 
-DISTNAME=	Math-MatrixReal-2.12
+DISTNAME=	Math-MatrixReal-2.13
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	1
+PKGREVISION=	10
 CATEGORIES=	math perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Math/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Math-MatrixReal/
+HOMEPAGE=	https://metacpan.org/release/Math-MatrixReal
 COMMENT=	Perl module for performing operations on real matrices
 LICENSE=	${PERL5_LICENSE}
 

@@ -1,6 +1,6 @@
-$NetBSD: distinfo,v 1.12 2015/11/24 05:28:32 adam Exp $
+$NetBSD: distinfo,v 1.22 2025/02/20 07:45:46 adam Exp $
 
-SHA1 (picard-1.3.2.tar.gz) = 084fdb184cb1d970dce953dd6c684932d464bf54
-RMD160 (picard-1.3.2.tar.gz) = 37afc7f9739d2af56be5a6ec15350df4b6296262
-SHA512 (picard-1.3.2.tar.gz) = d5613dd0b29f67a754a9449c6ebb29e4f7a519137dbcd29b03e64678ba49c75542573487c1f95047c0ab43630794fd92365a46dc9820347ffd2eae5a04e531be
-Size (picard-1.3.2.tar.gz) = 2047760 bytes
+BLAKE2s (picard-2.13.3.tar.gz) = 93473882bc1515176016851fa6dfba43e9170ac39406293d9e6a15631ea6969f
+SHA512 (picard-2.13.3.tar.gz) = c4698b1dae844328b6b636063871c6f5ddb306270d6520d43df7c38269c432e9eb36fab9e1a3cf8e54a7570bf9f5b8ba48f85b3bb1b28c8b8fe0ec516f084934
+Size (picard-2.13.3.tar.gz) = 6089477 bytes
+SHA1 (patch-setup.py) = d786441b3076928a49c00be8792116b8ce222f80

@@ -1,8 +1,8 @@
-# $NetBSD: Makefile,v 1.19 2016/06/08 19:24:07 wiz Exp $
+# $NetBSD: Makefile,v 1.36 2026/07/16 19:04:21 wiz Exp $
 
 DISTNAME=	DarwinStreamingSrvr5.5.5-Source
 PKGNAME=	DarwinStreamingServer-5.5.5
-PKGREVISION=	9
+PKGREVISION=	20
 CATEGORIES=	net multimedia
 MASTER_SITES=	http://static.macosforge.org/dss/downloads/
 
@@ -13,11 +13,18 @@ LICENSE=	apple-public-source-license
 
 MAKE_JOBS_SAFE=	no
 
-RESTRICTED=	Under APSL (see http://www.opensource.apple.com/apsl/).
-NO_BIN_ON_CDROM=${RESTRICTED}
-NO_BIN_ON_FTP=	${RESTRICTED}
+RESTRICTED=		Under APSL (see http://www.opensource.apple.com/apsl/).
+NO_BIN_ON_CDROM=	${RESTRICTED}
+NO_BIN_ON_FTP=		${RESTRICTED}
 
 USE_LANGUAGES=	c c++
+
+# Fails with C++14 default language
+FORCE_CXX_STD=	c++03
+
+# 5.5.5 does this in StrPtrLen.cpp, function StrPtrLen::NumEqualIgnoreCase.
+# Fixed in 6.0.3
+BUILDLINK_TRANSFORM+=	rm:-Werror=char-subscripts
 
 MAKE_FILE=	Makefile.POSIX
 MAKE_ENV+=	CCOMP=${CC:Q} CPLUS=${CXX:Q}\ -fPIC LINKER=${CXX:Q}
@@ -70,46 +77,25 @@ REPLACE_PERL+=	WebAdmin/WebAdminHtml/view_broadcast.cgi
 REPLACE_PERL+=	WebAdmin/src/streamingadminserver.pl
 REPLACE_PERL+=	WinNTSupport/WinPasswdAssistant.pl
 
-REQUIRE_DIRS+=	${PKG_SYSCONFDIR}/streaming
-CONF_FILES=	share/examples/streaming/qtgroups ${PKG_SYSCONFDIR}/streaming/qtgroups
-CONF_FILES+=	share/examples/streaming/qtusers ${PKG_SYSCONFDIR}/streaming/qtusers
-CONF_FILES+=	share/examples/streaming/relayconfig.xml-Sample ${PKG_SYSCONFDIR}/streaming/relayconfig.xml
-CONF_FILES+=	share/examples/streaming/streamingserver.xml-POSIX ${PKG_SYSCONFDIR}/streaming/streamingserver.xml
+PKG_SYSCONFSUBDIR=	streaming
+CONF_FILES=		share/examples/streaming/qtgroups ${PKG_SYSCONFDIR}/qtgroups
+CONF_FILES+=		share/examples/streaming/qtusers ${PKG_SYSCONFDIR}/qtusers
+CONF_FILES+=		share/examples/streaming/relayconfig.xml-Sample ${PKG_SYSCONFDIR}/relayconfig.xml
+CONF_FILES+=		share/examples/streaming/streamingserver.xml-POSIX ${PKG_SYSCONFDIR}/streamingserver.xml
 
 SUBST_CLASSES+=		makefile
-SUBST_STAGE.makefile=	post-patch
+SUBST_STAGE.makefile=	pre-configure
 SUBST_MESSAGE.makefile=	Fixing Makefiles
-SUBST_FILES.makefile+=	APIModules/QTSSDemoAuthorizationModule.bproj/Makefile.POSIX
-SUBST_FILES.makefile+=	APIModules/QTSSHomeDirectoryModule/Makefile.POSIX
-SUBST_FILES.makefile+=	APIModules/QTSSRawFileModule.bproj/Makefile.POSIX
-SUBST_FILES.makefile+=	APIModules/QTSSRefMovieModule/Makefile.POSIX
-SUBST_FILES.makefile+=	APIModules/QTSSSpamDefenseModule.bproj/Makefile.POSIX
-SUBST_FILES.makefile+=	APIStubLib/makefile.apistublib.POSIX
-SUBST_FILES.makefile+=	CommonUtilitiesLib/Makefile.POSIX
-SUBST_FILES.makefile+=	HTTPUtilitiesLib/Makefile.POSIX
-SUBST_FILES.makefile+=	MP3Broadcaster/Makefile.POSIX
-SUBST_FILES.makefile+=	Makefile.POSIX
-SUBST_FILES.makefile+=	PlaylistBroadcaster.tproj/Makefile.POSIX
-SUBST_FILES.makefile+=	QTFileLib/Makefile.POSIX
-SUBST_FILES.makefile+=	QTFileTools/QTBroadcaster.tproj/Makefile.POSIX
-SUBST_FILES.makefile+=	QTFileTools/QTFileInfo.tproj/Makefile.POSIX
-SUBST_FILES.makefile+=	QTFileTools/QTFileTest.tproj/Makefile.POSIX
-SUBST_FILES.makefile+=	QTFileTools/QTRTPFileTest.tproj/Makefile.POSIX
-SUBST_FILES.makefile+=	QTFileTools/QTRTPGen.tproj/Makefile.POSIX
-SUBST_FILES.makefile+=	QTFileTools/QTSDPGen.tproj/Makefile.POSIX
-SUBST_FILES.makefile+=	QTFileTools/QTSampleLister.tproj/Makefile.POSIX
-SUBST_FILES.makefile+=	QTFileTools/QTTrackInfo.tproj/Makefile.POSIX
-SUBST_FILES.makefile+=	StreamingProxy.tproj/Makefile.POSIX
-SUBST_FILES.makefile+=	qtpasswd.tproj/Makefile.POSIX
+SUBST_FILES.makefile=	Makefile.POSIX */Makefile.POSIX */*/Makefile.POSIX
 SUBST_SED.makefile+=	-e "s|-O[023]||"
 
 SUBST_CLASSES+=		path
-SUBST_STAGE.path=	post-patch
+SUBST_STAGE.path=	pre-configure
 SUBST_MESSAGE.path=	Fixing paths
 SUBST_FILES.path+=	defaultPaths.h
 SUBST_FILES.path+=	WebAdmin/src/streamingadminserver.pl
 SUBST_FILES.path+=	streamingserver.xml-POSIX
-SUBST_SED.path+=	-e "s|/etc/streaming|${PKG_SYSCONFDIR}/streaming|"
+SUBST_SED.path+=	-e "s|/etc/streaming|${PKG_SYSCONFDIR}|"
 SUBST_SED.path+=	-e "s|/movies|/share/streaming/movies|"
 SUBST_SED.path+=	-e "s|/usr/local|${PREFIX}|"
 SUBST_SED.path+=	-e "s|/sbin/StreamingServer|/libexec/StreamingServer|"
@@ -118,7 +104,7 @@ SUBST_SED.path+=	-e "s|/var/streaming/playlists|${PREFIX}/share/streaming/playli
 SUBST_SED.path+=	-e "s|/var/streaming/logs|${VARBASE}/log/streaming|"
 
 SUBST_CLASSES+=		conf
-SUBST_STAGE.conf=	post-patch
+SUBST_STAGE.conf=	pre-configure
 SUBST_MESSAGE.conf=	Fixing configuration file
 SUBST_FILES.conf+=	WebAdmin/streamingadminserver.conf
 SUBST_SED.conf+=	-e "s|/Library/QuickTimeStreaming/AdminHtml|${PREFIX}/share/streaming/AdminHtml|"

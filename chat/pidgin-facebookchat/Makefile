@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.34 2013/02/16 11:20:32 wiz Exp $
+# $NetBSD: Makefile,v 1.57 2026/09/02 19:01:09 wiz Exp $
 
 DISTNAME=	pidgin-facebookchat-source-1.69
 PKGNAME=	${DISTNAME:S/-source-/-/}
-PKGREVISION=	16
+PKGREVISION=	37
 CATEGORIES=	chat
 MASTER_SITES=	http://pidgin-facebookchat.googlecode.com/files/
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://code.google.com/p/pidgin-facebookchat/
+HOMEPAGE=	https://github.com/dequis/purple-facebook
 COMMENT=	Plugin for pidgin to support Facebook IM
 LICENSE=	gnu-gpl-v3 # or later
 
@@ -16,7 +16,7 @@ DEPENDS+=	pidgin>=2.7.9:../../chat/pidgin
 
 WRKSRC=		${WRKDIR}/${PKGBASE}
 
-SUBST_CLASSES+=	paths
+SUBST_CLASSES+=		paths
 SUBST_STAGE.paths=	pre-configure
 SUBST_MESSAGE.paths=	Fixing absolute paths.
 SUBST_FILES.paths=	Makefile

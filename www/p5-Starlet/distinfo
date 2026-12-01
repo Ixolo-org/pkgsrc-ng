@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.10 2016/07/09 07:05:56 wen Exp $
+$NetBSD: distinfo,v 1.14.40.1 2026/11/11 19:11:09 maya Exp $
 
-SHA1 (Starlet-0.30.tar.gz) = 31bee234b1f3f15ded8db4fac2ab744296d429d3
-RMD160 (Starlet-0.30.tar.gz) = 1fa18408286e2f770e51fb29406ac81b4cd94608
-SHA512 (Starlet-0.30.tar.gz) = 24ee9c3ea6a0f90cef1f9a4c8657b03133fc64fedc70ffc590b34e45105f7e36cb3be869319e6d42a84dfae23ea6085fe06881d2dd7e88f04ba53619c80eeba1
-Size (Starlet-0.30.tar.gz) = 110843 bytes
+BLAKE2s (Starlet-0.33.tar.gz) = 39d5535d3496a940f09ab0ce4ac958a0c0b5933762fc2920202c05dfd6253bb1
+SHA512 (Starlet-0.33.tar.gz) = 027dbe81b6dc8fbfe29d8d13acf850bc086aed11d6b7dec38a7157498ebd86ab095472a12cb959d7ae9002daaac503fbca9cba4616356d4f0a19ff65eb17f421
+Size (Starlet-0.33.tar.gz) = 114503 bytes

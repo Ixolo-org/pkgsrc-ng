@@ -1,34 +1,37 @@
-# $NetBSD: Makefile,v 1.3 2016/08/03 10:22:40 adam Exp $
+# $NetBSD: Makefile,v 1.39 2026/09/02 19:01:47 wiz Exp $
 #
 
-DISTNAME=	codeblocks_16.01
-PKGNAME=	${DISTNAME:S/_/-/}
-PKGREVISION=	1
+DISTNAME=	codeblocks-20.03
+PKGREVISION=	20
 CATEGORIES=	editors x11
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=codeblocks/}
+EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	http://www.codeblocks.org/
 COMMENT=	Open source, cross platform, free C++ IDE
 LICENSE=	gnu-gpl-v3
 
-WRKSRC=		${WRKDIR}/${PKGNAME_NOREV}.release
 GNU_CONFIGURE=	yes
 USE_LIBTOOL=	yes
 USE_TOOLS+=	pkg-config gmake
-USE_LANGUAGES=	c c++
+USE_LANGUAGES=	c c++11
 
-CONFIGURE_ARGS+=	--with-contrib-plugins=AutoVersioning,BrowseTracker,byogames,cbkoders,codesnippets,codestat,dragscroll,envvars,help,keybinder,libfinder,profiler,regex,exporter,symtab
+.include "../../mk/bsd.prefs.mk"
+
+.if !empty(PKGSRC_COMPILER:M*gcc*)
+CONFIGURE_ARGS+=	--disable-pch
+.endif
+
+#CONFIGURE_ARGS+=	--disable-gtk-notebook
+CONFIGURE_ARGS+=	--with-contrib-plugins=AutoVersioning,BrowseTracker,-MouseSap,byogames,cbkoders,codesnippets,codestat,dragscroll,envvars,help,keybinder,libfinder,profiler,regex,exporter,symtab
 # wxsmith makes error in build process
 
-BUILD_DEPENDS+=	zip-[0-9]*:../../archivers/zip
+CXXFLAGS.Linux+=	-std=c++11
+
+TOOL_DEPENDS+=	zip-[0-9]*:../../archivers/zip
 
 PKGCONFIG_OVERRIDE+=	codeblocks.pc.in
-
-.include "../../mk/compiler.mk"
-.if !empty(PKGSRC_COMPILER:Mclang)
-CXXFLAGS+=	-std=c++11
-.endif
 
 .include "../../databases/shared-mime-info/mimedb.mk"
 .include "../../graphics/hicolor-icon-theme/buildlink3.mk"

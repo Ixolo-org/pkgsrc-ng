@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2026/09/02 15:11:01 adam Exp $
+
+BLAKE2s (colorlog-6.12.0.tar.gz) = b6bb8be7722262a25ff44356bcbeab11f03b0cc6c7ff587d08b68a371eb501ed
+SHA512 (colorlog-6.12.0.tar.gz) = 2a5e00b58ce72e163b276b4f69db71943bea27e8cc832f74343b1931716242228b09bbba965bcdecf7d16944b88eab301ab1d33dfc8862d2f7bedfba10dc4dd2
+Size (colorlog-6.12.0.tar.gz) = 18151 bytes

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2024/06/11 19:42:17 adam Exp $
+
+BLAKE2s (requests_kerberos-0.15.0.tar.gz) = efc31a4fa1732d14ee3365923758345f3529fb0af5cf86f0c78de8ce64736ba0
+SHA512 (requests_kerberos-0.15.0.tar.gz) = 1c5238793b3414f9e59e66333ae3921433628a479b337fbe455fce6393f832411ef5d8836618a7080b2976c2776d03fad67d3964c25ddd21607fc85cb75a1edf
+Size (requests_kerberos-0.15.0.tar.gz) = 24410 bytes

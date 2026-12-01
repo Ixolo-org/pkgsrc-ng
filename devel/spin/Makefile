@@ -1,27 +1,26 @@
-# $NetBSD: Makefile,v 1.4 2015/04/18 20:41:10 joerg Exp $
+# $NetBSD: Makefile,v 1.8 2026/02/09 07:13:13 wiz Exp $
 
-DISTNAME=	spin525
-PKGNAME=	spin-5.2.5
+DISTNAME=	spin-6.5.2
 CATEGORIES=	devel
-MASTER_SITES=	http://spinroot.com/spin/Src/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=nimble-code/}
+GITHUB_PROJECT=	Spin
+GITHUB_TAG=	version-${PKGVERSION_NOREV}
 
 MAINTAINER=	agc@NetBSD.org
-HOMEPAGE=	http://spinroot.com/spin/whatispin.html
-COMMENT=	Formal correctness prover
-LICENSE=	spin-license
+HOMEPAGE=	https://spinroot.com/spin/whatispin.html
+COMMENT=	Tool for formal verification of multi-threaded software applications
+LICENSE=	modified-bsd
 
-# yacc output used without dependency
-MAKE_JOBS_SAFE=	no
-
-INSTALLATION_DIRS=	bin ${PKGMANDIR}/man1
-
-WRKSRC=		${WRKDIR}/Spin/Src5.2.5
-USE_TOOLS+=	yacc
+WRKSRC=		${WRKDIR}/Spin-${GITHUB_TAG}
+USE_TOOLS+=	pax yacc
 MAKE_FILE=	makefile
-BUILD_TARGET=	spin
+MAKE_FLAGS=	CC=${CC:Q}
+
+INSTALLATION_DIRS=	bin ${PKGMANDIR}/man1 share/examples/spin
 
 do-install:
-	${INSTALL_PROGRAM} ${WRKSRC}/spin ${DESTDIR}${PREFIX}/bin/spin
-	${INSTALL_MAN} ${WRKDIR}/Spin/Man/spin.1 ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1/spin.1
+	${INSTALL_PROGRAM} ${WRKSRC}/Src/spin ${DESTDIR}${PREFIX}/bin
+	${INSTALL_MAN} ${WRKSRC}/Man/spin.1 ${DESTDIR}${PREFIX}/${PKGMANDIR}/man1/spin.1
+	cd ${WRKSRC}/Examples && ${PAX} -pp -rw * ${DESTDIR}${PREFIX}/share/examples/spin
 
 .include "../../mk/bsd.pkg.mk"

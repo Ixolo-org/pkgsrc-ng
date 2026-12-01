@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.3 2025/01/31 08:08:47 pho Exp $
+
+BLAKE2s (semirings-0.7.tar.gz) = 64da4fea55a9ebc6aa9b65a826e11bcfebfb456c2d5a7f817df05510620c5315
+SHA512 (semirings-0.7.tar.gz) = 3412be4bdfc79db6d2f3f6d8d0214169c45adc9fd4b60171b832a5ce45d75b648fd63e2ab42db8ed9c63f18b2ad5a3d7987040837bc21deeb34269f98f86d74e
+Size (semirings-0.7.tar.gz) = 21947 bytes

@@ -1,46 +1,37 @@
-# $NetBSD: Makefile,v 1.6 2016/02/26 10:32:47 jperkin Exp $
-#
+# $NetBSD: Makefile,v 1.13 2023/12/22 18:26:19 zafer Exp $
 
-DISTNAME=	ispell-3.4.00
+.include	"../../textproc/ispell/Makefile.common"
+
 PKGNAME=	${DISTNAME:S/-/-${DICT_LANG}-/1}
 CATEGORIES=	textproc
-MASTER_SITES=	http://fmg-www.cs.ucla.edu/geoff/tars/
+MASTER_SITES=	https://www.cs.hmc.edu/~geoff/tars/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ficus-www.cs.ucla.edu/geoff/ispell.html
+HOMEPAGE=	https://www.cs.hmc.edu/~geoff/ispell.html
 COMMENT=	British dictionary for interactive spelling checker
 
 CONFLICTS+=	ispell-british-[0-9]*
 DEPENDS+=	ispell>=3.3.02:../../textproc/ispell
 
-PATCHDIR=	${.CURDIR}/../../textproc/ispell/patches
-DISTINFO_FILE=	${.CURDIR}/../../textproc/ispell/distinfo
-
-BUILD_TARGET=	config.sh all-languages
+WRKSRC=	${WRKDIR}/${DISTNAME}/languages/english
 
 DICT_LANG=	british
 
-MAKE_FLAGS+=	TMPDIR=${WRKDIR:Q}
-
 INSTALLATION_DIRS=	lib
-MAKE_JOBS_SAFE=		no
 
 OPSYSVARS+=	WORDS
 WORDS.SunOS=	/usr/dict/words
 WORDS.*=	/usr/share/dict/words
 
-do-configure:
-	cd ${WRKSRC};							\
-	${SED} -e 's|/usr/local|${PREFIX}|g' <local.h.bsd >local.h;	\
-	${ECHO} "#define LANGUAGES \"{${DICT_LANG},MASTERDICTS=${DICT_LANG}.xlg,HASHFILES=${DICT_LANG}xlg.hash,EXTRADICT=}\""  >>local.h; \
-	${ECHO} '#define MASTERHASH "${DICT_LANG}xlg.hash"'  >> local.h ;	\
-	${ECHO} "#undef WORDS"  >> local.h ;				\
-	${ECHO} '#define WORDS   "${WORDS}"'  >> local.h
+do-build:
+	cd ${WRKSRC};						\
+	${MAKE} CONFIG= MUNCHLIST=${PREFIX}/bin/munchlist VARIANTS=british \
+	  EXTRADICT=${WORDS} SHELLDEBUG=+vx AFFIXES=english.aff english.xlg+; \
+	${MAKE} CONFIG= BUILDHASH=${PREFIX}/bin/buildhash EXTRADICT=${WORDS} \
+	  AFFIXES=english.aff SHELLDEBUG=+vx xlg+.hash
 
 do-install:
-	${CP} ${WRKSRC}/languages/${DICT_LANG}/${DICT_LANG}xlg.hash ${DESTDIR}${PREFIX}/lib
-	cd ${DESTDIR}${PREFIX}/lib;					\
-	${RM} -f ${DICT_LANG}.hash;					\
-	${LN} ${DICT_LANG}xlg.hash ${DICT_LANG}.hash
+	${INSTALL_DATA} ${WRKSRC}/english.aff ${DESTDIR}${PREFIX}/lib/${DICT_LANG}.aff
+	${INSTALL_DATA} ${WRKSRC}/xlg+.hash ${DESTDIR}${PREFIX}/lib/${DICT_LANG}.hash
 
 .include "../../mk/bsd.pkg.mk"

@@ -1,9 +1,6 @@
-$NetBSD: distinfo,v 1.14 2015/11/03 03:32:23 agc Exp $
+$NetBSD: distinfo,v 1.24 2025/04/19 00:29:37 agc Exp $
 
-SHA1 (vile-9.8.tgz) = d99f41479fa9726147301193a0e10e4282e4779c
-RMD160 (vile-9.8.tgz) = 83a0a76be2e2914a193de9c61b7f1a7d159068df
-SHA512 (vile-9.8.tgz) = daaaa33e79b970d753c5c0c4972f4e8f91aa8a26c813dc8755bb7eff60cefaf4766b08a77e210d1c8fabd39ecf7093b5ea819f35cc1f3ea8122b48d4b5e2dfe8
-Size (vile-9.8.tgz) = 2109000 bytes
-SHA1 (patch-filters_filters.h) = b960ebd709e0808837ab5a17af6cc05cf4675d96
-SHA1 (patch-filters_makefile.in) = c2127de2f65ee09bce3ee0fd9163be95bf686c61
-SHA1 (patch-makefile.in) = 758c8864da18c4929a2287a9fe7ebbedd45352fe
+BLAKE2s (vile-9.8za.tgz) = da86d4a6af9a4d69354662053c02c3fb34f595f678c11764c98cd237af74af2a
+SHA512 (vile-9.8za.tgz) = 0a3cda7e30b4df24d234c5e6db7ba26f50b1b101ca8f1e700872169e158aa42d6f25ae6243a9671badbdcb8359d3e430f658407470fc1bd70e166f17d1c2c261
+Size (vile-9.8za.tgz) = 2496214 bytes
+SHA1 (patch-opers.c) = c8cbb391e673adb132b4f1992f0e705302a65372

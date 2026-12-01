@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.12 2016/06/08 19:23:33 wiz Exp $
+# $NetBSD: Makefile,v 1.23 2026/07/16 19:03:23 wiz Exp $
 #
 
 DISTNAME=	Template-Plugin-VMethods-0.03
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	8
+PKGREVISION=	18
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Template/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Template-Plugin-VMethods/
+HOMEPAGE=	https://metacpan.org/release/Template-Plugin-VMethods
 COMMENT=	Install virtual methods into the Template Toolkit
 
 USE_LANGUAGES=		# empty

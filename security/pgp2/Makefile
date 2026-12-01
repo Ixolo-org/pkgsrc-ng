@@ -1,19 +1,18 @@
-# $NetBSD: Makefile,v 1.55 2012/10/23 18:16:49 asau Exp $
+# $NetBSD: Makefile,v 1.60 2021/04/24 11:44:50 wiz Exp $
 
 DISTNAME=	pgp263is
 PKGREVISION=	1
 CATEGORIES=	security
-MASTER_SITES=	ftp://ftp.ifi.uio.no/pub/pgp/2.x/src/ \
-		ftp://ftp.kiarchive.ru/pub/unix/crypto/pgp/
+#MASTER_SITES=	ftp://ftp.ifi.uio.no/pub/pgp/2.x/src/
+#MASTER_SITES+=	ftp://ftp.kiarchive.ru/pub/unix/crypto/pgp/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.pgpi.org/
+#HOMEPAGE=	http://www.pgpi.org/
 COMMENT=	Public-key encryption and digital signature utility (v2)
-# use of IDEA as crypto function
-LICENSE=	idea-license
+LICENSE=	pgp2-license
 
+USE_TOOLS+=	tar
 WRKSRC=		${WRKDIR}/src
-CRYPTO=		yes
 
 .include "options.mk"
 

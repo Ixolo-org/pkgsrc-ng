@@ -1,17 +1,19 @@
-# $NetBSD: Makefile,v 1.52 2016/09/08 14:28:12 joerg Exp $
+# $NetBSD: Makefile,v 1.62 2025/06/01 19:07:23 triaxx Exp $
 
-PKGNAME=	bootstrap-mk-files-20160908
+PKGNAME=	bootstrap-mk-files-20250601
 CATEGORIES=	pkgtools
 
 CONFLICTS+=	mk-files-[0-9]*
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.pkgsrc.org/
+HOMEPAGE=	https://www.pkgsrc.org/
 COMMENT=	*.mk files for the bootstrap bmake utility
 LICENSE=	original-bsd
 
-NO_PKGTOOLS_REQD_CHECK=	# defined
-BOOTSTRAP_PKG=	yes
+POLICY_UPDATE_LIMITED=	bootstrap
+
+NO_PKGTOOLS_REQD_CHECK=	yes
+BOOTSTRAP_PKG=		yes
 
 NO_BUILD=	yes
 
@@ -20,7 +22,7 @@ USE_TOOLS+=	sed
 INSTALLATION_DIRS=	share/mk
 
 do-extract:
-	@${CP} -R ${FILESDIR} ${WRKSRC}
+	${RUN} ${CP} -R ${FILESDIR} ${WRKSRC}
 
 do-configure:
 	cd ${WRKSRC}; for file in bsd.* sys.mk; do			\

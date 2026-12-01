@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.8 2024/03/20 10:40:03 markd Exp $
+
+BLAKE2s (listofitems.r70579.tar.xz) = b47d8eeb28f067e2a67f6e080f6ce0b15ab30849d204c2893a6b141d088e96c6
+SHA512 (listofitems.r70579.tar.xz) = 808395fdb8c7b9ec738e26eb582fbcf4555291695dff70558d415b34c640cbc4362be358ec35582be18066ff419718f70ca2be65ee30aee85d2fd57d7cd7b6a0
+Size (listofitems.r70579.tar.xz) = 7760 bytes

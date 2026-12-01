@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.1 2013/04/10 17:46:20 rodent Exp $
+# $NetBSD: Makefile,v 1.5 2025/11/17 11:01:28 wiz Exp $
 #
 
 DISTNAME=	aspell6-bg-4.1-0
@@ -7,8 +7,8 @@ CATEGORIES=	textproc
 MASTER_SITES=	${MASTER_SITE_GNU:=aspell/dict/bg/}
 EXTRACT_SUFX=	.tar.bz2
 
-MAINTAINER=	rodent@NetBSD.org
-HOMEPAGE=	http://bgoffice.sourceforge.net/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://bgoffice.sourceforge.net/
 COMMENT=	Bulgarian language support for aspell
 LICENSE=	gnu-gpl-v2
 

@@ -1,18 +1,18 @@
-# $NetBSD: Makefile,v 1.8 2015/05/05 16:44:41 wiz Exp $
+# $NetBSD: Makefile,v 1.14 2020/05/10 04:31:41 markd Exp $
 
 DISTNAME=	cm
-PKGNAME=	tex-${DISTNAME}-2014
+PKGNAME=	tex-${DISTNAME}-2018.49028
+PKGREVISION=	1
 CATEGORIES=	fonts
-TEXLIVE_REV=	32865
+TEXLIVE_REV=	49028
 
 MAINTAINER=	minskim@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/cm
+HOMEPAGE=	https://ctan.org/pkg/cm
 COMMENT=	Computer Modern fonts
 #LICENSE=	knuth
 
-CONFLICTS+=	teTeX-texmf<=3.0nb11
-
 TEX_MIXEDMAP_FILES+=	cmtext-bsr-interpolated.map
 
+TEXLIVE_UNVERSIONED=	yes
 .include "../../print/texlive/package.mk"
 .include "../../mk/bsd.pkg.mk"

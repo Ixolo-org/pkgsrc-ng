@@ -1,14 +1,10 @@
-$NetBSD: distinfo,v 1.32 2016/04/03 20:23:26 joerg Exp $
+$NetBSD: distinfo,v 1.41 2025/02/20 14:28:46 manu Exp $
 
-SHA1 (gnustep-base-1.24.0.tar.gz) = 4d73df5b5a594213a4c7a0ed97fc04d10c9ced69
-RMD160 (gnustep-base-1.24.0.tar.gz) = 3710966cac708c5f22b1e5eaee456951791a1620
-SHA512 (gnustep-base-1.24.0.tar.gz) = 9232fed3439ee5e514e9c9194ef61ca8f1fbef294dc292e0b8ea0dd782e0e73ffda263f1a9e951e04d5dd379efae609f1f1a6ad4c9a606905a45b5daaa389049
-Size (gnustep-base-1.24.0.tar.gz) = 2947759 bytes
-SHA1 (patch-Headers_GNUstepBase_GSConfig.h.in) = be5b7e9fd79dcb08a260caaf3092ddf7975ebbdc
-SHA1 (patch-SSL_configure) = ef8d92f4b4bca562ee420324eba299fb177ac8a4
-SHA1 (patch-Tools_gdomap.c) = 380ce89baa8e07ac63c44e80aea6185e41d6ee9b
-SHA1 (patch-aa) = f1298afa2775a45e0c9a04752ab28e5d8e898965
-SHA1 (patch-ab) = 1d56de33bc1320962b763ab6b7b50c38751e3210
+BLAKE2s (gnustep-base-1.31.0.tar.gz) = 4b4eff1b53eaab4d366f5ce795bc17a13c2dc8e0643c0bcc212184a8cf0ba82f
+SHA512 (gnustep-base-1.31.0.tar.gz) = 351c738b1c997174a4b5e5ed3a81c4bee68c2dfdb4c907b2c39a6c5ec713eae7f126ac9e99a7c45e5af83fad55c8c136e5cc7ce5c83ed278f964422b4cffed76
+Size (gnustep-base-1.31.0.tar.gz) = 3836883 bytes
+SHA1 (patch-Source_NSProcessInfo.m) = ed32b0ecb2533b95138e4e566bbb801611925b74
+SHA1 (patch-ab) = 1eb9746ae2cb8ba9c02d6131c4d797b210318851
 SHA1 (patch-ac) = 4e8e209ad202385948d0f4b0d29e5e61e01da410
-SHA1 (patch-ad) = b9ea5311cd1179e3e2a893fb3ba5325d98143a96
-SHA1 (patch-af) = e1a6f17dd2a70d9bf2b8e92a1ebe111bb105dbc9
+SHA1 (patch-ad) = 7ed4fb7a6a40deebe85badb483307e2d70c8f6fe
+SHA1 (patch-configure) = 26ca8f745c27f44675f13113c767958eb021207b

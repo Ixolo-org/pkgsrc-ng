@@ -1,22 +1,19 @@
-# $NetBSD: Makefile,v 1.48 2016/09/11 17:03:25 taca Exp $
+# $NetBSD: Makefile,v 1.62 2026/08/12 07:01:00 taca Exp $
 
-DISTNAME=	mantisbt-1.3.1
+DISTNAME=	mantisbt-2.25.3
 PKGREVISION=	1
-PKGNAME=	${DISTNAME:S/mantisbt/mantis/}
+PKGNAME=	${PHP_PKG_PREFIX}-${DISTNAME:S/mantisbt/mantis/}
 CATEGORIES=	devel www
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=mantisbt/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.mantisbt.org/
+HOMEPAGE=	https://www.mantisbt.org/
 COMMENT=	PHP/MySQL/web based bugtracking system
 LICENSE=	gnu-gpl-v2
 
-PHP_VERSIONS_ACCEPTED=	56
-
-DEPENDS+=	${PHP_PKG_PREFIX}-json-[0-9]*:../../textproc/php-json
+PHP_REQUIRE_MODULE=	json
 
 NO_BUILD=	YES
-
 USE_TOOLS+=	bash:run pax
 
 APACHE_USER?=		www
@@ -36,15 +33,10 @@ MANTIS_EG=		config_inc.php mantis.conf mantis_offline.php.sample
 SUBST_CLASSES+=		conf
 SUBST_STAGE.conf=	pre-install
 SUBST_FILES.conf=	mantis.conf
-SUBST_SED.conf=		-e "s|@MANTIS_HOME@|${MANTIS_HOME}|g"
+SUBST_VARS.conf=	MANTIS_HOME
 SUBST_MESSAGE.conf=	Fixing configuration files.
 
-REPLACE_BASH+=		scripts/travis_before_script.sh
-
-REPLACE_INTERPRETER+=	php
-REPLACE.php.old=	/usr/bin/php
-REPLACE.php.new=	${PREFIX}/bin/php
-REPLACE_FILES.php=	scripts/*.php
+REPLACE_PHP+=		scripts/*.php
 
 INSTALLATION_DIRS+=	share/doc/mantis ${EGDIR} ${MANTIS_HOME}
 
@@ -55,21 +47,21 @@ post-extract:
 
 do-install:
 	cd ${WRKSRC}/doc && \
-		pax -rwpppm en-US ${DESTDIR}${PREFIX}/share/doc/mantis
+		pax -rwppm en-US ${DESTDIR}${PREFIX}/share/doc/mantis
 
 	${MV} ${WRKSRC}/config/config_inc.php.sample \
 		${WRKSRC}/config_inc.php
 
 .for f in ${MANTIS_EG}
-		${INSTALL_DATA} ${WRKSRC}/${f} ${DESTDIR}${EGDIR}
-		${RM} ${WRKSRC}/${f}
+	${INSTALL_DATA} ${WRKSRC}/${f} ${DESTDIR}${EGDIR}
+	${RM} ${WRKSRC}/${f}
 .endfor
 
 	cd ${WRKSRC} && ${FIND} . -name .cvsignore -print | ${XARGS} ${RM} -f
-	cd ${WRKSRC} && pax -rwpppm . ${DESTDIR}${MANTIS_HOME}
+	cd ${WRKSRC} && pax -rwppm . ${DESTDIR}${MANTIS_HOME}
 
 	cd ${DESTDIR}${MANTIS_HOME} && \
 		${FIND} . -type f | ${XARGS} ${CHMOD} ${SHAREMODE}
 
-.include "../../lang/php/phpversion.mk"
+.include "../../lang/php/compat.mk"
 .include "../../mk/bsd.pkg.mk"

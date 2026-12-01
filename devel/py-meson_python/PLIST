@@ -1,0 +1,23 @@
+@comment $NetBSD: PLIST,v 1.5 2026/09/08 11:48:18 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSES/MIT.txt
+${PYSITELIB}/mesonpy/__init__.py
+${PYSITELIB}/mesonpy/__init__.pyc
+${PYSITELIB}/mesonpy/__init__.pyo
+${PYSITELIB}/mesonpy/_editable.py
+${PYSITELIB}/mesonpy/_editable.pyc
+${PYSITELIB}/mesonpy/_editable.pyo
+${PYSITELIB}/mesonpy/_rpath.py
+${PYSITELIB}/mesonpy/_rpath.pyc
+${PYSITELIB}/mesonpy/_rpath.pyo
+${PYSITELIB}/mesonpy/_tags.py
+${PYSITELIB}/mesonpy/_tags.pyc
+${PYSITELIB}/mesonpy/_tags.pyo
+${PYSITELIB}/mesonpy/_util.py
+${PYSITELIB}/mesonpy/_util.pyc
+${PYSITELIB}/mesonpy/_util.pyo
+${PYSITELIB}/mesonpy/_wheelfile.py
+${PYSITELIB}/mesonpy/_wheelfile.pyc
+${PYSITELIB}/mesonpy/_wheelfile.pyo

@@ -1,12 +1,11 @@
-# $NetBSD: Makefile,v 1.2 2016/07/09 06:39:08 wiz Exp $
+# $NetBSD: Makefile,v 1.17 2026/03/27 22:55:09 markd Exp $
 
 DISTNAME=	latexdiff
-PKGNAME=	tex-${DISTNAME}-1.1.1
-PKGREVISION=	1
-TEXLIVE_REV=	39223
+PKGNAME=	tex-${DISTNAME}-1.4.0
+TEXLIVE_REV=	77278
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/latexdiff
+HOMEPAGE=	https://ctan.org/pkg/latexdiff
 COMMENT=	Determine and mark up significant differences between LaTeX files
 LICENSE=	gnu-gpl-v3
 

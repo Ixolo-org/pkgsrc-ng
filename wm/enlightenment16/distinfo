@@ -1,0 +1,11 @@
+$NetBSD: distinfo,v 1.21 2026/09/11 01:53:59 gutteridge Exp $
+
+BLAKE2s (e16-1.0.32.tar.gz) = 6b2f17147e4e582258f0881519bfcb8e98e1b59f5e72d4365f199f2304adef96
+SHA512 (e16-1.0.32.tar.gz) = df01d34655b65725b5e51e2066af8e9ece478d1ccf1b54dcec4a56fba55f8e308b9a0494b868512cce153e3be01547026aa232d1f82e1caee67393acc83c65ca
+Size (e16-1.0.32.tar.gz) = 2426206 bytes
+SHA1 (patch-ac) = a74b2ff4636974a4031629bb377fa648cf66252f
+SHA1 (patch-src_aclass.c) = 28998ce487b03ecb1c1cf70b526b6004b3574706
+SHA1 (patch-src_econfig.c) = c18fdef217e086c0a146aa6f2dbb03861252c850
+SHA1 (patch-src_finders.c) = b256e091beb877399c011c7f6f20a0f88fe31e5d
+SHA1 (patch-src_parse.c) = c84f19a9b5c7afe1a77db3e3159005d152b18401
+SHA1 (patch-src_string.c) = e61f83c9a56cc7f986e605f70a4e8169ab2ac4de

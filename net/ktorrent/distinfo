@@ -1,8 +1,5 @@
-$NetBSD: distinfo,v 1.18 2015/11/04 00:35:07 agc Exp $
+$NetBSD: distinfo,v 1.24 2026/09/06 11:03:05 markd Exp $
 
-SHA1 (ktorrent-4.3.1.tar.bz2) = 6b56bab48dd07805225c3d4d5d5d1c4c1def241e
-RMD160 (ktorrent-4.3.1.tar.bz2) = 612bb133241653902fbe6d34f8fdce94338e71b3
-SHA512 (ktorrent-4.3.1.tar.bz2) = bf1fa144295cb00fccce3a511afe845bc7bf42d77d70205f5893686e7b1fa78c5799c46c7e4e04435ab6fdd4bc9b3b4a25bffb2c5538a25af36302c60742900e
-Size (ktorrent-4.3.1.tar.bz2) = 2943708 bytes
-SHA1 (patch-plugins_webinterface_httpresponseheader.cpp) = e9a32ad9af676a329079fb6cff3510baffacbf5e
-SHA1 (patch-plugins_webinterface_httpresponseheader.h) = f89ff3151b0153cf6bc58d379aa3a2981e760d9b
+BLAKE2s (ktorrent-26.08.0.tar.xz) = 2f6f4c5dc76c53e78a010457187a68f22e13a3a3fa45981f9e4ea7cb77c7d508
+SHA512 (ktorrent-26.08.0.tar.xz) = a35a6fa9b81c34621dbe6d27b6d57d09faec55228aad002c07c5d007e11255729707b67eecbd31f1bd313a770b17e0003830ba8fbfe9fc382239eb71612252b1
+Size (ktorrent-26.08.0.tar.xz) = 2253364 bytes

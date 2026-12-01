@@ -1,19 +1,19 @@
-# $NetBSD: Makefile,v 1.12 2016/06/08 19:23:35 wiz Exp $
+# $NetBSD: Makefile,v 1.24 2026/07/16 19:03:27 wiz Exp $
 #
 
 DISTNAME=	Test-CPAN-Meta-YAML-0.25
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	2
+PKGREVISION=	12
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Test/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Test-CPAN-Meta-YAML/
+HOMEPAGE=	https://metacpan.org/release/Test-CPAN-Meta-YAML
 COMMENT=	Perl 5 module to validate the META.yml file in a distribution
 LICENSE=	artistic-2.0
 
-BUILD_DEPENDS+=	p5-Test-Pod>=1.0:../../devel/p5-Test-Pod
-BUILD_DEPENDS+=	p5-Test-Pod-Coverage>=0.08:../../devel/p5-Test-Pod-Coverage
+TOOL_DEPENDS+=	p5-Test-Pod>=1.0:../../devel/p5-Test-Pod
+TOOL_DEPENDS+=	p5-Test-Pod-Coverage>=0.08:../../devel/p5-Test-Pod-Coverage
 
 DEPENDS+=	p5-Test-YAML-Valid>=0.03:../../devel/p5-Test-YAML-Valid
 DEPENDS+=	p5-YAML-[0-9]*:../../textproc/p5-YAML

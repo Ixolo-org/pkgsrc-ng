@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.35 2016/08/03 10:22:43 adam Exp $
+# $NetBSD: Makefile,v 1.62 2026/09/02 19:01:56 wiz Exp $
 #
 
 DISTNAME=	ptyusart-0.3.2
 PKGNAME=	gpsim-${DISTNAME}
-PKGREVISION=	25
+PKGREVISION=	50
 CATEGORIES=	emulators
-MASTER_SITES=	http://www-asim.lip6.fr/~bouyer/pic/
+MASTER_SITES=	https://largo.lip6.fr/~bouyer/pic/
 
 MAINTAINER=	bouyer@NetBSD.org
 COMMENT=	Pseudo-tty module for gpsim
@@ -18,8 +18,6 @@ USE_LANGUAGES=	c c++
 
 USE_LIBTOOL=	YES
 USE_TOOLS+=	pkg-config
-
-GCC_REQD+=		3.0
 
 EGDIR=		${PREFIX}/share/examples/gpsim-ptyusart
 INSTALLATION_DIRS=	${EGDIR}

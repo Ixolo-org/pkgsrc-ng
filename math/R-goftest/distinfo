@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2023/06/11 08:42:59 mef Exp $
+
+BLAKE2s (R/goftest_1.2-3.tar.gz) = 90146e2e47ab520c27d921d1be551778f9f05d1c791cd6247fc9f19aa9f6ad36
+SHA512 (R/goftest_1.2-3.tar.gz) = e7ef492d382a177bdebf4dfdd61bb0ad53b47b251f35448251d98684bd842ecdbfa24ee977f12bc61d23bdb4551cebda5bc6f5796b37f6419a8a6ce9dbe4296c
+Size (R/goftest_1.2-3.tar.gz) = 32319 bytes

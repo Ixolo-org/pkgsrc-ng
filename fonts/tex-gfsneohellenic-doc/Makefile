@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.1 2015/05/08 11:27:44 wiz Exp $
+# $NetBSD: Makefile,v 1.4 2022/09/01 10:35:58 markd Exp $
 
 DISTNAME=	gfsneohellenic.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-2014
-TEXLIVE_REV=	31979
+PKGNAME=	tex-${DISTNAME:S/./-/}-1.02
+TEXLIVE_REV=	63944
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/gfsneohellenic
+HOMEPAGE=	https://ctan.org/pkg/gfsneohellenic
 COMMENT=	Documentation for tex-gfsneohellenic
-#LICENSE=	other-free
+LICENSE=	ofl-v1.1
 
 .include "../../print/texlive/package.mk"
 .include "../../mk/bsd.pkg.mk"

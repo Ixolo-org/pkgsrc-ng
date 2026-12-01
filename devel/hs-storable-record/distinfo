@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2023/10/30 03:21:23 pho Exp $
+
+BLAKE2s (storable-record-0.0.7.tar.gz) = d4505006cd2454149b1294d1c19cd3f2bb2c4016263eb6b32ecf182188d6c0f2
+SHA512 (storable-record-0.0.7.tar.gz) = a76c273c1f54c3fe62bf767a0eed11ed01092d73c7c23b8fa86ee384e29f1ad498aa0c4ce440509092d15c8ea58dcf4392890922734c6e223bfc22027690d938
+Size (storable-record-0.0.7.tar.gz) = 8405 bytes

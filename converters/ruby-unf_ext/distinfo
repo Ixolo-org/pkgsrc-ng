@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2016/02/16 14:20:01 taca Exp $
+$NetBSD: distinfo,v 1.15 2023/12/17 13:58:26 taca Exp $
 
-SHA1 (unf_ext-0.0.7.2.gem) = df622fb788a4617acb83e5366459ba02c6117df8
-RMD160 (unf_ext-0.0.7.2.gem) = 81c517003257d5600ec9f8ae29a765d060c5d2ca
-SHA512 (unf_ext-0.0.7.2.gem) = 99e1cada3cc51baf52010b7569f68eff168dfb4c691645c88625738513258191e586e5d99f5ba7f528ce677fdec77a08510f77d9bf2c9234c68ac239f270fbf6
-Size (unf_ext-0.0.7.2.gem) = 392192 bytes
+BLAKE2s (unf_ext-0.0.9.1.gem) = ab743eba95903a0fb00379381c344b0bdecae4bc7e60dc15b215a1d4344998e8
+SHA512 (unf_ext-0.0.9.1.gem) = f2d0d58dc0ed30e3e99ac75022c8ea78bf4ad51c8803009c059de087b1cd439e06a8e7ef4c1be5c75048f85afe6c301f402ed21405ff02ad36ea73209416994d
+Size (unf_ext-0.0.9.1.gem) = 399872 bytes

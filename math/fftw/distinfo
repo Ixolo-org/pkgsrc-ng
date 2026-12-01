@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.21 2016/08/19 12:40:18 wiz Exp $
+$NetBSD: distinfo,v 1.29 2026/04/23 08:42:39 adam Exp $
 
-SHA1 (fftw-3.3.5.tar.gz) = 875831a7ab87d278f21ac0c3453f12d5ee807da4
-RMD160 (fftw-3.3.5.tar.gz) = d5800f3d56b7b499265633b52a0b9850b17c148e
-SHA512 (fftw-3.3.5.tar.gz) = a81f02d884cfe4171fab479b0e5ec76eceb9c5da6d4eda1f89281b7e1efa2d8176c9ba87051595c402889eb32172d216ce40eb2bef41289c646f01002fb4ba8e
-Size (fftw-3.3.5.tar.gz) = 4148447 bytes
+BLAKE2s (fftw-3.3.11.tar.gz) = d4031d3f5d6585a266bb7e4b9e4723d44222b83905c9cd645444d41513d33dfb
+SHA512 (fftw-3.3.11.tar.gz) = ca1bf80490dc6955a0ab49b1af05d6658c2ecc0968b3bde5b4af22271e47d30cd38f6f8347e8e6124091b6a17717447942bee95f94ca29574ba71c4d167af351
+Size (fftw-3.3.11.tar.gz) = 4310712 bytes

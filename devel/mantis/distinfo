@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.19 2016/08/30 12:37:43 ryoon Exp $
+$NetBSD: distinfo,v 1.26 2022/04/25 17:24:50 christos Exp $
 
-SHA1 (mantisbt-1.3.1.tar.gz) = baa398bd59356ed4142270b38fcdf67c6df54a4c
-RMD160 (mantisbt-1.3.1.tar.gz) = 828fc4f24dc17e77dacd20c12fc7917f1834a8bc
-SHA512 (mantisbt-1.3.1.tar.gz) = bac797f7d744b5f8911d2674779c790f6770fbbe7e28203a108cd51d8360cdd0830d3e68459a4d1892ca20c414f1ed37a8e71102bf804deba7073ea53885a1c1
-Size (mantisbt-1.3.1.tar.gz) = 13444685 bytes
+BLAKE2s (mantisbt-2.25.3.tar.gz) = efd42a6758f7a54c02308e31c9de6d70de4d0acfb6a926b275d492152765ca02
+SHA512 (mantisbt-2.25.3.tar.gz) = eebf77a365f28815305c788e2a5c7e430efc07a5e9e844a94235e1e4ebd669fa26125c034e1613a6d81f572e7f1b68871eff19b01e9419eace0dc4e395f057c1
+Size (mantisbt-2.25.3.tar.gz) = 15122369 bytes

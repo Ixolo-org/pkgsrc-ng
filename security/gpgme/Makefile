@@ -1,17 +1,20 @@
-# $NetBSD: Makefile,v 1.78 2016/02/26 09:41:05 jperkin Exp $
+# $NetBSD: Makefile,v 1.132 2026/09/07 05:20:31 adam Exp $
 
-DISTNAME=	gpgme-1.6.0
-PKGREVISION=	1
+DISTNAME=	gpgme-2.2.0
 CATEGORIES=	security
-MASTER_SITES=	ftp://ftp.gnupg.org/gcrypt/gpgme/
+MASTER_SITES=	${MASTER_SITE_GNUPG:=gpgme/}
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.gnupg.org/related_software/gpgme/
+HOMEPAGE=	https://www.gnupg.org/related_software/gpgme/
 COMMENT=	GnuPG Made Easy
 LICENSE=	gnu-gpl-v2
 
+USE_CC_FEATURES=	c99
+USE_CXX_FEATURES=	c++11
+USE_LANGUAGES+=		c c++
 USE_LIBTOOL=		yes
+USE_TOOLS+=		gmake
 GNU_CONFIGURE=		yes
 PTHREAD_OPTS+=		require
 INFO_FILES=		yes
@@ -19,37 +22,27 @@ INFO_FILES=		yes
 SUBST_CLASSES+=		pthread
 SUBST_FILES.pthread=	src/gpgme-config.in
 SUBST_SED.pthread+=	-e 's,@PTHREAD_LIBS@,${PTHREAD_LDFLAGS} ${PTHREAD_LIBS},g'
-SUBST_SED.pthread+=	-e 's,@PTHREAD_CFLAGS@,${PTHREAD_CFLAGS},g'
-SUBST_STAGE.pthread=	post-patch
+SUBST_VARS.pthread=	PTHREAD_CFLAGS
+SUBST_STAGE.pthread=	pre-configure
 
+CPPFLAGS.Darwin=	-D_POSIX_C_SOURCE=200809L
 LIBS.SunOS+=		-lnsl -lsocket
 
-# getenv_r is not detected correctly. It will be found
-# in either base system or librfuncs
-CONFIGURE_ENV+=		ac_cv_func_getenv_r=yes
+BUILDLINK_TRANSFORM+=	rm:-Wsuggest-override
 
-TEST_TARGET=		check
+TEST_TARGET=		all
+TEST_DIRS=		tests
 
-.include "../../mk/pthread.buildlink3.mk"
+PKGCONFIG_OVERRIDE+=	src/gpgme.pc
+PKGCONFIG_OVERRIDE+=	src/gpgme-glib.pc
+PKGCONFIG_OVERRIDE+=	lang/cpp/src/gpgmepp.pc
+
+PKGCONFIG_OVERRIDE_STAGE=	post-configure
 
 .include "options.mk"
 
-CONFIGURE_ENV.HPUX+=	ac_cv_lib_pthread_pthread_create=yes
-
-.include "../../mk/bsd.prefs.mk"
-
-# TLS is unsupported on NetBSD<=5, but causes crashes on -current too
-#.if !empty(MACHINE_PLATFORM:MNetBSD-[0-5].*-*)
-.if !empty(MACHINE_PLATFORM:MNetBSD-*-*)
-CONFIGURE_ENV+=		gpgme_cv_tls_works=no
-.endif
-
-# we want the getenv_r() semantics of NetBSD-current
-BUILDLINK_API_DEPENDS.librfuncs+=	librfuncs>=1.0.7nb1
-.include "../../devel/librfuncs/buildlink3.mk"
-BUILDLINK_API_DEPENDS.libassuan+=	libassuan>=2.0.2
 .include "../../security/libassuan2/buildlink3.mk"
-BUILDLINK_API_DEPENDS.libgpg-error+=	libgpg-error>=1.4
+BUILDLINK_API_DEPENDS.libgpg-error+=	libgpg-error>=1.47
 .include "../../security/libgpg-error/buildlink3.mk"
+.include "../../mk/pthread.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"
-_UNWRAP_FILES=

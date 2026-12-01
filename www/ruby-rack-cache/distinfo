@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2016/03/15 16:18:11 taca Exp $
+$NetBSD: distinfo,v 1.19 2024/04/07 15:16:57 taca Exp $
 
-SHA1 (rack-cache-1.6.1.gem) = f1036d32148ad1d0bb64ab32f024a90e83750bc7
-RMD160 (rack-cache-1.6.1.gem) = 60f2797487a2dc2e18724027ac41ccd2da05aea5
-SHA512 (rack-cache-1.6.1.gem) = 79c3ef7f52c6b114d72a79721d8f9f49f73f0677193f56637781afac45e5ab7ef3e7f81ba451d12632d9c43ab6748e78a6145819eb336720594f5fb04cc784c9
-Size (rack-cache-1.6.1.gem) = 28160 bytes
+BLAKE2s (rack-cache-1.17.0.gem) = fdbe338b87458c8f0edb34a6f610e2c3bda68cc37f91e9e4c6c1e8f76b9e5530
+SHA512 (rack-cache-1.17.0.gem) = f7cdada01e799b51f3599fbfc729d65949e88bbe09e36dd7eb8e5e6bf2c0d25abcdca36d8b89a60a8e8192441ebd7742048d14687fbff685ae697fc3ebf7ba90
+Size (rack-cache-1.17.0.gem) = 29696 bytes

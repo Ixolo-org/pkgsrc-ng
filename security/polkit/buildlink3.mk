@@ -1,12 +1,14 @@
-# $NetBSD: buildlink3.mk,v 1.2 2016/05/20 18:46:10 youri Exp $
-#
+# $NetBSD: buildlink3.mk,v 1.13 2026/09/02 19:04:19 wiz Exp $
 
 BUILDLINK_TREE+=	polkit
 
 .if !defined(POLKIT_BUILDLINK3_MK)
 POLKIT_BUILDLINK3_MK:=
 
+USE_CXX_FEATURES+=		c++17
+
 BUILDLINK_API_DEPENDS.polkit+=	polkit>=0.103
+BUILDLINK_ABI_DEPENDS.polkit+=	polkit>=127nb2
 BUILDLINK_PKGSRCDIR.polkit?=	../../security/polkit
 
 #.include "../../devel/gettext-lib/buildlink3.mk"

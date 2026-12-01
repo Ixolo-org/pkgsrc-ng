@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.8 2026/05/24 14:32:06 taca Exp $
+
+BLAKE2s (marcel-1.2.1.gem) = 732c52da90db31f644cf0b7948fe43a3b5593885ff52aabb34d294c86939883f
+SHA512 (marcel-1.2.1.gem) = 4a6d37d2644edfca7b75bb662f93614bece79d679b4aa168227982595d568bd74da9ca3a077c8ee6635ab7ed192ae807a584c5d30bd30fbf855acce062c666ca
+Size (marcel-1.2.1.gem) = 49664 bytes

@@ -1,12 +1,13 @@
-# $NetBSD: Makefile,v 1.11 2016/07/28 06:58:32 wen Exp $
+# $NetBSD: Makefile,v 1.22 2026/07/16 19:03:52 wiz Exp $
 
 DISTNAME=	Algorithm-LUHN-1.02
 PKGNAME=	p5-${DISTNAME}
+PKGREVISION=	10
 CATEGORIES=	finance perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/N/NE/NEILB/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/perldoc?Algorithm::LUHN
+HOMEPAGE=	https://metacpan.org/pod/Algorithm::LUHN
 COMMENT=	Calculate the Modulus 10 Double Add Double checksum
 LICENSE=	${PERL5_LICENSE}
 

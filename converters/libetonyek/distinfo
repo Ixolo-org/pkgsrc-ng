@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2016/02/13 08:37:45 wiz Exp $
+$NetBSD: distinfo,v 1.12 2021/10/26 10:06:42 nia Exp $
 
-SHA1 (libetonyek-0.1.6.tar.bz2) = 0d432c7ca6cc00f2f83b2b4e949e124d496a27f0
-RMD160 (libetonyek-0.1.6.tar.bz2) = 60fa88175030a4a3781cb1e48083ef02a0767a67
-SHA512 (libetonyek-0.1.6.tar.bz2) = f8d4d4bde19c738ec33a8e4d7956a30fd77d3cc07a1b981c9a5c6c1e29594ab887b014cdeb6660e689e9089bf68e80d64c02329706e8f5c62f40940a9018ab3d
-Size (libetonyek-0.1.6.tar.bz2) = 1696455 bytes
+BLAKE2s (libetonyek-0.1.10.tar.xz) = a80e44569f75f17814c9d7cf2ea3c64e79e8482c2397a50d875996979de20f80
+SHA512 (libetonyek-0.1.10.tar.xz) = 516a14fcb7b7b5898484a4263d593a036ac728b90144da9d1c22a5d0fdffc879839e19a7b390f99d924c390d433e64433fb08939b1e04ca24359315571c5772b
+Size (libetonyek-0.1.10.tar.xz) = 1494000 bytes

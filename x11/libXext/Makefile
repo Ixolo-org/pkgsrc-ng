@@ -1,13 +1,15 @@
-# $NetBSD: Makefile,v 1.23 2016/02/26 11:27:14 jperkin Exp $
+# $NetBSD: Makefile,v 1.33 2026/01/25 23:58:51 wiz Exp $
 
-DISTNAME=		libXext-1.3.3
+DISTNAME=		libXext-1.3.7
 CATEGORIES=		x11 devel
 MASTER_SITES=		${MASTER_SITE_XORG:=lib/}
-EXTRACT_SUFX=		.tar.bz2
+EXTRACT_SUFX=		.tar.xz
 
-MAINTAINER=		joerg@NetBSD.org
-HOMEPAGE=		http://xorg.freedesktop.org/
+MAINTAINER=		pkgsrc-users@NetBSD.org
+HOMEPAGE=		https://xorg.freedesktop.org/
 COMMENT=		X Extension library
+
+TOOL_DEPENDS+=		tradcpp-[0-9]*:../../devel/tradcpp
 
 USE_LIBTOOL=		yes
 GNU_CONFIGURE=		yes
@@ -15,20 +17,14 @@ USE_TOOLS+=		pkg-config
 
 PKGCONFIG_OVERRIDE+=	xext.pc.in
 
+CONFIGURE_ENV+=		ac_cv_path_RAWCPP="${TOOLBASE}/bin/tradcpp -Uunix"
 CONFIGURE_ARGS.NetBSD+=	--disable-malloc0returnsnull
-
-.include "../../mk/compiler.mk"
-
-TOOL_DEPENDS+=		tradcpp-[0-9]*:../../devel/tradcpp
-CONFIGURE_ENV+=		ac_cv_path_RAWCPP="${PREFIX}/bin/tradcpp -Uunix"
 
 .include "../../meta-pkgs/modular-xorg/hacks.mk"
 
+X11_LIB_NAME?=		libXext
+.include "../../meta-pkgs/modular-xorg/avoid-duplicate.mk"
 BUILDLINK_API_DEPENDS.libX11+=	libX11>=1.6
 .include "../../x11/libX11/buildlink3.mk"
-BUILDLINK_API_DEPENDS.xextproto+=	xextproto>=7.1.99
-.include "../../x11/xextproto/buildlink3.mk"
-BUILDLINK_API_DEPENDS.xproto+=		xproto>=7.0.13
-.include "../../x11/xproto/buildlink3.mk"
-
+.include "../../x11/xorgproto/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

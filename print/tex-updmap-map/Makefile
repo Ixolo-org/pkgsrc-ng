@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.2 2016/08/07 09:09:41 markd Exp $
+# $NetBSD: Makefile,v 1.11 2020/05/05 12:01:06 markd Exp $
 
 DISTNAME=	updmap-map
-PKGNAME=	tex-${DISTNAME}-2016.41585
-TEXLIVE_REV=	41585
+PKGNAME=	tex-${DISTNAME}-2020
+TEXLIVE_REV=	54495
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/updmap-map
-COMMENT=	tex font maps
+#HOMEPAGE=	https://ctan.org/pkg/updmap-map
+COMMENT=	auto-generated tex font map files
 LICENSE=	public-domain
 
 .include "../../print/texlive/package.mk"

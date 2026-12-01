@@ -1,6 +1,6 @@
-# $NetBSD: Makefile,v 1.3 2016/03/15 16:12:13 taca Exp $
+# $NetBSD: Makefile,v 1.11 2020/06/07 15:40:14 taca Exp $
 
-DISTNAME=	jekyll-watch-1.3.1
+DISTNAME=	jekyll-watch-2.2.1
 CATEGORIES=	www
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
@@ -9,6 +9,10 @@ COMMENT=	Rebuild your Jekyll site when a file changes
 LICENSE=	mit
 
 DEPENDS+=	${RUBY_PKGPREFIX}-listen>=3.0<4:../../sysutils/ruby-listen
+
+USE_LANGUAGES=	# none
+
+OVERRIDE_GEMSPEC+=	listen>=3.0
 
 .include "../../lang/ruby/gem.mk"
 .include "../../mk/bsd.pkg.mk"

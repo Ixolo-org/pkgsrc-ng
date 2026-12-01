@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.3 2016/06/16 03:57:30 markd Exp $
+# $NetBSD: Makefile,v 1.12 2024/02/14 19:53:46 markd Exp $
 
 DISTNAME=	newtxsf.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-1.04
-TEXLIVE_REV=	39353
+PKGNAME=	tex-${DISTNAME:S/./-/}-1.056
+TEXLIVE_REV=	69597
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/newtxsf
+HOMEPAGE=	https://ctan.org/pkg/newtxsf
 COMMENT=	Documentation for tex-newtxsf
-LICENSE=	ofl-v1.1
+LICENSE=	ofl-v1.1 AND lppl-1.3c
 
 .include "../../print/texlive/package.mk"
 .include "../../mk/bsd.pkg.mk"

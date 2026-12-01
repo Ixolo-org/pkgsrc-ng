@@ -1,16 +1,19 @@
-# $NetBSD: Makefile,v 1.59 2016/09/19 13:04:24 wiz Exp $
+# $NetBSD: Makefile,v 1.96 2026/09/02 19:03:21 wiz Exp $
 
 DISTNAME=	wmbiff-0.4.26
-PKGREVISION=	25
+PKGREVISION=	61
 CATEGORIES=	mail x11 windowmaker
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=wmbiff/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://sourceforge.net/projects/wmbiff/
+HOMEPAGE=	https://sourceforge.net/projects/wmbiff/
 COMMENT=	WindowMaker xbuffy-like "mail-checker"
+LICENSE=	gnu-gpl-v2
 
 USE_TOOLS+=	gmake
 GNU_CONFIGURE=	yes
+
+CONFIGURE_ARGS+=	--disable-libgcrypttest
 
 EX_DIR=		${PREFIX}/share/examples/wmbiff
 
@@ -21,6 +24,7 @@ post-install:
 
 .include "../../security/gnutls/buildlink3.mk"
 .include "../../security/gnutls/libgnutls-config.mk"
+.include "../../security/libgcrypt/buildlink3.mk"
 .include "../../wm/windowmaker/buildlink3.mk"
 .include "../../x11/libXext/buildlink3.mk"
 .include "../../x11/libXpm/buildlink3.mk"

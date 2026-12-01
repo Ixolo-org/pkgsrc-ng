@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/12/11 15:59:00 wiz Exp $
+$NetBSD: distinfo,v 1.12 2026/08/05 04:14:30 wiz Exp $
 
-SHA1 (libXfont2-2.0.1.tar.bz2) = 4cf056ab00bf631649e040051cf8e2b096cc245b
-RMD160 (libXfont2-2.0.1.tar.bz2) = 3522b8ec43b6d45f096c815365895fc977046bbc
-SHA512 (libXfont2-2.0.1.tar.bz2) = 5e4dcb587b4d25dd41124bb50d71c30b5e29663ce675b0830def82fb6e00b64ba34e1b1ed7fad947fd0da95007aa55d14f587383e4cff08c3e0a0241c8879d16
-Size (libXfont2-2.0.1.tar.bz2) = 472822 bytes
+BLAKE2s (libXfont2-2.0.9.tar.xz) = a8ed98a56f2f882781aa051f5c2502ec9285452ceb20315bf876b59364dcd0a0
+SHA512 (libXfont2-2.0.9.tar.xz) = ccd6d6abf6aa814a940d137813dba638f8259c3672abf00808d82df033c1026ae29d40c9068da4f112637338ad0d0fc15818a4afa9369a626c8f17e466b4fa72
+Size (libXfont2-2.0.9.tar.xz) = 478844 bytes

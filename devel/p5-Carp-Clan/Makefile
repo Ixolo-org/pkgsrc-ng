@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.24 2016/06/08 19:22:38 wiz Exp $
+# $NetBSD: Makefile,v 1.37 2026/07/16 19:01:59 wiz Exp $
 
-DISTNAME=	Carp-Clan-6.06
+DISTNAME=	Carp-Clan-6.08
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	1
+PKGREVISION=	7
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Carp/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Carp-Clan/
+HOMEPAGE=	https://metacpan.org/release/Carp-Clan
 COMMENT=	Report errors from perspective of a "clan" of modules
 LICENSE=	${PERL5_LICENSE}
 

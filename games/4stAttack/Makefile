@@ -1,20 +1,20 @@
-# $NetBSD: Makefile,v 1.29 2016/07/09 13:03:48 wiz Exp $
+# $NetBSD: Makefile,v 1.46 2025/11/17 11:00:47 wiz Exp $
 
 DISTNAME=		4stAttack-2.1.4
-PKGREVISION=		18
+PKGREVISION=		25
 CATEGORIES=		games
 MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=forcedattack/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://forcedattack.sourceforge.net/
+HOMEPAGE=		https://forcedattack.sourceforge.net/
 COMMENT=		Game in which you have to try to out-smart your opponent
 
 INSTALLATION_DIRS=	bin share/${PKGBASE}
 
 USE_TOOLS+=	pax
 
-REPLACE_PYTHON=	4stattack.py
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # not yet ported as of 2.1.4
+REPLACE_PYTHON=			4stattack.py
+PYTHON_VERSIONS_ACCEPTED=	27 # not yet ported as of 2.1.4
 
 FIND_EXCLUDE=	\( -name \*.orig -or -name \*.txt -or -name \*.pre -or -name GPL -or -name \*~ -or -name 4stattack \)
 
@@ -31,7 +31,7 @@ do-install:
 	cd ${WRKSRC} && ${FIND} . -type f -and \! ${FIND_EXCLUDE} \
 		-print | pax -rw -pp -pm ${DESTDIR}${PREFIX}/share/${PKGBASE}
 
-.include "../../devel/py-game/buildlink3.mk"
+.include "../../devel/py27-game/buildlink3.mk"
 .include "../../lang/python/application.mk"
 
 .include "../../mk/bsd.pkg.mk"

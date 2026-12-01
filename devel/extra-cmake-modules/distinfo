@@ -1,7 +1,8 @@
-$NetBSD: distinfo,v 1.5 2016/08/21 21:12:42 markd Exp $
+$NetBSD: distinfo,v 1.33 2026/09/06 09:43:25 markd Exp $
 
-SHA1 (extra-cmake-modules-5.25.0.tar.xz) = 199d85a51ee945b3910000e8920abec0187ab18a
-RMD160 (extra-cmake-modules-5.25.0.tar.xz) = ec5131315aa6fbf07371eeeda9356e91b540b2d4
-SHA512 (extra-cmake-modules-5.25.0.tar.xz) = 8bfcaffe72278674054052dd68cf5b1ef844a90c02b3e89e1106298640530511933c7aa9f524ef83727643359715fd39fc6fff49d5ca4a47e6fb92a4034dddff
-Size (extra-cmake-modules-5.25.0.tar.xz) = 285904 bytes
-SHA1 (patch-kde-modules_KDECompilerSettings.cmake) = 18ece25450c12a63c05b4604f27e9f90d71163a9
+BLAKE2s (extra-cmake-modules-6.29.0.tar.xz) = 15606945727711dfef4cff56b2dd8b2692589d49f7da9ffcc9047778f6830594
+SHA512 (extra-cmake-modules-6.29.0.tar.xz) = 2d93e270d1edd417603718357c7a72f2903d12cb345604da0af4fe4e47533643e60aa47f74c3fdd16606a6386eff3c539594373e64f54c9e487aa41ece92d4a6
+Size (extra-cmake-modules-6.29.0.tar.xz) = 339516 bytes
+SHA1 (patch-find-modules_FindFFmpeg.cmake) = 9ba72e92cbc850592aa1cda03bc8f9a093e215dd
+SHA1 (patch-kde-modules_KDECompilerSettings.cmake) = 0d0c33df8d3207841d48ad2dc51ebe1533866ca1
+SHA1 (patch-kde-modules_KDEMetaInfoPlatformCheck.cmake) = 74a714c25f7c73c2e2d38ae22144cf52574009ae

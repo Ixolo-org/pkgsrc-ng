@@ -1,14 +1,17 @@
-# $NetBSD: Makefile,v 1.24 2016/01/28 14:08:10 jperkin Exp $
+# $NetBSD: Makefile,v 1.29 2025/04/19 08:07:27 wiz Exp $
 
-DISTNAME=		nbsed-20120308
+DISTNAME=		nbsed-20240312
+PKGREVISION=		2
 CATEGORIES=		textproc pkgtools
 MASTER_SITES=		# empty
 DISTFILES=		# empty
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.NetBSD.org/
+HOMEPAGE=		https://www.NetBSD.org/
 COMMENT=		NetBSD-current's sed(1)
 LICENSE=		original-bsd AND modified-bsd
+
+POLICY_UPDATE_LIMITED=	bootstrap
 
 BOOTSTRAP_PKG=	yes
 

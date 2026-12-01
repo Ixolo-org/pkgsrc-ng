@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2025/01/22 08:11:24 adam Exp $
+
+BLAKE2s (flufl.testing-0.8.tar.gz) = 75c6184e3317581c33a4ed6bc97b07c4add35ff81a0bbec5ae324523461a0624
+SHA512 (flufl.testing-0.8.tar.gz) = edf491db72cccafef58e08b810e4c29962d14716cda3318a892a3ca36095b95477e7564aa4fe8eb4f3bd7cd9e7896f82282dd2d3a67900932848f1dc265cea61
+Size (flufl.testing-0.8.tar.gz) = 8754 bytes

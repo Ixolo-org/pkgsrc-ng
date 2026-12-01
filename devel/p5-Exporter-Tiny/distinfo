@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2015/11/03 03:28:12 agc Exp $
+$NetBSD: distinfo,v 1.15 2025/12/14 07:06:34 wiz Exp $
 
-SHA1 (Exporter-Tiny-0.043_01.tar.gz) = b3ec585f75d38667ceb0ee23cbc869468e2164f7
-RMD160 (Exporter-Tiny-0.043_01.tar.gz) = 918e365e556e5d5f260b21aed3f06582113c124a
-SHA512 (Exporter-Tiny-0.043_01.tar.gz) = 0267f786c132abfab9d5dd135e5ea8c1e61d7c646fff610d21e6ce856bc068c467ddef6f75217909928032e80324737176023e0c9c9f4ed3bd7ab5acc5919b47
-Size (Exporter-Tiny-0.043_01.tar.gz) = 29361 bytes
+BLAKE2s (Exporter-Tiny-1.006003.tar.gz) = 16432892e4ea31ff87e113f8a3fd1a57b63ade287ba31991311d3668fe526290
+SHA512 (Exporter-Tiny-1.006003.tar.gz) = bed019dae6cca43b35eea37daf46e62100f1325de679ab8eab89a24cf9822f889586789428e11bcd182ae0fc8dbed5ef181a22830c7fd00723d14534eb1b6d97
+Size (Exporter-Tiny-1.006003.tar.gz) = 92909 bytes

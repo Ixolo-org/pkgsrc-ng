@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2016/06/16 04:00:47 markd Exp $
+$NetBSD: distinfo,v 1.14 2023/06/11 07:39:49 markd Exp $
 
-SHA1 (tex-pstricks-add-40744/pstricks-add.tar.xz) = 4d8440a7e3579d9677c75484358c80f91ce8ab41
-RMD160 (tex-pstricks-add-40744/pstricks-add.tar.xz) = e276a99d5a9c1a741ef85346235d975dff1c0733
-SHA512 (tex-pstricks-add-40744/pstricks-add.tar.xz) = 1ce7e0ac8c5f593eb9a72adefeb8d4595c94f455928ab9b5a0b8bb0196ba47a1ee3f0673e01af674edb8eaaa67757403caf82b6405230787fdc4c061354d1ff7
-Size (tex-pstricks-add-40744/pstricks-add.tar.xz) = 23288 bytes
+BLAKE2s (pstricks-add.r66887.tar.xz) = dcaad8fd9df7c7eb17cdd9393cab8e861879709bf2cb87214fa89a31447a94c5
+SHA512 (pstricks-add.r66887.tar.xz) = 073ce9b5f97c4432d87f51a3b239c758e2840ec894847c334dcd206433e6c0a45575ed2214c00bd013f9ddc0945a696a8eb45b2efc62d8425d1c9607da658850
+Size (pstricks-add.r66887.tar.xz) = 21972 bytes

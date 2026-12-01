@@ -1,36 +1,43 @@
-# $NetBSD: Makefile,v 1.23 2015/04/25 14:22:51 tnn Exp $
+# $NetBSD: Makefile,v 1.51 2026/09/02 19:02:04 wiz Exp $
 
-DISTNAME=	AlephOne-20120514
+DISTNAME=	AlephOne-20250829
 PKGNAME=	${DISTNAME:tl}
-PKGREVISION=	3
+PKGREVISION=	9
 CATEGORIES=	games
-MASTER_SITES+=	${MASTER_SITE_SOURCEFORGE:=marathon/}
+MASTER_SITES+=	${MASTER_SITE_GITHUB:=Aleph-One-Marathon/}
+GITHUB_PROJECT=	alephone
+GITHUB_RELEASE=	${DISTNAME:S/AlephOne/release/}
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	christtrekker@users.sourceforge.net
-HOMEPAGE=	http://marathon.sourceforge.net/
+HOMEPAGE=	https://alephone.lhowon.org/
 COMMENT=	Classic 2.5D FPS game engine, updated to use SDL
 LICENSE=	gnu-gpl-v2
 
+USE_CXX_FEATURES=	c++17
 USE_LANGUAGES=		c c++
 USE_TOOLS+=		pkg-config gmake
 GNU_CONFIGURE=		yes
-
-INSTALLATION_DIRS=	share/doc/AlephOne
-
-post-install:
-	${INSTALL_DATA} ${WRKSRC}/README ${DESTDIR}${PREFIX}/share/doc/AlephOne/
+CONFIGURE_ARGS+=	--with-boost=${PREFIX}
 
 .include "../../archivers/zziplib/buildlink3.mk"
-.include "../../audio/SDL_sound/buildlink3.mk"
+.include "../../audio/libmad/buildlink3.mk"
+.include "../../audio/libsndfile/buildlink3.mk"
+.include "../../audio/libvorbis/buildlink3.mk"
+.include "../../audio/openal-soft/buildlink3.mk"
 .include "../../audio/speexdsp/buildlink3.mk"
-BUILDLINK_API_DEPENDS.SDL+=	SDL>=1.2.6
-.include "../../devel/SDL/buildlink3.mk"
-BUILDLINK_API_DEPENDS.boost-headers+=	boost-headers>=1.31
+.include "../../devel/SDL2/buildlink3.mk"
+.include "../../fonts/SDL2_ttf/buildlink3.mk"
+BUILDLINK_API_DEPENDS.boost-headers+=	boost-headers>=1.53
 .include "../../devel/boost-headers/buildlink3.mk"
+BUILDLINK_API_DEPENDS.boost-libs+=	boost-libs>=1.53
+.include "../../devel/boost-libs/buildlink3.mk"
+.include "../../graphics/SDL2_image/buildlink3.mk"
+.include "../../graphics/glew/buildlink3.mk"
+.include "../../graphics/hicolor-icon-theme/buildlink3.mk"
 .include "../../graphics/png/buildlink3.mk"
-BUILDLINK_API_DEPENDS.SDL_image+=	SDL_image>=1.2.6
-.include "../../graphics/SDL_image/buildlink3.mk"
-.include "../../net/SDL_net/buildlink3.mk"
-
+.include "../../multimedia/libmatroska/buildlink3.mk"
+.include "../../multimedia/libvpx/buildlink3.mk"
+.include "../../net/SDL2_net/buildlink3.mk"
+.include "../../www/curl/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

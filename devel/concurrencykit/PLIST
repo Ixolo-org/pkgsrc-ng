@@ -1,4 +1,4 @@
-@comment $NetBSD: PLIST,v 1.4 2016/08/10 23:44:10 mef Exp $
+@comment $NetBSD: PLIST,v 1.7 2025/12/28 12:13:01 yhardy Exp $
 include/ck_array.h
 include/ck_backoff.h
 include/ck_barrier.h
@@ -7,6 +7,7 @@ include/ck_brlock.h
 include/ck_bytelock.h
 include/ck_cc.h
 include/ck_cohort.h
+include/ck_ec.h
 include/ck_elide.h
 include/ck_epoch.h
 include/ck_fifo.h
@@ -35,6 +36,10 @@ include/ck_stdlib.h
 include/ck_string.h
 include/ck_swlock.h
 include/ck_tflock.h
+include/gcc/aarch64/ck_f_pr.h
+include/gcc/aarch64/ck_pr.h
+include/gcc/aarch64/ck_pr_llsc.h
+include/gcc/aarch64/ck_pr_lse.h
 include/gcc/arm/ck_f_pr.h
 include/gcc/arm/ck_pr.h
 include/gcc/ck_cc.h
@@ -44,6 +49,10 @@ include/gcc/ppc/ck_f_pr.h
 include/gcc/ppc/ck_pr.h
 include/gcc/ppc64/ck_f_pr.h
 include/gcc/ppc64/ck_pr.h
+include/gcc/riscv64/ck_f_pr.h
+include/gcc/riscv64/ck_pr.h
+include/gcc/s390x/ck_f_pr.h
+include/gcc/s390x/ck_pr.h
 include/gcc/sparcv9/ck_f_pr.h
 include/gcc/sparcv9/ck_pr.h
 include/gcc/x86/ck_f_pr.h

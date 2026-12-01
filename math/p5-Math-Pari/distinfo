@@ -1,8 +1,7 @@
-$NetBSD: distinfo,v 1.23 2016/05/22 17:50:57 wiz Exp $
+$NetBSD: distinfo,v 1.31 2025/07/02 03:07:31 markd Exp $
 
-SHA1 (Math-Pari-2.01080900.zip) = 7f2c10d30f4bd3b9b9af638f325bc80e39757ff6
-RMD160 (Math-Pari-2.01080900.zip) = 12ed92b335a9b097190ed3147dae14b491d3827c
-SHA512 (Math-Pari-2.01080900.zip) = 844324472632081e16d8c70e2f3b14a04cc125dc65ac1e4e75b495f7b83393cadc637c6b81d2e6657380b153a6d91eba4a437087481ffbd4c6c58c5da0e4d05b
-Size (Math-Pari-2.01080900.zip) = 166396 bytes
-SHA1 (patch-aa) = 0a03edf36a3e162ccdbc6514faec3cf2d049f893
-SHA1 (patch-ab) = 32ddc27824bbb5ac88adc0dece0f436044b8d9c7
+BLAKE2s (Math-Pari-2.030528.tar.gz) = b79c3f7c3b39bf4516cdad55497065de654c46f3fd2296bba6b616413693290d
+SHA512 (Math-Pari-2.030528.tar.gz) = a07e3b907f3cbb9b82f6bacfbdae8813a2a9f2eb89d571bd37b67528c01b16d92156b06412d12ad7007c568a921deca70a8e7092a5e7c5403985df620048bd34
+Size (Math-Pari-2.030528.tar.gz) = 234042 bytes
+SHA1 (patch-Makefile.PL) = 5b03df3948dd9326abac7103eae61b6af148dc08
+SHA1 (patch-Pari.xs) = 8b072c2592b426afb6954bef225d7337f5ef4ff0

@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.1 2015/05/31 06:45:33 markd Exp $
+# $NetBSD: Makefile,v 1.4 2025/05/08 08:15:44 markd Exp $
 
 DISTNAME=	texsis.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-2.18
-TEXLIVE_REV=	31958
+PKGNAME=	tex-${DISTNAME:S/./-/}-2.18.69742
+TEXLIVE_REV=	69742
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/texsis
+HOMEPAGE=	https://ctan.org/pkg/texsis
 COMMENT=	Documentation for tex-texsis
 LICENSE=	lppl-1.3c
 

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.10 2025/04/15 12:53:01 adam Exp $
+
+BLAKE2s (django_sql_explorer-5.3.tar.gz) = 1ae16a40e77341f3de0949a87b049e77974848b7aaee10ccc03e40fdd66d3580
+SHA512 (django_sql_explorer-5.3.tar.gz) = 60c22412f346c3198ce77ac8a2f8eed856bea89a54690600e68c77913784358fbf3eab60dc42cf8cab2897855f1147a13f00babc506ab42916b71b9a2498e3ec
+Size (django_sql_explorer-5.3.tar.gz) = 910011 bytes

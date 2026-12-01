@@ -1,6 +1,6 @@
-$NetBSD: distinfo,v 1.1 2016/09/13 16:00:15 taca Exp $
+$NetBSD: distinfo,v 1.49.2.3 2026/11/23 15:21:07 maya Exp $
 
-SHA1 (roundcubemail-1.2.1.tar.gz) = f6cee368ff8e658efc3c665bb193e8a63fe7254f
-RMD160 (roundcubemail-1.2.1.tar.gz) = c1b68af08e5b29ba983f208576e03505ce88f018
-SHA512 (roundcubemail-1.2.1.tar.gz) = 997f4e24160a051192e54dc4834ccaf2dfd17b8297a783b83711202e37cc7f20c3f64f39a1479eba4eb6e4351c4eb805182d4233f4cb7376f2b36da2c7ece56b
-Size (roundcubemail-1.2.1.tar.gz) = 3490166 bytes
+BLAKE2s (roundcubemail-1.6.22-complete.tar.gz) = 1b0fd2199d25c9bc2feee7a39126c8fc86b56c1ba36f0fb76e52ac11ee5eaac1
+SHA512 (roundcubemail-1.6.22-complete.tar.gz) = c84c24f31bb5123056ae7bb2db85b1eaf378a152b6933c755a5703ba1239c52c84d23840f4c22b8b19dac7459d956d63b86800bf62d09c17f53568528e86151d
+Size (roundcubemail-1.6.22-complete.tar.gz) = 5966908 bytes
+SHA1 (patch-plugins_password_helpers_passwd-expect) = 15e427a3c90bf7c0437a023b3f099abb5a139165

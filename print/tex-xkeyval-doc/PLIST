@@ -1,5 +1,14 @@
-@comment $NetBSD: PLIST,v 1.2 2015/04/25 05:28:37 markd Exp $
-share/texmf-dist/doc/latex/xkeyval/README
+@comment $NetBSD: PLIST,v 1.4 2026/03/31 20:00:29 markd Exp $
+share/texmf-dist/doc/latex/xkeyval/README.md
 share/texmf-dist/doc/latex/xkeyval/xkeyval.bib
 share/texmf-dist/doc/latex/xkeyval/xkeyval.pdf
+share/texmf-dist/doc/latex/xkeyval/xkveca.cls
+share/texmf-dist/doc/latex/xkeyval/xkvecb.cls
+share/texmf-dist/doc/latex/xkeyval/xkvesa.sty
+share/texmf-dist/doc/latex/xkeyval/xkvesb.sty
+share/texmf-dist/doc/latex/xkeyval/xkvesc.sty
+share/texmf-dist/doc/latex/xkeyval/xkvex1.tex
+share/texmf-dist/doc/latex/xkeyval/xkvex2.tex
+share/texmf-dist/doc/latex/xkeyval/xkvex3.tex
+share/texmf-dist/doc/latex/xkeyval/xkvex4.tex
 share/texmf-dist/doc/latex/xkeyval/xkvpream.ble

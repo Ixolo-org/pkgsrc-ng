@@ -1,5 +1,4 @@
-# $NetBSD: Makefile,v 1.14 2012/10/08 13:04:17 asau Exp $
-#
+# $NetBSD: Makefile,v 1.18 2025/11/23 08:13:04 wiz Exp $
 
 DISTNAME=	bbdate-0.2.4
 PKGREVISION=	1
@@ -7,7 +6,7 @@ CATEGORIES=	time
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=bbtools/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://bbtools.sourceforge.net/download.php?file=3
+HOMEPAGE=	https://sourceforge.net/projects/bbtools/
 COMMENT=	Display the current date
 
 GNU_CONFIGURE=	YES

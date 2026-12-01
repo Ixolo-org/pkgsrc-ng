@@ -1,20 +1,23 @@
-# $NetBSD: Makefile,v 1.5 2016/07/09 13:04:12 wiz Exp $
+# $NetBSD: Makefile,v 1.40 2026/09/02 19:04:49 wiz Exp $
 
-DISTNAME=	GooCalendar-0.1
+DISTNAME=	GooCalendar-0.8.0
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME:tl}
-CATEGORIES=	python time
-MASTER_SITES=	http://goocalendar.googlecode.com/files/
+PKGREVISION=	10
+CATEGORIES=	time python
+MASTER_SITES=	${MASTER_SITE_PYPI:=G/GooCalendar/}
 
-MAINTAINER=	rodent@NetBSD.org
-HOMEPAGE=	http://code.google.com/p/goocalendar/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://goocalendar.readthedocs.io/
 COMMENT=	Calendar widget using GooCanvas
 LICENSE=	gnu-gpl-v2
 
-DEPENDS+=	${PYPKGPREFIX}-goocanvas-[0-9]*:../../graphics/py-goocanvas
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+DEPENDS+=	${PYPKGPREFIX}-gobject3>=3.20:../../devel/py-gobject3
 
 USE_LANGUAGES=	# none
 
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # py-gtk2 via py-goocanvas
+WHEEL_NAME=	${DISTNAME:tl}
 
-.include "../../lang/python/egg.mk"
+.include "../../graphics/goocanvas2/buildlink3.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

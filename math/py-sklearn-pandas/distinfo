@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2024/08/06 11:44:05 adam Exp $
+
+BLAKE2s (sklearn-pandas-2.2.0.tar.gz) = 3adf2839c7e1b8346a3ed2c1a959cd434d62ae7072488575b41a4e1a9eba3f3a
+SHA512 (sklearn-pandas-2.2.0.tar.gz) = 50b4b45d100cae71ea5734a4ffee6ab415c7a61d89c21ff08fb5ff5b00ee79ef0d20e0c5dc12500e61b3185bbdb50aabf05d4f0d832ea88b78d2872dd6d9f16f
+Size (sklearn-pandas-2.2.0.tar.gz) = 17358 bytes

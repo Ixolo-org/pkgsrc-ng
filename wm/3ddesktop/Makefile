@@ -1,18 +1,19 @@
-# $NetBSD: Makefile,v 1.35 2015/04/25 14:24:58 tnn Exp $
+# $NetBSD: Makefile,v 1.41 2023/11/12 13:23:45 wiz Exp $
 #
 
 DISTNAME=		3ddesktop-0.2.9
-PKGREVISION=		13
+PKGREVISION=		16
 CATEGORIES=		wm
 MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=desk3d/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://desk3d.sourceforge.net/
+HOMEPAGE=		https://desk3d.sourceforge.net/
 COMMENT=		3D Virtual Desktop Switcher
 
 GNU_CONFIGURE=		yes
 
 USE_LANGUAGES=		c c++
+USE_TOOLS+=		pkg-config
 
 EGDIR=			${PREFIX}/share/examples/3ddesktop
 CONF_FILES=		${EGDIR}/3ddesktop.conf ${PKG_SYSCONFDIR}/3ddesktop.conf

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2016/07/06 15:22:35 leot Exp $
+$NetBSD: distinfo,v 1.13 2021/10/26 10:51:51 nia Exp $
 
-SHA1 (python/python-2.7.12-docs-html.tar.bz2) = 36219421b09e9af4e2e4fc6deaacb3dfad34d945
-RMD160 (python/python-2.7.12-docs-html.tar.bz2) = 07fa479d9570a4d86f9e355183c91eeea57688d9
-SHA512 (python/python-2.7.12-docs-html.tar.bz2) = 9d8a766d731402df774f2d20dcffba694e2497a17bc78a08f75d7f6bfc75d13227c7f57fdd5c056b75576b5d059b08f8c712c8bc465f5b0b88c04aba3da74198
-Size (python/python-2.7.12-docs-html.tar.bz2) = 4601696 bytes
+BLAKE2s (python/python-2.7.18-docs-html.tar.bz2) = add0e8b52dc08ffec37e9b13a3c39fcaa455f0cb4fd7ca205acb33ab01e79b56
+SHA512 (python/python-2.7.18-docs-html.tar.bz2) = db39390577ec86f13c9b6b57c01cba36fe9fd89092a773dc94f1a6a19d912759d097c4d80e765d3657b572abc731c1da9e7b4cd4c38065cd444606b906744abe
+Size (python/python-2.7.18-docs-html.tar.bz2) = 4634932 bytes

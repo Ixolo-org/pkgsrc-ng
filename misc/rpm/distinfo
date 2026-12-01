@@ -1,17 +1,12 @@
-$NetBSD: distinfo,v 1.16 2015/11/03 23:49:49 agc Exp $
+$NetBSD: distinfo,v 1.22 2025/09/01 11:26:29 adam Exp $
 
-SHA1 (rpm-4.12.0.1.tar.bz2) = d416bdb249b246b00b2d5d34c66e7f5a68a62524
-RMD160 (rpm-4.12.0.1.tar.bz2) = c57a676d467d0984b13bdca7df803e26609055fd
-SHA512 (rpm-4.12.0.1.tar.bz2) = ae751b04cec2463f1f259aec4b4750fca1e4cef6144b7e612d0c94f7b6a2864ed119547568f6acebb7fefddb7b040b6021c1f32cf465963db0b627f524c5760f
-Size (rpm-4.12.0.1.tar.bz2) = 4129093 bytes
-SHA1 (patch-build_rpmfc.c) = 10e3196d7d2dcc17f7c2be0acbea01f00354eee3
-SHA1 (patch-configure.ac) = c6301dce864ad1ade8bc21c2d00f2c9754594b2d
-SHA1 (patch-lib_backend_db3.c) = 241c9193723253bbe037e61c54992f66aa825136
-SHA1 (patch-lib_cpio.c) = e5f0a60e33832175ab393562be89aba998513ae8
-SHA1 (patch-lib_header.c) = 091dc42741fd5f34edcf9b90f1e9d76087be56b4
-SHA1 (patch-lib_rpmrc.c) = cf9e1349d84dea4f60b7db574e31e14799d4e75c
-SHA1 (patch-misc_fnmatch.c) = d4a8d81fe4a0cb97946e4037c5d8a4299a4411a7
-SHA1 (patch-misc_fts.c) = c0555292deb60c1bd661f082ca7318d6623541bc
-SHA1 (patch-misc_fts.h) = ec4ee0ea18f5d210eb32d9f22c90e43d2ede0c53
-SHA1 (patch-rpmio_rpmfileutil.c) = fd1debee2c38e866b8098223bab304a66b76eb23
-SHA1 (patch-system.h) = 215e3cfaafc1573c527b7f430b3807093550c39e
+BLAKE2s (rpm-4.20.1.tar.bz2) = 823611e488f6263c0d2c96c80cb0659baa3c2e3eb7ea016630a7d4253c5f2835
+SHA512 (rpm-4.20.1.tar.bz2) = 77979cb49dec5a8816fc5019cf5d0c817adddec10c0018c8ad9487db8ffc58613557fa21f8e2163b747197b55a6de202c29c88e19b70d1fa6b4c18d3a84bf681
+Size (rpm-4.20.1.tar.bz2) = 4534720 bytes
+SHA1 (patch-CMakeLists.txt) = 3abfa98de7530fa6edfd5835160f0cca9b8d983e
+SHA1 (patch-build_rpmfc.c) = 3c02113a7ad206bf0cf033b3f9350c642289ef3d
+SHA1 (patch-installplatform) = f53dfc2c0d3e1e534bc20fece6a40f1c22b4ff95
+SHA1 (patch-lib_backend_ndb_rpmxdb.c) = 2742f64345ed2bf8bb942b7d7dffa7e759e07335
+SHA1 (patch-lib_rpmrc.c) = 5a215ea23465dd8105584d65f779bd6f56e68620
+SHA1 (patch-misc_fts.c) = b572d7d5f9e8382c6d5e3b91d1ae908c7dcbea78
+SHA1 (patch-tools_rpmuncompress.c) = 31bc6b7dc0a0a0eee070796d4e37bd18a83acc97

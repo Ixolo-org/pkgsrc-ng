@@ -1,7 +1,5 @@
-$NetBSD: distinfo,v 1.8 2015/11/03 03:27:27 agc Exp $
+$NetBSD: distinfo,v 1.12 2021/10/26 10:14:40 nia Exp $
 
-SHA1 (gdl-3.10.0.tar.xz) = 7342f127c64e298cd33d90e661d34ecab842e92f
-RMD160 (gdl-3.10.0.tar.xz) = 3e08cbe532d54de26d5d2b9091db51e5878cc92d
-SHA512 (gdl-3.10.0.tar.xz) = 0df36abc91d1bb9fb2cdfc2eea0c755fbe406693b6e848350b0297fb96fac3f1932c6804b2c240140ba88529b69c229a6fc3446f67bd7686f32b8918916d4943
-Size (gdl-3.10.0.tar.xz) = 526704 bytes
-SHA1 (patch-gdl_gdl-dock-bar.c) = e6fbdb23731529ad6871a2230325da9c5cd273b9
+BLAKE2s (gdl-3.34.0.tar.xz) = a8c6748eac535a22dbf6a965e5811eed9553f7eeca0fb859e0619663442f8519
+SHA512 (gdl-3.34.0.tar.xz) = 8c43f330556dae67e4f64e92c3ba5c2e9351d3040d6002bda89f20f9494fc93030abe80072f0cf86280f98e290805154e9ca12aaa7013f0a341d8ea94323d3b0
+Size (gdl-3.34.0.tar.xz) = 531368 bytes

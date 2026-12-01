@@ -1,6 +1,8 @@
-$NetBSD: distinfo,v 1.5 2016/09/16 10:35:38 wiz Exp $
+$NetBSD: distinfo,v 1.22 2025/08/08 11:28:14 wiz Exp $
 
-SHA1 (xf86-video-amdgpu-1.1.2.tar.bz2) = 6f16fc95bd3d4ddc72e8c4e006097c3a3d75cdfd
-RMD160 (xf86-video-amdgpu-1.1.2.tar.bz2) = 8e9d3fd5a41411a80dbc67934fa5ed5ae8225bcc
-SHA512 (xf86-video-amdgpu-1.1.2.tar.bz2) = c381120000ba7ec1651f01e77e4093ccb939eb0e8925ea76532d6204b1072f3240cef412136ac4cf2a67268dfa9fda9bb455fe29874a4fd4a3be07d9a04b17ba
-Size (xf86-video-amdgpu-1.1.2.tar.bz2) = 383690 bytes
+BLAKE2s (xf86-video-amdgpu-25.0.0.tar.xz) = efd5ab5756fbb63f6fec60cec7e2f3af106adc0bc0f737ad1460edf1ec1f95c9
+SHA512 (xf86-video-amdgpu-25.0.0.tar.xz) = d143294fead7073c14100299ccab20d1f5eab8b7e36c1770b12aaade958211e1961f4353dc47123c3b9af9f7a911d913def71d25b83dab3dee1d289043869891
+Size (xf86-video-amdgpu-25.0.0.tar.xz) = 75000 bytes
+SHA1 (patch-src_amdgpu__bo__helper.c) = 9306e81c608b0ad8e79f204f5f458d7b51da7820
+SHA1 (patch-src_drmmode__display.c) = 64b8f0218521492a694f719af843b00593f2bdd4
+SHA1 (patch-src_drmmode__display.h) = cf4270d168a3d7c9cd14ae9d8c02fc24d77f20fb

@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2015/11/03 23:33:28 agc Exp $
+$NetBSD: distinfo,v 1.11 2024/11/03 01:37:25 mef Exp $
 
-SHA1 (R/gdata_2.8.2.tar.gz) = ddfd4befdc283eeda39aba14215a7cd428e1042b
-RMD160 (R/gdata_2.8.2.tar.gz) = 1be56ea4950349b85317b905aecb2143523ad4bd
-SHA512 (R/gdata_2.8.2.tar.gz) = e4d57a9cca39dda329913f6c768d464d0e014d8ab1ed52eeea85918080828046cb134ca8d96e0cef0c1b2f9ce2058035016f020b9a21f67c70bd2055294a387a
-Size (R/gdata_2.8.2.tar.gz) = 631443 bytes
+BLAKE2s (R/gdata_3.0.1.tar.gz) = d1cc254703b6186c9fddfa85c5a5da71147677454f6a9b63f5171b0f70e9414d
+SHA512 (R/gdata_3.0.1.tar.gz) = 5da5c1547db751b5dbd1889f7acf1a32c9b7609e2f5bdd5ef57e921737e89f938e770ead17759a459028c963b6defde7bd9a85e7deaa0bf5e63a8237b82201d5
+Size (R/gdata_3.0.1.tar.gz) = 327069 bytes

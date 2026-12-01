@@ -1,14 +1,12 @@
-$NetBSD: distinfo,v 1.7 2015/11/04 02:47:38 agc Exp $
+$NetBSD: distinfo,v 1.13 2026/02/05 01:30:50 perseant Exp $
 
-SHA1 (shibboleth-sp-2.5.5.tar.gz) = e69f4dae585771292e6ad51d5872f14edd683f7a
-RMD160 (shibboleth-sp-2.5.5.tar.gz) = f0176c78e8a85b582266bdc9845f833cf35a83a6
-SHA512 (shibboleth-sp-2.5.5.tar.gz) = 908d0ea664bd3c40fbfa97c7575509cfaf59735f3cf3ffa4bdf13c87b5cc939640030678ab43d4ead3c246dbf6f57927d9eab64db8256504f7c8908b4cebb981
-Size (shibboleth-sp-2.5.5.tar.gz) = 1003433 bytes
-SHA1 (patch-ab) = f667e876e1ebd84e706433156eed2cd60e905372
-SHA1 (patch-configs_Makefile.in) = 00235f36dc529da21cdc55fd833d561ace153d22
-SHA1 (patch-shibsp_SPConfig.cpp) = 2fd64032705f56de3c1a9c32a9916ce5e91b2964
-SHA1 (patch-shibsp_attribute_filtering_impl_XMLAttributeFilter.cpp) = 1ec2c98134d1bfc50e7571a26b5992c8ac47ef46
-SHA1 (patch-shibsp_attribute_resolver_impl_ChainingAttributeExtractor.cpp) = 6ca0844486031880919bb52a9b72829e2f48fe79
-SHA1 (patch-shibsp_attribute_resolver_impl_ChainingAttributeResolver.cpp) = 37a7d6d7d03c27489db2b6e198a4b85233f57e34
-SHA1 (patch-shibsp_attribute_resolver_impl_QueryAttributeResolver.cpp) = 8ce5f3dbdb0b77864401c03335637cc2b2d4f400
-SHA1 (patch-shibsp_base.h) = c1b6d2598afdff067990224d1202c5e10ae0259a
+BLAKE2s (shibboleth-sp-3.5.2.tar.gz) = 80da52a2f74322945b1674c6fa722e86223ec32016b2ea2939ef9a7332731cd8
+SHA512 (shibboleth-sp-3.5.2.tar.gz) = 83ef5d4b7d99026b9c3c805af9c83d02e17219593c0822780c51b0fd06cb24c842a1cbfc8c2693d3c15e0216e0858225d7b8d1e3734e3ac0edfedb39ee08dfc5
+Size (shibboleth-sp-3.5.2.tar.gz) = 1139863 bytes
+SHA1 (patch-configs_Makefile.in) = 01e1867150900dde2385a002fe181fa5c0c331fa
+SHA1 (patch-configs_keygen.sh) = 089dfdb7214c5dcc776ff5571cc49d4b7df9671b
+SHA1 (patch-shibsp_attribute_filtering_impl_XMLAttributeFilter.cpp) = ef67d7687e5bde0ee9078b7f2f0047d8c002632c
+SHA1 (patch-shibsp_attribute_resolver_impl_ChainingAttributeExtractor.cpp) = 5f75906f9a9cc4a6aa30ada4700705b42ccf55b8
+SHA1 (patch-shibsp_attribute_resolver_impl_ChainingAttributeResolver.cpp) = 215ec5b5c9fdd29625215d674d34b24f967b2ad2
+SHA1 (patch-shibsp_attribute_resolver_impl_QueryAttributeResolver.cpp) = 66edc0bed0f3bf7baee44ee3b7f313157c6371d3
+SHA1 (patch-shibsp_base.h) = f553d944a3eb460d2bd1970ca89cbf5c2f2a2bd0

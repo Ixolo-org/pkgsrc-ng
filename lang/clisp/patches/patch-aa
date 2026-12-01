@@ -1,13 +1,29 @@
-$NetBSD: patch-aa,v 1.19 2014/05/14 11:24:25 jperkin Exp $
+$NetBSD: patch-aa,v 1.23 2023/05/17 10:33:24 jperkin Exp $
 
 Override library subdirectory name for consistency.
 Don't use cache file to avoid trailing space problem.
 Support staged installation of modules.
 Fix SunOS linking.
+Fix NetBSD module linking.
+Don't use -nt on nonexistent files because the behavior isn't portable.
+
+https://mail-index.netbsd.org/pkgsrc-users/2019/11/02/msg029846.html
+https://sourceforge.net/p/clisp/bugs/740/ (macOS build failure)
 
 --- src/makemake.in.orig	2010-07-07 15:15:35.000000000 +0000
 +++ src/makemake.in
-@@ -1416,42 +1416,42 @@ if [ "${with_dynamic_modules}" != no ];
+@@ -577,8 +577,8 @@ case $# in
+      CROSS=false
+      if [ -z "$HSYS" ]; then # not win32gcc
+        # some shells (A/UX and OSF/1) need the parentheses around "arch" below.
+-       HSYS=`((arch) 2>/dev/null || uname -m 2>/dev/null) | $tolower` # system name in lowercase
+-       HSYSOS=`((uname) 2>/dev/null || arch 2>/dev/null) | $tolower` # OS name in lowercase
++       HSYS=`( (arch) 2>/dev/null || uname -m 2>/dev/null) | $tolower` # system name in lowercase
++       HSYSOS=`( (uname) 2>/dev/null || arch 2>/dev/null) | $tolower` # OS name in lowercase
+        if [ "$HSYS" = 386bsd -o "$HSYS" = sun386 -o "$HSYS" = "386/at" -o "$HSYS" = i86pc ] ; then
+          HSYS='i386'
+        fi
+@@ -1416,42 +1416,42 @@ if [ "${with_dynamic_modules}" != no ]; 
        XCC_PICFLAG=''
        ;;
    esac
@@ -18,12 +34,14 @@ Fix SunOS linking.
 -      XCC_CREATESHARED='ld -Bshareable -o $lib $libs /usr/lib/c++rt0.o'
 +      XCC_CREATESHARED='ld -Bshareable -o "${DESTDIR}$lib" $libs /usr/lib/c++rt0.o'
        ;;
-     freebsd2* | netbsd* | openbsd*)
+-    freebsd2* | netbsd* | openbsd*)
 -      XCC_CREATESHARED='ld -Bshareable -o $lib $libs'
++    freebsd2* | openbsd*)
 +      XCC_CREATESHARED='ld -Bshareable -o "${DESTDIR}$lib" $libs'
        ;;
-     freebsd3* | gnu* | linux* | cygwin* | mingw* | k*bsd* | dragonfly*)
+-    freebsd3* | gnu* | linux* | cygwin* | mingw* | k*bsd* | dragonfly*)
 -      XCC_CREATESHARED='${CC} ${CFLAGS} ${CLFLAGS} -shared -o $lib $libs'
++    freebsd3* | gnu* | linux* | cygwin* | mingw* | k*bsd* | dragonfly* | netbsd*)
 +      XCC_CREATESHARED='${CC} ${CFLAGS} ${CLFLAGS} -shared -o "${DESTDIR}$lib" $libs'
        ;;
      hpux9* | hpux10*)
@@ -82,6 +100,15 @@ Fix SunOS linking.
  test -n "$USE_GETTEXT" && echol "localedir = ${LOCALEDIR}"
  echol "elispdir = ${ELISPDIR}"
  echol "vimdir = ${VIMDIR}"
+@@ -3301,7 +3301,7 @@ echotab "m=\`cd ${MODULESDIR_}\$@; pwd\`
+ if [ "@TEST_NT@" = no ]; then # re-making a module requires rm -rf module
+   newer(){ echo 'test -f $$m/'$1' -a '"'!'"' -f $@/'$2; }
+ else # re-making a module just works
+-  newer(){ echo 'test -f $$m/'$1' -a $$m/'$1' -nt $@/'$2; }
++  newer(){ echo 'test -f $$m/'$1' -a \( ! -f $@/'$2' -o $$m/'$1' -nt $@/'$2' \)'; }
+ fi
+ # srcdir has to be passed to ./configure because it must be able to find
+ # src/build-aux/install-sh _AND_ also its own sources, thus we must
 @@ -3315,7 +3315,7 @@ for var in ${PRECIOUS_VARS}; do
  done
  # we must use $(SHELL) for sub-configures because when the top CONFIG_SHELL

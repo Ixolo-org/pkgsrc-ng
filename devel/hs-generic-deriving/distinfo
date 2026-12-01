@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.8 2025/01/31 13:15:44 pho Exp $
+
+BLAKE2s (generic-deriving-1.14.6.tar.gz) = 87148cb5567e71e856aad3391498aea84ab8e2758a097cd0d6bce0f6d214d959
+SHA512 (generic-deriving-1.14.6.tar.gz) = 98f2c27f873e80b18e8d14ea597fd119b2f5c42dd71586b02a060536c74893ae64feed52cc6fa4f571f02994356e76019487ecf590bb2552e00ee8a0596a0d70
+Size (generic-deriving-1.14.6.tar.gz) = 50583 bytes

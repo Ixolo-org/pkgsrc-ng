@@ -1,18 +1,18 @@
-# $NetBSD: Makefile,v 1.3 2016/06/08 19:22:48 wiz Exp $
+# $NetBSD: Makefile,v 1.16 2026/07/16 19:02:15 wiz Exp $
 
 DISTNAME=	Debug-ShowStuff-1.16
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	1
+PKGREVISION=	11
 CATEGORIES=	devel perl5
-MASTER_SITES=	https://cpan.metacpan.org/authors/id/M/MI/MIKO/
+MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/M/MI/MIKO/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	https://cpan.metacpan.org/authors/id/M/MI/MIKO/
+HOMEPAGE=	https://metacpan.org/pod/Debug::ShowStuff
 COMMENT=	Collection of handy debugging routines to display values of variables
 LICENSE=	${PERL5_LICENSE}
 
-BUILD_DEPENDS+=	p5-String-Util-[0-9]*:../../devel/p5-String-Util
-BUILD_DEPENDS+=	p5-Tie-IxHash-[0-9]*:../../devel/p5-Tie-IxHash
+TOOL_DEPENDS+=	p5-String-Util-[0-9]*:../../devel/p5-String-Util
+TOOL_DEPENDS+=	p5-Tie-IxHash-[0-9]*:../../devel/p5-Tie-IxHash
 
 PERL5_MODULE_TYPE=	Module::Build
 PERL5_PACKLIST=		auto/Debug/ShowStuff/.packlist

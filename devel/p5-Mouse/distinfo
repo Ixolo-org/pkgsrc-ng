@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.40 2015/11/03 03:28:34 agc Exp $
+$NetBSD: distinfo,v 1.56 2024/08/18 08:12:44 wen Exp $
 
-SHA1 (Mouse-v2.4.5.tar.gz) = 33dbe2f55e8ffe210101d172ae65368b96b8245b
-RMD160 (Mouse-v2.4.5.tar.gz) = 33905e27fd656f8abede4f429abe33a518c7ef05
-SHA512 (Mouse-v2.4.5.tar.gz) = 555b0543a1bfda2b07c53c2f1d1a62dabfc5261dac5f22cfd227d739e52f85c669ca3570a209eff041528e32bb84ad9cc656fe35b212aea7ff6b287bad5937b9
-Size (Mouse-v2.4.5.tar.gz) = 221446 bytes
+BLAKE2s (Mouse-v2.5.11.tar.gz) = e52ac3fc9982e2cca125e3c32f4689a0994f445f3ef6325d1b3a02e392e7ed47
+SHA512 (Mouse-v2.5.11.tar.gz) = 3c4c09b637711f438bbed7a1de0e074110a5e47573c78e52a545b180733bd892a9d90ec39d538c67a100348638aad1a3a0a7647bdb15e9d88a700aaa2d3ad93d
+Size (Mouse-v2.5.11.tar.gz) = 220539 bytes

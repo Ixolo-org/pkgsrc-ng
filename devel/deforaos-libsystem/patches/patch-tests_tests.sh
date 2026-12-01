@@ -1,25 +1,28 @@
-$NetBSD: patch-tests_tests.sh,v 1.4 2015/10/17 17:57:28 khorben Exp $
+$NetBSD: patch-tests_tests.sh,v 1.7 2022/04/12 22:02:17 khorben Exp $
 
 Avoid building the (experimental) Python binding.
-Use LD_LIBRARY_PATH to find pre-installed libraries.
 
---- tests/tests.sh.orig	2015-10-14 23:30:20.000000000 +0000
+--- tests/tests.sh.orig	2022-04-12 20:24:02.000000000 +0000
 +++ tests/tests.sh
-@@ -42,7 +42,7 @@ _run()
- 	echo -n "$test:" 1>&2
- 	(echo
- 	echo "Testing: $test" "$@"
--	LD_LIBRARY_PATH="$OBJDIR../src" "$OBJDIR$test" "$@") 2>&1
-+	env LD_LIBRARY_PATH="$OBJDIR../src" "$OBJDIR$test" "$@") 2>&1
- 	res=$?
- 	if [ $res -ne 0 ]; then
- 		echo "Test: $test$sep$@: FAIL (error $res)"
-@@ -107,7 +107,7 @@ _test "includes"
- _test "string"
- _test "variable"
- echo "Expected failures:" 1>&2
--_fail "python.sh"
-+#_fail "python.sh"
- if [ -n "$FAILED" ]; then
- 	echo "Failed tests:$FAILED" 1>&2
- 	exit 2
+@@ -122,21 +122,6 @@ fi
+ 
+ tests="array buffer config error event includes parser string variable"
+ failures=
+-$PKGCONFIG --exists "python-2.7"
+-case $? in
+-	127)
+-		failures="pkgconfig.sh python.sh"
+-		;;
+-	0)
+-		if [ -n "$PKG_CONFIG_SYSROOT_DIR" ]; then
+-			#XXX cross-compiling
+-			tests="pkgconfig.sh python.sh"
+-		fi
+-		;;
+-	*)
+-		failures="$failures python.sh"
+-		;;
+-esac
+ 
+ while [ $# -ne 0 ]; do
+ 	target="$1"

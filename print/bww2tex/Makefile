@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.11 2012/10/08 13:45:36 asau Exp $
-#
+# $NetBSD: Makefile,v 1.14 2026/08/04 20:29:13 wiz Exp $
 
 DISTNAME=	bww2tex-2.00
 CATEGORIES=	print
-MASTER_SITES=	http://www.stanford.edu/~wrinnes/bagpipe.tex/bww2tex/
+#MASTER_SITES=	https://www.stanford.edu/~wrinnes/bagpipe.tex/bww2tex/
 DISTFILES=	bww2tex200.tar.gz
 
 MAINTAINER=	dgriffi@cs.csubak.edu
-HOMEPAGE=	http://www.stanford.edu/~wrinnes/bagpipe.tex/bww2tex/
+HOMEPAGE=	https://github.com/DavidGriffith/bww2tex
 COMMENT=	Bagpipe Music Writer Gold to BagpipeTeX converter
 
 USE_TOOLS+=	bison
@@ -23,5 +22,11 @@ do-install:
 		${DESTDIR}${PREFIX}/${PKGMANDIR}/man1
 	${INSTALL_PROGRAM} ${WRKSRC}/bww2tex \
 		${DESTDIR}${PREFIX}/bin
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../mk/bsd.pkg.mk"

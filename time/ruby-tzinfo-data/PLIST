@@ -1,4 +1,4 @@
-@comment $NetBSD: PLIST,v 1.3 2016/05/15 15:56:46 taca Exp $
+@comment $NetBSD: PLIST,v 1.14 2025/04/14 14:30:35 taca Exp $
 ${GEM_HOME}/cache/${GEM_NAME}.gem
 ${GEM_LIBDIR}/.yardopts
 ${GEM_LIBDIR}/CONTRIBUTING.md
@@ -100,9 +100,11 @@ ${GEM_LIBDIR}/lib/tzinfo/data/definitions/America/Cayenne.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/America/Cayman.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/America/Chicago.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/America/Chihuahua.rb
+${GEM_LIBDIR}/lib/tzinfo/data/definitions/America/Ciudad_Juarez.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/America/Coral_Harbour.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/America/Cordoba.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/America/Costa_Rica.rb
+${GEM_LIBDIR}/lib/tzinfo/data/definitions/America/Coyhaique.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/America/Creston.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/America/Cuiaba.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/America/Curacao.rb
@@ -180,6 +182,7 @@ ${GEM_LIBDIR}/lib/tzinfo/data/definitions/America/Noronha.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/America/North_Dakota/Beulah.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/America/North_Dakota/Center.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/America/North_Dakota/New_Salem.rb
+${GEM_LIBDIR}/lib/tzinfo/data/definitions/America/Nuuk.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/America/Ojinaga.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/America/Panama.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/America/Pangnirtung.rb
@@ -190,6 +193,7 @@ ${GEM_LIBDIR}/lib/tzinfo/data/definitions/America/Port_of_Spain.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/America/Porto_Acre.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/America/Porto_Velho.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/America/Puerto_Rico.rb
+${GEM_LIBDIR}/lib/tzinfo/data/definitions/America/Punta_Arenas.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/America/Rainy_River.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/America/Rankin_Inlet.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/America/Recife.rb
@@ -245,6 +249,7 @@ ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Asia/Aqtau.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Asia/Aqtobe.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Asia/Ashgabat.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Asia/Ashkhabad.rb
+${GEM_LIBDIR}/lib/tzinfo/data/definitions/Asia/Atyrau.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Asia/Baghdad.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Asia/Bahrain.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Asia/Baku.rb
@@ -265,6 +270,7 @@ ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Asia/Dhaka.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Asia/Dili.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Asia/Dubai.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Asia/Dushanbe.rb
+${GEM_LIBDIR}/lib/tzinfo/data/definitions/Asia/Famagusta.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Asia/Gaza.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Asia/Harbin.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Asia/Hebron.rb
@@ -303,6 +309,7 @@ ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Asia/Phnom_Penh.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Asia/Pontianak.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Asia/Pyongyang.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Asia/Qatar.rb
+${GEM_LIBDIR}/lib/tzinfo/data/definitions/Asia/Qostanay.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Asia/Qyzylorda.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Asia/Rangoon.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Asia/Riyadh.rb
@@ -330,6 +337,7 @@ ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Asia/Ust__m__Nera.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Asia/Vientiane.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Asia/Vladivostok.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Asia/Yakutsk.rb
+${GEM_LIBDIR}/lib/tzinfo/data/definitions/Asia/Yangon.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Asia/Yekaterinburg.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Asia/Yerevan.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Atlantic/Azores.rb
@@ -375,7 +383,6 @@ ${GEM_LIBDIR}/lib/tzinfo/data/definitions/CET.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/CST6CDT.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Canada/Atlantic.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Canada/Central.rb
-${GEM_LIBDIR}/lib/tzinfo/data/definitions/Canada/East__m__Saskatchewan.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Canada/Eastern.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Canada/Mountain.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Canada/Newfoundland.rb
@@ -449,6 +456,7 @@ ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Europe/Jersey.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Europe/Kaliningrad.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Europe/Kiev.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Europe/Kirov.rb
+${GEM_LIBDIR}/lib/tzinfo/data/definitions/Europe/Kyiv.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Europe/Lisbon.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Europe/Ljubljana.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Europe/London.rb
@@ -469,6 +477,7 @@ ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Europe/Rome.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Europe/Samara.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Europe/San_Marino.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Europe/Sarajevo.rb
+${GEM_LIBDIR}/lib/tzinfo/data/definitions/Europe/Saratov.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Europe/Simferopol.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Europe/Skopje.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Europe/Sofia.rb
@@ -487,6 +496,7 @@ ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Europe/Warsaw.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Europe/Zagreb.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Europe/Zaporozhye.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Europe/Zurich.rb
+${GEM_LIBDIR}/lib/tzinfo/data/definitions/Factory.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/GB.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/GB__m__Eire.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/GMT.rb
@@ -542,6 +552,7 @@ ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Pacific/Guadalcanal.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Pacific/Guam.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Pacific/Honolulu.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Pacific/Johnston.rb
+${GEM_LIBDIR}/lib/tzinfo/data/definitions/Pacific/Kanton.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Pacific/Kiritimati.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Pacific/Kosrae.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Pacific/Kwajalein.rb
@@ -586,7 +597,6 @@ ${GEM_LIBDIR}/lib/tzinfo/data/definitions/US/Indiana__m__Starke.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/US/Michigan.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/US/Mountain.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/US/Pacific.rb
-${GEM_LIBDIR}/lib/tzinfo/data/definitions/US/Pacific__m__New.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/US/Samoa.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/UTC.rb
 ${GEM_LIBDIR}/lib/tzinfo/data/definitions/Universal.rb

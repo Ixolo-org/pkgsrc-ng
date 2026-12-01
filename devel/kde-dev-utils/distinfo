@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2016/01/10 19:53:32 markd Exp $
+$NetBSD: distinfo,v 1.17 2026/09/06 11:02:44 markd Exp $
 
-SHA1 (kde-dev-utils-15.12.0.tar.xz) = 4835f0667e19faaac44a8959d895c3dd7a4b0ef5
-RMD160 (kde-dev-utils-15.12.0.tar.xz) = 1d7b8fd211a3d8bf1bfc0df2c8f077f44bb9d654
-SHA512 (kde-dev-utils-15.12.0.tar.xz) = eb9b87061d2f1eaf56932116b7a4d36d4f54be06b5c3a078acb883c0dbdf11b716ef76460a459e1e2ed9ca221ebcf10a54382460c4f28234b6d2563a8ec1e040
-Size (kde-dev-utils-15.12.0.tar.xz) = 51668 bytes
+BLAKE2s (kde-dev-utils-26.08.0.tar.xz) = deac8f4b7f67e85376c16428d40de6773af084d87a9ab56ddd7296a635b8d9d6
+SHA512 (kde-dev-utils-26.08.0.tar.xz) = 7873f5b350d076b5d7dceede5e601b890528aff5785d254b99f0092b3c8fb7af04774c7ad46097af5261ed8f2231b416cdc5609a74bdc0a5ac475e91d661e6a6
+Size (kde-dev-utils-26.08.0.tar.xz) = 78728 bytes

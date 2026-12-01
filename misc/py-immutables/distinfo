@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.12 2024/10/10 07:17:47 adam Exp $
+
+BLAKE2s (immutables-0.21.tar.gz) = 45daefba52fd0554bd555b858a02b0e2ee66bc34083e2d8067bf16a1a177ea8e
+SHA512 (immutables-0.21.tar.gz) = c480be4e559ed426b9e0a0b95a8955cb58667d69c2c1a7bd839e2e9c76f059b4e59c165d777a31e6da56a0df111115a38a2f523afb251c54d642947922877c32
+Size (immutables-0.21.tar.gz) = 89008 bytes

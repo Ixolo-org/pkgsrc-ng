@@ -1,24 +1,24 @@
-# $NetBSD: Makefile,v 1.3 2016/09/19 09:27:57 mef Exp $
-#
+# $NetBSD: Makefile,v 1.10 2025/11/29 07:15:35 wiz Exp $
 
-DISTNAME=	codec2-0.5.1
+DISTNAME=	codec2-1.2.0
 CATEGORIES=	ham
-MASTER_SITES=	http://files.freedv.org/codec2/
-EXTRACT_SUFX=	.tar.xz
+MASTER_SITES=	${MASTER_SITE_GITHUB:=drowe67/}
+GITHUB_TAG=	${PKGVERSION_NOREV}
 
 MAINTAINER=	dbj@NetBSD.org
-HOMEPAGE=	http://rowetel.com/codec2.html
-COMMENT=	Speech codec for 2400 bit/s and below
-
+HOMEPAGE=	https://www.rowetel.com/?page_id=452
+COMMENT=	Speech codec for between 700 and 3200 bit/s
 LICENSE=	gnu-lgpl-v2.1
 
-USE_LANGUAGES=	c
+USE_CC_FEATURES=	c99
+USE_LANGUAGES=		c
 
-USE_CMAKE=yes
-CONFIGURE_DIRS=build
-CMAKE_ARG_PATH=..
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_BUILD_TYPE=Release
 
-pre-configure:
-	cd ${WRKSRC} && mkdir build
-
+.include "../../devel/cmake/build.mk"
+# XXX this creates a circular dependency between
+# lpcnetfreedv and codec2 that requires bootstrapping
+# and causes problems with pkg tools once created.
+#CMAKE_CONFIGURE_ARGS+=	-DLPCNET=ON
+#.include "../../ham/lpcnetfreedv/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.28 2012/10/29 05:07:18 asau Exp $
+# $NetBSD: Makefile,v 1.30 2026/02/20 12:19:17 wiz Exp $
 
 DISTNAME=	pns_source
 PKGNAME=	xpns-1.0
 PKGREVISION=	4
 CATEGORIES=	x11 cad
-MASTER_SITES=	http://robotics.ee.uwa.edu.au/pns/ftp/
+MASTER_SITES=	https://robotics.ee.uwa.edu.au/pns/ftp/
 EXTRACT_SUFX=	.tar.Z
 
 MAINTAINER=	pgiffuni@fps.biblos.unal.edu.co
-HOMEPAGE=	http://robotics.ee.uwa.edu.au/pns/
+HOMEPAGE=	https://robotics.ee.uwa.edu.au/pns/
 COMMENT=	Petri-Net Simulator for Xwindows
 
 WRKSRC=		${WRKDIR}
@@ -18,7 +18,7 @@ BUILD_TARGET=	pns
 SUBST_CLASSES+=		paths
 SUBST_STAGE.paths=	pre-configure
 SUBST_FILES.paths=	xpns
-SUBST_SED.paths=	-e 's,@PREFIX@,${PREFIX},'
+SUBST_VARS.paths=	PREFIX
 
 INSTALLATION_DIRS=	bin lib/xpns share/doc/xpns
 

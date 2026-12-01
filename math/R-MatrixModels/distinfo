@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2016/01/01 05:38:54 wen Exp $
+$NetBSD: distinfo,v 1.6 2026/06/13 00:18:23 mef Exp $
 
-SHA1 (R/MatrixModels_0.4-1.tar.gz) = a5c3ba4361903ef19eaf4cbb31a14bf14ddb60ad
-RMD160 (R/MatrixModels_0.4-1.tar.gz) = 66e31feaa7d783615bf96cea5ea457b9da97ba16
-SHA512 (R/MatrixModels_0.4-1.tar.gz) = 058c229c7a56e06c3b38ed1e93ef4ca02ac73f91a4c7536a892a8d2579c5ad75ad4b726d1b8efd5f0389e6584e6abbd4c8715d190d573c1f1aa13f9efd7fc665
-Size (R/MatrixModels_0.4-1.tar.gz) = 23065 bytes
+BLAKE2s (R/MatrixModels_0.5-4.tar.gz) = 6c9d40f70b091acae341a7e7855ba8bb9d3a1ff67e578978bb754a0166b2e475
+SHA512 (R/MatrixModels_0.5-4.tar.gz) = 2c4cbbdfa8800b17cbe97af1e7b1d24d638c37b6652d81327ac4e5cc59823f95487be9dcd230ea94b01d90376dde09074ab5e6a8030baa571b2a5c0ec4d6a7e1
+Size (R/MatrixModels_0.5-4.tar.gz) = 24607 bytes

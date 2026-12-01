@@ -1,18 +1,21 @@
-# $NetBSD: Makefile,v 1.9 2012/10/23 19:51:21 asau Exp $
-#
+# $NetBSD: Makefile,v 1.17 2025/06/27 17:39:55 schmonz Exp $
 
 DISTNAME=		qlogtools-3.1
 CATEGORIES=		sysutils
 MASTER_SITES=		${HOMEPAGE}
 
-MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://untroubled.org/qlogtools/
+MAINTAINER=		schmonz@NetBSD.org
+HOMEPAGE=		https://untroubled.org/qlogtools/
 COMMENT=		Tools useful in analyzing logs from qmail and other pkgs
+LICENSE=		gnu-gpl-v2
 
-DJB_RESTRICTED=		NO
+FORCE_C_STD=		c89
+
 DJB_MAKE_TARGETS=	NO
+DJB_ERRNO_FIXUP=	qfilelog.c
 
-SUBST_FILES.djbware+=	qfilelog.c
+# optind
+CFLAGS.SunOS+=		-D__EXTENSIONS__
 
 INSTALLATION_DIRS=	bin ${PKGMANDIR}/man1
 
@@ -21,9 +24,7 @@ post-configure:
 	${ECHO} ${DESTDIR}${DJB_CONFIG_PREFIX}/${PKGMANDIR} > ${WRKSRC}/conf-man
 
 do-install:
-	${_PKG_SILENT}${_PKG_DEBUG}cd ${WRKSRC};			\
-	./installer;							\
-	./instcheck
+	${RUN} cd ${WRKSRC} && ./installer && ./instcheck
 
 .include "../../mk/djbware.mk"
 .include "../../mk/bsd.pkg.mk"

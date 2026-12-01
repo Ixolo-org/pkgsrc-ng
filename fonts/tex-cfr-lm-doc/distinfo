@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 20:44:48 agc Exp $
+$NetBSD: distinfo,v 1.7 2026/03/26 08:48:06 markd Exp $
 
-SHA1 (tex-cfr-lm-36195/cfr-lm.doc.tar.xz) = 60e2c330c6fd6ed717b1537c2bf7587f35b9141b
-RMD160 (tex-cfr-lm-36195/cfr-lm.doc.tar.xz) = 651def6578e56884aea398d264371d50b8b1def3
-SHA512 (tex-cfr-lm-36195/cfr-lm.doc.tar.xz) = bae8afa7dee4dc102c0edf858488cc19b5bccb7a84beac5cf3daeddd4e19f171f4298d59db5b14fdfa87384941fd02b37a0b620dee851137788ef566cc88d7f7
-Size (tex-cfr-lm-36195/cfr-lm.doc.tar.xz) = 2524952 bytes
+BLAKE2s (cfr-lm.doc.r77682.tar.xz) = 3e9cce83fb3f412d9a61ac499fee83929eab895725aacde5512e2155216850ed
+SHA512 (cfr-lm.doc.r77682.tar.xz) = 5b9fd41be1bdd3b864892dea210e26f81a4114e8cbaa851efd430df6989ff3c47255ea056ae1057eb50b0c1c836b11c63e9943243b2c3d36ae25ebfd81c9261b
+Size (cfr-lm.doc.r77682.tar.xz) = 6000024 bytes

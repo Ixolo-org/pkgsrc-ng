@@ -1,4 +1,4 @@
-# $NetBSD: automake.mk,v 1.28 2015/11/25 13:05:47 jperkin Exp $
+# $NetBSD: automake.mk,v 1.35 2025/07/13 21:08:32 wiz Exp $
 #
 # Copyright (c) 2005 The NetBSD Foundation, Inc.
 # All rights reserved.
@@ -14,13 +14,6 @@
 # 2. Redistributions in binary form must reproduce the above copyright
 #    notice, this list of conditions and the following disclaimer in the
 #    documentation and/or other materials provided with the distribution.
-# 3. All advertising materials mentioning features or use of this software
-#    must display the following acknowledgement:
-#        This product includes software developed by the NetBSD
-#        Foundation, Inc. and its contributors.
-# 4. Neither the name of The NetBSD Foundation nor the names of its
-#    contributors may be used to endorse or promote products derived
-#    from this software without specific prior written permission.
 #
 # THIS SOFTWARE IS PROVIDED BY THE NETBSD FOUNDATION, INC. AND CONTRIBUTORS
 # ``AS IS'' AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED
@@ -93,7 +86,10 @@ _TOOLS_AM_NAMES=	aclocal		aclocal-1.4			\
 					aclocal-1.12			\
 					aclocal-1.13			\
 					aclocal-1.14			\
-					aclocal-1.15
+					aclocal-1.15			\
+					aclocal-1.16			\
+					aclocal-1.17			\
+					aclocal-1.18
 _TOOLS_AM_NAMES+=	automake	automake-1.4			\
 					automake-1.5			\
 					automake-1.6			\
@@ -105,14 +101,19 @@ _TOOLS_AM_NAMES+=	automake	automake-1.4			\
 					automake-1.12			\
 					automake-1.13			\
 					automake-1.14			\
-					automake-1.15
+					automake-1.15			\
+					automake-1.16			\
+					automake-1.17			\
+					automake-1.18
 
-.for _t_ in ${_TOOLS_AM_NAMES}
+.if defined(GNU_CONFIGURE)
+.  for _t_ in ${_TOOLS_AM_NAMES}
 _TOOLS_AM_TYPE.${_t_}?=	TOOLS_GNU_MISSING
-.endfor
+.  endfor
+.endif
 
 .if !defined(TOOLS_IGNORE.automake) && !empty(USE_TOOLS:C/:.*//:Mautomake)
-.  if !empty(PKGPATH:Mdevel/automake)
+.  if ${PKGPATH} == devel/automake
 MAKEFLAGS+=		TOOLS_IGNORE.automake=
 .  else
 AUTOMAKE_REQD?=		1.9
@@ -120,6 +121,8 @@ AUTOCONF_REQD?=		2.58
 
 .    if !empty(USE_TOOLS:Mautomake\:run)
 _TOOLS_DEPMETHOD.automake=	DEPENDS
+.    elif !empty(USE_TOOLS:Mautomake\:test)
+_TOOLS_DEPMETHOD.automake=	TEST_DEPENDS
 .    else
 _TOOLS_DEPMETHOD.automake=	TOOL_DEPENDS
 .    endif
@@ -129,15 +132,15 @@ ${_TOOLS_DEPMETHOD.automake}+=	${TOOLS_DEPENDS.automake}
 .    endif
 
 _TOOLS_AM_TYPE.aclocal=		TOOLS_CREATE
-TOOLS_PATH.aclocal=		${LOCALBASE}/bin/aclocal
+TOOLS_PATH.aclocal=		${TOOLBASE}/bin/aclocal
 
 _TOOLS_AM_TYPE.automake=	TOOLS_CREATE
-TOOLS_PATH.automake=		${LOCALBASE}/bin/automake
+TOOLS_PATH.automake=		${TOOLBASE}/bin/automake
 .  endif
 .endif
 
 .if !defined(TOOLS_IGNORE.automake14) && !empty(USE_TOOLS:C/:.*//:Mautomake14)
-.  if !empty(PKGPATH:Mdevel/automake14)
+.  if ${PKGPATH} == devel/automake14
 MAKEFLAGS+=		TOOLS_IGNORE.automake14=
 .  else
 AUTOMAKE_REQD?=		1.4
@@ -145,6 +148,8 @@ AUTOCONF_REQD?=		2.13
 
 .    if !empty(USE_TOOLS:Mautomake14\:run)
 _TOOLS_DEPMETHOD.automake14=	DEPENDS
+.    elif !empty(USE_TOOLS:Mautomake14\:test)
+_TOOLS_DEPMETHOD.automake=	TEST_DEPENDS
 .    else
 _TOOLS_DEPMETHOD.automake14=	TOOL_DEPENDS
 .    endif
@@ -155,12 +160,12 @@ ${_TOOLS_DEPMETHOD.automake14}+=	${TOOLS_DEPENDS.automake14}
 
 _TOOLS_AM_TYPE.aclocal-1.4=	TOOLS_CREATE
 _TOOLS_AM_TYPE.aclocal=		# empty
-TOOLS_PATH.aclocal-1.4=		${LOCALBASE}/bin/aclocal-1.4
+TOOLS_PATH.aclocal-1.4=		${TOOLBASE}/bin/aclocal-1.4
 TOOLS_ALIASES.aclocal-1.4=	aclocal
 
 _TOOLS_AM_TYPE.automake-1.4=	TOOLS_CREATE
 _TOOLS_AM_TYPE.automake=	# empty
-TOOLS_PATH.automake-1.4=	${LOCALBASE}/bin/automake-1.4
+TOOLS_PATH.automake-1.4=	${TOOLBASE}/bin/automake-1.4
 TOOLS_ALIASES.automake-1.4=	automake
 .  endif
 .endif
@@ -182,7 +187,7 @@ USE_TOOLS+=	${_TOOLS_AM_AUTOCONF}
 
 # If the package wants to override the GNU auto* tools, then do it.
 AUTOMAKE_OVERRIDE?=	yes
-.if !empty(AUTOMAKE_OVERRIDE:M[yY][eE][sS])
+.if ${AUTOMAKE_OVERRIDE:M[yY][eE][sS]}
 .  for _t_ in ${_TOOLS_AM_NAMES}
 .    if !empty(_TOOLS_AM_TYPE.${_t_})
 ${_TOOLS_AM_TYPE.${_t_}}+=	${_t_}

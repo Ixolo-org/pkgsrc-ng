@@ -1,10 +1,9 @@
-@comment $NetBSD: PLIST,v 1.3 2015/11/06 11:01:38 wiz Exp $
-${PYSITELIB}/${EGG_INFODIR}/PKG-INFO
-${PYSITELIB}/${EGG_INFODIR}/SOURCES.txt
-${PYSITELIB}/${EGG_INFODIR}/dependency_links.txt
-${PYSITELIB}/${EGG_INFODIR}/not-zip-safe
-${PYSITELIB}/${EGG_INFODIR}/requires.txt
-${PYSITELIB}/${EGG_INFODIR}/top_level.txt
+@comment $NetBSD: PLIST,v 1.10 2025/04/14 05:17:12 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
 ${PYSITELIB}/requests_oauthlib/__init__.py
 ${PYSITELIB}/requests_oauthlib/__init__.pyc
 ${PYSITELIB}/requests_oauthlib/__init__.pyo
@@ -14,12 +13,27 @@ ${PYSITELIB}/requests_oauthlib/compliance_fixes/__init__.pyo
 ${PYSITELIB}/requests_oauthlib/compliance_fixes/douban.py
 ${PYSITELIB}/requests_oauthlib/compliance_fixes/douban.pyc
 ${PYSITELIB}/requests_oauthlib/compliance_fixes/douban.pyo
+${PYSITELIB}/requests_oauthlib/compliance_fixes/ebay.py
+${PYSITELIB}/requests_oauthlib/compliance_fixes/ebay.pyc
+${PYSITELIB}/requests_oauthlib/compliance_fixes/ebay.pyo
 ${PYSITELIB}/requests_oauthlib/compliance_fixes/facebook.py
 ${PYSITELIB}/requests_oauthlib/compliance_fixes/facebook.pyc
 ${PYSITELIB}/requests_oauthlib/compliance_fixes/facebook.pyo
-${PYSITELIB}/requests_oauthlib/compliance_fixes/linkedin.py
-${PYSITELIB}/requests_oauthlib/compliance_fixes/linkedin.pyc
-${PYSITELIB}/requests_oauthlib/compliance_fixes/linkedin.pyo
+${PYSITELIB}/requests_oauthlib/compliance_fixes/fitbit.py
+${PYSITELIB}/requests_oauthlib/compliance_fixes/fitbit.pyc
+${PYSITELIB}/requests_oauthlib/compliance_fixes/fitbit.pyo
+${PYSITELIB}/requests_oauthlib/compliance_fixes/instagram.py
+${PYSITELIB}/requests_oauthlib/compliance_fixes/instagram.pyc
+${PYSITELIB}/requests_oauthlib/compliance_fixes/instagram.pyo
+${PYSITELIB}/requests_oauthlib/compliance_fixes/mailchimp.py
+${PYSITELIB}/requests_oauthlib/compliance_fixes/mailchimp.pyc
+${PYSITELIB}/requests_oauthlib/compliance_fixes/mailchimp.pyo
+${PYSITELIB}/requests_oauthlib/compliance_fixes/plentymarkets.py
+${PYSITELIB}/requests_oauthlib/compliance_fixes/plentymarkets.pyc
+${PYSITELIB}/requests_oauthlib/compliance_fixes/plentymarkets.pyo
+${PYSITELIB}/requests_oauthlib/compliance_fixes/slack.py
+${PYSITELIB}/requests_oauthlib/compliance_fixes/slack.pyc
+${PYSITELIB}/requests_oauthlib/compliance_fixes/slack.pyo
 ${PYSITELIB}/requests_oauthlib/compliance_fixes/weibo.py
 ${PYSITELIB}/requests_oauthlib/compliance_fixes/weibo.pyc
 ${PYSITELIB}/requests_oauthlib/compliance_fixes/weibo.pyo

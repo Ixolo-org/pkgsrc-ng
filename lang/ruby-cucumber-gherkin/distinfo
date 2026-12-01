@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.15 2026/05/31 05:59:16 taca Exp $
+
+BLAKE2s (cucumber-gherkin-39.1.0.gem) = 6cdcfcc215724f046e15756de6f79194f6d13e8339330df650371c95184cb6d2
+SHA512 (cucumber-gherkin-39.1.0.gem) = 78637651d2d5db5e52c3cc926fe90078e4e1e8320856f7867f1b81104c180e8e074e52741d46af7ea115d4c62e9f7f67130a65677cbff1ecf3b36cbaf3e24380
+Size (cucumber-gherkin-39.1.0.gem) = 32256 bytes

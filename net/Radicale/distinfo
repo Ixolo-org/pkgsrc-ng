@@ -1,6 +1,8 @@
-$NetBSD: distinfo,v 1.9 2016/01/12 00:17:11 prlw1 Exp $
+$NetBSD: distinfo,v 1.15 2024/05/15 16:04:54 sborrill Exp $
 
-SHA1 (Radicale-1.1.1.tar.gz) = 0358b15a2cf2a0b3f95c9a490f2ff0747fc254c5
-RMD160 (Radicale-1.1.1.tar.gz) = d3d6d8051e7b0d95d72bc5a00af9a82f79240238
-SHA512 (Radicale-1.1.1.tar.gz) = dc251d8fa4d347c2bbcf472b7a2da94d674f858a007fec1d74774cd1f3ae43eb2d5902ed45762638ec49546b8ee1f66446d07b50fc0ff6595deb67ea07f87af2
-Size (Radicale-1.1.1.tar.gz) = 47174 bytes
+BLAKE2s (Radicale-1.1.7.tar.gz) = f730e96ab1050f93287e4b70dfdb4611e4dbe8217d47dc8d78794e290f2ea61e
+SHA512 (Radicale-1.1.7.tar.gz) = 9d429979488379ec264854bfc7f4f60d2a7730862669ca94992216e5b3af673504d3de1c0924e9e3080bcf9b88a6a5873255408453f6fac3ff58c98282cafad5
+Size (Radicale-1.1.7.tar.gz) = 80357 bytes
+SHA1 (patch-config) = de1060a10ace5de77dfc8dd25cfae4d6aefa96ee
+SHA1 (patch-radicale___init__.py) = 9f5379cb4945cb1c62fd56f86e2e47f62a11885c
+SHA1 (patch-radicale_config.py) = ea1f0984f0744331675b8a5005d934f5c18a7447

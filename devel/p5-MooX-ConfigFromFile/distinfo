@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/11/03 03:28:30 agc Exp $
+$NetBSD: distinfo,v 1.10 2021/10/26 10:17:01 nia Exp $
 
-SHA1 (MooX-ConfigFromFile-0.007.tar.gz) = 9c4218ba8db7511935000aec26a16d0738024a4e
-RMD160 (MooX-ConfigFromFile-0.007.tar.gz) = 956682a30712be481788bc76f1de257a7886d5ca
-SHA512 (MooX-ConfigFromFile-0.007.tar.gz) = 40fece023adac70716aa77d235e157546efdf456b70361bac090416e889c262c689c44fcf196bf91854a1e6d6f1de71d04149ca33395eb4feabd0d660a880532
-Size (MooX-ConfigFromFile-0.007.tar.gz) = 12642 bytes
+BLAKE2s (MooX-ConfigFromFile-0.009.tar.gz) = 3bbb41861ccb9d539a5a94cbd0cd5a5c946c89dab261f320f3c42927cba68a95
+SHA512 (MooX-ConfigFromFile-0.009.tar.gz) = 152c2d83f5b7b400ab597619283ba78f9518f2b6137bb3a669b3d98bb1461ca315d08d79b0606b0bcad1fbb737e8b434eba41918c2fa79fa1ec26fb4cf0b4d2b
+Size (MooX-ConfigFromFile-0.009.tar.gz) = 22724 bytes

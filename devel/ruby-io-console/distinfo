@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2026/02/03 15:09:55 taca Exp $
+
+BLAKE2s (io-console-0.8.2.gem) = 027d7d0357c4736d3a8e4d203b992da8bb8f00e56076bed3e4118184611e0f0b
+SHA512 (io-console-0.8.2.gem) = 0d84909fc8bc527c93cd6ec1a5d5566ffb9a0e14a50fb7b8b6b7f7dfc564a5b17afc3077d192917dc3047323182c9f4b37783c2907ebb777d4317e71dd4127aa
+Size (io-console-0.8.2.gem) = 27136 bytes

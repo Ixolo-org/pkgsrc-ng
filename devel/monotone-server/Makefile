@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.60 2013/07/12 10:44:55 jperkin Exp $
+# $NetBSD: Makefile,v 1.63 2023/12/30 21:13:49 zafer Exp $
 #
 
 DISTNAME=	monotone-1.0
 PKGNAME=	${DISTNAME:S/-/-server-/}
 PKGREVISION=	1
 CATEGORIES=	devel scm
-MASTER_SITES=	http://monotone.ca/downloads/1.0/
+MASTER_SITES=	https://www.monotone.ca/downloads/1.0/
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
@@ -22,8 +22,8 @@ NO_CHECKSUM=	yes
 RCD_SCRIPTS=		monotone
 
 PKG_SYSCONFSUBDIR=	monotone-server
-OWN_DIRS_PERMS=	${PKG_SYSCONFDIR}/keys \
-			${MONOTONE_USER} ${MONOTONE_GROUP} 700
+OWN_DIRS_PERMS=		${PKG_SYSCONFDIR}/keys \
+				${MONOTONE_USER} ${MONOTONE_GROUP} 700
 
 EXAMPLEDIR=		${PREFIX}/share/examples/monotone-server
 CONF_FILES_PERMS=	${EXAMPLEDIR}/monotonerc \
@@ -55,16 +55,16 @@ PKG_GECOS.${MONOTONE_USER}=	Monotone dedicated server
 PKG_HOME.${MONOTONE_USER}=	${MONOTONE_HOME}
 PKG_SHELL.${MONOTONE_USER}=	${SH}
 
-SUBST_CLASSES+=	vars
+SUBST_CLASSES+=		vars
 SUBST_STAGE.vars=	do-configure
 SUBST_MESSAGE.vars=	Configuring sources.
 SUBST_FILES.vars=	${WRKDIR}/monotone-server.7
-SUBST_SED.vars+=	-e 's|@MONOTONE_HOME@|${MONOTONE_HOME}|g'
-SUBST_SED.vars+=	-e 's|@MONOTONE_LOGFILE@|${MONOTONE_LOGFILE}|g'
-SUBST_SED.vars+=	-e 's|@MONOTONE_USER@|${MONOTONE_USER}|g'
-SUBST_SED.vars+=	-e 's|@PKG_SYSCONFDIR@|${PKG_SYSCONFDIR}|g'
-SUBST_SED.vars+=	-e 's|@PREFIX@|${PREFIX}|g'
-SUBST_SED.vars+=	-e 's|@RCD_SCRIPTS_DIR@|${RCD_SCRIPTS_DIR}|g'
+SUBST_VARS.vars=	MONOTONE_HOME
+SUBST_VARS.vars+=	MONOTONE_LOGFILE
+SUBST_VARS.vars+=	MONOTONE_USER
+SUBST_VARS.vars+=	PKG_SYSCONFDIR
+SUBST_VARS.vars+=	PREFIX
+SUBST_VARS.vars+=	RCD_SCRIPTS_DIR
 
 FILES_SUBST+=		DIGEST=${PREFIX:Q}/bin/digest
 FILES_SUBST+=		MONOTONE=${PREFIX:Q}/bin/mtn

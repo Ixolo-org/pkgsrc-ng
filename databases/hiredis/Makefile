@@ -1,17 +1,22 @@
-# $NetBSD: Makefile,v 1.4 2015/11/29 18:35:37 wiedi Exp $
+# $NetBSD: Makefile,v 1.15 2026/08/09 17:12:28 wiz Exp $
 
-DISTNAME=	hiredis-0.13.3
+DISTNAME=	hiredis-1.4.1
 CATEGORIES=	databases
 MASTER_SITES=	${MASTER_SITE_GITHUB:=redis/}
 GITHUB_TAG=	v${PKGVERSION_NOREV}
 
 MAINTAINER=	wiedi@frubar.net
-HOMEPAGE=	https://github.com/redis/hiredis/
+HOMEPAGE=	https://github.com/redis/hiredis
 COMMENT=	Minimalistic C client library for the Redis database
 LICENSE=	modified-bsd
 
-USE_TOOLS+=	gmake
-USE_LIBTOOL=	yes
-MAKE_ENV+=	DESTDIR=${DESTDIR}
+TEST_ENV+=	LD_LIBRARY_PATH=${WRKSRC}
+# For Darwin
+TEST_ENV+=	DYLD_LIBRARY_PATH=${WRKSRC}
 
+# needs running redis-server
+#do-test:
+#	cd ${WRKSRC} && ${SETENV} ${TEST_ENV} ./hiredis-test
+
+.include "../../devel/cmake/build.mk"
 .include "../../mk/bsd.pkg.mk"

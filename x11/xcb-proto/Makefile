@@ -1,22 +1,26 @@
-# $NetBSD: Makefile,v 1.15 2016/05/19 07:07:21 wiz Exp $
+# $NetBSD: Makefile,v 1.43 2026/01/07 08:49:48 wiz Exp $
+#
+# When updating this package, also update x11/py-xcbgen
 
-DISTNAME=	xcb-proto-1.12
+DISTNAME=	xcb-proto-1.17.0
+PKGREVISION=	6
 CATEGORIES=	x11
-MASTER_SITES=	http://xcb.freedesktop.org/dist/
-EXTRACT_SUFX=	.tar.bz2
+MASTER_SITES=	https://xorg.freedesktop.org/archive/individual/proto/
+EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	reed@reedmedia.net
-HOMEPAGE=	http://xcb.freedesktop.org/
+HOMEPAGE=	https://xcb.freedesktop.org/
 COMMENT=	XCB protocol descriptions (in XML)
 LICENSE=	mit # with no-advertising clause
 
-GNU_CONFIGURE=	yes
-USE_TOOLS+=	pkg-config
-USE_LANGUAGES=	# none
+GNU_CONFIGURE=		yes
+GNU_CONFIGURE_ICONV=	no
+USE_TOOLS+=		pkg-config
+USE_LANGUAGES=		# none
 
 PKGCONFIG_OVERRIDE+=	xcb-proto.pc.in
 
-CONFIGURE_ENV+=		XMLLLINT=${BUILDLINK_PREFIX.libxml}/bin/xmllint
+CONFIGURE_ENV+=		XMLLLINT=${BUILDLINK_PREFIX.libxml2}/bin/xmllint
 
 # XXX just for the "configure" check
 PYTHON_FOR_BUILD_ONLY=	tool

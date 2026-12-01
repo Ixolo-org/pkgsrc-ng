@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.8 2016/08/18 04:38:13 mef Exp $
+$NetBSD: distinfo,v 1.19 2025/02/16 03:41:46 mef Exp $
 
-SHA1 (acr-0.10.5.zip) = 65edae0ac18dd6d339874e8a991f44a956cd932f
-RMD160 (acr-0.10.5.zip) = 46f408101dfdec3e708c17021af39664c175b12e
-SHA512 (acr-0.10.5.zip) = 14576279817a5e390fa6af41d1aa693d204dbdc1cdd1cd37ae49c82613c1c657bb59e0a75237be37be219a5c217dc09a5bc9e5b4a519c380b9fbfc1d58d62e67
-Size (acr-0.10.5.zip) = 94356 bytes
+BLAKE2s (acr-2.2.0.tar.gz) = a303de8035819dc019a3a3e6b05e8b5299ace06f860aed162889474ad1f18fd1
+SHA512 (acr-2.2.0.tar.gz) = ced186c0920c25895df08bd25c230a82d9c88b34195ebcd8db1818efd1aca7892e13ad7742428ab0c6dab65394730b0470a8b55617086c32ca61569e3d6c98aa
+Size (acr-2.2.0.tar.gz) = 80110 bytes

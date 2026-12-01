@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 00:08:45 agc Exp $
+$NetBSD: distinfo,v 1.7 2025/05/10 22:56:11 markd Exp $
 
-SHA1 (tex-pst-geo-17751/pst-geo.tar.xz) = c645931b2f487aa63c7f6efa9bf588e5c12954b9
-RMD160 (tex-pst-geo-17751/pst-geo.tar.xz) = d4f8074b109e9b8aa317a98663297ff681384ff7
-SHA512 (tex-pst-geo-17751/pst-geo.tar.xz) = 919f91fdcf8c2d118a89cf54385e518118516e6088423bc80e8a2a7710a74d1844630209bb9b1cbd578dc949673d1505555afa23f5921f6c8a958a70b45d9fe8
-Size (tex-pst-geo-17751/pst-geo.tar.xz) = 24316216 bytes
+BLAKE2s (pst-geo.r74247.tar.xz) = 33348f7d21704c5391ddf22259e6b1c20bd8d75904c02cfa93a14b075c2df6e9
+SHA512 (pst-geo.r74247.tar.xz) = e14be4b4358571b2de072ed17c715dc467ef5bc3ca6906c1e5f4219665256dd6841bab9eaf47cc98c72a20b4e8d8251d0881fc8799cada6189d51e4fdc03110b
+Size (pst-geo.r74247.tar.xz) = 24297580 bytes

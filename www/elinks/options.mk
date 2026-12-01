@@ -1,135 +1,111 @@
-# $NetBSD: options.mk,v 1.16 2012/11/04 21:50:53 wiz Exp $
+# $NetBSD: options.mk,v 1.21 2025/02/07 16:18:14 pho Exp $
 
-PKG_OPTIONS_VAR=	PKG_OPTIONS.elinks
-PKG_SUPPORTED_OPTIONS+=	bittorrent nntp finger gopher
-PKG_SUPPORTED_OPTIONS+=	inet6 x11 elinks-exmode expat
-PKG_SUPPORTED_OPTIONS+= elinks-html-highlight elinks-root-exec
-PKG_SUPPORTED_OPTIONS+=	kerberos
-PKG_SUPPORTED_OPTIONS+=        python
-PKG_OPTIONS_GROUP.tls=	gnutls ssl
-PKG_OPTIONS_GROUP.malloc=	boehm-gc elinks-fastmem
-PKG_OPTIONS_REQUIRED_GROUPS=	tls
-PKG_OPTIONS_OPTIONAL_GROUPS=	malloc
-PKG_SUGGESTED_OPTIONS=	ssl elinks-html-highlight elinks-exmode
-PKG_SUGGESTED_OPTIONS+=	expat boehm-gc inet6
+PKG_OPTIONS_VAR=		PKG_OPTIONS.elinks
+PKG_SUPPORTED_OPTIONS=		cgi elinks-exmode gssapi nls samba terminfo x11
+PKG_OPTIONS_OPTIONAL_GROUPS=	js tls
+PKG_OPTIONS_GROUP.js=		mujs quickjs spidermonkey
+PKG_OPTIONS_GROUP.tls=		gnutls openssl
+# spidermonkey (mozjs) runs faster than quickjs, but it's less portable
+# because it uses Rust. The default should be a portable interpreter.
+PKG_SUGGESTED_OPTIONS=		nls terminfo quickjs gnutls
 
 .include "../../mk/bsd.options.mk"
 
-.if !empty(PKG_OPTIONS:Minet6)
-CONFIGURE_ARGS+= --enable-ipv6
-.else
-CONFIGURE_ARGS+= --disable-ipv6
+###
+### CGI support
+###
+.if !empty(PKG_OPTIONS:Mcgi)
+# This doesn't require any external libraries but since it can cause
+# security issues it should be toggleable.
+MESON_ARGS+=	-Dcgi=true
 .endif
 
-.if !empty(PKG_OPTIONS:Mx11)
-
-BUILDLINK_DEPMETHOD.libXt?=	build
-.include "../../x11/libX11/buildlink3.mk"
-.include "../../x11/libXt/buildlink3.mk"
-
-CONFIGURE_ARGS+=	--with-x
-.else
-CONFIGURE_ARGS+=	--without-x
-.endif
-
-.if !empty(PKG_OPTIONS:Mbittorrent)
-CONFIGURE_ARGS+=	--enable-bittorrent
-.else
-CONFIGURE_ARGS+=	--disable-bittorrent
-.endif
-
-.if !empty(PKG_OPTIONS:Mnntp)
-CONFIGURE_ARGS+=	--enable-nntp
-.else
-CONFIGURE_ARGS+=	--disable-nntp
-.endif
-
-#.if !empty(PKG_OPTIONS:Mjavascript)
-#.include "../../lang/spidermonkey/buildlink3.mk"
-#CONFIGURE_ARGS+=	--with-spidermonkey
-#CONFIGURE_ARGS+=	--enable-sm-scripting
-#.else
-#CONFIGURE_ARGS+=	--without-spidermonkey
-#CONFIGURE_ARGS+=	--disable-sm-scripting
-#.endif
-
-.if !empty(PKG_OPTIONS:Mssl)
-
-.include "../../security/openssl/buildlink3.mk"
-
-CONFIGURE_ARGS+=	--with-openssl=${BUILDLINK_PREFIX.openssl}
-
-.elif !empty(PKG_OPTIONS:Mgnutls)
-
-.include "../../security/gnutls/buildlink3.mk"
-
-CONFIGURE_ARGS+= --without-openssl
-.endif
-
-# Requires fsplib, which is not currently in pkgsrc.
-#
-#.if !empty(PKG_OPTIONS:Mfsp)
-#CONFIGURE_ARGS+=	--enable-fsp
-#.else
-#CONFIGURE_ARGS+=	--disable-fsp
-#.endif
-
-.if !empty(PKG_OPTIONS:Mfinger)
-CONFIGURE_ARGS+=	--enable-finger
-.else
-CONFIGURE_ARGS+=	--disable-finger
-.endif
-
-.if !empty(PKG_OPTIONS:Mgopher)
-CONFIGURE_ARGS+=	--enable-gopher
-.else
-CONFIGURE_ARGS+=	--disable-gopher
-.endif
-
-.if !empty(PKG_OPTIONS:Mexpat)
-
-.include "../../textproc/expat/buildlink3.mk"
-
-CONFIGURE_ARGS+=	--enable-xbel
-.else
-CONFIGURE_ARGS+=	--disable-xbel
-.endif
-
-.if !empty(PKG_OPTIONS:Melinks-html-highlight)
-CONFIGURE_ARGS+=	--enable-html-highlight
-.else
-CONFIGURE_ARGS+=	--disable-html-hightlight
-.endif
-
+###
+### Enable ex-mode, turning the UI into something vim-like
+###
 .if !empty(PKG_OPTIONS:Melinks-exmode)
-CONFIGURE_ARGS+=	--enable-exmode
-.else
-CONFIGURE_ARGS+=	--disable-exmode
+# The upstream says this is an incomplete feature, which is why it's a
+# build-time option but not a run-time one.
+MESON_ARGS+=	-Dexmode=true
 .endif
 
-.if !empty(PKG_OPTIONS:Melinks-root-exec)
-CONFIGURE_ARGS+=	--disable-no-root
-.else
-CONFIGURE_ARGS+=	--enable-no-root
-.endif
-
-.if !empty(PKG_OPTIONS:Mboehm-gc)
-CONFIGURE_ARGS+=	--with-gc=${BUILDLINK_PREFIX.boehm-gc:Q}
-.  include "../../devel/boehm-gc/buildlink3.mk"
-.elif !empty(PKG_OPTIONS:Melinks-fastmem)
-CONFIGURE_ARGS+=	--enable-fastmem
-.endif
-
-.if !empty(PKG_OPTIONS:Mkerberos)
-CONFIGURE_ARGS+=	--with-gssapi
+###
+### GSSAPI support
+###
+.if !empty(PKG_OPTIONS:Mgssapi)
+MESON_ARGS+=	-Dgssapi=true
 .  include "../../mk/krb5.buildlink3.mk"
-.else
-CONFIGURE_ARGS+=	--without-gssapi
 .endif
 
-.if !empty(PKG_OPTIONS:Mpython)
-.include "../../lang/python/pyversion.mk"
-CONFIGURE_ARGS+=       --with-python=${PYTHONBIN}
+###
+### Native language support
+###
+PLIST_VARS+=	nls
+.if !empty(PKG_OPTIONS:Mnls)
+MESON_ARGS+=	-Dnls=true
+USE_TOOLS+=	msgfmt xgettext
+PLIST.nls=	yes
+.  include "../../devel/gettext-lib/buildlink3.mk"
 .else
-CONFIGURE_ARGS+=       --without-python
+MESON_ARGS+=	-Dnls=false
+.endif
+
+###
+### Samba protocol support
+###
+.if !empty(PKG_OPTIONS:Msamba)
+MESON_ARGS+=	-Dsmb=true
+.  include "../../net/samba4/buildlink3.mk"
+.endif
+
+###
+### Use terminfo for detecting terminal capabilities
+###
+.if !empty(PKG_OPTIONS:Mterminfo)
+MESON_ARGS+=	-Dterminfo=true
+USE_CURSES=	wide
+.  include "../../devel/ncurses/buildlink3.mk"
+.endif
+
+###
+### Use the X Window System
+###
+.if !empty(PKG_OPTIONS:Mx11)
+MESON_ARGS+=	-Dx=true
+.  include "../../x11/libX11/buildlink3.mk"
+.endif
+
+###
+### ECMAScript support
+###
+.if !empty(PKG_OPTIONS:Mmujs)
+MESON_ARGS+=	-Dmujs=true
+.  include "../../lang/mujs/buildlink3.mk"
+.  include "../../databases/sqlite3/buildlink3.mk"
+
+.elif !empty(PKG_OPTIONS:Mquickjs)
+MESON_ARGS+=	-Dquickjs=true
+.  include "../../lang/quickjs/buildlink3.mk"
+.  include "../../databases/sqlite3/buildlink3.mk"
+
+.elif !empty(PKG_OPTIONS:Mspidermonkey)
+MESON_ARGS+=	-Dsm-scripting=true -Dspidermonkey=true
+.  include "../../lang/mozjs128/buildlink3.mk"
+.  include "../../databases/sqlite3/buildlink3.mk"
+.endif
+
+###
+### TLS support
+###
+.if !empty(PKG_OPTIONS:Mgnutls)
+MESON_ARGS+=	-Dgnutls=true -Dopenssl=false
+.  include "../../security/gnutls/buildlink3.mk"
+.  include "../../security/libgcrypt/buildlink3.mk"
+
+.elif !empty(PKG_OPTIONS:Mopenssl)
+MESON_ARGS+=	-Dgnutls=false -Dopenssl=true
+.  include "../../security/openssl/buildlink3.mk"
+
+.else
+MESON_ARGS+=	-Dgnutls=false -Dopenssl=false
 .endif

@@ -1,7 +1,5 @@
-$NetBSD: distinfo,v 1.9 2016/08/18 14:49:07 jaapb Exp $
+$NetBSD: distinfo,v 1.25 2022/05/10 08:51:06 jaapb Exp $
 
-SHA1 (js_of_ocaml-2.8.1.tar.gz) = 0a103156b277febfe5c4dfabb73b71467a5d3900
-RMD160 (js_of_ocaml-2.8.1.tar.gz) = 0305628d71b7a9ef9ceabc48d8ae9e3392b0fd20
-SHA512 (js_of_ocaml-2.8.1.tar.gz) = bce4b173c29396ce7f28f12afd3185cdf402150a7390b9f5a21f14f71e72b3e5ae16234ed65e9d7b18ed2c0de524b658495d62d4673dfe3e61d5f0556b5a125c
-Size (js_of_ocaml-2.8.1.tar.gz) = 1329825 bytes
-SHA1 (patch-Makefile.conf) = 40a365bd35106f2cb16958424926e657edc7887b
+BLAKE2s (js_of_ocaml-4.0.0.tar.gz) = 7dbe4971a5de18f11463b4da95ce25c086a498044d94345c8b3c536b2e0ae558
+SHA512 (js_of_ocaml-4.0.0.tar.gz) = e46492a728fa315984257aebebe7c6a63dba48197674443a3c904f8e3a8aca67f68e43ec361e695ee93457c5d7cde81026c4ec1988bf7fc250ff1daddbd8e574
+Size (js_of_ocaml-4.0.0.tar.gz) = 1477388 bytes

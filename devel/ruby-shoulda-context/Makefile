@@ -1,15 +1,17 @@
-# $NetBSD: Makefile,v 1.3 2014/07/16 08:37:20 rodent Exp $
+# $NetBSD: Makefile,v 1.6 2020/06/14 13:28:37 taca Exp $
 
-DISTNAME=	shoulda-context-1.2.1
+DISTNAME=	shoulda-context-2.0.0
 PKGNAME=	${RUBY_PKGPREFIX}-${DISTNAME}
 CATEGORIES=	devel ruby
 
-MAINTAINER=	rodent@NetBSD.org
+MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	http://thoughtbot.com/community/
 COMMENT=	Context framework extracted from Shoulda
 LICENSE=	mit
 
 USE_LANGUAGES=	# none
+
+RUBYGEM_OPTIONS+=	--format-executable
 
 .include "../../lang/ruby/gem.mk"
 .include "../../mk/bsd.pkg.mk"

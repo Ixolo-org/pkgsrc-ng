@@ -1,17 +1,17 @@
-# $NetBSD: Makefile,v 1.37 2015/11/25 12:49:46 jperkin Exp $
+# $NetBSD: Makefile,v 1.46 2025/12/12 10:17:16 wiz Exp $
 
 DISTNAME=	flim-1.14.9
 PKGNAME=	${EMACS_PKGNAME_PREFIX}${DISTNAME}
-PKGREVISION=	2
+PKGREVISION=	6
 CATEGORIES=	devel
-MASTER_SITES=	http://www.kanji.zinbun.kyoto-u.ac.jp/~tomo/comp/emacsen/lisp/flim/flim-1.14/
+MASTER_SITES=	#
 
 MAINTAINER=	tech-pkg-ja@jp.NetBSD.org
-HOMEPAGE=	http://git.chise.org/elisp/flim/
+#HOMEPAGE=	http://git.chise.org/elisp/flim/
 COMMENT=	Emacs lisp library for message representation/encoding
 LICENSE=	gnu-gpl-v2 OR gnu-gpl-v3
 
-BUILD_DEPENDS+=	qkc-[0-9]*:../../converters/qkc
+TOOL_DEPENDS+=	qkc-[0-9]*:../../converters/qkc
 
 INSTALLATION_DIRS+=	${EMACS_LISPPREFIX:C|^${PREFIX}/||}/flim \
 			${EMACS_INFOPREFIX:C|^${PREFIX}/||}
@@ -32,20 +32,25 @@ MAKEFLAGS.emacs+=	EMACS=${EMACS_BIN}
 MAKEFLAGS.xemacs+=	XEMACS=${EMACS_BIN} \
 			PACKAGEDIR=${EMACS_LISPPREFIX:C|/lisp$||}
 
-EMACS_MODULES=	base
-EMACS_BUILDLINK=# defined
+EMACS_MODULES=		base
+EMACS_BUILDLINK=	# empty
+
+post-patch:
+	${RM} -f ${WRKSRC}/hmac-def.el
+	${RM} -f ${WRKSRC}/hex-utile.el
+
+pre-configure:
+	${MKDIR} -p ${WRKDIR}/.home/.emacs.d/elpa
+	find ${WRKSRC} -name \*orig | xargs rm
 
 post-build:
-	@cd ${WRKSRC}; for i in mime-en mime-ja; do			\
-		${RM} -f $${i}.info*;					\
-		${CP} $${i}.texi $${i}.texi.orig;			\
-		${LOCALBASE}/bin/qkc -Oeu $${i}.texi.orig >$${i}.texi;	\
+	cd ${WRKSRC}; for i in mime-en mime-ja; do			\
 		makeinfo --force --no-validate $${i}.texi;		\
 	done
 
 do-install: plist
 	cd ${WRKSRC};							\
-	grep -v '^@' ${PLIST} | grep '/site-lisp/flim/' |		\
+	${GREP} -v '^@' ${PLIST} | ${EGREP} '/site-(packages/)?lisp/flim/' | \
 	while read file; do						\
 		file=$$( basename $$file );				\
 		${INSTALL_DATA} $$file					\
@@ -60,6 +65,9 @@ post-install:
 
 .include "../../editors/emacs/modules.mk"
 
-BUILDLINK_API_DEPENDS.apel+=	apel>=10.7
+.if (${EMACS_FLAVOR} != "xemacs")
+BUILDLINK_API_DEPENDS.apel+=	apel>=10.8
 .include "../../devel/apel/buildlink3.mk"
+.endif
+
 .include "../../mk/bsd.pkg.mk"

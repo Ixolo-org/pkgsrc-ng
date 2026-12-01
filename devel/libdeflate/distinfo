@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.10 2026/08/23 07:47:12 wiz Exp $
+
+BLAKE2s (libdeflate-1.26.tar.gz) = d302323b2b1b2e075afa353c498e7db8bbd681a5f67af1ab08f01d172094a073
+SHA512 (libdeflate-1.26.tar.gz) = 06605eabce8635b82e03863c87b515696d08b8a1fc36b746b44b660989613d2ebd6ca1bb13dd0f88244846894dbf5a15169dd443c34dcda64e960fdbd08a8d3b
+Size (libdeflate-1.26.tar.gz) = 198768 bytes

@@ -1,12 +1,13 @@
-# $NetBSD: Makefile,v 1.15 2016/09/20 12:41:34 mef Exp $
+# $NetBSD: Makefile,v 1.27 2026/07/16 19:03:06 wiz Exp $
 
 DISTNAME=	Parallel-Prefork-0.18
 PKGNAME=	p5-${DISTNAME}
+PKGREVISION=	10
 CATEGORIES=	parallel
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Parallel/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Parallel-Prefork/
+HOMEPAGE=	https://metacpan.org/release/Parallel-Prefork
 COMMENT=	Perl 5 simple prefork server framework
 LICENSE=	${PERL5_LICENSE}
 
@@ -17,9 +18,9 @@ DEPENDS+=	p5-Scope-Guard-[0-9]*:../../devel/p5-Scope-Guard
 DEPENDS+=	p5-Signal-Mask-[0-9]*:../../devel/p5-Signal-Mask
 
 # for make test
-BUILD_DEPENDS+=	p5-Test-SharedFork-[0-9]*:../../devel/p5-Test-SharedFork
-BUILD_DEPENDS+=	p5-forks-[0-9]*:../../devel/p5-forks
-BUILD_DEPENDS+=	p5-IPC-Signal-[0-9]*:../../devel/p5-IPC-Signal
+TOOL_DEPENDS+=	p5-Test-SharedFork-[0-9]*:../../devel/p5-Test-SharedFork
+TOOL_DEPENDS+=	p5-forks-[0-9]*:../../devel/p5-forks
+TOOL_DEPENDS+=	p5-IPC-Signal-[0-9]*:../../devel/p5-IPC-Signal
 
 USE_LANGUAGES=		# empty
 PERL5_PACKLIST=		auto/Parallel/Prefork/.packlist

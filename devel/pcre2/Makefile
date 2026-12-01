@@ -1,13 +1,16 @@
-# $NetBSD: Makefile,v 1.5 2016/09/11 14:39:27 mef Exp $
+# $NetBSD: Makefile,v 1.34.2.1 2026/10/03 19:37:16 bsiegert Exp $
+#
+# NOTE: basically every update will require a recursive bump,
+# otherwise you'll see errors like:
+# /usr/lib/libpcre2-8.so.0: version PCRE2_10.47 required by /usr/lib/libglib-2.0.so.0 not defined
 
-DISTNAME=	pcre2-10.22
+DISTNAME=	pcre2-10.49
 CATEGORIES=	devel
-MASTER_SITES=	ftp://ftp.csx.cam.ac.uk/pub/software/programming/pcre/ \
-		${MASTER_SITE_SOURCEFORGE:=pcre/}
-EXTRACT_SUFX=	.tar.bz2
+MASTER_SITES=	${MASTER_SITE_GITHUB:=PhilipHazel/}
+GITHUB_RELEASE=	${DISTNAME}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.pcre.org/
+HOMEPAGE=	https://www.pcre.org/
 COMMENT=	Perl Compatible Regular Expressions library (major version 2)
 LICENSE=	modified-bsd
 
@@ -24,8 +27,14 @@ CONFIGURE_ARGS+=	--enable-pcre2-16
 CONFIGURE_ARGS+=	--enable-pcre2-32
 CONFIGURE_ARGS+=	--enable-pcre2grep-libz
 CONFIGURE_ARGS+=	--enable-pcre2grep-libbz2
+# To avoid having to
+# sysctl -w security.pax.mprotect.enabled=0
+# because of its JIT on NetBSD.
+CONFIGURE_ARGS.NetBSD+=	--enable-jit-sealloc
 
 TEST_TARGET=		check
+
+.include "options.mk"
 
 .include "../../archivers/bzip2/buildlink3.mk"
 .include "../../devel/zlib/buildlink3.mk"

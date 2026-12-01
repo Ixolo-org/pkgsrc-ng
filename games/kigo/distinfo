@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/11/03 20:56:55 agc Exp $
+$NetBSD: distinfo,v 1.17 2026/09/06 11:02:48 markd Exp $
 
-SHA1 (kigo-4.14.3.tar.xz) = 21ae8f4c9f7abee0fbcf8eaa6767405f057507e3
-RMD160 (kigo-4.14.3.tar.xz) = 4f2e722b5bfeefce71360308a8732de46ec1861a
-SHA512 (kigo-4.14.3.tar.xz) = 0d30a615c0194083d985192d54fbb03dbd2f06c5b558436acddd2f0c3c7f8ddb8969f24ce39329dae1c8723156fb5d403cae1505d16b7ff526e3bcac0782df95
-Size (kigo-4.14.3.tar.xz) = 1423600 bytes
+BLAKE2s (kigo-26.08.0.tar.xz) = f8053503c6cf9dfd6f948af734961890694ac623f43b4e28737867a8c0f0dcac
+SHA512 (kigo-26.08.0.tar.xz) = a9ca453475a9795d07d709fce1cf72503aff6be05cf70ee53a57e7b3614543e334d432432122e5ddf9e96c732e30e450c17c01744690cefe84f1aeb88af121b6
+Size (kigo-26.08.0.tar.xz) = 4838996 bytes

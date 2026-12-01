@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 02:00:02 agc Exp $
+$NetBSD: distinfo,v 1.6 2024/01/06 09:40:40 adam Exp $
 
-SHA1 (generateDS-2.14a.tar.gz) = c69ff142bb04fe7895e94545296a1eb04b27983e
-RMD160 (generateDS-2.14a.tar.gz) = 16530faa5c2e7a6883f517a493d2882fd143fd64
-SHA512 (generateDS-2.14a.tar.gz) = 56caf7ac1d95c1d6086f25b34bf594a5f3a66e8c1707c798813eec3576d9c51b65578c79475bf6ee6ed76409730dd019b111a0103b3f098422d84e58fad04460
-Size (generateDS-2.14a.tar.gz) = 640989 bytes
+BLAKE2s (generateDS-2.43.3.tar.gz) = 05a49e9dc941f4791cc07e8615ac3ab81e7330c26b9fb37a245642c1fa459787
+SHA512 (generateDS-2.43.3.tar.gz) = 263a0d9b369e37e3d9d0cde83966e911b43b53e4efee6d08909af43a9d0e24aa23b849fefe648d5936d21bc75dec6f0fe369ab6cad0a270989ebc6c882a9a10b
+Size (generateDS-2.43.3.tar.gz) = 1291230 bytes

@@ -1,15 +1,13 @@
-# $NetBSD: Makefile,v 1.2 2016/05/17 10:32:08 fhajny Exp $
+# $NetBSD: Makefile,v 1.11 2023/05/05 13:20:56 schmonz Exp $
 
-DISTNAME=	vpnc-script-20140805
-PKGREVISION=	1
+DISTNAME=	vpnc-script-20230103
 CATEGORIES=	net security
-MASTER_SITES=	http://git.infradead.org/users/dwmw2/vpnc-scripts.git/blob_plain/HEAD:/
+MASTER_SITES=	${MASTER_SITE_GITLAB:=openconnect/vpnc-scripts/-/raw/22756827/}
 DIST_SUBDIR=	${PKGNAME_NOREV}
 DISTFILES=	vpnc-script
 
-MAINTAINER=	pkgsrc-users@NetBSD.org
+MAINTAINER=	schmonz@NetBSD.org
 HOMEPAGE=	http://www.infradead.org/openconnect/vpnc-script.html
-# see also http://git.infradead.org/users/dwmw2/vpnc-scripts.git
 COMMENT=	Improved config script for OpenConnect and vpnc
 LICENSE=	gnu-gpl-v2
 

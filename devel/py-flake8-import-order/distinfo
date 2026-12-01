@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.17 2025/07/02 09:05:39 adam Exp $
+
+BLAKE2s (flake8_import_order-0.19.2.tar.gz) = 948eb459d1fcc29f22c58ff0bb46a0fa2280fc75434039a521f559ec3b00b65e
+SHA512 (flake8_import_order-0.19.2.tar.gz) = a07728047b3e3c5058c1ace7d8fd33cc20f01501501ca3658a671371bc475cde52f2efa9cd8d34cee1a4bdecc813ff90ba8aaf9c0658421d793b087ade2c86ca
+Size (flake8_import_order-0.19.2.tar.gz) = 31867 bytes

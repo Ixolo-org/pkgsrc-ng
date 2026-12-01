@@ -1,17 +1,18 @@
-# $NetBSD: Makefile,v 1.45 2016/02/25 15:49:44 jperkin Exp $
+# $NetBSD: Makefile,v 1.52 2026/02/22 08:14:18 wiz Exp $
 
-DISTNAME=	xvidcore-1.3.3
+DISTNAME=	xvidcore-1.3.7
+PKGREVISION=	1
 CATEGORIES=	multimedia
-MASTER_SITES=	http://downloads.xvid.org/downloads/
+MASTER_SITES=	https://downloads.xvid.com/downloads/
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.xvid.org/
+HOMEPAGE=	https://www.xvid.com/
 COMMENT=	ISO MPEG-4 compliant video codec
 LICENSE=	gnu-gpl-v2
 
-USE_GCC_RUNTIME=yes
-USE_TOOLS+=	gmake
+USE_GCC_RUNTIME=	yes
+USE_TOOLS+=		gmake
 
 .include "../../mk/bsd.prefs.mk"
 
@@ -20,12 +21,13 @@ USE_TOOLS+=	gmake
 # big patch available from Gentoo, if someone is interested:
 # http://bugs.gentoo.org/show_bug.cgi?id=90287
 .if ${OPSYS} == "SunOS" || ${MACHINE_ARCH} == "x86_64" || \
-    !empty(MACHINE_PLATFORM:MDarwin-*-i386)
+    !empty(MACHINE_PLATFORM:MDarwin-*-i386) || \
+    !empty(MACHINE_PLATFORM:MNetBSD-*-i386)
 CONFIGURE_ARGS+=	--disable-assembly
 .elif ${MACHINE_ARCH} == "i386"
-BUILD_DEPENDS+=		nasm>=0.98.39nb3:../../devel/nasm
+TOOL_DEPENDS+=		nasm>=0.98.39nb3:../../devel/nasm
 #.elif ${MACHINE_ARCH} == "x86_64"
-#BUILD_DEPENDS+=		yasm>=0.4.0:../../devel/yasm
+#TOOL_DEPENDS+=	yasm>=0.4.0:../../devel/yasm
 .endif
 
 CFLAGS.SunOS+=		-D__inline=inline
@@ -49,4 +51,5 @@ post-install:
 	${LN} -sf ${DESTDIR}${PREFIX}/lib/libxvidcore.4.dylib ${DESTDIR}${PREFIX}/lib/libxvidcore.dylib
 .endif
 
+.include "../../mk/pthread.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

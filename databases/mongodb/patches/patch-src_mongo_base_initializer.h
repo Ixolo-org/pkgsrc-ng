@@ -1,13 +1,14 @@
-$NetBSD: patch-src_mongo_base_initializer.h,v 1.1 2015/05/02 08:10:33 ryoon Exp $
+$NetBSD: patch-src_mongo_base_initializer.h,v 1.4 2023/07/29 11:45:43 adam Exp $
 
 Fixes at least SunOS.
---- src/mongo/base/initializer.h.orig	2014-04-07 00:36:57.000000000 +0000
+
+--- src/mongo/base/initializer.h.orig	2023-06-29 13:37:52.000000000 +0000
 +++ src/mongo/base/initializer.h
-@@ -17,6 +17,7 @@
- 
+@@ -32,6 +32,7 @@
+ #include <functional>
  #include <string>
  #include <vector>
 +#include <unistd.h>
  
- #include "mongo/base/disallow_copying.h"
- #include "mongo/base/initializer_context.h"
+ #include "mongo/base/status.h"
+ 

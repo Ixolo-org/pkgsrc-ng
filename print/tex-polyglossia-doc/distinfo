@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.3 2016/06/16 04:06:15 markd Exp $
+$NetBSD: distinfo,v 1.21 2026/03/31 08:15:17 markd Exp $
 
-SHA1 (tex-polyglossia-40138/polyglossia.doc.tar.xz) = a4578f5a39b7a580b6bcdac635348b459e6b2568
-RMD160 (tex-polyglossia-40138/polyglossia.doc.tar.xz) = 38007f927e84bf73dcf5dcd3934b8365f91fef99
-SHA512 (tex-polyglossia-40138/polyglossia.doc.tar.xz) = 43d43b1ede2686075c464ab9101a6885e31240b79bafe52220b05ffca4ec918529fe845f82f40e93f778ef05605dfa31fd39a2029be7c0232d6ea5dceeff4134
-Size (tex-polyglossia-40138/polyglossia.doc.tar.xz) = 477588 bytes
+BLAKE2s (polyglossia.doc.r76990.tar.xz) = f3f365ae861643806e0ed5d95835a6678b0d773576c237f229ebcca9fd82e663
+SHA512 (polyglossia.doc.r76990.tar.xz) = f4aea5016e3fbffc725c273e78722fe71f2d1fb1f794b62c60f3133daa6152fa60f79868007bd155e8d05b9de3b36094300a23365e4b20d8eaafa361801114e3
+Size (polyglossia.doc.r76990.tar.xz) = 444768 bytes

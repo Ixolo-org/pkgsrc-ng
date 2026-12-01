@@ -1,14 +1,12 @@
-$NetBSD: distinfo,v 1.27 2016/01/11 22:57:00 joerg Exp $
+$NetBSD: distinfo,v 1.55 2025/10/12 18:42:16 wiz Exp $
 
-SHA1 (uwsgi-2.0.10.tar.gz) = 31bae2dac113af8d95dbc9b982df139ff61ce209
-RMD160 (uwsgi-2.0.10.tar.gz) = 24d9f7528ed3d5f20b962a60512ab9ab1a43ef35
-SHA512 (uwsgi-2.0.10.tar.gz) = 027f2ad94f5213f5de13c08670a5f084b7d4e5aa1670550fd5ff012d016f8c0e162dbd3962d5a3d16e5202996141bb92bb025e4c0ef40a646cfb6f2368aec857
-Size (uwsgi-2.0.10.tar.gz) = 779820 bytes
+BLAKE2s (uwsgi-2.0.31.tar.gz) = 71de237b0e14a5aa45ba924be1e99de4cca49ae082f32ae4b0721aeb4f27e2f6
+SHA512 (uwsgi-2.0.31.tar.gz) = 29d9d03bc819bb28517b60b98a348d5622782054c1d1b25b9c41f86cae63e83cf36aa69300650e8280068577ae930655faa4a03bdddd6eca1f781c55b2bc0a7e
+Size (uwsgi-2.0.31.tar.gz) = 822796 bytes
 SHA1 (patch-base.ini) = 1c5d7693e6c8011e6cc34f5f5d203584c985eb30
-SHA1 (patch-core_logging.c) = bce3b6fe0e54d25ad631671363b0872f9084e0f2
-SHA1 (patch-plugins_cgi_cgi__plugin.c) = f163383c837069b046d2677c8b6dc71501c5defa
-SHA1 (patch-plugins_gccgo_gccgo__plugin.c) = 5e26ef0bbcee33234444552bb160f8c5862104ce
-SHA1 (patch-plugins_jwsgi_jwsgi__plugin.c) = 9feaa75262e86b96f28fd46f097da05e7ee7ee0a
-SHA1 (patch-plugins_lua_lua__plugin.c) = 2e94763765176256663f6d440d157221a71889d6
-SHA1 (patch-uwsgi.h) = 64b5f6ea310bf6c65c1f546e160fcd0bd94a3808
-SHA1 (patch-uwsgiconfig.py) = aab47457f2fafb0206a53913ef3777700175d020
+SHA1 (patch-core_logging.c) = e1e5f39446baecdcfc1738aa97852ad3d5ca40c7
+SHA1 (patch-core_socket.c) = 84df92882d53c8a364082e97f699e3ddbc2859ae
+SHA1 (patch-plugins_corerouter_corerouter.c) = 6355a7882b24d17456914720283d0bb079a5dc1a
+SHA1 (patch-proto_base.c) = 7533a60645c744d3bd4cee029c37028afd52a868
+SHA1 (patch-uwsgi.h) = 112a325615e517f29b2420ba08f76d6a7a1bd3ef
+SHA1 (patch-uwsgiconfig.py) = 4945de7da82f3b05508e7d30ee0c3fe3144a2829

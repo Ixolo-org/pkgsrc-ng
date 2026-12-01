@@ -1,0 +1,6 @@
+$NetBSD: distinfo,v 1.5 2024/11/14 13:19:33 wiz Exp $
+
+BLAKE2s (dwdiff-2.1.4.tar.bz2) = ab99a4205b0152a1892af5130b0f38faee8ca4e9ea50a8d1f8dcb51674869db3
+SHA512 (dwdiff-2.1.4.tar.bz2) = 8a2bffcf5f170a5a1fc2885a04d8e7cd054cebeed98a5e2695b609d3199c8c8bdeda6f3a9497888237e6cbfb570a4699aa66f4e062cb6aa109cbb7792a75a5f3
+Size (dwdiff-2.1.4.tar.bz2) = 79857 bytes
+SHA1 (patch-config.pkg) = d65cabaf94ebd0283ccce54b7e982e2b3395b59d

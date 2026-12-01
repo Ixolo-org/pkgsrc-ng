@@ -1,6 +1,10 @@
-$NetBSD: distinfo,v 1.115 2016/09/14 18:04:09 schmonz Exp $
+$NetBSD: distinfo,v 1.146 2025/05/02 16:56:59 schmonz Exp $
 
-SHA1 (ikiwiki_3.20160905.tar.gz) = bc8b72b7cf66bc65fe15d722da6942df61e3bf80
-RMD160 (ikiwiki_3.20160905.tar.gz) = 3ce2554b83697726287fba5174412b508022f48a
-SHA512 (ikiwiki_3.20160905.tar.gz) = eeb94b832991653cfa6e884a92922a7c6250adf74c2382d22f4ef8ac3cf6b30e1bd49caca932bb4ff52762d0f316cf94adcc8f7bba3f69f6b2d894caad001d27
-Size (ikiwiki_3.20160905.tar.gz) = 3459755 bytes
+BLAKE2s (ikiwiki_3.20250501.orig.tar.xz) = 38fc02250e3ce51c447db74d7c51f85a9f456c92df10350b57b0d63fe70afaf2
+SHA512 (ikiwiki_3.20250501.orig.tar.xz) = b2b7c74d5aeb7795a2703299e672d69ee1ade6a55e2f742b13290492ec54b83a05e8632cb57de66b835f07666782fc009ea40d4a1901b01fdf4e39e813771881
+Size (ikiwiki_3.20250501.orig.tar.xz) = 2796748 bytes
+SHA1 (patch-IkiWiki_Plugin_highlight.pm) = f4d5522069f16a3be558fa053f5013bfde23553b
+SHA1 (patch-IkiWiki_Plugin_polygen.pm) = 232c48aac1c0ab538b380def2b8a4b42373a3582
+SHA1 (patch-Makefile.PL) = 52a1bde3301ccb60eede6ca3f18472e729b7508d
+SHA1 (patch-ikiwiki-mass-rebuild) = eb03ac0ec83078be593f76968f5a1f9080ea50b9
+SHA1 (patch-po_Makefile) = 468b500da41c606c6af6b65c8080d692acb69336

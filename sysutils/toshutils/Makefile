@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.18 2012/10/23 19:51:27 asau Exp $
+# $NetBSD: Makefile,v 1.20 2024/07/07 10:15:01 nia Exp $
 #
 
 DISTNAME=	toshutils-991217
@@ -11,7 +11,9 @@ HOMEPAGE=	http://www.buzzard.me.uk/toshiba/
 COMMENT=	NetBSD port of the Toshiba(tm) Linux Utilities
 LICENSE=	gnu-gpl-v2
 
-ONLY_FOR_PLATFORM= *-*-i386
+BROKEN+=	"Expects X11R6"
+
+ONLY_FOR_PLATFORM=	*-*-i386
 
 MAKE_JOBS_SAFE=	no
 

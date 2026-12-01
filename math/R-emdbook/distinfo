@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2023/07/08 00:16:39 mef Exp $
+
+BLAKE2s (R/emdbook_1.3.13.tar.gz) = 6f2ab8bb6d4e24886ac3c64e98caab1ec8e4eef9c683a63ea1ea82a25c60fe53
+SHA512 (R/emdbook_1.3.13.tar.gz) = 47f04577923584e6d486e375914b6bdac51095a11eff8343c44fec56c1077e7bfea2f48572ceabab47b1e836896c378499604ce0c57d659d83cfab0f84109a58
+Size (R/emdbook_1.3.13.tar.gz) = 90415 bytes

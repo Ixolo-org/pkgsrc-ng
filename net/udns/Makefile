@@ -1,11 +1,12 @@
-# $NetBSD: Makefile,v 1.9 2014/02/24 19:29:02 schnoebe Exp $
+# $NetBSD: Makefile,v 1.14 2025/04/08 02:26:46 maya Exp $
 
 DISTNAME=	udns-0.4
+PKGREVISION=	1
 CATEGORIES=	net
 MASTER_SITES=	http://www.corpit.ru/mjt/udns/
 
-MAINTAINER=	eric@cirr.com
-HOMEPAGE=	http://www.corpit.ru/mjt/udns.html
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://www.corpit.ru/mjt/udns.html
 COMMENT=	Lightweight DNS resolver supporting asynchronous queries
 LICENSE=	gnu-lgpl-v2.1
 
@@ -34,12 +35,19 @@ do-install:
 CFLAGS.SunOS+=	-DHAVE_INET_PTON_NTOP
 LDFLAGS.SunOS+=	-lsocket -lnsl
 
+.include "../../mk/compiler.mk"
+.if !empty(PKGSRC_COMPILER:Mgcc)
+CFLAGS+=	-Wno-error=implicit-function-declaration
+CFLAGS+=	-Wno-error=incompatible-pointer-types
+CFLAGS+=	-Wno-error=int-conversion
+.endif
+
 .include "../../mk/bsd.pkg.mk"
 
 # gcc on NetBSD botch's if (!<ptr>) tests at -O2. (or higher)
 .if ${OPSYS} == "NetBSD"
-. if ${MACHINE_ARCH} == "alpha"
+.  if ${MACHINE_ARCH} == "alpha"
 BUILDLINK_TRANSFORM+=	opt:-O[2-9]:-O1
 # BUILDLINK_TRANSFORM+=	rm:-O[2-9]
-. endif
+.  endif
 .endif

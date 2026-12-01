@@ -1,7 +1,6 @@
-$NetBSD: distinfo,v 1.8 2015/11/02 23:49:47 agc Exp $
+$NetBSD: distinfo,v 1.11 2021/10/26 11:09:36 nia Exp $
 
-SHA1 (nntpcache-3.0.2.tar.gz) = f4c9916040422e7232971a0098d0b29fe947ac14
-RMD160 (nntpcache-3.0.2.tar.gz) = 03c191fbedd9325c12033493d57e01b5c5ecd5a9
+BLAKE2s (nntpcache-3.0.2.tar.gz) = 31e1cf6c446e987329710f029e85fd25537fc084108e715606ba88aaf6d55a35
 SHA512 (nntpcache-3.0.2.tar.gz) = bb34240f172525e7d76f29cccff5becbfc9400eb50e1c89819cfb622e884ef94d3bd7327ea7b32f3e9b7025c69bc94578a2f3b8de017cedf953d7f2c5630541f
 Size (nntpcache-3.0.2.tar.gz) = 1077641 bytes
 SHA1 (patch-aa) = 0cb955759a116c1695d2ff38e26fce8e7cda3610
@@ -16,3 +15,5 @@ SHA1 (patch-ai) = 1f0932b40c5086c24e982210b016feece2445502
 SHA1 (patch-aj) = fe9cdde25e373ac15b0d34e072bea0dd5a66fab7
 SHA1 (patch-ak) = ce93c536ef92ee75243f825fa45e9f2647a569e1
 SHA1 (patch-al) = ab9046ad74ee1a834ddcc5ac601d03aa2eef1d84
+SHA1 (patch-common_standard.h) = ee6391ff0585d2f7a093373319133dfaefe0651d
+SHA1 (patch-scripts_genextern.sh) = d1176ca777d60b349dee884e5dc5633394c3bae0

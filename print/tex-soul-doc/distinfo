@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 01:02:45 agc Exp $
+$NetBSD: distinfo,v 1.8 2026/03/31 09:27:09 markd Exp $
 
-SHA1 (tex-soul-15878/soul.doc.tar.xz) = 7e32c3ebc66fef8b7267e5a31118f70b26f4e337
-RMD160 (tex-soul-15878/soul.doc.tar.xz) = 8e3d781e031cdf20d1a5b902bc2400ed32a964b6
-SHA512 (tex-soul-15878/soul.doc.tar.xz) = d542b85912f5eda252028b5f59f951e3b5f6dd6b57dd2fd8a7ec412d7bc15f60fedb8093d0cdab927c130c2571ee1be0a966e09d213b6315215910bbceacd0f9
-Size (tex-soul-15878/soul.doc.tar.xz) = 308320 bytes
+BLAKE2s (soul.doc.r78291.tar.xz) = 6d22ab0cf21278579af5a573fc2751da4b03ca6ed6fe3338c884e7913fce4221
+SHA512 (soul.doc.r78291.tar.xz) = ba3ca978eca8bde707da68eccd927977ae72f00fcdc634826fa7dbe8ca6719d1158ced62024eaac44adb8cc0fda9b79c45f925f0a81fc58777cfbf3918fda42c
+Size (soul.doc.r78291.tar.xz) = 812452 bytes

@@ -1,8 +1,8 @@
-# $NetBSD: Makefile,v 1.11 2015/08/18 07:31:13 wiz Exp $
+# $NetBSD: Makefile,v 1.14 2026/08/30 09:14:25 he Exp $
 #
 
 DISTNAME=	dvorakng-0.6.0rc1
-PKGREVISION=	3
+PKGREVISION=	5
 WRKSRC=		${WRKDIR}/dvorakng
 CATEGORIES=	misc
 MASTER_SITES=	http://www.free.of.pl/n/nopik/
@@ -10,8 +10,6 @@ EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 COMMENT=	US English Dvorak keyboard tutor
-
-USE_NCURSES=		# strange keyboard handling
 
 INSTALLATION_DIRS=	bin
 

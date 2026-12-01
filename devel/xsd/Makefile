@@ -1,33 +1,35 @@
-# $NetBSD: Makefile,v 1.21 2015/04/17 15:53:02 adam Exp $
+# $NetBSD: Makefile,v 1.48 2026/08/24 08:42:16 adam Exp $
 
-DISTNAME=		xsd-3.2.0+dep
-EXTRACT_SUFX=		.tar.bz2
-PKGNAME=		xsd-3.2.0
-PKGREVISION=		12
+DISTNAME=		xsd-4.0.0+dep
+PKGNAME=		${DISTNAME:S/+dep//1}
+PKGREVISION=		7
 CATEGORIES=		devel textproc
-MASTER_SITES=		http://www.codesynthesis.com/download/xsd/3.2/
+MASTER_SITES=		https://www.codesynthesis.com/download/xsd/${PKGVERSION_NOREV:R}/
+EXTRACT_SUFX=		.tar.bz2
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.codesynthesis.com/products/xsd/
+HOMEPAGE=		https://www.codesynthesis.com/products/xsd/
 COMMENT=		W3C XML Schema to C++ data binding compiler
 LICENSE=		gnu-gpl-v2
 
 USE_TOOLS+=		bash gmake gm4
-USE_LANGUAGES+=		c++
+USE_LANGUAGES=		c c++11
+USE_CXX_FEATURES+=	c++11
 
-SUBST_CLASSES+=		rpath
-SUBST_STAGE.rpath=	post-configure
-SUBST_FILES.rpath=	*/*/*/configuration-dynamic.make
-SUBST_SED.rpath=	-e 's|cxx_rpath[ ]*:=[ ]*n|cxx_rpath := y|g'
+MAKE_FILE=		makefile
 
-do-build:
-	# XXX: rpath needs a better hack. TODO: add optimization
-	cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} LDFLAGS="-Wl,-rpath,${PREFIX}/lib" ./build.sh
+BUILD_TARGET=		# no default target should be passed to gmake.
 
-do-install:
-	cd ${WRKSRC} && MAKEFLAGS="install_prefix=${DESTDIR}${PREFIX} \
-	install_man_dir=${DESTDIR}${PREFIX}/man" ./build.sh install
+MAKE_FLAGS+=		verbose=1
+MAKE_FLAGS+=		EXTERNAL_LIBCUTL=y
+MAKE_FLAGS+=		install_prefix=${DESTDIR}${PREFIX}
+MAKE_FLAGS+=		install_man_dir=${DESTDIR}${PREFIX}/${PKGMANDIR}
 
-.include "../../devel/boost-libs/buildlink3.mk"
+post-patch:
+	# Avoid conflict with C++20 <version>
+	${RM} -f ${WRKSRC}/version
+	${RM} -f ${WRKSRC}/build/import/lib*/version
+
+.include "../../devel/libcutl/buildlink3.mk"
 .include "../../textproc/xerces-c/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

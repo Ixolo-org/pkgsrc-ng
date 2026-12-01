@@ -1,19 +1,18 @@
-# $NetBSD: Makefile,v 1.7 2015/04/10 01:54:45 mef Exp $
+# $NetBSD: Makefile,v 1.12 2023/12/31 09:51:42 wiz Exp $
 
-DISTNAME=	isl-0.14.1
+DISTNAME=	isl-0.26
 CATEGORIES=	math
-MASTER_SITES=	http://isl.gforge.inria.fr/
-EXTRACT_SUFX=	.tar.bz2
+MASTER_SITES=	https://libisl.sourceforge.io/
+EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://isl.gforge.inria.fr/
+HOMEPAGE=	https://libisl.sourceforge.io/
 COMMENT=	Integer set library required by gcc graphite
 LICENSE=	mit
 
-USE_LANGUAGES=		c c++
-USE_LIBTOOL=		yes
-GNU_CONFIGURE=		yes
-
+USE_LANGUAGES=	c c++
+USE_LIBTOOL=	yes
+GNU_CONFIGURE=	yes
 TEST_TARGET=	check
 
 .include "../../devel/gmp/buildlink3.mk"

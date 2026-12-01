@@ -1,13 +1,12 @@
-# $NetBSD: Makefile,v 1.11 2014/10/09 14:07:16 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.16 2024/03/03 23:59:59 wiz Exp $
 
-DISTNAME=		xsm-1.0.3
+DISTNAME=		xsm-1.0.6
 CATEGORIES=		x11
 MASTER_SITES=		${MASTER_SITE_XORG:=app/}
-EXTRACT_SUFX=		.tar.bz2
+EXTRACT_SUFX=		.tar.xz
 
-MAINTAINER=		joerg@NetBSD.org
-HOMEPAGE=		http://xorg.freedesktop.org/
+MAINTAINER=		pkgsrc-users@NetBSD.org
+HOMEPAGE=		https://xorg.freedesktop.org/
 COMMENT=		X Session Manager
 
 GNU_CONFIGURE=		yes
@@ -28,5 +27,4 @@ MAKE_DIRS+=		${PKG_SYSCONFDIR}/X11/xsm
 CONF_FILES+=		share/examples/xsm/system.xsm ${PKG_SYSCONFDIR}/X11/xsm/system.xsm
 
 .include "../../x11/libXaw/buildlink3.mk"
-
 .include "../../mk/bsd.pkg.mk"

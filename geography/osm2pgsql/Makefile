@@ -1,39 +1,61 @@
-# $NetBSD: Makefile,v 1.3 2016/01/04 18:22:15 wiedi Exp $
+# $NetBSD: Makefile,v 1.71 2026/08/24 08:42:19 adam Exp $
 
-DISTNAME=	osm2pgsql-0.88.1
-PKGREVISION=	1
+DISTNAME=	osm2pgsql-1.11.0
+PKGREVISION=	11
 CATEGORIES=	geography
 MASTER_SITES=	${MASTER_SITE_GITHUB:=openstreetmap/}
 GITHUB_TAG=	${PKGVERSION_NOREV}
 
-MAINTAINER=	wiedi@frubar.net
+MAINTAINER=	gdt@NetBSD.org
 HOMEPAGE=	https://github.com/openstreetmap/osm2pgsql/
 COMMENT=	OpenStreetMap data to PostgreSQL converter
 LICENSE=	gnu-gpl-v2
 
-USE_LANGUAGES=	c c++
-USE_LIBTOOL=	yes
-USE_TOOLS+=	gmake autoconf aclocal automake
-GNU_CONFIGURE=	yes
+# Upstream checks for 64-bit:
+# Make Error at CMakeLists.txt:20 (message):
+#    osm2pgsql needs a 64 bit architecture
+# Surely this is because the primary use of this package is loading
+# the entire OpenStreetMap database, which can't fit in 4 GB, but it
+# needlessly prevents use on 32-bit machines with smaller extracts.
+BROKEN_ON_PLATFORM=	${LP32PLATFORMS}
 
-CONFIGURE_ARGS+=	--with-zlib=${BUILDLINK_PREFIX.zlib}
-CONFIGURE_ARGS+=	--with-bzip2=${BUILDLINK_PREFIX.bzip2}
-CONFIGURE_ARGS+=	--with-proj=${BUILDLINK_PREFIX.proj}
-CONFIGURE_ARGS+=	--with-protobuf-c=${BUILDLINK_PREFIX.protobuf-c}
-CONFIGURE_ARGS+=	--with-boost=${BUILDLINK_PREFIX.boost-libs}
+USE_CXX_FEATURES=	c++17
+USE_LANGUAGES=		c c++
 
-.include "../../mk/bsd.prefs.mk"
+.include "../../devel/cmake/build.mk"
 
-pre-configure:
-	cd ${WRKSRC} && aclocal && ./autogen.sh
+# Added without understanding, after a complaint of undefined.
+CMAKE_CONFIGURE_ARGS+=	-DBoost_INCLUDE_DIR=${BUILDLINK_PREFIX.boost-headers}/include
 
-.include "../../textproc/libxml2/buildlink3.mk"
-.include "../../geography/geos/buildlink3.mk"
-.include "../../geography/proj/buildlink3.mk"
+REPLACE_PYTHON+=	scripts/osm2pgsql-replication
+
+# To rebuid man page (which we don't), pandoc is required.
+
+# Test dependencies.
+CMAKE_CONFIGURE_ARGS+=	-DBUILD_TESTS=ON
+TEST_TARGET=		test
+# python, psycopg2
+
 .include "../../archivers/bzip2/buildlink3.mk"
+.include "../../devel/boost-headers/buildlink3.mk"
 .include "../../devel/boost-libs/buildlink3.mk"
-.include "../../devel/protobuf-c/buildlink3.mk"
 .include "../../devel/zlib/buildlink3.mk"
+.include "../../geography/proj/buildlink3.mk"
 .include "../../lang/lua/buildlink3.mk"
+.include "../../lang/python/application.mk"
 .include "../../mk/pgsql.buildlink3.mk"
+.include "../../textproc/expat/buildlink3.mk"
+.include "../../textproc/nlohmann-json/buildlink3.mk"
+
+# vendored libs which could be provided:
+#   CLI11
+#   fmt
+#   libosmium
+#   protozero
+
+# optional for generalization:
+#   cimg
+#   opencv
+#   potrace
+
 .include "../../mk/bsd.pkg.mk"

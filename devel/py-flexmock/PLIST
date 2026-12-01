@@ -1,5 +1,22 @@
-@comment $NetBSD: PLIST,v 1.1 2014/06/14 13:53:44 rodent Exp $
-${PYSITELIB}/${EGG_FILE}
-${PYSITELIB}/flexmock.py
-${PYSITELIB}/flexmock.pyc
-${PYSITELIB}/flexmock.pyo
+@comment $NetBSD: PLIST,v 1.5 2025/09/28 19:26:16 wiz Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/entry_points.txt
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/flexmock/__init__.py
+${PYSITELIB}/flexmock/__init__.pyc
+${PYSITELIB}/flexmock/__init__.pyo
+${PYSITELIB}/flexmock/_api.py
+${PYSITELIB}/flexmock/_api.pyc
+${PYSITELIB}/flexmock/_api.pyo
+${PYSITELIB}/flexmock/_integrations.py
+${PYSITELIB}/flexmock/_integrations.pyc
+${PYSITELIB}/flexmock/_integrations.pyo
+${PYSITELIB}/flexmock/_pytest_plugin.py
+${PYSITELIB}/flexmock/_pytest_plugin.pyc
+${PYSITELIB}/flexmock/_pytest_plugin.pyo
+${PYSITELIB}/flexmock/exceptions.py
+${PYSITELIB}/flexmock/exceptions.pyc
+${PYSITELIB}/flexmock/exceptions.pyo
+${PYSITELIB}/flexmock/py.typed

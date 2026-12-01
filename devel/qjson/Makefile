@@ -1,18 +1,20 @@
-# $NetBSD: Makefile,v 1.18 2016/03/05 11:28:25 jperkin Exp $
+# $NetBSD: Makefile,v 1.33 2026/09/02 19:01:43 wiz Exp $
 
 DISTNAME=	qjson-0.8.1
-PKGREVISION=	2
+PKGREVISION=	13
 CATEGORIES=	devel
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=qjson/}
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	markd@NetBSD.org
-HOMEPAGE=	http://qjson.sourceforge.net/
+HOMEPAGE=	https://qjson.sourceforge.net/
 COMMENT=	Qt library for handling JSON data
 LICENSE=	gnu-lgpl-v2
 
 USE_LANGUAGES=	c c++
 USE_CMAKE=	yes
+
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_POLICY_VERSION_MINIMUM=3.5
 
 PKGCONFIG_OVERRIDE+=	QJson.pc.in
 

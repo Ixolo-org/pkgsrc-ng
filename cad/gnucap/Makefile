@@ -1,23 +1,25 @@
-# $NetBSD: Makefile,v 1.29 2015/05/03 19:43:21 joerg Exp $
+# $NetBSD: Makefile,v 1.34 2025/09/21 21:22:38 wiz Exp $
 #
 
 DISTNAME=	gnucap-2006-07-08
 PKGNAME=	gnucap-20060708
-PKGREVISION=	3
+PKGREVISION=	4
 CATEGORIES=	cad
-MASTER_SITES=	http://www.gnucap.org/devel/ \
-		http://www.geda.seul.org/dist/
+MASTER_SITES=	http://www.gnucap.org/devel/
+MASTER_SITES+=	http://www.geda.seul.org/dist/
 
-MAINTAINER=	dmcmahill@NetBSD.org
+MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	http://www.gnucap.org/
 COMMENT=	General purpose circuit simulator
 
-BUILD_DEPENDS+=	tex-latex-bin-[0-9]*:../../print/tex-latex-bin
-BUILD_DEPENDS+=	tex-hyperref>=6.81pnb2:../../print/tex-hyperref
+TOOL_DEPENDS+=	tex-cm-super-[0-9]*:../../fonts/tex-cm-super
+TOOL_DEPENDS+=	tex-ec-[0-9]*:../../fonts/tex-ec
+TOOL_DEPENDS+=	tex-latex-bin-[0-9]*:../../print/tex-latex-bin
+TOOL_DEPENDS+=	tex-hyperref>=6.81pnb2:../../print/tex-hyperref
 
 CONFLICTS+=	gnucap-2006-07-[0-9]*
 
-USE_LANGUAGES=		c c++
+USE_LANGUAGES=		c c++03
 USE_TOOLS+=		gmake
 GNU_CONFIGURE=		YES
 

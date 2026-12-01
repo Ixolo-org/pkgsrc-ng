@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.3 2016/08/25 06:19:29 richard Exp $
+# $NetBSD: Makefile,v 1.8 2025/03/30 21:10:40 wiz Exp $
 #
 # NOTE:
 # When updating this package, a change in the minor (6.n -> 6.(n+1))
@@ -6,14 +6,13 @@
 # ABI depends in buildlink3.mk and bump PKGREVISIONs for all dependencies.
 # In particular, take care to include BDB_ACCEPTED=db6 packages.
 
-DISTNAME=	db-6.1.26
+DISTNAME=	db-6.2.32
 PKGNAME=	${DISTNAME:S/db/db6/}
-PKGREVISION=	1
 CATEGORIES=	databases
-MASTER_SITES=	http://download.oracle.com/berkeley-db/
+MASTER_SITES=	https://download.oracle.com/berkeley-db/
 
 MAINTAINER=	ryoon@NetBSD.org
-HOMEPAGE=	http://www.oracle.com/technetwork/database/database-technologies/berkeleydb/overview/index.html
+HOMEPAGE=	https://www.oracle.com/technetwork/database/database-technologies/berkeleydb/overview/index.html
 COMMENT=	Berkeley DB version 6 from Oracle
 LICENSE=	gnu-agpl-v3
 
@@ -35,19 +34,11 @@ CONFIGURE_ENV+=		LIBSO_LIBS=${LIBSO_LIBS:Q}
 
 CHECK_PORTABILITY_SKIP=	test/xa/*/*.sh
 
-# DB5 only want pthreads because it's really after POSIX 1003.1
+# DB6 only want pthreads because it's really after POSIX 1003.1
 # inter-process mutexes.  In this case, we only care to use the native
 # threads.
 PTHREAD_OPTS+=		native
 .include "../../mk/pthread.buildlink3.mk"
-
-.include "../../mk/bsd.prefs.mk"
-
-PLIST_VARS+=	shlib
-
-.if ${OPSYS} != "MirBSD"
-PLIST.shlib=		yes
-.endif
 
 post-install:
 	chown -R ${DOCOWN}:${DOCGRP} ${DESTDIR}${PREFIX}/share/doc/db6

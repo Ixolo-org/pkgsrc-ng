@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.2 2016/06/16 03:57:26 markd Exp $
+# $NetBSD: Makefile,v 1.12 2024/02/03 03:57:09 markd Exp $
 
 DISTNAME=	cabin.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-2016
-TEXLIVE_REV=	39875
+PKGNAME=	tex-${DISTNAME:S/./-/}-2023
+TEXLIVE_REV=	68373
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/cabin
+HOMEPAGE=	https://ctan.org/pkg/cabin
 COMMENT=	Documentation for tex-cabin
-LICENSE=	ofl-v1.1
+LICENSE=	ofl-v1.1 AND lppl-1.3c
 
 .include "../../print/texlive/package.mk"
 .include "../../mk/bsd.pkg.mk"

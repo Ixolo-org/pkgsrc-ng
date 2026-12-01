@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.12 2016/07/09 06:38:51 wiz Exp $
+# $NetBSD: Makefile,v 1.19 2022/06/28 11:35:30 wiz Exp $
 
 DISTNAME=	PDFlib-Lite-7.0.5
 PKGNAME=	pdflib-lite-7.0.5
-PKGREVISION=	5
+PKGREVISION=	10
 CATEGORIES=	print
-MASTER_SITES=	http://www.pdflib.com/binaries/PDFlib/705/
+#MASTER_SITES=	http://www.pdflib.com/binaries/PDFlib/705/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.pdflib.com/
+HOMEPAGE=	https://www.pdflib.com/
 COMMENT=	C library to produce PDF files
 
 CONFLICTS+=	pdflib-[0-9]*

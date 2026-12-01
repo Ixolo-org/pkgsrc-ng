@@ -1,8 +1,12 @@
-@comment $NetBSD: PLIST,v 1.1 2016/03/28 12:56:03 kamil Exp $
+@comment $NetBSD: PLIST,v 1.7 2026/03/25 22:56:27 wiz Exp $
 include/__libunwind_config.h
 include/libunwind.h
+include/libunwind.modulemap
 include/mach-o/compact_unwind_encoding.h
 include/unwind.h
+include/unwind_arm_ehabi.h
+include/unwind_itanium.h
+lib/libunwind.a
 lib/libunwind.so
 lib/libunwind.so.1
 lib/libunwind.so.1.0

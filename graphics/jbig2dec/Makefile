@@ -1,21 +1,28 @@
-# $NetBSD: Makefile,v 1.6 2016/04/13 17:59:34 wiz Exp $
+# $NetBSD: Makefile,v 1.19 2023/10/19 14:46:00 wiz Exp $
 
-DISTNAME=	jbig2dec-0.13
+DISTNAME=	jbig2dec-0.20
 CATEGORIES=	graphics
-MASTER_SITES=	http://downloads.ghostscript.com/public/jbig2dec/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=ArtifexSoftware/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.ghostscript.com/jbig2dec.html
+HOMEPAGE=	https://jbig2dec.com/
 COMMENT=	JBIG2 decoder library
-LICENSE=	gnu-gpl-v3
+LICENSE=	gnu-agpl-v3
 
-USE_LIBTOOL=		yes
-USE_TOOLS+=		aclocal autoconf autoheader automake
-GNU_CONFIGURE=		yes
+USE_LIBTOOL=	yes
+USE_TOOLS+=	autoreconf autoconf automake
+GNU_CONFIGURE=	yes
 
-# we need this, because someone has left wrong symbolic links within the distfile
+PKGCONFIG_OVERRIDE+=	jbig2dec.pc.in
+
+PYTHON_FOR_BUILD_ONLY=	test
+
+TEST_TARGET=	check
+
+REPLACE_PYTHON+=	test_jbig2dec.py
+
 pre-configure:
-	set -e; cd ${WRKSRC}; libtoolize -f; \
-	aclocal; autoheader; automake -a --foreign -i; autoconf
+	${RUN} cd ${WRKSRC} && ${SH} ./autogen.sh
 
+.include "../../lang/python/application.mk"
 .include "../../mk/bsd.pkg.mk"

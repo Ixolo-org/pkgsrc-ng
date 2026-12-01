@@ -1,5 +1,4 @@
-# $NetBSD: Makefile,v 1.22 2013/04/06 03:45:07 rodent Exp $
-#
+# $NetBSD: Makefile,v 1.24 2026/02/08 10:54:47 wiz Exp $
 
 DISTNAME=	irssi-icb-0.14
 PKGNAME=	${DISTNAME:S/irssi/silc-client/}
@@ -9,7 +8,7 @@ MASTER_SITES=	http://www.irssi.org/files/plugins/icb/
 DISTFILES=	${DISTNAME}.tar.gz ${SILC_CLIENT_DISTFILE}
 
 MAINTAINER=	salo@NetBSD.org
-HOMEPAGE=	http://www.silcnet.org/
+#HOMEPAGE=	http://www.silcnet.org/
 COMMENT=	Plugin for accessing ICB networks via silc-client
 
 DEPENDS+=	silc-client>=${SILC_CLIENT_VERSION}:../../chat/silc-client
@@ -21,7 +20,7 @@ USE_LIBTOOL=	yes
 
 IRSSI_DIR=	${WRKDIR}/${SILC_CLIENT_DISTNAME}/apps/irssi
 
-CONFIGURE_ARGS+=	--with-irssi=${IRSSI_DIR:Q}
+CONFIGURE_ARGS+=	--with-irssi=${IRSSI_DIR}
 
 INSTALLATION_DIRS+=	share/doc/silc-client
 

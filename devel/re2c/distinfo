@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.13 2016/01/10 10:01:02 adam Exp $
+$NetBSD: distinfo,v 1.34 2026/08/30 15:32:04 wiz Exp $
 
-SHA1 (re2c-0.15.3.tar.gz) = bc58db9cdd9c8f1f398c46acecf84b7910f5d143
-RMD160 (re2c-0.15.3.tar.gz) = a8867ba92ad3a9712a814b15a0cc7b6d0b51e995
-SHA512 (re2c-0.15.3.tar.gz) = eebe372543b8c8fafa5d1a206c5fc5e92ea36e78da3ac5cd2e52d2710435cc83c8604bfb5397b48abef1d6ba241b9ed8a15119b436236b116bc81579a8dd9247
-Size (re2c-0.15.3.tar.gz) = 4881197 bytes
+BLAKE2s (re2c-4.6.tar.xz) = 9c1e86123917938446dced6c20b9bf614ed5e7070bf0a8844ea703710b955701
+SHA512 (re2c-4.6.tar.xz) = d3aaf103a447223faacb610ba24cab419c29c5d4628f69e5e8bfd4849ab6743aaab92b4b69368870750bab50adb92c16de91849e5c4c94659697c10bc4375952
+Size (re2c-4.6.tar.xz) = 1923084 bytes

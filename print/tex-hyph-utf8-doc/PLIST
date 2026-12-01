@@ -1,10 +1,10 @@
-@comment $NetBSD: PLIST,v 1.6 2016/06/16 04:06:09 markd Exp $
+@comment $NetBSD: PLIST,v 1.10 2021/05/30 08:04:41 markd Exp $
 share/texmf-dist/doc/generic/hyph-utf8/CHANGES
 share/texmf-dist/doc/generic/hyph-utf8/HISTORY
+share/texmf-dist/doc/generic/hyph-utf8/hyph-utf8.pdf
+share/texmf-dist/doc/generic/hyph-utf8/hyph-utf8.tex
 share/texmf-dist/doc/generic/hyph-utf8/hyphenation-distribution.pdf
 share/texmf-dist/doc/generic/hyph-utf8/hyphenation-distribution.tex
-share/texmf-dist/doc/generic/hyph-utf8/hyphenation.pdf
-share/texmf-dist/doc/generic/hyph-utf8/hyphenation.tex
 share/texmf-dist/doc/generic/hyph-utf8/img/miktex-languages.png
 share/texmf-dist/doc/generic/hyph-utf8/img/texlive-collection.png
 share/texmf-dist/doc/luatex/hyph-utf8/README

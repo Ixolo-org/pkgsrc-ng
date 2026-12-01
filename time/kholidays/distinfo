@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.14 2024/06/07 23:55:47 markd Exp $
+
+BLAKE2s (kholidays-5.116.0.tar.xz) = 400fb1f01536b7a7d33b916d15ab274f7e20d63c88c4129ed28e6326e3ddd45b
+SHA512 (kholidays-5.116.0.tar.xz) = b12c7a4fd427992d94a79d87d077cf0fbcbd790046ded27afa95b7aaeed1fb0826ec544b555516d7e6dc451577674e6f3151dc0ff80890a3e10753dbc5b861fa
+Size (kholidays-5.116.0.tar.xz) = 256892 bytes

@@ -1,17 +1,18 @@
-# $NetBSD: Makefile,v 1.3 2016/08/21 21:17:57 markd Exp $
+# $NetBSD: Makefile,v 1.64 2026/09/02 19:01:29 wiz Exp $
 
 DISTNAME=	kdoctools-${KF5VER}
+PKGREVISION=	8
 CATEGORIES=	devel
 
 HOMEPAGE=	https://community.kde.org/Frameworks
 COMMENT=	Documentation generation from docbook
 LICENSE=	gnu-lgpl-v2.1
 
-.include "../../meta-pkgs/kf5/Makefile.common"
+.include "../../meta-pkgs/kde/kf5.mk"
 
-USE_TOOLS+=	perl
+USE_TOOLS+=	msgmerge perl
 
-BUILD_DEPENDS+=	p5-URI-[0-9]*:../../www/p5-URI
+TOOL_DEPENDS+=	p5-URI-[0-9]*:../../www/p5-URI
 DEPENDS+=	docbook-xsl-[0-9]*:../../textproc/docbook-xsl
 
 .include "../../archivers/karchive/buildlink3.mk"

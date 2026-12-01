@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.34 2016/07/09 06:39:09 wiz Exp $
+# $NetBSD: Makefile,v 1.41 2024/03/01 12:23:07 he Exp $
 #
 
 DISTNAME=		titrax-1.98
-PKGREVISION=		12
+PKGREVISION=		18
 CATEGORIES=		x11 time
 MASTER_SITES=		${MASTER_SITE_XCONTRIB:=office/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.alvestrand.no/titrax/TimeTracker.html
+HOMEPAGE=		https://www.alvestrand.no/titrax/TimeTracker.html
 COMMENT=		Little X11 tool to track project times
 LICENSE=		titrax-license
 

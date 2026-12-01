@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2016/01/01 23:54:16 kamil Exp $
+$NetBSD: distinfo,v 1.15 2023/01/09 10:17:13 fcambus Exp $
 
-SHA1 (ansiweather-1.06.tar.gz) = 9ad3e5ad7b59533c20a8a223613f154f431a0b19
-RMD160 (ansiweather-1.06.tar.gz) = da897154b4eaf834b9d60947ec3e1e7e512a3f58
-SHA512 (ansiweather-1.06.tar.gz) = 55abfaa72d03cacee9e096218efd8dcafdb804ec4ec5080e9a9768b7a6ee8df7cb96d8e9fb2c57f8c3f46b8a7c2d7655009591d6dcfebe0c80d1dc16fb71ff0c
-Size (ansiweather-1.06.tar.gz) = 7025 bytes
+BLAKE2s (ansiweather-1.19.0.tar.gz) = 776b6234a0f88ad7d6c17678338b48af0c67dd4ca4982022c756cf80f0df24d2
+SHA512 (ansiweather-1.19.0.tar.gz) = 1dc521c904041a698fbb1a3a78f5a0b7d5bdc731258ab9cc384ee1a9f750c60723b0038288d7d98875672d167614f7bb8ca69ff1f7d38a28d52916afd5bda0a2
+Size (ansiweather-1.19.0.tar.gz) = 14232 bytes

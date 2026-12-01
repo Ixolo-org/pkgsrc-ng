@@ -1,7 +1,8 @@
-# $NetBSD: Makefile,v 1.15 2015/10/21 11:46:36 kleink Exp $
+# $NetBSD: Makefile,v 1.26 2025/04/14 18:56:06 adam Exp $
 
-DISTNAME=	Flask-Login-0.3.2
+DISTNAME=	Flask-Login-0.6.3
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME:tl}
+PKGREVISION=	2
 CATEGORIES=	www python
 MASTER_SITES=	${MASTER_SITE_PYPI:=F/Flask-Login/}
 
@@ -10,9 +11,13 @@ HOMEPAGE=	http://flask-login.readthedocs.org/
 COMMENT=	User session management for Flask
 LICENSE=	mit
 
-USE_LANGUAGES=	# empty
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+DEPENDS+=	${PYPKGPREFIX}-flask>=1.0.4:../../www/py-flask
+DEPENDS+=	${PYPKGPREFIX}-werkzeug>=1.0.1:../../www/py-werkzeug
 
-DEPENDS+=	${PYPKGPREFIX}-flask-[0-9]*:../../www/py-flask
+USE_LANGUAGES=	# none
 
-.include "../../lang/python/egg.mk"
+WHEEL_NAME=	${DISTNAME:tl:S/-/_/}
+
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

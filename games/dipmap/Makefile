@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.11 2012/12/23 18:43:47 dholland Exp $
+# $NetBSD: Makefile,v 1.13 2021/04/21 15:39:19 wiz Exp $
 
 DISTNAME=		mapit.v1-16
 PKGNAME=		dipmap-1.16
 PKGREVISION=		2
 CATEGORIES=		games
-MASTER_SITES=		ftp://ftp.ugcs.caltech.edu/pub/diplomacy/Sources/
+#MASTER_SITES=		ftp://ftp.ugcs.caltech.edu/pub/diplomacy/Sources/
 EXTRACT_SUFX=		.tar.Z
 
 MAINTAINER=		njohnston@globaltetrahedron.com
-HOMEPAGE=		http://www.diplom.org/Online/mapsoftware.html
+#HOMEPAGE=		http://www.diplom.org/Online/mapsoftware.html
 COMMENT=		Generate postscript maps from results of play-by-email Diplomacy games
 
 MAKE_FILE=		makefile

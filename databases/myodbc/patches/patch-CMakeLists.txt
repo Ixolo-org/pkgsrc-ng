@@ -1,39 +1,33 @@
-$NetBSD: patch-CMakeLists.txt,v 1.2 2014/07/02 03:41:51 jnemeth Exp $
+$NetBSD: patch-CMakeLists.txt,v 1.4 2022/12/25 08:22:26 wiz Exp $
 
---- CMakeLists.txt.orig	2014-03-26 21:20:55.000000000 +0000
+Install into more appropriate localtion for pkgsrc.
+
+--- CMakeLists.txt.orig	2022-09-01 11:59:03.000000000 +0000
 +++ CMakeLists.txt
-@@ -257,6 +257,8 @@ ENDIF()
+@@ -591,13 +591,13 @@ cmake/sql.*\\\\.c$
+ #------------ Installation ---------------------------
+ INCLUDE(cmake/info_bin.cmake)
  
- MESSAGE(STATUS "Installation library subdir: ${LIB_SUBDIR}")
+-INSTALL(FILES LICENSE.txt   DESTINATION .)
++INSTALL(FILES LICENSE.txt   DESTINATION share/doc/mysql-connector-odbc)
  
-+SET(DOC_SUBDIR "share/doc/mysql-connector-odbc")
-+
- INCLUDE_DIRECTORIES(${CMAKE_SOURCE_DIR})
+ if(EXISTS "${CMAKE_SOURCE_DIR}/README.txt")
+-  INSTALL(FILES README.txt    DESTINATION .)
++  INSTALL(FILES README.txt    DESTINATION share/doc/mysql-connector-odbc)
+ else()
+-  INSTALL(FILES README.md    DESTINATION .)
+-  INSTALL(FILES CONTRIBUTING.md    DESTINATION .)
++  INSTALL(FILES README.md    DESTINATION share/doc/mysql-connector-odbc)
++  INSTALL(FILES CONTRIBUTING.md    DESTINATION share/doc/mysql-connector-odbc)
+ endif()
  
- ADD_SUBDIRECTORY(util)
-@@ -382,18 +384,18 @@ IF(WIN32)
+ IF(WIN32)
+@@ -658,7 +658,7 @@ IF(WIN32)
  
  ELSE(WIN32)
  
 -  INSTALL(FILES ChangeLog    DESTINATION .)
--  INSTALL(FILES README       DESTINATION .)
--  INSTALL(FILES README.debug DESTINATION .)
--  INSTALL(FILES INSTALL      DESTINATION .)
-+  INSTALL(FILES ChangeLog    DESTINATION ${DOC_SUBDIR})
-+  INSTALL(FILES README       DESTINATION ${DOC_SUBDIR})
-+  INSTALL(FILES README.debug DESTINATION ${DOC_SUBDIR})
-+  INSTALL(FILES INSTALL      DESTINATION ${DOC_SUBDIR})
-   IF(EXISTS "${CMAKE_SOURCE_DIR}/COPYING")
--    INSTALL(FILES COPYING       DESTINATION .)
-+    INSTALL(FILES COPYING       DESTINATION ${DOC_SUBDIR})
-   ELSE()
--    INSTALL(FILES LICENSE.mysql DESTINATION .)
-+    INSTALL(FILES LICENSE.mysql DESTINATION ${DOC_SUBDIR})
-   ENDIF()
++  INSTALL(FILES ChangeLog    DESTINATION share/doc/mysql-connector-odbc)
  
  ENDIF(WIN32)
  
--INSTALL(FILES Licenses_for_Third-Party_Components.txt DESTINATION .)
-+INSTALL(FILES Licenses_for_Third-Party_Components.txt DESTINATION ${DOC_SUBDIR})
- 
- INCLUDE(CPack)

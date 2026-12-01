@@ -1,10 +1,8 @@
-@comment $NetBSD: PLIST,v 1.1 2016/04/10 16:54:36 kamil Exp $
+@comment $NetBSD: PLIST,v 1.4 2025/12/25 16:57:54 ryoon Exp $
 bin/dwarfdump
-include/dwarf.h
-include/libdwarf.h
-lib/libdwarf.a
-lib/libdwarf.so
+include/libdwarf-2/dwarf.h
+include/libdwarf-2/libdwarf.h
+lib/libdwarf.la
+lib/pkgconfig/libdwarf.pc
 man/man1/dwarfdump.1
-share/doc/libdwarf/libdwarf2.1.pdf
-share/doc/libdwarf/libdwarf2p.1.pdf
-share/doc/libdwarf/mips_extensions.pdf
+share/dwarfdump/dwarfdump.conf

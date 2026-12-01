@@ -1,6 +1,6 @@
-# $NetBSD: Makefile,v 1.5 2016/07/21 12:38:05 wiz Exp $
+# $NetBSD: Makefile,v 1.39.2.2 2026/10/21 01:50:11 maya Exp $
 
-PKGNAME=	mozilla-rootcerts-openssl-2
+PKGNAME=	mozilla-rootcerts-openssl-2.27
 CATEGORIES=	security
 MASTER_SITES=	# empty
 DISTFILES=	# empty
@@ -14,7 +14,7 @@ USE_TOOLS+=	openssl
 WRKSRC=		${WRKDIR}
 BUILD_DIRS=	# empty
 
-BUILD_DEPENDS+=	mozilla-rootcerts-1.0.20160610{,nb[0-9]*}:../../security/mozilla-rootcerts
+TOOL_DEPENDS+=	mozilla-rootcerts>=1.1.20260908nb2:../../security/mozilla-rootcerts
 SCRIPT=		${LOCALBASE}/sbin/mozilla-rootcerts
 
 CHECK_BUILTIN.openssl=	yes
@@ -28,31 +28,28 @@ CHECK_BUILTIN.openssl=	no
 #
 # For native openssl this is in /etc outside of ${PREFIX}. Beware.
 #
-# Update: even for pkgsrc openssl it's in /etc for SSLDIR, as per the
-# mozilla-rootcerts script.
-#
-.if !empty(USE_BUILTIN.openssl:M[yY][eE][sS])
+.if ${USE_BUILTIN.openssl:U:tl} == yes
+NOT_FOR_UNPRIVILEGED=	yes
 PLACE=			/etc
 SET_PREFIX=		yes
 PLIST_SUBST+=		MYETCDIR=etc
+PRINT_PLIST_AWK+=	{ sub("^etc/", "$${MYETCDIR}/"); }
 CHECK_FILES_SUPPORTED=	no
 .else
 PLACE=			${MY_PKG_SYSCONFDIR}
+# probably SET_PREFIX should not be set
 SET_PREFIX=		yes
 PLIST_SUBST+=		MYETCDIR=${MY_PKG_SYSCONFDIR:S/^${PREFIX}//}
+PRINT_PLIST_AWK+=	{ sub("^${MY_PKG_SYSCONFDIR:S/^${PREFIX}//}/", "$${MYETCDIR}/"); }
 .endif
 
-NOT_FOR_UNPRIVILEGED=	yes
-
 OPENSSLDIR=		${PLACE}/openssl/certs
-SSLDIR=			/etc/ssl/certs
 
 do-install:
 	${INSTALL_DATA_DIR} ${DESTDIR}${OPENSSLDIR}
-	#${INSTALL_DATA_DIR} ${DESTDIR}${SSLDIR} # must *not* exist
 	cd ${WRKSRC} && ${SCRIPT} -d ${DESTDIR} install
 	${CHMOD} go+r ${DESTDIR}${OPENSSLDIR}/*.pem
-	${CHMOD} go+r ${DESTDIR}${SSLDIR}/*.crt
+	${CHMOD} go+r ${DESTDIR}${OPENSSLDIR}/*.crt
 
 .include "../../mk/bsd.pkg.mk"
 

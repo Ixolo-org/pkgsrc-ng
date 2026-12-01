@@ -14,7 +14,8 @@ ARCHIVE_WRITE_FILTER(3) manual page
 '''archive_write_add_filter_none''', 
 '''archive_write_add_filter_program''', 
 '''archive_write_add_filter_uuencode''', 
-'''archive_write_add_filter_xz''' 
+'''archive_write_add_filter_xz''', 
+'''archive_write_add_filter_zstd''' 
 - functions enabling output filters 
 == LIBRARY == 
 Streaming Archive Library (libarchive, -larchive) 
@@ -24,6 +25,10 @@ Streaming Archive Library (libarchive, -larchive)
 ''int'' 
 <br> 
 '''archive_write_add_filter_b64encode'''(''struct archive *''); 
+<br> 
+''int'' 
+<br> 
+'''archive_write_add_filter_by_name'''(''struct archive *'', ''const char *name''); 
 <br> 
 ''int'' 
 <br> 
@@ -76,6 +81,10 @@ Streaming Archive Library (libarchive, -larchive)
 ''int'' 
 <br> 
 '''archive_write_add_filter_xz'''(''struct archive *''); 
+<br> 
+''int'' 
+<br> 
+'''archive_write_add_filter_zstd'''(''struct archive *''); 
 == DESCRIPTION == 
 <dl> 
 <dt> 
@@ -89,6 +98,7 @@ Streaming Archive Library (libarchive, -larchive)
 '''archive_write_add_filter_lzma'''(), 
 '''archive_write_add_filter_lzop'''(), 
 '''archive_write_add_filter_xz'''(), 
+'''archive_write_add_filter_zstd'''(), 
 </dt> <dd> 
 The resulting archive will be compressed as specified. 
 Note that the compressed output is always properly blocked. 
@@ -98,6 +108,8 @@ Note that the compressed output is always properly blocked.
 </dt> <dd> 
 The output will be encoded as specified. 
 The encoded output is always properly blocked. 
+</dd><dt>'''archive_write_add_filter_by_name'''()</dt><dd> 
+Sets the corresponding filter based on the common name. 
 </dd><dt>'''archive_write_add_filter_none'''()</dt><dd> 
 This is never necessary. 
 It is provided only for backwards compatibility. 
@@ -109,6 +121,10 @@ write callbacks.
 == RETURN VALUES == 
 These functions return 
 '''ARCHIVE_OK''' 
+Po or 
+'''ARCHIVE_WARN''' 
+if an external program had to be executed to handle the filter 
+Pc 
 on success, or 
 '''ARCHIVE_FATAL'''. 
 == ERRORS == 
@@ -119,10 +135,10 @@ and
 functions. 
 == SEE ALSO == 
 [[ManPageBsdtar1]], 
-[[ManPageibarchive3]], 
-[[ManPagerchiverite3]], 
-[[ManPagerchiveriteormat3]], 
-[[ManPagerchiveriteetptions3]], 
+[[ManPageArchiveWrite3]], 
+[[ManPageArchiveWriteFormat3]], 
+[[ManPageArchiveWriteSetOptions3]], 
+[[ManPageLibarchive3]], 
 [[ManPageCpio5]], 
 [[ManPageMtree5]], 
 [[ManPageTar5]] 

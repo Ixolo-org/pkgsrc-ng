@@ -1,0 +1,8 @@
+@comment $NetBSD: PLIST,v 1.2 2026/02/23 05:16:33 wiz Exp $
+include/minizip/ints.h
+include/minizip/ioapi.h
+include/minizip/mztools.h
+include/minizip/unzip.h
+include/minizip/zip.h
+lib/libminizip.la
+lib/pkgconfig/minizip.pc

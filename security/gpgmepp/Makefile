@@ -1,28 +1,25 @@
-# $NetBSD: Makefile,v 1.1 2016/05/26 06:39:11 markd Exp $
+# $NetBSD: Makefile,v 1.53 2026/06/09 17:18:30 wiz Exp $
 
-DISTNAME=	gpgmepp-15.12.2
+DISTNAME=	gpgmepp-2.1.0
 CATEGORIES=	security
-MASTER_SITES=	${MASTER_SITE_KDE:=applications/15.12.2/src/}
+MASTER_SITES=	https://www.gnupg.org/ftp/gcrypt/gpgmepp/
 EXTRACT_SUFX=	.tar.xz
 
-MAINTAINER=	markd@NetBSD.org
-HOMEPAGE=	https://projects.kde.org/gpgmepp
-COMMENT=	C++ bindings/wrapper for gpgme
-LICENSE=	gnu-lgpl-v2.1
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://www.gnupg.org/software/gpgme/index.html
+COMMENT=	C++ library for OpenPGP using GnuPG
+LICENSE=	gnu-lgpl-v2
 
-BUILD_DEPENDS+= extra-cmake-modules>=5.19.0:../../devel/extra-cmake-modules
+USE_TOOLS+=		pkg-config
+USE_LANGUAGES=		c c++
+# gcc-7.5 of NetBSD 9.4 is missing this feature
+USE_CXX_FEATURES+=	charconv
 
-USE_CMAKE=	yes
-USE_LANGUAGES=	c c++
-CMAKE_ARG_PATH=	..
-CONFIGURE_DIRS=	_KDE_build
+PKGCONFIG_OVERRIDE+=	src/gpgmepp.pc.in
 
-CMAKE_ARGS+=	-DKDE_INSTALL_USE_QT_SYS_PATHS=ON
-
-pre-configure:
-	${MKDIR} ${WRKSRC}/_KDE_build
-
-.include "../../devel/boost-headers/buildlink3.mk"
+BUILDLINK_API_DEPENDS.libgpg-error+=	libgpg-error>=1.47
+.include "../../security/libgpg-error/buildlink3.mk"
+BUILDLINK_API_DEPENDS.gpgme+=	gpgme>=2.0.0
 .include "../../security/gpgme/buildlink3.mk"
-.include "../../x11/qt5-qtbase/buildlink3.mk"
+.include "../../devel/cmake/build.mk"
 .include "../../mk/bsd.pkg.mk"

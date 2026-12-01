@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.41 2026/07/24 18:20:09 wiz Exp $
+
+BLAKE2s (lowdown-3.1.1.tar.gz) = 02ab0d6cd973a2a1cbe6b8327f96bbc19f3f7401dd5e82de72535904ee1845bf
+SHA512 (lowdown-3.1.1.tar.gz) = 05c6a0c6fcb0ffc45d7f60c5aecc43e96d89eb5708558098009db8aecd2e527bdac44dcce8cf91c139275f5405202b6cf838c0e56852a523fc8070d792fc8709
+Size (lowdown-3.1.1.tar.gz) = 773421 bytes

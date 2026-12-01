@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.3 2013/02/17 19:18:07 dholland Exp $
+# $NetBSD: Makefile,v 1.6 2022/11/12 09:10:23 nikita Exp $
 #
 
 DISTNAME=	color-theme-6.6.0
-PKGREVISION=	1
+PKGREVISION=	2
 CATEGORIES=	misc
-MASTER_SITES=	http://download.savannah.gnu.org/releases/${PKGBASE}/
+MASTER_SITES=	https://download.savannah.gnu.org/releases/${PKGBASE}/
 
 MAINTAINER=	pho@cielonegro.org
-HOMEPAGE=	http://www.nongnu.org/color-theme/
+HOMEPAGE=	https://www.nongnu.org/color-theme/
 COMMENT=	Emacs-lisp mode for skinning your emacs
 LICENSE=	gnu-gpl-v2
 

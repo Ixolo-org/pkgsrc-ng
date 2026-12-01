@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.16 2025/10/23 15:36:29 adam Exp $
+
+BLAKE2s (emoji-2.15.0.tar.gz) = 467ebee5ac5e0acae4298397a137bca3b2c1bcfcfd846ba59f60f683f73b7844
+SHA512 (emoji-2.15.0.tar.gz) = 945ce04d959d7d3158581c411da18790f43341e921a9dfb61934b9b8f2497cab8fbe593b77c5c86c224adb7f8408f14573b040520a94be88177153881fd50414
+Size (emoji-2.15.0.tar.gz) = 615483 bytes

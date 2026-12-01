@@ -1,15 +1,13 @@
-# $NetBSD: Makefile,v 1.12 2016/04/09 08:36:34 wen Exp $
-
-CATEGORIES=	math
-MASTER_SITES=	${MASTER_SITE_R_CRAN:=contrib/}
-
-MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	${R_HOMEPAGE_BASE}/statmod/
-COMMENT=	Miscellaneous biostatistical modeling functions
-LICENSE=	gnu-lgpl-v2 OR gnu-lgpl-v3
+# $NetBSD: Makefile,v 1.19 2023/06/02 13:55:59 mef Exp $
 
 R_PKGNAME=	statmod
-R_PKGVER=	1.4.24
+R_PKGVER=	1.5.0
+
+MAINTAINER=	pkgsrc-users@NetBSD.org
+COMMENT=	Statistical modeling
+LICENSE=	gnu-gpl-v2 OR gnu-gpl-v3
+
+#TEST_DEPENDS+=	R-tweedie-[0-9]*:../..
 
 USE_LANGUAGES+=	c fortran
 

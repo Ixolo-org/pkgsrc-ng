@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2016/06/16 04:06:18 markd Exp $
+$NetBSD: distinfo,v 1.10 2025/05/08 07:58:36 markd Exp $
 
-SHA1 (tex-xcolor-41044/xcolor.doc.tar.xz) = caa5bb55d40d43a80905c0d8074e7fa9cf0c1a15
-RMD160 (tex-xcolor-41044/xcolor.doc.tar.xz) = efc696a9d1e0566233f90e225c42221939b5043c
-SHA512 (tex-xcolor-41044/xcolor.doc.tar.xz) = df90b8d9c690983c8e75bbb289cf7ff475b7589ca6af2e8a7b1fd50702530097e5343fd9866054c1786fc99beb55a97a4d7c4bd7b0fa3e98460935dfb7de259d
-Size (tex-xcolor-41044/xcolor.doc.tar.xz) = 669996 bytes
+BLAKE2s (xcolor.doc.r72484.tar.xz) = 8448a3f1891fd6922801497aaf8c5e78549ebc66274d8d573c50d05d6de7a297
+SHA512 (xcolor.doc.r72484.tar.xz) = 010f65991bbb53c03a7539735e7d7b58d978cfd84cbbf2be9e4f07e13c9b52c158560e5936f18fd940395262c2d886a427c272435de5302cdb306cca21feb1f3
+Size (xcolor.doc.r72484.tar.xz) = 935032 bytes

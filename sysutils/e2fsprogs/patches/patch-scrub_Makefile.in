@@ -1,0 +1,25 @@
+$NetBSD: patch-scrub_Makefile.in,v 1.3 2026/05/10 07:52:13 vins Exp $
+
+Use INSTALL_SCRIPT instead of INSTALL_PROGRAM so that it doesn't
+attempt to strip sh scripts.
+
+--- scrub/Makefile.in.orig	2026-03-06 17:17:36.000000000 +0000
++++ scrub/Makefile.in
+@@ -126,7 +126,7 @@ install-crond: $(CRONTABS) installdirs-c
+ install-libprogs: $(LIBPROGS) installdirs-libprogs
+ 	$(Q) for i in $(LIBPROGS); do \
+ 		$(ES) "	INSTALL $(pkglibexecdir)/$$i"; \
+-		$(INSTALL_PROGRAM) $$i $(DESTDIR)$(pkglibexecdir)/$$i; \
++		$(INSTALL_SCRIPT) $$i $(DESTDIR)$(pkglibexecdir)/$$i; \
+ 	done
+ 
+ install-systemd: $(SERVICE_FILES) installdirs-systemd
+@@ -140,7 +140,7 @@ install-strip: install
+ install: $(PROGS) $(MANPAGES) $(CONFFILES) $(MANPAGES) installdirs $(INSTALL_TGT)
+ 	$(Q) for i in $(PROGS); do \
+ 		$(ES) "	INSTALL $(root_sbindir)/$$i"; \
+-		$(INSTALL_PROGRAM) $$i $(DESTDIR)$(root_sbindir)/$$i; \
++		$(INSTALL_SCRIPT) $$i $(DESTDIR)$(root_sbindir)/$$i; \
+ 	done
+ 	$(Q) for i in $(MANPAGES); do \
+ 		for j in $(COMPRESS_EXT); do \

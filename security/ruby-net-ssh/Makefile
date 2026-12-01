@@ -1,12 +1,14 @@
-# $NetBSD: Makefile,v 1.15 2015/12/13 15:03:15 taca Exp $
+# $NetBSD: Makefile,v 1.31.2.1 2026/11/11 10:40:11 maya Exp $
 
-DISTNAME=	net-ssh-2.10.1.rc2
-CATEGORIES=	net security
+DISTNAME=	net-ssh-8.1.2
+CATEGORIES=	security
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://github.com/net-ssh/net-ssh
+HOMEPAGE=	https://github.com/net-ssh/net-ssh
 COMMENT=	Secure shell for Ruby
 LICENSE=	mit
+
+USE_LANGUAGES=	# none
 
 .include "../../lang/ruby/gem.mk"
 .include "../../mk/bsd.pkg.mk"

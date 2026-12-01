@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2015/11/06 11:16:46 wiz Exp $
+$NetBSD: distinfo,v 1.13 2026/03/15 18:19:48 wiz Exp $
 
-SHA1 (colordiff-1.0.16.tar.gz) = f725c0997a5f84eeb6ef4d6150b22216c7103405
-RMD160 (colordiff-1.0.16.tar.gz) = 0a8f63f4456f80d0d06539dbfa2bc445a5d236d9
-SHA512 (colordiff-1.0.16.tar.gz) = 41b4eb0c90b19f358b6d9154158ece51fe5169fc24e2ea9a4c50ac98218a173fc054b76a69e3c63967f98a0e5d50b7eb29b706780bcfbb3f17a4f45cce1d6d4a
-Size (colordiff-1.0.16.tar.gz) = 21542 bytes
+BLAKE2s (colordiff-1.0.22-repack/colordiff-1.0.22.tar.gz) = 8961d293f42adfb2913abefba099eb059ddd8c47eb06e2e8114149f9eda17e92
+SHA512 (colordiff-1.0.22-repack/colordiff-1.0.22.tar.gz) = 3975505f56679ec5f037ade07104a03e845b9d335a4fd9d3a0514b0fcffa81241218f168381a5cc7c844c52a4b2e8facf476cc79dd078520757b8f9ed050f6e9
+Size (colordiff-1.0.22-repack/colordiff-1.0.22.tar.gz) = 23162 bytes

@@ -1,8 +1,8 @@
-$NetBSD: patch-ac,v 1.4 2010/11/08 17:10:55 abs Exp $
+$NetBSD: patch-ac,v 1.6 2020/02/09 20:56:47 rillig Exp $
 
 Use PKG_SYSCONFDIR instead of hardcoding /etc
 
---- vsftpd.conf.orig	2009-10-19 02:04:23.000000000 +0000
+--- vsftpd.conf.orig	2011-12-17 18:24:40.000000000 +0000
 +++ vsftpd.conf
 @@ -1,4 +1,4 @@
 -# Example config file /etc/vsftpd.conf
@@ -19,7 +19,7 @@ Use PKG_SYSCONFDIR instead of hardcoding /etc
  #
  # You may specify an explicit list of local users to chroot() to their home
  # directory. If chroot_local_user is YES, then this list becomes a list of
-@@ -95,7 +95,7 @@ connect_from_port_20=YES
+@@ -98,7 +98,7 @@ connect_from_port_20=YES
  #chroot_local_user=YES
  #chroot_list_enable=YES
  # (default follows)

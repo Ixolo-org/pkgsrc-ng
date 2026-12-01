@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2025/07/26 07:42:16 charlotte Exp $
+
+BLAKE2s (libdivecomputer-0.9.0.tar.gz) = 086326650eb0232371de927862d84e97281e1d9df3598dd90a5e04d382f92b0d
+SHA512 (libdivecomputer-0.9.0.tar.gz) = 24db5f4d84fc4f52c0103ee561744e5555ce063b433c0a39e5fd38905dc221a2917bad3213dbaa243a20d5f7eb4c5c0120b22427c8fd8bf015b9543d0ff3bc47
+Size (libdivecomputer-0.9.0.tar.gz) = 829979 bytes

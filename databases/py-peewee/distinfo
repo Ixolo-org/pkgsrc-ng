@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.13 2016/09/10 20:58:45 fhajny Exp $
+$NetBSD: distinfo,v 1.107 2026/09/08 05:32:17 adam Exp $
 
-SHA1 (peewee-2.8.3.tar.gz) = 367efbc0df6784c3858ceef6966f9ca3b9b0cb92
-RMD160 (peewee-2.8.3.tar.gz) = 3f871cdb025a67e93528d3a01f39878e2c466580
-SHA512 (peewee-2.8.3.tar.gz) = 03a2a24acc12c024d9ffc2ccdc70e763e4879f65221b44cda7ee41083e85e8fa5ffa39227a20baa32368d6bd1f104621bb431740430ef6eb0457225fc78e76e4
-Size (peewee-2.8.3.tar.gz) = 639529 bytes
+BLAKE2s (peewee-4.5.1.tar.gz) = 57add3bbdf5269bcb134e942655dbd1647e844c72f489509f95283e043454333
+SHA512 (peewee-4.5.1.tar.gz) = 68d0eb7fffe85a68051e7206a8727ad5998b7b0e124664744ffb13a12ee7f0fdeb274702f435128e53c207d4e875db064580b2ca212f908d223a82dbd58ca36c
+Size (peewee-4.5.1.tar.gz) = 823179 bytes

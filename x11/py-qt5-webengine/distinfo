@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.3 2025/07/22 10:52:31 adam Exp $
+
+BLAKE2s (PyQtWebEngine-5.15.7.tar.gz) = 28b9ae8567053aba45576c42705099d4121bcfb11b4279c09016b15633a20897
+SHA512 (PyQtWebEngine-5.15.7.tar.gz) = 0eede365bd0fa6eb60aa09443298a7afdb94497960ae31bf050311aec919c02a17ea13e57abe37e55f74d458acf34a6c3ab7f5895914742adc90e90a8c0eb442
+Size (PyQtWebEngine-5.15.7.tar.gz) = 32223 bytes

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.9 2022/11/14 10:11:38 adam Exp $
+
+BLAKE2s (filetype-1.2.0.tar.gz) = 86c087fb00b217325871293e76b6947fc602fb26045feaec594809bbfed6b84a
+SHA512 (filetype-1.2.0.tar.gz) = 09ed462d2a82437a58a28aa0315559afbf2e1b30176720254cc2a25fc67ff25e5e99988182e5e748e4e6ccb7ef3fde47cec96ebe20c937ab658bfcfe703ad20c
+Size (filetype-1.2.0.tar.gz) = 998020 bytes

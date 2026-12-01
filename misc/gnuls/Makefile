@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.27 2016/09/08 14:28:40 jperkin Exp $
+# $NetBSD: Makefile,v 1.32 2021/03/04 11:16:17 nia Exp $
 #
 
 .include "../../sysutils/coreutils/Makefile.common"

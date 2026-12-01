@@ -1,0 +1,18 @@
+# $NetBSD: Makefile.common,v 1.12 2025/09/15 17:35:53 adam Exp $
+#
+# used by emulators/unicorn/Makefile
+# used by emulators/py-unicorn/Makefile
+
+# TODO: on next update, check if patch-bindings_python_pyproject.toml
+# still applies; remove it or bump the version in it.
+DISTNAME=	unicorn-2.1.4
+CATEGORIES=	emulators
+MASTER_SITES=	${MASTER_SITE_GITHUB:=unicorn-engine/}
+GITHUB_PROJECT=	unicorn
+
+HOMEPAGE=	https://www.unicorn-engine.org/
+
+DISTINFO_FILE=	${.CURDIR}/../../emulators/unicorn/distinfo
+PATCHDIR=	${.CURDIR}/../../emulators/unicorn/patches
+
+CHECK_PORTABILITY_SKIP+=	install-cmocka-linux.sh

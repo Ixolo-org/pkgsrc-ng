@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2024/01/24 23:22:34 adam Exp $
+
+BLAKE2s (gnome-autoar-0.4.4.tar.xz) = 37669570bc3ed236c04b4254e495323af76778947cb454a3852bf8f48ae39b03
+SHA512 (gnome-autoar-0.4.4.tar.xz) = c38d3703e61d7338b97c362127bdc61f77d259eecd662f3963f28bfcb1ce7be8a948e9a57e79a8181a55dfc3635f671f2160ade947a1b5122204a2dc0025682d
+Size (gnome-autoar-0.4.4.tar.xz) = 51300 bytes

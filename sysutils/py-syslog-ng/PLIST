@@ -1,4 +1,8 @@
-@comment $NetBSD: PLIST,v 1.1 2015/11/01 19:08:22 fhajny Exp $
+@comment $NetBSD: PLIST,v 1.4 2024/10/13 10:19:02 wiz Exp $
+${PYSITELIB}/syslogng-1.0-py${PYVERSSUFFIX}.egg-info/PKG-INFO
+${PYSITELIB}/syslogng-1.0-py${PYVERSSUFFIX}.egg-info/SOURCES.txt
+${PYSITELIB}/syslogng-1.0-py${PYVERSSUFFIX}.egg-info/dependency_links.txt
+${PYSITELIB}/syslogng-1.0-py${PYVERSSUFFIX}.egg-info/top_level.txt
 ${PYSITELIB}/syslogng/__init__.py
 ${PYSITELIB}/syslogng/__init__.pyc
 ${PYSITELIB}/syslogng/debuggercli/__init__.py
@@ -15,6 +19,8 @@ ${PYSITELIB}/syslogng/debuggercli/debuggercli.py
 ${PYSITELIB}/syslogng/debuggercli/debuggercli.pyc
 ${PYSITELIB}/syslogng/debuggercli/debuglang.py
 ${PYSITELIB}/syslogng/debuggercli/debuglang.pyc
+${PYSITELIB}/syslogng/debuggercli/editline.py
+${PYSITELIB}/syslogng/debuggercli/editline.pyc
 ${PYSITELIB}/syslogng/debuggercli/getoptlexer.py
 ${PYSITELIB}/syslogng/debuggercli/getoptlexer.pyc
 ${PYSITELIB}/syslogng/debuggercli/langcompleter.py

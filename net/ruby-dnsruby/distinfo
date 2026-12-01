@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.14 2016/03/15 14:39:36 taca Exp $
+$NetBSD: distinfo,v 1.36 2026/07/07 14:15:17 taca Exp $
 
-SHA1 (dnsruby-1.59.2.gem) = 5291951b3fcc0cb1e8f66a075e55b571596de7a3
-RMD160 (dnsruby-1.59.2.gem) = 508dc27a3704a8a02092b2f8ec3567c9bfafdcf9
-SHA512 (dnsruby-1.59.2.gem) = f8b75d98860c6b5e2753b79b59d0b30db47af1b8739564fdaeac93b702ae0a39fdf547422426c2a4cabe3fc9b5b4e1c9b09d687f976d06aa0b0c31cc7a474fdd
-Size (dnsruby-1.59.2.gem) = 233984 bytes
+BLAKE2s (dnsruby-1.74.0.gem) = 765ad7ab53f4f60aa23cad05816311061a522ca0fe8e686a49a9c4107918bb14
+SHA512 (dnsruby-1.74.0.gem) = 188ead2bf7e30312e8e5d6e95b5ec1bec73799a058b4174e0e11d064880e6576013ddbe070dc36d9428631e2612edaae1dc266057b3d1ab58af1ec553d8c1279
+Size (dnsruby-1.74.0.gem) = 265216 bytes

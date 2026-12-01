@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2024/12/07 03:34:25 mef Exp $
+
+BLAKE2s (R/magick_2.8.5.tar.gz) = ee8a20984412970b09ff45ce377f77454e5f810af00d422ea0dc4fcd663f788c
+SHA512 (R/magick_2.8.5.tar.gz) = ba1e045409effb773f13719355497e1e4f7f048ec1ecacb893ed78618d299db64907f134a721ee329e1644051c68b6e4649a8b75df14c3d0a1e2aba5abe3bedb
+Size (R/magick_2.8.5.tar.gz) = 4596590 bytes

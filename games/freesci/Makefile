@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.38 2015/08/18 07:31:08 wiz Exp $
+# $NetBSD: Makefile,v 1.46 2025/01/06 21:49:12 ktnb Exp $
 #
 
 DISTNAME=		freesci-0.3.5
-PKGREVISION=		10
+PKGREVISION=		16
 CATEGORIES=		games
-MASTER_SITES=		http://www-plan.cs.colorado.edu/reichenb/freesci/
+MASTER_SITES=		#
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://freesci.linuxgames.com/
+#HOMEPAGE=		http://freesci.linuxgames.com/
 COMMENT=		Interpreter for Sierra On-Line's SCI games
 
 USE_PKGLOCALEDIR=	yes

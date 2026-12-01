@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.3 2024/11/17 09:51:40 wiz Exp $
+
+BLAKE2s (whatthepatch-1.0.7.tar.gz) = 1dc5aacfb8b3ab36c1d8f08b4a3dc4a3d81f8f79af5c992403d8b5aace47cc0f
+SHA512 (whatthepatch-1.0.7.tar.gz) = 13df7e993babfc057d1e6bc1636d3153d68d860614b744da035d47d2acaeb5317067558a8f48d9b4014fdd8ff0caeb2fbe439d1004886667606bec3000f33987
+Size (whatthepatch-1.0.7.tar.gz) = 34612 bytes

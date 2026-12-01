@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.3 2025/02/01 13:38:38 pho Exp $
+
+BLAKE2s (email-validate-2.3.2.21.tar.gz) = 5e6f346e81e078d30752423154bf4da0a7f0b0778a99bbf3c53b73fa11a08aa8
+SHA512 (email-validate-2.3.2.21.tar.gz) = 8fb513c33c90712b3450d0736583f7d823c9caa2dd7d83c9158ec7501f063734379f6c23fe529d526432f863e00f0daa7531f2fa217c9f9d567f8412dbc57b01
+Size (email-validate-2.3.2.21.tar.gz) = 9442 bytes

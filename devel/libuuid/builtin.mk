@@ -1,4 +1,4 @@
-# $NetBSD: builtin.mk,v 1.8 2016/02/24 14:58:24 jperkin Exp $
+# $NetBSD: builtin.mk,v 1.15 2024/12/28 14:10:23 wiz Exp $
 
 BUILTIN_PKG:=	libuuid
 
@@ -22,18 +22,20 @@ IS_BUILTIN.libuuid=	no
 IS_BUILTIN.libuuid=	yes
 .  endif
 .endif
-MAKEVARS+=	IS_BUILTIN.libuuid
+MAKEVARS+=		IS_BUILTIN.libuuid
 
 ###
 ### If there is a built-in implementation, then set BUILTIN_PKG.<pkg> to
 ### a package name to represent the built-in package.
 ###
 .if !defined(BUILTIN_PKG.libuuid) && \
-    !empty(IS_BUILTIN.libuuid:M[yY][eE][sS])
+    ${IS_BUILTIN.libuuid:tl} == yes
 .  if empty(UUID_PC:M__nonexistent__)
-BUILTIN_PKG.libuuid!=	${SED} -n -e 's/Version: //p' ${UUID_PC}
+BUILTIN_VERSION.libuuid!=	\
+	${SED} -n -e 's/Version: //p' ${_CROSS_DESTDIR:U:Q}${UUID_PC:Q}
+BUILTIN_PKG.libuuid=		libuuid-${BUILTIN_VERSION.libuuid}
 .  else
-BUILTIN_PKG.libuuid=	libuuid-2.18	# whatever, as long as it is big enough
+BUILTIN_PKG.libuuid=		libuuid-2.18	# whatever, as long as it is big enough
 .  endif
 .endif
 
@@ -47,11 +49,11 @@ USE_BUILTIN.libuuid=	no
 .  else
 USE_BUILTIN.libuuid=	${IS_BUILTIN.libuuid}
 .    if defined(BUILTIN_PKG.libuuid) && \
-        !empty(IS_BUILTIN.libuuid:M[yY][eE][sS])
+        ${IS_BUILTIN.libuuid:tl} == yes
 USE_BUILTIN.libuuid=	yes
 .      for _dep_ in ${BUILDLINK_API_DEPENDS.libuuid}
-.        if !empty(USE_BUILTIN.libuuid:M[yY][eE][sS])
-USE_BUILTIN.libuuid!=      \
+.        if ${USE_BUILTIN.libuuid:tl} == yes
+USE_BUILTIN.libuuid!=							\
 	if ${PKG_ADMIN} pmatch ${_dep_:Q} ${BUILTIN_PKG.libuuid:Q}; then \
 		${ECHO} yes;						\
 	else								\
@@ -62,16 +64,15 @@ USE_BUILTIN.libuuid!=      \
 .    endif
 .  endif
 .endif
-MAKEVARS+=	USE_BUILTIN.libuuid
+MAKEVARS+=		USE_BUILTIN.libuuid
 
 ###
 ### The section below only applies if we are not including this file
 ### solely to determine whether a built-in implementation exists.
 ###
 CHECK_BUILTIN.libuuid?=	no
-.if !empty(CHECK_BUILTIN.libuuid:M[nN][oO])
-.  if !empty(USE_BUILTIN.libuuid:M[yY][eE][sS]) && \
-      !empty(USE_TOOLS:C/:.*//:Mpkg-config)
+.if ${CHECK_BUILTIN.libuuid:tl} == no
+.  if ${USE_BUILTIN.libuuid:tl} == yes
 BUILDLINK_TARGETS+=	libuuid-fake-pc
 
 .    if ${OPSYS} == "SunOS"
@@ -79,6 +80,11 @@ BUILDLINK_PASSTHRU_DIRS+=	/lib
 LIBUUID_LDADD=			-L/lib
 .    endif
 
+.    if ${OPSYS} == "Darwin"
+BUILDLINK_TRANSFORM+=		rm:-luuid
+.    endif
+
+.PHONY: libuuid-fake-pc
 libuuid-fake-pc:
 	${RUN}						\
 	${MKDIR} ${BUILDLINK_DIR}/lib/pkgconfig;	\
@@ -91,7 +97,7 @@ libuuid-fake-pc:
 			${ECHO} "Description: Universally unique id library"; \
 			${ECHO} "Version: ${BUILTIN_VERSION.libuuid}";	\
 			${ECHO} "Libs: -L/usr/lib -luuid ${LIBUUID_LDADD}"; \
-			${ECHO} "Cflags: -I/usr/include";		\
+			${ECHO} "Cflags: -I/usr/include -I/usr/include/uuid"; \
 		} >$${dst} ;\
 	fi
 .  endif

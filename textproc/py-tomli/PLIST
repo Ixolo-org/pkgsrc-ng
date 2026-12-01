@@ -1,0 +1,18 @@
+@comment $NetBSD: PLIST,v 1.5 2025/02/23 22:43:09 wiz Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/tomli/__init__.py
+${PYSITELIB}/tomli/__init__.pyc
+${PYSITELIB}/tomli/__init__.pyo
+${PYSITELIB}/tomli/_parser.py
+${PYSITELIB}/tomli/_parser.pyc
+${PYSITELIB}/tomli/_parser.pyo
+${PYSITELIB}/tomli/_re.py
+${PYSITELIB}/tomli/_re.pyc
+${PYSITELIB}/tomli/_re.pyo
+${PYSITELIB}/tomli/_types.py
+${PYSITELIB}/tomli/_types.pyc
+${PYSITELIB}/tomli/_types.pyo
+${PYSITELIB}/tomli/py.typed

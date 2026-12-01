@@ -1,15 +1,15 @@
-# $NetBSD: Makefile,v 1.18 2016/09/19 13:40:33 wiedi Exp $
+# $NetBSD: Makefile,v 1.27 2023/10/24 22:11:04 wiz Exp $
 #
 
 DISTNAME=	boxbackup-0.11.1
 PKGNAME=	boxbackup-server-0.11.1
-PKGREVISION=	8
+PKGREVISION=	15
 CATEGORIES=	sysutils
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=boxbackup/}
 EXTRACT_SUFX=	.tgz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.boxbackup.org/
+HOMEPAGE=	https://www.boxbackup.org/
 COMMENT=	Backup tool
 
 PATCHDIR=	${.CURDIR}/../../sysutils/boxbackup-client/patches
@@ -30,7 +30,7 @@ INSTALLATION_DIRS+=	bin
 
 # for backtrace
 .if ${OPSYS} == "NetBSD" && exists(/usr/include/execinfo.h)
-LIBS+=  -lexecinfo
+LIBS+=	-lexecinfo
 .endif
 
 do-install:

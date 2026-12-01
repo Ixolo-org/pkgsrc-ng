@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.25 2026/04/30 10:20:06 adam Exp $
+
+BLAKE2s (pathspec-1.1.1.tar.gz) = e9efcb8c0629891fcadd15a110572013e9e9cfb085b3b2eb1e234607376d8130
+SHA512 (pathspec-1.1.1.tar.gz) = e115d3828085b3fc268a14e3362f067ae38ce8317340b6e32841f05d0480cc41970dfe4ac90b05a524fa408220f40911e430ac0a468c469bd366e8a0e39e7bb6
+Size (pathspec-1.1.1.tar.gz) = 135180 bytes

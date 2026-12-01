@@ -1,7 +1,7 @@
-# $NetBSD: Makefile,v 1.29 2015/04/25 14:24:45 tnn Exp $
+# $NetBSD: Makefile,v 1.61 2026/09/02 19:04:06 wiz Exp $
 
-DISTNAME=	abcm2ps-7.8.12
-PKGREVISION=	1
+DISTNAME=	abcm2ps-8.13.12
+PKGREVISION=	16
 CATEGORIES=	print
 MASTER_SITES=	http://moinejf.free.fr/
 
@@ -11,12 +11,10 @@ COMMENT=	Converts ABC to music sheet in PostScript format
 LICENSE=	gnu-gpl-v2
 
 GNU_CONFIGURE=	yes
-BUILD_TARGET=	${PKGBASE}
+USE_TOOLS+=	gmake pkg-config
+BUILD_TARGET=	abcm2ps
 
-USE_TOOLS+=	gmake
-
-CONFIGURE_ARGS+=	--prefix=${DESTDIR}${PREFIX} \
-			--docdir=${DESTDIR}${PREFIX}/share/doc/${PKGBASE}
+CONFIGURE_ARGS+=	--docdir=${PREFIX}/share/doc
 
 .include "../../devel/pango/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

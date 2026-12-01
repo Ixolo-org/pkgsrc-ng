@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.11 2016/06/08 19:22:43 wiz Exp $
+# $NetBSD: Makefile,v 1.22 2026/07/16 19:02:06 wiz Exp $
 
 DISTNAME=	Config-Auto-0.44
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	2
+PKGREVISION=	12
 CATEGORIES=	devel perl5
 #MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/B/BI/BINGOS/}
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Config/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Config-Auto/
+HOMEPAGE=	https://metacpan.org/release/Config-Auto
 COMMENT=	Perl 5 module providing a magical config file parser
 LICENSE=	${PERL5_LICENSE}
 

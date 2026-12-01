@@ -1,10 +1,10 @@
-# $NetBSD: Makefile,v 1.28 2016/07/09 06:38:15 wiz Exp $
+# $NetBSD: Makefile,v 1.32 2023/12/30 17:52:24 zafer Exp $
 #
 
 DISTNAME=		freebsd_lib-2.2.7
-PKGREVISION=		6
+PKGREVISION=		9
 CATEGORIES=		emulators
-MASTER_SITES=		http://www.flame.org/NetBSD/
+MASTER_SITES=		#
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
 COMMENT=		Libraries necessary for FreeBSD compatibility, including XFree86

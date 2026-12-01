@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2026/08/14 11:56:50 adam Exp $
+
+BLAKE2s (xarray_einstats-0.11.0.tar.gz) = b805b9e9228ab1517238b9c73b9c25635e3254626ee223ee097189b6c8920d3a
+SHA512 (xarray_einstats-0.11.0.tar.gz) = 0f3baf03e889a72ee0801f934caf73160d5eea08305225bd2c2db18ae42d47bd9dfb206b49bd71efb9a496ab76ecc53b9203b9f7610c8bf5e7b2571f3b482b24
+Size (xarray_einstats-0.11.0.tar.gz) = 34290 bytes

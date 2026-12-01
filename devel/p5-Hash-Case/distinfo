@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2015/11/03 03:28:19 agc Exp $
+$NetBSD: distinfo,v 1.9 2021/10/26 10:16:43 nia Exp $
 
-SHA1 (Hash-Case-1.02.tar.gz) = 46ce5c89fde58a3544f446b5398b09c144beafe8
-RMD160 (Hash-Case-1.02.tar.gz) = cacf1fca385f6430fa007ac5bd4ab621f1e2a59c
-SHA512 (Hash-Case-1.02.tar.gz) = aeadf351a372e43da15c1835aef0259e603afaf57a0304644d2e0bc43d5400781831f7e5853366f9666d8dd616926edcd5fa99170b867af95e8d30a9d90f63bd
-Size (Hash-Case-1.02.tar.gz) = 6495 bytes
+BLAKE2s (Hash-Case-1.05.tar.gz) = 50ab14d73472260250594bdc04ca2805e5eff1fda1dcacd001237155043c8de0
+SHA512 (Hash-Case-1.05.tar.gz) = 4e12461e68845f058fffb6cbf1bdc5a63300fcf6af04af87db24083b0fee86feeb111198aa84cf293b16af8d4d37d3e8aa5d2fed5bdc93d218094d49c1622d50
+Size (Hash-Case-1.05.tar.gz) = 8061 bytes

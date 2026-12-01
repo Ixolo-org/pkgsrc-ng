@@ -1,0 +1,6 @@
+$NetBSD: distinfo,v 1.11 2024/08/10 12:58:39 nia Exp $
+
+BLAKE2s (stone-soup-0.31.0.tar.gz) = f3436963802b4d20b2967530ccce6bff5c03df5b3d941d8663fd95af0b5a99af
+SHA512 (stone-soup-0.31.0.tar.gz) = ad354d57a39d07ad8a1a89a7fd20b33a4cd88fcbf1f2276cdefe8890c223272b7a34969a373f6b1f39cff72499c1e2773592ce368e887307908acd59ca00ca4b
+Size (stone-soup-0.31.0.tar.gz) = 22432560 bytes
+SHA1 (patch-source_util_gen__ver.pl) = 9f97d5ef511ef5c59d87977025c2280f4ccf1838

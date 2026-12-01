@@ -1,26 +1,33 @@
-# $NetBSD: Makefile,v 1.3 2016/08/03 10:22:19 adam Exp $
+# $NetBSD: Makefile,v 1.59 2026/09/02 19:04:42 wiz Exp $
 
-DISTNAME=	gspell-1.0.2
+DISTNAME=	gspell-1.14.4
 PKGREVISION=	1
 CATEGORIES=	textproc gnome
 MASTER_SITES=	${MASTER_SITE_GNOME:=sources/gspell/${PKGVERSION_NOREV:R}/}
 EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	prlw1@cam.ac.uk
-HOMEPAGE=	http://wiki.gnome.org/Projects/gspell
+HOMEPAGE=	https://wiki.gnome.org/Projects/gspell
 COMMENT=	Spell checking API for GTK+ applications
 LICENSE=	gnu-lgpl-v2.1
 
-GNU_CONFIGURE=		yes
-USE_LIBTOOL=		yes
-USE_TOOLS+=		gmake pkg-config
-USE_PKGLOCALEDIR=	yes
+TOOL_DEPENDS+=		glib2-introspection-[0-9]*:../../devel/glib2-introspection
 
-PKGCONFIG_OVERRIDE+=	gspell.pc.in
+USE_LANGUAGES=		c
+USE_PKGLOCALEDIR=	yes
+USE_TOOLS+=		msgfmt pkg-config
+
+MESON_ARGS+=	-Dgtk_doc=false
+MESON_ARGS+=	-Dinstall_tests=false # fail on Darwin
+
+PKGCONFIG_OVERRIDE+=		output/meson-private/gspell-1.pc
+PKGCONFIG_OVERRIDE_STAGE=	post-configure
 
 .include "../../devel/glib2/buildlink3.mk"
-.include "../../textproc/enchant/buildlink3.mk"
-.include "../../textproc/iso-codes/buildlink3.mk"
+.include "../../devel/gobject-introspection/buildlink3.mk"
+.include "../../devel/meson/build.mk"
+.include "../../lang/vala/buildlink3.mk"
+.include "../../textproc/enchant2/buildlink3.mk"
+.include "../../textproc/icu/buildlink3.mk"
 .include "../../x11/gtk3/buildlink3.mk"
-
 .include "../../mk/bsd.pkg.mk"

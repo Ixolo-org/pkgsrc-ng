@@ -1,39 +1,46 @@
-# $NetBSD: Makefile,v 1.13 2016/08/19 07:57:26 wiz Exp $
+# $NetBSD: Makefile,v 1.71 2026/08/03 09:57:15 adam Exp $
 
-DISTNAME=	pandas-0.18.1
+DISTNAME=	pandas-3.0.5
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
-PKGREVISION=	1
 CATEGORIES=	math graphics python
 MASTER_SITES=	${MASTER_SITE_PYPI:=p/pandas/}
 
 MAINTAINER=	bad@NetBSD.org
-HOMEPAGE=	http://pandas.pydata.org/
+HOMEPAGE=	https://pandas.pydata.org/
 COMMENT=	Python Data Analysis Library
 LICENSE=	modified-bsd
 
-DEPENDS+=	${PYPKGPREFIX}-numexpr-[0-9]*:../../math/py-numexpr
-DEPENDS+=	${PYPKGPREFIX}-pytz>=1.5:../../time/py-pytz
-DEPENDS+=	${PYPKGPREFIX}-scipy>=0.7:../../math/py-scipy
-DEPENDS+=	${PYPKGPREFIX}-pytables>=2.2:../../math/py-pytables
-DEPENDS+=	${PYPKGPREFIX}-sqlite3-[0-9]*:../../databases/py-sqlite3
-BUILDLINK_API_DEPENDS.pynumpy+= ${PYPKGPREFIX}-numpy>=1.7.0
-# TEST_DEPENDS
-BUILD_DEPENDS+=	${PYPKGPREFIX}-nose-[0-9]*:../../devel/py-nose
-# 20 test failures as of 0.18.1, see
-# https://github.com/pydata/pandas/issues/12337
-# https://github.com/pydata/pandas/issues/14043
+TOOL_DEPENDS+=	${PYPKGPREFIX}-cython>=3.1.0:../../devel/py-cython
+# Package directly expresses a meson minimum; we need higher to pick up our
+# multi-version build fixes.
+TOOL_DEPENDS+=	meson>=1.2.2nb1:../../devel/meson
+TOOL_DEPENDS+=	${PYPKGPREFIX}-meson_python>=0.17.1:../../devel/py-meson_python
+TOOL_DEPENDS+=	${PYPKGPREFIX}-versioneer-[0-9]*:../../devel/py-versioneer
+DEPENDS+=	${PYPKGPREFIX}-dateutil>=2.8.2:../../time/py-dateutil
+DEPENDS+=	${PYPKGPREFIX}-tzdata>=2022.1:../../time/py-tzdata
+# timezone
+DEPENDS+=	${PYPKGPREFIX}-pytz>=2020.1:../../time/py-pytz
+TEST_DEPENDS+=	${PYPKGPREFIX}-hypothesis>=6.116.0:../../devel/py-hypothesis
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-xdist>=3.6.1:../../devel/py-test-xdist
 
-PYTHON_VERSIONED_DEPENDENCIES=	dateutil
+USE_CXX_FEATURES=	c++11
+USE_LANGUAGES=		c c++
+USE_TOOLS+=		pkg-config
 
-PLIST_SUBST+=	PYPKGPREFIX=${PYPKGPREFIX}
-USE_LANGUAGES=	c c++
+# __has_builtin
+GCC_REQD+=		10
 
-# XXX Avoid picking up other compilers when installed
-.include "../../mk/compiler.mk"
+REPLACE_PYTHON+=	generate_version.py
 
-# XXX want py-bottleneck
-.include "../../lang/python/egg.mk"
-.include "../../lang/python/versioned_dependencies.mk"
+PYTHON_VERSIONS_INCOMPATIBLE=	310 311
+
+# This would otherwise be installed, causing PLIST mismatch
+post-patch:
+	cd ${WRKSRC} && ${RM} -f pandas/_libs/window/aggregations.pyx.orig
+
+.include "../../lang/python/application.mk"
+.include "../../lang/python/batteries-included.mk"
+.include "../../lang/python/wheel.mk"
+BUILDLINK_API_DEPENDS.py-numpy+= ${PYPKGPREFIX}-numpy>=2.3.3
 .include "../../math/py-numpy/buildlink3.mk"
-.include "../../graphics/py-matplotlib/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

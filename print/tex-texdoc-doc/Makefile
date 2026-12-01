@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.3 2015/04/25 04:52:49 markd Exp $
+# $NetBSD: Makefile,v 1.17 2025/05/10 23:42:32 markd Exp $
 
 DISTNAME=	texdoc.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-2014
-TEXLIVE_REV=	34180
+PKGNAME=	tex-${DISTNAME:S/./-/}-4.1.1
+TEXLIVE_REV=	73876
 
 MAINTAINER=	minskim@NetBSD.org
+HOMEPAGE=	https://ctan.org/pkg/texdoc
 COMMENT=	Documentation for tex-texdoc
-LICENSE=	gnu-gpl-v3
-
-CONFLICTS+=	texlive-tetex<2011nb1
+LICENSE=	gnu-gpl-v2
 
 .include "../../print/texlive/package.mk"
 .include "../../mk/bsd.pkg.mk"

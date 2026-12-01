@@ -1,23 +1,19 @@
-# $NetBSD: Makefile,v 1.14 2016/03/05 11:28:22 jperkin Exp $
+# $NetBSD: Makefile,v 1.82 2026/09/06 11:02:44 markd Exp $
 
-DISTNAME=	kde-dev-utils-15.12.0
-PKGREVISION=	1
+DISTNAME=	kde-dev-utils-${KAPPSVER}
 CATEGORIES=	devel
+
+HOMEPAGE=	https://kde.org/applications/development/
 COMMENT=	Small utilities for developers using KDE/Qt libs/frameworks
-MASTER_SITES=	${MASTER_SITE_KDE:=applications/15.12.0/src/}
+LICENSE=	gnu-gpl-v2 AND gnu-fdl-v1.2
 
-.include "../../meta-pkgs/kde4/Makefile.kde4"
+.include "../../meta-pkgs/kde/applications.mk"
 
-CMAKE_ARGS+=	-DBUILD_kmtrace:BOOL=OFF
+USE_TOOLS+=	msgmerge
 
-# disable for the moment till sort out -ldl
-CMAKE_ARGS+=	-DBUILD_kstartperf:BOOL=OFF
-
-BUILDLINK_DEPMETHOD.qt4-tools=	full
-.include "../../meta-pkgs/kde4/kde4.mk"
-
+.include "../../devel/kf6-kparts/buildlink3.mk"
+.include "../../devel/qt6-qttools/buildlink3.mk"
 .include "../../graphics/hicolor-icon-theme/buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
-.include "../../x11/kdelibs4/buildlink3.mk"
-
+.include "../../x11/qt6-qtbase/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

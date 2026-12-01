@@ -1,16 +1,16 @@
-# $NetBSD: Makefile,v 1.7 2012/10/06 11:54:38 asau Exp $
+# $NetBSD: Makefile,v 1.10 2025/05/16 22:58:54 zafer Exp $
 #
 
 DISTNAME=	fortunes-h2g2-0.1
 CATEGORIES=	games
-MASTER_SITES=	http://www.netmeister.org/apps/
+MASTER_SITES=	https://www.netmeister.org/apps/
 EXTRACT_SUFX=	.gz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.netmeister.org/misc.html
+HOMEPAGE=	https://www.netmeister.org/misc.html
 COMMENT=	Fortunes from Douglas Adams' "Hitchhiker's Guide to the Galaxy"
 
-BUILD_DEPENDS+=	fortune-strfile-[0-9]*:../../games/fortune-strfile
+TOOL_DEPENDS+=	fortune-strfile-[0-9]*:../../games/fortune-strfile
 
 STRFILE=	${LOCALBASE}/bin/strfile
 WRKSRC=		${WRKDIR}

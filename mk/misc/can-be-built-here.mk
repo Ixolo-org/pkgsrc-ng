@@ -1,4 +1,4 @@
-# $NetBSD: can-be-built-here.mk,v 1.8 2015/01/01 06:06:06 dholland Exp $
+# $NetBSD: can-be-built-here.mk,v 1.11 2025/10/12 17:01:28 rillig Exp $
 #
 # This file checks whether a package can be built in the current pkgsrc
 # environment. It checks the following variables:
@@ -7,7 +7,7 @@
 # * NOT_FOR_PLATFORM, ONLY_FOR_PLATFORM
 # * BROKEN_ON_PLATFORM, BROKEN_EXCEPT_ON_PLATFORM
 # * NOT_FOR_BULK_PLATFORM
-# * NOT_FOR_UNPRIVILEGED, ONLY_FOR_UNPRIVILEGED
+# * NOT_FOR_UNPRIVILEGED
 # * PKG_FAIL_REASON, PKG_SKIP_REASON
 #
 # It also depends on the following internal variables:
@@ -20,6 +20,7 @@
 #	XXX: It's weird to have three negations in such a short variable
 #	name.
 #
+# Keywords: compiler broken only platform
 
 _CBBH_CHECKS=		# none, but see below.
 
@@ -126,20 +127,9 @@ _CBBH.nunpriv=		no
 .  endif
 .endif
 
-# Check ONLY_FOR_UNPRIVILEGED
-_CBBH_CHECKS+=		ounpriv
-_CBBH_MSGS.ounpriv=	"This package is not available in unprivileged mode."
-
-_CBBH.ounpriv=		yes
-.if defined(ONLY_FOR_UNPRIVILEGED) && !empty(ONLY_FOR_UNPRIVILEGED:M[Yy][Ee][Ss])
-.  if empty(UNPRIVILEGED:M[Yy][Ee][Ss])
-_CBBH.ounpriv=		no
-.  endif
-.endif
-
 # Check PKG_FAIL_REASON
 _CBBH_CHECKS+=		fail
-_CBBH_MSGS.fail=	"This package has set PKG_FAIL_REASON:" ${PKG_FAIL_REASON}
+_CBBH_MSGS.fail=	"[can-be-built-here.mk] This package has PKG_FAIL_REASON set:" ${PKG_FAIL_REASON}
 
 _CBBH.fail=		yes
 .if defined(PKG_FAIL_REASON) && !empty(PKG_FAIL_REASON)
@@ -148,7 +138,7 @@ _CBBH.fail=		no
 
 # Check PKG_SKIP_REASON
 _CBBH_CHECKS+=		skip
-_CBBH_MSGS.skip=	"This package has set PKG_SKIP_REASON:" ${PKG_SKIP_REASON}
+_CBBH_MSGS.skip=	"[can-be-built-here.mk] This package has PKG_SKIP_REASON set:" ${PKG_SKIP_REASON}
 
 _CBBH.skip=		yes
 .if defined(PKG_SKIP_REASON) && !empty(PKG_SKIP_REASON)

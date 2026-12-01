@@ -1,15 +1,17 @@
-# $NetBSD: Makefile,v 1.85 2016/09/15 17:02:24 wiz Exp $
+# $NetBSD: Makefile,v 1.134 2026/09/02 19:00:59 wiz Exp $
 
-DISTNAME=		snd-16.8
+DISTNAME=		snd-20.4
+PKGREVISION=		32
 CATEGORIES=		audio
-MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=snd/}
+MASTER_SITES=		https://ccrma.stanford.edu/software/snd/
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://ccrma.stanford.edu/software/snd/
-COMMENT=		X based sound editor
+HOMEPAGE=		https://ccrma.stanford.edu/software/snd/
+COMMENT=		Sound editor modelled loosely after Emacs
 LICENSE=		esdl-license
 
 DEPENDS+=		flac-[0-9]*:../../audio/flac
+DEPENDS+=		mpg123-[0-9]*:../../audio/mpg123
 DEPENDS+=		speex-[0-9]*:../../audio/speex
 DEPENDS+=		vorbis-tools-[0-9]*:../../audio/vorbis-tools
 
@@ -20,11 +22,22 @@ USE_TOOLS+=		gmake msgfmt pkg-config
 BUILD_TARGET=		snd
 MAKE_FILE=		makefile
 
-.include "options.mk"
+.include "../../mk/oss.buildlink3.mk"
+.include "../../mk/bsd.prefs.mk"
 
+# On NetBSD we use sunaudio, and on Linux we use ALSA.
+.if ${OSS_TYPE} != "none" && \
+    ${OPSYS} != "NetBSD" && ${OPSYS} != "Linux"
+CONFIGURE_ARGS+=	--with-oss
+LDFLAGS+=		${LIBOSSAUDIO}
+.else
+CONFIGURE_ARGS+=	--without-oss
+.endif
+
+.include "options.mk"
 .include "../../converters/libiconv/buildlink3.mk"
 .include "../../devel/gettext-lib/buildlink3.mk"
+.include "../../math/fftw/buildlink3.mk"
 .include "../../math/gsl/buildlink3.mk"
 .include "../../mk/dlopen.buildlink3.mk"
-.include "../../mk/oss.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

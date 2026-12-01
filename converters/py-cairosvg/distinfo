@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2015/11/03 01:43:53 agc Exp $
+$NetBSD: distinfo,v 1.24 2026/09/07 16:36:11 adam Exp $
 
-SHA1 (CairoSVG-1.0.15.tar.gz) = dbf5401ebcd411dbc2a706890edb1460770f67b5
-RMD160 (CairoSVG-1.0.15.tar.gz) = f7f16c1886fbfb95d2e7fb8f5ce52733f1049f2d
-SHA512 (CairoSVG-1.0.15.tar.gz) = 15722d83c14ff15ab967d2e4552a0a310c920748be2a44b59893967426ea3e898a8fc85a885ed3e34e29a45b68f1ec3c3af0995dfaaf06a7939b6b5138576cd5
-Size (CairoSVG-1.0.15.tar.gz) = 30115 bytes
+BLAKE2s (cairosvg-2.9.1.tar.gz) = 08e4a3285d21a28c960780457e546503c3086f7834f3849249f4cb37a75ef755
+SHA512 (cairosvg-2.9.1.tar.gz) = 0cc0e21fa0de9636960c0895219e8fbdcf1e62f75cb11a8e33cf79fba940a5c60c015a224aff30abf20d03b26708234a8f2bb7106fa86da3329d060b99bb9898
+Size (cairosvg-2.9.1.tar.gz) = 41256 bytes

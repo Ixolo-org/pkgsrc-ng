@@ -1,12 +1,13 @@
-# $NetBSD: Makefile,v 1.11 2016/09/15 12:55:51 mef Exp $
+# $NetBSD: Makefile,v 1.23 2026/07/16 19:02:07 wiz Exp $
 
-DISTNAME=	Config-Grammar-1.12
+DISTNAME=	Config-Grammar-1.13
 PKGNAME=	p5-${DISTNAME}
+PKGREVISION=	8
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Config/}
 
 MAINTAINER=	bouyer@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Config-Grammar/
+HOMEPAGE=	https://metacpan.org/release/Config-Grammar
 COMMENT=	Grammar-based, user-friendly config parser
 LICENSE=	${PERL5_LICENSE}
 

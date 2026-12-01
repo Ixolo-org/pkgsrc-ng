@@ -1,4 +1,4 @@
-# $NetBSD: options.mk,v 1.14 2015/11/25 12:54:07 jperkin Exp $
+# $NetBSD: options.mk,v 1.19 2026/05/01 14:45:28 wiz Exp $
 
 PKG_OPTIONS_VAR=	PKG_OPTIONS.w3m
 PKG_SUPPORTED_OPTIONS=	inet6 migemo w3m-lynx-key
@@ -6,12 +6,11 @@ PKG_SUGGESTED_OPTIONS=	inet6
 
 .if ${_W3M_USE_IMAGE} == "YES"
 PKG_OPTIONS_REQUIRED_GROUPS+=	imagelib
-PKG_SUGGESTED_OPTIONS+=		w3m-image-gdk-pixbuf
+PKG_SUGGESTED_OPTIONS+=		w3m-image-imlib2
 .else
 PKG_OPTIONS_OPTIONAL_GROUPS+=	imagelib
 .endif
-PKG_OPTIONS_GROUP.imagelib=	w3m-image-gdk-pixbuf w3m-image-imlib	\
-				w3m-image-imlib2 w3m-image-gtk2
+PKG_OPTIONS_GROUP.imagelib=	w3m-image-imlib	w3m-image-imlib2 w3m-image-gtk2
 
 .include "../../mk/bsd.options.mk"
 
@@ -24,7 +23,7 @@ CONFIGURE_ARGS+=	--disable-ipv6
 .if !empty(PKG_OPTIONS:Mmigemo)
 .include "../../lang/ruby/rubyversion.mk"
 DEPENDS+=	${RUBY_PKGPREFIX}-migemo-[0-9]*:../../textproc/migemo
-CONFIGURE_ARGS+=	--with-migemo="${LOCALBASE}/bin/migemo -t egrep ${LOCALBASE}/share/migemo/migemo-dict"
+CONFIGURE_ARGS+=	--with-migemo="${PREFIX}/bin/migemo -t egrep ${PREFIX}/share/migemo/migemo-dict"
 .else
 CONFIGURE_ARGS+=	--without-migemo
 .endif
@@ -36,7 +35,7 @@ CONFIGURE_ARGS+=	--enable-keymap=w3m
 .endif
 
 PLIST_VARS+=		image
-.if !empty(PKG_OPTIONS:Mw3m-image-*)
+.if ${PKG_OPTIONS:Mw3m-image-*}
 .  for _imagelib in ${PKG_OPTIONS_GROUP.imagelib}
 .    if !empty(PKG_OPTIONS:M${_imagelib})
 _W3M_IMAGELIB=		${_imagelib:C|^w3m-image-||}

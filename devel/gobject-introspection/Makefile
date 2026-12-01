@@ -1,59 +1,53 @@
-# $NetBSD: Makefile,v 1.48 2016/04/08 19:49:26 adam Exp $
+# $NetBSD: Makefile,v 1.103 2026/09/02 19:01:26 wiz Exp $
 
-DISTNAME=	gobject-introspection-1.48.0
+DISTNAME=	gobject-introspection-1.86.0
+PKGREVISION=	4
 CATEGORIES=	devel gnome
 MASTER_SITES=	${MASTER_SITE_GNOME:=sources/gobject-introspection/${PKGVERSION_NOREV:R}/}
 EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://wiki.gnome.org/Projects/GObjectIntrospection
+HOMEPAGE=	https://gi.readthedocs.io/en/latest/
 COMMENT=	GObject Introspection
 LICENSE=	gnu-gpl-v2 AND gnu-lgpl-v2
 
-DEPENDS+=	${PYPKGPREFIX}-cElementTree-[0-9]*:../../textproc/py-cElementTree
-DEPENDS+=	${PYPKGPREFIX}-expat-[0-9]*:../../textproc/py-expat
+.include "../../lang/python/pyversion.mk"
 
-USE_LIBTOOL=	yes
-USE_TOOLS+=	pkg-config flex bison gmake
-GMAKE_REQD=	3.81
-GNU_CONFIGURE=	yes
-CONFIGURE_ARGS+=	--disable-doctool
-CONFIGURE_ARGS+=	--disable-tests
-
-PKGCONFIG_OVERRIDE+=	gobject-introspection-1.0.pc.in
-PKGCONFIG_OVERRIDE+=	gobject-introspection-no-export-1.0.pc.in
-
-SUBST_CLASSES+=		timet
-SUBST_STAGE.timet=	pre-configure
-SUBST_FILES.timet=	giscanner/ast.py
-SUBST_FILES.timet+=	tests/scanner/Regress-1.0-expected.gir
-.include "../../mk/bsd.prefs.mk"
-.if !empty(MACHINE_PLATFORM:MNetBSD-5.99*) || !empty(MACHINE_PLATFORM:MNetBSD-[6-9]*) || !empty(MACHINE_PLATFORM:MMirBSD)
-SUBST_SED.timet=	-e 's,@TIMET_TYPENAME@,TYPE_INT64,g'
-SUBST_SED.timet+=	-e 's,@TIMET_CTYPE@,gint64,g'
-.else
-SUBST_SED.timet=	-e 's,@TIMET_TYPENAME@,TYPE_LONG,g'
-SUBST_SED.timet+=	-e 's,@TIMET_CTYPE@,glong,g'
+.if ${PYTHON_VERSION} > 311
+# https://gitlab.gnome.org/GNOME/gobject-introspection/-/issues/395
+DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
 .endif
 
-#REPLACE_PYTHON+=	tools/g-ir-tool-template.in
-SUBST_CLASSES+=		pyenv
-SUBST_STAGE.pyenv+=	pre-configure
-SUBST_FILES.pyenv+=	tools/g-ir-tool-template.in
-SUBST_SED.pyenv+=	-e 's,/usr/bin/env ,,'
+USE_TOOLS+=	pkg-config flex bison
 
-# not executable
-CHECK_INTERPRETER_SKIP+= lib/gobject-introspection/giscanner/*.py
+MESON_ARGS+=	-Dpython=${PYTHONBIN}
+MESON_ARGS+=	-Ddoctool=disabled
 
-# needed for tests only
-#.include "../../graphics/cairo/buildlink3.mk"
-#.include "../../graphics/cairo-gobject/buildlink3.mk"
-#TEST_TARGET=	check
+PKGCONFIG_OVERRIDE+=	output/meson-private/gobject-introspection-1.0.pc
+PKGCONFIG_OVERRIDE+=	output/meson-private/gobject-introspection-no-export-1.0.pc
 
-BUILDLINK_API_DEPENDS.glib2+= glib2>=2.44.0
+PKGCONFIG_OVERRIDE_STAGE=	post-build
+
+SUBST_CLASSES+=		libdirs
+SUBST_STAGE.libdirs=	pre-configure
+SUBST_FILES.libdirs=	giscanner/ccompiler.py
+SUBST_FILES.libdirs+=	girepository/gitypelib.c
+SUBST_VARS.libdirs=	_OPSYS_LIB_DIRS
+SUBST_VARS.libdirs+=	PREFIX
+
+MAKE_ENV+=	LD_LIBRARY_PATH=${WRKSRC}/output/girepository
+# For Darwin
+MAKE_ENV+=	DYLD_LIBRARY_PATH=${WRKSRC}/output/girepository
+
+# Disable cache to keep fake homedir clean
+MAKE_ENV+=	GI_SCANNER_DISABLE_CACHE=yes
+
+BUILDLINK_API_DEPENDS.glib2+= glib2>=2.82
 .include "../../devel/glib2/buildlink3.mk"
 BUILDLINK_API_DEPENDS.libffi+= libffi>=3.0.0
 .include "../../devel/libffi/buildlink3.mk"
+.include "../../devel/meson/build.mk"
+.include "../../lang/python/batteries-included.mk"
 .include "../../lang/python/application.mk"
 .include "../../lang/python/extension.mk"
 .include "../../mk/bsd.pkg.mk"

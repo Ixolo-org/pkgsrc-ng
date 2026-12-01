@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.6 2015/11/03 03:27:57 agc Exp $
+$NetBSD: distinfo,v 1.10 2021/10/26 10:16:04 nia Exp $
 
-SHA1 (B-Hooks-OP-Check-0.19.tar.gz) = 2182276058e24a19db3b4a80ecf08e5c42056ceb
-RMD160 (B-Hooks-OP-Check-0.19.tar.gz) = 3de87aeded34d5bba66a2f651c62a9669802e1d7
-SHA512 (B-Hooks-OP-Check-0.19.tar.gz) = 3356c875698cdfbada191ba2dcbbf472a743650b68220b499e30198f2bc39e82df72fc6727e2acbf6c4a8d25706c7cf74c7ffd0ffa52dbba3e874195bba63d0c
-Size (B-Hooks-OP-Check-0.19.tar.gz) = 64368 bytes
+BLAKE2s (B-Hooks-OP-Check-0.22.tar.gz) = 6074ebb4c731b72bff67eee362984d1f1d81e20c0e2ea1aa80a30aafca225578
+SHA512 (B-Hooks-OP-Check-0.22.tar.gz) = e68b08a34244afc73d7d3b2b0acdf8fe791b0b1f087b6b0496da0a1e655a9e51552ec8fb0f743c8626a0414fb469a2133d113ff5b4ba9f96217cc87bef877542
+Size (B-Hooks-OP-Check-0.22.tar.gz) = 76535 bytes

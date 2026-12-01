@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.1 2016/07/17 21:59:33 wiz Exp $
+# $NetBSD: Makefile,v 1.5 2026/02/17 11:10:16 markd Exp $
 
 DISTNAME=	context-typescripts.doc
-PKGNAME=	tex-${DISTNAME:S/./-/}-2015
-TEXLIVE_REV=	25411
+PKGNAME=	tex-${DISTNAME:S/./-/}-2021
+TEXLIVE_REV=	60422
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/context-typescripts
+HOMEPAGE=	https://ctan.org/pkg/context-typescripts
 COMMENT=	Documentation for tex-context-typescripts
-LICENSE=	gnu-gpl-v2
+LICENSE=	gnu-gpl-v3
 
 .include "../../print/texlive/package.mk"
 .include "../../mk/bsd.pkg.mk"

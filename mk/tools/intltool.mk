@@ -1,4 +1,4 @@
-# $NetBSD: intltool.mk,v 1.8 2015/11/25 13:05:47 jperkin Exp $
+# $NetBSD: intltool.mk,v 1.12 2023/06/27 10:27:21 riastradh Exp $
 #
 # Copyright (c) 2006 The NetBSD Foundation, Inc.
 # All rights reserved.
@@ -14,13 +14,6 @@
 # 2. Redistributions in binary form must reproduce the above copyright
 #    notice, this list of conditions and the following disclaimer in the
 #    documentation and/or other materials provided with the distribution.
-# 3. All advertising materials mentioning features or use of this software
-#    must display the following acknowledgement:
-#        This product includes software developed by the NetBSD
-#        Foundation, Inc. and its contributors.
-# 4. Neither the name of The NetBSD Foundation nor the names of its
-#    contributors may be used to endorse or promote products derived
-#    from this software without specific prior written permission.
 #
 # THIS SOFTWARE IS PROVIDED BY THE NETBSD FOUNDATION, INC. AND CONTRIBUTORS
 # ``AS IS'' AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED
@@ -41,7 +34,7 @@ _TOOLS.intltool=	intltoolize					\
 			intltool-prepare intltool-update
 
 .if !defined(TOOLS_IGNORE.intltool) && !empty(USE_TOOLS:C/:.*//:Mintltool)
-.  if !empty(PKGPATH:Mtextproc/intltool)
+.  if ${PKGPATH} == textproc/intltool
 MAKEFLAGS+=		TOOLS_IGNORE.intltool
 .  else
 USE_TOOLS+=		perl
@@ -56,10 +49,10 @@ TOOL_DEPENDS+=		${TOOLS_DEPENDS.intltool}
 .    for _t_ in ${_TOOLS.intltool}
 TOOLS_DEPENDS.${_t_}=	${TOOLS_DEPENDS.intltool}
 TOOLS_CREATE+=		${_t_}
-TOOLS_PATH.${_t_}=	${LOCALBASE}/bin/${_t_}
+TOOLS_PATH.${_t_}=	${TOOLBASE}/bin/${_t_}
 .    endfor
 .  endif
-.else
+.elif defined(GNU_CONFIGURE)
 .  for _t_ in ${_TOOLS.intltool}
 TOOLS_BROKEN+=		${_t_}
 TOOLS_PATH.${_t_}=	${TOOLS_CMD.${_t_}}

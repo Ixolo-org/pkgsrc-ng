@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2023/02/27 13:56:17 adam Exp $
+
+BLAKE2s (mulpyplexer-0.09.tar.gz) = 216fd55f8e908ca2ba377ba87be20af0e845f4d197cc3cdfe5a221ab832d75c1
+SHA512 (mulpyplexer-0.09.tar.gz) = 2621d02072c4233b4a48e2fad3ae7ad212e91015cd1fd3e82d016ca20ea8c339e1eaa4fa32f3f76ae9337ee07170029c23d0ffe86ecee18aa41dc58ed1ebdb28
+Size (mulpyplexer-0.09.tar.gz) = 2846 bytes

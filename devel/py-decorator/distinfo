@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.7 2016/06/13 12:03:01 wiz Exp $
+$NetBSD: distinfo,v 1.21 2026/05/20 12:54:26 adam Exp $
 
-SHA1 (decorator-4.0.10.tar.gz) = bec8f871ef71a6d98134ff8d5bfe44548a5a6ba0
-RMD160 (decorator-4.0.10.tar.gz) = c9cd249f77a86405406fa52e071b43d6cb13af73
-SHA512 (decorator-4.0.10.tar.gz) = 612c2eafe16536c9b5eda07ea44999d868decbc38beb4207ab3f82325bafd346c431f9c9028f63bbf24573300a81dfb9446a51dee50bb34dc8b478088a541f73
-Size (decorator-4.0.10.tar.gz) = 68560 bytes
+BLAKE2s (decorator-5.3.1.tar.gz) = 745be0061e4dac5c98df0d02c7706dcf72efe15560cfa5f7b289da3b11ef696d
+SHA512 (decorator-5.3.1.tar.gz) = 55fe7d85849916cecb3f55b582ca325764af654769f5ea93ee3f877304dbc776ab7d0eda8f7d5f6d2f36c18717f7237ab10aef3c8a6b65822a648c9dbaea4772
+Size (decorator-5.3.1.tar.gz) = 58084 bytes

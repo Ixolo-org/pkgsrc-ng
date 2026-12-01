@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 01:12:29 agc Exp $
+$NetBSD: distinfo,v 1.11 2025/12/26 12:42:32 adam Exp $
 
-SHA1 (eyeD3-0.7.5.tgz) = bcfd0fe14f5fa40f29ca7e7133138a5112f3c270
-RMD160 (eyeD3-0.7.5.tgz) = 0d2782a6a29aea810d11c877f4ffac6dbf031569
-SHA512 (eyeD3-0.7.5.tgz) = 9f57e05e4db78618e73ec15ca6ac7b983e13c24ae926bfb9194ee4fc1d735f80308dfc5bdac6016f5491bdb06d46b645d7ac54247d581467a8a22129fae85ba5
-Size (eyeD3-0.7.5.tgz) = 221685 bytes
+BLAKE2s (eyed3-0.9.9.tar.gz) = 161127937453c253f79cdb750403355f9b379cf36af61d84950bfce6bcc92399
+SHA512 (eyed3-0.9.9.tar.gz) = 2b36f0b17b79a065ae48894f59fc411e1c39068213ea4a9db97f5236b77499a118c57ae3ee8079ec705edb84a9989fd5d5ff661f6b72ea12803cefae306c198a
+Size (eyed3-0.9.9.tar.gz) = 216352 bytes

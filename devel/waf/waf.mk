@@ -1,4 +1,7 @@
-# $NetBSD: waf.mk,v 1.5 2016/06/18 21:46:07 kamil Exp $
+# $NetBSD: waf.mk,v 1.13 2023/01/17 12:31:07 wiz Exp $
+
+# XXX why does this does not respect the standard pkgsrc variables like
+# CONFIGURE_ENV et al?
 
 WAF_ENV+=	CC=${CC:Q}
 WAF_ENV+=	CFLAGS=${CFLAGS:Q}
@@ -9,7 +12,7 @@ WAF_ENV+=	LINKFLAGS=${LDFLAGS:Q}
 WAF_ENV+=	PATH=${PATH:Q}
 WAF_ENV+=	PREFIX=${PREFIX}
 .if defined(MAKE_JOBS)
-WAF_ENV+=	JOBS=${MAKE_JOBS:Q}
+WAF_ENV+=	JOBS=${MAKE_JOBS}
 .endif
 
 # Kludge to support rst2man on Mac OS X, PR pkg/49921
@@ -19,14 +22,23 @@ WAF_ENV+=	LC_ALL="en_US.UTF-8"
 .endif
 
 WAF_HAS_MANDIR?=	yes
-.if !empty(WAF_HAS_MANDIR:M[yY][eE][sS])
+.if ${WAF_HAS_MANDIR:tl} == yes
 WAF_ARGS+=		--mandir=${PREFIX}/${PKGMANDIR}
 .endif
 
-WAF_REPLACE_EXECUTABLE?=        yes
+WAF_HAS_LIBDIR?=	yes
+.if ${WAF_HAS_LIBDIR:tl} == yes
+WAF_ARGS+=		--libdir=${PREFIX}/lib
+.endif
+
+WAF_REPLACE_EXECUTABLE?=	no
 .if !empty(WAF_REPLACE_EXECUTABLE:M[yY][eE][sS])
+TOOL_DEPENDS+=	waf-[0-9]*:../../devel/waf
+
 post-extract:
 	cp ${PREFIX}/bin/waf ${WRKSRC}
+.else
+.  include "../../lang/python/tool.mk"
 .endif
 
 do-configure:

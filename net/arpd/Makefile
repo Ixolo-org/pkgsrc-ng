@@ -1,16 +1,13 @@
-# $NetBSD: Makefile,v 1.19 2016/02/25 16:20:50 jperkin Exp $
-#
+# $NetBSD: Makefile,v 1.21 2025/04/21 21:01:39 wiz Exp $
 
 DISTNAME=	arpd
 PKGNAME=	arpd-1.0
 PKGREVISION=	1
 CATEGORIES=	net
-MASTER_SITES=	ftp://subzero.campus.luth.se/pub/arpd/
+#MASTER_SITES=	ftp://subzero.campus.luth.se/pub/arpd/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
 COMMENT=	ARP daemon
-
-NOT_FOR_PLATFORM=	Interix-*-* # does not have bpf(4) device
 
 MAKE_ENV+=	BINDIR=${PREFIX}/sbin
 MAKE_ENV+=	BINOWN=${BINOWN} BINGRP=${BINGRP}

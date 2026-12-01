@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.15 2016/07/27 00:10:12 wen Exp $
-#
+# $NetBSD: Makefile,v 1.27 2026/07/16 19:03:13 wiz Exp $
 
-DISTNAME=	Regexp-Assemble-0.37
+DISTNAME=	Regexp-Assemble-0.38
 PKGNAME=	p5-${DISTNAME}
+PKGREVISION=	9
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Regexp/}
 EXTRACT_SUFX=	.tgz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Regexp-Assemble/
+HOMEPAGE=	https://metacpan.org/release/Regexp-Assemble
 COMMENT=	Perl 5 module to assemble multiple regular expressions
 LICENSE=	${PERL5_LICENSE}
 

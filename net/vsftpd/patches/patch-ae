@@ -1,4 +1,4 @@
-$NetBSD: patch-ae,v 1.5 2010/11/08 17:10:55 abs Exp $
+$NetBSD: patch-ae,v 1.7 2020/02/09 20:56:47 rillig Exp $
 
 Use PKG_SYSCONFDIR instead of hardcoding /etc
 

@@ -1,25 +1,29 @@
-# $NetBSD: Makefile,v 1.27 2015/08/18 07:31:15 wiz Exp $
+# $NetBSD: Makefile,v 1.41 2025/03/14 15:46:03 adam Exp $
 
-DISTNAME=	ncftp-3.2.5-src
+DISTNAME=	ncftp-3.2.8-src
 PKGNAME=	${DISTNAME:S/ncftp/ncftp3/:S/-src//}
-PKGREVISION=	2
 CATEGORIES=	net
-MASTER_SITES=	ftp://ftp.ncftp.com/ncftp/
+MASTER_SITES=	https://www.ncftp.com/public_ftp/ncftp/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.ncftp.com/
+HOMEPAGE=	https://www.ncftp.com/
 COMMENT=	FTP replacement with advanced user interface
 LICENSE=	artistic
 
-INSTALL_MAKE_FLAGS+=	mandir=${PREFIX}/${PKGMANDIR}
-
 WRKSRC=		${WRKDIR}/${DISTNAME:S/-src//}
-GNU_CONFIGURE=	yes
 
-post-patch:
-	${MV} ${WRKSRC}/ncftp/pref.h ${WRKSRC}/ncftp/pref.h.in
-	${SED} -e "s:/etc/ncftp.firewall:${PREFIX}/etc/ncftp.firewall:" \
-		< ${WRKSRC}/ncftp/pref.h.in > ${WRKSRC}/ncftp/pref.h
+USE_TOOLS+=		perl:build
+GNU_CONFIGURE=		yes
+CONFIGURE_ARGS+=	--disable-universal
 
-.include "../../devel/ncurses/buildlink3.mk"
+.include "../../mk/bsd.prefs.mk"
+.if !empty(PKGSRC_COMPILER:M*gcc*)
+CONFIGURE_ARGS+=	--disable-precomp
+.endif
+
+.if !defined(OPSYS_HAS_SENDFILE)
+CPPFLAGS+=		-DNO_SENDFILE=1
+.endif
+
+.include "../../mk/curses.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

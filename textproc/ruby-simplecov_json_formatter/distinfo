@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2022/08/30 15:39:54 taca Exp $
+
+BLAKE2s (simplecov_json_formatter-0.1.4.gem) = 780a22e3a9caa00991666933c02ed9b1a4767c4577f2c45fdd514992e41e7fd8
+SHA512 (simplecov_json_formatter-0.1.4.gem) = 1b90167acf4ad9565084488b455ee25ab8930a70a849191228e2868c15f29d257dc5256bb578e11351a942d887dcdeda9191a541cd0fb70e3f0eb8466fb13ddf
+Size (simplecov_json_formatter-0.1.4.gem) = 6656 bytes

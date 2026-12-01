@@ -1,4 +1,13 @@
-# $NetBSD: builtin.mk,v 1.23 2013/11/23 10:58:46 obache Exp $
+# $NetBSD: builtin.mk,v 1.28 2024/01/13 20:07:32 riastradh Exp $
+#
+# Package-settable variables:
+#
+# GNU_CONFIGURE_ICONV: YesNo
+#	Whether to add --with-libiconv-prefix to CONFIGURE_ARGS.
+#
+#	Default: yes
+#
+# Keywords: iconv
 
 BUILTIN_PKG:=	iconv
 
@@ -21,18 +30,18 @@ BUILTIN_FIND_GREP.H_CITRUS_ICONV=	Copyright.*Citrus Project
 IS_BUILTIN.iconv=	no
 .  if empty(H_ICONV:M__nonexistent__) && \
       empty(H_ICONV:M${LOCALBASE}/*) && \
-      !empty(BUILTIN_LIB_FOUND.iconv:M[yY][eE][sS])
+      ${BUILTIN_LIB_FOUND.iconv:tl} == yes
 IS_BUILTIN.iconv=	yes
 .  endif
 .endif
-MAKEVARS+=	IS_BUILTIN.iconv
+MAKEVARS+=		IS_BUILTIN.iconv
 
 ###
 ### If there is a built-in implementation, then set BUILTIN_PKG.<pkg> to
 ### a package name to represent the built-in package.
 ###
 .if !defined(BUILTIN_PKG.iconv) && \
-    !empty(IS_BUILTIN.iconv:M[yY][eE][sS]) && \
+    ${IS_BUILTIN.iconv:tl} == yes && \
     empty(H_ICONV:M__nonexistent__)
 BUILTIN_VERSION.iconv!=							\
 	${AWK} 'BEGIN { hex="0123456789abcdef" }			\
@@ -44,7 +53,7 @@ BUILTIN_VERSION.iconv!=							\
 			printf "%d.%d\n", M, m;				\
 			exit 0;						\
 		}							\
-	' ${H_ICONV}
+	' ${_CROSS_DESTDIR:U:Q}${H_ICONV:Q}
 #
 # If the native GNU iconv is ABI version 1.9, then treat it the same
 # as the latest version on the libiconv-1.9.x branch.
@@ -54,7 +63,7 @@ BUILTIN_VERSION.iconv=	1.9.2		# latest version on 1.9.x branch
 .  endif
 BUILTIN_PKG.iconv=	libiconv-${BUILTIN_VERSION.iconv}
 .endif
-MAKEVARS+=	BUILTIN_PKG.iconv
+MAKEVARS+=		BUILTIN_PKG.iconv
 
 ###
 ### Determine whether we should use the built-in implementation if it
@@ -66,10 +75,10 @@ USE_BUILTIN.iconv=	no
 .  else
 USE_BUILTIN.iconv=	${IS_BUILTIN.iconv}
 .    if defined(BUILTIN_PKG.iconv) && \
-        !empty(IS_BUILTIN.iconv:M[yY][eE][sS])
+        ${IS_BUILTIN.iconv:tl} == yes
 USE_BUILTIN.iconv=	yes
 .      for _dep_ in ${BUILDLINK_API_DEPENDS.iconv}
-.        if !empty(USE_BUILTIN.iconv:M[yY][eE][sS])
+.        if ${USE_BUILTIN.iconv:tl} == yes
 USE_BUILTIN.iconv!=							\
 	if ${PKG_ADMIN} pmatch ${_dep_:Q} ${BUILTIN_PKG.iconv:Q}; then	\
 		${ECHO} yes;						\
@@ -86,17 +95,18 @@ USE_BUILTIN.iconv!=							\
 # XXX
 .    if empty(H_GLIBC_ICONV:M__nonexistent__) && \
 	empty(H_GLIBC_ICONV:M${LOCALBASE}/*) && \
-	!empty(BUILTIN_LIB_FOUND.iconv:M[nN][oO])
+	${BUILTIN_LIB_FOUND.iconv:tl} == no
 USE_BUILTIN.iconv=	yes
 H_ICONV=		${H_GLIBC_ICONV}
 .    endif
 # XXX
 # XXX By default, assume that the Citrus project iconv implementation
 # XXX (if it exists) is good enough to replace GNU libiconv.
+# XXX On Darwin, libiconv.* exists.
 # XXX
 .    if empty(H_CITRUS_ICONV:M__nonexistent__) && \
 	empty(H_CITRUS_ICONV:M${LOCALBASE}/*) && \
-	!empty(BUILTIN_LIB_FOUND.iconv:M[nN][oO])
+	(${BUILTIN_LIB_FOUND.iconv:tl} == no || ${OPSYS} == "Darwin")
 USE_BUILTIN.iconv=	yes
 H_ICONV=		${H_CITRUS_ICONV}
 .    endif
@@ -112,13 +122,13 @@ USE_BUILTIN.iconv=	no
 .    endfor
 .  endif  # PREFER.iconv
 .endif
-MAKEVARS+=	USE_BUILTIN.iconv
+MAKEVARS+=		USE_BUILTIN.iconv
 
 # If USE_GNU_ICONV is defined, then force the use of a GNU libiconv
 # implementation.
 #
 .if defined(USE_GNU_ICONV)
-.  if !empty(IS_BUILTIN.iconv:M[nN][oO])
+.  if ${IS_BUILTIN.iconv:tl} == no
 USE_BUILTIN.iconv=	no
 .  endif
 .endif
@@ -126,7 +136,7 @@ USE_BUILTIN.iconv=	no
 # Define BUILTIN_LIBNAME.iconv to be the base name of the built-in
 # iconv library.
 #
-.if !empty(BUILTIN_LIB_FOUND.iconv:M[yY][eE][sS])
+.if ${BUILTIN_LIB_FOUND.iconv:tl} == yes
 BUILTIN_LIBNAME.iconv=	iconv
 .else
 BUILTIN_LIBNAME.iconv=	# empty (part of the C library)
@@ -137,8 +147,8 @@ BUILTIN_LIBNAME.iconv=	# empty (part of the C library)
 #
 .if !defined(ICONV_TYPE)
 ICONV_TYPE?=	gnu
-.  if !empty(USE_BUILTIN.iconv:M[yY][eE][sS]) && \
-      !empty(IS_BUILTIN.iconv:M[nN][oO])
+.  if ${USE_BUILTIN.iconv:tl} == yes && \
+      ${IS_BUILTIN.iconv:tl} == no
 ICONV_TYPE=	native
 .  endif
 .endif
@@ -148,17 +158,17 @@ ICONV_TYPE=	native
 ### solely to determine whether a built-in implementation exists.
 ###
 CHECK_BUILTIN.iconv?=	no
-.if !empty(CHECK_BUILTIN.iconv:M[nN][oO])
+.if ${CHECK_BUILTIN.iconv:tl} == no
 
-.  if !empty(USE_BUILTIN.iconv:M[yY][eE][sS])
+.  if ${USE_BUILTIN.iconv:tl} == yes
 BUILDLINK_LIBNAME.iconv=	${BUILTIN_LIBNAME.iconv}
 .    if empty(BUILTIN_LIBNAME.iconv)
 BUILDLINK_TRANSFORM+=		rm:-liconv
 .    endif
 .  endif
 
-.  if defined(GNU_CONFIGURE)
-.    if !empty(USE_BUILTIN.iconv:M[nN][oO])
+.  if defined(GNU_CONFIGURE) && ${GNU_CONFIGURE_ICONV:Uyes:tl} == yes
+.    if ${USE_BUILTIN.iconv:tl} == no
 CONFIGURE_ARGS+=	--with-libiconv-prefix=${BUILDLINK_PREFIX.iconv}
 .    endif
 .  endif

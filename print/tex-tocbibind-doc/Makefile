@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.3 2016/01/26 10:51:40 markd Exp $
+# $NetBSD: Makefile,v 1.5 2019/12/06 20:23:32 markd Exp $
 
 DISTNAME=	tocbibind.doc
 PKGNAME=	tex-${DISTNAME:S/./-/}-1.5k
@@ -8,7 +8,6 @@ MAINTAINER=	minskim@NetBSD.org
 COMMENT=	Documentation for tex-tocbibind
 LICENSE=	lppl-1.3c
 
-CONFLICTS+=	teTeX-texmf<=3.0nb27
-
+TEXLIVE_UNVERSIONED=	yes
 .include "../../print/texlive/package.mk"
 .include "../../mk/bsd.pkg.mk"

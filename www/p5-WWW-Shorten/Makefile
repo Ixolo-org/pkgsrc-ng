@@ -1,17 +1,18 @@
-# $NetBSD: Makefile,v 1.17 2016/07/15 00:49:50 wen Exp $
+# $NetBSD: Makefile,v 1.30 2026/07/16 19:06:22 wiz Exp $
 
-DISTNAME=	WWW-Shorten-3.093
+DISTNAME=	WWW-Shorten-3.094
 PKGNAME=	p5-${DISTNAME}
+PKGREVISION=	5
 CATEGORIES=	www perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=WWW/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/WWW-Shorten/
+HOMEPAGE=	https://metacpan.org/release/WWW-Shorten
 COMMENT=	Perl 5 module interface to URL shortening sites
 LICENSE=	artistic-2.0
 
 USE_LANGUAGES=	# empty
-PERL5_PACKLIST= auto/WWW/Shorten/.packlist
+PERL5_PACKLIST=	auto/WWW/Shorten/.packlist
 
 DEPENDS+=	p5-Config-Auto-[0-9]*:../../devel/p5-Config-Auto
 DEPENDS+=	p5-URI>=1.27:../../www/p5-URI

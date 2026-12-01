@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2025/01/31 10:51:27 pho Exp $
+
+BLAKE2s (relude-1.2.2.0.tar.gz) = 1ed126b3acb8c565763a234c66c8a1fc3bd216031ea8153c86b7ca97b78ab733
+SHA512 (relude-1.2.2.0.tar.gz) = ed9491e0bb45d3294d265330ee8c7eb26e25d52550ada65e8d5a58adddcb8a08bbe1876d8be6acb29f85db81711acbaa508a125f23eae6c8ca63a0126cf905a8
+Size (relude-1.2.2.0.tar.gz) = 72635 bytes

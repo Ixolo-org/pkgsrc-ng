@@ -1,17 +1,16 @@
-# $NetBSD: Makefile,v 1.1 2016/02/25 19:43:57 fhajny Exp $
-
-CATEGORIES=	textproc
-MASTER_SITES=	${MASTER_SITE_R_CRAN:=contrib/}
-
-MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	${R_HOMEPAGE_BASE}/gsubfn/
-COMMENT=	R package used for string matching, substitution and parsing
-LICENSE=	gnu-gpl-v2
+# $NetBSD: Makefile,v 1.4 2019/08/08 19:53:56 brook Exp $
 
 R_PKGNAME=	gsubfn
-R_PKGVER=	0.6-6
+R_PKGVER=	0.7
+CATEGORIES=	textproc
 
-DEPENDS+=	R-proto-[0-9]*:../../devel/R-proto
+MAINTAINER=	pkgsrc-users@NetBSD.org
+COMMENT=	Utilities for strings and function arguments
+LICENSE=	gnu-gpl-v2 OR gnu-gpl-v3
+
+DEPENDS+=	R-proto>=1.0.0:../../devel/R-proto
+
+USE_LANGUAGES=	# none
 
 .include "../../math/R/Makefile.extension"
 .include "../../mk/bsd.pkg.mk"

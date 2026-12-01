@@ -1,12 +1,12 @@
-# $NetBSD: buildlink3.mk,v 1.2 2016/08/03 10:22:08 adam Exp $
+# $NetBSD: buildlink3.mk,v 1.36 2026/09/02 19:01:01 wiz Exp $
 
 BUILDLINK_TREE+=	suil
 
 .if !defined(SUIL_BUILDLINK3_MK)
 SUIL_BUILDLINK3_MK:=
 
+BUILDLINK_ABI_DEPENDS.suil+=	suil>=0.10.26nb3
 BUILDLINK_API_DEPENDS.suil+=	suil>=0.8.2
-BUILDLINK_ABI_DEPENDS.suil?=	suil>=0.8.2nb1
 BUILDLINK_PKGSRCDIR.suil?=	../../audio/suil
 
 .include "../../audio/lv2/buildlink3.mk"

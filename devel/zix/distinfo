@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2026/06/12 04:48:13 adam Exp $
+
+BLAKE2s (zix-0.8.2.tar.xz) = 1c8687470ccb4277ccb5620efaa27520ddaf7b71ab285d6f9622c4eb279abc6e
+SHA512 (zix-0.8.2.tar.xz) = 0a6f4044b58013e00da97b6767d33bcb75e530a1337e70112a2e4c8e51433bf65518a7c01cb401575aec71e5b767758e1c04e895eec95cb71fcb767d3a1fdb82
+Size (zix-0.8.2.tar.xz) = 84696 bytes

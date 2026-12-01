@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.28 2015/03/15 21:10:07 hiramatsu Exp $
+# $NetBSD: Makefile,v 1.31 2025/09/30 16:07:35 wiz Exp $
 #
 
 DISTNAME=	tokyocabinet-ruby-1.31
@@ -7,7 +7,7 @@ CATEGORIES=	databases ruby
 MASTER_SITES=	${HOMEPAGE:S/rubydoc/rubypkg/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://fallabs.com/tokyocabinet/rubydoc/
+HOMEPAGE=	https://dbmx.net/tokyocabinet/index.html
 COMMENT=	Ruby binding of Tokyo Cabinet
 LICENSE=	gnu-lgpl-v2.1
 
@@ -22,7 +22,7 @@ do-test:
 	${RUN} cd ${WRKSRC}; ${SETENV} ${TEST_ENV} ${RUBY} test.rb
 
 post-install:
-	${INSTALL_DATA_DIR} ${DESTDIR}/${PREFIX}/${DOCDIR}
+	${INSTALL_DATA_DIR} ${DESTDIR}${PREFIX}/${DOCDIR}
 	cd ${WRKSRC}/doc && pax -rwpp . ${DESTDIR}${PREFIX}/${DOCDIR}
 	${RUBY_GENERATE_PLIST}
 

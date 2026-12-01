@@ -1,8 +1,7 @@
-$NetBSD: distinfo,v 1.12 2015/11/03 00:56:20 agc Exp $
+$NetBSD: distinfo,v 1.15 2021/10/26 09:57:05 nia Exp $
 
-SHA1 (dact-0.8.41.tar.gz) = a87db20ae7bf4ffd1b5d37c7e3be70c84661e379
-RMD160 (dact-0.8.41.tar.gz) = 015544501df128da869f837b64579de53028a163
-SHA512 (dact-0.8.41.tar.gz) = 6c2ae5754c071b250c59a7646cefe42d90f5e918d76301ed8bc4e5ebb29a149682b8fd741eaa8de7848bd6740299d22c12c17e0f252577f3647882b5589ae875
-Size (dact-0.8.41.tar.gz) = 151032 bytes
+BLAKE2s (dact-0.8.42.tar.gz) = 88de0b2b65eb40bcac8464afa8dbdb7cd96d29f086e22afdef8e4dcf31257b09
+SHA512 (dact-0.8.42.tar.gz) = 4117ff116d1e30ed453c105e88583050a69a4b8c5b0a23c22a6e44ce926c106b7edf5dac4bdb7f7597d2d271402838d9a34fc88c5c90732e8d7ec0d615f80f6f
+Size (dact-0.8.42.tar.gz) = 150939 bytes
 SHA1 (patch-aa) = 087545641533933b85446341161d4df41d05ab65
 SHA1 (patch-ab) = 4bb63e9e9ae2cf1a4faf06bfad20c0f47a4c46a2

@@ -1,18 +1,17 @@
-# $NetBSD: Makefile,v 1.14 2016/07/09 06:39:12 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.30 2026/07/24 15:48:18 taca Exp $
 
 DISTNAME=	gallery-1.5.10
-PKGREVISION=	9
+PKGREVISION=	19
 CATEGORIES=	www graphics
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=gallery/}
 
-MAINTAINER=	pettai@NetBSD.org
-HOMEPAGE=	http://gallery.sourceforge.net/
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://gallery.sourceforge.net/
 COMMENT=	Web-based photo gallery written in PHP
 LICENSE=	gnu-gpl-v2
 
-DEPENDS+=	${PHP_PKG_PREFIX}-gd>=4.1.0:../../graphics/php-gd
-DEPENDS+=	${PHP_PKG_PREFIX}-gettext>=4.1.0:../../devel/php-gettext
+DEPENDS+=	${PHP_PKG_PREFIX}-gd>=${PHP_BASE_VERS}:../../graphics/php-gd
+DEPENDS+=	${PHP_PKG_PREFIX}-gettext>=${PHP_BASE_VERS}:../../devel/php-gettext
 
 NO_BUILD=	yes
 WRKSRC=		${WRKDIR}/${DISTNAME}
@@ -37,10 +36,10 @@ CONF_FILES_PERMS+=	${EGDIR}/.htaccess ${G1DIR}/.htaccess \
 MESSAGE_SUBST+=	G1DIR=${G1DIR}
 FILES_SUBST+=	G1DIR=${G1DIR}
 
-SUBST_CLASSES+=	paths
+SUBST_CLASSES+=		paths
 SUBST_FILES.paths=	${WRKDIR}/gallery.conf
 SUBST_VARS.paths+=	G1DIR
-SUBST_STAGE.paths=	post-patch
+SUBST_STAGE.paths=	pre-configure
 
 INSTALLATION_DIRS=	share/examples/gallery
 INSTALLATION_DIRS+=	share/gallery

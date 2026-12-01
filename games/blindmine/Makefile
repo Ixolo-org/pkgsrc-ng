@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.26 2016/07/09 13:03:48 wiz Exp $
+# $NetBSD: Makefile,v 1.42 2025/01/06 21:49:09 ktnb Exp $
 
 DISTNAME=	blindmine-0.3-src
 PKGNAME=	${DISTNAME:S/-src//}
-PKGREVISION=	16
+PKGREVISION=	23
 CATEGORIES=	games python
 MASTER_SITES=	http://kldp.net/frs/download.php/3097/
 EXTRACT_SUFX=	.zip
 
 MAINTAINER=	fox9@netb.co.kr
-HOMEPAGE=	http://blindmine.kldp.net/
+HOMEPAGE=	https://blindmine.kldp.net/
 COMMENT=	Minesweeper clone that you can play with your eyes closed
 
 WRKSRC=		${WRKDIR}/${PKGBASE}
@@ -17,16 +17,16 @@ NO_BUILD=	yes
 
 SUBST_CLASSES+=		path
 SUBST_MESSAGE.path=	Fixing paths.
-SUBST_STAGE.path=	post-patch
+SUBST_STAGE.path=	pre-configure
 SUBST_FILES.path=	blindmine.py sdl_ui.py
 SUBST_SED.path=		-e 's,/usr/bin/env python,${PYTHONBIN},g'
 
-PYCOMPILEALL=	${BUILDLINK_PREFIX.${PYPACKAGE}}/${PYLIB}/compileall.py
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # not yet ported as of 0.3
+PYCOMPILEALL=			${BUILDLINK_PREFIX.${PYPACKAGE}}/${PYLIB}/compileall.py
+PYTHON_VERSIONS_ACCEPTED=	27 # not yet ported as of 0.3
 
 INSTALLATION_DIRS=	bin share/doc/blindmine share/blindmine/data
 
-.include "../../devel/py-game/buildlink3.mk"
+.include "../../devel/py27-game/buildlink3.mk"
 .include "../../lang/python/application.mk"
 
 post-extract:

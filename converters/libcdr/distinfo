@@ -1,7 +1,5 @@
-$NetBSD: distinfo,v 1.8 2016/07/24 19:00:12 wiz Exp $
+$NetBSD: distinfo,v 1.16 2026/08/24 08:35:04 adam Exp $
 
-SHA1 (libcdr-0.1.3.tar.xz) = af1cad13b431f31a27fb2a1b0599a9c479a732cf
-RMD160 (libcdr-0.1.3.tar.xz) = 29bdf0517b4476a109d4b42965fcab5e62058bee
-SHA512 (libcdr-0.1.3.tar.xz) = 9811efb13f7dd72c69a98e81b44a261e913ffe87200486c8e07200d75790004d4fdf30e29f779b0ddd2ad09e3d1e8813ef501e9448c1789f89256f71bdb5fadd
-Size (libcdr-0.1.3.tar.xz) = 596772 bytes
-SHA1 (patch-test-driver) = c347e73fdb3f9cda85827dceec4e124881a50776
+BLAKE2s (libcdr-0.1.9.tar.xz) = 0a459afc57d6be0b1219abd589ae8c15aea0161986d8f14272791f4d1faf7561
+SHA512 (libcdr-0.1.9.tar.xz) = cb187da2543ffff7c61679a25dabfc3837a2725c6c3855f38879122f0898ebcabb31bd93a3017c1275b870e3af0ac2e0f8426a3a65f50db1ec6961dce5567de4
+Size (libcdr-0.1.9.tar.xz) = 632896 bytes

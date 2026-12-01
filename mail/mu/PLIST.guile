@@ -1,0 +1,4 @@
+@comment $NetBSD: PLIST.guile,v 1.2 2026/03/30 15:11:36 ktnb Exp $
+info/mu-scm.info
+share/mu/scm/mu-scm-repl.scm
+share/mu/scm/mu-scm.scm

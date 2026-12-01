@@ -1,15 +1,15 @@
-# $NetBSD: Makefile,v 1.32 2016/03/05 11:27:48 jperkin Exp $
+# $NetBSD: Makefile,v 1.97 2026/09/06 11:02:52 markd Exp $
 
-DISTNAME=	kdegraphics-mobipocket-15.12.0
-PKGREVISION=	1
+DISTNAME=	kdegraphics-mobipocket-${KAPPSVER}
 CATEGORIES=	graphics
+
+HOMEPAGE=	https://kde.org/applications/graphics/
 COMMENT=	Library to support mobipocket ebooks
-MASTER_SITES=	${MASTER_SITE_KDE:=applications/15.12.0/src/}
+LICENSE=	gnu-gpl-v2 AND gnu-fdl-v1.2 AND gnu-lgpl-v2
 
-.include "../../meta-pkgs/kde4/Makefile.kde4"
+.include "../../meta-pkgs/kde/applications.mk"
 
-.include "../../meta-pkgs/kde4/kde4.mk"
+CMAKE_CONFIGURE_ARGS+=	-DQT_MAJOR_VERSION=6
 
-.include "../../x11/kdelibs4/buildlink3.mk"
-
+.include "../../x11/qt6-qtbase/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

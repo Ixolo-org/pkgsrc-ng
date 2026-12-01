@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2023/08/22 20:40:21 adam Exp $
+
+BLAKE2s (pybtex-docutils-1.0.3.tar.gz) = 482c7882e4108855b45fbe712587a0671657cf41b5dd5adb092d44063fa3eb0f
+SHA512 (pybtex-docutils-1.0.3.tar.gz) = 36c0f06a89333ed4153c70399a1eb2a220fb453da7af16fac7a28234dc576d5cb4f1809747c7070f711d611f0e967784aff77ffed63431517fd846aeb0e500df
+Size (pybtex-docutils-1.0.3.tar.gz) = 18348 bytes

@@ -1,6 +1,7 @@
-# $NetBSD: Makefile,v 1.15 2014/10/14 13:53:00 taca Exp $
+# $NetBSD: Makefile,v 1.20 2023/10/24 22:10:19 wiz Exp $
 
 PKGNAME=	isc-dhcp-${DHVER}
+PKGREVISION=	2
 COMMENT=	ISC Dynamic Host Configuration Protocol (DHCP) Base
 BUILD_SUBDIR=	bind includes tests common # dst
 SUBDIR=		includes common # dst
@@ -18,4 +19,5 @@ post-install:
 		${DESTDIR}${PREFIX}/share/doc/${PKGBASE}
 
 .include "../../net/isc-dhcp4/Makefile.common"
+.include "../../mk/atomic64.mk"
 .include "../../mk/bsd.pkg.mk"

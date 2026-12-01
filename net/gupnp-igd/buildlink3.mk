@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.24 2016/05/03 11:40:07 prlw1 Exp $
+# $NetBSD: buildlink3.mk,v 1.52 2026/09/02 19:03:56 wiz Exp $
 
 BUILDLINK_TREE+=	gupnp-igd
 
@@ -6,8 +6,8 @@ BUILDLINK_TREE+=	gupnp-igd
 GUPNP_IGD_BUILDLINK3_MK:=
 
 BUILDLINK_API_DEPENDS.gupnp-igd+=	gupnp-igd>=0.2.1
-BUILDLINK_ABI_DEPENDS.gupnp-igd+=	gupnp-igd>=0.2.3nb7
-BUILDLINK_PKGSRCDIR.gupnp-igd?=	../../net/gupnp-igd
+BUILDLINK_ABI_DEPENDS.gupnp-igd+=	gupnp-igd>=1.6.0nb11
+BUILDLINK_PKGSRCDIR.gupnp-igd?=		../../net/gupnp-igd
 
 .include "../../net/gupnp/buildlink3.mk"
 .include "../../devel/glib2/buildlink3.mk"

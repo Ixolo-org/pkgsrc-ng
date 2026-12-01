@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.16 2026/07/23 10:14:20 adam Exp $
+
+BLAKE2s (wagtail-7.4.2.tar.gz) = cd1c95d3037688e68e868d360056d614ee4cb53ca9807be5d8007cf99ded6566
+SHA512 (wagtail-7.4.2.tar.gz) = ce85e8bd781d8ffc5fcb6895f96b45113530e56b35f6bee88fd6d315a3d124b6e563a9a620b0d670e7165c08d5c6e8a0b827addd27853f4dfc10ed276457778f
+Size (wagtail-7.4.2.tar.gz) = 6811456 bytes

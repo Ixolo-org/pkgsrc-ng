@@ -1,13 +1,16 @@
-# $NetBSD: Makefile,v 1.19 2016/03/10 21:07:34 nros Exp $
+# $NetBSD: Makefile,v 1.68 2026/09/02 19:02:24 wiz Exp $
 
-DISTNAME=	warmux-11.01
-PKGREVISION=	16
+DISTNAME=	warmux-11.04.1
+PKGREVISION=	26
 CATEGORIES=	games
-MASTER_SITES=	http://download.gna.org/warmux/
+MASTER_SITES=	http://ftp.nluug.nl/ibiblio/distributions/slitaz/sources/packages-cooking/w/ \
+	http://mirror.clarkson.edu/slitaz/sources/packages/w/ \
+	http://ftp.ec-m.fr/pub/OpenBSD/distfiles/ \
+	https://ftp.uni-erlangen.de/gentoo/distfiles/
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.warmux.org/
+#HOMEPAGE=	http://www.warmux.org/
 COMMENT=	Battle game
 LICENSE=	gnu-gpl-v2
 
@@ -17,8 +20,14 @@ USE_TOOLS+=		pkg-config msgfmt
 GNU_CONFIGURE=		yes
 CONFIGURE_ARGS+=	--enable-fribidi
 CONFIGURE_ARGS+=	--enable-servers
+WRKSRC=			${WRKDIR}/warmux-11.04
+
+# Fails with C++14 default language
+FORCE_CXX_STD=		c++03
 
 BUILDLINK_TRANSFORM+=	rm:-Wl,--as-needed
+
+CHECK_PORTABILITY_SKIP+=	build/win32_setup/create_setup.sh.in
 
 .include "../../audio/SDL_mixer/buildlink3.mk"
 .include "../../converters/fribidi/buildlink3.mk"

@@ -1,19 +1,25 @@
-# $NetBSD: Makefile,v 1.2 2016/08/03 10:22:57 adam Exp $
-#
+# $NetBSD: Makefile,v 1.43 2026/09/02 19:02:58 wiz Exp $
 
-DISTNAME=	zathura-djvu-0.2.5
-PKGREVISION=	1
+DISTNAME=	zathura-djvu-2026.02.03
+PKGREVISION=	2
 CATEGORIES=	graphics
-MASTER_SITES=	http://pwmt.org/projects/zathura-djvu/download/
+MASTER_SITES=	https://pwmt.org/projects/zathura-djvu/download/
+EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	leot@NetBSD.org
-HOMEPAGE=	http://pwmt.org/projects/zathura-djvu/
+HOMEPAGE=	https://pwmt.org/projects/zathura-djvu/
 COMMENT=	Add DjVu support to zathura using djvulibre library
 LICENSE=	zlib
 
-USE_TOOLS+=	pkg-config gmake
-USE_LIBTOOL=	yes
+USE_TOOLS+=	pkg-config
 
+CFLAGS.SunOS+=	-D__EXTENSIONS__
+
+USE_CC_FEATURES=	c17
+
+PYTHON_FOR_BUILD_ONLY=	tool
+
+.include "../../devel/meson/build.mk"
 .include "../../graphics/cairo/buildlink3.mk"
 .include "../../graphics/djvulibre-lib/buildlink3.mk"
 .include "../../print/zathura/buildlink3.mk"

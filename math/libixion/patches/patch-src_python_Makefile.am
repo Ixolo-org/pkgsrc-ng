@@ -1,0 +1,18 @@
+$NetBSD: patch-src_python_Makefile.am,v 1.3 2025/08/30 05:05:15 ryoon Exp $
+
+* use pkgsrc libixion, used by math/py-libixion
+
+--- src/python/Makefile.am.orig	2024-01-12 18:27:50.000000000 +0000
++++ src/python/Makefile.am
+@@ -13,9 +13,9 @@ ixion_la_SOURCES = \
+ 	sheet.cpp
+ 
+ ixion_la_LDFLAGS = -no-undefined -module -avoid-version -export-symbols-regex PyInit_ixion
+-ixion_la_CPPFLAGS = -I$(top_srcdir)/include $(PYTHON_CFLAGS) $(MDDS_CFLAGS)
++ixion_la_CPPFLAGS = -I$(top_srcdir)/include $(PYTHON_CFLAGS) $(MDDS_CFLAGS) $(DEPLIBIXION_CFLAGS)
+ ixion_la_LIBADD = \
+-	../libixion/libixion-@IXION_API_VERSION@.la \
++	$(DEPLIBIXION_LIBS)\
+ 	$(PYTHON_LIBS)
+ 
+ if OSX

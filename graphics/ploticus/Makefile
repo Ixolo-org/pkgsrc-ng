@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.54 2016/08/03 10:22:55 adam Exp $
+# $NetBSD: Makefile,v 1.71 2026/09/02 19:02:51 wiz Exp $
 
 DISTNAME=	ploticus242_src
 PKGNAME=	ploticus-2.42
-PKGREVISION=	4
+PKGREVISION=	18
 CATEGORIES=	graphics
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=ploticus/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ploticus.sourceforge.net/
+HOMEPAGE=	https://ploticus.sourceforge.net/
 COMMENT=	Versatile data visualization engine
 LICENSE=	gnu-gpl-v2
 

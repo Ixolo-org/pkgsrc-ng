@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.4 2016/09/09 06:24:19 wiz Exp $
+$NetBSD: distinfo,v 1.17 2024/12/11 23:20:17 wiz Exp $
 
-SHA1 (hg-git/0.8.5.tar.bz2) = e8aa39350e09b5976b40b1fe416f049e65439b1a
-RMD160 (hg-git/0.8.5.tar.bz2) = 89e14f00b2b8e4495e93fd2fc311af707bb47a58
-SHA512 (hg-git/0.8.5.tar.bz2) = 88a84ea230927a8870a6b3b23c76c18bc07042d29e4d779e9b1c1b7112207ea0c3771525881126cab037ddce9d0fe60d932a196898c05cd960612f73c2c055d1
-Size (hg-git/0.8.5.tar.bz2) = 89087 bytes
+BLAKE2s (hg-git-1.1.4.tar.bz2) = 2d2b98931f242f8cad1c3d76ce9eb5d6ba91eb2a2fc5d7bfde3d49d126a70cfb
+SHA512 (hg-git-1.1.4.tar.bz2) = cc716f0a2642a1dd82f30b493cad77e665ea50010c2d56a060eabc4c34a0894ca00b16dc6fe5437a8fc196d0d5d71fe09a5cccd7e8c60ab5ab89d89719873360
+Size (hg-git-1.1.4.tar.bz2) = 180542 bytes

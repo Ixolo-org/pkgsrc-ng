@@ -1,4 +1,4 @@
-# $NetBSD: options.mk,v 1.2 2015/09/25 13:08:44 leot Exp $
+# $NetBSD: options.mk,v 1.4 2023/03/19 17:50:10 leot Exp $
 
 PKG_OPTIONS_VAR=	PKG_OPTIONS.fdm
 PKG_SUPPORTED_OPTIONS=	debug pcre
@@ -17,6 +17,6 @@ CONFIGURE_ARGS+=	--enable-debug
 # PCRE support
 #
 .if !empty(PKG_OPTIONS:Mpcre)
-   MAKE_ENV+=	PCRE=1
-.  include "../../devel/pcre/buildlink3.mk"
+MAKE_ENV+=	PCRE=1
+.  include "../../devel/pcre2/buildlink3.mk"
 .endif

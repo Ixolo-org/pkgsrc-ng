@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2016/09/20 13:00:17 markd Exp $
+$NetBSD: distinfo,v 1.5 2026/03/30 08:57:14 markd Exp $
 
-SHA1 (tex-mwcls-15878/mwcls.tar.xz) = a1d3065398f21aa6f6286a9d900a35d07fcaa1b9
-RMD160 (tex-mwcls-15878/mwcls.tar.xz) = 0bfeea4b990d8efa93af67dbe8d2d9b5d8981907
-SHA512 (tex-mwcls-15878/mwcls.tar.xz) = c1b6af98e1f05fef2337499367da3a62196b277a35255c873c4edb7363c117074bdf10cb2dddafdd23671ac42e1f60c62d7ff9f1739c1257e10f78af311075ca
-Size (tex-mwcls-15878/mwcls.tar.xz) = 11112 bytes
+BLAKE2s (mwcls.r77050.tar.xz) = 7e59a58dee83fa001deb96fcafb45d2f21b0687fff40f0016e9da1bbc34d274c
+SHA512 (mwcls.r77050.tar.xz) = dfcd842a6ca4d628848b1c705f6f0cf21f3358d303eef745ef822bb3f4d3c402a5477242483f938a3e9e1ed004346dcfc95cb262c5d32af1f2f5d3e174f1c8fc
+Size (mwcls.r77050.tar.xz) = 11192 bytes

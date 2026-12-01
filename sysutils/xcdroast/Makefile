@@ -1,48 +1,43 @@
-# $NetBSD: Makefile,v 1.74 2016/08/03 10:23:25 adam Exp $
+# $NetBSD: Makefile,v 1.105 2026/09/02 19:04:38 wiz Exp $
 
-DISTNAME=	xcdroast-${DIST_VER}
-PKGNAME=	xcdroast-${DIST_VER:S/alpha/a/}
+DISTNAME=	xcdroast-1.18
 PKGREVISION=	23
 CATEGORIES=	sysutils
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=xcdroast/}
 
-PATCH_SITES=	http://www.xcdroast.org/xcdr098/patches/
-PATCHFILES=	parse_version.patch
-
 MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	http://www.xcdroast.org/
 COMMENT=	Graphical user interface for the command-line cdrecord-tools
+LICENSE=	gnu-gpl-v2
 
 DEPENDS+=		cdrtools>=2.01:../../sysutils/cdrtools
-
-DIST_VER=		0.98alpha16
 
 USE_TOOLS+=		gmake msgfmt pkg-config
 USE_PKGLOCALEDIR=	YES
 GNU_CONFIGURE=		YES
 
-CONFIGURE_ARGS+=	--enable-gtk2
 CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR}
 
 .include "../../mk/bsd.prefs.mk"
 
-.if ${_OPSYS_HAS_OSSAUDIO} == "yes"
+.include "../../mk/oss.buildlink3.mk"
+.if ${OSS_TYPE} != "none"
 CFLAGS+=	-DHAVE_OSS
 CONFIGURE_ENV+=	AUDIO_LIBS=${LIBOSSAUDIO}
 .endif
 
 DOCDIR=		${PREFIX}/share/doc/xcdroast
 DOCFILES=	DOCUMENTATION FAQ README.nonroot manual/xcdroast-manual.pdf
-HTMLDIR=	${PREFIX}/share/doc/html/xcdroast
 CONF_FILES=	/dev/null ${PKG_SYSCONFDIR}/xcdroast.conf
 
 SUBST_CLASSES+=			devossaudio
 SUBST_STAGE.devossaudio=	pre-build
 SUBST_MESSAGE.devossaudio=	Fixing path to audio device.
-SUBST_FILES.devossaudio=	io.c wavplay.c
-SUBST_SED.devossaudio=		-e "s,@DEVOSSAUDIO@,${DEVOSSAUDIO},g"
+SUBST_FILES.devossaudio=	src/wavplay.c
+SUBST_VARS.devossaudio=		DEVOSSAUDIO
 
 INSTALLATION_DIRS=	${DOCDIR}
+SPECIAL_PERMS+=		lib/xcdroast/bin/xcdrwrap {REAL_ROOT_USER} ${REAL_ROOT_GROUP} 4711
 
 post-install:
 	(cd ${WRKSRC}/doc;						\

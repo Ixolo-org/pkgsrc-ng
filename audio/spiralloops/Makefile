@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.40 2016/04/20 12:10:32 nros Exp $
+# $NetBSD: Makefile,v 1.48 2025/04/24 14:13:17 wiz Exp $
 #
 
 DISTNAME=		SpiralLoops-2.0.0
 PKGNAME=		spiralloops-2.0.0
-PKGREVISION=		10
+PKGREVISION=		15
 CATEGORIES=		audio
 MASTER_SITES=		http://www.pawfal.org/Software/SpiralLoops/dload/
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.pawfal.org/Software/SpiralLoops/
+HOMEPAGE=		https://www.pawfal.org/Software/SpiralLoops/
 COMMENT=		Loop based sampler
 LICENSE=		gnu-gpl-v2
 
@@ -22,6 +22,9 @@ MAKE_ENV+=		CXXFLAGS=${CXXFLAGS:M*:Q}
 CXXFLAGS+=		-DDEVOSSAUDIO="\"${DEVOSSAUDIO}\""
 CXXFLAGS+=		-DFLTK_1_0_COMPAT
 CXXFLAGS.SunOS+=	-DSOUND_PCM_WRITE_CHANNELS=SNDCTL_DSP_CHANNELS
+
+# Fails with C++14 default language
+FORCE_CXX_STD=	c++03
 
 INSTALLATION_DIRS=	bin
 

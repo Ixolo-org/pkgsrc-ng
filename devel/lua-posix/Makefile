@@ -1,37 +1,51 @@
-# $NetBSD: Makefile,v 1.14 2016/07/09 06:38:10 wiz Exp $
+# $NetBSD: Makefile,v 1.26 2023/11/08 11:19:44 nia Exp $
 
-DISTNAME=	luaposix-release-v31
-PKGNAME=	${DISTNAME:S/lua/${LUA_PKGPREFIX}-/:S/release-v//}
-PKGREVISION=	6
-CATEGORIES=	devel
-MASTER_SITES=	-https://github.com/luaposix/luaposix/archive/release-v31.tar.gz
+DISTNAME=	luaposix-35.1
+PKGNAME=	${LUA_PKGPREFIX}-${DISTNAME:S/^lua//1}
+CATEGORIES=	devel lua
+MASTER_SITES=	${MASTER_SITE_GITHUB:=luaposix/}
+GITHUB_PROJECT=	luaposix
+GITHUB_TAG=	v${PKGVERSION_NOREV}
 
-MAINTAINER=	ryoon@NetBSD.org
+kAINTAINER=	ryoon@NetBSD.org
 HOMEPAGE=	https://github.com/luaposix/luaposix
-COMMENT=	POSIX library (including curses) for lua
+COMMENT=	POSIX library for Lua language
 LICENSE=	mit
 
-LUA_VERSIONS_INCOMPATIBLE=	53
+USE_LANGUAGES=	c99
+USE_TOOLS+=	pax
 
-GNU_CONFIGURE=	yes
-USE_LANGUAGES=	c c99
-USE_TOOLS+=	perl:build
-USE_LIBTOOL=	yes
-
-GNU_CONFIGURE_LIBDIR=	${PREFIX}/${LUA_CDIR}
-CONFIGURE_ARGS+=	--docdir=${PREFIX}/${LUA_DOCDIR}
-CONFIGURE_ARGS+=	--datadir=${PREFIX}/${LUA_LDIR}
-
+INSTALLATION_DIRS+=	${LUA_DOCDIR}
 INSTALLATION_DIRS+=	${LUA_LDIR} ${LUA_CDIR}
 
 .include "../../lang/lua/luaversion.mk"
 
+DEPENDS+=	${LUA_PKGPREFIX}-std-normalize-[0-9]*:../../devel/lua-std-normalize
+DEPENDS+=	${LUA_PKGPREFIX}-std-_debug-[0-9]*:../../devel/lua-std-_debug
 .if ${LUA_PKGPREFIX} == "lua51"
-DEPENDS+=	lua51-BitOp-[0-9]*:../../devel/lua-BitOp
+DEPENDS+=	lua51-bit32-[0-9]*:../../devel/lua-bit32
 .endif
 
-post-patch:
-	${TOUCH} ${WRKSRC}/configure ${WRKSRC}/aclocal.m4 ${WRKSRC}/Makefile.in
+.include "../../mk/bsd.prefs.mk"
+
+.if ${OBJECT_FMT} != "Mach-O"
+LIBFLAG+=	${LDFLAGS} -shared -fPIC
+.else
+LIBFLAG+=	${LDFLAGS} -fPIC
+.endif
+
+do-build:
+	cd ${WRKSRC} && \
+		env ${MAKE_ENV} \
+		${LUA_INTERPRETER} ./build-aux/luke LIBFLAG=${LIBFLAG:Q}
+
+do-install:
+	cd ${WRKSRC} && \
+		env ${MAKE_ENV} \
+		${LUA_INTERPRETER} ./build-aux/luke \
+			PREFIX=${DESTDIR}${PREFIX} \
+			install
+	cd ${WRKSRC}/doc && ${PAX} -rw -pp . ${DESTDIR}${PREFIX}/${LUA_DOCDIR}
 
 .include "../../lang/lua/module.mk"
 .include "../../lang/lua/tool.mk"

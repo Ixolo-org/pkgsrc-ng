@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2026/04/01 11:53:16 adam Exp $
+
+BLAKE2s (mkdocs_get_deps-0.2.2.tar.gz) = 119c9d2a111e5ca4711c8f326bc19de2b57afd397a9c9a073c31595b2f64d74e
+SHA512 (mkdocs_get_deps-0.2.2.tar.gz) = 88129eb9bcfb4537f7e44a12d8a16c660bc0adb9ae284496680ee38e1e59235ed715e044d82077e51cfaded55f95a9df4ce22462bd762788644887df8b14b5b4
+Size (mkdocs_get_deps-0.2.2.tar.gz) = 11047 bytes

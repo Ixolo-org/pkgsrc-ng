@@ -1,17 +1,17 @@
-# $NetBSD: Makefile,v 1.62 2016/08/03 10:23:08 adam Exp $
+# $NetBSD: Makefile,v 1.106 2026/09/02 19:03:27 wiz Exp $
 
-DISTNAME=	gkrellweather-2.0.7
-PKGNAME=	gkrellm-weather-2.0.7
-PKGREVISION=	33
+DISTNAME=	gkrellweather-2.0.8
+PKGNAME=	${DISTNAME:S/gkrellweather/gkrellm-weather/}
+PKGREVISION=	4
 CATEGORIES=	misc
-MASTER_SITES=	http://kmlinux.fjfi.cvut.cz/~makovick/gkrellm/
-EXTRACT_SUFX=	.tgz
+MASTER_SITES=	${MASTER_SITE_LOCAL}
 
 MAINTAINER=	tripledes@eslack.org
-HOMEPAGE=	http://kmlinux.fjfi.cvut.cz/~makovick/gkrellm/
 COMMENT=	Gkrellm2 weather plugin
+LICENSE=	gnu-gpl-v2
 
-DEPENDS+=	wget>=1.8:../../net/wget
+DEPENDS+=	p5-libwww-[0-9]*:../../www/p5-libwww
+DEPENDS+=	p5-LWP-Protocol-https-[0-9]*:../../www/p5-LWP-Protocol-https
 
 USE_TOOLS+=		gmake msgfmt perl:run pkg-config
 USE_PKGLOCALEDIR=	YES
@@ -19,13 +19,13 @@ REPLACE_PERL=		GrabWeather
 BUILD_TARGET=		gkrellweather.so
 
 LOCALEDIR=		${PREFIX}/${PKGLOCALEDIR}/locale
-INSTALLATION_DIRS=	bin lib lib/gkrellm2/plugins
+INSTALLATION_DIRS=	lib libexec lib/gkrellm2/plugins
 
 MAKE_ENV+=	LOCALEDIR=${LOCALEDIR}
 MAKE_ENV+=	enable_nls=1
 
 do-install:
-	${INSTALL_SCRIPT} ${WRKSRC}/GrabWeather ${DESTDIR}${PREFIX}/bin
+	${INSTALL_SCRIPT} ${WRKSRC}/GrabWeather ${DESTDIR}${PREFIX}/libexec
 	${INSTALL_LIB} ${WRKSRC}/gkrellweather.so \
 	    ${DESTDIR}${PREFIX}/lib/gkrellm2/plugins
 	set -e; cd ${WRKSRC}/po && for f in *.mo; do \

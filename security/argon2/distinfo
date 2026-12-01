@@ -1,8 +1,6 @@
-$NetBSD: distinfo,v 1.1 2015/11/05 08:50:33 wiz Exp $
+$NetBSD: distinfo,v 1.8 2021/10/26 11:16:59 nia Exp $
 
-SHA1 (phc-winner-argon2-20151102.tgz) = 424d779af4bfe666a2de0b4c71d3a53f9b44c96b
-RMD160 (phc-winner-argon2-20151102.tgz) = 76c37fc4d4903793b885a50556153a197431ff67
-SHA512 (phc-winner-argon2-20151102.tgz) = ff99736fbe9c7c7606eed5213191327a8d5855c781c4b2fd55483beb28baa8fb07c53baf258e2636ed62304e54220b49906d3723c7c42bc862ab840b84b74060
-Size (phc-winner-argon2-20151102.tgz) = 768167 bytes
-SHA1 (patch-Makefile) = 6eafa96f951f8e8120a3b26652ed4c42b53a8783
-SHA1 (patch-kats_check-sums.sh) = d91c232633e6fc8d3ab6d8cc8701997aee9c66bc
+BLAKE2s (phc-winner-argon2-20190702.tar.gz) = e58f5836aa31f7b3bb9544a5db2fc8f761da98f2c9a76a956ce2dc31c9c8264d
+SHA512 (phc-winner-argon2-20190702.tar.gz) = 0a4cb89e8e63399f7df069e2862ccd05308b7652bf4ab74372842f66bcc60776399e0eaf979a7b7e31436b5e6913fe5b0a6949549d8c82ebd06e0629b106e85f
+Size (phc-winner-argon2-20190702.tar.gz) = 1505307 bytes
+SHA1 (patch-Makefile) = db4cefd770669a30dbb415ef5f14765786da7db3

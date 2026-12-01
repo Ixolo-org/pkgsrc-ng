@@ -1,17 +1,14 @@
-# $NetBSD: Makefile,v 1.24 2014/07/25 15:39:00 jperkin Exp $
-#
+# $NetBSD: Makefile,v 1.27 2021/04/21 15:41:51 wiz Exp $
 
 DISTNAME=	heretic2-demo-x86
 PKGNAME=	heretic2-demo-2.0
 PKGREVISION=	1
 CATEGORIES=	games x11
-MASTER_SITES=	ftp://ftp.linuxgames.com/loki/demos/heretic2/ \
-		ftp://download.linuxlords.com/pub/demos/heretic2/ \
-		ftp://ftp.linux.tucows.com/pub/Loki/demos/heretic2/
+#MASTER_SITES+=	ftp://ftp.linux.tucows.com/pub/Loki/demos/heretic2/
 EXTRACT_SUFX=	.run
 
 MAINTAINER=	abs@NetBSD.org
-HOMEPAGE=	http://www.lokigames.com/products/heretic2/
+HOMEPAGE=	https://www.lokigames.com/products/heretic2/
 COMMENT=	Heretic2 - first person Quake 3D engine based (linux demo)
 
 NO_CONFIGURE=	yes

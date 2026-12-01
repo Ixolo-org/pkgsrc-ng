@@ -1,7 +1,5 @@
-$NetBSD: distinfo,v 1.1 2016/07/18 22:56:44 kamil Exp $
+$NetBSD: distinfo,v 1.7 2024/12/06 11:51:06 pin Exp $
 
-SHA1 (screenFetch-3.7.0.tar.gz) = 5a3702504e154335e372df56e4cb621840dc5506
-RMD160 (screenFetch-3.7.0.tar.gz) = f3be9d4d8fb044cb592f9c41af4ceb5eb9c6a9a4
-SHA512 (screenFetch-3.7.0.tar.gz) = 9a6e89ef2cd48f12b22230c7aff356ac2ece8dc7437034a51a66f8026e5ca4a630af43511a60b21e9fc9f89af9e2493b8cfa3a06294e74c3d611ae3bb0db922d
-Size (screenFetch-3.7.0.tar.gz) = 60223 bytes
-SHA1 (patch-screenfetch-dev) = 08d9508aa79e37d2776a557e9fa185bb5242256a
+BLAKE2s (screenFetch-3.9.9.tar.gz) = 415bbbd5e6a654fcfe25f14e099124888fc300cf537dbeca0ab4d280d11f6eeb
+SHA512 (screenFetch-3.9.9.tar.gz) = f5df01fab9fb075e709cf12a3fd03b771bb9dcaad7fb5b0a76c464f450f8b016768a91f308bbf36cc8b3cea69e5e5d0a7792d7c4abf7cbe75120d4f5ad4d8874
+Size (screenFetch-3.9.9.tar.gz) = 80102 bytes

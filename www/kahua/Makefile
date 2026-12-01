@@ -1,24 +1,24 @@
-# $NetBSD: Makefile,v 1.7 2012/10/28 06:30:18 asau Exp $
+# $NetBSD: Makefile,v 1.9 2026/01/02 09:14:54 wiz Exp $
 
 DISTNAME=	Kahua-1.0.1
 PKGNAME=	${DISTNAME:C/Kahua/kahua/}
 PKGREVISION=	1
 CATEGORIES=	www
-MASTER_SITES=	http://www.kahua.org/download/kahua/
+#MASTER_SITES=	http://www.kahua.org/download/kahua/
 EXTRACT_SUFX=	.tgz
 
 MAINTAINER=	uebayasi@NetBSD.org
-HOMEPAGE=	http://www.kahua.org/
+#HOMEPAGE=	http://www.kahua.org/
 COMMENT=	Continuation-based framework to develop application service
 
 MAKE_JOBS_SAFE=		no
 
 DEPENDS+=	Gauche>=0.8.8:../../lang/gauche
 
-GNU_CONFIGURE=	yes
-CONFIGURE_ARGS+=--sysconfdir=${PKG_SYSCONFBASEDIR:Q}
-CONFIGURE_ARGS+=--localstatedir=${VARBASE}
-BUILD_DEFS+=	VARBASE
+GNU_CONFIGURE=		yes
+CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFBASEDIR:Q}
+CONFIGURE_ARGS+=	--localstatedir=${VARBASE}
+BUILD_DEFS+=		VARBASE
 
 PKG_SYSCONFSUBDIR=	kahua
 EGDIR=			${PREFIX}/share/examples/kahua

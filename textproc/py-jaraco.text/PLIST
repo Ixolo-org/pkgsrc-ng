@@ -1,0 +1,25 @@
+@comment $NetBSD: PLIST,v 1.4 2025/04/14 12:15:00 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/jaraco/text/Lorem ipsum.txt
+${PYSITELIB}/jaraco/text/__init__.py
+${PYSITELIB}/jaraco/text/__init__.pyc
+${PYSITELIB}/jaraco/text/__init__.pyo
+${PYSITELIB}/jaraco/text/layouts.py
+${PYSITELIB}/jaraco/text/layouts.pyc
+${PYSITELIB}/jaraco/text/layouts.pyo
+${PYSITELIB}/jaraco/text/show-newlines.py
+${PYSITELIB}/jaraco/text/show-newlines.pyc
+${PYSITELIB}/jaraco/text/show-newlines.pyo
+${PYSITELIB}/jaraco/text/strip-prefix.py
+${PYSITELIB}/jaraco/text/strip-prefix.pyc
+${PYSITELIB}/jaraco/text/strip-prefix.pyo
+${PYSITELIB}/jaraco/text/to-dvorak.py
+${PYSITELIB}/jaraco/text/to-dvorak.pyc
+${PYSITELIB}/jaraco/text/to-dvorak.pyo
+${PYSITELIB}/jaraco/text/to-qwerty.py
+${PYSITELIB}/jaraco/text/to-qwerty.pyc
+${PYSITELIB}/jaraco/text/to-qwerty.pyo

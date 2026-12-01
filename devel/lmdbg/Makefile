@@ -1,17 +1,16 @@
-# $NetBSD: Makefile,v 1.15 2015/01/04 02:47:06 dholland Exp $
+# $NetBSD: Makefile,v 1.22 2023/12/30 21:04:30 zafer Exp $
 #
 
-DISTNAME=	lmdbg-1.2.1
+DISTNAME=	lmdbg-1.3.0
 CATEGORIES=	devel
-MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=lmdbg/} \
-		http://mova.org/~cheusov/pub/lmdbg/
+MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=lmdbg/}
 
 MAINTAINER=	cheusov@NetBSD.org
-HOMEPAGE=	http://sourceforge.net/projects/lmdbg/
+HOMEPAGE=	https://sourceforge.net/projects/lmdbg/
 COMMENT=	Lightweight Modular malloc Debugger
 LICENSE=	mit
 
-BUILD_DEPENDS+=		mk-configure>=0.24.0:../../devel/mk-configure
+TOOL_DEPENDS+=		mk-configure>=0.24.0:../../devel/mk-configure
 DEPENDS+=		pipestatus-[0-9]*:../../devel/pipestatus
 DEPENDS+=		runawk>=1.3.1:../../lang/runawk
 #DEPENDS+=		gdb-[0-9]*:../../devel/gdb
@@ -19,9 +18,16 @@ DEPENDS+=		runawk>=1.3.1:../../lang/runawk
 ONLY_FOR_COMPILER=	gcc icc clang
 BROKEN_ON_PLATFORM=	Darwin-*-*
 
+.include "../../mk/bsd.prefs.mk"
+.if ${OPSYS} == "Linux"
+# Fairly intrusive used of -O0, which is incompatible with
+# glibc FORTIFY.
+FORTIFY_SUPPORTED=	no
+.endif
+
 TEST_TARGET=		test
 
-REPLACE_SH=		scripts/lmdbg*.in tests/test.sh
+REPLACE_SH=		scripts/lmdbg*.in test/test.sh
 
 REPLACE_INTERPRETER+=	runawk
 REPLACE.runawk.old=	.*runawk

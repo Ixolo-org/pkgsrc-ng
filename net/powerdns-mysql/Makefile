@@ -1,6 +1,6 @@
-# $NetBSD: Makefile,v 1.16 2015/10/22 19:01:25 fhajny Exp $
+# $NetBSD: Makefile,v 1.19 2025/06/30 11:02:57 jperkin Exp $
 
-.include "../../net/powerdns/Makefile.backend"
+.include "../../net/powerdns/backend.mk"
 
 PKGNAME=		${DISTNAME:S/pdns/powerdns-mysql/}
 COMMENT=		MySQL backend module for PowerDNS

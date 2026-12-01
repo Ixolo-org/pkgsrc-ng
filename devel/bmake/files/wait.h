@@ -6,7 +6,7 @@
  */
 /*
  * RCSid:
- *	$Id: wait.h,v 1.3 2015/05/19 22:01:19 joerg Exp $
+ *	$Id: wait.h,v 1.7 2024/09/17 11:52:27 jperkin Exp $
  *
  *      @(#)Copyright (c) 1994, Simon J. Gerraty.
  *      

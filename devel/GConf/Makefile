@@ -1,14 +1,11 @@
-# $NetBSD: Makefile,v 1.90 2016/07/09 13:03:36 wiz Exp $
+# $NetBSD: Makefile,v 1.122 2026/09/02 19:01:19 wiz Exp $
 
+PKGREVISION= 4
 .include "../../devel/GConf/Makefile.common"
 
-PKGREVISION=		11
-
 CONFIGURE_ARGS+=	--disable-gtk
-CONFIGURE_ARGS+=	ac_cv_header_ldap_h=no
 CONFIGURE_ARGS+=	--disable-defaults-service
-
-CONFLICTS+=	GConf2-[0-9]*
+CONFIGURE_ARGS+=	--with-openldap=no
 
 OWN_DIRS=	${PKG_SYSCONFDIR}/2
 OWN_DIRS+=	${PKG_SYSCONFDIR}/gconf.xml.defaults
@@ -18,14 +15,8 @@ OWN_DIRS+=	${PKG_SYSCONFDIR}/gconf.xml.system
 EGDIR=		${PREFIX}/share/examples/GConf
 CONF_FILES=	${EGDIR}/path ${PKG_SYSCONFDIR}/2/path
 
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # not yet ported as of 2.32.4
-REPLACE_PYTHON=	gsettings/gsettings-schema-convert
-
-# XXX: We need to use XML_CATALOGS here to register the installed DTD.
-#      But we have to wait until a public identifier is choosen for it.
-
-post-install:
-	${INSTALL_DATA_DIR} ${DESTDIR}${PREFIX}/share/gconf/schemas
+REPLACE_PYTHON=		gsettings/gsettings-schema-convert
+INSTALLATION_DIRS=	share/gconf/schemas
 
 BUILDLINK_ABI_DEPENDS.dbus-glib+=	dbus-glib>=0.74
 .include "../../lang/python/application.mk"

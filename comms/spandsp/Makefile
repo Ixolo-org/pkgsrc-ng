@@ -1,18 +1,16 @@
-# $NetBSD: Makefile,v 1.8 2015/04/25 14:20:30 tnn Exp $
+# $NetBSD: Makefile,v 1.37 2026/09/02 19:01:14 wiz Exp $
 #
 
-DISTNAME=	spandsp-0.0.6pre21
-PKGREVISION=	1
+DISTNAME=	spandsp-0.0.6
+PKGREVISION=	9
 CATEGORIES=	comms
-MASTER_SITES=	http://www.soft-switch.org/downloads/spandsp/
-EXTRACT_SUFX=	.tgz
+MASTER_SITES=	https://www.soft-switch.org/downloads/spandsp/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.soft-switch.org/downloads/spandsp/
+HOMEPAGE=	https://www.soft-switch.org/downloads/spandsp/
 COMMENT=	Library of DSP functions for telephony
 LICENSE=	gnu-lgpl-v2.1
 
-WRKSRC=		${WRKDIR}/spandsp-0.0.6
 GNU_CONFIGURE=	yes
 USE_TOOLS+=	gsed pkg-config
 USE_LANGUAGES=	c c++

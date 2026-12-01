@@ -1,27 +1,31 @@
-# $NetBSD: Makefile,v 1.19 2016/03/05 11:29:39 jperkin Exp $
-#
+# $NetBSD: Makefile,v 1.74 2026/08/24 08:42:32 adam Exp $
 
-DISTNAME=	shibboleth-sp-2.5.5
-PKGREVISION=	1
+DISTNAME=	shibboleth-sp-3.5.2
+PKGREVISION=	
+PKGREVISION=	4
 CATEGORIES=	www
-MASTER_SITES=	http://www.shibboleth.net/downloads/service-provider/${PKGVERSION_NOREV}/
+MASTER_SITES=	http://shibboleth.net/downloads/service-provider/${PKGVERSION_NOREV}/
 
-MAINTAINER=	pettai@NetBSD.org
+MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	http://shibboleth.net/
 COMMENT=	Shibboleth2 Service Provider
 LICENSE=	apache-2.0
 
 BUILD_DEFS+=	VARBASE
 
-GNU_CONFIGURE=	yes
+GNU_CONFIGURE=		yes
 CONFIGURE_ARGS+=	--with-xmltooling=${PREFIX}
 CONFIGURE_ARGS+=	--localstatedir=${VARBASE}
+CONFIGURE_ARGS+=	--with-boost=${BUILDLINK_PREFIX.boost-libs}
+USE_TOOLS+=		pkg-config
 
 EGDIR=		${PREFIX}/share/examples/shibboleth
 SHIB_CONFDIR=	${PKG_SYSCONFDIR}/shibboleth
 
 USE_LIBTOOL=	yes
-USE_LANGUAGES=	c c++
+USE_LANGUAGES=	c c++11
+
+CFLAGS.SunOS+=	-fpermissive
 
 RCD_SCRIPTS=	shibd
 
@@ -30,11 +34,11 @@ APACHE_MODULE=	YES
 PLIST_SUBST+=	PKG_APACHE_NUM=${PKG_APACHE:S/apache//}
 
 SUBST_CLASSES+=		paths
-SUBST_FILES.paths=	${WRKSRC}/configs/Makefile.in
-SUBST_FILES.paths+=	${WRKSRC}/configs/keygen.sh
-SUBST_STAGE.paths=	post-patch
-SUBST_SED.paths=	-e 's,@EGDIR@,${EGDIR},'
-SUBST_SED.paths+=	-e 's,@SHIB_CONFDIR@,${SHIB_CONFDIR},'
+SUBST_FILES.paths=	configs/Makefile.in
+SUBST_FILES.paths+=	configs/keygen.sh
+SUBST_STAGE.paths=	pre-configure
+SUBST_VARS.paths=	EGDIR
+SUBST_VARS.paths+=	SHIB_CONFDIR
 
 REPLACE_BASH=	configs/metagen.sh
 
@@ -44,8 +48,6 @@ CONF_FILES+=	${EGDIR}/native.logger \
 			${SHIB_CONFDIR}/native.logger
 CONF_FILES+=	${EGDIR}/shibd.logger \
 			${SHIB_CONFDIR}/shibd.logger
-CONF_FILES+=	${EGDIR}/syslog.logger \
-			${SHIB_CONFDIR}/syslog.logger
 CONF_FILES+=	${EGDIR}/shibboleth2.xml \
 			${SHIB_CONFDIR}/shibboleth2.xml
 CONF_FILES+=	${EGDIR}/attribute-map.xml \
@@ -56,8 +58,6 @@ CONF_FILES+=	${EGDIR}/protocols.xml \
 			${SHIB_CONFDIR}/protocols.xml
 CONF_FILES+=	${EGDIR}/security-policy.xml \
 			${SHIB_CONFDIR}/security-policy.xml
-CONF_FILES+=	${EGDIR}/accessError.html \
-			${SHIB_CONFDIR}/accessError.html
 CONF_FILES+=	${EGDIR}/sessionError.html \
 			${SHIB_CONFDIR}/sessionError.html
 CONF_FILES+=	${EGDIR}/metadataError.html \

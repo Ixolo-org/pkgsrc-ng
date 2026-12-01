@@ -1,16 +1,19 @@
-# $NetBSD: Makefile,v 1.60 2016/09/29 18:02:09 morr Exp $
+# $NetBSD: Makefile,v 1.122.2.4 2026/11/20 14:01:38 maya Exp $
 
 DISTNAME=		wordpress-${VERSION}
-VERSION=		4.6.1
+PKGNAME=		${PHP_PKG_PREFIX}-${DISTNAME}
+VERSION=		7.0.9
 CATEGORIES=		www
-MASTER_SITES=		http://wordpress.org/
+MASTER_SITES=		https://wordpress.org/
 
-MAINTAINER=		morr@NetBSD.org
-HOMEPAGE=		http://wordpress.org/
+MAINTAINER=		taca@NetBSD.org
+HOMEPAGE=		https://wordpress.org/
 COMMENT=		Blogging tool written in php
 LICENSE=		gnu-gpl-v2
 
 USE_TOOLS+=		pax
+
+PHP_VERSIONS_ACCEPTED=	74 82 83 84 85
 
 .include "../../mk/bsd.prefs.mk"
 .include "../../lang/php/phpversion.mk"
@@ -37,18 +40,17 @@ OWN_DIRS_PERMS+=	${WPHOME}/wp-content/uploads \
 
 INSTALLATION_DIRS+=	${DOCDIR} ${WPHOME} ${EGDIR}
 
-DEPENDS+=		${PHP_PKG_PREFIX}-mysql>=5.6.0:../../databases/php-mysql
-DEPENDS+=		${PHP_PKG_PREFIX}-gd>=5.6.0:../../graphics/php-gd
-DEPENDS+=		${PHP_PKG_PREFIX}-curl>=5.6.0:../../www/php-curl
-DEPENDS+=		${PHP_PKG_PREFIX}-zip>=5.6.0:../../archivers/php-zip
-DEPENDS+=		${PHP_PKG_PREFIX}-zlib>=5.6.0:../../archivers/php-zlib
-PHP_VERSIONS_ACCEPTED=	56
+DEPENDS+=		${PHP_PKG_PREFIX}-mysqli>=${PHP_BASE_VERS}:../../databases/php-mysqli
+DEPENDS+=		${PHP_PKG_PREFIX}-gd>=${PHP_BASE_VERS}:../../graphics/php-gd
+DEPENDS+=		${PHP_PKG_PREFIX}-curl>=${PHP_BASE_VERS}:../../www/php-curl
+DEPENDS+=		${PHP_PKG_PREFIX}-zip>=${PHP_BASE_VERS}:../../archivers/php-zip
+DEPENDS+=		${PHP_PKG_PREFIX}-zlib>=${PHP_BASE_VERS}:../../archivers/php-zlib
 
 SUBST_CLASSES+=		conf
 SUBST_MESSAGE.conf=	Fixing pathnames in configuration file.
-SUBST_STAGE.conf=	post-patch
+SUBST_STAGE.conf=	pre-configure
 SUBST_FILES.conf=	../wordpress.conf
-SUBST_SED.conf=		-e "s,@WPHOME@,${WPHOME},g"
+SUBST_VARS.conf=	WPHOME
 .if !empty(PKG_OPTIONS:Map-php) && ${PKG_APACHE} == "apache24"
 SUBST_SED.conf+=	-e "/Order allow,deny/d"
 SUBST_SED.conf+=	-e "s,Allow from all,Require all granted,g"

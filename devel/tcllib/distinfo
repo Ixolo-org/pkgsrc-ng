@@ -1,7 +1,5 @@
-$NetBSD: distinfo,v 1.7 2015/11/03 03:29:35 agc Exp $
+$NetBSD: distinfo,v 1.15 2025/02/25 12:11:48 scole Exp $
 
-SHA1 (tcllib-1.15.tar.bz2) = 7130ee20c0fe7fc720288886b9ecb449899e0d6d
-RMD160 (tcllib-1.15.tar.bz2) = dcc5b8d180da1fc3ebc9d620a18c5cd063f33d32
-SHA512 (tcllib-1.15.tar.bz2) = 544b1193266e860eb59a4c313645376bba8488711b2afc629d99d0e719252db79caae73022ae1dc21dc123f949fa8930f81112c3f80328fc83952b64f93ca3c4
-Size (tcllib-1.15.tar.bz2) = 5030648 bytes
-SHA1 (patch-modules_html_html.tcl) = dcd6b9c809990e429bb65084aee3a500af05e40d
+BLAKE2s (tcllib-2.0.tar.gz) = 09b85e686e60c535b2c31a5795ed858954c634ba8f03cb6185cdaa668e79148d
+SHA512 (tcllib-2.0.tar.gz) = fdb2cf402a90f1002189a108076ec0f407916ca90bfb172d974e6347547feb2e30167cd3bec63ea2b63a0632f1dabd2012d7eeff2679927d676b12e83fe5b168
+Size (tcllib-2.0.tar.gz) = 18903838 bytes

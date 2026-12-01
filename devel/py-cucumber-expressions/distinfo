@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2026/06/01 19:57:00 adam Exp $
+
+BLAKE2s (cucumber_expressions-19.0.1.tar.gz) = 85da8ff68c6c3c0e86b3b13ea18ec6ccb1ae48710103504ba0152841fa72d4a6
+SHA512 (cucumber_expressions-19.0.1.tar.gz) = b4c48b6885270e5481bdecbf5038037c13011821b3424783bbb851c4deccf7a64adfa8ba45d5bde1d2c59578d0b5ce1b1991703826d10fd227965e77edae2dca
+Size (cucumber_expressions-19.0.1.tar.gz) = 13743 bytes

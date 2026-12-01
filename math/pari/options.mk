@@ -1,4 +1,4 @@
-# $NetBSD: options.mk,v 1.12 2016/03/03 13:28:22 wiz Exp $
+# $NetBSD: options.mk,v 1.16 2023/07/06 13:05:26 jperkin Exp $
 
 PKG_OPTIONS_VAR=	PKG_OPTIONS.pari
 PKG_SUPPORTED_OPTIONS=	doc gmp x11
@@ -10,13 +10,15 @@ PKG_SUGGESTED_OPTIONS=	doc gmp
 
 PLIST_VARS+=		doc
 .if !empty(PKG_OPTIONS:Mdoc)
-BUILD_DEPENDS+=		tex-amsfonts>=3.0:../../fonts/tex-amsfonts
-BUILD_DEPENDS+=		tex-pdftex>=1.40.11:../../print/tex-pdftex
-BUILD_DEPENDS+=		dvipsk-[0-9]*:../../print/dvipsk
+TOOL_DEPENDS+=		tex-amsfonts>=3.0:../../fonts/tex-amsfonts
+TOOL_DEPENDS+=		tex-ec-[0-9]*:../../fonts/tex-ec
+TOOL_DEPENDS+=		tex-metafont-[0-9]*:../../fonts/tex-metafont
+TOOL_DEPENDS+=		tex-latex-bin-[0-9]*:../../print/tex-latex-bin
+TOOL_DEPENDS+=		dvipsk-[0-9]*:../../print/dvipsk
 PLIST.doc=		yes
 BUILD_TARGET+=		doc
 INSTALL_TARGET+=	install-doc
-MAKE_ENV+=		PDFTEX=${LOCALBASE}/bin/pdftex
+#MAKE_ENV+=		PDFTEX=${PREFIX}/bin/pdftex
 .endif
 
 PLIST_VARS+=		nogmp gmp
@@ -41,6 +43,4 @@ CONFIGURE_ENV+=		Xincroot=${X11BASE}/include
 .include "../../x11/fltk13/buildlink3.mk"
 .else
 CONFIGURE_ARGS+=	--graphic=none
-# don't let the configure script find an installed fltk
-CONFIGURE_ARGS+=	--with-fltk={BUILDLINK_DIR:Q}/nonexistent
 .endif

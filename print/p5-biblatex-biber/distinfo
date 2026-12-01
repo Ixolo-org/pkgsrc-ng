@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2016/04/23 21:37:47 markd Exp $
+$NetBSD: distinfo,v 1.17 2026/03/29 01:24:57 markd Exp $
 
-SHA1 (biblatex-biber-2.4/biblatex-biber.tar.gz) = ff482d4d717739b01bc658262e13b23b8fc44d36
-RMD160 (biblatex-biber-2.4/biblatex-biber.tar.gz) = 4d4330e41bdf081727866d7565f13aca347f67aa
-SHA512 (biblatex-biber-2.4/biblatex-biber.tar.gz) = 6f3b8c2f3b4171a276ad7d5bc16ad78fbecf5bab6b5232c13970af9a0540ab35fbce192f965030f86a06b7ccf3d93958cc1583495948e4b1f65c3b759e3186e2
-Size (biblatex-biber-2.4/biblatex-biber.tar.gz) = 1062340 bytes
+BLAKE2s (biber-2.21.tar.gz) = 08f35c048dee1d1db115c647c1d2cf78fc2c55ad3905955c14cd58bf5a9b289b
+SHA512 (biber-2.21.tar.gz) = 6826328b8df11454a26c1856164f070079613b92d8200790a020b4fcc417bb74fefc16f7118afe3b45400dba58fb891e618bdca6658e3eb86510341ed48f2e0e
+Size (biber-2.21.tar.gz) = 1650331 bytes

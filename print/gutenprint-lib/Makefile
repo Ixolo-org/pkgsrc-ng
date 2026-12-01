@@ -1,22 +1,24 @@
-# $NetBSD: Makefile,v 1.63 2016/09/07 00:20:33 gdt Exp $
+# $NetBSD: Makefile,v 1.146 2026/09/02 19:04:09 wiz Exp $
 
-VERSION=	5.2.11
-DISTNAME=	gutenprint-${VERSION}
-PKGNAME=	gutenprint-lib-${VERSION}
+INSTALLVERSION=	5.3
+VERSION=	${INSTALLVERSION}.5
+# Upstream and Pkgsrc RC indicators
+#VERSION_RCU=	-pre1
+#VERSION_RCP=	a1
+DISTNAME=	gutenprint-${VERSION}${VERSION_RCU}
+PKGNAME=	gutenprint-lib-${VERSION}${VERSION_RCP}
+PKGREVISION=	9
+#PKGREVISION=	0
 CATEGORIES=	print
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=gimp-print/}
-EXTRACT_SUFX=	.tar.bz2
+EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	gdt@NetBSD.org
+HOMEPAGE=	https://gutenprint.sourceforge.net/
 COMMENT=	Drivers for Canon, Epson, Lexmark, and PCL printers
-HOMEPAGE=	http://gutenprint.sourceforge.net/
-
 LICENSE=	gnu-gpl-v2
 
-PREV_PKGPATH=	print/gutenprint51-lib
-
-INSTALLVERSION=	5.2
-PLIST_SUBST+=	INSTALLVERSION=${INSTALLVERSION}
+PLIST_SUBST+=		INSTALLVERSION=${INSTALLVERSION}
 PRINT_PLIST_AWK+=	{ gsub("gutenprint/${INSTALLVERSION}", \
 				"gutenprint/$${INSTALLVERSION}") }
 PRINT_PLIST_AWK+=	{ gsub(".${INSTALLVERSION}$$", \
@@ -26,10 +28,8 @@ USE_TOOLS+=		gmake lex pkg-config perl:run
 USE_PKGLOCALEDIR=	YES
 USE_LIBTOOL=		YES
 
-# gcc 3.3.3 either can't compile this, or needs huge amounts of RAM (0.5G+).
-# Observed on NetBSD/i386 3 and confirmed with upstream.  Apparently it's
-# just 3.3.3 - there are no known issues with 2.95 or 4.x.
-USE_LANGUAGES+=		c99
+USE_LANGUAGES+=		c
+USE_CC_FEATURES+=	gnu11
 
 GNU_CONFIGURE=		YES
 
@@ -70,46 +70,29 @@ CONFIGURE_ARGS+=	--disable-translated-cups-ppds
 # escputil is a utility for Epson printers.  It should arguably be in
 # a split package, but it's small and useful so splitting isn't worth
 # the effort.
-CONFIGURE_ARGS+= --enable-escputil
+CONFIGURE_ARGS+=	--enable-escputil
 
-# test pattern generator.  Small, so let it be built
+# test pattern generator.  Small, so let it be built.
 #CONFIGURE_ARGS+=	--enable-test
 #CONFIGURE_ARGS+=	--enable-testpattern
 
 # CUPS support, on by default.  This should be in a split package.
 #CONFIGURE_ARGS+=	--with-cups
 
-# 201105: Reevaluate what this means and whether we want it.
-# Foomatic support.  This should be in a split package, if at all.
-CONFIGURE_ARGS+=	--without-foomatic
-CONFIGURE_ARGS+=	--without-foomatic3
-
-# Ghostscript support.  This should be in a split package, if at all.
-CONFIGURE_ARGS+=	--without-ghostscript
-
 # Something in gutenprint seems to use readline, but it's not clear
 # why, so just disable it to reduce dependencies.
 CONFIGURE_ARGS+=	--without-readline
 
-# gimp2 plugin, on by default, and named gutenprint
-#CONFIGURE_ARGS+=	--with-gimp2
-#CONFIGURE_ARGS+=	--with-gimp2-as-gutenprint
-
 # XXX Make command.types be a CONF_FILE
 
-# Tests fail unless the package is installed because they use
-# /usr/pkg/libexec/cups/filter/rastertogutenprint.5.2 rather than
-# the pre-installed version.  Reported upstream 20150910.
+# XXX Replace patch-aa with SUBST_SED to use PREFIX rather than hard-coded /usr/pkg.
+
 TEST_TARGET=		check
 
 # A libintl is optional in gutenprint.
 .include "../../devel/gettext-lib/buildlink3.mk"
 
-# gutenprint-gimp: gimp plugin
-.include "../../graphics/gimp/buildlink3.mk"
-.include "../../x11/gtk2/buildlink3.mk"
-
 # gutenprint-cups: cups support
-.include "../../print/cups15/buildlink3.mk"
+.include "../../print/cups-base/buildlink3.mk"
 
 .include "../../mk/bsd.pkg.mk"

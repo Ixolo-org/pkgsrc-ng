@@ -1,20 +1,26 @@
-# $NetBSD: Makefile,v 1.56 2016/08/01 09:25:20 wiz Exp $
+# $NetBSD: Makefile,v 1.147 2026/09/02 19:05:00 wiz Exp $
 
-DISTNAME=	lighttpd-1.4.41
+DISTNAME=	lighttpd-1.4.83
+PKGREVISION=	1
 CATEGORIES=	www
-MASTER_SITES=	http://download.lighttpd.net/lighttpd/releases-1.4.x/
+MASTER_SITES=	https://download.lighttpd.net/lighttpd/releases-1.4.x/
 EXTRACT_SUFX=	.tar.xz
 
-MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.lighttpd.net/
+MAINTAINER=	schmonz@NetBSD.org
+HOMEPAGE=	https://www.lighttpd.net/
 COMMENT=	Fast, light-footprint HTTP server
 LICENSE=	modified-bsd
 
-USE_LIBTOOL=		yes
-SHLIBTOOL_OVERRIDE=	# empty
-GNU_CONFIGURE=		yes
-GNU_CONFIGURE_LIBSUBDIR=${PKGBASE}
-CONFIGURE_ARGS+=	--with-pcre
+USE_LIBTOOL=			yes
+SHLIBTOOL_OVERRIDE=		# empty
+USE_TOOLS+=			autoconf automake autoreconf m4 pkg-config perl:test
+GNU_CONFIGURE=			yes
+GNU_CONFIGURE_LIBSUBDIR=	${PKGBASE}
+CONFIGURE_ARGS+=		--with-pcre2
+CONFIGURE_ARGS+=		--with-xxhash
+# used for digest auth when no SSL library is available
+CONFIGURE_ARGS+=		--without-nettle
+TEST_TARGET=			check
 
 DOCDIR=			${PREFIX}/share/doc/${PKGBASE}
 EGDIR=			${PREFIX}/share/examples/${PKGBASE}
@@ -30,10 +36,13 @@ CONF_FILES+=		${EGDIR}/${file:Q} ${PKG_SYSCONFDIR}/${file:Q}
 .endfor
 
 BUILD_DEFS+=		VARBASE LIGHTTPD_LOGDIR LIGHTTPD_STATEDIR
+BUILD_DEFS+=		LIGHTTPD_CACHEDIR LIGHTTPD_HOMEDIR
 BUILD_DEFS+=		LIGHTTPD_USER LIGHTTPD_GROUP
 
 .include "../../mk/bsd.prefs.mk"
 
+LIGHTTPD_CACHEDIR?=	${VARBASE}/cache/lighttpd
+LIGHTTPD_HOMEDIR?=	${VARBASE}/lib/lighttpd
 LIGHTTPD_LOGDIR?=	${VARBASE}/log/lighttpd
 LIGHTTPD_STATEDIR?=	${VARBASE}/run
 LIGHTTPD_USER?=		lighttpd
@@ -52,9 +61,13 @@ OWN_DIRS+=		${LIGHTTPD_STATEDIR}
 SUBST_CLASSES+=		path
 SUBST_MESSAGE.path=	Fixing config file paths
 SUBST_STAGE.path=	pre-configure
-SUBST_FILES.path=	doc/config/lighttpd.conf
+SUBST_FILES.path=	doc/config/lighttpd.annotated.conf doc/lighttpd.8
 SUBST_VARS.path=	LIGHTTPD_LOGDIR LIGHTTPD_STATEDIR LIGHTTPD_USER \
-			LIGHTTPD_GROUP PKG_SYSCONFDIR
+			LIGHTTPD_CACHEDIR LIGHTTPD_HOMEDIR              \
+			LIGHTTPD_GROUP PKG_SYSCONFDIR VARBASE
+
+pre-configure:
+	cd ${WRKSRC} && ${CONFIG_SHELL} ./autogen.sh
 
 post-install:
 	set -e; cd ${WRKSRC}/doc;				\
@@ -69,7 +82,8 @@ post-install:
 	done;							\
 	${INSTALL_DATA} config/vhosts.d/*.template ${DESTDIR}${EGDIR}/vhosts.d
 
-.include "../../devel/pcre/buildlink3.mk"
+.include "../../devel/xxhash/buildlink3.mk"
+.include "../../devel/pcre2/buildlink3.mk"
 .include "../../devel/zlib/buildlink3.mk"
 .include "../../mk/dlopen.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

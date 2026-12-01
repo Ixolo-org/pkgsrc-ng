@@ -1,0 +1,16 @@
+@comment $NetBSD: PLIST,v 1.4 2025/10/28 10:07:05 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/entry_points.txt
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/matplotlib_inline/__init__.py
+${PYSITELIB}/matplotlib_inline/__init__.pyc
+${PYSITELIB}/matplotlib_inline/__init__.pyo
+${PYSITELIB}/matplotlib_inline/backend_inline.py
+${PYSITELIB}/matplotlib_inline/backend_inline.pyc
+${PYSITELIB}/matplotlib_inline/backend_inline.pyo
+${PYSITELIB}/matplotlib_inline/config.py
+${PYSITELIB}/matplotlib_inline/config.pyc
+${PYSITELIB}/matplotlib_inline/config.pyo
+${PYSITELIB}/matplotlib_inline/py.typed

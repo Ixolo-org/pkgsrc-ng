@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2026/09/06 10:05:13 markd Exp $
+
+BLAKE2s (knotifyconfig-6.29.0.tar.xz) = fc5b4ccf0530d6d648cada24963ce264d96ffed7841c0a4df96a70afdb044f45
+SHA512 (knotifyconfig-6.29.0.tar.xz) = 6c1e1771047ad5cd7fac376e34c3261cdd600eea6766186eea487ba56a12ffa368893e52107508b002487bc33aa7076419231760b5ccd2ba57aa4b6b94b75763
+Size (knotifyconfig-6.29.0.tar.xz) = 2318352 bytes

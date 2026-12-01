@@ -1,0 +1,15 @@
+$NetBSD: patch-include_functions,v 1.4 2026/03/23 19:12:51 kim Exp $
+
+Set location of default profiles.
+
+--- include/functions.orig	2025-10-23 00:00:00.000000000 +0000
++++ include/functions	2026-03-23 18:09:39.647838507 +0000
+@@ -434,7 +434,7 @@
+             if [ ${USE_CWD} -eq 1 ]; then
+                 tPROFILE_TARGETS="."
+             else
+-                tPROFILE_TARGETS="/usr/local/etc/lynis /etc/lynis /usr/local/lynis ."
++                tPROFILE_TARGETS="@CONFDIR@ /usr/local/lynis ."
+             fi
+             for PNAME in ${tPROFILE_NAMES}; do
+                 for PLOC in ${tPROFILE_TARGETS}; do

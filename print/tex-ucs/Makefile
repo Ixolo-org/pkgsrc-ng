@@ -1,11 +1,12 @@
-# $NetBSD: Makefile,v 1.13 2015/04/25 05:20:08 markd Exp $
+# $NetBSD: Makefile,v 1.16 2024/02/17 01:40:11 markd Exp $
 
 DISTNAME=	ucs
-PKGNAME=	tex-${DISTNAME}-2.2
-TEXLIVE_REV=	35853
+PKGNAME=	tex-${DISTNAME}-2.4
+TEXLIVE_REV=	68759
 
 MAINTAINER=	minskim@NetBSD.org
-COMMENT=	Extended UTF-8 input encoding for LaTeX
+HOMEPAGE=	https://ctan.org/pkg/ucs
+COMMENT=	Extended UTF-8 input encoding support for LaTeX
 LICENSE=	lppl-1.3c
 
 DEPENDS+=	tex-graphics-[0-9]*:../../print/tex-graphics

@@ -1,16 +1,16 @@
-# $NetBSD: Makefile,v 1.2 2016/08/03 10:23:39 adam Exp $
+# $NetBSD: Makefile,v 1.41 2026/09/02 19:05:35 wiz Exp $
 
-PKGREVISION= 1
+PKGREVISION= 6
 .include "../../meta-pkgs/xfce4/Makefile.common"
 
-DISTNAME=	xfce4-indicator-plugin-2.3.3
+DISTNAME=	xfce4-indicator-plugin-2.4.3
 CATEGORIES=	x11
-MASTER_SITES=	http://archive.xfce.org/src/panel-plugins/xfce4-indicator-plugin/2.3/
+MASTER_SITES=	https://archive.xfce.org/src/panel-plugins/xfce4-indicator-plugin/2.4/
 
-HOMEPAGE=	http://goodies.xfce.org/projects/panel-plugins/xfce4-indicator-plugin
+HOMEPAGE=	https://goodies.xfce.org/projects/panel-plugins/xfce4-indicator-plugin
 COMMENT=	Xfce indicator plugin
 
-.include "../../devel/libindicator3/buildlink3.mk"
 .include "../../graphics/hicolor-icon-theme/buildlink3.mk"
+.include "../../sysutils/libayatana-indicator/buildlink3.mk"
 .include "../../x11/xfce4-panel/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

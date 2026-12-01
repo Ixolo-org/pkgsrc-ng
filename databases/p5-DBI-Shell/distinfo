@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2015/11/03 01:56:18 agc Exp $
+$NetBSD: distinfo,v 1.9 2024/12/08 02:37:23 wen Exp $
 
-SHA1 (DBI-Shell-11.95.tar.gz) = 2f32afb2df7c63f36d81ff0f4eddb7d6b3c2d9ff
-RMD160 (DBI-Shell-11.95.tar.gz) = edbd341fea49cf9faab7e4ccb9c5faa7b260cd28
-SHA512 (DBI-Shell-11.95.tar.gz) = a19fa2573dc20cb6844a523653f588da1eca56b4e8138b789cd7aa5c50b255ee4b374eda9baae588b5bdcd42183c9384f1fb8234d11022e02cb7f81dc0bd6c84
-Size (DBI-Shell-11.95.tar.gz) = 51147 bytes
+BLAKE2s (DBI-Shell-11.98.tar.gz) = 9e845d7bd244894d9bc6e7b921ed7f77615102612de93667463e3081b9e2a860
+SHA512 (DBI-Shell-11.98.tar.gz) = f21b90b6c937dc22eac8bbd0544a380a0abdc74f1b2d24737428a26a006c696274034dea1ce8e01178f14edcb0468d5f9c4b04463943018034f6c4acd5b5a6e1
+Size (DBI-Shell-11.98.tar.gz) = 58053 bytes

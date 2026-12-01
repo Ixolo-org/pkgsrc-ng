@@ -1,13 +1,15 @@
-# $NetBSD: Makefile,v 1.2 2014/08/08 21:31:06 wiz Exp $
+# $NetBSD: Makefile,v 1.8 2026/09/02 19:00:50 wiz Exp $
 
-GST_PLUGINS1_NAME=	cdparanoia
-GST_PLUGINS1_DIRS=	ext/cdparanoia
-GST_PLUGINS1_FLAGS=	cdparanoia
+PKGNAME=	${DISTNAME:S/plugins/plugins1/:S/-base/-cdparanoia/}
+PKGREVISION=	1
+CATEGORIES=	audio gnome
+
+COMMENT=	Open source multimedia framework - CD audio plugin
+
+GST_EXT_BUILD=	# defined
+GST_PLUGINS+=	cdparanoia
 
 .include "../../multimedia/gst-plugins1-base/Makefile.common"
-
-CPPFLAGS+=	-I${BUILDLINK_PREFIX.cdparanoia}/include/cdparanoia
-
-BUILDLINK_API_DEPENDS.cdparanoia+= cdparanoia>=3.0.10.2
+.include "../../multimedia/gst-plugins1-base/buildlink3.mk"
 .include "../../audio/cdparanoia/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

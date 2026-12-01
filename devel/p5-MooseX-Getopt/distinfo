@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.27 2016/07/15 11:52:17 wen Exp $
+$NetBSD: distinfo,v 1.35 2025/09/21 09:42:56 wen Exp $
 
-SHA1 (MooseX-Getopt-0.71.tar.gz) = 7815382a78a0a16036da0263255c573c94dc2563
-RMD160 (MooseX-Getopt-0.71.tar.gz) = 12785782d6617f409d3b98ebca611011c019e9ed
-SHA512 (MooseX-Getopt-0.71.tar.gz) = cc3c24e545dcd9459340699552b38927a0f2fe114dcaab1201033b501397522e1faf5fbf09f4fa45df006035871e5fab058c682c000f5e1f1a576b4a36a9ed5c
-Size (MooseX-Getopt-0.71.tar.gz) = 54544 bytes
+BLAKE2s (MooseX-Getopt-0.78.tar.gz) = eccb9e5a7f6b7519affdf3f9095c4bdfa54a72fd3c7eb418892bc3efeb6914fe
+SHA512 (MooseX-Getopt-0.78.tar.gz) = 25799188bacbb7751122f03d1df78a57d1d41fe2e2b40fc82f74a68eca5ccb2e0d036cfd4793b2367d4404ddae57199aa08e87ce5b3542f23e72dc16af77dd4b
+Size (MooseX-Getopt-0.78.tar.gz) = 56008 bytes

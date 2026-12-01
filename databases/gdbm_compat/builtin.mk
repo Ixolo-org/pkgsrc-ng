@@ -1,4 +1,4 @@
-# $NetBSD: builtin.mk,v 1.4 2013/11/23 11:29:35 obache Exp $
+# $NetBSD: builtin.mk,v 1.6 2019/11/02 15:38:00 rillig Exp $
 
 BUILTIN_PKG:=			gdbm_compat
 BUILTIN_FIND_HEADERS_VAR=	NDBM_H
@@ -17,7 +17,7 @@ IS_BUILTIN.gdbm_compat=	no
 IS_BUILTIN.gdbm_compat=	yes
 .  endif
 .endif
-MAKEVARS+=	IS_BUILTIN.gdbm_compat
+MAKEVARS+=		IS_BUILTIN.gdbm_compat
 
 ##
 ## Include databases/gdbm/builtin.mk so that BUILTIN_PKG.gdbm and
@@ -52,7 +52,7 @@ USE_BUILTIN.gdbm_compat=	yes
 .      for _dep_ in ${BUILDLINK_API_DEPENDS.gdbm_compat}
 .        if !empty(USE_BUILTIN.gdbm_compat:M[yY][eE][sS])
 USE_BUILTIN.gdbm_compat!=						\
-	if ${PKG_ADMIN} pmatch ${_dep_:Q} ${BUILTIN_PKG.gdbm_compat:Q}; then \
+	if ${PKG_ADMIN} pmatch ${_dep_:Q} ${BUILTIN_PKG.gdbm_compat}; then \
 		${ECHO} "yes";						\
 	else								\
 		${ECHO} "no";						\
@@ -62,4 +62,4 @@ USE_BUILTIN.gdbm_compat!=						\
 .    endif
 .  endif
 .endif
-MAKEVARS+=	USE_BUILTIN.gdbm_compat
+MAKEVARS+=			USE_BUILTIN.gdbm_compat

@@ -1,20 +1,23 @@
-# $NetBSD: options.mk,v 1.16 2014/08/30 11:20:38 adam Exp $
+# $NetBSD: options.mk,v 1.24 2026/05/15 17:00:56 wiz Exp $
 
 PKG_OPTIONS_VAR=	PKG_OPTIONS.pango
-PKG_SUPPORTED_OPTIONS=	libthai quartz x11
+PKG_SUPPORTED_OPTIONS=	introspection libthai x11
 PKG_SUGGESTED_OPTIONS=	x11
+
+PKG_SUGGESTED_OPTIONS+=	${${USE_CROSS_COMPILE:tl} == "yes":?:introspection}
 
 .include "../../mk/bsd.options.mk"
 
-PLIST_VARS+=		coretext quartz x11 thai
+PLIST_VARS+=	introspection
+PLIST_VARS+=	x11
 
 ###
 ### X11 support
 ###
 .if !empty(PKG_OPTIONS:Mx11)
 # fix for pangox.pc
-CONFIGURE_ENV+=		X_EXTRA_LIBS=${COMPILER_RPATH_FLAG}${X11BASE}/lib
-PLIST.x11=		yes
+PLIST.x11=	yes
+MESON_ARGS+=	-Dxft=enabled
 BUILDLINK_API_DEPENDS.Xft2+=	Xft2>=2.1.7nb3
 .include "../../x11/libXft/buildlink3.mk"
 .include "../../x11/libXrender/buildlink3.mk"
@@ -22,31 +25,31 @@ BUILDLINK_API_DEPENDS.Xft2+=	Xft2>=2.1.7nb3
 BUILDLINK_DEPMETHOD.libXt?=	build # only for configure
 .include "../../x11/libXt/buildlink3.mk"
 .else
-CONFIGURE_ARGS+=	--without-x
-CONFIGURE_ARGS+=	--without-xft
+MESON_ARGS+=	-Dxft=disabled
+.endif
+
+###
+### gobject-introspection
+###
+.if !empty(PKG_OPTIONS:Mintrospection)
+PLIST.introspection=	yes
+MESON_ARGS+=	-Dintrospection=enabled
+TOOL_DEPENDS+=	glib2-introspection-[0-9]*:../../devel/glib2-introspection
+BUILDLINK_DEPMETHOD.gobject-introspection=	build
+BUILDLINK_API_DEPENDS.gobject-introspection+=	gobject-introspection>=1.84.0
+.include "../../devel/gobject-introspection/buildlink3.mk"
+.else
+MESON_ARGS+=	-Dintrospection=disabled
 .endif
 
 ###
 ### Thai language support
 ###
 .if !empty(PKG_OPTIONS:Mlibthai)
-PLIST.thai=		yes
+MESON_ARGS+=	-Dlibthai=enabled
 .include "../../devel/libthai/buildlink3.mk"
+.else
+MESON_ARGS+=	-Dlibthai=disabled
 .endif
 
 .include "../../mk/bsd.prefs.mk"
-
-###
-### Quartz "support"
-###
-.if ${OPSYS} == "Darwin"
-### always looks for system CoreText
-.  if empty(MACHINE_PLATFORM:MDarwin-[1-8].*-*)
-### CoreText is only available in 10.5 or newer
-PLIST.coretext=		yes
-.  endif
-.  if !empty(PKG_OPTIONS:Mquartz)
-### installs its coretext header file if cairo was built with "quartz" option
-PLIST.quartz=		yes
-.  endif
-.endif

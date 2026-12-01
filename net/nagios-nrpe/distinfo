@@ -1,7 +1,5 @@
-$NetBSD: distinfo,v 1.7 2015/11/04 00:35:13 agc Exp $
+$NetBSD: distinfo,v 1.11 2023/05/30 10:45:30 markd Exp $
 
-SHA1 (nrpe-2.15.tar.gz) = 45f434758c547c0af516e8b3324717f8dcd100a3
-RMD160 (nrpe-2.15.tar.gz) = e98893d447f3dd9a91e5f55f3b1e50594e84fd9b
-SHA512 (nrpe-2.15.tar.gz) = 03ce9774b5112d03235dc9da075770d89d1bcc5ffa5faf221ff7ea8ec5c92ded1e1ae9222581a87cf53736d190ac047e1acce7edc2f31f26c432d786cdef0e73
-Size (nrpe-2.15.tar.gz) = 419695 bytes
-SHA1 (patch-aa) = f3861f83f45fc6bbfa9a21041c75e1428bf861e7
+BLAKE2s (nrpe-4.1.0.tar.gz) = 36247f5755a76dc85e6f1428f8f26fa8221fb31924647a5d2d7e9c24285ceec8
+SHA512 (nrpe-4.1.0.tar.gz) = a47935eecc65d646737166f98f5f160e3d1d5bbd245e006e8cd0758af75db083f870db6c02c1edd0d44cf9a91909ba26df8eee1620a7ac4d9f98032f2cce8981
+Size (nrpe-4.1.0.tar.gz) = 528228 bytes

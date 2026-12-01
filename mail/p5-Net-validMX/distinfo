@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 23:27:15 agc Exp $
+$NetBSD: distinfo,v 1.6 2024/07/29 03:11:04 wen Exp $
 
-SHA1 (Net-validMX-2.2.0.tar.gz) = 159b4c3576ea715b8fc0e387d2f35845920f7aa4
-RMD160 (Net-validMX-2.2.0.tar.gz) = 82e4ff36bde639c9944a2a34f1deed54f2ed5ed6
-SHA512 (Net-validMX-2.2.0.tar.gz) = b086a17a37178d3dcfef33d2aa82c6f5263ccc564fb85b7cc9fe0865b5ca0b39d59efe3d118430eb1b7506fa1fc9f815cba8868d871129da98526c23bc16ced7
-Size (Net-validMX-2.2.0.tar.gz) = 10418 bytes
+BLAKE2s (Net-validMX-2.5.2.tar.gz) = ea9b8ba01b5ea9edfde48167335a77ad1653c0717e451bfeddae24be49b64373
+SHA512 (Net-validMX-2.5.2.tar.gz) = dbf82da388a6e4e4f45f3ecb08fd4cf54741db5b6166a6a72e288f2556d47de08b557a1303d6b9ab3df2c76099cd3ba80a8deb6f5fc5b78091ba7a4ff1545e18
+Size (Net-validMX-2.5.2.tar.gz) = 24179 bytes

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.11 2026/08/28 10:53:28 adam Exp $
+
+BLAKE2s (jsonrpclib_pelix-1.2.0.tar.gz) = 40aa0aa7772b3f9a336fdf939ec09611323be27cde116d3f6bfab5c32c7b968a
+SHA512 (jsonrpclib_pelix-1.2.0.tar.gz) = af4b51176cdea481a1d53a72d9b0802ebe4f09fa0334b043df4eff6eb4d8502bf20be75c9a4d9e1bf1b77ee6b209454fa1dea69994a448f59909d5b710b9a29a
+Size (jsonrpclib_pelix-1.2.0.tar.gz) = 75763 bytes

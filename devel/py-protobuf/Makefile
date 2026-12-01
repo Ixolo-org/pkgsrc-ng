@@ -1,25 +1,21 @@
-# $NetBSD: Makefile,v 1.8 2016/08/06 11:45:24 kamil Exp $
+# $NetBSD: Makefile,v 1.100 2026/09/01 09:04:13 adam Exp $
 
-.include "../../devel/protobuf/Makefile.common"
+DISTNAME=	protobuf-7.36.1
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
+CATEGORIES=	devel python
+MASTER_SITES=	${MASTER_SITE_PYPI:=p/protobuf/}
 
-DISTNAME=	protobuf-python-${PROTOBUFVER}
-PKGNAME=	${PYPKGPREFIX}-${DISTNAME:S/-python//}
-CATEGORIES+=	python
-
-MAINTAINER=	khorben@defora.org
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://developers.google.com/protocol-buffers/
 COMMENT=	Python bindings for protobuf
+LICENSE=	modified-bsd
 
-PYSETUPSUBDIR=	python
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
 
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35
+USE_CXX_FEATURES=	c++17
+USE_LANGUAGES+=		c c++
 
-BUILD_DEPENDS+=	${PYPKGPREFIX}-gflags-[0-9]*:../../devel/py-gflags
-BUILD_DEPENDS+=	${PYPKGPREFIX}-google-apputils-[0-9]*:../../devel/py-google-apputils
-BUILD_DEPENDS+=	${PYPKGPREFIX}-dateutil-[0-9]*:../../time/py-dateutil
-BUILD_DEPENDS+=	${PYPKGPREFIX}-pytz-[0-9]*:../../time/py-pytz
+MAKE_ENV+=	PROTOC=${PREFIX}/bin/protoc
 
-EGG_NAME=	protobuf-${PKGVERSION_NOREV}
-
-.include "../../devel/protobuf/buildlink3.mk"
-.include "../../lang/python/egg.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

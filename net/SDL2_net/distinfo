@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 00:34:52 agc Exp $
+$NetBSD: distinfo,v 1.6 2022/08/22 10:52:46 wiz Exp $
 
-SHA1 (SDL2_net-2.0.0.tar.gz) = c7cf473b3adada23171df9f92b3117052eac69fa
-RMD160 (SDL2_net-2.0.0.tar.gz) = dab3e92b2995903c79d5800369690ea0bd9b8b50
-SHA512 (SDL2_net-2.0.0.tar.gz) = bf91f18bb1c62f00cccc3aa459c18c120afc3d8e16ee92c01762ef890f620b5346b1b62ca48ae0b848a062b49656e5f7a4c27d74788a8788357b5e36c1a767a2
-Size (SDL2_net-2.0.0.tar.gz) = 345724 bytes
+BLAKE2s (SDL2_net-2.2.0.tar.gz) = db4b0dcb9744e432e68111e62418d08c052fbbeee4e7598f14998a42e8ac3a16
+SHA512 (SDL2_net-2.2.0.tar.gz) = fa22f1a2c777aac6932551b5adc925288c424dc1af46a974fdb2e3579205b40b204db01d2a8c4048aa333a200efc241f784b9bc9276277e8ab4d23edb023ab69
+Size (SDL2_net-2.2.0.tar.gz) = 8707169 bytes

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2025/07/19 20:49:03 wiz Exp $
+
+BLAKE2s (pandoc-3.7.0.2.tar.gz) = 9034f4de786a7fd5c3296093888e05fef974cdee57cedf9518a8fc2295582012
+SHA512 (pandoc-3.7.0.2.tar.gz) = 85dd769272239b9283fbd5da3e55935c4350c7e064a86e544de9fdbd5ed432456c694d0a4761e1753773a40111388a61c00de7e334042e71ed97b7fc2acc51b8
+Size (pandoc-3.7.0.2.tar.gz) = 7561146 bytes

@@ -1,56 +1,42 @@
-# $NetBSD: Makefile,v 1.53 2016/07/16 08:19:22 wiz Exp $
+# $NetBSD: Makefile,v 1.103 2026/05/08 14:22:45 adam Exp $
 
-DISTNAME=	libgpg-error-1.24
+DISTNAME=	libgpg-error-1.61
 CATEGORIES=	security
-MASTER_SITES=	ftp://ftp.gnupg.org/gcrypt/libgpg-error/ \
-		ftp://ftp.ring.gr.jp/pub/net/gnupg/libgpg-error/ \
-		ftp://mirror.switch.ch/mirror/gnupg/libgpg-error/ \
-		ftp://ftp.freenet.de/pub/ftp.gnupg.org/gcrypt/libgpg-error/
+MASTER_SITES=	${MASTER_SITE_GNUPG:=libgpg-error/}
 EXTRACT_SUFX=	.tar.bz2
 
 MAINTAINER=	minskim@NetBSD.org
-HOMEPAGE=	http://www.gnupg.org/
+HOMEPAGE=	https://www.gnupg.org/software/libgpg-error/index.html
 COMMENT=	Definitions of common error values for all GnuPG components
 LICENSE=	gnu-gpl-v2 AND gnu-lgpl-v2.1
 
 USE_LIBTOOL=		yes
-USE_TOOLS+=		gmake
 USE_PKGLOCALEDIR=	yes
+USE_TOOLS+=		gmake
 GNU_CONFIGURE=		yes
-MAKE_ENV+=		LC_ALL="C"
-MAKE_JOBS_SAFE=		no
+CONFIGURE_ARGS+=	--enable-install-gpg-error-config
 INFO_FILES=		yes
+TEST_TARGET=		check
+
+PKGCONFIG_OVERRIDE+=		src/gpg-error.pc
+# compared to 'known good' values with rpath during build
+PKGCONFIG_OVERRIDE_STAGE=	post-build
 
 .include "../../mk/bsd.prefs.mk"
 
-.if !empty(USE_CROSS_COMPILE:M[yY][eE][sS])
+.if ${USE_CROSS_COMPILE:U:tl} == yes
 CONFIGURE_ENV+=		CC_FOR_BUILD=${NATIVE_CC:Q}
 .else
 CONFIGURE_ENV+=		CC_FOR_BUILD=${CC:Q}\ ${CFLAGS:M*:Q}
 .endif
 
-# XXX See HACKS
-.if ${OPSYS} == "IRIX" || !empty(MACHINE_PLATFORM:MNetBSD-[3-9]*)
-USE_TOOLS+=		awk
-.else
-USE_TOOLS+=		gawk
+.if ${MACHINE_PLATFORM:MDarwin-8.*-powerpc}
+CFLAGS+=	-D__DARWIN_UNIX03
 .endif
 
-.if !empty(MACHINE_PLATFORM:MSunOS-5.10-*)
+.if ${MACHINE_PLATFORM:MSunOS-5.10-*}
 LIBS+=	-lrt
 .endif
-
-# On Dragonfly i386, Pkgsrc libintl segfaults on bindtextdomain function
-# while locking a thread.  Until that's resolved, stop libgpg-error from
-# using NLS which invokes that function during initialization.
-PLIST_VARS+=	nls
-.if ${OPSYS} == "DragonFly" && ${MACHINE} == "i386"
-CONFIGURE_ARGS+=	--disable-nls
-.else
-PLIST.nls=	yes
-.endif
-
-TEST_TARGET=		check
 
 .include "../../converters/libiconv/buildlink3.mk"
 .include "../../devel/gettext-lib/buildlink3.mk"

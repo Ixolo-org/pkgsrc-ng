@@ -1,5 +1,4 @@
-# $NetBSD: Makefile,v 1.14 2014/10/09 13:44:49 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.16 2021/04/24 00:16:04 wiz Exp $
 
 DISTNAME=	factint-1.3
 PKGNAME=	gp-factint-1.3
@@ -9,7 +8,7 @@ MASTER_SITES=	http://www.cip.mathematik.uni-stuttgart.de/~kohlsn/factint/
 EXTRACT_SUFX=	.zoo
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.gap-system.org/Share/factint.html
+#HOMEPAGE=	http://www.gap-system.org/Share/factint.html
 COMMENT=	Integer factorization routines for GAP
 
 WRKSRC=		${WRKDIR}/factint

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2024/12/16 04:57:28 mef Exp $
+
+BLAKE2s (R/diffviewer_0.1.2.tar.gz) = 281866b78bed9795e313afe75c5fe6eca5d2ee9945e949a7846b24b8ca24c076
+SHA512 (R/diffviewer_0.1.2.tar.gz) = 6dda54a684f1102558e26c6a2f787c01fa6e6a6f4e9226644b7f2070e302db149f0fd7a0905993d6ca654e06cd398e89f99a1a388cb06df7e64b9bab4ad73e25
+Size (R/diffviewer_0.1.2.tar.gz) = 167265 bytes

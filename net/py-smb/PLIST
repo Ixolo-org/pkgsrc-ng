@@ -1,4 +1,9 @@
-@comment $NetBSD: PLIST,v 1.2 2013/01/12 11:58:33 ryoon Exp $
+@comment $NetBSD: PLIST,v 1.9 2025/04/15 10:50:33 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
 ${PYSITELIB}/nmb/NetBIOS.py
 ${PYSITELIB}/nmb/NetBIOS.pyc
 ${PYSITELIB}/nmb/NetBIOS.pyo
@@ -20,11 +25,6 @@ ${PYSITELIB}/nmb/nmb_structs.pyo
 ${PYSITELIB}/nmb/utils.py
 ${PYSITELIB}/nmb/utils.pyc
 ${PYSITELIB}/nmb/utils.pyo
-${PYSITELIB}/${EGG_INFODIR}/PKG-INFO
-${PYSITELIB}/${EGG_INFODIR}/SOURCES.txt
-${PYSITELIB}/${EGG_INFODIR}/dependency_links.txt
-${PYSITELIB}/${EGG_INFODIR}/requires.txt
-${PYSITELIB}/${EGG_INFODIR}/top_level.txt
 ${PYSITELIB}/smb/SMBConnection.py
 ${PYSITELIB}/smb/SMBConnection.pyc
 ${PYSITELIB}/smb/SMBConnection.pyo
@@ -43,6 +43,9 @@ ${PYSITELIB}/smb/base.pyo
 ${PYSITELIB}/smb/ntlm.py
 ${PYSITELIB}/smb/ntlm.pyc
 ${PYSITELIB}/smb/ntlm.pyo
+${PYSITELIB}/smb/security_descriptors.py
+${PYSITELIB}/smb/security_descriptors.pyc
+${PYSITELIB}/smb/security_descriptors.pyo
 ${PYSITELIB}/smb/securityblob.py
 ${PYSITELIB}/smb/securityblob.pyc
 ${PYSITELIB}/smb/securityblob.pyo
@@ -58,6 +61,9 @@ ${PYSITELIB}/smb/smb_constants.pyo
 ${PYSITELIB}/smb/smb_structs.py
 ${PYSITELIB}/smb/smb_structs.pyc
 ${PYSITELIB}/smb/smb_structs.pyo
+${PYSITELIB}/smb/strategy.py
+${PYSITELIB}/smb/strategy.pyc
+${PYSITELIB}/smb/strategy.pyo
 ${PYSITELIB}/smb/utils/U32.py
 ${PYSITELIB}/smb/utils/U32.pyc
 ${PYSITELIB}/smb/utils/U32.pyo
@@ -70,6 +76,9 @@ ${PYSITELIB}/smb/utils/md4.pyo
 ${PYSITELIB}/smb/utils/pyDes.py
 ${PYSITELIB}/smb/utils/pyDes.pyc
 ${PYSITELIB}/smb/utils/pyDes.pyo
+${PYSITELIB}/smb/utils/rc4.py
+${PYSITELIB}/smb/utils/rc4.pyc
+${PYSITELIB}/smb/utils/rc4.pyo
 ${PYSITELIB}/smb/utils/sha256.py
 ${PYSITELIB}/smb/utils/sha256.pyc
 ${PYSITELIB}/smb/utils/sha256.pyo

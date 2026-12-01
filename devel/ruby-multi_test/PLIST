@@ -1,0 +1,9 @@
+@comment $NetBSD: PLIST,v 1.3 2026/08/04 14:18:22 taca Exp $
+${GEM_HOME}/cache/${GEM_NAME}.gem
+${GEM_LIBDIR}/CHANGELOG.md
+${GEM_LIBDIR}/LICENSE
+${GEM_LIBDIR}/README.md
+${GEM_LIBDIR}/lib/multi_test.rb
+${GEM_LIBDIR}/lib/multi_test/assertion_library.rb
+${GEM_LIBDIR}/lib/multi_test/minitest_world.rb
+${GEM_HOME}/specifications/${GEM_NAME}.gemspec

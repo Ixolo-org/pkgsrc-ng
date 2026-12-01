@@ -1,7 +1,5 @@
-$NetBSD: distinfo,v 1.8 2015/11/04 01:18:00 agc Exp $
+$NetBSD: distinfo,v 1.20 2026/06/03 15:49:06 adam Exp $
 
-SHA1 (pcsc-tools-1.4.24.tar.gz) = bac6516b9b68acb8e6f8819999c28812d84ff1a7
-RMD160 (pcsc-tools-1.4.24.tar.gz) = 5ee539a0bf4a09aa7af051c0cb9daae5fad189cf
-SHA512 (pcsc-tools-1.4.24.tar.gz) = d333b5e9988d93b1cd889ddfe7271b6cae0713422aa4884d5030f731d1f9de620b53d0857597d4e26508cd8f4db7e94ace07968b34a0c6392c358c38ed1725ae
-Size (pcsc-tools-1.4.24.tar.gz) = 180792 bytes
-SHA1 (patch-aa) = e993bb146b32eaec52d8feb3da8075bae2fcbca7
+BLAKE2s (pcsc-tools-1.7.5.tar.bz2) = 5015b09595a95c5e16ce0162d6d48b3661095fed573c53665e45c67de4d85985
+SHA512 (pcsc-tools-1.7.5.tar.bz2) = aecd33b057fb7ec276984fd9f0643fdf3b4e9cc59437f8ddcf1e3c106d7fc80f17ef0e8e4d0eb50489cc7ef45788aad794a86e9887807838160eafd12def4a1c
+Size (pcsc-tools-1.7.5.tar.bz2) = 422342 bytes

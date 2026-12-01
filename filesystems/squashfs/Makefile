@@ -1,48 +1,56 @@
-# $NetBSD: Makefile,v 1.1 2016/09/09 15:40:17 scole Exp $
+# $NetBSD: Makefile,v 1.10 2024/11/08 09:07:53 tnn Exp $
 
-DISTNAME=       squashfs${VERSION}
-PKGNAME=        squashfs-${VERSION}
-VERSION=        4.3
-CATEGORIES=     filesystems
-MASTER_SITES=   http://downloads.sourceforge.net/project/squashfs/squashfs/${DISTNAME}/
+VERSION=	4.6.1
+DISTNAME=	squashfs-tools-${VERSION}
+PKGNAME=	squashfs-${VERSION}
 
-MAINTAINER=     pkgsrc-users@NetBSD.org
-HOMEPAGE=       http://squashfs.sourceforge.net/
-COMMENT=        Tools for squashfs archives
-LICENSE=        gnu-gpl-v2
+CATEGORIES=	filesystems
+MASTER_SITES=	${MASTER_SITE_GITHUB:=plougher/}
+GITHUB_PROJECT=	squashfs-tools
+GITHUB_TAG=	${PKGVERSION_NOREV}
+
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://github.com/plougher/squashfs-tools
+COMMENT=	Tools for squashfs archives
+LICENSE=	gnu-gpl-v2
 
 .include "../../mk/bsd.prefs.mk"
 .include "options.mk"
 
-USE_LANGUAGES=  c
+USE_LANGUAGES=	c
 
 USE_TOOLS+=	gmake
+USE_LIBTOOL=	yes
 
 INSTALLATION_DIRS=	bin \
-			share/doc/${PKGNAME} \
-			share/doc/${PKGNAME}/OLD-READMEs \
-			share/examples/${PKGNAME}
+			man \
+			man/man1 \
+			share/doc/squashfs \
+			share/doc/squashfs/examples
 
 SQUASH_DIR=	${WRKDIR}/${DISTNAME}
 WRKSRC=		${SQUASH_DIR}/squashfs-tools
-SQUASH_PKG_DOC=	${DESTDIR}${PREFIX}/share/doc/${PKGNAME}
-
-do-build:
-	cd ${WRKSRC} && env EXTRA_LDFLAGS="${COMPILER_RPATH_FLAG}${PREFIX}/lib" \
-		${GMAKE} ${BUILD_MAKE_FLAGS}
+SQUASH_PKG_DOC=	${DESTDIR}${PREFIX}/share/doc/squashfs
+SQUASH_DOCS=	ACKNOWLEDGEMENTS ACTIONS-README CHANGES COPYING INSTALL \
+		README-4.6.1 TECHNICAL-INFO USAGE-4.6 USAGE-MKSQUASHFS-4.6 \
+		USAGE-SQFSCAT-4.6 USAGE-SQFSTAR-4.6 USAGE-UNSQUASHFS-4.6
+SQUASH_MAN=	mksquashfs.1 sqfscat.1 sqfstar.1 unsquashfs.1
 
 do-install:
-	${INSTALL_PROGRAM} ${WRKSRC}/mksquashfs ${DESTDIR}${PREFIX}/bin
-	${INSTALL_PROGRAM} ${WRKSRC}/unsquashfs ${DESTDIR}${PREFIX}/bin
-	${INSTALL_DATA}	${SQUASH_DIR}/ACKNOWLEDGEMENTS   ${SQUASH_PKG_DOC}
-	${INSTALL_DATA}	${SQUASH_DIR}/CHANGES            ${SQUASH_PKG_DOC}
-	${INSTALL_DATA}	${SQUASH_DIR}/COPYING            ${SQUASH_PKG_DOC}
-	${INSTALL_DATA}	${SQUASH_DIR}/DONATIONS          ${SQUASH_PKG_DOC}
-	${INSTALL_DATA}	${SQUASH_DIR}/INSTALL            ${SQUASH_PKG_DOC}
-	${INSTALL_DATA}	${SQUASH_DIR}/PERFORMANCE.README ${SQUASH_PKG_DOC}
-	${INSTALL_DATA}	${SQUASH_DIR}/README             ${SQUASH_PKG_DOC}
-	${INSTALL_DATA}	${SQUASH_DIR}/README-4.3         ${SQUASH_PKG_DOC}
-	${INSTALL_DATA}	${SQUASH_DIR}/OLD-READMEs/*      ${SQUASH_PKG_DOC}/OLD-READMEs/
-	${INSTALL_DATA}	${SQUASH_DIR}/pseudo-file.example ${DESTDIR}${PREFIX}/share/examples/${PKGNAME}/
+	${LIBTOOL} --mode=install ${INSTALL_PROGRAM} \
+		${WRKSRC}/mksquashfs ${DESTDIR}${PREFIX}/bin
+	${LIBTOOL} --mode=install ${INSTALL_PROGRAM} \
+		${WRKSRC}/unsquashfs ${DESTDIR}${PREFIX}/bin
+	${LN} -f ${DESTDIR}${PREFIX}/bin/mksquashfs ${DESTDIR}${PREFIX}/bin/sqfstar
+	${LN} -f ${DESTDIR}${PREFIX}/bin/unsquashfs ${DESTDIR}${PREFIX}/bin/sqfscat
+	for f in ${SQUASH_DOCS}; do					\
+		${INSTALL_DATA}	${SQUASH_DIR}/$$f ${SQUASH_PKG_DOC};	\
+	done
+	for f in ${SQUASH_MAN}; do					\
+		${INSTALL_MAN} ${SQUASH_DIR}/manpages/$$f		\
+		${DESTDIR}${PREFIX}/${PKGMANDIR}/man1;			\
+	done
+	${INSTALL_DATA}	${SQUASH_DIR}/examples/pseudo-file.example \
+		${SQUASH_PKG_DOC}/examples
 
 .include "../../mk/bsd.pkg.mk"

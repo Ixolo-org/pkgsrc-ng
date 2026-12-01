@@ -1,4 +1,4 @@
-# $NetBSD: Makefile.common,v 1.64 2016/05/20 12:11:39 jperkin Exp $
+# $NetBSD: Makefile.common,v 1.72 2026/03/02 07:39:29 jnemeth Exp $
 #
 # used by mail/libmilter/Makefile
 # used by mail/sendmail/Makefile
@@ -8,11 +8,11 @@
 
 DISTNAME=	sendmail.${DIST_VERS}
 CATEGORIES=	mail
-MASTER_SITES=	ftp://ftp.sendmail.org/pub/sendmail/ \
-		ftp://ftp.sendmail.org/pub/sendmail/past-releases/ \
-		ftp://ftp.fu-berlin.de/pub/unix/mail/sendmail/
+MASTER_SITES=	ftp://ftp.sendmail.org/pub/sendmail/
+MASTER_SITES+=	ftp://ftp.sendmail.org/pub/sendmail/past-releases/
+MASTER_SITES+=	ftp://ftp.fu-berlin.de/pub/unix/mail/sendmail/
 
-OWNER?=		jnemeth@NetBSD.org
+MAINTAINER?=	jnemeth@NetBSD.org
 HOMEPAGE=	http://www.sendmail.org/
 LICENSE=	sendmail-license
 
@@ -20,9 +20,9 @@ DISTINFO_FILE=	${.CURDIR}/../../mail/sendmail/distinfo
 FILESDIR=	${.CURDIR}/../../mail/sendmail/files
 PATCHDIR=	${.CURDIR}/../../mail/sendmail/patches
 
-USE_LANGUAGES=	c99
+USE_CC_FEATURES=	c99
 
-DIST_VERS=	8.15.2
+DIST_VERS=	8.18.2
 
 MAKE_ENV+=	BSD_BINOWN=${BINOWN} BSD_BINGRP=${BINGRP} \
 		BSD_MANOWN=${MANOWN} BSD_MANGRP=${MANGRP} \
@@ -52,9 +52,12 @@ make-sendmail-siteconfig:
 
 .if !empty(PKG_OPTIONS:Minet6)
 	${CAT} ${FILESDIR}/site.config.m4-v6 >>${SITECONFIG}
-.  if (${OPSYS} != "SunOS") && (${OPSYS} != "BSDOS") && \
+.  if (${OPSYS} != "SunOS") && \
       (${OPSYS} != "DragonFly") && (${OPSYS} != "FreeBSD")
 	${CAT} ${FILESDIR}/site.config.m4-v6-not-solaris >>${SITECONFIG}
+.  endif
+.  if ${OPSYS} == "NetBSD"
+	${CAT} ${FILESDIR}/site.config.m4-gethostbyname2 >>${SITECONFIG}
 .  endif
 .endif
 

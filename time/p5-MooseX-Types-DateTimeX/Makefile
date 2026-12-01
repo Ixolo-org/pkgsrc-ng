@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.13 2016/06/08 19:24:51 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.27 2026/07/16 19:05:37 wiz Exp $
 
 DISTNAME=	MooseX-Types-DateTimeX-0.10
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	8
+PKGREVISION=	18
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=MooseX/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/MooseX-Types-DateTimeX/
+HOMEPAGE=	https://metacpan.org/release/MooseX-Types-DateTimeX
 COMMENT=	Extensions to MooseX::Types::DateTime::ButMaintained
 LICENSE=	${PERL5_LICENSE}
 
@@ -19,12 +18,13 @@ DEPENDS+=	p5-MooseX-Types-DateTime-ButMaintained>=0.04:../../time/p5-MooseX-Type
 DEPENDS+=	p5-Time-Duration-Parse>=0.06:../../time/p5-Time-Duration-Parse
 DEPENDS+=	p5-namespace-clean>=0.08:../../devel/p5-namespace-clean
 
-BUILD_DEPENDS+=	p5-Test-Exception>=0.27:../../devel/p5-Test-Exception
-BUILD_DEPENDS+=	p5-Test-Simple>=1.001010:../../devel/p5-Test-Simple
+TOOL_DEPENDS+=	p5-Test-Exception>=0.27:../../devel/p5-Test-Exception
 
 USE_LANGUAGES=		# empty
 PERL5_PACKLIST=		auto/MooseX/Types/DateTimeX/.packlist
 PERL5_MODULE_TYPE=	Module::Install::Bundled
+
+MAKE_ENV+=	PERL_USE_UNSAFE_INC=1
 
 .include "../../lang/perl5/module.mk"
 .include "../../mk/bsd.pkg.mk"

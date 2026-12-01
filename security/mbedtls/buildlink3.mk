@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.1 2015/06/12 09:05:05 fhajny Exp $
+# $NetBSD: buildlink3.mk,v 1.6 2023/08/14 05:25:10 wiz Exp $
 
 BUILDLINK_TREE+=	mbedtls
 
@@ -6,12 +6,13 @@ BUILDLINK_TREE+=	mbedtls
 MBEDTLS_BUILDLINK3_MK:=
 
 BUILDLINK_API_DEPENDS.mbedtls+=	mbedtls>=0.10.0
+BUILDLINK_ABI_DEPENDS.mbedtls?=	mbedtls>=2.28.3nb1
 BUILDLINK_PKGSRCDIR.mbedtls?=	../../security/mbedtls
 
 pkgbase := mbedtls
 .include "../../mk/pkg-build-options.mk"
 
-.if !empty(PKG_BUILD_OPTIONS.mbedtls:Mzlib)
+.if ${PKG_BUILD_OPTIONS.mbedtls:Mzlib}
 .include "../../devel/zlib/buildlink3.mk"
 .endif
 

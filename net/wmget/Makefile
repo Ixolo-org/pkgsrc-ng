@@ -1,29 +1,20 @@
-# $NetBSD: Makefile,v 1.17 2016/03/05 11:29:14 jperkin Exp $
+# $NetBSD: Makefile,v 1.54 2026/05/14 16:41:52 ryoon Exp $
 
 DISTNAME=	wmget-0.6.0-src
 PKGNAME=	${DISTNAME:S/-src//}
 WRKSRC=		${WRKDIR}/wmget
-PKGREVISION=	8
+PKGREVISION=	43
 CATEGORIES=	net
-MASTER_SITES=	http://amtrickey.net/download/
+MASTER_SITES=	#
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://amtrickey.net/wmget/index.html
+#HOMEPAGE=	http://amtrickey.net/wmget/index.html
 COMMENT=	Background download manager in a Window Maker dock app
-
-SUBST_CLASSES+=		ldflags
-SUBST_MESSAGE.ldflags=	Fixing hardcoded LDFLAGS.
-SUBST_STAGE.ldflags=	pre-configure
-SUBST_FILES.ldflags=	Makefile
-SUBST_SED.ldflags=	-e 's|^LDFLAGS=|&${LDFLAGS}|'
-
-SUBST_CLASSES+=		paths
-SUBST_MESSAGE.paths=	Fixing hardcoded paths.
-SUBST_STAGE.paths=	pre-configure
-SUBST_FILES.paths=	Makefile
-SUBST_SED.paths=	-e 's|^PREFIX=.*|PREFIX=${LOCALBASE}|'
+LICENSE=	mit
 
 USE_TOOLS+=	gmake
+
+MAKE_FLAGS+=	PREFIX=${PREFIX}
 
 INSTALLATION_DIRS+=	bin ${PKGMANDIR}/man1
 

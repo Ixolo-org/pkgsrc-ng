@@ -1,6 +1,6 @@
-#!/bin/sh
+#!@SH@
 #
-# $NetBSD: mozilla-rootcerts.sh,v 1.10 2016/03/03 03:02:21 dsainty Exp $
+# $NetBSD: mozilla-rootcerts.sh,v 1.22 2024/09/15 10:35:01 wiz Exp $
 #
 # This script is meant to be used as follows:
 #
@@ -10,18 +10,20 @@
 #
 
 : ${AWK=@AWK@}
+: ${DATADIR=@DATADIR@}
 : ${ECHO=@ECHO@}
 : ${EXPR=@EXPR@}
 : ${LN=@LN@}
 : ${LS=@LS@}
 : ${MKDIR=@MKDIR@}
 : ${OPENSSL=@OPENSSL@}
+: ${PREFIX=@PREFIX@}
 : ${SSLDIR=@SSLDIR@}
 : ${RM=@RM@}
 
-self="@LOCALBASE@/sbin/mozilla-rootcerts"
-certfile="@DATADIR@/certdata.txt"
-certdir="/etc/ssl/certs"
+self="${PREFIX}/sbin/mozilla-rootcerts"
+certfile="${DATADIR}/certdata.txt"
+certdir=${SSLDIR}/certs
 destdir=
 
 usage()
@@ -131,9 +133,10 @@ extract)
 	# "mozilla-rootcert-<n>.pem" in the current working directory.
 	#
 	# gawk will corrupt the output data stream in multibyte locales,
-	# so force the locale to "C".
+	# so force the locale to "C". 
+	# Setting just LANG is not enough. LC_ALL has higher priority.
 	#
-	cat "$certfile" | LANG=C ${AWK} -v OPENSSL=${OPENSSL} '
+	cat "$certfile" | LC_ALL=C LANG=C ${AWK} -v OPENSSL=${OPENSSL} '
 	function base8to10(o,	octal, decimal, power, i, n) {
 		decimal = 0
 		n = split(o, octal, "")
@@ -175,6 +178,12 @@ extract)
 			# Test the result for untrusted status
 			if ($0 ~ /^CKA_TRUST_SERVER_AUTH.*CK_TRUST.*CKT_NSS_NOT_TRUSTED$/)
 				untrusted = 1
+			if ($0 ~ /^CKA_TRUST_SERVER_AUTH.*CK_TRUST.*CKT_NSS_MUST_VERIFY_TRUST$/)
+				untrusted = 1
+			# deprecated version of CKT_NSS_MUST_VERIFY_TRUST
+			if ($0 ~ /^CKA_TRUST_SERVER_AUTH.*CK_TRUST.*CKT_NSS_UNTRUSTED$/)
+				untrusted = 1
+			# even more deprecated version of CKT_NSS_UNTRUSTED (which really is CKT_NSS_MUST_VERIFY_TRUST)
 			if ($0 ~ /^CKA_TRUST_SERVER_AUTH.*CK_TRUST.*CKT_NETSCAPE_UNTRUSTED$/)
 				untrusted = 1
 
@@ -186,24 +195,36 @@ extract)
 	}'
 	;;
 install)
-	if [ ! -d $destdir$SSLDIR ]; then
-		${ECHO} 1>&2 "ERROR: $destdir$SSLDIR does not exist, aborting."
-		exit 1
+	# ${WHATEVER}/etc/openssl/certs should exist, but an
+	# install/removal cycle of mozilla-rootcerts-openssl might have removed it.
+	if [ ! -d $destdir$certdir ]; then
+		${ECHO} 1>&2 "WARNING: $destdir$certdir does not exist.  Creating it."
+		${MKDIR} -p $destdir$certdir
 	fi
-	cd $destdir$SSLDIR
+	cd $destdir$certdir
 	if [ -n "`${LS}`" ]; then
-		${ECHO} 1>&2 "ERROR: $destdir$SSLDIR already contains certificates, aborting."
+		# \todo Explain why this must fail if the user has
+		# installed certificates from other than the mozilla
+		# default root set.
+		${ECHO} 1>&2 "ERROR: $destdir$certdir already contains certificates, aborting."
 		exit 1
 	fi
 	set -e
 	$self extract
 	$self rehash
 	set +e
-	if [ -d $destdir$certdir ]; then
-		${ECHO} 1>&2 "ERROR: $destdir$certdir already exists, aborting."
+	# \todo Explain why if we are willing to write
+	# ca-certificates.crt, we are not willing to remove and
+	# re-create it.  Arguably install should be idempotent without
+	# error.
+	if [ -e $destdir$certdir/ca-certificates.crt ]; then
+		${ECHO} 1>&2 "ERROR: $destdir$certdir/ca-certificates.crt already exists, aborting."
 		exit 1
 	fi
 	set -e
-	$MKDIR $destdir$certdir
-	cat $destdir$SSLDIR/*.pem > $destdir$certdir/ca-certificates.crt
+	# \todo This is appparently for users of gnutls, but it is not
+	# clear where it should be and why.  In particular, this file
+	# should perhaps be created at package build time and be
+	# managed by pkgsrc.
+	cat $destdir$certdir/*.pem > $destdir$certdir/ca-certificates.crt
 esac

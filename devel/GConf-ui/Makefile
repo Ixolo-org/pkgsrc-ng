@@ -1,12 +1,9 @@
-# $NetBSD: Makefile,v 1.33 2016/08/03 10:22:09 adam Exp $
-#
+# $NetBSD: Makefile,v 1.78 2026/09/02 19:01:20 wiz Exp $
 
-MAKE_JOBS_SAFE=	no
-
+PKGREVISION= 7
 .include "../../devel/GConf/Makefile.common"
 
-PKGNAME=	${DISTNAME:S/GConf/GConf-ui/}
-PKGREVISION=	16
+PKGNAME=	GConf-ui-${GCONF_VERSION}
 
 BUILDLINK_API_DEPENDS.GConf+=	GConf>=${GCONF_VERSION}
 
@@ -24,6 +21,5 @@ do-install:
 		${DESTDIR}${PREFIX}/libexec
 
 .include "../../devel/GConf/buildlink3.mk"
-#.include "../../security/policykit/buildlink3.mk"
 .include "../../x11/gtk2/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

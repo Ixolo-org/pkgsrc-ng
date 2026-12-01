@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.11 2012/05/07 01:54:16 dholland Exp $
+# $NetBSD: buildlink3.mk,v 1.13 2022/04/17 01:44:23 gutteridge Exp $
 
 BUILDLINK_TREE+=	xview-lib
 
@@ -6,8 +6,8 @@ BUILDLINK_TREE+=	xview-lib
 XVIEW_LIB_BUILDLINK3_MK:=
 
 BUILDLINK_API_DEPENDS.xview-lib+=	xview-lib>=3.2.1
-BUILDLINK_ABI_DEPENDS.xview-lib+=	xview-lib>=3.2.1nb8
-BUILDLINK_PKGSRCDIR.xview-lib?=	../../x11/xview-lib
+BUILDLINK_ABI_DEPENDS.xview-lib+=	xview-lib>=3.2.1nb11
+BUILDLINK_PKGSRCDIR.xview-lib?=		../../x11/xview-lib
 
 .include "../../x11/libX11/buildlink3.mk"
 .endif # XVIEW_LIB_BUILDLINK3_MK

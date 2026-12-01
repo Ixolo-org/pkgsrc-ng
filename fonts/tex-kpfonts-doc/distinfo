@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 20:45:06 agc Exp $
+$NetBSD: distinfo,v 1.7 2025/05/10 01:07:14 markd Exp $
 
-SHA1 (tex-kpfonts-29803/kpfonts.doc.tar.xz) = fc89ab270c0354237c08a1ac8c5bc1e01a0628af
-RMD160 (tex-kpfonts-29803/kpfonts.doc.tar.xz) = 517415c1414d0c6180d1de83e5db5bb9d5619fe2
-SHA512 (tex-kpfonts-29803/kpfonts.doc.tar.xz) = 5ae6708040ac63bde375de3079acc21a1e2b2721808488172e50b73c0e73b5c85541b090cbf5508eef755ed75ebe8af64fabbe92a92d9390053fb0c70f64a69e
-Size (tex-kpfonts-29803/kpfonts.doc.tar.xz) = 1742044 bytes
+BLAKE2s (kpfonts.doc.r72680.tar.xz) = bcf5f507e6ce88b1bc2a3a51ab9b805978d28c86db1e94777ffff95f866b7695
+SHA512 (kpfonts.doc.r72680.tar.xz) = 274b5a6a9012eee0168dfe0449ff4445eac55c2baa6f87ef36d81d842dab42347613edd06821b5f7bc070558106b7b0cbf1f52abf8681c2116ed8f8364e009eb
+Size (kpfonts.doc.r72680.tar.xz) = 1634400 bytes

@@ -1,6 +1,6 @@
-$NetBSD: distinfo,v 1.8 2015/11/03 00:21:18 agc Exp $
+$NetBSD: distinfo,v 1.15 2024/05/05 22:35:09 wiz Exp $
 
-SHA1 (myhdl-0.8.1.tar.gz) = 9b34a04c57166d99df4eec74bd8c2201e8736cd0
-RMD160 (myhdl-0.8.1.tar.gz) = da08bb105e58a13a5fa22320c8d4e7efda5d1b02
-SHA512 (myhdl-0.8.1.tar.gz) = 760d4e2e6dc6973879bb65485c281b9d69af0e650702e820efd7d86d07a21916a8af8c519348df0082ee5fe7bdf6dcbb4f584033846f89599e39751abd7ae726
-Size (myhdl-0.8.1.tar.gz) = 579332 bytes
+BLAKE2s (myhdl-0.11.tar.gz) = cb8e8ffaecf771bb1346ec6242b8cb9d16d7727cbe30a0148887316e2f10e50d
+SHA512 (myhdl-0.11.tar.gz) = 5b81b4e74998d9ee3246aa387ccf3ef42413bbc812087d005b8a77da277ef12371bcaf6d26ef9127b8c84a8450449d726a06cfe8fc533de5fb9a49e885e86a7b
+Size (myhdl-0.11.tar.gz) = 1208654 bytes
+SHA1 (patch-cosimulation_cver_Makefile.lnx) = 64508943117d23f1564c23642dda5843545d741e

@@ -1,18 +1,18 @@
-# $NetBSD: Makefile,v 1.43 2016/03/05 11:28:22 jperkin Exp $
+# $NetBSD: Makefile,v 1.49 2025/11/17 11:00:36 wiz Exp $
 #
 
 DISTNAME=	isect-1.6.2
-PKGREVISION=	10
+PKGREVISION=	12
 CATEGORIES=	devel
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=isectd/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://isectd.sourceforge.net/
+HOMEPAGE=	https://isectd.sourceforge.net/
 COMMENT=	Open source middleware daemon
 
-GNU_CONFIGURE=		yes
-USE_LIBTOOL=		yes
-PTHREAD_OPTS+=		require
+GNU_CONFIGURE=	yes
+USE_LIBTOOL=	yes
+PTHREAD_OPTS+=	require
 INFO_FILES=	yes
 
 RCD_SCRIPTS=	isect

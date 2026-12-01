@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.1 2015/12/01 08:37:29 fhajny Exp $
+$NetBSD: distinfo,v 1.6 2025/08/24 16:13:53 wiz Exp $
 
-SHA1 (pyRFC3339-1.0.tar.gz) = a27e8ae4e36d1eb3a89e3905136ed05d10a1f1b7
-RMD160 (pyRFC3339-1.0.tar.gz) = cb2c3fbe046b22209c101b99455199459aae3ad5
-SHA512 (pyRFC3339-1.0.tar.gz) = abcfcfcf516ab60214dc11de618d37415da2177387f51f85da99ef18b8cc0d37ed55f0ea6ba3e61292ce5a319838f322e01c1c9f3c0c4edb8341b4b135e575e3
-Size (pyRFC3339-1.0.tar.gz) = 9325 bytes
+BLAKE2s (pyrfc3339-2.1.0.tar.gz) = 2f66e79a9997a72c1ff74f52c866a8814c962b2e335309ba63becadcee36bb05
+SHA512 (pyrfc3339-2.1.0.tar.gz) = e2567a486187405f93fd4e766e48154ee25d5de9470074563b1bb381e96426b830f0daefee991988dd9c6d315c451d75baf9e5e151713df7799481e4c9f27f88
+Size (pyrfc3339-2.1.0.tar.gz) = 12589 bytes

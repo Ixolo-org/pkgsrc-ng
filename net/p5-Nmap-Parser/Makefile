@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.22 2016/06/08 19:24:14 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.36 2026/07/16 19:04:33 wiz Exp $
 
-DISTNAME=	Nmap-Parser-1.31
+DISTNAME=	Nmap-Parser-1.37
 PKGNAME=	p5-${DISTNAME}0
-PKGREVISION=	3
+PKGREVISION=	8
 CATEGORIES=	net
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Nmap/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Nmap-Parser/
+HOMEPAGE=	https://metacpan.org/release/Nmap-Parser
 COMMENT=	Parse nmap scan data with perl
 LICENSE=	mit
 

@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.34 2016/06/08 19:23:44 wiz Exp $
+# $NetBSD: Makefile,v 1.50 2026/08/19 06:28:23 wen Exp $
 
-DISTNAME=	Tree-DAG_Node-1.29
+DISTNAME=	Tree-DAG_Node-1.39
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	1
 CATEGORIES=	devel perl5
-MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Tree/}
+MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/R/RS/RSAVAGE/}
 EXTRACT_SUFX=	.tgz
 
 MAINTAINER=	dprice@cs.nmsu.edu
-HOMEPAGE=	http://search.cpan.org/dist/Tree-DAG_Node/
+HOMEPAGE=	https://metacpan.org/release/Tree-DAG_Node
 COMMENT=	Class for representing nodes in a tree
 LICENSE=	${PERL5_LICENSE}
 

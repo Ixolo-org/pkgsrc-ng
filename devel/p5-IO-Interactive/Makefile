@@ -1,13 +1,14 @@
-# $NetBSD: Makefile,v 1.17 2016/09/17 04:05:31 mef Exp $
+# $NetBSD: Makefile,v 1.31 2026/07/16 19:02:37 wiz Exp $
 #
 
-DISTNAME=	IO-Interactive-1.022
+DISTNAME=	IO-Interactive-1.027
 PKGNAME=	p5-${DISTNAME}
+PKGREVISION=	1
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=IO/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/IO-Interactive/
+HOMEPAGE=	https://metacpan.org/release/IO-Interactive
 COMMENT=	Perl 5 module prodiving utilities for interactive I/O
 LICENSE=	${PERL5_LICENSE}
 

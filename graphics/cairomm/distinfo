@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.14 2015/11/04 17:41:18 agc Exp $
+$NetBSD: distinfo,v 1.22 2026/07/06 12:14:38 adam Exp $
 
-SHA1 (cairomm-1.12.0.tar.gz) = 5a09a3f604cec2ddb4dfcace28dbe74a53585585
-RMD160 (cairomm-1.12.0.tar.gz) = 551be5f23cf694597aa6af8d1c60644d19cf13a9
-SHA512 (cairomm-1.12.0.tar.gz) = 417218caaa01424a0a98092e5cf46f4d97b194ee9a5ef94e16c59dde45d41af662f03c4a46f41d8d4f16befa7424d857845197da7d457a621298efd05b248f8d
-Size (cairomm-1.12.0.tar.gz) = 1301713 bytes
+BLAKE2s (cairomm-1.14.6.tar.xz) = 1a223e6bda6a5bcd04fdf32b6bdc3c2052b39e4919ebd5664e70634dac3153f7
+SHA512 (cairomm-1.14.6.tar.xz) = 5d7c988613b6e6694ed8e1396ac9967df375f545d0060cd6c584e397ba7c03ed0f55261b00bb4c3773d1d8d4401862f2658d3698061a20757c11ea525802e4d1
+Size (cairomm-1.14.6.tar.xz) = 632112 bytes

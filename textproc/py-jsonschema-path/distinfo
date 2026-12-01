@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2026/06/03 09:35:57 adam Exp $
+
+BLAKE2s (jsonschema_path-0.5.0.tar.gz) = e34ba70f09b1babe3b73550589c3b5b8a87fbef50d2ecb08be7c2a2b95c18379
+SHA512 (jsonschema_path-0.5.0.tar.gz) = c4b46e6e737501c2fe7cac4748dd63a07b7f4da430fc87b97038d90965f62253a16c0f50e119de01a744a519e04519f20d4f17b110f99174093300d0f29ee6eb
+Size (jsonschema_path-0.5.0.tar.gz) = 19597 bytes

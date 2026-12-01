@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.11 2016/07/09 06:39:02 wiz Exp $
+# $NetBSD: Makefile,v 1.19 2022/06/28 11:36:05 wiz Exp $
 
 DISTNAME=	smbldap-tools-${VERS}
-PKGREVISION=	6
+PKGREVISION=	11
 CATEGORIES=	sysutils net databases
-MASTER_SITES=	http://download.gna.org/smbldap-tools/sources/${VERS}/
+#MASTER_SITES=	http://download.gna.org/smbldap-tools/sources/${VERS}/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	https://gna.org/projects/smbldap-tools/
+#HOMEPAGE=	https://gna.org/projects/smbldap-tools/
 COMMENT=	Set of ldap administration scripts for samba
 
 VERS=		0.9.6
@@ -43,10 +43,10 @@ SUBST_CLASSES+=		path
 SUBST_STAGE.path=	pre-install
 SUBST_FILES.path=	configure.pl doc/slapd.conf doc/smb.conf
 SUBST_FILES.path+=	smbldap_tools.pm smbldap.conf
-SUBST_SED.path=		-e "s,@PREFIX@,${PREFIX},g"
-SUBST_SED.path+=	-e "s,@OPENLDAP_VARDIR@,${OPENLDAP_VARDIR},g"
-SUBST_SED.path+=	-e "s,@PKG_SYSCONFDIR@,${PKG_SYSCONFDIR},g"
-SUBST_SED.path+=	-e "s,@SAMBA_PIDDIR@,${SAMBA_PIDDIR},g"
+SUBST_VARS.path=	PREFIX
+SUBST_VARS.path+=	OPENLDAP_VARDIR
+SUBST_VARS.path+=	PKG_SYSCONFDIR
+SUBST_VARS.path+=	SAMBA_PIDDIR
 
 SUBST_CLASSES+=		conf
 SUBST_STAGE.conf=	pre-install

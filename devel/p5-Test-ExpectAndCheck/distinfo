@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2024/11/24 09:36:14 wen Exp $
+
+BLAKE2s (Test-ExpectAndCheck-0.07.tar.gz) = 844f385a9ecd6a9bb1e5e500a6e046636b95c5df50813599bb2728bf92cda63c
+SHA512 (Test-ExpectAndCheck-0.07.tar.gz) = f76eec5e1934be0cf4e3ea3f79d88097d0f9c32dede657b5f8d71ecaaba94e1d1ffeceeef6b22c432315b5798e4f2c46a93354f368c32eccd96e881c063cb875
+Size (Test-ExpectAndCheck-0.07.tar.gz) = 22826 bytes

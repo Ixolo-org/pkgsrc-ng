@@ -1,4 +1,4 @@
-@comment $NetBSD: PLIST,v 1.2 2005/12/17 18:35:10 jlam Exp $
+@comment $NetBSD: PLIST,v 1.4 2023/07/24 19:25:36 bsiegert Exp $
 bin/foomatic-gswrapper
 bin/foomatic-rip
 man/man1/foomatic-gswrapper.1

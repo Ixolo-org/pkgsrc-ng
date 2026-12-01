@@ -1,39 +1,25 @@
-# $NetBSD: Makefile,v 1.34 2016/07/09 13:03:45 wiz Exp $
+# $NetBSD: Makefile,v 1.107 2026/09/06 11:02:45 markd Exp $
 
-DISTNAME=	umbrello-${_KDE_VERSION}
-PKGREVISION=	3
+DISTNAME=	umbrello-${KAPPSVER}
 CATEGORIES=	devel
+
+HOMEPAGE=	https://kde.org/applications/development/umbrello/
 COMMENT=	UML Modeller
+LICENSE=	gnu-lgpl-v2 AND gnu-gpl-v2 AND gnu-fdl-v1.2
 
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # not yet ported as of 4.11.3
+STILL_KF5=	yes
+.include "../../meta-pkgs/kde/applications.mk"
 
-.include "../../meta-pkgs/kde4/Makefile.kde4"
+TOOL_DEPENDS+=	kdoctools>=5.19.0:../../devel/kdoctools
 
-REPLACE_PERL+= \
-	umbrello/headings/heading.pm
+CMAKE_CONFIGURE_ARGS+=	-DBUILD_APIDOC=no
 
-REPLACE_PYTHON+= \
-	umbrello/headings/heading.py
+USE_TOOLS+=	msgmerge
 
-REPLACE_RUBY+= \
-	umbrello/headings/heading.rb
-
-#BUILDLINK_DEPMETHOD.qt4-tools=	full
-.include "../../meta-pkgs/kde4/kde4.mk"
-
-.include "../../devel/boost-libs/buildlink3.mk"
-#.include "../../devel/libltdl/buildlink3.mk"
-#.include "../../devel/subversion-base/buildlink3.mk"
+.include "../../devel/gettext-lib/buildlink3.mk"
+.include "../../devel/ktexteditor/buildlink3.mk"
 .include "../../graphics/hicolor-icon-theme/buildlink3.mk"
-.include "../../lang/python/application.mk"
-.include "../../lang/ruby/replace.mk"
-#.include "../../misc/kdepimlibs4/buildlink3.mk"
-#.include "../../security/qca2/buildlink3.mk"
 .include "../../sysutils/desktop-file-utils/desktopdb.mk"
-#.include "../../textproc/hunspell/buildlink3.mk"
-.include "../../x11/kdelibs4/buildlink3.mk"
-#.include "../../x11/kde-baseapps4/buildlink3.mk"
-#.include "../../x11/kde-runtime4/buildlink3.mk"
-#.include "../../x11/kde-workspace4/buildlink3.mk"
-
+.include "../../textproc/libxslt/buildlink3.mk"
+.include "../../x11/qt5-qtbase/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

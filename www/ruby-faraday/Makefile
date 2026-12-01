@@ -1,6 +1,6 @@
-# $NetBSD: Makefile,v 1.14 2015/12/13 15:34:14 taca Exp $
+# $NetBSD: Makefile,v 1.46 2026/06/28 15:23:56 taca Exp $
 
-DISTNAME=	faraday-0.9.2
+DISTNAME=	faraday-2.14.3
 CATEGORIES=	www
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
@@ -8,7 +8,9 @@ HOMEPAGE=	https://github.com/lostisland/faraday
 COMMENT=	HTTP/REST API client library
 LICENSE=	mit
 
-DEPENDS+=	${RUBY_PKGPREFIX}-multipart-post>=1.2<3:../../www/ruby-multipart-post
+DEPENDS+=	${RUBY_PKGPREFIX}-faraday-net_http>=2.0<3.5:../../www/ruby-faraday-net_http
+
+USE_LANGUAGES=	# none
 
 .include "../../lang/ruby/gem.mk"
 .include "../../mk/bsd.pkg.mk"

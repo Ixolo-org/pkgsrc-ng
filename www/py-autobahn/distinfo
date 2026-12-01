@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.37 2026/09/04 06:56:08 adam Exp $
+
+BLAKE2s (autobahn-26.7.1.tar.gz) = bc1065702fdb8ce4e44f97cb44c18cbf509a87055ecb81333fbeaa08fd1bcce0
+SHA512 (autobahn-26.7.1.tar.gz) = 6c270cf163c59db1febb588ff3fab282a53d81266aa17a237d6b68ad681b92daa4d5ddab15e7e44556cdfd1e93f8fa75741dae7e7809b141794605b65b8797cc
+Size (autobahn-26.7.1.tar.gz) = 14056542 bytes

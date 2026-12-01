@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.9 2023/11/05 21:08:20 jaapb Exp $
+
+BLAKE2s (topkg-1.0.7.tbz) = d87bcd83736ac8b61564de36ae94e5eb0ce7c9b2fd8a014586b8d6dcae6f7381
+SHA512 (topkg-1.0.7.tbz) = 09e59f1759bf4db8471f02d0aefd8db602b44932a291c05c312b1423796e7a15d1598d3c62a0cec7f083eff8e410fac09363533dc4bd2120914bb9664efea535
+Size (topkg-1.0.7.tbz) = 96661 bytes

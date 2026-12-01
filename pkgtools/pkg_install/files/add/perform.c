@@ -1,4 +1,4 @@
-/*	$NetBSD: perform.c,v 1.108 2015/12/27 12:36:42 joerg Exp $	*/
+/*	$NetBSD: perform.c,v 1.134 2025/04/17 21:29:34 wiz Exp $	*/
 #if HAVE_CONFIG_H
 #include "config.h"
 #endif
@@ -6,7 +6,7 @@
 #if HAVE_SYS_CDEFS_H
 #include <sys/cdefs.h>
 #endif
-__RCSID("$NetBSD: perform.c,v 1.108 2015/12/27 12:36:42 joerg Exp $");
+__RCSID("$NetBSD: perform.c,v 1.134 2025/04/17 21:29:34 wiz Exp $");
 
 /*-
  * Copyright (c) 2003 Grant Beattie <grant@NetBSD.org>
@@ -50,6 +50,7 @@ __RCSID("$NetBSD: perform.c,v 1.108 2015/12/27 12:36:42 joerg Exp $");
 #if HAVE_FCNTL_H
 #include <fcntl.h>
 #endif
+#include <limits.h>
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
@@ -128,44 +129,45 @@ static const struct pkg_meta_desc {
 static int pkg_do(const char *, int, int);
 
 static int
-end_of_version(const char *opsys, const char *version_end)
-{
-    if (*version_end == '\0')
-	return 1;
-
-    if (strcmp(opsys, "NetBSD") == 0) {
-	if (strncmp(version_end, "_ALPHA", 6) == 0
-	    || strncmp(version_end, "_BETA", 5) == 0
-	    || strncmp(version_end, "_RC", 3) == 0
-	    || strncmp(version_end, "_STABLE", 7) == 0
-	    || strncmp(version_end, "_PATCH", 6) == 0)
-	    return 1;
-    }
-
-    return 0;
-}
-
-static int
 compatible_platform(const char *opsys, const char *host, const char *package)
 {
-    int i = 0;
+	const char *loc;
+	size_t majorlen = 0;
 
-    /* returns 1 if host and package operating system match */
-    if (strcmp(host, package) == 0)
-	return 1;
+	/*
+	 * If the user has set the CHECK_OS_VERSION variable to "no" then skip any
+	 * uname version checks and assume they know what they are doing.  This can
+	 * be useful on OS where the kernel version is not a good indicator of
+	 * userland compatibility, or differs but retains ABI compatibility.
+	 */
+	if (strcasecmp(check_os_version, "no") == 0)
+	    return 1;
 
-    /* accept, if host version is a minor release of package version */
-    if (strncmp(host, package, strlen(package)) == 0)
-	return 1;
-
-    /* find offset of first difference */
-    for (i=0; (host[i] != '\0') && (host[i] == package[i]);)
-	i++;
-
-    if (end_of_version(opsys, host+i) && end_of_version(opsys, package+i))
-	return 1;
-
-    return 0;
+	/* returns 1 if host and package operating system match */
+	if (strcmp(opsys, "NetBSD") == 0) {
+		/*
+		 * warn about -current package on a stable release and
+		 * the reverse
+		 */
+		if ((strstr(host, ".99.") != NULL &&
+		    strstr(package, ".99.") == NULL) ||
+		    (strstr(package, ".99.") != NULL &&
+		    strstr(host, ".99.") == NULL)) {
+			return 0;
+		}
+		/* compare the major version only */
+		loc = strchr(host, '.');
+		if (loc != NULL) {
+			majorlen = loc - host;
+			if (majorlen != (size_t)(strchr(package, '.') - package))
+				return 0;
+			if (strncmp(host, package, majorlen) == 0)
+				return 1;
+		}
+	}
+	if (strcmp(host, package) == 0)
+		return 1;
+	return 0;
 }
 
 static int
@@ -449,7 +451,7 @@ check_other_installed(struct pkg_task *pkg)
 		return -1;
 	}
 	*iter = '\0';
-	pkg->other_version = find_best_matching_installed_pkg(pkgbase);
+	pkg->other_version = find_best_matching_installed_pkg(pkgbase, 0);
 	free(pkgbase);
 	if (pkg->other_version == NULL)
 		return 0;
@@ -504,10 +506,12 @@ check_other_installed(struct pkg_task *pkg)
 				continue;
 			if (pkg_match(p->name, pkg->pkgname) == 1)
 				continue; /* Both match, ok. */
-			warnx("Dependency of %s fulfilled by %s, but not by %s",
-			    iter, pkg->other_version, pkg->pkgname);
-			if (!ForceDepending)
+			if (!ForceDepending) {
+				warnx("Dependency of %s fulfilled by %s, "
+				    "but not by %s", iter, pkg->other_version,
+				    pkg->pkgname);
 				status = -1;
+			}
 			break;
 		}
 		free_plist(&plist);		
@@ -600,7 +604,7 @@ write_meta_data(struct pkg_task *pkg)
 		return 0;
 
 	if (mkdir_p(pkg->install_logdir)) {
-		warn("Can't create pkgdb entry: %s", pkg->install_logdir);
+		warn("%s: can't create pkgdb entry: %s", pkg->pkgname, pkg->install_logdir);
 		return -1;
 	}
 
@@ -614,14 +618,14 @@ write_meta_data(struct pkg_task *pkg)
 		(void)unlink(filename);
 		fd = open(filename, O_WRONLY | O_TRUNC | O_CREAT, descr->perm);
 		if (fd == -1) {
-			warn("Can't open meta data file: %s", filename);
+			warn("%s: can't open meta data file: %s", pkg->pkgname, filename);
 			return -1;
 		}
 		len = strlen(*target);
 		do {
 			ret = write(fd, *target, len);
 			if (ret == -1) {
-				warn("Can't write meta data file: %s",
+				warn("%s: can't write meta data file: %s", pkg->pkgname,
 				    filename);
 				free(filename);
 				close(fd);
@@ -630,7 +634,7 @@ write_meta_data(struct pkg_task *pkg)
 			len -= ret;
 		} while (ret > 0);
 		if (close(fd) == -1) {
-			warn("Can't close meta data file: %s", filename);
+			warn("%s: can't close meta data file: %s", pkg->pkgname, filename);
 			free(filename);
 			return -1;
 		}
@@ -689,22 +693,35 @@ extract_files(struct pkg_task *pkg)
 	plist_t *p;
 	const char *last_file;
 	char *fullpath;
+	int workdir;
 
 	if (Fake)
 		return 0;
 
 	if (mkdir_p(pkg->install_prefix)) {
-		warn("Can't create prefix: %s", pkg->install_prefix);
+		warn("%s: can't create prefix: %s", pkg->pkgname, pkg->install_prefix);
 		return -1;
 	}
 
 	if (!NoRecord && !pkgdb_open(ReadWrite)) {
-		warn("Can't open pkgdb for writing");
+		warn("%s: can't open pkgdb for writing", pkg->pkgname);
+		return -1;
+	}
+
+#ifndef O_CLOEXEC
+#define O_CLOEXEC	0
+#endif
+#ifndef O_DIRECTORY
+#define	O_DIRECTORY	0
+#endif
+	workdir = open(".", O_RDONLY|O_CLOEXEC|O_DIRECTORY);
+	if (workdir == -1) {
+		warn("%s: can't open current working directory", pkg->pkgname);
 		return -1;
 	}
 
 	if (chdir(pkg->install_prefix) == -1) {
-		warn("Can't change into prefix: %s", pkg->install_prefix);
+		warn("%s: can't change into prefix: %s", pkg->pkgname, pkg->install_prefix);
 		return -1;
 	}
 
@@ -724,12 +741,13 @@ extract_files(struct pkg_task *pkg)
 		case PLIST_FILE:
 			last_file = p->name;
 			if (pkg->entry == NULL) {
-				warnx("PLIST entry not in package (%s)",
-				    archive_entry_pathname(pkg->entry));
+				warnx("%s: PLIST entry not in package (%s)",
+				    pkg->pkgname, archive_entry_pathname(pkg->entry));
 				goto out;
 			}
 			if (strcmp(p->name, archive_entry_pathname(pkg->entry))) {
-				warnx("PLIST entry and package don't match (%s vs %s)",
+				warnx("%s: PLIST entry and package don't match (%s "
+				    "vs %s)", pkg->pkgname,
 				    p->name, archive_entry_pathname(pkg->entry));
 				goto out;
 			}
@@ -752,7 +770,7 @@ extract_files(struct pkg_task *pkg)
 				return -1;
 			printf("Executing '%s'\n", cmd);
 			if (!Fake && system(cmd))
-				warnx("command '%s' failed", cmd); /* XXX bail out? */
+				warnx("%s: command '%s' failed", pkg->pkgname, cmd); /* XXX bail out? */
 			continue;
 
 		case PLIST_CHMOD:
@@ -777,9 +795,9 @@ extract_files(struct pkg_task *pkg)
 
 		r = archive_write_header(writer, pkg->entry);
 		if (r != ARCHIVE_OK) {
-			warnx("Failed to write %s for %s: %s",
-			    archive_entry_pathname(pkg->entry),
+			warnx("%s: failed to write %s: %s",
 			    pkg->pkgname,
+			    archive_entry_pathname(pkg->entry),
 			    archive_error_string(writer));
 			goto out;
 		}
@@ -809,7 +827,7 @@ extract_files(struct pkg_task *pkg)
 			continue;
 		}
 		if (r != ARCHIVE_OK) {
-			warnx("Failed to read from archive for %s: %s",
+			warnx("%s: failed to read from archive: %s",
 			    pkg->pkgname,
 			    archive_error_string(pkg->archive));
 			goto out;
@@ -817,7 +835,8 @@ extract_files(struct pkg_task *pkg)
 	}
 
 	if (pkg->entry != NULL) {
-		warnx("Package contains entries not in PLIST: %s",
+		warnx("%s: package contains entries not in PLIST: %s",
+		    pkg->pkgname,
 		    archive_entry_pathname(pkg->entry));
 		goto out;
 	}
@@ -827,8 +846,10 @@ extract_files(struct pkg_task *pkg)
 out:
 	if (!NoRecord)
 		pkgdb_close();
-	archive_write_close(writer);
-	archive_write_finish(writer);
+	archive_write_free(writer);
+
+	fchdir(workdir);
+	close(workdir);
 
 	return r;
 }
@@ -854,13 +875,13 @@ pkg_register_depends(struct pkg_task *pkg)
 
 		fd = open(required_by, O_WRONLY | O_APPEND | O_CREAT, 0644);
 		if (fd == -1) {
-			warn("can't open dependency file '%s',"
-			    "registration is incomplete!", required_by);
+			warn("%s: can't open dependency file '%s',"
+			    "registration is incomplete!", pkg->pkgname, required_by);
 		} else if (write(fd, text, text_len) != (ssize_t)text_len) {
-			warn("can't write to dependency file `%s'", required_by);
+			warn("%s: can't write to dependency file `%s'", pkg->pkgname, required_by);
 			close(fd);
 		} else if (close(fd) == -1)
-			warn("cannot close file %s", required_by);
+			warn("%s: cannot close file %s", pkg->pkgname, required_by);
 
 		free(required_by);
 	}
@@ -890,19 +911,28 @@ check_platform(struct pkg_task *pkg)
 {
 	struct utsname host_uname;
 	const char *effective_arch;
+	const char *effective_opsys;
+	const char *effective_os_version;
 	int fatal;
 
-	if (uname(&host_uname) < 0) {
-		if (Force) {
-			warnx("uname() failed, continuing.");
-			return 0;
-		} else {
-			warnx("uname() failed, aborting.");
-			return -1;
+	if (OverrideOpsys != NULL && OverrideOSVersion != NULL) {
+		effective_opsys = OverrideOpsys;
+		effective_os_version = OverrideOSVersion;
+	} else {
+		if (uname(&host_uname) < 0) {
+			if (Force) {
+				warnx("%s: uname() failed, continuing", pkg->pkgname);
+				return 0;
+			} else {
+				warnx("%s: uname() failed, aborting", pkg->pkgname);
+				return -1;
+			}
 		}
-	}
 
-	normalise_platform(&host_uname);
+		normalise_platform(&host_uname);
+		effective_opsys = OPSYS_NAME;
+		effective_os_version = host_uname.release;
+	}
 
 	if (OverrideMachine != NULL)
 		effective_arch = OverrideMachine;
@@ -910,24 +940,24 @@ check_platform(struct pkg_task *pkg)
 		effective_arch = PKGSRC_MACHINE_ARCH;
 
 	/* If either the OS or arch are different, bomb */
-	if (strcmp(OPSYS_NAME, pkg->buildinfo[BI_OPSYS]) ||
+	if (strcmp(effective_opsys, pkg->buildinfo[BI_OPSYS]) ||
 	    strcmp(effective_arch, pkg->buildinfo[BI_MACHINE_ARCH]) != 0)
 		fatal = 1;
 	else
 		fatal = 0;
 
 	if (fatal ||
-	    compatible_platform(OPSYS_NAME, host_uname.release,
+	    compatible_platform(effective_opsys, effective_os_version,
 				pkg->buildinfo[BI_OS_VERSION]) != 1) {
-		warnx("Warning: package `%s' was built for a platform:",
-		    pkg->pkgname);
+		warnx("%s: %s: was built for a different platform:", pkg->pkgname,
+		    !Force && fatal ? "error" : "warning");
 		warnx("%s/%s %s (pkg) vs. %s/%s %s (this host)",
 		    pkg->buildinfo[BI_OPSYS],
 		    pkg->buildinfo[BI_MACHINE_ARCH],
 		    pkg->buildinfo[BI_OS_VERSION],
-		    OPSYS_NAME,
+		    effective_opsys,
 		    effective_arch,
-		    host_uname.release);
+		    effective_os_version);
 		if (!Force && fatal)
 			return -1;
 	}
@@ -941,20 +971,21 @@ check_pkgtools_version(struct pkg_task *pkg)
 	int version;
 
 	if (val == NULL) {
-		warnx("Warning: package `%s' lacks pkg_install version data",
+		warnx("%s: warning: lacks pkg_install version data",
 		    pkg->pkgname);
 		return 0;
 	}
 
 	if (strlen(val) != 8 || strspn(val, "0123456789") != 8) {
-		warnx("Warning: package `%s' contains an invalid pkg_install version",
-		    pkg->pkgname);
+		warnx("%s: %s: contains an invalid pkg_install version",
+		    pkg->pkgname, Force ? "warning" : "error");
 		return Force ? 0 : -1;
 	}
 	version = atoi(val);
 	if (version > PKGTOOLS_VERSION) {
-		warnx("%s: package `%s' was built with a newer pkg_install version",
-		    Force ? "Warning" : "Error", pkg->pkgname);
+		warnx("%s: %s:"
+		    " was built with a newer pkg_install version",
+		    pkg->pkgname, Force ? "warning" : "error");
 		return Force ? 0 : -1;
 	}
 	return 0;
@@ -979,7 +1010,8 @@ run_install_script(struct pkg_task *pkg, const char *argument)
 	setenv(PKG_REFCOUNT_DBDIR_VNAME, config_pkg_refcount_dbdir, 1);
 
 	if (Verbose)
-		printf("Running install with PRE-INSTALL for %s.\n", pkg->pkgname);
+		printf("Running install with %s for %s.\n", argument,
+		    pkg->pkgname);
 	if (Fake)
 		return 0;
 
@@ -990,9 +1022,9 @@ run_install_script(struct pkg_task *pkg, const char *argument)
 	if (fcexec(pkg->install_logdir, filename, pkg->pkgname, argument,
 	    (void *)NULL)) {
 		if (errno != 0)
-			warn("exec of install script failed");
+			warn("%s: exec of install script failed", pkg->pkgname);
 		else
-			warnx("install script returned error status");
+			warnx("%s: install script returned error status", pkg->pkgname);
 		ret = -1;
 	}
 	free(filename);
@@ -1014,7 +1046,7 @@ check_explicit_conflict_iter(const char *cur_pkg, void *cookie)
 	if (data->old_pkg && strcmp(data->old_pkg, cur_pkg) == 0)
 		return 0;
 
-	warnx("Package `%s' conflicts with `%s', and `%s' is installed.",
+	warnx("%s: conflicts with `%s', and `%s' is installed.",
 	    data->pkg, data->pattern, cur_pkg);
 
 	return 1;
@@ -1046,8 +1078,8 @@ check_explicit_conflict(struct pkg_task *pkg)
 
 	if (some_installed_package_conflicts_with(pkg->pkgname,
 	    pkg->other_version, &installed, &installed_pattern)) {
-		warnx("Installed package `%s' conflicts with `%s' when trying to install `%s'.",
-			installed, installed_pattern, pkg->pkgname);
+		warnx("%s: Installed package `%s' conflicts with `%s'.",
+		    pkg->pkgname, installed, installed_pattern);
 		free(installed);
 		free(installed_pattern);
 		status |= -1;
@@ -1065,7 +1097,7 @@ check_implicit_conflict(struct pkg_task *pkg)
 
 	if (!pkgdb_open(ReadOnly)) {
 #if notyet /* XXX empty pkgdb without database? */
-		warn("Can't open pkgdb for reading");
+		warn("%s: can't open pkgdb for reading", pkg->pkgname);
 		return -1;
 #else
 		return 0;
@@ -1090,7 +1122,7 @@ check_implicit_conflict(struct pkg_task *pkg)
 		    strcmp(pkg->other_version, existing) == 0)
 			continue;
 
-		warnx("Conflicting PLIST with %s: %s", existing, p->name);
+		warnx("%s: conflicting PLIST with %s: %s", pkg->pkgname, existing, p->name);
 		if (!Force) {
 			status = -1;
 			if (!Verbose)
@@ -1100,6 +1132,94 @@ check_implicit_conflict(struct pkg_task *pkg)
 
 	pkgdb_close();
 	return status;
+}
+
+/* check if all REQUIRES files (usually libraries) are installed */
+static int
+check_requires(struct pkg_task *pkg)
+{
+	const char *data, *eol, *next_line;
+	int ret = 0;
+
+	data = pkg->meta_data.meta_build_info;
+
+	for (; data != NULL && *data != '\0'; data = next_line) {
+		if ((eol = strchr(data, '\n')) == NULL) {
+			eol = data + strlen(data);
+			next_line = eol;
+		} else
+			next_line = eol + 1;
+
+		if (strncmp(data, "REQUIRES=", 9) == 0) {
+			struct stat sb;
+			int found = 0;
+			char *libpath = dup_value(data, eol);
+			/*
+			 * Search both the original path as well as inside
+			 * Destdir if enabled, as files may exist in either
+			 * (e.g. system libraries outside, pkgsrc inside).
+			 */
+			if (stat(libpath, &sb) == 0 && S_ISREG(sb.st_mode)) {
+				found = 1;
+			} else if (Destdir != NULL) {
+				char *p = xasprintf("%s/%s", Destdir, libpath);
+				if (stat(p, &sb) == 0 && S_ISREG(sb.st_mode))
+					found = 1;
+				free(p);
+			}
+
+			if (!found) {
+				warnx("%s: missing required library: %s", pkg->pkgname, libpath);
+#ifdef __NetBSD__
+				if (strncmp(libpath, "/usr/X11R7", 10) == 0) {
+					warnx("Please make sure to install the X sets");
+				}
+#endif
+				ret = 1;
+			}
+			free(libpath);
+		}
+	}
+
+	if (ret == 1 && Force) {
+		warnx("Required libraries are missing, but installation forced to continue");
+		ret = 0;
+	}
+	return ret;
+}
+
+/*
+ * Install a required dependency and verify its installation.
+ */
+static int
+install_depend_pkg(const char *dep)
+{
+	/* XXX check cyclic dependencies? */
+	if (Fake || NoRecord) {
+		if (!Force) {
+			warnx("Missing dependency %s", dep);
+			return 1;
+		}
+		warnx("Missing dependency %s, continuing", dep);
+	}
+
+	if (pkg_do(dep, 1, 0)) {
+		if (!ForceDepends) {
+			warnx("Can't install dependency %s", dep);
+			return 1;
+		}
+		warnx("Can't install dependency %s, continuing", dep);
+	}
+
+	if (find_best_matching_installed_pkg(dep, 0) == NULL) {
+		if (!ForceDepends) {
+			warnx("Just installed dependency %s disappeared", dep);
+			return 1;
+		}
+		warnx("Missing dependency %s ignored", dep);
+	}
+
+	return 0;
 }
 
 static int
@@ -1112,6 +1232,9 @@ check_dependencies(struct pkg_task *pkg)
 
 	status = 0;
 
+	/*
+	 * Recursively handle dependencies, installing as required.
+	 */
 	for (p = pkg->plist.head; p != NULL; p = p->next) {
 		if (p->type == PLIST_IGNORE) {
 			p = p->next;
@@ -1119,43 +1242,31 @@ check_dependencies(struct pkg_task *pkg)
 		} else if (p->type != PLIST_PKGDEP)
 			continue;
 
-		best_installed = find_best_matching_installed_pkg(p->name);
-
-		if (best_installed == NULL) {
-			/* XXX check cyclic dependencies? */
-			if (Fake || NoRecord) {
-				if (!Force) {
-					warnx("Missing dependency %s\n",
-					     p->name);
-					status = -1;
-					break;
-				}
-				warnx("Missing dependency %s, continuing",
-				    p->name);
-				continue;
-			}
-			if (pkg_do(p->name, 1, 0)) {
-				if (ForceDepends) {
-					warnx("Can't install dependency %s, "
-					    "continuing", p->name);
-					continue;
-				} else {
-					warnx("Can't install dependency %s",
-					    p->name);
-					status = -1;
-					break;
-				}
-			}
-			best_installed = find_best_matching_installed_pkg(p->name);
-			if (best_installed == NULL && ForceDepends) {
-				warnx("Missing dependency %s ignored", p->name);
-				continue;
-			} else if (best_installed == NULL) {
-				warnx("Just installed dependency %s disappeared", p->name);
+		if (find_best_matching_installed_pkg(p->name, 0) == NULL) {
+			if (install_depend_pkg(p->name) != 0) {
 				status = -1;
 				break;
 			}
 		}
+	}
+
+	/*
+	 * Now that all dependencies have been processed we can find the best
+	 * matches for pkg_register_depends() to store in our +REQUIRED_BY.
+	 */
+	for (p = pkg->plist.head; p != NULL; p = p->next) {
+		if (p->type == PLIST_IGNORE) {
+			p = p->next;
+			continue;
+		} else if (p->type != PLIST_PKGDEP)
+			continue;
+
+		best_installed = find_best_matching_installed_pkg(p->name, 0);
+		if (best_installed == NULL) {
+			warnx("%s: expected dependency %s still missing", pkg->pkgname, p->name);
+			return -1;
+		}
+
 		for (i = 0; i < pkg->dep_length; ++i) {
 			if (strcmp(best_installed, pkg->dependencies[i]) == 0)
 				break;
@@ -1190,8 +1301,8 @@ preserve_meta_data_file(struct pkg_task *pkg, const char *name)
 	new_file = xasprintf("%s/%s", pkg->install_logdir, name);
 	rv = 0;
 	if (rename(old_file, new_file) == -1 && errno != ENOENT) {
-		warn("Can't move %s from %s to %s", name, old_file, new_file);
-		rv = -1;			
+		warn("%s: can't move %s from %s to %s", pkg->pkgname, name, old_file, new_file);
+		rv = -1;
 	}
 	free(old_file);
 	free(new_file);
@@ -1201,6 +1312,8 @@ preserve_meta_data_file(struct pkg_task *pkg, const char *name)
 static int
 start_replacing(struct pkg_task *pkg)
 {
+	int result = -1;
+
 	if (preserve_meta_data_file(pkg, REQUIRED_BY_FNAME))
 		return -1;
 
@@ -1217,14 +1330,19 @@ start_replacing(struct pkg_task *pkg)
 			Destdir ? " -P ": "", Destdir ? Destdir : "",
 			pkg->other_version);
 	}
-	if (!Fake)
-		fexec_skipempty(BINDIR "/pkg_delete", "-K", pkgdb_get_dir(),
+	if (!Fake) {
+		result = fexec_skipempty(BINDIR "/pkg_delete", "-K", pkgdb_get_dir(),
 		    "-p", pkg->prefix,
 		    Destdir ? "-P": "", Destdir ? Destdir : "",
 		    pkg->other_version, NULL);
+		if (result != 0) {
+			warnx("command failed: %s/pkg_delete -K %s -p %s %s%s%s",
+			      BINDIR, pkgdb_get_dir(), pkg->prefix, Destdir ? "-P" : " ",
+			      Destdir ? Destdir : "", pkg->other_version);
+		}
+	}
 
-	/* XXX Check return value and do what? */
-	return 0;
+	return result;
 }
 
 static int check_input(const char *line, size_t len)
@@ -1256,7 +1374,7 @@ check_signature(struct pkg_task *pkg, int invalid_sig)
 		return 0;
 	if (strcasecmp(verified_installation, "always") == 0) {
 		if (invalid_sig)
-			warnx("No valid signature found, rejected");
+			warnx("%s: no valid signature found, rejected", pkg->pkgname);
 		return invalid_sig;
 	}
 	if (strcasecmp(verified_installation, "trusted") == 0) {
@@ -1318,7 +1436,7 @@ check_vulnerable(struct pkg_task *pkg)
 			return require_check;
 	}
 
-	if (!audit_package(pv, pkg->pkgname, NULL, 2))
+	if (!audit_package(pv, pkg->pkgname, NULL, 0, 2))
 		return 0;
 
 	if (require_check)
@@ -1346,22 +1464,22 @@ check_license(struct pkg_task *pkg)
 
 	if ((pkg->buildinfo[BI_LICENSE] == NULL ||
 	     *pkg->buildinfo[BI_LICENSE] == '\0')) {
-	
+
 		if (LicenseCheck == 1)
 			return 0;
-		warnx("No LICENSE set for package `%s'", pkg->pkgname);
+		warnx("%s: no LICENSE set", pkg->pkgname);
 		return 1;
 	}
 
 	switch (acceptable_license(pkg->buildinfo[BI_LICENSE])) {
 	case 0:
-		warnx("License `%s' of package `%s' is not acceptable",
-		    pkg->buildinfo[BI_LICENSE], pkg->pkgname);
+		warnx("%s: license `%s' is not acceptable",
+		    pkg->pkgname, pkg->buildinfo[BI_LICENSE]);
 		return 1;
 	case 1:
 		return 0;
 	default:
-		warnx("Invalid LICENSE for package `%s'", pkg->pkgname);
+		warnx("%s: invalid LICENSE", pkg->pkgname);
 		return 1;
 	}
 #endif
@@ -1373,9 +1491,7 @@ check_license(struct pkg_task *pkg)
 static int
 pkg_do(const char *pkgpath, int mark_automatic, int top_level)
 {
-#ifndef BOOTSTRAP
 	char *archive_name;
-#endif
 	int status, invalid_sig;
 	struct pkg_task *pkg;
 
@@ -1383,26 +1499,19 @@ pkg_do(const char *pkgpath, int mark_automatic, int top_level)
 
 	status = -1;
 
-#ifdef BOOTSTRAP
-	pkg->archive = archive_read_new();
-	archive_read_support_compression_all(pkg->archive);
-	archive_read_support_format_all(pkg->archive);
-	if (archive_read_open_filename(pkg->archive, pkgpath, 1024)) {
-		warnx("no pkg found for '%s', sorry.", pkgpath);
-		archive_read_free(pkg->archive);
-		goto clean_find_archive;
-	}
-#else
 	pkg->archive = find_archive(pkgpath, top_level, &archive_name);
 	if (pkg->archive == NULL) {
 		warnx("no pkg found for '%s', sorry.", pkgpath);
 		goto clean_find_archive;
 	}
 
+#ifndef BOOTSTRAP
 	invalid_sig = pkg_verify_signature(archive_name, &pkg->archive, &pkg->entry,
 	    &pkg->pkgname);
-	free(archive_name);
+#else
+	invalid_sig = 0;
 #endif
+	free(archive_name);
 
 	if (pkg->archive == NULL)
 		goto clean_memory;
@@ -1430,7 +1539,7 @@ pkg_do(const char *pkgpath, int mark_automatic, int top_level)
 		goto clean_memory;
 
 	if (pkg->meta_data.meta_mtree != NULL)
-		warnx("mtree specification in pkg `%s' ignored", pkg->pkgname);
+		warnx("%s: mtree specification ignored", pkg->pkgname);
 
 	pkg->logdir = xasprintf("%s/%s", config_pkg_dbdir, pkg->pkgname);
 
@@ -1450,7 +1559,7 @@ pkg_do(const char *pkgpath, int mark_automatic, int top_level)
 		pkg->install_logdir = xasprintf("%s/pkg_install.XXXXXX", tmpdir);
 		/* XXX pkg_add -u... */
 		if (mkdtemp(pkg->install_logdir) == NULL) {
-			warn("mkdtemp failed");
+			warn("%s: mkdtemp failed", pkg->pkgname);
 			goto clean_memory;
 		}
 	}
@@ -1479,6 +1588,13 @@ pkg_do(const char *pkgpath, int mark_automatic, int top_level)
 
 	if (pkg->other_version != NULL) {
 		/*
+		 * If we're upgrading then close stdout to avoid repeating
+		 * install/deinstall messages which can be confusing (e.g.
+		 * telling users to remove config files that are still in use).
+		 */
+		HideStdout = TRUE;
+
+		/*
 		 * Replacing an existing package.
 		 * Write meta-data, get rid of the old version,
 		 * install/update dependencies and finally extract.
@@ -1498,13 +1614,19 @@ pkg_do(const char *pkgpath, int mark_automatic, int top_level)
 
 		if (check_dependencies(pkg))
 			goto nuke_pkgdb;
+
+		if (check_requires(pkg))
+			goto nuke_pkgdb;
 	} else {
 		/*
 		 * Normal installation.
 		 * Install/update dependencies first and
 		 * write the current package to disk afterwards.
-		 */ 
+		 */
 		if (check_dependencies(pkg))
+			goto clean_memory;
+
+		if (check_requires(pkg))
 			goto clean_memory;
 
 		if (write_meta_data(pkg))
@@ -1518,7 +1640,7 @@ pkg_do(const char *pkgpath, int mark_automatic, int top_level)
 		goto nuke_pkg;
 
 	if (run_install_script(pkg, "POST-INSTALL"))
-		goto nuke_pkgdb;
+		goto nuke_pkg;
 
 	/* XXX keep +INSTALL_INFO for updates? */
 	/* XXX keep +PRESERVE for updates? */
@@ -1530,7 +1652,7 @@ pkg_do(const char *pkgpath, int mark_automatic, int top_level)
 	if (Verbose)
 		printf("Package %s registered in %s\n", pkg->pkgname, pkg->install_logdir);
 
-	if (pkg->meta_data.meta_display != NULL)
+	if (pkg->meta_data.meta_display != NULL && !HideStdout)
 		fputs(pkg->meta_data.meta_display, stdout);
 
 	status = 0;
@@ -1539,8 +1661,8 @@ pkg_do(const char *pkgpath, int mark_automatic, int top_level)
 nuke_pkg:
 	if (!Fake) {
 		if (pkg->other_version) {
-			warnx("Updating of %s to %s failed.",
-			    pkg->other_version, pkg->pkgname);
+			warnx("%s: updating from %s to %s failed.",
+			    pkg->pkgname, pkg->other_version, pkg->pkgname);
 			warnx("Remember to run pkg_admin rebuild-tree after fixing this.");
 		}
 		delete_package(FALSE, &pkg->plist, FALSE, Destdir);
@@ -1550,7 +1672,7 @@ nuke_pkgdb:
 	if (!Fake) {
 		(void) remove_files(pkg->install_logdir, "+*");
 		if (recursive_remove(pkg->install_logdir, 1))
-			warn("Couldn't remove %s", pkg->install_logdir);
+			warn("%s: couldn't remove %s", pkg->pkgname, pkg->install_logdir);
 		free(pkg->install_logdir_real);
 		free(pkg->install_logdir);
 		free(pkg->logdir);
@@ -1562,7 +1684,7 @@ nuke_pkgdb:
 clean_memory:
 	if (pkg->logdir != NULL && NoRecord && !Fake) {
 		if (recursive_remove(pkg->install_logdir, 1))
-			warn("Couldn't remove %s", pkg->install_logdir);
+			warn("%s: couldn't remove %s", pkg->pkgname, pkg->install_logdir);
 	}
 	free(pkg->install_prefix);
 	free(pkg->install_logdir_real);
@@ -1572,11 +1694,12 @@ clean_memory:
 	free_plist(&pkg->plist);
 	free_meta_data(pkg);
 	if (pkg->archive)
-		archive_read_finish(pkg->archive);
+		archive_read_free(pkg->archive);
 	free(pkg->other_version);
 	free(pkg->pkgname);
 clean_find_archive:
 	free(pkg);
+	HideStdout = FALSE;
 	return status;
 }
 

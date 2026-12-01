@@ -1,12 +1,21 @@
-$NetBSD: patch-rtunes_parse.y,v 1.1 2015/01/09 14:26:07 joerg Exp $
+$NetBSD: patch-rtunes_parse.y,v 1.3 2021/03/30 12:01:04 nia Exp $
 
---- rtunes/parse.y.orig	2015-01-09 12:52:39.000000000 +0000
+Merge fixes from https://github.com/erincandescent/rtunes
+
+--- rtunes/parse.y.orig	2009-06-27 10:10:32.000000000 +0000
 +++ rtunes/parse.y
-@@ -20,6 +20,7 @@
- #include <err.h>
+@@ -27,9 +27,13 @@
  #include <stdarg.h>
+ #include <stdint.h>
  #include <stdio.h>
 +#include <stdlib.h>
+ #include <string.h>
  #include <syslog.h>
- 
- extern FILE	*yyin;
+-
++#ifdef __linux__
++#include <bsd/stdlib.h>
++#endif
++	
+ FILE	*fin;
+ int	lineno = 1;
+ int	errors = 0;

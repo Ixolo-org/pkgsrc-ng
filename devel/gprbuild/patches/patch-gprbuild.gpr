@@ -1,0 +1,15 @@
+$NetBSD: patch-gprbuild.gpr,v 1.5 2026/06/07 03:54:41 dkazankov Exp $
+
+Remove redundant file from install list
+
+--- gprbuild.gpr.orig	2025-09-15 16:19:27.000000000 +0300
++++ gprbuild.gpr
+@@ -176,7 +176,7 @@
+ 
+             case Target is
+                when "UNIX" =>
+-                  for Artifacts (".") use ("doinstall");
++                  null;
+                when others =>
+             end case;
+          when others =>

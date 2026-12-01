@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.11 2016/06/08 19:24:37 wiz Exp $
+# $NetBSD: Makefile,v 1.23 2026/07/16 19:05:14 wiz Exp $
 
-DISTNAME=       Text-Emoticon-0.04
-PKGNAME=        p5-${DISTNAME}
-PKGREVISION=	8
+DISTNAME=	Text-Emoticon-0.04
+PKGNAME=	p5-${DISTNAME}
+PKGREVISION=	18
 CATEGORIES=	textproc perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=../../authors/id/M/MI/MIYAGAWA/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Text-Emoticon/
+HOMEPAGE=	https://metacpan.org/release/Text-Emoticon
 COMMENT=	Emoticon filter class
 
 DEPENDS+=	p5-UNIVERSAL-require-[0-9]*:../../devel/p5-UNIVERSAL-require

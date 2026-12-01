@@ -1,30 +1,19 @@
-# $NetBSD: Makefile,v 1.1 2015/04/10 03:16:17 snj Exp $
+# $NetBSD: Makefile,v 1.9 2020/06/25 12:38:52 nia Exp $
 
-DISTNAME=	2c586b592597751f015ac30e05d2a180a1ffd723
-PKGNAME=	libretro-nestopia-20150319
-CATEGORIES=	emulators
-MASTER_SITES=	${MASTER_SITE_GITHUB:=libretro/nestopia/archive/}
-EXTRACT_SUFX=	.zip
+.include "../../emulators/nestopia/Makefile.common"
+
+PKGNAME=	libretro-${DISTNAME}
 
 MAINTAINER=	snj@NetBSD.org
-HOMEPAGE=	https://github.com/libretro/nestopia
+HOMEPAGE=	https://docs.libretro.com/library/nestopia_ue/
 COMMENT=	Libretro core based on the Nestopia UE emulator
-LICENSE=	gnu-gpl-v2
 
-WRKSRC=		${WRKDIR}/nestopia-${DISTNAME}
 BUILD_DIRS=	libretro
-USE_LANGUAGES=	c c++
-USE_TOOLS+=	gmake
 
-INSTALLATION_DIRS+=	${PREFIX}/lib/libretro
-INSTALLATION_DIRS+=	share/libretro-nestopia
+LIBRETRO_CORE=	nestopia
 
-CFLAGS+=	-DPREFIX=\"${PREFIX}\"
+BUILDLINK_TRANSFORM.SunOS+=	rm:-Wl,-version-script=link.T
+BUILDLINK_TRANSFORM.SunOS+=	rm:-Wl,-no-undefined
 
-do-install:
-	${INSTALL_LIB} ${WRKSRC}/libretro/nestopia_libretro.so \
-	    ${DESTDIR}${PREFIX}/lib/libretro/nestopia_libretro.so
-	${INSTALL_DATA} ${WRKSRC}/NstDatabase.xml \
-	    ${DESTDIR}${PREFIX}/share/libretro-nestopia
-
+.include "../../emulators/retroarch/core.mk"
 .include "../../mk/bsd.pkg.mk"

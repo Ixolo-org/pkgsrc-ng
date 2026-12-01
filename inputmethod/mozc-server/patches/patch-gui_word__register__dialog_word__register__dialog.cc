@@ -1,16 +1,13 @@
-$NetBSD: patch-gui_word__register__dialog_word__register__dialog.cc,v 1.3 2016/05/16 11:51:49 ryoon Exp $
+$NetBSD: patch-gui_word__register__dialog_word__register__dialog.cc,v 1.7 2024/02/10 01:17:28 ryoon Exp $
 
---- gui/word_register_dialog/word_register_dialog.cc.orig	2016-05-15 08:11:11.000000000 +0000
+--- gui/word_register_dialog/word_register_dialog.cc.orig	2023-12-13 09:33:09.127301725 +0000
 +++ gui/word_register_dialog/word_register_dialog.cc
-@@ -90,9 +90,9 @@ QString GetEnv(const char *envname) {
+@@ -100,7 +100,7 @@ QString GetEnv(const char *envname) {
    }
-   return "";
- #endif  // OS_WIN
--#if defined(OS_MACOSX) || defined(OS_LINUX)
-+#if defined(OS_MACOSX) || defined(OS_LINUX) || defined(OS_NETBSD)
-   return ::getenv(envname);
--#endif  // OS_MACOSX or OS_LINUX
-+#endif  // OS_MACOSX, OS_LINUX or OS_NETBSD
+   return QLatin1String("");
+ #endif  // _WIN32
+-#if defined(__APPLE__) || defined(__linux__)
++#if defined(__APPLE__) || defined(__linux__) || defined(__NetBSD__)
+   return QString::fromUtf8(::getenv(envname));
+ #endif  // __APPLE__ or __linux__
    // TODO(team): Support other platforms.
-   return "";
- }

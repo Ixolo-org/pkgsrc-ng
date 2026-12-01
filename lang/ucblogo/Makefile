@@ -1,39 +1,30 @@
-# $NetBSD: Makefile,v 1.28 2015/11/09 07:18:34 dholland Exp $
+# $NetBSD: Makefile,v 1.50 2026/09/02 19:03:14 wiz Exp $
 
-DISTNAME=	ucblogo
-PKGNAME=	${DISTNAME}-6.0
-PKGREVISION=	1
+DISTNAME=	ucblogo-6.2.1
+PKGREVISION=	18
 CATEGORIES=	lang
-MASTER_SITES=	http://www.cs.berkeley.edu/~bh/downloads/
-# Not at GNU mirrors yet
-# ${MASTER_SITE_GNU:=non-gnu/ucblogo/}
-DIST_SUBDIR=	${PKGNAME_NOREV}
+MASTER_SITES=	${MASTER_SITE_GITHUB:=jrincayc/}
+GITHUB_PROJECT=	ucblogo-code
+GITHUB_RELEASE=	version_${PKGVERSION_NOREV}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://http.cs.berkeley.edu/~bh/logo.html
-COMMENT=	Brian Harvey's logo language interpreter
+HOMEPAGE=	https://people.eecs.berkeley.edu/~bh/logo.html
+COMMENT=	UCB (Berkeley) Logo interpreter
+LICENSE=	gnu-gpl-v3
 
-WRKSRC=		${WRKDIR}/${PKGNAME_NOREV}
+USE_LANGUAGES+=		c c++
 
-MAKE_FILE=	makefile
-BUILD_TARGET=	# empty
-GNU_CONFIGURE=	yes
-# otherwise ./configure might find wxgtk
-CONFIGURE_ARGS+=	--wx-disable
-# otherwise ./configure guesses -L incorrectly
-LIBS+=		-L${X11BASE}/lib
+GNU_CONFIGURE=		yes
 
-USE_TOOLS+=	makeinfo
-INSTALLATION_DIRS=	info
-INFO_FILES=	yes
+# Enable object oriented Logo features
+CONFIGURE_ARGS+=	--enable-objects
 
-post-extract:
-	${RM} ${WRKSRC}/config.cache
-	${RM} -rf ${WRKSRC}/csls/CVS
+USE_TOOLS+=		gmake makeinfo
+INFO_FILES=		yes
 
-BUILDLINK_DEPMETHOD.libXt=	build
+CFLAGS+=	-Wno-incompatible-pointer-types
 
-.include "../../devel/ncurses/buildlink3.mk"
-.include "../../x11/libX11/buildlink3.mk"
-.include "../../x11/libXt/buildlink3.mk"
+.include "../../graphics/hicolor-icon-theme/buildlink3.mk"
+.include "../../x11/wxGTK30/buildlink3.mk"
+.include "../../mk/termcap.buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

@@ -1,33 +1,25 @@
-# $NetBSD: Makefile,v 1.22 2016/09/04 09:28:18 wiz Exp $
+# $NetBSD: Makefile,v 1.45 2025/04/22 16:00:40 adam Exp $
 
-DISTNAME=	foolscap-0.12.3
+DISTNAME=	foolscap-24.9.0
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME}
 CATEGORIES=	net python
 MASTER_SITES=	${MASTER_SITE_PYPI:=f/foolscap/}
 
 MAINTAINER=	kamel.derouiche@gmail.com
-#MAINTAINER+=	gdt@NetBSD.org
-HOMEPAGE=	http://foolscap.lothar.com/trac
-COMMENT=	Foolscap contains an RPC protocol for Twisted
+HOMEPAGE=	https://github.com/warner/foolscap
+COMMENT=	RPC protocol for Twisted
 LICENSE=	mit
 
-DEPENDS+=	${PYPKGPREFIX}-ZopeInterface>=3.6.1:../../devel/py-ZopeInterface
-DEPENDS+=	${PYPKGPREFIX}-twisted>=16.0:../../net/py-twisted
-DEPENDS+=	${PYPKGPREFIX}-OpenSSL>=0.6:../../security/py-OpenSSL
-
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # py-twisted
-
-TEST_TARGET=	test
+TOOL_DEPENDS+=	${PYPKGPREFIX}-setuptools>=78:../../devel/py-setuptools
+DEPENDS+=	${PYPKGPREFIX}-six-[0-9]*:../../lang/py-six
+DEPENDS+=	${PYPKGPREFIX}-twisted>=16.0.0:../../net/py-twisted
+TEST_DEPENDS+=	${PYPKGPREFIX}-txtorcon>=19.0.0:../../net/py-txtorcon
 
 USE_LANGUAGES=	# none
 
-INSTALLATION_DIRS+=	share/doc/py-foolscap
+PYTHON_SELF_CONFLICT=	yes
 
-post-install:
-	${INSTALL_DATA} ${WRKSRC}/doc/*.txt \
-		${DESTDIR}${PREFIX}/share/doc/py-foolscap
-	${INSTALL_DATA} ${WRKSRC}/doc/*.rst \
-		${DESTDIR}${PREFIX}/share/doc/py-foolscap
-
-.include "../../lang/python/egg.mk"
+PYTHON_VERSIONED_DEPENDENCIES+=	OpenSSL
+.include "../../lang/python/versioned_dependencies.mk"
+.include "../../lang/python/wheel.mk"
 .include "../../mk/bsd.pkg.mk"

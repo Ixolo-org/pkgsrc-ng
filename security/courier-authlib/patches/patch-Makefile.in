@@ -1,0 +1,13 @@
+$NetBSD: patch-Makefile.in,v 1.2 2023/01/25 19:31:05 bsiegert Exp $
+
+--- Makefile.in.orig	2022-12-02 13:40:40.000000000 +0000
++++ Makefile.in
+@@ -2268,7 +2268,7 @@ dist-hook:
+ 
+ # automake still a bit stupid...
+ 
+-install-data-hook: install-authdaemonrc install-authpgsqlrc \
++install-data-hook: install-authpgsqlrc \
+ 	install-authldaprc install-authmysqlrc install-authsqliterc
+ 	:
+ 

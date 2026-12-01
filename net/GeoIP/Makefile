@@ -1,22 +1,23 @@
-# $NetBSD: Makefile,v 1.30 2014/10/09 14:06:44 wiz Exp $
+# $NetBSD: Makefile,v 1.33 2021/04/19 07:22:30 maya Exp $
 
-DISTNAME=	GeoIP-1.4.8
+DISTNAME=	GeoIP-1.6.12
+PKGREVISION=	1
 CATEGORIES=	net
-MASTER_SITES=	http://geolite.maxmind.com/download/geoip/api/c/
+MASTER_SITES=	${MASTER_SITE_GITHUB:=maxmind/}
+GITHUB_PROJECT=	geoip-api-c
+GITHUB_RELEASE=	v${PKGVERSION_NOREV}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.maxmind.com/app/c
-COMMENT=	Find the country from any IP address
-LICENSE=	gnu-lgpl-v2.1 AND gnu-gpl-v2 #  md5.c and types.h, from GNUPG
+HOMEPAGE=	https://github.com/maxmind/geoip-api-c
+COMMENT=	GeoIP Legacy C API
+LICENSE=	gnu-lgpl-v2.1
 
-USE_LIBTOOL=		yes
-GNU_CONFIGURE=		yes
-CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR}
-
-EGDIR=		${PREFIX}/share/examples/GeoIP
-CONF_FILES=	${EGDIR}/GeoIP.conf.default ${PKG_SYSCONFDIR}/GeoIP.conf
+USE_LIBTOOL=	yes
+GNU_CONFIGURE=	yes
 
 TEST_TARGET=	check
+
+CONFIGURE_ARGS.NetBSD+=	ac_cv_func_gethostbyname_r=no
 
 .include "../../devel/zlib/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

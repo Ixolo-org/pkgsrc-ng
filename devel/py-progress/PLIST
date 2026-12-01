@@ -1,0 +1,21 @@
+@comment $NetBSD: PLIST,v 1.2 2025/07/09 11:27:39 adam Exp $
+${PYSITELIB}/${WHEEL_INFODIR}/METADATA
+${PYSITELIB}/${WHEEL_INFODIR}/RECORD
+${PYSITELIB}/${WHEEL_INFODIR}/WHEEL
+${PYSITELIB}/${WHEEL_INFODIR}/licenses/LICENSE
+${PYSITELIB}/${WHEEL_INFODIR}/top_level.txt
+${PYSITELIB}/progress/__init__.py
+${PYSITELIB}/progress/__init__.pyc
+${PYSITELIB}/progress/__init__.pyo
+${PYSITELIB}/progress/bar.py
+${PYSITELIB}/progress/bar.pyc
+${PYSITELIB}/progress/bar.pyo
+${PYSITELIB}/progress/colors.py
+${PYSITELIB}/progress/colors.pyc
+${PYSITELIB}/progress/colors.pyo
+${PYSITELIB}/progress/counter.py
+${PYSITELIB}/progress/counter.pyc
+${PYSITELIB}/progress/counter.pyo
+${PYSITELIB}/progress/spinner.py
+${PYSITELIB}/progress/spinner.pyc
+${PYSITELIB}/progress/spinner.pyo

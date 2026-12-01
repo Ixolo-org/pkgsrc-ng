@@ -1,19 +1,20 @@
-# $NetBSD: Makefile,v 1.37 2016/07/09 13:04:12 wiz Exp $
+# $NetBSD: Makefile,v 1.45 2022/01/10 22:16:23 wiz Exp $
 
-DISTNAME=	egenix-mx-base-3.2.7
-PKGNAME=	${PYPKGPREFIX}-mxDateTime-3.2.7
+VERSION=	3.2.9
+DISTNAME=	egenix-mx-base-${VERSION}
+PKGNAME=	${PYPKGPREFIX}-mxDateTime-${VERSION}
+PKGREVISION=	1
 CATEGORIES=	time python
 MASTER_SITES=	http://downloads.egenix.com/python/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.egenix.com/files/python/mxDateTime.html
+HOMEPAGE=	https://www.egenix.com/files/python/mxDateTime.html
 COMMENT=	Python extension that provides types and conversions for dates
 LICENSE=	egenix-public-license
 
-PYTHON_VERSIONS_INCOMPATIBLE=	34 35 # not yet ported as of 3.2.7
+PYTHON_VERSIONS_ACCEPTED=	27	# not yet ported as of 3.2.9
 
 REPLACE_PYTHON+=	egenix_mx_base.py
-REPLACE_PYTHON+=	mx-base-3.2.7/mxSetup.py
 REPLACE_PYTHON+=	mx/BeeBase/FileLock.py
 REPLACE_PYTHON+=	mx/BeeBase/mxBeeBase/calc-sectorsize.py
 REPLACE_PYTHON+=	mx/BeeBase/mxBeeBase/testernesto.py
@@ -41,5 +42,5 @@ REPLACE_PYTHON+=	mx/TextTools/mxTextTools/testkj.py
 REPLACE_PYTHON+=	setup.py
 
 .include "../../lang/python/application.mk"
-.include "../../lang/python/distutils.mk"
+.include "../../lang/python/egg.mk"
 .include "../../mk/bsd.pkg.mk"

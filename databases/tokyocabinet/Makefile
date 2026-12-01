@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.44 2015/03/15 16:47:19 hiramatsu Exp $
+# $NetBSD: Makefile,v 1.47 2022/01/06 13:53:40 taca Exp $
 #
 
 DISTNAME=	tokyocabinet-1.4.48
@@ -6,14 +6,14 @@ CATEGORIES=	databases
 MASTER_SITES=	${HOMEPAGE}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://fallabs.com/tokyocabinet/
+HOMEPAGE=	https://dbmx.net/tokyocabinet/index.html
 COMMENT=	Modern implementation of DBM
 LICENSE=	gnu-lgpl-v2.1
 
-GNU_CONFIGURE=	yes
-USE_GCC_RUNTIME=yes
-USE_TOOLS+=	gmake pkg-config
-USE_LANGUAGES=	c99
+GNU_CONFIGURE=		yes
+USE_GCC_RUNTIME=	yes
+USE_TOOLS+=		gmake pkg-config
+USE_LANGUAGES=		c99
 
 PKGCONFIG_OVERRIDE+=	tokyocabinet.pc.in
 

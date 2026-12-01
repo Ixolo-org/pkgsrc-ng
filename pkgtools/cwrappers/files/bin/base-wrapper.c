@@ -1,7 +1,7 @@
-/* $NetBSD: base-wrapper.c,v 1.2 2015/04/19 14:30:07 jperkin Exp $ */
+/* $NetBSD: base-wrapper.c,v 1.8 2022/04/04 11:54:35 ryoon Exp $ */
 
 /*-
- * Copyright (c) 2007 Joerg Sonnenberger <joerg@NetBSD.org>.
+ * Copyright (c) 2007, 2017 Joerg Sonnenberger <joerg@NetBSD.org>.
  * All rights reserved.
  *
  * This code was developed as part of Google's Summer of Code 2007 program.
@@ -71,7 +71,7 @@ libtool_mode(struct arglist *args)
 		if (strcmp(arg->val, "--mode") == 0) {
 			arg = TAILQ_NEXT(arg, link);
 			if (arg == NULL || *arg->val == '-')
-				errx(255, "Misssing --mode argument");
+				errx(255, "Missing --mode argument");
 			mode = arg->val;
 			continue;
 		}
@@ -82,14 +82,14 @@ libtool_mode(struct arglist *args)
 		if (strcmp(arg->val, "--tag") == 0) {
 			arg = TAILQ_NEXT(arg, link);
 			if (arg == NULL || *arg->val == '-')
-				errx(255, "Misssing --tag argument");
+				errx(255, "Missing --tag argument");
 			continue;
 		}
 	}
 	if (arg == NULL)
 		return 1;
 	if (mode == NULL)
-		errx(255, "Misssing --mode=XXX");
+		errx(255, "Missing --mode=XXX");
 	
 	if (strcmp(mode, "compile") == 0 ||
 	    strcmp(mode, "link") == 0)
@@ -99,9 +99,24 @@ libtool_mode(struct arglist *args)
 }
 #endif
 
+#if !defined(WRAPPER_LIBTOOL) && !defined(WRAPPER_SHLIBTOOL)
+static void
+apply_sysroot(struct arglist *args)
+{
+	struct argument *arg;
+
+	if (sysroot == NULL)
+		return;
+
+	arg = argument_new(concat("--sysroot=", sysroot));
+	TAILQ_INSERT_HEAD(args, arg, link);
+}
+#endif
+
 int
 main(int argc, char **argv)
 {
+	extern char **environ;
 	int do_fork, rv;
 	FILE *fp;
 	struct arglist args;
@@ -127,7 +142,21 @@ main(int argc, char **argv)
 		goto skip_transforms;
 #endif
 
+#if defined(WRAPPER_AS)
+	operation_mode_as();
+#elif defined(WRAPPER_LD)
+	operation_mode_ld(&args);
+#else
+	operation_mode_cc(&args);
+#endif
 	arglist_apply_config(&args);
+#if !defined(WRAPPER_LIBTOOL) && !defined(WRAPPER_SHLIBTOOL)
+	/*
+	 * The --sysroot argument will be applied only to the compiler
+	 * or linker that libtool invokes, not to libtool itself.
+	 */
+	apply_sysroot(&args);
+#endif
 #if defined(WRAPPER_LD)
 	normalise_ld(&args);
 #else
@@ -169,7 +198,7 @@ skip_transforms:
 	do_fork = 0;
 #endif
 
-	rv = command_exec(&args, do_fork);
+	rv = command_exec(&args, do_fork, environ);
 
 #if defined(WRAPPER_LIBTOOL) || defined(WRAPPER_SHLIBTOOL)
 	if (rv == 0)

@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.19 2016/07/09 06:38:31 wiz Exp $
+# $NetBSD: Makefile,v 1.26 2023/11/15 16:46:38 schmonz Exp $
 #
 
 DISTNAME=	qmail-lint-0.55
-PKGREVISION=	6
+PKGREVISION=	11
 CATEGORIES=	mail
 MASTER_SITES=	${HOMEPAGE}
 EXTRACT_SUFX=	#
 
 MAINTAINER=	schmonz@NetBSD.org
-HOMEPAGE=	http://www.qmail.org/
+HOMEPAGE=	https://qmail.notqmail.org/
 COMMENT=	Examine the qmail configuration for common errors
 
 WRKSRC=		${WRKDIR}

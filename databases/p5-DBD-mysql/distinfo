@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.25 2016/08/24 00:33:33 wen Exp $
+$NetBSD: distinfo,v 1.39 2025/08/17 10:00:43 wiz Exp $
 
-SHA1 (DBD-mysql-4.036.tar.gz) = 820007bdcc668da2fd478381d20850c38e85da6b
-RMD160 (DBD-mysql-4.036.tar.gz) = f7401ab90a219c701fd5e9667193c38da13906fc
-SHA512 (DBD-mysql-4.036.tar.gz) = 2bfc5151b54559277f5e1949abc702eb373323998c641d199e3b2ba30f4b4ca449fc728fbd4f5ed05af53602e8f8772c2de9b1dd6db36f5af85a3c7799daab19
-Size (DBD-mysql-4.036.tar.gz) = 146513 bytes
+BLAKE2s (DBD-mysql-5.013.tar.gz) = 937890bf0851bc339e2b1b220447d2878e1b64bd81e66fff31b2242b629cf484
+SHA512 (DBD-mysql-5.013.tar.gz) = ce5c7c353f2d326bc8c16d0578db94ccab27e738d6c4186f30b3bf8acc414390d28b9e845affb0fdfd82451f70fbb0074ea55915a569ce2ba8348f267910de5b
+Size (DBD-mysql-5.013.tar.gz) = 160611 bytes

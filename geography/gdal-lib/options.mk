@@ -1,9 +1,9 @@
-# $NetBSD: options.mk,v 1.3 2014/09/13 00:57:00 gdt Exp $
+# $NetBSD: options.mk,v 1.8 2024/06/16 12:23:12 gdt Exp $
 
 PKG_OPTIONS_VAR=	PKG_OPTIONS.gdal-lib
 
 # Note that these are not a mutually-exclusive group.
-PKG_SUPPORTED_OPTIONS=	pgsql mysql sqlite
+PKG_SUPPORTED_OPTIONS=	pgsql mysql
 # By default, omit database support, because there isn't an
 # articulated use case and dependency management becomes very painful.
 # For example, depending on pgsql fixes a version, but doesn't put it
@@ -14,22 +14,19 @@ PKG_SUGGESTED_OPTIONS=
 .include "../../mk/bsd.options.mk"
 
 .if !empty(PKG_OPTIONS:Mpgsql)
-. include "../../mk/pgsql.buildlink3.mk"
-CONFIGURE_ARGS+=	--with-pg
+.  include "../../mk/pgsql.buildlink3.mk"
+CMAKE_CONFIGURE_ARGS+=	-DGDAL_USE_POSTGRESQL=ON
 .else
-CONFIGURE_ARGS+=	--without-pg
+CMAKE_CONFIGURE_ARGS+=	-DGDAL_USE_POSTGRESQL=OFF
 .endif
 
+# \todo Fix/test MYSQL
 .if !empty(PKG_OPTIONS:Mmysql)
-. include "../../mk/mysql.buildlink3.mk"
-CONFIGURE_ARGS+=	--with-mysql
+.  include "../../mk/mysql.buildlink3.mk"
+CMAKE_CONFIGURE_ARGS+=	-DGDAL_USE_MYSQL=ON
 .else
-CONFIGURE_ARGS+=	--without-mysql
+CMAKE_CONFIGURE_ARGS+=	-DGDAL_USE_MYSQL=OFF
 .endif
 
-.if !empty(PKG_OPTIONS:Msqlite)
-. include "../../databases/sqlite3/buildlink3.mk"
-CONFIGURE_ARGS+=	--with-sqlite3=${BUILDLINK_PREFIX.sqlite3}
-.else
-CONFIGURE_ARGS+=	--without-sqlite3
-.endif
+# For now, there is no ODBC option, and hence only the "no ODBC" case.
+CMAKE_CONFIGURE_ARGS+=	-DGDAL_USE_ODBC=OFF

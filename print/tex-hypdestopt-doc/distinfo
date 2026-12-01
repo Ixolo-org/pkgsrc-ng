@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2026/03/29 10:57:48 markd Exp $
+
+BLAKE2s (hypdestopt.doc.r77682.tar.xz) = cf340cd55f522e4eab310f939c5a4cfaed50e4be3f094404e2a46404a0b6f8c4
+SHA512 (hypdestopt.doc.r77682.tar.xz) = 5edff1c954b98e33e075099ac896d8767bf25ed73be2480ca0f2add144254840aa72896bd945de25923dbb7fe7cfae42ccc8b3dc541157d184af8de0f89ee4da
+Size (hypdestopt.doc.r77682.tar.xz) = 343476 bytes

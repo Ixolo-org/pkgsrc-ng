@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2022/09/15 19:20:02 leot Exp $
+
+BLAKE2s (stagit-gopher-1.2.tar.gz) = c277ab40ad6e26f58566037ed3b0978526024e0f6ce71a4b793dc25295ffbf2c
+SHA512 (stagit-gopher-1.2.tar.gz) = 07a21862471134c1cc02350627e336fc30f2a6dce97758fc5bb3a04ac8aafe1c3227003f8dd83e330bc257a3b05374b603cd700e0244c6eb45e2dec3676621ac
+Size (stagit-gopher-1.2.tar.gz) = 18411 bytes

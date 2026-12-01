@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/04 01:02:41 agc Exp $
+$NetBSD: distinfo,v 1.6 2021/10/26 11:14:32 nia Exp $
 
-SHA1 (tex-revtex4-16488/revtex4.doc.tar.xz) = 9d78454ffbe08ec00575ca8ceb633b5be92671e3
-RMD160 (tex-revtex4-16488/revtex4.doc.tar.xz) = d6fffd50ff6a43a0157dfcbc3d15061ca154c181
-SHA512 (tex-revtex4-16488/revtex4.doc.tar.xz) = 49fc483e770686b8d6708cbe4859dc50329381fdb42a031dd237a3d76fb004f5ed203371def946c9b55bb714a3e04fd489b43fbd8cb6c225ebe976a3d223ec40
-Size (tex-revtex4-16488/revtex4.doc.tar.xz) = 877240 bytes
+BLAKE2s (revtex4.doc.r56589.tar.xz) = f130849eaeb80b726b202be94c0729d2ff733f47eea00e387abcf2faaa8ed1b9
+SHA512 (revtex4.doc.r56589.tar.xz) = 3e74689745c65b4ae0aa5afc946983aad0507de7cd382db5cddfad6bd13e1414d5f72d7fa1308b3fb65b34eca82ae632b772690a67c643eca6a26490508f7597
+Size (revtex4.doc.r56589.tar.xz) = 1485440 bytes

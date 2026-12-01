@@ -1,0 +1,8 @@
+$NetBSD: distinfo,v 1.2 2026/05/10 14:40:43 vins Exp $
+
+BLAKE2s (fuse-s3fs-1.97.tar.gz) = 41c9d055ca40cbaebcb560583ba0f12eb2f55a94f9b3fb15f9027ca1236711ee
+SHA512 (fuse-s3fs-1.97.tar.gz) = 24b70877a5c162252f08e55176a9e9fa2fd380ed3bbe8f51306f0e1489038a80cbd2a07699689431e3294661fa8d0f2434e7fc94cd14e6c9b4b8fa8be2e1f8a7
+Size (fuse-s3fs-1.97.tar.gz) = 307251 bytes
+SHA1 (patch-configure.ac) = 67480342f57efe1cdcde070db0ed3841cd4cd276
+SHA1 (patch-src_s3fs.cpp) = 0e2afb2f0e5d1f98d57b2e7ee2713e785e614f37
+SHA1 (patch-test_mknod__test.cc) = ba284eb87141b5dc5413655294856bfa5875bda9

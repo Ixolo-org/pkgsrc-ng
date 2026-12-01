@@ -1,0 +1,45 @@
+# $NetBSD: Makefile,v 1.23 2026/06/28 15:41:35 wiz Exp $
+
+DISTNAME=	ipyparallel-9.2.0
+PKGNAME=	${PYPKGPREFIX}-${DISTNAME:S/_/-/}
+CATEGORIES=	parallel python
+MASTER_SITES=	${MASTER_SITE_PYPI:=i/ipyparallel/}
+
+MAINTAINER=	pkgsrc-users@NetBSD.org
+HOMEPAGE=	https://ipython.org/
+COMMENT=	Interactive Parallel Computing with IPython
+LICENSE=	modified-bsd
+
+TOOL_DEPENDS+=	${PYPKGPREFIX}-hatchling>=0.25:../../devel/py-hatchling
+#TOOL_DEPENDS+=	${PYPKGPREFIX}-jupyterlab>=4:../../www/py-jupyterlab
+DEPENDS+=	${PYPKGPREFIX}-decorator-[0-9]*:../../devel/py-decorator
+DEPENDS+=	${PYPKGPREFIX}-dateutil>=2.1:../../time/py-dateutil
+DEPENDS+=	${PYPKGPREFIX}-ipykernel>=6.9.1:../../devel/py-ipykernel
+DEPENDS+=	${PYPKGPREFIX}-ipython>=5:../../devel/py-ipython
+DEPENDS+=	${PYPKGPREFIX}-jupyter_client>=7:../../devel/py-jupyter_client
+DEPENDS+=	${PYPKGPREFIX}-psutil-[0-9]*:../../sysutils/py-psutil
+DEPENDS+=	${PYPKGPREFIX}-tornado>=6.1:../../www/py-tornado
+DEPENDS+=	${PYPKGPREFIX}-tqdm-[0-9]*:../../misc/py-tqdm
+DEPENDS+=	${PYPKGPREFIX}-traitlets>=5:../../devel/py-traitlets
+DEPENDS+=	${PYPKGPREFIX}-zmq>=25:../../net/py-zmq
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-asyncio-[0-9]*:../../devel/py-test-asyncio
+TEST_DEPENDS+=	${PYPKGPREFIX}-test-cov-[0-9]*:../../devel/py-test-cov
+#TEST_DEPENDS+=	${PYPKGPREFIX}-test-tornado-[0-9]*:../../devel/py-test-tornado
+TEST_DEPENDS+=	${PYPKGPREFIX}-testpath-[0-9]*:../../devel/py-testpath
+
+USE_LANGUAGES=	# none
+
+PYTHON_SELF_CONFLICT=	yes
+PY_RENAME_BINARIES=	ipcluster ipcontroller ipengine
+
+REPLACE_PYTHON+=	ipyparallel/apps/iploggerapp.py
+REPLACE_PYTHON+=	ipyparallel/cluster/app.py
+REPLACE_PYTHON+=	ipyparallel/controller/app.py
+REPLACE_PYTHON+=	ipyparallel/controller/heartmonitor.py
+REPLACE_PYTHON+=	ipyparallel/engine/app.py
+
+PYTHON_VERSIONS_INCOMPATIBLE=	310 311
+
+.include "../../lang/python/application.mk"
+.include "../../lang/python/wheel.mk"
+.include "../../mk/bsd.pkg.mk"

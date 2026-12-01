@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2026/09/06 11:02:59 markd Exp $
+
+BLAKE2s (kfind-26.08.0.tar.xz) = cd406a8b9f73db2fc7b24deb02be657658256fde5361be33aef9504d03d9d7f5
+SHA512 (kfind-26.08.0.tar.xz) = 4317ec6a6c03b6df4139da45db83bc452cde6acb91021ba64376be15ed6a9756f853fb38ec8157813425d89f5791b5e58f37b011129035e9530a98fbdc62bb62
+Size (kfind-26.08.0.tar.xz) = 338424 bytes

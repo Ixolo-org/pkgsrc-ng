@@ -1,20 +1,20 @@
-# $NetBSD: Makefile,v 1.16 2014/12/21 12:47:48 mef Exp $
+# $NetBSD: Makefile,v 1.18 2020/01/26 17:32:00 rillig Exp $
 
 DISTNAME=		#
 PKGNAME=		cnprint-3.30b
 PKGREVISION=		1
 CATEGORIES=		print
-MASTER_SITES=		http://www.ywpw.com/cai/software/cnp/ \
-			http://www.ywpw.com/cai/software/cnp/fonts/ \
-			http://www.ywpw.com/cai/software/cnp/metrics/ \
-			ftp://ftp.csc.cuhk.edu.hk/pub/chinese/ifcss/software/fonts/misc/
+MASTER_SITES=		http://www.ywpw.com/cai/software/cnp/
+MASTER_SITES+=		http://www.ywpw.com/cai/software/cnp/fonts/
+MASTER_SITES+=		http://www.ywpw.com/cai/software/cnp/metrics/
+MASTER_SITES+=		ftp://ftp.csc.cuhk.edu.hk/pub/chinese/ifcss/software/fonts/misc/
 EXTRACT_SUFX=		#empty
 DISTFILES+=		cnprint330b.c \
 			cnprint330b.readme \
 			ttfb330b.c \
 			cnprint330b.hlp \
 			cnprint33.cmd \
-			helvet.dat  \
+			helvet.dat \
 			mssong.ttf.gz mssong.htf \
 			mshei.ttf.gz mshei.htf \
 			cc48s.hbf cc48.sym.gz \
@@ -23,7 +23,7 @@ DISTFILES+=		cnprint330b.c \
 			hbf.tar.gz
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://www.ywpw.com/cai/software/
+HOMEPAGE=		https://www.ywpw.com/cai/software/
 COMMENT=		Print & convert CJK style text to PostScript
 
 DIST_SUBDIR=		${PKGNAME_NOREV}

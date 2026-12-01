@@ -1,7 +1,5 @@
-$NetBSD: distinfo,v 1.11 2015/11/04 09:53:40 wiz Exp $
+$NetBSD: distinfo,v 1.23 2026/06/25 11:48:12 adam Exp $
 
-SHA1 (mutagen-1.31.tar.gz) = 09721ea47b9ebdf0c76a7b2e07cdd50c23993e10
-RMD160 (mutagen-1.31.tar.gz) = 3573207b601a31e0dcdb9440c59fbec21e2b5417
-SHA512 (mutagen-1.31.tar.gz) = d603afa049e2223dc1050ee26101add4150f8ca57fcee1bbbfd1233276b15fda5972d58e8472135396e54f2778219462619fbec8dddb97c35a7fb7638fec0c23
-Size (mutagen-1.31.tar.gz) = 897785 bytes
-SHA1 (patch-aa) = 05453c544b1d242000b1c897c9a42450d86ca4cb
+BLAKE2s (mutagen-1.48.1.tar.gz) = 14fa069f349f46634ad1d8687dd0cfd3d0d771cc04854fb2580d0f9e10115cbd
+SHA512 (mutagen-1.48.1.tar.gz) = ce19c5752b8d5b5c92de082df9d78c2aae6d1b4b54694416fbc92b6460776b409d1eab0296018f88759bf642b8994c8b0cd67e068afad8193354069b37e29a90
+Size (mutagen-1.48.1.tar.gz) = 1276978 bytes

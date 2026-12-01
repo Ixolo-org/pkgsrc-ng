@@ -1,22 +1,22 @@
-# $NetBSD: Makefile,v 1.23 2014/01/20 19:20:08 joerg Exp $
+# $NetBSD: Makefile,v 1.29 2023/11/12 13:23:40 wiz Exp $
 #
 
 DISTNAME=	hfsutils-3.2.6
 PKGNAME=	xhfs-3.2.6
-PKGREVISION=	7
+PKGREVISION=	11
 CATEGORIES=	sysutils
 MASTER_SITES=	ftp://ftp.mars.org/pub/hfs/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.mars.org/home/rob/proj/hfs/
+HOMEPAGE=	https://www.mars.org/home/rob/proj/hfs/
 COMMENT=	Tk GUI + Tcl Shell for accessing HFS volumes
 
-GNU_CONFIGURE=	yes
+GNU_CONFIGURE=		yes
 CONFIGURE_ARGS+=	--with-tcl=${BUILDLINK_PREFIX.tcl}/lib
 CONFIGURE_ARGS+=	--with-tk=${BUILDLINK_PREFIX.tk}/lib
 CONFIGURE_ARGS+=	--disable-cli
-CPPFLAGS+=	-I${BUILDLINK_PREFIX.libhfs}/include/libhfs
-CPPFLAGS+=	-DUSE_INTERP_RESULT
+CPPFLAGS+=		-I${BUILDLINK_PREFIX.libhfs}/include/libhfs
+CPPFLAGS+=		-DUSE_INTERP_RESULT
 
 INSTALLATION_DIRS=	bin ${PKGMANDIR}/man1
 

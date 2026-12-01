@@ -1,4 +1,4 @@
-# $NetBSD: buildlink3.mk,v 1.6 2016/08/17 00:06:39 ryoon Exp $
+# $NetBSD: buildlink3.mk,v 1.13 2026/08/02 01:43:28 adam Exp $
 
 BUILDLINK_TREE+=	chromaprint
 
@@ -6,10 +6,8 @@ BUILDLINK_TREE+=	chromaprint
 CHROMAPRINT_BUILDLINK3_MK:=
 
 BUILDLINK_API_DEPENDS.chromaprint+=	chromaprint>=1.1
-BUILDLINK_ABI_DEPENDS.chromaprint?=	chromaprint>=1.3.2nb1
+BUILDLINK_ABI_DEPENDS.chromaprint+=	chromaprint>=1.4.3nb3
 BUILDLINK_PKGSRCDIR.chromaprint?=	../../audio/chromaprint
-
-.include "../../multimedia/ffmpeg2/buildlink3.mk"
 .endif	# CHROMAPRINT_BUILDLINK3_MK
 
 BUILDLINK_TREE+=	-chromaprint

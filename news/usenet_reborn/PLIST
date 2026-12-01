@@ -1,0 +1,4 @@
+@comment $NetBSD: PLIST,v 1.2 2025/10/12 14:05:03 vins Exp $
+bin/usenet_reborn
+share/examples/usenet_reborn/config.toml
+share/examples/usenet_reborn/subscriptions

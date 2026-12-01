@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.20 2016/06/08 19:24:19 wiz Exp $
+# $NetBSD: Makefile,v 1.31 2026/07/16 19:04:41 wiz Exp $
 #
 
 DISTNAME=		Crypt-CAST5_PP-1.04
 PKGNAME=		p5-${DISTNAME}
-PKGREVISION=		8
+PKGREVISION=		18
 CATEGORIES=		security perl5
 MASTER_SITES=		${MASTER_SITE_PERL_CPAN:=Crypt/}
 
 MAINTAINER=		pkgsrc-users@NetBSD.org
-HOMEPAGE=		http://search.cpan.org/dist/Crypt-CAST5_PP/
+HOMEPAGE=		https://metacpan.org/release/Crypt-CAST5_PP
 COMMENT=		The CAST5 block cipher, implemented in pure Perl
 
 USE_LANGUAGES=		# empty

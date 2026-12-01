@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.2 2015/11/03 03:29:15 agc Exp $
+$NetBSD: distinfo,v 1.27 2026/08/12 08:52:51 adam Exp $
 
-SHA1 (pyobjc-framework-SystemConfiguration-3.0.4.tar.gz) = bca24c2c6a399bbc744033b296860e550c191dbd
-RMD160 (pyobjc-framework-SystemConfiguration-3.0.4.tar.gz) = c412f1ad9bbfa6129a91d0696d3456d753a437ab
-SHA512 (pyobjc-framework-SystemConfiguration-3.0.4.tar.gz) = 1ea055c1a29e5ecdc3aed512a5b28063b52c4f78ef5ff33e55b545d50b67950f4ff954caf1f500f8e726b205fbbdc828f22db7b2c63638e70476de4da064a4b8
-Size (pyobjc-framework-SystemConfiguration-3.0.4.tar.gz) = 65600 bytes
+BLAKE2s (pyobjc_framework_systemconfiguration-12.2.2.tar.gz) = cd38bdedb791c4b7023d9ad27d8889a90e455a5e806c5edac1e3f0f40f14ce9f
+SHA512 (pyobjc_framework_systemconfiguration-12.2.2.tar.gz) = d547e559c9a007bbbfd15c5b1910cc40af7155b2f45ba7443511226c69a21a31cf9dcd0a2487696fed621a8c423baa77297c43567fa4b9766cf46473ca5c8751
+Size (pyobjc_framework_systemconfiguration-12.2.2.tar.gz) = 63578 bytes

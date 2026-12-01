@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.9 2016/07/24 19:57:23 rillig Exp $
+# $NetBSD: Makefile,v 1.24 2025/09/05 07:52:15 pin Exp $
 
-DISTNAME=	spectrwm-2.5.1
+DISTNAME=	spectrwm-3.7.0
 CATEGORIES=	wm
-MASTER_SITES=	https://opensource.conformal.com/snapshots/spectrwm/
-EXTRACT_SUFX=	.tgz
+MASTER_SITES=	${MASTER_SITE_GITHUB:=conformal/}
+GITHUB_TAG=	${GITHUB_PROJECT:tu}_${PKGVERSION_NOREV:S/./_/g}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	https://opensource.conformal.com/wiki/spectrwm
+HOMEPAGE=	https://github.com/conformal/spectrwm
 COMMENT=	Small dynamic tiling window manager for X11
 LICENSE=	isc
 
@@ -24,18 +24,26 @@ MAKE_FLAGS+=		MANINSTALL=maninstall
 # sync with major.minor from ${WRKSRC}/lib/shlib_version.
 CFLAGS+=		-DSWM_LIB=\"${PREFIX}/lib/libswmhack.so.0.0\"
 .else
-USE_TOOLS+=		gmake
 CFLAGS+=		-I${PREFIX}/include
 LDFLAGS+=		-L${PREFIX}/lib ${COMPILER_RPATH_FLAG}${PREFIX}/lib
 MAKE_FLAGS+=		MANDIR=${PREFIX}/${PKGMANDIR}
 .  if ${OPSYS} == "Darwin"
+USE_TOOLS+=		gmake
 BUILD_DIRS=		osx
+.  elif ${OPSYS} == "FreeBSD"
+BUILD_DIRS=		freebsd
+.  elif ${OPSYS} == "NetBSD"
+BUILD_DIRS=		netbsd
 .  else
+USE_TOOLS+=		gmake pkg-config
 BUILD_DIRS=		linux
 .  endif
 .endif
 
 INSTALLATION_DIRS+=	share/examples/spectrwm
+
+post-extract:
+	${RUN} cd ${WRKSRC} && ${CP} -R freebsd netbsd
 
 post-install:
 	${INSTALL_DATA} ${WRKSRC}/*.conf ${DESTDIR}${PREFIX}/share/examples/spectrwm
@@ -47,8 +55,10 @@ post-install:
 BUILDLINK_DEPMETHOD.libXt=	build
 .include "../../x11/libXt/buildlink3.mk"
 .include "../../x11/libXrandr/buildlink3.mk"
-.include "../../x11/xproto/buildlink3.mk"
+.include "../../x11/xorgproto/buildlink3.mk"
 .include "../../x11/xcb-util/buildlink3.mk"
 .include "../../x11/xcb-util-keysyms/buildlink3.mk"
 .include "../../x11/xcb-util-wm/buildlink3.mk"
+.include "../../fonts/fontconfig/buildlink3.mk"
+.include "../../graphics/freetype2/buildlink3.mk"
 .include "../../mk/bsd.pkg.mk"

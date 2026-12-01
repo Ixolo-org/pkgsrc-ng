@@ -1,12 +1,12 @@
-# $NetBSD: Makefile,v 1.3 2016/03/12 21:53:39 tnn Exp $
+# $NetBSD: Makefile,v 1.7 2025/11/17 11:00:31 wiz Exp $
 
-DISTNAME=	dbfsak-4.6.src
+DISTNAME=	dbfsak-5.0.src
 PKGNAME=	${DISTNAME:S/.src//}
 CATEGORIES=	databases
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=dbfsak/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://dbfsak.sourceforge.net/
+HOMEPAGE=	https://dbfsak.sourceforge.net/
 COMMENT=	Tool for converting to and from DBF files
 LICENSE=	artistic
 

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.8 2026/09/13 13:26:23 wiz Exp $
+
+BLAKE2s (pip_api-0.0.35.tar.gz) = f9769be733a476be014101e948be93658e336d1acf473e75fbb240222973cd36
+SHA512 (pip_api-0.0.35.tar.gz) = ae4f54c0d38bab70d61510e0aeeab3d94baf58c02b6df93a50bca3016bdda3b335edb98ea6baa5e70846a917753b5bbfa484490135eccd9a53af16772d8ec166
+Size (pip_api-0.0.35.tar.gz) = 123884 bytes

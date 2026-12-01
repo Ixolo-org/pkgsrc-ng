@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.14 2026/01/17 15:49:26 taca Exp $
+
+BLAKE2s (byebug-13.0.0.gem) = 666171314bcd11b1558ae85fa27c62d604a6ee7074a73b6754b4be9017f7f110
+SHA512 (byebug-13.0.0.gem) = 5aabc800401c55b8f9d428a7727f93bbcf1c4e6d7b26d9bbd21c5f4aca9470c4e2679a9e1a6d943b05929fad8adbdfa0c7e4a0aed4d768a0581cc7c7db027333
+Size (byebug-13.0.0.gem) = 85504 bytes

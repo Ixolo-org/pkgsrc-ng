@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.7 2024/01/24 14:11:56 mef Exp $
+
+BLAKE2s (R/bbmle_1.0.25.1.tar.gz) = d7ee3c1b599a968d2d87683c13ea4f4644d63d976ccc2f9f8dec9ff5933e3847
+SHA512 (R/bbmle_1.0.25.1.tar.gz) = 80a5e8ed3bd9d35591a634cd9db71c4ba439ba69f7c84cbd0ee1135b6019ebf436dac4927a868667be15a38de2025d9686d97a2f8e9f1a7e4bb60b199d5b0068
+Size (R/bbmle_1.0.25.1.tar.gz) = 529028 bytes

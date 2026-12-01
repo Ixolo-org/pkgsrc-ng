@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2023/01/26 16:03:39 pho Exp $
+
+BLAKE2s (dependent-sum-0.7.2.0.tar.gz) = 200faf3bf06820685a1549dd0d21c874f2e9efa32e99fdc52dab150d15bcd2b9
+SHA512 (dependent-sum-0.7.2.0.tar.gz) = 68feaa0aa348bf693fbc564d1c2a598a3c165f079b629ec275bce5932c683826544925ced3e61b1c9fb8fccbc59e3a281e3b96c355343397014ff58f1e19c881
+Size (dependent-sum-0.7.2.0.tar.gz) = 4565 bytes

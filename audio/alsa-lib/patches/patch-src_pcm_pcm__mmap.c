@@ -1,13 +1,13 @@
-$NetBSD: patch-src_pcm_pcm__mmap.c,v 1.2 2016/02/18 15:15:57 wiz Exp $
+$NetBSD: patch-src_pcm_pcm__mmap.c,v 1.4 2023/11/23 16:15:04 ryoon Exp $
 
---- src/pcm/pcm_mmap.c.orig	2015-11-09 07:39:18.000000000 +0000
+--- src/pcm/pcm_mmap.c.orig	2023-05-04 07:16:16.000000000 +0000
 +++ src/pcm/pcm_mmap.c
-@@ -20,7 +20,7 @@
- 
- #include "config.h"
+@@ -22,6 +22,8 @@
  #include <stdio.h>
--#include <malloc.h>
+ #if HAVE_MALLOC_H
+ #include <malloc.h>
++#else
 +#include <stdlib.h>
+ #endif
  #include <string.h>
- #include <sys/poll.h>
- #include <sys/mman.h>
+ #include <poll.h>

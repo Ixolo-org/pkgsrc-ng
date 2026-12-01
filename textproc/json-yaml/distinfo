@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.6 2025/12/19 14:21:11 sjmulder Exp $
+
+BLAKE2s (json-yaml-1.2.2.tar.gz) = 0d7922a8bb6559ef283bd2c8c6ad75268044c37b480763d890efd3528823be52
+SHA512 (json-yaml-1.2.2.tar.gz) = 50f2b970423436c2be74cd42423cfafd8d25df76c6eb45c7d48c29b0ed2e0a6dff212e36f841646e0e7d6d535711f3bfbce60d29322a7ee09d9ffb9c5ac49a20
+Size (json-yaml-1.2.2.tar.gz) = 5583 bytes

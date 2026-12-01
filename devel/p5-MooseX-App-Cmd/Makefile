@@ -1,14 +1,13 @@
-# $NetBSD: Makefile,v 1.19 2016/06/08 19:23:15 wiz Exp $
-#
+# $NetBSD: Makefile,v 1.34 2026/07/16 19:02:54 wiz Exp $
 
-DISTNAME=	MooseX-App-Cmd-0.32
+DISTNAME=	MooseX-App-Cmd-0.34
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	1
+PKGREVISION=	5
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=MooseX/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/MooseX-App-Cmd/
+HOMEPAGE=	https://metacpan.org/release/MooseX-App-Cmd
 COMMENT=	Perl 5 module providing MooseX::Getopt and App::Cmd mashup
 LICENSE=	${PERL5_LICENSE}
 
@@ -23,14 +22,14 @@ DEPENDS+=	p5-MooseX-Getopt>=0.18:../../devel/p5-MooseX-Getopt
 DEPENDS+=	p5-MouseX-Getopt>=0:../../devel/p5-MouseX-Getopt
 DEPENDS+=	p5-namespace-clean>=0:../../devel/p5-namespace-clean
 
-# For test target
-BUILD_DEPENDS+=	p5-MooseX-ConfigFromFile>=0.08:../../devel/p5-MooseX-ConfigFromFile
-BUILD_DEPENDS+=	p5-Test-Requires-[0-9]*:../../devel/p5-Test-Requires
-BUILD_DEPENDS+=	p5-Test-Output-[0-9]*:../../devel/p5-Test-Output
-BUILD_DEPENDS+=	p5-Test-Simple>=1.001014:../../devel/p5-Test-Simple
-BUILD_DEPENDS+=	p5-YAML-[0-9]*:../../textproc/p5-YAML
+TEST_DEPENDS+=	p5-MooseX-ConfigFromFile>=0.08:../../devel/p5-MooseX-ConfigFromFile
+TEST_DEPENDS+=	p5-Test-Requires-[0-9]*:../../devel/p5-Test-Requires
+TEST_DEPENDS+=	p5-Test-Output-[0-9]*:../../devel/p5-Test-Output
+TEST_DEPENDS+=	p5-YAML-[0-9]*:../../textproc/p5-YAML
+TEST_DEPENDS+=	p5-Package-DeprecationManager-[0-9]*:../../devel/p5-Package-DeprecationManager
+TEST_DEPENDS+=	p5-MooseX-NonMoose-[0-9]*:../../devel/p5-MooseX-NonMoose
 # for others
-BUILD_DEPENDS+=	p5-Pod-Coverage-[0-9]*:../../textproc/p5-Pod-Coverage
+TOOL_DEPENDS+=	p5-Pod-Coverage-[0-9]*:../../textproc/p5-Pod-Coverage
 
 .include "../../lang/perl5/module.mk"
 .include "../../mk/bsd.pkg.mk"

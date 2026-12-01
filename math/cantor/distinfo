@@ -1,6 +1,6 @@
-$NetBSD: distinfo,v 1.9 2015/11/03 23:33:31 agc Exp $
+$NetBSD: distinfo,v 1.21 2026/09/06 11:02:56 markd Exp $
 
-SHA1 (cantor-4.14.3.tar.xz) = e4df7b28c77a094930d695bd5bf15333f2f202f4
-RMD160 (cantor-4.14.3.tar.xz) = eb7e59e11c2d7582110f392f29d62391940d5c2d
-SHA512 (cantor-4.14.3.tar.xz) = 5da20030a74ef4f3b9d59f37d07b4a893b1f9cfea43728b4aa7c0aefe219d0de554201bbbf57ab9cd3e10a97ba381171cd2a907843246c42616da2a5d6b6afa9
-Size (cantor-4.14.3.tar.xz) = 342140 bytes
+BLAKE2s (cantor-26.08.0.tar.xz) = 6938f5084e20d883d6693e24cc8b2ce49f698b5a0e549a61bd9c1ed0334f2f09
+SHA512 (cantor-26.08.0.tar.xz) = 066cb9bd9107b86d78e5ac1292c0cfd74e9e56ec960fc59bf9ff253b743db04ff0500abcfedbb61103876008808b10b0ff546bcb1d7f18d7dd6e1994f450f4fb
+Size (cantor-26.08.0.tar.xz) = 10922960 bytes
+SHA1 (patch-src_lib_jupyterutils.cpp) = d5af7e37e59bc7475112e22d5b37cc31a134fcbb

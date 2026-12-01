@@ -1,13 +1,13 @@
-# $NetBSD: Makefile,v 1.4 2016/06/16 04:03:14 markd Exp $
+# $NetBSD: Makefile,v 1.20 2026/04/04 05:35:42 markd Exp $
 
 DISTNAME=	collection-langeuropean
-PKGNAME=	texlive-${DISTNAME}-2016pre1
+PKGNAME=	texlive-${DISTNAME}-2026pre1
 CATEGORIES=	meta-pkgs
 MASTER_SITES=	# empty
-TEXLIVE_REV=	39721
+TEXLIVE_REV=	73414
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://www.tug.org/texlive/
+HOMEPAGE=	https://www.tug.org/texlive/
 COMMENT=	Other European languages TeX packages
 
 DEPENDS+=	texlive-collection-basic-[0-9]*:../../meta-pkgs/texlive-collection-basic
@@ -20,7 +20,7 @@ DEPENDS+=	tex-babel-croatian-[0-9]*:../../print/tex-babel-croatian
 DEPENDS+=	tex-babel-danish-[0-9]*:../../print/tex-babel-danish
 DEPENDS+=	tex-babel-dutch-[0-9]*:../../print/tex-babel-dutch
 DEPENDS+=	tex-babel-estonian-[0-9]*:../../print/tex-babel-estonian
-# depend babel-finnish
+DEPENDS+=	tex-babel-finnish-[0-9]*:../../print/tex-babel-finnish
 DEPENDS+=	tex-babel-friulan-[0-9]*:../../print/tex-babel-friulan
 DEPENDS+=	tex-babel-hungarian-[0-9]*:../../print/tex-babel-hungarian
 DEPENDS+=	tex-babel-icelandic-[0-9]*:../../print/tex-babel-icelandic
@@ -28,6 +28,7 @@ DEPENDS+=	tex-babel-irish-[0-9]*:../../print/tex-babel-irish
 DEPENDS+=	tex-babel-kurmanji-[0-9]*:../../print/tex-babel-kurmanji
 DEPENDS+=	tex-babel-latin-[0-9]*:../../print/tex-babel-latin
 DEPENDS+=	tex-babel-latvian-[0-9]*:../../print/tex-babel-latvian
+# depend babel-lithuanian
 # depend babel-macedonian
 DEPENDS+=	tex-babel-norsk-[0-9]*:../../print/tex-babel-norsk
 # depend babel-occitan
@@ -41,9 +42,11 @@ DEPENDS+=	tex-babel-swedish-[0-9]*:../../print/tex-babel-swedish
 DEPENDS+=	tex-babel-turkish-[0-9]*:../../print/tex-babel-turkish
 DEPENDS+=	tex-babel-welsh-[0-9]*:../../print/tex-babel-welsh
 # depend finbib
-# depend gloss-occitan
+# gloss-occitan is documentation only
 # depend hrlatex
-DEPENDS+=	tex-hyphen-armenian-[0-9]*:../../print/tex-hyphen-armenian
+# depend huaz
+# depend hulipsum
+DEPENDS+=	tex-hyphen-albanian-[0-9]*:../../print/tex-hyphen-albanian
 DEPENDS+=	tex-hyphen-croatian-[0-9]*:../../print/tex-hyphen-croatian
 DEPENDS+=	tex-hyphen-danish-[0-9]*:../../print/tex-hyphen-danish
 DEPENDS+=	tex-hyphen-dutch-[0-9]*:../../print/tex-hyphen-dutch
@@ -57,8 +60,9 @@ DEPENDS+=	tex-hyphen-kurmanji-[0-9]*:../../print/tex-hyphen-kurmanji
 DEPENDS+=	tex-hyphen-latin-[0-9]*:../../print/tex-hyphen-latin
 DEPENDS+=	tex-hyphen-latvian-[0-9]*:../../print/tex-hyphen-latvian
 DEPENDS+=	tex-hyphen-lithuanian-[0-9]*:../../print/tex-hyphen-lithuanian
+DEPENDS+=	tex-hyphen-macedonian-[0-9]*:../../print/tex-hyphen-macedonian
 DEPENDS+=	tex-hyphen-norwegian-[0-9]*:../../print/tex-hyphen-norwegian
-# depend hyphen-occitan
+DEPENDS+=	tex-hyphen-occitan-[0-9]*:../../print/tex-hyphen-occitan
 DEPENDS+=	tex-hyphen-piedmontese-[0-9]*:../../print/tex-hyphen-piedmontese
 DEPENDS+=	tex-hyphen-romanian-[0-9]*:../../print/tex-hyphen-romanian
 DEPENDS+=	tex-hyphen-romansh-[0-9]*:../../print/tex-hyphen-romansh
@@ -67,6 +71,7 @@ DEPENDS+=	tex-hyphen-swedish-[0-9]*:../../print/tex-hyphen-swedish
 DEPENDS+=	tex-hyphen-turkish-[0-9]*:../../print/tex-hyphen-turkish
 DEPENDS+=	tex-hyphen-uppersorbian-[0-9]*:../../print/tex-hyphen-uppersorbian
 DEPENDS+=	tex-hyphen-welsh-[0-9]*:../../print/tex-hyphen-welsh
+# kaytannollista-latexia is documentation only
 # depend lithuanian
 # lshort-dutch is documentation only
 # lshort-estonian is documentation only
@@ -74,6 +79,7 @@ DEPENDS+=	tex-hyphen-welsh-[0-9]*:../../print/tex-hyphen-welsh
 # lshort-slovenian is documentation only
 # lshort-turkish is documentation only
 # depend nevelok
+# depend rojud
 # depend swebib
 # depend turkmen
 

@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.8 2026/04/01 12:31:04 adam Exp $
+
+BLAKE2s (vulture-2.16.tar.gz) = 79ea7ab317a06405539e5342114393534a19b20552f935720a18cacf29b9d56e
+SHA512 (vulture-2.16.tar.gz) = 329de101d0b9396d87f33a3fdd1242b075d96080d84abbe0b3b1682bfa3fa132f89a6123cbc529ad2e4cd7e06244aa3451110b3767d507d368046ae0cc2cee85
+Size (vulture-2.16.tar.gz) = 52680 bytes

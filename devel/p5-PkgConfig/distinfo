@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2025/04/13 08:15:57 wiz Exp $
+
+BLAKE2s (PkgConfig-0.26026.tar.gz) = 12ff0f07b246f10c2c44b006b7f250ccecf5677bd3011ed307cc9f8f61a671b6
+SHA512 (PkgConfig-0.26026.tar.gz) = f177737d653c2caacc6298a6f2b5665d87f9dfdc904b5012ad0ff4d41515a0eab9a739e0bc3e99319be8248c163062a9373fd6d7aef26a23c4c3117d66a685de
+Size (PkgConfig-0.26026.tar.gz) = 164582 bytes

@@ -1,17 +1,15 @@
-# $NetBSD: Makefile,v 1.23 2016/09/18 05:28:02 dholland Exp $
+# $NetBSD: Makefile,v 1.28 2026/08/04 20:28:50 wiz Exp $
 
-DISTNAME=	gputils-1.4.2-1
-PKGNAME=	gputils-1.4.2.1
-PKGREVISION=	1
+DISTNAME=	gputils-1.5.0
 CATEGORIES=	devel
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=gputils/}
 
 MAINTAINER=	dogcow@NetBSD.org
-HOMEPAGE=	http://gputils.sourceforge.net/
+HOMEPAGE=	https://gputils.sourceforge.io/
 COMMENT=	Collection of tools for Microchip's PIC micro-processors
+LICENSE=	gnu-gpl-v2
 
 CONFLICTS=	gpasm-[0-9]*
-WRKSRC=		${WRKDIR}/gputils-1.4.2
 
 GNU_CONFIGURE=	yes
 USE_TOOLS+=	bison flex gmake
@@ -25,5 +23,11 @@ post-install:
 	  ${INSTALL_DATA} ${WRKSRC}/doc/gputils.$$i     \
 	      ${DESTDIR}${PREFIX}/share/doc/gputils;    \
 	done
+
+# FIXME: replace by proper LDFLAGS handling
+_WRAP_EXTRA_ARGS.CC+=	${_RELRO_LDFLAGS}
+_WRAP_EXTRA_ARGS.CXX+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cc+=	${_RELRO_LDFLAGS}
+CWRAPPERS_PREPEND.cxx+=	${_RELRO_LDFLAGS}
 
 .include "../../mk/bsd.pkg.mk"

@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.129 2016/09/27 12:11:11 manu Exp $
+# $NetBSD: Makefile,v 1.151 2026/01/20 07:29:01 wiz Exp $
 
-DISTNAME=	squirrelmail-webmail-1.4.23pre14523
-PKGNAME=	${DISTNAME:S/-webmail//}
-PKGREVISION=	2
+DISTNAME=	squirrelmail-webmail-1.4.23pre15037
+PKGNAME=	${PHP_PKG_PREFIX}-${DISTNAME:S/-webmail//}
+PKGREVISION=	1
 CATEGORIES=	mail www
 MASTER_SITES=	${MASTER_SITE_LOCAL}
-EXTRACT_SUFX=	.tar.bz2
+EXTRACT_SUFX=	.tar.xz
 
 MAINTAINER=	taca@NetBSD.org
-HOMEPAGE=	http://www.squirrelmail.org/
+HOMEPAGE=	https://www.squirrelmail.org/
 COMMENT=	PHP webmail package
 LICENSE=	gnu-gpl-v2
 
@@ -17,7 +17,7 @@ CONFLICTS+=	sq-squirrelspell-[0-9]*
 CONFLICTS+=	ja-squirrelspell-[0-9]*
 CONFLICTS+=	ja-squirrelmail-[0-9]*
 
-DEPENDS+=	${PHP_PKG_PREFIX}-gettext>=4.3.3:../../devel/php-gettext
+DEPENDS+=	${PHP_PKG_PREFIX}-gettext>=${PHP_BASE_VERS}:../../devel/php-gettext
 
 USE_LANGUAGES=	# empty
 NO_BUILD=	yes
@@ -33,25 +33,24 @@ BUILD_DEFS+=		VARBASE
 PKG_SYSCONFSUBDIR?=	httpd
 MESSAGE_SUBST+=		PKG_SYSCONFDIR=${PKG_SYSCONFDIR}
 
-EGDIR=			share/examples/squirrelmail
-SMDIR=			share/squirrelmail
-DATADIR=		${VARBASE}/spool/squirrelmail
 ATTACHMENTS_DIR=	${DATADIR}/attachments
 USER_PREFS_DIR=		${DATADIR}/data
 
-MESSAGE_SUBST+=		SMDIR=${PREFIX}/${SMDIR}
-FILES_SUBST+=		SMDIR=${PREFIX}/${SMDIR}
+SM_CONF_FILES=		config.php config_local.php
+SM_DATA_FILES=		.htaccess default_pref index.php
+SM_USER_PREFS_FILES=	.htaccess index.php
 
-CONF_FILES=		${SMDIR}/config/config_default.php \
-			${SMDIR}/config/config.php
-CONF_FILES+=		${SMDIR}/data/default_pref \
-			${DATADIR}/data/default_pref
 CONF_FILES+=		${EGDIR}/squirrelmail.conf \
 			${PKG_SYSCONFDIR}/squirrelmail.conf
-CONF_FILES+=		${EGDIR}/data/.htaccess ${DATADIR}/data/.htaccess
-CONF_FILES+=		${EGDIR}/data/index.php ${DATADIR}/data/index.php
-CONF_FILES+=		${EGDIR}/data/.htaccess ${USER_PREFS_DIR}/.htaccess
-CONF_FILES+=		${EGDIR}/data/index.php ${USER_PREFS_DIR}/index.php
+.for f in ${SM_CONF_FILES}
+CONF_FILES+=		${EGDIR}/${f} ${SMDIR}/config/${f}
+.endfor
+.for f in ${SM_DATA_FILES}
+CONF_FILES+=		${EGDIR}/data/${f} ${DATADIR}/data/${f}
+.endfor
+.for f in ${SM_USER_PREFS_FILES}
+CONF_FILES+=		${EGDIR}/data/${f} ${USER_PREFS_DIR}/${f}
+.endfor
 
 REQD_DIRS+=		${SMDIR} ${SMDIR}/config
 
@@ -62,13 +61,12 @@ OWN_DIRS_PERMS+=	${USER_PREFS_DIR} ${APACHE_USER} ${APACHE_GROUP} 755
 SUBST_CLASSES+=		paths
 SUBST_FILES.paths=	${WRKDIR}/squirrelmail.conf.dist
 SUBST_FILES.paths+=	config/config_default.php
-SUBST_SED.paths+=	-e 's,@PREFIX@,${PREFIX},g'
-SUBST_SED.paths+=	-e 's,@ATTACHMENTS_DIR@,${ATTACHMENTS_DIR},g'
-SUBST_SED.paths+=	-e 's,@USER_PREFS_DIR@,${USER_PREFS_DIR},g'
+SUBST_VARS.paths=	PREFIX
+SUBST_VARS.paths+=	ATTACHMENTS_DIR
+SUBST_VARS.paths+=	USER_PREFS_DIR
 SUBST_SED.paths+=	-e 's,@SMDIR@,${PREFIX}/${SMDIR},g'
 SUBST_STAGE.paths=	pre-configure
 
-DATA_FILES=		.htaccess index.php
 INSTALLATION_DIRS=	${PKGMANDIR}/man8 ${EGDIR}/data ${SMDIR}
 
 post-extract:
@@ -77,6 +75,11 @@ post-extract:
 	${CP} -p ${WRKSRC}/contrib/conf.pl.8 ${WRKDIR}/squirrelmail-conf.pl.8
 
 pre-install:
+	${MV} ${WRKSRC}/config/config_default.php ${WRKDIR}/config.php
+	${MV} ${WRKSRC}/config/config_local.php ${WRKDIR}
+.for f in ${SM_DATA_FILES}
+	${MV} ${WRKSRC}/data/${f} ${WRKDIR}
+.endfor
 	${FIND} ${WRKSRC} \( -name '*.orig*' -o -name '.cvsignore' \) \
 		-exec rm -f {} \;
 	${FIND} ${WRKSRC} -type d -exec chmod ${PKGDIRMODE} {} \;
@@ -87,12 +90,16 @@ pre-install:
 do-install:
 	${INSTALL_DATA} ${WRKDIR}/squirrelmail.conf.dist \
 		${DESTDIR}${PREFIX}/${EGDIR}/squirrelmail.conf
-.for f in ${DATA_FILES}
-	${INSTALL_DATA} ${WRKSRC}/data/${f} ${DESTDIR}${PREFIX}/${EGDIR}/data
+.for f in ${SM_CONF_FILES}
+	${INSTALL_DATA} ${WRKDIR}/${f} ${DESTDIR}${PREFIX}/${EGDIR}
+.endfor
+.for f in ${SM_DATA_FILES}
+	${INSTALL_DATA} ${WRKDIR}/${f} ${DESTDIR}${PREFIX}/${EGDIR}/data
 .endfor
 	cd ${WRKSRC}; pax -rw -pp . ${DESTDIR}${PREFIX}/${SMDIR}
 	${INSTALL_DATA} ${WRKDIR}/squirrelmail-conf.pl.8 \
 		${DESTDIR}${PREFIX}/${PKGMANDIR}/man8
 
+.include "../../mail/squirrelmail/squirrelmail.mk"
 .include "../../lang/php/phpversion.mk"
 .include "../../mk/bsd.pkg.mk"

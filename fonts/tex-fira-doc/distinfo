@@ -1,6 +1,5 @@
-$NetBSD: distinfo,v 1.5 2016/06/16 03:57:28 markd Exp $
+$NetBSD: distinfo,v 1.15 2022/10/12 22:26:14 markd Exp $
 
-SHA1 (tex-fira-39731/fira.doc.tar.xz) = 0bb87c13ceaa840cb1584e2538a65b90affcfb8d
-RMD160 (tex-fira-39731/fira.doc.tar.xz) = e50fa25fdf8c01bb8da8d2944aceda07256cc512
-SHA512 (tex-fira-39731/fira.doc.tar.xz) = e5400188ed7e603d3ee11eafd5598f692523d780ea84a96ee09f0da5b49eea04ac3e09b2b4828c303c6340354930db23ced60bd403af9f073a261752370474a6
-Size (tex-fira-39731/fira.doc.tar.xz) = 193104 bytes
+BLAKE2s (fira.doc.r64422.tar.xz) = 11e44f7cff9556782c22b30134eb8cb827bb15af4ea30a3c9a5d783ae4403715
+SHA512 (fira.doc.r64422.tar.xz) = b97fa7ebaefc3a057eae0a3fd14f43fad1a9789af0b2c43ca8a0c6969610b1786e24508b1367002527841a8095486d6eea180c59d95b1df904df846c943b88f2
+Size (fira.doc.r64422.tar.xz) = 2147384 bytes

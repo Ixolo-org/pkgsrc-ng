@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.5 2024/09/15 16:41:23 taca Exp $
+
+BLAKE2s (minitar-1.0.2.gem) = bfc582ea78c2e34c58190368566dfbf4933412a1308435792bc42ae066a725f3
+SHA512 (minitar-1.0.2.gem) = a0322c79a0190ec4d297189f3c3d41d59623b93c55bcaef4e7d102bd2395785ef2fca1be1c0341eb1b368f5d403c7eade3ab85b3a6f7dcac72f3607753dfed56
+Size (minitar-1.0.2.gem) = 34304 bytes

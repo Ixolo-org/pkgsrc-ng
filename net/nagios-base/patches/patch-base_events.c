@@ -1,10 +1,10 @@
-$NetBSD: patch-base_events.c,v 1.2 2016/02/09 10:12:53 bouyer Exp $
+$NetBSD: patch-base_events.c,v 1.4 2023/03/17 11:51:34 jperkin Exp $
 
-64bit time_t workaround
+64-bit time_t workaround
 
---- base/events.c.orig	2016-02-07 21:54:30.000000000 +0100
-+++ base/events.c	2016-02-07 21:55:49.000000000 +0100
-@@ -354,7 +354,7 @@
+--- base/events.c.orig	2023-01-17 19:26:16.000000000 +0000
++++ base/events.c
+@@ -354,7 +354,7 @@ void init_timing_loop(void) {
  			if(check_delay > check_window(temp_service)) {
  				log_debug_info(DEBUGL_EVENTS, 0,
  						"  Fixing check time %lu secs too far away\n",
@@ -13,7 +13,7 @@ $NetBSD: patch-base_events.c,v 1.2 2016/02/09 10:12:53 bouyer Exp $
  				fixed_services++;
  				check_delay = ranged_urand(0, check_window(temp_service));
  				log_debug_info(DEBUGL_EVENTS, 0, "  New check offset: %d\n",
-@@ -507,7 +507,7 @@
+@@ -506,7 +506,7 @@ void init_timing_loop(void) {
  		check_delay = mult_factor * scheduling_info.host_inter_check_delay;
  		if(check_delay > check_window(temp_host)) {
  			log_debug_info(DEBUGL_EVENTS, 1, "Fixing check time (off by %lu)\n",

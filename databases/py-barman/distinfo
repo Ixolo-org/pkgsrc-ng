@@ -1,7 +1,6 @@
-$NetBSD: distinfo,v 1.8 2016/06/06 14:56:16 fhajny Exp $
+$NetBSD: distinfo,v 1.27 2026/06/11 11:06:42 adam Exp $
 
-SHA1 (barman-1.6.1.tar.gz) = 2b09600edc95c0a048fbe17369f3f3d5d8fa9bae
-RMD160 (barman-1.6.1.tar.gz) = 134a653269af28fcb1d6e337e828a8bd49d9a4e2
-SHA512 (barman-1.6.1.tar.gz) = 621a328a61c7676b0d6e0b09666feb2f16fa88e05f17157a873c3323f160de0ca4aaf1b9920134d9ddb560d468afebe5705c7dc3063396e1b201a82a752a3bc2
-Size (barman-1.6.1.tar.gz) = 189826 bytes
-SHA1 (patch-barman_utils.py) = 725e8d6b4531dbfcb1e75d25059fc4af5744d49d
+BLAKE2s (barman-3.19.1.tar.gz) = a0ca760c92d152fc21241a99a102f9678478de6672ddf78bfbe11868212db988
+SHA512 (barman-3.19.1.tar.gz) = b71ebe2ec217d64c1de2b34708730eb77f9854f60527dd9b494d14c217f9485ca42b74635bf5b18f83540d01ccd4ea581edc5054637be9402e25460ffe011bed
+Size (barman-3.19.1.tar.gz) = 539392 bytes
+SHA1 (patch-barman_utils.py) = 0f93835a814bdd41c999dcebb34719312a74bd94

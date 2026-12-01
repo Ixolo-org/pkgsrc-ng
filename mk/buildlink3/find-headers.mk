@@ -1,4 +1,4 @@
-# $NetBSD: find-headers.mk,v 1.2 2013/11/23 12:35:39 obache Exp $
+# $NetBSD: find-headers.mk,v 1.6 2024/01/13 20:26:47 riastradh Exp $
 #
 # Copyright (c) 2005 The NetBSD Foundation, Inc.
 # All rights reserved.
@@ -14,13 +14,6 @@
 # 2. Redistributions in binary form must reproduce the above copyright
 #    notice, this list of conditions and the following disclaimer in the
 #    documentation and/or other materials provided with the distribution.
-# 3. All advertising materials mentioning features or use of this software
-#    must display the following acknowledgement:
-#        This product includes software developed by the NetBSD
-#        Foundation, Inc. and its contributors.
-# 4. Neither the name of The NetBSD Foundation nor the names of its
-#    contributors may be used to endorse or promote products derived
-#    from this software without specific prior written permission.
 #
 # THIS SOFTWARE IS PROVIDED BY THE NETBSD FOUNDATION, INC. AND CONTRIBUTORS
 # ``AS IS'' AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED
@@ -58,7 +51,7 @@
 #
 # After including this file, the following variables are defined:
 #
-#    <var> is the first of the header file listed in
+#    <var> is the first of the header files listed in
 #	${BUILTIN_FIND_HEADERS.<var>} that is "found" in
 #	${BUILTIN_INCLUDE_DIRS}, or else it is "__nonexistent__".
 #
@@ -69,7 +62,7 @@
 # BUILTIN_FIND_HEADERS.FOO=	header1.h header2.h
 # BUILTIN_FIND_GREP.FOO=	\#define.*FOO
 #
-# BUILTIN_FIND_HEADERS.BAR=	header3.h heaer/4.h
+# BUILTIN_FIND_HEADERS.BAR=	header3.h header4.h
 # .include "../../mk/buildlink3/builtin-files.mk"
 #
 
@@ -87,12 +80,14 @@ BUILTIN_INCLUDE_DIRS?=	${COMPILER_INCLUDE_DIRS} ${"${X11_TYPE:Mnative}":?${X11BA
 ${_var_}=	__nonexistent__
 .    for _file_ in ${BUILTIN_FIND_HEADERS.${_var_}}
 .      for _dir_ in ${BUILTIN_INCLUDE_DIRS}
-.        if !empty(${_var_}:M__nonexistent__) && exists(${_dir_}/${_file_})
+.        if !empty(${_var_}:M__nonexistent__) && \
+            exists(${TOOLS_CROSS_DESTDIR}${_dir_}/${_file_})
 .          if !defined(BUILTIN_FIND_GREP.${_var_})
 ${_var_}=	${_dir_}/${_file_}
 .          else
 ${_var_}!=								\
-  	if ${GREP} -q ${BUILTIN_FIND_GREP.${_var_}:Q} ${_dir_:Q}/${_file_:Q}; then	\
+	if ${GREP} -q ${BUILTIN_FIND_GREP.${_var_}:Q}			\
+	    ${TOOLS_CROSS_DESTDIR:Q}${_dir_:Q}/${_file_:Q}; then	\
 		${ECHO} ${_dir_:Q}/${_file_:Q};				\
 	else								\
 		${ECHO} __nonexistent__;				\

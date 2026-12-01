@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.4 2023/04/01 11:29:36 markd Exp $
+
+BLAKE2s (hopatch.r65491.tar.xz) = a2f2dd6dcc93b4bf6df788d5363519b4ebae875947a05e67b43bfb17f3d6e1ee
+SHA512 (hopatch.r65491.tar.xz) = 6c0f9549ce0321d9080cd0dfd3062eab47722bedac79293a14019c25edfdca7afd0cd6bd3b7be67a99a93ea0b347ac798a7b24909886d300e7085ca67d1a5c42
+Size (hopatch.r65491.tar.xz) = 2184 bytes

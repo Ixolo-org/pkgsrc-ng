@@ -1,14 +1,14 @@
-# $NetBSD: Makefile,v 1.11 2016/06/08 19:23:33 wiz Exp $
+# $NetBSD: Makefile,v 1.22 2026/07/16 19:03:23 wiz Exp $
 #
 
 DISTNAME=	Template-Plugin-ListMoreUtils-0.03
 PKGNAME=	p5-${DISTNAME}
-PKGREVISION=	1
+PKGREVISION=	11
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Template/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Template-Plugin-ListMoreUtils/
+HOMEPAGE=	https://metacpan.org/release/Template-Plugin-ListMoreUtils
 COMMENT=	TT2 plugin to use List::MoreUtils
 LICENSE=	${PERL5_LICENSE}
 

@@ -1,20 +1,20 @@
-# $NetBSD: Makefile,v 1.57 2016/08/16 00:38:25 wen Exp $
+# $NetBSD: Makefile,v 1.73 2026/07/16 19:02:09 wiz Exp $
 
-DISTNAME=	Curses-1.36
+DISTNAME=	Curses-1.44
 PKGNAME=	p5-${DISTNAME}
+PKGREVISION=	3
 CATEGORIES=	devel perl5
 MASTER_SITES=	${MASTER_SITE_PERL_CPAN:=Curses/}
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://search.cpan.org/dist/Curses/
+HOMEPAGE=	https://metacpan.org/release/Curses
 COMMENT=	Perl5 module for terminal screen handling and optimization
-# really it's gnu-gpl-v1+ OR artistic-1.0, but currently we don't have gplv1
-LICENSE=	${PERL5_LICENSE}
+LICENSE=	gnu-gpl-v1 OR artistic
 
 PERL5_PACKLIST=		auto/Curses/.packlist
 
-
 MAKE_PARAMS+=	FORMS MENUS
+REPLACE_PERL+=	makeConfig
 
 .include "../../lang/perl5/module.mk"
 .include "../../mk/curses.buildlink3.mk"
@@ -27,7 +27,7 @@ SUBST_MESSAGE.h_form=	Hard wiring form.h
 SUBST_FILES.h_form=	c-config.h
 SUBST_SED.h_form=	-e 's,<form.h>,"/usr/include/form.h",g'
 
-.elif ${CURSES_TYPE} == "ncurses" || ${CURSES_TYPE} == "ncursesw"
+.elif ${CURSES_TYPE} == "ncurses"
 MAKE_PARAMS+=		PANELS
 # Don't link to system termcap as we're using ncurses
 BUILDLINK_TRANSFORM+=	rm:-ltermcap
@@ -46,14 +46,12 @@ CURSES_LIBTYPE=		bsd
 .  endif
 .elif ${CURSES_TYPE} == "ncurses"
 CURSES_LIBTYPE=		ncurses
-.elif ${CURSES_TYPE} == "ncursesw"
-CURSES_LIBTYPE=		ncursesw
 .endif
 
 .if defined(CURSES_LIBTYPE)
-MAKE_ENV+=		CURSES_LIBTYPE=${CURSES_LIBTYPE}
-MAKE_ENV+=		CURSES_CFLAGS=${BUILDLINK_INCDIRS.${CURSES_TYPE}:@dir@-I${dir}@:Q}
-MAKE_ENV+=		CURSES_LDFLAGS=${BUILDLINK_LDADD.${CURSES_TYPE}:Q}
+MAKE_ENV+=	CURSES_LIBTYPE=${CURSES_LIBTYPE}
+MAKE_ENV+=	CURSES_CFLAGS=${BUILDLINK_INCDIRS.${CURSES_TYPE}:@dir@-I${dir}@:Q}
+MAKE_ENV+=	CURSES_LDFLAGS="-L${BUILDLINK_PREFIX.${CURSES_TYPE}}/lib ${BUILDLINK_LDADD.${CURSES_TYPE}}"
 .endif
 
 .include "../../mk/bsd.pkg.mk"

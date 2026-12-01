@@ -1,16 +1,20 @@
-# $NetBSD: Makefile,v 1.34 2012/10/23 19:51:35 asau Exp $
+# $NetBSD: Makefile,v 1.41 2025/09/13 18:52:08 tsutsui Exp $
 
 DISTNAME=	xbattbar_1.4.2
 PKGNAME=	${DISTNAME:S/_/-/}
-PKGREVISION=	9
+PKGREVISION=	12
 CATEGORIES=	sysutils x11
-MASTER_SITES=	http://iplab.aist-nara.ac.jp/member/suguru/
+#MASTER_SITES=	http://iplab.aist-nara.ac.jp/member/suguru/
+MASTER_SITES=	https://www.minix3.org/distfiles-backup/
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://iplab.aist-nara.ac.jp/member/suguru/xbattbar.html
+HOMEPAGE=	https://web.archive.org/web/20160729024814/http://iplab.naist.jp/member/suguru/xbattbar.html
 COMMENT=	X11 battery graph for laptops
+LICENSE=	gnu-gpl-v2
 
-NOT_FOR_PLATFORM=     Darwin-*-*
+ONLY_FOR_PLATFORM=	FreeBSD-*-*
+ONLY_FOR_PLATFORM+=	NetBSD-*-*
+ONLY_FOR_PLATFORM+=	Linux-*-*
 
 WRKSRC=		${WRKDIR}/${DISTNAME:S/_/-/}
 

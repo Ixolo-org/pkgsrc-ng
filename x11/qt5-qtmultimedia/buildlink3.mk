@@ -1,22 +1,29 @@
-# $NetBSD: buildlink3.mk,v 1.17 2016/08/04 17:03:32 ryoon Exp $
+# $NetBSD: buildlink3.mk,v 1.79 2026/09/02 19:05:28 wiz Exp $
 
 BUILDLINK_TREE+=	qt5-qtmultimedia
 
 .if !defined(QT5_QTMULTIMEDIA_BUILDLINK3_MK)
 QT5_QTMULTIMEDIA_BUILDLINK3_MK:=
 
-BUILDLINK_API_DEPENDS.qt5-qtmultimedia+=	qt5-qtmultimedia>=5.5.1
-BUILDLINK_ABI_DEPENDS.qt5-qtmultimedia+=	qt5-qtmultimedia>=5.5.1nb5
-BUILDLINK_PKGSRCDIR.qt5-qtmultimedia?=	../../x11/qt5-qtmultimedia
+BUILDLINK_API_DEPENDS.qt5-qtmultimedia+=	qt5-qtmultimedia>=5.9.1
+BUILDLINK_ABI_DEPENDS.qt5-qtmultimedia+=	qt5-qtmultimedia>=5.15.19nb2
+BUILDLINK_PKGSRCDIR.qt5-qtmultimedia?=		../../x11/qt5-qtmultimedia
 
 BUILDLINK_INCDIRS.qt5-qtmultimedia+=	qt5/include
 BUILDLINK_LIBDIRS.qt5-qtmultimedia+=	qt5/lib
 BUILDLINK_LIBDIRS.qt5-qtmultimedia+=	qt5/plugins
 
-.if ${OPSYS} != "Darwin"
-.include "../../audio/openal-soft/buildlink3.mk"
-.include "../../audio/pulseaudio/buildlink3.mk"
+pkgbase := qt5-qtmultimedia
+.include "../../mk/pkg-build-options.mk"
+
+.if ${PKG_BUILD_OPTIONS.qt5-qtmultimedia:Mgstreamer}
 .include "../../multimedia/gst-plugins1-base/buildlink3.mk"
+.endif
+.if ${PKG_BUILD_OPTIONS.qt5-qtmultimedia:Mopenal}
+.include "../../audio/openal-soft/buildlink3.mk"
+.endif
+.if ${PKG_BUILD_OPTIONS.qt5-qtmultimedia:Mpulseaudio}
+.include "../../audio/pulseaudio/buildlink3.mk"
 .endif
 .include "../../x11/qt5-qtdeclarative/buildlink3.mk"
 .endif	# QT5_QTMULTIMEDIA_BUILDLINK3_MK

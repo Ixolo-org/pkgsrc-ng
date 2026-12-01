@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.11 2026/09/06 11:02:55 markd Exp $
+
+BLAKE2s (kmbox-26.08.0.tar.xz) = 82ead60c00f40e787a20e05ccfc74580c958b4440f7fa8aae8e1b7c6a6eeb92e
+SHA512 (kmbox-26.08.0.tar.xz) = 7a8e337be656e0ea32d1f2651f13c529b7bc1fb835ad8877ca05998ae64cbf3c952a4bcbe8c60ddcc9e333b1f374ffbe6220049bba7a576fa1848a91e006ddca
+Size (kmbox-26.08.0.tar.xz) = 38776 bytes

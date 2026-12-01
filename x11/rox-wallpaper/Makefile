@@ -1,15 +1,15 @@
-# $NetBSD: Makefile,v 1.10 2014/05/17 16:10:50 wiz Exp $
+# $NetBSD: Makefile,v 1.18 2025/11/17 11:01:41 wiz Exp $
 #
 
 DISTNAME=	wallpaper-2.0
 PKGNAME=	rox-${DISTNAME}
-PKGREVISION=	5
+PKGREVISION=	9
 CATEGORIES=	x11
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=rox/}
 EXTRACT_SUFX=	.tgz
 
 MAINTAINER=	rxg@NetBSD.org
-HOMEPAGE=	http://rox.sourceforge.net/desktop/node/54
+HOMEPAGE=	https://rox.sourceforge.net/desktop/node/54
 COMMENT=	For setting the backdrop
 
 DEPENDS+=	rox-lib>=2.0.2nb2:../../devel/rox-lib
@@ -25,7 +25,7 @@ INSTALLATION_DIRS=	share/rox/Wallpaper
 
 SUBST_CLASSES+=		lib
 SUBST_MESSAGE.lib=	Fixing hardcoded paths for ROX-Lib.
-SUBST_STAGE.lib=	post-patch
+SUBST_STAGE.lib=	pre-configure
 SUBST_FILES.lib=	findrox.py
 SUBST_SED.lib=		-e 's,/usr/local/lib,${PREFIX}/share/rox,g'
 

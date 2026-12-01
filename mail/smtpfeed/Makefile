@@ -1,6 +1,7 @@
-# $NetBSD: Makefile,v 1.37 2015/03/15 15:07:47 mef Exp $
+# $NetBSD: Makefile,v 1.39 2022/12/15 11:30:01 jperkin Exp $
 
 DISTNAME=	smtpfeed-1.23
+PKGREVISION=	1
 CATEGORIES=	mail
 MASTER_SITES=	ftp://sh.wide.ad.jp/WIDE/free-ware/smtpfeed/
 
@@ -19,6 +20,9 @@ CONFIGURE_ARGS+=	--libexecdir=${PREFIX:Q}/libexec
 CONFIGURE_ENV+=		my_cv_path_lib_exec=${PREFIX:Q}/libexec
 # use bind8?
 #CONFIGURE_ARGS+=	--with-bind8
+
+BUILDLINK_TRANSFORM.SunOS+=	rm:-lutil
+LDFLAGS.SunOS+=			-lsocket -lnsl -lresolv
 
 DOCS=	COPYRIGHT FEATURES FEATURES.j FYI FYI.j INSTALL INSTALL.j \
 	ML-ADMIN ML-ADMIN.j OPTIONS OPTIONS.j README README.j \

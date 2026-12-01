@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.7 2015/02/14 07:25:57 dbj Exp $
+# $NetBSD: Makefile,v 1.10 2025/08/20 11:35:00 wiz Exp $
 
 PKGNAME=	libmirisdr-0.1
 PKGREVISION=	2
@@ -8,16 +8,17 @@ CATEGORIES=	ham
 MASTER_SITES=	-http://cgit.osmocom.org/libmirisdr/snapshot/libmirisdr-${VERSION}.tar.gz
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://cgit.osmocom.org/libmirisdr/
+HOMEPAGE=	https://cgit.osmocom.org/libmirisdr/
 COMMENT=	Osmocom Mirics MSi2500 + MSi001 SDR library
 LICENSE=	gnu-gpl-v2
 
 USE_LANGUAGES=	c c++
 USE_TOOLS=	cmake pkg-config
-USE_CMAKE=	yes
 
+.include "../../devel/cmake/build.mk"
 # Suppress warning for developer
-CMAKE_ARGS+=	-Wno-dev
+CMAKE_CONFIGURE_ARGS+=	-Wno-dev
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_POLICY_VERSION_MINIMUM=3.5
 
 # Fix the shared library patchlevel
 SHLIBPATCHLEVEL=		0

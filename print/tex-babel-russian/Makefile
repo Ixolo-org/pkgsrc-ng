@@ -1,11 +1,11 @@
-# $NetBSD: Makefile,v 1.3 2016/06/16 04:06:00 markd Exp $
+# $NetBSD: Makefile,v 1.8 2021/02/14 20:24:16 markd Exp $
 
 DISTNAME=	babel-russian
-PKGNAME=	tex-${DISTNAME}-1.3h
-TEXLIVE_REV=	39784
+PKGNAME=	tex-${DISTNAME}-1.3m
+TEXLIVE_REV=	57376
 
 MAINTAINER=	pkgsrc-users@NetBSD.org
-HOMEPAGE=	http://ctan.org/pkg/babel-russian
+HOMEPAGE=	https://ctan.org/pkg/babel-russian
 COMMENT=	Russian language module for Babel
 LICENSE=	lppl-1.3c
 

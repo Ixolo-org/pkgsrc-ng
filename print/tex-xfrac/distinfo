@@ -1,0 +1,5 @@
+$NetBSD: distinfo,v 1.2 2025/05/08 08:21:52 markd Exp $
+
+BLAKE2s (xfrac.r71430.tar.xz) = df937a3cb784378275355e91340657cdda5c1e1b9ad0a9c532f44afaed275c6a
+SHA512 (xfrac.r71430.tar.xz) = bf1baf5132f29bc139f00cfe15ee7035894d57baa3fbc30978165ad2d1527d44262ffcdb3536cf3066cdd9fa1c02412f8948158cb6d603e8222e2385e5b19ce8
+Size (xfrac.r71430.tar.xz) = 3180 bytes
