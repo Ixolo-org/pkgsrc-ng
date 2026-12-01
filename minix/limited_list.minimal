@@ -1,8 +1,9 @@
 pkgtools/pkgin
-devel/git-base
-devel/binutils
-lang/clang
-lang/gcc45
+pkgtools/pkg_install
 devel/bmake
+devel/gmake
+devel/git-base
+www/curl
 editors/vim
 security/openssh
+shells/bash

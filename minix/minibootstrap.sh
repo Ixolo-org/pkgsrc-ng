@@ -1,14 +1,18 @@
 #!/bin/sh
+set -eu
 
-# This .sh script can be executed by the base system to let
-# the pkgsrc system put things right. Currently only needed
-# for mk.conf.
+# Installs Ixolo/MINIX mk.conf into ${PREFIX}/etc/mk.conf.
 
-MKCONF=mk.conf.minix
-if [ ! -f $MKCONF ]
-then	echo "No $MKCONF. Please run me from pkgsrc/minix/."
+SCRIPT_DIR=$(cd "$(dirname "$0")" && pwd)
+MKCONF="${SCRIPT_DIR}/mk.conf.minix"
+PREFIX="${PREFIX:-/usr/pkg}"
+TARGET_DIR="${PREFIX}/etc"
+
+if [ ! -f "${MKCONF}" ]; then
+	echo "Missing ${MKCONF}" >&2
 	exit 1
 fi
 
-cp $MKCONF /usr/pkg/etc/mk.conf
-
+mkdir -p "${TARGET_DIR}"
+cp "${MKCONF}" "${TARGET_DIR}/mk.conf"
+echo "Installed ${TARGET_DIR}/mk.conf"
