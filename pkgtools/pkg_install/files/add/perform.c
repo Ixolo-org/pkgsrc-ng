@@ -1153,16 +1153,18 @@ check_requires(struct pkg_task *pkg)
 		if (strncmp(data, "REQUIRES=", 9) == 0) {
 			struct stat sb;
 			int found = 0;
+			const char *check_destdir = Destdir != NULL ? Destdir :
+			    getenv("PKG_CROSS_DESTDIR");
 			char *libpath = dup_value(data, eol);
 			/*
 			 * Search both the original path as well as inside
-			 * Destdir if enabled, as files may exist in either
-			 * (e.g. system libraries outside, pkgsrc inside).
+			 * Destdir/cross-destdir if enabled, as files may
+			 * exist in either (e.g. host outside, target inside).
 			 */
 			if (stat(libpath, &sb) == 0 && S_ISREG(sb.st_mode)) {
 				found = 1;
-			} else if (Destdir != NULL) {
-				char *p = xasprintf("%s/%s", Destdir, libpath);
+			} else if (check_destdir != NULL && *check_destdir != '\0') {
+				char *p = xasprintf("%s/%s", check_destdir, libpath);
 				if (stat(p, &sb) == 0 && S_ISREG(sb.st_mode))
 					found = 1;
 				free(p);

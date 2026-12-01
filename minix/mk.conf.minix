@@ -102,6 +102,7 @@ TOOLDIR?=			${.PARSEDIR}/../../obj.amd64/tooldir.Linux-x86_64
 CROSS_DESTDIR?=			${.PARSEDIR}/../../obj.amd64/destdir.amd64
 PACKAGES?=			${PKGSRCDIR}/packages/${CROSS_OS_VERSION}/${CROSS_MACHINE_ARCH}
 WRKDIR_BASENAME?=		work.${MACHINE_ARCH}
+PKGTOOLS_ENV+=			PKG_CROSS_DESTDIR=${CROSS_DESTDIR:Q}
 .endif
 
 #######################################################################
