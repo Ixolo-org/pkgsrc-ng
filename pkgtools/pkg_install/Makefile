@@ -25,8 +25,6 @@ CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR}
 CONFIGURE_ARGS+=	--with-pkgdbdir=${PKG_DBDIR}
 
 USE_FEATURES=		nbcompat
-# MINIX: Unsupported for now, requires mmap: --enable-db
-NBCOMPAT_CONFIGURE_ARGS+=	--enable-bsd-getopt
 
 SKIP_AUDIT_PACKAGES=	yes
 NO_PKGTOOLS_REQD_CHECK=	yes
@@ -53,11 +51,15 @@ USE_NATIVE_GCC=		yes
 
 .include "../../mk/bsd.prefs.mk"
 
-.if ${OS_VARIANT} == "SCOOSR5"
-# SCO OpenServer 5.0.7/3.2's strings.h defines strcasecmp with
-# "unsigned size_t". We cannot use -Werror for net/libfetch.
-MAKE_FLAGS+=	NOGCCERROR=yes
+.if ${OPSYS} == "NetBSD" && ${OS_VARIANT} == "Minix"
+# MINIX: Unsupported for now, requires mmap: --enable-db
+NBCOMPAT_CONFIGURE_ARGS+=	--enable-bsd-getopt
+.else
+NBCOMPAT_CONFIGURE_ARGS+=	--enable-bsd-getopt --enable-db
 .endif
+
+# Avoid -Werror failures on modern GCC/Clang in bundled libfetch/netpgpverify.
+MAKE_FLAGS+=	NOGCCERROR=yes
 
 .if defined(_PKGSRC_BARRIER) && empty(USE_CROSS_COMPILE:M[yY][eE][sS])
 PKG_ADD_CMD=		${WRKSRC}/add/pkg_add
@@ -120,7 +122,9 @@ BUILDLINK_API_DEPENDS.libarchive+=	libarchive>=2.8.0
 
 .include "options.mk"
 
-.if !empty(USE_BUILTIN.openssl:M[yY][eE][sS])
+# pkg_install 20160410's PKCS#7 support predates OpenSSL 1.1 opaque X509 structs.
+.if !empty(USE_BUILTIN.openssl:M[yY][eE][sS]) && \
+    (!empty(BUILTIN_VERSION.openssl:M0.*) || !empty(BUILTIN_VERSION.openssl:M1.0.*))
 CONFIGURE_ARGS+=	--with-ssl
 
 .include "../../security/openssl/buildlink3.mk"

@@ -11,6 +11,7 @@ OS=		Minix
 OS_VARIANT=	Minix
 
 NOLINT=		1
+NOGCCERROR?=	yes
 MKCATPAGES?=	yes
 
 ROOT_GROUP?=	operator
