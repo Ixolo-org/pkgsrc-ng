@@ -36,7 +36,7 @@ BINPKG_SITES?= \
 	http://ftp6.NetBSD.org/pub/pkgsrc/packages/NetBSD/$${arch}/$${rel}
 .  else
 BINPKG_SITES?= \
-	http://www.minix3.org/pkgsrc/packages/$$(${UNAME} -r)/$${arch}
+	https://ixolo-org.github.io/pkgsrc-ng/packages/$$(${UNAME} -r)/$${arch}
 .  endif
 .elif ${OPSYS} == "DragonFly"
 BINPKG_SITES?= \

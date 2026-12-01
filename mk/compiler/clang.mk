@@ -20,22 +20,31 @@ COMPILER_CLANG_MK=	defined
 CLANGBASE?=		${LOCALBASE}
 LANGUAGES.clang=	# empty
 
-.if exists(${CLANGBASE}/bin/clang)
+.if !empty(USE_CROSS_COMPILE:M[yY][eE][sS]) && defined(TOOLDIR) && \
+    exists(${TOOLDIR}/bin/${MACHINE_GNU_PLATFORM}-clang)
+_CLANG_BINDIR=		${TOOLDIR}/bin
+_CLANG_BIN_PREFIX=	${MACHINE_GNU_PLATFORM}-
+.else
+_CLANG_BINDIR=		${CLANGBASE}/bin
+_CLANG_BIN_PREFIX=	# empty
+.endif
+
+.if exists(${_CLANG_BINDIR}/${_CLANG_BIN_PREFIX}clang)
 LANGUAGES.clang+=	c objc
 _COMPILER_STRIP_VARS+=	CC
-CCPATH=			${CLANGBASE}/bin/clang
+CCPATH=			${_CLANG_BINDIR}/${_CLANG_BIN_PREFIX}clang
 PKG_CC:=		${CCPATH}
 .endif
 
-.if exists(${CLANGBASE}/bin/clang++)
+.if exists(${_CLANG_BINDIR}/${_CLANG_BIN_PREFIX}clang++)
 LANGUAGES.clang+=	c++
 _COMPILER_STRIP_VARS+=	CXX
-CXXPATH=		${CLANGBASE}/bin/clang++
+CXXPATH=		${_CLANG_BINDIR}/${_CLANG_BIN_PREFIX}clang++
 PKG_CXX:=		${CXXPATH}
 .endif
 
-.if exists(${CLANGBASE}/bin/clang-cpp)
-CPPPATH=		${CLANGBASE}/bin/clang-cpp
+.if exists(${_CLANG_BINDIR}/${_CLANG_BIN_PREFIX}clang-cpp)
+CPPPATH=		${_CLANG_BINDIR}/${_CLANG_BIN_PREFIX}clang-cpp
 PKG_CPP:=		${CPPPATH}
 .endif
 

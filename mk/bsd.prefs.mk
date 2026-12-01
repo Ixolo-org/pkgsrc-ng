@@ -271,14 +271,23 @@ OS_VARIANT=		SCOOSR6
 .  endif
 
 .elif ${OPSYS} == "Minix"
+.  if ${MACHINE_ARCH} == "x86_64" || ${MACHINE_ARCH} == "amd64"
+LOWER_VENDOR?=		elf64
+.  else
 LOWER_VENDOR?=		elf32
+.  endif
 OPSYS:=			NetBSD
 LOWER_OPSYS:=		netbsd
 OS_VARIANT:=		Minix
 ROOT_GROUP:=		operator
 
-NATIVE_MACHINE_GNU_PLATFORM=	${NATIVE_MACHINE_GNU_ARCH}-elf32-minix
-MACHINE_GNU_PLATFORM=		${MACHINE_GNU_ARCH}-elf32-minix
+.  if ${NATIVE_MACHINE_ARCH:U${MACHINE_ARCH}} == "x86_64" || ${NATIVE_MACHINE_ARCH:U${MACHINE_ARCH}} == "amd64"
+_MINIX_NATIVE_VENDOR=	elf64
+.  else
+_MINIX_NATIVE_VENDOR=	elf32
+.  endif
+NATIVE_MACHINE_GNU_PLATFORM?=	${NATIVE_MACHINE_GNU_ARCH}-${_MINIX_NATIVE_VENDOR}-minix
+MACHINE_GNU_PLATFORM?=		${MACHINE_GNU_ARCH}-${LOWER_VENDOR}-minix
 .elif !defined(LOWER_OPSYS)
 LOWER_OPSYS:=		${OPSYS:tl}
 .endif
@@ -317,17 +326,6 @@ PKGPATH?=		${.CURDIR:C|.*/([^/]*/[^/]*)$|\1|}
 
 # Load the settings from MAKECONF, which is /etc/mk.conf by default.
 .include <bsd.own.mk>
-
-.if ${OPSYS} == "NetBSD" && ${OS_VARIANT} == "Minix"
-# Minix: For now we differ from NetBSD on the following, but the
-#        way it is set in platform/NetBSD.mk prevents us from
-#        setting it in the system-wide mk.conf
-.undef PKG_HAVE_KQUEUE
-_OPSYS_MAX_CMDLEN_CMD=	echo 262144
-_OPSYS_SHLIB_TYPE=	ELF	# ELF shared libraries on Minix
-_OPSYS_HAS_OSSAUDIO=	no	# libossaudio is available
-_OPSYS_HAS_INET6=	no	# IPv6 is not standard
-.endif # ${OPSYS} == "NetBSD" && ${OS_VARIANT} == "Minix"
 
 .if ${OPSYS} == "OpenBSD"
 .  if defined(ELF_TOOLCHAIN) && ${ELF_TOOLCHAIN} == "yes"
@@ -475,6 +473,14 @@ _MAKE_PACKAGE_AS_ROOT?=	yes
 .  if defined(TARGET_ARCH)
 MACHINE_ARCH=	${TARGET_ARCH}
 .  endif
+.  if ${OS_VARIANT} == "Minix"
+.    if ${MACHINE_ARCH} == "x86_64" || ${MACHINE_ARCH} == "amd64"
+LOWER_VENDOR=		elf64
+.    else
+LOWER_VENDOR=		elf32
+.    endif
+MACHINE_GNU_PLATFORM=	${MACHINE_GNU_ARCH}-${LOWER_VENDOR}-minix
+.  endif
 CROSS_DESTDIR?=	${MAKEOBJDIR}/destdir.${MACHINE_ARCH}
 .  if !exists(${CROSS_DESTDIR}/usr/include/stddef.h)
 PKG_FAIL_REASON+=	"The cross-compiling root ${CROSS_DESTDIR:Q} is incomplete"
@@ -519,6 +525,20 @@ NATIVE_APPEND_ABI=	-${NATIVE_MACHINE_ARCH:C/eb//:C/v[4-7]//:S/earm/eabi/}
 APPEND_ABI=		-${MACHINE_ARCH:C/eb//:C/v[4-7]//:S/earm/eabi/}
 .  endif
 .endif
+
+.if ${OPSYS} == "NetBSD" && ${OS_VARIANT} == "Minix"
+# Minix/Ixolo: Override NetBSD platform defaults set in platform/NetBSD.mk.
+# Kept after platform/NetBSD.mk and USE_CROSS_COMPILE so they take effect.
+.undef PKG_HAVE_KQUEUE
+_OPSYS_MAX_CMDLEN_CMD=	echo 262144
+_OPSYS_SHLIB_TYPE=	ELF	# ELF shared libraries on Minix/Ixolo
+_OPSYS_HAS_OSSAUDIO=	no	# libossaudio is not available
+.  if ${MACHINE_ARCH} == "x86_64" || ${MACHINE_ARCH} == "amd64"
+_OPSYS_HAS_INET6=	yes	# Ixolo lwIP 2.2.1 has IPv6 enabled
+.  else
+_OPSYS_HAS_INET6=	no	# IPv6 is not standard on legacy 32-bit Minix
+.  endif
+.endif # ${OPSYS} == "NetBSD" && ${OS_VARIANT} == "Minix"
 
 # if the system is IPv6-ready, compile with IPv6 support turned on.
 .if empty(_OPSYS_HAS_INET6:M[nN][oO])

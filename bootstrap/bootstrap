@@ -727,7 +727,7 @@ Minix)
 	need_awk=no
 	need_sed=no
 	set_opsys=no
-	machine_arch=`uname -p`
+	machine_arch=`uname -p | sed -e 's/^amd64$/x86_64/'`
 	check_compiler=yes
 	;;	
 MirBSD)

@@ -1,8 +1,10 @@
 $NetBSD: README.Minix3,v 1.1 2013/03/11 22:48:23 tcort Exp $
 
-Please read the general README file as well.
+Please read the general README and root README.md files as well.
 
 ==========================================================================
 
-Most users will not need to run the bootstrap script as all supported 
-versions of Minix3 come with pkgsrc pre-bootstrapped.
+Most users will not need to run the bootstrap script as MINIX 3 / Ixolo
+systems come with pkgsrc pre-bootstrapped or can use binary packages.
+For Ixolo amd64 (x86_64-elf64-minix) native bootstrap and cross-compilation
+instructions, see README.md and minix/pbulk-ng.sh.

@@ -895,6 +895,9 @@ EOF
 	# other systems with GNU libc and userland
 	echo ${UNAME_MACHINE}-unknown-`echo ${UNAME_SYSTEM} | sed 's,^[^/]*/,,' | tr '[A-Z]' '[a-z]'``echo ${UNAME_RELEASE}|sed -e 's/[-(].*//'`-${LIBC}
 	exit ;;
+    amd64:Minix:*:* | x86_64:Minix:*:*)
+	echo x86_64-elf64-minix
+	exit ;;
     *:Minix:*:*)
 	echo ${UNAME_MACHINE}-elf32-minix
 	exit ;;

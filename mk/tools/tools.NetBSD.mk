@@ -164,13 +164,21 @@ TOOLS_CREATE+=			ar
 TOOLS_PATH.ranlib?=		${TOOLDIR}/bin/${MACHINE_GNU_PLATFORM}-ranlib
 TOOLS_CREATE+=			ranlib
 
-NATIVE_CC:=	/usr/bin/cc -B /usr/libexec -B /usr/bin
-CC=		${TOOLDIR}/bin/${MACHINE_GNU_PLATFORM}-gcc
+NATIVE_CC?=	/usr/bin/cc
+.if !empty(PKGSRC_COMPILER:Mclang)
+CC?=		${TOOLDIR}/bin/${MACHINE_GNU_PLATFORM}-clang
+.else
+CC?=		${TOOLDIR}/bin/${MACHINE_GNU_PLATFORM}-gcc
+.endif
 
-NATIVE_CXX:=	/usr/bin/c++ -B /usr/libexec -B /usr/bin
-CXX=		${TOOLDIR}/bin/${MACHINE_GNU_PLATFORM}-g++
+NATIVE_CXX?=	/usr/bin/c++
+.if !empty(PKGSRC_COMPILER:Mclang)
+CXX?=		${TOOLDIR}/bin/${MACHINE_GNU_PLATFORM}-clang++
+.else
+CXX?=		${TOOLDIR}/bin/${MACHINE_GNU_PLATFORM}-g++
+.endif
 
-NATIVE_LD:=	/usr/bin/ld
-LD=		${TOOLDIR}/bin/${MACHINE_GNU_PLATFORM}-ld
+NATIVE_LD?=	/usr/bin/ld
+LD?=		${TOOLDIR}/bin/${MACHINE_GNU_PLATFORM}-ld
 
 .endif
