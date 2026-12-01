@@ -39,6 +39,11 @@ NROFF?=		mandoc
 X11_TYPE?=	modular
 
 .if ${OPSYS} == "Minix"
+# Base /usr/lib/libarchive.so.5 references liblzma.so.2 which is broken on the ISO;
+# prefer pkgsrc xz + libarchive (and bundled static libarchive in pkg_install).
+PREFER.libarchive?=	pkgsrc
+PREFER.xz?=		pkgsrc
+
 .  if ${MACHINE_ARCH} == "x86_64" || ${MACHINE_ARCH} == "amd64"
 PREFER_NATIVE_PTHREADS?=	yes
 MACHINE_GNU_PLATFORM=		${MACHINE_GNU_ARCH}-elf64-minix

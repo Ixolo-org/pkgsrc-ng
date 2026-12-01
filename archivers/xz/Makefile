@@ -26,6 +26,7 @@ CONFIGURE_ARGS+=	--disable-assembler
 
 CONFIGURE_ENV.SunOS+=	ac_cv_have_decl_optreset=no
 CONFIGURE_ENV.SunOS+=	gl_cv_cc_visibility=no
+CONFIGURE_ARGS.Minix+=	SKIP_WERROR_CHECK=yes
 
 PRINT_PLIST_AWK+=	/\.mo/ { $$0 = "$${PLIST.nls}" $$0 }
 .for lang in ar de fr it ko pt_BR ro sr sv uk

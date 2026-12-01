@@ -144,6 +144,10 @@ LDFLAGS+=	-L${WRKDIR}/libarchive/.libs
 .  if empty(USE_BUILTIN.xz:M[Yy][Ee][Ss])
 LIBARCHIVE_CONFIGURE_ARGS+=	--without-lzma
 .  endif
+.  if !empty(USE_CROSS_COMPILE:M[yY][eE][sS])
+LIBARCHIVE_CONFIGURE_ARGS+=	--build=${NATIVE_MACHINE_GNU_PLATFORM:Q}
+LIBARCHIVE_CONFIGURE_ARGS+=	--host=${MACHINE_GNU_PLATFORM:Q}
+.  endif
 
 LIBARCHIVE_LIBS=	${SED} -n -e 's/^Libs.private://p' \
 			${WRKDIR}/libarchive/build/pkgconfig/libarchive.pc 2>/dev/null || echo
