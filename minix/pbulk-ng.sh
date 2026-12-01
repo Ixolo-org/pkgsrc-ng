@@ -15,8 +15,8 @@ set -eu
 YES="yes"
 NO="no"
 
-SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-REPO_ROOT=$(CDPATH= cd -- "${SCRIPT_DIR}/.." && pwd)
+SCRIPT_DIR=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+REPO_ROOT=$(CDPATH='' cd -- "${SCRIPT_DIR}/.." && pwd)
 
 : "${BUILD_MODE:=auto}"
 : "${DRY_RUN:=${NO}}"
@@ -480,7 +480,7 @@ run_native_pbulk() {
 # Host cross-compilation mode (runs on Linux / NetBSD build host)
 #============================================================================
 detect_cross_paths() {
-	parent_dir=$(CDPATH= cd -- "${PKGSRCDIR}/.." && pwd)
+	parent_dir=$(CDPATH='' cd -- "${PKGSRCDIR}/.." && pwd)
 	default_obj="${parent_dir}/obj.${ARCH}"
 
 	if [ -z "${CROSS_DESTDIR}" ] && [ -d "${default_obj}/destdir.${ARCH}" ]; then
