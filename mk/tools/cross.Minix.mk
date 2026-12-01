@@ -34,3 +34,4 @@ NATIVE_CXX?=	/usr/bin/c++
 
 # Target-base runtime tools present inside Ixolo's base DESTDIR
 CROSS_TARGET_TOOLS_PLATFORM.install-info?=	/usr/bin/install-info
+CROSS_TARGET_TOOLS_PLATFORM.sh?=		/bin/sh
