@@ -77,6 +77,8 @@ CONFIGURE_ARGS+=	ac_cv_buggy_getaddrinfo=false
 .  endif
 CONFIGURE_ARGS.NetBSD+=	ac_cv_file__dev_ptmx=yes
 CONFIGURE_ARGS.NetBSD+=	ac_cv_file__dev_ptc=no
+CONFIGURE_ARGS.Minix+=	ac_cv_file__dev_ptmx=yes
+CONFIGURE_ARGS.Minix+=	ac_cv_file__dev_ptc=no
 .endif
 
 # http://bugs.python.org/issue13241
@@ -92,6 +94,7 @@ LIBS.SunOS+=		-lrt	# fdatasync()
 
 LIBS.DragonFly+=	-lcrypt
 LIBS.NetBSD+=		-lcrypt
+LIBS.Minix+=		-lcrypt
 
 PY_VER_SUFFIX=		3.13
 

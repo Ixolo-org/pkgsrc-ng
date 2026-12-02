@@ -8,9 +8,9 @@ Chunk 4: Do not set duplicated HAVE_UUID_H. This is a hack only for pkgsrc.
          For upstream, detection of uuig_create and uuid_enc_be should be
          improved.
 
---- configure.orig	2026-08-05 12:25:43.000000000 +0000
+--- configure.orig
 +++ configure
-@@ -3712,7 +3712,7 @@ fi
+@@ -3712,7 +3712,7 @@
      fi
          ac_cv_prog_PYTHON_FOR_REGEN=$with_build_python
      PYTHON_FOR_FREEZE="$with_build_python"
@@ -19,7 +19,7 @@ Chunk 4: Do not set duplicated HAVE_UUID_H. This is a hack only for pkgsrc.
      { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: $with_build_python" >&5
  printf "%s\n" "$with_build_python" >&6; }
  
-@@ -4489,7 +4489,7 @@ fi
+@@ -4489,7 +4489,7 @@
  
  
  
@@ -28,7 +28,16 @@ Chunk 4: Do not set duplicated HAVE_UUID_H. This is a hack only for pkgsrc.
  	case "$host" in
  	*-*-linux*)
  		case "$host_cpu" in
-@@ -9772,7 +9772,7 @@ fi
+@@ -7587,7 +7587,7 @@
+         PY3LIBRARY=libpython3.so
+       fi
+       ;;
+-    Linux*|GNU*|NetBSD*|FreeBSD*|DragonFly*|OpenBSD*|VxWorks*)
++    Linux*|GNU*|NetBSD*|Minix*|FreeBSD*|DragonFly*|OpenBSD*|VxWorks*)
+       LDLIBRARY='libpython$(LDVERSION).so'
+       BLDLIBRARY='-L. -lpython$(LDVERSION)'
+       RUNSHARED=LD_LIBRARY_PATH=`pwd`${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
+@@ -9772,7 +9772,7 @@
  
  case $GCC in
  yes)
@@ -37,7 +46,34 @@ Chunk 4: Do not set duplicated HAVE_UUID_H. This is a hack only for pkgsrc.
  
  
  
-@@ -13891,14 +13891,6 @@ then :
+@@ -13104,7 +13104,7 @@
+ 				   ;;
+ 				esac
+ 		fi;;
+-	NetBSD*|DragonFly*)
++	NetBSD*|Minix*|DragonFly*)
+ 		LDSHARED='$(CC) -shared'
+ 		LDCXXSHARED='$(CXX) -shared';;
+ 	OpenUNIX*|UnixWare*)
+@@ -13170,7 +13170,7 @@
+ 			CCSHARED="-fPIC"
+ 
+ fi;;
+-	FreeBSD*|NetBSD*|OpenBSD*|DragonFly*) CCSHARED="-fPIC";;
++	FreeBSD*|NetBSD*|Minix*|OpenBSD*|DragonFly*) CCSHARED="-fPIC";;
+ 	Haiku*) CCSHARED="-fPIC";;
+ 	OpenUNIX*|UnixWare*)
+ 		if test "$GCC" = "yes"
+@@ -13233,7 +13233,7 @@
+ 	OpenUNIX*|UnixWare*) LINKFORSHARED="-Wl,-Bexport";;
+ 	SCO_SV*) LINKFORSHARED="-Wl,-Bexport";;
+ 	ReliantUNIX*) LINKFORSHARED="-W1 -Blargedynsym";;
+-	FreeBSD*|NetBSD*|OpenBSD*|DragonFly*)
++	FreeBSD*|NetBSD*|Minix*|OpenBSD*|DragonFly*)
+ 		if [ "`$CC -dM -E - </dev/null | grep __ELF__`" != "" ]
+ 		then
+ 			LINKFORSHARED="-Wl,--export-dynamic"
+@@ -13891,14 +13891,6 @@
  
  fi
  
@@ -52,7 +88,7 @@ Chunk 4: Do not set duplicated HAVE_UUID_H. This is a hack only for pkgsrc.
  
  if test "x$have_uuid" = xmissing
  then :
-@@ -24953,7 +24945,7 @@ printf "%s\n" "#define ALT_SOABI \"${ALT
+@@ -24953,7 +24945,7 @@
  fi
  
  
@@ -61,7 +97,7 @@ Chunk 4: Do not set duplicated HAVE_UUID_H. This is a hack only for pkgsrc.
  
  { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking LDVERSION" >&5
  printf %s "checking LDVERSION... " >&6; }
-@@ -25022,11 +25014,7 @@ fi
+@@ -25022,11 +25014,7 @@
  
  
  
