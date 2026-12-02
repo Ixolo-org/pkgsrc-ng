@@ -140,8 +140,19 @@ def pick_install_order(pkg_basenames):
         "bmake-",
         "gmake-",
         "bash-",
+        "bzip2-",
+        "xz-",
+        "lz4-",
+        "zstd-",
+        "db4-",
+        "libffi-",
+        "libuuid-",
+        "mpdecimal-",
+        "ncurses-",
+        "readline-",
         "sqlite3-",
         "libfetch-",
+        "libarchive-",
         "pkg_install-",
         "pkgin-",
         "libunistring-",
@@ -152,6 +163,19 @@ def pick_install_order(pkg_basenames):
         "curl-",
         "expat-",
         "pcre2-",
+        "gettext-lib-",
+        "m4-",
+        "flex-",
+        "python313-",
+        "gettext-tools-",
+        "bison-",
+        "pkgconf-",
+        "libtool-base-",
+        "ninja-build-",
+        "meson-",
+        "libuv-",
+        "rhash-",
+        "cmake-",
         "vim-share-",
         "vim-",
         "openssh-",
@@ -168,13 +192,13 @@ def pick_install_order(pkg_basenames):
     return ordered
 
 
-def stage_guest_storage(ser):
+def stage_guest_storage(ser, ram4_kb):
     """Mount writable MFS/tmpfs storage for /mnt (tarballs) and /usr/pkg."""
     rc, out = ser.run(
-        "ramdisk 131072 /dev/ram4 && mkfs.mfs /dev/ram4 && "
+        "ramdisk %d /dev/ram4 && mkfs.mfs /dev/ram4 && "
         "mount /dev/ram4 /mnt && mkdir -p /mnt/pkgdb && "
-        "(cd /mnt && tar xf /dev/c0d1)",
-        240,
+        "(cd /mnt && tar xf /dev/c0d1)" % ram4_kb,
+        420,
     )
     if rc != 0:
         print("qemu-validate: failed staging /mnt:\n%s" % out, file=sys.stderr)
@@ -291,7 +315,7 @@ def main():
         help="Remote pkgin repository URL for --test-remote-pkgin",
     )
     ap.add_argument("--qemu", default="qemu-system-x86_64")
-    ap.add_argument("--mem", type=int, default=2048, help="Guest RAM in MB")
+    ap.add_argument("--mem", type=int, default=3072, help="Guest RAM in MB")
     ap.add_argument("--boot-timeout", type=int, default=180)
     args = ap.parse_args()
 
@@ -306,9 +330,11 @@ def main():
         disk_path = os.path.join(tmpdir, "packages.tar")
         pkg_files = build_package_disk(os.path.abspath(args.packages_dir), disk_path)
         ordered = pick_install_order(pkg_files)
+        tar_mb = (os.path.getsize(disk_path) + (1024 * 1024) - 1) // (1024 * 1024)
+        ram4_kb = max(131072, (tar_mb * 2 + 64) * 1024)
         print(
-            "qemu-validate: packed %d packages (%d MB tar)"
-            % (len(ordered), os.path.getsize(disk_path) // (1024 * 1024)),
+            "qemu-validate: packed %d packages (%d MB tar, %d MB /dev/ram4)"
+            % (len(ordered), tar_mb, ram4_kb // 1024),
             flush=True,
         )
 
@@ -357,7 +383,7 @@ def main():
         rc, out = ser.run("uname -srmp; ls -d /dev/ram* 2>/dev/null; mount", 30)
         print("qemu-validate: guest info (rc=%d):\n%s" % (rc, out), flush=True)
 
-        if not stage_guest_storage(ser):
+        if not stage_guest_storage(ser, ram4_kb):
             return 1
 
         if args.test_remote_pkgin:
@@ -376,7 +402,7 @@ def main():
                 print("  output: %s" % out, flush=True)
                 failures.append(("pkg_add " + pkg, rc, out))
 
-        # Smoke test binaries corresponding to installed Tier 1 packages.
+        # Smoke test binaries corresponding to installed Tier 1 and Tier 2 packages.
         smoke_checks = [
             ("digest", "/usr/pkg/bin/digest", "echo ixolo | /usr/pkg/bin/digest sha256"),
             ("bmake", "/usr/pkg/bin/bmake", "/usr/pkg/bin/bmake -V MACHINE_ARCH -f /dev/null"),
@@ -388,10 +414,24 @@ def main():
             ("vim", "/usr/pkg/bin/vim", "/usr/pkg/bin/vim --version | head -n 2"),
             ("ssh", "/usr/pkg/bin/ssh", "/usr/pkg/bin/ssh -V 2>&1"),
             ("git", "/usr/pkg/bin/git", "/usr/pkg/bin/git --version"),
+            ("pkgconf", "/usr/pkg/bin/pkgconf", "/usr/pkg/bin/pkgconf --version"),
+            ("m4", "/usr/pkg/bin/gm4", "/usr/pkg/bin/gm4 --version | head -n 1"),
+            ("libtool", "/usr/pkg/bin/libtool", "/usr/pkg/bin/libtool --version | head -n 1"),
+            ("bison", "/usr/pkg/bin/bison", "/usr/pkg/bin/bison --version | head -n 1"),
+            ("msgfmt", "/usr/pkg/bin/msgfmt", "/usr/pkg/bin/msgfmt --version | head -n 1"),
+            (
+                "python3.13",
+                "/usr/pkg/bin/python3.13",
+                "/usr/pkg/bin/python3.13 -c \"import sys, ssl, hashlib, sqlite3, ctypes, curses; print('PY_OK:' + sys.version.split()[0])\"",
+            ),
+            ("ninja", "/usr/pkg/bin/ninja", "/usr/pkg/bin/ninja --version"),
+            ("meson", "/usr/pkg/bin/meson", "/usr/pkg/bin/meson --version"),
+            ("cmake", "/usr/pkg/bin/cmake", "/usr/pkg/bin/cmake --version | head -n 1"),
+            ("perl", "/usr/pkg/bin/perl", "/usr/pkg/bin/perl -e 'print \"PERL_OK:\" . $] . \"\\n\"'"),
         ]
         for label, bin_path, cmd_str in smoke_checks:
             rc, out = ser.run(
-                "if [ -x %s ]; then %s; else echo MISSING_BIN; exit 127; fi"
+                "if [ -x %s ]; then %s; else echo MISSING_BIN; fi"
                 % (bin_path, cmd_str),
                 60,
             )
