@@ -143,6 +143,9 @@ _TOOLS_DEPMETHOD.${_t_:C/:.*//}=	TOOL_DEPENDS
 .  if ${USE_CROSS_COMPILE:tl} == "yes" && ${OPSYS} != ${NATIVE_OPSYS}
 .    if defined(CROSS_TARGET_TOOLS_PLATFORM.${_t_:C/:.*//})
 TOOLS_PLATFORM.${_t_:C/:.*//}=	${CROSS_TARGET_TOOLS_PLATFORM.${_t_:C/:.*//}}
+.    elif defined(CROSS_TARGET_TOOLS_PKGSRC.${_t_:C/:.*//})
+TOOLS_PLATFORM.${_t_:C/:.*//}=
+_CROSS_RUN_PKGSRC_TOOLS+=	${_t_:C/:.*//}
 .    else
 PKG_FAIL_REASON+=	"USE_TOOLS+=${_t_} not supported in cross-compilation"
 .    endif
@@ -1353,6 +1356,10 @@ _dep_test:= ${_dep_:C/\:.*$//}
 ${_TOOLS_DEPMETHOD.${_t_}}+=	${_dep_}
 .        endif
 .      endfor
+.    endif
+.    if defined(_CROSS_RUN_PKGSRC_TOOLS) && !empty(_CROSS_RUN_PKGSRC_TOOLS:M${_t_})
+TOOLS_PATH.${_t_}=	${CROSS_TARGET_TOOLS_PKGSRC.${_t_}}
+TOOLS_CREATE:=		${TOOLS_CREATE:N${_t_}}
 .    endif
 .  elif defined(TOOLS_PLATFORM.${_t_}) && !empty(TOOLS_PLATFORM.${_t_})
 #####
