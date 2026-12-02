@@ -44,23 +44,42 @@ while ! queue_is_empty cmdbuf; do
 		arg="$dir"
 		. $buildcmd
 		;;
-	-R*|-Wl,-R*|-Wl,-rpath,*|-Wl,--rpath,*)
-		# First, push the option out again.
-		$debug_log $wrapperlog "    (cmd-sink-native-cc) pop: $arg"
-		. $buildcmd
-
-		# Now translate the directory to be relative to the
-		# the target DESTDIR for the linker.
-		case $arg in
-		-R*)			R="-R" ;;
-		-Wl,-R*)		R="-Wl,-R" ;;
-		-Wl,-rpath,*)		R="-Wl,-rpath," ;;
-		-Wl,--rpath,*)		R="-Wl,--rpath," ;;
+	-L*)
+		# Avoid unused-command-line-argument errors under -Werror during -c/-S/-E (e.g. Meson probes)
+		case $dont_link in
+		yes)
+			$debug_log $wrapperlog "    (cmd-sink-native-cc) drop: $arg"
+			;;
+		*)
+			$debug_log $wrapperlog "    (cmd-sink-native-cc) pop:  $arg"
+			. $buildcmd
+			;;
 		esac
-		dir="${arg#$R}"
-		arg="-Wl,-rpath-link,@CROSS_DESTDIR@${dir}"
-		$debug_log $wrapperlog "    (cmd-sink-native-cc) pop: $arg"
-		. $buildcmd
+		;;
+	-R*|-Wl,-R*|-Wl,-rpath,*|-Wl,--rpath,*)
+		case $dont_link in
+		yes)
+			$debug_log $wrapperlog "    (cmd-sink-native-cc) drop: $arg"
+			;;
+		*)
+			# First, push the option out again.
+			$debug_log $wrapperlog "    (cmd-sink-native-cc) pop: $arg"
+			. $buildcmd
+
+			# Now translate the directory to be relative to the
+			# the target DESTDIR for the linker.
+			case $arg in
+			-R*)			R="-R" ;;
+			-Wl,-R*)		R="-Wl,-R" ;;
+			-Wl,-rpath,*)		R="-Wl,-rpath," ;;
+			-Wl,--rpath,*)		R="-Wl,--rpath," ;;
+			esac
+			dir="${arg#$R}"
+			arg="-Wl,-rpath-link,@CROSS_DESTDIR@${dir}"
+			$debug_log $wrapperlog "    (cmd-sink-native-cc) pop: $arg"
+			. $buildcmd
+			;;
+		esac
 		;;
 	*)
 		$debug_log $wrapperlog "    (cmd-sink-native-cc) pop:  $arg"
