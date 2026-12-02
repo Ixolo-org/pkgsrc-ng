@@ -637,6 +637,8 @@ WRKOBJDIR=			${CROSS_WRKOBJDIR}
 PACKAGES=			${PACKAGES}
 .else
 PACKAGES=			${HOST_WRKDIR}/packages
+# Host Linux may ship LibreSSL in /usr without OpenSSL blake2/scrypt APIs needed by host python313
+PREFER.openssl?=		pkgsrc
 .endif
 PKG_TOOLS_BIN=			${HOST_PREFIX}/sbin
 TOOLS_PLATFORM.digest=		${HOST_PREFIX}/bin/digest
