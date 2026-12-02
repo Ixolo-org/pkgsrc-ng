@@ -66,13 +66,24 @@ REPLACE_SH+=	libtoolize.in
 
 .PHONY: fix-libtool
 fix-libtool:
-	cd ${WRKSRC}; for f in libtool; do				\
+	cd ${WRKSRC}; for f in libtool libtoolize; do			\
+		[ -f $$f ] || continue;					\
 		${SED}	-e "s,-L${BUILDLINK_DIR}/lib *,,g"		\
 			-e "s,${BUILDLINK_DIR}/lib *,,g"		\
+			${_LIBTOOL_CROSS_SED}				\
 			$$f > $$f.new;					\
 		if [ -x $$f ]; then ${CHMOD} +x $$f.new; fi;		\
 		${MV} -f $$f.new $$f;					\
 	done
+
+.include "../../mk/bsd.prefs.mk"
+
+.if !empty(USE_CROSS_COMPILE:M[yY][eE][sS]) && ${OPSYS} == "Minix"
+_LIBTOOL_CROSS_SED=	-e "s,${TOOLS_PATH.sed:Q},/usr/bin/sed,g"	\
+			-e "s,${TOOLS_PATH.grep:Q},/usr/bin/grep,g"
+.else
+_LIBTOOL_CROSS_SED=
+.endif
 
 post-build: fix-libtool
 
