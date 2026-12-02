@@ -21,6 +21,10 @@ CONFLICTS+=     ninja-[0-9]*
 
 .include "../../mk/bsd.prefs.mk"
 
+.if !empty(USE_CROSS_COMPILE:M[yY][eE][sS])
+TOOL_DEPENDS+=	ninja-build>=1.7:../../devel/ninja-build
+.endif
+
 .if ${OPSYS} == "Darwin"
 #
 # Under MacOS X the LD_LIBRARY_PATH variable is unset by the build system
@@ -54,7 +58,12 @@ INSTALLATION_DIRS+=	share/bash-completion/completions
 INSTALLATION_DIRS+=	share/zsh/site-functions
 
 do-build:
-	cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} ${PYTHONBIN} ./configure.py --bootstrap
+.if !empty(USE_CROSS_COMPILE:M[yY][eE][sS])
+	cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} ${TOOL_PYTHONBIN} ./configure.py --platform=netbsd
+	cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} ${TOOLBASE}/bin/ninja
+.else
+	cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} ${TOOL_PYTHONBIN} ./configure.py --bootstrap
+.endif
 
 do-install:
 	${INSTALL_PROGRAM} ${WRKSRC}/ninja \
