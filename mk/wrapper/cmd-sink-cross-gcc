@@ -37,6 +37,13 @@ $debug_log $wrapperlog "    (cmd-sink-native-cc) pop: $arg"
 while ! queue_is_empty cmdbuf; do
 	pop_queue cmdbuf arg
 	case $arg in
+	-isystem,*)
+		dir="${arg#-isystem,}"
+		arg="-isystem"
+		. $buildcmd
+		arg="$dir"
+		. $buildcmd
+		;;
 	-R*|-Wl,-R*|-Wl,-rpath,*|-Wl,--rpath,*)
 		# First, push the option out again.
 		$debug_log $wrapperlog "    (cmd-sink-native-cc) pop: $arg"

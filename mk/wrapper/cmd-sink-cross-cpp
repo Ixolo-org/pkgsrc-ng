@@ -36,6 +36,17 @@ $debug_log $wrapperlog "    (cmd-sink-native-cc) pop: $arg"
 
 while ! queue_is_empty cmdbuf; do
 	pop_queue cmdbuf arg
-	$debug_log $wrapperlog "    (cmd-sink-native-cc) pop:  $arg"
-	. $buildcmd
+	case $arg in
+	-isystem,*)
+		dir="${arg#-isystem,}"
+		arg="-isystem"
+		. $buildcmd
+		arg="$dir"
+		. $buildcmd
+		;;
+	*)
+		$debug_log $wrapperlog "    (cmd-sink-native-cc) pop:  $arg"
+		. $buildcmd
+		;;
+	esac
 done
