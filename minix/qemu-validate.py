@@ -180,6 +180,12 @@ def pick_install_order(pkg_basenames):
         "vim-",
         "openssh-",
         "git-base-",
+        "brotli-",
+        "png-",
+        "freetype2-",
+        "pixman-",
+        "glib2-",
+        "dbus-",
     ]
     ordered = []
     remaining = list(pkg_basenames)
@@ -380,6 +386,10 @@ def main():
         ser.send("PS1='Q''T#'\n")
         ser.expect(r"\n" + PROMPT, 30)
 
+        # Ixolo's base /etc/profile sets LD_LIBRARY_PATH=/lib:/usr/lib:... ahead of DT_RPATH,
+        # which would shadow /usr/pkg/lib when base /usr/lib ships the same SONAME (e.g. libdbus-1).
+        ser.run("unset LD_LIBRARY_PATH", 10)
+
         rc, out = ser.run("uname -srmp; ls -d /dev/ram* 2>/dev/null; mount", 30)
         print("qemu-validate: guest info (rc=%d):\n%s" % (rc, out), flush=True)
 
@@ -427,6 +437,28 @@ def main():
             ("ninja", "/usr/pkg/bin/ninja", "/usr/pkg/bin/ninja --version"),
             ("meson", "/usr/pkg/bin/meson", "/usr/pkg/bin/meson --version"),
             ("cmake", "/usr/pkg/bin/cmake", "/usr/pkg/bin/cmake --version | head -n 1"),
+            (
+                "tier3a-pc",
+                "/usr/pkg/bin/pkg-config",
+                "/usr/pkg/bin/pkg-config --modversion pixman-1 freetype2 glib-2.0 dbus-1 | tr '\\n' ' '",
+            ),
+            ("gio", "/usr/pkg/bin/gio", "/usr/pkg/bin/gio version"),
+            (
+                "dbus-daemon",
+                "/usr/pkg/bin/dbus-daemon",
+                "v=$(/usr/pkg/bin/dbus-daemon --version) && printf '%s\\n' \"$v\" | head -n 1",
+            ),
+            ("dbus-uuidgen", "/usr/pkg/bin/dbus-uuidgen", "/usr/pkg/bin/dbus-uuidgen"),
+            (
+                "dlopen-gfx",
+                "/usr/pkg/bin/python3.13",
+                "/usr/pkg/bin/python3.13 -c \"import ctypes as c; c.CDLL('/usr/pkg/lib/libpixman-1.so'); c.CDLL('/usr/pkg/lib/libfreetype.so'); print('GFX_SO_OK')\"",
+            ),
+            (
+                "dlopen-bus",
+                "/usr/pkg/bin/python3.13",
+                "/usr/pkg/bin/python3.13 -c \"import ctypes as c; [c.CDLL('/usr/pkg/lib/'+n) for n in ('libglib-2.0.so','libgobject-2.0.so','libgio-2.0.so','libdbus-1.so')]; print('BUS_SO_OK')\"",
+            ),
             ("perl", "/usr/pkg/bin/perl", "/usr/pkg/bin/perl -e 'print \"PERL_OK:\" . $] . \"\\n\"'"),
         ]
         for label, bin_path, cmd_str in smoke_checks:
@@ -436,11 +468,11 @@ def main():
                 60,
             )
             if "MISSING_BIN" in out:
-                print("qemu-validate: smoke %-10s -> SKIP (not installed)" % label, flush=True)
+                print("qemu-validate: smoke %-12s -> SKIP (not installed)" % label, flush=True)
             elif rc == 0:
-                print("qemu-validate: smoke %-10s -> PASS | %s" % (label, out.replace("\n", " / ")), flush=True)
+                print("qemu-validate: smoke %-12s -> PASS | %s" % (label, out.replace("\n", " / ")), flush=True)
             else:
-                print("qemu-validate: smoke %-10s -> FAIL(rc=%d) | %s" % (label, rc, out), flush=True)
+                print("qemu-validate: smoke %-12s -> FAIL(rc=%d) | %s" % (label, rc, out), flush=True)
                 failures.append(("smoke " + label, rc, out))
 
         if failures:
