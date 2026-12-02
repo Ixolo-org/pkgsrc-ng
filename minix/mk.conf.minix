@@ -180,6 +180,7 @@ PKG_DEFAULT_OPTIONS?=		-kqueue
 .  else
 PKG_DEFAULT_OPTIONS?=		-inet6 -threads -kqueue
 .  endif
+PKG_OPTIONS.dbus?=		-x11
 .endif
 
 PKG_RCD_SCRIPTS?=		yes
