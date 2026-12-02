@@ -1,0 +1,14 @@
+$NetBSD$
+
+Add MINIX Automake conditional for libuv POSIX backend.
+
+--- configure.ac.orig	2026-02-23 19:21:00.000000000 +0000
++++ configure.ac
+@@ -66,6 +66,7 @@ AM_CONDITIONAL([FREEBSD],  [AS_CASE([$ho
+ AM_CONDITIONAL([HAIKU],    [AS_CASE([$host_os],[haiku],         [true], [false])])
+ AM_CONDITIONAL([HURD],     [AS_CASE([$host_os],[gnu*],          [true], [false])])
+ AM_CONDITIONAL([LINUX],    [AS_CASE([$host_os],[linux*],        [true], [false])])
++AM_CONDITIONAL([MINIX],    [AS_CASE([$host_os],[minix*],        [true], [false])])
+ AM_CONDITIONAL([MSYS],     [AS_CASE([$host_os],[msys*],         [true], [false])])
+ AM_CONDITIONAL([NETBSD],   [AS_CASE([$host_os],[netbsd*],       [true], [false])])
+ AM_CONDITIONAL([OPENBSD],  [AS_CASE([$host_os],[openbsd*],      [true], [false])])

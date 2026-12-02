@@ -1,0 +1,24 @@
+$NetBSD$
+
+Build the POSIX-poll MINIX backend in libuv.
+
+--- Makefile.am.orig	2026-02-23 19:21:00.000000000 +0000
++++ Makefile.am
+@@ -489,6 +489,17 @@ libuv_la_SOURCES += src/unix/bsd-ifaddrs
+                     src/unix/hurd.c
+ endif
+ 
++if MINIX
++uvinclude_HEADERS += include/uv/posix.h
++libuv_la_CFLAGS += -D_NETBSD_SOURCE
++libuv_la_SOURCES += src/unix/bsd-ifaddrs.c \
++                    src/unix/no-fsevents.c \
++                    src/unix/no-proctitle.c \
++                    src/unix/posix-hrtime.c \
++                    src/unix/posix-poll.c \
++                    src/unix/minix.c
++endif
++
+ if LINUX
+ uvinclude_HEADERS += include/uv/linux.h
+ libuv_la_CFLAGS += -D_GNU_SOURCE

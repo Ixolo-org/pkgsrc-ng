@@ -35,9 +35,18 @@ CFLAGS+=	-DSUNOS_NO_IFADDRS
 .endif
 
 pre-configure:
+	${RUN} ${CP} ${FILESDIR}/minix.c ${WRKSRC}/src/unix/minix.c
 	${RUN} cd ${WRKSRC} && ${SH} ./autogen.sh
+.if ${OPSYS} == "Minix"
+	${RUN} ${CP} ${WRKSRC}/configure ${WRKSRC}/configure.pre && \
+	${SED} -e 's/netbsd\* | netbsdelf\*-gnu)$$/netbsd* | netbsdelf*-gnu | minix*)/g' \
+		-e 's/^\([[:space:]]*\)netbsd\*)$$/\1netbsd* | minix*)/g' \
+		${WRKSRC}/configure.pre > ${WRKSRC}/configure && \
+	${RM} -f ${WRKSRC}/configure.pre
+.endif
 
 post-install:
+	${RM} -f ${WRKSRC}/include/uv/*.orig
 	${INSTALL_DATA} ${WRKSRC}/include/uv/* ${DESTDIR}${PREFIX}/include/uv/
 
 .include "../../mk/pthread.buildlink3.mk"
