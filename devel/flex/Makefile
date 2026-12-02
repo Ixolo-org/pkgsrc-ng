@@ -36,6 +36,13 @@ LDFLAGS.SCO_SV+=	-lsocket
 
 # https://github.com/westes/flex/issues/219
 CONFIGURE_ENV.NetBSD+=	ac_cv_func_reallocarray=no
+CONFIGURE_ENV.Minix+=	ac_cv_func_reallocarray=no
+
+.if !empty(USE_CROSS_COMPILE:M[yY][eE][sS])
+CONFIGURE_ARGS+=	--disable-bootstrap
+CONFIGURE_ENV+=		ac_cv_func_malloc_0_nonnull=yes
+CONFIGURE_ENV+=		ac_cv_func_realloc_0_nonnull=yes
+.endif
 
 # https://github.com/westes/flex/issues/241
 CFLAGS.Linux+=		-D_GNU_SOURCE
