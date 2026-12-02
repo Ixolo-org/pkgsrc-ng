@@ -3,9 +3,81 @@ $NetBSD: patch-gettext-tools_configure,v 1.3 2026/08/19 16:24:05 tnn Exp $
 Do not use bundled libintl.
 Do not autodetect libcurl and libjson.
 
---- gettext-tools/configure.orig	2026-01-28 23:37:49.000000000 +0000
+--- gettext-tools/configure.orig
 +++ gettext-tools/configure
-@@ -29958,13 +29958,6 @@ printf "%s\n" "$ac_res" >&6; }
+@@ -16235,7 +16235,7 @@
+   lt_cv_deplibs_check_method=pass_all
+   ;;
+ 
+-netbsd* | netbsdelf*-gnu)
++netbsd* | netbsdelf*-gnu | minix*)
+   if echo __ELF__ | $CC -E - | $GREP __ELF__ > /dev/null; then
+     lt_cv_deplibs_check_method='match_pattern /lib[^/]+(\.so\.[0-9]+\.[0-9]+|_pic\.a)$'
+   else
+@@ -20509,7 +20509,7 @@
+       fi
+       ;;
+ 
+-    netbsd* | netbsdelf*-gnu)
++    netbsd* | netbsdelf*-gnu | minix*)
+       if echo __ELF__ | $CC -E - | $GREP __ELF__ >/dev/null; then
+ 	archive_cmds='$LD -Bshareable $libobjs $deplibs $linker_flags -o $lib'
+ 	wlarc=
+@@ -21222,7 +21222,7 @@
+       esac
+       ;;
+ 
+-    netbsd* | netbsdelf*-gnu)
++    netbsd* | netbsdelf*-gnu | minix*)
+       if echo __ELF__ | $CC -E - | $GREP __ELF__ >/dev/null; then
+ 	archive_cmds='$LD -Bshareable -o $lib $libobjs $deplibs $linker_flags'  # a.out
+       else
+@@ -22410,7 +22410,7 @@
+   stdlibflag=
+   ;;
+ 
+-netbsd*)
++netbsd* | minix*)
+   version_type=sunos
+   need_lib_prefix=no
+   need_version=no
+@@ -25179,7 +25179,7 @@
+ 	esac
+ 	;;
+ 
+-      netbsd*)
++      netbsd* | minix*)
+         if echo __ELF__ | $CC -E - | $GREP __ELF__ >/dev/null; then
+ 	  archive_cmds_CXX='$LD -Bshareable  -o $lib $predep_objects $libobjs $deplibs $postdep_objects $linker_flags'
+ 	  wlarc=
+@@ -25906,7 +25906,7 @@
+ 	    ;;
+ 	esac
+ 	;;
+-      netbsd* | netbsdelf*-gnu)
++      netbsd* | netbsdelf*-gnu | minix*)
+ 	;;
+       *qnx* | *nto*)
+         # QNX uses GNU C++, but need to define -shared option too, otherwise
+@@ -27056,7 +27056,7 @@
+   stdlibflag=
+   ;;
+ 
+-netbsd*)
++netbsd* | minix*)
+   version_type=sunos
+   need_lib_prefix=no
+   need_version=no
+@@ -27511,7 +27511,7 @@
+ 	    ;;
+ 	esac
+ 	;;
+-      netbsd* | netbsdelf*-gnu)
++      netbsd* | netbsdelf*-gnu | minix*)
+ 	;;
+       *qnx* | *nto*)
+         # QNX uses GNU C++, but need to define -shared option too, otherwise
+@@ -29958,13 +29958,6 @@
        fi
  
  
@@ -19,7 +91,7 @@ Do not autodetect libcurl and libjson.
  
        CATOBJEXT=
        if test "$gt_use_preinstalled_gnugettext" = "yes" \
-@@ -123846,7 +123839,7 @@ printf %s "checking for the libjson-c li
+@@ -123846,7 +123839,7 @@
  LIBJSON_C=?
  cat confdefs.h - <<_ACEOF >conftest.$ac_ext
  /* end confdefs.h.  */
@@ -28,7 +100,7 @@ Do not autodetect libcurl and libjson.
         int version_check[2 * (JSON_C_MAJOR_VERSION + (JSON_C_MINOR_VERSION >= 13) > 0) - 1];
  
  int
-@@ -123871,7 +123864,7 @@ if test "$LIBJSON_C" = "?"; then
+@@ -123871,7 +123864,7 @@
    LIBS="$LIBS -ljson-c"
    cat confdefs.h - <<_ACEOF >conftest.$ac_ext
  /* end confdefs.h.  */
@@ -37,7 +109,7 @@ Do not autodetect libcurl and libjson.
  int
  main (void)
  {
-@@ -123899,7 +123892,7 @@ if test -n "$LIBJSON_C"; then
+@@ -123899,7 +123892,7 @@
  
    cat confdefs.h - <<_ACEOF >conftest.$ac_ext
  /* end confdefs.h.  */
@@ -46,7 +118,7 @@ Do not autodetect libcurl and libjson.
  _ACEOF
                  case "$host_os" in
      aix*) gl_absname_cpp="$ac_cpp -C" ;;
-@@ -123949,7 +123942,7 @@ INCCURL=
+@@ -123949,7 +123942,7 @@
  LIBCURL=?
  cat confdefs.h - <<_ACEOF >conftest.$ac_ext
  /* end confdefs.h.  */
@@ -55,7 +127,7 @@ Do not autodetect libcurl and libjson.
  int
  main (void)
  {
-@@ -123972,7 +123965,7 @@ if test "$LIBCURL" = "?"; then
+@@ -123972,7 +123965,7 @@
    LIBS="$LIBS -lcurl"
    cat confdefs.h - <<_ACEOF >conftest.$ac_ext
  /* end confdefs.h.  */
@@ -64,3 +136,12 @@ Do not autodetect libcurl and libjson.
  int
  main (void)
  {
+@@ -129233,6 +129226,8 @@
+   case $ac_option in
+   # Handling of the options.
+   -recheck | --recheck | --rechec | --reche | --rech | --rec | --re | --r)
++	: Avoid regenerating within pkgsrc
++	exit 0
+     ac_cs_recheck=: ;;
+   --version | --versio | --versi | --vers | --ver | --ve | --v | -V )
+     printf "%s\n" "$ac_cs_version"; exit ;;
