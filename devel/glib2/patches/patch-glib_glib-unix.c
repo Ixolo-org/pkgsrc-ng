@@ -15,7 +15,8 @@ Fix build on NetBSD.
 @@ -983,6 +984,7 @@ g_unix_fd_query_path (int      fd,
  
    return g_strdup (kf.kf_path);
- #elif defined (__APPLE__) || defined (__NetBSD__) || defined (__OpenBSD__)
+-#elif defined (__APPLE__) || defined (__NetBSD__) || defined (__OpenBSD__)
++#elif defined (__APPLE__) || defined (__NetBSD__) || defined (__OpenBSD__) || defined (__minix)
 +# ifdef F_GETPATH
    char file_path[MAXPATHLEN] = {0};
  

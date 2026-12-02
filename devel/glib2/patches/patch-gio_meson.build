@@ -1,6 +1,6 @@
 $NetBSD: patch-gio_meson.build,v 1.12 2025/06/03 11:05:06 jperkin Exp $
 
-Do not use inotify on SunOS.
+Do not use inotify on SunOS or kqueue on Minix.
 
 --- gio/meson.build.orig	2025-06-03 10:43:41.187491613 +0000
 +++ gio/meson.build
@@ -11,5 +11,6 @@ Do not use inotify on SunOS.
 -  if glib_conf.has('HAVE_SYS_INOTIFY_H') and have_func_inotify_init1
 +  if glib_conf.has('HAVE_SYS_INOTIFY_H') and have_func_inotify_init1 and host_system != 'sunos'
      file_monitor_backend = 'inotify'
-   elif have_func_kqueue and have_func_kevent
+-  elif have_func_kqueue and have_func_kevent
++  elif have_func_kqueue and have_func_kevent and host_system != 'minix'
      file_monitor_backend = 'kqueue'

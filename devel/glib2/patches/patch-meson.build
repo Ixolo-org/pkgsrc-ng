@@ -32,12 +32,26 @@ $NetBSD: patch-meson.build,v 1.26 2026/05/03 20:57:24 schmonz Exp $
    'faccessat',
    'fallocate',
    'fchmod',
-@@ -780,6 +780,10 @@ functions = [
+@@ -740,6 +740,4 @@ functions = [
+   'inotify_init1',
+   'issetugid',
+-  'kevent',
+-  'kqueue',
+   'lchmod',
+   'lchown',
+@@ -780,6 +780,17 @@ functions = [
    'sysctlbyname',
  ]
  
 +if host_system != 'sunos'
 +  functions += ['epoll_create1']
++endif
++
++if host_system != 'minix'
++  functions += ['kevent', 'kqueue']
++else
++  have_func_kevent = false
++  have_func_kqueue = false
 +endif
 +
  # _NSGetEnviron is available on iOS too, but its usage gets apps rejected from

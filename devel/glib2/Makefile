@@ -42,6 +42,10 @@ MESON_CROSS.NetBSD.have_c99_snprintf=	true
 MESON_CROSS.NetBSD.have_c99_vsnprintf=	true
 MESON_CROSS.NetBSD.have_strlcpy=	true
 MESON_CROSS.NetBSD.have_unix98_printf=	true
+MESON_CROSS.Minix.have_c99_snprintf=	true
+MESON_CROSS.Minix.have_c99_vsnprintf=	true
+MESON_CROSS.Minix.have_strlcpy=		true
+MESON_CROSS.Minix.have_unix98_printf=	true
 MESON_CROSS.hppa.growing_stack=		true
 .endif
 
@@ -56,7 +60,11 @@ SUBST_CLASSES+=		meson
 SUBST_STAGE.meson=	pre-configure
 SUBST_FILES.meson+=	meson.build
 SUBST_MESSAGE.meson=	Forcing meson to find proper Python.
+.if ${USE_CROSS_COMPILE:U:tl} == "yes"
+SUBST_SED.meson=	-e 's,@PYTHONBIN@,${TOOL_PYTHONBIN},'
+.else
 SUBST_VARS.meson+=	PYTHONBIN
+.endif
 
 GIO_MODULES_DIR=	${PREFIX}/lib/gio/modules
 OWN_DIRS=		${GIO_MODULES_DIR}
@@ -99,7 +107,11 @@ PKGCONFIG_OVERRIDE+=	output/meson-private/gthread-2.0.pc
 PKGCONFIG_OVERRIDE_STAGE=	post-configure
 
 # to run gdbus-codegen to generate gdbus-daemon-generated.{h,c}
+.if ${USE_CROSS_COMPILE:U:tl} == "yes"
+PYTHON_FOR_BUILD_ONLY=	tool
+.else
 PYTHON_FOR_BUILD_ONLY=	yes
+.endif
 
 .include "../../mk/compiler.mk"
 
