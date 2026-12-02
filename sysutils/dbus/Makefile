@@ -41,6 +41,7 @@ MESON_ARGS+=		-Dsystem_pid_file=${VARBASE}/run/dbus/pid
 MESON_ARGS+=		-Ddoxygen_docs=disabled
 
 LDFLAGS.SunOS+=		-lsocket -lnsl
+CPPFLAGS.Minix+=	-DHAVE_UNPCBID=1
 
 SUBST_CLASSES+=		docbook
 SUBST_STAGE.docbook=	pre-configure
@@ -50,6 +51,8 @@ SUBST_SED.docbook=	-e 's,http://www.oasis-open.org/docbook/xml,${PREFIX}/share/x
 .if ${OPSYS} == "SunOS"
 MESON_ARGS+=		-Dinotify=disabled
 MESON_ARGS+=		-Dsolaris_console_owner_file="/dev/vt/console_user"
+.elif ${OPSYS} == "Minix"
+MESON_ARGS+=		-Dinotify=disabled
 .endif
 
 DBUS_CONF_DIR=		${PKG_SYSCONFBASE}/dbus-1
