@@ -5,6 +5,21 @@
 COMMENT=	Cross platform make
 
 USE_TOOLS+=		gmake pkg-config
+
+.include "../../mk/bsd.prefs.mk"
+
+.if !empty(USE_CROSS_COMPILE:M[yY][eE][sS])
+.include "../../devel/cmake/build.mk"
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_MAN_DIR=/${PKGMANDIR}
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_DOC_DIR=/share/doc/cmake-${CMAKE_API}
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_USE_SYSTEM_LIBRARIES=ON
+CMAKE_CONFIGURE_ARGS+=	-DBUILD_CursesDialog=ON
+CMAKE_CONFIGURE_ARGS+=	-DCMake_ENABLE_DEBUGGER=OFF
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_USE_SYSTEM_LIBRARY_CPPDAP=OFF
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_USE_SYSTEM_LIBRARY_JSONCPP=OFF
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_USE_SYSTEM_CPPDAP=OFF
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_USE_SYSTEM_JSONCPP=OFF
+.else
 HAS_CONFIGURE=		yes
 CONFIGURE_SCRIPT=	bootstrap
 
@@ -27,10 +42,9 @@ CONFIGURE_ARGS+=	--no-system-jsoncpp
 LDFLAGS.Darwin+=	-framework CoreServices # for LSOpenCFURLRef()
 LDFLAGS.SunOS+=		-lsocket -lnsl
 
-.include "../../mk/bsd.prefs.mk"
-
 .if ${INSTALL_UNSTRIPPED:Uno:tl} != yes
 INSTALL_TARGET=		install/strip
+.endif
 .endif
 
 # Enforce arm64 to support building inside x86_64 chroots.
@@ -90,8 +104,8 @@ BUILDLINK_API_DEPENDS.rhash+=	rhash>=1.4.2nb1
 .include "../../mk/atomic64.mk"
 .include "../../mk/curses.buildlink3.mk"
 
-.if !exists(${BUILDLINK_INCDIRS.curses}/form.h) && \
-     exists(${BUILDLINK_INCDIRS.curses}/ncurses/form.h)
+.if !exists(${_CROSS_DESTDIR:U}${BUILDLINK_INCDIRS.curses}/form.h) && \
+     exists(${_CROSS_DESTDIR:U}${BUILDLINK_INCDIRS.curses}/ncurses/form.h)
 CFLAGS+=	-I${BUILDLINK_INCDIRS.curses}/ncurses
 CXXFLAGS+=	-I${BUILDLINK_INCDIRS.curses}/ncurses
 .endif

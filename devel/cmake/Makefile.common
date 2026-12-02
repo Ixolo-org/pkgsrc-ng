@@ -20,3 +20,4 @@ USE_LANGUAGES=		c c++
 
 # Workaround issue in NetBSD before stdio.h r1.35 (NetBSD 9_STABLE)
 CXXFLAGS.NetBSD+=	-D_NETBSD_SOURCE
+CXXFLAGS.Minix+=	-D_NETBSD_SOURCE
