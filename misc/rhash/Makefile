@@ -40,6 +40,15 @@ MAKE_FLAGS+=		LDFLAGS=${LDFLAGS:Q}
 
 .include "../../mk/bsd.prefs.mk"
 
+.if !empty(USE_CROSS_COMPILE:M[yY][eE][sS])
+.  if ${OPSYS} == "Minix"
+CONFIGURE_ARGS+=	--target=${MACHINE_ARCH}-netbsd
+.  else
+CONFIGURE_ARGS+=	--target=${MACHINE_ARCH}-${LOWER_OPSYS}
+.  endif
+.endif
+CFLAGS.Minix+=		-DNO_STDC_ALIGNED_ALLOC
+
 # posix_memalign
 .if ${OPSYS} == "Darwin" && ${OPSYS_VERSION} < 100600
 LDFLAGS+=	-lMacportsLegacySupport
