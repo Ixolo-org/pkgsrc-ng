@@ -37,7 +37,11 @@ _PKG_ARGS_PACKAGE+=	${_PKG_CREATE_ARGS}
 _PKG_ARGS_PACKAGE+=	-F ${PKG_COMPRESSION}
 _PKG_ARGS_PACKAGE+=	-I ${PREFIX} -p ${DESTDIR}${PREFIX}
 .if ${_USE_DESTDIR} == "user-destdir"
+.  if ${USE_CROSS_COMPILE:U:tl} == "yes" && ${NATIVE_OPSYS} == "Linux"
+_PKG_ARGS_PACKAGE+=	-u root -g root
+.  else
 _PKG_ARGS_PACKAGE+=	-u ${REAL_ROOT_USER} -g ${REAL_ROOT_GROUP}
+.  endif
 .endif
 
 ${STAGE_PKGFILE}: ${_CONTENTS_TARGETS}

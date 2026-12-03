@@ -607,8 +607,10 @@ run_cross_build() {
 
 	cross_mkconf="${CROSS_TOPDIR}/mk.conf.cross"
 	if [ "${DRY_RUN}" != "${YES}" ]; then
+		cross_su_conf=""
 		unpriv_conf=""
 		if [ "$(id -u)" -ne 0 ]; then
+			cross_su_conf="SU_CMD=				/bin/sh -c"
 			unpriv_conf="UNPRIVILEGED=		yes"
 		fi
 		cat > "${cross_mkconf}" <<EOF
@@ -635,8 +637,10 @@ DISTDIR=			${HOST_DISTDIR}
 WRKOBJDIR=			${CROSS_WRKOBJDIR}
 .if \${USE_CROSS_COMPILE:U:tl} == "yes"
 PACKAGES=			${PACKAGES}
+${cross_su_conf}
 .else
 PACKAGES=			${HOST_WRKDIR}/packages
+${unpriv_conf}
 # Host Linux may ship LibreSSL in /usr without OpenSSL blake2/scrypt APIs needed by host python313
 PREFER.openssl?=		pkgsrc
 .endif
@@ -645,7 +649,6 @@ TOOLS_PLATFORM.digest=		${HOST_PREFIX}/bin/digest
 TOOLS_PLATFORM.gzcat?=		/usr/bin/gzip -dc
 PKG_DBDIR=			${HOST_PREFIX}/pkgdb
 VARBASE=			${HOST_PREFIX}/var
-${unpriv_conf}
 .include "${SCRIPT_DIR}/mk.conf.minix"
 EOF
 	else

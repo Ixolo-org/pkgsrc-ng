@@ -1045,6 +1045,58 @@ FILES_SUBST+=		OCAML_FINDLIB_REGISTER_VERBOSE=${OCAML_FINDLIB_REGISTER_VERBOSE:Q
 # Substitute for various programs used in the DEINSTALL/INSTALL scripts and
 # in the rc.d scripts.
 #
+.if ${USE_CROSS_COMPILE:U:tl} == "yes" && ${OPSYS} == "Minix"
+_CROSS_MINIX_ECHO_N=	echo -n
+_CROSS_MINIX_LINKFARM=	${PREFIX}/sbin/linkfarm
+_CROSS_MINIX_MKDIR=	/bin/mkdir -p
+_CROSS_MINIX_PERL5=	${PREFIX}/bin/perl
+FILES_SUBST+=		AWK=/usr/bin/awk
+FILES_SUBST+=		BASENAME=/usr/bin/basename
+FILES_SUBST+=		CAT=/bin/cat
+FILES_SUBST+=		CHGRP=/bin/chgrp
+FILES_SUBST+=		CHMOD=/bin/chmod
+FILES_SUBST+=		CHOWN=/sbin/chown
+FILES_SUBST+=		CMP=/usr/bin/cmp
+FILES_SUBST+=		CP=/bin/cp
+FILES_SUBST+=		DIRNAME=/usr/bin/dirname
+FILES_SUBST+=		ECHO=echo
+FILES_SUBST+=		ECHO_N=${_CROSS_MINIX_ECHO_N:Q}
+FILES_SUBST+=		EGREP=/usr/bin/egrep
+FILES_SUBST+=		EXPR=/bin/expr
+FILES_SUBST+=		FALSE=false
+FILES_SUBST+=		FIND=/usr/bin/find
+FILES_SUBST+=		GREP=/usr/bin/grep
+FILES_SUBST+=		GROUPADD=/usr/sbin/groupadd
+FILES_SUBST+=		GTAR=
+FILES_SUBST+=		HEAD=/usr/bin/head
+FILES_SUBST+=		ID=/usr/bin/id
+FILES_SUBST+=		INSTALL_INFO=/usr/bin/install-info
+FILES_SUBST+=		LINKFARM=${_CROSS_MINIX_LINKFARM:Q}
+FILES_SUBST+=		LN=/bin/ln
+FILES_SUBST+=		LS=/bin/ls
+FILES_SUBST+=		MKDIR=${_CROSS_MINIX_MKDIR:Q}
+FILES_SUBST+=		MV=/bin/mv
+FILES_SUBST+=		OCAML_FINDLIB_DIRS=${OCAML_FINDLIB_DIRS:Q}
+FILES_SUBST+=		OCAML_SITELIBDIR=${OCAML_SITELIBDIR:Q}
+FILES_SUBST+=		PERL5=${_CROSS_MINIX_PERL5:Q}
+FILES_SUBST+=		PKG_ADMIN=/usr/sbin/pkg_admin
+FILES_SUBST+=		PKG_INFO=/usr/sbin/pkg_info
+FILES_SUBST+=		PW=
+FILES_SUBST+=		PWD_CMD=/bin/pwd
+FILES_SUBST+=		RM=/bin/rm
+FILES_SUBST+=		RMDIR=/bin/rmdir
+FILES_SUBST+=		SED=/usr/bin/sed
+FILES_SUBST+=		SETENV=/usr/bin/env
+FILES_SUBST+=		SH=/bin/sh
+FILES_SUBST+=		SORT=/usr/bin/sort
+FILES_SUBST+=		SU=/usr/bin/su
+FILES_SUBST+=		TEST=test
+FILES_SUBST+=		TOUCH=/usr/bin/touch
+FILES_SUBST+=		TR=/usr/bin/tr
+FILES_SUBST+=		TRUE=true
+FILES_SUBST+=		USERADD=/usr/sbin/useradd
+FILES_SUBST+=		XARGS=/usr/bin/xargs
+.else
 FILES_SUBST+=		AWK=${AWK:Q}
 FILES_SUBST+=		BASENAME=${BASENAME:Q}
 FILES_SUBST+=		CAT=${CAT:Q}
@@ -1091,6 +1143,7 @@ FILES_SUBST+=		TR=${TR:Q}
 FILES_SUBST+=		TRUE=${TRUE:Q}
 FILES_SUBST+=		USERADD=${USERADD:Q}
 FILES_SUBST+=		XARGS=${XARGS:Q}
+.endif
 
 FILES_SUBST_SED=	${FILES_SUBST:S/=/@!/:S/$/!g/:S/^/ -e s!@/}
 
