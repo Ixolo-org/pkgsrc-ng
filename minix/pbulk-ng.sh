@@ -411,7 +411,7 @@ build_bootstrap() {
 
 			./bootstrap/bootstrap \
 				--varbase=/usr/pkg/var \
-				--pkgdbdir=/usr/pkg/var/db/pkg \
+				--pkgdbdir=/usr/pkg/pkgdb \
 				--mk-fragment=./minix/mk.conf.minix.frag \
 				--workdir=${PKGSRC_PREFIX}/work \
 				--gzip-binary-kit=${BOOTSTRAP_PREFIX}/bootstrap.tar.gz

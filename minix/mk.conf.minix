@@ -88,7 +88,7 @@ MASTER_SITE_BACKUP?= \
 .if ${USE_CROSS_COMPILE:U:tl} != "yes"
 # Native builds: /var may be small on MINIX/Ixolo
 VARBASE?=	/usr/pkg/var
-PKG_DBDIR?=	/usr/pkg/var/db/pkg
+PKG_DBDIR?=	/usr/pkg/pkgdb
 PKG_TOOLS_BIN?=	/usr/pkg/sbin
 WRKOBJDIR?=	${PKGSRCDIR}/work
 PACKAGES?=	${PKGSRCDIR}/packages/${IXOLO_ABI}/${MACHINE_ARCH}
