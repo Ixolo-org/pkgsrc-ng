@@ -9,14 +9,11 @@ BUILDLINK_API_DEPENDS.wayland+=	wayland>=1.21.0
 BUILDLINK_PKGSRCDIR.wayland?=	../../devel/wayland
 
 .include "../../mk/bsd.fast.prefs.mk"
-# Minix: the base system's libwayland (see builtin.mk), which brings its
-# own poll-based event loop and libffi.
+# Minix emulates epoll(7) inside libwayland itself (files/minix).
 .if ${OPSYS} != "Linux" && ${OPSYS} != "Minix"
 .  include "../../devel/libepoll-shim/buildlink3.mk"
 .endif
-.if ${OPSYS} != "Minix"
-.  include "../../devel/libffi/buildlink3.mk"
-.endif
+.include "../../devel/libffi/buildlink3.mk"
 .endif	# WAYLAND_BUILDLINK3_MK
 
 BUILDLINK_TREE+=	-wayland

@@ -45,8 +45,3 @@ _STRIPFLAG_CC?=		${_INSTALL_UNSTRIPPED:D:U-s}	# cc(1) option to strip
 _STRIPFLAG_INSTALL?=	${_INSTALL_UNSTRIPPED:D:U-s}	# install(1) option to strip
 
 _OPSYS_CAN_CHECK_SHLIBS=	yes
-
-# Ixolo's base system has libwayland: its compositor (wlcompd) uses it from
-# the boot sequence on.  devel/wayland itself needs libepoll-shim, which
-# needs kqueue filters Ixolo lacks, so the base copy is the only one.
-_OPSYS_PREFER.wayland?=	native
