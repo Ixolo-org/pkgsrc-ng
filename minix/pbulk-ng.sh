@@ -32,6 +32,10 @@ else
 fi
 
 : "${PKGSRCDIR:=${REPO_ROOT}}"
+# The Ixolo ABI version: the packages' directory and the name of their
+# release (packages-<abi>-<arch>).  Keep in step with IXOLO_ABI in
+# mk.conf.minix and DISTRO_PKG_ABI in the base system.
+: "${IXOLO_ABI:=ixolo-0.1}"
 : "${DISTFILESDIR:=${PKGSRCDIR}/distfiles}"
 : "${PACKAGES:=}"
 : "${LIMITED_LIST:=${SCRIPT_DIR}/limited_list.minimal}"
@@ -81,7 +85,8 @@ Common options:
   --arch <arch>             Target MACHINE (default: ${ARCH})
   --target-arch <arch>      Target MACHINE_ARCH (default: derived from --arch)
   --os-version <ver>        Target OS_VERSION (default: ${OS_VERSION})
-  --packages <dir>          Output PACKAGES dir (default: <repo>/packages/<os>/<target-arch>)
+  --abi <name>              Ixolo ABI version (default: ${IXOLO_ABI})
+  --packages <dir>          Output PACKAGES dir (default: <repo>/packages/<abi>/<target-arch>)
   --tier <minimal|devtools|desktop>
                             Select a tiered package list (sets --list)
   --list <file>             Limited list file (default: ${LIMITED_LIST}; "all" for none)
@@ -116,6 +121,10 @@ while [ $# -gt 0 ]; do
 		;;
 	--os-version)
 		OS_VERSION="$2"
+		shift 2
+		;;
+	--abi)
+		IXOLO_ABI="$2"
 		shift 2
 		;;
 	--tooldir)
@@ -201,7 +210,7 @@ i386|i586|i686)
 	;;
 esac
 
-: "${PACKAGES:=${PKGSRCDIR}/packages/${OS_VERSION}/${TARGET_ARCH}}"
+: "${PACKAGES:=${PKGSRCDIR}/packages/${IXOLO_ABI}/${TARGET_ARCH}}"
 : "${OBJDIR:=${TOPDIR}/obj.${ARCH}}"
 : "${CROSS_WRKOBJDIR:=${CROSS_TOPDIR}/work.${TARGET_ARCH}}"
 
@@ -340,8 +349,8 @@ build_bootstrap() {
 		sync_dir "${DISTFILESDIR}" "${ROOT_BOOTSTRAP}${PKGSRC_PREFIX}/distfiles"
 	fi
 
-	run_cmd rm -rf "${ROOT_BOOTSTRAP}${PKGSRC_PREFIX}/packages/${OS_VERSION}"
-	run_cmd mkdir -p "${ROOT_BOOTSTRAP}${PKGSRC_PREFIX}/packages/${OS_VERSION}/${TARGET_ARCH}/All"
+	run_cmd rm -rf "${ROOT_BOOTSTRAP}${PKGSRC_PREFIX}/packages/${IXOLO_ABI}"
+	run_cmd mkdir -p "${ROOT_BOOTSTRAP}${PKGSRC_PREFIX}/packages/${IXOLO_ABI}/${TARGET_ARCH}/All"
 
 	if [ "${LIMITED_LIST}" = "all" ]; then
 		pbulk_limited=""
@@ -389,6 +398,7 @@ build_bootstrap() {
 
 			sed \
 				-e 's|OP_SYS_VER|${OS_VERSION}|g' \
+				-e 's|IXOLO_ABI|${IXOLO_ABI}|g' \
 				-e 's|OP_SYS_ARCH|${TARGET_ARCH}|g' \
 				-e 's|PBULK_LIMITED_LIST|${pbulk_limited}|g' \
 				./minix/pbulk.conf > ${BOOTSTRAP_PREFIX}/etc/pbulk.conf
@@ -406,8 +416,8 @@ build_bootstrap() {
 				--workdir=${PKGSRC_PREFIX}/work \
 				--gzip-binary-kit=${BOOTSTRAP_PREFIX}/bootstrap.tar.gz
 
-			rm -rf ./packages/${OS_VERSION}
-			mkdir -p ./packages/${OS_VERSION}/${TARGET_ARCH}/All
+			rm -rf ./packages/${IXOLO_ABI}
+			mkdir -p ./packages/${IXOLO_ABI}/${TARGET_ARCH}/All
 
 			tar -C /tmp -xzf ${BOOTSTRAP_PREFIX}/bootstrap.tar.gz
 			cp ./minix/mk.conf.minix /tmp/usr/pkg/etc/mk.conf
@@ -494,7 +504,7 @@ run_native_pbulk() {
 			sync_dir "${ROOT_PBULK}${PKGSRC_PREFIX}/packages" "${SAVEDIR}/${timestamp}.packages"
 		fi
 		PKG_INFO="${ROOT_PBULK}${BOOTSTRAP_PREFIX}/sbin/pkg_info" \
-		PACKAGES="${ROOT_PBULK}${PKGSRC_PREFIX}/packages/${OS_VERSION}/${TARGET_ARCH}" \
+		PACKAGES="${ROOT_PBULK}${PKGSRC_PREFIX}/packages/${IXOLO_ABI}/${TARGET_ARCH}" \
 			generate_pkg_index || true
 	fi
 }
