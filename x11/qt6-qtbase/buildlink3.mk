@@ -68,8 +68,13 @@ PLIST.qt6dbus=	yes
 .include "../../mk/pthread.buildlink3.mk"
 .if ${OPSYS} != "Darwin"
 .include "../../fonts/fontconfig/buildlink3.mk"
+.include "../../x11/libxkbcommon/buildlink3.mk"
+.endif
+.if ${PKG_BUILD_OPTIONS.qt6-qtbase:Mopengl}
 .include "../../graphics/glu/buildlink3.mk"
 .include "../../graphics/vulkan-headers/buildlink3.mk"
+.endif
+.if ${PKG_BUILD_OPTIONS.qt6-qtbase:Mx11}
 .include "../../x11/libxcb/buildlink3.mk"
 .include "../../x11/xcb-util/buildlink3.mk"
 .include "../../x11/xcb-util-image/buildlink3.mk"
@@ -84,7 +89,6 @@ PLIST.qt6dbus=	yes
 .include "../../x11/libXmu/buildlink3.mk"
 .include "../../x11/libXrandr/buildlink3.mk"
 .include "../../x11/libXrender/buildlink3.mk"
-.include "../../x11/libxkbcommon/buildlink3.mk"
 .endif
 .include "../../mk/atomic64.mk"
 .endif	# QT6_QTBASE_BUILDLINK3_MK

@@ -243,9 +243,8 @@ PLIST.wayland=	yes
 .if ${OPSYS} != "Darwin"
 PLIST.x11=	yes
 .include "../../fonts/fontconfig/buildlink3.mk"
-.include "../../graphics/glu/buildlink3.mk"
-.include "../../graphics/vulkan-headers/buildlink3.mk"
-.  if !empty(MESALIB_SUPPORTS_EGL:Myes)
+.include "../../x11/libxkbcommon/buildlink3.mk"
+.  if !empty(PKG_OPTIONS:Mopengl) && !empty(MESALIB_SUPPORTS_EGL:Myes)
 PLIST.egl=	yes
 .    if exists(${X11BASE}/include/EGL/eglext.h)
 EGL_EXT_FILE=	cat ${X11BASE}/include/EGL/eglext.h
@@ -254,24 +253,6 @@ PLIST.egldevice=	yes
 .      endif
 .    endif
 .  endif
-BUILDLINK_API_DEPENDS.libxcb+=	libxcb>=1.11
-.include "../../x11/libxcb/buildlink3.mk"
-.include "../../x11/xcb-util/buildlink3.mk"
-.include "../../x11/xcb-util-cursor/buildlink3.mk"
-.include "../../x11/xcb-util-image/buildlink3.mk"
-.include "../../x11/xcb-util-keysyms/buildlink3.mk"
-.include "../../x11/xcb-util-renderutil/buildlink3.mk"
-.include "../../x11/xcb-util-wm/buildlink3.mk"
-.include "../../x11/libSM/buildlink3.mk"
-.include "../../x11/libX11/buildlink3.mk"
-.include "../../x11/libXext/buildlink3.mk"
-.include "../../x11/libXcursor/buildlink3.mk"
-.include "../../x11/libXft/buildlink3.mk"
-.include "../../x11/libXi/buildlink3.mk"
-.include "../../x11/libXmu/buildlink3.mk"
-.include "../../x11/libXrandr/buildlink3.mk"
-.include "../../x11/libXrender/buildlink3.mk"
-.include "../../x11/libxkbcommon/buildlink3.mk"
 .endif
 .include "../../mk/jpeg.buildlink3.mk"
 .include "../../mk/krb5.buildlink3.mk"
