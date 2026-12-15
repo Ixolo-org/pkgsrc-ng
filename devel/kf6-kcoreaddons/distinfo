@@ -6,5 +6,6 @@ Size (kcoreaddons-6.29.0.tar.xz) = 2524816 bytes
 SHA1 (patch-src_lib_caching_ksdclock.cpp) = 1d52b3881e415b2ad8a165ac21e9f295e353e69c
 SHA1 (patch-src_lib_caching_ksdcmapping__p.h) = 657e45acf9201f4b2611e9f0eadf925577b27855
 SHA1 (patch-src_lib_io_kautosavefile.cpp) = b50bd37139febd7e82f3087241107171161dec2a
-SHA1 (patch-src_lib_io_kfilesystemtype.cpp) = 1d95424e51f22c4c41ef30571e35bce47041afe6
+SHA1 (patch-src_lib_io_kfilesystemtype.cpp) = b63701a24fdc3b9e112e2fe8752a3e79062ef9ef
 SHA1 (patch-src_lib_util_kmemoryinfo.cpp) = c0af6b7fd3f08b9c5bb07426b0f1999cd49f456f
+SHA1 (patch-src_lib_util_kuser_unix.cpp) = 9cb6e3ef6d44908dd8a9b49f4b79a41d45ca301f

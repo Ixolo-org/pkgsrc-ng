@@ -9,7 +9,8 @@ BUILDLINK_API_DEPENDS.wayland+=	wayland>=1.21.0
 BUILDLINK_PKGSRCDIR.wayland?=	../../devel/wayland
 
 .include "../../mk/bsd.fast.prefs.mk"
-.if ${OPSYS} != "Linux"
+# Minix emulates epoll(7) inside libwayland itself (files/minix).
+.if ${OPSYS} != "Linux" && ${OPSYS} != "Minix"
 .  include "../../devel/libepoll-shim/buildlink3.mk"
 .endif
 .include "../../devel/libffi/buildlink3.mk"

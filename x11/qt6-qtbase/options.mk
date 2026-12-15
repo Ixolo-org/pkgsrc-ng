@@ -7,8 +7,13 @@ PKG_SUGGESTED_OPTIONS+=	dbus
 .include "../../mk/bsd.fast.prefs.mk"
 
 .if ${OPSYS} != "Darwin"
-PKG_SUPPORTED_OPTIONS+=	cups
+PKG_SUPPORTED_OPTIONS+=	cups opengl x11
 PKG_SUGGESTED_OPTIONS+=	cups
+# Minix (Ixolo) has neither X11 nor Mesa: Qt runs on Wayland and draws
+# into shared memory.
+.  if ${OPSYS} != "Minix"
+PKG_SUGGESTED_OPTIONS+=	opengl x11
+.  endif
 .endif
 
 .include "../../mk/bsd.options.mk"
@@ -32,6 +37,40 @@ PLIST.dbus=		yes
 PKGCONFIG_OVERRIDE+=	lib/pkgconfig/Qt6DBus.pc
 .else
 CONFIGURE_ARGS+=	-no-dbus
+.endif
+
+# The xcb platform plugin (X11).  Without it Qt uses Wayland, or on macOS
+# Cocoa.
+.if !empty(PKG_OPTIONS:Mx11)
+BUILDLINK_API_DEPENDS.libxcb+=	libxcb>=1.11
+.include "../../x11/libxcb/buildlink3.mk"
+.include "../../x11/xcb-util/buildlink3.mk"
+.include "../../x11/xcb-util-cursor/buildlink3.mk"
+.include "../../x11/xcb-util-image/buildlink3.mk"
+.include "../../x11/xcb-util-keysyms/buildlink3.mk"
+.include "../../x11/xcb-util-renderutil/buildlink3.mk"
+.include "../../x11/xcb-util-wm/buildlink3.mk"
+.include "../../x11/libSM/buildlink3.mk"
+.include "../../x11/libX11/buildlink3.mk"
+.include "../../x11/libXext/buildlink3.mk"
+.include "../../x11/libXcursor/buildlink3.mk"
+.include "../../x11/libXft/buildlink3.mk"
+.include "../../x11/libXi/buildlink3.mk"
+.include "../../x11/libXmu/buildlink3.mk"
+.include "../../x11/libXrandr/buildlink3.mk"
+.include "../../x11/libXrender/buildlink3.mk"
+.elif ${OPSYS} != "Darwin"
+CONFIGURE_ARGS+=	-no-xcb -no-xcb-xlib
+CMAKE_CONFIGURE_ARGS+=	-DFEATURE_xlib=OFF
+.endif
+
+# OpenGL, EGL and Vulkan: GPU rendering.  Without them Qt draws in
+# software.  (vulkan-headers also brings in X11.)
+.if !empty(PKG_OPTIONS:Mopengl)
+.include "../../graphics/glu/buildlink3.mk"
+.include "../../graphics/vulkan-headers/buildlink3.mk"
+.elif ${OPSYS} != "Darwin"
+CONFIGURE_ARGS+=	-no-opengl -no-egl -no-vulkan
 .endif
 
 .if !empty(PKG_OPTIONS:Mgtk3)
