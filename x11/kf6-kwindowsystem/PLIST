@@ -10,7 +10,7 @@ ${PLIST.x11}include/KF6/KWindowSystem/KWindowInfo
 include/KF6/KWindowSystem/KWindowShadow
 include/KF6/KWindowSystem/KWindowShadowTile
 include/KF6/KWindowSystem/KWindowSystem
-${PLIST.x11}include/KF6/KWindowSystem/KX11Extras
+include/KF6/KWindowSystem/KX11Extras
 ${PLIST.x11}include/KF6/KWindowSystem/KXMessages
 ${PLIST.x11}include/KF6/KWindowSystem/NETWM
 include/KF6/KWindowSystem/config-kwindowsystem.h
@@ -27,7 +27,7 @@ include/KF6/KWindowSystem/kwindowshadow.h
 include/KF6/KWindowSystem/kwindowsystem.h
 include/KF6/KWindowSystem/kwindowsystem_export.h
 include/KF6/KWindowSystem/kwindowsystem_version.h
-${PLIST.x11}include/KF6/KWindowSystem/kx11extras.h
+include/KF6/KWindowSystem/kx11extras.h
 ${PLIST.x11}include/KF6/KWindowSystem/kxmessages.h
 ${PLIST.x11}include/KF6/KWindowSystem/netwm.h
 include/KF6/KWindowSystem/netwm_def.h

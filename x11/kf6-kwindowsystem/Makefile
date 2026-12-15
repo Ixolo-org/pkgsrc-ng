@@ -34,6 +34,14 @@ SUBST_MESSAGE.path=	Fixing path to libX11 in installed file.
 SUBST_STAGE.path=	post-build
 .else
 CMAKE_CONFIGURE_ARGS+=	-DKWINDOWSYSTEM_X11=OFF
+# KX11Extras is X11 only, but programs (plasma-workspace among them) call
+# it after checking KWindowSystem::isPlatformX11(), so it must still exist
+# to compile and link: install a no-op one (patch-src_CMakeLists.txt).
+post-extract: kx11extras-stub
+.PHONY: kx11extras-stub
+kx11extras-stub:
+	${CP} ${FILESDIR}/kx11extras-stub.h ${WRKSRC}/src/kx11extras.h
+	${CP} ${FILESDIR}/kx11extras-stub.cpp ${WRKSRC}/src/kx11extras-stub.cpp
 .endif
 
 .include "../../mk/bsd.pkg.mk"
