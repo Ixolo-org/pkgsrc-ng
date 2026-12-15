@@ -17,6 +17,7 @@ echo "==> Checking shell syntax (sh -n)"
 for f in \
 	minix/minibootstrap.sh \
 	minix/pbulk-ng.sh \
+	minix/publish-release.sh \
 	minix/validate.sh \
 	bootstrap/bootstrap \
 	mk/gnu-config/config.guess \
@@ -27,7 +28,7 @@ done
 
 if command -v shellcheck >/dev/null 2>&1; then
 	echo "==> Running shellcheck on minix/*.sh"
-	shellcheck -S warning minix/minibootstrap.sh minix/pbulk-ng.sh minix/validate.sh
+	shellcheck -S warning minix/minibootstrap.sh minix/pbulk-ng.sh minix/publish-release.sh minix/validate.sh
 else
 	echo "==> Skipping shellcheck (not installed on host)"
 fi
@@ -79,7 +80,7 @@ for pair in \
 done
 
 echo "==> Checking pkgtools/pkgin Ixolo repository URL"
-if ! grep -q 'https://ixolo-org.github.io/pkgsrc-ng/packages/' pkgtools/pkgin/Makefile; then
+if ! grep -q 'https://github.com/Ixolo-org/pkgsrc-ng/releases/download/packages-' pkgtools/pkgin/Makefile; then
 	fail "pkgtools/pkgin/Makefile missing Ixolo repository URL"
 fi
 

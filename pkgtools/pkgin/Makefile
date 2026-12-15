@@ -59,7 +59,7 @@ pre-install:
 	${ECHO} ${PKGIN_REPOSITORY_URL} >> ${WRKSRC}/repositories.conf
 .elif ${OPSYS} == "Minix"
 pre-install:
-	${ECHO} 'https://ixolo-org.github.io/pkgsrc-ng/packages/$$osrelease/$$arch/All' >> \
+	${ECHO} 'https://github.com/Ixolo-org/pkgsrc-ng/releases/download/packages-${IXOLO_ABI:Uixolo-0.1}-$$arch' >> \
 		${WRKSRC}/repositories.conf
 .elif ${OPSYS} == "NetBSD" || ${OPSYS} == "DragonFly"
 pre-install:
