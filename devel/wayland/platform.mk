@@ -15,6 +15,13 @@ WAYLAND_PLATFORMS+=		Linux-*-*
 PLATFORM_SUPPORTS_WAYLAND=	yes
 .endif
 
+# Minix (Ixolo): Wayland is the only display system, and libwayland comes
+# with the base system (see builtin.mk).  There is no EGL: clients draw
+# into shared memory (wl_shm).
+.if ${OPSYS} == "Minix"
+PLATFORM_SUPPORTS_WAYLAND=	yes
+.endif
+
 .for _wayland_platform in ${WAYLAND_PLATFORMS}
 .  if !empty(MACHINE_PLATFORM:M${_wayland_platform})
 PLATFORM_SUPPORTS_WAYLAND=	yes
