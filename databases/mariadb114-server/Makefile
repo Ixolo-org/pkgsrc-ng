@@ -9,13 +9,17 @@ CONFLICTS=	mysql-server-[0-9]*
 .include "../../databases/mariadb114-client/Makefile.common"
 
 BUILD_DEFS+=		VARBASE
-PLIST_VARS+=		disks
+PLIST_VARS+=		disks connect
 
 .include "../../mk/bsd.fast.prefs.mk"
 
 # Requires getmntinfo
 .if ${OPSYS} != "SunOS"
 PLIST.disks=		yes
+.endif
+# Not built on MINIX: see below.
+.if ${OPSYS} != "Minix"
+PLIST.connect=		yes
 .endif
 
 MARIADB_USER?=		${MYSQL_USER:Umariadb}
@@ -47,9 +51,25 @@ BUILD_DEFS+=		MARIADB_DATADIR
 OWN_DIRS_PERMS+=	${MARIADB_DATADIR} ${MARIADB_USER} ${MARIADB_GROUP} 0700
 OWN_DIRS_PERMS+=	${VARBASE}/log/mariadb ${MARIADB_USER} ${MARIADB_GROUP} 0700
 
+.if ${USE_CROSS_COMPILE:U:tl} == "yes"
+# See Makefile.common: no bash or perl on the target yet.  The bash scripts
+# are for Galera state transfer and for converting init scripts.
+USE_TOOLS+=		perl
+CHECK_INTERPRETER_SKIP+=	bin/* sbin/* share/mysql/*
+.else
 USE_TOOLS+=		bash:run perl:run
 REPLACE_BASH+=		scripts/wsrep_sst_*.sh
 REPLACE_BASH+=		scripts/mariadb-service-convert
+.endif
+
+.if ${OPSYS} == "Minix"
+# ColumnStore, the analytics engine, is for Linux; its configure step also
+# runs test programs, which a cross build cannot.
+CMAKE_CONFIGURE_ARGS+=	-DPLUGIN_COLUMNSTORE=NO
+# CONNECT (tables over CSV, DBF, ODBC...) calls the Linux LFS64 interface
+# (open64, lseek64, O_LARGEFILE); MINIX's off_t is already 64 bits.
+CMAKE_CONFIGURE_ARGS+=	-DPLUGIN_CONNECT=NO
+.endif
 
 .include "options.mk"
 .include "../../databases/mariadb114-client/buildlink3.mk"
