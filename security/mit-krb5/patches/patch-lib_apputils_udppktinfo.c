@@ -1,6 +1,6 @@
 $NetBSD: patch-lib_apputils_udppktinfo.c,v 1.1 2018/06/15 20:46:01 tez Exp $
 
-Don't use IP_PKTINFO on NetBSD, it doesn't support all required fields.
+Don't use IP_PKTINFO on NetBSD or MINIX, it doesn't support all required fields.
 (based on prior patch-lib_apputils_net-server.c)
 
 --- ./lib/apputils/udppktinfo.c.orig	2018-06-13 17:53:37.880688500 +0000
@@ -10,7 +10,7 @@ Don't use IP_PKTINFO on NetBSD, it doesn't support all required fields.
  }
  
 -#if defined(HAVE_PKTINFO_SUPPORT) && defined(CMSG_SPACE)
-+#if defined(HAVE_PKTINFO_SUPPORT) && defined(CMSG_SPACE) && !defined(__NetBSD__)
++#if defined(HAVE_PKTINFO_SUPPORT) && defined(CMSG_SPACE) && !defined(__NetBSD__) && !defined(__minix)
  
  /*
   * Check if a socket is bound to a wildcard address.
