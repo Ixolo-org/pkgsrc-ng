@@ -61,6 +61,17 @@ CMAKE_INSTALL_NAME_DIR?=${PREFIX}/lib
 
 CMAKE_CONFIGURE_ARGS+=	-DCMAKE_INSTALL_PREFIX:PATH=${CMAKE_INSTALL_PREFIX}
 CMAKE_CONFIGURE_ARGS+=	-DCMAKE_MODULE_PATH:PATH=${_CMAKE_DIR}
+# Cross-compiling: tell CMake the target, as devel/cmake/configure-settings.mk
+# does for packages that use devel/cmake/build.mk.
+.if !empty(USE_CROSS_COMPILE:M[yY][eE][sS])
+.  if ${OPSYS} == "Minix"
+# CMake has no Platform/Minix.cmake; MINIX uses the NetBSD ELF rules.
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_SYSTEM_NAME=NetBSD
+.  else
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_SYSTEM_NAME=${OPSYS}
+.  endif
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_SYSTEM_PROCESSOR=${MACHINE_ARCH}
+.endif
 .if empty(CMAKE_PKGSRC_BUILD_FLAGS:M[nN][oO])
 CMAKE_CONFIGURE_ARGS+=    -DCMAKE_PKGSRC_BUILD_FLAGS:BOOL=TRUE
 .endif

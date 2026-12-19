@@ -17,13 +17,54 @@ PATCHDIR?=	${.CURDIR}/../../databases/mariadb114-client/patches
 USE_CMAKE=	yes
 USE_CURSES=	wide
 USE_LANGUAGES=	c c++
-USE_TOOLS+=	perl:run pkg-config bison
+USE_TOOLS+=	pkg-config bison
 
 PLIST_SRC=	${PLIST_SRC_DFLT}
 
 USE_CXX_FEATURES=	c++11
 
 .include "../../mk/bsd.prefs.mk"
+
+.if ${USE_CROSS_COMPILE:U:tl} == "yes"
+# The target may not have perl yet (lang/perl5 does not cross-build): perl
+# is a build tool here, and the few perl scripts point at the target's perl.
+USE_TOOLS+=	perl
+MARIADB_TARGET_PERL=	${CROSS_LOCALBASE:U/usr/pkg}/bin/perl
+CHECK_INTERPRETER_SKIP+=	bin/* share/mysql/*
+# comp_err, comp_sql, gen_lex_hash and the other generators run during the
+# build: build them for the build machine first, from the same sources, and
+# import them (CMakeLists.txt reads IMPORT_EXECUTABLES when cross-compiling).
+MARIADB_HOST_BUILD=	${WRKDIR}/host-build
+CMAKE_CONFIGURE_ARGS+=	-DIMPORT_EXECUTABLES=${MARIADB_HOST_BUILD}/import_executables.cmake
+pre-configure: mariadb-host-tools
+.PHONY: mariadb-host-tools
+mariadb-host-tools:
+	${RUN}${MKDIR} ${MARIADB_HOST_BUILD}
+	${RUN}cd ${MARIADB_HOST_BUILD} && env -i PATH=/usr/bin:/bin \
+	    HOME=${MARIADB_HOST_BUILD} ${TOOLBASE}/bin/cmake ${WRKSRC} \
+	    -DCMAKE_C_COMPILER=${NATIVE_CC} -DCMAKE_CXX_COMPILER=${NATIVE_CXX} \
+	    -DCMAKE_BUILD_TYPE=Release -DWITH_UNIT_TESTS=OFF -DWITH_WSREP=OFF \
+	    -DWITH_SSL=bundled -DWITH_ZLIB=bundled -DWITH_PCRE=bundled \
+	    -DPLUGIN_TOKUDB=NO -DPLUGIN_ROCKSDB=NO -DPLUGIN_MROONGA=NO \
+	    -DPLUGIN_SPIDER=NO -DPLUGIN_CONNECT=NO -DPLUGIN_COLUMNSTORE=NO \
+	    ${CMAKE_CONFIGURE_ARGS:M-DWITHOUT_SERVER=*} >host-cmake.log 2>&1 || \
+	    { ${TAIL} -40 host-cmake.log; exit 1; }
+	${RUN}cd ${MARIADB_HOST_BUILD} && env -i PATH=/usr/bin:/bin \
+	    HOME=${MARIADB_HOST_BUILD} ${TOOLBASE}/bin/cmake --build . \
+	    --target import_executables comp_sql -j ${MAKE_JOBS:U4} \
+	    >host-build.log 2>&1 || { ${TAIL} -40 host-build.log; exit 1; }
+# scripts/ runs comp_sql in every configuration, but patch-CMakeLists.txt
+# exports it only without the server: import it here when it is missing.
+	${RUN}cd ${MARIADB_HOST_BUILD} && \
+	{ ${ECHO} 'if(NOT TARGET comp_sql)'; \
+	  ${ECHO} '  add_executable(comp_sql IMPORTED)'; \
+	  ${ECHO} '  set_target_properties(comp_sql PROPERTIES'; \
+	  ${ECHO} '    IMPORTED_LOCATION "${MARIADB_HOST_BUILD}/scripts/comp_sql")'; \
+	  ${ECHO} 'endif()'; } >>import_executables.cmake
+.else
+USE_TOOLS+=	perl:run
+MARIADB_TARGET_PERL=	${TOOLS_PATH.perl}
+.endif
 
 #
 # Use MySQL defaults if set.
@@ -110,8 +151,8 @@ REPLACE_PERL+=		sql-bench/*.sh
 SUBST_CLASSES+=		perl
 SUBST_STAGE.perl=	pre-configure
 SUBST_FILES.perl=	scripts/CMakeLists.txt
-SUBST_SED.perl=		-e "s,/usr/bin/perl,${TOOLS_PATH.perl},g"
-SUBST_SED.perl+=	-e "s,/usr/local/bin/perl,${TOOLS_PATH.perl},g"
+SUBST_SED.perl=		-e "s,/usr/bin/perl,${MARIADB_TARGET_PERL},g"
+SUBST_SED.perl+=	-e "s,/usr/local/bin/perl,${MARIADB_TARGET_PERL},g"
 
 CHECK_INTERPRETER_SKIP+=	share/mysql/test/*
 CHECK_PORTABILITY_SKIP+=	storage/columnstore/columnstore/oam/cloud/*.sh.in
