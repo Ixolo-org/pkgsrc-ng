@@ -140,7 +140,7 @@ BUILDLINK_PREFIX.openssl=	/boot/common
 .  if defined(PKG_SYSCONFDIR.openssl)
 SSLDIR=	${PKG_SYSCONFDIR.openssl}
 .  elif ${USE_BUILTIN.openssl:tl} == yes
-.    if ${OPSYS} == "NetBSD"
+.    if ${OPSYS} == "NetBSD" || ${OPSYS} == "Minix"
 SSLDIR=	/etc/openssl
 .    elif ${OPSYS} == "Linux"
 .      if exists(${_CROSS_DESTDIR:U}/etc/pki/tls)
