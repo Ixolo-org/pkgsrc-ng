@@ -60,6 +60,9 @@ USE_CURSES=		getsyx update_panels wide
 FAKE_NCURSES=		yes
 ## Force use of libuuid
 CONFIGURE_ARGS+=	ac_cv_header_uuid_h=false
+.elif ${OPSYS} == "Minix"
+## Force use of libuuid
+CONFIGURE_ARGS+=	ac_cv_header_uuid_h=false
 .endif
 
 .if ${USE_CROSS_COMPILE:tl} == yes
@@ -110,15 +113,15 @@ CFLAGS+=	-I${OSX_SDK_PATH:Q}/usr/include
 LDFLAGS.SunOS+=	-lresolv
 
 .for incdir in ${_OPSYS_INCLUDE_DIRS}
-.  if exists(${incdir}/rpc/rpc.h)
+.  if exists(${_CROSS_DESTDIR:U}${incdir}/rpc/rpc.h)
 HAVE_RPC_H=	yes
-.  elif exists(${incdir}/tirpc/rpc/rpc.h)
+.  elif exists(${_CROSS_DESTDIR:U}${incdir}/tirpc/rpc/rpc.h)
 CPPFLAGS+=	-I${incdir}/tirpc
 HAVE_RPC_H=	yes
 .  endif
-.  if exists(${incdir}/rpcsvc/yp_prot.h)
+.  if exists(${_CROSS_DESTDIR:U}${incdir}/rpcsvc/yp_prot.h)
 HAVE_YP_PROT_H=	yes
-.  elif exists(${incdir}/nsl/rpcsvc/yp_prot.h)
+.  elif exists(${_CROSS_DESTDIR:U}${incdir}/nsl/rpcsvc/yp_prot.h)
 CPPFLAGS+=	-I${incdir}/nsl
 HAVE_YP_PROT_H=	yes
 .  endif

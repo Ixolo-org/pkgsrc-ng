@@ -11,7 +11,7 @@ to *-*-solaris*.
  
       ;;
 -     *-apple-* | *-*-dragonfly* | *-*-freebsd* | *-*-kfreebsd* | *-*-openbsd* | *-pc-solaris* | *-linux-android*)
-+     *-apple-* | *-*-dragonfly* | *-*-freebsd* | *-*-kfreebsd* | *-*-netbsd* | *-*-openbsd* | *-*-solaris* | *-linux-android*)
++     *-apple-* | *-*-dragonfly* | *-*-freebsd* | *-*-kfreebsd* | *-*-netbsd* | *-*-minix* | *-*-openbsd* | *-*-solaris* | *-linux-android*)
  
  printf "%s\n" "#define FFI_MMAP_EXEC_WRIT 1" >>confdefs.h
  

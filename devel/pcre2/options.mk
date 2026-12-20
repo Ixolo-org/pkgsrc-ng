@@ -11,7 +11,7 @@ PKG_SUPPORTED_OPTIONS=	pcre2-jit
     ${MACHINE_ARCH} == "powerpc" || \
     ${MACHINE_ARCH} == "sparc" || \
     (${MACHINE_ARCH:M*arm*} && !${MACHINE_ARCH:M*armv4*})
-.  if ${OPSYS} != "NetBSD"
+.  if ${OPSYS} != "NetBSD" && ${OPSYS} != "Minix"
 # causes core dumps in rspamd
 # https://mail-index.netbsd.org/pkgsrc-users/2022/09/11/msg036184.html
 PKG_SUGGESTED_OPTIONS=	pcre2-jit

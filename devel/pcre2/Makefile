@@ -31,6 +31,7 @@ CONFIGURE_ARGS+=	--enable-pcre2grep-libbz2
 # sysctl -w security.pax.mprotect.enabled=0
 # because of its JIT on NetBSD.
 CONFIGURE_ARGS.NetBSD+=	--enable-jit-sealloc
+CONFIGURE_ARGS.Minix+=	--enable-jit-sealloc
 
 TEST_TARGET=		check
 

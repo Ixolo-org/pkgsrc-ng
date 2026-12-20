@@ -22,18 +22,57 @@
 #include "uv.h"
 #include "internal.h"
 
+#include <dlfcn.h>
 #include <errno.h>
 #include <limits.h>
+#include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/exec_elf.h>
 #include <time.h>
 #include <unistd.h>
 
 int uv_exepath(char* buffer, size_t* size) {
+  char resolved[PATH_MAX];
+#ifdef _LP64
+  const Aux64Info* aux;
+#else
+  const Aux32Info* aux;
+#endif
+  const char* execname = NULL;
+  const char* path;
+  size_t len;
   ssize_t n;
 
   if (buffer == NULL || size == NULL || *size == 0)
     return UV_EINVAL;
+
+#ifdef _LP64
+  aux = (const Aux64Info*)_dlauxinfo();
+#else
+  aux = (const Aux32Info*)_dlauxinfo();
+#endif
+  if (aux != NULL) {
+    for (; aux->a_type != AT_NULL; aux++) {
+      if (aux->a_type == AT_SUN_EXECNAME && aux->a_v != 0) {
+        execname = (const char*)(uintptr_t)aux->a_v;
+        break;
+      }
+    }
+  }
+
+  if (execname != NULL && execname[0] != '\0') {
+    path = realpath(execname, resolved);
+    if (path == NULL)
+      path = execname;
+    len = strlen(path);
+    if (len >= *size)
+      len = *size - 1;
+    memcpy(buffer, path, len);
+    buffer[len] = '\0';
+    *size = len;
+    return 0;
+  }
 
   n = (ssize_t)(*size - 1);
   if (n > 0)

@@ -74,13 +74,15 @@ CONFIGURE_ENV+=		LD=${CC:Q}
 .endif
 
 .if ${OPSYS} == "NetBSD" || ${OPSYS} == "Minix"
-.  if exists(${_CROSS_DESTDIR}/usr/include/utmpx.h)
+.  if exists(${_CROSS_DESTDIR:U}/usr/include/utmpx.h)
 # if we have utmpx et al do not try to use login()
 CONFIGURE_ARGS+=	--disable-libutil
 .  endif
+.  if ${OPSYS} == "NetBSD"
 # workaround for ./configure problem, pkg/50936
 #
 CONFIGURE_ENV+=		ac_cv_func_reallocarray=no
+.  endif
 .endif
 
 CPPFLAGS.Minix+=	-D_OPENBSD_SOURCE
@@ -95,7 +97,7 @@ CONFIGURE_ARGS.Linux+=	--enable-md5-password
 # on if it's part of the X11 distribution, or if it's installed from pkgsrc
 # (security/ssh-askpass).
 #
-.if exists(${X11BASE}/bin/ssh-askpass)
+.if exists(${_CROSS_DESTDIR:U}${X11BASE}/bin/ssh-askpass)
 ASKPASS_PROGRAM=	${X11BASE}/bin/ssh-askpass
 .else
 ASKPASS_PROGRAM=	${PREFIX}/bin/ssh-askpass
@@ -104,7 +106,7 @@ CONFIGURE_ENV+=		ASKPASS_PROGRAM=${ASKPASS_PROGRAM:Q}
 MAKE_ENV+=		ASKPASS_PROGRAM=${ASKPASS_PROGRAM:Q}
 
 # do the same for xauth
-.if exists(${X11BASE}/bin/xauth)
+.if exists(${_CROSS_DESTDIR:U}${X11BASE}/bin/xauth)
 CONFIGURE_ARGS+=	--with-xauth=${X11BASE}/bin/xauth
 .else
 CONFIGURE_ARGS+=	--with-xauth=${PREFIX}/bin/xauth

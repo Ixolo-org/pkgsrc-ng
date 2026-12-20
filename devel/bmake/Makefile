@@ -28,6 +28,11 @@ CONFIGURE_ARGS+=	--sysconfdir=${PKG_SYSCONFDIR}
 
 .include "../../mk/bsd.prefs.mk"
 
+.if ${USE_CROSS_COMPILE:U:tl} == "yes" && ${OPSYS} == "Minix"
+CONFIGURE_ARGS+=	--with-force-machine=amd64
+CPPFLAGS+=		-D_NETBSD_SOURCE
+.endif
+
 #
 # This section is incomplete, but the general idea is that we should use the
 # same shell that was selected by bootstrap.

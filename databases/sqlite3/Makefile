@@ -75,6 +75,7 @@ BUILDLINK_TRANSFORM.Darwin+=	opt:-Wl,-current_version:-Wl,-dylib_current_version
 # use of pread(2), instead of the sequence of syscalls
 # lseek(2)-then-read(2), to read from a specific position in a file.
 CFLAGS.NetBSD+=		-DUSE_PREAD
+CFLAGS.Minix+=		-DUSE_PREAD
 
 ### Enabled functionality
 

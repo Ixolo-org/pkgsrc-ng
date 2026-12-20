@@ -56,8 +56,8 @@ CONFIGURE_ARGS+=	--enable-readline
 .include "../../mk/bsd.prefs.mk"
 .include "options.mk"
 
-# Minix lacks setpgid() which is needed for job control.
-.if ${OPSYS} == "Minix"
+# Legacy 32-bit Minix lacks setpgid() which is needed for job control; amd64 Ixolo supports it.
+.if ${OPSYS} == "Minix" && ${MACHINE_ARCH} != "x86_64" && ${MACHINE_ARCH} != "amd64"
 CONFIGURE_ARGS+=	--disable-job-control
 .else
 CONFIGURE_ARGS+=	--enable-job-control

@@ -21,6 +21,11 @@ CONFIGURE_ARGS+=	--without-tests
 # workaround suggested by upstream; xmlwf.1 is in tarball, so docbook not needed
 CONFIGURE_ENV+=		DOCBOOK_TO_MAN=false
 
+# Upstream libtool in configure sets enable_shared=no on minix*, omitting
+# -DXML_ENABLE_VISIBILITY=1 even though pkgsrc libtool builds libexpat.so
+# with -fvisibility=hidden.
+CPPFLAGS.Minix+=	-DXML_ENABLE_VISIBILITY=1
+
 TEST_TARGET=	check
 REPLACE_BASH=	test-driver-wrapper.sh
 # we can't use cmake due to a cyclic dependency
