@@ -980,6 +980,9 @@ EOF
     *:[Mm]anagarm:*:*)
 	GUESS="$UNAME_MACHINE-unknown-managarm-mlibc"
 	;;
+    amd64:Minix:*:* | x86_64:Minix:*:*)
+	GUESS=x86_64-elf64-minix
+	;;
     *:Minix:*:*)
 	GUESS=$UNAME_MACHINE-unknown-minix
 	;;
