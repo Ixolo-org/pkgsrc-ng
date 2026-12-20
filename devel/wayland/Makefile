@@ -20,6 +20,7 @@ MESON_ARGS+=	-Ddocumentation=false
 MESON_ARGS+=	-Dtests=false
 
 CFLAGS.NetBSD+=	-D_NETBSD_SOURCE
+CFLAGS.Minix+=	-D_NETBSD_SOURCE
 
 PKGCONFIG_OVERRIDE_STAGE=	pre-install
 PKGCONFIG_OVERRIDE+=		output/meson-private/wayland-client.pc
@@ -41,9 +42,19 @@ TOOL_DEPENDS+=	${PKGNAME}:../../${PKGPATH}
 MESON_ARGS+=	-Dcross_scanner=${TOOLBASE:Q}/bin/wayland-scanner
 .endif
 
+.if ${OPSYS} == "Minix"
+# Minix has neither epoll(7) nor the kqueue filters libepoll-shim needs:
+# libwayland gets the slice of epoll, timerfd, signalfd and eventfd it
+# uses, emulated over poll(2) (the same code as Ixolo's base libwayland).
+post-extract: minix-copy-compat
+.PHONY: minix-copy-compat
+minix-copy-compat:
+	${CP} -R ${FILESDIR}/minix ${WRKSRC}/minix
+.endif
+
 .include "platform.mk"
 .include "../../devel/meson/build.mk"
-.if ${OPSYS} != "Linux"
+.if ${OPSYS} != "Linux" && ${OPSYS} != "Minix"
 .  include "../../devel/libepoll-shim/buildlink3.mk"
 CPPFLAGS+=	-I${BUILDLINK_PREFIX.libepoll-shim}/include/libepoll-shim
 .endif

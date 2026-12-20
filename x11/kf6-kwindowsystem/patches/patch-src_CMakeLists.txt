@@ -1,0 +1,26 @@
+$NetBSD$
+
+Without X11 (Minix), build a no-op KX11Extras so that programs which call it
+only after checking for an X11 session still compile and link.
+
+--- src/CMakeLists.txt.orig
++++ src/CMakeLists.txt
+@@ -118,6 +118,18 @@
+     )
+ endif()
+ 
++if (NOT KWINDOWSYSTEM_X11 AND EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/kx11extras-stub.cpp)
++    # pkgsrc: without X11, a no-op KX11Extras (files/kx11extras-stub.*),
++    # for programs that call it only after checking for an X11 session.
++    target_sources(KF6WindowSystem PRIVATE kx11extras-stub.cpp)
++    ecm_generate_headers(KWindowSystem_HEADERS
++        HEADER_NAMES
++        KX11Extras
++
++        REQUIRED_HEADERS KWindowSystem_HEADERS
++    )
++endif()
++
+ if (KWINDOWSYSTEM_WAYLAND)
+     ecm_generate_headers(KWindowSystem_HEADERS
+         HEADER_NAMES
