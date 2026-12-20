@@ -48,7 +48,8 @@ _BLNK_DLOPEN_REQUIRE_PTHREAD_PLATFORMS=					\
 	NetBSD-2.99.[0-9]-* NetBSD-2.99.10-*				\
 	NetBSD-[3-9]*-*							\
 	NetBSD-[1-9][0-9]*-*						\
-	OpenBSD-*-*
+	OpenBSD-*-*							\
+	Minix-*-*
 
 .if !defined(_BLNK_DLOPEN_REQUIRE_PTHREADS)
 _BLNK_DLOPEN_REQUIRE_PTHREADS?=	no

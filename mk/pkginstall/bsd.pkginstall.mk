@@ -1053,7 +1053,7 @@ _CROSS_MINIX_PERL5=	${PREFIX}/bin/perl
 FILES_SUBST+=		AWK=/usr/bin/awk
 FILES_SUBST+=		BASENAME=/usr/bin/basename
 FILES_SUBST+=		CAT=/bin/cat
-FILES_SUBST+=		CHGRP=/bin/chgrp
+FILES_SUBST+=		CHGRP=/usr/bin/chgrp
 FILES_SUBST+=		CHMOD=/bin/chmod
 FILES_SUBST+=		CHOWN=/sbin/chown
 FILES_SUBST+=		CMP=/usr/bin/cmp
@@ -1079,8 +1079,8 @@ FILES_SUBST+=		MV=/bin/mv
 FILES_SUBST+=		OCAML_FINDLIB_DIRS=${OCAML_FINDLIB_DIRS:Q}
 FILES_SUBST+=		OCAML_SITELIBDIR=${OCAML_SITELIBDIR:Q}
 FILES_SUBST+=		PERL5=${_CROSS_MINIX_PERL5:Q}
-FILES_SUBST+=		PKG_ADMIN=/usr/sbin/pkg_admin
-FILES_SUBST+=		PKG_INFO=/usr/sbin/pkg_info
+FILES_SUBST+=		PKG_ADMIN=${PREFIX}/sbin/pkg_admin
+FILES_SUBST+=		PKG_INFO=${PREFIX}/sbin/pkg_info
 FILES_SUBST+=		PW=
 FILES_SUBST+=		PWD_CMD=/bin/pwd
 FILES_SUBST+=		RM=/bin/rm

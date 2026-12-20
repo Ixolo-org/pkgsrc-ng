@@ -63,6 +63,9 @@ BUILDLINK_LDFLAGS.pthread=	# empty
 # XXX
 BUILDLINK_OPSYS_SUPPORT_PTHREAD=	\
 	DragonFly FreeBSD Linux NetBSD OpenBSD SunOS
+.    if ${OPSYS} == "Minix" && (${MACHINE_ARCH} == "x86_64" || ${MACHINE_ARCH} == "amd64")
+BUILDLINK_OPSYS_SUPPORT_PTHREAD+=	Minix
+.    endif
 .    if !empty(BUILDLINK_OPSYS_SUPPORT_PTHREAD:M${OPSYS})
 BUILDLINK_CFLAGS.pthread+=	-pthread
 BUILDLINK_LDFLAGS.pthread+=	-pthread

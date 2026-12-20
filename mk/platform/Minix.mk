@@ -7,14 +7,14 @@ X11_TYPE?=	modular
 IMAKE_MAKE?=	${MAKE}	# program which gets invoked by imake
 IMAKEOPTS+=	-DBuildHtmlManPages=NO
 PKGLOCALEDIR?=	share
-PS?=		/usr/bin/ps
+PS?=		/bin/ps
 SU?=		/usr/bin/su
 TYPE?=		type			# Shell builtin
 
 CPP_PRECOMP_FLAGS?=	# unset
 DEF_UMASK?=		022
 DEFAULT_SERIAL_DEVICE?=	/dev/null
-EXPORT_SYMBOLS_LDFLAGS?=	# Don't add symbols to the dynamic symbol table
+EXPORT_SYMBOLS_LDFLAGS?=	-Wl,-E
 GROUPADD?=		/usr/sbin/groupadd
 NOLOGIN?=		/usr/bin/false
 PKG_TOOLS_BIN?=		${LOCALBASE}/sbin
@@ -45,3 +45,7 @@ _STRIPFLAG_CC?=		${_INSTALL_UNSTRIPPED:D:U-s}	# cc(1) option to strip
 _STRIPFLAG_INSTALL?=	${_INSTALL_UNSTRIPPED:D:U-s}	# install(1) option to strip
 
 _OPSYS_CAN_CHECK_SHLIBS=	yes
+
+.if exists(${_CROSS_DESTDIR:U}/usr/include/spawn.h)
+OPSYS_HAS_POSIX_SPAWN=	# defined
+.endif

@@ -11,7 +11,7 @@ TOOLS_PLATFORM.byacc?=		/usr/bin/yacc
 TOOLS_PLATFORM.bzcat?=		/usr/bin/bzcat
 TOOLS_PLATFORM.bzip2?=		/usr/bin/bzip2
 TOOLS_PLATFORM.cat?=		/bin/cat
-TOOLS_PLATFORM.chgrp?=		/bin/chgrp
+TOOLS_PLATFORM.chgrp?=		/usr/bin/chgrp
 TOOLS_PLATFORM.chmod?=		/bin/chmod
 TOOLS_PLATFORM.chown?=		/sbin/chown
 TOOLS_PLATFORM.cmp?=		/usr/bin/cmp
@@ -70,7 +70,13 @@ TOOLS_PLATFORM.pwd?=		/bin/pwd
 .if ${TOOLS_USE_CROSS_COMPILE:tl} != yes
 TOOLS_PLATFORM.readelf?=	/usr/bin/readelf
 .else
+.  if exists(${TOOLDIR}/bin/${MACHINE_GNU_PLATFORM}-readelf)
 TOOLS_PLATFORM.readelf?=	${TOOLDIR}/bin/${MACHINE_GNU_PLATFORM}-readelf
+.  elif exists(/usr/bin/readelf)
+TOOLS_PLATFORM.readelf?=	/usr/bin/readelf
+.  elif exists(/usr/bin/llvm-readelf)
+TOOLS_PLATFORM.readelf?=	/usr/bin/llvm-readelf
+.  endif
 .endif
 TOOLS_PLATFORM.readlink?=	/usr/bin/readlink
 TOOLS_PLATFORM.rm?=		/bin/rm
@@ -104,7 +110,7 @@ TOOLS_PLATFORM.xzcat?=		/usr/bin/xzcat
 TOOLS_PLATFORM.yacc?=		/usr/bin/yacc
 
 .if ${TOOLS_USE_CROSS_COMPILE:tl} == yes
-.  for _t_ in ar as ld nm objcopy objdump ranlib readelf strip
+.  for _t_ in ar ld nm objcopy ranlib readelf strip
 TOOLS_PATH.${MACHINE_GNU_PLATFORM}-${_t_}?=	\
 	${TOOLDIR}/bin/${MACHINE_GNU_PLATFORM}-${_t_}
 TOOLS_CREATE+=	${MACHINE_GNU_PLATFORM}-${_t_}
@@ -114,6 +120,9 @@ TOOLS_PATH.ar?=		${TOOLDIR}/bin/${MACHINE_GNU_PLATFORM}-ar
 TOOLS_CREATE+=			ar
 TOOLS_PATH.ranlib?=		${TOOLDIR}/bin/${MACHINE_GNU_PLATFORM}-ranlib
 TOOLS_CREATE+=			ranlib
+TOOLS_SCRIPT.ranlib?=	\
+	_ranlib_n=$$#; _ranlib_i=0; while [ "$$_ranlib_i" -lt "$$_ranlib_n" ]; do _ranlib_a=$$1; shift; [ "$$_ranlib_a" = "-t" ] || set -- "$$@" "$$_ranlib_a"; _ranlib_i=$$((_ranlib_i + 1)); done; exec ${TOOLS_PATH.ranlib:Q} "$$@"
+TOOLS_SCRIPT.${MACHINE_GNU_PLATFORM}-ranlib?=	${TOOLS_SCRIPT.ranlib}
 
 NATIVE_CC?=	/usr/bin/cc
 .if !empty(PKGSRC_COMPILER:Mclang)
@@ -130,6 +139,10 @@ CXX?=		${TOOLDIR}/bin/${MACHINE_GNU_PLATFORM}-g++
 .endif
 
 NATIVE_LD?=	/usr/bin/ld
+.if exists(${TOOLDIR}/bin/${MACHINE_GNU_PLATFORM}-ld.lld)
+LD?=		${TOOLDIR}/bin/${MACHINE_GNU_PLATFORM}-ld.lld
+.else
 LD?=		${TOOLDIR}/bin/${MACHINE_GNU_PLATFORM}-ld
+.endif
 
 .endif

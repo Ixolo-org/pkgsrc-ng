@@ -80,8 +80,12 @@ ${_BUILD_INFO_FILE}: ${_PLIST_NOKEYWORDS}
 		if ${TEST} -n "$$bins" -o -n "$$libs"; then		\
 			if ${TEST} ${USE_CROSS_COMPILE:Uno:tl:Q} = "yes"; then \
 				cross_readelf=${TOOLS_PATH.readelf:U${TOOLS_PLATFORM.readelf:U${TOOLDIR}/bin/${MACHINE_GNU_PLATFORM}-readelf}:Q}; \
+				if ! ${TEST} -x "$$cross_readelf"; then \
+					${ERROR_MSG} "Missing cross readelf ($$cross_readelf) for REQUIRES computation"; \
+					exit 1; \
+				fi; \
 				requires=`for f in $$bins $$libs; do \
-					$$cross_readelf -Wd "$$f" 2>/dev/null || ${TRUE}; \
+					LC_ALL=C $$cross_readelf -Wd "$$f" 2>/dev/null || ${TRUE}; \
 					${ECHO} "===NEXTFILE==="; \
 				done | ${AWK} -v destdir=${DESTDIR:Q} -v cross_destdir=${_CROSS_DESTDIR:Q} -v prefix=${PREFIX:Q} -v sysrpath=${_OPSYS_SYSTEM_RPATH:U/usr/lib:Q} ' \
 					BEGIN { dflt = prefix "/lib:" sysrpath } \
