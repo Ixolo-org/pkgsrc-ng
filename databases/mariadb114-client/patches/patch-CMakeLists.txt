@@ -2,9 +2,23 @@ $NetBSD: patch-CMakeLists.txt,v 1.5 2026/06/09 16:32:02 nia Exp $
 
 Allow building a server-only configuration.
 
---- CMakeLists.txt.orig	2026-05-23 19:42:59.000000000 +0000
+Pass CPPFLAGS to ADD_DEFINITIONS as separate words, not one string.
+
+--- CMakeLists.txt.orig
 +++ CMakeLists.txt
-@@ -483,8 +483,6 @@ UNSET (MYSQLD_STATIC_PLUGIN_LIBS CACHE)
+@@ -132,7 +132,10 @@
+ # Following autotools tradition, add preprocessor definitions
+ # specified in environment variable CPPFLAGS
+ IF(DEFINED ENV{CPPFLAGS})
+-  ADD_DEFINITIONS($ENV{CPPFLAGS})
++  # One string, split into its words: else a leading -D takes in all the
++  # flags after it as its value.
++  SEPARATE_ARGUMENTS(_PKG_CPPFLAGS UNIX_COMMAND "$ENV{CPPFLAGS}")
++  ADD_DEFINITIONS(${_PKG_CPPFLAGS})
+ ENDIF()
+ 
+ # NUMA
+@@ -483,8 +486,6 @@
  
  UNSET (MYSQLD_STATIC_PLUGIN_LIBS CACHE)
  
@@ -13,7 +27,7 @@ Allow building a server-only configuration.
  INCLUDE(cpack_tgz)
  INCLUDE(cpack_rpm)
  INCLUDE(cpack_deb)
-@@ -495,19 +493,16 @@ CONFIGURE_PLUGINS()
+@@ -495,19 +496,16 @@
  # Add storage engines and plugins.
  CONFIGURE_PLUGINS()
  
@@ -33,7 +47,7 @@ Allow building a server-only configuration.
    ADD_SUBDIRECTORY(sql)
    OPTION (WITH_EMBEDDED_SERVER "Compile MariaDB with embedded server" OFF)
    IF(WITH_EMBEDDED_SERVER)
-@@ -526,10 +521,12 @@ IF(NOT WITHOUT_SERVER)
+@@ -526,10 +524,12 @@
      ADD_SUBDIRECTORY(win/upgrade_wizard)
      ADD_SUBDIRECTORY(win/packaging)
    ENDIF()
@@ -49,7 +63,7 @@ Allow building a server-only configuration.
  ENDIF()
  
  IF (NOT WITHOUT_ABI_CHECK)
-@@ -538,13 +535,14 @@ ADD_SUBDIRECTORY(scripts)
+@@ -538,13 +538,14 @@
  INCLUDE(cmake/tags.cmake)
  INCLUDE(for_clients)
  ADD_SUBDIRECTORY(scripts)
@@ -66,7 +80,7 @@ Allow building a server-only configuration.
    ENDIF()
    # minimal target to build only binaries for export
    ADD_CUSTOM_TARGET(import_executables DEPENDS ${EXPORTED})
-@@ -614,7 +612,7 @@ ENDIF()
+@@ -614,7 +615,7 @@
    INSTALL(SCRIPT ${PROJECT_BINARY_DIR}/sign.cmake)
  ENDIF()
  
@@ -75,11 +89,10 @@ Allow building a server-only configuration.
  
  OPTION(FEATURE_SUMMARY "Print feature summary at the end of configure step" ON)
  IF (FEATURE_SUMMARY)
-@@ -625,42 +623,4 @@ You have linked MariaDB with ${NON_DISTRIBUTABLE_WARNI
- IF(NON_DISTRIBUTABLE_WARNING)
+@@ -626,41 +627,3 @@
    MESSAGE(WARNING "
  You have linked MariaDB with ${NON_DISTRIBUTABLE_WARNING} libraries!  You may not distribute the resulting binary. If you do, you will put yourself into a legal problem with the Free Software Foundation.")
--ENDIF()
+ ENDIF()
 -
 -IF(NOT WITHOUT_SERVER)
 -  # Define target for minimal mtr-testable build
@@ -117,4 +130,4 @@ Allow building a server-only configuration.
 -    COMMAND perl ./mysql-test-run.pl main.1st
 -    WORKING_DIRECTORY ${CMAKE_BINARY_DIR}/mysql-test)
 -  ADD_DEPENDENCIES(smoketest minbuild)
- ENDIF()
+-ENDIF()

@@ -49,6 +49,15 @@ USE_TOOLS+=		autoconf bison gzip m4 msgfmt perl
 MIT_KRB5_STATEDIR?=	${VARBASE}
 FILES_SUBST+=		MIT_KRB5_STATEDIR=${MIT_KRB5_STATEDIR}
 
+# patch-config_shlib.conf makes RPATH_FLAG the literal ${COMPILER_RPATH_FLAG};
+# put pkgsrc's flag into krb5-config, or "krb5-config --libs" hands it on
+# unexpanded to whatever links against Kerberos.
+SUBST_CLASSES+=		rpath
+SUBST_STAGE.rpath=	post-configure
+SUBST_MESSAGE.rpath=	Setting the run-time path flag in krb5-config.
+SUBST_FILES.rpath=	build-tools/krb5-config
+SUBST_SED.rpath=	-e 's|\$${COMPILER_RPATH_FLAG}|${COMPILER_RPATH_FLAG}|g'
+
 BUILD_DEFS+=		VARBASE
 
 # This argument was added with no explanation back in 2005, and is now
@@ -69,6 +78,12 @@ CONFIGURE_ARGS+=	--enable-pkgsrc-libtool
 CONFIGURE_ARGS+=	--without-system-verto
 CONFIGURE_ENV+=		BUILDLINK_PREFIX_OPENSSL=${BUILDLINK_PREFIX.openssl}
 CONFIGURE_ENV+=		DEFKTNAME=FILE:${PKG_SYSCONFDIR}/krb5.keytab
+.if ${USE_CROSS_COMPILE:U:tl} == "yes" && ${OPSYS} == "Minix"
+# configure cannot run its test programs when cross-compiling; these are
+# the answers for MINIX (clang, NetBSD libc).
+CONFIGURE_ENV+=		krb5_cv_attr_constructor_destructor=yes,yes
+CONFIGURE_ENV+=		ac_cv_printf_positional=yes
+.endif
 MAKE_ENV+=		ROOT_USER=${ROOT_USER}
 MAKE_ENV+=		YFLAGS="-Wnone"
 LIBS.SunOS=		-lrt

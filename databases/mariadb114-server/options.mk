@@ -12,7 +12,8 @@ PKG_SUGGESTED_OPTIONS=	ssl
 # auth_pam is not built on Solaris < 11.2 due to lack of getgrouplist
 # but will work on illumos
 # now it's broken on illumos too
-.if ${OPSYS} != "SunOS"
+# MINIX has no PAM.
+.if ${OPSYS} != "SunOS" && ${OPSYS} != "Minix"
 PKG_SUGGESTED_OPTIONS+=	auth-pam
 .endif
 
