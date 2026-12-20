@@ -35,8 +35,9 @@ BINPKG_SITES?= \
 	http://cdn.NetBSD.org/pub/pkgsrc/packages/NetBSD/$${arch}/$${rel} \
 	http://ftp6.NetBSD.org/pub/pkgsrc/packages/NetBSD/$${arch}/$${rel}
 .elif ${OPSYS} == "Minix"
-BINPKG_SITES?= \
-	https://ixolo-org.github.io/pkgsrc-ng/packages/$$(${UNAME} -r)/$${arch}
+# Ixolo publishes its packages as GitHub Releases, which have no directory
+# listing for pkg_add to search; pkgin uses them (see minix/mk.conf.minix).
+BINPKG_SITES?=
 .elif ${OPSYS} == "DragonFly"
 BINPKG_SITES?= \
 	http://mirror-master.dragonflybsd.org/packages/$${arch}/DragonFly-$${rel}/stable

@@ -51,12 +51,24 @@ MACHINE_GNU_PLATFORM=		${MACHINE_GNU_ARCH}-elf32-minix
 #######################################################################
 # Download URLs for sources and packages
 
-# Ixolo binary packages (GitHub Pages; override in local.mk.conf or environment)
-PKGIN_REPOSITORY_URL?= \
-	https://ixolo-org.github.io/pkgsrc-ng/packages/${OS_VERSION}/${MACHINE_ARCH}/All
+# Ixolo binary packages.
+#
+# IXOLO_ABI names the binary interface the packages are built for.  It goes
+# up (ixolo-0.2, ...) whenever Ixolo changes its ABI incompatibly, and every
+# package is rebuilt; the base system carries the same name as IXOLO_PKG_ABI
+# in /etc/os-release.  uname -r (3.4.0) can't serve: it is the MINIX
+# interface version and does not change when Ixolo's ABI does.
+IXOLO_ABI?=	ixolo-0.1
 
-BINPKG_SITES?= \
-	https://ixolo-org.github.io/pkgsrc-ng/packages/${OS_VERSION}/${MACHINE_ARCH}
+# Each ABI version is one GitHub Release with a fixed tag, so this URL never
+# changes; a rebuild replaces the files in it.  pkgin needs only a URL prefix
+# under which it finds pkg_summary.bz2 and the package files.
+PKGIN_REPOSITORY_URL?= \
+	https://github.com/Ixolo-org/pkgsrc-ng/releases/download/packages-${IXOLO_ABI}-${MACHINE_ARCH}
+
+# "make bin-install" needs a directory listing (it looks for <site>/All/),
+# and a GitHub Release has none.  Use pkgin instead.
+BINPKG_SITES?=
 
 MASTER_SITE_GNU?=	https://ftpmirror.gnu.org/gnu/
 
@@ -71,10 +83,10 @@ MASTER_SITE_BACKUP?= \
 .if ${USE_CROSS_COMPILE:U:tl} != "yes"
 # Native builds: /var may be small on MINIX/Ixolo
 VARBASE?=	/usr/pkg/var
-PKG_DBDIR?=	/usr/pkg/var/db/pkg
+PKG_DBDIR?=	/usr/pkg/pkgdb
 PKG_TOOLS_BIN?=	/usr/pkg/sbin
 WRKOBJDIR?=	${PKGSRCDIR}/work
-PACKAGES?=	${PKGSRCDIR}/packages/${OS_VERSION}/${MACHINE_ARCH}
+PACKAGES?=	${PKGSRCDIR}/packages/${IXOLO_ABI}/${MACHINE_ARCH}
 .endif
 
 #######################################################################
@@ -100,7 +112,7 @@ CROSS_VARBASE?=			/usr/pkg/var
 CROSS_SYSCONFBASE?=		/usr/pkg/etc
 TOOLDIR?=			${.PARSEDIR}/../../obj.amd64/tooldir.Linux-x86_64
 CROSS_DESTDIR?=			${.PARSEDIR}/../../obj.amd64/destdir.amd64
-PACKAGES?=			${PKGSRCDIR}/packages/${CROSS_OS_VERSION}/${CROSS_MACHINE_ARCH}
+PACKAGES?=			${PKGSRCDIR}/packages/${IXOLO_ABI}/${CROSS_MACHINE_ARCH}
 WRKDIR_BASENAME?=		work.${MACHINE_ARCH}
 PKGTOOLS_ENV+=			PKG_CROSS_DESTDIR=${CROSS_DESTDIR:Q}
 .endif

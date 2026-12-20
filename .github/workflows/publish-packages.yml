@@ -1,108 +1,110 @@
-name: Publish Binary Packages (GitHub Pages)
+name: Publish Binary Packages (GitHub Release)
+
+# Publishes a set of binary packages to the release that pkgin reads,
+# packages-<abi>-<arch> (see minix/PUBLISHING.md).
+#
+# The packages are built elsewhere (minix/pbulk-ng.sh) and uploaded to a
+# staging release first; this workflow signs them, writes pkg_summary and
+# replaces the changed files in the published release.  It runs in the
+# "packages" environment: give that environment a required reviewer and the
+# signing key, so publishing needs a person's approval and the key is not
+# available to any other workflow.
 
 on:
-  release:
-    types: [published]
   workflow_dispatch:
     inputs:
-      release_tag:
-        description: "GitHub Release tag containing *.tgz and pkg_summary* assets (empty = latest packages-* release)"
-        required: false
-        default: ""
-      os_version:
-        description: "Target OS_VERSION path segment"
-        required: false
-        default: "3.4.0"
+      from_tag:
+        description: "Staging release holding the .tgz files"
+        required: true
+      abi:
+        description: "Ixolo ABI version"
+        required: true
+        default: "ixolo-0.1"
       arch:
-        description: "Target MACHINE_ARCH path segment"
-        required: false
+        description: "MACHINE_ARCH"
+        required: true
         default: "x86_64"
+      prune:
+        description: "Delete packages that are not in the staging release"
+        type: boolean
+        default: false
+      dry_run:
+        description: "Show what would change, publish nothing"
+        type: boolean
+        default: true
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 concurrency:
-  group: pages
+  group: publish-packages-${{ github.event.inputs.abi }}-${{ github.event.inputs.arch }}
   cancel-in-progress: false
 
 jobs:
   publish:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    environment: packages
     steps:
-      - name: Resolve target release tag
-        id: rel
-        env:
-          GH_TOKEN: ${{ github.token }}
-          INPUT_TAG: ${{ github.event.inputs.release_tag }}
-          EVENT_TAG: ${{ github.event.release.tag_name }}
-        run: |
-          if [ -n "${EVENT_TAG}" ]; then
-            case "${EVENT_TAG}" in
-              packages-*) echo "tag=${EVENT_TAG}" >> "$GITHUB_OUTPUT" ;;
-              *) echo "Release tag ${EVENT_TAG} does not match packages-*; skipping."; echo "skip=true" >> "$GITHUB_OUTPUT" ;;
-            esac
-            exit 0
-          fi
-          if [ -n "${INPUT_TAG}" ]; then
-            echo "tag=${INPUT_TAG}" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          tag=$(gh release list --repo "${GITHUB_REPOSITORY}" --limit 20 --json tagName \
-            --jq '[.[] | select(.tagName | startswith("packages-"))][0].tagName // empty')
-          if [ -z "${tag}" ]; then
-            echo "No packages-* release found; create a release with *.tgz and pkg_summary.bz2 assets first." >&2
-            exit 1
-          fi
-          echo "tag=${tag}" >> "$GITHUB_OUTPUT"
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - name: Stage GitHub Pages repository tree
-        if: steps.rel.outputs.skip != 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: ${{ steps.rel.outputs.tag }}
-          OS_VERSION: ${{ github.event.inputs.os_version || '3.4.0' }}
-          ARCH: ${{ github.event.inputs.arch || 'x86_64' }}
-        run: |
-          all_dir="_site/packages/${OS_VERSION}/${ARCH}/All"
-          mkdir -p "${all_dir}"
-          gh release download "${TAG}" --repo "${GITHUB_REPOSITORY}" --dir "${all_dir}"
-
-          if [ ! -f "${all_dir}/pkg_summary.bz2" ] && [ -f "${all_dir}/pkg_summary" ]; then
-            bzip2 -kf "${all_dir}/pkg_summary"
-            gzip -9 -kf "${all_dir}/pkg_summary"
-          fi
-
-          {
-            echo "<!doctype html><meta charset=utf-8><title>Ixolo pkgsrc packages (${OS_VERSION}/${ARCH})</title>"
-            echo "<h1>Ixolo binary packages (${OS_VERSION}/${ARCH})</h1>"
-            echo "<p>Release: <code>${TAG}</code></p>"
-            echo "<p>Add to <code>/usr/pkg/etc/pkgin/repositories.conf</code>:</p>"
-            echo "<pre>https://ixolo-org.github.io/pkgsrc-ng/packages/${OS_VERSION}/${ARCH}/All</pre>"
-            echo "<ul>"
-            for f in "${all_dir}"/*; do
-              [ -f "$f" ] || continue
-              name=$(basename "$f")
-              echo "<li><a href=\"packages/${OS_VERSION}/${ARCH}/All/${name}\">${name}</a></li>"
-            done
-            echo "</ul>"
-          } > _site/index.html
-
-      - name: Setup Pages
-        if: steps.rel.outputs.skip != 'true'
-        uses: actions/configure-pages@v5
-
-      - name: Upload Pages artifact
-        if: steps.rel.outputs.skip != 'true'
-        uses: actions/upload-pages-artifact@v3
+      - name: Cache pkg_install
+        id: cache
+        uses: actions/cache@v4
         with:
-          path: _site
+          path: ${{ runner.temp }}/pkg
+          key: pkg-install-${{ hashFiles('pkgtools/pkg_install/files/lib/version.h') }}
 
-      - name: Deploy to GitHub Pages
-        if: steps.rel.outputs.skip != 'true'
-        id: deployment
-        uses: actions/deploy-pages@v4
+      # pkg_info writes pkg_summary and pkg_admin signs; both come from a
+      # pkgsrc bootstrap on the runner (about three minutes, then cached).
+      - name: Bootstrap pkg_install
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          ./bootstrap/bootstrap --unprivileged \
+            --prefix "${RUNNER_TEMP}/pkg" --workdir "${RUNNER_TEMP}/pkg-work"
+
+      - name: Download the staging release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FROM_TAG: ${{ github.event.inputs.from_tag }}
+        run: |
+          mkdir -p "${RUNNER_TEMP}/All"
+          gh release download "${FROM_TAG}" --repo "${GITHUB_REPOSITORY}" \
+            --pattern '*.tgz' --dir "${RUNNER_TEMP}/All"
+          ls "${RUNNER_TEMP}/All" | wc -l
+
+      - name: Import the signing key
+        id: key
+        env:
+          PKG_SIGNING_KEY: ${{ secrets.PKG_SIGNING_KEY }}
+        run: |
+          if [ -z "${PKG_SIGNING_KEY}" ]; then
+            echo "No PKG_SIGNING_KEY in the packages environment: publishing unsigned packages."
+            exit 0
+          fi
+          export GNUPGHOME="${RUNNER_TEMP}/gnupg"
+          mkdir -m 700 "${GNUPGHOME}"
+          printf '%s\n' "${PKG_SIGNING_KEY}" | gpg --batch --import
+          # The secret holds only the signing subkey; sign with it explicitly.
+          sub=$(gpg --batch --list-secret-keys --with-colons |
+            awk -F: '$1 == "ssb" && $2 != "e" && $2 != "r" && $12 ~ /s/ { s = 1; next } s && $1 == "fpr" { print $10; exit }')
+          [ -n "${sub}" ] || { echo "no signing subkey in PKG_SIGNING_KEY" >&2; exit 1; }
+          echo "GNUPGHOME=${GNUPGHOME}" >> "$GITHUB_ENV"
+          echo "sign_as=${sub}!" >> "$GITHUB_OUTPUT"
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SIGN_AS: ${{ steps.key.outputs.sign_as }}
+          ABI: ${{ github.event.inputs.abi }}
+          ARCH: ${{ github.event.inputs.arch }}
+          PRUNE: ${{ github.event.inputs.prune }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: |
+          set -- --abi "${ABI}" --arch "${ARCH}" --repo "${GITHUB_REPOSITORY}" \
+            --pkg-info "${RUNNER_TEMP}/pkg/sbin/pkg_info" \
+            --pkg-admin "${RUNNER_TEMP}/pkg/sbin/pkg_admin"
+          [ -n "${SIGN_AS}" ] && set -- "$@" --sign "${SIGN_AS}"
+          [ "${PRUNE}" = true ] && set -- "$@" --prune
+          [ "${DRY_RUN}" = true ] && set -- "$@" --dry-run
+          sh minix/publish-release.sh "$@" "${RUNNER_TEMP}/All"

@@ -9,15 +9,15 @@ Per Ixolo's OS naming contract (`docs/NAMING.md` in the OS repository):
 | Identifier | Value on Ixolo `amd64` | Notes |
 |---|---|---|
 | `uname -s` (`OS_NAME`) | `Minix` | Native `OPSYS=Minix` (`mk/platform/Minix.mk`, `mk/tools/tools.Minix.mk`) |
-| `uname -r` (`OS_VERSION`) | `3.4.0` | ABI / package tree version |
+| `uname -r` (`OS_VERSION`) | `3.4.0` | MINIX interface version; does not change with Ixolo's ABI |
+| `IXOLO_ABI` (`IXOLO_PKG_ABI` in `/etc/os-release`) | `ixolo-0.1` | Package ABI version: repository path and release tag |
 | `uname -m` (`MACHINE`) | `amd64` | Hardware class (`build.sh -m amd64`) |
 | `uname -p` (`MACHINE_ARCH`) | `x86_64` | Package & `pkgin` `$arch` path component |
 | Target GNU triple | `x86_64-elf64-minix` | Toolchain prefix (`x86_64-elf64-minix-clang`) |
 | Compiler / Linker | Clang/LLVM + LLD | Base `/usr/bin/clang` (`HAVE_LLVM=yes`); no GCC/GNU binutils |
 
 > **Package path convention (`x86_64` vs `amd64`):**
-> `pkgsrc-ng`, `pkgin` (`$arch`), and Ixolo's `setup.sh` standardize on `MACHINE_ARCH` (`x86_64`), producing repositories at `packages/3.4.0/x86_64/All/`.
-> Note that in the sibling OS repository, `releasetools/image.functions` (`bundle_packages`) and `pkgin_cd.sh` currently reference `$ARCH` / `uname -m` (`amd64`); keep those aligned or pass `ARCH=x86_64` / symlink when bundling ISOs.
+> `pkgsrc-ng`, `pkgin` (`$arch`), and Ixolo's `setup.sh` standardize on `MACHINE_ARCH` (`x86_64`), producing repositories at `packages/ixolo-0.1/x86_64/All/`; Ixolo's `setup` and `pkgin_cd` look for the CD's packages there.
 
 ## Branch & Tag Layout
 
@@ -43,7 +43,7 @@ sed -e '/.*BSD_PKG_MK/d' minix/mk.conf.minix > minix/mk.conf.minix.frag
 
 ./bootstrap/bootstrap \
   --varbase=/usr/pkg/var \
-  --pkgdbdir=/usr/pkg/var/db/pkg \
+  --pkgdbdir=/usr/pkg/pkgdb \
   --mk-fragment=minix/mk.conf.minix.frag
 
 sh minix/minibootstrap.sh
@@ -69,15 +69,16 @@ sh minix/pbulk-ng.sh --mode cross --tier minimal
 MINIXSRCDIR=/usr/src sh minix/pbulk-ng.sh --mode native --tier minimal
 
 # Regenerate pkg_summary.{bz2,gz}
-sh minix/pbulk-ng.sh --mode index --packages packages/3.4.0/x86_64
+sh minix/pbulk-ng.sh --mode index --packages packages/ixolo-0.1/x86_64
 ```
 
-### 3. Binary Packages & GitHub Pages Distribution
+### 3. Binary Packages (GitHub Releases)
 
-- **Default `pkgin` / `BINPKG_SITES` URL:**
-  `https://ixolo-org.github.io/pkgsrc-ng/packages/$osrelease/$arch/All`
-- **Local overrides:** Create `minix/local.mk.conf` (gitignored) and set `PKGIN_REPOSITORY_URL`, `BINPKG_SITES`, or `MASTER_SITE_BACKUP` as needed.
-- **Publishing to GitHub Pages:** Upload `packages/3.4.0/x86_64/All/*.tgz`, `pkg_summary`, `pkg_summary.bz2`, and `pkg_summary.gz` to a GitHub Release tagged `packages-3.4.0-x86_64-<date>`; `.github/workflows/publish-packages.yml` deploys them to GitHub Pages.
+- **`pkgin` repository URL:** one GitHub Release per Ixolo ABI version,
+  `https://github.com/Ixolo-org/pkgsrc-ng/releases/download/packages-ixolo-0.1-x86_64`
+  (`IXOLO_ABI` in `minix/mk.conf.minix`). The URL stays the same; rebuilds replace its files.
+- **Local overrides:** Create `minix/local.mk.conf` (gitignored) and set `PKGIN_REPOSITORY_URL` or `MASTER_SITE_BACKUP` as needed.
+- **Publishing:** `minix/publish-release.sh`, locally or through `.github/workflows/publish-packages.yml`; see [`minix/PUBLISHING.md`](minix/PUBLISHING.md), which also covers signing.
 
 ## Validation
 

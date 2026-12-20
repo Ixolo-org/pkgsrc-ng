@@ -311,7 +311,7 @@ def main():
             os.path.dirname(os.path.abspath(__file__)),
             "..",
             "packages",
-            "3.4.0",
+            "ixolo-0.1",
             "x86_64",
             "All",
         ),
@@ -324,7 +324,7 @@ def main():
     )
     ap.add_argument(
         "--repo-url",
-        default="https://ixolo-org.github.io/pkgsrc-ng/packages/3.4.0/x86_64/All",
+        default="https://github.com/Ixolo-org/pkgsrc-ng/releases/download/packages-ixolo-0.1-x86_64",
         help="Remote pkgin repository URL for --test-remote-pkgin",
     )
     ap.add_argument("--qemu", default="qemu-system-x86_64")
