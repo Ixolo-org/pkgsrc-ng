@@ -220,15 +220,22 @@ def stage_guest_storage(ser, ram4_kb):
     if rc != 0:
         print("qemu-validate: failed mounting writable /usr/pkg:\n%s" % out, file=sys.stderr)
         return False
+
+    rc, out = ser.run(
+        "(cd /etc && tar cf /mnt/etc.tar .) && "
+        "mount -t tmpfs none /etc && "
+        "(cd /etc && tar xf /mnt/etc.tar)",
+        60,
+    )
+    if rc != 0:
+        print("qemu-validate: failed mounting writable /etc:\n%s" % out, file=sys.stderr)
+        return False
     return True
 
 
 def run_remote_pkgin_test(ser, ordered, repo_url):
     """Bootstrap pkgin from /mnt/pkgs and install digest from remote HTTPS repo."""
     rc, out = ser.run(
-        "(cd /etc && tar cf /mnt/etc.tar .) && "
-        "mount -t tmpfs none /etc && "
-        "(cd /etc && tar xf /mnt/etc.tar) && "
         "echo 'nameserver 10.0.2.3' > /etc/resolv.conf && "
         "ifconfig em0 inet 10.0.2.15 netmask 255.255.255.0 up && "
         "route add default 10.0.2.2",
@@ -322,6 +329,7 @@ def main():
     )
     ap.add_argument("--qemu", default="qemu-system-x86_64")
     ap.add_argument("--mem", type=int, default=3072, help="Guest RAM in MB")
+    ap.add_argument("--smp", type=int, default=1, help="Guest vCPU count")
     ap.add_argument("--boot-timeout", type=int, default=180)
     args = ap.parse_args()
 
@@ -353,7 +361,7 @@ def main():
             cmd += ["-cpu", "max"]
             print("qemu-validate: KVM unavailable, using TCG (-cpu max)", flush=True)
         cmd += [
-            "-smp", "1",
+            "-smp", str(args.smp),
             "-m", str(args.mem),
             "-cdrom", os.path.abspath(args.iso),
             "-boot", "d",
@@ -416,31 +424,47 @@ def main():
         smoke_checks = [
             ("digest", "/usr/pkg/bin/digest", "echo ixolo | /usr/pkg/bin/digest sha256"),
             ("bmake", "/usr/pkg/bin/bmake", "/usr/pkg/bin/bmake -V MACHINE_ARCH -f /dev/null"),
-            ("gmake", "/usr/pkg/bin/gmake", "/usr/pkg/bin/gmake --version | head -n 1"),
+            ("gmake", "/usr/pkg/bin/gmake", "v=$(/usr/pkg/bin/gmake --version) && printf '%s\\n' \"$v\" | head -n 1"),
             ("bash", "/usr/pkg/bin/bash", "/usr/pkg/bin/bash -c 'echo BASH_OK:$BASH_VERSION'"),
+            ("bash-jc", "/usr/pkg/bin/bash", "/usr/pkg/bin/bash -c 'set -m; set -o | grep -q \"monitor.*on\" && echo JC_OK'"),
             ("pkg_info", "/usr/pkg/sbin/pkg_info", "/usr/pkg/sbin/pkg_info -V"),
             ("pkgin", "/usr/pkg/bin/pkgin", "/usr/pkg/bin/pkgin -v"),
-            ("curl", "/usr/pkg/bin/curl", "/usr/pkg/bin/curl --version | head -n 2"),
-            ("vim", "/usr/pkg/bin/vim", "/usr/pkg/bin/vim --version | head -n 2"),
+            ("curl", "/usr/pkg/bin/curl", "v=$(/usr/pkg/bin/curl --version) && printf '%s\\n' \"$v\" | head -n 2"),
+            ("vim", "/usr/pkg/bin/vim", "v=$(/usr/pkg/bin/vim --version) && printf '%s\\n' \"$v\" | head -n 2"),
             ("ssh", "/usr/pkg/bin/ssh", "/usr/pkg/bin/ssh -V 2>&1"),
             ("git", "/usr/pkg/bin/git", "/usr/pkg/bin/git --version"),
             ("pkgconf", "/usr/pkg/bin/pkgconf", "/usr/pkg/bin/pkgconf --version"),
-            ("m4", "/usr/pkg/bin/gm4", "/usr/pkg/bin/gm4 --version | head -n 1"),
-            ("libtool", "/usr/pkg/bin/libtool", "/usr/pkg/bin/libtool --version | head -n 1"),
-            ("bison", "/usr/pkg/bin/bison", "/usr/pkg/bin/bison --version | head -n 1"),
-            ("msgfmt", "/usr/pkg/bin/msgfmt", "/usr/pkg/bin/msgfmt --version | head -n 1"),
+            ("m4", "/usr/pkg/bin/gm4", "v=$(/usr/pkg/bin/gm4 --version) && printf '%s\\n' \"$v\" | head -n 1"),
+            ("libtool", "/usr/pkg/bin/libtool", "v=$(/usr/pkg/bin/libtool --version) && printf '%s\\n' \"$v\" | head -n 1"),
+            ("bison", "/usr/pkg/bin/bison", "v=$(/usr/pkg/bin/bison --version) && printf '%s\\n' \"$v\" | head -n 1"),
+            ("msgfmt", "/usr/pkg/bin/msgfmt", "v=$(/usr/pkg/bin/msgfmt --version) && printf '%s\\n' \"$v\" | head -n 1"),
             (
                 "python3.13",
                 "/usr/pkg/bin/python3.13",
                 "/usr/pkg/bin/python3.13 -c \"import sys, ssl, hashlib, sqlite3, ctypes, curses; print('PY_OK:' + sys.version.split()[0])\"",
             ),
+            (
+                "ctypes-closure",
+                "/usr/pkg/bin/python3.13",
+                "/usr/pkg/bin/python3.13 -c \"import ctypes as c; f=c.CFUNCTYPE(c.c_int,c.c_int)(lambda x: x+41); assert f(1)==42; print('CTYPES_CLOSURE_OK')\"",
+            ),
+            (
+                "sqlite3-wal",
+                "/usr/pkg/bin/sqlite3",
+                "db=/tmp/qt_wal.db; rm -f \"$db\" \"$db-wal\" \"$db-shm\"; /usr/pkg/bin/sqlite3 \"$db\" 'PRAGMA journal_mode=WAL; CREATE TABLE t(x INT); INSERT INTO t VALUES(42); SELECT x FROM t;' && rm -f \"$db\" \"$db-wal\" \"$db-shm\"",
+            ),
+            (
+                "uv-exepath",
+                "/usr/pkg/bin/python3.13",
+                "[ -e /usr/pkg/lib/libuv.so ] || { echo MISSING_BIN; exit 0; }; /usr/pkg/bin/python3.13 -c \"import ctypes as c; u=c.CDLL('/usr/pkg/lib/libuv.so'); b=c.create_string_buffer(512); s=c.c_size_t(512); rc=u.uv_exepath(b,c.byref(s)); p=b.value.decode(); assert rc==0 and 'python3.13' in p, (rc,p); print('UV_EXEPATH_OK:' + p)\"",
+            ),
             ("ninja", "/usr/pkg/bin/ninja", "/usr/pkg/bin/ninja --version"),
             ("meson", "/usr/pkg/bin/meson", "/usr/pkg/bin/meson --version"),
-            ("cmake", "/usr/pkg/bin/cmake", "/usr/pkg/bin/cmake --version | head -n 1"),
+            ("cmake", "/usr/pkg/bin/cmake", "v=$(/usr/pkg/bin/cmake --version) && printf '%s\\n' \"$v\" | head -n 1"),
             (
                 "tier3a-pc",
                 "/usr/pkg/bin/pkg-config",
-                "/usr/pkg/bin/pkg-config --modversion pixman-1 freetype2 glib-2.0 dbus-1 | tr '\\n' ' '",
+                "v=$(/usr/pkg/bin/pkg-config --modversion pixman-1 freetype2 glib-2.0 dbus-1) && printf '%s\\n' \"$v\" | tr '\\n' ' '",
             ),
             ("gio", "/usr/pkg/bin/gio", "/usr/pkg/bin/gio version"),
             (
@@ -469,7 +493,7 @@ def main():
             )
             if "MISSING_BIN" in out:
                 print("qemu-validate: smoke %-12s -> SKIP (not installed)" % label, flush=True)
-            elif rc == 0:
+            elif rc == 0 and "Shared object" not in out and "wrong number of segments" not in out:
                 print("qemu-validate: smoke %-12s -> PASS | %s" % (label, out.replace("\n", " / ")), flush=True)
             else:
                 print("qemu-validate: smoke %-12s -> FAIL(rc=%d) | %s" % (label, rc, out), flush=True)
