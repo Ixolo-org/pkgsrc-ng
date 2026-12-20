@@ -87,7 +87,7 @@ jobs:
           printf '%s\n' "${PKG_SIGNING_KEY}" | gpg --batch --import
           # The secret holds only the signing subkey; sign with it explicitly.
           sub=$(gpg --batch --list-secret-keys --with-colons |
-            awk -F: '$1 == "ssb" && $12 ~ /s/ { s = 1; next } s && $1 == "fpr" { print $10; exit }')
+            awk -F: '$1 == "ssb" && $2 != "e" && $2 != "r" && $12 ~ /s/ { s = 1; next } s && $1 == "fpr" { print $10; exit }')
           [ -n "${sub}" ] || { echo "no signing subkey in PKG_SIGNING_KEY" >&2; exit 1; }
           echo "GNUPGHOME=${GNUPGHOME}" >> "$GITHUB_ENV"
           echo "sign_as=${sub}!" >> "$GITHUB_OUTPUT"

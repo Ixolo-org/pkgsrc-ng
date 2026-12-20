@@ -85,13 +85,23 @@ sha256() {
 
 [ -d "${SRC}" ] || die "${SRC}: not a directory"
 ls "${SRC}"/*.tgz >/dev/null 2>&1 || die "${SRC}: no .tgz files"
+# GitHub Releases rewrites '+' to '.' in asset filenames, which breaks
+# pkg_summary references when pkgin downloads packages.
+for f in "${SRC}"/*.tgz; do
+	case "${f##*/}" in
+	*+*) die "${f##*/}: GitHub Releases rewrites '+' to '.' in asset names" ;;
+	esac
+done
 [ -x "${PKG_INFO}" ] || die "pkg_info not found (use --pkg-info)"
 command -v gh >/dev/null 2>&1 || die "gh not found"
 
 STAGE=$(mktemp -d)
 trap 'rm -rf "${STAGE}"' EXIT INT TERM
+mkdir -p "${STAGE}/home"
 
 # 1. Sign, or stage the packages as they are.
+# Note: --sign writes a fresh OpenPGP signature timestamp on every run, so
+# re-signing unsigned inputs yields new SHA-256 digests and re-uploads them.
 if [ -n "${SIGN_AS}" ]; then
 	[ -x "${PKG_ADMIN}" ] || die "pkg_admin not found (use --pkg-admin)"
 	printf 'GPG=%s\nGPG_SIGN_AS=%s\n' "$(command -v "${GPG}")" "${SIGN_AS}" \
@@ -127,9 +137,12 @@ fi
 )
 
 # 3. Compare with what the release holds.
-if gh release view "${TAG}" --repo "${REPO}" >/dev/null 2>&1; then
-	gh api --paginate "repos/${REPO}/releases/tags/${TAG}" \
-		--jq '.assets[] | "\(.name) \(.digest // "")"' > "${STAGE}/remote"
+# Fetch the release id first and paginate /assets so releases with >100 assets
+# are not silently truncated at the single-resource endpoint limit.
+rel_id=$(gh api "repos/${REPO}/releases/tags/${TAG}" --jq '.id' 2>/dev/null || true)
+if [ -n "${rel_id}" ]; then
+	gh api --paginate "repos/${REPO}/releases/${rel_id}/assets?per_page=100" \
+		--jq '.[] | "\(.name) \(.digest // "")"' > "${STAGE}/remote"
 else
 	echo "Creating release ${TAG}."
 	if [ "${DRY_RUN}" = no ]; then
@@ -146,31 +159,38 @@ The files here are replaced when the packages are rebuilt; the URL stays."
 	: > "${STAGE}/remote"
 fi
 
-upload=""
+: > "${STAGE}/upload"
 for f in "${STAGE}"/All/*.tgz; do
 	name=${f##*/}
 	remote=$(awk -v n="${name}" '$1 == n { print $2 }' "${STAGE}/remote")
-	[ "${remote}" = "sha256:$(sha256 "$f")" ] || upload="${upload} $f"
+	[ "${remote}" = "sha256:$(sha256 "$f")" ] || printf '%s\n' "${name}" >> "${STAGE}/upload"
 done
 
-stale=""
-while read -r name _; do
-	[ -e "${STAGE}/All/${name}" ] || stale="${stale} ${name}"
+: > "${STAGE}/stale"
+while IFS=' ' read -r name _; do
+	[ -e "${STAGE}/All/${name}" ] || printf '%s\n' "${name}" >> "${STAGE}/stale"
 done < "${STAGE}/remote"
 
-set -- ${upload}
-echo "${TAG}: $# of $(ls "${STAGE}"/All/*.tgz | wc -l | tr -d ' ') packages to upload."
+upload_count=$(wc -l < "${STAGE}/upload" | tr -d ' ')
+total_count=$(ls "${STAGE}"/All/*.tgz | wc -l | tr -d ' ')
+echo "${TAG}: ${upload_count} of ${total_count} packages to upload."
 if [ "${DRY_RUN}" = yes ]; then
-	for f in ${upload}; do echo "  upload ${f##*/}"; done
-	for name in ${stale}; do
+	while IFS= read -r name; do
+		echo "  upload ${name}"
+	done < "${STAGE}/upload"
+	while IFS= read -r name; do
 		case "${name}" in pkg_summary.*) continue ;; esac
 		echo "  stale ${name}"
-	done
+	done < "${STAGE}/stale"
 	exit 0
 fi
 
 # 4. Packages first, then the index.
-if [ $# -gt 0 ]; then
+if [ "${upload_count}" -gt 0 ]; then
+	set --
+	while IFS= read -r name; do
+		set -- "$@" "${STAGE}/All/${name}"
+	done < "${STAGE}/upload"
 	gh release upload "${TAG}" --repo "${REPO}" --clobber "$@"
 fi
 gh release upload "${TAG}" --repo "${REPO}" --clobber \
@@ -178,13 +198,13 @@ gh release upload "${TAG}" --repo "${REPO}" --clobber \
 	"${STAGE}/All/pkg_summary.gz"
 
 # 5. Old versions go after the new index no longer names them.
-for name in ${stale}; do
+while IFS= read -r name; do
 	case "${name}" in pkg_summary.*) continue ;; esac
 	if [ "${PRUNE}" = yes ]; then
 		gh release delete-asset "${TAG}" "${name}" --repo "${REPO}" --yes
 	else
 		echo "Not in this set (use --prune to delete): ${name}"
 	fi
-done
+done < "${STAGE}/stale"
 
 echo "Published: ${URL}"

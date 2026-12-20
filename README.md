@@ -43,7 +43,7 @@ sed -e '/.*BSD_PKG_MK/d' minix/mk.conf.minix > minix/mk.conf.minix.frag
 
 ./bootstrap/bootstrap \
   --varbase=/usr/pkg/var \
-  --pkgdbdir=/usr/pkg/var/db/pkg \
+  --pkgdbdir=/usr/pkg/pkgdb \
   --mk-fragment=minix/mk.conf.minix.frag
 
 sh minix/minibootstrap.sh

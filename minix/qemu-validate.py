@@ -304,7 +304,7 @@ def main():
             os.path.dirname(os.path.abspath(__file__)),
             "..",
             "packages",
-            "3.4.0",
+            "ixolo-0.1",
             "x86_64",
             "All",
         ),

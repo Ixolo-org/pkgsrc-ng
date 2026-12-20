@@ -13,7 +13,11 @@ pkgin's repository URL is that release's download prefix:
 
 pkgin needs only a URL under which it finds `pkg_summary.{xz,bz2,gz}` and the
 package files. A release has no limit on its total size or downloads; each
-file must be under 2 GiB, and a release holds up to 1,000 files.
+file must be under 2 GiB, and a release holds up to 1,000 files. Note that
+GitHub Releases rewrites `+` in asset filenames to `.`, so
+`publish-release.sh` rejects `.tgz` filenames containing `+` (relevant for
+Phase 3 GTK/C++ packages such as `gtk3+`) rather than publishing broken
+`pkg_summary` entries.
 
 The URL never changes: a rebuild replaces the files in the release. The ABI
 version (`IXOLO_ABI` in `mk.conf.minix`, `DISTRO_PKG_ABI` in the base
@@ -45,8 +49,10 @@ Build the packages (`minix/pbulk-ng.sh`), then either:
 `publish-release.sh` signs every package, writes `pkg_summary` for the set,
 uploads only the files whose SHA-256 differs from the release's copy, and
 uploads `pkg_summary` last, so a client never reads an index that names a
-file not uploaded yet. `--prune` then deletes the files no longer in the
-set. `--dry-run` shows the changes and makes none.
+file not uploaded yet. Note that `--sign` writes fresh OpenPGP signature
+timestamps on every run, so re-signing unsigned inputs produces new SHA-256
+digests and re-uploads all packages. `--prune` then deletes the files no
+longer in the set. `--dry-run` shows the changes and makes none.
 
 ## Signing
 
