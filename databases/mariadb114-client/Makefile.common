@@ -40,7 +40,7 @@ pre-configure: mariadb-host-tools
 .PHONY: mariadb-host-tools
 mariadb-host-tools:
 	${RUN}${MKDIR} ${MARIADB_HOST_BUILD}
-	${RUN}cd ${MARIADB_HOST_BUILD} && env -i PATH=/usr/bin:/bin \
+	${RUN}cd ${MARIADB_HOST_BUILD} && env -i PATH=${TOOLBASE}/bin:/usr/bin:/bin \
 	    HOME=${MARIADB_HOST_BUILD} ${TOOLBASE}/bin/cmake ${WRKSRC} \
 	    -DCMAKE_C_COMPILER=${NATIVE_CC} -DCMAKE_CXX_COMPILER=${NATIVE_CXX} \
 	    -DCMAKE_BUILD_TYPE=Release -DWITH_UNIT_TESTS=OFF -DWITH_WSREP=OFF \
@@ -49,7 +49,7 @@ mariadb-host-tools:
 	    -DPLUGIN_SPIDER=NO -DPLUGIN_CONNECT=NO -DPLUGIN_COLUMNSTORE=NO \
 	    ${CMAKE_CONFIGURE_ARGS:M-DWITHOUT_SERVER=*} >host-cmake.log 2>&1 || \
 	    { ${TAIL} -40 host-cmake.log; exit 1; }
-	${RUN}cd ${MARIADB_HOST_BUILD} && env -i PATH=/usr/bin:/bin \
+	${RUN}cd ${MARIADB_HOST_BUILD} && env -i PATH=${TOOLBASE}/bin:/usr/bin:/bin \
 	    HOME=${MARIADB_HOST_BUILD} ${TOOLBASE}/bin/cmake --build . \
 	    --target import_executables comp_sql -j ${MAKE_JOBS:U4} \
 	    >host-build.log 2>&1 || { ${TAIL} -40 host-build.log; exit 1; }
@@ -145,8 +145,15 @@ CMAKE_CONFIGURE_ARGS+=		-DCMAKE_DISABLE_FIND_PACKAGE_Git=ON
 CFLAGS.SunOS+=		-fPIC -DHAVE_ALLOCA_H=1
 CFLAGS.NetBSD+=		-DIOAPI_NO_64
 
+.if ${USE_CROSS_COMPILE:U:tl} == "yes"
+REPLACE_INTERPRETER+=		target-perl
+REPLACE.target-perl.old=	.*perl[^[:space:]]*
+REPLACE.target-perl.new=	${MARIADB_TARGET_PERL}
+REPLACE_FILES.target-perl=	scripts/mytop.sh sql-bench/*.sh
+.else
 REPLACE_PERL+=		scripts/mytop.sh
 REPLACE_PERL+=		sql-bench/*.sh
+.endif
 
 SUBST_CLASSES+=		perl
 SUBST_STAGE.perl=	pre-configure
