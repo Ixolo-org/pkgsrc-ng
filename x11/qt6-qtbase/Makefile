@@ -214,6 +214,10 @@ LDFLAGS+=		-lexecinfo
 # same Qt natively first, and point the cross-build at it.
 TOOL_DEPENDS+=		${PKGNAME}:../../${PKGPATH}
 CONFIGURE_ARGS+=	-qt-host-path ${TOOLBASE}/qt6
+# The .pc files say prefix=/usr/pkg; CMake checks that imported targets'
+# include directories exist, so let pkg-config prefix them with the
+# cross root.  (pkgconf only rewrites -I and -L, not -Wl,-R.)
+CONFIGURE_ENV+=		PKG_CONFIG_SYSROOT_DIR=${CROSS_DESTDIR}
 .endif
 
 CMAKE_CONFIGURE_ARGS+=	-DQT_DISABLE_RPATH:BOOL=ON

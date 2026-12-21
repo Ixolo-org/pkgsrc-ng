@@ -76,7 +76,9 @@ MAKE_ENV+=		QTPREFIX=${QTPREFIX:Q}
 .if ${OPSYS} == "Darwin"
 CMAKE_INSTALL_NAME_DIR=	${QTPREFIX}/lib
 MAKE_ENV+=		DYLD_LIBRARY_PATH=${WRKSRC}/lib
-.else
+.elif ${USE_CROSS_COMPILE:Uno:tl} != "yes"
+# Not when cross-building: ${WRKSRC}/lib then holds target libraries, and
+# the host moc/rcc/uic from QT_HOST_PATH would load them instead of their own.
 MAKE_ENV+=		LD_LIBRARY_PATH=${WRKSRC}/lib
 .endif
 
