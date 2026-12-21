@@ -20,12 +20,19 @@ PKGCONFIG_OVERRIDE+=	lib/pkgconfig/Qt6WaylandCompositor.pc
 
 .include "../../mk/bsd.fast.prefs.mk"
 
-PLIST_VARS+=	vulkan
-.if ${OPSYS} != "Darwin"
-PLIST.vulkan=	yes
-.endif
-
 .include "../../devel/wayland/buildlink3.mk"
 .include "../../lang/qt6-qtdeclarative/buildlink3.mk"
 .include "../../x11/qt6-qtbase/buildlink3.mk"
+
+# The compositor's GPU buffer integrations (EGL, DRM, texture sharing,
+# Vulkan) are built only when qt6-qtbase has OpenGL (as on Darwin, which
+# has no Vulkan).
+PLIST_VARS+=	opengl vulkan
+.if ${PKG_BUILD_OPTIONS.qt6-qtbase:Mopengl} || ${OPSYS} == "Darwin"
+PLIST.opengl=	yes
+.  if ${OPSYS} != "Darwin"
+PLIST.vulkan=	yes
+.  endif
+.endif
+
 .include "../../mk/bsd.pkg.mk"
