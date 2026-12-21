@@ -23,7 +23,18 @@ PKG_SUGGESTED_OPTIONS+=	libproxy
 
 .include "../../mk/bsd.options.mk"
 
-PLIST_VARS+=		cups dbus gtk3 opengl xcb
+PLIST_VARS+=		cross cups dbus gtk3 kms native opengl xcb
+
+# KMS support needs libdrm, which Minix (Ixolo) does not have.
+.if ${OPSYS} != "Minix"
+PLIST.kms=		yes
+.endif
+.if ${USE_CROSS_COMPILE:Uno:tl} == "yes"
+PLIST.cross=		yes
+.else
+# The Android deployment tools are only built for the build machine.
+PLIST.native=		yes
+.endif
 
 .if !empty(PKG_OPTIONS:Mlibproxy)
 .  include "../../www/libproxy/buildlink3.mk"

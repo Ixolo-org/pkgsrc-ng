@@ -97,6 +97,26 @@ do-configure:
 #do-build:
 #	cd ${WRKSRC}/${QTCONFDIR} && ${SETENV} ${MAKE_ENV} ninja ${BUILD_TARGET}
 
+.if ${USE_CROSS_COMPILE:Uno:tl} == "yes"
+# A cross-build leaves the build machine's paths in the installed qmake and
+# CMake files (-L${CROSS_DESTDIR}/usr/pkg/lib, the host cmake, the host Qt):
+# rewrite them for the target, and drop the host-qmake/host-qtpaths
+# wrappers, which only work on the build machine.
+.PHONY: qt6-cross-paths
+post-install: qt6-cross-paths
+qt6-cross-paths:
+	${RUN} cd ${DESTDIR}${QTPREFIX}/bin &&					\
+	${RM} -f host-qmake host-qmake6 host-qtpaths host-qtpaths6 target_qt.conf
+	${RUN} ${FIND} ${DESTDIR}${QTPREFIX} -type f				\
+	    \( -name '*.pri' -o -name '*.prl' -o -name '*.cmake'		\
+	    -o -name 'qt-cmake*' \) -print |					\
+	while read f; do							\
+		${GREP} -q -e ${CROSS_DESTDIR:Q} -e ${TOOLBASE:Q} "$$f" || continue; \
+		${SED} -e 's|${CROSS_DESTDIR}||g' -e 's|${TOOLBASE}|${LOCALBASE}|g' \
+		    "$$f" > "$$f.tmp" && ${CAT} "$$f.tmp" > "$$f" && ${RM} "$$f.tmp"; \
+	done
+.endif
+
 #do-install:
 #	cd ${WRKSRC}/${QTCONFDIR} && ${SETENV} ${INSTALL_ENV} ninja ${INSTALL_TARGET}
 

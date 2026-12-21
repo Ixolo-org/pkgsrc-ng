@@ -229,6 +229,9 @@ CMAKE_CONFIGURE_ARGS+=	-DCMAKE_FIND_ROOT_PATH_MODE_PACKAGE=ONLY
 # CMake's system prefixes name the build machine's LOCALBASE: add the
 # target's, which the find root then maps into the cross root.
 CMAKE_CONFIGURE_ARGS+=	-DCMAKE_PREFIX_PATH=${LOCALBASE}
+# Build moc, rcc, uic and the other tools for the target as well, so that
+# Qt programs can also be built on the target itself.
+CMAKE_CONFIGURE_ARGS+=	-DQT_FORCE_BUILD_TOOLS=ON
 .endif
 
 CMAKE_CONFIGURE_ARGS+=	-DQT_DISABLE_RPATH:BOOL=ON
