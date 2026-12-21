@@ -1,0 +1,21 @@
+$NetBSD$
+
+A qmake cross-built for the target runs on the target: use the target
+mkspec as its host spec too, not the build machine's (e.g. linux-g++).
+
+--- qmake/CMakeLists.txt.orig
++++ qmake/CMakeLists.txt
+@@ -40,6 +40,13 @@
+         set(hostdatadir ".")
+     endif()
+ 
++    # A qmake cross-built for the target (QT_FORCE_BUILD_TOOLS) runs on the
++    # target, where the host is the target: do not bake in the build
++    # machine's mkspec (e.g. linux-g++) as its host spec.
++    if(CMAKE_CROSSCOMPILING)
++        set(QT_QMAKE_HOST_MKSPEC "${QT_QMAKE_TARGET_MKSPEC}")
++    endif()
++
+     target_compile_definitions(QtLibraryInfo PUBLIC
+         PROEVALUATOR_FULL
+         QT_BUILD_QMAKE
