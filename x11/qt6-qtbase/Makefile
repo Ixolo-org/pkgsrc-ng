@@ -191,9 +191,40 @@ pre-configure:
 
 .include "options.mk"
 
+.if ${OPSYS} == "Minix"
+# Minix (Ixolo) is its own Qt platform (Q_OS_MINIX, see
+# patch-src_corelib_global_qsystemdetection.h): a BSD userland, but not
+# NetBSD, so that Qt does not assume NetBSD-only interfaces.  CMake has no
+# Platform/Minix.cmake of its own.
+post-extract: qt6-minix-platform
+.PHONY: qt6-minix-platform
+qt6-minix-platform:
+	${CP} -R ${FILESDIR}/minix/mkspecs/minix-clang ${WRKSRC}/mkspecs/
+	${CP} -R ${FILESDIR}/minix/cmake ${WRKSRC}/cmake/minix
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_MODULE_PATH=${WRKSRC}/cmake/minix
+CMAKE_CONFIGURE_ARGS+=	-DQT_QMAKE_TARGET_MKSPEC=minix-clang
+# No udev, evdev or libinput: input comes through the Wayland compositor.
+CMAKE_CONFIGURE_ARGS+=	-DFEATURE_libudev=OFF -DFEATURE_evdev=OFF
+CMAKE_CONFIGURE_ARGS+=	-DFEATURE_libinput=OFF
+# backtrace(3) is in libexecinfo.
+LDFLAGS+=		-lexecinfo
+.endif
+
+.if ${USE_CROSS_COMPILE:tl} == "yes"
+# moc, rcc, uic and the other tools run on the build machine: build the
+# same Qt natively first, and point the cross-build at it.
+TOOL_DEPENDS+=		${PKGNAME}:../../${PKGPATH}
+CONFIGURE_ARGS+=	-qt-host-path ${TOOLBASE}/qt6
+.endif
+
 CMAKE_CONFIGURE_ARGS+=	-DQT_DISABLE_RPATH:BOOL=ON
 
 .include "../../devel/cmake/configure-settings.mk"
+
+.if ${OPSYS} == "Minix"
+# Override configure-settings.mk's -DCMAKE_SYSTEM_NAME=NetBSD for Minix.
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_SYSTEM_NAME=Minix
+.endif
 
 CONFIGURE_ARGS+=	-- ${CMAKE_CONFIGURE_ARGS}
 .if ${OPSYS} != "Darwin"

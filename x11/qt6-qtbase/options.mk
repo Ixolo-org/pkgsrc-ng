@@ -8,11 +8,10 @@ PKG_SUGGESTED_OPTIONS+=	dbus
 
 .if ${OPSYS} != "Darwin"
 PKG_SUPPORTED_OPTIONS+=	cups opengl x11
-PKG_SUGGESTED_OPTIONS+=	cups
 # Minix (Ixolo) has neither X11 nor Mesa: Qt runs on Wayland and draws
-# into shared memory.
+# into shared memory.  It has no printing system either.
 .  if ${OPSYS} != "Minix"
-PKG_SUGGESTED_OPTIONS+=	opengl x11
+PKG_SUGGESTED_OPTIONS+=	cups opengl x11
 .  endif
 .endif
 
