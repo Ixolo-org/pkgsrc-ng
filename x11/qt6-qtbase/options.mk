@@ -23,7 +23,7 @@ PKG_SUGGESTED_OPTIONS+=	libproxy
 
 .include "../../mk/bsd.options.mk"
 
-PLIST_VARS+=		cups dbus gtk3
+PLIST_VARS+=		cups dbus gtk3 opengl xcb
 
 .if !empty(PKG_OPTIONS:Mlibproxy)
 .  include "../../www/libproxy/buildlink3.mk"
@@ -54,6 +54,7 @@ CONFIGURE_ARGS+=	-no-dbus
 # The xcb platform plugin (X11).  Without it Qt uses Wayland, or on macOS
 # Cocoa.
 .if !empty(PKG_OPTIONS:Mx11)
+PLIST.xcb=		yes
 BUILDLINK_API_DEPENDS.libxcb+=	libxcb>=1.11
 .include "../../x11/libxcb/buildlink3.mk"
 .include "../../x11/xcb-util/buildlink3.mk"
@@ -79,10 +80,13 @@ CMAKE_CONFIGURE_ARGS+=	-DFEATURE_xlib=OFF
 # OpenGL, EGL and Vulkan: GPU rendering.  Without them Qt draws in
 # software.  (vulkan-headers also brings in X11.)
 .if !empty(PKG_OPTIONS:Mopengl)
+PLIST.opengl=		yes
 .include "../../graphics/glu/buildlink3.mk"
 .include "../../graphics/vulkan-headers/buildlink3.mk"
 .elif ${OPSYS} != "Darwin"
 CONFIGURE_ARGS+=	-no-opengl -no-egl -no-vulkan
+.else
+PLIST.opengl=		yes
 .endif
 
 .if !empty(PKG_OPTIONS:Mgtk3)
