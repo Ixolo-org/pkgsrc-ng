@@ -14,8 +14,13 @@ CONFLICTS+=	qt6-qtwayland<6.10.0
 
 HAS_CONFIGURE=		yes
 CONFIGURE_ARGS+=	-prefix "${QTPREFIX}"
+.if ${USE_CROSS_COMPILE:Uno:tl} != "yes"
+# Not when cross-building: these would name the build machine's PREFIX, and
+# Qt records them in its CMake targets, where they break the cross-builds of
+# the other Qt modules (the target's are found through the cross root).
 CONFIGURE_ARGS+=	-I "${PREFIX}/include"
 CONFIGURE_ARGS+=	-L "${PREFIX}/lib"
+.endif
 CONFIGURE_ARGS+=	-cmake-use-default-generator
 CONFIGURE_ARGS+=	-opensource -confirm-license
 CONFIGURE_ARGS+=	-sysconfdir "${PKG_SYSCONFDIR}/xdg"
@@ -66,7 +71,7 @@ CONFIGURE_ARGS+=	-no-rpath	# avoid @rpath in dylibs
 QMAKE_CONF=		qmake.conf.mac
 .endif
 
-PLIST_VARS+=	egl egldevice wayland x11
+PLIST_VARS+=	edid egl egldevice wayland x11
 
 .include "../../mk/compiler.mk"
 
@@ -194,12 +199,16 @@ pre-configure:
 # Minix (Ixolo) is its own Qt platform (Q_OS_MINIX, see
 # patch-src_corelib_global_qsystemdetection.h): a BSD userland, but not
 # NetBSD, so that Qt does not assume NetBSD-only interfaces.  CMake has no
-# Platform/Minix.cmake of its own.
+# Platform/Minix.cmake of its own: Qt installs ours with its CMake files
+# (lib/cmake/Qt6/platforms), where the other Qt modules and programs built
+# with Qt on the target find it.
 post-extract: qt6-minix-platform
 .PHONY: qt6-minix-platform
 qt6-minix-platform:
 	${CP} -R ${FILESDIR}/minix/mkspecs/minix-clang ${WRKSRC}/mkspecs/
 	${CP} -R ${FILESDIR}/minix/cmake ${WRKSRC}/cmake/minix
+	${CP} ${FILESDIR}/minix/cmake/Platform/Minix.cmake			\
+	    ${WRKSRC}/cmake/platforms/Platform/
 CMAKE_CONFIGURE_ARGS+=	-DCMAKE_MODULE_PATH=${WRKSRC}/cmake/minix
 CMAKE_CONFIGURE_ARGS+=	-DQT_QMAKE_TARGET_MKSPEC=minix-clang
 # No udev, evdev or libinput: input comes through the Wayland compositor.
@@ -214,21 +223,6 @@ LDFLAGS+=		-lexecinfo
 # same Qt natively first, and point the cross-build at it.
 TOOL_DEPENDS+=		${PKGNAME}:../../${PKGPATH}
 CONFIGURE_ARGS+=	-qt-host-path ${TOOLBASE}/qt6
-# The .pc files say prefix=/usr/pkg; CMake checks that imported targets'
-# include directories exist, so let pkg-config prefix them with the
-# cross root.  (pkgconf only rewrites -I and -L, not -Wl,-R.)
-CONFIGURE_ENV+=		PKG_CONFIG_SYSROOT_DIR=${CROSS_DESTDIR}
-# Look for target libraries, headers and CMake packages only in the cross
-# root, never on the build machine (it found the host's libdrm, EGL, zlib
-# and libm otherwise); programs come from the build machine.
-CMAKE_CONFIGURE_ARGS+=	-DCMAKE_FIND_ROOT_PATH=${CROSS_DESTDIR}
-CMAKE_CONFIGURE_ARGS+=	-DCMAKE_FIND_ROOT_PATH_MODE_PROGRAM=NEVER
-CMAKE_CONFIGURE_ARGS+=	-DCMAKE_FIND_ROOT_PATH_MODE_LIBRARY=ONLY
-CMAKE_CONFIGURE_ARGS+=	-DCMAKE_FIND_ROOT_PATH_MODE_INCLUDE=ONLY
-CMAKE_CONFIGURE_ARGS+=	-DCMAKE_FIND_ROOT_PATH_MODE_PACKAGE=ONLY
-# CMake's system prefixes name the build machine's LOCALBASE: add the
-# target's, which the find root then maps into the cross root.
-CMAKE_CONFIGURE_ARGS+=	-DCMAKE_PREFIX_PATH=${LOCALBASE}
 # Build moc, rcc, uic and the other tools for the target as well, so that
 # Qt programs can also be built on the target itself.
 CMAKE_CONFIGURE_ARGS+=	-DQT_FORCE_BUILD_TOOLS=ON
@@ -300,6 +294,10 @@ PLIST.egldevice=	yes
 .      endif
 .    endif
 .  endif
+.endif
+# The EDID parser is built for the xcb and eglfs platform plugins.
+.if defined(PLIST.xcb) || defined(PLIST.egl)
+PLIST.edid=	yes
 .endif
 .include "../../mk/jpeg.buildlink3.mk"
 .include "../../mk/krb5.buildlink3.mk"

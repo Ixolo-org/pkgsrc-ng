@@ -85,13 +85,35 @@ MAKE_ENV+=		LD_LIBRARY_PATH=${WRKSRC}/lib
 # avoid creating a .qt directory in the users home directory
 SCRIPTS_ENV+=		HOME=${WRKDIR}
 
+.if ${USE_CROSS_COMPILE:Uno:tl} == "yes"
+# The .pc files say prefix=/usr/pkg; CMake checks that imported targets'
+# include directories exist, so let pkg-config prefix them with the
+# cross root.  (pkgconf only rewrites -I and -L, not -Wl,-R.)
+CONFIGURE_ENV+=		PKG_CONFIG_SYSROOT_DIR=${CROSS_DESTDIR}
+.endif
+
 .if "${PKGPATH}" != "x11/qt6-qtbase"
 CMAKE_INSTALL_PREFIX=	${QTPREFIX}
 .include "../../devel/cmake/configure-settings.mk"
+.  if ${USE_CROSS_COMPILE:Uno:tl} == "yes"
+# Configure with the target's Qt (its qt-configure-module and toolchain file
+# are relocatable), but run the build tools (moc, rcc, qmlcachegen, ...) from
+# the same module built natively first.
+TOOL_DEPENDS+=		${PKGNAME}:../../${PKGPATH}
+CMAKE_CONFIGURE_ARGS+=	-DQT_HOST_PATH=${TOOLBASE}/qt6
+CMAKE_CONFIGURE_ARGS+=	-DQT_HOST_PATH_CMAKE_DIR=${TOOLBASE}/qt6/lib/cmake
+_QT6_CONFIGURE_MODULE=	${CROSS_DESTDIR}${QTPREFIX}/bin/qt-configure-module
+.    if ${OPSYS} == "Minix"
+# As for qt6-qtbase: Qt's own Platform/Minix.cmake, not NetBSD's rules.
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_SYSTEM_NAME=Minix
+.    endif
+.  else
+_QT6_CONFIGURE_MODULE=	${QTPREFIX}/bin/qt-configure-module
+.  endif
 CONFIGURE_ARGS+=	-- ${CMAKE_CONFIGURE_ARGS}
 QTCONFDIR?=		.
 do-configure:
-	cd ${WRKSRC} && ${SETENV} ${CONFIGURE_ENV} ${QTPREFIX}/bin/qt-configure-module ${QTCONFDIR} ${CONFIGURE_ARGS}
+	cd ${WRKSRC} && ${SETENV} ${CONFIGURE_ENV} ${_QT6_CONFIGURE_MODULE} ${QTCONFDIR} ${CONFIGURE_ARGS}
 .endif
 
 #do-build:
@@ -105,8 +127,9 @@ do-configure:
 .PHONY: qt6-cross-paths
 post-install: qt6-cross-paths
 qt6-cross-paths:
-	${RUN} cd ${DESTDIR}${QTPREFIX}/bin &&					\
-	${RM} -f host-qmake host-qmake6 host-qtpaths host-qtpaths6 target_qt.conf
+	${RUN} cd ${DESTDIR}${QTPREFIX} &&					\
+	${RM} -f bin/host-qmake bin/host-qmake6 bin/host-qtpaths		\
+	    bin/host-qtpaths6 bin/target_qt.conf
 	${RUN} ${FIND} ${DESTDIR}${QTPREFIX} -type f				\
 	    \( -name '*.pri' -o -name '*.prl' -o -name '*.cmake'		\
 	    -o -name 'qt-cmake*' \) -print |					\

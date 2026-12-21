@@ -1,4 +1,5 @@
 @comment $NetBSD$
 qt6/include/QtDeviceDiscoverySupport/${PKGVERSION}/QtDeviceDiscoverySupport/private/qdevicediscovery_dummy_p.h
+qt6/lib/cmake/Qt6/platforms/Platform/Minix.cmake
 qt6/mkspecs/minix-clang/qmake.conf
 qt6/mkspecs/minix-clang/qplatformdefs.h

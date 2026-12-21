@@ -1234,8 +1234,8 @@ qt6/include/QtGui/${PKGVERSION}/QtGui/private/qdrawhelper_p.h
 qt6/include/QtGui/${PKGVERSION}/QtGui/private/qdrawhelper_x86_p.h
 qt6/include/QtGui/${PKGVERSION}/QtGui/private/qdrawingprimitive_lsx_p.h
 qt6/include/QtGui/${PKGVERSION}/QtGui/private/qdrawingprimitive_sse2_p.h
-${PLIST.xcb}${PLIST.x11}qt6/include/QtGui/${PKGVERSION}/QtGui/private/qedidparser_p.h
-${PLIST.xcb}${PLIST.x11}qt6/include/QtGui/${PKGVERSION}/QtGui/private/qedidvendortable_p.h
+${PLIST.edid}qt6/include/QtGui/${PKGVERSION}/QtGui/private/qedidparser_p.h
+${PLIST.edid}qt6/include/QtGui/${PKGVERSION}/QtGui/private/qedidvendortable_p.h
 ${PLIST.opengl}${PLIST.x11}qt6/include/QtGui/${PKGVERSION}/QtGui/private/qeglconvenience_p.h
 ${PLIST.opengl}${PLIST.x11}qt6/include/QtGui/${PKGVERSION}/QtGui/private/qeglpbuffer_p.h
 ${PLIST.opengl}${PLIST.x11}qt6/include/QtGui/${PKGVERSION}/QtGui/private/qeglplatformcontext_p.h
