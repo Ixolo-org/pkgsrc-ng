@@ -21,7 +21,6 @@ CONFIGURE_ARGS+=	-opensource -confirm-license
 CONFIGURE_ARGS+=	-sysconfdir "${PKG_SYSCONFDIR}/xdg"
 CONFIGURE_ARGS+=	-accessibility
 CONFIGURE_ARGS+=	-icu
-CONFIGURE_ARGS+=	-libproxy
 CONFIGURE_ARGS+=	-openssl-linked
 CONFIGURE_ARGS+=	-nomake examples
 CONFIGURE_ARGS+=	-nomake tests
@@ -270,7 +269,6 @@ PLIST.wayland=	yes
 .include "../../security/openssl/buildlink3.mk"
 .include "../../textproc/icu/buildlink3.mk"
 .include "../../textproc/md4c/buildlink3.mk"
-.include "../../www/libproxy/buildlink3.mk"
 .if ${OPSYS} != "Darwin"
 PLIST.x11=	yes
 .include "../../fonts/fontconfig/buildlink3.mk"

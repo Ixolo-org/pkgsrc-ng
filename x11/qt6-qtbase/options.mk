@@ -1,7 +1,7 @@
 # $NetBSD: options.mk,v 1.5 2023/09/30 08:05:48 adam Exp $
 
 PKG_OPTIONS_VAR=	PKG_OPTIONS.qt6-qtbase
-PKG_SUPPORTED_OPTIONS+=	dbus gtk3
+PKG_SUPPORTED_OPTIONS+=	dbus gtk3 libproxy
 PKG_SUGGESTED_OPTIONS+=	dbus
 
 .include "../../mk/bsd.fast.prefs.mk"
@@ -15,9 +15,22 @@ PKG_SUGGESTED_OPTIONS+=	cups opengl x11
 .  endif
 .endif
 
+# libproxy needs gobject-introspection, vala and gi-docgen (hence Rust).
+# Qt falls back to the environment's proxy settings without it.
+.if ${OPSYS} != "Minix"
+PKG_SUGGESTED_OPTIONS+=	libproxy
+.endif
+
 .include "../../mk/bsd.options.mk"
 
 PLIST_VARS+=		cups dbus gtk3
+
+.if !empty(PKG_OPTIONS:Mlibproxy)
+.  include "../../www/libproxy/buildlink3.mk"
+CONFIGURE_ARGS+=	-libproxy
+.else
+CONFIGURE_ARGS+=	-no-libproxy
+.endif
 
 .if !empty(PKG_OPTIONS:Mcups)
 .  include "../../print/libcups/buildlink3.mk"
