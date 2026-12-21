@@ -218,6 +218,17 @@ CONFIGURE_ARGS+=	-qt-host-path ${TOOLBASE}/qt6
 # include directories exist, so let pkg-config prefix them with the
 # cross root.  (pkgconf only rewrites -I and -L, not -Wl,-R.)
 CONFIGURE_ENV+=		PKG_CONFIG_SYSROOT_DIR=${CROSS_DESTDIR}
+# Look for target libraries, headers and CMake packages only in the cross
+# root, never on the build machine (it found the host's libdrm, EGL, zlib
+# and libm otherwise); programs come from the build machine.
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_FIND_ROOT_PATH=${CROSS_DESTDIR}
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_FIND_ROOT_PATH_MODE_PROGRAM=NEVER
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_FIND_ROOT_PATH_MODE_LIBRARY=ONLY
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_FIND_ROOT_PATH_MODE_INCLUDE=ONLY
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_FIND_ROOT_PATH_MODE_PACKAGE=ONLY
+# CMake's system prefixes name the build machine's LOCALBASE: add the
+# target's, which the find root then maps into the cross root.
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_PREFIX_PATH=${LOCALBASE}
 .endif
 
 CMAKE_CONFIGURE_ARGS+=	-DQT_DISABLE_RPATH:BOOL=ON

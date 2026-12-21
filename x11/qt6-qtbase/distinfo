@@ -4,6 +4,7 @@ BLAKE2s (qtbase-everywhere-src-6.11.2.tar.xz) = 692466ff9236f254a99026e17417bfad
 SHA512 (qtbase-everywhere-src-6.11.2.tar.xz) = 8dc4dbb4b3aac9e478361193ed8f8540dc70f1c22f25c91bdc5b6e6e574ea7f8c228800bc54e9a527baaa3334d106b4ecd882d05dc61ab7dcc4cdbe7b4fdb715
 Size (qtbase-everywhere-src-6.11.2.tar.xz) = 50582668 bytes
 SHA1 (patch-CMakeLists.txt) = 4b666cf18073873480f706f29edead4834346673
+SHA1 (patch-cmake_FindGSSAPI.cmake) = f98e15529ebb9956ef3910c441f0ae9f0e36e995
 SHA1 (patch-cmake_QtBaseGlobalTargets.cmake) = 1bb2791a7e281714d1ac7020ca0aca93a31e424a
 SHA1 (patch-cmake_QtFeature.cmake) = a8e83d33467205ce39fb6df70d6dd5fcd4172d89
 SHA1 (patch-cmake_QtSyncQtHelpers.cmake) = 3b937f88fde1697a18ed6e85ce65340540442c08
