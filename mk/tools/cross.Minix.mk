@@ -3,7 +3,16 @@
 # Cross-compiler toolchain for MINIX 3 / Ixolo.  Requires TOOLDIR to
 # match build.sh for an Ixolo/MINIX build.
 
-TOOLS_PLATFORM.install?=	${TOOLDIR}/bin/${MACHINE_GNU_PLATFORM}-install
+# The tool directory's install(1) strips ("install -s") with the strip it
+# was built to use, which need not exist any more (with an external
+# toolchain it names that toolchain's directory).  Run it through a wrapper
+# that hands it the tool directory's own strip in STRIP, which install(1)
+# prefers.  The name still ends in "install", which libtool relies on.
+TOOLS_CREATE+=			${MACHINE_GNU_PLATFORM}-install
+TOOLS_SCRIPT.${MACHINE_GNU_PLATFORM}-install?=	\
+	STRIP=${TOOLDIR:Q}/bin/${MACHINE_GNU_PLATFORM}-strip; export STRIP; \
+	exec ${TOOLDIR:Q}/bin/${MACHINE_GNU_PLATFORM}-install "$$@"
+TOOLS_PLATFORM.install?=	${TOOLS_DIR}/bin/${MACHINE_GNU_PLATFORM}-install
 .if exists(${TOOLDIR}/bin/${MACHINE_GNU_PLATFORM}-readelf)
 TOOLS_PLATFORM.readelf?=	${TOOLDIR}/bin/${MACHINE_GNU_PLATFORM}-readelf
 .elif exists(/usr/bin/readelf)

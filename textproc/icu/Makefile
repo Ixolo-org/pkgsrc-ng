@@ -113,7 +113,7 @@ PLIST_SUBST+=		MH_NAME=mh-linux-va
 PLIST_SUBST+=		MH_NAME=mh-linux
 .elif ${OPSYS} == "Cygwin"
 PLIST_SUBST+=		MH_NAME=mh-cygwin
-.elif ${OPSYS:M*BSD*} || ${OPSYS} == "DragonFly"
+.elif ${OPSYS:M*BSD*} || ${OPSYS} == "DragonFly" || ${OPSYS} == "Minix"
 PLIST_SUBST+=		MH_NAME=mh-bsd-gcc
 .elif ${OPSYS} == "AIX"
 .  if ${CC_VERSION:Mgcc*}

@@ -71,6 +71,19 @@ CMAKE_CONFIGURE_ARGS+=	-DCMAKE_SYSTEM_NAME=NetBSD
 CMAKE_CONFIGURE_ARGS+=	-DCMAKE_SYSTEM_NAME=${OPSYS}
 .  endif
 CMAKE_CONFIGURE_ARGS+=	-DCMAKE_SYSTEM_PROCESSOR=${MACHINE_ARCH}
+# Look for the target's libraries, headers and CMake packages only under
+# CROSS_DESTDIR, never on the build machine: otherwise CMake can quietly pick
+# up the build machine's own libraries (it found the host's zlib, libm, libdrm
+# and EGL for Qt).  Programs still come from the build machine.
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_FIND_ROOT_PATH:PATH=${CROSS_DESTDIR}
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_FIND_ROOT_PATH_MODE_PROGRAM=NEVER
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_FIND_ROOT_PATH_MODE_LIBRARY=ONLY
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_FIND_ROOT_PATH_MODE_INCLUDE=ONLY
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_FIND_ROOT_PATH_MODE_PACKAGE=ONLY
+# CMake's own search prefixes may not include the target's LOCALBASE (when
+# the package installs elsewhere, e.g. Qt into ${PREFIX}/qt6): add it.  The
+# find root above maps it into CROSS_DESTDIR.
+CMAKE_PREFIX_PATH+=	${LOCALBASE}
 .endif
 .if empty(CMAKE_PKGSRC_BUILD_FLAGS:M[nN][oO])
 CMAKE_CONFIGURE_ARGS+=    -DCMAKE_PKGSRC_BUILD_FLAGS:BOOL=TRUE

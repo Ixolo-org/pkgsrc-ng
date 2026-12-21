@@ -14,14 +14,18 @@ CONFLICTS+=	qt6-qtwayland<6.10.0
 
 HAS_CONFIGURE=		yes
 CONFIGURE_ARGS+=	-prefix "${QTPREFIX}"
+.if ${USE_CROSS_COMPILE:Uno:tl} != "yes"
+# Not when cross-building: these would name the build machine's PREFIX, and
+# Qt records them in its CMake targets, where they break the cross-builds of
+# the other Qt modules (the target's are found through the cross root).
 CONFIGURE_ARGS+=	-I "${PREFIX}/include"
 CONFIGURE_ARGS+=	-L "${PREFIX}/lib"
+.endif
 CONFIGURE_ARGS+=	-cmake-use-default-generator
 CONFIGURE_ARGS+=	-opensource -confirm-license
 CONFIGURE_ARGS+=	-sysconfdir "${PKG_SYSCONFDIR}/xdg"
 CONFIGURE_ARGS+=	-accessibility
 CONFIGURE_ARGS+=	-icu
-CONFIGURE_ARGS+=	-libproxy
 CONFIGURE_ARGS+=	-openssl-linked
 CONFIGURE_ARGS+=	-nomake examples
 CONFIGURE_ARGS+=	-nomake tests
@@ -67,7 +71,7 @@ CONFIGURE_ARGS+=	-no-rpath	# avoid @rpath in dylibs
 QMAKE_CONF=		qmake.conf.mac
 .endif
 
-PLIST_VARS+=	egl egldevice wayland x11
+PLIST_VARS+=	edid egl egldevice wayland x11
 
 .include "../../mk/compiler.mk"
 
@@ -191,9 +195,47 @@ pre-configure:
 
 .include "options.mk"
 
+.if ${OPSYS} == "Minix"
+# Minix (Ixolo) is its own Qt platform (Q_OS_MINIX, see
+# patch-src_corelib_global_qsystemdetection.h): a BSD userland, but not
+# NetBSD, so that Qt does not assume NetBSD-only interfaces.  CMake has no
+# Platform/Minix.cmake of its own: Qt installs ours with its CMake files
+# (lib/cmake/Qt6/platforms), where the other Qt modules and programs built
+# with Qt on the target find it.
+post-extract: qt6-minix-platform
+.PHONY: qt6-minix-platform
+qt6-minix-platform:
+	${CP} -R ${FILESDIR}/minix/mkspecs/minix-clang ${WRKSRC}/mkspecs/
+	${CP} -R ${FILESDIR}/minix/cmake ${WRKSRC}/cmake/minix
+	${CP} ${FILESDIR}/minix/cmake/Platform/Minix.cmake			\
+	    ${WRKSRC}/cmake/platforms/Platform/
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_MODULE_PATH=${WRKSRC}/cmake/minix
+CMAKE_CONFIGURE_ARGS+=	-DQT_QMAKE_TARGET_MKSPEC=minix-clang
+# No udev, evdev or libinput: input comes through the Wayland compositor.
+CMAKE_CONFIGURE_ARGS+=	-DFEATURE_libudev=OFF -DFEATURE_evdev=OFF
+CMAKE_CONFIGURE_ARGS+=	-DFEATURE_libinput=OFF
+# backtrace(3) is in libexecinfo.
+LDFLAGS+=		-lexecinfo
+.endif
+
+.if ${USE_CROSS_COMPILE:tl} == "yes"
+# moc, rcc, uic and the other tools run on the build machine: build the
+# same Qt natively first, and point the cross-build at it.
+TOOL_DEPENDS+=		${PKGNAME}:../../${PKGPATH}
+CONFIGURE_ARGS+=	-qt-host-path ${TOOLBASE}/qt6
+# Build moc, rcc, uic and the other tools for the target as well, so that
+# Qt programs can also be built on the target itself.
+CMAKE_CONFIGURE_ARGS+=	-DQT_FORCE_BUILD_TOOLS=ON
+.endif
+
 CMAKE_CONFIGURE_ARGS+=	-DQT_DISABLE_RPATH:BOOL=ON
 
 .include "../../devel/cmake/configure-settings.mk"
+
+.if ${OPSYS} == "Minix"
+# Override configure-settings.mk's -DCMAKE_SYSTEM_NAME=NetBSD for Minix.
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_SYSTEM_NAME=Minix
+.endif
 
 CONFIGURE_ARGS+=	-- ${CMAKE_CONFIGURE_ARGS}
 .if ${OPSYS} != "Darwin"
@@ -239,7 +281,6 @@ PLIST.wayland=	yes
 .include "../../security/openssl/buildlink3.mk"
 .include "../../textproc/icu/buildlink3.mk"
 .include "../../textproc/md4c/buildlink3.mk"
-.include "../../www/libproxy/buildlink3.mk"
 .if ${OPSYS} != "Darwin"
 PLIST.x11=	yes
 .include "../../fonts/fontconfig/buildlink3.mk"
@@ -253,6 +294,10 @@ PLIST.egldevice=	yes
 .      endif
 .    endif
 .  endif
+.endif
+# The EDID parser is built for the xcb and eglfs platform plugins.
+.if defined(PLIST.xcb) || defined(PLIST.egl)
+PLIST.edid=	yes
 .endif
 .include "../../mk/jpeg.buildlink3.mk"
 .include "../../mk/krb5.buildlink3.mk"

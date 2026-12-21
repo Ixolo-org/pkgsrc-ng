@@ -26,7 +26,6 @@ WRKSRC=		${WRKDIR}/libxkbcommon-xkbcommon-${PKGVERSION_NOREV}
 PYTHON_FOR_BUILD_ONLY=	tool
 
 PKGCONFIG_OVERRIDE+=		output/meson-private/xkbcommon.pc
-PKGCONFIG_OVERRIDE+=		output/meson-private/xkbcommon-x11.pc
 PKGCONFIG_OVERRIDE_STAGE=	post-configure
 
 .include "../../mk/bsd.prefs.mk"
@@ -41,9 +40,8 @@ BUILDLINK_TRANSFORM+=	rm:-Wl,--version-script=./xkbcommon.map
 BUILDLINK_TRANSFORM+=	rm:-Wl,--version-script=./xkbcommon-x11.map
 .endif
 
+.include "../../x11/libxkbcommon/options.mk"
 .include "../../devel/xorg-util-macros/buildlink3.mk"
-BUILDLINK_API_DEPENDS.libxcb+=	libxcb>=1.10
-.include "../../x11/libxcb/buildlink3.mk"
 .include "../../x11/xkeyboard-config/buildlink3.mk"
 .include "../../textproc/libxml2/buildlink3.mk"
 .include "../../devel/meson/build.mk"

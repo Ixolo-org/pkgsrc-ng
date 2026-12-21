@@ -76,24 +76,69 @@ MAKE_ENV+=		QTPREFIX=${QTPREFIX:Q}
 .if ${OPSYS} == "Darwin"
 CMAKE_INSTALL_NAME_DIR=	${QTPREFIX}/lib
 MAKE_ENV+=		DYLD_LIBRARY_PATH=${WRKSRC}/lib
-.else
+.elif ${USE_CROSS_COMPILE:Uno:tl} != "yes"
+# Not when cross-building: ${WRKSRC}/lib then holds target libraries, and
+# the host moc/rcc/uic from QT_HOST_PATH would load them instead of their own.
 MAKE_ENV+=		LD_LIBRARY_PATH=${WRKSRC}/lib
 .endif
 
 # avoid creating a .qt directory in the users home directory
 SCRIPTS_ENV+=		HOME=${WRKDIR}
 
+.if ${USE_CROSS_COMPILE:Uno:tl} == "yes"
+# The .pc files say prefix=/usr/pkg; CMake checks that imported targets'
+# include directories exist, so let pkg-config prefix them with the
+# cross root.  (pkgconf only rewrites -I and -L, not -Wl,-R.)
+CONFIGURE_ENV+=		PKG_CONFIG_SYSROOT_DIR=${CROSS_DESTDIR}
+.endif
+
 .if "${PKGPATH}" != "x11/qt6-qtbase"
 CMAKE_INSTALL_PREFIX=	${QTPREFIX}
 .include "../../devel/cmake/configure-settings.mk"
+.  if ${USE_CROSS_COMPILE:Uno:tl} == "yes"
+# Configure with the target's Qt (its qt-configure-module and toolchain file
+# are relocatable), but run the build tools (moc, rcc, qmlcachegen, ...) from
+# the same module built natively first.
+TOOL_DEPENDS+=		${PKGNAME}:../../${PKGPATH}
+CMAKE_CONFIGURE_ARGS+=	-DQT_HOST_PATH=${TOOLBASE}/qt6
+CMAKE_CONFIGURE_ARGS+=	-DQT_HOST_PATH_CMAKE_DIR=${TOOLBASE}/qt6/lib/cmake
+_QT6_CONFIGURE_MODULE=	${CROSS_DESTDIR}${QTPREFIX}/bin/qt-configure-module
+.    if ${OPSYS} == "Minix"
+# As for qt6-qtbase: Qt's own Platform/Minix.cmake, not NetBSD's rules.
+CMAKE_CONFIGURE_ARGS+=	-DCMAKE_SYSTEM_NAME=Minix
+.    endif
+.  else
+_QT6_CONFIGURE_MODULE=	${QTPREFIX}/bin/qt-configure-module
+.  endif
 CONFIGURE_ARGS+=	-- ${CMAKE_CONFIGURE_ARGS}
 QTCONFDIR?=		.
 do-configure:
-	cd ${WRKSRC} && ${SETENV} ${CONFIGURE_ENV} ${QTPREFIX}/bin/qt-configure-module ${QTCONFDIR} ${CONFIGURE_ARGS}
+	cd ${WRKSRC} && ${SETENV} ${CONFIGURE_ENV} ${_QT6_CONFIGURE_MODULE} ${QTCONFDIR} ${CONFIGURE_ARGS}
 .endif
 
 #do-build:
 #	cd ${WRKSRC}/${QTCONFDIR} && ${SETENV} ${MAKE_ENV} ninja ${BUILD_TARGET}
+
+.if ${USE_CROSS_COMPILE:Uno:tl} == "yes"
+# A cross-build leaves the build machine's paths in the installed qmake and
+# CMake files (-L${CROSS_DESTDIR}/usr/pkg/lib, the host cmake, the host Qt):
+# rewrite them for the target, and drop the host-qmake/host-qtpaths
+# wrappers, which only work on the build machine.
+.PHONY: qt6-cross-paths
+post-install: qt6-cross-paths
+qt6-cross-paths:
+	${RUN} cd ${DESTDIR}${QTPREFIX} &&					\
+	${RM} -f bin/host-qmake bin/host-qmake6 bin/host-qtpaths		\
+	    bin/host-qtpaths6 bin/target_qt.conf
+	${RUN} ${FIND} ${DESTDIR}${QTPREFIX} -type f				\
+	    \( -name '*.pri' -o -name '*.prl' -o -name '*.cmake'		\
+	    -o -name 'qt-cmake*' \) -print |					\
+	while read f; do							\
+		${GREP} -q -e ${CROSS_DESTDIR:Q} -e ${TOOLBASE:Q} "$$f" || continue; \
+		${SED} -e 's|${CROSS_DESTDIR}||g' -e 's|${TOOLBASE}|${LOCALBASE}|g' \
+		    "$$f" > "$$f.tmp" && ${CAT} "$$f.tmp" > "$$f" && ${RM} "$$f.tmp"; \
+	done
+.endif
 
 #do-install:
 #	cd ${WRKSRC}/${QTCONFDIR} && ${SETENV} ${INSTALL_ENV} ninja ${INSTALL_TARGET}

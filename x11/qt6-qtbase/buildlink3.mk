@@ -52,6 +52,10 @@ PLIST.qt6dbus=	yes
 .include "../../print/libcups/buildlink3.mk"
 .endif
 
+.if ${PKG_BUILD_OPTIONS.qt6-qtbase:Mlibproxy}
+.include "../../www/libproxy/buildlink3.mk"
+.endif
+
 .include "../../converters/libiconv/buildlink3.mk"
 .include "../../databases/sqlite3/buildlink3.mk"
 .include "../../devel/gettext-lib/buildlink3.mk"
@@ -63,7 +67,6 @@ PLIST.qt6dbus=	yes
 .include "../../graphics/png/buildlink3.mk"
 .include "../../security/openssl/buildlink3.mk"
 .include "../../textproc/icu/buildlink3.mk"
-.include "../../www/libproxy/buildlink3.mk"
 .include "../../mk/jpeg.buildlink3.mk"
 .include "../../mk/pthread.buildlink3.mk"
 .if ${OPSYS} != "Darwin"

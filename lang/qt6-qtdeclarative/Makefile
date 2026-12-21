@@ -37,7 +37,11 @@ PLIST_VARS+=	jit
 
 # jit-enabled platforms per src/qml/configure.cmake.
 # NetBSD-*-aarch64 could be added, but I/D cache flushing in ARM64Assembler.h is missing.
-.if	\
+.if ${OPSYS} == "Minix"
+# Qt's JIT has no Minix (Ixolo) port: its assembler and executable-memory
+# code know only the listed systems.  QML runs on the bytecode interpreter.
+CMAKE_CONFIGURE_ARGS+=	-DFEATURE_qml_jit=OFF
+.elif	\
 	  !empty(MACHINE_PLATFORM:M*-*-i386) ||			\
 	  !empty(MACHINE_PLATFORM:M*-*-x86_64) ||		\
 	  !empty(MACHINE_PLATFORM:MLinux-*-*arm*) ||		\
@@ -56,4 +60,20 @@ post-install:
 .include "../../lang/python/tool.mk"
 .include "../../lang/qt6-qtlanguageserver/buildlink3.mk"
 .include "../../x11/qt6-qtbase/buildlink3.mk"
+
+# A cross-build names the qmltime tool's type file after its _native
+# target (and its qmldir says so).
+PLIST_VARS+=	cross native
+.if ${USE_CROSS_COMPILE:Uno:tl} == "yes"
+PLIST.cross=	yes
+.else
+PLIST.native=	yes
+.endif
+
+# The OpenGL-only Qt Quick API, when qt6-qtbase has OpenGL (as on Darwin).
+PLIST_VARS+=	opengl
+.if ${PKG_BUILD_OPTIONS.qt6-qtbase:Mopengl} || ${OPSYS} == "Darwin"
+PLIST.opengl=	yes
+.endif
+
 .include "../../mk/bsd.pkg.mk"
