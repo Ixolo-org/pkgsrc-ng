@@ -2,7 +2,11 @@
 
 PKG_OPTIONS_VAR=	PKG_OPTIONS.dbus
 PKG_SUPPORTED_OPTIONS+=	x11
-PKG_SUGGESTED_OPTIONS=	x11
+PKG_SUGGESTED_OPTIONS=	# empty
+# Minix (Ixolo) has no X11: D-Bus there runs under Wayland sessions only.
+.if ${OPSYS} != "Minix"
+PKG_SUGGESTED_OPTIONS+=	x11
+.endif
 
 .if ${OPSYS} == "NetBSD"  ||	\
     ${OPSYS} == "FreeBSD" ||	\
