@@ -9,7 +9,8 @@ MAINTAINER=		pkgsrc-users@NetBSD.org
 HOMEPAGE=		https://www.freedesktop.org/wiki/Software/XKeyboardConfig
 COMMENT=		X Keyboard Configuration Database
 
-TOOL_DEPENDS+=		xkbcomp-[0-9]*:../../x11/xkbcomp
+# The meson build uses neither xkbcomp nor libX11 (it is data only), and
+# Ixolo has no X11: do not pull them in.
 # generated man page is rather useless
 #TOOL_DEPENDS+=		libxslt-[0-9]*:../../textproc/libxslt
 
@@ -49,8 +50,6 @@ OWN_DIRS+=		${XKBCOMPDIR}
 
 BUILDLINK_DEPMETHOD.gettext=	build	# for the configure only
 .include "../../devel/gettext-lib/buildlink3.mk"
-BUILDLINK_API_DEPENDS.libX11+=	libX11>=1.4.3
-.include "../../x11/libX11/buildlink3.mk"
 .include "../../x11/xorgproto/buildlink3.mk"
 .include "../../lang/python/tool.mk"
 .include "../../devel/meson/build.mk"
