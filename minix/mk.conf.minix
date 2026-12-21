@@ -152,6 +152,17 @@ TOOLS_PLATFORM.strip?=	/usr/pkg/bin/strip
 
 #######################################################################
 # Compilation Flags for target packages
+
+.if ${OPSYS} == "Minix" && ${USE_CROSS_COMPILE:U:tl} == "yes"
+# Keep the build machine's paths out of cross-built binaries: __FILE__ in
+# headers (libc++'s hardening assertions, for one) and debug info would
+# otherwise name the cross root and the work directory.  Sysroot headers
+# then read as /usr/include/..., as they are on the target.
+CFLAGS+=	-ffile-prefix-map=${CROSS_DESTDIR}=
+CXXFLAGS+=	-ffile-prefix-map=${CROSS_DESTDIR}=
+CFLAGS+=	-ffile-prefix-map=${WRKDIR}/=
+CXXFLAGS+=	-ffile-prefix-map=${WRKDIR}/=
+.endif
 .if ${OPSYS} == "Minix" && ${MACHINE_ARCH} == "i386"
 CFLAGS+=	-march=i586
 .endif
