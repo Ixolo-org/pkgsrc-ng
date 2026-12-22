@@ -20,8 +20,6 @@ NO_BUILD=	yes
 NO_CHECKSUM=	yes
 WRKSRC=		${WRKDIR}
 
-USE_TOOLS+=	cmp:run sed:run
-
 KEYRINGDIR=	${PREFIX}/share/ixolo-keyring
 # The file the base pkg_install reads (SYSCONFDIR of the base build) and
 # the keyring the base ships; the base PR owns both.
