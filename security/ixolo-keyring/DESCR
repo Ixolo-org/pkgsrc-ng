@@ -1,0 +1,18 @@
+The OpenPGP keyring that Ixolo's binary packages are signed against:
+the certify-only master key F87528FD886F933917216D85BE4CFBF70E863332
+and its signing subkey(s).
+
+The base system ships the first copy as /etc/pkg/ixolo-packages.gpg.
+This package carries the newer ones (a subkey extended before it
+expires, or a new subkey), and on installation points pkg_install at its
+own copy: it rewrites the GPG_KEYRING_VERIFY line of
+/usr/pkg/etc/pkg_install.conf, but only while that line names the base
+keyring, so a keyring you chose yourself is left alone.  Deinstalling it
+points the line back at the base keyring.
+
+An OS upgrade may reinstall the base pkg_install.conf and with it the
+base keyring.  To point it at this package's keyring again, run
+
+	ixolo-keyring activate
+
+("ixolo-keyring status" shows which keyring is in use).
