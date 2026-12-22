@@ -58,22 +58,34 @@ fi
 
 echo "== 4/4 CI copy of the subkey (no passphrase) -> PKG_SIGNING_KEY"
 T=$(mktemp -d)
-trap 'gpgconf --homedir "$T" --kill all 2>/dev/null; rm -rf "$T"' EXIT
-gpg --armor --export-secret-subkeys "$SUB!" | gpg --homedir "$T" --batch --import
+trap 'gpgconf --homedir "$T/home" --kill all 2>/dev/null; rm -rf "$T"' EXIT
+# The passphrase is read here and handed to gpg-agent directly (loopback),
+# so no pinentry dialog is involved.  It only ever sits in $T, mode 600,
+# removed on exit.
+printf "   Passphrase of the key you just made (not shown): "
+stty -echo 2>/dev/null || :; IFS= read -r PP; stty echo 2>/dev/null || :; echo
+printf '%s' "$PP" > "$T/pp"; unset PP
+: > "$T/empty"
+gpg --batch --pinentry-mode loopback --passphrase-file "$T/pp" \
+    --armor --export-secret-subkeys "$SUB!" > "$T/sub.asc" ||
+    { echo "Could not export the signing subkey (wrong passphrase?)." >&2; exit 1; }
+mkdir -m 700 "$T/home"
+echo allow-loopback-pinentry > "$T/home/gpg-agent.conf"
+gpg --homedir "$T/home" --batch --import "$T/sub.asc" 2>/dev/null
 # gpg --passwd cannot be used here: it always starts at the primary key,
 # and this copy holds only a stub of it.  Ask the agent directly, by the
-# subkey's keygrip.
-GRIP=$(gpg --homedir "$T" --list-secret-keys --with-colons "$FPR" |
+# subkey's keygrip, for an empty new passphrase.
+GRIP=$(gpg --homedir "$T/home" --list-secret-keys --with-colons "$FPR" |
     awk -F: '/^ssb/ { s = 1 } s && /^grp/ { print $10; exit }')
-[ -n "$GRIP" ] || { echo "Could not copy the signing subkey (wrong passphrase?)." >&2; exit 1; }
-echo "   gpg now asks for the passphrase, then a NEW one: leave the new one EMPTY"
-echo "   and confirm that you want no protection. This changes only the"
-echo "   throwaway copy for CI."
-R=$(GPG_TTY=$(tty) gpg-connect-agent --homedir "$T" updatestartuptty "PASSWD $GRIP" /bye)
-case $R in *ERR*) echo "Changing the passphrase failed: $R" >&2; exit 1;; esac
-grep -q '(private-key' "$T/private-keys-v1.d/$GRIP.key" ||
-    { echo "The CI copy is still passphrase-protected: did you leave it empty?" >&2; exit 1; }
-gpg --homedir "$T" --armor --export-secret-subkeys "$SUB!" |
+[ -n "$GRIP" ] || { echo "Could not copy the signing subkey." >&2; exit 1; }
+R=$(gpg-connect-agent --homedir "$T/home" "OPTION pinentry-mode=loopback" \
+    "/definqfile PASSPHRASE $T/pp" "/definqfile NEW_PASSPHRASE $T/empty" \
+    "PASSWD $GRIP" /bye 2>&1)
+rm -f "$T/pp"
+case $R in *ERR*) echo "Removing the passphrase failed: $(echo "$R" | grep ERR)" >&2; exit 1;; esac
+grep -q '(private-key' "$T/home/private-keys-v1.d/$GRIP.key" ||
+    { echo "The CI copy is still passphrase-protected." >&2; exit 1; }
+gpg --homedir "$T/home" --armor --export-secret-subkeys "$SUB!" |
     gh secret set PKG_SIGNING_KEY --env packages -R "$REPO"
 
 cat <<EOF
