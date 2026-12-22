@@ -76,6 +76,9 @@ the key:
 
 ### Setting up the key (once)
 
+`sh minix/make-signing-key.sh`, run in a terminal, does all of the steps
+below, including storing the secret.  By hand:
+
 On an offline machine, or with the primary key on a hardware token:
 
     gpg --quick-gen-key 'Ixolo packages <packages@ixolo.org>' rsa4096 cert 0
