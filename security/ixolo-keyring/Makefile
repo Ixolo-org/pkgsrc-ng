@@ -32,7 +32,6 @@ SUBST_CLASSES+=		paths
 SUBST_STAGE.paths=	post-extract
 SUBST_FILES.paths=	ixolo-keyring
 SUBST_VARS.paths=	PKG_INSTALL_CONF BASE_KEYRING KEYRINGDIR
-SUBST_SED.paths+=	-e 's,@SED@,${TOOLS_PATH.sed},g'
 
 INSTALLATION_DIRS=	sbin share/ixolo-keyring
 

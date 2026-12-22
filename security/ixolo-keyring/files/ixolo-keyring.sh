@@ -14,7 +14,7 @@
 CONF=@PKG_INSTALL_CONF@
 BASE=@BASE_KEYRING@
 OURS=@KEYRINGDIR@/ixolo-packages.gpg
-SED=@SED@
+SED=/usr/bin/sed
 
 current()
 {
