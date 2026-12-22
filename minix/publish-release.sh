@@ -139,7 +139,12 @@ fi
 # 3. Compare with what the release holds.
 # Fetch the release id first and paginate /assets so releases with >100 assets
 # are not silently truncated at the single-resource endpoint limit.
-rel_id=$(gh api "repos/${REPO}/releases/tags/${TAG}" --jq '.id' 2>/dev/null || true)
+# A missing release is a 404; gh prints the error body on stdout then, so
+# take the answer only when it is a numeric id.
+rel_id=$(gh api "repos/${REPO}/releases/tags/${TAG}" --jq '.id' 2>/dev/null) || rel_id=
+case ${rel_id} in
+''|*[!0-9]*) rel_id= ;;
+esac
 if [ -n "${rel_id}" ]; then
 	gh api --paginate "repos/${REPO}/releases/${rel_id}/assets?per_page=100" \
 		--jq '.[] | "\(.name) \(.digest // "")"' > "${STAGE}/remote"
