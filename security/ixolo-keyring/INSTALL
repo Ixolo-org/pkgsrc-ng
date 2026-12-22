@@ -1,0 +1,7 @@
+# $NetBSD$
+
+case ${STAGE} in
+POST-INSTALL)
+	${PKG_PREFIX}/sbin/ixolo-keyring activate || :
+	;;
+esac

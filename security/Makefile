@@ -173,6 +173,7 @@ SUBDIR+=	hydan
 SUBDIR+=	hydra
 SUBDIR+=	ike-scan
 SUBDIR+=	ipv6-toolkit
+SUBDIR+=	ixolo-keyring
 SUBDIR+=	john
 SUBDIR+=	kauth
 SUBDIR+=	kdesu
