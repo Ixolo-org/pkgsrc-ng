@@ -71,7 +71,8 @@ def main():
     shutil.copy(OVMF_VARS, vars_fd)
     ser_path = os.path.join(tmp, "serial.sock")
     qmp_path = os.path.join(tmp, "qmp.sock")
-    cmd = ["qemu-system-x86_64", "-enable-kvm", "-cpu", "host", "-smp", "2",
+    # -tsc-deadline: see qemu-validate.py (guest clock tick lost otherwise).
+    cmd = ["qemu-system-x86_64", "-enable-kvm", "-cpu", "host,-tsc-deadline", "-smp", "2",
            "-m", str(args.mem),
            "-drive", "if=pflash,format=raw,readonly=on,file=" + OVMF_CODE,
            "-drive", "if=pflash,format=raw,file=" + vars_fd,

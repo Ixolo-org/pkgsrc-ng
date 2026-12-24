@@ -355,7 +355,9 @@ def main():
         sock_path = os.path.join(tmpdir, "serial.sock")
         cmd = [args.qemu]
         if kvm_usable():
-            cmd += ["-enable-kvm", "-cpu", "host"]
+            # -tsc-deadline: with the TSC-deadline LAPIC timer the guest loses
+            # its clock tick (boots stall after inetd, sleep() hangs).
+            cmd += ["-enable-kvm", "-cpu", "host,-tsc-deadline"]
             print("qemu-validate: using KVM", flush=True)
         else:
             cmd += ["-cpu", "max"]
