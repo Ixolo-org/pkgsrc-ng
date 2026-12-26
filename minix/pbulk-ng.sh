@@ -653,6 +653,23 @@ PACKAGES=			${HOST_WRKDIR}/packages
 ${unpriv_conf}
 # Host Linux may ship LibreSSL in /usr without OpenSSL blake2/scrypt APIs needed by host python313
 PREFER.openssl?=		pkgsrc
+# Host python313: curses headers and library from the same place. The
+# wrappers drop native directories from the run path, so _curses.so loads
+# the libncurses in LOCALBASE (which other host tools pull in); its headers
+# must come from there too, not the host's reentrant ncursesw/ headers.
+PREFER.ncurses?=		pkgsrc
+.if !empty(.CURDIR:M*/lang/python313)
+CONFIGURE_ENV+=			ac_cv_header_ncursesw_curses_h=no
+CONFIGURE_ENV+=			ac_cv_header_ncursesw_ncurses_h=no
+CONFIGURE_ENV+=			ac_cv_header_ncursesw_panel_h=no
+.endif
+# The host Qt only supplies moc, rcc, qsb, qmlcachegen and friends to the
+# target build: leave out printing, GPU and X11 (and with them vulkan-headers,
+# libX11 and its tool chain) and libproxy (gobject-introspection, vala, Rust).
+PKG_OPTIONS.qt6-qtbase?=	-cups -opengl -x11 -libproxy
+# Its dbus dependency would otherwise bring libX11 back.
+PKG_OPTIONS.dbus?=		-x11
+PKG_OPTIONS.libxkbcommon?=	-x11
 .endif
 PKG_TOOLS_BIN=			${HOST_PREFIX}/sbin
 TOOLS_PLATFORM.digest=		${HOST_PREFIX}/bin/digest
